@@ -122,7 +122,17 @@
 		else if (e.key === 'Escape') s = '\x1b';
 		else if (e.key === 'Backspace' || e.key === 'Delete') s = '\x7f';
 		else if (e.key === 'Tab') s = '\t';
-		else if (e.ctrlKey && e.key.length === 1) {
+		else if (e.key in MOTION) {
+			e.preventDefault();
+			if (pdp10.view === 'display') pdp10.type(MOTION[e.key]);
+			else if (pdp10.view === 'paper' && paper) {
+				const line = paper.querySelector('.line')?.getBoundingClientRect().height || 16;
+				const page = paper.clientHeight - line;
+				const by = { ArrowUp: -line, ArrowDown: line, PageUp: -page, PageDown: page, Home: -paper.scrollHeight, End: paper.scrollHeight }[e.key];
+				if (by) paper.scrollBy({ top: by });
+			}
+			return;
+		} else if (e.ctrlKey && e.key.length === 1) {
 			const c = e.key.toUpperCase().charCodeAt(0);
 			if (c >= 64 && c < 96) s = String.fromCharCode(c - 64);
 		} else if (e.key.length === 1 && !e.altKey) s = e.key;
@@ -222,6 +232,8 @@
 	/** Set the data switches at random, all but switch 0, which would stop ITS in DDT. */
 	const jiggle = () => pdp10.setSwitches(Math.floor(Math.random() * 2 ** 35));
 	const VIEW_ICONS = { paper: '📜', glass: '🖥', display: '📺' };
+	/** On the display, the motion keys as EMACS takes them: Control-P, N, B, F, A, E, V, and Altmode V. On paper they scroll the paper; on glass they do nothing. @type {Record<string, string>} */
+	const MOTION = { ArrowUp: '\x10', ArrowDown: '\x0e', ArrowLeft: '\x02', ArrowRight: '\x06', Home: '\x01', End: '\x05', PageDown: '\x16', PageUp: '\x1bv' };
 	const DRAW = ' Press its top half to put it up, its bottom half down; drag across the switches to draw them that way.';
 	const drawing = switchDrawing({ on: (bit) => pdp10.switchOn(bit), set: (bit, on) => void (pdp10.switchOn(bit) !== on && pdp10.flip(bit)) });
 
