@@ -585,7 +585,6 @@
 				aria-multiline="true"
 				data-keep-focus
 				aria-label="The console as a glass teletype: click here and type"
-				title="The console as a glass teletype, 24 lines. Click and type: Return ends a line, Escape is Altmode, Backspace is Rubout, Control and a letter sends that control character, and a paste is typed in. At --More--, Space shows more."
 				{onkeydown}
 				{onpaste}
 				{onpointerup}
@@ -609,7 +608,6 @@
 				aria-multiline="true"
 				data-keep-focus
 				aria-label="The console as a display terminal: click here and type"
-				title="The console as a display terminal, 80 by 24, which ITS draws on with its display codes. Click and type: Return ends a line, Escape is Altmode, Backspace is Rubout, Control and a letter sends that control character, and a paste is typed in. At --More--, Space shows more."
 				{onkeydown}
 				{onpaste}
 				{onpointerup}
@@ -630,7 +628,6 @@
 				aria-multiline="true"
 				data-keep-focus
 				aria-label="The console teletype: click here and type"
-				title="The console teletype, which ITS treats as a printing terminal. Click and type: Return ends a line, Escape is Altmode, Backspace is Rubout, Control and a letter sends that control character, and a paste is typed in. Select text to copy it."
 				{onkeydown}
 				{onpaste}
 				{onpointerup}
@@ -860,6 +857,7 @@
 	}
 	.glass .cursor {
 		display: inline;
+		vertical-align: baseline;
 		width: auto;
 		height: auto;
 		background: none;
