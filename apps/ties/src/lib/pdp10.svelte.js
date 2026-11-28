@@ -8,12 +8,16 @@
 //
 // The console is shown as paper or as a glass teletype's screen (glass-screen.js); both are fed
 // the same characters, and on glass ITS is told the terminal is Glass (`:tctyp glass`), so it
-// erases rubouts and stops a long typeout with --More--. Either way the bell rings, and what
+// erases rubouts and stops a long typeout with --More--. As a display, ITS is told it is an
+// Imlac, a software TTY: it sends its display codes, cursor moves and line and character insert
+// and delete, and the console's screen (ItsDisplay, packages/cabinet) draws them, as a SUPDUP
+// terminal would. Either way the bell rings, and what
 // prints is announced to screen readers and, with Speak on, read aloud (tty-voice.svelte.js).
 
 import dskdmpUrl from '../../../../packages/cabinet/its/dskdmp.rim?url';
 import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
+import { ItsDisplay } from '@wwsff/cabinet/ka10';
 import { ITS_CALLS, PDP10_REGIONS, PDP10_VOICES, Tally, dataSwitchWord, dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 import { asset } from '$app/paths';
 import { createBeeper } from './beeper.js';
@@ -58,11 +62,15 @@ export const BAUDS = [
 	{ baud: 2400, label: '2400 baud', title: '240 characters a second' },
 	{ baud: 9600, label: '9600 baud', title: "960 characters a second, a glass terminal's fastest" }
 ];
-/** @typedef {'paper' | 'glass'} View */
+/** @typedef {'paper' | 'glass' | 'display'} View */
 export const VIEWS = /** @type {{ id: View, label: string, title: string }[]} */ ([
 	{ id: 'paper', label: 'Paper', title: 'A printing teletype: everything printed stays on the paper, to scroll back through' },
-	{ id: 'glass', label: 'Glass', title: 'A glass teletype: 24 lines on a screen, scrolling; ITS erases rubouts and stops at --More-- for each screenful' }
+	{ id: 'glass', label: 'Glass', title: 'A glass teletype: 24 lines on a screen, scrolling; ITS erases rubouts and stops at --More-- for each screenful' },
+	{ id: 'display', label: 'Display', title: 'A display terminal, 80 by 24, as SUPDUP gives: ITS moves the cursor, clears and inserts lines, and a long listing starts again at the top after --More--' }
 ]);
+/** What tells ITS the console is each view. `width 79`: ITS keeps the last column for its ! at a wrapped line. */
+export const TCTYP = /** @type {Record<View, string>} */ ({ paper: ':tctyp printing', glass: ':tctyp glass', display: ':tctyp imlac height 24 width 79' });
+const DISPLAY = { cols: 80, rows: 24 };
 
 /** What each thing a person notices adds to the dance's stir, the most it holds, and below what it is quiet. */
 const STIR = { key: 0.12, printed: 0.006, seek: 0.08, most: 1.2, quiet: 0.05 };
@@ -113,6 +121,9 @@ class Pdp10 {
 	#glass = new GlassScreen();
 	/** The glass screen's lines and cursor, as last printed. */
 	glass = $state.raw({ lines: /** @type {string[]} */ ([]), row: 0, col: 0 });
+	#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
+	/** The display's lines as runs of plain and inverse text, and the cursor. */
+	display = $state.raw(this.#shown());
 	/** What ITS thinks the console is, as far as this page has told it: null before it is up. @type {View | null} */
 	told = $state(null);
 	voice = new TtyVoice('pdp10-speak');
@@ -184,7 +195,7 @@ class Pdp10 {
 						{ idle: 1 },
 						{ keys: `:login ${login}\r`, wait: 'Happy hacking', phase: `Logging in as ${login.toUpperCase()}` },
 						{ idle: 2 },
-						...(this.view === 'glass' ? [{ keys: ':tctyp glass\r', wait: '*', phase: 'Telling ITS the console is glass' }, { idle: 1 }] : []),
+						...(this.view === 'paper' ? [] : [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, { idle: 1 }]),
 						...(program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }))
 					];
 		this.lines = [''];
@@ -193,6 +204,8 @@ class Pdp10 {
 		this.waiting = 0;
 		this.#glass.clear();
 		this.glass = { lines: this.#glass.lines(), row: 0, col: 0 };
+		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
+		this.display = this.#shown();
 		this.told = boot === 'its' ? null : this.view;
 		this.#bootView = this.view;
 		this.#beeper.preload();
@@ -273,24 +286,26 @@ class Pdp10 {
 	}
 
 	/**
-	 * Show the console as paper or glass, and tell ITS when it is at DDT's prompt, where typing
+	 * Show the console as paper, glass or a display, and tell ITS when it is at DDT's prompt, where typing
 	 * `:tctyp` interrupts nothing; anywhere else `tell` does it when the person says.
 	 * @param {View} v
 	 */
 	setView(v) {
+		const atDdt = this.atDdt;
 		this.view = v;
 		keep(VIEW_KEY, v);
-		if (this.atDdt) this.tell();
+		if (atDdt) this.tell();
 	}
 
 	/** ITS is logged in and waiting at DDT's star, with nothing still to print. */
 	get atDdt() {
-		return this.running && !this.phase && !this.waiting && this.lines.at(-1) === '*';
+		const last = this.view === 'display' ? this.display.text[this.display.row]?.trimEnd() : this.lines.at(-1);
+		return this.running && !this.phase && !this.waiting && last === '*';
 	}
 
 	/** Type the `:tctyp` that tells ITS what the console is now. */
 	tell() {
-		this.type(this.view === 'glass' ? ':tctyp glass\r' : ':tctyp printing\r');
+		this.type(`${TCTYP[this.view]}\r`);
 		this.told = this.view;
 	}
 
@@ -397,9 +412,12 @@ class Pdp10 {
 		}
 	}
 
-	/** The paper as plain text, for copying. */
+	/** The paper as plain text, for copying; on the display, the lines gone off its top and the screen. */
 	get text() {
-		return this.lines.join('\n');
+		if (this.view !== 'display') return this.lines.join('\n');
+		const screen = this.display.text.map((l) => l.trimEnd());
+		while (screen.length && !screen.at(-1)) screen.pop();
+		return [...this.#display.saved, ...screen].join('\n');
 	}
 
 	/** @param {any} msg */
@@ -461,6 +479,7 @@ class Pdp10 {
 
 	/** What the teletype prints: Return goes to the left, Line Feed up a line in the same column. @param {string} text */
 	#print(text) {
+		if (this.view === 'display') return this.#draw(text);
 		grue.heard(text);
 		this.#stirUp(STIR.printed * text.length);
 		const lines = this.lines.slice();
@@ -485,12 +504,55 @@ class Pdp10 {
 		lines.push(line);
 		this.lines = lines.length > PAPER ? lines.slice(-PAPER) : lines;
 	}
+
+	/** What the display draws: ITS's codes go to the screen; the voice, the dance and the grue hear the text drawn. @param {string} text */
+	#draw(text) {
+		const d = this.#display;
+		const bells = d.bells;
+		const said = d.feed([...text].map((ch) => ch.charCodeAt(0)));
+		if (d.bells > bells) this.#ring();
+		grue.heard(said);
+		this.#stirUp(STIR.printed * said.length);
+		for (const ch of said) {
+			this.dance.printed(ch.charCodeAt(0));
+			this.voice.hear(ch.charCodeAt(0));
+		}
+		this.display = this.#shown();
+	}
+
+	/** The display for the page: each line's runs of plain and inverse text, the cursor split out. */
+	#shown() {
+		const d = this.#display;
+		const runs = d.cells.map((cells, r) => {
+			/** @type {{ text: string, inverse: boolean, cursor: boolean }[]} */
+			const out = [];
+			const end = r === d.row ? Math.max(d.col + 1, lastUsed(cells, d.marks[r] ?? [])) : lastUsed(cells, d.marks[r] ?? []);
+			for (let c = 0; c < end; c++) {
+				const inverse = !!d.marks[r]?.[c];
+				const cursor = r === d.row && c === d.col;
+				const prev = out.at(-1);
+				const ch = cells[c] ?? ' ';
+				if (prev && prev.inverse === inverse && !prev.cursor && !cursor) prev.text += ch;
+				else out.push({ text: ch, inverse, cursor });
+			}
+			return out;
+		});
+		return { runs, text: d.screenLines(), row: d.row, col: d.col };
+	}
+}
+
+/** One past the last cell with a character or inverse video in it. @param {string[]} cells @param {boolean[]} marks */
+function lastUsed(cells, marks) {
+	let n = cells.length;
+	while (n > 0 && cells[n - 1] === ' ' && !marks[n - 1]) n--;
+	return n;
 }
 
 /** @returns {View} */
 function keptView() {
 	try {
-		return globalThis.localStorage?.getItem(VIEW_KEY) === 'glass' ? 'glass' : 'paper';
+		const v = globalThis.localStorage?.getItem(VIEW_KEY);
+		return v === 'glass' || v === 'display' ? v : 'paper';
 	} catch {
 		return 'paper';
 	}

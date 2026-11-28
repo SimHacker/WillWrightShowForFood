@@ -25,7 +25,7 @@
 	import { toolbar } from '../toolbar.svelte.js';
 	import { CATALOG_BASE, catalog } from '../catalog.js';
 	import { COMPASS, PROGRAMS, runLine } from '../its-programs.js';
-	import { BAUDS, SPEEDS, VIEWS, pdp10 } from '../pdp10.svelte.js';
+	import { BAUDS, SPEEDS, TCTYP, VIEWS, pdp10 } from '../pdp10.svelte.js';
 	import { GRUE_TIP, grue } from '../grue.svelte.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
@@ -178,7 +178,7 @@
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
 			bar.offer('baud', "the console's baud rate", baudMenu, 'control', ['pdp10-console']),
-			bar.offer('tty-view', 'Paper or glass', viewSwitch, 'control', ['pdp10-console']),
+			bar.offer('tty-view', 'Paper, glass or display', viewSwitch, 'control', ['pdp10-console']),
 			bar.offer('tty-speak', 'Speak', speakToggle, 'control', ['pdp10-console']),
 			bar.offer('tty-hush', 'Hush', hushButton, 'control', ['pdp10-console']),
 			bar.offer('tty-bell', 'The bell', bellToggle, 'control', ['pdp10-console']),
@@ -221,6 +221,7 @@
 	// Never switch 0: ITS stops in DDT while it is up.
 	/** Set the data switches at random, all but switch 0, which would stop ITS in DDT. */
 	const jiggle = () => pdp10.setSwitches(Math.floor(Math.random() * 2 ** 35));
+	const VIEW_ICONS = { paper: '📜', glass: '🖥', display: '📺' };
 	const DRAW = ' Press its top half to put it up, its bottom half down; drag across the switches to draw them that way.';
 	const drawing = switchDrawing({ on: (bit) => pdp10.switchOn(bit), set: (bit, on) => void (pdp10.switchOn(bit) !== on && pdp10.flip(bit)) });
 
@@ -260,10 +261,10 @@
 {/snippet}
 
 {#snippet viewSwitch(compact = false)}
-	<span class="views" role="group" aria-label="The console: paper or glass">
+	<span class="views" role="group" aria-label="The console: paper, glass or a display">
 		{#each VIEWS as v (v.id)}
 			<button aria-pressed={pdp10.view === v.id} class={{ on: pdp10.view === v.id }} title={v.title} onclick={() => pdp10.setView(v.id)}
-				>{v.id === 'paper' ? '📜' : '🖥'}{compact ? '' : ` ${v.label}`}</button
+				>{VIEW_ICONS[v.id]}{compact ? '' : ` ${v.label}`}</button
 			>
 		{/each}
 	</span>
@@ -483,7 +484,7 @@
 		id="pdp10-console"
 		move={moveNode}
 		title="Console"
-		hint="The console teletype: paper or a glass screen, how fast it prints, speaking, the bell"
+		hint="The console: paper, a glass screen or a display, how fast it prints, speaking, the bell"
 		summary="{VIEWS.find((v) => v.id === pdp10.view)?.label} · {BAUDS.find((b) => b.baud === pdp10.baud)?.label}{pdp10.voice.speak ? ' · speaking' : ''}"
 	>
 		<div class="row"><Pinnable {bar} id="tty-view" /><Pinnable {bar} id="baud" /><Pinnable {bar} id="tty-speak" /><Pinnable {bar} id="tty-hush" /><Pinnable {bar} id="tty-bell" /></div>
@@ -499,16 +500,16 @@
 		{#if pdp10.voice.speak}<div class="row"><VoicePicker /><VoiceTone /></div>{/if}
 		{#if pdp10.running && pdp10.told && pdp10.told !== pdp10.view}
 			<p class="note">
-				ITS still thinks the console is {pdp10.told === 'glass' ? 'glass' : 'paper'}.
-				<button title="Type :tctyp {pdp10.view === 'glass' ? 'glass' : 'printing'} at DDT, to tell ITS" onclick={() => pdp10.tell()}
-					>Tell ITS: :tctyp {pdp10.view === 'glass' ? 'glass' : 'printing'}</button
-				>
+				ITS still thinks the console is {VIEWS.find((v) => v.id === pdp10.told)?.label.toLowerCase()}.
+				<button title="Type {TCTYP[pdp10.view]} at DDT, to tell ITS" onclick={() => pdp10.tell()}>Tell ITS: {TCTYP[pdp10.view]}</button>
 				Type it at DDT's star, not inside a program.
 			</p>
 		{/if}
 		<p class="note">
 			ITS knows its console as a printing terminal. On glass the page tells it <code>:tctyp glass</code>, so rubouts erase and a long listing stops at
-			--More-- for each screenful of 24 lines: Space for more, Rubout to stop. The baud rate is the console's own, on this page's clock: ITS sends at the
+			--More-- for each screenful of 24 lines: Space for more, Rubout to stop. As a display the page tells it <code>{TCTYP.display}</code>, a software
+			terminal: ITS sends its own display codes, to move the cursor, clear, and insert and delete lines and characters, and the page draws them on an 80 by
+			24 screen, as a SUPDUP terminal does. Screen editors work there, and a listing starts again at the top after --More--. The baud rate is the console's own, on this page's clock: ITS sends at the
 			KA10's speed and what it sent ahead waits to print. What prints is announced to screen readers, and with Speak on it is read aloud.
 		</p>
 	</Outline>
@@ -586,6 +587,27 @@
 					</div>
 				{/each}
 			</div>
+		{:else if pdp10.view === 'display'}
+			<div
+				class={['glass', 'display', { ringing: pdp10.ringing }]}
+				style:height={height === null ? null : `${height}px`}
+				bind:this={paper}
+				tabindex="0"
+				role="textbox"
+				aria-multiline="true"
+				data-keep-focus
+				aria-label="The console as a display terminal: click here and type"
+				title="The console as a display terminal, 80 by 24, which ITS draws on with its display codes. Click and type: Return ends a line, Escape is Altmode, Backspace is Rubout, Control and a letter sends that control character, and a paste is typed in. At --More--, Space shows more."
+				{onkeydown}
+				{onpaste}
+				{onpointerup}
+				onfocus={() => (focused = true)}
+				onblur={() => (focused = false)}
+			>
+				{#each pdp10.display.runs as runs, r (r)}
+					<div class="line">{#each runs as run, i (i)}<span class={{ inverse: run.inverse, cursor: run.cursor }}>{run.text}</span>{/each}</div>
+				{/each}
+			</div>
 		{:else}
 			<div
 				class={['paper', { ringing: pdp10.ringing }]}
@@ -624,7 +646,7 @@
 	</div>
 	<p class="sr" aria-live="polite">{pdp10.voice.announce}</p>
 	<p class="status">
-		{#if pdp10.phase}{pdp10.phase}…{:else if focused}Typing to ITS{:else}Click the {pdp10.view === 'glass' ? 'screen' : 'paper'}, or just type, to type to ITS{/if}
+		{#if pdp10.phase}{pdp10.phase}…{:else if focused}Typing to ITS{:else}Click the {pdp10.view === 'paper' ? 'paper' : 'screen'}, or just type, to type to ITS{/if}
 	</p>
 	{#if pdp10.error}<p class="status failed">{pdp10.error}</p>{/if}
 	<WebPanel id="pdp10-popup" top />
@@ -832,6 +854,11 @@
 		opacity: 1;
 	}
 	.glass:focus .cursor {
+		background: #9fe8a0;
+		color: #050805;
+		text-shadow: none;
+	}
+	.display .inverse {
 		background: #9fe8a0;
 		color: #050805;
 		text-shadow: none;

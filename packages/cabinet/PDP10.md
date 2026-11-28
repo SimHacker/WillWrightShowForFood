@@ -691,19 +691,14 @@ lines that scroll off, which a real one could not. The console TTY is a glass te
 paper teletype's protocol on a screen; it stays for the console. The Knight TV, the ninth
 floor's bitmap terminals (above), comes later.
 
-**A display on the console itself, without a network.** Not built. ITS has a terminal type for a
-terminal whose own software reads ITS's display codes: `%TNSFW`, the "software" TTY (`SYSTEM;
-BITS`, `TS3TTY`: "SOFTWARE TTY GETS THE CODES AS THEY APPEAR IN THE BUFFER"), chosen with
-`:TCTYP SOFTWARE` (`SYSENG; TCTYP`, 95 by 37 unless told the size). Those codes, `%TDMOV` 0200 to
-`%TDMAX` 0254, are the ones SUPDUP's output carries, so a page that reads them is the screen half
-of a SUPDUP terminal, on any line. Two things stand in the way on the console:
-
-1. The emulator's CTY keeps seven bits of each character it prints (`devices.ts`, `data & 0x7f`
-   and `& 0o177`), so the codes would arrive as control characters. It needs an eight-bit path,
-   at least while the page is a software terminal.
-2. The page needs the terminal: a screen of the size `:TCTYP` gave, the %TD codes (move, clear to
-   end of line and screen, insert and delete lines and characters), and the glass view's
-   scrolled-off lines kept.
+**A display on the console itself, without a network.** Built: the Console node's Display view
+(below). ITS has a terminal type for a terminal whose own software reads ITS's display codes:
+`%TNSFW`, the "software" TTY (`SYSTEM; BITS`, `TS3TTY`: "SOFTWARE TTY GETS THE CODES AS THEY
+APPEAR IN THE BUFFER"), chosen with `:TCTYP SOFTWARE`, `IMLAC` or `TIMLAC` (`SYSENG; TCTYP`).
+Those codes, `%TDMOV` 0200 to `%TDMAX` 0254, are the ones SUPDUP's output carries, so the page
+that reads them is the screen half of a SUPDUP terminal, on any line. On a 7-bit line ITS escapes
+them itself, so the CTY's seven bits were never in the way; what was missing was a terminal that
+reads them.
 
 This does not wait on the TK10 stall; that is the hardwired lines, not the console. SUPDUP's
 other half, the connection's terminal options and size sent at login, is for the network and
@@ -775,9 +770,9 @@ instructions. Booting and logging in, programs run 1.4% of the instructions; a `
 entry's `runs`, or `?seed=` in the address), as the PDP-7's 18 are six. ITS reads them only for a
 program that asks, with `.RDSW` (`.OPER 20`), so they twist the music without changing the system.
 
-### The console: paper or glass
+### The console: paper, glass or a display
 
-The console prints on paper or on a glass screen (Console, in the outline). ITS's TCTYP knows
+The console prints on paper, on a glass screen or on a display (Console, in the outline). ITS's TCTYP knows
 its console as `Printing`; on glass the boot types `:tctyp glass` before it hands over, and
 switching later types `:tctyp glass` or `:tctyp printing` if DDT is at its star (otherwise a
 button offers it). As glass, `%TNPRT` at 79 by 24 with no overprint (`SYSENG; TCTYP`), ITS
@@ -788,21 +783,31 @@ bottom: return, line feed, backspace and tab, nothing addressed. Both views shar
 prints, less the echo of what was typed, goes to an `aria-live` region when it pauses, and with
 Speak on it is read aloud in the chosen voice.
 
+As a display the page types `:tctyp imlac height 24 width 79` (an Imlac: cursor addressing,
+lowercase, insert and delete of lines and characters; `width 79` because ITS keeps the last of
+the 80 columns for the `!` at a continued line). ITS then sends its display codes, and
+`ItsDisplay` (`src/ka10/its-display.ts`) draws them on an 80 by 24 screen: on a 7-bit line each
+code above 0176 arrives as 0177 and then the code less 0176, and the arguments of `%TDMOV`,
+`%TDMV0` and `%TDMV1` have 1 added (`SYSDOC; ITSTTY` K/1). It handles cursor moves, the clears
+(`%TDCLR`, `%TDEOF`, `%TDEOL`, `%TDDLF`), `%TDCRL`, insert and delete of lines and characters,
+region scrolls, inverse video, the bell, and answers `%TDORS` with `^\ ^P v h`, which only a type
+with `%TPORS` asks for (Timlac does, Imlac does not). The voice, the dance and the grue hear the
+characters drawn, with a space for each move. Lines that leave the top, by a scroll or a clear,
+are kept, and Copy gives them with the screen.
+
+ITS runs a display in wrap mode: at the bottom it moves back to the top line and clears it, so a
+long listing stops at `--More--` and the next screenful starts at the top. Checked on the page:
+`:listf sys;` a screenful at a time, and EMACS (version 163) with its mode line on row 20, typing,
+Control-P, Control-A and Control-K, and Control-X Control-C back to DDT. Not done: `^\` typed by the
+person is not doubled, Meta is not sent as `^\ B x`, the screen does not change size, and
+`:tctyp scroll` (ITS then expects the terminal to scroll `TTYROL` lines at the bottom) is not
+checked. The CTY passes 0177 through (`devices.ts` keeps seven bits and drops only NUL).
+
 ### Terminals, next
 
-**SUPDUP.** None of the display is built. ITS's `Software` type, `%TNSFW`, is the one a SUPDUP
-connection gets: ITS sends its own display codes (`%TD…`, `SYSTEM; BITS` 689–725: `%TDMV0` 217
-cursor move, `%TDCLR` 220 clear, `%TDEOL` 203 clear to end of line, insert and delete lines and
-characters, region scroll, the bell). Probed in Node with `:tctyp software` on the console, ITS
-sends them on a hardware line escaped: 0177, then the code less 0176 (`177 21 v h` for a move,
-`177 22` for a clear; the coordinates look offset by one, not yet checked against `SYSTEM; TS3TTY`
-near `TYOAS6`). So a SUPDUP-style display can run on the console or any hardwired line, with
-no network, once:
-
-1. the CTY passes DEL and eight bits, as SIMH's `set cty 8b` does (ours masks to seven and drops
-   DEL, as its `7b` default);
-2. the escape is decoded per `TS3TTY`;
-3. a display draws the codes: cursor addressing, clears, inserts and deletes, scrolling a region.
+**SUPDUP.** The display is built for the console (above). ITS's `Software` type, `%TNSFW`, is
+the one a SUPDUP connection gets, so the same `ItsDisplay` can be the screen of a SUPDUP
+terminal on a TK10 line or over a network.
 
 SUPDUP itself, the protocol with its TTYOPT words, comes in over Chaosnet (CH10) or the IMP to a
 STY, so it waits for a network device.
@@ -835,7 +840,7 @@ displays on TK10 lines, two so UNTALK can run between them.
    tells ITS the speed, and the terminal draws what arrives, with no queue of its own. Typing is
    paced too: ITS drops and rings at what it cannot buffer (a 230-character Lisp line, a long MDL
    one), so input goes at the line's rate.
-4. **SUPDUP display.** `:tctyp timlac` is a software type with insert and delete of lines and
+4. **SUPDUP display.** On the console: the Display view, as Imlac (above). `:tctyp timlac` is a software type with insert and delete of lines and
    characters, lowercase, meta keys and the intelligent terminal protocol (`%TPCBS`). ITS sends
    its display codes on a 7-bit line as 177 then the code less 176, cursor arguments plus 1
    (`ITSTTY` K/1). The terminal answers `%TDORS` with `^\ ^P v h`, sends `^\ ^C` after a resize
