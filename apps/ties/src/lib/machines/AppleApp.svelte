@@ -92,6 +92,7 @@
 			apple.followPrompts = !seed;
 			const entries = files.map((name, d) => ({ name, bytes: images[d], drive: d, protect: locked(s.drives[d]), profile }));
 			await apple.boot(entries);
+			if (app.speed) apple.speed(app.speed);
 		});
 	}
 

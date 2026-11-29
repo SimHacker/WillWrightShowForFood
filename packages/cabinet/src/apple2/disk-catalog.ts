@@ -45,6 +45,8 @@ export interface AppleApp {
 	angel?: string;
 	/** The page's About node for the app, by its id (apps/ties/src/lib/game-about.js). */
 	about?: string;
+	/** The speed a start boots at, as the speed slider's: 1 is a real Apple, 100 is MAX. Absent, it stays as it was. */
+	speed?: number;
 	/**
 	 * A motherboard character ROM, by its path under disks/apple2. Absent, the emulator
 	 * uses the ][+ generator. 64 glyphs, 8 bytes each, low 7 bits, bit 0 at the left.

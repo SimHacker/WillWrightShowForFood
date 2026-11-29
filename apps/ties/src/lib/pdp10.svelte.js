@@ -664,9 +664,9 @@ function keptSpeed() {
 		const s = globalThis.localStorage?.getItem(SPEED_KEY);
 		if (s === 'auto' || s === 'fast' || s === 'real') return s;
 	} catch {
-		/* Storage forbidden: auto. */
+		/* Storage forbidden: flat out. */
 	}
-	return 'auto';
+	return 'fast';
 }
 
 export const pdp10 = new Pdp10();

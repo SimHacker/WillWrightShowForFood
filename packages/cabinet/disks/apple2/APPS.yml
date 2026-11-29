@@ -126,6 +126,7 @@ apps:
     # Knows each Zork by its banner: a compass rose, LOOK, and the game's own verbs as buttons.
     angel: packages/cabinet/angels/text-adventures/ANGEL.yml
     about: zork
+    speed: 100
     actions:
       - label: "40 Columns"
         prompt: "80 COLUMNS? (Y/N):"

@@ -162,8 +162,8 @@ export const PROGRAMS = [
 		quit: { label: 'quit', title: 'Leave Zork for DDT, answering y when it asks', steps: [{ keys: 'quit\r', wait: 'affirmative):' }, { keys: 'y\r' }] },
 		lines: [],
 		compass: true,
-		// A story told at 120 characters a second, unless the person has picked a rate.
-		baud: 1200,
+		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
+		baud: 9600,
 		see: [
 			{
 				label: "Infocom's Zork on the Apple ][",
@@ -226,7 +226,7 @@ export const PROGRAMS = [
 		quit: line('quit', 'Leave MUD for the TOPS-10 monitor; RUN MUD starts again'),
 		lines: [],
 		compass: true,
-		baud: 1200,
+		baud: 9600,
 		styles: ['minor', 'dorian', 'phrygian', 'lydian', 'wholetone', 'bp'],
 		song: 'mud',
 		see: [
