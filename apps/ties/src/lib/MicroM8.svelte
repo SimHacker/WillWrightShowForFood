@@ -476,12 +476,13 @@
 {#snippet driveControls()}
 	<div class="drives-bar">
 		<span class="speeds" role="group" aria-label="Drive">
+			<span class="into">Into</span>
 			{#each [0, 1] as d (d)}
 				<button
 					class={{ on: drive === d }}
 					aria-pressed={drive === d}
 					title="Put disks and files in drive {d + 1}, and save from it: {apple.drives[d] || 'empty'}"
-					onclick={() => (drive = d)}>drive {d + 1}</button
+					onclick={() => (drive = d)}>Drive {d + 1}</button
 				>
 			{/each}
 		</span>
@@ -701,6 +702,15 @@
 		gap: 0.5rem;
 		margin: 0.2rem 0;
 		font: 0.85rem system-ui, sans-serif;
+	}
+	.into {
+		align-self: center;
+		margin-right: 0.3rem;
+		opacity: 0.75;
+	}
+	/* A select is as wide as its longest disk's name; the list stays in the panel. */
+	select {
+		max-width: min(24rem, 100%);
 	}
 	.speeds {
 		display: inline-flex;

@@ -36,6 +36,13 @@
 
 	const tape = $derived(entry.runs?.boot === 'tape');
 	const mine = $derived(String(entry.runs?.program ?? 'ddt'));
+	/** What the program's prompt wants, while it is the last thing printed (its-programs.js `asks`). */
+	const asked = $derived.by(() => {
+		const asks = PROGRAMS.find((p) => p.id === mine)?.asks;
+		if (!asks || pdp10.phase) return '';
+		const tail = pdp10.lines.slice(-3).join('\n').replace(/\s+$/, '');
+		return asks.find((a) => new RegExp(a.when).test(tail))?.say ?? '';
+	});
 	/** The About of the game the page runs, if it has one: Zork's or MUD's. */
 	const gameAbout = $derived(ABOUT[mine]);
 	/** The system the entry boots, and its programs: ITS's, or TOPS-10's. */
@@ -730,7 +737,7 @@
 	</div>
 	<p class="sr" aria-live="polite">{pdp10.voice.announce}</p>
 	<p class="status">
-		{#if pdp10.phase}{pdp10.phase}…{:else if focused}Typing to {SYSTEM_NAMES[system]}{:else}Click the {pdp10.view === 'paper' ? 'paper' : 'screen'}, or just type, to type to {SYSTEM_NAMES[system]}{/if}
+		{#if pdp10.phase}{pdp10.phase}…{:else if asked}{asked}{:else if focused}Typing to {SYSTEM_NAMES[system]}{:else}Click the {pdp10.view === 'paper' ? 'paper' : 'screen'}, or just type, to type to {SYSTEM_NAMES[system]}{/if}
 	</p>
 	{#if pdp10.error}<p class="status failed">{pdp10.error}</p>{/if}
 	<WebPanel id="pdp10-popup" top />
@@ -880,10 +887,14 @@
 			opacity: 0;
 		}
 	}
+	/* One line, so a longer hint never moves the toolbar under it. */
 	.status {
 		margin: 0;
 		font: 0.85rem system-ui, sans-serif;
 		opacity: 0.8;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.failed {
 		color: #e8a070;

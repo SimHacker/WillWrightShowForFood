@@ -22,7 +22,10 @@
  * `styles`: the bus dance's styles offered on the program's panel, as a soundtrack.
  * `song`: what listens to the game's text and plays its events (mud-song.js). `system`: what it
  * runs on, ITS unless it says `tops10`.
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
+ * What to tell the person while the program waits at a prompt: `when` is tried, as a regular
+ * expression, on the end of what has printed; the first that matches is said under the paper.
+ * @typedef {{ when: string, say: string }} ItsAsk
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -164,6 +167,7 @@ export const PROGRAMS = [
 		compass: true,
 		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
 		baud: 9600,
+		asks: [{ when: '(^|\\n)>\\s*$', say: 'Zork waits at the >: type a sentence and press Return, like OPEN MAILBOX, or N to go north.' }],
 		see: [
 			{
 				label: "Infocom's Zork on the Apple ][",
@@ -229,6 +233,15 @@ export const PROGRAMS = [
 		baud: 9600,
 		styles: ['minor', 'dorian', 'phrygian', 'lydian', 'wholetone', 'bp'],
 		song: 'mud',
+		// MUDLIB.BCL's own words: checkname, get.sex and the password questions.
+		asks: [
+			{ when: 'By what name shall I call you\\?\\s*\\*?\\s*$', say: 'Type a name for yourself and press Return. A new name makes a new persona; MUD asks its sex and a password next.' },
+			{ when: 'try a different (name|one)\\s*\\*?\\s*$', say: 'MUD cannot use that name: type another one and press Return.' },
+			{ when: 'What sex do you wish to be\\?\\s*\\*?\\s*$', say: 'Press M or F, one key, no Return.' },
+			{ when: 'password for this persona[^\\n]*\\s*\\*?\\s*$', say: 'Type a password for this name and press Return; with it you can come back as this persona.' },
+			{ when: "already exists - what's the password\\?\\s*\\*?\\s*$", say: 'That name has played before: type its password and press Return.' },
+			{ when: '(^|\\n)\\*\\s*$', say: 'MUD waits at the *: type a command and press Return, like LOOK, N to go north, or HELP.' }
+		],
 		see: [
 			{ label: 'MUD1 sources', url: 'https://github.com/PDP-10/MUD1', title: "The 1986 sources of MUD, released by Richard Bartle in 2020, which this build's are" },
 			{ label: "MIT's Zork", url: '/machine/games/zork/', title: "MIT's Zork in MDL on ITS, the game MUD's authors had played" }
