@@ -7,7 +7,8 @@ videos' links are in `game-about.js`, their credits in [CREDITS.yml](CREDITS.yml
 Each egg is armed until the person unticks it, in Machine Room Preferences under Easter Eggs, or
 on its video, whose box says "Grue Easter Egg" and so on. Popping up does not disarm it: the next
 time its moment comes, it pops up again. An egg never cuts off a video that is up, its own or
-another; the cycle monkey waits for it to close. Shift-click on an egg's box in the prefs hatches
+another; the cycle monkey has one try a boot, so with another video up it stays in until the next
+boot. Shift-click on an egg's box in the prefs hatches
 it now. ⌘-click (Ctrl-click off a Mac) on the box on a video goes to that egg's box in the prefs,
 opening them, and leaves it as it was; each page says where its prefs are (`eggs.placed`), since
 a closed node has not drawn them. The labels say nothing of what sets them off.
@@ -18,7 +19,7 @@ a closed node has not drawn them. The labels say nothing of what sets them off.
 |-----|-------|------------------|---------|
 | Grue | MC Frontalot, "It Is Pitch Dark" | Zork's grue, on the Apple and on ITS | `grue.svelte.js` |
 | PDP-10 | Lars Brinkhoff's PDP-10 playlist | dying in MUD, or MUD ending, on TOPS-10 | `Pdp10Machine.svelte` |
-| ITS | Computerphile's PiDP10, from 6:17, where Spacewar is stopped with Control-Z and its number of suns changed in DDT while it runs ("the command line of ITS is the debugger"), then on through Lars's PDP-10 playlist | the console going back to DDT from Zork, by quit or Control-Z | `Pdp10Machine.svelte`, from the job table |
+| ITS | Computerphile's PiDP10, from 6:17, where Spacewar is stopped with Control-Z and its number of suns changed in DDT while it runs ("the command line of ITS is the debugger"), then on through Lars's PDP-10 playlist | the console going back to DDT from Zork, by quit, SAVE or Control-Z | `Pdp10Machine.svelte`, from the job table |
 | Billion Cycle Monkey | Aldo Nova, "Monkey On Your Back" | the KA10 running 1,000,000,000 instructions after the boot's typing is done | `Pdp10Machine.svelte`, from the stats |
 | Code Monkey | Jonathan Coulton, "Code Monkey" | a program to program with starting: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10; on the Apple, pressing a start of an app that is a language (Forth, both Logos, Pascal) | `Pdp10Machine.svelte`, from the job tables; `AppleApp.svelte`, from `tags.language` in APPS.yml |
 

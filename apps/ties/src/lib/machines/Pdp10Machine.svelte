@@ -126,7 +126,7 @@
 
 	$effect(() => eggs.placed(['pdp10-prefs']));
 
-	/** Zork has had the console since the ITS egg last hatched: DDT getting it back, by quit or ^Z, hatches it. */
+	/** Zork has had the console since the ITS egg last hatched: DDT getting it back, by quit, SAVE or ^Z, hatches it. */
 	let zorked = false;
 	$effect(() => {
 		const all = pdp10.jobs;
