@@ -14,7 +14,8 @@ const BRITISH = [/^Daniel \((Premium|Enhanced)\)/, /^Microsoft (Ryan|Thomas) Onl
 const MALE = [/^(Aaron|Alex|Tom|Evan|Nathan|Lee|Rishi|Gordon)\b/, /^Microsoft (Andrew|Guy|Brian|Christopher|Eric|David|Mark|George)\b/, /^Google US English$/, /Male/];
 const FEMALE = [/^(Samantha|Ava|Allison|Zoe|Susan|Karen|Moira|Tessa|Fiona|Victoria|Catherine|Kathy|Nicky)\b/, /^Microsoft (Ava|Aria|Jenny|Emma|Zira|Hazel|Susan)\b/, /Female/];
 
-const NORMAL = { rate: 1, pitch: 1 };
+/** Each part's speed and pitch until the person moves them: the narrator a little quicker and higher. */
+const NORMAL = { you: { rate: 1, pitch: 1 }, narrator: { rate: 1.2, pitch: 1.15 } };
 
 /** Names to offer someone MUD has not met: none of them a word MUD knows, which it refuses. */
 const NAMES = { m: ['Corwen', 'Fenwick', 'Jasper', 'Pellam', 'Rowan', 'Tobias', 'Alaric', 'Hollis'], f: ['Elowen', 'Morwenna', 'Tamsin', 'Isolde', 'Bryony', 'Wendolyn', 'Ashling', 'Kestrel'] };
@@ -33,9 +34,9 @@ function best(ranks, not = '') {
 
 export class Cast {
 	/** @type {Part} */
-	you = $state({ name: '', ...NORMAL });
+	you = $state({ name: '', ...NORMAL.you });
 	/** @type {Part} */
-	narrator = $state({ name: '', ...NORMAL });
+	narrator = $state({ name: '', ...NORMAL.narrator });
 	/** The persona's sex, as the game asks it: 'm' or 'f'. Your default voice follows it. */
 	sex = $state('m');
 	/** The name MUD last let in, offered again; until there is one, a name from NAMES. */
@@ -48,8 +49,11 @@ export class Cast {
 		try {
 			const kept = JSON.parse(globalThis.localStorage?.getItem(this.#key) ?? 'null');
 			if (kept) {
-				this.you = { ...this.you, ...kept.you };
-				this.narrator = { ...this.narrator, ...kept.narrator };
+				// Before `moved`, every speed and pitch was kept, the old normal ones too: only the voices count.
+				for (const role of /** @type {Role[]} */ (['you', 'narrator'])) {
+					const part = kept[role] ?? {};
+					this[role] = { ...this[role], ...(kept.moved ? part : { name: part.name ?? '' }) };
+				}
 				if (kept.sex === 'f' || kept.sex === 'm') this.sex = kept.sex;
 				if (typeof kept.played === 'string') this.player = kept.played;
 			}
@@ -58,12 +62,20 @@ export class Cast {
 		}
 	}
 
+	/** Kept: the voices, and only the speeds and pitches moved off normal, so a new normal reaches the rest. */
 	keep() {
+		/** @param {Role} role */
+		const moved = (role) => Object.fromEntries(Object.entries(this[role]).filter(([k, v]) => k === 'name' || v !== NORMAL[role][/** @type {'rate' | 'pitch'} */ (k)]));
 		try {
-			globalThis.localStorage?.setItem(this.#key, JSON.stringify({ you: this.you, narrator: this.narrator, sex: this.sex, played: this.player }));
+			globalThis.localStorage?.setItem(this.#key, JSON.stringify({ moved: true, you: moved('you'), narrator: moved('narrator'), sex: this.sex, played: this.player }));
 		} catch {
 			/* Storage forbidden: until the page goes. */
 		}
+	}
+
+	/** A part's own normal speed and pitch. @param {Role} role */
+	normal(role) {
+		return NORMAL[role];
 	}
 
 	/** The narrator's default: a British voice, else the Machine Room's. */

@@ -31,6 +31,7 @@
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
 	import MudArrival from '../MudArrival.svelte';
+	import CastVoices from '../CastVoices.svelte';
 	import { Cast } from '../cast.svelte.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
@@ -637,7 +638,9 @@
 				><input type="checkbox" checked={pdp10.idleLogout} onchange={(e) => pdp10.setIdleLogout(e.currentTarget.checked)} /> GUNNER logs out an idle console</label
 			>
 		</p>
-		{#if pdp10.voice.speak}<div class="row"><VoicePicker /><VoiceTone /></div>{/if}
+		{#if pdp10.voice.speak}
+			{#if mine === 'mud'}<CastVoices {cast} />{:else}<div class="row"><VoicePicker /><VoiceTone /></div>{/if}
+		{/if}
 		{#if system === 'its' && pdp10.running && pdp10.told && pdp10.told !== pdp10.view}
 			<p class="note">
 				ITS still thinks the console is {VIEWS.find((v) => v.id === pdp10.told)?.label.toLowerCase()}.
@@ -794,6 +797,7 @@
 		{#if arrival}
 			<MudArrival
 				{cast}
+				tty={pdp10.voice}
 				message={arrivalMessage}
 				onenter={enter}
 				onskip={() => {
