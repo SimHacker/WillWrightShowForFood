@@ -873,6 +873,55 @@ Not on the cabinet yet: MDL long lines and Zork's long sessions are untested pas
 commands. Zork (`:zork`), MDL (`:mdl`, Muddle 56; Altmode evaluates), Haunt (`:haunt`) and the
 three programs on the page run.
 
+## MUD on a KA10, under TOPS-10
+
+Essex MUD (Trubshaw and Bartle, 1978–) ran on Essex University's DECsystem-10. Richard Bartle,
+asked which operating system: "It did run on a PDP-10, under TOPS-10. People have indeed got it
+working on emulators." Quentin Garnett built the 1986 sources on TOPS-10 7.04 on a simulated KS10
+([Building MUD 86 from source](https://www.quentin.org.uk/2018/12/08/building-mud-86-from-source/),
+[PDP-10/MUD1](https://github.com/PDP-10/MUD1)). Our machine is a KA10, so the question was
+whether MUD needs a KI10 or later. It runs on a KA10 with five changes, found by building it
+under SIMH's `pdp10-ka` with TOPS-10 6.03 (the KA10 packs `ka_dskb0`–`3` from `tops603ka.zip`,
+booted as [timereshared's quickstart](https://github.com/timereshared/dec-tops-10-simh-quickstart)
+does) and the Essex BCPL
+compiler 3H(103) from 1980 ([PDP-10/essex-bcpl](https://github.com/PDP-10/essex-bcpl)). A
+player can name a persona, choose a sex and password, and walk: the narrow road, the foothills,
+the rabbit. Not yet tried: two players at once (the message queues, `WAKE`/`HIBER`, `ENQ.`/`DEQ.`
+on the persona file), fights, and Valley, the second land behind the mist pass ("?VALLEY.EXE not
+found" is MUD running the next program, which we have not built).
+
+The KA10 dependencies, in the order the build met them:
+
+| What | Where | On a KA10 | Change |
+|---|---|---|---|
+| `FIX`, `FLTR` | `MUDLIB.BCL`, `fixd`/`floatd`, used by `random(n)` | opcodes 122 and 127 are KI10 instructions; the KA10 takes them as illegal UUOs, which `MBOOTS` reports as "Something amazingly magical has happened!" | `MULI`/`TSC`/`ASH` (truncating, as `FIX` does) and `FSC AC,233` |
+| `PAGE.` | the library's `NEWVEC` (`BCLSTO.BCP`, 1978) and MUD's own copy in `MUDLIB.BCL` | the UUO is for VM monitors; the default region grows down from page 377 | grow up from `.JBREL` with `CORE`, 8 pages above the stack, `SL` raised to the region |
+| high segment at 430000 | `DBASE.BCL` and `MUD.MIC`'s `/set:.high.:430000` | the KA10's high segment starts at 400000 (`%LNKRME`) | `JRST #400010`, `FL := #400000` |
+| `.PCJBI` | `MBOOTS.MAC`'s `PISYS.` | not in 6.03's `UUOSYM`; the call's failure is already ignored | `IFNDEF .PCJBI,<.PCJBI==-777>` |
+| `SSAVE` of a grown high segment | `MUDLIB.BCL`'s `load.data` | 6.03 saves as many high-segment words as the left half of `.JBHRL` says, and `CORE` does not change it, so the world (25,247 words above `DBADAT`) was saved as zero pages | set `.JBHRL`'s left half after the `CORE` |
+
+Two more are about the 1976 library and the opening hours, not the processor. `RFSLIB.REL` refers
+to `WSC.PA`, which is `WSC.PATH` (46) cut to six characters; `WSCPA.MAC` defines it. MUD keeps
+Essex's hours (`TXTHRS.GET`): Sunday all day, Saturday from 02:00, Monday until 07:00, and
+Tuesday to Friday 02:00–07:00, when the machine was free. The maintainer, the PPN MUD runs from, is let in at any hour and loads the
+database; players come after. So the simulated clock is booted on a Saturday.
+
+How it is built, in [tops10/](tops10/): `run.ini` boots 6.03 with the four RP03 packs, the DC10
+on telnet 10603 and SIMH's remote console on 10690. `t10.py` logs in on a DC10 line and types
+commands; `ptrbin.py` turns a text file into an image-binary paper tape (`PIP x=PTR:/H`), since the
+6.03 paper tape reader in ASCII mode stops at lines of about 150 characters; `taptext.py` reads a
+SIMH tape as text; `kasto.py` makes `KASTO.BCL` from `BCPL.tap`'s `BCLSTO.BCP`. `mud/` has the
+three MUD files with the changes above, under Bartle's licence. The steps: restore
+`mud86.tap` and `BCPL.tap`'s libraries with BACKUP, compile every module with `/o/s:40/x:1`
+(`/X:1` is the compiler's KA10 code), link `dbase,kasto,wscpa,dsk:bcplib/search` and MUD as
+`MUD.MIC`'s R2 step does, `run dbase`, then `run dsk:mud[100,100]` as the maintainer, which loads
+`MUD.DMP` and types `ssa`. Then `run mud`.
+
+What our KA10 needs to run it: the DEC relocation pair for a non-ITS monitor (the `none` pager
+from the switch rung), the DC10 on device 240 for more than one terminal, the RP10 booting a
+TOPS-10 pack, and a way to put files on the packs. 256K words is enough: with the world loaded,
+MUD's shared high segment is 59,487 words, and a player's low segment was 8K (`.JBREL` 17777).
+
 ## Phases
 
 0. **36-bit hygiene.** Fix the `& wmask` masks in [turing.ts](src/plugins/turing.ts) and test the

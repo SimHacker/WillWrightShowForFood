@@ -1,0 +1,184 @@
+;Copyright (C) 1980 by
+;Roy Trubshaw, Richard Bartle & Brian Mallett,
+;Essex University, Colchester. CO4 3SQ.
+;
+;	This software is furnished on the understanding that
+;it may be used and or copied only with the inclusion of this
+;notice.  No title or ownership of this software is hereby
+;transferred. The information in this software is subject to
+;change without notice. No responsibility is assumed for the
+;use or reliability of this software.
+ 
+	TITLE	BCPL
+	TWOSEG	400K
+ 
+	SEARCH UUOSYM
+	IFNDEF .PCJBI,<.PCJBI==-777>	;6.03: no cross-job interrupts, PISYS. fails
+
+	CODE1==617022
+	CODE2==13731
+	CODE3==26262
+ 
+	JRST	.BCPL.##	; CATCH FALL THROUGH
+..BCPL::TDZA	1,	1
+	SETO	1,	0	; SET UP CCL VALUE
+	MOVEM	1,	%CCL##	;Store it.
+	MOVEM	0,	%CALLNM##	;Save name of this game...
+	CAIN	.SGPPN,	75	;Frig for 7.001 monitor - get 75 instead of ppn
+	MOVE	.SGPPN,	77	;Real ppn is in 77 (part of lookup block)
+	MOVEM	.SGPPN,	MAINTA##	;Save as maintainer's ppn
+	MOVEM	.SGPPN,	PATHPP	;Save for assigning MUD:
+	CAIN	.SGDEV,	75	;Same palaver for device now
+	MOVE	.SGDEV,	75	;Device is 1st entry in lookup block
+	SKIPN		.SGDEV	;Did he give a disc?
+	MOVEI	.SGDEV,	'DSK'	;No so assume dsk...
+	MOVEM	.SGDEV,	DISC	;stow away...
+	MOVEM	.SGDEV,	PATHDV	;...again.
+	came	.sgdev,	[	sixbit	/dsk/	]
+	camn	.sgdev,	[	sixbit	/all/	]
+	jrst		past
+	camn	.sgdev,	[	sixbit	/lib/	]
+	jrst		past
+	movei	2,	4
+lop:	move	1,	[	xwd	3,	loc]
+	jobstr	1,
+	jrst		past
+	move	1,	loc
+	jumpe	1,	over
+	camn	1,	addr+1
+	jrst		past
+	movem	1,	addr(2)
+	addi	2,	3
+	jrst		lop
+over:	sos		2
+	hrli	1,	@2
+	hrri	1,	addr
+	struuo	1,
+	trn
+past:	hrri	1,	pathbk
+	hrli	1,	12
+	path.	1,
+	trn
+	RESET
+	setz	1,
+	setuwp	1,
+	halt
+	SKIPE		74
+	JRST	[	OUTSTR	[	ASCIZ	/
+If you think I'll let you DDT me you've another think coming, squire...
+/				]
+			JRST	@.
+			EXIT
+		]
+	movei	1,	imrtrp
+	movem	1,	.jbapr
+	movei	1,	ap.pov+ap.ilm+ap.nxm+ap.par
+	aprenb	1,	0
+	moveI 1,vec
+	piini.	1,0
+	trn
+	movei 1,swint
+	movem 1,vec+4
+	movei 1,imrtrp
+	movem 1,vec+10
+	move 1,[ ps.fon+ps.fac+args]
+	pisys.	1,0
+	trn
+	move 1,[ ps.fon+ps.fac+args1]
+	pisys.  1,0
+	trn
+	skipn		esxwd##
+	jrst		ripple
+	movei	1,	2
+	hrli	1,	3
+	movei	2,	2036
+	seto	3,
+	trmno.	3,
+	trn
+	setz	4,
+	trmop.	1,
+	trn
+	movei	2,	2003
+	trmop.	1,
+	trn
+ripple:	JRST		400010	;Start ripple through
+swint:	movem	1,	sumadd
+	hrrz	1,	status
+	cain	1,	code1
+	jrst		cone
+	caie	1,	code2
+	cain	1,	code3
+	jrst		ctwo
+wally:	setzm		half
+okok:	move	1,	sumadd
+	debrk.
+	halt
+cone:	setom		half
+	jrst		okok
+ctwo:	skipn		half
+	jrst		wally
+	caie	1,	code2
+	jrst		nice
+	skipe		maint##
+	jrst		[	outstr	[asciz	/
+Someone has just tried to do something magical to you nastily.
+/					]
+				jrst wally
+			]
+	outstr [asciz /
+Someone has done something magical to you, nastily...
+/ ]
+	exit
+	halt
+nice:	outstr [asciz /
+Someone has done something magical to you, nicely...
+/]
+	setom	ctcflg##
+	jrst	wally
+
+imrtrp:	movei	1,	imrext
+	movem	1,	.jbapr
+	outstr	[asciz	/
+Something amazingly magical has happened!
+/]
+	skipe		magic##
+	jrst		imrext
+	setom		magic##
+	jsp	14,	@resetgame##
+	subi	16,	2
+imrext:	exit	1,
+ 
+reloc
+ 
+sumadd:	block 1
+half:	0
+vec:	block 4
+new:	0
+old:	0
+flags:	0
+status:	0
+new1:	0
+old1:	0
+flags1:	0
+stats1:	0
+ 
+args: 	.pcjbi
+	xwd 4,0
+	xwd 2,0
+args1:	.pciuu
+	xwd 10,0
+	xwd 2,0
+ 
+pathbk:	-5
+	0
+	sixbit /MUD/
+	0
+pathdv:	exp 0, 0, 0
+pathpp:	exp 0, 0, 0, 0
+addr:	.fssrc
+disc::	block 1
+	0
+	0
+	block	^d21			;should be enough for most searchlists...
+loc:	exp -1,0,0
+	END	..BCPL
