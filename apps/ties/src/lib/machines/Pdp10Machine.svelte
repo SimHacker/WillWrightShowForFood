@@ -69,6 +69,17 @@
 	const atMonitor = $derived(!!ask && AT_MONITOR.includes(ask.id));
 	/** Each program node's open, by program id; the Outline keeps it until the scene changes. @type {Record<string, boolean | undefined>} */
 	const opens = $state({});
+	/** What to type, open; undefined leaves it as the person last had it. */
+	let programsOpen = $state(/** @type {boolean | undefined} */ (undefined));
+	// A program's page opens what to type for it on every visit, whatever was closed before.
+	$effect.pre(() => {
+		if (tape) return;
+		const m = mine;
+		untrack(() => {
+			opens[m] = true;
+			programsOpen = true;
+		});
+	});
 	/** Where the person is: in the game, or at TOPS-10's monitor after it. */
 	const scene = $derived(playing || (!!ask && IN_GAME.includes(ask.id)) ? 'game' : mine === 'mud' && atMonitor ? 'monitor' : '');
 	// At the monitor, the game's node closes and the monitor's opens; back in, the other way.
@@ -742,6 +753,7 @@
 		hint="{SYSTEM_NAMES[system]}'s programs and lines to type into them; a button types its line on the console"
 		summary={PROGRAMS.find((p) => p.id === mine)?.title}
 		opened={!tape}
+		bind:open={programsOpen}
 	>
 		{#if system === 'its'}<div class="row keys"><Pinnable {bar} id="altmode" /><Pinnable {bar} id="ctrl-z" /><Pinnable {bar} id="ctrl-g" /></div>{/if}
 		{#each programs as p (p.id)}
