@@ -63,6 +63,7 @@
 
 	$effect(() => {
 		pdp10.voice.cast = mine === 'mud' ? cast : null;
+		pdp10.voice.says = program?.says ?? null;
 	});
 	$effect(() => {
 		const id = ask?.id;

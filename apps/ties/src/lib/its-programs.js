@@ -26,8 +26,9 @@
  * expression, on the end of what has printed; the first that matches is said under the paper.
  * `id` names the prompt, for `play` and MUD's arrival (MudArrival.svelte).
  * `play`: the prompt at which the person is in the game; the compass and the words wait for it.
+ * `says`: short words said in full when the line you typed is read aloud (tty-voice.svelte.js `sayLine`).
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -37,6 +38,37 @@ export const COMPASS = [
 	['SW', 'sw', 'Southwest'], ['S', 's', 'South'], ['SE', 'se', 'Southeast'],
 	['UP', 'u', 'Up'], ['DOWN', 'd', 'Down'], ['OUT', 'out', 'Out'], ['IN', 'in', 'In']
 ].map(([label, word, title]) => ({ label, keys: `${word}\r`, title: title ? `Go ${title.toLowerCase()}` : 'Look around again', area: label.toLowerCase() }));
+
+/** The directions as they are typed and as they are said. */
+const DIRECTIONS = { n: 'north', s: 'south', e: 'east', w: 'west', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest', u: 'up', d: 'down' };
+
+/**
+ * MUD's short words, said in full when your voice reads what you typed: its own synonyms, from
+ * TXTMTN.GET's `syn` list and TXTBTM.GET's verbs.
+ */
+const MUD_SAYS = {
+	...DIRECTIONS,
+	o: 'out',
+	i: 'inventory',
+	l: 'look',
+	h: 'help',
+	q: 'quit',
+	k: 'kill',
+	ki: 'kill',
+	b: 'back',
+	ex: 'exorcise',
+	diag: 'diagnose',
+	da: 'when',
+	pn: 'pronouns',
+	pns: 'pronouns',
+	res: 'resurrect',
+	hrs: 'hours',
+	sen: 'tell',
+	att: 'attach',
+	det: 'detach',
+	awho: 'auto who',
+	qwho: 'quick who'
+};
 
 /** @param {string} text @param {string} title @returns {ItsLine} */
 const line = (text, title) => ({ label: text, keys: `${text}\r`, title });
@@ -169,6 +201,7 @@ export const PROGRAMS = [
 		compass: true,
 		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
 		baud: 9600,
+		says: { ...DIRECTIONS, i: 'inventory', l: 'look' },
 		asks: [{ id: 'command', when: '(^|\\n)>\\s*$', say: 'Zork waits at the >: type a sentence and press Return, like OPEN MAILBOX, or N to go north.' }],
 		see: [
 			{
@@ -250,6 +283,7 @@ export const PROGRAMS = [
 			{ id: 'monitor', when: '(^|\\n)\\.\\s*$', say: "MUD has stopped; this is TOPS-10's monitor at its dot. RUN MUD goes back in; K/F logs out." }
 		],
 		play: 'command',
+		says: MUD_SAYS,
 		see: [
 			{ label: 'MUD1 sources', url: 'https://github.com/PDP-10/MUD1', title: "The 1986 sources of MUD, released by Richard Bartle in 2020, which this build's are" },
 			{ label: "MIT's Zork", url: '/machine/games/zork/', title: "MIT's Zork in MDL on ITS, the game MUD's authors had played" }

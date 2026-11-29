@@ -30,6 +30,27 @@ export function pieces(text) {
 	return out;
 }
 
+/** Words after which the next is a direction: `go n` is said "go north". */
+const GOING = new Set(['go', 'move', 'walk', 'run']);
+
+/**
+ * A typed line as it is said: its first word, and the one after GO, in full from `says`, so N
+ * is said "north" and I "inventory"; the rest as typed, so SAY I AM HERE keeps its I.
+ * @param {string} line @param {Record<string, string> | null} says
+ */
+export function sayLine(line, says) {
+	if (!says) return line;
+	const words = line.split(/\s+/);
+	const say = (/** @type {number} */ i) => {
+		const full = says[words[i]?.toLowerCase()];
+		if (full) words[i] = full;
+	};
+	const first = words[0]?.toLowerCase();
+	say(0);
+	if (GOING.has(first)) say(1);
+	return words.join(' ');
+}
+
 /**
  * The page URL's `?speak`, as `?music` (bus-dance.svelte.js): true when it is there (`?speak`,
  * `?speak=on`), false for `?speak=0` or `?speak=off`, null when absent. For this visit only.
@@ -44,6 +65,8 @@ export class TtyVoice {
 	speak = $state(true);
 	/** A game's cast (cast.svelte.js): your line in your voice, the answer in the narrator's. Null: all in the Machine Room's. @type {import('./cast.svelte.js').Cast | null} */
 	cast = null;
+	/** The program's short words, said in full when the line you typed is read (`sayLine`). @type {Record<string, string> | null} */
+	says = null;
 	/** The words for an aria-live region; set anew each time, so the same words twice are read twice. */
 	announce = $state('');
 	#key;
@@ -154,7 +177,7 @@ export class TtyVoice {
 			.replace(/\s+\.$/, '')
 			.replace(/\s+/g, ' ')
 			.trim();
-		const command = this.#command;
+		const command = sayLine(this.#command, this.says);
 		this.#command = '';
 		if (!this.speak) return;
 		if (this.cast) {
