@@ -21,6 +21,31 @@ export class LanguageCard {
 	writing = false;
 	private prewrite = false;
 
+	/** The switches; `bytes()` is the RAM beside them. */
+	state(): { bank1Selected: boolean; readRam: boolean; writing: boolean; prewrite: boolean } {
+		return { bank1Selected: this.bank1Selected, readRam: this.readRam, writing: this.writing, prewrite: this.prewrite };
+	}
+
+	/** The 16K: bank 1, bank 2, then `$E000`–`$FFFF`. */
+	bytes(): Uint8Array {
+		const out = new Uint8Array(0x4000);
+		out.set(this.bank1, 0);
+		out.set(this.bank2, 0x1000);
+		out.set(this.high, 0x2000);
+		return out;
+	}
+
+	setState(s: { bank1Selected: boolean; readRam: boolean; writing: boolean; prewrite: boolean }, bytes: Uint8Array): void {
+		if (bytes.length !== 0x4000) throw new Error(`the saved language card is ${bytes.length} bytes; it has 16K`);
+		this.bank1.set(bytes.subarray(0, 0x1000));
+		this.bank2.set(bytes.subarray(0x1000, 0x2000));
+		this.high.set(bytes.subarray(0x2000));
+		this.bank1Selected = s.bank1Selected;
+		this.readRam = s.readRam;
+		this.writing = s.writing;
+		this.prewrite = s.prewrite;
+	}
+
 	/** `$C080`–`$C08F`. The card does not drive the data bus. */
 	touch(a: number): void {
 		const o = a & 0x0b;

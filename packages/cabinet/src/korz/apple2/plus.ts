@@ -36,6 +36,18 @@ export type Card = {
 
 export type VideoEvent = ScanMode & { cycle: number };
 
+export type Apple2PlusState = ScanMode & {
+	key: number;
+	speaker: number;
+	speakerClicks: number;
+	tape: number;
+	annunciators: number;
+	floating: number;
+	cycles: number;
+	expansion: number;
+	panel: number[];
+};
+
 const ROM_BYTES = 0x3000;
 /** The panel's first address and its length: `$C041`–`$C04F`, 120 bits. */
 export const PANEL_BASE = 0xc041;
@@ -97,6 +109,24 @@ export class Apple2Plus implements Bus {
 	constructor(rom: Uint8Array) {
 		if (rom.length !== ROM_BYTES) throw new Error(`Apple ][+ ROM is ${rom.length} bytes; the board takes ${ROM_BYTES}`);
 		this.rom = rom.slice();
+	}
+
+	/** The soft switches and the latches; `ram` is saved beside it. The cards save themselves. */
+	state(): Apple2PlusState {
+		const { key, graphics, mixed, page2, hires, speaker, speakerClicks, tape, annunciators, floating, cycles, expansion } = this;
+		return { key, graphics, mixed, page2, hires, speaker, speakerClicks, tape, annunciators, floating, cycles, expansion, panel: [...this.panel] };
+	}
+
+	/** Back to a saved moment: the speaker's and the tape's flips not yet taken are dropped, and the video log starts again there. */
+	setState(s: Apple2PlusState, ram: Uint8Array): void {
+		if (ram.length !== this.ram.length) throw new Error(`the saved RAM is ${ram.length} bytes; the board has ${this.ram.length}`);
+		this.ram.set(ram);
+		({ key: this.key, graphics: this.graphics, mixed: this.mixed, page2: this.page2, hires: this.hires, speaker: this.speaker } = s);
+		({ speakerClicks: this.speakerClicks, tape: this.tape, annunciators: this.annunciators, floating: this.floating, cycles: this.cycles, expansion: this.expansion } = s);
+		this.panel.set(s.panel.slice(0, PANEL_BYTES));
+		this.speakerLog = [];
+		this.tapeLog = [];
+		this.video.splice(0, this.video.length, { cycle: this.cycles, ...this.mode() });
 	}
 
 	/** The 16K RAM card in slot 0. Reads come from the motherboard ROM until a switch says otherwise. */

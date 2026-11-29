@@ -40,6 +40,19 @@ export class Videx implements Card {
 		this.chars = chars.slice();
 	}
 
+	/** The 6845's registers and the RAM window; `ram` is saved beside it. */
+	state(): { select: number; page: number; regs: number[] } {
+		return { select: this.select, page: this.page, regs: [...this.regs] };
+	}
+
+	setState(s: { select: number; page: number; regs: number[] }, ram: Uint8Array): void {
+		if (ram.length !== this.ram.length) throw new Error(`the saved Videx RAM is ${ram.length} bytes; the card has ${this.ram.length}`);
+		this.ram.set(ram);
+		this.regs.set(s.regs.slice(0, this.regs.length));
+		this.select = s.select;
+		this.page = s.page;
+	}
+
 	readSwitch(offset: number): number | null {
 		this.page = (offset >> 2) & 3;
 		if ((offset & 1) === 0) return null;

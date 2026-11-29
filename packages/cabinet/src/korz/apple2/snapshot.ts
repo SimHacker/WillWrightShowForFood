@@ -1,0 +1,96 @@
+import { parse } from "yaml";
+import type { M6502, M6502State } from "../../m6502/m6502.js";
+import { MemoryStore } from "../../save/store.js";
+import { toYaml } from "../../save/yaml.js";
+import { Korz6502 } from "../m6502.js";
+import type { DiskII, DiskIIState } from "./disk2.js";
+import type { Apple2Plus, Apple2PlusState } from "./plus.js";
+import type { Videx } from "./videx.js";
+
+export type AppleSnapshot = {
+	format: "snapshot";
+	version: 1;
+	id: string;
+	requires: { cpu: "6502"; machine: "apple2plus" };
+	cycles: number;
+};
+
+/** What an Apple shows a snapshot: the board, its 6502, and the cards it has. */
+export type AppleBox = { board: Apple2Plus; cpu: M6502; disk: DiskII | null; videx: Videx | null };
+
+const CPU = "cpus/6502/state.yml";
+const BOARD = "board/state.yml";
+const RAM = "board/ram.bin";
+const LANGUAGE = "devices/language/state.yml";
+const LANGUAGE_RAM = "devices/language/ram.bin";
+const DISK = "devices/disk2/state.yml";
+const VIDEX = "devices/videx/state.yml";
+const VIDEX_RAM = "devices/videx/ram.bin";
+const disk = (n: number): { dos: string; nibbles: string } => ({ dos: `devices/disk2/drive${n}.dsk`, nibbles: `devices/disk2/drive${n}.nib` });
+const loadedDrives = (s: DiskIIState): number[] => s.drives.flatMap((d, i) => (d.loaded ? [i + 1] : []));
+
+/**
+ * Save an Apple between instructions: the 6502, the board's RAM and switches, the language
+ * card, the Disk II with both disks as they are now, and the Videx. The ROMs are not saved;
+ * loading wants a board built with the same ones.
+ */
+export function saveApple(store: MemoryStore, box: AppleBox, id: string): void {
+	const { board, cpu } = box;
+	const snap: AppleSnapshot = { format: "snapshot", version: 1, id, requires: { cpu: "6502", machine: "apple2plus" }, cycles: board.cycles };
+	store.put("SNAPSHOT.yml", toYaml(snap));
+	store.put(CPU, toYaml(cpu.state()));
+	store.put(BOARD, toYaml(board.state()));
+	store.put(RAM, board.ram);
+	if (board.language) {
+		store.put(LANGUAGE, toYaml(board.language.state()));
+		store.put(LANGUAGE_RAM, board.language.bytes());
+	}
+	if (box.disk) {
+		const { state, images } = box.disk.state();
+		store.put(DISK, toYaml(state));
+		const drives = loadedDrives(state);
+		images.forEach((image, i) => {
+			store.put(disk(drives[i]!).dos, image.dos);
+			store.put(disk(drives[i]!).nibbles, image.tracks);
+		});
+	}
+	if (box.videx) {
+		store.put(VIDEX, toYaml(box.videx.state()));
+		store.put(VIDEX_RAM, box.videx.ram);
+	}
+}
+
+const need = (store: MemoryStore, path: string): Uint8Array => {
+	const bytes = store.get(path);
+	if (!bytes) throw new Error(`snapshot has no ${path}`);
+	return bytes;
+};
+
+/** Load into an Apple built the same way: the same ROMs, and a card wherever the snapshot has one. */
+export function loadApple(store: MemoryStore, box: AppleBox): AppleSnapshot {
+	const { board, cpu } = box;
+	const snap = parse(store.text("SNAPSHOT.yml")) as AppleSnapshot;
+	if (snap?.format !== "snapshot" || snap.version !== 1 || snap.requires?.machine !== "apple2plus") throw new Error("not an Apple ][+ snapshot");
+	const cpuState = parse(store.text(CPU)) as M6502State;
+	const boardState = parse(store.text(BOARD)) as Apple2PlusState;
+	const ram = need(store, RAM);
+	const language = store.has(LANGUAGE) ? { state: parse(store.text(LANGUAGE)), bytes: need(store, LANGUAGE_RAM) } : null;
+	if (language && !board.language) throw new Error("the snapshot has a language card; this board doesn't");
+	let diskState: DiskIIState | null = null;
+	const images: { dos: Uint8Array; tracks: Uint8Array }[] = [];
+	if (store.has(DISK)) {
+		if (!box.disk) throw new Error("the snapshot has a Disk II; this board doesn't");
+		diskState = parse(store.text(DISK)) as DiskIIState;
+		for (const n of loadedDrives(diskState)) images.push({ dos: need(store, disk(n).dos), tracks: need(store, disk(n).nibbles) });
+	}
+	const videx = store.has(VIDEX) ? { state: parse(store.text(VIDEX)), ram: need(store, VIDEX_RAM) } : null;
+	if (videx && !box.videx) throw new Error("the snapshot has a Videx; this board doesn't");
+
+	board.setState(boardState, ram);
+	if (language) board.language!.setState(language.state, language.bytes);
+	if (diskState) box.disk!.setState(diskState, images);
+	if (videx) box.videx!.setState(videx.state, videx.ram);
+	cpu.restore(cpuState);
+	if (cpu instanceof Korz6502) cpu.compiler?.flush();
+	return snap;
+}

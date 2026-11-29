@@ -158,6 +158,17 @@ interface Drive {
 	dirty: boolean;
 }
 
+export type DiskIIState = {
+	drive: number;
+	motor: boolean;
+	spinDown: number;
+	q7: boolean;
+	latch: number;
+	bus: number;
+	skip: number;
+	drives: { loaded: boolean; order: Order; arm: number; phase: number; head: number; protected: boolean; dirty: boolean; trackLengths: number[] }[];
+};
+
 const emptyDrive = (): Drive => ({
 	dos: null,
 	tracks: [],
@@ -204,6 +215,57 @@ export class DiskII implements Card {
 		slot.head = 0;
 		slot.protected = opened.twoImg?.locked ?? false;
 		slot.dirty = false;
+	}
+
+	/**
+	 * The controller and both drives. Each drive's disk is saved twice: `dos`, its sectors in DOS
+	 * order as last flushed, and `tracks`, the nibbles as they are now, every track one after
+	 * the other with `trackLengths` to cut them apart. The nibbles are what the head reads, so a
+	 * track a program wrote in its own format comes back as it was.
+	 */
+	state(): { state: DiskIIState; images: { dos: Uint8Array; tracks: Uint8Array }[] } {
+		const images: { dos: Uint8Array; tracks: Uint8Array }[] = [];
+		const drives = this.drives.map((d) => {
+			const lengths = d.tracks.map((t) => t.length);
+			if (d.dos) {
+				const tracks = new Uint8Array(lengths.reduce((a, b) => a + b, 0));
+				let at = 0;
+				for (const t of d.tracks) {
+					tracks.set(t, at);
+					at += t.length;
+				}
+				images.push({ dos: d.dos.slice(), tracks });
+			}
+			return { loaded: !!d.dos, order: d.order, arm: d.arm, phase: d.phase, head: d.head, protected: d.protected, dirty: d.dirty, trackLengths: lengths };
+		});
+		const { drive, motor, spinDown, q7, latch, bus, skip } = this;
+		return { state: { drive, motor, spinDown, q7, latch, bus, skip, drives }, images };
+	}
+
+	/** `images` are the loaded drives' in order, as `state` gave them. */
+	setState(s: DiskIIState, images: { dos: Uint8Array; tracks: Uint8Array }[]): void {
+		const loaded = s.drives.filter((d) => d.loaded).length;
+		if (images.length !== loaded) throw new Error(`the Disk II state has ${loaded} disks and ${images.length} images`);
+		let next = 0;
+		s.drives.slice(0, 2).forEach((d, i) => {
+			const slot = this.drives[i]!;
+			Object.assign(slot, emptyDrive());
+			if (d.loaded) {
+				const image = images[next++]!;
+				if (image.dos.length !== IMAGE_140K) throw new Error(`drive ${i + 1}'s saved disk is ${image.dos.length} bytes`);
+				slot.dos = image.dos.slice();
+				let at = 0;
+				slot.tracks = d.trackLengths.map((n) => image.tracks.slice(at, (at += n)));
+				if (at !== image.tracks.length) throw new Error(`drive ${i + 1}'s saved tracks don't add up`);
+			}
+			slot.order = d.order;
+			slot.arm = d.arm;
+			slot.phase = d.phase;
+			slot.head = d.head;
+			slot.protected = d.protected;
+			slot.dirty = d.dirty;
+		});
+		({ drive: this.drive, motor: this.motor, spinDown: this.spinDown, q7: this.q7, latch: this.latch, bus: this.bus, skip: this.skip } = s);
 	}
 
 	/** The write-protect tab on drive 1 or 2. */
