@@ -1,5 +1,5 @@
-# Screen angel for text adventures on the Apple ][: Infocom's Zork I, II and III, and next the
-# Scott Adams adventures. One angel for all of them: it reads the screen's text, knows the game
+# Screen angel for text adventures on the Apple ][: Infocom's Zork I, II and III, and Scott
+# Adams's adventures. One angel for all of them: it reads the screen's text, knows the game
 # by its banner, and keeps it until another game's banner shows or the Apple reboots. Each game
 # has its own buttons: a compass rose of the directions its parser knows, LOOK in the middle,
 # a few commands used all the time, and for Zork I, where most people start, every verb it has.
@@ -27,6 +27,33 @@ looks:
   # above keep the commands already typed.
   - id: prompt
     text: "^>[^\\n]*\\s*(?![\\s\\S])"
+  # Scott Adams's: the menus, the letter from Scott Adams, the restore question, the disk's other
+  # side, and his prompt, each the last text on the screen.
+  - id: sa-menu            # a SAGA disk's menu: the adventure, or another game's demo
+    text: "SELECTION (NUMBER\\?|->)\\s*(?![\\s\\S])"
+  - id: sa-which           # a text disk's menu of five games
+    text: "WHICH PROGRAM \\(A-E\\)\\?"
+  - id: sa-flip            # SAGA's FLIP DISK OVER AND HIT RETURN, SAGA+'s Flip DISK and HIT RETURN
+    text: "(FLIP|Flip) DISK(ETTE)?( OVER)? (AND|and) HIT RETURN"
+  # Some ask on the hi-res screen instead, in a box at the bottom of a picture, cut from
+  # microM8's 560x192 frame: Questprobe's "Flip Disk Over and Hit Return.", Claymorgue's
+  # "TURN DISK OVER and press..... Any Key".
+  - id: sa-flip-box
+    png: looks/saga-flip-box.png
+    at: [42, 172]
+    tolerance: 0.05
+  - id: sa-turn-disk
+    png: looks/saga-turn-disk.png
+    at: [30, 165]
+    tolerance: 0.05
+  - id: sa-page            # SAGA+ says <HIT RETURN>; Spider-Man's backup notice, PRESS ANY KEY
+    text: "(<?HIT RETURN>?[!.]?|PRESS ANY KEY TO CONTINUE[.!]*)\\s*(?![\\s\\S])"
+  - id: sa-restore
+    text: "RESTORE PREVIOUSLY\\s+SAVED GAME\\?[ N]*\\s*(?![\\s\\S])"
+  - id: sa-voice           # a SAGA disk asks where a Votrax is
+    text: "SLOT FOR VOICE OUTPUT\\s*\\([^)]*\\)\\s*\\?\\s*(?![\\s\\S])"
+  - id: sa-prompt          # SAGA+ asks "OK, I want you to" or "<name>, I want you to"
+    text: "(WHAT SHALL I DO\\?|I want you to)[^\\n]*\\s*(?![\\s\\S])"
 
 states:
   - id: loading
@@ -43,6 +70,63 @@ states:
     when: more
     say: The screen is full and there is more to read. Press More, or any key, to see the rest.
     moves: [More]
+
+  - id: sa-menu
+    when: sa-menu
+    say: The disk's menu. The page picks the adventure; the other numbers are demos of other games.
+    moves: [Play the Adventure]
+    auto: Play the Adventure
+
+  - id: sa-which
+    when: sa-which
+    say: Five games on this disk, A to E, as the menu lists them. Press one, or type its letter.
+    moves: [Game A, Game B, Game C, Game D, Game E]
+
+  - id: sa-flip
+    when: sa-flip
+    say: The game wants the disk's other side. The page turns it over.
+    moves: [Turn the Disk Over]
+    auto: Turn the Disk Over
+
+  - id: sa-flip-box
+    when: sa-flip-box
+    say: The picture asks for the disk's other side. The page turns it over.
+    moves: [Turn the Disk Over]
+    auto: Turn the Disk Over
+
+  - id: sa-turn-disk
+    when: sa-turn-disk
+    say: The picture asks for the disk's other side. The page turns it over.
+    moves: [Turn the Disk Over]
+    auto: Turn the Disk Over
+
+  - id: sa-page
+    when: sa-page
+    unless: sa-flip
+    say: A page of the letter from Scott Adams, or of how to play. The page turns the pages.
+    moves: [Next Page]
+    probe: { keys: "\r", every: 2 }
+
+  - id: sa-restore
+    when: sa-restore
+    say: The game asks whether to go back to a saved game. The page starts a new one.
+    moves: [A New Game]
+    # A text disk asks while it is still loading the game and drops the keys, so N again; a
+    # SAGA disk wants Return after it.
+    probe: { keys: "N\r", every: 3 }
+
+  - id: sa-voice
+    when: sa-voice
+    say: The game asks which slot a Votrax speech card is in. The page answers none.
+    moves: [No Voice Card]
+    auto: No Voice Card
+
+  - id: sa-playing
+    when: sa-prompt
+    say: >-
+      The game is waiting for a command. Two words: a verb and a noun, GET
+      LAMP, GO CAVE. Type one on the Apple, or press the buttons: a direction to walk there, LOOK
+      in the middle, and the game's other words below.
 
   - id: playing
     when: prompt
@@ -470,6 +554,54 @@ zork-words:
 # zork-words: end
 
 games:
+  # Every Scott Adams game on these disks: known by the disk, or by his prompt. His parser takes
+  # a verb and a noun, three letters of each; the directions are the six he knows.
+  - id: scott-adams
+    title: "Scott Adams's Adventures"
+    when: sa-prompt
+    disks:
+      - collection/scott-adams/adventures-1-5.dsk
+      - collection/scott-adams/adventures-6-12.dsk
+      - collection/scott-adams/saga-1-adventureland-v2.0-4am.dsk
+      - collection/scott-adams/saga-1-adventureland-disk-2.dsk
+      - collection/scott-adams/saga-2-pirate-adventure-4am.dsk
+      - collection/scott-adams/saga-2-pirate-adventure-disk-2.dsk
+      - collection/scott-adams/saga-5-the-count-4am.dsk
+      - collection/scott-adams/the-count-side-b.dsk
+      - collection/scott-adams/claymorgue-french-touch-side-1.dsk
+      - collection/scott-adams/claymorgue-french-touch-side-2.dsk
+      - collection/scott-adams/questprobe-1-hulk-4am.dsk
+      - collection/scott-adams/questprobe-1-hulk-disk-2.dsk
+      - collection/scott-adams/questprobe-2-spider-man-side-a.dsk
+      - collection/scott-adams/questprobe-2-spider-man-side-b.dsk
+      - collection/scott-adams/questprobe-3-fantastic-four-side-a.dsk
+      - collection/scott-adams/questprobe-3-fantastic-four-side-b.dsk
+      - collection/scott-adams/buckaroo-banzai-side-a.dsk
+      - collection/scott-adams/buckaroo-banzai-side-b.dsk
+    # Alone, a direction is a letter: NORTH is read as a verb ("I DON'T KNOW HOW TO NORTH").
+    compass: { n: N, s: S, e: E, w: W, up: U, down: D }
+    center: LOOK
+    about: scott-adams
+    groups:
+      - label: Often
+        open: true
+        words:
+          - { word: INVENTORY, tip: What you carry }
+          - { word: SCORE, tip: How many treasures are stored }
+          - { word: HELP, tip: A hint, sometimes }
+          - { word: GET, then: true }
+          - { word: DROP, then: true }
+          - { word: GO, then: true, tip: "Go into something: GO CAVE, GO HOLE" }
+          - { word: CLIMB, then: true }
+          - { word: OPEN, then: true }
+          - { word: READ, then: true }
+          - { word: LIGHT, then: true }
+          - { word: UNLIGHT, then: true }
+          - { word: SAY, then: true, tip: A magic word }
+      - label: The game
+        words:
+          - { word: SAVE GAME, tip: Save to a disk; the game asks for one }
+          - { word: QUIT, tip: Stop the game }
   - id: zork-i
     title: "Zork I: The Great Underground Empire"
     when: zork-i

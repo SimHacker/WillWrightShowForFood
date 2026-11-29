@@ -136,6 +136,81 @@ apps:
       - label: "More"
         keys: " "
 
+  - id: scott-adams
+    title: "Scott Adams's Adventures"
+    path: games/scott-adams
+    description: "Scott Adams's adventures for Adventure International, two-word commands: the text games 1 to 12 from two menu disks, then the SAGA games with pictures, Claymorgue, Questprobe and Buckaroo Banzai. Each start reaches its game's prompt by itself: the page picks the game from the menu, turns the letter's pages, starts a new game and turns the disk over."
+    tags: { publisher: adventure-international, year: 1978, by: scott-adams }
+    drives: 1
+    speed: 100
+    # Each start was booted on microM8 to its prompt (WHAT SHALL I DO?, or SAGA+'s I want you to).
+    # A two-sided game's other side goes in for Turn the Disk Over: The Count's by default, the
+    # start's own by its `use`.
+    disks:
+      text-1-5: { file: collection/scott-adams/adventures-1-5.dsk, label: "Adventures 1-5: Adventureland, Pirate Adventure, Mission Impossible, Voodoo Castle, The Count" }
+      text-6-12: { file: collection/scott-adams/adventures-6-12.dsk, label: "Adventures 6-12: Strange Odyssey, Mystery Fun House, Pyramid of Doom, Ghost Town, The Golden Voyage" }
+      adventureland: { file: collection/scott-adams/saga-1-adventureland-v2.0-4am.dsk, label: "SAGA 1: Adventureland, side A" }
+      adventureland-b: { file: collection/scott-adams/saga-1-adventureland-disk-2.dsk, label: "SAGA 1: Adventureland, side B" }
+      pirate: { file: collection/scott-adams/saga-2-pirate-adventure-4am.dsk, label: "SAGA 2: Pirate Adventure, side A" }
+      pirate-b: { file: collection/scott-adams/saga-2-pirate-adventure-disk-2.dsk, label: "SAGA 2: Pirate Adventure, side B" }
+      count: { file: collection/scott-adams/saga-5-the-count-4am.dsk, label: "SAGA 5: The Count, side A" }
+      count-b: { file: collection/scott-adams/the-count-side-b.dsk, label: "SAGA 5: The Count, side B" }
+      claymorgue: { file: collection/scott-adams/claymorgue-french-touch-side-1.dsk, label: "SAGA 13: Sorcerer of Claymorgue Castle, side A" }
+      claymorgue-b: { file: collection/scott-adams/claymorgue-french-touch-side-2.dsk, label: "SAGA 13: Sorcerer of Claymorgue Castle, side B" }
+      hulk: { file: collection/scott-adams/questprobe-1-hulk-4am.dsk, label: "Questprobe 1: The Hulk, side A" }
+      hulk-b: { file: collection/scott-adams/questprobe-1-hulk-disk-2.dsk, label: "Questprobe 1: The Hulk, side B" }
+      spider-man: { file: collection/scott-adams/questprobe-2-spider-man-side-a.dsk, label: "Questprobe 2: Spider-Man, side A" }
+      spider-man-b: { file: collection/scott-adams/questprobe-2-spider-man-side-b.dsk, label: "Questprobe 2: Spider-Man, side B" }
+      fantastic-four: { file: collection/scott-adams/questprobe-3-fantastic-four-side-a.dsk, label: "Questprobe 3: The Fantastic Four, side A" }
+      fantastic-four-b: { file: collection/scott-adams/questprobe-3-fantastic-four-side-b.dsk, label: "Questprobe 3: The Fantastic Four, side B" }
+      buckaroo: { file: collection/scott-adams/buckaroo-banzai-side-a.dsk, label: "The Adventures of Buckaroo Banzai, side A" }
+      buckaroo-b: { file: collection/scott-adams/buckaroo-banzai-side-b.dsk, label: "The Adventures of Buckaroo Banzai, side B" }
+    starts:
+      - { label: "1 Adventureland", drives: [text-1-5], pick: "Game A" }
+      - { label: "2 Pirate Adventure", drives: [text-1-5], pick: "Game B" }
+      - { label: "3 Mission Impossible", drives: [text-1-5], pick: "Game C" }
+      - { label: "4 Voodoo Castle", drives: [text-1-5], pick: "Game E" }
+      - { label: "5 The Count", drives: [text-1-5], pick: "Game D" }
+      - { label: "6 Strange Odyssey", drives: [text-6-12], pick: "Game A" }
+      - { label: "7 Mystery Fun House", drives: [text-6-12], pick: "Game B" }
+      - { label: "8 Pyramid of Doom", drives: [text-6-12], pick: "Game C" }
+      - { label: "9 Ghost Town", drives: [text-6-12], pick: "Game D" }
+      - { label: "12 The Golden Voyage", drives: [text-6-12], pick: "Game E" }
+      - { label: "13 Sorcerer of Claymorgue Castle", drives: [claymorgue], use: { count-b: claymorgue-b } }
+      - { label: "Adventureland, with pictures", drives: [adventureland], use: { count-b: adventureland-b } }
+      - { label: "Pirate Adventure, with pictures", drives: [pirate], use: { count-b: pirate-b } }
+      - { label: "The Count, with pictures", drives: [count] }
+      - { label: "Questprobe 1: The Hulk", drives: [hulk], use: { count-b: hulk-b } }
+      - { label: "Questprobe 2: Spider-Man", drives: [spider-man], use: { count-b: spider-man-b } }
+      - { label: "Questprobe 3: The Fantastic Four", drives: [fantastic-four], use: { count-b: fantastic-four-b } }
+      - { label: "Buckaroo Banzai", drives: [buckaroo], use: { count-b: buckaroo-b } }
+    angel: packages/cabinet/angels/text-adventures/ANGEL.yml
+    about: scott-adams
+    actions:
+      - label: "Play the Adventure"
+        prompt: "SELECTION NUMBER?"
+        keys: "1"
+      - label: "Game A"
+        prompt: "WHICH PROGRAM (A-E)?"
+        keys: "A"
+      - { label: "Game B", keys: "B" }
+      - { label: "Game C", keys: "C" }
+      - { label: "Game D", keys: "D" }
+      - { label: "Game E", keys: "E" }
+      - label: "Next Page"
+        prompt: "HIT RETURN"
+        keys: "\r"
+      - label: "A New Game"
+        prompt: "WANT TO RESTORE PREVIOUSLY SAVED GAME?"
+        keys: "N\r"
+      - label: "No Voice Card"
+        prompt: "SLOT FOR VOICE OUTPUT (CR=NONE,1-7) ?"
+        keys: "\r"
+      - label: "Turn the Disk Over"
+        prompt: "FLIP DISK OVER AND HIT RETURN"
+        insert: { drive1: count-b }
+        keys: "\r"
+
   - id: hopkins-forth
     title: Don Hopkins's ProDOS Forth
     path: languages/don-hopkins-prodos-forth

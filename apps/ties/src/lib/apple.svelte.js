@@ -38,6 +38,8 @@ class AppleEngine {
 	about = $state('');
 	/** The app's own About (APPS.yml `about`), shown while the angel is closed or knows no game. */
 	appAbout = $state('');
+	/** The move the start booted wants made wherever it is offered (APPS.yml start `pick`): the menu's game. */
+	pick = '';
 
 	get engines() {
 		return ENGINES;

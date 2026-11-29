@@ -40,8 +40,8 @@ const urlSpeak = () => {
 };
 
 export class TtyVoice {
-	/** On: read aloud. Kept under `key`. */
-	speak = $state(false);
+	/** On: read aloud, until the person turns it off. Kept under `key`. */
+	speak = $state(true);
 	/** The words for an aria-live region; set anew each time, so the same words twice are read twice. */
 	announce = $state('');
 	#key;
@@ -65,7 +65,7 @@ export class TtyVoice {
 	constructor(key) {
 		this.#key = key;
 		try {
-			this.speak = globalThis.localStorage?.getItem(key) === '1';
+			this.speak = (globalThis.localStorage?.getItem(key) ?? '1') === '1';
 		} catch {
 			/* Storage forbidden: silent. */
 		}

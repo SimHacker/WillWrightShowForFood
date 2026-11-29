@@ -12,7 +12,7 @@ const gameOf = (a: Angel): string | undefined => a.game?.id;
 
 async function textAngel(): Promise<Angel> {
 	const spec = parseAngel(readFileSync(yml, "utf8"));
-	return new Angel(spec, await loadLooks(spec.looks, () => Promise.reject(new Error("no pictures here"))));
+	return new Angel(spec, await loadLooks(spec.looks, async (png) => new Uint8Array(readFileSync(join(dirname(yml), png)))));
 }
 
 // Zork I's first screen on the 40-column Apple, as the text page holds it.
@@ -107,7 +107,7 @@ test("the angel sees [MORE] and the 80-column question", async () => {
 
 test("every Zork has a rose and LOOK; Zork I has every verb", async () => {
 	const a = await textAngel();
-	for (const g of a.spec.games ?? []) {
+	for (const g of zorks(a)) {
 		for (const p of ["n", "s", "e", "w", "up", "down", "in", "out"] as const) assert.ok(g.compass?.[p], `${g.id} goes ${p}`);
 		assert.equal(g.center, "LOOK");
 	}
@@ -121,5 +121,19 @@ test("every Zork has a rose and LOOK; Zork I has every verb", async () => {
 
 test("every Zork names the page's About Zork", async () => {
 	const a = await textAngel();
-	for (const g of a.spec.games ?? []) assert.equal(g.about, "zork", g.id);
+	for (const g of zorks(a)) assert.equal(g.about, "zork", g.id);
 });
+
+test("Scott Adams's games name their own About and go every way", async () => {
+	const a = await textAngel();
+	const sa = a.spec.games?.find((g) => g.id === "scott-adams");
+	assert.equal(sa?.about, "scott-adams");
+	for (const p of ["n", "s", "e", "w", "up", "down"] as const) assert.match(commandSpec(sa?.compass?.[p] ?? "").word, /^[NSEWUD]$/, `scott-adams goes ${p} by its letter`);
+	const screen = ["I'M IN A FOREST.", "<---------------------------------->", "TELL ME WHAT TO DO", "WHAT SHALL I DO? "];
+	assert.deepEqual(finishedLines(sa!, screen), ["I'M IN A FOREST.", "", "TELL ME WHAT TO DO"], "a divider is not read");
+	assert.deepEqual(finishedLines(sa!, ["TREES.", "^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ", "WHAT SHALL I DO?"]), ["TREES.", ""], "nor SAGA's");
+});
+
+function zorks(a: Awaited<ReturnType<typeof textAngel>>) {
+	return (a.spec.games ?? []).filter((g) => g.id.startsWith("zork"));
+}

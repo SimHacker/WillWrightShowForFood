@@ -222,11 +222,6 @@ disks:
     bytes: 143360
     sha1: 8acdad69cf88304bee58813f80db5177efa7a932
     source: "disk images/collections/4am collection/saga5thecount4amcrack/00playable.dsk"
-  - file: collection/scott-adams/saga-6-strange-odyssey-4am.dsk
-    title: "Strange Odyssey (SAGA, graphics)"
-    bytes: 143360
-    sha1: 813336ff19643aa0cb2fc9e48b8ce7e20d7a2912
-    source: "disk images/collections/4am collection/saga6strangeodyssey4amcrack/00playable.dsk"
   - file: collection/scott-adams/adventures-1-5.dsk
     title: "Scott Adams Adventures 1-5 (text)"
     bytes: 143360
@@ -239,26 +234,6 @@ disks:
     sha1: d2ad7b8d8d441a1d352dfe5f256a31db5a0100eb
     source: "disk images/games/s/scott adams adventures. 6-12.dsk"
     note: "a menu: A Strange Odyssey, B Mystery Fun House, C Pyramid of Doom, D Ghost Town, E Golden Voyage. Savage Island 1 and 2 (10, 11) are not on it"
-  - file: collection/scott-adams/mission-impossible-1981.dsk
-    title: "Mission Impossible (1981)"
-    bytes: 143360
-    sha1: 6501cce083dff1d886812703cba508c820bec694
-    source: "disk images/games/m/mission impossible (1981)(adventure international).dsk"
-  - file: collection/scott-adams/voodoo-castle-1980.dsk
-    title: "Voodoo Castle (1980)"
-    bytes: 143360
-    sha1: 10885c566d30a06c53786c223474a7875286eaaa
-    source: "disk images/games/a/adventure 4 - voodoo castle (1980)(adventure international).dsk"
-  - file: collection/scott-adams/claymorgue-disk-1.dsk
-    title: "Sorcerer of Claymorgue Castle, disk 1"
-    bytes: 143360
-    sha1: 3e1996c07b079a415d6a5668b97f2ffe71582919
-    source: "disk images/games/s/sorcerer of claymorgue castle (1981)(adventure international)(disk 1 of 2)[cr zapman].dsk"
-  - file: collection/scott-adams/claymorgue-disk-2.dsk
-    title: "Sorcerer of Claymorgue Castle, disk 2"
-    bytes: 143360
-    sha1: 551cd659e58485e8a9098acc0fab65cd13d5118f
-    source: "disk images/games/s/sorcerer of claymorgue castle (1981)(adventure international)(disk 2 of 2)[cr zapman].dsk"
   - file: collection/scott-adams/questprobe-1-hulk-4am.dsk
     title: "Questprobe 1: The Hulk"
     bytes: 143360
@@ -405,27 +380,40 @@ disks:
     bytes: 143360
     sha1: 9e002f72a2d877cc6568a37b8f843f26aef4cd2c
     source: "disk images/collections/internet_archive/300_fooblitzky.dsk"
-  - file: collection/scott-adams/the-count-side-a.dsk
-    title: "The Count (French Touch), side A"
-    bytes: 143360
-    sha1: 06f604b394bca09e72f30baf73924c2aeb7d2b18
-    source: "disk images/collections/french touch/avril-mai (2) 2013/boite jeux 2/the count -a.dsk"
   - file: collection/scott-adams/the-count-side-b.dsk
     title: "The Count, side B"
     bytes: 143360
     sha1: 163a4ae69bbcf5c878883f402d3d85b2111ec110
     source: "disk images/collections/french touch/avril-mai (2) 2013/boite jeux 2/the count -b.dsk"
-    note: "the side 4am's side A asks for when it says FLIP DISK OVER; with it, the game reaches its restore prompt"
-  - file: collection/scott-adams/questprobe-1-hulk-disk-1.dsk
-    title: "Questprobe 1: The Hulk (1981), disk 1"
-    bytes: 143360
-    sha1: 3cbb0d2d9564884f2212781117f1912872a9fb28
-    source: "disk images/games/h/hulk, the (1981)(scott adams)(disk 1 of 2)[cr syndicate - whip].dsk"
+    note: "the side B for 4am's side A, which says FLIP DISK OVER; with it the game plays"
   - file: collection/scott-adams/questprobe-1-hulk-disk-2.dsk
     title: "Questprobe 1: The Hulk (1981), disk 2"
     bytes: 143360
     sha1: 9c7d8601a4b9718f68d1cac11789b84c65bff399
     source: "disk images/games/h/hulk, the (1981)(scott adams)(disk 2 of 2)[cr syndicate - whip].dsk"
+    note: "the side B for 4am's Hulk, whose picture says Flip Disk Over; with it the game plays"
+  - file: collection/scott-adams/saga-1-adventureland-disk-2.dsk
+    title: "SAGA 1: Adventureland, disk 2"
+    bytes: 143360
+    sha1: 445efebc392b1037db000db40ad591f65b07994f
+    source: "disk images/games/compilations/zzz-unk-[compil3] scott adams & saga 1 & adventureland (disk 2 of 2).dsk"
+    note: "the side B for 4am's Adventureland v2.0, which has no side B of its own; with it the game plays"
+  - file: collection/scott-adams/saga-2-pirate-adventure-disk-2.dsk
+    title: "SAGA 2: Pirate Adventure, disk 2"
+    bytes: 143360
+    sha1: 7d59a2c55e1277ab48cdfb75bc1dffb078c17399
+    source: "disk images/games/compilations/zzz-unk-[compil3] scott adams & saga 2 & pirate adventure (disk 2 of 2).dsk"
+    note: "the side B for 4am's Pirate Adventure, which has no side B of its own; with it the game plays"
+  - file: collection/scott-adams/claymorgue-french-touch-side-1.dsk
+    title: "Sorcerer of Claymorgue Castle (French Touch), side 1"
+    bytes: 143360
+    sha1: 7a56a3e241d2830779b956cb0dacddc1e36a1222
+    source: "disk images/collections/french touch/février-mars 2012/hackerforce/cracks us/sorcererintheclaymorguecastle_s1.dsk"
+  - file: collection/scott-adams/claymorgue-french-touch-side-2.dsk
+    title: "Sorcerer of Claymorgue Castle (French Touch), side 2"
+    bytes: 143360
+    sha1: a868000792849b0836cdfda770fe024b3e7bbd7c
+    source: "disk images/collections/french touch/février-mars 2012/hackerforce/cracks us/sorcererintheclaymorguecastle_s2.dsk"
   - file: collection/infocom/hitchhikers-guide-r47-4am.dsk
     bytes: 143360
     sha1: 45801bb88572f1060adf3d9e114ea33ed1085992

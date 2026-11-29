@@ -145,7 +145,7 @@ export class BusDance {
 		this.#engine = engine;
 		this.#key = `dance-${key}`;
 		const asked = urlMusic();
-		const on = asked ?? kept(ON) === true;
+		const on = asked ?? kept(ON) !== false;
 		const was = kept(this.#key);
 		if (STYLES.some((s) => s.id === was?.style)) this.style = this.#dance.style = was.style;
 		if (TEMPOS.includes(was?.bpm)) this.#bpm = was.bpm;

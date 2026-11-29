@@ -73,6 +73,7 @@
 		const s = app.starts[i];
 		if (!s) return;
 		started = i;
+		apple.pick = s.pick ?? '';
 		if (apple.id === 'microm8' && apple.phase !== 'idle' && apple.profile !== profile) {
 			sessionStorage.setItem(STARTING, `${app.id}#${i}`);
 			location.reload();

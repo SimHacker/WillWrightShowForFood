@@ -21,6 +21,8 @@ export interface AppStart {
 	drives: string[];
 	/** Disks to use instead of the ones the actions name, after this start: { house: rob-house }. */
 	use?: Record<string, string>;
+	/** An action the screen angel makes by itself wherever its state offers it: a menu disk's game. */
+	pick?: string;
 }
 
 export interface AppAction {
@@ -98,6 +100,7 @@ export function appEntries(catalog: { apps?: AppleApp[] }, disks: { disks?: { fi
 				need(from, `start ${s.label}`);
 				need(to, `start ${s.label}`);
 			}
+			if (s.pick && !app.actions?.some((a) => a.label === s.pick)) problems.push(`${app.id}: start ${s.label} picks no action ${s.pick}`);
 		}
 		for (const a of app.actions ?? []) {
 			for (const [drive, id] of Object.entries(a.insert ?? {})) {

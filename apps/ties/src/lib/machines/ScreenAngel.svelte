@@ -34,8 +34,8 @@
 	/** The requests under the field: open unless closed last time. */
 	let requestsOpen = $state(globalThis.localStorage?.getItem(REQUESTS) !== 'closed');
 	const GUIDE = 'screen-angel-guide';
-	/** The game's guide, last in the angel: closed unless opened last time. */
-	let guideOpen = $state(globalThis.localStorage?.getItem(GUIDE) === 'open');
+	/** The game's guide, last in the angel: open unless closed last time. */
+	let guideOpen = $state(globalThis.localStorage?.getItem(GUIDE) !== 'closed');
 	const LOCKED = 'Keys go to the field below the screen. Turn the screen angel off to type here.';
 
 	let on = $state(true);
@@ -103,6 +103,9 @@
 		if (on) for (const text of lines) say(text);
 	}
 
+	/** The move made by itself in `s`: its own, or the one the start picked, if `s` offers it. @param {StateSpec | null} s */
+	const autoOf = (s) => s?.auto ?? (apple.pick && s?.moves?.includes(apple.pick) ? apple.pick : undefined);
+
 	/** The game moved to `s`: follow it, whether or not the angel is on. @param {StateSpec} s */
 	function track(s) {
 		state = s;
@@ -145,9 +148,10 @@
 		if (game) listen(rows);
 		held = seconds - angel.since;
 		if (!on) return;
-		if (state?.auto && !autoDone && seconds - angel.since >= 1) {
+		const auto = autoOf(state);
+		if (auto && !autoDone && seconds - angel.since >= 1) {
 			autoDone = true;
-			move(state.auto);
+			move(auto);
 		}
 		const keys = angel.probe(seconds);
 		if (keys) apple.type(keys);
@@ -183,8 +187,9 @@
 
 	/** @param {string[]} rows */
 	function listen(rows) {
-		// Booting, the screen is the text page's leftovers (rows of inverse @), not the game's words.
-		if (!game || !state || state.id === 'loading') return;
+		// Booting, the screen is the text page's leftovers (rows of inverse @), not the game's words;
+		// a menu or letter the page answers by itself (auto, probe) goes by unread.
+		if (!game || !state || state.id === 'loading' || autoOf(state) || state.probe) return;
 		const done = finishedLines(game, rows);
 		let fresh = newLines(heard, done);
 		const last = rows.findLast((r) => r.trim()) ?? '';

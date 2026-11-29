@@ -88,6 +88,8 @@ export const BAUDS = [
 	{ baud: 2400, label: '2400 baud', title: '240 characters a second' },
 	{ baud: 9600, label: '9600 baud', title: "960 characters a second, a glass terminal's fastest" }
 ];
+/** A program prints at this until the person picks a baud: the boot before it prints Instant. */
+const FIRST_BAUD = 9600;
 /** @typedef {'paper' | 'glass' | 'display'} View */
 export const VIEWS = /** @type {{ id: View, label: string, title: string }[]} */ ([
 	{ id: 'paper', label: 'Paper', title: 'A printing teletype: everything printed stays on the paper, to scroll back through' },
@@ -214,7 +216,7 @@ class Pdp10 {
 		const boot = runs.boot === 'tape' || runs.boot === 'tops10' ? runs.boot : 'its';
 		const login = String(values.login ?? 'guest').replace(/[^A-Za-z0-9]/g, '').slice(0, 6) || 'guest';
 		const program = programFor(String(runs.program ?? 'ddt'));
-		this.#programBaud = program?.baud && !keptBaudChoice() ? program.baud : 0;
+		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
 		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));
 		/** @type {{ keys?: string, wait?: string, idle?: number, phase?: string }[]} */
