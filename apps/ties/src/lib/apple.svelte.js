@@ -34,6 +34,10 @@ class AppleEngine {
 	#hush = false;
 	/** The screen angel's field while it talks for the player: the screen's focus goes there. @type {HTMLInputElement | null} */
 	chat = $state(null);
+	/** The About (game-about.js) of the game the screen angel sees running, by id; '' for none. */
+	about = $state('');
+	/** The app's own About (APPS.yml `about`), shown while the angel is closed or knows no game. */
+	appAbout = $state('');
 
 	get engines() {
 		return ENGINES;

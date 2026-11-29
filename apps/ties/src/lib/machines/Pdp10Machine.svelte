@@ -148,6 +148,7 @@
 		if (!s) return;
 		e.preventDefault();
 		pdp10.type(s);
+		toBottom();
 	}
 
 	/** @param {ClipboardEvent} e */
@@ -156,11 +157,13 @@
 		if (!text) return;
 		e.preventDefault();
 		pdp10.type(text.replace(/\r?\n/g, '\r'));
+		toBottom();
 	}
 
 	/** @param {string} keys */
 	function send(keys) {
 		pdp10.type(keys);
+		toBottom();
 		paper?.focus({ preventScroll: true });
 	}
 
@@ -168,7 +171,14 @@
 	function sendLine(line) {
 		if (line.steps) pdp10.typeSteps(line.steps);
 		else pdp10.type(line.keys ?? '');
+		toBottom();
 		paper?.focus({ preventScroll: true });
+	}
+
+	/** Typing on the paper brings it back to the line being typed on, and it follows again. */
+	function toBottom() {
+		following = true;
+		if (paper) paper.scrollTop = paper.scrollHeight;
 	}
 
 	/** A soundtrack button: the dance on, in this style. @param {import('@wwsff/cabinet/dance').Style} style */
@@ -623,7 +633,7 @@
 {/snippet}
 
 {#snippet prefsNode()}
-	<Outline id="pdp10-prefs" move={moveNode} title="Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
+	<Outline id="pdp10-prefs" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
 		<PagePrefs {bar} keys={PREF_KEYS} />
 		<p class="note">
 			<label title={GRUE_TIP}><input type="checkbox" checked={grue.warned} onchange={() => grue.toggle()} /> Ignore Warning</label>
@@ -821,14 +831,14 @@
 		max-width: 100%;
 		overflow-wrap: anywhere;
 	}
-	/* A game's compass, laid out as one: the eight points round LOOK, up and down beside. */
+	/* A game's compass, laid out as one: the eight points round LOOK; up and out above, down and in below, beside. */
 	.rose {
 		display: inline-grid;
-		grid-template-columns: repeat(3, 4.2em) 1em 4.6em;
+		grid-template-columns: repeat(3, 4.2em) 1em repeat(2, 4.6em);
 		grid-template-areas:
-			'nw n ne . up'
-			'w look e . .'
-			'sw s se . down';
+			'nw n ne . up out'
+			'w look e . . .'
+			'sw s se . down in';
 		gap: 0.25em;
 		margin: 0.4em 0;
 	}

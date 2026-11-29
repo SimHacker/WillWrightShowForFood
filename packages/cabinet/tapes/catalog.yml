@@ -21,12 +21,12 @@ entries:
     was: [symelec]
   - id: lp370
     title: Light Pen Test
-    path: devices/light-pen-test
+    path: diagnostics/light-pen-test
     order: 1
     description: "Type 370 light pen test, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
     tags: { year: 1964, by: c-stein, publisher: dec }
     runs: { program: lp370 }
-    was: [lp370]
+    was: [lp370, devices/light-pen-test]
   - id: duel
     title: DUEL
     path: games/duel

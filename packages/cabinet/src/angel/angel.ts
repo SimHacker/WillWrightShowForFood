@@ -176,6 +176,38 @@ export function placeOf(game: GameSpec, rows: string[]): string | undefined {
 	return undefined;
 }
 
+/**
+ * The lines of a game's screen that are done, to be read aloud: every row but the game's status
+ * line (a row `where` matches) and the last row with text, which is the prompt, the command being
+ * typed, or a line still printing.
+ */
+export function finishedLines(game: GameSpec, rows: string[]): string[] {
+	const where = game.where ? new RegExp(game.where) : null;
+	const text = rows.filter((row) => !where?.test(row));
+	let last = text.length - 1;
+	while (last >= 0 && !text[last]?.trim()) last--;
+	return text.slice(0, Math.max(last, 0));
+}
+
+/**
+ * The lines of `now` not in `before`, the finished lines of the last look: the screen has
+ * scrolled up by however many lines are new, so the longest end of `before` that `now` starts
+ * with is what was there already, if it has some text: blank lines alone match anything. A
+ * cleared screen keeps nothing, and all of it is new.
+ */
+export function newLines(before: string[], now: string[]): string[] {
+	for (let kept = Math.min(before.length, now.length); kept > 0; kept--) {
+		let same = true;
+		let text = false;
+		for (let i = 0; i < kept && same; i++) {
+			same = before[before.length - kept + i] === now[i];
+			text ||= !!now[i]?.trim();
+		}
+		if (same && text) return now.slice(kept);
+	}
+	return now;
+}
+
 const list = (v: string | string[] | undefined): string[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
 /**

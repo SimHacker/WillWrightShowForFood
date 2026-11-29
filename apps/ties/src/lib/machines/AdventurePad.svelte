@@ -73,9 +73,9 @@
 			{#each SIDE as p (p)}
 				{@const c = game.compass?.[p]}
 				{#if c}
-					<button aria-label="Go {NAMES[p]}" title={tip(c)} onclick={() => press(c)}>{SHORT[p]}</button>
+					<button style:grid-area={p} aria-label="Go {NAMES[p]}" title={tip(c)} onclick={() => press(c)}>{SHORT[p]}</button>
 				{:else}
-					<span class="none" aria-hidden="true"></span>
+					<span class="none" style:grid-area={p} aria-hidden="true"></span>
 				{/if}
 			{/each}
 		</div>
@@ -134,10 +134,15 @@
 		grid-auto-rows: 2.2rem;
 		gap: 0.25rem;
 	}
+	/* Level with the rose's top and bottom rows: up and out above, down and in below. */
 	.side {
 		display: grid;
 		grid-template-columns: repeat(2, 3.6rem);
-		grid-auto-rows: 2.2rem;
+		grid-template-rows: repeat(3, 2.2rem);
+		grid-template-areas:
+			'up out'
+			'. .'
+			'down in';
 		gap: 0.25rem;
 	}
 	.rose button,

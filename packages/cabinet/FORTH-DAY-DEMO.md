@@ -226,7 +226,7 @@ test the light pen, but everything has a demo, so Play Demo takes it through the
 
 I actually had to use this to find bugs in the emulator. It was fortunate that DEC had this
 program to help you see whether your light pen was busted.
-([Light pen test](https://hyperties.org/machine/devices/light-pen-test/),
+([Light pen test](https://hyperties.org/machine/diagnostics/light-pen-test/),
 [GUIDE-LIGHTPEN.md](reference/GUIDE-LIGHTPEN.md), [the 1964 manual](reference/DIGITAL-7-78-M_370LightPenDiag_Apr64.pdf))
 
 ## The Ultimate Machine

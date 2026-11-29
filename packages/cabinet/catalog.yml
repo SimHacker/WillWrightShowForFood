@@ -28,7 +28,7 @@ folders:
   - { path: games/infocom, title: Infocom }
   - { path: languages, title: Languages, order: 2 }
   - { path: applications, title: Applications, order: 3 }
-  - { path: devices, title: Devices, order: 4, description: "The PDP-7's light pen, and devices built on the PDP-7 for this cabinet, drawn and driven by Forth." }
+  - { path: devices, title: Devices, order: 4, description: "Devices built on the PDP-7 for this cabinet, drawn and driven by Forth and worked with the light pen." }
   - { path: systems, title: Operating Systems, order: 5 }
   - { path: diagnostics, title: Diagnostics, order: 7, description: "Test programs that run on a bare machine and say by how they stop whether it passed." }
   # Saved filters: folders whose children are whatever matches.

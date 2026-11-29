@@ -28,7 +28,7 @@ function node(raw, fallbackId) {
 const parsed = /** @type {any} */ (load(creditsYaml));
 
 /** The About tree. */
-export const credits = node({ ...parsed, id: 'about', name: 'About' }, 'about');
+export const credits = node({ ...parsed, id: 'about', name: 'About Machine Room' }, 'about');
 
 /** Every node of `n`'s tree with the outline nodes above it, top down. @param {CreditNode} n @param {string[]} above @param {(id: string) => string} outlineId */
 export function flatten(n, above, outlineId) {

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { Angel, commandKeys, commandSpec, loadLooks, parseAngel, placeOf } from "./angel.js";
+import { Angel, commandKeys, commandSpec, finishedLines, loadLooks, newLines, parseAngel, placeOf } from "./angel.js";
 
 const cabinet = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const yml = join(cabinet, "angels/text-adventures/ANGEL.yml");
@@ -77,6 +77,21 @@ test("the > prompt is the last line with text, whatever has been typed after it,
 	const wide = (s: string) => s.padEnd(80);
 	assert.equal(await at(Array.from({ length: 24 }, (_, i) => wide(i === 0 ? status : i === 3 ? ">TAKE ALL" : ""))), "playing", "80 columns, rows padded");
 	assert.equal(await at(screen(status, ">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A")), "loading", "the game is still printing");
+});
+
+test("the lines to read: the game's own, less its status line and the line being typed", async () => {
+	const zork = (await textAngel()).spec.games!.find((g) => g.id === "zork-i")!;
+	const first = finishedLines(zork, [...ZORK_I, "", ""]);
+	assert.equal(first[0], "ZORK I: THE GREAT UNDERGROUND EMPIRE", "the status line is not read");
+	assert.equal(first.at(-1), "", "the prompt is not read");
+	assert.ok(first.includes("THERE IS A SMALL MAILBOX HERE."));
+	assert.deepEqual(finishedLines(zork, [...ZORK_I.slice(0, -1), ">OPEN MAI"]), first, "a command half typed is not read");
+
+	const answered = [...ZORK_I.slice(2, -1), ">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A", "LEAFLET.", "", ">"];
+	assert.deepEqual(newLines(first, finishedLines(zork, [ZORK_I[0]!, ...answered])), [">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A", "LEAFLET.", ""]);
+	assert.deepEqual(newLines(first, first), [], "the same screen again: nothing new");
+	assert.deepEqual(newLines(first, ["", "WEST OF HOUSE"]), ["", "WEST OF HOUSE"], "a cleared screen is all new");
+	assert.deepEqual(newLines(["A", "B"], ["A", "B", "C"]), ["C"], "a screen filling down, not yet scrolling");
 });
 
 test("the angel sees [MORE] and the 80-column question", async () => {

@@ -149,6 +149,10 @@
 	const facetNames = $derived(Object.keys(allFacets).sort());
 	const counts = $derived(catalog.facets(found));
 
+	/** A folder holding one thing is that thing: no one opens a folder to find a single entry. */
+	/** @param {CatalogNode} node @returns {CatalogNode} */
+	const alone = (node) => (!node.entry && node.children.length === 1 ? alone(/** @type {CatalogNode} */ (node.children[0])) : node);
+
 	/** The tree with only the branches that hold a found entry. */
 	/** @param {CatalogNode} node @returns {CatalogNode | undefined} */
 	function prune(node) {
@@ -278,7 +282,7 @@
 		<h2 class="section">Everything</h2>
 	{/if}
 	<ul class="contents">
-		{#each node.children as child (child.path + (child.link ? '@' : ''))}
+		{#each node.children.map(alone) as child (child.path + (child.link ? '@' : ''))}
 			<li>
 				{@render link(child)}
 				{#if child.entry?.description ?? child.folder?.description}
@@ -289,7 +293,8 @@
 	</ul>
 {/snippet}
 
-{#snippet branch(/** @type {CatalogNode} */ node)}
+{#snippet branch(/** @type {CatalogNode} */ folder)}
+	{@const node = alone(folder)}
 	{#if node.entry}
 		<li>{@render link(node)}</li>
 	{:else}

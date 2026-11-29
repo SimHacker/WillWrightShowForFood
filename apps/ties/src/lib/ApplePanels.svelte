@@ -15,6 +15,8 @@
 	import Outline from './Outline.svelte';
 	import PagePrefs from './PagePrefs.svelte';
 	import AboutPanel from './AboutPanel.svelte';
+	import GameAbout from './GameAbout.svelte';
+	import { ABOUT } from './game-about.js';
 	import Pinnable from './Pinnable.svelte';
 	import { toolbar } from './toolbar.svelte.js';
 
@@ -32,7 +34,7 @@
 	 * the game wants, the game, its disks and sound,
 	 * the dance, then what is under the lid. A person can drag them into another order, kept here.
 	 */
-	const ORDER = ['apple-viewer', 'apple-angel', 'apple-play', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-prefs', 'apple-about'];
+	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-prefs', 'apple-about'];
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -70,6 +72,18 @@
 
 	// The controls this outline owns, offered to the toolbar; MicroM8 offers the screen's.
 	const bar = toolbar('apple');
+	/** The About of the game the screen angel sees running, or the app's own (game-about.js). */
+	const gameAbout = $derived(ABOUT[apple.about || apple.appAbout]);
+	$effect(() => {
+		if (gameAbout) return bar.offer(`about-${gameAbout.id}`, gameAbout.title, gamePanel, 'panel', ['apple-game']);
+	});
+	// The grue watches the screen whether or not the screen angel's node is open.
+	$effect(() => {
+		const watch = setInterval(() => {
+			if (apple.phase === 'running') grue.saw(apple.text());
+		}, 500);
+		return () => clearInterval(watch);
+	});
 	$effect(() => {
 		const off = [bar.offer('volume', "the speaker's volume", volume, 'control', ['apple-sound']), bar.offer('engine', 'the emulator', engineMenu, 'control', ['apple-korz'])];
 		if (apple.korz) off.push(bar.offer('tape', 'Hear the tape', tape, 'control', ['apple-sound']));
@@ -96,7 +110,7 @@
 	const disksSummary = $derived(apple.drives.map((name, d) => `${d + 1}: ${name ? labelOf(name) : 'empty'}`).join(' · '));
 	const memSummary = $derived(!apple.korz ? 'inside microM8' : running ? 'hex, the 6502 code, the trace' : notRunning);
 	/** @type {Record<string, () => ReturnType<import('svelte').Snippet>>} */
-	const NODES = $derived({ 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
+	const NODES = $derived({ 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
 {#snippet prompts(compact = false)}
@@ -259,6 +273,16 @@
 	{/if}
 {/snippet}
 
+{#snippet gamePanel()}{#if gameAbout}<GameAbout about={gameAbout} />{/if}{/snippet}
+
+{#snippet gameNode()}
+	{#if gameAbout}
+		<Outline id="apple-game" move={moveNode} title={gameAbout.title} hint="Its history, where it came from, and songs about it; each link opens in the viewer" opened pin={{ bar, id: `about-${gameAbout.id}` }}>
+			{@render bar.controls.get(`about-${gameAbout.id}`)?.render(false)}
+		</Outline>
+	{/if}
+{/snippet}
+
 {#snippet playNode()}
 	{#if play}
 		<Outline id="apple-play" move={moveNode} title={playTitle} hint="What the game is played with: its starts, its moves and its characters" opened>
@@ -361,7 +385,7 @@
 {/snippet}
 
 {#snippet prefsNode()}
-	<Outline id="apple-prefs" move={moveNode} title="Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
+	<Outline id="apple-prefs" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
 		<PagePrefs {bar} keys={PREF_KEYS} kept="your saved music seeds" />
 		<p class="note">
 			<label title={GRUE_TIP}><input type="checkbox" checked={grue.warned} onchange={() => grue.toggle()} /> Ignore Warning</label>

@@ -2,7 +2,8 @@
 // prints is gathered until it pauses, then announced to screen readers and, with Speak on,
 // read aloud in the site's voice (voice.svelte.js). Output that comes in bursts is read in turn,
 // all of it; typing cuts the reading off, since the person has moved on. The echo of what the
-// person typed is not read back; they heard it as they typed. While a page types a boot for the
+// person types is skipped as it prints, so half a word is never read; the line they typed is
+// read when they press Return, then the machine's answer. While a page types a boot for the
 // person, only what prints after its last step is read.
 
 import { currentVoice, tone } from './voice.svelte.js';
@@ -15,7 +16,7 @@ const MOST = 6000;
 const PIECE = 240;
 
 /** Text in pieces of whole sentences, each at most PIECE long unless one sentence is longer. @param {string} text */
-function pieces(text) {
+export function pieces(text) {
 	const out = [];
 	let cur = '';
 	for (const s of text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) ?? [text]) {
@@ -46,6 +47,9 @@ export class TtyVoice {
 	#key;
 	#said = '';
 	#echo = '';
+	/** The line the person is typing, and the last one they finished with Return, to be read. */
+	#line = '';
+	#command = '';
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	#timer;
 	/** @type {any} */
@@ -81,9 +85,23 @@ export class TtyVoice {
 		if (on) this.#aloud('Speaking.');
 	}
 
-	/** Keys the person typed: their echo is skipped. @param {string} text */
-	typed(text) {
+	/**
+	 * Keys typed: their echo is skipped as it prints, so a word half typed is never read, and a
+	 * line the person typed is read when they press Return, before what the machine answers.
+	 * The page's own keys (`own` false, a boot's steps) are not read.
+	 * @param {string} text @param {boolean} [own]
+	 */
+	typed(text, own = true) {
 		this.#echo += text.replace(/[^\x20-\x7e]/g, '');
+		if (own)
+			for (const ch of text) {
+				if (ch === '\r' || ch === '\n') {
+					if (this.#line.trim()) this.#command = this.#line.trim();
+					this.#line = '';
+				} else if (ch === '\x7f' || ch === '\b') this.#line = this.#line.slice(0, -1);
+				else if (ch === '\x15') this.#line = '';
+				else if (ch >= ' ' && ch <= '~') this.#line += ch;
+			}
 		this.#cuts++;
 		this.#speech?.cancel();
 	}
@@ -129,11 +147,14 @@ export class TtyVoice {
 		if (!text) return;
 		this.announce = '';
 		requestAnimationFrame(() => (this.announce = text));
-		const spoken = text
+		const answer = text
 			.replace(/(^|\s)[*>]+(?=\s|$)/g, '$1')
 			.replace(/\s+\.$/, '')
 			.replace(/\s+/g, ' ')
 			.trim();
+		const command = this.#command;
+		this.#command = '';
+		const spoken = command ? `${command}${/[.!?]$/.test(command) ? '' : '.'} ${answer}`.trim() : answer;
 		if (this.speak && spoken) this.#aloud(spoken);
 	}
 
@@ -178,6 +199,8 @@ export class TtyVoice {
 		this.#cuts++;
 		this.#said = '';
 		this.#echo = '';
+		this.#line = '';
+		this.#command = '';
 		this.#speech?.cancel();
 	}
 

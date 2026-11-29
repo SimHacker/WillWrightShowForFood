@@ -474,7 +474,7 @@ class Pdp10 {
 			const keys = String(msg.keys);
 			this.#cue(() => {
 				this.voice.mark();
-				this.voice.typed(keys);
+				this.voice.typed(keys, false);
 			});
 		} else if (msg.type === 'dance') this.#danced(msg);
 		else if (msg.type === 'phase') {

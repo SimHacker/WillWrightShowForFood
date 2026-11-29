@@ -6,15 +6,11 @@
 	 * Turned off, the player has the machine and every move to themselves.
 	 */
 	import { onMount, tick } from 'svelte';
-	import { askKeys, fillNow, fillReply, placeOf } from '@wwsff/cabinet/angel';
+	import { askKeys, fillNow, fillReply, finishedLines, newLines, placeOf } from '@wwsff/cabinet/angel';
+	import { pieces } from '../tty-voice.svelte.js';
 	import { apple } from '../apple.svelte.js';
 	import { loadAngel } from '../angels.js';
 	import AdventurePad from './AdventurePad.svelte';
-	import { grue } from '../grue.svelte.js';
-	import { ABOUT } from '../game-about.js';
-	import GameAbout from '../GameAbout.svelte';
-	import Outline from '../Outline.svelte';
-	import { toolbar } from '../toolbar.svelte.js';
 	import VoicePicker from '../VoicePicker.svelte';
 	import VoiceTone from '../VoiceTone.svelte';
 	import { utterance } from '../voice.svelte.js';
@@ -63,11 +59,10 @@
 	let last = 0;
 	let autoDone = false;
 
-	/** The game's About (game-about.js), offered to the toolbar while the game is the one running. */
-	const gameAbout = $derived(game?.about ? ABOUT[game.about] : undefined);
-	const bar = toolbar('apple');
+	/** The game's About, for the outline's own node (ApplePanels) while the game is the one running. */
 	$effect(() => {
-		if (gameAbout) return bar.offer(`about-${gameAbout.id}`, gameAbout.title, aboutPanel, 'panel', ['apple-angel', 'apple-game']);
+		apple.about = game?.about ?? '';
+		return () => (apple.about = '');
 	});
 
 	const ask = $derived(on && !answered ? state?.ask : undefined);
@@ -140,18 +135,14 @@
 		}
 		last = seconds;
 		const rows = apple.text();
-		if (game) grue.saw(rows);
 		const next = angel.step(apple.picture, seconds, rows, apple.drives?.[0] ?? '');
 		if (next) (on ? enter : track)(next);
 		if (angel.game !== game) {
 			game = angel.game;
 			if (game && on) say(game.title);
 		}
-		const now = game ? placeOf(game, rows) : undefined;
-		if (now !== place) {
-			place = now;
-			if (now && on) say(now);
-		}
+		place = game ? placeOf(game, rows) : undefined;
+		if (game) listen(rows);
 		held = seconds - angel.since;
 		if (!on) return;
 		if (state?.auto && !autoDone && seconds - angel.since >= 1) {
@@ -160,6 +151,48 @@
 		}
 		const keys = angel.probe(seconds);
 		if (keys) apple.type(keys);
+	}
+
+	// The game's text, read as it comes, as the PDP-10's paper is: each new finished line, the
+	// person's command (its > line) and the game's answer, once the screen is quiet.
+	/** The finished lines at the last look. @type {string[]} */
+	let heard = [];
+	/** The last row with text at the last look: the prompt, or the command being typed. */
+	let typing = '';
+	/** @type {string[]} */
+	let toRead = [];
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let quiet;
+
+	/** @param {string[]} rows */
+	function listen(rows) {
+		if (!game) return;
+		const done = finishedLines(game, rows);
+		let fresh = newLines(heard, done);
+		const last = rows.findLast((r) => r.trim()) ?? '';
+		// The same command answered the same way often enough leaves the screen as it was.
+		if (!fresh.length && last === '>' && /^>\S/.test(typing)) {
+			const at = done.findLastIndex((l) => l.startsWith('>'));
+			if (at >= 0) fresh = done.slice(at);
+		}
+		heard = done;
+		typing = last;
+		if (!fresh.length) return;
+		toRead.push(...fresh);
+		clearTimeout(quiet);
+		quiet = setTimeout(readOut, 600);
+	}
+
+	function readOut() {
+		const text = toRead
+			.map((l) => (l.startsWith('>') ? `${l.slice(1).trim()}.` : l))
+			.join(' ')
+			.replace(/\s+/g, ' ')
+			.replace(/^\.\s*|\s\.(?=\s|$)/g, ' ')
+			.trim();
+		toRead = [];
+		if (!on || !text) return;
+		for (const piece of pieces(text === text.toUpperCase() ? text.toLowerCase() : text)) say(piece);
 	}
 
 	/** @param {SubmitEvent} ev */
@@ -258,8 +291,6 @@
 	}}
 />
 
-{#snippet aboutPanel()}{#if gameAbout}<GameAbout about={gameAbout} />{/if}{/snippet}
-
 <section class="angel" aria-label="Screen angel">
 	<div class="bar">
 		<label><input type="checkbox" checked={on} onchange={(e) => setOn(e.currentTarget.checked)} /> Screen angel</label>
@@ -315,11 +346,6 @@
 		<p class="say">Off: the keyboard goes to the Apple; the moves that fit the screen are shown.</p>
 		{@render controls?.()}
 		{#if game}<AdventurePad {game} {place} />{/if}
-	{/if}
-	{#if gameAbout}
-		<Outline id="apple-game" title={gameAbout.title} hint="Its history, where it came from, and songs about it; each link opens in the viewer" opened pin={{ bar, id: `about-${gameAbout.id}` }}>
-			{@render bar.controls.get(`about-${gameAbout.id}`)?.render(false)}
-		</Outline>
 	{/if}
 	{#if failed}<p class="say failed">{failed}</p>{/if}
 	{#if guide}

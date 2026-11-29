@@ -31,7 +31,7 @@ export const COMPASS = [
 	['NW', 'nw', 'Northwest'], ['N', 'n', 'North'], ['NE', 'ne', 'Northeast'],
 	['W', 'w', 'West'], ['LOOK', 'look', ''], ['E', 'e', 'East'],
 	['SW', 'sw', 'Southwest'], ['S', 's', 'South'], ['SE', 'se', 'Southeast'],
-	['UP', 'u', 'Up'], ['DOWN', 'd', 'Down']
+	['UP', 'u', 'Up'], ['DOWN', 'd', 'Down'], ['OUT', 'out', 'Out'], ['IN', 'in', 'In']
 ].map(([label, word, title]) => ({ label, keys: `${word}\r`, title: title ? `Go ${title.toLowerCase()}` : 'Look around again', area: label.toLowerCase() }));
 
 /** @param {string} text @param {string} title @returns {ItsLine} */

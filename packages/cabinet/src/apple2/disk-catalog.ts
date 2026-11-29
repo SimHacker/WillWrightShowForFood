@@ -43,6 +43,8 @@ export interface AppleApp {
 	guide?: string;
 	/** A screen angel's ANGEL.yml, by its path from the repo root. */
 	angel?: string;
+	/** The page's About node for the app, by its id (apps/ties/src/lib/game-about.js). */
+	about?: string;
 	/**
 	 * A motherboard character ROM, by its path under disks/apple2. Absent, the emulator
 	 * uses the ][+ generator. 64 glyphs, 8 bytes each, low 7 bits, bit 0 at the left.

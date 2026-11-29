@@ -22,6 +22,6 @@
 	<CreditOffer {bar} node={n.node} home={n.home} {outlineId} />
 {/each}
 
-<Outline id={outlineId('about')} title="About" hint="What the Machine Room is, and the people and projects it stands on. Pin any of it." summary="{credits.entries.length} sections · {names} names" {move} pin={{ bar, id: 'about-about' }}>
+<Outline id={outlineId('about')} title="About Machine Room" hint="What the Machine Room is, and the people and projects it stands on. Pin any of it." summary="{credits.entries.length} sections · {names} names" {move} pin={{ bar, id: 'about-about' }}>
 	{@render bar.controls.get('about-about')?.render(false)}
 </Outline>

@@ -369,7 +369,7 @@ easy.
 The devices are made this way too, so the optimizer can work on them. This is from 1964: the light
 pen test DEC shipped in 1964. I actually needed it to debug the damn light pen. If I go `demo`, it
 goes through the 1964 light pen test.
-([Light pen test](https://hyperties.org/machine/devices/light-pen-test/), [LIGHTPEN.md](LIGHTPEN.md))
+([Light pen test](https://hyperties.org/machine/diagnostics/light-pen-test/), [LIGHTPEN.md](LIGHTPEN.md))
 
 ## The Ultimate Machine
 

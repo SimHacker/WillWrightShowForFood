@@ -20,6 +20,11 @@
 	/** @type {{ app: AppleApp }} */
 	let { app } = $props();
 
+	$effect(() => {
+		apple.appAbout = app.about ?? '';
+		return () => (apple.appAbout = '');
+	});
+
 	/** Set across a reload when a start needs another machine profile: `<app id>#<start>`. */
 	const STARTING = 'apple-app-start';
 	const profile = $derived(app.profile ?? '');
