@@ -93,3 +93,12 @@ On the halves rung TOPS-10 is up, logged in and at MUD's first room in 0.7 secon
 time, 45 simulated seconds. The same with `--cmd e --wait Hello --cmd w --wait Badly-paved`
 walks into Valley and back, 0.9 seconds in all; Valley's blocks are not in the warm list, and
 are fetched when someone first goes east.
+
+## MUD's abbreviations
+
+When the page reads aloud what a player typed, it says MUD's abbreviations in full: G as "get",
+DR "drop", WI "with", NE "northeast". `mud-words.json` holds them, 67 words, made by
+`node scripts/mud-words.mjs > tops10/mud-words.json` from the `syn` lists of MUD's vocabulary
+in the 1986 sources (TXTMTN.GET, TXTBTM.GET, TXTCSY.GET, TXTOSY.GET). MUD's parser looks words
+up whole, so its abbreviations are exactly those synonyms. Synonyms that are words of their own,
+such as HIT for KILL, are said as typed, and after SAY, TELL or SHOUT the rest of the line is too.

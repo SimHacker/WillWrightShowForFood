@@ -13,6 +13,8 @@
  * ten directions.
  */
 
+import mudWords from '../../../../packages/cabinet/tops10/mud-words.json';
+
 /** @typedef {{ keys: string, wait?: string, prompt?: string }} ItsStep */
 /** @typedef {{ label: string, title: string, keys?: string, steps?: ItsStep[] }} ItsLine */
 /** @typedef {{ title: string, lines: ItsLine[] }} ItsWords */
@@ -42,33 +44,8 @@ export const COMPASS = [
 /** The directions as they are typed and as they are said. */
 const DIRECTIONS = { n: 'north', s: 'south', e: 'east', w: 'west', ne: 'northeast', nw: 'northwest', se: 'southeast', sw: 'southwest', u: 'up', d: 'down' };
 
-/**
- * MUD's short words, said in full when your voice reads what you typed: its own synonyms, from
- * TXTMTN.GET's `syn` list and TXTBTM.GET's verbs.
- */
-const MUD_SAYS = {
-	...DIRECTIONS,
-	o: 'out',
-	i: 'inventory',
-	l: 'look',
-	h: 'help',
-	q: 'quit',
-	k: 'kill',
-	ki: 'kill',
-	b: 'back',
-	ex: 'exorcise',
-	diag: 'diagnose',
-	da: 'when',
-	pn: 'pronouns',
-	pns: 'pronouns',
-	res: 'resurrect',
-	hrs: 'hours',
-	sen: 'tell',
-	att: 'attach',
-	det: 'detach',
-	awho: 'auto who',
-	qwho: 'quick who'
-};
+/** MUD's abbreviations, said in full when your voice reads what you typed: from MUD's own `syn` lists (packages/cabinet/scripts/mud-words.mjs). */
+const MUD_SAYS = mudWords.words;
 
 /** @param {string} text @param {string} title @returns {ItsLine} */
 const line = (text, title) => ({ label: text, keys: `${text}\r`, title });

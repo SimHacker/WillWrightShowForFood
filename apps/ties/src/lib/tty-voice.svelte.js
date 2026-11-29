@@ -30,25 +30,26 @@ export function pieces(text) {
 	return out;
 }
 
-/** Words after which the next is a direction: `go n` is said "go north". */
-const GOING = new Set(['go', 'move', 'walk', 'run']);
+/** Words after which the rest of the line is what a player says to others, read as typed. */
+const SPEAKING = new Set(['say', 'tell', 'shout', 'speak', 'ask']);
 
 /**
- * A typed line as it is said: its first word, and the one after GO, in full from `says`, so N
- * is said "north" and I "inventory"; the rest as typed, so SAY I AM HERE keeps its I.
+ * A typed line as it is said: each word in full from `says`, so G SWORD WI SACK is said "get
+ * sword with sack"; after SAY, TELL or SHOUT, or a quote, the rest as typed, so SAY I AM HERE
+ * keeps its I. Punctuation between words stays where it is.
  * @param {string} line @param {Record<string, string> | null} says
  */
 export function sayLine(line, says) {
 	if (!says) return line;
-	const words = line.split(/\s+/);
-	const say = (/** @type {number} */ i) => {
-		const full = says[words[i]?.toLowerCase()];
-		if (full) words[i] = full;
-	};
-	const first = words[0]?.toLowerCase();
-	say(0);
-	if (GOING.has(first)) say(1);
-	return words.join(' ');
+	const parts = line.split(/(\s+|[,.:;"]+)/);
+	for (let i = 0; i < parts.length; i++) {
+		const p = parts[i];
+		if (p.includes('"')) break;
+		const full = says[p.toLowerCase()];
+		if (full) parts[i] = full;
+		if (SPEAKING.has((full ?? p).toLowerCase())) break;
+	}
+	return parts.join('');
 }
 
 /**
