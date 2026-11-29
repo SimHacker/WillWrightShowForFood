@@ -9,8 +9,9 @@
 
 /**
  * A control the opener adds to the viewer's row: a button, or with `checked` a checkbox,
- * ticked while that says so, that `action` flips.
- * @typedef {{ label: string, title: string, action: () => void, checked?: () => boolean }} WebButton
+ * ticked while that says so, that `action` flips. With `seek`, a ⌘-click (Ctrl-click off a Mac)
+ * goes to where the control lives in the outline instead, as a toolbar copy's does.
+ * @typedef {{ label: string, title: string, action: () => void, checked?: () => boolean, seek?: () => void }} WebButton
  */
 /**
  * `raw` is where a GitHub file is fetched from, since GitHub will not be shown in a frame: read

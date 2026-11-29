@@ -9,6 +9,7 @@
 	import { ENGINES, apple } from './apple.svelte.js';
 	import { grue } from './grue.svelte.js';
 	import EasterEggs from './EasterEggs.svelte';
+	import { eggs } from './easter-eggs.svelte.js';
 	import KorzBrowser from './KorzBrowser.svelte';
 	import WebPanel from './WebPanel.svelte';
 	import AppleMemory from './AppleMemory.svelte';
@@ -78,6 +79,7 @@
 	$effect(() => {
 		if (gameAbout) return bar.offer(`about-${gameAbout.id}`, gameAbout.title, gamePanel, 'panel', ['apple-game']);
 	});
+	$effect(() => eggs.placed(['apple-prefs']));
 	// The grue watches the screen whether or not the screen angel's node is open.
 	$effect(() => {
 		const watch = setInterval(() => {

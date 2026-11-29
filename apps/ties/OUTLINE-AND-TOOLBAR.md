@@ -103,7 +103,11 @@ right end (the speed readout) sits under the screen's corner.
   the item itself, goes to its original in the outline: the nodes it is under open (each
   offer names them, `home`), the original scrolls to the middle of the window, flashes, and
   takes the focus. The modifier press is caught before the control sees it, so a slider
-  does not slide and Step does not step. As an editor's ⌘-click goes to a definition.
+  does not slide and Step does not step. As an editor's ⌘-click goes to a definition. A
+  control the viewer's row borrows works the same way when its opener gives it a `seek`: the
+  box on an easter egg's video goes to that egg's box in Machine Room Preferences, unflipped.
+  Homes in a node that has not drawn yet are looked for every 16 ms for a second, on timers,
+  so a tab that is not painting finds them too.
 - The speed readout is an item like the others (`readout`, at home in the CPU node beside the
   speed slider). It is a button, so a tap opens its numbers as a card where there is no hover,
   each copy with its own card; and not a live region, as it changes every second.

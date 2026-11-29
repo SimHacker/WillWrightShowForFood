@@ -154,6 +154,17 @@
 		return () => pdf && URL.revokeObjectURL(pdf);
 	});
 
+	/**
+	 * ⌘ or Ctrl down on a control that has a home: the press goes there, caught before the box flips.
+	 * @param {MouseEvent} e @param {import('./web-panel.svelte.js').WebButton} b
+	 */
+	function seekPress(e, b) {
+		if (!b.seek || !(e.metaKey || e.ctrlKey)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		b.seek();
+	}
+
 	/** @param {MouseEvent} e */
 	function caught(e) {
 		if (top || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -175,9 +186,9 @@
 		<span class="links">
 			{#each v.buttons as b (b.label)}
 				{#if b.checked}
-					<label class="mine" title={b.title}><input type="checkbox" checked={b.checked()} onchange={b.action} /> {b.label}</label>
+					<label class="mine" title={b.title} onclickcapture={(e) => seekPress(e, b)}><input type="checkbox" checked={b.checked()} onchange={b.action} /> {b.label}</label>
 				{:else}
-					<button type="button" class="mine" title={b.title} onclick={b.action}>{b.label}</button>
+					<button type="button" class="mine" title={b.title} onclickcapture={(e) => seekPress(e, b)} onclick={b.action}>{b.label}</button>
 				{/if}
 			{/each}
 			<a class="out" href={v.url} target="_blank" rel="noopener noreferrer" title="Open {v.url} in a new tab">{v.kind === 'youtube' ? 'YouTube' : v.raw ? 'GitHub' : 'New tab'} ↗</a>

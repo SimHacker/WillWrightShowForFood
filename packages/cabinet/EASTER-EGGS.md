@@ -8,7 +8,9 @@ Each egg is armed until the person unticks it, in Machine Room Preferences under
 on its video, whose box says "Grue Easter Egg" and so on. Popping up does not disarm it: the next
 time its moment comes, it pops up again. An egg never cuts off a video that is up, its own or
 another; the cycle monkey waits for it to close. Shift-click on an egg's box in the prefs hatches
-it now. The labels say nothing of what sets them off.
+it now. ⌘-click (Ctrl-click off a Mac) on the box on a video goes to that egg's box in the prefs,
+opening them, and leaves it as it was; each page says where its prefs are (`eggs.placed`), since
+a closed node has not drawn them. The labels say nothing of what sets them off.
 
 ## The eggs
 
@@ -18,7 +20,7 @@ it now. The labels say nothing of what sets them off.
 | PDP-10 | Lars Brinkhoff's PDP-10 playlist | dying in MUD, or MUD ending, on TOPS-10 | `Pdp10Machine.svelte` |
 | ITS | Lars's overview of ITS at Uppsala | the console going back to DDT from Zork, by quit or Control-Z | `Pdp10Machine.svelte`, from the job table |
 | Billion Cycle Monkey | Aldo Nova, "Monkey On Your Back" | the KA10 running 1,000,000,000 instructions after the boot's typing is done | `Pdp10Machine.svelte`, from the stats |
-| Code Monkey | Jonathan Coulton, "Code Monkey" | a program to program with starting: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10 | `Pdp10Machine.svelte`, from the job tables |
+| Code Monkey | Jonathan Coulton, "Code Monkey" | a program to program with starting: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10; on the Apple, pressing a start of an app that is a language (Forth, both Logos, Pascal) | `Pdp10Machine.svelte`, from the job tables; `AppleApp.svelte`, from `tags.language` in APPS.yml |
 
 **The cycle monkey** counts instructions, since the simulator keeps no count of clock cycles,
 and counts from when the boot's typing is done, since Zoom flies the boot through a hundred
@@ -34,7 +36,9 @@ terminal is zapped by the machine and beamed, in dots, into its room of tapes an
 
 **Code Monkey** hatches when a coding program starts with none running before it, so a session in
 MIDAS pops it once, and starting one again after leaving pops it again. The names are `CODING`
-in `Pdp10Machine.svelte`, matched against ITS's job names and TOPS-10's program names.
+in `Pdp10Machine.svelte`, matched against ITS's job names and TOPS-10's program names. On the
+Apple it is a press, a start button or the first click on the screen, not the start the page does
+by itself on opening, so the language is not covered up before anyone has typed in it.
 
 ## The hunt (plan, not built)
 
@@ -48,8 +52,8 @@ possible triggers. All those Apple ][ games!"
   other moments. Candidates, each still wanting its video: a death in Mystery House or
   Transylvania, a meltdown in Three Mile Island, a robot destroyed in RobotWar, Buckaroo Banzai's
   "no matter where you go, there you are".
-- **Code Monkey on the other machines.** Defining a word in Forth, a procedure in Logo (`TO`), a
-  numbered line in Applesoft, assembling on the PDP-7.
+- **Code Monkey on the other machines.** Assembling on the PDP-7; on the Apple, a numbered line
+  in Applesoft, or defining a word in Forth or a procedure in Logo (`TO`) rather than starting it.
 - **Cycle monkeys on the other machines.** The same count on the Apple's 6502 and the PDP-7,
   each named for its number.
 - **The PDP-6's music** ([PDP10.md](PDP10.md#the-pdp-6-beside-it-and-its-music)), when there is

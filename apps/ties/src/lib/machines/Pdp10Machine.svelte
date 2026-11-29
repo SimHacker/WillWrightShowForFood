@@ -122,6 +122,8 @@
 		} else if (AT_MONITOR.includes(id)) arriving = null;
 	});
 
+	$effect(() => eggs.placed(['pdp10-prefs']));
+
 	/** Zork has had the console since the ITS egg last hatched: DDT getting it back, by quit or ^Z, hatches it. */
 	let zorked = false;
 	$effect(() => {

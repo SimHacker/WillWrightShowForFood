@@ -2,8 +2,9 @@
 	/**
 	 * Machine Room Preferences' Easter Eggs: a box for each, ticked while it is armed
 	 * (easter-eggs.svelte.js). Shift-click hatches the egg now, and leaves its box as it was.
+	 * Each box is the `data-home` a ⌘-click on a video's box goes to (`eggs.placed`).
 	 */
-	import { EGGS, EGG_TIP, eggs } from './easter-eggs.svelte.js';
+	import { EGGS, EGG_TIP, eggHome, eggs } from './easter-eggs.svelte.js';
 
 	/** @param {MouseEvent} e @param {string} id */
 	function click(e, id) {
@@ -16,7 +17,7 @@
 <fieldset class="eggs">
 	<legend>Easter Eggs</legend>
 	{#each EGGS as egg (egg.id)}
-		<label title="{EGG_TIP} Shift-click: hatch it now."
+		<label data-home={eggHome(egg.id)} title="{EGG_TIP} Shift-click: hatch it now."
 			><input type="checkbox" checked={eggs.armed(egg.id)} onclick={(e) => click(e, egg.id)} onchange={() => eggs.toggle(egg.id)} /> {egg.label}</label
 		>
 	{/each}

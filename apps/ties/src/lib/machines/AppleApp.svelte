@@ -11,6 +11,7 @@
 	import ScreenAngel from './ScreenAngel.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { apple } from '../apple.svelte.js';
+	import { eggs } from '../easter-eggs.svelte.js';
 	import { urlSeed } from '../korz-apple.svelte.js';
 	import { chargenUrl, diskUrl } from '../catalog.js';
 
@@ -68,10 +69,15 @@
 	/** The start last booted; its `use` swaps the disks the actions name. */
 	let started = $state(0);
 
-	/** Put each of a start's disks in its drive and boot drive 1. */
-	function start(i = 0) {
+	/**
+	 * Put each of a start's disks in its drive and boot drive 1. Pressed (`asked`) on an app that is
+	 * a language, it hatches Code Monkey; the page's own start on opening does not.
+	 * @param {number} [i] @param {boolean} [asked]
+	 */
+	function start(i = 0, asked = false) {
 		const s = app.starts[i];
 		if (!s) return;
+		if (asked && app.tags?.language) eggs.hatch('code');
 		started = i;
 		apple.pick = s.pick ?? '';
 		if (apple.id === 'microm8' && apple.phase !== 'idle' && apple.profile !== profile) {
@@ -198,7 +204,7 @@
 		<div class="row">
 			<span class="head">Start</span>
 			{#each app.starts as s, i (s.label)}
-				<button onclick={() => start(i)} disabled={!!busy} title="Put {s.drives.map((id) => app.disks[id]?.label).join(' and ')} in the drives and boot"
+				<button onclick={() => start(i, true)} disabled={!!busy} title="Put {s.drives.map((id) => app.disks[id]?.label).join(' and ')} in the drives and boot"
 					>{s.label}</button
 				>
 			{/each}
@@ -240,7 +246,7 @@
 <MicroM8
 	{disks}
 	defaultCpu="compile"
-	begin={() => start(0)}
+	begin={() => start(0, true)}
 	beginLabel={app.starts[0]?.label ?? app.title}
 	angel={app.angel ? angel : undefined}
 	{play}
