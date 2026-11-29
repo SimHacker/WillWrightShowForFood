@@ -22,8 +22,11 @@ looks:
     text: "80 COLUMNS\\? \\(Y/N\\):"
   - id: more               # the screen is full: a key shows the rest
     text: "\\[MORE\\]"
-  - id: prompt             # Infocom's prompt, waiting for a command
-    text: "^>.?$"
+  # Infocom's prompt, waiting for a command: the last line with text starts with >, whatever is
+  # typed after it, with blank or space-padded rows (80 columns) below. Not just any >: the rows
+  # above keep the commands already typed.
+  - id: prompt
+    text: "^>[^\\n]*\\s*(?![\\s\\S])"
 
 states:
   - id: loading

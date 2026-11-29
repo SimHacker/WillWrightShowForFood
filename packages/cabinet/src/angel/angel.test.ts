@@ -63,6 +63,22 @@ test("with no banner on the screen, the disk in drive 1 says which game it is", 
 	assert.equal(a.state.id, "playing");
 });
 
+test("the > prompt is the last line with text, whatever has been typed after it, on any screen", async () => {
+	const screen = (...rows: string[]) => [...rows, ...Array<string>(24 - rows.length).fill("")];
+	const status = "WEST OF HOUSE            SCORE: 0/0";
+	const at = async (rows: string[]) => {
+		const a = await textAngel();
+		a.step(blank, 1, rows, "collection/infocom/zork-i-r88b-4am.dsk");
+		return a.state.id;
+	};
+	assert.equal(await at(screen(status, "THERE IS A SMALL MAILBOX HERE.", "", ">")), "playing", "a bare prompt above the blank rows");
+	assert.equal(await at(screen(status, "THERE IS A SMALL MAILBOX HERE.", "", ">OPEN MAI")), "playing", "a command half typed");
+	assert.equal(await at(screen(status, "THERE IS A SMALL MAILBOX HERE.", "", "> ")), "playing", "the cursor read as a space");
+	const wide = (s: string) => s.padEnd(80);
+	assert.equal(await at(Array.from({ length: 24 }, (_, i) => wide(i === 0 ? status : i === 3 ? ">TAKE ALL" : ""))), "playing", "80 columns, rows padded");
+	assert.equal(await at(screen(status, ">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A")), "loading", "the game is still printing");
+});
+
 test("the angel sees [MORE] and the 80-column question", async () => {
 	const a = await textAngel();
 	a.step(blank, 1, ["80 COLUMNS? (Y/N):"]);
