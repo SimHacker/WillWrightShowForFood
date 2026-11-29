@@ -4,8 +4,8 @@
  * Eggs (EasterEggs.svelte), or on its video, whose box says "Grue Easter Egg". Popping up does not
  * disarm it: the next time, it pops up again. Shift-click on its box in the prefs hatches it now,
  * armed or not, and leaves the box as it was. The labels say nothing of what sets them off; that
- * is for the watcher of each (grue.svelte.js for the grue, Pdp10Machine.svelte for the PDP-10's
- * and ITS's). An egg whose video is up already leaves it playing where it is.
+ * is for the watcher of each (grue.svelte.js for the grue, Pdp10Machine.svelte for the PDP-10's,
+ * ITS's and the monkeys). An egg never cuts off a video that is up, its own or another.
  * Kept in this browser as `easter-eggs`: the ids unticked.
  */
 import { openWeb, webPanel } from './web-panel.svelte.js';
@@ -17,7 +17,9 @@ import { SONGS, VIDEOS } from './game-about.js';
 export const EGGS = [
 	{ id: 'grue', label: 'Grue', url: SONGS.pitchDark.url, title: SONGS.pitchDark.label },
 	{ id: 'pdp10', label: 'PDP-10', url: VIDEOS.larsPlaylist.url, title: VIDEOS.larsPlaylist.label },
-	{ id: 'its', label: 'ITS', url: VIDEOS.itsOverview.url, title: VIDEOS.itsOverview.label }
+	{ id: 'its', label: 'ITS', url: VIDEOS.itsOverview.url, title: VIDEOS.itsOverview.label },
+	{ id: 'cycles', label: 'Billion Cycle Monkey', url: VIDEOS.monkeyOnYourBack.url, title: VIDEOS.monkeyOnYourBack.label },
+	{ id: 'code', label: 'Code Monkey', url: VIDEOS.codeMonkey.url, title: VIDEOS.codeMonkey.label }
 ];
 
 const KEY = 'easter-eggs';
@@ -40,16 +42,22 @@ class EasterEggs {
 		keep(this.off);
 	}
 
-	/** Pop up an egg's video, if it is armed or `now` asks for it (a shift-click in the prefs). @param {string} id @param {boolean} [now] */
+	/**
+	 * Pop up an egg's video, if it is armed or `now` asks for it (a shift-click in the prefs), and,
+	 * unless `now`, no other video is up. True if its video is up now.
+	 * @param {string} id @param {boolean} [now]
+	 */
 	hatch(id, now = false) {
 		const egg = EGGS.find((e) => e.id === id);
-		if (!egg || (!now && !this.armed(id)) || webPanel.view?.url === egg.url) return;
+		if (!egg || webPanel.view?.url === egg.url) return !!egg;
+		if (!now && (!this.armed(id) || webPanel.view?.kind === 'youtube')) return false;
 		openWeb(egg.url, {
 			title: egg.title,
 			reveal: true,
 			top: true,
 			buttons: [{ label: `${egg.label} Easter Egg`, title: EGG_TIP, checked: () => this.armed(id), action: () => this.toggle(id) }]
 		});
+		return true;
 	}
 }
 

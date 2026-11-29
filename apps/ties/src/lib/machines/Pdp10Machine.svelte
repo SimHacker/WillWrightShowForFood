@@ -136,6 +136,42 @@
 		}
 	});
 
+	/**
+	 * The KA10's own count, from when the boot's typing is done, since Zoom flies the boot through a
+	 * hundred million or so. Zoom runs 12 million a second while the machine answers, the real speed
+	 * half a million: a minute and a half of answers, or half an hour left alone.
+	 */
+	const MONKEY = 1_000_000_000;
+	/** @type {number | null} */
+	let monkeyFrom = null;
+	let monkeyed = false;
+	/** The boot has shown a phase: the next time there is none, its typing is done. */
+	let phased = false;
+	$effect(() => {
+		const s = pdp10.stats;
+		if (!s) {
+			monkeyFrom = null;
+			monkeyed = false;
+			phased = false;
+		} else if (pdp10.phase) phased = true;
+		else if (phased) {
+			monkeyFrom ??= s.instructions;
+			if (s.instructions - monkeyFrom < MONKEY) monkeyed = false;
+			else if (!monkeyed) monkeyed = eggs.hatch('cycles');
+		}
+	});
+
+	/** Programs to write programs with: ITS's job names and TOPS-10's program names. */
+	const CODING = new Set(['MIDAS', 'FAIL', 'STINK', 'PALX', 'LISP', 'COMPLR', 'MUDDLE', 'MDL', 'TECO', 'EMACS', 'MACRO', 'COMPIL', 'FORTRA', 'F40', 'LINK', 'LOADER', 'SOS', 'BASIC', 'ALGOL', 'COBOL', 'BLISS', 'CREF']);
+	/** A coding program was running at the last look: the next one to start, after none, hatches it. */
+	let coding = false;
+	$effect(() => {
+		const names = system === 'tops10' ? (pdp10.jobs10 ?? []).map((j) => j.program) : (pdp10.jobs?.jobs ?? []).flatMap((j) => [j.jname, j.xjname]);
+		const now = names.some((n) => CODING.has(n));
+		if (now && !coding) eggs.hatch('code');
+		coding = now;
+	});
+
 	/** @param {{ name: string, sex: string, password: string }} a */
 	function enter(a) {
 		cast.keep();

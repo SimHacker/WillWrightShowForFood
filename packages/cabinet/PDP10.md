@@ -866,6 +866,8 @@ second at a time (`HIBER`) to move the monsters. After two Control-Cs it is `^C`
 The ITS easter egg watches the console's tree. Once it has been typed to Zork, the next time it is
 typed to HACTRN (DDT), after a quit or a Control-Z, Lars Brinkhoff's overview of ITS pops up. It
 does not pop again while it is playing, and it does not pop again until Zork has been entered again.
+The same tables start Code Monkey when MIDAS, TECO, MACRO or another coding program starts
+([EASTER-EGGS.md](EASTER-EGGS.md)).
 
 ### Terminals, next
 
@@ -1054,6 +1056,52 @@ right order is WAITS and TENEX on the KA10 we have first, then a KL10 as its own
 
 None of this is built. The first step is WAITS: the `waits` and `bbn` CPU options in our KA10,
 then the PMP disk and one Stanford pack booting to its prompt, checked the way TOPS-10 was.
+
+## The PDP-6 beside it, and its music
+
+MIT-AI's KA10 shared memory and the I/O bus with the PDP-6 ITS was first written for
+([doc/pdp6.md](https://github.com/PDP-10/its/blob/master/doc/pdp6.md)). The ITS this page boots
+is built for it: `build/pdp10-ka/config.202` sets `PDP6P==1`, with the PDP-6's 16 pages seen from
+the KA10 at `PDP6BM==3000000`. A job named `PDP6` or `PDP10` maps that memory, so the KA10 can
+load a program into the PDP-6, but only the PDP-6's console or its own DDT can start it.
+
+That is how MIT played music. `SYSENG; MUSRUN`, on the KA10 under ITS, opens the PDP-6 (`USR`
+device, job `PDP10`), loads `SYSENG; H10D` and a song into it, and starts, stops, retunes and
+sets the tempo by writing H10D's command words. The songs are compiled by MUSCOM; the ITS build
+compiles nine from the DECUS library into `PDP10; MUSIC` files (`build/misc.tcl`), and our packs
+have the `PDP10;` directory. H10D plays six voices in a tight loop: each adds its pitch step to
+its own accumulator, 1 to 6, and copies that accumulator's top bit into one of the six low bits
+of AC 0. It times itself against the 60 Hz clock and builds its notes by multiplying by
+\(2^{-1/12}\).
+
+The sound left by the console lights. From the DECUS music package (`doc/decus/mblurb.txt`):
+"These bits reach an external audio amplifier by means of the MI (memory indicator) register,
+when the address switches are set to zero. A tapped connection is made from the MI's light
+bulbs, through an 'MK10 Music Kludge' to an audio amplifier." Each of the six lamp drivers fed
+two volume controls, one for each stereo channel, filtered slightly "to dull the raspy quality of
+the square waves". James Craig Burley, who wrote MUSQOM in 1977, remembered the box on top of a cabinet "with 6 large knobs in
+front. Each knob panned the sound of a distinct tone generator"
+([PDP-10/its#1856](https://github.com/PDP-10/its/issues/1856)). And the package adds: "For
+simple, quick-and dirty listening, placing a transistor radio near the MI, or near Bay 2 of the
+KA10 will produce the music, but hardly in Hi Fi." That is [AM-RADIO.md](AM-RADIO.md)'s radio.
+
+aap's PDP-6 simulator ([aap/pdp6](https://github.com/aap/pdp6), `newemu/audio.c`) plays it the
+same way: MI is loaded with each word read or written at the address switches' address, and 48,000
+times a simulated second the six low bits of MI, 40 each, make an 8-bit sample. Lars posted it
+playing from ITS in April 2020 ([video](https://www.youtube.com/watch?v=7KIbDXaso8w)). Some songs
+played slowly, and dropping a 0 from H10D's `TEMPK` fixed the tempo
+([#1859](https://github.com/PDP-10/its/issues/1859)).
+
+**What it would take here** (none of it built):
+
+- A PDP-6: the KA10 sea with the model as a guard ([More dimensions](#the-ka10-as-a-sea)), with
+  the PDP-6's APR and clock, which H10D uses, and its console's address switches and MI.
+- Shared memory: the PDP-6's 16K as the KA10's memory from `3000000`, one array both read, in one
+  worker, stepped in turn.
+- The MK10: six voices from MI's low bits, each panned by a knob, slightly filtered, into the
+  sound out. The dance (VM Radio) hears the six voices as one more device and plays along; the
+  AM radio hears the MI and Bay 2.
+- MUSRUN as an entry in the ITS Programs: `:musrun`, load a song, play.
 
 ## Phases
 

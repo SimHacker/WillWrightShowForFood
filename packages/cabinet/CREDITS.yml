@@ -224,11 +224,13 @@ sections:
           - { id: lars-pdp6-music, name: "PDP-6 music playing from ITS", kind: document, url: "https://www.youtube.com/watch?v=7KIbDXaso8w", for: "Music from the PDP-6, under ITS" }
           - { id: lars-bubble-universe, name: "Bubble Universe on ITS", kind: document, url: "https://www.youtube.com/watch?v=hIU7iYWZWSY", for: "A display hack running on ITS" }
           - { id: lars-its-overview, name: "Lars Brinkhoff's overview of ITS", kind: document, url: "https://www.youtube.com/watch?v=8FzGWbh0T6M", for: "Lars at Uppsala University showing ITS on a simulated KA10, posted by Red Martian in 2018; the ITS easter egg" }
+          - { id: aldo-nova-monkey, name: "Aldo Nova, Monkey On Your Back", kind: document, url: "https://www.youtube.com/watch?v=qs6iMer68co", for: "1983 music video set in a machine room of tapes and disk drives, number 38 of the playlist; the Billion Cycle Monkey easter egg" }
           - { id: lars-emacs, name: "The Birth of Emacs, with Lars Brinkhoff", kind: document, url: "https://www.youtube.com/watch?v=xdJtANtJMIg", for: "Emacs SF, 2021: Emacs as it began, in TECO on ITS" }
           - { id: computerphile-its, name: "Recreating ITS, Computerphile", kind: document, url: "https://www.youtube.com/watch?v=cDKPbMaLTA4", for: "How ITS was rebuilt from its sources" }
           - { id: computerphile-pidp10, name: "PiDP10, Computerphile", kind: document, url: "https://www.youtube.com/watch?v=hISbyatih44", for: "Oscar Vermeulen's PiDP-10, a KA10's panel on a Raspberry Pi" }
           - { id: ka10-cpu-video, name: "PDP-10 KA10 CPU", kind: document, url: "https://www.youtube.com/watch?v=Hm3UY1o7Bdo", for: "A KA10, the processor the cabinet emulates, by Citizen K" }
           - { id: tops10-chiptask, name: "TOPS-10 Operating System, ChipTask", kind: document, url: "https://www.youtube.com/watch?v=pjS2WR-QwoI", for: "Seven minutes on TOPS-10: time-sharing, DECWAR, FORUM, MUD, and what MS-DOS took from it" }
+      - { id: code-monkey, name: "Jonathan Coulton, Code Monkey", kind: document, url: "https://www.youtube.com/watch?v=AEBld6I_AKs", for: "Coulton's 2006 song, from Thing a Week Three; the Code Monkey easter egg, on starting MIDAS, TECO, MACRO or another program to program with" }
       - { id: its, name: PDP-10/its, kind: project, url: "https://github.com/PDP-10/its", for: "Rebuilds MIT's ITS from source; the packs the KA10 boots come from its build" }
       - { id: lars-brinkhoff, name: Lars Brinkhoff, kind: person, url: "https://github.com/larsbrinkhoff", for: "Leads the ITS restoration; terminal and CRT simulators" }
       - { id: simh, name: SIMH, kind: project, url: "https://simh.trailing-edge.com/", for: "Bob Supnik's simulators, which the KA10 is ported from and checked against" }

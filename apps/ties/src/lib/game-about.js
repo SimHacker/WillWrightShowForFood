@@ -60,6 +60,16 @@ export const VIDEOS = {
 		url: 'https://www.youtube.com/watch?v=7Ub36q03vkc',
 		title: "Twenty-two minutes writing hello world in DDT, the debugger that is ITS's command line"
 	},
+	monkeyOnYourBack: {
+		label: 'Aldo Nova, "Monkey On Your Back"',
+		url: 'https://www.youtube.com/watch?v=qs6iMer68co',
+		title: "1983: a hacker at a terminal is zapped by the machine and beamed in dots into its room of tapes and disk drives. Number 38 of Lars Brinkhoff's PDP-10 playlist"
+	},
+	codeMonkey: {
+		label: 'Jonathan Coulton, "Code Monkey"',
+		url: 'https://www.youtube.com/watch?v=AEBld6I_AKs',
+		title: "Coulton's 2006 song about a programmer, from Thing a Week Three"
+	},
 	larsPlaylist: {
 		label: "Lars Brinkhoff's PDP-10 playlist",
 		url: 'https://www.youtube.com/watch?v=EO5qUswP2Y4&list=PLO5WTGuS5ZjUn1hsRVrgr7UV9alEE5keL',
