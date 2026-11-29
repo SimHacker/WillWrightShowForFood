@@ -33,6 +33,8 @@ const SWAP = (x: number): number => (x & RM) * TWO18 + LH(x);
 /** Shift a 36-bit word left by 0 to 36, dropping what passes bit 35. */
 const shl36 = (x: number, n: number): number => (n >= 36 ? 0 : (x % POW2[36 - n]!) * POW2[n]!);
 const shr = (x: number, n: number): number => Math.floor(x / POW2[n]!);
+/** Bits 35 to 63 of a word below 2^36 shifted left `s` (0 to 63) in 64 bits, as a uint64 in C keeps them. */
+const past34 = (x: number, s: number): number => (s <= 35 ? Math.floor(x / POW2[35 - s]!) % POW2[29]! : (x % POW2[64 - s]!) * POW2[s - 35]!);
 
 const HIST_PC2 = 0x80000000;
 
@@ -76,15 +78,12 @@ class Coprocessor extends Ka10 {
 /** The floating instructions: 130 to 177 less the byte instructions. */
 const isFloat = (ir: number): boolean => ir >= 0o130 && ir <= 0o177 && (ir < 0o133 || ir > 0o137);
 
-/** Opcodes the halves switch still hands to the SIMH port: ASHC, whose overflow test leans on C's 64-bit shifts, and floating point when no unit is plugged in. */
-const onCoprocessor = (ir: number): boolean => ir === 0o244;
-
 /**
  * A KA10 with MIT's pager and multiplex, written by hand in halves. It follows the SIMH port
  * (ka10.ts) step for step, memory reference for memory reference, so the two run in lockstep and
- * their event queues tick together; it differs in how a word is held. Instructions that need
- * more than 53 bits in the middle (floating point, MUL, DIV and the double shifts) still run on
- * the SIMH port, as a coprocessor, until they are written here.
+ * their event queues tick together; it differs in how a word is held. Every instruction is
+ * written here, the ones that need more than 53 bits in the middle (MUL, DIV, the double shifts)
+ * in pieces; floating point runs on the SIMH port, as a coprocessor, only with no unit plugged in.
  */
 export class Ka10Halves {
 	readonly memWords: number;
@@ -1483,7 +1482,7 @@ export class Ka10Halves {
 			this.floating();
 			return;
 		}
-		if (onCoprocessor(IR) || isFloat(IR)) {
+		if (isFloat(IR)) {
 			this.coprocess();
 			return;
 		}
@@ -1647,6 +1646,44 @@ export class Ka10Halves {
 			case 0o237: /* DIV */
 				this.div();
 				return;
+			case 0o244: /* ASHC */ {
+				this.AR = this.BR;
+				this.MQ = this.getReg(this.AC + 1);
+				this.SC = (this.AB & RSIGN ? (0o377 ^ this.AB) + 1 : this.AB) & 0o377;
+				if (this.SC === 0) return;
+				if (this.SC > 70) this.SC = 70;
+				const sc = this.SC;
+				const n = neg(this.AR);
+				const sign = n ? SMASK : 0;
+				const ar = lo35(this.AR);
+				const mq = lo35(this.MQ);
+				if (this.AB & RSIGN) {
+					if (sc >= 35) {
+						this.MQ = shr(ar, sc - 35) + (n ? TWO36 - POW2[70 - sc]! : 0);
+						this.AR = n ? FMASK : 0;
+					} else {
+						this.MQ = sign + shr(mq, sc) + (ar % POW2[sc]!) * POW2[35 - sc]!;
+						this.AR = shr(ar, sc) + (n ? TWO36 - POW2[35 - sc]! : 0);
+					}
+				} else {
+					// SIMH compares the bits a uint64 shift pushes past bit 34, its count taken mod 64.
+					const fill = n ? (sc >= 35 ? FMASK : CMASK) : 0;
+					if (past34(fill, sc & 63) !== past34(ar, sc & 63)) {
+						this.FLAGS |= OVR;
+						this.checkAprIrq();
+					}
+					if (sc >= 35) {
+						this.AR = sign + (mq % POW2[70 - sc]!) * POW2[sc - 35]!;
+						this.MQ = sign;
+					} else {
+						this.AR = sign + (ar % POW2[35 - sc]!) * POW2[sc]! + shr(mq, 35 - sc);
+						this.MQ = sign + (mq % POW2[35 - sc]!) * POW2[sc]!;
+					}
+				}
+				this.setReg(this.AC, this.AR);
+				this.setReg(this.AC + 1, this.MQ);
+				return;
+			}
 			case 0o245: /* ROTC */ {
 				this.AR = this.BR;
 				this.MQ = this.getReg(this.AC + 1);

@@ -548,8 +548,9 @@ machine on whichever rung `rung: "simh" | "halves"` names.
 
 [halves.ts](src/ka10/halves.ts), `Ka10Halves`, is the second switch: written by hand, words
 as numbers below 2^36, core as two `Uint32Array`s of 18-bit halves. It follows the SIMH port
-memory reference for memory reference. What it doesn't do yet it hands to the SIMH port as a
-coprocessor, and it counts those instructions by opcode.
+memory reference for memory reference. What it didn't do yet it handed to the SIMH port as a
+coprocessor, counting those instructions by opcode; now it does every instruction itself
+(`ASHC` was the last, below).
 
 [lockstep.ts](src/ka10/lockstep.ts) steps two rungs one instruction at a time and stops at the
 first difference in the registers, the accumulators or the tick count, and in all of core
@@ -589,10 +590,21 @@ can't round up to the next integer. `DIV` is SIMH's bit-serial loop, and nothing
 on random and edge-case words and shift counts: 30,000 cases each in the suite, 1.5 million
 each on a long run. Breaking one line of `IDIV`'s remainder makes it fail at once. An earlier
 mutation, on a correction for the quotient rounding up, survived, which is how that
-correction turned out to be dead code. Only `ASHC` is left on the coprocessor, because its
-overflow test leans on C's 64-bit shift wraparound: five of them in a whole MACSYMA session.
-MACSYMA's session now runs end to end, `factor(2^64-1)` included, in 3.8 s of wall time from
-boot.
+correction turned out to be dead code. MACSYMA's session now runs end to end,
+`factor(2^64-1)` included, in 3.8 s of wall time from boot.
+
+**`ASHC`, the last one.** It was left on the coprocessor longest, because its overflow test
+leans on C: SIMH shifts the sign fill and the high word left by the count in a `uint64`, keeps
+bits 35 to 63, and compares them, and a count of 64 to 70 wraps mod 64 there. The halves switch
+gets the same bits from numbers below 2^36 without a 64-bit value: `past34(x, s)` is
+`floor(x / 2^(35-s)) mod 2^29` for counts up to 35, and `(x mod 2^(64-s)) · 2^(s-35)` above,
+both exact in a double. The shifted words are sums of pieces that don't overlap, as in
+`LSHC`. Its test runs 30,000 cases in the suite and agreed on 1.5 million on another seed;
+taking the count mod 64 out, or the sign fill of a long right shift, makes it fail. ITS boots on
+both in lockstep for 40 million instructions with core compared every 100,000, and MACSYMA
+factors `2^64-1` as `3 5 17 257 641 65537 6700417` with nothing handed over (`[coprocessed:
+none]` in `ka10-its.mjs`; that session needs `--seconds` past the default 120). The coprocessor
+now runs only floating point, and only with no floating unit plugged in (`float: undefined`).
 
 ## Floating point is a dimension
 

@@ -250,8 +250,9 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   engine is the Korz node, titled "Korz: …" on every machine, just before Snapshots or
   Preferences: the Apple's (the emulator, the 6502's sea, the compiled blocks, and a block's
   "memory" button opening the Memory node at it), the PDP-7's (its Slots and its Korz browser,
-  once "Debugging"), and the PDP-10's (the halves switch that runs it, the SIMH port it hands
-  `ASHC` to and is checked against, counted live, and the sea, not built). Missing today: Slots
+  once "Debugging"), and the PDP-10's (the halves switch that runs it, the SIMH port it is
+  checked against and would hand floating point to with no unit plugged in, what it hands over
+  counted live, and the sea, not built). Missing today: Slots
   in the Apple's Korz node, a browser in the PDP-10's once its sea exists, Snapshots on the
   Apple and the PDP-10.
 - **Pinning a sub-tree as a clone in the outline.** Rather than a copy in the toolbar's

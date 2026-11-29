@@ -451,9 +451,9 @@
 	/** What the halves switch has handed the SIMH port since the start, by opcode. */
 	const handedOver = $derived.by(() => {
 		const handed = s?.coprocessed ?? [];
-		if (!handed.length) return 'nothing handed over yet';
+		if (!handed.length) return 'idle: the halves switch runs every instruction itself';
 		const total = handed.reduce((n, [, c]) => n + c, 0);
-		return `${total.toLocaleString('en')} instructions so far (${handed.map(([op, c]) => `${disassemble10(op * 2 ** 27).name ?? op.toString(8)} ${c.toLocaleString('en')}`).join(', ')})`;
+		return `the halves switch's coprocessor: ${total.toLocaleString('en')} instructions so far (${handed.map(([op, c]) => `${disassemble10(op * 2 ** 27).name ?? op.toString(8)} ${c.toLocaleString('en')}`).join(', ')})`;
 	});
 
 	/** The data switches as a music seed, an entry's `switches:` in its/catalog.yml. */
@@ -904,7 +904,7 @@
 		id="pdp10-korz"
 		move={moveNode}
 		title="Korz: the emulator, its rungs and the sea to come"
-		hint="Which emulator runs the KA10, the SIMH port it is checked against, and the Korz sea planned for it, which is not built yet. Read-only."
+		hint="Which emulator runs the KA10, the SIMH port it is checked against and hands anything it can't do to, and the Korz sea planned for it, which is not built yet. Read-only."
 		summary="the halves switch, in a worker"
 	>
 		<table class="packs rungs">
@@ -913,7 +913,7 @@
 				<tr>
 					<td>SIMH port<br /><code>Ka10</code></td>
 					<td>SIMH's <code>kx10_cpu.c</code>, its KA10 and ITS paths, ported line for line to TypeScript, with its words as BigInts as SIMH's are 64-bit integers. The reference the rungs above it are checked against.</td>
-					<td>the halves switch's coprocessor{#if pdp10.stats}: {handedOver}{/if}</td>
+					<td>{pdp10.stats ? handedOver : "the halves switch's coprocessor, for what it doesn't run itself"}</td>
 				</tr>
 				<tr class="running">
 					<td>Halves switch<br /><code>Ka10Halves</code></td>

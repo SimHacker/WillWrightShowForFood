@@ -82,6 +82,17 @@ test("ROTC, LSHC and ITS's CIRC agree with the SIMH port", () => {
 	assert.equal(firstDisagreement([0o245, 0o246, 0o247], CASES, 3), undefined);
 });
 
-test("the shifts, ASHC on the coprocessor included, agree with the SIMH port", () => {
+test("the shifts agree with the SIMH port", () => {
 	assert.equal(firstDisagreement(range(0o240, 0o247), CASES, 4), undefined);
+});
+
+test("ASHC agrees with the SIMH port, overflow and C's shift counts mod 64 included, without the coprocessor", () => {
+	assert.equal(firstDisagreement([0o244], CASES, 5), undefined);
+	const b = new Ka10Halves({ memWords: 256 * 1024, its: true, mpx: false });
+	b.reset();
+	b.deposit(0o1000, (0o244n << 27n) | 0o70n);
+	b.deposit(1, 0o400000000001n);
+	b.PC = 0o1000;
+	b.step(1);
+	assert.equal(b.coprocessed[0o244], 0);
 });
