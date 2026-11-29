@@ -5,7 +5,8 @@ for the PDP-10 page's `mud` entry (`its/catalog.yml`, `runs: { boot: tops10, pro
 PDP10.md's "MUD on a KA10, under TOPS-10" says what MUD needed to run on a KA10 and why.
 
 MUD's sources: "Released by Richard Bartle exclusively for not for profit use 18 May 2020 under
-GNU General Public Licence version 3". `mud/` holds the four files changed for the KA10.
+GNU General Public Licence version 3". `mud/` holds the four files changed for the KA10, and
+`TXTHRS.GET` with the hours opened.
 
 ## What it is built from
 
@@ -30,25 +31,36 @@ and SIMH's `pdp10-ka` ([open-simh](https://github.com/open-simh/simh), `make pdp
 
 So far it is run by hand, a `t10.py` session at a time, in a work directory outside the repo
 (`~/GroundUp/git/tops10`): restore `mud86.tap` and `BCPL.tap`'s libraries into [100,100] with
-BACKUP; put `mud/`'s four files and `KASTO.BCL` over the restored ones; compile every module
+BACKUP; put `mud/`'s files and `KASTO.BCL` over the restored ones; compile every module
 with `/o/s:40/x:1`; link DBASE (`dbase,kasto,wscpa,dsk:bcplib[100,100]/search/set:.high.:502700,dbadat/g`,
 then `save`) and MUD as `MUD.MIC`'s R2 step does; `run dbase`; then `run dsk:mud[100,100]`
 as the maintainer, which loads the world and saves it with `ssa`. The packs in `disks/` are
 then the built ones, and are copied to `out/`.
 
-A single script that goes from the downloads to the packs is still to be written. When it is, it
-should open MUD's hours too: they are compiled into the database from `TXTHRS.GET`, and Bartle
-suggests changing them there. Until then the page boots on Saturday 1 December 1979 at 14:00,
-and MUD stays open until 07:00 on the Monday, 41 simulated hours.
+The hours are compiled into each world from `TXTHRS.GET`, and Bartle suggests changing them
+there. `mud/TXTHRS.GET` keeps Essex's 1986 hours as comments and opens every day from 0 to 24,
+so MUD is open whatever the simulated date.
+
+Valley, the second land east of the mist at MUD's start, is its own program: MUD's `wayout` room
+runs `VALLEY.EXE` from the maintainer's PPN, which must be saved under the world's `*name`
+("Wrong name for VALLEY!" otherwise). DBASE writes `MUD.DMP` whatever the world, then runs
+`ALL:MUD` as the maintainer, which would load the Valley world into MUD; so MUD.EXE and MUD.DMP
+are renamed out of the way first. Then `run dbase-valley` (the name after the `-` picks
+`VALLEY.TXT` and writes `VALLEY.RM`, `.TM`, `.OM`, `.MM`, `.CM`, `.GM`); link as for MUD and
+`ssave valley`; `run dsk:valley[100,100]` as the maintainer, which loads `MUD.DMP` and saves it
+with `ssa`; rename that `MUD.DMP` to `VALLEY.DMP`, and build MUD after it. Valley shares MUD's
+personas (`*persona mud`).
+
+A single script that goes from the downloads to the packs is still to be written.
 
 ## The packs as built
 
 | Pack | sha1 |
 | --- | --- |
-| `ka_dskb0.rp3` | `f9efb4aeb5b81887506b27044d8dc19df520a7be` |
-| `ka_dskb1.rp3` | `2980e7b3c7680dffd9727af3d301b8174b6212a9` |
-| `ka_dskb2.rp3` | `185ee08220e128d55b2df64090eff3020a14bffb` |
-| `ka_dskb3.rp3` | `53fa0cfeac529419d2d3511f2d688b0570c6f7c9` |
+| `ka_dskb0.rp3` | `ba5f42a62a2a5fa9c6b30fe1ac662c1102291ebb` |
+| `ka_dskb1.rp3` | `8c938f0721aea7bced0adfc860eca384b991ce70` |
+| `ka_dskb2.rp3` | `3ebd78d10d6ccbfd4fea5da3b5a3ec323f251488` |
+| `ka_dskb3.rp3` | `89f28d9391224bfde73d5e2af6bb546c90860521` |
 
 They are not in the repo. On the server they live beside ITS's, in
 `/data/releases/hyperties/packs/tops10/`, which every release links as `packs`
@@ -63,11 +75,12 @@ The worker (`apps/ties/src/lib/its-worker.js`) boots `Tops10Machine` on the halv
 the packs, reading them in 32 KB chunks with Range requests: first the chunks in `warm.json`,
 118 of them, 3.9 MB, then any other the moment TOPS-10 reads it. The page answers the monitor's
 questions as `run.ini` does, with startup option `NO INITIA` so OPSER leaves the console alone,
-logs in as [100,100], types `TTY NO CRLF` and `RUN MUD`, and makes a persona named by the entry's
-login (Frodo unless the URL says otherwise), with the name as its password.
+logs in as [100,100], types `TTY NO CRLF` and `RUN MUD`, and leaves MUD's "By what name shall I
+call you?" to the player.
 
 `node scripts/ka10-tops10.mjs` does the same in Node, and `--cmd TEXT --wait TEXT` types more.
-The page's own steps, which also remake the warm list (from `packages/cabinet`, after `tsc`):
+The page's own steps and a new persona made as a player would, which also remake the warm list
+(from `packages/cabinet`, after `tsc`):
 
 ```
 node scripts/ka10-tops10.mjs --rung halves --seconds 300 --startup "NO INITIA" --warm tops10/warm.json \
@@ -76,5 +89,7 @@ node scripts/ka10-tops10.mjs --rung halves --seconds 300 --startup "NO INITIA" -
   --cmd frodo --wait password --cmd look --wait Hello
 ```
 
-On the halves rung TOPS-10 is up, logged in and at MUD's first room in 0.8 seconds of wall
-time, 53 simulated seconds.
+On the halves rung TOPS-10 is up, logged in and at MUD's first room in 0.7 seconds of wall
+time, 45 simulated seconds. The same with `--cmd e --wait Hello --cmd w --wait Badly-paved`
+walks into Valley and back, 0.9 seconds in all; Valley's blocks are not in the warm list, and
+are fetched when someone first goes east.

@@ -924,8 +924,9 @@ does) and the Essex BCPL
 compiler 3H(103) from 1980 ([PDP-10/essex-bcpl](https://github.com/PDP-10/essex-bcpl)). A
 player can name a persona, choose a sex and password, and walk: the narrow road, the foothills,
 the rabbit. Not yet tried: two players at once (the message queues, `WAKE`/`HIBER`, `ENQ.`/`DEQ.`
-on the persona file), fights, and Valley, the second land behind the mist pass ("?VALLEY.EXE not
-found" is MUD running the next program, which we have not built).
+on the persona file) and fights. Valley, the second land behind the mist pass, is a program of its
+own that MUD runs when a player goes east from the start; it is built from `VALLEY.TXT` as
+[tops10/README.md](tops10/README.md) says, and a player walks into it and back.
 
 The KA10 dependencies, in the order the build met them:
 
@@ -944,13 +945,13 @@ KA10's starts at 400000, so DBASE's goes there. He adds that `MUD.MIC` may have 
 hand from a printout, so a line in it that looks wrong may be a typo rather than a choice.
 
 Two more are about the 1976 library and the opening hours, not the processor. `RFSLIB.REL` refers
-to `WSC.PA`, which is `WSC.PATH` (46) cut to six characters; `WSCPA.MAC` defines it. MUD keeps
-Essex's hours (`TXTHRS.GET`): Sunday all day, Saturday from 02:00, Monday until 07:00, and
-Tuesday to Friday 02:00–07:00, when the machine was free. The maintainer, the PPN MUD runs from, is let in at any hour and loads the
-database; players come after. So far the simulated clock is booted on a Saturday. Bartle: "You can
-change the hours in txthrs.get." Its live lines are a day (0 is Sunday, 6 Saturday), an opening hour
-and a closing hour; the lines starting `;` are other years' hours, commented out. `0 0 24` to `6 0 24`
-open it all week, and the pack build should do that rather than pick the boot date.
+to `WSC.PA`, which is `WSC.PATH` (46) cut to six characters; `WSCPA.MAC` defines it. Essex's
+hours (`TXTHRS.GET`) were Sunday all day, Saturday from 02:00, Monday until 07:00, and Tuesday
+to Friday 02:00–07:00, when the machine was free. The maintainer, the PPN MUD runs from, is let
+in at any hour and loads the database; players come after. Bartle: "You can change the hours in
+txthrs.get." Its live lines are a day (0 is Sunday, 6 Saturday), an opening hour and a closing
+hour; the lines starting `;` are other years' hours, commented out. Ours, `tops10/mud/TXTHRS.GET`,
+comments out Essex's too and has `0 0 24` to `6 0 24`, open all week whatever the boot date.
 
 How it is built, in [tops10/](tops10/): `run.ini` boots 6.03 with the four RP03 packs, the DC10
 on telnet 10603 and SIMH's remote console on 10690. `t10.py` logs in on a DC10 line and types
@@ -961,7 +962,7 @@ three MUD files with the changes above, under Bartle's licence. The steps: resto
 `mud86.tap` and `BCPL.tap`'s libraries with BACKUP, compile every module with `/o/s:40/x:1`
 (`/X:1` is the compiler's KA10 code), link `dbase,kasto,wscpa,dsk:bcplib/search` and MUD as
 `MUD.MIC`'s R2 step does, `run dbase`, then `run dsk:mud[100,100]` as the maintainer, which loads
-`MUD.DMP` and types `ssa`. Then `run mud`.
+`MUD.DMP` and types `ssa`; Valley the same way, from `run dbase-valley`. Then `run mud`.
 
 On our KA10: it boots the same four packs and runs MUD with nothing more than `Rp10.boot`, SIMH's
 `dp_boot` (sectors 4 to 7 into the top 512 words of core, and start there), and `Tops10Machine`

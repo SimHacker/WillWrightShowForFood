@@ -32,11 +32,9 @@ entries:
   - id: mud
     title: MUD
     path: games/mud
-    description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in, types RUN MUD and makes you a persona. Every room has its own tune."
+    description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     tags: { by: essex }
     runs: { boot: tops10, program: mud }
-    inputs:
-      login: { type: string, default: Frodo, title: Persona name }
   - id: maclisp
     title: MacLisp
     path: languages/maclisp

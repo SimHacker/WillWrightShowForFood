@@ -98,6 +98,25 @@
 		].join('\n');
 	});
 
+	/** @param {string} id */
+	const cardOpen = (id) => !!document.getElementById(id)?.matches(':popover-open');
+
+	/** The speed card, just above `at` and level with its right edge, kept inside the window. @param {Element} at @param {string} id */
+	function showCard(at, id) {
+		const card = document.getElementById(id);
+		if (!card || cardOpen(id)) return;
+		card.showPopover();
+		const r = at.getBoundingClientRect();
+		const c = card.getBoundingClientRect();
+		card.style.left = `${Math.max(8, Math.min(r.right - c.width, innerWidth - c.width - 8))}px`;
+		card.style.top = `${r.top - c.height - 6 >= 8 ? r.top - c.height - 6 : r.bottom + 6}px`;
+	}
+
+	/** @param {string} id */
+	function hideCard(id) {
+		if (cardOpen(id)) document.getElementById(id)?.hidePopover();
+	}
+
 	/** @param {number} i */
 	function pickRate(i) {
 		const r = rates[i];
@@ -437,12 +456,21 @@
 </div>
 
 {#snippet speedReadout(compact = false)}
-	<!-- A button, not only a tooltip: a touch screen has no hover, so a tap opens the same
-	     numbers as a card. Not a live region; it changes every second. One card for each copy,
-	     the toolbar's and the outline's. -->
+	<!-- The numbers as a card above the button while the pointer is on it or it has the focus;
+	     a touch screen has no hover, so there a tap opens and closes it. Not a live region; it
+	     changes every second. One card for each copy, the toolbar's and the outline's. -->
 	{@const card = compact ? 'apple-speed-bar' : 'apple-speed-home'}
-	<button class="speed" popovertarget={card} aria-label={apple.phase === 'running' ? `Speed: ${speedText} a real Apple ][+; more numbers` : 'Speed: the Apple is off'} title={speedTip}>{speedText}</button>
-	<div id={card} class="card" popover="auto">{speedTip}</div>
+	<button
+		class="speed"
+		aria-label={apple.phase === 'running' ? `Speed: ${speedText} a real Apple ][+; more numbers` : 'Speed: the Apple is off'}
+		aria-describedby={card}
+		onpointerenter={(ev) => ev.pointerType !== 'touch' && showCard(ev.currentTarget, card)}
+		onpointerleave={(ev) => ev.pointerType !== 'touch' && hideCard(card)}
+		onpointerup={(ev) => ev.pointerType === 'touch' && (cardOpen(card) ? hideCard(card) : showCard(ev.currentTarget, card))}
+		onfocus={(ev) => showCard(ev.currentTarget, card)}
+		onblur={() => hideCard(card)}>{speedText}</button
+	>
+	<div id={card} class="card" popover="manual" role="tooltip">{speedTip}</div>
 {/snippet}
 
 {#snippet driveControls()}
@@ -650,8 +678,14 @@
 		font-variant-numeric: tabular-nums;
 		cursor: help;
 	}
+	/* As wide as its longest line, wrapping only in a window narrower than that. */
 	.card {
-		max-width: 26rem;
+		position: fixed;
+		inset: auto;
+		margin: 0;
+		width: max-content;
+		max-width: calc(100vw - 16px);
+		pointer-events: none;
 		padding: 0.6rem 0.8rem;
 		border: 1px solid var(--term-edge);
 		border-radius: 4px;

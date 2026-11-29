@@ -19,11 +19,10 @@
 /** A page to open in the viewer beside the program: another machine's, or anything the viewer shows. */
 /** @typedef {{ label: string, url: string, title: string }} ItsSee */
 /**
- * `persona`: the page answers MUD's questions for a new persona after `start`, named by the
- * entry's login. `styles`: the bus dance's styles offered on the program's panel, as a soundtrack.
+ * `styles`: the bus dance's styles offered on the program's panel, as a soundtrack.
  * `song`: what listens to the game's text and plays its events (mud-song.js). `system`: what it
  * runs on, ITS unless it says `tops10`.
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], baud?: number, persona?: boolean, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -222,9 +221,8 @@ export const PROGRAMS = [
 		title: 'MUD',
 		system: 'tops10',
 		about:
-			"Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, under TOPS-10 6.03 on the KA10: the page boots TOPS-10, logs in as [100,100], types RUN MUD and makes you a new persona. Treasure scores only when dropped in the swamp. With the music on, every room plays its own tune when you walk in, a fight pulls the music tight, and points get a fanfare.",
+			"Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, under TOPS-10 6.03 on the KA10: the page boots TOPS-10, logs in as [100,100], types RUN MUD, and MUD asks what to call you; a new name also gets a sex and a password. Treasure scores only when dropped in the swamp. East through the mist at the start is Valley, MUD's second land. With the music on, every room plays its own tune when you walk in, a fight pulls the music tight, and points get a fanfare.",
 		start: [{ keys: 'run mud\r', wait: 'call you' }],
-		persona: true,
 		quit: line('quit', 'Leave MUD for the TOPS-10 monitor; RUN MUD starts again'),
 		lines: [],
 		compass: true,

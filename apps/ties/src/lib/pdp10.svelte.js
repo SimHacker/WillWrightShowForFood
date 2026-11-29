@@ -217,24 +217,12 @@ class Pdp10 {
 		this.#programBaud = program?.baud && !keptBaudChoice() ? program.baud : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
 		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));
-		// A new persona: its name, a sex, and the name again as its password, up to 9 letters.
-		const persona = program?.persona
-			? [
-					{ idle: 0.5 },
-					{ keys: `${login}\r`, wait: 'sex do you wish', phase: `Making ${login}, a new persona` },
-					{ idle: 0.5 },
-					{ keys: 'm\r', wait: 'password' },
-					{ idle: 0.5 },
-					{ keys: `${login.toLowerCase()}\r`, wait: 'Hello' },
-					{ idle: 1 }
-				]
-			: [];
 		/** @type {{ keys?: string, wait?: string, idle?: number, phase?: string }[]} */
 		const steps =
 			boot === 'tape'
 				? []
 				: boot === 'tops10'
-					? [...TOPS10_BOOT, ...started, ...persona]
+					? [...TOPS10_BOOT, ...started]
 					: [
 						{ wait: 'DSKDMP', phase: 'Reading DSKDMP off paper tape' },
 						{ keys: 'its\r', wait: '\n', phase: 'Loading ITS from the packs' },
