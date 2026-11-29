@@ -390,6 +390,18 @@ class AppleEngine {
 		return this.active.saved(drive);
 	}
 
+	/** The Apple now, on a Korz rung; microM8 keeps its machine to itself. */
+	snapshot() {
+		if (this.id === 'microm8') throw new Error('microM8 has no snapshots; pick a Korz level in the emulator menu.');
+		return korzApple.snapshot();
+	}
+
+	/** @param {Map<string, Uint8Array>} files */
+	restore(files) {
+		if (this.id === 'microm8') throw new Error('microM8 has no snapshots; pick a Korz level in the emulator menu.');
+		return korzApple.restore(files);
+	}
+
 	/**
 	 * @param {HTMLCanvasElement} canvas
 	 * @param {HTMLCanvasElement | null} [videx]

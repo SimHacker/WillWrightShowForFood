@@ -12,6 +12,7 @@
 	import { eggs } from './easter-eggs.svelte.js';
 	import KorzBrowser from './KorzBrowser.svelte';
 	import KorzSlots from './KorzSlots.svelte';
+	import SnapshotsPanel from './SnapshotsPanel.svelte';
 	import WebPanel from './WebPanel.svelte';
 	import AppleMemory from './AppleMemory.svelte';
 	import DancePanel from './DancePanel.svelte';
@@ -38,7 +39,7 @@
 	 * the game wants, the game, its disks and sound,
 	 * the dance, then what is under the lid. A person can drag them into another order, kept here.
 	 */
-	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-prefs', 'apple-about'];
+	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -123,7 +124,7 @@
 	const disksSummary = $derived(apple.drives.map((name, d) => `${d + 1}: ${name ? labelOf(name) : 'empty'}`).join(' · '));
 	const memSummary = $derived(!apple.korz ? 'inside microM8' : running ? 'hex, the 6502 code, the trace' : notRunning);
 	/** @type {Record<string, () => ReturnType<import('svelte').Snippet>>} */
-	const NODES = $derived({ 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
+	const NODES = $derived({ 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
 {#snippet prompts(compact = false)}
@@ -404,6 +405,35 @@
 
 {#snippet aboutNode()}
 	<AboutPanel {bar} machine="apple" move={moveNode} />
+{/snippet}
+
+{#snippet snapsNode()}
+	<Outline
+		id="apple-snaps"
+		move={moveNode}
+		title="Snapshots"
+		hint="Save the Apple as it is now, its memory, switches, cards and the disks as written, and come back to it later: load, rename, replace, delete, download, upload"
+		summary={apple.korz ? 'of the Apple ][+' : 'not on microM8'}
+	>
+		{#if apple.korz}
+			<SnapshotsPanel
+				cartridge="apple2plus"
+				label="the Apple ][+"
+				suggest={apple.drives[0] ? labelOf(apple.drives[0]) : ''}
+				live={running}
+				take={async () => apple.snapshot()}
+				put={(files) => apple.restore(files)}
+				unit="cycles"
+			/>
+			<p class="off">
+				Every Apple page shares these. A snapshot is the 6502, the 64K of memory, the soft switches and panel, the language card, the Videx and both drives with their disks as the
+				Apple has written them, so loading one puts its own disks back in. It loads on whichever Korz level is in the emulator menu; changing the level carries the Apple across the
+				same way.
+			</p>
+		{:else}
+			<p class="off">microM8 is not built on Korz and keeps its machine to itself; pick a Korz level in the emulator menu for snapshots.</p>
+		{/if}
+	</Outline>
 {/snippet}
 
 {#snippet prefsNode()}

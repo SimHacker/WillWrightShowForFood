@@ -254,12 +254,13 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   (its Slots and its Korz browser, once "Debugging"), and the PDP-10's (the halves switch that
   runs it, the SIMH port it is checked against and would hand floating point to with no unit
   plugged in, what it hands over counted live, and the sea, not built). Snapshots come next:
-  the PDP-7's, and the PDP-10's (`SnapshotsPanel.svelte`, which any machine can use: it takes the
-  machine as two functions, one that hands over a snapshot directory and one that loads one,
-  so the PDP-10's goes through its worker). Both keep their snapshots on one shelf
-  (`snapshot-shelf.js` for the PDP-10), each machine listing its own by cartridge:
-  `pdp10-its`, `pdp10-tops10`, `pdp10-tape`. Missing today: a browser in the PDP-10's Korz
-  node once its sea exists, and Snapshots on the Apple.
+  the PDP-7's, the PDP-10's and the Apple's (`SnapshotsPanel.svelte`, which any machine can use: it
+  takes the machine as two functions, one that hands over a snapshot directory and one that loads
+  one, so the PDP-10's goes through its worker). All keep their snapshots on one shelf
+  (`snapshot-shelf.js` for the PDP-10 and the Apple), each machine listing its own by cartridge:
+  `pdp10-its`, `pdp10-tops10`, `pdp10-tape`, and `apple2plus` for every Apple page, since an
+  Apple snapshot carries its own disks. On microM8 the Apple's node says it has none. Missing
+  today: a browser in the PDP-10's Korz node once its sea exists.
 - **Pinning a sub-tree as a clone in the outline.** Rather than a copy in the toolbar's
   column, a pinned panel could become an outline node of its own at the top, a clone of its
   home with a close box, reordered by its grip like any node; the toolbar keeps the row of

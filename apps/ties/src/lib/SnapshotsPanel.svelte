@@ -7,9 +7,10 @@
 
 	/**
 	 * @typedef {{ cycles: number, files: [string, Uint8Array][] }} Taken
-	 * @type {{ cartridge: string, label: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, unit?: string }}
+	 * suggest: the name a save takes when the box is empty; label otherwise.
+	 * @type {{ cartridge: string, label: string, suggest?: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, unit?: string }}
 	 */
-	let { cartridge, label, live, take, put, unit = 'instructions' } = $props();
+	let { cartridge, label, suggest = '', live, take, put, unit = 'instructions' } = $props();
 
 	/** @type {import('@wwsff/cabinet').SnapshotInfo[]} */
 	let rows = $state([]);
@@ -67,7 +68,7 @@
 
 	const save = () =>
 		run('Saving…', async () => {
-			const info = await (await lib()).create(handed(await take()), { name: name || label, cartridge });
+			const info = await (await lib()).create(handed(await take()), { name: name || suggest || label, cartridge });
 			sel = info.slug;
 			name = info.name;
 			return `Saved ${info.name}.`;
@@ -144,7 +145,7 @@
 
 <div class="snaps" role="group" aria-label="Snapshots">
 	<div class="bar">
-		<input class="name" bind:value={name} placeholder="Name" aria-label="Snapshot name" />
+		<input class="name" bind:value={name} placeholder={suggest || label} aria-label="Snapshot name" />
 		<button type="button" title="Save the machine now as a new snapshot" disabled={!live || busy} onclick={save}>Save</button>
 		<button type="button" title="Load the selected snapshot into this machine" disabled={!sel || !live || busy} onclick={load}>Load</button>
 		<button type="button" title="Rename the selected snapshot to the name in the box" disabled={!sel || busy} onclick={rename}>Rename</button>

@@ -1,7 +1,7 @@
 // The Apple ][+ on a Korz rung. The motherboard ROM, the Disk II ROM, and the character
-// generator are the files in packages/cabinet/roms/apple2. A rung change rebuilds the
-// board and resets, which is the reboot a swap does until an Apple snapshot exists.
-// A cartridge's chargen ROM replaces the character generator.
+// generator are the files in packages/cabinet/roms/apple2. A rung change carries the Apple
+// across as a snapshot (korz/apple2/snapshot.ts): a new board on the new rung goes on where the
+// old one was. A cartridge's chargen ROM replaces the character generator.
 // A Videx Videoterm sits in slot 3, as in Don's Apple: PR#3 turns it on. Its 80 columns show
 // on the page's second canvas while annunciator 0 is on and the Apple is in text mode.
 // Hi-res color is one pixel per 14 MHz clock. Each of the seven bits lasts two
@@ -17,6 +17,7 @@ import {
 	HIRES_PALETTE,
 	Korz6502,
 	M6502,
+	MemoryStore,
 	ScreenTalk,
 	Talk,
 	Trace65,
@@ -26,7 +27,9 @@ import {
 	Videx,
 	glyphsFromRom,
 	hiresLine,
+	loadApple,
 	parsePokes,
+	saveApple,
 	textRows
 } from '@wwsff/cabinet/korz/apple2';
 import { APPLE2_CALLS, APPLE2_REGIONS, switchWord, panelSeedBytes, panelSeedText, enoLayers, APPLE2_VOICES, Deltas, Tally } from '@wwsff/cabinet/dance';
@@ -183,6 +186,10 @@ async function romFile(url, bytes) {
 }
 
 /** @typedef {{ name: string, bytes: Uint8Array, drive: number, protect?: boolean, profile?: string }} DiskIn */
+/** @typedef {{ board: Apple2Plus, cpu: M6502, disk: DiskII, videx: Videx | null, inDrive: string[] }} Made */
+
+/** What the page knows of a snapshot's disks and the cabinet doesn't: their names. */
+const PAGE_FILE = 'page/apple.json';
 
 class KorzApple {
 	/** @type {'compile' | 'switch' | 'resolve' | 'interpret'} */
@@ -366,8 +373,7 @@ class KorzApple {
 
 	/** Keep what the drives have written, then build a new board on `rung` and reset. */
 	#build() {
-		const rom = this.#rom;
-		if (!rom) return;
+		if (!this.#rom) return;
 		if (this.#disk) {
 			for (let i = 0; i < 2; i++) {
 				const cur = this.#images[i];
@@ -376,6 +382,13 @@ class KorzApple {
 				if (cur && written) this.#images[i] = { ...cur, bytes: written };
 			}
 		}
+		this.#install(this.#make());
+	}
+
+	/** A new board on `rung` with the drives' disks in, reset, not yet the page's. @returns {Made} */
+	#make() {
+		const rom = this.#rom;
+		if (!rom) throw new Error('The Apple has no ROMs yet.');
 		const board = new Apple2Plus(rom.rom);
 		// Switches stay where they were flipped, as on a front panel: a reboot leaves them.
 		if (this.#board) board.panel.set(this.#board.panel);
@@ -387,21 +400,28 @@ class KorzApple {
 		this.#seed = null;
 		board.installLanguageCard();
 		const disk = new DiskII(rom.slot);
-		this.#inDrive = ['', ''];
+		const inDrive = ['', ''];
 		for (const image of this.#images) {
 			if (!image) continue;
 			disk.insert(/** @type {1 | 2} */ (image.drive + 1), image.bytes, image.name);
 			if (image.protect) disk.protect(/** @type {1 | 2} */ (image.drive + 1), true);
-			this.#inDrive[image.drive] = image.name;
+			inDrive[image.drive] = image.name;
 		}
 		board.plug(6, disk);
-		this.#videx = null;
-		if (this.#wantVidex) this.#plugVidex(board);
+		const videx = this.#wantVidex ? new Videx(rom.videxFirmware, rom.videxChars) : null;
+		if (videx) board.plug(3, videx);
 		const cpu = this.rung === 'switch' ? new M6502(board) : new Korz6502(board, { korz: this.rung });
 		cpu.reset();
+		return { board, cpu, disk, videx, inDrive };
+	}
+
+	/** Make it the page's Apple: its timing, picture, status and panel from where it is now. @param {Made} made */
+	#install({ board, cpu, disk, videx, inDrive }) {
 		this.#board = board;
 		this.#cpu = cpu;
 		this.#disk = disk;
+		this.#videx = videx;
+		this.#inDrive = inDrive;
 		this.#mark = board.cycles;
 		this.#heard = board.cycles;
 		board.takeSpeaker();
@@ -888,10 +908,69 @@ class KorzApple {
 		return this.boot(this.#images.filter((e) => e !== null));
 	}
 
-	/** @param {'compile' | 'switch' | 'resolve' | 'interpret'} rung */
+	/** Another rung, the Apple carried across as a snapshot: it goes on where it was. @param {'compile' | 'switch' | 'resolve' | 'interpret'} rung */
 	use(rung) {
+		const files = this.#rom && this.phase === 'running' ? new Map(this.snapshot().files) : null;
 		this.rung = rung;
-		if (this.#rom && this.phase === 'running') this.#build();
+		if (files) this.#load(files);
+	}
+
+	/**
+	 * The Apple now, as the cabinet saves it (`saveApple`: the 6502, RAM and switches, the language
+	 * card, the Disk II with its disks as written, the Videx), and the names of the disks.
+	 */
+	snapshot() {
+		const board = this.#board;
+		const cpu = this.#cpu;
+		if (!board || !cpu || this.phase !== 'running') throw new Error('The Apple is not running.');
+		const store = new MemoryStore();
+		saveApple(store, { board, cpu, disk: this.#disk, videx: this.#videx }, 'apple');
+		const drives = this.#inDrive.map((name, i) => (name ? { name, profile: this.#images[i]?.name === name ? (this.#images[i]?.profile ?? '') : '' } : null));
+		store.put(PAGE_FILE, new TextEncoder().encode(JSON.stringify({ drives })));
+		return { cycles: board.cycles, files: [...store.files] };
+	}
+
+	/** Put a snapshot back on this page's rung, its disks in the drives. @param {Map<string, Uint8Array>} files */
+	async restore(files) {
+		await this.#ensureRom();
+		this.#load(files);
+	}
+
+	/** @param {Map<string, Uint8Array>} files */
+	#load(files) {
+		const store = new MemoryStore();
+		for (const [path, bytes] of files) store.put(path, bytes);
+		const page = files.get(PAGE_FILE);
+		/** @type {{ drives?: ({ name: string, profile: string } | null)[] }} */
+		const told = page ? JSON.parse(new TextDecoder().decode(page)) : {};
+		const wantVidex = this.#wantVidex;
+		const images = this.#images;
+		this.#wantVidex ||= store.has('devices/videx/state.yml');
+		this.#images = [null, null];
+		let made;
+		try {
+			made = this.#make();
+			loadApple(store, made);
+		} catch (e) {
+			this.#wantVidex = wantVidex;
+			this.#images = images;
+			throw e;
+		}
+		const shelf = made.disk.state().state.drives;
+		for (let i = 0; i < 2; i++) {
+			const bytes = made.disk.image(/** @type {1 | 2} */ (i + 1));
+			const name = bytes ? (told.drives?.[i]?.name ?? `drive ${i + 1}`) : '';
+			this.#images[i] = bytes ? { name, bytes, drive: i, protect: shelf[i]?.protected, profile: told.drives?.[i]?.profile ?? '' } : null;
+			made.inDrive[i] = name;
+		}
+		this.#keys.length = 0;
+		this.#talk.clear();
+		this.#screenTalk.clear();
+		this.#panelBefore = null;
+		this.#install(made);
+		this.drives = [...made.inDrive];
+		this.error = '';
+		this.phase = 'running';
 	}
 
 	/**

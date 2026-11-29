@@ -97,6 +97,48 @@ Fritz in the house of a Swiss cracking group
 ([worlds/little-computer-people](worlds/little-computer-people/README.md)). None of the Apple II
 Little Computer People disks was played.
 
+## Snapshots
+
+The Korz Apple ][+ saves itself between instructions into the directory of files every cabinet
+snapshot is (`src/korz/apple2/snapshot.ts`, `saveApple` and `loadApple`), so the snapshot library,
+its shelves and its zips carry it unchanged:
+
+| File | What it holds |
+| --- | --- |
+| `SNAPSHOT.yml` | `requires: { cpu: "6502", machine: apple2plus }`, and `cycles`, the board's cycle count |
+| `cpus/6502/state.yml` | the 6502's registers, pins and cycle count, as `state()` gives them on every rung |
+| `board/state.yml`, `ram.bin` | the soft switches, the keyboard latch, speaker and tape levels, annunciators, the panel at `$C041`, the slot ROM switched in; the 48K |
+| `devices/language/state.yml`, `ram.bin` | the language card's four switches; its 16K, bank 1, bank 2, then the top 8K |
+| `devices/disk2/state.yml` | the controller (drive, motor, spin-down, Q7, latch, bus) and each drive's arm, phase, head, write protect, whether it has unflushed writes |
+| `devices/disk2/drive<n>.dsk`, `.nib` | each loaded disk as a 140K image and as its nibble tracks, as written so far |
+| `devices/videx/state.yml`, `ram.bin` | the Videx's CRTC registers, its selected register and page; its 2K of screen |
+
+The ROMs aren't saved: loading wants a board built with the same ones and with a card wherever the
+snapshot has one. Loading parses and checks everything first, then sets the board, the cards and
+the 6502, and empties a compiler's blocks. A snapshot loads on any rung; the switch and the Korz
+rungs are one processor.
+
+The tests (`snapshot.test.ts`) boot DOS 3.3, type a line of BASIC and `SAVE`, and take the
+snapshot once DOS has started writing. They load it through a zip into a fresh Apple on the
+compile rung, a fresh one on the switch rung, and one that had been running Don's Forth, then run
+the loaded Apple a step at a time (compiled blocks on the compile rung) with the original catching
+up an instruction at a time. Every card's state is compared as they go, and memory every 50,000
+steps, back to the `]` prompt, where the disks come out the same. Another test sets every switch
+and register to something unusual, straight into the fields, and checks a load puts each one back
+over an Apple that was running something else. Each of these left out of a load fails a test: the
+board's RAM; the language card's RAM and each of its switches; the drives' head, phase, write
+protect and unflushed writes; the controller's latch and Q7; the Videx's registers and selected
+register. Two left out fail none: the compiler's flush, because a block checks its opcodes before
+it runs, and the video log, which the page's picture starts afresh.
+
+On the page (`korz-apple.svelte.js`, the Snapshots node in `ApplePanels.svelte`) a snapshot adds
+`page/apple.json`, the names of the disks. Every Apple page shares one shelf, `apple2plus`: a load
+builds a new board on the menu's rung, puts the snapshot's own disks in the drives and goes on from
+there. Changing the rung in the menu does the same with the Apple as it is, so a switch from the
+compiler to the switch statement no longer reboots. microM8 keeps its own freeze format and has no
+snapshots here ([SAVE-FILES.md](SAVE-FILES.md#a-rung-keeps-its-own-snapshot)). A DOS 3.3 snapshot's
+zip is about 175 KB.
+
 ## Disk images
 
 The three Apple II file systems are read and written in TypeScript, so the same code runs at build
