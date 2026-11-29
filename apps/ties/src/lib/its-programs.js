@@ -30,8 +30,10 @@ import { VIDEOS } from './game-about.js';
  * `id` names the prompt, for `play` and MUD's arrival (MudArrival.svelte).
  * `play`: the prompt at which the person is in the game; the compass and the words wait for it.
  * `says`: short words said in full when the line you typed is read aloud (tty-voice.svelte.js `sayLine`).
+ * `home`: before `start`, the boot makes the login's directory and the `_MSGS_` file in it, which
+ * is what Zork's SAVE needs (ITS's doc/games.md); without them a guest's save fails.
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean }} ItsProgram
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -179,10 +181,19 @@ export const PROGRAMS = [
 		quit: { label: 'quit', title: 'Leave Zork for DDT, answering y when it asks', steps: [{ keys: 'quit\r', wait: 'affirmative):' }, { idle: 1 }, { keys: 'y\r' }] },
 		lines: [],
 		compass: true,
+		home: true,
 		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
 		baud: 9600,
 		says: { ...DIRECTIONS, i: 'inventory', l: 'look' },
-		asks: [{ id: 'command', when: '(^|\\n)>\\s*$', say: 'Zork waits at the >: type a sentence and press Return, like OPEN MAILBOX, or N to go north.' }],
+		asks: [
+			{ id: 'command', when: '(^|\\n)>\\s*$', say: 'Zork waits at the >: type a sentence and press Return, like OPEN MAILBOX, or N to go north.' },
+			// SAVE writes ZORK SAVE in your directory and leaves the game.
+			{
+				id: 'saved',
+				when: 'Saving\\.[^>]*(^|\\n)\\*\\s*$',
+				say: 'Zork saved the game in your directory and gave the console back to DDT. :ZORK and then RESTORE carry on from there. The save lasts until Start again; a snapshot keeps it for good.'
+			}
+		],
 		see: [
 			{
 				label: "Infocom's Zork on the Apple ][",
@@ -231,7 +242,9 @@ export const PROGRAMS = [
 					line('verbose', 'Describe every room in full'),
 					line('superbrief', 'Only the names of rooms'),
 					line('info', 'What Zork is about'),
-					line('help', 'How to talk to it')
+					line('help', 'How to talk to it'),
+					line('save', 'Save the game in your directory and leave Zork for DDT'),
+					line('restore', 'Back to where the last SAVE was, in a Zork started again with :zork')
 				]
 			}
 		]

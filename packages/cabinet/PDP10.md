@@ -31,7 +31,9 @@ CPU keeps its own I/O instructions: PDP-10 I/O is not modeled as PDP-7 IOTs. Bui
 KA10 in `src/ka10` (SIMH's code ported, and the hand-written halves engine checked against it),
 which boots ITS from the PDP-10/its packs ([The switch boots ITS](#the-switch-boots-its)), and the
 Machine Room's PDP-10 page, which runs it in the browser ([In the browser](#in-the-browser)). The
-Korz sea for the KA10 is not built.
+Korz sea for the KA10 is not built: no slots, resolver or compiler yet. It is parked while the
+page's usability comes first; the pieces it would stand on (the SIMH port, the halves switch,
+lockstep, snapshots and the shared Korz host) are in place.
 
 **TypeScript, on the same kits as the PDP-7.** The KA10 is written in TypeScript on the cabinet's
 Korz CPU kit and device kit ([KORZ-CPU.md](KORZ-CPU.md)), so it shares the sea, the rungs, the

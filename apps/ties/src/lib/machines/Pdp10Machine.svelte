@@ -148,6 +148,7 @@
 	const MONKEY = 1_000_000_000;
 	/** @type {number | null} */
 	let monkeyFrom = null;
+	/** The billion has gone by this boot: one try, even when another video was up and it stayed in. */
 	let monkeyed = false;
 	/** The boot has shown a phase: the next time there is none, its typing is done. */
 	let phased = false;
@@ -158,10 +159,13 @@
 			monkeyed = false;
 			phased = false;
 		} else if (pdp10.phase) phased = true;
-		else if (phased) {
-			monkeyFrom ??= s.instructions;
-			if (s.instructions - monkeyFrom < MONKEY) monkeyed = false;
-			else if (!monkeyed) monkeyed = eggs.hatch('cycles');
+		else if (phased && !monkeyed) {
+			// A snapshot loaded from earlier in a run starts the count again from there.
+			if (monkeyFrom === null || s.instructions < monkeyFrom) monkeyFrom = s.instructions;
+			if (s.instructions - monkeyFrom >= MONKEY) {
+				monkeyed = true;
+				eggs.hatch('cycles');
+			}
 		}
 	});
 
@@ -490,7 +494,7 @@
 </script>
 
 {#snippet restartButton(compact = false)}
-	<button title="Start {pdp10.title || entry.title} again from the tape: everything ITS wrote is gone" onclick={restart}>{compact ? '⏻' : '⏻ Start again'}</button>
+	<button aria-label={compact ? 'Start again' : undefined} title="Start {pdp10.title || entry.title} again from the tape: everything ITS wrote is gone" onclick={restart}>{compact ? '⏻' : '⏻ Start again'}</button>
 {/snippet}
 
 {#snippet speedMenu(compact = false)}
@@ -504,12 +508,13 @@
 {#snippet baudMenu(compact = false)}
 	<label title="How fast the console prints, on this page's clock, whatever speed the KA10 runs at. {BAUDS.find((b) => b.baud === pdp10.baud)?.title}.">
 		{compact ? '⌨' : 'Console'}
-		<select value={pdp10.baud} onchange={(e) => pdp10.setBaud(Number(e.currentTarget.value))}>
+		<select aria-label="How fast the console prints" value={pdp10.baud} onchange={(e) => pdp10.setBaud(Number(e.currentTarget.value))}>
 			{#each BAUDS as b (b.baud)}<option value={b.baud} title={b.title}>{b.label}</option>{/each}
 		</select>
 	</label>
 	<button
 		class="flush"
+		aria-label="Print what is waiting"
 		disabled={!pdp10.waiting}
 		title={pdp10.waiting ? `${pdp10.waiting.toLocaleString()} characters ITS has sent are waiting to print: print them all now` : 'Nothing is waiting to print'}
 		onclick={() => pdp10.flush()}>⏩</button
@@ -519,7 +524,7 @@
 {#snippet viewSwitch(compact = false)}
 	<span class="views" role="group" aria-label="The console: paper, glass or a display">
 		{#each VIEWS as v (v.id)}
-			<button aria-pressed={pdp10.view === v.id} class={{ on: pdp10.view === v.id }} title={v.title} onclick={() => pdp10.setView(v.id)}
+			<button aria-pressed={pdp10.view === v.id} aria-label={compact ? v.label : undefined} class={{ on: pdp10.view === v.id }} title={v.title} onclick={() => pdp10.setView(v.id)}
 				>{VIEW_ICONS[v.id]}{compact ? '' : ` ${v.label}`}</button
 			>
 		{/each}
@@ -527,12 +532,13 @@
 {/snippet}
 
 {#snippet hushButton(compact = false)}
-	<button title="Hush: stop talking now and drop what was waiting to be read. Speak stays on for what ITS prints next." onclick={() => pdp10.voice.hush()}>🤫{compact ? '' : ' Hush'}</button>
+	<button aria-label={compact ? 'Hush' : undefined} title="Hush: stop talking now and drop what was waiting to be read. Speak stays on for what ITS prints next." onclick={() => pdp10.voice.hush()}>🤫{compact ? '' : ' Hush'}</button>
 {/snippet}
 
 {#snippet speakToggle(compact = false)}
 	<button
 		aria-pressed={pdp10.voice.speak}
+		aria-label={compact ? 'Speak' : undefined}
 		class={{ on: pdp10.voice.speak }}
 		title={pdp10.voice.speak
 			? 'Speaking: what ITS prints is read aloud when it pauses, not the echo of what you type. Click to stop.'
@@ -544,6 +550,7 @@
 {#snippet bellToggle(compact = false)}
 	<button
 		aria-pressed={!pdp10.bellMuted}
+		aria-label={compact ? 'Bell' : undefined}
 		class={{ ringing: pdp10.ringing }}
 		title={pdp10.bellMuted ? 'The bell is muted: Control-G only flashes. Click to hear it.' : "The bell: Control-G rings a Model 33's bell. Click to mute it."}
 		onclick={() => pdp10.muteBell(!pdp10.bellMuted)}>{pdp10.bellMuted ? '🔕' : '🔔'}{compact ? '' : ' Bell'}</button
@@ -580,15 +587,15 @@
 {/snippet}
 
 {#snippet ctrlZKey(compact = false)}
-	<button title="Control-Z: stop the program and go back to DDT" onclick={() => send('\x1a')}>{compact ? '^Z' : '^Z Back to DDT'}</button>
+	<button aria-label={compact ? 'Control-Z, back to DDT' : undefined} title="Control-Z: stop the program and go back to DDT" onclick={() => send('\x1a')}>{compact ? '^Z' : '^Z Back to DDT'}</button>
 {/snippet}
 
 {#snippet ctrlGKey(compact = false)}
-	<button title="Control-G: quit what Lisp or MACSYMA is doing, back to its prompt" onclick={() => send('\x07')}>{compact ? '^G' : '^G Quit'}</button>
+	<button aria-label={compact ? 'Control-G, quit' : undefined} title="Control-G: quit what Lisp or MACSYMA is doing, back to its prompt" onclick={() => send('\x07')}>{compact ? '^G' : '^G Quit'}</button>
 {/snippet}
 
 {#snippet copyButton(compact = false)}
-	<button title="Copy everything on the paper as text" onclick={copyPaper}>{copied ? '✓' : compact ? '📋' : '📋 Copy the paper'}</button>
+	<button aria-label={compact ? (copied ? 'Copied' : 'Copy the paper') : undefined} title="Copy everything on the paper as text" onclick={copyPaper}>{copied ? '✓' : compact ? '📋' : '📋 Copy the paper'}</button>
 {/snippet}
 
 {#snippet readout()}

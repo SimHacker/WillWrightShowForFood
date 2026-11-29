@@ -53,6 +53,18 @@ const TOPS10_BOOT = [
 		['tty no crlf', '\n.']
 	].flatMap(([keys, wait, phase]) => [{ idle: 0.5 }, { keys: `${keys}\r`, wait, ...(phase ? { phase } : {}) }])
 ];
+/**
+ * A directory for `login`, and the `_MSGS_` file Zork's SAVE looks for in it, as ITS's
+ * doc/games.md makes them. DDT answers the directory with FILE NOT FOUND, as the docs say it will.
+ * @param {string} login
+ */
+const homeSteps = (login) => [
+	{ keys: `:print ${login};..new. (udir)\r`, wait: 'FILE NOT FOUND', phase: `Making ${login.toUpperCase()}; a directory, for saved games` },
+	{ idle: 0.5 },
+	{ keys: `:create ${login};_msgs_ ${login}\r`, wait: 'for help.' },
+	{ keys: '\x03', wait: '*' },
+	{ idle: 1 }
+];
 const TAPES = /** @type {Record<string, string>} */ ({ 'dskdmp.rim': dskdmpUrl, 'hhtest.rim': hhtestUrl });
 /** Lines of paper kept; older ones are torn off. */
 const PAPER = 2000;
@@ -255,6 +267,7 @@ class Pdp10 {
 						{ keys: `:login ${login}\r`, wait: 'Happy hacking', phase: `Logging in as ${login.toUpperCase()}` },
 						{ idle: 2 },
 						...(this.view === 'paper' ? [] : [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, { idle: 1 }]),
+						...(program?.home ? homeSteps(login) : []),
 						...started
 					];
 		this.lines = [''];
