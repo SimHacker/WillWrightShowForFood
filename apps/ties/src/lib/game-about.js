@@ -58,7 +58,7 @@ export const ABOUT = {
 			{ label: 'MIT Zork sources', url: 'https://github.com/MITDDC/zork', title: 'Source code for a 1977 version of Zork, from MIT' },
 			{ label: 'Zork I sources', url: 'https://github.com/historicalsource/zork1', title: "Infocom's Zork I, the microcomputer version, in ZIL" }
 		],
-		songs: [SONGS.pitchDark, SONGS.walkthrough, SONGS.textAdventure, SONGS.allThisTime]
+		songs: [SONGS.pitchDark, SONGS.walkthrough, SONGS.textAdventure, SONGS.allThisTime, SONGS.internetSucks]
 	},
 	mud: {
 		id: 'mud',
@@ -72,6 +72,6 @@ export const ABOUT = {
 			{ label: "Richard Bartle's pages", url: 'https://mud.co.uk/richard/', title: 'His writing on MUD, virtual worlds and game design' },
 			{ label: "MIT's Zork on ITS", url: '/machine/games/zork/', title: "The game MUD's authors had played, on the PDP-10" }
 		],
-		songs: [SONGS.internetSucks, SONGS.textAdventure]
+		songs: [SONGS.internetSucks, SONGS.pitchDark, SONGS.walkthrough, SONGS.textAdventure, SONGS.allThisTime]
 	}
 };
