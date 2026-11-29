@@ -233,6 +233,15 @@ function script() {
 	}
 }
 
+/** What the halves rung has handed the SIMH port, as [opcode, count] pairs, most first. @returns {[number, number][]} */
+function handedOver(cpu) {
+	const counts = cpu.coprocessed;
+	if (!counts) return [];
+	const out = [];
+	for (let op = 0; op < counts.length; op++) if (counts[op]) out.push([op, counts[op]]);
+	return out.sort((a, b) => b[1] - a[1]);
+}
+
 function stats(now) {
 	const cpu = m?.cpu;
 	if (!cpu || now - lastStats < STATS_MS) return;
@@ -248,6 +257,7 @@ function stats(now) {
 		pc: cpu.PC,
 		reads: m?.dp.reads ?? 0,
 		writes: m?.dp.writes ?? 0,
+		coprocessed: handedOver(cpu),
 		packs: packs.map((p) => ({ chunks: p.chunks.size, bytes: p.bytes, dirty: p.dirty.size }))
 	});
 }

@@ -71,7 +71,7 @@ const IDLE_KEY = 'pdp10-idle-logout';
 
 const CALLS = new Map(ITS_CALLS.map((c) => [c.addr, c]));
 
-/** @typedef {{ instructions: number, seconds: number, mips: number, fast: boolean, pc: number, reads: number, writes: number, packs: { chunks: number, bytes: number, dirty: number }[] }} Stats */
+/** @typedef {{ instructions: number, seconds: number, mips: number, fast: boolean, pc: number, reads: number, writes: number, packs: { chunks: number, bytes: number, dirty: number }[], coprocessed: [number, number][] }} Stats */
 
 /** The KA10's paces, slowest first, as the PDP-7's and the Apple's speed sliders have them; 1× is a real KA10. */
 export const RATES = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, Infinity].map((rate) => ({

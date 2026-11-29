@@ -3919,7 +3919,7 @@
 			{/if}
 		{/snippet}
 		{#snippet debugNode()}
-			<Outline id="pdp7-debug" move={moveNode} title="Debugging: the Korz seas" hint="The seas behind the CPU and the 340: which slot decides, what it costs, and the JavaScript generated" bind:open={debugOpen}>
+			<Outline id="pdp7-debug" move={moveNode} title="Korz: the CPU's and the 340's seas, their slots and the compiled code" hint="The Korz seas behind the CPU and the 340: which slot decides, what it costs, and the JavaScript the resolver and the compiler generated. Read-only." bind:open={debugOpen}>
 				<Outline id="pdp7-slots" title="Slots" hint="Which slot decides the next instruction and display word, and what the emulator costs" bind:open={slotsOpen}>
 					{@render slotsBody()}
 				</Outline>

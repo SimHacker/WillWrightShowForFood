@@ -3,10 +3,15 @@
 	// code (an instruction a line, disassembled), and trace (the last instructions run, with
 	// the registers each found). A click on an operand or a byte goes there; the trail
 	// remembers where you came from. Reads are peeks, so no soft switch is touched.
+	import { untrack } from 'svelte';
 	import { APPLE2_SYMBOLS, apple2Name, before65, disassemble65, hex2, hex4 } from '@wwsff/cabinet/korz/apple2';
 
-	/** @type {{ korz: { peek: (a: number) => number, pc: number, tracing: (on: boolean) => void, trace: import('@wwsff/cabinet/korz/apple2').Trace65 } }} */
-	let { korz } = $props();
+	/**
+	 * `at`, when it changes, shows that address as code: the Korz browser's "memory" button. `n`
+	 * counts the asks, so asking for the same address again goes there again.
+	 * @type {{ korz: { peek: (a: number) => number, pc: number, tracing: (on: boolean) => void, trace: import('@wwsff/cabinet/korz/apple2').Trace65 }, at?: { addr: number, n: number } | null }}
+	 */
+	let { korz, at = null } = $props();
 
 	const LINES = 16;
 	const COLS = 8;
@@ -103,6 +108,14 @@
 		if (view === 'trace') view = 'code';
 		base = view === 'hex' ? a - (a % COLS) : a;
 	}
+	$effect(() => {
+		const asked = at;
+		if (!asked) return;
+		untrack(() => {
+			view = 'code';
+			go(asked.addr, true);
+		});
+	});
 	function goBack() {
 		const a = trail.at(-1);
 		if (a === undefined) return;
@@ -149,7 +162,7 @@
 	const bytesHex = (/** @type {readonly number[]} */ b) => b.map(hex2).join(' ');
 </script>
 
-<div class="mem">
+<div class="mem" data-home="apple-mem">
 	<div class="mem-bar mem-views" role="group" aria-label="View">
 		{#each VIEWS as [id, label, hint] (id)}
 			<button type="button" class="mem-view" class:on={view === id} aria-pressed={view === id} title={hint} onclick={() => (view = /** @type {any} */ (id))}>{label}</button>

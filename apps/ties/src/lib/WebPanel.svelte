@@ -125,10 +125,18 @@
 				const text = (await res.text()).replace(/^---\n[\s\S]*?\n---\n/, '');
 				const page = document.createElement('div');
 				page.innerHTML = md.render(text);
+				const seen = new Map();
+				for (const hd of page.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+					const slug = (hd.textContent ?? '').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+					const n = seen.get(slug) ?? 0;
+					seen.set(slug, n + 1);
+					hd.setAttribute('data-anchor', n ? `${slug}-${n}` : slug);
+				}
+				const base = url.split('#')[0];
 				for (const a of page.querySelectorAll('a[href]')) {
 					const to = new URL(/** @type {string} */ (a.getAttribute('href')), url).href;
 					a.setAttribute('href', to);
-					if (to.startsWith(`${url}#`) || !/^https?:/.test(to)) continue;
+					if (to.startsWith(`${base}#`) || !/^https?:/.test(to)) continue;
 					a.setAttribute('target', '_blank');
 					a.setAttribute('rel', 'noopener noreferrer');
 					a.setAttribute('data-view', '');
@@ -148,6 +156,20 @@
 			doc = null;
 			read(v);
 		}
+	});
+	/**
+	 * Scroll the file to a heading, as GitHub names them (`#the-ka10-as-a-sea`), inside the viewer
+	 * only: the page stays where it is. @param {string} hash
+	 */
+	function toAnchor(hash) {
+		const name = decodeURIComponent(hash.replace(/^#/, ''));
+		const el = name && frame?.querySelector(`[data-anchor="${CSS.escape(name)}"]`);
+		if (!el) return false;
+		frame.scrollTop += el.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+		return true;
+	}
+	$effect(() => {
+		if (doc?.html && frame) toAnchor(new URL(doc.url).hash);
 	});
 	$effect(() => {
 		const pdf = doc?.pdf;
@@ -170,6 +192,11 @@
 		if (top || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 		const a = /** @type {Element | null} */ (e.target)?.closest?.('a[href]');
 		if (!(a instanceof HTMLAnchorElement) || a.closest('.web .links')) return;
+		if (a.hash && frame?.contains(a) && a.href.split('#')[0] === webPanel.view?.url.split('#')[0]) {
+			e.preventDefault();
+			toAnchor(a.hash);
+			return;
+		}
 		if (!viewable(a.href) && !a.hasAttribute('data-view')) return;
 		e.preventDefault();
 		const name = a.dataset.name || a.title.split('. Opens ')[0].split(': ')[0] || a.textContent?.trim() || a.href;

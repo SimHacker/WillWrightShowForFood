@@ -11,6 +11,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { launchUrl } from '@wwsff/catalog';
 	import { dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
+	import { disassemble10 } from '@wwsff/cabinet/ka10';
 	import AboutPanel from '../AboutPanel.svelte';
 	import WebPanel from '../WebPanel.svelte';
 	import { switchDrawing } from '../switch-drawing.js';
@@ -193,7 +194,7 @@
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -446,6 +447,14 @@
 	const disksSummary = $derived(
 		tape ? 'no packs: a tape on the bare machine' : s ? `${mb(s.packs.reduce((n, p) => n + p.bytes, 0))} fetched · ${s.packs.reduce((n, p) => n + p.dirty, 0)} blocks changed` : 'not read yet'
 	);
+	const PDP10_DOC = 'https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PDP10.md';
+	/** What the halves switch has handed the SIMH port since the start, by opcode. */
+	const handedOver = $derived.by(() => {
+		const handed = s?.coprocessed ?? [];
+		if (!handed.length) return 'nothing handed over yet';
+		const total = handed.reduce((n, [, c]) => n + c, 0);
+		return `${total.toLocaleString('en')} instructions so far (${handed.map(([op, c]) => `${disassemble10(op * 2 ** 27).name ?? op.toString(8)} ${c.toLocaleString('en')}`).join(', ')})`;
+	});
 
 	/** The data switches as a music seed, an entry's `switches:` in its/catalog.yml. */
 	const seed = {
@@ -890,6 +899,46 @@
 	</Outline>
 {/snippet}
 
+{#snippet korzNode()}
+	<Outline
+		id="pdp10-korz"
+		move={moveNode}
+		title="Korz: the emulator, its rungs and the sea to come"
+		hint="Which emulator runs the KA10, the SIMH port it is checked against, and the Korz sea planned for it, which is not built yet. Read-only."
+		summary="the halves switch, in a worker"
+	>
+		<table class="packs rungs">
+			<thead><tr><th>Rung</th><th>What it is</th><th>On this page</th></tr></thead>
+			<tbody>
+				<tr>
+					<td>SIMH port<br /><code>Ka10</code></td>
+					<td>SIMH's <code>kx10_cpu.c</code>, its KA10 and ITS paths, ported line for line to TypeScript, with its words as BigInts as SIMH's are 64-bit integers. The reference the rungs above it are checked against.</td>
+					<td>the halves switch's coprocessor{#if pdp10.stats}: {handedOver}{/if}</td>
+				</tr>
+				<tr class="running">
+					<td>Halves switch<br /><code>Ka10Halves</code></td>
+					<td>Written by hand: words as numbers below 2<sup>36</sup>, core as two arrays of 18-bit halves, the layout the Korz rungs will use. Its floating point is a plug-in unit, <code>exact</code>, SIMH's algorithm in plain numbers.</td>
+					<td>runs the KA10</td>
+				</tr>
+				<tr>
+					<td>Korz sea</td>
+					<td>The instruction set as slots on selectors (<code>read</code>, <code>write</code>, <code>ea</code>, <code>exec</code>, <code>skip</code>, <code>jump</code>, <code>io</code>, <code>uuo</code>), each opcode family's choices a dimension: which half goes where, a boolean's truth table, a test's mask and skip. The resolver would write the 512-entry opcode table from them, as it writes the PDP-7's.</td>
+					<td>not built</td>
+				</tr>
+			</tbody>
+		</table>
+		<p class="note">
+			The two switches run in lockstep in the cabinet's tests and scripts, compared after every instruction, and agree for 40 million instructions through ITS's boot and
+			logins; that runs in Node, not on this page. The Apple's and the PDP-7's Korz nodes browse their seas; the KA10 has nothing to browse until its sea is built.
+			<a href="{PDP10_DOC}#the-halves-switch-runs-in-lockstep" target="_blank" rel="noopener noreferrer" data-view data-name="PDP10.md: the halves switch runs in lockstep"
+				>The lockstep</a
+			>
+			and
+			<a href="{PDP10_DOC}#the-ka10-as-a-sea" target="_blank" rel="noopener noreferrer" data-view data-name="PDP10.md: the KA10 as a sea">the sea's plan</a> open in the viewer.
+		</p>
+	</Outline>
+{/snippet}
+
 {#snippet prefsNode()}
 	<Outline id="pdp10-prefs" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
 		<PagePrefs {bar} keys={PREF_KEYS} />
@@ -1027,6 +1076,7 @@
 			{:else if key === 'pdp10-jobs'}{@render jobsNode()}
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}
+			{:else if key === 'pdp10-korz'}{@render korzNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}
 			{:else if key === 'pdp10-about'}{@render aboutNode()}{/if}
 		{/each}
@@ -1354,6 +1404,17 @@
 	.packs td {
 		padding: 0.1rem 0.8rem 0.1rem 0;
 		text-align: left;
+	}
+	.rungs td {
+		padding-bottom: 0.4rem;
+		vertical-align: top;
+	}
+	.rungs td:first-child {
+		white-space: nowrap;
+	}
+	.rungs .running td:first-child,
+	.rungs .running td:last-child {
+		font-weight: bold;
 	}
 	.die {
 		background: #eee;

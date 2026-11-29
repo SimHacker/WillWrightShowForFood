@@ -128,6 +128,9 @@ right end (the speed readout) sits under the screen's corner.
   known to refuse frames (`REFUSES`, found by asking every link in About, 27 November 2026)
   gets a card with its name, its line and a new-tab button rather than a blank frame; so
   does a GitHub file that cannot be read.
+- A markdown file's headings get GitHub's names (`data-anchor`), so a link to
+  `PDP10.md#the-ka10-as-a-sea` opens at that heading, and the file's own `#` links scroll it,
+  inside the viewer only: the page stays where it is.
 - A link to `/machine/...` runs that machine inside this one, with its own outline and its
   own viewer, so a tree of machines can be built: About's Yo Dawg section.
 - Its height is a grip under it, kept per kind (`web-panel-height-<kind>`): videos as big as
@@ -243,9 +246,13 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   its own controls offered with 📌, and Settings folded into Preferences.
 - **One set of nodes on every machine**, in one order: viewer; what to do (play, the guide,
   the programs); the terminal or console; the CPU; memory; devices; the dance; the engine;
-  snapshots; preferences; About. A node a machine has nothing for says so in a line. Missing
-  today: Memory and an Engine node on the PDP-10 (the SIMH port and the hand-written engine
-  checked against it), Slots and jump-to-memory in the Apple's Korz node, Snapshots on the
+  snapshots; preferences; About. A node a machine has nothing for says so in a line. The
+  engine is the Korz node, titled "Korz: …" on every machine, just before Snapshots or
+  Preferences: the Apple's (the emulator, the 6502's sea, the compiled blocks, and a block's
+  "memory" button opening the Memory node at it), the PDP-7's (its Slots and its Korz browser,
+  once "Debugging"), and the PDP-10's (the halves switch that runs it, the SIMH port it hands
+  `ASHC` to and is checked against, counted live, and the sea, not built). Missing today: Slots
+  in the Apple's Korz node, a browser in the PDP-10's once its sea exists, Snapshots on the
   Apple and the PDP-10.
 - **Pinning a sub-tree as a clone in the outline.** Rather than a copy in the toolbar's
   column, a pinned panel could become an outline node of its own at the top, a clone of its

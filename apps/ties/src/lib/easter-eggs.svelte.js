@@ -19,7 +19,7 @@ import { SONGS, VIDEOS } from './game-about.js';
 export const EGGS = [
 	{ id: 'grue', label: 'Grue', url: SONGS.pitchDark.url, title: SONGS.pitchDark.label },
 	{ id: 'pdp10', label: 'PDP-10', url: VIDEOS.larsPlaylist.url, title: VIDEOS.larsPlaylist.label },
-	{ id: 'its', label: 'ITS', url: VIDEOS.itsOverview.url, title: VIDEOS.itsOverview.label },
+	{ id: 'its', label: 'ITS', url: VIDEOS.pidp10Ddt.url, title: VIDEOS.pidp10Ddt.label },
 	{ id: 'cycles', label: 'Billion Cycle Monkey', url: VIDEOS.monkeyOnYourBack.url, title: VIDEOS.monkeyOnYourBack.label },
 	{ id: 'code', label: 'Code Monkey', url: VIDEOS.codeMonkey.url, title: VIDEOS.codeMonkey.label }
 ];

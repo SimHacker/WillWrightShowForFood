@@ -50,10 +50,11 @@ export const VIDEOS = {
 		url: 'https://www.youtube.com/watch?v=kVmFqmiiM-0',
 		title: "Twenty-eight minutes on SDF's public ITS: logging in with ^Z, a new directory, INFO, then hello world in MIDAS, written in EMACS and stepped through in DDT"
 	},
-	itsOverview: {
-		label: "Lars Brinkhoff's overview of MIT's ITS under KA10 simulation",
-		url: 'https://www.youtube.com/watch?v=8FzGWbh0T6M',
-		title: 'Forty-nine minutes at Uppsala University, posted by Red Martian in 2018: Lars shows ITS running on a simulated KA10, as this page runs it'
+	pidp10Ddt: {
+		label: 'PiDP10, Computerphile: the command line of ITS is the debugger',
+		url: 'https://www.youtube.com/watch?v=hISbyatih44&list=PLO5WTGuS5ZjUn1hsRVrgr7UV9alEE5keL&t=377',
+		title:
+			"Computerphile's tour of ITS on Oscar Vermeulen's PiDP-10 (2026), from 6:17: Spacewar stopped with Control-Z and its number of suns changed in DDT while it runs, then EMACS, LISP, munching squares, Gosper's Life and Maze War. Number 50 of Lars Brinkhoff's PDP-10 playlist, which plays on after it"
 	},
 	ddtHello: {
 		label: 'Tutorial: live debugging in DDT, by Lars Brinkhoff',

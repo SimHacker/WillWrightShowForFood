@@ -18,7 +18,7 @@ a closed node has not drawn them. The labels say nothing of what sets them off.
 |-----|-------|------------------|---------|
 | Grue | MC Frontalot, "It Is Pitch Dark" | Zork's grue, on the Apple and on ITS | `grue.svelte.js` |
 | PDP-10 | Lars Brinkhoff's PDP-10 playlist | dying in MUD, or MUD ending, on TOPS-10 | `Pdp10Machine.svelte` |
-| ITS | Lars's overview of ITS at Uppsala | the console going back to DDT from Zork, by quit or Control-Z | `Pdp10Machine.svelte`, from the job table |
+| ITS | Computerphile's PiDP10, from 6:17, where Spacewar is stopped with Control-Z and its number of suns changed in DDT while it runs ("the command line of ITS is the debugger"), then on through Lars's PDP-10 playlist | the console going back to DDT from Zork, by quit or Control-Z | `Pdp10Machine.svelte`, from the job table |
 | Billion Cycle Monkey | Aldo Nova, "Monkey On Your Back" | the KA10 running 1,000,000,000 instructions after the boot's typing is done | `Pdp10Machine.svelte`, from the stats |
 | Code Monkey | Jonathan Coulton, "Code Monkey" | a program to program with starting: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10; on the Apple, pressing a start of an app that is a language (Forth, both Logos, Pascal) | `Pdp10Machine.svelte`, from the job tables; `AppleApp.svelte`, from `tags.language` in APPS.yml |
 

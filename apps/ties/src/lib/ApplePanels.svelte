@@ -21,6 +21,7 @@
 	import { ABOUT } from './game-about.js';
 	import Pinnable from './Pinnable.svelte';
 	import { toolbar } from './toolbar.svelte.js';
+	import { seekHome } from './outline-reveal.svelte.js';
 
 	/**
 	 * angel: the screen angel (AppleApp), the first node, open.
@@ -40,6 +41,14 @@
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
+
+	/** Where the Korz browser asked the memory node to go. @type {{ addr: number, n: number } | null} */
+	let memAt = $state(null);
+	/** @param {number} addr */
+	function openMemAt(addr) {
+		memAt = { addr, n: (memAt?.n ?? 0) + 1 };
+		seekHome(['apple-mem'], 'apple-mem');
+	}
 
 	const hex = (/** @type {number} */ n, /** @type {number} */ w) => (n ?? 0).toString(16).toUpperCase().padStart(w, '0');
 	const FLAGS = [
@@ -357,7 +366,7 @@
 {#snippet memNode()}
 	<Outline id="apple-mem" move={moveNode} title="Memory" hint="Memory as the PDP-7's panel shows core: hex, the 6502 code disassembled, and the trace of instructions run" summary={memSummary} resize>
 		{#if apple.korz && running}
-			<AppleMemory korz={apple.korz} />
+			<AppleMemory korz={apple.korz} at={memAt} />
 		{:else if !apple.korz}
 			<p class="off">microM8 keeps its memory inside its Go core; pick a Korz level in the menu to see it.</p>
 		{:else}
@@ -379,7 +388,7 @@
 {#snippet korzNode()}
 	<Outline id="apple-korz" move={moveNode} title="Korz: the emulator, the 6502's sea and the compiled code" hint="Which emulator runs the Apple, and the Korz structures: the 6502's sea, its slots, and the JavaScript the compiler made from the Apple's code. Read-only." summary={engine}>
 		<div class="row"><Pinnable {bar} id="engine" /></div>
-		<KorzBrowser roots={() => apple.korzRoots()} follow={() => apple.korzFollow()} />
+		<KorzBrowser roots={() => apple.korzRoots()} follow={() => apple.korzFollow()} onOpen={openMemAt} />
 	</Outline>
 {/snippet}
 
