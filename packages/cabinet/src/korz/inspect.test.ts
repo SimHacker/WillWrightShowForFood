@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compiler65Node, compiler7Node, dispatchNode, lister65, sea65Node, seaNode, type KorzNode } from "./inspect.js";
+import { compiler65Node, compiler7Node, dispatchNode, lister65, sea65Node, seaNode, slots65, type KorzNode } from "./inspect.js";
 import { Korz6502 } from "./m6502.js";
 import { KorzPdp7 } from "./pdp7.js";
 
@@ -61,6 +61,31 @@ class Ram {
 		return this.read(a);
 	}
 }
+
+test("inspect: the 6502's Slots view, the slots that answer the opcode at the PC and the ones ruled out", () => {
+	const ram = new Ram();
+	ram.mem.set([0xa2, 0x0a, 0xca, 0xd0, 0xfd, 0x4c, 0x00, 0x08], 0x800);
+	const cpu = new Korz6502(ram, { korz: "compile" });
+	cpu.pc = 0x800;
+	const at = slots65(cpu);
+	assert.equal(at.name, "LDX #imm");
+	assert.deepEqual(
+		at.why.map((w) => [w.selector, w.chain[0]?.slot]),
+		[
+			["exec", "LDX"],
+			["mode", "#imm"],
+		],
+	);
+	assert.ok(at.why[0]!.others.some((o) => /doesn't match on/.test(o.reason)));
+	assert.deepEqual(at.seas[0]!.selectors.map((s) => s.selector), ["exec", "mode"]);
+	assert.ok(at.seas[0]!.selectors[1]!.slots.some((s) => s.by === "zp" && s.guard === "bbb=1"));
+	for (let i = 0; i < 100 && cpu.pc !== 0x805; i++) cpu.step();
+	const jmp = slots65(cpu, at.seas);
+	assert.equal(jmp.name, "JMP abs");
+	assert.equal(jmp.why.length, 1, "JMP abs calls no mode slot");
+	assert.ok(jmp.compiler!.built > 0);
+	assert.equal(jmp.seas, at.seas);
+});
 
 test("inspect: the 6502 sea names its slots' wins as opcodes, and says why for the next one", () => {
 	const ram = new Ram();

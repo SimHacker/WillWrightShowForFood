@@ -11,6 +11,7 @@
 	import EasterEggs from './EasterEggs.svelte';
 	import { eggs } from './easter-eggs.svelte.js';
 	import KorzBrowser from './KorzBrowser.svelte';
+	import KorzSlots from './KorzSlots.svelte';
 	import WebPanel from './WebPanel.svelte';
 	import AppleMemory from './AppleMemory.svelte';
 	import DancePanel from './DancePanel.svelte';
@@ -386,9 +387,18 @@
 {/snippet}
 
 {#snippet korzNode()}
-	<Outline id="apple-korz" move={moveNode} title="Korz: the emulator, the 6502's sea and the compiled code" hint="Which emulator runs the Apple, and the Korz structures: the 6502's sea, its slots, and the JavaScript the compiler made from the Apple's code. Read-only." summary={engine}>
+	<Outline id="apple-korz" move={moveNode} title="Korz: the emulator, the 6502's sea and the compiled code" hint="Which emulator runs the Apple, which slots answer the instruction at the PC, and the Korz structures: the 6502's sea, its slots, and the JavaScript the compiler made from the Apple's code. Read-only." summary={engine}>
 		<div class="row"><Pinnable {bar} id="engine" /></div>
-		<KorzBrowser roots={() => apple.korzRoots()} follow={() => apple.korzFollow()} onOpen={openMemAt} />
+		<Outline id="apple-slots" title="Slots" hint="Which slots of the 6502's sea answer the instruction at the PC, the ones ruled out and why, what the compiler has built, and every slot by selector">
+			<KorzSlots
+				view={() => apple.korzSlots()}
+				onOpen={openMemAt}
+				none={apple.id === 'microm8' ? 'microM8 is not built on Korz; pick a Korz level in the menu above.' : 'The switch-statement 6502 has no slots; pick a Korz level in the menu above.'}
+			/>
+		</Outline>
+		<Outline id="apple-korz-browser" title="Korz browser" hint="Browse the 6502's sea, its slots, the compiled blocks and the JavaScript the resolver and the compiler generated. Read-only." opened>
+			<KorzBrowser roots={() => apple.korzRoots()} follow={() => apple.korzFollow()} onOpen={openMemAt} />
+		</Outline>
 	</Outline>
 {/snippet}
 

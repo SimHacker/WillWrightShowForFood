@@ -34,7 +34,7 @@ import { APPLE2_CALLS, APPLE2_REGIONS, switchWord, panelSeedBytes, panelSeedText
 /** The ROM routines the dance listens for, by entry address. */
 const CALLS = new Map(APPLE2_CALLS.map((c) => [c.addr, c]));
 import { BusDance, speedLoad } from './bus-dance.svelte.js';
-import { block65Node, compiler65Node, dispatchNode, lister65, sea65Node } from '@wwsff/cabinet/korz/inspect';
+import { block65Node, compiler65Node, dispatchNode, lister65, sea65Node, slots65 } from '@wwsff/cabinet/korz/inspect';
 import { FRAME_BYTES, FRAME_HEIGHT, FRAME_WIDTH, appleKey } from '@wwsff/cabinet/microm8';
 import plusRomUrl from '../../../../packages/cabinet/roms/apple2/apple2plus.rom?url';
 import diskRomUrl from '../../../../packages/cabinet/roms/apple2/diskii.rom?url';
@@ -318,6 +318,18 @@ class KorzApple {
 		if (out.length) out.push(dispatchNode());
 		else out.push({ id: 'none', label: 'No Korz structures', note: 'the switch-statement 6502 has none; pick a Korz level in the Emulator menu above' });
 		return out;
+	}
+
+	/** @type {{ cpu: object, generation: number, seas: readonly import('@wwsff/cabinet/korz/inspect').SeaList[] } | null} */
+	#seaLists = null;
+	/** The Slots view: the slots that answer the opcode at the PC, the compiler's counts, the sea; null off Korz. */
+	korzSlots() {
+		const cpu = this.#cpu;
+		if (!(cpu instanceof Korz6502)) return null;
+		const kept = this.#seaLists;
+		const view = slots65(cpu, kept && kept.cpu === cpu && kept.generation === cpu.sea.generation ? kept.seas : undefined);
+		this.#seaLists = { cpu, generation: cpu.sea.generation, seas: view.seas };
+		return view;
 	}
 
 	/** The compiled block that starts at the PC, if there is one. */

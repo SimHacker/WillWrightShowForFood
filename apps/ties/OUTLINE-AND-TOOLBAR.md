@@ -248,13 +248,13 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   the programs); the terminal or console; the CPU; memory; devices; the dance; the engine;
   snapshots; preferences; About. A node a machine has nothing for says so in a line. The
   engine is the Korz node, titled "Korz: …" on every machine, just before Snapshots or
-  Preferences: the Apple's (the emulator, the 6502's sea, the compiled blocks, and a block's
-  "memory" button opening the Memory node at it), the PDP-7's (its Slots and its Korz browser,
-  once "Debugging"), and the PDP-10's (the halves switch that runs it, the SIMH port it is
-  checked against and would hand floating point to with no unit plugged in, what it hands over
-  counted live, and the sea, not built). Missing today: Slots
-  in the Apple's Korz node, a browser in the PDP-10's once its sea exists, Snapshots on the
-  Apple and the PDP-10.
+  Preferences: the Apple's (the emulator; Slots, the slots of each selector that answer the
+  instruction at the PC, the ones ruled out and why, and every slot by its guard; the Korz
+  browser; the PC and a block's "memory" button opening the Memory node there), the PDP-7's
+  (its Slots and its Korz browser, once "Debugging"), and the PDP-10's (the halves switch that
+  runs it, the SIMH port it is checked against and would hand floating point to with no unit
+  plugged in, what it hands over counted live, and the sea, not built). Missing today: a
+  browser in the PDP-10's once its sea exists, Snapshots on the Apple and the PDP-10.
 - **Pinning a sub-tree as a clone in the outline.** Rather than a copy in the toolbar's
   column, a pinned panel could become an outline node of its own at the top, a clone of its
   home with a close box, reordered by its grip like any node; the toolbar keeps the row of

@@ -388,6 +388,78 @@ export function sea65Node(cpu: Korz6502): KorzNode {
 	});
 }
 
+/** One selector's answer at a point: the slots that ran, in order, and the rest with why not. */
+export type WhyAt = {
+	readonly selector: string;
+	readonly chain: readonly { slot: string; reason: string }[];
+	readonly others: readonly { slot: string; reason: string }[];
+};
+
+/** A sea's selectors, each with its table's shape and its slots' guards. */
+export type SeaList = {
+	readonly name: string;
+	readonly total: number;
+	readonly selectors: readonly { selector: string; dims: string[]; size: number; table: boolean; slots: { by: string; layer: string; guard: string }[] }[];
+};
+
+/** What a Slots panel shows: where the machine is, which slots answer there, what the compiler did, and the seas. */
+export type SlotsView = {
+	readonly pc: number;
+	readonly op: number;
+	readonly name: string;
+	readonly why: readonly WhyAt[];
+	readonly compiler: { built: number; invalidated: number } | null;
+	readonly seas: readonly SeaList[];
+};
+
+export function whyAt<C extends object>(sea: Sea<C>, selector: string, c: C): WhyAt {
+	const lines = sea.why(selector, c);
+	return {
+		selector,
+		chain: lines.filter((l) => l.order >= 0).sort((a, b) => a.order - b.order).map((l) => ({ slot: l.slot, reason: l.reason })),
+		others: lines.filter((l) => l.order < 0).map((l) => ({ slot: l.slot, reason: l.reason })),
+	};
+}
+
+export function seaList<C extends object>(name: string, sea: Sea<C>): SeaList {
+	return {
+		name,
+		total: sea.slots().length,
+		selectors: sea.selectors().map((selector) => {
+			const shape = sea.shape(selector);
+			return {
+				selector,
+				dims: shape.dims.map((d) => (shape.kinds[d] ? `${d} (${shape.kinds[d]} kinds)` : d)),
+				size: shape.size,
+				table: shape.table,
+				slots: sea.slots(selector).map((s) => ({ by: s.by, layer: s.layer, guard: sea.guardText(s) })),
+			};
+		}),
+	};
+}
+
+/**
+ * The 6502's Slots view: the opcode at the PC, the `exec` slots that run it and the `mode` slot
+ * when its column calls one, and the sea. `seas` is passed in so a caller can keep it between
+ * calls while the sea's generation stays the same.
+ */
+export function slots65(cpu: Korz6502, seas?: readonly SeaList[]): SlotsView {
+	const pc = cpu.pc & 0xffff;
+	const op = cpu.bus.peek?.(pc) ?? 0;
+	const o = opcode65(cpu.sea, op);
+	const c = { ...fields(op), op, store: false } as unknown as K65;
+	const why = [whyAt(cpu.sea, "exec", c)];
+	if (o.mode) why.push(whyAt(cpu.sea, "mode", c));
+	return {
+		pc,
+		op,
+		name: o.name,
+		why,
+		compiler: cpu.compiler ? { built: cpu.compiler.built, invalidated: cpu.compiler.invalidated } : null,
+		seas: seas ?? [seaList("6502", cpu.sea)],
+	};
+}
+
 /** Every dispatch method this page has generated, across all seas. */
 export function dispatchNode(): KorzNode {
 	return {

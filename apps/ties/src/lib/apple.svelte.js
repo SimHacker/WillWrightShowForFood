@@ -57,6 +57,9 @@ class AppleEngine {
 	korzFollow() {
 		return this.id === 'microm8' ? null : korzApple.korzFollow();
 	}
+	korzSlots() {
+		return this.id === 'microm8' ? null : korzApple.korzSlots();
+	}
 
 	get phase() {
 		return this.active.phase;
