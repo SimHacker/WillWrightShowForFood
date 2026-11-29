@@ -14,8 +14,9 @@
  */
 
 import mudWords from '../../../../packages/cabinet/tops10/mud-words.json';
+import { VIDEOS } from './game-about.js';
 
-/** @typedef {{ keys: string, wait?: string, prompt?: string }} ItsStep */
+/** @typedef {{ keys?: string, wait?: string, prompt?: string, idle?: number }} ItsStep */
 /** @typedef {{ label: string, title: string, keys?: string, steps?: ItsStep[] }} ItsLine */
 /** @typedef {{ title: string, lines: ItsLine[] }} ItsWords */
 /** A page to open in the viewer beside the program: another machine's, or anything the viewer shows. */
@@ -30,7 +31,7 @@ import mudWords from '../../../../packages/cabinet/tops10/mud-words.json';
  * `play`: the prompt at which the person is in the game; the compass and the words wait for it.
  * `says`: short words said in full when the line you typed is read aloud (tty-voice.svelte.js `sayLine`).
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -68,6 +69,7 @@ export const PROGRAMS = [
 		about: "ITS's command line is DDT, the debugger, at its * prompt. A colon runs a program from SYS; Control-Z stops it and comes back here.",
 		start: [],
 		quit: line(':logout', 'Log out of ITS'),
+		see: [VIDEOS.itsLiveCoding, VIDEOS.ddtHello],
 		lines: [
 			line(':listf sys;', 'List the SYS directory: the system programs'),
 			line(':who', "Who's logged in, and on which terminal"),
@@ -173,7 +175,8 @@ export const PROGRAMS = [
 		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count.",
 		// The first room: on a display ITS moves the cursor with its own codes, so no Line Feed comes before the >.
 		start: [{ keys: ':zork\r', wait: 'West of House' }],
-		quit: { label: 'quit', title: 'Leave Zork for DDT, answering y when it asks', steps: [{ keys: 'quit\r', wait: 'affirmative):' }, { keys: 'y\r' }] },
+		// YES/NO (LCF; UTIL) throws away what was typed ahead, after the question prints, and then reads a line.
+		quit: { label: 'quit', title: 'Leave Zork for DDT, answering y when it asks', steps: [{ keys: 'quit\r', wait: 'affirmative):' }, { idle: 1 }, { keys: 'y\r' }] },
 		lines: [],
 		compass: true,
 		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
@@ -185,7 +188,8 @@ export const PROGRAMS = [
 				label: "Infocom's Zork on the Apple ][",
 				url: '/machine/games/infocom/zork/',
 				title: 'Zork I, II and III as Infocom sold them from 1981, cut from this one, running on an Apple ][ in the viewer beside it'
-			}
+			},
+			VIDEOS.itsLiveCoding
 		],
 		words: [
 			{
@@ -257,9 +261,15 @@ export const PROGRAMS = [
 			{ id: 'command', when: '(^|\\n)\\*\\s*$', say: 'MUD waits at the *: type a command and press Return, like LOOK, N to go north, or HELP.' },
 			{ id: 'no-logout', when: '\\?(logout|logoff|log off|bye|exit|quit|off)\\?\\s*\\.\\s*$', say: 'TOPS-10 6.03 logs out with K/F, not LOGOUT or BYE. RUN MUD goes back into MUD.' },
 			{ id: 'out', when: 'Runtime [\\d.]+ Sec\\s*\\.\\s*$', say: 'Logged out. LOGIN 100,100 and the password DEMO1 log in again, or Restart boots afresh.' },
+			// MUD7.BCL's quit: the game's length, the points "before you died" if you did, then EXIT to the dot.
+			{ id: 'died', when: 'before you died\\.[\\s\\S]*(^|\\n)\\.\\s*$', say: "You died, and MUD has let you go to TOPS-10's monitor, where it ran. Play again, or look around: DIR lists MUD's files." },
+			{ id: 'over', when: 'Duration of game =[\\s\\S]*(^|\\n)\\.\\s*$', say: "The game is over, and this is TOPS-10's monitor, where MUD ran. Play again, or look around: DIR lists MUD's files." },
 			{ id: 'monitor', when: '(^|\\n)\\.\\s*$', say: "MUD has stopped; this is TOPS-10's monitor at its dot. RUN MUD goes back in; K/F logs out." }
 		],
 		play: 'command',
+		// MUD moves its mobiles about once a second on the monitor's clock, and fights on another
+		// timer (Richard Bartle): a game sped past the KA10's own pace is a faster, harder world.
+		clock: true,
 		says: MUD_SAYS,
 		see: [
 			{ label: 'MUD1 sources', url: 'https://github.com/PDP-10/MUD1', title: "The 1986 sources of MUD, released by Richard Bartle in 2020, which this build's are" },
@@ -308,6 +318,64 @@ export const PROGRAMS = [
 					line('hours', "Essex's opening hours, when the DECsystem-10 was free"),
 					line('brief', 'Describe a room in full only the first time'),
 					line('verbose', 'Describe every room in full')
+				]
+			}
+		]
+	},
+	{
+		id: 'monitor',
+		title: 'TOPS-10 Monitor',
+		system: 'tops10',
+		about:
+			"TOPS-10's command level, which DEC called the monitor. Its prompt is the dot, and what is typed at it are monitor commands, each cut to as few letters as make it unique: DIR is DIRECTORY, R runs a program from SYS:. MUD's files are in [100,100], where the page logs in; DEC's programs are in SYS:, which is [1,4]. Control-C stops a program and comes back to the dot.",
+		start: [],
+		quit: line('k/f', 'KJOB, fast: log out, keeping your files. 6.03 has no LOGOUT or BYE'),
+		lines: [
+			{
+				label: 'login 100,100',
+				title: 'Log in again after K/F, as [100,100] with the password DEMO1, as the page did at boot',
+				steps: [
+					{ keys: 'login 100,100\r', wait: 'Password:' },
+					{ keys: 'demo1\r', wait: '\n.' }
+				]
+			}
+		],
+		see: [VIDEOS.tops10, VIDEOS.tops10Hello, VIDEOS.compuserve, VIDEOS.sc40Diagnostics, VIDEOS.ks10, VIDEOS.larsPlaylist],
+		words: [
+			{
+				title: 'MUD',
+				lines: [line('run mud', 'Back into MUD: a new game, at "By what name shall I call you?"')]
+			},
+			{
+				title: 'Looking around',
+				lines: [
+					line('dir', "The files in [100,100]: MUD's sources, its world, and the programs built from them"),
+					line('systat', 'Who is on, what each job runs, and how much disk is free'),
+					line('daytime', "The date and time, as TOPS-10 keeps them: MUD's build day, 1979"),
+					line('pjob', 'Your job number, user name and PPN'),
+					line('resources', 'Every device the monitor knows'),
+					line('help *', 'Everything HELP knows, and every monitor command')
+				]
+			},
+			{
+				title: "MUD's files",
+				lines: [
+					line('type mud.sub', "MUD's own list of its files, with a line on each"),
+					line('dir *.bcl', "MUD's BCPL sources"),
+					line('dir *.get', "The world as text: rooms, objects, vocabulary, levels, hours"),
+					line('type txtlev.get', 'The ten levels, Novice to Wizard, for each sex'),
+					line('type txtrms.get', "The wizards' rooms"),
+					line('type txthrs.get', "MUD's opening hours: Essex's as comments, every hour open for this build"),
+					line('type mud0.bcl', "The interpreter's statics, under Trubshaw and Bartle's copyright notice")
+				]
+			},
+			{
+				title: 'SYS:',
+				lines: [
+					line('dir sys:*.exe', "DEC's programs, 171 of them: compilers, editors, utilities and a few games"),
+					line('r advent', "Crowther and Woods' Adventure, the game before Zork and MUD; Control-C leaves it"),
+					line('r monop', 'Monopoly; Control-C leaves it'),
+					{ label: '^C', keys: '\x03\x03', title: 'Control-C, twice: stop what is running or printing and come back to the dot' }
 				]
 			}
 		]

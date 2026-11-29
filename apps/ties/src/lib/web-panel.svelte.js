@@ -28,7 +28,11 @@
  */
 export const webPanel = $state({ /** @type {WebView | null} */ view: null, reveals: 0, open: true });
 
-/** The video a YouTube link names, and where it starts; null for any other link. @param {string} url */
+/**
+ * The video a YouTube link names, where it starts, and the playlist it plays on in; a playlist's
+ * own page has a list and no video. Null for any other link.
+ * @param {string} url
+ */
 export function youtube(url) {
 	let u;
 	try {
@@ -40,11 +44,21 @@ export function youtube(url) {
 	let id = '';
 	if (host === 'youtu.be') id = u.pathname.slice(1);
 	else if (host === 'youtube.com' || host === 'youtube-nocookie.com') id = u.searchParams.get('v') ?? u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1] ?? '';
-	if (!/^[\w-]{11}$/.test(id)) return null;
+	const list = /^[\w-]+$/.test(u.searchParams.get('list') ?? '') ? String(u.searchParams.get('list')) : '';
+	if (!/^[\w-]{11}$/.test(id)) id = '';
+	if (!id && !list) return null;
 	const t = u.searchParams.get('t') ?? u.searchParams.get('start') ?? '';
 	const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(t);
 	const start = m ? Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0) : 0;
-	return { id, start };
+	return { id, start, list };
+}
+
+/** The embed that plays a YouTube link: its video, on in its playlist if it has one. @param {{ id: string, start: number, list: string }} yt */
+function embed(yt) {
+	const q = new URLSearchParams({ autoplay: '1' });
+	if (yt.list) q.set('list', yt.list);
+	if (yt.start) q.set('start', String(yt.start));
+	return `https://www.youtube-nocookie.com/embed/${yt.id || 'videoseries'}?${q}`;
 }
 
 /** What the viewer makes of a GitHub file by its extension; anything else is GitHub's to show. */
@@ -120,7 +134,7 @@ export function openWeb(url, opts = {}) {
 	const gh = githubRaw(url);
 	const common = { url, buttons: opts.buttons ?? [], reveal: !!opts.reveal, about: opts.about ?? '', top: !!opts.top };
 	webPanel.view = yt
-		? { ...common, kind: 'youtube', src: `https://www.youtube-nocookie.com/embed/${yt.id}?autoplay=1${yt.start ? `&start=${yt.start}` : ''}`, raw: '', title: opts.title ?? 'YouTube' }
+		? { ...common, kind: 'youtube', src: embed(yt), raw: '', title: opts.title ?? 'YouTube' }
 		: gh
 			? { ...common, kind: gh.as, src: url, raw: gh.raw, title: opts.title ?? url }
 			: { ...common, kind: refuses(url) ? 'card' : 'web', src: url, raw: '', title: opts.title ?? url };

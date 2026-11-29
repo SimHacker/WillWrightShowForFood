@@ -166,6 +166,10 @@ needs. MUD is multi-user or it is missing the point.
    through the US/UK gateway to Essex, logs in, plays MUD, and reaches the ITS machines for Zork.
    Two people on ITS chat with UNTALK. Each machine the call reaches (the IMPs, the gateway,
    the hosts) appears as it is used.
+   Bartle, on Essex's terminals: "I think the graphical terminals we got access to in 1979 used
+   VT52 protocols rather than VT100, but I'm not certain." The H19's own mode is VT52's codes
+   with Heath's additions, so Don's H19 is a terminal of Essex's kind. On the stretch goal: "Your
+   stretch goal is admirable, if a little bonkers."
 
 Richard reached Valley and found he could not log off after leaving MUD: TOPS-10 6.03 answers
 `?logout?`, `?bye?` and `?logoff?`, and logs out only with `K/F` (KJOB). The MUD panel now has a

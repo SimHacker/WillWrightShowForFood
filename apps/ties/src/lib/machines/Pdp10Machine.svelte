@@ -8,7 +8,7 @@
 	 * About. Anything with a 📌 goes in the toolbar.
 	 */
 	import { OutlineOrder } from '../outline-order.svelte.js';
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { launchUrl } from '@wwsff/catalog';
 	import { dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 	import AboutPanel from '../AboutPanel.svelte';
@@ -25,9 +25,11 @@
 	import { toolbar } from '../toolbar.svelte.js';
 	import { CATALOG_BASE, catalog } from '../catalog.js';
 	import { COMPASS, PROGRAMS, runLine } from '../its-programs.js';
-	import { BAUDS, SPEEDS, TCTYP, TOPS10_PACKS, VIEWS, pdp10 } from '../pdp10.svelte.js';
+	import { BAUDS, RATES, TCTYP, TOPS10_PACKS, VIEWS, ZOOM_TIP, pdp10 } from '../pdp10.svelte.js';
+	import RateSlider from '../RateSlider.svelte';
 	import { STYLES } from '../bus-dance.svelte.js';
-	import { GRUE_TIP, grue } from '../grue.svelte.js';
+	import EasterEggs from '../EasterEggs.svelte';
+	import { eggs } from '../easter-eggs.svelte.js';
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
 	import MudArrival from '../MudArrival.svelte';
@@ -58,6 +60,34 @@
 	/** The prompts already answered for this arrival, each as its id and where it printed. */
 	let answered = new Set();
 	const at = (/** @type {string} */ id) => `${id}:${pdp10.printed}`;
+	/** The prompts at which the program has gone and TOPS-10's monitor waits. */
+	const AT_MONITOR = ['died', 'over', 'monitor', 'no-logout', 'out'];
+	/** The program's own prompts, from its first question on. */
+	const IN_GAME = ['name', 'retry', 'sex', 'password', 'known', 'command'];
+	const atMonitor = $derived(!!ask && AT_MONITOR.includes(ask.id));
+	/** Each program node's open, by program id; the Outline keeps it until the scene changes. @type {Record<string, boolean | undefined>} */
+	const opens = $state({});
+	/** Where the person is: in the game, or at TOPS-10's monitor after it. */
+	const scene = $derived(playing || (!!ask && IN_GAME.includes(ask.id)) ? 'game' : mine === 'mud' && atMonitor ? 'monitor' : '');
+	// At the monitor, the game's node closes and the monitor's opens; back in, the other way.
+	$effect(() => {
+		if (!scene) return;
+		const there = scene === 'monitor';
+		untrack(() => {
+			opens.monitor = there;
+			opens[mine] = !there;
+			if (!there) againHidden = false;
+		});
+	});
+	/** The Play again card put away, until the next game ends. */
+	let againHidden = $state(false);
+	/** Back into MUD from the monitor; logged in again first if K/F logged out. */
+	function playAgain() {
+		if (ask?.id === 'out') pdp10.typeSteps([{ keys: 'login 100,100\r', wait: 'Password:' }, { keys: 'demo1\r', wait: '\n.' }, { keys: 'run mud\r' }]);
+		else pdp10.type('run mud\r');
+		toBottom();
+		paper?.focus({ preventScroll: true });
+	}
 	const arrival = $derived(mine === 'mud' && !arriving && !skipped && (ask?.id === 'name' || ask?.id === 'retry'));
 	const asked = $derived(arrival ? 'MUD asks who you are: fill in the card, or type it yourself.' : (ask?.say ?? ''));
 
@@ -65,13 +95,17 @@
 		pdp10.voice.cast = mine === 'mud' ? cast : null;
 		pdp10.voice.says = program?.says ?? null;
 	});
+	$effect(() => pdp10.setClocked(playing && !!program?.clock));
 	$effect(() => {
 		const id = ask?.id;
 		if (!id || !program?.play) return;
 		if (id === program.play) {
 			playing = true;
 			skipped = false;
-		} else if (['name', 'monitor', 'out', 'no-logout'].includes(id)) playing = false;
+		} else if (['name', ...AT_MONITOR].includes(id)) {
+			if (playing && (id === 'died' || id === 'over')) eggs.hatch('pdp10');
+			playing = false;
+		}
 		if (!arriving || answered.has(at(id))) return;
 		answered.add(at(id));
 		if (id === 'sex') pdp10.type(arriving.sex);
@@ -85,7 +119,21 @@
 			cast.player = arriving.name;
 			cast.keep();
 			arriving = null;
-		} else if (id === 'monitor') arriving = null;
+		} else if (AT_MONITOR.includes(id)) arriving = null;
+	});
+
+	/** Zork has had the console since the ITS egg last hatched: DDT getting it back, by quit or ^Z, hatches it. */
+	let zorked = false;
+	$effect(() => {
+		const all = pdp10.jobs;
+		const tree = all?.trees.find((t) => t.tty === 0);
+		const job = all?.jobs.find((j) => j.number === tree?.current);
+		if (!job) return;
+		if (/^ZORK/.test(job.xjname || job.jname)) zorked = true;
+		else if (zorked && job.jname === 'HACTRN') {
+			zorked = false;
+			eggs.hatch('its');
+		}
 	});
 
 	/** @param {{ name: string, sex: string, password: string }} a */
@@ -105,15 +153,14 @@
 	const SYSTEM_NAMES = { its: 'ITS', tops10: 'TOPS-10' };
 	const offered = $derived(PROGRAMS.filter((p) => (p.system ?? 'its') === system));
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
-	const hhtest = catalog.entry('hhtest');
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-dance', 'pdp10-disks', 'pdp10-tests', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
 
-	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^grue_warning$/];
+	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^easter-eggs$/];
 	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
 	/** @type {HTMLElement | undefined} */
@@ -269,9 +316,9 @@
 	const bar = toolbar('pdp10');
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
-		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, mud: mudPanel };
+		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, mud: mudPanel, monitor: monitorPanel };
 		/** @type {Record<string, import('svelte').Snippet>} */
-		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, mud: mudBrief };
+		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
@@ -295,6 +342,65 @@
 	});
 
 	const mb = (/** @type {number} */ n) => `${(n / 1e6).toFixed(1)} MB`;
+	const tty = (/** @type {number | null} */ n) => (n === null ? '' : `T${n.toString(8).padStart(2, '0')}`);
+	/** Every job, tree by tree, each under its superior. */
+	const jobRows = $derived.by(() => {
+		const all = pdp10.jobs;
+		if (!all) return [];
+		const byNumber = new Map(all.jobs.map((j) => [j.number, j]));
+		const depth = (/** @type {import('@wwsff/cabinet/ka10').ItsJob} */ j) => {
+			let d = 0;
+			for (let k = j; k.superior !== null && d < 64; d++) {
+				const up = byNumber.get(k.superior);
+				if (!up) break;
+				k = up;
+			}
+			return d;
+		};
+		return all.trees.flatMap((tree) =>
+			tree.jobs.flatMap((n) => {
+				const job = byNumber.get(n);
+				return job ? [{ tree, job, depth: depth(job), typed: n === tree.current }] : [];
+			})
+		);
+	});
+	/** What SYSTAT's states mean: 6.03's S.MAC, its QUEUES, RWAITS and CODES. */
+	const WAITS = /** @type {Record<string, string>} */ ({
+		'^C': 'stopped at the monitor',
+		CW: 'a command waits for core',
+		RN: 'running',
+		WS: 'I/O wait satisfied',
+		TS: 'terminal I/O wait satisfied',
+		DS: 'disk I/O wait satisfied',
+		AU: 'waiting to alter a disk UFD',
+		MQ: 'waiting for a monitor disk buffer',
+		DA: 'waiting for disk space',
+		CB: 'waiting for the disk core-block scan',
+		D1: 'waiting for the DECtape control',
+		D2: 'waiting for the second DECtape control',
+		DC: 'waiting for the data control',
+		CA: 'waiting for core to be locked',
+		IO: 'I/O wait',
+		TI: 'terminal I/O wait',
+		DI: 'disk I/O wait',
+		SL: 'sleeping',
+		EW: 'event wait',
+		NA: 'napping, a sleep under a second',
+		JD: 'waiting for DAEMON',
+		ST: 'stopped'
+	});
+	const jobsSummary = $derived.by(() => {
+		if (system === 'tops10') {
+			const jobs = pdp10.jobs10;
+			if (!jobs) return pdp10.running ? 'TOPS-10 not up yet' : 'not running';
+			const cty = jobs.find((j) => j.tty === 'CTY');
+			return `${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}${cty ? ` · the CTY's job ${cty.running ? 'runs' : 'stopped after'} ${cty.program || 'nothing yet'}` : ''}`;
+		}
+		const all = pdp10.jobs;
+		if (!all) return pdp10.running ? 'ITS not up yet' : 'not running';
+		const at = jobRows.find((r) => r.typed && r.tree.tty === 0);
+		return `${all.jobs.length} jobs · ${all.trees.filter((t) => t.tty !== null).length} at terminals${at ? ` · the console types to ${at.job.jname}` : ''}`;
+	});
 	const s = $derived(pdp10.stats);
 	const runSummary = $derived(
 		pdp10.error ? pdp10.error : pdp10.phase || (s ? `${s.mips.toFixed(1)} MIPS · ${Math.floor(s.seconds)} s simulated · ${s.fast ? 'flat out' : 'real time'}` : 'not running yet')
@@ -338,12 +444,11 @@
 {/snippet}
 
 {#snippet speedMenu(compact = false)}
-	<label title={SPEEDS.find((x) => x.id === pdp10.speed)?.title}>
-		{compact ? '⏱' : 'Speed'}
-		<select value={pdp10.speed} onchange={(e) => pdp10.setSpeed(/** @type {any} */ (e.currentTarget.value))}>
-			{#each SPEEDS as sp (sp.id)}<option value={sp.id} title={sp.title}>{sp.label}</option>{/each}
-		</select>
-	</label>
+	<span class="speed">
+		{#if !compact}<span>Speed</span>{/if}
+		<RateSlider label="The KA10's speed, slowest to fastest" rates={RATES} index={Math.max(0, RATES.findIndex((r) => r.rate === pdp10.rate))} onpick={(i) => pdp10.setRate(RATES[i]?.rate ?? 1)} />
+		<label title={ZOOM_TIP}><input type="checkbox" checked={pdp10.zoom} onchange={() => pdp10.toggleZoom()} /> Zoom</label>
+	</span>
 {/snippet}
 
 {#snippet baudMenu(compact = false)}
@@ -462,6 +567,15 @@
 {#snippet packsPanel()}
 	{#if tape}
 		<p class="note">This entry runs a paper tape on the bare machine; the packs are not attached.</p>
+		{#if pdp10.halt}
+			<p class={['verdict', pdp10.halt.pass ? 'pass' : 'fail']}>
+				Halted at {pdp10.halt.pc}: {pdp10.halt.pass ? 'pass' : `fail, it passes by halting at ${entry.runs?.pass}`}.
+			</p>
+		{/if}
+		<p class="note">
+			HHTEST is the ITS build's test of the "hack hack" for 340 display interrupts, punched on paper tape. It passes by halting at 201.
+			{#if its}<a href={launchUrl(its, {}, { base: CATALOG_BASE })}>Boot ITS</a>{/if}
+		</p>
 	{:else}
 		<table class="packs">
 			<thead><tr><th>Unit</th><th>Pack</th><th>Chunks</th><th>Fetched</th><th>Changed</th></tr></thead>
@@ -486,12 +600,12 @@
 		<p class="note">{p.about}</p>
 		{#if p.see?.length}
 			<p class="note">
-				{#each p.see as s (s.url)}<a href={s.url} target="_blank" rel="noopener noreferrer" data-view data-name={s.label} data-about={s.title} title="{s.title}. Opens in the viewer; ⌘-click for a new tab.">📍 {s.label}</a> {/each}
+				{#each p.see as s (s.url)}<a class="see" href={s.url} target="_blank" rel="noopener noreferrer" data-view data-name={s.label} data-about={s.title} title="{s.title}. Opens in the viewer; ⌘-click for a new tab.">📍 {s.label}</a> {/each}
 			</p>
 		{/if}
 		<dl class="ends">
 			{#if run}<dt>Start</dt><dd>{@render lineButton(run)}</dd>{/if}
-			<dt>{p.id === 'ddt' ? 'Log out' : 'Quit'}</dt>
+			<dt>{p.id === 'ddt' || p.id === 'monitor' ? 'Log out' : 'Quit'}</dt>
 			<dd>{@render lineButton(p.quit)} <span class="what">{p.quit.title}</span></dd>
 		</dl>
 		{#if p.play && p.id === mine && !playing}
@@ -546,6 +660,7 @@
 {#snippet logoBrief()}{@render programBrief(PROGRAMS[3])}{/snippet}
 {#snippet zorkBrief()}{@render programBrief(PROGRAMS[4])}{/snippet}
 {#snippet mudBrief()}{@render programBrief(PROGRAMS[5])}{/snippet}
+{#snippet monitorBrief()}{@render programBrief(PROGRAMS[6])}{/snippet}
 {#snippet switchesBrief()}
 	<code title="The data switches in octal, bit 0 first">{dataSwitchesSeedText(pdp10.switches).slice(2)}</code>
 	<button class="die" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
@@ -560,6 +675,7 @@
 {#snippet logoPanel()}{@render programPanel(PROGRAMS[3])}{/snippet}
 {#snippet zorkPanel()}{@render programPanel(PROGRAMS[4])}{/snippet}
 {#snippet mudPanel()}{@render programPanel(PROGRAMS[5])}{/snippet}
+{#snippet monitorPanel()}{@render programPanel(PROGRAMS[6])}{/snippet}
 
 {#snippet programsNode()}
 	<Outline
@@ -572,7 +688,7 @@
 	>
 		{#if system === 'its'}<div class="row keys"><Pinnable {bar} id="altmode" /><Pinnable {bar} id="ctrl-z" /><Pinnable {bar} id="ctrl-g" /></div>{/if}
 		{#each programs as p (p.id)}
-			<Outline id="pdp10-prog-{p.id}" title={p.title} hint={p.about} opened={p.id === mine} pin={{ bar, id: `prog-${p.id}` }}>
+			<Outline id="pdp10-prog-{p.id}" title={p.title} hint={p.about} opened={p.id === mine} bind:open={opens[p.id]} pin={{ bar, id: `prog-${p.id}` }}>
 				{@render bar.controls.get(`prog-${p.id}`)?.render(false)}
 			</Outline>
 		{/each}
@@ -597,8 +713,9 @@
 			{@render switchesPanel()}
 		</Outline>
 		<p class="note">
-			The cabinet's KA10 runs many times faster than a real one, and ITS spends most of a boot waiting out its own timeouts, so Auto runs flat out while the
-			console is busy and at a KA10's pace once it has been quiet, so an idle ITS doesn't keep a core busy.
+			The cabinet's KA10 runs many times faster than a real one, and ITS spends most of a boot waiting out its own timeouts, so Zoom runs flat out while the
+			console is busy and at the speed set once it has been quiet, so an idle ITS doesn't keep a core busy. In MUD, whose monsters move on the machine's
+			clock, Zoom hurries only your typing.
 		</p>
 
 	</Outline>
@@ -619,6 +736,57 @@
 			<p class="note">The KA10 is not running.</p>
 		{/if}
 	</Outline>
+{/snippet}
+
+{#snippet jobsNode()}
+	{#if !tape}
+		<Outline
+			id="pdp10-jobs"
+			move={moveNode}
+			title="Jobs"
+			hint={system === 'its'
+				? "ITS's jobs, read out of core every half second as PEEK reads them: each user's tree of jobs, the one its terminal is given to, and whether it runs, waits or is stopped"
+				: "TOPS-10's jobs, read out of core every half second through the tables GETTAB serves, as SYSTAT reads them: who is logged in, on which terminal, running what, in which state"}
+			summary={jobsSummary}
+		>
+			{#if system === 'its' && pdp10.jobs}
+				<table class="packs jobs">
+					<thead><tr><th>Job</th><th>User</th><th>Name</th><th>Terminal</th><th>State</th><th>PC</th></tr></thead>
+					<tbody>
+						{#each jobRows as r (r.job.number)}
+							<tr class:typed={r.typed}>
+								<td>{r.job.number.toString(8)}</td>
+								<td>{r.depth ? '' : r.job.uname}</td>
+								<td style:padding-left="{r.depth}em">{r.job.jname}</td>
+								<td>{r.typed ? `${tty(r.tree.tty)}, typed to` : r.depth ? '' : r.tree.disowned ? 'disowned' : r.tree.tty === null ? '' : tty(r.tree.tty)}</td>
+								<td>{r.job.state === 'blocked' ? 'waiting' : r.job.state}</td>
+								<td>{r.job.pc.toString(8).padStart(6, '0')} {r.job.userMode ? 'job' : 'ITS'}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+				<p class="note">Job numbers and PCs are octal, as ITS prints them. T00 is the console. A job waiting is in a system call, most often for a key.</p>
+			{:else if system === 'tops10' && pdp10.jobs10}
+				<table class="packs jobs">
+					<thead><tr><th>Job</th><th>Who</th><th>Program</th><th>Terminal</th><th>State</th></tr></thead>
+					<tbody>
+						{#each pdp10.jobs10 as j (j.number)}
+							<tr class:typed={j.running}>
+								<td>{j.number}</td>
+								<td>{j.loggedIn ? `[${j.ppn[0].toString(8)},${j.ppn[1].toString(8)}]` : 'not logged in'}</td>
+								<td>{j.program}</td>
+								<td>{j.tty ?? 'detached'}</td>
+								<td>{j.state} <span class="why">{WAITS[j.state] ?? ''}</span></td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+				<p class="note">The states are SYSTAT's: TOPS-10's own two-letter names for what each job waits for. [100,100] is MUD's account; the CTY is the console.</p>
+			{:else}
+				<p class="note">{pdp10.running ? `${SYSTEM_NAMES[system]} has not come up yet.` : 'The KA10 is not running.'}</p>
+			{/if}
+		</Outline>
+	{/if}
 {/snippet}
 
 {#snippet consoleNode()}
@@ -684,29 +852,10 @@
 	</Outline>
 {/snippet}
 
-{#snippet testsNode()}
-	<Outline id="pdp10-tests" move={moveNode} title="Tests" hint="Programs that test the KA10 on the bare machine" summary={pdp10.halt ? `halted at ${pdp10.halt.pc}${pdp10.halt.pass === true ? ': pass' : pdp10.halt.pass === false ? ': fail' : ''}` : tape ? 'running' : 'HHTEST'} opened={tape}>
-		{#if tape && pdp10.halt}
-			<p class={['verdict', pdp10.halt.pass ? 'pass' : 'fail']}>
-				Halted at {pdp10.halt.pc}: {pdp10.halt.pass ? 'pass' : `fail, it passes by halting at ${entry.runs?.pass}`}.
-			</p>
-		{/if}
-		<p class="note">
-			HHTEST is the ITS build's test of the "hack hack" for 340 display interrupts, punched on paper tape. It runs on the bare KA10 and passes by halting at
-			201.
-			{#if hhtest && !tape}<a href={launchUrl(hhtest, {}, { base: CATALOG_BASE })}>Run HHTEST</a>{/if}
-			{#if its && tape}<a href={launchUrl(its, {}, { base: CATALOG_BASE })}>Boot ITS</a>{/if}
-		</p>
-	</Outline>
-{/snippet}
-
 {#snippet prefsNode()}
 	<Outline id="pdp10-prefs" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
 		<PagePrefs {bar} keys={PREF_KEYS} />
-		<p class="note">
-			<label title={GRUE_TIP}><input type="checkbox" checked={grue.warned} onchange={() => grue.toggle()} /> Ignore Warning</label>
-			(grue_warning): unticked, the first time Zork says "You are likely to be eaten by a grue", a video opens under the toolbar, and this ticks itself.
-		</p>
+		<EasterEggs />
 	</Outline>
 {/snippet}
 
@@ -807,6 +956,20 @@
 				}}
 			/>
 		{/if}
+		{#if scene === 'monitor' && !againHidden}
+			<div class="again" role="group" aria-label="MUD is over">
+				{#if ask?.id === 'died'}<span>You died.</span>{:else if ask?.id === 'over'}<span>Game over.</span>{/if}
+				<button class="play" onclick={playAgain}>▶ Play MUD again</button>
+				<button
+					class="put-away"
+					aria-label="Put this away and stay at the monitor"
+					onclick={() => {
+						againHidden = true;
+						paper?.focus({ preventScroll: true });
+					}}>×</button
+				>
+			</div>
+		{/if}
 	</div>
 	<p class="sr" aria-live="polite">{pdp10.voice.announce}</p>
 	<p class="status">
@@ -823,9 +986,9 @@
 			{:else if key === 'pdp10-console'}{@render consoleNode()}
 			{:else if key === 'pdp10-run'}{@render runNode()}
 			{:else if key === 'pdp10-mem'}{@render memNode()}
+			{:else if key === 'pdp10-jobs'}{@render jobsNode()}
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}
-			{:else if key === 'pdp10-tests'}{@render testsNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}
 			{:else if key === 'pdp10-about'}{@render aboutNode()}{/if}
 		{/each}
@@ -854,9 +1017,52 @@
 		outline: 2px solid #c90;
 	}
 	/* Touching the paper's bottom edge, the width of it, so it reads as the paper's own. */
+	.see {
+		display: inline-block;
+		margin-right: 1em;
+	}
+	.speed {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		white-space: nowrap;
+	}
 	/* MUD's arrival card lies over the console. */
 	.console {
 		position: relative;
+	}
+	/* At the monitor after MUD: in the paper's top corner, over old lines, never the newest. */
+	.again {
+		position: absolute;
+		top: 0.5rem;
+		right: 1.2rem;
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		padding: 0.45em 0.6em;
+		background: #1a1813;
+		color: #f5c66a;
+		border: 1px solid #f5c66a;
+		border-radius: 6px;
+		font: 600 0.95rem system-ui, sans-serif;
+		box-shadow: 0 2px 10px rgb(0 0 0 / 0.4);
+	}
+	.again .play {
+		font: inherit;
+		padding: 0.35em 0.9em;
+		background: #f5c66a;
+		color: #1a1813;
+		border: none;
+		border-radius: 4px;
+		cursor: pointer;
+	}
+	.again .put-away {
+		font: inherit;
+		background: none;
+		color: inherit;
+		border: none;
+		cursor: pointer;
+		padding: 0 0.2em;
 	}
 	.grip {
 		display: grid;
@@ -1098,6 +1304,13 @@
 	}
 	.packs {
 		border-collapse: collapse;
+	}
+	.jobs .typed {
+		font-weight: bold;
+	}
+	.jobs .why {
+		font-weight: normal;
+		opacity: 0.7;
 	}
 	.packs th,
 	.packs td {

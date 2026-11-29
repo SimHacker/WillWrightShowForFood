@@ -1,9 +1,9 @@
 /**
  * What a machine page says about a game it runs, in an About node the person can pin to the
  * toolbar: a few lines of its history, links to where it came from, and songs about it. Every
- * link opens in the page's viewer (web-panel.svelte.js). A song with `heard` also opens by
- * itself, once, when the game first prints those words: only the grue's does so far
- * (grue.svelte.js); the others could, given words to wait for.
+ * link opens in the page's viewer (web-panel.svelte.js). A song with `heard` is an easter egg's
+ * too (easter-eggs.svelte.js), opening by itself when the game prints those words: only the
+ * grue's so far (grue.svelte.js); the others could, given words to wait for.
  *
  * The PDP-10 page shows the About of the program it runs (its-programs.js), the Apple page the
  * About its screen angel's game names (`about:` in angels/text-adventures/ANGEL.yml).
@@ -18,7 +18,7 @@ export const SONGS = {
 	pitchDark: {
 		label: 'It Is Pitch Dark, by MC Frontalot',
 		url: 'https://www.youtube.com/watch?v=YeV0pLRyM7o',
-		title: 'His song of 2007, its video directed by Jason Scott while he was filming Get Lamp, his film about the text adventures. It opens by itself the first time Zork warns of a grue',
+		title: 'His song of 2007, its video directed by Jason Scott while he was filming Get Lamp, his film about the text adventures',
 		heard: /likely to be eaten by a grue/i
 	},
 	walkthrough: {
@@ -40,6 +40,55 @@ export const SONGS = {
 		label: 'Internet Sucks, by MC Frontalot',
 		url: 'https://www.youtube.com/watch?v=m7QEWz-72bw',
 		title: 'From Net Split (2019): the internet he loved, "typing into MUD games, geeking on the weeknights", and what it became'
+	}
+};
+
+/** Videos about the PDP-10, ITS and TOPS-10: tutorials, history, and the easter egg's playlist. @type {Record<string, AboutLink>} */
+export const VIDEOS = {
+	itsLiveCoding: {
+		label: 'Tutorial: hello world, live coding on ITS, by Lars Brinkhoff',
+		url: 'https://www.youtube.com/watch?v=kVmFqmiiM-0',
+		title: "Twenty-eight minutes on SDF's public ITS: logging in with ^Z, a new directory, INFO, then hello world in MIDAS, written in EMACS and stepped through in DDT"
+	},
+	itsOverview: {
+		label: "Lars Brinkhoff's overview of MIT's ITS under KA10 simulation",
+		url: 'https://www.youtube.com/watch?v=8FzGWbh0T6M',
+		title: 'Forty-nine minutes at Uppsala University, posted by Red Martian in 2018: Lars shows ITS running on a simulated KA10, as this page runs it'
+	},
+	ddtHello: {
+		label: 'Tutorial: live debugging in DDT, by Lars Brinkhoff',
+		url: 'https://www.youtube.com/watch?v=7Ub36q03vkc',
+		title: "Twenty-two minutes writing hello world in DDT, the debugger that is ITS's command line"
+	},
+	larsPlaylist: {
+		label: "Lars Brinkhoff's PDP-10 playlist",
+		url: 'https://www.youtube.com/watch?v=EO5qUswP2Y4&list=PLO5WTGuS5ZjUn1hsRVrgr7UV9alEE5keL',
+		title: 'Sixty-one videos of PDP-10s, gathered by the man who leads the ITS restoration: KA10s, KIs and KLs, SC-40s, WAITS, ITS, Zork, Maze and the PiDP-10'
+	},
+	tops10: {
+		label: 'TOPS-10 Operating System, by ChipTask',
+		url: 'https://www.youtube.com/watch?v=pjS2WR-QwoI',
+		title: "Seven minutes on TOPS-10, January 2026: time-sharing, DECWAR, FORUM and MUD, and the extensions, wildcards and switches MS-DOS took from it"
+	},
+	tops10Hello: {
+		label: 'TOPS-10 hello world, by Lars Brinkhoff',
+		url: 'https://www.youtube.com/watch?v=0FIgXaB2DHo',
+		title: "Living Computers Museum's TOPS-10, 2022: CREATE HELLO.MAC in the line editor, then COMPILE, LOAD, START, SAVE and RUN, all at the dot"
+	},
+	compuserve: {
+		label: 'CompuServe PDP-10 SC-40 Boot Up, by Gerry Moersdorf',
+		url: 'https://www.youtube.com/watch?v=sBKHT1GodBk',
+		title: "One of CompuServe's SC-40s, Systems Concepts' PDP-10, booting"
+	},
+	sc40Diagnostics: {
+		label: 'SC-40 PDP-10 (KL10) Diagnostics, by Madeline Autumn-Rose',
+		url: 'https://www.youtube.com/watch?v=mOeH-RU7Yd4',
+		title: "An SC-40 running DEC's KL10 diagnostics, 2015: the first pass fails, the second passes after the reset switch"
+	},
+	ks10: {
+		label: 'KS10 DECSYSTEM-2020, first power-up in 15 years, by Mike Ross',
+		url: 'https://www.youtube.com/watch?v=SVAHSzz9-Zg',
+		title: 'The last and smallest PDP-10, which ran TOPS-10, TOPS-20 and ITS, powered up again'
 	}
 };
 

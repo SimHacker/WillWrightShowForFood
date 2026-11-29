@@ -34,6 +34,26 @@ makes it more fun. Realism is a way to reach those, not a goal of its own.
 The machine itself stays faithful: every instruction does what the PDP-7 did, and old code runs
 unchanged. Where we depart, we say so, and the original is still one click away.
 
+## Teach, coach, guide, demonstrate
+
+The Machine Room and its screen angels are for teaching, coaching, guiding and demonstrating.
+Madeline Autumn-Rose's [SC-40: Successfully Networked](https://www.youtube.com/watch?v=_9C8re93068)
+(2015) shows what running these machines is like with none of that. It is real restoration, on a
+real SC-40 (one of CompuServe's PDP-10s), and the machine works. Nearly all of its sixteen
+minutes go on what surrounds the machine:
+
+| In the video | What the page does |
+| --- | --- |
+| "If I can remember the password for the account I created. No, apparently I don't." | The page logs in to TOPS-10 itself. MUD's arrival card treats the password as optional; left empty, the name is the password. |
+| "Don't ask, I don't know quite sure what the 550 is about." | The line under the console says what the program is waiting for, in plain words, from the program's own prompts (`asks` in `its-programs.js`), for MUD and Zork. Explaining an error number the way it explains a prompt is not built. |
+| Lowercase translation, parity, character size: terminal settings found by trying, with the camera in the other hand. | The page answers the monitor's questions at boot (why reload, date, time, startup option) and sets the terminal (`TTY NO CRLF`). The baud rate is a menu. |
+| "I wonder if it accepts command shorthands. Nope." | Your voice says MUD's abbreviations in full, and the COMMANDS button lists them. |
+| "I could always read the manual or the source, but where's the fun in that?" | The source is one click away: About's links open MUD's sources, Bartle's pages and the ITS build in the page's viewer. |
+| One hand typing, one holding the camera, "I do apologize for the camera not being steady". | Every line is a button. A button types its line, a run of steps waits for each answer before the next, and a demonstration done twice goes the same way twice. |
+
+The rule this sets: anything the person has to know before the machine is any fun, the page
+knows for them, says out loud, or puts one click away. The machine stays the real one under it.
+
 ## Push the driver out into the host
 
 On a real PDP-7 the program has to do everything itself, because the teletype does no processing

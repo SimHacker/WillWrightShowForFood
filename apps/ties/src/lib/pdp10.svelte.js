@@ -58,7 +58,8 @@ const TAPES = /** @type {Record<string, string>} */ ({ 'dskdmp.rim': dskdmpUrl, 
 const PAPER = 2000;
 /** Stands in what is waiting to print for something to do when the paper gets there (`#cues`). */
 const CUE = '\uE000';
-const SPEED_KEY = 'pdp10-speed';
+const RATE_KEY = 'pdp10-rate';
+const ZOOM_KEY = 'pdp10-zoom';
 const BAUD_KEY = 'pdp10-baud';
 const SWITCHES_KEY = 'pdp10-switches';
 const VIEW_KEY = 'pdp10-view';
@@ -70,14 +71,22 @@ const IDLE_KEY = 'pdp10-idle-logout';
 
 const CALLS = new Map(ITS_CALLS.map((c) => [c.addr, c]));
 
-/** @typedef {'auto' | 'fast' | 'real'} Speed */
 /** @typedef {{ instructions: number, seconds: number, mips: number, fast: boolean, pc: number, reads: number, writes: number, packs: { chunks: number, bytes: number, dirty: number }[] }} Stats */
 
-export const SPEEDS = /** @type {{ id: Speed, label: string, title: string }[]} */ ([
-	{ id: 'auto', label: 'Auto', title: 'Flat out while the console is busy, a real KA10’s pace once it has been quiet for 3 seconds' },
-	{ id: 'fast', label: 'Flat out', title: 'As fast as this computer goes, all the time' },
-	{ id: 'real', label: 'Real time', title: 'Simulated time kept to wall time: a KA10’s own pace' }
-]);
+/** The KA10's paces, slowest first, as the PDP-7's and the Apple's speed sliders have them; 1× is a real KA10. */
+export const RATES = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, Infinity].map((rate) => ({
+	rate,
+	label: rate === Infinity ? 'MAX' : `${String(rate).replace(/^0/, '')}×`,
+	title:
+		rate === Infinity
+			? 'As fast as this computer can go'
+			: rate === 1
+				? '1× is a real KA10: simulated time kept to wall time'
+				: `${rate}× a real KA10${rate > 20 ? ', if this computer keeps up' : ''}`
+}));
+
+/** What Zoom does, for its checkbox. */
+export const ZOOM_TIP = 'Zoom through turns: flat out while you type and the machine answers, back to the speed set once it has been quiet for 3 seconds. In MUD, whose monsters move on the clock, only your typing is hurried.';
 
 /** The console's speeds. 0 prints as fast as ITS sends. */
 export const BAUDS = [
@@ -124,10 +133,18 @@ class Pdp10 {
 	mem = $state.raw(null);
 	/** Exec DDT's symbols, once ITS is up. @type {import('@wwsff/cabinet/ka10').ItsSym[]} */
 	symbols = $state.raw([]);
+	/** ITS's jobs and their trees, read out of core every half second while ITS is up. @type {import('@wwsff/cabinet/ka10').ItsJobs | null} */
+	jobs = $state.raw(null);
+	/** TOPS-10's jobs, read out of core through GETTAB's tables every half second. @type {import('@wwsff/cabinet/ka10').Tops10Job[] | null} */
+	jobs10 = $state.raw(null);
 	/** @type {{ pc: string, pass: boolean | null } | null} */
 	halt = $state.raw(null);
-	/** @type {Speed} */
-	speed = $state(keptSpeed());
+	/** The KA10's pace while it is quiet, or all the time without `zoom`: 1 a real KA10, Infinity flat out. */
+	rate = $state(keptRate());
+	/** Flat out while the console is busy. */
+	zoom = $state(globalThis.localStorage?.getItem(ZOOM_KEY) !== 'off');
+	/** A game that keeps its world's time on the machine's clock is being played: zoom only hurries keys still waiting to be read. */
+	clocked = $state(false);
 	running = $state(false);
 	/** What was started: an entry's title. */
 	title = $state('');
@@ -258,6 +275,8 @@ class Pdp10 {
 		this.stats = null;
 		this.mem = null;
 		this.symbols = [];
+		this.jobs = null;
+		this.jobs10 = null;
 		this.title = entry.title;
 		this.running = true;
 		const w = new Worker(new URL('./its-worker.js', import.meta.url), { type: 'module' });
@@ -277,7 +296,7 @@ class Pdp10 {
 			steps,
 			pass: runs.pass === undefined ? '' : String(runs.pass)
 		});
-		w.postMessage({ type: 'speed', mode: this.speed });
+		w.postMessage({ type: 'speed', rate: this.rate, zoom: this.zoom, clocked: this.clocked });
 		w.postMessage({ type: 'switches', word: this.switches });
 		w.postMessage({ type: 'syslog', tty: this.systemLog ? 0 : -1 });
 		w.postMessage({ type: 'idle', logout: this.idleLogout });
@@ -438,15 +457,28 @@ class Pdp10 {
 		);
 	};
 
-	/** @param {Speed} s */
-	setSpeed(s) {
-		this.speed = s;
-		this.#worker?.postMessage({ type: 'speed', mode: s });
-		try {
-			globalThis.localStorage?.setItem(SPEED_KEY, s);
-		} catch {
-			/* Storage forbidden: the speed lasts until the page goes. */
-		}
+	/** @param {number} rate */
+	setRate(rate) {
+		this.rate = rate;
+		this.#tellSpeed();
+		keep(RATE_KEY, rate === 1 ? null : String(rate));
+	}
+
+	toggleZoom() {
+		this.zoom = !this.zoom;
+		this.#tellSpeed();
+		keep(ZOOM_KEY, this.zoom ? null : 'off');
+	}
+
+	/** @param {boolean} on */
+	setClocked(on) {
+		if (this.clocked === on) return;
+		this.clocked = on;
+		this.#tellSpeed();
+	}
+
+	#tellSpeed() {
+		this.#worker?.postMessage({ type: 'speed', rate: this.rate, zoom: this.zoom, clocked: this.clocked });
 	}
 
 	/** The paper as plain text, for copying; on the display, the lines gone off its top and the screen. */
@@ -481,6 +513,8 @@ class Pdp10 {
 		else if (msg.type === 'stats') this.stats = msg;
 		else if (msg.type === 'mem') this.mem = msg;
 		else if (msg.type === 'symbols') this.symbols = msg.list;
+		else if (msg.type === 'jobs') this.jobs = { jobs: msg.jobs, trees: msg.trees };
+		else if (msg.type === 'jobs10') this.jobs10 = msg.jobs;
 		else if (msg.type === 'halt') {
 			this.halt = { pc: msg.pc, pass: msg.pass };
 			this.phase = '';
@@ -628,10 +662,11 @@ function keptFlag(key) {
 	}
 }
 
-/** @param {string} key @param {string} value */
+/** @param {string} key @param {string | null} value null forgets it */
 function keep(key, value) {
 	try {
-		globalThis.localStorage?.setItem(key, value);
+		if (value === null) globalThis.localStorage?.removeItem(key);
+		else globalThis.localStorage?.setItem(key, value);
 	} catch {
 		/* Storage forbidden: it lasts until the page goes. */
 	}
@@ -664,14 +699,15 @@ function keptSwitches() {
 }
 
 /** @returns {Speed} */
-function keptSpeed() {
+/** The pace kept, if it is one of RATES; a real KA10's otherwise. */
+function keptRate() {
 	try {
-		const s = globalThis.localStorage?.getItem(SPEED_KEY);
-		if (s === 'auto' || s === 'fast' || s === 'real') return s;
+		const r = Number(globalThis.localStorage?.getItem(RATE_KEY) ?? 1);
+		if (RATES.some((x) => x.rate === r)) return r;
 	} catch {
-		/* Storage forbidden: flat out. */
+		/* Storage forbidden: a real KA10's pace. */
 	}
-	return 'fast';
+	return 1;
 }
 
 export const pdp10 = new Pdp10();

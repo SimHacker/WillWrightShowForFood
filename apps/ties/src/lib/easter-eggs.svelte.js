@@ -1,0 +1,76 @@
+/**
+ * The Machine Room's easter eggs: videos that pop up at the top of the page when a game does
+ * something. Each is armed until the person unticks it, in Machine Room Preferences under Easter
+ * Eggs (EasterEggs.svelte), or on its video, whose box says "Grue Easter Egg". Popping up does not
+ * disarm it: the next time, it pops up again. Shift-click on its box in the prefs hatches it now,
+ * armed or not, and leaves the box as it was. The labels say nothing of what sets them off; that
+ * is for the watcher of each (grue.svelte.js for the grue, Pdp10Machine.svelte for the PDP-10's
+ * and ITS's). An egg whose video is up already leaves it playing where it is.
+ * Kept in this browser as `easter-eggs`: the ids unticked.
+ */
+import { openWeb, webPanel } from './web-panel.svelte.js';
+import { SONGS, VIDEOS } from './game-about.js';
+
+/** @typedef {{ id: string, label: string, url: string, title: string }} Egg */
+
+/** @type {Egg[]} */
+export const EGGS = [
+	{ id: 'grue', label: 'Grue', url: SONGS.pitchDark.url, title: SONGS.pitchDark.label },
+	{ id: 'pdp10', label: 'PDP-10', url: VIDEOS.larsPlaylist.url, title: VIDEOS.larsPlaylist.label },
+	{ id: 'its', label: 'ITS', url: VIDEOS.itsOverview.url, title: VIDEOS.itsOverview.label }
+];
+
+const KEY = 'easter-eggs';
+
+/** What an egg's box does, here and on its video. */
+export const EGG_TIP = 'Ticked, this video pops up by itself whenever its moment comes. Unticked, it stays quiet.';
+
+class EasterEggs {
+	/** The eggs unticked. @type {string[]} */
+	off = $state(kept());
+
+	/** @param {string} id */
+	armed(id) {
+		return !this.off.includes(id);
+	}
+
+	/** @param {string} id */
+	toggle(id) {
+		this.off = this.armed(id) ? [...this.off, id] : this.off.filter((x) => x !== id);
+		keep(this.off);
+	}
+
+	/** Pop up an egg's video, if it is armed or `now` asks for it (a shift-click in the prefs). @param {string} id @param {boolean} [now] */
+	hatch(id, now = false) {
+		const egg = EGGS.find((e) => e.id === id);
+		if (!egg || (!now && !this.armed(id)) || webPanel.view?.url === egg.url) return;
+		openWeb(egg.url, {
+			title: egg.title,
+			reveal: true,
+			top: true,
+			buttons: [{ label: `${egg.label} Easter Egg`, title: EGG_TIP, checked: () => this.armed(id), action: () => this.toggle(id) }]
+		});
+	}
+}
+
+/** @returns {string[]} */
+function kept() {
+	try {
+		const v = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '[]');
+		return Array.isArray(v) ? v.map(String) : [];
+	} catch {
+		return [];
+	}
+}
+
+/** @param {string[]} off */
+function keep(off) {
+	try {
+		if (off.length) globalThis.localStorage?.setItem(KEY, JSON.stringify(off));
+		else globalThis.localStorage?.removeItem(KEY);
+	} catch {
+		/* Storage forbidden: it lasts until the page goes. */
+	}
+}
+
+export const eggs = new EasterEggs();

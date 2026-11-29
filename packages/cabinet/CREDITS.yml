@@ -201,9 +201,34 @@ sections:
       - { id: mediapipe, name: MediaPipe Hands, kind: project, url: "https://www.npmjs.com/package/@mediapipe/tasks-vision", for: "The hand tracker behind Ultimate Hand" }
 
   - id: pdp10
-    title: PDP-10 and ITS
-    about: The KA10 and the Incompatible Timesharing System it runs.
+    title: PDP-10, ITS and TOPS-10
+    about: The KA10, the Incompatible Timesharing System and DEC's TOPS-10 it runs, and MUD under TOPS-10.
     entries:
+      - { id: roy-trubshaw, name: Roy Trubshaw, kind: person, url: "https://en.wikipedia.org/wiki/Roy_Trubshaw", for: "Began MUD at Essex in 1978" }
+      - { id: richard-bartle, name: Richard Bartle, kind: person, url: "https://mud.co.uk/richard/", for: "Carried MUD on from 1980, and released its 1986 sources in 2020" }
+      - { id: mud1-sources, name: PDP-10/MUD1, kind: project, url: "https://github.com/PDP-10/MUD1", for: "MUD's 1986 sources, which the TOPS-10 packs are built from" }
+      - { id: essex-bcpl, name: PDP-10/essex-bcpl, kind: project, url: "https://github.com/PDP-10/essex-bcpl", for: "Essex BCPL 3H and its libraries, which MUD is compiled with" }
+      - { id: pidp10-tops10, name: "PiDP-10's TOPS-10 6.03", kind: project, url: "https://obsolescence.dev/pidp10-sw/", for: "Oscar Vermeulen's KA10 packs of TOPS-10 6.03, the ones MUD is built on" }
+      - { id: timereshared-tops10, name: "timereshared's TOPS-10 quickstart", kind: document, url: "https://github.com/timereshared/dec-tops-10-simh-quickstart", for: "How to bring up TOPS-10 on SIMH, and where the packs come from" }
+      - id: lars-playlist
+        name: "Lars Brinkhoff's PDP-10 playlist"
+        kind: document
+        url: "https://www.youtube.com/watch?v=EO5qUswP2Y4&list=PLO5WTGuS5ZjUn1hsRVrgr7UV9alEE5keL"
+        for: "Sixty-one videos of PDP-10s, gathered by Lars; these are the ones closest to this page"
+        entries:
+          - { id: lars-its-live, name: "Hello world, live coding on ITS", kind: document, url: "https://www.youtube.com/watch?v=kVmFqmiiM-0", for: "Lars on SDF's public ITS: ^Z to log in, INFO, then hello world in MIDAS, edited in EMACS and stepped in DDT (.OPEN, .IOT, ILDB)" }
+          - { id: lars-ddt-live, name: "Live debugging in DDT", kind: document, url: "https://www.youtube.com/watch?v=7Ub36q03vkc", for: "Lars writing hello world in DDT, ITS's command line" }
+          - { id: lars-tops10-hello, name: "TOPS-10 hello world", kind: document, url: "https://www.youtube.com/watch?v=0FIgXaB2DHo", for: "Lars at Living Computers Museum's TOPS-10: CREATE, COMPILE, LOAD, START, SAVE, RUN" }
+          - { id: lars-zork-1978, name: "PDP-10 Zork, January 1978", kind: document, url: "https://www.youtube.com/watch?v=EdAIbbVkwhQ", for: "Zork as MIT had it in 1978, on ITS" }
+          - { id: lars-maze, name: "PDP-10 and Imlac game Maze from 1974", kind: document, url: "https://www.youtube.com/watch?v=jYRFDLYPeTU", for: "Maze on ITS with Imlac terminals" }
+          - { id: lars-pdp6-music, name: "PDP-6 music playing from ITS", kind: document, url: "https://www.youtube.com/watch?v=7KIbDXaso8w", for: "Music from the PDP-6, under ITS" }
+          - { id: lars-bubble-universe, name: "Bubble Universe on ITS", kind: document, url: "https://www.youtube.com/watch?v=hIU7iYWZWSY", for: "A display hack running on ITS" }
+          - { id: lars-its-overview, name: "Lars Brinkhoff's overview of ITS", kind: document, url: "https://www.youtube.com/watch?v=8FzGWbh0T6M", for: "Lars at Uppsala University showing ITS on a simulated KA10, posted by Red Martian in 2018; the ITS easter egg" }
+          - { id: lars-emacs, name: "The Birth of Emacs, with Lars Brinkhoff", kind: document, url: "https://www.youtube.com/watch?v=xdJtANtJMIg", for: "Emacs SF, 2021: Emacs as it began, in TECO on ITS" }
+          - { id: computerphile-its, name: "Recreating ITS, Computerphile", kind: document, url: "https://www.youtube.com/watch?v=cDKPbMaLTA4", for: "How ITS was rebuilt from its sources" }
+          - { id: computerphile-pidp10, name: "PiDP10, Computerphile", kind: document, url: "https://www.youtube.com/watch?v=hISbyatih44", for: "Oscar Vermeulen's PiDP-10, a KA10's panel on a Raspberry Pi" }
+          - { id: ka10-cpu-video, name: "PDP-10 KA10 CPU", kind: document, url: "https://www.youtube.com/watch?v=Hm3UY1o7Bdo", for: "A KA10, the processor the cabinet emulates, by Citizen K" }
+          - { id: tops10-chiptask, name: "TOPS-10 Operating System, ChipTask", kind: document, url: "https://www.youtube.com/watch?v=pjS2WR-QwoI", for: "Seven minutes on TOPS-10: time-sharing, DECWAR, FORUM, MUD, and what MS-DOS took from it" }
       - { id: its, name: PDP-10/its, kind: project, url: "https://github.com/PDP-10/its", for: "Rebuilds MIT's ITS from source; the packs the KA10 boots come from its build" }
       - { id: lars-brinkhoff, name: Lars Brinkhoff, kind: person, url: "https://github.com/larsbrinkhoff", for: "Leads the ITS restoration; terminal and CRT simulators" }
       - { id: simh, name: SIMH, kind: project, url: "https://simh.trailing-edge.com/", for: "Bob Supnik's simulators, which the KA10 is ported from and checked against" }

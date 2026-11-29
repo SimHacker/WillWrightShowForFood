@@ -7,16 +7,18 @@
 // synchronous request, which a worker may make and which the RP10 needs, since it reads a block
 // inside an instruction. What ITS writes stays here, in memory.
 //
-// Speed: `fast` runs flat out, `real` keeps simulated time to wall time, a KA10's own pace,
-// and `auto` runs flat out while the console is busy and at real time once it has been quiet
-// for QUIET_MS, so an idle ITS does not hold a core.
+// Speed: `rate` keeps simulated time to wall time times the rate, 1 a KA10's own pace, Infinity
+// flat out. With `zoom` it runs flat out while the console is busy, and at the rate once it has
+// been quiet for QUIET_MS: a game's turn goes by at once, and an idle ITS does not hold a core.
+// While `clocked` (a game whose world moves on the machine's clock, as MUD's mobiles do) it runs
+// flat out only for keys not yet read, so the game's time goes by at the rate.
 //
 // The bus dance (bus-dance.svelte.js), while the page has it on: where the PC is after each run,
 // ITS's or a program's; the cylinders the packs are read and written at; and, from the KA10's
 // own counters, the interrupts by level, the system calls by opcode and the share of the
 // instructions run in user mode; all since the last DANCE_MS.
 //
-// In: { type: 'start', ... }, { type: 'keys', text }, { type: 'speed', mode }, { type: 'dance', on },
+// In: { type: 'start', ... }, { type: 'keys', text }, { type: 'speed', rate, zoom, clocked }, { type: 'dance', on },
 // { type: 'switches', word }.
 // Out: out (text), phase (what it is doing), keyed (the keys a step typed, in order with the
 // output), stats, dance, halt, error. In also: syslog (where
@@ -25,12 +27,16 @@
 //
 // The memory node: peek ({ from, count, user }) answers mem, the words as ITS or the running job
 // sees them, with the PC and the accumulators; once ITS is up, symbols posts exec DDT's table.
-import { ItsMachine, Tops10Machine, itsSymbols, keepTtyPresent, setSystemLog } from '@wwsff/cabinet/ka10';
+// Jobs: every JOBS_MS, read out of core: on ITS as PEEK reads them (ka10/its-jobs.ts), posted as
+// { type: 'jobs', jobs, trees }; on TOPS-10 as SYSTAT reads them through GETTAB's tables
+// (ka10/tops10-jobs.ts), posted as { type: 'jobs10', jobs }; each when anything but a PC changed.
+import { ItsMachine, Tops10Machine, itsJobTable, itsJobs, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs } from '@wwsff/cabinet/ka10';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
 const SLICE_MS = 25;
 const STATS_MS = 500;
+const JOBS_MS = 500;
 const DANCE_MS = 100;
 /** RP03 blocks per cylinder: 20 surfaces of 10 sectors. */
 const CYLINDER = 200;
@@ -156,8 +162,10 @@ function dance(now) {
 let m = null;
 /** @type {RangePack[]} */
 let packs = [];
-/** @type {'auto' | 'fast' | 'real'} */
-let mode = 'auto';
+/** Simulated seconds a wall second: 1 is a KA10's own pace, Infinity flat out. */
+let rate = 1;
+let zoom = true;
+let clocked = false;
 let lastActive = 0;
 let out = '';
 /** Output since the current step began, for its wait. */
@@ -188,6 +196,13 @@ let presentAt = 0;
 let up = false;
 let tail = '';
 let symbolsSent = false;
+/** @type {import('@wwsff/cabinet/ka10').ItsJobTable | null} */
+let jobTable = null;
+/** @type {import('@wwsff/cabinet/ka10').Tops10JobTable | null} */
+let jobTable10 = null;
+let onTops10 = false;
+let jobsAt = 0;
+let jobsKey = '';
 
 /** @param {Record<string, unknown>} msg */
 const post = (msg) => postMessage(msg);
@@ -251,7 +266,7 @@ function slice() {
 	const cpu = m.cpu;
 	const t0 = performance.now();
 	try {
-		fastNow = mode === 'fast' || (mode === 'auto' && (steps.length > 0 || t0 - lastActive < QUIET_MS || m.cty.typeahead > 0));
+		fastNow = rate === Infinity || (zoom && (steps.length > 0 || m.cty.typeahead > 0 || (!clocked && t0 - lastActive < QUIET_MS)));
 		if (fastNow) {
 			anchor = null;
 			while (performance.now() - t0 < SLICE_MS) {
@@ -261,7 +276,7 @@ function slice() {
 			}
 		} else {
 			anchor ??= { wall: t0, sim: cpu.events.now };
-			const target = anchor.sim + ((t0 - anchor.wall) / 1000) * tps;
+			const target = anchor.sim + ((t0 - anchor.wall) / 1000) * tps * rate;
 			while (cpu.events.now < target && performance.now() - t0 < SLICE_MS) {
 				if (halted(cpu.run(1_000))) break;
 				if (dancing) samplePc();
@@ -278,6 +293,26 @@ function slice() {
 		const list = itsSymbols(cpu);
 		if (list.length) post({ type: 'symbols', list });
 		symbolsSent = list.length > 0;
+	}
+	if (up && t0 - jobsAt > JOBS_MS) {
+		jobsAt = t0;
+		jobTable ??= itsJobTable(cpu);
+		if (jobTable) {
+			const all = itsJobs(cpu, jobTable);
+			const key = JSON.stringify([all.trees, all.jobs.map(({ pc: _, ...j }) => j)]);
+			if (key !== jobsKey) post({ type: 'jobs', ...all });
+			jobsKey = key;
+		}
+	}
+	if (onTops10 && t0 - jobsAt > JOBS_MS) {
+		jobsAt = t0;
+		jobTable10 ??= tops10JobTable(cpu);
+		if (jobTable10) {
+			const jobs = tops10Jobs(cpu, jobTable10);
+			const key = JSON.stringify(jobs);
+			if (key !== jobsKey) post({ type: 'jobs10', jobs });
+			jobsKey = key;
+		}
 	}
 	if (out) {
 		post({ type: 'out', text: out });
@@ -308,6 +343,7 @@ async function begin(start) {
 		if (!up && !tops10) up = (tail = (tail + c).slice(-12)) === 'IN OPERATION';
 		lastActive = performance.now();
 	};
+	onTops10 = tops10;
 	m = tops10 ? new Tops10Machine({ rung: 'halves', print }) : new ItsMachine({ rung: 'halves', print });
 	tps = 1_000_000 * m.cpu.events.ticksPerUsec;
 	passAt = start.pass ?? '';
@@ -353,7 +389,9 @@ onmessage = (e) => {
 		steps.push(...msg.steps);
 		lastActive = performance.now();
 	} else if (msg.type === 'speed') {
-		mode = msg.mode;
+		rate = Number(msg.rate) > 0 ? Number(msg.rate) : 1;
+		zoom = !!msg.zoom;
+		clocked = !!msg.clocked;
 		anchor = null;
 	} else if (msg.type === 'dance') {
 		dancing = !!msg.on;

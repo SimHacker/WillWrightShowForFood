@@ -19,6 +19,8 @@ export {
 } from "./disasm10.js";
 export { ItsMachine, makeRung, type RungName } from "./its.js";
 export { Tops10Machine } from "./tops10.js";
+export { type Tops10Job, type Tops10JobTable, tops10Jobs, tops10JobTable } from "./tops10-jobs.js";
 export { type DisplayOpts, ItsDisplay, TD } from "./its-display.js";
+export { type ItsJob, type ItsJobState, type ItsJobs, type ItsJobTable, type ItsTree, itsJobOnTty, itsJobs, itsJobTable } from "./its-jobs.js";
 export { ITS_DDT, type ItsSym, itsAddress, itsSymbol, itsSymbols, keepTtyPresent, setSystemLog, squoze, unsquoze } from "./its-symbols.js";
 export { Ka10 } from "./ka10.js";

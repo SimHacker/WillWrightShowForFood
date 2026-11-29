@@ -840,6 +840,33 @@ person is not doubled, Meta is not sent as `^\ B x`, the screen does not change 
 `:tctyp scroll` (ITS then expects the terminal to scroll `TTYROL` lines at the bottom) is not
 checked. The CTY passes 0177 through (`devices.ts` keeps seven bits and drops only NUL).
 
+### The jobs, read out of core
+
+Every half second the worker reads the system's job table out of memory and posts it when
+anything but a PC has changed; the page's Jobs node lists it. Nothing is asked of the system:
+the table is read as its own status programs read it, and every address is checked before it is
+followed, because the system rewrites these words while it runs.
+
+On ITS, `itsJobs` (`src/ka10/its-jobs.ts`) reads it as PEEK does (`SYSEN2; PEEK`). The symbols come
+from exec DDT's table. A job is a block of `LUBLK` words, `USRHI` bounds them, and each job's
+`UNAME`, `JNAME`, `SUPPRO`, `TTYTBL`, `USTP`, `FLSINS`, `UPC` and `APRC` say who owns it, what it is
+called, its superior, its terminal, whether it is stopped or blocked, its PC, and whether its tree is
+disowned. Superiors make trees, one for each user. Following `TTYTBL` down a tree, from a job that
+gave its terminal to an inferior, finds the job the terminal is typed to. Checked with two users,
+one on the console and one on a second terminal, and through Zork's quit and Control-Z back to DDT.
+
+On TOPS-10, `tops10Jobs` (`src/ka10/tops10-jobs.ts`) reads it as SYSTAT does, through the tables
+the GETTAB call serves. Location 410 holds NUMTAB, which is checked by its entry for itself
+(`.GTSLF`). From it come `JBTSTS` (run, command wait, logged in, and the wait code), the
+project-programmer number, the program's name, the terminal's DDB (its first word names the
+device), the number of jobs (`.GTCNF`, `%CNSJN`), and the two-letter names of the wait codes
+(`.GTWSN`). The page explains the codes from 6.03's `S.MAC`. MUD at its prompt is `NA`: it naps a
+second at a time (`HIBER`) to move the monsters. After two Control-Cs it is `^C`, still named MUD.
+
+The ITS easter egg watches the console's tree. Once it has been typed to Zork, the next time it is
+typed to HACTRN (DDT), after a quit or a Control-Z, Lars Brinkhoff's overview of ITS pops up. It
+does not pop again while it is playing, and it does not pop again until Zork has been entered again.
+
 ### Terminals, next
 
 **SUPDUP.** The display is built for the console (above). ITS's `Software` type, `%TNSFW`, is
@@ -975,6 +1002,19 @@ dance playing each room's name as it is entered (`apps/ties/src/lib/mud-song.js`
 packs are built, hosted and fetched is in [tops10/README.md](tops10/README.md). 256K words is enough: with the world loaded,
 MUD's shared high segment is 59,487 words, and a player's low segment was 8K (`.JBREL` 17777).
 
+### MUD's clock
+
+MUD's world moves on the monitor's clock. Bartle: "MUD considers moving the mobs basically once
+every second. Also, mobs have a speed so each one moves only once every so-many seconds. … Fights
+are on a different timer, but shouldn't be that fast." In the source, `hibernate()` (`MUDLIB.BCL`)
+is `HIBER` with `hibflg` = `(1<<22)\/1000`, sleep for 1000 milliseconds or until a line is typed,
+and the times it compares come from `MSTIME`. Both run on simulated time, so a KA10 run faster
+than its own pace is a faster world: mobiles walk and fights go by at the speedup. The page's
+Zoom flew flat out for 3 seconds after every key and every line printed, and the mobiles' own
+lines kept it flying. Now MUD's program entry says `clock: true`, and while it is played the
+worker hurries only keys not yet read (`clocked` in `its-worker.js`); booting, logging in and the
+monitor afterwards still zoom.
+
 ### Two players in one browser
 
 MUD is multi-user, and the way to show it in a browser is two terminals on one machine, switched
@@ -984,6 +1024,36 @@ the same rooms, with MUD's queues, `WAKE`/`HIBER` and `ENQ.`/`DEQ.` on the perso
 work they did at Essex. After that, a line can be driven by a language model playing a persona,
 reading what MUD prints to it and typing its moves. Other people connecting from outside, by
 telnet or the web, would need the machine on a server rather than in each person's browser.
+
+## The other systems a PDP-10 ran
+
+ITS and TOPS-10 are two of the systems that ran on PDP-10s. Open SIMH's documents (`doc/ka10_doc.doc`,
+`doc/kl10_doc.doc`, `doc/ks10_doc.doc`) give the settings for each system on each simulator:
+
+| Processor | Systems with settings in SIMH's document |
+|---|---|
+| KA10 | TOPS-10, ITS, WAITS, TENEX |
+| KL10 | TOPS-10, TOPS-20, ITS |
+| KS10 | ITS (the KS10 was also DEC's small machine for TOPS-10 and TOPS-20) |
+
+**WAITS**, Stanford AI Lab's system, runs on a KA10; it does not need a KL. SIMH sets it up with
+`set cpu waits maoff`, and versions after 1975, when Stanford added a BBN pager to its KA, with
+`set cpu waits maoff bbn 512k`. It wants devices our KA10 does not have yet: the PMP disk (the
+only disk WAITS supports), the PDP-6's DECtape (DTC), magtape (MTC) and terminal scanner (DCS),
+the Stanford keyboard (DKB) and the III display. SIMH also has Stanford's Data Disc display
+(`ka10_dd.c`). WAITS is where **SAIL**, the Stanford AI Language, is at home, so the way to run
+SAIL is to bring up WAITS. The III and the Data Disc are displays, which makes them a natural
+next job for the Korz screen once the Type 340 is in.
+
+**TENEX**, BBN's system, runs on a KA10 with BBN's paging box, which SIMH has as the `bbn`
+option on the KA10. TOPS-20 grew out of TENEX.
+
+**TOPS-20** needs a KL10 or a KS10. A KL10 is a new processor for the cabinet: its own pager, its
+own front end (a PDP-11 that boots and talks to it) and its own I/O. That is a large step, and the
+right order is WAITS and TENEX on the KA10 we have first, then a KL10 as its own Korz sea.
+
+None of this is built. The first step is WAITS: the `waits` and `bbn` CPU options in our KA10,
+then the PMP disk and one Stanford pack booting to its prompt, checked the way TOPS-10 was.
 
 ## Phases
 
