@@ -672,6 +672,19 @@ export class Rp10 {
 		this.cpu.setInterrupt(DP_DEVNUM, this.df10.status);
 	}
 
+	/** SIMH's dp_boot: sectors 4 to 7 of the unit into the top 512 words of core, and start there. */
+	boot(unit: number): void {
+		const pack = this.units[unit]?.pack;
+		if (!pack) throw new Error(`dpa${unit} has no pack`);
+		const top = (this.cpu.memWords - 512) & 0o777777;
+		let addr = top;
+		for (let sect = 4; sect <= 7; sect++) {
+			pack.read(sect, this.buf);
+			for (const w of this.buf) this.cpu.deposit(addr++, w);
+		}
+		this.cpu.PC = top;
+	}
+
 	private reset(): void {
 		for (const u of this.units) {
 			u.UFLAGS = 0;

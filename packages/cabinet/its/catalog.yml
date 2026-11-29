@@ -1,7 +1,8 @@
 # The PDP-10's entries (CARTRIDGES.md §7a): MIT's ITS on the cabinet's KA10 (src/ka10), booted
 # the way the PDP-10/its project's build.tcl boots it on SIMH, and a program typed after logging
-# in. `runs.boot` is `its` (DSKDMP off paper tape, then the packs) or `tape` (a RIM tape run on
-# the bare machine until it halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js.
+# in. `runs.boot` is `its` (DSKDMP off paper tape, then the packs), `tops10` (DEC's TOPS-10 6.03
+# from its own packs, ../tops10/README.md) or `tape` (a RIM tape run on the bare machine until it
+# halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js.
 # README.md says where the tapes and packs come from and where the packs are served.
 defaults:
   tags: { machine: pdp10 }
@@ -28,6 +29,14 @@ entries:
     description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS: the page boots ITS, logs in and types :zork."
     tags: { by: mit }
     runs: { program: zork }
+  - id: mud
+    title: MUD
+    path: games/mud
+    description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in, types RUN MUD and makes you a persona. Every room has its own tune."
+    tags: { by: essex }
+    runs: { boot: tops10, program: mud }
+    inputs:
+      login: { type: string, default: Frodo, title: Persona name }
   - id: maclisp
     title: MacLisp
     path: languages/maclisp

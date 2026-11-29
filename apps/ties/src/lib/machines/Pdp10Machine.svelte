@@ -25,7 +25,8 @@
 	import { toolbar } from '../toolbar.svelte.js';
 	import { CATALOG_BASE, catalog } from '../catalog.js';
 	import { COMPASS, PROGRAMS, runLine } from '../its-programs.js';
-	import { BAUDS, SPEEDS, TCTYP, VIEWS, pdp10 } from '../pdp10.svelte.js';
+	import { BAUDS, SPEEDS, TCTYP, TOPS10_PACKS, VIEWS, pdp10 } from '../pdp10.svelte.js';
+	import { STYLES } from '../bus-dance.svelte.js';
 	import { GRUE_TIP, grue } from '../grue.svelte.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
@@ -33,7 +34,11 @@
 
 	const tape = $derived(entry.runs?.boot === 'tape');
 	const mine = $derived(String(entry.runs?.program ?? 'ddt'));
-	const programs = $derived([...PROGRAMS].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
+	/** The system the entry boots, and its programs: ITS's, or TOPS-10's. */
+	const system = $derived(entry.runs?.boot === 'tops10' ? 'tops10' : 'its');
+	const SYSTEM_NAMES = { its: 'ITS', tops10: 'TOPS-10' };
+	const offered = $derived(PROGRAMS.filter((p) => (p.system ?? 'its') === system));
+	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const hhtest = catalog.entry('hhtest');
 	const its = catalog.entry('its');
 
@@ -43,7 +48,7 @@
 	const moveNode = outline.move;
 
 	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^grue_warning$/];
-	const PACK_NAMES = ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1'];
+	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
 	/** @type {HTMLElement | undefined} */
 	let paper = $state();
@@ -162,6 +167,13 @@
 		paper?.focus({ preventScroll: true });
 	}
 
+	/** A soundtrack button: the dance on, in this style. @param {import('@wwsff/cabinet/dance').Style} style */
+	function playStyle(style) {
+		if (!pdp10.dance.on) pdp10.dance.toggle();
+		pdp10.dance.setStyle(style);
+		paper?.focus({ preventScroll: true });
+	}
+
 	async function copyPaper() {
 		await navigator.clipboard.writeText(pdp10.text);
 		copied = true;
@@ -181,9 +193,9 @@
 	const bar = toolbar('pdp10');
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
-		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel };
+		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, mud: mudPanel };
 		/** @type {Record<string, import('svelte').Snippet>} */
-		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief };
+		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, mud: mudBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
@@ -200,7 +212,7 @@
 			bar.offer('readout', 'the speed readout', readout, 'control', ['pdp10-run']),
 			bar.offer('pdp10-stats', 'Running', statsPanel, 'panel', ['pdp10-run'], statsBrief),
 			bar.offer('pdp10-packs', 'The packs', packsPanel, 'panel', ['pdp10-disks']),
-			...PROGRAMS.map((p) => bar.offer(`prog-${p.id}`, p.title, panels[p.id], 'panel', ['pdp10-programs', `pdp10-prog-${p.id}`], briefs[p.id]))
+			...offered.map((p) => bar.offer(`prog-${p.id}`, p.title, panels[p.id], 'panel', ['pdp10-programs', `pdp10-prog-${p.id}`], briefs[p.id]))
 		];
 		return () => off.forEach((f) => f());
 	});
@@ -377,7 +389,7 @@
 		<table class="packs">
 			<thead><tr><th>Unit</th><th>Pack</th><th>Chunks</th><th>Fetched</th><th>Changed</th></tr></thead>
 			<tbody>
-				{#each PACK_NAMES as name, u (name)}
+				{#each packNames as name, u (name)}
 					{@const p = s?.packs[u]}
 					<tr><td>{u}</td><td>{name}</td><td>{p?.chunks ?? 0}</td><td>{mb(p?.bytes ?? 0)}</td><td>{p?.dirty ?? 0} blocks</td></tr>
 				{/each}
@@ -415,6 +427,24 @@
 		{#each p.words ?? [] as group (group.title)}
 			<p class="words"><b>{group.title}</b> {#each group.lines as line (line.label)}{@render lineButton(line)} {/each}</p>
 		{/each}
+		{#if p.styles?.length}
+			<p class="words" role="group" aria-label="Music">
+				<b>Music</b>
+				<button
+					aria-pressed={pdp10.dance.on}
+					class={{ on: pdp10.dance.on }}
+					title={pdp10.dance.on ? 'The bus dance is playing the game: click to stop it' : 'Play the bus dance under the game: each room its tune, fights tense, points a fanfare'}
+					onclick={() => {
+						pdp10.dance.toggle();
+						paper?.focus({ preventScroll: true });
+					}}>♫ Music</button
+				>
+				{#each p.styles as id (id)}
+					{@const style = STYLES.find((x) => x.id === id)}
+					<button aria-pressed={pdp10.dance.on && pdp10.dance.style === id} class={{ on: pdp10.dance.on && pdp10.dance.style === id }} title={style?.title} onclick={() => playStyle(id)}>{style?.label ?? id}</button>
+				{/each}
+			</p>
+		{/if}
 		{#if p.lines.length}
 			<ol class="lines">
 				{#each p.lines as line (line.label)}
@@ -434,6 +464,7 @@
 {#snippet lispBrief()}{@render programBrief(PROGRAMS[2])}{/snippet}
 {#snippet logoBrief()}{@render programBrief(PROGRAMS[3])}{/snippet}
 {#snippet zorkBrief()}{@render programBrief(PROGRAMS[4])}{/snippet}
+{#snippet mudBrief()}{@render programBrief(PROGRAMS[5])}{/snippet}
 {#snippet switchesBrief()}
 	<code title="The data switches in octal, bit 0 first">{dataSwitchesSeedText(pdp10.switches).slice(2)}</code>
 	<button class="die" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
@@ -447,10 +478,18 @@
 {#snippet lispPanel()}{@render programPanel(PROGRAMS[2])}{/snippet}
 {#snippet logoPanel()}{@render programPanel(PROGRAMS[3])}{/snippet}
 {#snippet zorkPanel()}{@render programPanel(PROGRAMS[4])}{/snippet}
+{#snippet mudPanel()}{@render programPanel(PROGRAMS[5])}{/snippet}
 
 {#snippet programsNode()}
-	<Outline id="pdp10-programs" move={moveNode} title="ITS Commands and Programs: what to type" hint="ITS's commands, its programs and lines to type into them; a button types its line on the console" summary={PROGRAMS.find((p) => p.id === mine)?.title} opened={!tape}>
-		<div class="row keys"><Pinnable {bar} id="altmode" /><Pinnable {bar} id="ctrl-z" /><Pinnable {bar} id="ctrl-g" /></div>
+	<Outline
+		id="pdp10-programs"
+		move={moveNode}
+		title={system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type'}
+		hint="{SYSTEM_NAMES[system]}'s programs and lines to type into them; a button types its line on the console"
+		summary={PROGRAMS.find((p) => p.id === mine)?.title}
+		opened={!tape}
+	>
+		{#if system === 'its'}<div class="row keys"><Pinnable {bar} id="altmode" /><Pinnable {bar} id="ctrl-z" /><Pinnable {bar} id="ctrl-g" /></div>{/if}
 		{#each programs as p (p.id)}
 			<Outline id="pdp10-prog-{p.id}" title={p.title} hint={p.about} opened={p.id === mine} pin={{ bar, id: `prog-${p.id}` }}>
 				{@render bar.controls.get(`prog-${p.id}`)?.render(false)}
@@ -510,14 +549,20 @@
 			>
 		</p>
 		{#if pdp10.voice.speak}<div class="row"><VoicePicker /><VoiceTone /></div>{/if}
-		{#if pdp10.running && pdp10.told && pdp10.told !== pdp10.view}
+		{#if system === 'its' && pdp10.running && pdp10.told && pdp10.told !== pdp10.view}
 			<p class="note">
 				ITS still thinks the console is {VIEWS.find((v) => v.id === pdp10.told)?.label.toLowerCase()}.
 				<button title="Type {TCTYP[pdp10.view]} at DDT, to tell ITS" onclick={() => pdp10.tell()}>Tell ITS: {TCTYP[pdp10.view]}</button>
 				Type it at DDT's star, not inside a program.
 			</p>
 		{/if}
-		<p class="note">
+		{#if system === 'tops10'}
+			<p class="note">
+				TOPS-10 is told nothing about the console but <code>TTY NO CRLF</code>, so it leaves MUD's lines where MUD breaks them. The baud rate is the
+				console's own, on this page's clock.
+			</p>
+		{/if}
+		<p class="note" hidden={system !== 'its'}>
 			ITS knows its console as a printing terminal. On glass the page tells it <code>:tctyp glass</code>, so rubouts erase and a long listing stops at
 			--More-- for each screenful of 24 lines: Space for more, Rubout to stop. As a display the page tells it <code>{TCTYP.display}</code>, a software
 			terminal: ITS sends its own display codes, to move the cursor, clear, and insert and delete lines and characters, and the page draws them on an 80 by
@@ -532,11 +577,16 @@
 {/snippet}
 
 {#snippet disksNode()}
-	<Outline id="pdp10-disks" move={moveNode} title="Disks: the four RP03 packs" hint="The packs ITS boots from, fetched a chunk at a time as ITS reads them" summary={disksSummary} pin={{ bar, id: 'pdp10-packs' }}>
+	<Outline id="pdp10-disks" move={moveNode} title="Disks: the four RP03 packs" hint="The packs {SYSTEM_NAMES[system]} boots from, fetched a chunk at a time as it reads them" summary={disksSummary} pin={{ bar, id: 'pdp10-packs' }}>
 		{@render packsPanel()}
 		<p class="note">
-			The packs are the PDP-10/its project's build, 82.5 MB each. The page fetches the chunks a boot needs first, then any other chunk when ITS reads it. What
-			ITS writes stays in this tab: starting again or reloading goes back to the packs as built.
+			{#if system === 'tops10'}
+				The packs are DEC's TOPS-10 6.03 for the KA10, DSKB0 to 3, 82 MB each, with MUD built on them under SIMH from its 1986 sources (packages/cabinet/tops10/README.md).
+			{:else}
+				The packs are the PDP-10/its project's build, 82.5 MB each.
+			{/if}
+			The page fetches the chunks a boot needs first, then any other chunk when the system reads it. What it writes stays in this tab: starting again or reloading
+			goes back to the packs as built.
 		</p>
 	</Outline>
 {/snippet}
@@ -655,7 +705,7 @@
 	</div>
 	<p class="sr" aria-live="polite">{pdp10.voice.announce}</p>
 	<p class="status">
-		{#if pdp10.phase}{pdp10.phase}…{:else if focused}Typing to ITS{:else}Click the {pdp10.view === 'paper' ? 'paper' : 'screen'}, or just type, to type to ITS{/if}
+		{#if pdp10.phase}{pdp10.phase}…{:else if focused}Typing to {SYSTEM_NAMES[system]}{:else}Click the {pdp10.view === 'paper' ? 'paper' : 'screen'}, or just type, to type to {SYSTEM_NAMES[system]}{/if}
 	</p>
 	{#if pdp10.error}<p class="status failed">{pdp10.error}</p>{/if}
 	<WebPanel id="pdp10-popup" top />

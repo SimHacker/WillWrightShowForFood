@@ -1,5 +1,5 @@
 /**
- * What the PDP-10 page offers on ITS, by the `runs.program` of an entry in
+ * What the PDP-10 page offers on ITS, and MUD on TOPS-10, by the `runs.program` of an entry in
  * packages/cabinet/its/catalog.yml: how each program is started after logging in, how to leave
  * it, and lines to type into it, simple ones first and the long ones last. Each program's list was
  * run in order, in one session, on the cabinet's KA10 (packages/cabinet/its/README.md).
@@ -18,7 +18,13 @@
 /** @typedef {{ title: string, lines: ItsLine[] }} ItsWords */
 /** A page to open in the viewer beside the program: another machine's, or anything the viewer shows. */
 /** @typedef {{ label: string, url: string, title: string }} ItsSee */
-/** @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], baud?: number }} ItsProgram */
+/**
+ * `persona`: the page answers MUD's questions for a new persona after `start`, named by the
+ * entry's login. `styles`: the bus dance's styles offered on the program's panel, as a soundtrack.
+ * `song`: what listens to the game's text and plays its events (mud-song.js). `system`: what it
+ * runs on, ITS unless it says `tops10`.
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], baud?: number, persona?: boolean, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
+ */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
 export const COMPASS = [
@@ -206,6 +212,71 @@ export const PROGRAMS = [
 					line('superbrief', 'Only the names of rooms'),
 					line('info', 'What Zork is about'),
 					line('help', 'How to talk to it')
+				]
+			}
+		]
+	},
+	{
+		id: 'mud',
+		title: 'MUD',
+		system: 'tops10',
+		about:
+			"Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, under TOPS-10 6.03 on the KA10: the page boots TOPS-10, logs in as [100,100], types RUN MUD and makes you a new persona. Treasure scores only when dropped in the swamp. With the music on, every room plays its own tune when you walk in, a fight pulls the music tight, and points get a fanfare.",
+		start: [{ keys: 'run mud\r', wait: 'call you' }],
+		persona: true,
+		quit: line('quit', 'Leave MUD for the TOPS-10 monitor; RUN MUD starts again'),
+		lines: [],
+		compass: true,
+		baud: 1200,
+		styles: ['minor', 'dorian', 'phrygian', 'lydian', 'wholetone', 'bp'],
+		song: 'mud',
+		see: [
+			{ label: 'MUD1 sources', url: 'https://github.com/PDP-10/MUD1', title: "The 1986 sources of MUD, released by Richard Bartle in 2020, which this build's are" },
+			{ label: "MIT's Zork", url: '/machine/games/zork/', title: "MIT's Zork in MDL on ITS, the game MUD's authors had played" }
+		],
+		words: [
+			{
+				title: 'Looking',
+				lines: [
+					line('exits', 'Where each way out goes'),
+					line('i', 'What you carry'),
+					line('score', 'Points, level, strength, stamina and dexterity'),
+					line('who', "Who's playing"),
+					line('look n', 'Look to the north')
+				]
+			},
+			{
+				title: 'Things',
+				lines: [
+					line('get all', 'Pick up everything here'),
+					line('get stick', 'Pick up a stick, from the dense forest north of the road'),
+					line('drop all', 'Put everything down; in the swamp, treasure scores'),
+					line('value stick', 'What a thing is worth'),
+					line('kill rabbit', 'Start a fight with the rabbit'),
+					line('flee', 'Run from a fight'),
+					line('back', 'Go back the way you came'),
+					line('jump', 'Jump, where there is something to jump from'),
+					line('swamp', 'Into the swamp, where there is one')
+				]
+			},
+			{
+				title: 'Talk',
+				lines: [
+					line('"hello', 'Say hello to everyone in the room'),
+					line('shout hello', 'Shout to everyone in the Land'),
+					line('xyzzy', "Adventure's magic word")
+				]
+			},
+			{
+				title: 'The game',
+				lines: [
+					line('help', 'The commands, as Essex printed them'),
+					line('commands', 'The short list of commands'),
+					line('info', 'What MUD is'),
+					line('level', 'The ten levels, Novice to Wizard'),
+					line('hours', "Essex's opening hours, when the DECsystem-10 was free"),
+					line('brief', 'Describe a room in full only the first time'),
+					line('verbose', 'Describe every room in full')
 				]
 			}
 		]

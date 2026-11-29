@@ -17,6 +17,7 @@
 import dskdmpUrl from '../../../../packages/cabinet/its/dskdmp.rim?url';
 import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
+import tops10Warm from '../../../../packages/cabinet/tops10/warm.json';
 import { ItsDisplay } from '@wwsff/cabinet/ka10';
 import { ITS_CALLS, PDP10_REGIONS, PDP10_VOICES, Tally, dataSwitchWord, dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 import { asset } from '$app/paths';
@@ -26,9 +27,32 @@ import { GlassScreen } from './glass-screen.js';
 import { TtyVoice } from './tty-voice.svelte.js';
 import { programFor } from './its-programs.js';
 import { grue } from './grue.svelte.js';
+import { MudSong } from './mud-song.js';
 
 /** Where the packs are served (packages/cabinet/its/README.md), in the unit order of build.tcl. */
 const PACKS = ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1'].map((f) => `/packs/its/${f}`);
+/** TOPS-10 6.03's four packs, DSKB0 to 3 (packages/cabinet/tops10/README.md). */
+export const TOPS10_PACKS = ['ka_dskb0.rp3', 'ka_dskb1.rp3', 'ka_dskb2.rp3', 'ka_dskb3.rp3'];
+/**
+ * Booting TOPS-10 as tops10/run.ini does on SIMH: the monitor's questions, startup option NO
+ * INITIA so OPSER leaves the console alone, then [100,100]'s login, where MUD lives. Each answer
+ * waits half a second, since a key typed before the monitor's prompt is lost. The date is a
+ * Saturday: MUD keeps Essex's opening hours, and from Saturday 02:00 to Monday 07:00 it is open.
+ * TTY NO CRLF leaves MUD's lines as MUD breaks them.
+ */
+const TOPS10_BOOT = [
+	{ wait: '\r\n', phase: 'Loading TOPS-10 6.03 from the packs' },
+	...[
+		['SYSTEM', 'WHY RELOAD:'],
+		['SCHED', 'DATE:'],
+		['DEC-1-79', 'TIME:'],
+		['1400', 'STARTUP OPTION'],
+		['NO INITIA', 'OFF-LINE\r\n.', 'Starting TOPS-10'],
+		['login 100,100', 'Password:', 'Logging in as [100,100]'],
+		['demo1', '\n.'],
+		['tty no crlf', '\n.']
+	].flatMap(([keys, wait, phase]) => [{ idle: 0.5 }, { keys: `${keys}\r`, wait, ...(phase ? { phase } : {}) }])
+];
 const TAPES = /** @type {Record<string, string>} */ ({ 'dskdmp.rim': dskdmpUrl, 'hhtest.rim': hhtestUrl });
 /** Lines of paper kept; older ones are torn off. */
 const PAPER = 2000;
@@ -103,6 +127,10 @@ class Pdp10 {
 	running = $state(false);
 	/** What was started: an entry's title. */
 	title = $state('');
+	/** What it boots: ITS, TOPS-10, or a tape on the bare machine. @type {'its' | 'tops10' | 'tape'} */
+	system = $state('its');
+	/** What plays a game's events in the dance, if the program has one. @type {MudSong | null} */
+	#song = null;
 	/** @type {Worker | null} */
 	#worker = null;
 	#col = 0;
@@ -179,15 +207,31 @@ class Pdp10 {
 		// ITS checks switch 0 on every clock tick and stops in DDT while it is up (BUG DDT,
 		// [SWITCH 0 IS UP], ITS 1652), so a boot starts with it down.
 		if (this.switchOn(0)) this.flip(0);
-		const boot = runs.boot === 'tape' ? 'tape' : 'its';
+		const boot = runs.boot === 'tape' || runs.boot === 'tops10' ? runs.boot : 'its';
 		const login = String(values.login ?? 'guest').replace(/[^A-Za-z0-9]/g, '').slice(0, 6) || 'guest';
 		const program = programFor(String(runs.program ?? 'ddt'));
 		this.#programBaud = program?.baud && !keptBaudChoice() ? program.baud : 0;
+		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
+		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));
+		// A new persona: its name, a sex, and the name again as its password, up to 9 letters.
+		const persona = program?.persona
+			? [
+					{ idle: 0.5 },
+					{ keys: `${login}\r`, wait: 'sex do you wish', phase: `Making ${login}, a new persona` },
+					{ idle: 0.5 },
+					{ keys: 'm\r', wait: 'password' },
+					{ idle: 0.5 },
+					{ keys: `${login.toLowerCase()}\r`, wait: 'Hello' },
+					{ idle: 1 }
+				]
+			: [];
 		/** @type {{ keys?: string, wait?: string, idle?: number, phase?: string }[]} */
 		const steps =
 			boot === 'tape'
 				? []
-				: [
+				: boot === 'tops10'
+					? [...TOPS10_BOOT, ...started, ...persona]
+					: [
 						{ wait: 'DSKDMP', phase: 'Reading DSKDMP off paper tape' },
 						{ keys: 'its\r', wait: '\n', phase: 'Loading ITS from the packs' },
 						{ keys: '\x1bg', wait: 'IN OPERATION', phase: 'Starting ITS' },
@@ -196,7 +240,7 @@ class Pdp10 {
 						{ keys: `:login ${login}\r`, wait: 'Happy hacking', phase: `Logging in as ${login.toUpperCase()}` },
 						{ idle: 2 },
 						...(this.view === 'paper' ? [] : [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, { idle: 1 }]),
-						...(program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }))
+						...started
 					];
 		this.lines = [''];
 		this.#col = 0;
@@ -207,6 +251,7 @@ class Pdp10 {
 		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
 		this.display = this.#shown();
 		this.told = boot === 'its' ? null : this.view;
+		this.system = boot;
 		this.#bootView = this.view;
 		this.#beeper.preload();
 		this.phase = boot === 'tape' ? `Reading ${runs.tape} off paper tape` : 'Starting the worker';
@@ -229,8 +274,8 @@ class Pdp10 {
 			type: 'start',
 			boot,
 			tape: abs(TAPES[boot === 'tape' ? String(runs.tape) : 'dskdmp.rim'] ?? ''),
-			packs: PACKS.map(abs),
-			warm,
+			packs: (boot === 'tops10' ? TOPS10_PACKS.map((f) => `/packs/tops10/${f}`) : PACKS).map(abs),
+			warm: boot === 'tops10' ? tops10Warm : warm,
 			steps,
 			pass: runs.pass === undefined ? '' : String(runs.pass)
 		});
@@ -262,6 +307,7 @@ class Pdp10 {
 	type(text) {
 		this.#worker?.postMessage({ type: 'keys', text });
 		this.voice.typed(text);
+		this.#song?.typed(text);
 		this.#stirUp(STIR.key * text.length);
 		for (const ch of text) this.dance.touch({ kind: 'key', code: ch.charCodeAt(0) });
 	}
@@ -275,6 +321,7 @@ class Pdp10 {
 		this.#worker?.postMessage({ type: 'steps', steps: steps.map((s) => ({ ...s })) });
 		for (const s of steps) {
 			this.voice.typed(s.keys);
+			this.#song?.typed(s.keys);
 			for (const ch of s.keys) this.dance.touch({ kind: 'key', code: ch.charCodeAt(0) });
 		}
 	}
@@ -481,6 +528,7 @@ class Pdp10 {
 	#print(text) {
 		if (this.view === 'display') return this.#draw(text);
 		grue.heard(text);
+		this.#song?.heard(text);
 		this.#stirUp(STIR.printed * text.length);
 		const lines = this.lines.slice();
 		let line = lines.pop() ?? '';
@@ -512,6 +560,7 @@ class Pdp10 {
 		const said = d.feed([...text].map((ch) => ch.charCodeAt(0)));
 		if (d.bells > bells) this.#ring();
 		grue.heard(said);
+		this.#song?.heard(said);
 		this.#stirUp(STIR.printed * said.length);
 		for (const ch of said) {
 			this.dance.printed(ch.charCodeAt(0));

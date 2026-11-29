@@ -7,10 +7,11 @@ root:
   title: Machine Room
   description: >-
     Old machines running in the browser, and the people who used them: a DEC PDP-7 with its
-    340 display, light pen and teletype, a PDP-10 running MIT's ITS, and microM8's Apple ][.
-    Pick one from the tree, or start with these.
+    340 display, light pen and teletype, a PDP-10 running MIT's ITS and DEC's TOPS-10, and
+    microM8's Apple ][. Pick one from the tree, or start with these.
   featured:
     - zork
+    - mud
     - apple2:zork
     - unix
     - symelec

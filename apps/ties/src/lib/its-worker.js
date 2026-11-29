@@ -1,5 +1,6 @@
 // The PDP-10 page's KA10, off the page's thread: ITS on the halves rung, booted as
-// packages/cabinet/scripts/ka10-its.mjs boots it, or a RIM tape on the bare machine.
+// packages/cabinet/scripts/ka10-its.mjs boots it; TOPS-10 6.03 from its own packs, as
+// ka10-tops10.mjs boots it (packages/cabinet/tops10/README.md); or a RIM tape on the bare machine.
 //
 // A pack is read in 32 KB chunks with HTTP Range requests. The chunks a boot needs (warm.json)
 // are fetched first, eight at a time; any other is fetched the moment ITS reads it, with a
@@ -23,7 +24,7 @@
 //
 // The memory node: peek ({ from, count, user }) answers mem, the words as ITS or the running job
 // sees them, with the PC and the accumulators; once ITS is up, symbols posts exec DDT's table.
-import { ItsMachine, itsSymbols, keepTtyPresent, setSystemLog } from '@wwsff/cabinet/ka10';
+import { ItsMachine, Tops10Machine, itsSymbols, keepTtyPresent, setSystemLog } from '@wwsff/cabinet/ka10';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
@@ -150,7 +151,7 @@ function dance(now) {
 	danceFrom(now);
 }
 
-/** @type {ItsMachine | null} */
+/** @type {ItsMachine | Tops10Machine | null} */
 let m = null;
 /** @type {RangePack[]} */
 let packs = [];
@@ -289,22 +290,22 @@ async function bytesOf(url) {
 }
 
 /**
- * @param {{ boot: 'its' | 'tape', tape: string, packs: string[], warm: { chunk: number, packs: Record<string, number[]> }, steps: Step[], pass?: string }} start
+ * @param {{ boot: 'its' | 'tops10' | 'tape', tape: string, packs: string[], warm: { chunk: number, packs: Record<string, number[]> }, steps: Step[], pass?: string }} start
  */
 async function begin(start) {
-	m = new ItsMachine({
-		rung: 'halves',
-		print: (ch) => {
-			const c = String.fromCharCode(ch);
-			out += c;
-			if (steps.length) since += c;
-			if (!up) up = (tail = (tail + c).slice(-12)) === 'IN OPERATION';
-			lastActive = performance.now();
-		}
-	});
+	const tops10 = start.boot === 'tops10';
+	/** @param {number} ch */
+	const print = (ch) => {
+		const c = String.fromCharCode(ch);
+		out += c;
+		if (steps.length) since += c;
+		if (!up && !tops10) up = (tail = (tail + c).slice(-12)) === 'IN OPERATION';
+		lastActive = performance.now();
+	};
+	m = tops10 ? new Tops10Machine({ rung: 'halves', print }) : new ItsMachine({ rung: 'halves', print });
 	tps = 1_000_000 * m.cpu.events.ticksPerUsec;
 	passAt = start.pass ?? '';
-	if (start.boot === 'its') {
+	if (start.boot !== 'tape') {
 		packs = start.packs.map((url, unit) => new RangePack(url, start.warm.chunk, unit));
 		const todo = packs.flatMap((p) => (start.warm.packs[p.url.slice(p.url.lastIndexOf('/') + 1)] ?? []).map((c) => [p, c]));
 		let done = 0;
@@ -319,8 +320,11 @@ async function begin(start) {
 		await Promise.all(Array.from({ length: 8 }, next));
 		packs.forEach((p, u) => m?.dp.attach(u, p));
 	}
-	m.pt.attach(await bytesOf(start.tape));
-	m.bootPtr();
+	if (m instanceof Tops10Machine) m.boot();
+	else {
+		m.pt.attach(await bytesOf(start.tape));
+		m.bootPtr();
+	}
 	m.cpu.SW = switches;
 	danceFrom(performance.now());
 	steps = start.steps;

@@ -5,34 +5,40 @@ import { fileURLToPath } from 'node:url';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 /**
- * In dev, the PDP-10's disk packs at /packs/its/, with Range requests, from ITS_PACKS. The live
- * site serves them from the data disk (packages/cabinet/its/README.md); they are never built in.
+ * In dev, the PDP-10's disk packs, with Range requests: ITS's at /packs/its/ from ITS_PACKS, and
+ * TOPS-10's at /packs/tops10/ from TOPS10_PACKS. The live site serves them from the data disk
+ * (packages/cabinet/its/README.md, packages/cabinet/tops10/README.md); they are never built in.
  * @returns {import('vite').Plugin}
  */
 function itsPacks() {
-	const dir = process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka');
+	const sets = [
+		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^rp03\.[0-3]$/ },
+		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ }
+	];
 	return {
 		name: 'its-packs',
 		configureServer(server) {
-			server.middlewares.use('/packs/its/', (req, res, next) => {
-				const name = (req.url ?? '').split('?')[0].replace(/^\//, '');
-				const file = join(dir, name);
-				if (!/^rp03\.[0-3]$/.test(name) || !existsSync(file)) return next();
-				const size = statSync(file).size;
-				const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
-				res.setHeader('Accept-Ranges', 'bytes');
-				res.setHeader('Content-Type', 'application/octet-stream');
-				if (!m) {
-					res.setHeader('Content-Length', size);
-					return createReadStream(file).pipe(res);
-				}
-				const start = Number(m[1]);
-				const end = Math.min(size - 1, m[2] ? Number(m[2]) : size - 1);
-				res.statusCode = 206;
-				res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
-				res.setHeader('Content-Length', end - start + 1);
-				createReadStream(file, { start, end }).pipe(res);
-			});
+			for (const { at, dir, names } of sets) {
+				server.middlewares.use(at, (req, res, next) => {
+					const name = (req.url ?? '').split('?')[0].replace(/^\//, '');
+					const file = join(dir, name);
+					if (!names.test(name) || !existsSync(file)) return next();
+					const size = statSync(file).size;
+					const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+					res.setHeader('Accept-Ranges', 'bytes');
+					res.setHeader('Content-Type', 'application/octet-stream');
+					if (!m) {
+						res.setHeader('Content-Length', size);
+						return createReadStream(file).pipe(res);
+					}
+					const start = Number(m[1]);
+					const end = Math.min(size - 1, m[2] ? Number(m[2]) : size - 1);
+					res.statusCode = 206;
+					res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+					res.setHeader('Content-Length', end - start + 1);
+					createReadStream(file, { start, end }).pipe(res);
+				});
+			}
 		}
 	};
 }

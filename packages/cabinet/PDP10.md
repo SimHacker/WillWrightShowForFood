@@ -937,11 +937,20 @@ The KA10 dependencies, in the order the build met them:
 | `.PCJBI` | `MBOOTS.MAC`'s `PISYS.` | not in 6.03's `UUOSYM`; the call's failure is already ignored | `IFNDEF .PCJBI,<.PCJBI==-777>` |
 | `SSAVE` of a grown high segment | `MUDLIB.BCL`'s `load.data` | 6.03 saves as many high-segment words as the left half of `.JBHRL` says, and `CORE` does not change it, so the world (25,247 words above `DBADAT`) was saved as zero pages | set `.JBHRL`'s left half after the `CORE` |
 
+Bartle, told of these: "If it's a KA10 emulator then MUD would have had trouble, yes." On the high
+segment: "The placement of the high segment was set so it appeared after the game's code, which
+would have begun at 400000." On a machine with paging a high segment can start on any page; a
+KA10's starts at 400000, so DBASE's goes there. He adds that `MUD.MIC` may have been typed in by
+hand from a printout, so a line in it that looks wrong may be a typo rather than a choice.
+
 Two more are about the 1976 library and the opening hours, not the processor. `RFSLIB.REL` refers
 to `WSC.PA`, which is `WSC.PATH` (46) cut to six characters; `WSCPA.MAC` defines it. MUD keeps
 Essex's hours (`TXTHRS.GET`): Sunday all day, Saturday from 02:00, Monday until 07:00, and
 Tuesday to Friday 02:00–07:00, when the machine was free. The maintainer, the PPN MUD runs from, is let in at any hour and loads the
-database; players come after. So the simulated clock is booted on a Saturday.
+database; players come after. So far the simulated clock is booted on a Saturday. Bartle: "You can
+change the hours in txthrs.get." Its live lines are a day (0 is Sunday, 6 Saturday), an opening hour
+and a closing hour; the lines starting `;` are other years' hours, commented out. `0 0 24` to `6 0 24`
+open it all week, and the pack build should do that rather than pick the boot date.
 
 How it is built, in [tops10/](tops10/): `run.ini` boots 6.03 with the four RP03 packs, the DC10
 on telnet 10603 and SIMH's remote console on 10690. `t10.py` logs in on a DC10 line and types
@@ -954,10 +963,26 @@ three MUD files with the changes above, under Bartle's licence. The steps: resto
 `MUD.MIC`'s R2 step does, `run dbase`, then `run dsk:mud[100,100]` as the maintainer, which loads
 `MUD.DMP` and types `ssa`. Then `run mud`.
 
-What our KA10 needs to run it: the DEC relocation pair for a non-ITS monitor (the `none` pager
-from the switch rung), the DC10 on device 240 for more than one terminal, the RP10 booting a
-TOPS-10 pack, and a way to put files on the packs. 256K words is enough: with the world loaded,
+On our KA10: it boots the same four packs and runs MUD with nothing more than `Rp10.boot`, SIMH's
+`dp_boot` (sectors 4 to 7 into the top 512 words of core, and start there), and `Tops10Machine`
+(`src/ka10/tops10.ts`): 256K words, the DEC relocation pair, the CTY and the RP10.
+`scripts/ka10-tops10.mjs` answers the monitor's questions, with startup option `NO INITIA` so
+OPSER does not take the CTY, logs in as [100,100] and types `run mud`. On the halves rung that is
+400 simulated seconds in 4.4 seconds of wall time. The page's MUD entry (`/machine/games/mud/`)
+boots it the same way in the worker, with a compass, buttons for MUD's commands, and the bus
+dance playing each room's name as it is entered (`apps/ties/src/lib/mud-song.js`); how the
+packs are built, hosted and fetched is in [tops10/README.md](tops10/README.md). 256K words is enough: with the world loaded,
 MUD's shared high segment is 59,487 words, and a player's low segment was 8K (`.JBREL` 17777).
+
+### Two players in one browser
+
+MUD is multi-user, and the way to show it in a browser is two terminals on one machine, switched
+between. That needs a DC10 on device 240, which our KA10 does not have yet: TOPS-10 then has the
+CTY and the DC10's lines, a second window logs in on line 0, and both players' personas meet in
+the same rooms, with MUD's queues, `WAKE`/`HIBER` and `ENQ.`/`DEQ.` on the persona file doing the
+work they did at Essex. After that, a line can be driven by a language model playing a persona,
+reading what MUD prints to it and typing its moves. Other people connecting from outside, by
+telnet or the web, would need the machine on a server rather than in each person's browser.
 
 ## Phases
 
