@@ -86,6 +86,7 @@ test("the lines to read: the game's own, less its status line and the line being
 	assert.equal(first.at(-1), "", "the prompt is not read");
 	assert.ok(first.includes("THERE IS A SMALL MAILBOX HERE."));
 	assert.deepEqual(finishedLines(zork, [...ZORK_I.slice(0, -1), ">OPEN MAI"]), first, "a command half typed is not read");
+	assert.deepEqual(finishedLines(zork, ["@".repeat(40), "0000000000", "WEST OF HOUSE", ">"]), ["", "", "WEST OF HOUSE"], "a boot's leftover rows are blank");
 
 	const answered = [...ZORK_I.slice(2, -1), ">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A", "LEAFLET.", "", ">"];
 	assert.deepEqual(newLines(first, finishedLines(zork, [ZORK_I[0]!, ...answered])), [">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A", "LEAFLET.", ""]);

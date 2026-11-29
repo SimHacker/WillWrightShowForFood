@@ -183,7 +183,8 @@
 
 	/** @param {string[]} rows */
 	function listen(rows) {
-		if (!game) return;
+		// Booting, the screen is the text page's leftovers (rows of inverse @), not the game's words.
+		if (!game || !state || state.id === 'loading') return;
 		const done = finishedLines(game, rows);
 		let fresh = newLines(heard, done);
 		const last = rows.findLast((r) => r.trim()) ?? '';

@@ -179,11 +179,12 @@ export function placeOf(game: GameSpec, rows: string[]): string | undefined {
 /**
  * The lines of a game's screen that are done, to be read aloud: every row but the game's status
  * line (a row `where` matches) and the last row with text, which is the prompt, the command being
- * typed, or a line still printing.
+ * typed, or a line still printing. A row of one character over and over (the inverse @ of an
+ * uncleared text page, a rule of dashes) is read as blank.
  */
 export function finishedLines(game: GameSpec, rows: string[]): string[] {
 	const where = game.where ? new RegExp(game.where) : null;
-	const text = rows.filter((row) => !where?.test(row));
+	const text = rows.filter((row) => !where?.test(row)).map((row) => (/^\s*(\S)\1{5,}\s*$/.test(row) ? "" : row));
 	let last = text.length - 1;
 	while (last >= 0 && !text[last]?.trim()) last--;
 	return text.slice(0, Math.max(last, 0));
