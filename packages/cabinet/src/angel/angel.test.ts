@@ -90,8 +90,9 @@ test("the lines to read: the game's own, less its status line and the line being
 	const answered = [...ZORK_I.slice(2, -1), ">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A", "LEAFLET.", "", ">"];
 	assert.deepEqual(newLines(first, finishedLines(zork, [ZORK_I[0]!, ...answered])), [">OPEN MAILBOX", "OPENING THE SMALL MAILBOX REVEALS A", "LEAFLET.", ""]);
 	assert.deepEqual(newLines(first, first), [], "the same screen again: nothing new");
-	assert.deepEqual(newLines(first, ["", "WEST OF HOUSE"]), ["", "WEST OF HOUSE"], "a cleared screen is all new");
+	assert.deepEqual(newLines(first, ["", "BEHIND HOUSE"]), ["", "BEHIND HOUSE"], "a cleared screen is all new");
 	assert.deepEqual(newLines(["A", "B"], ["A", "B", "C"]), ["C"], "a screen filling down, not yet scrolling");
+	assert.deepEqual(newLines(["COPYRIGHT", "A", "B"], ["COPYRIGHT", "A", "X", "B", "C"]), ["C"], "a screen that changed in the middle: only what follows what was read");
 });
 
 test("the angel sees [MORE] and the 80-column question", async () => {

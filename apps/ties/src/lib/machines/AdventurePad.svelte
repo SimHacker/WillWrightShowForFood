@@ -28,6 +28,7 @@
 	/** @param {Command} c */
 	function press(c) {
 		apple.type(commandKeys(c));
+		apple.person(commandKeys(c));
 		apple.focusScreen();
 	}
 

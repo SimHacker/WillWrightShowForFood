@@ -353,6 +353,14 @@ class AppleEngine {
 		this.active.type(text);
 	}
 
+	/** Who hears the person's own keys, not the page's: the screen angel, to stop reading. @type {((text: string) => void) | null} */
+	onPerson = null;
+
+	/** The person typed `text` (their keys, a paste, a pad button). @param {string} text */
+	person(text) {
+		this.onPerson?.(text);
+	}
+
 	/** @param {KeyboardEvent} ev */
 	press(ev) {
 		return this.active.press(ev);

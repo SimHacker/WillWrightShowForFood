@@ -192,8 +192,9 @@ export function finishedLines(game: GameSpec, rows: string[]): string[] {
 /**
  * The lines of `now` not in `before`, the finished lines of the last look: the screen has
  * scrolled up by however many lines are new, so the longest end of `before` that `now` starts
- * with is what was there already, if it has some text: blank lines alone match anything. A
- * cleared screen keeps nothing, and all of it is new.
+ * with is what was there already, if it has some text: blank lines alone match anything.
+ * Without such an end, what follows the last line `before` also had is new, so text already
+ * read is never read again; a cleared screen keeps nothing, and all of it is new.
  */
 export function newLines(before: string[], now: string[]): string[] {
 	for (let kept = Math.min(before.length, now.length); kept > 0; kept--) {
@@ -205,6 +206,8 @@ export function newLines(before: string[], now: string[]): string[] {
 		}
 		if (same && text) return now.slice(kept);
 	}
+	const seen = new Set(before.filter((line) => line.trim()));
+	for (let at = now.length - 1; at >= 0; at--) if (seen.has(now[at] ?? "")) return now.slice(at + 1);
 	return now;
 }
 

@@ -164,6 +164,23 @@
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let quiet;
 
+	$effect(() => {
+		apple.onPerson = cut;
+		return () => (apple.onPerson = null);
+	});
+
+	/**
+	 * The person typed, as the PDP-10's voice is cut off (tty-voice.svelte.js): what was being
+	 * read, or waiting to be, is dropped, and all on the screen now counts as read, so only what
+	 * comes after is: the command they finish with Return, then the game's answer.
+	 */
+	function cut() {
+		clearTimeout(quiet);
+		toRead = [];
+		hush();
+		if (game) heard = finishedLines(game, apple.text());
+	}
+
 	/** @param {string[]} rows */
 	function listen(rows) {
 		if (!game) return;

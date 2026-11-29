@@ -267,6 +267,7 @@
 			ev.preventDefault();
 		} else if (apple.press(ev)) {
 			ev.preventDefault();
+			apple.person(ev.key === 'Enter' ? '\r' : ev.key.length === 1 ? ev.key : '');
 			apple.dance?.touch({ kind: 'key', code: ev.key.length === 1 ? ev.key.charCodeAt(0) : ev.keyCode });
 		}
 	}
@@ -333,6 +334,7 @@
 		const text = ev.clipboardData?.getData('text');
 		if (text) {
 			apple.type(text);
+			apple.person(text);
 			ev.preventDefault();
 		}
 	}
