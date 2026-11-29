@@ -474,6 +474,7 @@ games:
     where: "^(\\S.*?)\\s{2,}SCORE:"
     compass: *zork-i-compass
     center: LOOK
+    about: zork
     groups:
       # For someone who has never played, in the order the game meets them: the mailbox in the
       # first room, the window round the back of the house, the lamp and the rug in the living
@@ -527,6 +528,7 @@ games:
     where: "^(\\S.*?)\\s{2,}SCORE:"
     compass: *zork-ii-compass
     center: LOOK
+    about: zork
     groups:
       - { label: Often, open: true, words: *often }
       - { label: The game, words: *the-game }
@@ -537,6 +539,7 @@ games:
     where: "^(\\S.*?)\\s{2,}SCORE:"
     compass: *zork-iii-compass
     center: LOOK
+    about: zork
     groups:
       - { label: Often, open: true, words: *often }
       - { label: The game, words: *the-game }

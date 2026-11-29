@@ -19,7 +19,7 @@ import { type Picture, decodePng } from "./png.js";
  *   games:            for an angel that serves several games: each is known by the looks in its
  *                     `when`, and stays the game until another one's are seen or the machine
  *                     reboots. Its compass, the word in the rose's middle and its command groups
- *                     are the buttons the page shows while it plays.
+ *                     are the buttons the page shows while it plays; `about` names the page's About node for it.
  *   states:           tried in order on every step; the first whose conditions hold is the state.
  *                     When none holds the angel stays where it is.
  *     when / unless   looks that must be seen / must not be
@@ -137,6 +137,8 @@ export interface GameSpec {
 	/** The button in the middle of the rose. */
 	center?: Command;
 	groups?: PadGroup[];
+	/** The page's About node for the game, by its id (apps/ties/src/lib/game-about.js): its history, links and songs. */
+	about?: string;
 }
 
 export interface AngelSpec {

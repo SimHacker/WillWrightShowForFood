@@ -158,7 +158,8 @@ export const PROGRAMS = [
 		id: 'zork',
 		title: 'ZORK',
 		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count.",
-		start: [{ keys: ':zork\r', wait: '\n>' }],
+		// The first room: on a display ITS moves the cursor with its own codes, so no Line Feed comes before the >.
+		start: [{ keys: ':zork\r', wait: 'West of House' }],
 		quit: { label: 'quit', title: 'Leave Zork for DDT, answering y when it asks', steps: [{ keys: 'quit\r', wait: 'affirmative):' }, { keys: 'y\r' }] },
 		lines: [],
 		compass: true,

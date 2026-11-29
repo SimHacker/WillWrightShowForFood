@@ -11,6 +11,10 @@
 	import { loadAngel } from '../angels.js';
 	import AdventurePad from './AdventurePad.svelte';
 	import { grue } from '../grue.svelte.js';
+	import { ABOUT } from '../game-about.js';
+	import GameAbout from '../GameAbout.svelte';
+	import Outline from '../Outline.svelte';
+	import { toolbar } from '../toolbar.svelte.js';
 	import VoicePicker from '../VoicePicker.svelte';
 	import VoiceTone from '../VoiceTone.svelte';
 	import { utterance } from '../voice.svelte.js';
@@ -58,6 +62,13 @@
 	let place = $state();
 	let last = 0;
 	let autoDone = false;
+
+	/** The game's About (game-about.js), offered to the toolbar while the game is the one running. */
+	const gameAbout = $derived(game?.about ? ABOUT[game.about] : undefined);
+	const bar = toolbar('apple');
+	$effect(() => {
+		if (gameAbout) return bar.offer(`about-${gameAbout.id}`, gameAbout.title, aboutPanel, 'panel', ['apple-angel', 'apple-game']);
+	});
 
 	const ask = $derived(on && !answered ? state?.ask : undefined);
 
@@ -247,6 +258,8 @@
 	}}
 />
 
+{#snippet aboutPanel()}{#if gameAbout}<GameAbout about={gameAbout} />{/if}{/snippet}
+
 <section class="angel" aria-label="Screen angel">
 	<div class="bar">
 		<label><input type="checkbox" checked={on} onchange={(e) => setOn(e.currentTarget.checked)} /> Screen angel</label>
@@ -302,6 +315,11 @@
 		<p class="say">Off: the keyboard goes to the Apple; the moves that fit the screen are shown.</p>
 		{@render controls?.()}
 		{#if game}<AdventurePad {game} {place} />{/if}
+	{/if}
+	{#if gameAbout}
+		<Outline id="apple-game" title={gameAbout.title} hint="Its history, where it came from, and songs about it; each link opens in the viewer" opened pin={{ bar, id: `about-${gameAbout.id}` }}>
+			{@render bar.controls.get(`about-${gameAbout.id}`)?.render(false)}
+		</Outline>
 	{/if}
 	{#if failed}<p class="say failed">{failed}</p>{/if}
 	{#if guide}

@@ -2,7 +2,8 @@
 // prints is gathered until it pauses, then announced to screen readers and, with Speak on,
 // read aloud in the site's voice (voice.svelte.js). Output that comes in bursts is read in turn,
 // all of it; typing cuts the reading off, since the person has moved on. The echo of what the
-// person typed is not read back; they heard it as they typed.
+// person typed is not read back; they heard it as they typed. While a page types a boot for the
+// person, only what prints after its last step is read.
 
 import { currentVoice, tone } from './voice.svelte.js';
 
@@ -51,6 +52,10 @@ export class TtyVoice {
 	#speech = null;
 	/** What was to be read before the person's first click or key. @type {string | null} */
 	#held = null;
+	/** The page is typing the boot for the person: what prints waits, and each step it types drops it. */
+	#booting = false;
+	/** Counts the cut-offs, so a reading still loading its voice when one comes is dropped. */
+	#cuts = 0;
 
 	/** @param {string} key */
 	constructor(key) {
@@ -79,6 +84,7 @@ export class TtyVoice {
 	/** Keys the person typed: their echo is skipped. @param {string} text */
 	typed(text) {
 		this.#echo += text.replace(/[^\x20-\x7e]/g, '');
+		this.#cuts++;
 		this.#speech?.cancel();
 	}
 
@@ -97,24 +103,51 @@ export class TtyVoice {
 		this.#timer = setTimeout(() => this.#pause(), PAUSE_MS);
 	}
 
+	/** The page starts typing a boot for the person: nothing is read until `handOver`. */
+	boot() {
+		this.stop();
+		this.#booting = true;
+	}
+
+	/** The page typed a step of the boot; what printed before it is the boot's, not to be read. */
+	mark() {
+		if (this.#booting) this.#said = '';
+	}
+
+	/** The boot is done, or the person has typed: what printed since the boot's last step is read. */
+	handOver() {
+		if (!this.#booting) return;
+		this.#booting = false;
+		clearTimeout(this.#timer);
+		this.#timer = setTimeout(() => this.#pause(), PAUSE_MS);
+	}
+
 	#pause() {
+		if (this.#booting) return;
 		const text = this.#said.replace(/\s+/g, ' ').trim().slice(-MOST);
 		this.#said = '';
 		if (!text) return;
 		this.announce = '';
 		requestAnimationFrame(() => (this.announce = text));
-		if (this.speak) this.#aloud(text);
+		const spoken = text
+			.replace(/(^|\s)[*>]+(?=\s|$)/g, '$1')
+			.replace(/\s+\.$/, '')
+			.replace(/\s+/g, ' ')
+			.trim();
+		if (this.speak && spoken) this.#aloud(spoken);
 	}
 
 	/** @param {string} text */
 	async #aloud(text) {
 		if (!globalThis.speechSynthesis) return;
 		if (globalThis.navigator?.userActivation && !navigator.userActivation.hasBeenActive) return this.#later(text);
+		const cuts = this.#cuts;
 		if (!this.#speech) {
 			const { SpeechSystem } = await import('./speech.js');
-			this.#speech = new SpeechSystem();
+			this.#speech ??= new SpeechSystem();
 			await this.#speech.ready;
 		}
+		if (cuts !== this.#cuts) return;
 		const opts = tone();
 		const voice = currentVoice();
 		for (const piece of pieces(text)) {
@@ -141,6 +174,8 @@ export class TtyVoice {
 
 	stop() {
 		clearTimeout(this.#timer);
+		this.#booting = false;
+		this.#cuts++;
 		this.#said = '';
 		this.#echo = '';
 		this.#speech?.cancel();
@@ -149,6 +184,7 @@ export class TtyVoice {
 	/** Stop talking now, and drop what was waiting to be read; Speak stays on for what comes next. */
 	hush() {
 		clearTimeout(this.#timer);
+		this.#cuts++;
 		this.#said = '';
 		this.#speech?.cancel();
 		globalThis.speechSynthesis?.cancel();

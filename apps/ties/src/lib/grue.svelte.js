@@ -6,15 +6,12 @@
  * The PDP-10 hears its printed paper (`heard`); the Apple shows its screen rows (`saw`).
  */
 import { openWeb } from './web-panel.svelte.js';
+import { SONGS } from './game-about.js';
 
 const KEY = 'grue_warning';
+const GRUE = SONGS.pitchDark;
 /** The words every Zork says, in either case, however the lines break them. */
-const WARNING = /likely to be eaten by a grue/i;
-
-export const GRUE = {
-	title: 'MC Frontalot, "It Is Pitch Dark"',
-	url: 'https://www.youtube.com/watch?v=YeV0pLRyM7o'
-};
+const WARNING = /** @type {RegExp} */ (GRUE.heard);
 
 /** What the Ignore Warning checkbox does, on the video and in the preferences. */
 export const GRUE_TIP =
@@ -58,7 +55,7 @@ class Grue {
 		this.warned = true;
 		keep('1');
 		openWeb(GRUE.url, {
-			title: GRUE.title,
+			title: GRUE.label,
 			reveal: true,
 			top: true,
 			buttons: [{ label: 'Ignore Warning', title: GRUE_TIP, checked: () => this.warned, action: () => this.toggle() }]

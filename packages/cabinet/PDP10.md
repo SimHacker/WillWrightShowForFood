@@ -810,9 +810,9 @@ measure both ways on the same boot and the same program, and write the numbers h
 ### The console: paper, glass or a display
 
 The console prints on paper, on a glass screen or on a display (Console, in the outline). ITS's TCTYP knows
-its console as `Printing`; on glass the boot types `:tctyp glass` before it hands over, and
-switching later types `:tctyp glass` or `:tctyp printing` if DDT is at its star (otherwise a
-button offers it). As glass, `%TNPRT` at 79 by 24 with no overprint (`SYSENG; TCTYP`), ITS
+its console as `Printing`; on glass the boot types `:tctyp glass` before it hands over.
+Switching later types nothing, since the console may be in a program or not on ITS at all (MUD's
+prompt is a star too); on ITS the Console node then offers a button that types the `:tctyp`. As glass, `%TNPRT` at 79 by 24 with no overprint (`SYSENG; TCTYP`), ITS
 erases a rubout with backspace, space, backspace, and stops long output at
 `--More-- (Space=yes, Rubout=no)`. The screen (`glass-screen.js`) is 80 by 24 and scrolls at the
 bottom: return, line feed, backspace and tab, nothing addressed. Both views share the bell

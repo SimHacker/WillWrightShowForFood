@@ -18,7 +18,8 @@
 //
 // In: { type: 'start', ... }, { type: 'keys', text }, { type: 'speed', mode }, { type: 'dance', on },
 // { type: 'switches', word }.
-// Out: out (text), phase (what it is doing), stats, dance, halt, error. In also: syslog (where
+// Out: out (text), phase (what it is doing), keyed (the keys a step typed, in order with the
+// output), stats, dance, halt, error. In also: syslog (where
 // the system job types its log: tty 0 for the console, -1 for nowhere), idle (whether GUNNER may
 // log out an idle console; if not, the console's last input time is kept current once a second).
 //
@@ -200,7 +201,12 @@ function script() {
 			stepStarted = true;
 			since = '';
 			if (s.phase) post({ type: 'phase', text: s.phase });
-			if (s.keys) m?.cty.type(s.keys);
+			if (s.keys) {
+				m?.cty.type(s.keys);
+				if (out) post({ type: 'out', text: out });
+				out = '';
+				post({ type: 'keyed', keys: s.keys });
+			}
 			if (s.idle) idleUntil = cpu.events.now + s.idle * tps;
 		}
 		if (s.wait && !since.includes(s.wait)) return;

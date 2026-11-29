@@ -56,6 +56,8 @@ const TOPS10_BOOT = [
 const TAPES = /** @type {Record<string, string>} */ ({ 'dskdmp.rim': dskdmpUrl, 'hhtest.rim': hhtestUrl });
 /** Lines of paper kept; older ones are torn off. */
 const PAPER = 2000;
+/** Stands in what is waiting to print for something to do when the paper gets there (`#cues`). */
+const CUE = '\uE000';
 const SPEED_KEY = 'pdp10-speed';
 const BAUD_KEY = 'pdp10-baud';
 const SWITCHES_KEY = 'pdp10-switches';
@@ -138,6 +140,8 @@ class Pdp10 {
 	/** Characters ITS has sent that the paper has not printed yet. */
 	waiting = $state(0);
 	#pending = '';
+	/** What to do when the paper reaches each CUE in what is waiting, in order. @type {(() => void)[]} */
+	#cues = [];
 	#credit = 0;
 	#raf = 0;
 	#then = 0;
@@ -245,7 +249,9 @@ class Pdp10 {
 		this.lines = [''];
 		this.#col = 0;
 		this.#pending = '';
+		this.#cues = [];
 		this.waiting = 0;
+		if (steps.length) this.voice.boot();
 		this.#glass.clear();
 		this.glass = { lines: this.#glass.lines(), row: 0, col: 0 };
 		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
@@ -306,6 +312,7 @@ class Pdp10 {
 	/** Keys to the console, as the teletype sends them. @param {string} text */
 	type(text) {
 		this.#worker?.postMessage({ type: 'keys', text });
+		this.voice.handOver();
 		this.voice.typed(text);
 		this.#song?.typed(text);
 		this.#stirUp(STIR.key * text.length);
@@ -320,7 +327,6 @@ class Pdp10 {
 	typeSteps(steps) {
 		this.#worker?.postMessage({ type: 'steps', steps: steps.map((s) => ({ ...s })) });
 		for (const s of steps) {
-			this.voice.typed(s.keys);
 			this.#song?.typed(s.keys);
 			for (const ch of s.keys) this.dance.touch({ kind: 'key', code: ch.charCodeAt(0) });
 		}
@@ -333,24 +339,16 @@ class Pdp10 {
 	}
 
 	/**
-	 * Show the console as paper, glass or a display, and tell ITS when it is at DDT's prompt, where typing
-	 * `:tctyp` interrupts nothing; anywhere else `tell` does it when the person says.
+	 * Show the console as paper, glass or a display. Nothing is typed: the machine may be in a
+	 * program, or not be ITS at all. `tell` types the `:tctyp` when the person asks.
 	 * @param {View} v
 	 */
 	setView(v) {
-		const atDdt = this.atDdt;
 		this.view = v;
 		keep(VIEW_KEY, v);
-		if (atDdt) this.tell();
 	}
 
-	/** ITS is logged in and waiting at DDT's star, with nothing still to print. */
-	get atDdt() {
-		const last = this.view === 'display' ? this.display.text[this.display.row]?.trimEnd() : this.lines.at(-1);
-		return this.running && !this.phase && !this.waiting && last === '*';
-	}
-
-	/** Type the `:tctyp` that tells ITS what the console is now. */
+	/** Type the `:tctyp` that tells ITS what the console is now; only on ITS, at DDT's star. */
 	tell() {
 		this.type(`${TCTYP[this.view]}\r`);
 		this.told = this.view;
@@ -472,8 +470,15 @@ class Pdp10 {
 		if (msg.type === 'out') {
 			if (this.baud || this.#pending) this.#pending += msg.text;
 			else this.#print(msg.text);
+		} else if (msg.type === 'keyed') {
+			const keys = String(msg.keys);
+			this.#cue(() => {
+				this.voice.mark();
+				this.voice.typed(keys);
+			});
 		} else if (msg.type === 'dance') this.#danced(msg);
 		else if (msg.type === 'phase') {
+			if (!msg.text) this.#cue(() => this.voice.handOver());
 			if (!msg.text && this.phase && this.told === null) this.told = this.#bootView;
 			if (this.#programBaud && msg.text?.startsWith('Starting ')) {
 				this.baud = this.#programBaud;
@@ -524,8 +529,22 @@ class Pdp10 {
 		return Math.min(1, this.#stir + 0.5 * this.#user);
 	}
 
+	/** Do `fn` when the paper has printed what is waiting now: at once if nothing is. @param {() => void} fn */
+	#cue(fn) {
+		if (!this.#pending) return fn();
+		this.#cues.push(fn);
+		this.#pending += CUE;
+	}
+
 	/** What the teletype prints: Return goes to the left, Line Feed up a line in the same column. @param {string} text */
 	#print(text) {
+		const at = text.indexOf(CUE);
+		if (at >= 0) {
+			if (at > 0) this.#print(text.slice(0, at));
+			this.#cues.shift()?.();
+			if (at + 1 < text.length) this.#print(text.slice(at + 1));
+			return;
+		}
 		if (this.view === 'display') return this.#draw(text);
 		grue.heard(text);
 		this.#song?.heard(text);

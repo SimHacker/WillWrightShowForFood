@@ -85,3 +85,8 @@ test("every Zork has a rose and LOOK; Zork I has every verb", async () => {
 	const inventory = every.words.find((w) => commandSpec(w).word === "INVENTORY");
 	assert.ok(inventory && commandKeys(inventory) === "INVENTORY\r");
 });
+
+test("every Zork names the page's About Zork", async () => {
+	const a = await textAngel();
+	for (const g of a.spec.games ?? []) assert.equal(g.about, "zork", g.id);
+});

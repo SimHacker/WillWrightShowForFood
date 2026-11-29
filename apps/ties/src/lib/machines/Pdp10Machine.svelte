@@ -28,12 +28,16 @@
 	import { BAUDS, SPEEDS, TCTYP, TOPS10_PACKS, VIEWS, pdp10 } from '../pdp10.svelte.js';
 	import { STYLES } from '../bus-dance.svelte.js';
 	import { GRUE_TIP, grue } from '../grue.svelte.js';
+	import { ABOUT } from '../game-about.js';
+	import GameAbout from '../GameAbout.svelte';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry, values } = $props();
 
 	const tape = $derived(entry.runs?.boot === 'tape');
 	const mine = $derived(String(entry.runs?.program ?? 'ddt'));
+	/** The About of the game the page runs, if it has one: Zork's or MUD's. */
+	const gameAbout = $derived(ABOUT[mine]);
 	/** The system the entry boots, and its programs: ITS's, or TOPS-10's. */
 	const system = $derived(entry.runs?.boot === 'tops10' ? 'tops10' : 'its');
 	const SYSTEM_NAMES = { its: 'ITS', tops10: 'TOPS-10' };
@@ -42,7 +46,7 @@
 	const hhtest = catalog.entry('hhtest');
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-dance', 'pdp10-disks', 'pdp10-tests', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-dance', 'pdp10-disks', 'pdp10-tests', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -212,7 +216,8 @@
 			bar.offer('readout', 'the speed readout', readout, 'control', ['pdp10-run']),
 			bar.offer('pdp10-stats', 'Running', statsPanel, 'panel', ['pdp10-run'], statsBrief),
 			bar.offer('pdp10-packs', 'The packs', packsPanel, 'panel', ['pdp10-disks']),
-			...offered.map((p) => bar.offer(`prog-${p.id}`, p.title, panels[p.id], 'panel', ['pdp10-programs', `pdp10-prog-${p.id}`], briefs[p.id]))
+			...offered.map((p) => bar.offer(`prog-${p.id}`, p.title, panels[p.id], 'panel', ['pdp10-programs', `pdp10-prog-${p.id}`], briefs[p.id])),
+			...(gameAbout ? [bar.offer(`about-${gameAbout.id}`, gameAbout.title, gamePanel, 'panel', ['pdp10-game'])] : [])
 		];
 		return () => off.forEach((f) => f());
 	});
@@ -498,6 +503,16 @@
 	</Outline>
 {/snippet}
 
+{#snippet gamePanel()}{#if gameAbout}<GameAbout about={gameAbout} />{/if}{/snippet}
+
+{#snippet gameNode()}
+	{#if gameAbout}
+		<Outline id="pdp10-game" move={moveNode} title={gameAbout.title} hint="Its history, where it came from, and songs about it; each link opens in the viewer" opened pin={{ bar, id: `about-${gameAbout.id}` }}>
+			{@render bar.controls.get(`about-${gameAbout.id}`)?.render(false)}
+		</Outline>
+	{/if}
+{/snippet}
+
 {#snippet runNode()}
 	<Outline id="pdp10-run" move={moveNode} title="Run: the KA10" hint="Starting again, how fast it runs, and what it has done" summary={runSummary} pin={{ bar, id: 'pdp10-stats' }}>
 		<div class="row"><Pinnable {bar} id="restart" /><Pinnable {bar} id="speed" /><Pinnable {bar} id="copy-paper" /><Pinnable {bar} id="readout" /></div>
@@ -714,6 +729,7 @@
 		{#each order as key (key)}
 			{#if key === 'pdp10-viewer'}<WebPanel id="pdp10-viewer" move={moveNode} />
 			{:else if key === 'pdp10-programs'}{@render programsNode()}
+			{:else if key === 'pdp10-game'}{@render gameNode()}
 			{:else if key === 'pdp10-console'}{@render consoleNode()}
 			{:else if key === 'pdp10-run'}{@render runNode()}
 			{:else if key === 'pdp10-mem'}{@render memNode()}
