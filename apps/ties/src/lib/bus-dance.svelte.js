@@ -42,7 +42,7 @@ export const STYLES = [
 	}
 ];
 
-/** Whether the dance is on, for every machine and page; off until someone turns it on. */
+/** Whether the dance is on, for every machine and page; on until someone turns it off. */
 const ON = 'dance-on';
 /** @param {string} key */
 const kept = (key) => {

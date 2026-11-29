@@ -53,6 +53,10 @@
 
 	/** MUD's cast: your voice and the narrator's, read by the console while MUD runs. */
 	const cast = new Cast('mud');
+	/** Zork's, the same two parts. */
+	const zorkCast = new Cast('zork');
+	/** The cast reading the console now, if the program has one. */
+	const playCast = $derived(mine === 'mud' ? cast : mine === 'zork' ? zorkCast : null);
 	/** In the game: from the program's `play` prompt until it asks a name again or the monitor is back. */
 	let playing = $state(false);
 	/** What the arrival card was given, typed an answer at a time as MUD asks; null when done. @type {{ name: string, sex: string, password: string } | null} */
@@ -105,7 +109,7 @@
 	const asked = $derived(arrival ? 'MUD asks who you are: fill in the card, or type it yourself.' : (ask?.say ?? ''));
 
 	$effect(() => {
-		pdp10.voice.cast = mine === 'mud' ? cast : null;
+		pdp10.voice.cast = playCast;
 		pdp10.voice.says = program?.says ?? null;
 	});
 	$effect(() => pdp10.setClocked(playing && !!program?.clock));
@@ -877,7 +881,7 @@
 			>
 		</p>
 		{#if pdp10.voice.speak}
-			{#if mine === 'mud'}<CastVoices {cast} />{:else}<div class="row"><VoicePicker /><VoiceTone /></div>{/if}
+			{#if playCast}<CastVoices cast={playCast} />{:else}<div class="row"><VoicePicker /><VoiceTone /></div>{/if}
 		{/if}
 		{#if system === 'its' && pdp10.running && pdp10.told && pdp10.told !== pdp10.view}
 			<p class="note">

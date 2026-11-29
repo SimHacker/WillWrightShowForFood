@@ -87,14 +87,26 @@ export class TtyVoice {
 	/** Counts the cut-offs, so a reading still loading its voice when one comes is dropped. */
 	#cuts = 0;
 
-	/** @param {string} key */
-	constructor(key) {
+	/** @param {string} key @param {boolean} [fallback] on or off before the person has chosen */
+	constructor(key, fallback = true) {
 		this.#key = key;
+		this.use(key, fallback);
+	}
+
+	/**
+	 * Keep the choice under `key` from now on, as a page does for each program it runs: what was
+	 * kept there, else `fallback`. The URL's `?speak` wins over both.
+	 * @param {string} key @param {boolean} fallback
+	 */
+	use(key, fallback) {
+		this.#key = key;
+		let kept = null;
 		try {
-			this.speak = (globalThis.localStorage?.getItem(key) ?? '1') === '1';
+			kept = globalThis.localStorage?.getItem(key) ?? null;
 		} catch {
-			/* Storage forbidden: silent. */
+			/* Storage forbidden: the fallback. */
 		}
+		this.speak = kept === null ? fallback : kept === '1';
 		const asked = urlSpeak();
 		if (asked !== null) this.speak = asked;
 	}

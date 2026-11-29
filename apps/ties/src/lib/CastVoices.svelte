@@ -2,7 +2,7 @@
 	/**
 	 * A game's two voices (cast.svelte.js), side by side: yours, saying what you type, and the
 	 * narrator's, saying what the game prints; each its voice, speed and pitch, and a Hear button.
-	 * On MUD's arrival card and in the PDP-10's Console node while MUD runs.
+	 * On MUD's arrival card, and in the PDP-10's Console node while MUD or Zork runs.
 	 */
 	import { onMount } from 'svelte';
 	import { TONE, startVoices, voice } from './voice.svelte.js';
@@ -14,8 +14,8 @@
 
 	/** @type {{ role: import('./cast.svelte.js').Role, legend: string, sample: () => string }[]} */
 	const PARTS = [
-		{ role: 'you', legend: 'Your voice', sample: () => `I am ${name || cast.player || 'here'}. Look.` },
-		{ role: 'narrator', legend: 'The narrator', sample: () => 'Welcome! By what name shall I call you?' }
+		{ role: 'you', legend: 'Your voice', sample: () => (name || cast.player ? `I am ${name || cast.player}. Look.` : cast.sampleLine('you')) },
+		{ role: 'narrator', legend: 'The narrator', sample: () => cast.sampleLine('narrator') }
 	];
 	const TUNE = /** @type {const} */ (['rate', 'pitch']);
 </script>

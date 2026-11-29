@@ -193,7 +193,8 @@ class Pdp10 {
 	display = $state.raw(this.#shown());
 	/** What ITS thinks the console is, as far as this page has told it: null before it is up. @type {View | null} */
 	told = $state(null);
-	voice = new TtyVoice('pdp10-speak');
+	/** Read aloud; `start` points it at the program's own choice. */
+	voice = new TtyVoice('pdp10-speak-ddt', false);
 	bellMuted = $state(keptFlag(BELL_KEY));
 	/** Whether the system job types its log on the console; off, ITS sends it to the null device. */
 	systemLog = $state(keptFlag(SYSLOG_KEY));
@@ -249,6 +250,7 @@ class Pdp10 {
 		const boot = runs.boot === 'tape' || runs.boot === 'tops10' ? runs.boot : 'its';
 		const login = String(values.login ?? 'guest').replace(/[^A-Za-z0-9]/g, '').slice(0, 6) || 'guest';
 		const program = programFor(String(runs.program ?? 'ddt'));
+		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, !!program?.speak);
 		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
 		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));
