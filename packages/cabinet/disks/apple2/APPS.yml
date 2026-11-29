@@ -22,7 +22,7 @@ apps:
   - id: wizardry
     title: "Wizardry: Proving Grounds of the Mad Overlord"
     path: games/wizardry
-    description: "Sir-Tech's dungeon crawl, 1981. Boot from the boot disk alone; after S)tart, the game asks for the scenario disk in drive 1."
+    description: "Sir-Tech's dungeon crawl, 1981, on an Apple ][+. Boot from the boot disk alone; after S)tart, the game asks for the scenario disk in drive 1."
     tags: { publisher: sir-tech, year: 1981 }
     enabled: false
     panel: "dd6d18c1b70d49150525a15bf60179"
@@ -50,7 +50,7 @@ apps:
   - id: little-computer-people
     title: Little Computer People
     path: games/little-computer-people
-    description: "A little person moves into the house on the disk and lives there. 4am's crack of Activision's Research Project disk: it boots the guestbook side, then asks for the disk to be turned over."
+    description: "A little person moves into the house on the disk and lives there, on an Apple ][+. 4am's crack of Activision's Research Project disk: it boots the guestbook side, then asks for the disk to be turned over."
     tags: { publisher: activision, year: 1985, by: david-crane }
     panel: "5e008f19aa647512d128e8e34d3f6e"
     guide: packages/cabinet/guides/little-computer-people.md
@@ -91,7 +91,7 @@ apps:
   - id: mind-mirror
     title: Timothy Leary's Mind Mirror
     path: games/mind-mirror
-    description: "Map your own mind, or anyone's, then play out their life. 4am's crack of the program disk, with the Digital Gang crack's two simulation disks."
+    description: "Map your own mind, or anyone's, then play out their life, on an Apple ][+. 4am's crack of the program disk, with the Digital Gang crack's two simulation disks."
     tags: { publisher: electronic-arts, year: 1985, by: timothy-leary }
     panel: "7bcc82db10f3c9e8a9747b0a6802c5"
     guide: packages/cabinet/guides/mind-mirror.md
@@ -112,7 +112,7 @@ apps:
   - id: zork
     title: "Zork I, II and III"
     path: games/infocom/zork
-    description: "Infocom's Zork trilogy, cut from the MIT Zork that runs on the PDP-10's ITS, on 4am's cracks: one start for each game. Each asks whether to use 80 columns; the 40-column answer is given by itself."
+    description: "Infocom's Zork trilogy on an Apple ][+, cut from the MIT Zork that runs on the PDP-10's ITS, on 4am's cracks: one start for each game. Each asks whether to use 80 columns; the 40-column answer is given by itself."
     tags: { publisher: infocom, year: 1981, by: infocom }
     drives: 1
     disks:
@@ -139,7 +139,7 @@ apps:
   - id: scott-adams
     title: "Scott Adams's Adventures"
     path: games/scott-adams
-    description: "Scott Adams's adventures for Adventure International, two-word commands: the text games 1 to 12 from two menu disks, then the SAGA games with pictures, Claymorgue, Questprobe and Buckaroo Banzai. Each start reaches its game's prompt by itself: the page picks the game from the menu, turns the letter's pages, starts a new game and turns the disk over."
+    description: "Scott Adams's adventures for Adventure International on an Apple ][+, two-word commands: the text games 1 to 12 from two menu disks, then the SAGA games with pictures, Claymorgue, Questprobe and Buckaroo Banzai. Each start reaches its game's prompt by itself: the page picks the game from the menu, turns the letter's pages, starts a new game and turns the disk over."
     tags: { publisher: adventure-international, year: 1978, by: scott-adams }
     drives: 1
     speed: 100
@@ -214,7 +214,7 @@ apps:
   - id: hopkins-forth
     title: Don Hopkins's ProDOS Forth
     path: languages/don-hopkins-prodos-forth
-    description: "Don's ProDOS Forth and H19 terminal (1986-88), on a II+ with a Videx card and a serial card in slot 4."
+    description: "Don's ProDOS Forth and H19 terminal (1986-88), on an Apple ][+ with a Videx card and a serial card in slot 4."
     tags: { by: don-hopkins, language: forth }
     profile: apple2-plus-videx
     disks:
@@ -265,7 +265,7 @@ apps:
   - id: apple-dos-3-3
     title: Apple DOS 3.3
     path: systems/apple-dos-3-3
-    description: "The January 1983 System Master: Applesoft BASIC and DOS commands."
+    description: "The January 1983 System Master on an Apple ][+: Applesoft BASIC and DOS commands."
     tags: { publisher: apple, year: 1983 }
     disks:
       master: { file: dos33/dos-3.3-january-1983.dsk, label: "System Master" }

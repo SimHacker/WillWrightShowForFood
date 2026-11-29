@@ -15,7 +15,7 @@ entries:
   - id: symelec
     title: PIXIE / SYMELEC
     path: applications/pixie-symelec
-    description: "Heinz Lemke's circuit editor, 1972, from the listing."
+    description: "Heinz Lemke's circuit editor of 1972 for the PDP-7 and its 340 display, from the listing."
     tags: { year: 1972, by: heinz-lemke }
     runs: { program: symelec }
     was: [symelec]
@@ -23,7 +23,7 @@ entries:
     title: Light Pen Test
     path: diagnostics/light-pen-test
     order: 1
-    description: "Type 370 light pen test, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
+    description: "Type 370 light pen test for the PDP-7's 340 display, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
     tags: { year: 1964, by: c-stein, publisher: dec }
     runs: { program: lp370 }
     was: [lp370, devices/light-pen-test]
@@ -37,14 +37,14 @@ entries:
   - id: hilo
     title: HILO
     path: games/hilo
-    description: "A number guessing game on the teletype, written for this cabinet in 2026."
+    description: "A number guessing game on the PDP-7's teletype, written for this cabinet in 2026."
     tags: { year: 2026 }
     runs: { program: hilo }
     was: [hilo]
   - id: lander
     title: LANDER
     path: games/lander
-    description: "A lunar landing game on the teletype: type the fuel to burn each second. Written for this cabinet in 2026."
+    description: "A lunar landing game on the PDP-7's teletype: type the fuel to burn each second. Written for this cabinet in 2026."
     tags: { year: 2026 }
     runs: { program: lander }
     was: [lander]
@@ -60,7 +60,7 @@ entries:
     title: Turing Machine
     path: devices/turing-machine
     order: 5
-    description: "Turing machines on device 54, the tape drawn by the 342 character generator: busy beavers, a binary counter, and Minsky's universal machine, compiled from TM-Forth."
+    description: "Turing machines on PDP-7 device 54, the tape drawn on the 340 by its 342 character generator: busy beavers, a binary counter, and Minsky's universal machine, compiled from TM-Forth."
     tags: { year: 2026, language: forth }
     runs: { program: turing }
     was: [turing]
@@ -68,7 +68,7 @@ entries:
     title: Ultimate Machine
     path: devices/ultimate-machine
     order: 2
-    description: "Minsky's Ultimate Machine, the box whose only function is to switch itself off: device 56, drawn on the 340 by Forth. Click the switch with the light pen."
+    description: "Minsky's Ultimate Machine, the box whose only function is to switch itself off: PDP-7 device 56, drawn on the 340 by Forth. Click the switch with the light pen."
     tags: { year: 2026, language: forth }
     runs: { program: ultimate }
     was: [ultimate]
@@ -84,7 +84,7 @@ entries:
     title: Ultimate Hand
     path: devices/ultimate-hand
     order: 4
-    description: "Minsky's Ultimate Machine, and you are its hand. Show the camera your hand, then touch the switch."
+    description: "Minsky's Ultimate Machine on the PDP-7's 340 display, and you are its hand. Show the camera your hand, then touch the switch."
     tags: { year: 2026, language: forth, needs: camera }
     runs: { program: ultimate-hand }
     was: [ultimate-hand]
