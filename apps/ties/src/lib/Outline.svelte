@@ -1,5 +1,5 @@
 <script>
-	import { untrack } from 'svelte';
+	import { getContext, setContext, untrack } from 'svelte';
 	import { reveal } from './outline-reveal.svelte.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
@@ -15,6 +15,9 @@
 	/** @typedef {import('svelte').Snippet} Snippet */
 	/** @type {{ id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, children: Snippet }} */
 	let { id, title, hint = '', summary, actions, end, resize = false, open = $bindable(), opened = false, move, pin, children } = $props();
+	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
+	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
+	setContext('outline-level', level);
 	const pinned = $derived(!!pin && pin.bar.has(pin.id));
 	const pinLabel = $derived(pin ? (pin.bar.controls.get(pin.id)?.label ?? title) : '');
 
@@ -125,8 +128,7 @@
 			<span
 				class="grip"
 				draggable="true"
-				role="img"
-				aria-label="Drag to move {title}; or Alt+Up and Alt+Down on its title"
+				aria-hidden="true"
 				title="Drag onto another row to move {title} there; or Alt+Up and Alt+Down on its title"
 				ondragstart={(e) => {
 					e.dataTransfer?.setData(DRAG, id);
@@ -134,15 +136,17 @@
 				}}>⠿</span
 			>
 		{/if}
-		<button
-			type="button"
-			class="twisty"
-			aria-expanded={open}
-			aria-keyshortcuts={move ? 'Alt+ArrowUp Alt+ArrowDown' : undefined}
-			title={hint || (open ? `Close ${title}` : `Open ${title}`)}
-			onclick={toggle}
-			onkeydown={moveKey}
-			><span class="tri" aria-hidden="true">{open ? '▾' : '▸'}</span><span class="title">{title}</span></button
+		<span class="heading" role="heading" aria-level={level}
+			><button
+				type="button"
+				class="twisty"
+				aria-expanded={open}
+				aria-keyshortcuts={move ? 'Alt+ArrowUp Alt+ArrowDown' : undefined}
+				title={hint || (open ? `Close ${title}` : `Open ${title}`)}
+				onclick={toggle}
+				onkeydown={moveKey}
+				><span class="tri" aria-hidden="true">{open ? '▾' : '▸'}</span><span class="title">{title}</span></button
+			></span
 		>
 		{#if pin?.bar.live && pin.bar.controls.has(pin.id)}
 			<button
@@ -209,6 +213,11 @@
 	}
 	.head:hover .grip {
 		opacity: 0.8;
+	}
+	.heading {
+		display: inline-flex;
+		flex: none;
+		margin: 0;
 	}
 	.twisty {
 		display: inline-flex;

@@ -327,7 +327,7 @@
 		<aside class={{ ghost }}>
 			<div class="bar">
 				<span class="brand">Machine Room:</span>
-				<button class="toggle" onclick={() => (sidebar = false)} aria-expanded="true" title="Hide the catalog">‹</button>
+				<button class="toggle" onclick={() => (sidebar = false)} aria-expanded="true" aria-label="Hide the catalog" title="Hide the catalog">‹</button>
 			</div>
 			<input type="search" placeholder="Search titles, tags, notes" bind:value={text} />
 			<div class="views" role="group" aria-label="View">
@@ -393,7 +393,7 @@
 		<header>
 			<div class="titlebar">
 				{#if !sidebar}
-					<button class="toggle" onclick={() => (sidebar = true)} aria-expanded="false" title="Show the catalog">›</button>
+					<button class="toggle" onclick={() => (sidebar = true)} aria-expanded="false" aria-label="Show the catalog" title="Show the catalog">›</button>
 					<a class="brand" href={keep(CATALOG_BASE)} title="Everything in the Machine Room">Machine Room:</a>
 				{/if}
 				{#if crumbs.length > 1}

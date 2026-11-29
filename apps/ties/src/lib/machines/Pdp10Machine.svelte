@@ -145,8 +145,13 @@
 	let zorked = false;
 	$effect(() => {
 		const all = pdp10.jobs;
-		const tree = all?.trees.find((t) => t.tty === 0);
-		const job = all?.jobs.find((j) => j.number === tree?.current);
+		// A boot, Start again's too, is the page typing to DDT, not the person leaving Zork.
+		if (!all || pdp10.phase) {
+			zorked = false;
+			return;
+		}
+		const tree = all.trees.find((t) => t.tty === 0);
+		const job = all.jobs.find((j) => j.number === tree?.current);
 		if (!job) return;
 		if (/^ZORK/.test(job.xjname || job.jname)) zorked = true;
 		else if (zorked && job.jname === 'HACTRN') {
@@ -509,7 +514,7 @@
 </script>
 
 {#snippet restartButton(compact = false)}
-	<button aria-label={compact ? 'Start again' : undefined} title="Start {pdp10.title || entry.title} again from the tape: everything ITS wrote is gone" onclick={restart}>{compact ? '⏻' : '⏻ Start again'}</button>
+	<button aria-label="Start again" title="Start {pdp10.title || entry.title} again from the tape: everything ITS wrote is gone" onclick={restart}>{compact ? '⏻' : '⏻ Start again'}</button>
 {/snippet}
 
 {#snippet speedMenu(compact = false)}
@@ -539,7 +544,7 @@
 {#snippet viewSwitch(compact = false)}
 	<span class="views" role="group" aria-label="The console: paper, glass or a display">
 		{#each VIEWS as v (v.id)}
-			<button aria-pressed={pdp10.view === v.id} aria-label={compact ? v.label : undefined} class={{ on: pdp10.view === v.id }} title={v.title} onclick={() => pdp10.setView(v.id)}
+			<button aria-pressed={pdp10.view === v.id} aria-label={v.label} class={{ on: pdp10.view === v.id }} title={v.title} onclick={() => pdp10.setView(v.id)}
 				>{VIEW_ICONS[v.id]}{compact ? '' : ` ${v.label}`}</button
 			>
 		{/each}
@@ -547,13 +552,13 @@
 {/snippet}
 
 {#snippet hushButton(compact = false)}
-	<button aria-label={compact ? 'Hush' : undefined} title="Hush: stop talking now and drop what was waiting to be read. Speak stays on for what ITS prints next." onclick={() => pdp10.voice.hush()}>🤫{compact ? '' : ' Hush'}</button>
+	<button aria-label="Hush" title="Hush: stop talking now and drop what was waiting to be read. Speak stays on for what ITS prints next." onclick={() => pdp10.voice.hush()}>🤫{compact ? '' : ' Hush'}</button>
 {/snippet}
 
 {#snippet speakToggle(compact = false)}
 	<button
 		aria-pressed={pdp10.voice.speak}
-		aria-label={compact ? 'Speak' : undefined}
+		aria-label="Speak"
 		class={{ on: pdp10.voice.speak }}
 		title={pdp10.voice.speak
 			? 'Speaking: what ITS prints is read aloud when it pauses, not the echo of what you type. Click to stop.'
@@ -565,7 +570,7 @@
 {#snippet bellToggle(compact = false)}
 	<button
 		aria-pressed={!pdp10.bellMuted}
-		aria-label={compact ? 'Bell' : undefined}
+		aria-label="Bell"
 		class={{ ringing: pdp10.ringing }}
 		title={pdp10.bellMuted ? 'The bell is muted: Control-G only flashes. Click to hear it.' : "The bell: Control-G rings a Model 33's bell. Click to mute it."}
 		onclick={() => pdp10.muteBell(!pdp10.bellMuted)}>{pdp10.bellMuted ? '🔕' : '🔔'}{compact ? '' : ' Bell'}</button
@@ -598,19 +603,19 @@
 {/snippet}
 
 {#snippet altmodeKey(compact = false)}
-	<button title="Altmode, the Escape key: DDT's command character" onclick={() => send('\x1b')}>{compact ? 'Alt' : 'Altmode'}</button>
+	<button aria-label="Altmode" title="Altmode, the Escape key: DDT's command character" onclick={() => send('\x1b')}>{compact ? 'Alt' : 'Altmode'}</button>
 {/snippet}
 
 {#snippet ctrlZKey(compact = false)}
-	<button aria-label={compact ? 'Control-Z, back to DDT' : undefined} title="Control-Z: stop the program and go back to DDT" onclick={() => send('\x1a')}>{compact ? '^Z' : '^Z Back to DDT'}</button>
+	<button aria-label="Control-Z, back to DDT" title="Control-Z: stop the program and go back to DDT" onclick={() => send('\x1a')}>{compact ? '^Z' : '^Z Back to DDT'}</button>
 {/snippet}
 
 {#snippet ctrlGKey(compact = false)}
-	<button aria-label={compact ? 'Control-G, quit' : undefined} title="Control-G: quit what Lisp or MACSYMA is doing, back to its prompt" onclick={() => send('\x07')}>{compact ? '^G' : '^G Quit'}</button>
+	<button aria-label="Control-G, quit" title="Control-G: quit what Lisp or MACSYMA is doing, back to its prompt" onclick={() => send('\x07')}>{compact ? '^G' : '^G Quit'}</button>
 {/snippet}
 
 {#snippet copyButton(compact = false)}
-	<button aria-label={compact ? (copied ? 'Copied' : 'Copy the paper') : undefined} title="Copy everything on the paper as text" onclick={copyPaper}>{copied ? '✓' : compact ? '📋' : '📋 Copy the paper'}</button>
+	<button aria-label={copied ? 'Copied' : 'Copy the paper'} title="Copy everything on the paper as text" onclick={copyPaper}>{copied ? '✓' : compact ? '📋' : '📋 Copy the paper'}</button>
 {/snippet}
 
 {#snippet readout()}
@@ -672,7 +677,7 @@
 		<p class="note">{p.about}</p>
 		{#if p.see?.length}
 			<p class="note">
-				{#each p.see as s (s.url)}<a class="see" href={s.url} target="_blank" rel="noopener noreferrer" data-view data-name={s.label} data-about={s.title} title="{s.title}. Opens in the viewer; ⌘-click for a new tab.">📍 {s.label}</a> {/each}
+				{#each p.see as s (s.url)}<a class="see" href={s.url} target="_blank" rel="noopener noreferrer" data-view data-name={s.label} data-about={s.title} title="{s.title}. Opens in the viewer; ⌘-click for a new tab."><span aria-hidden="true">📍</span> {s.label}</a> {/each}
 			</p>
 		{/if}
 		<dl class="ends">
@@ -686,7 +691,7 @@
 			{#if p.compass}
 				<div class="rose" role="group" aria-label="Directions">
 					{#each COMPASS as dir (dir.label)}
-						<button class="typed" style:grid-area={dir.area} title={dir.title} onclick={() => sendLine(dir)}>{dir.label}</button>
+						<button class="typed" style:grid-area={dir.area} aria-label={dir.title} title={dir.title} onclick={() => sendLine(dir)}>{dir.label}</button>
 					{/each}
 				</div>
 			{/if}
@@ -735,7 +740,7 @@
 {#snippet monitorBrief()}{@render programBrief(PROGRAMS[6])}{/snippet}
 {#snippet switchesBrief()}
 	<code title="The data switches in octal, bit 0 first">{dataSwitchesSeedText(pdp10.switches).slice(2)}</code>
-	<button class="die" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
+	<button class="die" aria-label="Jiggle" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
 {/snippet}
 {#snippet statsBrief()}
 	<span>{pdp10.phase || (pdp10.running ? 'Running' : pdp10.halt ? 'Halted' : 'Stopped')}</span>{@render readout()}

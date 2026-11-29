@@ -43,9 +43,9 @@
 
 <div class="prefs">
 	<div class="row">
-		<button type="button" title="Put the toolbar back as it first came: its controls, their order and ends" onclick={resetToolbar}>↺ Reset the toolbar</button>
+		<button type="button" title="Put the toolbar back as it first came: its controls, their order and ends" onclick={resetToolbar}><span aria-hidden="true">↺</span> Reset the toolbar</button>
 		<button type="button" title="Forget everything this page keeps in this browser (outline, sizes, views, volumes, the toolbar) and reload it as it first came" onclick={resetAll}
-			>⟲ Reset everything on this page…</button
+			><span aria-hidden="true">⟲</span> Reset everything on this page…</button
 		>
 	</div>
 	<p class="note">{said || `This page keeps ${stored().length} settings in this browser.${kept ? ` A reset keeps ${kept}.` : ''}`}</p>

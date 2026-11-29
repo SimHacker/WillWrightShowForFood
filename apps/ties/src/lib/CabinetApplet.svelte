@@ -3823,7 +3823,7 @@
 					class:on={dance.on}
 					aria-pressed={dance.on}
 					title="{dance.on ? 'Stop' : 'Play'} the bus dance: hear the PDP-7, the 340 and the Forth device work, each its own instrument, over a saucer hum that rises with the speed. Its controls are under VM Radio."
-					onclick={() => dance.toggle()}>{dance.on ? '⏹️' : '▶️'} DANCE</button
+					onclick={() => dance.toggle()}><span aria-hidden="true">{dance.on ? '⏹️' : '▶️'}</span> DANCE</button
 				>
 				<span class="reset-pull">
 					{#if resetPull >= 0}
@@ -3988,7 +3988,7 @@
 					<p class="tty-help">
 						{program.help.text}
 						{#each program.help.links ?? [] as link (link.href)}
-							<a href={link.href} target="_blank" rel="noopener">{link.label} ↗</a>
+							<a href={link.href} target="_blank" rel="noopener">{link.label} <span aria-hidden="true">↗</span></a>
 						{/each}
 					</p>
 				{/if}
@@ -4014,7 +4014,7 @@
 				><pre>{ttyPaper.slice(0, -1).map((l) => l + '\n').join('')}{last.slice(0, ttyCaret)}<span class="tty-line-edit">{ttyLine}</span><span class="tty-caret" aria-hidden="true">{ttyLine ? ' ' : (last[ttyCaret] ?? ' ')}</span>{ttyLine ? '' : last.slice(ttyCaret + 1)}</pre></div>
 				<div class="tty-echo-row">
 					<p class="tty-echo" aria-live="polite">{ttyEcho || ' '}</p>
-					<button type="button" class="tty-keys" aria-describedby="tty-keys-help">⌨️ Keys
+					<button type="button" class="tty-keys" aria-describedby="tty-keys-help"><span aria-hidden="true">⌨️</span> Keys
 						<span class="tty-keys-help" id="tty-keys-help" role="tooltip">
 							<strong>On the paper</strong>
 							<span class="tty-keys-table">

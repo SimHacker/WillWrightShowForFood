@@ -218,7 +218,7 @@
 					<button type="button" class="mine" title={b.title} onclickcapture={(e) => seekPress(e, b)} onclick={b.action}>{b.label}</button>
 				{/if}
 			{/each}
-			<a class="out" href={v.url} target="_blank" rel="noopener noreferrer" title="Open {v.url} in a new tab">{v.kind === 'youtube' ? 'YouTube' : v.raw ? 'GitHub' : 'New tab'} ↗</a>
+			<a class="out" href={v.url} target="_blank" rel="noopener noreferrer" title="Open {v.url} in a new tab">{v.kind === 'youtube' ? 'YouTube' : v.raw ? 'GitHub' : 'New tab'} <span aria-hidden="true">↗</span></a>
 			<button type="button" class={{ close: top }} title={top ? 'Close this, and go on' : 'Close the viewer'} aria-label={top ? `Close ${v.title}` : 'Close the viewer'} onclick={closeWeb}>✕</button>
 		</span>
 	{/if}

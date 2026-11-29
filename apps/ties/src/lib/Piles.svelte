@@ -191,7 +191,7 @@
 				<span class="fit">
 					{@render crumbLink(crumbs[0])}
 					<span class="sep">&nbsp;/&nbsp;</span>
-					<button type="button" class="ties-link more" onclick={() => (showAll = true)}>…</button>
+					<button type="button" class="ties-link more" aria-label="Show the whole path" onclick={() => (showAll = true)}>…</button>
 					{#each tail as crumb (crumb.index)}
 						<span class="sep">&nbsp;/&nbsp;</span>
 						{@render crumbLink(crumb)}

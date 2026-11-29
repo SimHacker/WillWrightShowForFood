@@ -361,7 +361,7 @@
 					{@render handles(c, 'panels')}
 					<span class="proxy" aria-hidden="true">⠿ {c.label}</span>
 					<header>
-						<button type="button" class="fold" aria-expanded={!shut} title={shut ? `Open ${c.label}` : `Close ${c.label} to a line`} onclick={() => bar.toggleShut(c.id)}>{shut ? '▸' : '▾'}</button>
+						<button type="button" class="fold" aria-expanded={!shut} aria-label={c.label} title={shut ? `Open ${c.label}` : `Close ${c.label} to a line`} onclick={() => bar.toggleShut(c.id)}>{shut ? '▸' : '▾'}</button>
 						<span class="title">{c.label}</span>
 						{#if shut && c.brief}<span class="brief">{@render c.brief()}</span>{/if}
 					</header>
