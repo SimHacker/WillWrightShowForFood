@@ -141,6 +141,8 @@ class Pdp10 {
 	baud = $state(keptBaud());
 	/** Characters ITS has sent that the paper has not printed yet. */
 	waiting = $state(0);
+	/** Characters the paper has printed since the page loaded: where in the output a prompt came, though the paper keeps only its last lines. */
+	printed = 0;
 	#pending = '';
 	/** What to do when the paper reaches each CUE in what is waiting, in order. @type {(() => void)[]} */
 	#cues = [];
@@ -299,11 +301,11 @@ class Pdp10 {
 		this.voice.stop();
 	}
 
-	/** Keys to the console, as the teletype sends them. @param {string} text */
-	type(text) {
+	/** Keys to the console, as the teletype sends them; `read` false keeps them from being read aloud, as a password. @param {string} text @param {boolean} [read] */
+	type(text, read = true) {
 		this.#worker?.postMessage({ type: 'keys', text });
 		this.voice.handOver();
-		this.voice.typed(text);
+		this.voice.typed(text, read);
 		this.#song?.typed(text);
 		this.#stirUp(STIR.key * text.length);
 		for (const ch of text) this.dance.touch({ kind: 'key', code: ch.charCodeAt(0) });
@@ -539,6 +541,7 @@ class Pdp10 {
 		grue.heard(text);
 		this.#song?.heard(text);
 		this.#stirUp(STIR.printed * text.length);
+		this.printed += text.length;
 		const lines = this.lines.slice();
 		let line = lines.pop() ?? '';
 		const bells = this.#glass.feed(text);

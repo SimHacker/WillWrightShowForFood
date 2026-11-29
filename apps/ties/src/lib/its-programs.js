@@ -24,8 +24,10 @@
  * runs on, ITS unless it says `tops10`.
  * What to tell the person while the program waits at a prompt: `when` is tried, as a regular
  * expression, on the end of what has printed; the first that matches is said under the paper.
- * @typedef {{ when: string, say: string }} ItsAsk
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
+ * `id` names the prompt, for `play` and MUD's arrival (MudArrival.svelte).
+ * `play`: the prompt at which the person is in the game; the compass and the words wait for it.
+ * @typedef {{ id: string, when: string, say: string }} ItsAsk
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10' }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -167,7 +169,7 @@ export const PROGRAMS = [
 		compass: true,
 		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
 		baud: 9600,
-		asks: [{ when: '(^|\\n)>\\s*$', say: 'Zork waits at the >: type a sentence and press Return, like OPEN MAILBOX, or N to go north.' }],
+		asks: [{ id: 'command', when: '(^|\\n)>\\s*$', say: 'Zork waits at the >: type a sentence and press Return, like OPEN MAILBOX, or N to go north.' }],
 		see: [
 			{
 				label: "Infocom's Zork on the Apple ][",
@@ -228,20 +230,26 @@ export const PROGRAMS = [
 			"Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, under TOPS-10 6.03 on the KA10: the page boots TOPS-10, logs in as [100,100], types RUN MUD, and MUD asks what to call you; a new name also gets a sex and a password. Treasure scores only when dropped in the swamp. East through the mist at the start is Valley, MUD's second land. With the music on, every room plays its own tune when you walk in, a fight pulls the music tight, and points get a fanfare.",
 		start: [{ keys: 'run mud\r', wait: 'call you' }],
 		quit: line('quit', 'Leave MUD for the TOPS-10 monitor; RUN MUD starts again'),
-		lines: [],
+		lines: [
+			line('k/f', 'At the monitor: log out. 6.03 has no LOGOUT or BYE; K/F is KJOB, fast, keeping your files')
+		],
 		compass: true,
 		baud: 9600,
 		styles: ['minor', 'dorian', 'phrygian', 'lydian', 'wholetone', 'bp'],
 		song: 'mud',
-		// MUDLIB.BCL's own words: checkname, get.sex and the password questions.
+		// MUDLIB.BCL's own words: checkname, get.sex and the password questions; then the monitor's.
 		asks: [
-			{ when: 'By what name shall I call you\\?\\s*\\*?\\s*$', say: 'Type a name for yourself and press Return. A new name makes a new persona; MUD asks its sex and a password next.' },
-			{ when: 'try a different (name|one)\\s*\\*?\\s*$', say: 'MUD cannot use that name: type another one and press Return.' },
-			{ when: 'What sex do you wish to be\\?\\s*\\*?\\s*$', say: 'Press M or F, one key, no Return.' },
-			{ when: 'password for this persona[^\\n]*\\s*\\*?\\s*$', say: 'Type a password for this name and press Return; with it you can come back as this persona.' },
-			{ when: "already exists - what's the password\\?\\s*\\*?\\s*$", say: 'That name has played before: type its password and press Return.' },
-			{ when: '(^|\\n)\\*\\s*$', say: 'MUD waits at the *: type a command and press Return, like LOOK, N to go north, or HELP.' }
+			{ id: 'name', when: 'By what name shall I call you\\?\\s*\\*?\\s*$', say: 'Type a name for yourself and press Return. A new name makes a new persona; MUD asks its sex and a password next.' },
+			{ id: 'retry', when: 'try a different (name|one)\\.?\\s*\\*?\\s*$', say: 'MUD cannot use that name: type another one and press Return.' },
+			{ id: 'sex', when: 'What sex do you wish to be\\?\\s*\\*?\\s*$', say: 'Press M or F, one key, no Return.' },
+			{ id: 'password', when: 'password for this persona[^\\n]*\\s*\\*?\\s*$', say: 'Type a password for this name and press Return; with it you can come back as this persona.' },
+			{ id: 'known', when: "already exists - what's the password\\?\\s*\\*?\\s*$", say: 'That name has played before: type its password and press Return.' },
+			{ id: 'command', when: '(^|\\n)\\*\\s*$', say: 'MUD waits at the *: type a command and press Return, like LOOK, N to go north, or HELP.' },
+			{ id: 'no-logout', when: '\\?(logout|logoff|log off|bye|exit|quit|off)\\?\\s*\\.\\s*$', say: 'TOPS-10 6.03 logs out with K/F, not LOGOUT or BYE. RUN MUD goes back into MUD.' },
+			{ id: 'out', when: 'Runtime [\\d.]+ Sec\\s*\\.\\s*$', say: 'Logged out. LOGIN 100,100 and the password DEMO1 log in again, or Restart boots afresh.' },
+			{ id: 'monitor', when: '(^|\\n)\\.\\s*$', say: "MUD has stopped; this is TOPS-10's monitor at its dot. RUN MUD goes back in; K/F logs out." }
 		],
+		play: 'command',
 		see: [
 			{ label: 'MUD1 sources', url: 'https://github.com/PDP-10/MUD1', title: "The 1986 sources of MUD, released by Richard Bartle in 2020, which this build's are" },
 			{ label: "MIT's Zork", url: '/machine/games/zork/', title: "MIT's Zork in MDL on ITS, the game MUD's authors had played" }

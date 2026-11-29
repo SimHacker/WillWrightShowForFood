@@ -1,6 +1,6 @@
 // A terminal that talks, as the PDP-7's teletype does (CabinetApplet.svelte): what the machine
 // prints is gathered until it pauses, then announced to screen readers and, with Speak on,
-// read aloud in the site's voice (voice.svelte.js). Output that comes in bursts is read in turn,
+// read aloud in the site's voice (voice.svelte.js), or a game's cast (cast.svelte.js). Output that comes in bursts is read in turn,
 // all of it; typing cuts the reading off, since the person has moved on. The echo of what the
 // person types is skipped as it prints, so half a word is never read; the line they typed is
 // read when they press Return, then the machine's answer. While a page types a boot for the
@@ -42,6 +42,8 @@ const urlSpeak = () => {
 export class TtyVoice {
 	/** On: read aloud, until the person turns it off. Kept under `key`. */
 	speak = $state(true);
+	/** A game's cast (cast.svelte.js): your line in your voice, the answer in the narrator's. Null: all in the Machine Room's. @type {import('./cast.svelte.js').Cast | null} */
+	cast = null;
 	/** The words for an aria-live region; set anew each time, so the same words twice are read twice. */
 	announce = $state('');
 	#key;
@@ -154,12 +156,18 @@ export class TtyVoice {
 			.trim();
 		const command = this.#command;
 		this.#command = '';
+		if (!this.speak) return;
+		if (this.cast) {
+			if (command) this.#aloud(command, 'you');
+			if (answer) this.#aloud(answer, 'narrator');
+			return;
+		}
 		const spoken = command ? `${command}${/[.!?]$/.test(command) ? '' : '.'} ${answer}`.trim() : answer;
-		if (this.speak && spoken) this.#aloud(spoken);
+		if (spoken) this.#aloud(spoken);
 	}
 
-	/** @param {string} text */
-	async #aloud(text) {
+	/** @param {string} text @param {import('./cast.svelte.js').Role} [role] a part of the cast, when there is one */
+	async #aloud(text, role = 'narrator') {
 		if (!globalThis.speechSynthesis) return;
 		if (globalThis.navigator?.userActivation && !navigator.userActivation.hasBeenActive) return this.#later(text);
 		const cuts = this.#cuts;
@@ -169,8 +177,8 @@ export class TtyVoice {
 			await this.#speech.ready;
 		}
 		if (cuts !== this.#cuts) return;
-		const opts = tone();
-		const voice = currentVoice();
+		const opts = this.cast ? this.cast.opts(role) : tone();
+		const voice = this.cast ? this.cast.voiceOf(role) : currentVoice();
 		for (const piece of pieces(text)) {
 			if (voice) this.#speech.speakWithVoice(piece, voice, opts);
 			else this.#speech.speak(piece, { voiceType: 'female', language: 'en', ...opts });

@@ -144,6 +144,33 @@ Still to check: which network the
 gave way to TACs about then, so the H19 terminal may have dialed a TAC, whose commands the TAC user's guide will settle,
 where the earlier 300 baud calls reached NBS-TIP. tiny-tip can answer as either.
 
+## The MUD demo: many terminals, many players
+
+Don's demo to record, from a conversation with Richard Bartle (29 November 2026), and what each step
+needs. MUD is multi-user or it is missing the point.
+
+1. Boot TOPS-10 with the paper console. **Built.**
+2. Open a terminal on another TTY and log in. MUD's arrival card (`apps/ties/src/lib/MudArrival.svelte`)
+   asks for the name, the sex, a password, your voice and the narrator's, each with its speed and
+   pitch, and types the answers as MUD asks for them. **Built, on the console only.**
+   The KA10's DC10 lines beyond the console are still to wire to the page.
+3. Each terminal's narrator speaks only while that terminal is in front. Another player's lines
+   (MUD's "Fred says ...") are spoken in that player's voice when you are in the same room.
+   **To build:** the cast is per page now (`cast.svelte.js`), and has to be per terminal.
+4. A second terminal beside the first, two characters walking around, switching between them.
+   **To build:** the Screens outline node (Console, Glass and SUPDUP, each with "add new").
+5. Someone connects from the UK over the network and is shown around. **To build:** the
+   cabinet's TTY lines over tiny-titan's WebSocket server, as tiny-mabell's calls between tabs
+   and computers (Order of work, 3).
+6. The stretch: the Apple ][ boots Don's Forth H19 terminal, dials NBS-TIP (301-948-3850), goes
+   through the US/UK gateway to Essex, logs in, plays MUD, and reaches the ITS machines for Zork.
+   Two people on ITS chat with UNTALK. Each machine the call reaches (the IMPs, the gateway,
+   the hosts) appears as it is used.
+
+Richard reached Valley and found he could not log off after leaving MUD: TOPS-10 6.03 answers
+`?logout?`, `?bye?` and `?logoff?`, and logs out only with `K/F` (KJOB). The MUD panel now has a
+K/F button, and the line under the paper says so at the monitor's dot.
+
 ## Order of work
 
 1. The modem as a serial-port device with the AT parser and result codes, and loopback.

@@ -30,19 +30,72 @@
 	import { GRUE_TIP, grue } from '../grue.svelte.js';
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
+	import MudArrival from '../MudArrival.svelte';
+	import { Cast } from '../cast.svelte.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry, values } = $props();
 
 	const tape = $derived(entry.runs?.boot === 'tape');
 	const mine = $derived(String(entry.runs?.program ?? 'ddt'));
-	/** What the program's prompt wants, while it is the last thing printed (its-programs.js `asks`). */
-	const asked = $derived.by(() => {
-		const asks = PROGRAMS.find((p) => p.id === mine)?.asks;
-		if (!asks || pdp10.phase) return '';
-		const tail = pdp10.lines.slice(-3).join('\n').replace(/\s+$/, '');
-		return asks.find((a) => new RegExp(a.when).test(tail))?.say ?? '';
+	const program = $derived(PROGRAMS.find((p) => p.id === mine));
+	/** The prompt the program waits at, while it is the last thing printed (its-programs.js `asks`). */
+	const ask = $derived.by(() => {
+		if (!program?.asks || pdp10.phase) return null;
+		const tail = pdp10.lines.slice(-14).join('\n').replace(/\s+$/, '');
+		return program.asks.find((a) => new RegExp(a.when).test(tail)) ?? null;
 	});
+
+	/** MUD's cast: your voice and the narrator's, read by the console while MUD runs. */
+	const cast = new Cast('mud');
+	/** In the game: from the program's `play` prompt until it asks a name again or the monitor is back. */
+	let playing = $state(false);
+	/** What the arrival card was given, typed an answer at a time as MUD asks; null when done. @type {{ name: string, sex: string, password: string } | null} */
+	let arriving = $state(null);
+	let arrivalMessage = $state('');
+	let skipped = $state(false);
+	/** The prompts already answered for this arrival, each as its id and where it printed. */
+	let answered = new Set();
+	const at = (/** @type {string} */ id) => `${id}:${pdp10.printed}`;
+	const arrival = $derived(mine === 'mud' && !arriving && !skipped && (ask?.id === 'name' || ask?.id === 'retry'));
+	const asked = $derived(arrival ? 'MUD asks who you are: fill in the card, or type it yourself.' : (ask?.say ?? ''));
+
+	$effect(() => {
+		pdp10.voice.cast = mine === 'mud' ? cast : null;
+	});
+	$effect(() => {
+		const id = ask?.id;
+		if (!id || !program?.play) return;
+		if (id === program.play) {
+			playing = true;
+			skipped = false;
+		} else if (['name', 'monitor', 'out', 'no-logout'].includes(id)) playing = false;
+		if (!arriving || answered.has(at(id))) return;
+		answered.add(at(id));
+		if (id === 'sex') pdp10.type(arriving.sex);
+		else if (id === 'password' || id === 'known') pdp10.type(`${arriving.password}\r`, false);
+		else if (id === 'retry') {
+			arrivalMessage = `MUD can't call you ${arriving.name}: pick another name.`;
+			if (cast.player.toLowerCase() === arriving.name.toLowerCase()) cast.player = '';
+			cast.keep();
+			arriving = null;
+		} else if (id === program.play) {
+			cast.player = arriving.name;
+			cast.keep();
+			arriving = null;
+		} else if (id === 'monitor') arriving = null;
+	});
+
+	/** @param {{ name: string, sex: string, password: string }} a */
+	function enter(a) {
+		cast.keep();
+		arrivalMessage = '';
+		answered = new Set(ask ? [at(ask.id)] : []);
+		arriving = a;
+		pdp10.type(`${a.name}\r`);
+		toBottom();
+		paper?.focus({ preventScroll: true });
+	}
 	/** The About of the game the page runs, if it has one: Zork's or MUD's. */
 	const gameAbout = $derived(ABOUT[mine]);
 	/** The system the entry boots, and its programs: ITS's, or TOPS-10's. */
@@ -439,16 +492,20 @@
 			<dt>{p.id === 'ddt' ? 'Log out' : 'Quit'}</dt>
 			<dd>{@render lineButton(p.quit)} <span class="what">{p.quit.title}</span></dd>
 		</dl>
-		{#if p.compass}
-			<div class="rose" role="group" aria-label="Directions">
-				{#each COMPASS as dir (dir.label)}
-					<button class="typed" style:grid-area={dir.area} title={dir.title} onclick={() => sendLine(dir)}>{dir.label}</button>
-				{/each}
-			</div>
+		{#if p.play && p.id === mine && !playing}
+			<p class="note">The directions and the words come once you are in: {p.title} asks who you are first.</p>
+		{:else}
+			{#if p.compass}
+				<div class="rose" role="group" aria-label="Directions">
+					{#each COMPASS as dir (dir.label)}
+						<button class="typed" style:grid-area={dir.area} title={dir.title} onclick={() => sendLine(dir)}>{dir.label}</button>
+					{/each}
+				</div>
+			{/if}
+			{#each p.words ?? [] as group (group.title)}
+				<p class="words"><b>{group.title}</b> {#each group.lines as line (line.label)}{@render lineButton(line)} {/each}</p>
+			{/each}
 		{/if}
-		{#each p.words ?? [] as group (group.title)}
-			<p class="words"><b>{group.title}</b> {#each group.lines as line (line.label)}{@render lineButton(line)} {/each}</p>
-		{/each}
 		{#if p.styles?.length}
 			<p class="words" role="group" aria-label="Music">
 				<b>Music</b>
@@ -734,6 +791,17 @@
 				keepHeight();
 			}}
 		></button>
+		{#if arrival}
+			<MudArrival
+				{cast}
+				message={arrivalMessage}
+				onenter={enter}
+				onskip={() => {
+					skipped = true;
+					paper?.focus({ preventScroll: true });
+				}}
+			/>
+		{/if}
 	</div>
 	<p class="sr" aria-live="polite">{pdp10.voice.announce}</p>
 	<p class="status">
@@ -781,6 +849,10 @@
 		outline: 2px solid #c90;
 	}
 	/* Touching the paper's bottom edge, the width of it, so it reads as the paper's own. */
+	/* MUD's arrival card lies over the console. */
+	.console {
+		position: relative;
+	}
 	.grip {
 		display: grid;
 		width: 100%;
