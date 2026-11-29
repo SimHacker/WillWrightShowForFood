@@ -30,6 +30,7 @@
 	import RateSlider from '../RateSlider.svelte';
 	import { STYLES } from '../bus-dance.svelte.js';
 	import EasterEggs from '../EasterEggs.svelte';
+	import SnapshotsPanel from '../SnapshotsPanel.svelte';
 	import { eggs } from '../easter-eggs.svelte.js';
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
@@ -190,11 +191,13 @@
 	/** The system the entry boots, and its programs: ITS's, or TOPS-10's. */
 	const system = $derived(entry.runs?.boot === 'tops10' ? 'tops10' : 'its');
 	const SYSTEM_NAMES = { its: 'ITS', tops10: 'TOPS-10' };
+	/** What a snapshot of this entry is of: the system it boots, or the bare machine a tape runs on. */
+	const snapOf = $derived(entry.runs?.boot === 'tape' ? 'tape' : system);
 	const offered = $derived(PROGRAMS.filter((p) => (p.system ?? 'its') === system));
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -894,7 +897,7 @@
 				The packs are the PDP-10/its project's build, 82.5 MB each.
 			{/if}
 			The page fetches the chunks a boot needs first, then any other chunk when the system reads it. What it writes stays in this tab: starting again or reloading
-			goes back to the packs as built.
+			goes back to the packs as built, unless a snapshot saved it.
 		</p>
 	</Outline>
 {/snippet}
@@ -935,6 +938,29 @@
 			>
 			and
 			<a href="{PDP10_DOC}#the-ka10-as-a-sea" target="_blank" rel="noopener noreferrer" data-view data-name="PDP10.md: the KA10 as a sea">the sea's plan</a> open in the viewer.
+		</p>
+	</Outline>
+{/snippet}
+
+{#snippet snapsNode()}
+	<Outline
+		id="pdp10-snaps"
+		move={moveNode}
+		title="Snapshots"
+		hint="Save the KA10 as it is now, core, devices, what it wrote to the packs and the paper, and come back to it later: load, rename, replace, delete, download, upload"
+		summary={snapOf === 'tape' ? 'of the bare KA10' : `of ${SYSTEM_NAMES[snapOf]}`}
+	>
+		<SnapshotsPanel
+			cartridge="pdp10-{snapOf}"
+			label={snapOf === 'tape' ? 'the bare KA10' : SYSTEM_NAMES[snapOf]}
+			live={!!pdp10.stats}
+			take={() => pdp10.snapshot()}
+			put={(files) => pdp10.restore(files)}
+		/>
+		<p class="note">
+			A snapshot loads into {snapOf === 'tape' ? 'the bare machine' : `${SYSTEM_NAMES[snapOf]} on the same packs`}, once it has started; any {snapOf === 'tape' ? 'tape entry' : `${SYSTEM_NAMES[snapOf]} entry`}
+			can load it. The packs aren't in it, only the blocks written to them: a snapshot is core, 8 MB, and those blocks, a KB each, and the zip is a fraction of that. The glass
+			screen comes back as the paper's last lines and the display blank; ^L redraws them. ITS says it was revived: the date it reads is the real one, and it has moved on.
 		</p>
 	</Outline>
 {/snippet}
@@ -1077,6 +1103,7 @@
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}
 			{:else if key === 'pdp10-korz'}{@render korzNode()}
+			{:else if key === 'pdp10-snaps'}{@render snapsNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}
 			{:else if key === 'pdp10-about'}{@render aboutNode()}{/if}
 		{/each}

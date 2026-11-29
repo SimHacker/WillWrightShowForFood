@@ -108,6 +108,8 @@ export const VIEWS = /** @type {{ id: View, label: string, title: string }[]} */
 /** What tells ITS the console is each view. `width 79`: ITS keeps the last column for its ! at a wrapped line. */
 export const TCTYP = /** @type {Record<View, string>} */ ({ paper: ':tctyp printing', glass: ':tctyp glass', display: ':tctyp imlac height 24 width 79' });
 const DISPLAY = { cols: 80, rows: 24 };
+/** The console's part of a snapshot, beside the worker's files. */
+const CONSOLE_FILE = 'page/console.json';
 
 /** What each thing a person notices adds to the dance's stir, the most it holds, and below what it is quiet. */
 const STIR = { key: 0.12, printed: 0.006, seek: 0.08, most: 1.2, quiet: 0.05 };
@@ -306,6 +308,58 @@ class Pdp10 {
 		this.#raf = requestAnimationFrame(this.#frame);
 	}
 
+	/** Questions to the worker waiting for their answers, by number. @type {Map<number, { ok: (v: any) => void, no: (e: Error) => void }>} */
+	#asked = new Map();
+	#askN = 0;
+
+	/** @param {Record<string, unknown>} msg @returns {Promise<any>} */
+	#ask(msg) {
+		const w = this.#worker;
+		if (!w) return Promise.reject(new Error('Start the machine first.'));
+		const n = ++this.#askN;
+		return new Promise((ok, no) => {
+			this.#asked.set(n, { ok, no });
+			w.postMessage({ ...msg, n });
+		});
+	}
+
+	/**
+	 * The machine now, as a snapshot directory: the worker's files, and the console's paper and
+	 * what ITS was told it is, which only this page knows.
+	 * @returns {Promise<{ cycles: number, files: [string, Uint8Array][] }>}
+	 */
+	async snapshot() {
+		const saved = await this.#ask({ type: 'save' });
+		const shown = { lines: this.lines, told: this.told };
+		return { cycles: saved.cycles, files: [...saved.files, [CONSOLE_FILE, new TextEncoder().encode(JSON.stringify(shown))]] };
+	}
+
+	/**
+	 * Put a snapshot back: the worker's files into the machine, the paper as it was, and the
+	 * glass screen as the paper's last lines. The display starts blank; ^L has ITS draw it again.
+	 * @param {Map<string, Uint8Array>} files
+	 */
+	async restore(files) {
+		await this.#ask({ type: 'load', files: [...files].filter(([path]) => path !== CONSOLE_FILE) });
+		const saved = files.get(CONSOLE_FILE);
+		const shown = saved ? JSON.parse(new TextDecoder().decode(saved)) : {};
+		this.lines = Array.isArray(shown.lines) && shown.lines.length ? shown.lines.map(String) : [''];
+		this.#col = this.lines.at(-1)?.length ?? 0;
+		this.#pending = '';
+		this.#cues = [];
+		this.waiting = 0;
+		this.#glass.clear();
+		this.#glass.feed(this.lines.join('\r\n'));
+		this.glass = { lines: this.#glass.lines(), row: this.#glass.row, col: this.#glass.col };
+		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
+		this.display = this.#shown();
+		if (shown.told !== undefined) this.told = shown.told;
+		this.phase = '';
+		this.error = '';
+		this.halt = null;
+		this.running = true;
+	}
+
 	/** Ask for `count` words from `from`, as ITS sees them or, with `user`, the job running now; `mem` gets them. @param {number} from @param {number} count @param {boolean} user */
 	peek(from, count, user) {
 		this.#worker?.postMessage({ type: 'peek', from, count, user });
@@ -314,6 +368,8 @@ class Pdp10 {
 	stop() {
 		this.#worker?.terminate();
 		this.#worker = null;
+		for (const { no } of this.#asked.values()) no(new Error('The machine stopped.'));
+		this.#asked.clear();
 		this.running = false;
 		cancelAnimationFrame(this.#raf);
 		this.dance.rest();
@@ -515,7 +571,12 @@ class Pdp10 {
 		else if (msg.type === 'symbols') this.symbols = msg.list;
 		else if (msg.type === 'jobs') this.jobs = { jobs: msg.jobs, trees: msg.trees };
 		else if (msg.type === 'jobs10') this.jobs10 = msg.jobs;
-		else if (msg.type === 'halt') {
+		else if (msg.type === 'saved' || msg.type === 'loaded' || msg.type === 'snapError') {
+			const asked = this.#asked.get(msg.n);
+			this.#asked.delete(msg.n);
+			if (msg.type === 'snapError') asked?.no(new Error(msg.message));
+			else asked?.ok(msg);
+		} else if (msg.type === 'halt') {
 			this.halt = { pc: msg.pc, pass: msg.pass };
 			this.phase = '';
 			this.running = false;

@@ -37,13 +37,13 @@ async function inflateRaw(data: Uint8Array): Promise<Uint8Array> {
 	return new Uint8Array(await new Response(out).arrayBuffer());
 }
 
-/** Pack a snapshot. `deflate` is for a test of the reader; downloads use `store`. */
-export async function packZip(store: MemoryStore, method: "store" | "deflate" = "store"): Promise<Uint8Array> {
+/** Pack a snapshot. `auto` deflates the files of 64 KB and more, a KA10's core among them, and stores the rest. */
+export async function packZip(store: MemoryStore, method: "store" | "deflate" | "auto" = "store"): Promise<Uint8Array> {
 	const locals: Uint8Array[] = [];
 	const centrals: Uint8Array[] = [];
 	let offset = 0;
-	const how = method === "deflate" ? 8 : 0;
 	for (const [path, raw] of store.files) {
+		const how = method === "deflate" || (method === "auto" && raw.length >= 65536) ? 8 : 0;
 		const name = new TextEncoder().encode(path);
 		const data = how === 8 ? await deflateRaw(raw) : raw;
 		const crc = crc32(raw);

@@ -89,11 +89,17 @@ export function loadKa10(store: MemoryStore, box: Ka10Box): Ka10Snapshot {
 		return { pack: u.pack, blocks: list.blocks, view: new DataView(bin.buffer, bin.byteOffset, bin.byteLength) };
 	});
 	const events = parse(store.text(EVENTS)) as { now: number; queue: [string, number][] };
+	const known = new Set(box.units.map((u) => u.name));
+	const stranger = events.queue.find(([name]) => !known.has(name));
+	if (stranger) throw new Error(`the saved event queue has a unit ${stranger[0]} this machine doesn't`);
+	const devices = Object.entries(box.devices).map(([name, dev]) => [dev, (parse(store.text(deviceFile(name))) ?? {}) as Ka10DeviceState] as const);
+	const ptr = box.pt && store.has(deviceFile("ptr")) ? ((parse(store.text(deviceFile("ptr"))) ?? {}) as Ka10DeviceState) : null;
 
+	// Everything is read and checked; from here on nothing throws.
 	cpu.setState(doc);
 	cpu.loadMemory(core);
-	for (const [name, dev] of Object.entries(box.devices)) dev.setState((parse(store.text(deviceFile(name))) ?? {}) as Ka10DeviceState);
-	if (box.pt && store.has(deviceFile("ptr"))) box.pt.setState((parse(store.text(deviceFile("ptr"))) ?? {}) as Ka10DeviceState, store.get(TAPE));
+	for (const [dev, s] of devices) dev.setState(s);
+	if (box.pt && ptr) box.pt.setState(ptr, store.get(TAPE));
 	for (const p of packs) {
 		if (!p) continue;
 		p.pack.dirty.clear();

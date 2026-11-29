@@ -20,6 +20,7 @@ export {
 export { ItsMachine, makeRung, type RungName } from "./its.js";
 export { Tops10Machine } from "./tops10.js";
 export { type Ka10Snapshot, loadKa10, saveKa10 } from "./snapshot.js";
+export { MemoryStore } from "../save/store.js";
 export { isWrittenPack, OverlayPack, type WrittenPack } from "./devices.js";
 export { type Tops10Job, type Tops10JobTable, tops10Jobs, tops10JobTable } from "./tops10-jobs.js";
 export { type DisplayOpts, ItsDisplay, TD } from "./its-display.js";

@@ -84,7 +84,7 @@ export class SnapshotLibrary {
 	async exportZip(slug: string): Promise<{ name: string; bytes: Uint8Array }> {
 		const store = await this.shelf.read(slug);
 		const info = readInfo(store, slug);
-		return { name: `${info.slug}.zip`, bytes: await packZip(store) };
+		return { name: `${info.slug}.zip`, bytes: await packZip(store, "auto") };
 	}
 
 	/** A zip of one snapshot. A missing cartridge becomes `cartridge`, when one is given. */

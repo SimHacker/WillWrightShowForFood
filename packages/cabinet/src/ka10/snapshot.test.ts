@@ -90,6 +90,7 @@ test("the snapshot library keeps KA10 snapshots as it keeps the PDP-7's", async 
 	assert.equal(info.cycles, a.cpu.instructions);
 	assert.deepEqual((await lib.list("its")).map((s) => s.name), ["Counting down"]);
 	const zip = await lib.exportZip(info.slug);
+	assert.ok(zip.bytes.length < 200_000, `8 MB of core deflates: the zip is ${zip.bytes.length} bytes`);
 	const again = await lib.importZip(zip.bytes);
 	assert.equal(again.slug, "counting-down-2");
 	const b = new ItsMachine({ rung: "halves" });

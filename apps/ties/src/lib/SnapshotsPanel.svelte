@@ -1,0 +1,220 @@
+<script>
+	// Snapshots of one machine: save, load, rename, replace, delete, download and upload, on the
+	// shelf the machine pages share. The machine comes in through `take`, which hands over its
+	// snapshot directory, and `put`, which loads one, so a machine in a worker fits as well as one
+	// on the page.
+	import { snapshotShelf } from './snapshot-shelf.js';
+
+	/**
+	 * @typedef {{ cycles: number, files: [string, Uint8Array][] }} Taken
+	 * @type {{ cartridge: string, label: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, unit?: string }}
+	 */
+	let { cartridge, label, live, take, put, unit = 'instructions' } = $props();
+
+	/** @type {import('@wwsff/cabinet').SnapshotInfo[]} */
+	let rows = $state([]);
+	let name = $state('');
+	let sel = $state('');
+	let note = $state('');
+	let where = $state('');
+	let busy = $state(false);
+	/** @type {HTMLInputElement | null} */
+	let file = $state(null);
+
+	/** A machine as the library sees one: it writes the files it was handed. @param {Taken} taken */
+	const handed = (taken) => ({
+		cycles: taken.cycles,
+		/** @param {import('@wwsff/cabinet').MemoryStore} store */
+		saveSnapshot(store) {
+			for (const [path, bytes] of taken.files) store.put(path, bytes);
+		},
+		loadSnapshot() {}
+	});
+
+	async function lib() {
+		const shelf = await snapshotShelf();
+		where = shelf.where;
+		return shelf.lib;
+	}
+
+	async function refresh() {
+		const want = cartridge;
+		const list = await (await lib()).list(want);
+		if (want !== cartridge) return;
+		rows = list;
+		if (!list.some((r) => r.slug === sel)) sel = list[0]?.slug ?? '';
+	}
+
+	$effect(() => {
+		void cartridge;
+		refresh().catch((e) => (note = e?.message ?? String(e)));
+	});
+
+	/** Run one action, a note for what it did or what went wrong. @param {string} doing @param {() => Promise<string>} act */
+	async function run(doing, act) {
+		if (busy) return;
+		busy = true;
+		note = doing;
+		try {
+			note = await act();
+			await refresh();
+		} catch (e) {
+			note = e?.message ?? String(e);
+		} finally {
+			busy = false;
+		}
+	}
+
+	const save = () =>
+		run('Saving…', async () => {
+			const info = await (await lib()).create(handed(await take()), { name: name || label, cartridge });
+			sel = info.slug;
+			name = info.name;
+			return `Saved ${info.name}.`;
+		});
+
+	const load = () =>
+		run('Loading…', async () => {
+			/** @type {import('@wwsff/cabinet').MemoryStore | null} */
+			let got = null;
+			const info = await (await lib()).load(sel, { cycles: 0, saveSnapshot() {}, loadSnapshot: (store) => (got = store) });
+			if (!got) throw new Error('The snapshot is empty.');
+			await put(/** @type {import('@wwsff/cabinet').MemoryStore} */ (got).files);
+			return `Loaded ${info.name}.`;
+		});
+
+	const rename = () =>
+		run('Renaming…', async () => {
+			const info = await (await lib()).rename(sel, name);
+			sel = info.slug;
+			name = info.name;
+			return `Renamed to ${info.name}.`;
+		});
+
+	const replace = () =>
+		run('Saving…', async () => {
+			const info = await (await lib()).replace(sel, handed(await take()));
+			return `Replaced ${info.name}.`;
+		});
+
+	function remove() {
+		const row = rows.find((r) => r.slug === sel);
+		if (!row || !confirm(`Delete snapshot “${row.name}”?`)) return;
+		run('Deleting…', async () => {
+			await (await lib()).remove(row.slug);
+			return `Deleted ${row.name}.`;
+		});
+	}
+
+	const download = () =>
+		run('Packing the zip…', async () => {
+			const zip = await (await lib()).exportZip(sel);
+			const url = URL.createObjectURL(new Blob([/** @type {BlobPart} */ (zip.bytes)], { type: 'application/zip' }));
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = zip.name;
+			a.click();
+			URL.revokeObjectURL(url);
+			return `Downloaded ${zip.name}.`;
+		});
+
+	/** @param {Event & { currentTarget: HTMLInputElement }} event */
+	function upload(event) {
+		const input = event.currentTarget;
+		const picked = input.files?.[0];
+		input.value = '';
+		if (!picked) return;
+		run('Reading the zip…', async () => {
+			const info = await (await lib()).importZip(new Uint8Array(await picked.arrayBuffer()), cartridge);
+			sel = info.slug;
+			name = info.name;
+			return info.cartridge === cartridge ? `Uploaded ${info.name}.` : `Uploaded ${info.name}, a snapshot of ${info.cartridge}, so it is listed there.`;
+		});
+	}
+
+	/** @param {import('@wwsff/cabinet').SnapshotInfo} row */
+	function pick(row) {
+		sel = row.slug;
+		name = row.name;
+		note = '';
+	}
+
+	const when = (/** @type {number} */ ms) => (ms ? new Date(ms).toLocaleString() : '');
+</script>
+
+<div class="snaps" role="group" aria-label="Snapshots">
+	<div class="bar">
+		<input class="name" bind:value={name} placeholder="Name" aria-label="Snapshot name" />
+		<button type="button" title="Save the machine now as a new snapshot" disabled={!live || busy} onclick={save}>Save</button>
+		<button type="button" title="Load the selected snapshot into this machine" disabled={!sel || !live || busy} onclick={load}>Load</button>
+		<button type="button" title="Rename the selected snapshot to the name in the box" disabled={!sel || busy} onclick={rename}>Rename</button>
+		<button type="button" title="Overwrite the selected snapshot with the machine now" disabled={!sel || !live || busy} onclick={replace}>Replace</button>
+		<button type="button" title="Delete the selected snapshot" disabled={!sel || busy} onclick={remove}>Delete</button>
+		<button type="button" title="Download the selected snapshot as a zip" disabled={!sel || busy} onclick={download}>Download</button>
+		<button type="button" title="Upload a snapshot zip" disabled={busy} onclick={() => file?.click()}>Upload</button>
+		<input bind:this={file} class="file" type="file" accept=".zip,application/zip" onchange={upload} />
+	</div>
+	<p class="note">{where}{note ? ` ${note}` : ''}</p>
+	<ul class="list">
+		{#each rows as row (row.slug)}
+			<li>
+				<button type="button" class={['snap', { on: sel === row.slug }]} aria-pressed={sel === row.slug} onclick={() => pick(row)}>
+					<span class="title">{row.name}</span>
+					<span class="meta">{row.slug} · {when(row.time)} · {row.cycles.toLocaleString()} {unit}</span>
+				</button>
+			</li>
+		{:else}
+			<li class="note">No snapshots of {label} yet.</li>
+		{/each}
+	</ul>
+</div>
+
+<style>
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.4rem;
+	}
+	.name {
+		width: 16em;
+		font: inherit;
+	}
+	.file {
+		display: none;
+	}
+	.note {
+		margin: 0.3rem 0;
+		opacity: 0.8;
+		font-family: system-ui, sans-serif;
+	}
+	.list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		max-height: 14em;
+		overflow-y: auto;
+	}
+	.snap {
+		display: flex;
+		gap: 1em;
+		align-items: baseline;
+		width: 100%;
+		text-align: left;
+		font: inherit;
+		background: none;
+		color: inherit;
+		border: 1px solid transparent;
+		padding: 0.15rem 0.3rem;
+		cursor: pointer;
+	}
+	.snap.on {
+		border-color: currentColor;
+	}
+	.title {
+		font-weight: bold;
+	}
+	.meta {
+		opacity: 0.7;
+	}
+</style>

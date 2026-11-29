@@ -635,6 +635,14 @@ just after its first disk write, which comes up to `IN OPERATION` the same, with
 blocks written; and TOPS-10 saved with the date typed but not yet read. Leaving the queue out
 of a load fails all of them; leaving out the RP10's sector buffer fails the ITS one.
 
+On the page, the Snapshots node asks the worker between slices (`its-worker.js`): it adds
+`page/worker.json` (the system, the packs' names, whether ITS is up) and the page adds
+`page/console.json` (the paper). A load goes only onto the same system on the same packs, drops
+the boot script, and puts the paper back. An ITS snapshot after logging in is core's 8 MB and
+about 3 MB of written blocks; its zip, with the big files deflated, is under 1 MB. ITS prints
+`ITS revived!` after a load, as it does whenever its clock jumps: the date it reads from the
+PD clock is the real one.
+
 ## Floating point is a dimension
 
 The KA10's floating point is integer work in the hardware: a sign, an 8-bit excess-128

@@ -30,7 +30,12 @@
 // Jobs: every JOBS_MS, read out of core: on ITS as PEEK reads them (ka10/its-jobs.ts), posted as
 // { type: 'jobs', jobs, trees }; on TOPS-10 as SYSTAT reads them through GETTAB's tables
 // (ka10/tops10-jobs.ts), posted as { type: 'jobs10', jobs }; each when anything but a PC changed.
-import { ItsMachine, Tops10Machine, itsJobTable, itsJobs, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs } from '@wwsff/cabinet/ka10';
+//
+// Snapshots, between slices: save ({ n }) answers saved ({ n, cycles, files }), the machine's
+// snapshot directory (ka10/snapshot.ts) with PAGE_FILE beside it; load ({ n, files }) puts one
+// back into the machine running, which must be the same system on the same packs, and answers
+// loaded ({ n }). Either answers snapError ({ n, message }) instead.
+import { ItsMachine, MemoryStore, Tops10Machine, itsJobTable, itsJobs, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs } from '@wwsff/cabinet/ka10';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
@@ -43,6 +48,9 @@ const CYLINDER = 200;
 /** The KA10's user-mode flag (USER in ka10/defs.ts), and what a user PC is keyed above. */
 const USER = 0o200;
 const USER_KEY = 0o1000000;
+
+/** What the worker knows about a snapshot that the machine doesn't. */
+const PAGE_FILE = 'page/worker.json';
 
 /** @typedef {{ keys?: string, wait?: string, prompt?: string, idle?: number, phase?: string }} Step */
 
@@ -203,6 +211,12 @@ let jobTable10 = null;
 let onTops10 = false;
 let jobsAt = 0;
 let jobsKey = '';
+/** What `start` booted, and the packs' file names: a snapshot loads only onto the same. */
+let system = '';
+/** @type {string[]} */
+let packNames = [];
+/** The packs are fetched and attached, and the machine is booted: a snapshot can be saved or loaded. */
+let ready = false;
 
 /** @param {Record<string, unknown>} msg */
 const post = (msg) => postMessage(msg);
@@ -382,7 +396,50 @@ async function begin(start) {
 	steps = start.steps;
 	lastActive = performance.now();
 	lastStatsWall = performance.now();
+	system = start.boot;
+	packNames = packs.map((p) => p.url.slice(p.url.lastIndexOf('/') + 1));
+	ready = true;
 	slice();
+}
+
+/** @param {number} n */
+function saveSnapshot(n) {
+	if (!m || !ready) throw new Error('The machine is still starting.');
+	const store = new MemoryStore();
+	m.saveSnapshot(store, system);
+	store.put(PAGE_FILE, JSON.stringify({ system, packs: packNames, up }));
+	const files = [...store.files];
+	postMessage({ type: 'saved', n, cycles: m.cycles, files }, files.map(([, bytes]) => bytes.buffer));
+}
+
+/** @param {number} n @param {[string, Uint8Array][]} files */
+function loadSnapshot(n, files) {
+	if (!m || !ready) throw new Error('The machine is still starting.');
+	const store = new MemoryStore();
+	for (const [path, bytes] of files) store.put(path, bytes);
+	const page = store.has(PAGE_FILE) ? JSON.parse(store.text(PAGE_FILE)) : {};
+	if (page.system && page.system !== system) throw new Error(`This snapshot is of ${page.system}; this page is running ${system}.`);
+	if (Array.isArray(page.packs) && page.packs.join() !== packNames.join()) throw new Error(`This snapshot was taken on other packs: ${page.packs.join(', ')}.`);
+	m.loadSnapshot(store);
+	m.cpu.SW = switches;
+	steps = [];
+	stepStarted = false;
+	since = out = tail = '';
+	up = !!page.up;
+	symbolsSent = false;
+	sysLogSet = null;
+	jobTable = jobTable10 = null;
+	jobsKey = '';
+	anchor = null;
+	lastActive = performance.now();
+	lastInstructions = m.cpu.instructions;
+	danceFrom(performance.now());
+	post({ type: 'phase', text: '' });
+	post({ type: 'loaded', n, cycles: m.cycles });
+	if (stopped) {
+		stopped = false;
+		slice();
+	}
 }
 
 onmessage = (e) => {
@@ -413,6 +470,13 @@ onmessage = (e) => {
 	} else if (msg.type === 'switches') {
 		switches = Number(msg.word) || 0;
 		if (m) m.cpu.SW = switches;
+	} else if (msg.type === 'save' || msg.type === 'load') {
+		try {
+			if (msg.type === 'save') saveSnapshot(msg.n);
+			else loadSnapshot(msg.n, msg.files);
+		} catch (err) {
+			post({ type: 'snapError', n: msg.n, message: err instanceof Error ? err.message : String(err) });
+		}
 	} else if (msg.type === 'peek' && m) {
 		const cpu = m.cpu;
 		const user = !!msg.user;
