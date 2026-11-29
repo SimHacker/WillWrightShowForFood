@@ -8,6 +8,16 @@ import { CONI, CONO, DATAI, DATAO, FMASK, RMASK } from "./defs.js";
 import type { Unit } from "./events.js";
 import type { Ka10Bus } from "./bus.js";
 
+/**
+ * What a device saves: its registers and buffers, plain enough for YAML, words as octal strings.
+ * Its units' places in the event queue are not here; the machine saves the queue whole.
+ */
+export type Ka10DeviceState = Record<string, unknown>;
+
+const num = (v: unknown, or = 0): number => (typeof v === "number" ? v : or);
+const nums = (v: unknown): number[] => (Array.isArray(v) ? v.filter((x): x is number => typeof x === "number") : []);
+const octal = (v: unknown): bigint => (typeof v === "string" && v !== "" ? BigInt(`0o${v}`) : 0n);
+
 // ---- console teletype, device 120 ------------------------------------------
 
 const TEL_RDY = 0o10;
@@ -43,6 +53,20 @@ export class Cty {
 
 	get typeahead(): number {
 		return this.keys.length;
+	}
+
+	state(): Ka10DeviceState {
+		return { oStatus: this.oStatus, oData: this.oData, oPia: this.oPia, iStatus: this.iStatus, iData: this.iData, keys: [...this.keys], wait: this.wait };
+	}
+
+	setState(s: Ka10DeviceState): void {
+		this.oStatus = num(s.oStatus);
+		this.oData = num(s.oData);
+		this.oPia = num(s.oPia);
+		this.iStatus = num(s.iStatus);
+		this.iData = num(s.iData);
+		this.keys.splice(0, this.keys.length, ...nums(s.keys));
+		this.wait = num(s.wait, this.wait);
 	}
 
 	private io(dev: number, data: bigint): bigint {
@@ -169,6 +193,27 @@ export class Tk10 {
 		return this.lines[line]!.keys.length;
 	}
 
+	/** The lines' `txNext` and `rxNext` are times on the event queue's clock, saved with it. */
+	state(): Ka10DeviceState {
+		return { status: this.status, scan: this.scan, interval: this.interval, lines: this.lines.map((l) => ({ ...l, keys: [...l.keys] })) };
+	}
+
+	setState(s: Ka10DeviceState): void {
+		this.status = num(s.status);
+		this.scan = num(s.scan);
+		this.interval = num(s.interval, this.interval);
+		const saved = Array.isArray(s.lines) ? (s.lines as Record<string, unknown>[]) : [];
+		this.lines.forEach((l, i) => {
+			const v = saved[i] ?? {};
+			l.conn = v.conn === true;
+			l.keys = nums(v.keys);
+			l.txdone = v.txdone === true;
+			l.txNext = num(v.txNext);
+			l.rxNext = num(v.rxNext);
+			l.charTicks = num(v.charTicks);
+		});
+	}
+
 	private get port(): number {
 		return (this.status & TK10_TYO) >> 12;
 	}
@@ -284,6 +329,27 @@ export class PaperTape {
 		this.tape = tape;
 		this.pos = 0;
 		this.rStatus |= TAPE_PR;
+	}
+
+	/** The tape in the reader, saved beside the state. */
+	get mounted(): Uint8Array | undefined {
+		return this.tape;
+	}
+
+	state(): Ka10DeviceState {
+		return { rStatus: this.rStatus, rChr: this.rChr, rChl: this.rChl, pos: this.pos, pStatus: this.pStatus, pChr: this.pChr, punched: [...this.punched], wait: this.wait };
+	}
+
+	setState(s: Ka10DeviceState, tape: Uint8Array | undefined): void {
+		this.tape = tape;
+		this.rStatus = num(s.rStatus);
+		this.rChr = num(s.rChr);
+		this.rChl = num(s.rChl);
+		this.pos = num(s.pos);
+		this.pStatus = num(s.pStatus);
+		this.pChr = num(s.pChr);
+		this.punched.splice(0, this.punched.length, ...nums(s.punched));
+		this.wait = num(s.wait, this.wait);
 	}
 
 	/** SIMH's ptr_boot: load the RIM10 loader at the front of the tape, then start the reader. */
@@ -462,6 +528,19 @@ export class Df10 {
 		this.status = 0;
 	}
 
+	state(): Ka10DeviceState {
+		return { status: this.status, cia: this.cia, ccw: this.ccw, wcr: this.wcr, cda: this.cda, buf: this.buf.toString(8) };
+	}
+
+	setState(s: Ka10DeviceState): void {
+		this.status = num(s.status);
+		this.cia = num(s.cia);
+		this.ccw = num(s.ccw);
+		this.wcr = num(s.wcr);
+		this.cda = num(s.cda);
+		this.buf = octal(s.buf);
+	}
+
 	setirq(): void {
 		this.status |= PI_ENABLE;
 		this.cpu.setInterrupt(this.devnum, this.status);
@@ -592,6 +671,33 @@ export class MemoryPack implements BlockStore {
 	}
 }
 
+/**
+ * A pack that keeps what the machine writes apart from what it was given, by block. A snapshot
+ * saves only those blocks, and loading one puts them back over the same pack.
+ */
+export interface WrittenPack extends BlockStore {
+	readonly dirty: Map<number, BigUint64Array>;
+}
+
+export const isWrittenPack = (p: BlockStore | undefined): p is WrittenPack => !!p && (p as Partial<WrittenPack>).dirty instanceof Map;
+
+/** A pack over another, read-only one: writes land in `dirty`. */
+export class OverlayPack implements WrittenPack {
+	readonly dirty = new Map<number, BigUint64Array>();
+
+	constructor(private readonly under: BlockStore) {}
+
+	read(block: number, into: BigUint64Array): void {
+		const kept = this.dirty.get(block);
+		if (kept) into.set(kept);
+		else this.under.read(block, into);
+	}
+
+	write(block: number, from: BigUint64Array): void {
+		this.dirty.set(block, BigUint64Array.from(from));
+	}
+}
+
 const RP_NUMWD = 128;
 const DP_DEVNUM = 0o250;
 const NUM_UNITS_DP = 8;
@@ -683,6 +789,40 @@ export class Rp10 {
 			for (const w of this.buf) this.cpu.deposit(addr++, w);
 		}
 		this.cpu.PC = top;
+	}
+
+	/** The packs themselves are not here: they stay attached, and a snapshot saves their written blocks. */
+	state(): Ka10DeviceState {
+		return {
+			cur: this.cur,
+			sectCount: this.sectCount,
+			writeHeaders: this.writeHeaders,
+			reads: this.reads,
+			writes: this.writes,
+			buf: Array.from(this.buf, (w) => w.toString(8)),
+			df10: this.df10.state(),
+			units: this.units.map((u) => ({ CUR_CYL: u.CUR_CYL, DATAPTR: u.DATAPTR, UFLAGS: u.UFLAGS, STATUS: u.STATUS, hwmark: u.hwmark })),
+		};
+	}
+
+	setState(s: Ka10DeviceState): void {
+		this.cur = num(s.cur);
+		this.sectCount = num(s.sectCount);
+		this.writeHeaders = s.writeHeaders === true;
+		this.reads = num(s.reads);
+		this.writes = num(s.writes);
+		const buf = Array.isArray(s.buf) ? s.buf : [];
+		for (let i = 0; i < RP_NUMWD; i++) this.buf[i] = octal(buf[i]);
+		this.df10.setState((s.df10 ?? {}) as Ka10DeviceState);
+		const saved = Array.isArray(s.units) ? (s.units as Record<string, unknown>[]) : [];
+		this.units.forEach((u, i) => {
+			const v = saved[i] ?? {};
+			u.CUR_CYL = num(v.CUR_CYL);
+			u.DATAPTR = num(v.DATAPTR);
+			u.UFLAGS = num(v.UFLAGS);
+			u.STATUS = num(v.STATUS);
+			u.hwmark = num(v.hwmark, EMPTY);
+		});
 	}
 
 	private reset(): void {
@@ -980,6 +1120,14 @@ export class PdClock {
 		private readonly now: () => Date = () => new Date(),
 	) {
 		cpu.attachDevice(PD_DEVNUM, (dev, data) => this.io(dev, data));
+	}
+
+	state(): Ka10DeviceState {
+		return { pia: this.pia };
+	}
+
+	setState(s: Ka10DeviceState): void {
+		this.pia = num(s.pia);
 	}
 
 	/** Sixtieths of a second since the start of the year, local time. */

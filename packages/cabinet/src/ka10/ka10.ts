@@ -91,7 +91,7 @@ const STATE_NUMBERS = [
 	"xct_flag", "pi_vect", "page_enable", "ac_stack", "pag_reload", "fault_data", "mpx_enable",
 	"dbr1", "dbr2", "dbr3", "jpc", "age", "fault_addr", "qua_time", "maoff",
 	"f_load_pc", "f_inst_fetch", "f_pc_inh", "pi_rq", "pi_ov", "one_p_arm", "IA", "nrf",
-	"fxu_hold_set", "flag1", "flag3", "f",
+	"fxu_hold_set", "flag1", "flag3", "f", "MI_flag",
 ] as const;
 
 /**

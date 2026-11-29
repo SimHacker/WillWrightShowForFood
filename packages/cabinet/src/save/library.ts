@@ -6,7 +6,13 @@ import { MemoryStore } from "./store.js";
 import { toYaml } from "./yaml.js";
 import { packZip, unpackZip } from "./zip.js";
 
-/** Named snapshots of one cabinet, kept on a shelf and passed around as a zip. */
+/** What a library keeps: a cabinet, or a machine that writes and reads its own snapshot directory. */
+export type Snapshottable = Cabinet | { readonly cycles: number; saveSnapshot(store: MemoryStore, id: string): void; loadSnapshot(store: MemoryStore): void };
+
+const saveTo = (store: MemoryStore, box: Snapshottable, id: string): void => (box instanceof Cabinet ? saveCabinet(store, box, id) : box.saveSnapshot(store, id));
+const loadFrom = (store: MemoryStore, box: Snapshottable): void => (box instanceof Cabinet ? loadCabinet(store, box) : box.loadSnapshot(store));
+
+/** Named snapshots of one machine, kept on a shelf and passed around as a zip. */
 export class SnapshotLibrary {
 	constructor(private readonly shelf: SnapshotShelf) {}
 
@@ -29,11 +35,11 @@ export class SnapshotLibrary {
 	}
 
 	/** Pause the cabinet first. The name becomes the slug, with a number if that slug is taken. */
-	async create(box: Cabinet, opts: { name: string; cartridge: string }): Promise<SnapshotInfo> {
+	async create(box: Snapshottable, opts: { name: string; cartridge: string }): Promise<SnapshotInfo> {
 		const name = opts.name.trim() || "snapshot";
 		const slug = await this.freshSlug(slugify(name));
 		const store = new MemoryStore();
-		saveCabinet(store, box, slug);
+		saveTo(store, box, slug);
 		const info: SnapshotInfo = { slug, name, cartridge: opts.cartridge, time: Date.now(), cycles: box.cycles };
 		stamp(store, info);
 		await this.shelf.write(slug, store);
@@ -41,10 +47,10 @@ export class SnapshotLibrary {
 	}
 
 	/** The same name and slug, the machine as it is now. */
-	async replace(slug: string, box: Cabinet): Promise<SnapshotInfo> {
+	async replace(slug: string, box: Snapshottable): Promise<SnapshotInfo> {
 		const prev = await this.info(slug);
 		const store = new MemoryStore();
-		saveCabinet(store, box, slug);
+		saveTo(store, box, slug);
 		const info: SnapshotInfo = { ...prev, time: Date.now(), cycles: box.cycles };
 		stamp(store, info);
 		await this.shelf.write(slug, store);
@@ -69,9 +75,9 @@ export class SnapshotLibrary {
 	}
 
 	/** Load into a cabinet that already has the same devices. */
-	async load(slug: string, box: Cabinet): Promise<SnapshotInfo> {
+	async load(slug: string, box: Snapshottable): Promise<SnapshotInfo> {
 		const store = await this.shelf.read(slug);
-		loadCabinet(store, box);
+		loadFrom(store, box);
 		return readInfo(store, slug);
 	}
 

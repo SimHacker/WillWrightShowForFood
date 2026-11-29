@@ -153,7 +153,7 @@ export { char342, pdp7TmDeck, tm340Record, PCOMP_TM_HEADER, TM340_HOME, TM340_WI
 export type { Pdp7TmDeckOpts } from "./tm340.js";
 export { MemoryStore } from "./save/store.js";
 export { saveCabinet, loadCabinet } from "./save/cabinet.js";
-export { SnapshotLibrary, slugify } from "./save/library.js";
+export { SnapshotLibrary, type Snapshottable, slugify } from "./save/library.js";
 export { ByteShelf, DirectoryShelf, MemoryShelf, openOpfsShelf } from "./save/shelf.js";
 export type { DirHandle, FileHandle, SnapshotInfo, SnapshotShelf } from "./save/shelf.js";
 export { packZip, unpackZip } from "./save/zip.js";

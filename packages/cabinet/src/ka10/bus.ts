@@ -4,7 +4,7 @@
  * SIMH port, the halves switch, and the Korz rungs. A device never imports a CPU.
  */
 import type { DevIo } from "./defs.js";
-import type { Events } from "./events.js";
+import type { Events, Unit } from "./events.js";
 import type { Ka10State, Stop } from "./ka10.js";
 
 export interface Ka10Bus {
@@ -42,6 +42,9 @@ export interface Ka10Rung extends Ka10Bus {
 	step(n?: number): Stop;
 	setHistory(n: number): void;
 	showHistory(count?: number): string[];
+	/** The processor's own units on the event queue: the clock and ITS's quantum timer. */
+	readonly rtc: Unit;
+	readonly qua: Unit;
 	state(): Ka10State;
 	setState(s: Ka10State): void;
 	/** A word as ITS (exec) or the running job (user) sees it, changing nothing; null where no page is (the halves rung has it). */

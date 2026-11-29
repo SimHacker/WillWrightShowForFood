@@ -67,6 +67,27 @@ export class Events {
 		return this.queue.map((u) => `${u.name}@${u.due! - this.now}`);
 	}
 
+	/** The queue in order, each unit by name with its ticks left: ties keep their order. */
+	save(): [string, number][] {
+		return this.queue.map((u) => [u.name, u.due! - this.now]);
+	}
+
+	/** Put back a saved queue at `now`, finding each unit by name among `units`; any other unit waits no more. */
+	restore(now: number, saved: readonly (readonly [string, number])[], units: Iterable<Unit>): void {
+		const byName = new Map<string, Unit>();
+		for (const u of units) byName.set(u.name, u);
+		for (const u of this.queue) u.due = undefined;
+		this.queue = [];
+		this.now = now;
+		for (const [name, left] of saved) {
+			const u = byName.get(name);
+			if (!u) throw new Error(`the saved event queue has a unit ${name} this machine doesn't`);
+			u.due = now + left;
+			this.queue.push(u);
+		}
+		this.next = this.queue[0]?.due ?? Infinity;
+	}
+
 	private insert(u: Unit, due: number): void {
 		u.due = due;
 		let i = this.queue.length;

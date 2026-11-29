@@ -3,6 +3,8 @@ import { Cty, Rp10 } from "./devices.js";
 import { Ka10Halves } from "./halves.js";
 import type { RungName } from "./its.js";
 import { Ka10 } from "./ka10.js";
+import type { MemoryStore } from "../save/store.js";
+import { type Ka10Box, loadKa10, saveKa10 } from "./snapshot.js";
 
 /**
  * TOPS-10 6.03 as SIMH's `pdp10-ka` runs it (packages/cabinet/tops10/run.ini): a 256K KA10
@@ -29,5 +31,24 @@ export class Tops10Machine {
 	boot(): void {
 		this.cpu.reset();
 		this.dp.boot(0);
+	}
+
+	get cycles(): number {
+		return this.cpu.instructions;
+	}
+
+	private get box(): Ka10Box {
+		const { cpu, cty, dp } = this;
+		return { machine: "tops10", cpu, devices: { cty, dp }, dp, units: [cpu.rtc, cpu.qua, cty.out, cty.inp, ...dp.units] };
+	}
+
+	/** Between runs. The packs must keep their writes apart (`WrittenPack`). */
+	saveSnapshot(store: MemoryStore, id = "tops10"): void {
+		saveKa10(store, this.box, id);
+	}
+
+	/** Into a machine with the same packs attached. */
+	loadSnapshot(store: MemoryStore): void {
+		loadKa10(store, this.box);
 	}
 }

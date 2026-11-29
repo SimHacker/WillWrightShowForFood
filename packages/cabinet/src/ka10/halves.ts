@@ -778,6 +778,10 @@ export class Ka10Halves {
 		s.u_tlb = Array.from(this.u_tlb);
 		s.rtc = this.events.timeLeft(this.rtc);
 		s.qua = this.events.isActive(this.qua) ? this.events.timeLeft(this.qua) : -1;
+		s.userInstructions = this.userInstructions;
+		s.uuos = Array.from(this.uuos);
+		s.interrupts = Array.from(this.interrupts);
+		s.coprocessed = Array.from(this.coprocessed);
 		return s;
 	}
 
@@ -790,6 +794,10 @@ export class Ka10Halves {
 		nums(s.dev_irq).forEach((v, i) => (this.dev_irq[i] = v));
 		nums(s.e_tlb).forEach((v, i) => (this.e_tlb[i] = v));
 		nums(s.u_tlb).forEach((v, i) => (this.u_tlb[i] = v));
+		nums(s.uuos).forEach((v, i) => (this.uuos[i] = v));
+		nums(s.interrupts).forEach((v, i) => (this.interrupts[i] = v));
+		nums(s.coprocessed).forEach((v, i) => (this.coprocessed[i] = v));
+		if (typeof s.userInstructions === "number") this.userInstructions = s.userInstructions;
 		if (typeof s.now === "number") this.events.now = s.now;
 		if (typeof s.instructions === "number") this.instructions = s.instructions;
 		this.events.cancel(this.rtc);
@@ -2567,5 +2575,5 @@ const STATE_NUMBERS = [
 	"xct_flag", "pi_vect", "page_enable", "ac_stack", "pag_reload", "fault_data", "mpx_enable",
 	"dbr1", "dbr2", "dbr3", "jpc", "age", "fault_addr", "qua_time", "maoff",
 	"f_load_pc", "f_inst_fetch", "f_pc_inh", "pi_rq", "pi_ov", "one_p_arm", "IA", "nrf",
-	"fxu_hold_set", "flag1", "flag3", "f",
+	"fxu_hold_set", "flag1", "flag3", "f", "MI_flag",
 ] as const;

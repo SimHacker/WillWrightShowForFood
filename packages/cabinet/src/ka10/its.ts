@@ -2,6 +2,8 @@ import type { Ka10Rung } from "./bus.js";
 import { Cty, PaperTape, PdClock, Rp10, Tk10 } from "./devices.js";
 import { Ka10Halves } from "./halves.js";
 import { Ka10 } from "./ka10.js";
+import type { MemoryStore } from "../save/store.js";
+import { type Ka10Box, loadKa10, saveKa10 } from "./snapshot.js";
 
 /** Which engine steps the processor: SIMH's code ported, or the hand-written halves. */
 export type RungName = "simh" | "halves";
@@ -42,5 +44,24 @@ export class ItsMachine {
 	bootPtr(): void {
 		this.cpu.reset();
 		this.pt.boot();
+	}
+
+	get cycles(): number {
+		return this.cpu.instructions;
+	}
+
+	private get box(): Ka10Box {
+		const { cpu, cty, pt, dp, pd, tk } = this;
+		return { machine: "its", cpu, devices: { cty, tk10: tk, dp, pd }, dp, pt, units: [cpu.rtc, cpu.qua, cty.out, cty.inp, tk.unit, pt.reader, pt.punch, ...dp.units, pd.unit] };
+	}
+
+	/** Between runs. The packs must keep their writes apart (`WrittenPack`). */
+	saveSnapshot(store: MemoryStore, id = "its"): void {
+		saveKa10(store, this.box, id);
+	}
+
+	/** Into a machine with the same packs attached. */
+	loadSnapshot(store: MemoryStore): void {
+		loadKa10(store, this.box);
 	}
 }

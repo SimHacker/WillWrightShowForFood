@@ -606,6 +606,35 @@ factors `2^64-1` as `3 5 17 257 641 65537 6700417` with nothing handed over (`[c
 none]` in `ka10-its.mjs`; that session needs `--seconds` past the default 120). The coprocessor
 now runs only floating point, and only with no floating unit plugged in (`float: undefined`).
 
+## Snapshots
+
+`ItsMachine` and `Tops10Machine` save themselves between runs into the same directory of
+files a PDP-7 snapshot is (`src/ka10/snapshot.ts`), so the snapshot library, its shelves and
+its zips carry them unchanged:
+
+| File | What it holds |
+| --- | --- |
+| `SNAPSHOT.yml` | `requires: { cpu: ka10, machine: its or tops10, memWords }`, and `cycles`, the instructions run |
+| `cpus/ka10/state.yml`, `core.bin` | the processor's state as `state()` gives it, and core, one little-endian uint64 a word |
+| `events.yml` | the event queue in order, each unit by name with its ticks left |
+| `devices/<name>/state.yml` | each device's registers and buffers: `cty`, `tk10`, `ptr`, `dp` (with its DF10), `pd` |
+| `devices/ptr/tape.bin` | the tape in the reader |
+| `packs/dpa<n>/written.yml`, `.bin` | the blocks written to each pack, by number |
+
+A device's `setState` never touches the queue; loading puts the queue back whole, unit by
+unit, in the order it was saved, so two units due at the same tick still fire in the same order.
+The packs themselves aren't saved: loading wants the same packs attached, each one a
+`WrittenPack`, which keeps the machine's writes apart from what it was given (`OverlayPack` over
+a read-only pack; the page's range-fetched packs already did). The saved state picked up
+`MI_flag`, which neither rung saved before, and the halves rung's dance counters.
+
+The tests (`snapshot.test.ts`) save a running machine, load it into a fresh one and run both in
+lockstep, core compared, then run on and compare what they typed: a small program on each rung,
+through a zip; a halves snapshot loaded into the SIMH port; ITS saved in the middle of its boot,
+just after its first disk write, which comes up to `IN OPERATION` the same, with the same
+blocks written; and TOPS-10 saved with the date typed but not yet read. Leaving the queue out
+of a load fails all of them; leaving out the RP10's sector buffer fails the ITS one.
+
 ## Floating point is a dimension
 
 The KA10's floating point is integer work in the hardware: a sign, an 8-bit excess-128
