@@ -222,7 +222,6 @@
 	<ul class="disks" style:--drives={drives.length} aria-label="{app.title}'s disks">
 		{#each Object.entries(app.disks) as [id, d] (id)}
 			<li>
-				<span class="label">{d.label}</span>
 				{#each drives as drive (drive)}
 					<button
 						class={{ on: inDrive(id, drive) }}
@@ -232,6 +231,7 @@
 						onclick={() => insert(id, drive)}>Drive {drive + 1}</button
 					>
 				{/each}
+				<span class="label" title={d.label}>{d.label}</span>
 			</li>
 		{/each}
 	</ul>
@@ -278,15 +278,28 @@
 	}
 	.disks {
 		display: grid;
-		grid-template-columns: max-content repeat(var(--drives), auto);
+		grid-template-columns: repeat(var(--drives), max-content) minmax(0, 1fr);
+		grid-auto-rows: 2.6em;
 		gap: 0.2rem 0.4rem;
-		align-items: baseline;
+		align-items: center;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.disks li {
 		display: contents;
+	}
+	.disks button {
+		white-space: nowrap;
+	}
+	/* Two lines at most, so a long name wraps in its row instead of widening the list. */
+	.disks .label {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
+		line-height: 1.25;
 	}
 	button.on {
 		background: #cfc;
