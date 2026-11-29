@@ -770,6 +770,43 @@ instructions. Booting and logging in, programs run 1.4% of the instructions; a `
 entry's `runs`, or `?seed=` in the address), as the PDP-7's 18 are six. ITS reads them only for a
 program that asks, with `.RDSW` (`.OPER 20`), so they twist the music without changing the system.
 
+### The worker, and what it costs
+
+The KA10 has run in a worker since it first ran on the page (130be76f, 27 Nov 2026), for two
+reasons. The RP10 reads a block inside an instruction, and a chunk not yet fetched is fetched then
+with a synchronous request, which a worker may make and the page's thread should not. And ITS
+flat out would hold the page's thread; the worker runs it in 25 ms slices and posts what it says.
+
+What the page knows of the machine is what the worker posts: output, the phase, stats every
+500 ms, the dance's summary every 100 ms while it is on, and the words the memory node asks for
+with `peek`. Each crossing is a message, about a frame late. So:
+
+- **Per-instruction hooks reach the page only as summaries.** A Korz hook on the KA10's sea (not
+  built) runs in the worker beside the machine and posts what it finds, as the dance's counters
+  do. A hook that stops the machine for a person is a message and a pause.
+- **Sound is a frame behind.** Web Audio is not in workers, so the bell, the interrupts voice and
+  the dance's notes are events the page plays when they arrive. Sound made from the instruction
+  stream itself, sample by sample (an AM radio beside the CPU), needs the worker to post sample
+  buffers the page plays a little late ([AM-RADIO.md](AM-RADIO.md)).
+- **No live view of core.** The memory node sees a snapshot per `peek`. A `SharedArrayBuffer`
+  would give the page and an audio worklet core, the registers and the counters live, but it needs
+  COOP/COEP headers that make the site cross-origin isolated, which breaks embedding other sites
+  (the video pop-ups); [WEB-BENCH.md](WEB-BENCH.md) and [DESIGN.md](DESIGN.md) keep to messages
+  until one thread stops being enough.
+
+**Planned: a switch, and measurements.** The worker stays the default. A toolbar switch runs the
+same machine on the page's thread instead, as the PDP-7 runs: the packs' chunks fetched with
+`await` before the boot needs them (warm.json's list, then on a miss the run pauses, fetches and
+goes on, in place of the synchronous request), runs in slices short enough that the page keeps
+its frame rate, and the hooks, the voice and the memory node reading the machine directly. Then
+measure both ways on the same boot and the same program, and write the numbers here:
+
+- instructions a second, flat out and at a KA10's pace;
+- the page's frame time and dropped frames while ITS is busy, and while scrolling or typing;
+- time from a key to its echo;
+- the delay from an event to its sound;
+- the boot's time to DDT's star, and the bytes fetched.
+
 ### The console: paper, glass or a display
 
 The console prints on paper, on a glass screen or on a display (Console, in the outline). ITS's TCTYP knows
