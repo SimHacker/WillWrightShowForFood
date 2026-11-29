@@ -871,9 +871,10 @@ bottom: return, line feed, backspace and tab, nothing addressed. Both views shar
 prints, less the echo of what was typed, goes to an `aria-live` region when it pauses, and with
 Speak on it is read aloud in the chosen voice.
 
-As a display the page types `:tctyp imlac height 24 width 79` (an Imlac: cursor addressing,
-lowercase, insert and delete of lines and characters; `width 79` because ITS keeps the last of
-the 80 columns for the `!` at a continued line). ITS then sends its display codes, and
+As a display the page types `:tctyp imlac height 24 width 79 scroll scrlcount 1` (an Imlac:
+cursor addressing, lowercase, insert and delete of lines and characters; `width 79` because ITS
+keeps the last of the 80 columns for the `!` at a continued line), and then Control-L, so DDT
+clears the screen and ITS's cursor and the page's both start at the top. ITS then sends its display codes, and
 `ItsDisplay` (`src/ka10/its-display.ts`) draws them on an 80 by 24 screen: on a 7-bit line each
 code above 0176 arrives as 0177 and then the code less 0176, and the arguments of `%TDMOV`,
 `%TDMV0` and `%TDMV1` have 1 added (`SYSDOC; ITSTTY` K/1). It handles cursor moves, the clears
@@ -883,13 +884,23 @@ with `%TPORS` asks for (Timlac does, Imlac does not). The voice, the dance and t
 characters drawn, with a space for each move. Lines that leave the top, by a scroll or a clear,
 are kept, and Copy gives them with the screen.
 
-ITS runs a display in wrap mode: at the bottom it moves back to the top line and clears it, so a
-long listing stops at `--More--` and the next screenful starts at the top. Checked on the page:
-`:listf sys;` a screenful at a time, and EMACS (version 163) with its mode line on row 20, typing,
+ITS runs a display in wrap mode unless told `scroll`: at the bottom it moves back to the top line
+and clears it, so a game's newest lines land above its oldest and the bottom of the screen looks
+stuck. In scroll mode a `%TDCRL` on the bottom line rolls the screen up `TTYROL` lines. An Imlac's
+`TTYROL` is 10 (`SYSENG; TCTYP`), `ItsDisplay` rolls one, and with the two apart ITS puts the
+cursor nine lines above the page's, so Zork's rubout erased a letter on the wrong line;
+`scrlcount 1` makes them agree. Without the Control-L, ITS counts the rows the printing boot left
+while the page's screen has scrolled past them, and `:create`'s prompt, which moves the cursor
+itself, wrote over an earlier line. Checked on the page: Zork scrolling a line at a time with
+rubouts erasing after the screen has filled, `:listf sys;` a screenful at a time with Space for
+more and Rubout to stop, and EMACS (version 163) with its mode line on row 20, typing,
 Control-P, Control-A and Control-K, and Control-X Control-C back to DDT. Not done: `^\` typed by the
-person is not doubled, Meta is not sent as `^\ B x`, the screen does not change size, and
-`:tctyp scroll` (ITS then expects the terminal to scroll `TTYROL` lines at the bottom) is not
-checked. The CTY passes 0177 through (`devices.ts` keeps seven bits and drops only NUL).
+person is not doubled, Meta is not sent as `^\ B x`, and the screen does not change size. The CTY
+passes 0177 through (`devices.ts` keeps seven bits and drops only NUL).
+
+On paper and glass, Zork's MDL echoes a rubout as a backslash and the character taken back
+(`lookx\x`), as it does on any terminal it can't move the cursor on, `:tctyp glass` or not; the
+command it reads is the corrected one.
 
 ### The jobs, read out of core
 

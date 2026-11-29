@@ -176,7 +176,7 @@ export const PROGRAMS = [
 	{
 		id: 'zork',
 		title: 'ZORK',
-		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count.",
+		about: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III. Start at West of House; the way in is round the back. A sentence ends with Return; only the first five letters of a word count. On paper and glass, Rubout prints a backslash and the letter it took back, as MDL does on a terminal that can't move its cursor; on the display it erases the letter.",
 		// The first room: on a display ITS moves the cursor with its own codes, so no Line Feed comes before the >.
 		start: [{ keys: ':zork\r', wait: 'West of House' }],
 		// YES/NO (LCF; UTIL) throws away what was typed ahead, after the question prints, and then reads a line.

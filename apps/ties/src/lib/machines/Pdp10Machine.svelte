@@ -226,7 +226,7 @@
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
 
-	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^easter-eggs$/];
+	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^easter-eggs$/];
 	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
 	/** @type {HTMLElement | undefined} */
@@ -905,7 +905,8 @@
 			ITS knows its console as a printing terminal. On glass the page tells it <code>:tctyp glass</code>, so rubouts erase and a long listing stops at
 			--More-- for each screenful of 24 lines: Space for more, Rubout to stop. As a display the page tells it <code>{TCTYP.display}</code>, a software
 			terminal: ITS sends its own display codes, to move the cursor, clear, and insert and delete lines and characters, and the page draws them on an 80 by
-			24 screen, as a SUPDUP terminal does. Screen editors work there, and a listing starts again at the top after --More--. The baud rate is the console's own, on this page's clock: ITS sends at the
+			24 screen, as a SUPDUP terminal does. Screen editors work there, the screen scrolls a line at a time at the bottom, and a long listing stops at
+			--More--. The baud rate is the console's own, on this page's clock: ITS sends at the
 			KA10's speed and what it sent ahead waits to print. What prints is announced to screen readers, and with Speak on it is read aloud.
 		</p>
 	</Outline>

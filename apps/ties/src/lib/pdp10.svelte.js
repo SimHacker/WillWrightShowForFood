@@ -115,10 +115,23 @@ const FIRST_BAUD = 9600;
 export const VIEWS = /** @type {{ id: View, label: string, title: string }[]} */ ([
 	{ id: 'paper', label: 'Paper', title: 'A printing teletype: everything printed stays on the paper, to scroll back through' },
 	{ id: 'glass', label: 'Glass', title: 'A glass teletype: 24 lines on a screen, scrolling; ITS erases rubouts and stops at --More-- for each screenful' },
-	{ id: 'display', label: 'Display', title: 'A display terminal, 80 by 24, as SUPDUP gives: ITS moves the cursor, clears and inserts lines, and a long listing starts again at the top after --More--' }
+	{ id: 'display', label: 'Display', title: 'A display terminal, 80 by 24, as SUPDUP gives: ITS moves the cursor, clears and inserts lines, scrolls at the bottom, and stops a long listing at --More--' }
 ]);
-/** What tells ITS the console is each view. `width 79`: ITS keeps the last column for its ! at a wrapped line. */
-export const TCTYP = /** @type {Record<View, string>} */ ({ paper: ':tctyp printing', glass: ':tctyp glass', display: ':tctyp imlac height 24 width 79' });
+/**
+ * What tells ITS the console is each view. `width 79`: ITS keeps the last column for its ! at a
+ * wrapped line. `scroll`: at the bottom ITS sends a new line, which rolls the screen up, rather
+ * than going back to the top, where a game's newest lines would land above its oldest.
+ * `scrlcount 1`: the screen rolls one line, as ItsDisplay does; an Imlac's TTYROL is 10
+ * (SYSENG; TCTYP), and ITS would put the cursor nine lines above where the page has it.
+ */
+export const TCTYP = /** @type {Record<View, string>} */ ({ paper: ':tctyp printing', glass: ':tctyp glass', display: ':tctyp imlac height 24 width 79 scroll scrlcount 1' });
+/**
+ * Control-L after the display's `:tctyp`: DDT clears the screen (%TDCLR, 0177 0022 on the 7-bit
+ * line), so ITS's cursor and the page's both start at the top. Without it ITS counts the rows
+ * the printing boot left, the page's screen has scrolled past them, and a program that moves
+ * the cursor itself, :CREATE's prompt or EMACS, writes on the wrong line.
+ */
+const CLEAR = { keys: '\x0c', wait: '\x12' };
 const DISPLAY = { cols: 80, rows: 24 };
 /** The console's part of a snapshot, beside the worker's files. */
 const CONSOLE_FILE = 'page/console.json';
@@ -268,7 +281,9 @@ class Pdp10 {
 						{ idle: 1 },
 						{ keys: `:login ${login}\r`, wait: 'Happy hacking', phase: `Logging in as ${login.toUpperCase()}` },
 						{ idle: 2 },
-						...(this.view === 'paper' ? [] : [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, { idle: 1 }]),
+						...(this.view === 'paper'
+							? []
+							: [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, ...(this.view === 'display' ? [CLEAR] : []), { idle: 1 }]),
 						...(program?.home ? homeSteps(login) : []),
 						...started
 					];
@@ -432,7 +447,9 @@ class Pdp10 {
 
 	/** Type the `:tctyp` that tells ITS what the console is now; only on ITS, at DDT's star. */
 	tell() {
-		this.type(`${TCTYP[this.view]}\r`);
+		// The Control-L waits for DDT's star: typed ahead, :TCTYP reads it and echoes ^L.
+		this.typeSteps([{ keys: `${TCTYP[this.view]}\r`, wait: '*' }, ...(this.view === 'display' ? [{ keys: CLEAR.keys }] : [])]);
+		this.voice.handOver();
 		this.told = this.view;
 	}
 
