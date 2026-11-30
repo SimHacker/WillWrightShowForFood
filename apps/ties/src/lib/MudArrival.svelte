@@ -2,23 +2,24 @@
 	/**
 	 * Arriving in MUD's Land, as Little Computer People's first disk asks who you are: a card over
 	 * the console when MUD asks "By what name shall I call you?". A name, the persona's sex and a
-	 * password, and the two voices of the cast (CastVoices.svelte), yours and the narrator's, each
-	 * with its speed and pitch to try. Enter gives them to the page, which types each answer as MUD
-	 * asks for it.
+	 * password, and how it sounds (GameSound.svelte): the music, and the two voices of the cast,
+	 * yours and the narrator's, each with its speed and pitch to try. Enter gives them to the
+	 * page, which types each answer as MUD asks for it.
 	 */
 	import { offerName } from './cast.svelte.js';
-	import CastVoices from './CastVoices.svelte';
+	import GameSound from './GameSound.svelte';
 
 	/**
 	 * @type {{
 	 *   cast: import('./cast.svelte.js').Cast,
 	 *   tty: import('./tty-voice.svelte.js').TtyVoice,
+	 *   dance: import('./bus-dance.svelte.js').BusDance,
 	 *   message?: string,
 	 *   onenter: (a: { name: string, sex: string, password: string }) => void,
 	 *   onskip: () => void
 	 * }}
 	 */
-	let { cast, tty, message = '', onenter, onskip } = $props();
+	let { cast, tty, dance, message = '', onenter, onskip } = $props();
 
 	// Offered once as the card opens; editing it here is the card's own business.
 	// svelte-ignore state_referenced_locally
@@ -41,7 +42,7 @@
 
 <form class="arrival" aria-label="Arriving in MUD's Land" onsubmit={submit}>
 	<h2>Who are you?</h2>
-	<p class="lede">MUD asks before it lets you in. You will hear two voices: yours, saying what you type, and the narrator's, telling you what MUD says.</p>
+	<p class="lede">MUD asks before it lets you in. With Speech on you hear two voices: yours, saying what you type, and the narrator's, telling you what MUD says.</p>
 	{#if message}<p class="message" role="alert">{message}</p>{/if}
 	<div class="who">
 		<label>Name <input {@attach focus} bind:value={name} maxlength="10" autocomplete="off" spellcheck="false" placeholder="Letters only" aria-invalid={!!name && !ok} /></label>
@@ -53,11 +54,10 @@
 		<label>Password <input type="password" bind:value={password} maxlength="9" autocomplete="off" placeholder="Optional" aria-describedby="arrival-password" /></label>
 		<span class="small" id="arrival-password">left empty, your name is the password</span>
 	</div>
-	<CastVoices {cast} {name} />
+	<GameSound {dance} {tty} {cast} {name} />
 	<div class="go">
 		<button type="submit" class="enter" disabled={!ok}>Enter the Land</button>
 		<button type="button" onclick={onskip}>I'll type it myself</button>
-		<label class="speak"><input type="checkbox" checked={tty.speak} onchange={(e) => tty.setSpeak(e.currentTarget.checked)} /> Speak aloud</label>
 	</div>
 </form>
 
@@ -119,8 +119,5 @@
 	}
 	.enter {
 		font-weight: 600;
-	}
-	.speak {
-		margin-left: auto;
 	}
 </style>

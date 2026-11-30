@@ -35,6 +35,7 @@
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
 	import MudArrival from '../MudArrival.svelte';
+	import ZorkStart from '../ZorkStart.svelte';
 	import CastVoices from '../CastVoices.svelte';
 	import { Cast } from '../cast.svelte.js';
 
@@ -106,7 +107,18 @@
 		paper?.focus({ preventScroll: true });
 	}
 	const arrival = $derived(mine === 'mud' && !arriving && !skipped && (ask?.id === 'name' || ask?.id === 'retry'));
-	const asked = $derived(arrival ? 'MUD asks who you are: fill in the card, or type it yourself.' : (ask?.say ?? ''));
+	/** Zork's start card put away, for the rest of the visit. */
+	let zorkAway = $state(false);
+	const zorkStart = $derived(mine === 'zork' && !zorkAway);
+	const asked = $derived(
+		arrival ? 'MUD asks who you are: fill in the card, or type it yourself.' : zorkStart ? 'Choose how Zork sounds, then Play Zork.' : (ask?.say ?? '')
+	);
+	/** Put Zork's card away and give the console the keys, and the key typed on the card, if any. @param {KeyboardEvent} [e] */
+	function playZork(e) {
+		zorkAway = true;
+		paper?.focus({ preventScroll: true });
+		if (e) onkeydown(e);
+	}
 
 	$effect(() => {
 		pdp10.voice.cast = playCast;
@@ -1090,6 +1102,7 @@
 			<MudArrival
 				{cast}
 				tty={pdp10.voice}
+				dance={pdp10.dance}
 				message={arrivalMessage}
 				onenter={enter}
 				onskip={() => {
@@ -1097,6 +1110,9 @@
 					paper?.focus({ preventScroll: true });
 				}}
 			/>
+		{/if}
+		{#if zorkStart}
+			<ZorkStart cast={zorkCast} tty={pdp10.voice} dance={pdp10.dance} ready={ask?.id === 'command'} onplay={playZork} />
 		{/if}
 		{#if scene === 'monitor' && !againHidden}
 			<div class="again" role="group" aria-label="MUD is over">
