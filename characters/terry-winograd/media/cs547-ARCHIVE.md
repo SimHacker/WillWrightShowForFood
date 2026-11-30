@@ -4,26 +4,28 @@
 
 **Stanford University, CS Dept., HCI Group, CS547 seminar videorecordings, 1990–2012** (collection [SC1217](https://oac.cdlib.org/findaid/ark:/13030/c82b926h)). Terry Winograd's open, recorded, one-guest-a-week public seminar — the direct forebear of the Repo Show.
 
+- **About 559 seminars** in Stanford's [speaker listing](https://hci.stanford.edu/courses/cs547/past/alphabetical.html), 1990–2010 (last updated 2009; the seminar still runs)
+- **598 recordings of 343 seminars**, 1992–2005, in the SC1217 finding aid (VHS and DVD copies of the same talk count twice)
 - **339 talks** catalogued (VHS/DVD inventory rows collapsed to one per talk)
-- **15+** have a known online scan (Stanford SearchWorks) — a *floor*, not a ceiling: only the ones cross-referenced from Don's 2024 HN post. Many more are likely already scanned; to be dug up after contacting Terry.
-- **25** were given by people who are WillWrightShowForFood characters
+- **17+** have a known online scan (Stanford SearchWorks) — a *floor*, not a ceiling: only the ones cross-referenced from Don's HN posts. Many more are likely already scanned; to be dug up after contacting Terry.
+- **26** were given by people who are WillWrightShowForFood characters
 
 Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-archive.yml`](cs547-archive.yml) · finding aid: [OAC](https://oac.cdlib.org/findaid/ark:/13030/c82b926h) · [SearchWorks collection](https://searchworks.stanford.edu/catalog?f%5Bcollection%5D%5B%5D=a10637698)
 
 ## WWSFF guests in the catalog
 
-- **[terry-winograd](../../terry-winograd/README.md)** — Introduction to the Seminar on Human-Computer Interaction (1992-09-30); From Virtual Reality to Real Virtualities: Designing the Worlds in Which We Live (1993-10-29); Interfacing the Information History (1994-03-04); DigLab: Interacting with the Digital Library (1995-11-03); The Interacting Design Awards (1996-05-31); A Human-Centered Architecture for an Interactive Workspace (1998-10-02); Experiments in Interaction with Wall Displays (2000-11-17); Where do HCI Theory and Practice Meet? (2003-02-07)
-- **[ted-selker](../../ted-selker/README.md)** — Trackpoint II: Making a better mouse (1993-05-12); Proactive and Reactive Agents in User Interface (1994-05-06); Test as You Build: An Approach To Creating New Interfaces (1997-01-31); Context-Aware Computing; Can Implicit Communication with Computers Be More Useful Than Explicit Communication? (2000-11-03); Context-Aware Computing: A World That Knows What To Do For You (2005-05-20)
-- **[margaret-minsky](../../margaret-minsky/README.md)** — Putting 'Feel' into 'Look and Feel': Interaction with the Sense of Touch (1993-10-01)
-- **[ken-kahn](../../ken-kahn/README.md)** — Toon Talk (1993-12-03)
-- **[james-gosling](../../james-gosling/README.md)** — Bringing Behavior to the Internet (1995-12-01)
-- **[amy-jo-kim](../../amy-jo-kim/README.md)** — The Network is the Game: Social Trends in Mobile Entertainment (2004-10-01)
-- **[scott-kim](../../scott-kim/README.md)** — VizAbility (1996-02-16); Paper, Plastic, or Playstation? Adapting a Game to Wide Range of Technologies (2004-10-08)
-- **[will-wright](../../will-wright/README.md)** — Interfacing to Microworlds (1996-04-26); Games and Simulation (2003-05-02)
-- **[ben-shneiderman](../../ben-shneiderman/README.md)** — The Eyes Have It: User Interfaces for Information Visualization (1998-02-20); Leonardo's Laptop: Human Needs and the new Computing (2000-10-20)
-- **[ken-perlin](../../ken-perlin/README.md)** — Recent Research at the NYU Media Research Lab (1999-11-05)
-- **[brad-myers](../../brad-myers/README.md)** — Mobile Devices for Control (2002-11-22)
-- **[alan-kay](../../alan-kay/README.md)** — Croquet: A Collaboration Architecture (2003-04-25)
+- **[terry-winograd](../../terry-winograd/)** — Introduction to the Seminar on Human-Computer Interaction (1992-09-30); From Virtual Reality to Real Virtualities: Designing the Worlds in Which We Live (1993-10-29); Interfacing the Information History (1994-03-04); DigLab: Interacting with the Digital Library (1995-11-03); The Interacting Design Awards (1996-05-31); A Human-Centered Architecture for an Interactive Workspace (1998-10-02); Experiments in Interaction with Wall Displays (2000-11-17); Where do HCI Theory and Practice Meet? (2003-02-07)
+- **[ted-selker](../../ted-selker/)** — Trackpoint II: Making a better mouse (1993-05-12); Proactive and Reactive Agents in User Interface (1994-05-06); Test as You Build: An Approach To Creating New Interfaces (1997-01-31); Context-Aware Computing; Can Implicit Communication with Computers Be More Useful Than Explicit Communication? (2000-11-03); Context-Aware Computing: A World That Knows What To Do For You (2005-05-20)
+- **[margaret-minsky](../../margaret-minsky/)** — Putting 'Feel' into 'Look and Feel': Interaction with the Sense of Touch (1993-10-01)
+- **[ken-kahn](../../ken-kahn/)** — Toon Talk (1993-12-03)
+- **[james-gosling](../../james-gosling/)** — Bringing Behavior to the Internet (1995-12-01)
+- **[scott-kim](../../scott-kim/)** — VizAbility (1996-02-16); Paper, Plastic, or Playstation? Adapting a Game to Wide Range of Technologies (2004-10-08)
+- **[will-wright](../../will-wright/)** — Interfacing to Microworlds (1996-04-26); Games and Simulation (2003-05-02)
+- **[ben-shneiderman](../../ben-shneiderman/)** — The Eyes Have It: User Interfaces for Information Visualization (1998-02-20); Leonardo's Laptop: Human Needs and the new Computing (2000-10-20)
+- **[ken-perlin](../../ken-perlin/)** — Recent Research at the NYU Media Research Lab (1999-11-05)
+- **[brad-myers](../../brad-myers/)** — Mobile Devices for Control (2002-11-22)
+- **[alan-kay](../../alan-kay/)** — Croquet: A Collaboration Architecture (2003-04-25)
+- **[amy-jo-kim](../../amy-jo-kim/)** — The Network is the Game: Social Trends in Mobile Entertainment (2004-10-01)
 
 ## Online scans (watchable now)
 
@@ -44,6 +46,26 @@ Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-
 | 1994-12-09 | Eric Bier | The Magic Lens Interface | [SearchWorks](https://searchworks.stanford.edu/view/ss855db5288) |
 | 1995-12-01 | James Gosling | Bringing Behavior to the Internet | [SearchWorks](https://searchworks.stanford.edu/view/bz890ng3047) · [YouTube](https://www.youtube.com/watch?v=dgrNeyuwA8k) |
 | 1996-04-26 | Will Wright | Interfacing to Microworlds | [SearchWorks](https://searchworks.stanford.edu/view/yj113jt5999) · [YouTube](https://www.youtube.com/watch?v=nsxoZXaYJSk) |
+| 1998-04-17 | Rob Haitani | The Design of the Palm Pilot | [SearchWorks](https://searchworks.stanford.edu/view/dh356jf1537) |
+| 2003-05-02 | Will Wright | Games and Simulation | [SearchWorks](https://searchworks.stanford.edu/view/pw467bz3079) |
+
+## Don's Hacker News posts about the seminars (best first)
+
+- [39252103](https://news.ycombinator.com/item?id=39252103) (2024-02-04, in "41 Years in UX: A Career Retrospective") — The inventory: 15 early talks with SearchWorks links (Carr, Nass, Goldberg, Minsky, Saddler, Mountford, Kahn, Bier, Selker, Tognazzini, Hertzfeld, Norman, Nielsen, Will Wright, Gosling), and how to page through the collection.
+- [34573406](https://news.ycombinator.com/item?id=34573406) (2023-01-29, in "Will Wright on designing user interfaces to simulation games (1996)") — Don's submission (370 points). His top comment, item 34573517, tells how he found the video of the 1996 Dollhouse demo after 27 years.
+- [34584068](https://news.ycombinator.com/item?id=34584068) (2023-01-30, in "Will Wright on designing user interfaces to simulation games (1996)") — All three Will Wright talks (1996, 2003, 2009), Henry Lowood's note that they stream off campus, and the finding aid.
+- [45512139](https://news.ycombinator.com/item?id=45512139) (2025-10-08, in "The evolution of Lua, continued") — James Gosling's 1995 Java talk, which Don attended, with the questions he asked at 44:53 and 1:00:35.
+- [50706815](https://news.ycombinator.com/item?id=50706815) (2026-11-30, in "Zen of Palm (2003)") — Rob Haitani, The Design of the Palm Pilot, April 17, 1998.
+- [48780266](https://news.ycombinator.com/item?id=48780266) (2026-07-03, in "The Life and Times of Maxis, Part 1: SimEverything") — What the seminar is, the 339-talk catalog in this repo, and the transcript of Will's "Oh, God..." answer that revealed Dollhouse.
+- [43064957](https://news.ycombinator.com/item?id=43064957) (2025-02-16, in "The Sims Game Design Documents (1997)") — The three Will Wright talks again, looking back after shipping The Sims.
+- [43267392](https://news.ycombinator.com/item?id=43267392) (2025-03-05, in "NetBSD on a JavaStation") — Points back to the inventory, with the Nielsen and Gosling talks.
+- [40698922](https://news.ycombinator.com/item?id=40698922) (2024-06-16, in "Building SimCity: How to put the world in a machine") — The 1996 Will Wright talk, with Don's notes and how they led to The Sims.
+- [36834250](https://news.ycombinator.com/item?id=36834250) (2023-07-23, in "Egregoria: 3D City Builder without a grid") — The 1996 talk as a deep dive on SimCity 2000's design.
+- [44911071](https://news.ycombinator.com/item?id=44911071) (2025-08-15, in "Citybound") — The simulator effect, with the 1996 talk.
+- [36044110](https://news.ycombinator.com/item?id=36044110) (2023-05-23, in "SimCity 4 was released 20 years ago") — SimCity 2000, with the 1996 talk.
+- [45320109](https://news.ycombinator.com/item?id=45320109) (2025-09-21, in "Why, as a responsible adult, SimCity 2000 hits differently") — Short: SimAnt too simple, SimEarth too complex, SimCity 2000 just right.
+- [8482306](https://news.ycombinator.com/item?id=8482306) (2014-10-20, in "SimCity That I Used to Know") — Before the video surfaced: Don's 1996 notes on the talk.
+- [18760822](https://news.ycombinator.com/item?id=18760822) (2018-12-26, in "Recovering Nintendo's Lost SimCity for the NES") — Before the video surfaced: the notes on Medium.
 
 ## Full catalog by year
 
@@ -202,7 +224,7 @@ Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-
 - **1998-03-13** — John Canny — 3DDI: 3D Direct Interaction · _CS547 Winograd 10_
 - **1998-04-03** — David Kurlander — Comic Chat: Research and Productization War Stories · _CS547 Winograd 1_
 - **1998-04-10** — Ramon Felciano — Graphical Style Sheets: Reusable Representations of Domain-Specific Information Graphics · _CS547 Winograd 2_
-- **1998-04-17** — Rob Haitani — The Design of the Palm Pilot · _CS547 Winograd 3_
+- **1998-04-17** — Rob Haitani — The Design of the Palm Pilot · _CS547 Winograd 3_ — [scan](https://searchworks.stanford.edu/view/dh356jf1537)
 - **1998-04-24** — Gary Olson, Judith Olson — Distance Matters: Intellectual Work Among Geographically Separated Group Members · _CS547 Winograd 4_
 - **1998-05-01** — Phil Agre — The Architecture of Identity · _CS547 Winograd 5_
 - **1998-05-08** — BJ Fogg — Persuasive Computers: Examples, Perspectives and Research Directions · _CS547 Winograd 6_
@@ -305,7 +327,7 @@ Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-
 - **2001-05-25** — Orkut Buyukkokten — Web Browsing on Handheld Devices · _CS547 Winograd 8_
 - **2001-06-01** — Francois Guimbretiere — Fluid Interaction for High Resolution Wall-Size Displays · _CS547 Winograd 9_
 - **2001-09-28** — Dan Russell — BlueBoards in Use: Large Public Displays for Collaboration · _CS547 Winograd 1_
-- **2001-10-05** — [Jef Raskin](../../jef-raskin/README.md) 🕯️ — Prolegomena to future interface design · _CS547 Winograd 2_
+- **2001-10-05** — Jef Raskin — Prolegomena to future interface design · _CS547 Winograd 2_
 - **2001-10-12** — Scott Snibbe — Haptic Techniques for Media Control · _CS547 Winograd 3_
 - **2001-10-19** — Kristen Nygaard — A process-Oriented Conceptual Platform for Informatics · _CS547 Winograd 4_
 - **2001-10-26** — David Hilbert, Jonathan Trevor — M-Links: A UI For Web Interaction On Very Small Devices · _CS547 Winograd 5_
@@ -364,7 +386,7 @@ Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-
 - **2003-04-11** — Fred Turner — From Counterculture To Cyberculture: How The Whole Earth Catalog Brought Us Virtual Community · _CS547 Winograd 2_
 - **2003-04-18** — Bay-Wei Chang — Web Search Engines: Algorithms and User Interfaces · _CS547 Winograd 3_
 - **2003-04-25** — Alan Kay — Croquet: A Collaboration Architecture · _CS547 Winograd 4_ ⭐
-- **2003-05-02** — Will Wright — Games and Simulation · _CS547 Winograd 5_ ⭐
+- **2003-05-02** — Will Wright — Games and Simulation · _CS547 Winograd 5_ — [scan](https://searchworks.stanford.edu/view/pw467bz3079) ⭐
 - **2003-05-09** — Brian Dear — Lessons Learned: Interacting with the PLATO System · _CS547 Winograd 6_
 - **2003-05-16** — Ka-Ping Yee — Peephole Displays: Pen Interaction on Spatially Aware Handheld Computers · _CS547 Winograd 7_
 - **2003-05-23** — Michael Mills, Roy Pea — DIVER: (Digital Interactive Video Exploration and Reflection) · _CS547 Winograd 8_
@@ -396,7 +418,7 @@ Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-
 - **2004-05-14** — Alonso Vera, Roxana Wales — Collaboration, Tool Use and Work Practice of Mars Mission Scientists · _CS547 Winograd 6_
 - **2004-05-21** — Anind Dey — Giving Users Control in Ubiquitous Computing Environments · _CS547 Winograd 7_
 - **2004-05-28** — Jennifer Mankoff — Enhancing User Experiences in Ubiquitous Computing · _CS547 Winograd 8_
-- **2004-10-01** — Amy Jo Kim — The Network is the Game: Social Trends in Mobile Entertainment · _CS547 Winograd 1_
+- **2004-10-01** — Amy Jo Kim — The Network is the Game: Social Trends in Mobile Entertainment · _CS547 Winograd 1_ ⭐
 - **2004-10-08** — Scott Kim — Paper, Plastic, or Playstation? Adapting a Game to Wide Range of Technologies · _CS547 Winograd 2_ ⭐
 - **2004-10-15** — Scott Snibbe — Body, Space and Cinema · _CS547 Winograd 3_
 - **2004-10-22** — Ken Hinckley — High Performance Pen Interfaces · _CS547 Winograd 4_

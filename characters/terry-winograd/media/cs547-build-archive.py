@@ -46,7 +46,59 @@ SEARCHWORKS = {
     "mp885xf4366": ("Hertzfeld", "Magic Cap"),
     "dd753rg7554": ("Norman", "Academic Discovers"),
     "vj346zm2128": ("Nielsen", "Heuristic Evaluation"),
+    # from later HN posts: 34584068 (Wright 2003) and 50706815 (Haitani)
+    "pw467bz3079": ("Will Wright", "Games and Simulation"),
+    "dh356jf1537": ("Haitani", "Design of the Palm Pilot"),
 }
+
+# --- how many seminars there were, counted 2026-11-30.
+# Stanford's speaker listing (hci.stanford.edu/courses/cs547/past/alphabetical.html,
+# last updated 2009) has about 559 distinct talk dates from Oct 1990 to 2010; the
+# seminar still runs. The SC1217 finding aid (EAD at
+# cinco-prd.s3.amazonaws.com/media/ead/sc1217.xml) holds 598 recordings, VHS and
+# DVD copies, of 343 distinct dates from 1992 to 2005.
+SEMINAR_COUNTS = {
+    "listed_talk_dates": 559,
+    "listed_years": "1990-2010",
+    "archived_dates": 343,
+    "archived_recordings": 598,
+    "archived_years": "1992-2005",
+}
+
+# --- Don Hopkins's Hacker News posts about the seminar videos, best first.
+# (item id, date, thread, what it has)
+HACKERNEWS = [
+    ("39252103", "2024-02-04", "41 Years in UX: A Career Retrospective",
+     "The inventory: 15 early talks with SearchWorks links (Carr, Nass, Goldberg, Minsky, Saddler, Mountford, Kahn, Bier, Selker, Tognazzini, Hertzfeld, Norman, Nielsen, Will Wright, Gosling), and how to page through the collection."),
+    ("34573406", "2023-01-29", "Will Wright on designing user interfaces to simulation games (1996)",
+     "Don's submission (370 points). His top comment, item 34573517, tells how he found the video of the 1996 Dollhouse demo after 27 years."),
+    ("34584068", "2023-01-30", "Will Wright on designing user interfaces to simulation games (1996)",
+     "All three Will Wright talks (1996, 2003, 2009), Henry Lowood's note that they stream off campus, and the finding aid."),
+    ("45512139", "2025-10-08", "The evolution of Lua, continued",
+     "James Gosling's 1995 Java talk, which Don attended, with the questions he asked at 44:53 and 1:00:35."),
+    ("50706815", "2026-11-30", "Zen of Palm (2003)",
+     "Rob Haitani, The Design of the Palm Pilot, April 17, 1998."),
+    ("48780266", "2026-07-03", "The Life and Times of Maxis, Part 1: SimEverything",
+     "What the seminar is, the 339-talk catalog in this repo, and the transcript of Will's \"Oh, God...\" answer that revealed Dollhouse."),
+    ("43064957", "2025-02-16", "The Sims Game Design Documents (1997)",
+     "The three Will Wright talks again, looking back after shipping The Sims."),
+    ("43267392", "2025-03-05", "NetBSD on a JavaStation",
+     "Points back to the inventory, with the Nielsen and Gosling talks."),
+    ("40698922", "2024-06-16", "Building SimCity: How to put the world in a machine",
+     "The 1996 Will Wright talk, with Don's notes and how they led to The Sims."),
+    ("36834250", "2023-07-23", "Egregoria: 3D City Builder without a grid",
+     "The 1996 talk as a deep dive on SimCity 2000's design."),
+    ("44911071", "2025-08-15", "Citybound",
+     "The simulator effect, with the 1996 talk."),
+    ("36044110", "2023-05-23", "SimCity 4 was released 20 years ago",
+     "SimCity 2000, with the 1996 talk."),
+    ("45320109", "2025-09-21", "Why, as a responsible adult, SimCity 2000 hits differently",
+     "Short: SimAnt too simple, SimEarth too complex, SimCity 2000 just right."),
+    ("8482306", "2014-10-20", "SimCity That I Used to Know",
+     "Before the video surfaced: Don's 1996 notes on the talk."),
+    ("18760822", "2018-12-26", "Recovering Nintendo's Lost SimCity for the NES",
+     "Before the video surfaced: the notes on Medium."),
+]
 
 YOUTUBE = {
     ("Will Wright", "Interfacing to Microworlds"): "https://www.youtube.com/watch?v=nsxoZXaYJSk",
@@ -195,13 +247,17 @@ def write_yaml(talks):
         f.write("  host: Terry Winograd\n")
         f.write("  finding_aid: \"https://oac.cdlib.org/findaid/ark:/13030/c82b926h\"\n")
         f.write("  searchworks_collection: \"https://searchworks.stanford.edu/catalog?f%5Bcollection%5D%5B%5D=a10637698\"\n")
-        f.write("  provenance: \"Catalog supplied by Don Hopkins; SearchWorks scan ids + YouTube uploads cross-referenced from his 2024 Hacker News inventory (item 39252103).\"\n")
+        f.write("  provenance: \"Catalog supplied by Don Hopkins; SearchWorks scan ids + YouTube uploads cross-referenced from his 2024 Hacker News inventory (item 39252103) and later HN posts.\"\n")
         f.write("  rights: \"Stanford Special Collections (SC1217). Research/educational use; reproduction requires written permission. Catalog metadata only is mirrored here.\"\n")
         f.write("  counts:\n")
         f.write("    talks: %d\n" % len(talks_sorted))
         f.write("    online_scans_known: %d\n" % len(online))
         f.write("    wwsff_characters_in_catalog: %d\n" % len(wwsff))
-        f.write("  online_scans_note: \"FLOOR, not ceiling: only the scans cross-referenced from Don's 2024 HN post are marked. Many more CS547 talks are likely already scanned (or easily scannable) on SearchWorks — to be dug up and catalogued later, after contacting Terry Winograd.\"\n")
+        f.write("  seminar_counts:\n")
+        for k, v in SEMINAR_COUNTS.items():
+            f.write("    %s: %s\n" % (k, yq(v) if isinstance(v, str) else v))
+        f.write("  seminar_counts_note: \"Stanford's speaker listing (last updated 2009) has about 559 talk dates, 1990-2010; the seminar still runs. The SC1217 finding aid holds 598 recordings (VHS and DVD copies) of 343 dates, 1992-2005. This catalog has 339 of them.\"\n")
+        f.write("  online_scans_note: \"FLOOR, not ceiling: only the scans cross-referenced from Don's HN posts are marked. Many more CS547 talks are likely already scanned (or easily scannable) on SearchWorks — to be dug up and catalogued later, after contacting Terry Winograd.\"\n")
         f.write("\n")
         f.write("# Each talk: VHS/DVD inventory rows collapsed to one entry per (speaker, title, date).\n")
         f.write("talks:\n")
@@ -228,6 +284,13 @@ def write_yaml(talks):
             slug = match_wwsff(t)
             if slug:
                 f.write("    wwsff_character: %s\n" % yq(slug))
+        f.write("\n# Don Hopkins's Hacker News posts about the seminar videos, best first.\n")
+        f.write("hackernews:\n")
+        for hid, date, thread, what in HACKERNEWS:
+            f.write("  - url: %s\n" % yq("https://news.ycombinator.com/item?id=" + hid))
+            f.write("    date: %s\n" % yq(date))
+            f.write("    thread: %s\n" % yq(thread))
+            f.write("    has: %s\n" % yq(what))
 
 
 def write_md(talks):
@@ -245,8 +308,12 @@ def write_md(talks):
         f.write("**Stanford University, CS Dept., HCI Group, CS547 seminar videorecordings, 1990–2012** "
                 "(collection [SC1217](https://oac.cdlib.org/findaid/ark:/13030/c82b926h)). "
                 "Terry Winograd's open, recorded, one-guest-a-week public seminar — the direct forebear of the Repo Show.\n\n")
+        f.write("- **About %d seminars** in Stanford's [speaker listing](https://hci.stanford.edu/courses/cs547/past/alphabetical.html), %s (last updated 2009; the seminar still runs)\n"
+                % (SEMINAR_COUNTS["listed_talk_dates"], SEMINAR_COUNTS["listed_years"].replace("-", "–")))
+        f.write("- **%d recordings of %d seminars**, %s, in the SC1217 finding aid (VHS and DVD copies of the same talk count twice)\n"
+                % (SEMINAR_COUNTS["archived_recordings"], SEMINAR_COUNTS["archived_dates"], SEMINAR_COUNTS["archived_years"].replace("-", "–")))
         f.write("- **%d talks** catalogued (VHS/DVD inventory rows collapsed to one per talk)\n" % len(talks_sorted))
-        f.write("- **%d+** have a known online scan (Stanford SearchWorks) — a *floor*, not a ceiling: only the ones cross-referenced from Don's 2024 HN post. Many more are likely already scanned; to be dug up after contacting Terry.\n" % len(online))
+        f.write("- **%d+** have a known online scan (Stanford SearchWorks) — a *floor*, not a ceiling: only the ones cross-referenced from Don's HN posts. Many more are likely already scanned; to be dug up after contacting Terry.\n" % len(online))
         f.write("- **%d** were given by people who are WillWrightShowForFood characters\n\n" % len(wwsff))
         f.write("Raw mirror: [`cs547-catalog.tsv`](cs547-catalog.tsv) · machine girder: [`cs547-archive.yml`](cs547-archive.yml) · "
                 "finding aid: [OAC](https://oac.cdlib.org/findaid/ark:/13030/c82b926h) · "
@@ -272,6 +339,12 @@ def write_md(talks):
                 link += " · [YouTube](%s)" % yt
             f.write("| %s | %s | %s | %s |\n" % (
                 t["date"] or "?", t["speaker"], t["title"].replace("|", "/"), link))
+        f.write("\n")
+
+        f.write("## Don's Hacker News posts about the seminars (best first)\n\n")
+        for hid, date, thread, what in HACKERNEWS:
+            f.write("- [%s](https://news.ycombinator.com/item?id=%s) (%s, in \"%s\") — %s\n" % (
+                hid, hid, date, thread, what))
         f.write("\n")
 
         f.write("## Full catalog by year\n\n")

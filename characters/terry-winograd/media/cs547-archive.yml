@@ -8,13 +8,20 @@ meta:
   host: Terry Winograd
   finding_aid: "https://oac.cdlib.org/findaid/ark:/13030/c82b926h"
   searchworks_collection: "https://searchworks.stanford.edu/catalog?f%5Bcollection%5D%5B%5D=a10637698"
-  provenance: "Catalog supplied by Don Hopkins; SearchWorks scan ids + YouTube uploads cross-referenced from his 2024 Hacker News inventory (item 39252103)."
+  provenance: "Catalog supplied by Don Hopkins; SearchWorks scan ids + YouTube uploads cross-referenced from his 2024 Hacker News inventory (item 39252103) and later HN posts."
   rights: "Stanford Special Collections (SC1217). Research/educational use; reproduction requires written permission. Catalog metadata only is mirrored here."
   counts:
     talks: 339
-    online_scans_known: 15
-    wwsff_characters_in_catalog: 25
-  online_scans_note: "FLOOR, not ceiling: only the scans cross-referenced from Don's 2024 HN post are marked. Many more CS547 talks are likely already scanned (or easily scannable) on SearchWorks — to be dug up and catalogued later, after contacting Terry Winograd."
+    online_scans_known: 17
+    wwsff_characters_in_catalog: 26
+  seminar_counts:
+    listed_talk_dates: 559
+    listed_years: "1990-2010"
+    archived_dates: 343
+    archived_recordings: 598
+    archived_years: "1992-2005"
+  seminar_counts_note: "Stanford's speaker listing (last updated 2009) has about 559 talk dates, 1990-2010; the seminar still runs. The SC1217 finding aid holds 598 recordings (VHS and DVD copies) of 343 dates, 1992-2005. This catalog has 339 of them."
+  online_scans_note: "FLOOR, not ceiling: only the scans cross-referenced from Don's HN posts are marked. Many more CS547 talks are likely already scanned (or easily scannable) on SearchWorks — to be dug up and catalogued later, after contacting Terry Winograd."
 
 # Each talk: VHS/DVD inventory rows collapsed to one entry per (speaker, title, date).
 talks:
@@ -1009,6 +1016,8 @@ talks:
     cs547_session: "CS547 Winograd 3"
     boxes: "Box 5"
     formats: [VHS]
+    searchworks: "dh356jf1537"
+    searchworks_url: "https://searchworks.stanford.edu/view/dh356jf1537"
   - speaker: "Gary Olson, Judith Olson"
     org: "University of Michigan"
     title: "Distance Matters: Intellectual Work Among Geographically Separated Group Members"
@@ -2043,6 +2052,8 @@ talks:
     cs547_session: "CS547 Winograd 5"
     boxes: "Box 9"
     formats: [VHS]
+    searchworks: "pw467bz3079"
+    searchworks_url: "https://searchworks.stanford.edu/view/pw467bz3079"
     wwsff_character: "will-wright"
   - speaker: "Brian Dear"
     org: "Unknown Organization"
@@ -2247,7 +2258,7 @@ talks:
     cs547_session: "CS547 Winograd 1"
     boxes: "Box 10"
     formats: [VHS]
-    wwsff_character: amy-jo-kim
+    wwsff_character: "amy-jo-kim"
   - speaker: "Scott Kim"
     org: "Unknown Organization"
     title: "Paper, Plastic, or Playstation? Adapting a Game to Wide Range of Technologies"
@@ -2439,3 +2450,66 @@ talks:
     cs547_session: "CS547 Winograd 10"
     boxes: "Box 10"
     formats: [VHS]
+
+# Don Hopkins's Hacker News posts about the seminar videos, best first.
+hackernews:
+  - url: "https://news.ycombinator.com/item?id=39252103"
+    date: "2024-02-04"
+    thread: "41 Years in UX: A Career Retrospective"
+    has: "The inventory: 15 early talks with SearchWorks links (Carr, Nass, Goldberg, Minsky, Saddler, Mountford, Kahn, Bier, Selker, Tognazzini, Hertzfeld, Norman, Nielsen, Will Wright, Gosling), and how to page through the collection."
+  - url: "https://news.ycombinator.com/item?id=34573406"
+    date: "2023-01-29"
+    thread: "Will Wright on designing user interfaces to simulation games (1996)"
+    has: "Don's submission (370 points). His top comment, item 34573517, tells how he found the video of the 1996 Dollhouse demo after 27 years."
+  - url: "https://news.ycombinator.com/item?id=34584068"
+    date: "2023-01-30"
+    thread: "Will Wright on designing user interfaces to simulation games (1996)"
+    has: "All three Will Wright talks (1996, 2003, 2009), Henry Lowood's note that they stream off campus, and the finding aid."
+  - url: "https://news.ycombinator.com/item?id=45512139"
+    date: "2025-10-08"
+    thread: "The evolution of Lua, continued"
+    has: "James Gosling's 1995 Java talk, which Don attended, with the questions he asked at 44:53 and 1:00:35."
+  - url: "https://news.ycombinator.com/item?id=50706815"
+    date: "2026-11-30"
+    thread: "Zen of Palm (2003)"
+    has: "Rob Haitani, The Design of the Palm Pilot, April 17, 1998."
+  - url: "https://news.ycombinator.com/item?id=48780266"
+    date: "2026-07-03"
+    thread: "The Life and Times of Maxis, Part 1: SimEverything"
+    has: "What the seminar is, the 339-talk catalog in this repo, and the transcript of Will's \"Oh, God...\" answer that revealed Dollhouse."
+  - url: "https://news.ycombinator.com/item?id=43064957"
+    date: "2025-02-16"
+    thread: "The Sims Game Design Documents (1997)"
+    has: "The three Will Wright talks again, looking back after shipping The Sims."
+  - url: "https://news.ycombinator.com/item?id=43267392"
+    date: "2025-03-05"
+    thread: "NetBSD on a JavaStation"
+    has: "Points back to the inventory, with the Nielsen and Gosling talks."
+  - url: "https://news.ycombinator.com/item?id=40698922"
+    date: "2024-06-16"
+    thread: "Building SimCity: How to put the world in a machine"
+    has: "The 1996 Will Wright talk, with Don's notes and how they led to The Sims."
+  - url: "https://news.ycombinator.com/item?id=36834250"
+    date: "2023-07-23"
+    thread: "Egregoria: 3D City Builder without a grid"
+    has: "The 1996 talk as a deep dive on SimCity 2000's design."
+  - url: "https://news.ycombinator.com/item?id=44911071"
+    date: "2025-08-15"
+    thread: "Citybound"
+    has: "The simulator effect, with the 1996 talk."
+  - url: "https://news.ycombinator.com/item?id=36044110"
+    date: "2023-05-23"
+    thread: "SimCity 4 was released 20 years ago"
+    has: "SimCity 2000, with the 1996 talk."
+  - url: "https://news.ycombinator.com/item?id=45320109"
+    date: "2025-09-21"
+    thread: "Why, as a responsible adult, SimCity 2000 hits differently"
+    has: "Short: SimAnt too simple, SimEarth too complex, SimCity 2000 just right."
+  - url: "https://news.ycombinator.com/item?id=8482306"
+    date: "2014-10-20"
+    thread: "SimCity That I Used to Know"
+    has: "Before the video surfaced: Don's 1996 notes on the talk."
+  - url: "https://news.ycombinator.com/item?id=18760822"
+    date: "2018-12-26"
+    thread: "Recovering Nintendo's Lost SimCity for the NES"
+    has: "Before the video surfaced: the notes on Medium."
