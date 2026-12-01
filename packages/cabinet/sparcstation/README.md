@@ -9,8 +9,9 @@ scripts that fetch, build and upload them are in the repo.
 In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
 controller and the cgthree's colour map, and the serial console driven over a socket. SunOS 4.1.3
 is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in colour,
-on a cgthree. Solaris 2.1 is installed on a second disk and boots multi-user. Not yet:
-OpenWindows on the TurboGX and on Solaris, a script for the SunOS install, the upload.
+on a cgthree. Solaris 2.1 is installed on a second disk, boots multi-user, and runs OpenWindows
+3.1 on the cgthree. Not yet: OpenWindows on the TurboGX, a script for the SunOS install, the
+upload.
 
 ## Downloads
 
@@ -270,7 +271,23 @@ from the disk (Return, twice, for none). Then "The system is ready" and `sol21 c
 `disks/solaris21-installed.hd` is an APFS clone of the disk at that point.
 
 With a frame buffer (`--fb cgthree`) the console and its login are on the screen, and ttya has
-no login: Solaris has no getty on it until one is added with `pmadm`.
+no login: Solaris has no getty on it until one is added with `pmadm`. `sunconsole.py key 'text'`
+types on the emulated keyboard instead, through `control.lua` and MAME's natural keyboard (Return
+at the end unless `--raw`), and `snap` shows the result. Keys pressed in the MAME window at the
+same time garble it.
+
+Installed with no frame buffer, Solaris has no `/dev/fb`, and `openwin` stops with "xnews:
+Error: Illegal framebuffer name (/dev/fb)"; the `cgthree` driver is loaded but has no device node.
+`init 0`, then `boot -r` at `ok`, reconfigures `/devices` and `/dev`, and `/dev/fb` links to
+`/devices/sbus@1,f8000000/cgthree@1,0:cgthree0`. Then, as root (whose shell is `sh`):
+
+```
+OPENWINHOME=/usr/openwin; export OPENWINHOME; /usr/openwin/bin/openwin
+```
+
+OpenWindows 3.1 comes up in colour: the console `cmdtool`, File Manager V3.1 and Help Viewer 1.1.
+`xnews`'s usage message lists `-init "NeWS code"`, and it says it was "built by root@greendoor on:
+Mon Nov 9 12:32:06 PST 1992".
 
 [`debug/fdtap.lua`](debug/fdtap.lua) is the tap on the floppy controller that found the panic.
 
@@ -290,7 +307,7 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 - Networking: `le0` comes up with Ethernet address 0:0:0:0:0:0, and nothing is attached to it.
 - A script that does the whole install with `sunconsole.py run`, from the steps above.
 - OpenWindows on the TurboGX (the MISC register loop above).
-- OpenWindows 3.1 on Solaris 2.1, and whether its `xnews` runs NeWS programs.
+- Whether OpenWindows 3.1's `xnews` on Solaris 2.1 runs NeWS programs (`psh`).
 - `dl/solaris_2.2_sparc.iso`, Solaris 2.2 with OpenWindows 3.2, from an older collection; not yet
   in `sparc-fetch.sh`.
 

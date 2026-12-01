@@ -12,6 +12,7 @@ to <workdir>/console.log; anything written to the FIFO <workdir>/console.in is t
     sunconsole.py tail [N]                             print the last N lines of the log
     sunconsole.py screen                               the log as a VT100 shows it (needs pyte)
     sunconsole.py snap                                 screenshot of the frame buffer
+    sunconsole.py key 'root'                           type on the emulated keyboard (--fb)
     sunconsole.py stop                                 end MAME cleanly (saves the NVRAM)
 
 The README in this directory has the order of steps.
@@ -109,6 +110,13 @@ def snap(a):
 	"""A screenshot of the frame buffer, through control.lua, into <workdir>/snap."""
 	with open(CONTROL, "w") as f:
 		f.write("snap\n")
+
+
+def key(a):
+	"""Type on the emulated keyboard (with --fb), through control.lua and MAME's natural
+	keyboard; a line ends with Return unless --raw."""
+	with open(CONTROL, "w") as f:
+		f.write("key " + a.text + ("" if a.raw else "{ENTER}") + "\n")
 
 
 def alive(pid):
@@ -245,6 +253,10 @@ def main():
 	l.set_defaults(f=tail)
 	sub.add_parser("screen").set_defaults(f=screen)
 	sub.add_parser("snap").set_defaults(f=snap)
+	k = sub.add_parser("key")
+	k.add_argument("text")
+	k.add_argument("--raw", action="store_true", help="no Return at the end")
+	k.set_defaults(f=key)
 	sub.add_parser("stop").set_defaults(f=stop)
 	a = ap.parse_args()
 	a.f(a)
