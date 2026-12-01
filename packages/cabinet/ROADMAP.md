@@ -37,7 +37,7 @@ to 25). Where a design already has a home it is linked, not repeated:
 | 24 | Mitch's metacompiler in TypeScript on Korz; a Forth CPU device for the display terminal | after the linker (row 19) | [ASSEMBLERS.md, the metacompiler](ASSEMBLERS.md#mitchs-metacompiler-in-typescript-on-korz) |
 | 25 | Other Forth hardware: a Novix NC4016 running cmForth, a GA144 running arrayForth | after the Forth device is stable | [FORTH-DEVICE.md, other Forth hardware](FORTH-DEVICE.md#other-forth-hardware) |
 | 26 | A Micropolis CPU: the C++ WebAssembly engine as the oracle, a TypeScript engine, then Korz interpret, resolve and compile rungs; every phase a slot to watch, swap or extend; Chaim's reverse diagrams live on it, and more | SimCity opened all the way, as Alan Kay asked of software; the same rungs the PDP-7 and Apple have | [§17](#17-a-micropolis-cpu) |
-| 27 | neoPSIBER: the outliner grows into PSIBER's successor, with window modes (outline, tiled, overlapping, tabbed, zooming, pie menus) and views that persist, can be shared, and interpolate; a NeWS CPU beside the Micropolis one | the outline and the pinned toolbar are the start of it already; every CPU's state is nodes | [§18](#18-neopsiber-the-outline-grows-into-psiber) |
+| 27 | neoPSIBER: the outliner grows into PSIBER's successor, with window modes (outline, tiled, overlapping, tabbed, zooming, pie menus) and views that persist, can be shared, and interpolate; Noticias as a NeWS CPU beside the Micropolis one | the outline and the pinned toolbar are the start of it already; every CPU's state is nodes | [§18](#18-neopsiber-the-outline-grows-into-psiber) |
 
 Odds and ends are in [§14](#14-small-items).
 
@@ -1041,9 +1041,20 @@ Alt+Up and Alt+Down. A control at its home can be pinned to the toolbar and take
 A view is data: which nodes are open, in which mode, with which sizes, zoom and order. It is
 kept in the browser now, and later in files and links. It works on any CPU, because every CPU's
 state is already nodes: a PDP-10's memory, the Korz slots ([KORZ-INSPECT.md](KORZ-INSPECT.md)),
-the Micropolis city ([§17](#17-a-micropolis-cpu)), and a NeWS CPU, a NeWS server in TypeScript
-wrapped like Micropolis, whose step is one object off a PostScript process's execution stack.
-That last is where PSIBER came from, and where its debugger, its metacircular interpreter as the
-trace hook, and Arthur van Hoff's PdB compiled and reloaded one function at a time come back.
+the Micropolis city ([§17](#17-a-micropolis-cpu)), and a NeWS CPU: Duncan Mak's
+[Noticias](https://github.com/noticias-ps/noticias), NeWS in TypeScript drawing to an HTML
+canvas (it already runs PSIBER's sources), wrapped like Micropolis, whose step is one object off
+a PostScript process's execution stack. That last is where PSIBER came from, and where its
+debugger, its metacircular interpreter as the trace hook, and Arthur van Hoff's PdB compiled and
+reloaded one function at a time come back.
+
+**Noticias's own distillery.** Don's note, 2026-12-01: Noticias "could implement partial
+evaluation against the postscript stencil paint graphics model and fonts -- i.e. the
+distillery!" Glenn Reid's Distillery, Don's NeWS `distill.ps` (1989), and the captures in TNT
+and HyperLook all work in PostScript, redefining the paint operators by name, so they miss bound
+procedures and other processes, and they lose precision as they write. Recording inside
+Noticias, below the operators it implements, catches every stencil, paint and clip exactly. With
+some inputs left unknown, the residue is a small drawing program with holes. A record of who
+painted each pixel also gives neoPSIBER a "why is this pixel this color" view.
 
 ↑ [README](README.md) · [DESIGN](DESIGN.md) · [TAGS-AND-PIES](TAGS-AND-PIES.md)
