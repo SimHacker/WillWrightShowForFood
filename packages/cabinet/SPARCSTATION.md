@@ -153,8 +153,8 @@ cgthree is the plain 8-bit frame buffer those systems already drive. In order:
 2. **cgthree.** Unaccelerated 8-bit color with a Brooktree colormap; TME ships its FCode PROM
    (`501-1415`). OpenWindows runs in color.
 3. **GX.** The FBC and TEC drawing engine, from MAME's `turbogx`, Helios's CGsix, NetBSD's cgsix
-   driver and `cg6reg.h`. SunOS's GX drivers and `xnews` use the engine, so this is the board the
-   desktop was tuned for.
+   driver and `cg6reg.h`. Only part of the engine is known
+   ([Drawing fast](#drawing-fast-which-level-to-emulate)).
 
 In the page each plane is a `Uint8Array` uploaded as a texture. A shader looks the 8-bit index up
 in a 256-entry palette texture and composites an overlay and enable plane when a board has them.
@@ -271,9 +271,8 @@ In the order they are likely to pay:
    1990s desktop's waiting is the disk.
 2. **Idle skipping**, already in the design ([above](#the-interpreter-written-for-v8)): an idle
    machine costs the host nothing.
-3. **The GX drawing engine as typed-array operations.** A fill is `fill`, a blit is
-   `copyWithin` row by row, and the CPU waits for nothing. `xnews` and the GX drivers already
-   send their drawing there. A larger screen comes after that: the GX+ and TGX+ drove 1600×1280
+3. **Drawing as host code**, at the level of the drawing routines or of the GX engine
+   ([Drawing fast](#drawing-fast-which-level-to-emulate)). A larger screen comes after that: the GX+ and TGX+ drove 1600×1280
    from 4 MB, and the drivers read the size from the card's PROM. A larger size needs a new
    FCode PROM, which is Forth.
 4. **Accelerators for hot routines** ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), Korz′):
@@ -304,6 +303,54 @@ In the order they are likely to pay:
 8. **Host services on existing drivers.** An NFS server in the page, on the emulated Ethernet,
    would share the browser's files with SunOS through a driver SunOS already has. A small client
    bridging the X selection would share the clipboard.
+
+## Drawing fast: which level to emulate
+
+X11/NeWS draws at four levels, and the emulator can take over at any of them.
+
+**The kernel driver** is the wrong level. The cgsix driver's entry points are the standard
+frame buffer ones: `open`, `mmap`, and `ioctl`s such as `FBIOGATTR`, `FBIOPUTCMAP` and the cursor
+calls. A window server opens the device, maps the registers and the memory into its own address
+space, and from then on draws with loads and stores the kernel never sees. Replacing the driver
+would speed up colormap changes and nothing else.
+
+**The GX hardware** is known only in part. What is known is what the free drivers use: solid
+rectangles, screen-to-screen blits, color expansion through the font register for text, the
+raster op and plane mask, and the clip rectangle. MAME's `cgsix.cpp` stores the registers for
+lines, triangles and quadrilaterals and renders only rectangles; its draw handler logs
+"Unsupported prim type" for anything else. NetBSD's `cgsixreg.h` says: "We have been unable to
+extract any documentation and most of the following are guesses based on a limited amount of
+reverse engineering." Whether `xnews` uses more than the known part is not known yet. Logging its
+register traffic on an emulated GX will tell.
+
+**The window server's drawing routines** are the level that needs no hardware documentation. Run
+`xnews` on a cgthree, the frame buffer with no engine, and every pixel it draws comes from its
+own code: span fills, rectangle fills, blits, glyphs, lines. Each of those routines reads its
+arguments and some memory and writes frame buffer memory, which is the shape of a Korz′
+accelerator ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)):
+
+1. A profile of `xnews` on the cgthree (the execution count per word,
+   [PDP10.md](PDP10.md#room-beside-every-word)) finds the hot routines.
+2. Each one gets a TypeScript replacement that does its whole job with typed-array operations,
+   guarded by the bytes of the routine so a different `xnews` build never takes it.
+3. Lockstep runs the replacement against the original on recorded calls and compares the
+   frame buffer and registers after each. The original routine is the specification and the
+   oracle; nothing has to be guessed.
+
+The same works for SunView and `libpixrect`, and on the bwtwo.
+
+**The GX, by difference.** The cgthree also gives an oracle for the GX's unknown parts. The same
+`xnews` drawing the same scene on a cgthree and on a GX should leave the same pixels, so a guess
+at what an undocumented primitive does can be checked against the software path pixel by pixel.
+
+**The protocol** is the far end: a window server on the host, reached over the emulated
+Ethernet, with the clients still running in SunOS. For X11 that could be an existing X server.
+For NeWS it means writing one, and it would no longer be Sun's `xnews`.
+
+The order: the cgthree with accelerated drawing routines first, because it needs no guesses. The
+GX's known primitives next, as `fill` and `copyWithin`. The rest of the GX only if `xnews` turns
+out to use it. Profiles decide all of it: with the interpreter several times faster than an SS2,
+PostScript interpretation in `xnews` may cost more than its pixels.
 
 ## In the page
 
