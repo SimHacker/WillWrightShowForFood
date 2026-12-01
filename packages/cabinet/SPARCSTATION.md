@@ -156,9 +156,13 @@ cgthree is the plain 8-bit frame buffer those systems already drive. In order:
    driver and `cg6reg.h`. Only part of the engine is known
    ([Drawing fast](#drawing-fast-which-level-to-emulate)).
 
-In the page each plane is a `Uint8Array` uploaded as a texture. A shader looks the 8-bit index up
-in a 256-entry palette texture and composites an overlay and enable plane when a board has them.
-The worker sends only the rows that changed.
+The screen is drawn with WebGPU. Each plane goes to the GPU as it sits in emulated memory, packed
+(eight pixels a byte on the bwtwo, one on the color boards), in a storage buffer. A fragment
+shader unpacks the pixel, looks the index up in a 256-entry palette buffer, and composites an
+overlay and enable plane when a board has them. The worker holds the canvas through
+`OffscreenCanvas` and writes only the rows that changed with `queue.writeBuffer`, so no frame
+crosses to the page. A colormap change rewrites 1 KB of palette and no pixels. Where WebGPU is
+missing, a Canvas 2D path does the same lookup in TypeScript.
 
 ## Emulators to triangulate on
 
@@ -354,8 +358,9 @@ PostScript interpretation in `xnews` may cost more than its pixels.
 
 ## In the page
 
-- **A worker** runs the machine, as the PDP-10 page does; the page draws the frame buffer and
-  sends keys and mouse moves as Type 4 keyboard and mouse bytes.
+- **A worker** runs the machine, as the PDP-10 page does, and draws the frame buffer with WebGPU
+  ([above](#the-frame-buffers)); the page sends keys and mouse moves as Type 4 keyboard and mouse
+  bytes.
 - **Disks** are large. Images are fetched in chunks by HTTP range request and kept in the
   browser's origin private file system, with writes in an overlay, so a reset or a new release
   of the image does not lose them.
