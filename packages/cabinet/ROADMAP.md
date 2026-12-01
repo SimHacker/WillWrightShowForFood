@@ -980,6 +980,19 @@ More diagrams to design: power flow, traffic trips as they search, the zone grow
 for one tile, the RCI demand valves, the budget as a flow chart, and a heat map per slot of
 where the time goes.
 
+**Multiplayer in lockstep.** Don's note, 2026-12-01: reimplement the X11 Tcl/Tk multiplayer
+interface (SimCityNet, 1993, in the GPL `micropolis-activity` release) "without the gross X11
+stuff though. lockstep simulators." Don's `MultiPlayerIdeas.txt` in MicropolisCore said it
+earlier: log enough to replay every edit, "the key to high level multi player protocol between
+multiple parallel lock-step simulations". Each player runs their own Micropolis CPU from the
+same city, seed and tick. Only commands travel (tools, budget, tax, speed, disasters, and the
+X11 version's votes on expensive builds, budget, city and quitting), each stamped with the tick
+it takes effect, and no copy steps past a tick until it has every player's commands for it.
+Views, cursors, chalk and chat stay local or are broadcast without a tick. Copies exchange a
+hash of the city every so many ticks, and a mismatch is replayed and located with the same
+first-difference compare as the oracle check above and `src/ka10/lockstep.ts`. Players on
+different rungs can share one game, which makes every game an oracle check too.
+
 **Order.** (1) a WASM build that steps one phase at a time and exposes its arrays; (2) the
 `wasm` rung as a cabinet machine page, with the map drawn by MicropolisCore's tile renderer;
 (3) the TypeScript `switch` rung, phase by phase, with each phase passing the oracle check before
