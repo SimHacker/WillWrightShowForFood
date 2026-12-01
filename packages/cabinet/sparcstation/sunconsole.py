@@ -27,20 +27,28 @@ W = os.environ.get("SPARC_WORK", os.path.expanduser("~/GroundUp/git/sparcstation
 LOG = os.path.join(W, "console.log")
 FIFO = os.path.join(W, "console.in")
 PIDS = os.path.join(W, "serve.pid")
+# MAME built by scripts/sparc-build-mame.sh if there is one, else the one on PATH.
+BUILT = os.path.join(W, "mame-src", "sun")
+MAME = os.environ.get("SPARC_MAME") or (BUILT if os.path.exists(BUILT) else "mame")
 PORT = int(os.environ.get("SPARC_PORT", "2350"))
 
 
 def mame_args(a):
-	args = ["mame", "sun4_60", "-rompath", os.path.join(W, "roms"), "-skip_gameinfo",
+	args = [MAME, "sun4_60", "-rompath", os.path.join(W, "roms"), "-skip_gameinfo",
 		"-nvram_directory", os.path.join(W, "nvram"), "-cfg_directory", os.path.join(W, "cfg"),
 		"-rs232a", "null_modem", "-bitb", f"socket.127.0.0.1:{PORT}",
-		"-scsibus:1", "", "-scsibus:0", "harddisk", "-hard", a.hd]
+		# Target 3, where an SS1's root disk is: SunOS calls it sd0 and the PROM boots it by default.
+		"-scsibus:0", "", "-scsibus:1", "", "-scsibus:3", "harddisk", "-hard", a.hd]
 	if a.cdrom:
 		args += ["-scsibus:6", "cdrom", "-cdrom", os.path.join(W, "dl", "SunOS-4.1.3-SPARC.iso")]
+	# MAME on macOS starts full screen on its own Space and takes the keyboard, even with
+	# -video none, unless told to use a window.
+	args += ["-window", "-nomaximize"]
 	if a.fb:
-		args += ["-slot1", "bwtwo", "-window"]
+		args += ["-slot1", "bwtwo"]
 	else:
-		args += ["-slot1", "", "-keyboard", "", "-video", "none", "-sound", "none"]
+		args += ["-slot1", "", "-keyboard", "", "-video", "none", "-sound", "none",
+			"-keyboardprovider", "none", "-mouseprovider", "none"]
 	if not a.throttle:
 		args += ["-nothrottle"]
 	return args
@@ -107,8 +115,13 @@ def type_line(a):
 
 
 def log_text():
-	with open(LOG, "rb") as f:
-		return f.read().decode("latin1")
+	"""The log as text. SunOS runs ttya at 7 bits, even parity, so bit 7 is the parity bit and
+	is dropped here; console.log keeps the bytes as they came."""
+	try:
+		with open(LOG, "rb") as f:
+			return bytes(b & 0x7f for b in f.read()).decode("latin1")
+	except FileNotFoundError:
+		return ""
 
 
 def wait(a):

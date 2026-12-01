@@ -6,8 +6,10 @@ for lockstep. Like the ITS and TOPS-10 packs, the big files stay out of git. The
 directory, `~/GroundUp/git/sparcstation`, and go to the VM's data disk for the web app; the
 scripts that fetch, build and upload them are in the repo.
 
-In progress. Built: the downloads with their sha1s, MAME 0.289 checking the PROMs, a blank disk,
-and the serial console driven over a socket. Not yet: the install, OpenWindows, the upload.
+In progress. Built: the downloads with their sha1s, a MAME build with a fix to the SS1's floppy
+controller, a blank disk, and the serial console driven over a socket. The SS1 boots the CD,
+the disk is labeled, and the miniroot is installed on it and boots to a shell. Not yet: the
+install of SunOS itself, OpenWindows, the upload.
 
 ## Downloads
 
@@ -39,11 +41,39 @@ disks/      sunos413.hd, the raw 2 GiB disk; sparse, so a blank one takes no spa
 nvram/      the SS1's NVRAM as MAME saves it
 console.log everything ttya printed, appended
 console.in  a FIFO: what is written to it is typed at ttya
+mame.ini    window 1, maximize 0
 ```
+
+MAME on macOS starts full screen on a Space of its own and takes the keyboard, even with
+`-video none`. MAME reads `mame.ini` from the directory it runs in, so the one in the work dir
+keeps every run started there in a window. `sunconsole.py` also passes `-window -nomaximize`,
+and for a run with no frame buffer it adds `-keyboardprovider none -mouseprovider none`.
 
 MAME 0.289 from Homebrew has no `chdman`, and MAME reads raw `.hd` images, so the disk is raw:
 `truncate -s 2147483648 disks/sunos413.hd`. A raw disk is also what our own emulator and the
 upload read, with nothing to extract.
+
+## MAME, built with a fix
+
+`bash packages/cabinet/scripts/sparc-build-mame.sh [workdir]` clones MAME into
+`<workdir>/mame-src` (1.1 GB, shallow), checks out master as of 2026-11-30 (`0082875b`), applies
+[`mame-sun4c-82072.patch`](mame-sun4c-82072.patch), and builds only the Sun-4 driver, as
+`mame-src/sun` (77 MB, about a minute and a half on this Mac). `sunconsole.py` runs that binary
+when it exists, `SPARC_MAME` if set, and `mame` from the PATH otherwise.
+
+Without the patch, MAME 0.289 and master both stop the SS1 after "Starting real time clock...".
+The PC stays at `ffea7d50`, a PROM loop that reads a byte at virtual `ffee8000` until bit 7 is
+set. A Lua read tap on the `type1` bus showed the address is physical `07200000`, the floppy
+controller's main status register, and bit 7 is RQM, ready for a command byte. MAME emulates the
+SS1's Intel 82072 with its 82077AA model. The 82077 has a Digital Output Register, starts with it
+0, which holds the chip in reset, and reads its status as 0 until bit 2 of the DOR is set. The
+82072 has no DOR, so its PROM never writes one. The patch sets DOR bit 2 the first time the PROM
+touches the 82072's registers (offsets 0 and 1), leaving the 82077 registers the SS2 uses alone.
+With it the PROM probes the SBus and comes up. MAME 0.224 got past this point (MAME Testers report
+07753), so this is a later regression in the floppy controller code.
+
+The fix to SPARC's `ble` and `bg` conditions (`0883f740c5`, August 2026), which 0.289 lacks, was
+the first suspect; master has it and stopped in the same place.
 
 ## The console
 
@@ -62,6 +92,32 @@ python3 sunconsole.py stop
 `--fb` puts a bwtwo in slot 1 with a keyboard and a window, for OpenWindows. MAME without a
 window can ignore SIGTERM; `stop` sends SIGKILL after three seconds.
 
+The disk is on SCSI target 3, where an SS1's root disk is: SunOS calls it `sd0` and the PROM's
+default boot device is `sd@3,0`. (MAME's default puts it on target 0, which SunOS calls `sd3`.)
+SunOS runs ttya at 7 bits with even parity, so bit 7 of what it prints is the parity bit;
+`console.log` keeps the bytes as they came and `tail` and `wait` drop bit 7.
+
+## The install so far
+
+With no keyboard, PROM 2.9 starts in the old monitor (`>`). `n` gives the `ok` prompt, and
+`boot cdrom` boots `/sbus/esp@0,800000/sd@6,0:c` (the old `b sd(0,6,2)` form is refused). The
+CD's MUNIX kernel asks "1 - install SunOS mini-root"; 1, then "1 - yes, run format", `type` 12
+(`SUN2.1G`: 2733 cylinders and 2 alternates, 19 heads, 80 sectors, 4,157,200 blocks, which fits
+in the 4,194,304-block disk), `partition`, `label`, `y`, `quit`, `quit`. Its stock table,
+`SUN2.1G_PREINSTALL`:
+
+| Partition | Cylinders | Blocks | For |
+|---|---|---|---|
+| a | 0 to 40 | 62,320 | root |
+| b | 41 to 170 | 197,600 | swap, and the miniroot while installing |
+| c | all | 4,154,160 | the whole disk |
+| g | 171 to 1451 | 1,947,120 | /usr |
+| h | 1452 to 2732 | 1,947,120 | /home |
+
+The miniroot is copied from CD partition 2 to `sd0b`; choice 1 reboots into it, and it comes up
+as "SunOS Release 4.1.3 (MINIROOT)" with `root on sd0b` and a `#` prompt. The whole run so far is
+a few minutes of wall time.
+
 ## The install, as reported for MAME's SS1
 
 From a 2025 report of SunOS 4.1.2 on `sun4_60`: `b cdrom`, install the miniroot; `format` with
@@ -72,10 +128,9 @@ tried here.
 
 ## To check
 
-- **The first boot stops after "Starting real time clock...".** With a fresh NVRAM OpenBoot says it
-  set `diag-switch?` to true, and prints nothing after that, on both runs so far. Next: let it run
-  longer (diagnostics test all of memory), then try a keyboard and a frame buffer to see whether it
-  is waiting for one.
+- The IDPROM is blank (serial 16777215, Ethernet `ff:ff:ff:ff:ff:ff`, host ID `ffffffff`), and the
+  PROM's Ethernet loopback test fails. A host ID may matter to licensed software; an IDPROM image
+  can go in the NVRAM file.
 - Whether `suninstall` runs on the serial console, or the install has to be done by hand from the
   miniroot's shell (newfs, then the CD's tar files), which a script can also do.
 - OpenWindows on the bwtwo, with and without the `ldconfig` fix.
