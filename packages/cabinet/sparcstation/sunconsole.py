@@ -8,8 +8,10 @@ to <workdir>/console.log; anything written to the FIFO <workdir>/console.in is t
     sunconsole.py serve [--cdrom] [--fb] [--hd FILE]   run until MAME exits
     sunconsole.py type 'b cdrom'                       type a line (adds a carriage return)
     sunconsole.py wait 'ok ' [--timeout 300]           wait until the log ends with a match
+    sunconsole.py run 'ls /' [--timeout 600]           type a command, print its output up to '# '
     sunconsole.py tail [N]                             print the last N lines of the log
-    sunconsole.py stop                                 end MAME and the server
+    sunconsole.py snap                                 screenshot of the frame buffer
+    sunconsole.py stop                                 end MAME cleanly (saves the NVRAM)
 
 The README in this directory has the order of steps.
 """
@@ -27,6 +29,8 @@ W = os.environ.get("SPARC_WORK", os.path.expanduser("~/GroundUp/git/sparcstation
 LOG = os.path.join(W, "console.log")
 FIFO = os.path.join(W, "console.in")
 PIDS = os.path.join(W, "serve.pid")
+CONTROL = os.path.join(W, "control.cmd")
+HERE = os.path.dirname(os.path.abspath(__file__))
 # MAME built by scripts/sparc-build-mame.sh if there is one, else the one on PATH.
 BUILT = os.path.join(W, "mame-src", "sun")
 MAME = os.environ.get("SPARC_MAME") or (BUILT if os.path.exists(BUILT) else "mame")
@@ -43,9 +47,9 @@ def mame_args(a):
 		args += ["-scsibus:6", "cdrom", "-cdrom", os.path.join(W, "dl", "SunOS-4.1.3-SPARC.iso")]
 	# MAME on macOS starts full screen on its own Space and takes the keyboard, even with
 	# -video none, unless told to use a window.
-	args += ["-window", "-nomaximize"]
+	args += ["-window", "-nomaximize", "-autoboot_script", os.path.join(HERE, "control.lua")]
 	if a.fb:
-		args += ["-slot1", "bwtwo"]
+		args += ["-slot1", "bwtwo", "-mouse"]
 	else:
 		args += ["-slot1", "", "-keyboard", "", "-video", "none", "-sound", "none",
 			"-keyboardprovider", "none", "-mouseprovider", "none"]
@@ -63,7 +67,10 @@ def serve(a):
 	ls.listen(1)
 	ls.settimeout(30)
 	out = open(os.path.join(W, "mame.log"), "w")
-	p = subprocess.Popen(mame_args(a), cwd=W, stdout=out, stderr=subprocess.STDOUT)
+	if os.path.exists(CONTROL):
+		os.remove(CONTROL)
+	env = dict(os.environ, SPARC_CONTROL=CONTROL)
+	p = subprocess.Popen(mame_args(a), cwd=W, stdout=out, stderr=subprocess.STDOUT, env=env)
 	with open(PIDS, "w") as f:
 		f.write(f"{os.getpid()} {p.pid}\n")
 	c, _ = ls.accept()
@@ -92,12 +99,35 @@ def serve(a):
 	print("mame exited", p.returncode)
 
 
+def snap(a):
+	"""A screenshot of the frame buffer, through control.lua, into <workdir>/snap."""
+	with open(CONTROL, "w") as f:
+		f.write("snap\n")
+
+
+def alive(pid):
+	try:
+		os.kill(pid, 0)
+		return True
+	except ProcessLookupError:
+		return False
+
+
 def stop(a):
-	"""MAME on macOS can ignore SIGTERM with no window; SIGKILL after a few seconds."""
+	"""Ask MAME to exit through control.lua, which saves the NVRAM; if it is still running after
+	ten seconds, SIGTERM and then SIGKILL, which lose it."""
 	try:
 		pids = [int(x) for x in open(PIDS).read().split()]
 	except FileNotFoundError:
 		sys.exit("nothing to stop")
+	with open(CONTROL, "w") as f:
+		f.write("exit\n")
+	for _ in range(20):
+		if not alive(pids[-1]):
+			break
+		time.sleep(0.5)
+	else:
+		print("MAME did not exit; killing it, so the NVRAM is not saved")
 	for sig in (signal.SIGTERM, signal.SIGKILL):
 		for pid in reversed(pids):
 			try:
@@ -136,6 +166,23 @@ def wait(a):
 	sys.exit("timed out waiting for " + a.pattern)
 
 
+def run(a):
+	"""Type a command and print what it prints, up to the next shell prompt."""
+	start = len(log_text())
+	type_line(a)
+	pat = re.compile(a.prompt + r"\s*$")
+	t = time.time()
+	while time.time() - t < a.timeout:
+		time.sleep(0.5)
+		new = log_text()[start:]
+		lines = new.split("\n", 1)
+		if len(lines) > 1 and pat.search(lines[1]):
+			print(lines[1].replace("\r", "").rstrip())
+			return
+	print(log_text()[start:].replace("\r", ""))
+	sys.exit("timed out waiting for the prompt")
+
+
 def tail(a):
 	print("\n".join(log_text().replace("\r", "").split("\n")[-a.n:]))
 
@@ -158,9 +205,15 @@ def main():
 	w.add_argument("--timeout", type=float, default=300)
 	w.add_argument("--show", type=int, default=1500)
 	w.set_defaults(f=wait)
+	r = sub.add_parser("run")
+	r.add_argument("text")
+	r.add_argument("--prompt", default=r"(^|\n)# ", help="regex for the prompt that ends the output")
+	r.add_argument("--timeout", type=float, default=600)
+	r.set_defaults(f=run, raw=False)
 	l = sub.add_parser("tail")
 	l.add_argument("n", nargs="?", type=int, default=40)
 	l.set_defaults(f=tail)
+	sub.add_parser("snap").set_defaults(f=snap)
 	sub.add_parser("stop").set_defaults(f=stop)
 	a = ap.parse_args()
 	a.f(a)

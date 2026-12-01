@@ -7,9 +7,9 @@ directory, `~/GroundUp/git/sparcstation`, and go to the VM's data disk for the w
 scripts that fetch, build and upload them are in the repo.
 
 In progress. Built: the downloads with their sha1s, a MAME build with a fix to the SS1's floppy
-controller, a blank disk, and the serial console driven over a socket. The SS1 boots the CD,
-the disk is labeled, and the miniroot is installed on it and boots to a shell. Not yet: the
-install of SunOS itself, OpenWindows, the upload.
+controller, and the serial console driven over a socket. SunOS 4.1.3 is installed on the disk
+and boots multi-user, and OpenWindows 3 starts on a bwtwo. Not yet: a script for the install, the
+upload.
 
 ## Downloads
 
@@ -38,7 +38,11 @@ The install manual, *Solaris 1.1.1: SunOS 4.1.3_U1 and OpenWindows 3.0_U1 System
 dl/         the CD and the PROM tarballs
 roms/       what MAME's -rompath reads
 disks/      sunos413.hd, the raw 2 GiB disk; sparse, so a blank one takes no space
+            sunos413-installed.hd, a clone of it just after the install
 nvram/      the SS1's NVRAM as MAME saves it
+mame-src/   MAME's source and the build, mame-src/sun
+snap/       screenshots from sunconsole.py snap
+control.cmd what control.lua reads, written by stop and snap
 console.log everything ttya printed, appended
 console.in  a FIFO: what is written to it is typed at ttya
 mame.ini    window 1, maximize 0
@@ -86,18 +90,34 @@ python3 sunconsole.py serve --cdrom &       # MAME with the CD on SCSI id 6
 python3 sunconsole.py wait 'ok'             # until the log ends with the prompt
 python3 sunconsole.py type 'boot cdrom'
 python3 sunconsole.py tail 40
+python3 sunconsole.py run 'ls /'            # type a command, print its output up to '# '
 python3 sunconsole.py stop
 ```
 
-`--fb` puts a bwtwo in slot 1 with a keyboard and a window, for OpenWindows. MAME without a
-window can ignore SIGTERM; `stop` sends SIGKILL after three seconds.
+`run` takes `--prompt` for other prompts (`ok`, `ss1# `). A line typed at SunOS can be at most
+255 characters, so long loops go one command per `run`; `type` and `run` read `\n` and `\r` as
+escapes.
+
+MAME saves the NVRAM file (the PROM's settings and the clock) only when it exits cleanly, and
+without a window it ignores SIGTERM. So `serve` loads [`control.lua`](control.lua), and `stop`
+writes `exit` to `<workdir>/control.cmd`, which it reads; only if MAME is still running ten
+seconds later does `stop` kill it, which loses the NVRAM. `snap` writes `snap`, which saves a
+screenshot of the frame buffer in `<workdir>/snap`.
+
+`--fb` puts a bwtwo in slot 1, with MAME's Sun Type 5 keyboard and mouse taking the Mac's
+keyboard and mouse while the window has focus (`-mouse`). The PROM and SunOS then use the screen
+as the console, and ttya has its own login (turned on in `/etc/ttytab`), which `sunconsole.py`
+still drives. In the window every key goes to the Sun; Forward Delete (Fn-Delete) is MAME's key
+for getting its own controls back.
 
 The disk is on SCSI target 3, where an SS1's root disk is: SunOS calls it `sd0` and the PROM's
 default boot device is `sd@3,0`. (MAME's default puts it on target 0, which SunOS calls `sd3`.)
 SunOS runs ttya at 7 bits with even parity, so bit 7 of what it prints is the parity bit;
 `console.log` keeps the bytes as they came and `tail` and `wait` drop bit 7.
 
-## The install so far
+## The install
+
+### The miniroot
 
 With no keyboard, PROM 2.9 starts in the old monitor (`>`). `n` gives the `ok` prompt, and
 `boot cdrom` boots `/sbus/esp@0,800000/sd@6,0:c` (the old `b sd(0,6,2)` form is refused). The
@@ -115,25 +135,78 @@ in the 4,194,304-block disk), `partition`, `label`, `y`, `quit`, `quit`. Its sto
 | h | 1452 to 2732 | 1,947,120 | /home |
 
 The miniroot is copied from CD partition 2 to `sd0b`; choice 1 reboots into it, and it comes up
-as "SunOS Release 4.1.3 (MINIROOT)" with `root on sd0b` and a `#` prompt. The whole run so far is
-a few minutes of wall time.
+as "SunOS Release 4.1.3 (MINIROOT)" with `root on sd0b` and a `#` prompt.
+
+### SunOS, by hand from the miniroot
+
+`suninstall` is a full-screen forms program, so the install was done from the miniroot's shell
+instead, which `sunconsole.py run` can repeat. The CD's partition 0 is ISO 9660 (bsdtar on the Mac
+lists it: `tar -tvf SunOS-4.1.3-SPARC.iso`), and each install category on it is a tar file, named
+in `export/exec/kvm/sun4c_sunos_4_1_3/xdrtoc`. The root tar unpacks in `/`, `kvm` and `sys` in
+`/usr/kvm`, and the rest in `/usr`. In the miniroot:
+
+```
+newfs /dev/rsd0a; newfs /dev/rsd0g; newfs /dev/rsd0h
+mount /dev/sd0a /a; mkdir /a/usr; mount /dev/sd0g /a/usr
+mkdir /cdrom; mount -r -t hsfs /dev/sr0 /cdrom
+cd /a; tar xpf /cdrom/export/exec/proto_root_sunos_4_1_3
+cd /a/usr; tar xpf /cdrom/export/exec/sun4_sunos_4_1_3/usr
+mkdir /a/usr/kvm; cd /a/usr/kvm
+tar xpf /cdrom/export/exec/kvm/sun4c_sunos_4_1_3/kvm
+tar xpf /cdrom/export/exec/kvm/sun4c_sunos_4_1_3/sys
+cd /a/usr; tar xpf /cdrom/export/exec/sun4_sunos_4_1_3/<category>    (each, below)
+cd /a/usr; tar xpf /cdrom/export/share/sunos_4_1_3/manual
+cd /a/usr; cp bin/hostname bin/sh etc/ifconfig etc/init etc/mount etc/intr etc/hostconfig /a/sbin
+cp /a/usr/kvm/stand/vmunix /a/usr/kvm/stand/kadb /a; cp /a/usr/kvm/stand/boot.sun4c /a/boot
+cd /a/dev; sh MAKEDEV std pty0 pty1 pty2 win0 win1 win2 sd0 sd1 sd2 sd3 sr0 st0 fd0 bwtwo0 cgthree0 cgsix0 audio
+cd /a/usr/kvm/mdec; ./installboot -vlt /a/boot bootsd /dev/rsd0a
+```
+
+The categories: install, networking, shlib_custom, security, tli, uucp, system_v, text,
+debugging, sunview_users, sunview_programmers, sunview_demo, openwindows_users,
+openwindows_fonts, openwindows_demo, openwindows_programmers, graphics, demo and games; left out
+are versatec, user_diag and rfs. The `/sbin` copies are the list in the installer's own
+`/usr/etc/install/install.bin`. The root tar's `fstab` is a diskless client's, so it is replaced:
+
+```
+/dev/sd0a / 4.2 rw 1 1
+/dev/sd0g /usr 4.2 rw 1 2
+/dev/sd0h /home 4.2 rw 1 3
+```
+
+`/etc/hostname.le0` says `ss1` and `/etc/hosts` has `192.168.60.2 ss1`; with no hostname,
+`rc.boot` retries network configuration forever. Root has no password. Then `umount`, `fsck -p`,
+`reboot`, and at the PROM `setenv diag-switch? false`: with it true the PROM boots from the
+network first.
+
+The unpacking takes about two and a half minutes of wall time, and the whole install from a blank
+disk about fifteen. SunOS comes up multi-user ("SunOS Release 4.1.3 (GENERIC) #3", `ss1 login:`)
+with 3 MB used on `/` and 146 MB on `/usr`. `disks/sunos413-installed.hd` is a copy of the disk at
+that point, made with `cp -c` (an APFS clone, which takes no space until one of them changes).
+
+### OpenWindows
+
+As root on ttya, with the bwtwo in (`serve --fb`): `ldconfig`, then
+`setenv OPENWINHOME /usr/openwin; /usr/openwin/bin/openwin`. `xnews`, `olwm` and a `cmdtool` start,
+about 20 seconds after the command, and nothing is printed. Whether the 1993 `ldconfig` fix was
+needed is not known: `ldconfig` was run first.
 
 ## The install, as reported for MAME's SS1
 
 From a 2025 report of SunOS 4.1.2 on `sun4_60`: `b cdrom`, install the miniroot; `format` with
 type 10 (Sun 1.3GB), partition table SUN1.3G_PREINSTALL, label; boot the miniroot; `suninstall`.
 It said OpenWindows and networking did not work. A sun-managers answer of 1993 for `openwin`
-failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed. Both are to be
-tried here.
+failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 
 ## To check
 
 - The IDPROM is blank (serial 16777215, Ethernet `ff:ff:ff:ff:ff:ff`, host ID `ffffffff`), and the
   PROM's Ethernet loopback test fails. A host ID may matter to licensed software; an IDPROM image
   can go in the NVRAM file.
-- Whether `suninstall` runs on the serial console, or the install has to be done by hand from the
-  miniroot's shell (newfs, then the CD's tar files), which a script can also do.
-- OpenWindows on the bwtwo, with and without the `ldconfig` fix.
+- The clock: the TOD chip was never set, so SunOS says 1970. A fixed date would suit lockstep.
+- Networking: `le0` comes up with Ethernet address 0:0:0:0:0:0, and nothing is attached to it.
+- A script that does the whole install with `sunconsole.py run`, from the steps above.
+- What OpenWindows looks like on the screen, through `sunconsole.py snap`.
 
 ## Serving
 
