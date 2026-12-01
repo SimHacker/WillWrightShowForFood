@@ -1057,4 +1057,8 @@ Noticias, below the operators it implements, catches every stencil, paint and cl
 some inputs left unknown, the residue is a small drawing program with holes. A record of who
 painted each pixel also gives neoPSIBER a "why is this pixel this color" view.
 
+**Everything the 340 does, with PostScript.** Pointing at any part of the screen to see the code
+that drew it, the light pen in instruction edit mode, the shadow pass, tags, pies, captures and
+flat display lists all carry over to Noticias's paints: [POSTSCRIPT-VIEWS.md](POSTSCRIPT-VIEWS.md).
+
 ↑ [README](README.md) · [DESIGN](DESIGN.md) · [TAGS-AND-PIES](TAGS-AND-PIES.md)

@@ -223,7 +223,8 @@ server), what the 340 drew in a frame is a sequence of strokes, and the `Recorde
 [media.ts](src/media.ts) already keeps them. To add: write each frame out as a flat 340 display
 list of points, vectors and parameter words, with no jumps and no CPU, so any 340, including the
 display terminal, plays it like a movie. Most of a frame repeats the one before, so a frame can be
-stored as the words that changed.
+stored as the words that changed. The same list for PostScript, recorded inside Noticias, is in
+[POSTSCRIPT-VIEWS.md](POSTSCRIPT-VIEWS.md).
 
 **After HyperLook.** HyperLook, the user-configurable GUI system for NeWS that Don developed with
 Arthur van Hoff at the Turing Institute, and on which he ported SimCity to Unix, worked this way.
