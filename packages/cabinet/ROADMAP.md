@@ -1070,8 +1070,13 @@ with a dummy. The other editors sit beside it:
 - the Korz slot editors;
 - the Micropolis tools and phase slots.
 
-Each claims the kinds of things it can edit, several can be open on one thing, and an edit in
-one shows in the rest. Editors are made of what they edit, so they can be edited too. "Edit" in
+What an editor needs from a container (a stack, card, outline node, canvas or 340 view, nested
+to any depth) is three hooks: input capture, to see events before the objects do and keep the
+ones on its handles; pre-draw, for grids and guides under the objects; and post-draw, for
+selection and move and resize handles over them. "That's about all! Not as complex as OLE."
+HyperLook 1.5 had the post-draw hook (`DrawSelect`); the other two are to add. Each editor claims
+the kinds of things it can edit, several can be open on one thing, and an edit in one shows in
+the rest. Editors are made of what they edit, so they can be edited too. "Edit" in
 the outline or a pie offers every editor that claims the thing.
 
 **Everything the 340 does, with PostScript.** Pointing at any part of the screen to see the code
