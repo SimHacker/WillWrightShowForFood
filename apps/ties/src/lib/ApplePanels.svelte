@@ -398,7 +398,14 @@
 			/>
 		</Outline>
 		<Outline id="apple-korz-browser" title="Korz browser" hint="Browse the 6502's sea, its slots, the compiled blocks and the JavaScript the resolver and the compiler generated. Read-only." opened>
-			<KorzBrowser roots={() => apple.korzRoots()} follow={() => apple.korzFollow()} onOpen={openMemAt} />
+			<KorzBrowser
+				roots={() => apple.korzRoots()}
+				follow={() => apple.korzFollow()}
+				onOpen={openMemAt}
+				machine="apple2"
+				dumpInfo={() => ({ engine: apple.id, label: engine })}
+				snapshot={apple.korz ? () => apple.snapshot() : null}
+			/>
 		</Outline>
 	</Outline>
 {/snippet}

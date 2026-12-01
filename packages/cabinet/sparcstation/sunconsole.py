@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Run MAME's SPARCstation 1 with ttya as the console, on a socket, so a script can work it.
+
+With no frame buffer in slot 1 and no keyboard, OpenBoot and SunOS use ttya. MAME's null modem
+carries ttya over a TCP connection to this program. Everything the machine prints is appended
+to <workdir>/console.log; anything written to the FIFO <workdir>/console.in is typed at it.
+
+    sunconsole.py serve [--cdrom] [--fb] [--hd FILE]   run until MAME exits
+    sunconsole.py type 'b cdrom'                       type a line (adds a carriage return)
+    sunconsole.py wait 'ok ' [--timeout 300]           wait until the log ends with a match
+    sunconsole.py tail [N]                             print the last N lines of the log
+    sunconsole.py stop                                 end MAME and the server
+
+The README in this directory has the order of steps.
+"""
+import argparse
+import os
+import re
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+
+W = os.environ.get("SPARC_WORK", os.path.expanduser("~/GroundUp/git/sparcstation"))
+LOG = os.path.join(W, "console.log")
+FIFO = os.path.join(W, "console.in")
+PIDS = os.path.join(W, "serve.pid")
+PORT = int(os.environ.get("SPARC_PORT", "2350"))
+
+
+def mame_args(a):
+	args = ["mame", "sun4_60", "-rompath", os.path.join(W, "roms"), "-skip_gameinfo",
+		"-nvram_directory", os.path.join(W, "nvram"), "-cfg_directory", os.path.join(W, "cfg"),
+		"-rs232a", "null_modem", "-bitb", f"socket.127.0.0.1:{PORT}",
+		"-scsibus:1", "", "-scsibus:0", "harddisk", "-hard", a.hd]
+	if a.cdrom:
+		args += ["-scsibus:6", "cdrom", "-cdrom", os.path.join(W, "dl", "SunOS-4.1.3-SPARC.iso")]
+	if a.fb:
+		args += ["-slot1", "bwtwo", "-window"]
+	else:
+		args += ["-slot1", "", "-keyboard", "", "-video", "none", "-sound", "none"]
+	if not a.throttle:
+		args += ["-nothrottle"]
+	return args
+
+
+def serve(a):
+	if not os.path.exists(FIFO):
+		os.mkfifo(FIFO)
+	ls = socket.socket()
+	ls.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+	ls.bind(("127.0.0.1", PORT))
+	ls.listen(1)
+	ls.settimeout(30)
+	out = open(os.path.join(W, "mame.log"), "w")
+	p = subprocess.Popen(mame_args(a), cwd=W, stdout=out, stderr=subprocess.STDOUT)
+	with open(PIDS, "w") as f:
+		f.write(f"{os.getpid()} {p.pid}\n")
+	c, _ = ls.accept()
+	log = open(LOG, "ab", buffering=0)
+	log.write(b"\n--- serve %s ---\n" % time.strftime("%Y-%m-%d %H:%M:%S").encode())
+
+	def typer():
+		while True:
+			with open(FIFO, "rb") as f:
+				for line in f:
+					for ch in line:
+						c.sendall(bytes([ch]))
+						time.sleep(0.01)
+
+	threading.Thread(target=typer, daemon=True).start()
+	c.settimeout(1)
+	while p.poll() is None:
+		try:
+			d = c.recv(4096)
+		except socket.timeout:
+			continue
+		if not d:
+			break
+		log.write(d)
+	p.wait()
+	print("mame exited", p.returncode)
+
+
+def stop(a):
+	"""MAME on macOS can ignore SIGTERM with no window; SIGKILL after a few seconds."""
+	try:
+		pids = [int(x) for x in open(PIDS).read().split()]
+	except FileNotFoundError:
+		sys.exit("nothing to stop")
+	for sig in (signal.SIGTERM, signal.SIGKILL):
+		for pid in reversed(pids):
+			try:
+				os.kill(pid, sig)
+			except ProcessLookupError:
+				pass
+		time.sleep(3)
+	os.remove(PIDS)
+
+
+def type_line(a):
+	s = a.text.encode("latin1").decode("unicode_escape")
+	with open(FIFO, "w") as f:
+		f.write(s if a.raw else s + "\r")
+
+
+def log_text():
+	with open(LOG, "rb") as f:
+		return f.read().decode("latin1")
+
+
+def wait(a):
+	pat = re.compile(a.pattern + r"\s*$")
+	t = time.time()
+	while time.time() - t < a.timeout:
+		if pat.search(log_text()[-400:]):
+			print(log_text()[-a.show:])
+			return
+		time.sleep(0.5)
+	print(log_text()[-a.show:])
+	sys.exit("timed out waiting for " + a.pattern)
+
+
+def tail(a):
+	print("\n".join(log_text().replace("\r", "").split("\n")[-a.n:]))
+
+
+def main():
+	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+	sub = ap.add_subparsers(dest="cmd", required=True)
+	s = sub.add_parser("serve")
+	s.add_argument("--cdrom", action="store_true", help="put the SunOS 4.1.3 CD on SCSI id 6")
+	s.add_argument("--fb", action="store_true", help="bwtwo in slot 1, keyboard and a window")
+	s.add_argument("--throttle", action="store_true", help="run at the real machine's speed")
+	s.add_argument("--hd", default=os.path.join(W, "disks", "sunos413.hd"))
+	s.set_defaults(f=serve)
+	t = sub.add_parser("type")
+	t.add_argument("text")
+	t.add_argument("--raw", action="store_true", help="no carriage return; \\r and \\x03 escapes work")
+	t.set_defaults(f=type_line)
+	w = sub.add_parser("wait")
+	w.add_argument("pattern")
+	w.add_argument("--timeout", type=float, default=300)
+	w.add_argument("--show", type=int, default=1500)
+	w.set_defaults(f=wait)
+	l = sub.add_parser("tail")
+	l.add_argument("n", nargs="?", type=int, default=40)
+	l.set_defaults(f=tail)
+	sub.add_parser("stop").set_defaults(f=stop)
+	a = ap.parse_args()
+	a.f(a)
+
+
+if __name__ == "__main__":
+	main()

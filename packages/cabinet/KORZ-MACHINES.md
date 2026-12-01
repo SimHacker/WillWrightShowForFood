@@ -381,7 +381,9 @@ guard value on the PDP-7's sea.
 
 `why` answers for every one of them.
 
-**Korz′, the LLM as a second dispatcher.** This is the speculative part, designed in
+**Korz′, the LLM as a second dispatcher.** The whole pipeline (warm-up runs, a recorded profile,
+overlays made from it ahead of time and reviewed in git) is [KORZ-PRIME.md](KORZ-PRIME.md); this
+section is its first case, one accelerator at a time. This is the speculative part, designed in
 [moollm/designs/korz](https://github.com/SimHacker/moollm/tree/main/designs/korz). The profiler
 measures the guest. Korz′ asks a model to accelerate one hot subroutine at a time, on a 6502, a
 PDP-7, or whichever processor fetched it.

@@ -4252,7 +4252,13 @@
 		{/snippet}
 		{#snippet korzBody()}
 			<div class="row app korz-row" data-panel="korz" role="group" aria-label="Korz">
-				<KorzBrowser roots={korzRoots} follow={korzFollow} onOpen={(a) => openMemAt(a, 'code')} />
+				<KorzBrowser
+					roots={korzRoots}
+					follow={korzFollow}
+					onOpen={(a) => openMemAt(a, 'code')}
+					machine="pdp7"
+					dumpInfo={() => ({ rung: cpuLevel, program: programId, cycles: box?.cycles ?? 0, pc: cpu?.pc ?? null })}
+				/>
 			</div>
 		{/snippet}
 		{#snippet memBody()}

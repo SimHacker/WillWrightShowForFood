@@ -7,11 +7,13 @@
 	/**
 	 * roots() gives the top nodes. follow(), if given, gives the node for where the machine is
 	 * now (the block at the PC), shown when Follow is on. onOpen(addr) opens memory there.
-	 * @type {{ roots: () => import('@wwsff/cabinet/korz/inspect').KorzNode[], follow?: (() => import('@wwsff/cabinet/korz/inspect').KorzNode | null) | null, onOpen?: ((addr: number) => void) | null, height?: string }}
+	 * machine, dumpInfo and snapshot are KorzDump's: with machine set, the bar has its buttons.
+	 * @type {{ roots: () => import('@wwsff/cabinet/korz/inspect').KorzNode[], follow?: (() => import('@wwsff/cabinet/korz/inspect').KorzNode | null) | null, onOpen?: ((addr: number) => void) | null, height?: string, machine?: string, dumpInfo?: (() => Record<string, unknown>) | null, snapshot?: (() => any) | null }}
 	 */
 	import { onMount } from 'svelte';
+	import KorzDump from './KorzDump.svelte';
 
-	let { roots, follow = null, onOpen = null, height = '22rem' } = $props();
+	let { roots, follow = null, onOpen = null, height = '22rem', machine = '', dumpInfo = null, snapshot = null } = $props();
 
 	/** Shown at most per branch; the rest are counted. */
 	const MAX_SHOWN = 400;
@@ -189,6 +191,7 @@
 			<label title="Show the compiled block the machine is in now"><input type="checkbox" bind:checked={following} /> Follow PC</label>
 		{/if}
 		<span class="hint">Read-only. Open a branch with ▸; pick a name to see its code.</span>
+		{#if machine}<KorzDump {machine} {roots} info={dumpInfo} {snapshot} />{/if}
 	</div>
 	<div class="panes" bind:this={panes} style:--tree={treeW ? `${treeW}px` : null}>
 		<ul class="tree" aria-label="Korz structures">{@render branch(top, '', 0)}</ul>

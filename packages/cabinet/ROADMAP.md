@@ -38,6 +38,7 @@ to 25). Where a design already has a home it is linked, not repeated:
 | 25 | Other Forth hardware: a Novix NC4016 running cmForth, a GA144 running arrayForth | after the Forth device is stable | [FORTH-DEVICE.md, other Forth hardware](FORTH-DEVICE.md#other-forth-hardware) |
 | 26 | A Micropolis CPU: the C++ WebAssembly engine as the oracle, a TypeScript engine, then Korz interpret, resolve and compile rungs; every phase a slot to watch, swap or extend; Chaim's reverse diagrams live on it, and more | SimCity opened all the way, as Alan Kay asked of software; the same rungs the PDP-7 and Apple have | [§17](#17-a-micropolis-cpu) |
 | 27 | neoPSIBER: the outliner grows into PSIBER's successor, with window modes (outline, tiled, overlapping, tabbed, zooming, pie menus) and views that persist, can be shared, and interpolate; Noticias as a NeWS CPU beside the Micropolis one | the outline and the pinned toolbar are the start of it already; every CPU's state is nodes | [§18](#18-neopsiber-the-outline-grows-into-psiber) |
+| 28 | Korz′: warm-up runs from recorded, scripted or generated input; a profile from them; overlays of Korz slots made from it ahead of time, checked into git, reviewed, and replayed in lockstep in CI | the emulator stays deterministic and the inference runs afterwards, offline; files in git join them. The debug dump is built and is the profile's format | [KORZ-PRIME.md, order of work](KORZ-PRIME.md#order-of-work); [KORZ-DUMP.md](KORZ-DUMP.md) |
 
 Odds and ends are in [§14](#14-small-items).
 

@@ -69,6 +69,10 @@ largest (generated JavaScript). Counting costs the PDP-7 about 2% on the Turing 
 noise. Time per block is not counted; each block is a named function, so the browser's Performance
 panel attributes time to it by name.
 
+**Debug dumps.** Copy YAML and Dump, on every Korz panel, write the whole tree at once, every
+branch open, as one YAML document or as a zip of a directory with the machine's snapshot
+([KORZ-DUMP.md](KORZ-DUMP.md)).
+
 ## What Don's Forth showed
 
 Don's ProDOS Forth (`forth-ok.po`) runs on the Korz Apple with the cabinet's Videx in slot 3

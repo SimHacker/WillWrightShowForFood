@@ -31,6 +31,7 @@
 	import { STYLES } from '../bus-dance.svelte.js';
 	import EasterEggs from '../EasterEggs.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
+	import KorzDump from '../KorzDump.svelte';
 	import { eggs } from '../easter-eggs.svelte.js';
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
@@ -494,6 +495,19 @@
 		const total = handed.reduce((n, [, c]) => n + c, 0);
 		return `the halves switch's coprocessor: ${total.toLocaleString('en')} instructions so far (${handed.map(([op, c]) => `${disassemble10(op * 2 ** 27).name ?? op.toString(8)} ${c.toLocaleString('en')}`).join(', ')})`;
 	});
+	/** The KA10 has no sea yet, so its dump is the rungs, the worker's last stats and the snapshot. */
+	const korzDumpRoots = () => [
+		{
+			id: 'rungs',
+			label: 'Rungs',
+			text: [
+				`SIMH port (Ka10): the reference; on this page ${pdp10.stats ? handedOver : "the halves switch's coprocessor"}`,
+				'Halves switch (Ka10Halves): runs the KA10',
+				'Korz sea: not built (PDP10.md, the KA10 as a sea)'
+			].join('\n')
+		},
+		{ id: 'stats', label: 'Stats', note: 'the worker’s last report', text: JSON.stringify(pdp10.stats, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2) ?? 'null' }
+	];
 
 	/** The data switches as a music seed, an entry's `switches:` in its/catalog.yml. */
 	const seed = {
@@ -980,6 +994,7 @@
 			and
 			<a href="{PDP10_DOC}#the-ka10-as-a-sea" target="_blank" rel="noopener noreferrer" data-view data-name="PDP10.md: the KA10 as a sea">the sea's plan</a> open in the viewer.
 		</p>
+		<p><KorzDump machine="ka10" roots={korzDumpRoots} info={() => ({ system: snapOf, running: !!pdp10.stats })} snapshot={pdp10.stats ? () => pdp10.snapshot() : null} /></p>
 	</Outline>
 {/snippet}
 
