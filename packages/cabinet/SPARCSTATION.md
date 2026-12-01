@@ -257,6 +257,54 @@ instructions a second in Node 26 on an M4 Max. A SPARC switch does a TLB lookup 
 and store and will be slower than that. Running faster than a real SS2 in Chrome is the goal; the
 measurements go in BENCHMARKS.md when there is something to measure.
 
+## Faster than history
+
+A machine no one built, tuned for an OpenWindows desktop, with the same SunOS and Solaris
+binaries. Each change is a model parameter or a device option, so the historical SS2 stays one
+setting away and lockstep against it still works. Counters decide which changes are worth
+keeping: window traps, PMEG and context steals, TLB misses, disk waits, time idle, and
+instructions per `xnews` frame.
+
+In the order they are likely to pay:
+
+1. **Disks with no seek or rotation.** A SCSI command completes on the next event. Much of a
+   1990s desktop's waiting is the disk.
+2. **Idle skipping**, already in the design ([above](#the-interpreter-written-for-v8)): an idle
+   machine costs the host nothing.
+3. **The GX drawing engine as typed-array operations.** A fill is `fill`, a blit is
+   `copyWithin` row by row, and the CPU waits for nothing. `xnews` and the GX drivers already
+   send their drawing there. A larger screen comes after that: the GX+ and TGX+ drove 1600×1280
+   from 4 MB, and the drivers read the size from the card's PROM. A larger size needs a new
+   FCode PROM, which is Forth.
+4. **Accelerators for hot routines** ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), Korz′):
+   `bcopy` and `bzero` in the kernel and libc as typed-array copies; the V7 multiply and divide
+   routines (`.mul`, `.umul`, `.div`, `.udiv`, `.rem`, `.urem`), which every program calls in
+   place of the instructions V8 added; the kernel's window overflow and underflow handlers. Each
+   one is guarded by the bytes of the routine and checked in lockstep against the interpreter.
+   Turning on the V8 instructions helps only code compiled for them, which SunOS's own binaries
+   are not.
+5. **More PMEGs and contexts.** The limit OpenWindows feels most on a real sun4c
+   ([above](#which-sparcstation-to-emulate)). It depends on the kernel: an SS2 segment map entry
+   holds a PMEG number in 8 bits, and SunOS may keep PMEG and context numbers in fields that
+   width. NetBSD reads the counts from the PROM's `mmu-npmg` and `mmu-nctx` properties, which an
+   `nvramrc` script could change before boot. Try NetBSD first, then SunOS.
+6. **More register windows.** SPARC allows up to 32; `CWP` has 5 bits and `WIM` has 32. In the
+   emulator a bigger register file is free: it is a longer `Int32Array`, and the register maps
+   are rebuilt on `SAVE` and `RESTORE` whatever its size. The guest is the question. A kernel
+   finds the count by writing all ones to `WIM` and reading back which bits stuck (the V8
+   manual: "a bit vector in which the implemented windows (and only the implemented windows)
+   are indicated by 1's"), and then has to use it. Linux's sparc32 trap handlers are written for
+   8 windows and patched at boot for 7 ([wof.S](https://github.com/torvalds/linux/blob/v6.19/arch/sparc/kernel/wof.S)),
+   so 16 would break them. SunOS 4 and the SS2's PROM handle both 7 and 8, and whether they go
+   beyond that is unknown until tried. The gain would be modest: fewer overflow and underflow
+   traps on deep calls, and more resident windows to write out at each context switch and
+   window flush.
+7. **More memory.** 128 MB, the SS2's limit, as soon as the PROM's memory probe and the kernel
+   accept it. Beyond what the PMEGs map, memory serves as file cache.
+8. **Host services on existing drivers.** An NFS server in the page, on the emulated Ethernet,
+   would share the browser's files with SunOS through a driver SunOS already has. A small client
+   bridging the X selection would share the clipboard.
+
 ## In the page
 
 - **A worker** runs the machine, as the PDP-10 page does; the page draws the frame buffer and
