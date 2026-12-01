@@ -1,5 +1,5 @@
 diff --git a/src/devices/bus/sbus/cgthree.cpp b/src/devices/bus/sbus/cgthree.cpp
-index c0e5c8f1..9889a2e4 100644
+index c0e5c8f1..985ee23b 100644
 --- a/src/devices/bus/sbus/cgthree.cpp
 +++ b/src/devices/bus/sbus/cgthree.cpp
 @@ -18,7 +18,8 @@ void sbus_cgthree_device::mem_map(address_map &map)
@@ -20,7 +20,7 @@ index c0e5c8f1..9889a2e4 100644
  
  	BT458(config, m_ramdac);
  }
-@@ -52,14 +54,102 @@ sbus_cgthree_device::sbus_cgthree_device(const machine_config &mconfig, const ch
+@@ -52,14 +54,96 @@ sbus_cgthree_device::sbus_cgthree_device(const machine_config &mconfig, const ch
  {
  }
  
@@ -50,12 +50,6 @@ index c0e5c8f1..9889a2e4 100644
 +
 +void sbus_cgthree_device::ramdac_w(offs_t offset, uint32_t data, uint32_t mem_mask)
 +{
-+	static int traced = 0;
-+	if (traced < 600 && getenv("CG3_TRACE"))
-+	{
-+		traced++;
-+		osd_printf_info("cg3 ramdac_w %d = %08x & %08x %s\n", offset, data, mem_mask, machine().describe_context());
-+	}
 +	for (int shift = 24; shift >= 0; shift -= 8)
 +	{
 +		if (!((mem_mask >> shift) & 0xff))

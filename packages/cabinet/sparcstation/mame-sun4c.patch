@@ -1,0 +1,102 @@
+diff --git a/src/mame/sun/sun4.cpp b/src/mame/sun/sun4.cpp
+index 4c1511ba..1c36491e 100644
+--- a/src/mame/sun/sun4.cpp
++++ b/src/mame/sun/sun4.cpp
+@@ -583,6 +583,7 @@ protected:
+ 	void irq_w(u8 data);
+ 	u8 fdc_r(offs_t offset);
+ 	void fdc_w(offs_t offset, u8 data);
++	void fdc_82072_access();
+ 	u8 auxio_r();
+ 	void auxio_w(u8 data);
+ 	u32 dma_ctrl_r();
+@@ -649,6 +650,7 @@ protected:
+ 	u32 m_dma_pack_register;
+ 	bool m_scsi_irq;
+ 	bool m_fdc_irq;
++	bool m_fdc_82077 = false; // SS2, IPX and ELC; the others have an 82072, with offsets 0 and 1 only
+ 
+ 	u8 m_irq_reg;    // IRQ control
+ 	u8 m_scc_int[2];
+@@ -930,12 +932,31 @@ void sun4c_state::machine_reset()
+ 	sun4_base_state::machine_reset();
+ }
+ 
++// The 82072 (SS1, SS1+, IPC, SLC) has no Digital Output Register, so nothing holds it in reset
++// after power-up. The 82077 model it is emulated with starts with DOR = 0, in reset, and its
++// MSR reads 0 until DOR bit 2 is set, which an 82072 PROM never does.
++void sun4_base_state::fdc_82072_access()
++{
++	const u8 dor = m_fdc->dor_r();
++	if (!BIT(dor, 2))
++		m_fdc->dor_w(dor | 0x04);
++}
++
+ u8 sun4_base_state::fdc_r(offs_t offset)
+ {
+ 	u8 data = 0;
+ 	if (machine().side_effects_disabled())
+ 		return data;
+ 
++	if (offset < 2)
++		fdc_82072_access();
++	else if (!m_fdc_82077)
++	{
++		// Solaris 2 tells the chips apart by writing 0xaa at offset 2 and reading it back.
++		LOGMASKED(LOG_FDC_READS, "%s: fdc_r, no register at %d on the i82072\n", machine().describe_context(), (int)offset);
++		return data;
++	}
++
+ 	switch(offset)
+ 	{
+ 		case 0: // Main Status (R, 82072)
+@@ -978,6 +999,14 @@ u8 sun4_base_state::fdc_r(offs_t offset)
+ 
+ void sun4_base_state::fdc_w(offs_t offset, u8 data)
+ {
++	if (offset < 2)
++		fdc_82072_access();
++	else if (!m_fdc_82077)
++	{
++		LOGMASKED(LOG_FDC_WRITES, "%s: fdc_w, no register at %d on the i82072, %02x\n", machine().describe_context(), (int)offset, data);
++		return;
++	}
++
+ 	switch(offset)
+ 	{
+ 		case 0: // Data Rate Select Register (W, 82072)
+@@ -1294,6 +1323,10 @@ void sun4_base_state::dma_ctrl_w(offs_t offset, u32 data, u32 mem_mask)
+ 
+ 	if (data & DMA_EN_DMA && (m_dma_ctrl & DMA_REQ_PEND))
+ 		dma_transfer();
++
++	// The IRQ is INT_PEND or ERR_PEND gated by INT_EN; Solaris 2 sets INT_EN with an ESP
++	// interrupt already pending, and without this the CPU never saw it.
++	dma_check_interrupts();
+ }
+ 
+ void sun4_base_state::dma_addr_w(offs_t offset, u32 data, u32 mem_mask)
+@@ -1528,6 +1561,7 @@ void sun4c_state::sun4_20(machine_config &config)
+ void sun4c_state::sun4_25(machine_config& config)
+ {
+ 	sun4c(config);
++	m_fdc_82077 = true;
+ 
+ 	m_ram->set_extra_options("16M,32M,48M,64M");
+ 
+@@ -1570,6 +1604,7 @@ void sun4c_state::sun4_40(machine_config &config)
+ void sun4c_state::sun4_50(machine_config &config)
+ {
+ 	sun4c(config);
++	m_fdc_82077 = true;
+ 
+ 	m_mmu->set_ctx_mask(0xf);
+ 	m_mmu->set_pmeg_mask(0xff);
+@@ -1608,6 +1643,7 @@ void sun4c_state::sun4_65(machine_config &config)
+ void sun4c_state::sun4_75(machine_config &config)
+ {
+ 	sun4c(config);
++	m_fdc_82077 = true;
+ 
+ 	m_mmu->set_ctx_mask(0xf);
+ 	m_mmu->set_pmeg_mask(0xff);

@@ -2,6 +2,8 @@
 -- clock) only when it exits cleanly, and with no window it ignores SIGTERM, so `sunconsole.py stop`
 -- writes "exit" to the file named by SPARC_CONTROL and this asks MAME to quit. "snap" saves a
 -- screenshot of the frame buffer in MAME's snap directory (<workdir>/snap).
+-- SPARC_LUA names one more script to run, since MAME takes only one -autoboot_script.
+if os.getenv("SPARC_LUA") then dofile(os.getenv("SPARC_LUA")) end
 local path = os.getenv("SPARC_CONTROL")
 local frames = 0
 if path then

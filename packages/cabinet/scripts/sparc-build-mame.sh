@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Build MAME with only the Sun-4 driver, for the SPARCstation reference
 # (packages/cabinet/sparcstation/README.md), with each sparcstation/mame-*.patch applied.
-# mame-sun4c-82072.patch: without it the SS1's PROM spins after "Starting real time clock...",
-# polling the floppy controller's status register: MAME emulates the SS1's 82072 with its 82077
-# model, which starts held in reset by a Digital Output Register the 82072 does not have.
+# mame-sun4c.patch: without it the SS1's PROM spins after "Starting real time clock...",
+# polling the floppy controller's status register (MAME emulates the SS1's 82072 with its 82077
+# model, which starts held in reset by a Digital Output Register the 82072 does not have);
+# Solaris 2.1 panics on the floppy interrupt; and every Solaris SCSI command waits for a timeout,
+# because the DMA chip's interrupt enable did not re-check a pending SCSI interrupt.
 # mame-cgthree-cmap.patch: without it SunOS never loads the cgthree's colour map, so OpenWindows
 # comes up in the PROM's colours. The source goes in the work dir, outside the repo; the binary
 # is <workdir>/mame-src/sun, which sunconsole.py uses when it exists.

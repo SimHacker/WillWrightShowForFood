@@ -9,8 +9,8 @@ scripts that fetch, build and upload them are in the repo.
 In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
 controller and the cgthree's colour map, and the serial console driven over a socket. SunOS 4.1.3
 is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in colour,
-on a cgthree. Not yet: OpenWindows on the TurboGX, a script for the install, Solaris 2.1, the
-upload.
+on a cgthree. Solaris 2.1 is installed on a second disk and boots multi-user. Not yet:
+OpenWindows on the TurboGX and on Solaris, a script for the SunOS install, the upload.
 
 ## Downloads
 
@@ -65,7 +65,7 @@ upload read, with nothing to extract.
 
 `bash packages/cabinet/scripts/sparc-build-mame.sh [workdir]` clones MAME into
 `<workdir>/mame-src` (1.1 GB, shallow), checks out master as of 2026-11-30 (`0082875b`), applies
-[`mame-sun4c-82072.patch`](mame-sun4c-82072.patch) and
+[`mame-sun4c.patch`](mame-sun4c.patch) and
 [`mame-cgthree-cmap.patch`](mame-cgthree-cmap.patch), and builds only the Sun-4 driver, as
 `mame-src/sun` (77 MB, about a minute and a half on this Mac). `sunconsole.py` runs that binary
 when it exists, `SPARC_MAME` if set, and `mame` from the PATH otherwise.
@@ -80,6 +80,15 @@ SS1's Intel 82072 with its 82077AA model. The 82077 has a Digital Output Registe
 touches the 82072's registers (offsets 0 and 1), leaving the 82077 registers the SS2 uses alone.
 With it the PROM probes the SBus and comes up. MAME 0.224 got past this point (MAME Testers report
 07753), so this is a later regression in the floppy controller code.
+
+The same patch takes the 82077's registers at offsets 2 to 7 away from the machines with an
+82072, which have none there. Solaris 2.1 tells the two chips apart by writing 0 and then `aa`
+at offset 2 and reading it back. In MAME the 0 went to the 82077's DOR and put the chip in reset;
+the next access at offset 0 took it out again, and the interrupt the chip raises after a reset
+reached the CPU (level 11) before Solaris had a floppy driver. Solaris printed "level 11 iobus
+interrupt not serviced" and panicked ("recursive mutex_enter"). With nothing at offsets 2 to 7 it
+boots to the installer. The SS2, IPX and ELC configurations set `m_fdc_82077` and keep the
+registers.
 
 The fix to SPARC's `ble` and `bg` conditions (`0883f740c5`, August 2026), which 0.289 lacks, was
 the first suspect; master has it and stopped in the same place.
@@ -110,6 +119,9 @@ python3 sunconsole.py run 'ls /'            # type a command, print its output u
 python3 sunconsole.py stop
 ```
 
+`screen` replays the log through `pyte` (`pip install pyte`) and prints the 80 by 24 screen a
+VT100 would show, for full-screen programs. `serve --ram 32m` sets the RAM (4m to 64m, 16m if
+not given), and `SPARC_LUA=<file>` has `control.lua` run one more Lua script, such as a tap.
 `run` takes `--prompt` for other prompts (`ok`, `ss1# `). A line typed at SunOS can be at most
 255 characters, so long loops go one command per `run`; `type` and `run` read `\n` and `\r` as
 escapes.
@@ -219,6 +231,49 @@ and the TNT demos run, on the bwtwo and on the cgthree.
 On the TurboGX, `xnews` starts and never draws: it loops reading and writing the cgsix's MISC
 register. Not yet looked into.
 
+## Solaris 2.1
+
+A second SS1 with its own work directory, `~/GroundUp/git/sparcstation/solaris21`, so it can run
+beside the SunOS one: `roms`, `dl` and `mame-src` are links to the main work dir, and it has its
+own `nvram/`, `disks/solaris21.hd` (raw, 2 GiB, blank) and `mame.ini`. `sunconsole.py` takes the
+directory from `SPARC_WORK` and the port from `SPARC_PORT`:
+
+```
+export SPARC_WORK=~/GroundUp/git/sparcstation/solaris21 SPARC_PORT=2351
+python3 sunconsole.py serve --cdrom Solaris-2.1-SPARC-704-3176-10.iso \
+    --hd $SPARC_WORK/disks/solaris21.hd --ram 32m &
+python3 sunconsole.py screen       # the installer is full screen; this shows it as a VT100 would
+```
+
+With 32 MB and the floppy fix, `boot cdrom` boots "SunOS Release 5.1 Version Generic [UNIX(R)
+System V Release 4.0]" from the CD's partition 2, and its installer runs on ttya. The questions:
+terminal type 3 (VT100); hostname `sol21`; no network; region Europe, time zone Middle Europe
+(MET); the date it offers, 10 November 1992, 21:26. The lists move with Ctrl-N and Return, and
+Return steps through the date's fields. The disk has to be labelled first: Quick Install on the
+blank disk says there is not enough space. `d` at the main menu gives a shell, where `format`,
+disk 0, type 12 (`SUN2.1G`), `label`, `y`, `quit`; then `suninstall`. Standalone Quick Install
+then loads the End-User cluster: `/` 14 MB, swap 64 MB, `/opt` 9 MB, `/usr` 106 MB and
+`/export/home` 1833 MB. [`solaris21-install.py`](solaris21-install.py) gives these answers from
+the PROM's `>` to the start of the installation, in about a minute and a half.
+
+The installation first stopped after making the file systems. A tap on the ESP's command
+register ([`debug/sctap.lua`](debug/sctap.lua), loaded with `SPARC_LUA`) and a print of each
+command at the SCSI target showed every command, to the disk and to the CD, taking 60 seconds:
+the target took it and the CPU got no interrupt until Solaris's timeout ran out. On the sun4c the
+ESP's interrupt goes through the DMA chip, which passes it on while its INT_EN bit is set.
+Solaris sets INT_EN with the ESP's interrupt already pending, and MAME's DMA control register
+write did not look at the interrupt again; `mame-sun4c.patch` makes it. With that the 39
+packages install in a few minutes, and the root password question comes after the first boot
+from the disk (Return, twice, for none). Then "The system is ready" and `sol21 console login:`.
+`uname -a` says `SunOS sol21 5.1 Generic sun4c sparc`; 9 MB of `/` and 82 MB of `/usr` are used.
+`/usr/openwin/bin/xnews` is there (2.6 MB, 10 November 1992) with `/usr/openwin/etc/NeWS`.
+`disks/solaris21-installed.hd` is an APFS clone of the disk at that point.
+
+With a frame buffer (`--fb cgthree`) the console and its login are on the screen, and ttya has
+no login: Solaris has no getty on it until one is added with `pmadm`.
+
+[`debug/fdtap.lua`](debug/fdtap.lua) is the tap on the floppy controller that found the panic.
+
 ## The install, as reported for MAME's SS1
 
 From a 2025 report of SunOS 4.1.2 on `sun4_60`: `b cdrom`, install the miniroot; `format` with
@@ -235,7 +290,9 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 - Networking: `le0` comes up with Ethernet address 0:0:0:0:0:0, and nothing is attached to it.
 - A script that does the whole install with `sunconsole.py run`, from the steps above.
 - OpenWindows on the TurboGX (the MISC register loop above).
-- Solaris 2.1 on a second disk, and whether its OpenWindows 3.1 has NeWS in `xnews`.
+- OpenWindows 3.1 on Solaris 2.1, and whether its `xnews` runs NeWS programs.
+- `dl/solaris_2.2_sparc.iso`, Solaris 2.2 with OpenWindows 3.2, from an older collection; not yet
+  in `sparc-fetch.sh`.
 
 ## Serving
 

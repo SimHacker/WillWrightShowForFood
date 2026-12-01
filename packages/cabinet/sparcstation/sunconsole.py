@@ -5,11 +5,12 @@ With no frame buffer in slot 1 and no keyboard, OpenBoot and SunOS use ttya. MAM
 carries ttya over a TCP connection to this program. Everything the machine prints is appended
 to <workdir>/console.log; anything written to the FIFO <workdir>/console.in is typed at it.
 
-    sunconsole.py serve [--cdrom] [--fb] [--hd FILE]   run until MAME exits
+    sunconsole.py serve [--cdrom [ISO]] [--fb [CARD]] [--hd FILE] [--ram 32m]   run until MAME exits
     sunconsole.py type 'b cdrom'                       type a line (adds a carriage return)
     sunconsole.py wait 'ok ' [--timeout 300]           wait until the log ends with a match
     sunconsole.py run 'ls /' [--timeout 600]           type a command, print its output up to '# '
     sunconsole.py tail [N]                             print the last N lines of the log
+    sunconsole.py screen                               the log as a VT100 shows it (needs pyte)
     sunconsole.py snap                                 screenshot of the frame buffer
     sunconsole.py stop                                 end MAME cleanly (saves the NVRAM)
 
@@ -44,7 +45,9 @@ def mame_args(a):
 		# Target 3, where an SS1's root disk is: SunOS calls it sd0 and the PROM boots it by default.
 		"-scsibus:0", "", "-scsibus:1", "", "-scsibus:3", "harddisk", "-hard", a.hd]
 	if a.cdrom:
-		args += ["-scsibus:6", "cdrom", "-cdrom", os.path.join(W, "dl", "SunOS-4.1.3-SPARC.iso")]
+		args += ["-scsibus:6", "cdrom", "-cdrom", os.path.join(W, "dl", a.cdrom)]
+	if a.ram:
+		args += ["-ram", a.ram.lower()]
 	# MAME on macOS starts full screen on its own Space and takes the keyboard, even with
 	# -video none, unless told to use a window.
 	args += ["-window", "-nomaximize", "-autoboot_script", os.path.join(HERE, "control.lua")]
@@ -197,11 +200,26 @@ def tail(a):
 	print("\n".join(log_text().replace("\r", "").split("\n")[-a.n:]))
 
 
+def screen(a):
+	"""The console as a VT100 would show it, for full-screen programs such as Solaris's
+	installer. Replays the log from the last screen clear (ESC [ J). Needs pyte."""
+	import pyte
+	text = log_text()
+	start = text.rfind("\x1b[H\x1b[J")
+	scr = pyte.Screen(80, 24)
+	stream = pyte.Stream(scr)
+	stream.feed(text[max(start, 0):] if start >= 0 else text[-4000:])
+	for row in scr.display:
+		print(row.rstrip())
+
+
 def main():
 	ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	sub = ap.add_subparsers(dest="cmd", required=True)
 	s = sub.add_parser("serve")
-	s.add_argument("--cdrom", action="store_true", help="put the SunOS 4.1.3 CD on SCSI id 6")
+	s.add_argument("--cdrom", nargs="?", const="SunOS-4.1.3-SPARC.iso",
+		help="put a CD from <workdir>/dl on SCSI id 6 (the SunOS 4.1.3 CD if none named)")
+	s.add_argument("--ram", help="the RAM slot, 4m to 64m (16m if not given)")
 	s.add_argument("--fb", nargs="?", const="bwtwo", choices=["bwtwo", "cgthree", "turbogx", "turbogxp"],
 		help="a frame buffer in slot 1 (bwtwo if none named), with the keyboard and mouse")
 	s.add_argument("--throttle", action="store_true", help="run at the real machine's speed")
@@ -225,6 +243,7 @@ def main():
 	l = sub.add_parser("tail")
 	l.add_argument("n", nargs="?", type=int, default=40)
 	l.set_defaults(f=tail)
+	sub.add_parser("screen").set_defaults(f=screen)
 	sub.add_parser("snap").set_defaults(f=snap)
 	sub.add_parser("stop").set_defaults(f=stop)
 	a = ap.parse_args()
