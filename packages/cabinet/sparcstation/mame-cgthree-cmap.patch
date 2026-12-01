@@ -1,0 +1,159 @@
+diff --git a/src/devices/bus/sbus/cgthree.cpp b/src/devices/bus/sbus/cgthree.cpp
+index c0e5c8f1..9889a2e4 100644
+--- a/src/devices/bus/sbus/cgthree.cpp
++++ b/src/devices/bus/sbus/cgthree.cpp
+@@ -18,7 +18,8 @@ void sbus_cgthree_device::mem_map(address_map &map)
+ {
+ 	map(0x00000000, 0x01ffffff).rw(FUNC(sbus_cgthree_device::unknown_r), FUNC(sbus_cgthree_device::unknown_w));
+ 	map(0x00000000, 0x000007ff).r(FUNC(sbus_cgthree_device::rom_r));
+-	map(0x00400000, 0x0040000f).m(m_ramdac, FUNC(bt458_device::map)).umask32(0xff000000);
++	map(0x00400000, 0x0040000f).rw(FUNC(sbus_cgthree_device::ramdac_r), FUNC(sbus_cgthree_device::ramdac_w));
++	map(0x00400010, 0x0040001f).rw(FUNC(sbus_cgthree_device::fbc_r), FUNC(sbus_cgthree_device::fbc_w));
+ 	map(0x007ff800, 0x007ff81f).rw(FUNC(sbus_cgthree_device::regs_r), FUNC(sbus_cgthree_device::regs_w));
+ 	map(0x00800000, 0x008fffff).rw(FUNC(sbus_cgthree_device::vram_r), FUNC(sbus_cgthree_device::vram_w));
+ 	map(0x00bff800, 0x00cff7ff).rw(FUNC(sbus_cgthree_device::vram_r), FUNC(sbus_cgthree_device::vram_w));
+@@ -39,6 +40,7 @@ void sbus_cgthree_device::device_add_mconfig(machine_config &config)
+ 	SCREEN(config, m_screen);
+ 	m_screen->set_screen_update(FUNC(sbus_cgthree_device::screen_update));
+ 	m_screen->set_raw(92.9405_MHz_XTAL, 1504, 0, 1152, 937, 0, 900);
++	m_screen->screen_vblank().set(FUNC(sbus_cgthree_device::vblank_w));
+ 
+ 	BT458(config, m_ramdac);
+ }
+@@ -52,14 +54,102 @@ sbus_cgthree_device::sbus_cgthree_device(const machine_config &mconfig, const ch
+ {
+ }
+ 
++// The cgthree hands each byte lane of an SBus word access to the Bt458 in turn, most significant
++// first. SunOS packs four colour bytes into each word written to the colour map (four entries in
++// three words), and writes the start index as a plain word, so the index is the last byte the
++// address register sees.
++uint32_t sbus_cgthree_device::ramdac_r(address_space &space, offs_t offset, uint32_t mem_mask)
++{
++	uint32_t data = 0;
++	for (int shift = 24; shift >= 0; shift -= 8)
++	{
++		if (!((mem_mask >> shift) & 0xff))
++			continue;
++		uint8_t b;
++		switch (offset & 3)
++		{
++			case 0: b = m_ramdac->address_r(); break;
++			case 1: b = m_ramdac->palette_r(space); break;
++			case 2: b = m_ramdac->register_r(space); break;
++			default: b = m_ramdac->overlay_r(space); break;
++		}
++		data |= uint32_t(b) << shift;
++	}
++	return data;
++}
++
++void sbus_cgthree_device::ramdac_w(offs_t offset, uint32_t data, uint32_t mem_mask)
++{
++	static int traced = 0;
++	if (traced < 600 && getenv("CG3_TRACE"))
++	{
++		traced++;
++		osd_printf_info("cg3 ramdac_w %d = %08x & %08x %s\n", offset, data, mem_mask, machine().describe_context());
++	}
++	for (int shift = 24; shift >= 0; shift -= 8)
++	{
++		if (!((mem_mask >> shift) & 0xff))
++			continue;
++		const uint8_t b = data >> shift;
++		switch (offset & 3)
++		{
++			case 0: m_ramdac->address_w(b); break;
++			case 1: m_ramdac->palette_w(b); break;
++			case 2: m_ramdac->register_w(b); break;
++			default: m_ramdac->overlay_w(b); break;
++		}
++	}
++}
++
+ void sbus_cgthree_device::device_start()
+ {
+ 	m_vram = std::make_unique<uint32_t[]>(0x100000/4);
+ 	save_pointer(NAME(m_vram), 0x100000/4);
++	save_item(NAME(m_fbc));
+ }
+ 
+ void sbus_cgthree_device::device_reset()
+ {
++	std::fill(std::begin(m_fbc), std::end(m_fbc), 0);
++	lower_irq(FBC_IRQ);
++}
++
++// The video control block after the Bt458 (struct fbcontrol in NetBSD's cgthreereg.h). SunOS
++// loads the colour map in the vertical retrace interrupt, so without it no colours are set.
++uint8_t sbus_cgthree_device::fbc_r(offs_t offset)
++{
++	return m_fbc[offset];
++}
++
++void sbus_cgthree_device::fbc_w(offs_t offset, uint8_t data)
++{
++	switch (offset)
++	{
++		case FBC_CTRL:
++			m_fbc[FBC_CTRL] = data;
++			if (!(data & FBC_CTRL_IENAB))
++			{
++				m_fbc[FBC_STATUS] &= ~FBC_STAT_INTR;
++				lower_irq(FBC_IRQ);
++			}
++			break;
++		case FBC_STATUS:
++			m_fbc[FBC_STATUS] &= ~FBC_STAT_INTR;
++			lower_irq(FBC_IRQ);
++			break;
++		default:
++			m_fbc[offset] = data;
++			break;
++	}
++}
++
++void sbus_cgthree_device::vblank_w(int state)
++{
++	if (state && (m_fbc[FBC_CTRL] & FBC_CTRL_IENAB))
++	{
++		m_fbc[FBC_STATUS] |= FBC_STAT_INTR;
++		raise_irq(FBC_IRQ);
++	}
+ }
+ 
+ void sbus_cgthree_device::install_device()
+diff --git a/src/devices/bus/sbus/cgthree.h b/src/devices/bus/sbus/cgthree.h
+index 4169f73f..6b9abe9e 100644
+--- a/src/devices/bus/sbus/cgthree.h
++++ b/src/devices/bus/sbus/cgthree.h
+@@ -36,12 +36,29 @@ protected:
+ 	void unknown_w(offs_t offset, uint32_t data, uint32_t mem_mask = ~0);
+ 	uint8_t regs_r(offs_t offset);
+ 	void regs_w(offs_t offset, uint8_t data);
++	uint32_t ramdac_r(address_space &space, offs_t offset, uint32_t mem_mask = ~0);
++	void ramdac_w(offs_t offset, uint32_t data, uint32_t mem_mask = ~0);
+ 	uint32_t rom_r(offs_t offset);
+ 	uint32_t vram_r(offs_t offset);
+ 	void vram_w(offs_t offset, uint32_t data, uint32_t mem_mask = ~0);
+ 
++	uint8_t fbc_r(offs_t offset);
++	void fbc_w(offs_t offset, uint8_t data);
++
+ private:
++	enum : uint8_t
++	{
++		FBC_CTRL = 0,
++		FBC_STATUS = 1,
++		FBC_CTRL_IENAB = 0x80,
++		FBC_STAT_INTR = 0x80,
++	};
++	static constexpr int FBC_IRQ = 4; // SBus level 5, processor level 7
++
+ 	uint32_t screen_update(screen_device &screen, bitmap_rgb32 &bitmap, const rectangle &cliprect);
++	void vblank_w(int state);
++
++	uint8_t m_fbc[16];
+ 
+ 	void mem_map(address_map &map) override;
+ 

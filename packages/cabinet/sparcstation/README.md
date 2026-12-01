@@ -6,9 +6,10 @@ for lockstep. Like the ITS and TOPS-10 packs, the big files stay out of git. The
 directory, `~/GroundUp/git/sparcstation`, and go to the VM's data disk for the web app; the
 scripts that fetch, build and upload them are in the repo.
 
-In progress. Built: the downloads with their sha1s, a MAME build with a fix to the SS1's floppy
-controller, and the serial console driven over a socket. SunOS 4.1.3 is installed on the disk
-and boots multi-user, and OpenWindows 3 starts on a bwtwo. Not yet: a script for the install, the
+In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
+controller and the cgthree's colour map, and the serial console driven over a socket. SunOS 4.1.3
+is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in colour,
+on a cgthree. Not yet: OpenWindows on the TurboGX, a script for the install, Solaris 2.1, the
 upload.
 
 ## Downloads
@@ -22,6 +23,9 @@ keeps what is already there and correct.
 | `dl/ss1_v2.9.tar.gz`, SS1 OpenBoot 2.9 | Craig Dewick's SunShack archive, https://archive.org/details/sunshack_bootroms | 116,842 | `a45c90b8e0f8f55c049adc20f21d289111b2fe9b` |
 | `dl/ss2_v2.9.tar.gz`, SS2 OpenBoot 2.9 | the same | 108,324 | `69344dd5ea9e5e0e2e87773f9974d5297fbaeac2` |
 | `roms/bwtwo.zip`, the bwtwo frame buffer's FCode PROM | https://archive.org/download/roms-0.230_202104/bwtwo.zip | 2,396 | `1226f7e8b677085a708d07623063b6315877f4fd` |
+| `roms/cgthree.zip`, the cgthree's | https://archive.org/download/roms-0.230_202104/cgthree.zip | 1,224 | `7006f63af13f19addc82001f9b36dc298368955e` |
+| `roms/turbogx.zip`, the TurboGX's (a cgsix) | https://archive.org/download/roms-0.230_202104/turbogx.zip | 11,121 | `28cebbed9554d0d3809a0649ba451c1ab79a24e6` |
+| `dl/Solaris-2.1-SPARC-704-3176-10.iso`, Solaris 2.1 (SunOS 5.1), with OpenWindows 3.1 | https://ftp.zx.net.nz/pub/Media/Sun/704-3176-10.iso | 298,168,320 | `f38ca8a6871d1bbd203baff3ec3d4e4e5a6fe65c` |
 
 The PROMs are unpacked to `roms/sun4_300/ss1v29.rom` and `ss2-29.rom`, the names and sha1s MAME
 0.289 declares in `src/mame/sun/sun4.cpp` (`5e95835f…` and `ef26afaf…`). `sun4_60` and `sun4_75`
@@ -61,7 +65,8 @@ upload read, with nothing to extract.
 
 `bash packages/cabinet/scripts/sparc-build-mame.sh [workdir]` clones MAME into
 `<workdir>/mame-src` (1.1 GB, shallow), checks out master as of 2026-11-30 (`0082875b`), applies
-[`mame-sun4c-82072.patch`](mame-sun4c-82072.patch), and builds only the Sun-4 driver, as
+[`mame-sun4c-82072.patch`](mame-sun4c-82072.patch) and
+[`mame-cgthree-cmap.patch`](mame-cgthree-cmap.patch), and builds only the Sun-4 driver, as
 `mame-src/sun` (77 MB, about a minute and a half on this Mac). `sunconsole.py` runs that binary
 when it exists, `SPARC_MAME` if set, and `mame` from the PATH otherwise.
 
@@ -78,6 +83,17 @@ With it the PROM probes the SBus and comes up. MAME 0.224 got past this point (M
 
 The fix to SPARC's `ble` and `bg` conditions (`0883f740c5`, August 2026), which 0.289 lacks, was
 the first suspect; master has it and stopped in the same place.
+
+On the cgthree, OpenWindows came up in the colours the PROM had left in the Bt458 RAMDAC (red
+windows on a blue desktop). A trace of the RAMDAC writes found 48, all from the PROM at boot.
+SunOS's cgthree driver loads the colour map in the vertical retrace interrupt, which it turns on
+through the board's fbcontrol registers at `0x400010` (control, with interrupt enable `0x80`) and
+`0x400011` (status, with interrupt pending `0x80`, cleared by a write). MAME did not map them, so
+the interrupt never came. With them mapped and the interrupt raised at vblank on SBus level 5,
+the kernel writes the map, and its writes showed a second problem: it writes the colour data a
+32-bit word at a time, four bytes of the R, G, B sequence in one store, where MAME took only the
+top byte. The patch splits each store into its bytes, most significant first, and OpenWindows has
+its own colours (a teal workspace and grey windows).
 
 ## The console
 
@@ -104,11 +120,18 @@ writes `exit` to `<workdir>/control.cmd`, which it reads; only if MAME is still 
 seconds later does `stop` kill it, which loses the NVRAM. `snap` writes `snap`, which saves a
 screenshot of the frame buffer in `<workdir>/snap`.
 
-`--fb` puts a bwtwo in slot 1, with MAME's Sun Type 5 keyboard and mouse taking the Mac's
-keyboard and mouse while the window has focus (`-mouse`). The PROM and SunOS then use the screen
+`--fb` puts a bwtwo in slot 1, or `--fb cgthree`, `--fb turbogx` or `--fb turbogxp` a colour
+card, with MAME's Sun Type 5 keyboard and mouse taking the Mac's keyboard and mouse while the
+window has focus (`-mouse`). The Mac's left, right and middle buttons are the Sun's left, right
+and middle: SELECT, MENU and ADJUST in OPEN LOOK. Without `-noui_mouse`, which `serve` passes,
+MAME's own interface takes the left button and only the right one reaches the Sun. The PROM and
+SunOS then use the screen
 as the console, and ttya has its own login (turned on in `/etc/ttytab`), which `sunconsole.py`
 still drives. In the window every key goes to the Sun; Forward Delete (Fn-Delete) is MAME's key
 for getting its own controls back.
+
+`--log` passes `-log`, which writes MAME's `error.log`. Never with the TurboGX: its driver logs
+every register access, and the log reached 3.3 GB in a few minutes.
 
 The disk is on SCSI target 3, where an SS1's root disk is: SunOS calls it `sd0` and the PROM's
 default boot device is `sd@3,0`. (MAME's default puts it on target 0, which SunOS calls `sd3`.)
@@ -189,7 +212,12 @@ that point, made with `cp -c` (an APFS clone, which takes no space until one of 
 As root on ttya, with the bwtwo in (`serve --fb`): `ldconfig`, then
 `setenv OPENWINHOME /usr/openwin; /usr/openwin/bin/openwin`. `xnews`, `olwm` and a `cmdtool` start,
 about 20 seconds after the command, and nothing is printed. Whether the 1993 `ldconfig` fix was
-needed is not known: `ldconfig` was run first.
+needed is not known: `ldconfig` was run first. To start it from ttya and keep the shell,
+`(/usr/openwin/bin/openwin >& /tmp/openwin.log &)`. The Workspace menu's Demos, the Help Viewer
+and the TNT demos run, on the bwtwo and on the cgthree.
+
+On the TurboGX, `xnews` starts and never draws: it loops reading and writing the cgsix's MISC
+register. Not yet looked into.
 
 ## The install, as reported for MAME's SS1
 
@@ -206,7 +234,8 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 - The clock: the TOD chip was never set, so SunOS says 1970. A fixed date would suit lockstep.
 - Networking: `le0` comes up with Ethernet address 0:0:0:0:0:0, and nothing is attached to it.
 - A script that does the whole install with `sunconsole.py run`, from the steps above.
-- What OpenWindows looks like on the screen, through `sunconsole.py snap`.
+- OpenWindows on the TurboGX (the MISC register loop above).
+- Solaris 2.1 on a second disk, and whether its OpenWindows 3.1 has NeWS in `xnews`.
 
 ## Serving
 

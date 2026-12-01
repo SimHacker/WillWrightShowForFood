@@ -49,12 +49,15 @@ def mame_args(a):
 	# -video none, unless told to use a window.
 	args += ["-window", "-nomaximize", "-autoboot_script", os.path.join(HERE, "control.lua")]
 	if a.fb:
-		args += ["-slot1", "bwtwo", "-mouse"]
+		# -noui_mouse: otherwise MAME's own interface takes the left button.
+		args += ["-slot1", a.fb, "-mouse", "-noui_mouse"]
 	else:
 		args += ["-slot1", "", "-keyboard", "", "-video", "none", "-sound", "none",
 			"-keyboardprovider", "none", "-mouseprovider", "none"]
 	if not a.throttle:
 		args += ["-nothrottle"]
+	if a.log:
+		args += ["-log"]
 	return args
 
 
@@ -129,13 +132,20 @@ def stop(a):
 	else:
 		print("MAME did not exit; killing it, so the NVRAM is not saved")
 	for sig in (signal.SIGTERM, signal.SIGKILL):
+		if not any(alive(pid) for pid in pids):
+			break
 		for pid in reversed(pids):
 			try:
 				os.kill(pid, sig)
 			except ProcessLookupError:
 				pass
 		time.sleep(3)
-	os.remove(PIDS)
+	# A serve started since may have written its own pids.
+	try:
+		if [int(x) for x in open(PIDS).read().split()] == pids:
+			os.remove(PIDS)
+	except FileNotFoundError:
+		pass
 
 
 def type_line(a):
@@ -192,8 +202,10 @@ def main():
 	sub = ap.add_subparsers(dest="cmd", required=True)
 	s = sub.add_parser("serve")
 	s.add_argument("--cdrom", action="store_true", help="put the SunOS 4.1.3 CD on SCSI id 6")
-	s.add_argument("--fb", action="store_true", help="bwtwo in slot 1, keyboard and a window")
+	s.add_argument("--fb", nargs="?", const="bwtwo", choices=["bwtwo", "cgthree", "turbogx", "turbogxp"],
+		help="a frame buffer in slot 1 (bwtwo if none named), with the keyboard and mouse")
 	s.add_argument("--throttle", action="store_true", help="run at the real machine's speed")
+	s.add_argument("--log", action="store_true", help="MAME's logerror output to <workdir>/error.log")
 	s.add_argument("--hd", default=os.path.join(W, "disks", "sunos413.hd"))
 	s.set_defaults(f=serve)
 	t = sub.add_parser("type")

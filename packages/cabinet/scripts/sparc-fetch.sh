@@ -45,8 +45,15 @@ get 'https://dogemicrosystems.ca/pub/Sun/SunOS/SunOS%204.1.3%20SPARC%20(CD)/SunO
 prom ss1_v2.9.tar.gz ss1v29.rom 5e95835f1090ea94859bd005757f0e7b5e86181b a45c90b8e0f8f55c049adc20f21d289111b2fe9b
 prom ss2_v2.9.tar.gz ss2-29.rom ef26afafa2800b8e2e5e994b3a76ca17ce1314b1 69344dd5ea9e5e0e2e87773f9974d5297fbaeac2
 
-# The monochrome SBus frame buffer's FCode PROM, as a MAME 0.230 set.
+# The SBus frame buffers' FCode PROMs, as MAME 0.230 sets: bwtwo (monochrome), cgthree (8-bit
+# colour) and turbogx (cgsix, 8-bit colour with a graphics accelerator).
 get https://archive.org/download/roms-0.230_202104/bwtwo.zip "$W/roms/bwtwo.zip" 1226f7e8b677085a708d07623063b6315877f4fd
+get https://archive.org/download/roms-0.230_202104/cgthree.zip "$W/roms/cgthree.zip" 7006f63af13f19addc82001f9b36dc298368955e
+get https://archive.org/download/roms-0.230_202104/turbogx.zip "$W/roms/turbogx.zip" 28cebbed9554d0d3809a0649ba451c1ab79a24e6
 
-mame -rompath "$W/roms" -verifyroms sun4_60 sun4_75 bwtwo || true
+# Solaris 2.1 (SunOS 5.1, part 704-3176-10) install CD, with OpenWindows 3.1. Not installed yet.
+get https://ftp.zx.net.nz/pub/Media/Sun/704-3176-10.iso \
+	"$W/dl/Solaris-2.1-SPARC-704-3176-10.iso" f38ca8a6871d1bbd203baff3ec3d4e4e5a6fe65c
+
+mame -rompath "$W/roms" -verifyroms sun4_60 sun4_75 bwtwo cgthree turbogx || true
 ls -l "$W/dl" "$W/roms" "$W/roms/sun4_300"
