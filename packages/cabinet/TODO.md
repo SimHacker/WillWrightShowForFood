@@ -92,6 +92,9 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
 
 ## Could
 
+- **A SPARCstation 2**: sun4c in TypeScript, SunOS 4.1.3 and Solaris 2.2 with X11/NeWS. The plan,
+  the emulators to check against, and why the SS2 and one CPU are in
+  [SPARCSTATION.md](SPARCSTATION.md).
 - **Longer term: expose more of microM8's Go to the TypeScript wrapper**, as patches on our branch: its memory
   on the backplane's map, its CPU behind the `Cpu` interface, the trace and breakpoints
   ([MICROM8.md](MICROM8.md#microm8-as-a-webassembly-module-called-directly)).

@@ -1,0 +1,318 @@
+# SPARCstation: a sun4c in the cabinet
+
+A plan for emulating Don's SPARCstation 2 in the browser, in TypeScript: the SS2's own boot PROM,
+SunOS 4.1.3 with OpenWindows 3 and its X11/NeWS server, and Solaris 2.2 with OpenWindows 3.2.
+The first build is a hand-written interpreter tuned for V8. The Korz rungs come after it, checked
+against it, as for the PDP-7, the Apple ][ and the KA10.
+
+Status: design only. Nothing here is built.
+
+## What it should run
+
+- **The boot PROM to `ok`.** The SS2's PROM is OpenBoot 2.x, Mitch Bradley's Forth, and the SBus
+  cards carry FCode, tokenized Forth, in their own PROMs. MAME lists two SS2 PROMs, `525-1107-06`
+  (version 2.2) and `ss2-29.rom` (version 2.9); TME's SS2 runs revision 2.9.
+- **SunOS 4.1.3** from a disk image, then **OpenWindows 3**: the `xnews` server, which speaks X11
+  and NeWS, with NeWS clients such as `psh`. The SS2 is supported from SunOS 4.1.1 on.
+- **Solaris 2.2** (SunOS 5.2, SVR4) with OpenWindows 3.2. It is the last Solaris with X11/NeWS.
+  SunSoft announced in February 1993 that "the last release of Solaris featuring X11/NeWS and TNT
+  will ship in mid 1993", and Solaris 2.3 (November 1993) shipped OpenWindows 3.3, an X11R5 server
+  with Display PostScript in place of NeWS.
+
+## The early SPARCstations are one machine with different numbers
+
+Speed is the biggest difference, and it is not the only one. All the early desktop SPARCstations
+are sun4c: a SPARC V7 integer unit, the Sun-4c MMU, a 64 KB write-through virtually indexed
+cache, SBus slots, and the same set of on-board devices. Different models put different chips
+and sizes behind that architecture:
+
+| | SPARCstation 1 (4/60) | SPARCstation 1+ (4/65) | SPARCstation 2 (4/75) |
+|---|---|---|---|
+| Code name | Campus | Campus B | Calvin |
+| Integer unit | Fujitsu MB86901A or LSI L64801 | LSI L64801 | Cypress CY7C601 |
+| FPU | Weitek 3170 | Weitek 3172 | TI TMS390C602A |
+| Clock | 20 MHz | 25 MHz | 40 MHz |
+| Register windows | 7 | 7 | 8 |
+| MMU contexts | 8 | 8 | 16 |
+| PMEGs (page map entry groups) | 128, mapping 32 MB | 128, mapping 32 MB | 256, mapping 64 MB |
+| Cache line | 16 bytes | 16 bytes | 32 bytes |
+| Memory | 64 MB | 64 MB | 64 MB on the board, 128 MB with the expansion card |
+| Speed | 12.5 MIPS | 15.8 MIPS | 28.5 MIPS |
+| First SunOS | 4.0.3c | 4.0.3c | 4.1.1 |
+
+The model rows come from the hardware notes at the top of MAME's
+[sun4.cpp](https://github.com/mamedev/mame/blob/mame0289/src/mame/sun/sun4.cpp), and MAME's SS2
+configuration sets 16 contexts, 256 PMEGs and 32-byte lines. The window counts are from the chip
+manuals: "with 7 windows and eight global registers, the MB86901 has a total of 120 working
+registers" (Fujitsu, 1988), and "the CY7C601 contains 8 windows (a total of 136 registers)"
+(Cypress, 1988). The PMEG counts are from a November 1990
+[sun-managers summary](https://sunmanagers.org/1990/0253.html): each PMEG holds 64 entries of 4 KB
+pages, so it maps 256 KB of one segment. The SS1+ also has an improved SCSI controller. The IPC, IPX, SLC and ELC are the
+same architecture in other boxes, two of them with a frame buffer on the board.
+
+The software sees few of these differences. The boot PROM and the IDPROM tell the kernel which
+model it is on, and a kernel can count the register windows and size the MMU at boot. So one
+emulator covers the family, with the model as a parameter: the window count, the context and PMEG
+counts, the clock, the PROM, the IDPROM machine type and the slot count. In Korz the model is a
+dimension, as the PDP-7, PDP-9 and PDP-15 are ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)).
+
+SPARC V8 added integer multiply and divide. The sun4c chips are V7: they have `MULScc`, the
+multiply step, and no `UMUL`, `SMUL`, `UDIV` or `SDIV`. The emulator implements V7 exactly, and
+the V8 additions sit behind the model, so on a sun4c they trap as illegal instructions, as on the
+real machine.
+
+## Which SPARCstation to emulate
+
+**An emulated SS1 is slower than an emulated SS2 on the same Mac.** The host decides how many
+instructions a second the emulator runs. The model decides how many of those instructions are
+the kernel managing the machine instead of running programs, and the SS1 makes the kernel do
+more of that:
+
+- **PMEGs.** The Sun-4c MMU keeps every page table in static RAM on the board. 128 PMEGs map at
+  most 32 MB of virtual memory at once, and less in practice, because a PMEG maps only one
+  256 KB segment and a process's text, data and stack each take their own. When the working set
+  needs more, the kernel steals PMEGs and refills them on the next fault. Gordon Irlam measured
+  it in July 1990 ([A Guide to Sun-4 Virtual Memory
+  Performance](https://www.tuhs.org/Usenet/comp.sys.sun/1990-July/013390.html)): "Throughput on a
+  Sparcstation drops substantially once the amount of active virtual memory exceeds 16M, and by
+  the time it reaches 25M the machine can be running up to 10 times slower than normal." An
+  OpenWindows desktop, with `xnews`, the window manager and the DeskSet tools, is that kind of
+  working set. The SS2's 256 PMEGs double the limit.
+- **Contexts.** With 8 contexts, a ninth active process makes the kernel take a context from
+  another one and flush its mappings. The SS2 has 16.
+- **Register windows.** Calls deeper than the windows trap to spill 16 registers to the stack,
+  and returns trap to fill them. With 8 windows those traps come less often than with 7.
+- **Memory.** 64 MB on the SS1, 128 MB on the SS2 with the expansion card.
+
+Every program that runs on an SS1 runs on an SS2: they take the same SunOS releases from 4.1.1
+on, the same Solaris releases and the same SBus cards. The emulated SS2 costs little beyond the
+SS1, because the difference is the model parameters and the PROM.
+
+**MAME's SS2.** MAME flags every Sun driver as not working; its testers say none of them "are
+at state where anything can be guaranteed to work in all instances"
+([MAME Testers 07753](https://mametesters.org/view.php?id=7753)). The SS1 is the one people
+install SunOS on. The SS2's configuration differs from the SS1's only in the clock, the context
+mask (16), the PMEG mask (256), the cache line (32 bytes) and the PROM, so what stops it is in
+one of those or in what its PROM expects of the devices. No one has written down which.
+
+**For NeWS, the sun4c is the machine to build.** The systems with X11/NeWS are SunOS 4.1.x with
+OpenWindows 2 and 3, and Solaris 2.0 to 2.2. The SS2 runs all of them. Among the sun4m machines,
+the SS5 needs SunOS 4.1.4 and a Solaris release with no NeWS in it; the SS10 runs SunOS 4.1.3
+and Solaris 2.2, and brings the SuperSPARC, the reference MMU, MBus and an I/O MMU with it. QEMU
+already emulates the SS-5, SS-10 and SS-20 with their own PROMs. No emulator runs SunOS well on
+a sun4c, so that is where a new one adds something.
+
+**The configuration for OpenWindows:** an SS2 with 64 MB, which is what its 256 PMEGs can map,
+a GX at 1152×900, a Type 4 keyboard and mouse, and a SCSI disk.
+
+### Several CPUs
+
+The sun4c has one CPU. Multiprocessing means sun4m (the SPARCserver 600MP, SS10 and SS20), and
+the operating systems use it unevenly. SunOS 4.1.3's sun4m kernel has "a single kernel lock:
+upon entry into the kernel, a processor requests the lock and will spin waiting for it if the
+lock is held by another processor" ([sun4m Architecture Porting
+Guide](http://temlib.org/pub/SparcStation/Hardware/sun4m-guide.pdf), Hal Stern, 1992), and Sun
+supported 4.1.3 on more than one SuperSPARC only with Solaris 2.x. Solaris 2 is fully symmetric.
+
+On a desktop, two CPUs would let `xnews` draw while a client computes. In a browser, each
+emulated CPU would be a worker with guest memory in a `SharedArrayBuffer`, which needs the page
+served cross-origin isolated, and `LDSTUB` and `SWAP` would become `Atomics` operations. The
+cost is determinism. Two workers interleave differently on every run, so lockstep against an
+oracle, replaying a recording, a snapshot that resumes the same way twice, and Korz's `why`
+asking the same question twice would all stop working. The cabinet is built on those.
+
+The Mac's other cores are used anyway: V8 compiles and collects garbage on background threads,
+the page draws on the GPU, and devices and the Korz compiler can run in their own workers. Two
+emulated machines in two workers, an SS2 beside a PDP-10, use two cores without giving up
+determinism in either. Multiprocessing stays out of scope.
+
+## The frame buffers
+
+Don had a monochrome card and a GX.
+
+- **The monochrome SBus card is a bwtwo** (MG1 `501-1419`, MG2 `501-1455`; TME ships the FCode
+  PROM of a `501-1561`). The name cgone belongs to a Sun-1 color board.
+- **The GX is the cgsix**, project name LEGO, for Low End Graphics Option. It is an accelerated 8-bit
+  frame buffer: the FBC does fills, blits and lines, and the TEC holds their coordinates. The
+  sunhelp frame buffer FAQ lists the double-width GX as `501-1481` (revision 1) and `501-1645`
+  (revision 2), each with 1 MB at 1152×900. A 1152×900 screen is 1,036,800 pixels, so 1 MB holds
+  8 bits a pixel and nothing more.
+- **The overlay and enable planes.** Sun's `cg6reg.h` from SunOS 4.1.1, posted to comp.sys.sun
+  in February 1991, puts the color memory at `0x800000`, an enable plane at `0x600000`, and an
+  overlay plane at `0x400000` with the comment `/* FAKE */`. With only 1 MB of memory on the board,
+  those planes look like a cgfour-compatible view supplied by the driver. The cgfour (Sun-3/60
+  and the VME Sun-4s) had real ones: 8 bits of color, a 1-bit overlay and a 1-bit enable plane.
+  To confirm in a cgsix driver.
+
+The plan uses Sun's own boards in place of a custom device. A new 8- or 10-bit frame buffer
+would need a kernel driver and server support in SunOS 4.1.3, in `xnews` and in Solaris 2.2. The
+cgthree is the plain 8-bit frame buffer those systems already drive. In order:
+
+1. **bwtwo.** One bit a pixel and almost no registers. It is enough for the PROM console,
+   SunView and monochrome OpenWindows.
+2. **cgthree.** Unaccelerated 8-bit color with a Brooktree colormap; TME ships its FCode PROM
+   (`501-1415`). OpenWindows runs in color.
+3. **GX.** The FBC and TEC drawing engine, from MAME's `turbogx`, Helios's CGsix, NetBSD's cgsix
+   driver and `cg6reg.h`. SunOS's GX drivers and `xnews` use the engine, so this is the board the
+   desktop was tuned for.
+
+In the page each plane is a `Uint8Array` uploaded as a texture. A shader looks the 8-bit index up
+in a 256-entry palette texture and composites an overlay and enable plane when a board has them.
+The worker sends only the rows that changed.
+
+## Emulators to triangulate on
+
+There is no SIMH SPARC, so the reference rung comes from several emulators, each strong in a
+different place.
+
+| Emulator | What it emulates | sun4c status | How the cabinet uses it |
+|---|---|---|---|
+| [MAME](https://github.com/mamedev/mame/blob/mame0289/src/mame/sun/sun4.cpp) (Ryan Holtz and others) | SS1, SS1+, IPC, IPX, SLC, ELC, SS2, with SBus bwtwo, cgthree and turbogx cards | All flagged not working. The SS1 (`sun4_60`) installs and boots SunOS 4.1.x since [PR 10788](https://github.com/mamedev/mame/pull/10788) removed the broken cache emulation in January 2023. The SS2 (`sun4_75`) is marked preliminary. | Instruction traces from its debugger, the readable sun4c MMU and device code, the PROM set, a GX to read |
+| [TME](https://people.csail.mit.edu/fredette/tme/) (Matt Fredette, 2007–2010; [phabrics fork](https://phabrics.github.io/tme.html/Guest-platforms.html) 0.12) | SS2 with cgthree or bwtwo, Type 4 keyboard and mouse, SCSI disk and tape | NetBSD tested. SunOS 4 installs with patches and is unstable ([nabijaczleweli, 2023](https://nabijaczleweli.xyz/content/blogue/010-tme-Sun-2-SunOS3-2023.html)). | The second SS2 reference; its PROM files `sun4-75-rev-2.9.bin`, `SUNW,501-1415.bin` and `SUNW,501-1561.bin`; its device list |
+| [QEMU](https://www.qemu.org/docs/master/system/target-sparc.html) `qemu-system-sparc` | sun4m only: SS-5, SS-10, SS-20 and others | No sun4c. SunOS 4.1.4 (Solaris 1.1.2) and Solaris 2.x boot with the SS-5's real PROM ([Tarasenko](http://tyom.blogspot.com/2009/12/solaris-under-qemu-how-to.html)); Solaris 2.2 only in SS-20 mode. OpenWindows runs on SunOS 4.1.4 ([Millikin, 2023](https://john-millikin.com/running-sunos-4-in-qemu-sparc)). | `xnews` and NeWS running today, for comparing how the OS and the window system behave |
+| [Browser SPARC](https://debian.wshosting.no/guides/browser-sparc/) | QEMU 11.1.3 compiled to WebAssembly, an SS-5 with OpenBIOS | sun4m | A measured browser baseline: QEMU has no WebAssembly code generator and interprets with TCI, booting takes about 2.5 minutes, so the page starts from a saved machine |
+| [Helios](https://github.com/salvogendut/helios/) (Rust) | SS-5, SS-20, Axil 320, Ultra 5, with CGsix | sun4m and sun4u | A second readable cgsix |
+| [Unicorn.js](https://github.com/alexaltea/unicorn.js/) | QEMU's SPARC CPU in WebAssembly, on npm as `@alexaltea/unicorn-js/sparc` | CPU only | An in-process oracle for the integer unit in Node tests: random user-mode instruction sequences, registers compared after each |
+| [SparcV8_core](https://github.com/sitar-sim/SparcV8_core) | A C++ functional model of a V8 core with a 240-test instruction suite | CPU only | Test vectors, less the V8-only instructions |
+
+The operating systems document the hardware too: NetBSD and OpenBSD still have sun4c code in
+their sparc ports, and Linux carried a sun4c port until it was removed in 2012.
+
+**Which model first.** The SS2 is the default ([above](#which-sparcstation-to-emulate)). MAME's
+best sun4c is the SS1, and TME's is the SS2. With the model as a parameter from the start, the
+SS1 runs against MAME on SunOS 4.1.x and the SS2 runs against TME on NetBSD, and the same code
+serves both.
+
+## The hardware to build
+
+For the SS2, from MAME's and TME's device lists:
+
+- **CPU**: the integer unit with its register windows, `PSR`, `WIM`, `TBR` and `Y`, traps, and
+  delay slots with the annul bit; the FPU.
+- **Sun-4c MMU**: per-context segment maps pointing at PMEGs of page table entries, reached
+  through ASIs. MAME names them: 2 system space, 3 segment map, 4 page map, 8 to 11 user and
+  supervisor instruction and data, 12 to 14 cache flushes by segment, page and context. The
+  cache itself is not emulated, as MAME does not; the flush ASIs are accepted and do nothing.
+- **On the board**: two counter-timers, the interrupt register, two Zilog Z8530 serial
+  controllers (`ttya` and `ttyb`, and the keyboard and mouse), the MK48T02 clock and NVRAM with
+  the IDPROM in it, the auxiliary I/O register, memory and synchronous error registers.
+- **SCSI**: the DMA controller (LSI 64854 in TME) and the ESP (NCR 53C90), with disk, CD-ROM and
+  tape.
+- **Ethernet**: the AMD 7990 LANCE.
+- **Audio**: the AMD 79C30.
+- **Floppy**, last.
+- **SBus**: three slots, each card with its FCode PROM.
+
+## The interpreter, written for V8
+
+The first rung is a hand-written switch, like `Pdp7` and the 6502. These are the rules it is
+built to, each to be measured as the PDP-7's rungs were ([BENCHMARKS.md](BENCHMARKS.md)).
+
+- **32-bit words are native.** Arithmetic is `| 0`, unsigned compares use `>>> 0`, and nothing
+  needs halves or BigInt, unlike the KA10 ([PDP10.md](PDP10.md#words-36-bits-in-a-53-bit-number)).
+- **Hot state lives in locals and typed arrays.** A 32-bit value at or above 2^30 does not fit
+  V8's small integers, so an object field holding an address like `0xF0000000` is a heap number.
+  The run loop keeps `pc`, `npc`, the condition-code inputs and the cycle count in local
+  variables, and the registers, `PSR`, `WIM`, `TBR` and `Y` in one `Int32Array`. Locals are
+  written back when the loop leaves for a trap, a device or the end of a slice.
+- **The register file is flat.** One `Int32Array` of 8 globals and 16 registers per window.
+  Two 32-entry maps from register number to index are rebuilt on `SAVE`, `RESTORE`, a trap and
+  `RETT`: one for reads, where `%g0` maps to a slot that is always zero, and one for writes,
+  where `%g0` maps to a discard slot. An operand is then `R[rmap[rs1]]`, with no test for
+  register 0.
+- **Memory is one word per element**, as [DESIGN.md](DESIGN.md) asks: RAM is an `Int32Array` of
+  big-endian words in guest order. A word load is one array read; a byte load is a shift and a
+  mask. Disk and DMA data convert at the device boundary.
+- **The MMU has a software TLB.** Direct-mapped `Int32Array`s indexed by virtual page number,
+  tagged with the page and the context, separately for supervisor and user, and for read, write
+  and fetch. A hit gives the RAM word index of the page. A miss walks the segment map and PMEG,
+  checks the protection, and fills the entry or raises the fault. Stores to the segment and page
+  maps invalidate the entries they cover. Because the tag holds the context, a context switch
+  flushes nothing.
+- **Fetch remembers its page.** While `pc` stays in one 4 KB page the loop skips the TLB.
+- **One dense switch decodes.** `op` and `op3` (or `op2`) together index one switch, which V8
+  compiles to a jump table. Rare instructions (the ASI loads and stores, `RDPSR` and `WRPSR`,
+  traps, the FPU) are calls out of the loop so the loop stays small enough to optimize. Calls
+  through a table of closures are avoided in the hot path: they defeated inlining on the PDP-7
+  ([BENCHMARKS.md](BENCHMARKS.md#how-it-got-there)).
+- **Condition codes are lazy.** A `cc` instruction records its operation, operands and result;
+  `Bicc` evaluates its condition from those, and `N`, `Z`, `V` and `C` are worked out only when
+  `RDPSR`, `ADDX` or a trap needs them.
+- **Traps are returns, not exceptions.** A translation fault sets the trap type and leaves the
+  instruction; nothing throws in the hot path. SunOS takes page faults all the time.
+- **One class, one shape.** Every machine is an instance of the same class with fields set in
+  the constructor in a fixed order, and generated code is shared between machines in a process
+  ([BENCHMARKS.md](BENCHMARKS.md#how-it-got-there), the second machine).
+- **Devices are rare calls.** Physical I/O goes through a per-page table to device objects. The
+  call site there sees many classes and that is acceptable, because it runs once per device
+  access and not once per instruction.
+- **Time is events.** Devices schedule events on a cycle count, and the loop runs to the next
+  one, as the cabinet's PDP-7 and KA10 devices do. SunOS's idle loop spins; once it is
+  recognized, the loop jumps to the next event. In Korz that becomes an accelerator slot
+  ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), "a UNIX idle loop").
+- **No allocation in the loop**, so the garbage collector has nothing to collect while it runs.
+
+**The speed to aim for.** An SS2 runs 28.5 MIPS. The PDP-7 switch runs 47 to 92 million
+instructions a second in Node 26 on an M4 Max. A SPARC switch does a TLB lookup on every load
+and store and will be slower than that. Running faster than a real SS2 in Chrome is the goal; the
+measurements go in BENCHMARKS.md when there is something to measure.
+
+## In the page
+
+- **A worker** runs the machine, as the PDP-10 page does; the page draws the frame buffer and
+  sends keys and mouse moves as Type 4 keyboard and mouse bytes.
+- **Disks** are large. Images are fetched in chunks by HTTP range request and kept in the
+  browser's origin private file system, with writes in an overlay, so a reset or a new release
+  of the image does not lose them.
+- **Start from a saved machine.** Booting SunOS and starting OpenWindows takes minutes even on
+  fast hardware, so the page loads a snapshot taken at the desktop, as Browser SPARC does and as
+  the cabinet's snapshots do ([SAVE-FILES.md](SAVE-FILES.md)).
+- **The network** later: the LANCE on the cabinet's WebSocket transport
+  ([TINY-ARPA.md](TINY-ARPA.md)), so a NeWS client outside the machine can reach `xnews`.
+
+## Order of work
+
+0. **Gather.** The SS2 PROM, the bwtwo, cgthree and GX FCode PROMs, kept in
+   [roms/](roms/) as the Apple ROMs are; SunOS 4.1.3, OpenWindows 3 and Solaris 2.2 media. Get
+   MAME's SS1 running SunOS 4.1.x, TME's SS2 running NetBSD, and QEMU's SS-5 running OpenWindows 3
+   on SunOS 4.1.4, and record traces from the first two.
+1. **The integer unit and FPU**, with a SPARC disassembler, run against Unicorn.js on random
+   instruction sequences and against the SparcV8_core vectors.
+2. **The MMU and the board devices**, enough for the PROM's self-test and the `ok` prompt on
+   `ttya`, in Node, compared with MAME's trace of the same PROM.
+3. **DMA, ESP and a disk**: SunOS 4.1.3 boots to multi-user on the serial console.
+4. **The bwtwo, the keyboard and the mouse**: the console on the screen, then OpenWindows 3
+   in monochrome and NeWS.
+5. **The page**: the worker, the display path, disks in the browser, start from a snapshot.
+6. **cgthree**, then **GX**.
+7. **The LANCE** on the WebSocket transport.
+8. **Solaris 2.2** with OpenWindows 3.2.
+9. **Korz.** The dimensions are the model, the processor mode, the current window
+   ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes) lists register windows for SPARC), and
+   the ASI, which is already a coordinate on every load and store. The compiler's blocks end
+   after the delay slot of their last branch, and a store into a page with compiled code
+   invalidates the page.
+
+## To check
+
+- Whether the GX's overlay and enable planes exist on the board or only in the driver.
+- How SunOS 4.1.3 finds the window, context and PMEG counts.
+- What stops MAME's SS2: boot `sun4_75` with `ss2-29.rom` beside `sun4_60` and compare.
+- Which SunOS 4.1.3 and Solaris 2.2 images, and which OpenWindows 3 release, to install.
+
+## Sources
+
+- MAME, [sun4.cpp](https://github.com/mamedev/mame/blob/mame0289/src/mame/sun/sun4.cpp): model
+  notes, SS2 MMU configuration, ASI names, PROM list; [PR 10788](https://github.com/mamedev/mame/pull/10788).
+- Matt Fredette, [Emulate a SPARCstation 2 running NetBSD](https://people.csail.mit.edu/fredette/tme/sun4-75-nbsd.html) (2007).
+- Fujitsu, [MB86901 product description](http://bitsavers.computerhistory.org/components/fujitsu/sparc/Fujitsu_MB86901_SPARC_Processor_Product_Description_1988.pdf) (1988);
+  Cypress, [CY7C600 family user's guide](http://bitsavers.informatik.uni-stuttgart.de/components/cypress/sparc/1988_Cypress_RISC_7C600_Family_Users_Guide.pdf) (1988).
+- sunhelp, [Frame Buffer FAQ](https://www.sunhelp.org/faq/FrameBuffer.html) and
+  [Frame Buffer History](https://sunhelp.org/faq/FrameBufferHistory.html).
+- Ken Hauck, [cg6reg.h](https://mirrors.nycbug.org/pub/The_Unix_Archive/Unix_Usenet/comp.sys.sun/1991-February/012271.html), comp.sys.sun, February 1991.
+- SunFlash vol. 50 no. 7, [SunSoft's windows directions](http://egle.lanet.lv/ftp/sun-info/sunflash/1993/Feb/50.07.openwindows), February 1993.
+- Gordon Irlam, [A Guide to Sun-4 Virtual Memory Performance](https://www.tuhs.org/Usenet/comp.sys.sun/1990-July/013390.html), comp.sys.sun, July 1990;
+  Sid Stuart, [SparcStation 2 pmegs](https://sunmanagers.org/1990/0253.html), sun-managers, November 1990.
+- Hal Stern, [sun4m Architecture Porting Guide](http://temlib.org/pub/SparcStation/Hardware/sun4m-guide.pdf), August 1992.
+- Artyom Tarasenko, [Solaris/sparc under qemu how-to](http://tyom.blogspot.com/2009/12/solaris-under-qemu-how-to.html);
+  John Millikin, [Running SunOS 4 in QEMU](https://john-millikin.com/running-sunos-4-in-qemu-sparc) (2023).
