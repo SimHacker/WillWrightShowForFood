@@ -9,8 +9,8 @@ scripts that fetch, build and upload them are in the repo.
 In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
 controller and the cgthree's colour map, and the serial console driven over a socket. SunOS 4.1.3
 is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in colour,
-on a cgthree. Solaris 2.1 is installed on a second disk, boots multi-user, and runs OpenWindows
-3.1 on the cgthree. Not yet: OpenWindows on the TurboGX, a script for the SunOS install, the
+on a cgthree. SimCity's HyperLook Edition runs on it in demo mode. Solaris 2.1 is installed on a
+second disk, boots multi-user, and runs OpenWindows 3.1 on the cgthree. Not yet: OpenWindows on the TurboGX, a script for the SunOS install, the
 upload.
 
 ## Downloads
@@ -143,6 +143,19 @@ as the console, and ttya has its own login (turned on in `/etc/ttytab`), which `
 still drives. In the window every key goes to the Sun; Forward Delete (Fn-Delete) is MAME's key
 for getting its own controls back.
 
+With `--fb` the machine runs at its real speed (`--fast` for as fast as the Mac can). Sun
+keyboards do not repeat keys themselves; SunOS and Solaris repeat a held key on timeouts in
+emulated time, so unthrottled, keys repeated several times too fast. The Mac's Delete key is
+the Sun's BackSpace, ^H; Solaris's erase character is DEL until `stty erase '^H'`.
+
+MAME shows "There are known problems with this system ... THIS SYSTEM DOESN'T WORK" at every
+start and waits, paused, for a key in its window. A machine that does not work is a severe
+warning, which `skip_warnings` does not skip. A start that prints nothing on ttya and leaves
+MAME idle is waiting there.
+
+`--hd2 FILE` puts a second disk on SCSI target 1. MAME then numbers the disks in target order, so
+the one on target 3 is `-hard2`.
+
 `--log` passes `-log`, which writes MAME's `error.log`. Never with the TurboGX: its driver logs
 every register access, and the log reached 3.3 GB in a few minutes.
 
@@ -232,6 +245,58 @@ and the TNT demos run, on the bwtwo and on the cgthree.
 On the TurboGX, `xnews` starts and never draws: it loops reading and writing the cgsix's MISC
 register. Not yet looked into.
 
+### SimCity, HyperLook Edition
+
+Unix SimCity HyperLook Edition 1.0 (DUX Software, 1992) needs SunOS 4.1, OpenWindows 3.0, an
+8-bit colour screen and System V shared memory, which the GENERIC kernel has (`ipcs` lists it).
+It comes with the HyperLook 1.5 runtime. Don's copies on the Mac:
+
+| File | Bytes | sha1 | |
+|---|---|---|---|
+| `~/GroundUp/Code/Micropolis/Private/SimCity.tar.Z` | 1,394,513 | `d5695f9701861a9cf05f36a52cb2b0916dd2dbc5` | good; the same as tenox's `SimCity.tar.lz` |
+| `~/GroundUp/Code/Micropolis/Micropolis/notes/HyperLookSimCity/SimCity.tar.Z` | 1,394,513 | `795b1b063e7c61f4b547c959876c9abf783ec966` | damaged |
+| `~/GroundUp/Code/Micropolis/Micropolis/notes/HyperLookSimCity/HyperLook-runtime.tar.Z` | 689,395 | `2ce9960079ed5366fd5587ac17e692c5fcbf17f9` | good |
+| `~/GroundUp/Code/Turing ftp/SimCity.tar.Z` | 1,323,823 | | another build: 145 entries, not 164 |
+
+The damaged copy is the one the Wayback Machine has from `catalog.com/hopkins/hyperlook/` (2000).
+It differs from the good one in four bytes, 732,257 to 732,260, two 16-bit LZW codes; `zcat`
+stops 1.4 MB in, inside `Resources/SimCity_elmd`, the Elan license daemon. Before the good copy
+turned up, those codes were rebuilt from the daemon's code: the two words are
+`ld [%fp-552],%o4` (the `st_mtime` of a `stat("/tmp")`) and `sethi %hi(0x93800),%l0`, and the
+good copy agrees except for one byte of the constant, which the stream does not determine.
+0x93a80 is 604,800 seconds: the daemon says "License denied" if `/tmp` was modified more than a
+week after the time it read.
+
+`dl/hyperlook-simcity/` keeps the three archives, and `dl/simcity-hyperlook.iso` is an ISO 9660
+image (`hdiutil makehybrid -iso`) of the two tars, uncompressed, as `SIMCITY.TAR` and
+`HLRT15.TAR`; SunOS's `hsfs` shows them as `simcity.tar` and `hlrt15.tar`. With the machine
+served with `--cdrom simcity-hyperlook.iso`, as root on ttya:
+
+```
+mount -r -t hsfs /dev/sr0 /cdrom
+cd /home; tar xf /cdrom/simcity.tar; tar xf /cdrom/hlrt15.tar
+chown -R root.staff /home/SimCity /home/HyperLook1.5-runtime
+cd /home/SimCity; (echo;echo;echo;echo;echo) | ./InstallSimCity
+```
+
+`InstallSimCity`'s five defaults fit: `/home/SimCity`, `/home/HyperLook1.5-runtime`,
+`/home/SimCity/Resources/Keys`, `/tmp` for the shared memory images and `ss1` as the license
+server. It writes `SimCity`, `GetKey`, `SimCity.NewCity`, `SimCity.GenerateCity` and the eight
+`Scenario.*` scripts. With OpenWindows up, from ttya:
+
+```
+setenv DISPLAY unix:0; cd /home/SimCity; (./SimCity >& /tmp/simcity.log &)
+```
+
+The script starts `SimCity_elmd` and then `sim`, which says "Network license key missing.
+Running in demo mode..." and opens the "Welcome To SimCity" window and the HyperLook Edition's
+scenario chooser. Demo mode lasts five minutes and cannot save. A key is either node locked, ten
+characters in `Resources/Passwords` for the `hostid` (`ffffffff` here, the blank IDPROM), or a
+floating license through `SimCity_elmadmin`. `~/GroundUp/Code/SimCityKeyGen` makes keys for the
+later SimCity (from a type, host, name and email), not these.
+
+The clock said 1 January 1970; `date 9212012200` set it to 1 December 1992, 22:00.
+
 ## Solaris 2.1
 
 A second SS1 with its own work directory, `~/GroundUp/git/sparcstation/solaris21`, so it can run
@@ -303,7 +368,9 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 - The IDPROM is blank (serial 16777215, Ethernet `ff:ff:ff:ff:ff:ff`, host ID `ffffffff`), and the
   PROM's Ethernet loopback test fails. A host ID may matter to licensed software; an IDPROM image
   can go in the NVRAM file.
-- The clock: the TOD chip was never set, so SunOS says 1970. A fixed date would suit lockstep.
+- The clock: the TOD chip was never set, so SunOS says 1970 after every boot, and the PROM says
+  "Invalid format code in NVRAM". A fixed date would suit lockstep.
+- A SimCity key for the HyperLook Edition: the node key check in `Resources/sim`.
 - Networking: `le0` comes up with Ethernet address 0:0:0:0:0:0, and nothing is attached to it.
 - A script that does the whole install with `sunconsole.py run`, from the steps above.
 - OpenWindows on the TurboGX (the MISC register loop above).

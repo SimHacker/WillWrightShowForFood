@@ -44,7 +44,13 @@ def mame_args(a):
 		"-nvram_directory", os.path.join(W, "nvram"), "-cfg_directory", os.path.join(W, "cfg"),
 		"-rs232a", "null_modem", "-bitb", f"socket.127.0.0.1:{PORT}",
 		# Target 3, where an SS1's root disk is: SunOS calls it sd0 and the PROM boots it by default.
-		"-scsibus:0", "", "-scsibus:1", "", "-scsibus:3", "harddisk", "-hard", a.hd]
+		"-scsibus:0", ""]
+	if a.hd2:
+		# A second disk on target 1. MAME numbers the disks in target order, so the root disk on
+		# target 3 is then -hard2.
+		args += ["-scsibus:1", "harddisk", "-scsibus:3", "harddisk", "-hard1", a.hd2, "-hard2", a.hd]
+	else:
+		args += ["-scsibus:1", "", "-scsibus:3", "harddisk", "-hard", a.hd]
 	if a.cdrom:
 		args += ["-scsibus:6", "cdrom", "-cdrom", os.path.join(W, "dl", a.cdrom)]
 	if a.ram:
@@ -58,7 +64,9 @@ def mame_args(a):
 	else:
 		args += ["-slot1", "", "-keyboard", "", "-video", "none", "-sound", "none",
 			"-keyboardprovider", "none", "-mouseprovider", "none"]
-	if not a.throttle:
+	# Unthrottled, the OS's clock runs several times faster than the wall's, and so do its key
+	# repeats, so a session with a screen runs at the real machine's speed unless --fast.
+	if not (a.throttle or (a.fb and not a.fast)):
 		args += ["-nothrottle"]
 	if a.log:
 		args += ["-log"]
@@ -230,9 +238,11 @@ def main():
 	s.add_argument("--ram", help="the RAM slot, 4m to 64m (16m if not given)")
 	s.add_argument("--fb", nargs="?", const="bwtwo", choices=["bwtwo", "cgthree", "turbogx", "turbogxp"],
 		help="a frame buffer in slot 1 (bwtwo if none named), with the keyboard and mouse")
-	s.add_argument("--throttle", action="store_true", help="run at the real machine's speed")
+	s.add_argument("--throttle", action="store_true", help="run at the real machine's speed (the default with --fb)")
+	s.add_argument("--fast", action="store_true", help="with --fb, run as fast as the Mac can")
 	s.add_argument("--log", action="store_true", help="MAME's logerror output to <workdir>/error.log")
 	s.add_argument("--hd", default=os.path.join(W, "disks", "sunos413.hd"))
+	s.add_argument("--hd2", help="a second disk, on SCSI target 1")
 	s.set_defaults(f=serve)
 	t = sub.add_parser("type")
 	t.add_argument("text")
