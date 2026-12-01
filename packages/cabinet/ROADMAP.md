@@ -1057,6 +1057,23 @@ Noticias, below the operators it implements, catches every stencil, paint and cl
 some inputs left unknown, the residue is a small drawing program with holes. A record of who
 painted each pixel also gives neoPSIBER a "why is this pixel this color" view.
 
+**Many editors.** Don's note, 2026-12-01: "the stack editor sits alongside the other editors,
+pluggable and customizable (let there be many different editors)". HyperLook's stack editor
+was already a plug-in: an object installed in each stack, reached through ten messages
+(`EditModeOn`, `EditModeOff`, `SelectObject` and the rest), which the runtime version replaced
+with a dummy. The other editors sit beside it:
+
+- the 340 instruction editor (built) and drawing editor;
+- PSIBER's peripheral editors;
+- the PostScript instruction editor;
+- a PdB source editor;
+- the Korz slot editors;
+- the Micropolis tools and phase slots.
+
+Each claims the kinds of things it can edit, several can be open on one thing, and an edit in
+one shows in the rest. Editors are made of what they edit, so they can be edited too. "Edit" in
+the outline or a pie offers every editor that claims the thing.
+
 **Everything the 340 does, with PostScript.** Pointing at any part of the screen to see the code
 that drew it, the light pen in instruction edit mode, the shadow pass, tags, pies, captures and
 flat display lists all carry over to Noticias's paints: [POSTSCRIPT-VIEWS.md](POSTSCRIPT-VIEWS.md).
