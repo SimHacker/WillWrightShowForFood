@@ -1,17 +1,15 @@
 # The NeWS workbench: Don's SunOS 4.1 programming environment
 
-Two disks for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), beside the plain
-SunOS 4.1.3 and Solaris 2.1 installs:
+One public disk for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), beside the
+plain SunOS 4.1.3 and Solaris 2.1 installs. The NeWS 1.1 server source is the only piece that
+stays off it:
 
-- **The workbench**, private: SunOS 4.1.4 with three window systems on one disk, NeWS 1.1,
-  OpenWindows 2.0 and OpenWindows 3.0, chosen at login, plus NeMACS (UniPress Emacs 2.20 with
-  its NeWS interface), Don's NeWS extensions (pie menus, tab windows), PSIBER, every version of
-  HyperLook back to GoodNeWS, HyperTIES and Mitch Bradley's Sun Forth for SPARC, with their
-  sources, the compilers and `cps`. It holds the NeWS 1.1 server source, so it never goes to the
-  packs.
-- **The OpenWindows 3 runtime**, public: SunOS 4.1.4 and OpenWindows 3.0 with runtime versions
-  of what runs best there: the HyperLook 1.5 runtime, SimCity, the HyperLook stacks, Don's TNT
-  tab frames and pie menus. No sources and no Emacs: it is for playing, not building.
+- **The public disk:** SunOS 4.1.4 with NeMACS, the NeWS 1.1 SPARC runtime, OpenWindows 2.0
+  and OpenWindows 3.0, Don's NeWS extensions (pie menus, tab windows), PSIBER, the HyperLook
+  runtimes back to GoodNeWS, HyperTIES and Sun Forth. People can run and build against NeWS.
+  The NeWS 1.1 server source stays off this disk.
+- **The server source**, private: `SUN/src` from `~/GroundUp/Code/NeWS/NeWS`, kept so the
+  NeWS 1.1 server can be rebuilt, and never copied onto the public disk.
 
 Everything people run in the page comes from SunOS: 4.1.4 runs OpenWindows 3.0, so the NeWS
 programs need no Solaris. The Solaris 2.1 cartridge stays as it is, for people to play with; no
@@ -21,14 +19,17 @@ Status: SunOS 4.1.4 is installed. `disks/sunos414.hd` boots multi-user
 (`SunOS ss1 4.1.4 2 sun4c`, GENERIC built 14 October 1994), with OpenWindows 3's `xnews`
 (26 September 1991, the same file as 4.1.3's) and `cc`. `/` has 3 MB used, `/usr` 147 MB,
 `/home` is empty. `disks/sunos414-installed.hd` is an APFS clone of it before the startup
-change below. Not yet: OpenWindows 2.0, NeWS 1.1.
+change below. Not yet: OpenWindows 2.0.
 
-`/usr/NeWS` is OpenWindows 3's NeWS, not NeWS 1.1: `bin/cps`, `lib/libcps.a`,
-`include`, and `include/portable`, linked from `/usr/openwin`. NeMACS is built
-from that. The sources are `/usr/src/NeMACS` and `/usr/local/bin/emacs` is Unix
-Emacs V2.20 (11 September 1989), linked with `libcps`. `pipechan.c` needed
-`<sys/fcntl.h>` for `O_NDELAY`. The clock is still 1 January 1970, and the
-sources keep their 2026 dates, so `make` rebuilds them.
+`/usr/NeWS` is the NeWS 1.1 SPARC runtime from `~/GroundUp/Code/NeWS/NeWS`,
+without `SUN/src`. `news_server` runs `news_server.local` (30 August 1989);
+`news_server-sparc` is the 10 February 1988 server. `cps`, `psh` and `libcps.a`
+are the 1.1 SPARC ones. NeMACS is built and installed: sources in
+`/usr/src/NeMACS`, `/usr/local/bin/emacs` is Unix Emacs V2.20 (11 September
+1989), linked with OpenWindows 3's `libcps` before this runtime replaced it.
+`pipechan.c` needed `<sys/fcntl.h>` for `O_NDELAY`. The clock is still
+1 January 1970, and the NeMACS sources keep their 2026 dates, so `make`
+rebuilds them.
 
 OpenWindows comes up without the deskset. Started on the cgthree: a short console
 `jet -C` at the top and a `jet` for a shell, no File Manager and no Help Viewer.
@@ -148,10 +149,12 @@ Already on the Mac:
 
 ## Missing
 
-- **NeWS 1.1 for SPARC.** The Bitsavers tape is 68k only. Don keeps a private disk image with the
-  NeWS 1.1 source and a SPARC build; where it is, and which server is "the best NeWS 1.1", is the
-  first thing to settle. Rebuilt on the machine, it links SunOS 4.1.4's `libpixrect`, which knows
-  the SS1's cgthree.
+- **NeWS 1.1 for SPARC is found.** `~/GroundUp/Code/NeWS/NeWS` has the runtime:
+  `news_server-sparc` (10 February 1988) and `news_server.local` (30 August 1989, what
+  `news_server` runs), both SunOS SPARC and both marked 1.1, plus `cps`, `psh`, `libcps.a`,
+  fonts and `lib/NeWS`. The server source is `SUN/src` in that tree and stays off the public
+  disk. Bitsavers' `700-1603-10` image is the 68k distribution of the same release, and is not
+  what this disk is built from.
 - **Sun Forth for SPARC**, the Unix-hosted Forthmacs with `wrapper.c`, `clink.f` and
   `save-forth`. HyperTIES needs it: its build loads the C objects into Forth and saves
   `fmt.exe`. Only the 68k build is here. (The SS1's boot PROM is Mitch's Forth on SPARC, but it
@@ -193,16 +196,16 @@ tree directly.
    `sh einstall` with the NeWS driver linked to OpenWindows 3's `cps` and `libcps` through
    `/usr/NeWS`. The `O_NDELAY` fix is in the NeMACS repo. Still to do: build it again against
    NeWS 1.1 when that server is in `/usr/NeWS`, and load Don's `emacs.ps` at startup.
-3. NeWS 1.1 from Don's private image into `/usr/NeWS`, rebuilt on the machine; its source in
-   `/usr/src/NeWS`, which is why the workbench stays private.
+3. **Done:** NeWS 1.1 SPARC runtime from `~/GroundUp/Code/NeWS/NeWS` is in `/usr/NeWS`,
+   without `SUN/src`. `news_server` is Don's August 1989 SPARC build. The server source
+   stays on the Mac.
 4. GoodNeWS 1.2 and PSIBER on NeWS 1.1; the C parts of GoodNeWS rebuilt for SPARC.
 5. HyperNeWS 1.4 on OpenWindows 2.0; HyperLook 1.5 and SimCity on OpenWindows 3.0, as now;
    HyperNeWS 3.0 and PdB 2.1.1 for the steps between.
 6. Sun Forth for SPARC, then HyperTIES rebuilt: `make` in the `ties` tree, the space telescope
    demo (`br newdb`) and the documentation (`ff doc`).
-7. The OpenWindows 3 runtime disk, from `sunos414-installed.hd` plus the runtime pieces (no
-   Emacs, no sources), uploaded with the other packs and given a catalog entry and snapshots like
-   `simcity-hyperlook.zip`.
+7. Publish this disk: NeMACS, the NeWS 1.1 runtime, and the rest of the NeWS software, with no
+   NeWS 1.1 server source. Catalog entry and snapshots, as with `simcity-hyperlook.zip`.
 
 ## Risks
 
