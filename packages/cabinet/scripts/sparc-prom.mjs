@@ -5,7 +5,7 @@
 //                               [--type TEXT] [--rom PATH] [--nvram PATH] [--ram MB]
 //                               [--hd PATH|none] [--hd-write] [--scsi-log]
 //                               [--when PATTERN TEXT]... [--dis ADDR:N] [--tail N --tail-from S]
-//                               [--fb bwtwo] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
+//                               [--fb bwtwo|cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
 //                               [--click-at S BUTTON]... [--png FILE]
 //
@@ -22,6 +22,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
 import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js";
+import { Cgthree, CG3_WIDTH } from "../dist/sparc/cgthree.js";
 import { CONTROL, SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "../dist/sparc/sunkbd.js";
 import { Sun4c, SS1 } from "../dist/sparc/sun4c.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
@@ -85,10 +86,12 @@ if (hdPath !== "none" && existsSync(hdPath)) {
 		: disk;
 }
 
-// --fb bwtwo puts a bwtwo in SBus slot 1, with its FCode PROM from roms/bwtwo.zip.
+// --fb bwtwo|cgthree puts that card in SBus slot 1, with its FCode PROM from roms/bwtwo.zip or
+// roms/cgthree.zip.
 const fbName = opt("--fb", null);
 let fb = null;
 if (fbName === "bwtwo") fb = new Bwtwo(execFileSync("unzip", ["-p", join(W, "roms/bwtwo.zip"), "bw2_525-1081-01.bin"]));
+else if (fbName === "cgthree") fb = new Cgthree(execFileSync("unzip", ["-p", join(W, "roms/cgthree.zip"), "sunw,501-1415.bin"]));
 else if (fbName) throw new Error(`unknown --fb ${fbName}`);
 // --kbd attaches a Type 5 keyboard and a mouse; with a frame buffer the PROM then uses the screen.
 const kbd = args.includes("--kbd") ? new SunKeyboard() : null;
@@ -106,15 +109,19 @@ const m = new Sun4c({
 	mouse: mouse ?? undefined,
 });
 
-/** The bwtwo's screen as a 1-bit grayscale PNG. */
+/** The screen as a PNG: 1-bit grayscale for the bwtwo, 8-bit with the colour map for the cgthree. */
 function writePng(file) {
-	const raw = Buffer.alloc(BW2_HEIGHT * (BW2_STRIDE + 1));
+	const color = fb instanceof Cgthree;
+	const stride = color ? CG3_WIDTH : BW2_STRIDE;
+	const raw = Buffer.alloc(BW2_HEIGHT * (stride + 1));
 	for (let y = 0; y < BW2_HEIGHT; y++) {
-		const row = y * (BW2_STRIDE + 1);
-		for (let x = 0; x < BW2_STRIDE; x++) {
-			const off = y * BW2_STRIDE + x;
-			raw[row + 1 + x] = ~(fb.vram[off >> 2] >>> (24 - (off & 3) * 8)) & 0xff;
-		}
+		const row = y * (stride + 1);
+		if (color) raw.set(fb.vram.subarray(y * stride, (y + 1) * stride), row + 1);
+		else
+			for (let x = 0; x < stride; x++) {
+				const off = y * stride + x;
+				raw[row + 1 + x] = ~(fb.vram[off >> 2] >>> (24 - (off & 3) * 8)) & 0xff;
+			}
 	}
 	const chunk = (type, data) => {
 		const len = Buffer.alloc(4);
@@ -127,11 +134,12 @@ function writePng(file) {
 	const ihdr = Buffer.alloc(13);
 	ihdr.writeUInt32BE(BW2_WIDTH, 0);
 	ihdr.writeUInt32BE(BW2_HEIGHT, 4);
-	ihdr[8] = 1;
-	ihdr[9] = 0;
+	ihdr[8] = color ? 8 : 1;
+	ihdr[9] = color ? 3 : 0;
+	const plte = color ? [chunk("PLTE", Buffer.from(fb.dac.colors))] : [];
 	writeFileSync(
 		file,
-		Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]),
+		Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), ...plte, chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]),
 	);
 	process.stderr.write(`[screen at ${(m.cpu.cycles / SS1.clock).toFixed(1)} s: ${file}]\n`);
 }

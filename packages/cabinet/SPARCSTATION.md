@@ -6,8 +6,9 @@ The first build is a hand-written interpreter tuned for V8. The Korz rungs come 
 against it, as for the PDP-7, the Apple ][ and the KA10.
 
 Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
-multi-user, on the serial console or on a bwtwo with a Type 5 keyboard and a mouse, and
-OpenWindows 3 runs on SunOS 4.1.3. Nothing is in the page yet.
+multi-user, on the serial console or on a bwtwo or cgthree with a Type 5 keyboard and a
+mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and colour, 3.1 on
+Solaris 2.1 in colour. Nothing is in the page yet.
 [Where it stands](#where-it-stands) has the details.
 
 ## Where it stands
@@ -39,6 +40,10 @@ read through a file descriptor. Writes to the disk stay in memory unless `--hd-w
   block at `0x400010`, with control, status and the 72 Hz retrace interrupt on SBus level 5
   (processor level 7) as Don's cgthree patch for MAME has them. MAME leaves the bwtwo's
   registers unimplemented. Every video memory write marks its row, for the display to come.
+- **`cgthree.ts`**, **`bt458.ts`** and **`fbc.ts`**: the cgthree after MAME's `cgthree.cpp`
+  with Don's patch: its FCode PROM (`501-1415`, from `cgthree.zip`), the Bt458 colour map at
+  `0x400000` taking a word's bytes most significant first, the same video control block as the
+  bwtwo (`fbc.ts`, shared) at 66 Hz, and a byte a pixel at `0x800000` and `0xbff800`.
 - **`sunkbd.ts`**: the Type 5 keyboard and the mouse on the keyboard SCC at 1200 baud, after
   MAME's HLE devices: the self-test response `ff 04 7f`, the layout response `fe 21`, LEDs, make
   and break codes, and the mouse's five-byte packets. It maps `KeyboardEvent.code` names and
@@ -98,7 +103,20 @@ What it does:
     --mouse-fast-at 250 -1500 -1000 --mouse-at 255 1091 88 --click-at 266 0 --png /tmp/ow.png
   ```
 
-Not built: the cgthree and the GX, audio (its registers read as nothing), the network beyond
+- **Colour** (`--fb cgthree`): the PROM's logo comes out purple, and both systems run
+  OpenWindows in colour. Solaris 2.1 needs the cgthree: Don installed it in MAME with one, so
+  its `/dev/fb` is `/devices/sbus@1,f8000000/cgthree@1,0:cgthree0`, and on the bwtwo `xnews`
+  exits with "Incorrect command line argument" (a reconfiguration boot, `reboot -- -r`, starts
+  rebuilding `/devices` for the bwtwo). On the cgthree, `/usr/openwin/bin/openwin` brings up
+  OpenWindows 3.1 with File Manager V3.1 and Help Viewer 1.1 within 70 emulated seconds:
+
+  ![Solaris 2.1 with OpenWindows 3.1 on the cgthree](sparcstation/solaris21-openwin-cgthree.png)
+
+  SunOS 4.1.3 on the same card:
+
+  ![SunOS 4.1.3 with OpenWindows 3 on the cgthree](sparcstation/sunos413-openwin-cgthree.png)
+
+Not built: the GX, audio (its registers read as nothing), the network beyond
 the chip, Solaris 2.2 (the disk has 2.1), and the comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
 calls for. So far the CPU is checked by the unit tests in `src/sparc/sparc.test.ts` and by
 booting.

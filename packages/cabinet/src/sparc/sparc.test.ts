@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { Am7990 } from "./am7990.js";
 import { Bwtwo } from "./bwtwo.js";
+import { Cgthree } from "./cgthree.js";
 import { Sparc, TT, type SparcBus } from "./cpu.js";
 import { disasm } from "./disasm.js";
 import { Esp, I_BUS, I_DISCONNECT, I_FUNCTION, DATA_IN, STATUS } from "./esp.js";
@@ -354,4 +355,19 @@ test("bwtwo: PROM, video memory, and the retrace interrupt on SBus slot 1", () =
 	assert.equal(m.cpu.irl, 7);
 	m.type1Write(0x0a400010, 0x00800000, 0x00ff0000);
 	assert.ok(!fb.irq);
+});
+
+test("cgthree: the Bt458 colour map through word writes, and a byte a pixel", () => {
+	const cg = new Cgthree(new Uint8Array(0x800));
+	cg.write(0x400000, 1, -1);
+	// Four colour bytes a word, most significant first: red, green, blue of 1, then red of 2.
+	cg.write(0x400004, 0x11223344, -1);
+	cg.write(0x400004, 0x55660000, 0xffff0000 | 0);
+	assert.deepEqual([...cg.dac.colors.subarray(3, 9)], [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]);
+	assert.equal(cg.dac.abgr[1], 0xff332211);
+	assert.equal(cg.dac.address, 3);
+	cg.write(0x800000 + 1152 * 2, 0x01020304, 0x00ff0000);
+	assert.equal(cg.vram[1152 * 2 + 1], 0x02);
+	assert.equal(cg.dirty[2], 1);
+	assert.equal(cg.read(0xbff800 + 1152 * 2, -1), 0x00020000);
 });
