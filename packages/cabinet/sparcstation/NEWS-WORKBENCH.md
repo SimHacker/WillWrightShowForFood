@@ -17,7 +17,11 @@ Everything people run in the page comes from SunOS: 4.1.4 runs OpenWindows 3.0, 
 programs need no Solaris. The Solaris 2.1 cartridge stays as it is, for people to play with; no
 NeWS development system is built on it.
 
-Status: planned. The media below are downloaded and checked; nothing is installed yet.
+Status: SunOS 4.1.4 is installed. `disks/sunos414.hd` boots multi-user
+(`SunOS ss1 4.1.4 2 sun4c`, GENERIC built 14 October 1994), with OpenWindows 3's `xnews`
+(26 September 1991, the same file as 4.1.3's) and `cc`. `/` has 3 MB used, `/usr` 147 MB,
+`/home` is empty. `disks/sunos414-installed.hd` is an APFS clone of it at that point. Not yet:
+OpenWindows actually started, OpenWindows 2.0, NeMACS.
 
 ## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
 
@@ -154,11 +158,18 @@ tree directly.
 
 ## Order of work
 
-1. SunOS 4.1.4 on a new disk, `disks/sunos414.hd`, in MAME from the cooked ISO, by the 4.1.3
-   steps in [README.md](README.md) with `4_1_4` in the names; an APFS clone just after,
-   `sunos414-installed.hd`, which both disks start from. Then OpenWindows 2.0 from the 4.1.1 CD
-   into `/usr/openwin2` on the workbench, and a login choice of window system. Check `xnews` 2.0
-   starts on the bwtwo and the cgthree.
+1. **Done: SunOS 4.1.4.** The CD's own miniroot cannot do it. Its `newfs`, `ls` and `/bin/echo`
+   die with a bus error or a memory fault under this MAME, while `tar`, `cp`, `cat` and `mkfs -N`
+   run; the ones that die are the dynamically linked NMAGIC (`0410`) binaries, and `mkfs` dies
+   when it actually writes. So the disk was built from the SunOS 4.1.3 system instead: the 4.1.4
+   disk on SCSI target 1 (`sd1`), `newfs` of `a`, `g` and `h` there (SUN2.1G, which is format
+   type 13 on the 4.1.4 CD and type 12 on the 4.1.3 one), the CD mounted `hsfs`, and the tars
+   unpacked onto it. `installboot` wrote the 4.1.4 boot block. `fstab`, `hosts` and
+   `hostname.le0` are the 4.1.3 ones (`ss1`, `192.168.60.2`). `ttya` is off: with no frame
+   buffer the console is ttya, and a getty on both splits every keystroke. (The word `secure` on
+   that line lost its last letter in the edit; it is off, so nothing reads it.)
+   Next: OpenWindows 2.0 from the 4.1.1 CD into `/usr/openwin2`, and a login choice of window
+   system. Check `xnews` 2.0 starts on the bwtwo and the cgthree.
 2. NeMACS from `~/GroundUp/git/NeMACS`, packed onto an ISO and unpacked in `/usr/src/NeMACS`;
    `sh einstall` with the NeWS driver, under OpenWindows 3's NeWS first (its `cps` and
    `libcps`), then NeWS 1.1. What it takes to build on SunOS 4.1.4 goes back to the NeMACS repo
