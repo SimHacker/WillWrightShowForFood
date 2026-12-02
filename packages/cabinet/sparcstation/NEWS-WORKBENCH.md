@@ -4,14 +4,18 @@ Two disks for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)),
 SunOS 4.1.3 and Solaris 2.1 installs:
 
 - **The workbench**, private: SunOS 4.1.4 with three window systems on one disk, NeWS 1.1,
-  OpenWindows 2.0 and OpenWindows 3.0, chosen at login, plus nEmacs (UniPress Emacs 2.20 with
+  OpenWindows 2.0 and OpenWindows 3.0, chosen at login, plus NeMACS (UniPress Emacs 2.20 with
   its NeWS interface), Don's NeWS extensions (pie menus, tab windows), PSIBER, every version of
   HyperLook back to GoodNeWS, HyperTIES and Mitch Bradley's Sun Forth for SPARC, with their
   sources, the compilers and `cps`. It holds the NeWS 1.1 server source, so it never goes to the
   packs.
 - **The OpenWindows 3 runtime**, public: SunOS 4.1.4 and OpenWindows 3.0 with runtime versions
   of what runs best there: the HyperLook 1.5 runtime, SimCity, the HyperLook stacks, Don's TNT
-  tab frames and pie menus. No sources.
+  tab frames and pie menus. No sources and no Emacs: it is for playing, not building.
+
+Everything people run in the page comes from SunOS: 4.1.4 runs OpenWindows 3.0, so the NeWS
+programs need no Solaris. The Solaris 2.1 cartridge stays as it is, for people to play with; no
+NeWS development system is built on it.
 
 Status: planned. The media below are downloaded and checked; nothing is installed yet.
 
@@ -35,12 +39,14 @@ recreated, then reimagined as it might have grown had Sun not cancelled NeWS.
   [VISION.md: neoPSIBER, and HyperLook with PSIBER built in](https://github.com/SimHacker/hyperlook/blob/main/VISION.md#hyperlook-with-psiber-built-in-or-the-other-way-round).
 - **HyperTIESified.** HyperTIES's links that say where they go before you follow them, its
   articles, previews and pie menus, as HyperLook objects; and its authoring, which was done in
-  nEmacs (`ties.ml`, `ties-2.ml` and `tiemacs.ps` in the `ties` tree), as an editor among HyperLook's
+  NeMACS (`ties.ml`, `ties-2.ml` and `tiemacs.ps` in the `ties` tree), as an editor among HyperLook's
   editors ([VISION.md: Many editors](https://github.com/SimHacker/hyperlook/blob/main/VISION.md#many-editors)).
-- **nEmacs.** UniPress Emacs with its NeWS interface ("NeMACS" in Don's 1988 mail, in
-  `PieMenus/Emacs/to.jag.txt`): windows drawn by `emacs.ps`, tab windows, pie menus, MLisp
+- **NeMACS.** UniPress Emacs with its NeWS interface, as Don's 1988 mail spells it
+  (`PieMenus/Emacs/to.jag.txt`): windows drawn by `emacs.ps`, tab windows, pie menus, MLisp
   talking PostScript to the server. It was the HyperTIES authoring environment, and it is the
-  workbench's own editor.
+  workbench's own editor. The source is Don's repo
+  [SimHacker/NeMACS](https://github.com/SimHacker/NeMACS), checked out at `~/GroundUp/git/NeMACS`;
+  the workbench installs it from there and builds it on the machine.
 
 The originals on this disk are the oracles. What the Funtime becomes in the browser runs on
 Noticias, checked against them ([MACHINE-ROOM.md](https://github.com/SimHacker/hyperlook/blob/main/MACHINE-ROOM.md)).
@@ -109,7 +115,7 @@ Already on the Mac:
 | What | Where | Note |
 |---|---|---|
 | SunOS 4.1.3 CD | `dl/SunOS-4.1.3-SPARC.iso` | its `USR` category has `cc`, `as`, `ld`, `make`, `cpp`, `ccom` and `libpixrect`; `OPENWINDOWS_PROGRAMMERS` has `libcps.a`, `libwire.a` and the NeWS headers. The installed disk has both, so things build on the machine itself |
-| UniPress Emacs 2.20 source | `~/GroundUp/Code/UniPress-C-macs-and-EMACS-V2.20/` | `sh einstall`; the NeWS driver and `maclib/D.term/NeWS.ml` |
+| NeMACS, UniPress Emacs 2.20 source (24 August 1989) | `~/GroundUp/git/NeMACS/`, from [SimHacker/NeMACS](https://github.com/SimHacker/NeMACS) (one commit, `b5e3422`, 3 June 2025) | `sh einstall`; the NeWS driver and `maclib/D.term/NeWS.ml`. `~/GroundUp/Code/UniPress-C-macs-and-EMACS-V2.20/` is the same tree, file for file |
 | Don's NeWS code | `~/GroundUp/git/PieMenus/NeWS/` (236 files) | pie menus, `tabwin.ps`, `tab.ps`, `emacs.ps`, `tntmacs.ps`, `litntmacs.ps`, PSIBER (`cyber*.tgz`), `forth.ps` |
 | The NeWS tape Don kept at UMD | `~/GroundUp/git/lloooomm-imports/news-tape/` | applications, utilities (`piemenus`, `cyber`, `distillery`, ...), documents (`psiber`), fixes (`goodnews`, `xnews`) |
 | NeWS 1.1 PostScript, PSIBER | `~/GroundUp/git/noticias/news-1.1/`, `noticias/psiber/` | the same `lib/NeWS` files as the tape |
@@ -143,16 +149,20 @@ Out: the reverse-engineering has to come back to git. A second raw disk on targe
 
 Later: the LANCE to a host-side TCP/IP stack, as [the HyperLook repo's
 MACHINE-ROOM.md](https://github.com/SimHacker/hyperlook/blob/main/MACHINE-ROOM.md) plans for
-NeWS clients, so the machine can mount the Mac's checkout over NFS and UniPress Emacs edits the
-git tree directly.
+NeWS clients, so the machine can mount the Mac's checkout over NFS and NeMACS edits the git
+tree directly.
 
 ## Order of work
 
-1. OpenWindows 2.0 from the 4.1.1 CD into `/usr/openwin2` on a clone of `sunos413-installed.hd`,
-   and a login choice of window system. Check `xnews` 2.0 starts on the bwtwo and the cgthree.
-2. UniPress Emacs 2.20: `einstall` with the NeWS driver, under OpenWindows 3's NeWS first (its
-   `cps` and `libcps`), then NeWS 1.1. Don's `emacs.ps`, tab windows and pie menus loaded at
-   startup.
+1. SunOS 4.1.4 on a new disk, `disks/sunos414.hd`, in MAME from the cooked ISO, by the 4.1.3
+   steps in [README.md](README.md) with `4_1_4` in the names; an APFS clone just after,
+   `sunos414-installed.hd`, which both disks start from. Then OpenWindows 2.0 from the 4.1.1 CD
+   into `/usr/openwin2` on the workbench, and a login choice of window system. Check `xnews` 2.0
+   starts on the bwtwo and the cgthree.
+2. NeMACS from `~/GroundUp/git/NeMACS`, packed onto an ISO and unpacked in `/usr/src/NeMACS`;
+   `sh einstall` with the NeWS driver, under OpenWindows 3's NeWS first (its `cps` and
+   `libcps`), then NeWS 1.1. What it takes to build on SunOS 4.1.4 goes back to the NeMACS repo
+   as commits. Don's `emacs.ps`, tab windows and pie menus loaded at startup.
 3. NeWS 1.1 from Don's private image into `/usr/NeWS`, rebuilt on the machine; its source in
    `/usr/src/NeWS`, which is why the workbench stays private.
 4. GoodNeWS 1.2 and PSIBER on NeWS 1.1; the C parts of GoodNeWS rebuilt for SPARC.
@@ -160,8 +170,9 @@ git tree directly.
    HyperNeWS 3.0 and PdB 2.1.1 for the steps between.
 6. Sun Forth for SPARC, then HyperTIES rebuilt: `make` in the `ties` tree, the space telescope
    demo (`br newdb`) and the documentation (`ff doc`).
-7. The OpenWindows 3 runtime disk, from the plain install plus the runtime pieces, uploaded with
-   the other packs and given a catalog entry and snapshots like `simcity-hyperlook.zip`.
+7. The OpenWindows 3 runtime disk, from `sunos414-installed.hd` plus the runtime pieces (no
+   Emacs, no sources), uploaded with the other packs and given a catalog entry and snapshots like
+   `simcity-hyperlook.zip`.
 
 ## Risks
 
