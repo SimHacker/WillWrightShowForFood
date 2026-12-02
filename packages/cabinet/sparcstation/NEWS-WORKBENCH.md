@@ -1,8 +1,7 @@
 # The NeWS workbench: Don's SunOS 4.1 programming environment
 
 One public disk for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), beside the
-plain SunOS 4.1.3 and Solaris 2.1 installs. The NeWS 1.1 server source is the only piece that
-stays off it:
+plain SunOS 4.1.3 and Solaris 2.1 installs. The sources stay off it, on a disk of their own:
 
 - **The public disk:** SunOS 4.1.4 with NeMACS, the NeWS 1.1 SPARC runtime, OpenWindows 2.0
   and OpenWindows 3.0, Don's NeWS extensions (pie menus, tab windows), PSIBER, the HyperLook
