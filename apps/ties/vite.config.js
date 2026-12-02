@@ -8,12 +8,19 @@ import { sveltekit } from '@sveltejs/kit/vite';
  * In dev, the PDP-10's disk packs, with Range requests: ITS's at /packs/its/ from ITS_PACKS, and
  * TOPS-10's at /packs/tops10/ from TOPS10_PACKS. The live site serves them from the data disk
  * (packages/cabinet/its/README.md, packages/cabinet/tops10/README.md); they are never built in.
+ * The SPARCstation's disks, PROMs and NVRAM at /packs/sparc/ from SPARC_WORK, by the paths
+ * they have there (packages/cabinet/SPARCSTATION.md); not on the live site yet.
  * @returns {import('vite').Plugin}
  */
 function itsPacks() {
 	const sets = [
 		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^rp03\.[0-3]$/ },
-		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ }
+		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
+		{
+			at: '/packs/sparc/',
+			dir: process.env.SPARC_WORK ?? join(homedir(), 'GroundUp/git/sparcstation'),
+			names: /^(disks\/sunos413\.hd|solaris21\/disks\/solaris21\.hd|roms\/sun4_300\/ss1v29\.rom|roms\/sbus\/(bw2_525-1081-01|sunw,501-1415)\.bin|nvram\/sun4_60\/timekpr|solaris21\/nvram\/sun4_60\/timekpr)$/
+		}
 	];
 	return {
 		name: 'its-packs',

@@ -8,7 +8,8 @@ against it, as for the PDP-7, the Apple ][ and the KA10.
 Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
 multi-user, on the serial console or on a bwtwo or cgthree with a Type 5 keyboard and a
 mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and colour, 3.1 on
-Solaris 2.1 in colour. Nothing is in the page yet.
+Solaris 2.1 in colour. The same machine runs in a page of the dev server, where both systems boot
+and start OpenWindows from the page's keyboard and mouse; it is not on the live site.
 [Where it stands](#where-it-stands) has the details.
 
 ## Where it stands
@@ -115,6 +116,21 @@ What it does:
   SunOS 4.1.3 on the same card:
 
   ![SunOS 4.1.3 with OpenWindows 3 on the cgthree](sparcstation/sunos413-openwin-cgthree.png)
+
+- **The page** ([In the page](#in-the-page)): the Machine Room's Operating Systems folder has
+  SunOS 4.1.3 on the cgthree, SunOS 4.1.3 on the bwtwo and Solaris 2.1, from
+  [sparcstation/catalog.yml](sparcstation/catalog.yml). In the dev server (`npm run dev` in
+  `apps/ties`), `/packs/sparc/` serves the disks, PROMs and NVRAM from the work directory
+  (`SPARC_WORK`, by default `~/GroundUp/git/sparcstation`), and `/machine/systems/sunos-4-1-3`
+  boots SunOS to `ss1 login:` on the screen, running about 2.2 times as fast as an SS1 in
+  Cursor's browser on an M4 Max, against 5 to 6 in Node. Typing `root` and
+  `/usr/openwin/bin/openwin` on the page's keyboard brings up OpenWindows 3 about 45 seconds
+  later, and with the pointer locked, the mouse moved onto Help Viewer's Next Page and clicked
+  turns to page 2 of 45. The boot reads about 90 MB of the 2 GB image.
+  `/machine/systems/solaris-2-1` comes up to `sol21 console login:` in about 70 seconds, and
+  OpenWindows 3.1 starts the same way, with 29 MB of the image read by then.
+
+  ![The page, with SunOS 4.1.3 and OpenWindows 3 on the cgthree](sparcstation/page-sunos413-openwin.png)
 
 Not built: the GX, audio (its registers read as nothing), the network beyond
 the chip, Solaris 2.2 (the disk has 2.1), and the comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
@@ -484,12 +500,27 @@ PostScript interpretation in `xnews` may cost more than its pixels.
 
 ## In the page
 
-- **A worker** runs the machine, as the PDP-10 page does, and draws the frame buffer with WebGPU
-  ([above](#the-frame-buffers)); the page sends keys and mouse moves as Type 4 keyboard and mouse
-  bytes.
-- **Disks** are large. Images are fetched in chunks by HTTP range request and kept in the
-  browser's origin private file system, with writes in an overlay, so a reset or a new release
-  of the image does not lose them.
+Built, in `apps/ties`:
+
+- **A worker** ([sparc-worker.js](../../apps/ties/src/lib/sparc-worker.js)) runs the machine, as
+  the PDP-10 page does, and draws the frame buffer on an `OffscreenCanvas` the page hands it:
+  every 16 ms it puts the band of rows written since the last frame, and a cgthree colour map
+  change redraws the whole screen. It runs flat out until the first key or click, then at the
+  speed of an SS1, or at a speed picked on the page.
+- **The disk** is read by synchronous HTTP range requests in 64 KB chunks, each kept once
+  fetched. Writes stay in the worker's memory, so a reload boots the image as it is on the disk.
+- **The keyboard and mouse**
+  ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)): a click on the
+  screen focuses it and takes the pointer lock. `KeyboardEvent.code` goes to the Type 5
+  keyboard's make and break codes and the pointer's movement to mouse packets; Esc gives the
+  mouse back, and an L1-A button sends Stop with A.
+
+Not built:
+
+- **WebGPU** for the frame buffer ([above](#the-frame-buffers)).
+- **Disks kept** in the browser's origin private file system, with writes in an overlay, so a
+  reset or a new release of the image does not lose them.
+- **The live site**: serving the disk images from it is Don's decision.
 - **Start from a saved machine.** Booting SunOS and starting OpenWindows takes minutes even on
   fast hardware, so the page loads a snapshot taken at the desktop, as Browser SPARC does and as
   the cabinet's snapshots do ([SAVE-FILES.md](SAVE-FILES.md)).
@@ -510,6 +541,7 @@ PostScript interpretation in `xnews` may cost more than its pixels.
 4. **The bwtwo, the keyboard and the mouse**: the console on the screen, then OpenWindows 3
    in monochrome and NeWS.
 5. **The page**: the worker, the display path, disks in the browser, start from a snapshot.
+   The first three are built ([In the page](#in-the-page)).
 6. **cgthree**, then **GX**.
 7. **The LANCE** on the WebSocket transport.
 8. **Solaris 2.2** with OpenWindows 3.2.

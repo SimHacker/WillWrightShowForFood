@@ -15,6 +15,7 @@
 		"./korz/inspect": "./dist/korz/inspect.js",
 		"./korz/dump": "./dist/korz/dump.js",
 		"./ka10": "./dist/ka10/index.js",
+		"./sparc": "./dist/sparc/index.js",
 		"./dance": "./dist/dance.js",
 		"./forth-dict": "./dist/forth-dict.js",
 		"./angel": "./dist/angel/angel.js",

@@ -1,0 +1,23 @@
+# The SPARCstation's entries (SPARCSTATION.md): a SPARCstation 1 on the cabinet's sun4c
+# (src/sparc), booting the disk images MAME boots, from the SPARCstation work directory, which the
+# dev server serves at /packs/sparc/. `runs.system` is sunos413 or solaris21; `runs.fb` is
+# cgthree (8-bit colour, the default) or bwtwo (monochrome).
+defaults:
+  tags: { machine: sparc, by: sun }
+  runs: { machine: sparc, fb: cgthree }
+entries:
+  - id: sunos413
+    title: SunOS 4.1.3
+    path: systems/sunos-4-1-3
+    description: "Sun's SunOS 4.1.3 (Solaris 1.1) on a SPARCstation 1 with a cgthree colour frame buffer, a Type 5 keyboard and a mouse: boot from the disk, log in as root, and start OpenWindows 3."
+    runs: { system: sunos413 }
+  - id: sunos413-bwtwo
+    title: SunOS 4.1.3 in monochrome
+    path: systems/sunos-4-1-3-bwtwo
+    description: "SunOS 4.1.3 on a SPARCstation 1 with a bwtwo, Sun's monochrome frame buffer: OpenWindows 3 in black and white."
+    runs: { system: sunos413, fb: bwtwo }
+  - id: solaris21
+    title: Solaris 2.1
+    path: systems/solaris-2-1
+    description: "Sun's Solaris 2.1 (SunOS 5.1, System V Release 4) on a SPARCstation 1 with 32 MB and a cgthree: boot from the disk, log in as root, and start OpenWindows 3.1."
+    runs: { system: solaris21 }

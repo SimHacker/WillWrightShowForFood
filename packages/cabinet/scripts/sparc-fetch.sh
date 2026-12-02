@@ -50,6 +50,10 @@ prom ss2_v2.9.tar.gz ss2-29.rom ef26afafa2800b8e2e5e994b3a76ca17ce1314b1 69344dd
 get https://archive.org/download/roms-0.230_202104/bwtwo.zip "$W/roms/bwtwo.zip" 1226f7e8b677085a708d07623063b6315877f4fd
 get https://archive.org/download/roms-0.230_202104/cgthree.zip "$W/roms/cgthree.zip" 7006f63af13f19addc82001f9b36dc298368955e
 get https://archive.org/download/roms-0.230_202104/turbogx.zip "$W/roms/turbogx.zip" 28cebbed9554d0d3809a0649ba451c1ab79a24e6
+# The bwtwo's and cgthree's FCode PROMs out of the zips, for the page, which reads them as files.
+mkdir -p "$W/roms/sbus"
+unzip -o -j -q "$W/roms/bwtwo.zip" bw2_525-1081-01.bin -d "$W/roms/sbus"
+unzip -o -j -q "$W/roms/cgthree.zip" 'sunw,501-1415.bin' -d "$W/roms/sbus"
 
 # Solaris 2.1 (SunOS 5.1, part 704-3176-10) install CD, with OpenWindows 3.1. Not installed yet.
 get https://ftp.zx.net.nz/pub/Media/Sun/704-3176-10.iso \
