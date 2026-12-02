@@ -20,8 +20,20 @@ NeWS development system is built on it.
 Status: SunOS 4.1.4 is installed. `disks/sunos414.hd` boots multi-user
 (`SunOS ss1 4.1.4 2 sun4c`, GENERIC built 14 October 1994), with OpenWindows 3's `xnews`
 (26 September 1991, the same file as 4.1.3's) and `cc`. `/` has 3 MB used, `/usr` 147 MB,
-`/home` is empty. `disks/sunos414-installed.hd` is an APFS clone of it at that point. Not yet:
-OpenWindows actually started, OpenWindows 2.0, NeMACS.
+`/home` is empty. `disks/sunos414-installed.hd` is an APFS clone of it before the startup
+change below. Not yet: OpenWindows 2.0, NeMACS.
+
+OpenWindows comes up without the deskset. Started on the cgthree: a short console
+`jet -C` at the top and a `jet` for a shell, no File Manager and no Help Viewer.
+`/.openwin-init` and `/usr/openwin/lib/openwin-init` are `jet -C -r 4 -c 108` then
+`jet -r 36 -c 84`. jet takes rows and columns and has no position flag, so olwm
+cascades the shell over the lower part of the console. `/.cshrc` puts
+`/usr/openwin/bin` first on the path: `/etc/openwin` is a directory, and with `/etc`
+earlier in the path the command `openwin` is "permission denied". `/.user.ps`
+autoloads the TNT pie menus and tab windows from `/usr/local/news/pie.ps` and `tab.ps`
+(the `winit.ps` set). `/.startup.ps` makes `TabFrame` the default NeWS frame, from
+`/usr/local/news/tabframe.ps`. The old `user.ps` debugger, journalling, net menu and
+demos are not loaded.
 
 ## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
 
