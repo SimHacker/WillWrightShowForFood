@@ -210,6 +210,7 @@ export class Sun4c implements SparcBus {
 		this.pte = new Int32Array((this.model.pmegMask + 1) * 64);
 		this.nvram = new Uint8Array(2048);
 		if (opts.nvram) this.nvram.set(opts.nvram.subarray(0, 2048));
+		this.repairIdprom();
 		this.clockBase = opts.epoch ?? Math.floor(Date.now() / 1000);
 
 		for (const scc of [this.scc0, this.scc1]) {
@@ -932,7 +933,34 @@ export class Sun4c implements SparcBus {
 		else this.auxio &= ~0x30;
 	}
 
-	// ---- The M48T02: 2 KB of NVRAM with the clock in its last 8 bytes ----
+	// ---- The M48T02: 2 KB of NVRAM with the IDPROM in the 32 bytes before the clock, and the clock in the last 8 ----
+
+	/**
+	 * A blank IDPROM reads as format 0xff, serial 16777215, Ethernet ff:ff:ff:ff:ff:ff and hostid
+	 * ffffffff, and the PROM says the IDPROM contents are invalid. A SPARCstation 1's is format 1,
+	 * type 0x51, Ethernet 8:0:20:0:0:1 and hostid 51000001. One that already has format 1 is left
+	 * as it was.
+	 */
+	repairIdprom(): void {
+		const at = 0x7d8;
+		if (this.nvram[at] === 0x01) return;
+		const date = Math.floor(Date.UTC(1992, 0, 1) / 1000);
+		const body = [
+			0x01, 0x51, 0x08, 0x00, 0x20, 0x00, 0x00, 0x01,
+			(date >>> 24) & 0xff, (date >>> 16) & 0xff, (date >>> 8) & 0xff, date & 0xff,
+			0x00, 0x00, 0x01,
+		];
+		let sum = 0;
+		for (const b of body) sum ^= b;
+		body.push(sum);
+		for (let i = 0; i < body.length; i++) this.nvram[at + i] = body[i]!;
+	}
+
+	/** Sets the time of day to `unix` seconds since 1970, and writes it into the clock registers. */
+	setTime(unix: number): void {
+		this.clockBase = Math.floor(unix) - Math.floor(this.cpu.cycles / this.model.clock);
+		this.clockToRam();
+	}
 
 	private now(): number {
 		return this.clockBase + Math.floor(this.cpu.cycles / this.model.clock);
@@ -1131,8 +1159,9 @@ export class Sun4c implements SparcBus {
 			slot.busy = s.serial[i]!.busy;
 			slot.due = s.serial[i]!.due;
 		});
+		// The snapshots from before the chip was saved were all taken with SunOS up.
 		if (s.audio) this.audio.setState(s.audio);
-		else this.audio.reset();
+		else this.audio.attached();
 	}
 
 	/** The keyboard and mouse attached to the keyboard SCC, if this machine has them. */

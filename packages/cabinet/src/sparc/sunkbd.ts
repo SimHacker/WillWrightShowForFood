@@ -173,14 +173,22 @@ export class SunMouse implements SerialDevice {
 		this.dy = s.dy;
 	}
 
+	/** Motion or a packet still to go. */
+	get moving(): boolean {
+		return this.queue.length > 0 || this.dx !== 0 || this.dy !== 0;
+	}
+
+	/**
+	 * SunOS 4.1.3 under OpenWindows moves the cursor by the first delta pair of a packet and not
+	 * the second: 200 pixels in one packet, sent as 127 and 73, moved it 127. So all the motion
+	 * goes in the first pair, and what is over 127 waits for the next packet.
+	 */
 	private kick(): void {
 		if (this.queue.length || (!this.dx && !this.dy && this.buttons === this.sent)) return;
 		this.sent = this.buttons;
 		const x1 = this.take("dx");
 		const y1 = this.take("dy");
-		const x2 = this.take("dx");
-		const y2 = this.take("dy");
-		this.queue.push(0x80 | (~this.buttons & 7), x1, y1, x2, y2);
+		this.queue.push(0x80 | (~this.buttons & 7), x1, y1, 0, 0);
 		this.onQueue();
 	}
 }

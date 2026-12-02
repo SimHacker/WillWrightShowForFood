@@ -5,8 +5,12 @@
 //
 // The disk is read in 64 KB chunks with HTTP Range requests, each the moment the machine reads
 // it, with a synchronous request, which a worker may make and which the ESP needs, since a SCSI
-// command is answered inside an instruction. What the machine writes is appended to a log in the
-// browser's origin private file system (sparc-overlay.js) and played back on the next load.
+// command is answered inside an instruction. A fetched chunk, and the PROM, NVRAM, FCode and
+// snapshot, are appended to a cache in the browser's origin private file system (sparc-cache.js)
+// and read back on the next visit. What a machine booted from the disk writes is appended to a
+// separate log (sparc-overlay.js) and played back on the next boot, which checks the file
+// systems as after a power cut. A machine started from a snapshot keeps no log: the snapshot
+// holds the kernel's memory, and writes from another visit would not match it.
 //
 // Speed: `rate` keeps the machine's time to wall time times the rate, 1 an SS1's own pace,
 // Infinity flat out. In `auto` it runs flat out until the first key or mouse event and at the
@@ -16,11 +20,17 @@
 // A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
 //
 // In: { type: 'start', system, fb, ram, disk, prom, nvram, fcode, snapshot, canvas }, { type: 'key', code,
-// down }, { type: 'allUp' }, { type: 'mouse', dx, dy }, { type: 'button', n, down },
-// { type: 'speed', rate, auto }, { type: 'flush' }.
-// Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, error ({ message }).
-import { Bwtwo, Cgthree, SS1, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip } from '@wwsff/cabinet/sparc';
+// down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
+// x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, auto },
+// { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' }.
+// Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, audio ({ samples }),
+// cursor and warp ({ x, y }, the OpenWindows cursor found, and moved by a program), snapshot
+// ({ id, bytes, cycles }), error ({ message }), inspect (the pointer, the mouse and the cursor
+// watch as they are, for a test driving the page).
+import { Bwtwo, Cgthree, SS1, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip, saveSun4cZip } from '@wwsff/cabinet/sparc';
+import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
+import { CursorWatch, Pointer } from './sparc-pointer.js';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
@@ -44,6 +54,8 @@ class RangeDisk {
 		this.written = new Map();
 		/** @type {OverlayLog | null} */
 		this.overlay = null;
+		/** @type {ChunkCache | null} */
+		this.cache = null;
 		this.bytes = 0;
 	}
 
@@ -60,6 +72,7 @@ class RangeDisk {
 		const bytes = new Uint8Array(x.response);
 		this.chunks.set(c, bytes);
 		this.bytes += bytes.length;
+		this.cache?.append(c, bytes);
 		return bytes;
 	}
 
@@ -153,6 +166,33 @@ class OverlayLog {
 		if (this.kept) this.pending.push({ lba, block });
 	}
 
+	/** Writes what is pending and keeps nothing more: the disk now belongs to a loaded snapshot. */
+	stop() {
+		this.flush(true);
+		this.kept = false;
+		try {
+			this.handle?.close();
+		} catch {
+			/* Already closed. */
+		}
+		this.handle = null;
+	}
+
+	/**
+	 * Removes a log. A snapshot restores the kernel's memory as it was saved, and blocks written
+	 * after it on another visit disagree with that memory: SunOS panics with "freeing free frag".
+	 * @param {string} name
+	 */
+	static async forget(name) {
+		try {
+			const root = await navigator.storage.getDirectory();
+			const dir = await root.getDirectoryHandle('cabinet-sparc-disks', { create: true });
+			await dir.removeEntry(name);
+		} catch {
+			/* No log, or storage forbidden. */
+		}
+	}
+
 	/** @param {boolean} [force] */
 	flush(force) {
 		if (!this.handle || !this.pending.length) return;
@@ -174,11 +214,128 @@ class OverlayLog {
 	}
 }
 
+/**
+ * Fetched pack bytes, held open for the life of the worker. Records are appended and flushed
+ * about once a second. A file whose header is not this pack's is replaced.
+ */
+class ChunkCache {
+	/**
+	 * @param {FileSystemSyncAccessHandle} handle
+	 * @param {Map<number, Uint8Array>} chunks
+	 * @param {number} end
+	 * @param {number} fileSize
+	 */
+	constructor(handle, chunks, end, fileSize) {
+		this.handle = handle;
+		this.chunks = chunks;
+		this.end = end;
+		this.fileSize = fileSize;
+		/** @type {{ index: number, bytes: Uint8Array }[]} */
+		this.pending = [];
+		this.lastFlush = 0;
+		this.kept = true;
+	}
+
+	/**
+	 * @param {string} name
+	 * @param {{ sha: string, size: number, chunkSize: number }} expect
+	 * @returns {Promise<ChunkCache | null>}
+	 */
+	static async open(name, expect) {
+		try {
+			const root = await navigator.storage.getDirectory();
+			const dir = await root.getDirectoryHandle('cabinet-sparc-cache', { create: true });
+			const file = await dir.getFileHandle(name, { create: true });
+			const handle = await file.createSyncAccessHandle();
+			navigator.storage.persist?.();
+			const size = handle.getSize();
+			const buf = new Uint8Array(size);
+			if (size) handle.read(buf, { at: 0 });
+			const parsed = size ? readCache(buf, expect) : null;
+			if (parsed) return new ChunkCache(handle, parsed.chunks, size, parsed.size);
+			handle.truncate(0);
+			if (expect.size > 0 && expect.chunkSize > 0) {
+				const head = headerBytes(expect.sha, expect.size, expect.chunkSize);
+				handle.write(head, { at: 0 });
+				handle.flush();
+				return new ChunkCache(handle, new Map(), head.length, expect.size);
+			}
+			return new ChunkCache(handle, new Map(), 0, 0);
+		} catch {
+			return null;
+		}
+	}
+
+	/** @param {{ sha: string, size: number, chunkSize: number }} expect */
+	reset(expect) {
+		const head = headerBytes(expect.sha, expect.size, expect.chunkSize);
+		this.handle.truncate(0);
+		this.handle.write(head, { at: 0 });
+		this.handle.flush();
+		this.chunks = new Map();
+		this.end = head.length;
+		this.fileSize = expect.size;
+		this.pending.length = 0;
+	}
+
+	/** @param {number} index @param {Uint8Array} bytes */
+	append(index, bytes) {
+		if (!this.kept) return;
+		this.chunks.set(index, bytes);
+		this.pending.push({ index, bytes });
+	}
+
+	/** @param {boolean} [force] */
+	flush(force) {
+		if (!this.kept || !this.pending.length) return;
+		const now = performance.now();
+		if (!force && now - this.lastFlush < 1000 && this.pending.length < 32) return;
+		try {
+			for (const rec of this.pending) {
+				const bytes = chunkRecord(rec.index, rec.bytes);
+				this.end += this.handle.write(bytes, { at: this.end });
+			}
+			this.pending.length = 0;
+			this.handle.flush();
+			this.lastFlush = now;
+		} catch {
+			this.kept = false;
+			this.pending.length = 0;
+		}
+	}
+}
+
+/** The pack's sha1 sidecar, or '' when the server has none. @param {string} url */
+async function shaOf(url) {
+	try {
+		const res = await fetch(`${url}.sha1`);
+		if (!res.ok) return '';
+		const hex = (await res.text()).trim().split(/\s+/)[0] ?? '';
+		return /^[0-9a-fA-F]{40}$/.test(hex) ? hex.toLowerCase() : '';
+	} catch {
+		return '';
+	}
+}
+
 /** @param {string} url */
 async function bytesOf(url) {
 	const res = await fetch(url);
 	if (!res.ok) throw new Error(`${url}: ${res.status}`);
 	return new Uint8Array(await res.arrayBuffer());
+}
+
+/** A whole file from the cache, or from the network the first time. @param {string} url @param {string} sha */
+async function cachedBytes(url, sha) {
+	const cache = await ChunkCache.open(cacheName(url, sha, 0), { sha, size: 0, chunkSize: 0 });
+	const hit = cache?.chunks.get(0);
+	if (hit && cache && hit.length === cache.fileSize && cache.fileSize > 0) return hit;
+	const bytes = await bytesOf(url);
+	if (cache) {
+		cache.reset({ sha, size: bytes.length, chunkSize: bytes.length });
+		cache.append(0, bytes);
+		cache.flush(true);
+	}
+	return bytes;
 }
 
 /** @param {string} url */
@@ -242,6 +399,22 @@ function pumpAudio() {
 	}
 }
 
+/** The page's pointer as the mouse, and the cursor OpenWindows draws on the cgthree (sparc-pointer.js). */
+const pointer = new Pointer(mouse, () => (m ? m.cpu.cycles / SS1.clock : 0));
+const watch = new CursorWatch();
+
+function watchCursor() {
+	if (!(fb instanceof Cgthree)) return;
+	const at = watch.look(fb.vram, fb.dirty, pointer.est);
+	if (!at) return;
+	pointer.saw(at.x, at.y, at.clean, at.picture);
+	post({ type: 'cursor', x: at.x, y: at.y });
+}
+
+function pumpPointer() {
+	if (pointer.pump() === 'warp' && pointer.est) post({ type: 'warp', ...pointer.est });
+}
+
 /** Copies the rows of video memory written since the last frame into the canvas. */
 function draw() {
 	if (!fb || !ctx || !image || !pixels) return;
@@ -250,6 +423,7 @@ function draw() {
 		palette = fb.dac.generation;
 		dirty.fill(1);
 	}
+	watchCursor();
 	let lo = HEIGHT;
 	let hi = -1;
 	for (let y = 0; y < HEIGHT; y++) {
@@ -302,6 +476,7 @@ function loop() {
 		const limit = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * SS1.clock * rate;
 		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode) {
 			m.run(Math.min(200_000, limit - m.cpu.cycles));
+			pumpPointer();
 		}
 		// Behind by more than a second (a tab in the background): let the pace go rather than race.
 		if (rate !== Infinity && limit - m.cpu.cycles > SS1.clock) setRate(rate);
@@ -322,6 +497,7 @@ function loop() {
 		}
 		stats(now);
 		disk?.overlay?.flush();
+		disk?.cache?.flush();
 		setTimeout(loop, m.cpu.cycles >= limit ? 4 : 0);
 	} catch (e) {
 		post({ type: 'error', message: e instanceof Error ? e.message : String(e) });
@@ -329,11 +505,29 @@ function loop() {
 	}
 }
 
-/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disk: string, prom: string, nvram: string, fcode: string, canvas: OffscreenCanvas }} start */
+/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disk: string, prom: string, nvram: string, fcode: string, snapshot?: string, canvas: OffscreenCanvas }} start */
 async function boot(start) {
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
-	const [prom, nvram, fcode, size] = await Promise.all([bytesOf(start.prom), bytesOf(start.nvram), bytesOf(start.fcode), sizeOf(start.disk)]);
+	const listed = [start.prom, start.nvram, start.fcode, start.disk, start.snapshot].filter((url) => !!url);
+	/** @type {Record<string, string>} */
+	const shas = {};
+	await Promise.all(listed.map(async (url) => (shas[url] = await shaOf(url))));
+	const [prom, nvram, fcode, size] = await Promise.all([
+		cachedBytes(start.prom, shas[start.prom] ?? ''),
+		cachedBytes(start.nvram, shas[start.nvram] ?? ''),
+		cachedBytes(start.fcode, shas[start.fcode] ?? ''),
+		sizeOf(start.disk)
+	]);
 	disk = new RangeDisk(start.disk, size);
+	const cache = await ChunkCache.open(cacheName(start.disk, shas[start.disk] ?? '', size), { sha: shas[start.disk] ?? '', size, chunkSize: CHUNK });
+	if (cache) {
+		disk.cache = cache;
+		for (const [index, bytes] of cache.chunks) {
+			disk.chunks.set(index, bytes);
+			disk.bytes += bytes.length;
+		}
+		if (disk.bytes) post({ type: 'phase', text: `Disk cache has ${Math.round(disk.bytes / 1e6)} MB from last time` });
+	}
 	fb = start.fb === 'bwtwo' ? new Bwtwo(fcode) : new Cgthree(fcode);
 	ctx = start.canvas.getContext('2d');
 	if (!ctx) throw new Error('No 2D context for the canvas.');
@@ -346,7 +540,7 @@ async function boot(start) {
 		rom: prom,
 		nvram,
 		ramMB: start.ram,
-		epoch: Date.UTC(1992, 0, 1) / 1000,
+		epoch: Math.floor(Date.now() / 1000),
 		scsi: [null, null, null, new ScsiDisk(disk)],
 		sbus: [fb],
 		keyboard: kbd,
@@ -355,13 +549,17 @@ async function boot(start) {
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
 	if (start.snapshot) {
 		post({ type: 'phase', text: 'Loading the saved machine' });
-		await loadSun4cZip(m, await bytesOf(start.snapshot));
+		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''));
 	}
-	post({ type: 'phase', text: 'Opening the saved disk writes' });
-	const overlay = new OverlayLog();
-	const prior = await overlay.open(overlayName(start.disk, start.snapshot || ''));
-	for (const [lba, block] of prior) disk.written.set(lba, block);
-	disk.overlay = overlay;
+	m.setTime(Date.now() / 1000);
+	if (start.snapshot) await OverlayLog.forget(overlayName(start.disk, start.snapshot));
+	else {
+		post({ type: 'phase', text: 'Opening the saved disk writes' });
+		const overlay = new OverlayLog();
+		const prior = await overlay.open(overlayName(start.disk, ''));
+		for (const [lba, block] of prior) disk.written.set(lba, block);
+		disk.overlay = overlay;
+	}
 	// Shorter than a real character, so the serial console's text arrives promptly. Set after a
 	// snapshot load, which puts the saved character time back.
 	m.scc1.txCycles = 40;
@@ -386,11 +584,18 @@ onmessage = (e) => {
 			return;
 		case 'mouse':
 			touched();
-			mouse.move(msg.dx, msg.dy);
+			pointer.moveBy(msg.dx, msg.dy);
+			return;
+		case 'moveTo':
+			touched();
+			pointer.moveTo(msg.x, msg.y);
 			return;
 		case 'button':
 			touched();
-			mouse.button(msg.n, msg.down);
+			pointer.button(msg.n, msg.down);
+			return;
+		case 'inspect':
+			post({ type: 'inspect', pointer: { ...pointer, mouse: undefined, now: pointer.now(), hotSpots: [...pointer.hotSpots] }, mouse: mouse.state(), at: watch.at, picture: watch.picture, rate, auto });
 			return;
 		case 'speed':
 			auto = !!msg.auto;
@@ -398,6 +603,22 @@ onmessage = (e) => {
 			return;
 		case 'flush':
 			disk?.overlay?.flush(true);
+			disk?.cache?.flush(true);
+			return;
+		case 'snapshot':
+			if (!m) return;
+			saveSun4cZip(m, 'sparc').then((bytes) => post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles }));
+			return;
+		case 'restore':
+			if (!m) return;
+			disk?.overlay?.stop();
+			loadSun4cZip(m, msg.bytes).then(() => {
+				m.setTime(Date.now() / 1000);
+				m.scc1.txCycles = 40;
+				pointer.est = null;
+				watch.reset();
+				if (fb) fb.dirty.fill(1);
+			});
 			return;
 	}
 };

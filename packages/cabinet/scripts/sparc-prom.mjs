@@ -8,7 +8,7 @@
 //                               [--fb bwtwo|cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
 //                               [--click-at S BUTTON]... [--png FILE]
-//                               [--save FILE] [--load FILE]
+//                               [--save FILE] [--load FILE] [--audio FILE]
 //
 // --type and --when text may hold \r and {break}, a BREAK on ttya (the serial console's L1-A).
 //
@@ -116,7 +116,7 @@ const m = new Sun4c({
 	rom: readFileSync(romPath),
 	nvram: existsSync(nvPath) ? readFileSync(nvPath) : undefined,
 	ramMB: Number(opt("--ram", "16")),
-	epoch: Date.UTC(1992, 0, 1) / 1000,
+	epoch: Math.floor(Date.now() / 1000),
 	scsi,
 	sbus: [fb],
 	keyboard: kbd ?? undefined,
@@ -230,11 +230,19 @@ function pumpKeys() {
 	if (mouse) pumpMouse();
 	while (keysAt.length && cpu.cycles >= keysAt[0][0]) typeKeys(keysAt.shift()[1]);
 	while (pngAt.length && cpu.cycles >= pngAt[0][0]) writePng(pngAt.shift()[1]);
-	if (!keyEvents.length || cpu.cycles < nextKey || kbd.queue.length) return;
+	// A wake at the next key or picture, so an idle machine does not skip past it.
+	if (keysAt.length) m.schedule(keysAt[0][0], () => {});
+	if (pngAt.length) m.schedule(pngAt[0][0], () => {});
+	if (!keyEvents.length || cpu.cycles < nextKey || kbd.queue.length) {
+		if (keyEvents.length && kbd.queue.length) m.schedule(cpu.cycles + SS1.clock * 0.01, () => {});
+		else if (keyEvents.length && cpu.cycles < nextKey) m.schedule(nextKey, () => {});
+		return;
+	}
 	const [code, down] = keyEvents.shift();
 	if (down) kbd.keyDown(code);
 	else kbd.keyUp(code);
 	nextKey = cpu.cycles + SS1.clock * 0.015;
+	if (keyEvents.length) m.schedule(nextKey, () => {});
 }
 m.scc1.txCycles = 40;
 
@@ -358,6 +366,38 @@ function step() {
 		a.setLines(a.dcd, a.cts, true);
 		m.schedule(cpu.cycles + SS1.clock / 100, () => a.setLines(a.dcd, a.cts, false));
 	} else if (input.length && m.scc1.a.receive(input[0])) input.shift();
+	if (audioPath) for (let n; (n = m.audio.take(heard)); ) heardAll.push(heard.slice(0, n));
+}
+
+// --audio FILE: what the speaker played, as an 8000 Hz WAV file, and a count at the end.
+const audioPath = opt("--audio", null);
+const heard = new Float32Array(4096);
+const heardAll = [];
+function writeWav(path) {
+	const n = heardAll.reduce((a, s) => a + s.length, 0);
+	const wav = Buffer.alloc(44 + n * 2);
+	wav.write("RIFF", 0, "latin1");
+	wav.writeUInt32LE(36 + n * 2, 4);
+	wav.write("WAVEfmt ", 8, "latin1");
+	wav.writeUInt32LE(16, 16);
+	wav.writeUInt16LE(1, 20);
+	wav.writeUInt16LE(1, 22);
+	wav.writeUInt32LE(8000, 24);
+	wav.writeUInt32LE(16000, 28);
+	wav.writeUInt16LE(2, 32);
+	wav.writeUInt16LE(16, 34);
+	wav.write("data", 36, "latin1");
+	wav.writeUInt32LE(n * 2, 40);
+	let at = 44;
+	let loud = 0;
+	for (const s of heardAll)
+		for (const v of s) {
+			if (Math.abs(v) > 0.01) loud++;
+			wav.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(v * 32767))), at);
+			at += 2;
+		}
+	writeFileSync(path, wav);
+	process.stderr.write(`${n} samples (${(n / 8000).toFixed(2)} s), ${loud} not silent, in ${path}\n`);
 }
 
 function report(why) {
@@ -369,6 +409,7 @@ function report(why) {
 	);
 	if (fd >= 0) closeSync(fd);
 	if (pngEnd && fb) writePng(pngEnd);
+	if (audioPath) writeWav(audioPath);
 	for (const [s, n] of io) process.stderr.write(`${s}${n > 1 ? ` x${n}` : ""}\n`);
 	// --dis ADDR:N disassembles N words of supervisor memory at ADDR (hex).
 	for (let i = 0; i < args.length; i++) {
@@ -423,4 +464,8 @@ if (loadPath) {
 	await loadSun4cZip(m, readFileSync(loadPath));
 	process.stderr.write(`loaded ${loadPath} at ${(m.cpu.cycles / SS1.clock).toFixed(2)} emulated s\n`);
 }
+// A loaded snapshot brings its own clock. The page and this harness show today's date; the
+// benchmark keeps its own epoch so its numbers stay comparable.
+m.setTime(Date.now() / 1000);
+if (kbd || pngAt.length) pumpKeys();
 loop();

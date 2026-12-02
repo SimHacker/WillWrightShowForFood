@@ -221,6 +221,7 @@ export function loadSun4c(store: MemoryStore, m: Sun4c): SparcSnapshot {
 	m.segmap.set(segmap);
 	getI32(pte, m.pte, PTE);
 	m.nvram.set(nvram);
+	m.repairIdprom();
 	getI32(tags, m.cacheTags, TAGS);
 	getI32(cache, m.cacheData, CACHE);
 	getI32(buserr, m.buserr, BUSERR);

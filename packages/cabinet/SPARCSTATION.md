@@ -8,9 +8,10 @@ against it, as for the PDP-7, the Apple ][ and the KA10.
 Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
 multi-user, on the serial console or on a bwtwo or cgthree with a Type 5 keyboard and a
 mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and colour, 3.1 on
-Solaris 2.1 in colour. The same machine runs in a page of the dev server, where both systems boot
-and start OpenWindows from the page's keyboard and mouse, and a saved desktop opens with the boot
-already done; it is not on the live site.
+Solaris 2.1 in colour. The same machine runs in a page of the dev server and on the live site,
+where both systems boot and start OpenWindows from the page's keyboard and mouse, and a saved
+desktop opens with the boot already done. The disks, PROMs, NVRAM and snapshots are served at
+`/packs/sparc/`, and the page keeps what it has fetched.
 [Where it stands](#where-it-stands) has the details.
 
 ## Where it stands
@@ -48,8 +49,10 @@ read through a file descriptor. Writes to the disk stay in memory unless `--hd-w
   bwtwo (`fbc.ts`, shared) at 66 Hz, and a byte a pixel at `0x800000` and `0xbff800`.
 - **`sunkbd.ts`**: the Type 5 keyboard and the mouse on the keyboard SCC at 1200 baud, after
   MAME's HLE devices: the self-test response `ff 04 7f`, the layout response `fe 21`, LEDs, make
-  and break codes, and the mouse's five-byte packets. It maps `KeyboardEvent.code` names and
-  characters to Type 5 scan codes.
+  and break codes, and the mouse's five-byte packets. SunOS 4.1.3 under OpenWindows moves the
+  cursor by a packet's first pair of deltas and ignores the second, so all the motion goes in the
+  first pair, at most 127 pixels a packet, and a button change goes in a packet of its own. It
+  maps `KeyboardEvent.code` names and characters to Type 5 scan codes.
 
 What it does:
 
@@ -120,9 +123,11 @@ What it does:
 
 - **The page** ([In the page](#in-the-page)): the Machine Room's Operating Systems folder has
   SunOS 4.1.3 on the cgthree, SunOS 4.1.3 on the bwtwo and Solaris 2.1, from
-  [sparcstation/catalog.yml](sparcstation/catalog.yml). In the dev server (`npm run dev` in
-  `apps/ties`), `/packs/sparc/` serves the disks, PROMs and NVRAM from the work directory
-  (`SPARC_WORK`, by default `~/GroundUp/git/sparcstation`), and `/machine/systems/sunos-4-1-3`
+  [sparcstation/catalog.yml](sparcstation/catalog.yml). `/packs/sparc/` is the disks, PROMs,
+  NVRAM and snapshots. The dev server (`npm run dev` in `apps/ties`) serves them from the work
+  directory (`SPARC_WORK`, by default `~/GroundUp/git/sparcstation`). The live site serves the
+  same paths from the data disk (`bash packages/cabinet/scripts/sparc-packs-upload.sh`).
+  `/machine/systems/sunos-4-1-3`
   boots SunOS to `ss1 login:` on the screen, running about 2.2 times as fast as an SS1 in
   Cursor's browser on an M4 Max, against 5 to 6 in Node. Typing `root` and
   `/usr/openwin/bin/openwin` on the page's keyboard brings up OpenWindows 3 about 45 seconds
@@ -357,7 +362,12 @@ For the SS2, from MAME's and TME's device lists:
 - **Ethernet**: the AMD 7990 LANCE.
 - **Audio**: the AMD 79C30 at obio `0xf7201000`, interrupt level 13. SunOS calls it `audio0`.
   It interrupts 8000 times a second while a program has `/dev/audio` open, one μ-law byte each
-  time, and the page plays those bytes. The microphone reads as silence.
+  time, and the page plays those bytes. The microphone reads as silence. It interrupts only
+  while INIT selects an active mode, INIT bit 2 is clear, and MCR4 bit 3 enables the interrupt,
+  which SunOS's attach sets. The snapshots taken before the chip's registers were saved hold no
+  audio state; loading one puts the registers as SunOS's attach left them (`attached()` in
+  `am79c30.ts`), since every one of them was taken with SunOS up. `sparc-prom.mjs --audio FILE`
+  writes what the machine played as an 8000 Hz WAV and counts the samples that are not silent.
 - **Floppy**, last.
 - **SBus**: three slots, each card with its FCode PROM.
 
@@ -540,20 +550,42 @@ Built, in `apps/ties`:
   every 16 ms it puts the band of rows written since the last frame, and a cgthree colour map
   change redraws the whole screen. It runs flat out until the first key or click, then at the
   speed of an SS1, or at a speed picked on the page.
-- **The disk** is read by synchronous HTTP range requests in 64 KB chunks, each kept once
-  fetched. Writes are appended to a log in the browser's origin private file system, one log
-  for a disk booted from the image and another for each snapshot, and played back over the
-  image on the next load. A snapshot's own blocks come back with the snapshot, and writes made
-  after it opens sit on top of those.
+- **The disk** is read by synchronous HTTP range requests in 64 KB chunks. A fetched chunk,
+  and the PROM, NVRAM, FCode and snapshot, are appended to a cache in the browser's origin
+  private file system, keyed by the file's sha1, and read back on the next visit. Writes made by
+  a machine booted from the image are appended to a separate log there and played back over the
+  image on the next boot, which checks the file systems as after a power cut. A page that opens
+  a snapshot keeps no log and starts from the snapshot each visit. The snapshot holds the
+  kernel's memory, and blocks written after it on an earlier visit disagree with that memory:
+  SunOS 4.1.3 panicked with "free: freeing free frag" on the SimCity page when they were
+  replayed. Loading a snapshot from the Snapshots node stops the boot log for the same reason.
 - **The keyboard and mouse**
-  ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)): keys and the
-  pointer go to the machine while the screen is focused. A click focuses it, and that click is a
-  Sun mouse button. `KeyboardEvent.code` becomes the Type 5 make and break codes. The key a host
-  labels Delete arrives as `Backspace` and goes out as the Sun Delete key, scan code `0x42`, the
-  DEL that SunOS erases with. `keyForChar("\b")` is scan code `0x2b`. Esc is the Type 5 Escape
-  key. Motion over the focused screen is a delta in frame-buffer pixels. An L1-A button sends
-  Stop with A.
-- **Start from a saved machine.** An entry's `runs.snapshot` is a zip in the work directory,
+  ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)). Under the screen
+  is the same toolbar and outline as the other machines: the screen, the guides, the run, the
+  disk, snapshots, serial port A, and preferences, each node reorderable. Each guide in
+  `packages/cabinet/guides` for the page's system is a node of its own, the page's own guide
+  open the first time. Keys go to the Type 5 keyboard while
+  the screen is focused, the pointer is locked, or nothing else on the page is taking them.
+  `KeyboardEvent.code` becomes the Type 5 make and break codes. The key a host labels Delete
+  arrives as `Backspace` and goes out as the Sun Delete key, scan code `0x42`, the DEL that
+  SunOS erases with. `keyForChar("\b")` is scan code `0x2b`. Esc is the Type 5 Escape key.
+  The pointer ([sparc-pointer.js](../../apps/ties/src/lib/sparc-pointer.js)): pointer lock off,
+  the page sends where the browser's cursor is over the screen, and the worker sends the Sun mouse
+  the difference from where it believes the Sun cursor is, after first pushing the cursor into
+  the top-left corner to know where it starts. That is exact while the window system moves the
+  cursor a pixel for a pixel, which the desktop snapshots have from `xset m 1 1`. The worker
+  finds the cursor OpenWindows draws by its picture, learned from the first clean move, in the
+  rows of the frame buffer that changed; once it follows, the browser's cursor is hidden over the
+  screen. Each picture's hot spot is measured from where moves leave it. A jump of more than 48
+  pixels that no motion caused, as Open Look makes onto a menu or a notice's default button and
+  back, is a warp: the belief takes the new place and the Pointer lock button lights for a few
+  seconds. A button waits until the motion before it has gone out. Pointer lock on, motion is
+  the browser's movement scaled to the frame buffer. `node scripts/sparc-pointer-check.mjs
+  snaps/sunos413-desktop.zip` drives the pointer against a loaded snapshot as the page does,
+  stops at fixed and random places (`SEED`), clicks Next Page in the Help Viewer, and has the
+  Exit notice warp the pointer onto Cancel and back. L1-A sends Stop with A. Full screen is the
+  screen and its bar.
+- **Start from a saved machine.** An entry's `runs.snapshot` is a zip under `snaps/` in the pack directory,
   fetched whole and loaded after the machine is built, so the screen comes up where the
   snapshot was taken. `snaps/sunos413-openwin.zip` is SunOS 4.1.3 at the OpenWindows 3 desktop,
   made with:
@@ -569,11 +601,25 @@ Built, in `apps/ties`:
   `snaps/sunos413-shell.zip` is the same boot stopped earlier, at a root shell, before
   `openwin` is typed. From there OpenWindows is up in 42 emulated seconds
   ([BENCHMARKS.md](BENCHMARKS.md#openwindows-starting)).
+  `snaps/openboot.zip` is the boot PROM at the `ok` prompt, with the SunOS disk still attached.
+  `snaps/sunos413-desktop.zip` is the OpenWindows desktop with `xset m 1 1` typed into the
+  cmdtool, so the mouse moves the cursor a pixel for a pixel, made from `sunos413-openwin.zip`
+  with:
+  ```sh
+  node scripts/sparc-prom.mjs --fb cgthree --kbd --load ~/GroundUp/git/sparcstation/snaps/sunos413-openwin.zip \
+    --mouse-fast-at 420 -1500 -1000 --mouse-at 430 120 40 --click-at 433 0 \
+    --keys-at 436 'xset m 1 1\rclear\r' --seconds 450 \
+    --save ~/GroundUp/git/sparcstation/snaps/sunos413-desktop.zip
+  ```
+  `snaps/simcity-hyperlook.zip` is that desktop with HyperLook SimCity's Welcome window and the
+  scenario chooser up, from `--keys-at 451 'setenv DISPLAY unix:0\rcd /home/SimCity\r(./SimCity
+  >& /tmp/simcity.log &)\r' --seconds 700` on `sunos413-desktop.zip`. The clock the PROM reads is this computer's time, set after the machine
+  is built and again after a snapshot loads. A blank IDPROM is rewritten as a SPARCstation 1:
+  format 1, Ethernet `8:0:20:0:0:1`, host id `51000001`.
 
 Not built:
 
 - **WebGPU** for the frame buffer ([above](#the-frame-buffers)).
-- **The live site**: serving the disk images, and the snapshots, from it is Don's decision.
 - **The network** later: the LANCE on the cabinet's WebSocket transport
   ([TINY-ARPA.md](TINY-ARPA.md)), so a NeWS client outside the machine can reach `xnews`.
 

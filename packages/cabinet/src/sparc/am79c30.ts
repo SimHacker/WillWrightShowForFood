@@ -132,6 +132,24 @@ export class Am79c30 {
 		};
 	}
 
+	/**
+	 * The chip as SunOS 4.1.3's audio driver leaves it at attach: idle (INIT 5), the Bb interrupt
+	 * enabled (MCR4 8), the MUX and MAP set. Opening /dev/audio then writes INIT 1 and the bytes flow.
+	 */
+	attached(): void {
+		this.reset();
+		const set: [number, number, number?][] = [
+			[INIT, 0x05], [0x41, 0x43], [0x42, 0x00], [0x43, 0x00], [MCR4, 0x08], [0x67, 0x00, 0x00], [0x68, 0x00, 0x00],
+			[0x64, 0xba, 0x03], [0x65, 0x1f, 0x43], [0x63, 0xe5, 0x2a], [0x66, 0x08, 0x90], [0x6a, 0x03], [0x69, 0x4e],
+		];
+		for (const [reg, lo, hi] of set) {
+			this.ireg[reg] = lo;
+			if (hi !== undefined) this.hi[reg] = hi;
+		}
+		this.init = 0x05;
+		this.mcr4 = 0x08;
+	}
+
 	setState(s: Am79c30State): void {
 		this.gen++;
 		this.due = 0;

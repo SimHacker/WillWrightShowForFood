@@ -16,8 +16,8 @@
 	/** @typedef {import('@wwsff/catalog').CatalogNode} CatalogNode */
 	/** @typedef {import('@wwsff/catalog').Entry} Entry */
 
-	/** An Apple app with a screen angel shows its guide in the angel, under the screen. @param {Entry} e */
-	const guideInAngel = (e) => e.runs?.machine === 'apple2' && !!appleApps.get(String(e.runs?.app ?? ''))?.angel;
+	/** An Apple app with a screen angel shows its guide in the angel, under the screen; the SPARCstation, in its outline. @param {Entry} e */
+	const guideInPage = (e) => (e.runs?.machine === 'apple2' && !!appleApps.get(String(e.runs?.app ?? ''))?.angel) || e.runs?.machine === 'sparc';
 
 	/** @type {{ path: string, redirect?: string | null, home?: boolean }} */
 	let { path, redirect = null, home = false } = $props();
@@ -428,7 +428,7 @@
 					{/await}
 				{/key}
 			</div>
-			{#if entry.guide && !guideInAngel(entry)}
+			{#if entry.guide && !guideInPage(entry)}
 				<details class="guide" open>
 					<summary>Guide</summary>
 					<GuideDoc at={entry.guide} />

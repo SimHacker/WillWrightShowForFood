@@ -1,6 +1,7 @@
 // The disk overlay the SPARCstation page keeps in the browser. The disk image stays where it
 // is. Each block the machine writes is appended here, and the next load of that disk plays the
-// log back over the image. A saved machine has its own log, applied on top of the snapshot.
+// log back over the image. Only a boot from the image keeps one: a snapshot brings the kernel's
+// memory with it, and writes made after it on another visit would not match that memory.
 //
 // The file is the four bytes S P O V, then records of a little-endian block number and 512
 // bytes. A later record for the same block replaces the earlier one. A record torn off the end

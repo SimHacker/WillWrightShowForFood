@@ -211,6 +211,30 @@ test("disassembly of common kernel instructions", () => {
 	assert.equal(disasm(f3r(2, G1, OR, 0, G2), 0), "mov %g2, %g1");
 });
 
+test("a blank IDPROM becomes a SPARCstation 1, and the clock follows setTime", () => {
+	const m = new Sun4c({ model: SS1, rom: new Uint8Array(4), epoch: 0 });
+	assert.equal(m.nvram[0x7d8], 0x01);
+	assert.equal(m.nvram[0x7d9], 0x51);
+	assert.equal(m.nvram[0x7da], 0x08);
+	assert.equal(m.nvram[0x7dc], 0x20);
+	assert.equal(m.nvram[0x7df], 0x01);
+	let sum = 0;
+	for (let i = 0; i < 15; i++) sum ^= m.nvram[0x7d8 + i]!;
+	assert.equal(m.nvram[0x7e7], sum);
+	m.nvram[0x7d8] = 0x01;
+	m.nvram[0x7d9] = 0x52;
+	m.repairIdprom();
+	assert.equal(m.nvram[0x7d9], 0x52, "a format-1 IDPROM is left alone");
+	m.setTime(Date.UTC(2026, 11, 2, 15, 30, 45) / 1000);
+	assert.equal(m.nvram[0x7ff], 0x26);
+	assert.equal(m.nvram[0x7fe], 0x12);
+	assert.equal(m.nvram[0x7fd], 0x02);
+	assert.equal(m.nvram[0x7fb], 0x15);
+	assert.equal(m.nvram[0x7fa], 0x30);
+	assert.equal(m.nvram[0x7f9]! & 0x7f, 0x45);
+	assert.equal(m.nvram[0x7fc]! & 7, 4);
+});
+
 test("the MMU maps a virtual page and faults on an invalid one", () => {
 	const m = new Sun4c({ model: SS1, rom: new Uint8Array(16), epoch: 0 });
 	m.boot = false;
@@ -407,14 +431,18 @@ test("keyboard: the self-test response, the layout, make and break codes", () =>
 	assert.deepEqual(keyForChar("\x7f"), { code: 0x42, shift: false, control: false });
 });
 
-test("mouse: five-byte packets, buttons active low, y up, deltas split over the two pairs", () => {
+test("mouse: five-byte packets, buttons active low, y up, the motion in the first pair", () => {
 	const mouse = new SunMouse();
 	mouse.move(200, 10);
-	assert.deepEqual(mouse.queue.splice(0), [0x87, 127, -10 & 0xff, 73, 0]);
+	assert.deepEqual(mouse.queue.splice(0), [0x87, 127, -10 & 0xff, 0, 0]);
+	assert.ok(mouse.moving, "73 pixels still to send");
+	mouse.drained();
+	assert.deepEqual(mouse.queue.splice(0), [0x87, 73, 0, 0, 0]);
 	mouse.button(0, true);
 	assert.deepEqual(mouse.queue.splice(0), [0x83, 0, 0, 0, 0]);
 	mouse.drained();
 	assert.equal(mouse.queue.length, 0);
+	assert.ok(!mouse.moving);
 });
 
 test("bwtwo: PROM, video memory, and the retrace interrupt on SBus slot 1", () => {

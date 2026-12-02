@@ -31,7 +31,8 @@ import { seekHome } from './outline-reveal.svelte.js';
 const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>} */ ({
 	apple: { left: ['reboot', 'reset', 'pause', 'step', 'speed', 'mute', 'caps', 'joystick', 'dance-play', 'jiggle'], right: ['readout'] },
 	pdp10: { left: ['restart', 'speed', 'tty-view', 'baud', 'tty-speak', 'altmode', 'ctrl-z', 'ctrl-g', 'copy-paper', 'dance-play', 'jiggle'], right: ['readout'] },
-	pdp7: { left: ['dance-play', 'jiggle'], right: [] }
+	pdp7: { left: ['dance-play', 'jiggle'], right: [] },
+	sparc: { left: ['pointer-lock', 'fullscreen', 'stop-a', 'speed'], right: ['readout'] }
 });
 
 export class Toolbar {

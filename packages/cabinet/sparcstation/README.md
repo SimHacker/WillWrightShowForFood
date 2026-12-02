@@ -292,7 +292,7 @@ setenv DISPLAY unix:0; cd /home/SimCity; (./SimCity >& /tmp/simcity.log &)
 screen has been clicked. The script starts `SimCity_elmd` and then `sim`, which says "Network license key missing.
 Running in demo mode..." and opens the "Welcome To SimCity" window and the HyperLook Edition's
 scenario chooser. Demo mode lasts five minutes and cannot save. A key is either node locked, ten
-characters in `Resources/Passwords` for the `hostid` (`ffffffff` here, the blank IDPROM), or a
+characters in `Resources/Passwords` for the `hostid` (`51000001`, the IDPROM the page writes), or a
 floating license through `SimCity_elmadmin`. `~/GroundUp/Code/SimCityKeyGen` makes keys for the
 later SimCity (from a type, host, name and email), not these.
 
@@ -366,13 +366,17 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 
 ## To check
 
-- The IDPROM is blank (serial 16777215, Ethernet `ff:ff:ff:ff:ff:ff`, host ID `ffffffff`), and the
-  PROM's Ethernet loopback test fails. A host ID may matter to licensed software; an IDPROM image
-  can go in the NVRAM file.
-- The clock: the TOD chip was never set, so SunOS says 1970 after every boot, and the PROM says
-  "Invalid format code in NVRAM". A fixed date would suit lockstep.
-- A SimCity key for the HyperLook Edition: the node key check in `Resources/sim`.
-- Networking: `le0` comes up with Ethernet address 0:0:0:0:0:0, and nothing is attached to it.
+- The IDPROM in both NVRAM files, and any blank one the emulator is handed, is a SPARCstation 1:
+  serial 1, Ethernet `8:0:20:0:0:1`, host id `51000001`. A snapshot saved before that still has
+  the old bytes in its picture of the boot log. The PROM's Ethernet loopback test has not been
+  re-run.
+- The clock the PROM reads is the computer's current time, on the page and in `sparc-prom.mjs`.
+  A running SunOS keeps the time it had when the snapshot was taken until something sets it.
+  The benchmark stays on 1 January 1992 so its numbers stay comparable.
+- A SimCity key for the HyperLook Edition: the node key check in `Resources/sim`, now for host id
+  `51000001`. Without one it runs in demo mode.
+- Networking: nothing is attached to `le0`. A boot from the repaired IDPROM should bring it up as
+  `8:0:20:0:0:1`. An older snapshot still shows `0:0:0:0:0:0` in the boot text it already printed.
 - A script that does the whole install with `sunconsole.py run`, from the steps above.
 - OpenWindows on the TurboGX (the MISC register loop above).
 - Whether OpenWindows 3.1's `xnews` on Solaris 2.1 runs NeWS programs (`psh`).
@@ -381,7 +385,14 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
 
 ## Serving
 
-`bash packages/cabinet/scripts/sparc-packs-upload.sh [workdir]` puts `disks/sunos413.hd` and the
-SS1 PROM in `/data/releases/hyperties/packs/sparcstation/` on the VM, as the ITS and TOPS-10 scripts
-do, so every release serves them at `/packs/sparcstation/`. The dev server gets a `SPARC_PACKS`
-entry in `apps/ties/vite.config.js` when a page reads them; none does yet.
+`bash packages/cabinet/scripts/sparc-packs-upload.sh [workdir]` puts the files the page fetches
+on the VM's data disk, in `/data/releases/hyperties/packs/sparc/`, as the ITS and TOPS-10 scripts
+do. Every release links `packs`, so the site serves them at `/packs/sparc/` under the same
+relative paths as the work directory: the SunOS and Solaris disks, the SS1 PROM, the bwtwo and
+cgthree FCode, both NVRAM images, and the snapshots `snaps/sunos413-openwin.zip`,
+`snaps/sunos413-desktop.zip`, `snaps/sunos413-shell.zip`, `snaps/openboot.zip` and
+`snaps/simcity-hyperlook.zip`.
+A file already there with the same sha1 is left alone. Each file gets a `.sha1` sidecar. In
+`vite dev` the app serves the same paths from `SPARC_WORK` (default `~/GroundUp/git/sparcstation`).
+The page requests a 64 KB range when the machine reads it, and keeps fetched bytes in the
+browser so the next visit does not download them again.
