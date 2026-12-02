@@ -1,0 +1,852 @@
+// The sun4c board: the MMU (segment and page maps, contexts, the boot state that fetches from
+// the PROM), RAM, and the on-board I/O of type 1 space (the two SCCs, the M48T02 clock and
+// NVRAM, the counter-timers, the interrupt register, auxio). Address decoding and register
+// behaviour follow MAME's sun4.cpp and sun4c_mmu.cpp for the SPARCstation 1 (sun4_60).
+
+import { Am7990 } from "./am7990.js";
+import { Sparc, type SparcBus } from "./cpu.js";
+import { Esp } from "./esp.js";
+import { I82072 } from "./i82072.js";
+import type { ScsiTarget } from "./scsi.js";
+import { Z8530 } from "./z8530.js";
+
+export interface Sun4cModel {
+	name: string;
+	nwindows: number;
+	ctxMask: number;
+	pmegMask: number;
+	/** CPU clock in Hz. */
+	clock: number;
+}
+
+export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000 };
+export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000 };
+
+export interface Sun4cOptions {
+	model?: Sun4cModel;
+	/** The boot PROM image. */
+	rom: Uint8Array;
+	/** RAM in MB: 4, 8, 12, 16 (the default), 20, 24, 32, 48 or 64. */
+	ramMB?: number;
+	/** The 2 KB M48T02 contents, as MAME saves them in nvram/<machine>/timekpr. */
+	nvram?: Uint8Array;
+	/** The time the clock chip starts at, in seconds since 1970 (default: now). */
+	epoch?: number;
+	/** The SCSI targets by ID; the ESP is ID 7. */
+	scsi?: (ScsiTarget | null)[];
+}
+
+// Page table entry bits.
+export const PTE_VALID = 0x80000000 | 0;
+export const PTE_WRITE = 0x40000000;
+export const PTE_SYSTEM = 0x20000000;
+export const PTE_NOCACHE = 0x10000000;
+export const PTE_ACCESSED = 0x02000000;
+export const PTE_MODIFIED = 0x01000000;
+
+// System enable register bits.
+const ENA_NOTBOOT = 0x80;
+const ENA_RESET = 0x04;
+
+// DMA control register bits.
+const DMA_DEV_ID = 0x80000000 | 0;
+const DMA_TC = 0x4000;
+const DMA_EN_CNT = 0x2000;
+const DMA_BYTE_ADDR = 0x1800;
+const DMA_REQ_PEND = 0x0400;
+const DMA_EN_DMA = 0x0200;
+const DMA_WRITE = 0x0100;
+const DMA_RESET = 0x0080;
+const DMA_DRAIN = 0x0040;
+const DMA_FLUSH = 0x0020;
+const DMA_INT_EN = 0x0010;
+const DMA_PACK_CNT = 0x000c;
+const DMA_ERR_PEND = 0x0002;
+const DMA_INT_PEND = 0x0001;
+const DMA_WRITE_ONLY = DMA_FLUSH;
+const DMA_READ_WRITE = DMA_EN_CNT | DMA_EN_DMA | DMA_WRITE | DMA_RESET | DMA_DRAIN | DMA_INT_EN;
+
+const LANE_SHIFT = [24, 16, 8, 0];
+const LANE_MASK = [0xff000000 | 0, 0x00ff0000, 0x0000ff00, 0x000000ff];
+
+const bcd = (n: number): number => ((Math.floor(n / 10) % 10) << 4) | n % 10;
+const unbcd = (b: number): number => (b >> 4) * 10 + (b & 15);
+
+export class Sun4c implements SparcBus {
+	readonly model: Sun4cModel;
+	readonly cpu: Sparc;
+	readonly ram: Int32Array;
+	readonly rom: Int32Array;
+	private readonly ramSetBase = new Int32Array(4);
+	private readonly ramSetMask = new Int32Array(4);
+	readonly ramWords: number;
+
+	// MMU
+	context = 0;
+	readonly segmap = new Uint8Array(16 * 4096);
+	readonly pte: Int32Array;
+	private segBase = 0;
+	systemEnable = 0;
+	boot = true;
+	readonly buserr = new Int32Array(16);
+	readonly cacheTags = new Int32Array(0x4000);
+	readonly cacheData = new Int32Array(0x4000);
+	private type1Va = 0;
+	parityErr = 0;
+	memErr = 0;
+
+	// Board
+	readonly scc0 = new Z8530();
+	readonly scc1 = new Z8530();
+	readonly fdc = new I82072();
+	readonly nvram: Uint8Array;
+	private clockBase: number;
+	readonly timerCount = new Int32Array(2);
+	readonly timerLimit = new Int32Array(2);
+	irqReg = 0;
+	auxio = 0xc0;
+	dmaCtrl = 0;
+	dmaAddr = 0;
+	dmaCount = 0;
+	private dmaPack = 0;
+	private dmaTcRead = false;
+	private dmaIrq = false;
+	private dmaBusy = false;
+	readonly esp: Esp;
+	readonly lance: Am7990;
+
+	private nextTick = 0;
+	private readonly cyclesPerTick: number;
+	private sccEvent = Infinity;
+	private events: { t: number; fn: () => void }[] = [];
+	private eventAt = Infinity;
+	/** Set when the PROM or the OS resets the machine through the system enable register. */
+	resets = 0;
+
+	constructor(opts: Sun4cOptions) {
+		this.model = opts.model ?? SS1;
+		this.cpu = new Sparc(this, { nwindows: this.model.nwindows });
+		this.cyclesPerTick = this.model.clock / 1_000_000;
+
+		const mb = opts.ramMB ?? 16;
+		const bytes = mb * 0x100000;
+		const sets16 = Math.floor(bytes / 0x1000000);
+		const sets4 = Math.floor((bytes % 0x1000000) / 0x400000);
+		let base = 0;
+		for (let s = 0; s < 4; s++) {
+			if (s < sets16) {
+				this.ramSetBase[s] = base;
+				this.ramSetMask[s] = 0x3fffff;
+				base += 0x400000;
+			} else if (s < sets16 + sets4) {
+				this.ramSetBase[s] = base;
+				this.ramSetMask[s] = 0xfffff;
+				base += 0x100000;
+			}
+		}
+		this.ramWords = (sets16 + sets4) * 0x400000;
+		this.ram = new Int32Array(Math.max(base, 1));
+
+		this.rom = new Int32Array(0x20000).fill(-1);
+		for (let i = 0; i + 3 < opts.rom.length && i < 0x80000; i += 4) {
+			this.rom[i >> 2] = (opts.rom[i]! << 24) | (opts.rom[i + 1]! << 16) | (opts.rom[i + 2]! << 8) | opts.rom[i + 3]!;
+		}
+
+		this.pte = new Int32Array((this.model.pmegMask + 1) * 64);
+		this.nvram = new Uint8Array(2048);
+		if (opts.nvram) this.nvram.set(opts.nvram.subarray(0, 2048));
+		this.clockBase = opts.epoch ?? Math.floor(Date.now() / 1000);
+
+		for (const scc of [this.scc0, this.scc1]) {
+			scc.now = () => this.cpu.cycles;
+			scc.schedule = (t) => {
+				if (t < this.sccEvent) this.sccEvent = t;
+			};
+			scc.onIrq = () => this.updateIrq();
+		}
+		this.fdc.onIrq = () => this.updateIrq();
+		this.esp = new Esp({
+			now: () => this.cpu.cycles,
+			at: (t, fn) => this.schedule(t, fn),
+			drq: (state) => this.scsiDrq(state),
+			irq: () => this.dmaCheckInterrupts(),
+		});
+		this.esp.cyclesPerClock = this.model.clock / 10_000_000;
+		// The LANCE reaches memory through DVMA, the top 16 MB of the supervisor's address space.
+		this.lance = new Am7990({
+			read16: (a) => {
+				const w = this.dmaMemRead((0xff000000 | a) >>> 0);
+				return a & 2 ? w & 0xffff : w >>> 16;
+			},
+			write16: (a, d) => {
+				if (a & 2) this.dmaMemWrite((0xff000000 | a) >>> 0, d & 0xffff, 0xffff);
+				else this.dmaMemWrite((0xff000000 | a) >>> 0, d << 16, 0xffff0000 | 0);
+			},
+		});
+		this.lance.onIrq = () => this.updateIrq();
+		opts.scsi?.forEach((t, id) => {
+			if (id < 8) this.esp.targets[id] = t;
+		});
+		this.reset();
+	}
+
+	/** Calls fn once the CPU has run to cycle t. */
+	schedule(t: number, fn: () => void): void {
+		this.events.push({ t, fn });
+		if (t < this.eventAt) this.eventAt = t;
+	}
+
+	private runEvents(now: number): void {
+		while (this.eventAt <= now) {
+			let k = 0;
+			for (let i = 1; i < this.events.length; i++) if (this.events[i]!.t < this.events[k]!.t) k = i;
+			const e = this.events.splice(k, 1)[0]!;
+			this.eventAt = Infinity;
+			for (const o of this.events) if (o.t < this.eventAt) this.eventAt = o.t;
+			e.fn();
+		}
+	}
+
+	reset(): void {
+		this.cpu.reset();
+		this.context = 0;
+		this.segBase = 0;
+		this.systemEnable = 0;
+		this.boot = true;
+		this.buserr.fill(0);
+		this.segmap.fill(0);
+		this.pte.fill(0);
+		this.parityErr = 0;
+		this.memErr = 0;
+		this.irqReg = 0;
+		this.auxio = 0xc0;
+		this.timerCount.fill(0);
+		this.timerLimit.fill(0);
+		this.dmaCtrl = 0;
+		this.dmaAddr = 0;
+		this.dmaCount = 0;
+		this.dmaPack = 0;
+		this.dmaTcRead = false;
+		this.dmaIrq = false;
+		this.events = [];
+		this.eventAt = Infinity;
+		this.esp.reset();
+		this.lance.reset();
+		this.scc0.reset();
+		this.scc1.reset();
+		this.fdc.reset();
+		this.nextTick = this.cpu.cycles + this.cyclesPerTick;
+		this.updateIrq();
+	}
+
+	/** Runs for the given number of CPU cycles, or until the CPU stops in error mode. */
+	run(cycles: number): void {
+		const cpu = this.cpu;
+		const end = cpu.cycles + cycles;
+		while (cpu.cycles < end && !cpu.errorMode) {
+			const stop = Math.min(end, this.nextTick, this.sccEvent, this.eventAt);
+			cpu.run(stop);
+			const t = cpu.cycles;
+			if (t >= this.eventAt) this.runEvents(t);
+			while (t >= this.nextTick) {
+				this.tick();
+				this.nextTick += this.cyclesPerTick;
+			}
+			if (t >= this.sccEvent) {
+				this.sccEvent = Infinity;
+				this.scc0.tick(t);
+				this.scc1.tick(t);
+				this.sccEvent = Math.min(this.scc0.nextEvent(), this.scc1.nextEvent());
+			}
+		}
+	}
+
+	/** The counter-timers advance every microsecond, by 1 << 10, and interrupt at their limits. */
+	private tick(): void {
+		const c = this.timerCount;
+		const l = this.timerLimit;
+		let changed = false;
+		for (let i = 0; i < 2; i++) {
+			c[i] = (c[i]! + 1024) | 0;
+			if ((c[i]! & 0x7fffffff) === (l[i]! & 0x7fffffff)) {
+				c[i] = 0x80000000 | 1024;
+				l[i]! |= 0x80000000;
+				changed = true;
+			}
+		}
+		if (changed) this.updateIrq();
+	}
+
+	/** The CPU's interrupt level from the interrupt register, the timers and the devices. */
+	updateIrq(): void {
+		let lines = 0;
+		const r = this.irqReg;
+		if (r & 1) {
+			if (r & 0x80 && (this.timerCount[1]! | this.timerLimit[1]!) < 0) lines |= 1 << 14;
+			if (r & 0x20 && (this.timerCount[0]! | this.timerLimit[0]!) < 0) lines |= 1 << 10;
+			if (r & 0x08) lines |= 1 << 6;
+			if (r & 0x04) lines |= 1 << 4;
+			if (r & 0x02) lines |= 1 << 1;
+			if (this.scc0.irq || this.scc1.irq) lines |= 1 << 12;
+		}
+		if (this.fdc.irq) lines |= 1 << 11;
+		if (this.dmaIrq) lines |= 1 << 3;
+		if (this.lance.irq) lines |= 1 << 5;
+		this.cpu.irl = lines ? 31 - Math.clz32(lines) : 0;
+	}
+
+	// ---- The CPU's view: address spaces by ASI ----
+
+	read(asi: number, addr: number, mask: number): number {
+		switch (asi) {
+			case 8:
+			case 9:
+			case 10:
+			case 11:
+				return this.mmuRead(asi, addr >>> 2, mask);
+			case 2:
+				return this.systemRead(addr, mask);
+			case 3: {
+				const s = this.segmap[this.segBase + ((addr >>> 18) & 0xfff)]!;
+				return mask === (0xffff0000 | 0) ? s << 16 : mask === (0xff000000 | 0) ? s << 24 : mask === -1 ? s : 0;
+			}
+			case 4:
+				return this.pte[this.pmeg(addr >>> 2)]!;
+		}
+		return 0;
+	}
+
+	write(asi: number, addr: number, data: number, mask: number): void {
+		switch (asi) {
+			case 8:
+			case 9:
+			case 10:
+			case 11:
+				return this.mmuWrite(asi, addr >>> 2, data, mask);
+			case 2:
+				return this.systemWrite(addr, data, mask);
+			case 3: {
+				const s = mask === (0xffff0000 | 0) ? (data >>> 16) & 0xff : mask === (0xff000000 | 0) ? (data >>> 24) & 0xff : mask === -1 ? data & 0xff : 0;
+				this.segmap[this.segBase + ((addr >>> 18) & 0xfff)] = s;
+				return;
+			}
+			case 4: {
+				// Bits 23..16 of an entry are not stored.
+				const i = this.pmeg(addr >>> 2);
+				this.pte[i] = ((this.pte[i]! & ~mask) | (data & mask)) & (0xff00ffff | 0);
+				return;
+			}
+		}
+		// ASIs 5 to 7 and 0xc to 0xf are the cache flushes; the cache is not emulated.
+	}
+
+	/** The page map index for a word address in the current context. */
+	private pmeg(word: number): number {
+		const seg = this.segmap[this.segBase + ((word >>> 16) & 0xfff)]! & this.model.pmegMask;
+		return (seg << 6) | ((word >>> 10) & 0x3f);
+	}
+
+	/** The low bits of the synchronous error address that MAME records for a partial access. */
+	private static laneBits(mask: number): number {
+		if (mask === 0x0000ffff || mask === 0x0000ff00) return 2;
+		if (mask === 0x00ff0000) return 1;
+		if (mask === 0x000000ff) return 3;
+		return 0;
+	}
+
+	private mmuRead(asi: number, word: number, mask: number): number {
+		if (asi === 9 && this.boot) return this.rom[word & 0x1ffff]!;
+		const i = this.pmeg(word);
+		const pte = this.pte[i]!;
+		if (pte >= 0) {
+			this.cpu.mae = true;
+			this.buserr[0] = (this.buserr[0]! | 0x80) & ~0x8000;
+			this.buserr[1] = (word << 2) | Sun4c.laneBits(mask);
+			return 0;
+		}
+		if (pte & PTE_SYSTEM && (asi === 8 || asi === 10)) {
+			this.cpu.mae = true;
+			this.buserr[0] = (this.buserr[0]! | 0x40) & ~0x8000;
+			this.buserr[1] = word << 2;
+			return 0;
+		}
+		this.pte[i] = pte | PTE_ACCESSED;
+		const p = ((pte & 0xffff) << 10) | (word & 0x3ff);
+		switch ((pte >>> 26) & 3) {
+			case 0:
+				if (p < this.ramWords) {
+					const set = (p >>> 22) & 3;
+					return this.ram[this.ramSetBase[set]! + (p & this.ramSetMask[set]!)]!;
+				}
+				if (p >= 0x1000000 && p < 0x4000000) {
+					this.buserr[0] = 0x20;
+					this.buserr[1] = 0x04000000 + (p << 2);
+					this.cpu.mae = true;
+				}
+				return -1;
+			case 1:
+				this.type1Va = word;
+				return this.type1Read(p << 2, mask);
+		}
+		this.cpu.mae = true;
+		this.buserr[0] = 0x20;
+		this.buserr[1] = word << 2;
+		return 0;
+	}
+
+	private mmuWrite(asi: number, word: number, data: number, mask: number): void {
+		const i = this.pmeg(word);
+		const pte = this.pte[i]!;
+		if (pte >= 0) {
+			this.cpu.mae = true;
+			this.buserr[0]! |= 0x8080;
+			this.buserr[1] = (word << 2) | Sun4c.laneBits(mask);
+			return;
+		}
+		if (!(pte & PTE_WRITE) || (pte & PTE_SYSTEM && (asi === 8 || asi === 10))) {
+			this.cpu.mae = true;
+			this.buserr[0]! |= 0x8040;
+			this.buserr[1] = word << 2;
+			return;
+		}
+		this.pte[i] = pte | PTE_ACCESSED | PTE_MODIFIED;
+		const p = ((pte & 0xffff) << 10) | (word & 0x3ff);
+		switch ((pte >>> 26) & 3) {
+			case 0:
+				if (p < this.ramWords) {
+					const set = (p >>> 22) & 3;
+					const k = this.ramSetBase[set]! + (p & this.ramSetMask[set]!);
+					this.ram[k] = (this.ram[k]! & ~mask) | (data & mask);
+				} else if (p >= 0x1000000 && p < 0x4000000) {
+					this.buserr[0] = 0x8020;
+					this.buserr[1] = 0x04000000 + (p << 2);
+					this.cpu.mae = true;
+				}
+				return;
+			case 1:
+				this.type1Va = word;
+				return this.type1Write(p << 2, data, mask);
+		}
+		this.cpu.mae = true;
+		this.buserr[0] = 0x8020;
+		this.buserr[1] = word << 2;
+	}
+
+	// ---- ASI 2: system space ----
+
+	private systemRead(addr: number, mask: number): number {
+		const word = addr >>> 2;
+		switch (addr >>> 28) {
+			case 3:
+				return this.context << (mask === 0x00ff0000 ? 16 : 24);
+			case 4:
+				return this.systemEnable << 24;
+			case 6: {
+				const v = this.buserr[word & 15]!;
+				this.buserr[word & 15] = 0;
+				return v;
+			}
+			case 8:
+				return this.cacheTags[word & 0x3fff]!;
+			case 9:
+				return this.cacheData[word & 0x3fff]!;
+			case 15: {
+				// The boot UART: ttya's SCC, directly. Word 0 is channel B, 1 is A.
+				const w = word & 3;
+				if (w > 1) return -1;
+				const base = w === 1 ? 4 : 0;
+				return mask === (0xff000000 | 0) ? this.scc1.read(base) << 24 : this.scc1.read(base | 2) << 8;
+			}
+		}
+		return 0;
+	}
+
+	private systemWrite(addr: number, data: number, mask: number): void {
+		const word = addr >>> 2;
+		switch (addr >>> 28) {
+			case 3:
+				this.context = (data >>> 24) & 0xff;
+				this.segBase = (this.context & this.model.ctxMask) * 4096;
+				return;
+			case 4:
+				this.systemEnable = (data >>> 24) & 0xff;
+				this.boot = !(this.systemEnable & ENA_NOTBOOT);
+				if (this.systemEnable & ENA_RESET) {
+					this.resets++;
+					this.systemEnable = 0;
+					this.boot = true;
+					this.cpu.resetPending = true;
+				}
+				return;
+			case 6: {
+				const w = word & 15;
+				if (w === 0) this.buserr[0] = (data & 0xff) | 0x8000;
+				else if (w === 1) this.buserr[1] = data;
+				else if (w === 2) this.buserr[2] = data & 0xb0;
+				else if (w === 3) this.buserr[3] = (data & 0x3fffffff) | ((data & 0x20000000) << 1) | ((data & 0x20000000) << 2);
+				return;
+			}
+			case 8:
+				this.cacheTags[word & 0x3fff] = data & 0x03f8fffc;
+				return;
+			case 9:
+				this.cacheData[word & 0x3fff] = data | (1 << 19);
+				return;
+			case 15: {
+				const w = word & 3;
+				if (w > 1) return;
+				const base = w === 1 ? 4 : 0;
+				if (mask === (0xff000000 | 0)) this.scc1.write(base, (data >>> 24) & 0xff);
+				else this.scc1.write(base | 2, (data >>> 8) & 0xff);
+				return;
+			}
+		}
+	}
+
+	// ---- Type 1 space: the on-board I/O ----
+
+	/** Reads byte lanes from an 8-bit device that decodes every byte address. */
+	private bytes(mask: number, read: (lane: number) => number): number {
+		let v = 0;
+		for (let lane = 0; lane < 4; lane++) if (mask & LANE_MASK[lane]!) v |= (read(lane) & 0xff) << LANE_SHIFT[lane]!;
+		return v;
+	}
+
+	private writeBytes(data: number, mask: number, write: (lane: number, b: number) => void): void {
+		for (let lane = 0; lane < 4; lane++) if (mask & LANE_MASK[lane]!) write(lane, (data >>> LANE_SHIFT[lane]!) & 0xff);
+	}
+
+	/** Called on every type 1 access, for tracing: write is false for reads, data is the value read or written. */
+	onIo: ((write: boolean, pa: number, data: number, mask: number) => void) | null = null;
+
+	type1Read(pa: number, mask: number): number {
+		if (this.onIo) {
+			const v = this.type1ReadDecode(pa, mask);
+			this.onIo(false, pa, v, mask);
+			return v;
+		}
+		return this.type1ReadDecode(pa, mask);
+	}
+
+	type1Write(pa: number, data: number, mask: number): void {
+		this.onIo?.(true, pa, data, mask);
+		this.type1WriteDecode(pa, data, mask);
+	}
+
+	private type1ReadDecode(pa: number, mask: number): number {
+		switch (pa >>> 24) {
+			case 0x00:
+			case 0x01: {
+				if (pa & 0xfffff0) break;
+				const scc = pa >>> 24 ? this.scc1 : this.scc0;
+				const base = pa & 0xc;
+				let v = 0;
+				if (mask & LANE_MASK[0]!) v |= scc.read(base) << 24;
+				if (mask & LANE_MASK[2]!) v |= scc.read(base | 2) << 8;
+				return v;
+			}
+			case 0x02:
+				if (pa & 0xfff800) break;
+				return this.bytes(mask, (lane) => this.nvramRead((pa & 0x7fc) | lane));
+			case 0x03: {
+				const t = (pa >>> 3) & 1;
+				if (pa & 4) {
+					const v = this.timerLimit[t]!;
+					this.timerCount[t]! &= 0x7fffffff;
+					this.timerLimit[t]! &= 0x7fffffff;
+					this.updateIrq();
+					return v;
+				}
+				return this.timerCount[t]!;
+			}
+			case 0x04:
+				if (pa & 0xfffff8) break;
+				if (pa & 4) return this.memErr;
+				{
+					const v = this.parityErr;
+					this.parityErr &= ~0xcf;
+					return v;
+				}
+			case 0x05:
+				if (pa & 0xfffffc) break;
+				return this.bytes(mask, () => this.irqReg);
+			case 0x06:
+				if (pa & 0xf80000) break;
+				return this.rom[(pa >>> 2) & 0x1ffff]!;
+			case 0x07:
+				if ((pa & 0xfffff8) === 0x200000) return this.bytes(mask, (lane) => this.fdcRead((pa & 4) | lane));
+				if ((pa & 0xfffffc) === 0x400000) return mask & 0xff ? this.auxio : 0;
+				break;
+			case 0x08:
+				if (pa === 0x08000000) return 0xfe810101 | 0;
+				if ((pa & 0xfffff0) === 0x400000) {
+					switch ((pa >>> 2) & 3) {
+						case 0: return this.dmaCtrlRead();
+						case 1: return this.dmaAddr;
+						case 2: return this.dmaCount;
+					}
+				}
+				if (pa >= 0x08800000 && pa < 0x08800030) return mask & LANE_MASK[0]! ? this.espRead((pa >>> 2) & 15) << 24 : 0;
+				if ((pa & 0xfffffc) === 0xc00000) {
+					let v = 0;
+					if (mask & 0xffff0000) v |= this.lance.read(0) << 16;
+					if (mask & 0xffff) v |= this.lance.read(1);
+					return v;
+				}
+				break;
+		}
+		if (pa >= 0x0a000000) {
+			// SBus slots 0 to 2, all empty: a timeout.
+			this.cpu.mae = true;
+			return 0;
+		}
+		this.buserr[2] = 0x20;
+		this.buserr[3] = this.type1Va << 2;
+		return 0;
+	}
+
+	private type1WriteDecode(pa: number, data: number, mask: number): void {
+		switch (pa >>> 24) {
+			case 0x00:
+			case 0x01: {
+				if (pa & 0xfffff0) break;
+				const scc = pa >>> 24 ? this.scc1 : this.scc0;
+				const base = pa & 0xc;
+				if (mask & LANE_MASK[0]!) scc.write(base, (data >>> 24) & 0xff);
+				if (mask & LANE_MASK[2]!) scc.write(base | 2, (data >>> 8) & 0xff);
+				return;
+			}
+			case 0x02:
+				if (pa & 0xfff800) break;
+				return this.writeBytes(data, mask, (lane, b) => this.nvramWrite((pa & 0x7fc) | lane, b));
+			case 0x03: {
+				const t = (pa >>> 3) & 1;
+				if (pa & 4) {
+					this.timerLimit[t] = (this.timerLimit[t]! & ~mask) | (data & mask);
+					this.timerCount[t] = 1 << 10;
+				} else this.timerCount[t] = (this.timerCount[t]! & ~mask) | (data & mask);
+				this.updateIrq();
+				return;
+			}
+			case 0x04:
+				if (pa & 0xfffff8) break;
+				if (pa & 4) this.memErr = (this.memErr & ~mask) | (data & mask);
+				else this.parityErr = (this.parityErr & ~mask) | (data & mask);
+				return;
+			case 0x05:
+				if (pa & 0xfffffc) break;
+				this.writeBytes(data, mask, (_lane, b) => {
+					this.irqReg = b;
+				});
+				this.updateIrq();
+				return;
+			case 0x06:
+				if (pa & 0xf80000) break;
+				return;
+			case 0x07:
+				if ((pa & 0xfffff8) === 0x200000) return this.writeBytes(data, mask, (lane, b) => this.fdcWrite((pa & 4) | lane, b));
+				if ((pa & 0xfffffc) === 0x400000) {
+					if (mask & 0xff) this.auxioWrite(data & 0xff);
+					return;
+				}
+				break;
+			case 0x08:
+				if ((pa & 0xfffff0) === 0x400000) {
+					switch ((pa >>> 2) & 3) {
+						case 0: return this.dmaCtrlWrite(data, mask);
+						case 1: this.dmaAddr = (this.dmaAddr & ~mask) | (data & mask); return;
+						case 2: this.dmaCount = (this.dmaCount & ~mask) | (data & mask); return;
+					}
+				}
+				if (pa >= 0x08800000 && pa < 0x08800030) {
+					if (mask & LANE_MASK[0]!) this.espWrite((pa >>> 2) & 15, (data >>> 24) & 0xff);
+					return;
+				}
+				if ((pa & 0xfffffc) === 0xc00000) {
+					if (mask & 0xffff0000) this.lance.write(0, (data >>> 16) & 0xffff);
+					if (mask & 0xffff) this.lance.write(1, data & 0xffff);
+					return;
+				}
+				break;
+		}
+		if (pa >= 0x0a000000) {
+			this.cpu.mae = true;
+			return;
+		}
+		this.buserr[2] = 0x120;
+		this.buserr[3] = this.type1Va << 2;
+	}
+
+	private auxioWrite(v: number): void {
+		this.auxio = (this.auxio & 0xf0) | (v & 0x0f);
+		// Drive select with no disk: report the disk changed (none inserted).
+		if (this.auxio & 0x08) this.auxio |= 0x10;
+		else this.auxio &= ~0x30;
+	}
+
+	// ---- The M48T02: 2 KB of NVRAM with the clock in its last 8 bytes ----
+
+	private now(): number {
+		return this.clockBase + Math.floor(this.cpu.cycles / this.model.clock);
+	}
+
+	/** Copies the running clock into the registers, unless the read or write bit holds them. */
+	private clockToRam(): void {
+		if (this.nvram[0x7f8]! & 0xc0) return;
+		const d = new Date(this.now() * 1000);
+		const n = this.nvram;
+		n[0x7f9] = (n[0x7f9]! & 0x80) | bcd(d.getUTCSeconds());
+		n[0x7fa] = bcd(d.getUTCMinutes());
+		n[0x7fb] = bcd(d.getUTCHours());
+		n[0x7fc] = (n[0x7fc]! & 0xf8) | (d.getUTCDay() + 1);
+		n[0x7fd] = bcd(d.getUTCDate());
+		n[0x7fe] = bcd(d.getUTCMonth() + 1);
+		n[0x7ff] = bcd(d.getUTCFullYear() % 100);
+	}
+
+	private nvramRead(i: number): number {
+		if (i >= 0x7f9) this.clockToRam();
+		return this.nvram[i]!;
+	}
+
+	private nvramWrite(i: number, b: number): void {
+		if (i === 0x7f8) {
+			const old = this.nvram[0x7f8]!;
+			if (old & 0x80 && !(b & 0x80)) {
+				// The write bit falls: the clock takes the registers' time.
+				const n = this.nvram;
+				let year = unbcd(n[0x7ff]!);
+				year += year < 70 ? 2000 : 1900;
+				const t = Date.UTC(year, unbcd(n[0x7fe]! & 0x1f) - 1, unbcd(n[0x7fd]! & 0x3f), unbcd(n[0x7fb]! & 0x3f), unbcd(n[0x7fa]! & 0x7f), unbcd(n[0x7f9]! & 0x7f));
+				this.clockBase = Math.floor(t / 1000) - Math.floor(this.cpu.cycles / this.model.clock);
+			}
+			this.nvram[0x7f8] = b;
+			return;
+		}
+		this.nvram[i] = b;
+	}
+
+	// ---- The floppy controller ----
+
+	private fdcRead(reg: number): number {
+		return this.fdc.read(reg);
+	}
+
+	private fdcWrite(reg: number, b: number): void {
+		this.fdc.write(reg, b);
+	}
+
+	// ---- The DMA engine for the ESP, after MAME's sun4.cpp ----
+
+	private dmaCheckInterrupts(): void {
+		const tc = !!(this.dmaCtrl & DMA_TC) && !this.dmaTcRead;
+		this.dmaCtrl &= ~DMA_INT_PEND;
+		if (tc || this.esp.irq) this.dmaCtrl |= DMA_INT_PEND;
+		const irq = !!(this.dmaCtrl & (DMA_INT_PEND | DMA_ERR_PEND)) && !!(this.dmaCtrl & DMA_INT_EN);
+		if (irq !== this.dmaIrq) {
+			this.dmaIrq = irq;
+			this.updateIrq();
+		}
+	}
+
+	/** A word of memory as the DMA engine sees it: through the MMU, as supervisor data, in the current context. */
+	private dmaMemRead(addr: number): number {
+		const mae = this.cpu.mae;
+		const v = this.mmuRead(11, addr >>> 2, -1);
+		this.cpu.mae = mae;
+		return v;
+	}
+
+	private dmaMemWrite(addr: number, data: number, mask: number): void {
+		const mae = this.cpu.mae;
+		this.mmuWrite(11, addr >>> 2, data, mask);
+		this.cpu.mae = mae;
+	}
+
+	private dmaTransfer(): void {
+		if (this.dmaBusy) return;
+		this.dmaBusy = true;
+		if (this.dmaCtrl & DMA_WRITE) {
+			let pack = (this.dmaCtrl & DMA_PACK_CNT) >>> 2;
+			while (this.dmaCtrl & DMA_REQ_PEND) {
+				this.dmaPack |= this.esp.dmaRead() << ((3 - pack) * 8);
+				if (this.dmaCtrl & DMA_EN_CNT) this.dmaCount = (this.dmaCount - 1) | 0;
+				if (++pack === 4) {
+					this.dmaMemWrite(this.dmaAddr, this.dmaPack, -1);
+					pack = 0;
+					this.dmaPack = 0;
+					this.dmaAddr = (this.dmaAddr + 4) | 0;
+				}
+			}
+			this.dmaCtrl = (this.dmaCtrl & ~DMA_PACK_CNT) | (pack << 2);
+		} else {
+			let word = 0;
+			let cached = false;
+			while (this.dmaCtrl & DMA_REQ_PEND) {
+				if (!cached) {
+					word = this.dmaMemRead(this.dmaAddr);
+					cached = true;
+				}
+				this.esp.dmaWrite((word >>> ((3 - (this.dmaAddr & 3)) * 8)) & 0xff);
+				if ((this.dmaAddr & 3) === 3) cached = false;
+				this.dmaAddr = (this.dmaAddr + 1) | 0;
+				if (this.dmaCtrl & DMA_EN_CNT) this.dmaCount = (this.dmaCount - 1) | 0;
+			}
+		}
+		this.dmaBusy = false;
+		if (this.dmaCount === 0 && this.dmaCtrl & DMA_EN_CNT) {
+			this.dmaCtrl |= DMA_TC;
+			this.dmaTcRead = false;
+			this.dmaCheckInterrupts();
+		}
+	}
+
+	private scsiDrq(state: boolean): void {
+		this.dmaCtrl &= ~DMA_REQ_PEND;
+		if (state) {
+			this.dmaCtrl |= DMA_REQ_PEND;
+			if (this.dmaCtrl & DMA_EN_DMA) this.dmaTransfer();
+		}
+	}
+
+	private dmaCtrlRead(): number {
+		if (this.dmaCtrl & DMA_TC) {
+			this.dmaTcRead = true;
+			this.dmaCheckInterrupts();
+		}
+		return (this.dmaCtrl & ~(DMA_WRITE_ONLY | DMA_BYTE_ADDR)) | DMA_DEV_ID;
+	}
+
+	private dmaCtrlWrite(data: number, mask: number): void {
+		const m = mask & DMA_READ_WRITE;
+		this.dmaCtrl = (this.dmaCtrl & ~m) | (data & m);
+		if (data & DMA_RESET) {
+			this.dmaCtrl &= ~(DMA_ERR_PEND | DMA_PACK_CNT | DMA_INT_EN | DMA_FLUSH | DMA_DRAIN | DMA_WRITE | DMA_EN_DMA | DMA_REQ_PEND | DMA_EN_CNT | DMA_TC);
+		} else if (data & DMA_FLUSH) {
+			this.dmaCtrl &= ~(DMA_PACK_CNT | DMA_ERR_PEND | DMA_TC);
+			this.dmaCheckInterrupts();
+		} else if (data & DMA_DRAIN) {
+			this.dmaCtrl &= ~DMA_DRAIN;
+			const pack = (this.dmaCtrl & DMA_PACK_CNT) >>> 2;
+			for (let i = 0; i < pack; i++) {
+				this.dmaMemWrite(this.dmaAddr, this.dmaPack, LANE_MASK[i]!);
+				this.dmaAddr = (this.dmaAddr + 1) | 0;
+			}
+			this.dmaPack = 0;
+			this.dmaCtrl &= ~DMA_PACK_CNT;
+		}
+		if (data & DMA_EN_DMA && this.dmaCtrl & DMA_REQ_PEND) {
+			this.dmaTransfer();
+			this.esp.dmaMoved();
+		}
+		this.dmaCheckInterrupts();
+	}
+
+	private espRead(reg: number): number {
+		return this.esp.read(reg);
+	}
+
+	private espWrite(reg: number, b: number): void {
+		this.esp.write(reg, b);
+	}
+}

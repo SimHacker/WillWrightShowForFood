@@ -5,7 +5,65 @@ SunOS 4.1.3 with OpenWindows 3 and its X11/NeWS server, and Solaris 2.2 with Ope
 The first build is a hand-written interpreter tuned for V8. The Korz rungs come after it, checked
 against it, as for the PDP-7, the Apple ][ and the KA10.
 
-Status: design only. Nothing here is built.
+Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 multi-user on the
+serial console. Nothing is in the page yet, and there is no frame buffer, keyboard or mouse.
+[Where it stands](#where-it-stands) has the details.
+
+## Where it stands
+
+The emulator is in [src/sparc/](src/sparc/) and runs from
+[scripts/sparc-prom.mjs](scripts/sparc-prom.mjs), with `ttya` on the terminal. The model is
+MAME's `sun4_60`: the SS1's PROM (`ss1v29.rom`, 2.9), 16 MB, and the disk images MAME boots,
+read through a file descriptor. Writes to the disk stay in memory unless `--hd-write` is given.
+
+- **`cpu.ts`**: the SPARC V7 integer unit with 7 windows (8 for the SS2), traps, annulled delay
+  slots, and the FPU in single and double precision with deferred exceptions and its queue.
+  Extended precision traps as unimplemented. It is a plain switch: the software TLB, the
+  register-number maps in locals and the lazy condition codes of
+  [the interpreter rules](#the-interpreter-written-for-v8) are not done.
+- **`disasm.ts`**: Sun syntax with the synthetic instructions.
+- **`sun4c.ts`**: the MMU (contexts, segment map, PMEGs, the boot state that fetches from the
+  PROM, the synchronous and asynchronous error registers), RAM in sets, the counter-timers, the
+  interrupt register, the M48T02 clock and NVRAM, auxio, and the DMA engine for the ESP, each
+  after MAME's `sun4.cpp` and `sun4c_mmu.cpp`.
+- **`z8530.ts`**: the two SCCs. **`i82072.ts`**: the floppy controller, with an empty drive.
+- **`esp.ts`** and **`scsi.ts`**: the NCR 53C90 with MAME's registers, sequence steps and
+  interrupt status, and a disk that answers as MAME's `nscsi` hard disk does, down to its
+  geometry guess for a raw image and its INQUIRY bytes.
+- **`am7990.ts`**: the LANCE, with its rings in memory through DVMA. Frames the machine sends go
+  to a hook and nowhere else yet; nothing comes in.
+
+What it does:
+
+- **The PROM**: the banner, memory test and auto-boot, as in MAME. A BREAK on `ttya` during
+  "Initializing Memory" stops at the `>` monitor; `n` gives the Forth `ok` prompt, where
+  `banner`, `printenv` and `probe-scsi` work.
+- **SunOS 4.1.3** (GENERIC) from `disks/sunos413.hd`: the PROM loads `vmunix` from `sd3`, the
+  kernel probes the same devices with the same messages as MAME's console log, checks the file
+  systems, and comes up multi-user to `ss1 login:` after about 140 emulated seconds, the
+  PROM's memory test and the first boot's `fsck` and reboot included. The emulator runs 5 to 6
+  times as fast as a real SS1 on an M4 Max, so that is about 25 seconds.
+  Booted single-user (`b -s` at the `>` monitor), the shell runs `uname -a` (`SunOS ss1 4.1.3
+  3 sun4c`, as on MAME), `df` and `ls /usr/openwin/bin`. Multi-user, every prompt comes out
+  twice and typed characters are split between two readers, because the image's `/etc/ttytab`
+  has both `console` and `ttya` on (Don turned `ttya` on in MAME), and they are the same port.
+
+Not built: the frame buffers, the keyboard and mouse, audio (its registers read as nothing),
+the network beyond the chip, the SBus card PROMs, Solaris, and the comparison against Unicorn.js
+and MAME traces that step 1 of the [order of work](#order-of-work) calls for. So far the CPU is
+checked by the unit tests in `src/sparc/sparc.test.ts` and by booting.
+
+Two things found on the way, both differences from MAME:
+
+- The SunOS floppy driver tells an 82072 from an 82077 by reading offset 2, which on the 82072
+  mirrors the main status register (it decodes only A0) and reads `0x80`. MAME's `sun4.cpp`
+  returns 0 at offsets 2 to 7 on the SS1; reading 0, the kernel takes the 82077 path, polls a
+  status register that is not there and prints `fdc: no RQM`. MAME's console log does not show
+  that line, which is not explained yet. The emulator mirrors the two registers across all
+  eight offsets.
+- A reset through the system enable register lands in the middle of a store. Taken at once, the
+  store then finishes by advancing the new PC, and the PROM's first instruction is skipped; the
+  reset waits for the next instruction boundary, as MAME's reset line does.
 
 ## What it should run
 

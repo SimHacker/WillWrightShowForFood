@@ -1,0 +1,306 @@
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+import { Am7990 } from "./am7990.js";
+import { Sparc, TT, type SparcBus } from "./cpu.js";
+import { disasm } from "./disasm.js";
+import { Esp, I_BUS, I_DISCONNECT, I_FUNCTION, DATA_IN, STATUS } from "./esp.js";
+import { MemoryBlocks, ScsiDisk, guessGeometry } from "./scsi.js";
+import { PTE_VALID, PTE_WRITE, SS1, Sun4c } from "./sun4c.js";
+
+// Instruction encoders.
+const f3 = (op: number, rd: number, op3: number, rs1: number, simm: number): number =>
+	((op << 30) | (rd << 25) | (op3 << 19) | (rs1 << 14) | (1 << 13) | (simm & 0x1fff)) | 0;
+const f3r = (op: number, rd: number, op3: number, rs1: number, rs2: number): number => ((op << 30) | (rd << 25) | (op3 << 19) | (rs1 << 14) | rs2) | 0;
+const sethi = (rd: number, v: number): number => ((rd << 25) | (4 << 22) | (v >>> 10)) | 0;
+const bicc = (cond: number, a: boolean, words: number): number => (((a ? 1 : 0) << 29) | (cond << 25) | (2 << 22) | (words & 0x3fffff)) | 0;
+const NOP = 0x01000000;
+const ADD = 0x00, OR = 0x02, ADDCC = 0x10, SUBCC = 0x14, SAVE = 0x3c, TICC = 0x3a;
+const LD = 0x00, ST = 0x04, LDUB = 0x01;
+const G1 = 1, G2 = 2, G3 = 3, O0 = 8, L0 = 16, I0 = 24;
+
+/** A flat RAM bus for the integer unit alone. */
+class Ram implements SparcBus {
+	readonly mem = new Int32Array(0x4000);
+	read(_asi: number, addr: number): number {
+		return this.mem[(addr >>> 2) & 0x3fff]!;
+	}
+	write(_asi: number, addr: number, data: number, mask: number): void {
+		const i = (addr >>> 2) & 0x3fff;
+		this.mem[i] = (this.mem[i]! & ~mask) | (data & mask);
+	}
+}
+
+function cpuWith(code: number[]): { cpu: Sparc; ram: Ram } {
+	const ram = new Ram();
+	code.forEach((w, i) => (ram.mem[i] = w));
+	return { cpu: new Sparc(ram, { nwindows: 7 }), ram };
+}
+
+test("reset: PC 0, supervisor, traps off, the window below the top", () => {
+	const { cpu } = cpuWith([]);
+	assert.equal(cpu.pc, 0);
+	assert.equal(cpu.npc, 4);
+	assert.equal(cpu.s, 1);
+	assert.equal(cpu.et, 0);
+	assert.equal(cpu.cwp, 6);
+});
+
+test("sethi, or, add and the condition codes of addcc and subcc", () => {
+	const { cpu } = cpuWith([
+		sethi(G1, 0x7fffffff & ~0x3ff),
+		f3(2, G1, OR, G1, 0x3ff),
+		f3(2, G2, ADDCC, G1, 1), // 0x7fffffff + 1: overflow, negative
+		f3(2, G3, SUBCC, 0, 1), // 0 - 1: borrow, negative
+		f3(2, O0, ADD, G3, 2),
+	]);
+	cpu.run(3);
+	assert.equal(cpu.reg(G1), 0x7fffffff);
+	assert.equal(cpu.reg(G2) >>> 0, 0x80000000);
+	assert.equal(cpu.icc, 0b1010); // N and V
+	cpu.run(4);
+	assert.equal(cpu.reg(G3), -1);
+	assert.equal(cpu.icc, 0b1001); // N and C
+	cpu.run(5);
+	assert.equal(cpu.reg(O0), 1);
+});
+
+test("an annulled branch not taken skips its delay slot", () => {
+	const { cpu } = cpuWith([
+		f3(2, 0, SUBCC, 0, 0), // Z set
+		bicc(9, true, 3), // bne,a: not taken, slot annulled
+		f3(2, G1, OR, 0, 7),
+		f3(2, G2, OR, 0, 9),
+	]);
+	cpu.run(4);
+	assert.equal(cpu.reg(G1), 0);
+	assert.equal(cpu.reg(G2), 9);
+});
+
+test("ld, st and ldub, big-endian", () => {
+	const { cpu, ram } = cpuWith([
+		sethi(G1, 0x12345400),
+		f3(2, G1, OR, G1, 0x378),
+		f3(3, G1, ST, 0, 0x100),
+		f3(3, G2, LDUB, 0, 0x101),
+		f3(3, G3, LD, 0, 0x100),
+	]);
+	cpu.run(20);
+	assert.equal(ram.mem[0x40], 0x12345778);
+	assert.equal(cpu.reg(G2), 0x34);
+	assert.equal(cpu.reg(G3), 0x12345778);
+});
+
+test("save into an invalid window traps to window overflow, with %l1 and %l2 the PC and nPC", () => {
+	const { cpu } = cpuWith([f3(2, 14, SAVE, 14, -96)]);
+	cpu.et = 1;
+	cpu.tbr = 0x1000;
+	cpu.wim = 1 << ((cpu.cwp + 6) % 7);
+	cpu.step();
+	assert.equal(cpu.lastTrap, TT.WINDOW_OVERFLOW);
+	assert.equal(cpu.pc, 0x1050);
+	assert.equal(cpu.reg(L0 + 1), 0);
+	assert.equal(cpu.reg(L0 + 2), 4);
+	assert.equal(cpu.et, 0);
+});
+
+test("ta 8 traps to 0x88 and a trap with traps off is error mode", () => {
+	const { cpu } = cpuWith([f3(2, 8, TICC, 0, 8)]);
+	cpu.et = 1;
+	cpu.tbr = 0x2000;
+	cpu.step();
+	assert.equal(cpu.pc, 0x2000 | (0x88 << 4));
+	const b = cpuWith([f3(2, 8, TICC, 0, 8)]).cpu;
+	b.step();
+	assert.ok(b.errorMode);
+	assert.equal(b.errorTT, 0x88);
+});
+
+test("the in and out registers overlap across save", () => {
+	const { cpu } = cpuWith([f3(2, O0, OR, 0, 42), f3(2, 14, SAVE, 14, -96)]);
+	cpu.run(2);
+	assert.equal(cpu.reg(I0), 42);
+});
+
+test("disassembly of common kernel instructions", () => {
+	assert.equal(disasm(0x9de3bfa0, 0), "save %sp, -0x60, %sp");
+	assert.equal(disasm(0x81c7e008, 0), "ret");
+	assert.equal(disasm(0x81e80000, 0), "restore");
+	assert.equal(disasm(NOP, 0), "nop");
+	assert.equal(disasm(0x7ffd8819, 0xf80ef9cc), "call f8051a30");
+	assert.equal(disasm(0xc20a8000, 0), "ldub [%o2], %g1");
+	assert.equal(disasm(f3r(2, G1, OR, 0, G2), 0), "mov %g2, %g1");
+});
+
+test("the MMU maps a virtual page and faults on an invalid one", () => {
+	const m = new Sun4c({ model: SS1, rom: new Uint8Array(16), epoch: 0 });
+	m.boot = false;
+	// Segment 0x3f8 of context 0 uses PMEG 5; its page 0 maps physical page 3.
+	const va = 0x0fe00000;
+	m.segmap[(va >>> 18) & 0xfff] = 5;
+	m.pte[5 << 6] = PTE_VALID | PTE_WRITE | 3;
+	m.write(11, va + 8, 0x11223344, -1);
+	assert.equal(m.ram[(3 << 10) + 2], 0x11223344);
+	assert.equal(m.read(11, va + 8, -1), 0x11223344);
+	assert.ok(m.pte[5 << 6]! & 0x03000000, "accessed and modified");
+	m.read(11, va + 0x1000, -1);
+	assert.ok(m.cpu.mae);
+	assert.equal(m.buserr[1], va + 0x1000);
+});
+
+test("a reset through the system enable register restarts at 0, not after the store", () => {
+	const stba = (rd: number, rs1: number, asi: number): number => ((3 << 30) | (rd << 25) | (0x15 << 19) | (rs1 << 14) | (asi << 5)) | 0;
+	const code = [sethi(G1, 0x40000000), f3(2, G2, OR, 0, 4), stba(G2, G1, 2), NOP];
+	const rom = new Uint8Array(code.length * 4);
+	code.forEach((w, i) => new DataView(rom.buffer).setInt32(i * 4, w));
+	const m = new Sun4c({ model: SS1, rom, epoch: 0 });
+	for (let i = 0; i < 3; i++) m.cpu.step();
+	assert.equal(m.resets, 1);
+	m.cpu.step();
+	assert.equal(m.cpu.pc, 0);
+	assert.equal(m.cpu.reg(G1), 0);
+	m.cpu.step();
+	assert.equal(m.cpu.reg(G1) >>> 0, 0x40000000);
+	assert.equal(m.cpu.pc, 4);
+});
+
+/** A host for the ESP alone: time moves when asked, and DMA goes to and from an array. */
+function espRig(disk: ScsiDisk) {
+	let now = 0;
+	const timers: { t: number; fn: () => void }[] = [];
+	const memory = new Uint8Array(0x10000);
+	let dmaAddr = 0;
+	let dmaIn = false;
+	let enabled = false;
+	let irq = false;
+	let pending = false;
+	const transfer = (): void => {
+		while (pending && enabled) {
+			if (dmaIn) memory[dmaAddr++] = esp.dmaRead();
+			else esp.dmaWrite(memory[dmaAddr++]!);
+		}
+	};
+	const esp: Esp = new Esp({
+		now: () => now,
+		at: (t, fn) => timers.push({ t, fn }),
+		drq: (s) => {
+			pending = s;
+			transfer();
+		},
+		irq: (s) => (irq = s),
+	});
+	esp.targets[3] = disk;
+	const settle = (): void => {
+		while (timers.length) {
+			timers.sort((a, b) => a.t - b.t);
+			const e = timers.shift()!;
+			now = Math.max(now, e.t);
+			e.fn();
+		}
+	};
+	const dma = (addr: number, toMemory: boolean): void => {
+		dmaAddr = addr;
+		dmaIn = toMemory;
+		enabled = true;
+		transfer();
+	};
+	return { esp, memory, settle, dma, irq: () => irq };
+}
+
+test("ESP: a DMA select, inquiry data in, command complete, message accepted, disconnect", () => {
+	const disk = new ScsiDisk(new MemoryBlocks(new Uint8Array(512 * 2048)));
+	const { esp, memory, settle, dma, irq } = espRig(disk);
+	memory.set([0x12, 0, 0, 0, 36, 0], 0x100);
+	esp.write(0, 6);
+	esp.write(1, 0);
+	esp.write(4, 3);
+	dma(0x100, false);
+	esp.write(3, 0xc1);
+	settle();
+	assert.ok(irq());
+	assert.equal(esp.read(4) & 7, DATA_IN);
+	assert.equal(esp.read(6), 4);
+	assert.equal(esp.read(5), I_FUNCTION | I_BUS);
+
+	esp.write(0, 36);
+	esp.write(1, 0);
+	dma(0x200, true);
+	esp.write(3, 0x90);
+	settle();
+	assert.equal(esp.read(4) & 7, STATUS);
+	assert.equal(esp.read(5), I_BUS);
+	assert.equal(String.fromCharCode(...memory.subarray(0x208, 0x210)), " SEAGATE");
+
+	esp.write(3, 0x11);
+	settle();
+	assert.equal(esp.read(5), I_FUNCTION);
+	assert.equal(esp.read(7), 2);
+	assert.equal(esp.read(2), 0);
+	assert.equal(esp.read(2), 0);
+	esp.write(3, 0x12);
+	settle();
+	assert.equal(esp.read(5), I_DISCONNECT);
+	assert.ok(!irq());
+});
+
+test("ESP: selecting an absent target times out with a disconnect", () => {
+	const { esp, settle } = espRig(new ScsiDisk(new MemoryBlocks(new Uint8Array(512 * 64))));
+	esp.write(5, 0x93);
+	esp.write(4, 5);
+	esp.write(2, 0);
+	esp.write(3, 0x41);
+	settle();
+	assert.equal(esp.read(5), I_DISCONNECT);
+	assert.equal(esp.read(6), 0);
+});
+
+test("SCSI disk: read capacity and the geometry MAME gives a 2 GB raw image", () => {
+	assert.deepEqual(guessGeometry(4194304), { cylinders: 8192, heads: 16, sectors: 32 });
+	const data = new Uint8Array(512 * 4096);
+	data[512 * 7] = 0xab;
+	const disk = new ScsiDisk(new MemoryBlocks(data));
+	const cap = disk.command(Uint8Array.of(0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0), 0).dataIn!;
+	assert.equal(((cap[0]! << 24) | (cap[1]! << 16) | (cap[2]! << 8) | cap[3]!) + 1, 4096);
+	const r = disk.command(Uint8Array.of(0x08, 0, 0, 7, 1, 0), 0);
+	assert.equal(r.status, 0);
+	assert.equal(r.dataIn![0], 0xab);
+	const bad = disk.command(Uint8Array.of(0xff, 0, 0, 0, 0, 0), 0);
+	assert.equal(bad.status, 2);
+	const sense = disk.command(Uint8Array.of(0x03, 0, 0, 0, 18, 0), 0).dataIn!;
+	assert.equal(sense[2], 0x05);
+	assert.equal(sense[12], 0x20);
+});
+
+test("LANCE: initialization, a transmitted frame, and loopback into the receive ring", () => {
+	const mem = new Uint16Array(0x8000);
+	const lance = new Am7990({ read16: (a) => mem[(a >>> 1) & 0x7fff]!, write16: (a, d) => (mem[(a >>> 1) & 0x7fff] = d) });
+	const ib = 0x100;
+	const rx = 0x200;
+	const tx = 0x300;
+	const put = (a: number, ...w: number[]): void => w.forEach((v, i) => (mem[(a >>> 1) + i] = v));
+	put(ib, 0, 0x2008, 0x0a00, 0x0201, 0, 0, 0, 0, rx, 0x0000, tx, 0x0000);
+	put(rx, 0x1000, 0x8000, -1536 & 0xffff, 0);
+	put(tx, 0x2000, 0x8300, -64 & 0xffff, 0);
+	for (let i = 0; i < 32; i++) mem[(0x2000 >>> 1) + i] = 0x0800 + i;
+	const sent: Uint8Array[] = [];
+	lance.onTransmit = (f) => sent.push(f);
+	lance.write(1, 1);
+	lance.write(0, ib);
+	lance.write(1, 2);
+	lance.write(0, 0);
+	lance.write(1, 0);
+	lance.write(0, 0x41); // INIT, INEA
+	assert.ok(lance.read(0) & 0x0100, "IDON");
+	assert.ok(lance.irq);
+	assert.deepEqual([...lance.mac], [0x08, 0x20, 0x00, 0x0a, 0x01, 0x02]);
+	lance.write(0, 0x0142); // clear IDON, STRT, INEA
+	assert.equal(sent.length, 1);
+	assert.equal(sent[0]!.length, 64);
+	assert.equal(mem[(tx >>> 1) + 1]! & 0x8000, 0, "the transmit descriptor is the host's again");
+	assert.ok(lance.read(0) & 0x0200, "TINT");
+	assert.ok(lance.receive(sent[0]!.slice(0, 60)) === false, "not for this address");
+	const frame = new Uint8Array(60);
+	frame.set([0x08, 0x20, 0x00, 0x0a, 0x01, 0x02]);
+	assert.ok(lance.receive(frame));
+	assert.equal(mem[(rx >>> 1) + 1]! & 0x8300, 0x0300, "STP and ENP, owned by the host");
+	assert.equal(mem[(rx >>> 1) + 3], 64);
+});
