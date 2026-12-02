@@ -21,7 +21,14 @@ Status: SunOS 4.1.4 is installed. `disks/sunos414.hd` boots multi-user
 (`SunOS ss1 4.1.4 2 sun4c`, GENERIC built 14 October 1994), with OpenWindows 3's `xnews`
 (26 September 1991, the same file as 4.1.3's) and `cc`. `/` has 3 MB used, `/usr` 147 MB,
 `/home` is empty. `disks/sunos414-installed.hd` is an APFS clone of it before the startup
-change below. Not yet: OpenWindows 2.0, NeMACS.
+change below. Not yet: OpenWindows 2.0, NeWS 1.1.
+
+`/usr/NeWS` is OpenWindows 3's NeWS, not NeWS 1.1: `bin/cps`, `lib/libcps.a`,
+`include`, and `include/portable`, linked from `/usr/openwin`. NeMACS is built
+from that. The sources are `/usr/src/NeMACS` and `/usr/local/bin/emacs` is Unix
+Emacs V2.20 (11 September 1989), linked with `libcps`. `pipechan.c` needed
+`<sys/fcntl.h>` for `O_NDELAY`. The clock is still 1 January 1970, and the
+sources keep their 2026 dates, so `make` rebuilds them.
 
 OpenWindows comes up without the deskset. Started on the cgthree: a short console
 `jet -C` at the top and a `jet` for a shell, no File Manager and no Help Viewer.
@@ -182,10 +189,10 @@ tree directly.
    that line lost its last letter in the edit; it is off, so nothing reads it.)
    Next: OpenWindows 2.0 from the 4.1.1 CD into `/usr/openwin2`, and a login choice of window
    system. Check `xnews` 2.0 starts on the bwtwo and the cgthree.
-2. NeMACS from `~/GroundUp/git/NeMACS`, packed onto an ISO and unpacked in `/usr/src/NeMACS`;
-   `sh einstall` with the NeWS driver, under OpenWindows 3's NeWS first (its `cps` and
-   `libcps`), then NeWS 1.1. What it takes to build on SunOS 4.1.4 goes back to the NeMACS repo
-   as commits. Don's `emacs.ps`, tab windows and pie menus loaded at startup.
+2. **Done against OpenWindows 3:** NeMACS from `~/GroundUp/git/NeMACS`, in `/usr/src/NeMACS`,
+   `sh einstall` with the NeWS driver linked to OpenWindows 3's `cps` and `libcps` through
+   `/usr/NeWS`. The `O_NDELAY` fix is in the NeMACS repo. Still to do: build it again against
+   NeWS 1.1 when that server is in `/usr/NeWS`, and load Don's `emacs.ps` at startup.
 3. NeWS 1.1 from Don's private image into `/usr/NeWS`, rebuilt on the machine; its source in
    `/usr/src/NeWS`, which is why the workbench stays private.
 4. GoodNeWS 1.2 and PSIBER on NeWS 1.1; the C parts of GoodNeWS rebuilt for SPARC.
