@@ -3,23 +3,59 @@
 Two disks for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), beside the plain
 SunOS 4.1.3 and Solaris 2.1 installs:
 
-- **The workbench**, private: SunOS 4.1.3 with three window systems on one disk, NeWS 1.1,
-  OpenWindows 2.0 and OpenWindows 3.0, chosen at login, plus UniPress Emacs 2.20 with its NeWS
-  interface, Don's NeWS extensions (pie menus, tab windows), PSIBER, every version of HyperLook
-  back to GoodNeWS, HyperTIES and Mitch Bradley's Sun Forth for SPARC, with their sources, the
-  compilers and `cps`. The place to rebuild, recreate and reverse-engineer all of it. It holds
-  the NeWS 1.1 server source, so it never goes to the packs.
-- **The OpenWindows 3 runtime**, public: SunOS 4.1.3 and OpenWindows 3.0 with runtime versions
+- **The workbench**, private: SunOS 4.1.4 with three window systems on one disk, NeWS 1.1,
+  OpenWindows 2.0 and OpenWindows 3.0, chosen at login, plus nEmacs (UniPress Emacs 2.20 with
+  its NeWS interface), Don's NeWS extensions (pie menus, tab windows), PSIBER, every version of
+  HyperLook back to GoodNeWS, HyperTIES and Mitch Bradley's Sun Forth for SPARC, with their
+  sources, the compilers and `cps`. It holds the NeWS 1.1 server source, so it never goes to the
+  packs.
+- **The OpenWindows 3 runtime**, public: SunOS 4.1.4 and OpenWindows 3.0 with runtime versions
   of what runs best there: the HyperLook 1.5 runtime, SimCity, the HyperLook stacks, Don's TNT
   tab frames and pie menus. No sources.
 
 Status: planned. The media below are downloaded and checked; nothing is installed yet.
 
+## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
+
+What shipped in 1992 was the HyperLook *Runtime*: stacks play, and nothing edits them. The 1.5
+stack editor and property sheets are lost
+([INVENTORY.md](https://github.com/SimHacker/hyperlook/blob/main/INVENTORY.md)). The workbench is
+where they come back, and then go further, as the *Funtime*: the authoring environment
+recreated, then reimagined as it might have grown had Sun not cancelled NeWS.
+
+- **Reversed from the runtime.** The decoded 1.5 runtime carries the editor protocol and the
+  hooks the editor used. HyperNeWS 1.4's editor and property stacks survive in full, and
+  HyperNeWS 3.0's PdB source shows the step between. A recreated editor is checked on the
+  machine against the real runtime, under the real `xnews`, not against a guess.
+  [GOALS.md §2](https://github.com/SimHacker/hyperlook/blob/main/GOALS.md#2-rebuild-the-stack-editor-if-the-source-stays-lost)
+  is the plan for that.
+- **Psiberified.** PSIBER's view of the server, every dictionary, stack and canvas a thing to
+  open, point at and drag, built into the editor so a stack and its PostScript are the same
+  object seen two ways.
+  [VISION.md: neoPSIBER, and HyperLook with PSIBER built in](https://github.com/SimHacker/hyperlook/blob/main/VISION.md#hyperlook-with-psiber-built-in-or-the-other-way-round).
+- **HyperTIESified.** HyperTIES's links that say where they go before you follow them, its
+  articles, previews and pie menus, as HyperLook objects; and its authoring, which was done in
+  nEmacs (`ties.ml`, `ties-2.ml` and `tiemacs.ps` in the `ties` tree), as an editor among HyperLook's
+  editors ([VISION.md: Many editors](https://github.com/SimHacker/hyperlook/blob/main/VISION.md#many-editors)).
+- **nEmacs.** UniPress Emacs with its NeWS interface ("NeMACS" in Don's 1988 mail, in
+  `PieMenus/Emacs/to.jag.txt`): windows drawn by `emacs.ps`, tab windows, pie menus, MLisp
+  talking PostScript to the server. It was the HyperTIES authoring environment, and it is the
+  workbench's own editor.
+
+The originals on this disk are the oracles. What the Funtime becomes in the browser runs on
+Noticias, checked against them ([MACHINE-ROOM.md](https://github.com/SimHacker/hyperlook/blob/main/MACHINE-ROOM.md)).
+
 ## Which system runs what
 
 OpenWindows 3.0 runs on SunOS 4: it is the OpenWindows of SunOS 4.1.3 (Solaris 1.1), the one
-already running on the emulated SS1. SunOS 4.1.1 and 4.1.2 (Solaris 1.0) came with OpenWindows
-2.0. Solaris 2.x has 3.1 and later.
+already running on the emulated SS1, and of 4.1.4 (Solaris 1.1.2, November 1994), the last
+SunOS 4 release. SunOS 4.1.1 and 4.1.2 (Solaris 1.0) came with OpenWindows 2.0. Solaris 2.x has
+3.1 and later.
+
+Both disks are SunOS 4.1.4: the last of the line, with the fixes of the 4.1.3 updates. Its
+`xnews` is the same file as 4.1.3's (sha1 `d8d027c0…`, built 26 September 1991), so what runs on
+the 4.1.3 disk now runs the same there. It still has the sun4c kernel, adds sun4m, and bundles
+`cc`. The 4.1.3 disk stays as it is, for the snapshots already published.
 
 | Software | Runs on | Says who |
 |---|---|---|
@@ -32,10 +68,10 @@ already running on the emulated SS1. SunOS 4.1.1 and 4.1.2 (Solaris 1.0) came wi
 | SimCity, HyperLook Edition (1992) | SunOS 4.1 and OpenWindows 3.0 | its `README` |
 
 So the lineage needs all three servers: GoodNeWS and PSIBER on NeWS 1.1, HyperNeWS 1.4 on
-OpenWindows 2.0, HyperLook 1.5 and SimCity on OpenWindows 3.0. They can share one SunOS 4.1.3
+OpenWindows 2.0, HyperLook 1.5 and SimCity on OpenWindows 3.0. They can share one SunOS 4.1.4
 disk: NeWS 1.1 in `/usr/NeWS`, OpenWindows 2.0 in `/usr/openwin2` (its `openwin` script takes
 `OPENWINHOME`), OpenWindows 3.0 in `/usr/openwin`. Each takes `/dev/fb`, so one runs at a time.
-If OpenWindows 2.0 misbehaves on 4.1.3, the SunOS 4.1.1 CD below has a sun4c kernel, so a 4.1.1
+If OpenWindows 2.0 misbehaves on 4.1.4, the SunOS 4.1.1 CD below has a sun4c kernel, so a 4.1.1
 disk is the fallback.
 
 ## Media
@@ -46,15 +82,27 @@ requests). Not yet in `sparc-fetch.sh`.
 
 | File | What | Bytes | sha1 |
 |---|---|---|---|
+| `../SunOS-4.1.4-SPARC.iso` | the SunOS 4.1.4 install CD, from https://dogemicrosystems.ca/pub/Sun/SunOS/SunOS%204.1.4%20SPARC%20(CD)/ (`sunos_4.1.4_install.iso`). A raw dump: 160,790 sectors of 2,352 bytes, each with its sync header | 378,178,080 | `061adff57b4b64cd607fd12840cfb5e6821493a2` |
+| `../SunOS-4.1.4-SPARC.cooked.iso` | the same, cut to the 2,048 data bytes of each sector, which `bsdtar` and MAME's CD-ROM read: kernels for sun4, sun4c and sun4m, all the categories of 4.1.3, OpenWindows 3.0 | 329,297,920 | `55f5fe20e1705266fc7ff4baff6f3d314d434ea9` |
 | `SunOS_4.1.1_1991.zip` (`CD/`) | the SunOS 4.1.1 CD, `SunOS_4.1.1.iso` (360,423,424 bytes, sha1 `2baa1bb97e67d80b4c95e6f05ebd8af7505ea13c`), with photos of the case and disc. Sun-3 and Sun-4 executables, kernels for sun3, sun3x, sun4 and sun4c, and OpenWindows 2.0: `OPENWINDOWS_USERS` (2,402 entries, `xnews` of 27 June 1990), `_DEMO`, `_FONTS`, `_PROGRAMMERS` | 115,929,420 | not recorded; the ISO's is |
 | `700-1603-10_NeWS_1.1.tar` (`sunDistributionTapes/`) | the NeWS 1.1 distribution tape, February 1988: `lib/NeWS/*.ps`, `libcps.a`, `cps`, `psh`, `psterm`, `nterm`, fonts. The servers are `news_server-mc68010` and `-mc68020`: Sun-2 and Sun-3 only | 16,386,048 | `0981442d455999dea063668e8c1843040cedf932` |
 | `700-1603-10_NeWS_1.1.jpg` | its label | 165,011 | `1e4521fe1e0c60d9382b5724773cfbccef3e3b95` |
 | `02_4.1.1_S4_tape2.tap` (`sunDistributionTapes/`) | SunOS 4.1.1 Sun-4, volume 2 (700-2721-10, 14 October 1990), in SIMH tape format: only `OpenWindows_Programmers` and the optional categories. Volume 1, with `OpenWindows_Users`, is not on Bitsavers; the CD has it | 16,623,388 | `2e17bf462278a61c822198af178e9fd4d5ef64ae` |
 
-Also on Bitsavers, not fetched: `01_700-2824-10.tap`, the OpenWindows 2 X11/NeWS **source**
-tape (42.6 MiB), and `01_700-2825-10.tap` and `01_700-2826-10.tap`, the XView and OLIT sources.
-`01_700-2737-10_tape1.tap` is another copy of SunOS 4.1 PSR A (700-2537-10), with no
-OpenWindows.
+The OpenWindows Version 2 source tapes, Sun SOURCE, "Compatible with the SunOS 4.x release",
+copyright 1989, 1990 Sun, the same directory:
+
+| File | What | Bytes | sha1 |
+|---|---|---|---|
+| `01_700-2824-10.tap` | **X11/NeWS**: one tar of 2,659 entries. `usr.bin/xnews/xnews/server/`: `nucleus/` (the PostScript interpreter: `main.c`, `shape.c`, `canvasdict.c`, `fontdict.c`, ...), `cscript/` (canvases, fonts), `folio/` (the outline font renderer), `X11/` (the X server inside, `Xinterp.c`, `Xcanvas.c`, `dix/`), 149 C files in all; `graphics/` (`dd`, `di`); `etc/NeWS/` (155 PostScript files, NDE and lite); `client/NeWS/` and `client/X11/`; fonts; man pages; `usr.lib/libwire`, `libcps`, `libX11`, `libXext`, `libXau`. No TNT | 44,720,844 | `d4f62f221674e91726ce71eb289ab198247799b5` |
+| `01_700-2825-10.tap` | **XView**: 1,594 entries, `lib/libxvin`, `lib/libxvol`, `clients/olwm`, examples, BDF fonts | 12,650,548 | `c76c50ddd9601cca22f970f79c5acc4d869a5c69` |
+| `01_700-2826-10.tap` | **OLIT**: 602 entries, `usr.lib/libXol`, `usr.lib/libXt`, and 222 files under `usr.bin/xnews` | 4,651,596 | `16afc75b1f235861a5fbd8a646e41c0556df2f6c` |
+
+`src2824/file01` is the X11/NeWS tar, split out of the tape. It is the source of the OpenWindows
+2.0 `xnews` on the 4.1.1 CD (27 June 1990), so the workbench can rebuild that server, read it
+beside NeWS 1.1's, and instrument it as an oracle for Noticias. Like the NeWS 1.1 source, it
+stays on the private disk. `01_700-2737-10_tape1.tap` is another copy of SunOS 4.1 PSR A
+(700-2537-10), with no OpenWindows.
 
 Already on the Mac:
 
@@ -73,7 +121,7 @@ Already on the Mac:
 
 - **NeWS 1.1 for SPARC.** The Bitsavers tape is 68k only. Don keeps a private disk image with the
   NeWS 1.1 source and a SPARC build; where it is, and which server is "the best NeWS 1.1", is the
-  first thing to settle. Rebuilt on the machine, it links SunOS 4.1.3's `libpixrect`, which knows
+  first thing to settle. Rebuilt on the machine, it links SunOS 4.1.4's `libpixrect`, which knows
   the SS1's cgthree.
 - **Sun Forth for SPARC**, the Unix-hosted Forthmacs with `wrapper.c`, `clink.f` and
   `save-forth`. HyperTIES needs it: its build loads the C objects into Forth and saves
@@ -122,7 +170,7 @@ git tree directly.
   SPARC build already has one.
 - A NeWS 1.1 server built on SunOS 4.0 with static `libpixrect` may not know the cgthree; the
   bwtwo is the safe first screen.
-- OpenWindows 2.0 was built for 4.1.1. On 4.1.3 the shared libraries should do, but that is to be
+- OpenWindows 2.0 was built for 4.1.1. On 4.1.4 the shared libraries should do, but that is to be
   checked.
 - Anything shipped as Sun-3 binaries (GoodNeWS, HyperTIES, the 68k Forth dictionary) has to be
   rebuilt, and the Forth dictionaries depend on finding Sun Forth for SPARC.
