@@ -7,8 +7,10 @@ import { Am7990 } from "./am7990.js";
 import { Sparc, type SparcBus } from "./cpu.js";
 import { Esp } from "./esp.js";
 import { I82072 } from "./i82072.js";
+import { SBUS_TO_CPU, type SbusCard, type SbusHost } from "./sbus.js";
 import type { ScsiTarget } from "./scsi.js";
-import { Z8530 } from "./z8530.js";
+import type { SerialDevice, SunKeyboard, SunMouse } from "./sunkbd.js";
+import { type SccChannel, Z8530 } from "./z8530.js";
 
 export interface Sun4cModel {
 	name: string;
@@ -34,6 +36,12 @@ export interface Sun4cOptions {
 	epoch?: number;
 	/** The SCSI targets by ID; the ESP is ID 7. */
 	scsi?: (ScsiTarget | null)[];
+	/** The cards in SBus slots 1 to 3. */
+	sbus?: (SbusCard | null)[];
+	/** On the keyboard SCC's channel A; without it the PROM reports no keyboard and uses ttya. */
+	keyboard?: SunKeyboard;
+	/** On the keyboard SCC's channel B. */
+	mouse?: SunMouse;
 }
 
 // Page table entry bits.
@@ -114,6 +122,9 @@ export class Sun4c implements SparcBus {
 	private dmaBusy = false;
 	readonly esp: Esp;
 	readonly lance: Am7990;
+	/** The cards in SBus slots 1 to 3. */
+	readonly sbus: (SbusCard | null)[] = [null, null, null];
+	private serial: { channel: SccChannel; dev: SerialDevice; busy: boolean }[] = [];
 
 	private nextTick = 0;
 	private readonly cyclesPerTick: number;
@@ -187,7 +198,47 @@ export class Sun4c implements SparcBus {
 		opts.scsi?.forEach((t, id) => {
 			if (id < 8) this.esp.targets[id] = t;
 		});
+		const host: SbusHost = {
+			now: () => this.cpu.cycles,
+			clock: this.model.clock,
+			at: (t, fn) => this.schedule(t, fn),
+			irq: () => this.updateIrq(),
+		};
+		opts.sbus?.forEach((card, slot) => {
+			if (slot < 3 && card) {
+				this.sbus[slot] = card;
+				card.attach(host);
+			}
+		});
+		if (opts.keyboard) {
+			const kbd = opts.keyboard;
+			this.scc0.a.port = { tx: (b) => kbd.receive(b) };
+			this.attachSerial(this.scc0.a, kbd);
+		}
+		if (opts.mouse) this.attachSerial(this.scc0.b, opts.mouse);
 		this.reset();
+	}
+
+	/** A device sending to an SCC channel, one character time (1200 baud, 10 bits) a byte. */
+	private attachSerial(channel: SccChannel, dev: SerialDevice): void {
+		const s = { channel, dev, busy: false };
+		this.serial.push(s);
+		dev.onQueue = () => this.serialPump(s);
+	}
+
+	private serialPump(s: { channel: SccChannel; dev: SerialDevice; busy: boolean }): void {
+		if (s.busy || !s.dev.queue.length) return;
+		s.busy = true;
+		this.schedule(this.cpu.cycles + this.model.clock / 120, () => {
+			s.busy = false;
+			const q = s.dev.queue;
+			if (!q.length) return;
+			// With the receiver off the byte is lost, as on the wire; with the FIFO full it waits.
+			if (!(s.channel.wr[3]! & 1)) q.shift();
+			else if (s.channel.receive(q[0]!)) q.shift();
+			if (q.length) this.serialPump(s);
+			else s.dev.drained?.();
+		});
 	}
 
 	/** Calls fn once the CPU has run to cycle t. */
@@ -235,6 +286,9 @@ export class Sun4c implements SparcBus {
 		this.scc0.reset();
 		this.scc1.reset();
 		this.fdc.reset();
+		for (const card of this.sbus) card?.reset();
+		for (const s of this.serial) s.busy = false;
+		for (const s of this.serial) this.serialPump(s);
 		this.nextTick = this.cpu.cycles + this.cyclesPerTick;
 		this.updateIrq();
 	}
@@ -292,6 +346,7 @@ export class Sun4c implements SparcBus {
 		if (this.fdc.irq) lines |= 1 << 11;
 		if (this.dmaIrq) lines |= 1 << 3;
 		if (this.lance.irq) lines |= 1 << 5;
+		for (const card of this.sbus) if (card?.irq) lines |= 1 << SBUS_TO_CPU[card.level]!;
 		this.cpu.irl = lines ? 31 - Math.clz32(lines) : 0;
 	}
 
@@ -596,7 +651,9 @@ export class Sun4c implements SparcBus {
 				break;
 		}
 		if (pa >= 0x0a000000) {
-			// SBus slots 0 to 2, all empty: a timeout.
+			// SBus slots 1 to 3; an empty one times out.
+			const card = this.sbus[(pa - 0x0a000000) >>> 25];
+			if (card) return card.read(pa & 0x1ffffff, mask);
 			this.cpu.mae = true;
 			return 0;
 		}
@@ -670,7 +727,9 @@ export class Sun4c implements SparcBus {
 				break;
 		}
 		if (pa >= 0x0a000000) {
-			this.cpu.mae = true;
+			const card = this.sbus[(pa - 0x0a000000) >>> 25];
+			if (card) card.write(pa & 0x1ffffff, data, mask);
+			else this.cpu.mae = true;
 			return;
 		}
 		this.buserr[2] = 0x120;

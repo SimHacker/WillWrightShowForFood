@@ -6,7 +6,8 @@ The first build is a hand-written interpreter tuned for V8. The Korz rungs come 
 against it, as for the PDP-7, the Apple ][ and the KA10.
 
 Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
-multi-user on the serial console. Nothing is in the page yet, and there is no frame buffer, keyboard or mouse.
+multi-user, on the serial console or on a bwtwo with a Type 5 keyboard and a mouse, and
+OpenWindows 3 runs on SunOS 4.1.3. Nothing is in the page yet.
 [Where it stands](#where-it-stands) has the details.
 
 ## Where it stands
@@ -32,6 +33,16 @@ read through a file descriptor. Writes to the disk stay in memory unless `--hd-w
   geometry guess for a raw image and its INQUIRY bytes.
 - **`am7990.ts`**: the LANCE, with its rings in memory through DVMA. Frames the machine sends go
   to a hook and nowhere else yet; nothing comes in.
+- **`sbus.ts`** and **`bwtwo.ts`**: the three SBus slots at `0x0a000000` in type 1 space (an
+  empty one times out) and the bwtwo, after MAME's `bwtwo.cpp`: its FCode PROM (`525-1081-01`,
+  from MAME's `bwtwo.zip` in the work directory), 1 MB of video memory, and the video control
+  block at `0x400010`, with control, status and the 72 Hz retrace interrupt on SBus level 5
+  (processor level 7) as Don's cgthree patch for MAME has them. MAME leaves the bwtwo's
+  registers unimplemented. Every video memory write marks its row, for the display to come.
+- **`sunkbd.ts`**: the Type 5 keyboard and the mouse on the keyboard SCC at 1200 baud, after
+  MAME's HLE devices: the self-test response `ff 04 7f`, the layout response `fe 21`, LEDs, make
+  and break codes, and the mouse's five-byte packets. It maps `KeyboardEvent.code` names and
+  characters to Type 5 scan codes.
 
 What it does:
 
@@ -61,10 +72,34 @@ What it does:
     --nvram $S/nvram/sun4_60/timekpr --when "login: " "root\r" --when "# " "uname -a\r"
   ```
   Solaris needed nothing beyond what SunOS 4.1.3 needed.
+- **The screen, the keyboard and the mouse** (`--fb bwtwo --kbd`): the PROM finds the
+  keyboard ("SPARCstation 1, Keyboard Present"), draws its console with the Sun logo on the
+  bwtwo, and takes typing at the `>` monitor and the `ok` prompt. SunOS 4.1.3 probes
+  `bwtwo0 at SBus slot 1 0x0 pri 7`, keeps its console on the screen and comes up to
+  `ss1 login:` there, where `root` logs in. The screen console has its own getty, so the double
+  prompts of `ttya` do not arise.
 
-Not built: the frame buffers, the keyboard and mouse, audio (its registers read as nothing),
-the network beyond the chip, the SBus card PROMs, Solaris 2.2 (the disk has 2.1), and the
-comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
+  ![SunOS 4.1.3 booting on the bwtwo](sparcstation/sunos413-bwtwo-boot.png)
+
+  `/usr/openwin/bin/openwin` starts OpenWindows 3 (`xnews`) with the console `cmdtool`, File
+  Manager and the Help Viewer, up within 70 emulated seconds. Moved by the emulated mouse onto
+  Help Viewer's Next Page button and clicked, it turns to page 2 of 45:
+
+  ![OpenWindows 3 on the bwtwo, after a click on Next Page](sparcstation/openwin3-bwtwo.png)
+
+  The window system accelerates the pointer by 2 even at a pixel every 8 ms, so a scripted
+  move lands at twice its distance; `xset m 1 1` turns that off. The harness takes
+  `--keys-at S TEXT` (with `{stop-a}` and `{KeyName}`), `--mouse-at S DX DY`,
+  `--mouse-fast-at`, `--click-at S BUTTON`, and writes the screen as a PNG with `--png-at S
+  FILE` and `--png FILE`:
+  ```sh
+  node scripts/sparc-prom.mjs --seconds 280 --fb bwtwo --kbd --keys-at 165 "root\r" \
+    --keys-at 172 "(sleep 50; /usr/openwin/bin/xset -display unix:0 m 1 1) & /usr/openwin/bin/openwin\r" \
+    --mouse-fast-at 250 -1500 -1000 --mouse-at 255 1091 88 --click-at 266 0 --png /tmp/ow.png
+  ```
+
+Not built: the cgthree and the GX, audio (its registers read as nothing), the network beyond
+the chip, Solaris 2.2 (the disk has 2.1), and the comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
 calls for. So far the CPU is checked by the unit tests in `src/sparc/sparc.test.ts` and by
 booting.
 

@@ -1,11 +1,13 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { Am7990 } from "./am7990.js";
+import { Bwtwo } from "./bwtwo.js";
 import { Sparc, TT, type SparcBus } from "./cpu.js";
 import { disasm } from "./disasm.js";
 import { Esp, I_BUS, I_DISCONNECT, I_FUNCTION, DATA_IN, STATUS } from "./esp.js";
 import { MemoryBlocks, ScsiDisk, guessGeometry } from "./scsi.js";
 import { PTE_VALID, PTE_WRITE, SS1, Sun4c } from "./sun4c.js";
+import { SHIFT, SunKeyboard, SunMouse, keyForChar } from "./sunkbd.js";
 
 // Instruction encoders.
 const f3 = (op: number, rd: number, op3: number, rs1: number, simm: number): number =>
@@ -303,4 +305,53 @@ test("LANCE: initialization, a transmitted frame, and loopback into the receive 
 	assert.ok(lance.receive(frame));
 	assert.equal(mem[(rx >>> 1) + 1]! & 0x8300, 0x0300, "STP and ENP, owned by the host");
 	assert.equal(mem[(rx >>> 1) + 3], 64);
+});
+
+test("keyboard: the self-test response, the layout, make and break codes", () => {
+	const kbd = new SunKeyboard();
+	kbd.receive(0x01);
+	assert.deepEqual(kbd.queue.splice(0), [0xff, 0x04, 0x7f]);
+	kbd.receive(0x0f);
+	assert.deepEqual(kbd.queue.splice(0), [0xfe, 0x21]);
+	kbd.receive(0x0e);
+	kbd.receive(0x09);
+	assert.equal(kbd.leds, 0x09);
+	kbd.keyDown(SHIFT);
+	kbd.keyDown(0x4d);
+	kbd.keyUp(0x4d);
+	kbd.keyUp(SHIFT);
+	assert.deepEqual(kbd.queue.splice(0), [0x63, 0x4d, 0xcd, 0xe3, 0x7f]);
+	assert.deepEqual(keyForChar("A"), { code: 0x4d, shift: true, control: false });
+	assert.deepEqual(keyForChar("\x03"), { code: 0x66, shift: false, control: true });
+});
+
+test("mouse: five-byte packets, buttons active low, y up, deltas split over the two pairs", () => {
+	const mouse = new SunMouse();
+	mouse.move(200, 10);
+	assert.deepEqual(mouse.queue.splice(0), [0x87, 127, -10 & 0xff, 73, 0]);
+	mouse.button(0, true);
+	assert.deepEqual(mouse.queue.splice(0), [0x83, 0, 0, 0, 0]);
+	mouse.drained();
+	assert.equal(mouse.queue.length, 0);
+});
+
+test("bwtwo: PROM, video memory, and the retrace interrupt on SBus slot 1", () => {
+	const prom = new Uint8Array(0x8000);
+	prom.set([0xfd, 0x00, 0x12, 0x34]);
+	const fb = new Bwtwo(prom);
+	// The PROM is "ba ." with a nop in its delay slot.
+	const m = new Sun4c({ rom: Uint8Array.of(0x10, 0x80, 0, 0, 0x01, 0, 0, 0), sbus: [fb] });
+	assert.equal(m.type1Read(0x0a000000, -1) >>> 0, 0xfd001234);
+	m.type1Write(0x0a800000 + 144, 0x80000000 | 0, -1);
+	assert.equal(fb.vram[36]! >>> 0, 0x80000000);
+	assert.equal(fb.dirty[1], 1);
+	assert.equal(m.type1Read(0x0c000000, -1), 0);
+	assert.ok(m.cpu.mae, "an empty slot times out");
+	m.cpu.mae = false;
+	m.type1Write(0x0a400010, 0x80000000 | 0, 0xff000000 | 0);
+	m.run(SS1.clock / 60);
+	assert.ok(fb.irq);
+	assert.equal(m.cpu.irl, 7);
+	m.type1Write(0x0a400010, 0x00800000, 0x00ff0000);
+	assert.ok(!fb.irq);
 });

@@ -5,6 +5,9 @@
 //                               [--type TEXT] [--rom PATH] [--nvram PATH] [--ram MB]
 //                               [--hd PATH|none] [--hd-write] [--scsi-log]
 //                               [--when PATTERN TEXT]... [--dis ADDR:N] [--tail N --tail-from S]
+//                               [--fb bwtwo] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
+//                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
+//                               [--click-at S BUTTON]... [--png FILE]
 //
 // --type and --when text may hold \r and {break}, a BREAK on ttya (the serial console's L1-A).
 //
@@ -13,9 +16,13 @@
 // on SCSI target 3 defaults to disks/sunos413.hd there; its writes are kept in memory and
 // dropped at exit unless --hd-write is given.
 
-import { readFileSync, existsSync, writeSync, openSync, closeSync, readSync, fstatSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readFileSync, existsSync, writeSync, writeFileSync, openSync, closeSync, readSync, fstatSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { crc32, deflateSync } from "node:zlib";
+import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js";
+import { CONTROL, SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "../dist/sparc/sunkbd.js";
 import { Sun4c, SS1 } from "../dist/sparc/sun4c.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { disasm } from "../dist/sparc/disasm.js";
@@ -78,6 +85,15 @@ if (hdPath !== "none" && existsSync(hdPath)) {
 		: disk;
 }
 
+// --fb bwtwo puts a bwtwo in SBus slot 1, with its FCode PROM from roms/bwtwo.zip.
+const fbName = opt("--fb", null);
+let fb = null;
+if (fbName === "bwtwo") fb = new Bwtwo(execFileSync("unzip", ["-p", join(W, "roms/bwtwo.zip"), "bw2_525-1081-01.bin"]));
+else if (fbName) throw new Error(`unknown --fb ${fbName}`);
+// --kbd attaches a Type 5 keyboard and a mouse; with a frame buffer the PROM then uses the screen.
+const kbd = args.includes("--kbd") ? new SunKeyboard() : null;
+const mouse = kbd ? new SunMouse() : null;
+
 const m = new Sun4c({
 	model: SS1,
 	rom: readFileSync(romPath),
@@ -85,7 +101,119 @@ const m = new Sun4c({
 	ramMB: Number(opt("--ram", "16")),
 	epoch: Date.UTC(1992, 0, 1) / 1000,
 	scsi,
+	sbus: [fb],
+	keyboard: kbd ?? undefined,
+	mouse: mouse ?? undefined,
 });
+
+/** The bwtwo's screen as a 1-bit grayscale PNG. */
+function writePng(file) {
+	const raw = Buffer.alloc(BW2_HEIGHT * (BW2_STRIDE + 1));
+	for (let y = 0; y < BW2_HEIGHT; y++) {
+		const row = y * (BW2_STRIDE + 1);
+		for (let x = 0; x < BW2_STRIDE; x++) {
+			const off = y * BW2_STRIDE + x;
+			raw[row + 1 + x] = ~(fb.vram[off >> 2] >>> (24 - (off & 3) * 8)) & 0xff;
+		}
+	}
+	const chunk = (type, data) => {
+		const len = Buffer.alloc(4);
+		len.writeUInt32BE(data.length);
+		const td = Buffer.concat([Buffer.from(type), data]);
+		const crc = Buffer.alloc(4);
+		crc.writeUInt32BE(crc32(td));
+		return Buffer.concat([len, td, crc]);
+	};
+	const ihdr = Buffer.alloc(13);
+	ihdr.writeUInt32BE(BW2_WIDTH, 0);
+	ihdr.writeUInt32BE(BW2_HEIGHT, 4);
+	ihdr[8] = 1;
+	ihdr[9] = 0;
+	writeFileSync(
+		file,
+		Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]),
+	);
+	process.stderr.write(`[screen at ${(m.cpu.cycles / SS1.clock).toFixed(1)} s: ${file}]\n`);
+}
+
+// --png-at S FILE (repeatable): the screen at S emulated seconds. --png FILE: at the end.
+const pngAt = [];
+for (let i = 0; i < args.length; i++) if (args[i] === "--png-at") pngAt.push([Number(args[i + 1]) * SS1.clock, args[i + 2]]);
+pngAt.sort((a, b) => a[0] - b[0]);
+const pngEnd = opt("--png", null);
+
+// --keys-at S TEXT (repeatable): type TEXT on the keyboard from S emulated seconds, a key every
+// 30 ms. {stop-a} is L1-A, the abort; {Name} presses the key with that KeyboardEvent.code.
+const keysAt = [];
+for (let i = 0; i < args.length; i++) if (args[i] === "--keys-at") keysAt.push([Number(args[i + 1]) * SS1.clock, args[i + 2]]);
+keysAt.sort((a, b) => a[0] - b[0]);
+const keyEvents = [];
+function typeKeys(text) {
+	for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{[A-Za-z0-9-]+\})/)) {
+		if (part === "{stop-a}") keyEvents.push([0x01, true], [0x4d, true], [0x4d, false], [0x01, false]);
+		else if (/^\{\w+\}$/.test(part)) {
+			const code = TYPE5_CODES[part.slice(1, -1)];
+			if (code !== undefined) keyEvents.push([code, true], [code, false]);
+		} else
+			for (const ch of part) {
+				const k = keyForChar(ch);
+				if (!k) continue;
+				if (k.shift) keyEvents.push([SHIFT, true]);
+				if (k.control) keyEvents.push([CONTROL, true]);
+				keyEvents.push([k.code, true], [k.code, false]);
+				if (k.control) keyEvents.push([CONTROL, false]);
+				if (k.shift) keyEvents.push([SHIFT, false]);
+			}
+	}
+}
+// --mouse-at S DX DY (repeatable): move the mouse by DX, DY pixels (y down) from S seconds, a
+// pixel each 8 ms, slow enough that the window system does not accelerate it; --mouse-fast-at
+// moves 4 pixels each 10 ms, accelerated, for sending the pointer to a corner.
+// --click-at S BUTTON: press and release button 0 (left), 1 or 2 at S seconds.
+const mouseAt = [];
+for (let i = 0; i < args.length; i++) {
+	if (args[i] === "--mouse-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "move", Number(args[i + 2]), Number(args[i + 3]), 1]);
+	if (args[i] === "--mouse-fast-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "move", Number(args[i + 2]), Number(args[i + 3]), 4]);
+	if (args[i] === "--click-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "click", Number(args[i + 2])]);
+}
+mouseAt.sort((a, b) => a[0] - b[0]);
+const mouseSteps = [];
+let nextMouse = 0;
+function pumpMouse() {
+	while (mouseAt.length && cpu.cycles >= mouseAt[0][0]) {
+		const [, kind, a, b, px] = mouseAt.shift();
+		if (kind === "click") mouseSteps.push(["down", a], ["up", a]);
+		else {
+			const n = Math.max(1, Math.ceil(Math.max(Math.abs(a), Math.abs(b)) / px));
+			let x = 0;
+			let y = 0;
+			for (let k = 1; k <= n; k++) {
+				const nx = Math.round((a * k) / n);
+				const ny = Math.round((b * k) / n);
+				mouseSteps.push(["move", nx - x, ny - y, px]);
+				x = nx;
+				y = ny;
+			}
+		}
+	}
+	if (!mouseSteps.length || cpu.cycles < nextMouse) return;
+	const [kind, a, b, px] = mouseSteps.shift();
+	if (kind === "move") mouse.move(a, b);
+	else mouse.button(a, kind === "down");
+	nextMouse = cpu.cycles + SS1.clock * (kind !== "move" ? 0.1 : px > 1 ? 0.01 : 0.008);
+}
+
+let nextKey = 0;
+function pumpKeys() {
+	if (mouse) pumpMouse();
+	while (keysAt.length && cpu.cycles >= keysAt[0][0]) typeKeys(keysAt.shift()[1]);
+	while (pngAt.length && cpu.cycles >= pngAt[0][0]) writePng(pngAt.shift()[1]);
+	if (!keyEvents.length || cpu.cycles < nextKey || kbd.queue.length) return;
+	const [code, down] = keyEvents.shift();
+	if (down) kbd.keyDown(code);
+	else kbd.keyUp(code);
+	nextKey = cpu.cycles + SS1.clock * 0.015;
+}
 m.scc1.txCycles = 40;
 
 let out = "";
@@ -201,6 +329,7 @@ function step() {
 		m.run(slice);
 	}
 	checkWhen();
+	if (kbd || pngAt.length) pumpKeys();
 	if (input[0] === -1) {
 		input.shift();
 		const a = m.scc1.a;
@@ -217,6 +346,7 @@ function report(why) {
 			`tbr ${(cpu.tbr >>> 0).toString(16)} last trap ${cpu.lastTrap.toString(16)}]\n`,
 	);
 	if (fd >= 0) closeSync(fd);
+	if (pngEnd && fb) writePng(pngEnd);
 	for (const [s, n] of io) process.stderr.write(`${s}${n > 1 ? ` x${n}` : ""}\n`);
 	// --dis ADDR:N disassembles N words of supervisor memory at ADDR (hex).
 	for (let i = 0; i < args.length; i++) {
