@@ -1,7 +1,7 @@
 # The NeWS workbench: Don's SunOS 4.1 programming environment
 
-One public disk for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), beside the
-plain SunOS 4.1.3 and Solaris 2.1 installs. The sources stay off it, on a disk of their own:
+One public disk for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), SunOS 4.1.4,
+the last of that line. The sources stay off it, on a disk of their own:
 
 - **The public disk:** SunOS 4.1.4 with NeMACS, the NeWS 1.1 SPARC runtime, OpenWindows 2.0
   and OpenWindows 3.0, Don's NeWS extensions (pie menus, tab windows), PSIBER, the HyperLook
@@ -115,10 +115,12 @@ already running on the emulated SS1, and of 4.1.4 (Solaris 1.1.2, November 1994)
 SunOS 4 release. SunOS 4.1.1 and 4.1.2 (Solaris 1.0) came with OpenWindows 2.0. Solaris 2.x has
 3.1 and later.
 
-Both disks are SunOS 4.1.4: the last of the line, with the fixes of the 4.1.3 updates. Its
-`xnews` is the same file as 4.1.3's (sha1 `d8d027c0…`, built 26 September 1991), so what runs on
-the 4.1.3 disk now runs the same there. It still has the sun4c kernel, adds sun4m, and bundles
-`cc`. The 4.1.3 disk stays as it is, for the snapshots already published.
+The public disk is SunOS 4.1.4, the last of the line, with the fixes of the 4.1.3 updates. Its
+`xnews` is the same file as the 4.1.3 disk's (sha1 `d8d027c0…`, built 26 September 1991), so
+what runs on that older image runs the same here. It still has the sun4c kernel, adds sun4m,
+and bundles `cc`. `disks/sunos413.hd` is the image the published snapshots were taken from,
+SimCity included. It is kept so those snapshots still boot. It is not a second workbench, and
+the page has not been switched to 4.1.4 yet. Solaris 2.1 stays a cartridge to play with.
 
 | Software | Runs on | Says who |
 |---|---|---|
