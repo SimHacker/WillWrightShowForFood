@@ -18,6 +18,8 @@ export interface SbusCard {
 	readonly irq: boolean;
 	attach(host: SbusHost): void;
 	reset(): void;
+	/** Reschedules the card's own timers after the board drops its event queue. */
+	resume?(): void;
 	/** A word read at a byte offset in the slot, word aligned; mask selects the byte lanes. */
 	read(offset: number, mask: number): number;
 	write(offset: number, data: number, mask: number): void;

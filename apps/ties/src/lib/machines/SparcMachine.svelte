@@ -66,6 +66,7 @@
 				prom: url('roms/sun4_300/ss1v29.rom'),
 				nvram: url(files.nvram),
 				fcode: url(FCODE[fbName]),
+				snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : '',
 				canvas: off
 			},
 			[off]
@@ -168,8 +169,12 @@
 		</select>
 	</div>
 	<p class="hint">
-		{captured ? 'Esc gives the mouse and keyboard back.' : 'Click the screen to use the keyboard and mouse.'} Log in as
-		<code>root</code> with no password, then type <code>/usr/openwin/bin/openwin</code> for OpenWindows.
+		{captured ? 'Esc gives the mouse and keyboard back.' : 'Click the screen to use the keyboard and mouse.'}
+		{#if entry.runs?.snapshot}
+			The desktop is already up.
+		{:else}
+			Log in as <code>root</code> with no password, then type <code>/usr/openwin/bin/openwin</code> for OpenWindows.
+		{/if}
 	</p>
 	<details>
 		<summary>Serial port A (ttya)</summary>

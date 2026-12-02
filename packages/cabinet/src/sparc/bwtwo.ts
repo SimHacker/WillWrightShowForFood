@@ -38,6 +38,10 @@ export class Bwtwo implements SbusCard {
 		this.fbc.reset();
 	}
 
+	resume(): void {
+		this.fbc.resume();
+	}
+
 	read(offset: number, mask: number): number {
 		if (offset < 0x8000) return this.prom[offset >>> 2]!;
 		if (offset >= 0x800000 && offset < 0x900000) return this.vram[(offset - 0x800000) >>> 2]!;

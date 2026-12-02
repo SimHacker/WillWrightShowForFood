@@ -12,11 +12,13 @@
 // SS1's pace after, since the window system times key repeat and double clicks by the machine's
 // clock.
 //
-// In: { type: 'start', system, fb, ram, disk, prom, nvram, fcode, canvas }, { type: 'key', code,
+// A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
+//
+// In: { type: 'start', system, fb, ram, disk, prom, nvram, fcode, snapshot, canvas }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy }, { type: 'button', n, down },
 // { type: 'speed', rate, auto }.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, error ({ message }).
-import { Bwtwo, Cgthree, SS1, ScsiDisk, SunKeyboard, SunMouse, Sun4c } from '@wwsff/cabinet/sparc';
+import { Bwtwo, Cgthree, SS1, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip } from '@wwsff/cabinet/sparc';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
@@ -80,6 +82,17 @@ class RangeDisk {
 		if (lba + count > this.blocks) return false;
 		for (let i = 0; i < count; i++) this.written.set(lba + i, data.slice(i * 512, (i + 1) * 512));
 		return true;
+	}
+
+	/** The blocks written since the image, for a snapshot. */
+	writtenBlocks() {
+		return this.written;
+	}
+
+	/** Replaces those blocks. Each is copied, so the snapshot's buffer stays as it was. */
+	setWrittenBlocks(blocks) {
+		this.written.clear();
+		for (const [lba, b] of blocks) this.written.set(lba, b.slice());
 	}
 }
 
@@ -245,8 +258,14 @@ async function boot(start) {
 		keyboard: kbd,
 		mouse
 	});
-	m.scc1.txCycles = 40;
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
+	if (start.snapshot) {
+		post({ type: 'phase', text: 'Loading the saved machine' });
+		await loadSun4cZip(m, await bytesOf(start.snapshot));
+	}
+	// Shorter than a real character, so the serial console's text arrives promptly. Set after a
+	// snapshot load, which puts the saved character time back.
+	m.scc1.txCycles = 40;
 	setRate(rate);
 	post({ type: 'phase', text: '' });
 	loop();

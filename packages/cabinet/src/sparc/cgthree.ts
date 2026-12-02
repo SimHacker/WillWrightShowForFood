@@ -38,6 +38,10 @@ export class Cgthree implements SbusCard {
 		this.fbc.reset();
 	}
 
+	resume(): void {
+		this.fbc.resume();
+	}
+
 	private vramOffset(offset: number): number {
 		if (offset >= 0x800000 && offset < 0x900000) return offset - 0x800000;
 		if (offset >= 0xbff800 && offset < 0xcff800) return offset - 0xbff800;

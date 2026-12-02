@@ -13,6 +13,8 @@ const STAT_INTR = 0x80;
 export class VideoControl {
 	readonly regs = new Uint8Array(16);
 	irq = false;
+	/** The cycle the next retrace is due. */
+	due = 0;
 	private host: SbusHost | null = null;
 	private frame = 0;
 
@@ -25,19 +27,32 @@ export class VideoControl {
 	reset(): void {
 		this.regs.fill(0);
 		this.setIrq(false);
+		if (!this.host) return;
+		this.frame++;
+		this.scheduleAt(this.host.now() + this.host.clock / this.refreshHz);
+	}
+
+	/** The board dropped its event queue: the next retrace stays at `due`, and the registers stay. */
+	resume(): void {
+		if (!this.host) return;
+		this.frame++;
+		this.scheduleAt(this.due);
+	}
+
+	private scheduleAt(at: number): void {
 		const host = this.host;
 		if (!host) return;
-		const frame = ++this.frame;
-		const period = host.clock / this.refreshHz;
+		const frame = this.frame;
+		this.due = at;
 		const vblank = (): void => {
 			if (frame !== this.frame) return;
 			if (this.regs[CTRL]! & CTRL_IENAB) {
 				this.regs[STATUS]! |= STAT_INTR;
 				this.setIrq(true);
 			}
-			host.at(host.now() + period, vblank);
+			this.scheduleAt(host.now() + host.clock / this.refreshHz);
 		};
-		host.at(host.now() + period, vblank);
+		host.at(at, vblank);
 	}
 
 	read(r: number): number {

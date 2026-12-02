@@ -295,4 +295,69 @@ export class Z8530 {
 		if (byteAddr & 2) ch.writeData(v);
 		else ch.writeControl(v);
 	}
+
+	/** Both channels, for a snapshot. The port hooks are not part of it. */
+	state(): SccState {
+		return { wr2: this.wr2, wr9: this.wr9, txCycles: this.txCycles, irq: this.irq, a: channelState(this.a), b: channelState(this.b) };
+	}
+
+	/** Puts back what `state` saved. */
+	setState(s: SccState): void {
+		this.wr2 = s.wr2;
+		this.wr9 = s.wr9;
+		this.txCycles = s.txCycles;
+		this.irq = s.irq;
+		setChannel(this.a, s.a);
+		setChannel(this.b, s.b);
+	}
+}
+
+/** One channel as a snapshot saves it. */
+export interface SccChannelState {
+	wr: number[];
+	ptr: number;
+	rx: number[];
+	txEmpty: boolean;
+	allSent: boolean;
+	txDone: number;
+	txByte: number;
+	ip: number;
+	rxFirstArmed: boolean;
+	dcd: boolean;
+	cts: boolean;
+	brk: boolean;
+	latched: number;
+}
+
+/** Both channels as a snapshot saves them. */
+export interface SccState {
+	wr2: number;
+	wr9: number;
+	txCycles: number;
+	irq: boolean;
+	a: SccChannelState;
+	b: SccChannelState;
+}
+
+function channelState(c: SccChannel): SccChannelState {
+	return {
+		wr: [...c.wr], ptr: c.ptr, rx: [...c.rx], txEmpty: c.txEmpty, allSent: c.allSent, txDone: c.txDone,
+		txByte: c.txByte, ip: c.ip, rxFirstArmed: c.rxFirstArmed, dcd: c.dcd, cts: c.cts, brk: c.brk, latched: c.latched,
+	};
+}
+
+function setChannel(c: SccChannel, s: SccChannelState): void {
+	c.wr.set(s.wr);
+	c.ptr = s.ptr;
+	c.rx = [...s.rx];
+	c.txEmpty = s.txEmpty;
+	c.allSent = s.allSent;
+	c.txDone = s.txDone;
+	c.txByte = s.txByte;
+	c.ip = s.ip;
+	c.rxFirstArmed = s.rxFirstArmed;
+	c.dcd = s.dcd;
+	c.cts = s.cts;
+	c.brk = s.brk;
+	c.latched = s.latched;
 }

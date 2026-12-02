@@ -324,4 +324,46 @@ export class Am7990 {
 		this.update();
 		return true;
 	}
+
+	/** The registers and the rings, for a snapshot. */
+	state(): LanceState {
+		return {
+			csr: [...this.csr], rap: this.rap, mode: this.mode, idon: this.idon, mac: [...this.mac], ladrf: [...this.ladrf],
+			rxBase: this.rxBase, txBase: this.txBase, rxMask: this.rxMask, txMask: this.txMask, rxPos: this.rxPos, txPos: this.txPos, irq: this.irq,
+		};
+	}
+
+	/** Puts back what `state` saved, without touching the interrupt hook. */
+	setState(s: LanceState): void {
+		this.csr = [...s.csr];
+		this.rap = s.rap;
+		this.mode = s.mode;
+		this.idon = s.idon;
+		this.mac.set(s.mac);
+		this.ladrf = [...s.ladrf];
+		this.rxBase = s.rxBase;
+		this.txBase = s.txBase;
+		this.rxMask = s.rxMask;
+		this.txMask = s.txMask;
+		this.rxPos = s.rxPos;
+		this.txPos = s.txPos;
+		this.irq = s.irq;
+	}
+}
+
+/** What `Am7990.state` saves. */
+export interface LanceState {
+	csr: number[];
+	rap: number;
+	mode: number;
+	idon: boolean;
+	mac: number[];
+	ladrf: number[];
+	rxBase: number;
+	txBase: number;
+	rxMask: number;
+	txMask: number;
+	rxPos: number;
+	txPos: number;
+	irq: boolean;
 }

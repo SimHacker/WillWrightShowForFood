@@ -4,7 +4,7 @@
 // its end in one pass, stopping only to wait for DMA, and its interrupt arrives after the time
 // its bytes would have taken.
 
-import { cdbLength, type ScsiResult, type ScsiTarget } from "./scsi.js";
+import { cdbLength, CHECK_CONDITION, GOOD, ScsiDisk, type ScsiResult, type ScsiTarget } from "./scsi.js";
 
 // Status register.
 const S_GROSS_ERROR = 0x40;
@@ -193,6 +193,55 @@ export class Link {
 			this.phase = MSG_OUT;
 		}
 	}
+
+	/** This connection, for a snapshot. `target` is its index on the bus. */
+	save(target: number): LinkSaved {
+		return {
+			target, phase: this.phase, free: this.free, lun: this.lun, identified: this.identified, cdb: [...this.cdb],
+			status: this.result ? this.result.status : null, dataIn: this.dataIn ? this.dataIn.slice() : null,
+			dataOut: this.dataOut ? this.dataOut.slice() : null, pos: this.pos, msgIn: [...this.msgIn], msgPos: this.msgPos,
+			resume: this.resume, ackHeld: this.ackHeld,
+		};
+	}
+
+	/** Puts back what `save` returned. `onData` completes a data-out that was still open. */
+	restore(s: LinkSaved, onData?: (data: Uint8Array) => number): void {
+		this.phase = s.phase;
+		this.free = s.free;
+		this.lun = s.lun;
+		this.identified = s.identified;
+		this.cdb = [...s.cdb];
+		this.dataIn = s.dataIn ? s.dataIn.slice() : null;
+		this.dataOut = s.dataOut ? s.dataOut.slice() : null;
+		this.pos = s.pos;
+		this.msgIn = [...s.msgIn];
+		this.msgPos = s.msgPos;
+		this.resume = s.resume;
+		this.ackHeld = s.ackHeld;
+		const result: ScsiResult | null = s.status === null ? null : { status: s.status };
+		if (result && this.dataIn) result.dataIn = this.dataIn;
+		if (result && this.dataOut) result.dataOut = this.dataOut.length;
+		if (result && onData) result.onData = onData;
+		this.result = result;
+	}
+}
+
+/** One SCSI connection as a snapshot saves it. The data buffers are the bytes still in the transfer. */
+export interface LinkSaved {
+	target: number;
+	phase: number;
+	free: boolean;
+	lun: number;
+	identified: boolean;
+	cdb: number[];
+	status: number | null;
+	dataIn: Uint8Array | null;
+	dataOut: Uint8Array | null;
+	pos: number;
+	msgIn: number[];
+	msgPos: number;
+	resume: number;
+	ackHeld: boolean;
 }
 
 export interface EspHost {
@@ -238,6 +287,8 @@ export class Esp {
 	/** When the ESP's current work is done, in CPU cycles. */
 	private t = 0;
 	private timerGen = 0;
+	/** The one live timer, if its generation is still `timerGen`. */
+	private armed: { t: number; gen: number; op: "step" | "finish"; bits: number } | null = null;
 	private stepping = false;
 	private again = false;
 
@@ -257,6 +308,7 @@ export class Esp {
 		this.setIrq(false);
 		this.state = St.IDLE;
 		this.timerGen++;
+		this.armed = null;
 		this.dmaDir = DmaDir.NONE;
 		this.checkDrq();
 		this.tcount = 0;
@@ -508,10 +560,7 @@ export class Esp {
 	/** Waits n clocks, scaled by the clock conversion factor as MAME's delay() is, then steps. */
 	private delay(n: number): void {
 		this.t += n * (this.clockConv || 8) * this.cyclesPerClock;
-		const gen = ++this.timerGen;
-		this.host.at(this.t, () => {
-			if (gen === this.timerGen) this.step(true);
-		});
+		this.arm(this.t, ++this.timerGen, "step", 0);
 	}
 
 	/** Ends a command: the interrupt bits arrive when the bytes are done. */
@@ -524,11 +573,23 @@ export class Esp {
 			this.checkIrq();
 		};
 		if (this.t <= this.host.now()) apply();
+		else this.arm(this.t, ++this.timerGen, "finish", bits);
+	}
+
+	/** Remembers the timer and schedules it. A timer from an older generation does nothing. */
+	private arm(t: number, gen: number, op: "step" | "finish", bits: number): void {
+		this.armed = { t, gen, op, bits };
+		this.host.at(t, () => this.fire(gen));
+	}
+
+	private fire(gen: number): void {
+		const a = this.armed;
+		if (!a || gen !== this.timerGen) return;
+		this.armed = null;
+		if (a.op === "step") this.step(true);
 		else {
-			const gen = ++this.timerGen;
-			this.host.at(this.t, () => {
-				if (gen === this.timerGen) apply();
-			});
+			this.istatus |= a.bits;
+			this.checkIrq();
 		}
 	}
 
@@ -757,4 +818,114 @@ export class Esp {
 			}
 		}
 	}
+
+	/** The controller, for a snapshot, including a transfer still in progress. */
+	saveState(): EspSaved {
+		let link: LinkSaved | null = null;
+		if (this.link) {
+			const target = this.targets.indexOf(this.link.target);
+			if (target < 0) throw new Error("the ESP's target is not on its bus");
+			link = this.link.save(target);
+		}
+		const armed = this.armed && this.armed.gen === this.timerGen ? this.armed : null;
+		return {
+			cyclesPerClock: this.cyclesPerClock, byteClocks: this.byteClocks, fifo: [...this.fifo], command: [...this.command],
+			commandPos: this.commandPos, tcount: this.tcount, tcounter: this.tcounter, status: this.status, istatus: this.istatus,
+			seq: this.seq, config: this.config, busId: this.busId, selectTimeout: this.selectTimeout, syncPeriod: this.syncPeriod,
+			syncOffset: this.syncOffset, clockConv: this.clockConv, mode: this.mode, dmaCommand: this.dmaCommand, dmaDir: this.dmaDir,
+			drqLine: this.drqLine, irq: this.irq, atn: this.atn, xfrPhase: this.xfrPhase, state: this.state, t: this.t,
+			timerGen: this.timerGen, stepping: this.stepping, again: this.again, armed, link,
+		};
+	}
+
+	/** Puts back what `saveState` returned. The board rearms the timer after it drops its event queue. */
+	loadState(s: EspSaved): void {
+		if (s.stepping || s.again) throw new Error("the snapshot was taken inside an ESP step");
+		const target = s.link ? this.targets[s.link.target] : null;
+		if (s.link && !target) throw new Error(`the snapshot has a transfer on SCSI target ${s.link.target}, which has no device`);
+		this.cyclesPerClock = s.cyclesPerClock;
+		this.byteClocks = s.byteClocks;
+		this.fifo = [...s.fifo];
+		this.command = [s.command[0] ?? 0, s.command[1] ?? 0];
+		this.commandPos = s.commandPos;
+		this.tcount = s.tcount;
+		this.tcounter = s.tcounter;
+		this.status = s.status;
+		this.istatus = s.istatus;
+		this.seq = s.seq;
+		this.config = s.config;
+		this.busId = s.busId;
+		this.selectTimeout = s.selectTimeout;
+		this.syncPeriod = s.syncPeriod;
+		this.syncOffset = s.syncOffset;
+		this.clockConv = s.clockConv;
+		this.mode = s.mode;
+		this.dmaCommand = s.dmaCommand;
+		this.dmaDir = s.dmaDir;
+		this.drqLine = s.drqLine;
+		this.irq = s.irq;
+		this.atn = s.atn;
+		this.xfrPhase = s.xfrPhase;
+		this.state = s.state;
+		this.t = s.t;
+		this.timerGen = s.timerGen;
+		this.stepping = false;
+		this.again = false;
+		this.armed = s.armed;
+		if (s.link && target) {
+			const link = new Link(target, false);
+			link.restore(s.link, dataOutDone(target, s.link.cdb));
+			this.link = link;
+		} else this.link = null;
+	}
+
+	/** Schedules the saved timer again. */
+	rearm(): void {
+		const a = this.armed;
+		if (!a || a.gen !== this.timerGen) return;
+		this.host.at(a.t, () => this.fire(a.gen));
+	}
+}
+
+/** The ESP as a snapshot saves it. */
+export interface EspSaved {
+	cyclesPerClock: number;
+	byteClocks: number;
+	fifo: number[];
+	command: number[];
+	commandPos: number;
+	tcount: number;
+	tcounter: number;
+	status: number;
+	istatus: number;
+	seq: number;
+	config: number;
+	busId: number;
+	selectTimeout: number;
+	syncPeriod: number;
+	syncOffset: number;
+	clockConv: number;
+	mode: number;
+	dmaCommand: boolean;
+	dmaDir: number;
+	drqLine: boolean;
+	irq: boolean;
+	atn: boolean;
+	xfrPhase: number;
+	state: number;
+	t: number;
+	timerGen: number;
+	stepping: boolean;
+	again: boolean;
+	armed: { t: number; gen: number; op: "step" | "finish"; bits: number } | null;
+	link: LinkSaved | null;
+}
+
+/** The callback that finishes a data-out still open when the snapshot was taken: a write goes to the disk, and anything else is accepted. */
+function dataOutDone(target: ScsiTarget, cdb: number[]): ((data: Uint8Array) => number) | undefined {
+	const op = cdb[0] ?? 0;
+	if (op !== 0x0a && op !== 0x2a) return () => GOOD;
+	if (!(target instanceof ScsiDisk)) return () => CHECK_CONDITION;
+	const lba = op === 0x0a ? ((cdb[1]! & 0x1f) << 16) | (cdb[2]! << 8) | cdb[3]! : ((cdb[2]! << 24) | (cdb[3]! << 16) | (cdb[4]! << 8) | cdb[5]!) >>> 0;
+	return (data) => (target.dev.write(lba, data) ? GOOD : CHECK_CONDITION);
 }

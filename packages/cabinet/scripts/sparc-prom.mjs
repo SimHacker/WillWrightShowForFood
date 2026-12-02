@@ -8,6 +8,7 @@
 //                               [--fb bwtwo|cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
 //                               [--click-at S BUTTON]... [--png FILE]
+//                               [--save FILE] [--load FILE]
 //
 // --type and --when text may hold \r and {break}, a BREAK on ttya (the serial console's L1-A).
 //
@@ -17,15 +18,16 @@
 // dropped at exit unless --hd-write is given.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync, writeSync, writeFileSync, openSync, closeSync, readSync, fstatSync } from "node:fs";
+import { readFileSync, existsSync, writeSync, writeFileSync, openSync, closeSync, readSync, fstatSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
 import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js";
 import { Cgthree, CG3_WIDTH } from "../dist/sparc/cgthree.js";
 import { CONTROL, SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "../dist/sparc/sunkbd.js";
 import { Sun4c, SS1 } from "../dist/sparc/sun4c.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
+import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
 import { disasm } from "../dist/sparc/disasm.js";
 
 const args = process.argv.slice(2);
@@ -44,6 +46,9 @@ const type = opt("--type", null);
 const hdPath = opt("--hd", join(W, "disks/sunos413.hd"));
 const hdWrite = args.includes("--hd-write");
 const scsiLog = args.includes("--scsi-log");
+const savePath = opt("--save", null);
+const loadPath = opt("--load", null);
+if (savePath && hdWrite) throw new Error("--save keeps the disk's writes in the snapshot; --hd-write has already put them in the image");
 
 /** A raw disk image read through a file descriptor. Writes stay in memory unless --hd-write. */
 class FileBlocks {
@@ -68,6 +73,15 @@ class FileBlocks {
 		if (this.writable) writeSync(this.fd, data, 0, data.length, lba * 512);
 		else for (let i = 0; i < count; i++) this.overlay.set(lba + i, data.slice(i * 512, (i + 1) * 512));
 		return true;
+	}
+	/** The blocks written since the image, for a snapshot. */
+	writtenBlocks() {
+		return this.overlay;
+	}
+	/** Replaces those blocks. */
+	setWrittenBlocks(blocks) {
+		this.overlay.clear();
+		for (const [lba, b] of blocks) this.overlay.set(lba, b.slice());
 	}
 }
 
@@ -382,15 +396,31 @@ function loop() {
 	const until = Date.now() + 50;
 	while (Date.now() < until) {
 		if (cpu.cycles >= total) {
-			report("time");
-			process.exit(0);
+			finish("time", 0);
+			return;
 		}
 		if (cpu.errorMode) {
-			report(`error mode, trap ${cpu.errorTT.toString(16)}`);
-			process.exit(1);
+			finish(`error mode, trap ${cpu.errorTT.toString(16)}`, 1);
+			return;
 		}
 		step();
 	}
 	setImmediate(loop);
+}
+
+/** Writes the snapshot, when one was asked for, and stops. */
+async function finish(why, code) {
+	report(why);
+	if (savePath && code === 0) {
+		mkdirSync(dirname(savePath), { recursive: true });
+		writeFileSync(savePath, await saveSun4cZip(m, basename(savePath, ".zip")));
+		process.stderr.write(`saved ${savePath}\n`);
+	}
+	process.exit(code);
+}
+
+if (loadPath) {
+	await loadSun4cZip(m, readFileSync(loadPath));
+	process.stderr.write(`loaded ${loadPath} at ${(m.cpu.cycles / SS1.clock).toFixed(2)} emulated s\n`);
 }
 loop();

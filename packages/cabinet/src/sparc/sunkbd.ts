@@ -77,11 +77,52 @@ export class SunKeyboard implements SerialDevice {
 		for (const code of [...this.down]) this.keyUp(code);
 	}
 
+	/** The queue and the keys held, for a snapshot. */
+	state(): KeyboardState {
+		return {
+			queue: [...this.queue], ident: this.ident, layout: this.layout, leds: this.leds,
+			bell: this.bell, click: this.click, down: [...this.down], ledNext: this.ledNext,
+		};
+	}
+
+	/** Puts back what `state` saved. Does not tell the host the queue changed. */
+	setState(s: KeyboardState): void {
+		this.queue.splice(0, this.queue.length, ...s.queue);
+		this.ident = s.ident;
+		this.layout = s.layout;
+		this.leds = s.leds;
+		this.bell = s.bell;
+		this.click = s.click;
+		this.down = new Set(s.down);
+		this.ledNext = s.ledNext;
+	}
+
 	private send(...bytes: number[]): void {
 		const was = this.queue.length;
 		this.queue.push(...bytes);
 		if (!was) this.onQueue();
 	}
+}
+
+/** What `SunKeyboard.state` saves. */
+export interface KeyboardState {
+	queue: number[];
+	ident: number;
+	layout: number;
+	leds: number;
+	bell: boolean;
+	click: boolean;
+	down: number[];
+	ledNext: boolean;
+}
+
+/** What `SunMouse.state` saves. */
+export interface MouseState {
+	queue: number[];
+	buttons: number;
+	sent: number;
+	dx: number;
+	dy: number;
 }
 
 /** The Mouse Systems five-byte packets of the Sun mouse: buttons, then two pairs of deltas. */
@@ -116,6 +157,20 @@ export class SunMouse implements SerialDevice {
 		const v = Math.max(-127, Math.min(127, this[axis]));
 		this[axis] -= v;
 		return v & 0xff;
+	}
+
+	/** The queue and the motion still to send, for a snapshot. */
+	state(): MouseState {
+		return { queue: [...this.queue], buttons: this.buttons, sent: this.sent, dx: this.dx, dy: this.dy };
+	}
+
+	/** Puts back what `state` saved. */
+	setState(s: MouseState): void {
+		this.queue.splice(0, this.queue.length, ...s.queue);
+		this.buttons = s.buttons;
+		this.sent = s.sent;
+		this.dx = s.dx;
+		this.dy = s.dy;
 	}
 
 	private kick(): void {

@@ -9,7 +9,8 @@ Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and S
 multi-user, on the serial console or on a bwtwo or cgthree with a Type 5 keyboard and a
 mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and colour, 3.1 on
 Solaris 2.1 in colour. The same machine runs in a page of the dev server, where both systems boot
-and start OpenWindows from the page's keyboard and mouse; it is not on the live site.
+and start OpenWindows from the page's keyboard and mouse, and a saved desktop opens with the boot
+already done; it is not on the live site.
 [Where it stands](#where-it-stands) has the details.
 
 ## Where it stands
@@ -131,6 +132,15 @@ What it does:
   OpenWindows 3.1 starts the same way, with 29 MB of the image read by then.
 
   ![The page, with SunOS 4.1.3 and OpenWindows 3 on the cgthree](sparcstation/page-sunos413-openwin.png)
+
+- **Snapshots** ([src/sparc/snapshot.ts](src/sparc/snapshot.ts)): the machine's state in the cabinet's
+  layout, `SNAPSHOT.yml` plus the RAM, the maps, the devices, the frame buffer and the disk
+  blocks written since the image. The PROM and the disk image stay where they are. The harness
+  writes one with `--save FILE` and resumes it with `--load FILE`. A snapshot taken 30 emulated
+  seconds into a SunOS boot, during `fsck`, and run on to 40 seconds reaches the same PC, nPC,
+  PSR, TBR and trap as a machine that ran those 40 seconds straight through. An entry with
+  `runs.snapshot` set to a zip under `snaps/` in the work directory opens the page at that
+  moment instead of at the PROM. The zip is not in this repo.
 
 Not built: the GX, audio (its registers read as nothing), the network beyond
 the chip, Solaris 2.2 (the disk has 2.1), and the comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
@@ -514,16 +524,23 @@ Built, in `apps/ties`:
   screen focuses it and takes the pointer lock. `KeyboardEvent.code` goes to the Type 5
   keyboard's make and break codes and the pointer's movement to mouse packets; Esc gives the
   mouse back, and an L1-A button sends Stop with A.
+- **Start from a saved machine.** An entry's `runs.snapshot` is a zip in the work directory,
+  fetched whole and loaded after the machine is built, so the screen comes up where the
+  snapshot was taken. `snaps/sunos413-openwin.zip` is SunOS 4.1.3 at the OpenWindows 3 desktop,
+  made with:
+  ```sh
+  node scripts/sparc-prom.mjs --seconds 400 --fb cgthree --kbd --keys-at 230 "root\r" \
+    --keys-at 245 "/usr/openwin/bin/openwin\r" \
+    --save ~/GroundUp/git/sparcstation/snaps/sunos413-openwin.zip
+  ```
+  That zip is 6.9 MB. The page shows the desktop straight away, with nothing read from the disk image.
 
 Not built:
 
 - **WebGPU** for the frame buffer ([above](#the-frame-buffers)).
 - **Disks kept** in the browser's origin private file system, with writes in an overlay, so a
   reset or a new release of the image does not lose them.
-- **The live site**: serving the disk images from it is Don's decision.
-- **Start from a saved machine.** Booting SunOS and starting OpenWindows takes minutes even on
-  fast hardware, so the page loads a snapshot taken at the desktop, as Browser SPARC does and as
-  the cabinet's snapshots do ([SAVE-FILES.md](SAVE-FILES.md)).
+- **The live site**: serving the disk images, and the snapshots, from it is Don's decision.
 - **The network** later: the LANCE on the cabinet's WebSocket transport
   ([TINY-ARPA.md](TINY-ARPA.md)), so a NeWS client outside the machine can reach `xnews`.
 
@@ -541,7 +558,7 @@ Not built:
 4. **The bwtwo, the keyboard and the mouse**: the console on the screen, then OpenWindows 3
    in monochrome and NeWS.
 5. **The page**: the worker, the display path, disks in the browser, start from a snapshot.
-   The first three are built ([In the page](#in-the-page)).
+   All four are built ([In the page](#in-the-page)).
 6. **cgthree**, then **GX**.
 7. **The LANCE** on the WebSocket transport.
 8. **Solaris 2.2** with OpenWindows 3.2.

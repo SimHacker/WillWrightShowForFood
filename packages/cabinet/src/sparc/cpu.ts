@@ -73,6 +73,35 @@ const SNAN32 = (b: number): boolean => (b & 0x7f800000) === 0x7f800000 && (b & 0
 const SNAN64 = (hi: number, lo: number): boolean =>
 	(hi & 0x7ff00000) === 0x7ff00000 && ((hi & 0x7ffff) !== 0 || lo !== 0) && (hi & 0x80000) === 0;
 
+/** What `Sparc.state` saves. The register file is not in it. */
+export interface SparcState {
+	pc: number;
+	npc: number;
+	icc: number;
+	s: number;
+	ps: number;
+	et: number;
+	pil: number;
+	cwp: number;
+	ef: number;
+	ec: number;
+	wim: number;
+	tbr: number;
+	y: number;
+	fsr: number;
+	fqAddr: number;
+	fqInsn: number;
+	fpState: number;
+	annul: boolean;
+	mae: boolean;
+	irl: number;
+	errorMode: boolean;
+	errorTT: number;
+	cycles: number;
+	lastTrap: number;
+	resetPending: boolean;
+}
+
 export interface SparcOptions {
 	/** Register windows: 7 on the MB86901A (SPARCstation 1), 8 on the 7C601 (SPARCstation 2). */
 	nwindows?: number;
@@ -128,6 +157,47 @@ export class Sparc {
 	lastTrap = -1;
 	/** Set by the board to reset the CPU at the next instruction boundary. */
 	resetPending = false;
+
+	/** The registers and pins, for a snapshot. The register file and the FP registers are copied separately. */
+	state(): SparcState {
+		return {
+			pc: this.pc, npc: this.npc, icc: this.icc, s: this.s, ps: this.ps, et: this.et, pil: this.pil,
+			cwp: this.cwp, ef: this.ef, ec: this.ec, wim: this.wim, tbr: this.tbr, y: this.y,
+			fsr: this.fsr, fqAddr: this.fqAddr, fqInsn: this.fqInsn, fpState: this.fpState,
+			annul: this.annul, mae: this.mae, irl: this.irl, errorMode: this.errorMode, errorTT: this.errorTT,
+			cycles: this.cycles, lastTrap: this.lastTrap, resetPending: this.resetPending,
+		};
+	}
+
+	/** Puts back what `state` saved, and rebuilds the window maps. */
+	setState(s: SparcState): void {
+		this.pc = s.pc;
+		this.npc = s.npc;
+		this.icc = s.icc;
+		this.s = s.s;
+		this.ps = s.ps;
+		this.et = s.et;
+		this.pil = s.pil;
+		this.cwp = s.cwp;
+		this.ef = s.ef;
+		this.ec = s.ec;
+		this.wim = s.wim;
+		this.tbr = s.tbr;
+		this.y = s.y;
+		this.fsr = s.fsr;
+		this.fqAddr = s.fqAddr;
+		this.fqInsn = s.fqInsn;
+		this.fpState = s.fpState;
+		this.annul = s.annul;
+		this.mae = s.mae;
+		this.irl = s.irl;
+		this.errorMode = s.errorMode;
+		this.errorTT = s.errorTT;
+		this.cycles = s.cycles;
+		this.lastTrap = s.lastTrap;
+		this.resetPending = s.resetPending;
+		this.windows();
+	}
 
 	constructor(
 		public bus: SparcBus,

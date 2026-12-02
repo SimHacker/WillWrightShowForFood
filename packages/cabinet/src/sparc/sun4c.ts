@@ -9,7 +9,7 @@ import { Esp } from "./esp.js";
 import { I82072 } from "./i82072.js";
 import { SBUS_TO_CPU, type SbusCard, type SbusHost } from "./sbus.js";
 import type { ScsiTarget } from "./scsi.js";
-import type { SerialDevice, SunKeyboard, SunMouse } from "./sunkbd.js";
+import { SunKeyboard, SunMouse, type SerialDevice } from "./sunkbd.js";
 import { type SccChannel, Z8530 } from "./z8530.js";
 
 export interface Sun4cModel {
@@ -80,6 +80,31 @@ const LANE_MASK = [0xff000000 | 0, 0x00ff0000, 0x0000ff00, 0x000000ff];
 const bcd = (n: number): number => ((Math.floor(n / 10) % 10) << 4) | n % 10;
 const unbcd = (b: number): number => (b >> 4) * 10 + (b & 15);
 
+/** The board registers `boardState` saves. Memory and the device state are not in it. */
+export interface BoardState {
+	clockBase: number;
+	context: number;
+	segBase: number;
+	systemEnable: number;
+	boot: boolean;
+	parityErr: number;
+	memErr: number;
+	irqReg: number;
+	auxio: number;
+	timerCount: number[];
+	timerLimit: number[];
+	dmaCtrl: number;
+	dmaAddr: number;
+	dmaCount: number;
+	dmaPack: number;
+	dmaTcRead: boolean;
+	dmaIrq: boolean;
+	nextTick: number;
+	type1Va: number;
+	resets: number;
+	serial: { busy: boolean; due: number }[];
+}
+
 export class Sun4c implements SparcBus {
 	readonly model: Sun4cModel;
 	readonly cpu: Sparc;
@@ -124,7 +149,7 @@ export class Sun4c implements SparcBus {
 	readonly lance: Am7990;
 	/** The cards in SBus slots 1 to 3. */
 	readonly sbus: (SbusCard | null)[] = [null, null, null];
-	private serial: { channel: SccChannel; dev: SerialDevice; busy: boolean }[] = [];
+	private serial: { channel: SccChannel; dev: SerialDevice; busy: boolean; due: number }[] = [];
 
 	private nextTick = 0;
 	private readonly cyclesPerTick: number;
@@ -221,24 +246,28 @@ export class Sun4c implements SparcBus {
 
 	/** A device sending to an SCC channel, one character time (1200 baud, 10 bits) a byte. */
 	private attachSerial(channel: SccChannel, dev: SerialDevice): void {
-		const s = { channel, dev, busy: false };
+		const s = { channel, dev, busy: false, due: 0 };
 		this.serial.push(s);
 		dev.onQueue = () => this.serialPump(s);
 	}
 
-	private serialPump(s: { channel: SccChannel; dev: SerialDevice; busy: boolean }): void {
+	private serialPump(s: { channel: SccChannel; dev: SerialDevice; busy: boolean; due: number }): void {
 		if (s.busy || !s.dev.queue.length) return;
 		s.busy = true;
-		this.schedule(this.cpu.cycles + this.model.clock / 120, () => {
-			s.busy = false;
-			const q = s.dev.queue;
-			if (!q.length) return;
-			// With the receiver off the byte is lost, as on the wire; with the FIFO full it waits.
-			if (!(s.channel.wr[3]! & 1)) q.shift();
-			else if (s.channel.receive(q[0]!)) q.shift();
-			if (q.length) this.serialPump(s);
-			else s.dev.drained?.();
-		});
+		s.due = this.cpu.cycles + this.model.clock / 120;
+		this.schedule(s.due, () => this.serialDeliver(s));
+	}
+
+	/** One queued byte arrives, a character time after it was sent. */
+	private serialDeliver(s: { channel: SccChannel; dev: SerialDevice; busy: boolean; due: number }): void {
+		s.busy = false;
+		const q = s.dev.queue;
+		if (!q.length) return;
+		// With the receiver off the byte is lost, as on the wire; with the FIFO full it waits.
+		if (!(s.channel.wr[3]! & 1)) q.shift();
+		else if (s.channel.receive(q[0]!)) q.shift();
+		if (q.length) this.serialPump(s);
+		else s.dev.drained?.();
 	}
 
 	/** Calls fn once the CPU has run to cycle t. */
@@ -899,6 +928,72 @@ export class Sun4c implements SparcBus {
 			this.esp.dmaMoved();
 		}
 		this.dmaCheckInterrupts();
+	}
+
+	/** The board's registers, for a snapshot. RAM, the maps and the NVRAM are copied separately. */
+	boardState(): BoardState {
+		return {
+			clockBase: this.clockBase, context: this.context, segBase: this.segBase, systemEnable: this.systemEnable,
+			boot: this.boot, parityErr: this.parityErr, memErr: this.memErr, irqReg: this.irqReg, auxio: this.auxio,
+			timerCount: [...this.timerCount], timerLimit: [...this.timerLimit], dmaCtrl: this.dmaCtrl, dmaAddr: this.dmaAddr,
+			dmaCount: this.dmaCount, dmaPack: this.dmaPack, dmaTcRead: this.dmaTcRead, dmaIrq: this.dmaIrq,
+			nextTick: this.nextTick, type1Va: this.type1Va, resets: this.resets,
+			serial: this.serial.map((s) => ({ busy: s.busy, due: s.due })),
+		};
+	}
+
+	/** Puts back what `boardState` saved. The caller rearms the event queue afterwards. */
+	setBoardState(s: BoardState): void {
+		if (s.serial.length !== this.serial.length) throw new Error(`the snapshot has ${s.serial.length} serial devices, this machine has ${this.serial.length}`);
+		this.clockBase = s.clockBase;
+		this.context = s.context;
+		this.segBase = s.segBase;
+		this.systemEnable = s.systemEnable;
+		this.boot = s.boot;
+		this.parityErr = s.parityErr;
+		this.memErr = s.memErr;
+		this.irqReg = s.irqReg;
+		this.auxio = s.auxio;
+		this.timerCount.set(s.timerCount);
+		this.timerLimit.set(s.timerLimit);
+		this.dmaCtrl = s.dmaCtrl;
+		this.dmaAddr = s.dmaAddr;
+		this.dmaCount = s.dmaCount;
+		this.dmaPack = s.dmaPack;
+		this.dmaTcRead = s.dmaTcRead;
+		this.dmaIrq = s.dmaIrq;
+		this.nextTick = s.nextTick;
+		this.type1Va = s.type1Va;
+		this.resets = s.resets;
+		this.serial.forEach((slot, i) => {
+			slot.busy = s.serial[i]!.busy;
+			slot.due = s.serial[i]!.due;
+		});
+	}
+
+	/** The keyboard and mouse attached to the keyboard SCC, if this machine has them. */
+	attached(): { keyboard: SunKeyboard | null; mouse: SunMouse | null } {
+		let keyboard: SunKeyboard | null = null;
+		let mouse: SunMouse | null = null;
+		for (const s of this.serial) {
+			if (s.dev instanceof SunKeyboard) keyboard = s.dev;
+			if (s.dev instanceof SunMouse) mouse = s.dev;
+		}
+		return { keyboard, mouse };
+	}
+
+	/**
+	 * Drops every scheduled event and rearms the ones a snapshot kept: the frame buffers' retrace,
+	 * the serial bytes in flight, and the ESP's timer.
+	 */
+	rearm(): void {
+		this.events = [];
+		this.eventAt = Infinity;
+		for (const card of this.sbus) card?.resume?.();
+		for (const s of this.serial) if (s.busy) this.schedule(s.due, () => this.serialDeliver(s));
+		this.esp.rearm();
+		this.sccEvent = Math.min(this.scc0.nextEvent(), this.scc1.nextEvent());
+		this.updateIrq();
 	}
 
 	private espRead(reg: number): number {

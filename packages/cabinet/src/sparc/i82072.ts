@@ -12,6 +12,16 @@ const PARAMS: Record<number, number> = {
 	0x0d: 5, 0x0f: 2, 0x10: 0, 0x11: 8, 0x12: 1, 0x13: 3, 0x14: 0, 0x16: 8, 0x19: 8, 0x1d: 8,
 };
 
+/** What `I82072.state` saves. */
+export interface FdcState {
+	cmd: number[];
+	result: number[];
+	cylinder: number;
+	pending: number[];
+	started: boolean;
+	irq: boolean;
+}
+
 export class I82072 {
 	private cmd: number[] = [];
 	private result: number[] = [];
@@ -29,6 +39,21 @@ export class I82072 {
 		this.pending = [];
 		this.started = false;
 		this.setIrq(false);
+	}
+
+	/** The command in progress, for a snapshot. */
+	state(): FdcState {
+		return { cmd: [...this.cmd], result: [...this.result], cylinder: this.cylinder, pending: [...this.pending], started: this.started, irq: this.irq };
+	}
+
+	/** Puts back what `state` saved, without touching the interrupt hook. */
+	setState(s: FdcState): void {
+		this.cmd = [...s.cmd];
+		this.result = [...s.result];
+		this.cylinder = s.cylinder;
+		this.pending = [...s.pending];
+		this.started = s.started;
+		this.irq = s.irq;
 	}
 
 	private setIrq(on: boolean): void {

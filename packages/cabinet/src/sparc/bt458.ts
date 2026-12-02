@@ -20,7 +20,8 @@ export class Bt458 {
 	/** Bumped on every colour change, so a display can tell when to recolour. */
 	generation = 0;
 	address = 0;
-	private rgb = 0;
+	/** Which of red, green, blue the next palette byte is. */
+	rgb = 0;
 	readMask = 0xff;
 	blinkMask = 0;
 	command = 0;
@@ -82,6 +83,13 @@ export class Bt458 {
 				this.advance();
 				return;
 		}
+	}
+
+	/** Rebuilds the display colours from `colors` after a snapshot load. */
+	recolor(): void {
+		const c = this.colors;
+		for (let a = 0; a < 256; a++) this.abgr[a] = (0xff000000 | (c[a * 3 + 2]! << 16) | (c[a * 3 + 1]! << 8) | c[a * 3]!) >>> 0;
+		this.generation++;
 	}
 
 	private advance(): void {

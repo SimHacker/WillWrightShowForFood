@@ -111,6 +111,17 @@ export class ScsiDisk implements ScsiTarget {
 		this.sense[7] = 10;
 	}
 
+	/** The 18 sense bytes, for a snapshot. */
+	senseBytes(): Uint8Array {
+		return this.sense.slice();
+	}
+
+	/** Puts back what `senseBytes` returned. */
+	setSense(b: Uint8Array): void {
+		if (b.length !== this.sense.length) throw new Error(`sense is ${b.length} bytes, not ${this.sense.length}`);
+		this.sense.set(b);
+	}
+
 	private fail(key: number, asc: number): ScsiResult {
 		this.sense.fill(0);
 		this.sense[0] = 0x70;
