@@ -2,8 +2,8 @@
 	/**
 	 * The SPARCstation 1 running an entry of packages/cabinet/sparcstation/catalog.yml: SunOS
 	 * 4.1.3 or Solaris 2.1 booted from the disk image MAME boots, on the cabinet's sun4c in a
-	 * worker (sparc-worker.js). The screen is the frame buffer. A click on it takes the mouse and
-	 * the keyboard, which the machine gets as a Sun mouse and a Type 5 keyboard; Esc lets them go.
+	 * worker (sparc-worker.js). The screen is the frame buffer. While it is focused, keys go to the
+	 * Type 5 keyboard and the pointer over it moves the Sun mouse.
 	 */
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
 
@@ -33,8 +33,10 @@
 	let phase = $state('Starting');
 	let error = $state('');
 	let tty = $state('');
-	let captured = $state(false);
 	let speed = $state('auto');
+	/** The last pointer position over the canvas, in frame-buffer pixels, so motion is a delta. */
+	let pointerX = /** @type {number | null} */ (null);
+	let pointerY = /** @type {number | null} */ (null);
 	/** @type {{ seconds: number, speed: number, bytes: number, written: number, rate: number } | null} */
 	let stats = $state(null);
 
@@ -71,38 +73,72 @@
 			},
 			[off]
 		);
-		const onLock = () => {
-			captured = document.pointerLockElement === el;
-			if (!captured) send({ type: 'allUp' });
-		};
-		document.addEventListener('pointerlockchange', onLock);
 		return () => {
-			document.removeEventListener('pointerlockchange', onLock);
 			w.terminate();
 			worker = null;
 			canvas = null;
 		};
 	}
 
+	const focused = () => document.activeElement === canvas;
+
+	/** Sun buttons held down, bits 0, 1 and 2, so the pointer leaving the screen releases them. */
+	let held = 0;
+
+	/** @param {number} button Browser button: 0 left, 1 middle, 2 right. */
+	const sunButton = (button) => (button < 2 ? button : 2);
+
+	/** @param {number} n @param {boolean} isDown */
+	function press(n, isDown) {
+		const bit = 1 << n;
+		held = isDown ? held | bit : held & ~bit;
+		send({ type: 'button', n, down: isDown });
+	}
+
+	/** Buttons up, and the next motion starts from wherever the pointer comes back. */
+	function releasePointer() {
+		pointerX = null;
+		pointerY = null;
+		for (let n = 0; n < 3; n++) if (held & (1 << n)) send({ type: 'button', n, down: false });
+		held = 0;
+	}
+
+	/**
+	 * The cursor position in frame-buffer pixels. Each move is the distance from the previous one.
+	 * The first move after the pointer enters, or after the screen is focused, records the position.
+	 * @param {MouseEvent} e
+	 */
+	function place(e) {
+		if (!canvas || !focused()) return;
+		const rect = canvas.getBoundingClientRect();
+		if (!rect.width || !rect.height) return;
+		const x = ((e.clientX - rect.left) * canvas.width) / rect.width;
+		const y = ((e.clientY - rect.top) * canvas.height) / rect.height;
+		if (pointerX !== null && pointerY !== null) {
+			const dx = Math.round(x - pointerX);
+			const dy = Math.round(y - pointerY);
+			if (dx || dy) send({ type: 'mouse', dx, dy });
+		}
+		pointerX = x;
+		pointerY = y;
+	}
+
 	/** @param {MouseEvent} e */
 	function down(e) {
 		e.preventDefault();
-		if (!captured) {
-			canvas?.focus();
-			canvas?.requestPointerLock();
-			return;
-		}
-		send({ type: 'button', n: e.button === 0 ? 0 : e.button === 1 ? 1 : 2, down: true });
+		canvas?.focus();
+		place(e);
+		press(sunButton(e.button), true);
 	}
 
 	/** @param {MouseEvent} e */
 	function up(e) {
-		if (captured) send({ type: 'button', n: e.button === 0 ? 0 : e.button === 1 ? 1 : 2, down: false });
+		if (focused()) press(sunButton(e.button), false);
 	}
 
-	/** @param {MouseEvent} e */
+	/** Motion over the screen, in frame-buffer pixels, while the screen is focused. @param {MouseEvent} e */
 	function move(e) {
-		if (captured && (e.movementX || e.movementY)) send({ type: 'mouse', dx: e.movementX, dy: e.movementY });
+		place(e);
 	}
 
 	/** @param {KeyboardEvent} e @param {boolean} isDown */
@@ -139,16 +175,18 @@
 		width="1152"
 		height="900"
 		tabindex="0"
-		class={{ captured }}
-		aria-label="The SPARCstation's screen: click to use its keyboard and mouse"
+		aria-label="The SPARCstation's screen: click it, then type"
 		onmousedown={down}
 		onmouseup={up}
-		onclick={() => canvas?.focus()}
 		onmousemove={move}
+		onmouseleave={releasePointer}
 		oncontextmenu={(e) => e.preventDefault()}
 		onkeydown={(e) => key(e, true)}
 		onkeyup={(e) => key(e, false)}
-		onblur={() => send({ type: 'allUp' })}
+		onblur={() => {
+			releasePointer();
+			send({ type: 'allUp' });
+		}}
 	></canvas>
 	<div class="bar">
 		<span class="status">
@@ -169,7 +207,7 @@
 		</select>
 	</div>
 	<p class="hint">
-		{captured ? 'Esc gives the mouse and keyboard back.' : 'Click the screen to use the keyboard and mouse.'}
+		Click the screen. The keyboard and mouse work while it is focused.
 		{#if entry.runs?.snapshot}
 			The desktop is already up.
 		{:else}
@@ -195,7 +233,7 @@
 		background: #000;
 		outline: none;
 	}
-	canvas.captured {
+	canvas:focus {
 		cursor: none;
 		box-shadow: 0 0 0 2px #4a7ab0;
 	}

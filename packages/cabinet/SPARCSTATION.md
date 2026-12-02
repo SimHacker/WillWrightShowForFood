@@ -126,8 +126,8 @@ What it does:
   boots SunOS to `ss1 login:` on the screen, running about 2.2 times as fast as an SS1 in
   Cursor's browser on an M4 Max, against 5 to 6 in Node. Typing `root` and
   `/usr/openwin/bin/openwin` on the page's keyboard brings up OpenWindows 3 about 45 seconds
-  later, and with the pointer locked, the mouse moved onto Help Viewer's Next Page and clicked
-  turns to page 2 of 45. The boot reads about 90 MB of the 2 GB image.
+  later. With the screen focused, moving onto Help Viewer's Next Page and clicking turns it to
+  page 2 of 45. The boot reads about 90 MB of the 2 GB image.
   `/machine/systems/solaris-2-1` comes up to `sol21 console login:` in about 70 seconds, and
   OpenWindows 3.1 starts the same way, with 29 MB of the image read by then.
 
@@ -520,10 +520,13 @@ Built, in `apps/ties`:
 - **The disk** is read by synchronous HTTP range requests in 64 KB chunks, each kept once
   fetched. Writes stay in the worker's memory, so a reload boots the image as it is on the disk.
 - **The keyboard and mouse**
-  ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)): a click on the
-  screen focuses it and takes the pointer lock. `KeyboardEvent.code` goes to the Type 5
-  keyboard's make and break codes and the pointer's movement to mouse packets; Esc gives the
-  mouse back, and an L1-A button sends Stop with A.
+  ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)): keys and the
+  pointer go to the machine while the screen is focused. A click focuses it, and that click is a
+  Sun mouse button. `KeyboardEvent.code` becomes the Type 5 make and break codes. The key a host
+  labels Delete arrives as `Backspace` and goes out as the Sun Delete key, scan code `0x42`, the
+  DEL that SunOS erases with. `keyForChar("\b")` is scan code `0x2b`. Esc is the Type 5 Escape
+  key. Motion over the focused screen is a delta in frame-buffer pixels. An L1-A button sends
+  Stop with A.
 - **Start from a saved machine.** An entry's `runs.snapshot` is a zip in the work directory,
   fetched whole and loaded after the machine is built, so the screen comes up where the
   snapshot was taken. `snaps/sunos413-openwin.zip` is SunOS 4.1.3 at the OpenWindows 3 desktop,
@@ -534,6 +537,9 @@ Built, in `apps/ties`:
     --save ~/GroundUp/git/sparcstation/snaps/sunos413-openwin.zip
   ```
   That zip is 6.9 MB. The page shows the desktop straight away, with nothing read from the disk image.
+  Root's csh has `/usr/openwin/bin` and `/usr/openwin/demo` at the front of `path`, in the shell
+  that is running and in `/.cshrc` for the next one. The OpenWindows demos are in
+  `/usr/openwin/demo`. `/usr/demo` stays on the default path.
 
 Not built:
 

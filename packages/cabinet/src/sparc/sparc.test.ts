@@ -8,7 +8,7 @@ import { disasm } from "./disasm.js";
 import { Esp, I_BUS, I_DISCONNECT, I_FUNCTION, DATA_IN, STATUS } from "./esp.js";
 import { MemoryBlocks, ScsiDisk, guessGeometry } from "./scsi.js";
 import { PTE_VALID, PTE_WRITE, SS1, Sun4c } from "./sun4c.js";
-import { SHIFT, SunKeyboard, SunMouse, keyForChar } from "./sunkbd.js";
+import { SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "./sunkbd.js";
 
 // Instruction encoders.
 const f3 = (op: number, rd: number, op3: number, rs1: number, simm: number): number =>
@@ -324,6 +324,10 @@ test("keyboard: the self-test response, the layout, make and break codes", () =>
 	assert.deepEqual(kbd.queue.splice(0), [0x63, 0x4d, 0xcd, 0xe3, 0x7f]);
 	assert.deepEqual(keyForChar("A"), { code: 0x4d, shift: true, control: false });
 	assert.deepEqual(keyForChar("\x03"), { code: 0x66, shift: false, control: true });
+	assert.equal(TYPE5_CODES.Backspace, 0x42);
+	assert.equal(TYPE5_CODES.Delete, 0x42);
+	assert.deepEqual(keyForChar("\b"), { code: 0x2b, shift: false, control: false });
+	assert.deepEqual(keyForChar("\x7f"), { code: 0x42, shift: false, control: false });
 });
 
 test("mouse: five-byte packets, buttons active low, y up, deltas split over the two pairs", () => {
