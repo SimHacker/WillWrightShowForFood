@@ -5,8 +5,8 @@ SunOS 4.1.3 with OpenWindows 3 and its X11/NeWS server, and Solaris 2.2 with Ope
 The first build is a hand-written interpreter tuned for V8. The Korz rungs come after it, checked
 against it, as for the PDP-7, the Apple ][ and the KA10.
 
-Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 multi-user on the
-serial console. Nothing is in the page yet, and there is no frame buffer, keyboard or mouse.
+Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
+multi-user on the serial console. Nothing is in the page yet, and there is no frame buffer, keyboard or mouse.
 [Where it stands](#where-it-stands) has the details.
 
 ## Where it stands
@@ -47,11 +47,26 @@ What it does:
   3 sun4c`, as on MAME), `df` and `ls /usr/openwin/bin`. Multi-user, every prompt comes out
   twice and typed characters are split between two readers, because the image's `/etc/ttytab`
   has both `console` and `ttya` on (Don turned `ttya` on in MAME), and they are the same port.
+- **Solaris 2.1** (SunOS 5.1) from `solaris21/disks/solaris21.hd`, with 32 MB (`--ram 32`) and
+  that machine's NVRAM, as MAME runs it: the same messages as the last boot in MAME's console
+  log, apart from a "TOD clock not initialized" warning, up to `sol21 console login:` after
+  about 200 emulated seconds (about 56 seconds). `root` logs in with no password; `uname -a`
+  gives `SunOS sol21 5.1 Generic sun4c sparc`, and `df -k`, `ps -e` and
+  `ls /usr/openwin/bin` (161 programs) run. Only `lo0` comes up, because the install has no
+  `/etc/hostname.le0`; `ifconfig le0 plumb` and `ifconfig le0 10.0.2.15 up` bring up the LANCE.
+  `init 0` shuts down to the PROM's `ok`.
+  ```sh
+  S=~/GroundUp/git/sparcstation/solaris21
+  node scripts/sparc-prom.mjs --ram 32 --seconds 300 --hd $S/disks/solaris21.hd \
+    --nvram $S/nvram/sun4_60/timekpr --when "login: " "root\r" --when "# " "uname -a\r"
+  ```
+  Solaris needed nothing beyond what SunOS 4.1.3 needed.
 
 Not built: the frame buffers, the keyboard and mouse, audio (its registers read as nothing),
-the network beyond the chip, the SBus card PROMs, Solaris, and the comparison against Unicorn.js
-and MAME traces that step 1 of the [order of work](#order-of-work) calls for. So far the CPU is
-checked by the unit tests in `src/sparc/sparc.test.ts` and by booting.
+the network beyond the chip, the SBus card PROMs, Solaris 2.2 (the disk has 2.1), and the
+comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
+calls for. So far the CPU is checked by the unit tests in `src/sparc/sparc.test.ts` and by
+booting.
 
 Two things found on the way, both differences from MAME:
 
