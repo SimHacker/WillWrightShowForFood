@@ -1,6 +1,6 @@
-# Benchmarks: the PDP-7 and the Apple ][
+# Benchmarks
 
-Every speed measurement of the cabinet's two emulated machines, in one place. The numbers are
+Every speed measurement of the cabinet's emulated machines, in one place. The numbers are
 copied from the notes where each was first measured, which are linked, and those notes have the
 details of the method. When a number changes, change it there and here.
 
@@ -20,6 +20,7 @@ The real machines, for scale:
 | `node scripts/korz-bench.mjs turing` | the PDP-7 with the Turing engine running free |
 | `node scripts/apple-bench.mjs` | the Apple ][ on every Korz rung ([apple-bench.mjs](scripts/apple-bench.mjs)) |
 | `node scripts/microm8-bench.mjs` | microM8's WebAssembly build ([microm8-bench.mjs](scripts/microm8-bench.mjs)) |
+| `node scripts/sparc-bench.mjs` | the SPARCstation 1 on the saved OpenWindows desktop ([sparc-bench.mjs](scripts/sparc-bench.mjs)) |
 
 `korz-bench.mjs --record` appends a result to [bench-results/korz.jsonl](bench-results/korz.jsonl)
 with the commit, the Node version and the machine. `--check` compares a run with the last one
@@ -129,9 +130,97 @@ status line shows the speed it is getting. On 21 November 2026, in Chrome on the
 read 88.04 MHz while the guestbook side loaded and 30.49 MHz in the house. Those are readings of a
 live page, not a benchmark.
 
+## SPARCstation 1
+
+The saved OpenWindows desktop, `snaps/sunos413-openwin.zip`, with the cgthree, the Type 5 keyboard
+and the mouse, and disk writes kept in memory. Node 20.19, Apple M4 Max.
+[sparc-bench.mjs](scripts/sparc-bench.mjs) warms up for 2 emulated seconds, then times three runs
+of 8 emulated seconds. The multiple is instructions a second divided by 20 million, the SS1's
+clock. The best of the three rounds is the one in the table.
+
+| | 8 emulated seconds | MIPS | × an SS1 |
+|---|---:|---:|---:|
+| Every instruction, including the idle poll | 2354 ms | 68.0 | 3.40 |
+| The idle poll jumps to the next interrupt | 36 ms | 4468 | 223 |
+| The same, and RAM translations are cached | 25 ms | 6377 | 319 |
+| RAM pages cached, common instructions in the dispatch loop | 22 ms | 7381 | 369 |
+
+The first round after the change took 155 ms (52×) while the host was still warming up. The
+second and third were both 36 ms, 223× and 220×. Sampling the PC every 4000 instructions for one
+more emulated second lands 99.7% of the samples on `f8110500`, the delay slot of the idle branch.
+
+One emulated second with the skip and without it ends on the same timer counts, the same page
+tables and the same screen. Five words of RAM differ. They are saved PCs inside that idle loop:
+the clock interrupt arrives at the branch instead of at whichever instruction the poll had
+reached.
+
+The skip runs when a backward branch within 96 bytes has been taken twice, the instructions
+executed between the two trips are loads, `sethi`, tests that write `%g0` and branches, and the
+delay slot does not load or store. The jump stops at the sooner of the next counter-timer limit,
+the next serial event and the next scheduled device event, and the two counters advance by that
+many microseconds together. A loop that counts a register down still runs one instruction at a
+time. The counter-timers used to step one microsecond at a time, which is 20 cycles, so the jump
+was also a change to how those counters advance.
+
+The cached row keeps sixteen instruction pages and 8192 data translations. The best round was
+25 ms (319×). The round before it was 27 ms (293×). The clock interrupt is the work that is left
+in this benchmark, and it got faster with the cache. The 99.7% sample on `f8110500` did not move.
+
+The last row adds a 64-page cache of RAM on the CPU, so a load or store of a page already
+translated does not call the bus, and runs the common arithmetic, branches, calls and cached
+loads and stores in `run` with `pc`, `npc`, the condition codes and the cycle count in local
+variables. A miss, a trap, a privileged instruction, or the lap the idle check is still
+recording, still goes through `step`. The best round was 22 ms (369×). The best of the run
+before it was 22 ms (365×). The first round of each was 109 ms and 111 ms while that loop was
+still being compiled. The sample on `f8110500` stayed at 99.7%.
+
+### A cold boot
+
+The first 3 emulated seconds from reset, on the same disk and the same Node, with no snapshot.
+That stretch is OpenBoot running its Forth. At 3 seconds the PC is `ffef0004` in every run, the
+second instruction of the inner interpreter: fetch a token, fetch its handler, and jump to it.
+
+| | 3 emulated seconds | MIPS | × an SS1 |
+|---|---:|---:|---:|
+| A page-table walk on every access | 905 ms | 66.3 | 3.32 |
+| Translations cached | 538 ms | 112 | 5.58 |
+| RAM pages cached, common instructions in the dispatch loop | 435 ms | 138 | 6.90 |
+
+The cached figure is the quicker of two warmed runs (538 ms and 544 ms). In the second that
+follows, about half the samples are the seven instructions of that inner interpreter, and the
+other half are the token bodies, spread over about fourteen pages. The last row is the quicker
+of two warmed runs (435 ms and 438 ms), and the PC at 3 seconds is still `ffef0004`.
+
+### OpenWindows starting
+
+`snaps/sunos413-shell.zip` is SunOS 4.1.3 at a root shell, `ss1#`, 242 emulated seconds from
+reset, before `openwin` is typed. It is 3.3 MB. From that snapshot the benchmark types
+`/usr/openwin/bin/openwin` and watches the screen. The pixels stop changing at 42 emulated
+seconds, and they are still the same at 99 seconds. The picture then is the console `cmdtool`,
+File Manager at `/`, Help Viewer on page 1 of 45, and the wastebasket. With the translation
+caches, two runs took 7.6 and 7.7 seconds of host time, 5.5× and 5.4× an SS1, 110 and 109 MIPS.
+A profile of that startup put 42% of the host samples in the dispatch, 17% in loads and stores
+and 4% in the branch condition. The instruction cache missed 0.67% of 455 million fetches, and
+the translation cache walked the page tables for 3.0% of 91 million data reads. The frame
+buffer was written 1.7 million times. A 64-page cache of RAM, and running the common
+instructions inside the dispatch loop, brought two further runs to 5.9 and 6.0 seconds, 7.1×
+and 7.0× an SS1, 141 and 139 MIPS. Caching frame-buffer pages, so a pixel store skips the page
+walk, left a later run at 5.9 seconds: the startup writes the screen 1.7 million times, and that
+is not where the seconds go. Multiply steps, doubleword loads and stores, `SAVE`, `RESTORE` and
+the cache-flush stores were the instructions still leaving that loop: together 22 million of the
+30 million that did, over those 42 seconds. Running them in the loop as well left two runs at
+5.9 and 6.0 seconds, the same picture. A profile of the first 20 seconds then put 67% of the
+samples in the dispatch loop and 6% in the rest of the interpreter. Keeping the current
+instruction page in the loop, so those instructions do not look the tag up again, brought three
+runs to 5.6, 5.7 and 5.8 seconds, 7.5×, 7.4× and 7.3× an SS1, 150, 148 and 145 MIPS. The changed-pixel counts at
+20, 30, 40 and 42 seconds are
+the same as the earlier runs. The splash with the OpenWindows 3 logo is on the screen at 20
+emulated seconds, and the `cmdtool` is up at 30.
+
 ## Not measured yet
 
 - The Apple ][ rungs under Node 26.
+- The same runs in Chrome. OpenWindows starting, above, is the window system drawing, measured in Node.
 - Any of it in Firefox or Safari.
 - A whole Forth colon definition compiled as one function, which is not built
   ([FORTH-DAY.md](FORTH-DAY.md#a-whole-colon-definition-as-one-function)).

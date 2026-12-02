@@ -288,7 +288,8 @@ server. It writes `SimCity`, `GetKey`, `SimCity.NewCity`, `SimCity.GenerateCity`
 setenv DISPLAY unix:0; cd /home/SimCity; (./SimCity >& /tmp/simcity.log &)
 ```
 
-The script starts `SimCity_elmd` and then `sim`, which says "Network license key missing.
+`sim` writes its effects to `/dev/audio`, which is the AMD 79C30. The page plays that once the
+screen has been clicked. The script starts `SimCity_elmd` and then `sim`, which says "Network license key missing.
 Running in demo mode..." and opens the "Welcome To SimCity" window and the HyperLook Edition's
 scenario chooser. Demo mode lasts five minutes and cannot save. A key is either node locked, ten
 characters in `Resources/Passwords` for the `hostid` (`ffffffff` here, the blank IDPROM), or a

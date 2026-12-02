@@ -23,6 +23,11 @@ export interface SbusCard {
 	/** A word read at a byte offset in the slot, word aligned; mask selects the byte lanes. */
 	read(offset: number, mask: number): number;
 	write(offset: number, data: number, mask: number): void;
+	/**
+	 * The byte index in video memory of this page, when the whole 4 KB page is pixels.
+	 * The offset is the page-aligned address within the slot.
+	 */
+	framePage?(offset: number): { vram: Uint8Array; index: number; dirty: Uint8Array; stride: number } | null;
 }
 
 /** The processor interrupt level for each SBus level on the sun4c (MAME's sun4c_state). */

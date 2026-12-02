@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { Am7990 } from "./am7990.js";
+import { Am79c30, type Am79c30Host } from "./am79c30.js";
 import { Bwtwo } from "./bwtwo.js";
 import { Cgthree } from "./cgthree.js";
 import { Sparc, TT, type SparcBus } from "./cpu.js";
@@ -122,6 +123,82 @@ test("the in and out registers overlap across save", () => {
 	const { cpu } = cpuWith([f3(2, O0, OR, 0, 42), f3(2, 14, SAVE, 14, -96)]);
 	cpu.run(2);
 	assert.equal(cpu.reg(I0), 42);
+});
+
+test("a save into a masked window traps from the dispatch loop", () => {
+	const { cpu } = cpuWith([f3(2, 14, SAVE, 14, -96)]);
+	cpu.et = 1;
+	cpu.tbr = 0x1000;
+	cpu.wim = 1 << ((cpu.cwp + 6) % 7);
+	cpu.run(1);
+	assert.equal(cpu.lastTrap, TT.WINDOW_OVERFLOW);
+	assert.equal(cpu.pc, 0x1050);
+	assert.equal(cpu.et, 0);
+});
+
+test("a loop in RAM matches the interpreter through the dispatch loop", () => {
+	const LDD = 0x03, STD = 0x07, Mulscc = 0x24, RESTORE = 0x3d;
+	const body = [
+		sethi(G1, 0x1000),
+		f3(2, G2, OR, 0, 1),
+		f3(2, G3, OR, 0, 2),
+		f3(2, G2, ADDCC, G2, 1),
+		f3(3, G2, STD, G1, 0),
+		f3(3, G2, STD, G1, 8),
+		f3(3, O0, LDD, G1, 8),
+		f3(3, 4, LD, G1, 0),
+		f3(3, G2, 5, G1, 16),
+		f3(3, 5, LDUB, G1, 16),
+		f3r(2, G2, Mulscc, G2, G3),
+		f3(2, 14, SAVE, 14, -64),
+		f3(2, 0, RESTORE, 0, 0),
+		f3(2, G3, SUBCC, G3, 2),
+		bicc(1, false, 3),
+		NOP,
+		f3(2, 6, OR, 0, 9),
+		NOP,
+	];
+	const baAt = body.length;
+	body.push(bicc(8, false, -baAt), NOP);
+	const rom = new Uint8Array(16);
+	const fast = new Sun4c({ model: SS1, rom, ramMB: 16 });
+	const slow = new Sun4c({ model: SS1, rom, ramMB: 16 });
+	for (const m of [fast, slow]) {
+		m.boot = false;
+		m.cpu.onIdle = null;
+		m.segmap[0] = 1;
+		m.pte[1 << 6] = PTE_VALID | PTE_WRITE | 0;
+		m.pte[(1 << 6) + 1] = PTE_VALID | PTE_WRITE | 1;
+		for (let i = 0; i < body.length; i++) m.ram[i] = body[i]!;
+	}
+	fast.cpu.run(4000);
+	while (slow.cpu.cycles < fast.cpu.cycles && !slow.cpu.errorMode) slow.cpu.step();
+	assert.equal(fast.cpu.errorMode, false);
+	assert.equal(slow.cpu.pc, fast.cpu.pc);
+	assert.equal(slow.cpu.npc, fast.cpu.npc);
+	assert.equal(slow.cpu.cycles, fast.cpu.cycles);
+	assert.equal(slow.cpu.icc, fast.cpu.icc);
+	assert.equal(slow.cpu.y, fast.cpu.y);
+	assert.equal(slow.cpu.cwp, fast.cpu.cwp);
+	assert.equal(slow.cpu.lastTrap, fast.cpu.lastTrap);
+	for (let i = 0; i < fast.cpu.r.length; i++) assert.equal(slow.cpu.r[i], fast.cpu.r[i], `register file ${i}`);
+	for (let i = 0; i < 8; i++) assert.equal(slow.ram[1024 + i], fast.ram[1024 + i], `ram ${i}`);
+	assert.notEqual(fast.cpu.reg(O0), 0, "the double load wrote a register");
+});
+
+test("mulscc in the dispatch loop matches the interpreter", () => {
+	const code = [f3r(2, G1, 0x24, G1, G2), f3r(2, G1, 0x24, G1, G2), f3r(2, G1, 0x24, G1, G2), f3r(2, G1, 0x24, G1, G2)];
+	const fast = cpuWith(code).cpu;
+	const slow = cpuWith(code).cpu;
+	fast.y = slow.y = 0x5;
+	fast.setReg(G2, 3);
+	slow.setReg(G2, 3);
+	fast.run(4);
+	for (let i = 0; i < 4; i++) slow.step();
+	assert.equal(fast.reg(G1), slow.reg(G1));
+	assert.equal(fast.y, slow.y);
+	assert.equal(fast.icc, slow.icc);
+	assert.equal(fast.pc, slow.pc);
 });
 
 test("disassembly of common kernel instructions", () => {
@@ -374,4 +451,104 @@ test("cgthree: the Bt458 colour map through word writes, and a byte a pixel", ()
 	assert.equal(cg.vram[1152 * 2 + 1], 0x02);
 	assert.equal(cg.dirty[2], 1);
 	assert.equal(cg.read(0xbff800 + 1152 * 2, -1), 0x00020000);
+	assert.equal(cg.framePage(0x800000)?.index, 0);
+	assert.equal(cg.framePage(0x400000), null);
+});
+
+/** A clock the audio chip can schedule on, without a CPU. */
+class AudioHost implements Am79c30Host {
+	t = 0;
+	readonly clock = SS1.clock;
+	irqs = 0;
+	private events: { t: number; fn: () => void }[] = [];
+	now(): number {
+		return this.t;
+	}
+	at(t: number, fn: () => void): void {
+		this.events.push({ t, fn });
+	}
+	irq(): void {
+		this.irqs++;
+	}
+	/** Runs to t, firing what came due. */
+	until(t: number): void {
+		this.t = t;
+		for (;;) {
+			let k = -1;
+			for (let i = 0; i < this.events.length; i++) if (this.events[i]!.t <= this.t && (k < 0 || this.events[i]!.t < this.events[k]!.t)) k = i;
+			if (k < 0) return;
+			this.events.splice(k, 1)[0]!.fn();
+		}
+	}
+}
+
+test("a cached double load and store, and a cache flush that leaves RAM alone", () => {
+	const words = (code: number[]) => {
+		const rom = new Uint8Array(code.length * 4);
+		code.forEach((w, i) => new DataView(rom.buffer).setInt32(i * 4, w));
+		return rom;
+	};
+	const LDD = 0x03, STD = 0x07;
+	const va = 0x0fe00000;
+	const sta = (rd: number, rs1: number, asi: number, rs2: number) => ((3 << 30) | (rd << 25) | (0x14 << 19) | (rs1 << 14) | (asi << 5) | rs2) | 0;
+	const lda = (rd: number, rs1: number, asi: number, rs2: number) => ((3 << 30) | (rd << 25) | (0x10 << 19) | (rs1 << 14) | (asi << 5) | rs2) | 0;
+	const code = [
+		sethi(G1, va),
+		f3(2, G2, OR, 0, 0x11),
+		f3(2, G3, OR, 0, 0x22),
+		f3(3, G2, STD, G1, 0),
+		f3(3, G2, STD, G1, 8),
+		f3(3, O0, LDD, G1, 8),
+		sta(G2, G1, 0x0d, 0),
+		lda(4, G1, 0x0d, 0),
+		f3(3, 5, LD, G1, 0),
+		bicc(8, false, 0),
+		NOP,
+	];
+	const m = new Sun4c({ model: SS1, rom: words(code), ramMB: 16 });
+	m.segmap[(va >>> 18) & 0xfff] = 5;
+	m.pte[5 << 6] = PTE_VALID | PTE_WRITE | 3;
+	m.run(80);
+	assert.equal(m.cpu.reg(O0), 0x11);
+	assert.equal(m.cpu.reg(O0 + 1), 0x22);
+	assert.equal(m.cpu.reg(4), 0, "a flush load reads zero");
+	assert.equal(m.cpu.reg(5), 0x11, "the flush store did not write RAM");
+	assert.equal(m.ram[(3 << 10) + 2], 0x11);
+	assert.equal(m.cpu.lastTrap, -1);
+});
+
+test("AMD 79C30: an armed chip interrupts at 8 kHz and the Bb byte is a sample", () => {
+	const host = new AudioHost();
+	const chip = new Am79c30(host);
+	// ba . so the CPU spins instead of taking the unimplemented-instruction trap.
+	const m = new Sun4c({ model: SS1, rom: new Uint8Array([0x10, 0x80, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00]), ramMB: 1 });
+	// CR then DR, byte lanes of the word at 0xf7201000. INIT active, interrupts on; MCR4 Bb interrupt.
+	m.type1Write(0x07201000, 0x21 << 24, 0xff000000);
+	m.type1Write(0x07201000, 0x01 << 16, 0x00ff0000);
+	m.type1Write(0x07201000, 0x44 << 24, 0xff000000);
+	m.type1Write(0x07201000, 0x08 << 16, 0x00ff0000);
+	assert.equal(m.cpu.irl, 0);
+	m.run(SS1.clock / 8000);
+	assert.equal(m.cpu.irl, 13);
+	// Reading the interrupt register clears it. The byte lane is the top of the word.
+	assert.equal(m.type1Read(0x07201000, 0xff000000) >>> 24, 0x10);
+	assert.equal(m.cpu.irl, 0);
+	// μ-law 0xff is silence. 0x00 is a large negative sample.
+	m.type1Write(0x07201004, 0xff << 16, 0x00ff0000);
+	m.type1Write(0x07201004, 0x00 << 16, 0x00ff0000);
+	const heard = new Float32Array(4);
+	assert.equal(m.audio.take(heard), 2);
+	assert.equal(heard[0], 0);
+	assert.ok(heard[1]! < -0.5);
+
+	chip.write(0, 0x21);
+	chip.write(1, 0x01);
+	chip.write(0, 0x44);
+	chip.write(1, 0x08);
+	host.until(host.clock / 8000);
+	assert.equal(chip.irq, true);
+	assert.equal(chip.read(0), 0x10);
+	assert.equal(chip.irq, false);
+	host.until((host.clock / 8000) * 3);
+	assert.equal(chip.irq, true);
 });

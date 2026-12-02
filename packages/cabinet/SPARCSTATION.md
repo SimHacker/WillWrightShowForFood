@@ -142,7 +142,7 @@ What it does:
   `runs.snapshot` set to a zip under `snaps/` in the work directory opens the page at that
   moment instead of at the PROM. The zip is not in this repo.
 
-Not built: the GX, audio (its registers read as nothing), the network beyond
+Not built: the GX, the network beyond
 the chip, Solaris 2.2 (the disk has 2.1), and the comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)
 calls for. So far the CPU is checked by the unit tests in `src/sparc/sparc.test.ts` and by
 booting.
@@ -355,7 +355,9 @@ For the SS2, from MAME's and TME's device lists:
 - **SCSI**: the DMA controller (LSI 64854 in TME) and the ESP (NCR 53C90), with disk, CD-ROM and
   tape.
 - **Ethernet**: the AMD 7990 LANCE.
-- **Audio**: the AMD 79C30.
+- **Audio**: the AMD 79C30 at obio `0xf7201000`, interrupt level 13. SunOS calls it `audio0`.
+  It interrupts 8000 times a second while a program has `/dev/audio` open, one μ-law byte each
+  time, and the page plays those bytes. The microphone reads as silence.
 - **Floppy**, last.
 - **SBus**: three slots, each card with its FCode PROM.
 
@@ -372,24 +374,35 @@ built to, each to be measured as the PDP-7's rungs were ([BENCHMARKS.md](BENCHMA
   variables, and the registers, `PSR`, `WIM`, `TBR` and `Y` in one `Int32Array`. Locals are
   written back when the loop leaves for a trap, a device or the end of a slice.
 - **The register file is flat.** One `Int32Array` of 8 globals and 16 registers per window.
-  Two 32-entry maps from register number to index are rebuilt on `SAVE`, `RESTORE`, a trap and
-  `RETT`: one for reads, where `%g0` maps to a slot that is always zero, and one for writes,
+  Two 32-entry maps from register number to index are copied from a table on `SAVE`, `RESTORE`,
+  a trap and `RETT`: one for reads, where `%g0` maps to a slot that is always zero, and one for writes,
   where `%g0` maps to a discard slot. An operand is then `R[rmap[rs1]]`, with no test for
   register 0.
 - **Memory is one word per element**, as [DESIGN.md](DESIGN.md) asks: RAM is an `Int32Array` of
   big-endian words in guest order. A word load is one array read; a byte load is a shift and a
   mask. Disk and DMA data convert at the device boundary.
-- **The MMU has a software TLB.** Direct-mapped `Int32Array`s indexed by virtual page number,
-  tagged with the page and the context, separately for supervisor and user, and for read, write
-  and fetch. A hit gives the RAM word index of the page. A miss walks the segment map and PMEG,
-  checks the protection, and fills the entry or raises the fault. Stores to the segment and page
-  maps invalidate the entries they cover. Because the tag holds the context, a context switch
-  flushes nothing.
-- **Fetch remembers its page.** While `pc` stays in one 4 KB page the loop skips the TLB.
+- **The MMU has a software TLB.** 8192 direct-mapped entries, tagged with the virtual page and
+  the context. A hit on a RAM page is the word index of that page plus its permission bits, and
+  the accessed and modified bits are set on the miss that fills the entry. A device access or a
+  fault still walks the segment map and the PMEG. A store to either map drops the whole table.
+  The context is part of the tag, so a context switch drops only the fetch cache.
+- **Fetch remembers sixteen pages.** A hit reads the instruction straight out of RAM. The
+  supervisor bit is part of the tag, and the cache is cleared with the TLB. The dispatch loop
+  keeps the current page's base, so the instructions after the first do not look the tag up
+  again. Leaving the loop drops it.
+- **Data pages are cached too.** Sixty-four direct-mapped RAM pages. The write bit is set only
+  once the page is already modified, so the first store still updates the page table. A hit
+  loads or stores the word in RAM. A device page, a miss, or a clean page still goes through
+  the bus.
+- **Frame-buffer pages are cached the same way.** A page that is entirely pixels remembers the
+  byte index in the card's video memory. A hit stores the bytes and marks the row dirty. The
+  colour map and the video control registers still go through the bus.
 - **One dense switch decodes.** `op` and `op3` (or `op2`) together index one switch, which V8
-  compiles to a jump table. Rare instructions (the ASI loads and stores, `RDPSR` and `WRPSR`,
-  traps, the FPU) are calls out of the loop so the loop stays small enough to optimize. Calls
-  through a table of closures are avoided in the hot path: they defeated inlining on the PDP-7
+  compiles to a jump table. The loop runs the common arithmetic, the branches and calls, `SAVE`
+  and `RESTORE`, the multiply step, `RDPSR` and `WRPSR`, and cached loads and stores including a
+  doubleword. A cache-flush ASI is a no-op there. A miss, a trap, the FPU, and the other
+  alternate-space operations still go through `step`. Calls through a table of closures are
+  avoided in the hot path: they defeated inlining on the PDP-7
   ([BENCHMARKS.md](BENCHMARKS.md#how-it-got-there)).
 - **Condition codes are lazy.** A `cc` instruction records its operation, operands and result;
   `Bicc` evaluates its condition from those, and `N`, `Z`, `V` and `C` are worked out only when
@@ -403,15 +416,22 @@ built to, each to be measured as the PDP-7's rungs were ([BENCHMARKS.md](BENCHMA
   call site there sees many classes and that is acceptable, because it runs once per device
   access and not once per instruction.
 - **Time is events.** Devices schedule events on a cycle count, and the loop runs to the next
-  one, as the cabinet's PDP-7 and KA10 devices do. SunOS's idle loop spins; once it is
-  recognized, the loop jumps to the next event. In Korz that becomes an accelerator slot
-  ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), "a UNIX idle loop").
+  one, as the cabinet's PDP-7 and KA10 devices do. SunOS's idle loop is a short poll of three
+  flags. Once that branch has been taken twice and the instructions in between are only loads,
+  `sethi`, tests into `%g0` and branches, the CPU jumps to the next timer interrupt or device
+  event, and the counter-timers advance by that many microseconds in one step. A loop that
+  counts down a register still runs. On the saved OpenWindows desktop that is most of the
+  instructions ([BENCHMARKS.md](BENCHMARKS.md#sparcstation-1)). In Korz the same idea is an
+  accelerator slot ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), "a UNIX idle loop").
 - **No allocation in the loop**, so the garbage collector has nothing to collect while it runs.
 
 **The speed to aim for.** An SS2 runs 28.5 MIPS. The PDP-7 switch runs 47 to 92 million
-instructions a second in Node 26 on an M4 Max. A SPARC switch does a TLB lookup on every load
-and store and will be slower than that. Running faster than a real SS2 in Chrome is the goal; the
-measurements go in BENCHMARKS.md when there is something to measure.
+instructions a second in Node 26 on an M4 Max. A SPARC load or store checks a translation
+cache, and a miss walks the page tables. On an M4 Max in Node 20, the
+idle OpenWindows desktop runs at 369 times an SS1, starting OpenWindows runs at 7.4 times, and
+the first three seconds of a cold boot, which is OpenBoot's Forth, run at 6.9 times
+([BENCHMARKS.md](BENCHMARKS.md#sparcstation-1)). Running faster than a real SS2 in Chrome while
+a program is drawing is still the goal.
 
 ## Faster than history
 
@@ -425,8 +445,11 @@ In the order they are likely to pay:
 
 1. **Disks with no seek or rotation.** A SCSI command completes on the next event. Much of a
    1990s desktop's waiting is the disk.
-2. **Idle skipping**, already in the design ([above](#the-interpreter-written-for-v8)): an idle
-   machine costs the host nothing.
+2. **Idle skipping** is in ([above](#the-interpreter-written-for-v8), and the number in
+   [BENCHMARKS.md](BENCHMARKS.md#sparcstation-1)). What remains of OpenWindows starting is the
+   dispatch of the instructions the desktop runs. No 64-byte block of that startup is more than
+   about a tenth of any ten-second stretch, so one copied loop is a small piece of it. Disk
+   waits are still in there too.
 3. **Drawing as host code**, at the level of the drawing routines or of the GX engine
    ([Drawing fast](#drawing-fast-which-level-to-emulate)). A larger screen comes after that: the GX+ and TGX+ drove 1600×1280
    from 4 MB, and the drivers read the size from the card's PROM. A larger size needs a new
@@ -518,7 +541,10 @@ Built, in `apps/ties`:
   change redraws the whole screen. It runs flat out until the first key or click, then at the
   speed of an SS1, or at a speed picked on the page.
 - **The disk** is read by synchronous HTTP range requests in 64 KB chunks, each kept once
-  fetched. Writes stay in the worker's memory, so a reload boots the image as it is on the disk.
+  fetched. Writes are appended to a log in the browser's origin private file system, one log
+  for a disk booted from the image and another for each snapshot, and played back over the
+  image on the next load. A snapshot's own blocks come back with the snapshot, and writes made
+  after it opens sit on top of those.
 - **The keyboard and mouse**
   ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)): keys and the
   pointer go to the machine while the screen is focused. A click focuses it, and that click is a
@@ -540,12 +566,13 @@ Built, in `apps/ties`:
   Root's csh has `/usr/openwin/bin` and `/usr/openwin/demo` at the front of `path`, in the shell
   that is running and in `/.cshrc` for the next one. The OpenWindows demos are in
   `/usr/openwin/demo`. `/usr/demo` stays on the default path.
+  `snaps/sunos413-shell.zip` is the same boot stopped earlier, at a root shell, before
+  `openwin` is typed. From there OpenWindows is up in 42 emulated seconds
+  ([BENCHMARKS.md](BENCHMARKS.md#openwindows-starting)).
 
 Not built:
 
 - **WebGPU** for the frame buffer ([above](#the-frame-buffers)).
-- **Disks kept** in the browser's origin private file system, with writes in an overlay, so a
-  reset or a new release of the image does not lose them.
 - **The live site**: serving the disk images, and the snapshots, from it is Don's decision.
 - **The network** later: the LANCE on the cabinet's WebSocket transport
   ([TINY-ARPA.md](TINY-ARPA.md)), so a NeWS client outside the machine can reach `xnews`.

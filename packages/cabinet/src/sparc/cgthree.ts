@@ -42,6 +42,16 @@ export class Cgthree implements SbusCard {
 		this.fbc.resume();
 	}
 
+	/** A 4 KB page that is entirely pixels, or null for the PROM, the RAMDAC and the control block. */
+	framePage(offset: number): { vram: Uint8Array; index: number; dirty: Uint8Array; stride: number } | null {
+		const page = offset & ~0xfff;
+		let index = -1;
+		if (page >= 0x800000 && page + 0x1000 <= 0x900000) index = page - 0x800000;
+		else if (page >= 0xbff800 && page + 0x1000 <= 0xcff800) index = page - 0xbff800;
+		if (index < 0) return null;
+		return { vram: this.vram, index, dirty: this.dirty, stride: CG3_WIDTH };
+	}
+
 	private vramOffset(offset: number): number {
 		if (offset >= 0x800000 && offset < 0x900000) return offset - 0x800000;
 		if (offset >= 0xbff800 && offset < 0xcff800) return offset - 0xbff800;

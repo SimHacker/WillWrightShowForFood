@@ -4,6 +4,7 @@
 // behaviour follow MAME's sun4.cpp and sun4c_mmu.cpp for the SPARCstation 1 (sun4_60).
 
 import { Am7990 } from "./am7990.js";
+import { Am79c30, type Am79c30State } from "./am79c30.js";
 import { Sparc, type SparcBus } from "./cpu.js";
 import { Esp } from "./esp.js";
 import { I82072 } from "./i82072.js";
@@ -51,6 +52,12 @@ export const PTE_SYSTEM = 0x20000000;
 export const PTE_NOCACHE = 0x10000000;
 export const PTE_ACCESSED = 0x02000000;
 export const PTE_MODIFIED = 0x01000000;
+
+/** Direct-mapped translations. A hit is a RAM page; devices and faults stay on the walk. */
+const TLB_MASK = 8191;
+const TLB_WRITE = 1;
+const TLB_SYSTEM = 2;
+const TLB_DIRTY = 4;
 
 // System enable register bits.
 const ENA_NOTBOOT = 0x80;
@@ -103,6 +110,8 @@ export interface BoardState {
 	type1Va: number;
 	resets: number;
 	serial: { busy: boolean; due: number }[];
+	/** Absent in snapshots taken before the audio chip was saved. */
+	audio?: Am79c30State;
 }
 
 export class Sun4c implements SparcBus {
@@ -147,11 +156,16 @@ export class Sun4c implements SparcBus {
 	private dmaBusy = false;
 	readonly esp: Esp;
 	readonly lance: Am7990;
+	readonly audio: Am79c30;
 	/** The cards in SBus slots 1 to 3. */
 	readonly sbus: (SbusCard | null)[] = [null, null, null];
 	private serial: { channel: SccChannel; dev: SerialDevice; busy: boolean; due: number }[] = [];
 
 	private nextTick = 0;
+	private readonly tlbCtx = new Uint16Array(TLB_MASK + 1);
+	private readonly tlbVpn = new Int32Array(TLB_MASK + 1);
+	private readonly tlbBase = new Int32Array(TLB_MASK + 1);
+	private readonly tlbPerm = new Uint8Array(TLB_MASK + 1);
 	private readonly cyclesPerTick: number;
 	private sccEvent = Infinity;
 	private events: { t: number; fn: () => void }[] = [];
@@ -162,6 +176,11 @@ export class Sun4c implements SparcBus {
 	constructor(opts: Sun4cOptions) {
 		this.model = opts.model ?? SS1;
 		this.cpu = new Sparc(this, { nwindows: this.model.nwindows });
+		this.cpu.onIdle = (now) => this.idleGap(now);
+		// ASIs 5 to 7 and 0xc to 0xf are the cache flushes. The cache is not emulated, so they do nothing.
+		const inert = new Uint8Array(256);
+		for (const asi of [5, 6, 7, 0xc, 0xd, 0xe, 0xf]) inert[asi] = 1;
+		this.cpu.inertAsi = inert;
 		this.cyclesPerTick = this.model.clock / 1_000_000;
 
 		const mb = opts.ramMB ?? 16;
@@ -241,6 +260,7 @@ export class Sun4c implements SparcBus {
 			this.attachSerial(this.scc0.a, kbd);
 		}
 		if (opts.mouse) this.attachSerial(this.scc0.b, opts.mouse);
+		this.audio = new Am79c30(host);
 		this.reset();
 	}
 
@@ -296,6 +316,7 @@ export class Sun4c implements SparcBus {
 		this.buserr.fill(0);
 		this.segmap.fill(0);
 		this.pte.fill(0);
+		this.flushTlb();
 		this.parityErr = 0;
 		this.memErr = 0;
 		this.irqReg = 0;
@@ -316,6 +337,7 @@ export class Sun4c implements SparcBus {
 		this.scc1.reset();
 		this.fdc.reset();
 		for (const card of this.sbus) card?.reset();
+		this.audio.reset();
 		for (const s of this.serial) s.busy = false;
 		for (const s of this.serial) this.serialPump(s);
 		this.nextTick = this.cpu.cycles + this.cyclesPerTick;
@@ -327,13 +349,16 @@ export class Sun4c implements SparcBus {
 		const cpu = this.cpu;
 		const end = cpu.cycles + cycles;
 		while (cpu.cycles < end && !cpu.errorMode) {
-			const stop = Math.min(end, this.nextTick, this.sccEvent, this.eventAt);
-			cpu.run(stop);
+			const k = this.ticksUntilLimit();
+			const timerStop = this.nextTick + (k - 1) * this.cyclesPerTick;
+			const stop = Math.min(end, timerStop, this.sccEvent, this.eventAt);
+			if (cpu.cycles < stop) cpu.run(stop);
 			const t = cpu.cycles;
 			if (t >= this.eventAt) this.runEvents(t);
-			while (t >= this.nextTick) {
-				this.tick();
-				this.nextTick += this.cyclesPerTick;
+			if (t >= this.nextTick) {
+				const n = Math.min(k, (((t - this.nextTick) / this.cyclesPerTick) | 0) + 1);
+				this.advanceTicks(n);
+				this.nextTick += n * this.cyclesPerTick;
 			}
 			if (t >= this.sccEvent) {
 				this.sccEvent = Infinity;
@@ -344,17 +369,52 @@ export class Sun4c implements SparcBus {
 		}
 	}
 
-	/** The counter-timers advance every microsecond, by 1 << 10, and interrupt at their limits. */
-	private tick(): void {
-		const c = this.timerCount;
-		const l = this.timerLimit;
+	/** Cycles from now until the next timer limit, serial event or scheduled device event. */
+	private idleGap(now: number): number {
+		const k = this.ticksUntilLimit();
+		let stop = this.nextTick + (k - 1) * this.cyclesPerTick;
+		if (this.sccEvent < stop) stop = this.sccEvent;
+		if (this.eventAt < stop) stop = this.eventAt;
+		const gap = stop - now;
+		return gap > 0 ? gap : 0;
+	}
+
+	/** Microsecond ticks until a counter matches its limit. An unaligned counter is one tick. */
+	private ticksUntilLimit(): number {
+		let n = 0x200000;
+		for (let i = 0; i < 2; i++) {
+			const low = this.timerCount[i]! & 0x7fffffff;
+			const lim = this.timerLimit[i]! & 0x7fffffff;
+			let diff = (lim - low) & 0x7fffffff;
+			if (diff === 0) diff = 0x80000000;
+			if ((diff & 1023) !== 0) return 1;
+			const k = diff >>> 10;
+			if (k < n) n = k;
+		}
+		return n;
+	}
+
+	/** Advances both counters by n microseconds. A counter that reaches its limit interrupts. */
+	private advanceTicks(n: number): void {
 		let changed = false;
 		for (let i = 0; i < 2; i++) {
-			c[i] = (c[i]! + 1024) | 0;
-			if ((c[i]! & 0x7fffffff) === (l[i]! & 0x7fffffff)) {
-				c[i] = 0x80000000 | 1024;
-				l[i]! |= 0x80000000;
+			const lim = this.timerLimit[i]! & 0x7fffffff;
+			const low = this.timerCount[i]! & 0x7fffffff;
+			let diff = (lim - low) & 0x7fffffff;
+			if (diff === 0) diff = 0x80000000;
+			if ((diff & 1023) === 0 && n >= diff >>> 10) {
+				const rest = n - (diff >>> 10);
+				this.timerCount[i] = ((0x80000000 | 1024) + (rest << 10)) | 0;
+				this.timerLimit[i]! |= 0x80000000;
 				changed = true;
+			} else {
+				const c = (this.timerCount[i]! + (n << 10)) | 0;
+				this.timerCount[i] = c;
+				if ((c & 0x7fffffff) === lim) {
+					this.timerCount[i] = 0x80000000 | 1024;
+					this.timerLimit[i]! |= 0x80000000;
+					changed = true;
+				}
 			}
 		}
 		if (changed) this.updateIrq();
@@ -375,6 +435,7 @@ export class Sun4c implements SparcBus {
 		if (this.fdc.irq) lines |= 1 << 11;
 		if (this.dmaIrq) lines |= 1 << 3;
 		if (this.lance.irq) lines |= 1 << 5;
+		if (this.audio.irq) lines |= 1 << 13;
 		for (const card of this.sbus) if (card?.irq) lines |= 1 << SBUS_TO_CPU[card.level]!;
 		this.cpu.irl = lines ? 31 - Math.clz32(lines) : 0;
 	}
@@ -412,16 +473,77 @@ export class Sun4c implements SparcBus {
 			case 3: {
 				const s = mask === (0xffff0000 | 0) ? (data >>> 16) & 0xff : mask === (0xff000000 | 0) ? (data >>> 24) & 0xff : mask === -1 ? data & 0xff : 0;
 				this.segmap[this.segBase + ((addr >>> 18) & 0xfff)] = s;
+				this.flushTlb();
 				return;
 			}
 			case 4: {
 				// Bits 23..16 of an entry are not stored.
 				const i = this.pmeg(addr >>> 2);
 				this.pte[i] = ((this.pte[i]! & ~mask) | (data & mask)) & (0xff00ffff | 0);
+				this.flushTlb();
 				return;
 			}
 		}
 		// ASIs 5 to 7 and 0xc to 0xf are the cache flushes; the cache is not emulated.
+	}
+
+	/** Drops every cached translation. A segment or page map store, and a reset, call this. */
+	private flushTlb(): void {
+		this.tlbCtx.fill(0);
+		this.cpu.clearFetch();
+	}
+
+	/** Remembers a RAM page so the next access in it skips the walk. The whole page has to sit in RAM. */
+	private cacheRam(asi: number, word: number, pte: number): void {
+		const pageP = (pte & 0xffff) << 10;
+		if ((pageP | 0x3ff) >= this.ramWords) return;
+		const set = (pageP >>> 22) & 3;
+		const base = this.ramSetBase[set]! + (pageP & this.ramSetMask[set]!);
+		const vpn = word >>> 10;
+		const slot = vpn & TLB_MASK;
+		this.tlbCtx[slot] = this.context + 1;
+		this.tlbVpn[slot] = vpn;
+		this.tlbBase[slot] = base;
+		this.tlbPerm[slot] = (pte & PTE_WRITE ? TLB_WRITE : 0) | (pte & PTE_SYSTEM ? TLB_SYSTEM : 0) | (pte & PTE_MODIFIED ? TLB_DIRTY : 0);
+		if (asi < 10) this.rememberFetch(vpn, base, asi);
+		else this.rememberData(vpn, base, asi, (pte & PTE_WRITE) !== 0 && (pte & PTE_MODIFIED) !== 0);
+	}
+
+	/** The CPU's data cache: the next load or store in this page skips the walk. */
+	private rememberData(vpn: number, base: number, asi: number, write: boolean): void {
+		const cpu = this.cpu;
+		const slot = vpn & 63;
+		cpu.dataTag[slot] = vpn | ((asi & 1) << 20);
+		cpu.dataBase[slot] = base;
+		cpu.dataWrite[slot] = write ? 1 : 0;
+		cpu.dataRam = this.ram;
+	}
+
+	/** A whole page of frame-buffer pixels, so the next store in it skips the walk. */
+	private rememberFrame(asi: number, word: number, pa: number, write: boolean): void {
+		if (pa < 0x0a000000) return;
+		const card = this.sbus[(pa - 0x0a000000) >>> 25];
+		const frame = card?.framePage?.((pa & 0x1ffffff) & ~0xfff);
+		if (!frame) return;
+		const cpu = this.cpu;
+		const vpn = word >>> 10;
+		const slot = vpn & 31;
+		cpu.fbTag[slot] = vpn | ((asi & 1) << 20);
+		cpu.fbBase[slot] = frame.index;
+		cpu.fbWrite[slot] = write ? 1 : 0;
+		cpu.fbVram = frame.vram;
+		cpu.fbDirty = frame.dirty;
+		cpu.fbStride = frame.stride;
+	}
+
+	/** The instruction fetch uses this page until the supervisor bit or the context changes. */
+	private rememberFetch(vpn: number, base: number, asi: number): void {
+		const cpu = this.cpu;
+		const tag = vpn | ((asi & 1) << 20);
+		const slot = tag & 15;
+		cpu.fetchTag[slot] = tag;
+		cpu.fetchBase[slot] = base;
+		cpu.fetchRam = this.ram;
 	}
 
 	/** The page map index for a word address in the current context. */
@@ -440,6 +562,17 @@ export class Sun4c implements SparcBus {
 
 	private mmuRead(asi: number, word: number, mask: number): number {
 		if (asi === 9 && this.boot) return this.rom[word & 0x1ffff]!;
+		const vpn = word >>> 10;
+		const slot = vpn & TLB_MASK;
+		if (this.tlbCtx[slot] === this.context + 1 && this.tlbVpn[slot] === vpn) {
+			const perm = this.tlbPerm[slot]!;
+			if (!((perm & TLB_SYSTEM) && (asi & 1) === 0)) {
+				const base = this.tlbBase[slot]!;
+				if (asi < 10) this.rememberFetch(vpn, base, asi);
+				else this.rememberData(vpn, base, asi, (perm & TLB_WRITE) !== 0 && (perm & TLB_DIRTY) !== 0);
+				return this.ram[base + (word & 0x3ff)]!;
+			}
+		}
 		const i = this.pmeg(word);
 		const pte = this.pte[i]!;
 		if (pte >= 0) {
@@ -454,13 +587,15 @@ export class Sun4c implements SparcBus {
 			this.buserr[1] = word << 2;
 			return 0;
 		}
-		this.pte[i] = pte | PTE_ACCESSED;
+		if ((pte & PTE_ACCESSED) === 0) this.pte[i] = pte | PTE_ACCESSED;
 		const p = ((pte & 0xffff) << 10) | (word & 0x3ff);
 		switch ((pte >>> 26) & 3) {
 			case 0:
 				if (p < this.ramWords) {
 					const set = (p >>> 22) & 3;
-					return this.ram[this.ramSetBase[set]! + (p & this.ramSetMask[set]!)]!;
+					const at = this.ramSetBase[set]! + (p & this.ramSetMask[set]!);
+					this.cacheRam(asi, word, pte | PTE_ACCESSED);
+					return this.ram[at]!;
 				}
 				if (p >= 0x1000000 && p < 0x4000000) {
 					this.buserr[0] = 0x20;
@@ -468,9 +603,13 @@ export class Sun4c implements SparcBus {
 					this.cpu.mae = true;
 				}
 				return -1;
-			case 1:
+			case 1: {
 				this.type1Va = word;
-				return this.type1Read(p << 2, mask);
+				const pa = p << 2;
+				const v = this.type1Read(pa, mask);
+				if (!this.cpu.mae && asi >= 10) this.rememberFrame(asi, word, pa, (pte & PTE_WRITE) !== 0 && (pte & PTE_MODIFIED) !== 0);
+				return v;
+			}
 		}
 		this.cpu.mae = true;
 		this.buserr[0] = 0x20;
@@ -479,6 +618,18 @@ export class Sun4c implements SparcBus {
 	}
 
 	private mmuWrite(asi: number, word: number, data: number, mask: number): void {
+		const vpn = word >>> 10;
+		const slot = vpn & TLB_MASK;
+		if (this.tlbCtx[slot] === this.context + 1 && this.tlbVpn[slot] === vpn) {
+			const perm = this.tlbPerm[slot]!;
+			if ((perm & TLB_WRITE) && (perm & TLB_DIRTY) && !((perm & TLB_SYSTEM) && (asi & 1) === 0)) {
+				const base = this.tlbBase[slot]!;
+				if (asi >= 10) this.rememberData(vpn, base, asi, true);
+				const k = base + (word & 0x3ff);
+				this.ram[k] = (this.ram[k]! & ~mask) | (data & mask);
+				return;
+			}
+		}
 		const i = this.pmeg(word);
 		const pte = this.pte[i]!;
 		if (pte >= 0) {
@@ -493,7 +644,7 @@ export class Sun4c implements SparcBus {
 			this.buserr[1] = word << 2;
 			return;
 		}
-		this.pte[i] = pte | PTE_ACCESSED | PTE_MODIFIED;
+		if ((pte & (PTE_ACCESSED | PTE_MODIFIED)) !== (PTE_ACCESSED | PTE_MODIFIED)) this.pte[i] = pte | PTE_ACCESSED | PTE_MODIFIED;
 		const p = ((pte & 0xffff) << 10) | (word & 0x3ff);
 		switch ((pte >>> 26) & 3) {
 			case 0:
@@ -501,15 +652,20 @@ export class Sun4c implements SparcBus {
 					const set = (p >>> 22) & 3;
 					const k = this.ramSetBase[set]! + (p & this.ramSetMask[set]!);
 					this.ram[k] = (this.ram[k]! & ~mask) | (data & mask);
+					this.cacheRam(asi, word, pte | PTE_ACCESSED | PTE_MODIFIED);
 				} else if (p >= 0x1000000 && p < 0x4000000) {
 					this.buserr[0] = 0x8020;
 					this.buserr[1] = 0x04000000 + (p << 2);
 					this.cpu.mae = true;
 				}
 				return;
-			case 1:
+			case 1: {
 				this.type1Va = word;
-				return this.type1Write(p << 2, data, mask);
+				const pa = p << 2;
+				this.type1Write(pa, data, mask);
+				if (!this.cpu.mae && asi >= 10) this.rememberFrame(asi, word, pa, true);
+				return;
+			}
 		}
 		this.cpu.mae = true;
 		this.buserr[0] = 0x8020;
@@ -551,10 +707,12 @@ export class Sun4c implements SparcBus {
 			case 3:
 				this.context = (data >>> 24) & 0xff;
 				this.segBase = (this.context & this.model.ctxMask) * 4096;
+				this.cpu.clearFetch();
 				return;
 			case 4:
 				this.systemEnable = (data >>> 24) & 0xff;
 				this.boot = !(this.systemEnable & ENA_NOTBOOT);
+				this.cpu.clearFetch();
 				if (this.systemEnable & ENA_RESET) {
 					this.resets++;
 					this.systemEnable = 0;
@@ -658,6 +816,7 @@ export class Sun4c implements SparcBus {
 				if (pa & 0xf80000) break;
 				return this.rom[(pa >>> 2) & 0x1ffff]!;
 			case 0x07:
+				if (pa >= 0x07201000 && pa < 0x07201020) return this.bytes(mask, (lane) => this.audio.read((pa & 0x1f) + lane));
 				if ((pa & 0xfffff8) === 0x200000) return this.bytes(mask, (lane) => this.fdcRead((pa & 4) | lane));
 				if ((pa & 0xfffffc) === 0x400000) return mask & 0xff ? this.auxio : 0;
 				break;
@@ -730,6 +889,7 @@ export class Sun4c implements SparcBus {
 				if (pa & 0xf80000) break;
 				return;
 			case 0x07:
+				if (pa >= 0x07201000 && pa < 0x07201020) return this.writeBytes(data, mask, (lane, b) => this.audio.write((pa & 0x1f) + lane, b));
 				if ((pa & 0xfffff8) === 0x200000) return this.writeBytes(data, mask, (lane, b) => this.fdcWrite((pa & 4) | lane, b));
 				if ((pa & 0xfffffc) === 0x400000) {
 					if (mask & 0xff) this.auxioWrite(data & 0xff);
@@ -939,6 +1099,7 @@ export class Sun4c implements SparcBus {
 			dmaCount: this.dmaCount, dmaPack: this.dmaPack, dmaTcRead: this.dmaTcRead, dmaIrq: this.dmaIrq,
 			nextTick: this.nextTick, type1Va: this.type1Va, resets: this.resets,
 			serial: this.serial.map((s) => ({ busy: s.busy, due: s.due })),
+			audio: this.audio.state(),
 		};
 	}
 
@@ -958,6 +1119,7 @@ export class Sun4c implements SparcBus {
 		this.timerLimit.set(s.timerLimit);
 		this.dmaCtrl = s.dmaCtrl;
 		this.dmaAddr = s.dmaAddr;
+		this.flushTlb();
 		this.dmaCount = s.dmaCount;
 		this.dmaPack = s.dmaPack;
 		this.dmaTcRead = s.dmaTcRead;
@@ -969,6 +1131,8 @@ export class Sun4c implements SparcBus {
 			slot.busy = s.serial[i]!.busy;
 			slot.due = s.serial[i]!.due;
 		});
+		if (s.audio) this.audio.setState(s.audio);
+		else this.audio.reset();
 	}
 
 	/** The keyboard and mouse attached to the keyboard SCC, if this machine has them. */
@@ -990,6 +1154,7 @@ export class Sun4c implements SparcBus {
 		this.events = [];
 		this.eventAt = Infinity;
 		for (const card of this.sbus) card?.resume?.();
+		this.audio.rearm();
 		for (const s of this.serial) if (s.busy) this.schedule(s.due, () => this.serialDeliver(s));
 		this.esp.rearm();
 		this.sccEvent = Math.min(this.scc0.nextEvent(), this.scc1.nextEvent());

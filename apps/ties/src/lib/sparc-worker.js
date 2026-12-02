@@ -5,7 +5,8 @@
 //
 // The disk is read in 64 KB chunks with HTTP Range requests, each the moment the machine reads
 // it, with a synchronous request, which a worker may make and which the ESP needs, since a SCSI
-// command is answered inside an instruction. What the machine writes stays here, in memory.
+// command is answered inside an instruction. What the machine writes is appended to a log in the
+// browser's origin private file system (sparc-overlay.js) and played back on the next load.
 //
 // Speed: `rate` keeps the machine's time to wall time times the rate, 1 an SS1's own pace,
 // Infinity flat out. In `auto` it runs flat out until the first key or mouse event and at the
@@ -16,9 +17,10 @@
 //
 // In: { type: 'start', system, fb, ram, disk, prom, nvram, fcode, snapshot, canvas }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy }, { type: 'button', n, down },
-// { type: 'speed', rate, auto }.
+// { type: 'speed', rate, auto }, { type: 'flush' }.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, error ({ message }).
 import { Bwtwo, Cgthree, SS1, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip } from '@wwsff/cabinet/sparc';
+import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
@@ -40,6 +42,8 @@ class RangeDisk {
 		this.chunks = new Map();
 		/** @type {Map<number, Uint8Array>} */
 		this.written = new Map();
+		/** @type {OverlayLog | null} */
+		this.overlay = null;
 		this.bytes = 0;
 	}
 
@@ -71,7 +75,9 @@ class RangeDisk {
 			}
 			const at = block * 512;
 			const bytes = this.chunk(Math.floor(at / CHUNK));
-			into.set(bytes.subarray(at % CHUNK, (at % CHUNK) + 512), i * 512);
+			const slice = bytes.subarray(at % CHUNK, (at % CHUNK) + 512);
+			if (slice.length !== 512) return false;
+			into.set(slice, i * 512);
 		}
 		return true;
 	}
@@ -80,7 +86,11 @@ class RangeDisk {
 	write(lba, data) {
 		const count = data.length / 512;
 		if (lba + count > this.blocks) return false;
-		for (let i = 0; i < count; i++) this.written.set(lba + i, data.slice(i * 512, (i + 1) * 512));
+		for (let i = 0; i < count; i++) {
+			const block = data.slice(i * 512, (i + 1) * 512);
+			this.written.set(lba + i, block);
+			this.overlay?.note(lba + i, block);
+		}
 		return true;
 	}
 
@@ -93,6 +103,74 @@ class RangeDisk {
 	setWrittenBlocks(blocks) {
 		this.written.clear();
 		for (const [lba, b] of blocks) this.written.set(lba, b.slice());
+	}
+}
+
+/**
+ * The log of blocks written to one disk, held open for the life of the worker. Records are
+ * appended, and flushed about once a second so a reload keeps them.
+ */
+class OverlayLog {
+	constructor() {
+		/** @type {FileSystemSyncAccessHandle | null} */
+		this.handle = null;
+		this.size = 0;
+		/** @type {{ lba: number, block: Uint8Array }[]} */
+		this.pending = [];
+		this.lastFlush = 0;
+		this.kept = false;
+	}
+
+	/** @param {string} name @returns {Promise<Map<number, Uint8Array>>} */
+	async open(name) {
+		try {
+			const root = await navigator.storage.getDirectory();
+			const dir = await root.getDirectoryHandle('cabinet-sparc-disks', { create: true });
+			const file = await dir.getFileHandle(name, { create: true });
+			const handle = await file.createSyncAccessHandle();
+			const size = handle.getSize();
+			const buf = new Uint8Array(size);
+			if (size) handle.read(buf, { at: 0 });
+			const blocks = readOverlay(buf);
+			const valid = blocks.size ? 4 + Math.floor((size - 4) / RECORD) * RECORD : size >= 4 && buf[0] === HEADER[0] && buf[1] === HEADER[1] && buf[2] === HEADER[2] && buf[3] === HEADER[3] ? 4 : 0;
+			if (valid !== size) handle.truncate(valid);
+			if (!valid) {
+				handle.write(HEADER, { at: 0 });
+				handle.flush();
+				this.size = 4;
+			} else this.size = valid;
+			this.handle = handle;
+			this.kept = true;
+			navigator.storage.persist?.();
+			return blocks;
+		} catch {
+			return new Map();
+		}
+	}
+
+	/** @param {number} lba @param {Uint8Array} block */
+	note(lba, block) {
+		if (this.kept) this.pending.push({ lba, block });
+	}
+
+	/** @param {boolean} [force] */
+	flush(force) {
+		if (!this.handle || !this.pending.length) return;
+		const now = performance.now();
+		if (!force && now - this.lastFlush < 1000 && this.pending.length < 64) return;
+		try {
+			for (const rec of this.pending) {
+				const bytes = recordBytes(rec.lba, rec.block);
+				this.size += this.handle.write(bytes, { at: this.size });
+			}
+			this.pending.length = 0;
+			this.handle.flush();
+			this.lastFlush = now;
+		} catch {
+			this.kept = false;
+			this.pending.length = 0;
+			this.handle = null;
+		}
 	}
 }
 
@@ -151,6 +229,19 @@ function touched() {
 	if (auto && rate !== 1) setRate(1);
 }
 
+const heard = new Float32Array(2048);
+
+/** The codec's new samples, 8000 a second of machine time. Empty while nothing is playing. */
+function pumpAudio() {
+	if (!m) return;
+	for (;;) {
+		const n = m.audio.take(heard);
+		if (!n) return;
+		post({ type: 'audio', samples: heard.slice(0, n) });
+		if (n < heard.length) return;
+	}
+}
+
 /** Copies the rows of video memory written since the last frame into the canvas. */
 function draw() {
 	if (!fb || !ctx || !image || !pixels) return;
@@ -194,6 +285,7 @@ function stats(now) {
 		chunks: disk?.chunks.size ?? 0,
 		bytes: disk?.bytes ?? 0,
 		written: disk?.written.size ?? 0,
+		kept: disk?.overlay?.kept ?? false,
 		rate,
 		auto
 	});
@@ -225,9 +317,11 @@ function loop() {
 		}
 		if (now - lastFrame >= FRAME_MS) {
 			draw();
+			pumpAudio();
 			lastFrame = now;
 		}
 		stats(now);
+		disk?.overlay?.flush();
 		setTimeout(loop, m.cpu.cycles >= limit ? 4 : 0);
 	} catch (e) {
 		post({ type: 'error', message: e instanceof Error ? e.message : String(e) });
@@ -263,6 +357,11 @@ async function boot(start) {
 		post({ type: 'phase', text: 'Loading the saved machine' });
 		await loadSun4cZip(m, await bytesOf(start.snapshot));
 	}
+	post({ type: 'phase', text: 'Opening the saved disk writes' });
+	const overlay = new OverlayLog();
+	const prior = await overlay.open(overlayName(start.disk, start.snapshot || ''));
+	for (const [lba, block] of prior) disk.written.set(lba, block);
+	disk.overlay = overlay;
 	// Shorter than a real character, so the serial console's text arrives promptly. Set after a
 	// snapshot load, which puts the saved character time back.
 	m.scc1.txCycles = 40;
@@ -296,6 +395,9 @@ onmessage = (e) => {
 		case 'speed':
 			auto = !!msg.auto;
 			setRate(msg.rate);
+			return;
+		case 'flush':
+			disk?.overlay?.flush(true);
 			return;
 	}
 };

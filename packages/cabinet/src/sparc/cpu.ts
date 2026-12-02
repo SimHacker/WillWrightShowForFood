@@ -157,6 +157,50 @@ export class Sparc {
 	lastTrap = -1;
 	/** Set by the board to reset the CPU at the next instruction boundary. */
 	resetPending = false;
+	/**
+	 * The board's idle skip. A poll loop that only loads and branches may jump ahead by the
+	 * returned number of cycles, which the board caps at the next interrupt or device event.
+	 */
+	onIdle: ((now: number) => number) | null = null;
+	/**
+	 * Sixteen instruction pages, direct-mapped by virtual page. The tag is the page with the
+	 * supervisor bit in bit 20, or -1 when empty. The board clears them when a translation changes.
+	 */
+	readonly fetchTag = new Int32Array(16).fill(-1);
+	readonly fetchBase = new Int32Array(16);
+	fetchRam: Int32Array | null = null;
+	/** RAM data pages, direct-mapped. A write bit is set only when the page is already modified. */
+	readonly dataTag = new Int32Array(64).fill(-1);
+	readonly dataBase = new Int32Array(64);
+	readonly dataWrite = new Uint8Array(64);
+	dataRam: Int32Array | null = null;
+	/** Frame-buffer pages. The base is the byte index of the page in the card's video memory. */
+	readonly fbTag = new Int32Array(32).fill(-1);
+	readonly fbBase = new Int32Array(32);
+	readonly fbWrite = new Uint8Array(32);
+	fbVram: Uint8Array | null = null;
+	fbDirty: Uint8Array | null = null;
+	fbStride = 0;
+
+	clearFetch(): void {
+		this.fetchTag.fill(-1);
+		this.dataTag.fill(-1);
+		this.fbTag.fill(-1);
+	}
+	/**
+	 * ASIs the board ignores, one byte per ASI. A store of one does nothing and a load reads
+	 * zero. Sun4c sets the cache-flush ASIs. Null means every ASI reaches the bus.
+	 */
+	inertAsi: Uint8Array | null = null;
+	/** Register-number to file-index for each window, 32 entries a window. `%g0` reads as 0. */
+	private readonly winMap: Int32Array;
+	private runLimit = 0;
+	private spinPc = 0;
+	private spinN = 0;
+	private readonly path = new Int32Array(32);
+	private pathN = 0;
+	private idleKey = 0;
+	private idleYes = false;
 
 	/** The registers and pins, for a snapshot. The register file and the FP registers are copied separately. */
 	state(): SparcState {
@@ -208,6 +252,19 @@ export class Sparc {
 		this.fsr = ((opts.fpuVersion ?? 0) & 7) << 17;
 		this.r = new Int32Array(8 + 16 * this.nwindows + 1);
 		this.sink = this.r.length - 1;
+		const size = this.nwindows * 16;
+		const map = new Int32Array(this.nwindows * 32);
+		for (let w = 0; w < this.nwindows; w++) {
+			const base = w * 16;
+			const row = w * 32;
+			for (let i = 0; i < 8; i++) {
+				map[row + i] = i;
+				map[row + 8 + i] = 8 + ((base + i) % size);
+				map[row + 16 + i] = 8 + ((base + 8 + i) % size);
+				map[row + 24 + i] = 8 + ((base + 16 + i) % size);
+			}
+		}
+		this.winMap = map;
 		this.reset();
 	}
 
@@ -228,6 +285,7 @@ export class Sparc {
 		this.et = 0;
 		this.annul = false;
 		this.mae = false;
+		this.clearFetch();
 		this.errorMode = false;
 		this.fpState = 0;
 		this.fsr &= FSR_VER;
@@ -275,21 +333,21 @@ export class Sparc {
 	}
 
 	private windows(): void {
-		const size = this.nwindows * 16;
-		const base = this.cwp * 16;
-		for (let i = 0; i < 8; i++) {
-			this.rr[i] = i;
-			this.rw[i] = i;
-			this.rr[8 + i] = this.rw[8 + i] = 8 + ((base + i) % size);
-			this.rr[16 + i] = this.rw[16 + i] = 8 + ((base + 8 + i) % size);
-			this.rr[24 + i] = this.rw[24 + i] = 8 + ((base + 16 + i) % size);
-		}
-		this.rw[0] = this.sink;
+		const row = this.cwp * 32;
+		const map = this.winMap;
+		const rr = this.rr;
+		const rw = this.rw;
+		for (let i = 0; i < 32; i++) rr[i] = rw[i] = map[row + i]!;
+		rw[0] = this.sink;
 	}
 
 	/** Takes a trap: the window moves down, %l1 and %l2 get the PC and nPC, and control goes to the TBR. */
 	trap(tt: number): void {
 		this.mae = false;
+		this.spinPc = 0;
+		this.spinN = 0;
+		this.pathN = 0;
+		this.idleKey = 0;
 		this.lastTrap = tt;
 		if (!this.et) {
 			this.errorMode = true;
@@ -316,7 +374,479 @@ export class Sparc {
 
 	/** Runs until the cycle count reaches limit, or the CPU stops in error mode. */
 	run(limit: number): void {
-		while (this.cycles < limit && !this.errorMode) this.step();
+		this.runLimit = limit;
+		// The common instructions run here, with the registers in locals. A cache miss, a trap,
+		// a privileged op, or the first lap of a loop the idle check is still recording goes
+		// through step(), which is the same interpreter.
+		let cycles = this.cycles;
+		let pc = this.pc;
+		let npc = this.npc;
+		let icc = this.icc;
+		let s = this.s;
+		const R = this.r;
+		const rr = this.rr;
+		const rw = this.rw;
+		const fetchTag = this.fetchTag;
+		const fetchBase = this.fetchBase;
+		const dataTag = this.dataTag;
+		const dataBase = this.dataBase;
+		const dataWrite = this.dataWrite;
+		const fbTag = this.fbTag;
+		const fbBase = this.fbBase;
+		const fbWrite = this.fbWrite;
+		let fetchRam = this.fetchRam;
+		let dataRam = this.dataRam;
+		let fbVram = this.fbVram;
+		let fbDirty = this.fbDirty;
+		let fbStride = this.fbStride;
+		// Read every instruction. Held in locals, and written back where the fast path changes them.
+		let errorMode = this.errorMode;
+		let resetPending = this.resetPending;
+		let irl = this.irl;
+		let et = this.et;
+		let pil = this.pil;
+		let spinPc = this.spinPc;
+		let idleKey = this.idleKey;
+		let annul = this.annul;
+		// The instruction page currently held. Avoids a tag lookup while pc stays in it.
+		let heldTag = -1;
+		let heldBase = 0;
+		while (cycles < limit && !errorMode) {
+			if (resetPending || (irl && et && (irl === 15 || irl > pil)) || (spinPc !== 0 && idleKey !== spinPc)) {
+				this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
+				this.step();
+				cycles = this.cycles; pc = this.pc; npc = this.npc; icc = this.icc; s = this.s;
+				fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
+				errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
+				spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul;
+				heldTag = -1;
+				continue;
+			}
+			if (annul) {
+				annul = this.annul = false;
+				pc = npc;
+				npc = (npc + 4) | 0;
+				cycles++;
+				continue;
+			}
+			const tag = (pc >>> 12) | (s << 20);
+			let op: number;
+			if (fetchRam && tag === heldTag) op = fetchRam[heldBase + ((pc >>> 2) & 0x3ff)]!;
+			else {
+				const slot = tag & 15;
+				if (!fetchRam || fetchTag[slot] !== tag) {
+					this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
+					this.step();
+					cycles = this.cycles; pc = this.pc; npc = this.npc; icc = this.icc; s = this.s;
+					fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
+					errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
+					spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul;
+					heldTag = -1;
+					continue;
+				}
+				heldTag = tag;
+				heldBase = fetchBase[slot]!;
+				op = fetchRam[heldBase + ((pc >>> 2) & 0x3ff)]!;
+			}
+			const top = op >>> 30;
+			if (top === 1) {
+				R[rw[15]!] = pc;
+				const call = pc;
+				pc = npc;
+				npc = (call + (op << 2)) | 0;
+				cycles++;
+				continue;
+			}
+			if (top === 0) {
+				const op2 = (op >>> 22) & 7;
+				if (op2 === 4) {
+					R[rw[(op >>> 25) & 31]!] = op << 10;
+					pc = npc;
+					npc = (npc + 4) | 0;
+					cycles++;
+					continue;
+				}
+				if (op2 === 2) {
+					const c = (op >>> 25) & 15;
+					let t: boolean;
+					switch (c & 7) {
+						case 0: t = false; break;
+						case 1: t = (icc & Z) !== 0; break;
+						case 2: t = (icc & Z) !== 0 || ((icc & N) !== 0) !== ((icc & V) !== 0); break;
+						case 3: t = ((icc & N) !== 0) !== ((icc & V) !== 0); break;
+						case 4: t = (icc & (C | Z)) !== 0; break;
+						case 5: t = (icc & C) !== 0; break;
+						case 6: t = (icc & N) !== 0; break;
+						default: t = (icc & V) !== 0; break;
+					}
+					if (c & 8) t = !t;
+					const branch = pc;
+					pc = npc;
+					if (t) {
+						npc = (branch + (((op << 10) >> 10) << 2)) | 0;
+						if (c === 8 && op & 0x20000000) annul = this.annul = true;
+						cycles++;
+						// Only a short backward branch can be the idle poll. A long one drops a recording.
+						const back = ((branch >>> 0) - (npc >>> 0)) >>> 0;
+						if (back !== 0 && back <= 96) {
+							this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
+							this.idleSpin(branch, npc);
+							cycles = this.cycles;
+							spinPc = this.spinPc;
+							idleKey = this.idleKey;
+						} else if ((npc >>> 0) < (branch >>> 0)) spinPc = this.spinPc = 0;
+					} else {
+						npc = (npc + 4) | 0;
+						if (op & 0x20000000) annul = this.annul = true;
+						cycles++;
+					}
+					continue;
+				}
+			} else if (top === 2) {
+				const op3 = (op >>> 19) & 63;
+				const a = R[rr[(op >>> 14) & 31]!]!;
+				const b = op & 0x2000 ? (op << 19) >> 19 : R[rr[op & 31]!]!;
+				let res = 0;
+				let known = true;
+				switch (op3) {
+					case 0x00: res = (a + b) | 0; break;
+					case 0x01: res = a & b; break;
+					case 0x02: res = a | b; break;
+					case 0x03: res = a ^ b; break;
+					case 0x04: res = (a - b) | 0; break;
+					case 0x05: res = a & ~b; break;
+					case 0x06: res = a | ~b; break;
+					case 0x07: res = ~(a ^ b); break;
+					case 0x08: res = (a + b + (icc & C)) | 0; break;
+					case 0x0c: res = (a - b - (icc & C)) | 0; break;
+					case 0x10:
+					case 0x18:
+						res = (a + b + (op3 === 0x18 ? icc & C : 0)) | 0;
+						icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0) |
+							(((a & b & ~res) | (~a & ~b & res)) < 0 ? V : 0) |
+							(((a & b) | (~res & (a | b))) < 0 ? C : 0);
+						break;
+					case 0x14:
+					case 0x1c:
+						res = (a - b - (op3 === 0x1c ? icc & C : 0)) | 0;
+						icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0) |
+							(((a & ~b & ~res) | (~a & b & res)) < 0 ? V : 0) |
+							(((~a & b) | (res & (~a | b))) < 0 ? C : 0);
+						break;
+					case 0x11: res = a & b; icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0); break;
+					case 0x12: res = a | b; icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0); break;
+					case 0x13: res = a ^ b; icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0); break;
+					case 0x15: res = a & ~b; icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0); break;
+					case 0x16: res = a | ~b; icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0); break;
+					case 0x17: res = ~(a ^ b); icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0); break;
+					case 0x24: { // mulscc
+						const o1 = ((((icc >>> 3) ^ (icc >>> 1)) & 1) << 31) | (a >>> 1);
+						const y = this.y;
+						const o2 = y & 1 ? b : 0;
+						res = (o1 + o2) | 0;
+						this.y = ((a & 1) << 31) | (y >>> 1);
+						icc = (res < 0 ? N : 0) | (res === 0 ? Z : 0) |
+							(((o1 & o2 & ~res) | (~o1 & ~o2 & res)) < 0 ? V : 0) |
+							(((o1 & o2) | (~res & (o1 | o2))) < 0 ? C : 0);
+						break;
+					}
+					case 0x25: res = a << (b & 31); break;
+					case 0x26: res = a >>> (b & 31) | 0; break;
+					case 0x27: res = a >> (b & 31); break;
+					case 0x28: res = this.y; break; // rd %y
+					case 0x29: // rd %psr
+						if (!s) { known = false; break; }
+						res = (this.implVer << 24) | (icc << 20) | (this.ec << 13) | (this.ef << 12) |
+							(this.pil << 8) | (s << 7) | (this.ps << 6) | (this.et << 5) | this.cwp;
+						break;
+					case 0x2a: // rd %wim
+						if (!s) { known = false; break; }
+						res = this.wim;
+						break;
+					case 0x30: // wr %y. The result is not written to a register.
+						this.y = a ^ b;
+						pc = npc;
+						npc = (npc + 4) | 0;
+						cycles++;
+						continue;
+					case 0x31: { // wr %psr
+						if (!s) { known = false; break; }
+						const v = a ^ b;
+						if ((v & 31) >= this.nwindows) { known = false; break; }
+						icc = (v >>> 20) & 15;
+						this.ec = (v >>> 13) & 1;
+						this.ef = (v >>> 12) & 1;
+						pil = this.pil = (v >>> 8) & 15;
+						s = (v >>> 7) & 1;
+						this.s = s;
+						this.ps = (v >>> 6) & 1;
+						et = this.et = (v >>> 5) & 1;
+						this.cwp = v & 31;
+						this.windows();
+						pc = npc;
+						npc = (npc + 4) | 0;
+						cycles++;
+						continue;
+					}
+					case 0x32: // wr %wim
+						if (!s) { known = false; break; }
+						this.wim = (a ^ b) & ((1 << this.nwindows) - 1);
+						pc = npc;
+						npc = (npc + 4) | 0;
+						cycles++;
+						continue;
+					case 0x38: {
+						const target = (a + b) | 0;
+						if (target & 3) { known = false; break; }
+						R[rw[(op >>> 25) & 31]!] = pc;
+						pc = npc;
+						npc = target;
+						cycles++;
+						continue;
+					}
+					case 0x39: { // rett. The delay slot runs in the restored window.
+						if (this.et || !s) { known = false; break; }
+						const ncwp = (this.cwp + 1) % this.nwindows;
+						const target = (a + b) | 0;
+						if (this.wim & (1 << ncwp) || target & 3) { known = false; break; }
+						et = this.et = 1;
+						pc = npc;
+						npc = target;
+						this.cwp = ncwp;
+						s = this.ps;
+						this.s = s;
+						this.windows();
+						cycles++;
+						continue;
+					}
+					case 0x3b: // iflush. The sun4c caches need no flush for a store into an instruction.
+						pc = npc;
+						npc = (npc + 4) | 0;
+						cycles++;
+						continue;
+					case 0x3c: // save
+					case 0x3d: { // restore. A masked window falls through and traps.
+						const nwin = this.nwindows;
+						const ncwp = op3 === 0x3c ? (this.cwp + nwin - 1) % nwin : (this.cwp + 1) % nwin;
+						if (this.wim & (1 << ncwp)) { known = false; break; }
+						res = (a + b) | 0;
+						this.cwp = ncwp;
+						this.windows();
+						break;
+					}
+					default:
+						known = false;
+						break;
+				}
+				if (known) {
+					R[rw[(op >>> 25) & 31]!] = res;
+					pc = npc;
+					npc = (npc + 4) | 0;
+					cycles++;
+					continue;
+				}
+			} else {
+				const op3 = (op >>> 19) & 63;
+				// A cache-flush ASI on this board. The address is still checked: an odd word traps.
+				if ((op3 === 0x10 || op3 === 0x14) && s && (op & 0x2000) === 0) {
+					const inert = this.inertAsi;
+					const asi = (op >>> 5) & 0xff;
+					if (inert && inert[asi]) {
+						const addr = (R[rr[(op >>> 14) & 31]!]! + R[rr[op & 31]!]!) | 0;
+						if ((addr & 3) === 0) {
+							if (op3 === 0x10) R[rw[(op >>> 25) & 31]!] = 0;
+							cycles += op3 === 0x10 ? 2 : 3;
+							pc = npc;
+							npc = (npc + 4) | 0;
+							continue;
+						}
+					}
+				}
+				// ldd and std of a cached RAM page. An 8-byte-aligned pair stays inside one page.
+				if ((op3 === 3 || op3 === 7) && dataRam) {
+					const rd = (op >>> 25) & 31;
+					if ((rd & 1) === 0) {
+						const a = R[rr[(op >>> 14) & 31]!]!;
+						const b = op & 0x2000 ? (op << 19) >> 19 : R[rr[op & 31]!]!;
+						const addr = (a + b) | 0;
+						if ((addr & 7) === 0) {
+							const page = addr >>> 12;
+							const dslot = page & 63;
+							if (dataTag[dslot] === (page | (s << 20)) && (op3 === 3 || dataWrite[dslot])) {
+								const idx = dataBase[dslot]! + ((addr >>> 2) & 0x3ff);
+								if (op3 === 3) {
+									R[rw[rd]!] = dataRam[idx]!;
+									R[rw[rd | 1]!] = dataRam[idx + 1]!;
+									cycles += 3;
+								} else {
+									dataRam[idx] = R[rr[rd]!]!;
+									dataRam[idx + 1] = R[rr[rd | 1]!]!;
+									cycles += 4;
+								}
+								pc = npc;
+								npc = (npc + 4) | 0;
+								continue;
+							}
+						}
+					}
+				}
+				const store = op3 === 4 || op3 === 5 || op3 === 6;
+				if ((op3 & 0x10) === 0 && (op3 <= 2 || store || op3 === 0x09 || op3 === 0x0a)) {
+					const a = R[rr[(op >>> 14) & 31]!]!;
+					const b = op & 0x2000 ? (op << 19) >> 19 : R[rr[op & 31]!]!;
+					const addr = (a + b) | 0;
+					const aligned = op3 === 0 || op3 === 4 ? (addr & 3) === 0 : op3 === 2 || op3 === 6 || op3 === 0x0a ? (addr & 1) === 0 : true;
+					const page = addr >>> 12;
+					const dslot = page & 63;
+					if (aligned && dataRam && dataTag[dslot] === (page | (s << 20)) && (!store || dataWrite[dslot])) {
+						const idx = dataBase[dslot]! + ((addr >>> 2) & 0x3ff);
+						const rd = (op >>> 25) & 31;
+						if (op3 === 0) R[rw[rd]!] = dataRam[idx]!;
+						else if (op3 === 4) dataRam[idx] = R[rr[rd]!]!;
+						else if (op3 === 1 || op3 === 9) {
+							const sh = 24 - ((addr & 3) << 3);
+							const v = dataRam[idx]!;
+							R[rw[rd]!] = op3 === 9 ? ((v >>> sh) << 24) >> 24 : (v >>> sh) & 0xff;
+						} else if (op3 === 2 || op3 === 0x0a) {
+							const sh = addr & 2 ? 0 : 16;
+							const v = dataRam[idx]!;
+							R[rw[rd]!] = op3 === 0x0a ? ((v >>> sh) << 16) >> 16 : (v >>> sh) & 0xffff;
+						} else if (op3 === 5) {
+							const sh = 24 - ((addr & 3) << 3);
+							const mask = MASK8[addr & 3]!;
+							const data = (R[rr[rd]!]! & 0xff) << sh;
+							dataRam[idx] = (dataRam[idx]! & ~mask) | (data & mask);
+						} else {
+							const mask = MASK16[addr & 2]!;
+							const data = (R[rr[rd]!]! & 0xffff) << (addr & 2 ? 0 : 16);
+							dataRam[idx] = (dataRam[idx]! & ~mask) | (data & mask);
+						}
+						cycles += store ? 3 : 2;
+						pc = npc;
+						npc = (npc + 4) | 0;
+						continue;
+					}
+					const fslot = page & 31;
+					if (aligned && fbVram && fbStride && fbTag[fslot] === (page | (s << 20)) && (!store || fbWrite[fslot])) {
+						const byte = fbBase[fslot]! + (addr & 0xfff);
+						const v = fbVram;
+						const rd = (op >>> 25) & 31;
+						const reg = R[rr[rd]!]!;
+						if (op3 === 0) R[rw[rd]!] = (v[byte]! << 24) | (v[byte + 1]! << 16) | (v[byte + 2]! << 8) | v[byte + 3]!;
+						else if (op3 === 4) {
+							v[byte] = reg >>> 24;
+							v[byte + 1] = (reg >>> 16) & 0xff;
+							v[byte + 2] = (reg >>> 8) & 0xff;
+							v[byte + 3] = reg & 0xff;
+						} else if (op3 === 1 || op3 === 9) {
+							const b = v[byte]!;
+							R[rw[rd]!] = op3 === 9 ? (b << 24) >> 24 : b;
+						} else if (op3 === 2 || op3 === 0x0a) {
+							const h = (v[byte]! << 8) | v[byte + 1]!;
+							R[rw[rd]!] = op3 === 0x0a ? (h << 16) >> 16 : h;
+						} else if (op3 === 5) v[byte] = reg & 0xff;
+						else {
+							v[byte] = (reg >>> 8) & 0xff;
+							v[byte + 1] = reg & 0xff;
+						}
+						if (store && fbDirty) {
+							const row = (byte / fbStride) | 0;
+							const last = byte + (op3 === 4 ? 3 : op3 === 6 ? 1 : 0);
+							const row2 = (last / fbStride) | 0;
+							if (row < fbDirty.length) fbDirty[row] = 1;
+							if (row2 !== row && row2 < fbDirty.length) fbDirty[row2] = 1;
+						}
+						cycles += store ? 3 : 2;
+						pc = npc;
+						npc = (npc + 4) | 0;
+						continue;
+					}
+				}
+			}
+			this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
+			this.step();
+			cycles = this.cycles; pc = this.pc; npc = this.npc; icc = this.icc; s = this.s;
+			fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
+			errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
+			spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul;
+			heldTag = -1;
+		}
+		this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
+	}
+
+	/**
+	 * A backward branch. The instructions executed since the last time it was taken are the loop.
+	 * Once that loop is only loads, sethi, tests into %g0 and branches, later trips jump to the
+	 * next event the board names.
+	 */
+	private idleSpin(branch: number, target: number): void {
+		if (this.annul) return;
+		const back = ((branch >>> 0) - (target >>> 0)) >>> 0;
+		// A forward branch leaves the count alone. A long backward branch is some other loop.
+		if (back === 0 || back > 96) {
+			if ((target >>> 0) < (branch >>> 0)) {
+				this.spinPc = 0;
+				this.pathN = 0;
+			}
+			return;
+		}
+		if (this.spinPc !== branch) {
+			this.spinPc = branch;
+			this.spinN = 1;
+			this.pathN = 0;
+			this.idleKey = 0;
+			return;
+		}
+		this.spinN++;
+		if (this.idleKey !== branch && this.spinN >= 2) {
+			this.idleKey = branch;
+			this.idleYes = this.pathIdle(branch);
+		}
+		this.pathN = 0;
+		if (this.idleYes && this.idleKey === branch && this.onIdle && this.et && !(this.irl && (this.irl === 15 || this.irl > this.pil))) {
+			const skip = this.onIdle(this.cycles);
+			const room = this.runLimit - this.cycles;
+			if (skip > 0 && room > 0) this.cycles += skip < room ? skip : room;
+		}
+	}
+
+	/** The recorded iteration is a memory poll, and the branch's delay slot does not load or store. */
+	private pathIdle(branch: number): boolean {
+		const delay = this.wordAt((branch + 4) | 0);
+		if (delay === null || !this.idleOp(delay) || (delay >>> 30) === 3) return false;
+		let hasLoad = false;
+		for (let i = 0; i < this.pathN; i++) {
+			const op = this.wordAt(this.path[i]!);
+			if (op === null || !this.idleOp(op)) return false;
+			if ((op >>> 30) === 3) hasLoad = true;
+		}
+		return hasLoad && this.pathN > 0;
+	}
+
+	/** One instruction word, or null if the fetch faults. */
+	private wordAt(addr: number): number | null {
+		const op = this.bus.read(this.s ? 9 : 8, addr >>> 0, -1);
+		if (!this.mae) return op;
+		this.mae = false;
+		return null;
+	}
+
+	/** sethi, a branch, a load, or an arithmetic op that writes %g0. */
+	private idleOp(op: number): boolean {
+		switch (op >>> 30) {
+			case 0: {
+				const op2 = (op >>> 22) & 7;
+				return op2 === 4 || op2 === 2;
+			}
+			case 2:
+				return ((op >>> 25) & 31) === 0;
+			case 3: {
+				const op3 = (op >>> 19) & 63;
+				return op3 <= 3 || op3 === 0x09 || op3 === 0x0a;
+			}
+			default:
+				return false;
+		}
 	}
 
 	private cond(c: number): boolean {
@@ -364,10 +894,20 @@ export class Sparc {
 			return;
 		}
 		const pc = this.pc;
-		const op = this.bus.read(this.s ? 9 : 8, pc >>> 0, -1);
-		if (this.mae) {
-			this.trap(TT.INSTRUCTION_ACCESS);
-			return;
+		const tag = (pc >>> 12) | (this.s << 20);
+		const slot = tag & 15;
+		let op: number;
+		if (this.fetchTag[slot] === tag) op = this.fetchRam![this.fetchBase[slot]! + ((pc >>> 2) & 0x3ff)]!;
+		else {
+			op = this.bus.read(this.s ? 9 : 8, pc >>> 0, -1);
+			if (this.mae) {
+				this.trap(TT.INSTRUCTION_ACCESS);
+				return;
+			}
+		}
+		if (this.spinPc !== 0 && this.idleKey !== this.spinPc) {
+			if (this.pathN < this.path.length) this.path[this.pathN++] = pc;
+			else this.spinPc = 0;
 		}
 		const R = this.r;
 		const rr = this.rr;
@@ -381,10 +921,12 @@ export class Sparc {
 						break;
 					case 2: { // Bicc
 						const c = (op >>> 25) & 15;
+						const taken = this.cond(c);
 						this.pc = this.npc;
-						if (this.cond(c)) {
+						if (taken) {
 							this.npc = (pc + (((op << 10) >> 10) << 2)) | 0;
 							if (c === 8 && op & 0x20000000) this.annul = true;
+							this.idleSpin(pc, this.npc);
 						} else {
 							this.npc = (this.npc + 4) | 0;
 							if (op & 0x20000000) this.annul = true;
@@ -590,6 +1132,15 @@ export class Sparc {
 		this.next();
 	}
 
+	/** The word index of a cached RAM access, or -1 when the bus has to do it. */
+	private ramAt(addr: number, store: boolean): number {
+		const page = addr >>> 12;
+		const slot = page & 63;
+		if (this.dataTag[slot] !== (page | (this.s << 20))) return -1;
+		if (store && !this.dataWrite[slot]) return -1;
+		return this.dataBase[slot]! + ((addr >>> 2) & 0x3ff);
+	}
+
 	private next(): void {
 		this.pc = this.npc;
 		this.npc = (this.npc + 4) | 0;
@@ -614,20 +1165,21 @@ export class Sparc {
 		}
 		const bus = this.bus;
 		const u = addr >>> 0;
+		const ram = (op3 & 0x10) === 0 ? this.ramAt(u, op3 >= 4 && op3 < 8) : -1;
 		this.cycles += op3 < 32 ? LDST_CYCLES[op3]! : 0;
 		switch (op3 & 0x2f) {
 			case 0x00: { // ld
 				if (addr & 3) return this.trap(TT.ALIGNMENT);
-				const v = bus.read(asi, u, -1);
-				if (this.mae) return this.trap(TT.DATA_ACCESS);
+				const v = ram >= 0 ? this.dataRam![ram]! : bus.read(asi, u, -1);
+				if (ram < 0 && this.mae) return this.trap(TT.DATA_ACCESS);
 				R[this.rw[rd]!] = v;
 				break;
 			}
 			case 0x01:
 			case 0x09: { // ldub, ldsb
 				const sh = 24 - ((addr & 3) << 3);
-				const v = bus.read(asi, u, MASK8[addr & 3]!);
-				if (this.mae) return this.trap(TT.DATA_ACCESS);
+				const v = ram >= 0 ? this.dataRam![ram]! : bus.read(asi, u, MASK8[addr & 3]!);
+				if (ram < 0 && this.mae) return this.trap(TT.DATA_ACCESS);
 				R[this.rw[rd]!] = op3 & 8 ? ((v >>> sh) << 24) >> 24 : (v >>> sh) & 0xff;
 				break;
 			}
@@ -635,8 +1187,8 @@ export class Sparc {
 			case 0x0a: { // lduh, ldsh
 				if (addr & 1) return this.trap(TT.ALIGNMENT);
 				const sh = addr & 2 ? 0 : 16;
-				const v = bus.read(asi, u, MASK16[addr & 2]!);
-				if (this.mae) return this.trap(TT.DATA_ACCESS);
+				const v = ram >= 0 ? this.dataRam![ram]! : bus.read(asi, u, MASK16[addr & 2]!);
+				if (ram < 0 && this.mae) return this.trap(TT.DATA_ACCESS);
 				R[this.rw[rd]!] = op3 & 8 ? ((v >>> sh) << 16) >> 16 : (v >>> sh) & 0xffff;
 				break;
 			}
@@ -653,19 +1205,34 @@ export class Sparc {
 			}
 			case 0x04: // st
 				if (addr & 3) return this.trap(TT.ALIGNMENT);
-				bus.write(asi, u, R[rr[rd]!]!, -1);
-				if (this.mae) return this.trap(TT.DATA_ACCESS);
+				if (ram >= 0) this.dataRam![ram] = R[rr[rd]!]!;
+				else {
+					bus.write(asi, u, R[rr[rd]!]!, -1);
+					if (this.mae) return this.trap(TT.DATA_ACCESS);
+				}
 				break;
 			case 0x05: { // stb
 				const sh = 24 - ((addr & 3) << 3);
-				bus.write(asi, u, (R[rr[rd]!]! & 0xff) << sh, MASK8[addr & 3]!);
-				if (this.mae) return this.trap(TT.DATA_ACCESS);
+				const data = (R[rr[rd]!]! & 0xff) << sh;
+				const mask = MASK8[addr & 3]!;
+				if (ram >= 0) this.dataRam![ram] = (this.dataRam![ram]! & ~mask) | (data & mask);
+				else {
+					bus.write(asi, u, data, mask);
+					if (this.mae) return this.trap(TT.DATA_ACCESS);
+				}
 				break;
 			}
 			case 0x06: // sth
 				if (addr & 1) return this.trap(TT.ALIGNMENT);
-				bus.write(asi, u, (R[rr[rd]!]! & 0xffff) << (addr & 2 ? 0 : 16), MASK16[addr & 2]!);
-				if (this.mae) return this.trap(TT.DATA_ACCESS);
+				{
+					const data = (R[rr[rd]!]! & 0xffff) << (addr & 2 ? 0 : 16);
+					const mask = MASK16[addr & 2]!;
+					if (ram >= 0) this.dataRam![ram] = (this.dataRam![ram]! & ~mask) | (data & mask);
+					else {
+						bus.write(asi, u, data, mask);
+						if (this.mae) return this.trap(TT.DATA_ACCESS);
+					}
+				}
 				break;
 			case 0x07: // std
 				if (rd & 1) return this.trap(TT.ILLEGAL);
