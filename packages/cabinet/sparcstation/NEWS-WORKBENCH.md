@@ -50,7 +50,9 @@ the clock until the read or write bit holds them, so each hold sees the time mov
 21:43:27 UTC). The one warning left is "preposterous time in file system": every superblock on
 the image says 1970. That changes with the next fresh build of the image, not on this one, since
 the published desktop snapshot runs on it. MAME has the 1968 year (`mame-timekpr-year.patch`,
-built), but its PROM check still finds the clock stopped.
+built), but its PROM check still finds the clock stopped. In the browser emulator the right time
+holds only from power-on: after a reboot, such as the one `fsck` asks for on `sunos413.hd`, the
+kernel says "TOD clock not initialized" again and takes the disk's time.
 
 The source disk is `disks/sunos414-src.hd`, a second SUN2.1G image. SCSI target 1, which
 SunOS calls `sd1`, partition `h` (996 MB), mounted on `/src`:
@@ -133,8 +135,14 @@ The public disk is SunOS 4.1.4, the last of the line, with the fixes of the 4.1.
 `xnews` is the same file as the 4.1.3 disk's (sha1 `d8d027c0…`, built 26 September 1991), so
 what runs on that older image runs the same here. It still has the sun4c kernel, adds sun4m,
 and bundles `cc`. `disks/sunos413.hd` is the image the published snapshots were taken from,
-SimCity included. It is kept so those snapshots still boot. It is not a second workbench, and
-the page has not been switched to 4.1.4 yet. Solaris 2.1 stays a cartridge to play with.
+SimCity included. It is kept so those snapshots still boot. It is not a second workbench.
+Solaris 2.1 stays a cartridge to play with.
+
+On the page, 4 December 2026: **The NeWS workbench** (`systems/news-workbench`) opens
+`snaps/sunos414-jets.zip`, the two jets with a shell prompt, and **SunOS 4.1.4**
+(`systems/sunos-4-1-4`) boots `disks/sunos414.hd` from the PROM. Both are system `sunos414`, with
+the guide `guides/sparc-workbench.md`. `sunos414-desktop.zip` is not on the page: it was saved
+with the Workspace menu open.
 
 | Software | Runs on | Says who |
 |---|---|---|
