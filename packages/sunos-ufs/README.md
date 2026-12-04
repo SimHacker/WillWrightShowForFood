@@ -25,7 +25,8 @@ $U check disks/sunos414.hd                 # fsck -n of every file system
 ```
 
 Paths are disk-wide: `/usr/local` goes to the file system the root's `/etc/fstab` mounts on `/usr`.
-`--part g` takes paths inside one partition instead. `--overlay page.spov` leaves the image alone
+`--part g` takes paths inside one partition instead, `install` included, which is how a disk with
+no `/etc/fstab` (the source disk) gets its trees. `--overlay page.spov` leaves the image alone
 and reads and writes the page's overlay file. Every command that writes flushes the file systems
 it touched, runs the check on each, and leaves a file system marked not clean if the check found
 anything. `fix` rebuilds link counts, the maps and the counts, as `fsck -p` would.
@@ -123,7 +124,8 @@ skipped when those are missing, and write only to overlays in memory, never to t
   the counts as they were. Repair of broken link counts and maps.
 - SHA-1 against `node:crypto`; tar and SPOV round trips; a snapshot rewritten unchanged is the
   same zip, byte for byte.
-- A tar installed across `/`, `/usr` and `/home` checks clean.
+- A tar installed across `/`, `/usr` and `/home` checks clean, and one installed within a single
+  partition of a disk with no `fstab`.
 - Pack into an overlay over zeros: the same files, directories and fragments, `/boot` at the same
   fragments, file contents equal.
 - SunOS itself is the oracle. After this tool's writes, in MAME, `fsck -n` passed all three file
@@ -144,4 +146,5 @@ skipped when those are missing, and write only to overlays in memory, never to t
 ## Next
 
 - The page: a catalog entry naming the image a snapshot runs on, checked against `disk.yml`.
-- The workbench installs through it: the `don` account, GoodNeWS, HyperLook and PdB, SimCity.
+- Done: the NeWS workstation's two disks are built through it
+  (`../cabinet/sparcstation/news-workstation/build.sh`).

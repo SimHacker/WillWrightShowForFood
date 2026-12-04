@@ -1,7 +1,7 @@
 # The SPARCstation's entries (SPARCSTATION.md): a SPARCstation 1 on the cabinet's sun4c
 # (src/sparc), booting the disk images MAME boots. The page fetches them at /packs/sparc/
 # (the work directory in dev, the data disk on the live site). `runs.system` is sunos413,
-# sunos414 or solaris21; `runs.fb` is cgthree (8-bit colour, the default) or bwtwo (monochrome).
+# newsws (the NeWS workstation, two disks) or solaris21; `runs.fb` is cgthree (8-bit colour, the default) or bwtwo (monochrome).
 defaults:
   tags: { machine: sparc, by: sun }
   runs: { machine: sparc, fb: cgthree }
@@ -24,18 +24,12 @@ entries:
     description: "NeWS under OpenWindows 3 on SunOS 4.1.3: the same desktop, with the PostScript shell."
     guide: packages/cabinet/guides/sparc-news.md
     runs: { system: sunos413, snapshot: snaps/sunos413-desktop.zip }
-  - id: news-workbench
-    title: The NeWS workbench
-    path: systems/news-workbench
-    description: "Don's NeWS programming environment on SunOS 4.1.4, the last SunOS 4: OpenWindows 3 already up with two jet terminals, NeMACS (UniPress Emacs 2.20 with its NeWS driver), the NeWS 1.1 SPARC runtime, OpenWindows 2.0, and Don's TNT pie menus and tab windows. From a snapshot; the snapshot is snaps/sunos414-jets.zip in the SPARCstation work directory."
+  - id: news-workstation
+    title: The NeWS workstation
+    path: systems/news-workstation
+    description: "Don's NeWS workstation on SunOS 4.1.4, the last SunOS 4, logged in as don with OpenWindows 3 up: TNT 3.0.2 pie menus and tab windows, NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, and a second disk of their sources mounted at /src. The snapshot is snaps/news-workstation.zip in the SPARCstation work directory."
     guide: packages/cabinet/guides/sparc-workbench.md
-    runs: { system: sunos414, snapshot: snaps/sunos414-jets.zip }
-  - id: sunos414
-    title: SunOS 4.1.4
-    path: systems/sunos-4-1-4
-    description: "The NeWS workbench's disk, SunOS 4.1.4 (Solaris 1.1.2), booted from the PROM: log in as root and start OpenWindows 3 with openwin."
-    guide: packages/cabinet/guides/sparc-workbench.md
-    runs: { system: sunos414 }
+    runs: { system: newsws, snapshot: snaps/news-workstation.zip }
   - id: sunos413-bwtwo
     title: SunOS 4.1.3 in monochrome
     path: systems/sunos-4-1-3-bwtwo

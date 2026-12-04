@@ -1,47 +1,78 @@
-# The NeWS workbench: SunOS 4.1.4
+# The NeWS workstation: SunOS 4.1.4
 
-Don's NeWS programming environment, being built up on SunOS 4.1.4 (Solaris 1.1.2, 1994), the
-last SunOS 4. A SPARCstation 1 with 16 MB and a cgthree colour screen. Log in as `root`; there is
-no password. The plan and the log of the work are in
-[NEWS-WORKBENCH.md](../sparcstation/NEWS-WORKBENCH.md).
+Don's NeWS workstation on SunOS 4.1.4 (Solaris 1.1.2, 1994), the last SunOS 4. A SPARCstation 1
+with 16 MB, a cgthree colour screen and two disks: the system on SCSI target 3 (`sd0`) and a
+source disk on target 1 (`sd1`), mounted on `/src` at boot. How it is built, and the history,
+are in [NEWS-WORKBENCH.md](../sparcstation/NEWS-WORKBENCH.md).
 
-Click the screen first so the keyboard and the mouse reach the machine. OpenWindows gives the
-keyboard to the window you click in.
+Click the screen first so the keyboard and the mouse reach the machine. The window you click in
+gets the keyboard.
 
 ## Starting
 
-The workbench page opens with OpenWindows 3 already up: a console `jet` at the top and a `jet`
-with a shell under it, no deskset. From a fresh boot, once the login prompt is up:
+The page opens logged in as `don`, with OpenWindows 3 up: a short console `jet` at the top and a
+`jet` with a shell under it. The X windows are framed by Don's Open Window Manager (`owm.ps`)
+with TNT 3.0.2 tab windows, not by `olwm`, and the NeWS windows get the same tabs from
+`~/.user.ps`, which loads the TNT pie menus too. There is no deskset.
 
-```
-openwin
-```
+From a fresh boot, log in as `don` (or `root`; neither has a password) and type `openwin`.
 
-`/.openwin-init` starts the same two jets. A fresh boot reads the time from the clock, which
-is today. The saved desktop's clock says 1 January 1970, the date it was saved under.
+## Programs
 
-## What is on the disk
+Type these in the shell jet. Each one starts in the background with `&`.
+
+| Command | What |
+|---|---|
+| `simcity &` | SimCity, HyperLook Edition 1.0 (DUX, 1992), with the patched `sim` that needs no key: the Welcome window and the scenario chooser |
+| `simcity-x11 &` | Multi Player SimCity for X11 2.17 (DUX, 1994), Tcl/Tk, also patched; its windows get tabs from `owm.ps` |
+| `hyperlook &` | the HyperLook 1.5 runtime by itself, with its licence and Info window |
+| `emacs file` | NeMACS: UniPress Emacs 2.20 with Don's NeWS driver, `emacs.ps` |
+| `simcity-keygen type host name email` | the key generator for SimCity's later Unix versions, built on this machine. `simcity-keygen 1 ss1 "Don Hopkins" don@donhopkins.com` gives `AUEUAFTT8P` |
+
+Tried: all three open their windows; HyperLook SimCity also from the saved desktop. Playing a
+whole city has not been tried. NeMACS opening its own NeWS window has not been tried either.
+
+## What is on the system disk
 
 | Where | What |
 |---|---|
-| `/vmunix` | SunOS 4.1.4 GENERIC, sun4c, built 14 October 1994. `cc` is bundled |
-| `/usr/openwin` | OpenWindows 3.0, with `xnews` (26 September 1991), `olwm`, `cmdtool`, `xterm` and the X11 clients |
-| `/usr/local/bin/emacs` | NeMACS: UniPress Emacs V2.20 (11 September 1989), built on this machine against NeWS 1.1. `emacs file` runs it in the jet |
-| `/usr/local/lib/emacs/emacs.ps` | Don's NeWS driver for it (`TabEmacsWindow`). `/.cshrc` points `PRESENTATION` at it |
-| `/usr/local/news` | Don's TNT pie menus and tab windows, version 3.0.2 (`pie.ps`, `tab.ps`, `winit.ps`), which `/.user.ps` autoloads, and the older `tabframe.ps`, which `/.startup.ps` makes the default frame |
-| `/usr/NeWS` | the NeWS 1.1 SPARC runtime: `news_server` (Don's August 1989 build), `news_server-sparc` (February 1988), `cps`, `psh`, `psterm`, fonts, `lib/NeWS`, `clientsrc` |
-| `/usr/openwin2` | OpenWindows 2.0, from the SunOS 4.1.1 CD |
-| `/usr/local/bin/mountsrc` | mounts the source disk on `/src`. The page has one disk, so here it says there is no such device |
-| `/home` | empty |
+| `/home/SimCity` | SimCity, HyperLook Edition, as on the 4.1.3 disk. `Resources/sim` is the patched binary; DUX's is `Resources/sim.dux` |
+| `/home/HyperLook1.5-runtime` | the HyperLook 1.5 runtime (July 1992), `$HLHOME` |
+| `/home/SimCity-X11` | Multi Player SimCity for X11 2.17; `res/sim` patched, DUX's `res/sim.dux` |
+| `/usr/local/hyperlook-stacks` | the HyperLook stacks of the OpenLook CD-ROM: CAM, Happy, HyperLook-Clocks, Flowers |
+| `/usr/local/hypernews` | HyperNeWS 1.4 (1990), for OpenWindows 2.0. Not tried |
+| `/usr/local/pdb` | PdB 2.1.1, the sun4 binaries. Not tried |
+| `/usr/local/goodnews` | GoodNeWS 1.2 for NeWS 1.1, with its C programs rebuilt for SPARC in `bin.SUN4` (`bin` points there); `goodnews` starts it |
+| `/usr/local/psiber` | PSIBER, the CyberSpace Deck; `psiber` loads it into OpenWindows |
+| `/usr/local/ties` | HyperTIES: its PostScript, MLisp, databases and C. The Forth parts need Sun Forth for SPARC, which is missing |
+| `/usr/local/bin/emacs` | NeMACS, built on this machine against NeWS 1.1 |
+| `/usr/local/news` | the TNT 3.0.2 pie menus and tab windows (`pie.ps`, `tab.ps`, `winit.ps`) and `owm.ps` |
+| `/usr/NeWS` | the NeWS 1.1 SPARC runtime: `news_server` (Don's August 1989 build), `cps`, `psh`, `lib/NeWS`; `news11` starts it |
+| `/usr/openwin` | OpenWindows 3.0. `/usr/openwin2` is OpenWindows 2.0, not tried |
+| `/usr/local/src` | `simcity-keygen/keygen.c` and `make-on-machine.sh`, which built GoodNeWS and the keygen here |
 
-Tried here: the shell, `ls` and `date` in the jet, and NeMACS editing `/.cshrc` in the jet.
-Not tried yet: whether Emacs opens its own NeWS window through `emacs.ps`, the NeWS 1.1
-server on 4.1.4, and OpenWindows 2.0 (`OPENWINHOME=/usr/openwin2 /usr/openwin2/bin/openwin`).
-Each of the three servers takes the screen, so one runs at a time.
+`/usr/local/bin/date` stands in front of `/bin/date`. SunOS 4's `date` prints the year 2026 as
+`<6` for `%y`, and HyperLook stopped with a syntax error reading it; this one prints `26`.
+HyperLook's runtime has been changed to count those two digits from 2000.
 
-## Still to come
+## The source disk, `/src`
 
-GoodNeWS, PSIBER, HyperNeWS, HyperLook and its stacks, both SimCitys, HyperTIES and Sun
-Forth, and a `don` account. HyperLook SimCity runs today on the SunOS 4.1.3 page.
+| On `/src` | What |
+|---|---|
+| `NeMACS/` | the UniPress Emacs 2.20 tree NeMACS was built from |
+| `NeWS/` | the NeWS 1.1 tree without Sun's server source: `clientsrc`, `lib`, `bin`, `include`, `demo`, fonts |
+| `hyperlook/` | Don's hyperlook repo: HyperLook 1.5 runtime and its decoded PostScript, HyperNeWS 1.4 and 3.0, GoodNeWS 1.2, PdB 2.1, the SimCity stacks |
+| `PieMenus/` | Don's pie menu and tab window code for NeWS, X and the rest, without the media files |
+| `psiber/`, `news-tape/`, `ties/` | PSIBER, the NeWS tape Don kept at UMD, HyperTIES |
+| `simcity/` | X11 SimCity 2.11 and 2.17, the HyperLook SimCity distribution, `keygen/keygen.c` |
+
+## Not working yet
+
+- **NeWS 1.1, GoodNeWS.** The NeWS 1.1 server loads its PostScript but does not draw on the
+  cgthree; on a bwtwo it paints its desktop. GoodNeWS's `user.ps` then crashes the server
+  (SIGSEGV). Quit OpenWindows first: each server takes the whole screen.
+- **PSIBER.** It writes into `systemdict`, which OpenWindows 3 makes read-only
+  (`invalidaccess`).
+- **HyperTIES** needs Sun Forth for SPARC, which has not been found.
 
 **L1-A** is Stop and A, back to the boot PROM.

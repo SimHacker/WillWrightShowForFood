@@ -1,0 +1,3 @@
+#! /bin/sh
+# The shell jet. .xinitrc starts the console jet after it.
+toolwait $OPENWINHOME/demo/jet -r 36 -c 84

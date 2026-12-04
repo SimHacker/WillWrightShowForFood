@@ -3,8 +3,8 @@
 //
 //   node scripts/sparc-prom.mjs [--seconds N] [--trace FILE] [--trace-from N] [--trace-count N]
 //                               [--type TEXT] [--rom PATH] [--nvram PATH] [--ram MB]
-//                               [--hd PATH|none] [--hd-write] [--scsi-log]
-//                               [--when PATTERN TEXT]... [--dis ADDR:N] [--tail N --tail-from S]
+//                               [--hd PATH|none] [--hd-write] [--hd1 PATH] [--hd1-write] [--scsi-log]
+//                               [--when PATTERN TEXT]... [--done PATTERN] [--dis ADDR:N] [--tail N --tail-from S]
 //                               [--fb bwtwo|cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
 //                               [--click-at S BUTTON]... [--png FILE]
@@ -98,6 +98,13 @@ if (hdPath !== "none" && existsSync(hdPath)) {
 				},
 			}
 		: disk;
+}
+// --hd1 PATH: a second disk on SCSI target 1 (sd1), the NeWS workstation's source disk.
+// Its writes are kept in memory too, unless --hd1-write.
+const hd1Path = opt("--hd1", null);
+if (hd1Path) {
+	if (args.includes("--hd1-write") && savePath) throw new Error("--save keeps the disk's writes in the snapshot; --hd1-write has already put them in the image");
+	scsi[1] = new ScsiDisk(new FileBlocks(hd1Path, args.includes("--hd1-write")));
 }
 
 // --fb bwtwo|cgthree puts that card in SBus slot 1, with its FCode PROM from roms/bwtwo.zip or
@@ -231,6 +238,8 @@ let nextKey = 0;
 let wakeKey = -1;
 let wakePng = -1;
 let wakeHold = -1;
+let wakeMouseAt = -1;
+let wakeMouse = -1;
 function arm(t, held) {
 	if (t === held) return held;
 	m.schedule(t, () => {});
@@ -243,6 +252,8 @@ function pumpKeys() {
 	// A wake at the next key or picture, so an idle machine does not skip past it.
 	if (keysAt.length) wakeKey = arm(keysAt[0][0], wakeKey);
 	if (pngAt.length) wakePng = arm(pngAt[0][0], wakePng);
+	if (mouseAt.length) wakeMouseAt = arm(mouseAt[0][0], wakeMouseAt);
+	if (mouseSteps.length) wakeMouse = arm(Math.max(nextMouse, cpu.cycles + 1), wakeMouse);
 	if (!keyEvents.length || cpu.cycles < nextKey || kbd.queue.length) {
 		if (keyEvents.length && kbd.queue.length && wakeHold <= cpu.cycles) wakeHold = arm(cpu.cycles + SS1.clock * 0.01, -1);
 		else if (keyEvents.length && cpu.cycles < nextKey) wakeHold = arm(nextKey, wakeHold);
@@ -278,8 +289,13 @@ if (type) enqueue(type);
 const when = [];
 for (let i = 0; i < args.length; i++) if (args[i] === "--when") when.push([args[i + 1], args[i + 2]]);
 let whenFrom = 0;
+// --done PATTERN: once the --when list is used up and ttya then prints PATTERN, stop (and --save).
+const donePattern = opt("--done", null);
 function checkWhen() {
-	if (!when.length) return;
+	if (!when.length) {
+		if (donePattern && out.indexOf(donePattern, whenFrom) >= 0 && !stopping) finish("done", 0);
+		return;
+	}
 	const k = out.indexOf(when[0][0], whenFrom);
 	if (k < 0) return;
 	whenFrom = k + when[0][0].length;
@@ -459,8 +475,10 @@ function loop() {
 	setImmediate(loop);
 }
 
+let stopping = false;
 /** Writes the snapshot, when one was asked for, and stops. */
 async function finish(why, code) {
+	stopping = true;
 	report(why);
 	if (savePath && code === 0) {
 		mkdirSync(dirname(savePath), { recursive: true });

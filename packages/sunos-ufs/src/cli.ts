@@ -191,9 +191,11 @@ ${IMAGE_USAGE}`);
 		case "install": {
 			need(1);
 			const entries = readTar(readFileSync(rest[0]!));
-			for (const m of disk.filesystems) if (m.mount.startsWith("/")) forWrite(m.mount);
-			const o: { prefix?: string; uid?: number; gid?: number } = {};
+			if (opts.part) forWrite("/");
+			else for (const m of disk.filesystems) if (m.mount.startsWith("/")) forWrite(m.mount);
+			const o: { prefix?: string; part?: string; uid?: number; gid?: number } = {};
 			if (opts.prefix) o.prefix = opts.prefix;
+			if (opts.part) o.part = opts.part;
 			if (opts.uid) o.uid = Number(opts.uid);
 			if (opts.gid) o.gid = Number(opts.gid);
 			const wrote = installTar(disk, entries, o);

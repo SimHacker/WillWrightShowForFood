@@ -215,6 +215,8 @@ export function copyTree(src: Ufs, from: number, dst: Ufs, to: number, o: { pins
 export interface InstallOptions {
 	/** Put the tree under this disk-wide path. Default "/". */
 	prefix?: string;
+	/** Take the prefix within this partition instead, as --part does. */
+	part?: string;
 	/** Owner and group for everything, instead of the tar's. */
 	uid?: number;
 	gid?: number;
@@ -228,7 +230,7 @@ export function installTar(disk: SunDisk, entries: readonly TarEntry[], o: Insta
 	const touched = new Set<Mounted>();
 	const prefix = (o.prefix ?? "/").replace(/\/+$/, "");
 	const where = (p: string): [Ufs, string] => {
-		const [m, path] = disk.resolve(`${prefix}/${p}`);
+		const [m, path] = disk.resolve(`${prefix}/${p}`, o.part);
 		touched.add(m);
 		return [m.fs, path];
 	};

@@ -1,16 +1,27 @@
 # The NeWS workbench: Don's SunOS 4.1 programming environment
 
-One public disk for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION.md)), SunOS 4.1.4,
-the last of that line. The sources stay off it, on a disk of their own:
+The NeWS workstation is one cartridge for the emulated SPARCstation
+([SPARCSTATION.md](../SPARCSTATION.md)): SunOS 4.1.4, the last of that line, on two disks, both
+public. The page's entry is `systems/news-workstation` and its guide is
+[guides/sparc-workbench.md](../guides/sparc-workbench.md), which says what is installed where.
 
-- **The public disk:** SunOS 4.1.4 with NeMACS, the NeWS 1.1 SPARC runtime, OpenWindows 2.0
-  and OpenWindows 3.0, and Don's NeWS extensions (pie menus, tab windows). Still to go on it:
-  PSIBER, GoodNeWS, HyperNeWS, the HyperLook runtime and stacks, both SimCitys (HyperLook and
-  multi player X11), HyperTIES and Sun Forth. People can run and build against NeWS.
-  The NeWS 1.1 server source stays off this disk.
-- **The source disk,** optional: `disks/sunos414-src.hd`. NeWS 1.1 (`NeWS/`, including
-  `SUN/src`), the OpenWindows 2.0 X11/NeWS source and the NeMACS source tree. It is not the
-  public disk, and the system boots without it. XView and OLIT are not wanted on either disk.
+- **The system disk,** `disks/news-workstation.hd`, SCSI target 3: SunOS 4.1.4 with NeMACS,
+  the NeWS 1.1 SPARC runtime, OpenWindows 2.0 and 3.0, Don's TNT pie menus and tab windows and
+  his Open Window Manager, GoodNeWS, PSIBER, HyperNeWS 1.4, PdB 2.1.1, HyperTIES, the HyperLook
+  runtime and stacks, both SimCitys (HyperLook and multi player X11) and the SimCity keygen.
+  A `don` account. Sun Forth for SPARC is missing.
+- **The public source disk,** `disks/news-workstation-src.hd`, SCSI target 1, mounted on `/src`
+  at boot: NeMACS, NeWS 1.1 without Sun's server source, the hyperlook repo, PieMenus, PSIBER,
+  the NeWS tape, HyperTIES and the SimCity distributions.
+- **The private source disk,** `disks/sunos414-src.hd`, only used on the Mac: the public one's
+  base, plus Sun's NeWS 1.1 server source (`NeWS/SUN/src`) and the OpenWindows 2.0 X11/NeWS
+  source tape (`openwin/x11news`). Neither of those is published. XView and OLIT are not wanted
+  on any disk.
+
+`snaps/news-workstation.zip` is the page's start: logged in as `don`, OpenWindows 3 up, saved
+340 seconds after a fresh boot of the two disks. It replaces the `news-workbench` and `sunos414`
+entries, `snaps/sunos414-jets.zip` and `disks/sunos414.hd` on the page. Those files stay on the
+server, unused.
 
 Everything people run in the page comes from SunOS: 4.1.4 runs OpenWindows 3.0, so the NeWS
 programs need no Solaris. The Solaris 2.1 cartridge stays as it is, for people to play with; no
@@ -78,19 +89,69 @@ Then, after login, `/usr/local/bin/mountsrc` runs `mount /dev/sd1h /src`. Withou
 empty. Tried both ways: remount after `umount` on a running system, and a boot with
 the target empty.
 
+On the NeWS workstation `rc.local` mounts it at boot (`/src mounted` on the console) and says
+nothing when target 1 is empty. The emulator has it now: the page's worker takes a list of
+disks with their SCSI ids, each with its own chunk cache and write log, and `sparc-prom.mjs`
+takes `--hd1 PATH`.
+
+## Building the NeWS workstation
+
+`news-workstation/build.sh` makes both disks with `sunos-ufs`, the machine off:
+
+1. `build.sh system`: `disks/news-workstation-work.hd`, a clone of `sunos414.hd`, gets the
+   `don` account, the startup files in `news-workstation/home/` (for root and don), the
+   launchers in `news-workstation/bin/`, and every package, from the Mac's git trees and, for
+   HyperLook SimCity and its runtime, from `sunos413.hd` (only read).
+2. `machine.sh`: boots the work disks, logs in as root and runs `make-on-machine.sh`, which
+   builds GoodNeWS's C programs into `bin.SUN4` and the keygen, then halts.
+3. `build.sh source`: `disks/news-workstation-src-work.hd`, a clone of `sunos414-src.hd`
+   without `NeWS/SUN` and `openwin`, with the source trees.
+4. `build.sh finish`: fresh, packed images of both, with free space zeroed, so nothing deleted
+   from the private disk is left in the public one. The public source disk was searched for
+   lines of the server and X11/NeWS sources and has none.
+
+Then a fresh boot of the two, `don`, `openwin`, and `--save snaps/news-workstation.zip`.
+
+Fixes the build makes, found on the machine:
+
+- **`%y` past 1999.** SunOS 4's `date` makes the tens digit of `%y` from the years since 1900,
+  so 2026 prints as `<6`. HyperLook's `&InitSysDate` reads `date +'%a%d%h%y%H%M'`, gets a
+  syntax error, and SimCity never opens a window. `/usr/local/bin/date`, first on the path,
+  rewrites `%y` and `%D` to the right two digits. HyperLook adds 1900 to them; in its
+  compressed `util.ps` that 1900 is the token `81 07 6c`, and the build makes it 2000
+  (`81 07 d0`).
+- **`owm.ps` alone.** Its sticky windows read `AutoSticky`, which only `vwm.ps` sets. Any X
+  window with a `WM_CLASS` stopped the OWM event manager with `/undefined`, so X SimCity never
+  showed. The installed copy sets the same empty list `vwm.ps` does.
+- **`psh owm.ps` does not return,** since its listener keeps the connection, so `.xinitrc`
+  runs it in the background and waits 20 seconds for it to wrap the jets.
+- **Root's `/tmp/.sv_xv_sel_svc`** is removed, so don's session can make its own.
+- **SunOS 4's `cc` is K&R.** The keygen's `//` comments and prototyped `main` are rewritten.
+
+Testing in `sparc-prom.mjs`: the pointer starts in the middle of the screen, and a short
+`--mouse-at` after a long idle can be lost or doubled. Pin it first with
+`--mouse-fast-at S -2000 -2000`, then move from the top-left corner; under the workstation's
+session the X server doubles slow motion, so a move of 176,176 lands near 352,352. Typing
+needs a click into the jet first. The 4-row console jet hides NeWS errors; for a look at them,
+put a `.xinitrc` with `jet -C -r 50 -c 100` on a clone of the disk.
+
 OpenWindows comes up without the deskset. Started on the cgthree: a short console
 `jet -C` at the top and a `jet` for a shell, no File Manager and no Help Viewer.
 `/.openwin-init` and `/usr/openwin/lib/openwin-init` are `jet -C -r 4 -c 108` then
 `jet -r 36 -c 84`. jet takes rows and columns and has no position flag, so olwm
 cascades the shell over the lower part of the console. `/.cshrc` puts
 `/usr/openwin/bin` first on the path: `/etc/openwin` is a directory, and with `/etc`
-earlier in the path the command `openwin` is "permission denied". `/.user.ps`
+earlier in the path the command `openwin` is "permission denied". `.user.ps`
 autoloads the TNT pie menus and tab windows from `/usr/local/news/pie.ps` and `tab.ps`
-(the `winit.ps` set, version 3.0.2 for TNT 2 and 3). `/.startup.ps` makes `TabFrame` the
-default NeWS frame, from `/usr/local/news/tabframe.ps`, which is `PieMenus/Misc/newtabframe.ps`,
-the transitional "tNt Tab Frames, release 1.0"; the tabs on the jets come from it. The old
-`user.ps` debugger, journalling, net menu and
-demos are not loaded.
+(the `winit.ps` set, version 3.0.2 for TNT 2 and 3). The old `user.ps` debugger, journalling,
+net menu and demos are not loaded.
+
+That was the first startup, on `sunos414.hd`. The NeWS workstation's, the same for root and
+`don`, is in `news-workstation/home/`: `.xinitrc` starts Don's Open Window Manager,
+`/usr/local/news/owm.ps` (`PieMenus/Misc/owm.ps`, 1.15 of 11 October 1991, with
+`UseTabs? true`), instead of `olwm`, so the X windows get TNT 3.0.2 tabs as the NeWS ones do.
+`/.startup.ps` and `tabframe.ps`, the transitional "tNt Tab Frames, release 1.0", are gone.
+OpenWindows 3 reads `~/.user.ps`; NeWS 1.1 reads `~/user.ps`.
 
 ## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
 
@@ -138,11 +199,9 @@ and bundles `cc`. `disks/sunos413.hd` is the image the published snapshots were 
 SimCity included. It is kept so those snapshots still boot. It is not a second workbench.
 Solaris 2.1 stays a cartridge to play with.
 
-On the page, 4 December 2026: **The NeWS workbench** (`systems/news-workbench`) opens
-`snaps/sunos414-jets.zip`, the two jets with a shell prompt, and **SunOS 4.1.4**
-(`systems/sunos-4-1-4`) boots `disks/sunos414.hd` from the PROM. Both are system `sunos414`, with
-the guide `guides/sparc-workbench.md`. `sunos414-desktop.zip` is not on the page: it was saved
-with the Workspace menu open.
+On the page, from 4 December 2026: **The NeWS workstation** (`systems/news-workstation`), system
+`newsws` in `SparcMachine.svelte`, with both disks. It replaced **The NeWS workbench**
+(`snaps/sunos414-jets.zip`) and **SunOS 4.1.4** (a fresh boot of `disks/sunos414.hd`).
 
 | Software | Runs on | Says who |
 |---|---|---|
@@ -234,9 +293,9 @@ SimCity went in. MAME has the CD-ROM (`sunconsole.py serve --cdrom`); the emulat
 `src/sparc/` has only the disk on target 3, so installs run on MAME and the disk then boots in
 the emulator. The workbench's sources come from git on the Mac, packed into one ISO per round.
 
-Out: the reverse-engineering has to come back to git. A second raw disk on target 1: `tar cf
-/dev/rsd1c ...` on the machine, `bsdtar -xf` on the image on the Mac. The emulator needs a second
-`ScsiDisk` for that (and a CD-ROM target, to stop depending on MAME for installs).
+Out: the reverse-engineering has to come back to git. The source disk on target 1 is a file
+system the Mac reads with `sunos-ufs get` and `tar`, once the machine is off. The emulator still
+has no CD-ROM target, so installs from CDs depend on MAME.
 
 Later: the LANCE to a host-side TCP/IP stack, as [the HyperLook repo's
 MACHINE-ROOM.md](https://github.com/SimHacker/hyperlook/blob/main/MACHINE-ROOM.md) plans for
@@ -264,13 +323,18 @@ tree directly.
 3. **Done:** NeWS 1.1 SPARC runtime from `~/GroundUp/Code/NeWS/NeWS` is in `/usr/NeWS`,
    without `SUN/src`. `news_server` is Don's August 1989 SPARC build. `SUN/src` is on the
    source disk, and still on the Mac.
-4. GoodNeWS 1.2 and PSIBER on NeWS 1.1; the C parts of GoodNeWS rebuilt for SPARC.
-5. HyperNeWS 1.4 on OpenWindows 2.0; HyperLook 1.5 and SimCity on OpenWindows 3.0, as now;
-   HyperNeWS 3.0 and PdB 2.1.1 for the steps between.
+4. GoodNeWS 1.2 and PSIBER. Installed, and GoodNeWS's C parts are rebuilt for SPARC. Neither
+   runs yet. The NeWS 1.1 server loads its PostScript but draws nothing on the cgthree (on a
+   bwtwo it paints its desktop). GoodNeWS's `user.ps` then crashes it with SIGSEGV. The PSIBER
+   here is `xncyber.ps`, the X11/NeWS version; on OpenWindows 3 its `systemdict ... put` is
+   `invalidaccess`. Next: NeWS 1.1 on the bwtwo, PSIBER on OpenWindows 2.0 or ported.
+5. **Done on OpenWindows 3.0:** HyperLook 1.5 and SimCity (HyperLook and X11) on the NeWS
+   workstation. HyperNeWS 1.4 and PdB 2.1.1 are installed, not tried; HyperNeWS 1.4 wants
+   OpenWindows 2.0.
 6. Sun Forth for SPARC, then HyperTIES rebuilt: `make` in the `ties` tree, the space telescope
    demo (`br newdb`) and the documentation (`ff doc`).
-7. Publish this disk: NeMACS, the NeWS 1.1 runtime, and the rest of the NeWS software, with no
-   NeWS 1.1 server source. Catalog entry and snapshots, as with `simcity-hyperlook.zip`.
+7. **Done:** published as the NeWS workstation, two disks and `snaps/news-workstation.zip`, with
+   no Sun server or X11/NeWS source.
 
 ## Risks
 

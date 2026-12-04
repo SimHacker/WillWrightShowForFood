@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * The SPARCstation 1 running an entry of packages/cabinet/sparcstation/catalog.yml: SunOS
-	 * 4.1.3, the SunOS 4.1.4 NeWS workbench, Solaris 2.1, the OpenBoot monitor, or a saved
+	 * 4.1.3, the SunOS 4.1.4 NeWS workstation (with its source disk), Solaris 2.1, the OpenBoot monitor, or a saved
 	 * desktop, on the cabinet's sun4c in a
 	 * worker (sparc-worker.js). The screen is the frame buffer. Under it, the toolbar and the
 	 * outline the other machine pages have.
@@ -29,11 +29,11 @@
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
 
-	/** Where each system's files are under /packs/sparc/, the pack directory. */
+	/** Where each system's files are under /packs/sparc/, the pack directory. src is a second disk, on SCSI target 1. */
 	const SYSTEMS = {
-		sunos413: { disk: 'disks/sunos413.hd', nvram: 'nvram/sun4_60/timekpr', ram: 16 },
-		sunos414: { disk: 'disks/sunos414.hd', nvram: 'nvram/sun4_60/timekpr', ram: 16 },
-		solaris21: { disk: 'solaris21/disks/solaris21.hd', nvram: 'solaris21/nvram/sun4_60/timekpr', ram: 32 }
+		sunos413: { disk: 'disks/sunos413.hd', src: '', nvram: 'nvram/sun4_60/timekpr', ram: 16 },
+		newsws: { disk: 'disks/news-workstation.hd', src: 'disks/news-workstation-src.hd', nvram: 'nvram/sun4_60/timekpr', ram: 16 },
+		solaris21: { disk: 'solaris21/disks/solaris21.hd', src: '', nvram: 'solaris21/nvram/sun4_60/timekpr', ram: 32 }
 	};
 	const FCODE = { cgthree: 'roms/sbus/sunw,501-1415.bin', bwtwo: 'roms/sbus/bw2_525-1081-01.bin' };
 	const SPEEDS = [
@@ -72,8 +72,8 @@
 
 	/** The guides in packages/cabinet/guides, each a node of the outline on the pages of the systems it is about. */
 	const GUIDES = [
-		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'sunos414', 'solaris21'] },
-		{ id: 'sparc-guide-workbench', title: 'Guide: The NeWS workbench', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on the disk, and what is still to come', systems: ['sunos414'] },
+		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'solaris21'] },
+		{ id: 'sparc-guide-workbench', title: 'Guide: The NeWS workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws'] },
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },
 		{ id: 'sparc-guide-openwindows', title: 'Guide: OpenWindows 3', at: 'packages/cabinet/guides/sparc-openwindows.md', hint: 'The desktop, its tools, and the speaker', systems: ['sunos413'] },
 		{ id: 'sparc-guide-news', title: 'Guide: NeWS', at: 'packages/cabinet/guides/sparc-news.md', hint: 'The PostScript window system under OpenWindows', systems: ['sunos413'] },
@@ -165,7 +165,7 @@
 				system,
 				fb: fbName,
 				ram: files.ram,
-				disk: url(files.disk),
+				disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 				prom: url('roms/sun4_300/ss1v29.rom'),
 				nvram: url(files.nvram),
 				fcode: url(FCODE[fbName]),

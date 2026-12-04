@@ -1,0 +1,214 @@
+#!/bin/bash
+# Builds the NeWS workstation's two disks (NEWS-WORKBENCH.md) from the SunOS 4.1.4 disks and
+# the trees on the Mac, with packages/sunos-ufs, the machine off:
+#
+#   build.sh system    disks/news-workstation-work.hd, a clone of sunos414.hd, with everything
+#   build.sh source    disks/news-workstation-src-work.hd, the public source disk, a clone of
+#                      sunos414-src.hd without Sun's NeWS 1.1 server source and the X11/NeWS tape
+#   build.sh finish    disks/news-workstation.hd and news-workstation-src.hd, fresh images of the
+#                      two, packed, with no free space (so nothing deleted is left in them)
+#
+# Between system and finish, machine.sh builds the C parts on the machine itself.
+# sunos414.hd and sunos414-src.hd are only read.
+set -euo pipefail
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+REPO=$(cd "$HERE/../../../.." && pwd)
+W=${SPARC_WORK:-$HOME/GroundUp/git/sparcstation}
+G=$HOME/GroundUp/git
+C=$HOME/GroundUp/Code
+TENOX=$G/DonHopkins/sites/tenox.pdp-11.net/apps/simcity
+U="node $REPO/packages/sunos-ufs/dist/cli.js"
+SYS=$W/disks/news-workstation-work.hd
+SRC=$W/disks/news-workstation-src-work.hd
+T=$(mktemp -d /tmp/news-workstation.XXXX)
+trap 'rm -rf "$T"' EXIT
+export COPYFILE_DISABLE=1
+
+# A tree as a tar without git's or the Mac's own files: pack <dir> <out.tar> [bsdtar options]
+pack() {
+	local dir=$1 out=$2
+	shift 2
+	bsdtar -cf "$out" --no-mac-metadata --no-xattrs --exclude .git --exclude .DS_Store --exclude '._*' "$@" -C "$dir" .
+}
+
+# install <image> <tar> <prefix> <uid> <gid> [--part h]
+install_tar() {
+	local image=$1 tar=$2 prefix=$3 uid=$4 gid=$5
+	shift 5
+	$U install "$image" "$tar" --prefix "$prefix" --uid "$uid" --gid "$gid" "$@"
+}
+
+system() {
+	[ -e "$SYS" ] && { echo "$SYS exists; remove it to start again" >&2; exit 1; }
+	cp -c "$W/disks/sunos414.hd" "$SYS"
+
+	# Leftovers in / and /tmp from the first sessions, and the transitional TNT 1.0 tab frames.
+	# root's selection service socket in /tmp is one that don's session cannot remove.
+	for f in /.xnews.ss1:0 /1 /.emacs_0 /.Xauthority /.startup.ps /usr/local/news/tabframe.ps /tmp/.sv_xv_sel_svc; do
+		$U rm "$SYS" "$f"
+	done
+
+	# root and don: the same startup files. don has no password, like root.
+	for f in .cshrc .login .user.ps .xinitrc .openwin-init; do
+		mode=644
+		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
+		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
+	done
+	$U get "$SYS" /etc/passwd "$T/passwd"
+	if ! grep -q '^don:' "$T/passwd"; then
+		awk '/^\+:$/ && !done { print "don::100:10:Don Hopkins:/home/don:/bin/csh"; done = 1 } { print }' "$T/passwd" > "$T/passwd.new"
+		mv "$T/passwd.new" "$T/passwd"
+	fi
+	grep -q '^don::100:10:' "$T/passwd" || { echo "passwd: no don line" >&2; exit 1; }
+	$U put "$SYS" "$T/passwd" /etc/passwd --gid 10 --mode 644
+	$U mkdir "$SYS" /home/don
+	for f in .cshrc .login .user.ps .xinitrc .openwin-init; do
+		mode=644
+		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
+		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
+	done
+	$U mkdir "$SYS" /home/don/stacks
+	$U chown "$SYS" 100:10 /home/don
+	$U chown "$SYS" 100:10 /home/don/stacks
+
+	# The source disk mounts on /src at boot when it is attached, and is skipped when not.
+	$U get "$SYS" /etc/rc.local "$T/rc.local"
+	grep -q 'sd1h /src' "$T/rc.local" || printf '%s\n' '#' '# The source disk, when SCSI target 1 is there.' \
+		'mount /dev/sd1h /src > /dev/null 2>&1 && echo "/src mounted"' >> "$T/rc.local"
+	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
+
+	# The Open Window Manager with TNT 3.0.2 tab windows, which .xinitrc starts instead of olwm.
+	# Its sticky windows come from vwm.ps, which sets AutoSticky; alone, every X window with a
+	# WM_CLASS stops its event manager on an undefined AutoSticky, so it gets vwm.ps's empty one.
+	sed -e 's|^/UseTabs? false def|/UseTabs? true def\
+ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if|' "$G/PieMenus/Misc/owm.ps" > "$T/owm.ps"
+	grep -q '^/UseTabs? true def' "$T/owm.ps"
+	grep -q '^ClassWindow /AutoSticky known not' "$T/owm.ps"
+	$U put "$SYS" "$T/owm.ps" /usr/local/news/owm.ps --gid 10 --mode 555
+
+	for f in date news11 goodnews psiber simcity simcity-x11; do
+		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+
+	# GoodNeWS 1.2 with its Sun-3 binaries; machine.sh builds bin.SUN4 and points bin at it.
+	pack "$G/hyperlook/goodnews-1.2" "$T/goodnews.tar" --exclude .from-DVRC-GoodNeWS
+	install_tar "$SYS" "$T/goodnews.tar" /usr/local/goodnews 0 10
+	$U get "$SYS" /usr/local/goodnews/Makefile.param "$T/Makefile.param"
+	sed -i '' -e 's|^NEWSHOME = .*|NEWSHOME = /usr/NeWS|' -e 's|^GNHOME = .*|GNHOME = /usr/local/goodnews|' \
+		-e 's|^GNBINDIR = .*|GNBINDIR = $(GNHOME)/bin.SUN4|' -e 's|^CFLAGS = -O -fswitch|CFLAGS = -O|' "$T/Makefile.param"
+	$U put "$SYS" "$T/Makefile.param" /usr/local/goodnews/Makefile.param --gid 10 --mode 644
+
+	pack "$G/noticias/psiber" "$T/psiber.tar"
+	install_tar "$SYS" "$T/psiber.tar" /usr/local/psiber 0 10
+
+	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
+	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
+
+	mkdir "$T/pdb" && zcat "$G/hyperlook/pdb-2.1/pdb2.1.1-sun4.tar.Z" | bsdtar -xf - -C "$T/pdb"
+	pack "$T/pdb/pdb2.1.1-sun4" "$T/pdb.tar"
+	install_tar "$SYS" "$T/pdb.tar" /usr/local/pdb 0 10
+
+	# HyperTIES: its PostScript, MLisp, databases and C; the Forth parts wait for a SPARC Forth.
+	pack "$G/lloooomm-imports/ties" "$T/ties.tar" --exclude ./scans --exclude '*.pyc'
+	install_tar "$SYS" "$T/ties.tar" /usr/local/ties 0 10
+
+	# SimCity, HyperLook Edition, as installed on the SunOS 4.1.3 disk, and its runtime. sim is
+	# the patched one that needs no key; DUX's is kept as sim.dux.
+	for d in SimCity HyperLook1.5-runtime; do
+		$U tar "$W/disks/sunos413.hd" "/home/$d" "$T/$d.tar"
+		install_tar "$SYS" "$T/$d.tar" "/home/$d" 0 10
+	done
+	# HyperLook's SysDate adds 1900 to the two-digit year; past 1999 it adds 2000. The 1900 is
+	# the token 81 07 6c in util.ps's compressed PostScript, and 2000 is 81 07 d0.
+	U_PS=/home/HyperLook1.5-runtime/src/HyperLook/util.ps
+	$U get "$SYS" $U_PS "$T/util.ps"
+	python3 - "$T/util.ps" <<'EOF'
+import sys
+p = sys.argv[1]
+d = open(p, "rb").read()
+old = bytes.fromhex("80 08 80 02 a6 65 a6 37 81 07 6c c9")
+assert d.count(old) == 1, "util.ps: the year's 1900 is not where it was"
+open(p, "wb").write(d.replace(old, bytes.fromhex("80 08 80 02 a6 65 a6 37 81 07 d0 c9")))
+EOF
+	$U put "$SYS" "$T/util.ps" $U_PS --gid 10 --mode 644
+	$U get "$SYS" /home/SimCity/Resources/sim "$T/sim.dux"
+	$U put "$SYS" "$T/sim.dux" /home/SimCity/Resources/sim.dux --gid 10 --mode 755
+	lzip -dc "$TENOX/cracked/sim-hyperlook-patched.lz" > "$T/sim-hl"
+	$U put "$SYS" "$T/sim-hl" /home/SimCity/Resources/sim --gid 10 --mode 755
+
+	# The HyperLook stacks of the OpenLook CD-ROM.
+	mkdir "$T/stacks"
+	for f in CAM Happy HyperLook-Clocks; do
+		mkdir "$T/stacks/$f" && zcat "$G/hyperlook/distribution/openlook-cdrom/$f.tar.Z" | bsdtar -xf - -C "$T/stacks/$f"
+		cp "$G/hyperlook/distribution/openlook-cdrom/$f.README" "$T/stacks/$f/" 2>/dev/null || true
+	done
+	mkdir "$T/stacks/Flowers" && cp "$G/hyperlook/distribution/openlook-cdrom/Flowers.stack" "$T/stacks/Flowers/"
+	pack "$T/stacks" "$T/stacks.tar"
+	install_tar "$SYS" "$T/stacks.tar" /usr/local/hyperlook-stacks 0 10
+
+	# Multi Player SimCity for X11 2.17; res/sim is the patched one, DUX's is res/sim.dux.
+	mkdir "$T/x11" && lzip -dc "$TENOX/SimCity-2.17-SunOS.tar.lz" | bsdtar -xf - -C "$T/x11"
+	mv "$T/x11/SimCity/res/sim" "$T/x11/SimCity/res/sim.dux"
+	lzip -dc "$TENOX/cracked/sim-217-sunos-patched.lz" > "$T/x11/SimCity/res/sim"
+	chmod 755 "$T/x11/SimCity/res/sim"
+	pack "$T/x11/SimCity" "$T/x11.tar"
+	install_tar "$SYS" "$T/x11.tar" /home/SimCity-X11 0 10
+
+	# The key generator for SimCity's later Unix versions; machine.sh compiles it. SunOS 4's cc
+	# is K&R: no // comments, no prototype in a definition.
+	$U mkdir "$SYS" /usr/local/src/simcity-keygen
+	sed -e 's|^///*$|/* */|' -e 's|} // while.*$|}|' \
+		-e 's|^int main(int argc, char \*\*argv)$|int main(argc, argv) int argc; char **argv;|' \
+		"$C/SimCityKeyGen/keygen.c" > "$T/keygen.c"
+	! grep -q '//' "$T/keygen.c"
+	$U put "$SYS" "$T/keygen.c" /usr/local/src/simcity-keygen/keygen.c --gid 10 --mode 644
+	$U put "$SYS" "$HERE/make-on-machine.sh" /usr/local/src/make-on-machine.sh --gid 10 --mode 755
+
+	$U check "$SYS"
+}
+
+source() {
+	[ -e "$SRC" ] && { echo "$SRC exists; remove it to start again" >&2; exit 1; }
+	cp -c "$W/disks/sunos414-src.hd" "$SRC"
+	local P="--part h"
+	$U rm "$SRC" /NeWS/SUN $P
+	$U rm "$SRC" /openwin $P
+
+	git -C "$G/hyperlook" archive --format=tar HEAD > "$T/hyperlook.tar"
+	install_tar "$SRC" "$T/hyperlook.tar" /hyperlook 0 10 $P
+	pack "$G/noticias/psiber" "$T/psiber.tar"
+	install_tar "$SRC" "$T/psiber.tar" /psiber 0 10 $P
+	pack "$G/lloooomm-imports/news-tape" "$T/news-tape.tar"
+	install_tar "$SRC" "$T/news-tape.tar" /news-tape 0 10 $P
+	pack "$G/lloooomm-imports/ties" "$T/ties.tar" --exclude ./scans --exclude '*.pyc'
+	install_tar "$SRC" "$T/ties.tar" /ties 0 10 $P
+	pack "$G/PieMenus" "$T/piemenus.tar" --exclude '*.pdf' --exclude '*.png' --exclude '*.jpg' \
+		--exclude '*.gif' --exclude '*.pptx' --exclude '*.zip' --exclude '*.html' --exclude '*.htm' \
+		--exclude '*.js' --exclude '*.css' --exclude ./Palm --exclude ./ActiveX --exclude ./OpenLaszlo
+	install_tar "$SRC" "$T/piemenus.tar" /PieMenus 0 10 $P
+
+	mkdir -p "$T/simcity/x11" "$T/simcity/hyperlook" "$T/simcity/keygen"
+	for v in 2.11 2.17; do
+		mkdir "$T/simcity/x11/$v" && lzip -dc "$TENOX/SimCity-$v-SunOS.tar.lz" | bsdtar -xf - -C "$T/simcity/x11/$v"
+	done
+	cp "$W"/dl/hyperlook-simcity/SimCity.tar.Z "$W"/dl/hyperlook-simcity/HyperLook-runtime.tar.Z "$T/simcity/hyperlook/"
+	cp "$TENOX/HyperLook/SimCity.README" "$TENOX/HyperLook/SimCity.INSTALL" "$T/simcity/hyperlook/"
+	cp "$C/SimCityKeyGen/keygen.c" "$T/simcity/keygen/"
+	pack "$T/simcity" "$T/simcity.tar"
+	install_tar "$SRC" "$T/simcity.tar" /simcity 0 10 $P
+
+	$U check "$SRC"
+}
+
+finish() {
+	$U build "$SYS" --out "$W/disks/news-workstation.hd" --zero-swap --zero-free --pack
+	$U build "$SRC" --out "$W/disks/news-workstation-src.hd" --zero-free --pack
+	$U check "$W/disks/news-workstation.hd"
+	$U check "$W/disks/news-workstation-src.hd"
+}
+
+case ${1:-} in
+system | source | finish) "$1" ;;
+*) echo "usage: $0 system|source|finish" >&2; exit 2 ;;
+esac

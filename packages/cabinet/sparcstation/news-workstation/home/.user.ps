@@ -1,0 +1,27 @@
+% The NeWS workstation: pie menus and tab windows, TNT 3.0.2 (/usr/local/news/winit.ps).
+% The classes load the first time something asks for them. owm.ps, started by .xinitrc,
+% asks for ClassTabBaseWindow, and frames the X windows with it.
+systemdict /openwinversion known {
+systemdict begin
+  openwinversion 0 get 51 eq
+  dup { % OpenWindows 3
+    /TNT 3 0 findpackage begin
+    currentdict beginautoload
+  } if
+  [ [ /ClassPieMenu
+      /ClassPieMenuService
+      /ClassPieMenuCanvas
+      /ClassPieMenuBag
+      /ClassPieMenuFramebuffer
+    ] { (/usr/local/news/pie.ps) } forall
+    [ /ClassTabWindow
+      /ClassTabBaseWindow
+      /ClassTabPopupWindow
+      /ClassPieMenuWindowManager
+    ] { (/usr/local/news/tab.ps) } forall
+  ] DefineAutoLoads
+  { % OpenWindows 3
+    currentdict endautoload end
+  } if
+end % systemdict
+} if

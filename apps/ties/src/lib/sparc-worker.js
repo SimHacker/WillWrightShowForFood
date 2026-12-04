@@ -18,8 +18,10 @@
 // clock.
 //
 // A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
+// `disks` lists each disk with its SCSI target: 3 is the boot disk (sd0), 1 the NeWS
+// workstation's source disk (sd1). Each has its own cache and its own log.
 //
-// In: { type: 'start', system, fb, ram, disk, prom, nvram, fcode, snapshot, canvas }, { type: 'key', code,
+// In: { type: 'start', system, fb, ram, disks: [{ id, url }], prom, nvram, fcode, snapshot, canvas }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, auto },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' }.
@@ -351,8 +353,8 @@ async function sizeOf(url) {
 let m = null;
 /** @type {Bwtwo | Cgthree | null} */
 let fb = null;
-/** @type {RangeDisk | null} */
-let disk = null;
+/** @type {RangeDisk[]} */
+let disks = [];
 const kbd = new SunKeyboard();
 const mouse = new SunMouse();
 /** @type {OffscreenCanvasRenderingContext2D | null} */
@@ -456,10 +458,10 @@ function stats(now) {
 		type: 'stats',
 		seconds: cycles / SS1.clock,
 		speed: (cycles - statsCycles) / SS1.clock / Math.max(0.001, (now - statsWall) / 1000),
-		chunks: disk?.chunks.size ?? 0,
-		bytes: disk?.bytes ?? 0,
-		written: disk?.written.size ?? 0,
-		kept: disk?.overlay?.kept ?? false,
+		chunks: disks.reduce((n, d) => n + d.chunks.size, 0),
+		bytes: disks.reduce((n, d) => n + d.bytes, 0),
+		written: disks.reduce((n, d) => n + d.written.size, 0),
+		kept: disks.length > 0 && disks.every((d) => d.overlay?.kept),
 		rate,
 		auto
 	});
@@ -496,8 +498,10 @@ function loop() {
 			lastFrame = now;
 		}
 		stats(now);
-		disk?.overlay?.flush();
-		disk?.cache?.flush();
+		for (const d of disks) {
+			d.overlay?.flush();
+			d.cache?.flush();
+		}
 		setTimeout(loop, m.cpu.cycles >= limit ? 4 : 0);
 	} catch (e) {
 		post({ type: 'error', message: e instanceof Error ? e.message : String(e) });
@@ -505,29 +509,37 @@ function loop() {
 	}
 }
 
-/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disk: string, prom: string, nvram: string, fcode: string, snapshot?: string, canvas: OffscreenCanvas }} start */
+/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, fcode: string, snapshot?: string, canvas: OffscreenCanvas }} start */
 async function boot(start) {
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
-	const listed = [start.prom, start.nvram, start.fcode, start.disk, start.snapshot].filter((url) => !!url);
+	const listed = [start.prom, start.nvram, start.fcode, ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);
 	/** @type {Record<string, string>} */
 	const shas = {};
 	await Promise.all(listed.map(async (url) => (shas[url] = await shaOf(url))));
-	const [prom, nvram, fcode, size] = await Promise.all([
+	const [prom, nvram, fcode, ...sizes] = await Promise.all([
 		cachedBytes(start.prom, shas[start.prom] ?? ''),
 		cachedBytes(start.nvram, shas[start.nvram] ?? ''),
 		cachedBytes(start.fcode, shas[start.fcode] ?? ''),
-		sizeOf(start.disk)
+		...start.disks.map((d) => sizeOf(d.url))
 	]);
-	disk = new RangeDisk(start.disk, size);
-	const cache = await ChunkCache.open(cacheName(start.disk, shas[start.disk] ?? '', size), { sha: shas[start.disk] ?? '', size, chunkSize: CHUNK });
-	if (cache) {
+	disks = start.disks.map((d, i) => new RangeDisk(d.url, sizes[i] ?? 0));
+	for (const disk of disks) {
+		const sha = shas[disk.url] ?? '';
+		const size = disk.blocks * 512;
+		const cache = await ChunkCache.open(cacheName(disk.url, sha, size), { sha, size, chunkSize: CHUNK });
+		if (!cache) continue;
 		disk.cache = cache;
 		for (const [index, bytes] of cache.chunks) {
 			disk.chunks.set(index, bytes);
 			disk.bytes += bytes.length;
 		}
-		if (disk.bytes) post({ type: 'phase', text: `Disk cache has ${Math.round(disk.bytes / 1e6)} MB from last time` });
 	}
+	const cached = disks.reduce((n, d) => n + d.bytes, 0);
+	if (cached) post({ type: 'phase', text: `Disk cache has ${Math.round(cached / 1e6)} MB from last time` });
+	/** @type {(ScsiDisk | null)[]} */
+	const scsi = [];
+	start.disks.forEach((d, i) => (scsi[d.id] = new ScsiDisk(/** @type {RangeDisk} */ (disks[i]))));
+	for (let id = 0; id < scsi.length; id++) scsi[id] ??= null;
 	fb = start.fb === 'bwtwo' ? new Bwtwo(fcode) : new Cgthree(fcode);
 	ctx = start.canvas.getContext('2d');
 	if (!ctx) throw new Error('No 2D context for the canvas.');
@@ -541,7 +553,7 @@ async function boot(start) {
 		nvram,
 		ramMB: start.ram,
 		epoch: Math.floor(Date.now() / 1000),
-		scsi: [null, null, null, new ScsiDisk(disk)],
+		scsi,
 		sbus: [fb],
 		keyboard: kbd,
 		mouse
@@ -552,13 +564,15 @@ async function boot(start) {
 		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''));
 	}
 	m.setTime(Date.now() / 1000);
-	if (start.snapshot) await OverlayLog.forget(overlayName(start.disk, start.snapshot));
+	if (start.snapshot) for (const disk of disks) await OverlayLog.forget(overlayName(disk.url, start.snapshot));
 	else {
 		post({ type: 'phase', text: 'Opening the saved disk writes' });
-		const overlay = new OverlayLog();
-		const prior = await overlay.open(overlayName(start.disk, ''));
-		for (const [lba, block] of prior) disk.written.set(lba, block);
-		disk.overlay = overlay;
+		for (const disk of disks) {
+			const overlay = new OverlayLog();
+			const prior = await overlay.open(overlayName(disk.url, ''));
+			for (const [lba, block] of prior) disk.written.set(lba, block);
+			disk.overlay = overlay;
+		}
 	}
 	// Shorter than a real character, so the serial console's text arrives promptly. Set after a
 	// snapshot load, which puts the saved character time back.
@@ -602,8 +616,10 @@ onmessage = (e) => {
 			setRate(msg.rate);
 			return;
 		case 'flush':
-			disk?.overlay?.flush(true);
-			disk?.cache?.flush(true);
+			for (const d of disks) {
+				d.overlay?.flush(true);
+				d.cache?.flush(true);
+			}
 			return;
 		case 'snapshot':
 			if (!m) return;
@@ -611,7 +627,7 @@ onmessage = (e) => {
 			return;
 		case 'restore':
 			if (!m) return;
-			disk?.overlay?.stop();
+			for (const d of disks) d.overlay?.stop();
 			loadSun4cZip(m, msg.bytes).then(() => {
 				m.setTime(Date.now() / 1000);
 				m.scc1.txCycles = 40;

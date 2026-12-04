@@ -175,11 +175,12 @@ Two things found on the way, both differences from MAME:
   SunSoft announced in February 1993 that "the last release of Solaris featuring X11/NeWS and TNT
   will ship in mid 1993", and Solaris 2.3 (November 1993) shipped OpenWindows 3.3, an X11R5 server
   with Display PostScript in place of NeWS.
-- **The NeWS workbench**: one public SunOS 4.1.4 disk, with NeWS 1.1, OpenWindows 2.0 and 3.0,
-  NeMACS, Don's NeWS extensions, PSIBER, HyperLook back to GoodNeWS, HyperTIES and Sun Forth.
-  The NeWS 1.1, OpenWindows and NeMACS sources are on a second disk that is not mounted unless
-  the emulator is started with it.
-  [sparcstation/NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md) has the plan and the media.
+- **The NeWS workstation**: SunOS 4.1.4 with NeWS 1.1, OpenWindows 2.0 and 3.0, NeMACS, Don's
+  NeWS extensions, PSIBER, HyperLook back to GoodNeWS, both SimCitys and HyperTIES (Sun Forth is
+  still missing), and a public source disk on SCSI target 1, mounted on `/src`. Sun's NeWS 1.1
+  server source and the X11/NeWS tape stay on a private disk.
+  [sparcstation/NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md) has the build, the plan and
+  the media.
 
 ## The early SPARCstations are one machine with different numbers
 

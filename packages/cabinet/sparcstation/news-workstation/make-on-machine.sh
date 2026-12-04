@@ -1,0 +1,29 @@
+#!/bin/sh
+# Run on the NeWS workstation itself, as root (machine.sh types it): builds the C parts for SPARC.
+# build.sh puts this file at /usr/local/src/make-on-machine.sh. The logs stay beside the builds.
+
+# GoodNeWS 1.2: bin.SUN4 gets bin.SUN3's PostScript and data, then make installs the programs.
+NEWSHOME=/usr/NeWS; export NEWSHOME
+GNHOME=/usr/local/goodnews; export GNHOME
+PATH=$NEWSHOME/bin:$PATH; export PATH
+cd $GNHOME
+find . -name .make.state -exec rm {} \;
+mkdir bin.SUN4
+for f in bin.SUN3/*; do
+	case `basename $f` in
+	drawps | dvi2ps | dvinews | gf2vfont | newsmon | plot2 | scrabble | term) ;;
+	*) cp $f bin.SUN4 ;;
+	esac
+done
+rm bin
+ln -s bin.SUN4 bin
+make -k install > $GNHOME/make-sun4.log 2>&1
+echo "goodnews: make exit $?"
+ls -l bin.SUN4
+
+# The SimCity key generator.
+cd /usr/local/src/simcity-keygen
+cc -O -o /usr/local/bin/simcity-keygen keygen.c > make.log 2>&1
+echo "keygen: cc exit $?"
+ls -l /usr/local/bin/simcity-keygen
+echo "MACHINE BUILD DONE"

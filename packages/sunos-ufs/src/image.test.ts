@@ -124,6 +124,17 @@ test("a tar installs across the mount points and checks clean", { skip: noImage 
 	assert.deepEqual(out.map((e) => [e.path, e.type]).sort(), [[".", "dir"], ["again", "link"], ["big", "file"]].sort());
 });
 
+test("a tar installs within one partition, for a disk with no fstab", { skip: noImage }, () => {
+	const disk = new SunDisk(new OverlayBlocks(new FileBlocks(IMAGE)), true);
+	const tar = writeTar([{ path: "README", type: "file", mode: 0o644, uid: 0, gid: 10, mtime: 700_000_000, link: "", major: 0, minor: 0, data: new TextEncoder().encode("sources\n") }]);
+	const wrote = installTar(disk, readTar(tar), { part: "h", prefix: "/hyperlook" });
+	assert.deepEqual([...wrote].map((m) => m.letter), ["h"]);
+	const h = disk.partition("h");
+	h.fs.flush(1_800_000_000);
+	assert.deepEqual(check(h.fs).problems, []);
+	assert.equal(new TextDecoder().decode(h.fs.read(h.fs.stat("/hyperlook/README")!.ino)), "sources\n");
+});
+
 test("left out: swap, and only the free space of clean file systems", { skip: noImage }, () => {
 	const dev = new OverlayBlocks(new FileBlocks(IMAGE));
 	const before = unusedSectors(new SunDisk(dev));
