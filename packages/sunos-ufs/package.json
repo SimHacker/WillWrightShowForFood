@@ -1,0 +1,23 @@
+{
+	"name": "@wwsff/sunos-ufs",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Read, check and write SunOS 4 disk images (Sun disk label, 4.3BSD-Tahoe UFS, big-endian) in TypeScript, in Node or a browser, over raw images or written-block overlays.",
+	"type": "module",
+	"exports": {
+		".": "./dist/index.js",
+		"./node": "./dist/node.js"
+	},
+	"bin": {
+		"sunos-ufs": "./dist/cli.js"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"test": "tsc -p tsconfig.json && node --test dist/*.test.js",
+		"cli": "tsc -p tsconfig.json && node dist/cli.js"
+	},
+	"devDependencies": {
+		"@types/node": "^20.17.0",
+		"typescript": "^5.8.0"
+	}
+}

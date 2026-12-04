@@ -142,6 +142,7 @@ export function saveSun4c(store: MemoryStore, m: Sun4c, id: string): void {
 		const target = m.esp.targets[disk.id];
 		if (!(target instanceof ScsiDisk)) continue;
 		store.put(`scsi/${disk.id}/sense.bin`, target.senseBytes());
+		if (target.image) store.put(`scsi/${disk.id}/disk.yml`, target.image);
 		const over = writtenDisk(target.dev);
 		if (!over) throw new Error(`SCSI target ${disk.id} doesn't keep its writes apart, so a snapshot can't save them`);
 		const blocks = [...over.writtenBlocks().keys()].sort((a, b) => a - b);
@@ -193,13 +194,14 @@ export function loadSun4c(store: MemoryStore, m: Sun4c): SparcSnapshot {
 	});
 	const writes = have.map((d) => {
 		const sense = must(store, `scsi/${d.id}/sense.bin`);
-		if (!store.has(`scsi/${d.id}/written.yml`)) return { disk: d.disk, sense, blocks: null as number[] | null, bin: null as Uint8Array | null };
+		const image = store.get(`scsi/${d.id}/disk.yml`) ?? null;
+		if (!store.has(`scsi/${d.id}/written.yml`)) return { disk: d.disk, sense, image, blocks: null as number[] | null, bin: null as Uint8Array | null };
 		const list = parse(store.text(`scsi/${d.id}/written.yml`)) as { blocks: number[]; bytes: number };
 		const bin = must(store, `scsi/${d.id}/written.bin`);
 		if (list.bytes !== 512 || bin.byteLength !== list.blocks.length * 512) throw new Error(`scsi/${d.id}/written.bin is the wrong size`);
 		const over = writtenDisk(d.disk.dev);
 		if (!over) throw new Error(`the snapshot has blocks written to SCSI target ${d.id}, which has nowhere to put them`);
-		return { disk: d.disk, sense, blocks: list.blocks, bin, over };
+		return { disk: d.disk, sense, image, blocks: list.blocks, bin, over };
 	});
 	const regs = must(store, REGS);
 	const fpregs = must(store, FPREGS);
@@ -259,6 +261,7 @@ export function loadSun4c(store: MemoryStore, m: Sun4c): SparcSnapshot {
 	}
 	for (const w of writes) {
 		w.disk.setSense(w.sense);
+		w.disk.image = w.image;
 		if (w.blocks && w.bin && "over" in w) {
 			w.over.setWrittenBlocks(w.blocks.map((lba, i) => [lba, w.bin!.subarray(i * 512, (i + 1) * 512)] as [number, Uint8Array]));
 		}

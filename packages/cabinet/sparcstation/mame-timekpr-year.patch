@@ -1,0 +1,57 @@
+diff --git a/src/devices/machine/timekpr.cpp b/src/devices/machine/timekpr.cpp
+index 7f004f33..3152d128 100644
+--- a/src/devices/machine/timekpr.cpp
++++ b/src/devices/machine/timekpr.cpp
+@@ -250,7 +250,7 @@ void timekeeper_device::rtc_clock_updated(int year, int month, int day, int day_
+ 	m_day = time_helper::make_bcd(day_of_week);
+ 	m_date = time_helper::make_bcd(day);
+ 	m_month = time_helper::make_bcd(month);
+-	m_year = time_helper::make_bcd(year % 100);
++	m_year = time_helper::make_bcd((year - m_year0) % 100);
+ 	m_century = time_helper::make_bcd(year / 100);
+ }
+ 
+diff --git a/src/devices/machine/timekpr.h b/src/devices/machine/timekpr.h
+index 653a7306..50445df8 100644
+--- a/src/devices/machine/timekpr.h
++++ b/src/devices/machine/timekpr.h
+@@ -42,6 +42,9 @@ public:
+ 	auto reset_cb() { return m_reset_cb.bind(); }
+ 	auto irq_cb() { return m_irq_cb.bind(); }
+ 
++	// The year the chip's 00 stands for, when the system counts from somewhere other than 1900 or 2000.
++	void set_year0(int year0) { m_year0 = year0; }
++
+ protected:
+ 	// construction/destruction
+ 	timekeeper_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock, u32 size);
+@@ -56,7 +59,7 @@ protected:
+ 	virtual bool nvram_write(util::write_stream &file) override;
+ 
+ 	// device_rtc_interface overrides
+-	virtual bool rtc_feature_y2k() const override { return m_offset_century != -1; }
++	virtual bool rtc_feature_y2k() const override { return m_offset_century != -1 || m_year0; }
+ 	virtual bool rtc_feature_leap_year() const override { return true; }
+ 	virtual void rtc_clock_updated(int year, int month, int day, int day_of_week, int hour, int minute, int second) override;
+ 
+@@ -98,6 +101,7 @@ protected:
+ 	s32 m_offset_month;
+ 	s32 m_offset_year;
+ 	s32 m_offset_century;
++	int m_year0 = 0;
+ 	s32 m_offset_flags;
+ };
+ 
+diff --git a/src/mame/sun/sun4.cpp b/src/mame/sun/sun4.cpp
+--- a/src/mame/sun/sun4.cpp
++++ b/src/mame/sun/sun4.cpp
+@@ -1408,7 +1408,8 @@
+ 	RAM(config, m_ram).set_default_size("16M").set_default_value(0x00);
+ 	m_ram->set_extra_options("4M,8M,12M,16M,20M,24M,28M,32M,36M,40M,48M,52M,64M");
+ 
+-	M48T02(config, m_timekpr);
++	// SunOS and Solaris count the clock's year from 1968, and reject the 26 of 2026.
++	M48T02(config, m_timekpr).set_year0(1968);
+ 
+ 	N82077AA(config, m_fdc, 24_MHz_XTAL);
+ 	m_fdc->set_ready_line_connected(false);

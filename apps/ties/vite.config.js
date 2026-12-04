@@ -20,7 +20,7 @@ function itsPacks() {
 		{
 			at: '/packs/sparc/',
 			dir: process.env.SPARC_WORK ?? join(homedir(), 'GroundUp/git/sparcstation'),
-			names: /^(disks\/sunos413\.hd|solaris21\/disks\/solaris21\.hd|roms\/sun4_300\/ss1v29\.rom|roms\/sbus\/(bw2_525-1081-01|sunw,501-1415)\.bin|nvram\/sun4_60\/timekpr|solaris21\/nvram\/sun4_60\/timekpr|snaps\/[a-z0-9-]+\.zip)(\.sha1)?$/
+			names: /^(disks\/sunos41[34]\.hd|solaris21\/disks\/solaris21\.hd|roms\/sun4_300\/ss1v29\.rom|roms\/sbus\/(bw2_525-1081-01|sunw,501-1415)\.bin|nvram\/sun4_60\/timekpr|solaris21\/nvram\/sun4_60\/timekpr|snaps\/[a-z0-9-]+\.zip)(\.sha1)?$/
 		}
 	];
 	return {

@@ -93,6 +93,11 @@ export class ScsiDisk implements ScsiTarget {
 	readonly heads: number;
 	readonly sectors: number;
 	readonly cylinders: number;
+	/**
+	 * A snapshot's scsi/N/disk.yml: the image this disk's writes are over, when the image tools have
+	 * flushed a snapshot's writes into a new image (packages/sunos-ufs). Loaded and saved as is.
+	 */
+	image: Uint8Array | null = null;
 
 	constructor(
 		readonly dev: BlockDevice,

@@ -86,6 +86,9 @@ const LANE_MASK = [0xff000000 | 0, 0x00ff0000, 0x0000ff00, 0x000000ff];
 
 const bcd = (n: number): number => ((Math.floor(n / 10) % 10) << 4) | n % 10;
 const unbcd = (b: number): number => (b >> 4) * 10 + (b & 15);
+/** Sun's kernels count the clock chip's year from 1968: SunOS 4.1.4 writes 58 for 2026, and a chip
+ * that says 26 is "not initialized", so the kernel falls back to the file system's time. */
+const YEAR0 = 1968;
 
 /** The board registers `boardState` saves. Memory and the device state are not in it. */
 export interface BoardState {
@@ -977,7 +980,7 @@ export class Sun4c implements SparcBus {
 		n[0x7fc] = (n[0x7fc]! & 0xf8) | (d.getUTCDay() + 1);
 		n[0x7fd] = bcd(d.getUTCDate());
 		n[0x7fe] = bcd(d.getUTCMonth() + 1);
-		n[0x7ff] = bcd(d.getUTCFullYear() % 100);
+		n[0x7ff] = bcd((d.getUTCFullYear() - YEAR0) % 100);
 	}
 
 	private nvramRead(i: number): number {
@@ -991,11 +994,12 @@ export class Sun4c implements SparcBus {
 			if (old & 0x80 && !(b & 0x80)) {
 				// The write bit falls: the clock takes the registers' time.
 				const n = this.nvram;
-				let year = unbcd(n[0x7ff]!);
-				year += year < 70 ? 2000 : 1900;
+				const year = YEAR0 + unbcd(n[0x7ff]!);
 				const t = Date.UTC(year, unbcd(n[0x7fe]! & 0x1f) - 1, unbcd(n[0x7fd]! & 0x3f), unbcd(n[0x7fb]! & 0x3f), unbcd(n[0x7fa]! & 0x7f), unbcd(n[0x7f9]! & 0x7f));
 				this.clockBase = Math.floor(t / 1000) - Math.floor(this.cpu.cycles / this.model.clock);
 			}
+			// The registers follow the clock until the read or write bit holds them, at the time it is set.
+			if (!(old & 0xc0) && b & 0xc0) this.clockToRam();
 			this.nvram[0x7f8] = b;
 			return;
 		}

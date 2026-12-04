@@ -226,23 +226,33 @@ function pumpMouse() {
 }
 
 let nextKey = 0;
+// Each wake is posted once. pumpKeys runs every slice, and posting again on every slice builds
+// a list of hundreds of thousands of duplicate timers that the board walks from the front.
+let wakeKey = -1;
+let wakePng = -1;
+let wakeHold = -1;
+function arm(t, held) {
+	if (t === held) return held;
+	m.schedule(t, () => {});
+	return t;
+}
 function pumpKeys() {
 	if (mouse) pumpMouse();
 	while (keysAt.length && cpu.cycles >= keysAt[0][0]) typeKeys(keysAt.shift()[1]);
 	while (pngAt.length && cpu.cycles >= pngAt[0][0]) writePng(pngAt.shift()[1]);
 	// A wake at the next key or picture, so an idle machine does not skip past it.
-	if (keysAt.length) m.schedule(keysAt[0][0], () => {});
-	if (pngAt.length) m.schedule(pngAt[0][0], () => {});
+	if (keysAt.length) wakeKey = arm(keysAt[0][0], wakeKey);
+	if (pngAt.length) wakePng = arm(pngAt[0][0], wakePng);
 	if (!keyEvents.length || cpu.cycles < nextKey || kbd.queue.length) {
-		if (keyEvents.length && kbd.queue.length) m.schedule(cpu.cycles + SS1.clock * 0.01, () => {});
-		else if (keyEvents.length && cpu.cycles < nextKey) m.schedule(nextKey, () => {});
+		if (keyEvents.length && kbd.queue.length && wakeHold <= cpu.cycles) wakeHold = arm(cpu.cycles + SS1.clock * 0.01, -1);
+		else if (keyEvents.length && cpu.cycles < nextKey) wakeHold = arm(nextKey, wakeHold);
 		return;
 	}
 	const [code, down] = keyEvents.shift();
 	if (down) kbd.keyDown(code);
 	else kbd.keyUp(code);
 	nextKey = cpu.cycles + SS1.clock * 0.015;
-	if (keyEvents.length) m.schedule(nextKey, () => {});
+	if (keyEvents.length) wakeHold = arm(nextKey, wakeHold);
 }
 m.scc1.txCycles = 40;
 

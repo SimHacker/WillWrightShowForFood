@@ -28,7 +28,9 @@ FILES=(
 	snaps/sunos413-desktop.zip
 	snaps/openboot.zip
 	snaps/simcity-hyperlook.zip
+	snaps/sunos414-jets.zip
 	disks/sunos413.hd
+	disks/sunos414.hd
 	solaris21/disks/solaris21.hd
 )
 

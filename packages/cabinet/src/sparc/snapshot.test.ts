@@ -99,3 +99,17 @@ test("a snapshot resumes in lockstep with the machine it was saved from", async 
 	assert.deepEqual([...b.kbd.queue], [...a.kbd.queue]);
 	assert.deepEqual(b.disk.writtenBlocks().get(3), a.disk.writtenBlocks().get(3));
 });
+
+test("the image a flushed snapshot runs on goes through a load and the next save", async () => {
+	const a = machine();
+	const yml = new TextEncoder().encode("sha1: 95998fbabb200fe971c13d300e14e75e17f95e6b\nname: sunos414-desktop.hd\nblocks: 64\n");
+	(a.m.esp.targets[3] as ScsiDisk).image = yml;
+	const b = machine();
+	await loadSun4cZip(b.m, await saveSun4cZip(a.m, "flushed"));
+	assert.deepEqual((b.m.esp.targets[3] as ScsiDisk).image, yml);
+	const c = machine();
+	await loadSun4cZip(c.m, await saveSun4cZip(b.m, "again"));
+	assert.deepEqual((c.m.esp.targets[3] as ScsiDisk).image, yml);
+	await loadSun4cZip(c.m, await saveSun4cZip(machine().m, "plain"));
+	assert.equal((c.m.esp.targets[3] as ScsiDisk).image, null);
+});

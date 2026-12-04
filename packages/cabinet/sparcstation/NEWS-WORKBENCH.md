@@ -4,12 +4,13 @@ One public disk for the emulated SPARCstation ([SPARCSTATION.md](../SPARCSTATION
 the last of that line. The sources stay off it, on a disk of their own:
 
 - **The public disk:** SunOS 4.1.4 with NeMACS, the NeWS 1.1 SPARC runtime, OpenWindows 2.0
-  and OpenWindows 3.0, Don's NeWS extensions (pie menus, tab windows), PSIBER, the HyperLook
-  runtimes back to GoodNeWS, HyperTIES and Sun Forth. People can run and build against NeWS.
+  and OpenWindows 3.0, and Don's NeWS extensions (pie menus, tab windows). Still to go on it:
+  PSIBER, GoodNeWS, HyperNeWS, the HyperLook runtime and stacks, both SimCitys (HyperLook and
+  multi player X11), HyperTIES and Sun Forth. People can run and build against NeWS.
   The NeWS 1.1 server source stays off this disk.
 - **The source disk,** optional: `disks/sunos414-src.hd`. NeWS 1.1 (`NeWS/`, including
-  `SUN/src`), the OpenWindows 2.0 sources (X11/NeWS, XView, OLIT) and the NeMACS source
-  tree. It is not the public disk, and the system boots without it.
+  `SUN/src`), the OpenWindows 2.0 X11/NeWS source and the NeMACS source tree. It is not the
+  public disk, and the system boots without it. XView and OLIT are not wanted on either disk.
 
 Everything people run in the page comes from SunOS: 4.1.4 runs OpenWindows 3.0, so the NeWS
 programs need no Solaris. The Solaris 2.1 cartridge stays as it is, for people to play with; no
@@ -35,10 +36,21 @@ V2.20 (11 September 1989), `TrmPS.c` compiled with the 1.1 `psio.h`,
 `PRESENTATION` to `/usr/local/lib/emacs/emacs.ps`, Don's NeWS 1.1 driver
 (`TabEmacsWindow`, from `PieMenus/NeWS/emacs.ps`); Emacs runs that file in
 the server instead of the copy compiled into `TrmPS.cps`. `pipechan.c`
-needed `<sys/fcntl.h>` for `O_NDELAY`. The clock is still 1 January 1970.
-The NeMACS sources were touched to that date, so `make` does not rebuild them on every
-run. They are not on this disk anymore. `/usr/src` is only the SunOS `sun` tree
-(`/usr/src` is a link to `share/src`).
+needed `<sys/fcntl.h>` for `O_NDELAY`. The NeMACS sources were touched to 1 January 1970,
+the date the machine had then, so `make` does not rebuild them on every run. They are not on
+this disk anymore. `/usr/src` is only the SunOS `sun` tree (`/usr/src` is a link to `share/src`).
+
+**The clock.** Sun's kernels count the clock chip's year from 1968: 4.1.4 writes 58 for 2026, and
+reads a chip that says 26 as "TOD clock not initialized", then falls back to the file system's
+time. The boot PROM also checks that the clock runs: it sets the chip's read bit, reads the
+seconds, clears the bit, 5,000 times, and if the seconds never change it restarts the clock at
+1968. The browser emulator (`src/sparc/sun4c.ts`) now writes years from 1968. Its registers follow
+the clock until the read or write bit holds them, so each hold sees the time move. It boots
+`disks/sunos414.hd` with the host's time (`Thu Dec  3 21:43:44 GMT 2026` against the Mac's
+21:43:27 UTC). The one warning left is "preposterous time in file system": every superblock on
+the image says 1970. That changes with the next fresh build of the image, not on this one, since
+the published desktop snapshot runs on it. MAME has the 1968 year (`mame-timekpr-year.patch`,
+built), but its PROM check still finds the clock stopped.
 
 The source disk is `disks/sunos414-src.hd`, a second SUN2.1G image. SCSI target 1, which
 SunOS calls `sd1`, partition `h` (996 MB), mounted on `/src`:
@@ -46,7 +58,7 @@ SunOS calls `sd1`, partition `h` (996 MB), mounted on `/src`:
 | On `/src` | What |
 |---|---|
 | `NeWS/` | Don's NeWS 1.1 tree, including `SUN/src` (the server) and `clientsrc` |
-| `openwin/x11news`, `xview`, `olit` | the OpenWindows 2.0 source tapes 700-2824, 700-2825, 700-2826 |
+| `openwin/x11news` | the OpenWindows 2.0 X11/NeWS source tape, 700-2824 |
 | `NeMACS/` | the built UniPress tree that was in `/usr/src/NeMACS` |
 
 SunOS 4.1.4 probes SCSI at boot and has no way to rescan the bus later. A disk attached
@@ -72,8 +84,10 @@ cascades the shell over the lower part of the console. `/.cshrc` puts
 `/usr/openwin/bin` first on the path: `/etc/openwin` is a directory, and with `/etc`
 earlier in the path the command `openwin` is "permission denied". `/.user.ps`
 autoloads the TNT pie menus and tab windows from `/usr/local/news/pie.ps` and `tab.ps`
-(the `winit.ps` set). `/.startup.ps` makes `TabFrame` the default NeWS frame, from
-`/usr/local/news/tabframe.ps`. The old `user.ps` debugger, journalling, net menu and
+(the `winit.ps` set, version 3.0.2 for TNT 2 and 3). `/.startup.ps` makes `TabFrame` the
+default NeWS frame, from `/usr/local/news/tabframe.ps`, which is `PieMenus/Misc/newtabframe.ps`,
+the transitional "tNt Tab Frames, release 1.0"; the tabs on the jets come from it. The old
+`user.ps` debugger, journalling, net menu and
 demos are not loaded.
 
 ## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
@@ -127,7 +141,8 @@ the page has not been switched to 4.1.4 yet. Solaris 2.1 stays a cartridge to pl
 | GoodNeWS 1.2 (1989) | NeWS 1.1 | its README: "GoodNeWS now runs under the original NeWS1.1 environment"; 1.1 "worked OK on SPARC" |
 | PSIBER | NeWS 1.1 | Don; it does not run on OpenWindows 3 |
 | UniPress Emacs 2.20 NeWS interface (August 1989) | NeWS 1.1, and SGI's 4Sight | `emacs.ps` history, 21 August 1988; `tntmacs.ps` and `litntmacs.ps` are the later TNT and lite versions |
-| Tab windows | `tabwin.ps`: NeWS 1.1's `DefaultWindow`. `tab.ps`: the NDE `TabFrame` of OpenWindows (May 1989) | the files, in `~/GroundUp/git/PieMenus/NeWS/` |
+| Tab windows | `tabwin.ps`: NeWS 1.1's `DefaultWindow`. `PieMenus/NeWS/tab.ps`: the NDE `TabFrame` of OpenWindows 1.0 (May 1989). `PieMenus/Misc/newtabframe.ps`: "tNt Tab Frames, release 1.0" (1990), still an `OpenLookFrame`. Those two are transitional; Don: the TNT 2 and 3 ones are much better | the files, in `~/GroundUp/git/PieMenus/` |
+| Pie menus and tab windows 3.0.2 (1991) | TNT 2.0 on OpenWindows 2.0, TNT 3.0 on OpenWindows 3.0 | `PieMenus/Misc/pie.ps` and `tab.ps`: "It should work with TNT2.0fcs on OW2.0fcs and TNT3.0beta on OW3.0beta" |
 | HyperNeWS 1.4 (1990) | OpenWindows 2.0 | the distribution |
 | HyperLook 1.5 runtime (July 1992) | OpenWindows 3.0, or 2.0 with Sun's TNT 2.0 | its `INSTALL`: "If you are using OpenWindows 2.0 you must obtain TNT 2.0 from Sun or upgrade to OpenWindows 3.0" |
 | SimCity, HyperLook Edition (1992) | SunOS 4.1 and OpenWindows 3.0 | its `README` |
@@ -160,13 +175,11 @@ copyright 1989, 1990 Sun, the same directory:
 | File | What | Bytes | sha1 |
 |---|---|---|---|
 | `01_700-2824-10.tap` | **X11/NeWS**: one tar of 2,659 entries. `usr.bin/xnews/xnews/server/`: `nucleus/` (the PostScript interpreter: `main.c`, `shape.c`, `canvasdict.c`, `fontdict.c`, ...), `cscript/` (canvases, fonts), `folio/` (the outline font renderer), `X11/` (the X server inside, `Xinterp.c`, `Xcanvas.c`, `dix/`), 149 C files in all; `graphics/` (`dd`, `di`); `etc/NeWS/` (155 PostScript files, NDE and lite); `client/NeWS/` and `client/X11/`; fonts; man pages; `usr.lib/libwire`, `libcps`, `libX11`, `libXext`, `libXau`. No TNT | 44,720,844 | `d4f62f221674e91726ce71eb289ab198247799b5` |
-| `01_700-2825-10.tap` | **XView**: 1,594 entries, `lib/libxvin`, `lib/libxvol`, `clients/olwm`, examples, BDF fonts | 12,650,548 | `c76c50ddd9601cca22f970f79c5acc4d869a5c69` |
-| `01_700-2826-10.tap` | **OLIT**: 602 entries, `usr.lib/libXol`, `usr.lib/libXt`, and 222 files under `usr.bin/xnews` | 4,651,596 | `16afc75b1f235861a5fbd8a646e41c0556df2f6c` |
-
 `src2824/file01` is the X11/NeWS tar, split out of the tape. It is the source of the OpenWindows
 2.0 `xnews` on the 4.1.1 CD (27 June 1990), so the workbench can rebuild that server, read it
-beside NeWS 1.1's, and instrument it as an oracle for Noticias. The three source trees are
-on the source disk under `/src/openwin`, not on the public disk. `01_700-2737-10_tape1.tap` is another copy of SunOS 4.1 PSR A
+beside NeWS 1.1's, and instrument it as an oracle for Noticias. It is on the source disk at
+`/src/openwin/x11news`, not on the public disk. The XView (700-2825) and OLIT (700-2826) source
+tapes of the same set are not wanted and were deleted from the Mac. `01_700-2737-10_tape1.tap` is another copy of SunOS 4.1 PSR A
 (700-2537-10), with no OpenWindows.
 
 Already on the Mac:
@@ -196,10 +209,19 @@ Already on the Mac:
   has no Unix interface.)
 - **TNT 2.0**, for the HyperLook 1.5 runtime on OpenWindows 2.0. The 4.1.1 CD's OpenWindows 2.0
   does not have it. Not needed on OpenWindows 3.0, whose TNT is 3.0.
+- **OpenWindows 1.0** (X11/NeWS 2.0, SunOS 4.0.3), optional. Don: it was pretty bad, and the
+  workbench does without it. If a SPARC copy turns up, it goes in for history, with the TNT 1.0
+  era tab windows and pie menus.
 
 ## Getting files in and out
 
-In: an ISO 9660 image on the CD-ROM target (SCSI 6), `mount -r -t hsfs /dev/sr0 /cdrom`, as
+Now: [`@wwsff/sunos-ufs`](../../sunos-ufs/README.md) reads and writes the images directly from the Mac or
+a page, with the machine off: `put`, `install` (a tar), `get`, `tar`, then `check`. SunOS's own
+`fsck` passes what it writes. A saved machine's disk writes go into a new image with `flush`, and
+`push` puts an image on the server. Its README has the round of boot, work, save, flush and push,
+and what may not be done to an image a snapshot runs on.
+
+Before that, and still possible: an ISO 9660 image on the CD-ROM target (SCSI 6), `mount -r -t hsfs /dev/sr0 /cdrom`, as
 SimCity went in. MAME has the CD-ROM (`sunconsole.py serve --cdrom`); the emulator in
 `src/sparc/` has only the disk on target 3, so installs run on MAME and the disk then boots in
 the emulator. The workbench's sources come from git on the Mac, packed into one ISO per round.

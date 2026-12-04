@@ -226,13 +226,28 @@ test("a blank IDPROM becomes a SPARCstation 1, and the clock follows setTime", (
 	m.repairIdprom();
 	assert.equal(m.nvram[0x7d9], 0x52, "a format-1 IDPROM is left alone");
 	m.setTime(Date.UTC(2026, 11, 2, 15, 30, 45) / 1000);
-	assert.equal(m.nvram[0x7ff], 0x26);
+	assert.equal(m.nvram[0x7ff], 0x58, "years since 1968");
 	assert.equal(m.nvram[0x7fe], 0x12);
 	assert.equal(m.nvram[0x7fd], 0x02);
 	assert.equal(m.nvram[0x7fb], 0x15);
 	assert.equal(m.nvram[0x7fa], 0x30);
 	assert.equal(m.nvram[0x7f9]! & 0x7f, 0x45);
 	assert.equal(m.nvram[0x7fc]! & 7, 4);
+});
+
+test("the read bit holds the clock at the time it is set, and each new hold sees the clock move", () => {
+	const m = new Sun4c({ model: SS1, rom: new Uint8Array(4), epoch: Date.UTC(2026, 11, 2, 15, 30, 45) / 1000 });
+	const nv = m as unknown as { nvramWrite(i: number, b: number): void; nvramRead(i: number): number };
+	// The boot PROM's check that the clock runs: set READ, read the seconds, clear READ, over and over.
+	const seconds = (): number => {
+		nv.nvramWrite(0x7f8, 0x40);
+		const s = nv.nvramRead(0x7f9) & 0x7f;
+		nv.nvramWrite(0x7f8, 0x00);
+		return s;
+	};
+	assert.equal(seconds(), 0x45);
+	m.cpu.cycles += SS1.clock;
+	assert.equal(seconds(), 0x46);
 });
 
 test("the MMU maps a virtual page and faults on an invalid one", () => {
