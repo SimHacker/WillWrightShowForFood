@@ -7,6 +7,8 @@ if [ -f $HOME/.Xdefaults ]; then
 else
     xrdb $OPENWINHOME/lib/Xdefaults
 fi
+c=`xrdb -query | awk '$1 == "OpenWindows.WorkspaceColor:" { print $2 }'`
+[ -n "$c" ] && xsetroot -solid "$c"
 
 $OPENWINHOME/lib/openwin-sys
 

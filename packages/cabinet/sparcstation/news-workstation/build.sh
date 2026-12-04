@@ -50,7 +50,7 @@ system() {
 	done
 
 	# root and don: the same startup files. don has no password, like root.
-	for f in .cshrc .login .user.ps .xinitrc .openwin-init; do
+	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
@@ -63,7 +63,7 @@ system() {
 	grep -q '^don::100:10:' "$T/passwd" || { echo "passwd: no don line" >&2; exit 1; }
 	$U put "$SYS" "$T/passwd" /etc/passwd --gid 10 --mode 644
 	$U mkdir "$SYS" /home/don
-	for f in .cshrc .login .user.ps .xinitrc .openwin-init; do
+	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode

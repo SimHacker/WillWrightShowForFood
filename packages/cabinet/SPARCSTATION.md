@@ -319,6 +319,22 @@ cgthree is the plain 8-bit frame buffer those systems already drive. In order:
    driver and `cg6reg.h`. Only part of the engine is known
    ([Drawing fast](#drawing-fast-which-level-to-emulate)).
 
+**24 bits.** The sun4c's 24-bit boards are the cgtwelve (the GS, and the 1280×1024 GSXR) and
+the GT; SunOS 4.1.4's sun4c `GENERIC` has drivers for both, and the cgeight is a P4 board for
+the Sun-3/60 and the VME Sun-4s. The cgtwelve is the one to do. Its documentation is on the
+SunOS 4.1.4 disk: `/usr/include/sbusdev/cg12reg.h` (1.13, 1991) has every register block
+(USSC, DPU, APU, DAC, EIC, WSC) and the memory map: 24-bit color at `0x800000`, an 8-bit view,
+a window ID plane at `0x600000`, two overlay planes, a z-buffer at `0xC00000`. With it are
+`/usr/include/pixrect/cg12_var.h`, the kernel driver `cgtwelve.o` with its symbols in
+`/usr/kvm/sys/sun4c/OBJ`, and `xnews`, which draws on it in 24, 8 and 4 bits, with window IDs
+and z. The hard part is its graphics processor: the driver's message says `gpconfig` downloads
+`/usr/lib/gs.ucode` (547,634 bytes) into it, and `xnews` waits on it (`cg12_flush_gp`, the
+shared memory at `DRAM + 0xE0000`). What the processor is, and whether `xnews` asks it to draw
+or only to stay idle, is to read from `xnews` and the driver. No emulator has the board, and
+there is no dump of its FCode PROM, so the PROM would be written here from the properties the
+driver reads. On the WebGPU side it is a 4-byte-a-pixel plane, with the window ID plane choosing
+24-bit or 8-bit and the overlay per pixel.
+
 The screen is drawn with WebGPU. Each plane goes to the GPU as it sits in emulated memory, packed
 (eight pixels a byte on the bwtwo, one on the color boards), in a storage buffer. A fragment
 shader unpacks the pixel, looks the index up in a 256-entry palette buffer, and composites an

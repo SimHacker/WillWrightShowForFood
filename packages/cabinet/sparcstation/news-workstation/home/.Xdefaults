@@ -1,0 +1,4 @@
+! The NeWS workstation's colours. TNT's frames and the NeWS root take both from here, and
+! .xinitrc paints the X root with the workspace colour, since olwm, which would, is not running.
+OpenWindows.WorkspaceColor:	#3f9fbf
+OpenWindows.WindowColor:	#e0c8a0

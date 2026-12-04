@@ -153,6 +153,12 @@ That was the first startup, on `sunos414.hd`. The NeWS workstation's, the same f
 `/.startup.ps` and `tabframe.ps`, the transitional "tNt Tab Frames, release 1.0", are gone.
 OpenWindows 3 reads `~/.user.ps`; NeWS 1.1 reads `~/user.ps`.
 
+The colours are in `~/.Xdefaults`: `OpenWindows.WorkspaceColor` `#3f9fbf`, the teal the NeWS
+server paints its own root with (`paintroot.ps`), and `OpenWindows.WindowColor` `#e0c8a0`, a tan,
+for the frames. TNT's framebuffer class takes both from the resource database. olwm is what paints
+the X root, so without it the workspace was X's black and white weave and the frames the OPEN
+LOOK grey; `.xinitrc` now paints the X root with `xsetroot -solid` and the workspace colour.
+
 ## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
 
 What shipped in 1992 was the HyperLook *Runtime*: stacks play, and nothing edits them. The 1.5
