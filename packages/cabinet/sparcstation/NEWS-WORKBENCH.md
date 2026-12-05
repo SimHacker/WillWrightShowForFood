@@ -115,6 +115,22 @@ takes `--hd1 PATH`.
    logs are kept in `/usr/local/src/tools-logs`. The machine is an SS2 with 64 MB; the PROM
    fails its cache test, which is not modelled, and `machine.sh` answers its prompt with
    `b sd()`.
+
+   Measured on 5 December 2026, at about 6.5 emulated minutes a minute of wall time: GNU make
+   2.7 emulated minutes, gcc's first stage by `cc` 34, gcc by itself and its install 110,
+   libg++ 15, the Self VM about 60. The VM needed changes for g++ 2.7, which
+   `make-tools.sh` makes in its copy (V7 code in place of `-msupersparc`, no access control,
+   `frame.o` with `private` as `public`, `hprofiler.o` without `-O`).
+
+   Where Self stands. The release VM (`/usr/local/self-4.0/self/Self`, built for V8 but running
+   on the SS2) loads the release world and comes up at its prompt, "Welcome to the Self system!
+   (Version 4.0.2)", VM 4.0.5, in a `jet` under OpenWindows on the cgthree. Run it in the
+   foreground: it reads the terminal, and csh stops it in the background. `desktop open`
+   says "The ui2 desktop is now running" and owm shows a tab, "Self N", but no window
+   appears, and a click on the tab does not open one. To try next: the same under `olwm`.
+   The VM built from source starts, but cannot read the 1995 world ("snapshot format error
+   reading eden: bytes_top < bytes_bottom"); it needs a world built from `/src/self-4.0/objects`
+   with it.
 4. `build.sh finish N`: fresh, packed images of both, `disks/news-workstation-N.hd` and
    `news-workstation-src-N.hd`, with free space zeroed, so nothing deleted from the private disk
    is left in the public one. Each rebuild is a new generation: a snapshot checks a disk's size
