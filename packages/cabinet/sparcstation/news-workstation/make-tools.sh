@@ -73,10 +73,27 @@ ls -l /usr/local/lib/libg++.a
 # bin/sun4 has the release's own build tools (lock_run, skipComments and the rest). lock_run
 # runs each compile and hides its status from make, so only the Self file says it worked.
 # The X11 headers are OpenWindows', and the glue for Xlib, stat, termcap and the maths library
-# is built in objects/glue/sun4 before the VM links it. A tree a failed run left is kept.
+# is built in objects/glue/sun4 before the VM links it.
+#
+# The copy is changed for this machine and this compiler. link.make asks for -msupersparc,
+# which in gcc 2.7 means the V8 multiply and divide instructions that an SS2 lacks; it gets
+# -fno-access-control in its place, since g++ 2.7 refuses the private members that 2.6.0, the
+# release's compiler, let codeSlotsMap.c use. frame.c converts between frame and halfFrame, its
+# private base, which g++ 2.7 refuses with or without access control, so frame.o is compiled
+# with private as public; access changes neither layout nor names, so it links with the rest.
+# hprofiler.c stops g++ 2.7 with an internal error at -O, so it is compiled without -O and -g.
+# A changed tree a failed run left is kept.
 if [ ! -x /usr/local/self-4.0/Self.built ]; then
 	say "the Self 4.0 VM"
-	[ -d $B/self-4.0 ] || copy self-4.0 /src
+	T=$B/self-4.0/vm/templates/link.make
+	if [ ! -f $T ] || grep -s msupersparc $T > /dev/null; then
+		copy self-4.0 /src
+		sed 's/-msupersparc/-fno-access-control/' $T > $T.new && mv $T.new $T
+		grep -s msupersparc $T && fail "the Self VM" $T
+		echo 'hprofiler.o: CFLAGS = -fno-defer-pop' >> $B/self-4.0/vm/sun4/optimized/Makefile
+	fi
+	M=$B/self-4.0/vm/sun4/optimized/Makefile
+	grep -s '^frame.o:' $M > /dev/null || echo 'frame.o: CFLAGS += -Dprivate=public' >> $M
 	C_INCLUDE_PATH=/usr/openwin/include; CPLUS_INCLUDE_PATH=/usr/openwin/include
 	export C_INCLUDE_PATH CPLUS_INCLUDE_PATH
 	mkdir -p $B/gnubin
