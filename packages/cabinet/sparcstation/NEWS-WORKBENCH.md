@@ -333,6 +333,14 @@ card (`requires.slots` in `src/sparc/snapshot.ts`) and refuses a machine whose s
 the slot layout is fixed first and every snapshot is shot on it. Adding the cgtwelve later means
 shooting them again.
 
+- The order (Don): the bwtwo in the first slot, the console, where Forth's `ok` comes up; the
+  cgthree next; the 24-bit board last. `output-device` names the bwtwo too, so the console does
+  not depend on the order the PROM probes slots in. Don's own monochrome screen was high
+  resolution: the bwtwo FCode (`bw2_525-1081-01.bin`, `bw2.fth 1.2 89/02/24`) has
+  `monitor-sense`, `hres`, `vres` and `clksel`, so it may set its timing from the monitor sense
+  bits in the status register, which the emulator reads as 0 (`fbc.ts`). To find from the FCode:
+  which sense values give which resolutions, 1600×1280 among them or not. `bwtwo.ts` is fixed at
+  1152×900 and would take the size from the sense it reports.
 - A card no window system opens costs its video memory (128 KB bwtwo, 1 MB cgthree) and a
   compressible slot in the snapshot, and no time: the worker draws only screens that have a view.
   Which screens are used is the guest's choice: `openwin -dev /dev/cgthree0`, or OpenWindows 3 on

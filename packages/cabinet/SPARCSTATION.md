@@ -335,6 +335,26 @@ there is no dump of its FCode PROM, so the PROM would be written here from the p
 driver reads. On the WebGPU side it is a 4-byte-a-pixel plane, with the window ID plane choosing
 24-bit or 8-bit and the overlay per pixel.
 
+Its layers, from `cg12reg.h`, at 1152×900 (the GSXR's 1280×1024 has the same, bigger, at other
+offsets). The memory is planes; each view is an access mode (1, 8, 16 or 32 bits a pixel) and a
+plane select on one of three pages, which the DPU's host plane masks apply:
+
+| layer | page, planes | host window | |
+|---|---|---|---|
+| 24-bit color | intensity, 0–23 | `0x800000`, 4 MB, 32 bits a pixel | direct color, double-buffer flag in the EIC |
+| 8-bit indexed | intensity, read 0–7 | 1 MB view of the same planes | through the 256-entry 8-bit colormap |
+| window ID | overlay, 16–21 | `0x600000`, 8 bits a pixel | 6 bits, 64 WIDs: per pixel, which buffer and colormap the DAC shows |
+| enable | overlay, 22 | `0x780000`, 1 bit a pixel | |
+| overlay | overlay, 23 | `0x700000`, 1 bit a pixel | with enable, a 2-bit overlay through its own small colormap |
+| z-buffer | depth, 16 bits | `0xC00000`, 2 MB | |
+
+About 7.5 MB of memory a board, so it is the card where allocating on first write counts.
+Around them: the USSC, DPU (raster ops with ALU, plane masks, colors, scissor), APU (the mailbox
+to the graphics processor, `imsg0`/`msg0`), DAC, EIC and WSC (the window ID lookup) registers at
+`0x040000`, the processor's DRAM at `0x400000`, and the shared memory at `0x4E0000`. The board
+has no console here: the bwtwo is the console, so its FCode PROM needs only the properties the
+driver reads, no console words.
+
 The screen is drawn with WebGPU. Each plane goes to the GPU as it sits in emulated memory, packed
 (eight pixels a byte on the bwtwo, one on the color boards), in a storage buffer. A fragment
 shader unpacks the pixel, looks the index up in a 256-entry palette buffer, and composites an
