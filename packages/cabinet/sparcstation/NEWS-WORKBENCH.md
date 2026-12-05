@@ -106,6 +106,15 @@ takes `--hd1 PATH`.
    builds GoodNeWS's C programs into `bin.SUN4` and the keygen, then halts.
 3. `build.sh source`: `disks/news-workstation-src-work.hd`, a clone of `sunos414-src.hd`
    without `NeWS/SUN` and `openwin`, with the source trees.
+   `build.sh tools` then puts the gcc 2.7.2.3, libg++ 2.7.2 and GNU make 3.79.1 sources in
+   `/src/gnu` and the Self 4.0 VM and world sources in `/src/self-4.0`, and the Self 4.0
+   release in `/usr/local/self-4.0` with `/usr/local/bin/self`. `machine.sh 'sh
+   /usr/local/src/make-tools.sh'` builds them on the machine: `gmake` with Sun's `cc`, gcc
+   bootstrapped from `cc` (C and C++), libg++, and the Self VM into
+   `/usr/local/self-4.0/Self.built`. Each step is skipped if its result is installed, and the
+   logs are kept in `/usr/local/src/tools-logs`. The machine is an SS2 with 64 MB; the PROM
+   fails its cache test, which is not modelled, and `machine.sh` answers its prompt with
+   `b sd()`.
 4. `build.sh finish`: fresh, packed images of both, with free space zeroed, so nothing deleted
    from the private disk is left in the public one. The public source disk was searched for
    lines of the server and X11/NeWS sources and has none.

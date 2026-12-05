@@ -8,7 +8,7 @@
 //                               [--fb bwtwo|cgthree|bwtwo,cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
 //                               [--click-at S BUTTON]... [--png FILE]
-//                               [--save FILE] [--load FILE] [--audio FILE]
+//                               [--save FILE] [--load FILE] [--audio FILE] [--save-nvram FILE] [--prom-wait N]
 //
 // --type and --when text may hold \r and {break}, a BREAK on ttya (the serial console's L1-A).
 //
@@ -37,9 +37,12 @@ const opt = (name, dflt) => {
 };
 const W = process.env.SPARC_WORK ?? join(homedir(), "GroundUp/git/sparcstation");
 // --model ss2 is the SPARCstation 2, with its own PROM unless --rom names one.
-const model = { ss1: SS1, ss2: SS2 }[opt("--model", "ss1")];
-if (!model) throw new Error(`unknown --model ${opt("--model")}`);
-const romPath = opt("--rom", join(W, model === SS2 ? "roms/sun4_300/ss2-29.rom" : "roms/sun4_300/ss1v29.rom"));
+// --save-nvram FILE writes the NVRAM (the 2 KB timekeeper, IDPROM included) there at the end.
+const base = { ss1: SS1, ss2: SS2 }[opt("--model", "ss1")];
+if (!base) throw new Error(`unknown --model ${opt("--model")}`);
+// --prom-wait N overrides the model's cycles per boot PROM read, for timing experiments.
+const model = opt("--prom-wait", null) === null ? base : { ...base, promWait: Number(opt("--prom-wait")) };
+const romPath = opt("--rom", join(W, base === SS2 ? "roms/sun4_300/ss2-29.rom" : "roms/sun4_300/ss1v29.rom"));
 const nvPath = opt("--nvram", join(W, "nvram/sun4_60/timekpr"));
 const seconds = Number(opt("--seconds", "30"));
 const traceFile = opt("--trace", null);
@@ -50,6 +53,7 @@ const hdPath = opt("--hd", join(W, "disks/sunos413.hd"));
 const hdWrite = args.includes("--hd-write");
 const scsiLog = args.includes("--scsi-log");
 const savePath = opt("--save", null);
+const saveNvram = opt("--save-nvram", null);
 const loadPath = opt("--load", null);
 if (savePath && hdWrite) throw new Error("--save keeps the disk's writes in the snapshot; --hd-write has already put them in the image");
 
@@ -493,6 +497,11 @@ let stopping = false;
 async function finish(why, code) {
 	stopping = true;
 	report(why);
+	if (saveNvram) {
+		mkdirSync(dirname(saveNvram), { recursive: true });
+		writeFileSync(saveNvram, m.nvram);
+		process.stderr.write(`saved ${saveNvram}\n`);
+	}
 	if (savePath && code === 0) {
 		mkdirSync(dirname(savePath), { recursive: true });
 		writeFileSync(savePath, await saveSun4cZip(m, basename(savePath, ".zip")));

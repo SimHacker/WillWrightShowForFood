@@ -7,9 +7,13 @@
 #                      sunos414-src.hd without Sun's NeWS 1.1 server source and the X11/NeWS tape
 #   build.sh finish    disks/news-workstation.hd and news-workstation-src.hd, fresh images of the
 #                      two, packed, with no free space (so nothing deleted is left in them)
+#   build.sh tools     onto both work images: GNU make, gcc and libg++ sources and the Self 4.0
+#                      sources on the source disk, the Self 4.0 release on the system disk, and
+#                      make-tools.sh, which machine.sh runs to build them on the machine
 #
-# Between system and finish, machine.sh builds the C parts on the machine itself, and
-# news11-build.sh the NeWS 1.1 server.
+# Between system and finish: tools (after source), machine.sh to build the C parts on the
+# machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
+# and news11-build.sh for the NeWS 1.1 server.
 # sunos414.hd and sunos414-src.hd are only read.
 set -euo pipefail
 
@@ -210,6 +214,44 @@ source() {
 	$U check "$SRC"
 }
 
+# The compilers and Self, onto both work images. GNU's tarballs and Self 4.0's (recovered from
+# the Wayback Machine's copy of self.sunlabs.com, 30 November 1996) are in $W/dl. Their sources go
+# on the source disk; make-tools.sh, run on the machine by machine.sh, builds make, gcc and
+# libg++ into /usr/local, and then the Self VM, in /home/build.
+tools() {
+	local P="--part h" D=$W/dl
+	$U rm "$SRC" /gnu $P 2>/dev/null || true
+	mkdir "$T/gnu"
+	for f in make-3.79.1 gcc-2.7.2.3 libg++-2.7.2; do
+		gzip -dc "$D/gnu/$f.tar.gz" | bsdtar -xf - -C "$T/gnu"
+		cp "$D/gnu/$f.tar.gz" "$T/gnu/"
+	done
+	pack "$T/gnu" "$T/gnu.tar"
+	install_tar "$SRC" "$T/gnu.tar" /gnu 0 10 $P
+
+	# The Self 4.0 VM and tools (SelfVMSources) and the Self world (SelfSources), with the
+	# release's LICENSE, README and Install.
+	$U rm "$SRC" /self-4.0 $P 2>/dev/null || true
+	mkdir "$T/self-src"
+	zcat "$D/self-4.0/SelfVMSources.tar.Z" | bsdtar -xf - -C "$T/self-src"
+	zcat "$D/self-4.0/SelfSources.tar.Z" | bsdtar -xf - -C "$T/self-src"
+	cp "$D/self-4.0/Install" "$T/self-src/Install"
+	mkdir "$T/self-rel" && gzip -dc "$D/self-4.0/Self-4.0.sunos.tar.gz" | bsdtar -xf - -C "$T/self-rel"
+	cp -f "$T/self-rel/self/LICENSE" "$T/self-rel/self/README" "$T/self-src/"
+	pack "$T/self-src" "$T/self-src.tar"
+	install_tar "$SRC" "$T/self-src.tar" /self-4.0 0 10 $P
+	$U check "$SRC"
+
+	# The Self 4.0 release as Sun shipped it: self (the VM and the Snapshot), alchemy and
+	# pbmplus, which the web browser uses. /usr/local/bin/self starts the snapshot.
+	$U rm "$SYS" /usr/local/self-4.0 2>/dev/null || true
+	pack "$T/self-rel" "$T/self-rel.tar"
+	install_tar "$SYS" "$T/self-rel.tar" /usr/local/self-4.0 0 10
+	$U put "$SYS" "$HERE/bin/self" /usr/local/bin/self --gid 10 --mode 755
+	$U put "$SYS" "$HERE/make-tools.sh" /usr/local/src/make-tools.sh --gid 10 --mode 755
+	$U check "$SYS"
+}
+
 finish() {
 	$U build "$SYS" --out "$W/disks/news-workstation.hd" --zero-swap --zero-free --pack
 	$U build "$SRC" --out "$W/disks/news-workstation-src.hd" --zero-free --pack
@@ -218,6 +260,6 @@ finish() {
 }
 
 case ${1:-} in
-system | source | finish) "$1" ;;
-*) echo "usage: $0 system|source|finish" >&2; exit 2 ;;
+system | source | finish | tools) "$1" ;;
+*) echo "usage: $0 system|source|finish|tools" >&2; exit 2 ;;
 esac

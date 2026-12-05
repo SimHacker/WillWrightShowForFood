@@ -1,0 +1,10 @@
+#!/bin/sh
+# Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995): the release's VM and Snapshot,
+# in /usr/local/self-4.0/self. Needs DISPLAY, OpenWindows or X on an 8-bit screen (the cgthree).
+# SELF_VM names another VM, such as the one make-tools.sh builds from /src/self-4.0.
+SELF=/usr/local/self-4.0/self
+PATH=$SELF:$PATH; export PATH
+if [ -n "$SELF_VM" ]; then
+	exec "$SELF_VM" -s $SELF/Snapshot "$@"
+fi
+exec $SELF/Snapshot "$@"

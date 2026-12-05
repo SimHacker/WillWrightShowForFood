@@ -42,17 +42,26 @@
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
 
-	/** Where each system's files are under /packs/sparc/, the pack directory. src is a second disk, on SCSI target 1. */
+	/**
+	 * Where each system's files are under /packs/sparc/, the pack directory, and the machine it runs
+	 * on. src is a second disk, on SCSI target 1. An entry's `runs.model` and `runs.ram` override the
+	 * machine, as a snapshot made on another one needs.
+	 */
 	const SYSTEMS = {
-		sunos413: { disk: 'disks/sunos413.hd', src: '', nvram: 'nvram/sun4_60/timekpr', ram: 16 },
-		newsws: { disk: 'disks/news-workstation.hd', src: 'disks/news-workstation-src.hd', nvram: 'nvram/sun4_60/timekpr', ram: 16 },
-		solaris21: { disk: 'solaris21/disks/solaris21.hd', src: '', nvram: 'solaris21/nvram/sun4_60/timekpr', ram: 32 }
+		sunos413: { disk: 'disks/sunos413.hd', src: '', model: 'ss1', ram: 16 },
+		newsws: { disk: 'disks/news-workstation.hd', src: 'disks/news-workstation-src.hd', model: 'ss2', ram: 64 },
+		solaris21: { disk: 'solaris21/disks/solaris21.hd', src: '', model: 'ss1', ram: 32, nvram: 'solaris21/nvram/sun4_60/timekpr' }
+	};
+	/** Each model's boot PROM and the NVRAM it starts with. */
+	const MODELS = {
+		ss1: { name: 'SS1', prom: 'roms/sun4_300/ss1v29.rom', nvram: 'nvram/sun4_60/timekpr' },
+		ss2: { name: 'SS2', prom: 'roms/sun4_300/ss2-29.rom', nvram: 'nvram/sun4_75/timekpr' }
 	};
 	const FCODE = { cgthree: 'roms/sbus/sunw,501-1415.bin', bwtwo: 'roms/sbus/bw2_525-1081-01.bin' };
 	const SPEEDS = [
 		{ id: 'auto', label: 'Flat out until you type, then real time', rate: Infinity, auto: true },
-		{ id: '1', label: 'Real time (an SS1)', rate: 1, auto: false },
-		{ id: '2', label: 'Twice an SS1', rate: 2, auto: false },
+		{ id: '1', label: 'Real time', rate: 1, auto: false },
+		{ id: '2', label: 'Twice real time', rate: 2, auto: false },
 		{ id: 'max', label: 'Flat out', rate: Infinity, auto: false }
 	];
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
@@ -115,7 +124,7 @@
 	let fullSlot = $state(-1);
 	/** The Sun cursor has been seen following the pointer, so the browser's is hidden over the screen. */
 	let tracking = $state(false);
-	/** @type {{ seconds: number, speed: number, bytes: number, written: number, kept: boolean, rate: number } | null} */
+	/** @type {{ model: string, seconds: number, speed: number, bytes: number, written: number, kept: boolean, rate: number } | null} */
 	let stats = $state(null);
 
 	/** The guides in packages/cabinet/guides, each a node of the outline on the pages of the systems it is about. */
@@ -195,6 +204,8 @@
 	/** The machine: the worker, started on the entry's system. Its screens come and go with `screenView`. */
 	function machine() {
 		const files = SYSTEMS[system] ?? SYSTEMS.sunos413;
+		const modelId = entry.runs?.model === 'ss1' || entry.runs?.model === 'ss2' ? entry.runs.model : files.model;
+		const model = MODELS[modelId];
 		const url = (/** @type {string} */ path) => new URL(`/packs/sparc/${path}`, location.href).href;
 		const w = new Worker(new URL('../sparc-worker.js', import.meta.url), { type: 'module' });
 		worker = w;
@@ -220,11 +231,12 @@
 		w.postMessage({
 			type: 'start',
 			system,
+			model: modelId,
 			cards: cards.map((kind) => ({ kind, fcode: url(FCODE[kind]) })),
-			ram: files.ram,
+			ram: Number(entry.runs?.ram ?? files.ram),
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
-			prom: url('roms/sun4_300/ss1v29.rom'),
-			nvram: url(files.nvram),
+			prom: url(model.prom),
+			nvram: url(('nvram' in files && files.nvram) || model.nvram),
 			snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : ''
 		});
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
@@ -601,7 +613,7 @@
 {/snippet}
 
 {#snippet readout()}
-	<span class="readout" title="How fast the SPARCstation is running, against a real SS1 at 20 MHz">
+	<span class="readout" title="How fast the SPARCstation is running, against the real one at its own clock (an SS1's 20 MHz, an SS2's 40)">
 		{stats ? `${stats.speed.toFixed(1)}×` : ''}
 	</span>
 {/snippet}
@@ -613,7 +625,7 @@
 {#snippet statsPanel()}
 	<p class="note">
 		{#if stats}
-			{stats.seconds.toFixed(0)} seconds on the machine, running at {stats.speed.toFixed(1)} times an SS1.
+			{stats.seconds.toFixed(0)} seconds on the machine, running at {stats.speed.toFixed(1)} times a real {stats.model}.
 		{:else}
 			{phase || 'Starting'}
 		{/if}
@@ -659,7 +671,7 @@
 		{:else if !focused()}
 			Click the screen, or just type. That opens the speaker.
 		{:else if stats}
-			{stats.seconds.toFixed(0)} s on the machine, {stats.speed.toFixed(1)}× an SS1
+			{stats.seconds.toFixed(0)} s on the machine, {stats.speed.toFixed(1)}× a real {stats.model}
 		{/if}
 	</p>
 {/snippet}

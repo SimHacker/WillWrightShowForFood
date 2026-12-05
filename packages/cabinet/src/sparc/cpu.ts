@@ -930,7 +930,9 @@ export class Sparc {
 
 	/** One instruction word, or null if the fetch faults. */
 	private wordAt(addr: number): number | null {
+		const cycles = this.cycles;
 		const op = this.bus.read(this.s ? 9 : 8, addr >>> 0, -1);
+		this.cycles = cycles;
 		if (!this.mae) return op;
 		this.mae = false;
 		return null;

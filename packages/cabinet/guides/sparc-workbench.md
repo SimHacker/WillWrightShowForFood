@@ -1,7 +1,8 @@
 # The NeWS workstation: SunOS 4.1.4
 
-Don's NeWS workstation on SunOS 4.1.4 (Solaris 1.1.2, 1994), the last SunOS 4. A SPARCstation 1
-with 16 MB, two screens and two disks. The screens are a bwtwo, monochrome, in SBus slot 1, the
+Don's NeWS workstation on SunOS 4.1.4 (Solaris 1.1.2, 1994), the last SunOS 4. A SPARCstation 2
+with 64 MB, two screens and two disks. (The saved machine this page opens was made on a
+SPARCstation 1 with 16 MB, and runs as one until it is made again.) The screens are a bwtwo, monochrome, in SBus slot 1, the
 console, where the boot PROM and the kernel's messages go, and a cgthree, 8-bit colour, in slot 2.
 The disks are the system on SCSI target 3 (`sd0`) and a
 source disk on target 1 (`sd1`), mounted on `/src` at boot. How it is built, and the history,
@@ -20,7 +21,9 @@ to drag to another monitor and fill it. The X windows are framed by Don's Open W
 with TNT 3.0.2 tab windows, not by `olwm`, and the NeWS windows get the same tabs from
 `~/.user.ps`, which loads the TNT pie menus too. There is no deskset.
 
-From a fresh boot ("from power on"), log in as `don` (or `root`; neither has a password) on the
+From a fresh boot ("from power on"), the boot PROM reports "Power-On SelfTest FAILED ... Replace
+CPU Board": its last test checks the CPU's cache, which the emulator does not have. It waits at
+`>`; type `b` to boot. Then log in as `don` (or `root`; neither has a password) on the
 console and type `openwin` for OpenWindows there, or `openwin -dev /dev/cgthree0` for it on the
 colour screen, then open that screen's node.
 

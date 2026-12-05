@@ -25,10 +25,31 @@ export interface Sun4cModel {
 	 * gets: 0x51 the SS1 and 0x52 the SS1+, which share a PROM; 0x55 the SS2.
 	 */
 	machineTypes: number[];
+	/**
+	 * Cycles added to each read of the boot PROM, instructions included. The SS2's POST times
+	 * its level-14 counter against a loop run from the PROM, which on the board is an uncached
+	 * 8-bit EPROM at about a microsecond a word; at RAM speed the loop ends first and the test
+	 * fails. The SS1's PROM has no such test, and its timing is left as it was.
+	 */
+	promWait: number;
+	/** The asynchronous error register's bits that a write sets: the SS2's POST checks 0x3f3. */
+	aerMask: number;
+	/** The asynchronous error address register copies bit 29 up into bits 30 and 31 when written, as the SS1's does; the SS2's keeps what was written. */
+	aevaSignExtend: boolean;
+	/** The asynchronous error data registers, words 4 and 5 of the error registers, keep what is written to them, as the SS2's POST checks. */
+	aedWritable: boolean;
+	/** Bits a cache data word reads back with whatever was written: bit 19 on the SS1, none on the SS2, whose POST checks each word. */
+	cacheDataSet: number;
+	/**
+	 * A write the bus times out, through the write buffer, interrupts at level 15 until the
+	 * interrupt register's enable-all bit is cleared, as the PROM's and NetBSD's handlers do.
+	 * The SS2's POST waits for it; on the SS1 the error is only recorded, as before.
+	 */
+	asyncErrorIrq: boolean;
 }
 
-export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000, machineTypes: [0x51, 0x52] };
-export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000, machineTypes: [0x55] };
+export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000, machineTypes: [0x51, 0x52], promWait: 0, aerMask: 0xb0, aevaSignExtend: true, aedWritable: false, cacheDataSet: 1 << 19, asyncErrorIrq: false };
+export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000, machineTypes: [0x55], promWait: 39, aerMask: 0x3f3, aevaSignExtend: false, aedWritable: true, cacheDataSet: 0, asyncErrorIrq: true };
 
 export interface Sun4cOptions {
 	model?: Sun4cModel;
@@ -104,6 +125,8 @@ export interface BoardState {
 	boot: boolean;
 	parityErr: number;
 	memErr: number;
+	/** Absent in snapshots made before the SS2 had it. */
+	asyncIrq?: boolean;
 	irqReg: number;
 	auxio: number;
 	timerCount: number[];
@@ -144,6 +167,17 @@ export class Sun4c implements SparcBus {
 	private type1Va = 0;
 	parityErr = 0;
 	memErr = 0;
+	/** An asynchronous write error is interrupting at level 15. */
+	asyncIrq = false;
+	/**
+	 * RAM words written while the memory error register's test bit (0x20) was set, with the
+	 * byte lanes, 1 for the byte at offset 0 to 8 for offset 3, whose parity is wrong. While the
+	 * bit is set or any word is here, RAM pages are kept out of the TLB and the CPU's page
+	 * caches, so each access comes here to be checked. Only the POST does this, with the machine
+	 * fresh from reset; a snapshot doesn't keep it.
+	 */
+	private readonly badParity = new Map<number, number>();
+	private parityHeld = false;
 
 	// Board
 	readonly scc0 = new Z8530();
@@ -328,6 +362,9 @@ export class Sun4c implements SparcBus {
 		this.flushTlb();
 		this.parityErr = 0;
 		this.memErr = 0;
+		this.asyncIrq = false;
+		this.badParity.clear();
+		this.parityHeld = false;
 		this.irqReg = 0;
 		this.auxio = 0xc0;
 		this.timerCount.fill(0);
@@ -440,6 +477,7 @@ export class Sun4c implements SparcBus {
 			if (r & 0x04) lines |= 1 << 4;
 			if (r & 0x02) lines |= 1 << 1;
 			if (this.scc0.irq || this.scc1.irq) lines |= 1 << 12;
+			if (this.asyncIrq) lines |= 1 << 15;
 		}
 		if (this.fdc.irq) lines |= 1 << 11;
 		if (this.dmaIrq) lines |= 1 << 3;
@@ -504,6 +542,7 @@ export class Sun4c implements SparcBus {
 
 	/** Remembers a RAM page so the next access in it skips the walk. The whole page has to sit in RAM. */
 	private cacheRam(asi: number, word: number, pte: number): void {
+		if (this.parityHeld) return;
 		const pageP = (pte & 0xffff) << 10;
 		if ((pageP | 0x3ff) >= this.ramWords) return;
 		const set = (pageP >>> 22) & 3;
@@ -563,6 +602,18 @@ export class Sun4c implements SparcBus {
 		return (seg << 6) | ((word >>> 10) & 0x3f);
 	}
 
+	/** The memory error register's byte lanes an access touches: 1 for the byte at offset 0 to 8 for offset 3. */
+	private static parityLanes(mask: number): number {
+		return (mask & 0xff000000 ? 1 : 0) | (mask & 0xff0000 ? 2 : 0) | (mask & 0xff00 ? 4 : 0) | (mask & 0xff ? 8 : 0);
+	}
+
+	/** Holds RAM out of the page caches while the test bit is set or a word has bad parity. */
+	private holdParity(): void {
+		const held = (this.parityErr & 0x20) !== 0 || this.badParity.size > 0;
+		if (held && !this.parityHeld) this.flushTlb();
+		this.parityHeld = held;
+	}
+
 	/** The low bits of the synchronous error address that MAME records for a partial access. */
 	private static laneBits(mask: number): number {
 		if (mask === 0x0000ffff || mask === 0x0000ff00) return 2;
@@ -572,7 +623,10 @@ export class Sun4c implements SparcBus {
 	}
 
 	private mmuRead(asi: number, word: number, mask: number): number {
-		if (asi === 9 && this.boot) return this.rom[word & 0x1ffff]!;
+		if (asi === 9 && this.boot) {
+			this.cpu.cycles += this.model.promWait;
+			return this.rom[word & 0x1ffff]!;
+		}
 		const vpn = word >>> 10;
 		const slot = vpn & TLB_MASK;
 		if (this.tlbCtx[slot] === this.context + 1 && this.tlbVpn[slot] === vpn) {
@@ -605,6 +659,16 @@ export class Sun4c implements SparcBus {
 				if (p < this.ramWords) {
 					const set = (p >>> 22) & 3;
 					const at = this.ramSetBase[set]! + (p & this.ramSetMask[set]!);
+					if (this.parityHeld && this.parityErr & 0x10) {
+						const bad = (this.badParity.get(at) ?? 0) & Sun4c.parityLanes(mask);
+						if (bad) {
+							this.parityErr = (this.parityErr & 0x3f) | (this.parityErr & 0x80 ? 0x40 : 0) | 0x80 | bad;
+							this.buserr[0] = 0x08;
+							this.buserr[1] = (word << 2) | Sun4c.laneBits(mask);
+							this.cpu.mae = true;
+							return 0;
+						}
+					}
 					this.cacheRam(asi, word, pte | PTE_ACCESSED);
 					return this.ram[at]!;
 				}
@@ -663,6 +727,13 @@ export class Sun4c implements SparcBus {
 					const set = (p >>> 22) & 3;
 					const k = this.ramSetBase[set]! + (p & this.ramSetMask[set]!);
 					this.ram[k] = (this.ram[k]! & ~mask) | (data & mask);
+					if (this.parityHeld) {
+						const lanes = Sun4c.parityLanes(mask);
+						const bad = this.parityErr & 0x20 ? (this.badParity.get(k) ?? 0) | lanes : (this.badParity.get(k) ?? 0) & ~lanes;
+						if (bad) this.badParity.set(k, bad);
+						else this.badParity.delete(k);
+						this.holdParity();
+					}
 					this.cacheRam(asi, word, pte | PTE_ACCESSED | PTE_MODIFIED);
 				} else if (p >= 0x1000000 && p < 0x4000000) {
 					this.buserr[0] = 0x8020;
@@ -735,15 +806,16 @@ export class Sun4c implements SparcBus {
 				const w = word & 15;
 				if (w === 0) this.buserr[0] = (data & 0xff) | 0x8000;
 				else if (w === 1) this.buserr[1] = data;
-				else if (w === 2) this.buserr[2] = data & 0xb0;
-				else if (w === 3) this.buserr[3] = (data & 0x3fffffff) | ((data & 0x20000000) << 1) | ((data & 0x20000000) << 2);
+				else if (w === 2) this.buserr[2] = data & this.model.aerMask;
+				else if (w === 3) this.buserr[3] = this.model.aevaSignExtend ? (data & 0x3fffffff) | ((data & 0x20000000) << 1) | ((data & 0x20000000) << 2) : data;
+				else if ((w === 4 || w === 5) && this.model.aedWritable) this.buserr[w] = data;
 				return;
 			}
 			case 8:
 				this.cacheTags[word & 0x3fff] = data & 0x03f8fffc;
 				return;
 			case 9:
-				this.cacheData[word & 0x3fff] = data | (1 << 19);
+				this.cacheData[word & 0x3fff] = data | this.model.cacheDataSet;
 				return;
 			case 15: {
 				const w = word & 3;
@@ -825,6 +897,7 @@ export class Sun4c implements SparcBus {
 				return this.bytes(mask, () => this.irqReg);
 			case 0x06:
 				if (pa & 0xf80000) break;
+				this.cpu.cycles += this.model.promWait;
 				return this.rom[(pa >>> 2) & 0x1ffff]!;
 			case 0x07:
 				if (pa >= 0x07201000 && pa < 0x07201020) return this.bytes(mask, (lane) => this.audio.read((pa & 0x1f) + lane));
@@ -887,12 +960,16 @@ export class Sun4c implements SparcBus {
 			case 0x04:
 				if (pa & 0xfffff8) break;
 				if (pa & 4) this.memErr = (this.memErr & ~mask) | (data & mask);
-				else this.parityErr = (this.parityErr & ~mask) | (data & mask);
+				else {
+					this.parityErr = (this.parityErr & ~mask) | (data & mask);
+					this.holdParity();
+				}
 				return;
 			case 0x05:
 				if (pa & 0xfffffc) break;
 				this.writeBytes(data, mask, (_lane, b) => {
 					this.irqReg = b;
+					if (!(b & 1)) this.asyncIrq = false;
 				});
 				this.updateIrq();
 				return;
@@ -934,6 +1011,10 @@ export class Sun4c implements SparcBus {
 		}
 		this.buserr[2] = 0x120;
 		this.buserr[3] = this.type1Va << 2;
+		if (this.model.asyncErrorIrq) {
+			this.asyncIrq = true;
+			this.updateIrq();
+		}
 	}
 
 	private auxioWrite(v: number): void {
@@ -1135,7 +1216,7 @@ export class Sun4c implements SparcBus {
 	boardState(): BoardState {
 		return {
 			clockBase: this.clockBase, context: this.context, segBase: this.segBase, systemEnable: this.systemEnable,
-			boot: this.boot, parityErr: this.parityErr, memErr: this.memErr, irqReg: this.irqReg, auxio: this.auxio,
+			boot: this.boot, parityErr: this.parityErr, memErr: this.memErr, asyncIrq: this.asyncIrq, irqReg: this.irqReg, auxio: this.auxio,
 			timerCount: [...this.timerCount], timerLimit: [...this.timerLimit], dmaCtrl: this.dmaCtrl, dmaAddr: this.dmaAddr,
 			dmaCount: this.dmaCount, dmaPack: this.dmaPack, dmaTcRead: this.dmaTcRead, dmaIrq: this.dmaIrq,
 			nextTick: this.nextTick, type1Va: this.type1Va, resets: this.resets,
@@ -1154,6 +1235,7 @@ export class Sun4c implements SparcBus {
 		this.boot = s.boot;
 		this.parityErr = s.parityErr;
 		this.memErr = s.memErr;
+		this.asyncIrq = s.asyncIrq ?? false;
 		this.irqReg = s.irqReg;
 		this.auxio = s.auxio;
 		this.timerCount.set(s.timerCount);

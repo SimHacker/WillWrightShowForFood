@@ -12,9 +12,9 @@
 // systems as after a power cut. A machine started from a snapshot keeps no log: the snapshot
 // holds the kernel's memory, and writes from another visit would not match it.
 //
-// Speed: `rate` keeps the machine's time to wall time times the rate, 1 an SS1's own pace,
-// Infinity flat out. In `auto` it runs flat out until the first key or mouse event and at the
-// SS1's pace after, since the window system times key repeat and double clicks by the machine's
+// Speed: `rate` keeps the machine's time to wall time times the rate, 1 the model's own pace (an
+// SS1's 20 MHz, an SS2's 40), Infinity flat out. In `auto` it runs flat out until the first key or
+// mouse event and at the machine's own pace after, since the window system times key repeat and double clicks by the machine's
 // clock.
 //
 // A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
@@ -27,7 +27,7 @@
 // makes a new one and sends it with a new `id`; `unview` with an older id is a place already
 // left, and is ignored. A new view is drawn whole. A screen with no view costs nothing to draw.
 //
-// In: { type: 'start', system, cards: [{ kind, fcode }], ram, disks: [{ id, url }], prom, nvram, snapshot }, with a card
+// In: { type: 'start', system, model ('ss1' or 'ss2'), cards: [{ kind, fcode }], ram, disks: [{ id, url }], prom, nvram, snapshot }, with a card
 // for each SBus slot from 1, the first the console; { type: 'view', slot, id,
 // canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
@@ -37,7 +37,7 @@
 // cursor and warp ({ x, y }, the OpenWindows cursor found, and moved by a program), snapshot
 // ({ id, bytes, cycles }), error ({ message }), inspect (the pointer, the mouse and the cursor
 // watch as they are, for a test driving the page).
-import { Bwtwo, Cgthree, SS1, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip, saveSun4cZip } from '@wwsff/cabinet/sparc';
+import { Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip, saveSun4cZip } from '@wwsff/cabinet/sparc';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
 import { CursorWatch, Pointer } from './sparc-pointer.js';
@@ -422,7 +422,7 @@ function pumpAudio() {
 }
 
 /** The page's pointer as the mouse, and the cursor OpenWindows draws on the cgthree (sparc-pointer.js). */
-const pointer = new Pointer(mouse, () => (m ? m.cpu.cycles / SS1.clock : 0));
+const pointer = new Pointer(mouse, () => (m ? m.cpu.cycles / m.model.clock : 0));
 const watch = new CursorWatch();
 
 /** The cursor OpenWindows draws, looked for on the cgthree, before its rows are drawn. @param {Cgthree} fb */
@@ -484,8 +484,9 @@ function stats(now) {
 	const cycles = m.cpu.cycles;
 	post({
 		type: 'stats',
-		seconds: cycles / SS1.clock,
-		speed: (cycles - statsCycles) / SS1.clock / Math.max(0.001, (now - statsWall) / 1000),
+		model: m.model.name,
+		seconds: cycles / m.model.clock,
+		speed: (cycles - statsCycles) / m.model.clock / Math.max(0.001, (now - statsWall) / 1000),
 		chunks: disks.reduce((n, d) => n + d.chunks.size, 0),
 		bytes: disks.reduce((n, d) => n + d.bytes, 0),
 		written: disks.reduce((n, d) => n + d.written.size, 0),
@@ -503,13 +504,13 @@ function loop() {
 	try {
 		const start = performance.now();
 		const until = start + SLICE_MS;
-		const limit = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * SS1.clock * rate;
+		const limit = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * m.model.clock * rate;
 		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode) {
 			m.run(Math.min(200_000, limit - m.cpu.cycles));
 			pumpPointer();
 		}
 		// Behind by more than a second (a tab in the background): let the pace go rather than race.
-		if (rate !== Infinity && limit - m.cpu.cycles > SS1.clock) setRate(rate);
+		if (rate !== Infinity && limit - m.cpu.cycles > m.model.clock) setRate(rate);
 		if (m.cpu.errorMode) {
 			post({ type: 'error', message: `The CPU stopped in error mode (trap ${m.cpu.errorTT.toString(16)}).` });
 			m = null;
@@ -537,7 +538,7 @@ function loop() {
 	}
 }
 
-/** @param {{ system: string, cards: { kind: 'cgthree' | 'bwtwo', fcode: string }[], ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, snapshot?: string }} start */
+/** @param {{ system: string, model: 'ss1' | 'ss2', cards: { kind: 'cgthree' | 'bwtwo', fcode: string }[], ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, snapshot?: string }} start */
 async function boot(start) {
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
 	const listed = [start.prom, start.nvram, ...start.cards.map((c) => c.fcode), ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);
@@ -570,7 +571,7 @@ async function boot(start) {
 	for (let id = 0; id < scsi.length; id++) scsi[id] ??= null;
 	cards = start.cards.map((c, i) => (c.kind === 'bwtwo' ? new Bwtwo(fcodes[i]) : new Cgthree(fcodes[i])));
 	m = new Sun4c({
-		model: SS1,
+		model: start.model === 'ss2' ? SS2 : SS1,
 		rom: prom,
 		nvram,
 		ramMB: start.ram,

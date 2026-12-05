@@ -19,9 +19,11 @@ trap 'rm -rf "$TMP"' EXIT
 
 FILES=(
 	roms/sun4_300/ss1v29.rom
+	roms/sun4_300/ss2-29.rom
 	roms/sbus/sunw,501-1415.bin
 	roms/sbus/bw2_525-1081-01.bin
 	nvram/sun4_60/timekpr
+	nvram/sun4_75/timekpr
 	solaris21/nvram/sun4_60/timekpr
 	snaps/sunos413-openwin.zip
 	snaps/sunos413-shell.zip

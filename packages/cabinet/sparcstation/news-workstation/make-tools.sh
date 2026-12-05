@@ -1,0 +1,95 @@
+#!/bin/sh
+# Run on the NeWS workstation itself, as root: machine.sh 'sh /usr/local/src/make-tools.sh'.
+# build.sh tools puts it at /usr/local/src/make-tools.sh and the sources on the source disk.
+#
+# From /src/gnu: GNU make 3.79.1, installed as gmake; gcc 2.7.2.3 for C and C++, built by Sun's
+# cc and then again by itself; libg++ 2.7.2. All into /usr/local. Then the Self 4.0 VM from
+# /src/self-4.0, built with them, to /usr/local/self-4.0/Self.built.
+#
+# The work is in /home/build, removed at the end. A step whose result is already installed is
+# skipped, so a run that stopped can be run again. Logs end up in /usr/local/src/tools-logs.
+
+B=/home/build
+L=$B/log
+LOGS=/usr/local/src/tools-logs
+PATH=/usr/local/bin:/usr/ucb:/usr/bin:/bin:/usr/etc; export PATH
+mkdir -p $B $L
+
+say() {
+	echo "make-tools: $* (`date`)"
+}
+
+# fail <what> <log>: the end of the log, and stop with /home/build left for a look.
+fail() {
+	say "$1 failed; the end of $2:"
+	tail -40 $2
+	echo "MACHINE BUILD DONE"
+	exit 1
+}
+
+# copy <name> <from>: a fresh copy of a source tree into /home/build.
+copy() {
+	rm -rf $B/$1
+	(cd $2 && tar cf - $1) | (cd $B && tar xf -)
+}
+
+if [ ! -x /usr/local/bin/gmake ]; then
+	say "GNU make 3.79.1"
+	copy make-3.79.1 /src/gnu
+	cd $B/make-3.79.1
+	CC=cc ./configure --prefix=/usr/local --program-prefix=g > $L/make.log 2>&1 || fail make $L/make.log
+	sh build.sh >> $L/make.log 2>&1 || fail make $L/make.log
+	./make install >> $L/make.log 2>&1 || fail make $L/make.log
+	rm -rf $B/make-3.79.1
+fi
+ls -l /usr/local/bin/gmake
+
+if [ ! -x /usr/local/bin/gcc ]; then
+	say "gcc 2.7.2.3, by cc"
+	copy gcc-2.7.2.3 /src/gnu
+	cd $B/gcc-2.7.2.3
+	./configure --prefix=/usr/local > $L/gcc-configure.log 2>&1 || fail gcc $L/gcc-configure.log
+	gmake CC=cc LANGUAGES="c c++" > $L/gcc-cc.log 2>&1 || fail gcc $L/gcc-cc.log
+	gmake stage1 > $L/gcc-stage1.log 2>&1 || fail gcc $L/gcc-stage1.log
+	say "gcc 2.7.2.3, by itself"
+	gmake CC="stage1/xgcc -Bstage1/" CFLAGS="-O2" LANGUAGES="c c++" > $L/gcc-gcc.log 2>&1 || fail gcc $L/gcc-gcc.log
+	gmake install CC="stage1/xgcc -Bstage1/" CFLAGS="-O2" LANGUAGES="c c++" > $L/gcc-install.log 2>&1 || fail gcc $L/gcc-install.log
+	rm -rf $B/gcc-2.7.2.3
+fi
+gcc -v
+
+if [ ! -f /usr/local/lib/libg++.a ]; then
+	say "libg++ 2.7.2"
+	copy libg++-2.7.2 /src/gnu
+	cd $B/libg++-2.7.2
+	./configure --prefix=/usr/local > $L/libg++.log 2>&1 || fail libg++ $L/libg++.log
+	gmake CC=gcc CXX=gcc > $L/libg++-make.log 2>&1 || fail libg++ $L/libg++-make.log
+	gmake install > $L/libg++-install.log 2>&1 || fail libg++ $L/libg++-install.log
+	rm -rf $B/libg++-2.7.2
+fi
+ls -l /usr/local/lib/libg++.a
+
+# Self's makefiles are GNU make's and call it as make. The working tree is the source copy;
+# bin/sun4 has the release's own build tools (lock_run, skipComments and the rest).
+if [ ! -x /usr/local/self-4.0/Self.built ]; then
+	say "the Self 4.0 VM"
+	copy self-4.0 /src
+	mkdir -p $B/gnubin
+	rm -f $B/gnubin/make
+	ln -s /usr/local/bin/gmake $B/gnubin/make
+	SELF_WORKING_DIR=$B/self-4.0; export SELF_WORKING_DIR
+	PATH=$B/gnubin:$B/self-4.0/bin/shell:$B/self-4.0/bin/sun4:$PATH; export PATH
+	cd $B/self-4.0/vm/sun4/generated
+	make lists > $L/self-lists.log 2>&1 || fail "Self lists" $L/self-lists.log
+	cd $B/self-4.0/vm/sun4/optimized
+	make > $L/self-vm.log 2>&1 || fail "the Self VM" $L/self-vm.log
+	cp Self /usr/local/self-4.0/Self.built
+	rm -rf $B/self-4.0
+fi
+ls -l /usr/local/self-4.0/Self.built
+
+rm -rf $LOGS
+mv $L $LOGS
+rm -rf $B
+say "done"
+echo "MACHINE BUILD DONE"

@@ -181,6 +181,11 @@ Two things found on the way, both differences from MAME:
   server source and the X11/NeWS tape stay on a private disk.
   [sparcstation/NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md) has the build, the plan and
   the media.
+- **Self 4.0** on the NeWS workstation, under OpenWindows on the cgthree, with its VM and world
+  sources on the source disk and gcc 2.7.2.3, libg++ 2.7.2 and GNU make 3.79.1, built on the
+  machine with Sun's `cc`, to rebuild the VM. [guides/sparc-self.md](guides/sparc-self.md) is
+  the guide: why Self matters, and Self compiling to SPARC, the emulator to JavaScript and V8 to
+  native code. Self 2.0.1 and 3.0 were FTP-only and are not in the Internet Archive.
 
 ## The early SPARCstations are one machine with different numbers
 
@@ -262,9 +267,30 @@ one of those or in what its PROM expects of the devices. No one has written down
 the SS2's OpenBoot 2.9 (`roms/sun4_300/ss2-29.rom`) and the NeWS workstation's disk: the PROM
 tests and clears all 64 MB, `b sd()` boots, the kernel says `cpu = SUNW,Sun 4/75` and
 `mem = 65536K`, and the console reaches `login:` at 170 emulated seconds, 19 s of wall time. The
-IDPROM needed the SS2's machine type, 0x55; an SS1's NVRAM in an SS2 is rewritten for it. One
-power-on self-test still fails, "INTR (f3000000) Interrupt Level 14 Failure", the test of the
-level-14 counter-timer's interrupt; the PROM says so and boots anyway. With 256 PMEGs it maps all
+IDPROM needed the SS2's machine type, 0x55; an SS1's NVRAM in an SS2 is rewritten for it.
+
+The SS2's power-on self-tests check more of the board than the SS1's, and each difference is a
+field of `Sun4cModel` in [sun4c.ts](src/sparc/sun4c.ts), so the SS1 keeps its old behaviour:
+
+- `promWait`: cycles added to each boot PROM read, 39 on the SS2. The PROM times the level-14
+  counter with a loop running from the PROM, and a PROM read that costs one cycle made the
+  counter look too slow ("INTR (f3000000) Interrupt Level 14 Failure").
+- `aerMask`, `aevaSignExtend` and `aedWritable`: which bits of the asynchronous error register
+  stick (0x3f3 on the SS2, 0xb0 on the SS1), whether the error address register sign-extends a
+  write, and whether the two error data registers keep what is written.
+- `cacheDataSet`: a bit the SS1's cache data words always read as set, none on the SS2.
+- `asyncErrorIrq`: a write timeout in type 1 space raises level 15, cleared when the interrupt
+  register's enable bit is cleared.
+- Parity, on every model: the memory error register's test bit makes writes store inverted
+  parity, its check bit makes a read of such a word trap with the lane and address the PROM
+  checks for.
+
+The cache data and tag hit tests still fail, and will: the emulator has no cache to test, and
+modelling one would cost every memory access for nothing a program sees. The PROM reports the
+failure and waits at the `>` prompt, where `b sd()` boots. The SS2's NVRAM
+(`nvram/sun4_75/timekpr` in the work directory) has `diag-switch?` false and `selftest-#megs`
+1, set with SunOS's `eeprom`, so the PROM tests 1 MB rather than 64, and the machine is at
+`login:` 10 seconds of wall time after power-on. With 256 PMEGs it maps all
 64 MB at once, where the SS1 maps 32, and that is the difference for big working sets: HyperLook
 on NeWS paged and stole PMEGs on the SS1, and Self 4.0 asks for 32 MB or more. The SS1 takes 64 MB too (`--ram 64`, the PROM tests it and
 boots), but still maps only 32.
@@ -571,6 +597,20 @@ code runs in every window), so registers go through the window's row as the inte
 or the page compiles once for each window it is hot in. The block rules above carry over:
 check each straight run's words when a branch reaches it, leave exactly on a miss, keep the
 limit and the idle check.
+
+**After that, WebAssembly.** v86 compiles hot x86 pages to WebAssembly modules that share the
+guest's memory with its interpreter ([v86's jit.rs](https://github.com/copy/v86/blob/master/src/rust/jit.rs)).
+For SPARC that would put guest RAM and the register file in a `WebAssembly.Memory`, which the
+JavaScript interpreter reads through the same typed arrays it uses now, and compile a hot page
+to a module whose functions V8 compiles once, with no inline caches to go megamorphic and no
+deoptimizing. The page as one JavaScript function comes first, because it shows whether the
+shape pays before a second code generator is written.
+
+**Speed without a compiler**, cheapest first, each measured against the dispatch loop's share:
+the accelerators and disks with no seek of [Faster than history](#faster-than-history), the
+interpreter rules not yet done (the software TLB, register maps in locals, lazy condition
+codes), and drawing as host code. The SS2 with 64 MB is the other big step, and it is taken:
+OpenWindows and HyperLook no longer steal PMEGs or page.
 
 The plan as written before the first try. Busy work is what is left: starting OpenWindows runs at about 7.4× an SS1 (150 MIPS,
 Node 20, M4 Max), and 67% of its samples are in the dispatch loop, decoding and switching on
