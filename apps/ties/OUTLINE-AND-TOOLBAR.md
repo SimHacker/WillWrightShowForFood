@@ -301,5 +301,10 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   - The screens: a canvas cannot move, since its drawing was handed to the worker, so each place
     makes a new one and tells the worker (`view` and `unview`, by slot). The 340 draws on the
     page's thread, so in a window it would run on the window's frames.
+  - Micropolis (Don, 5 December 2026), once it is a cabinet CPU whose core is the city map
+    ([ARCHITECTURE-AND-LINEAGE.md](../../packages/cabinet/ARCHITECTURE-AND-LINEAGE.md)): its
+    views are nodes like any other, so the whole-city map, a tile editor and the overlays
+    (the embeddings with their own view state, above) can each go to a window and a monitor of
+    their own, all views of the one city.
 - Reordering the toolbar's row from the keyboard (its handles skip the tab order now; a
   roving tab stop over the row would give them one).
