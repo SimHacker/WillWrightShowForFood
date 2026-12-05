@@ -344,6 +344,16 @@ shooting them again.
   Each placement makes a fresh canvas, transfers it to the worker with
   `transferControlToOffscreen`, and the worker drops the old one and repaints the whole screen.
   Closing a window puts the view back in the main page or closes it. The guest never knows.
+- Video memory on demand. The cards allocate it in their constructors (`bwtwo.ts` 1 MB of
+  `Int32Array`, `cgthree.ts` 1 MB of `Uint8Array`), and the snapshot copies all of it
+  (`vram.slice()`) and writes it back on restore (`set`), so even an untouched screen gets
+  paged in. Instead: no buffer until the first write; reads before then return 0; cgthree's
+  `framePage`, the CPU's direct path into its memory, allocates when first asked for a write.
+  A snapshot of a card never written (or all zeros) says `blank: true` in its `state.yml` with no
+  `vram.bin`, and restoring it leaves the card unallocated; snapshots that have a `vram.bin`
+  load as now. This matters most for the cgtwelve, whose 24-bit, 8-bit, overlay, window-id and
+  Z buffers come to several megabytes. To check: that nothing writes an unused card at boot
+  (the PROM runs every card's FCode at probe, but only opens the console screen).
 - The worker today makes one card and has one canvas (`sparc-worker.js` `start`); it becomes one
   card per slot, each with its own FCode PROM, and a canvas per open view.
 - One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumes one
