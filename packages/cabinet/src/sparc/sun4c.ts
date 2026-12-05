@@ -530,6 +530,8 @@ export class Sun4c implements SparcBus {
 		const frame = card?.framePage?.((pa & 0x1ffffff) & ~0xfff);
 		if (!frame) return;
 		const cpu = this.cpu;
+		// One card's memory at a time: pages remembered for another card's are forgotten.
+		if (cpu.fbVram !== frame.vram) cpu.fbTag.fill(-1);
 		const vpn = word >>> 10;
 		const slot = vpn & 31;
 		cpu.fbTag[slot] = vpn | ((asi & 1) << 20);

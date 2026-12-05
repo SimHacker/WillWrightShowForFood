@@ -14,11 +14,16 @@
 	 * and the cursor are the same thing. Keys go to the Type 5 keyboard while the screen is
 	 * focused, the pointer is locked, or nothing else on the page is taking them.
 	 *
-	 * The screen can go into a window of its own (node-window.js), which can be dragged to another
-	 * monitor and go full screen there, and come back. Each place makes a new canvas and hands it
-	 * to the worker as the screen's view. Pointer lock, full screen, the focus and the keys belong
-	 * to the document the screen is in, so everything here asks `view.doc`, not the page's; the
-	 * window has its own bar for them, since each needs a click in that window.
+	 * A machine can have more than one screen (`runs.screens`, a frame buffer a slot, the first the
+	 * console), each shown above the toolbar, in its own outline node, or in a window of its own
+	 * (node-window.js), which can be dragged to another monitor and go full screen there, and come
+	 * back. `runs.show` says which start above the toolbar; the rest start in their nodes, closed,
+	 * and a screen not shown anywhere costs nothing to draw. Each place makes a new canvas and hands
+	 * it to the worker as that screen's view. Pointer lock, full screen, the focus and the keys
+	 * belong to the document a screen is in, so everything here asks the view's document, not the
+	 * page's; a window has its own bar for them, since each needs a click in that window. The Sun
+	 * mouse is on one screen (`runs.desktop`, or the one pointer lock was last on); a click on
+	 * another only gives it the keys.
 	 */
 	import { getAllContexts, untrack } from 'svelte';
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
@@ -51,13 +56,41 @@
 		{ id: 'max', label: 'Flat out', rate: Infinity, auto: false }
 	];
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
-	const fbName = $derived(/** @type {keyof typeof FCODE} */ (entry.runs?.fb === 'bwtwo' ? 'bwtwo' : 'cgthree'));
+	/** @typedef {'bwtwo' | 'cgthree'} Kind */
+	/** @param {unknown} k @returns {Kind} */
+	const kindOf = (k) => (k === 'bwtwo' ? 'bwtwo' : 'cgthree');
+	/** The frame buffers, by slot from SBus slot 1: `runs.screens`, or the one `runs.fb`. The first is the console. @param {typeof entry} e */
+	const cardsOf = (e) => (Array.isArray(e.runs?.screens) ? e.runs.screens.map(kindOf) : [kindOf(e.runs?.fb)]);
+	const cards = $derived(cardsOf(entry));
+	const multi = $derived(cards.length > 1);
+	/** Where each screen starts: above the toolbar if `runs.show` names it (the console if there is no list), else in its outline node, closed. @param {typeof entry} e */
+	const startWhere = (e) => {
+		const kinds = cardsOf(e);
+		const show = Array.isArray(e.runs?.show) ? e.runs.show.map(kindOf) : [kinds[0]];
+		return kinds.map((k) => /** @type {'stage' | 'node'} */ (show.includes(k) ? 'stage' : 'node'));
+	};
+	/** Each screen's place on the page: above the toolbar, or in its outline node. In a window of its own, the place it goes back to. */
+	let where = $derived(startWhere(entry));
+	/** The screen the Sun mouse is on: `runs.desktop`, else the first shown. Clicks on another screen only give it the keys. */
+	let mouseSlot = $derived.by(() => {
+		const kinds = cardsOf(entry);
+		const d = entry.runs?.desktop ? kinds.indexOf(kindOf(entry.runs.desktop)) : -1;
+		return d >= 0 ? d : Math.max(0, startWhere(entry).indexOf('stage'));
+	});
+	const SCREEN_NAMES = { bwtwo: 'bwtwo, monochrome', cgthree: 'cgthree, 8-bit colour' };
+	/** @param {number} slot */
+	const screenTitle = (slot) => `Screen ${slot + 1}: ${SCREEN_NAMES[cards[slot] ?? 'cgthree']}${slot === 0 && multi ? ', the console' : ''}`;
 
-	/** Where the screen is shown now: its canvas, that canvas's document and window, and the view's id in the worker. @type {{ canvas: HTMLCanvasElement, doc: Document, win: Window, id: number } | null} */
-	let view = null;
+	/** @typedef {{ canvas: HTMLCanvasElement, doc: Document, win: Window, id: number }} View */
+	/** Where each screen is shown now, by slot: its canvas, that canvas's document and window, and the view's id in the worker. @type {(View | null)[]} */
+	const views = [];
 	let viewSeq = 0;
-	/** The screen's own window, while it is in one. @type {import('../node-window.js').NodeWindow | null} */
-	let screenWin = $state(null);
+	/** The screen last clicked or focused, which the toolbar's buttons act on. */
+	let active = 0;
+	/** Each screen's own window, while it is in one. @type {(import('../node-window.js').NodeWindow | null)[]} */
+	let wins = $state([]);
+	/** Each screen's outline node open, so its screen shows there. @type {(boolean | undefined)[]} */
+	let nodeOpen = $state([]);
 	const contexts = getAllContexts();
 	/** @type {Worker | null} */
 	let worker = null;
@@ -69,14 +102,16 @@
 	let speed = $state('auto');
 	/** The screen has the keyboard focus. */
 	let screenOn = $state(false);
-	/** The browser has locked the pointer to the screen. */
+	/** The browser has locked the pointer to a screen. */
 	let locked = $state(false);
+	/** The screen it is locked to, or -1. */
+	let lockedSlot = $state(-1);
 	/** Open Look set the cursor somewhere else, and pointer lock is off; lit for a few seconds. */
 	let wantLock = $state(false);
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let wantTimer;
-	/** The stage is the fullscreen element, so the screen and its bar fill the window. */
-	let full = $state(false);
+	/** A screen's stage is the fullscreen element, so that screen and its bar fill its window: which, or -1. */
+	let fullSlot = $state(-1);
 	/** The Sun cursor has been seen following the pointer, so the browser's is hidden over the screen. */
 	let tracking = $state(false);
 	/** @type {{ seconds: number, speed: number, bytes: number, written: number, kept: boolean, rate: number } | null} */
@@ -93,7 +128,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -134,19 +169,29 @@
 		send({ type: 'restore', bytes });
 	}
 
-	const lockedIn = () => !!view && view.doc.pointerLockElement === view.canvas;
+	/** The screen a button acts on: `slot`, or with none the last one used that is shown, or the mouse's. @param {number} [slot] */
+	const pick = (slot = -1) => {
+		if (slot >= 0) return slot;
+		if (views[active]) return active;
+		const shown = views.findIndex((v) => !!v);
+		return shown >= 0 ? shown : mouseSlot;
+	};
+	const lockedIn = () => views.some((v) => !!v && v.doc.pointerLockElement === v.canvas);
 
 	function syncLock() {
-		const on = lockedIn();
-		locked = on;
-		if (on) wantLock = false;
+		lockedSlot = views.findIndex((v) => !!v && v.doc.pointerLockElement === v.canvas);
+		locked = lockedSlot >= 0;
+		if (locked) {
+			wantLock = false;
+			mouseSlot = lockedSlot;
+		}
 	}
 
 	function syncFull() {
-		full = !!view && !!view.doc.fullscreenElement && view.doc.fullscreenElement === view.canvas.closest('.stage');
+		fullSlot = views.findIndex((v) => !!v && !!v.doc.fullscreenElement && v.doc.fullscreenElement === v.canvas.closest('.stage'));
 	}
 
-	/** The machine: the worker, started on the entry's system. Its screen comes and goes with `screenView`. */
+	/** The machine: the worker, started on the entry's system. Its screens come and go with `screenView`. */
 	function machine() {
 		const files = SYSTEMS[system] ?? SYSTEMS.sunos413;
 		const url = (/** @type {string} */ path) => new URL(`/packs/sparc/${path}`, location.href).href;
@@ -174,12 +219,11 @@
 		w.postMessage({
 			type: 'start',
 			system,
-			fb: fbName,
+			cards: cards.map((kind) => ({ kind, fcode: url(FCODE[kind]) })),
 			ram: files.ram,
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url('roms/sun4_300/ss1v29.rom'),
 			nvram: url(files.nvram),
-			fcode: url(FCODE[fbName]),
 			snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : ''
 		});
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
@@ -191,7 +235,7 @@
 		return () => {
 			clearTimeout(wantTimer);
 			document.removeEventListener('visibilitychange', onHide);
-			screenWin?.close();
+			for (const w of wins) w?.close();
 			send({ type: 'flush' });
 			w.terminate();
 			worker = null;
@@ -199,20 +243,20 @@
 	}
 
 	/**
-	 * The screen shown on this canvas, in the page or in the screen's window: handed to the worker,
-	 * and that document's pointer lock, full screen and visibility followed, and in a window of its
-	 * own its keys.
-	 * @param {HTMLCanvasElement} el
+	 * Screen `slot` shown on this canvas, on the page, in its outline node or in its window: handed
+	 * to the worker, and that document's pointer lock, full screen and visibility followed, and in
+	 * a window of its own its keys.
+	 * @param {number} slot
 	 */
-	function screenView(el) {
-		return untrack(() => {
+	const screenView = (slot) => (/** @type {HTMLCanvasElement} */ el) =>
+		untrack(() => {
 			const doc = el.ownerDocument;
 			const win = /** @type {Window} */ (doc.defaultView);
 			const own = doc !== document;
 			const id = ++viewSeq;
 			const off = el.transferControlToOffscreen();
-			view = { canvas: el, doc, win, id };
-			send({ type: 'view', slot: 0, id, canvas: off }, [off]);
+			views[slot] = { canvas: el, doc, win, id };
+			send({ type: 'view', slot, id, canvas: off }, [off]);
 			syncLock();
 			syncFull();
 			const keyDown = (/** @type {KeyboardEvent} */ e) => ownKey(e, true);
@@ -225,59 +269,70 @@
 				win.addEventListener('keydown', keyDown);
 				win.addEventListener('keyup', keyUp);
 				win.addEventListener('blur', letGo);
+				active = slot;
 				el.focus();
 			}
 			seen();
 			return () => {
-				send({ type: 'unview', slot: 0, id });
+				send({ type: 'unview', slot, id });
 				doc.removeEventListener('pointerlockchange', syncLock);
 				doc.removeEventListener('fullscreenchange', syncFull);
 				doc.removeEventListener('visibilitychange', seen);
 				win.removeEventListener('keydown', keyDown);
 				win.removeEventListener('keyup', keyUp);
 				win.removeEventListener('blur', letGo);
-				if (view?.id !== id) return;
+				if (views[slot]?.id !== id) return;
 				letGo();
-				view = null;
+				views[slot] = null;
 				screenOn = false;
 				syncLock();
 				syncFull();
 				seen();
 			};
 		});
-	}
 
-	/** Buttons and keys up: the screen lost the focus, or went somewhere else. */
+	/** Buttons and keys up: a screen lost the focus, or went somewhere else. */
 	function letGo() {
 		releasePointer();
 		send({ type: 'allUp' });
 	}
 
-	/** Into a window of its own, which can go to another monitor and full screen; or to it, if it is there. */
-	function screenOut() {
-		if (screenWin) {
-			screenWin.focus();
+	/** Screen `slot` into a window of its own, which can go to another monitor and full screen; or to it, if it is there. @param {number} [slot] */
+	function screenOut(slot = -1) {
+		const s = pick(slot);
+		const there = wins[s];
+		if (there) {
+			there.focus();
 			return;
 		}
-		screenWin = openNodeWindow({
-			name: `sparc-screen-${entry.id}`,
-			title: `${entry.title || 'The SPARCstation'}: the screen`,
+		wins[s] = openNodeWindow({
+			name: `sparc-screen-${entry.id}-${s + 1}`,
+			title: multi ? `${entry.title || 'The SPARCstation'}: ${screenTitle(s)}` : `${entry.title || 'The SPARCstation'}: the screen`,
 			content: screenOwn,
+			arg: s,
 			context: contexts,
 			width: 1152,
 			height: 940,
 			onclose: (why) => {
-				if (why === 'closed') screenWin = null;
+				if (why === 'closed') wins[s] = null;
 			}
 		});
 	}
 
-	function screenBack() {
-		screenWin?.close();
-		screenWin = null;
+	/** @param {number} [slot] */
+	function screenBack(slot = -1) {
+		const s = pick(slot);
+		wins[s]?.close();
+		wins[s] = null;
 	}
 
-	const focused = () => screenOn || locked || (!!view && view.doc.activeElement === view.canvas);
+	/** Screen `slot` above the toolbar, or into its outline node, opened. @param {number} slot @param {'stage' | 'node'} to */
+	function placeScreen(slot, to) {
+		where = where.map((w, i) => (i === slot ? to : w));
+		if (to === 'node') nodeOpen[slot] = true;
+	}
+
+	const focused = () => screenOn || locked || views.some((v) => !!v && v.doc.activeElement === v.canvas);
 
 	/** The speaker. Browsers allow it only after a click or a key, so the first of those opens it. */
 	let speaker = /** @type {{ ctx: AudioContext, out: AudioNode, next: number, sync: () => void } | null} */ (null);
@@ -292,7 +347,7 @@
 		const gain = ctx.createGain();
 		gain.gain.value = 0.6;
 		gain.connect(ctx.destination);
-		const sync = hushWhenHidden(ctx, () => !document.hidden || (!!view && !view.doc.hidden));
+		const sync = hushWhenHidden(ctx, () => !document.hidden || views.some((v) => !!v && !v.doc.hidden));
 		if (ctx.state === 'suspended') ctx.resume();
 		speaker = { ctx, out: gain, next: 0, sync };
 	}
@@ -333,13 +388,14 @@
 	}
 
 	/**
-	 * Frame-buffer pixels of a client point over the canvas. The picture keeps its shape inside
-	 * the canvas's box (object-fit: contain), so in a window of another shape it has bars beside it.
-	 * @param {MouseEvent} e
+	 * Frame-buffer pixels of a client point over screen `slot`'s canvas. The picture keeps its shape
+	 * inside the canvas's box (object-fit: contain), so in a window of another shape it has bars beside it.
+	 * @param {MouseEvent} e @param {number} slot
 	 */
-	function fbPoint(e) {
-		if (!view) return null;
-		const { canvas } = view;
+	function fbPoint(e, slot) {
+		const v = views[slot];
+		if (!v) return null;
+		const { canvas } = v;
 		const rect = canvas.getBoundingClientRect();
 		if (!rect.width || !rect.height) return null;
 		const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
@@ -348,9 +404,10 @@
 		return { x: (e.clientX - left) / scale, y: (e.clientY - top) / scale, s: 1 / scale };
 	}
 
-	/** Locked, the browser's motion scaled to the frame buffer; unlocked, where its cursor is. @param {MouseEvent} e */
-	function place(e) {
-		const p = fbPoint(e);
+	/** Locked, the browser's motion scaled to the frame buffer; unlocked, where its cursor is. Only on the mouse's screen. @param {MouseEvent} e @param {number} slot */
+	function place(e, slot) {
+		if (slot !== mouseSlot) return;
+		const p = fbPoint(e, slot);
 		if (!p) return;
 		if (lockedIn()) {
 			const dx = Math.round(e.movementX * p.s);
@@ -361,12 +418,14 @@
 		}
 	}
 
-	/** The button goes after the motion to where it was pressed, so the click lands there. @param {MouseEvent} e */
-	function down(e) {
+	/** The button goes after the motion to where it was pressed, so the click lands there. On another screen a click gives it the keys. @param {MouseEvent} e @param {number} slot */
+	function down(e, slot) {
 		e.preventDefault();
 		openSpeaker();
-		view?.canvas.focus();
-		place(e);
+		active = slot;
+		views[slot]?.canvas.focus();
+		if (slot !== mouseSlot) return;
+		place(e, slot);
 		press(sunButton(e.button), true);
 	}
 
@@ -386,9 +445,9 @@
 		send({ type: 'key', code, down: isDown });
 	}
 
-	/** A key with nothing else taking it goes to the Type 5 keyboard, while the screen is on the page. @param {KeyboardEvent} e @param {boolean} isDown */
+	/** A key with nothing else taking it goes to the Type 5 keyboard, while a screen is on the page. @param {KeyboardEvent} e @param {boolean} isDown */
 	function onwindowkey(e, isDown) {
-		if (view?.doc !== document) return;
+		if (!views.some((v) => v?.doc === document)) return;
 		const t = e.target;
 		if (t instanceof HTMLElement) {
 			const tag = t.tagName;
@@ -401,7 +460,7 @@
 	}
 
 	/**
-	 * In the screen's own window every key is the Sun's, but Command and Option ones, which stay
+	 * In a screen's own window every key is the Sun's, but Command and Option ones, which stay
 	 * the browser's. Not instanceof: the window's elements and events are its own realm's.
 	 * @param {KeyboardEvent} e @param {boolean} isDown
 	 */
@@ -415,7 +474,7 @@
 
 	/** L1-A: Stop held with A, the abort to the PROM's monitor. */
 	function stopA() {
-		view?.canvas.focus();
+		views[pick()]?.canvas.focus();
 		for (const [code, isDown] of [
 			[0x01, true],
 			[0x4d, true],
@@ -432,16 +491,18 @@
 		send({ type: 'speed', rate: s.rate, auto: s.auto });
 	}
 
-	/** The screen is in its own window and this click was not: that window has to be clicked, so it comes forward. */
-	function elsewhere() {
-		if (!view || view.doc === document || view.doc.hasFocus()) return false;
-		view.win.focus();
+	/** The screen is in its own window and this click was not: that window has to be clicked, so it comes forward. @param {View} v */
+	function elsewhere(v) {
+		if (v.doc === document || v.doc.hasFocus()) return false;
+		v.win.focus();
 		return true;
 	}
 
-	async function toggleLock() {
-		if (!view || elsewhere()) return;
-		const { canvas, doc } = view;
+	/** Pointer lock on screen `slot`, which takes the mouse there; or off. @param {number} [slot] */
+	async function toggleLock(slot = -1) {
+		const v = views[pick(slot)];
+		if (!v || elsewhere(v)) return;
+		const { canvas, doc } = v;
 		if (doc.pointerLockElement === canvas) {
 			doc.exitPointerLock();
 			return;
@@ -454,9 +515,11 @@
 		}
 	}
 
-	async function toggleFull() {
-		if (!view || elsewhere()) return;
-		const { canvas, doc } = view;
+	/** @param {number} [slot] */
+	async function toggleFull(slot = -1) {
+		const v = views[pick(slot)];
+		if (!v || elsewhere(v)) return;
+		const { canvas, doc } = v;
 		if (doc.fullscreenElement) {
 			await doc.exitFullscreen();
 			return;
@@ -484,9 +547,9 @@
 
 	$effect(() => {
 		const off = [
-			bar.offer('pointer-lock', 'Pointer lock', lockButton, 'control', ['sparc-screen']),
-			bar.offer('fullscreen', 'Full screen', fullButton, 'control', ['sparc-screen']),
-			bar.offer('screen-window', 'The screen in its own window', windowButton, 'control', ['sparc-screen']),
+			bar.offer('pointer-lock', 'Pointer lock', barLock, 'control', ['sparc-screen']),
+			bar.offer('fullscreen', 'Full screen', barFull, 'control', ['sparc-screen']),
+			bar.offer('screen-window', 'The screen in its own window', barWindow, 'control', ['sparc-screen']),
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
@@ -499,22 +562,30 @@
 
 <svelte:window onkeydown={(e) => onwindowkey(e, true)} onkeyup={(e) => onwindowkey(e, false)} />
 
-{#snippet lockButton()}
+<!-- A screen's buttons take its slot; the toolbar's, with none, act on the screen last used. The
+     toolbar renders what it is offered with an argument of its own, so it gets these. -->
+{#snippet barLock()}{@render lockButton()}{/snippet}
+{#snippet barFull()}{@render fullButton()}{/snippet}
+{#snippet barWindow()}{@render windowButton()}{/snippet}
+
+{#snippet lockButton(/** @type {number} */ slot = -1)}
+	{@const on = slot < 0 ? locked : lockedSlot === slot}
 	<button
 		type="button"
-		class={['lock', { on: locked, want: wantLock && !locked }]}
+		class={['lock', { on, want: wantLock && !locked }]}
 		title={lockTitle}
-		aria-pressed={locked}
+		aria-pressed={on}
 		onmousedown={(e) => e.preventDefault()}
-		onclick={toggleLock}
+		onclick={() => toggleLock(slot)}
 	>
-		<span class="labels"><span class={{ shown: locked }}>Pointer lock on</span><span class={{ shown: !locked }}>Pointer lock off</span></span>
+		<span class="labels"><span class={{ shown: on }}>Pointer lock on</span><span class={{ shown: !on }}>Pointer lock off</span></span>
 	</button>
 {/snippet}
 
-{#snippet fullButton()}
-	<button type="button" title="The screen and its bar fill the window" onmousedown={(e) => e.preventDefault()} onclick={toggleFull}>
-		<span class="labels"><span class={{ shown: full }}>Leave full screen</span><span class={{ shown: !full }}>Full screen</span></span>
+{#snippet fullButton(/** @type {number} */ slot = -1)}
+	{@const on = slot < 0 ? fullSlot >= 0 : fullSlot === slot}
+	<button type="button" title="The screen and its bar fill the window" onmousedown={(e) => e.preventDefault()} onclick={() => toggleFull(slot)}>
+		<span class="labels"><span class={{ shown: on }}>Leave full screen</span><span class={{ shown: !on }}>Full screen</span></span>
 	</button>
 {/snippet}
 
@@ -566,14 +637,15 @@
 	</p>
 {/snippet}
 
-{#snippet windowButton()}
+{#snippet windowButton(/** @type {number} */ slot = -1)}
+	{@const out = slot < 0 ? wins.some((w) => !!w) : !!wins[slot]}
 	<button
 		type="button"
-		title={screenWin ? 'Bring the screen back into the page' : 'The screen in a window of its own, to drag to another monitor and fill it'}
+		title={out ? 'Bring the screen back into the page' : 'The screen in a window of its own, to drag to another monitor and fill it'}
 		onmousedown={(e) => e.preventDefault()}
-		onclick={() => (screenWin ? screenBack() : screenOut())}
+		onclick={() => (out ? screenBack(slot < 0 ? wins.findIndex((w) => !!w) : slot) : screenOut(slot))}
 	>
-		<span class="labels"><span class={{ shown: !!screenWin }}>Screen back to the page</span><span class={{ shown: !screenWin }}>Screen in its own window</span></span>
+		<span class="labels"><span class={{ shown: out }}>Screen back to the page</span><span class={{ shown: !out }}>Screen in its own window</span></span>
 	</button>
 {/snippet}
 
@@ -583,7 +655,7 @@
 			{error}
 		{:else if phase}
 			{phase}…
-		{:else if screenWin}
+		{:else if wins.some((w) => !!w) && !where.some((w, i) => w === 'stage' && !wins[i])}
 			The screen is in its own window.
 		{:else if !focused()}
 			Click the screen, or just type. That opens the speaker.
@@ -593,67 +665,77 @@
 	</p>
 {/snippet}
 
-<!-- The screen, on the page (own false) or filling its own window (own true). -->
-{#snippet screen(/** @type {boolean} */ own)}
+<!-- Screen `slot`, on the page (own false) or filling its own window (own true). -->
+{#snippet screen(/** @type {number} */ slot, /** @type {boolean} */ own)}
 	<div class={['stage', { own }]}>
 		{#if own}
 			<div class="fsbar">
-				{@render lockButton()}
-				{@render fullButton()}
+				{@render lockButton(slot)}
+				{@render fullButton(slot)}
 				{@render stopButton()}
-				<button type="button" title="Put the screen back in the page, and close this window" onmousedown={(e) => e.preventDefault()} onclick={screenBack}>Back to the page</button>
+				<button type="button" title="Put the screen back in the page, and close this window" onmousedown={(e) => e.preventDefault()} onclick={() => screenBack(slot)}>Back to the page</button>
 			</div>
 		{/if}
 		<canvas
-			{@attach screenView}
-			class={{ hide: locked || tracking }}
+			{@attach screenView(slot)}
+			class={{ hide: lockedSlot === slot || (tracking && slot === mouseSlot) }}
 			width="1152"
 			height="900"
 			tabindex="0"
-			aria-label="The SPARCstation's screen: click it, then type"
-			onmousedown={down}
+			aria-label={multi ? `The SPARCstation's ${screenTitle(slot)}: click it, then type` : "The SPARCstation's screen: click it, then type"}
+			onmousedown={(e) => down(e, slot)}
 			onmouseup={up}
-			onmousemove={place}
+			onmousemove={(e) => place(e, slot)}
 			onmouseleave={() => {
 				if (!locked) releasePointer();
 			}}
 			oncontextmenu={(e) => e.preventDefault()}
-			onfocus={() => (screenOn = true)}
+			onfocus={() => {
+				screenOn = true;
+				active = slot;
+			}}
 			onblur={() => {
 				screenOn = false;
 				if (lockedIn()) return;
 				letGo();
 			}}
 		></canvas>
-		{#if !own}
-			{@render status()}
-			{#if full}
-				<div class="fsbar">
-					{@render lockButton()}
-					{@render fullButton()}
-					{@render stopButton()}
-				</div>
-			{/if}
+		{#if !own && fullSlot === slot}
+			<div class="fsbar">
+				{@render lockButton(slot)}
+				{@render fullButton(slot)}
+				{@render stopButton()}
+			</div>
 		{/if}
 	</div>
 {/snippet}
 
-{#snippet screenOwn()}
-	{@render screen(true)}
+{#snippet screenOwn(/** @type {number} */ slot)}
+	{@render screen(slot, true)}
+{/snippet}
+
+<!-- Where screen `slot` is when it is not here: in its window, above the toolbar, or in its node. -->
+{#snippet screenElsewhere(/** @type {number} */ slot)}
+	<p class="row">
+		{#if wins[slot]}
+			In its own window.
+			<button type="button" onclick={() => screenOut(slot)}>Show the window</button>
+			<button type="button" onclick={() => screenBack(slot)}>Bring it back here</button>
+		{/if}
+	</p>
 {/snippet}
 
 <div class="sparc" {@attach machine}>
-	{#if screenWin}
-		<div class="stage away">
-			<p class="row">
-				<button type="button" onclick={screenOut}>Show the screen's window</button>
-				<button type="button" onclick={screenBack}>Bring the screen back here</button>
-			</p>
-			{@render status()}
-		</div>
-	{:else}
-		{@render screen(false)}
-	{/if}
+	{#each cards as _kind, slot (slot)}
+		{#if where[slot] === 'stage'}
+			{#if wins[slot]}
+				<div class="stage away">{@render screenElsewhere(slot)}</div>
+			{:else}
+				{@render screen(slot, false)}
+			{/if}
+		{/if}
+	{/each}
+	{@render status()}
 	<MachineToolbar {bar} label="The SPARCstation's toolbar" />
 	<div class="outline" aria-label="The SPARCstation's outline">
 		{#each order as key (key)}
@@ -664,7 +746,41 @@
 					<p class="note">
 						Keys go to the Type 5 keyboard while the screen is focused, the pointer is locked, or nothing else is taking them. Delete is the Sun Delete key. The speaker opens on the first click or key.
 					</p>
+					{#if multi}
+						<p class="note">
+							This machine has {cards.length} screens, each in a node of its own below: shown above the toolbar, in its node, or in a window of its own. A screen shown nowhere costs nothing. The Sun mouse is on {screenTitle(mouseSlot)}; a click on another screen gives it the keys.
+						</p>
+					{/if}
 				</Outline>
+			{:else if key.startsWith('sparc-screen-')}
+				{@const slot = cards.indexOf(kindOf(key.slice('sparc-screen-'.length)))}
+				{#if multi && slot >= 0 && key === `sparc-screen-${cards[slot]}`}
+					<Outline
+						id={key}
+						move={moveNode}
+						title={screenTitle(slot)}
+						hint={slot === 0 ? 'The console: what the boot PROM and the kernel print, and a login' : 'A screen for a window system: openwin -dev /dev/' + cards[slot] + '0'}
+						summary={wins[slot] ? 'in its own window' : where[slot] === 'stage' ? 'above the toolbar' : nodeOpen[slot] ? 'here' : 'hidden'}
+						bind:open={nodeOpen[slot]}
+					>
+						<p class="row">
+							{#if where[slot] === 'stage'}
+								<button type="button" onclick={() => placeScreen(slot, 'node')}>Into this node</button>
+							{:else}
+								<button type="button" onclick={() => placeScreen(slot, 'stage')}>Above the toolbar</button>
+							{/if}
+							{@render windowButton(slot)}
+							{#if mouseSlot === slot}
+								<span class="note">The mouse is here.</span>
+							{:else}
+								<button type="button" title="The Sun mouse moves on this screen; clicks on the others only give them the keys" onclick={() => (mouseSlot = slot)}>The mouse here</button>
+							{/if}
+						</p>
+						{#if where[slot] === 'node' && !wins[slot]}
+							{@render screen(slot, false)}
+						{/if}
+					</Outline>
+				{/if}
 			{:else if key === 'sparc-run'}
 				<Outline id="sparc-run" move={moveNode} title="Run" hint="How fast it runs, and Stop-A back to the PROM" summary={runSummary} pin={{ bar, id: 'sparc-stats' }}>
 					<p class="row"><Pinnable {bar} id="speed" /><Pinnable {bar} id="stop-a" /><Pinnable {bar} id="readout" /></p>

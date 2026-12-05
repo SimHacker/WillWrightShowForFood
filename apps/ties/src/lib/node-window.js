@@ -56,14 +56,16 @@ function copyStyles(doc) {
  * @param {{
  *   name: string,
  *   title: string,
- *   content: import('svelte').Snippet,
+ *   content: import('svelte').Snippet<[any]>,
+ *   arg?: any,
  *   context?: Map<any, any>,
  *   width?: number,
  *   height?: number,
  *   onclose?: (why: 'closed' | 'page') => void
  * }} o
- * `name` is the window's, and where its place is kept. `onclose` says why: the person closed or
- * reloaded the window, or the page is going.
+ * `name` is the window's, and where its place is kept. `content` is rendered with `arg`, so one
+ * snippet can serve several windows. `onclose` says why: the person closed or reloaded the
+ * window, or the page is going.
  * @returns {NodeWindow | null} null when the browser would not open it
  */
 export function openNodeWindow(o) {
@@ -91,7 +93,7 @@ export function openNodeWindow(o) {
 
 	const context = new Map(o.context ?? []);
 	context.set('node-window', { win, doc });
-	const app = mount(NodeWindowHost, { target: doc.body, props: { content: o.content }, context });
+	const app = mount(NodeWindowHost, { target: doc.body, props: { content: o.content, arg: o.arg }, context });
 
 	let done = false;
 	/** @param {'closed' | 'page'} why */

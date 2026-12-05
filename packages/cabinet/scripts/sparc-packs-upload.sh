@@ -29,6 +29,7 @@ FILES=(
 	snaps/openboot.zip
 	snaps/simcity-hyperlook.zip
 	snaps/news-workstation.zip
+	snaps/news-workstation-screens.zip
 	disks/sunos413.hd
 	disks/news-workstation.hd
 	disks/news-workstation-src.hd

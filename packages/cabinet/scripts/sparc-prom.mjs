@@ -5,7 +5,7 @@
 //                               [--type TEXT] [--rom PATH] [--nvram PATH] [--ram MB]
 //                               [--hd PATH|none] [--hd-write] [--hd1 PATH] [--hd1-write] [--scsi-log]
 //                               [--when PATTERN TEXT]... [--done PATTERN] [--dis ADDR:N] [--tail N --tail-from S]
-//                               [--fb bwtwo|cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
+//                               [--fb bwtwo|cgthree|bwtwo,cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
 //                               [--click-at S BUTTON]... [--png FILE]
 //                               [--save FILE] [--load FILE] [--audio FILE]
@@ -108,12 +108,16 @@ if (hd1Path) {
 }
 
 // --fb bwtwo|cgthree puts that card in SBus slot 1, with its FCode PROM from roms/bwtwo.zip or
-// roms/cgthree.zip.
+// roms/cgthree.zip. A list, --fb bwtwo,cgthree, puts one in each slot from 1, so the first is the
+// console; a screen's PNG then has the slot in its name, x.png as x.s1.png and x.s2.png.
 const fbName = opt("--fb", null);
-let fb = null;
-if (fbName === "bwtwo") fb = new Bwtwo(execFileSync("unzip", ["-p", join(W, "roms/bwtwo.zip"), "bw2_525-1081-01.bin"]));
-else if (fbName === "cgthree") fb = new Cgthree(execFileSync("unzip", ["-p", join(W, "roms/cgthree.zip"), "sunw,501-1415.bin"]));
-else if (fbName) throw new Error(`unknown --fb ${fbName}`);
+const card = (name) => {
+	if (name === "bwtwo") return new Bwtwo(execFileSync("unzip", ["-p", join(W, "roms/bwtwo.zip"), "bw2_525-1081-01.bin"]));
+	if (name === "cgthree") return new Cgthree(execFileSync("unzip", ["-p", join(W, "roms/cgthree.zip"), "sunw,501-1415.bin"]));
+	throw new Error(`unknown --fb ${name}`);
+};
+const fbs = fbName ? fbName.split(",").map(card) : [];
+const fb = fbs[0] ?? null;
 // --kbd attaches a Type 5 keyboard and a mouse; with a frame buffer the PROM then uses the screen.
 const kbd = args.includes("--kbd") ? new SunKeyboard() : null;
 const mouse = kbd ? new SunMouse() : null;
@@ -125,13 +129,19 @@ const m = new Sun4c({
 	ramMB: Number(opt("--ram", "16")),
 	epoch: Math.floor(Date.now() / 1000),
 	scsi,
-	sbus: [fb],
+	sbus: fbs.length ? fbs : [null],
 	keyboard: kbd ?? undefined,
 	mouse: mouse ?? undefined,
 });
 
-/** The screen as a PNG: 1-bit grayscale for the bwtwo, 8-bit with the colour map for the cgthree. */
+/** The screens as PNGs, one a slot when there are more than one. */
 function writePng(file) {
+	if (fbs.length < 2) return writeCardPng(file, fb);
+	fbs.forEach((card, i) => writeCardPng(file.replace(/(\.png)?$/, `.s${i + 1}.png`), card));
+}
+
+/** A screen as a PNG: 1-bit grayscale for the bwtwo, 8-bit with the colour map for the cgthree. */
+function writeCardPng(file, fb) {
 	const color = fb instanceof Cgthree;
 	const stride = color ? CG3_WIDTH : BW2_STRIDE;
 	const raw = Buffer.alloc(BW2_HEIGHT * (stride + 1));

@@ -322,8 +322,8 @@ OpenBoot are hidden (`enabled: false`); their disk and snapshots stay on the ser
 | OpenWindows 2.0 (NeWS 2.0) | OW2 mono | OW2 indexed | none |
 | OpenWindows 3 | OW3 mono | OW3 indexed; SimCity HyperLook Edition; SimCity for X11 (Tcl/Tk, the multi-player license, for SimCityNet later); HyperLook without SimCity; NeMACS if it runs here | OW3 full |
 
-Plus OpenBoot Forth, pre-booted to `ok`, in monochrome. Later: two screens on one SS1 (bwtwo
-and cgthree), and two SPARCstations on an emulated Ethernet for SimCityNet.
+Plus OpenBoot Forth, pre-booted to `ok`, in monochrome. Two screens on one SS1 (bwtwo and
+cgthree) are built, below; later, two SPARCstations on an emulated Ethernet for SimCityNet.
 
 **One machine with every screen (Don, proposed).** The SS1 gets all its frame buffers from
 boot, one per SBus slot (bwtwo, cgthree, and the cgtwelve once it exists), so the hardware never
@@ -362,8 +362,26 @@ shooting them again.
   load as now. This matters most for the cgtwelve, whose 24-bit, 8-bit, overlay, window-id and
   Z buffers come to several megabytes. To check: that nothing writes an unused card at boot
   (the PROM runs every card's FCode at probe, but only opens the console screen).
-- The worker today makes one card and has one canvas (`sparc-worker.js` `start`); it becomes one
-  card per slot, each with its own FCode PROM, and a canvas per open view.
+- Built (2026-12-05) for the bwtwo and the cgthree; the cgtwelve is on hold. The worker makes a
+  card per slot, each with its own FCode PROM (`start` has `cards: [{kind, fcode}]`), and keeps a
+  view per slot (`view {slot, id, canvas}`, `unview {slot, id}`). A catalog entry names its
+  cards with `runs.screens`, the ones shown above the toolbar with `runs.show`, and the mouse's
+  with `runs.desktop`; each screen has its own outline node, closed and not drawn until opened,
+  and its own window. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
+  slot 1`, `cgthree0 at SBus slot 2`). Two entries use it. "The NeWS workstation, from power
+  on" boots on the console, the cgthree hidden. "The NeWS workstation" is
+  `snaps/news-workstation-screens.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
+  so the boot and the kernel's messages stay on the hidden bwtwo and OpenWindows is on the
+  cgthree, the only screen shown. Made with:
+  ```sh
+  node scripts/sparc-prom.mjs --hd $W/disks/news-workstation.hd --hd1 $W/disks/news-workstation-src.hd \
+    --fb bwtwo,cgthree --kbd --seconds 350 --keys-at 100 'don\r' --keys-at 115 'openwin -dev /dev/cgthree0\r' \
+    --mouse-fast-at 330 -2000 -2000 --mouse-at 333 150 30 --click-at 338 0 --keys-at 340 'xset m 1 1; clear\r' \
+    --png /tmp/screens.png --save $W/snaps/news-workstation-screens.zip
+  ```
+  The `xset` is typed into the upper jet because the session does not run it yet (the `.cshrc`
+  and env work), and the page's pointer needs a pixel a pixel; `openwin`'s own `-a 1 -t 1`
+  leaves the cgthree white. `snaps/news-workstation.zip`, the single cgthree, stays as it was.
 - One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumes one
   screen; with OpenWindows on two, a view's pointer has to land on that screen, through the X
   screen layout (left or right), since the guest decides which screen the pointer is on.

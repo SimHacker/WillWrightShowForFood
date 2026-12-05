@@ -319,7 +319,7 @@ cgthree is the plain 8-bit frame buffer those systems already drive. In order:
    driver and `cg6reg.h`. Only part of the engine is known
    ([Drawing fast](#drawing-fast-which-level-to-emulate)).
 
-**24 bits.** The sun4c's 24-bit boards are the cgtwelve (the GS, and the 1280×1024 GSXR) and
+**24 bits.** On hold (Don, 2026-12-05) while the bwtwo and cgthree screens come first. The sun4c's 24-bit boards are the cgtwelve (the GS, and the 1280×1024 GSXR) and
 the GT; SunOS 4.1.4's sun4c `GENERIC` has drivers for both, and the cgeight is a P4 board for
 the Sun-3/60 and the VME Sun-4s. The cgtwelve is the one to do. Its documentation is on the
 SunOS 4.1.4 disk: `/usr/include/sbusdev/cg12reg.h` (1.13, 1991) has every register block
@@ -642,6 +642,17 @@ Built, in `apps/ties`:
   all the Sun's but Command and Option ones; the picture keeps its shape in a window of another
   shape, and the pointer's mapping allows for the bars beside it. The speaker plays while either
   the page or the window is in sight.
+  A machine can have two screens, a card per SBus slot from `runs.screens` (the first is the
+  console): `runs.show` says which are above the toolbar at the start, and the others wait in
+  their own outline nodes, closed and not drawn. Each screen has its own node, its own window
+  and its own buttons; the toolbar's act on the screen last used. The Sun mouse is on one screen,
+  `runs.desktop`; a click on another gives it the keys and nothing else, and "The mouse here" in
+  its node moves it. `sparc-prom.mjs --fb bwtwo,cgthree` runs the harness with both and writes a
+  PNG of each (`x.s1.png`, `x.s2.png`). [screens-check.mjs](../../apps/ties/scripts/screens-check.mjs)
+  checks it headless, and [screen-window-check.mjs](../../apps/ties/scripts/screen-window-check.mjs),
+  with `URL` on a one-screen page, the single screen. The CPU's direct path into frame buffer
+  memory holds one card's at a time and forgets the other's pages when it changes
+  (`rememberFrame` in `sun4c.ts`).
 - **Start from a saved machine.** An entry's `runs.snapshot` is a zip under `snaps/` in the pack directory,
   fetched whole and loaded after the machine is built, so the screen comes up where the
   snapshot was taken. `snaps/sunos413-openwin.zip` is SunOS 4.1.3 at the OpenWindows 3 desktop,

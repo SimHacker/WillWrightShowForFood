@@ -1,7 +1,7 @@
 // The SPARCstation page's machine, off the page's thread: the cabinet's SPARCstation 1
 // (packages/cabinet/src/sparc, SPARCSTATION.md) booting SunOS 4.1.3 or Solaris 2.1 from the disk
-// image MAME boots, drawing its frame buffer into the canvas the page hands over, and taking the
-// page's keys and mouse as a Type 5 keyboard and a Sun mouse.
+// image MAME boots, drawing its frame buffers into the canvases the page hands over, and taking
+// the page's keys and mouse as a Type 5 keyboard and a Sun mouse.
 //
 // The disk is read in 64 KB chunks with HTTP Range requests, each the moment the machine reads
 // it, with a synchronous request, which a worker may make and which the ESP needs, since a SCSI
@@ -21,12 +21,14 @@
 // `disks` lists each disk with its SCSI target: 3 is the boot disk (sd0), 1 the NeWS
 // workstation's source disk (sd1). Each has its own cache and its own log.
 //
-// The screen is drawn only while it has a view: a canvas the page hands over with `view`, in the
-// page or in a window of its own (node-window.js). A canvas cannot be taken back once handed
-// over, so each place the screen goes makes a new one and sends it with a new `id`; `unview`
-// with an older id is a place already left, and is ignored. A new view is drawn whole.
+// Each screen, one a frame buffer by slot, is drawn only while it has a view: a canvas the page
+// hands over with `view`, in the page, in an outline node, or in a window of its own
+// (node-window.js). A canvas cannot be taken back once handed over, so each place a screen goes
+// makes a new one and sends it with a new `id`; `unview` with an older id is a place already
+// left, and is ignored. A new view is drawn whole. A screen with no view costs nothing to draw.
 //
-// In: { type: 'start', system, fb, ram, disks: [{ id, url }], prom, nvram, fcode, snapshot }, { type: 'view', slot, id,
+// In: { type: 'start', system, cards: [{ kind, fcode }], ram, disks: [{ id, url }], prom, nvram, snapshot }, with a card
+// for each SBus slot from 1, the first the console; { type: 'view', slot, id,
 // canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, auto },
@@ -357,27 +359,29 @@ async function sizeOf(url) {
 
 /** @type {Sun4c | null} */
 let m = null;
-/** @type {Bwtwo | Cgthree | null} */
-let fb = null;
+/** The frame buffers, by slot from SBus slot 1: the first is the console. @type {(Bwtwo | Cgthree)[]} */
+let cards = [];
 /** @type {RangeDisk[]} */
 let disks = [];
 const kbd = new SunKeyboard();
 const mouse = new SunMouse();
-/** The screen's view, while it has one. @type {OffscreenCanvasRenderingContext2D | null} */
-let ctx = null;
-let viewId = -1;
-const image = new ImageData(WIDTH, HEIGHT);
-const pixels = new Uint32Array(image.data.buffer).fill(0xff000000);
-let palette = -1;
+/**
+ * Each screen's view, while it has one, by slot. A screen with none costs nothing to draw: its
+ * rows stay marked until a view comes, which draws it whole.
+ * @type {({ ctx: OffscreenCanvasRenderingContext2D, id: number, image: ImageData, pixels: Uint32Array, palette: number } | null)[]}
+ */
+const views = [];
 
-/** @param {number} id @param {OffscreenCanvas} canvas */
-function view(id, canvas) {
-	ctx = canvas.getContext('2d');
-	viewId = id;
-	palette = -1;
+/** @param {number} slot @param {number} id @param {OffscreenCanvas} canvas */
+function view(slot, id, canvas) {
+	const ctx = canvas.getContext('2d');
 	if (!ctx) return;
+	const image = views[slot]?.image ?? new ImageData(WIDTH, HEIGHT);
+	const pixels = new Uint32Array(image.data.buffer);
+	if (!views[slot]) pixels.fill(0xff000000);
+	views[slot] = { ctx, id, image, pixels, palette: -1 };
 	ctx.putImageData(image, 0, 0);
-	fb?.dirty.fill(1);
+	cards[slot]?.dirty.fill(1);
 	draw();
 }
 
@@ -421,8 +425,8 @@ function pumpAudio() {
 const pointer = new Pointer(mouse, () => (m ? m.cpu.cycles / SS1.clock : 0));
 const watch = new CursorWatch();
 
-function watchCursor() {
-	if (!(fb instanceof Cgthree)) return;
+/** The cursor OpenWindows draws, looked for on the cgthree, before its rows are drawn. @param {Cgthree} fb */
+function watchCursor(fb) {
 	const at = watch.look(fb.vram, fb.dirty, pointer.est);
 	if (!at) return;
 	pointer.saw(at.x, at.y, at.clean, at.picture);
@@ -433,15 +437,23 @@ function pumpPointer() {
 	if (pointer.pump() === 'warp' && pointer.est) post({ type: 'warp', ...pointer.est });
 }
 
-/** Copies the rows of video memory written since the last frame into the canvas. */
+/** Copies the rows of video memory written since the last frame into each screen's view. */
 function draw() {
-	if (!fb || !ctx) return;
+	cards.forEach((fb, slot) => {
+		const v = views[slot];
+		if (v) drawCard(fb, v);
+	});
+}
+
+/** @param {Bwtwo | Cgthree} fb @param {NonNullable<(typeof views)[number]>} view */
+function drawCard(fb, view) {
+	const { ctx, image, pixels } = view;
 	const dirty = fb.dirty;
-	if (fb instanceof Cgthree && fb.dac.generation !== palette) {
-		palette = fb.dac.generation;
+	if (fb instanceof Cgthree && fb.dac.generation !== view.palette) {
+		view.palette = fb.dac.generation;
 		dirty.fill(1);
 	}
-	watchCursor();
+	if (fb instanceof Cgthree) watchCursor(fb);
 	let lo = HEIGHT;
 	let hi = -1;
 	for (let y = 0; y < HEIGHT; y++) {
@@ -525,17 +537,17 @@ function loop() {
 	}
 }
 
-/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, fcode: string, snapshot?: string }} start */
+/** @param {{ system: string, cards: { kind: 'cgthree' | 'bwtwo', fcode: string }[], ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, snapshot?: string }} start */
 async function boot(start) {
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
-	const listed = [start.prom, start.nvram, start.fcode, ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);
+	const listed = [start.prom, start.nvram, ...start.cards.map((c) => c.fcode), ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);
 	/** @type {Record<string, string>} */
 	const shas = {};
 	await Promise.all(listed.map(async (url) => (shas[url] = await shaOf(url))));
-	const [prom, nvram, fcode, ...sizes] = await Promise.all([
+	const fcodes = await Promise.all(start.cards.map((c) => cachedBytes(c.fcode, shas[c.fcode] ?? '')));
+	const [prom, nvram, ...sizes] = await Promise.all([
 		cachedBytes(start.prom, shas[start.prom] ?? ''),
 		cachedBytes(start.nvram, shas[start.nvram] ?? ''),
-		cachedBytes(start.fcode, shas[start.fcode] ?? ''),
 		...start.disks.map((d) => sizeOf(d.url))
 	]);
 	disks = start.disks.map((d, i) => new RangeDisk(d.url, sizes[i] ?? 0));
@@ -556,7 +568,7 @@ async function boot(start) {
 	const scsi = [];
 	start.disks.forEach((d, i) => (scsi[d.id] = new ScsiDisk(/** @type {RangeDisk} */ (disks[i]))));
 	for (let id = 0; id < scsi.length; id++) scsi[id] ??= null;
-	fb = start.fb === 'bwtwo' ? new Bwtwo(fcode) : new Cgthree(fcode);
+	cards = start.cards.map((c, i) => (c.kind === 'bwtwo' ? new Bwtwo(fcodes[i]) : new Cgthree(fcodes[i])));
 	m = new Sun4c({
 		model: SS1,
 		rom: prom,
@@ -564,7 +576,7 @@ async function boot(start) {
 		ramMB: start.ram,
 		epoch: Math.floor(Date.now() / 1000),
 		scsi,
-		sbus: [fb],
+		sbus: cards,
 		keyboard: kbd,
 		mouse
 	});
@@ -599,12 +611,10 @@ onmessage = (e) => {
 			boot(msg).catch((err) => post({ type: 'error', message: err instanceof Error ? err.message : String(err) }));
 			return;
 		case 'view':
-			view(msg.id, msg.canvas);
+			view(msg.slot, msg.id, msg.canvas);
 			return;
 		case 'unview':
-			if (msg.id !== viewId) return;
-			ctx = null;
-			viewId = -1;
+			if (views[msg.slot]?.id === msg.id) views[msg.slot] = null;
 			return;
 		case 'key':
 			touched();
@@ -651,7 +661,7 @@ onmessage = (e) => {
 				m.scc1.txCycles = 40;
 				pointer.est = null;
 				watch.reset();
-				if (fb) fb.dirty.fill(1);
+				for (const card of cards) card.dirty.fill(1);
 			});
 			return;
 	}
