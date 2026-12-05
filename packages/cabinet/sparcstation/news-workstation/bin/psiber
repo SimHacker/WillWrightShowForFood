@@ -1,0 +1,3 @@
+#!/bin/sh
+# PSIBER, the CyberSpace Deck, into OpenWindows' server: xncyber.ps is its X11/NeWS version.
+cd /usr/local/psiber && exec csh -f ./cyber "$@"

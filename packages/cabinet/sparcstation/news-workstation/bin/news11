@@ -1,0 +1,8 @@
+#!/bin/sh
+# The NeWS 1.1 server, from the console with OpenWindows not running: news_server.ss1, rebuilt
+# for SunOS 4.1.4 with the cgthree (news11-build.sh), listening on 2000 like OpenWindows, so one
+# NEWSSERVER reaches either.
+NEWSHOME=/usr/NeWS; export NEWSHOME
+NEWSSOCKET=%socketl2000; export NEWSSOCKET
+PATH=$NEWSHOME/bin:$PATH; export PATH
+exec $NEWSHOME/bin/news_server.ss1 "$@"

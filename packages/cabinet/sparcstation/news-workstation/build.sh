@@ -8,7 +8,8 @@
 #   build.sh finish    disks/news-workstation.hd and news-workstation-src.hd, fresh images of the
 #                      two, packed, with no free space (so nothing deleted is left in them)
 #
-# Between system and finish, machine.sh builds the C parts on the machine itself.
+# Between system and finish, machine.sh builds the C parts on the machine itself, and
+# news11-build.sh the NeWS 1.1 server.
 # sunos414.hd and sunos414-src.hd are only read.
 set -euo pipefail
 
@@ -89,6 +90,14 @@ ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if|' "$G/Pi
 
 	for f in date news11 goodnews psiber simcity simcity-x11; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+
+	# NeWS 1.1's lib/NeWS without the 2011 edits, and with the Type 4 keyboard (news11-lib.py).
+	# news11-build.sh adds the server that drives the cgthree.
+	python3 "$HERE/news11-lib.py" "$C/NeWS/NeWS" "$T/news11-lib"
+	for f in "$T"/news11-lib/*; do
+		$U rm "$SYS" "/usr/NeWS/lib/NeWS/${f##*/}"
+		$U put "$SYS" "$f" "/usr/NeWS/lib/NeWS/${f##*/}" --uid 501 --gid 20 --mode 444
 	done
 
 	# GoodNeWS 1.2 with its Sun-3 binaries; machine.sh builds bin.SUN4 and points bin at it.

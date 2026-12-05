@@ -1,0 +1,12 @@
+#!/bin/sh
+# date, with %y (and %D) giving the last two digits of the year. SunOS 4's date takes the tens
+# digit from the years since 1900, so 2026 comes out as <6, and HyperLook's clock reads it.
+case "$1" in
++*)
+	y=`/bin/date | awk '{ y = $NF % 100; if (y < 10) y = "0" y; print y }'`
+	f=`echo "$1" | sed -e 's|%D|%m/%d/%y|g' -e "s|%y|$y|g"`
+	shift
+	exec /bin/date "$f" "$@"
+	;;
+esac
+exec /bin/date "$@"

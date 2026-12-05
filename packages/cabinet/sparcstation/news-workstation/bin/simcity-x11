@@ -1,0 +1,3 @@
+#!/bin/sh
+# Multi Player SimCity for X11, 2.17, under OpenWindows 3.
+cd /home/SimCity-X11 && exec ./SimCity "$@"

@@ -1,0 +1,9 @@
+#!/bin/sh
+# GoodNeWS 1.2 on the NeWS 1.1 server, from the console with OpenWindows not running.
+# The server loads $HOME/user.ps, so it runs with HOME set to GoodNeWS's directory.
+NEWSHOME=/usr/NeWS; export NEWSHOME
+GNHOME=/usr/local/goodnews; export GNHOME
+PATH=$GNHOME/bin:$NEWSHOME/bin:$PATH; export PATH
+HOME=$GNHOME; export HOME
+cd $GNHOME
+exec $NEWSHOME/bin/news_server "$@"

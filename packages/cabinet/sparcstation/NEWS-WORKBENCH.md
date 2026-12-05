@@ -308,6 +308,90 @@ MACHINE-ROOM.md](https://github.com/SimHacker/hyperlook/blob/main/MACHINE-ROOM.m
 NeWS clients, so the machine can mount the Mac's checkout over NFS and NeMACS edits the git
 tree directly.
 
+## The cartridges (Don, 5 December 2026)
+
+Every SPARCstation cartridge runs Don's NeWS workstation, the same two disks, and starts
+instantly from a snapshot. They differ only in the window system and the frame buffer, and an
+application cartridge is the same base with the program already open. Solaris 2.1 stays, as its
+own system. The SunOS 4.1.3 entries (cold boot, desktop, NeWS, monochrome) and the colour
+OpenBoot are hidden (`enabled: false`); their disk and snapshots stay on the server unchanged.
+
+| | monochrome (bwtwo) | 8-bit indexed (cgthree) | 24-bit (cgtwelve) |
+|---|---|---|---|
+| NeWS 1.1 | NeWS 1.1 mono | NeWS 1.1 indexed (important); NeMACS if not on OW3; PSIBER | none |
+| OpenWindows 2.0 (NeWS 2.0) | OW2 mono | OW2 indexed | none |
+| OpenWindows 3 | OW3 mono | OW3 indexed; SimCity HyperLook Edition; SimCity for X11 (Tcl/Tk, the multi-player license, for SimCityNet later); HyperLook without SimCity; NeMACS if it runs here | OW3 full |
+
+Plus OpenBoot Forth, pre-booted to `ok`, in monochrome. Later: two screens on one SS1 (bwtwo
+and cgthree), and two SPARCstations on an emulated Ethernet for SimCityNet.
+
+**One machine with every screen (Don, proposed).** The SS1 gets all its frame buffers from
+boot, one per SBus slot (bwtwo, cgthree, and the cgtwelve once it exists), so the hardware never
+changes. A cartridge is then the software that is running and which screens are in use, plus where
+their views sit, not a different machine. SunOS has no hotplug, and a snapshot records each slot's
+card (`requires.slots` in `src/sparc/snapshot.ts`) and refuses a machine whose slots differ, so
+the slot layout is fixed first and every snapshot is shot on it. Adding the cgtwelve later means
+shooting them again.
+
+- A card no window system opens costs its video memory (128 KB bwtwo, 1 MB cgthree) and a
+  compressible slot in the snapshot, and no time: the worker draws only screens that have a view.
+  Which screens are used is the guest's choice: `openwin -dev /dev/cgthree0`, or OpenWindows 3 on
+  two (`-dev /dev/cgthree0 -dev /dev/bwtwo0 left`, screens `:0.0` and `:0.1`). NeWS 1.1 drives
+  one, named to `createdevice` (to check: how it is told which). The PROM's `output-device`
+  chooses the console screen, where `ok`, the boot messages and `/dev/fb` go.
+- Views are the page's alone, and reversible. Each screen's view is closed, in an outline node
+  on the machine's page, or in a window the page opened (another monitor, full screen there).
+  Each placement makes a fresh canvas, transfers it to the worker with
+  `transferControlToOffscreen`, and the worker drops the old one and repaints the whole screen.
+  Closing a window puts the view back in the main page or closes it. The guest never knows.
+- The worker today makes one card and has one canvas (`sparc-worker.js` `start`); it becomes one
+  card per slot, each with its own FCode PROM, and a canvas per open view.
+- One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumes one
+  screen; with OpenWindows on two, a view's pointer has to land on that screen, through the X
+  screen layout (left or right), since the guest decides which screen the pointer is on.
+
+First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots depend on it):
+
+- Done on the work disk: NeMACS opens its window under NeWS 1.1 on the bwtwo and the cgthree.
+  `news11-lib.py` puts back the RCS heads of six lib/NeWS files that 2011 edits broke and
+  teaches `UI.ps` the Type 4 keyboard. NeWS 1.1 had no cgthree: its pixrect drivers stop at the
+  cg4, and on 4.1.4 libpixrect's own `cg3_make` hands it a too-short ops vector, so it aborts.
+  `news11-build.sh` rebuilds the server on the machine from Sun's 1991 tree, readied by
+  `news11-server.py` (the cg3 driver, and what 4.1.4's cc and headers need), into
+  `/usr/NeWS/bin/news_server.ss1`. `bin/news11` runs it on port 2000, like OpenWindows, so
+  `NEWSSERVER=2130706433.2000;ss1` reaches either. NeMACS uses NeWS only when `NEWSSERVER`
+  is set.
+- psterm stops with "Unknown terminal type": the installed one is Grasshopper's 2.x, whose
+  termcap (`clientsrc/client/psterm/psterm.tcap`) goes into `/etc/termcap`.
+
+- `PATH` with `/usr/openwin/demo`, `/usr/NeWS/bin` and the rest, and the environment set in
+  `.cshrc`: `OPENWINHOME`, `LD_LIBRARY_PATH`, `MANPATH`, `HELPPATH`, `NEWSSERVER` (NeMACS uses
+  NeWS only when it is set, or when the terminal type is `ps`; OpenWindows 3 sets only
+  `DISPLAY`).
+- `README.txt`: what is installed where, how to run each thing, the SimCity keys. X11 SimCity
+  2.17 (`/home/SimCity-X11`, `simcity-x11 &`) has a Node Locked Multi Player key: a window's
+  "Add Player..." takes an X display, `:0` for a second player on this screen, `host:0` for
+  another machine once the emulator has a network. `simcity-keygen` makes new keys.
+- `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands where the browser's is.
+- Server errors in `~/openwin.log` and `~/news11.log`, copied to ttya, which the page shows
+  as Serial port A.
+- A root menu. OpenWindows 3's is olwm's; owm only has the hooks (`SetRootMenu`, and `SPAWN`,
+  which writes to a C client that is not there), so a PostScript pie menu, starting programs
+  with `forkunix` if X11/NeWS still has it.
+
+The page: a pointer-lock checkbox (a click on the screen locks it when checked) that goes with
+full screen, and an on-screen Sun keyboard, full (the Type 5's rows) or short (Stop, Again,
+Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help and L1-A on one row), and the Meta and
+Help keys a Mac lacks. The missing cursor under pointer lock is to be found.
+
+The guides on the SPARCstation page become pinnable, one at a time, so only the guide for what
+you are doing sits between the screen and what you read. Then a nested guide to Mitch Bradley's
+OpenBoot Forth, for Forth people and Sun alumni who get a link to the live `ok` prompt: the
+story of the Forth in the boot PROM (Forth Monitor, Open Boot, IEEE 1275 Open Firmware), cool
+things to do with this machine's own devices, and links to what is about it on the internet,
+which open in panels you read and dismiss (shift-click for a new tab), including Mitch's repos
+and his PDP-7 Forth with its live demo.
+
 ## Order of work
 
 1. **Done: SunOS 4.1.4.** The CD's own miniroot cannot do it. Its `newfs`, `ls` and `/bin/echo`

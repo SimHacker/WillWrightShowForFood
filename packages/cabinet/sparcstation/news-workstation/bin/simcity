@@ -1,0 +1,3 @@
+#!/bin/sh
+# SimCity, HyperLook Edition, under OpenWindows 3.
+cd /home/SimCity && exec ./SimCity "$@"

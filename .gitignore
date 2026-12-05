@@ -8,6 +8,7 @@ dist/
 *.swp
 # Build / IDE
 **/bin/
+!packages/cabinet/sparcstation/news-workstation/bin/
 **/obj/
 **/.vs/
 *.user
