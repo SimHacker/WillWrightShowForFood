@@ -115,8 +115,9 @@ export class Sparc {
 	readonly nwindows: number;
 	/** The registers: 8 globals, then 16 per window, then a slot that writes to %g0 land in. */
 	readonly r: Int32Array;
-	private readonly rr = new Int32Array(32);
-	private readonly rw = new Int32Array(32);
+	/** The current window's maps from register number to file index, for reads and for writes. */
+	private rr: Int32Array = new Int32Array(32);
+	private rw: Int32Array = new Int32Array(32);
 	private readonly sink: number;
 
 	pc = 0;
@@ -162,6 +163,8 @@ export class Sparc {
 	 * returned number of cycles, which the board caps at the next interrupt or device event.
 	 */
 	onIdle: ((now: number) => number) | null = null;
+	/** Cycles the idle skip has jumped over, which no instruction ran in. */
+	idleSkipped = 0;
 	/**
 	 * Sixteen instruction pages, direct-mapped by virtual page. The tag is the page with the
 	 * supervisor bit in bit 20, or -1 when empty. The board clears them when a translation changes.
@@ -192,8 +195,12 @@ export class Sparc {
 	 * zero. Sun4c sets the cache-flush ASIs. Null means every ASI reaches the bus.
 	 */
 	inertAsi: Uint8Array | null = null;
-	/** Register-number to file-index for each window, 32 entries a window. `%g0` reads as 0. */
-	private readonly winMap: Int32Array;
+	/**
+	 * Each window's maps, by CWP: reads, where `%g0` is a slot always 0, and writes, where it is
+	 * the sink. Rows past `nwindows` are all 0, for a CWP no window has. A window change takes a row.
+	 */
+	private readonly rrRows: Int32Array[];
+	private readonly rwRows: Int32Array[];
 	private runLimit = 0;
 	private spinPc = 0;
 	private spinN = 0;
@@ -253,18 +260,24 @@ export class Sparc {
 		this.r = new Int32Array(8 + 16 * this.nwindows + 1);
 		this.sink = this.r.length - 1;
 		const size = this.nwindows * 16;
-		const map = new Int32Array(this.nwindows * 32);
-		for (let w = 0; w < this.nwindows; w++) {
+		const reads = new Int32Array(32 * 32);
+		const writes = new Int32Array(32 * 32);
+		this.rrRows = [];
+		this.rwRows = [];
+		for (let w = 0; w < 32; w++) {
 			const base = w * 16;
 			const row = w * 32;
-			for (let i = 0; i < 8; i++) {
-				map[row + i] = i;
-				map[row + 8 + i] = 8 + ((base + i) % size);
-				map[row + 16 + i] = 8 + ((base + 8 + i) % size);
-				map[row + 24 + i] = 8 + ((base + 16 + i) % size);
+			for (let i = 0; w < this.nwindows && i < 8; i++) {
+				reads[row + i] = i;
+				reads[row + 8 + i] = 8 + ((base + i) % size);
+				reads[row + 16 + i] = 8 + ((base + 8 + i) % size);
+				reads[row + 24 + i] = 8 + ((base + 16 + i) % size);
 			}
+			writes.set(reads.subarray(row, row + 32), row);
+			writes[row] = this.sink;
+			this.rrRows.push(reads.subarray(row, row + 32));
+			this.rwRows.push(writes.subarray(row, row + 32));
 		}
-		this.winMap = map;
 		this.reset();
 	}
 
@@ -333,12 +346,8 @@ export class Sparc {
 	}
 
 	private windows(): void {
-		const row = this.cwp * 32;
-		const map = this.winMap;
-		const rr = this.rr;
-		const rw = this.rw;
-		for (let i = 0; i < 32; i++) rr[i] = rw[i] = map[row + i]!;
-		rw[0] = this.sink;
+		this.rr = this.rrRows[this.cwp]!;
+		this.rw = this.rwRows[this.cwp]!;
 	}
 
 	/** Takes a trap: the window moves down, %l1 and %l2 get the PC and nPC, and control goes to the TBR. */
@@ -384,8 +393,8 @@ export class Sparc {
 		let icc = this.icc;
 		let s = this.s;
 		const R = this.r;
-		const rr = this.rr;
-		const rw = this.rw;
+		let rr = this.rr;
+		let rw = this.rw;
 		const fetchTag = this.fetchTag;
 		const fetchBase = this.fetchBase;
 		const dataTag = this.dataTag;
@@ -418,7 +427,7 @@ export class Sparc {
 				cycles = this.cycles; pc = this.pc; npc = this.npc; icc = this.icc; s = this.s;
 				fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
 				errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
-				spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul;
+				spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
 				heldTag = -1;
 				continue;
 			}
@@ -440,7 +449,7 @@ export class Sparc {
 					cycles = this.cycles; pc = this.pc; npc = this.npc; icc = this.icc; s = this.s;
 					fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
 					errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
-					spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul;
+					spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
 					heldTag = -1;
 					continue;
 				}
@@ -583,6 +592,8 @@ export class Sparc {
 						et = this.et = (v >>> 5) & 1;
 						this.cwp = v & 31;
 						this.windows();
+						rr = this.rr;
+						rw = this.rw;
 						pc = npc;
 						npc = (npc + 4) | 0;
 						cycles++;
@@ -616,6 +627,8 @@ export class Sparc {
 						s = this.ps;
 						this.s = s;
 						this.windows();
+						rr = this.rr;
+						rw = this.rw;
 						cycles++;
 						continue;
 					}
@@ -632,6 +645,8 @@ export class Sparc {
 						res = (a + b) | 0;
 						this.cwp = ncwp;
 						this.windows();
+						rr = this.rr;
+						rw = this.rw;
 						break;
 					}
 					default:
@@ -768,7 +783,7 @@ export class Sparc {
 			cycles = this.cycles; pc = this.pc; npc = this.npc; icc = this.icc; s = this.s;
 			fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
 			errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
-			spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul;
+			spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
 			heldTag = -1;
 		}
 		this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
@@ -806,7 +821,11 @@ export class Sparc {
 		if (this.idleYes && this.idleKey === branch && this.onIdle && this.et && !(this.irl && (this.irl === 15 || this.irl > this.pil))) {
 			const skip = this.onIdle(this.cycles);
 			const room = this.runLimit - this.cycles;
-			if (skip > 0 && room > 0) this.cycles += skip < room ? skip : room;
+			if (skip > 0 && room > 0) {
+				const n = skip < room ? skip : room;
+				this.cycles += n;
+				this.idleSkipped += n;
+			}
 		}
 	}
 

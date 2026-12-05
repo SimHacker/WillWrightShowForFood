@@ -21,6 +21,9 @@ The real machines, for scale:
 | `node scripts/apple-bench.mjs` | the Apple ][ on every Korz rung ([apple-bench.mjs](scripts/apple-bench.mjs)) |
 | `node scripts/microm8-bench.mjs` | microM8's WebAssembly build ([microm8-bench.mjs](scripts/microm8-bench.mjs)) |
 | `node scripts/sparc-bench.mjs` | the SPARCstation 1 on the saved OpenWindows desktop ([sparc-bench.mjs](scripts/sparc-bench.mjs)) |
+| `node scripts/sparc-busy-bench.mjs` | the SPARCstation 1 starting OpenWindows, in Node ([sparc-busy.mjs](scripts/sparc-busy.mjs)) |
+| `node scripts/sparc-busy-chrome.mjs` | the same in headless Chrome, in a worker the ties dev server serves |
+| `node scripts/sparc-mix.mjs` | what the SPARCstation runs while OpenWindows starts: straight runs, hot code, mix |
 
 `korz-bench.mjs --record` appends a result to [bench-results/korz.jsonl](bench-results/korz.jsonl)
 with the commit, the Node version and the machine. `--check` compares a run with the last one
@@ -217,10 +220,39 @@ runs to 5.6, 5.7 and 5.8 seconds, 7.5×, 7.4× and 7.3× an SS1, 150, 148 and 14
 the same as the earlier runs. The splash with the OpenWindows 3 logo is on the screen at 20
 emulated seconds, and the `cmdtool` is up at 30.
 
+### OpenWindows starting, timed by a script
+
+`sparc-busy.mjs` is the run above as a script that Node and a browser's worker both run: load
+`snaps/sunos413-shell.zip`, type `/usr/openwin/bin/openwin`, run 42 emulated seconds flat out. A
+warm-up run, then each timed run from the snapshot again. It ends by hashing the cgthree's
+memory, the registers and the cycle count, so a change to the emulator can be checked to end in
+the same state; every run below ended in `eba4401e`. The multiple of an SS1 counts emulated
+cycles, the idle skip's included; "run" is the instructions executed, 620 million of the 840
+million cycles. Apple M4 Max, best of two timed runs, 5 December 2026.
+
+| | Node 20.19 | Chrome 151 |
+|---|---:|---:|
+| Before | 4.99 s, 8.4× an SS1 | 4.55 s, 9.2× an SS1 |
+| A window change takes a row of maps (below) | 4.62 s, 9.1×; 134 MIPS run | 4.32 s, 9.7×; 144 MIPS run |
+
+A V8 profile of the first column put 76% of the samples in the CPU's run loop, and 11% in
+`windows()`, which copied the two 32-entry register maps on every `SAVE`, `RESTORE`, trap and
+`RETT`. The maps are now built once for each CWP, and a window change takes a row. Of the rest
+of the run loop, the loop's own checks (the limit, the interrupt test, the annul test, the fetch
+tag and the fetch) were about 30% of the samples: the dispatch that compiling removes.
+
+`sparc-mix.mjs` runs 10 million instructions one at a time from 20 emulated seconds and leaves
+out SunOS's idle loop, which `run(1)` cannot skip. Of the 4.7 million that remain, 45% are in
+supervisor mode. The straight runs between control transfers average 4.8 instructions; half
+of the instructions are in runs of 5 or fewer and 90% in runs of 14 or fewer. 53,010 distinct
+instructions ran; the hottest 1,000 cover 66% and the hottest 5,000 88%. The kernel's cache
+flush loop at `f8125e10`, a `subcc`, eight `sta` to ASI `0xd` (a cache flush, a no-op here) and a
+branch, is 6% of them. There were 2,378 window overflow and 2,029 underflow traps.
+
 ## Not measured yet
 
 - The Apple ][ rungs under Node 26.
-- The same runs in Chrome. OpenWindows starting, above, is the window system drawing, measured in Node.
+- The idle desktop and the cold boot in Chrome. OpenWindows starting is measured in both.
 - Any of it in Firefox or Safari.
 - A whole Forth colon definition compiled as one function, which is not built
   ([FORTH-DAY.md](FORTH-DAY.md#a-whole-colon-definition-as-one-function)).

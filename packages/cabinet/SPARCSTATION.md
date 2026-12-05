@@ -584,9 +584,14 @@ watches and patches are slots and `why` sees them.
   interrupt is taken at most that late, at a block boundary; the lockstep compares at the same
   boundaries.
 
-Before it, or beside it: the speed in Chrome, which is not measured yet; the accelerators in the
-list above (`bcopy`, `bzero`, the V7 multiply and divide routines, the window handlers); and
-disks with no seek.
+Measured for it ([BENCHMARKS.md](BENCHMARKS.md#openwindows-starting-timed-by-a-script)):
+blocks will be short, 4.8 instructions on average between control transfers, so the dispatch
+per block has to be cheap, and the hot code is small, 5,000 instructions covering 88%, so the
+compiling is cheap. The kernel's cache flush loop, eight stores to a flush ASI that does
+nothing here, is 6% of what OpenWindows starting runs: an accelerator can do its iterations
+at once, as many as fit before the next event, so the state stays the same as stepping them.
+Besides: the accelerators in the list above (`bcopy`, `bzero`, the V7 multiply and divide
+routines, the window handlers), and disks with no seek.
 
 ## Drawing fast: which level to emulate
 
