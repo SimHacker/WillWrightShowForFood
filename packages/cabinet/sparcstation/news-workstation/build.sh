@@ -5,8 +5,10 @@
 #   build.sh system    disks/news-workstation-work.hd, a clone of sunos414.hd, with everything
 #   build.sh source    disks/news-workstation-src-work.hd, the public source disk, a clone of
 #                      sunos414-src.hd without Sun's NeWS 1.1 server source and the X11/NeWS tape
-#   build.sh finish    disks/news-workstation.hd and news-workstation-src.hd, fresh images of the
-#                      two, packed, with no free space (so nothing deleted is left in them)
+#   build.sh finish N  disks/news-workstation-N.hd and news-workstation-src-N.hd, fresh images of
+#                      the two, packed, with no free space (so nothing deleted is left in them).
+#                      Each rebuild is a new generation N: a snapshot checks a disk's size and not
+#                      its blocks, so a published image is never written again
 #   build.sh tools     onto both work images: GNU make, gcc and libg++ sources and the Self 4.0
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
@@ -253,13 +255,19 @@ tools() {
 }
 
 finish() {
-	$U build "$SYS" --out "$W/disks/news-workstation.hd" --zero-swap --zero-free --pack
-	$U build "$SRC" --out "$W/disks/news-workstation-src.hd" --zero-free --pack
-	$U check "$W/disks/news-workstation.hd"
-	$U check "$W/disks/news-workstation-src.hd"
+	local n="${1:?finish takes the generation, as in finish 2 for news-workstation-2.hd}"
+	local sys="$W/disks/news-workstation-$n.hd" src="$W/disks/news-workstation-src-$n.hd"
+	if [ -e "$sys" ] || [ -e "$src" ]; then
+		echo "$sys or $src exists, and snapshots may run on it; finish a new generation" >&2
+		exit 1
+	fi
+	$U build "$SYS" --out "$sys" --zero-swap --zero-free --pack
+	$U build "$SRC" --out "$src" --zero-free --pack
+	$U check "$sys"
+	$U check "$src"
 }
 
 case ${1:-} in
-system | source | finish | tools) "$1" ;;
-*) echo "usage: $0 system|source|finish|tools" >&2; exit 2 ;;
+system | source | finish | tools) "$@" ;;
+*) echo "usage: $0 system|source|finish N|tools" >&2; exit 2 ;;
 esac

@@ -115,8 +115,13 @@ takes `--hd1 PATH`.
    logs are kept in `/usr/local/src/tools-logs`. The machine is an SS2 with 64 MB; the PROM
    fails its cache test, which is not modelled, and `machine.sh` answers its prompt with
    `b sd()`.
-4. `build.sh finish`: fresh, packed images of both, with free space zeroed, so nothing deleted
-   from the private disk is left in the public one. The public source disk was searched for
+4. `build.sh finish N`: fresh, packed images of both, `disks/news-workstation-N.hd` and
+   `news-workstation-src-N.hd`, with free space zeroed, so nothing deleted from the private disk
+   is left in the public one. Each rebuild is a new generation: a snapshot checks a disk's size
+   and not its blocks, so a snapshot made on one image would run on a changed one and break.
+   `finish` refuses to write an image that exists. The first images, `news-workstation.hd` and
+   `news-workstation-src.hd`, are system `newsws` (an SS1 with 16 MB) with its snapshots;
+   generation 2, with gcc and Self, is `newsws2`, an SS2 with 64 MB. The public source disk was searched for
    lines of the server and X11/NeWS sources and has none.
 
 Then a fresh boot of the two, `don`, `openwin`, and `--save snaps/news-workstation.zip`.

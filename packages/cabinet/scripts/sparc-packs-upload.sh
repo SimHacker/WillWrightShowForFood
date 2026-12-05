@@ -35,6 +35,8 @@ FILES=(
 	disks/sunos413.hd
 	disks/news-workstation.hd
 	disks/news-workstation-src.hd
+	disks/news-workstation-2.hd
+	disks/news-workstation-src-2.hd
 	solaris21/disks/solaris21.hd
 )
 

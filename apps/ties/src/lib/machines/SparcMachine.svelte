@@ -44,13 +44,15 @@
 
 	/**
 	 * Where each system's files are under /packs/sparc/, the pack directory, and the machine it runs
-	 * on. src is a second disk, on SCSI target 1. An entry's `runs.model` and `runs.ram` override the
-	 * machine, as a snapshot made on another one needs.
+	 * on. src is a second disk, on SCSI target 1. A rebuilt disk is a new system, since a snapshot
+	 * checks a disk's size and not its blocks. An entry's `runs.model` and `runs.ram` override the
+	 * machine.
 	 */
 	const SYSTEMS = {
 		sunos413: { disk: 'disks/sunos413.hd', src: '', model: 'ss1', ram: 16 },
-		newsws: { disk: 'disks/news-workstation.hd', src: 'disks/news-workstation-src.hd', model: 'ss2', ram: 64 },
-		solaris21: { disk: 'solaris21/disks/solaris21.hd', src: '', model: 'ss1', ram: 32, nvram: 'solaris21/nvram/sun4_60/timekpr' }
+		newsws: { disk: 'disks/news-workstation.hd', src: 'disks/news-workstation-src.hd', model: 'ss1', ram: 16 },
+		newsws2: { disk: 'disks/news-workstation-2.hd', src: 'disks/news-workstation-src-2.hd', model: 'ss2', ram: 64 },
+		solaris21: { disk: 'solaris21/disks/solaris21.hd', src: '', model: 'ss2', ram: 64 }
 	};
 	/** Each model's boot PROM and the NVRAM it starts with. */
 	const MODELS = {
@@ -236,7 +238,7 @@
 			ram: Number(entry.runs?.ram ?? files.ram),
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url(model.prom),
-			nvram: url(('nvram' in files && files.nvram) || model.nvram),
+			nvram: url(model.nvram),
 			snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : ''
 		});
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
