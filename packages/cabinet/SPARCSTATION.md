@@ -329,8 +329,14 @@ a window ID plane at `0x600000`, two overlay planes, a z-buffer at `0xC00000`. W
 `/usr/kvm/sys/sun4c/OBJ`, and `xnews`, which draws on it in 24, 8 and 4 bits, with window IDs
 and z. The hard part is its graphics processor: the driver's message says `gpconfig` downloads
 `/usr/lib/gs.ucode` (547,634 bytes) into it, and `xnews` waits on it (`cg12_flush_gp`, the
-shared memory at `DRAM + 0xE0000`). What the processor is, and whether `xnews` asks it to draw
-or only to stay idle, is to read from `xnews` and the driver. No emulator has the board, and
+shared memory at `DRAM + 0xE0000`). The processor is a TI TMS320C3x DSP: `gs.ucode` is TI COFF
+(magic `0x0093`, sections `vectors`, `.exp_tbl`), and its symbols are a 3D pipeline: transforms,
+clip planes and clip lists (`SetClipPlanes`, `polygon_clip_zmax_xyzrgb`), lighting
+(`SetLight`, `APPLYLIGHTMODEL`), shaded lines (`XfShadeLineF3`), `SetZBuf`. That is what the
+z-buffer, the double buffering and the window IDs are for: a 3D accelerator, for XGL and PEX,
+with a frame buffer the host can also map. Whether `xnews` asks it to draw, or only waits for it
+and keeps it idle (then a stub that says idle is enough for a 24-bit desktop, and XGL needs a
+TMS320C30 core running the microcode), is to read from `xnews` and the driver. No emulator has the board, and
 there is no dump of its FCode PROM, so the PROM would be written here from the properties the
 driver reads. On the WebGPU side it is a 4-byte-a-pixel plane, with the window ID plane choosing
 24-bit or 8-bit and the overlay per pixel.
