@@ -7,11 +7,11 @@
 # /src/self-4.0, built with them, to /usr/local/self-4.0/Self.built.
 #
 # The work is in /home/build, removed at the end. A step whose result is already installed is
-# skipped, so a run that stopped can be run again. Logs end up in /usr/local/src/tools-logs.
+# skipped, so a run that stopped can be run again. The logs are in /usr/local/src/tools-logs,
+# on /usr, since SunOS's mv cannot move a directory from /home to there.
 
 B=/home/build
-L=$B/log
-LOGS=/usr/local/src/tools-logs
+L=/usr/local/src/tools-logs
 PATH=/usr/local/bin:/usr/ucb:/usr/bin:/bin:/usr/etc; export PATH
 mkdir -p $B $L
 
@@ -70,10 +70,15 @@ fi
 ls -l /usr/local/lib/libg++.a
 
 # Self's makefiles are GNU make's and call it as make. The working tree is the source copy;
-# bin/sun4 has the release's own build tools (lock_run, skipComments and the rest).
+# bin/sun4 has the release's own build tools (lock_run, skipComments and the rest). lock_run
+# runs each compile and hides its status from make, so only the Self file says it worked.
+# The X11 headers are OpenWindows', and the glue for Xlib, stat, termcap and the maths library
+# is built in objects/glue/sun4 before the VM links it. A tree a failed run left is kept.
 if [ ! -x /usr/local/self-4.0/Self.built ]; then
 	say "the Self 4.0 VM"
-	copy self-4.0 /src
+	[ -d $B/self-4.0 ] || copy self-4.0 /src
+	C_INCLUDE_PATH=/usr/openwin/include; CPLUS_INCLUDE_PATH=/usr/openwin/include
+	export C_INCLUDE_PATH CPLUS_INCLUDE_PATH
 	mkdir -p $B/gnubin
 	rm -f $B/gnubin/make
 	ln -s /usr/local/bin/gmake $B/gnubin/make
@@ -81,15 +86,19 @@ if [ ! -x /usr/local/self-4.0/Self.built ]; then
 	PATH=$B/gnubin:$B/self-4.0/bin/shell:$B/self-4.0/bin/sun4:$PATH; export PATH
 	cd $B/self-4.0/vm/sun4/generated
 	make lists > $L/self-lists.log 2>&1 || fail "Self lists" $L/self-lists.log
+	cd $B/self-4.0/objects/glue/sun4
+	make > $L/self-glue.log 2>&1 || fail "the Self glue" $L/self-glue.log
+	for g in stat termcap transcendental xlib; do
+		[ -f ${g}_glue.o ] || fail "the Self glue" $L/self-glue.log
+	done
 	cd $B/self-4.0/vm/sun4/optimized
 	make > $L/self-vm.log 2>&1 || fail "the Self VM" $L/self-vm.log
+	[ -x Self ] || fail "the Self VM" $L/self-vm.log
 	cp Self /usr/local/self-4.0/Self.built
 	rm -rf $B/self-4.0
 fi
 ls -l /usr/local/self-4.0/Self.built
 
-rm -rf $LOGS
-mv $L $LOGS
 rm -rf $B
 say "done"
 echo "MACHINE BUILD DONE"

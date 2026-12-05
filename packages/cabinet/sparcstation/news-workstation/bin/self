@@ -4,6 +4,7 @@
 # SELF_VM names another VM, such as the one make-tools.sh builds from /src/self-4.0.
 SELF=/usr/local/self-4.0/self
 PATH=$SELF:$PATH; export PATH
+LD_LIBRARY_PATH=/usr/openwin/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}; export LD_LIBRARY_PATH
 if [ -n "$SELF_VM" ]; then
 	exec "$SELF_VM" -s $SELF/Snapshot "$@"
 fi
