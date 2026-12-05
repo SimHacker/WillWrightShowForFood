@@ -20,10 +20,15 @@ export interface Sun4cModel {
 	pmegMask: number;
 	/** CPU clock in Hz. */
 	clock: number;
+	/**
+	 * The IDPROM machine types this model's PROM takes, the first being the one a repaired IDPROM
+	 * gets: 0x51 the SS1 and 0x52 the SS1+, which share a PROM; 0x55 the SS2.
+	 */
+	machineTypes: number[];
 }
 
-export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000 };
-export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000 };
+export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000, machineTypes: [0x51, 0x52] };
+export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000, machineTypes: [0x55] };
 
 export interface Sun4cOptions {
 	model?: Sun4cModel;
@@ -943,15 +948,17 @@ export class Sun4c implements SparcBus {
 	/**
 	 * A blank IDPROM reads as format 0xff, serial 16777215, Ethernet ff:ff:ff:ff:ff:ff and hostid
 	 * ffffffff, and the PROM says the IDPROM contents are invalid. A SPARCstation 1's is format 1,
-	 * type 0x51, Ethernet 8:0:20:0:0:1 and hostid 51000001. One that already has format 1 is left
-	 * as it was.
+	 * type 0x51, Ethernet 8:0:20:0:0:1 and hostid 51000001; an SS2's is type 0x55 and hostid
+	 * 55000001. One that already has format 1 and a type this model's PROM takes is left as it was;
+	 * another model's, an SS1's NVRAM in an SS2, is written for this one.
 	 */
 	repairIdprom(): void {
 		const at = 0x7d8;
-		if (this.nvram[at] === 0x01) return;
+		const type = this.model.machineTypes[0]!;
+		if (this.nvram[at] === 0x01 && this.model.machineTypes.includes(this.nvram[at + 1]!)) return;
 		const date = Math.floor(Date.UTC(1992, 0, 1) / 1000);
 		const body = [
-			0x01, 0x51, 0x08, 0x00, 0x20, 0x00, 0x00, 0x01,
+			0x01, type, 0x08, 0x00, 0x20, 0x00, 0x00, 0x01,
 			(date >>> 24) & 0xff, (date >>> 16) & 0xff, (date >>> 8) & 0xff, date & 0xff,
 			0x00, 0x00, 0x01,
 		];

@@ -2,7 +2,7 @@
 // Runs the sun4c emulator from the boot PROM, with ttya on stdout and stdin.
 //
 //   node scripts/sparc-prom.mjs [--seconds N] [--trace FILE] [--trace-from N] [--trace-count N]
-//                               [--type TEXT] [--rom PATH] [--nvram PATH] [--ram MB]
+//                               [--model ss1|ss2] [--type TEXT] [--rom PATH] [--nvram PATH] [--ram MB]
 //                               [--hd PATH|none] [--hd-write] [--hd1 PATH] [--hd1-write] [--scsi-log]
 //                               [--when PATTERN TEXT]... [--done PATTERN] [--dis ADDR:N] [--tail N --tail-from S]
 //                               [--fb bwtwo|cgthree|bwtwo,cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
@@ -25,7 +25,7 @@ import { crc32, deflateSync } from "node:zlib";
 import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js";
 import { Cgthree, CG3_WIDTH } from "../dist/sparc/cgthree.js";
 import { CONTROL, SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "../dist/sparc/sunkbd.js";
-import { Sun4c, SS1 } from "../dist/sparc/sun4c.js";
+import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
 import { disasm } from "../dist/sparc/disasm.js";
@@ -36,7 +36,10 @@ const opt = (name, dflt) => {
 	return i >= 0 ? args[i + 1] : dflt;
 };
 const W = process.env.SPARC_WORK ?? join(homedir(), "GroundUp/git/sparcstation");
-const romPath = opt("--rom", join(W, "roms/sun4_300/ss1v29.rom"));
+// --model ss2 is the SPARCstation 2, with its own PROM unless --rom names one.
+const model = { ss1: SS1, ss2: SS2 }[opt("--model", "ss1")];
+if (!model) throw new Error(`unknown --model ${opt("--model")}`);
+const romPath = opt("--rom", join(W, model === SS2 ? "roms/sun4_300/ss2-29.rom" : "roms/sun4_300/ss1v29.rom"));
 const nvPath = opt("--nvram", join(W, "nvram/sun4_60/timekpr"));
 const seconds = Number(opt("--seconds", "30"));
 const traceFile = opt("--trace", null);
@@ -123,7 +126,7 @@ const kbd = args.includes("--kbd") ? new SunKeyboard() : null;
 const mouse = kbd ? new SunMouse() : null;
 
 const m = new Sun4c({
-	model: SS1,
+	model,
 	rom: readFileSync(romPath),
 	nvram: existsSync(nvPath) ? readFileSync(nvPath) : undefined,
 	ramMB: Number(opt("--ram", "16")),

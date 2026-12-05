@@ -258,6 +258,17 @@ install SunOS on. The SS2's configuration differs from the SS1's only in the clo
 mask (16), the PMEG mask (256), the cache line (32 bytes) and the PROM, so what stops it is in
 one of those or in what its PROM expects of the devices. No one has written down which.
 
+**Ours boots SunOS on an SS2** (5 December 2026). `sparc-prom.mjs --model ss2 --ram 64` with
+the SS2's OpenBoot 2.9 (`roms/sun4_300/ss2-29.rom`) and the NeWS workstation's disk: the PROM
+tests and clears all 64 MB, `b sd()` boots, the kernel says `cpu = SUNW,Sun 4/75` and
+`mem = 65536K`, and the console reaches `login:` at 170 emulated seconds, 19 s of wall time. The
+IDPROM needed the SS2's machine type, 0x55; an SS1's NVRAM in an SS2 is rewritten for it. One
+power-on self-test still fails, "INTR (f3000000) Interrupt Level 14 Failure", the test of the
+level-14 counter-timer's interrupt; the PROM says so and boots anyway. With 256 PMEGs it maps all
+64 MB at once, where the SS1 maps 32, and that is the difference for big working sets: HyperLook
+on NeWS paged and stole PMEGs on the SS1, and Self 4.0 asks for 32 MB or more. The SS1 takes 64 MB too (`--ram 64`, the PROM tests it and
+boots), but still maps only 32.
+
 **For NeWS, the sun4c is the machine to build.** The systems with X11/NeWS are SunOS 4.1.x with
 OpenWindows 2 and 3, and Solaris 2.0 to 2.2. The SS2 runs all of them. Among the sun4m machines,
 the SS5 needs SunOS 4.1.4 and a Solaris release with no NeWS in it; the SS10 runs SunOS 4.1.3
