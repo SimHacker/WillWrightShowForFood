@@ -633,6 +633,15 @@ Built, in `apps/ties`:
   stops at fixed and random places (`SEED`), clicks Next Page in the Help Viewer, and has the
   Exit notice warp the pointer onto Cancel and back. L1-A sends Stop with A. Full screen is the
   screen and its bar.
+  "Screen in its own window" moves the screen into a window of its own
+  ([node-window.js](../../apps/ties/src/lib/node-window.js)), to drag to another monitor and fill
+  it there, and "Back to the page", or closing that window, brings it back; the page keeps its
+  toolbar and outline. Each place makes a new canvas and hands it to the worker with `view`,
+  and the place left sends `unview`; with no view the worker draws nothing. The window has its
+  own Pointer lock, Full screen and L1-A, since each needs a click in that window; its keys are
+  all the Sun's but Command and Option ones; the picture keeps its shape in a window of another
+  shape, and the pointer's mapping allows for the bars beside it. The speaker plays while either
+  the page or the window is in sight.
 - **Start from a saved machine.** An entry's `runs.snapshot` is a zip under `snaps/` in the pack directory,
   fetched whole and loaded after the machine is built, so the screen comes up where the
   snapshot was taken. `snaps/sunos413-openwin.zip` is SunOS 4.1.3 at the OpenWindows 3 desktop,

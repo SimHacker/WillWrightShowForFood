@@ -13,9 +13,17 @@
 	 * next move brings the cursor back under the browser's. Locked, motion is relative, so a warp
 	 * and the cursor are the same thing. Keys go to the Type 5 keyboard while the screen is
 	 * focused, the pointer is locked, or nothing else on the page is taking them.
+	 *
+	 * The screen can go into a window of its own (node-window.js), which can be dragged to another
+	 * monitor and go full screen there, and come back. Each place makes a new canvas and hands it
+	 * to the worker as the screen's view. Pointer lock, full screen, the focus and the keys belong
+	 * to the document the screen is in, so everything here asks `view.doc`, not the page's; the
+	 * window has its own bar for them, since each needs a click in that window.
 	 */
+	import { getAllContexts, untrack } from 'svelte';
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
 	import { hushWhenHidden } from '../hidden-hush.js';
+	import { openNodeWindow } from '../node-window.js';
 	import MachineToolbar from '../MachineToolbar.svelte';
 	import Outline from '../Outline.svelte';
 	import { OutlineOrder } from '../outline-order.svelte.js';
@@ -45,12 +53,16 @@
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
 	const fbName = $derived(/** @type {keyof typeof FCODE} */ (entry.runs?.fb === 'bwtwo' ? 'bwtwo' : 'cgthree'));
 
-	/** @type {HTMLCanvasElement | null} */
-	let canvas = null;
-	/** @type {HTMLElement | null} */
-	let stage = $state(null);
+	/** Where the screen is shown now: its canvas, that canvas's document and window, and the view's id in the worker. @type {{ canvas: HTMLCanvasElement, doc: Document, win: Window, id: number } | null} */
+	let view = null;
+	let viewSeq = 0;
+	/** The screen's own window, while it is in one. @type {import('../node-window.js').NodeWindow | null} */
+	let screenWin = $state(null);
+	const contexts = getAllContexts();
 	/** @type {Worker | null} */
 	let worker = null;
+	/** Messages for a worker not started yet: a view can come before it. @type {[any, Transferable[]][]} */
+	let pending = [];
 	let phase = $state('Starting');
 	let error = $state('');
 	let tty = $state('');
@@ -88,8 +100,8 @@
 	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/];
 	const bar = toolbar('sparc');
 
-	/** @param {any} msg */
-	const send = (msg) => worker?.postMessage(msg);
+	/** @param {any} msg @param {Transferable[]} [transfer] */
+	const send = (msg, transfer = []) => (worker ? worker.postMessage(msg, transfer) : pending.push([msg, transfer]));
 
 	let snapSeq = 0;
 	/** @type {((msg: any) => void) | null} */
@@ -122,22 +134,22 @@
 		send({ type: 'restore', bytes });
 	}
 
+	const lockedIn = () => !!view && view.doc.pointerLockElement === view.canvas;
+
 	function syncLock() {
-		const on = !!canvas && document.pointerLockElement === canvas;
+		const on = lockedIn();
 		locked = on;
 		if (on) wantLock = false;
 	}
 
 	function syncFull() {
-		full = document.fullscreenElement === stage;
+		full = !!view && !!view.doc.fullscreenElement && view.doc.fullscreenElement === view.canvas.closest('.stage');
 	}
 
-	/** The machine for this canvas: the worker, started on the entry's system. @param {HTMLCanvasElement} el */
-	function machine(el) {
-		canvas = el;
+	/** The machine: the worker, started on the entry's system. Its screen comes and goes with `screenView`. */
+	function machine() {
 		const files = SYSTEMS[system] ?? SYSTEMS.sunos413;
 		const url = (/** @type {string} */ path) => new URL(`/packs/sparc/${path}`, location.href).href;
-		const off = el.transferControlToOffscreen();
 		const w = new Worker(new URL('../sparc-worker.js', import.meta.url), { type: 'module' });
 		worker = w;
 		w.onmessage = (e) => {
@@ -149,7 +161,7 @@
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') tracking = true;
 			else if (msg.type === 'warp') {
-				if (document.pointerLockElement === canvas) return;
+				if (lockedIn()) return;
 				wantLock = true;
 				clearTimeout(wantTimer);
 				wantTimer = setTimeout(() => (wantLock = false), 8000);
@@ -159,43 +171,116 @@
 				done(msg);
 			}
 		};
-		w.postMessage(
-			{
-				type: 'start',
-				system,
-				fb: fbName,
-				ram: files.ram,
-				disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
-				prom: url('roms/sun4_300/ss1v29.rom'),
-				nvram: url(files.nvram),
-				fcode: url(FCODE[fbName]),
-				snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : '',
-				canvas: off
-			},
-			[off]
-		);
+		w.postMessage({
+			type: 'start',
+			system,
+			fb: fbName,
+			ram: files.ram,
+			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
+			prom: url('roms/sun4_300/ss1v29.rom'),
+			nvram: url(files.nvram),
+			fcode: url(FCODE[fbName]),
+			snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : ''
+		});
+		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
+		pending = [];
 		const onHide = () => {
 			if (document.visibilityState === 'hidden') send({ type: 'flush' });
 		};
 		document.addEventListener('visibilitychange', onHide);
-		document.addEventListener('pointerlockchange', syncLock);
-		document.addEventListener('fullscreenchange', syncFull);
 		return () => {
 			clearTimeout(wantTimer);
 			document.removeEventListener('visibilitychange', onHide);
-			document.removeEventListener('pointerlockchange', syncLock);
-			document.removeEventListener('fullscreenchange', syncFull);
+			screenWin?.close();
 			send({ type: 'flush' });
 			w.terminate();
 			worker = null;
-			canvas = null;
 		};
 	}
 
-	const focused = () => screenOn || locked || document.activeElement === canvas;
+	/**
+	 * The screen shown on this canvas, in the page or in the screen's window: handed to the worker,
+	 * and that document's pointer lock, full screen and visibility followed, and in a window of its
+	 * own its keys.
+	 * @param {HTMLCanvasElement} el
+	 */
+	function screenView(el) {
+		return untrack(() => {
+			const doc = el.ownerDocument;
+			const win = /** @type {Window} */ (doc.defaultView);
+			const own = doc !== document;
+			const id = ++viewSeq;
+			const off = el.transferControlToOffscreen();
+			view = { canvas: el, doc, win, id };
+			send({ type: 'view', slot: 0, id, canvas: off }, [off]);
+			syncLock();
+			syncFull();
+			const keyDown = (/** @type {KeyboardEvent} */ e) => ownKey(e, true);
+			const keyUp = (/** @type {KeyboardEvent} */ e) => ownKey(e, false);
+			const seen = () => speaker?.sync();
+			doc.addEventListener('pointerlockchange', syncLock);
+			doc.addEventListener('fullscreenchange', syncFull);
+			doc.addEventListener('visibilitychange', seen);
+			if (own) {
+				win.addEventListener('keydown', keyDown);
+				win.addEventListener('keyup', keyUp);
+				win.addEventListener('blur', letGo);
+				el.focus();
+			}
+			seen();
+			return () => {
+				send({ type: 'unview', slot: 0, id });
+				doc.removeEventListener('pointerlockchange', syncLock);
+				doc.removeEventListener('fullscreenchange', syncFull);
+				doc.removeEventListener('visibilitychange', seen);
+				win.removeEventListener('keydown', keyDown);
+				win.removeEventListener('keyup', keyUp);
+				win.removeEventListener('blur', letGo);
+				if (view?.id !== id) return;
+				letGo();
+				view = null;
+				screenOn = false;
+				syncLock();
+				syncFull();
+				seen();
+			};
+		});
+	}
+
+	/** Buttons and keys up: the screen lost the focus, or went somewhere else. */
+	function letGo() {
+		releasePointer();
+		send({ type: 'allUp' });
+	}
+
+	/** Into a window of its own, which can go to another monitor and full screen; or to it, if it is there. */
+	function screenOut() {
+		if (screenWin) {
+			screenWin.focus();
+			return;
+		}
+		screenWin = openNodeWindow({
+			name: `sparc-screen-${entry.id}`,
+			title: `${entry.title || 'The SPARCstation'}: the screen`,
+			content: screenOwn,
+			context: contexts,
+			width: 1152,
+			height: 940,
+			onclose: (why) => {
+				if (why === 'closed') screenWin = null;
+			}
+		});
+	}
+
+	function screenBack() {
+		screenWin?.close();
+		screenWin = null;
+	}
+
+	const focused = () => screenOn || locked || (!!view && view.doc.activeElement === view.canvas);
 
 	/** The speaker. Browsers allow it only after a click or a key, so the first of those opens it. */
-	let speaker = /** @type {{ ctx: AudioContext, out: AudioNode, next: number } | null} */ (null);
+	let speaker = /** @type {{ ctx: AudioContext, out: AudioNode, next: number, sync: () => void } | null} */ (null);
 
 	function openSpeaker() {
 		if (speaker) {
@@ -207,9 +292,9 @@
 		const gain = ctx.createGain();
 		gain.gain.value = 0.6;
 		gain.connect(ctx.destination);
-		hushWhenHidden(ctx);
+		const sync = hushWhenHidden(ctx, () => !document.hidden || (!!view && !view.doc.hidden));
 		if (ctx.state === 'suspended') ctx.resume();
-		speaker = { ctx, out: gain, next: 0 };
+		speaker = { ctx, out: gain, next: 0, sync };
 	}
 
 	/** Queue one burst of μ-law samples the codec produced. Drop it if playback is already ahead. */
@@ -247,26 +332,29 @@
 		held = 0;
 	}
 
-	/** Frame-buffer pixels of a client point over the canvas. @param {MouseEvent} e */
+	/**
+	 * Frame-buffer pixels of a client point over the canvas. The picture keeps its shape inside
+	 * the canvas's box (object-fit: contain), so in a window of another shape it has bars beside it.
+	 * @param {MouseEvent} e
+	 */
 	function fbPoint(e) {
-		if (!canvas) return null;
+		if (!view) return null;
+		const { canvas } = view;
 		const rect = canvas.getBoundingClientRect();
 		if (!rect.width || !rect.height) return null;
-		return {
-			x: ((e.clientX - rect.left) * canvas.width) / rect.width,
-			y: ((e.clientY - rect.top) * canvas.height) / rect.height,
-			sx: canvas.width / rect.width,
-			sy: canvas.height / rect.height
-		};
+		const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+		const left = rect.left + (rect.width - canvas.width * scale) / 2;
+		const top = rect.top + (rect.height - canvas.height * scale) / 2;
+		return { x: (e.clientX - left) / scale, y: (e.clientY - top) / scale, s: 1 / scale };
 	}
 
 	/** Locked, the browser's motion scaled to the frame buffer; unlocked, where its cursor is. @param {MouseEvent} e */
 	function place(e) {
 		const p = fbPoint(e);
 		if (!p) return;
-		if (document.pointerLockElement === canvas) {
-			const dx = Math.round(e.movementX * p.sx);
-			const dy = Math.round(e.movementY * p.sy);
+		if (lockedIn()) {
+			const dx = Math.round(e.movementX * p.s);
+			const dy = Math.round(e.movementY * p.s);
 			if (dx || dy) send({ type: 'mouse', dx, dy });
 		} else {
 			send({ type: 'moveTo', x: Math.round(p.x), y: Math.round(p.y) });
@@ -277,7 +365,7 @@
 	function down(e) {
 		e.preventDefault();
 		openSpeaker();
-		canvas?.focus();
+		view?.canvas.focus();
 		place(e);
 		press(sunButton(e.button), true);
 	}
@@ -298,8 +386,9 @@
 		send({ type: 'key', code, down: isDown });
 	}
 
-	/** A key with nothing else taking it goes to the Type 5 keyboard. @param {KeyboardEvent} e @param {boolean} isDown */
+	/** A key with nothing else taking it goes to the Type 5 keyboard, while the screen is on the page. @param {KeyboardEvent} e @param {boolean} isDown */
 	function onwindowkey(e, isDown) {
+		if (view?.doc !== document) return;
 		const t = e.target;
 		if (t instanceof HTMLElement) {
 			const tag = t.tagName;
@@ -311,9 +400,22 @@
 		key(e, isDown);
 	}
 
+	/**
+	 * In the screen's own window every key is the Sun's, but Command and Option ones, which stay
+	 * the browser's. Not instanceof: the window's elements and events are its own realm's.
+	 * @param {KeyboardEvent} e @param {boolean} isDown
+	 */
+	function ownKey(e, isDown) {
+		const t = /** @type {HTMLElement | null} */ (e.target);
+		const tag = t?.tagName;
+		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t?.isContentEditable) return;
+		if (e.metaKey || e.altKey) return;
+		key(e, isDown);
+	}
+
 	/** L1-A: Stop held with A, the abort to the PROM's monitor. */
 	function stopA() {
-		canvas?.focus();
+		view?.canvas.focus();
 		for (const [code, isDown] of [
 			[0x01, true],
 			[0x4d, true],
@@ -330,10 +432,18 @@
 		send({ type: 'speed', rate: s.rate, auto: s.auto });
 	}
 
+	/** The screen is in its own window and this click was not: that window has to be clicked, so it comes forward. */
+	function elsewhere() {
+		if (!view || view.doc === document || view.doc.hasFocus()) return false;
+		view.win.focus();
+		return true;
+	}
+
 	async function toggleLock() {
-		if (!canvas) return;
-		if (document.pointerLockElement === canvas) {
-			document.exitPointerLock();
+		if (!view || elsewhere()) return;
+		const { canvas, doc } = view;
+		if (doc.pointerLockElement === canvas) {
+			doc.exitPointerLock();
 			return;
 		}
 		canvas.focus();
@@ -345,12 +455,14 @@
 	}
 
 	async function toggleFull() {
-		if (document.fullscreenElement) {
-			await document.exitFullscreen();
+		if (!view || elsewhere()) return;
+		const { canvas, doc } = view;
+		if (doc.fullscreenElement) {
+			await doc.exitFullscreen();
 			return;
 		}
 		try {
-			await stage?.requestFullscreen();
+			await canvas.closest('.stage')?.requestFullscreen();
 		} catch {
 			/* The browser declined. */
 		}
@@ -374,6 +486,7 @@
 		const off = [
 			bar.offer('pointer-lock', 'Pointer lock', lockButton, 'control', ['sparc-screen']),
 			bar.offer('fullscreen', 'Full screen', fullButton, 'control', ['sparc-screen']),
+			bar.offer('screen-window', 'The screen in its own window', windowButton, 'control', ['sparc-screen']),
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
@@ -453,10 +566,46 @@
 	</p>
 {/snippet}
 
-<div class="sparc">
-	<div class="stage" bind:this={stage}>
+{#snippet windowButton()}
+	<button
+		type="button"
+		title={screenWin ? 'Bring the screen back into the page' : 'The screen in a window of its own, to drag to another monitor and fill it'}
+		onmousedown={(e) => e.preventDefault()}
+		onclick={() => (screenWin ? screenBack() : screenOut())}
+	>
+		<span class="labels"><span class={{ shown: !!screenWin }}>Screen back to the page</span><span class={{ shown: !screenWin }}>Screen in its own window</span></span>
+	</button>
+{/snippet}
+
+{#snippet status()}
+	<p class="status">
+		{#if error}
+			{error}
+		{:else if phase}
+			{phase}…
+		{:else if screenWin}
+			The screen is in its own window.
+		{:else if !focused()}
+			Click the screen, or just type. That opens the speaker.
+		{:else if stats}
+			{stats.seconds.toFixed(0)} s on the machine, {stats.speed.toFixed(1)}× an SS1
+		{/if}
+	</p>
+{/snippet}
+
+<!-- The screen, on the page (own false) or filling its own window (own true). -->
+{#snippet screen(/** @type {boolean} */ own)}
+	<div class={['stage', { own }]}>
+		{#if own}
+			<div class="fsbar">
+				{@render lockButton()}
+				{@render fullButton()}
+				{@render stopButton()}
+				<button type="button" title="Put the screen back in the page, and close this window" onmousedown={(e) => e.preventDefault()} onclick={screenBack}>Back to the page</button>
+			</div>
+		{/if}
 		<canvas
-			{@attach machine}
+			{@attach screenView}
 			class={{ hide: locked || tracking }}
 			width="1152"
 			height="900"
@@ -472,36 +621,45 @@
 			onfocus={() => (screenOn = true)}
 			onblur={() => {
 				screenOn = false;
-				if (document.pointerLockElement === canvas) return;
-				releasePointer();
-				send({ type: 'allUp' });
+				if (lockedIn()) return;
+				letGo();
 			}}
 		></canvas>
-		<p class="status">
-			{#if error}
-				{error}
-			{:else if phase}
-				{phase}…
-			{:else if !focused()}
-				Click the screen, or just type. That opens the speaker.
-			{:else if stats}
-				{stats.seconds.toFixed(0)} s on the machine, {stats.speed.toFixed(1)}× an SS1
+		{#if !own}
+			{@render status()}
+			{#if full}
+				<div class="fsbar">
+					{@render lockButton()}
+					{@render fullButton()}
+					{@render stopButton()}
+				</div>
 			{/if}
-		</p>
-		{#if full}
-			<div class="fsbar">
-				{@render lockButton()}
-				{@render fullButton()}
-				{@render stopButton()}
-			</div>
 		{/if}
 	</div>
+{/snippet}
+
+{#snippet screenOwn()}
+	{@render screen(true)}
+{/snippet}
+
+<div class="sparc" {@attach machine}>
+	{#if screenWin}
+		<div class="stage away">
+			<p class="row">
+				<button type="button" onclick={screenOut}>Show the screen's window</button>
+				<button type="button" onclick={screenBack}>Bring the screen back here</button>
+			</p>
+			{@render status()}
+		</div>
+	{:else}
+		{@render screen(false)}
+	{/if}
 	<MachineToolbar {bar} label="The SPARCstation's toolbar" />
 	<div class="outline" aria-label="The SPARCstation's outline">
 		{#each order as key (key)}
 			{#if key === 'sparc-screen'}
 				<Outline id="sparc-screen" move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
-					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /></p>
+					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /><Pinnable {bar} id="screen-window" /></p>
 					<p class="note">{lockTitle}</p>
 					<p class="note">
 						Keys go to the Type 5 keyboard while the screen is focused, the pointer is locked, or nothing else is taking them. Delete is the Sun Delete key. The speaker opens on the first click or key.
@@ -518,12 +676,12 @@
 					<p class="note">Host ID 51000001. Ethernet address 8:0:20:0:0:1. The clock is this computer's time.</p>
 				</Outline>
 			{:else if key === 'sparc-snaps'}
-				<Outline id="sparc-snaps" move={moveNode} title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">
+				<Outline id="sparc-snaps" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">
 					<SnapshotsPanel cartridge="sparc-{system}" label={entry.title || 'the SPARCstation'} suggest={entry.id} live={!!stats} take={takeSnap} put={putSnap} unit="cycles" />
 					<p class="note">A snapshot is this SPARCstation, on the same disk.</p>
 				</Outline>
 			{:else if key === 'sparc-serial'}
-				<Outline id="sparc-serial" move={moveNode} title="Serial port A" hint="What the machine prints on ttya, beside the screen" summary={tty ? 'text' : 'quiet'}>
+				<Outline id="sparc-serial" move={moveNode} detach title="Serial port A" hint="What the machine prints on ttya, beside the screen" summary={tty ? 'text' : 'quiet'}>
 					<pre>{tty}</pre>
 				</Outline>
 			{:else if key === 'sparc-prefs'}
@@ -535,7 +693,7 @@
 			{:else}
 				{@const guide = guides.find((g) => g.id === key)}
 				{#if guide}
-					<Outline id={guide.id} move={moveNode} title={guide.title} hint={guide.hint} summary={guide.at === entry.guide ? 'this page' : ''} opened={guide.at === entry.guide}>
+					<Outline id={guide.id} move={moveNode} detach title={guide.title} hint={guide.hint} summary={guide.at === entry.guide ? 'this page' : ''} opened={guide.at === entry.guide}>
 						<GuideDoc at={guide.at} />
 					</Outline>
 				{/if}
@@ -567,6 +725,24 @@
 		width: 100%;
 		height: auto;
 		object-fit: contain;
+	}
+	/* Its own window: the bar, and the screen as big as the window lets it be, in its shape. */
+	.stage.own {
+		box-sizing: border-box;
+		height: 100vh;
+		padding: 0.3rem;
+		background: #111;
+		color: #ddd;
+	}
+	.stage.own canvas {
+		flex: 1;
+		min-height: 0;
+		height: 100%;
+		aspect-ratio: auto;
+		object-fit: contain;
+	}
+	.stage.away {
+		padding: 0.5rem 0;
 	}
 	canvas {
 		width: 100%;

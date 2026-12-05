@@ -265,8 +265,16 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   column, a pinned panel could become an outline node of its own at the top, a clone of its
   home with a close box, reordered by its grip like any node; the toolbar keeps the row of
   controls. The viewer is the first node made this way.
-- **A node in a window of its own** (Don, 5 December 2026; thought through, not built). The
-  base for moving the SPARCstation's screens out of the page and back, and later the 340's.
+- **A node in a window of its own** (Don, 5 December 2026). The base for moving the
+  SPARCstation's screens out of the page and back, and later the 340's.
+  - Built: `node-window.js` (open, copy the styles, mount, close, keep the place),
+    `NodeWindowHost.svelte`, and `Outline`'s `detach` with the proxy row, which after a reload
+    says the node was in a window and offers to open it again. On the SPARCstation page the
+    guides, Snapshots and Serial port A have the ⧉, and the screen goes to its own window from
+    "Screen in its own window" (SPARCSTATION.md, "The keyboard and mouse"). Checked headless
+    with Playwright: the screen out, drawn, keys and clicks from it, full screen in it, back by
+    its button and by its close box; the serial port and a guide out and back. Not built: the
+    hidden row, the Window Management API, the drag off the page.
   A ⧉ on the row opens a tab or a window from the page (`window.open` without `noopener`:
   the same origin and the same program), and the node's content moves there. It is unmounted
   here and mounted there with Svelte's `mount` into the window's body, given the node's

@@ -1,5 +1,6 @@
 <script>
-	import { getContext, setContext, untrack } from 'svelte';
+	import { getAllContexts, getContext, setContext, untrack } from 'svelte';
+	import { openNodeWindow } from './node-window.js';
 	import { reveal } from './outline-reveal.svelte.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
@@ -11,13 +12,17 @@
 	 * the person has opened or closed it. `move` lets the person reorder nodes: drag the grip onto
 	 * another node's row to put this one there, or Alt+Up and Alt+Down on the title. `pin` names
 	 * the panel this node's content is offered to the toolbar as: its row gets the 📌 (or ⏏️).
+	 * `detach` gives the row a ⧉ that moves the content into a window of its own (node-window.js)
+	 * and back; the row stays as its proxy. Only content that uses its own document, not the
+	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own").
 	 */
 	/** @typedef {import('svelte').Snippet} Snippet */
-	/** @type {{ id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, children: Snippet }} */
-	let { id, title, hint = '', summary, actions, end, resize = false, open = $bindable(), opened = false, move, pin, children } = $props();
+	/** @type {{ id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
+	let { id, title, hint = '', summary, actions, end, resize = false, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
+	const contexts = getAllContexts();
 	const pinned = $derived(!!pin && pin.bar.has(pin.id));
 	const pinLabel = $derived(pin ? (pin.bar.controls.get(pin.id)?.label ?? title) : '');
 
@@ -32,10 +37,14 @@
 	if (open === undefined) open = typeof kept?.open === 'boolean' ? kept.open : untrack(() => opened);
 	/** The content's height in pixels when dragged; null takes what the content needs. */
 	let height = $state(/** @type {number | null} */ (typeof kept?.height === 'number' ? kept.height : null));
+	/** The content is in its own window, or was when the page last went (a window opens only on a click). */
+	let outside = $state(untrack(() => detach) && kept?.outside === true);
+	/** @type {import('./node-window.js').NodeWindow | null} */
+	let away = $state(null);
 
 	function save() {
 		try {
-			globalThis.localStorage?.setItem(key(), JSON.stringify({ open, height }));
+			globalThis.localStorage?.setItem(key(), JSON.stringify({ open, height, outside }));
 		} catch {
 			/* Storage full or forbidden: the outline forgets. */
 		}
@@ -52,6 +61,40 @@
 	function toggle() {
 		open = !open;
 		save();
+	}
+
+	/** Into a window of its own, or to it if it is there. */
+	function popOut() {
+		if (away) {
+			away.focus();
+			return;
+		}
+		const handle = openNodeWindow({
+			name: `outline-${id}`,
+			title,
+			content: windowBody,
+			context: contexts,
+			width: Math.max(480, Math.round(body?.getBoundingClientRect().width ?? 640)),
+			height: 600,
+			onclose: (why) => {
+				away = null;
+				if (why === 'page') return;
+				outside = false;
+				save();
+			}
+		});
+		if (!handle) return;
+		away = handle;
+		outside = true;
+		save();
+	}
+
+	/** Back into the outline, from its window or from having been in one. */
+	function bringBack() {
+		outside = false;
+		save();
+		away?.close();
+		away = null;
 	}
 
 	const DRAG = 'text/x-outline-node';
@@ -106,7 +149,9 @@
 		class={['head', { over }]}
 		role="presentation"
 		onclick={(e) => {
-			if (!(e.target instanceof Element) || e.target.closest('button, a, input, select, textarea, label, .grip')) return;
+			// Not instanceof Element: in a window of its own, the elements are that window's.
+			const t = /** @type {Element | null} */ (e.target);
+			if (!t?.closest || t.closest('button, a, input, select, textarea, label, .grip')) return;
 			toggle();
 		}}
 		ondragover={(e) => {
@@ -157,6 +202,15 @@
 				onclick={() => pin.bar.toggle(pin.id)}>{pinned ? '⏏️' : '📌'}</button
 			>
 		{/if}
+		{#if detach}
+			<button
+				type="button"
+				class={['pin', 'detach', { outside }]}
+				aria-label={away ? `Show the window ${title} is in` : `Open ${title} in a window of its own`}
+				title={away ? `Show the window ${title} is in` : `Open ${title} in a window of its own, which can go to another monitor`}
+				onclick={popOut}>⧉</button
+			>
+		{/if}
 		{#if actions}<span class="actions">{@render actions()}</span>{/if}
 		{#if typeof summary === 'string'}
 			{#if summary}<span class="summary" title={summary}>{summary}</span>{/if}
@@ -165,7 +219,16 @@
 		{/if}
 		{#if end}<span class="end">{@render end()}</span>{/if}
 	</div>
-	{#if open}
+	{#if outside}
+		<p class="away">
+			{#if away}
+				In a window of its own. <button type="button" onclick={popOut}>Show it</button>
+			{:else}
+				It was in a window of its own. <button type="button" onclick={popOut}>Open it again</button>
+			{/if}
+			<button type="button" onclick={bringBack}>Bring it back here</button>
+		</p>
+	{:else if open}
 		<div class="body" class:sized={height !== null} bind:this={body} style:height={height !== null ? `${height}px` : null}>
 			{@render children()}
 		</div>
@@ -183,7 +246,26 @@
 	{/if}
 </section>
 
+{#snippet windowBody()}
+	<div class="window-body">
+		{@render children()}
+	</div>
+{/snippet}
+
 <style>
+	.away {
+		margin: 0.2rem 0 0.4rem 0.9rem;
+		opacity: 0.85;
+		font-family: system-ui, sans-serif;
+	}
+	.detach.outside {
+		opacity: 0.9;
+	}
+	.window-body {
+		box-sizing: border-box;
+		padding: 0.5rem 0.75rem;
+		font: 0.8rem ui-monospace, monospace;
+	}
 	.node {
 		border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
 	}

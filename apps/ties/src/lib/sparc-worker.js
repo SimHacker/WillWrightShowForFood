@@ -21,7 +21,13 @@
 // `disks` lists each disk with its SCSI target: 3 is the boot disk (sd0), 1 the NeWS
 // workstation's source disk (sd1). Each has its own cache and its own log.
 //
-// In: { type: 'start', system, fb, ram, disks: [{ id, url }], prom, nvram, fcode, snapshot, canvas }, { type: 'key', code,
+// The screen is drawn only while it has a view: a canvas the page hands over with `view`, in the
+// page or in a window of its own (node-window.js). A canvas cannot be taken back once handed
+// over, so each place the screen goes makes a new one and sends it with a new `id`; `unview`
+// with an older id is a place already left, and is ignored. A new view is drawn whole.
+//
+// In: { type: 'start', system, fb, ram, disks: [{ id, url }], prom, nvram, fcode, snapshot }, { type: 'view', slot, id,
+// canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, auto },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' }.
@@ -357,13 +363,23 @@ let fb = null;
 let disks = [];
 const kbd = new SunKeyboard();
 const mouse = new SunMouse();
-/** @type {OffscreenCanvasRenderingContext2D | null} */
+/** The screen's view, while it has one. @type {OffscreenCanvasRenderingContext2D | null} */
 let ctx = null;
-/** @type {ImageData | null} */
-let image = null;
-/** @type {Uint32Array | null} */
-let pixels = null;
+let viewId = -1;
+const image = new ImageData(WIDTH, HEIGHT);
+const pixels = new Uint32Array(image.data.buffer).fill(0xff000000);
 let palette = -1;
+
+/** @param {number} id @param {OffscreenCanvas} canvas */
+function view(id, canvas) {
+	ctx = canvas.getContext('2d');
+	viewId = id;
+	palette = -1;
+	if (!ctx) return;
+	ctx.putImageData(image, 0, 0);
+	fb?.dirty.fill(1);
+	draw();
+}
 
 let rate = Infinity;
 let auto = true;
@@ -419,7 +435,7 @@ function pumpPointer() {
 
 /** Copies the rows of video memory written since the last frame into the canvas. */
 function draw() {
-	if (!fb || !ctx || !image || !pixels) return;
+	if (!fb || !ctx) return;
 	const dirty = fb.dirty;
 	if (fb instanceof Cgthree && fb.dac.generation !== palette) {
 		palette = fb.dac.generation;
@@ -509,7 +525,7 @@ function loop() {
 	}
 }
 
-/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, fcode: string, snapshot?: string, canvas: OffscreenCanvas }} start */
+/** @param {{ system: string, fb: 'cgthree' | 'bwtwo', ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, fcode: string, snapshot?: string }} start */
 async function boot(start) {
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
 	const listed = [start.prom, start.nvram, start.fcode, ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);
@@ -541,12 +557,6 @@ async function boot(start) {
 	start.disks.forEach((d, i) => (scsi[d.id] = new ScsiDisk(/** @type {RangeDisk} */ (disks[i]))));
 	for (let id = 0; id < scsi.length; id++) scsi[id] ??= null;
 	fb = start.fb === 'bwtwo' ? new Bwtwo(fcode) : new Cgthree(fcode);
-	ctx = start.canvas.getContext('2d');
-	if (!ctx) throw new Error('No 2D context for the canvas.');
-	image = ctx.createImageData(WIDTH, HEIGHT);
-	pixels = new Uint32Array(image.data.buffer);
-	pixels.fill(0xff000000);
-	ctx.putImageData(image, 0, 0);
 	m = new Sun4c({
 		model: SS1,
 		rom: prom,
@@ -587,6 +597,14 @@ onmessage = (e) => {
 	switch (msg.type) {
 		case 'start':
 			boot(msg).catch((err) => post({ type: 'error', message: err instanceof Error ? err.message : String(err) }));
+			return;
+		case 'view':
+			view(msg.id, msg.canvas);
+			return;
+		case 'unview':
+			if (msg.id !== viewId) return;
+			ctx = null;
+			viewId = -1;
 			return;
 		case 'key':
 			touched();
