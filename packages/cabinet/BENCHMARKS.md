@@ -24,6 +24,7 @@ The real machines, for scale:
 | `node scripts/sparc-busy-bench.mjs` | the SPARCstation 1 starting OpenWindows, in Node ([sparc-busy.mjs](scripts/sparc-busy.mjs)) |
 | `node scripts/sparc-busy-chrome.mjs` | the same in headless Chrome, in a worker the ties dev server serves |
 | `node scripts/sparc-mix.mjs` | what the SPARCstation runs while OpenWindows starts: straight runs, hot code, mix |
+| `node scripts/sparc-lockstep.mjs` | compiled blocks against the interpreter, the same run side by side; prints the first difference |
 
 `korz-bench.mjs --record` appends a result to [bench-results/korz.jsonl](bench-results/korz.jsonl)
 with the commit, the Node version and the machine. `--check` compares a run with the last one
@@ -227,8 +228,9 @@ emulated seconds, and the `cmdtool` is up at 30.
 warm-up run, then each timed run from the snapshot again. It ends by hashing the cgthree's
 memory, the registers and the cycle count, so a change to the emulator can be checked to end in
 the same state; every run below ended in `eba4401e`. The multiple of an SS1 counts emulated
-cycles, the idle skip's included; "run" is the instructions executed, 620 million of the 840
-million cycles. Apple M4 Max, best of two timed runs, 5 December 2026.
+cycles, the idle skip's included; "run" counts the cycles instructions took (a load takes 2, a
+store 3), 620 million of the 840 million cycles, the rest being the idle skip. Apple M4 Max, best
+of two timed runs, 5 December 2026.
 
 | | Node 20.19 | Chrome 151 |
 |---|---:|---:|
@@ -248,6 +250,44 @@ of the instructions are in runs of 5 or fewer and 90% in runs of 14 or fewer. 53
 instructions ran; the hottest 1,000 cover 66% and the hottest 5,000 88%. The kernel's cache
 flush loop at `f8125e10`, a `subcc`, eight `sta` to ASI `0xd` (a cache flush, a no-op here) and a
 branch, is 6% of them. There were 2,378 window overflow and 2,029 underflow traps.
+
+### Compiled blocks, first try: right, and slower
+
+[compile.ts](src/sparc/compile.ts) compiles a block, the instructions from one address to the
+delay slot of the first control transfer, into a JavaScript function that does what the run
+loop's fast path does (SPARCSTATION.md, "Compiling SPARC code"). `sparc-lockstep.mjs` runs a
+compiled machine and an interpreted one side by side through the 42 seconds and compares the
+registers every 20,000 cycles and the RAM at the end: they agree, and every compiled run ends in
+`eba4401e`. Node 20.19, one timed run each, after the window-map change; `SPARC_HEAT` is how many
+times a start is seen before it is compiled:
+
+| | Wall time | Blocks | Cycles in blocks |
+|---|---:|---:|---:|
+| Interpreted | 4.86 s | | |
+| Heat 200 | 11.10 s | 23,415 | 86% |
+| Heat 2,000 | 7.17 s | 4,740 | 64% |
+| Heat 20,000 | 6.31 s | 733 | 40% |
+
+The blocks are slower than the interpreter, and the more of the run they take, the slower it is.
+A profile at heat 200 put 34% of the samples in the blocks, about 7.8 ns per cycle, no faster
+than interpreting; 41% in the run loop, which ran 13% of the cycles but dispatched and called
+every block; and 10% compiling. Of the 9,172 blocks in the table 15 emulated seconds in, V8 had
+optimized 1,948; 5,306 were baseline code and 1,842 still interpreted bytecode.
+`--always-sparkplug` and `--maglev` changed nothing. Thousands of small functions, each warm
+but none hot, are what V8 tiers worst, and a block averages five instructions, so the call
+costs about what it saves. The run loop is one function that is always hot.
+
+So the blocks are off by default (`cpu.compiled`; `SPARC_COMPILED=1` for the benchmark). Off,
+the dispatch costs nothing: 4.85 s with it and 4.85 s with it compiled out, the same session. The
+next shape is fewer and longer functions, so each is hot: a page of code as one function whose
+branches inside the page stay in it (SPARCSTATION.md).
+
+The first try's mistakes, for the next one. A block whose first load missed returned the state
+it was given, and the run loop entered it again forever; now a block that spends no cycles is
+treated as declined, so the loop cannot spin. Counting heat by hash slot rather than by start
+compiled whatever cold start was 32nd in a slot: 300,000 blocks and a gigabyte. And the
+interpreter writes `jmpl`'s return address to the `%g0` sink, which the hash includes, so a
+block writes the sink too.
 
 ## Not measured yet
 

@@ -541,9 +541,27 @@ In the order they are likely to pay:
    would share the browser's files with SunOS through a driver SunOS already has. A small client
    bridging the X selection would share the clipboard.
 
-## Compiling SPARC code (planned)
+## Compiling SPARC code (first try built, off)
 
-Not built. Busy work is what is left: starting OpenWindows runs at about 7.4× an SS1 (150 MIPS,
+**Where it is.** [compile.ts](src/sparc/compile.ts) is a first try, one function per block, and
+it agrees with the interpreter in lockstep through OpenWindows starting, but it is slower, so
+`cpu.compiled` is off ([BENCHMARKS.md](BENCHMARKS.md#compiled-blocks-first-try-right-and-slower)).
+What it does: a block runs from one address through the delay slot of its first control
+transfer, inside one page, keyed by physical word, supervisor bit and window; it checks its
+words when entered; a load or store that misses the data cache, or anything the run loop's fast
+path would hand to `step()`, ends it with the run loop's state; it calls the idle check where the
+run loop does; the run loop enters it only if all its cycles start before the run's limit. What
+was wrong is the shape: thousands of five-instruction functions that V8 mostly never optimizes,
+each paying a call. The next try is a **page as one function**: the compiled instructions of a
+physical page, entered at any of them through a `switch` on the word, with branches inside the
+page continuing in the function, so a loop never leaves it. Far fewer functions, each hot, and
+no dispatch for a branch that stays in the page. The window then cannot be in the key (a page's
+code runs in every window), so registers go through the window's row as the interpreter's do,
+or the page compiles once for each window it is hot in. The block rules above carry over:
+check each straight run's words when a branch reaches it, leave exactly on a miss, keep the
+limit and the idle check.
+
+The plan as written before the first try. Busy work is what is left: starting OpenWindows runs at about 7.4× an SS1 (150 MIPS,
 Node 20, M4 Max), and 67% of its samples are in the dispatch loop, decoding and switching on
 every instruction every time it runs ([BENCHMARKS.md](BENCHMARKS.md#openwindows-starting)). A
 block compiler removes that, as it did on the PDP-7, where UNIX went from 11 ns an instruction

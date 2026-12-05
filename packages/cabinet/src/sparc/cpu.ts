@@ -8,6 +8,8 @@
 // fails an access sets the CPU's mae flag (memory access exception), and the instruction
 // then traps.
 
+import { compileBlock, type BlockContext, type BlockCpu, type BlockFn } from "./compile.js";
+
 export interface SparcBus {
 	read(asi: number, addr: number, mask: number): number;
 	write(asi: number, addr: number, data: number, mask: number): void;
@@ -59,6 +61,8 @@ const NX = 0x01;
 
 const MASK8 = [0xff000000 | 0, 0x00ff0000, 0x0000ff00, 0x000000ff];
 const MASK16 = [0xffff0000 | 0, 0, 0x0000ffff, 0];
+/** Entries in the compiled-block table, which is direct-mapped. */
+const BLOCKS = 65536;
 
 // The extra cycles MAME charges for each load and store, indexed by op3.
 const LDST_CYCLES = [1, 1, 1, 2, 2, 2, 2, 3, 0, 1, 1, 0, 0, 3, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 0, 1, 1, 0, 0, 3, 0, 0];
@@ -199,8 +203,36 @@ export class Sparc {
 	 * Each window's maps, by CWP: reads, where `%g0` is a slot always 0, and writes, where it is
 	 * the sink. Rows past `nwindows` are all 0, for a CWP no window has. A window change takes a row.
 	 */
-	private readonly rrRows: Int32Array[];
-	private readonly rwRows: Int32Array[];
+	readonly rrRows: Int32Array[];
+	readonly rwRows: Int32Array[];
+	/**
+	 * Runs blocks compiled to JavaScript (compile.ts). Off, run() interprets every instruction. Off
+	 * by default: the blocks agree with the interpreter but are slower (BENCHMARKS.md).
+	 */
+	compiled = false;
+	/** Times a start is seen before it is compiled, so code that runs a few times is only interpreted. */
+	blockHeatMin = 2000;
+	/**
+	 * Blocks compiled, blocks run, the cycles they took, and blocks dropped because their words
+	 * changed.
+	 */
+	blocksCompiled = 0;
+	blocksRun = 0;
+	blockCycles = 0;
+	blocksDropped = 0;
+	/**
+	 * The blocks, direct-mapped by a hash of the key: the start's physical word, the supervisor bit
+	 * and the window. A null function is a start the compiler declined, for the word in blockWord;
+	 * another word there clears it. A block pushed out compiles again when it is hot again.
+	 */
+	private readonly blockKey = new Int32Array(BLOCKS).fill(-1);
+	private readonly blockFn: (BlockFn | null)[] = new Array<BlockFn | null>(BLOCKS).fill(null);
+	private readonly blockSpan = new Int32Array(BLOCKS);
+	private readonly blockWord = new Int32Array(BLOCKS);
+	/** Starts not yet compiled, by the same hash: the start counted, and its count. */
+	private readonly heatKey = new Int32Array(BLOCKS).fill(-1);
+	private readonly blockHeat = new Uint32Array(BLOCKS);
+	private readonly blockIo = new Int32Array(3);
 	private runLimit = 0;
 	private spinPc = 0;
 	private spinN = 0;
@@ -420,6 +452,15 @@ export class Sparc {
 		// The instruction page currently held. Avoids a tag lookup while pc stays in it.
 		let heldTag = -1;
 		let heldBase = 0;
+		const compiled = this.compiled;
+		const blockKey = this.blockKey;
+		const blockFn = this.blockFn;
+		const blockSpan = this.blockSpan;
+		const blockWord = this.blockWord;
+		const heatKey = this.heatKey;
+		const blockHeat = this.blockHeat;
+		const heatMin = this.blockHeatMin;
+		const io = this.blockIo;
 		while (cycles < limit && !errorMode) {
 			if (resetPending || (irl && et && (irl === 15 || irl > pil)) || (spinPc !== 0 && idleKey !== spinPc)) {
 				this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
@@ -456,6 +497,32 @@ export class Sparc {
 				heldTag = tag;
 				heldBase = fetchBase[slot]!;
 				op = fetchRam[heldBase + ((pc >>> 2) & 0x3ff)]!;
+			}
+			if (compiled && npc === ((pc + 4) | 0)) {
+				const p = heldBase + ((pc >>> 2) & 0x3ff);
+				const key = (p << 6) | (s << 5) | this.cwp;
+				const h = (key ^ (key >>> 16)) & (BLOCKS - 1);
+				let fn: BlockFn | null = null;
+				if (blockKey[h] === key) {
+					fn = blockFn[h]!;
+					if (fn === null && op !== blockWord[h]) blockKey[h] = -1;
+				} else if (heatKey[h] !== key) {
+					heatKey[h] = key;
+					blockHeat[h] = 1;
+				} else if (++blockHeat[h]! >= heatMin) fn = this.compileAt(key, h, p, s, op);
+				if (fn !== null && cycles + blockSpan[h]! <= limit) {
+					const left = fn(this as unknown as BlockCpu, R, fetchRam!, dataRam, dataTag, dataBase, dataWrite, io, cycles, pc, p, limit, icc);
+					// Every instruction takes a cycle, so a block that ran one returns more than it was given.
+					// Anything else leaves this instruction to the interpreter below.
+					if (left > cycles) {
+						this.blockCycles += left - cycles;
+						cycles = left; pc = io[0]!; npc = io[1]!; icc = io[2]!;
+						spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
+						this.blocksRun++;
+						continue;
+					}
+					if (left === -1) this.dropBlock(h);
+				}
 			}
 			const top = op >>> 30;
 			if (top === 1) {
@@ -794,6 +861,25 @@ export class Sparc {
 	 * Once that loop is only loads, sethi, tests into %g0 and branches, later trips jump to the
 	 * next event the board names.
 	 */
+	/** Compiles the hot start `key`, whose first word is `op`, into the table; null if the compiler declines it. */
+	private compileAt(key: number, h: number, p: number, s: number, op: number): BlockFn | null {
+		this.heatKey[h] = -1;
+		const b = compileBlock(this.fetchRam!, p, s, this.cwp, this as unknown as BlockContext);
+		if (b) this.blocksCompiled++;
+		this.blockKey[h] = key;
+		this.blockFn[h] = b ? b.fn : null;
+		this.blockSpan[h] = b ? b.span : 0;
+		this.blockWord[h] = op;
+		return b ? b.fn : null;
+	}
+
+	/** Forgets a block whose words changed. */
+	private dropBlock(h: number): void {
+		this.blocksDropped++;
+		this.blockKey[h] = -1;
+		this.blockFn[h] = null;
+	}
+
 	private idleSpin(branch: number, target: number): void {
 		if (this.annul) return;
 		const back = ((branch >>> 0) - (target >>> 0)) >>> 0;
