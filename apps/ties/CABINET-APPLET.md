@@ -306,6 +306,27 @@ Rung 4 has its design in [ROADMAP §7](../../packages/cabinet/ROADMAP.md#7-sever
   - *Stacked:* one tab on top, full size; the others wait behind it.
   - Both layouts can sit inside a vertical scrolling wrapper around all
     panels, with the tab strip pinned to the top while it scrolls.
+- **The 340's view anywhere, its strokes only when seen** (Don, 5 December
+  2026; the same plan as the SPARCstation's screens in
+  [NEWS-WORKBENCH.md](../../packages/cabinet/sparcstation/NEWS-WORKBENCH.md)).
+  The tube is closed, in its outline node (the PDP-7 / 340 DISPLAY bar), or
+  in a window the page opens, which can go to another monitor and full
+  screen; it moves between them and back at any time.
+  - Strokes on demand. The 340 makes a `Segment` object for every vector
+    on every refresh, hundreds of refreshes per browser frame, and
+    `collectFrame` keeps 48 frames for the phosphor, with the tube
+    open or not. With no view and no listener (the bus dance), the 340
+    still runs its display list, timing, edge flags and the light pen's
+    test against the pen, but builds no segments, except the one a pen
+    hits; `lastFrame` and the batch empty. When a view opens, the next
+    refresh fills them.
+  - A window of its own. The PDP-7 runs on the page's main thread and draws
+    the tube with a 2D context, so the opened window holds a canvas that
+    the page draws into directly, with the same pointer and key handlers
+    as the tube's. While the tube is out, `loop` runs on that window's
+    `requestAnimationFrame`: the page's stops when its tab is hidden, and
+    `loop` returns early when `document.hidden`, which would stop the
+    machine. Closing the window puts the tube back in its outline node.
 
 ↑ [GLANCE](GLANCE.yml) · [FORMAT](FORMAT.md) ·
 [cabinet DESIGN](../../packages/cabinet/DESIGN.md) ·
