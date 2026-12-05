@@ -265,5 +265,41 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   column, a pinned panel could become an outline node of its own at the top, a clone of its
   home with a close box, reordered by its grip like any node; the toolbar keeps the row of
   controls. The viewer is the first node made this way.
+- **A node in a window of its own** (Don, 5 December 2026; thought through, not built). The
+  base for moving the SPARCstation's screens out of the page and back, and later the 340's.
+  A ⧉ on the row opens a tab or a window from the page (`window.open` without `noopener`:
+  the same origin and the same program), and the node's content moves there. It is unmounted
+  here and mounted there with Svelte's `mount` into the window's body, given the node's
+  contexts (`getAllContexts`), so nested nodes, their levels and the toolbar carry over. It is
+  the same snippet in the same program, so nothing is serialized: what it shows comes from the
+  page's state and stays live. State inside its own components starts afresh, as when a node
+  is closed and opened. The content is in one place at a time, never two.
+  - Behind it, the row stays as a proxy, its summary still live, with "in its window: show it,
+    bring it back"; or the row hides, and the window's own bar brings the node back. Its place
+    is kept by `OutlineOrder` either way, so it comes back where it was. The window closing or
+    reloading brings the content back; the page going closes its windows.
+  - The window gets the page's styles: the `<link>` and `<style>` elements copied into its head,
+    and watched, since Vite adds them as modules load. One build, so the scoped class names match.
+  - Code in the content has to use its own document: `el.ownerDocument` and its `defaultView`
+    for listeners, `requestAnimationFrame`, `activeElement`, `pointerLockElement`,
+    `fullscreenElement` and `hidden`. The page's frames stop when its tab is hidden while the
+    window is in sight, and the speaker's hush (`hidden-hush.js`) asks the page's document.
+    `instanceof Element` is false for the window's elements, another realm's, and
+    `<svelte:window>` is the page's window. Today there are 10 such `instanceof` checks in 7
+    files, 10 `<svelte:window>` and `<svelte:document>`, 25 `requestAnimationFrame` in 11 files
+    and 29 `document.*` in 8. So a node offers the ⧉ (a `detach` prop) once it has been checked,
+    not every node at once.
+  - Pointer lock, full screen and the focus belong to each window, and each needs a click in
+    that window, so the window has its own buttons for them. Two windows on two monitors can be
+    full screen at once.
+  - A window opens only on a click. After a reload, a node that was in one says so in its row,
+    with a button to open it again. Its place and size are kept with its open state
+    (`outline:<id>`). Chrome's Window Management API (`getScreenDetails`) can put it back on the
+    monitor it was on, full screen there; other browsers place it themselves.
+  - Dragging the grip off the page could open the window where it is dropped (`dragend`'s
+    screen point), if the browser still counts the drag as the click that allows it.
+  - The screens: a canvas cannot move, since its drawing was handed to the worker, so each place
+    makes a new one and tells the worker (`view` and `unview`, by slot). The 340 draws on the
+    page's thread, so in a window it would run on the window's frames.
 - Reordering the toolbar's row from the keyboard (its handles skip the tab order now; a
   roving tab stop over the row would give them one).

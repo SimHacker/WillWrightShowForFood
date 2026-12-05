@@ -309,6 +309,10 @@ Rung 4 has its design in [ROADMAP §7](../../packages/cabinet/ROADMAP.md#7-sever
 - **The 340's view anywhere, its strokes only when seen** (Don, 5 December
   2026; the same plan as the SPARCstation's screens in
   [NEWS-WORKBENCH.md](../../packages/cabinet/sparcstation/NEWS-WORKBENCH.md)).
+  Deferred (Don, 5 December 2026): the 340 instruction editor works on the
+  tube and its display list, and moving the tube must not break it, so this
+  waits until the Sun screens have done it and the editor has been read for
+  what it needs from the tube.
   The tube is closed, in its outline node (the PDP-7 / 340 DISPLAY bar), or
   in a window the page opens, which can go to another monitor and full
   screen; it moves between them and back at any time.
