@@ -15,7 +15,7 @@
 	 * focused, the pointer is locked, or nothing else on the page is taking them.
 	 *
 	 * A machine can have more than one screen (`runs.screens`, a frame buffer a slot, the first the
-	 * console), each shown above the toolbar, in its own outline node, or in a window of its own
+	 * console), each shown above the toolbar, in its own outline node, or in a tab of its own
 	 * (node-window.js), which can be dragged to another monitor and go full screen there, and come
 	 * back. `runs.show` says which start above the toolbar; the rest start in their nodes, closed,
 	 * and a screen not shown anywhere costs nothing to draw. Each place makes a new canvas and hands
@@ -69,7 +69,7 @@
 		const show = Array.isArray(e.runs?.show) ? e.runs.show.map(kindOf) : [kinds[0]];
 		return kinds.map((k) => /** @type {'stage' | 'node'} */ (show.includes(k) ? 'stage' : 'node'));
 	};
-	/** Each screen's place on the page: above the toolbar, or in its outline node. In a window of its own, the place it goes back to. */
+	/** Each screen's place on the page: above the toolbar, or in its outline node. In a tab of its own, the place it goes back to. */
 	let where = $derived(startWhere(entry));
 	/** The screen the Sun mouse is on: `runs.desktop`, else the first shown. Clicks on another screen only give it the keys. */
 	let mouseSlot = $derived.by(() => {
@@ -77,6 +77,7 @@
 		const d = entry.runs?.desktop ? kinds.indexOf(kindOf(entry.runs.desktop)) : -1;
 		return d >= 0 ? d : Math.max(0, startWhere(entry).indexOf('stage'));
 	});
+	const SCREEN_TAB = 'The screen in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)';
 	const SCREEN_NAMES = { bwtwo: 'bwtwo, monochrome', cgthree: 'cgthree, 8-bit colour' };
 	/** @param {number} slot */
 	const screenTitle = (slot) => `Screen ${slot + 1}: ${SCREEN_NAMES[cards[slot] ?? 'cgthree']}${slot === 0 && multi ? ', the console' : ''}`;
@@ -87,7 +88,7 @@
 	let viewSeq = 0;
 	/** The screen last clicked or focused, which the toolbar's buttons act on. */
 	let active = 0;
-	/** Each screen's own window, while it is in one. @type {(import('../node-window.js').NodeWindow | null)[]} */
+	/** Each screen's own tab, while it is in one. @type {(import('../node-window.js').NodeWindow | null)[]} */
 	let wins = $state([]);
 	/** Each screen's outline node open, so its screen shows there. @type {(boolean | undefined)[]} */
 	let nodeOpen = $state([]);
@@ -297,7 +298,7 @@
 		send({ type: 'allUp' });
 	}
 
-	/** Screen `slot` into a window of its own, which can go to another monitor and full screen; or to it, if it is there. @param {number} [slot] */
+	/** Screen `slot` into a tab of its own, which can be dragged to a window of its own or another monitor and go full screen there; or to it, if it is there. @param {number} [slot] */
 	function screenOut(slot = -1) {
 		const s = pick(slot);
 		const there = wins[s];
@@ -311,8 +312,6 @@
 			content: screenOwn,
 			arg: s,
 			context: contexts,
-			width: 1152,
-			height: 940,
 			onclose: (why) => {
 				if (why === 'closed') wins[s] = null;
 			}
@@ -549,7 +548,7 @@
 		const off = [
 			bar.offer('pointer-lock', 'Pointer lock', barLock, 'control', ['sparc-screen']),
 			bar.offer('fullscreen', 'Full screen', barFull, 'control', ['sparc-screen']),
-			bar.offer('screen-window', 'The screen in its own window', barWindow, 'control', ['sparc-screen']),
+			bar.offer('screen-window', 'The screen in its own tab', barWindow, 'control', ['sparc-screen']),
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
@@ -641,11 +640,11 @@
 	{@const out = slot < 0 ? wins.some((w) => !!w) : !!wins[slot]}
 	<button
 		type="button"
-		title={out ? 'Bring the screen back into the page' : 'The screen in a window of its own, to drag to another monitor and fill it'}
+		title={out ? 'Bring the screen back into the page, and close its tab' : SCREEN_TAB}
 		onmousedown={(e) => e.preventDefault()}
 		onclick={() => (out ? screenBack(slot < 0 ? wins.findIndex((w) => !!w) : slot) : screenOut(slot))}
 	>
-		<span class="labels"><span class={{ shown: out }}>Screen back to the page</span><span class={{ shown: !out }}>Screen in its own window</span></span>
+		<span class="labels"><span class={{ shown: out }}>Screen back to the page</span><span class={{ shown: !out }}>Screen in its own tab</span></span>
 	</button>
 {/snippet}
 
@@ -656,7 +655,7 @@
 		{:else if phase}
 			{phase}…
 		{:else if wins.some((w) => !!w) && !where.some((w, i) => w === 'stage' && !wins[i])}
-			The screen is in its own window.
+			The screen is in its own tab.
 		{:else if !focused()}
 			Click the screen, or just type. That opens the speaker.
 		{:else if stats}
@@ -718,8 +717,8 @@
 {#snippet screenElsewhere(/** @type {number} */ slot)}
 	<p class="row">
 		{#if wins[slot]}
-			In its own window.
-			<button type="button" onclick={() => screenOut(slot)}>Show the window</button>
+			In its own tab.
+			<button type="button" onclick={() => screenOut(slot)}>Show the tab</button>
 			<button type="button" onclick={() => screenBack(slot)}>Bring it back here</button>
 		{/if}
 	</p>
@@ -748,7 +747,7 @@
 					</p>
 					{#if multi}
 						<p class="note">
-							This machine has {cards.length} screens, each in a node of its own below: shown above the toolbar, in its node, or in a window of its own. A screen shown nowhere costs nothing. The Sun mouse is on {screenTitle(mouseSlot)}; a click on another screen gives it the keys.
+							This machine has {cards.length} screens, each in a node of its own below: shown above the toolbar, in its node, or in a tab of its own. A screen shown nowhere costs nothing. The Sun mouse is on {screenTitle(mouseSlot)}; a click on another screen gives it the keys.
 						</p>
 					{/if}
 				</Outline>
@@ -760,7 +759,7 @@
 						move={moveNode}
 						title={screenTitle(slot)}
 						hint={slot === 0 ? 'The console: what the boot PROM and the kernel print, and a login' : 'A screen for a window system: openwin -dev /dev/' + cards[slot] + '0'}
-						summary={wins[slot] ? 'in its own window' : where[slot] === 'stage' ? 'above the toolbar' : nodeOpen[slot] ? 'here' : 'hidden'}
+						summary={wins[slot] ? 'in its own tab' : where[slot] === 'stage' ? 'above the toolbar' : nodeOpen[slot] ? 'here' : 'hidden'}
 						bind:open={nodeOpen[slot]}
 					>
 						<p class="row">

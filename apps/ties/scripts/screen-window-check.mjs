@@ -37,7 +37,7 @@ await page.waitForTimeout(15000);
 await page.screenshot({ path: `${OUT}/sw-1-page.png` });
 
 // Open "The screen" node if closed, then the window button.
-const btn = page.getByRole('button', { name: /Screen in its own window/ }).first();
+const btn = page.getByRole('button', { name: /Screen in its own tab/ }).first();
 if (!(await btn.isVisible())) await page.getByRole('button', { name: 'The screen', exact: true }).click();
 const [popup] = await Promise.all([page.waitForEvent('popup'), btn.click()]);
 popup.on('pageerror', (e) => errors.push(`popup: ${e.message}`));
@@ -70,7 +70,7 @@ await page.screenshot({ path: `${OUT}/sw-4-back.png` });
 console.log('back: page canvas', await pick(page));
 
 // Out again, and closed by the window's own close: home again.
-const [p2] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: /Screen in its own window/ }).first().click()]);
+const [p2] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: /Screen in its own tab/ }).first().click()]);
 await p2.waitForSelector('.stage.own canvas');
 await p2.close();
 await page.waitForSelector('.stage canvas', { timeout: 5000 });
@@ -78,7 +78,7 @@ console.log('closed: page canvas again', !!(await page.$('.stage canvas')));
 
 // An outline node: the serial port.
 const serial = page.locator('section[data-outline="sparc-serial"]');
-const [p3] = await Promise.all([page.waitForEvent('popup'), serial.getByRole('button', { name: /in a window of its own/ }).click()]);
+const [p3] = await Promise.all([page.waitForEvent('popup'), serial.getByRole('button', { name: /in a tab of its own/ }).click()]);
 await p3.waitForSelector('pre', { state: 'attached' });
 console.log('serial window text', (await p3.locator('pre').innerText()).slice(-200).replace(/\n/g, ' | '));
 console.log('serial row says', await serial.locator('.away').innerText());
@@ -89,7 +89,7 @@ console.log('serial back, away line gone', !(await serial.locator('.away').count
 
 // A guide, whose nested content is a markdown page.
 const guide = page.locator('section[data-outline^="sparc-guide-"]').first();
-const [p4] = await Promise.all([page.waitForEvent('popup'), guide.getByRole('button', { name: /in a window of its own/ }).click()]);
+const [p4] = await Promise.all([page.waitForEvent('popup'), guide.getByRole('button', { name: /in a tab of its own/ }).click()]);
 await p4.waitForTimeout(2000);
 await p4.screenshot({ path: `${OUT}/sw-6-guide.png` });
 console.log('guide window chars', (await p4.locator('body').innerText()).length);

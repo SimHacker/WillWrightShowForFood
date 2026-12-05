@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>A part of a page</title>
+		<style>
+			body { margin: 0; background: #111; color: #ddd; font: 15px/1.4 system-ui, sans-serif; }
+			p { margin: 2em; max-width: 40em; }
+		</style>
+	</head>
+	<body>
+		<p>This tab shows a part of the page that opened it, the part named after the # in its address. That page is not open any more, or this tab was opened on its own, so there is nothing to show. Close it, and open that part again from its page.</p>
+		<script>
+			// node-window.js on the page that opened this tab draws the part named in the hash into it.
+			// Said again on a reload, so the part comes back into the reloaded tab.
+			const name = decodeURIComponent(location.hash.slice(1));
+			try {
+				window.opener?.dispatchEvent(new CustomEvent('node-window-here', { detail: { name, win: window } }));
+			} catch {
+				/* The opener is another site's page, or gone. */
+			}
+		</script>
+	</body>
+</html>

@@ -12,7 +12,7 @@
 	 * the person has opened or closed it. `move` lets the person reorder nodes: drag the grip onto
 	 * another node's row to put this one there, or Alt+Up and Alt+Down on the title. `pin` names
 	 * the panel this node's content is offered to the toolbar as: its row gets the 📌 (or ⏏️).
-	 * `detach` gives the row a ⧉ that moves the content into a window of its own (node-window.js)
+	 * `detach` gives the row a ⧉ that moves the content into a tab of its own (node-window.js)
 	 * and back; the row stays as its proxy. Only content that uses its own document, not the
 	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own").
 	 */
@@ -37,7 +37,7 @@
 	if (open === undefined) open = typeof kept?.open === 'boolean' ? kept.open : untrack(() => opened);
 	/** The content's height in pixels when dragged; null takes what the content needs. */
 	let height = $state(/** @type {number | null} */ (typeof kept?.height === 'number' ? kept.height : null));
-	/** The content is in its own window, or was when the page last went (a window opens only on a click). */
+	/** The content is in its own tab, or was when the page last went (a tab opens only on a click). */
 	let outside = $state(untrack(() => detach) && kept?.outside === true);
 	/** @type {import('./node-window.js').NodeWindow | null} */
 	let away = $state(null);
@@ -63,7 +63,7 @@
 		save();
 	}
 
-	/** Into a window of its own, or to it if it is there. */
+	/** Into a tab of its own, or to it if it is there. */
 	function popOut() {
 		if (away) {
 			away.focus();
@@ -74,8 +74,6 @@
 			title,
 			content: windowBody,
 			context: contexts,
-			width: Math.max(480, Math.round(body?.getBoundingClientRect().width ?? 640)),
-			height: 600,
 			onclose: (why) => {
 				away = null;
 				if (why === 'page') return;
@@ -206,8 +204,8 @@
 			<button
 				type="button"
 				class={['pin', 'detach', { outside }]}
-				aria-label={away ? `Show the window ${title} is in` : `Open ${title} in a window of its own`}
-				title={away ? `Show the window ${title} is in` : `Open ${title} in a window of its own, which can go to another monitor`}
+				aria-label={away ? `Show the tab ${title} is in` : `Open ${title} in a tab of its own`}
+				title={away ? `Show the tab ${title} is in` : `${title} in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)`}
 				onclick={popOut}>⧉</button
 			>
 		{/if}
@@ -222,9 +220,9 @@
 	{#if outside}
 		<p class="away">
 			{#if away}
-				In a window of its own. <button type="button" onclick={popOut}>Show it</button>
+				In a tab of its own. <button type="button" onclick={popOut}>Show it</button>
 			{:else}
-				It was in a window of its own. <button type="button" onclick={popOut}>Open it again</button>
+				It was in a tab of its own. <button type="button" onclick={popOut}>Open it again</button>
 			{/if}
 			<button type="button" onclick={bringBack}>Bring it back here</button>
 		</p>

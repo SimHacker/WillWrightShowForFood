@@ -367,7 +367,7 @@ shooting them again.
   view per slot (`view {slot, id, canvas}`, `unview {slot, id}`). A catalog entry names its
   cards with `runs.screens`, the ones shown above the toolbar with `runs.show`, and the mouse's
   with `runs.desktop`; each screen has its own outline node, closed and not drawn until opened,
-  and its own window. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
+  and its own tab. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
   slot 1`, `cgthree0 at SBus slot 2`). Two entries use it. "The NeWS workstation, from power
   on" boots on the console, the cgthree hidden. "The NeWS workstation" is
   `snaps/news-workstation-screens.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,

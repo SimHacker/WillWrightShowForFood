@@ -633,9 +633,10 @@ Built, in `apps/ties`:
   stops at fixed and random places (`SEED`), clicks Next Page in the Help Viewer, and has the
   Exit notice warp the pointer onto Cancel and back. L1-A sends Stop with A. Full screen is the
   screen and its bar.
-  "Screen in its own window" moves the screen into a window of its own
-  ([node-window.js](../../apps/ties/src/lib/node-window.js)), to drag to another monitor and fill
-  it there, and "Back to the page", or closing that window, brings it back; the page keeps its
+  "Screen in its own tab" moves the screen into a normal tab of its own, in front
+  ([node-window.js](../../apps/ties/src/lib/node-window.js)), to drag out of the window, onto
+  another monitor, into a tab group, and fill it there, and "Back to the page", or closing that
+  tab, brings it back; the page keeps its
   toolbar and outline. Each place makes a new canvas and hands it to the worker with `view`,
   and the place left sends `unview`; with no view the worker draws nothing. The window has its
   own Pointer lock, Full screen and L1-A, since each needs a click in that window; its keys are
@@ -644,7 +645,7 @@ Built, in `apps/ties`:
   the page or the window is in sight.
   A machine can have two screens, a card per SBus slot from `runs.screens` (the first is the
   console): `runs.show` says which are above the toolbar at the start, and the others wait in
-  their own outline nodes, closed and not drawn. Each screen has its own node, its own window
+  their own outline nodes, closed and not drawn. Each screen has its own node, its own tab
   and its own buttons; the toolbar's act on the screen last used. The Sun mouse is on one screen,
   `runs.desktop`; a click on another gives it the keys and nothing else, and "The mouse here" in
   its node moves it. `sparc-prom.mjs --fb bwtwo,cgthree` runs the harness with both and writes a

@@ -57,14 +57,15 @@ await page.waitForTimeout(300);
 ok('a click on the colour screen sends the button', (await sent()).slice(n).some((m) => m.type === 'button'));
 
 // Both screens in windows of their own.
-const [w0] = await Promise.all([page.waitForEvent('popup'), console0.getByRole('button', { name: /Screen in its own window/ }).click()]);
+const [w0] = await Promise.all([page.waitForEvent('popup'), console0.getByRole('button', { name: /Screen in its own tab/ }).click()]);
 await w0.waitForSelector('.stage.own canvas');
 const colour = page.locator('section[data-outline="sparc-screen-cgthree"]');
 await colour.getByRole('button', { name: /Screen 2: cgthree/ }).click();
-const [w1] = await Promise.all([page.waitForEvent('popup'), colour.getByRole('button', { name: /Screen in its own window/ }).click()]);
+const [w1] = await Promise.all([page.waitForEvent('popup'), colour.getByRole('button', { name: /Screen in its own tab/ }).click()]);
 await w1.waitForSelector('.stage.own canvas');
 await w0.waitForTimeout(2500);
 ok(`two windows, titles "${await w0.title()}" and "${await w1.title()}"`, (await w0.title()).includes('Screen 1') && (await w1.title()).includes('Screen 2'));
+ok(`tab addresses ${w0.url()} and ${w1.url()}`, w0.url().endsWith('/node-window.html#sparc-screen-news-workstation-1') && w1.url().endsWith('/node-window.html#sparc-screen-news-workstation-2'));
 ok(`no canvas left on the page: ${await page.locator('canvas').count()}`, (await page.locator('canvas').count()) === 0);
 await w0.screenshot({ path: `${OUT}/two-3-window-console.png` });
 await w1.screenshot({ path: `${OUT}/two-4-window-colour.png` });

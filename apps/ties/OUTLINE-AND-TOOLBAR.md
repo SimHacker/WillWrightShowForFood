@@ -267,11 +267,22 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   controls. The viewer is the first node made this way.
 - **A node in a window of its own** (Don, 5 December 2026). The base for moving the
   SPARCstation's screens out of the page and back, and later the 340's.
-  - Built: `node-window.js` (open, copy the styles, mount, close, keep the place),
+  - Built: `node-window.js` (open, copy the styles, mount, close),
     `NodeWindowHost.svelte`, and `Outline`'s `detach` with the proxy row, which after a reload
     says the node was in a window and offers to open it again. On the SPARCstation page the
-    guides, Snapshots and Serial port A have the ⧉, and the screen goes to its own window from
-    "Screen in its own window" (SPARCSTATION.md, "The keyboard and mouse"). Checked headless
+    guides, Snapshots and Serial port A have the ⧉, and the screen goes to its own tab from
+    "Screen in its own tab" (SPARCSTATION.md, "The keyboard and mouse").
+  - A tab, not a popup (Don): a window opened with `window.open`'s features (`popup`, a width) has
+    no tab strip, so it cannot take other tabs or join a group, and its read-only address bar
+    said `about:blank`. The tab loads `static/node-window.html#<name>`, a blank page of the site,
+    which tells the page that opened it (`node-window-here` on its `opener`) and is mounted into.
+    The browser's own ways of opening a link do not work for this: in Chrome a tab opened by a
+    ⌘-click, ⌘⇧-click or ⇧-click has no `opener` (checked headless), so it cannot be reached
+    from the page and would show nothing. So it is a button, and a script can open only a tab in
+    front: not one behind, and not a new window (dragging the tab out makes one). A tab behind
+    or in a new window would need the tab to run the app itself and get the screen's pixels and
+    send its input over a channel (a `SharedWorker` or `BroadcastChannel`) instead of being
+    drawn by the page. Not built. Checked headless
     with Playwright: the screen out, drawn, keys and clicks from it, full screen in it, back by
     its button and by its close box; the serial port and a guide out and back. Not built: the
     hidden row, the Window Management API, the drag off the page.
@@ -301,9 +312,8 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
     that window, so the window has its own buttons for them. Two windows on two monitors can be
     full screen at once.
   - A window opens only on a click. After a reload, a node that was in one says so in its row,
-    with a button to open it again. Its place and size are kept with its open state
-    (`outline:<id>`). Chrome's Window Management API (`getScreenDetails`) can put it back on the
-    monitor it was on, full screen there; other browsers place it themselves.
+    with a button to open it again. A tab has no place of its own to keep; the browser puts it
+    in the page's window.
   - Dragging the grip off the page could open the window where it is dropped (`dragend`'s
     screen point), if the browser still counts the drag as the click that allows it.
   - The screens: a canvas cannot move, since its drawing was handed to the worker, so each place
