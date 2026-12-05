@@ -541,6 +541,53 @@ In the order they are likely to pay:
    would share the browser's files with SunOS through a driver SunOS already has. A small client
    bridging the X selection would share the clipboard.
 
+## Compiling SPARC code (planned)
+
+Not built. Busy work is what is left: starting OpenWindows runs at about 7.4× an SS1 (150 MIPS,
+Node 20, M4 Max), and 67% of its samples are in the dispatch loop, decoding and switching on
+every instruction every time it runs ([BENCHMARKS.md](BENCHMARKS.md#openwindows-starting)). A
+block compiler removes that, as it did on the PDP-7, where UNIX went from 11 ns an instruction
+in the switch to 5 compiled ([KORZ-COMPILER.md](KORZ-COMPILER.md)). The guess for SPARC is 2 to
+3 times on busy code, to be measured. The method carries over: a run of instructions becomes one
+JavaScript function, run under the batch contract until a device is due, and checked in lockstep
+against the level below, here the hand-written interpreter. `compile7.ts` does not: there is no
+SPARC sea yet. Built as Korz, a block's code comes from its slots' templates, so accelerators,
+watches and patches are slots and `why` sees them.
+
+- **Delay slots and annul.** A block ends after the delay slot of its last control transfer. A
+  conditional branch compiles both paths, the annul bit deciding whether the slot runs on the
+  path not taken. A control transfer in a delay slot goes to the interpreter. `JMPL` and `RETT`,
+  whose target is known only when they run, end the block; an inline cache on the last target
+  is for OpenBoot's Forth, whose inner interpreter is one `JMPL` a word, as NEXT is one `XCT` on
+  the PDP-7.
+- **Register windows.** The window at entry is part of the block's key (7 on the SS1), so every
+  register is a fixed index into the flat file when compiling. The registers a block uses are
+  JavaScript locals across it, written back where it leaves; `%g0` is a constant. `SAVE` and
+  `RESTORE` go on with the next window's indices, and leave the block when they would trap.
+- **Condition codes.** The compiler sees which flags the branch after a `cc` instruction reads, so
+  `subcc` and `be` become one compare and the other flags are never made.
+- **Blocks are keyed by physical page**, with the supervisor bit and the window. Shared text, libc
+  in every process, compiles once, and a context switch drops nothing. Entering a block takes the
+  fetch translation from the fetch cache. A block stays inside its page, since the next virtual
+  page may map elsewhere or fault. The mapping cannot change inside a block: it changes by stores
+  to the segment map, the page map or the context register, alternate-space stores that leave
+  the loop now and end the block.
+- **Loads and stores keep their translation**, inline through the 64-page data cache. Any of them
+  can fault, and SunOS faults all the time, so the block's state is stored exactly before each
+  access that can trap, and a fault leaves the machine where the interpreter would: SunOS
+  restarts the instruction.
+- **Invalidation by physical page.** The data cache already marks a page writable only once it is
+  modified, so the first store goes through the bus. A page with compiled code loses that mark
+  in every cache slot, and a store into it, by the CPU or by DMA paging text in from the disk,
+  goes the slow way and drops the blocks compiled from that page.
+- **Interrupts between blocks.** Blocks end at 64 instructions or when a device is due, so an
+  interrupt is taken at most that late, at a block boundary; the lockstep compares at the same
+  boundaries.
+
+Before it, or beside it: the speed in Chrome, which is not measured yet; the accelerators in the
+list above (`bcopy`, `bzero`, the V7 multiply and divide routines, the window handlers); and
+disks with no seek.
+
 ## Drawing fast: which level to emulate
 
 X11/NeWS draws at four levels, and the emulator can take over at any of them.
