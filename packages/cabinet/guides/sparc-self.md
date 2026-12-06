@@ -4,11 +4,18 @@ For David Ungar, with appreciation and respect, Christmas 2026.
 
 Self is a programming language with objects and nothing else: no classes, no variables, no control structures. An object is a set of slots, and a slot holds an object. Sending a message to an object looks up a slot by name; if the object has no such slot, the lookup goes on through its parent slots. An object is made by copying another one, its prototype. David Ungar and Randall B. Smith designed it at Xerox PARC in 1986, and their paper "Self: The Power of Simplicity" (OOPSLA 1987) is still the best place to start.
 
-This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB.
+This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running: the "Welcome to Self 4.0" window on the colour screen, and under it the `cmdtool` the VM talks through. Click the screen to lock the pointer to it; Escape lets go.
 
 ## Running it
 
-From a `cmdtool` under OpenWindows:
+
+Self's windows need olwm, Open Look's window manager: under the workstation's own, `owm.ps`, the desktop says it is running but no window appears. So start OpenWindows from the console with
+
+```
+openwin-olwm -dev /dev/cgthree0
+```
+
+and in a `cmdtool`, in the foreground (it reads the terminal, and csh stops it in the background):
 
 ```
 self
@@ -18,7 +25,7 @@ self
 
 The Self 4.0 README says a SPARCstation 1 or 2 is too slow for the environment to be usable and asks for an SS5, 10 or 20 with 48 MB. The emulated SS2 runs several times as fast as a real one, which puts it among the machines Sun recommended, and it has the memory.
 
-The sources are on the source disk: the VM in `/src/self-4.0/vm` and the Self code of the world in `/src/self-4.0/objects`. The VM was built here from them with gcc 2.7.2.3 and libg++, which were also built here, from `/src/gnu`, by Sun's own C compiler. The result is `/usr/local/self-4.0/Self.built`, next to the VM from the release.
+The sources are on the source disk: the VM in `/src/self-4.0/vm` and the Self code of the world in `/src/self-4.0/objects`. The VM was built here from them with gcc 2.7.2.3 and libg++, which were also built here, from `/src/gnu`, by Sun's own C compiler. The result is `/usr/local/self-4.0/Self.built`, next to the VM from the release. It starts, but cannot read the 1995 world ("snapshot format error reading eden"); it needs a world built from `/src/self-4.0/objects` with it, which is still to do. `self` runs the release VM.
 
 ## Why it matters
 

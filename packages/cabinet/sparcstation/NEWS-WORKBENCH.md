@@ -127,7 +127,10 @@ takes `--hd1 PATH`.
    (Version 4.0.2)", VM 4.0.5, in a `jet` under OpenWindows on the cgthree. Run it in the
    foreground: it reads the terminal, and csh stops it in the background. `desktop open`
    says "The ui2 desktop is now running" and owm shows a tab, "Self N", but no window
-   appears, and a click on the tab does not open one. To try next: the same under `olwm`.
+   appears, and a click on the tab does not open one. Under olwm it works: `openwin-olwm
+   -dev /dev/cgthree0` sets `WINDOWMANAGER=olwm`, `.xinitrc` then starts olwm in place of
+   `owm.ps`, and `self` in a `cmdtool` opens the "Welcome to Self 4.0" window by itself.
+   `snaps/self-4.zip` is that, and `snaps/simcitynet-x11.zip` is SimCity for X11 under olwm.
    The VM built from source starts, but cannot read the 1995 world ("snapshot format error
    reading eden: bytes_top < bytes_bottom"); it needs a world built from `/src/self-4.0/objects`
    with it.
@@ -141,6 +144,23 @@ takes `--hd1 PATH`.
    lines of the server and X11/NeWS sources and has none.
 
 Then a fresh boot of the two, `don`, `openwin`, and `--save snaps/news-workstation.zip`.
+
+Generation 2's snapshots, made on 5 December 2026 with `sparc-prom.mjs --model ss2 --ram 64
+--nvram nvram/sun4_75/timekpr --hd disks/news-workstation-2.hd --hd1
+disks/news-workstation-src-2.hd --fb bwtwo,cgthree --kbd --keys-at 30 'b\r' --keys-at 150
+'don\r'`, then, by emulated second:
+
+- `snaps/news-workstation-2-screens.zip`: at 165 `openwin -dev /dev/cgthree0`; the mouse to
+  the corner at 380 (`--mouse-fast-at`), `--mouse-at 383 150 30`, a click at 388 into the
+  shell jet, and at 390 `xset m 1 1; clear`; saved at 400.
+- `snaps/simcitynet-x11.zip`: at 160 `sh -c 'sleep 200; DISPLAY=unix:0; export DISPLAY; xset m
+  1 1; cd /home/SimCity-X11; ./SimCity > /tmp/sim.log 2>&1' &`, at 168 `openwin-olwm -dev
+  /dev/cgthree0`; saved at 900.
+- `snaps/self-4.zip`: the same with `sleep 60` and `cmdtool -Wp 0 450 -Ws 900 400 self` in
+  place of SimCity; saved at 900.
+
+`xset m 1 1` turns off X's mouse acceleration, so the page's pointer moves the Sun's one for
+one.
 
 Fixes the build makes, found on the machine:
 

@@ -1,8 +1,7 @@
 # The NeWS workstation: SunOS 4.1.4
 
 Don's NeWS workstation on SunOS 4.1.4 (Solaris 1.1.2, 1994), the last SunOS 4. A SPARCstation 2
-with 64 MB, two screens and two disks. (The saved machine this page opens was made on a
-SPARCstation 1 with 16 MB, and runs as one until it is made again.) The screens are a bwtwo, monochrome, in SBus slot 1, the
+with 64 MB, two screens and two disks. The screens are a bwtwo, monochrome, in SBus slot 1, the
 console, where the boot PROM and the kernel's messages go, and a cgthree, 8-bit colour, in slot 2.
 The disks are the system on SCSI target 3 (`sd0`) and a
 source disk on target 1 (`sd1`), mounted on `/src` at boot. How it is built, and the history,
@@ -37,9 +36,15 @@ Type these in the shell jet. Each one starts in the background with `&`.
 | `simcity-x11 &` | Multi Player SimCity for X11 2.17 (DUX, 1994), Tcl/Tk, also patched; its windows get tabs from `owm.ps` |
 | `hyperlook &` | the HyperLook 1.5 runtime by itself, with its licence and Info window |
 | `emacs file` | NeMACS: UniPress Emacs 2.20 with Don's NeWS driver, `emacs.ps` |
+| `self` | Self 4.0 (Sun Labs, 1995), in the foreground in a `cmdtool`; its windows need olwm, see [Self](sparc-self.md) |
+| `gcc`, `g++`, `gmake` | gcc 2.7.2.3 with libg++ 2.7.2, and GNU make 3.79.1, built on this machine |
 | `simcity-keygen type host name email` | the key generator for SimCity's later Unix versions, built on this machine. `simcity-keygen 1 ss1 "Don Hopkins" don@donhopkins.com` gives `AUEUAFTT8P` |
 
-Tried: all three open their windows; HyperLook SimCity also from the saved desktop. Playing a
+`openwin-olwm -dev /dev/cgthree0`, in place of `openwin`, starts OpenWindows with olwm, Open Look's
+own window manager, instead of `owm.ps`; Self 4.0 and Multi Player SimCity for X11 are saved
+running that way as cartridges of their own.
+
+Tried: the SimCity, HyperLook and Emacs commands open their windows; HyperLook SimCity also from the saved desktop. Playing a
 whole city has not been tried. NeMACS opening its own NeWS window has not been tried either.
 
 ## What is on the system disk
@@ -58,6 +63,8 @@ whole city has not been tried. NeMACS opening its own NeWS window has not been t
 | `/usr/local/bin/emacs` | NeMACS, built on this machine against NeWS 1.1 |
 | `/usr/local/news` | the TNT 3.0.2 pie menus and tab windows (`pie.ps`, `tab.ps`, `winit.ps`) and `owm.ps` |
 | `/usr/NeWS` | the NeWS 1.1 SPARC runtime: `news_server` (Don's August 1989 build), `cps`, `psh`, `lib/NeWS`; `news11` starts it |
+| `/usr/local/self-4.0` | the Self 4.0 release: the VM (4.0.5) and its world (4.0.2), and `Self.built`, the VM built here from `/src/self-4.0` |
+| `/usr/local/bin`, `/usr/local/lib` | gcc 2.7.2.3, libg++ 2.7.2 and GNU make, built here from `/src/gnu` by `make-tools.sh` |
 | `/usr/openwin` | OpenWindows 3.0. `/usr/openwin2` is OpenWindows 2.0, not tried |
 | `/usr/local/src` | `simcity-keygen/keygen.c` and `make-on-machine.sh`, which built GoodNeWS and the keygen here |
 

@@ -1,7 +1,7 @@
-// Headless check of the SPARCstation models against the dev server: the NeWS workstation's
-// snapshot, made on an SS1, starts an SS1 with 16 MB; the power-on page starts an SS2 with 64 MB,
-// its PROM and NVRAM, stops at the PROM's prompt after the cache test it fails, and boots when
-// `b` is typed. Screenshots go to OUT.
+// Headless check of the SPARCstation 2 pages against the dev server: the NeWS workstation's
+// snapshots (the desktop, Self 4.0, SimCity for X11), all made on an SS2 with 64 MB, start one;
+// the power-on page starts an SS2 with 64 MB, its PROM and NVRAM, stops at the PROM's prompt
+// after the cache test it fails, and boots when `b` is typed. Screenshots go to OUT.
 //
 //   PLAYWRIGHT=…/playwright-core/index.mjs CHROME=… BASE=http://localhost:5199 node apps/ties/scripts/ss2-check.mjs
 import { homedir } from 'node:os';
@@ -25,23 +25,27 @@ async function open(path) {
 	});
 	const page = await context.newPage();
 	page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
-	await page.goto(`${BASE}/machine/systems/${path}/`);
+	await page.goto(`${BASE}/machine/${path}/`);
 	await page.waitForSelector('.stage canvas');
 	return { context, page, start: async () => page.evaluate(() => globalThis.__start) };
 }
 
-{
-	const { context, page, start } = await open('news-workstation');
-	await page.waitForTimeout(8000);
+for (const path of ['systems/news-workstation', 'languages/self-4', 'games/simcitynet-x11']) {
+	const { context, page, start } = await open(path);
+	await page.waitForTimeout(20000);
 	const s = await start();
-	ok(`snapshot starts ${s?.model} with ${s?.ram} MB from ${s?.prom}`, s?.model === 'ss1' && s?.ram === 16 && s?.prom?.endsWith('ss1v29.rom'));
+	ok(`${path} starts ${s?.model} with ${s?.ram} MB from ${s?.prom}`, s?.model === 'ss2' && s?.ram === 64 && s?.prom?.endsWith('ss2-29.rom'));
+	await page.locator('.stage canvas').last().screenshot({ path: `${OUT}/ss2-${path.split('/')[1]}.png` });
+	const run = page.locator('button.twisty', { has: page.locator('.title', { hasText: /^Run$/ }) });
+	if ((await run.getAttribute('aria-expanded')) !== 'true') await run.click();
+	await page.waitForTimeout(2000);
 	const text = await page.locator('body').innerText();
-	ok('the page says it runs at so many times a real SPARCstation 1', text.includes('a real SPARCstation 1'));
+	ok(`${path} says it runs at so many times a real SPARCstation 2`, text.includes('a real SPARCstation 2'));
 	await context.close();
 }
 
 {
-	const { context, page, start } = await open('news-workstation-boot');
+	const { context, page, start } = await open('systems/news-workstation-boot');
 	const s = await start();
 	ok(`power on starts ${s?.model} with ${s?.ram} MB from ${s?.prom}, ${s?.nvram}`, s?.model === 'ss2' && s?.ram === 64 && s?.prom?.endsWith('ss2-29.rom') && s?.nvram?.endsWith('sun4_75/timekpr'));
 	await page.waitForTimeout(20000);

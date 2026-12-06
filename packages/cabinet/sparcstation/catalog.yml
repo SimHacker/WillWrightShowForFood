@@ -1,7 +1,8 @@
 # The SPARCstation's entries (SPARCSTATION.md): a SPARCstation 1 on the cabinet's sun4c
 # (src/sparc), booting the disk images MAME boots. The page fetches them at /packs/sparc/
 # (the work directory in dev, the data disk on the live site). `runs.system` is sunos413,
-# newsws (the NeWS workstation, two disks) or solaris21; `runs.fb` is cgthree (8-bit colour, the default) or bwtwo (monochrome).
+# newsws (the NeWS workstation's first disks, an SS1 with 16 MB), newsws2 (its second
+# generation, with gcc and Self, an SS2 with 64 MB) or solaris21; `runs.fb` is cgthree (8-bit colour, the default) or bwtwo (monochrome).
 # `runs.screens` gives a machine more than one frame buffer, one a slot from SBus slot 1, the
 # first the console: [bwtwo, cgthree] is a monochrome console and a colour screen. `runs.show`
 # names the screens shown above the toolbar at the start (the console if there is no list); the
@@ -32,15 +33,28 @@ entries:
   - id: news-workstation
     title: The NeWS workstation
     path: systems/news-workstation
-    description: "Don's NeWS workstation on SunOS 4.1.4, the last SunOS 4, logged in as don with OpenWindows 3 up on its colour screen: TNT 3.0.2 pie menus and tab windows, NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, and a second disk of their sources mounted at /src. It has two screens, a bwtwo console, hidden, where the boot and the kernel's messages go, and the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0); either can go to a window of its own and another monitor. The snapshot is snaps/news-workstation-screens.zip in the SPARCstation work directory."
+    description: "Don's NeWS workstation, a SPARCstation 2 with 64 MB, on SunOS 4.1.4, the last SunOS 4, logged in as don with OpenWindows 3 up on its colour screen: TNT 3.0.2 pie menus and tab windows, NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, Self 4.0, gcc 2.7.2.3 and libg++ built on the machine, and a second disk of their sources mounted at /src. It has two screens, a bwtwo console, hidden, where the boot and the kernel's messages go, and the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0); either can go to a window of its own and another monitor. The snapshot is snaps/news-workstation-2-screens.zip in the SPARCstation work directory."
     guide: packages/cabinet/guides/sparc-workbench.md
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation-screens.zip }
+    runs: { system: newsws2, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation-2-screens.zip }
   - id: news-workstation-boot
     title: The NeWS workstation, from power on
     path: systems/news-workstation-boot
     description: "Don's NeWS workstation, a SPARCstation 2 with 64 MB, booting from power on: the boot PROM (type b at its > prompt; it fails a test of the cache the emulator does not have), SunOS 4.1.4 and the login on its monochrome console, a bwtwo, with its colour screen, a cgthree, in a node of its own below, hidden. Log in as don; openwin starts OpenWindows on the console, openwin -dev /dev/cgthree0 on the colour screen. What the machine writes is kept in this browser for the next boot."
     guide: packages/cabinet/guides/sparc-workbench.md
-    runs: { system: newsws, screens: [bwtwo, cgthree] }
+    runs: { system: newsws2, screens: [bwtwo, cgthree] }
+  - id: simcitynet-x11
+    title: Multi Player SimCity for X11
+    path: games/simcitynet-x11
+    description: "SimCity for X11 2.17 (DUX Software, 1994), the multi-player Tcl/Tk SimCity that grew into SimCityNet, on the NeWS workstation, a SPARCstation 2 with 64 MB, under OpenWindows 3 and olwm on its cgthree, started and at the chooser. Add Player puts another player's windows on an X display. The snapshot is snaps/simcitynet-x11.zip in the SPARCstation work directory."
+    guide: packages/cabinet/guides/sparc-simcity-x11.md
+    runs: { system: newsws2, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/simcitynet-x11.zip }
+  - id: self-4
+    title: Self 4.0
+    path: languages/self-4
+    description: "Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995), David Ungar and Randall B. Smith's language of prototypes and slots, with its Morphic desktop and tutorial, on the NeWS workstation, a SPARCstation 2 with 64 MB, under OpenWindows 3 and olwm on its cgthree. The Self VM compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8 compiles that to native code. The snapshot is snaps/self-4.zip in the SPARCstation work directory."
+    guide: packages/cabinet/guides/sparc-self.md
+    tags: { language: self }
+    runs: { system: newsws2, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/self-4.zip }
   - id: sunos413-bwtwo
     title: SunOS 4.1.3 in monochrome
     path: systems/sunos-4-1-3-bwtwo

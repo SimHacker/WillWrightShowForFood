@@ -132,8 +132,10 @@
 
 	/** The guides in packages/cabinet/guides, each a node of the outline on the pages of the systems it is about. */
 	const GUIDES = [
-		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'solaris21'] },
-		{ id: 'sparc-guide-workbench', title: 'Guide: The NeWS workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws'] },
+		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'newsws2', 'solaris21'] },
+		{ id: 'sparc-guide-workbench', title: 'Guide: The NeWS workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws', 'newsws2'] },
+		{ id: 'sparc-guide-self', title: 'Guide: Self', at: 'packages/cabinet/guides/sparc-self.md', hint: 'Self 4.0, and compilers all the way down', systems: ['newsws2'] },
+		{ id: 'sparc-guide-simcity-x11', title: 'Guide: Multi Player SimCity for X11', at: 'packages/cabinet/guides/sparc-simcity-x11.md', hint: 'SimCity 2.17, Tcl/Tk, several players', systems: [] },
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },
 		{ id: 'sparc-guide-openwindows', title: 'Guide: OpenWindows 3', at: 'packages/cabinet/guides/sparc-openwindows.md', hint: 'The desktop, its tools, and the speaker', systems: ['sunos413'] },
 		{ id: 'sparc-guide-news', title: 'Guide: NeWS', at: 'packages/cabinet/guides/sparc-news.md', hint: 'The PostScript window system under OpenWindows', systems: ['sunos413'] },
