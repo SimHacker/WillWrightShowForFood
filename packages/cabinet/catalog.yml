@@ -37,3 +37,24 @@ folders:
   - { path: machines/apple-ii, title: "Apple ][", query: { tags: { machine: apple2 } } }
   - { path: machines/sparcstation, title: "SPARCstation", query: { tags: { machine: sparc } } }
   - { path: machines, title: Machines, order: 6 }
+  # Inside a machine, its systems: the machine's folder lists these first, then everything.
+  - { path: machines/pdp-10/its, title: "ITS", order: 1, query: { tags: { system: its } } }
+  - { path: machines/pdp-10/tops-10, title: "TOPS-10", order: 2, query: { tags: { system: tops-10 } } }
+  - { path: machines/sparcstation/sunos-4-1-4, title: "SunOS 4.1.4", order: 1, query: { tags: { system: sunos-4-1-4 } } }
+  - { path: machines/sparcstation/solaris-2-1, title: "Solaris 2.1", order: 2, query: { tags: { system: solaris-2-1 } } }
+  - { path: machines/sparcstation/sunos-4-1-3, title: "SunOS 4.1.3", order: 3, query: { tags: { system: sunos-4-1-3 } } }
+  # Categories across the machines, each a saved filter on a tag.
+  - { path: window-systems, title: Window Systems, order: 8, description: "The window systems the programs draw with, whatever machine they are on." }
+  - { path: window-systems/news, title: "NeWS", order: 1, query: { tags: { window-system: news } }, description: "Sun's Network extensible Window System: PostScript in the server, programs as PostScript sent to it. NeWS 1.1, and X11/NeWS in OpenWindows 2 and 3." }
+  - { path: window-systems/x11, title: "X11", order: 2, query: { tags: { window-system: x11 } }, description: "The X Window System, version 11: OpenWindows's X11 side, with olwm or the Open Window Manager." }
+  - { path: people, title: People and Companies, order: 9, description: "Who made them." }
+  - { path: people/don-hopkins, title: "Don Hopkins", query: { tags: { by: don-hopkins } } }
+  - { path: people/will-wright, title: "Will Wright", query: { tags: { by: will-wright } } }
+  - { path: people/sun, title: "Sun Microsystems", query: { tags: { by: sun } } }
+  - { path: people/mit, title: "MIT", query: { tags: { by: mit } } }
+  - { path: decades, title: Decades, order: 10, description: "When they were made: the year a program came out, or a machine's system." }
+  - { path: decades/1960s, title: "1960s", order: 1, query: { tags: { year: ["1960", "1961", "1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969"] } } }
+  - { path: decades/1970s, title: "1970s", order: 2, query: { tags: { year: ["1970", "1971", "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979"] } } }
+  - { path: decades/1980s, title: "1980s", order: 3, query: { tags: { year: ["1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989"] } } }
+  - { path: decades/1990s, title: "1990s", order: 4, query: { tags: { year: ["1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999"] } } }
+  - { path: decades/2020s, title: "2020s", order: 5, description: "Made for this cabinet.", query: { tags: { year: ["2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "2028", "2029"] } } }

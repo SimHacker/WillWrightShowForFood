@@ -473,7 +473,13 @@ folders:
   - **Now it is the other way round**: the categories are the folders (`games/zork`) and
     `machines/<slug>` the filters. The move to the main tree keeps each entry's slug, puts its
     old path in `was:`, and tags every entry with what its old folder said, so no link breaks
-    and no category loses anything.
+    and no category loses anything. On the way there: a saved filter can hold narrower ones,
+    listed before its entries, so each machine starts with its systems
+    (`machines/sparcstation/sunos-4-1-4`, query `system: sunos-4-1-4`; `machines/pdp-10/its`), and
+    an empty one is not shown. Other categories across the machines are filters on the tags
+    that matter: Window Systems (`window-system`: `news`, `x11`), People and Companies (`by`) and
+    Decades (`year`, a decade's ten values). A filter on one value names that value wherever
+    the tag is shown and searched (`system: its` reads "ITS").
   - **Lists sort numerically** ("PDP-7" before "PDP-10"), and an entry's `order` ranks it only
     among its own machine's entries, so a sequence such as the PDP-7's Forth programs never
     breaks another machine's clump.

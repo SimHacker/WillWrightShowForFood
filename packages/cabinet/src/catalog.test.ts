@@ -60,7 +60,27 @@ test("every Apple app has an entry, and every disk it names is there", () => {
 test("the tree and the URLs work on the real catalog", () => {
 	const { catalog } = cabinetCatalog();
 	const root = catalog.tree()!;
-	assert.deepEqual(root.children.map((n) => n.slug), ["games", "languages", "applications", "devices", "systems", "machines", "diagnostics"]);
+	assert.deepEqual(root.children.map((n) => n.slug), ["games", "languages", "applications", "devices", "systems", "machines", "diagnostics", "window-systems", "people", "decades"]);
+	const sparc = catalog.tree("machines/sparcstation")!.children;
+	assert.deepEqual(
+		sparc.filter((n) => !n.entry).map((n) => n.title),
+		["SunOS 4.1.4", "Solaris 2.1"],
+		"a machine's folder starts with its systems, those with something listed"
+	);
+	assert.ok(sparc.some((n) => n.entry?.id === "openboot"), "then everything on the machine");
+	assert.ok(
+		catalog.tree("machines/sparcstation/sunos-4-1-4")!.children.every((n) => n.entry?.tags.system?.includes("sunos-4-1-4")),
+		"a system's folder holds what runs on it"
+	);
+	const news = catalog.tree("window-systems/news")!.children.map((n) => n.entry?.id ?? "");
+	for (const id of ["news-workstation-snapshotted", "news-workstation-booted", "simcity-hyperlook", "solaris-2-1-booted"])
+		assert.ok(news.includes(id), `NeWS lists ${id}`);
+	assert.ok(!news.includes("simcitynet-x11"), "and not what draws only with X11");
+	assert.equal(catalog.tagName("system", "its"), "ITS");
+	assert.equal(catalog.tagName("by", "sun"), "Sun Microsystems");
+	assert.ok(catalog.tree("decades/1990s")!.children.length >= 5, "the 1990s hold the SPARCstation's");
+	const apps = catalog.tree("applications", { all: true })!.children.map((n) => n.entry?.id);
+	for (const id of ["framemaker", "virtuoso", "netscape-1", "netscape-4-61", "mosaic", "hyperlook", "cam"]) assert.ok(apps.includes(id), `applications holds ${id}`);
 	const infocom = catalog.tree("games")!.children.find((n) => n.slug === "infocom");
 	assert.equal(infocom?.title, "Infocom", "games holds the Infocom folder");
 	assert.equal(parseLaunch(catalog, "/machine/games/infocom/zork/")!.entry?.runs?.app, "zork");

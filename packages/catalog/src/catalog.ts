@@ -424,9 +424,14 @@ export class Catalog {
 		if (link) node.link = true;
 		if (link) return node;
 		if (folder?.query) {
-			node.children = this.find({ ...folder.query, all })
-				.map((e) => ({ path: e.path, slug: lastSegment(e.path), title: e.title, entry: e, link: true, children: [] }))
-				.sort(byHome(this.#folders));
+			// Its own folders first, narrower filters (machines/sparcstation/sunos-4-1-4), then what matches.
+			const folders = [...(this.#children.get(path) ?? [])].map((c) => this.#node(c, false, undefined, all)).filter((n) => !n.entry && n.children.length > 0);
+			node.children = [
+				...folders.sort(byOrder(this.#folders)),
+				...this.find({ ...folder.query, all })
+					.map((e) => ({ path: e.path, slug: lastSegment(e.path), title: e.title, entry: e, link: true, children: [] }))
+					.sort(byHome(this.#folders))
+			];
 			return node;
 		}
 		for (const child of this.#children.get(path) ?? []) {
