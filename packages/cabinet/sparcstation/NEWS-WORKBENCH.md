@@ -524,10 +524,57 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   Shell from it, and the menu again after each. The first pop-up after login takes a few seconds.
   To do: near the screen's edge the pie is cut off; try each launch.
 
+All in on owm (Don, 6 December 2026). What it has and lacks:
+- `owm.ps`'s menu support is the server half of an OpenWindows 2 interface ("CPS interface"):
+  `MakeMenu` and `InitMenu` build linear TNT menus, `SetRootMenu` puts one on every frame
+  buffer, `SPAWN` writes a tagged command line back on the connection for a client to fork, and
+  `PROPERTIES`, `SAVE_WORKSPACE` (owplaces), `EXIT` (a notice), `REFRESH`, `POSTSCRIPT` and the
+  `*_SELN` window operations are there for menu items to call. The client half, a C program
+  that read the menu file into those calls and forked what `SPAWN` sent, is in none of
+  PieMenus, the OpenWindows 2 tape (only X11 olwm, whose `usermenu.c` reads `~/.openwin-menu`
+  for its own menus) or the NeWS code. So under owm nothing has read a `.openwin-menu`.
+- The plan: `rootmenu.ps` reads olwm's menu file itself, in the server: `~/.openwin-menu`, else
+  `$OPENWINHOME/lib/openwin-menu`; `"Label" command`, `"Label" MENU` ... `END [PIN]`,
+  `SEPARATOR`, `DEFAULT`, `INCLUDE file`, and olwm's builtins mapped onto owm's procedures
+  (`EXIT`, `REFRESH`, `PROPERTIES`, `SAVE_WORKSPACE`, `POSTSCRIPT`). Each `MENU` is a pie; one
+  with more than eight items gets a More slice. The workstation ships its `.openwin-menu`
+  (`home/`), so one file is the root menu under owm and olwm both, and a Reload item reads it
+  again. Commands go to `runprogram`, as now.
+- Self: under owm `desktop open` makes a tab, "Self N", and no window (above, "Where Self
+  stands"); under olwm it works. To find: what Self's window asks for (`xprop`, `xwininfo`) and
+  where owm's `MapRequest` and `ConfigureRequest` drop it.
+- Rooms and a virtual desktop: `PieMenus/Misc/vwm.ps`, Sun's "Virtual Window Manager
+  Prototype" (SCCS 1.9, 11 October 1991), has both: `ClassVirtualCanvas`, a desktop bigger
+  than the screen with a `VirtualWindowPane` that shows all of it, and rooms (`room_list`,
+  `ActiveRooms` as a bit mask, each window's `room_state`, a room menu on each window). It
+  overrides TNT 3's `window.ps` 1.110 and `menu.ps` 1.71, the OpenWindows 3 toolkit on the disk,
+  so it is to be merged with owm's tab windows, not loaded beside them (owm takes only its empty
+  `AutoSticky` today). `NeWS/pan.ps` is a panner, and `piewm` (pie menus on tvtwm's virtual
+  desktop) the X11 design to follow. The root pie gets Rooms and the panner.
+
 The page: a pointer-lock checkbox (a click on the screen locks it when checked) that goes with
 full screen, and an on-screen Sun keyboard, full (the Type 5's rows) or short (Stop, Again,
 Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help and L1-A on one row), and the Meta and
 Help keys a Mac lacks. The missing cursor under pointer lock is to be found.
+- Escape, in layers (SPARCSTATION.md, "In the page"). Today every click on the screen locks the
+  pointer, so an Escape for vi ends a lock nobody asked for. First, no lock on a click unless
+  "Lock the pointer on click" is checked: off on the desktops, where the absolute pointer and
+  `xset m 1 1` track the browser's cursor, and Escape is then only a key. Locked: Escape goes to
+  the Sun too (built), with a note by the screen that says so and that a click locks again.
+  Full screen: Keyboard Lock (Chrome and Edge; Firefox and Safari have none) gives Escape to the
+  Sun, and holding it leaves. And an Esc on the short row, and Ctrl-[.
+- A telnet-style escape (press Escape twice to send one, or Q to leave) can only work where the
+  page hears Escape, which is full screen with Keyboard Lock, where holding Escape already
+  leaves; elsewhere the first press ends the lock before the page hears it. It would also make
+  every Escape for vi two, and change what Emacs reads (ESC ESC is a prefix). Not the default.
+- Short row: Esc, Stop (L1), Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help,
+  Compose, ◆ (Meta) and L1-A. Stop and ◆ latch: a click holds them down until the next key, so
+  Stop then A from the host keyboard is L1-A. Full keyboard, a node of its own and pinnable,
+  shaped like the Type 5: the left block, Esc and F1 to F12, the main block with Compose,
+  AltGraph and the ◆ keys, the editing keys and arrows, the numeric pad, Help and the volume
+  keys, with Caps Lock, Num Lock, Scroll Lock and Compose lit from the keyboard's LED command.
+  And a setting: Option is the Sun's ◆ Meta, for Emacs (the page leaves Option and Command to
+  the browser today).
 
 The guides on the SPARCstation page become pinnable, one at a time, so only the guide for what
 you are doing sits between the screen and what you read. Then a nested guide to Mitch Bradley's
