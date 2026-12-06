@@ -8,3 +8,6 @@ if ( $?prompt ) then
 endif
 setenv MANPATH /usr/man:/usr/openwin/share/man:$HLHOME/man
 setenv PRESENTATION /usr/local/lib/emacs/emacs.ps
+# NeWS clients connect to NEWSSERVER, "decimal-address.port;hostname": NeWS 1.1's library takes
+# only a number, so newsserverstr looks localhost up. NeMACS opens NeWS windows only when it is set.
+if (! $?NEWSSERVER) setenv NEWSSERVER `/usr/openwin/bin/newsserverstr localhost 2000`

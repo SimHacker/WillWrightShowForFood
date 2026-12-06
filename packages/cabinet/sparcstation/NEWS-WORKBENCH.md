@@ -453,8 +453,10 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   `news11-build.sh` rebuilds the server on the machine from Sun's 1991 tree, readied by
   `news11-server.py` (the cg3 driver, and what 4.1.4's cc and headers need), into
   `/usr/NeWS/bin/news_server.ss1`. `bin/news11` runs it on port 2000, like OpenWindows, so
-  `NEWSSERVER=2130706433.2000;ss1` reaches either. NeMACS uses NeWS only when `NEWSSERVER`
-  is set.
+  `NEWSSERVER=2130706433.2000;localhost` reaches either. NeMACS uses NeWS only when `NEWSSERVER`
+  is set, so the workstation's `.cshrc` sets it, with `newsserverstr localhost 2000`: NeWS 1.1's
+  library passes the part before the port straight to `inet_addr`, so `localhost.2000` would not
+  connect. OpenWindows 3's own clients find the local server without it.
 - psterm stops with "Unknown terminal type": the installed one is Grasshopper's 2.x, whose
   termcap (`clientsrc/client/psterm/psterm.tcap`) goes into `/etc/termcap`.
 
@@ -495,7 +497,8 @@ and his PDP-7 Forth with its live demo.
    disk on SCSI target 1 (`sd1`), `newfs` of `a`, `g` and `h` there (SUN2.1G, which is format
    type 13 on the 4.1.4 CD and type 12 on the 4.1.3 one), the CD mounted `hsfs`, and the tars
    unpacked onto it. `installboot` wrote the 4.1.4 boot block. `fstab`, `hosts` and
-   `hostname.le0` are the 4.1.3 ones (`ss1`, `192.168.60.2`). `ttya` is off: with no frame
+   `hostname.le0` are the 4.1.3 ones (`ss1`, `192.168.60.2`); the workstation's `build.sh system`
+   renames it `bongo`, Don's SPARCstation 2, with room in `/etc/hosts` for more names. `ttya` is off: with no frame
    buffer the console is ttya, and a getty on both splits every keystroke. (The word `secure` on
    that line lost its last letter in the edit; it is off, so nothing reads it.)
    OpenWindows 2.0 is in `/usr/openwin2`. Still to do: a login choice of window system, and

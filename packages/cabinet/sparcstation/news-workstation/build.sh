@@ -29,6 +29,7 @@ TENOX=$G/DonHopkins/sites/tenox.pdp-11.net/apps/simcity
 U="node $REPO/packages/sunos-ufs/dist/cli.js"
 SYS=$W/disks/news-workstation-work.hd
 SRC=$W/disks/news-workstation-src-work.hd
+HOST=bongo
 T=$(mktemp -d /tmp/news-workstation.XXXX)
 trap 'rm -rf "$T"' EXIT
 export COPYFILE_DISABLE=1
@@ -79,6 +80,12 @@ system() {
 	$U mkdir "$SYS" /home/don/stacks
 	$U chown "$SYS" 100:10 /home/don
 	$U chown "$SYS" 100:10 /home/don/stacks
+
+	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
+	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
+	$U put "$SYS" "$T/hosts" /etc/hosts --gid 10 --mode 644
+	echo "$HOST" > "$T/hostname.le0"
+	$U put "$SYS" "$T/hostname.le0" /etc/hostname.le0 --gid 10 --mode 644
 
 	# The source disk mounts on /src at boot when it is attached, and is skipped when not.
 	$U get "$SYS" /etc/rc.local "$T/rc.local"
