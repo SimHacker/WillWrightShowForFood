@@ -1,0 +1,4 @@
+#!/bin/sh
+# FrameMaker 2.1.1 for OPEN LOOK (Frame Technology, 1991), the NeWS version, under OpenWindows 3.
+# In /home/framemaker; its bin/viewer is FrameViewer. A sample: Open... /home/framemaker/docs/Demo.doc
+exec /home/framemaker/bin/maker "$@"

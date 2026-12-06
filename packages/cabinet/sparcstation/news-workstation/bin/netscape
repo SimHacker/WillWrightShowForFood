@@ -1,0 +1,4 @@
+#!/bin/sh
+# Netscape Navigator 4.61 (June 1999), in /usr/netscape.
+XNLSPATH=/usr/netscape/nls; export XNLSPATH
+exec /usr/netscape/netscape "$@"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# NCSA Mosaic 2.7b4 (1996), in /usr/mosaic.
+exec /usr/mosaic/Mosaic-sun-2.7b4 "$@"

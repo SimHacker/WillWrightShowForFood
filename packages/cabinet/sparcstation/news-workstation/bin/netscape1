@@ -1,0 +1,3 @@
+#!/bin/sh
+# Netscape Navigator 1.0 (Netscape Communications, December 1994), in /usr/netscape1.
+exec /usr/netscape1/netscape "$@"

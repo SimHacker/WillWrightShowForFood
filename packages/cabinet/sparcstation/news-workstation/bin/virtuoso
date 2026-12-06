@@ -1,0 +1,4 @@
+#!/bin/sh
+# Altsys Virtuoso 1.0 (1993), a NeWS drawing program, under OpenWindows 3. In /usr/virtuoso;
+# sample drawings in /usr/virtuoso/SampleArt (Open..., then Earth.vrt and the others).
+exec /usr/virtuoso/Virtuoso.sun/.solaris1/Virtuoso "$@"

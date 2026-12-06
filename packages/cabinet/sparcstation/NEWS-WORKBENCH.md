@@ -149,6 +149,37 @@ takes `--hd1 PATH`.
    with none. The public source disk was searched for
    lines of the server and X11/NeWS sources and has none.
 
+### Applications from Tenox's image
+
+Tenox's SunOS 4.1.4 image for QEMU ([virtuallyfun.com, 18 November
+2026](https://virtuallyfun.com/2026/11/18/sunos-4-1-4-on-qemu-w-hi-res-graphics-and-apps/),
+`sunos414-lemu.tar.lz`, 215 MB, from `files.42718.net/mirror/tenox/os/sunos/Virtual/qemu/SunOS414`)
+has commercial programs installed that the workstation takes: FrameMaker 2.1.1 for OPEN LOOK, the
+NeWS version, in `/home/framemaker`; Altsys Virtuoso 1.0, a NeWS drawing program, in
+`/usr/virtuoso`; Netscape 1.0 (December 1994) in `/usr/netscape1`, Navigator 4.61 in
+`/usr/netscape` and Mosaic 2.7b4 in `/usr/mosaic`. Its disk is a qcow2; `news-workstation/qcow2raw.py`
+makes it a raw image, `$W/dl/lemu/lemu.hd`, which `build.sh apps` only reads. `apps` copies the
+five trees to the same places, `/usr/lib/X11/XKeysymDB` (Motif's key names, which the Netscapes
+and Mosaic look for), and launchers `maker`, `virtuoso`, `netscape1`, `netscape` and `mosaic` into
+`/usr/local/bin`. It also puts the NeWS eyes from `PieMenus` in `/usr/local/news/eyes`: Red Eyes
+(`eyes.ps`) and Floating Eyes (`eyes-home.ps`), Don's; `eye.ps`, NeWS 1's Eyeball window; and Sun's
+`monaeyes`. The image's SunView programs (Micropolis for SunView among them) are not taken.
+
+FrameMaker checks `.fminit2.0/framepasswd` lines, `P/hostid/product/date/password/`, which Frame
+gave out by phone for a machine's hostid. Tenox's are for QEMU's SPARCstation 5, 80123456, and the
+SS2's IDPROM gives 55000001 (the SS1's 51000001). `news-workstation/fmpasswd.py` makes them, from
+the check in `maker2ol.exe` (statically linked and stripped; `gethostid` is the `ta 0` with `%g1`
+142 at 0x2215c0, the license reader is at 0x18bd40 and the password at 0x18b3b8): the type, hostid
+and date, with `/` made `.`, `o` made `0` and letters upper case, interleaved a character each into
+24 characters; each 8 through DES `crypt(3)` with a salt for the product's first letter (`M` ZZ,
+`I` BC, `V` LG, `D` BB, `W` NZ), keeping 4 characters after the salt; and of those 12, a letter
+becomes its code mod 10 and `.` becomes 0. Tenox's three lines come out the same
+(`fmpasswd.py --check`). `apps` writes lines for all three hostids, to 31 December 2099.
+
+Virtuoso's license server (`issd`) is skipped by Tenox's patch to
+`.solaris1/Virtuoso` (the 1993 one is `Virtuoso.orig`): the branches at 0x1b334c and 0x1da920 after
+its two license checks are made never and always taken, so it runs on any host.
+
 The snapshots, made on 6 December 2026 with `sparc-prom.mjs --model ss2 --ram 64
 --nvram nvram/sun4_75/timekpr --hd disks/news-workstation.hd --hd1
 disks/news-workstation-src.hd --fb bwtwo,cgthree --kbd --keys-at 30 'b\r' --keys-at 150

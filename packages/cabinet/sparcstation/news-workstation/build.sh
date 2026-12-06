@@ -13,6 +13,9 @@
 #   build.sh tools     onto both work images: GNU make, gcc and libg++ sources and the Self 4.0
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
+#   build.sh home      onto the system work image again: root's and don's startup files, the host
+#   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
+#                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -48,6 +51,56 @@ install_tar() {
 	$U install "$image" "$tar" --prefix "$prefix" --uid "$uid" --gid "$gid" "$@"
 }
 
+# root's and don's startup files, the same, and the host's name. Also onto a work image that
+# has been built on: build.sh home.
+home() {
+	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
+		mode=644
+		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
+		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
+		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
+	done
+
+	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
+	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
+	$U put "$SYS" "$T/hosts" /etc/hosts --gid 10 --mode 644
+	echo "$HOST" > "$T/hostname.le0"
+	$U put "$SYS" "$T/hostname.le0" /etc/hostname.le0 --gid 10 --mode 644
+}
+
+# Applications from Tenox's SunOS 4.1.4 image for QEMU (virtuallyfun.com, 18 November 2026):
+# sunos414-lemu.tar.lz from files.42718.net/mirror/tenox/os/sunos/Virtual/qemu/SunOS414, its
+# sunos414.qcow2 made raw with qcow2raw.py into $W/dl/lemu/lemu.hd, which is only read. Also onto
+# a work image that has been built on: build.sh apps.
+LEMU=$W/dl/lemu/lemu.hd
+apps() {
+	[ -e "$LEMU" ] || { echo "$LEMU: unpack sunos414-lemu.tar.lz and run qcow2raw.py" >&2; exit 1; }
+	# FrameMaker 2.1.1 for OPEN LOOK (NeWS), Virtuoso 1.0 (with Tenox's two branches that skip its
+	# license server), Netscape 1.0 and 4.61, Mosaic 2.7b4.
+	for d in /home/framemaker /usr/virtuoso /usr/netscape1 /usr/netscape /usr/mosaic; do
+		$U rm "$SYS" "$d" 2>/dev/null || true
+		$U tar "$LEMU" "$d" "$T/app.tar"
+		install_tar "$SYS" "$T/app.tar" "$d" 0 10
+	done
+	# Motif's key names, which the Netscapes and Mosaic look for.
+	$U mkdir "$SYS" /usr/lib/X11
+	$U get "$LEMU" /usr/lib/X11/XKeysymDB "$T/XKeysymDB"
+	$U put "$SYS" "$T/XKeysymDB" /usr/lib/X11/XKeysymDB --gid 10 --mode 444
+	# FrameMaker's passwords for the SS2's hostid and the SS1's (fmpasswd.py), and Tenox's for QEMU's.
+	python3 "$HERE/fmpasswd.py" 55000001 51000001 80123456 > "$T/framepasswd"
+	$U put "$SYS" "$T/framepasswd" /home/framemaker/.fminit2.0.ps/framepasswd --gid 10 --mode 644
+	for f in maker virtuoso netscape1 netscape mosaic; do
+		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+
+	# The NeWS eyes: Red Eyes and Floating Eyes, Don's; eye.ps, NeWS 1's Eyeball; Sun's monaeyes.
+	$U mkdir "$SYS" /usr/local/news/eyes
+	for f in Misc/eyes.ps Misc/eyes-home.ps NeWS/eye.ps NeWS/monaeyes; do
+		$U put "$SYS" "$G/PieMenus/$f" "/usr/local/news/eyes/${f##*/}" --gid 10 --mode 644
+	done
+	$U check "$SYS"
+}
+
 system() {
 	[ -e "$SYS" ] && { echo "$SYS exists; remove it to start again" >&2; exit 1; }
 	cp -c "$W/disks/sunos414.hd" "$SYS"
@@ -58,12 +111,7 @@ system() {
 		$U rm "$SYS" "$f"
 	done
 
-	# root and don: the same startup files. don has no password, like root.
-	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
-		mode=644
-		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
-		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
-	done
+	# don has no password, like root.
 	$U get "$SYS" /etc/passwd "$T/passwd"
 	if ! grep -q '^don:' "$T/passwd"; then
 		awk '/^\+:$/ && !done { print "don::100:10:Don Hopkins:/home/don:/bin/csh"; done = 1 } { print }' "$T/passwd" > "$T/passwd.new"
@@ -72,20 +120,10 @@ system() {
 	grep -q '^don::100:10:' "$T/passwd" || { echo "passwd: no don line" >&2; exit 1; }
 	$U put "$SYS" "$T/passwd" /etc/passwd --gid 10 --mode 644
 	$U mkdir "$SYS" /home/don
-	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
-		mode=644
-		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
-		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
-	done
 	$U mkdir "$SYS" /home/don/stacks
 	$U chown "$SYS" 100:10 /home/don
 	$U chown "$SYS" 100:10 /home/don/stacks
-
-	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
-	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
-	$U put "$SYS" "$T/hosts" /etc/hosts --gid 10 --mode 644
-	echo "$HOST" > "$T/hostname.le0"
-	$U put "$SYS" "$T/hostname.le0" /etc/hostname.le0 --gid 10 --mode 644
+	home
 
 	# The source disk mounts on /src at boot when it is attached, and is skipped when not.
 	$U get "$SYS" /etc/rc.local "$T/rc.local"
@@ -105,6 +143,7 @@ ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if|' "$G/Pi
 	for f in date news11 goodnews psiber simcity simcity-x11 openwin-olwm; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
+	apps
 
 	# NeWS 1.1's lib/NeWS without the 2011 edits, and with the Type 4 keyboard (news11-lib.py).
 	# news11-build.sh adds the server that drives the cgthree.
@@ -277,6 +316,6 @@ finish() {
 }
 
 case ${1:-} in
-system | source | finish | tools) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools" >&2; exit 2 ;;
+system | source | finish | tools | home | apps) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps" >&2; exit 2 ;;
 esac
