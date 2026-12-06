@@ -153,6 +153,22 @@
 		const i = rates.findIndex((r) => r.rate === pace.rate && r.skip === pace.skip);
 		return i >= 0 ? i : rates.findIndex((r) => r.label === 'MAX');
 	});
+	const KEY_PACE = 'sparc-key-pace';
+	const KEY_PACE_TITLE =
+		"While a key is held down, the machine runs no faster than a real one. The boot PROM, SunOS's console and X repeat a held key after a delay timed by the machine's own clock, so at MAX a quick tap would last long enough there to repeat: wwwwoooorrrdddd. Lit while it is slowing the machine. Off, the machine keeps its speed and a tap can repeat";
+	/** Keys at real speed: the worker keeps to the wall clock while a key is down. Kept in this browser. */
+	let keyPace = $state(globalThis.localStorage?.getItem(KEY_PACE) !== 'off');
+	/** A held key is keeping the machine to the wall clock now. */
+	let keyHeld = $state(false);
+	const ESC_THROUGH = 'sparc-escape-through';
+	const ESC_TITLE =
+		"Off full screen, the browser keeps Escape for ending pointer lock. With this on, the Escape that ends it goes to the Sun too, so vi and Emacs get theirs, and the next click on the screen locks the pointer again. Full screen, Keyboard Lock gives Escape to the Sun and holding it down lets go. Ctrl-[ is Escape to vi and Emacs too, always";
+	/** Escape goes to the Sun too: the Escape that ends pointer lock is pressed on the Sun's keyboard. Kept in this browser. */
+	let escThrough = $state(globalThis.localStorage?.getItem(ESC_THROUGH) !== 'off');
+	/** The page let the pointer go itself (the lock button), so no Escape ended the lock. */
+	let letting = false;
+	/** When an Escape last went to the Sun from the browser's keys. */
+	let escAt = -Infinity;
 	/** The screen has the keyboard focus. */
 	let screenOn = $state(false);
 	/** The browser has locked the pointer to a screen. */
@@ -187,7 +203,7 @@
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
-	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/];
+	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/];
 	const bar = toolbar('sparc');
 
 	/** @param {any} msg @param {Transferable[]} [transfer] */
@@ -234,16 +250,41 @@
 	const lockedIn = () => views.some((v) => !!v && v.doc.pointerLockElement === v.canvas);
 
 	function syncLock() {
+		const was = lockedSlot;
 		lockedSlot = views.findIndex((v) => !!v && v.doc.pointerLockElement === v.canvas);
 		locked = lockedSlot >= 0;
 		if (locked) {
 			wantLock = false;
 			mouseSlot = lockedSlot;
+		} else if (was >= 0) {
+			const v = views[was];
+			const asked = letting;
+			letting = false;
+			// The browser ends the lock on Escape and keeps the press to itself, or hands it on after.
+			if (escThrough && !asked && v && v.doc.hasFocus() && v.doc.visibilityState === 'visible')
+				setTimeout(() => {
+					if (performance.now() - escAt > 400) tapEscape();
+				}, 150);
 		}
+	}
+
+	/** A press of the Sun's Escape key. */
+	function tapEscape() {
+		const code = TYPE5_CODES.Escape;
+		if (code === undefined) return;
+		send({ type: 'key', code, down: true });
+		send({ type: 'key', code, down: false });
 	}
 
 	function syncFull() {
 		fullSlot = views.findIndex((v) => !!v && !!v.doc.fullscreenElement && v.doc.fullscreenElement === v.canvas.closest('.stage'));
+		// Full screen, Keyboard Lock gives the page Escape: a press is the Sun's, holding it lets go.
+		for (const v of views) {
+			const keyboard = /** @type {any} */ (v?.win.navigator)?.keyboard;
+			if (!v || !keyboard?.lock) continue;
+			if (v.doc.fullscreenElement) keyboard.lock(['Escape']).catch(() => {});
+			else keyboard.unlock();
+		}
 	}
 
 	/** The machine: the worker, started on the entry's system. Its screens come and go with `screenView`. */
@@ -262,6 +303,7 @@
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') tracking = true;
+			else if (msg.type === 'held') keyHeld = msg.on;
 			else if (msg.type === 'warp') {
 				if (lockedIn()) return;
 				wantLock = true;
@@ -286,6 +328,7 @@
 		});
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
+		w.postMessage({ type: 'keyPace', on: untrack(() => keyPace) });
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
 		pending = [];
 		const onHide = () => {
@@ -506,6 +549,7 @@
 		if (code === undefined) return;
 		e.preventDefault();
 		if (isDown && e.repeat) return;
+		if (isDown && e.code === 'Escape') escAt = performance.now();
 		send({ type: 'key', code, down: isDown });
 	}
 
@@ -556,6 +600,19 @@
 		send({ type: 'speed', rate: r.rate, skip: r.skip });
 	}
 
+	/** @param {boolean} on */
+	function setEscThrough(on) {
+		escThrough = on;
+		localStorage.setItem(ESC_THROUGH, on ? 'on' : 'off');
+	}
+
+	/** @param {boolean} on */
+	function setKeyPace(on) {
+		keyPace = on;
+		localStorage.setItem(KEY_PACE, on ? 'on' : 'off');
+		send({ type: 'keyPace', on });
+	}
+
 	/** The screen is in its own window and this click was not: that window has to be clicked, so it comes forward. @param {View} v */
 	function elsewhere(v) {
 		if (v.doc === document || v.doc.hasFocus()) return false;
@@ -569,6 +626,7 @@
 		if (!v || elsewhere(v)) return;
 		const { canvas, doc } = v;
 		if (doc.pointerLockElement === canvas) {
+			letting = true;
 			doc.exitPointerLock();
 			return;
 		}
@@ -605,7 +663,9 @@
 		wantLock && !locked
 			? 'A program moved the Sun cursor, and the next move brings it back under yours. With pointer lock on, it stays where the program put it.'
 			: locked
-				? 'Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Escape lets it go.'
+				? fullSlot >= 0
+					? 'Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Full screen, Escape is the Sun’s; hold it down to let go.'
+					: `Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Escape lets it go${escThrough ? ', and goes to the Sun too' : ''}; a click locks it again.`
 				: 'Pointer lock is off: the Sun cursor goes where yours is over the screen. A click on the screen turns it on.'
 	);
 	const runSummary = $derived(
@@ -619,9 +679,11 @@
 		const off = [
 			bar.offer('pointer-lock', 'Pointer lock', barLock, 'control', ['sparc-screen']),
 			bar.offer('fullscreen', 'Full screen', barFull, 'control', ['sparc-screen']),
+			bar.offer('escape-through', 'Escape goes to the Sun too', escBox, 'control', ['sparc-screen']),
 			bar.offer('screen-window', 'The screen in its own tab', barWindow, 'control', ['sparc-screen']),
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
+			bar.offer('key-pace', 'Keys at real speed', keyPaceBox, 'control', ['sparc-run']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
 			bar.offer('sparc-stats', 'Running', statsPanel, 'panel', ['sparc-run'], statsBrief),
 			bar.offer('sparc-disk', 'The disk', diskPanel, 'panel', ['sparc-disk'], diskBrief)
@@ -665,6 +727,20 @@
 
 {#snippet speedMenu()}
 	<RateSlider label="The SPARCstation's speed, slowest to fastest" {rates} index={paceAt} onpick={pickPace} />
+{/snippet}
+
+{#snippet escBox()}
+	<label class="keypace" title={ESC_TITLE}>
+		<input type="checkbox" checked={escThrough} onchange={(e) => setEscThrough(e.currentTarget.checked)} />
+		Escape goes to the Sun too
+	</label>
+{/snippet}
+
+{#snippet keyPaceBox()}
+	<label class={['keypace', { held: keyHeld && keyPace }]} title={KEY_PACE_TITLE}>
+		<input type="checkbox" checked={keyPace} onchange={(e) => setKeyPace(e.currentTarget.checked)} />
+		Keys at real speed
+	</label>
 {/snippet}
 
 {#snippet readout()}
@@ -808,6 +884,7 @@
 			{#if key === 'sparc-screen'}
 				<Outline id="sparc-screen" move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
 					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /><Pinnable {bar} id="screen-window" /></p>
+					<p class="row"><Pinnable {bar} id="escape-through" /></p>
 					<p class="note">{lockTitle}</p>
 					<p class="note">
 						Keys go to the Type 5 keyboard while the screen is focused, the pointer is locked, or nothing else is taking them. Delete is the Sun Delete key. The speaker opens on the first click or key.
@@ -850,6 +927,7 @@
 			{:else if key === 'sparc-run'}
 				<Outline id="sparc-run" move={moveNode} title="Run" hint="How fast it runs, and Stop-A back to the PROM" summary={runSummary} pin={{ bar, id: 'sparc-stats' }}>
 					<p class="row"><Pinnable {bar} id="speed" /><Pinnable {bar} id="stop-a" /><Pinnable {bar} id="readout" /></p>
+					<p class="row"><Pinnable {bar} id="key-pace" /></p>
 					{@render statsPanel()}
 				</Outline>
 			{:else if key === 'sparc-sunos'}
@@ -990,6 +1068,19 @@
 	}
 	.readout {
 		font-variant-numeric: tabular-nums;
+	}
+	.keypace {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		padding: 0 0.3rem;
+		border-radius: 3px;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.keypace.held {
+		background: #f5c66a;
+		color: #000;
 	}
 	.outline {
 		display: flex;

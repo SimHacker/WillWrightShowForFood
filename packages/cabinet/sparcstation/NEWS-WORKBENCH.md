@@ -512,15 +512,17 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
 - `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands where the browser's is.
 - Server errors in `~/openwin.log` and `~/news11.log`, copied to ttya, which the page shows
   as Serial port A.
-- A root menu, under way: `news-workstation/rootmenu.ps`, which `.xinitrc` loads after owm and
-  `build.sh home` installs. OpenWindows 3's root menu is olwm's, and owm only has the hooks
-  (`SetRootMenu`, and `SPAWN`, which writes to a C client that is not there). Each frame buffer
-  gets a TNT pie menu, a promoted `PieMenuStart` and its own event manager, as a client of
-  `PieMenuService`; programs start with `runprogram`. On a clone it pops up on the background
-  with its submenus (Shell, Games, HyperLook, Eyes, Self, NeMACS, Demos, Apps). Not yet: Red
-  Eyes, a PostScript program run in a forked process, makes an error that reaches the menu's
-  event manager, and the menu does not come up again; the Unix launches are untested behind
-  it. Near the screen's edge the pie is cut off.
+- The root menu: `news-workstation/rootmenu.ps`, which `.xinitrc` loads after owm and
+  `build.sh home` installs (on the work disk, not yet in a published image or snapshot).
+  OpenWindows 3's root menu is olwm's, and owm only has the hooks (`SetRootMenu`, and `SPAWN`,
+  which writes to a C client that is not there). Each frame buffer gets a TNT pie menu, a
+  promoted `PieMenuStart` and `PieMenuStop` (which the pie sends its client as it goes down;
+  without it every choice ended in an error in the menu's event manager, and the menu never came
+  up again) and its own event manager, as a client of `PieMenuService`. Programs start with
+  `runprogram`, a PostScript one as a `psh` of its own, so its errors stay in its connection.
+  Checked on a clone: Shell, Games, HyperLook, Eyes, Self, NeMACS, Demos and Apps; Red Eyes and a
+  Shell from it, and the menu again after each. The first pop-up after login takes a few seconds.
+  To do: near the screen's edge the pie is cut off; try each launch.
 
 The page: a pointer-lock checkbox (a click on the screen locks it when checked) that goes with
 full screen, and an on-screen Sun keyboard, full (the Type 5's rows) or short (Stop, Again,

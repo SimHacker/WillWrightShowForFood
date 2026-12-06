@@ -3,8 +3,8 @@
 % loading it again replaces it.
 %
 % A launch is runprogram (forkunix in NeWS 1): the server's own environment, from openwin,
-% with DISPLAY :0. A PostScript program runs in a process forked from the menu's event
-% manager, in a process group of its own.
+% with DISPLAY :0. A PostScript program is a psh of its own, a connection apart from the menu,
+% so its errors end its own process and not the menu's event manager.
 
 /NeWS 3 0 findpackage beginpackage
 /TNTCore 3 0 findpackage beginpackage
@@ -18,10 +18,7 @@
 } def
 
 /RunPS { % (file.ps) => notifier
-    [/pop cvx /pop cvx
-	[/newprocessgroup cvx /framebuffer cvx /setcanvas cvx 8 -1 roll /run cvx] cvx
-	/fork cvx /pop cvx
-    ] cvx
+    (/usr/openwin/bin/psh ) exch append Run
 } def
 
 /Pie { % [items] => pie
@@ -117,6 +114,10 @@
     /RootPie RootPie /promote fb send
     /PieMenuStart { % invoker posname event => invoker posname event pie true
 	RootPie true
+    } /promote fb send
+    % The pie sends this to its client as it goes down.
+    /PieMenuStop { % pie => -
+	pop
     } /promote fb send
     /eventmgr fb send null eq {
 	/new ClassEventMgr send

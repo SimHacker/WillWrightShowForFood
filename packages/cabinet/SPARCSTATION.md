@@ -778,6 +778,20 @@ Built, in `apps/ties`:
   stops at fixed and random places (`SEED`), clicks Next Page in the Help Viewer, and has the
   Exit notice warp the pointer onto Cancel and back. L1-A sends Stop with A. Full screen is the
   screen and its bar.
+  Two settings say what the page does to the keys, each a checkbox at home in its node, pinnable,
+  on at first and kept in this browser (Preferences resets them):
+  - **Keys at real speed** (Run): while a key is held down, the worker runs no faster than the
+    wall clock. The boot PROM, SunOS's console and X repeat a held key after a delay timed by the
+    machine's clock, so flat out a quick tap lasted long enough there to repeat ("wwwwoooorrrdddd"
+    at the `ok` prompt). The checkbox lights while it is slowing the machine (the worker's `held`
+    message). `apps/ties/scripts/openboot-keys-check.mjs` types at the PROM;
+    `sparc-settings-check.mjs` checks both settings.
+  - **Escape goes to the Sun too** (The screen): off full screen the browser keeps Escape for
+    ending pointer lock, and no page can stop it. With this on, a lock that ends unasked while the
+    page has the focus presses the Sun's Escape, unless the browser handed the key on as well, so
+    vi and Emacs get theirs; the next click on the screen locks the pointer again. Full screen,
+    Keyboard Lock (`navigator.keyboard.lock(['Escape'])`, Chrome) gives the page Escape, so a press
+    is the Sun's and holding it down lets go. Ctrl-[ is Escape to vi and Emacs in any case.
   "Screen in its own tab" moves the screen into a normal tab of its own, in front
   ([node-window.js](../../apps/ties/src/lib/node-window.js)), to drag out of the window, onto
   another monitor, into a tab group, and fill it there, and "Back to the page", or closing that

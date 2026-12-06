@@ -152,6 +152,19 @@ A pinned panel opens and closes in the toolbar (▾/▸, kept with its place). C
 title and its `brief`, if its owner offered one: a line of what matters and the buttons used
 most, such as a program's Start and Quit.
 
+## Nothing the emulator does is a secret
+
+Whatever the page or the emulator does on the person's behalf, beyond the machine itself, is a
+setting with a home in the outline (Don, 6 December 2026): named for what it does, with a
+tooltip that says why, on or off at first as suits most people, pinnable, kept in this browser,
+reset by Preferences, and lit or summarized while it is acting. A behavior nobody can see is
+taken for a bug, and one nobody can find is a feature lost: surfacing them shows what the
+emulator can do, documents it where it is used, and lets anyone turn it off. This matters most
+for what people rely on: speech, music and sound, captions, and the other accessibility aids,
+which have to be easy to find, learn, turn on, set up and turn off. The SPARCstation's first two
+are Keys at real speed and Escape goes to the Sun too (SPARCSTATION.md, "In the page"); the
+Apple's speed, mute and joystick, and the PDP-10's halves, are of the same kind.
+
 ## Preferences (`PagePrefs.svelte`)
 
 The last node of a machine page's outline, the way back to how the page first came. Reset the

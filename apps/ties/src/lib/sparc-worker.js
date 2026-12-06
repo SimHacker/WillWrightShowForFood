@@ -470,9 +470,11 @@ let statsWall = 0;
 
 /** @param {number} r */
 function setRate(r) {
+	const was = rate;
 	rate = r;
 	paceWall = performance.now();
 	paceCycles = m?.cpu.cycles ?? 0;
+	if (keysDown.size && was > 1 !== r > 1) heldNow();
 }
 
 /** Input from the page: with `skip`, idle time keeps the wall clock's pace for a while. */
@@ -484,9 +486,11 @@ function touched() {
  * The keys the page holds down. While any is, the machine runs no faster than the wall clock:
  * the boot PROM, SunOS's console and the window system repeat a key held past a delay timed by
  * the machine's clock, and faster than the wall a quick press is held long enough to repeat.
+ * The page's "Keys at real speed" turns it off (`keyPace`).
  * @type {Set<number>}
  */
 const keysDown = new Set();
+let keyPace = true;
 /** The wall time and the cycle count when the first of `keysDown` went down. */
 let heldWall = 0;
 let heldCycles = 0;
@@ -497,8 +501,15 @@ function keyHeld(code, down) {
 		heldWall = performance.now();
 		heldCycles = m?.cpu.cycles ?? 0;
 	}
+	const was = keysDown.size > 0;
 	if (down) keysDown.add(code);
 	else keysDown.delete(code);
+	if (was !== keysDown.size > 0) heldNow();
+}
+
+/** Tells the page whether a held key is keeping the machine to the wall clock now. */
+function heldNow() {
+	post({ type: 'held', on: keyPace && keysDown.size > 0 && rate > 1 });
 }
 
 const heard = new Float32Array(2048);
@@ -597,7 +608,7 @@ function loop() {
 		const start = performance.now();
 		const until = start + SLICE_MS;
 		const paced = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * m.model.clock * rate;
-		const limit = keysDown.size ? Math.min(paced, heldCycles + ((start - heldWall) / 1000) * m.model.clock) : paced;
+		const limit = keyPace && keysDown.size ? Math.min(paced, heldCycles + ((start - heldWall) / 1000) * m.model.clock) : paced;
 		if (rate === Infinity && (!skip || start - lastInput < PACE_AFTER_INPUT_MS)) {
 			const held = m.idleBudget === Infinity ? 0 : m.idleBudget;
 			m.idleBudget = Math.min(m.model.clock / 50, held + ((start - lastLoop) / 1000) * m.model.clock);
@@ -728,6 +739,7 @@ onmessage = (e) => {
 			return;
 		case 'allUp':
 			keysDown.clear();
+			heldNow();
 			kbd.allUp();
 			return;
 		case 'mouse':
@@ -788,6 +800,10 @@ onmessage = (e) => {
 		case 'speed':
 			skip = !!msg.skip;
 			setRate(msg.rate);
+			return;
+		case 'keyPace':
+			keyPace = !!msg.on;
+			heldNow();
 			return;
 		case 'flush':
 			for (const d of disks) {
