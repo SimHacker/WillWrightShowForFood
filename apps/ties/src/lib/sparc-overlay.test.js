@@ -26,7 +26,7 @@ test('a torn record at the end is dropped, and a foreign file is empty', () => {
 	assert.equal(readOverlay(new Uint8Array([1, 2, 3, 4, 5])).size, 0);
 });
 
-test('the file name follows the disk and the snapshot', () => {
+test('the file name follows the disk, its image and the snapshot', () => {
 	assert.equal(
 		overlayName('http://localhost:5199/packs/sparc/disks/sunos413.hd', ''),
 		'disks_sunos413.hd__boot'
@@ -34,5 +34,9 @@ test('the file name follows the disk and the snapshot', () => {
 	assert.equal(
 		overlayName('http://localhost:5199/packs/sparc/disks/sunos413.hd', 'http://localhost:5199/packs/sparc/snaps/sunos413-openwin.zip'),
 		'disks_sunos413.hd__snaps_sunos413-openwin.zip'
+	);
+	assert.equal(
+		overlayName('http://localhost:5199/packs/sparc/disks/sunos413.hd', '', '95998fbabb200fe971c13d300e14e75e17f95e6b'),
+		'disks_sunos413.hd_95998fbabb20__boot'
 	);
 });

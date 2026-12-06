@@ -18,8 +18,13 @@ public. The page's entry is `systems/news-workstation` and its guide is
   source tape (`openwin/x11news`). Neither of those is published. XView and OLIT are not wanted
   on any disk.
 
-`snaps/news-workstation.zip` is the page's start: logged in as `don`, OpenWindows 3 up, saved
-340 seconds after a fresh boot of the two disks. It replaces the `news-workbench` and `sunos414`
+The machine is a SPARCstation 2 with 64 MB, a bwtwo console and a cgthree.
+`snaps/news-workstation.zip` is the page's start: logged in as `don` on the console, OpenWindows
+3 up on the cgthree, saved 400 seconds after a fresh boot of the two disks.
+`snaps/simcitynet-x11.zip` and `snaps/self-4.zip` are the same machine under olwm, with
+Multi Player SimCity for X11 and Self 4.0 running. Each snapshot records the sha1 of both disks,
+and the page refuses it on any other image, so rebuilding the disks means making all three
+again (below). It replaces the `news-workbench` and `sunos414`
 entries, `snaps/sunos414-jets.zip` and `disks/sunos414.hd` on the page. Those files stay on the
 server, unused.
 
@@ -134,23 +139,20 @@ takes `--hd1 PATH`.
    The VM built from source starts, but cannot read the 1995 world ("snapshot format error
    reading eden: bytes_top < bytes_bottom"); it needs a world built from `/src/self-4.0/objects`
    with it.
-4. `build.sh finish N`: fresh, packed images of both, `disks/news-workstation-N.hd` and
-   `news-workstation-src-N.hd`, with free space zeroed, so nothing deleted from the private disk
-   is left in the public one. Each rebuild is a new generation: a snapshot checks a disk's size
-   and not its blocks, so a snapshot made on one image would run on a changed one and break.
-   `finish` refuses to write an image that exists. The first images, `news-workstation.hd` and
-   `news-workstation-src.hd`, are system `newsws` (an SS1 with 16 MB) with its snapshots;
-   generation 2, with gcc and Self, is `newsws2`, an SS2 with 64 MB. The public source disk was searched for
+4. `build.sh finish`: fresh, packed images of both, `disks/news-workstation.hd` and
+   `news-workstation-src.hd`, with free space zeroed, so nothing deleted from the private disk
+   is left in the public one, and writes their `.sha1` sidecars. The snapshots record those
+   sha1s, so after a `finish` the three below are made again; the page would refuse the old
+   ones. Saved disk writes in the browser are keyed by the sha1 too, so a rebuilt image starts
+   with none. The public source disk was searched for
    lines of the server and X11/NeWS sources and has none.
 
-Then a fresh boot of the two, `don`, `openwin`, and `--save snaps/news-workstation.zip`.
-
-Generation 2's snapshots, made on 5 December 2026 with `sparc-prom.mjs --model ss2 --ram 64
---nvram nvram/sun4_75/timekpr --hd disks/news-workstation-2.hd --hd1
-disks/news-workstation-src-2.hd --fb bwtwo,cgthree --kbd --keys-at 30 'b\r' --keys-at 150
+The snapshots, made on 6 December 2026 with `sparc-prom.mjs --model ss2 --ram 64
+--nvram nvram/sun4_75/timekpr --hd disks/news-workstation.hd --hd1
+disks/news-workstation-src.hd --fb bwtwo,cgthree --kbd --keys-at 30 'b\r' --keys-at 150
 'don\r'`, then, by emulated second:
 
-- `snaps/news-workstation-2-screens.zip`: at 165 `openwin -dev /dev/cgthree0`; the mouse to
+- `snaps/news-workstation.zip`: at 165 `openwin -dev /dev/cgthree0`; the mouse to
   the corner at 380 (`--mouse-fast-at`), `--mouse-at 383 150 30`, a click at 388 into the
   shell jet, and at 390 `xset m 1 1; clear`; saved at 400.
 - `snaps/simcitynet-x11.zip`: at 160 `sh -c 'sleep 200; DISPLAY=unix:0; export DISPLAY; xset m
@@ -420,18 +422,13 @@ shooting them again.
   and its own tab. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
   slot 1`, `cgthree0 at SBus slot 2`). Two entries use it. "The NeWS workstation, from power
   on" boots on the console, the cgthree hidden. "The NeWS workstation" is
-  `snaps/news-workstation-screens.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
+  `snaps/news-workstation.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
   so the boot and the kernel's messages stay on the hidden bwtwo and OpenWindows is on the
-  cgthree, the only screen shown. Made with:
-  ```sh
-  node scripts/sparc-prom.mjs --hd $W/disks/news-workstation.hd --hd1 $W/disks/news-workstation-src.hd \
-    --fb bwtwo,cgthree --kbd --seconds 350 --keys-at 100 'don\r' --keys-at 115 'openwin -dev /dev/cgthree0\r' \
-    --mouse-fast-at 330 -2000 -2000 --mouse-at 333 150 30 --click-at 338 0 --keys-at 340 'xset m 1 1; clear\r' \
-    --png /tmp/screens.png --save $W/snaps/news-workstation-screens.zip
-  ```
+  cgthree, the only screen shown. How it is made is under
+  [Building the NeWS workstation](#building-the-news-workstation).
   The `xset` is typed into the upper jet because the session does not run it yet (the `.cshrc`
   and env work), and the page's pointer needs a pixel a pixel; `openwin`'s own `-a 1 -t 1`
-  leaves the cgthree white. `snaps/news-workstation.zip`, the single cgthree, stays as it was.
+  leaves the cgthree white.
 - One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumes one
   screen; with OpenWindows on two, a view's pointer has to land on that screen, through the X
   screen layout (left or right), since the guest decides which screen the pointer is on.

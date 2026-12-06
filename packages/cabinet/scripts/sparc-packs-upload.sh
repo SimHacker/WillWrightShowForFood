@@ -31,15 +31,11 @@ FILES=(
 	snaps/openboot.zip
 	snaps/simcity-hyperlook.zip
 	snaps/news-workstation.zip
-	snaps/news-workstation-screens.zip
-	snaps/news-workstation-2-screens.zip
 	snaps/simcitynet-x11.zip
 	snaps/self-4.zip
 	disks/sunos413.hd
 	disks/news-workstation.hd
 	disks/news-workstation-src.hd
-	disks/news-workstation-2.hd
-	disks/news-workstation-src-2.hd
 	solaris21/disks/solaris21.hd
 )
 

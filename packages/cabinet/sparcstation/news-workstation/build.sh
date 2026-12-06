@@ -5,10 +5,11 @@
 #   build.sh system    disks/news-workstation-work.hd, a clone of sunos414.hd, with everything
 #   build.sh source    disks/news-workstation-src-work.hd, the public source disk, a clone of
 #                      sunos414-src.hd without Sun's NeWS 1.1 server source and the X11/NeWS tape
-#   build.sh finish N  disks/news-workstation-N.hd and news-workstation-src-N.hd, fresh images of
-#                      the two, packed, with no free space (so nothing deleted is left in them).
-#                      Each rebuild is a new generation N: a snapshot checks a disk's size and not
-#                      its blocks, so a published image is never written again
+#   build.sh finish    disks/news-workstation.hd and news-workstation-src.hd, fresh images of
+#                      the two, packed, with no free space (so nothing deleted is left in them),
+#                      and their .sha1 sidecars. A snapshot records the sha1 of the disks it was
+#                      made on and the page refuses it on others, so the snapshots that run on
+#                      these are made again after a finish (NEWS-WORKBENCH.md)
 #   build.sh tools     onto both work images: GNU make, gcc and libg++ sources and the Self 4.0
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
@@ -255,19 +256,20 @@ tools() {
 }
 
 finish() {
-	local n="${1:?finish takes the generation, as in finish 2 for news-workstation-2.hd}"
-	local sys="$W/disks/news-workstation-$n.hd" src="$W/disks/news-workstation-src-$n.hd"
-	if [ -e "$sys" ] || [ -e "$src" ]; then
-		echo "$sys or $src exists, and snapshots may run on it; finish a new generation" >&2
-		exit 1
-	fi
-	$U build "$SYS" --out "$sys" --zero-swap --zero-free --pack
-	$U build "$SRC" --out "$src" --zero-free --pack
-	$U check "$sys"
-	$U check "$src"
+	local sys="$W/disks/news-workstation.hd" src="$W/disks/news-workstation-src.hd"
+	rm -f "$sys.new" "$src.new"
+	$U build "$SYS" --out "$sys.new" --zero-swap --zero-free --pack
+	$U build "$SRC" --out "$src.new" --zero-free --pack
+	$U check "$sys.new"
+	$U check "$src.new"
+	for d in "$sys" "$src"; do
+		mv "$d.new" "$d"
+		shasum "$d" | cut -d' ' -f1 >"$d.sha1"
+	done
+	echo "finished; make the snapshots that run on these again (NEWS-WORKBENCH.md)"
 }
 
 case ${1:-} in
 system | source | finish | tools) "$@" ;;
-*) echo "usage: $0 system|source|finish N|tools" >&2; exit 2 ;;
+*) echo "usage: $0 system|source|finish|tools" >&2; exit 2 ;;
 esac

@@ -100,6 +100,13 @@ test("a snapshot resumes in lockstep with the machine it was saved from", async 
 	assert.deepEqual(b.disk.writtenBlocks().get(3), a.disk.writtenBlocks().get(3));
 });
 
+test("a snapshot refuses a disk whose sha1 is not the one it was made on", async () => {
+	const zip = await saveSun4cZip(machine().m, "made", { 3: "a".repeat(40) });
+	await loadSun4cZip(machine().m, zip, { 3: "a".repeat(40) });
+	await loadSun4cZip(machine().m, zip);
+	await assert.rejects(loadSun4cZip(machine().m, zip, { 3: "b".repeat(40) }), /another image of SCSI target 3/);
+});
+
 test("the image a flushed snapshot runs on goes through a load and the next save", async () => {
 	const a = machine();
 	const yml = new TextEncoder().encode("sha1: 95998fbabb200fe971c13d300e14e75e17f95e6b\nname: sunos414-desktop.hd\nblocks: 64\n");

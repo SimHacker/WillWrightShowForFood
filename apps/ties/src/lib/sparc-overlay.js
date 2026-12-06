@@ -10,15 +10,20 @@
 export const HEADER = new Uint8Array([0x53, 0x50, 0x4f, 0x56]);
 export const RECORD = 4 + 512;
 
-/** A file name for this disk and, when the page opens a snapshot, that snapshot. @param {string} diskUrl @param {string} snapshotUrl */
-export function overlayName(diskUrl, snapshotUrl) {
+/**
+ * A file name for this disk, the image's sha1 when it is known, and, when the page opens a
+ * snapshot, that snapshot. With the sha1 in it, an image rebuilt under the same name starts with
+ * no writes, rather than with another image's blocks played over it.
+ * @param {string} diskUrl @param {string} snapshotUrl @param {string} [sha]
+ */
+export function overlayName(diskUrl, snapshotUrl, sha = '') {
 	const tail = (/** @type {string} */ url) => {
 		const path = new URL(url, 'http://local').pathname;
 		const at = path.indexOf('/packs/sparc/');
 		const rest = at >= 0 ? path.slice(at + '/packs/sparc/'.length) : path.replace(/^\//, '');
 		return rest.replace(/[^A-Za-z0-9._-]+/g, '_');
 	};
-	return `${tail(diskUrl)}__${snapshotUrl ? tail(snapshotUrl) : 'boot'}`;
+	return `${tail(diskUrl)}${sha ? `_${sha.slice(0, 12)}` : ''}__${snapshotUrl ? tail(snapshotUrl) : 'boot'}`;
 }
 
 /**

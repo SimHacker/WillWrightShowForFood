@@ -1,7 +1,9 @@
 // A sun4c snapshot, in the cabinet's layout (SAVE-FILES.md): SNAPSHOT.yml names the machine, and the
 // rest is the state that running it again depends on. The PROM, the frame buffer PROM and the
 // disk image are not in it. The machine loads into was built with those, and the blocks the
-// machine has written to its disks are here. A loaded machine runs in lockstep with the one
+// machine has written to its disks are here. Each disk's sha1, when the saver knew it, is in
+// `requires`: a disk rebuilt under the same name is refused, since the saved kernel's view of
+// its file systems would be wrong. A loaded machine runs in lockstep with the one
 // that was saved, which the test in snapshot.test.ts checks.
 
 import { unpackZip, packZip } from "../save/zip.js";
@@ -31,7 +33,7 @@ export interface SparcSnapshot {
 	format: "snapshot";
 	version: 1;
 	id: string;
-	requires: { cpu: "sparc"; model: string; ramWords: number; slots: (string | null)[]; disks: { id: number; blocks: number }[] };
+	requires: { cpu: "sparc"; model: string; ramWords: number; slots: (string | null)[]; disks: { id: number; blocks: number; sha1?: string }[] };
 	cycles: number;
 }
 
@@ -79,10 +81,13 @@ interface EspFile extends Omit<EspSaved, "link"> {
 	link: (Omit<LinkSaved, "dataIn" | "dataOut"> & { hasDataIn: boolean; hasDataOut: boolean }) | null;
 }
 
+/** The sha1 of each disk's image, by SCSI target, where it is known. */
+export type DiskShas = Record<number, string | undefined>;
+
 /** Saves the machine into a snapshot directory. */
-export function saveSun4c(store: MemoryStore, m: Sun4c, id: string): void {
+export function saveSun4c(store: MemoryStore, m: Sun4c, id: string, shas: DiskShas = {}): void {
 	const cpu = m.cpu;
-	const disks = m.esp.targets.flatMap((t, id) => (t instanceof ScsiDisk ? [{ id, blocks: t.dev.blocks }] : []));
+	const disks = m.esp.targets.flatMap((t, id) => (t instanceof ScsiDisk ? [{ id, blocks: t.dev.blocks, ...(shas[id] ? { sha1: shas[id] } : {}) }] : []));
 	const snap: SparcSnapshot = {
 		format: "snapshot", version: 1, id,
 		requires: { cpu: "sparc", model: m.model.name, ramWords: m.ram.length, slots: m.sbus.map(slotKind), disks },
@@ -159,7 +164,7 @@ export function saveSun4c(store: MemoryStore, m: Sun4c, id: string): void {
 }
 
 /** Loads a snapshot into a machine built with the same PROM, the same disks and the same cards. */
-export function loadSun4c(store: MemoryStore, m: Sun4c): SparcSnapshot {
+export function loadSun4c(store: MemoryStore, m: Sun4c, shas: DiskShas = {}): SparcSnapshot {
 	const snap = parse(store.text("SNAPSHOT.yml")) as SparcSnapshot;
 	if (snap?.format !== "snapshot" || snap.version !== 1 || snap.requires?.cpu !== "sparc") throw new Error("not a SPARCstation snapshot");
 	if (snap.requires.model !== m.model.name) throw new Error(`this snapshot is of ${snap.requires.model}, not ${m.model.name}`);
@@ -169,6 +174,10 @@ export function loadSun4c(store: MemoryStore, m: Sun4c): SparcSnapshot {
 	const have = m.esp.targets.flatMap((t, id) => (t instanceof ScsiDisk ? [{ id, blocks: t.dev.blocks, disk: t }] : []));
 	if (have.length !== snap.requires.disks.length || have.some((d, i) => d.id !== snap.requires.disks[i]?.id || d.blocks !== snap.requires.disks[i]?.blocks))
 		throw new Error("the snapshot's disks are not the disks in this machine");
+	for (const d of snap.requires.disks) {
+		const sha = shas[d.id];
+		if (d.sha1 && sha && d.sha1 !== sha) throw new Error(`the snapshot was made on another image of SCSI target ${d.id}, and needs making again on this one`);
+	}
 	const { keyboard, mouse } = m.attached();
 	if (store.has("devices/keyboard/state.yml") !== !!keyboard) throw new Error(keyboard ? "the snapshot has no keyboard" : "the snapshot has a keyboard and this machine does not");
 	if (store.has("devices/mouse/state.yml") !== !!mouse) throw new Error(mouse ? "the snapshot has no mouse" : "the snapshot has a mouse and this machine does not");
@@ -277,13 +286,13 @@ function must(store: MemoryStore, path: string): Uint8Array {
 }
 
 /** The snapshot as one zip. */
-export async function saveSun4cZip(m: Sun4c, id: string): Promise<Uint8Array> {
+export async function saveSun4cZip(m: Sun4c, id: string, shas: DiskShas = {}): Promise<Uint8Array> {
 	const store = new MemoryStore();
-	saveSun4c(store, m, id);
+	saveSun4c(store, m, id, shas);
 	return packZip(store, "auto");
 }
 
 /** Loads a snapshot zip. */
-export async function loadSun4cZip(m: Sun4c, bytes: Uint8Array): Promise<SparcSnapshot> {
-	return loadSun4c(await unpackZip(bytes), m);
+export async function loadSun4cZip(m: Sun4c, bytes: Uint8Array, shas: DiskShas = {}): Promise<SparcSnapshot> {
+	return loadSun4c(await unpackZip(bytes), m, shas);
 }

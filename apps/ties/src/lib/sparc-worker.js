@@ -363,6 +363,8 @@ let m = null;
 let cards = [];
 /** @type {RangeDisk[]} */
 let disks = [];
+/** Each disk's sha1 by SCSI target, for a snapshot saved here. @type {Record<number, string | undefined>} */
+let diskShas = {};
 const kbd = new SunKeyboard();
 const mouse = new SunMouse();
 /**
@@ -552,6 +554,7 @@ async function boot(start) {
 		...start.disks.map((d) => sizeOf(d.url))
 	]);
 	disks = start.disks.map((d, i) => new RangeDisk(d.url, sizes[i] ?? 0));
+	diskShas = Object.fromEntries(start.disks.map((d) => [d.id, shas[d.url] || undefined]));
 	for (const disk of disks) {
 		const sha = shas[disk.url] ?? '';
 		const size = disk.blocks * 512;
@@ -584,15 +587,15 @@ async function boot(start) {
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
 	if (start.snapshot) {
 		post({ type: 'phase', text: 'Loading the saved machine' });
-		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''));
+		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''), diskShas);
 	}
 	m.setTime(Date.now() / 1000);
-	if (start.snapshot) for (const disk of disks) await OverlayLog.forget(overlayName(disk.url, start.snapshot));
+	if (start.snapshot) for (const disk of disks) await OverlayLog.forget(overlayName(disk.url, start.snapshot, shas[disk.url]));
 	else {
 		post({ type: 'phase', text: 'Opening the saved disk writes' });
 		for (const disk of disks) {
 			const overlay = new OverlayLog();
-			const prior = await overlay.open(overlayName(disk.url, ''));
+			const prior = await overlay.open(overlayName(disk.url, '', shas[disk.url]));
 			for (const [lba, block] of prior) disk.written.set(lba, block);
 			disk.overlay = overlay;
 		}
@@ -652,7 +655,7 @@ onmessage = (e) => {
 			return;
 		case 'snapshot':
 			if (!m) return;
-			saveSun4cZip(m, 'sparc').then((bytes) => post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles }));
+			saveSun4cZip(m, 'sparc', diskShas).then((bytes) => post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles }));
 			return;
 		case 'restore':
 			if (!m) return;

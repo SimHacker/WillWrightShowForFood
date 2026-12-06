@@ -21,6 +21,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync, writeSync, writeFileSync, openSync, closeSync, readSync, fstatSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 import { crc32, deflateSync } from "node:zlib";
 import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js";
 import { Cgthree, CG3_WIDTH } from "../dist/sparc/cgthree.js";
@@ -113,6 +114,21 @@ if (hd1Path) {
 	if (args.includes("--hd1-write") && savePath) throw new Error("--save keeps the disk's writes in the snapshot; --hd1-write has already put them in the image");
 	scsi[1] = new ScsiDisk(new FileBlocks(hd1Path, args.includes("--hd1-write")));
 }
+
+/** Each disk's sha1 by SCSI target, which --save records and --load checks. */
+const diskShas = () => {
+	const shas = {};
+	for (const [id, path] of [[3, hdPath !== "none" && existsSync(hdPath) ? hdPath : null], [1, hd1Path]]) {
+		if (!path) continue;
+		const hash = createHash("sha1");
+		const fd = openSync(path, "r");
+		const buf = Buffer.alloc(64 << 20);
+		for (let at = 0, n; (n = readSync(fd, buf, 0, buf.length, at)) > 0; at += n) hash.update(buf.subarray(0, n));
+		closeSync(fd);
+		shas[id] = hash.digest("hex");
+	}
+	return shas;
+};
 
 // --fb bwtwo|cgthree puts that card in SBus slot 1, with its FCode PROM from roms/bwtwo.zip or
 // roms/cgthree.zip. A list, --fb bwtwo,cgthree, puts one in each slot from 1, so the first is the
@@ -504,14 +520,14 @@ async function finish(why, code) {
 	}
 	if (savePath && code === 0) {
 		mkdirSync(dirname(savePath), { recursive: true });
-		writeFileSync(savePath, await saveSun4cZip(m, basename(savePath, ".zip")));
+		writeFileSync(savePath, await saveSun4cZip(m, basename(savePath, ".zip"), diskShas()));
 		process.stderr.write(`saved ${savePath}\n`);
 	}
 	process.exit(code);
 }
 
 if (loadPath) {
-	await loadSun4cZip(m, readFileSync(loadPath));
+	await loadSun4cZip(m, readFileSync(loadPath), diskShas());
 	process.stderr.write(`loaded ${loadPath} at ${(m.cpu.cycles / SS1.clock).toFixed(2)} emulated s\n`);
 }
 // A loaded snapshot brings its own clock. The page and this harness show today's date; the
