@@ -468,6 +468,23 @@ export class Ufs {
 		return out;
 	}
 
+	/** Bytes `from` up to `from + length` of a file (fewer past its end), reading only the blocks they are in. */
+	readRange(ino: number, from: number, length: number): Uint8Array {
+		const inode = this.inode(ino);
+		const end = Math.min(inode.size, from + length);
+		const out = new Uint8Array(Math.max(0, end - from));
+		for (const [lbn, a, n] of this.blockList(inode).data) {
+			const at = lbn * this.bsize;
+			const len = Math.min(n * this.fsize, inode.size - at);
+			if (at + len <= from || at >= end) continue;
+			const bytes = this.readFrags(a, n);
+			const lo = Math.max(from, at);
+			const hi = Math.min(end, at + len);
+			out.set(bytes.subarray(lo - at, hi - at), lo - from);
+		}
+		return out;
+	}
+
 	// ---- Directories and names ----
 
 	entries(ino: number): DirEntry[] {

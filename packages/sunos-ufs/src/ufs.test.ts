@@ -53,7 +53,10 @@ test("reads files, symlinks and devices on the root", { skip }, () => {
 	assert.equal(fs.readlink(fs.lookup("/sys")!), "./usr/kvm/sys");
 	const vmunix = fs.stat("/vmunix")!;
 	assert.equal(vmunix.size, 1740330);
-	assert.equal(fs.read(vmunix.ino).length, 1740330);
+	const whole = fs.read(vmunix.ino);
+	assert.equal(whole.length, 1740330);
+	for (const [from, n] of [[0, 32], [8190, 5000], [1740000, 1000], [1740330, 10]] as const)
+		assert.deepEqual(fs.readRange(vmunix.ino, from, n), whole.subarray(from, from + n), `${from}+${n}`);
 	const devnull = fs.stat("/dev/null")!;
 	assert.equal(devnull.mode & IFMT, IFCHR);
 	assert.equal(devnull.db[0], (3 << 8) | 2);

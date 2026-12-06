@@ -799,6 +799,32 @@ Built, in `apps/ties`:
   with `URL` on a one-screen page, the single screen. The CPU's direct path into frame buffer
   memory holds one card's at a time and forgets the other's pages when it changes
   (`rememberFrame` in `sun4c.ts`).
+- **Looking inside** ([SparcSunos.svelte](../../apps/ties/src/lib/SparcSunos.svelte),
+  [SparcMemory.svelte](../../apps/ties/src/lib/SparcMemory.svelte),
+  [SparcMap.svelte](../../apps/ties/src/lib/SparcMap.svelte),
+  [sparc-inspect.svelte.js](../../apps/ties/src/lib/sparc-inspect.svelte.js)). Three nodes read
+  the machine without changing it, and only while they are open. The board's `peek`, `pteAt`
+  and `mapOf` (sun4c.ts) go through the segment map and the page map entries without setting
+  the accessed or modified bits. The flush ASIs have no effect there either.
+  - **SunOS**: the host name, uptime, load, free memory, the CPU's split between user, nice,
+    system and idle since the last look, the kernel's rates, the disk transfers, and a process
+    table with `ps -axl`'s columns. All of it comes from the kernel's memory
+    ([sunos.ts](src/sparc/sunos.ts)), with nothing run on the machine. The `struct proc`
+    offsets come from the disk's own `<sys/proc.h>`. The command name is `u_comm`, 876 bytes
+    into the u area (`<sun4c/pcb.h>` makes the pcb 868 bytes), and `u_procp` has to point back
+    at the proc for it to count. A process asleep long enough has its u area swapped out, so
+    its name isn't in memory; `ps` gets that from swap.
+  - **Memory**: code or words through the MMU, in any context. It follows the PC, shows the
+    registers, and goes to branch and call targets when they are clicked.
+  - **Virtual memory**: each context's ranges, where their frames are, and their bits.
+
+  The names come from `/vmunix`'s symbol table ([symbols.ts](src/sparc/symbols.ts)). The
+  worker reads it once from the boot disk's root through `@wwsff/sunos-ufs`, over a device that
+  refuses writes. `Ufs.readRange` fetches only the header, the symbols and the strings, about
+  170 KB of the 1.7 MB file. The names count only once the kernel in memory has the version
+  string at `_version`. Kernel addresses then read as `_idle+64`, the code has `_swtch:` labels
+  and `call f8049be8 <_runqueues>`, and the address box takes a symbol name. Solaris 2.1's
+  kernel is not an a.out, so it has no names here yet.
 - **Start from a saved machine.** An entry's `runs.snapshot` is a zip under `snaps/` in the pack directory,
   fetched whole and loaded after the machine is built, so the screen comes up where the
   snapshot was taken. `snaps/sunos413-openwin.zip` is SunOS 4.1.3 at the OpenWindows 3 desktop,

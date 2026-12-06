@@ -25,6 +25,7 @@
     "@wwsff/catalog": "workspace:*",
     "@wwsff/ecg": "workspace:*",
     "@wwsff/pixie": "workspace:*",
+    "@wwsff/sunos-ufs": "workspace:*",
     "bcryptjs": "^3.0.3",
     "js-yaml": "^5.4.2",
     "markdown-it": "^15.0.2",

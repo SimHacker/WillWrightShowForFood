@@ -10,6 +10,8 @@ import { Esp, I_BUS, I_DISCONNECT, I_FUNCTION, DATA_IN, STATUS } from "./esp.js"
 import { MemoryBlocks, ScsiDisk, guessGeometry } from "./scsi.js";
 import { PTE_VALID, PTE_WRITE, SS1, Sun4c } from "./sun4c.js";
 import { SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "./sunkbd.js";
+import { sunosProcs, sunosStats } from "./sunos.js";
+import { aoutSymbols } from "./symbols.js";
 
 // Instruction encoders.
 const f3 = (op: number, rd: number, op3: number, rs1: number, simm: number): number =>
@@ -264,6 +266,29 @@ test("the MMU maps a virtual page and faults on an invalid one", () => {
 	m.read(11, va + 0x1000, -1);
 	assert.ok(m.cpu.mae);
 	assert.equal(m.buserr[1], va + 0x1000);
+});
+
+test("the panels' inspection reads through the MMU without touching it", () => {
+	const m = new Sun4c({ model: SS1, rom: new Uint8Array(16), epoch: 0 });
+	m.boot = false;
+	const va = 0x0fe00000;
+	m.segmap[(va >>> 18) & 0xfff] = 5;
+	m.pte[5 << 6] = PTE_VALID | PTE_WRITE | 3;
+	m.pte[(5 << 6) + 1] = PTE_VALID | PTE_WRITE | 4;
+	m.pte[(5 << 6) + 3] = PTE_VALID | 9;
+	m.ram[(3 << 10) + 2] = 0x11223344;
+	assert.equal(m.peek(va + 8), 0x11223344);
+	assert.equal(m.pte[5 << 6]! & 0x03000000, 0, "not accessed");
+	assert.equal(m.peek(va + 0x2000), null);
+	assert.equal(m.peek(0x40000000), null, "in the hole");
+	assert.equal(m.peekPhysical(0x3008), 0x11223344);
+	assert.deepEqual(
+		m.mapOf().map((r) => [r.va >>> 0, r.pa, r.pages]),
+		[
+			[va, 3, 2],
+			[va + 0x3000, 9, 1],
+		],
+	);
 });
 
 test("a reset through the system enable register restarts at 0, not after the store", () => {
@@ -594,4 +619,72 @@ test("AMD 79C30: an armed chip interrupts at 8 kHz and the Bb byte is a sample",
 	assert.equal(chip.irq, false);
 	host.until((host.clock / 8000) * 3);
 	assert.equal(chip.irq, true);
+});
+
+test("the panels read ps and vmstat out of a SunOS kernel's memory by its symbols", () => {
+	// An OMAGIC a.out with no text or data and four symbols, then a kernel memory of words.
+	const names = ["_allproc", "_time", "_avenrun", "_selwait"];
+	const values = [0xf8180000, 0xf8180010, 0xf8180020, 0xf8180100];
+	const strs: number[] = [0, 0, 0, 0];
+	const syms: number[] = [];
+	const word = (a: number[], v: number) => a.push(v >>> 24, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff);
+	names.forEach((n, i) => {
+		word(syms, strs.length);
+		syms.push(0x09, 0, 0, 0); // N_BSS | N_EXT
+		word(syms, values[i]!);
+		strs.push(...[...n].map((c) => c.charCodeAt(0)), 0);
+	});
+	strs.splice(0, 4);
+	const size: number[] = [];
+	word(size, strs.length + 4);
+	const head: number[] = [];
+	for (const v of [0x01030107, 0, 0, 0, syms.length, 0xf8004000, 0, 0]) word(head, v);
+	const s = aoutSymbols(new Uint8Array([...head, ...syms, ...size, ...strs]))!;
+	assert.equal(s.get("_selwait")!.value, 0xf8180100);
+	assert.deepEqual(s.at(0xf8180104), { symbol: s.get("_selwait"), offset: 4 });
+
+	const mem = new Map<number, number>();
+	const get = (va: number) => mem.get((va & ~3) >>> 0) ?? 0;
+	const put = (va: number, v: number) => mem.set(va >>> 0, v >>> 0);
+	const putHalf = (va: number, v: number) => put(va & ~3, va & 2 ? (get(va) & 0xffff0000) | v : (get(va) & 0xffff) | (v << 16));
+	const putBytes = (va: number, bytes: number[]) =>
+		bytes.forEach((b, i) => {
+			const sh = 24 - ((va + i) & 3) * 8;
+			put((va + i) & ~3, (get(va + i) & ~(0xff << sh)) | (b << sh));
+		});
+	const A = 0xff000000, B = 0xff000100, UA = 0xff100000;
+	put(0xf8180000, A);
+	put(A + 8, B); // p_nxt
+	put(A + 28, UA); // p_uarea
+	putBytes(A + 33, [26, 0, 3]); // p_pri, p_cpu, p_stat SRUN
+	putBytes(A + 37, [20]); // p_nice
+	put(A + 56, 0x1); // SLOAD
+	putHalf(A + 60, 100);
+	putHalf(A + 68, 131);
+	putHalf(A + 70, 130);
+	put(A + 84, 10);
+	put(A + 96, 5);
+	put(A + 112, 128);
+	put(UA + 868, A); // u_procp
+	putBytes(UA + 876, [...[..."xnews"].map((c) => c.charCodeAt(0)), 0]);
+	put(B + 28, UA + 0x2000); // swapped out: its u area is not in memory
+	putBytes(B + 35, [1]);
+	put(B + 56, 0);
+	putHalf(B + 68, 1);
+	put(B + 108, 0xf8180100); // p_wchan
+	put(0xf8180010, 1000);
+	put(0xf8180020, 384);
+	const m = { peek: (va: number) => mem.get(va >>> 0) ?? null };
+	const ps = sunosProcs(m, s)!;
+	assert.equal(ps.length, 2);
+	assert.deepEqual(
+		ps.map((p) => [p.pid, p.ppid, p.uid, p.state, p.comm, p.size, p.rss, p.cpu, p.loaded, p.wchanName]),
+		[
+			[131, 130, 100, "running", "xnews", 10, 5, 0.5, true, ""],
+			[1, 0, 0, "sleeping", "", 0, 0, 0, false, "_selwait"],
+		],
+	);
+	const st = sunosStats(m, s)!;
+	assert.equal(st.time, 1000);
+	assert.equal(st.load[0], 1.5);
 });

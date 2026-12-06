@@ -35,6 +35,10 @@
 	import { OutlineOrder } from '../outline-order.svelte.js';
 	import PagePrefs from '../PagePrefs.svelte';
 	import RateSlider from '../RateSlider.svelte';
+	import SparcMap from '../SparcMap.svelte';
+	import SparcMemory from '../SparcMemory.svelte';
+	import SparcSunos from '../SparcSunos.svelte';
+	import { SparcInspect } from '../sparc-inspect.svelte.js';
 	import AboutPanel from '../AboutPanel.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
 	import Pinnable from '../Pinnable.svelte';
@@ -136,6 +140,13 @@
 	let phase = $state('Starting');
 	let error = $state('');
 	let tty = $state('');
+	/** The memory and virtual memory nodes' questions to the worker, and its answers. */
+	const inspect = new SparcInspect((msg) => send(msg));
+	const sunosSummary = $derived.by(() => {
+		const st = inspect.sunos?.stats;
+		if (!st) return '';
+		return `${st.hostname}, ${inspect.sunos?.procs?.length ?? 0} processes, load ${st.load[0].toFixed(2)}`;
+	});
 	/** The pace picked on the speed slider. */
 	let pace = $state({ rate: Infinity, skip: false });
 	const paceAt = $derived.by(() => {
@@ -172,7 +183,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -244,6 +255,7 @@
 		worker = w;
 		w.onmessage = (e) => {
 			const msg = e.data;
+			if (inspect.hear(msg)) return;
 			if (msg.type === 'phase') phase = msg.text;
 			else if (msg.type === 'stats') stats = msg;
 			else if (msg.type === 'tty') tty = (tty + msg.text).slice(-8000);
@@ -840,10 +852,22 @@
 					<p class="row"><Pinnable {bar} id="speed" /><Pinnable {bar} id="stop-a" /><Pinnable {bar} id="readout" /></p>
 					{@render statsPanel()}
 				</Outline>
+			{:else if key === 'sparc-sunos'}
+				<Outline id="sparc-sunos" move={moveNode} detach title="SunOS" hint="Its processes, load and counters, read from the kernel's memory, as ps and vmstat would show them" summary={sunosSummary}>
+					<SparcSunos {inspect} />
+				</Outline>
+			{:else if key === 'sparc-memory'}
+				<Outline id="sparc-memory" move={moveNode} detach title="Memory" hint="Code and words through the MMU, in any context, and the registers" summary={inspect.mem ? `PC ${(inspect.mem.cpu.pc >>> 0).toString(16).padStart(8, '0')} ${inspect.name(inspect.mem.cpu.pc)}` : ''}>
+					<SparcMemory {inspect} />
+				</Outline>
+			{:else if key === 'sparc-map'}
+				<Outline id="sparc-map" move={moveNode} detach title="Virtual memory" hint="What each MMU context maps: the pages, where they are, and their bits" summary={inspect.map ? `context ${inspect.map.ctx}` : ''}>
+					<SparcMap {inspect} />
+				</Outline>
 			{:else if key === 'sparc-disk'}
 				<Outline id="sparc-disk" move={moveNode} title="The disk" hint="What has been read from the disk image, and the writes this browser keeps" summary={diskSummary} pin={{ bar, id: 'sparc-disk' }}>
 					{@render diskPanel()}
-					<p class="note">Host ID 51000001. Ethernet address 8:0:20:0:0:1. The clock is this computer's time.</p>
+					<p class="note">Host ID {modelId === 'ss1' ? '51000001' : '55000001'}. Ethernet address 8:0:20:0:0:1. The clock is this computer's time.</p>
 				</Outline>
 			{:else if key === 'sparc-snaps'}
 				<Outline id="sparc-snaps" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">

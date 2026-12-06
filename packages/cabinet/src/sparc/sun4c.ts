@@ -646,6 +646,62 @@ export class Sun4c implements SparcBus {
 		cpu.fetchRam = this.ram;
 	}
 
+	// Inspection, for the page's panels: nothing here sets an accessed bit, fills a page cache or
+	// touches a device.
+
+	/** The page table entry for a virtual address in a context. */
+	pteAt(va: number, ctx = this.context): number {
+		const seg = this.segmap[(ctx & this.model.ctxMask) * 4096 + ((va >>> 18) & 0xfff)]! & this.model.pmegMask;
+		return this.pte[(seg << 6) | ((va >>> 12) & 0x3f)]!;
+	}
+
+	/** The word at a physical address in RAM, or null past it. */
+	peekPhysical(pa: number): number | null {
+		const p = pa >>> 2;
+		if (p >= this.ramWords) return null;
+		const set = (p >>> 22) & 3;
+		return this.ram[this.ramSetBase[set]! + (p & this.ramSetMask[set]!)]!;
+	}
+
+	/**
+	 * The word at a virtual address in a context, or null where neither RAM nor the boot PROM is
+	 * mapped there. In the boot state the supervisor's instructions come from the PROM, so
+	 * `fetch` reads it whatever the address.
+	 */
+	peek(va: number, ctx = this.context, fetch = false): number | null {
+		if (fetch && this.boot) return this.rom[(va >>> 2) & 0x1ffff]!;
+		if (va >>> 0 >= 0x20000000 && va >>> 0 < 0xe0000000) return null;
+		const pte = this.pteAt(va, ctx);
+		if (!(pte & PTE_VALID)) return null;
+		const pa = ((pte & 0xffff) * 4096 + (va & 0xfff)) >>> 0;
+		const type = (pte >>> 26) & 3;
+		if (type === 0) return this.peekPhysical(pa);
+		if (type === 1 && pa < 0x80000) return this.rom[(pa >>> 2) & 0x1ffff]!;
+		return null;
+	}
+
+	/**
+	 * What a context maps: each run of pages contiguous in virtual and physical memory with the
+	 * same entry bits, as its first address, physical page frame, page count and the entry.
+	 */
+	mapOf(ctx = this.context): { va: number; pa: number; pages: number; pte: number }[] {
+		const runs: { va: number; pa: number; pages: number; pte: number }[] = [];
+		const base = (ctx & this.model.ctxMask) * 4096;
+		const flags = PTE_VALID | PTE_WRITE | PTE_SYSTEM | PTE_NOCACHE | (3 << 26);
+		for (let s = 0; s < 4096; s++) {
+			const seg = this.segmap[base + s]! & this.model.pmegMask;
+			for (let pg = 0; pg < 64; pg++) {
+				const pte = this.pte[(seg << 6) | pg]!;
+				if (!(pte & PTE_VALID)) continue;
+				const va = (((s << 18) | (pg << 12)) << 2) >> 2;
+				const last = runs[runs.length - 1];
+				if (last && ((last.pte ^ pte) & flags) === 0 && last.va + last.pages * 4096 === va && (last.pte & 0xffff) + last.pages === (pte & 0xffff)) last.pages++;
+				else runs.push({ va, pa: pte & 0xffff, pages: 1, pte });
+			}
+		}
+		return runs;
+	}
+
 	/** The page map index for a word address in the current context. */
 	private pmeg(word: number): number {
 		const seg = this.segmap[this.segBase + ((word >>> 16) & 0xfff)]! & this.model.pmegMask;

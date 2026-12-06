@@ -27,6 +27,9 @@ importers:
       '@wwsff/pixie':
         specifier: workspace:*
         version: link:../../packages/pixie
+      '@wwsff/sunos-ufs':
+        specifier: workspace:*
+        version: link:../../packages/sunos-ufs
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3

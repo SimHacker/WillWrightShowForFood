@@ -35,12 +35,22 @@
 // canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, skip },
-// { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' }.
+// { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' },
+// { type: 'peek', from, count, ctx, fetch } (words through the MMU, `ctx` null for the current
+// context, `fetch` for instructions, which come from the PROM in the boot state), { type: 'mmu', ctx },
+// { type: 'symbols' }, { type: 'sunos' }. The symbols are /vmunix's on the boot disk's root, read
+// once, through a device that refuses writes, as the disk is now (a file the kernel has in its
+// buffers and not yet written is as it was); they count only if the kernel in memory says the
+// version /vmunix does. Solaris's kernel is not an a.out, and has none.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, audio ({ samples }),
 // cursor and warp ({ x, y }, the OpenWindows cursor found, and moved by a program), snapshot
 // ({ id, bytes, cycles }), error ({ message }), inspect (the pointer, the mouse and the cursor
-// watch as they are, for a test driving the page).
-import { Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, loadSun4cZip, saveSun4cZip } from '@wwsff/cabinet/sparc';
+// watch as they are, for a test driving the page), mem ({ from, ctx, fetch, words, cpu }, a word
+// null where nothing is mapped), mmu ({ ctx, context, contexts, runs }), symbols ({ values, names,
+// note }: a Uint32Array and the names joined by newlines, or no values and a note why) and sunos
+// ({ procs, stats }, null each before the kernel's tables are there), for the panels.
+import { Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
+import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
 import { CursorWatch, Pointer } from './sparc-pointer.js';
@@ -364,12 +374,63 @@ async function sizeOf(url) {
 
 /** @type {Sun4c | null} */
 let m = null;
+
+/** /vmunix's symbols from the boot disk's root, read once, if they are the running kernel's. */
+function readSymbols() {
+	if (!m) return null;
+	if (fileSymbols === undefined) fileSymbols = readVmunix();
+	if (!fileSymbols) return null;
+	if (kernelMatches) return fileSymbols;
+	const version = /** @type {import('@wwsff/cabinet/sparc').Symbol} */ (fileSymbols.get('_version'));
+	let said = '';
+	for (let i = 0; i < 8; i += 4) {
+		const w = m.peek(version.value + i);
+		if (w == null) break;
+		for (let b = 24; b >= 0; b -= 8) said += String.fromCharCode((w >>> b) & 0xff);
+	}
+	kernelMatches = said.startsWith('SunOS');
+	symbolsNote = kernelMatches ? `${fileSymbols.list.length} symbols from /vmunix` : "The kernel running is not the boot disk's /vmunix, or has not started yet.";
+	return kernelMatches ? fileSymbols : null;
+}
+
+function readVmunix() {
+	const disk = disks[diskIds.indexOf(3)] ?? disks[0];
+	if (!disk) {
+		symbolsNote = 'There is no boot disk to read /vmunix from.';
+		return null;
+	}
+	const device = { blocks: disk.blocks, read: (/** @type {number} */ lba, /** @type {number} */ n, /** @type {Uint8Array} */ into) => disk.read(lba, n, into), write: () => false };
+	try {
+		const fs = new Ufs(partitionDevice(device, readLabel(device), 'a'));
+		const ino = fs.lookup('/vmunix', true);
+		if (ino == null) {
+			symbolsNote = 'The boot disk has no /vmunix.';
+			return null;
+		}
+		const syms = aoutSymbolsRead((at, n) => fs.readRange(ino, at, n));
+		if (!syms?.get('_version')) {
+			symbolsNote = '/vmunix has no symbols.';
+			return null;
+		}
+		return syms;
+	} catch (e) {
+		symbolsNote = `The boot disk's root holds no SunOS 4 file system (${e instanceof Error ? e.message : e}).`;
+		return null;
+	}
+}
 /** The frame buffers, by slot from SBus slot 1: the first is the console. @type {(Bwtwo | Cgthree)[]} */
 let cards = [];
 /** @type {RangeDisk[]} */
 let disks = [];
 /** Each disk's sha1 by SCSI target, for a snapshot saved here. @type {Record<number, string | undefined>} */
 let diskShas = {};
+/** The SCSI target of each of `disks`. @type {number[]} */
+let diskIds = [];
+/** /vmunix's symbols: undefined before they are read, null if there are none. @type {import('@wwsff/cabinet/sparc').Symbols | null | undefined} */
+let fileSymbols;
+/** The kernel in memory said /vmunix's version: the symbols are its. */
+let kernelMatches = false;
+let symbolsNote = '';
 const kbd = new SunKeyboard();
 const mouse = new SunMouse();
 /**
@@ -569,6 +630,9 @@ async function boot(start) {
 	]);
 	disks = start.disks.map((d, i) => new RangeDisk(d.url, sizes[i] ?? 0));
 	diskShas = Object.fromEntries(start.disks.map((d) => [d.id, shas[d.url] || undefined]));
+	diskIds = start.disks.map((d) => d.id);
+	fileSymbols = undefined;
+	kernelMatches = false;
 	for (const disk of disks) {
 		const sha = shas[disk.url] ?? '';
 		const size = disk.blocks * 512;
@@ -657,6 +721,46 @@ onmessage = (e) => {
 		case 'inspect':
 			post({ type: 'inspect', pointer: { ...pointer, mouse: undefined, now: pointer.now(), hotSpots: [...pointer.hotSpots] }, mouse: mouse.state(), at: watch.at, picture: watch.picture, rate });
 			return;
+		case 'peek': {
+			if (!m) return;
+			const ctx = msg.ctx ?? m.context;
+			const words = [];
+			for (let i = 0; i < msg.count; i++) words.push(m.peek((msg.from + i * 4) | 0, ctx, !!msg.fetch));
+			const c = m.cpu;
+			post({
+				type: 'mem',
+				from: msg.from,
+				ctx,
+				fetch: !!msg.fetch,
+				words,
+				cpu: { pc: c.pc, npc: c.npc, psr: c.psr, wim: c.wim, tbr: c.tbr, y: c.y, regs: Array.from({ length: 32 }, (_, i) => c.reg(i)), boot: m.boot, context: m.context, contexts: m.model.ctxMask + 1 }
+			});
+			return;
+		}
+		case 'mmu': {
+			if (!m) return;
+			const ctx = msg.ctx ?? m.context;
+			post({ type: 'mmu', ctx, context: m.context, contexts: m.model.ctxMask + 1, runs: m.mapOf(ctx) });
+			return;
+		}
+		case 'symbols': {
+			if (!m) return;
+			const syms = readSymbols();
+			if (!syms) {
+				post({ type: 'symbols', values: null, names: '', note: symbolsNote });
+				return;
+			}
+			const values = new Uint32Array(syms.list.map((x) => x.value));
+			post({ type: 'symbols', values, names: syms.list.map((x) => x.name).join('\n'), note: symbolsNote }, [values.buffer]);
+			return;
+		}
+		case 'sunos': {
+			if (!m) return;
+			const syms = readSymbols();
+			const machine = m;
+			post({ type: 'sunos', procs: syms ? sunosProcs(machine, syms) : null, stats: syms ? sunosStats(machine, syms) : null, note: symbolsNote });
+			return;
+		}
 		case 'speed':
 			skip = !!msg.skip;
 			setRate(msg.rate);
@@ -674,6 +778,7 @@ onmessage = (e) => {
 		case 'restore':
 			if (!m) return;
 			for (const d of disks) d.overlay?.stop();
+			kernelMatches = false;
 			loadSun4cZip(m, msg.bytes).then(() => {
 				m.setTime(Date.now() / 1000);
 				m.scc1.txCycles = 40;
