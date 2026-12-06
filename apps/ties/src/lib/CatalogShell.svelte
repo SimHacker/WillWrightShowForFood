@@ -149,9 +149,11 @@
 	const facetNames = $derived(Object.keys(allFacets).sort());
 	const counts = $derived(catalog.facets(found));
 
-	/** A folder holding one thing is that thing: no one opens a folder to find a single entry. */
+	/** A folder holding one thing is that thing: no one opens a folder to find a single entry. The
+	 * shelves (folders with an `order`) stay shelves, so the room's map doesn't change with what is on them. */
 	/** @param {CatalogNode} node @returns {CatalogNode} */
-	const alone = (node) => (!node.entry && node.children.length === 1 ? alone(/** @type {CatalogNode} */ (node.children[0])) : node);
+	const alone = (node) =>
+		!node.entry && node.children.length === 1 && node.folder?.order === undefined ? alone(/** @type {CatalogNode} */ (node.children[0])) : node;
 
 	/** The tree with only the branches that hold a found entry. */
 	/** @param {CatalogNode} node @returns {CatalogNode | undefined} */

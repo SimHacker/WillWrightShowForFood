@@ -231,7 +231,7 @@ real machine.
 
 ## Which SPARCstation to emulate
 
-**An emulated SS1 is slower than an emulated SS2 on the same Mac.** The host decides how many
+**An emulated SS1 is slower than an emulated SS2 on the same computer.** The host decides how many
 instructions a second the emulator runs. The model decides how many of those instructions are
 the kernel managing the machine instead of running programs, and the SS1 makes the kernel do
 more of that:
@@ -321,7 +321,7 @@ cost is determinism. Two workers interleave differently on every run, so lockste
 oracle, replaying a recording, a snapshot that resumes the same way twice, and Korz's `why`
 asking the same question twice would all stop working. The cabinet is built on those.
 
-The Mac's other cores are used anyway: V8 compiles and collects garbage on background threads,
+The host's other cores are used anyway: V8 compiles and collects garbage on background threads,
 the page draws on the GPU, and devices and the Korz compiler can run in their own workers. Two
 emulated machines in two workers, an SS2 beside a PDP-10, use two cores without giving up
 determinism in either. Multiprocessing stays out of scope.

@@ -273,7 +273,7 @@ apps:
       - { label: "Boot", drives: [master] }
 
   - id: prodos
-    title: ProDOS 8
+    title: Apple ProDOS 8
     path: systems/prodos-8
     description: "Apple's ProDOS User's Disk (1.1.1, 1983), which boots on a ][+, and ProDOS 8 2.0.3 with BASIC.SYSTEM, which needs an enhanced //e: pick microM8 for it."
     tags: { publisher: apple }

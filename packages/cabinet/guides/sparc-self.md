@@ -48,9 +48,9 @@ On this page Self runs on four layers, and three of them compile code while it r
 1. **Self compiles Self to SPARC.** The VM's fast compiler (`vm/fast_compiler`) makes plain code for each method the first time it runs; the inlining compiler (`vm/sic`) recompiles the hot ones. The code goes into the VM's code zone (`vm/zone`), in the emulated machine's memory.
 2. **The emulator runs SPARC.** The cabinet's SPARCstation interprets those instructions as a real SS2 would run them, with the MMU, the traps and the register windows. Its compiler turns SPARC code into JavaScript functions, with the same results as the interpreter checked in lockstep; it is off for now, because the first version was slower ([SPARCSTATION.md](../SPARCSTATION.md#compiling-sparc-code-first-try-built-off)). Self writes new code into memory all the time, so a store into a page of compiled code throws that page's JavaScript away.
 3. **V8 compiles JavaScript to native code.** Ignition interprets the emulator, and Sparkplug, Maglev and TurboFan compile what is hot, using inline caches and hidden classes, which are Self's polymorphic inline caches and maps.
-4. **The Mac runs the native code.**
+4. **The host's processor runs the native code**, whichever it is: V8 compiles for ARM64 and x86-64 alike, so the same page runs on a Mac, a Windows or Linux PC, a Chromebook or a phone.
 
-So Self's ideas, carried to V8 by the people who had them, are what make the emulator fast enough to run Self. On the way down, a Self message send becomes a SPARC call, then JavaScript in a switch, then ARM64.
+So Self's ideas, carried to V8 by the people who had them, are what make the emulator fast enough to run Self. On the way down, a Self message send becomes a SPARC call, then JavaScript in a switch, then the host's own machine code.
 
 ## Where it came from
 
