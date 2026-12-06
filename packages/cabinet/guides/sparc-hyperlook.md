@@ -10,6 +10,6 @@ Click the screen first. The first click opens the speaker. The game writes its s
 
 ## The pointer
 
-A click on the screen locks the pointer to it, and Escape lets go. Without pointer lock the Sun cursor goes where yours is over the screen. HyperLook is Open Look, and it sets the cursor position. When it does, the **Pointer lock** button lights up for a few seconds and your next move brings the cursor back. With the lock on, the pointer stays in the screen and the jump stays.
+The Sun cursor goes where yours is over the screen. **Pointer lock** under the screen keeps the pointer in it, and Escape lets go; with "A click locks the pointer" checked, a click on the screen locks it. HyperLook is Open Look, and it sets the cursor position. When it does, the **Pointer lock** button lights up for a few seconds and your next move brings the cursor back. With the lock on, the pointer stays in the screen and the jump stays.
 
 **L1-A** aborts to the boot PROM.

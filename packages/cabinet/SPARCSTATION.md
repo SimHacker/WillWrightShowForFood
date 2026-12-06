@@ -777,19 +777,38 @@ Built, in `apps/ties`:
   snaps/sunos413-desktop.zip` drives the pointer against a loaded snapshot as the page does,
   stops at fixed and random places (`SEED`), clicks Next Page in the Help Viewer, and has the
   Exit notice warp the pointer onto Cancel and back. L1-A sends Stop with A. Full screen is the
-  screen and its bar.
-  Two settings say what the page does to the keys, each a checkbox at home in its node, pinnable,
-  on at first and kept in this browser (Preferences resets them):
-  - **Keys at real speed** (Run): while a key is held down, the worker runs no faster than the
+  screen and its bar, with the Sun keys on it.
+  The Sun keys ([SunKeys.svelte](../../apps/ties/src/lib/machines/SunKeys.svelte)), in **The
+  Sun keyboard** node: a short row, in a new player's toolbar and on the full screen bar (Esc,
+  Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help, Compose, ◆ Meta and
+  L1-A), and the whole Type 5 below it, pinnable as a panel: the left block, Help, Esc and F1
+  to F12, Print Screen, Scroll Lock and Pause, the volume and power keys, the main block with
+  Control by A, Caps Lock under Shift, Alt, the ◆ Metas, Compose and Alt Graph, the editing keys
+  and arrows, and the numeric pad. A click presses a key and lets it go; Stop, the Metas, Shift,
+  Control, Alt and Alt Graph stay down until the next key from the page or the host keyboard,
+  so Stop, then A, is L1-A. The Caps Lock, Num Lock, Scroll Lock and Compose keys show their
+  lights as the host last set them (`SunKeyboard.leds`, in the worker's `stats`; the PROM sets
+  none). `apps/ties/scripts/sparc-keys-check.mjs` checks the row, the latching, L1-A, Option as
+  Meta, the board, and that a click does not lock the pointer.
+  Settings say what the page does to the keys and the pointer, each a checkbox at home in its
+  node, pinnable, kept in this browser (Preferences resets them):
+  - **A click locks the pointer** (The screen), off at first: off, a click on the screen only
+    takes the keys, the Sun cursor follows the browser's, and Escape is just a key, for vi and
+    Emacs; the Pointer lock button locks. On, a click locks, as the page did before. An Escape
+    that ends a lock says so under the screen for a few seconds, and whether the Sun got it.
+  - **Option is the Sun's ◆ Meta** (The Sun keyboard), on at first: Option on a Mac, Alt
+    elsewhere, goes out as the left or right Meta, so Emacs's M-x is Option-x. Off, Option and
+    Alt chords stay the browser's. Command's always do.
+  - **Keys at real speed** (Run), on at first: while a key is held down, the worker runs no faster than the
     wall clock. The boot PROM, SunOS's console and X repeat a held key after a delay timed by the
     machine's clock, so flat out a quick tap lasted long enough there to repeat ("wwwwoooorrrdddd"
     at the `ok` prompt). The checkbox lights while it is slowing the machine (the worker's `held`
     message). `apps/ties/scripts/openboot-keys-check.mjs` types at the PROM;
     `sparc-settings-check.mjs` checks both settings.
-  - **Escape goes to the Sun too** (The screen): off full screen the browser keeps Escape for
+  - **Escape goes to the Sun too** (The screen), on at first: off full screen the browser keeps Escape for
     ending pointer lock, and no page can stop it. With this on, a lock that ends unasked while the
     page has the focus presses the Sun's Escape, unless the browser handed the key on as well, so
-    vi and Emacs get theirs; the next click on the screen locks the pointer again. Full screen,
+    vi and Emacs get theirs; the Pointer lock button (or a click, with that checked) locks it again. Full screen,
     Keyboard Lock (`navigator.keyboard.lock(['Escape'])`, Chrome) gives the page Escape, so a press
     is the Sun's and holding it down lets go. Ctrl-[ is Escape to vi and Emacs in any case.
   "Screen in its own tab" moves the screen into a normal tab of its own, in front
@@ -798,8 +817,8 @@ Built, in `apps/ties`:
   tab, brings it back; the page keeps its
   toolbar and outline. Each place makes a new canvas and hands it to the worker with `view`,
   and the place left sends `unview`; with no view the worker draws nothing. The window has its
-  own Pointer lock, Full screen and L1-A, since each needs a click in that window; its keys are
-  all the Sun's but Command and Option ones; the picture keeps its shape in a window of another
+  own Pointer lock, Full screen and Sun keys, since each needs a click in that window; its keys
+  are all the Sun's but Command ones, and Option ones when Option is not the Sun's Meta; the picture keeps its shape in a window of another
   shape, and the pointer's mapping allows for the bars beside it. The speaker plays while either
   the page or the window is in sight.
   A machine can have two screens, a card per SBus slot from `runs.screens` (the first is the

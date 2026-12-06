@@ -2,7 +2,7 @@
 
 OpenWindows 3 is already on the screen: a `cmdtool`, the File Manager at `/`, the Help Viewer, and the wastebasket. This is SunOS 4.1.3. The host id is `51000001`.
 
-Click the screen; that locks the pointer to it, and Escape lets go. The first click opens the speaker. To hear it:
+Click the screen; the Sun cursor follows yours over it, and Escape is the Sun's. **Pointer lock** under the screen keeps the pointer in it, and Escape lets go. The first click opens the speaker. To hear it:
 
 ```
 cat /usr/demo/SOUND/sounds/train.au > /dev/audio

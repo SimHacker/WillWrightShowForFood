@@ -42,6 +42,7 @@
 	import AboutPanel from '../AboutPanel.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
 	import Pinnable from '../Pinnable.svelte';
+	import SunKeys from './SunKeys.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
 
@@ -167,6 +168,24 @@
 	let escThrough = $state(globalThis.localStorage?.getItem(ESC_THROUGH) !== 'off');
 	/** The page let the pointer go itself (the lock button), so no Escape ended the lock. */
 	let letting = false;
+	const LOCK_CLICK = 'sparc-lock-on-click';
+	const LOCK_CLICK_TITLE =
+		'Off, the Sun cursor follows yours over the screen, and Escape is only a key, for vi and Emacs; the Pointer lock button locks it. On, a click on the screen locks the pointer, which a program can then move and keep, and Escape lets it go. Without the lock the Sun cursor lands where yours is once OpenWindows moves a pixel for a pixel (xset m 1 1); on the cgthree the page also finds the cursor and keeps to it';
+	/** A click on the screen locks the pointer. Kept in this browser; off unless checked. */
+	let lockOnClick = $state(globalThis.localStorage?.getItem(LOCK_CLICK) === 'on');
+	const OPT_META = 'sparc-option-meta';
+	const OPT_META_TITLE =
+		"Option on a Mac, Alt elsewhere, is the Sun's Meta key, the diamond beside the space bar, so Emacs's M-x is Option-x. Off, Option and Alt chords stay the browser's, and the Sun's Meta is the ◆ among the Sun keys. Command stays the browser's either way";
+	/** Option and Alt are the Sun's ◆ Meta. Kept in this browser. */
+	let optMeta = $state(globalThis.localStorage?.getItem(OPT_META) !== 'off');
+	/** Sun keys pressed on the page that stay down until the next key: Stop, Meta, Shift and the like. @type {number[]} */
+	let latched = $state([]);
+	/** The keyboard's lights as the host last set them: Num Lock 1, Compose 2, Scroll Lock 4, Caps Lock 8. */
+	let leds = $state(0);
+	/** What the last Escape did to pointer lock, shown under the screen for a while. */
+	let escNote = $state('');
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let escNoteTimer;
 	/** When an Escape last went to the Sun from the browser's keys. */
 	let escAt = -Infinity;
 	/** The screen has the keyboard focus. */
@@ -199,11 +218,11 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-keys', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
-	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/];
+	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-lock-on-click$/, /^sparc-option-meta$/];
 	const bar = toolbar('sparc');
 
 	/** @param {any} msg @param {Transferable[]} [transfer] */
@@ -261,11 +280,22 @@
 			const asked = letting;
 			letting = false;
 			// The browser ends the lock on Escape and keeps the press to itself, or hands it on after.
-			if (escThrough && !asked && v && v.doc.hasFocus() && v.doc.visibilityState === 'visible')
-				setTimeout(() => {
-					if (performance.now() - escAt > 400) tapEscape();
-				}, 150);
+			if (!asked && v && v.doc.hasFocus() && v.doc.visibilityState === 'visible') {
+				if (escThrough)
+					setTimeout(() => {
+						if (performance.now() - escAt > 400) tapEscape();
+					}, 150);
+				const again = lockOnClick ? 'a click on the screen locks it again' : 'Pointer lock locks it again';
+				showEscNote(escThrough ? `Escape went to the Sun, and the browser let the pointer go: ${again}.` : `Escape let the pointer go, and the Sun did not get it: ${again}.`);
+			}
 		}
+	}
+
+	/** @param {string} text */
+	function showEscNote(text) {
+		escNote = text;
+		clearTimeout(escNoteTimer);
+		escNoteTimer = setTimeout(() => (escNote = ''), 6000);
 	}
 
 	/** A press of the Sun's Escape key. */
@@ -298,7 +328,10 @@
 			const msg = e.data;
 			if (inspect.hear(msg)) return;
 			if (msg.type === 'phase') phase = msg.text;
-			else if (msg.type === 'stats') stats = msg;
+			else if (msg.type === 'stats') {
+				stats = msg;
+				leds = msg.leds ?? 0;
+			}
 			else if (msg.type === 'tty') tty = (tty + msg.text).slice(-8000);
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
@@ -398,6 +431,7 @@
 	function letGo() {
 		releasePointer();
 		send({ type: 'allUp' });
+		latched = [];
 	}
 
 	/** Screen `slot` into a tab of its own, which can be dragged to a window of its own or another monitor and go full screen there; or to it, if it is there. @param {number} [slot] */
@@ -520,9 +554,9 @@
 	}
 
 	/**
-	 * A click locks the pointer to the screen, and the button goes after the motion to where it was
-	 * pressed, so the click lands there. On another screen the click takes the keys, and the lock
-	 * takes the mouse there. @param {MouseEvent} e @param {number} slot
+	 * A click locks the pointer to the screen when lockOnClick is on, and the button goes after the
+	 * motion to where it was pressed, so the click lands there. On another screen the click takes
+	 * the keys, and the lock takes the mouse there. @param {MouseEvent} e @param {number} slot
 	 */
 	function down(e, slot) {
 		e.preventDefault();
@@ -530,7 +564,7 @@
 		active = slot;
 		const v = views[slot];
 		v?.canvas.focus();
-		if (v && v.doc.pointerLockElement !== v.canvas) lockTo(v);
+		if (lockOnClick && v && v.doc.pointerLockElement !== v.canvas) lockTo(v);
 		if (slot !== mouseSlot) return;
 		place(e, slot);
 		press(sunButton(e.button), true);
@@ -545,12 +579,41 @@
 	/** @param {KeyboardEvent} e @param {boolean} isDown */
 	function key(e, isDown) {
 		openSpeaker();
-		const code = TYPE5_CODES[e.code];
+		const code = optMeta && OPTION[e.code] ? OPTION[e.code] : TYPE5_CODES[e.code];
 		if (code === undefined) return;
 		e.preventDefault();
 		if (isDown && e.repeat) return;
 		if (isDown && e.code === 'Escape') escAt = performance.now();
 		send({ type: 'key', code, down: isDown });
+		if (!isDown && latched.length && !LATCHING.has(code)) unlatch();
+	}
+
+	/** Option and Alt as the Sun's left and right ◆ Meta. @type {Record<string, number>} */
+	const OPTION = { AltLeft: 0x78, AltRight: 0x7a };
+	/** Option and Alt chords stay the browser's unless they are the Sun's Meta; Command's always do. @param {KeyboardEvent} e */
+	const browsers = (e) => e.metaKey || (e.altKey && !optMeta);
+
+	/** The Sun keys that stay down until the next key when pressed on the page: Stop, the ◆ Metas, Shifts, Control, Alt and Alt Graph. */
+	const LATCHING = new Set([0x01, 0x78, 0x7a, 0x63, 0x6e, 0x4c, 0x13, 0x0d]);
+
+	/** A Sun key pressed on the page: one that latches goes down, or up if it is down; any other is pressed and let go, and lets the latched ones go after it. @param {number} code */
+	function sunKey(code) {
+		openSpeaker();
+		views[pick()]?.canvas.focus();
+		if (LATCHING.has(code)) {
+			const was = latched.includes(code);
+			send({ type: 'key', code, down: !was });
+			latched = was ? latched.filter((c) => c !== code) : [...latched, code];
+			return;
+		}
+		send({ type: 'key', code, down: true });
+		send({ type: 'key', code, down: false });
+		unlatch();
+	}
+
+	function unlatch() {
+		for (const code of latched) send({ type: 'key', code, down: false });
+		latched = [];
 	}
 
 	/** A key with nothing else taking it goes to the Type 5 keyboard, while a screen is on the page. @param {KeyboardEvent} e @param {boolean} isDown */
@@ -561,22 +624,23 @@
 			const tag = t.tagName;
 			if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable) return;
 		}
-		if (e.metaKey || e.altKey) return;
+		if (browsers(e)) return;
 		const mine = focused() || t === document.body || t === document.documentElement;
 		if (!mine) return;
 		key(e, isDown);
 	}
 
 	/**
-	 * In a screen's own window every key is the Sun's, but Command and Option ones, which stay
-	 * the browser's. Not instanceof: the window's elements and events are its own realm's.
+	 * In a screen's own window every key is the Sun's, but Command ones, and Option ones unless
+	 * Option is the Sun's Meta, which stay the browser's. Not instanceof: the window's elements and
+	 * events are its own realm's.
 	 * @param {KeyboardEvent} e @param {boolean} isDown
 	 */
 	function ownKey(e, isDown) {
 		const t = /** @type {HTMLElement | null} */ (e.target);
 		const tag = t?.tagName;
 		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t?.isContentEditable) return;
-		if (e.metaKey || e.altKey) return;
+		if (browsers(e)) return;
 		key(e, isDown);
 	}
 
@@ -604,6 +668,18 @@
 	function setEscThrough(on) {
 		escThrough = on;
 		localStorage.setItem(ESC_THROUGH, on ? 'on' : 'off');
+	}
+
+	/** @param {boolean} on */
+	function setLockOnClick(on) {
+		lockOnClick = on;
+		localStorage.setItem(LOCK_CLICK, on ? 'on' : 'off');
+	}
+
+	/** @param {boolean} on */
+	function setOptMeta(on) {
+		optMeta = on;
+		localStorage.setItem(OPT_META, on ? 'on' : 'off');
 	}
 
 	/** @param {boolean} on */
@@ -665,8 +741,8 @@
 			: locked
 				? fullSlot >= 0
 					? 'Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Full screen, Escape is the Sun’s; hold it down to let go.'
-					: `Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Escape lets it go${escThrough ? ', and goes to the Sun too' : ''}; a click locks it again.`
-				: 'Pointer lock is off: the Sun cursor goes where yours is over the screen. A click on the screen turns it on.'
+					: `Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Escape lets it go${escThrough ? ', and goes to the Sun too' : ''}; ${lockOnClick ? 'a click locks it again' : 'this button locks it again'}.`
+				: `Pointer lock is off: the Sun cursor goes where yours is over the screen, and Escape is the Sun's. ${lockOnClick ? 'A click on the screen turns it on.' : 'This button turns it on.'}`
 	);
 	const runSummary = $derived(
 		stats ? `${stats.seconds.toFixed(0)} s, ${stats.speed.toFixed(1)}×` : phase || 'Starting'
@@ -679,7 +755,11 @@
 		const off = [
 			bar.offer('pointer-lock', 'Pointer lock', barLock, 'control', ['sparc-screen']),
 			bar.offer('fullscreen', 'Full screen', barFull, 'control', ['sparc-screen']),
+			bar.offer('lock-on-click', 'A click locks the pointer', lockClickBox, 'control', ['sparc-screen']),
 			bar.offer('escape-through', 'Escape goes to the Sun too', escBox, 'control', ['sparc-screen']),
+			bar.offer('sun-keys', 'the Sun keys', sunKeysRow, 'control', ['sparc-keys']),
+			bar.offer('option-meta', 'Option is the Sun’s Meta', optMetaBox, 'control', ['sparc-keys']),
+			bar.offer('sun-keyboard', 'The Sun keyboard', sunBoard, 'panel', ['sparc-keys']),
 			bar.offer('screen-window', 'The screen in its own tab', barWindow, 'control', ['sparc-screen']),
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
@@ -734,6 +814,31 @@
 		<input type="checkbox" checked={escThrough} onchange={(e) => setEscThrough(e.currentTarget.checked)} />
 		Escape goes to the Sun too
 	</label>
+{/snippet}
+
+{#snippet lockClickBox()}
+	<label class="keypace" title={LOCK_CLICK_TITLE}>
+		<input type="checkbox" checked={lockOnClick} onchange={(e) => setLockOnClick(e.currentTarget.checked)} />
+		A click locks the pointer
+	</label>
+{/snippet}
+
+{#snippet optMetaBox()}
+	<label class="keypace" title={OPT_META_TITLE}>
+		<input type="checkbox" checked={optMeta} onchange={(e) => setOptMeta(e.currentTarget.checked)} />
+		Option is the Sun’s ◆ Meta
+	</label>
+{/snippet}
+
+{#snippet sunKeysRow(/** @type {boolean} */ compact)}
+	<span class="sunkeys">
+		<SunKeys {compact} {latched} {leds} onkey={sunKey} />
+		{@render stopButton()}
+	</span>
+{/snippet}
+
+{#snippet sunBoard()}
+	<SunKeys full {latched} {leds} onkey={sunKey} />
 {/snippet}
 
 {#snippet keyPaceBox()}
@@ -795,6 +900,8 @@
 	<p class="status">
 		{#if error}
 			{error}
+		{:else if escNote}
+			{escNote}
 		{:else if phase}
 			{phase}…
 		{:else if wins.some((w) => !!w) && !where.some((w, i) => w === 'stage' && !wins[i])}
@@ -814,7 +921,7 @@
 			<div class="fsbar">
 				{@render lockButton(slot)}
 				{@render fullButton(slot)}
-				{@render stopButton()}
+				{@render sunKeysRow(true)}
 				<button type="button" title="Put the screen back in the page, and close this window" onmousedown={(e) => e.preventDefault()} onclick={() => screenBack(slot)}>Back to the page</button>
 			</div>
 		{/if}
@@ -846,7 +953,7 @@
 			<div class="fsbar">
 				{@render lockButton(slot)}
 				{@render fullButton(slot)}
-				{@render stopButton()}
+				{@render sunKeysRow(true)}
 			</div>
 		{/if}
 	</div>
@@ -884,7 +991,7 @@
 			{#if key === 'sparc-screen'}
 				<Outline id="sparc-screen" move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
 					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /><Pinnable {bar} id="screen-window" /></p>
-					<p class="row"><Pinnable {bar} id="escape-through" /></p>
+					<p class="row"><Pinnable {bar} id="lock-on-click" /><Pinnable {bar} id="escape-through" /></p>
 					<p class="note">{lockTitle}</p>
 					<p class="note">
 						Keys go to the Type 5 keyboard while the screen is focused, the pointer is locked, or nothing else is taking them. Delete is the Sun Delete key. The speaker opens on the first click or key.
@@ -894,6 +1001,15 @@
 							This machine has {cards.length} screens, each in a node of its own below: shown above the toolbar, in its node, or in a tab of its own. A screen shown nowhere costs nothing. The Sun mouse is on {screenTitle(mouseSlot)}; a click on another screen gives it the keys.
 						</p>
 					{/if}
+				</Outline>
+			{:else if key === 'sparc-keys'}
+				<Outline id="sparc-keys" move={moveNode} title="The Sun keyboard" hint="Stop, Again, Props, Copy, Paste, Help and the other keys a host keyboard lacks, and the whole Type 5" summary={latched.length ? 'keys held' : ''} pin={{ bar, id: 'sun-keyboard' }}>
+					<p class="row"><Pinnable {bar} id="sun-keys" /></p>
+					<p class="row"><Pinnable {bar} id="option-meta" /></p>
+					{@render sunBoard()}
+					<p class="note">
+						A click on a key presses it and lets it go. Stop, the ◆ Metas, Shift, Control, Alt and Alt Graph stay down until the next key, from here or from your keyboard: Stop, then A, is L1-A. The lights are the ones SunOS sets: Caps Lock, Num Lock, Scroll Lock and Compose. Escape is here too, for when the browser keeps it.
+					</p>
 				</Outline>
 			{:else if key.startsWith('sparc-screen-')}
 				{@const slot = cards.indexOf(kindOf(key.slice('sparc-screen-'.length)))}
@@ -1077,6 +1193,12 @@
 		border-radius: 3px;
 		white-space: nowrap;
 		cursor: pointer;
+	}
+	.sunkeys {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem;
 	}
 	.keypace.held {
 		background: #f5c66a;

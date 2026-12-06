@@ -2,7 +2,7 @@
 
 SimCity for X11, version 2.17, DUX Software, 1994: Will Wright's SimCity with a multi-player interface Don Hopkins designed and built in Tcl/Tk, the game that grew into SimCityNet. It runs here on the NeWS workstation, a SPARCstation 2 with 64 MB, under OpenWindows 3 with olwm, Open Look's window manager, on the cgthree. The page opens with the game started: the chooser, the controls, the overall map and the About notice.
 
-Click the screen first. That locks the pointer to it, and Escape lets go. The first click opens the speaker; the game plays its sounds through `/dev/audio`.
+Click the screen first. The Sun cursor follows yours over it; **Pointer lock** under the screen keeps the pointer in it, and Escape lets go. The first click opens the speaker; the game plays its sounds through `/dev/audio`.
 
 ## Playing
 

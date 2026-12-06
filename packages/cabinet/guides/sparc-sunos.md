@@ -24,6 +24,6 @@ OpenWindows speeds the cursor up when the mouse moves in small steps, and the pa
 
 ## The pointer
 
-A click on the screen turns pointer lock on, and Escape lets go. With pointer lock off, the Sun cursor goes where your cursor is over the screen, and once the page sees it following, your cursor is hidden there. Open Look sets the cursor position on its own, onto menus and default buttons. When it does, the **Pointer lock** button lights up for a few seconds, and your next move brings the cursor back. With pointer lock on, the pointer stays in the screen and moves the Sun mouse, and those jumps stay. Escape lets go.
+The **Pointer lock** button turns pointer lock on, and Escape lets go; with "A click locks the pointer" checked, a click on the screen does. With pointer lock off, the Sun cursor goes where your cursor is over the screen, and once the page sees it following, your cursor is hidden there. Open Look sets the cursor position on its own, onto menus and default buttons. When it does, the **Pointer lock** button lights up for a few seconds, and your next move brings the cursor back. With pointer lock on, the pointer stays in the screen and moves the Sun mouse, and those jumps stay. Escape lets go.
 
 **L1-A** is Stop and A, back to the boot PROM.

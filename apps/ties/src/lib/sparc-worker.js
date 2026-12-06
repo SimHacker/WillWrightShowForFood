@@ -595,7 +595,8 @@ function stats(now) {
 		bytes: disks.reduce((n, d) => n + d.bytes, 0),
 		written: disks.reduce((n, d) => n + d.written.size, 0),
 		kept: disks.length > 0 && disks.every((d) => d.overlay?.kept),
-		rate
+		rate,
+		leds: kbd.leds
 	});
 	lastStats = now;
 	statsCycles = cycles;
