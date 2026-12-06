@@ -1,6 +1,7 @@
 #!/bin/sh
 # The NeWS workstation's OpenWindows session: the Open Window Manager in the server, with
-# TNT 3.0.2 tab windows, instead of olwm. The session lasts as long as the console jet.
+# TNT 3.0.2 tab windows, or olwm when WINDOWMANAGER is olwm (openwin-olwm). The session lasts as
+# long as the console jet.
 
 if [ -f $HOME/.Xdefaults ]; then
     xrdb $HOME/.Xdefaults
@@ -14,9 +15,13 @@ $OPENWINHOME/lib/openwin-sys
 
 [ -z "$NOSUNVIEW" -o "$NOSUNVIEW" -ne 1 ] && eval `svenv -env`
 
-# Its listener keeps the connection, so psh does not return. It frames what is already mapped.
-psh /usr/local/news/owm.ps &
-sleep 20
+if [ "$WINDOWMANAGER" = olwm ]; then
+    $OPENWINHOME/bin/olwm &
+else
+    # Its listener keeps the connection, so psh does not return. It frames what is already mapped.
+    psh /usr/local/news/owm.ps &
+    sleep 20
+fi
 
 $HOME/.openwin-init
 exec $OPENWINHOME/demo/jet -C -r 4 -c 108

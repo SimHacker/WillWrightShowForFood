@@ -1,0 +1,5 @@
+#!/bin/sh
+# OpenWindows 3 with olwm, Open Look's own window manager, in place of owm: some X programs,
+# Self 4.0's desktop among them, show no window under owm. openwin-olwm -dev /dev/cgthree0.
+WINDOWMANAGER=olwm; export WINDOWMANAGER
+exec openwin "$@"

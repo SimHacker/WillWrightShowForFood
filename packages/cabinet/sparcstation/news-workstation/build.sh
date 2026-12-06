@@ -94,7 +94,7 @@ ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if|' "$G/Pi
 	grep -q '^ClassWindow /AutoSticky known not' "$T/owm.ps"
 	$U put "$SYS" "$T/owm.ps" /usr/local/news/owm.ps --gid 10 --mode 555
 
-	for f in date news11 goodnews psiber simcity simcity-x11; do
+	for f in date news11 goodnews psiber simcity simcity-x11 openwin-olwm; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 
