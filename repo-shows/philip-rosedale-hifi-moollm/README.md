@@ -19,13 +19,13 @@ SimObliterator for Sims), plus GitHub-as-MMORPG and the Dan Ingalls HiFi-vs-Live
 
 ## Related
 
-- [philip-rosedale](characters/philip-rosedale)
-- [dan-ingalls](characters/dan-ingalls)
-- [will-wright](characters/will-wright)
-- [repo-show-format.yml](process/repo-show-format.yml)
-- [yaml-jazz-collaboration-stack.md](process/trails/yaml-jazz-collaboration-stack.md)
-- [yaml-jazz](SimHacker/moollm/skills/yaml-jazz)
-- [MOO-HERITAGE.md](SimHacker/moollm/designs/MOO-HERITAGE.md)
+- [philip-rosedale](../../characters/philip-rosedale)
+- [dan-ingalls](../../characters/dan-ingalls)
+- [will-wright](../../characters/will-wright)
+- [repo-show-format.yml](../../process/repo-show-format.yml)
+- [yaml-jazz-collaboration-stack.md](../../process/trails/yaml-jazz-collaboration-stack.md)
+- [yaml-jazz](https://github.com/SimHacker/moollm/tree/main/skills/yaml-jazz)
+- [MOO-HERITAGE.md](https://github.com/SimHacker/moollm/blob/main/designs/MOO-HERITAGE.md)
 
 ## In this directory
 

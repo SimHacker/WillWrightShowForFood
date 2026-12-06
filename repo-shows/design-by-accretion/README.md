@@ -17,12 +17,12 @@
 
 ## Related
 
-- [chris-trottier](characters/chris-trottier)
-- [career-memories.md](characters/chris-trottier/sources/2007-01-10-leaving-maxis/career-memories.md)
-- [2004-02-21-chris-trottier-tuned-emergence](characters/will-wright/sources/2004-02-21-chris-trottier-tuned-emergence)
-- [cauldron](repo-shows/skills/cauldron)
-- [building-the-sims.yml](repo-shows/building-the-sims/README.md)
-- [will-wright-premiere](repo-shows/will-wright-premiere)
+- [chris-trottier](../../characters/chris-trottier)
+- [career-memories.md](../../characters/chris-trottier/sources/2007-01-10-leaving-maxis/career-memories.md)
+- [2004-02-21-chris-trottier-tuned-emergence](../../characters/will-wright/sources/2004-02-21-chris-trottier-tuned-emergence)
+- [cauldron](https://github.com/SimHacker/moollm/tree/main/skills/cauldron)
+- [building-the-sims.yml](../building-the-sims/README.md)
+- [will-wright-premiere](../will-wright-premiere)
 
 ## In this directory
 

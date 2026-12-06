@@ -39,6 +39,6 @@ Early grayscale headshot base layer.
 ## Repo Show tie-in
 
 - [Will Wright premiere](../../../../repo-shows/will-wright-premiere/README.md)
-- [Player-in-the-Middle](../../../process/crazy-idea-jam.md#player-in-the-middle)
+- [Player-in-the-Middle](../../../../process/crazy-idea-jam.md#player-in-the-middle)
 
 **Machine girder:** [`will-head-shot-progression.yml`](will-head-shot-progression.yml)

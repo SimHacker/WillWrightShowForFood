@@ -26,14 +26,14 @@ The Apple Human Interface Guidelines from the inside; the '<' submenu buffer's 4
 
 ## Related
 
-- [bruce-tognazzini](characters/bruce-tognazzini)
-- [asktog-preservation.yml](characters/bruce-tognazzini/sources/asktog-preservation.yml)
-- [infinite-monkeys-1979.yml](characters/bruce-tognazzini/sources/infinite-monkeys-1979.yml)
-- [apple-hig-and-menus.yml](characters/bruce-tognazzini/sources/apple-hig-and-menus.yml)
-- [ben-shneiderman](characters/ben-shneiderman)
-- [ted-selker](characters/ted-selker)
-- [brad-myers](characters/brad-myers)
-- [tog-infinite-monkeys.yml](repo-shows/moollm-readings/topics/tog-infinite-monkeys.yml)
+- [bruce-tognazzini](../../characters/bruce-tognazzini)
+- [asktog-preservation.yml](../../characters/bruce-tognazzini/sources/asktog-preservation.yml)
+- [infinite-monkeys-1979.yml](../../characters/bruce-tognazzini/sources/infinite-monkeys-1979.yml)
+- [apple-hig-and-menus.yml](../../characters/bruce-tognazzini/sources/apple-hig-and-menus.yml)
+- [ben-shneiderman](../../characters/ben-shneiderman)
+- [ted-selker](../../characters/ted-selker)
+- [brad-myers](../../characters/brad-myers)
+- [tog-infinite-monkeys.yml](../moollm-readings/topics/tog-infinite-monkeys.yml)
 
 ## In this directory
 

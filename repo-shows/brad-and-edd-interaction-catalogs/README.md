@@ -25,12 +25,12 @@ Pick, Click, Flick! meets the Game UI Database: the academic taxonomy of interac
 
 ## Related
 
-- [brad-myers](characters/brad-myers)
-- [edd-coates](characters/edd-coates)
-- [brad-myers-garnet-vpl](repo-shows/brad-myers-garnet-vpl/README.md)
-- [edd-coates](repo-shows/edd-coates)
-- [pie-menus-piecraft.yml](repo-shows/edd-coates/pie-menus-piecraft.yml)
-- [pie-menus-chi-88-and-beyond.md](characters/don-hopkins/pie-menus-chi-88-and-beyond.md)
+- [brad-myers](../../characters/brad-myers)
+- [edd-coates](../../characters/edd-coates)
+- [brad-myers-garnet-vpl](../brad-myers-garnet-vpl/README.md)
+- [edd-coates](../edd-coates)
+- [pie-menus-piecraft.yml](../edd-coates/pie-menus-piecraft.yml)
+- [pie-menus-chi-88-and-beyond.md](../../characters/don-hopkins/pie-menus-chi-88-and-beyond.md)
 
 ## In this directory
 

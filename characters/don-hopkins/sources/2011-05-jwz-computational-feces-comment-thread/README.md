@@ -40,8 +40,8 @@ jwz: *"I used to think that PHP was the biggest, stinkiest dump that the compute
 
 ## Related
 
-- [Instance-First Development](articles/instance-first-development.md) — Oliver Steele; English-like languages that lie
-- [What is OpenLaszlo?](articles/what-is-openlaszlo.md) — declarative binding vs hand-waved NLP
+- [Instance-First Development](../articles/instance-first-development.md) — Oliver Steele; English-like languages that lie
+- [What is OpenLaszlo?](../articles/what-is-openlaszlo.md) — declarative binding vs hand-waved NLP
 - [jwz SimRogenous (2008)](../2008-05-jwz-simrogenous-street-view/README.md)
 - [Ping! mail — Mozilla, tamales (2019)](../2019-09-don-jwz-ping-mozilla-tamales/README.md)
 - [Somebody fell for it! — nuts / OpenBSD ESR (2020)](../2020-01-don-jwz-somebody-fell-for-it/README.md)

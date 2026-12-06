@@ -3,7 +3,7 @@
 Don's tweets documenting the **June 4, 1998 "Sims Steering Committee" internal release** — the
 prototype whose SimAntics code enacted the kiss → slap rule that Don flagged in his August 1998
 design reviews. These are the primary visual evidence behind
-[the record on same-sex relationships](../../patrick-j-barrett-iii/same-sex-relationships-the-record.md).
+[the record on same-sex relationships](../../../patrick-j-barrett-iii/same-sex-relationships-the-record.md).
 
 Images here are the originals (full-resolution `pbs.twimg.com` downloads where the tweets are
 still fetchable, Don's own archives otherwise) — not screenshots of Twitter.
@@ -91,9 +91,9 @@ The playable build was later preserved on
 
 ## See also
 
-- [The record: how same-sex relationships really got into The Sims](../../patrick-j-barrett-iii/same-sex-relationships-the-record.md)
-- [Integrated timeline — Don + Patrick](../../patrick-j-barrett-iii/sources/same-sex-relationships-integrated-story.md)
+- [The record: how same-sex relationships really got into The Sims](../../../patrick-j-barrett-iii/same-sex-relationships-the-record.md)
+- [Integrated timeline — Don + Patrick](../../../patrick-j-barrett-iii/sources/same-sex-relationships-integrated-story.md)
 - [Design docs hub on donhopkins.com](https://donhopkins.com/home/TheSims/)
-- [Steering committee demo source page](../../will-wright/sources/1998-06-04-sims-steering-committee-demo/README.md)
+- [Steering committee demo source page](../../../will-wright/sources/1998-06-04-sims-steering-committee-demo/README.md)
 
 ↑ [Don's media catalog](../CATALOG-INDEX.yml) · [Don's guest hub](../../README.md)

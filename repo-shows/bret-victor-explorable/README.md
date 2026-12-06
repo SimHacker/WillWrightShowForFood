@@ -17,11 +17,11 @@ Explorable explanations and media for thought — applied LIVE to Micropolis leg
 
 ## Related
 
-- [bret-victor](characters/bret-victor)
-- [invitation.md](characters/bret-victor/invitation.md)
-- [douglas-engelbart](characters/douglas-engelbart)
-- [remembering-douglas-engelbart.yml](repo-shows/remembering-douglas-engelbart/README.md)
-- [augmentation-and-hypertext.md](process/trails/augmentation-and-hypertext.md)
+- [bret-victor](../../characters/bret-victor)
+- [invitation.md](../../characters/bret-victor/invitation.md)
+- [douglas-engelbart](../../characters/douglas-engelbart)
+- [remembering-douglas-engelbart.yml](../remembering-douglas-engelbart/README.md)
+- [augmentation-and-hypertext.md](../../process/trails/augmentation-and-hypertext.md)
 
 ## In this directory
 

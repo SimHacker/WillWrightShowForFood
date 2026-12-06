@@ -20,11 +20,11 @@ Wright by name, and a one-person dev story that proves the whole thesis.
 
 ## Related
 
-- [CHARACTER.yml](characters/antoni-sawicki/CHARACTER.yml)
-- [simcity-open-source-saga](characters/will-wright/sources/simcity-open-source-saga/README.md)
-- [2013-tale-of-two-simcities](characters/will-wright/sources/2013-tale-of-two-simcities)
-- [micropolis-ai-drag-race.yml](repo-shows/micropolis-ai-drag-race/README.md)
-- [soul-city](catalogs/soul-city/README.md)
+- [CHARACTER.yml](../../characters/antoni-sawicki/CHARACTER.yml)
+- [simcity-open-source-saga](../../characters/will-wright/sources/simcity-open-source-saga/README.md)
+- [2013-tale-of-two-simcities](../../characters/will-wright/sources/2013-tale-of-two-simcities)
+- [micropolis-ai-drag-race.yml](../micropolis-ai-drag-race/README.md)
+- [soul-city](../../catalogs/soul-city/README.md)
 
 ## In this directory
 

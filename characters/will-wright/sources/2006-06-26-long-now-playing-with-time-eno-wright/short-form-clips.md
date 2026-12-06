@@ -2,7 +2,7 @@
 
 > **Source:** [2006 Long Now talk README](README.md) · **Video:** [YouTube Dfc-DQorohc](https://www.youtube.com/watch?v=Dfc-DQorohc) · **Witness:** Don Hopkins (audience)
 
-Flagship clips for **Adorable Minutes** / HN pump — timestamps from YouTube auto-transcript; **verify on video** before publish. Captions need hand proofread ([captions policy](../../../process/post-production/captions.yml) — machine girder).
+Flagship clips for **Adorable Minutes** / HN pump — timestamps from YouTube auto-transcript; **verify on video** before publish. Captions need hand proofread ([captions policy](../../../../process/post-production/captions.yml) — machine girder).
 
 ---
 
@@ -18,9 +18,9 @@ Flagship clips for **Adorable Minutes** / HN pump — timestamps from YouTube au
 | **Clip** | [YouTube ~t=3929](https://youtu.be/Dfc-DQorohc?t=3929) |
 | **Payoff arc** | Long Now Q&A → Gilmore email (~140 days) → EA clearance → **Micropolis** → [MicropolisCore](https://github.com/SimHacker/MicropolisCore) |
 
-**Short-form video pitch:** Will's on-stage answer → cut forward to open-source Micropolis as the documented result. Production hub: [Adorable Minutes AE](../../../process/post-production/adorable-minutes-ae.md).
+**Short-form video pitch:** Will's on-stage answer → cut forward to open-source Micropolis as the documented result. Production hub: [Adorable Minutes AE](../../../../process/post-production/adorable-minutes-ae.md).
 
-**Saga:** [SimCity open-source saga](../../simcity-open-source-saga/README.md) · [OLPC email thread](../../2006-11-13-simcity-olpc-email-thread/README.md) · [Don's OLPC pitch](../../../../don-hopkins/open-sourcing-simcity-for-olpc.md)
+**Saga:** [SimCity open-source saga](../simcity-open-source-saga/README.md) · [OLPC email thread](../2006-11-13-simcity-olpc-email-thread/README.md) · [Don's OLPC pitch](../../../don-hopkins/open-sourcing-simcity-for-olpc.md)
 
 ---
 

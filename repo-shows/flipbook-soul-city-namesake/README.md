@@ -21,9 +21,9 @@
 
 ## Related
 
-- [soul-city-namesake.md](../../../repo-shows/will-wright-premiere/soul-city-namesake.md)
-- [soul-city](../../../catalogs/soul-city/README.md)
-- [soul-city-soul-saver-thesis.yml](../../../characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.yml)
+- [soul-city-namesake.md](../will-wright-premiere/soul-city-namesake.md)
+- [soul-city](../../catalogs/soul-city/README.md)
+- [soul-city-soul-saver-thesis.yml](../../characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.yml)
 
 ## In this directory
 

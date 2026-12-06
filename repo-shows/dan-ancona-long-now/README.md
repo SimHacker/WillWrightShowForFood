@@ -18,11 +18,11 @@ in the rules — and the documented lineage to GPLv3 Micropolis and MicropolisCo
 
 ## Related
 
-- [dan-ancona](characters/dan-ancona)
-- [simcity-open-source-saga](characters/will-wright/sources/simcity-open-source-saga)
-- [2006-06-26-long-now-playing-with-time-eno-wright](characters/will-wright/sources/2006-06-26-long-now-playing-with-time-eno-wright)
-- [ticket-pr.md](process/ticket-pr.md)
-- [vision-and-ambition.md](process/vision-and-ambition.md)
+- [dan-ancona](../../characters/dan-ancona)
+- [simcity-open-source-saga](../../characters/will-wright/sources/simcity-open-source-saga)
+- [2006-06-26-long-now-playing-with-time-eno-wright](../../characters/will-wright/sources/2006-06-26-long-now-playing-with-time-eno-wright)
+- [ticket-pr.md](../../process/ticket-pr.md)
+- [vision-and-ambition.md](../../process/vision-and-ambition.md)
 
 ## In this directory
 

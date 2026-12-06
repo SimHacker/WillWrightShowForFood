@@ -17,11 +17,11 @@ The singularity and nonlinear growth from inside the curve — real ideas, real 
 
 ## Related
 
-- [invitation.md](characters/ray-kurzweil/invitation.md)
-- [marvin-minsky](characters/marvin-minsky)
-- [henry-minsky](characters/henry-minsky)
-- [stephen-wolfram](characters/stephen-wolfram)
-- [leela-ai](repo-shows/leela-ai)
+- [invitation.md](../../characters/ray-kurzweil/invitation.md)
+- [marvin-minsky](../../characters/marvin-minsky)
+- [henry-minsky](../../characters/henry-minsky)
+- [stephen-wolfram](../../characters/stephen-wolfram)
+- [leela-ai](../leela-ai)
 
 ## In this directory
 

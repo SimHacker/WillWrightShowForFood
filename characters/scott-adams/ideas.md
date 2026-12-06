@@ -273,7 +273,7 @@ atheism; both want the same vault of stories and relationships in *this* world. 
 "soul" means to him as a believer when the software uses the word as a filing metaphor — curiosity,
 not gotcha.
 **Payoff:** Soul City is the method-of-loci UI Don wished for in 2021, running now.
-**Artifact:** [catalogs/soul-city](../../https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city/README.md) · adventure-4 example city
+**Artifact:** [catalogs/soul-city](../../catalogs/soul-city/README.md) · adventure-4 example city
 
 ---
 
@@ -373,7 +373,7 @@ G1 + G4 + B2 — audience authors; Scott playtests; Don compiles; no lecture lon
 | HN thread | https://news.ycombinator.com/item?id=29330901 |
 | HN digest (timeline + quotes) | [sources/2021-11-24-hn-memory-palace.md](sources/2021-11-24-hn-memory-palace.md) |
 | Soul City SOUL-MODEL | https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md |
-| Soul City catalog | [catalogs/soul-city](../../https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city/README.md) |
+| Soul City catalog | [catalogs/soul-city](../../catalogs/soul-city/README.md) |
 | Wikipedia (game designer) | https://en.wikipedia.org/wiki/Scott_Adams_(game_designer) |
 
 ---

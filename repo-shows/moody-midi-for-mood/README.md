@@ -16,18 +16,18 @@ The moody track: a parameter track of time-varying emotional meaning that rides 
 
 ## Related
 
-- [simradio-moody-1999-maxis-email.md](characters/don-hopkins/simradio-moody-1999-maxis-email.md)
-- [moody-design-doc-review.md](characters/don-hopkins/moody-design-doc-review.md)
-- [simradio-radio-on-internet.md](characters/don-hopkins/simradio-radio-on-internet.md)
-- [paul-lamere](characters/paul-lamere)
-- [daan-van-west](characters/daan-van-west)
+- [simradio-moody-1999-maxis-email.md](../../characters/don-hopkins/simradio-moody-1999-maxis-email.md)
+- [moody-design-doc-review.md](../../characters/don-hopkins/moody-design-doc-review.md)
+- [simradio-radio-on-internet.md](../../characters/don-hopkins/simradio-radio-on-internet.md)
+- [paul-lamere](../../characters/paul-lamere)
+- [daan-van-west](../../characters/daan-van-west)
 - [https://github.com/SimHacker/moollm/blob/main/designs/MOODY.md](https://github.com/SimHacker/moollm/blob/main/designs/MOODY.md)
 - [https://github.com/SimHacker/moollm/blob/main/designs/GAME-PIECES.md](https://github.com/SimHacker/moollm/blob/main/designs/GAME-PIECES.md)
 - [music-and-theory.yml](repo-shows/music-and-theory.yml)
-- [brian-eno](repo-shows/brian-eno)
-- [ideas.md](characters/brian-eno/ideas.md)
-- [david-levitt](characters/david-levitt)
-- [2006-06-26-long-now-playing-with-time-eno-wright](characters/will-wright/sources/2006-06-26-long-now-playing-with-time-eno-wright)
+- [brian-eno](../brian-eno)
+- [ideas.md](../../characters/brian-eno/ideas.md)
+- [david-levitt](../../characters/david-levitt)
+- [2006-06-26-long-now-playing-with-time-eno-wright](../../characters/will-wright/sources/2006-06-26-long-now-playing-with-time-eno-wright)
 
 ## In this directory
 

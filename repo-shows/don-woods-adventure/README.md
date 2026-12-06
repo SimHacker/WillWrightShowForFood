@@ -17,12 +17,12 @@ The Crowther/Woods 350-point Adventure (1977) walked from source by its co-autho
 
 ## Related
 
-- [don-woods](characters/don-woods)
-- [adventure-knuth](characters/donald-knuth/sources/adventure-knuth)
-- [1991-09-news-tnt-icccm-death-match.md](characters/don-hopkins/sources/1991-09-news-tnt-icccm-death-match.md)
-- [zork-troll-flag-adventure-lineage-hn.md](characters/don-hopkins/sources/zork-troll-flag-adventure-lineage-hn.md)
-- [lars-brinkhoff](characters/lars-brinkhoff)
-- [scott-adams](characters/scott-adams)
+- [don-woods](../../characters/don-woods)
+- [adventure-knuth](../../characters/donald-knuth/sources/adventure-knuth)
+- [1991-09-news-tnt-icccm-death-match.md](../../characters/don-hopkins/sources/1991-09-news-tnt-icccm-death-match.md)
+- [zork-troll-flag-adventure-lineage-hn.md](../../characters/don-hopkins/sources/zork-troll-flag-adventure-lineage-hn.md)
+- [lars-brinkhoff](../../characters/lars-brinkhoff)
+- [scott-adams](../../characters/scott-adams)
 
 ## In this directory
 

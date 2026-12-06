@@ -21,13 +21,13 @@ Looney Labs geography, optional Will Wright Fluxx-pack thread.
 
 ## Related
 
-- [andy-looney](characters/andy-looney)
-- [kristin-looney](characters/kristin-looney)
-- [don-hopkins](characters/don-hopkins)
-- [will-wright](characters/will-wright)
-- [ian-bogost](characters/ian-bogost)
-- [palm](characters/palm)
-- [improv-and-play](palmhoo/improv-and-play/README.md)
+- [andy-looney](../../characters/andy-looney)
+- [kristin-looney](../../characters/kristin-looney)
+- [don-hopkins](../../characters/don-hopkins)
+- [will-wright](../../characters/will-wright)
+- [ian-bogost](../../characters/ian-bogost)
+- [palm](../../characters/palm)
+- [improv-and-play](../../palmhoo/improv-and-play/README.md)
 
 ## In this directory
 

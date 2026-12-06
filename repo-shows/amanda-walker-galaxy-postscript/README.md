@@ -24,11 +24,11 @@ Visix Galaxy — the 1990s cross-platform UI / distributed-app framework with a 
 
 ## Related
 
-- [amanda-walker](characters/amanda-walker)
-- [david-ungar](characters/david-ungar)
-- [owen-densmore](characters/owen-densmore)
-- [david-rosenthal](characters/david-rosenthal)
-- [james-gosling](characters/james-gosling)
+- [amanda-walker](../../characters/amanda-walker)
+- [david-ungar](../../characters/david-ungar)
+- [owen-densmore](../../characters/owen-densmore)
+- [david-rosenthal](../../characters/david-rosenthal)
+- [james-gosling](../../characters/james-gosling)
 - [news-postscript-window-system.yml](repo-shows/news-postscript-window-system.yml)
 
 ## In this directory

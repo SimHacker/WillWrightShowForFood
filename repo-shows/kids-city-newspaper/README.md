@@ -36,12 +36,12 @@ HISTORY.
 
 ## Related
 
-- [multiplayer-simcity-ui-network](characters/will-wright/sources/multiplayer-simcity-ui-network/README.md)
-- [game-bridge-soul-hydraulics.yml](repo-shows/will-wright-premiere/game-bridge-soul-hydraulics.yml)
-- [soul-city](catalogs/soul-city/README.md)
-- [2007-11-16-simcity-rules-alan-kay](characters/will-wright/sources/2007-11-16-simcity-rules-alan-kay/README.md)
-- [sims-dumbold-voting-machine-README.md](characters/will-wright/media/sims-dumbold-voting-machine-README.md)
-- [theme-procedural-rhetoric.md](bits/theme-procedural-rhetoric/theme-procedural-rhetoric.md)
+- [multiplayer-simcity-ui-network](../../characters/will-wright/sources/multiplayer-simcity-ui-network/README.md)
+- [game-bridge-soul-hydraulics.yml](../will-wright-premiere/game-bridge-soul-hydraulics.yml)
+- [soul-city](../../catalogs/soul-city/README.md)
+- [2007-11-16-simcity-rules-alan-kay](../../characters/will-wright/sources/2007-11-16-simcity-rules-alan-kay/README.md)
+- [sims-dumbold-voting-machine-README.md](../../characters/will-wright/media/sims-dumbold-voting-machine-README.md)
+- [theme-procedural-rhetoric.md](../../bits/theme-procedural-rhetoric/theme-procedural-rhetoric.md)
 - [https://github.com/SimHacker/moollm/blob/main/designs/eval/PAUSE-MARK-STORY.md](https://github.com/SimHacker/moollm/blob/main/designs/eval/PAUSE-MARK-STORY.md)
 - [https://github.com/SimHacker/moollm/blob/main/designs/eval/CHURCH-OF-PACMANIA-TESTIMONIES.md](https://github.com/SimHacker/moollm/blob/main/designs/eval/CHURCH-OF-PACMANIA-TESTIMONIES.md)
 

@@ -16,20 +16,20 @@ Visual programming survived and thrived in exactly one wild habitat: live art. A
 
 ## Related
 
-- [visual-programming-patch-cord.md](process/trails/visual-programming-patch-cord.md)
-- [jaron-lanier](characters/jaron-lanier)
-- [dave-tristram](characters/dave-tristram)
-- [dave-tristram](repo-shows/dave-tristram)
-- [netochka-nezvanova](characters/netochka-nezvanova)
-- [daan-van-west](characters/daan-van-west)
-- [david-levitt](characters/david-levitt)
-- [miller-puckette](characters/miller-puckette)
-- [mark-coniglio](characters/mark-coniglio)
-- [keez-duyves](characters/keez-duyves)
-- [realtime-net-jamming-scene.md](characters/don-hopkins/realtime-net-jamming-scene.md)
-- [rebounce](repo-shows/rebounce)
-- [moody-midi-for-mood.yml](repo-shows/moody-midi-for-mood/moody-midi-for-mood.yml)
-- [keez-duyves](repo-shows/keez-duyves)
+- [visual-programming-patch-cord.md](../../process/trails/visual-programming-patch-cord.md)
+- [jaron-lanier](../../characters/jaron-lanier)
+- [dave-tristram](../../characters/dave-tristram)
+- [dave-tristram](../dave-tristram)
+- [netochka-nezvanova](../../characters/netochka-nezvanova)
+- [daan-van-west](../../characters/daan-van-west)
+- [david-levitt](../../characters/david-levitt)
+- [miller-puckette](../../characters/miller-puckette)
+- [mark-coniglio](../../characters/mark-coniglio)
+- [keez-duyves](../../characters/keez-duyves)
+- [realtime-net-jamming-scene.md](../../characters/don-hopkins/realtime-net-jamming-scene.md)
+- [rebounce](../rebounce)
+- [moody-midi-for-mood.yml](../moody-midi-for-mood/moody-midi-for-mood.yml)
+- [keez-duyves](../keez-duyves)
 
 ## In this directory
 

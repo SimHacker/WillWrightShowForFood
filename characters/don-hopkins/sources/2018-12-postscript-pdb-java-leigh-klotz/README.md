@@ -44,7 +44,7 @@
 - [Arthur van Hoff](../../../arthur-van-hoff/CHARACTER.yml) · [Tim Niblett](../../../tim-niblett/README.md) · [Peter Mowforth](../../../peter-mowforth/CHARACTER.yml) (Turing director)
 - [James Gosling](../../../james-gosling/) — Oak → Java
 - [jwz threads](../2008-05-jwz-simrogenous-street-view/README.md) · [Computational feces](../2011-05-jwz-computational-feces-comment-thread/README.md)
-- [SimCity / HyperLook PostScript lineage](../career/simcity-lineage.yml)
+- [SimCity / HyperLook PostScript lineage](../../career/simcity-lineage.yml)
 
 ## Show hooks
 

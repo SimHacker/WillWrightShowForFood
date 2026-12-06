@@ -26,13 +26,13 @@ How do you teach the history of interaction? Brad's CMU 05-640 flew in sixteen p
 
 ## Related
 
-- [brad-myers](characters/brad-myers)
-- [roy-eagleson](characters/roy-eagleson)
-- [heinz-lemke](characters/heinz-lemke)
-- [2019-2020-film-recovery-saga.md](characters/heinz-lemke/sources/2019-2020-film-recovery-saga.md)
-- [sketchpad-to-pixie-lineage.md](characters/roy-eagleson/sketchpad-to-pixie-lineage.md)
-- [pixie-pie-menus-pdp7](repo-shows/pixie-pie-menus-pdp7/README.md)
-- [brad-myers-garnet-vpl](repo-shows/brad-myers-garnet-vpl/README.md)
+- [brad-myers](../../characters/brad-myers)
+- [roy-eagleson](../../characters/roy-eagleson)
+- [heinz-lemke](../../characters/heinz-lemke)
+- [2019-2020-film-recovery-saga.md](../../characters/heinz-lemke/sources/2019-2020-film-recovery-saga.md)
+- [sketchpad-to-pixie-lineage.md](../../characters/roy-eagleson/sketchpad-to-pixie-lineage.md)
+- [pixie-pie-menus-pdp7](../pixie-pie-menus-pdp7/README.md)
+- [brad-myers-garnet-vpl](../brad-myers-garnet-vpl/README.md)
 
 ## In this directory
 

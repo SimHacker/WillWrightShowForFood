@@ -30,12 +30,12 @@ We represent and discuss Jef's documented work only. We do NOT interview him or 
 
 ## Related
 
-- [jef-raskin](characters/jef-raskin)
-- [memorial.md](characters/jef-raskin/memorial.md)
-- [humane-interface-and-this-repo.md](characters/jef-raskin/humane-interface-and-this-repo.md)
-- [ideas.md](characters/jef-raskin/ideas.md)
-- [character-colocation.yml](process/character-colocation.yml)
-- [remembering-douglas-engelbart.yml](repo-shows/remembering-douglas-engelbart/README.md)
+- [jef-raskin](../../characters/jef-raskin)
+- [memorial.md](../../characters/jef-raskin/memorial.md)
+- [humane-interface-and-this-repo.md](../../characters/jef-raskin/humane-interface-and-this-repo.md)
+- [ideas.md](../../characters/jef-raskin/ideas.md)
+- [character-colocation.yml](../../process/character-colocation.yml)
+- [remembering-douglas-engelbart.yml](../remembering-douglas-engelbart/README.md)
 
 ## In this directory
 

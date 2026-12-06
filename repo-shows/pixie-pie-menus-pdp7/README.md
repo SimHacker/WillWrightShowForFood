@@ -17,22 +17,22 @@ PIXIE — radial/pie menus on PDP-7/Titan (Heinz bud) + same-machine memory (DSH
 
 ## Related
 
-- [heinz-lemke](characters/heinz-lemke)
-- [roy-eagleson](characters/roy-eagleson)
-- [ivan-sutherland](characters/ivan-sutherland)
-- [invitation.md](characters/heinz-lemke/invitation.md)
-- [lars-brinkhoff](characters/lars-brinkhoff)
-- [invitation.md](characters/lars-brinkhoff/invitation.md)
-- [david-rosenthal](characters/david-rosenthal)
-- [invitation.md](characters/david-rosenthal/invitation.md)
-- [discussion-pack.md](repo-shows/david-rosenthal/discussion-pack.md)
-- [moollm-readings](repo-shows/moollm-readings)
-- [lars-brinkhoff](repo-shows/lars-brinkhoff/README.md)
-- [ben-and-heinz-pie-menus](repo-shows/ben-and-heinz-pie-menus/README.md)
-- [pie-menus-chi-88-and-beyond.md](characters/don-hopkins/pie-menus-chi-88-and-beyond.md)
-- [douglas-engelbart](characters/douglas-engelbart)
-- [retrocomputing-drive.yml](process/challenges/retrocomputing-drive.yml)
-- [live-objects.md](process/trails/live-objects.md)
+- [heinz-lemke](../../characters/heinz-lemke)
+- [roy-eagleson](../../characters/roy-eagleson)
+- [ivan-sutherland](../../characters/ivan-sutherland)
+- [invitation.md](../../characters/heinz-lemke/invitation.md)
+- [lars-brinkhoff](../../characters/lars-brinkhoff)
+- [invitation.md](../../characters/lars-brinkhoff/invitation.md)
+- [david-rosenthal](../../characters/david-rosenthal)
+- [invitation.md](../../characters/david-rosenthal/invitation.md)
+- [discussion-pack.md](../david-rosenthal/discussion-pack.md)
+- [moollm-readings](../moollm-readings)
+- [lars-brinkhoff](../lars-brinkhoff/README.md)
+- [ben-and-heinz-pie-menus](../ben-and-heinz-pie-menus/README.md)
+- [pie-menus-chi-88-and-beyond.md](../../characters/don-hopkins/pie-menus-chi-88-and-beyond.md)
+- [douglas-engelbart](../../characters/douglas-engelbart)
+- [retrocomputing-drive.yml](../../process/challenges/retrocomputing-drive.yml)
+- [live-objects.md](../../process/trails/live-objects.md)
 
 ## In this directory
 

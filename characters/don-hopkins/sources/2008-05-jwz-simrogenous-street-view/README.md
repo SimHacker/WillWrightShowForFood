@@ -36,9 +36,9 @@ gold: Sarah Jessica Parker lawsuit jokes, Transmet sentient horses, Witness Prot
 
 ## Related
 
-- [Pixelation & modesty — Building The Sims](../../../repo-shows/building-the-sims/pixelation-and-modesty.md)
+- [Pixelation & modesty — Building The Sims](../../../../repo-shows/building-the-sims/pixelation-and-modesty.md)
 - [Scott Draves — xscreensaver / Flame lineage](../../../scott-draves/CHARACTER.yml) (Don knew jwz from Lucid/xscreensaver era)
-- [SimFaux archives — jwz's xscreensaver world](../../../apps/simfaux/archives/) (same 2006–2008 blog era)
+- [SimFaux archives — jwz's xscreensaver world](../../../../apps/simfaux/archives/) (same 2006–2008 blog era)
 - [Computational feces comment thread (2011)](../2011-05-jwz-computational-feces-comment-thread/README.md) — English-like PLs; Bob Bane AppleScript
 - [Ping! mail — Mozilla, tamales, Brainwash (2019)](../2019-09-don-jwz-ping-mozilla-tamales/README.md)
 

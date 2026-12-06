@@ -25,7 +25,7 @@ ariels found it while asking why xscreensaver needs helper libraries instead of 
 
 - [Window Manager Flames — ICCCM/OWM/piewm](../i39l-window-manager-flames.md) — Don's Unix-Haters X chapter (*"The ICCCM Sucks"*)
 - [jwz SimRogenous Street View (2008)](../2008-05-jwz-simrogenous-street-view/README.md) — another jwz ↔ Don citation thread
-- [Scott Draves](../../scott-draves/CHARACTER.yml) — Flame spread via xscreensaver; Don knew jwz from Lucid era
+- [Scott Draves](../../../scott-draves/CHARACTER.yml) — Flame spread via xscreensaver; Don knew jwz from Lucid era
 - [Queer Oui for the Straight GUI](../../queer-oui-for-the-straight-gui.md) — UI rescue clinic; X as straight GUI pathology
 - [Jim Gettys — X 25th anniversary LinkedIn thread (2009)](2009-03-x25-anniversary-linkedin-thread.md) — Don cites screenhack.h; lost Boston screen dump
 

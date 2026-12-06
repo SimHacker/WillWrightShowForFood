@@ -17,18 +17,18 @@ Smalltalk, the Dynabook, messaging, constructionism — building a glass-box mic
 
 ## Related
 
-- [invitation.md](characters/alan-kay/invitation.md)
-- [ideas.md](characters/alan-kay/ideas.md)
-- [moollm-trust-and-teaching-guess.md](characters/alan-kay/moollm-trust-and-teaching-guess.md)
-- [people-index.yml](characters/alan-kay/people-index.yml)
-- [yoot-saito](characters/yoot-saito)
-- [douglas-engelbart](characters/douglas-engelbart)
-- [bonnie-macbird](characters/bonnie-macbird)
-- [vanessa-freudenberg](characters/vanessa-freudenberg)
-- [heinz-lemke](characters/heinz-lemke)
-- [live-objects.md](process/trails/live-objects.md)
-- [alan-kay.md](process/hn-harvest/alan-kay.md)
-- [remembering-vanessa-freudenberg.yml](repo-shows/remembering-vanessa-freudenberg/README.md)
+- [invitation.md](../../characters/alan-kay/invitation.md)
+- [ideas.md](../../characters/alan-kay/ideas.md)
+- [moollm-trust-and-teaching-guess.md](../../characters/alan-kay/moollm-trust-and-teaching-guess.md)
+- [people-index.yml](../../characters/alan-kay/people-index.yml)
+- [yoot-saito](../../characters/yoot-saito)
+- [douglas-engelbart](../../characters/douglas-engelbart)
+- [bonnie-macbird](../../characters/bonnie-macbird)
+- [vanessa-freudenberg](../../characters/vanessa-freudenberg)
+- [heinz-lemke](../../characters/heinz-lemke)
+- [live-objects.md](../../process/trails/live-objects.md)
+- [alan-kay.md](../../process/hn-harvest/alan-kay.md)
+- [remembering-vanessa-freudenberg.yml](../remembering-vanessa-freudenberg/README.md)
 
 ## In this directory
 

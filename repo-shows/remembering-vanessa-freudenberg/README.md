@@ -70,11 +70,11 @@ Represent and discuss documented work + stories friends tell. Do not interview V
 
 ## Related
 
-- [memorial.md](characters/vanessa-freudenberg/memorial.md)
-- [invitation.md](characters/craig-latta/invitation.md)
-- [invitation.md](characters/dan-ingalls/invitation.md)
-- [invitation.md](characters/alan-kay/invitation.md)
-- [live-objects.md](process/trails/live-objects.md)
+- [memorial.md](../../characters/vanessa-freudenberg/memorial.md)
+- [invitation.md](../../characters/craig-latta/invitation.md)
+- [invitation.md](../../characters/dan-ingalls/invitation.md)
+- [invitation.md](../../characters/alan-kay/invitation.md)
+- [live-objects.md](../../process/trails/live-objects.md)
 
 ## In this directory
 

@@ -25,11 +25,11 @@ Twenty-six years inside the Wacom tablet — and the 2008 prior-art question tha
 
 ## Related
 
-- [david-fleck](characters/david-fleck)
-- [heinz-lemke](characters/heinz-lemke)
-- [2019-2020-film-recovery-saga.md](characters/heinz-lemke/sources/2019-2020-film-recovery-saga.md)
-- [buxton-2008-wiseman-notes](characters/heinz-lemke/sources/buxton-2008-wiseman-notes)
-- [simon-schneegans](characters/simon-schneegans)
+- [david-fleck](../../characters/david-fleck)
+- [heinz-lemke](../../characters/heinz-lemke)
+- [2019-2020-film-recovery-saga.md](../../characters/heinz-lemke/sources/2019-2020-film-recovery-saga.md)
+- [buxton-2008-wiseman-notes](../../characters/heinz-lemke/sources/buxton-2008-wiseman-notes)
+- [simon-schneegans](../../characters/simon-schneegans)
 
 ## In this directory
 

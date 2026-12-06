@@ -58,7 +58,7 @@ Full archive: [`2011-06-08-roland-mcgrath-inhibit-field-text-motion.md`](2011-06
 
 ## Related in repo
 
-- [Instance-First Development](articles/instance-first-development.md) — Blandy's "accent" argument rhymes with embedding vs native scene
+- [Instance-First Development](../articles/instance-first-development.md) — Blandy's "accent" argument rhymes with embedding vs native scene
 - [Axis of Eval — send code, not commands](../../axis-of-eval-send-code-not-commands.md) — NeWS/JS vs command streams
 - [jwz SimRogenous (2008)](../2008-05-jwz-simrogenous-street-view/README.md) — jwz on CC
 - [Nick Papadakis forward (2008)](../2008-05-jwz-simrogenous-street-view/2008-05-16-nick-papadakis-forward-email.md) — same orbit

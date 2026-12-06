@@ -17,10 +17,10 @@ The two founding branches of the adventure game, told by their authors: Woods's 
 
 ## Related
 
-- [don-woods](characters/don-woods)
-- [scott-adams](characters/scott-adams)
-- [adventure-knuth](characters/donald-knuth/sources/adventure-knuth)
-- [lars-brinkhoff](characters/lars-brinkhoff)
+- [don-woods](../../characters/don-woods)
+- [scott-adams](../../characters/scott-adams)
+- [adventure-knuth](../../characters/donald-knuth/sources/adventure-knuth)
+- [lars-brinkhoff](../../characters/lars-brinkhoff)
 - [https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/kitchen/matchbooks.yml](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/kitchen/matchbooks.yml)
 
 ## In this directory

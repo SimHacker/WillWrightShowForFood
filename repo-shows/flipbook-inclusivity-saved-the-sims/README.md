@@ -21,9 +21,9 @@
 
 ## Related
 
-- [qgcon-inclusivity-paper](../../../characters/don-hopkins/sources/qgcon-inclusivity-paper/README.md)
-- [ian-bogost](../../../characters/ian-bogost)
-- [SHOW.yml](how-inclusivity-saved-the-sims/README.md)
+- [qgcon-inclusivity-paper](../../characters/don-hopkins/sources/qgcon-inclusivity-paper/README.md)
+- [ian-bogost](../../characters/ian-bogost)
+- [SHOW.yml](../how-inclusivity-saved-the-sims/README.md)
 
 ## In this directory
 

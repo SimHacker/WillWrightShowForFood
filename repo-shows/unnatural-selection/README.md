@@ -13,12 +13,12 @@
 
 ## Related
 
-- [00-START-HERE.md](characters/david-rosenthal/00-START-HERE.md)
-- [invitation.md](characters/ted-nelson/invitation.md)
-- [invitation.md](characters/james-gosling/invitation.md)
-- [invitation.md](characters/alan-kay/invitation.md)
-- [SHOW.yml](repo-shows/ted-nelson/README.md)
-- [SHOW.yml](repo-shows/david-rosenthal/README.md)
+- [00-START-HERE.md](../../characters/david-rosenthal/00-START-HERE.md)
+- [invitation.md](../../characters/ted-nelson/invitation.md)
+- [invitation.md](../../characters/james-gosling/invitation.md)
+- [invitation.md](../../characters/alan-kay/invitation.md)
+- [SHOW.yml](../ted-nelson/README.md)
+- [SHOW.yml](../david-rosenthal/README.md)
 
 ## In this directory
 

@@ -32,7 +32,7 @@ Don emails himself (CC Spot + jwz): teases a new project name — **Steam Ram? M
 
 ## Related in repo
 
-- [Scott Draves](../../scott-draves/CHARACTER.yml) — CC; Electric Sheep / *sheep*
+- [Scott Draves](../../../scott-draves/CHARACTER.yml) — CC; Electric Sheep / *sheep*
 - [Don ↔ jwz mail lineage](../2020-10-don-jwz-rubix11/README.md) · [Ping (2019)](../2019-09-don-jwz-ping-mozilla-tamales/README.md)
 - [jwz SimRogenous (2008)](../2008-05-jwz-simrogenous-street-view/README.md) · [Computational feces (2011)](../2011-05-jwz-computational-feces-comment-thread/README.md)
 

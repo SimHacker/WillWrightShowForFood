@@ -28,13 +28,13 @@ We represent and discuss Mark's documented work only. We do NOT interview him or
 
 ## Related
 
-- [mark-weiser](characters/mark-weiser)
-- [memorial.md](characters/mark-weiser/memorial.md)
-- [pkd-lem-ai-sf.md](characters/mark-weiser/pkd-lem-ai-sf.md)
-- [pkd-lem-ai-sf.yml](characters/mark-weiser/pkd-lem-ai-sf.yml)
-- [work-history.yml](characters/don-hopkins/career/work-history.yml)
-- [remembering-jef-raskin.yml](repo-shows/remembering-jef-raskin/README.md)
-- [remembering-douglas-engelbart.yml](repo-shows/remembering-douglas-engelbart/README.md)
+- [mark-weiser](../../characters/mark-weiser)
+- [memorial.md](../../characters/mark-weiser/memorial.md)
+- [pkd-lem-ai-sf.md](../../characters/mark-weiser/pkd-lem-ai-sf.md)
+- [pkd-lem-ai-sf.yml](../../characters/mark-weiser/pkd-lem-ai-sf.yml)
+- [work-history.yml](../../characters/don-hopkins/career/work-history.yml)
+- [remembering-jef-raskin.yml](../remembering-jef-raskin/README.md)
+- [remembering-douglas-engelbart.yml](../remembering-douglas-engelbart/README.md)
 
 ## In this directory
 

@@ -21,11 +21,11 @@
 
 ## Related
 
-- [maid-plunger-incident.yml](repo-shows/building-the-sims/maid-plunger-incident.yml)
-- [maid-plunger-incident-hn-2022.md](repo-shows/building-the-sims/sources/maid-plunger-incident-hn-2022.md)
-- [maid-plunger-unnecessary-censorship.md](repo-shows/building-the-sims/artifacts/maid-plunger-unnecessary-censorship.md)
-- [pixelation-and-modesty.md](repo-shows/building-the-sims/pixelation-and-modesty.md)
-- [sims-pixelation-censorship-hn-2022.md](../../../characters/don-hopkins/sims-pixelation-censorship-hn-2022.md)
+- [maid-plunger-incident.yml](../building-the-sims/maid-plunger-incident.yml)
+- [maid-plunger-incident-hn-2022.md](../building-the-sims/sources/maid-plunger-incident-hn-2022.md)
+- [maid-plunger-unnecessary-censorship.md](../building-the-sims/artifacts/maid-plunger-unnecessary-censorship.md)
+- [pixelation-and-modesty.md](../building-the-sims/pixelation-and-modesty.md)
+- [sims-pixelation-censorship-hn-2022.md](../../characters/don-hopkins/sims-pixelation-censorship-hn-2022.md)
 
 ## In this directory
 

@@ -9,9 +9,9 @@
 
 ## Related
 
-- [bowie-snl-1979.md](characters/brian-eno/bowie-snl-1979.md)
-- [showmaker-network.yml](process/showmaker-network.yml)
-- [tradition-in-memoriam.yml](bits/tradition-in-memoriam/tradition-in-memoriam.yml)
+- [bowie-snl-1979.md](../../characters/brian-eno/bowie-snl-1979.md)
+- [showmaker-network.yml](../../process/showmaker-network.yml)
+- [tradition-in-memoriam.yml](../../bits/tradition-in-memoriam/tradition-in-memoriam.yml)
 
 ## In this directory
 

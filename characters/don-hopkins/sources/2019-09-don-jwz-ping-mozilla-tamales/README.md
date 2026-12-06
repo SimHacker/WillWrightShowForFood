@@ -25,11 +25,11 @@ Casual check-in after years of comment-thread and CC-mail history — Mozilla mo
 
 ## Related in repo
 
-- [Brainwash Cafe — Folsom St (closed)](../media/brainwash-cafe/INDEX.yml)
+- [Brainwash Cafe — Folsom St (closed)](../../media/brainwash-cafe/INDEX.yml)
 - [jwz SimRogenous (2008)](../2008-05-jwz-simrogenous-street-view/README.md)
 - [Computational feces thread (2011)](../2011-05-jwz-computational-feces-comment-thread/README.md)
 - [PostScript defense — jwz CC (2018)](../2018-12-postscript-pdb-java-leigh-klotz/README.md)
-- [Scott Draves](../../scott-draves/CHARACTER.yml) — Lucid / xscreensaver orbit with jwz
+- [Scott Draves](../../../scott-draves/CHARACTER.yml) — Lucid / xscreensaver orbit with jwz
 - [Somebody fell for it! — nuts / OpenBSD ESR (2020)](../2020-01-don-jwz-somebody-fell-for-it/README.md)
 - [PDP-7 Munching Squares / PIXIE (2020)](../2020-03-don-jwz-pdp7-munching-squares-pixie/README.md)
 - [RubiX11 — sticker-switched Rubik's Cube (2020)](../2020-10-don-jwz-rubix11/README.md)

@@ -16,7 +16,7 @@ Glenn asks whether PostScript spooled news needs new readers or can be hacked in
 
 ## Context — PostNews (1990)
 
-**PostNews** was the PostScript-in-mail/news experiment on NeWS-makers / UMD — compress + btoa PostScript over 7-bit ASCII. See [Amanda Walker — PostNews arc](../../amanda-walker/sources/1989-1991-news-makers-and-postnews.md).
+**PostNews** was the PostScript-in-mail/news experiment on NeWS-makers / UMD — compress + btoa PostScript over 7-bit ASCII. See [Amanda Walker — PostNews arc](../../../amanda-walker/sources/1989-1991-news-makers-and-postnews.md).
 
 Glenn's question: if news *is* PostScript, do we rebuild readers or extend **rn**?
 
@@ -24,8 +24,8 @@ jwz's answer: don't rebuild the world — embed in **Emacs** (NeXT-era bang path
 
 ## Related in repo
 
-- [Glenn Reid — Distillery / PostNews](../../glenn-reid/README.md) · [Distillery correspondence](../../glenn-reid/sources/distillery-pdf-correspondence.md)
-- [Amanda Walker — NeWS-makers & PostNews (1989–1991)](../../amanda-walker/sources/1989-1991-news-makers-and-postnews.md)
+- [Glenn Reid — Distillery / PostNews](../../../glenn-reid/README.md) · [Distillery correspondence](../../../glenn-reid/sources/distillery-pdf-correspondence.md)
+- [Amanda Walker — NeWS-makers & PostNews (1989–1991)](../../../amanda-walker/sources/1989-1991-news-makers-and-postnews.md)
 - [Emacs in a browser — Don mail (2011)](../2011-06-emacs-in-browser-mail-thread/README.md) — jwz on CC; Don's shell prompt newline workaround
 - [PostScript / PdB / Java](../2018-12-postscript-pdb-java-leigh-klotz/README.md) · [Computational feces — jwz](../2011-05-jwz-computational-feces-comment-thread/README.md)
 - [Don ↔ jwz mail (2019–2025)](../2019-09-don-jwz-ping-mozilla-tamales/README.md)

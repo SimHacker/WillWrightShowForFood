@@ -26,9 +26,9 @@ Scientology as receipt background only — Will Wright won't host religious-scoo
 
 ## Related
 
-- [invitation.md](../../../characters/keith-henson/invitation.md)
-- [ideas.md](../../../characters/keith-henson/ideas.md)
-- [ray-kurzweil](../../../characters/ray-kurzweil)
+- [invitation.md](../../characters/keith-henson/invitation.md)
+- [ideas.md](../../characters/keith-henson/ideas.md)
+- [ray-kurzweil](../../characters/ray-kurzweil)
 
 ## In this directory
 

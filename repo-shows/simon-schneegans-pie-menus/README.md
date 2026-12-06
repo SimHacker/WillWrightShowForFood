@@ -17,10 +17,10 @@ A dozen-plus years of continuous pie-menu design iteration: thesis menus, Gnome-
 
 ## Related
 
-- [simon-schneegans](characters/simon-schneegans)
-- [ben-and-heinz-pie-menus](repo-shows/ben-and-heinz-pie-menus/README.md)
+- [simon-schneegans](../../characters/simon-schneegans)
+- [ben-and-heinz-pie-menus](../ben-and-heinz-pie-menus/README.md)
 - [pie-menus-retrospective.yml](repo-shows/pie-menus-retrospective.yml)
-- [pixie-pie-menus-pdp7](repo-shows/pixie-pie-menus-pdp7/README.md)
+- [pixie-pie-menus-pdp7](../pixie-pie-menus-pdp7/README.md)
 
 ## In this directory
 
