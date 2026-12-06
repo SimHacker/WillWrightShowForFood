@@ -2,7 +2,7 @@
 
 This page stops at the boot PROM, ROM Rev. 2.9, with the SunOS disk attached and the screen up. The prompt is `ok`, which is OpenBoot's Forth. The machine is a SPARCstation 1, host id `51000001`, Ethernet `8:0:20:0:0:1`. The clock is this computer's time.
 
-Click the screen first, or turn pointer lock on. Keys then go to the Type 5 keyboard.
+Click the screen first; that locks the pointer to it, and Escape lets go. Keys then go to the Type 5 keyboard.
 
 If the screen says `>` and `Type b (boot), c (continue), or n (new command mode)`, type `n` and Return. That is the old command mode offering the new one. `ok` is the new one.
 

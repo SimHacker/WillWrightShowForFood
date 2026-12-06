@@ -12,6 +12,6 @@ The window that opens is **Welcome To SimCity**, and beside it the scenario choo
 
 ## The pointer
 
-Without pointer lock the Sun cursor goes where yours is over the screen. HyperLook is Open Look, and it sets the cursor position. When it does, the **Pointer lock** button lights up for a few seconds and your next move brings the cursor back. With the lock on, the pointer stays in the screen and the jump stays.
+A click on the screen locks the pointer to it, and Escape lets go. Without pointer lock the Sun cursor goes where yours is over the screen. HyperLook is Open Look, and it sets the cursor position. When it does, the **Pointer lock** button lights up for a few seconds and your next move brings the cursor back. With the lock on, the pointer stays in the screen and the jump stays.
 
 **L1-A** aborts to the boot PROM.

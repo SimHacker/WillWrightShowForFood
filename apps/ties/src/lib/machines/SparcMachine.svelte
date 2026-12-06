@@ -10,8 +10,9 @@
 	 * cursor is over the screen and the worker moves the Sun cursor there, and once the Sun cursor
 	 * is seen following, the browser's own is hidden over the screen. When a program sets the
 	 * cursor position, as Open Look does, that is a warp: the pointer-lock button lights up, and the
-	 * next move brings the cursor back under the browser's. Locked, motion is relative, so a warp
-	 * and the cursor are the same thing. Keys go to the Type 5 keyboard while the screen is
+	 * next move brings the cursor back under the browser's. A click on a screen locks the pointer
+	 * there, and Escape lets it go. Locked, motion is relative, so a warp and the cursor are the
+	 * same thing. Keys go to the Type 5 keyboard while the screen is
 	 * focused, the pointer is locked, or nothing else on the page is taking them.
 	 *
 	 * A machine can have more than one screen (`runs.screens`, a frame buffer a slot, the first the
@@ -431,12 +432,18 @@
 		}
 	}
 
-	/** The button goes after the motion to where it was pressed, so the click lands there. On another screen a click gives it the keys. @param {MouseEvent} e @param {number} slot */
+	/**
+	 * A click locks the pointer to the screen, and the button goes after the motion to where it was
+	 * pressed, so the click lands there. On another screen the click takes the keys, and the lock
+	 * takes the mouse there. @param {MouseEvent} e @param {number} slot
+	 */
 	function down(e, slot) {
 		e.preventDefault();
 		openSpeaker();
 		active = slot;
-		views[slot]?.canvas.focus();
+		const v = views[slot];
+		v?.canvas.focus();
+		if (v && v.doc.pointerLockElement !== v.canvas) lockTo(v);
 		if (slot !== mouseSlot) return;
 		place(e, slot);
 		press(sunButton(e.button), true);
@@ -521,8 +528,13 @@
 			return;
 		}
 		canvas.focus();
+		await lockTo(v);
+	}
+
+	/** @param {View} v */
+	async function lockTo(v) {
 		try {
-			await canvas.requestPointerLock();
+			await v.canvas.requestPointerLock();
 		} catch {
 			/* The browser declined. The button stays off. */
 		}
@@ -549,7 +561,7 @@
 			? 'A program moved the Sun cursor, and the next move brings it back under yours. With pointer lock on, it stays where the program put it.'
 			: locked
 				? 'Pointer lock is on: the pointer stays in the screen and moves the Sun mouse. Escape lets it go.'
-				: 'Pointer lock is off: the Sun cursor goes where yours is over the screen.'
+				: 'Pointer lock is off: the Sun cursor goes where yours is over the screen. A click on the screen turns it on.'
 	);
 	const runSummary = $derived(
 		stats ? `${stats.seconds.toFixed(0)} s, ${stats.speed.toFixed(1)}×` : phase || 'Starting'
