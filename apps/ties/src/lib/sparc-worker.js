@@ -13,9 +13,10 @@
 // holds the kernel's memory, and writes from another visit would not match it.
 //
 // Speed: `rate` keeps the machine's time to wall time times the rate, 1 the model's own pace (an
-// SS1's 20 MHz, an SS2's 40), Infinity flat out. In `auto` it runs flat out until the first key or
-// mouse event and at the machine's own pace after, since the window system times key repeat and double clicks by the machine's
-// clock.
+// SS1's 20 MHz, an SS2's 40), Infinity flat out, the start. Flat out, the instructions run as fast
+// as they can, and SunOS's idle loop jumps to the next timer. For ten seconds after a key or mouse
+// event, idle time passes at the wall clock's pace instead (the board's `idleBudget`), since the
+// window system times key repeat and double clicks by the machine's clock.
 //
 // A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
 // `disks` lists each disk with its SCSI target: 3 is the boot disk (sd0), 1 the NeWS
@@ -31,7 +32,7 @@
 // for each SBus slot from 1, the first the console; { type: 'view', slot, id,
 // canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
-// x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, auto },
+// x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' }.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, audio ({ samples }),
 // cursor and warp ({ x, y }, the OpenWindows cursor found, and moved by a program), snapshot
@@ -44,6 +45,8 @@ import { CursorWatch, Pointer } from './sparc-pointer.js';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
+/** How long after a key or mouse event idle time keeps the wall clock's pace, flat out. */
+const PACE_AFTER_INPUT_MS = 10_000;
 const FRAME_MS = 16;
 const STATS_MS = 500;
 const WIDTH = 1152;
@@ -388,7 +391,9 @@ function view(slot, id, canvas) {
 }
 
 let rate = Infinity;
-let auto = true;
+/** When the page last sent a key or mouse event. */
+let lastInput = -Infinity;
+let lastLoop = 0;
 /** The wall time and the machine's cycle count that the pace is measured from. */
 let paceWall = 0;
 let paceCycles = 0;
@@ -405,9 +410,9 @@ function setRate(r) {
 	paceCycles = m?.cpu.cycles ?? 0;
 }
 
-/** Input from the page: in auto, the first slows the machine to its own pace. */
+/** Input from the page: flat out, idle time keeps the wall clock's pace for a while. */
 function touched() {
-	if (auto && rate !== 1) setRate(1);
+	lastInput = performance.now();
 }
 
 const heard = new Float32Array(2048);
@@ -493,8 +498,7 @@ function stats(now) {
 		bytes: disks.reduce((n, d) => n + d.bytes, 0),
 		written: disks.reduce((n, d) => n + d.written.size, 0),
 		kept: disks.length > 0 && disks.every((d) => d.overlay?.kept),
-		rate,
-		auto
+		rate
 	});
 	lastStats = now;
 	statsCycles = cycles;
@@ -507,7 +511,13 @@ function loop() {
 		const start = performance.now();
 		const until = start + SLICE_MS;
 		const limit = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * m.model.clock * rate;
-		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode) {
+		if (rate === Infinity && start - lastInput < PACE_AFTER_INPUT_MS) {
+			const held = m.idleBudget === Infinity ? 0 : m.idleBudget;
+			m.idleBudget = Math.min(m.model.clock / 50, held + ((start - lastLoop) / 1000) * m.model.clock);
+		} else m.idleBudget = Infinity;
+		m.idleHeld = false;
+		lastLoop = start;
+		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode && !m.idleHeld) {
 			m.run(Math.min(200_000, limit - m.cpu.cycles));
 			pumpPointer();
 		}
@@ -533,7 +543,7 @@ function loop() {
 			d.overlay?.flush();
 			d.cache?.flush();
 		}
-		setTimeout(loop, m.cpu.cycles >= limit ? 4 : 0);
+		setTimeout(loop, m.cpu.cycles >= limit || m.idleHeld ? 4 : 0);
 	} catch (e) {
 		post({ type: 'error', message: e instanceof Error ? e.message : String(e) });
 		m = null;
@@ -641,10 +651,9 @@ onmessage = (e) => {
 			pointer.button(msg.n, msg.down);
 			return;
 		case 'inspect':
-			post({ type: 'inspect', pointer: { ...pointer, mouse: undefined, now: pointer.now(), hotSpots: [...pointer.hotSpots] }, mouse: mouse.state(), at: watch.at, picture: watch.picture, rate, auto });
+			post({ type: 'inspect', pointer: { ...pointer, mouse: undefined, now: pointer.now(), hotSpots: [...pointer.hotSpots] }, mouse: mouse.state(), at: watch.at, picture: watch.picture, rate });
 			return;
 		case 'speed':
-			auto = !!msg.auto;
 			setRate(msg.rate);
 			return;
 		case 'flush':

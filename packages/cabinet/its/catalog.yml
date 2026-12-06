@@ -19,7 +19,7 @@ entries:
     runs: { program: ddt }
   - id: macsyma
     title: MACSYMA
-    path: applications/macsyma
+    path: languages/macsyma
     description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate."
     tags: { by: mit }
     runs: { program: macsyma }

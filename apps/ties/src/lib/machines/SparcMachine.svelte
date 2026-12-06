@@ -61,10 +61,9 @@
 	};
 	const FCODE = { cgthree: 'roms/sbus/sunw,501-1415.bin', bwtwo: 'roms/sbus/bw2_525-1081-01.bin' };
 	const SPEEDS = [
-		{ id: 'auto', label: 'Flat out until you type, then real time', rate: Infinity, auto: true },
-		{ id: '1', label: 'Real time', rate: 1, auto: false },
-		{ id: '2', label: 'Twice real time', rate: 2, auto: false },
-		{ id: 'max', label: 'Flat out', rate: Infinity, auto: false }
+		{ id: 'max', label: 'Flat out', rate: Infinity },
+		{ id: '1', label: 'Real time', rate: 1 },
+		{ id: '2', label: 'Twice real time', rate: 2 }
 	];
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
 	/** @typedef {'bwtwo' | 'cgthree'} Kind */
@@ -111,7 +110,7 @@
 	let phase = $state('Starting');
 	let error = $state('');
 	let tty = $state('');
-	let speed = $state('auto');
+	let speed = $state('max');
 	/** The screen has the keyboard focus. */
 	let screenOn = $state(false);
 	/** The browser has locked the pointer to a screen. */
@@ -509,7 +508,7 @@
 	function setSpeed(e) {
 		speed = /** @type {HTMLSelectElement} */ (e.currentTarget).value;
 		const s = SPEEDS.find((x) => x.id === speed) ?? SPEEDS[0];
-		send({ type: 'speed', rate: s.rate, auto: s.auto });
+		send({ type: 'speed', rate: s.rate });
 	}
 
 	/** The screen is in its own window and this click was not: that window has to be clicked, so it comes forward. @param {View} v */

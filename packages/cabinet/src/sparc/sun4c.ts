@@ -218,7 +218,7 @@ export class Sun4c implements SparcBus {
 	constructor(opts: Sun4cOptions) {
 		this.model = opts.model ?? SS1;
 		this.cpu = new Sparc(this, { nwindows: this.model.nwindows });
-		this.cpu.onIdle = (now) => this.idleGap(now);
+		this.cpu.onIdle = (now) => this.idleSkip(now);
 		// ASIs 5 to 7 and 0xc to 0xf are the cache flushes. The cache is not emulated, so they do nothing.
 		const inert = new Uint8Array(256);
 		for (const asi of [5, 6, 7, 0xc, 0xd, 0xe, 0xf]) inert[asi] = 1;
@@ -390,11 +390,11 @@ export class Sun4c implements SparcBus {
 		this.updateIrq();
 	}
 
-	/** Runs for the given number of CPU cycles, or until the CPU stops in error mode. */
+	/** Runs for the given number of CPU cycles, or until the CPU stops in error mode or is held idle (`idleBudget`). */
 	run(cycles: number): void {
 		const cpu = this.cpu;
 		const end = cpu.cycles + cycles;
-		while (cpu.cycles < end && !cpu.errorMode) {
+		while (cpu.cycles < end && !cpu.errorMode && !this.idleHeld) {
 			const k = this.ticksUntilLimit();
 			const timerStop = this.nextTick + (k - 1) * this.cyclesPerTick;
 			const stop = Math.min(end, timerStop, this.sccEvent, this.eventAt);
@@ -413,6 +413,27 @@ export class Sun4c implements SparcBus {
 				this.sccEvent = Math.min(this.scc0.nextEvent(), this.scc1.nextEvent());
 			}
 		}
+	}
+
+	/**
+	 * Cycles the idle skip may still jump, Infinity for no limit. The page refills it from the wall
+	 * clock while someone is typing or clicking, so idle time passes at the wall clock's pace and
+	 * the window system's key repeat and double clicks, timed by the machine's clock, still work.
+	 */
+	idleBudget = Infinity;
+	/** The idle skip had no budget left, and the run stopped in the idle loop. */
+	idleHeld = false;
+
+	private idleSkip(now: number): number {
+		const gap = this.idleGap(now);
+		if (gap <= 0) return 0;
+		if (this.idleBudget <= 0) {
+			this.idleHeld = this.cpu.holdIdle = true;
+			return 0;
+		}
+		const n = gap < this.idleBudget ? gap : this.idleBudget;
+		this.idleBudget -= n;
+		return n;
 	}
 
 	/** Cycles from now until the next timer limit, serial event or scheduled device event. */

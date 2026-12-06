@@ -167,6 +167,8 @@ export class Sparc {
 	 * returned number of cycles, which the board caps at the next interrupt or device event.
 	 */
 	onIdle: ((now: number) => number) | null = null;
+	/** Set by the board's idle skip to stop the run where it is, in the idle loop. */
+	holdIdle = false;
 	/** Cycles the idle skip has jumped over, which no instruction ran in. */
 	idleSkipped = 0;
 	/**
@@ -413,9 +415,10 @@ export class Sparc {
 		this.npc = (this.tbr + 4) | 0;
 	}
 
-	/** Runs until the cycle count reaches limit, or the CPU stops in error mode. */
+	/** Runs until the cycle count reaches limit, the CPU stops in error mode, or the board holds it idle. */
 	run(limit: number): void {
 		this.runLimit = limit;
+		this.holdIdle = false;
 		// The common instructions run here, with the registers in locals. A cache miss, a trap,
 		// a privileged op, or the first lap of a loop the idle check is still recording goes
 		// through step(), which is the same interpreter.
@@ -570,6 +573,10 @@ export class Sparc {
 							cycles = this.cycles;
 							spinPc = this.spinPc;
 							idleKey = this.idleKey;
+							if (this.holdIdle) {
+								this.holdIdle = false;
+								limit = cycles;
+							}
 						} else if ((npc >>> 0) < (branch >>> 0)) spinPc = this.spinPc = 0;
 					} else {
 						npc = (npc + 4) | 0;

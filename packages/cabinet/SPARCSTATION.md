@@ -717,8 +717,11 @@ Built, in `apps/ties`:
 - **A worker** ([sparc-worker.js](../../apps/ties/src/lib/sparc-worker.js)) runs the machine, as
   the PDP-10 page does, and draws the frame buffer on an `OffscreenCanvas` the page hands it:
   every 16 ms it puts the band of rows written since the last frame, and a cgthree colour map
-  change redraws the whole screen. It runs flat out until the first key or click, then at the
-  speed of an SS1, or at a speed picked on the page.
+  change redraws the whole screen. It runs flat out unless real time is picked on the page.
+  Flat out, the instructions run as fast as they can and SunOS's idle loop jumps to the next
+  timer, except for ten seconds after a key or mouse event: then idle time passes at the wall
+  clock's pace (the board's `idleBudget`), because the window system times key repeat and
+  double clicks by the machine's clock.
 - **The disk** is read by synchronous HTTP range requests in 64 KB chunks. A fetched chunk,
   and the PROM, NVRAM, FCode and snapshot, are appended to a cache in the browser's origin
   private file system, keyed by the file's sha1, and read back on the next visit. Writes made by
