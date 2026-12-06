@@ -1,14 +1,12 @@
 # SimCity, HyperLook Edition
 
-Unix SimCity, HyperLook Edition 1.0, DUX Software, 1992. It is installed on the SunOS 4.1.3 disk under `/home/SimCity`, with the HyperLook 1.5 runtime beside it. The page opens with the Welcome window up.
+Unix SimCity, HyperLook Edition 1.0, DUX Software, 1992, on the NeWS workstation under OpenWindows 3 and the Open Window Manager. It is installed under `/home/SimCity`, with the HyperLook 1.5 runtime beside it, and `simcity &` in a shell starts it. The page opens with it running: the Welcome window and the scenario chooser.
 
 Click the screen first. The first click opens the speaker. The game writes its sound to `/dev/audio`, and the page plays it.
 
-## Demo mode
+## The license
 
-There is no license key for this host, so `sim` says the network license key is missing and runs in demo mode. Demo mode lasts five minutes and cannot save a city. The host id is `51000001`. A node-locked key would be ten characters in `/home/SimCity/Resources/Passwords` for that id.
-
-The window that opens is **Welcome To SimCity**, and beside it the scenario chooser.
+`Resources/sim` is patched to need no key, so the game is not in demo mode and can save a city. DUX's own binary is `Resources/sim.dux`. `simcity-keygen` on the same machine makes the keys DUX's later Unix versions read (the workstation's guide has how).
 
 ## The pointer
 

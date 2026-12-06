@@ -28,7 +28,7 @@ const sent = async () => page.evaluate(() => globalThis.__sent);
 const views = async () => (await sent()).filter((m) => m.type === 'view' || m.type === 'unview').map((m) => `${m.type} ${m.slot}#${m.id}`);
 const ok = (what, cond) => console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`);
 
-await page.goto(`${BASE}/machine/systems/news-workstation/`);
+await page.goto(`${BASE}/machine/systems/news-workstation-snapshotted/`);
 await page.waitForSelector('.stage canvas');
 await page.waitForTimeout(12000);
 const start = (await sent()).find((m) => m.type === 'start');
@@ -93,7 +93,7 @@ await fresh.addInitScript(() => {
 });
 const boot = await fresh.newPage();
 boot.on('pageerror', (e) => errors.push(`boot: ${e.message}`));
-await boot.goto(`${BASE}/machine/systems/news-workstation-boot/`);
+await boot.goto(`${BASE}/machine/systems/news-workstation-booted/`);
 await boot.waitForSelector('.stage canvas');
 await boot.waitForTimeout(20000);
 const bootViews = (await boot.evaluate(() => globalThis.__sent)).filter((m) => m.type === 'view').map((m) => m.slot);

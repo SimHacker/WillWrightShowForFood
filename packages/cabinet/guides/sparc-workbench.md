@@ -20,9 +20,7 @@ to drag to another monitor and fill it. The X windows are framed by Don's Open W
 with TNT 3.0.2 tab windows, not by `olwm`, and the NeWS windows get the same tabs from
 `~/.user.ps`, which loads the TNT pie menus too. There is no deskset.
 
-From a fresh boot ("from power on"), the boot PROM reports "Power-On SelfTest FAILED ... Replace
-CPU Board": its last test checks the CPU's cache, which the emulator does not have. It waits at
-`>`; type `b` to boot. Then log in as `don` (or `root`; neither has a password) on the
+Booted from power on, the boot PROM tests the board and boots SunOS by itself. Log in as `don` (or `root`; neither has a password) on the
 console and type `openwin` for OpenWindows there, or `openwin -dev /dev/cgthree0` for it on the
 colour screen, then open that screen's node.
 

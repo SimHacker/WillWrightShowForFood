@@ -1,7 +1,7 @@
 // Headless check of the SPARCstation 2 pages against the dev server: the NeWS workstation's
-// snapshots (the desktop, Self 4.0, SimCity for X11), all made on an SS2 with 64 MB, start one;
-// the power-on page starts an SS2 with 64 MB, its PROM and NVRAM, stops at the PROM's prompt
-// after the cache test it fails, and boots when `b` is typed. Screenshots go to OUT.
+// snapshots (the desktop, Self 4.0, SimCity for X11, SimCity HyperLook, OpenBoot), all made on an
+// SS2 with 64 MB, start one; the power-on page starts an SS2 with 64 MB, its PROM and NVRAM,
+// whose self-test passes and boots SunOS by itself. Screenshots go to OUT.
 //
 //   PLAYWRIGHT=…/playwright-core/index.mjs CHROME=… BASE=http://localhost:5199 node apps/ties/scripts/ss2-check.mjs
 import { homedir } from 'node:os';
@@ -30,7 +30,7 @@ async function open(path) {
 	return { context, page, start: async () => page.evaluate(() => globalThis.__start) };
 }
 
-for (const path of ['systems/news-workstation', 'languages/self-4', 'games/simcitynet-x11']) {
+for (const path of ['systems/news-workstation-snapshotted', 'languages/self-4', 'games/simcitynet-x11', 'games/simcity-hyperlook', 'diagnostics/openboot']) {
 	const { context, page, start } = await open(path);
 	await page.waitForTimeout(20000);
 	const s = await start();
@@ -45,17 +45,17 @@ for (const path of ['systems/news-workstation', 'languages/self-4', 'games/simci
 }
 
 {
-	const { context, page, start } = await open('systems/news-workstation-boot');
+	const { context, page, start } = await open('systems/news-workstation-booted');
 	const s = await start();
 	ok(`power on starts ${s?.model} with ${s?.ram} MB from ${s?.prom}, ${s?.nvram}`, s?.model === 'ss2' && s?.ram === 64 && s?.prom?.endsWith('ss2-29.rom') && s?.nvram?.endsWith('sun4_75/timekpr'));
 	await page.waitForTimeout(20000);
 	const canvas = page.locator('.sparc > .stage canvas');
-	await canvas.screenshot({ path: `${OUT}/ss2-1-prompt.png` });
-	await canvas.click({ position: { x: 300, y: 300 } });
-	await page.keyboard.press('b');
-	await page.keyboard.press('Enter');
+	await canvas.screenshot({ path: `${OUT}/ss2-1-banner.png` });
 	await page.waitForTimeout(60000);
 	await canvas.screenshot({ path: `${OUT}/ss2-2-booted.png` });
+	const run = page.locator('button.twisty', { has: page.locator('.title', { hasText: /^Run$/ }) });
+	if ((await run.getAttribute('aria-expanded')) !== 'true') await run.click();
+	await page.waitForTimeout(2000);
 	const text = await page.locator('body').innerText();
 	ok('the page says it runs at so many times a real SPARCstation 2', text.includes('a real SPARCstation 2'));
 	await context.close();

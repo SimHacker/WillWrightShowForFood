@@ -5,8 +5,8 @@
 #
 #   machine.sh ['command']    another command instead; it should end by printing MACHINE BUILD DONE
 #
-# The machine is an SS2 with 64 MB and the SS2's NVRAM (nvram/sun4_75/timekpr). Its POST fails
-# the cache tests, since the emulator has no cache, so its PROM waits at the > prompt for b sd().
+# The machine is an SS2 with 64 MB and the SS2's NVRAM (nvram/sun4_75/timekpr). Its PROM passes
+# its self-test and boots sd() by itself.
 # MACHINE_SECONDS is the emulated time allowed, 4000 unless set; make-tools.sh needs hours.
 set -euo pipefail
 CMD=${1:-sh /usr/local/src/make-on-machine.sh}
@@ -18,7 +18,6 @@ node "$REPO/packages/cabinet/scripts/sparc-prom.mjs" \
 	--hd "$W/disks/news-workstation-work.hd" --hd-write \
 	--hd1 "$W/disks/news-workstation-src-work.hd" \
 	--seconds "${MACHINE_SECONDS:-4000}" \
-	--when "Type b (boot)" 'b sd()\r' \
 	--when "login:" 'root\r' \
 	--when "# " "$CMD"'\r' \
 	--when "MACHINE BUILD DONE" 'sync; sync; halt\r' \

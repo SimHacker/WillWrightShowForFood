@@ -7,75 +7,106 @@
 # names the screens shown above the toolbar at the start (the console if there is no list); the
 # rest are in their own outline nodes, closed, and cost nothing until opened. `runs.desktop` is
 # the screen the Sun mouse starts on. A snapshot runs only on the frame buffers it was saved with.
+#
+# The pattern, for every entry here:
+# - Everything runs on the NeWS workstation, Don's nicest NeWS configuration, except Solaris 2.1,
+#   which has its own disk.
+# - A system is named for how it starts: "<system> Booted" from power on, "<system> Snapshotted"
+#   resumed at its desktop. A window system or screen other than OpenWindows 3 on the colour
+#   screen goes between the two ("NeWS Workstation NeWS 1.1 Monochrome Snapshotted").
+# - A program is named by its own name alone, as on the PDP-10's and the Apple's shelves, and is a
+#   snapshot of it running on the workstation, under OpenWindows 3 on the colour screen.
+# - The id is the path's last part, and the snapshot is snaps/<system disk>/<id>.zip.
+# - The description says what it is, then "On the NeWS workstation, resumed with ..." and what
+#   is running where.
+# The SunOS 4.1.3 entries are kept, not listed (`enabled: false`): every program on that disk is
+# on the workstation, and their published snapshots are left as they are.
 defaults:
   tags: { machine: sparc, by: sun }
   runs: { machine: sparc, fb: cgthree }
 entries:
-  - id: sunos413
-    title: SunOS 4.1.3
-    path: systems/sunos-4-1-3
-    description: "Sun's SunOS 4.1.3 (Solaris 1.1) on a SPARCstation 1 with a cgthree colour frame buffer, a Type 5 keyboard and a mouse: boot from the disk, log in as root, and start OpenWindows 3."
-    guide: packages/cabinet/guides/sparc-sunos.md
-    runs: { system: sunos413 }
-  - id: sunos413-desktop
-    title: SunOS 4.1.3 at the desktop
-    path: systems/sunos-4-1-3-desktop
-    description: "SunOS 4.1.3 with OpenWindows 3 already on the screen, from a snapshot of a running machine, with the mouse set to move the cursor a pixel for a pixel (xset m 1 1). The snapshot is snaps/sunos413-desktop.zip in the SPARCstation work directory."
-    guide: packages/cabinet/guides/sparc-openwindows.md
-    runs: { system: sunos413, snapshot: snaps/sunos413-desktop.zip }
-  - id: news
-    title: NeWS
-    path: systems/news
-    description: "NeWS under OpenWindows 3 on SunOS 4.1.3: the same desktop, with the PostScript shell."
-    guide: packages/cabinet/guides/sparc-news.md
-    runs: { system: sunos413, snapshot: snaps/sunos413-desktop.zip }
-  - id: news-workstation
-    title: The NeWS workstation
-    path: systems/news-workstation
-    description: "Don's NeWS workstation, a SPARCstation 2 with 64 MB, on SunOS 4.1.4, the last SunOS 4, logged in as don with OpenWindows 3 up on its colour screen: TNT 3.0.2 pie menus and tab windows, NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, Self 4.0, gcc 2.7.2.3 and libg++ built on the machine, and a second disk of their sources mounted at /src. It has two screens, a bwtwo console, hidden, where the boot and the kernel's messages go, and the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0); either can go to a window of its own and another monitor. The snapshot is snaps/news-workstation.zip in the SPARCstation work directory."
+  - id: news-workstation-snapshotted
+    title: NeWS Workstation Snapshotted
+    path: systems/news-workstation-snapshotted
+    was: [systems/news-workstation, systems/news]
+    description: "Don's NeWS workstation, resumed at the desktop: logged in as don, with OpenWindows 3 and his Open Window Manager, TNT 3.0.2's pie menus and tab windows, up on the colour screen. A SPARCstation 2 with 64 MB on SunOS 4.1.4, the last SunOS 4, with NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, Self 4.0, gcc 2.7.2.3 and libg++ built on the machine, and a second disk of their sources mounted at /src. It has two screens: a bwtwo console, hidden, where the boot and the kernel's messages go, and the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0). Either can go to a window of its own and another monitor."
     guide: packages/cabinet/guides/sparc-workbench.md
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation.zip }
-  - id: news-workstation-boot
-    title: The NeWS workstation, from power on
-    path: systems/news-workstation-boot
-    description: "Don's NeWS workstation, a SPARCstation 2 with 64 MB, booting from power on: the boot PROM (type b at its > prompt; it fails a test of the cache the emulator does not have), SunOS 4.1.4 and the login on its monochrome console, a bwtwo, with its colour screen, a cgthree, in a node of its own below, hidden. Log in as don; openwin starts OpenWindows on the console, openwin -dev /dev/cgthree0 on the colour screen. What the machine writes is kept in this browser for the next boot."
+    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+  - id: news-workstation-booted
+    title: NeWS Workstation Booted
+    path: systems/news-workstation-booted
+    was: [systems/news-workstation-boot]
+    description: "Don's NeWS workstation from power on: the boot PROM's self-test, then SunOS 4.1.4 booting by itself to the login on the monochrome console, the bwtwo. The colour screen, the cgthree, is in a node of its own below, hidden. Log in as don; openwin -dev /dev/cgthree0 starts OpenWindows on the colour screen, openwin on the console. What the machine writes is kept in this browser for the next boot."
     guide: packages/cabinet/guides/sparc-workbench.md
     runs: { system: newsws, screens: [bwtwo, cgthree] }
   - id: simcitynet-x11
     title: Multi Player SimCity for X11
     path: games/simcitynet-x11
-    description: "SimCity for X11 2.17 (DUX Software, 1994), the multi-player Tcl/Tk SimCity that grew into SimCityNet, on the NeWS workstation, a SPARCstation 2 with 64 MB, under OpenWindows 3 and olwm on its cgthree, started and at the chooser. Add Player puts another player's windows on an X display. The snapshot is snaps/simcitynet-x11.zip in the SPARCstation work directory."
+    description: "Multi Player SimCity for X11 2.17 (DUX Software, 1994), the Tcl/Tk SimCity that grew into SimCityNet, at its scenario chooser. Add Player puts another player's windows on another X display. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and olwm on its colour screen."
     guide: packages/cabinet/guides/sparc-simcity-x11.md
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/simcitynet-x11.zip }
-  - id: self-4
-    title: Self 4.0
-    path: languages/self-4
-    description: "Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995), David Ungar and Randall B. Smith's language of prototypes and slots, with its Morphic desktop and tutorial, on the NeWS workstation, a SPARCstation 2 with 64 MB, under OpenWindows 3 and olwm on its cgthree. The Self VM compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8 compiles that to native code. The snapshot is snaps/self-4.zip in the SPARCstation work directory."
-    guide: packages/cabinet/guides/sparc-self.md
-    tags: { language: self }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/self-4.zip }
-  - id: sunos413-bwtwo
-    title: SunOS 4.1.3 in monochrome
-    path: systems/sunos-4-1-3-bwtwo
-    description: "SunOS 4.1.3 on a SPARCstation 1 with a bwtwo, Sun's monochrome frame buffer: OpenWindows 3 in black and white."
-    guide: packages/cabinet/guides/sparc-sunos.md
-    runs: { system: sunos413, fb: bwtwo }
-  - id: solaris21
-    title: Solaris 2.1
-    path: systems/solaris-2-1
-    description: "Sun's Solaris 2.1 (SunOS 5.1, System V Release 4) on a SPARCstation 2 with 64 MB and a cgthree: type b at the boot PROM's > prompt, boot from the disk, log in as root, and start OpenWindows 3.1."
-    guide: packages/cabinet/guides/sparc-solaris.md
-    runs: { system: solaris21 }
-  - id: openboot
-    title: OpenBoot
-    path: diagnostics/openboot
-    description: "The SPARCstation 1 boot PROM, ROM Rev. 2.9, stopped at the OpenBoot Forth prompt with the SunOS disk attached."
-    guide: packages/cabinet/guides/sparc-openboot.md
-    tags: { language: forth }
-    runs: { system: sunos413, snapshot: snaps/openboot.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip }
   - id: simcity-hyperlook
     title: SimCity, HyperLook Edition
     path: games/simcity-hyperlook
-    description: "Unix SimCity, HyperLook Edition, on the SunOS 4.1.3 desktop. Demo mode, five minutes, the Welcome window already up."
+    description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992), SimCity on NeWS, its interface built of HyperLook stacks, at its Welcome window. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and the Open Window Manager on its colour screen."
     guide: packages/cabinet/guides/sparc-hyperlook.md
+    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip }
+  - id: self-4
+    title: Self 4.0
+    path: languages/self-4
+    description: "Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995), David Ungar and Randall B. Smith's language of prototypes and slots, at its Morphic welcome window. The Self VM compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8 compiles that to native code. On the NeWS workstation, resumed with Self running under OpenWindows 3 and olwm on its colour screen."
+    guide: packages/cabinet/guides/sparc-self.md
+    tags: { language: self }
+    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/self-4.zip }
+  - id: openboot
+    title: OpenBoot
+    path: diagnostics/openboot
+    description: "OpenBoot, the SPARCstation 2's boot PROM, ROM Rev. 2.9, at its Forth prompt, ok. boot boots SunOS. On the NeWS workstation, resumed at the prompt before booting, on its monochrome console."
+    guide: packages/cabinet/guides/sparc-openboot.md
+    tags: { language: forth }
+    runs: { system: newsws, screens: [bwtwo, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/openboot.zip }
+  - id: solaris-2-1-booted
+    title: Solaris 2.1 Booted
+    path: systems/solaris-2-1-booted
+    was: [systems/solaris-2-1]
+    description: "Sun's Solaris 2.1 (SunOS 5.1, System V Release 4) from power on, on its own disk, booting by itself: log in as root and start OpenWindows 3.1. A SPARCstation 2 with 64 MB and a cgthree."
+    guide: packages/cabinet/guides/sparc-solaris.md
+    runs: { system: solaris21 }
+
+  - id: sunos-4-1-3-booted
+    title: SunOS 4.1.3 Booted
+    path: systems/sunos-4-1-3-booted
+    was: [systems/sunos-4-1-3]
+    enabled: false
+    description: "Sun's SunOS 4.1.3 (Solaris 1.1) from power on, on a SPARCstation 1 with a cgthree: boot from the disk, log in as root, and start OpenWindows 3."
+    guide: packages/cabinet/guides/sparc-sunos.md
+    runs: { system: sunos413 }
+  - id: sunos-4-1-3-snapshotted
+    title: SunOS 4.1.3 Snapshotted
+    path: systems/sunos-4-1-3-snapshotted
+    was: [systems/sunos-4-1-3-desktop]
+    enabled: false
+    description: "SunOS 4.1.3 on a SPARCstation 1, resumed with OpenWindows 3 on its cgthree and the mouse set to move the cursor a pixel for a pixel (xset m 1 1)."
+    guide: packages/cabinet/guides/sparc-openwindows.md
+    runs: { system: sunos413, snapshot: snaps/sunos413-desktop.zip }
+  - id: sunos-4-1-3-monochrome-booted
+    title: SunOS 4.1.3 Monochrome Booted
+    path: systems/sunos-4-1-3-monochrome-booted
+    was: [systems/sunos-4-1-3-bwtwo]
+    enabled: false
+    description: "SunOS 4.1.3 from power on, on a SPARCstation 1 with a bwtwo, Sun's monochrome frame buffer: OpenWindows 3 in black and white."
+    guide: packages/cabinet/guides/sparc-sunos.md
+    runs: { system: sunos413, fb: bwtwo }
+  - id: sunos-4-1-3-openboot
+    title: SunOS 4.1.3 OpenBoot
+    path: diagnostics/sunos-4-1-3-openboot
+    enabled: false
+    description: "The SPARCstation 1 boot PROM, ROM Rev. 2.9, stopped at the OpenBoot Forth prompt with the SunOS 4.1.3 disk attached."
+    tags: { language: forth }
+    runs: { system: sunos413, snapshot: snaps/openboot.zip }
+  - id: sunos-4-1-3-simcity-hyperlook
+    title: SunOS 4.1.3 SimCity, HyperLook Edition
+    path: games/sunos-4-1-3-simcity-hyperlook
+    enabled: false
+    description: "Unix SimCity, HyperLook Edition, on the SunOS 4.1.3 desktop. Demo mode, five minutes, the Welcome window already up."
     runs: { system: sunos413, snapshot: snaps/simcity-hyperlook.zip }

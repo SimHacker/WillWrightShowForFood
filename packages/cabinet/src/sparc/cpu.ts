@@ -77,6 +77,31 @@ const SNAN32 = (b: number): boolean => (b & 0x7f800000) === 0x7f800000 && (b & 0
 const SNAN64 = (hi: number, lo: number): boolean =>
 	(hi & 0x7ff00000) === 0x7ff00000 && ((hi & 0x7ffff) !== 0 || lo !== 0) && (hi & 0x80000) === 0;
 
+/** The odd part of a finite double's significand, as an integer below 2^53; zero for zero. */
+const oddSignificand = (x: number): number => {
+	fdouble[0] = x;
+	const hi = fbits[1]!, lo = fbits[0]!;
+	const top = (hi & 0xfffff) | (hi & 0x7ff00000 ? 0x100000 : 0);
+	if (!top && !lo) return 0;
+	const tz = lo ? 31 - Math.clz32(lo & -lo) : 63 - Math.clz32(top & -top);
+	return (top * 4294967296 + (lo >>> 0)) / 2 ** tz;
+};
+
+/** Whether the product of two finite doubles is itself a double. Exact while the product is normal. */
+const exactProduct = (a: number, b: number): boolean => oddSignificand(a) * oddSignificand(b) <= 9007199254740991;
+
+/** Whether a double operation on finite operands, with a finite result, rounded it. */
+const inexactD = (opf: number, x: number, y: number, r: number): boolean => {
+	if (opf === 0x42 || opf === 0x46) {
+		const b = opf === 0x42 ? y : -y;
+		const bb = r - x;
+		return x - (r - bb) + (b - bb) !== 0;
+	}
+	if (opf === 0x4a) return !exactProduct(x, y);
+	if (opf === 0x4e) return r === 0 ? x !== 0 : !(exactProduct(r, y) && r * y === x);
+	return !(exactProduct(r, r) && r * r === x);
+};
+
 /** What `Sparc.state` saves. The register file is not in it. */
 export interface SparcState {
 	pc: number;
@@ -1409,12 +1434,13 @@ export class Sparc {
 	private fpMemory(op3: number, rd: number, addr: number): void {
 		if (op3 === 0x26 && !this.s) return this.trap(TT.PRIVILEGED);
 		if (!this.ef) return this.trap(TT.FP_DISABLED);
+		const dbl = op3 === 0x23 || op3 === 0x26 || op3 === 0x27;
+		// A misaligned address traps before a deferred FP exception (priority 10 against 11).
+		if (addr & (dbl ? 7 : 3)) return this.trap(TT.ALIGNMENT);
 		if (this.fpBlocked(op3 === 0x25 || op3 === 0x26 ? 1 : 0)) return;
 		const bus = this.bus;
 		const asi = this.s ? 11 : 10;
 		const u = addr >>> 0;
-		const dbl = op3 === 0x23 || op3 === 0x26 || op3 === 0x27;
-		if (addr & (dbl ? 7 : 3)) return this.trap(TT.ALIGNMENT);
 		switch (op3) {
 			case 0x20: {
 				const v = bus.read(asi, u, -1);
@@ -1507,8 +1533,10 @@ export class Sparc {
 		let exc = 0;
 		if (!isFinite(x) && finiteIn) exc |= OF | NX;
 		else if (single && e !== x) exc |= NX;
+		// Tiny before rounding, so a result that rounds to zero still underflows. fpFinish drops UF if it is exact and not trapped.
 		const tiny = single ? 1.1754943508222875e-38 : 2.2250738585072014e-308;
-		if (x !== 0 && Math.abs(x) < tiny && exc & NX) exc |= UF;
+		const v = single ? e : x;
+		if (v !== 0 && Math.abs(v) < tiny) exc |= UF;
 		return exc;
 	}
 
@@ -1569,6 +1597,7 @@ export class Sparc {
 				const x = this.getD(rs2);
 				result = Math.sqrt(x);
 				exc = SNAN64(f[rs2 & 30]!, f[rs2 | 1]!) ? NV : Sparc.arith(result, result, x !== x, isFinite(x), false);
+				if (!exc && isFinite(result) && inexactD(opf, x, x, result)) exc = NX;
 				kind = 2;
 				break;
 			}
@@ -1596,6 +1625,8 @@ export class Sparc {
 				if (SNAN64(f[rs1 & 30]!, f[rs1 | 1]!) || SNAN64(f[rs2 & 30]!, f[rs2 | 1]!)) exc = NV;
 				else if (opf === 0x4e && y === 0 && x === x && x !== 0 && isFinite(x)) exc = DZ;
 				else exc = Sparc.arith(result, result, x !== x || y !== y, isFinite(x) && isFinite(y), false);
+				if (!(exc & (NV | DZ | OF)) && isFinite(result) && isFinite(x) && isFinite(y) && inexactD(opf, x, y, result)) exc |= NX;
+				if (result === 0 && x !== 0 && isFinite(x) && (opf === 0x4a ? y !== 0 && isFinite(y) : opf === 0x4e && isFinite(y))) exc |= UF | NX;
 				kind = 2;
 				break;
 			}
@@ -1650,6 +1681,8 @@ export class Sparc {
 	/** Sets cexc and aexc; false if a trap-enabled exception stops the result being written. */
 	private fpFinish(exc: number, op: number, pc: number): boolean {
 		const tem = (this.fsr >>> FSR_TEM_SHIFT) & 0x1f;
+		// IEEE 754: an untrapped underflow needs an inexact result, and a trapped one is not also inexact.
+		if (exc & UF) exc = tem & UF ? exc & ~NX : exc & NX ? exc : exc & ~UF;
 		if (exc & tem) {
 			this.fsr = (this.fsr & ~FSR_CEXC) | exc;
 			this.fpException(FTT_IEEE, op, pc);

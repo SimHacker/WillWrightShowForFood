@@ -46,10 +46,12 @@ export interface Sun4cModel {
 	 * The SS2's POST waits for it; on the SS1 the error is only recorded, as before.
 	 */
 	asyncErrorIrq: boolean;
+	/** Words in a line of the cache: 4 on the SS1 (16 bytes), 8 on the SS2 (32 bytes). */
+	cacheLine: number;
 }
 
-export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000, machineTypes: [0x51, 0x52], promWait: 0, aerMask: 0xb0, aevaSignExtend: true, aedWritable: false, cacheDataSet: 1 << 19, asyncErrorIrq: false };
-export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000, machineTypes: [0x55], promWait: 39, aerMask: 0x3f3, aevaSignExtend: false, aedWritable: true, cacheDataSet: 0, asyncErrorIrq: true };
+export const SS1: Sun4cModel = { name: "SPARCstation 1", nwindows: 7, ctxMask: 7, pmegMask: 0x7f, clock: 20_000_000, machineTypes: [0x51, 0x52], promWait: 0, aerMask: 0xb0, aevaSignExtend: true, aedWritable: false, cacheDataSet: 1 << 19, asyncErrorIrq: false, cacheLine: 4 };
+export const SS2: Sun4cModel = { name: "SPARCstation 2", nwindows: 8, ctxMask: 15, pmegMask: 0xff, clock: 40_000_000, machineTypes: [0x55], promWait: 39, aerMask: 0x3f3, aevaSignExtend: false, aedWritable: true, cacheDataSet: 0, asyncErrorIrq: true, cacheLine: 8 };
 
 export interface Sun4cOptions {
 	model?: Sun4cModel;
@@ -87,6 +89,7 @@ const TLB_DIRTY = 4;
 
 // System enable register bits.
 const ENA_NOTBOOT = 0x80;
+const ENA_CACHE = 0x10;
 const ENA_RESET = 0x04;
 
 // DMA control register bits.
@@ -178,6 +181,14 @@ export class Sun4c implements SparcBus {
 	 */
 	private readonly badParity = new Map<number, number>();
 	private parityHeld = false;
+	/**
+	 * The cache is modelled only while the boot PROM has it on in the boot state, which is its
+	 * self-test: tags filled on a read miss, data from a line on a hit, writes through. Then RAM
+	 * pages stay out of the TLB and the CPU's page caches, as for parity. Once the PROM leaves
+	 * the boot state the cache is not modelled, and costs nothing.
+	 */
+	private cacheHeld = false;
+	private readonly inert = new Uint8Array(256);
 
 	// Board
 	readonly scc0 = new Z8530();
@@ -219,10 +230,9 @@ export class Sun4c implements SparcBus {
 		this.model = opts.model ?? SS1;
 		this.cpu = new Sparc(this, { nwindows: this.model.nwindows });
 		this.cpu.onIdle = (now) => this.idleSkip(now);
-		// ASIs 5 to 7 and 0xc to 0xf are the cache flushes. The cache is not emulated, so they do nothing.
-		const inert = new Uint8Array(256);
-		for (const asi of [5, 6, 7, 0xc, 0xd, 0xe, 0xf]) inert[asi] = 1;
-		this.cpu.inertAsi = inert;
+		// ASIs 5 to 7 and 0xc to 0xf are the cache flushes. Outside the PROM the cache is not emulated, so they do nothing.
+		for (const asi of [5, 6, 7, 0xc, 0xd, 0xe, 0xf]) this.inert[asi] = 1;
+		this.cpu.inertAsi = this.inert;
 		this.cyclesPerTick = this.model.clock / 1_000_000;
 
 		const mb = opts.ramMB ?? 16;
@@ -356,6 +366,7 @@ export class Sun4c implements SparcBus {
 		this.segBase = 0;
 		this.systemEnable = 0;
 		this.boot = true;
+		this.cpu.inertAsi = null;
 		this.buserr.fill(0);
 		this.segmap.fill(0);
 		this.pte.fill(0);
@@ -365,6 +376,7 @@ export class Sun4c implements SparcBus {
 		this.asyncIrq = false;
 		this.badParity.clear();
 		this.parityHeld = false;
+		this.cacheHeld = false;
 		this.irqReg = 0;
 		this.auxio = 0xc0;
 		this.timerCount.fill(0);
@@ -538,6 +550,15 @@ export class Sun4c implements SparcBus {
 				return this.mmuWrite(asi, addr >>> 2, data, mask);
 			case 2:
 				return this.systemWrite(addr, data, mask);
+			case 5:
+			case 6:
+			case 7:
+			case 0xc:
+			case 0xd:
+			case 0xe:
+			case 0xf:
+				if (this.boot) this.cacheFlush(asi, addr >>> 2);
+				return;
 			case 3: {
 				const s = mask === (0xffff0000 | 0) ? (data >>> 16) & 0xff : mask === (0xff000000 | 0) ? (data >>> 24) & 0xff : mask === -1 ? data & 0xff : 0;
 				this.segmap[this.segBase + ((addr >>> 18) & 0xfff)] = s;
@@ -563,7 +584,7 @@ export class Sun4c implements SparcBus {
 
 	/** Remembers a RAM page so the next access in it skips the walk. The whole page has to sit in RAM. */
 	private cacheRam(asi: number, word: number, pte: number): void {
-		if (this.parityHeld) return;
+		if (this.parityHeld || this.cacheHeld) return;
 		const pageP = (pte & 0xffff) << 10;
 		if ((pageP | 0x3ff) >= this.ramWords) return;
 		const set = (pageP >>> 22) & 3;
@@ -635,6 +656,68 @@ export class Sun4c implements SparcBus {
 		this.parityHeld = held;
 	}
 
+	private holdCache(): void {
+		const held = this.boot && (this.systemEnable & ENA_CACHE) !== 0;
+		if (held && !this.cacheHeld) this.flushTlb();
+		this.cacheHeld = held;
+		this.cpu.inertAsi = this.boot ? null : this.inert;
+	}
+
+	/**
+	 * A flush invalidates the line at the address, or with the hardware's help (ASIs 5 to 7) every line
+	 * of the 4K block: by context the current context's user lines, by segment or page those of that
+	 * segment or page that are the supervisor's or the current context's, and unconditionally (0xf) all.
+	 */
+	private cacheFlush(asi: number, word: number): void {
+		const n = this.model.cacheLine;
+		const block = asi <= 7 || asi === 0xf;
+		const first = (word & 0x3fff) & (block ? -1024 : -n);
+		const last = block ? first + 1024 : first + n;
+		const ctx = this.context & this.model.ctxMask;
+		const va = ((word >>> 14) & 0x3fff) << 2;
+		const kind = asi <= 7 ? asi + 7 : asi;
+		for (let line = first; line < last; line += n) {
+			const tag = this.cacheTags[line]!;
+			if (!(tag & 0x80000)) continue;
+			const mine = ((tag >>> 22) & 0xf) === ctx;
+			let hit: boolean;
+			if (kind === 0xe) hit = !(tag & 0x100000) && mine;
+			else if (kind === 0xf) hit = true;
+			else hit = ((tag & 0x100000) !== 0 || mine) && ((tag ^ va) & (kind === 0xc ? 0xfff0 : 0xfffc)) === 0;
+			if (hit) this.cacheTags[line] = tag & ~0x80000;
+		}
+	}
+
+	/** The tag a line of this word gets on a miss: the context, the page's write and supervisor bits, valid, and the address above the cache. */
+	private cacheTag(word: number, pte: number): number {
+		return ((this.context & this.model.ctxMask) << 22) | (pte & PTE_WRITE ? 0x200000 : 0) | (pte & PTE_SYSTEM ? 0x100000 : 0) | 0x80000 | (((word >>> 14) & 0x3fff) << 2);
+	}
+
+	/** Whether the line holding this word is valid for its address, in this context unless it is the supervisor's. */
+	private cacheHit(word: number): boolean {
+		const tag = this.cacheTags[(word & 0x3fff) & -this.model.cacheLine]!;
+		if (!(tag & 0x80000) || (tag & 0xfffc) !== (((word >>> 14) & 0x3fff) << 2)) return false;
+		return (tag & 0x100000) !== 0 || ((tag >>> 22) & 0xf) === (this.context & this.model.ctxMask);
+	}
+
+	/** A write goes through to memory, and into the line on a hit; on a miss the line is no longer valid. */
+	private cacheWrite(word: number, data: number, mask: number): void {
+		const i = word & 0x3fff;
+		if (this.cacheHit(word)) this.cacheData[i] = (this.cacheData[i]! & ~mask) | (data & mask);
+		else this.cacheTags[i & -this.model.cacheLine]! &= ~0x80000;
+	}
+
+	/** A read miss in cacheable RAM: the whole line from RAM, and its tag. */
+	private cacheFill(word: number, pte: number): void {
+		const n = this.model.cacheLine;
+		const line = (word & 0x3fff) & -n;
+		const p = ((pte & 0xffff) << 10) | (word & 0x3ff & -n);
+		const set = (p >>> 22) & 3;
+		const at = this.ramSetBase[set]! + (p & this.ramSetMask[set]!);
+		for (let k = 0; k < n; k++) this.cacheData[line + k] = this.ram[at + k]!;
+		this.cacheTags[line] = this.cacheTag(word, pte);
+	}
+
 	/** The low bits of the synchronous error address that MAME records for a partial access. */
 	private static laneBits(mask: number): number {
 		if (mask === 0x0000ffff || mask === 0x0000ff00) return 2;
@@ -648,6 +731,7 @@ export class Sun4c implements SparcBus {
 			this.cpu.cycles += this.model.promWait;
 			return this.rom[word & 0x1ffff]!;
 		}
+		if (this.cacheHeld && asi >= 10 && this.cacheHit(word)) return this.cacheData[word & 0x3fff]!;
 		const vpn = word >>> 10;
 		const slot = vpn & TLB_MASK;
 		if (this.tlbCtx[slot] === this.context + 1 && this.tlbVpn[slot] === vpn) {
@@ -687,9 +771,11 @@ export class Sun4c implements SparcBus {
 							this.buserr[0] = 0x08;
 							this.buserr[1] = (word << 2) | Sun4c.laneBits(mask);
 							this.cpu.mae = true;
+							if (this.cacheHeld && asi >= 10 && !(pte & PTE_NOCACHE)) this.cacheFill(word, pte);
 							return 0;
 						}
 					}
+					if (this.cacheHeld && asi >= 10 && !(pte & PTE_NOCACHE)) this.cacheFill(word, pte);
 					this.cacheRam(asi, word, pte | PTE_ACCESSED);
 					return this.ram[at]!;
 				}
@@ -755,6 +841,7 @@ export class Sun4c implements SparcBus {
 						else this.badParity.delete(k);
 						this.holdParity();
 					}
+					if (this.cacheHeld && asi >= 10 && !(pte & PTE_NOCACHE)) this.cacheWrite(word, data, mask);
 					this.cacheRam(asi, word, pte | PTE_ACCESSED | PTE_MODIFIED);
 				} else if (p >= 0x1000000 && p < 0x4000000) {
 					this.buserr[0] = 0x8020;
@@ -790,7 +877,7 @@ export class Sun4c implements SparcBus {
 				return v;
 			}
 			case 8:
-				return this.cacheTags[word & 0x3fff]!;
+				return this.cacheTags[(word & 0x3fff) & -this.model.cacheLine]!;
 			case 9:
 				return this.cacheData[word & 0x3fff]!;
 			case 15: {
@@ -822,6 +909,7 @@ export class Sun4c implements SparcBus {
 					this.boot = true;
 					this.cpu.resetPending = true;
 				}
+				this.holdCache();
 				return;
 			case 6: {
 				const w = word & 15;
@@ -833,10 +921,10 @@ export class Sun4c implements SparcBus {
 				return;
 			}
 			case 8:
-				this.cacheTags[word & 0x3fff] = data & 0x03f8fffc;
+				this.cacheTags[(word & 0x3fff) & -this.model.cacheLine] = data & 0x03f8fffc;
 				return;
 			case 9:
-				this.cacheData[word & 0x3fff] = data | this.model.cacheDataSet;
+				this.cacheData[word & 0x3fff] = (this.cacheData[word & 0x3fff]! & ~mask) | (data & mask) | this.model.cacheDataSet;
 				return;
 			case 15: {
 				const w = word & 3;
@@ -1254,6 +1342,8 @@ export class Sun4c implements SparcBus {
 		this.segBase = s.segBase;
 		this.systemEnable = s.systemEnable;
 		this.boot = s.boot;
+		this.cacheHeld = false;
+		this.holdCache();
 		this.parityErr = s.parityErr;
 		this.memErr = s.memErr;
 		this.asyncIrq = s.asyncIrq ?? false;

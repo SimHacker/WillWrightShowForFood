@@ -30,9 +30,11 @@ FILES=(
 	snaps/sunos413-desktop.zip
 	snaps/openboot.zip
 	snaps/simcity-hyperlook.zip
-	snaps/news-workstation.zip
-	snaps/simcitynet-x11.zip
-	snaps/self-4.zip
+	snaps/news-workstation/news-workstation-snapshotted.zip
+	snaps/news-workstation/simcitynet-x11.zip
+	snaps/news-workstation/simcity-hyperlook.zip
+	snaps/news-workstation/self-4.zip
+	snaps/news-workstation/openboot.zip
 	disks/sunos413.hd
 	disks/news-workstation.hd
 	disks/news-workstation-src.hd

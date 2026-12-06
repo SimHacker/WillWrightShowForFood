@@ -285,12 +285,26 @@ field of `Sun4cModel` in [sun4c.ts](src/sparc/sun4c.ts), so the SS1 keeps its ol
   parity, its check bit makes a read of such a word trap with the lane and address the PROM
   checks for.
 
-The cache data and tag hit tests still fail, and will: the emulator has no cache to test, and
-modelling one would cost every memory access for nothing a program sees. The PROM reports the
-failure and waits at the `>` prompt, where `b sd()` boots. The SS2's NVRAM
+- The cache, only while the PROM has it on in the boot state, which is its self-test, so it
+  costs nothing once SunOS runs. The SS2's lines are 32 bytes and the SS1's 16. A read miss in a
+  cacheable page fills the line and its tag (context, write and supervisor bits, valid, the
+  address above the cache); a hit reads the line; a write goes through, into the line on a hit,
+  and on a miss leaves it invalid; a page marked not cacheable leaves the cache alone. The
+  flushes, ASIs 0xc to 0xe one line at a time and 5 to 7 a 4K block at once, clear the current
+  context's user lines, or those of a segment or page that are the supervisor's or the
+  context's; 0xf clears a block unconditionally. Out of the boot state the flush ASIs do nothing
+  again, as before.
+- The FPU's exceptions: an untrapped underflow needs an inexact result and a trapped one is
+  underflow alone, as IEEE 754 has it; a product or quotient that rounds to zero underflows; a
+  double result is inexact when the exact sum, product, quotient or root is not a double,
+  found by TwoSum and by the odd parts of the significands; and a misaligned FP load or store
+  traps before a pending FP exception (priority 10 against 11).
+
+With these the SS2's self-test passes, the PROM boots by itself (`auto-boot?` is true), and the
+machine is at `login:` 7 seconds of wall time after power-on. Before them it reported
+"Power-On SelfTest FAILED ... Replace CPU Board" and waited at `>` for `b`. The SS2's NVRAM
 (`nvram/sun4_75/timekpr` in the work directory) has `diag-switch?` false and `selftest-#megs`
-1, set with SunOS's `eeprom`, so the PROM tests 1 MB rather than 64, and the machine is at
-`login:` 10 seconds of wall time after power-on. With 256 PMEGs it maps all
+1, set with SunOS's `eeprom`, so the PROM tests 1 MB rather than 64. With 256 PMEGs it maps all
 64 MB at once, where the SS1 maps 32, and that is the difference for big working sets: HyperLook
 on NeWS paged and stole PMEGs on the SS1, and Self 4.0 asks for 32 MB or more. The SS1 takes 64 MB too (`--ram 64`, the PROM tests it and
 boots), but still maps only 32.

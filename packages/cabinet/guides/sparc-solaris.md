@@ -1,6 +1,6 @@
 # Solaris 2.1
 
-Solaris 2.1, which is SunOS 5.1, on a SPARCstation 2 with 64 MB and a cgthree. The boot PROM fails its test of the CPU's cache, which the emulator does not have, and waits at `>`: type `b` to boot. Log in as `root`. There is no password.
+Solaris 2.1, which is SunOS 5.1, on a SPARCstation 2 with 64 MB and a cgthree. The boot PROM tests the board and boots Solaris by itself. Log in as `root`. There is no password.
 
 Click the screen first. The keyboard is the Type 5, and the first click opens the speaker.
 

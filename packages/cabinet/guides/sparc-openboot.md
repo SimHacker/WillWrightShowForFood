@@ -1,6 +1,6 @@
-# OpenBoot on a SPARCstation 1
+# OpenBoot on the NeWS workstation
 
-This page stops at the boot PROM, ROM Rev. 2.9, with the SunOS disk attached and the screen up. The prompt is `ok`, which is OpenBoot's Forth. The machine is a SPARCstation 1, host id `51000001`, Ethernet `8:0:20:0:0:1`. The clock is this computer's time.
+This page stops at the boot PROM of the NeWS workstation, a SPARCstation 2 with 64 MB, ROM Rev. 2.9, before it boots, with both disks attached. The prompt is `ok`, which is OpenBoot's Forth. It is on the monochrome console, the bwtwo; the colour screen, the cgthree, is in its own node below, hidden. The host id is `55000001`, Ethernet `8:0:20:0:0:1`. The clock is this computer's time.
 
 Click the screen first; that locks the pointer to it, and Escape lets go. Keys then go to the Type 5 keyboard.
 
@@ -10,9 +10,9 @@ If the screen says `>` and `Type b (boot), c (continue), or n (new command mode)
 
 `words` lists the Forth words. `see` followed by a name shows how a word is defined. `banner` prints the machine. `printenv` prints the configuration in the NVRAM. `devalias` prints the short names for the devices.
 
-`probe-scsi` asks the SCSI bus what is there. The disk is target 3.
+`probe-scsi` asks the SCSI bus what is there. The system disk is target 3, the source disk target 1.
 
-`boot` starts SunOS from that disk. `boot disk` is the same path the PROM uses on its own: `/sbus/esp@0,800000/sd@3,0`.
+`boot` starts SunOS 4.1.4 from the system disk, to the login on this screen; log in as `don`. `boot disk` is the same path the PROM uses on its own: `/sbus/esp@0,800000/sd@3,0`.
 
 ## Stop-A
 

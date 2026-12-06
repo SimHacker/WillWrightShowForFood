@@ -2,7 +2,8 @@
 
 The NeWS workstation is one cartridge for the emulated SPARCstation
 ([SPARCSTATION.md](../SPARCSTATION.md)): SunOS 4.1.4, the last of that line, on two disks, both
-public. The page's entry is `systems/news-workstation` and its guide is
+public. The page's entries are `systems/news-workstation-snapshotted` and
+`systems/news-workstation-booted`, and their guide is
 [guides/sparc-workbench.md](../guides/sparc-workbench.md), which says what is installed where.
 
 - **The system disk,** `disks/news-workstation.hd`, SCSI target 3: SunOS 4.1.4 with NeMACS,
@@ -19,12 +20,14 @@ public. The page's entry is `systems/news-workstation` and its guide is
   on any disk.
 
 The machine is a SPARCstation 2 with 64 MB, a bwtwo console and a cgthree.
-`snaps/news-workstation.zip` is the page's start: logged in as `don` on the console, OpenWindows
-3 up on the cgthree, saved 400 seconds after a fresh boot of the two disks.
-`snaps/simcitynet-x11.zip` and `snaps/self-4.zip` are the same machine under olwm, with
-Multi Player SimCity for X11 and Self 4.0 running. Each snapshot records the sha1 of both disks,
-and the page refuses it on any other image, so rebuilding the disks means making all three
-again (below). It replaces the `news-workbench` and `sunos414`
+Its snapshots are in `snaps/news-workstation/`, each named for its entry, as the catalog's
+pattern says ([catalog.yml](catalog.yml)). `news-workstation-snapshotted.zip` is logged in as
+`don` on the console with OpenWindows 3 up on the cgthree, saved 400 seconds after a fresh
+boot of the two disks. `simcity-hyperlook.zip` is that desktop with SimCity, HyperLook Edition
+running; `simcitynet-x11.zip` and `self-4.zip` are the same machine under olwm, with Multi
+Player SimCity for X11 and Self 4.0 running; `openboot.zip` is the boot PROM at `ok`. Each
+snapshot records the sha1 of both disks, and the page refuses it on any other image, so
+rebuilding the disks means making all of them again (below). It replaces the `news-workbench` and `sunos414`
 entries, `snaps/sunos414-jets.zip` and `disks/sunos414.hd` on the page. Those files stay on the
 server, unused.
 
@@ -117,9 +120,8 @@ takes `--hd1 PATH`.
    /usr/local/src/make-tools.sh'` builds them on the machine: `gmake` with Sun's `cc`, gcc
    bootstrapped from `cc` (C and C++), libg++, and the Self VM into
    `/usr/local/self-4.0/Self.built`. Each step is skipped if its result is installed, and the
-   logs are kept in `/usr/local/src/tools-logs`. The machine is an SS2 with 64 MB; the PROM
-   fails its cache test, which is not modelled, and `machine.sh` answers its prompt with
-   `b sd()`.
+   logs are kept in `/usr/local/src/tools-logs`. The machine is an SS2 with 64 MB, whose PROM passes
+   its self-test and boots by itself.
 
    Measured on 5 December 2026, at about 6.5 emulated minutes a minute of wall time: GNU make
    2.7 emulated minutes, gcc's first stage by `cc` 34, gcc by itself and its install 110,
@@ -135,14 +137,14 @@ takes `--hd1 PATH`.
    appears, and a click on the tab does not open one. Under olwm it works: `openwin-olwm
    -dev /dev/cgthree0` sets `WINDOWMANAGER=olwm`, `.xinitrc` then starts olwm in place of
    `owm.ps`, and `self` in a `cmdtool` opens the "Welcome to Self 4.0" window by itself.
-   `snaps/self-4.zip` is that, and `snaps/simcitynet-x11.zip` is SimCity for X11 under olwm.
+   `self-4.zip` is that, and `simcitynet-x11.zip` is SimCity for X11 under olwm.
    The VM built from source starts, but cannot read the 1995 world ("snapshot format error
    reading eden: bytes_top < bytes_bottom"); it needs a world built from `/src/self-4.0/objects`
    with it.
 4. `build.sh finish`: fresh, packed images of both, `disks/news-workstation.hd` and
    `news-workstation-src.hd`, with free space zeroed, so nothing deleted from the private disk
    is left in the public one, and writes their `.sha1` sidecars. The snapshots record those
-   sha1s, so after a `finish` the three below are made again; the page would refuse the old
+   sha1s, so after a `finish` the five below are made again; the page would refuse the old
    ones. Saved disk writes in the browser are keyed by the sha1 too, so a rebuilt image starts
    with none. The public source disk was searched for
    lines of the server and X11/NeWS sources and has none.
@@ -150,15 +152,23 @@ takes `--hd1 PATH`.
 The snapshots, made on 6 December 2026 with `sparc-prom.mjs --model ss2 --ram 64
 --nvram nvram/sun4_75/timekpr --hd disks/news-workstation.hd --hd1
 disks/news-workstation-src.hd --fb bwtwo,cgthree --kbd --keys-at 30 'b\r' --keys-at 150
-'don\r'`, then, by emulated second:
+'don\r'`, then, by emulated second. The `b` at 30 was for the PROM's `>` prompt, where it waited
+while its self-test failed; it now passes, and the PROM boots by itself.
 
-- `snaps/news-workstation.zip`: at 165 `openwin -dev /dev/cgthree0`; the mouse to
-  the corner at 380 (`--mouse-fast-at`), `--mouse-at 383 150 30`, a click at 388 into the
-  shell jet, and at 390 `xset m 1 1; clear`; saved at 400.
-- `snaps/simcitynet-x11.zip`: at 160 `sh -c 'sleep 200; DISPLAY=unix:0; export DISPLAY; xset m
+All five are saved into `snaps/news-workstation/`.
+
+- `news-workstation-snapshotted.zip`: at 165 `openwin -dev /dev/cgthree0`; the mouse to
+  the corner at 380 (`--mouse-fast-at 380 -2000 -2000`), `--mouse-at 383 150 30`, a click at
+  388 into the shell jet, and at 390 `xset m 1 1; clear`; saved at 400.
+- `simcity-hyperlook.zip`: the same, with `xset m 1 1; clear; simcity &` at 390; saved at
+  800, with the Welcome window and the scenario chooser up.
+- `openboot.zip`: no keys but Stop-A at 44 (`{stop-a}`), as the PROM starts to boot, `n` at 50
+  for its new command mode, and `banner` at 54; saved at 60. Made again after the self-test
+  passed, so its screen has no failure on it.
+- `simcitynet-x11.zip`: at 160 `sh -c 'sleep 200; DISPLAY=unix:0; export DISPLAY; xset m
   1 1; cd /home/SimCity-X11; ./SimCity > /tmp/sim.log 2>&1' &`, at 168 `openwin-olwm -dev
   /dev/cgthree0`; saved at 900.
-- `snaps/self-4.zip`: the same with `sleep 60` and `cmdtool -Wp 0 450 -Ws 900 400 self` in
+- `self-4.zip`: the same with `sleep 60` and `cmdtool -Wp 0 450 -Ws 900 400 self` in
   place of SimCity; saved at 900.
 
 `xset m 1 1` turns off X's mouse acceleration, so the page's pointer moves the Sun's one for
@@ -257,7 +267,8 @@ and bundles `cc`. `disks/sunos413.hd` is the image the published snapshots were 
 SimCity included. It is kept so those snapshots still boot. It is not a second workbench.
 Solaris 2.1 stays a cartridge to play with.
 
-On the page, from 4 December 2026: **The NeWS workstation** (`systems/news-workstation`), system
+On the page, from 4 December 2026: **NeWS Workstation Snapshotted**
+(`systems/news-workstation-snapshotted`, first `systems/news-workstation`), system
 `newsws` in `SparcMachine.svelte`, with both disks. It replaced **The NeWS workbench**
 (`snaps/sunos414-jets.zip`) and **SunOS 4.1.4** (a fresh boot of `disks/sunos414.hd`).
 
@@ -420,9 +431,9 @@ shooting them again.
   cards with `runs.screens`, the ones shown above the toolbar with `runs.show`, and the mouse's
   with `runs.desktop`; each screen has its own outline node, closed and not drawn until opened,
   and its own tab. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
-  slot 1`, `cgthree0 at SBus slot 2`). Two entries use it. "The NeWS workstation, from power
-  on" boots on the console, the cgthree hidden. "The NeWS workstation" is
-  `snaps/news-workstation.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
+  slot 1`, `cgthree0 at SBus slot 2`). Every workstation entry uses it. "NeWS Workstation
+  Booted" boots on the console, the cgthree hidden. "NeWS Workstation Snapshotted" is
+  `snaps/news-workstation/news-workstation-snapshotted.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
   so the boot and the kernel's messages stay on the hidden bwtwo and OpenWindows is on the
   cgthree, the only screen shown. How it is made is under
   [Building the NeWS workstation](#building-the-news-workstation).
@@ -506,7 +517,7 @@ and his PDP-7 Forth with its live demo.
    OpenWindows 2.0.
 6. Sun Forth for SPARC, then HyperTIES rebuilt: `make` in the `ties` tree, the space telescope
    demo (`br newdb`) and the documentation (`ff doc`).
-7. **Done:** published as the NeWS workstation, two disks and `snaps/news-workstation.zip`, with
+7. **Done:** published as the NeWS workstation, two disks and its snapshots, with
    no Sun server or X11/NeWS source.
 
 ## Risks
