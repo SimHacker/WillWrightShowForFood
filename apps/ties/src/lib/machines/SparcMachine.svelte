@@ -34,6 +34,7 @@
 	import Outline from '../Outline.svelte';
 	import { OutlineOrder } from '../outline-order.svelte.js';
 	import PagePrefs from '../PagePrefs.svelte';
+	import RateSlider from '../RateSlider.svelte';
 	import AboutPanel from '../AboutPanel.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
 	import Pinnable from '../Pinnable.svelte';
@@ -60,12 +61,37 @@
 		ss2: { name: 'SS2', prom: 'roms/sun4_300/ss2-29.rom', nvram: 'nvram/sun4_75/timekpr' }
 	};
 	const FCODE = { cgthree: 'roms/sbus/sunw,501-1415.bin', bwtwo: 'roms/sbus/bw2_525-1081-01.bin' };
-	const SPEEDS = [
-		{ id: 'max', label: 'Flat out', rate: Infinity },
-		{ id: '1', label: 'Real time', rate: 1 },
-		{ id: '2', label: 'Twice real time', rate: 2 }
+	/** The real sun4c machines' speeds (SPARCSTATION.md's table), the speed slider's notches. */
+	const REAL = [
+		{ label: 'SS1', mips: 12.5, what: 'SPARCstation 1 or SLC, 20 MHz' },
+		{ label: 'SS1+', mips: 15.8, what: 'SPARCstation 1+ or IPC, 25 MHz' },
+		{ label: 'SS2', mips: 28.5, what: 'SPARCstation 2 or IPX, 40 MHz' }
 	];
+	/**
+	 * The speed slider's paces, slowest first, each a multiple of the model's own pace: slower
+	 * ones, the real machines by their MIPS, faster ones, then MAX, busy code flat out with idle
+	 * time at the wall clock's pace, and SKIP, idle time skipped too.
+	 * @param {keyof typeof MODELS} modelId
+	 */
+	function ratesFor(modelId) {
+		const own = modelId === 'ss1' ? 12.5 : 28.5;
+		const name = MODELS[modelId].name;
+		const real = REAL.map((r) => ({ rate: r.mips / own, skip: false, label: r.label, title: `A real ${r.what}, ${r.mips} MIPS: the machine's time kept to wall time at that pace` }));
+		const lo = real[0].rate;
+		const hi = real[real.length - 1].rate;
+		const times = (/** @type {number} */ r) => ({ rate: r, skip: false, label: `${String(r).replace(/^0/, '')}×`, title: `${r}× a real ${name}${r * own > 3 * 28.5 ? ', if this computer keeps up' : ''}` });
+		return [
+			...[0.01, 0.02, 0.05, 0.1, 0.2, 0.5].filter((r) => r < lo * 0.9).map(times),
+			...real,
+			...[2, 3, 5, 10].filter((r) => r > hi * 1.1).map(times),
+			{ rate: Infinity, skip: false, label: 'MAX', title: "As fast as this computer can go while the machine is busy. Idle time passes at the wall clock's pace, so a machine with nothing to do costs this computer almost nothing" },
+			{ rate: Infinity, skip: true, label: 'SKIP', title: 'MAX, with idle time skipped too: the machine jumps to its next timer, so its clock, its sleeps and timed games race, and it keeps a core of this computer busy with nothing to do' }
+		];
+	}
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
+	/** @type {keyof typeof MODELS} */
+	const modelId = $derived(entry.runs?.model === 'ss1' || entry.runs?.model === 'ss2' ? entry.runs.model : (SYSTEMS[system] ?? SYSTEMS.sunos413).model === 'ss1' ? 'ss1' : 'ss2');
+	const rates = $derived(ratesFor(modelId));
 	/** @typedef {'bwtwo' | 'cgthree'} Kind */
 	/** @param {unknown} k @returns {Kind} */
 	const kindOf = (k) => (k === 'bwtwo' ? 'bwtwo' : 'cgthree');
@@ -110,7 +136,12 @@
 	let phase = $state('Starting');
 	let error = $state('');
 	let tty = $state('');
-	let speed = $state('max');
+	/** The pace picked on the speed slider. */
+	let pace = $state({ rate: Infinity, skip: false });
+	const paceAt = $derived.by(() => {
+		const i = rates.findIndex((r) => r.rate === pace.rate && r.skip === pace.skip);
+		return i >= 0 ? i : rates.findIndex((r) => r.label === 'MAX');
+	});
 	/** The screen has the keyboard focus. */
 	let screenOn = $state(false);
 	/** The browser has locked the pointer to a screen. */
@@ -207,7 +238,6 @@
 	/** The machine: the worker, started on the entry's system. Its screens come and go with `screenView`. */
 	function machine() {
 		const files = SYSTEMS[system] ?? SYSTEMS.sunos413;
-		const modelId = entry.runs?.model === 'ss1' || entry.runs?.model === 'ss2' ? entry.runs.model : files.model;
 		const model = MODELS[modelId];
 		const url = (/** @type {string} */ path) => new URL(`/packs/sparc/${path}`, location.href).href;
 		const w = new Worker(new URL('../sparc-worker.js', import.meta.url), { type: 'module' });
@@ -242,6 +272,8 @@
 			nvram: url(model.nvram),
 			snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : ''
 		});
+		const p = untrack(() => pace);
+		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
 		pending = [];
 		const onHide = () => {
@@ -504,11 +536,12 @@
 			send({ type: 'key', code, down: isDown });
 	}
 
-	/** @param {Event} e */
-	function setSpeed(e) {
-		speed = /** @type {HTMLSelectElement} */ (e.currentTarget).value;
-		const s = SPEEDS.find((x) => x.id === speed) ?? SPEEDS[0];
-		send({ type: 'speed', rate: s.rate });
+	/** @param {number} i */
+	function pickPace(i) {
+		const r = rates[i];
+		if (!r) return;
+		pace = { rate: r.rate, skip: r.skip };
+		send({ type: 'speed', rate: r.rate, skip: r.skip });
 	}
 
 	/** The screen is in its own window and this click was not: that window has to be clicked, so it comes forward. @param {View} v */
@@ -619,15 +652,11 @@
 {/snippet}
 
 {#snippet speedMenu()}
-	<select value={speed} onchange={setSpeed} aria-label="Speed">
-		{#each SPEEDS as s (s.id)}
-			<option value={s.id}>{s.label}</option>
-		{/each}
-	</select>
+	<RateSlider label="The SPARCstation's speed, slowest to fastest" {rates} index={paceAt} onpick={pickPace} />
 {/snippet}
 
 {#snippet readout()}
-	<span class="readout" title="How fast the SPARCstation is running, against the real one at its own clock (an SS1's 20 MHz, an SS2's 40)">
+	<span class="readout" title="How fast the SPARCstation is running, against the real one at its own clock (an SS1's 20 MHz, an SS2's 40). At MAX an idle machine reads about 1×, since its idle time passes at the wall clock's pace">
 		{stats ? `${stats.speed.toFixed(1)}×` : ''}
 	</span>
 {/snippet}

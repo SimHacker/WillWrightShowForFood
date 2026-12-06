@@ -731,11 +731,18 @@ Built, in `apps/ties`:
 - **A worker** ([sparc-worker.js](../../apps/ties/src/lib/sparc-worker.js)) runs the machine, as
   the PDP-10 page does, and draws the frame buffer on an `OffscreenCanvas` the page hands it:
   every 16 ms it puts the band of rows written since the last frame, and a cgthree colour map
-  change redraws the whole screen. It runs flat out unless real time is picked on the page.
-  Flat out, the instructions run as fast as they can and SunOS's idle loop jumps to the next
-  timer, except for ten seconds after a key or mouse event: then idle time passes at the wall
-  clock's pace (the board's `idleBudget`), because the window system times key repeat and
-  double clicks by the machine's clock.
+  change redraws the whole screen. Its speed is the cabinet's notched slider (`RateSlider`):
+  .01× to .2×, the real machines by their MIPS (SS1, SS1+, SS2), 2× to 10×, MAX and SKIP,
+  each a multiple of the model's own pace. The default, MAX, runs busy code as fast as it
+  can and lets idle time pass at the wall clock's pace (the board's `idleBudget`). SunOS's
+  idle loop is found reliably (the idle skip above), so the worker sleeps through it, and the
+  window system's key repeat and double clicks, timed by the machine's clock, work. Waiting
+  for the disk is not idle time: while an ESP event is pending the idle loop jumps without
+  the budget, so the emulated disk stays instant. On the saved desktop, idle, MAX takes 4% of
+  a core of an M4 Max and SKIP 72%; power-on reaches `login:` in under 25 seconds at MAX.
+  SKIP is the old flat out: idle time jumps to the next timer (except for ten seconds after
+  a key or mouse event), so the machine's clock, `sleep` and timed games race, at 460× an SS2
+  and a busy host core with nothing to do.
 - **The disk** is read by synchronous HTTP range requests in 64 KB chunks. A fetched chunk,
   and the PROM, NVRAM, FCode and snapshot, are appended to a cache in the browser's origin
   private file system, keyed by the file's sha1, and read back on the next visit. Writes made by

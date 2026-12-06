@@ -14,9 +14,11 @@
 //
 // Speed: `rate` keeps the machine's time to wall time times the rate, 1 the model's own pace (an
 // SS1's 20 MHz, an SS2's 40), Infinity flat out, the start. Flat out, the instructions run as fast
-// as they can, and SunOS's idle loop jumps to the next timer. For ten seconds after a key or mouse
-// event, idle time passes at the wall clock's pace instead (the board's `idleBudget`), since the
-// window system times key repeat and double clicks by the machine's clock.
+// as they can and idle time passes at the wall clock's pace (the board's `idleBudget`): SunOS's
+// idle loop is found, and the worker sleeps through it, so a machine with nothing to do costs
+// almost nothing. With `skip` the idle loop jumps to the next timer instead, and the machine's
+// clock races, except for ten seconds after a key or mouse event, since the window system times
+// key repeat and double clicks by that clock.
 //
 // A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
 // `disks` lists each disk with its SCSI target: 3 is the boot disk (sd0), 1 the NeWS
@@ -32,7 +34,7 @@
 // for each SBus slot from 1, the first the console; { type: 'view', slot, id,
 // canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
-// x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate },
+// x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, skip },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' }.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, audio ({ samples }),
 // cursor and warp ({ x, y }, the OpenWindows cursor found, and moved by a program), snapshot
@@ -45,7 +47,7 @@ import { CursorWatch, Pointer } from './sparc-pointer.js';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
-/** How long after a key or mouse event idle time keeps the wall clock's pace, flat out. */
+/** How long after a key or mouse event idle time keeps the wall clock's pace, with `skip`. */
 const PACE_AFTER_INPUT_MS = 10_000;
 const FRAME_MS = 16;
 const STATS_MS = 500;
@@ -391,6 +393,8 @@ function view(slot, id, canvas) {
 }
 
 let rate = Infinity;
+/** Flat out, idle time is skipped rather than kept to the wall clock. */
+let skip = false;
 /** When the page last sent a key or mouse event. */
 let lastInput = -Infinity;
 let lastLoop = 0;
@@ -410,7 +414,7 @@ function setRate(r) {
 	paceCycles = m?.cpu.cycles ?? 0;
 }
 
-/** Input from the page: flat out, idle time keeps the wall clock's pace for a while. */
+/** Input from the page: with `skip`, idle time keeps the wall clock's pace for a while. */
 function touched() {
 	lastInput = performance.now();
 }
@@ -511,7 +515,7 @@ function loop() {
 		const start = performance.now();
 		const until = start + SLICE_MS;
 		const limit = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * m.model.clock * rate;
-		if (rate === Infinity && start - lastInput < PACE_AFTER_INPUT_MS) {
+		if (rate === Infinity && (!skip || start - lastInput < PACE_AFTER_INPUT_MS)) {
 			const held = m.idleBudget === Infinity ? 0 : m.idleBudget;
 			m.idleBudget = Math.min(m.model.clock / 50, held + ((start - lastLoop) / 1000) * m.model.clock);
 		} else m.idleBudget = Infinity;
@@ -654,6 +658,7 @@ onmessage = (e) => {
 			post({ type: 'inspect', pointer: { ...pointer, mouse: undefined, now: pointer.now(), hotSpots: [...pointer.hotSpots] }, mouse: mouse.state(), at: watch.at, picture: watch.picture, rate });
 			return;
 		case 'speed':
+			skip = !!msg.skip;
 			setRate(msg.rate);
 			return;
 		case 'flush':

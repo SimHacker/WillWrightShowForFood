@@ -221,8 +221,10 @@ export class Sun4c implements SparcBus {
 	private readonly tlbPerm = new Uint8Array(TLB_MASK + 1);
 	private readonly cyclesPerTick: number;
 	private sccEvent = Infinity;
-	private events: { t: number; fn: () => void }[] = [];
+	private events: { t: number; fn: () => void; disk: boolean }[] = [];
 	private eventAt = Infinity;
+	/** The first of the ESP's events pending: while there is one, idle time is the disk's, and skipped without the budget. */
+	private diskAt = Infinity;
 	/** Set when the PROM or the OS resets the machine through the system enable register. */
 	resets = 0;
 
@@ -275,7 +277,7 @@ export class Sun4c implements SparcBus {
 		this.fdc.onIrq = () => this.updateIrq();
 		this.esp = new Esp({
 			now: () => this.cpu.cycles,
-			at: (t, fn) => this.schedule(t, fn),
+			at: (t, fn) => this.schedule(t, fn, true),
 			drq: (state) => this.scsiDrq(state),
 			irq: () => this.dmaCheckInterrupts(),
 		});
@@ -344,9 +346,10 @@ export class Sun4c implements SparcBus {
 	}
 
 	/** Calls fn once the CPU has run to cycle t. */
-	schedule(t: number, fn: () => void): void {
-		this.events.push({ t, fn });
+	schedule(t: number, fn: () => void, disk = false): void {
+		this.events.push({ t, fn, disk });
 		if (t < this.eventAt) this.eventAt = t;
+		if (disk && t < this.diskAt) this.diskAt = t;
 	}
 
 	private runEvents(now: number): void {
@@ -354,8 +357,11 @@ export class Sun4c implements SparcBus {
 			let k = 0;
 			for (let i = 1; i < this.events.length; i++) if (this.events[i]!.t < this.events[k]!.t) k = i;
 			const e = this.events.splice(k, 1)[0]!;
-			this.eventAt = Infinity;
-			for (const o of this.events) if (o.t < this.eventAt) this.eventAt = o.t;
+			this.eventAt = this.diskAt = Infinity;
+			for (const o of this.events) {
+				if (o.t < this.eventAt) this.eventAt = o.t;
+				if (o.disk && o.t < this.diskAt) this.diskAt = o.t;
+			}
 			e.fn();
 		}
 	}
@@ -388,7 +394,7 @@ export class Sun4c implements SparcBus {
 		this.dmaTcRead = false;
 		this.dmaIrq = false;
 		this.events = [];
-		this.eventAt = Infinity;
+		this.eventAt = this.diskAt = Infinity;
 		this.esp.reset();
 		this.lance.reset();
 		this.scc0.reset();
@@ -429,8 +435,9 @@ export class Sun4c implements SparcBus {
 
 	/**
 	 * Cycles the idle skip may still jump, Infinity for no limit. The page refills it from the wall
-	 * clock while someone is typing or clicking, so idle time passes at the wall clock's pace and
-	 * the window system's key repeat and double clicks, timed by the machine's clock, still work.
+	 * clock, so idle time passes at the wall clock's pace: the window system's key repeat and double
+	 * clicks, timed by the machine's clock, still work, and an idle machine costs the host little.
+	 * Waiting for the disk is not charged to it: the emulated disk answers as soon as it is asked.
 	 */
 	idleBudget = Infinity;
 	/** The idle skip had no budget left, and the run stopped in the idle loop. */
@@ -439,6 +446,7 @@ export class Sun4c implements SparcBus {
 	private idleSkip(now: number): number {
 		const gap = this.idleGap(now);
 		if (gap <= 0) return 0;
+		if (this.diskAt !== Infinity) return gap;
 		if (this.idleBudget <= 0) {
 			this.idleHeld = this.cpu.holdIdle = true;
 			return 0;
@@ -1387,7 +1395,7 @@ export class Sun4c implements SparcBus {
 	 */
 	rearm(): void {
 		this.events = [];
-		this.eventAt = Infinity;
+		this.eventAt = this.diskAt = Infinity;
 		for (const card of this.sbus) card?.resume?.();
 		this.audio.rearm();
 		for (const s of this.serial) if (s.busy) this.schedule(s.due, () => this.serialDeliver(s));
