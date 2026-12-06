@@ -1,0 +1,133 @@
+% The NeWS workstation's root menu: a TNT 3.0.2 pie menu on the right button over the
+% background, with the workstation's programs. .xinitrc loads it with psh after owm.ps, and
+% loading it again replaces it.
+%
+% A launch is runprogram (forkunix in NeWS 1): the server's own environment, from openwin,
+% with DISPLAY :0. A PostScript program runs in a process forked from the menu's event
+% manager, in a process group of its own.
+
+/NeWS 3 0 findpackage beginpackage
+/TNTCore 3 0 findpackage beginpackage
+/TNT 3 0 findpackage beginpackage
+
+30 dict begin
+
+% A pie item's notifier gets the menu and the item, which these drop.
+/Run { % (command) => notifier
+    [/pop cvx /pop cvx 4 -1 roll /runprogram cvx] cvx
+} def
+
+/RunPS { % (file.ps) => notifier
+    [/pop cvx /pop cvx
+	[/newprocessgroup cvx /framebuffer cvx /setcanvas cvx 8 -1 roll /run cvx] cvx
+	/fork cvx /pop cvx
+    ] cvx
+} def
+
+/Pie { % [items] => pie
+    fb /new ClassPieMenu send			% items pie
+    dup 3 1 roll /setitemlist exch send		% pie
+} def
+
+/Stack { % (dir/name.stack) => notifier
+    (/home/HyperLook1.5-runtime/bin/showstack /usr/local/hyperlook-stacks/) exch append Run
+} def
+
+/Scenario { % (Rio_de_Janeiro) => [(Rio de Janeiro) notifier]
+    dup Spaced exch
+    (/usr/local/bin/simcity -s ) exch append Run 2 array astore
+} def
+
+/Spaced { % (a_b) => (a b)
+    () exch {					% done rest
+	(_) search {				% done post (_) pre
+	    exch pop 3 -1 roll exch append ( ) append exch
+	} {
+	    append exit
+	} ifelse
+    } loop
+} def
+
+/RootPie { % - => pie
+    [
+	[(Shell) (/usr/openwin/demo/jet -r 36 -c 84) Run]
+	[(Games) [
+	    [(SimCity) (/usr/local/bin/simcity) Run]
+	    [(Scenarios) [
+		(Bern) Scenario (Boston) Scenario (Rio_de_Janeiro) Scenario (Detroit) Scenario
+		(San_Francisco) Scenario (Dullsville) Scenario (Tokyo) Scenario (Hamburg) Scenario
+	    ] Pie]
+	    [(SimCity X11) (/usr/local/bin/simcity-x11) Run]
+	    [(New City) (/usr/local/bin/simcity -n) Run]
+	] Pie]
+	[(HyperLook) [
+	    [(Introduction) (/home/HyperLook1.5-runtime/bin/hyperlook) Run]
+	    [(CAM) (/usr/local/bin/cam) Run]
+	    [(Clocks) (HyperLook-Clocks/NeatClocks.stack) Stack]
+	    [(Round Clock) (HyperLook-Clocks/RoundClock.stack) Stack]
+	    [(Happy) (Happy/Happy.stack) Stack]
+	    [(Flowers) (Flowers/Flowers.stack) Stack]
+	    [(Exit HyperLook) (/home/HyperLook1.5-runtime/bin/exithyperlook) Run]
+	] Pie]
+	[(Eyes) [
+	    [(Red Eyes) (/usr/local/news/eyes/eyes.ps) RunPS]
+	    [(Floating Eyes) (/usr/local/news/eyes/eyes-home.ps) RunPS]
+	    [(Mona Eyes) (/usr/local/news/eyes/monaeyes) RunPS]
+	    [(XEyes) (/usr/openwin/demo/xeyes) Run]
+	] Pie]
+	[(Self) (/usr/local/bin/self) Run]
+	[(NeMACS) (/usr/local/bin/emacs) Run]
+	[(Demos) [
+	    [(Pizzatool) (/usr/openwin/demo/pizzatool) Run]
+	    [(Raster Rap) (/usr/openwin/demo/rap) Run]
+	    [(TNT Sampler) (/usr/openwin/demo/sampler_tnt) Run]
+	    [(Clock) (/usr/openwin/demo/newsclock) Run]
+	    [(PSIBER) (/usr/local/bin/psiber) Run]
+	    [(Fonts) (/usr/openwin/demo/fontview) Run]
+	    [(Gallery) (/usr/openwin/demo/gallery) Run]
+	    [(X11) [
+		[(Ico) (/usr/openwin/demo/ico) Run]
+		[(Maze) (/usr/openwin/demo/maze) Run]
+		[(Puzzle) (/usr/openwin/demo/puzzle) Run]
+		[(Solitaire) (/usr/openwin/demo/xsol) Run]
+		[(Spider) (/usr/openwin/demo/spider) Run]
+		[(Worm) (/usr/openwin/demo/worm) Run]
+		[(Plaid) (/usr/openwin/demo/plaid) Run]
+		[(Muncher) (/usr/openwin/demo/muncher) Run]
+	    ] Pie]
+	] Pie]
+	[(Apps) [
+	    [(FrameMaker) (/usr/local/bin/maker) Run]
+	    [(Virtuoso) (/usr/local/bin/virtuoso) Run]
+	    [(Netscape 1.0) (/usr/local/bin/netscape1) Run]
+	    [(Navigator 4.61) (/usr/local/bin/netscape) Run]
+	    [(Mosaic) (/usr/local/bin/mosaic) Run]
+	] Pie]
+    ] Pie
+} def
+
+% Each frame buffer gets its own menus, and answers the pie menu service with them.
+[
+    rootcanvases {
+	dup /Parent get globalroot ne { pop } if
+    } forall
+] {
+    /fb exch def
+    fb /removeclient PieMenuService send
+    /RootPie RootPie /promote fb send
+    /PieMenuStart { % invoker posname event => invoker posname event pie true
+	RootPie true
+    } /promote fb send
+    /eventmgr fb send null eq {
+	/new ClassEventMgr send
+	dup /ProcessName (Root Menu EventManager) put
+	dup true /setrobust 3 -1 roll send
+	/activate fb send
+    } if
+    fb /addclient PieMenuService send
+} forall
+
+end % 30 dict
+
+% Out of the connection's process group, which goes when psh closes, leaving the event manager.
+newprocessgroup currentfile closefile

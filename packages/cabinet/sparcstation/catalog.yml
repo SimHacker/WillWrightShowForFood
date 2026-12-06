@@ -11,11 +11,12 @@
 # The pattern, for every entry here:
 # - Everything runs on the NeWS workstation, Don's nicest NeWS configuration, except Solaris 2.1,
 #   which has its own disk.
-# - A system is named for how it starts: "<system> Booted" from power on, "<system> Snapshotted"
-#   resumed at its desktop. A window system or screen other than OpenWindows 3 on the colour
-#   screen goes between the two ("NeWS Workstation NeWS 1.1 Monochrome Snapshotted").
-# - A program is named by its own name alone, as on the PDP-10's and the Apple's shelves, and is a
-#   snapshot of it running on the workstation, under OpenWindows 3 on the colour screen.
+# - Titles follow CARTRIDGES.md's naming: the machine, the system, then the thing. A system is
+#   named for how it starts: "SPARCstation SunOS 4.1.4 NeWS Workstation Boot" from power on,
+#   "... Instant" resumed at its desktop. A window system or screen other than OpenWindows 3 on
+#   the colour screen goes before Boot or Instant ("... NeWS 1.1 Monochrome Instant").
+# - A program is "SPARCstation SunOS 4.1.4 <its own name>", a snapshot of it running on the
+#   workstation, under OpenWindows 3 on the colour screen. OpenBoot has no system.
 # - The id is the path's last part, and the snapshot is snaps/<system disk>/<id>.zip.
 # - The description says what it is, then "On the NeWS workstation, resumed with ..." and what
 #   is running where.
@@ -26,47 +27,47 @@ defaults:
   runs: { machine: sparc, fb: cgthree }
 entries:
   - id: news-workstation-snapshotted
-    title: NeWS Workstation Snapshotted
+    title: SPARCstation SunOS 4.1.4 NeWS Workstation Instant
     path: systems/news-workstation-snapshotted
     was: [systems/news-workstation, systems/news]
     description: "Don's NeWS workstation, resumed at the desktop: logged in as don, with OpenWindows 3 and his Open Window Manager, TNT 3.0.2's pie menus and tab windows, up on the colour screen. A SPARCstation 2 with 64 MB on SunOS 4.1.4, the last SunOS 4, with NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, Self 4.0, gcc 2.7.2.3 and libg++ built on the machine, and a second disk of their sources mounted at /src. It has two screens: a bwtwo console, hidden, where the boot and the kernel's messages go, and the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0). Either can go to a window of its own and another monitor."
     guide: packages/cabinet/guides/sparc-workbench.md
     runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
   - id: news-workstation-booted
-    title: NeWS Workstation Booted
+    title: SPARCstation SunOS 4.1.4 NeWS Workstation Boot
     path: systems/news-workstation-booted
     was: [systems/news-workstation-boot]
     description: "Don's NeWS workstation from power on: the boot PROM's self-test, then SunOS 4.1.4 booting by itself to the login on the monochrome console, the bwtwo. The colour screen, the cgthree, is in a node of its own below, hidden. Log in as don; openwin -dev /dev/cgthree0 starts OpenWindows on the colour screen, openwin on the console. What the machine writes is kept in this browser for the next boot."
     guide: packages/cabinet/guides/sparc-workbench.md
     runs: { system: newsws, screens: [bwtwo, cgthree] }
   - id: simcitynet-x11
-    title: Multi Player SimCity for X11
+    title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: games/simcitynet-x11
     description: "Multi Player SimCity for X11 2.17 (DUX Software, 1994), the Tcl/Tk SimCity that grew into SimCityNet, at its scenario chooser. Add Player puts another player's windows on another X display. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and olwm on its colour screen."
     guide: packages/cabinet/guides/sparc-simcity-x11.md
     runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip }
   - id: simcity-hyperlook
-    title: SimCity, HyperLook Edition
+    title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition
     path: games/simcity-hyperlook
     description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992), SimCity on NeWS, its interface built of HyperLook stacks, at its Welcome window. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and the Open Window Manager on its colour screen."
     guide: packages/cabinet/guides/sparc-hyperlook.md
     runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip }
   - id: self-4
-    title: Self 4.0
+    title: SPARCstation SunOS 4.1.4 Self 4.0
     path: languages/self-4
     description: "Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995), David Ungar and Randall B. Smith's language of prototypes and slots, at its Morphic welcome window. The Self VM compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8 compiles that to native code. On the NeWS workstation, resumed with Self running under OpenWindows 3 and olwm on its colour screen."
     guide: packages/cabinet/guides/sparc-self.md
     tags: { language: self }
     runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/self-4.zip }
   - id: openboot
-    title: OpenBoot
+    title: SPARCstation OpenBoot
     path: diagnostics/openboot
     description: "OpenBoot, the SPARCstation 2's boot PROM, ROM Rev. 2.9, at its Forth prompt, ok. boot boots SunOS. On the NeWS workstation, resumed at the prompt before booting, on its monochrome console."
     guide: packages/cabinet/guides/sparc-openboot.md
     tags: { language: forth }
     runs: { system: newsws, screens: [bwtwo, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/openboot.zip }
   - id: solaris-2-1-booted
-    title: Solaris 2.1 Booted
+    title: SPARCstation Solaris 2.1 Boot
     path: systems/solaris-2-1-booted
     was: [systems/solaris-2-1]
     description: "Sun's Solaris 2.1 (SunOS 5.1, System V Release 4) from power on, on its own disk, booting by itself: log in as root and start OpenWindows 3.1. A SPARCstation 2 with 64 MB and a cgthree."
@@ -74,7 +75,7 @@ entries:
     runs: { system: solaris21 }
 
   - id: sunos-4-1-3-booted
-    title: SunOS 4.1.3 Booted
+    title: SPARCstation SunOS 4.1.3 Boot
     path: systems/sunos-4-1-3-booted
     was: [systems/sunos-4-1-3]
     enabled: false
@@ -82,7 +83,7 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     runs: { system: sunos413 }
   - id: sunos-4-1-3-snapshotted
-    title: SunOS 4.1.3 Snapshotted
+    title: SPARCstation SunOS 4.1.3 Instant
     path: systems/sunos-4-1-3-snapshotted
     was: [systems/sunos-4-1-3-desktop]
     enabled: false
@@ -90,7 +91,7 @@ entries:
     guide: packages/cabinet/guides/sparc-openwindows.md
     runs: { system: sunos413, snapshot: snaps/sunos413-desktop.zip }
   - id: sunos-4-1-3-monochrome-booted
-    title: SunOS 4.1.3 Monochrome Booted
+    title: SPARCstation SunOS 4.1.3 Monochrome Boot
     path: systems/sunos-4-1-3-monochrome-booted
     was: [systems/sunos-4-1-3-bwtwo]
     enabled: false
@@ -98,14 +99,14 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     runs: { system: sunos413, fb: bwtwo }
   - id: sunos-4-1-3-openboot
-    title: SunOS 4.1.3 OpenBoot
+    title: SPARCstation SunOS 4.1.3 OpenBoot
     path: diagnostics/sunos-4-1-3-openboot
     enabled: false
     description: "The SPARCstation 1 boot PROM, ROM Rev. 2.9, stopped at the OpenBoot Forth prompt with the SunOS 4.1.3 disk attached."
     tags: { language: forth }
     runs: { system: sunos413, snapshot: snaps/openboot.zip }
   - id: sunos-4-1-3-simcity-hyperlook
-    title: SunOS 4.1.3 SimCity, HyperLook Edition
+    title: SPARCstation SunOS 4.1.3 SimCity, HyperLook Edition
     path: games/sunos-4-1-3-simcity-hyperlook
     enabled: false
     description: "Unix SimCity, HyperLook Edition, on the SunOS 4.1.3 desktop. Demo mode, five minutes, the Welcome window already up."

@@ -13,14 +13,14 @@ defaults:
     forth: { type: string, values: [hardware, software], default: hardware, title: Forth }
 entries:
   - id: symelec
-    title: PIXIE / SYMELEC
+    title: PDP-7 PIXIE / SYMELEC
     path: applications/pixie-symelec
     description: "Heinz Lemke's circuit editor of 1972 for the PDP-7 and its 340 display, from the listing."
     tags: { year: 1972, by: heinz-lemke }
     runs: { program: symelec }
     was: [symelec]
   - id: lp370
-    title: Light Pen Test
+    title: PDP-7 Light Pen Test
     path: diagnostics/light-pen-test
     order: 1
     description: "Type 370 light pen test for the PDP-7's 340 display, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
@@ -28,28 +28,28 @@ entries:
     runs: { program: lp370 }
     was: [lp370, devices/light-pen-test]
   - id: duel
-    title: DUEL
+    title: PDP-7 DUEL
     path: games/duel
     description: "Spacewar for two on a PDP-7, DECUS 7-40, from paper tape via the RIM loader. A control is active with its switch down."
     tags: { year: 1968, publisher: decus }
     runs: { program: duel }
     was: [duel]
   - id: hilo
-    title: HILO
+    title: PDP-7 HILO
     path: games/hilo
     description: "A number guessing game on the PDP-7's teletype, written for this cabinet in 2026."
     tags: { year: 2026 }
     runs: { program: hilo }
     was: [hilo]
   - id: lander
-    title: LANDER
+    title: PDP-7 LANDER
     path: games/lander
     description: "A lunar landing game on the PDP-7's teletype: type the fuel to burn each second. Written for this cabinet in 2026."
     tags: { year: 2026 }
     runs: { program: lander }
     was: [lander]
   - id: forth
-    title: Forth + Turtle
+    title: PDP-7 Forth + Turtle
     path: languages/forth-turtle
     order: 1
     description: "Mitch Bradley's PDP-7 Forth, with turtle graphics on the 340. Type at the teletype: 4 0 DO 200 FD 90 RT LOOP"
@@ -57,7 +57,7 @@ entries:
     runs: { program: forth }
     was: [forth]
   - id: turing
-    title: Turing Machine
+    title: PDP-7 Turing Machine
     path: devices/turing-machine
     order: 5
     description: "Turing machines on PDP-7 device 54, the tape drawn on the 340 by its 342 character generator: busy beavers, a binary counter, and Minsky's universal machine, compiled from TM-Forth."
@@ -65,7 +65,7 @@ entries:
     runs: { program: turing }
     was: [turing]
   - id: ultimate
-    title: Ultimate Machine
+    title: PDP-7 Ultimate Machine
     path: devices/ultimate-machine
     order: 2
     description: "Minsky's Ultimate Machine, the box whose only function is to switch itself off: PDP-7 device 56, drawn on the 340 by Forth. Click the switch with the light pen."
@@ -73,7 +73,7 @@ entries:
     runs: { program: ultimate }
     was: [ultimate]
   - id: hand
-    title: DataHand
+    title: PDP-7 DataHand
     path: devices/datahand
     order: 3
     description: "A hand tracker as PDP-7 device 57: each bone a 3D turtle move (yaw, pitch, length), drawn by Forth on the 340. Allow the camera and hold up your hand."
@@ -81,7 +81,7 @@ entries:
     runs: { program: hand }
     was: [hand]
   - id: ultimate-hand
-    title: Ultimate Hand
+    title: PDP-7 Ultimate Hand
     path: devices/ultimate-hand
     order: 4
     description: "Minsky's Ultimate Machine on the PDP-7's 340 display, and you are its hand. Show the camera your hand, then touch the switch."

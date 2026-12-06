@@ -13,7 +13,8 @@
 #   build.sh tools     onto both work images: GNU make, gcc and libg++ sources and the Self 4.0
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
-#   build.sh home      onto the system work image again: root's and don's startup files, the host
+#   build.sh home      onto the system work image again: root's and don's startup files, the
+#                      root menu (rootmenu.ps), the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
 #                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
@@ -51,8 +52,8 @@ install_tar() {
 	$U install "$image" "$tar" --prefix "$prefix" --uid "$uid" --gid "$gid" "$@"
 }
 
-# root's and don's startup files, the same, and the host's name. Also onto a work image that
-# has been built on: build.sh home.
+# root's and don's startup files, the same, the root menu that .xinitrc loads, and the host's
+# name. Also onto a work image that has been built on: build.sh home.
 home() {
 	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
 		mode=644
@@ -60,6 +61,7 @@ home() {
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
 		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
 	done
+	$U put "$SYS" "$HERE/rootmenu.ps" /usr/local/news/rootmenu.ps --gid 10 --mode 444
 
 	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
 	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
@@ -140,7 +142,7 @@ ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if|' "$G/Pi
 	grep -q '^ClassWindow /AutoSticky known not' "$T/owm.ps"
 	$U put "$SYS" "$T/owm.ps" /usr/local/news/owm.ps --gid 10 --mode 555
 
-	for f in date news11 goodnews psiber simcity simcity-x11 openwin-olwm; do
+	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 	apps

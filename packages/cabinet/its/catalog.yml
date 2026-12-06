@@ -11,44 +11,44 @@ defaults:
     login: { type: string, default: guest, title: Login Name }
 entries:
   - id: its
-    title: ITS
+    title: PDP-10 ITS
     path: systems/its
     order: 1
     description: "MIT's Incompatible Timesharing System on a KA10 PDP-10, from the PDP-10/its project's packs: boot, log in, and DDT's star prompt."
     tags: { by: mit }
     runs: { program: ddt }
   - id: macsyma
-    title: MACSYMA
+    title: PDP-10 ITS MACSYMA
     path: languages/macsyma
     description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate."
     tags: { by: mit }
     runs: { program: macsyma }
   - id: zork
-    title: Zork
+    title: PDP-10 ITS Zork
     path: games/zork
     description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10: the page boots ITS, logs in and types :zork."
     tags: { by: mit }
     runs: { program: zork }
   - id: mud
-    title: MUD
+    title: PDP-10 TOPS-10 MUD
     path: games/mud
     description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     tags: { by: essex }
     runs: { boot: tops10, program: mud }
   - id: maclisp
-    title: MacLisp
+    title: PDP-10 ITS MacLisp
     path: languages/maclisp
     description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10."
     tags: { by: mit }
     runs: { program: lisp }
   - id: logo
-    title: Logo
+    title: PDP-10 ITS Logo
     path: languages/logo
     description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt."
     tags: { by: mit }
     runs: { program: logo }
   - id: hhtest
-    title: HHTEST
+    title: PDP-10 HHTEST
     path: diagnostics/hhtest
     description: "The ITS build's test of the \"hack hack\" for 340 display interrupts, punched on paper tape and run on a bare KA10 PDP-10. It passes by halting at 201."
     tags: { by: mit }

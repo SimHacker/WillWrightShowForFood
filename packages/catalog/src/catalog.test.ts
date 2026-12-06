@@ -225,7 +225,14 @@ test("an entry's order puts it among its siblings before the ones ordered by tit
 		]
 	});
 	assert.deepEqual(c.tree("devices")!.children.map((n) => n.entry?.id), ["ultimate", "hand", "turing", "zork"]);
-	assert.deepEqual(c.tree("languages")!.children.map((n) => n.entry?.id), ["forth", "apple"]);
+	assert.deepEqual(
+		c.tree("languages")!.children.map((n) => n.entry?.id),
+		["apple", "forth"],
+		"an order ranks an entry only among its own machine's; machines go by title"
+	);
+	assert.equal(c.tagName("machine", "pdp7"), "PDP-7", "a tag value reads as its saved filter's title");
+	assert.equal(c.tagName("machine", "apple2"), "apple2", "or as itself");
+	assert.deepEqual(c.find({ text: "pdp-7 turing" }).map((e) => e.id), ["turing"], "search matches a tag value's name");
 	assert.deepEqual(
 		c.tree("pdp-7")!.children.map((n) => n.entry?.id),
 		["forth", "ultimate", "hand", "turing", "zork"],

@@ -20,7 +20,7 @@
 #   were picked at random to begin with.
 apps:
   - id: wizardry
-    title: "Wizardry: Proving Grounds of the Mad Overlord"
+    title: "Apple ][ Wizardry: Proving Grounds of the Mad Overlord"
     path: games/wizardry
     description: "Sir-Tech's dungeon crawl, 1981, on an Apple ][+. Boot from the boot disk alone; after S)tart, the game asks for the scenario disk in drive 1."
     tags: { publisher: sir-tech, year: 1981 }
@@ -48,7 +48,7 @@ apps:
     people: { bridge: wizardry, disks: [pg-scenario] }
 
   - id: little-computer-people
-    title: Little Computer People
+    title: "Apple ][ Little Computer People"
     path: games/little-computer-people
     description: "A little person moves into the house on the disk and lives there, on an Apple ][+. 4am's crack of Activision's Research Project disk: it boots the guestbook side, then asks for the disk to be turned over."
     tags: { publisher: activision, year: 1985, by: david-crane }
@@ -89,7 +89,7 @@ apps:
       - { label: "A Book", keys: "\x02" }
 
   - id: mind-mirror
-    title: Timothy Leary's Mind Mirror
+    title: "Apple ][ Timothy Leary's Mind Mirror"
     path: games/mind-mirror
     description: "Map your own mind, or anyone's, then play out their life, on an Apple ][+. 4am's crack of the program disk, with the Digital Gang crack's two simulation disks."
     tags: { publisher: electronic-arts, year: 1985, by: timothy-leary }
@@ -110,7 +110,7 @@ apps:
         insert: { drive1: game }
 
   - id: zork
-    title: "Zork I, II and III"
+    title: "Apple ][ Zork I, II and III"
     path: games/infocom/zork
     description: "Infocom's Zork trilogy on an Apple ][+, cut from the MIT Zork that runs on the PDP-10's ITS, on 4am's cracks: one start for each game. Each asks whether to use 80 columns; the 40-column answer is given by itself."
     tags: { publisher: infocom, year: 1981, by: infocom }
@@ -137,7 +137,7 @@ apps:
         keys: " "
 
   - id: scott-adams
-    title: "Scott Adams's Adventures"
+    title: "Apple ][ Scott Adams's Adventures"
     path: games/scott-adams
     description: "Scott Adams's adventures for Adventure International on an Apple ][+, two-word commands: the text games 1 to 12 from two menu disks, then the SAGA games with pictures, Claymorgue, Questprobe and Buckaroo Banzai. Each start reaches its game's prompt by itself: the page picks the game from the menu, turns the letter's pages, starts a new game and turns the disk over."
     tags: { publisher: adventure-international, year: 1978, by: scott-adams }
@@ -212,7 +212,7 @@ apps:
         keys: "\r"
 
   - id: hopkins-forth
-    title: Don Hopkins's ProDOS Forth
+    title: "Apple ][ Don Hopkins's ProDOS Forth"
     path: languages/don-hopkins-prodos-forth
     description: "Don's ProDOS Forth and H19 terminal (1986-88), on an Apple ][+ with a Videx card and a serial card in slot 4."
     tags: { by: don-hopkins, language: forth }
@@ -225,7 +225,7 @@ apps:
       - { label: "Terminal", drives: [terminal] }
 
   - id: apple-logo-ii
-    title: Apple Logo II
+    title: "Apple ][ Apple Logo II"
     path: languages/apple-logo-ii
     description: "Logo Computer Systems' Logo for the Apple //e (1984): turtle graphics and lists."
     tags: { language: logo, publisher: apple, year: 1984 }
@@ -237,7 +237,7 @@ apps:
       - { label: "Start Logo", drives: [logo] }
 
   - id: terrapin-logo
-    title: Terrapin Logo
+    title: "Apple ][ Terrapin Logo"
     path: languages/terrapin-logo
     description: "MIT's Logo for the Apple ][ (1981), written by Leigh Klotz, Patrick Sobalvarro and Stephen Hain under Hal Abelson, sold by Terrapin. Turtle graphics on the hi-res screen with four lines of text below."
     tags: { language: logo, publisher: terrapin, year: 1982, by: hal-abelson }
@@ -250,7 +250,7 @@ apps:
       - { label: "Start Logo 3.00", drives: [v3-0] }
 
   - id: apple-pascal
-    title: Apple Pascal
+    title: "Apple ][ Pascal"
     path: languages/apple-pascal
     description: "Apple II Pascal 1.1 (1980), from UCSD Pascal II.1: editor, filer, compiler and assembler. Wizardry was written in it."
     tags: { language: pascal, publisher: apple, year: 1980 }
@@ -263,7 +263,7 @@ apps:
       - { label: "Start Pascal", drives: [boot, compiler] }
 
   - id: apple-dos-3-3
-    title: Apple DOS 3.3
+    title: "Apple ][ DOS 3.3"
     path: systems/apple-dos-3-3
     description: "The January 1983 System Master on an Apple ][+: Applesoft BASIC and DOS commands."
     tags: { publisher: apple, year: 1983 }
@@ -273,7 +273,7 @@ apps:
       - { label: "Boot", drives: [master] }
 
   - id: prodos
-    title: Apple ProDOS 8
+    title: "Apple ][ ProDOS 8"
     path: systems/prodos-8
     description: "Apple's ProDOS User's Disk (1.1.1, 1983), which boots on a ][+, and ProDOS 8 2.0.3 with BASIC.SYSTEM, which needs an enhanced //e: pick microM8 for it."
     tags: { publisher: apple }

@@ -21,6 +21,8 @@ else
     # Its listener keeps the connection, so psh does not return. It frames what is already mapped.
     psh /usr/local/news/owm.ps &
     sleep 20
+    # The pie menu on the background (rootmenu.ps).
+    psh /usr/local/news/rootmenu.ps
 fi
 
 $HOME/.openwin-init

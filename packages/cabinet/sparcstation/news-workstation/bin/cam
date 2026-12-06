@@ -1,0 +1,4 @@
+#!/bin/sh
+# Don's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp, from its directory.
+HLHOME=${HLHOME-/home/HyperLook1.5-runtime}; export HLHOME
+cd /usr/local/hyperlook-stacks/CAM/CAM && exec ./cam "$@"

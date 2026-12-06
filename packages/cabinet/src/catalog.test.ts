@@ -26,6 +26,17 @@ test("the cabinet's catalog loads with no problems", () => {
 	assert.deepEqual(problems, [], "every app's disks are listed");
 });
 
+test("every title starts with its machine's name (CARTRIDGES.md)", () => {
+	const { catalog } = cabinetCatalog();
+	const off = catalog.find({ all: true }).flatMap((e) => {
+		const machine = e.tags.machine?.[0];
+		if (!machine) return [];
+		const name = catalog.tagName("machine", machine);
+		return name !== machine && e.title.startsWith(`${name} `) ? [] : [`${e.id}: "${e.title}" (${name})`];
+	});
+	assert.deepEqual(off, []);
+});
+
 test("every PDP-7 program has an entry that runs it", () => {
 	const source = readFileSync(join(repo, "apps/ties/src/lib/cabinet-programs.js"), "utf8");
 	const ids = [...source.matchAll(/^\t{1,2}(?:forthProgram\(\{ )?id: '([a-z0-9-]+)'/gm)].map((m) => m[1]);

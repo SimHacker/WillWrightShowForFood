@@ -434,6 +434,52 @@ folders:
   container. An entry can be both, such as a program whose saved games sit under it.
 - **`also:`** lists the entry in more places; its URL stays its `path`, so a link means one thing.
   **`was:`** keeps old links working after a move.
+- **Titles are named for the person reading a list**, every cabinet's alike, so that all the
+  titles together, or a folder such as Games that holds several machines, fall into clumps by
+  machine, and each says what you will get:
+  - **The machine first**, as people called it: "PDP-7", "PDP-10", "Apple ][", "SPARCstation",
+    and later "Macintosh" and the rest. It is the title of the machine's saved filter here,
+    `machines/<slug>`, which is what the `machine` tag's value reads as.
+  - **Then the system, when the reader cares which**: "PDP-10 ITS Zork", "PDP-10 TOPS-10 MUD",
+    "SPARCstation SunOS 4.1.4 Self 4.0"; on the Apple, for the system disks and the
+    environments ("Apple ][ DOS 3.3", "Apple ][ ProDOS 8", "Apple ][ Pascal", "Apple ][ Don
+    Hopkins's ProDOS Forth"), not for a game that only boots it ("Apple ][ Zork I, II and III").
+    A program on the bare machine has none ("PDP-7 DUEL", "PDP-10 HHTEST").
+  - **Then the thing, by its own historic name and spelling**: DUEL, MACSYMA, "SimCity,
+    HyperLook Edition".
+  - **A system with two ways to start** ends in Boot, from power on, or Instant, resumed from a
+    snapshot where it is ready to use: "SPARCstation SunOS 4.1.4 NeWS Workstation Boot" and "…
+    Instant". One that only boots is its name alone ("PDP-7 UNIX", "PDP-10 ITS").
+  - **The tags say all of it and more**, for search and the trees by facet: the machine always,
+    the system even where the title leaves it out, and the year, the authors, the publisher and
+    the language.
+  - **Slugs stay when titles change.** Links to them are out in the world. A slug that has to
+    change keeps the old one in `was:`, and the old URL redirects.
+- **The main tree is by machine, then system, then program, then variation**:
+  `pdp-10/its/its-zork`, `pdp-10/tops-10/mud`, `sparcstation/sunos-4-1-4/self-4`,
+  `apple-ii/apple2-zork`. Telling the hardware from the system is the directories' job, not the
+  slug's, but a slug is unique across the whole catalog, so it means one thing wherever it
+  turns up: when two things share a name, the slug carries the shortest qualifier that tells
+  them apart (`its-zork`, `apple2-zork`), never the whole path (not `pdp-10-its-zork`). An id is
+  unique too.
+  - **A pack and its variations**: the Apple's Zork I, II and III are one cartridge, and which
+    game comes up is a choice made at run time from its starts. A variation can also be a
+    child cartridge that inherits the pack and picks the start (`apple2-zork-ii`, Zork II first),
+    when one is worth a link and a title of its own.
+  - **The categories pull entries in by tags**: Games, Languages, Applications, Operating
+    Systems, Diagnostics and Devices are saved filters (`query:`) on facets such as `kind` and
+    `genre`, so an entry is in every category its tags put it in, and in other places by
+    `also:`, while its URL stays its home in the main tree.
+  - **Now it is the other way round**: the categories are the folders (`games/zork`) and
+    `machines/<slug>` the filters. The move to the main tree keeps each entry's slug, puts its
+    old path in `was:`, and tags every entry with what its old folder said, so no link breaks
+    and no category loses anything.
+  - **Lists sort numerically** ("PDP-7" before "PDP-10"), and an entry's `order` ranks it only
+    among its own machine's entries, so a sequence such as the PDP-7's Forth programs never
+    breaks another machine's clump.
+  - **A new machine** gets its `machines/<slug>` filter with its name, its `machine` tag, and
+    entries titled with that name; the cabinet's catalog test fails on a title that does not
+    start with its machine's.
 - **Tags have facets**: `machine`, `year`, `genre`, `by`, `needs`, any key. A value is a string or
   a list. Besides the tree, the browser offers a flat list filtered by tags and a tree by one
   facet (by year, by machine). A folder entry with `query:` instead of children is a saved filter,

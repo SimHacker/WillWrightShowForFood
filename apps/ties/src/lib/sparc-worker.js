@@ -480,6 +480,27 @@ function touched() {
 	lastInput = performance.now();
 }
 
+/**
+ * The keys the page holds down. While any is, the machine runs no faster than the wall clock:
+ * the boot PROM, SunOS's console and the window system repeat a key held past a delay timed by
+ * the machine's clock, and faster than the wall a quick press is held long enough to repeat.
+ * @type {Set<number>}
+ */
+const keysDown = new Set();
+/** The wall time and the cycle count when the first of `keysDown` went down. */
+let heldWall = 0;
+let heldCycles = 0;
+
+/** @param {number} code @param {boolean} down */
+function keyHeld(code, down) {
+	if (down && !keysDown.size) {
+		heldWall = performance.now();
+		heldCycles = m?.cpu.cycles ?? 0;
+	}
+	if (down) keysDown.add(code);
+	else keysDown.delete(code);
+}
+
 const heard = new Float32Array(2048);
 
 /** The codec's new samples, 8000 a second of machine time. Empty while nothing is playing. */
@@ -575,7 +596,8 @@ function loop() {
 	try {
 		const start = performance.now();
 		const until = start + SLICE_MS;
-		const limit = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * m.model.clock * rate;
+		const paced = rate === Infinity ? Infinity : paceCycles + ((start - paceWall) / 1000) * m.model.clock * rate;
+		const limit = keysDown.size ? Math.min(paced, heldCycles + ((start - heldWall) / 1000) * m.model.clock) : paced;
 		if (rate === Infinity && (!skip || start - lastInput < PACE_AFTER_INPUT_MS)) {
 			const held = m.idleBudget === Infinity ? 0 : m.idleBudget;
 			m.idleBudget = Math.min(m.model.clock / 50, held + ((start - lastLoop) / 1000) * m.model.clock);
@@ -587,7 +609,7 @@ function loop() {
 			pumpPointer();
 		}
 		// Behind by more than a second (a tab in the background): let the pace go rather than race.
-		if (rate !== Infinity && limit - m.cpu.cycles > m.model.clock) setRate(rate);
+		if (rate !== Infinity && paced - m.cpu.cycles > m.model.clock) setRate(rate);
 		if (m.cpu.errorMode) {
 			post({ type: 'error', message: `The CPU stopped in error mode (trap ${m.cpu.errorTT.toString(16)}).` });
 			m = null;
@@ -700,10 +722,12 @@ onmessage = (e) => {
 			return;
 		case 'key':
 			touched();
+			keyHeld(msg.code, msg.down);
 			if (msg.down) kbd.keyDown(msg.code);
 			else kbd.keyUp(msg.code);
 			return;
 		case 'allUp':
+			keysDown.clear();
 			kbd.allUp();
 			return;
 		case 'mouse':

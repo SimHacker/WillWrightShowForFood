@@ -306,7 +306,8 @@ and bundles `cc`. `disks/sunos413.hd` is the image the published snapshots were 
 SimCity included. It is kept so those snapshots still boot. It is not a second workbench.
 Solaris 2.1 stays a cartridge to play with.
 
-On the page, from 4 December 2026: **NeWS Workstation Snapshotted**
+On the page, from 4 December 2026: **NeWS Workstation Snapshotted**, now **SPARCstation SunOS
+4.1.4 NeWS Workstation Instant**
 (`systems/news-workstation-snapshotted`, first `systems/news-workstation`), system
 `newsws` in `SparcMachine.svelte`, with both disks. It replaced **The NeWS workbench**
 (`snaps/sunos414-jets.zip`) and **SunOS 4.1.4** (a fresh boot of `disks/sunos414.hd`).
@@ -470,8 +471,9 @@ shooting them again.
   cards with `runs.screens`, the ones shown above the toolbar with `runs.show`, and the mouse's
   with `runs.desktop`; each screen has its own outline node, closed and not drawn until opened,
   and its own tab. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
-  slot 1`, `cgthree0 at SBus slot 2`). Every workstation entry uses it. "NeWS Workstation
-  Booted" boots on the console, the cgthree hidden. "NeWS Workstation Snapshotted" is
+  slot 1`, `cgthree0 at SBus slot 2`). Every workstation entry uses it. "SPARCstation SunOS
+  4.1.4 NeWS Workstation Boot" boots on the console, the cgthree hidden. "SPARCstation SunOS 4.1.4
+  NeWS Workstation Instant" is
   `snaps/news-workstation/news-workstation-snapshotted.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
   so the boot and the kernel's messages stay on the hidden bwtwo and OpenWindows is on the
   cgthree, the only screen shown. How it is made is under
@@ -510,9 +512,15 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
 - `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands where the browser's is.
 - Server errors in `~/openwin.log` and `~/news11.log`, copied to ttya, which the page shows
   as Serial port A.
-- A root menu. OpenWindows 3's is olwm's; owm only has the hooks (`SetRootMenu`, and `SPAWN`,
-  which writes to a C client that is not there), so a PostScript pie menu, starting programs
-  with `forkunix` if X11/NeWS still has it.
+- A root menu, under way: `news-workstation/rootmenu.ps`, which `.xinitrc` loads after owm and
+  `build.sh home` installs. OpenWindows 3's root menu is olwm's, and owm only has the hooks
+  (`SetRootMenu`, and `SPAWN`, which writes to a C client that is not there). Each frame buffer
+  gets a TNT pie menu, a promoted `PieMenuStart` and its own event manager, as a client of
+  `PieMenuService`; programs start with `runprogram`. On a clone it pops up on the background
+  with its submenus (Shell, Games, HyperLook, Eyes, Self, NeMACS, Demos, Apps). Not yet: Red
+  Eyes, a PostScript program run in a forked process, makes an error that reaches the menu's
+  event manager, and the menu does not come up again; the Unix launches are untested behind
+  it. Near the screen's edge the pie is cut off.
 
 The page: a pointer-lock checkbox (a click on the screen locks it when checked) that goes with
 full screen, and an on-screen Sun keyboard, full (the Type 5's rows) or short (Stop, Again,

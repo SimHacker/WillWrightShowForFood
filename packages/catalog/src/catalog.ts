@@ -368,6 +368,20 @@ export class Catalog {
 		return { path, title: titleCase(lastSegment(path)) };
 	}
 
+	/**
+	 * What a tag value reads as: the title of the saved filter on that value alone
+	 * (`machines/pdp-10`, query machine: pdp10, is "PDP-10"), or the value itself.
+	 */
+	tagName(facet: string, value: string): string {
+		const f = slug(facet);
+		for (const folder of this.#folders.values()) {
+			const values = folder.query?.tags?.[f];
+			const one = Array.isArray(values) ? values : values === undefined ? [] : [values];
+			if (one.length === 1 && one[0] === value && folder.title) return folder.title;
+		}
+		return value;
+	}
+
 	/** A folder's `featured` entries, in its order; any that name nothing go to `problems` once. */
 	featured(folder: Folder | undefined, { all }: Listing = {}): Entry[] {
 		const found: Entry[] = [];
@@ -436,7 +450,8 @@ export class Catalog {
 				if (!values.some((v) => have.includes(v.toLowerCase()))) return false;
 			}
 			if (!text) return true;
-			const hay = [e.id, e.title, e.path, e.description ?? "", ...Object.values(e.tags).flat()].join(" ").toLowerCase();
+			const tags = Object.entries(e.tags).flatMap(([f, vs]) => vs.flatMap((v) => [v, this.tagName(f, v)]));
+			const hay = [e.id, e.title, e.path, e.description ?? "", ...tags].join(" ").toLowerCase();
 			return text.split(/\s+/).every((w) => hay.includes(w));
 		});
 	}
@@ -462,21 +477,26 @@ export class Catalog {
 			.map(([value, es]) => ({
 				path: `${f}/${slug(value)}`,
 				slug: slug(value),
-				title: value,
+				title: this.tagName(f, value),
 				children: es
 					.map((e) => ({ path: e.path, slug: lastSegment(e.path), title: e.title, entry: e, link: true, children: [] }))
-					.sort((a, b) => a.title.localeCompare(b.title))
+					.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }))
 			}));
 		return { path: f, slug: f, title: titleCase(f), children };
 	}
 }
 
-/** Siblings by `order`, a folder's or an entry's, lowest first; then by title. */
+/**
+ * Siblings by `order`, a folder's or an entry's, lowest first; then by title. Two entries of
+ * different machines go by title alone, which starts with the machine's name, so an order
+ * ranks an entry only within its machine's clump.
+ */
 function byOrder(folders: Map<string, Folder>) {
 	return (a: CatalogNode, b: CatalogNode) => {
 		const oa = folders.get(a.path)?.order ?? a.entry?.order ?? Infinity;
 		const ob = folders.get(b.path)?.order ?? b.entry?.order ?? Infinity;
-		if (oa !== ob) return oa - ob;
+		const apart = !folders.has(a.path) && !folders.has(b.path) && a.entry && b.entry && a.entry.tags.machine?.[0] !== b.entry.tags.machine?.[0];
+		if (!apart && oa !== ob) return oa - ob;
 		return a.title.localeCompare(b.title, undefined, { numeric: true });
 	};
 }
