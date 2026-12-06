@@ -23,5 +23,7 @@ systemdict begin
   { % OpenWindows 3
     currentdict endautoload end
   } if
+  % NeWS 1.x's forkunix: OpenWindows 2 kept it in compat.ps as runprogram, and 3 left that out.
+  /forkunix { runprogram } ?def
 end % systemdict
 } if

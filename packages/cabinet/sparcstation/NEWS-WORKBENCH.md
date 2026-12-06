@@ -215,6 +215,14 @@ That was the first startup, on `sunos414.hd`. The NeWS workstation's, the same f
 `/.startup.ps` and `tabframe.ps`, the transitional "tNt Tab Frames, release 1.0", are gone.
 OpenWindows 3 reads `~/.user.ps`; NeWS 1.1 reads `~/user.ps`.
 
+The server starts Unix programs with `(command) runprogram`. In the OpenWindows 2.0 source
+(`server/nucleus/processes.c` and `npsi/os/sun/SunOSI.c`), it `vfork`s, puts the child in its own
+process group with stdin from `/dev/null` and stdout and stderr still the server's, and `execvp`s
+the words directly, or runs `$SHELL -c` when the command has any of `` !"$&()*;<>?[\]`{|}~' ``. It
+returns no error when the program is not found (bug 1024872). NeWS 1.1 called it `forkunix`, and
+OpenWindows 2.0 kept that name in `compat.ps` as `/forkunix { runprogram } def`. OpenWindows 3
+has no `compat.ps`, so `.user.ps` defines `forkunix` again.
+
 The colours are in `~/.Xdefaults`: `OpenWindows.WorkspaceColor` `#3f9fbf`, the teal the NeWS
 server paints its own root with (`paintroot.ps`), and `OpenWindows.WindowColor` `#e0c8a0`, a tan,
 for the frames. TNT's framebuffer class takes both from the resource database. olwm is what paints
