@@ -7,7 +7,7 @@ synonyms:
 definition: "A paint blob with three examples: a red square, a yellow diamond, a blue pillar. The same weights blend the shape and the color."
 ---
 
-Anything you can add up and scale can ride along on the same weights as the points. Here each example has a color as well as a shape: a red square, a yellow diamond, a blue pillar. Drag a corner and the blob changes shape and color together, because it's one blend.
+If you can add a quantity and scale it, it can ride the same weights as the points. Each example here has a shape and a color: a red square, a yellow diamond, a blue pillar. Drag a corner. Shape and color change together, because they share one blend.
 
 ```ecg
 title: A paint blob
@@ -26,4 +26,4 @@ strokes:
 view: [-24, -24, 48, 48]
 ```
 
-Drag halfway between red and blue, then switch **blend in** from OKLab to raw sRGB. Averaging raw sRGB numbers sags darker in the middle: perceived lightness 0.61 at red and 0.64 at blue, but 0.57 halfway, against 0.63 in OKLab. Equal steps in sRGB aren't equal steps to your eye. OKLab (Björn Ottosson, 2020) is built so they are. Same weights, same simplex; only the space the color numbers live in changes.
+Drag to the middle of red and blue. Switch **blend in** from OKLab to raw sRGB. Averaging raw sRGB goes dark in the middle. Perceived lightness is 0.61 at red and 0.64 at blue, and 0.57 halfway. In OKLab the halfway lightness is 0.63. Equal steps in sRGB are not equal steps for your eye. Björn Ottosson built OKLab (2020) so that they are. The weights and the simplex stay the same. Only the space the color numbers live in changes.

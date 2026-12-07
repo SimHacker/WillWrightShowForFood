@@ -6,14 +6,14 @@ synonyms:
 definition: "A kite and its tail, with three zones glued to one edge. When the state reaches the edge, which zone should it enter?"
 ---
 
-A kite and its tail. Examples A and B hold the kite low on either side; C flies it high; D and E are two different ways to dive, with the tail swinging differently. Three zones share the edge AB: ABC above, ABD and ABE below.
+A kite and its tail. A and B hold the kite low, one on each side. C flies it high. D and E dive, and the tail swings a different way in each. Three zones share the edge AB: ABC above, ABD and ABE below.
 
-Start at C and drag the kite straight down past AB. Both ABD and ABE can put the kite under your cursor, so the engine has to pick one. Tom suggested two rules, and the chooser offers both:
+Start at C. Drag the kite straight down past AB. ABD and ABE can both put the kite on the cursor, so the solver has to choose. Tom suggested two rules. The chooser has both:
 
-- **least state movement**: the zone where the weights change least for this drag
-- **least movement of unheld points**: the zone where the points you aren't holding (here, the tail) move least
+- **least state movement**: the zone whose weights change least on this drag
+- **least movement of unheld points**: the zone where the points you are not holding move least (here, the tail)
 
-Drag down with one rule, press Reset, switch the rule, and drag down again. The readout shows each candidate's score.
+Drag down. Press Reset. Switch the rule. Drag down again. The readout prints each candidate's score.
 
 ```ecg
 title: A kite at a fork
@@ -34,4 +34,4 @@ knobs: [chooser]
 view: [-15.5, -28, 44, 44]
 ```
 
-Neither rule is always right. That's why it's a knob.
+Neither rule wins every time. The knob is there so you can pick.

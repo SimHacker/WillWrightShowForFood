@@ -7,11 +7,11 @@ synonyms:
 definition: "An inchworm with three poses in a loop. One edge of the loop carries a step forward, so dragging the hump walks it across the screen."
 ---
 
-An inchworm has three poses: lying flat, humped with its tail pulled up behind, and reaching forward with its head. They're joined in a loop of edges: flat to humped, humped to reaching, reaching back to flat.
+An inchworm has three poses: lying flat, humped with its tail pulled up behind, and reaching forward with its head. The edges loop: flat to humped, humped to reaching, reaching back to flat.
 
-The trick is on the last edge. Going from reaching to flat, the flat pose is **shifted one stride forward**. Tom calls this an **automatic transformation**: each edge can carry one, and walking the edge backwards undoes it.
+The last edge does the work. On the way from reaching back to flat, the flat pose is **shifted one stride forward**. Tom calls this an **automatic transformation**. An edge can carry one. Walk the edge backwards and the shift undoes.
 
-Drag the hump to the right. The worm humps, reaches, lies flat a stride further on, and does it again as long as you keep dragging. Drag left and it backs up.
+Drag the hump to the right. The worm humps, reaches, and lies flat a stride further on. Keep dragging and it repeats. Drag left and it backs up.
 
 ```ecg
 title: An inchworm
@@ -34,6 +34,6 @@ decor:
 view: [-3, -3, 44, 14]
 ```
 
-Only the hump (the middle point) moves steadily forward in every pose, so it's the handle that walks. The head stands still while the tail catches up, and the tail stands still while the head reaches. Drag those and see.
+Only the middle point, the hump, moves forward in every pose, so that point is the handle that walks. The head waits while the tail catches up. The tail waits while the head reaches. Drag those and watch.
 
-In the panel, the dashed edge is the one carrying the stride. The state goes round the loop once per step.
+In the panel, the dashed edge is the one carrying the stride. One trip around the loop is one step.

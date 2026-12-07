@@ -6,19 +6,19 @@ synonyms:
 definition: "A person and a cat drawn with the same four expressions. Drag either and both make the face; record a performance and play it back on both."
 ---
 
-Tom splits an animation into three parts you can swap:
+Tom splits an animation into three pieces you can swap:
 
-- the **clip motion**: how the state moves over time, a path through the simplices
-- the **graphic skeleton**: one character's examples, turning a state into points
-- the **graphic skin**: how the points are drawn
+- the **clip motion**: the path of the state through the simplices
+- the **graphic skeleton**: one character's examples, which turn a state into points
+- the **graphic skin**: how those points are drawn
 
-A person and a cat, drawn separately, with the same four expressions under the same names. Their points have nothing in common: the cat has ears and no brows. But they share a state space, so one state drives both. Drag either one.
+A person and a cat, drawn apart, with the same four expression names. The cat has ears and no brows. The person has brows and no ears. They share a state, so one state drives both. Drag either drawing.
 
-Pull the cat's ears up and the person looks surprised, though the person has no ears. The cat's ears and the person's brows are different ways of saying the same thing, and the state is the thing they say.
+Pull the cat's ears up. The person looks surprised. Ears and brows are two drawings of one state.
 
-So one state can drive any number of characters, each with its own way of showing it. A dog drops its ears where a cat flattens them; a bird puffs its feathers. Add an expression called *lie*, and Pinocchio's nose grows while Nixon's jowls give the tell.
+One state can drive as many characters as you give it drawings for. A dog drops its ears where the cat flattens them. A bird puffs its feathers. Add an expression called *lie*: Pinocchio's nose grows, and Nixon's jowls give the tell.
 
-Then press **Record**, perform something on the person, press **Stop** and **Play**. The motion is only weights over time, so it plays on the cat too.
+Press **Record**. Perform on the person. Press **Stop**, then **Play**. The recording is weights over time, so the cat plays it too.
 
 ```ecg
 title: Same face, two characters
@@ -64,6 +64,6 @@ characters:
       - { line: [30, -6, 50, -2] }
 ```
 
-The examples don't have to be drawings. They can be skeleton poses: a body's joint angles at the corners, and the state a blend of postures. Ken Perlin's **Improv** (with Athomas Goldberg, NYU Media Research Lab, [SIGGRAPH 96](https://mrl.nyu.edu/projects/improv/)) drove interactive actors that way, layering weighted actions on a skeleton and adding noise so they never stood dead still. Don Hopkins built the character animation system of The Sims 1 inspired by Improv.
+The examples can be joint angles instead of drawings. The state is then a blend of postures. Ken Perlin's **Improv**, with Athomas Goldberg at the NYU Media Research Lab ([SIGGRAPH 96](https://mrl.nyu.edu/projects/improv/)), drove interactive actors that way. It layered weighted actions on a skeleton, and added noise so they never froze. Don Hopkins built the character animation for The Sims 1 from that idea.
 
-This is how Mouther works: the voice drives the state, and the face is a skin.
+Mouther works the same way. The voice moves the state. The face is a skin.

@@ -7,9 +7,9 @@ synonyms:
 definition: "One point in three examples. Inside the triangle it follows the cursor exactly; past an edge it slides along the wall."
 ---
 
-One point, at a different place in each of three examples A, B and C. Three examples make a triangle of blends, and the point's three positions happen to draw that triangle on screen.
+One point. It sits in a different place in examples A, B, and C. Those three places draw a triangle, and every blend of the three examples lands inside it.
 
-Drag the point. Inside the triangle it follows the cursor exactly: **J is 2×2, square**, one exact answer, and the weights are the cursor's barycentric coordinates.
+Drag the point. Inside the triangle it sits on the cursor. **J is 2×2, square**, so there is one exact answer. The weights are the cursor's barycentric coordinates.
 
 ```ecg
 title: One point, three examples
@@ -21,4 +21,4 @@ examples:
 
 Try: drag to (2, 3) and read the weights: 0.5, 0.2, 0.3.
 
-Now drag out past an edge. A weight would have to go below zero ("less than none of B"), so the engine pins it at zero and the state **slides along the wall**. The crosshair is where you asked for; the point is the nearest blend. Keep going past a corner and everything stops at that one example.
+Now drag past an edge. A weight would go below zero, which would mean less than none of B. The solver pins that weight at zero and the state **slides along the wall**. The crosshair stays where you asked. The point stops at the nearest blend. Drag past a corner and the state stops on that one example.
