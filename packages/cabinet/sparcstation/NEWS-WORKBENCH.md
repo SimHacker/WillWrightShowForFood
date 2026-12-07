@@ -566,6 +566,32 @@ All in on owm (Don, 6 December 2026). What it has and lacks:
   so it is to be merged with owm's tab windows, not loaded beside them (owm takes only its empty
   `AutoSticky` today). `NeWS/pan.ps` is a panner, and `piewm` (pie menus on tvtwm's virtual
   desktop) the X11 design to follow. The root pie gets Rooms and the panner.
+- How they fitted together, from Don on Hacker News ([25 and 26 May
+  2025](https://news.ycombinator.com/item?id=44090686), on Plwm, a window manager in Prolog): the
+  tab windows, the pie menus, the virtual scrolling desktop and the rooms were "all independent
+  of each other and could be used separately, but worked together synergistically" with owm's
+  X windows. The seam is still in `owm.ps`: `BuildWindow` calls `FindVRoom` if it is defined, to
+  pick the canvas a new X window's frame goes in (a room's, or the virtual desktop's, in place of
+  the frame buffer). Neither `vwm.ps` 1.9 nor anything else in PieMenus, `~/GroundUp/Code/NeWS`
+  or [Don's NeWS archive](https://donhopkins.com/home/archive/NeWS/) defines it, so the merge
+  writes `FindVRoom`: the current room's or the virtual canvas of the frame buffer it is given.
+- Two `owm.ps`: `PieMenus/Misc/owm.ps`, SCCS 1.15 of 11 October 1991 (the same day as
+  `vwm.ps` 1.9), is the one `build.sh` installs; `PieMenus/NeWS/owm.ps` is earlier, the same
+  as the archive's [`owm.ps.txt`](https://donhopkins.com/home/archive/NeWS/owm.ps.txt), and
+  has an easter egg 1.15 dropped. At startup it looks for a top-level X window whose `WM_NAME`
+  starts with "Calculator", wraps it and its first child (the one holding the buttons) in
+  `ClassXClientCanvas`, and adds that child to `FrameBuffers`, so owm frames every XCalc button
+  in a window of its own: move, resize, close to an icon, zoom a digit to the calculator's size.
+  It was for the Athena layout, which rescales the button grid in floating point and rounds it,
+  so XCalc drifts apart with each resize. Don's comments on the code are in the thread. As it
+  stands it only catches an XCalc that is up before owm starts, and owm starts first here; for
+  the workstation it would be done at any time, from a pie item ("Frame XCalc's Buttons"), with
+  `/usr/openwin/bin/xcalc` (on the disk) launched by it. Not built.
+- The archive's [`win/`](https://donhopkins.com/home/archive/NeWS/win/) also has `xwm.ps`, "Tab
+  X Windows for TNT" (1991): `ClassXPieWindow`, X windows put in TNT pie menu windows, driven
+  by `x.ps`, which waits for `MapNotify`. It is not in PieMenus; a smaller, separate try at
+  what owm does. Design notes for owm and ICCCM windows: `PieMenus/NeWS/i39l.txt`
+  ([`i39l.txt`](https://donhopkins.com/home/archive/NeWS/i39l.txt)).
 
 The page: a pointer-lock checkbox (a click on the screen locks it when checked) that goes with
 full screen, and an on-screen Sun keyboard, full (the Type 5's rows) or short (Stop, Again,
