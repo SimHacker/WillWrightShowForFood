@@ -213,6 +213,33 @@ All five are saved into `snaps/news-workstation/`.
 `xset m 1 1` turns off X's mouse acceleration, so the page's pointer moves the Sun's one for
 one.
 
+### Snapshots from the page
+
+A snapshot can be made by hand on the page instead, set up the way a person would:
+
+1. Run the machine on the page. Any NeWS workstation entry will do, Boot or Instant.
+2. Open the Snapshots node, type the cartridge's id in the name box (`framemaker`, say), and
+   press **Save + Download**. It saves the machine to this browser's shelf and downloads
+   `<name>.zip`. Download downloads one saved before.
+3. Pass the zip to an agent, or run the tool on it yourself (`packages/cabinet`):
+   - `node scripts/sparc-snap.mjs latest` lists the snapshot zips in `~/Downloads`, newest first.
+   - `node scripts/sparc-snap.mjs show ZIP` resumes the snapshot in `sparc-prom.mjs` and writes
+     each screen's PNG, as saved and 5 emulated seconds later, to `/tmp/sparc-snap/<name>/`
+     (`.s1` is the bwtwo, `.s2` the cgthree). The disk images are found by the sha1 the
+     snapshot keeps for each one, among `disks/*.hd.sha1`. A snapshot made on an image with no
+     sidecar needs `--hd` and `--hd1`.
+   - `node scripts/sparc-snap.mjs install ZIP ID` puts it in `snaps/<system disk>/<ID>.zip` with
+     its `.sha1` sidecar. The catalog entry is written by hand: `runs.snapshot` names that file.
+     `--force` replaces an existing one.
+
+The zip the page downloads has the same files as `sparc-prom.mjs --save` writes. Its
+`SNAPSHOT.yml` also carries the name, cartridge and time it was saved with. So a catalog
+snapshot also uploads into the page. Disk writes made in the browser go into the snapshot, as
+with `--save`. A snapshot runs only on the images it was made on, so one made on the page
+before `build.sh finish` publishes new images has to be made again after it.
+`apps/ties/scripts/snapshot-download-check.mjs` checks the whole round on OpenBoot, headless:
+Save + Download, the zip, then Upload and Load.
+
 Fixes the build makes, found on the machine:
 
 - **`%y` past 1999.** SunOS 4's `date` makes the tens digit of `%y` from the years since 1900,

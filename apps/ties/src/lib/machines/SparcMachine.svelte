@@ -27,6 +27,7 @@
 	 * another only gives it the keys.
 	 */
 	import { getAllContexts, untrack } from 'svelte';
+	import { MemoryStore, packZip, unpackZip } from '@wwsff/cabinet';
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
 	import { hushWhenHidden } from '../hidden-hush.js';
 	import { openNodeWindow } from '../node-window.js';
@@ -232,7 +233,11 @@
 	/** @type {((msg: any) => void) | null} */
 	let snapWait = null;
 
-	/** The machine as it is, for the snapshots shelf. */
+	/**
+	 * The machine as it is, for the snapshots shelf: the files of the worker's zip, SNAPSHOT.yml
+	 * and all, so a shelf's zip is a snapshot the catalog and sparc-prom.mjs --load take as it is.
+	 * @returns {Promise<{ cycles: number, files: [string, Uint8Array][] }>}
+	 */
 	function takeSnap() {
 		const id = ++snapSeq;
 		return new Promise((resolve, reject) => {
@@ -244,7 +249,7 @@
 			}, 30000);
 			snapWait = (msg) => {
 				clearTimeout(timer);
-				resolve({ cycles: msg.cycles, files: [['sparc.zip', msg.bytes]] });
+				unpackZip(msg.bytes).then((store) => resolve({ cycles: msg.cycles, files: [...store.files] }), reject);
 			};
 			send({ type: 'snapshot', id });
 		});
@@ -252,8 +257,10 @@
 
 	/** @param {Map<string, Uint8Array>} files */
 	async function putSnap(files) {
-		const bytes = files.get('sparc.zip');
-		if (!bytes) throw new Error('That snapshot has no SPARCstation in it.');
+		if (!files.has('cpus/sparc/state.yml')) throw new Error('That snapshot has no SPARCstation in it.');
+		const store = new MemoryStore();
+		for (const [path, data] of files) store.put(path, data);
+		const bytes = await packZip(store);
 		tracking = false;
 		wantLock = false;
 		send({ type: 'restore', bytes });

@@ -1,5 +1,5 @@
 <script>
-	// Snapshots of one machine: save, load, rename, replace, delete, download and upload, on the
+	// Snapshots of one machine: save, save and download, load, rename, replace, delete, download and upload, on the
 	// shelf the machine pages share. The machine comes in through `take`, which hands over its
 	// snapshot directory, and `put`, which loads one, so a machine in a worker fits as well as one
 	// on the page.
@@ -66,13 +66,15 @@
 		}
 	}
 
-	const save = () =>
-		run('Saving…', async () => {
-			const info = await (await lib()).create(handed(await take()), { name: name || suggest || label, cartridge });
-			sel = info.slug;
-			name = info.name;
-			return `Saved ${info.name}.`;
-		});
+	/** The machine now, a new snapshot on the shelf, selected. */
+	async function shelve() {
+		const info = await (await lib()).create(handed(await take()), { name: name || suggest || label, cartridge });
+		sel = info.slug;
+		name = info.name;
+		return info;
+	}
+
+	const save = () => run('Saving…', async () => `Saved ${(await shelve()).name}.`);
 
 	const load = () =>
 		run('Loading…', async () => {
@@ -107,16 +109,25 @@
 		});
 	}
 
-	const download = () =>
-		run('Packing the zip…', async () => {
-			const zip = await (await lib()).exportZip(sel);
-			const url = URL.createObjectURL(new Blob([/** @type {BlobPart} */ (zip.bytes)], { type: 'application/zip' }));
-			const a = document.createElement('a');
-			a.href = url;
-			a.download = zip.name;
-			a.click();
-			URL.revokeObjectURL(url);
-			return `Downloaded ${zip.name}.`;
+	/** The browser's download of one snapshot's zip. @param {string} slug */
+	async function deliver(slug) {
+		const zip = await (await lib()).exportZip(slug);
+		const url = URL.createObjectURL(new Blob([/** @type {BlobPart} */ (zip.bytes)], { type: 'application/zip' }));
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = zip.name;
+		a.click();
+		URL.revokeObjectURL(url);
+		return zip.name;
+	}
+
+	const download = () => run('Packing the zip…', async () => `Downloaded ${await deliver(sel)}.`);
+
+	const saveDownload = () =>
+		run('Saving…', async () => {
+			const info = await shelve();
+			note = 'Packing the zip…';
+			return `Saved ${info.name}, downloaded ${await deliver(info.slug)}.`;
 		});
 
 	/** @param {Event & { currentTarget: HTMLInputElement }} event */
@@ -147,6 +158,7 @@
 	<div class="bar">
 		<input class="name" bind:value={name} placeholder={suggest || label} aria-label="Snapshot name" />
 		<button type="button" title="Save the machine now as a new snapshot" disabled={!live || busy} onclick={save}>Save</button>
+		<button type="button" title="Save the machine now as a new snapshot, and download it as a zip" disabled={!live || busy} onclick={saveDownload}>Save + Download</button>
 		<button type="button" title="Load the selected snapshot into this machine" disabled={!sel || !live || busy} onclick={load}>Load</button>
 		<button type="button" title="Rename the selected snapshot to the name in the box" disabled={!sel || busy} onclick={rename}>Rename</button>
 		<button type="button" title="Overwrite the selected snapshot with the machine now" disabled={!sel || !live || busy} onclick={replace}>Replace</button>
