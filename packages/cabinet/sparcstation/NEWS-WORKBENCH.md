@@ -132,9 +132,13 @@ takes `--hd1 PATH`.
    Where Self stands. The release VM (`/usr/local/self-4.0/self/Self`, built for V8 but running
    on the SS2) loads the release world and comes up at its prompt, "Welcome to the Self system!
    (Version 4.0.2)", VM 4.0.5, in a `jet` under OpenWindows on the cgthree. Run it in the
-   foreground: it reads the terminal, and csh stops it in the background. `desktop open`
-   says "The ui2 desktop is now running" and owm shows a tab, "Self N", but no window
-   appears, and a click on the tab does not open one. Under olwm it works: `openwin-olwm
+   foreground: it reads the terminal, and csh stops it in the background. It opens its desktop
+   by itself, "Welcome to Self 4.0", 991 by 730, in an owm frame; the root pie's Self item
+   starts it in a jet of its own (`jet -r 24 -c 80 /usr/local/bin/self`; jet runs a command
+   given after its options). Under owm it used to give only a tab, "Self N": its
+   `WM_NORMAL_HINTS` ask for a size of 0 by 0, which owm took (plus 2 for the border), so the
+   window was 2 by 2 in an open frame no bigger than its tab. The workstation's `owm.ps` takes a
+   hinted size under 1 as none and keeps the window's own. Under olwm it works too: `openwin-olwm
    -dev /dev/cgthree0` sets `WINDOWMANAGER=olwm`, `.xinitrc` then starts olwm in place of
    `owm.ps`, and `self` in a `cmdtool` opens the "Welcome to Self 4.0" window by itself.
    `self-4.zip` is that, and `simcitynet-x11.zip` is SimCity for X11 under olwm.
@@ -555,9 +559,15 @@ All in on owm (Don, 6 December 2026). What it has and lacks:
   clone: the pies from the file, Workspace, Programs with More, Command Tool from it
   (`$OPENWINHOME` expanded), a pie at the corner, Exit's notice, and Reload after a line typed
   into a jet added a ninth item (More took its place).
-- Self: under owm `desktop open` makes a tab, "Self N", and no window (above, "Where Self
-  stands"); under olwm it works. To find: what Self's window asks for (`xprop`, `xwininfo`) and
-  where owm's `MapRequest` and `ConfigureRequest` drop it.
+- The workstation has its own `owm.ps` (`news-workstation/owm.ps`, which `build.sh home`
+  installs): 1.15 from `PieMenus/Misc`, committed unchanged first, so each fix is a diff of its
+  own. Tabs on and the empty `AutoSticky`, which the build used to patch in with `sed`.
+- Self, fixed (above, "Where Self stands"): its window hints a size of 0 by 0, and owm's
+  `preferredsize` made it 2 by 2. Checked on a clone: the desktop opens framed and stays up.
+  Testing it taught one thing about the session: a program `.xinitrc` starts with `&` before
+  `exec jet -C` is the console jet's child, and when it ends the jet takes it for its shell and
+  quits, which ends the session (the server, killed in an ioctl, says `osi_setkeyboardtranslation():
+  ioctl(KIOCSLED): [errno=4, Interrupted system call]`). Start such things as `(cmd &)`.
 - Rooms and a virtual desktop: `PieMenus/Misc/vwm.ps`, Sun's "Virtual Window Manager
   Prototype" (SCCS 1.9, 11 October 1991), has both: `ClassVirtualCanvas`, a desktop bigger
   than the screen with a `VirtualWindowPane` that shows all of it, and rooms (`room_list`,

@@ -13,8 +13,11 @@
 
 /Debug false def
 
-%/UseTabs? true def
-/UseTabs? false def
+/UseTabs? true def
+
+% Sticky windows come from vwm.ps, which sets AutoSticky; without it every X window with a
+% WM_CLASS stops the event manager on an undefined AutoSticky.
+ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if
 
 UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
     /FavoritePopupWindow {ClassTabPopupWindow} def
@@ -206,8 +209,9 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 		    /value exch def
 		    value 0 getcard32 8 and 0 ne {
 			value 3 getcard32 2 add value 4 getcard32 2 add
-			dup 32000 gt 1 index 0 lt or 
-			2 index 32000 gt or 2 index 0 lt or {
+			% A size of 0 (Self 4's ui2 asks for 0 by 0) is no size.
+			dup 32000 gt 1 index 3 lt or 
+			2 index 32000 gt or 2 index 3 lt or {
 			    pop pop /size self send
 			} if
 		    } { 

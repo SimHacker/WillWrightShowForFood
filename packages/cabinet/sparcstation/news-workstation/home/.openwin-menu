@@ -62,7 +62,7 @@
 	"Raster Rap"		exec /usr/openwin/demo/rap
 "NeWS" END
 
-"Self"		exec /usr/local/bin/self
+"Self"		exec /usr/openwin/demo/jet -r 24 -c 80 /usr/local/bin/self
 
 "NeMACS"	exec /usr/local/bin/emacs
 

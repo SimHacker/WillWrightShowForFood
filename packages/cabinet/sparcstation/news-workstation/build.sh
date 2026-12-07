@@ -14,7 +14,7 @@
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
 #   build.sh home      onto the system work image again: root's and don's startup files, the
-#                      root menu (rootmenu.ps, which reads .openwin-menu), the host
+#                      root menu (rootmenu.ps, which reads .openwin-menu), owm.ps, the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
 #                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
@@ -62,6 +62,9 @@ home() {
 		$U put "$SYS" "$HERE/home/$f" "/home/don/$f" --uid 100 --gid 10 --mode $mode
 	done
 	$U put "$SYS" "$HERE/rootmenu.ps" /usr/local/news/rootmenu.ps --gid 10 --mode 444
+	# The Open Window Manager with TNT 3.0.2 tab windows, which .xinitrc starts instead of olwm:
+	# PieMenus/Misc/owm.ps 1.15 (91/10/11), fixed and extended here.
+	$U put "$SYS" "$HERE/owm.ps" /usr/local/news/owm.ps --gid 10 --mode 555
 
 	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
 	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
@@ -132,15 +135,6 @@ system() {
 	grep -q 'sd1h /src' "$T/rc.local" || printf '%s\n' '#' '# The source disk, when SCSI target 1 is there.' \
 		'mount /dev/sd1h /src > /dev/null 2>&1 && echo "/src mounted"' >> "$T/rc.local"
 	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
-
-	# The Open Window Manager with TNT 3.0.2 tab windows, which .xinitrc starts instead of olwm.
-	# Its sticky windows come from vwm.ps, which sets AutoSticky; alone, every X window with a
-	# WM_CLASS stops its event manager on an undefined AutoSticky, so it gets vwm.ps's empty one.
-	sed -e 's|^/UseTabs? false def|/UseTabs? true def\
-ClassWindow /AutoSticky known not { ClassWindow /AutoSticky [] put } if|' "$G/PieMenus/Misc/owm.ps" > "$T/owm.ps"
-	grep -q '^/UseTabs? true def' "$T/owm.ps"
-	grep -q '^ClassWindow /AutoSticky known not' "$T/owm.ps"
-	$U put "$SYS" "$T/owm.ps" /usr/local/news/owm.ps --gid 10 --mode 555
 
 	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
