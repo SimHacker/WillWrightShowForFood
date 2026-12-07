@@ -1,0 +1,8 @@
+say:
+  text: Hello! I am Mouther. Pleased to meet you.
+  rest: M
+  ms: 120
+  aloud: true
+  letters: { a: AY, e: EE, i: EE, y: EE, o: OH, u: UH, w: OO, q: OO, r: R, s: S, z: S, c: S, x: S, j: S, t: S, d: S, n: S, k: S, g: S, h: UH, f: F, v: F, l: L, m: M, b: M, p: M }
+  pairs: { th: L, oo: OO, ee: EE, ea: EE, sh: S, ch: S, ow: OH, ou: OO, ay: AY, ai: AY, er: R, ph: F }
+listen: { rest: M, ring: [OO, R, OH, UH, L, AY, EE, F, S] }

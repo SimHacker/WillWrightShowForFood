@@ -207,4 +207,20 @@
 		font-size: 1rem;
 		margin: 1rem 0 0.4rem;
 	}
+	.body :global(a[target='_blank']) {
+		border-bottom: 1px solid var(--ink, #000);
+		text-decoration: none;
+	}
+	.body :global(pre) {
+		margin: 0 0 0.7rem;
+		padding: 0.45rem 0.6rem;
+		border: 1px solid var(--ink, #000);
+		overflow: auto;
+		font-size: 0.85rem;
+		line-height: 1.4;
+	}
+	.body :global(code) {
+		font-family: ui-monospace, ui-sans-serif, monospace;
+		font-size: 0.92em;
+	}
 </style>

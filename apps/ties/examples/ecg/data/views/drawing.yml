@@ -1,0 +1,14 @@
+zones: [[reading, comparing, debugging, overview]]
+strokes:
+  - { path: [article0, article1, article2, article3], fill: "#ffd23f" }
+  - { path: [source0, source1, source2, source3], fill: "#b8e0a8" }
+  - { path: [memory0, memory1, memory2, memory3], fill: "#f4a7b9" }
+  - { path: [map0, map1, map2, map3], fill: "#8ecae6" }
+decor:
+  - { line: [0, 0, 160, 0] }
+  - { line: [160, 0, 160, 100] }
+  - { line: [160, 100, 0, 100] }
+  - { line: [0, 100, 0, 0] }
+handles: dots
+ghosts: none
+view: [-6, -6, 172, 112]

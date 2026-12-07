@@ -43,6 +43,72 @@ function tiesLinks(md) {
 
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false }).use(tiesLinks);
 
+// A link out of the article opens beside it. The demo stays put; the code and the data
+// open in a new tab, which is where you go to read them and change them.
+md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+	const token = tokens[idx];
+	const href = token.attrGet('href') ?? '';
+	if (/^https?:/i.test(href)) {
+		token.attrSet('target', '_blank');
+		token.attrSet('rel', 'noopener');
+	}
+	return self.renderToken(tokens, idx, options);
+};
+
+/**
+ * Demo data, split out of the articles so a face is a file you can open on its own.
+ * An ```ecg fence lists them under `include:`; the pieces merge in order. Arrays
+ * concatenate (examples, zones), objects merge, and keys written in the fence win.
+ */
+const ecgData = import.meta.glob('../../examples/ecg/data/**/*.yml', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+const ecgDataByPath = new Map(
+	Object.entries(ecgData).map(([key, raw]) => {
+		const at = key.indexOf('examples/ecg/');
+		return [at >= 0 ? key.slice(at + 'examples/ecg/'.length) : key, raw];
+	})
+);
+
+function mergeSpec(base, extra) {
+	const out = { ...base };
+	for (const [key, value] of Object.entries(extra ?? {})) {
+		const prev = out[key];
+		if (Array.isArray(value) && Array.isArray(prev)) out[key] = [...prev, ...value];
+		else if (
+			value &&
+			typeof value === 'object' &&
+			!Array.isArray(value) &&
+			prev &&
+			typeof prev === 'object' &&
+			!Array.isArray(prev)
+		) {
+			out[key] = mergeSpec(prev, value);
+		} else out[key] = value;
+	}
+	return out;
+}
+
+function withIncludes(spec) {
+	const includes = spec?.include;
+	if (!includes) return spec;
+	const list = Array.isArray(includes) ? includes : [includes];
+	let merged = {};
+	for (const path of list) {
+		const raw = ecgDataByPath.get(String(path));
+		if (raw == null) return { ...spec, error: `missing data file ${path}` };
+		try {
+			merged = mergeSpec(merged, parseYaml(raw) ?? {});
+		} catch {
+			return { ...spec, error: `data file ${path} is not valid YAML` };
+		}
+	}
+	const { include, ...rest } = spec;
+	return mergeSpec(merged, rest);
+}
+
 // GitHub highlights the first word. `yaml target` is YAML to GH and a target to us.
 // Bare `target` / `transclude` still parse — the converter still emits those.
 const FENCE_BLOCK = /^```(?:yaml[ \t]+)?(target|transclude|cabinet|youtube|page|ecg)\b[^\n]*\r?\n([\s\S]*?)\r?\n?```$/m;
@@ -109,6 +175,7 @@ export function parseArticle(body, dbId) {
 		} catch {
 			spec = { error: m[2] };
 		}
+		if (m[1] === 'ecg' && !spec.error) spec = withIncludes(spec);
 		segments.push({ kind: m[1], spec });
 		rest = rest.slice(m.index + m[0].length);
 	}

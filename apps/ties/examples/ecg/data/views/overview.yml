@@ -1,0 +1,23 @@
+examples:
+  - id: overview
+    points:
+      # article
+      article0: [1.5, 51.5]
+      article1: [78.5, 51.5]
+      article2: [78.5, 98.5]
+      article3: [1.5, 98.5]
+      # source
+      source0: [1.5, 1.5]
+      source1: [78.5, 1.5]
+      source2: [78.5, 48.5]
+      source3: [1.5, 48.5]
+      # memory
+      memory0: [81.5, 1.5]
+      memory1: [158.5, 1.5]
+      memory2: [158.5, 48.5]
+      memory3: [81.5, 48.5]
+      # map
+      map0: [81.5, 51.5]
+      map1: [158.5, 51.5]
+      map2: [158.5, 98.5]
+      map3: [81.5, 98.5]

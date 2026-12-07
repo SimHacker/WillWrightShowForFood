@@ -117,6 +117,14 @@
 	});
 	const warnings = $derived(problem ? [] : lead.warnings);
 
+	// The files this demo was built from. They open on GitHub, next to the running picture.
+	const DATA = 'https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg/';
+	const sources = $derived(
+		(Array.isArray(spec?.include) ? spec.include : [])
+			.filter((p) => typeof p === 'string')
+			.map((p) => ({ href: DATA + p, label: p.replace(/^data\//, '') }))
+	);
+
 	const initialFeel = () => ({ ...FEEL, ...(spec?.feel ?? {}) });
 	let feel = $state(initialFeel());
 	const shownKnobs = $derived(
@@ -1559,6 +1567,13 @@
 			</div>
 		</div>
 	{/if}
+	{#if sources.length}
+		<p class="sources">
+			{#each sources as s (s.href)}
+				<a href={s.href} target="_blank" rel="noopener">{s.label}</a>
+			{/each}
+		</p>
+	{/if}
 </figure>
 
 <style>
@@ -1957,5 +1972,18 @@
 	.readout {
 		min-height: 1.5em;
 		margin: 0.4em 0;
+	}
+	.sources {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 0.8rem;
+		margin: 0.5rem 0 0;
+		font-family: ui-monospace, monospace;
+		font-size: 0.8rem;
+	}
+	.sources a {
+		color: inherit;
+		border-bottom: 1px solid var(--ink);
+		text-decoration: none;
 	}
 </style>

@@ -1,0 +1,22 @@
+zones:
+  - [neutral, smile, wink]
+  - [neutral, wink, skeptical]
+  - [neutral, skeptical, surprise]
+  - [neutral, surprise, kiss]
+  - [neutral, kiss, sad]
+  - [neutral, sad, angry]
+strokes:
+  - [bl1, bl2, bl3]
+  - [br1, br2, br3]
+  - { path: [el_o, el_u1, el_u2, el_i, el_l2, el_l1], closed: true }
+  - { path: [er_i, er_u1, er_u2, er_o, er_l2, er_l1], closed: true }
+  - { path: [pl1, pl2, pl3, pl4], fill: "#222" }
+  - { path: [pr1, pr2, pr3, pr4], fill: "#222" }
+  - { path: [ml, mu1, mu2, mu3, mr, md3, md2, md1], closed: true, fill: "#b5485d", width: 2 }
+decor:
+  - { circle: [0, 0, 40], fill: "#f6d6b8" }
+  - { line: [0, 6, -3, -8] }
+  - { line: [-3, -8, 2, -9] }
+handles: dots
+ghosts: none
+view: [-46, -46, 92, 92]

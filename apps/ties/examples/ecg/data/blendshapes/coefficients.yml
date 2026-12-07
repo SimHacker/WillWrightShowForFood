@@ -1,0 +1,13 @@
+outputs:
+  title: ARKit blendshape coefficients
+  tab: coefficients
+  names: ["jawOpen", "mouthSmileLeft", "mouthSmileRight", "mouthFrownLeft", "mouthFrownRight", "mouthPucker", "browInnerUp", "browOuterUpLeft", "browOuterUpRight", "browDownLeft", "browDownRight", "eyeBlinkLeft", "eyeBlinkRight", "eyeWideLeft", "eyeWideRight"]
+  values:
+    neutral: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    smile: [0, 1, 1, 0, 0, 0, 0, 0.2, 0.2, 0, 0, 0, 0, 0, 0]
+    wink: [0, 0.8, 0.3, 0, 0, 0, 0, 0, 0, 0.3, 0, 1, 0, 0, 0]
+    skeptical: [0, 0, 0.4, 0.3, 0, 0, 0, 0, 1, 0.7, 0, 0, 0, 0, 0]
+    surprise: [0.7, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+    kiss: [0, 0, 0, 0, 0, 1, 0.3, 0, 0, 0, 0, 0.6, 0.6, 0, 0]
+    sad: [0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0.25, 0.25, 0, 0]
+    angry: [0, 0, 0, 0.6, 0.6, 0, 0, 0, 0, 1, 1, 0, 0, 0.4, 0.4]

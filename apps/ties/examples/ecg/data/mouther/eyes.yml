@@ -1,0 +1,24 @@
+eyes:
+  examples:
+    - { id: ahead, points: [[-19, 13], [19, 13]] }
+    - { id: left, points: [[-23.8, 13], [14.2, 13]] }
+    - { id: right, points: [[-14.2, 13], [23.8, 13]] }
+    - { id: up, points: [[-19, 17.8], [19, 17.8]] }
+    - { id: down, points: [[-19, 8.2], [19, 8.2]] }
+    - { id: cross, points: [[-14.2, 13], [14.2, 13]] }
+    - { id: wall, points: [[-23.8, 13], [23.8, 13]] }
+  zones:
+    - [ahead, left, up, cross]
+    - [ahead, left, up, wall]
+    - [ahead, up, right, cross]
+    - [ahead, up, right, wall]
+    - [ahead, right, down, cross]
+    - [ahead, right, down, wall]
+    - [ahead, down, left, cross]
+    - [ahead, down, left, wall]
+  start: ahead
+  centers: [[-19, 13], [19, 13]]
+  reach: 4.8
+  far: 80
+  near: 10
+  pupil: { r: 4.5, fill: "#000000" }

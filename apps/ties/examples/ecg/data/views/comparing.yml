@@ -1,0 +1,23 @@
+examples:
+  - id: comparing
+    points:
+      # article
+      article0: [1.5, 1.5]
+      article1: [78.5, 1.5]
+      article2: [78.5, 98.5]
+      article3: [1.5, 98.5]
+      # source
+      source0: [81.5, 1.5]
+      source1: [158.5, 1.5]
+      source2: [158.5, 98.5]
+      source3: [81.5, 98.5]
+      # memory
+      memory0: [160.0, 0.0]
+      memory1: [160.0, 0.0]
+      memory2: [160.0, 0.0]
+      memory3: [160.0, 0.0]
+      # map
+      map0: [160.0, 100.0]
+      map1: [160.0, 100.0]
+      map2: [160.0, 100.0]
+      map3: [160.0, 100.0]

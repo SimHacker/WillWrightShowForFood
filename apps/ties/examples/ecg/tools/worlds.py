@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write three ECG articles that take the engine out of 2D cartoons:
+"""Write three ECG articles, and the data files each demo is made of.
 
-    articles/turning-a-head.md    3D points seen through a fixed camera; drag the nose
-    articles/blendshapes.md       an ARKit-named rig; the weights blend coefficients
-    articles/arranging-views.md   window layouts as examples; drag a corner
+    articles/turning-a-head.md      data/head/        one pose per file
+    articles/blendshapes.md         data/blendshapes/ one expression per file, plus coefficients
+    articles/arranging-views.md     data/views/       one layout per file
 
     python3 apps/ties/examples/ecg/tools/worlds.py
 
-Every example is generated from a few numbers here, so change them and run this again.
+The article only lists the files. Change a number here and run this again.
 """
 
 import json
@@ -15,6 +15,24 @@ import math
 from pathlib import Path
 
 ARTICLES = Path(__file__).resolve().parent.parent / "articles"
+DATA = ARTICLES.parent / "data"
+BLOB = "https://github.com/SimHacker/WillWrightShowForFood/blob/main"
+SRC = f"{BLOB}/packages/ecg/src"
+TOOL = f"{BLOB}/apps/ties/examples/ecg/tools/worlds.py"
+DATA_URL = f"{BLOB}/apps/ties/examples/ecg/data"
+
+
+def save(rel, text):
+    path = DATA / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text if text.endswith("\n") else text + "\n")
+    return f"data/{rel}"
+
+
+def include_fence(title, rels):
+    lines = ["```ecg", f"title: {title}", "include:"]
+    lines += [f"  - {rel}" for rel in rels]
+    return "\n".join(lines) + "\n```"
 
 
 def num(v):
@@ -94,19 +112,26 @@ def turned(p, yaw, pitch):
     return (x, y)  # a camera straight down the z axis: drop depth
 
 
-def head_fence():
+def head_files():
     order, index = [], {}
     for name, pts in HEAD.items():
         index[name] = list(range(len(order), len(order) + len(pts)))
         order.extend(pts)
-    examples = [
-        {"id": i, "label": label, "points": [turned(p, yaw, pitch) for p in order]} for i, label, yaw, pitch in TURNS
-    ]
+    rels = []
+    for i, label, yaw, pitch in TURNS:
+        lines = ["examples:", f"  - id: {i}"]
+        if label:
+            lines.append(f"    label: {flow(label)}")
+        lines.append("    points:")
+        for name, pts in HEAD.items():
+            lines.append(f"      # {name}")
+            for p in pts:
+                x, y = turned(p, yaw, pitch)
+                lines.append(f"      - {flow([num(x), num(y)])}")
+        rels.append(save(f"head/{i}.yml", "\n".join(lines)))
     tip = index["nose"][1]
     n = index["nose"]
-    lines = ["title: A head you turn by the nose", "examples:"]
-    lines += examples_yaml(examples)
-    lines += [
+    drawing = [
         "zones:",
         "  - [ahead, left, up]",
         "  - [ahead, up, right]",
@@ -116,10 +141,10 @@ def head_fence():
         "strokes:",
     ]
     for name, style in HEAD_STROKES:
-        lines.append(f"  - {flow({'path': index[name], **style})}")
-    lines.append(f"  - {flow({'path': [n[0], n[1], n[2]], 'width': 2})}")
-    lines.append(f"  - {flow({'path': [n[1], n[3]], 'width': 2})}")
-    lines += [
+        drawing.append(f"  - {flow({'path': index[name], **style})}")
+    drawing.append(f"  - {flow({'path': [n[0], n[1], n[2]], 'width': 2})}")
+    drawing.append(f"  - {flow({'path': [n[1], n[3]], 'width': 2})}")
+    drawing += [
         "decor:",
         f"  - {{ circle: [0, 0, {R}] }}",
         "  - { line: [-15, -37, -17, -58] }",
@@ -129,7 +154,12 @@ def head_fence():
         "ghosts: none",
         "view: [-62, -62, 124, 124]",
     ]
-    return "```ecg\n" + "\n".join(lines) + "\n```"
+    rels.append(save("head/drawing.yml", "\n".join(drawing)))
+    return rels
+
+
+def head_fence():
+    return include_fence("A head you turn by the nose", head_files())
 
 
 HEAD_ARTICLE = """---
@@ -141,17 +171,20 @@ synonyms:
 definition: "A wireframe head drawn from 3D points, posed five ways: ahead, left, right, up, down. Grab the nose and turn it."
 ---
 
-Nothing in ECG is 2D. An example is a list of numbers, and here each one is a head: points on a sphere, turned in three dimensions, then seen through a camera. Five poses: ahead, turned left, turned right, looking up, looking down.
-
-The camera is fixed and looks straight on, so a point's place on the screen is a linear function of where it is in 3D. Blending 3D poses and then projecting gives the same picture as projecting and then blending, which means the engine can solve on the screen and the head moves in 3D.
-
-Grab the tip of the nose and steer. Up and to the right is a blend of three poses, ahead, up and right, and the map shows you which triangle you're in.
+Grab the tip of the nose.
 
 {fence}
 
-Turn it all the way and watch the eyes: they get a little closer to the middle than a real turn would put them. That's the linearized configuration map from ~Tumbling~ again: blended poses cut across the chord of a rotation instead of following the arc. Add poses at 25° and the chords get shorter. A real character uses the same trick with poses of a skeleton, and a renderer draws the mesh the skeleton carries.
+Five poses, one file each, so you can look at a turn on its own. The comments in the file name the parts: midline, equator, eyes, brows, nose, mouth.
 
-The head comes from `examples/ecg/tools/worlds.py`.
+- [ahead.yml]({data}/head/ahead.yml), [left.yml]({data}/head/left.yml), [up.yml]({data}/head/up.yml), [right.yml]({data}/head/right.yml), [down.yml]({data}/head/down.yml)
+- [drawing.yml]({data}/head/drawing.yml) — which points connect, and which four triangles of poses you can be in
+
+[worlds.py]({tool}) puts the points on a sphere and turns them. The camera looks straight on, so a screen point is a linear function of the 3D point. Blending the poses and then projecting is the same picture as projecting and then blending, which is why [drive]({src}/drive.ts) can run on the flat points and the head still turns.
+
+Up and to the right is the triangle ahead–up–right. The map says which triangle you are in.
+
+Turn it all the way and watch the eyes. They sit a little closer together than a real turn would put them. [register]({src}/transforms.ts) places each pose once when you enter a zone, then the blend is a straight line, so a corner cuts across the chord of the arc. Same shrink as the rolling box in ~Tumbling~. Poses at 25° would make the chords shorter.
 """
 
 
@@ -255,16 +288,38 @@ def rigged(coefficients):
     return pts
 
 
+PARTS = {
+    "bl": "brow, left",
+    "br": "brow, right",
+    "el": "eye, left",
+    "er": "eye, right",
+    "pl": "pupil, left",
+    "pr": "pupil, right",
+    "m": "mouth",
+}
+
+
+def expression_text(i, pts):
+    lines = ["examples:", f"  - id: {i}", "    points:"]
+    prev = None
+    for k, (x, y) in pts.items():
+        tag = "m" if k[0] == "m" else k[:2]
+        if tag != prev:
+            lines.append(f"      # {PARTS[tag]}")
+            prev = tag
+        lines.append(f"      {k}: {flow([num(x), num(y)])}")
+    return "\n".join(lines)
+
+
 def blend_fence():
     names = list(RIG)
-    examples = [{"id": "neutral", "points": rigged({})}] + [{"id": i, "points": rigged(c)} for i, c in EXPRESSIONS]
+    examples = [("neutral", rigged({}))] + [(i, rigged(c)) for i, c in EXPRESSIONS]
+    rels = [save(f"blendshapes/{i}.yml", expression_text(i, pts)) for i, pts in examples]
     ring = [i for i, _ in EXPRESSIONS]
-    lines = ["title: Seven faces, fifteen coefficients", "examples:"]
-    lines += examples_yaml(examples)
-    lines.append("zones:")
+    drawing = ["zones:"]
     for a, b in zip(ring, ring[1:]):  # a fan, not a closed ring, so the map lies flat
-        lines.append(f"  - [neutral, {a}, {b}]")
-    lines += [
+        drawing.append(f"  - [neutral, {a}, {b}]")
+    drawing += [
         "strokes:",
         "  - [bl1, bl2, bl3]",
         "  - [br1, br2, br3]",
@@ -280,6 +335,9 @@ def blend_fence():
         "handles: dots",
         "ghosts: none",
         "view: [-46, -46, 92, 92]",
+    ]
+    rels.append(save("blendshapes/drawing.yml", "\n".join(drawing)))
+    coeff = [
         "outputs:",
         "  title: ARKit blendshape coefficients",
         "  tab: coefficients",
@@ -288,8 +346,9 @@ def blend_fence():
         f"    neutral: {flow([0] * len(names))}",
     ]
     for i, c in EXPRESSIONS:
-        lines.append(f"    {i}: {flow([c.get(n, 0) for n in names])}")
-    return "```ecg\n" + "\n".join(lines) + "\n```"
+        coeff.append(f"    {i}: {flow([c.get(n, 0) for n in names])}")
+    rels.append(save("blendshapes/coefficients.yml", "\n".join(coeff)))
+    return include_fence("Seven faces, fifteen coefficients", rels)
 
 
 def coefficient_table():
@@ -307,24 +366,26 @@ synonyms:
   - blend shapes
   - shape keys
   - morph targets
-definition: "A face rigged with fifteen of ARKit's blendshape coefficients. Seven expressions are seven settings of the coefficients. Drag the face and the engine finds the coefficients."
+definition: "A face rigged with fifteen of ARKit's blendshape coefficients. Drag the face. The coefficients are the bars."
 ---
 
-Film and game faces are rigged with **blendshapes**: one sculpted offset of the mesh per muscle-ish movement, mixed by coefficients from 0 to 1. Apple's ARKit face tracking reports 52 of them every frame, with names like `jawOpen`, `mouthSmileLeft` and `eyeBlinkRight`, and tools such as FaceIt for Blender build those 52 on any character's mesh. Blender calls them shape keys, glTF calls them morph targets, three.js calls them morph target influences.
-
-This face is rigged with fifteen of them. Each expression is not a drawing but a setting of the coefficients:
-
-{table}
-
-The rig is linear: the face is the neutral face plus each offset times its coefficient. So blending the expressions' coefficients and then rigging gives exactly the face you get by blending their points. ECG can work on the points you see, and hand the rig the coefficients.
-
-Drag a mouth corner, an eyelid or a brow. The engine finds the blend of expressions that puts it under your finger, and the bars under the weights show the fifteen coefficients that blend works out to: the numbers a game engine or Blender would get.
+Drag a mouth corner, an eyelid, or a brow.
 
 {fence}
 
-That's the inverse of what rigs usually offer. An animator sets coefficients and watches the face; here you pull the face and get coefficients, and the expressions keep the result looking like a face instead of fifteen sliders' worth of possible faces. J.P. Lewis and Ken Anjyo brought this to production blendshapes in *Direct Manipulation Blendshapes* (2010); ECG's complex of expressions adds that the faces you blend are chosen, a few at a time, and you walk between them.
+Each expression is its own file. A point is on its own line, with the part named in a comment: brow, eye, pupil, mouth.
 
-The rig comes from `examples/ecg/tools/worlds.py`.
+- [neutral.yml]({data}/blendshapes/neutral.yml) and then [smile.yml]({data}/blendshapes/smile.yml), [wink.yml]({data}/blendshapes/wink.yml), [skeptical.yml]({data}/blendshapes/skeptical.yml), [surprise.yml]({data}/blendshapes/surprise.yml), [kiss.yml]({data}/blendshapes/kiss.yml), [sad.yml]({data}/blendshapes/sad.yml), [angry.yml]({data}/blendshapes/angry.yml)
+- [coefficients.yml]({data}/blendshapes/coefficients.yml) — the fifteen numbers each face is supposed to produce. The bars under the weights are these, blended.
+- [drawing.yml]({data}/blendshapes/drawing.yml) — the strokes, and which faces share a triangle
+
+{table}
+
+A film face is a neutral mesh plus one sculpted offset per control, mixed by a coefficient from 0 to 1. These fifteen names are some of Apple's ARKit set. Blender calls the same thing shape keys. The rig is linear: neutral, plus each offset times its coefficient. Blending the coefficients and then moving the mesh gives the same picture as blending the points, so [drive]({src}/drive.ts) can do both with one set of weights.
+
+[tugOnce]({src}/tug.ts) is the other direction. You pull the face. The coefficients come out. J.P. Lewis and Ken Anjyo did this for production rigs in *Direct Manipulation Blendshapes* (2010). The zones, in [complex.ts]({src}/complex.ts), are which of these faces may blend. A smile and an angry face are not in one triangle, so you walk from one to the other through neutral.
+
+[worlds.py]({tool}) builds the points from the neutral face plus the offsets.
 """
 
 
@@ -355,18 +416,18 @@ def corners(name, rect, hidden):
 
 
 def views_fence():
-    examples = []
+    rels = []
     for layout, rects in LAYOUTS.items():
-        pts = {}
+        lines = ["examples:", f"  - id: {layout}", "    points:"]
         for name, _, hidden in WINDOWS:
-            pts |= corners(name, rects.get(name), hidden)
-        examples.append({"id": layout, "points": pts})
-    lines = ["title: Four windows, four layouts", "examples:"]
-    lines += examples_yaml(examples)
-    lines += [f"zones: [[{', '.join(LAYOUTS)}]]", "strokes:"]
+            lines.append(f"      # {name}")
+            for key, (x, y) in corners(name, rects.get(name), hidden).items():
+                lines.append(f"      {key}: {flow([num(x), num(y)])}")
+        rels.append(save(f"views/{layout}.yml", "\n".join(lines)))
+    drawing = [f"zones: [[{', '.join(LAYOUTS)}]]", "strokes:"]
     for name, color, _ in WINDOWS:
-        lines.append(f"  - {{ path: [{name}0, {name}1, {name}2, {name}3], fill: \"{color}\" }}")
-    lines += [
+        drawing.append(f"  - {{ path: [{name}0, {name}1, {name}2, {name}3], fill: \"{color}\" }}")
+    drawing += [
         "decor:",
         f"  - {{ line: [0, 0, {SCREEN_W}, 0] }}",
         f"  - {{ line: [{SCREEN_W}, 0, {SCREEN_W}, {SCREEN_H}] }}",
@@ -376,7 +437,8 @@ def views_fence():
         "ghosts: none",
         f"view: [-6, -6, {SCREEN_W + 12}, {SCREEN_H + 12}]",
     ]
-    return "```ecg\n" + "\n".join(lines) + "\n```"
+    rels.append(save("views/drawing.yml", "\n".join(drawing)))
+    return include_fence("Four windows, four layouts", rels)
 
 
 VIEWS_ARTICLE = """---
@@ -389,17 +451,21 @@ synonyms:
 definition: "Four windows on a screen, saved in four layouts: reading, comparing, debugging, overview. Drag a window's corner and the whole screen moves toward the layouts that make that window that size."
 ---
 
-A layout of windows is a list of numbers too: each window's corners. Save a few layouts you like and they're examples, and the arrangement on the screen is a blend of them.
-
-Four windows: the yellow **article**, the green **source**, the pink **memory** and the blue **map**. Four layouts: **reading** (the article big, source and map beside it), **comparing** (article and source side by side), **debugging** (source, memory and map) and **overview** (all four tiled). A layout that hides a window shrinks it to a point at the edge of the screen, so blending toward that layout shrinks it away.
-
-Grab a corner of a window and drag it. The engine finds the blend of layouts that makes that window that size, and every other window follows the layouts it's heading for. Four layouts glued into one tetrahedron: the map shows it from three sides.
+Grab a corner of a window.
 
 {fence}
 
-Nothing here is about windows. The same numbers could be a camera's position and zoom over a map, the panels open in an emulator, or the scroll position of each article: the views you saved are the examples, and pinching, scrolling or resizing drags you between them. The design for doing this to the whole HyperTIES reader, with "views you were heading toward" to finish a move with one click, is [VIEW-BLENDING.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/VIEW-BLENDING.md).
+Four windows: yellow article, green source, pink memory, blue map. Four layouts, one file each. A window a layout hides is four copies of one point on the edge of the screen, so blending toward that layout shrinks it away.
 
-The layouts come from `examples/ecg/tools/worlds.py`.
+- [reading.yml]({data}/views/reading.yml) — article big, source and map beside it
+- [comparing.yml]({data}/views/comparing.yml) — article and source side by side
+- [debugging.yml]({data}/views/debugging.yml) — source, memory, and map
+- [overview.yml]({data}/views/overview.yml) — all four tiled
+- [drawing.yml]({data}/views/drawing.yml) — the colors, and the one tetrahedron that holds all four
+
+[walk]({src}/walk.ts) finds the blend of layouts that puts the corner you grabbed where your cursor is. The other windows move because they were in those layouts. The map shows the tetrahedron from three sides.
+
+The same lists of numbers can be a camera over a map, or which panels are open, or how far each article is scrolled. [VIEW-BLENDING.md]({blob}/packages/ecg/VIEW-BLENDING.md) is that design for this reader. [worlds.py]({tool}) is where these four layouts are written.
 """
 
 
@@ -410,7 +476,14 @@ def main():
         ("arranging-views.md", VIEWS_ARTICLE, views_fence),
     ):
         out = ARTICLES / name
-        out.write_text(article.replace("{fence}", fence()))
+        text = (
+            article.replace("{fence}", fence())
+            .replace("{data}", DATA_URL)
+            .replace("{src}", SRC)
+            .replace("{tool}", TOOL)
+            .replace("{blob}", BLOB)
+        )
+        out.write_text(text)
         print(f"wrote {out}")
 
 

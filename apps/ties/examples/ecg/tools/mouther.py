@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Write articles/mouther.md: a stand-in Mouther face, ten mouth shapes from a few numbers each.
+"""Write articles/mouther.md and data/mouther/*.yml: a stand-in Mouther face.
+
+The numbers are one file per piece (mouths, faces, map, drawing, speech, eyes)
+so each can be opened on its own. The article's ecg block only lists them.
 
 The cartoons are original, drawn from parameters, not traced from Golan Levin's. Edit SHAPES
 and run this again to restyle the face:
@@ -134,25 +137,48 @@ def pair(p):
     return f"[{round(p[0], 2):g}, {round(p[1], 2):g}]"
 
 
-def fence():
-    lines = ["```ecg", "title: Mouther, after Golan Levin (1995)", "examples:"]
+DATA = Path(__file__).resolve().parent.parent / "data" / "mouther"
+BLOB = "https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg/data/mouther"
+PY = "https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg/tools/mouther.py"
+WALK = "https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/walk.ts"
+
+
+def example_lines(name, pts):
+    lines = [f"  - id: {name}", "    points:"]
+    for p in pts:
+        lines.append(f"      - {pair(p)}")
+    return lines
+
+
+def write_piece(name, lines):
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / name).write_text("\n".join(lines) + "\n")
+    return f"data/mouther/{name}"
+
+
+def pieces():
     shapes = {**SHAPES, **EXPRESSIONS}
-    for name in ["M"] + RING + FACES:
-        pts = ", ".join(pair(p) for p in mouth(**shapes[name]))
-        lines.append(f"  - id: {name}")
-        lines.append(f"    points: [{pts}]")
-    lines.append("zones:")
+    sounds = [
+        "# Ten mouth shapes. Same 20 points in every one:",
+        "# 0-7 lips, 8-11 tongue, 12-15 upper teeth, 16-19 brows.",
+        "examples:",
+    ]
+    for name in ["M"] + RING:
+        sounds += example_lines(name, mouth(**shapes[name]))
+    faces = ["# Twelve expressions, the same 20 points as the mouths.", "examples:"]
+    for name in FACES:
+        faces += example_lines(name, mouth(**shapes[name]))
+    zones = ["zones:"]
     for ring in (RING, FACES):
         for a, b in zip(ring, ring[1:] + ring[:1]):
-            lines.append(f"  - [M, {a}, {b}]")
-    lines.append("layout:")
-    lines.append("  M: [0, 0]")
+            zones.append(f"  - [M, {a}, {b}]")
+    zones += ["layout:", "  M: [0, 0]"]
     for ring in (RING, FACES):
         for i, name in enumerate(ring):
             a = math.pi / 2 - 2 * math.pi * i / len(ring)
-            lines.append(f"  {name}: [{math.cos(a):.3f}, {math.sin(a):.3f}]")
-    lines += [
-        "start: M",
+            zones.append(f"  {name}: [{math.cos(a):.3f}, {math.sin(a):.3f}]")
+    zones.append("start: M")
+    drawing = [
         "strokes:",
         '  - { path: [0, 1, 2, 3, 4, 5, 6, 7], fill: "#5b0e2d", stroke: false }',
         '  - { path: [8, 9, 10, 11], fill: "#ff6f91", stroke: false }',
@@ -166,12 +192,14 @@ def fence():
         '  - { circle: [34, -14, 8], fill: "#ff9eb5", color: "none" }',
         '  - { circle: [-19, 13, 10], fill: "#ffffff", width: 3 }',
         '  - { circle: [19, 13, 10], fill: "#ffffff", width: 3 }',
-        "view: [-60, -58, 120, 120]",  # the face circle with 8 units all round
+        "view: [-60, -58, 120, 120]",
         "map: { size: 230, pages: down }",
         "poses:",
         *[f"  - [{', '.join(row)}]" for row in POSES],
         "ghosts: none",
         "handles: dots",
+    ]
+    speech = [
         "say:",
         "  text: Hello! I am Mouther. Pleased to meet you.",
         "  rest: M",
@@ -180,9 +208,22 @@ def fence():
         "  letters: { " + ", ".join(f"{k}: {v}" for k, v in LETTERS.items()) + " }",
         "  pairs: { " + ", ".join(f"{k}: {v}" for k, v in PAIRS.items()) + " }",
         "listen: { rest: M, ring: [" + ", ".join(RING) + "] }",
-        *eyes(),
-        "```",
     ]
+    files = {
+        "sounds.yml": sounds,
+        "faces.yml": faces,
+        "map.yml": zones,
+        "drawing.yml": drawing,
+        "speech.yml": speech,
+        "eyes.yml": eyes(),
+    }
+    return [write_piece(name, lines) for name, lines in files.items()]
+
+
+def fence():
+    lines = ["```ecg", "title: Mouther, after Golan Levin (1995)", "include:"]
+    lines += [f"  - {path}" for path in pieces()]
+    lines.append("```")
     return "\n".join(lines)
 
 
@@ -194,30 +235,36 @@ synonyms:
 definition: "A talking cartoon face with ten mouth shapes and twelve expressions, after Golan Levin's Mouther (1995). It says what you type, listens to your voice, pulls faces, and you can grab its lips and pull."
 ---
 
-Golan Levin's **Mouther** (Interval Research, 1995, with Malcolm Slaney and Tom Ngo) listened to your voice and drove a cartoon face through the sounds you made, in real time. The face was built with Tom Ngo's Embedded Constraint Graphics: ten drawings of a mouth, and an engine that blends between them.
-
-This face has ten mouths, M, OO, R, OH, UH, L, AY, EE, F and S, each a few numbers (how wide, how open, how round, how much teeth and tongue) turned into twenty points.
-
-Four ways to move it, all moving the same weights:
-
-- **Pull a face.** Smile, grin, laugh, smirk, sad, cry, angry, disgust, surprise, kiss, raspberry, yawn. Each is one more drawing of the same twenty points. From any mouth it eases back through M and out to the face.
-- **Say.** Type something and press Say. It speaks, and the mouth follows the letters, re-syncing on every word.
-- **Listen.** Press Listen and talk. Loudness opens the mouth; how bright the sound is picks the shape, dark OO and R to bright EE and S. Your voice drags the dot on the map.
-- **Pull.** Grab the lips, teeth or brows and drag. The engine finds the blend of mouths that puts the point under your finger, and switches between them as you go. Or drag the dot on the map, or one weight bar.
+Golan Levin's **Mouther** (Interval Research, 1995, with Malcolm Slaney and Tom Ngo) listened to you and moved a cartoon face. This one does too. Type something and press Say, press Listen and talk, or grab a lip.
 
 {fence}
 
-The map is the face's state space. M, lips pressed, is in the middle; the nine sounds sit around it, dark to bright, and every triangle of M and two neighbours is a zone. A point in a triangle is a blend of three mouths. The twelve faces make a second fan around the same M. Both fans can't lie flat in one picture, so the faces get their own page, glued to the sounds at M: when the state is at rest, the dot shows on both pages, and you can grab it on either. Driving (Say, Listen) and tugging (Pull) are two ways of moving that one point.
+Under the face, the file names are the pieces. Open one.
 
-How that works, one idea at a time, is the rest of this story, starting from ~Two Pictures~.
+- [sounds.yml]({blob}/sounds.yml) — ten mouths. M, then OO, R, OH, UH, L, AY, EE, F, S, dark to bright. Each mouth is the same twenty points: lips, tongue, teeth, brows.
+- [faces.yml]({blob}/faces.yml) — twelve more drawings of those points: smile, grin, laugh, surprise, yawn, kiss, raspberry, smirk, disgust, angry, cry, sad.
+- [map.yml]({blob}/map.yml) — which three are allowed to blend. Every triangle includes M.
+- [drawing.yml]({blob}/drawing.yml) — which points are lips, which are brows, the colors.
+- [speech.yml]({blob}/speech.yml) — letters to mouths. `th` is L, `ee` is EE.
+- [eyes.yml]({blob}/eyes.yml) — where the pupils sit.
 
-The mouths come from `examples/ecg/tools/mouther.py`; change a number and run it to restyle the face.
+[mouther.py]({py}) turns a few numbers per mouth (how wide, how open, how round) into those points. Change one and run it again.
+
+M, lips pressed, sits in the middle of the map. The sounds ring around it. The faces are a second page of the same map, glued on at M, because both rings will not lie flat in one picture. When the face is at rest the dot shows on both pages, and you can grab it on either. Say, Listen, and a drag all move that one dot. Loudness opens the mouth. How bright the sound is picks the shape.
+
+The function under your finger is [walk]({walk}). How it gets from two pictures to this face starts at ~Two Pictures~.
 """
 
 
 def main():
     out = Path(__file__).resolve().parent.parent / "articles" / "mouther.md"
-    out.write_text(ARTICLE.replace("{fence}", fence()))
+    text = (
+        ARTICLE.replace("{fence}", fence())
+        .replace("{blob}", BLOB)
+        .replace("{py}", PY)
+        .replace("{walk}", WALK)
+    )
+    out.write_text(text)
     print(f"wrote {out}")
 
 
