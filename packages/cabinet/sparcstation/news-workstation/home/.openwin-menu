@@ -53,6 +53,7 @@
 		"Mona Eyes"		exec /usr/openwin/bin/psh /usr/local/news/eyes/monaeyes
 		"XEyes"			exec /usr/openwin/demo/xeyes
 	"Eyes" END
+	"Framed XCalc"		exec /usr/openwin/bin/xcalc -name Framed
 	"PSIBER"		exec /usr/local/bin/psiber
 	"Clock"			exec /usr/openwin/demo/newsclock
 	"Fonts"			exec /usr/openwin/demo/fontview

@@ -615,7 +615,9 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 		gsave
 		/can exch def
 		/frame exch def
-		/framebufferof frame send setcanvas
+		/framebufferof frame send
+		dup /FramedInside known { dup Upright } if
+		setcanvas
 		
 		can /config_width known 
 		can /config_height known or
@@ -713,6 +715,19 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 	} def
     classend store % ClassX11BaseWindow
     ClassX11BaseWindow
+} def
+
+% A frame for a window inside a window (FrameInside): no tab, which would sit beside it.
+/ClassX11InsideWindow {
+    /ClassX11InsideWindow [ ClassX11ManagerMixin ClassBaseWindow ] []
+    classbegin
+	/Footer? false def
+	
+	/QuitFromUser { % ctl => -
+	    pop /KillClient /Center /client self send pop send
+	} def
+    classend store % ClassX11InsideWindow
+    ClassX11InsideWindow
 } def
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -849,6 +864,7 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 		ClassX11BaseWindow
 	    }
 	} case
+	/framebufferof can send /FramedInside known { pop ClassX11InsideWindow } if
     end
 } def
 
@@ -981,9 +997,13 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 } def
 
 /WrapAllWindows {
+    FrameBuffers { WrapChildren } forall
+} def
+
+/WrapChildren { % fr => -
     1 dict begin
-	FrameBuffers {
-	    /fr exch def
+	/fr exch def
+	fr /TopChild get null ne {
 	    [ 
 		fr /TopChild get
 		{
@@ -1011,11 +1031,71 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 			/preferredsize Windows XID get send /reshape Windows XID get send
 			/map currentdict send
 			currentdict /DoMap Windows XID get send
+			currentdict FrameInside
 		    } if
 		end
 	    } forall 
-	} forall
+	} if
     end
+} def
+
+% Framed windows inside a window, from the 1991 owm's easter egg for XCalc, whose Athena layout
+% rounds its buttons a little further apart each resize: in a client whose name or WM_NAME
+% begins with "Framed" (xcalc -name Framed), owm frames each window in its first child, as on a
+% screen, to move, resize, close and zoom one by one.
+/Framed? { % can property => bool
+    GetProp {
+	(Framed) anchorsearch { pop pop true } { pop false } ifelse
+    } {
+	false
+    } ifelse
+} def
+
+/FrameInside { % can => -
+    dup /WM_CLASS Framed? 1 index /WM_NAME Framed? or {
+	dup /TopChild get dup null eq {
+	    pop pop
+	} {
+	    dup /FramedInside known {
+		pop pop
+	    } {
+		FrameChildren
+		% Twice the size, for the frames: the client lays its windows out again, and
+		% owm gets each move as a ConfigureRequest from inside.
+		Windows exch /XID get 2 copy known {
+		    get 3 dict begin
+			/f exch def
+			gsave f /Parent get setcanvas
+			/size f send /h exch def /w exch def
+			/location f send h sub w 2 mul h 2 mul /reshape f send
+			grestore
+		    end
+		} {
+		    pop pop
+		} ifelse
+	    } ifelse
+	} ifelse
+    } {
+	pop
+    } ifelse
+} def
+
+% An X window's canvas has the device's coordinates, y down; the frames in it draw y up, as on a
+% screen. Its client resizes it, so this is done again before each ConfigureRequest from inside.
+/Upright { % can => -
+    dup false getbbox 4 1 roll pop pop pop
+    [1 0 0 -1 0 7 -1 roll] /Matrix exch put
+} def
+
+/FrameChildren { % can => -
+    /new ClassXClientCanvas send
+    dup /FramedInside true put
+    dup Upright
+    dup /Framebuffer 1 index soften put % framebufferof looks for Framebuffer up the Parents
+    dup /SubstructureRedirect EventManager put
+    dup /Eventmask 16#00180000 put
+    WMInterests /Canvas get 1 index soften dup put
+    WrapChildren
 } def
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1342,6 +1422,7 @@ dictbegin
 			    
 			    /map can send
 			    can /DoMap Windows Action get send
+			    can FrameInside
 			} if
 		    } {
 			can /Mapped true put

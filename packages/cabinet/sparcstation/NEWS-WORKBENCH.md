@@ -594,9 +594,20 @@ All in on owm (Don, 6 December 2026). What it has and lacks:
   in a window of its own: move, resize, close to an icon, zoom a digit to the calculator's size.
   It was for the Athena layout, which rescales the button grid in floating point and rounds it,
   so XCalc drifts apart with each resize. Don's comments on the code are in the thread. As it
-  stands it only catches an XCalc that is up before owm starts, and owm starts first here; for
-  the workstation it would be done at any time, from a pie item ("Frame XCalc's Buttons"), with
-  `/usr/openwin/bin/xcalc` (on the disk) launched by it. Not built.
+  stood it only caught an XCalc up before owm started, and owm starts first here.
+- Framed XCalc, built in the workstation's `owm.ps`: a client whose name (`WM_CLASS`) or
+  `WM_NAME` begins with "Framed" gets each window in its first child framed when it maps
+  (`FrameInside`), whenever that is; the NeWS pie's "Framed XCalc" is `xcalc -name Framed`.
+  (`-title` does not take: XCalc names itself "Calculator".) Then owm doubles the client's frame,
+  XCalc's form lays the buttons out again, and each move reaches owm as a `ConfigureRequest`
+  from inside. What it took: plain frames inside (`ClassX11InsideWindow`; a tab frame keeps 106
+  pixels for its tab, so the button sat outside the calculator), and a y-up `/Matrix` on the
+  form (`Upright`): an X window's canvas has the device's coordinates, y down (a screen's
+  default is `[1 0 0 -1 0 h]`), so the frames were upside down; XCalc resizes the form, so
+  owm sets it again before each `ConfigureRequest` from inside. `WrapAllWindows` is now
+  `WrapChildren` over the screens. Checked on a clone: 40 buttons and the display, each in a
+  frame, upright, in XCalc's order; each frame's header covers the bottom of the button above,
+  since a frame adds about 32 pixels to a button 35 high.
 - The archive's [`win/`](https://donhopkins.com/home/archive/NeWS/win/) also has `xwm.ps`, "Tab
   X Windows for TNT" (1991): `ClassXPieWindow`, X windows put in TNT pie menu windows, driven
   by `x.ps`, which waits for `MapNotify`. It is not in PieMenus; a smaller, separate try at
