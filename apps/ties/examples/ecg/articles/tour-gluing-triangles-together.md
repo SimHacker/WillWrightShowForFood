@@ -9,4 +9,4 @@ article: "Gluing Triangles Together"
 
 Previous: ~Tour: More Handles Than You Can Satisfy~ · ~Embedded Constraint Graphics~ · Next: ~Tour: A Fork in the Complex~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

@@ -9,4 +9,4 @@ article: "More Examples Than You Need"
 
 Previous: ~Tour: A Triangle of Pictures~ · ~Embedded Constraint Graphics~ · Next: ~Tour: More Handles Than You Can Satisfy~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

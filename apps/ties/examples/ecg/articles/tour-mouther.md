@@ -9,4 +9,4 @@ article: "Mouther"
 
 ~Embedded Constraint Graphics~ · Next: ~Tour: Two Pictures~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

@@ -9,4 +9,4 @@ article: "Arranging Views"
 
 Previous: ~Tour: Blendshapes~ · ~Embedded Constraint Graphics~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

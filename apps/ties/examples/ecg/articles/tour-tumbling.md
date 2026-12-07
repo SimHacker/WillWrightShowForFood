@@ -9,4 +9,4 @@ article: "Tumbling"
 
 Previous: ~Tour: Walking~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Feel~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

@@ -9,4 +9,4 @@ article: "A Fork in the Complex"
 
 Previous: ~Tour: Gluing Triangles Together~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Walking~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

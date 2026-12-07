@@ -205,6 +205,24 @@ package is building have integer coordinates, and the integer sea stays their or
 float dimensions are the extension for a sea whose coordinates are not bus bits: a purpose, a
 person, a graded `isKnown`.
 
+### Dimensions of interpolation
+
+A float dimension is also an axis you can walk. [ECG](../ecg/NAMES.md#the-shape-in-the-words-it-arrived-in)
+fills the [Cartesian product](https://en.wikipedia.org/wiki/Cartesian_product) Korz dispatches
+over: one coordinate from each dimension. (A dot product is the other mathematical product,
+the weighted sum the blend computes later.) Each field of a configuration is one dimension:
+the music engine's skew, echo, octave, loudness. A target is a coordinate a person chose. A
+blend is a point between coordinates. A room is the simplex in which that mix is legal, the
+continuous cousin of a guard. A door is the face two rooms share. A way is a direction through
+several dimensions at once, an adverb in the sense of Rose, Cohen and Bodenheimer. A dimension
+a room never varies is don't-care: the blend leaves that axis alone, as an unmentioned guard
+does.
+
+The bus dance reaches those fields by hashing panel bits into one integer. The hash is a way to
+copy a coordinate. It is not a dimension. Once the fields are the configuration, the same
+coordinate has both uses. The Apple card's soft switch holds the byte, which is the bucket. The
+engine's field is the float that byte stands for. A slot guards the byte. A push moves the float.
+
 ### Specificity
 
 Guard A is at least as specific as B (A ≤ B) when A's set is contained in B's on every dimension. A

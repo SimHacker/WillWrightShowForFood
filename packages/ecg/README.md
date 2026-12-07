@@ -51,6 +51,7 @@ something else**. Every piece is built for that:
 | [REFERENCES.md](REFERENCES.md) | Papers and prior/related work, every citation checked |
 | [VIEW-BLENDING.md](VIEW-BLENDING.md) | Blending saved views of windows, panels and cameras: resize to move through views, targets to keep going, and finding views to add near where you are |
 | [GLANCE.yml](GLANCE.yml) | One-screen summary |
+| [NAMES.md](NAMES.md) | What to call it: ECG stays Tom's module name; toward, ways, rooms, doors |
 
 ## Related docs in this repo and its siblings
 

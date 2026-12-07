@@ -27,8 +27,17 @@ what's reusable here — don't leave genius on a dead branch.
 | [`sunos-bar/`](sunos-bar/README.md) | SunOS bar (`@wwsff/sunos-bar`) — reads SunOS 4 bar archives from raw 1/4-inch Sun tape dumps; compress(1) decoding; reads past damaged blocks. Tested on a 1992 Turing Institute tape |
 | [`sunos-ufs/`](sunos-ufs/README.md) | SunOS UFS (`@wwsff/sunos-ufs`) — reads, writes and checks SunOS 4 disk images (Sun label, 4.3BSD-Tahoe UFS) in Node or a browser, over images or written-sector overlays; installs tars, packs images, moves a saved machine's disk writes into a new image, pushes images to the server. Checked against SunOS's own `fsck` |
 
-Future packages may wrap [MicropolisCore](https://github.com/SimHacker/MicropolisCore) deps
-(`@micropolis/sims-io`, `@micropolis/render-core`, …) as `@wwsff/*` adapters for Repo Show bridges.
+For now the code stays in the repos it is already in. ECG and the music engine
+(`@wwsff/cabinet`, export `./dance`) are here. Ties imports both. VitaMoo is in
+[MicropolisCore](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo), and a
+demo that needs the picture embeds [vitamoo.space](https://vitamoo.space). The blend is the
+seam between them: weights and a configuration.
+
+The plan, on hold: a new monorepo for the MIT-licensed reusable modules, with some apps in it
+too. Packages and apps of every language live there together. An app big enough for its own
+audience gets its own repo. The GPL Micropolis code stays in MicropolisCore. VitaMoo is Don's,
+so he can relicense it less restrictively and bring it out with the other reusable work.
+Nothing moves until that repo exists.
 
 Python packages can live here too (`packages/foo/pyproject.toml`) when we add them.
 

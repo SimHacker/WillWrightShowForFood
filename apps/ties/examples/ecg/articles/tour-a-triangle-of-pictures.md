@@ -9,4 +9,4 @@ article: "A Triangle of Pictures"
 
 Previous: ~Tour: Two Pictures~ · ~Embedded Constraint Graphics~ · Next: ~Tour: More Examples Than You Need~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

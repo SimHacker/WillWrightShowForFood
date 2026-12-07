@@ -9,4 +9,4 @@ article: "Two Pictures"
 
 Previous: ~Tour: Mouther~ · ~Embedded Constraint Graphics~ · Next: ~Tour: A Triangle of Pictures~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

@@ -9,4 +9,4 @@ article: "Turning a Head"
 
 Previous: ~Tour: Motion, Skeleton, Skin~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Blendshapes~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

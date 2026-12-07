@@ -9,4 +9,4 @@ article: "Color"
 
 Previous: ~Tour: Feel~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Motion, Skeleton, Skin~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

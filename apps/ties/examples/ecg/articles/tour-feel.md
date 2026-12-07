@@ -9,4 +9,4 @@ article: "Feel"
 
 Previous: ~Tour: Tumbling~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Color~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

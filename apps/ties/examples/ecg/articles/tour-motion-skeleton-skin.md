@@ -9,4 +9,4 @@ article: "Motion, Skeleton, Skin"
 
 Previous: ~Tour: Color~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Turning a Head~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

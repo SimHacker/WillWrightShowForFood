@@ -9,4 +9,4 @@ article: "Blendshapes"
 
 Previous: ~Tour: Turning a Head~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Arranging Views~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

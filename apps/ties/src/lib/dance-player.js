@@ -44,13 +44,10 @@ export class DancePlayer {
 		if (this.#master && this.#ctx) this.#master.gain.setTargetAtTime(MASTER * this.#volume, this.#ctx.currentTime, 0.05);
 	}
 
-	/** Open the audio. Call it from a click or key: browsers start sound only then. */
+	/** Open the audio. Call it from a click or key: browsers start sound only then. Resolves once the context is running. */
 	start() {
-		if (this.#ctx) {
-			if (this.#ctx.state === 'suspended') this.#ctx.resume();
-			return;
-		}
-		if (typeof AudioContext === 'undefined') return;
+		if (this.#ctx) return this.#ctx.state === 'suspended' ? this.#ctx.resume() : Promise.resolve();
+		if (typeof AudioContext === 'undefined') return Promise.resolve();
 		const ctx = new AudioContext();
 		hushWhenHidden(ctx);
 		const limit = ctx.createDynamicsCompressor();
@@ -64,6 +61,7 @@ export class DancePlayer {
 		this.#ctx = ctx;
 		this.#master = master;
 		this.#duck = duck;
+		return ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
 	}
 
 	stop() {

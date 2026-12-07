@@ -26,6 +26,11 @@
 	 *     ghosts: all | zone | none         faint examples behind the drawing
 	 *     layout: { A: [0, 0], ... }        where examples sit in the complex view
 	 *     record: true                      record and play buttons
+ *     hear:                             play these blended heights as the dance; stopped until Play
+ *       riff: sunny
+ *       load: 0.55
+ *       fields:
+ *         skew: { point: skew, mul: 0.025 }     engine value is the point's y, times mul, plus add
  *     outputs: { title, names: [...], values: { A: [...] } }
  *       numbers each example carries besides its points (blendshape coefficients, say),
  *       blended by the same weights and shown as bars
@@ -34,7 +39,10 @@
 	 * walk). Every number the solver uses is on screen. Several fingers drag several points.
 	 * Shift-click pins a point where it is; arrow keys nudge a focused point.
 	 */
+	import { onDestroy, untrack } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
+	import { Dance, ENO_TRACKS, PDP7_VOICES, STYLE_IDS } from '@wwsff/cabinet/dance';
+	import { DancePlayer, sixteenth } from './dance-player.js';
 	import {
 		coast,
 		configurationOf,
@@ -405,7 +413,7 @@
 	 * Driving, not tugging: ease the weights to a target in some zone. Elsewhere in the complex,
 	 * ease to the face each zone shares with the next, cross it, and go on.
 	 */
-	function driveTo(goal, to, done) {
+	function driveTo(goal, to, done, ms = 250) {
 		stop();
 		stopListening();
 		result = null;
@@ -416,7 +424,7 @@
 			return done?.();
 		}
 		const hop = (i) => {
-			if (i === path.length - 1) return ease(to, done, path.length > 1 ? 250 : 350);
+			if (i === path.length - 1) return ease(to, done, ms);
 			const face = zones[path[i]].filter((v) => zones[path[i + 1]].includes(v));
 			const on = (w) => face.reduce((t, v) => t + Math.max(0, w[v]), 0);
 			const from = on(ecg.weights) > 1e-6 ? ecg.weights : on(to) > 1e-6 ? to : null;
@@ -427,7 +435,7 @@
 					enterZone(path[i + 1], face);
 					hop(i + 1);
 				},
-				250
+				ms
 			);
 		};
 		hop(0);
@@ -448,12 +456,195 @@
 
 	function reset() {
 		stop();
+		if (spec?.hear) {
+			tunes = (spec.examples ?? []).map((ex) => tuneFromExample(ex));
+			tunes.forEach((tune, k) => {
+				for (const key of Object.keys(spec.hear.fields ?? {})) paintTunePoint(k, key, tune[key]);
+			});
+		}
 		ecg = startState(lead.model, lead.start);
 		feel = initialFeel();
 		pins = [];
 		marks = [];
 		result = null;
 	}
+
+	// The band. A target's tune is the music engine's configuration. The line between
+	// targets is a separate, smaller place: one dimension for two targets. Stopped until Play.
+	const TUNE_NUMS = [
+		{ key: 'skew', label: 'skew', min: 0, max: 0.5, step: 0.01, title: 'Delays the off-beats, up to half a sixteenth' },
+		{ key: 'shift', label: 'shift', min: 0, max: 16, step: 1, title: 'Turns the drum pattern by this many steps' },
+		{ key: 'echo', label: 'echo', min: 0, max: 12, step: 1, title: 'Repeats the machine notes this many sixteenths later, from the other side' },
+		{ key: 'turn', label: 'turn', min: 0, max: 4, step: 1, title: 'Hands each machine voice the next instrument round' },
+		{ key: 'loudness', label: 'loudness', min: 0, max: 1, step: 0.01, title: 'How loud the whole dance is' },
+		{ key: 'tempo', label: 'tempo', min: 40, max: 200, step: 1, title: 'Beats a minute' },
+		{ key: 'depth', label: 'depth', min: 0, max: 1, step: 0.01, title: 'How far the harmony reaches down' }
+	];
+	const TUNE_BOOLS = [
+		{ key: 'ratchet', label: 'ratchet', title: 'Doubles the machine note at the half' },
+		{ key: 'octave', label: 'octave', title: 'Lifts every other beat by an octave' },
+		{ key: 'mirror', label: 'mirror', title: 'Swaps left and right' }
+	];
+	const RIFFS = ['sunny', 'techno', 'industrial', 'walk', 'none'];
+	const TUNE_KNOBS = TUNE_NUMS.length + TUNE_BOOLS.length + 2 + ENO_TRACKS.length + 1;
+
+	function blankTune() {
+		return {
+			skew: 0,
+			shift: 0,
+			gate: 0xffff,
+			echo: 0,
+			turn: 0,
+			loudness: 0.5,
+			tempo: 108,
+			depth: 0,
+			ratchet: false,
+			octave: false,
+			mirror: false,
+			style: 'straight',
+			riff: spec?.hear?.riff ?? 'sunny',
+			tracks: ENO_TRACKS.map(() => false)
+		};
+	}
+
+	function tuneFromExample(ex) {
+		const tune = blankTune();
+		const given = ex?.tune;
+		if (given && typeof given === 'object') {
+			for (const field of [...TUNE_NUMS, ...TUNE_BOOLS]) if (given[field.key] !== undefined) tune[field.key] = given[field.key];
+			if (given.gate !== undefined) tune.gate = given.gate;
+			if (given.style) tune.style = given.style;
+			if (given.riff) tune.riff = given.riff;
+			if (Array.isArray(given.tracks)) tune.tracks = ENO_TRACKS.map((_, i) => Boolean(given.tracks[i]));
+			return tune;
+		}
+		for (const [key, field] of Object.entries(spec?.hear?.fields ?? {})) {
+			const pair = ex?.points?.[field.point ?? key];
+			if (!Array.isArray(pair)) continue;
+			tune[key] = pair[1] * (field.mul ?? 1) + (field.add ?? 0);
+		}
+		return tune;
+	}
+
+	let tunes = $state(untrack(() => (spec?.hear ? (spec.examples ?? []).map((ex) => tuneFromExample(ex)) : [])));
+	let tunesPainted = false;
+
+	function paintTunePoint(k, key, value) {
+		const field = spec?.hear?.fields?.[key];
+		const examples = lead?.model?.examples;
+		if (!field || !examples?.[k]) return;
+		const i = lead.pointNames.indexOf(field.point ?? key);
+		if (i < 0) return;
+		examples[k][2 * i + 1] = (Number(value) - (field.add ?? 0)) / (field.mul || 1);
+	}
+
+	function setTune(k, key, value) {
+		tunes[k][key] = value;
+		paintTunePoint(k, key, value);
+		ecg = { ...ecg };
+	}
+
+	function setTrack(k, i, on) {
+		tunes[k].tracks[i] = on;
+	}
+
+	$effect(() => {
+		if (tunesPainted || !spec?.hear || problem || !lead?.model) return;
+		tunesPainted = true;
+		tunes.forEach((tune, k) => {
+			for (const key of Object.keys(spec.hear.fields ?? {})) paintTunePoint(k, key, tune[key]);
+		});
+	});
+
+	let hearing = $state(false);
+	/** @type {DancePlayer | null} */
+	let musicPlayer = null;
+	/** @type {Dance | null} */
+	let musicDance = null;
+	let musicBpm = 108;
+	let musicLast = 0;
+	let musicError = $state('');
+
+	function blendedTune() {
+		const weights = ecg.weights;
+		const mix = (key, fallback = 0) => weights.reduce((sum, w, i) => sum + w * Number(tunes[i]?.[key] ?? fallback), 0);
+		const flag = (key) => weights.reduce((sum, w, i) => sum + w * (tunes[i]?.[key] ? 1 : 0), 0) >= 0.5;
+		let top = 0;
+		weights.forEach((w, i) => {
+			if (w > weights[top]) top = i;
+		});
+		const here = tunes[top] ?? blankTune();
+		const tracks = ENO_TRACKS.map((_, i) => weights.reduce((sum, w, k) => sum + w * (tunes[k]?.tracks?.[i] ? 1 : 0), 0) >= 0.5);
+		return { mix, flag, here, tracks };
+	}
+
+	function applyMusic() {
+		if (!musicDance || !musicPlayer || !tunes.length) return;
+		const { mix, flag, here, tracks } = blendedTune();
+		musicDance.twist = {
+			skew: mix('skew'),
+			shift: Math.round(mix('shift')),
+			gate: Math.round(mix('gate', 0xffff)),
+			echo: Math.round(mix('echo')),
+			ratchet: flag('ratchet'),
+			octave: flag('octave'),
+			turn: Math.round(mix('turn')),
+			mirror: flag('mirror')
+		};
+		musicDance.depth = Math.max(0, Math.min(1, mix('depth')));
+		if (STYLE_IDS.includes(here.style)) musicDance.style = here.style;
+		musicDance.riff = here.riff && here.riff !== 'none' ? here.riff : null;
+		musicDance.loops = tracks.reduce((bits, on, i) => bits | (on ? 1 << i : 0), 0);
+		musicPlayer.volume = Math.max(0, Math.min(1, mix('loudness', 0.5)));
+		musicBpm = Math.max(40, Math.min(220, mix('tempo', 108)));
+	}
+
+	function pumpMusic(now = performance.now()) {
+		if (!musicDance || !musicPlayer) return;
+		applyMusic();
+		const ms = sixteenth(musicBpm);
+		if (now - musicLast < ms) return;
+		musicLast = now - Math.min(ms, (now - musicLast) % ms);
+		musicPlayer.play(musicDance.beat({ cpu: [{ key: 0o100, weight: 4 }] }, spec?.hear?.load ?? 0.55), ms);
+	}
+
+	async function startMusic() {
+		if (hearing || problem) return;
+		musicError = '';
+		hearing = true;
+		musicPlayer = new DancePlayer();
+		musicDance = new Dance(PDP7_VOICES);
+		musicDance.riff = spec?.hear?.riff ?? 'sunny';
+		musicLast = 0;
+		try {
+			await musicPlayer.start();
+			pumpMusic();
+		} catch (e) {
+			musicError = e instanceof Error ? e.message : String(e);
+			stopMusic();
+		}
+	}
+
+	function stopMusic() {
+		hearing = false;
+		musicPlayer?.stop();
+		musicPlayer = null;
+		musicDance = null;
+	}
+
+	$effect(() => {
+		if (!hearing) return;
+		const timer = setInterval(() => {
+			try {
+				pumpMusic();
+			} catch (e) {
+				musicError = e instanceof Error ? e.message : String(e);
+				stopMusic();
+			}
+		}, 40);
+		return () => clearInterval(timer);
+	});
+	onDestroy(stopMusic);
 
 	function toggleRecord() {
 		stop();
@@ -997,6 +1188,13 @@
 		return face;
 	}
 
+	function slideBlend(toward) {
+		const t = Math.max(0, Math.min(1, toward));
+		const face = pullFace(1);
+		if (face) pullTo(1, face, t);
+		else ecg = { ...ecg, weights: [1 - t, t] };
+	}
+
 	function pullTo(k, face, value) {
 		const w = pullWeight(face, k, value);
 		ecg = { ...ecg, weights: w };
@@ -1201,6 +1399,61 @@
 			</div>
 		{/each}
 	</div>
+{/snippet}
+
+{#snippet tuneCard(k)}
+	{@const tune = tunes[k]}
+	{@const w = Math.max(0, Math.min(1, ecg.weights[k] ?? 0))}
+	<fieldset class="tune" style:--w={w}>
+		<legend>{label(k)} <span class="pct">{Math.round(w * 100)}%</span></legend>
+		<div class="tune-meter" aria-hidden="true"><span style:width="{w * 100}%"></span></div>
+		{#each TUNE_NUMS as field (field.key)}
+			<label class="tune-row" title={field.title}>
+				<span>{field.label}</span>
+				<input
+					type="range"
+					min={field.min}
+					max={field.max}
+					step={field.step}
+					value={tune[field.key]}
+					oninput={(e) => setTune(k, field.key, Number(e.currentTarget.value))}
+				/>
+				<span class="num">{field.step >= 1 ? Math.round(Number(tune[field.key])) : Number(tune[field.key]).toFixed(2)}</span>
+			</label>
+		{/each}
+		<label class="tune-row" title="Which sixteenths the machine voices play. 65535 is every one.">
+			<span>gate</span>
+			<input type="number" min="0" max="65535" step="1" value={tune.gate} oninput={(e) => setTune(k, 'gate', Number(e.currentTarget.value))} />
+		</label>
+		<div class="tune-flags">
+			{#each TUNE_BOOLS as field (field.key)}
+				<label title={field.title}>
+					<input type="checkbox" checked={tune[field.key]} onchange={(e) => setTune(k, field.key, e.currentTarget.checked)} />
+					{field.label}
+				</label>
+			{/each}
+		</div>
+		<label class="tune-row">
+			<span>style</span>
+			<select value={tune.style} onchange={(e) => setTune(k, 'style', e.currentTarget.value)}>
+				{#each STYLE_IDS as id (id)}<option value={id}>{id}</option>{/each}
+			</select>
+		</label>
+		<label class="tune-row">
+			<span>riff</span>
+			<select value={tune.riff} onchange={(e) => setTune(k, 'riff', e.currentTarget.value)}>
+				{#each RIFFS as id (id)}<option value={id}>{id}</option>{/each}
+			</select>
+		</label>
+		<div class="tune-flags">
+			{#each ENO_TRACKS as track, i (track.id)}
+				<label title={track.description}>
+					<input type="checkbox" checked={tune.tracks[i]} onchange={(e) => setTrack(k, i, e.currentTarget.checked)} />
+					{track.name}
+				</label>
+			{/each}
+		</div>
+	</fieldset>
 {/snippet}
 
 <figure class="ecg">
@@ -1412,7 +1665,7 @@
 					{:else}The state in {shape(0)}{tetra ? ', seen down three axes' : n > 3 ? ', flattened' : ''}.{/if}
 				</p>
 				{/if}
-				{#if shows('weights')}
+				{#if shows('weights') && !(spec?.hear && n === 2)}
 
 				<table class="weights">
 					<tbody>
@@ -1557,6 +1810,16 @@
 					{#if problemNote}<p class="warning">{problemNote}</p>{/if}
 				{/if}
 				<p class="buttons footer">
+					{#if musicError}<span class="warning">{musicError}</span>{/if}
+					{#if spec?.hear && !problem}
+						<button
+							type="button"
+							class={{ on: hearing }}
+							aria-pressed={hearing}
+							aria-label={hearing ? 'Stop the music' : 'Play the music'}
+							onclick={() => (hearing ? stopMusic() : startMusic())}>{hearing ? '■ Stop' : '▶ Play'}</button
+						>
+					{/if}
 					<button type="button" onclick={reset}>Reset</button>
 					{#if spec?.record}
 						<button type="button" class={{ on: recording }} onclick={toggleRecord}>{recording ? '■ Stop' : '● Record'}</button>
@@ -1566,6 +1829,29 @@
 				</div>
 			</div>
 		</div>
+		{#if spec?.hear && tunes.length >= 2 && n === 2}
+			<div class="band">
+				<div class="blend-names">
+					<span style:--w={Math.max(0, ecg.weights[0] ?? 0)}>{label(0)}</span>
+					<span style:--w={Math.max(0, ecg.weights[1] ?? 0)}>{label(1)}</span>
+				</div>
+				<input
+					class="blend-slider"
+					type="range"
+					min="0"
+					max="1"
+					step="0.001"
+					value={ecg.weights[1] ?? 0}
+					aria-label="From {label(0)} toward {label(1)}"
+					aria-valuemin="0"
+					aria-valuemax="1"
+					aria-valuenow={Number((ecg.weights[1] ?? 0).toFixed(3))}
+					oninput={(e) => slideBlend(Number(e.currentTarget.value))}
+				/>
+				{@render tuneCard(0)}
+				{@render tuneCard(1)}
+			</div>
+		{/if}
 	{/if}
 	{#if sources.length}
 		<p class="sources">
@@ -1985,5 +2271,98 @@
 		color: inherit;
 		border-bottom: 1px solid var(--ink);
 		text-decoration: none;
+	}
+	.band {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.35em 0.75em;
+		margin-top: 0.85em;
+		align-items: start;
+	}
+	.blend-names,
+	.blend-slider {
+		grid-column: 1 / -1;
+	}
+	.blend-names {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75em;
+	}
+	.blend-names span {
+		--w: 0;
+		font-weight: 700;
+		padding: 0.15em 0.45em;
+		background: color-mix(in srgb, var(--flash) calc(var(--w) * 40%), var(--paper));
+		border-bottom: 3px solid color-mix(in srgb, var(--flash) calc(var(--w) * 100%), transparent);
+	}
+	.blend-names span:last-child {
+		text-align: right;
+	}
+	.blend-slider {
+		width: 100%;
+		margin: 0 0 0.35em;
+		accent-color: var(--flash);
+	}
+	.tune {
+		--w: 0;
+		margin: 0;
+		min-width: 0;
+		padding: 0.45em 0.65em 0.7em;
+		border: 3px solid color-mix(in srgb, var(--flash) calc(var(--w) * 100%), var(--ink) 28%);
+		background: color-mix(in srgb, var(--flash) calc(var(--w) * 24%), var(--paper));
+		box-shadow: inset 0 7px 0 color-mix(in srgb, var(--flash) calc(var(--w) * 100%), transparent);
+	}
+	.tune legend {
+		font-weight: 700;
+		padding: 0 0.3em;
+	}
+	.tune .pct {
+		font-variant-numeric: tabular-nums;
+	}
+	.tune-meter {
+		height: 6px;
+		margin: 0 0 0.45em;
+		background: color-mix(in srgb, var(--ink) 18%, transparent);
+	}
+	.tune-meter span {
+		display: block;
+		height: 100%;
+		background: var(--flash);
+	}
+	.tune-row {
+		display: grid;
+		grid-template-columns: 5.2em 1fr 3em;
+		gap: 0.35em;
+		align-items: center;
+		margin: 0.15em 0;
+		font-size: 0.92em;
+	}
+	.tune-row input[type='range'] {
+		width: 100%;
+		accent-color: var(--flash);
+	}
+	.tune-row input[type='number'],
+	.tune-row select {
+		grid-column: 2 / 4;
+		font: inherit;
+		min-width: 0;
+		background: var(--paper);
+		color: var(--ink);
+		border: 1px solid var(--ink);
+	}
+	.tune-row .num {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+	.tune-flags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25em 0.7em;
+		margin: 0.35em 0;
+	}
+	.tune-flags label {
+		display: flex;
+		gap: 0.3em;
+		align-items: center;
 	}
 </style>

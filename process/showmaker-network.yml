@@ -257,6 +257,12 @@ evolving-organism:
     skills: "Protocols → skills/ — MOOLLM skills other organisms compose"
     packages: "Code → packages/ — @wwsff/* shared library for other repos and shows"
     rule: "Extract what's reusable; don't leave genius trapped on a dead branch"
+    held_plan: |
+      On hold. A new monorepo for the MIT-licensed reusable modules, packages and apps of
+      every language together, and a separate repo for an app big enough to want one. The
+      GPL Micropolis code stays in MicropolisCore. VitaMoo is Don's and can be relicensed
+      less restrictively when it moves out with the other reusable work. Until that repo
+      exists, use the repos that already exist. See packages/README.md.
   see: ../packages/README.md
 
 nesting:

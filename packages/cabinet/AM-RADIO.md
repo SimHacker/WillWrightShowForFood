@@ -299,7 +299,11 @@ indirect, and more for EAE. The 340's display-file fetches take memory cycles fr
        up an octave (a tritave in Bohlen-Pierce), the instruments handed round, left and right
        swapped. All off is the plain dance, and the console shows what the switches are doing
        next to the dance controls. Programs that read the switches as controls, DUEL's ships,
-       Spacewar's, change the music as they are played.
+       Spacewar's, change the music as they are played. The hash is a way to copy a
+       configuration out of the bits. The configuration, `Twist` and the knobs around it, is
+       the music engine's state. ECG examples are those numbers, edited directly. An Apple ][
+       card would map the same fields to `$C0n0`–`$C0nF` so Forth and Logo store them with no
+       hash in the path ([NAMES.md](../ecg/NAMES.md#a-music-card-for-the-apple-)).
      - Routines called (`APPLE2_CALLS` in dance.ts): the Apple's documented Monitor and
        Applesoft entry points, each with a sound, checked against the ][+ ROM's bytes. Hits,
        once in a beat the routine was entered: BELL1 ($FBDD) beeps at about 1 kHz like the

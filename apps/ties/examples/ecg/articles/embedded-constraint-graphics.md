@@ -4,12 +4,12 @@ synonyms:
   - "!home"
   - home
   - ecg
-definition: "Tom Ngo's technique from Interval Research (1996): draw a few examples, then drag the drawing itself and let the engine solve for the blend."
+definition: "Tom Ngo's ECG. Push a blend toward a smile, a pose, or a layout. One page, or one step at a time."
 ---
 
-Tom Ngo's **Embedded Constraint Graphics** (Interval Research, 1996, patent US5933150, expired 2016). You draw a few examples of a picture. Then you **drag the picture itself**, and the engine works out which blend of your examples puts the part you're holding under your cursor.
+**ECG** is Tom Ngo's module (Interval Research, 1996). You draw a few targets. Then you push the picture toward one of them. The blend follows your hand.
 
-You never see the machinery in Tom's original. Here every demo shows it beside the drawing: the weights, the map of the state space, the shape of the matrix the solver inverts.
+The words for the pieces — toward, ways, rooms, doors — are in [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md). The patent expired in 2016. Tom wants it used.
 
 The whole idea, in one face:
 
@@ -35,6 +35,8 @@ The same engine, other things:
 - ~Tour: Blendshapes~ — ARKit coefficients out of a dragged face
 - ~Tour: Arranging Views~ — window layouts that follow a resize
 
-All of it on one scrolling page, with how it could live in Godot, Blender, Illustrator, D3 and D2, and what it has in common with how language models blend ideas: ~ECG: The Whole Story~.
+All of it on one scrolling page, including the band and the body: ~Toward~.
+
+Or one step at a time. Next sits at the bottom of each step.
 
 The engine, MIT licensed, with a worked test for every step: [packages/ecg](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg). The history: [Tom Ngo's Embedded Constraint Graphics at Interval](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/tom-ngo-embedded-constraint-graphics-at-interval.md).

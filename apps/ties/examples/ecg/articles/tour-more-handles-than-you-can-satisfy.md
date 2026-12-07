@@ -9,4 +9,4 @@ article: "More Handles Than You Can Satisfy"
 
 Previous: ~Tour: More Examples Than You Need~ · ~Embedded Constraint Graphics~ · Next: ~Tour: Gluing Triangles Together~
 
-All of it on one page: ~ECG: The Whole Story~
+All of it on one page: ~Toward~

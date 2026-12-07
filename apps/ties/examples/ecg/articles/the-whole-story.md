@@ -1,170 +1,219 @@
 ---
-title: "ECG: The Whole Story"
+title: "Toward"
 author: Don Hopkins
 email: don@donhopkins.com
 date: 2026-11-09
 synonyms:
   - the whole story
+  - ECG: The Whole Story
   - ecg on one page
   - play
-definition: "Embedded Constraint Graphics, every demo live on one page: a face that talks, how it works from two pictures up, then the same engine turning heads, rigging blendshapes, arranging windows, and what it has in common with how language models blend ideas. MIT licensed: take it."
+definition: "Tom Ngo's ECG, live. Push a blend toward a smile, a pose, a layout, or a funkier bar. The patent expired in 2016 and Tom wants it used."
 ---
 
-Tom Ngo's **Embedded Constraint Graphics** (Interval Research, 1996, patent US5933150, expired 2016). You draw a few examples of a picture. Then you **drag the picture itself**, and the engine works out which blend of your examples puts the part you're holding under your cursor.
-
-It's direct manipulation for anything you can show by example. You don't hunt for the slider that does what you want; you grab what you want to move and move it. An example is any list of numbers, so the same engine applies to:
-
-- **Facial animation**: drag a mouth corner or an eyelid and the face finds the expression. The expressions can be ARKit blendshape coefficients from a rig built in Blender.
-- **Character animation**: skeleton poses instead of faces. Record a performance as weights over time and play it on another character.
-- **2D and 3D graphics**: cartoon outlines, colors, a 3D head you turn by the nose.
-- **User interfaces**: example layouts of windows, so dragging one window rearranges the rest.
-
-Language models mix ideas the same way, with weights that sum to one.
-
-This page starts with a face that talks, takes it apart one idea at a time, then points the same engine at each of these. The end covers where it could live, and how to take it: the idea is what's free, and the code is one worked example of it.
-
-Every demo is live, and beside each drawing is the machinery Tom's editor kept hidden: the weights, the map of the state space, the shape of the matrix the solver inverts. Drag the drawing, the dot on the map, or a weight bar. Click anywhere on a map to travel there.
-
-## Mouther
+Grab the face and pull.
 
 ```transclude
 article: "Mouther"
 ```
 
-## How it works
+That face is **ECG**, Tom Ngo's module from Interval Research (1996). The letters are his. The patent, [US5933150](https://patents.google.com/patent/US5933150), expired on 6 August 2016. He is glad. He wants people to use it, and to write it again in Unity, Godot, Blender, or C#.
 
-Everything Mouther does, built up from nothing. Each step adds one idea.
+What you just did is a push. The face was a blend of drawings you can name. Your hand moved that blend toward the drawing that has the lip where you put it. **Toward** is the word for the push. **Ways** are the directions: a smile, a brighter vowel, and, once this is a band, faster, deeper, calmer, funkier.
 
-## Two Pictures
+The research name for the push is direct manipulation. The page says toward.
+
+Under the big demos, the file names are the pieces of the data. They open beside this page, and so does the code. The TypeScript is one copy of the module, in [packages/ecg](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg). The words for the pieces, and the plan for the band and the body, are in [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md).
+
+Each step below adds one idea. Play with the drawing. The panel beside it is the diagram: the blend, the map of the rooms, the shape of the matrix the push solves. Then open the file that computes that piece.
+
+## Two targets
 
 ```transclude
 article: "Two Pictures"
 ```
 
-## A Triangle of Pictures
+Two targets, frown and smile. The blend is [mix](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/lerp.ts):
+
+```ts
+function lerp(a: number, b: number, t: number): number {
+  return (1 - t) * a + t * b;
+}
+```
+
+## A room of three
 
 ```transclude
 article: "A Triangle of Pictures"
 ```
 
-## More Examples Than You Need
+Inside the triangle the push lands exactly. Those weights are [barycentric2D](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/barycentric.ts). Past an edge, [tug](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/walls.ts) pins a weight at zero and slides along the wall.
+
+## More targets than the point can name
 
 ```transclude
 article: "More Examples Than You Need"
 ```
 
-## More Handles Than You Can Satisfy
+Four targets, one point on a flat screen. Many blends put it in the same place. [tugOnce](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/tug.ts) picks the one that changes the blend the least. The leftover freedom is wiggle room.
+
+## More handles than one blend can satisfy
 
 ```transclude
 article: "More Handles Than You Can Satisfy"
 ```
 
-## Gluing Triangles Together
+Hold the brows and pull the mouth. The push splits the difference. The sly face is a blend of the four targets, and it is none of them.
+
+## Rooms and doors
 
 ```transclude
 article: "Gluing Triangles Together"
 ```
 
-## A Fork in the Complex
+A frown and a smile in one room is mush. So a room is small, and rooms share doors. Crossing keeps the blend of the shared targets and starts the new one at zero. That is [viaPoint](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/complex.ts). The face does not jump.
+
+## Which room, when several doors fit
 
 ```transclude
 article: "A Fork in the Complex"
 ```
 
-## Walking
+## A phrase that keeps going
 
 ```transclude
 article: "Walking"
 ```
 
-## Tumbling
+One edge carries "a step forward." Walking it backwards undoes the step. That is [register](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/transforms.ts). One time around the loop is one bar, once a body and a band share it.
+
+## A roll, and the chord of a turn
 
 ```transclude
 article: "Tumbling"
 ```
 
-## Feel
+## How the push feels
 
 ```transclude
 article: "Feel"
 ```
 
-## Color
+The patent says what the blend is. [feel.ts](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/feel.ts) is how the push feels under your hand: rubber, clay, puppet.
+
+## Ways that are not points
 
 ```transclude
 article: "Color"
 ```
 
-## Motion, Skeleton, Skin
+Color rides the same blend as the shape. [mixColors](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/color.ts) averages it in OKLab, so the middle stays as light as the ends. A way like "deeper" or "funkier" is the same kind of number.
+
+## One part, two bodies
 
 ```transclude
 article: "Motion, Skeleton, Skin"
 ```
 
-## The same engine, other things
+Tom splits a performance into the **part** (the blend over time), the **body** (one character's targets), and the **drawing**. [record](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/paste.ts) keeps only the blend. The cat plays the person's part because they share the targets' names.
 
-The engine never knows what the numbers mean. It needs two things: examples that are lists of numbers of the same length, and handles whose positions are linear in those numbers. A point of a drawing is two of the numbers. A point seen through a fixed camera is a linear function of three. A rig's mesh is a linear function of its coefficients. Anything like that, you can drag.
+## The same push, other numbers
 
-## Turning a Head
+A target is a list of numbers of one length. A handle is a few of those numbers, or a straight-line function of them. A point on the screen is two. A point through a fixed camera is a straight-line function of three. A rig's mesh is a straight-line function of its coefficients. A bar of music is a handful of ways. [loadModel](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/model.ts) does not know which.
+
+## A head
 
 ```transclude
 article: "Turning a Head"
 ```
 
-## Blendshapes
+## Coefficients out of a pull
 
 ```transclude
 article: "Blendshapes"
 ```
 
-## Bodies
+## A body, and VitaMoo
 
-A body is a skeleton, and a pose is its joint angles. Angles don't blend as freely as points (halfway between 350° and 10° is not 180°), so a body blends poses that are near each other, or blends rotations properly, and then hands the result to the skin. Ken Perlin's Improv drove actors this way, and Improv inspired the character animation system Don Hopkins built for The Sims 1.
+A pose is a target. Joint angles do not blend as freely as points (halfway between 350° and 10° is not 180°), so a body blends poses that sit near each other, and hands the result to the skin. Ken Perlin's Improv drove actors this way. Improv inspired the character animation Don Hopkins wrote for The Sims 1.
 
-ECG adds the drag. Author a few postures, glue them into a complex, and pull a hand: the engine finds the blend of postures that puts the hand there, and the rest of the body comes along the way it did in the postures you drew. Because many blends put the hand in the same place, slow noise among them makes the body breathe while the hand stays put.
+The ladder for a body:
 
-That's how the next character will move: Heinz Lemke at the PDP-7, holding the light pen against the Type 340 display while his program PIXIE tracks it. The pen tip is the handle, a recorded demo is just a path for the tip, and ECG fills in the arm, the lean and the face ([the portrait design](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PORTRAIT.md#ecg-drives-the-body)). His head, hands and body will be built in Blender, the face rigged with FaceIt's ARKit blendshapes, so one engine drives all of it: the expressions from Mouther-style voice and gesture, the hand from the pen, the body from both.
+1. Two poses. Stand, and a step. Push a hand. The rest of the body comes along, because it moved with the hand in the poses you drew. A pose you keep is a skill and a time into it: pick the skill, then the moment. The simple demos hold that pose. They do not play the skill.
+2. A phrase. A few poses in a loop, one time around to a bar. An edge can carry the step forward, the way the inchworm does.
+3. Rooms. A sit and a dance do not belong in one blend. A door between them.
+4. Loops on one bar. Two skills play, and the blend crossfades between them while they stay in time. That is what The Sims does, and it is the dancing crossfade. The arms can be one loop and the rest of the body another. The head can be its own poses. The Sims turned the head with quaternion blending, a path of its own beside the animation engine.
+5. [VitaMoo](https://vitamoo.space) is the body that can play the part. It reads The Sims 1 skeletons, meshes, and animations, and draws them in the browser. The source is in [MicropolisCore `packages/vitamoo`](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo) for now. The stick figures here are a stand-in. The weights are what VitaMoo would play.
 
-## Arranging Views
+Heinz at the PDP-7 is the character this is for. The pen tip is the handle. A recorded demo is a path for the tip. The part fills in the arm, the lean, and the face. The portrait is [PORTRAIT.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PORTRAIT.md#ecg-drives-the-body).
+
+Wiggle room is how he breathes: many blends put the pen in the same place, and a slow drift among them moves the body while the pen stays put.
+
+## A screen
 
 ```transclude
 article: "Arranging Views"
 ```
 
-## How language models blend ideas
+## The band
 
-A large language model does a version of this blend thousands of times for every word it writes.
+The same music engine plays on the [PDP-7](/machine/unix/) while that machine runs. Its state is a configuration: skew, shift, gate, echo, octave, which instrument, loudness, tempo. An example here is one of those configurations. You edit the numbers, and what you hear is what you wrote.
 
-**Attention.** An attention head scores every earlier token, turns the scores into weights with softmax, so every weight is positive and they sum to 1, and outputs the weighted sum of those tokens' value vectors. Those weights are barycentric coordinates. The output is a point in the simplex whose corners are the values, exactly where the dot on a map sits among the examples.
+On the machine, the front panel reaches a configuration by a hash. [`twist`](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/src/dance.ts#L713-L729) folds a switch word into one setting, and flipping one bit jumps every field. Here the numbers are the example. A hash is only a way to copy a setting in, once, and then edit it.
 
-**Mixture of experts.** A router scores every expert, keeps the top two or so, and blends only those. Out of many corners it picks a small simplex to blend in, the way ECG blends three mouths out of twenty-two by choosing a zone.
+Five heights, left to right: skew, shift, echo, loudness, tempo. **Plain** is the dance with the twist fields at rest and a quiet level. **Brighter** is a configuration typed by hand: a little skew, a later shift, a longer echo, louder. Drag any tip. The other four come along, because one blend owns all five. The horizontal position is the same in both, so it stays put.
 
-**Ideas as directions.** Word embeddings did arithmetic early on: in word2vec (Mikolov and colleagues, 2013), *king − man + woman* lands near *queen*. Interpretability work since breaks a model's activations into a sparse sum of learned features, a few active at a time (Anthropic's dictionary learning, 2023–2024), and pushing on one feature steers what the model says: clamp the Golden Gate Bridge feature up and the model brings the bridge into everything (Golden Gate Claude, 2024). The same concept in different languages lights up shared features (*On the Biology of a Large Language Model*, 2025).
+**Play** reads those heights as the engine's own fields and starts the dance. It is stopped until you press it. **Stop** silences it. Drag while it plays and the band follows the blend.
 
-That's the person and the cat from Motion, Skeleton, Skin. Surprise is one state; the person shows it with brows and the cat with ears. A concept is one direction; English and French each give it their own words.
+```ecg
+title: Plain, and brighter
+examples:
+  - id: plain
+    points:
+      skew: [0, 0]
+      shift: [20, 0]
+      echo: [40, 0]
+      loudness: [60, 24]
+      tempo: [80, 36]
+  - id: brighter
+    points:
+      skew: [0, 18]
+      shift: [20, 32]
+      echo: [40, 50]
+      loudness: [60, 68]
+      tempo: [80, 44]
+decor:
+  - { line: [-8, 0, 88, 0] }
+view: [-14, -18, 112, 104]
+ghosts: all
+hear:
+  riff: sunny
+  load: 0.55
+  fields:
+    skew: { point: skew, mul: 0.025 }
+    shift: { point: shift, mul: 0.5 }
+    echo: { point: echo, mul: 0.12 }
+    loudness: { point: loudness, mul: 0.0125 }
+    tempo: { point: tempo, mul: 4, add: -54 }
+```
 
-ECG's move is the inverse problem: here is the output I want, which blend of things you know produces it? Steering and feature attribution ask the same question of a model. The difference is size. ECG's corners are a dozen pictures a person chose, and its space fits on a map you can drag. That makes it a good place to get a feel for what the big ones are doing.
+Each knob is one axis, a [dimension](https://en.wikipedia.org/wiki/Dimension). The menu of combinations, one number from each axis, is a [Cartesian product](https://en.wikipedia.org/wiki/Cartesian_product). That is not a product you sell, and it is not a [dot product](https://en.wikipedia.org/wiki/Dot_product), which multiplies numbers and adds them. One combination is a configuration. A configuration you keep is a target. The weights between targets are the blend. The patch they are allowed to mix in is a [simplex](https://en.wikipedia.org/wiki/Simplex), and the page calls it a room. The names, and where each one comes from, are in [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md#the-shape-in-the-words-it-arrived-in).
 
-## Where it could live
+The line you drag is one dimension: how far you are from plain toward brighter. The configuration those two ends carry has more knobs than that line has directions. Moving along the line mixes the knobs. It does not add a new one.
 
-The forward half of ECG, blending examples by weights, is already built into the tools people use:
+## Same shape of blend, much larger
 
-- **Godot**'s `AnimationNodeBlendSpace2D` triangulates its animation samples and blends inside a triangle by barycentric weights. Its zones are ECG's zones.
-- **Blender** mixes shape keys by value and drives them from bones and expressions; FaceIt builds ARKit's 52 on any face.
-- **Illustrator**'s Blend tool makes in-between steps from one shape to another.
-- **D3** interpolates between states of a chart; **D2** lays out the same diagram several ways.
-- **Games** blend animation clips, cameras and character-creator morphs.
-- **User interfaces** blend layouts, zoom levels and menus.
+An attention head turns scores into weights that are positive and sum to 1, and outputs the weighted sum. That is a blend. Its targets are the tokens' values. A mixture of experts picks a small room out of many and blends inside it, the way Mouther blends three mouths out of twenty-two by choosing a room.
 
-What's missing in all of them is the other half: grab the result and say where it should go. A Godot blend space you steer by dragging the character's hand. A Blender add-on where you pull a vertex on a FaceIt head and the expression shape keys follow. An Illustrator blend of five drawings you reshape by dragging the in-between. A D3 or D2 diagram whose saved layouts you move between by dragging one node. Window layouts that follow a resize, as in Arranging Views.
+Word embeddings did arithmetic early: in word2vec (Mikolov and colleagues, 2013), *king − man + woman* lands near *queen*. Later work treats a direction through a model as a feature you can push. Clamp one feature and the model's answers lean that way.
 
-## Take it
+The person and the cat already showed this at a size you can drag. Surprise is one blend. The person plays it with brows, the cat with ears. A way is one direction. Two bodies give it two drawings.
 
-What's free is a way of looking at things: a few examples make a space you can move through, and the thing you see is the control. You don't need this code to use it.
+ECG's targets are a dozen a person chose. The map fits on the page. That is a good size at which to feel the push.
 
-The code is one worked example, and worked examples are what other implementations interpolate from, whether a person writes them or a language model does. Give a model this page and the package and it treats them the way ECG treats examples: as points to blend toward a version in GDScript, Blender Python, C#, or whatever you use.
+## Write it where you work
 
-The engine is [packages/ecg](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg): TypeScript, MIT licensed, no runtime dependencies, with a worked test for every idea on this page. Copy it into your project. Tom's patent expired in 2016, so the technique is free to use too.
+[drive](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/drive.ts) plays a blend. Godot's `AnimationNodeBlendSpace2D`, Blender's shape keys, a game's animation clips, and a screen of saved layouts already do that half. The other half is the push: [walk](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/src/walk.ts) turns "the hand goes here" back into the blend.
 
 ```js
 import { loadModel, startState, walk, pointTargets, configurationOf } from '@wwsff/ecg';
@@ -176,18 +225,18 @@ const { model } = loadModel({
   ]
 });
 let state = startState(model);
-// the user drags point 1, the middle of the mouth, to (0, 2)
+// push the middle of the mouth to (0, 2)
 state = walk(model, state, pointTargets(1, 0, 2)).state;
 state.weights;                  // [0.25, 0.75]
 configurationOf(model, state);  // [-10, 0, 0, 2, 10, 0]
 ```
 
-Every demo on this page is an `ecg` block of plain YAML: examples, zones, strokes. Copy one, change the numbers, and you have your own. The generators for Mouther and the head, blendshape and window demos are short Python scripts beside the articles.
-
-Build it into the tool you use. Rig a face, steer a blend space, arrange a dashboard, bend an icon. Write about what broke. We'd like to see it.
+The module is [packages/ecg](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg). TypeScript, MIT licensed, no runtime dependencies, a test for each idea on this page. Copy it, or write the same functions in the tool you use. The big demos' numbers are the files linked under them. [mouther.py](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg/tools/mouther.py) and [worlds.py](https://github.com/SimHacker/WillWrightShowForFood/blob/main/apps/ties/examples/ecg/tools/worlds.py) write those files. Change a number and run the script.
 
 ## Where it comes from
 
-Tom Ngo and Bruce Donald patented ECG at Interval Research (filed 1996). The SIGGRAPH 2000 paper, [*Accessible Animation and Customizable Graphics via Simplicial Configuration Modeling*](https://doi.org/10.1145/344779.344964), is by Ngo, Cutrell, Dana, Donald, Loeb and Zhu. Golan Levin built Mouther with it, with Malcolm Slaney and Tom Ngo. Blending authored poses to drive a character runs through Ken Perlin's **Improv** (with Athomas Goldberg, NYU Media Research Lab, [SIGGRAPH 96](https://mrl.nyu.edu/projects/improv/)). J.P. Lewis and Ken Anjyo brought direct manipulation to production blendshapes (*Direct Manipulation Blendshapes*, 2010). More papers: [REFERENCES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/REFERENCES.md).
+Tom Ngo and Bruce Donald patented ECG at Interval Research, filed 1996. The SIGGRAPH 2000 paper, [*Accessible Animation and Customizable Graphics via Simplicial Configuration Modeling*](https://doi.org/10.1145/344779.344964), is by Ngo, Cutrell, Dana, Donald, Loeb, and Zhu. Golan Levin built Mouther with it, with Malcolm Slaney and Tom Ngo. Ken Perlin's **Improv**, with Athomas Goldberg, drove actors from blended poses ([SIGGRAPH 96](https://mrl.nyu.edu/projects/improv/)). J.P. Lewis and Ken Anjyo brought the push to production blendshapes (*Direct Manipulation Blendshapes*, 2010). More papers: [REFERENCES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/REFERENCES.md).
 
-The history: [Tom Ngo's Embedded Constraint Graphics at Interval](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/tom-ngo-embedded-constraint-graphics-at-interval.md).
+Tom, after the patent expired: gluing simplices along their faces is as general for blending as gluing polygons has been for 3D models.
+
+The history: [Tom Ngo's ECG at Interval](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/tom-ngo-embedded-constraint-graphics-at-interval.md).

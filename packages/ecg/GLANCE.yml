@@ -13,6 +13,7 @@ docs:
   design: DESIGN.md          # solver, walls, complex, feel, layout, open questions
   patent: PATENT-NOTES.md    # what Tom specified vs left open
   references: REFERENCES.md  # checked citations
+  names: NAMES.md            # ECG is the module; toward, ways, rooms, doors are the words
 render_order: [svg, canvas2d, webgpu]
 applications: [breakfast, color, glyphs, wigfabrik, faceball, pie-menus]
 k_line: DRIVE · TUG · HIT THE WALL · GLUE THE ZONES · FEEL
