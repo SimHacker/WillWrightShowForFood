@@ -204,23 +204,22 @@ UseTabs? /TNT 3 0 findpackage /ClassTabBaseWindow known and {
 	/Paint nullproc def
 	
 	/preferredsize { % - => w h
+	    % The window's own size, or its size hint where that is bigger: Self 4's ui2 hints 0 by
+	    % 0, and Netscape 4's dialogs keep a hint of 1 by 1 from before Motif sizes them.
+	    /size self send
 	    self /WM_NORMAL_HINTS GetProp {
 		1 dict begin
 		    /value exch def
 		    value 0 getcard32 8 and 0 ne {
 			value 3 getcard32 2 add value 4 getcard32 2 add
-			% A size of 0 (Self 4's ui2 asks for 0 by 0) is no size.
-			dup 32000 gt 1 index 3 lt or 
-			2 index 32000 gt or 2 index 3 lt or {
-			    pop pop /size self send
-			} if
-		    } { 
-			/size self send 
-		    } ifelse
+			dup 32000 gt 2 index 32000 gt or {
+			    pop pop
+			} {
+			    3 -1 roll max 3 1 roll max exch
+			} ifelse
+		    } if
 		end
-	    } {
-		/size self send
-	    } ifelse
+	    } if
 	} def 
 	
 	/minsize { % - => w h
@@ -1475,6 +1474,24 @@ dictbegin
 				4 1 roll pop pop pop
 			    } ifelse
 			    newpath rectpath Window xlookupid pop reshapecanvas
+			    % Xt waits for a ConfigureNotify, and without one takes the resize as
+			    % refused: Netscape 4's dialogs went back to 1 by 1. A window not framed
+			    % yet has no SendConfigure, so it is sent here.
+			    Window Window xlookupid pop
+			    8 dict begin
+				/can exch def /xid exch def
+				can getcanvaslocation cvi /y exch def cvi /x exch def
+				can false getbbox cvi /h exch def cvi /w exch def pop pop
+				createevent dup begin
+				    /Name /ConfigureNotify def
+				    /Canvas can def
+				    /Action 10 dict dup begin
+					/Window xid def /Sibling 0 def /Mask 0 def
+					/X x def /Y y def /Width w def /Height h def /Border 0 def
+				    end def
+				    /TimeStamp lasteventtime def
+				end sendevent
+			    end
 			} ifelse
 		    } {
 			Windows Window known {

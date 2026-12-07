@@ -31,4 +31,7 @@ fi
 xset m 1 1
 
 $HOME/.openwin-init
+# The console jet at the top of the screen and the shell jet under it (tilejets.ps), once both
+# are up. In ( ), so it is not the console jet's child, which would take it for its shell.
+(psh /usr/local/news/tilejets.ps > $HOME/tilejets.log 2>&1 &)
 exec $OPENWINHOME/demo/jet -C -r 4 -c 108

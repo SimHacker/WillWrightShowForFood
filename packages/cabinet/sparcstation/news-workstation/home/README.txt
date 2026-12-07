@@ -47,7 +47,10 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
   netscape1 &        Netscape Navigator 1.0 (1994)
   netscape &         Netscape Navigator 4.61 (1999)
   mosaic &           NCSA Mosaic 2.7b4 (1996)
-  emacs file         NeMACS: UniPress Emacs 2.20 with Don's NeWS driver
+  emacs file         NeMACS: UniPress Emacs 2.20 with Don's NeWS driver; its own
+                     windows under news11 only
+  nemacs file &      NeMACS in a jet under OpenWindows (the root pie's NeMACS opens
+                     this file); give it a file, or it waits on a blank screen
   self               Self 4.0 (Sun Labs, 1995); run it in a jet
   psiber             PSIBER, the CyberSpace Deck (fails: OpenWindows 3's systemdict is
                      read-only)

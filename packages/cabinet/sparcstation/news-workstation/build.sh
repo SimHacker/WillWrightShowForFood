@@ -15,7 +15,7 @@
 #                      make-tools.sh, which machine.sh runs to build them on the machine
 #   build.sh home      onto the system work image again: root's and don's startup files, the
 #                      README.txt, the root menu (rootmenu.ps, which reads .openwin-menu),
-#                      owm.ps, vwm.ps, the scripts in /usr/local/bin, the host
+#                      owm.ps, vwm.ps, tilejets.ps, the scripts in /usr/local/bin, the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
 #                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
@@ -70,7 +70,9 @@ home() {
 	# Rooms and the panner, which .xinitrc loads after owm: PieMenus/Misc/vwm.ps 1.9
 	# (91/10/11), fixed here.
 	$U put "$SYS" "$HERE/vwm.ps" /usr/local/news/vwm.ps --gid 10 --mode 444
-	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm; do
+	# The console jet at the top of the screen and the shell jet under it, which .xinitrc runs.
+	$U put "$SYS" "$HERE/tilejets.ps" /usr/local/news/tilejets.ps --gid 10 --mode 444
+	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm nemacs; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 

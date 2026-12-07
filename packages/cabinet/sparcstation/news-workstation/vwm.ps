@@ -752,9 +752,15 @@ def
     } if
 }  /installmethod ClassWindow send
 
+% A window inside a window (owm's FrameInside, for a client named Framed) has the outer client's
+% canvas for its framebuffer, which has no rooms.
+/InRooms? {
+    /framebufferof self send /ActiveRooms known
+} /installmethod ClassWindow send
+
 /RoomPlayer {
     self /descendantof? ClassWindow send {
-	opened? {
+	opened? /InRooms? self send and {
 	    Pin? Pinned? and Close? or Label? and
 	} {
 	    false
@@ -1371,7 +1377,7 @@ classbegin
     } def
 classend def
 /validate {
-    Label? {
+    Label? /InRooms? self send and {
 	Pin? Close? or {
 	    /room_menu /client self send {
 		pop

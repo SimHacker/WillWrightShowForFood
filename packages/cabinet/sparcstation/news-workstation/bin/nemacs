@@ -1,0 +1,17 @@
+#!/bin/sh
+# NeMACS, UniPress Emacs 2.20 with Don's NeWS driver. Its own windows come from emacs.ps, written
+# for NeWS 1.1 (news11), which OpenWindows 3's server cannot run: it has no lite toolkit, and its
+# systemdict is read-only. So under OpenWindows it runs in a jet, as a terminal editor, with
+# NEWSSERVER unset, since Emacs tries any NeWS server it is given. The jet runs it with $SHELL,
+# and csh's .cshrc would set NEWSSERVER again. A jet is a vt100, and keeps a TERM it is given:
+# the root pie's programs get the server's, "unknown". Give it a file: with none, the startup
+# message waits for a space in a typeout window that a jet never shows. .cshrc sets DISPLAY
+# everywhere, so OpenWindows is asked for, the way openwin does: checkOW exits 1 when none runs.
+/usr/openwin/lib/checkOW ${DISPLAY-:0} > /dev/null 2>&1
+if [ $? -ne 1 ]; then
+	unset NEWSSERVER
+	SHELL=/bin/sh; export SHELL
+	TERM=vt100; export TERM
+	exec /usr/openwin/demo/jet -r 36 -c 90 /usr/local/bin/emacs "$@"
+fi
+exec /usr/local/bin/emacs "$@"

@@ -516,7 +516,12 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   `psh`), `/usr/NeWS/bin`, and the environment set in `.cshrc`: `OPENWINHOME`,
   `LD_LIBRARY_PATH`, `MANPATH` (with NeWS 1.1's), `HELPPATH`, `NEWSSERVER` (NeMACS uses NeWS
   only when it is set, or when the terminal type is `ps`; OpenWindows 3 sets only `DISPLAY`).
-  Checked in a jet: the path, `which psh` is OpenWindows'.
+  Checked in a jet: the path, `which psh` is OpenWindows'. Then (December 2026) all the NeWS and
+  OpenWindows variables, so every program is told where to connect: `NEWSHOME` (`/usr/NeWS`),
+  `FONTPATH`, `XFILESEARCHPATH`, and `DISPLAY` (`:0`) beside `NEWSSERVER`, each of the two kept
+  when given from outside. `openwin` sets its own again, the same (its `addpath` does not double
+  a directory), and `xnews` reads only `OPENWINHOME` and `FONTPATH`, so `NEWSHOME` does not
+  reach it. Checked in a jet: all nine set.
 - Done on the work disk: `README.txt` in `/` and `~don` (`home/README.txt`): starting each
   window system, the root pie and the rooms, the logs, each program, the keys, where things
   are. X11 SimCity 2.17 (`/home/SimCity-X11`, `simcity-x11 &`): a window's "Add Player..."
@@ -542,7 +547,46 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   `build.sh home`), else `$OPENWINHOME/lib/openwin-menu`: see the plan below, built. A pie
   stays on the screen: near an edge `pie.ps` moves it in and the pointer with it (checked at the
   bottom right corner; the cut-off noted before was not seen again). The first pop-up after
-  login takes a few seconds. To do: try each launch.
+  login takes a few seconds.
+- Trying each launch (December 2026), on clones of the work disk under owm on the cgthree:
+  FrameMaker, Virtuoso, Netscape 1.0, Mosaic, SimCity HyperLook Edition and SimCity for X11 come
+  up. Three were broken, and are fixed on the work disk:
+  - Netscape 4.61 gave only a tab, "Netscape: License Agreement", and its two "Netscape: Error"
+    dialogs the same, each window 1 by 1 at (106, 48). Motif asks for a dialog's size with a
+    ConfigureRequest before mapping it and waits for the ConfigureNotify; owm reshaped a window
+    it had not framed yet but sent none, so Motif took the resize as refused and asked for 1 by
+    1 again; and at the map owm's `preferredsize` took the 1 by 1 size hint Motif leaves from
+    before. `owm.ps` now sends the ConfigureNotify, and `preferredsize` takes the window's own
+    size or the hint, whichever is bigger (this also covers Self's 0 by 0). The licence comes
+    up whole, Accept brings Navigator 4.61's about page, and the errors after it are only that
+    there is no network (home.netscape.com, and the hosts it lists, unknown). Self's desktop and
+    Framed XCalc checked again with it.
+  - Framed XCalc came up small with few buttons framed once `vwm.ps` was loaded: its `rooms` (on
+    each window's map) and its room menu (in `validate`) looked for `/ActiveRooms` on the
+    window's frame buffer, and a window inside a window has the outer client's canvas for one,
+    so each MapRequest ended in `/undefined` in owm's event manager. `vwm.ps` leaves such windows
+    out of rooms (`InRooms?`).
+  - NeMACS from the root pie: `emacs.ps` is the NeWS 1.1 driver and cannot load into
+    OpenWindows 3 (`invalidaccess` on `def`: it writes into `systemdict`, which OW3 makes
+    read-only, and it needs the lite toolkit, which OW3 does not have). `PieMenus/NeWS/tntmacs.ps`
+    is Don's start on a TNT driver, unfinished (to do). Meanwhile `bin/nemacs` runs it in a jet
+    under OpenWindows (asked with `checkOW`, the way `openwin` asks), as a terminal editor, with
+    `NEWSSERVER` unset, `SHELL=/bin/sh` (the jet runs its command with `$SHELL`, and csh's
+    `.cshrc` would set `NEWSSERVER` again) and `TERM=vt100` (the pie's programs get the
+    server's, "unknown"); without OpenWindows it runs Emacs itself, for news11. The binary has
+    no X11 driver. With no file NeMACS waits for a space under its startup message, in a
+    typeout window a jet never shows, so the pie's item opens `~/README.txt`; the jet is 90
+    columns, the README's widest line 87.
+  Not tried yet: HyperLook's stacks and cam, the eyes, the NeWS demos, `simcity -n` and the
+  scenarios.
+- The console jet at the top of the screen and the shell jet under it, no overlap: jet takes no
+  position, so `.xinitrc` runs `tilejets.ps` (installed by `build.sh home`) beside them, in
+  `( )` so it is not the console jet's child. It waits for both jet windows to be mapped (a
+  jet's terminal canvas has `/Rows`, 4 for the console), moves them once and ends. Two things
+  found doing it: OpenWindows 3's `sleep` takes `[seconds microseconds]` (NeWS 1's took
+  minutes), and a jet window's `/move` does `moved_tag tagprint` with a name from the jet's own
+  connection, so `tilejets.ps` defines one and the tag goes to `~/tilejets.log`. Checked at
+  boot: both tiled, their tabs with them.
   Testing with sparc-prom.mjs: `--mouse-at` moves a pixel each 8 ms and `--mouse-fast-at` 4 each
   10 ms, so a move of 2000 takes 5 s; a click or keys scheduled before a move ends land on the
   way. With the moves done first, a click on a jet gives it the keys (click to type), and what

@@ -1,0 +1,74 @@
+% The NeWS workstation's two startup jets, tiled: the console jet at the top of the screen, the
+% shell jet under it, so neither covers the other. jet takes no position, so .xinitrc runs this
+% beside them; it waits for both to be mapped, moves them once, and ends. A jet's terminal
+% canvas has /Rows: the console's has 4 (jet -C -r 4 in .xinitrc), the shell jet's more.
+
+/NeWS 3 0 findpackage beginpackage
+/TNTCore 3 0 findpackage beginpackage
+/TNT 3 0 findpackage beginpackage
+30 dict begin
+
+/found null def
+
+% A jet window's /move tells its jet with moved_tag tagprint, a name defined in the jet's own
+% connection; from here the tag and the new place go to this psh, and tilejets.log (binary),
+% instead.
+/moved_tag 0 def
+
+/findrows { % canvas depth => -   sets found to the first canvas with /Rows in or under canvas
+    found null eq {
+	1 index /Rows known {
+	    pop /found exch def
+	} {
+	    dup 0 gt {
+		1 sub exch /TopChild get {
+		    dup null eq { exit } if
+		    dup 2 index findrows
+		    /CanvasBelow get
+		} loop pop pop
+	    } {
+		pop pop
+	    } ifelse
+	} ifelse
+    } {
+	pop pop
+    } ifelse
+} def
+
+/jets { % - => console shell true | false
+    /console null def
+    /shell null def
+    framebuffer /TopChild get {
+	dup null eq { pop exit } if
+	dup isobject? {
+	    dup /descendantof? ClassBaseWindow send {
+		dup /Mapped get {
+		    /found null def
+		    dup 3 findrows
+		    found null ne {
+			found /Rows get 4 eq { /console } { /shell } ifelse
+			1 index def
+		    } if
+		} if
+	    } if
+	} if
+	/CanvasBelow get
+    } loop
+    console null ne shell null ne and { console shell true } { false } ifelse
+} def
+
+/tile { % console shell => -
+    framebuffer setcanvas
+    /s exch def
+    /c exch def
+    /size framebuffer send exch pop /H exch def
+    /size c send exch pop /ch exch def
+    /size s send exch pop /sh exch def
+    /location c send pop H ch sub /move c send
+    /location s send pop H ch sub sh sub /move s send
+} def
+
+180 {
+    jets { tile exit } if
+    [ 1 0 ] sleep	% OpenWindows 3's sleep takes [seconds microseconds]
+} repeat
