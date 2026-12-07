@@ -1,6 +1,17 @@
-% The NeWS workstation's root menu: a TNT 3.0.2 pie menu on the right button over the
-% background, with the workstation's programs. .xinitrc loads it with psh after owm.ps, and
-% loading it again replaces it.
+% The NeWS workstation's root menu: TNT 3.0.2 pie menus on the right button over the
+% background, read from olwm's menu file, ~/.openwin-menu, else $OPENWINHOME/lib/openwin-menu.
+% .xinitrc loads it with psh after owm.ps, and loading it again replaces it; its RELOAD item
+% reads the file again.
+%
+% olwm's syntax (olwm(1)): a label, quoted or one word, then a command (after exec or not), a
+% keyword, or MENU, which opens a submenu up to the line with END, or reads one from the file
+% named after it. DEFAULT puts an item at the top of its pie, SEPARATOR, TITLE and PIN do
+% nothing in a pie, INCLUDE reads another file's items in, # starts a comment, and $NAME in a
+% command or a file name is the server's environment. A pie with more than eight items keeps
+% seven and puts the rest under More. olwm's keywords are owm's procedures of the same names,
+% here again since owm's are in its own connection: REFRESH, PROPERTIES, SAVE_WORKSPACE, EXIT,
+% OPEN_CLOSE_SELN, FULL_RESTORE_SIZE_SELN, BACK_SELN and QUIT_SELN; and RELOAD and POSTSCRIPT.
+% A keyword it does not know drops the item.
 %
 % A launch is runprogram (forkunix in NeWS 1): the server's own environment, from openwin,
 % with DISPLAY :0. A PostScript program is a psh of its own, a connection apart from the menu,
@@ -10,15 +21,31 @@
 /TNTCore 3 0 findpackage beginpackage
 /TNT 3 0 findpackage beginpackage
 
-30 dict begin
+/Menus 80 dict def
+Menus begin
 
-% A pie item's notifier gets the menu and the item, which these drop.
+% The event manager has this dictionary on its stack, and not the one it was defined in.
+/Menus currentdict def
+
+/LineBuf 1024 string def
+
+% Each frame buffer: a root canvas whose parent is the global root.
+/FBs [
+    rootcanvases {
+	dup /Parent get globalroot ne { pop } if
+    } forall
+] def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Notifiers. A pie item's notifier gets the menu and the item, which these drop. One that runs
+% PostScript runs it with Menus on the dictionary stack.
+
 /Run { % (command) => notifier
-    [/pop cvx /pop cvx 4 -1 roll /runprogram cvx] cvx
+    [/pop cvx /pop cvx 4 -1 roll Expand /runprogram cvx] cvx
 } def
 
-/RunPS { % (file.ps) => notifier
-    (/usr/openwin/bin/psh ) exch append Run
+/Do { % proc => notifier
+    [/pop cvx /pop cvx Menus /begin cvx 6 -1 roll /exec cvx /end cvx] cvx
 } def
 
 /Pie { % [items] => pie
@@ -26,92 +53,253 @@
     dup 3 1 roll /setitemlist exch send		% pie
 } def
 
-/Stack { % (dir/name.stack) => notifier
-    (/home/HyperLook1.5-runtime/bin/showstack /usr/local/hyperlook-stacks/) exch append Run
+/MakePie { % [items] => pie
+    dup length 8 gt {
+	dup 0 7 getinterval exch		% first rest
+	dup length 7 sub 7 exch getinterval	% first rest
+	MakePie (More) exch 2 array astore	% first [(More) pie]
+	1 array astore append
+    } if
+    Pie
 } def
 
-/Scenario { % (Rio_de_Janeiro) => [(Rio de Janeiro) notifier]
-    dup Spaced exch
-    (/usr/local/bin/simcity -s ) exch append Run 2 array astore
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% olwm's keywords
+
+/Builtins 20 dict def
+Builtins begin
+
+/REFRESH {
+    FBs {
+	gsave setcanvas clippath extenddamageall grestore
+    } forall
 } def
 
-/Spaced { % (a_b) => (a b)
-    () exch {					% done rest
-	(_) search {				% done post (_) pre
-	    exch pop 3 -1 roll exch append ( ) append exch
-	} {
-	    append exit
-	} ifelse
+/PROPERTIES {
+    ($OPENWINHOME/bin/props) Expand runprogram
+} def
+
+/SAVE_WORKSPACE {
+    ($OPENWINHOME/bin/owplaces -script -multi -ampersand -output $HOME/.openwin-init) Expand runprogram
+} def
+
+/EXIT {
+    gsave fb setcanvas
+	/notice null fb /new ClassNotice send def
+	/new ClassEventMgr send /activate notice send
+	(Please confirm exit from window system) /settext notice send
+	/buttons /Spaced fb /new ClassButtons send def
+	[(Exit) (Cancel)] /setitemlist buttons send
+	1 /setdefault buttons send
+	[Menus /begin cvx {
+	    pop 0 eq { shutdownserver } { /close notice send } ifelse
+	} /exec cvx /end cvx] cvx /setnotifier buttons send
+	10 0 /setgaps buttons send
+	buttons /setbuttons notice send
+	null /open notice send
+    grestore
+} def
+
+/OPEN_CLOSE_SELN {
+    /SelectedWindows ClassWindow send { /toggleopened exch send pop } forall
+} def
+
+/FULL_RESTORE_SIZE_SELN {
+    /SelectedWindows ClassWindow send { /togglezoomed exch send pop } forall
+} def
+
+/BACK_SELN {
+    /SelectedWindows ClassWindow send { /tobottom exch send pop } forall
+} def
+
+/QUIT_SELN {
+    /SelectedWindows ClassWindow send { null /QuitFromUser 3 -1 roll send pop } forall
+} def
+
+/RELOAD {
+    Install
+} def
+
+end % Builtins
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Strings
+
+/Getenv { % (NAME) => (value)
+    { getenv } stopped { pop () } if
+} def
+
+/NameChar? { % c => bool
+    dup 48 ge 1 index 57 le and
+    1 index 65 ge 2 index 90 le and or
+    1 index 97 ge 2 index 122 le and or
+    exch 95 eq or
+} def
+
+/Expand { % (s) => (s) with $NAME and a leading ~/ from the environment
+    6 dict begin
+	/rest exch def /out () def
+	rest (~/) anchorsearch {
+	    pop /rest exch def /out (HOME) Getenv (/) append def
+	} { pop } ifelse
+	{
+	    rest ($) search {				% post ($) pre
+		/out exch out exch append def pop	% post
+		/post exch def
+		/n 0 post { NameChar? { 1 add } { exit } ifelse } forall def
+		/out out post 0 n getinterval Getenv append def
+		/rest post n post length n sub getinterval def
+	    } {
+		out exch append /out exch def exit
+	    } ifelse
+	} loop
+	out
+    end
+} def
+
+/Space? { % c => bool
+    dup 32 eq exch 9 eq or
+} def
+
+/SkipSpace { % (s) => (s) without the spaces and tabs it starts with
+    {
+	dup length 0 eq { exit } if
+	dup 0 get Space? { dup length 1 sub 1 exch getinterval } { exit } ifelse
     } loop
 } def
 
-/RootPie { % - => pie
-    [
-	[(Shell) (/usr/openwin/demo/jet -r 36 -c 84) Run]
-	[(Games) [
-	    [(SimCity) (/usr/local/bin/simcity) Run]
-	    [(Scenarios) [
-		(Bern) Scenario (Boston) Scenario (Rio_de_Janeiro) Scenario (Detroit) Scenario
-		(San_Francisco) Scenario (Dullsville) Scenario (Tokyo) Scenario (Hamburg) Scenario
-	    ] Pie]
-	    [(SimCity X11) (/usr/local/bin/simcity-x11) Run]
-	    [(New City) (/usr/local/bin/simcity -n) Run]
-	] Pie]
-	[(HyperLook) [
-	    [(Introduction) (/home/HyperLook1.5-runtime/bin/hyperlook) Run]
-	    [(CAM) (/usr/local/bin/cam) Run]
-	    [(Clocks) (HyperLook-Clocks/NeatClocks.stack) Stack]
-	    [(Round Clock) (HyperLook-Clocks/RoundClock.stack) Stack]
-	    [(Happy) (Happy/Happy.stack) Stack]
-	    [(Flowers) (Flowers/Flowers.stack) Stack]
-	    [(Exit HyperLook) (/home/HyperLook1.5-runtime/bin/exithyperlook) Run]
-	] Pie]
-	[(Eyes) [
-	    [(Red Eyes) (/usr/local/news/eyes/eyes.ps) RunPS]
-	    [(Floating Eyes) (/usr/local/news/eyes/eyes-home.ps) RunPS]
-	    [(Mona Eyes) (/usr/local/news/eyes/monaeyes) RunPS]
-	    [(XEyes) (/usr/openwin/demo/xeyes) Run]
-	] Pie]
-	[(Self) (/usr/local/bin/self) Run]
-	[(NeMACS) (/usr/local/bin/emacs) Run]
-	[(Demos) [
-	    [(Pizzatool) (/usr/openwin/demo/pizzatool) Run]
-	    [(Raster Rap) (/usr/openwin/demo/rap) Run]
-	    [(TNT Sampler) (/usr/openwin/demo/sampler_tnt) Run]
-	    [(Clock) (/usr/openwin/demo/newsclock) Run]
-	    [(PSIBER) (/usr/local/bin/psiber) Run]
-	    [(Fonts) (/usr/openwin/demo/fontview) Run]
-	    [(Gallery) (/usr/openwin/demo/gallery) Run]
-	    [(X11) [
-		[(Ico) (/usr/openwin/demo/ico) Run]
-		[(Maze) (/usr/openwin/demo/maze) Run]
-		[(Puzzle) (/usr/openwin/demo/puzzle) Run]
-		[(Solitaire) (/usr/openwin/demo/xsol) Run]
-		[(Spider) (/usr/openwin/demo/spider) Run]
-		[(Worm) (/usr/openwin/demo/worm) Run]
-		[(Plaid) (/usr/openwin/demo/plaid) Run]
-		[(Muncher) (/usr/openwin/demo/muncher) Run]
-	    ] Pie]
-	] Pie]
-	[(Apps) [
-	    [(FrameMaker) (/usr/local/bin/maker) Run]
-	    [(Virtuoso) (/usr/local/bin/virtuoso) Run]
-	    [(Netscape 1.0) (/usr/local/bin/netscape1) Run]
-	    [(Navigator 4.61) (/usr/local/bin/netscape) Run]
-	    [(Mosaic) (/usr/local/bin/mosaic) Run]
-	] Pie]
-    ] Pie
+/Word { % (s) => (rest) (word)
+    SkipSpace
+    0 1 index { Space? { exit } if 1 add } forall	% s n
+    2 copy 0 exch getinterval 3 1 roll		% word s n
+    1 index length 1 index sub getinterval	% word rest
+    SkipSpace exch
+} def
+
+/Label { % (s) => (rest) (label), quoted or one word
+    SkipSpace
+    (") anchorsearch {
+	pop (") search { exch pop exch SkipSpace exch } { () exch } ifelse
+    } { Word } ifelse
+} def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The menu file
+
+/ReadFile { % (path) => [items] | null
+    Expand dup (r) { file } stopped {
+	pop pop pop null
+    } {
+	exch pop dup ReadItems exch closefile
+    } ifelse
+} def
+
+/ReadItems { % file => [items], up to END or the end of the file
+    20 dict begin
+	/f exch def /items [] def /done false def
+	{
+	    f LineBuf readline /more exch def
+	    dup length string copy SkipSpace
+	    dup length 0 eq { pop } { dup 0 get 35 eq { pop } { Line } ifelse } ifelse
+	    done more not or { exit } if
+	} loop
+	items
+    end
+} def
+
+/Add { % item => -
+    default { [ 2 -1 roll ] items append } { items [ 3 -1 roll ] append } ifelse
+    /items exch def
+} def
+
+/Line { % (line) => -
+    Label /label exch def				% rest
+    dup length 0 eq label (SEPARATOR) eq and { pop } {
+    label (INCLUDE) eq { Word exch pop Include } {
+	Word /kw exch def /arg exch def
+	kw (DEFAULT) eq {
+	    arg Word /kw exch def /arg exch def /default true def
+	} { /default false def } ifelse
+	kw (TITLE) eq kw (END) eq or {
+	    kw (END) eq { /done true def } if
+	} {
+	kw (MENU) eq {
+	    arg length 0 eq { f ReadItems } { arg Word exch pop ReadFile } ifelse
+	    dup null eq { pop } { MakePie label exch 2 array astore Add } ifelse
+	} {
+	kw (INCLUDE) eq { arg Word exch pop Include } {
+	    kw arg Action dup null eq { pop } { label exch 2 array astore Add } ifelse
+	} ifelse } ifelse } ifelse
+    } ifelse } ifelse
+} def
+
+/Include { % (path) => -
+    ReadFile dup null eq { pop } { items exch append /items exch def } ifelse
+} def
+
+/Action { % (keyword) (rest) => notifier | null
+    1 index (exec) eq {
+	exch pop Run
+    } {
+    1 index (POSTSCRIPT) eq {
+	exch pop cvx 1 array astore cvx [exch /stopped cvx /pop cvx] cvx Do
+    } {
+    Builtins 2 index cvn known {
+	pop Builtins exch cvn get Do
+    } {
+	% olwm's keywords are upper case: one that is not here drops the item.
+	1 index dup length 0 gt { 0 get dup 65 ge exch 90 le and } { pop false } ifelse {
+	    pop pop null
+	} {
+	    exch ( ) append exch append Run
+	} ifelse
+    } ifelse } ifelse } ifelse
+} def
+
+/Fallback [
+    [(Shell) (/usr/openwin/demo/jet -r 36 -c 84) Run]
+    [(Reload Menu) Builtins /RELOAD get Do]
+] def
+
+/MenuFile null def
+
+/MenuItems { % - => [items]
+    [(~/.openwin-menu) ($OPENWINHOME/lib/openwin-menu)] {
+	dup ReadFile dup null eq { pop pop } { exch /MenuFile exch def exit } ifelse
+    } forall
+    counttomark 0 eq { Fallback /MenuFile (none) def } if
+} def
+
+/MenuPie { % - => pie
+    /depth countdictstack def
+    count /height exch def
+    mark { MenuItems } stopped {
+	{ countdictstack depth gt { end } { exit } ifelse } loop
+	{ count height gt { pop } { exit } ifelse } loop
+	Fallback
+	/MenuFile (an error, ) $error /errorname get 40 string cvs append
+	( in ) append $error /command get 80 string cvs append (, so the fallback) append def
+    } {
+	exch pop
+    } ifelse
+    MakePie
 } def
 
 % Each frame buffer gets its own menus, and answers the pie menu service with them.
-[
-    rootcanvases {
-	dup /Parent get globalroot ne { pop } if
+/Install {
+    FBs {
+	/fb exch def
+	/RootPie MenuPie /promote fb send
     } forall
-] {
+} def
+
+end % Menus
+
+Menus begin
+FBs {
     /fb exch def
     fb /removeclient PieMenuService send
-    /RootPie RootPie /promote fb send
+    /RootPie MenuPie /promote fb send
     /PieMenuStart { % invoker posname event => invoker posname event pie true
 	RootPie true
     } /promote fb send
@@ -127,8 +315,8 @@
     } if
     fb /addclient PieMenuService send
 } forall
-
-end % 30 dict
+(root menu from ) print MenuFile print (\n) print
+end % Menus
 
 % Out of the connection's process group, which goes when psh closes, leaving the event manager.
 newprocessgroup currentfile closefile

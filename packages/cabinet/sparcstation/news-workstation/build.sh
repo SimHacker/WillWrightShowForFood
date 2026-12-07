@@ -14,7 +14,7 @@
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
 #   build.sh home      onto the system work image again: root's and don's startup files, the
-#                      root menu (rootmenu.ps), the host
+#                      root menu (rootmenu.ps, which reads .openwin-menu), the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
 #                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
@@ -55,7 +55,7 @@ install_tar() {
 # root's and don's startup files, the same, the root menu that .xinitrc loads, and the host's
 # name. Also onto a work image that has been built on: build.sh home.
 home() {
-	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init; do
+	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init .openwin-menu; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode

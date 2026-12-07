@@ -1,0 +1,76 @@
+#
+# The NeWS workstation's root menu, in olwm's syntax (olwm(1), "Menu Customization"). Under
+# owm, rootmenu.ps reads it into pie menus: each MENU is a pie, the DEFAULT item at the top,
+# and one with more than eight items keeps seven and puts the rest under More. Under olwm
+# (openwin-olwm) olwm reads it as its own menus.
+#
+# Besides olwm's keywords, rootmenu.ps knows RELOAD, which reads this file again, and
+# POSTSCRIPT, which runs the rest of the line in the server.
+#
+
+"Workstation" TITLE
+
+"Shell"		DEFAULT	exec /usr/openwin/demo/jet -r 36 -c 84
+
+"Apps" MENU
+	"FrameMaker"		exec /usr/local/bin/maker
+	"Virtuoso"		exec /usr/local/bin/virtuoso
+	"Netscape 1.0"		exec /usr/local/bin/netscape1
+	"Navigator 4.61"	exec /usr/local/bin/netscape
+	"Mosaic"		exec /usr/local/bin/mosaic
+"Apps" END
+
+"Games" MENU
+	"SimCity"	DEFAULT	exec /usr/local/bin/simcity
+	"Scenarios" MENU
+		"Bern"			exec /usr/local/bin/simcity -s Bern
+		"Boston"		exec /usr/local/bin/simcity -s Boston
+		"Rio de Janeiro"	exec /usr/local/bin/simcity -s Rio_de_Janeiro
+		"Detroit"		exec /usr/local/bin/simcity -s Detroit
+		"San Francisco"		exec /usr/local/bin/simcity -s San_Francisco
+		"Dullsville"		exec /usr/local/bin/simcity -s Dullsville
+		"Tokyo"			exec /usr/local/bin/simcity -s Tokyo
+		"Hamburg"		exec /usr/local/bin/simcity -s Hamburg
+	"Scenarios" END
+	"SimCity X11"		exec /usr/local/bin/simcity-x11
+	"New City"		exec /usr/local/bin/simcity -n
+"Games" END
+
+"HyperLook" MENU
+	"Introduction"	DEFAULT	exec /home/HyperLook1.5-runtime/bin/hyperlook
+	"CAM"			exec /usr/local/bin/cam
+	"Clocks"		exec /home/HyperLook1.5-runtime/bin/showstack /usr/local/hyperlook-stacks/HyperLook-Clocks/NeatClocks.stack
+	"Round Clock"		exec /home/HyperLook1.5-runtime/bin/showstack /usr/local/hyperlook-stacks/HyperLook-Clocks/RoundClock.stack
+	"Happy"			exec /home/HyperLook1.5-runtime/bin/showstack /usr/local/hyperlook-stacks/Happy/Happy.stack
+	"Flowers"		exec /home/HyperLook1.5-runtime/bin/showstack /usr/local/hyperlook-stacks/Flowers/Flowers.stack
+	"Exit HyperLook"	exec /home/HyperLook1.5-runtime/bin/exithyperlook
+"HyperLook" END
+
+"NeWS" MENU
+	"Eyes" MENU
+		"Red Eyes"	DEFAULT	exec /usr/openwin/bin/psh /usr/local/news/eyes/eyes.ps
+		"Floating Eyes"		exec /usr/openwin/bin/psh /usr/local/news/eyes/eyes-home.ps
+		"Mona Eyes"		exec /usr/openwin/bin/psh /usr/local/news/eyes/monaeyes
+		"XEyes"			exec /usr/openwin/demo/xeyes
+	"Eyes" END
+	"PSIBER"		exec /usr/local/bin/psiber
+	"Clock"			exec /usr/openwin/demo/newsclock
+	"Fonts"			exec /usr/openwin/demo/fontview
+	"Gallery"		exec /usr/openwin/demo/gallery
+	"TNT Sampler"		exec /usr/openwin/demo/sampler_tnt
+	"Pizzatool"		exec /usr/openwin/demo/pizzatool
+	"Raster Rap"		exec /usr/openwin/demo/rap
+"NeWS" END
+
+"Self"		exec /usr/local/bin/self
+
+"NeMACS"	exec /usr/local/bin/emacs
+
+"Workspace" MENU
+	"Programs"	MENU	$OPENWINHOME/lib/openwin-menu-programs
+	"Utilities"	MENU	$OPENWINHOME/lib/openwin-menu-utilities
+	"Demos"		MENU	$OPENWINHOME/lib/openwin-menu-demo
+	"Properties..."		PROPERTIES
+	"Reload Menu"		RELOAD
+	"Exit..."		EXIT
+"Workspace" END

@@ -520,9 +520,15 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   without it every choice ended in an error in the menu's event manager, and the menu never came
   up again) and its own event manager, as a client of `PieMenuService`. Programs start with
   `runprogram`, a PostScript one as a `psh` of its own, so its errors stay in its connection.
-  Checked on a clone: Shell, Games, HyperLook, Eyes, Self, NeMACS, Demos and Apps; Red Eyes and a
-  Shell from it, and the menu again after each. The first pop-up after login takes a few seconds.
-  To do: near the screen's edge the pie is cut off; try each launch.
+  The pies come from olwm's menu file, `~/.openwin-menu` (`home/.openwin-menu`, installed by
+  `build.sh home`), else `$OPENWINHOME/lib/openwin-menu`: see the plan below, built. A pie
+  stays on the screen: near an edge `pie.ps` moves it in and the pointer with it (checked at the
+  bottom right corner; the cut-off noted before was not seen again). The first pop-up after
+  login takes a few seconds. To do: try each launch.
+  Testing with sparc-prom.mjs: `--mouse-at` moves a pixel each 8 ms and `--mouse-fast-at` 4 each
+  10 ms, so a move of 2000 takes 5 s; a click or keys scheduled before a move ends land on the
+  way. With the moves done first, a click on a jet gives it the keys (click to type), and what
+  is typed arrives: what looked like a jet without the keyboard focus was that.
 
 All in on owm (Don, 6 December 2026). What it has and lacks:
 - `owm.ps`'s menu support is the server half of an OpenWindows 2 interface ("CPS interface"):
@@ -533,13 +539,22 @@ All in on owm (Don, 6 December 2026). What it has and lacks:
   that read the menu file into those calls and forked what `SPAWN` sent, is in none of
   PieMenus, the OpenWindows 2 tape (only X11 olwm, whose `usermenu.c` reads `~/.openwin-menu`
   for its own menus) or the NeWS code. So under owm nothing has read a `.openwin-menu`.
-- The plan: `rootmenu.ps` reads olwm's menu file itself, in the server: `~/.openwin-menu`, else
-  `$OPENWINHOME/lib/openwin-menu`; `"Label" command`, `"Label" MENU` ... `END [PIN]`,
-  `SEPARATOR`, `DEFAULT`, `INCLUDE file`, and olwm's builtins mapped onto owm's procedures
-  (`EXIT`, `REFRESH`, `PROPERTIES`, `SAVE_WORKSPACE`, `POSTSCRIPT`). Each `MENU` is a pie; one
-  with more than eight items gets a More slice. The workstation ships its `.openwin-menu`
-  (`home/`), so one file is the root menu under owm and olwm both, and a Reload item reads it
-  again. Commands go to `runprogram`, as now.
+- Built (December 2026): `rootmenu.ps` reads olwm's menu file itself, in the server:
+  `~/.openwin-menu`, else `$OPENWINHOME/lib/openwin-menu`; `"Label" command` (after `exec` or
+  not), `"Label" MENU` ... `END [PIN]`, `"Label" MENU file`, `TITLE`, `SEPARATOR`, `DEFAULT`
+  (the item goes to the top of its pie), `INCLUDE file`, `#` comments, `$NAME` and `~/` from the
+  server's environment, and olwm's keywords as procedures of owm's names, its own since owm's
+  are in owm's connection: `REFRESH`, `PROPERTIES`, `SAVE_WORKSPACE`, `EXIT` (the confirm
+  notice), `OPEN_CLOSE_SELN`, `FULL_RESTORE_SIZE_SELN`, `BACK_SELN`, `QUIT_SELN`; and `RELOAD`
+  and `POSTSCRIPT`. Each `MENU` is a pie; one with more than eight items keeps seven and puts the
+  rest under More. The workstation's file has eight slices: Shell (the default, at the top), Apps,
+  Games, HyperLook, NeWS, Self, NeMACS and Workspace, which brings in OpenWindows' own Programs,
+  Utilities and Demos files. A file it cannot read gives a pie of Shell and Reload Menu, and
+  `~/rootmenu.log` says which file it read, or the error. Under olwm
+  the same file is olwm's menus; olwm runs `RELOAD` as a command, which fails. Checked on a
+  clone: the pies from the file, Workspace, Programs with More, Command Tool from it
+  (`$OPENWINHOME` expanded), a pie at the corner, Exit's notice, and Reload after a line typed
+  into a jet added a ninth item (More took its place).
 - Self: under owm `desktop open` makes a tab, "Self N", and no window (above, "Where Self
   stands"); under olwm it works. To find: what Self's window asks for (`xprop`, `xwininfo`) and
   where owm's `MapRequest` and `ConfigureRequest` drop it.
