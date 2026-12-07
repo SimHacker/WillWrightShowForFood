@@ -14,8 +14,8 @@
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
 #   build.sh home      onto the system work image again: root's and don's startup files, the
-#                      root menu (rootmenu.ps, which reads .openwin-menu), owm.ps, vwm.ps,
-#                      the host
+#                      README.txt, the root menu (rootmenu.ps, which reads .openwin-menu),
+#                      owm.ps, vwm.ps, the scripts in /usr/local/bin, the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
 #                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
@@ -53,10 +53,11 @@ install_tar() {
 	$U install "$image" "$tar" --prefix "$prefix" --uid "$uid" --gid "$gid" "$@"
 }
 
-# root's and don's startup files, the same, the root menu that .xinitrc loads, and the host's
-# name. Also onto a work image that has been built on: build.sh home.
+# root's and don's startup files, the same, the root menu, owm and vwm that .xinitrc loads, the
+# scripts in /usr/local/bin, and the host's name. Also onto a work image that has been built on:
+# build.sh home.
 home() {
-	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init .openwin-menu; do
+	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init .openwin-menu README.txt; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
@@ -69,6 +70,9 @@ home() {
 	# Rooms and the panner, which .xinitrc loads after owm: PieMenus/Misc/vwm.ps 1.9
 	# (91/10/11), fixed here.
 	$U put "$SYS" "$HERE/vwm.ps" /usr/local/news/vwm.ps --gid 10 --mode 444
+	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm; do
+		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
 
 	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
 	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
@@ -139,10 +143,6 @@ system() {
 	grep -q 'sd1h /src' "$T/rc.local" || printf '%s\n' '#' '# The source disk, when SCSI target 1 is there.' \
 		'mount /dev/sd1h /src > /dev/null 2>&1 && echo "/src mounted"' >> "$T/rc.local"
 	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
-
-	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm; do
-		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
-	done
 	apps
 
 	# NeWS 1.1's lib/NeWS without the 2011 edits, and with the Type 4 keyboard (news11-lib.py).

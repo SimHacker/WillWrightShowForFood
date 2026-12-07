@@ -152,6 +152,10 @@ takes `--hd1 PATH`.
    ones. Saved disk writes in the browser are keyed by the sha1 too, so a rebuilt image starts
    with none. The public source disk was searched for
    lines of the server and X11/NeWS sources and has none.
+   With the finish, `guides/sparc-workbench.md` catches up with the work disk, which the
+   published images do not have yet: the root pie, rooms and the Virtual Universe, Self under
+   owm, NeWS 1.1 on the cgthree, the applications from Tenox's image, `~/README.txt`, the
+   logs, and no `xset` to type.
 
 ### Applications from Tenox's image
 
@@ -485,9 +489,9 @@ shooting them again.
   so the boot and the kernel's messages stay on the hidden bwtwo and OpenWindows is on the
   cgthree, the only screen shown. How it is made is under
   [Building the NeWS workstation](#building-the-news-workstation).
-  The `xset` is typed into the upper jet because the session does not run it yet (the `.cshrc`
-  and env work), and the page's pointer needs a pixel a pixel; `openwin`'s own `-a 1 -t 1`
-  leaves the cgthree white.
+  The `xset` is typed into the upper jet because the session on that image does not run it,
+  and the page's pointer needs a pixel a pixel; `openwin`'s own `-a 1 -t 1` leaves the cgthree
+  white. The work disk's `.xinitrc` runs it, so the next snapshot needs no typing.
 - One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumes one
   screen; with OpenWindows on two, a view's pointer has to land on that screen, through the X
   screen layout (left or right), since the guest decides which screen the pointer is on.
@@ -508,18 +512,24 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
 - psterm stops with "Unknown terminal type": the installed one is Grasshopper's 2.x, whose
   termcap (`clientsrc/client/psterm/psterm.tcap`) goes into `/etc/termcap`.
 
-- `PATH` with `/usr/openwin/demo`, `/usr/NeWS/bin` and the rest, and the environment set in
-  `.cshrc`: `OPENWINHOME`, `LD_LIBRARY_PATH`, `MANPATH`, `HELPPATH`, `NEWSSERVER` (NeMACS uses
-  NeWS only when it is set, or when the terminal type is `ps`; OpenWindows 3 sets only
-  `DISPLAY`).
-- `README.txt`: what is installed where, how to run each thing, the SimCity keys. X11 SimCity
-  2.17 (`/home/SimCity-X11`, `simcity-x11 &`) has a Node Locked Multi Player key: a window's
-  "Add Player..." takes an X display, `:0` for a second player on this screen, `host:0` for
-  another machine once the emulator has a network. `simcity-keygen` makes new keys.
+- Done on the work disk: `PATH` with `/usr/openwin/demo` and, after OpenWindows' (both have a
+  `psh`), `/usr/NeWS/bin`, and the environment set in `.cshrc`: `OPENWINHOME`,
+  `LD_LIBRARY_PATH`, `MANPATH` (with NeWS 1.1's), `HELPPATH`, `NEWSSERVER` (NeMACS uses NeWS
+  only when it is set, or when the terminal type is `ps`; OpenWindows 3 sets only `DISPLAY`).
+  Checked in a jet: the path, `which psh` is OpenWindows'.
+- Done on the work disk: `README.txt` in `/` and `~don` (`home/README.txt`): starting each
+  window system, the root pie and the rooms, the logs, each program, the keys, where things
+  are. X11 SimCity 2.17 (`/home/SimCity-X11`, `simcity-x11 &`): a window's "Add Player..."
+  takes an X display, `:0` for a second player on this screen, `host:0` for another machine
+  once the emulator has a network. `simcity-keygen` makes new keys.
 - Done on the work disk: `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands
   where the browser's is (the snapshots made before it type it into the upper jet).
-- Server errors in `~/openwin.log` and `~/news11.log`, copied to ttya, which the page shows
-  as Serial port A.
+- Done on the work disk: server errors in `~/openwin.log` and `~/news11.log`, copied to ttya,
+  which the page shows as Serial port A: `.cshrc` aliases `openwin` to itself through `tee`,
+  and `news11` pipes the server through it (`build.sh home` now installs the `/usr/local/bin`
+  scripts). Checked: a line written to `/dev/ttya` reaches the harness's serial output, and
+  OpenWindows and NeWS 1.1 still come up. NeWS 1.1's log shows `mimsy: unknown host` at
+  startup, from Don's 1989 `lib/user.ps` (mimsy is in its Net menu of UMD hosts); not chased.
 - The root menu: `news-workstation/rootmenu.ps`, which `.xinitrc` loads after owm and
   `build.sh home` installs (on the work disk, not yet in a published image or snapshot).
   OpenWindows 3's root menu is olwm's, and owm only has the hooks (`SetRootMenu`, and `SPAWN`,

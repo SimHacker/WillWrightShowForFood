@@ -5,4 +5,5 @@
 NEWSHOME=/usr/NeWS; export NEWSHOME
 NEWSSOCKET=%socketl2000; export NEWSSOCKET
 PATH=$NEWSHOME/bin:$PATH; export PATH
-exec $NEWSHOME/bin/news_server.ss1 "$@"
+# What it prints goes to the screen, to ~/news11.log, and to ttya (Serial port A on the page).
+$NEWSHOME/bin/news_server.ss1 "$@" 2>&1 | tee $HOME/news11.log /dev/ttya
