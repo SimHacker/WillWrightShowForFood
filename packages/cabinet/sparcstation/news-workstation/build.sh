@@ -14,7 +14,8 @@
 #                      sources on the source disk, the Self 4.0 release on the system disk, and
 #                      make-tools.sh, which machine.sh runs to build them on the machine
 #   build.sh home      onto the system work image again: root's and don's startup files, the
-#                      root menu (rootmenu.ps, which reads .openwin-menu), owm.ps, the host
+#                      root menu (rootmenu.ps, which reads .openwin-menu), owm.ps, vwm.ps,
+#                      the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
 #                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
 #
@@ -65,6 +66,9 @@ home() {
 	# The Open Window Manager with TNT 3.0.2 tab windows, which .xinitrc starts instead of olwm:
 	# PieMenus/Misc/owm.ps 1.15 (91/10/11), fixed and extended here.
 	$U put "$SYS" "$HERE/owm.ps" /usr/local/news/owm.ps --gid 10 --mode 555
+	# Rooms and the panner, which .xinitrc loads after owm: PieMenus/Misc/vwm.ps 1.9
+	# (91/10/11), fixed here.
+	$U put "$SYS" "$HERE/vwm.ps" /usr/local/news/vwm.ps --gid 10 --mode 444
 
 	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
 	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"

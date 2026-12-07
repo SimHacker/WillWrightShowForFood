@@ -7,7 +7,8 @@
 //                               [--when PATTERN TEXT]... [--done PATTERN] [--dis ADDR:N] [--tail N --tail-from S]
 //                               [--fb bwtwo|cgthree|bwtwo,cgthree] [--kbd] [--keys-at S TEXT]... [--png-at S FILE]...
 //                               [--mouse-at S DX DY]... [--mouse-fast-at S DX DY]...
-//                               [--click-at S BUTTON]... [--png FILE]
+//                               [--click-at S BUTTON]... [--press-at S BUTTON]...
+//                               [--release-at S BUTTON]... [--png FILE]
 //                               [--save FILE] [--load FILE] [--audio FILE] [--save-nvram FILE] [--prom-wait N]
 //
 // --type and --when text may hold \r and {break}, a BREAK on ttya (the serial console's L1-A).
@@ -229,14 +230,17 @@ function typeKeys(text) {
 	}
 }
 // --mouse-at S DX DY (repeatable): move the mouse by DX, DY pixels (y down) from S seconds, a
-// pixel each 8 ms, slow enough that the window system does not accelerate it; --mouse-fast-at
-// moves 4 pixels each 10 ms, accelerated, for sending the pointer to a corner.
-// --click-at S BUTTON: press and release button 0 (left), 1 or 2 at S seconds.
+// pixel each 8 ms; --mouse-fast-at moves 4 pixels each 10 ms, for sending the pointer to a
+// corner. X accelerates both until `xset m 1 1`; after it both land to the pixel.
+// --click-at S BUTTON: press and release button 0 (left), 1 or 2 at S seconds; --press-at and
+// --release-at S BUTTON do one half, for a drag with --mouse-at between them.
 const mouseAt = [];
 for (let i = 0; i < args.length; i++) {
 	if (args[i] === "--mouse-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "move", Number(args[i + 2]), Number(args[i + 3]), 1]);
 	if (args[i] === "--mouse-fast-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "move", Number(args[i + 2]), Number(args[i + 3]), 4]);
 	if (args[i] === "--click-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "click", Number(args[i + 2])]);
+	if (args[i] === "--press-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "down", Number(args[i + 2])]);
+	if (args[i] === "--release-at") mouseAt.push([Number(args[i + 1]) * SS1.clock, "up", Number(args[i + 2])]);
 }
 mouseAt.sort((a, b) => a[0] - b[0]);
 const mouseSteps = [];
@@ -245,6 +249,7 @@ function pumpMouse() {
 	while (mouseAt.length && cpu.cycles >= mouseAt[0][0]) {
 		const [, kind, a, b, px] = mouseAt.shift();
 		if (kind === "click") mouseSteps.push(["down", a], ["up", a]);
+		else if (kind === "down" || kind === "up") mouseSteps.push([kind, a]);
 		else {
 			const n = Math.max(1, Math.ceil(Math.max(Math.abs(a), Math.abs(b)) / px));
 			let x = 0;

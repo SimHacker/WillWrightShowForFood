@@ -135,7 +135,7 @@ classbegin
 	      /zwm.size get cvx exec
 	    grestore
 	} {
-	    /size /framebufferof self send send 2 mul exch 2 mul exch
+	    pop /size /framebufferof self send send 2 mul exch 2 mul exch
 	} ifelse
     } def
 
@@ -802,7 +802,8 @@ def
 } /installmethod ClassWindow send
 
 /destroy {
-    Mapped
+    % Under the disk's window.ps 1.109 the destroys below leave a dictionary on the stack.
+    Mapped mark
     self XCanvas? {
 	/X11 3 0 findpackage beginpackage   	%++%
 	XID xfreeresource   % For newXcanvas hack:
@@ -822,6 +823,7 @@ def
     /HelpWindow unpromote
     /NoHelp unpromote
     /destroy super send
+    cleartomark
     
     {
 	VWM_Hidden not {
@@ -1433,10 +1435,12 @@ classend def
 	} ifelse
 } /installmethod DefaultsService send
 
+% Run from psh under owm, a ClassEventMgr of its own never got the panel's clicks; TNT's global
+% one, which tracks the window frames, does.
 /EventManager userdict /EventManager known {
     EventManager
 } {
-    /new ClassEventMgr send 
+    /GlobalEventMgr where { pop GlobalEventMgr } { /new ClassEventMgr send } ifelse
 } ifelse def
 
 /VirtualWindows [
@@ -1505,10 +1509,18 @@ classend def
 
 	    EventManager /activate VirtualWindow send
 	    /place VirtualWindow send
+	    gsave framebuffer setcanvas
+		/size framebuffer send pop /size VirtualWindow send pop sub 0
+		/move VirtualWindow send
+	    grestore
 
 	    (Virtual Universe) /setlabel VirtualWindow send
 	    /map VirtualWindow send
 	    VirtualWindow /Stuck true put
+
+	    % For the root menu (rootmenu.ps): Rooms shows the window and sets the rooms.
+	    framebuffer /VWMUniverse VirtualWindow put
+	    framebuffer /VWMRooms [rooms VirtualCanvas] put
 
 	    VirtualWindow 
 	end
@@ -1577,3 +1589,8 @@ UserProfile /UsePaintRoot? true put
 /k {
 userdict cleanoutdict quit
 } def
+
+% The Virtual Universe windows live in this process's dictionaries, and TNT destroys an object
+% nothing holds, so the process waits here, the way owm's listener keeps owm.ps running.
+% A /VWMQuit event ends it.
+createevent dup /Name /VWMQuit put expressinterest awaitevent pop k

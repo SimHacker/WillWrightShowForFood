@@ -227,9 +227,12 @@ Fixes the build makes, found on the machine:
 
 Testing in `sparc-prom.mjs`: the pointer starts in the middle of the screen, and a short
 `--mouse-at` after a long idle can be lost or doubled. Pin it first with
-`--mouse-fast-at S -2000 -2000`, then move from the top-left corner; under the workstation's
-session the X server doubles slow motion, so a move of 176,176 lands near 352,352. Typing
-needs a click into the jet first. The 4-row console jet hides NeWS errors; for a look at them,
+`--mouse-fast-at S -2000 -2000`, then move from the top-left corner. Pin it twice, a few
+seconds apart: one about 600 seconds in, as the console jet came up, stopped at 142,16. Without
+`xset m 1 1` the X server accelerates motion, so a move of 176,176 lands near 352,352;
+`.xinitrc` now sets it, and with it moves land to the pixel, slow or fast. Typing needs a
+click into the jet first. A PNG is the full 1152 by 900; read coordinates off it, not off a
+scaled view. The 4-row console jet hides NeWS errors; for a look at them,
 put a `.xinitrc` with `jet -C -r 50 -c 100` on a clone of the disk.
 
 OpenWindows comes up without the deskset. Started on the cgthree: a short console
@@ -513,7 +516,8 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   2.17 (`/home/SimCity-X11`, `simcity-x11 &`) has a Node Locked Multi Player key: a window's
   "Add Player..." takes an X display, `:0` for a second player on this screen, `host:0` for
   another machine once the emulator has a network. `simcity-keygen` makes new keys.
-- `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands where the browser's is.
+- Done on the work disk: `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands
+  where the browser's is (the snapshots made before it type it into the upper jet).
 - Server errors in `~/openwin.log` and `~/news11.log`, copied to ttya, which the page shows
   as Serial port A.
 - The root menu: `news-workstation/rootmenu.ps`, which `.xinitrc` loads after owm and
@@ -576,6 +580,35 @@ All in on owm (Don, 6 December 2026). What it has and lacks:
   so it is to be merged with owm's tab windows, not loaded beside them (owm takes only its empty
   `AutoSticky` today). `NeWS/pan.ps` is a panner, and `piewm` (pie menus on tvtwm's virtual
   desktop) the X11 design to follow. The root pie gets Rooms and the panner.
+- Rooms and the panner, built: loaded beside owm after all. The workstation has its own
+  `vwm.ps` (`news-workstation/vwm.ps`, 1.9 committed with its fixes; `build.sh home` installs
+  it), and `.xinitrc` runs `psh /usr/local/news/vwm.ps &` after the root menu. Its Virtual
+  Universe window sits in the bottom right corner, stuck, on every room: three room buttons
+  (room1, room2, room3, any number at once) over a map of a desktop twice the screen each way.
+  A drag of the view's outline in the map pans: every window not stuck moves. A drag of a
+  window in the map moves the window, nine pixels for one. A room button off unmaps the windows
+  in no room shown; a new window goes in the rooms showing. owm's X frames and tab windows are
+  `ClassWindow`s, so they go with their rooms and pan like the rest. The root pie's
+  Workspace has Rooms: Virtual Universe (shows or hides the window), Room 1, 2, 3 and All
+  Rooms, rootmenu.ps's `VIRTUAL_UNIVERSE`, `[n] ShowRooms` and `ALL_ROOMS`. They find the
+  window and the rooms on the frame buffer, where vwm leaves them (`VWMUniverse`, `VWMRooms`).
+  Three fixes made it work under owm and the disk's TNT:
+  - `view_size` left the defaults dictionary on the stack when `zwm.size` is not set (it never
+    is here), so every paint and every click in the map was a dictionary off; a click on a
+    window in the map was a `/typecheck` in `InWindowFrame?`.
+  - Loaded by a psh that ends, the Virtual Universe window is an object no one holds, and the
+    first event after it showed (a `KBMappingNotify`) had TNT destroy it as obsolete. vwm's
+    own `/destroy` then failed (`/typecheck` in `if`: TNT's window.ps 1.109 leaves a dictionary
+    on the stack where vwm's override, written for 1.110, wants `Mapped`). The file now waits at
+    its end, as owm's listener does, until a `/VWMQuit` event; the destroy brackets the
+    leftovers with a mark.
+  - The window's own `ClassEventMgr` never got the room buttons' clicks; TNT's
+    `GlobalEventMgr`, which tracks the frames, does.
+
+  Checked on clones: a click in each room button, a pan, a drag of a window in the map, and
+  from the root pie Room 2, Room 1, Virtual Universe off and on again. `FindVRoom` is still
+  not written: with vwm moving the windows themselves, owm puts a new frame on the frame
+  buffer where it maps, which is the view.
 - How they fitted together, from Don on Hacker News ([25 and 26 May
   2025](https://news.ycombinator.com/item?id=44090686), on Plwm, a window manager in Prolog): the
   tab windows, the pie menus, the virtual scrolling desktop and the rooms were "all independent

@@ -23,7 +23,12 @@ else
     sleep 20
     # The pie menu on the background (rootmenu.ps).
     psh /usr/local/news/rootmenu.ps > $HOME/rootmenu.log 2>&1
+    # Rooms and the panner, the Virtual Universe window (vwm.ps). Like owm.ps it keeps running.
+    psh /usr/local/news/vwm.ps > $HOME/vwm.log 2>&1 &
 fi
+
+# The cursor moves a pixel for a pixel, so the page's pointer lands where the browser's is.
+xset m 1 1
 
 $HOME/.openwin-init
 exec $OPENWINHOME/demo/jet -C -r 4 -c 108

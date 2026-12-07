@@ -10,7 +10,8 @@
 % command or a file name is the server's environment. A pie with more than eight items keeps
 % seven and puts the rest under More. olwm's keywords are owm's procedures of the same names,
 % here again since owm's are in its own connection: REFRESH, PROPERTIES, SAVE_WORKSPACE, EXIT,
-% OPEN_CLOSE_SELN, FULL_RESTORE_SIZE_SELN, BACK_SELN and QUIT_SELN; and RELOAD and POSTSCRIPT.
+% OPEN_CLOSE_SELN, FULL_RESTORE_SIZE_SELN, BACK_SELN and QUIT_SELN; and RELOAD, POSTSCRIPT, and
+% for vwm.ps's rooms, VIRTUAL_UNIVERSE and ALL_ROOMS.
 % A keyword it does not know drops the item.
 %
 % A launch is runprogram (forkunix in NeWS 1): the server's own environment, from openwin,
@@ -46,6 +47,20 @@ Menus begin
 
 /Do { % proc => notifier
     [/pop cvx /pop cvx Menus /begin cvx 6 -1 roll /exec cvx /end cvx] cvx
+} def
+
+% vwm.ps's rooms: the settings in the Virtual Universe window, and the panner, whose notifier
+% hides the windows in no room shown. Rooms are numbered from 0. POSTSCRIPT [1] ShowRooms.
+/ShowRoomsOn { % [rooms] fb => -
+    dup /VWMRooms known {
+	/VWMRooms get aload pop				% [rooms] settings panner
+	2 index 2 index /setvalue exch send
+	2 index 3 1 roll /room_notifier exch send pop
+    } { pop pop } ifelse
+} def
+
+/ShowRooms { % [rooms] => -
+    FBs { 1 index exch ShowRoomsOn } forall pop
 } def
 
 /Pie { % [items] => pie
@@ -98,6 +113,27 @@ Builtins begin
 	buttons /setbuttons notice send
 	null /open notice send
     grestore
+} def
+
+% Rooms and the panner, when vwm.ps has left its window and rooms on the frame buffers.
+/VIRTUAL_UNIVERSE {
+    FBs {
+	dup /VWMUniverse known {
+	    /VWMUniverse get dup /Mapped get {
+		/unmap exch send
+	    } {
+		dup /totop exch send /map exch send
+	    } ifelse
+	} { pop } ifelse
+    } forall
+} def
+
+/ALL_ROOMS {
+    FBs {
+	dup /VWMRooms known {
+	    [ 0 1 3 index /room_list get length 1 sub {} for ] exch ShowRoomsOn
+	} { pop } ifelse
+    } forall
 } def
 
 /OPEN_CLOSE_SELN {

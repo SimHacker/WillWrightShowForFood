@@ -4,8 +4,9 @@
 # and one with more than eight items keeps seven and puts the rest under More. Under olwm
 # (openwin-olwm) olwm reads it as its own menus.
 #
-# Besides olwm's keywords, rootmenu.ps knows RELOAD, which reads this file again, and
-# POSTSCRIPT, which runs the rest of the line in the server.
+# Besides olwm's keywords, rootmenu.ps knows RELOAD, which reads this file again, POSTSCRIPT,
+# which runs the rest of the line in the server, and for the rooms of vwm.ps,
+# VIRTUAL_UNIVERSE, which shows or hides the Virtual Universe window, and ALL_ROOMS.
 #
 
 "Workstation" TITLE
@@ -68,6 +69,13 @@
 "NeMACS"	exec /usr/local/bin/emacs
 
 "Workspace" MENU
+	"Rooms" MENU
+		"Virtual Universe" DEFAULT	VIRTUAL_UNIVERSE
+		"Room 1"			POSTSCRIPT [0] ShowRooms
+		"Room 2"			POSTSCRIPT [1] ShowRooms
+		"Room 3"			POSTSCRIPT [2] ShowRooms
+		"All Rooms"			ALL_ROOMS
+	"Rooms" END
 	"Programs"	MENU	$OPENWINHOME/lib/openwin-menu-programs
 	"Utilities"	MENU	$OPENWINHOME/lib/openwin-menu-utilities
 	"Demos"		MENU	$OPENWINHOME/lib/openwin-menu-demo
