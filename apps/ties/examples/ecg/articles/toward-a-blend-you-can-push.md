@@ -9,10 +9,12 @@ synonyms:
   - ECG: The Whole Story
   - ecg on one page
   - play
-definition: "Tom Ngo's ECG, live. A blendshapes demo hands you the weights and the picture follows. Here you push the picture, a face or a pose or a bar, and the blend follows."
+definition: "A cartoon face you can grab and pull, and the same dragging on a head, a screen of windows, and a band. Tom Ngo's ECG, live."
 ---
 
-A blendshapes demo hands you the weights and the face follows, and this page runs the other way. The face below is a blend of drawings you can name (ten mouths, twelve expressions), a hand on a lip solves for the blend that already has the lip there, and those weights follow the mouth. A line you type, or a sound you make, is that same solve, so the face talks from the sound. Further down, a pose, a screen of windows, and a bar of music are that push on other numbers, one idea at a time, and the file that computes each idea opens beside the drawing.
+This is a cartoon face you can grab and pull. It has ten drawings of mouth shapes and twelve of expressions, and when you drag a lip it works out how much of each drawing to mix so the lip ends up where you dragged it. Type something and press Say and it talks, or press Listen and talk to it and it moves its mouth along with your voice.
+
+The same dragging works on anything you can describe with numbers. The rest of the page builds it up one idea at a time, starting from a mouth with two drawings, through a head you turn by the nose and a screen of windows that rearranges itself when you drag one window's corner, to a band you drag from plain toward brighter. Under each demo you can open the data and the code that does it.
 
 ```transclude
 article: "Mouther"
@@ -20,7 +22,7 @@ article: "Mouther"
 
 That face is **ECG**, Tom Ngo's module from Interval Research (1996). The letters are his. Patent [US5933150](https://patents.google.com/patent/US5933150) expired on 6 August 2016, which he was glad about, because he wants people to use it and to write it again in Unity, Godot, Blender, or C#.
 
-Pulling the lip was a push. **Toward** is the word for that push. **Ways** are the directions you can push along (a smile, a brighter vowel, faster, deeper, calmer, funkier). The papers call the same gesture direct manipulation. This page says toward.
+When you pull the lip you are pushing the face toward some of its drawings and away from others, so this page calls that **toward**, and calls the directions you can push in (a smile, a brighter vowel, faster, deeper, calmer, funkier) **ways**. The research papers call it direct manipulation.
 
 Under the big demos, the file names are the pieces of the data, and they open beside this page, and so does the code. The TypeScript is one copy of the module, in [packages/ecg](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg). The words for the pieces, and the plan for the band and the body, live in [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md).
 
