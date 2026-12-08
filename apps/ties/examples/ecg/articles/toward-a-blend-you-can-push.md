@@ -9,10 +9,10 @@ synonyms:
   - ECG: The Whole Story
   - ecg on one page
   - play
-definition: "Tom Ngo's ECG, live. Interpolation already gives you the blend. The push puts your hand on the result: a face, a pose, a layout, a bar, or the same shape an attention head blends."
+definition: "Tom Ngo's ECG, live. A blendshapes demo hands you the weights and the picture follows. Here you push the picture, a face or a pose or a bar, and the blend follows."
 ---
 
-Grab the face and pull.
+A blendshapes demo hands you the weights and the face follows, and this page runs the other way. The face below is a blend of drawings you can name (ten mouths, twelve expressions), a hand on a lip solves for the blend that already has the lip there, and those weights follow the mouth. A line you type, or a sound you make, is that same solve, so the face talks from the sound. Further down, a pose, a screen of windows, and a bar of music are that push on other numbers, one idea at a time, and the file that computes each idea opens beside the drawing.
 
 ```transclude
 article: "Mouther"
@@ -20,7 +20,7 @@ article: "Mouther"
 
 That face is **ECG**, Tom Ngo's module from Interval Research (1996). The letters are his. Patent [US5933150](https://patents.google.com/patent/US5933150) expired on 6 August 2016, which he was glad about, because he wants people to use it and to write it again in Unity, Godot, Blender, or C#.
 
-Pulling the lip was a push. The face was already a blend of drawings you can name, and your hand moved that blend toward the drawing that has the lip where you put it. **Toward** is the word for the push. **Ways** are the directions you can push along (a smile, a brighter vowel, faster, deeper, calmer, funkier). The papers call the same gesture direct manipulation. This page says toward.
+Pulling the lip was a push. **Toward** is the word for that push. **Ways** are the directions you can push along (a smile, a brighter vowel, faster, deeper, calmer, funkier). The papers call the same gesture direct manipulation. This page says toward.
 
 Under the big demos, the file names are the pieces of the data, and they open beside this page, and so does the code. The TypeScript is one copy of the module, in [packages/ecg](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/ecg). The words for the pieces, and the plan for the band and the body, live in [NAMES.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/ecg/NAMES.md).
 

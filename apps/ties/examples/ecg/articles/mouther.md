@@ -6,10 +6,8 @@ synonyms:
 definition: "A talking cartoon face with ten mouth shapes and twelve expressions, after Golan Levin's Mouther (1995). It says what you type, listens to your voice, pulls faces, and you can grab its lips and pull."
 ---
 
-Golan Levin used the ECG editor to build the vector face for **Mouther** (Interval Research, 1995, with Malcolm Slaney and Tom Ngo), by dragging the eyes and the mouth around like you'd naturally want to. This one listens too: type something and press Say, press Listen and talk, or grab a lip.
-
 ```ecg
-title: Mouther, after Golan Levin (1995)
+title: Grab a lip. Type a line and press Say, or press Listen and talk.
 include:
   - data/mouther/sounds.yml
   - data/mouther/faces.yml
@@ -18,6 +16,8 @@ include:
   - data/mouther/speech.yml
   - data/mouther/eyes.yml
 ```
+
+Golan Levin used the ECG editor to build the vector face for **Mouther** (Interval Research, 1995, with Malcolm Slaney and Tom Ngo), by dragging the eyes and the mouth around like you'd naturally want to. This one listens too.
 
 The file names under the face are the pieces. Open one.
 
