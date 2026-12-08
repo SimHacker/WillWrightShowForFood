@@ -72,7 +72,7 @@ SPARCstation, sharing one core in the browser and on Node.
 - [`about-host.md`](about-host.md): the career on one screen.
 - [`hire-me.md`](hire-me.md): available for hire, 2026; references Will Wright and Henry Minsky.
 - [`machine-room.md`](machine-room.md): the open stack. moollm, the machine room, PIXIE, Micropolis, Soul City, Screen Angel.
-- [`seeing-the-source.md`](seeing-the-source.md): why the code is open, old, and educational, and the city as a coprocessor.
+- [`seeing-the-source.md`](seeing-the-source.md): why the code is open, old, and educational, the city as a coprocessor, and [ECG](https://hyperties.org/read/ecg/the-whole-story/) as a seed.
 - [`leela.md`](leela.md): the day job, and the AI Lab years it continues.
 - [`media.md`](media.md): photos and screenshots, from the Queen's Day Lisp shirt to Micropolis demos.
 - [`GLANCE.md`](GLANCE.md), [`CARD.md`](CARD.md), [`CARD.yml`](CARD.yml), [`CHARACTER.yml`](CHARACTER.yml): the same profile at four lengths.

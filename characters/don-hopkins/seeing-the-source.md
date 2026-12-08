@@ -93,5 +93,23 @@ core is what makes that a program rather than a metaphor. The machines that
 would run those languages are already in the room, and described in
 [the open stack](machine-room.md).
 
+## A seed
+
+[ECG: The Whole Story](https://hyperties.org/read/ecg/the-whole-story/) is one
+piece of work a company can train on by itself. It is Tom Ngo's Embedded
+Constraint Graphics, from Interval Research in 1996, rewritten in TypeScript
+after the patent expired in 2016. Tom wants it used, and written again. The
+page is the development in public: each step adds one idea, the drawing is
+live, and the file that computes that idea opens beside it. The code is
+[packages/ecg](../../packages/ecg/README.md). It is meant as a seed. A person,
+or a model, can read it and grow another implementation.
+
+The next piece is practical, and it can be sponsored. Integrate the
+[Vitamoo](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo)
+character animation into ECG, then add music, and the result is a dancing
+game. The code stays open. The sponsor is credited. The chat that built the
+ECG page can go with the code, so the buyer gets the process as well as the
+artifact. The offer is [hire-me.md](hire-me.md).
+
 [Portfolio](landing.md) · [Open stack](machine-room.md) · [Leela](leela.md) ·
 [Hire me](hire-me.md) · [Career](README.md)

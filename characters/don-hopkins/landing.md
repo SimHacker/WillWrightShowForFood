@@ -13,6 +13,7 @@ résumé. The offer is a separate file.
 | The day job | [Leela](leela.md) · [leela.ai](https://leela.ai) |
 | The career | [Don Hopkins](README.md) |
 | Why this code | [Seeing the source](seeing-the-source.md) |
+| A seed you can train on | [ECG: The Whole Story](https://hyperties.org/read/ecg/the-whole-story/) · [the note](seeing-the-source.md#a-seed) |
 | The offer | [Hire me](hire-me.md) |
 
 ## One line through it

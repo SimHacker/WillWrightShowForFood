@@ -50,10 +50,12 @@ Both will take a reference call. Contact details on request —
 We wander off in different directions for years, gathering the most interesting and
 potent pollen — new engines, new languages, new AI — then get back together in the
 hive and brew it into things neither of us could make before. SimCity ports led to
-The Sims tools; a coffeeshop iPhone app led back to Stupid Fun Club Storymaker, 
-Bar Karma audience scripted TV show, and Urban Safari; open-source
-SimCity for the OLPC led to the Micropolis project; and all of it led here. 
-That pattern — leave, learn hard things, return, compound — is the career.
+The Sims tools; location based iPhone apps and TomTom BitTorrent map distribution 
+led back to Stupid Fun Club Storymaker, Bar Karma audience scripted TV show, 
+and Urban Safari; open-source SimCity for the OLPC led to the Micropolis project; 
+and all of it led here. 
+That pattern — leave, learn hard things in the indie and industrial fields, return, 
+compound — is the career.
 
 ## Work that funds the open systems
 
@@ -62,6 +64,29 @@ it, with the results staying open, gives the sponsor the process as well
 as the artifact: the moollm skills, and the way the model is used inside
 the development environment. The rate, and expenses such as model tokens,
 belong in the contract.
+
+That shape of work is one I have already done in the open. For John
+Gilmore I wrote a Python module that plugs together, configures, tests,
+and drives GNU Radio. SWIG wrapped the template C++ so Python could
+script it and instrument it, and the GNU configuration script was
+changed to run SWIG and build the module. The same bridge, SWIG from
+C++ into Python, is how Micropolis opened SimCity to a scripting
+language. The account is on
+[the résumé](https://donhopkins.com/home/resume.html).
+
+The word for giving that work away came from a joke I mailed Richard
+Stallman. In 1984 I returned a 68000 manual with a sticker that said
+Copyleft, all rights reversed. He took the word for the license. The
+envelope is
+[here](../richard-stallman/media/copyleft-envelope-1984.yml).
+
+One piece is ready to point at.
+[ECG: The Whole Story](https://hyperties.org/read/ecg/the-whole-story/) is Tom
+Ngo's Embedded Constraint Graphics, rewritten so a person or a model can read
+each idea and grow another implementation. The next deliverable is Vitamoo
+character animation inside that system, then music, as a dancing game. Open
+source. The sponsor is credited. The chat that built the page can go with the
+code. The writeup is [a seed](seeing-the-source.md#a-seed).
 
 ## What I want to work on
 
