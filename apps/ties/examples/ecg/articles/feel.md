@@ -5,7 +5,7 @@ synonyms:
 definition: "The two-zone face with every feel knob live: damping, snap, spring, inertia, overshoot, sticky. Rubber, clay and puppet presets."
 ---
 
-The patent specifies the state. Feel is left for you to set with your hands.
+The patent says what the state is. It doesn't say how a drag should feel in your hand, and that part you learn by pulling.
 
 | Knob | What it does | What it costs |
 |------|--------------|---------------|
@@ -16,7 +16,7 @@ The patent specifies the state. Feel is left for you to set with your hands.
 | overshoot | lets weights dip below zero at a wall, then springs back | too much looks broken |
 | sticky | a detent at the face between zones | notchy if overdone |
 
-Try the presets, then move the knobs yourself. **Rubber** stretches past a wall and wobbles back. **Clay** stays where you leave it. **Puppet** keeps going after a flick and clicks from zone to zone.
+Try the presets, then mess with the knobs yourself. **Rubber** stretches past the walls and wobbles back. **Clay** stays where you leave it. **Puppet** keeps moving after you flick it, and clicks when it crosses from one zone into the next.
 
 ```ecg
 title: Feel

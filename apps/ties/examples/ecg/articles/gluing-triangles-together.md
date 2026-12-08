@@ -7,12 +7,12 @@ synonyms:
 definition: "The same face, split into two triangles that share an edge. The state walks from one into the other without a bump."
 ---
 
-Tom glues small simplices, **zones**, along shared faces. One big simplex mixes every expression with every other, and a frown mixed with a smile is mush. This face has two zones. They share the edge from neutral to surprise:
+Tom glues small simplices, **zones**, along shared faces, because one big simplex blends everything with everything and a frown mixed with a smile is mush. This face has two zones that share the edge from neutral to surprise:
 
 - neutral, smile, surprise
 - neutral, surprise, frown
 
-The shaded zone in the panel is the current one. Start at smile. Drag the middle of the mouth up into a frown. The state hits the boundary, steps across at the blend it has reached, and keeps going. Tom's **via point** is that crossing: the shared examples keep their proportions, and the new one starts at zero. The face stays continuous. No zone contains both smile and frown, so the path never mixes those two.
+The shaded zone in the panel is the one you're in. Start at smile and drag the middle of the mouth up into a frown. The state runs into the boundary, steps across at exactly the blend it had reached (Tom's **via point**: the shared examples keep their proportions, the new one starts at zero), and keeps going. The face doesn't jump, and it never passes through a smile-frown blend, because no zone contains both.
 
 ```ecg
 title: Two zones
@@ -39,4 +39,4 @@ view: [-46, -46, 92, 92]
 ghosts: none
 ```
 
-The readout under the panel names each crossing: the zone it left, the zone it entered, and the face it crossed. Drag the middle of the mouth straight up and the crossing is neutral alone. A shared face can be a single example.
+The readout under the panel names each crossing: which zone it left, which it entered, and through which face. Drag the mouth's middle straight up and it crosses at neutral itself. A shared face can be a single example, not only a whole edge.

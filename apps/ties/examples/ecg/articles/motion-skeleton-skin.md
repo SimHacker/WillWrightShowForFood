@@ -6,19 +6,13 @@ synonyms:
 definition: "A person and a cat drawn with the same four expressions. Drag either and both make the face; record a performance and play it back on both."
 ---
 
-Tom splits an animation into three pieces you can swap:
+Tom splits an animation into three pieces you can swap. The **clip motion** is how the state moves over time, a path through the simplices. The **graphic skeleton** is one character's examples, turning a state into points. The **graphic skin** is how those points get drawn.
 
-- the **clip motion**: the path of the state through the simplices
-- the **graphic skeleton**: one character's examples, which turn a state into points
-- the **graphic skin**: how those points are drawn
+A person and a cat, drawn separately, with the same four expressions under the same names. Their points have nothing in common (the cat has ears and no brows), but they share a state, so one state drives both and you can drag either drawing.
 
-A person and a cat, drawn apart, with the same four expression names. The cat has ears and no brows. The person has brows and no ears. They share a state, so one state drives both. Drag either drawing.
+Pull the cat's ears up and the person looks surprised, even though the person has no ears. The ears and the brows are two drawings of the same thing. So one state can drive as many characters as you give it drawings for: a dog drops its ears where the cat flattens them, a bird puffs its feathers, and if you add an expression called *lie*, Pinocchio's nose grows while Nixon's jowls give the tell.
 
-Pull the cat's ears up. The person looks surprised. Ears and brows are two drawings of one state.
-
-One state can drive as many characters as you give it drawings for. A dog drops its ears where the cat flattens them. A bird puffs its feathers. Add an expression called *lie*: Pinocchio's nose grows, and Nixon's jowls give the tell.
-
-Press **Record**. Perform on the person. Press **Stop**, then **Play**. The recording is weights over time, so the cat plays it too.
+Press **Record**, perform something on the person, then **Stop** and **Play**. The recording is only weights over time, so it plays on the cat too.
 
 ```ecg
 title: Same face, two characters
@@ -64,6 +58,6 @@ characters:
       - { line: [30, -6, 50, -2] }
 ```
 
-The examples can be joint angles instead of drawings. The state is then a blend of postures. Ken Perlin's **Improv**, with Athomas Goldberg at the NYU Media Research Lab ([SIGGRAPH 96](https://mrl.nyu.edu/projects/improv/)), drove interactive actors that way. It layered weighted actions on a skeleton, and added noise so they never froze. Don Hopkins built the character animation for The Sims 1 from that idea.
+The examples don't have to be drawings. They can be skeleton poses, a body's joint angles at the corners, the state a blend of postures. Ken Perlin's **Improv**, with Athomas Goldberg at the NYU Media Research Lab ([SIGGRAPH 96](https://mrl.nyu.edu/projects/improv/)), drove interactive actors that way, layering weighted actions on a skeleton and adding noise so they never stood dead still. I built the character animation for The Sims 1 off that.
 
-Mouther works the same way. The voice moves the state. The face is a skin.
+Mouther is the same arrangement. The voice moves the state, and the face is a skin.

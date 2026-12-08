@@ -6,9 +6,9 @@ synonyms:
 definition: "A face with seven points and four expressions. Hold two points, or pin some, and the solver compromises."
 ---
 
-The face has three mouth points and two points on each brow. Four expressions share one tetrahedron.
+A face: three points of mouth, two of each brow, four expressions blended in one tetrahedron.
 
-Pull a mouth corner up. The face smiles, and the brows lift with it, because they moved with the mouth in these examples. Push a brow down. The face frowns.
+Grab a mouth corner and pull it up. The face smiles, and the brows lift too, because in these examples they moved with the mouth. Grab a brow and push it down and you get the frown.
 
 ```ecg
 title: A face, four expressions
@@ -30,6 +30,6 @@ view: [-46, -46, 92, 92]
 ghosts: none
 ```
 
-**Shift-click** both inner brow points. That pins them. Pull the mouth again. Each pin adds two rows to J. With three handles, **J is 6×3, tall**, and the solver splits the difference. A big smile with the brows held low is a face that matches none of the four examples.
+Now **shift-click** both inner brow points to pin them, and pull the mouth again. Each pin adds two rows to J, and with three handles **J is 6×3, tall**, so the solver has to split the difference. Pull the mouth into a big smile with the brows pinned low and you get something sly that isn't any of the four examples you drew.
 
-On a touch screen, two fingers can drag two points at once. The rows stack the same way.
+On a touch screen, drag two points at once with two fingers. Same stacking of rows.

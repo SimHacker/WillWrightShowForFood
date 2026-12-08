@@ -6,11 +6,9 @@ synonyms:
 definition: "A box with three tilts, and an edge that sets it down one box-width along with its corners renamed. Push it and it rolls."
 ---
 
-Same edge, used for a roll instead of a crawl. A box has three poses: sitting flat, tilted 30° up onto its bottom-right corner, and tilted 60°. Past 60° it lands flat again, one box-width along.
+Same trick, a roll instead of a crawl. A box has three poses: sitting flat, tilted 30° up onto its bottom-right corner, and tilted 60°. Past 60° it lands flat again, one box-width along, but on its side: the corner it pivoted on is now bottom-left, and the next roll has to pivot on the corner that was top-right. So the edge from 60° back to flat carries one box-width to the right **and a renaming of the corners**. Renaming points is a linear map on the drawing like any other, so an edge can carry it, and walking the edge backwards renames them back.
 
-It lands on its side. The corner it pivoted on is now bottom-left, and the next roll pivots on the corner that was top-right. The edge from 60° back to flat carries a shift of one box-width **and a renaming of the corners**. Renaming points is a linear map, like a translation, so an edge can carry it. Walk that edge backwards and the names return.
-
-Push a top corner to the right. The bottom-right corner is the pivot, so it cannot drive this roll. After the roll, a different corner is the pivot. Push left and it rolls back.
+Push a top corner to the right. The bottom-right corner is the pivot, so it can't drive this roll, and after the roll a different corner is the pivot. Push left and it rolls back.
 
 ```ecg
 title: A box that rolls
@@ -36,4 +34,4 @@ decor:
 view: [-1.5, -0.6, 10, 4]
 ```
 
-Watch the box in the middle of a roll. It shrinks a little. The solver places each pose once, when the state enters a zone, and then blends those placed poses in a straight line. A corner cuts the chord of its arc. That is Tom's **linearized configuration map**. You lose a little accuracy, and the drag stays a small linear solve. More poses shorten the chords.
+Look closely mid-roll and the box shrinks a little. Each pose is placed once, when the state enters a zone, and then those placed poses blend in a straight line, so a corner cuts across the chord of its arc instead of following it. That's Tom's **linearized configuration map**. It costs a little accuracy and it keeps the drag a small linear solve. More poses, shorter chords.
