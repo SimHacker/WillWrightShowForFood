@@ -1,14 +1,15 @@
 ---
-title: "Toward"
+title: "Toward a blend you can push"
 author: Don Hopkins
 email: don@donhopkins.com
 date: 2026-11-09
 synonyms:
+  - Toward
   - the whole story
   - ECG: The Whole Story
   - ecg on one page
   - play
-definition: "Tom Ngo's ECG, live. Push a blend toward a smile, a pose, a layout, or a funkier bar. The patent expired in 2016 and Tom wants it used."
+definition: "Tom Ngo's ECG, live. Interpolation already gives you the blend. The push puts your hand on the result: a face, a pose, a layout, a bar, or the same shape an attention head blends."
 ---
 
 Grab the face and pull.

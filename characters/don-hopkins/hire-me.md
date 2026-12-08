@@ -72,7 +72,7 @@ script it and instrument it, and the GNU configuration script was
 changed to run SWIG and build the module. The same bridge, SWIG from
 C++ into Python, is how Micropolis opened SimCity to a scripting
 language. The account is on
-[the résumé](https://donhopkins.com/home/resume.html).
+[an old résumé](https://donhopkins.com/home/resume.html).
 
 The word for giving that work away came from a joke I mailed Richard
 Stallman. In 1984 I returned a 68000 manual with a sticker that said
@@ -81,7 +81,7 @@ envelope is
 [here](../richard-stallman/media/copyleft-envelope-1984.yml).
 
 One piece is ready to point at.
-[ECG: The Whole Story](https://hyperties.org/read/ecg/the-whole-story/) is Tom
+[Toward a blend you can push](https://hyperties.org/read/ecg/toward-a-blend-you-can-push/) is Tom
 Ngo's Embedded Constraint Graphics, rewritten so a person or a model can read
 each idea and grow another implementation. The next deliverable is Vitamoo
 character animation inside that system, then music, as a dancing game. Open

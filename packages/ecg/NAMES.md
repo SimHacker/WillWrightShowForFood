@@ -1,7 +1,7 @@
 # What to call it
 
 Notes from December 2026. ECG stays the module name. The words on the page are plainer.
-The live page that uses them is [Toward](../../apps/ties/examples/ecg/articles/the-whole-story.md).
+The live page that uses them is [Toward a blend you can push](../../apps/ties/examples/ecg/articles/toward-a-blend-you-can-push.md).
 
 ## The module name
 

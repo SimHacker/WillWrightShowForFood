@@ -160,6 +160,20 @@ function buildDatabases() {
 
 export const databases = buildDatabases();
 
+/**
+ * Filenames that moved. The old URL still has to answer, including in the
+ * static build, where only prerendered entries exist as files.
+ */
+export const movedSlugs = [
+	{ db: 'ecg', from: 'the-whole-story', to: 'toward-a-blend-you-can-push' },
+	{ db: 'ecg', from: 'toward', to: 'toward-a-blend-you-can-push' }
+];
+
+/** The slug this address now lives at, or null. */
+export function movedTo(db, slug) {
+	return movedSlugs.find((m) => m.db === db && m.from === slug)?.to ?? null;
+}
+
 export function listDatabases() {
 	return [...databases.values()]
 		.map((db) => ({

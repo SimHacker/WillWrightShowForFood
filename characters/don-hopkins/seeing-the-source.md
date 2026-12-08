@@ -95,7 +95,7 @@ would run those languages are already in the room, and described in
 
 ## A seed
 
-[ECG: The Whole Story](https://hyperties.org/read/ecg/the-whole-story/) is one
+[Toward a blend you can push](https://hyperties.org/read/ecg/toward-a-blend-you-can-push/) is one
 piece of work a company can train on by itself. It is Tom Ngo's Embedded
 Constraint Graphics, from Interval Research in 1996, rewritten in TypeScript
 after the patent expired in 2016. Tom wants it used, and written again. The

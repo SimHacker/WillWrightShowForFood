@@ -140,7 +140,7 @@ complex. Any posture is barycentric blend weights over those vertices,
 and dragging a feature solves for the weights. ECG generalizes blend
 shapes; Ngo built it for direct-manipulation character animation. The
 engine is [packages/ecg](../ecg/), and the walk-through with live demos
-is [Toward](../../apps/ties/examples/ecg/articles/the-whole-story.md).
+is [Toward a blend you can push](../../apps/ties/examples/ecg/articles/toward-a-blend-you-can-push.md).
 
 The input mapping becomes one chain, every link declared:
 
