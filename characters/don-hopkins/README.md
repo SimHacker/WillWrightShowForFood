@@ -12,6 +12,9 @@ User-interface designer and programmer. Pie menus, SimCity on Unix, The Sims, Mi
 and this repository, including the [Machine Room](https://hyperties.org/machine/), whose
 old computers run in the browser. Lives in Amsterdam.
 
+A company can start at [`landing.md`](landing.md). The offer is [`hire-me.md`](hire-me.md).
+The machines are [`machine-room.md`](machine-room.md). The day job is [`leela.md`](leela.md).
+
 Write to him by [opening an issue](https://github.com/SimHacker/WillWrightShowForFood/issues),
 or send a pull request. Photos are in [`media.md`](media.md), books in [`books/`](books/README.md),
 the short versions of this page in [`GLANCE.md`](GLANCE.md) and [`CARD.md`](CARD.md).
@@ -33,7 +36,7 @@ How to support the work is in [`SUPPORT.md`](../../SUPPORT.md).
 | 2007–2009 | TomTom, Amsterdam | Senior developer; iLoci, a memory-palace app, on the side |
 | 2014–2021 | Pantomime | Chief architect: networked AR and VR |
 | 2017– | Ground Up Software | His own company: PieCraft, Sims animation research |
-| 2021– | Leela AI | Senior software engineer |
+| 2021– | Leela AI | Senior software engineer. Architecture of the software and the infrastructure. [leela.md](leela.md) |
 | 2022– | Gallium Studios | Consulting for Will Wright: procedural voxel worlds, cellular automata |
 
 The full résumé is in [`hire-me.md`](hire-me.md) and [`career/work-history.yml`](career/work-history.yml).
@@ -56,15 +59,21 @@ repository itself is the stage: MOOLLM, where directories are rooms, and the Rep
 
 Micropolis on the web, in WebAssembly and SvelteKit. The Repo Show: conversations held in a
 GitHub repository that end in working code. The Sims content tools rebuilt for the browser:
-Transmogrifier, RugOMatic, WigFabrik. And the Machine Room, whose Apple ][ disks carry his Forth and his H19
-terminal.
+Transmogrifier, RugOMatic, WigFabrik. And the [machine room](machine-room.md): a PDP-7 running
+PIXIE, a PDP-10 running ITS and TOPS-10 with Zork, Lisp, MACSYMA, and EMACS, an Apple II
+running the Forth-83 H19 terminal he used to reach those machines over the ARPANET, and a
+SPARCstation, sharing one core in the browser and on Node.
 
 ## The files
 
 ### About him
 
+- [`landing.md`](landing.md): the page to send. One screen, linking the machines, the day job, and the offer.
 - [`about-host.md`](about-host.md): the career on one screen.
 - [`hire-me.md`](hire-me.md): available for hire, 2026; references Will Wright and Henry Minsky.
+- [`machine-room.md`](machine-room.md): the open stack. moollm, the machine room, PIXIE, Micropolis, Soul City, Screen Angel.
+- [`seeing-the-source.md`](seeing-the-source.md): why the code is open, old, and educational, and the city as a coprocessor.
+- [`leela.md`](leela.md): the day job, and the AI Lab years it continues.
 - [`media.md`](media.md): photos and screenshots, from the Queen's Day Lisp shirt to Micropolis demos.
 - [`GLANCE.md`](GLANCE.md), [`CARD.md`](CARD.md), [`CARD.yml`](CARD.yml), [`CHARACTER.yml`](CHARACTER.yml): the same profile at four lengths.
 - [`browse-the-bouquet.yml`](browse-the-bouquet.yml): every topic file here, by name.

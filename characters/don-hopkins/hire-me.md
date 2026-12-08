@@ -9,6 +9,15 @@ MOOLLM tooling, the Micropolis and Sims engineering — was designed, written, a
 by me, working with AI the way I've always worked with new instruments: hands on,
 in public, to ship. **Don't take my word for it; browse the commits.**
 
+## Where to look
+
+Send [`landing.md`](landing.md). It is one page, and it links the rest.
+
+The open stack, with the repositories and the running machines, is
+[`machine-room.md`](machine-room.md). The day job, and the AI Lab years
+before it, is [`leela.md`](leela.md). This file is the offer. Those two
+are the evidence.
+
 ## The pitch in three lines
 
 - I do **everything**: research prototypes to production, C++/TypeScript/Python,
@@ -27,9 +36,10 @@ teamed up repeatedly over ~30 years: The Sims tools and character animation, rob
 brains for the One Minute Movies, procedural voxel worlds. He's the first guest of
 [the show this repo stages](../../repo-shows/will-wright-premiere/README.md), so you
 can watch the working relationship instead of reading about it.
-- **Henry Minsky** (CEO, Leela AI; MIT AI Lab lineage) — my day-job collaborator for
+- **[Henry Minsky](../henry-minsky/README.md)** (Leela AI; MIT AI Lab lineage) — my day-job collaborator for
 years on hybrid symbolic-connectionist AI for industrial vision. At a startup that
 size I did everything: perception pipelines, infra, frontends, hard debugging.
+The public account of that job is [`leela.md`](leela.md).
 
 Both will take a reference call. Contact details on request —
 [open an issue](https://github.com/SimHacker/WillWrightShowForFood/issues) or mail
@@ -44,6 +54,14 @@ The Sims tools; a coffeeshop iPhone app led back to Stupid Fun Club Storymaker,
 Bar Karma audience scripted TV show, and Urban Safari; open-source
 SimCity for the OLPC led to the Micropolis project; and all of it led here. 
 That pattern — leave, learn hard things, return, compound — is the career.
+
+## Work that funds the open systems
+
+The open stack is the work sample. An engagement that pays for building
+it, with the results staying open, gives the sponsor the process as well
+as the artifact: the moollm skills, and the way the model is used inside
+the development environment. The rate, and expenses such as model tokens,
+belong in the contract.
 
 ## What I want to work on
 
@@ -64,6 +82,10 @@ descendant with you.
 | Talks, on the record     | [`portrayal/presentations.yml`](portrayal/presentations.yml)                        |
 | The narrative version    | [`README.md`](README.md) — the Connections thread                                   |
 | The quick sniff          | [`about-host.md`](about-host.md) · [`GLANCE.md`](GLANCE.md)                         |
+| The page to send         | [`landing.md`](landing.md)                                                          |
+| The machines, running    | [`machine-room.md`](machine-room.md) · [hyperties.org/machine/](https://hyperties.org/machine/) |
+| Why the code fits        | [`seeing-the-source.md`](seeing-the-source.md)                                      |
+| The day job              | [`leela.md`](leela.md)                                                              |
 | Canonical site           | [donhopkins.com](https://donhopkins.com)                                            |
 
 

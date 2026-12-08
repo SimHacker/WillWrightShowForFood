@@ -18,6 +18,7 @@ Set: Micropolis Founders  ·  Living · dealer of this deck
 - 🔧 **Debug-Tools-Are-Features** — ship the inspector, not just the toy
 - 🌐 **HyperTIES / NeWS / PSIBER** — PostScript hypermedia and navigable object spaces (1980s)
 - 🗂️ **MOOLLM Host** — filesystem microworld OS; `# import self from self`; YAML skills as prototypes
+- 🖥️ **Machine room** — PDP-7 PIXIE, PDP-10 ITS, the Forth terminal he dialed from. [Run it](machine-room.md) · [the page to send](landing.md)
 - 🌉 **Bridge-Builder** — UnityJS, Tcl/Tk, Python/Sugar, TurboGears, SvelteKit — glues systems so others can script them
 
 ## 🔗 Combos

@@ -8,6 +8,11 @@ bouquet:
     - CARD.yml
     - CHARACTER.yml
     - README.md
+    - landing.md
+    - hire-me.md
+    - machine-room.md
+    - seeing-the-source.md
+    - leela.md
     - about-host.md
     - ideas.md
     - media.md
