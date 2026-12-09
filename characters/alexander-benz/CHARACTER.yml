@@ -80,7 +80,7 @@ goodies:
 soul_city_bridge:
   path: "Sims 1 ⇔ Soul City ⇔ Goodies"
   why: |
-    Goodies' soul is already shaped like a soul-file: five traits and a star sign (The Sims 1 had
+    Goodies already have what a soul-file holds: five traits and a star sign (The Sims 1 had
     five personality traits and a zodiac sign), aspirations, wants and fears (The Sims 2), and
     memories, promises and journal entries that should travel with a character. Soul Angel's
     Soul Bridge is the per-game plugin that reads and writes them.

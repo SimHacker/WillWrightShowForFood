@@ -6,8 +6,8 @@ and its [Game Log](https://goodiesgame.com/devlog) as of 9 December 2026.*
 
 ## The bridge: Sims 1 ⇔ Soul City ⇔ Goodies
 
-Goodies' characters are already shaped like the ones the bridge carries. A first pass at the facet
-map, to tear apart with him:
+Goodies already have what the bridge carries. A first pass at the facet map, to tear apart with
+him:
 
 | Facet | The Sims 1 | The Sims 2 | Goodies | Soul City |
 |---|---|---|---|---|
