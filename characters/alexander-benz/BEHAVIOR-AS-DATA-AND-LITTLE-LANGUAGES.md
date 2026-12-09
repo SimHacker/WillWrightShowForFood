@@ -29,6 +29,26 @@ they are again, with what they mean for Goodies.
   was [crack-ollie.ops5](https://www.donhopkins.com/home/code/crack-ollie.ops5.txt), an expert
   system for whistleblowing on Oliver North.
 
+## What I'd tell you now: YAML Jazz
+
+I've changed my mind about one thing since 2013. Now that LLMs can read our files, YAML beats JSON
+for many uses, because it has comments, and comments mean everything to everyone. A comment tells
+a person why a number is what it is, tells the LLM what the number means, and costs the program
+nothing. MOOLLM calls this [YAML Jazz](https://github.com/SimHacker/moollm/tree/main/skills/yaml-jazz):
+the YAML is sheet music, the LLM is the musician, and the comments are where the meaning lives.
+
+```yaml
+hunger: 3      # getting peckish; she skipped lunch to finish the garden
+promise:
+  to: tomas
+  about: rita
+  days_left: 2 # he made it to day five, and he knows Ada is counting
+```
+
+The program reads the numbers. A person, or an LLM writing a Goodie's journal, reads the comments
+too. The adventure compiler turns the plain-language parts into code where it can and leaves the
+rest as jazz ([the comparison with JavaScript](https://github.com/SimHacker/moollm/blob/main/skills/yaml-jazz/YAML-VS-JAVASCRIPT.md)).
+
 ## Why it matters for Goodies
 
 A life sim is full of rules: when a spouse sees a flirt turned down, feel more secure; when a promise
