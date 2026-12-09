@@ -68,8 +68,9 @@ export const VIDEOS = {
 	},
 	codeMonkey: {
 		label: 'Jonathan Coulton, "Code Monkey"',
-		url: 'https://www.youtube.com/watch?v=AEBld6I_AKs',
-		title: "Coulton's 2006 song about a programmer, from Thing a Week Three"
+		url: 'https://www.youtube.com/watch?v=qYodWEKCuGg',
+		title:
+			"Coulton's 2006 song about a programmer, from Thing a Week Three, animated in 2008 by idleambition and Tom Weiser in two and a half weeks for an ASIFA event"
 	},
 	larsPlaylist: {
 		label: "Lars Brinkhoff's PDP-10 playlist",
