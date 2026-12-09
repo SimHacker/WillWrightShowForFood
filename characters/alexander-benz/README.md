@@ -49,6 +49,23 @@ Repo Show bridge: **Sims 1 ⇔ Soul City ⇔ Goodies**, alongside [Ell's Tiny Li
 other indie life sim on the bridge. Show ideas: [`ideas.md`](ideas.md). Invitation:
 [`invitation.md`](invitation.md).
 
+## Topics to talk about
+
+Open questions for Alexander and Don, one topic per file. Answer in any of them, by message, or on
+the show.
+
+| Topic | What it's about |
+|-------|-----------------|
+| [Plug-in objects in plain language, compiled to Korz](PLUG-IN-OBJECTS-IN-PLAIN-LANGUAGE-COMPILED-TO-KORZ.md) | MOOLLM, the adventure compiler, and Korz seas as an open object system for Goodies |
+| [The Unity bridge, free to use in Goodies](THE-UNITY-BRIDGE-FREE-TO-USE-IN-GOODIES.md) | Don's MIT-licensed Unity and JavaScript bridge, and an engine inside the game |
+| [ECG: a blend you can push, and a C# port](ECG-A-BLEND-YOU-CAN-PUSH-AND-A-CSHARP-PORT.md) | Tom Ngo's ECG for animation, faces, music and Create-a-Goodie, and porting it to C# |
+| [Advertisements, and the evening everyone starved](ADVERTISEMENTS-AND-THE-EVENING-EVERYONE-STARVED.md) | How SimAntics objects advertise, and choosing among the top few |
+| [Jealousy, witnesses, and the Slap Conga](JEALOUSY-WITNESSES-AND-THE-SLAP-CONGA.md) | Who saw what, with Patrick J. Barrett III and Irk |
+| [Characters that travel between games](CHARACTERS-THAT-TRAVEL-BETWEEN-GAMES.md) | Soul City, SimPort, and The Sims 1, The Sims 2, Tiny Life and Goodies on one bridge |
+| [Animation help: VitaMoo, and personality layers](ANIMATION-HELP-VITAMOO-AND-PERSONALITY-LAYERS.md) | The Sims 1's animation system, rewritten, and Irk |
+| [Behavior as data, and little languages](BEHAVIOR-AS-DATA-AND-LITTLE-LANGUAGES.md) | The 2013 lessons, and the videos Don owes him |
+| [Big dreams, and a foot in two worlds](BIG-DREAMS-AND-A-FOOT-IN-TWO-WORLDS.md) | Will's advice, Ocean Quigley, and SimGoodie to Goodies |
+
 ## Follow Goodies
 
 | Channel | Link |

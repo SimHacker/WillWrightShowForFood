@@ -82,6 +82,17 @@ Correct it, add to it, or delete it, any time:
 [your room](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/README.md) ·
 [ideas](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/ideas.md).
 
+**Things I'd love to talk about**, one topic per file, each ending with questions for you:
+[plug-in objects compiled to Korz](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/PLUG-IN-OBJECTS-IN-PLAIN-LANGUAGE-COMPILED-TO-KORZ.md) ·
+[my Unity bridge, free for Goodies](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/THE-UNITY-BRIDGE-FREE-TO-USE-IN-GOODIES.md) ·
+[ECG, and a C# port](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/ECG-A-BLEND-YOU-CAN-PUSH-AND-A-CSHARP-PORT.md) ·
+[advertisements](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/ADVERTISEMENTS-AND-THE-EVENING-EVERYONE-STARVED.md) ·
+[jealousy and the Slap Conga](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/JEALOUSY-WITNESSES-AND-THE-SLAP-CONGA.md) ·
+[characters that travel](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/CHARACTERS-THAT-TRAVEL-BETWEEN-GAMES.md) ·
+[animation help](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/ANIMATION-HELP-VITAMOO-AND-PERSONALITY-LAYERS.md) ·
+[behavior as data](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/BEHAVIOR-AS-DATA-AND-LITTLE-LANGUAGES.md) ·
+[big dreams](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/alexander-benz/BIG-DREAMS-AND-A-FOOT-IN-TWO-WORLDS.md).
+
 No pressure, and any answer is fine. Your game, your roadmap.
 
 — Don

@@ -1,0 +1,51 @@
+# Behavior as data, and little languages
+
+*An open topic for Alexander and Don. Written by Don, 9 December 2026. Answer here, by message, or
+on the show. [All topics](README.md#topics-to-talk-about)*
+
+## Where this started
+
+In 2013, when you were starting to program, we talked by chat about how to write programs that are
+mostly data. Those lessons are the foundation of everything in
+[plug-in objects compiled to Korz](PLUG-IN-OBJECTS-IN-PLAIN-LANGUAGE-COMPILED-TO-KORZ.md), so here
+they are again, with what they mean for Goodies.
+
+## The lessons
+
+- **Push behavior into data.** Instead of writing a lot of special-purpose code, put behavior in
+  JSON structures that configure and control a small amount of general code. Then you change how
+  the program works by changing data, not code.
+- **JSON is Lisp.** JSON has the same structure as Lisp s-expressions, plus dictionaries, so you can
+  define a domain-specific language in JSON and write JavaScript to interpret it.
+  [The Little Lisper](https://mitpress.mit.edu/9780262560382/the-little-lisper/) teaches the idea
+  better than anything. My copy still has a peanut butter and jelly stain from where it tells you to
+  take a break and make a sandwich.
+- **Code is data.** In PostScript, code is just an array of things to do, so the visual editor I
+  wrote for it, [PSIBER](https://medium.com/@donhopkins/the-shape-of-psiber-space-october-1989-6bcdf7a3a1f5)
+  ([demo video](https://www.donhopkins.com/home/movies/PSIBERDemo.mov)), edits code and data the
+  same way.
+- **Rules are a language.** OPS5 is a rule system implemented in Lisp. A rule says "when these
+  things are true, do this", and the engine finds which rules match. My example from an AI class
+  was [crack-ollie.ops5](https://www.donhopkins.com/home/code/crack-ollie.ops5.txt), an expert
+  system for whistleblowing on Oliver North.
+
+## Why it matters for Goodies
+
+A life sim is full of rules: when a spouse sees a flirt turned down, feel more secure; when a promise
+is broken and found out, lose trust. Written as data, a rule can be read, tuned, tested in the
+simulation lab, and extended by modders. The graduated keys in the adventure compiler become a
+little language of their own, the verbs and conditions of Goodhaven, run without an LLM.
+
+## The videos I owe you
+
+In 2013 I promised to record videos explaining this stuff, and I never did. The Repo Show is a good
+way to finally make good on that: an episode where we take one Goodies system and turn it into data
+together, on camera.
+
+## Questions for Alexander
+
+- Which Goodies systems are data now, and which are code?
+- Would an inspector that shows a Goodie's mind as editable data help, next to the thought bubbles
+  and the journal?
+
+↑ [Alexander Benz](README.md) · [invitation](invitation.md) · [ideas](ideas.md)

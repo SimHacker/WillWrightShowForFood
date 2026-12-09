@@ -105,7 +105,10 @@ Specs to start from: [Soul Angel](../../catalogs/soul-city/soul-angel.md) ·
 
 - His game, his roadmap, his design calls. The bridge offers to carry his characters; it doesn't
   ask him to change them.
-- Nothing from private messages goes into this public room without his say-so.
+- From our private messages, only work topics appear here, mostly Don's side of them. Nothing
+  personal. He can ask for anything to be changed or removed.
 - He edits this portrayal in [`CHARACTER.yml`](CHARACTER.yml) anytime.
+
+Each of these has a fuller write-up with questions for him: [topics](README.md#topics-to-talk-about).
 
 ↑ [`README.md`](README.md) · [`invitation.md`](invitation.md) · [`sources/`](sources/README.md)
