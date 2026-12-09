@@ -77,6 +77,16 @@ Specs to start from: [Soul Angel](../../catalogs/soul-city/soul-angel.md) ·
    ([SimGoodie era](sources/simgoodie-era.md)). What worked, what EA dropped, and what a bridge
    should carry back.
 
+10. **Plug-in objects in plain language, run as Korz.** The Zork plan applied to life sims
+    ([case-life-sims.md](https://github.com/SimHacker/moollm/blob/main/designs/korz/case-life-sims.md)):
+    every Goodies system he has added (who started a flirt, who witnessed it, promises, the drama
+    setting) is a new dispatch dimension. Objects written in plain language, compiled by an LLM
+    into JavaScript, assembled by the Korz module into a sea of slots, and run inside Unity.
+    Don's [bridge](https://github.com/SimHacker/bridge) (the current UnityJS) exposes the game's
+    objects, components and data to JavaScript by reflection; an in-process engine such as PuerTS
+    would be one more transport. Don offers it to Alexander freely, with his help. Thought bubbles
+    are Korz's `why`.
+
 ## Fun beats
 
 - **Channel None.** Some old televisions in Goodhaven still pick up Channel None after midnight;
