@@ -1,0 +1,70 @@
+# Ideas to explore with Alexander Benz 🏡🍐
+
+*A design session, not a puff piece. Not quotes, and not claims about what Alexander thinks until he
+says it himself. Everything about Goodies here is from [goodiesgame.com](https://goodiesgame.com/)
+and its [Game Log](https://goodiesgame.com/devlog) as of 9 December 2026.*
+
+## The bridge: Sims 1 ⇔ Soul City ⇔ Goodies
+
+Goodies' characters are already shaped like the ones the bridge carries. A first pass at the facet
+map, to tear apart with him:
+
+| Facet | The Sims 1 | The Sims 2 | Goodies | Soul City |
+|---|---|---|---|---|
+| Personality | Five traits (neat, outgoing, active, playful, nice), zodiac sign derived from them | Personality points plus aspiration | Five traits from a growing list, likes, dislikes, star sign | The integers, plus narrative traits and a mind mirror |
+| Drive | Motives | Aspirations, wants and fears | Life aspiration, wants, a specific fear, a planned lifelong want | Goals that survive the crossing |
+| Memory | What the save fields hold | Memories | Short-term (a week) and long-term (for life) | Everything, across crossings |
+| Relationships | Daily and lifetime scores | Same, plus memories of each other | Relationship cards (Fond of Leo), trust, promises | "Rivals since the kitchen fire" |
+| Their own words | None | None | A journal of each Goodie's day | The soul's own voice |
+| Album | Family Album | Storytelling mode | Scrapbook-style HUD | [Soul Album](../../catalogs/soul-city/soul-angel.md#the-soul-album-engine) |
+
+Specs to start from: [Soul Angel](../../catalogs/soul-city/soul-angel.md) ·
+[the Soul Bridge SDK](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/modules/soul-angel/SOUL-BRIDGE-SDK.yml) ·
+[SOUL-MODEL.md](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md) ·
+[the Tiny Life bridge, as a sibling](../../repo-shows/will-wright-premiere/game-bridge-sims1-tinylife.yml).
+
+## Engine-room segments
+
+1. **The evening everyone starved.** In Game Log #1 his household starved beside six cooked meals,
+   because the game was looking for one particular stove and counter. The Sims solved the same
+   problem by turning it inside out: objects advertise what they offer, so any stove a player buys
+   works. Walk through SimAntics advertisements with the person who asked Don about SimAntics in
+   2013.
+2. **The simulation lab.** He runs households for whole in-game weeks with no graphics, to see
+   whether a family makes it to Friday. That's a headless simulator, which is what a bridge needs
+   to test a soul arriving from another game. Could a lab run take a Sims 1 family as input?
+3. **Promises and gossip with provenance.** Promises on a noticeboard, gossip that records who said
+   it, and reputation that depends on who you ask. Compare notes with MOOLLM's character memory and
+   Soul City's provenance on every story card.
+4. **Characters who remember what you said.** Jeff Gomez's essay on Henry Jenkins's blog, 9 Dec
+   2026, wishes for characters who remember what you said, weigh it against what they know about
+   you, and decide for themselves; it cites Prom Week. Goodies is building that. Read the passage
+   to him and ask what he'd add.
+5. **Animation.** He's asking for animation help. [VitaMoo](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo)
+   is The Sims' character animation system, rewritten in TypeScript, and the dancing-game idea is
+   still open.
+6. **Five traits and a star sign.** Where Goodies agrees with The Sims 1, where it breaks from it,
+   and why.
+
+## Fun beats
+
+- **Channel None.** Some old televisions in Goodhaven still pick up Channel None after midnight;
+  the station is defunct. The Soul City Broadcast Network could revive it.
+- **The Golden Pear.** "Hand-finished. Please stop asking." A Golden Pear award for the best Soul
+  City crossing?
+- **Indie life-sim roundtable.** Alexander and [Ell](../ellpeck/) (Tiny Life): two solo developers,
+  two takes on what Will's games left on the table, one bridge.
+
+## Only if he wants to
+
+- Accessibility, and his Game Log post on how living with chronic pain informs the game.
+- Language models in the game: his call entirely. Don't assume he wants them, or doesn't.
+
+## Ethics
+
+- His game, his roadmap, his design calls. The bridge offers to carry his characters; it doesn't
+  ask him to change them.
+- Nothing from private messages goes into this public room without his say-so.
+- He edits this portrayal in [`CHARACTER.yml`](CHARACTER.yml) anytime.
+
+↑ [`README.md`](README.md) · [`invitation.md`](invitation.md)

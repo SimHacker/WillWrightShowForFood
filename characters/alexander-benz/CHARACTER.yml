@@ -1,0 +1,99 @@
+# Alexander Benz — invitation portrayal. NOT Alexander Benz.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: alexander-benz
+name: "Alexander Benz"
+also_known_as: [SimGoodie]
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "🏡🍐"
+status: living
+real_being: true
+field: |
+  Solo indie developer of Goodies, a life sim in Unity for Mac and Windows, set in the coastal town
+  of Goodhaven. Known in the Sims fan community as SimGoodie.
+home: characters/alexander-benz/
+
+representation:
+  public_figure: true
+  governed_by: ../../schemas/portrayal-standards.md
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: |
+    Built from goodiesgame.com and its Game Log as of 9 Dec 2026. Nothing here is taken from
+    private messages except the fact that Don and Alexander have been in touch since 2013.
+
+invitation:
+  status: draft
+  channel: facebook-messenger
+  warm_contact: true
+  document: invitation.md
+  show_seed: ../../repo-shows/will-wright-premiere/game-bridge-sims1-tinylife.yml
+  bridge: "Sims 1 ⇔ Soul City ⇔ Goodies"
+
+bio:
+  summary: |
+    **Alexander Benz** is building [**Goodies**](https://goodiesgame.com/) alone: a life sim
+    "built around one idea: nothing resets." Each Goodie has five traits, a star sign, an
+    aspiration, wants and fears, and memories. Small memories fade within a week and big ones
+    (becoming partners, a broken promise, a partner caught flirting) last for life. Promises go up
+    on a noticeboard, gossip travels with a record of who said it, and each Goodie keeps a journal
+    in their own words. He opened Unity on 31 July 2026; the game is in development, tested on a
+    Mac, with a Game Log every two weeks and no release date yet.
+  lineage: |
+    Game Log #1: The Sims 2 got its hooks in him (people who remembered things, held grudges and
+    were afraid of specific, silly things), and The Sims 3 let you walk out the front door. He
+    wanted both in one game, and nobody was making it.
+  don_connection: |
+    First wrote to Don in March 2013 about SimAntics, as a young Sims fan. They have stayed in
+    touch on Facebook since. In December 2026 he posted that he is looking for people with
+    experience in simulation, character AI, social interactions and animation, to exchange ideas
+    or collaborate.
+
+goodies:
+  site: https://goodiesgame.com/
+  engine: Unity
+  platforms: [Mac, Windows]
+  team: "One developer"
+  started: "2026-07-31"
+  world: "Goodhaven: seven districts on one map; Linden Rise and Hemlock Bend built (27 lots)"
+  souls:
+    traits: "Five, from a growing list, plus likes, dislikes and a star sign"
+    aspiration: "Life aspiration (e.g. Hearth & Table), plus a planned lifelong want"
+    wants_and_fears: "Wants come and go with the day; fears are specific (a partner straying)"
+    memories: "Short-term fade in a week; long-term last for life; making up repairs some of it"
+    promises: "Posted on a noticeboard with a duration; breaking one costs trust and leaves a memory"
+    gossip: "Hearsay counts today; planned: gossip with provenance, and reputation that depends on who you ask"
+    journal: "Each Goodie's side of the day, in their own words"
+  simulation_lab: "Runs a household for whole in-game weeks with no graphics, to see whether a family makes it to Friday"
+  game_log: https://goodiesgame.com/devlog
+  channels:
+    youtube: https://www.youtube.com/@GoodiesGame
+    reddit: https://www.reddit.com/r/goodiesgame/
+    discord: https://discord.gg/EtQMemjp94
+    facebook: https://www.facebook.com/simgoodie
+    instagram: https://www.instagram.com/simgoodie
+    patreon: https://www.patreon.com/c/goodie_game/membership
+
+soul_city_bridge:
+  path: "Sims 1 ⇔ Soul City ⇔ Goodies"
+  why: |
+    Goodies' soul is already shaped like a soul-file: five traits and a star sign (The Sims 1 had
+    five personality traits and a zodiac sign), aspirations, wants and fears (The Sims 2), and
+    memories, promises and journal entries that should travel with a character. Soul Angel's
+    Soul Bridge is the per-game plugin that reads and writes them.
+  soul_angel: ../../catalogs/soul-city/soul-angel.md
+  soul_model: https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md
+  sibling: ../ellpeck/   # Tiny Life, the other indie life sim on the bridge
+
+see_also:
+  - README.md
+  - GLANCE.yml
+  - ideas.md
+  - invitation.md
+  - ../ellpeck/
+  - ../don-hopkins/
+  - ../will-wright/
+  - ../../catalogs/soul-city/

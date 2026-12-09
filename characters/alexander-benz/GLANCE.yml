@@ -1,0 +1,25 @@
+# Alexander Benz — GLANCE
+# Goodies creator; warm contact since 2013; Soul City bridge guest candidate.
+
+title: "Alexander Benz — Goodies"
+signifier: "🏡🍐"
+description: |
+  Solo indie developer of Goodies, a life sim where nothing resets: Goodies remember, keep
+  promises or break them, gossip, and keep a journal. Wrote to Don about SimAntics in 2013.
+  Repo Show bridge: Sims 1 ⇔ Soul City ⇔ Goodies.
+
+keywords: [alexander benz, simgoodie, goodies, goodhaven, soul city, soul angel, life sim, memory, bridge]
+
+invitation: invitation.md
+bridge: ../../catalogs/soul-city/soul-angel.md
+
+contact:
+  site: https://goodiesgame.com/
+  game_log: https://goodiesgame.com/devlog
+  channel: facebook-messenger
+
+see_also:
+  - README.md
+  - CHARACTER.yml
+  - ideas.md
+  - ../ellpeck/
