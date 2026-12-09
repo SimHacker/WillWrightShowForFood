@@ -26,18 +26,36 @@ You asked for people with experience in simulation, character AI, social interac
 animation. I'd love to help, and I think there's a project we'd both enjoy.
 
 **What I'm working on.** I'm reimplementing The Sims 1 content-creation tools in TypeScript so they
-run in the browser, and that's the tip of the iceberg. In his 1996 Stanford talk, Will talked about
-moving data, especially characters, between games. That's what we're building:
+run in the browser: [VitaMoo](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo)
+reads the game's archives, objects, skeletons, meshes and animations, and
+[VitaMooSpace](https://github.com/SimHacker/MicropolisCore/tree/main/apps/vitamoospace) puts Sims on
+stage in the browser with WebGPU. That's the tip of the iceberg.
+
+In his [1996 Stanford talk](https://www.youtube.com/watch?v=nsxoZXaYJSk&t=4195s), asked what he was
+working on next, Will said: "I want the games to actually be able to have persistent data that can
+move from one game to another." Then he showed the first public preview of the game that became The
+Sims. ([Transcript](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md#data-portability) ·
+[my article about the talk](https://donhopkins.medium.com/designing-user-interfaces-to-simulation-games-bd7a9d81e62d).)
+Moving data, especially characters, between games is what we're building:
 
 - **[Soul City](https://github.com/SimHacker/WillWrightShowForFood/tree/main/catalogs/soul-city)**
   is a liminal waystation where a character's soul lays over between worlds, and each game
-  re-renders it in its own style.
+  re-renders it in its own style. The model is in
+  [MOOLLM's Soul City skill](https://github.com/SimHacker/moollm/tree/main/skills/soul-city):
+  [what a soul is made of](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md),
+  [how it crosses through a save file](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-BRIDGES.md),
+  [characters as guests in other games](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/PORTABLE-NPCS.md),
+  and [one Sims crossing told as a story](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/THE-UPLIFT.md).
+  The product design is in
+  [MicropolisCore](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md).
 - **[Soul Angel](https://github.com/SimHacker/WillWrightShowForFood/blob/main/catalogs/soul-city/soul-angel.md)**
   is a guardian angel for your games: a DVR, a cross-game family album, and per-game **Soul
-  Bridges** that read and write a game's own saves, characters and albums. The Sims 1 is the first
-  bridge.
+  Bridges** that read and write a game's own saves, characters and albums. The Sims 1 is
+  [the first bridge](https://github.com/SimHacker/WillWrightShowForFood/blob/main/catalogs/soul-city/sims1-soul-bridge.md),
+  and the [Soul Bridge SDK](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/modules/soul-angel/SOUL-BRIDGE-SDK.yml)
+  is how a game like Goodies would get one.
 
-**Why Goodies.** Your Goodies are already shaped like souls. Five traits and a star sign, as The
+**Why Goodies.** Your Goodies already have what I mean by souls. Five traits and a star sign, as The
 Sims 1 had. Aspirations, wants and fears, from The Sims 2. Memories that last, promises on a
 noticeboard, gossip that remembers who said it, and a journal in their own words. Those are
 exactly the things that should travel with a character. I'd love to design a **Sims 1 ⇔ Soul City
@@ -49,7 +67,8 @@ animation system, which I've since rewritten in TypeScript as
 [VitaMoo](https://github.com/SimHacker/MicropolisCore/tree/main/packages/vitamoo). I've spent
 years on character memory and personality in [MOOLLM](https://github.com/SimHacker/moollm). And
 your "evening everyone starved" bug is the exact problem The Sims solved by having objects
-advertise what they offer. I'd enjoy walking through how SimAntics did it.
+advertise what they offer. Will describes it [in the same talk](https://www.youtube.com/watch?v=nsxoZXaYJSk&t=4382s):
+"If you're hungry, eat me!" I'd enjoy walking through how SimAntics did it.
 
 **The show.** I'm making a Repo Show called **Will Wright Show For Food**. Will is doing the
 [premiere](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/will-wright-premiere/README.md).
