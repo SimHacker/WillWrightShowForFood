@@ -60,6 +60,9 @@ other indie life sim on the bridge. Show ideas: [`ideas.md`](ideas.md). Invitati
 | **Discord** | [Goodies Discord](https://discord.gg/EtQMemjp94) |
 | **Patreon** | [goodie_game](https://www.patreon.com/c/goodie_game/membership) |
 
+Summaries of every Game Log, video and Short, and of his SimGoodie channel from 2009 to 2014:
+[`sources/`](sources/README.md).
+
 ---
 
 *Machine-readable:* [`CHARACTER.yml`](CHARACTER.yml) · [`GLANCE.yml`](GLANCE.yml)

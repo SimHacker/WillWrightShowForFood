@@ -66,6 +66,17 @@ Specs to start from: [Soul Angel](../../catalogs/soul-city/soul-angel.md) ·
    a group social activity, the consequence of too much time in the hot tub and heart bed with too
    many people. Bring in [Irk](../eric-hedman/), who designed the love bed and the hot tub.
 
+8. **OpenTS2 and LazyDuchess.** A volunteer on Goodies, LazyDuchess, wrote
+   [OpenTS2](https://github.com/LazyDuchess/OpenTS2), an open-source reimplementation of The Sims 2
+   in Unity, the engine Goodies uses ([Q&A §9](sources/qa-2026-10.md)). With VitaMoo reading The
+   Sims 1 and OpenTS2 reading The Sims 2, the bridge could reach both games Goodies takes after.
+   Invite LazyDuchess too.
+9. **SimPort was a Soul City prototype.** In 2011 he covered The Sims 3 Showtime's SimPort on The
+   Sims Journal: a Sim visits a friend's game to perform, custom content stripped, and comes home
+   with money, a stamp and experience, with reports on how the host treated them
+   ([SimGoodie era](sources/simgoodie-era.md)). What worked, what EA dropped, and what a bridge
+   should carry back.
+
 ## Fun beats
 
 - **Channel None.** Some old televisions in Goodhaven still pick up Channel None after midnight;
@@ -87,4 +98,4 @@ Specs to start from: [Soul Angel](../../catalogs/soul-city/soul-angel.md) ·
 - Nothing from private messages goes into this public room without his say-so.
 - He edits this portrayal in [`CHARACTER.yml`](CHARACTER.yml) anytime.
 
-↑ [`README.md`](README.md) · [`invitation.md`](invitation.md)
+↑ [`README.md`](README.md) · [`invitation.md`](invitation.md) · [`sources/`](sources/README.md)
