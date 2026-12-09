@@ -2,7 +2,9 @@
 
 *A design session, not a puff piece. Not quotes, and not claims about what Alexander thinks until he
 says it himself. Everything about Goodies here is from [goodiesgame.com](https://goodiesgame.com/)
-and its [Game Log](https://goodiesgame.com/devlog) as of 9 December 2026.*
+and its [Game Log](https://goodiesgame.com/devlog), including the
+[October 2026 Q&A](https://goodiesgame.com/devlog/your-top-20-goodies-questions/), as of 9 December
+2026.*
 
 ## The bridge: Sims 1 ⇔ Soul City ⇔ Goodies
 
@@ -45,6 +47,24 @@ Specs to start from: [Soul Angel](../../catalogs/soul-city/soul-angel.md) ·
    still open.
 6. **Five traits and a star sign.** Where Goodies agrees with The Sims 1, where it breaks from it,
    and why.
+7. **Jealousy, and who saw what.** In his
+   [October 2026 Q&A](https://goodiesgame.com/devlog/your-top-20-goodies-questions/#rejecting-unwanted-flirting)
+   ([video at 26:28](https://www.youtube.com/watch?v=NOzKa3Gy83Q&t=1588s)), Alexander describes
+   fixing his jealousy and flirting systems so they track who started a flirt and whether it was
+   turned down: a spouse who watches their partner reject someone feels more secure. Nobody reacts to
+   a kiss they didn't
+   [see or hear about](https://goodiesgame.com/devlog/your-top-20-goodies-questions/#witnesses-secrets-and-gossip).
+   Put him together with [Patrick J. Barrett III](../patrick-j-barrett-iii/), who programmed The
+   Sims 1's social interactions, to compare how each game decides who's jealous of whom, and why.
+   The slap has history in The Sims: the 1998 prototype slapped
+   [a woman who tried to kiss another woman](../patrick-j-barrett-iii/same-sex-relationships-the-record.md#the-short-version),
+   a rule nobody wrote down that Patrick's rewrite replaced. Then play the
+   [Slap Conga](../../bits/gag-slap-conga/gag-slap-conga.yml): see how many jilted ex-lovers you
+   can get to line up and slap you one by one. Don did it once in The Sims 1. Would Goodies'
+   witness rules let the line form, and would a rejected flirt in front of the queue shorten it?
+   Then the sequel, [parallel slapping](../../bits/gag-slap-conga/gag-slap-conga.yml): jealousy as
+   a group social activity, the consequence of too much time in the hot tub and heart bed with too
+   many people. Bring in [Irk](../eric-hedman/), who designed the love bed and the hot tub.
 
 ## Fun beats
 

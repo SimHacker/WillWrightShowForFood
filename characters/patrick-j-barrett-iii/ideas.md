@@ -40,6 +40,13 @@ up in this engine. Tie to post-Collection exodus, custom content ethic, Simprov 
 ### 8. Optional reunion
 [`will-wright/sims-team-steering-committee-playthrough/`](../../repo-shows/will-wright-premiere/sims-team-steering-committee-playthrough/) — Jun 1998 build, Edith, Jamie/Bobo/Irk/Patrick/Don.
 
+### 9. Jealousy, with Alexander Benz
+[Alexander Benz](../alexander-benz/ideas.md) is building jealousy into his life sim Goodies so that
+it tracks who started a flirt, whether it was rejected, and who actually saw it. A three-way talk
+about how The Sims 1 decided who gets jealous, then the [Slap Conga](../../bits/gag-slap-conga/gag-slap-conga.yml):
+how many jilted ex-lovers will line up to slap you one by one? And parallel slapping, with the
+whole hot tub and heart bed slapping at once: could a jealousy reaction ever be a group interaction?
+
 ## Sources
 
 - [`sources/same-sex-relationships-integrated-story.md`](sources/same-sex-relationships-integrated-story.md)

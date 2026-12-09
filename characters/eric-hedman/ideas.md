@@ -36,7 +36,9 @@ that made expansion packs possible.
 
 ### 5. Expansion design stories
 Mechanical bull ("my baby"), love bed, hot tub — designing big "magic" party objects with state
-machines that read on a CRT.
+machines that read on a CRT. And their consequences: too much time in the hot tub and the love bed
+with too many people leads to [parallel slapping](../../bits/gag-slap-conga/gag-slap-conga.yml),
+with [Alexander Benz](../alexander-benz/ideas.md) and [Patrick J. Barrett III](../patrick-j-barrett-iii/ideas.md).
 
 ### 6. Drew Carey Show tie-in
 Animating Sims vignettes + laser blaster; Marion Ross dance-floor story. Pairs with dream

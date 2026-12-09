@@ -82,6 +82,22 @@ flow:
   5_buff_or_drop: "Audience votes kiss/Cupid vs abandon after each slap (or every N)."
   6_collapse_or_encore: "Stack dies → postmortem. Stack holds → encore queue."
 
+variants:
+  parallel_slapping:
+    title: "Parallel Slapping"
+    pitch: |
+      The conga is serial: the jilted line up and slap you one at a time. Parallel slapping makes
+      it a group social activity, with the whole stack slapping at once. It's the consequence of too
+      much time in the hot tub and the heart bed with too many people.
+    setup: |
+      Fill the hot tub, then the love bed, with more lovers than either was designed for. Let
+      everyone watch everyone. Then step out and kiss someone new in front of them all.
+    questions:
+      - "Does the game queue the slaps, or can a jealousy reaction be a group interaction?"
+      - "Who is jealous of whom when everyone was in the hot tub together?"
+      - "In Goodies, does a rejected flirt in front of the mob calm anyone down?"
+    guests: [alexander-benz, patrick-j-barrett-iii, eric-hedman]
+
 modes:
   - audience_orchestrated_gameplay
   - timed_challenge
@@ -107,6 +123,14 @@ poc:
   - One clean screen recording of a full slap queue (even if short)
   - Live stream: farm ≥5 lovers → one public kiss → count the conga
   - TicketPR template for `slap-conga` target suggestions
+
+guests:
+  - who: ../../characters/alexander-benz/ideas.md
+    why: "Goodies tracks who started a flirt, whether it was rejected, and who witnessed it. Run the conga in both games."
+  - who: ../../characters/patrick-j-barrett-iii/ideas.md
+    why: "Programmed The Sims 1's social interactions."
+  - who: ../../characters/eric-hedman/ideas.md
+    why: "Designed the love bed and the hot tub for the expansion packs, where parallel slapping starts."
 
 see_also:
   - ../../repo-shows/will-wright-premiere/simprov-slap-conga.yml
