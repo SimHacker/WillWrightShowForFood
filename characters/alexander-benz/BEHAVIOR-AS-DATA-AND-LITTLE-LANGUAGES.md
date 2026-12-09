@@ -28,6 +28,13 @@ they are again, with what they mean for Goodies.
   things are true, do this", and the engine finds which rules match. My example from an AI class
   was [crack-ollie.ops5](https://www.donhopkins.com/home/code/crack-ollie.ops5.txt), an expert
   system for whistleblowing on Oliver North.
+- **A game can be nothing but rules.** I played [HAUNT](https://laird.engin.umich.edu/haunt/) on
+  CMU's PDP-10: a haunted-house adventure John Laird wrote around 1979 in OPS4, the rule language
+  before OPS5. It greeted you with "You are playing on one of the world's largest production
+  systems," and at about 1,500 rules it was the first rule system over a thousand. A life sim built
+  on a Korz engine is in the same tradition: the behavior is a pile of rules anyone can add to, and
+  the engine decides which one applies
+  ([how the two compare](https://github.com/SimHacker/moollm/blob/main/designs/korz/case-life-sims.md#haunts-tradition)).
 
 ## What I'd tell you now: YAML Jazz
 
