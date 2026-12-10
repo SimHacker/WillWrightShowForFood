@@ -134,7 +134,7 @@ unreachable (`3009795` and `3009841`), Don publishes the two original telecine p
 as separately attributed YouTube mirrors: [B&W demo](https://youtu.be/j9R63T2xGCA) and
 [color demo](https://youtu.be/lCrl5QmQ9aA). These preserve access to the source films; they are
 not the *Flight of the PIXIE* music edit. The local preservation copies are `PixieBW.mp4` and
-`PixieColor.mp4` in `/Users/a2deh/GroundUp/pixie/`.
+`PixieColor.mp4` in Don's local PIXIE archive.
 
 **24 Mar 2020 — "Wow!"** Chapman, back from holiday into the UK's first COVID lockdown,
 the library physically closed: *"The music and the cinematic effects you've used really

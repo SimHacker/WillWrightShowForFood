@@ -605,6 +605,14 @@ def emit_md(art, source):
     return "---\n" + "\n".join(fm) + "\n---\n\n" + "\n\n".join(body) + "\n"
 
 
+def source_name(src):
+    """Where the archive came from, without the converting machine's home directory."""
+    parts = Path(src).resolve().parts
+    if "lloooomm-imports" in parts:
+        return "/".join(parts[parts.index("lloooomm-imports"):])
+    return Path(src).name
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
@@ -715,7 +723,7 @@ def main():
     principals = sum(1 for v in documents.values() if v.get("principal"))
     index = {
         "database": db,
-        "converted_from": str(src),
+        "converted_from": source_name(src),
         # Weiland's MASTER_INDEX: struct index *documents, *pictures, *targets
         "namespaces": {
             "documents": {"principals": principals, "entries": len(documents), "index": documents},
