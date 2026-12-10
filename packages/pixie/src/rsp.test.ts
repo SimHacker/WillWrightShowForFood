@@ -52,6 +52,19 @@ test("the scene draws the ring as a ring, with its members' names", () => {
 	assert.equal(new Set(s.nodes.map((n) => n.addr)).size, s.nodes.length);
 });
 
+test("more roots pointing into what the first reaches take nothing from it", () => {
+	const one = rspScene(image, [image.savins]);
+	const spelt = (s: typeof one, c: (typeof one.chains)[number]) => c.cells.map((a) => s.nodes.find((n) => n.addr === a)!.label).join("");
+	const letters = one.chains.find((c) => spelt(one, c) === "HELLO")!;
+	const element = one.chains.find((c) => c.kind === "list" && c.text === "WORLD")!;
+	// NM left at the last letter of HELLO, EL on an element, as RSPPIX's names lie after SAYS.
+	const extra = [letters.cells.at(-1)!, element.cells[0]!].map((a) => 0o100000 | a);
+	const many = rspScene(image, [image.savins, ...extra]);
+	const chainOf = (s: typeof one) => new Map(s.nodes.map((n) => [n.addr, s.chains[n.chain]!.cells.join(" ")]));
+	assert.deepEqual(chainOf(many), chainOf(one));
+	assert.ok(many.chains.some((c) => spelt(many, c) === "HELLO"));
+});
+
 test("the outline starts all open, each structure once, with the names in it", () => {
 	const g = new RspGraph(image);
 	const rows = outlineRows(g, roots);

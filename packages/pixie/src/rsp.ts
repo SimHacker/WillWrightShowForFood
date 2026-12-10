@@ -306,58 +306,65 @@ export function rspScene(image: RingImage, roots: number[] = [image.savins]): Sc
 		if (at !== null) pending.push({ at, from, parent });
 	};
 	const elementName = (a: number): string => g.element(a)?.name ?? "";
-	for (const r of roots) if ((r & WMASK) !== JMS) go(g.resolve(r & AMASK), -1, -1);
-
-	for (let i = 0; i < pending.length && nodes.size < 20_000; i += 1) {
-		const { at, from, parent } = pending[i]!;
-		if (from >= 0 && from !== at) edges.push({ from, to: at, kind: "car" });
-		const w = g.at(at);
-		const el = g.element(at);
-		if (el && (at === el.top || at === el.atname)) {
-			if (done.has(`el:${el.top}`)) continue;
-			done.add(`el:${el.top}`);
-			const c = chain("list", parent, el.name ?? undefined);
-			for (const a of el.items) add(c, a, a === el.atname ? (el.name ?? "") : "");
-			line(el.items);
-			for (const a of el.head) {
-				const h = g.at(a).kind === "ring" ? a : g.ringHead(a);
-				if (h !== null && g.ring(h).members.length) go(h, -1, c.id);
+	// Each root is walked to the end before the next, so a later name that points into structure
+	// an earlier root reaches (NM at the last letter of a printname) can't take its words away.
+	let i = 0;
+	for (const r of roots) {
+		if ((r & WMASK) !== JMS) go(g.resolve(r & AMASK), -1, -1);
+		walk();
+	}
+	function walk(): void {
+		for (; i < pending.length && nodes.size < 20_000; i += 1) {
+			const { at, from, parent } = pending[i]!;
+			if (from >= 0 && from !== at) edges.push({ from, to: at, kind: "car" });
+			const w = g.at(at);
+			const el = g.element(at);
+			if (el && (at === el.top || at === el.atname)) {
+				if (done.has(`el:${el.top}`)) continue;
+				done.add(`el:${el.top}`);
+				const c = chain("list", parent, el.name ?? undefined);
+				for (const a of el.items) add(c, a, a === el.atname ? (el.name ?? "") : "");
+				line(el.items);
+				for (const a of el.head) {
+					const h = g.at(a).kind === "ring" ? a : g.ringHead(a);
+					if (h !== null && g.ring(h).members.length) go(h, -1, c.id);
+				}
+				const t = g.at(el.atname).target;
+				go(t === undefined ? null : g.resolve(t), el.atname, c.id);
+				for (const a of el.data) {
+					const d = g.at(a);
+					if (d.target !== undefined && d.kind !== "nonitem") go(g.resolve(d.target), a, c.id);
+				}
+				continue;
 			}
-			const t = g.at(el.atname).target;
-			go(t === undefined ? null : g.resolve(t), el.atname, c.id);
-			for (const a of el.data) {
+			if (w.kind === "ring") {
+				if (done.has(`ring:${at}`)) continue;
+				done.add(`ring:${at}`);
+				const r = g.ring(at);
+				const c = chain("ring", parent);
+				add(c, at, elementName(at));
+				for (const m of r.members) add(c, m, elementName(m));
+				line([at, ...r.members]);
+				if (r.closed && r.members.length) edges.push({ from: r.members.at(-1)!, to: at, kind: "close" });
+				// The elements on the ring, and the element whose head it is.
+				for (const m of [at, ...r.members]) {
+					const e = g.element(m);
+					if (e) go(e.top, -1, c.id);
+				}
+				continue;
+			}
+			if (done.has(`run:${at}`)) continue;
+			done.add(`run:${at}`);
+			const run = g.run(at).items.filter((a) => !nodes.has(a));
+			if (!run.length) continue;
+			const text = g.pname(at);
+			const c = chain(w.kind === "block" ? "block" : "list", parent, text && text.length > 1 ? text : undefined);
+			for (const a of run) add(c, a);
+			line(run);
+			for (const a of run) {
 				const d = g.at(a);
-				if (d.target !== undefined && d.kind !== "nonitem") go(g.resolve(d.target), a, c.id);
+				if (d.target !== undefined && d.kind !== "nonitem" && d.kind !== "atname") go(g.resolve(d.target), a, c.id);
 			}
-			continue;
-		}
-		if (w.kind === "ring") {
-			if (done.has(`ring:${at}`)) continue;
-			done.add(`ring:${at}`);
-			const r = g.ring(at);
-			const c = chain("ring", parent);
-			add(c, at, elementName(at));
-			for (const m of r.members) add(c, m, elementName(m));
-			line([at, ...r.members]);
-			if (r.closed && r.members.length) edges.push({ from: r.members.at(-1)!, to: at, kind: "close" });
-			// The elements on the ring, and the element whose head it is.
-			for (const m of [at, ...r.members]) {
-				const e = g.element(m);
-				if (e) go(e.top, -1, c.id);
-			}
-			continue;
-		}
-		if (done.has(`run:${at}`)) continue;
-		done.add(`run:${at}`);
-		const run = g.run(at).items.filter((a) => !nodes.has(a));
-		if (!run.length) continue;
-		const text = g.pname(at);
-		const c = chain(w.kind === "block" ? "block" : "list", parent, text && text.length > 1 ? text : undefined);
-		for (const a of run) add(c, a);
-		line(run);
-		for (const a of run) {
-			const d = g.at(a);
-			if (d.target !== undefined && d.kind !== "nonitem" && d.kind !== "atname") go(g.resolve(d.target), a, c.id);
 		}
 	}
 	const seen = new Set<string>();
