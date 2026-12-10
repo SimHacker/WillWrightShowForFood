@@ -188,6 +188,38 @@ Self VM's source and the listing, a model could say which policy each page wants
 that stay hot for minutes, or for the next run. Answers cost tokens. And every answer has to
 pass the same checks as a slot a person wrote.
 
+## 8. What accumulates: a reimplementation
+
+Don, 10 December 2026:
+
+> This is a way of reverse engineering a compatible implementation of an application by running
+> it and watching it run and pulling out behavior maps and optimized jitted and both
+> deterministically and llm generated code.
+
+Overlays accumulate. Each one covers a region of the guest's code with host code that does the
+same thing, and each comes with what was learned to write it: which slots answered which
+addresses, the heat map, the values and types seen in registers and memory, the data structures
+the loads and stores walk, and the names from symbols and listings. Run an application long
+enough, under enough sessions, and its hot parts are TypeScript, written partly by the
+deterministic compiler and partly by the model, each piece checked in lockstep against the
+original.
+
+That's a compatible reimplementation, found by running the program and watching it, with three
+properties that reverse engineering by reading usually lacks:
+
+- **It's complete from the start.** Guards fail closed, so any path the warm-ups never reached
+  runs the original code. Coverage grows; correctness doesn't wait for it.
+- **The original is the specification and the oracle.** Nothing is guessed that lockstep
+  doesn't check, the same rule as the drawing routines in
+  [SPARCSTATION.md](SPARCSTATION.md#drawing-fast-which-level-to-emulate).
+- **The behavior map is a document.** The overlays, the profiles and `why` say what each piece
+  of the application does, when it runs and what it touches, in files a person can read and a
+  model can extend.
+
+The end of the road for one application is the point where everything a session exercises runs
+as host code, and the guest code is still there underneath for the rest. At that point the
+overlays are a port, and the emulator is its test harness.
+
 ## Prior art
 
 - Self's adaptive optimization: profile, specialize on what was seen, deoptimize when an
