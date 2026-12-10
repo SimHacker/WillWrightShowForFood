@@ -24,6 +24,7 @@
 	const uid = $props.id();
 
 	let note = $state('');
+	let viewName = $state('');
 	const o = (/** @type {number} */ n, w = 5) => (n ?? 0).toString(8).padStart(w, '0');
 	const here = $derived(outline.current);
 
@@ -121,7 +122,7 @@
 			if (!y.image) throw new Error('The YAML names no area.');
 			if (!implant) throw new Error("This program can't take a ring file into core yet.");
 			const placed = implant(y.image);
-			outline.adoptView(y.overlay);
+			outline.adoptViews(y.views);
 			note = `${from}: ${o(placed.words.length, 0)} words at ${o(placed.beg)}${warn ? `; ${warn}` : ''}.`;
 			return;
 		}
@@ -236,6 +237,22 @@
 		</div>
 	</section>
 
+	<section aria-labelledby="{uid}-views">
+		<h4 id="{uid}-views">Views</h4>
+		<div class="bar">
+			<select aria-label="The view the tree shows" value={outline.views.length ? outline.shown : -1} onchange={(e) => outline.show(Number(e.currentTarget.value))} disabled={!outline.views.length}>
+				{#if !outline.views.length}<option value={-1}>As it starts: all open</option>{/if}
+				{#each outline.views as v, i (i)}<option value={i}>{v.name}</option>{/each}
+			</select>
+			<input class="view-name" bind:value={viewName} placeholder="Name" aria-label="Name for a new view, or the view shown" />
+			<button type="button" class="chip" title="A new view, all open as the outline starts" onclick={() => outline.addView(viewName || 'View')}>New</button>
+			<button type="button" class="chip" title="A new view, a copy of this one, to change without losing it" onclick={() => outline.addView(viewName || `${outline.views[outline.shown]?.name ?? 'Tree'} copy`, true)}>Copy</button>
+			<button type="button" class="chip" disabled={!outline.views.length || !viewName.trim()} title="Give the view shown the name typed" onclick={() => outline.renameView(outline.shown, viewName)}>Rename</button>
+			<button type="button" class="chip" disabled={!outline.views.length} title="Delete the view shown: its opens and closes go for good" onclick={() => outline.removeView(outline.shown)}>Delete</button>
+		</div>
+		<p class="note">Each view is what you opened and closed, and where you were. They go out with Outline YAML and come back with it.</p>
+	</section>
+
 	<section aria-labelledby="{uid}-files">
 		<h4 id="{uid}-files">Files</h4>
 		<div class="bar" role="group" aria-label="Export">
@@ -346,7 +363,8 @@
 	.off {
 		opacity: 0.4;
 	}
-	.titan-name {
+	.titan-name,
+	.view-name {
 		width: 12ch;
 		font: inherit;
 	}

@@ -12,8 +12,11 @@ import { AMASK, WMASK } from "./words.js";
  *
  * A whole export also has `rest:`, the words of the area the outline doesn't show (the free list,
  * garbage, anything behind a closed row), so importing it gives back exactly the area exported,
- * and `view:`, which rows were opened or closed, so the outline comes back as it was.
+ * and `views:`, zero or more named views of it, each the rows the person opened or closed and
+ * the row they were on, so every view comes back as it was. The one the outline shows says
+ * `shown: true`.
  */
+export type RingsView = { name: string; overlay: Overlay; at?: string; shown?: boolean };
 export const OUTLINE_YAML = "rings outline";
 export const WORDS_YAML = "rings words";
 
@@ -71,7 +74,8 @@ export type OutlineYamlOpts = {
 	/** What the area is, for the reader: "Forth ring space". */
 	label?: string;
 	roots?: OutlineRoot[];
-	overlay?: Overlay;
+	/** The views to keep with it, in order. */
+	views?: RingsView[];
 	/** A row's path: export it and what's under it, as words to paste back. */
 	from?: string;
 };
@@ -102,8 +106,8 @@ export function outlineYaml(g: RspGraph, rows: OutlineRow[], opts: OutlineYamlOp
 	lines.push(
 		`# PIXIE rings${opts.label ? `: ${opts.label}` : ""}, ${oct(g.beg, 5)} to ${oct(g.end, 5)}, as the ring outliner shows it.`,
 		"# Each `address word` is a word of core, both octal; the rest is for people. outline: is the",
-		"# structure as shown, rest: the words it doesn't show, view: the rows opened or closed.",
-		"# Imported, every word goes back to its address and the outline opens as it was.",
+		"# structure as shown, rest: the words it doesn't show, views: the views of it, each the rows",
+		"# opened or closed. Imported, every word goes back to its address and every view comes back.",
 		`pixie: ${OUTLINE_YAML}`,
 		...(opts.label ? [`label: ${scalar(opts.label)}`] : []),
 		`area: ${area}`,
@@ -117,10 +121,21 @@ export function outlineYaml(g: RspGraph, rows: OutlineRow[], opts: OutlineYamlOp
 	const rest: string[] = [];
 	for (let a = g.beg; a < g.end; a += 1) if (!written.has(a)) rest.push(`  - ${oct(a, 5)} ${oct(g.at(a).word, 6)}${comment(brief(g, a))}`);
 	if (rest.length) lines.push("rest:", ...rest);
-	const view = Object.entries(opts.overlay ?? {});
-	if (view.length) {
-		lines.push("view:");
-		for (const [path, e] of view) lines.push(`  ${JSON.stringify(path)}: ${e.open ? "open" : "closed"}${comment(e.label)}`);
+	const views = opts.views ?? [];
+	if (views.length) {
+		lines.push("views:");
+		for (const v of views) {
+			lines.push(`  - name: ${scalar(v.name)}`);
+			if (v.shown) lines.push("    shown: true  # the view the outline shows");
+			if (v.at) lines.push(`    at: ${JSON.stringify(v.at)}`);
+			const rows = Object.entries(v.overlay);
+			if (!rows.length) {
+				lines.push("    rows: {}  # as the outline starts: all open, each structure where first met");
+				continue;
+			}
+			lines.push("    rows:");
+			for (const [path, e] of rows) lines.push(`      ${JSON.stringify(path)}: ${e.open ? "open" : "closed"}${comment(e.label)}`);
+		}
 	}
 	return `${lines.join("\n")}\n`;
 }
@@ -133,7 +148,8 @@ export type RingsYaml = {
 	roots: OutlineRoot[];
 	/** Every word found, by address. */
 	words: Map<number, number>;
-	overlay: Overlay;
+	/** The views it keeps, in order; empty when it keeps none. */
+	views: RingsView[];
 	/** Addresses listed twice with different words: the later one is kept. */
 	conflicts: number[];
 	/** A whole area, when the document says where it is and lists every word of it. */
@@ -181,9 +197,22 @@ export function readRingsYaml(text: string): RingsYaml {
 	const beg = num(area.beg);
 	const end = num(area.end);
 	const roots: OutlineRoot[] = Object.entries((data.roots ?? {}) as Record<string, unknown>).map(([name, w]) => ({ name, word: Number.parseInt(String(w), 8) & WMASK }));
-	const overlay: Overlay = {};
 	const now = Date.now();
-	for (const [path, v] of Object.entries((data.view ?? {}) as Record<string, unknown>)) overlay[path] = { open: v === "open" || v === true, label: "", addr: -1, at: now };
+	const rowsOf = (m: unknown): Overlay => {
+		const overlay: Overlay = {};
+		for (const [path, v] of Object.entries((m ?? {}) as Record<string, unknown>)) overlay[path] = { open: v === "open" || v === true, label: "", addr: -1, at: now };
+		return overlay;
+	};
+	const views: RingsView[] = [];
+	if (Array.isArray(data.views)) {
+		data.views.forEach((v: unknown, i: number) => {
+			const o = (v ?? {}) as { name?: unknown; rows?: unknown; at?: unknown; shown?: unknown };
+			const view: RingsView = { name: typeof o.name === "string" && o.name ? o.name : `View ${i + 1}`, overlay: rowsOf(o.rows) };
+			if (typeof o.at === "string") view.at = o.at;
+			if (o.shown === true) view.shown = true;
+			views.push(view);
+		});
+	} else if (data.view) views.push({ name: "Tree", overlay: rowsOf(data.view) });
 	let image: RingImage | null = null;
 	let missing = 0;
 	if (beg !== null && end !== null && end > beg) {
@@ -195,5 +224,5 @@ export function readRingsYaml(text: string): RingsYaml {
 		}
 		if (kind === "outline") image = { beg, end, savins: roots[0]?.word ?? 0o100000, words: list };
 	}
-	return { kind, label: typeof data.label === "string" ? data.label : "", beg, end, roots, words, overlay, conflicts, image, missing };
+	return { kind, label: typeof data.label === "string" ? data.label : "", beg, end, roots, words, views, conflicts, image, missing };
 }

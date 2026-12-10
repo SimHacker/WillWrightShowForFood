@@ -141,7 +141,8 @@ test("YAML: the outline as shown, with its comments, and read back word for word
 	const g = new RspGraph(image);
 	const overlay: Overlay = { "r:RSAVINS/e:SQUARE": { open: false, label: "“SQUARE”", addr: 0, at: 0 } };
 	const rows = outlineRows(g, roots, overlay);
-	const text = outlineYaml(g, rows, { label: "Forth ring space", roots, overlay });
+	const hexPath = "r:RSAVINS/e:HEX";
+	const text = outlineYaml(g, rows, { label: "Forth ring space", roots, views: [{ name: "Tree", overlay, at: hexPath }, { name: "Just HELLO", overlay: {}, shown: true }] });
 	assert.ok(isRingsYaml(text));
 	assert.match(text, /^ {2}- RSAVINS 15500 155574: {2}# → 15500 ring of 5: HEX TRIANGLE SQUARE HELLO WORLD$/m);
 	assert.match(text, /- “HELLO” \d{5} \d{6}:/);
@@ -153,7 +154,16 @@ test("YAML: the outline as shown, with its comments, and read back word for word
 	assert.deepEqual(back.image!.words, image.words);
 	assert.equal(back.image!.beg, image.beg);
 	assert.equal(back.image!.savins, image.savins);
-	assert.equal(back.overlay["r:RSAVINS/e:SQUARE"]!.open, false);
+	assert.deepEqual(
+		back.views.map((v) => v.name),
+		["Tree", "Just HELLO"],
+	);
+	assert.equal(back.views[0]!.overlay["r:RSAVINS/e:SQUARE"]!.open, false);
+	assert.equal(back.views[0]!.at, hexPath);
+	assert.deepEqual(back.views[1]!.overlay, {});
+	assert.ok(back.views[1]!.shown && !back.views[0]!.shown);
+	// The single view: of the first exports still reads, as one view.
+	assert.equal(readRingsYaml(text.replace(/^views:[\s\S]*$/m, 'view:\n  "r:RSAVINS": closed\n')).views[0]!.overlay["r:RSAVINS"]!.open, false);
 
 	const hello = rows.find((r) => r.title === "“HELLO”" && r.kind === "element")!;
 	const piece = readRingsYaml(outlineYaml(g, rows, { from: hello.path }));

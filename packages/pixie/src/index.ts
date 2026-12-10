@@ -34,7 +34,7 @@ export type { Element, Ring, RspKind, RspWord, Run, RunEnd } from "./rsp.js";
 export { explainWord, outlineRows, pathTo } from "./outline.js";
 export type { OutlineRoot, OutlineRow, Overlay, OverlayEntry, RowKind } from "./outline.js";
 export { OUTLINE_YAML, WORDS_YAML, isRingsYaml, outlineYaml, readRingsYaml } from "./outline-yaml.js";
-export type { OutlineYamlOpts, RingsYaml } from "./outline-yaml.js";
+export type { OutlineYamlOpts, RingsView, RingsYaml } from "./outline-yaml.js";
 export { changedNodes, LISTEN_DEFAULTS, ringPhrase, sayPhrase } from "./listen.js";
 export type { ListenLimits, RingPhrase, RingTone, ToneKind } from "./listen.js";
 export type { Chain, ChainKind, EdgeKind, NodeKind, Scene, SceneEdge, SceneNode, Vec3 } from "./scene.js";

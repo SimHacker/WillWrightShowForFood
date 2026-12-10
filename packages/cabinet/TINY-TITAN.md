@@ -594,8 +594,12 @@ above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/t
 - The outline goes out as YAML that reads as the Tree does
   ([`outline-yaml.ts`](../pixie/src/outline-yaml.ts)): rows nested as indented, each word as
   `address word` in octal with the row's title and note as its comment, then `rest:` (the words
-  not shown) and `view:` (the rows opened or closed). Importing it gives back exactly the area
-  and the view. One row and what is under it goes out the same way; pasted back, its words go
+  not shown) and `views:`, zero or more named views, each the rows opened or closed and the row
+  the person was on, the shown one marked `shown: true`. Importing it gives back exactly the area
+  and every view; a view with the name of one already here replaces it.
+- Views: each ring area keeps a list of them in the browser, and the Tree shows one. New starts
+  all open, Copy starts from the one shown, Rename and Delete. With none, the outline is as it
+  starts; the first open or close makes one, "Tree". One row and what is under it goes out the same way; pasted back, its words go
   to their addresses, so a person can edit words in a text editor. Words YAML, JSON and PIX too.
 - Send to Titan keeps the area's PIX stream by name on tiny-titan's `/browser` mount
   (`rings/<program>/<ring>/<name>.pix`), where device 24 will find it; Load from Titan implants
@@ -604,7 +608,7 @@ above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/t
 Not yet:
 - An editor for the picked word, in the Tree and the 3D view.
 - Device 24 mounted in the browser pages, so Forth reads the same Titan files.
-- Many views rooted at different nodes.
+- Views rooted at other nodes than the area's roots, and two views side by side.
 - Pinning an object rather than a path.
 - YAML export of an overlay.
 - The SYMELEC drawing layer.

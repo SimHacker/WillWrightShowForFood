@@ -4,20 +4,27 @@ import { RspGraph, explainWord, outlineRows, outlineYaml, pathTo } from '@wwsff/
 /** @typedef {import('@wwsff/pixie').Overlay} Overlay */
 /** @typedef {import('@wwsff/pixie').OutlineRoot} OutlineRoot */
 /** @typedef {'top' | 'bottom' | 'prev' | 'next' | 'out' | 'in' | 'back' | 'forward'} Move */
+/** @typedef {import('@wwsff/pixie').RingsView} RingsView */
 
 /**
  * One ring area's outline, shared by the views that work on it: the tree draws its rows, the
- * controls move through them and save them. The overlay (what the person opened and closed) is
- * kept by path in this browser, per program and ring area; the selection and the history of
- * where the person has been last the page.
+ * controls move through them and save them. The person's views of the area are kept in this
+ * browser, per program and ring area: zero or more, each named, each an overlay (the rows they
+ * opened and closed, by path) and the row they were on. The tree shows one at a time. With none,
+ * the outline is as it starts, all open; the first open or close makes one. The history of where
+ * the person has been lasts the page.
  */
 export class RingOutline {
 	/** @type {any} */
 	image = $state.raw(null);
 	/** @type {OutlineRoot[]} */
 	roots = $state.raw([]);
+	/** @type {RingsView[]} */
+	views = $state.raw([]);
+	/** Which view the tree shows. */
+	shown = $state(0);
 	/** @type {Overlay} */
-	overlay = $state.raw({});
+	overlay = $derived(this.views[this.shown]?.overlay ?? {});
 	sel = $state('');
 	/** Paths visited, oldest first, and where in them the person is. */
 	/** @type {string[]} */
@@ -39,28 +46,81 @@ export class RingOutline {
 	constructor(storeKey, onFocus) {
 		this.storeKey = storeKey;
 		this.onFocus = onFocus;
-		this.overlay = this.#load();
+		const kept = this.#load();
+		this.views = kept.views;
+		this.shown = kept.shown;
+		this.sel = kept.views[kept.shown]?.at ?? '';
 	}
 
 	get #key() {
 		return `pixie-outline:${this.storeKey}`;
 	}
-	/** @returns {Overlay} */
+	/** Kept as { views, shown }; an older page kept one overlay, which becomes the view "Tree". @returns {{ views: RingsView[], shown: number }} */
 	#load() {
 		try {
-			return JSON.parse(globalThis.localStorage?.getItem(this.#key) ?? '{}') ?? {};
+			const kept = JSON.parse(globalThis.localStorage?.getItem(this.#key) ?? 'null');
+			if (kept && Array.isArray(kept.views)) return { views: kept.views, shown: Math.max(0, Math.min(kept.views.length - 1, kept.shown | 0)) };
+			if (kept && typeof kept === 'object' && Object.keys(kept).length) return { views: [{ name: 'Tree', overlay: kept }], shown: 0 };
 		} catch {
-			return {};
+			/* Unreadable: start as the outline starts. */
+		}
+		return { views: [], shown: 0 };
+	}
+	#save() {
+		try {
+			const views = this.views.map((v, i) => (i === this.shown ? { ...v, at: this.sel || v.at } : v));
+			globalThis.localStorage?.setItem(this.#key, JSON.stringify({ views, shown: this.shown }));
+		} catch {
+			/* Storage full or forbidden: the views last this page. */
 		}
 	}
-	/** @param {Overlay} next */
+	/** The shown view's overlay is now `next`; with no view yet, this makes the first. @param {Overlay} next */
 	keep(next) {
-		this.overlay = next;
-		try {
-			globalThis.localStorage?.setItem(this.#key, JSON.stringify(next));
-		} catch {
-			/* Storage full or forbidden: the overlay lasts this page. */
-		}
+		const views = this.views.length ? [...this.views] : [{ name: 'Tree', overlay: {} }];
+		const i = Math.min(this.shown, views.length - 1);
+		views[i] = { ...views[i], overlay: next };
+		this.views = views;
+		this.shown = i;
+		this.#save();
+	}
+	/** Shows another view, at the row it was left on. @param {number} i */
+	show(i) {
+		if (i === this.shown || !this.views[i]) return;
+		this.views = this.views.map((v, k) => (k === this.shown ? { ...v, at: this.sel } : v));
+		this.shown = i;
+		this.sel = this.views[i].at ?? '';
+		this.#save();
+	}
+	/** A new view: as the outline starts, or a copy of the one shown. @param {string} name @param {boolean} [copy] */
+	addView(name, copy = false) {
+		const views = this.views.map((v, k) => (k === this.shown ? { ...v, at: this.sel } : v));
+		views.push({ name: this.#unique(name), overlay: copy ? { ...this.overlay } : {}, at: copy ? this.sel : '' });
+		this.views = views;
+		this.shown = views.length - 1;
+		if (!copy) this.sel = '';
+		this.#save();
+	}
+	/** @param {number} i @param {string} name */
+	renameView(i, name) {
+		const n = name.trim();
+		if (!n || !this.views[i]) return;
+		this.views = this.views.map((v, k) => (k === i ? { ...v, name: n } : v));
+		this.#save();
+	}
+	/** A view gone for good; the one before it is shown. @param {number} i */
+	removeView(i) {
+		if (!this.views[i]) return;
+		this.views = this.views.filter((_, k) => k !== i);
+		this.shown = Math.max(0, Math.min(this.views.length - 1, i <= this.shown ? this.shown - 1 : this.shown));
+		this.sel = this.views[this.shown]?.at ?? '';
+		this.#save();
+	}
+	/** @param {string} name */
+	#unique(name) {
+		const base = name.trim() || 'View';
+		let n = base;
+		for (let k = 2; this.views.some((v) => v.name === n); k += 1) n = `${base} ${k}`;
+		return n;
 	}
 
 	/** @param {OutlineRow} row @param {boolean} open */
@@ -204,10 +264,27 @@ export class RingOutline {
 	yaml(opts = {}) {
 		if (!this.graph) throw new Error('No structure yet.');
 		const from = opts.selected ? this.current?.path : undefined;
-		return outlineYaml(this.graph, this.rows, { label: opts.label, roots: this.roots, overlay: this.overlay, from });
+		const views = this.views.map((v, i) => (i === this.shown ? { ...v, at: this.sel || v.at, shown: true } : { ...v, shown: false }));
+		return outlineYaml(this.graph, this.rows, { label: opts.label, roots: this.roots, views, from });
 	}
-	/** Takes in a view kept in a YAML file: the person's opens and closes come back with it. @param {Overlay} view */
-	adoptView(view) {
-		if (Object.keys(view).length) this.keep({ ...this.overlay, ...view });
+	/**
+	 * Takes in the views kept in a YAML file. One with the name of a view here replaces it, the
+	 * rest are added; the one the file showed is shown. @param {RingsView[]} incoming
+	 */
+	adoptViews(incoming) {
+		if (!incoming.length) return;
+		const views = this.views.map((v, k) => (k === this.shown ? { ...v, at: this.sel } : v));
+		let show = -1;
+		for (const v of incoming) {
+			const { shown, ...view } = v;
+			const k = views.findIndex((x) => x.name === view.name);
+			const at = k >= 0 ? k : views.length;
+			views[at] = view;
+			if (shown || show < 0) show = at;
+		}
+		this.views = views;
+		this.shown = show;
+		this.sel = views[show].at ?? '';
+		this.#save();
 	}
 }
