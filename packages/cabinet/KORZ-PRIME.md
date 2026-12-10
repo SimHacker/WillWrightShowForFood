@@ -236,6 +236,54 @@ The end of the road for one application is the point where everything a session 
 as host code, and the guest code is still there underneath for the rest. At that point the
 overlays are a port, and the emulator is its test harness.
 
+## 9. The loop: propose slots, replay, explore
+
+Don, 10 December 2026:
+
+> the korz prime llm layer looks at all the analytics from running the code, and then proposes
+> more specific korz slots with specific conditions to handle and measure or optimize. then it
+> plays back another run, it can even edit the run event playback script to test other parts of
+> the application, generating a series of tests and catching and measuring the results at a very
+> deep level with korz slot overrides. testing as well as optimization.
+
+The model doesn't answer once. It works in a loop, and every step of the loop is a file:
+
+1. **Read** the profile and the dump of the last run.
+2. **Propose slots** more specific than the ones installed, each with its conditions. There are
+   three kinds:
+   - **Measure**: an observe slot on a narrower guard, such as one address, one value in a
+     register, one process, or one path through a routine, to answer a question the last
+     profile raised.
+   - **Optimize**: a block, trace, specialization or accelerator for a case the profile showed
+     is common.
+   - **Assert**: an invariant the model believes holds, such as "this pointer is always word
+     aligned" or "this loop never runs more than 64 times", installed as a slot that stops the
+     machine and opens `why` when it fails.
+3. **Replay** a session with the new slots, deterministically, and collect what they saw.
+4. **Explore.** Sessions are event lists stamped with cycles, so the model can edit them or
+   write new ones: other keys, other menu choices, other pen positions, a disk that returns an
+   error. The heat map shows which parts of the listing no session has reached yet, and a new
+   session goes after them. Generated sessions are written out like the others
+   ([section 1](#1-warm-up-runs)).
+5. **Keep** what passed: the slots as an overlay, the sessions as tests.
+
+**Testing and optimizing are the same operation.** A measurement, an assertion, an injected
+fault and an optimization are all slots installed. A failed disk read is a patch slot on the
+disk controller; a device that answers late is a slot on the backplane. Each session together
+with its state hashes and its assertion slots is a test, run in CI with and without the
+overlays. So the loop leaves behind a test suite for the guest application, written against
+its behavior at the level of single instructions and device events, and the optimizations are
+checked by the tests the same loop wrote.
+
+**What it finds.** Bugs in the emulator, when a rung disagrees with the one below. Bugs in the
+guest, too: a read of memory nothing wrote, a branch no session can take, an error path that
+crashes. The guest has no idea it's being tested, so this works on programs whose source is
+lost.
+
+The rules of the earlier sections hold. The model proposes and the deterministic checks
+decide; held-out sessions stay held out; a slot the model wrote is labeled by `by` and comes out
+when its layer is removed.
+
 ## Prior art
 
 - Self's adaptive optimization: profile, specialize on what was seen, deoptimize when an
@@ -278,3 +326,5 @@ overlays are a port, and the emulator is its test harness.
    person in the KORZ panel before any model reads it.
 9. The fault queue (section 7): a request from a running machine, answered with a candidate
    overlay, checked in lockstep and shadowed before it's promoted.
+10. The loop (section 9): measure, optimize and assert slots proposed from a profile, sessions
+    edited to reach code no session has reached, and the passing sessions kept as tests.
