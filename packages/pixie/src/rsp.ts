@@ -56,6 +56,13 @@ export function rspKind(w: number): RspKind {
 export type RunEnd = "nil" | "block" | "loop" | "outside" | "long";
 export type Run = { items: number[]; end: RunEnd };
 export type Ring = { head: number; members: number[]; closed: boolean };
+/**
+ * An element as RFELN and RADDW leave it, one run from its top: the head (ring words: RINGSTART
+ * words head rings of their own, the others are this element's place in another element's
+ * ring), the atname, a word pointing back to the top, then the data. RADDW adds head words at
+ * the top and moves that back pointer.
+ */
+export type Element = { top: number; atname: number; name: string | null; items: number[]; head: number[]; back: number | null; data: number[] };
 
 /** Reads an image the RSPPIX way. Every walk is bounded; damage reads as what it is. */
 export class RspGraph {
@@ -64,6 +71,7 @@ export class RspGraph {
 	private runs = new Map<number, Run>();
 	private rings = new Map<number, Ring>();
 	private names = new Map<number, string | null>();
+	private elements = new Map<number, Element | null>();
 
 	constructor(readonly image: RingImage) {
 		this.beg = image.beg;
@@ -185,9 +193,61 @@ export class RspGraph {
 		return name;
 	}
 
+	/** The element a word belongs to: along the run to its atname (RFINDN), then back to the top. */
+	element(a: number): Element | null {
+		const key = a & AMASK;
+		if (this.elements.has(key)) return this.elements.get(key)!;
+		let el: Element | null = null;
+		const from = this.run(key).items;
+		const k = from.findIndex((p) => this.at(p).kind === "atname");
+		if (k >= 0) {
+			const atname = from[k]!;
+			const back = from[k + 1] ?? null;
+			const t = back === null ? undefined : this.at(back).target;
+			const r = t === undefined ? null : this.resolve(t);
+			const top = r !== null && this.run(r).items.includes(atname) ? r : from[0]!;
+			const items = this.run(top).items;
+			const i = items.indexOf(atname);
+			const after = items[i + 1];
+			const backs = after !== undefined && this.at(after).target !== undefined && this.resolve(this.at(after).target!) === top;
+			el = {
+				top,
+				atname,
+				name: this.nameAt(atname),
+				items,
+				head: items.slice(0, i),
+				back: backs ? after! : null,
+				data: items.slice(i + (backs ? 2 : 1)),
+			};
+		}
+		this.elements.set(key, el);
+		return el;
+	}
+
+	/** Round by CAR from a ring word to the word with RINGSTART, as RFINDS goes. */
+	ringHead(a: number, limit = 4096): number | null {
+		let p = a & AMASK;
+		const seen = new Set<number>();
+		for (let n = 0; n < limit; n += 1) {
+			const w = this.at(p);
+			if (w.kind === "ring") return p;
+			if (w.kind !== "name" || seen.has(p)) return null;
+			seen.add(p);
+			const next = this.resolve(w.target!);
+			if (next === null) return null;
+			p = next;
+		}
+		return null;
+	}
+
 	/** What a pointer reaches, read as RSPPIX would: a ring, an element, a run. */
 	describe(a: number): string {
 		const w = this.at(a);
+		const el = this.element(a);
+		if (el && (a === el.top || a === el.atname)) {
+			const label = el.name ? `“${el.name}”` : "an unnamed element";
+			return `${label}, ${el.head.length} ring ${el.head.length === 1 ? "word" : "words"}, ${el.data.length} data`;
+		}
 		if (w.kind === "ring") {
 			const r = this.ring(a);
 			if (!r.members.length) return r.closed ? "an empty ring" : "a broken ring";
@@ -204,10 +264,12 @@ export class RspGraph {
 }
 
 /**
- * The same reading as a 3D scene: rings as circles of their members (each named by its
- * element), an element's words in a line under its member, printnames as text. Every word is
- * one node at its own address, so a node in the scene, a row in the outline and a word in
- * memory are the same thing.
+ * The same reading as a 3D scene. A ring is a circle: its head and the ring words that go round
+ * to it, each named by its element. Each element is a line of its words under where it was
+ * met, and the walk goes on from every ring word, both to the rings an element heads and to the
+ * rings it belongs to, so a picture is reached whole from any part of it. Every word is one node
+ * at its own address, so a node in the scene, a row in the outline and a word in memory are the
+ * same thing.
  */
 export function rspScene(image: RingImage, roots: number[] = [image.savins]): Scene {
 	const g = new RspGraph(image);
@@ -220,8 +282,8 @@ export function rspScene(image: RingImage, roots: number[] = [image.savins]): Sc
 		chains.push(c);
 		return c;
 	};
-	const add = (c: Chain, a: number, label = ""): boolean => {
-		if (nodes.has(a)) return false;
+	const add = (c: Chain, a: number, label = ""): void => {
+		if (nodes.has(a)) return;
 		const w = g.at(a);
 		const n: SceneNode = {
 			addr: a,
@@ -234,73 +296,79 @@ export function rspScene(image: RingImage, roots: number[] = [image.savins]): Sc
 		if (w.len !== undefined) n.len = w.len;
 		nodes.set(a, n);
 		c.cells.push(a);
-		return true;
 	};
-	const pending: { at: number; from: number; parent: number; kind: EdgeKind }[] = [];
-	for (const r of roots) {
-		const t = g.resolve(r & AMASK);
-		if (t !== null && (r & WMASK) !== JMS) pending.push({ at: t, from: -1, parent: -1, kind: "car" });
-	}
-	// What a word in a run leads to: son rings, printnames, elements it names.
-	const follow = (a: number, parent: number): void => {
-		const w = g.at(a);
-		if (w.kind === "ring") {
-			if (g.ring(a).members.length) pending.push({ at: a, from: a, parent, kind: "car" });
-			return;
-		}
-		if (w.kind === "atname" || w.kind === "name" || w.kind === "pointer") {
-			const t = g.resolve(w.target!);
-			if (t !== null) pending.push({ at: t, from: a, parent, kind: w.kind === "atname" ? "car" : "forward" });
-		}
+	const line = (items: number[]): void => {
+		for (let i = 1; i < items.length; i += 1) edges.push({ from: items[i - 1]!, to: items[i]!, kind: "cdr" });
 	};
+	const done = new Set<string>();
+	const pending: { at: number; from: number; parent: number }[] = [];
+	const go = (at: number | null, from: number, parent: number): void => {
+		if (at !== null) pending.push({ at, from, parent });
+	};
+	const elementName = (a: number): string => g.element(a)?.name ?? "";
+	for (const r of roots) if ((r & WMASK) !== JMS) go(g.resolve(r & AMASK), -1, -1);
+
 	for (let i = 0; i < pending.length && nodes.size < 20_000; i += 1) {
-		const { at, from, parent, kind } = pending[i]!;
-		if (from >= 0 && from !== at) edges.push({ from, to: at, kind });
-		if (nodes.has(at) && !(g.at(at).kind === "ring" && from === at)) continue;
+		const { at, from, parent } = pending[i]!;
+		if (from >= 0 && from !== at) edges.push({ from, to: at, kind: "car" });
 		const w = g.at(at);
-		if (w.kind === "ring") {
-			const r = g.ring(at);
-			// A son ring's head stays in its element's line; the ring is drawn under it.
-			const c = chain("ring", parent);
-			if (!nodes.has(at)) add(c, at);
-			let prev = at;
-			for (const m of r.members) {
-				const fresh = add(c, m, g.nameAt(m) ?? "");
-				edges.push({ from: prev, to: m, kind: prev === at && !c.cells.includes(at) ? "car" : "cdr" });
-				if (!fresh) break;
-				prev = m;
+		const el = g.element(at);
+		if (el && (at === el.top || at === el.atname)) {
+			if (done.has(`el:${el.top}`)) continue;
+			done.add(`el:${el.top}`);
+			const c = chain("list", parent, el.name ?? undefined);
+			for (const a of el.items) add(c, a, a === el.atname ? (el.name ?? "") : "");
+			line(el.items);
+			for (const a of el.head) {
+				const h = g.at(a).kind === "ring" ? a : g.ringHead(a);
+				if (h !== null && g.ring(h).members.length) go(h, -1, c.id);
 			}
-			if (r.closed && prev !== at) edges.push({ from: prev, to: at, kind: "close" });
-			// Each member's element hangs under it: the rest of its run.
-			for (const m of r.members) {
-				const items = g.run(m).items.slice(1).filter((a) => !nodes.has(a));
-				if (!items.length) continue;
-				const e = chain("list", c.id);
-				edges.push({ from: m, to: items[0]!, kind: "car" });
-				let last = -1;
-				for (const a of items) {
-					add(e, a);
-					if (last >= 0) edges.push({ from: last, to: a, kind: "cdr" });
-					last = a;
-				}
-				for (const a of items) follow(a, e.id);
+			const t = g.at(el.atname).target;
+			go(t === undefined ? null : g.resolve(t), el.atname, c.id);
+			for (const a of el.data) {
+				const d = g.at(a);
+				if (d.target !== undefined && d.kind !== "nonitem") go(g.resolve(d.target), a, c.id);
 			}
 			continue;
 		}
+		if (w.kind === "ring") {
+			if (done.has(`ring:${at}`)) continue;
+			done.add(`ring:${at}`);
+			const r = g.ring(at);
+			const c = chain("ring", parent);
+			add(c, at, elementName(at));
+			for (const m of r.members) add(c, m, elementName(m));
+			line([at, ...r.members]);
+			if (r.closed && r.members.length) edges.push({ from: r.members.at(-1)!, to: at, kind: "close" });
+			// The elements on the ring, and the element whose head it is.
+			for (const m of [at, ...r.members]) {
+				const e = g.element(m);
+				if (e) go(e.top, -1, c.id);
+			}
+			continue;
+		}
+		if (done.has(`run:${at}`)) continue;
+		done.add(`run:${at}`);
 		const run = g.run(at).items.filter((a) => !nodes.has(a));
 		if (!run.length) continue;
 		const text = g.pname(at);
 		const c = chain(w.kind === "block" ? "block" : "list", parent, text && text.length > 1 ? text : undefined);
-		let last = -1;
+		for (const a of run) add(c, a);
+		line(run);
 		for (const a of run) {
-			add(c, a);
-			if (last >= 0) edges.push({ from: last, to: a, kind: "cdr" });
-			last = a;
+			const d = g.at(a);
+			if (d.target !== undefined && d.kind !== "nonitem" && d.kind !== "atname") go(g.resolve(d.target), a, c.id);
 		}
-		for (const a of run) follow(a, c.id);
 	}
+	const seen = new Set<string>();
+	const kept = edges.filter((e) => {
+		const k = `${e.from}:${e.to}`;
+		if (!nodes.has(e.from) || !nodes.has(e.to) || seen.has(k)) return false;
+		seen.add(k);
+		return true;
+	});
 	const list = [...nodes.values()];
 	const radius = layout(chains, nodes);
 	const root = roots[0] === undefined ? -1 : (g.resolve(roots[0] & AMASK) ?? -1);
-	return { image, root, nodes: list, edges, chains, radius };
+	return { image, root, nodes: list, edges: kept, chains, radius };
 }

@@ -1,4 +1,4 @@
-import type { RspGraph, RspKind } from "./rsp.js";
+import type { Element, Ring, RspGraph, RspKind } from "./rsp.js";
 import { JMS, NONITEM, WMASK } from "./words.js";
 import { MARK, RINGSTART } from "./rsp.js";
 
@@ -47,33 +47,75 @@ const parentOf = (path: string): string => {
 const lastStep = (path: string): string => decodeURIComponent(path.slice(path.lastIndexOf("/") + 1));
 
 function viewOf(g: RspGraph, t: number): Expand {
+	const el = g.element(t);
+	if (el && (t === el.top || t === el.atname)) return elementView(g, el);
 	if (g.at(t).kind === "ring") {
 		return {
 			key: `ring:${t}`,
 			target: t,
-			children: () => {
-				const r = g.ring(t);
-				const out = r.members.map((m, i) => elementSpec(g, m, i));
-				if (!r.closed) out.push(endSpec(r.members.at(-1) ?? t, "ring not closed: a pointer leaves it or goes round elsewhere"));
-				return out;
-			},
+			children: () => ringSpecs(g, g.ring(t)),
 		};
 	}
 	return { key: `run:${t}`, target: t, children: () => runSpecs(g, t, -1) };
 }
 
+/** An element from its top: its ring words, its name, the word back to the top, its data. */
+function elementView(g: RspGraph, el: Element): Expand {
+	return {
+		key: `el:${el.top}`,
+		target: el.top,
+		children: () => {
+			const out: Spec[] = el.head.map((a, i) => headSpec(g, a, i, el));
+			const n = el.head.length;
+			out.push(itemSpec(g, el.atname, n, el.top));
+			if (el.back !== null) out.push({ step: `w:${n + 1}`, addr: el.back, kind: g.at(el.back).kind, title: "↑ to this element's top", note: `${oct(el.top)}; RADDW moves it when it adds a ring word`, expand: null });
+			out.push(...itemsSpecs(g, el.data, n + (el.back === null ? 1 : 2), el.top));
+			const run = g.run(el.top);
+			if (run.end !== "nil" && run.end !== "block") out.push(endSpec(el.items.at(-1) ?? el.top, `element ${endNote[run.end]}`));
+			return out;
+		},
+	};
+}
+
+/** A word in an element's head: a ring it heads, or its place on another element's ring. */
+function headSpec(g: RspGraph, a: number, i: number, el: Element): Spec {
+	const w = g.at(a);
+	const base = { step: `w:${i}`, addr: a, kind: w.kind as RowKind };
+	if (w.kind === "ring") {
+		const r = g.ring(a);
+		if (!r.members.length) return { ...base, title: "ring, empty", note: "RINGSTART, pointing to itself: nothing on this element's ring yet", expand: null };
+		return { ...base, title: `ring of ${r.members.length}`, note: `this element's ring: ${g.describe(a).replace(/^ring of \d+: /, "")}`, expand: { key: `ring:${a}`, target: a, children: () => ringSpecs(g, r) } };
+	}
+	if (w.kind !== "name") return itemSpec(g, a, i, el.top);
+	const h = g.ringHead(a);
+	const owner = h === null ? null : g.element(h);
+	if (h === null) return { ...base, title: `→ ${oct(w.target ?? 0)}`, note: "a ring word that never reaches a RINGSTART", expand: viewOf(g, g.resolve(w.target!) ?? a) };
+	if (!owner) return { ...base, title: `on the ring at ${oct(h)}`, note: `ring word → ${oct(w.target ?? 0)}; ${g.describe(h)}`, expand: viewOf(g, h) };
+	const label = owner.name !== null ? `“${owner.name}”` : `the element at ${oct(owner.top)}`;
+	return { ...base, title: `on the ring of ${label}`, note: `ring word → ${oct(w.target ?? 0)}; that ring starts at ${oct(h)}`, expand: elementView(g, owner) };
+}
+
+function ringSpecs(g: RspGraph, r: Ring): Spec[] {
+	const out = r.members.map((m, i) => elementSpec(g, m, i));
+	if (!r.closed) out.push(endSpec(r.members.at(-1) ?? r.head, "ring not closed: a pointer leaves it or goes round elsewhere"));
+	return out;
+}
+
 function elementSpec(g: RspGraph, m: number, i: number): Spec {
-	const name = g.nameAt(m);
-	const n = g.run(m).items.length;
+	const el = g.element(m);
+	const name = el?.name ?? null;
+	const n = el ? el.items.length : g.run(m).items.length;
 	return {
 		step: name !== null ? `e:${step(name)}` : `i:${i}`,
 		addr: m,
 		kind: "element",
 		title: name !== null ? `“${name}”` : `element ${i + 1}`,
-		note: `element ${i + 1}, ${n} ${n === 1 ? "word" : "words"}`,
-		expand: { key: `run:${m}`, target: m, children: () => runSpecs(g, m, m) },
+		note: `on the ring, ${i + 1} of the round; ${n} ${n === 1 ? "word" : "words"}`,
+		expand: el ? elementView(g, el) : { key: `run:${m}`, target: m, children: () => runSpecs(g, m, -1) },
 	};
 }
+
+const endNote = { nil: "", block: "", loop: "goes round without reaching NIL", outside: "leaves the ring area before NIL", long: "longer than 4096 words; cut here" };
 
 function endSpec(addr: number, note: string): Spec {
 	return { step: "end", addr, kind: "end", title: "⚠", note, expand: null };
@@ -81,17 +123,24 @@ function endSpec(addr: number, note: string): Spec {
 
 function runSpecs(g: RspGraph, at: number, top: number): Spec[] {
 	const run = g.run(at);
+	const out = itemsSpecs(g, run.items, 0, top);
+	if (run.end !== "nil" && run.end !== "block") out.push(endSpec(run.items.at(-1) ?? at, endNote[run.end]));
+	return out;
+}
+
+/** Words in order, a run of characters read as one text row; steps count from `from`. */
+function itemsSpecs(g: RspGraph, items: number[], from: number, top: number): Spec[] {
 	const out: Spec[] = [];
-	const items = run.items;
-	for (let i = 0; i < items.length; i += 1) {
-		const a = items[i]!;
+	for (let k = 0; k < items.length; k += 1) {
+		const i = from + k;
+		const a = items[k]!;
 		const w = g.at(a);
 		if (w.kind === "char") {
-			let j = i;
+			let j = k;
 			let s = "";
 			while (j < items.length && g.at(items[j]!).kind === "char") s += g.at(items[j++]!).char;
-			if (j - i > 1) {
-				const chars = items.slice(i, j);
+			if (j - k > 1) {
+				const chars = items.slice(k, j);
 				out.push({
 					step: `t:${i}`,
 					addr: a,
@@ -100,15 +149,12 @@ function runSpecs(g: RspGraph, at: number, top: number): Spec[] {
 					note: `${chars.length} characters, a word each, as COPIN stores them`,
 					expand: { key: `text:${a}`, target: a, children: () => chars.map((c, k) => itemSpec(g, c, i + k, top)) },
 				});
-				i = j - 1;
+				k = j - 1;
 				continue;
 			}
 		}
 		out.push(itemSpec(g, a, i, top));
 	}
-	if (run.end === "loop") out.push(endSpec(items.at(-1) ?? at, "goes round without reaching NIL"));
-	if (run.end === "outside") out.push(endSpec(items.at(-1) ?? at, "leaves the ring area before NIL"));
-	if (run.end === "long") out.push(endSpec(items.at(-1) ?? at, "longer than 4096 words; cut here"));
 	return out;
 }
 
@@ -119,7 +165,6 @@ function itemSpec(g: RspGraph, a: number, i: number, top: number): Spec {
 	switch (w.kind) {
 		case "ring": {
 			const r = g.ring(a);
-			if (a === top) break;
 			if (!r.members.length) return { ...base, title: "son ring, empty", note: "RINGSTART, pointing to itself", expand: null };
 			return { ...base, title: "son ring", note: g.describe(a), expand: viewOf(g, a) };
 		}
@@ -154,10 +199,6 @@ function itemSpec(g: RspGraph, a: number, i: number, top: number): Spec {
 			break;
 	}
 	if (t === null) return { ...base, title: w.kind === "outside" ? "outside" : `→ ${oct(w.target ?? 0)}`, note: "points outside the ring area", expand: null };
-	if (a === top) {
-		const head = g.at(t).kind === "ring";
-		return { ...base, title: head ? "↻ to the ring's head" : `next in ring → ${g.nameAt(t) ?? oct(t)}`, note: `ring word → ${oct(t)}`, expand: null };
-	}
 	return {
 		...base,
 		title: `→ ${oct(t)} ${g.describe(t)}`,

@@ -63,9 +63,35 @@ test("the outline starts all open, each structure once, with the names in it", (
 	);
 	assert.ok(elements.every((r) => r.open));
 	assert.ok(rows.some((r) => r.kind === "text" && r.title === "“HELLO”"));
-	// The pointer back to an element's top was met above: closed, not unfolded again.
-	const back = rows.find((r) => r.note === "back to this element's top")!;
+	// The printname's pointer back to its element was met above: closed, not unfolded again.
+	const back = rows.find((r) => r.title.startsWith("→ ") && r.title.includes("“HEX”"))!;
 	assert.ok(back.repeat && !back.open && back.expandable);
+	assert.ok(rows.some((r) => r.title === "↑ to this element's top"));
+});
+
+// SYMELEC after the house demo (scripts/dump-symelec-house.mjs). SAVINS names the picture's
+// instance, "00"; the house is under the sub-picture whose ring that instance is on.
+const hx = JSON.parse(readFileSync(new URL("../fixtures/symelec-house.json", import.meta.url), "utf8"));
+const house: RingImage = {
+	beg: Number.parseInt(hx.beg, 8),
+	end: Number.parseInt(hx.beg, 8) + hx.words.length,
+	savins: Number.parseInt(hx.savins, 8),
+	words: hx.words.map((w: string) => Number.parseInt(w, 8)),
+};
+
+test("SYMELEC: from the instance SAVINS names, the walk reaches the whole drawing", () => {
+	const g = new RspGraph(house);
+	const inst = g.element(house.savins)!;
+	assert.equal(inst.name, "00");
+	const sub = Number.parseInt(hx.savsub, 8) & 0o17777;
+	const onto = inst.head.map((a) => g.ringHead(a)).filter((h) => h !== null && g.at(h).kind === "ring" && h !== inst.top);
+	assert.equal(g.element(onto[0]!)!.top, sub, "the instance is on the sub-picture's ring");
+	const s = rspScene(house, [house.savins]);
+	assert.ok(s.nodes.length > 900, `reached ${s.nodes.length} words`);
+	assert.ok(s.chains.filter((c) => c.kind === "ring").length >= 10);
+	const rows = outlineRows(g, [{ name: "SAVINS", word: house.savins }]);
+	assert.ok(rows.some((r) => r.addr === sub));
+	assert.ok(pathTo(g, [{ name: "SAVINS", word: house.savins }], s.nodes.at(-1)!.addr));
 });
 
 test("the overlay is kept by path: closed stays closed, a gone path is a ghost, and it comes back", () => {
