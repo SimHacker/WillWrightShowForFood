@@ -85,6 +85,30 @@ public_record:
   - { what: "Fought EA's trademark opposition and won", date: "2023-10-27", url: "https://news.ycombinator.com/item?id=38035954" }
   - { what: "Hierarchical flow fields in SimAirport", date: "2024-04-28", url: "https://news.ycombinator.com/item?id=40189261" }
   - { what: "Sorting a million sprites, on what he taught", date: "2022-10-04", url: "https://coffeebraingames.wordpress.com/2022/10/04/sorting-a-million-sprites/" }
+  - { what: "Early Access launch, about two weeks too early", date: "2017-03-18", url: "https://news.ycombinator.com/item?id=13899906" }
+  - { what: "More research papers than all of school", date: "2017-06-10", url: "https://news.ycombinator.com/item?id=14527698" }
+  - { what: "Scaling: about 10k agents, players at 3k pax, delta need scoring", date: "2017-10-05", url: "https://news.ycombinator.com/item?id=15413181" }
+  - { what: "Bitmask scopes: secure, first class, staff badge", date: "2017-12-30", url: "https://news.ycombinator.com/item?id=16038226" }
+  - { what: "Five pathfinding approaches; reasoning yourself to death", date: "2018-03-01", url: "https://news.ycombinator.com/item?id=16491395" }
+  - { what: "What does Steam optimize for?", date: "2018-12-04", url: "https://news.ycombinator.com/item?id=18595129" }
+  - { what: "Traffic lanes as graph nodes, a lesson", date: "2019-04-06", url: "https://news.ycombinator.com/item?id=19589123" }
+  - { what: "Everything rendered as full 3D", date: "2019-05-10", url: "https://news.ycombinator.com/item?id=19874655" }
+  - { what: "Airlines versus an apostrophe and a suffix", date: "2019-11-09", url: "https://news.ycombinator.com/item?id=21491260" }
+  - { what: "Loot boxes are slot machines with no payout", date: "2020-12-14", url: "https://news.ycombinator.com/item?id=25413239" }
+  - { what: "Agents must never go through a wall", date: "2021-09-06", url: "https://news.ycombinator.com/item?id=28436555" }
+  - { what: "Unity ECS should have converted automatically", date: "2021-09-08", url: "https://news.ycombinator.com/item?id=28451931" }
+  - { what: "Wwise, a bad fit for a small team", date: "2022-04-08", url: "https://news.ycombinator.com/item?id=30957251" }
+  - { what: "100k moving sprites over 100 FPS with instancing", date: "2022-05-04", url: "https://news.ycombinator.com/item?id=31255762" }
+  - { what: "The buttons, a Stream Deck music box for his kids", date: "2022-05-30", url: "https://news.ycombinator.com/item?id=31554565" }
+  - { what: "Cross-platform costs live in rendering", date: "2022-08-11", url: "https://news.ycombinator.com/item?id=32432988" }
+  - { what: "Review-to-sales ratio on Steam over time", date: "2023-03-13", url: "https://news.ycombinator.com/item?id=35141296" }
+  - { what: "Eleven months to Early Access, three more years after", date: "2023-03-13", url: "https://news.ycombinator.com/item?id=35141955" }
+  - { what: "Ten-minute Corsi-Rosenthal box", date: "2023-06-07", url: "https://news.ycombinator.com/item?id=36235322" }
+  - { what: "Reviews from players with hundreds of hours", date: "2023-08-25", url: "https://news.ycombinator.com/item?id=37268017" }
+  - { what: "Amit Patel's cancelled 2020 road trip to visit him", date: "2023-09-30", url: "https://news.ycombinator.com/item?id=37717713" }
+  - { what: "GOAP", date: "2024-01-02", url: "https://news.ycombinator.com/item?id=38836579" }
+  - { what: "Kando thread: hoping Don had commented", date: "2024-01-31", url: "https://news.ycombinator.com/item?id=39208765" }
+  - { what: "Obstacle avoidance for 60-100k agents, RVO2/ORCA", date: "2025-05-27", url: "https://news.ycombinator.com/item?id=44109080" }
 
 see_also:
   - README.md
