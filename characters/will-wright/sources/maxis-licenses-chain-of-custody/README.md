@@ -11,6 +11,9 @@ Primary evidence for how **SimCity Classic** became **Micropolis**, and how **Th
 
 See **[article.md](article.md)** for the indexed table and show angles.
 
+**Names:** [naming a game Sim-something](naming-a-game-sim-something.md): what EA owns, the
+SimAirport opposition, and where the line is.
+
 ---
 
 ↑ [sources](../README.md) · [open-source saga](../simcity-open-source-saga/README.md) · [Don contracts](../../../don-hopkins/career/contracts/README.md) · [`GLANCE.yml`](GLANCE.yml)

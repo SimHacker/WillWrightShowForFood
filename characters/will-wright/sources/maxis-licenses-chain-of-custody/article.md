@@ -28,6 +28,11 @@
 | **GPL v3 text** | Software freedom | [MicropolisCore/LICENSE](https://github.com/SimHacker/MicropolisCore/blob/main/LICENSE) |
 | **MICROPOLIS Public Name License v1** | Brand/trademark (Micropolis GmbH, Oct 2024) | [MicropolisPublicNameLicense.md](https://github.com/SimHacker/MicropolisCore/blob/main/MicropolisPublicNameLicense.md) |
 
+### The name itself
+
+[Naming a game Sim-something](naming-a-game-sim-something.md): which Sim marks EA still holds, the
+oppositions it filed, and the SimAirport case where it withdrew.
+
 ### Timeline articles using this evidence
 
 - [simcity-open-source-saga](../simcity-open-source-saga/README.md)
