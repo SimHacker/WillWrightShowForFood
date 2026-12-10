@@ -184,6 +184,22 @@ patched, or which stores are inline caches being rebound
 ([SPARCSTATION.md](SPARCSTATION.md#self-writes-into-its-own-code)). Shown the store log, the
 Self VM's source and the listing, a model could say which policy each page wants.
 
+**Many policies in one machine.** Each answer is a slot, so the policies for different programs
+sit side by side in one sea, guarded on what identifies the code: the physical page, the byte
+hash of the code on it, and the MMU context where that matters. On the SPARC the orchestrator
+might learn that compiling Self's code zone doesn't pay and give those pages the interpreter,
+while the Self VM itself, ordinary C++ compiled once, gets compiled blocks. NeMACS in the next
+window could get something else entirely: a compiler for its MLisp, guarded on the bytes of
+NeMACS's MLisp interpreter, compiling through the guest's own interpreter the way the
+threaded-code plan does for Forth's NEXT. SunOS switches among them many times a second and
+nothing is dropped, because compiled code is keyed by physical page: a context switch changes
+which slots match, not what's compiled. Shared text, libc in every process, has one policy.
+When Self exits and its pages are reused, the stores that load the new contents drop what was
+compiled there, and the hashes stop matching, so the old policy fails closed. Two policies that
+claim the same code are an ambiguity, reported when the second is installed, and a more
+specific guard wins without one. The policy is looked up when a page or block is entered, never
+per instruction.
+
 **Costs.** An answer takes seconds, against instructions in nanoseconds, so it's for regions
 that stay hot for minutes, or for the next run. Answers cost tokens. And every answer has to
 pass the same checks as a slot a person wrote.
