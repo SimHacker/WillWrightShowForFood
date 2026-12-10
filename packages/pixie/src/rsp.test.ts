@@ -6,6 +6,7 @@ import type { RingImage } from "./image.js";
 import { explainWord, outlineRows, pathTo } from "./outline.js";
 import type { Overlay } from "./outline.js";
 import { isRingsYaml, outlineYaml, readRingsYaml } from "./outline-yaml.js";
+import type { RingsView, TreeView } from "./outline-yaml.js";
 import { RspGraph, rspKind, rspScene } from "./rsp.js";
 import { DEFAULT_CAMERA, drawList, pick } from "./view.js";
 
@@ -155,7 +156,7 @@ test("YAML: the outline as shown, with its comments, and read back word for word
 	const overlay: Overlay = { "r:RSAVINS/e:SQUARE": { open: false, label: "“SQUARE”", addr: 0, at: 0 } };
 	const rows = outlineRows(g, roots, overlay);
 	const hexPath = "r:RSAVINS/e:HEX";
-	const text = outlineYaml(g, rows, { label: "Forth PIXIE Rings", roots, views: [{ name: "Tree", overlay, at: hexPath }, { name: "Just HELLO", overlay: {}, shown: true }] });
+	const text = outlineYaml(g, rows, { label: "Forth PIXIE Rings", roots, views: [{ name: "Tree", overlay, at: hexPath }, { name: "Just HELLO", overlay: {}, shown: true }, { kind: "3d", name: "Overhead", camera: { yaw: 1.25, pitch: -0.5, distance: 3, pan: [12, -4] }, spin: false, at: 0o15534, shown: true }] });
 	assert.ok(isRingsYaml(text));
 	assert.match(text, /^ {2}- RSAVINS 15500 155574: {2}# → 15500 ring of 5: HEX TRIANGLE SQUARE HELLO WORLD$/m);
 	assert.match(text, /- “HELLO” \d{5} \d{6}:/);
@@ -169,14 +170,17 @@ test("YAML: the outline as shown, with its comments, and read back word for word
 	assert.equal(back.image!.savins, image.savins);
 	assert.deepEqual(
 		back.views.map((v) => v.name),
-		["Tree", "Just HELLO"],
+		["Tree", "Just HELLO", "Overhead"],
 	);
-	assert.equal(back.views[0]!.overlay["r:RSAVINS/e:SQUARE"]!.open, false);
+	const tree = (v: RingsView | undefined): TreeView => (v && v.kind !== "3d" ? v : assert.fail("not a tree view"));
+	assert.equal(tree(back.views[0]).overlay["r:RSAVINS/e:SQUARE"]!.open, false);
 	assert.equal(back.views[0]!.at, hexPath);
-	assert.deepEqual(back.views[1]!.overlay, {});
+	assert.deepEqual(tree(back.views[1]).overlay, {});
 	assert.ok(back.views[1]!.shown && !back.views[0]!.shown);
+	assert.match(text, /kind: 3d\n    shown: true {2}# the view the 3D view shows\n    camera: \{ yaw: 1\.25, pitch: -0\.5, distance: 3, pan: \[12, -4\] \}/);
+	assert.deepEqual(back.views[2], { kind: "3d", name: "Overhead", camera: { yaw: 1.25, pitch: -0.5, distance: 3, pan: [12, -4] }, spin: false, at: 0o15534, shown: true });
 	// The single view: of the first exports still reads, as one view.
-	assert.equal(readRingsYaml(text.replace(/^views:[\s\S]*$/m, 'view:\n  "r:RSAVINS": closed\n')).views[0]!.overlay["r:RSAVINS"]!.open, false);
+	assert.equal(tree(readRingsYaml(text.replace(/^views:[\s\S]*$/m, 'view:\n  "r:RSAVINS": closed\n')).views[0]).overlay["r:RSAVINS"]!.open, false);
 
 	const hello = rows.find((r) => r.title === "“HELLO”" && r.kind === "element")!;
 	const piece = readRingsYaml(outlineYaml(g, rows, { from: hello.path }));

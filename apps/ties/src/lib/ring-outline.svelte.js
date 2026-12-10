@@ -1,30 +1,44 @@
-import { RspGraph, explainWord, outlineRows, outlineYaml, pathTo } from '@wwsff/pixie';
+import { DEFAULT_CAMERA, RspGraph, VIEW_KINDS, explainWord, outlineRows, outlineYaml, pathTo, viewKind } from '@wwsff/pixie';
 
 /** @typedef {import('@wwsff/pixie').OutlineRow} OutlineRow */
 /** @typedef {import('@wwsff/pixie').Overlay} Overlay */
 /** @typedef {import('@wwsff/pixie').OutlineRoot} OutlineRoot */
 /** @typedef {'top' | 'bottom' | 'prev' | 'next' | 'out' | 'in' | 'back' | 'forward'} Move */
 /** @typedef {import('@wwsff/pixie').RingsView} RingsView */
+/** @typedef {import('@wwsff/pixie').TreeView} TreeView */
+/** @typedef {import('@wwsff/pixie').SceneView} SceneView */
+/** @typedef {import('@wwsff/pixie').SceneCamera} SceneCamera */
+/** @typedef {import('@wwsff/pixie').ViewKind} ViewKind */
+
+/** Where a new 3D view's camera starts, as the panel does. */
+const SCENE_START = { yaw: DEFAULT_CAMERA.yaw, pitch: DEFAULT_CAMERA.pitch, distance: DEFAULT_CAMERA.distance };
 
 /**
  * One ring area's outline, shared by the views that work on it: the tree draws its rows, the
  * controls move through them and save them. The person's views of the area are kept in this
- * browser, per program and ring area: zero or more, each named, each an overlay (the rows they
- * opened and closed, by path) and the row they were on. The tree shows one at a time. With none,
- * the outline is as it starts, all open; the first open or close makes one. The history of where
- * the person has been lasts the page.
+ * browser, per program and ring area: zero or more, each named and tagged with its kind. A tree
+ * view is an overlay (the rows opened and closed, by path) and the row picked; a 3D view is its
+ * camera, whether it spins and the word picked. The tree and the 3D view each show one view of
+ * their kind. With none, each is as it starts; the first change makes one. The selection is kept
+ * as it moves. The history of where the person has been lasts the page.
  */
 export class RingOutline {
 	/** @type {any} */
 	image = $state.raw(null);
 	/** @type {OutlineRoot[]} */
 	roots = $state.raw([]);
-	/** @type {RingsView[]} */
+	/** Every view, tree and 3D, in order. @type {RingsView[]} */
 	views = $state.raw([]);
-	/** Which view the tree shows. */
-	shown = $state(0);
+	/** The name of the view each kind shows, '' for none. @type {Record<ViewKind, string>} */
+	shown = $state.raw({ tree: '', '3d': '' });
+	/** @type {TreeView | null} */
+	treeView = $derived(/** @type {TreeView | null} */ (this.views.find((v) => viewKind(v) === 'tree' && v.name === this.shown.tree) ?? null));
+	/** @type {SceneView | null} */
+	sceneView = $derived(/** @type {SceneView | null} */ (this.views.find((v) => viewKind(v) === '3d' && v.name === this.shown['3d']) ?? null));
+	/** Counts each time the 3D view should take up a view anew: shown, made, loaded. */
+	sceneRev = $state(0);
 	/** @type {Overlay} */
-	overlay = $derived(this.views[this.shown]?.overlay ?? {});
+	overlay = $derived(this.treeView?.overlay ?? {});
 	sel = $state('');
 	/** Paths visited, oldest first, and where in them the person is. */
 	/** @type {string[]} */
@@ -49,70 +63,170 @@ export class RingOutline {
 		const kept = this.#load();
 		this.views = kept.views;
 		this.shown = kept.shown;
-		this.sel = kept.views[kept.shown]?.at ?? '';
+		this.sel = this.treeView?.at ?? '';
 	}
 
 	get #key() {
 		return `pixie-outline:${this.storeKey}`;
 	}
-	/** Kept as { views, shown }; an older page kept one overlay, which becomes the view "Tree". @returns {{ views: RingsView[], shown: number }} */
+	/**
+	 * Kept as { views, shown }. Older pages kept shown as the index of a tree view, or kept one
+	 * overlay, which becomes the view "Tree". @returns {{ views: RingsView[], shown: Record<ViewKind, string> }}
+	 */
 	#load() {
 		try {
 			const kept = JSON.parse(globalThis.localStorage?.getItem(this.#key) ?? 'null');
-			if (kept && Array.isArray(kept.views)) return { views: kept.views, shown: Math.max(0, Math.min(kept.views.length - 1, kept.shown | 0)) };
-			if (kept && typeof kept === 'object' && Object.keys(kept).length) return { views: [{ name: 'Tree', overlay: kept }], shown: 0 };
+			if (kept && Array.isArray(kept.views)) {
+				/** @type {RingsView[]} */
+				const views = kept.views;
+				const first = (/** @type {ViewKind} */ k) => views.find((v) => viewKind(v) === k)?.name ?? '';
+				const was = typeof kept.shown === 'number' ? { tree: views[kept.shown]?.name ?? '' } : (kept.shown ?? {});
+				const pick = (/** @type {ViewKind} */ k) => (views.some((v) => viewKind(v) === k && v.name === was[k]) ? was[k] : first(k));
+				return { views, shown: { tree: pick('tree'), '3d': pick('3d') } };
+			}
+			if (kept && typeof kept === 'object' && Object.keys(kept).length) return { views: [{ name: 'Tree', overlay: kept }], shown: { tree: 'Tree', '3d': '' } };
 		} catch {
 			/* Unreadable: start as the outline starts. */
 		}
-		return { views: [], shown: 0 };
+		return { views: [], shown: { tree: '', '3d': '' } };
 	}
+	/** The views with the tree's selection written into the tree view shown. */
+	#current() {
+		return this.views.map((v) => (viewKind(v) === 'tree' && v.name === this.shown.tree ? { ...v, at: this.sel || /** @type {TreeView} */ (v).at } : v));
+	}
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	#soon;
 	#save() {
+		clearTimeout(this.#soon);
 		try {
-			const views = this.views.map((v, i) => (i === this.shown ? { ...v, at: this.sel || v.at } : v));
-			globalThis.localStorage?.setItem(this.#key, JSON.stringify({ views, shown: this.shown }));
+			globalThis.localStorage?.setItem(this.#key, JSON.stringify({ views: this.#current(), shown: this.shown }));
 		} catch {
 			/* Storage full or forbidden: the views last this page. */
 		}
 	}
-	/** The shown view's overlay is now `next`; with no view yet, this makes the first. @param {Overlay} next */
+	/** The selection moved: keep it a moment later, not at every key. */
+	#saveSoon() {
+		clearTimeout(this.#soon);
+		this.#soon = setTimeout(() => this.#save(), 400);
+	}
+	/** The tree's selection moved: kept with the tree view shown, the first made if there is none. */
+	#keepSel() {
+		if (!this.treeView) {
+			const name = this.#unique('Tree');
+			this.views = [...this.views, { name, overlay: {}, at: this.sel }];
+			this.shown = { ...this.shown, tree: name };
+		}
+		this.#saveSoon();
+	}
+	/** @param {ViewKind} kind @returns {RingsView[]} */
+	ofKind(kind) {
+		return this.views.filter((v) => viewKind(v) === kind);
+	}
+	/** The tree view shown takes the overlay `next`; with none yet, this makes the first. @param {Overlay} next */
 	keep(next) {
-		const views = this.views.length ? [...this.views] : [{ name: 'Tree', overlay: {} }];
-		const i = Math.min(this.shown, views.length - 1);
-		views[i] = { ...views[i], overlay: next };
+		const views = this.#current();
+		let i = views.findIndex((v) => viewKind(v) === 'tree' && v.name === this.shown.tree);
+		if (i < 0) {
+			views.push({ name: this.#unique('Tree'), overlay: {}, at: this.sel });
+			i = views.length - 1;
+		}
+		views[i] = { .../** @type {TreeView} */ (views[i]), overlay: next };
 		this.views = views;
-		this.shown = i;
+		this.shown = { ...this.shown, tree: views[i].name };
 		this.#save();
 	}
-	/** Shows another view, at the row it was left on. @param {number} i */
-	show(i) {
-		if (i === this.shown || !this.views[i]) return;
-		this.views = this.views.map((v, k) => (k === this.shown ? { ...v, at: this.sel } : v));
-		this.shown = i;
-		this.sel = this.views[i].at ?? '';
-		this.#save();
-	}
-	/** A new view: as the outline starts, or a copy of the one shown. @param {string} name @param {boolean} [copy] */
-	addView(name, copy = false) {
-		const views = this.views.map((v, k) => (k === this.shown ? { ...v, at: this.sel } : v));
-		views.push({ name: this.#unique(name), overlay: copy ? { ...this.overlay } : {}, at: copy ? this.sel : '' });
+	/**
+	 * The 3D view shown takes where its camera is, whether it spins and the word picked; with
+	 * none yet, this makes the first. @param {{ camera: SceneCamera, spin: boolean, at?: number }} state
+	 */
+	keepScene(state) {
+		const views = this.#current();
+		let i = views.findIndex((v) => viewKind(v) === '3d' && v.name === this.shown['3d']);
+		if (i < 0) {
+			views.push({ kind: '3d', name: this.#unique('3D'), camera: state.camera, spin: state.spin });
+			i = views.length - 1;
+		}
+		/** @type {SceneView} */
+		const v = { .../** @type {SceneView} */ (views[i]), camera: { ...state.camera, pan: [state.camera.pan[0], state.camera.pan[1]] }, spin: state.spin };
+		if (state.at !== undefined && state.at >= 0) v.at = state.at;
+		else delete v.at;
+		views[i] = v;
 		this.views = views;
-		this.shown = views.length - 1;
-		if (!copy) this.sel = '';
+		this.shown = { ...this.shown, '3d': v.name };
 		this.#save();
 	}
-	/** @param {number} i @param {string} name */
-	renameView(i, name) {
-		const n = name.trim();
-		if (!n || !this.views[i]) return;
-		this.views = this.views.map((v, k) => (k === i ? { ...v, name: n } : v));
+	/** A word picked anywhere: the 3D view shown keeps it as its pick. @param {number} at */
+	keepPick(at) {
+		const v = this.sceneView;
+		if (!v || v.at === at) return;
+		this.views = this.views.map((x) => (x === v ? { ...v, at } : x));
+		this.#saveSoon();
+	}
+	/** Shows a view in the pane of its kind, with what was picked in it. @param {string} name */
+	show(name) {
+		const v = this.views.find((x) => x.name === name);
+		if (!v) return;
+		const kind = viewKind(v);
+		if (this.shown[kind] === name) return;
+		this.views = this.#current();
+		this.shown = { ...this.shown, [kind]: name };
+		this.#take(kind);
 		this.#save();
 	}
-	/** A view gone for good; the one before it is shown. @param {number} i */
-	removeView(i) {
-		if (!this.views[i]) return;
-		this.views = this.views.filter((_, k) => k !== i);
-		this.shown = Math.max(0, Math.min(this.views.length - 1, i <= this.shown ? this.shown - 1 : this.shown));
-		this.sel = this.views[this.shown]?.at ?? '';
+	/** The view of a kind is new on show: the tree goes to its row, the 3D view to its camera and pick. @param {ViewKind} kind */
+	#take(kind) {
+		if (kind === 'tree') {
+			this.sel = this.treeView?.at ?? '';
+			if (this.current && this.current.addr >= 0 && !this.current.ghost && this.sel) this.onFocus?.(this.current.addr, 'click');
+			return;
+		}
+		this.sceneRev += 1;
+		const at = this.sceneView?.at;
+		if (at !== undefined && at >= 0) this.onFocus?.(at, 'click');
+	}
+	/**
+	 * A new view of a kind: a tree as the outline starts, a 3D view as the panel starts, or a copy
+	 * of the one of that kind shown. @param {ViewKind} kind @param {string} name @param {boolean} [copy]
+	 */
+	addView(kind, name, copy = false) {
+		const views = this.#current();
+		const n = this.#unique(name);
+		if (kind === 'tree') views.push({ name: n, overlay: copy ? { ...this.overlay } : {}, at: copy ? this.sel : '' });
+		else {
+			const from = copy ? this.sceneView : null;
+			/** @type {SceneView} */
+			const v = { kind: '3d', name: n, camera: from ? { ...from.camera } : { ...SCENE_START, pan: [0, 0] }, spin: from ? from.spin : true };
+			if (from?.at !== undefined) v.at = from.at;
+			views.push(v);
+		}
+		this.views = views;
+		this.shown = { ...this.shown, [kind]: n };
+		this.#take(kind);
+		this.#save();
+	}
+	/** @param {string} name @param {string} to */
+	renameView(name, to) {
+		const n = to.trim();
+		const v = this.views.find((x) => x.name === name);
+		if (!n || !v || n === name) return;
+		const unique = this.#unique(n);
+		this.views = this.#current().map((x) => (x.name === name ? { ...x, name: unique } : x));
+		const kind = viewKind(v);
+		if (this.shown[kind] === name) this.shown = { ...this.shown, [kind]: unique };
+		this.#save();
+	}
+	/** A view gone for good; the one of its kind before it is shown. @param {string} name */
+	removeView(name) {
+		const v = this.views.find((x) => x.name === name);
+		if (!v) return;
+		const kind = viewKind(v);
+		const same = this.ofKind(kind);
+		const k = same.indexOf(v);
+		this.views = this.#current().filter((x) => x.name !== name);
+		if (this.shown[kind] === name) {
+			this.shown = { ...this.shown, [kind]: (same[k - 1] ?? same[k + 1])?.name ?? '' };
+			this.#take(kind);
+		}
 		this.#save();
 	}
 	/** @param {string} name */
@@ -175,6 +289,7 @@ export class RingOutline {
 		const from = this.current?.path;
 		this.sel = row.path;
 		this.#visit(row.path, from);
+		this.#keepSel();
 		if (row.addr >= 0 && !row.ghost) this.onFocus?.(row.addr, how);
 	}
 
@@ -230,6 +345,7 @@ export class RingOutline {
 			this.at += move === 'back' ? -1 : 1;
 			const r = this.rows[k];
 			this.sel = r.path;
+			this.#keepSel();
 			if (r.addr >= 0 && !r.ghost) this.onFocus?.(r.addr, how);
 			return true;
 		}
@@ -246,6 +362,7 @@ export class RingOutline {
 		if (row) {
 			this.sel = row.path;
 			this.#visit(row.path, from);
+			this.#keepSel();
 			return;
 		}
 		const path = pathTo(g, this.roots, addr);
@@ -264,27 +381,28 @@ export class RingOutline {
 	yaml(opts = {}) {
 		if (!this.graph) throw new Error('No structure yet.');
 		const from = opts.selected ? this.current?.path : undefined;
-		const views = this.views.map((v, i) => (i === this.shown ? { ...v, at: this.sel || v.at, shown: true } : { ...v, shown: false }));
+		const views = this.#current().map((v) => ({ ...v, shown: this.shown[viewKind(v)] === v.name }));
 		return outlineYaml(this.graph, this.rows, { label: opts.label, roots: this.roots, views, from });
 	}
 	/**
 	 * Takes in the views kept in a YAML file. One with the name of a view here replaces it, the
-	 * rest are added; the one the file showed is shown. @param {RingsView[]} incoming
+	 * rest are added; the one of each kind the file showed is shown. @param {RingsView[]} incoming
 	 */
 	adoptViews(incoming) {
 		if (!incoming.length) return;
-		const views = this.views.map((v, k) => (k === this.shown ? { ...v, at: this.sel } : v));
-		let show = -1;
+		const views = this.#current();
+		/** @type {Partial<Record<ViewKind, string>>} */
+		const show = {};
 		for (const v of incoming) {
 			const { shown, ...view } = v;
 			const k = views.findIndex((x) => x.name === view.name);
-			const at = k >= 0 ? k : views.length;
-			views[at] = view;
-			if (shown || show < 0) show = at;
+			views[k >= 0 ? k : views.length] = view;
+			const kind = viewKind(view);
+			if (shown || !show[kind]) show[kind] = view.name;
 		}
 		this.views = views;
-		this.shown = show;
-		this.sel = views[show].at ?? '';
+		this.shown = { ...this.shown, ...show };
+		for (const kind of VIEW_KINDS) if (show[kind]) this.#take(kind);
 		this.#save();
 	}
 }

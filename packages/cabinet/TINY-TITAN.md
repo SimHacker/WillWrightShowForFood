@@ -594,14 +594,19 @@ above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/t
 - The outline goes out as YAML that reads as the Tree does
   ([`outline-yaml.ts`](../pixie/src/outline-yaml.ts)): rows nested as indented, each word as
   `address word` in octal with the row's title and note as its comment, then `rest:` (the words
-  not shown) and `views:`, zero or more named views, each the rows opened or closed and the row
-  the person was on, the shown one marked `shown: true`. Importing it gives back exactly the area
-  and every view; a view with the name of one already here replaces it. One row and what is
+  not shown) and `views:`, zero or more named views, each tagged `kind: tree` or `kind: 3d`, the
+  one of each kind on show marked `shown: true`. Importing it gives back exactly the area and
+  every view; a view with the name of one already here replaces it. One row and what is
   under it goes out the same way; pasted back, its words go to their addresses, so a person can
   edit words in a text editor. Words YAML, JSON and PIX too.
-- Views: each ring area keeps a list of them in the browser, and the Tree shows one. New starts
-  all open, Copy starts from the one shown, Rename and Delete. With none, the outline is as it
-  starts; the first open or close makes one, "Tree".
+- Views: each ring area keeps a list of them in the browser, of two kinds, and the Tree and the
+  3D view each show one of theirs. A tree view is the rows opened and closed and the row picked.
+  A 3D view is its camera (turned, tilted, zoomed, panned), whether it spins, and the word picked.
+  Each keeps itself as you go: a tree view as you open, close and move, a 3D view when a drag,
+  zoom, double-click home or SPIN ends, and its pick whenever a word is picked anywhere. Controls
+  has a row for each kind: pick the one shown, New, Copy, Rename, Delete. With none, each is as
+  it starts; the first change makes one, "Tree" or "3D". A reload comes back to the same rows,
+  camera and pick.
 - The roots are RSPPIX's own: the front door (SAVINS, RSAVINS) first, then every permanent name
   on its name list, the cells INIT pushed from the word BOT holds up to the word TOP+1 holds,
   which the garbage collector starts from. Both machines INIT the same eleven: SAVINS, EL, EL1,

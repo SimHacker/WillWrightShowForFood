@@ -1843,14 +1843,29 @@
 		const shots = untrack(() => ringShots);
 		if (Object.values(shots).some((s) => s.image && a >= s.image.beg && a < s.image.end)) ringFocus = a;
 	});
-	// Picked anywhere: each ring's outline finds the row, opening the way to it.
+	// Picked anywhere: each ring's outline finds the row, opening the way to it, and its 3D
+	// view keeps the pick.
 	$effect(() => {
 		const a = ringFocus;
 		const outlines = ringOutlines;
 		untrack(() => {
-			for (const ol of Object.values(outlines)) if (ol.image && a >= ol.image.beg && a < ol.image.end) ol.reveal(a);
+			for (const ol of Object.values(outlines))
+				if (ol.image && a >= ol.image.beg && a < ol.image.end) {
+					ol.reveal(a);
+					ol.keepPick(a);
+				}
 		});
 	});
+	// A kept 3D view's pick comes back with the page.
+	$effect(() => {
+		const outlines = ringOutlines;
+		untrack(() => {
+			if (ringFocus >= 0) return;
+			const a = Object.values(outlines).find((ol) => (ol.sceneView?.at ?? -1) >= 0)?.sceneView?.at;
+			if (a !== undefined) ringFocus = a;
+		});
+	});
+	const pickIn = (ol) => (ol?.image && ringFocus >= ol.image.beg && ringFocus < ol.image.end ? ringFocus : undefined);
 	// A word's own label, if it has one: nearest-label offsets say nothing inside a ring area.
 	const ringName = (a) => byAddr.get(a)?.[0] ?? '';
 	const ringSummary = (s) => (s ? `${s.cells} cells, ${s.rings} rings, ${s.lists} lists, ${s.names} names; ${oct(s.reached, 0)} of ${oct(s.words, 0)} words reached` : '');
@@ -4659,6 +4674,9 @@
 								onHover={(a) => (ringHover = a ?? -1)}
 								onPick={(a) => pickRing(a)}
 								height={ringsHeight + (ring.key === ringsGrowKey ? ringsExtra : 0)}
+								view={ringOutlines[ring.key]?.sceneView ?? null}
+								viewRev={ringOutlines[ring.key]?.sceneRev ?? 0}
+								onView={(state) => ringOutlines[ring.key]?.keepScene({ ...state, at: pickIn(ringOutlines[ring.key]) })}
 							/>
 							<button
 								type="button"

@@ -3,7 +3,7 @@
 	// file (YAML, JSON, or the binary transfer stream). PIX, YAML and JSON save what's shown;
 	// LOAD puts a file into the machine's core when the program can take one, else shows it. Drag to turn, wheel to zoom, point at
 	// a cell to read it, click to pick it: the outline and the memory panel go to it too.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { DEFAULT_CAMERA, changedCells, drawList, encodeTransfer, packWords, paint, pick, readRings, ringToScene } from '@wwsff/pixie';
 
 	/**
@@ -12,10 +12,12 @@
 	 * hear(scene) plays what is shown back as music, or is absent where there is no music.
 	 * toScene(image, roots) lays the image out; rspScene reads it as RSPPIX does. focus is the
 	 * word picked in any view, hoverAt the one pointed at in another; onHover and onPick say
-	 * what is pointed at and clicked here.
-	 * @type {{ capture: (() => any) | null, implant?: ((image: any) => any) | null, hear?: ((scene: any) => void) | null, name?: (addr: number) => string, toScene?: (image: any, roots: number[]) => any, focus?: number, hoverAt?: number, onHover?: (addr: number | null) => void, onPick?: (addr: number) => void, height?: number }}
+	 * what is pointed at and clicked here. view is a kept 3D view ({ camera, spin }), taken up
+	 * each time viewRev changes; onView hears where the camera is left after each turn, zoom,
+	 * pan or spin, to keep it.
+	 * @type {{ capture: (() => any) | null, implant?: ((image: any) => any) | null, hear?: ((scene: any) => void) | null, name?: (addr: number) => string, toScene?: (image: any, roots: number[]) => any, focus?: number, hoverAt?: number, onHover?: (addr: number | null) => void, onPick?: (addr: number) => void, height?: number, view?: { camera: import('@wwsff/pixie').SceneCamera, spin: boolean } | null, viewRev?: number, onView?: (state: { camera: import('@wwsff/pixie').SceneCamera, spin: boolean }) => void }}
 	 */
-	let { capture, implant = null, hear = null, name = () => '', toScene = ringToScene, focus = -1, hoverAt = -1, onHover, onPick, height = 260 } = $props();
+	let { capture, implant = null, hear = null, name = () => '', toScene = ringToScene, focus = -1, hoverAt = -1, onHover, onPick, height = 260, view = null, viewRev = 0, onView } = $props();
 
 	let canvas = $state(null);
 	let width = $state(400);
@@ -33,11 +35,30 @@
 	const SCALE = 9;
 	const ROOT_UP = 0.45;
 	const cam = { ...DEFAULT_CAMERA, scale: SCALE, pan: [0, 0] };
-	let scene = null;
+	let scene = $state.raw(null);
 	let last = null;
 	let marks = [];
 	let hot = new Set();
 	let lastRoots = '';
+
+	// Take up a kept view when it is shown, made or loaded, not as it is kept.
+	$effect(() => {
+		void viewRev;
+		untrack(() => {
+			if (!view) return;
+			const c = view.camera;
+			Object.assign(cam, { yaw: c.yaw, pitch: c.pitch, distance: c.distance, pan: [c.pan[0], c.pan[1]] });
+			spin = view.spin;
+		});
+	});
+	/** Where the camera is left, to keep. A wheel turns in many small steps: kept once they stop. */
+	let keepSoon = 0;
+	function kept(later = false) {
+		clearTimeout(keepSoon);
+		const tell = () => onView?.({ camera: { yaw: cam.yaw, pitch: cam.pitch, distance: cam.distance, pan: [...(cam.pan ?? [0, 0])] }, spin });
+		if (later) keepSoon = setTimeout(tell, 400);
+		else tell();
+	}
 
 	function frame(dt) {
 		const shot = source === 'live' ? (capture?.() ?? { error: 'No machine.' }) : loaded && { image: loaded, roots: [loaded.savins] };
@@ -102,6 +123,7 @@
 	}
 	function home() {
 		Object.assign(cam, DEFAULT_CAMERA, { scale: SCALE, pan: [0, 0] });
+		kept();
 	}
 	let moved = false;
 	let px = 0;
@@ -138,7 +160,8 @@
 	}
 	function up() {
 		dragging = false;
-		if (!moved && hover) onPick?.(hover.addr);
+		if (moved) kept();
+		else if (hover) onPick?.(hover.addr);
 	}
 	function leave() {
 		if (hover) onHover?.(null);
@@ -149,6 +172,7 @@
 	function wheel(e) {
 		e.preventDefault();
 		cam.distance = Math.max(0.3, Math.min(8, cam.distance * Math.exp(e.deltaY * 0.001)));
+		kept(true);
 	}
 
 	// LOAD: a ring file (YAML, JSON, or the binary transfer stream) into the running
@@ -226,7 +250,7 @@
 
 <div class="rings" bind:clientWidth={width}>
 	<div class="mem-bar">
-		<button type="button" class="chip" class:on={spin} aria-pressed={spin} title="Spin: turn the structure slowly" onclick={() => (spin = !spin)}>SPIN</button>
+		<button type="button" class="chip" class:on={spin} aria-pressed={spin} title="Spin: turn the structure slowly" onclick={() => ((spin = !spin), kept())}>SPIN</button>
 		<label class="chip" title={implant ? "Load a ring file, PIX, YAML or JSON, into the running machine's ring area" : "Show a ring file, PIX, YAML or JSON; this program can't take one into core yet"}
 			>&lt;LOAD<input type="file" onchange={choose} hidden /></label
 		>

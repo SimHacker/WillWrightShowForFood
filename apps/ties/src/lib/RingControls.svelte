@@ -6,7 +6,8 @@
 	 * Move: a compass, as in an adventure game; each direction is a move through the outline,
 	 * dim where there is nowhere to go. Arrow keys on the compass move too. Files: the outline
 	 * as YAML (what the tree shows, with its comments), the whole area or the picked row, and
-	 * the words as YAML, JSON or PIX; import any of them; copy and paste. Titan: ring files kept
+	 * the words as YAML, JSON or PIX; import any of them; copy and paste. Views: the tree's and
+	 * the 3D view's, each kind its own list, made, copied, renamed and deleted here. Titan: ring files kept
 	 * by name on tiny-titan's /browser mount, where device 24 finds them, sent and loaded back.
 	 */
 	/** @typedef {import('./ring-outline.svelte.js').Move} Move */
@@ -25,6 +26,11 @@
 
 	let note = $state('');
 	let viewName = $state('');
+	/** @type {{ kind: import('@wwsff/pixie').ViewKind, label: string, pane: string, start: string, loses: string }[]} */
+	const VIEW_SORTS = [
+		{ kind: 'tree', label: 'Tree', pane: 'tree', start: 'all open', loses: 'its opens and closes' },
+		{ kind: '3d', label: '3D', pane: '3D view', start: 'turned as the panel starts', loses: 'its camera' }
+	];
 	const o = (/** @type {number} */ n, w = 5) => (n ?? 0).toString(8).padStart(w, '0');
 	const here = $derived(outline.current);
 
@@ -240,17 +246,24 @@
 	<section aria-labelledby="{uid}-views">
 		<h4 id="{uid}-views">Views</h4>
 		<div class="bar">
-			<select aria-label="The view the tree shows" value={outline.views.length ? outline.shown : -1} onchange={(e) => outline.show(Number(e.currentTarget.value))} disabled={!outline.views.length}>
-				{#if !outline.views.length}<option value={-1}>As it starts: all open</option>{/if}
-				{#each outline.views as v, i (i)}<option value={i}>{v.name}</option>{/each}
-			</select>
-			<input class="view-name" bind:value={viewName} placeholder="Name" aria-label="Name for a new view, or the view shown" />
-			<button type="button" class="chip" title="A new view, all open as the outline starts" onclick={() => outline.addView(viewName || 'View')}>New</button>
-			<button type="button" class="chip" title="A new view, a copy of this one, to change without losing it" onclick={() => outline.addView(viewName || `${outline.views[outline.shown]?.name ?? 'Tree'} copy`, true)}>Copy</button>
-			<button type="button" class="chip" disabled={!outline.views.length || !viewName.trim()} title="Give the view shown the name typed" onclick={() => outline.renameView(outline.shown, viewName)}>Rename</button>
-			<button type="button" class="chip" disabled={!outline.views.length} title="Delete the view shown: its opens and closes go for good" onclick={() => outline.removeView(outline.shown)}>Delete</button>
+			<input class="view-name" bind:value={viewName} placeholder="Name" aria-label="Name for a new view, or for the view shown" />
 		</div>
-		<p class="note">Each view is what you opened and closed, and where you were. They go out with Outline YAML and come back with it.</p>
+		{#each VIEW_SORTS as sort (sort.kind)}
+			{@const views = outline.ofKind(sort.kind)}
+			{@const shown = outline.shown[sort.kind]}
+			<div class="bar" role="group" aria-label="{sort.label} views">
+				<span class="view-kind">{sort.label}</span>
+				<select aria-label="The view the {sort.pane} shows" value={shown} onchange={(e) => outline.show(e.currentTarget.value)} disabled={!views.length}>
+					{#if !views.length}<option value="">As it starts: {sort.start}</option>{/if}
+					{#each views as v (v.name)}<option value={v.name}>{v.name}</option>{/each}
+				</select>
+				<button type="button" class="chip" aria-label="New {sort.label} view" title="A new {sort.label} view, {sort.start}" onclick={() => outline.addView(sort.kind, viewName || sort.label)}>New</button>
+				<button type="button" class="chip" aria-label="Copy the {sort.label} view" title="A new {sort.label} view, a copy of this one, to change without losing it" onclick={() => outline.addView(sort.kind, viewName || `${shown || sort.label} copy`, true)}>Copy</button>
+				<button type="button" class="chip" aria-label="Rename the {sort.label} view" disabled={!shown || !viewName.trim()} title="Give the {sort.label} view shown the name typed" onclick={() => outline.renameView(shown, viewName)}>Rename</button>
+				<button type="button" class="chip" aria-label="Delete the {sort.label} view" disabled={!shown} title="Delete the {sort.label} view shown: {sort.loses} go for good" onclick={() => outline.removeView(shown)}>Delete</button>
+			</div>
+		{/each}
+		<p class="note">A tree view is what you opened and closed and the row picked; a 3D view is how you turned, zoomed and panned it, whether it spins, and the word picked. Each keeps itself as you go, and they all go out with Outline YAML and come back with it.</p>
 	</section>
 
 	<section aria-labelledby="{uid}-files">
@@ -364,6 +377,10 @@
 		opacity: 0.4;
 	}
 	.titan-name,
+	.view-kind {
+		min-width: 3em;
+		opacity: 0.8;
+	}
 	.view-name {
 		width: 12ch;
 		font: inherit;

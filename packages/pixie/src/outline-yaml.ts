@@ -12,11 +12,20 @@ import { AMASK, WMASK } from "./words.js";
  *
  * A whole export also has `rest:`, the words of the area the outline doesn't show (the free list,
  * garbage, anything behind a closed row), so importing it gives back exactly the area exported,
- * and `views:`, zero or more named views of it, each the rows the person opened or closed and
- * the row they were on, so every view comes back as it was. The one the outline shows says
- * `shown: true`.
+ * and `views:`, zero or more named views of it, each tagged with the kind of view it is: a tree
+ * view is the rows the person opened or closed and the row they were on; a 3D view is where its
+ * camera was, whether it spun and the word picked in it. Every view comes back as it was. The one of each kind on show
+ * says `shown: true`. A view with no kind is a tree view, as the first exports wrote them.
  */
-export type RingsView = { name: string; overlay: Overlay; at?: string; shown?: boolean };
+export type TreeView = { kind?: "tree"; name: string; overlay: Overlay; at?: string; shown?: boolean };
+/** Turned by yaw and pitch, in radians; distance as the 3D view zooms; pan slid in pixels. */
+export type SceneCamera = { yaw: number; pitch: number; distance: number; pan: [number, number] };
+/** at: the word picked in it, by address. */
+export type SceneView = { kind: "3d"; name: string; camera: SceneCamera; spin: boolean; at?: number; shown?: boolean };
+export type RingsView = TreeView | SceneView;
+export const VIEW_KINDS = ["tree", "3d"] as const;
+export type ViewKind = (typeof VIEW_KINDS)[number];
+export const viewKind = (v: RingsView): ViewKind => v.kind ?? "tree";
 export const OUTLINE_YAML = "rings outline";
 export const WORDS_YAML = "rings words";
 
@@ -106,8 +115,9 @@ export function outlineYaml(g: RspGraph, rows: OutlineRow[], opts: OutlineYamlOp
 	lines.push(
 		`# PIXIE rings${opts.label ? `: ${opts.label}` : ""}, ${oct(g.beg, 5)} to ${oct(g.end, 5)}, as the ring outliner shows it.`,
 		"# Each `address word` is a word of core, both octal; the rest is for people. outline: is the",
-		"# structure as shown, rest: the words it doesn't show, views: the views of it, each the rows",
-		"# opened or closed. Imported, every word goes back to its address and every view comes back.",
+		"# structure as shown, rest: the words it doesn't show, views: the views of it, a tree view the",
+		"# rows opened or closed, a 3D view its camera. Imported, every word goes back to its address",
+		"# and every view comes back.",
 		`pixie: ${OUTLINE_YAML}`,
 		...(opts.label ? [`label: ${scalar(opts.label)}`] : []),
 		`area: ${area}`,
@@ -124,9 +134,20 @@ export function outlineYaml(g: RspGraph, rows: OutlineRow[], opts: OutlineYamlOp
 	const views = opts.views ?? [];
 	if (views.length) {
 		lines.push("views:");
+		const num = (n: number): string => String(Math.round(n * 1000) / 1000);
 		for (const v of views) {
 			lines.push(`  - name: ${scalar(v.name)}`);
-			if (v.shown) lines.push("    shown: true  # the view the outline shows");
+			if (v.kind === "3d") {
+				lines.push("    kind: 3d");
+				if (v.shown) lines.push("    shown: true  # the view the 3D view shows");
+				const c = v.camera;
+				lines.push(`    camera: { yaw: ${num(c.yaw)}, pitch: ${num(c.pitch)}, distance: ${num(c.distance)}, pan: [${num(c.pan[0])}, ${num(c.pan[1])}] }  # radians, zoom, pixels`);
+				lines.push(`    spin: ${v.spin}`);
+				if (v.at !== undefined && v.at >= 0) lines.push(`    at: "${oct(v.at, 5)}"  # the word picked`);
+				continue;
+			}
+			lines.push("    kind: tree");
+			if (v.shown) lines.push("    shown: true  # the view the tree shows");
 			if (v.at) lines.push(`    at: ${JSON.stringify(v.at)}`);
 			const rows = Object.entries(v.overlay);
 			if (!rows.length) {
@@ -206,9 +227,19 @@ export function readRingsYaml(text: string): RingsYaml {
 	const views: RingsView[] = [];
 	if (Array.isArray(data.views)) {
 		data.views.forEach((v: unknown, i: number) => {
-			const o = (v ?? {}) as { name?: unknown; rows?: unknown; at?: unknown; shown?: unknown };
-			const view: RingsView = { name: typeof o.name === "string" && o.name ? o.name : `View ${i + 1}`, overlay: rowsOf(o.rows) };
-			if (typeof o.at === "string") view.at = o.at;
+			const o = (v ?? {}) as { name?: unknown; kind?: unknown; rows?: unknown; at?: unknown; shown?: unknown; camera?: unknown; spin?: unknown };
+			const name = typeof o.name === "string" && o.name ? o.name : `View ${i + 1}`;
+			let view: RingsView;
+			if (o.kind === "3d") {
+				const c = (o.camera ?? {}) as Record<string, unknown>;
+				const n = (x: unknown, d: number): number => (typeof x === "number" && Number.isFinite(x) ? x : d);
+				const pan = Array.isArray(c.pan) ? c.pan : [];
+				view = { kind: "3d", name, camera: { yaw: n(c.yaw, -0.6), pitch: n(c.pitch, 0.5), distance: n(c.distance, 2.4), pan: [n(pan[0], 0), n(pan[1], 0)] }, spin: o.spin === true };
+				if ((typeof o.at === "string" || typeof o.at === "number") && /^[0-7]+$/.test(String(o.at))) view.at = Number.parseInt(String(o.at), 8) & AMASK;
+			} else {
+				view = { name, overlay: rowsOf(o.rows) };
+				if (typeof o.at === "string") view.at = o.at;
+			}
 			if (o.shown === true) view.shown = true;
 			views.push(view);
 		});
