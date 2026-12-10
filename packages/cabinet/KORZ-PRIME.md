@@ -284,6 +284,50 @@ The rules of the earlier sections hold. The model proposes and the deterministic
 decide; held-out sessions stay held out; a slot the model wrote is labeled by `by` and comes out
 when its layer is removed.
 
+## 10. Sub-interpreters: switching in and out
+
+Much of an Apple ]['s time is spent in interpreters written in 6502:
+
+- **SWEET16**, Wozniak's 16-bit virtual machine in the ROM, entered by `JSR $F689` with its
+  bytecode following the call inline, and left by its `RTN`;
+- **Applesoft** and **Integer BASIC**, walking tokenized lines;
+- **Apple Pascal's p-machine** (UCSD Pascal), interpreting p-code;
+- **a Forth**, such as Don's ProDOS Forth, through its NEXT.
+
+A program can pass through several in a second: an Applesoft program `CALL`s a machine-language
+routine that enters SWEET16 and comes back. Seen from the 6502 alone, each interpreter is a hot
+loop that never settles into one block, because the work is in the bytecode, not in the 6502
+code. The deterministic design already stacks a second instruction set on the 6502 as a device
+([KORZ-CPU.md](KORZ-CPU.md#stacking-instruction-sets)). What Korz′ adds is finding the boundaries
+and choosing what to do at each level:
+
+- **Recognize the interpreter.** A known one hashes to a known routine: CHRGET at `$B1` for
+  Applesoft, `$F689` for SWEET16, the p-machine's fetch loop, NEXT. An unknown one, such as a
+  game's own script interpreter, is what a model can find in a profile: a short loop that loads a
+  byte through a pointer, advances the pointer and jumps through a table.
+- **Which interpreter is running is a dimension.** `interp` (6502, SWEET16, Applesoft, Integer
+  BASIC, p-machine, Forth) and the position inside it (the SWEET16 PC, the BASIC line number,
+  the Pascal procedure and offset, the Forth word) are coordinates that slots guard on. A watch
+  on BASIC line 100, a heat map of p-code procedures, and `why` at either level are slots
+  guarded on them.
+- **Entering and leaving are events.** An entry switches the dimension and the matching exit
+  switches it back. The profile records the time at each level and the transitions between
+  them, so the heat map has a layer per interpreter.
+- **Each level gets its own rung.** The 6502 under SWEET16 can stay compiled while SWEET16's
+  bytecode is interpreted as its own sea, or compiled into blocks of its own: the threaded-code
+  plan applied to another kind of cell
+  ([KORZ-COMPILER.md](KORZ-COMPILER.md#threaded-code-planned)). Each level is checked against
+  the one below on the same bytes, and the orchestrator of section 7 chooses per level, as it
+  chooses per page.
+- **Interpreters that rewrite themselves.** Applesoft's CHRGET keeps its text pointer inside its
+  own `LDA` instruction, at `$B8`, so every character it reads is a store into code. That's
+  Self's problem in miniature, and the same answer applies: the operand is marked volatile and
+  read as the code runs, and nothing is invalidated
+  ([SPARCSTATION.md](SPARCSTATION.md#self-writes-into-its-own-code)).
+
+The same holds on the other machines: OpenBoot's Forth on the SPARC, PostScript inside `xnews`,
+MLisp inside NeMACS, Forth's NEXT on the PDP-7.
+
 ## Prior art
 
 - Self's adaptive optimization: profile, specialize on what was seen, deoptimize when an
@@ -328,3 +372,5 @@ when its layer is removed.
    overlay, checked in lockstep and shadowed before it's promoted.
 10. The loop (section 9): measure, optimize and assert slots proposed from a profile, sessions
     edited to reach code no session has reached, and the passing sessions kept as tests.
+11. Sub-interpreters (section 10): the `interp` dimension on the Apple, with SWEET16's entry and
+    exit first, since its entry point and registers are fixed.
