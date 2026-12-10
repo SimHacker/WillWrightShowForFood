@@ -787,15 +787,25 @@ ring as like Lisp's conses. The Apple's readers do the same for Applesoft's toke
 its variables ([TELETYPE-DASHER.md](TELETYPE-DASHER.md#completion-and-help-basic-on-the-apple-)).
 `xnews` and the Lisps on the workstation can get the same treatment. None of this is built.
 
-- **The PostScript memory, read from outside.** A reader that knows `xnews`'s data structures:
-  objects and their types, dictionaries, strings and arrays, each lightweight process with its
-  operand, execution and dictionary stacks, canvases, events and interests. It shows any NeWS
-  process's stacks and dictionaries as live nodes in the outline, including the class trees
-  `class.ps` builds out of dictionaries, without the process knowing. PSIBER showed these
-  objects from inside, in PostScript. The reader shows them from outside, and PSIBER running in
-  the same server is its oracle. The layouts come from Sun's server sources on the private disk
-  ([NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md)), checked against what OpenWindows 3's
-  `xnews` actually does.
+- **A process browser.** A panel lists every UNIX process, read from SunOS's process table
+  through `/vmunix`'s symbols, as the debugger's kernel names already are. Opening a process
+  maps its memory through its own MMU context, from outside, while it runs.
+- **Recognizing what a process is.** The browser knows programs by the bytes of their text:
+  `xnews` is a NeWS interpreter, NeMACS is an MLisp interpreter, Self is a Self world. A
+  recognized program opens into a layer of its own.
+- **NeWS, from the emulator layer.** Opening `xnews` shows the canvas tree; the NeWS processes
+  with their operand, execution and dictionary stacks; their properties, events and interests;
+  and any PostScript object or magic dictionary, including the class trees `class.ps` builds out
+  of dictionaries. All of it is read from outside, without the server or any process knowing.
+  PSIBER showed these objects from inside, in PostScript. The browser shows them from outside,
+  and PSIBER running in the same server is its oracle. The layouts come from Sun's server
+  sources on the private disk ([NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md)), checked
+  against what OpenWindows 3's `xnews` actually does.
+- **A TypeScript module per layer.** SunOS's processes, `xnews`'s NeWS and NeMACS's MLisp are
+  each a module that knows its data structures and turns memory into nodes. They're read-only
+  first. Later they read and write, and take commands, such as sending a NeWS process an event,
+  stepping or killing it, or changing a dictionary entry, each made through the module so the
+  program sees a change it could have made itself.
 - **Every drawing command, recorded below PostScript.** A slot on the routine each paint
   operator runs (`fill`, `stroke`, `show`, `imagecanvas` and the rest) records the operator, its
   operands, the graphics state, the canvas and the process. That's the distillery of
@@ -813,8 +823,18 @@ its variables ([TELETYPE-DASHER.md](TELETYPE-DASHER.md#completion-and-help-basic
   with NeMACS's MLisp: its parsed expressions, symbols, variables and buffers, read out of the
   process's memory and shown as trees, the way the RINGS panel shows rings.
 
-The order: the PostScript reader first, read-only and useful at once; then the paint record;
-then partial evaluation, as overlays through [Korz′](KORZ-PRIME.md)'s checks.
+The order: the process browser and the NeWS module first, read-only and useful at once; then
+the paint record; then partial evaluation, as overlays through [Korz′](KORZ-PRIME.md)'s checks.
+
+**The goal for every machine.** The same for any CPU, any application and any game: open
+whatever is in its RAM as the things the program thinks it has, and drag them out, onto a floppy
+image, into another program, or through a converter. The pieces are already in the cabinet: the
+RINGS panel, the Applesoft readers, PIXIE's rings lifted out of a running PDP-7 into files
+([MANIFESTO.md](MANIFESTO.md#every-machine-can-see-every-other-machine)), and the Apple's disk
+formats as universal converters
+([PRESERVATION.md](PRESERVATION.md#unpacked-images-an-escalator-not-a-blob)). Each new program
+adds a module. Why this belongs to Korz is in
+[case-instrumentation.md](https://github.com/SimHacker/moollm/blob/main/designs/korz/case-instrumentation.md).
 
 ## In the page
 

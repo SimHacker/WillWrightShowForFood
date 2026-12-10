@@ -492,6 +492,50 @@ out in 3D, and `ringsPlugin` draws it beside the characters as a holodeck layer,
 giving a talk can hold up a data structure and turn it. The cabinet's RINGS panel shows the live
 ring structure in a running SYMELEC's core, or in a file, with changed cells lit as they change.
 
+### The ring outliner
+
+Not built. Don, 10 December 2026: "To complement the pixie ring viewer we need a pixie ring
+outliner that lets you inspect them and understands pixie ring applications like drawings. just
+like a json or yaml editor would understand specific json and yaml applications or schemas."
+Heinz put the same idea in his October demo: "the same way that SVG is an application of XML,
+PIXIE drawings are an application of these PIXIE rings"
+([transcript](../../characters/heinz-lemke/media/video-2026-10-09-pixie-forth-cabinet/transcript.md)).
+
+The RINGS viewer ([`RingView.svelte`](../../apps/ties/src/lib/RingView.svelte)) shows the
+structure's shape in 3D. The outliner shows its meaning, as nodes in the page's outline
+([OUTLINE-AND-TOOLBAR.md](../../apps/ties/OUTLINE-AND-TOOLBAR.md)), from the same capture, live
+or from a file. It works in layers, the way a JSON editor shows any document and a schema-aware
+one shows a particular kind:
+
+- **Any ring.** Every cell as a node: its address, its word, and its kind as
+  [`words.ts`](../pixie/src/words.ts) classifies it (atom, block header, NIL, pointer). Car and
+  cdr open as children, blocks show their words, and printnames read as text. A ring that
+  closes on itself, or structure shared by two parents, shows as a link back rather than
+  opening forever.
+- **PIXIE drawings.** A drawing as SYMELEC means it: subpictures with their names and hierarchy,
+  their elements, the lines and points in each. Each node carries a small picture of what it
+  draws. Selecting a node lights its strokes on the 340 and its cells in the RINGS viewer, and
+  pointing at a stroke on the screen opens its node. This needs the walk from rings to strokes
+  (step 2 above); until then, the scratch SYMELEC of step 1 supplies the strokes.
+- **Forth's figures.** The turtle's moves and turns, and messages such as the hello world.
+- **Tiny Titan's rings.** Services, messages and pipelines. A schema is a ring of field rings,
+  so the outliner reads the schema to name and type a message's fields, as a JSON Schema
+  drives an editor.
+
+**Choosing the view is dispatch.** A ring's application is recognized by its head's printname,
+by a schema, or by where it hangs (SYMELEC's `SAVINS` is a drawing). Each view is a slot guarded
+on the application, the most specific one answers, and the generic view is the fallback. It's
+the same rule as the SPARC's process browser recognizing `xnews` as a NeWS interpreter
+([reading NeWS from the inside](SPARCSTATION.md#reading-news-from-the-inside)).
+
+**Editing comes second.** Read-only first. Then edits as ring operations: rename a printname,
+insert or delete an element, move a subpicture to another parent. An edit goes into the running
+machine through `implant`, or into a file, and shows at once in the RINGS viewer, on the 340 and
+in the outline, as one of the many editors of
+[ROADMAP §18](ROADMAP.md#18-neopsiber-the-outline-grows-into-psiber). A node dragged out of the
+outline becomes a file in any of the formats in the table above, SVG, Logo, YAML or PXID, or goes
+to another machine over the link.
+
 ### The hub for every emulator
 
 The seam that carries Wiseman's link can carry other protocols too. tiny-titan becomes the switchboard
