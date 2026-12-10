@@ -1,0 +1,23 @@
+# Arthur D'Antonio III — GLANCE
+# SimAirport and SimCasino; warm contact since 2017; advertisement-driven tycoon AI.
+
+title: "Arthur D'Antonio III — SimAirport, SimCasino"
+signifier: "✈️🎰"
+description: |
+  Co-founder and lead developer of LVGameDev (Las Vegas). SimAirport and SimCasino run on
+  needs-scored agents in the tradition of The Sims, at airport-crowd scale. Beat EA's opposition
+  to the SIMAIRPORT trademark. Wrote to Don in 2017 about tuning advertisements.
+
+keywords: [arthur d'antonio, lvgamedev, simairport, simcasino, tycoon, advertisements, utility ai, flow fields, crowds, trademark]
+
+invitation: invitation.md
+
+contact:
+  studio: https://lvgamedev.com/
+  channel: email
+
+see_also:
+  - README.md
+  - CHARACTER.yml
+  - ideas.md
+  - ../alexander-benz/

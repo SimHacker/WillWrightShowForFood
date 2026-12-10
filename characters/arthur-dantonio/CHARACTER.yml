@@ -1,0 +1,96 @@
+# Arthur D'Antonio III — invitation portrayal. NOT Arthur D'Antonio III.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: arthur-dantonio
+name: "Arthur D'Antonio III"
+also_known_as: [adanto6840]
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "✈️🎰"
+status: living
+real_being: true
+field: |
+  Co-founder and lead developer of LVGameDev, the small Las Vegas studio behind SimAirport and
+  SimCasino: tycoon games run by thousands of agents choosing what to do by scoring their needs.
+home: characters/arthur-dantonio/
+
+representation:
+  public_figure: true
+  governed_by: ../../schemas/portrayal-standards.md
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: |
+    Built from lvgamedev.com, the Steam pages, the trademark records, and Arthur's own public
+    Hacker News comments (as adanto6840), as of 10 Dec 2026. From private email: only that he and
+    Don have been in touch since 2017, and the design question he asked about tuning
+    advertisements, with its vending-machine example.
+
+invitation:
+  status: draft
+  channel: email
+  warm_contact: true
+  document: invitation.md
+  stack_with: [alexander-benz]
+
+bio:
+  summary: |
+    **Arthur D'Antonio III** and his partner Rob started LVGameDev ("LV is Las Vegas") as a pivot
+    from web development. They reached Steam Early Access with
+    [**SimAirport**](https://store.steampowered.com/app/598330/SimAirport/) on 6 March 2017, after
+    about eleven months, learning a new language, Unity, and what a game engine was along the way.
+    SimAirport left Early Access on 28 February 2020 (Windows, macOS, Linux, later Xbox), and
+    [**SimCasino**](https://store.steampowered.com/app/1158420/SimCasino/) followed on 16 November
+    2021.
+  engine_room: |
+    In his public comments: passengers ("pax") choose by needs-based utility scoring with
+    attenuated need deltas, which makes them opportunistic; long trips use hierarchical flow
+    fields and the last stretch uses local A*; aircraft use cooperative space-time A* after
+    WHCA* proved too far from optimal for players; queues can be one per desk, one for many, or
+    anything between; rendering uses GPU instancing for very large crowds. He has worked on
+    obstacle avoidance for 60,000 to 100,000 agents.
+  lineage: |
+    Theme Park was "the most memorable & engaging gameplay experience I've ever had" (HN
+    24377426, 2020), and Prison Architect was a "huge inspiration" (HN 13899906, 2017).
+  don_connection: |
+    Wrote to Don in August 2017, a few weeks after Don posted The Sims design documents, while
+    SimAirport was in Early Access, and they have talked shop since. In June 2022 he wrote on
+    Hacker News that SimAirport's and SimCasino's AI was "largely based on prior work, substantial
+    portions of which I believe can be (at least largely) attributed to Don Hopkins." In March
+    2023 Don replied on HN that he'd enjoyed the early SimAirport, and pitched SimTapeworm.
+
+games:
+  studio: https://lvgamedev.com/
+  simairport:
+    steam: https://store.steampowered.com/app/598330/SimAirport/
+    early_access: "2017-03-06"
+    released: "2020-02-28"
+    platforms: [Windows, macOS, Linux, Xbox]
+  simcasino:
+    steam: https://store.steampowered.com/app/1158420/SimCasino/
+    early_access: "2020-11-22"
+    released: "2021-11-16"
+    platforms: [Windows]
+  trademark: |
+    EA opposed the SIMAIRPORT trademark in 2017 and withdrew after LVGameDev answered; he says
+    they did the same for SimCasino. See ../will-wright/sources/maxis-licenses-chain-of-custody/naming-a-game-sim-something.md
+
+public_record:
+  - { what: "Show HN: SimAirport, our 'pivot' from web dev", date: "2017-10-05", url: "https://news.ycombinator.com/item?id=15412746" }
+  - { what: "Credits Don for much of the AI approach", date: "2022-06-19", url: "https://news.ycombinator.com/item?id=31798955" }
+  - { what: "Don: enjoyed the early SimAirport; SimTapeworm", date: "2023-03-13", url: "https://news.ycombinator.com/item?id=35137653" }
+  - { what: "The contagion test: one infected passenger, hundreds stumbling", date: "2023-03-13", url: "https://news.ycombinator.com/item?id=35141544" }
+  - { what: "Professors used SimAirport in their courses", date: "2023-04-09", url: "https://news.ycombinator.com/item?id=35499850" }
+  - { what: "Fought EA's trademark opposition and won", date: "2023-10-27", url: "https://news.ycombinator.com/item?id=38035954" }
+  - { what: "Hierarchical flow fields in SimAirport", date: "2024-04-28", url: "https://news.ycombinator.com/item?id=40189261" }
+  - { what: "Sorting a million sprites, on what he taught", date: "2022-10-04", url: "https://coffeebraingames.wordpress.com/2022/10/04/sorting-a-million-sprites/" }
+
+see_also:
+  - README.md
+  - GLANCE.yml
+  - ideas.md
+  - invitation.md
+  - ../alexander-benz/
+  - ../don-hopkins/
+  - ../will-wright/

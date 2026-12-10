@@ -38,8 +38,9 @@ SIMAIRPORT application ([TTAB opposition 91233790](https://ttabvue.uspto.gov/tta
 pleading SimCity, The Sims and its lapsed Sim marks. LVGameDev answered with a counterclaim. EA
 withdrew in December 2017, and the board dismissed the opposition. SIMAIRPORT was registered in
 April 2018 ([5438838](https://www.trademarkelite.com/trademark/trademark-detail/87028160/SIMAIRPORT))
-and became incontestable in 2023. The developer
-[wrote on Hacker News](https://news.ycombinator.com/item?id=38030111): "We fought EAs opposition
+and became incontestable in 2023. The developer,
+[Arthur D'Antonio III](../../../arthur-dantonio/README.md),
+[wrote on Hacker News](https://news.ycombinator.com/item?id=38035954): "We fought EAs opposition
 to the trademark and won; we did the same for the SimCasino trademark."
 
 **SIMZ, SIMCAST and I SIM RACER, 2007–08: EA won, but nobody fought.** The board sustained EA's
