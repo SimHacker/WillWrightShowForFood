@@ -328,6 +328,34 @@ and choosing what to do at each level:
 The same holds on the other machines: OpenBoot's Forth on the SPARC, PostScript inside `xnews`,
 MLisp inside NeMACS, Forth's NEXT on the PDP-7.
 
+## 11. Part of the build
+
+Don, 10 December 2026:
+
+> part of the build process is to play back and measure test and exercising event log scripts
+> into the emulator, to cover and exercise every part of the code. then that is handed to
+> deterministic then inferencing layers to iterate on.
+
+The loop of section 9 isn't a separate tool. It's a step of the build, and each build does it
+in the same order:
+
+1. **Replay.** Every session in the repository, recorded, scripted or generated, is played into
+   its machine from boot or from its snapshot, with the overlays the repository has.
+2. **Measure.** Each replay writes its profile and its coverage: the heat map laid over the guest
+   listing, so every line is marked reached or not, with counts.
+3. **The deterministic layer** computes what plain tools can: ahead-of-time block lists, idle
+   skips, specializations, and the state hashes that make each session a test.
+4. **The inference layer** gets what's left: the lines no session reached, the assertions that
+   failed, the regions the rules couldn't compile. It proposes new sessions to reach the
+   uncovered code, new slots to measure, assert or optimize, and fixes. For a line that nothing
+   seems able to reach, it says whether the line looks dead or what input it would need.
+5. **Check.** The proposals run through the checks of section 5, and what passes is offered as a
+   change for review. Nothing the model writes goes into a build's output without review.
+
+The next build starts from what was promoted. So every build is a test run and an optimization
+pass at once, and coverage of the guest's listing is the measure of how far it has got. A build
+with the same sessions and overlays gives the same result; only the proposals vary.
+
 ## Prior art
 
 - Self's adaptive optimization: profile, specialize on what was seen, deoptimize when an
@@ -374,3 +402,5 @@ MLisp inside NeMACS, Forth's NEXT on the PDP-7.
     edited to reach code no session has reached, and the passing sessions kept as tests.
 11. Sub-interpreters (section 10): the `interp` dimension on the Apple, with SWEET16's entry and
     exit first, since its entry point and registers are fixed.
+12. The build step (section 11): replay every session, write coverage against the listing, run
+    the deterministic tools, then hand the rest to the inference layer.
