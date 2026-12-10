@@ -1702,12 +1702,36 @@
 		const words = [];
 		for (let a = beg; a < end; a += 1) words.push(cpu.read(a) & 0o777777);
 		const roots = [];
+		const names = [];
+		const cells = new Set();
 		for (const r of ring.roots.split(/[\s,]+/).filter(Boolean)) {
 			const at = ringAddr(r);
 			if (at === null) return { error: `Unknown root ${r}.` };
+			cells.add(at);
+			names.push(r);
 			roots.push(cpu.read(at) & 0o777777);
 		}
-		return { image: { beg, end, savins: roots[0] ?? 0o100000, words }, roots };
+		for (const at of ring.names ? nameList(ring) : []) {
+			if (cells.has(at)) continue;
+			cells.add(at);
+			names.push((byAddr.get(at)?.[0] ?? oct(at, 5)).toUpperCase());
+			roots.push(cpu.read(at) & 0o777777);
+		}
+		return { image: { beg, end, savins: roots[0] ?? 0o100000, words }, roots, names };
+	}
+	// RSPPIX's permanent names: INIT pushes each name's cell from the word BOT holds up to the
+	// word TOP+1 holds, TOP holding the limit. The garbage collector starts from these.
+	function nameList(ring) {
+		const bot = ringAddr(ring.implant?.bot ?? '');
+		const top = ringAddr(ring.implant?.top ?? '');
+		if (bot === null || top === null) return [];
+		const from = cpu.read(bot) & 0o17777;
+		const to = cpu.read(top + 1) & 0o17777;
+		const limit = cpu.read(top) & 0o17777;
+		if (to <= from || to > limit || to - from > 64) return [];
+		const out = [];
+		for (let a = from; a < to; a += 1) out.push(cpu.read(a) & 0o17777);
+		return out;
 	}
 	// Put a ring image (a file) into the running machine's ring area: the ring names its free
 	// list and permanent name list in implant, as RSPPIX keeps them.
@@ -1744,11 +1768,10 @@
 			const shot = captureRings(ring);
 			const was = ringShots[ring.key];
 			if (!shot.image) next[ring.key] = { error: shot.error };
-			else if (was?.image && sameRing(was.image, shot.image) && was.rootsKey === shot.roots.join(' ')) next[ring.key] = was;
+			else if (was?.image && sameRing(was.image, shot.image) && was.rootsKey === `${shot.roots.join(' ')} ${shot.names.join(' ')}`) next[ring.key] = was;
 			else {
-				const names = ring.roots.split(/[\s,]+/).filter(Boolean);
-				const roots = shot.roots.map((word, i) => ({ name: names[i] ?? `root ${i + 1}`, word }));
-				next[ring.key] = { image: shot.image, roots, rootsKey: shot.roots.join(' '), stats: ringStats(rspScene(shot.image, shot.roots)) };
+				const roots = shot.roots.map((word, i) => ({ name: shot.names[i] ?? `root ${i + 1}`, word }));
+				next[ring.key] = { image: shot.image, roots, rootsKey: `${shot.roots.join(' ')} ${shot.names.join(' ')}`, stats: ringStats(rspScene(shot.image, shot.roots)) };
 			}
 		}
 		if (Object.keys(next).some((k) => next[k] !== ringShots[k]) || Object.keys(next).length !== Object.keys(ringShots).length) ringShots = next;
@@ -1761,7 +1784,7 @@
 	}
 	$effect(() => {
 		if (!ringsOpen || !ringsCfg.length) return;
-		void ringsCfg.map((r) => `${r.beg} ${r.end} ${r.roots}`).join();
+		void ringsCfg.map((r) => `${r.beg} ${r.end} ${r.roots} ${r.names}`).join();
 		untrack(refreshRingShots);
 		const id = setInterval(refreshRingShots, 400);
 		return () => clearInterval(id);
@@ -4749,6 +4772,10 @@
 							<span class="tty-cfg-label">{label}</span>
 							<span class="tty-cfg-row"><input type="text" class="rings-cfg" title={hint} placeholder="label or octal" spellcheck="false" bind:value={ring[key]} /></span>
 						{/each}
+						{#if ring.implant?.bot && ring.implant?.top}
+							<span class="tty-cfg-label">Names</span>
+							<label class="tty-cfg-row" title="Also start from every permanent name RSPPIX keeps, {ring.implant.bot} to {ring.implant.top}: the garbage collector's roots"><input type="checkbox" bind:checked={ring.names} /> and every name on RSPPIX's list</label>
+						{/if}
 						{#if ring.implant}
 							<span class="tty-cfg-label">Load</span>
 							<span class="tty-cfg-row mem-hint">free list {ring.implant.free}, reserve {ring.implant.endres}, names {ring.implant.bot} to {ring.implant.top}</span>

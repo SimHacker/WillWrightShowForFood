@@ -1,5 +1,5 @@
 {
-	"note": "Forth ring space after RINGS, NAMED SQUARE TRIANGLE HEX, then SAYS HELLO WORLD: RSPPIX (1972) built it. RSAVINS .RING prints HEX TRIANGLE SQUARE HELLO WORLD.",
+	"note": "Forth PIXIE Rings after RINGS, NAMED SQUARE TRIANGLE HEX, then SAYS HELLO WORLD: RSPPIX (1972) built it. RSAVINS .RING prints HEX TRIANGLE SQUARE HELLO WORLD.",
 	"beg": "15500",
 	"end": "15636",
 	"savins": "115500",

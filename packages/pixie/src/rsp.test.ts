@@ -142,7 +142,7 @@ test("YAML: the outline as shown, with its comments, and read back word for word
 	const overlay: Overlay = { "r:RSAVINS/e:SQUARE": { open: false, label: "“SQUARE”", addr: 0, at: 0 } };
 	const rows = outlineRows(g, roots, overlay);
 	const hexPath = "r:RSAVINS/e:HEX";
-	const text = outlineYaml(g, rows, { label: "Forth ring space", roots, views: [{ name: "Tree", overlay, at: hexPath }, { name: "Just HELLO", overlay: {}, shown: true }] });
+	const text = outlineYaml(g, rows, { label: "Forth PIXIE Rings", roots, views: [{ name: "Tree", overlay, at: hexPath }, { name: "Just HELLO", overlay: {}, shown: true }] });
 	assert.ok(isRingsYaml(text));
 	assert.match(text, /^ {2}- RSAVINS 15500 155574: {2}# → 15500 ring of 5: HEX TRIANGLE SQUARE HELLO WORLD$/m);
 	assert.match(text, /- “HELLO” \d{5} \d{6}:/);

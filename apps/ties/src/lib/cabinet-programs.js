@@ -241,7 +241,7 @@ function forthProgram({ id, label, kernelFile, extras = [], pixie: withRings = t
 		// PIXIE rings panel: RSPPIX's bounds and front door, as for SYMELEC (pixie.s).
 		// LOAD puts a ring file in RSPPIX's area: its free list, reserve and permanent names.
 		rings: withRings
-			? [{ id: 'forth', label: 'Forth ring space', beg: 'RBEG', end: 'REND', roots: 'RSAVINS', implant: { free: 'RFREE', endres: 'RENDRES', bot: 'RBOT', top: 'RTOP' } }]
+			? [{ id: 'forth', label: 'Forth PIXIE Rings', beg: 'RBEG', end: 'REND', roots: 'RSAVINS', names: true, implant: { free: 'RFREE', endres: 'RENDRES', bot: 'RBOT', top: 'RTOP' } }]
 			: [],
 		// 8K is all of core the PDP-7 addresses without the memory extension, which the cabinet lacks.
 		coreWords: 8192,
@@ -307,7 +307,9 @@ function forthProgram({ id, label, kernelFile, extras = [], pixie: withRings = t
  * rings lists the ring areas the PIXIE rings panel shows, each { id, label,
  * beg, end, roots } naming (by symbol or octal) the cells holding its bounds
  * and its root names; implant { free, endres, bot, top } lets LOAD put a ring
- * file there, and listen tunes how the bus dance hears it change. CONFIG
+ * file there, and listen tunes how the bus dance hears it change. names: true
+ * adds every permanent name RSPPIX keeps (the cells INIT put on its name list,
+ * BOT up to TOP+1, the garbage collector's roots) after the named roots. CONFIG
  * edits, adds and removes them for the session.
  * listen names the words the bus dance watches, space separated; finish(cpu)
  * is { score, pan? } while a game or round is over, score 0 to 1, else null,
@@ -338,12 +340,13 @@ export const PROGRAMS = [
 		switches: 0,
 		switchLabels: null,
 		symbols: () => parseSymbolTsv(symelecSymbols),
-		// PIXIE rings panel: the cells holding the structure's bounds, and the cells holding its roots.
-		// SYMELEC has one ring area. Its neighbours in core are display files (DFB to DFE, the
+		// PIXIE rings panel: the cells holding the structure's bounds, and the cells holding its roots:
+		// SAVINS, the front door, then every name SETUP1 and the rest INIT (EL, EL1, NM, SAVSUB, POINT,
+		// LINE, SBPI), each where the program last had its finger in the picture. SYMELEC has one ring area. Its neighbours in core are display files (DFB to DFE, the
 		// permanent one; TEMPDF, the one the pen draws into) and RSPPIX's stacks (BOT to TOP,
 		// LPBEG, LKBEG to LKEND), not rings. FREE, ENDRES, BOT and TOP are the same cells Forth's
 		// RSPPIX keeps, so a ring file saved from either machine LOADs into the other.
-		rings: [{ id: 'picture', label: 'SYMELEC picture structure', beg: 'BEG', end: 'END', roots: 'SAVINS', implant: { free: 'FREE', endres: 'ENDRES', bot: 'BOT', top: 'TOP' } }],
+		rings: [{ id: 'picture', label: 'SYMELEC picture structure', beg: 'BEG', end: 'END', roots: 'SAVINS', names: true, implant: { free: 'FREE', endres: 'ENDRES', bot: 'BOT', top: 'TOP' } }],
 		hint: symelecHint,
 		// The listing, its Cambridge source, the as7 translation and the scan map (each line's rectangles
 		// on the scanned pages), ~1 MB together; fetched only when a view needs them.

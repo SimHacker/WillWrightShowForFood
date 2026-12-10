@@ -596,11 +596,20 @@ above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/t
   `address word` in octal with the row's title and note as its comment, then `rest:` (the words
   not shown) and `views:`, zero or more named views, each the rows opened or closed and the row
   the person was on, the shown one marked `shown: true`. Importing it gives back exactly the area
-  and every view; a view with the name of one already here replaces it.
+  and every view; a view with the name of one already here replaces it. One row and what is
+  under it goes out the same way; pasted back, its words go to their addresses, so a person can
+  edit words in a text editor. Words YAML, JSON and PIX too.
 - Views: each ring area keeps a list of them in the browser, and the Tree shows one. New starts
   all open, Copy starts from the one shown, Rename and Delete. With none, the outline is as it
-  starts; the first open or close makes one, "Tree". One row and what is under it goes out the same way; pasted back, its words go
-  to their addresses, so a person can edit words in a text editor. Words YAML, JSON and PIX too.
+  starts; the first open or close makes one, "Tree".
+- The roots are RSPPIX's own: the front door (SAVINS, RSAVINS) first, then every permanent name
+  on its name list, the cells INIT pushed from the word BOT holds up to the word TOP+1 holds,
+  which the garbage collector starts from. Both machines INIT the same eleven: SAVINS, EL, EL1,
+  NM, SAVSUB, POINT, LINE, SBPI, INST, PBDM, SYMB (R before each in Forth), and Forth's `RINIT`
+  adds more. They are where the program last had its finger: after the house, SAVSUB is the
+  sub-picture, INST the last instance, EL and LINE the last element and line, each "above"
+  where SAVINS already reached it. A name with nothing yet holds its own empty item. CONFIG
+  turns the names off per area (`names: true` in the cartridge).
 - Send to Titan keeps the area's PIX stream by name on tiny-titan's `/browser` mount
   (`rings/<program>/<ring>/<name>.pix`), where device 24 will find it; Load from Titan implants
   it back. The server is [below](#a-real-server).
@@ -610,7 +619,6 @@ Not yet:
 - Device 24 mounted in the browser pages, so Forth reads the same Titan files.
 - Views rooted at other nodes than the area's roots, and two views side by side.
 - Pinning an object rather than a path.
-- YAML export of an overlay.
 - The SYMELEC drawing layer.
 
 **Editing comes second.** Read-only first. Then edits as ring operations: rename a printname,

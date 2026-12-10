@@ -71,7 +71,7 @@ function brief(g: RspGraph, a: number): string {
 }
 
 export type OutlineYamlOpts = {
-	/** What the area is, for the reader: "Forth ring space". */
+	/** What the area is, for the reader: "Forth PIXIE Rings". */
 	label?: string;
 	roots?: OutlineRoot[];
 	/** The views to keep with it, in order. */
