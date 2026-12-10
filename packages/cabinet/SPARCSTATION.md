@@ -676,6 +676,56 @@ at once, as many as fit before the next event, so the state stays the same as st
 Besides: the accelerators in the list above (`bcopy`, `bzero`, the V7 multiply and divide
 routines, the window handlers), and disks with no seek.
 
+### The interpreter, by Korz hands
+
+The PDP-7 keeps a hand-written switch, a port of SIMH, as its reference rung, and the SPARC's
+only rung is a hand-written interpreter tuned for V8. Korz can write that interpreter too.
+Define the SPARC as a sea, with the instruction word's fields (`op`, `op2`, `op3`, `cond`, `i`)
+as dimensions beside the model, the mode, the window and the ASI, give each slot the template
+the compiler uses, and generate a switch from the sea: for each opcode, the chain that answers
+it, its templates composed into one case. An interpreter is then the compiler applied to one
+instruction at a time, ahead of time, for every opcode.
+
+The hand-written interpreter stays as the oracle, in lockstep, until the generated one matches
+it and is at least as fast. Then the sea is the one definition, and the interpreter, the
+resolver's tables, the compiler's blocks, the disassembler and the KORZ panel all come from it.
+What makes the hand-written one fast, such as each window's row of registers and the fetch and
+data caches, becomes templates and generator rules, written once. Even if neither the generated
+interpreter nor a compiler beats the hand-written one, the emulator already runs several times
+as fast as an SS2, and that headroom pays for what the sea makes easy: hooks on any address,
+watches, heat maps, a music engine driven by the machine, each one a slot installed.
+
+### Self writes into its own code
+
+Self is the hard case for invalidating by page, and nothing about it has been measured yet.
+Self compiles Self into its code zone, in the emulated machine's memory: the fast compiler makes
+code for each method the first time it runs, the inlining compiler recompiles the hot ones, and
+inline caches rebind by rewriting the call instruction at each send site
+([the Self guide](guides/sparc-self.md#compilers-all-the-way-down)). Each of those is a store
+into a page that holds hot code. Dropping everything compiled from a page on any store into it
+would recompile the code zone's pages over and over, and they would never warm up. Kernel text,
+libc and `xnews` are written once, when they're paged in, and are the easy case.
+
+A page function compiles only the words the interpreter has seen execute, since a page can hold
+data as well as code, and a new entry point adds a case and recompiles the function. That's
+cheap for stable text and ruinous for a page that keeps changing. What to try, in order:
+
+1. **Measure.** Log the stores into pages that also execute, with the writer's PC, while Self
+   starts and while it sits idle in Morphic. If the writes stop once Self is warm, most of the
+   problem goes with them.
+2. **Check instead of drop.** The page function already checks each straight run's words when a
+   branch reaches it, so a store needn't drop the page. Only a run whose words changed goes back
+   to the interpreter or is rebuilt: per word, like the PDP-7's `touch`.
+3. **Stop assuming what keeps changing.** A word written after it was compiled is marked
+   volatile, and from then on is compiled to read its target from memory as it runs, so later
+   patches cost nothing. That's Self's deoptimization applied to Self.
+4. **Leave busy pages to the interpreter.** A page written more than some number of times stays
+   interpreted.
+
+Which policy a page wants is the kind of question
+[Korz′ can answer while the machine runs](KORZ-PRIME.md#7-faulting-into-the-model-while-a-machine-runs),
+from the store log, the Self VM's source and the listing.
+
 ## Drawing fast: which level to emulate
 
 X11/NeWS draws at four levels, and the emulator can take over at any of them.
@@ -918,7 +968,9 @@ Not built:
    ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes) lists register windows for SPARC), and
    the ASI, which is already a coordinate on every load and store. The compiler's blocks end
    after the delay slot of their last branch, and a store into a page with compiled code
-   invalidates the page.
+   invalidates the page. The interpreter can be generated from the sea
+   ([by Korz hands](#the-interpreter-by-korz-hands)), and Self's code zone needs a policy of its
+   own ([Self writes into its own code](#self-writes-into-its-own-code)).
 
 ## To check
 

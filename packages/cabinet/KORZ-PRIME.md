@@ -22,7 +22,9 @@ Don, 1 December 2026:
   stamped with machine cycles, and the dispatch levels. The same session after the same boot
   gives the same run at any speed and on any level. It runs, and it records what happened.
 - **The inference system** runs afterwards, offline. It reads what was recorded and writes
-  overlay files. It is never on the hot path and never runs while a machine runs.
+  overlay files. It is never on the hot path. In this first design it never runs while a
+  machine runs; [section 7](#7-faulting-into-the-model-while-a-machine-runs) lets a running
+  machine ask it, without waiting for the answer.
 - **The boundary is a file in git.** An overlay is source: it is diffed, reviewed, merged,
   reverted and blamed like any other change. A machine loads the overlays it has before its
   first instruction, so their work is done before the run instead of discovered during it.
@@ -127,6 +129,65 @@ Several kinds need no model. An ahead-of-time block list, idle skips and special
 computed from the profile by plain tools. A model is for accelerators and traces whose meaning
 has to be stated. A person can write any of these files by hand, and the checks are the same.
 
+## 7. Faulting into the model while a machine runs
+
+Don, 10 December 2026:
+
+> instead of deterministically jitting hot code, you can show all the code and runtime
+> measurements you've made on it, heat maps, types, source maps, data pointers, etc. to an llm to
+> figure out how to optimize the code, either it generates the js code (that is cached of
+> course), or optimizes or corrects the (possibly buggy) generated code (this could happen on an
+> assertion or error), or decides what level of emulator to or compiler to invoke here. [...]
+> faulting into the llm when it's hard or impossible to do something deterministically [...]
+> runtime emulator compiler orchestrator.
+
+**Why it's safe.** The rungs run on one state, and each is checked against the one below, so
+which rung runs a stretch of code changes how fast it goes and nothing else. Choosing a rung,
+choosing what to compile, and the code compiled are all speed decisions. A nondeterministic
+advisor can make speed decisions as long as something deterministic checks each one before it
+counts. This is the rule of [section 3](#3-what-an-overlay-holds) applied while running.
+
+**How a fault works:**
+
+- **The machine never waits.** A fault is a request posted from the run loop: the region, the
+  reason (hot but not compilable by the rules, an assertion, a lockstep mismatch, a block
+  invalidated over and over), and the dump of that region. The machine goes on running on the
+  rung it has, the interpreter if nothing else, which is always correct.
+- **Measurement mode.** A region that may be worth optimizing switches for a while to an
+  instrumented rung. Observe slots record the values and types in registers and memory at each
+  instruction, branch directions, the addresses loads and stores touch, the words written into
+  code and by whom, entries and exits, and how long each stretch runs. In an emulator,
+  measuring costs speed and nothing else, and the machines have speed to spare. It's V8's
+  interpreter collecting type feedback for its optimizing compiler, with a far richer record and
+  the guest's listings and source maps beside it.
+- **What the model can answer.** Which rung to run a region on; a block, trace or page function
+  for it; a fix for a generated block that failed a check, given the block, the check and the
+  state where it diverged; which words to treat as volatile and read as the code runs; or
+  "leave it interpreted".
+- **An answer is checked before it runs.** It's a candidate overlay. It runs in lockstep with
+  the rung below on the recorded stretch, then shadows the live machine for a while, and only
+  then is promoted. A mismatch drops it, deterministically, and goes back to the model as the
+  next input: Self's deoptimization, with the model as the recompiler.
+- **Answers are cached as files.** Every answer that passes is written as an overlay with its
+  guards (machine, model, the byte hash of the code), so the next run loads it before its first
+  instruction and never asks again. The model is asked only when nothing cached matches, and a
+  replay with the same overlays gives the same run. The cache is git.
+- **The model writes in the sea's vocabulary where it can.** A rung choice, a list of entry
+  points, a trace's branch directions, a set of volatile words, or a composition of existing
+  slot templates is data, and the deterministic compiler turns it into JavaScript. Raw
+  JavaScript, as in an accelerator, is the last resort and waits for review before it's
+  promoted, because it runs with the page's privileges.
+
+**Where it pays first.** Cases the rules can't decide. On the SPARC, nothing deterministic can
+tell a page of Self's code zone that settles once Self is warm from one that keeps being
+patched, or which stores are inline caches being rebound
+([SPARCSTATION.md](SPARCSTATION.md#self-writes-into-its-own-code)). Shown the store log, the
+Self VM's source and the listing, a model could say which policy each page wants.
+
+**Costs.** An answer takes seconds, against instructions in nanoseconds, so it's for regions
+that stay hot for minutes, or for the next run. Answers cost tokens. And every answer has to
+pass the same checks as a slot a person wrote.
+
 ## Prior art
 
 - Self's adaptive optimization: profile, specialize on what was seen, deoptimize when an
@@ -165,3 +226,7 @@ has to be stated. A person can write any of these files by hand, and the checks 
 5. Idle skips for the UNIX idle loop and the Apple's keyboard wait.
 6. A model-written accelerator through the same check and review.
 7. Generated warm-up input, from recorded seeds.
+8. Measurement mode: an instrumented rung switched on for a region and off again, useful to a
+   person in the KORZ panel before any model reads it.
+9. The fault queue (section 7): a request from a running machine, answered with a candidate
+   overlay, checked in lockstep and shadowed before it's promoted.
