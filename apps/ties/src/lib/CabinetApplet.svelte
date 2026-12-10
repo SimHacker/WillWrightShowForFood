@@ -49,10 +49,11 @@
 		ByteShelf,
 		openOpfsShelf
 	} from '@wwsff/cabinet';
-	import { changedNodes, implant, ringPhrase, ringToScene, sayPhrase } from '@wwsff/pixie';
+	import { changedNodes, implant, ringPhrase, ringStats, ringToScene, ringTree, sayPhrase } from '@wwsff/pixie';
 	import { PROGRAMS, DEFAULT_PROGRAM } from './cabinet-programs.js';
 	import { useApplets } from './applets.svelte.js';
 	import RingView from './RingView.svelte';
+	import RingTree from './RingTree.svelte';
 	import RateSlider from './RateSlider.svelte';
 	import { CHORD_KEYS_LIST, EMULATOR_KEYS_HELP, altKey, emulatorKey, nextTempo, prefixedKey } from './emulator-keys.js';
 	import DancePanel from './DancePanel.svelte';
@@ -187,7 +188,7 @@
 		const below = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
 		const line = memEl?.querySelector('.mem-line')?.offsetHeight ?? 0;
 		const bottom = captionEl?.getBoundingClientRect().bottom ?? figureEl.getBoundingClientRect().bottom;
-		return bottom - figureEl.getBoundingClientRect().top + below - (memOpen ? (MEM_LINES - MEM_MIN_LINES) * line : 0) - (ringsOpen && hasRings ? ringsExtra : 0) - (ttyOpen ? ttyExtra : 0);
+		return bottom - figureEl.getBoundingClientRect().top + below - (memOpen ? (MEM_LINES - MEM_MIN_LINES) * line : 0) - (ringsGrow ? ringsExtra : 0) - (ttyOpen ? ttyExtra : 0);
 	}
 
 	function setHeight(want) {
@@ -396,40 +397,45 @@
 		return danceCells.map((c) => ({ name: c.name, value: cpu.read(c.addr) }));
 	}
 	/**
-	 * A drawing heard as it is finished. The ring area the RINGS view shows (program.rings, by
-	 * symbol) is looked at a few times a second while the dance plays; once it has changed and
-	 * then held still for `rings.listen.quiet` ms (a drawing sequence over), what changed since
-	 * it last held still is played back and said. What was there at first is not news.
+	 * A drawing heard as it is finished. Each ring area the PIXIE rings panel shows (program.rings,
+	 * by symbol) is looked at a few times a second while the dance plays; once it has changed and
+	 * then held still for its `listen.quiet` ms (a drawing sequence over), what changed since it
+	 * last held still is played back and said. What was there at first is not news.
 	 */
-	let ringHeard = { settled: null, last: null, changedAt: 0, at: -Infinity };
+	let ringHeard = {};
 	const sameRing = (a, b) => a.beg === b.beg && a.words.length === b.words.length && a.words.every((w, i) => w === b.words[i]);
 	function ringListen() {
-		const listen = program?.rings?.listen ?? {};
-		if (!program?.rings || listen === false) return;
 		const ms = performance.now();
-		if (ms - ringHeard.at < 250) return;
-		ringHeard.at = ms;
-		const shot = captureRings();
-		if (!shot.image) return;
-		const img = shot.image;
-		if (!ringHeard.settled) {
-			ringHeard = { ...ringHeard, settled: img, last: img };
-			return;
+		for (const ring of ringsCfg) {
+			const listen = ring.listen ?? {};
+			if (listen === false) continue;
+			const heard = (ringHeard[ring.key] ??= { settled: null, last: null, changedAt: 0, at: -Infinity });
+			if (ms - heard.at < 250) continue;
+			heard.at = ms;
+			const shot = captureRings(ring);
+			if (!shot.image) continue;
+			const img = shot.image;
+			if (!heard.settled) {
+				heard.settled = img;
+				heard.last = img;
+				continue;
+			}
+			if (!sameRing(img, heard.last)) {
+				heard.last = img;
+				heard.changedAt = ms;
+				continue;
+			}
+			if (heard.last === heard.settled || ms - heard.changedAt < (listen.quiet ?? 700)) continue;
+			const scene = ringToScene(img, shot.roots);
+			const phrase = ringPhrase(scene, changedNodes(scene, heard.settled), { most: listen.most ?? 48 });
+			heard.settled = img;
+			if (phrase.tones.length) dance.flourish(phrase.tones, listen.say === false ? '' : sayPhrase(phrase));
 		}
-		if (!sameRing(img, ringHeard.last)) {
-			ringHeard = { ...ringHeard, last: img, changedAt: ms };
-			return;
-		}
-		if (ringHeard.last === ringHeard.settled || ms - ringHeard.changedAt < (listen.quiet ?? 700)) return;
-		const scene = ringToScene(img, shot.roots);
-		const phrase = ringPhrase(scene, changedNodes(scene, ringHeard.settled), { most: listen.most ?? 48 });
-		ringHeard = { ...ringHeard, settled: img };
-		if (phrase.tones.length) dance.flourish(phrase.tones, listen.say === false ? '' : sayPhrase(phrase));
 	}
-	/** RINGS' ♪: the whole structure played back, from a click, so the dance starts if it was off. */
-	function hearRings(scene) {
+	/** A ring's ♪: the whole structure played back, from a click, so the dance starts if it was off. */
+	function hearRings(ring, scene) {
 		if (!dance.on) dance.toggle();
-		const phrase = ringPhrase(scene, null, { most: program?.rings?.listen?.most ?? 48 });
+		const phrase = ringPhrase(scene, null, { most: ring.listen?.most ?? 48 });
 		dance.flourish(phrase.tones, sayPhrase(phrase));
 	}
 	const signed18 = (w) => (w & 0o400000 ? (w & 0o777777) - 0o1000000 : w & 0o777777);
@@ -1134,10 +1140,16 @@
 	// The last opened of these takes the figure's spare height; the others keep their size.
 	const HUNGRY = ['mem', 'rings', 'tty'];
 	let panelOrder = $state([]);
-	// Panels a program opts into; RINGS needs to know where the ring structure lives.
-	const hasRings = $derived(!!program?.rings);
+	// Panels a program opts into; PIXIE rings needs to know where ring structures live.
+	const hasRings = $derived(ringsCfg.length > 0);
+	// Each ring's node and its 3D view, open or not; the first ring showing its 3D takes the spare height.
+	let ringNodeOpen = $state({});
+	let ring3dOpen = $state({});
+	let ringTreeOpen = $state({});
+	const ringsGrowKey = $derived(ringsCfg.find((r) => ringNodeOpen[r.key] && ring3dOpen[r.key])?.key ?? null);
+	const ringsGrow = $derived(ringsOpen && hasRings && ringsGrowKey !== null);
 	const growId = $derived.by(() => {
-		const open = { mem: memOpen, rings: ringsOpen && hasRings, tty: ttyOpen };
+		const open = { mem: memOpen, rings: ringsGrow, tty: ttyOpen };
 		return [...panelOrder].reverse().find((k) => open[k]) ?? ['rings', 'mem', 'tty'].find((k) => open[k]) ?? null;
 	});
 	let ringsExtra = $state(0);
@@ -1660,51 +1672,87 @@
 	let ttyCols = $state(0);
 	const ttyLocal = $derived(ttyCfg.duplex === 'half');
 
-	// RINGS: labels or octal addresses of the cells holding the bounds and the root names.
+	// PIXIE rings: one entry a ring area, each naming by label or octal address the cells holding
+	// its bounds and its root names. A program's list (program.rings), edited in CONFIG.
 	let ringsCfg = $state(untrack(() => ringsConfigFor(programById(programId))));
 	function ringsConfigFor(p) {
-		const { implant: _, listen: __, ...cells } = p?.rings ?? {};
-		return { beg: '', end: '', roots: '', ...cells };
+		const list = Array.isArray(p?.rings) ? p.rings : p?.rings ? [p.rings] : [];
+		return list.map((r, i) => ({ key: r.id ?? `ring${i}`, label: r.label ?? `Ring ${i + 1}`, beg: '', end: '', roots: '', ...r }));
+	}
+	function addRing() {
+		let n = ringsCfg.length + 1;
+		while (ringsCfg.some((r) => r.key === `ring${n}`)) n += 1;
+		ringsCfg.push({ key: `ring${n}`, label: `Ring ${n}`, beg: '', end: '', roots: '' });
 	}
 	function ringAddr(text) {
 		const t = text.trim();
 		if (/^[0-7]+$/.test(t)) return Number.parseInt(t, 8);
 		return byName.get(t.toUpperCase()) ?? null;
 	}
-	function captureRings() {
+	function captureRings(ring) {
 		if (!cpu) return { error: 'No machine.' };
-		const begAt = ringAddr(ringsCfg.beg);
-		const endAt = ringAddr(ringsCfg.end);
-		if (begAt === null || endAt === null) return { error: 'Name the BEG and END cells in CONFIG.' };
+		const begAt = ringAddr(ring.beg);
+		const endAt = ringAddr(ring.end);
+		if (begAt === null || endAt === null) return { error: 'Name the start and end cells in CONFIG.' };
 		const beg = cpu.read(begAt) & 0o17777;
 		const end = cpu.read(endAt) & 0o17777;
 		if (end <= beg || end - beg > 0o20000) return { error: `No structure yet (${oct(beg, 5)} to ${oct(end, 5)}).` };
 		const words = [];
 		for (let a = beg; a < end; a += 1) words.push(cpu.read(a) & 0o777777);
 		const roots = [];
-		for (const r of ringsCfg.roots.split(/[\s,]+/).filter(Boolean)) {
+		for (const r of ring.roots.split(/[\s,]+/).filter(Boolean)) {
 			const at = ringAddr(r);
 			if (at === null) return { error: `Unknown root ${r}.` };
 			roots.push(cpu.read(at) & 0o777777);
 		}
 		return { image: { beg, end, savins: roots[0] ?? 0o100000, words }, roots };
 	}
-	// Put a ring image (a file) into the running machine's ring area: the program names its
-	// free list and permanent name list in rings.implant, as RSPPIX keeps them.
-	const canImplant = $derived(!!program?.rings?.implant);
-	function implantRings(image) {
+	// Put a ring image (a file) into the running machine's ring area: the ring names its free
+	// list and permanent name list in implant, as RSPPIX keeps them.
+	function implantRings(ring, image) {
 		if (!cpu) throw new Error('No machine.');
 		const at = (t) => {
 			const a = ringAddr(t ?? '');
 			if (a === null) throw new Error(`Name the ${t || 'ring'} cell in CONFIG.`);
 			return a;
 		};
-		const more = program?.rings?.implant ?? {};
-		const root = ringsCfg.roots.split(/[\s,]+/).filter(Boolean)[0];
-		const cells = { beg: at(ringsCfg.beg), end: at(ringsCfg.end), savins: at(root) };
+		const more = ring.implant ?? {};
+		const root = ring.roots.split(/[\s,]+/).filter(Boolean)[0];
+		const cells = { beg: at(ring.beg), end: at(ring.end), savins: at(root) };
 		for (const k of ['free', 'endres', 'bot', 'top']) if (more[k]) cells[k] = at(more[k]);
 		return implant(image, (a) => cpu.read(a), (a, w) => cpu.write(a, w), cells);
 	}
+	/**
+	 * What each ring holds, a few times a second while the panel is open: the scene the tree
+	 * outlines and the counts the rows show. Rebuilt only when a ring's words change.
+	 */
+	let ringShots = $state.raw({});
+	function refreshRingShots() {
+		const next = {};
+		for (const ring of ringsCfg) {
+			const shot = captureRings(ring);
+			const was = ringShots[ring.key];
+			if (!shot.image) next[ring.key] = { error: shot.error };
+			else if (was?.image && sameRing(was.image, shot.image) && was.roots === shot.roots.join(' ')) next[ring.key] = was;
+			else {
+				const scene = ringToScene(shot.image, shot.roots);
+				next[ring.key] = { image: shot.image, roots: shot.roots.join(' '), tree: ringTree(scene), stats: ringStats(scene) };
+			}
+		}
+		if (Object.keys(next).some((k) => next[k] !== ringShots[k]) || Object.keys(next).length !== Object.keys(ringShots).length) ringShots = next;
+	}
+	$effect(() => {
+		if (!ringsOpen || !ringsCfg.length) return;
+		void ringsCfg.map((r) => `${r.beg} ${r.end} ${r.roots}`).join();
+		untrack(refreshRingShots);
+		const id = setInterval(refreshRingShots, 400);
+		return () => clearInterval(id);
+	});
+	const ringsTotal = $derived.by(() => {
+		const shots = ringsCfg.map((r) => ringShots[r.key]?.stats).filter(Boolean);
+		return { rings: ringsCfg.length, cells: shots.reduce((s, x) => s + x.cells, 0), words: shots.reduce((s, x) => s + x.words, 0), chains: shots.reduce((s, x) => s + x.rings + x.lists, 0) };
+	});
+	const ringSummary = (s) => (s ? `${s.cells} cells, ${s.rings} rings, ${s.lists} lists, ${s.names} names; ${oct(s.reached, 0)} of ${oct(s.words, 0)} words reached` : '');
 
 	function ttyConfigFor(p) {
 		const c = p?.ttyConfig ?? {};
@@ -3206,7 +3254,8 @@
 		programId = next.id;
 		ttyCfg = ttyConfigFor(next);
 		ringsCfg = ringsConfigFor(next);
-		ringHeard = { settled: null, last: null, changedAt: 0, at: -Infinity };
+		ringHeard = {};
+		ringShots = {};
 		memView = memViewFor(next);
 		memFollow = true;
 		memShownBase = -1;
@@ -3913,7 +3962,14 @@
 		{/snippet}
 		{#snippet ringsNode()}
 			{#if hasRings}
-				<Outline id="pdp7-rings" move={moveNode} title="PIXIE rings" hint="The live ring structure in core, or a file, in 3D" bind:open={ringsOpen}>
+				<Outline
+					id="pdp7-rings"
+					move={moveNode}
+					title="PIXIE rings"
+					hint="The ring structures in core, each in 3D and as an outline"
+					summary={`${ringsTotal.rings} ${ringsTotal.rings === 1 ? 'area' : 'areas'}, ${ringsTotal.cells} cells, ${ringsTotal.chains} chains`}
+					bind:open={ringsOpen}
+				>
 					{@render ringsBody()}
 				</Outline>
 			{/if}
@@ -4431,16 +4487,62 @@
 		{/snippet}
 		{#snippet ringsBody()}
 			<div class="row app" data-panel="rings">
-				<RingView capture={captureRings} implant={canImplant ? implantRings : null} hear={hearRings} name={symbolic} height={ringsHeight + ringsExtra} onOpen={(a) => openMemAt(a)} />
-				<button
-					type="button"
-					class="tty-grip"
-					aria-label="Rings height: drag, or arrow keys"
-					title="Drag to make the rings panel taller or shorter"
-					onpointerdown={(e) => gripDrag(e, () => ringsHeight, ringsSet)}
-					onkeydown={(e) => gripKey(e, () => ringsHeight, ringsSet, 20)}
-				></button>
+				<table class="ring-stats">
+					<thead>
+						<tr><th>Ring area</th><th>At</th><th>Words</th><th>Reached</th><th>Cells</th><th>Rings</th><th>Lists</th><th>Names</th><th>Blocks</th><th>Depth</th></tr>
+					</thead>
+					<tbody>
+						{#each ringsCfg as ring (ring.key)}
+							{@const shot = ringShots[ring.key]}
+							{@const st = shot?.stats}
+							<tr>
+								<td>{ring.label}</td>
+								{#if st}
+									<td><button type="button" class="ring-at" title="Open memory at the start of {ring.label}" onclick={() => openMemAt(shot.image.beg)}>{oct(shot.image.beg, 5)}</button></td>
+									<td>{oct(st.words, 0)}</td>
+									<td>{oct(st.reached, 0)}</td>
+									<td>{st.cells}</td>
+									<td>{st.rings}</td>
+									<td>{st.lists}</td>
+									<td>{st.names}</td>
+									<td>{st.blocks}</td>
+									<td>{st.depth}</td>
+								{:else}
+									<td colspan="9" class="mem-hint">{shot?.error ?? ''}</td>
+								{/if}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+				<p class="mem-hint ring-stats-note">Words and addresses in octal. Reached: the words the walk from the roots arrives at; the rest is the free list and garbage.</p>
 			</div>
+			{#each ringsCfg as ring, i (ring.key)}
+				<Outline id="pdp7-ring-{ring.key}" title={ring.label} hint="{ring.beg} to {ring.end}, from {ring.roots}" summary={ringSummary(ringShots[ring.key]?.stats)} opened={i === 0} bind:open={ringNodeOpen[ring.key]}>
+					<Outline id="pdp7-ring-{ring.key}-3d" title="3D" hint="Drag to turn, shift-drag to pan, wheel to zoom, click a cell to open it in memory" opened bind:open={ring3dOpen[ring.key]}>
+						<div class="row app">
+							<RingView
+								capture={() => captureRings(ring)}
+								implant={ring.implant ? (image) => implantRings(ring, image) : null}
+								hear={(scene) => hearRings(ring, scene)}
+								name={symbolic}
+								height={ringsHeight + (ring.key === ringsGrowKey ? ringsExtra : 0)}
+								onOpen={(a) => openMemAt(a)}
+							/>
+							<button
+								type="button"
+								class="tty-grip"
+								aria-label="Rings height: drag, or arrow keys"
+								title="Drag to make the 3D views taller or shorter"
+								onpointerdown={(e) => gripDrag(e, () => ringsHeight, ringsSet)}
+								onkeydown={(e) => gripKey(e, () => ringsHeight, ringsSet, 20)}
+							></button>
+						</div>
+					</Outline>
+					<Outline id="pdp7-ring-{ring.key}-tree" title="Tree" hint="The same structure as an outline: chains, their cells, what each car leads to; click an address to open memory there" bind:open={ringTreeOpen[ring.key]}>
+						<RingTree tree={ringShots[ring.key]?.tree ?? []} name={symbolic} onOpen={(a) => openMemAt(a)} />
+					</Outline>
+				</Outline>
+			{/each}
 		{/snippet}
 		{#snippet snapsBody()}
 			<div class="row app snaps" data-panel="snaps" role="group" aria-label="Snapshots">
@@ -4529,12 +4631,27 @@
 							.join(' · ')}</span
 					>
 				</div>
-				<h4 class="config-head">Rings</h4>
+				<h4 class="config-head">PIXIE rings</h4>
+				{#each ringsCfg as ring, i (ring.key)}
+					<div class="tty-cfg">
+						<span class="tty-cfg-label">Name</span>
+						<span class="tty-cfg-row"
+							><input type="text" class="rings-cfg" title="What the PIXIE rings panel calls this area" spellcheck="false" bind:value={ring.label} />
+							<button type="button" class="chip" title="Stop showing {ring.label}" onclick={() => ringsCfg.splice(i, 1)}>Remove</button></span
+						>
+						{#each [['beg', 'Start', 'The cell holding the first word of the ring area'], ['end', 'End', 'The cell holding the word after the last'], ['roots', 'Roots', 'Cells holding ring names to start from, separated by spaces']] as [key, label, hint] (key)}
+							<span class="tty-cfg-label">{label}</span>
+							<span class="tty-cfg-row"><input type="text" class="rings-cfg" title={hint} placeholder="label or octal" spellcheck="false" bind:value={ring[key]} /></span>
+						{/each}
+						{#if ring.implant}
+							<span class="tty-cfg-label">Load</span>
+							<span class="tty-cfg-row mem-hint">free list {ring.implant.free}, reserve {ring.implant.endres}, names {ring.implant.bot} to {ring.implant.top}</span>
+						{/if}
+					</div>
+				{/each}
 				<div class="tty-cfg">
-					{#each [['beg', 'Start', 'The cell holding the first word of the ring area'], ['end', 'End', 'The cell holding the word after the last'], ['roots', 'Roots', 'Cells holding ring names to start from, separated by spaces']] as [key, label, hint]}
-						<span class="tty-cfg-label">{label}</span>
-						<span class="tty-cfg-row"><input type="text" class="rings-cfg" title={hint} placeholder="label or octal" spellcheck="false" bind:value={ringsCfg[key]} /></span>
-					{/each}
+					<span class="tty-cfg-label"></span>
+					<span class="tty-cfg-row"><button type="button" class="chip" title="Show another ring area: name the cells holding its bounds and roots" onclick={addRing}>Add a ring area</button></span>
 				</div>
 			</div>
 			{@render grip('config', 'configuration')}
@@ -5657,6 +5774,39 @@
 		align-items: center;
 		margin-top: 4px;
 		font-size: 0.7rem;
+	}
+	.ring-stats {
+		border-collapse: collapse;
+		font: 0.75rem ui-monospace, monospace;
+	}
+	.ring-stats th,
+	.ring-stats td {
+		padding: 0 0.8ch;
+		text-align: right;
+		white-space: nowrap;
+	}
+	.ring-stats th:first-child,
+	.ring-stats td:first-child {
+		padding-left: 0;
+		text-align: left;
+	}
+	.ring-stats th {
+		font-weight: 600;
+		opacity: 0.7;
+	}
+	.ring-at {
+		padding: 0;
+		border: none;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+	.ring-at:hover {
+		text-decoration: underline;
+	}
+	.ring-stats-note {
+		margin: 0.2rem 0 0.3rem;
 	}
 	.rings-cfg {
 		font: inherit;

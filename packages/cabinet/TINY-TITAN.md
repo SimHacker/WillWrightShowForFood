@@ -494,7 +494,9 @@ ring structure in a running SYMELEC's core, or in a file, with changed cells lit
 
 ### The ring outliner
 
-Not built. Don, 10 December 2026: "To complement the pixie ring viewer we need a pixie ring
+A first cut is built: the PIXIE rings panel lists every ring area a program names (SYMELEC's
+picture structure, Forth's ring space), each with counts, its 3D view and a Tree. The Tree is
+not yet the overlay described below. Don, 10 December 2026: "To complement the pixie ring viewer we need a pixie ring
 outliner that lets you inspect them and understands pixie ring applications like drawings. just
 like a json or yaml editor would understand specific json and yaml applications or schemas."
 Heinz put the same idea in his October demo: "the same way that SVG is an application of XML,
@@ -527,6 +529,46 @@ by a schema, or by where it hangs (SYMELEC's `SAVINS` is a drawing). Each view i
 on the application, the most specific one answers, and the generic view is the fallback. It's
 the same rule as the SPARC's process browser recognizing `xnews` as a NeWS interpreter
 ([reading NeWS from the inside](SPARCSTATION.md#reading-news-from-the-inside)).
+
+**The view is an overlay, and the overlay is the person's work.** Rings are graphs with cycles,
+not trees. A ring goes round: Forth's `RNEXT` follows car words until it is back at the head
+([`pixie.fs`](tapes/pdp7forth/pixie.fs)). A printname's first word names its atname back. An
+element heads one ring and sits in another. So the outline is not a tree built from the data. It
+is a sparse tree of the paths the person has opened, laid over the graph, as PSIBER lays its
+views over PostScript objects. Don, 10 December 2026: "the data might disappear or change from
+under the viewer's overlay so that should deal with it by staying around and reappearing if a
+disappeared path reappears … the sparse view overlay is precious user created content that we
+should not destroy. we should be robust first."
+
+- **Unfold lazily, along opened paths only.** A cycle is not a problem when nothing unfolds
+  until it is opened. The same ring can be opened again inside itself. The row says it is an
+  ancestor ("↻ the ring 3 levels up") rather than refusing.
+- **A path, not an address.** A step is a role: the ring's head, element 3 of the ring, the
+  printname of this element. It is not "cell 012345". The garbage collector reuses addresses,
+  and `implant` moves the whole structure, so an address alone would reopen a stranger. Each
+  step keeps what it last resolved to: its index, the printname it bore, and the address. It
+  resolves by printname first, then by index, then by address, and says which it used.
+- **Gone is a state, not a deletion.** A step that no longer resolves stays in the overlay,
+  dimmed, with what it last showed and when. Its opened children stay under it. When the path
+  resolves again, it comes back live, opened as it was. Only the person deletes a ghost.
+- **Many views of one structure.** Any node can open a new view rooted there, PSIBER-style, and
+  each view is an overlay of its own. A view can follow a path (whatever sits in that role) or
+  pin an object (this element, wherever it goes).
+- **Kept outside the component.** Overlays are saved per program and ring area, as the outline
+  keeps its open nodes. They are not held in the Tree's component state, which closing the Tree
+  node or switching programs destroys. They export as YAML, so a view can be committed like
+  any other work.
+- **Read defensively.** Pointers out of the area, a chain that loops without closing, a ring
+  that is half-linked mid-insert, and a ring thousands long, paged rather than all drawn. Each
+  shows as what it is. None of them is an error that blanks the view.
+
+The first cut breaks all but the reading rules. It builds the whole tree from one walk, keys
+rows by address, and keeps its open rows in component state. The scene walk itself is suspect
+too: it follows cdr as the next cell and treats car pointers as sub-structure. A drawn SYMELEC
+house reads as 223 lists and 0 rings, which suggests the walk unfolds RSPPIX's rings, which go
+round by car, into descending staircases. The 3D view shares that walk. Check it against
+RSPPIX's `RCAR`, `RCDR` and the 1972 garbage collector's mark phase before building the overlay
+on it.
 
 **Editing comes second.** Read-only first. Then edits as ring operations: rename a printname,
 insert or delete an element, move a subpicture to another parent. An edit goes into the running
