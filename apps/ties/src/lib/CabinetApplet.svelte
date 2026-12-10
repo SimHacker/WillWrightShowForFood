@@ -54,6 +54,8 @@
 	import { useApplets } from './applets.svelte.js';
 	import RingView from './RingView.svelte';
 	import RingTree from './RingTree.svelte';
+	import RingControls from './RingControls.svelte';
+	import { RingOutline } from './ring-outline.svelte.js';
 	import RateSlider from './RateSlider.svelte';
 	import { CHORD_KEYS_LIST, EMULATOR_KEYS_HELP, altKey, emulatorKey, nextTempo, prefixedKey } from './emulator-keys.js';
 	import DancePanel from './DancePanel.svelte';
@@ -1722,6 +1724,15 @@
 		for (const k of ['free', 'endres', 'bot', 'top']) if (more[k]) cells[k] = at(more[k]);
 		return implant(image, (a) => cpu.read(a), (a, w) => cpu.write(a, w), cells);
 	}
+	// Words pasted back from outline YAML, each to its own address, all inside the ring's area.
+	function pokeRings(ring, words) {
+		const shot = captureRings(ring);
+		if (!shot.image) throw new Error(shot.error);
+		const { beg, end } = shot.image;
+		for (const a of words.keys()) if (a < beg || a >= end) throw new Error(`${oct(a, 5)} is outside ${ring.label}, ${oct(beg, 5)} to ${oct(end, 5)}.`);
+		for (const [a, w] of words) cpu.write(a, w & 0o777777);
+		return words.size;
+	}
 	/**
 	 * What each ring holds, a few times a second while the panel is open: the image the outline
 	 * reads and the counts the table shows. Rebuilt only when a ring's words change.
@@ -1741,6 +1752,12 @@
 			}
 		}
 		if (Object.keys(next).some((k) => next[k] !== ringShots[k]) || Object.keys(next).length !== Object.keys(ringShots).length) ringShots = next;
+		for (const [k, shot] of Object.entries(next)) {
+			const ol = ringOutlines[k];
+			if (!ol || ol.image === (shot.image ?? null)) continue;
+			ol.image = shot.image ?? null;
+			ol.roots = shot.roots ?? [];
+		}
 	}
 	$effect(() => {
 		if (!ringsOpen || !ringsCfg.length) return;
@@ -1749,6 +1766,35 @@
 		const id = setInterval(refreshRingShots, 400);
 		return () => clearInterval(id);
 	});
+	/**
+	 * Each ring area's outline, shared by its controls and its tree: made when the program or
+	 * its rings change, kept per program and ring so the person's opens and closes come back.
+	 */
+	const ringOutlineCache = new Map();
+	let ringOutlines = $state.raw({});
+	$effect.pre(() => {
+		const pid = programId;
+		const cfg = ringsCfg;
+		untrack(() => {
+			const out = {};
+			for (const r of cfg) {
+				const k = `${pid}:${r.key}`;
+				let ol = ringOutlineCache.get(k);
+				if (!ol) {
+					ol = new RingOutline(k, (a, how) => pickRing(a, how));
+					ringOutlineCache.set(k, ol);
+				}
+				const shot = ringShots[r.key];
+				if (shot?.image && ol.image !== shot.image) {
+					ol.image = shot.image;
+					ol.roots = shot.roots;
+				}
+				out[r.key] = ol;
+			}
+			ringOutlines = out;
+		});
+	});
+	const titanDirOf = (ring) => `rings/${String(programId).toLowerCase().replace(/[^a-z0-9-]+/g, '-')}/${String(ring.key).toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`;
 	const ringsTotal = $derived.by(() => {
 		const shots = ringsCfg.map((r) => ringShots[r.key]?.stats).filter(Boolean);
 		return { rings: ringsCfg.length, cells: shots.reduce((s, x) => s + x.cells, 0), words: shots.reduce((s, x) => s + x.words, 0), chains: shots.reduce((s, x) => s + x.rings + x.lists, 0) };
@@ -1773,6 +1819,14 @@
 		if (a < 0 || a === untrack(() => ringFocus)) return;
 		const shots = untrack(() => ringShots);
 		if (Object.values(shots).some((s) => s.image && a >= s.image.beg && a < s.image.end)) ringFocus = a;
+	});
+	// Picked anywhere: each ring's outline finds the row, opening the way to it.
+	$effect(() => {
+		const a = ringFocus;
+		const outlines = ringOutlines;
+		untrack(() => {
+			for (const ol of Object.values(outlines)) if (ol.image && a >= ol.image.beg && a < ol.image.end) ol.reveal(a);
+		});
 	});
 	// A word's own label, if it has one: nearest-label offsets say nothing inside a ring area.
 	const ringName = (a) => byAddr.get(a)?.[0] ?? '';
@@ -4544,6 +4598,31 @@
 			</div>
 			{#each ringsCfg as ring, i (ring.key)}
 				<Outline id="pdp7-ring-{ring.key}" title={ring.label} hint="{ring.beg} to {ring.end}, from {ring.roots}" summary={ringSummary(ringShots[ring.key]?.stats)} opened={i === 0} bind:open={ringNodeOpen[ring.key]}>
+					<Outline id="pdp7-ring-{ring.key}-controls" title="Controls" hint="Move through the structure, export and import it, copy and paste, keep it on Titan" opened>
+						{#if ringOutlines[ring.key]}
+							<div class="row app">
+								<RingControls
+									outline={ringOutlines[ring.key]}
+									label={ring.label}
+									titanDir={titanDirOf(ring)}
+									name={ringName}
+									implant={ring.implant ? (image) => implantRings(ring, image) : null}
+									poke={(words) => pokeRings(ring, words)}
+								/>
+							</div>
+						{/if}
+					</Outline>
+					<Outline
+						id="pdp7-ring-{ring.key}-tree"
+						title="Tree"
+						hint="The same words as an outline, read as RSPPIX reads them: rings, their elements by name, each element's words. Arrows move and open, Space opens or closes, Enter picks."
+						opened
+						bind:open={ringTreeOpen[ring.key]}
+					>
+						{#if ringOutlines[ring.key]}
+							<RingTree outline={ringOutlines[ring.key]} name={ringName} focus={ringFocus} hoverAt={ringHover} onHover={(a) => (ringHover = a ?? -1)} />
+						{/if}
+					</Outline>
 					<Outline id="pdp7-ring-{ring.key}-3d" title="3D" hint="Drag to turn, shift-drag to pan, wheel to zoom; click a word to pick it here, in the tree and in memory" opened bind:open={ring3dOpen[ring.key]}>
 						<div class="row app">
 							<RingView
@@ -4567,26 +4646,6 @@
 								onkeydown={(e) => gripKey(e, () => ringsHeight, ringsSet, 20)}
 							></button>
 						</div>
-					</Outline>
-					<Outline
-						id="pdp7-ring-{ring.key}-tree"
-						title="Tree"
-						hint="The same words as an outline, read as RSPPIX reads them: rings, their elements by name, each element's words. Arrows move and open, Space opens or closes, Enter picks."
-						opened
-						bind:open={ringTreeOpen[ring.key]}
-					>
-						{#key `${programId}:${ring.key}`}
-							<RingTree
-								image={ringShots[ring.key]?.image ?? null}
-								roots={ringShots[ring.key]?.roots ?? []}
-								storeKey="{programId}:{ring.key}"
-								name={ringName}
-								focus={ringFocus}
-								hoverAt={ringHover}
-								onFocus={(a, how) => pickRing(a, how)}
-								onHover={(a) => (ringHover = a ?? -1)}
-							/>
-						{/key}
 					</Outline>
 				</Outline>
 			{/each}

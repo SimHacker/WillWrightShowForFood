@@ -1,139 +1,71 @@
 <script>
-	import { tick, untrack } from 'svelte';
-	import { RspGraph, explainWord, outlineRows, pathTo } from '@wwsff/pixie';
+	import { tick } from 'svelte';
 	/**
 	 * The ring outliner: a ring area read as RSPPIX reads it, as rows (outlineRows in
-	 * @wwsff/pixie). It starts all open, each structure where it is first met. What the person
-	 * opens and closes is an overlay kept by path in this browser, per program and ring area;
+	 * @wwsff/pixie), drawn from a RingOutline the ring's controls share. It starts all open,
+	 * each structure where it is first met. What the person opens and closes is kept by path;
 	 * a path that goes away stays as a ghost until the person forgets it, and comes back live.
 	 * One word is picked across the outline, the 3D view and memory, and one is pointed at.
 	 * Keys: arrows move and open, Home and End, Page Up and Down, Space opens or closes,
-	 * Enter picks, Delete forgets a ghost.
+	 * Shift+Space opens or closes everything under, Enter picks, Delete forgets a ghost,
+	 * Alt+Left and Alt+Right go back and forward.
 	 */
 	/** @typedef {import('@wwsff/pixie').OutlineRow} OutlineRow */
-	/** @typedef {import('@wwsff/pixie').Overlay} Overlay */
-	/** @type {{ image?: any, roots?: import('@wwsff/pixie').OutlineRoot[], storeKey: string, name?: (addr: number) => string, focus?: number, hoverAt?: number, onFocus?: (addr: number, how: 'click' | 'key') => void, onHover?: (addr: number | null) => void }} */
-	let { image = null, roots = [], storeKey, name = () => '', focus = -1, hoverAt = -1, onFocus, onHover } = $props();
+	/** @type {{ outline: import('./ring-outline.svelte.js').RingOutline, name?: (addr: number) => string, focus?: number, hoverAt?: number, onHover?: (addr: number | null) => void }} */
+	let { outline, name = () => '', focus = -1, hoverAt = -1, onHover } = $props();
 	const uid = $props.id();
 
-	const KEY = () => `pixie-outline:${storeKey}`;
-	/** @returns {Overlay} */
-	function load() {
-		try {
-			return JSON.parse(globalThis.localStorage?.getItem(KEY()) ?? '{}') ?? {};
-		} catch {
-			return {};
-		}
-	}
-	/** @type {Overlay} */
-	let overlay = $state.raw(untrack(load));
-	/** @param {Overlay} next */
-	function keep(next) {
-		overlay = next;
-		try {
-			globalThis.localStorage?.setItem(KEY(), JSON.stringify(next));
-		} catch {
-			/* Storage full or forbidden: the overlay lasts this page. */
-		}
-	}
-
-	const graph = $derived(image ? new RspGraph(image) : null);
-	const rows = $derived(graph ? outlineRows(graph, roots, overlay) : []);
-	let sel = $state('');
-	const selIndex = $derived(Math.max(0, rows.findIndex((r) => r.path === sel)));
-	const current = $derived(rows[selIndex] ?? null);
 	/** @type {HTMLElement | null} */
 	let listEl = $state(null);
 
-	/** @param {OutlineRow} row @param {boolean} open */
-	function setOpen(row, open) {
-		if (!row.expandable || row.open === open) return;
-		const was = overlay[row.path];
-		keep({ ...overlay, [row.path]: { open, label: row.ghost ? (was?.label ?? row.title) : row.title, addr: row.ghost ? (was?.addr ?? row.addr) : row.addr, at: row.ghost ? (was?.at ?? Date.now()) : Date.now() } });
-	}
-	/** A ghost and everything kept under it, gone for good. @param {OutlineRow} row */
-	function forget(row) {
-		const next = { ...overlay };
-		for (const p of Object.keys(next)) if (p === row.path || p.startsWith(`${row.path}/`)) delete next[p];
-		keep(next);
-	}
-	/** @param {number} i @param {'click' | 'key'} how */
-	function goTo(i, how = 'key') {
-		const row = rows[Math.max(0, Math.min(rows.length - 1, i))];
-		if (!row) return;
-		sel = row.path;
-		if (row.addr >= 0 && !row.ghost) onFocus?.(row.addr, how);
-		reveal();
-	}
-	function reveal() {
+	// Wherever the selection goes, from a key, a button or another view, it is scrolled to.
+	$effect(() => {
+		void outline.sel;
 		tick().then(() => listEl?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }));
-	}
+	});
+
 	/** @param {KeyboardEvent} e */
 	function key(e) {
-		const row = current;
+		const row = outline.current;
 		if (!row) return;
-		const i = selIndex;
-		const parent = () => rows.findLastIndex((r, k) => k < i && r.depth < row.depth);
+		const i = outline.selIndex;
+		/** @type {Record<string, () => unknown>} */
 		const moves = {
-			ArrowDown: () => goTo(i + 1),
-			ArrowUp: () => goTo(i - 1),
-			Home: () => goTo(0),
-			End: () => goTo(rows.length - 1),
-			PageDown: () => goTo(i + 15),
-			PageUp: () => goTo(i - 15),
-			ArrowRight: () => (row.expandable && !row.open ? setOpen(row, true) : row.open ? goTo(i + 1) : undefined),
-			ArrowLeft: () => (row.open ? setOpen(row, false) : parent() >= 0 ? goTo(parent()) : undefined),
-			' ': () => setOpen(row, !row.open),
-			Enter: () => goTo(i, 'click'),
-			Delete: () => row.ghost && forget(row),
-			Backspace: () => row.ghost && forget(row)
+			ArrowDown: () => outline.go(i + 1),
+			ArrowUp: () => outline.go(i - 1),
+			Home: () => outline.go(0),
+			End: () => outline.go(outline.rows.length - 1),
+			PageDown: () => outline.go(i + 15),
+			PageUp: () => outline.go(i - 15),
+			ArrowRight: () => (e.altKey ? outline.move('forward') : row.expandable && !row.open ? outline.setOpen(row, true) : row.open ? outline.go(i + 1) : undefined),
+			ArrowLeft: () => (e.altKey ? outline.move('back') : row.open ? outline.setOpen(row, false) : outline.move('out')),
+			' ': () => (e.shiftKey ? outline.setAll(row, !row.open) : outline.setOpen(row, !row.open)),
+			Enter: () => outline.go(i, 'click'),
+			Delete: () => row.ghost && outline.forget(row),
+			Backspace: () => row.ghost && outline.forget(row)
 		};
-		const act = moves[/** @type {keyof typeof moves} */ (e.key)];
+		const act = moves[e.key];
 		if (!act) return;
 		e.preventDefault();
 		act();
 	}
 
-	// Picked in another view: find its row, opening the way to it if it is closed off.
-	$effect(() => {
-		const want = focus;
-		const g = graph;
-		if (want < 0 || !g) return;
-		untrack(() => {
-			if (current?.addr === want) return;
-			let row = rows.find((r) => r.addr === want && !r.ghost);
-			if (!row) {
-				const path = pathTo(g, roots, want);
-				if (!path) return;
-				const next = { ...overlay };
-				for (const p of path.slice(0, -1)) {
-					const r = rows.find((x) => x.path === p);
-					if (!r?.open) next[p] = { open: true, label: r?.title ?? p, addr: r?.addr ?? -1, at: Date.now() };
-				}
-				keep(next);
-				sel = path.at(-1) ?? '';
-			} else sel = row.path;
-			reveal();
-		});
-	});
-
 	const o = (/** @type {number} */ n, w = 5) => n.toString(8).padStart(w, '0');
-	const explain = $derived(current && graph && !current.ghost && current.addr >= 0 ? explainWord(graph, current.addr) : []);
 </script>
 
 <div class="ring-tree">
-	{#if rows.length}
+	{#if outline.rows.length}
 		<div
 			class="rows"
 			role="tree"
 			tabindex="0"
 			aria-label="Ring structure, as an outline"
-			aria-activedescendant={current ? `${uid}-${selIndex}` : undefined}
+			aria-activedescendant={outline.current ? `${uid}-${outline.selIndex}` : undefined}
 			bind:this={listEl}
 			onkeydown={key}
 			onpointerleave={() => onHover?.(null)}
 		>
-			{#each rows as row, i (row.path)}
+			{#each outline.rows as row, i (row.path)}
 				<!-- The tree holds the keyboard focus and moves through rows with aria-activedescendant. -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<div
@@ -143,12 +75,12 @@
 					aria-label="{row.title}, {row.note}"
 					aria-level={row.depth + 1}
 					aria-expanded={row.expandable ? row.open : undefined}
-					aria-selected={i === selIndex}
+					aria-selected={i === outline.selIndex}
 					class={['row', row.kind, { ghost: row.ghost, picked: row.addr >= 0 && row.addr === focus, hovered: row.addr >= 0 && row.addr === hoverAt }]}
 					style:padding-left="{row.depth * 1.1}em"
 					onpointerenter={() => onHover?.(row.addr >= 0 && !row.ghost ? row.addr : null)}
-					onclick={() => goTo(i, 'click')}
-					ondblclick={() => setOpen(row, !row.open)}
+					onclick={() => outline.go(i, 'click')}
+					ondblclick={() => outline.setOpen(row, !row.open)}
 				>
 					{#if row.expandable}
 						<button
@@ -158,8 +90,9 @@
 							aria-label="{row.open ? 'Close' : 'Open'} {row.title}"
 							onclick={(e) => {
 								e.stopPropagation();
-								sel = row.path;
-								setOpen(row, !row.open);
+								outline.sel = row.path;
+								if (e.shiftKey) outline.setAll(row, !row.open);
+								else outline.setOpen(row, !row.open);
 							}}>{row.open ? '▾' : '▸'}</button
 						>
 					{:else}
@@ -178,7 +111,7 @@
 							title="Forget this ghost and what was kept under it"
 							onclick={(e) => {
 								e.stopPropagation();
-								forget(row);
+								outline.forget(row);
 							}}>×</button
 						>
 					{/if}
@@ -186,11 +119,11 @@
 			{/each}
 		</div>
 		<div class="inspect" aria-live="polite">
-			{#if current?.ghost}
-				<p>{current.title}: {current.note}. Kept because you opened or closed something here; it comes back when the structure does. × or Delete forgets it.</p>
-			{:else if current}
-				<p><b>{current.title}</b> <span class="note">{current.note}</span></p>
-				{#each explain as line, k (k)}<p>{line}</p>{/each}
+			{#if outline.current?.ghost}
+				<p>{outline.current.title}: {outline.current.note}. Kept because you opened or closed something here; it comes back when the structure does. × or Delete forgets it.</p>
+			{:else if outline.current}
+				<p><b>{outline.current.title}</b> <span class="note">{outline.current.note}</span></p>
+				{#each outline.explain as line, k (k)}<p>{line}</p>{/each}
 			{/if}
 		</div>
 	{:else}

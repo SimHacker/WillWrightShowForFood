@@ -586,7 +586,24 @@ above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/t
 - One word is picked across the 3D view, the Tree and memory, and one is pointed at. A click in
   any of them picks it in the others; memory follows a pointer into the ring area.
 
+- Controls sit above the Tree and the 3D view and work on the same picked word
+  ([`RingControls.svelte`](../../apps/ties/src/lib/RingControls.svelte), sharing
+  [`ring-outline.svelte.js`](../../apps/ties/src/lib/ring-outline.svelte.js) with the Tree). A
+  compass moves as an adventure game does: Up and Down along a level, Left out, Right in, Top,
+  Bottom, Back and Forward, each dim where there is nowhere to go, arrow keys on it too.
+- The outline goes out as YAML that reads as the Tree does
+  ([`outline-yaml.ts`](../pixie/src/outline-yaml.ts)): rows nested as indented, each word as
+  `address word` in octal with the row's title and note as its comment, then `rest:` (the words
+  not shown) and `view:` (the rows opened or closed). Importing it gives back exactly the area
+  and the view. One row and what is under it goes out the same way; pasted back, its words go
+  to their addresses, so a person can edit words in a text editor. Words YAML, JSON and PIX too.
+- Send to Titan keeps the area's PIX stream by name on tiny-titan's `/browser` mount
+  (`rings/<program>/<ring>/<name>.pix`), where device 24 will find it; Load from Titan implants
+  it back. The server is [below](#a-real-server).
+
 Not yet:
+- An editor for the picked word, in the Tree and the 3D view.
+- Device 24 mounted in the browser pages, so Forth reads the same Titan files.
 - Many views rooted at different nodes.
 - Pinning an object rather than a path.
 - YAML export of an overlay.

@@ -5,6 +5,7 @@ import test from "node:test";
 import type { RingImage } from "./image.js";
 import { explainWord, outlineRows, pathTo } from "./outline.js";
 import type { Overlay } from "./outline.js";
+import { isRingsYaml, outlineYaml, readRingsYaml } from "./outline-yaml.js";
 import { RspGraph, rspKind, rspScene } from "./rsp.js";
 import { DEFAULT_CAMERA, drawList, pick } from "./view.js";
 
@@ -134,4 +135,37 @@ test("a word picked elsewhere is found in the outline, and every word explains i
 	const path = pathTo(g, roots, hello)!;
 	assert.equal(path.at(-1), "r:RSAVINS/e:HELLO");
 	assert.match(explainWord(g, g.resolve(image.savins)!).join(" "), /RINGSTART/);
+});
+
+test("YAML: the outline as shown, with its comments, and read back word for word", () => {
+	const g = new RspGraph(image);
+	const overlay: Overlay = { "r:RSAVINS/e:SQUARE": { open: false, label: "“SQUARE”", addr: 0, at: 0 } };
+	const rows = outlineRows(g, roots, overlay);
+	const text = outlineYaml(g, rows, { label: "Forth ring space", roots, overlay });
+	assert.ok(isRingsYaml(text));
+	assert.match(text, /^ {2}- RSAVINS 15500 155574: {2}# → 15500 ring of 5: HEX TRIANGLE SQUARE HELLO WORLD$/m);
+	assert.match(text, /- “HELLO” \d{5} \d{6}:/);
+	assert.match(text, /# ‘H’ — character 310/);
+	assert.match(text, /“SQUARE” \d{5} \d{6} {2}# .*\(closed\)/);
+	const back = readRingsYaml(text);
+	assert.equal(back.missing, 0);
+	assert.deepEqual(back.conflicts, []);
+	assert.deepEqual(back.image!.words, image.words);
+	assert.equal(back.image!.beg, image.beg);
+	assert.equal(back.image!.savins, image.savins);
+	assert.equal(back.overlay["r:RSAVINS/e:SQUARE"]!.open, false);
+
+	const hello = rows.find((r) => r.title === "“HELLO”" && r.kind === "element")!;
+	const piece = readRingsYaml(outlineYaml(g, rows, { from: hello.path }));
+	assert.equal(piece.kind, "words");
+	assert.equal(piece.image, null);
+	assert.ok(piece.words.size >= 6);
+	for (const [a, w] of piece.words) assert.equal(w, image.words[a - image.beg]);
+});
+
+test("YAML: the whole SYMELEC house goes out and comes back exactly", () => {
+	const g = new RspGraph(house);
+	const hroots = [{ name: "SAVINS", word: house.savins }];
+	const back = readRingsYaml(outlineYaml(g, outlineRows(g, hroots), { roots: hroots }));
+	assert.deepEqual(back.image!.words, house.words);
 });
