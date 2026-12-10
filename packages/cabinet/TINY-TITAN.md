@@ -562,13 +562,35 @@ should not destroy. we should be robust first."
   that is half-linked mid-insert, and a ring thousands long, paged rather than all drawn. Each
   shows as what it is. None of them is an error that blanks the view.
 
-The first cut breaks all but the reading rules. It builds the whole tree from one walk, keys
-rows by address, and keeps its open rows in component state. The scene walk itself is suspect
-too: it follows cdr as the next cell and treats car pointers as sub-structure. A drawn SYMELEC
-house reads as 223 lists and 0 rings, which suggests the walk unfolds RSPPIX's rings, which go
-round by car, into descending staircases. The 3D view shares that walk. Check it against
-RSPPIX's `RCAR`, `RCDR` and the 1972 garbage collector's mark phase before building the overlay
-on it.
+**Read as RSPPIX reads.** The first walk, `ringToScene`, read rings as two-word cons cells, the
+way `RingBuilder` builds them. RSPPIX does not. In the 1972 code (`RCDR`, `RCAR` and the garbage
+collector's mark phase, `RGNTR` to `RGBRTN`), a name is a cursor on a word: CAR follows that
+word's pointer, CDR moves to the next word, nonitems forward, NIL ends the run, and block data
+ends it too. A ring is a cycle of CAR pointers whose head has RINGSTART (040000), set by
+`RNULLR`. An element's atname is RINGSTART without JMS, pointing to its printname list, whose
+first word points back. Under the cons reading, a drawn SYMELEC house came out as 223 lists and
+0 rings. [`rsp.ts`](../pixie/src/rsp.ts) reads it the RSPPIX way. Its tests run on a ring area
+Forth's RSPPIX built ([`fixtures/forth-rings.json`](../pixie/fixtures/forth-rings.json)), where
+the ring reads HEX TRIANGLE SQUARE HELLO WORLD, as `RSAVINS .RING` prints it. Files built with
+`RingBuilder` are in the cons format, which neither SYMELEC nor Forth would build.
+
+**Built, December 2026.** The 3D view and the counts use `rspScene`. The Tree is the overlay
+above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/ties/src/lib/RingTree.svelte)):
+- It starts all open, each structure where it is first met. A pointer back up the path, or to
+  something shown above, starts closed and says so.
+- Your opens and closes are kept by path in this browser, per program and ring area. A path that
+  goes away stays as a ghost until you forget it.
+- Elements are named by their printnames, and runs of characters read as text.
+- An inspector under the rows explains the picked word bit by bit.
+- The keyboard works as a treeview: arrows, Home, End, Page Up and Down, Space, Enter, Delete.
+- One word is picked across the 3D view, the Tree and memory, and one is pointed at. A click in
+  any of them picks it in the others; memory follows a pointer into the ring area.
+
+Not yet:
+- Many views rooted at different nodes.
+- Pinning an object rather than a path.
+- YAML export of an overlay.
+- The SYMELEC drawing layer.
 
 **Editing comes second.** Read-only first. Then edits as ring operations: rename a printname,
 insert or delete an element, move a subpicture to another parent. An edit goes into the running

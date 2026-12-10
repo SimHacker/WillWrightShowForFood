@@ -36,6 +36,8 @@ export type Mark =
 			label: string;
 			hot: boolean;
 			root: boolean;
+			/** Picked (shown in every view) or pointed at (in any view). */
+			mark?: "focus" | "hover";
 	  };
 
 type Projected = { x: number; y: number; z: number; s: number };
@@ -64,7 +66,14 @@ export function project(scene: Scene, cam: Camera, width: number, height: number
 }
 
 /** Back to front, so nearer cells cover farther ones. */
-export function drawList(scene: Scene, cam: Camera, width: number, height: number, hot: Set<number> = new Set()): Mark[] {
+export function drawList(
+	scene: Scene,
+	cam: Camera,
+	width: number,
+	height: number,
+	hot: Set<number> = new Set(),
+	marked: { focus?: number; hover?: number } = {},
+): Mark[] {
 	const p = project(scene, cam, width, height);
 	const at = new Map(scene.nodes.map((n) => [n.addr, n]));
 	const out: Mark[] = [];
@@ -100,6 +109,7 @@ export function drawList(scene: Scene, cam: Camera, width: number, height: numbe
 			label: n.label,
 			hot: hot.has(n.addr),
 			root: n.addr === scene.root,
+			...(n.addr === marked.focus ? { mark: "focus" as const } : n.addr === marked.hover ? { mark: "hover" as const } : {}),
 		});
 	}
 	return out.sort((a, b) => b.depth - a.depth);
@@ -144,6 +154,8 @@ export const PALETTE = {
 	outside: "#757575",
 	hot: "#ffffff",
 	root: "#ffd54f",
+	focus: "#ff9800",
+	hover: "#ffffff",
 	text: "#e0f2f1",
 } as const;
 
@@ -171,6 +183,14 @@ export function paint(pen: Pen, marks: Mark[], far: number): void {
 		} else {
 			pen.strokeStyle = colour;
 			pen.lineWidth = Math.max(1, Math.min(2.5, m.r / 4));
+			pen.stroke();
+		}
+		if (m.mark) {
+			pen.globalAlpha = 1;
+			pen.strokeStyle = PALETTE[m.mark];
+			pen.lineWidth = m.mark === "focus" ? 3 : 2;
+			pen.beginPath();
+			pen.arc(m.x, m.y, m.r + (m.mark === "focus" ? 6 : 4), 0, Math.PI * 2);
 			pen.stroke();
 		}
 		if (m.root) {

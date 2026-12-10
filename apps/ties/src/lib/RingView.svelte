@@ -2,7 +2,7 @@
 	// The PIXIE ring structure in 3D: live from the running PDP-7's core, or loaded from a
 	// file (YAML, JSON, or the binary transfer stream). PIX, YAML and JSON save what's shown;
 	// LOAD puts a file into the machine's core when the program can take one, else shows it. Drag to turn, wheel to zoom, point at
-	// a cell to read it, click to open it in the memory panel.
+	// a cell to read it, click to pick it: the outline and the memory panel go to it too.
 	import { onMount } from 'svelte';
 	import { DEFAULT_CAMERA, changedCells, drawList, encodeTransfer, packWords, paint, pick, readRings, ringToScene } from '@wwsff/pixie';
 
@@ -10,9 +10,12 @@
 	 * capture() photographs core: { image, roots } or { error }. implant(image) puts a ring
 	 * image into core, or is null if the program can't take one. name(addr) gives a symbol.
 	 * hear(scene) plays what is shown back as music, or is absent where there is no music.
-	 * @type {{ capture: (() => any) | null, implant?: ((image: any) => any) | null, hear?: ((scene: any) => void) | null, name?: (addr: number) => string, onOpen?: (addr: number) => void, height?: number }}
+	 * toScene(image, roots) lays the image out; rspScene reads it as RSPPIX does. focus is the
+	 * word picked in any view, hoverAt the one pointed at in another; onHover and onPick say
+	 * what is pointed at and clicked here.
+	 * @type {{ capture: (() => any) | null, implant?: ((image: any) => any) | null, hear?: ((scene: any) => void) | null, name?: (addr: number) => string, toScene?: (image: any, roots: number[]) => any, focus?: number, hoverAt?: number, onHover?: (addr: number | null) => void, onPick?: (addr: number) => void, height?: number }}
 	 */
-	let { capture, implant = null, hear = null, name = () => '', onOpen, height = 260 } = $props();
+	let { capture, implant = null, hear = null, name = () => '', toScene = ringToScene, focus = -1, hoverAt = -1, onHover, onPick, height = 260 } = $props();
 
 	let canvas = $state(null);
 	let width = $state(400);
@@ -48,7 +51,7 @@
 			const roots = shot.roots.join(' ');
 			if (!scene || hot.size || roots !== lastRoots || img.beg !== last?.beg || img.words.length !== last?.words.length) {
 				lastRoots = roots;
-				scene = ringToScene(img, shot.roots);
+				scene = toScene(img, shot.roots);
 				// Turn about the root's ring, the structure's front door.
 				const root = scene.chains.find((c) => c.cells.includes(scene.root));
 				cam.target = root ? [...root.center] : [0, 0, 0];
@@ -74,7 +77,7 @@
 		if (!scene) return;
 		const [px0, py0] = cam.pan ?? [0, 0];
 		const view = { ...cam, pan: [px0, py0 - h * ROOT_UP] };
-		marks = drawList(scene, view, width, h, hot);
+		marks = drawList(scene, view, width, h, hot, { focus, hover: hover?.addr ?? hoverAt });
 		paint(pen, marks, cam.distance * SCALE * 2 + scene.radius);
 	}
 
@@ -90,7 +93,7 @@
 		return () => cancelAnimationFrame(raf);
 	});
 
-	let dragging = false;
+	let dragging = $state(false);
 	let panning = false;
 	// Shift-drag: slide the picture across the screen, pixel for pixel. Turning is unchanged.
 	function pan(dx, dy) {
@@ -128,12 +131,21 @@
 			py = e.clientY;
 		}
 		const addr = pick(marks, e.clientX - r.left, e.clientY - r.top);
-		hover = addr === null ? null : scene?.nodes.find((n) => n.addr === addr) ?? null;
+		if (addr !== (hover?.addr ?? null)) {
+			hover = addr === null ? null : (scene?.nodes.find((n) => n.addr === addr) ?? null);
+			onHover?.(hover ? hover.addr : null);
+		}
 	}
 	function up() {
 		dragging = false;
-		if (!moved && hover && onOpen) onOpen(hover.addr);
+		if (!moved && hover) onPick?.(hover.addr);
 	}
+	function leave() {
+		if (hover) onHover?.(null);
+		hover = null;
+	}
+	// The readout: what the pointer is on, else what is picked, else the note.
+	const shown = $derived(hover ?? (focus >= 0 ? (scene?.nodes.find((n) => n.addr === focus) ?? null) : null));
 	function wheel(e) {
 		e.preventDefault();
 		cam.distance = Math.max(0.3, Math.min(8, cam.distance * Math.exp(e.deltaY * 0.001)));
@@ -223,16 +235,17 @@
 		<button type="button" class="chip" title="Save what's shown as JSON (.json), words in octal" onclick={() => save('json')}>&gt;JSON</button>
 		{#if hear}<button type="button" class="chip" aria-label="Hear the rings" title="Hear it: the whole structure played back from the root, a tone a cell, climbing along each chain, a bell a letter, a tom where a ring closes; then said. The dance plays each new drawing this way by itself." onclick={hearIt}>♪</button>{/if}
 		{#if source !== 'live'}<button type="button" class="chip" title="Back to the running machine's rings" onclick={() => ((source = 'live'), (scene = null), (last = null))}>LIVE</button>{/if}
-		<span class="mem-hint">{#if hover}{o(hover.addr)}{name(hover.addr) ? ` ${name(hover.addr)}` : ''} {hover.kind} {o(hover.word)}{#if hover.cdrWord !== undefined} . {o(hover.cdrWord)}{/if}{hover.label ? ` ${hover.label}` : ''}{:else}{note}{/if}</span>
+		<span class="mem-hint">{#if shown}{hover ? '' : 'picked '}{o(shown.addr)}{name(shown.addr) ? ` ${name(shown.addr)}` : ''} {o(shown.word)}{#if shown.cdrWord !== undefined} . {o(shown.cdrWord)}{/if}{shown.label ? ` ${shown.label}` : ''}{:else}{note}{/if}</span>
 	</div>
 	<canvas
 		bind:this={canvas}
 		style:height="{height}px"
-		aria-label="Ring structure in 3D. Drag to turn about the root, shift-drag to pan, wheel to zoom, double-click to go back to the start, click a cell to open it in memory."
+		style:cursor={dragging ? 'grabbing' : hover ? 'pointer' : 'default'}
+		aria-label="Ring structure in 3D. Drag to turn about the root, shift-drag to pan, wheel to zoom, double-click to go back to the start, click a cell to pick it in the outline and memory."
 		onpointerdown={down}
 		onpointermove={move}
 		onpointerup={up}
-		onpointerleave={() => (hover = null)}
+		onpointerleave={leave}
 		onwheel={wheel}
 		ondblclick={home}
 	></canvas>
@@ -243,7 +256,6 @@
 		display: block;
 		width: 100%;
 		touch-action: none;
-		cursor: grab;
 		background: #000;
 	}
 	.mem-bar {

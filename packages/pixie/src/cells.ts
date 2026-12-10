@@ -23,6 +23,12 @@ import {
  * Status: interpreted from the listing, self-consistent under test.
  * The serve-back rung — 1972 SYMELEC walking a structure this module
  * built — is the referee that promotes it to verified.
+ *
+ * Known not to match RSPPIX (December 2026): RSPPIX is cdr-coded. CDR
+ * is the next word, and a pointer in the second word is the next item,
+ * not the rest of the list. A real ring area, read from Forth's RSPPIX,
+ * is in fixtures/forth-rings.json and read by rsp.ts. Structures built
+ * here are not what SYMELEC or Forth would build.
  */
 
 /** Follow nonitem forwarding the way CAR 7 does. */

@@ -27,8 +27,12 @@ export {
 	unpackWords,
 } from "./image.js";
 export { changedCells, readRings, ringToScene } from "./scene.js";
-export { ringStats, ringTree } from "./tree.js";
-export type { RingStats, RingTreeNode } from "./tree.js";
+export { ringStats } from "./tree.js";
+export type { RingStats } from "./tree.js";
+export { charOfWord, MARK, RINGSTART, RspGraph, rspKind, rspScene } from "./rsp.js";
+export type { Ring, RspKind, RspWord, Run, RunEnd } from "./rsp.js";
+export { explainWord, outlineRows, pathTo } from "./outline.js";
+export type { OutlineRoot, OutlineRow, Overlay, OverlayEntry, RowKind } from "./outline.js";
 export { changedNodes, LISTEN_DEFAULTS, ringPhrase, sayPhrase } from "./listen.js";
 export type { ListenLimits, RingPhrase, RingTone, ToneKind } from "./listen.js";
 export type { Chain, ChainKind, EdgeKind, NodeKind, Scene, SceneEdge, SceneNode, Vec3 } from "./scene.js";

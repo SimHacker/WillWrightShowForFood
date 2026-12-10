@@ -207,7 +207,7 @@ export function ringToScene(image: RingImage, roots: number[] = [image.savins]):
  * A tidy tree over chains: siblings side by side in x, levels down in y,
  * lists running away in z, rings as circles lying in the xz plane.
  */
-function layout(chains: Chain[], nodes: Map<number, SceneNode>): number {
+export function layout(chains: Chain[], nodes: Map<number, SceneNode>): number {
 	const kids: number[][] = chains.map(() => []);
 	for (const c of chains) if (c.parent >= 0) kids[c.parent]!.push(c.id);
 	for (const c of chains) c.radius = c.kind === "ring" ? Math.max(S, (c.cells.length * S) / (2 * Math.PI)) : S / 2;

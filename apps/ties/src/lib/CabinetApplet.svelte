@@ -49,7 +49,7 @@
 		ByteShelf,
 		openOpfsShelf
 	} from '@wwsff/cabinet';
-	import { changedNodes, implant, ringPhrase, ringStats, ringToScene, ringTree, sayPhrase } from '@wwsff/pixie';
+	import { changedNodes, implant, ringPhrase, ringStats, rspScene, sayPhrase } from '@wwsff/pixie';
 	import { PROGRAMS, DEFAULT_PROGRAM } from './cabinet-programs.js';
 	import { useApplets } from './applets.svelte.js';
 	import RingView from './RingView.svelte';
@@ -426,7 +426,7 @@
 				continue;
 			}
 			if (heard.last === heard.settled || ms - heard.changedAt < (listen.quiet ?? 700)) continue;
-			const scene = ringToScene(img, shot.roots);
+			const scene = rspScene(img, shot.roots);
 			const phrase = ringPhrase(scene, changedNodes(scene, heard.settled), { most: listen.most ?? 48 });
 			heard.settled = img;
 			if (phrase.tones.length) dance.flourish(phrase.tones, listen.say === false ? '' : sayPhrase(phrase));
@@ -1723,8 +1723,8 @@
 		return implant(image, (a) => cpu.read(a), (a, w) => cpu.write(a, w), cells);
 	}
 	/**
-	 * What each ring holds, a few times a second while the panel is open: the scene the tree
-	 * outlines and the counts the rows show. Rebuilt only when a ring's words change.
+	 * What each ring holds, a few times a second while the panel is open: the image the outline
+	 * reads and the counts the table shows. Rebuilt only when a ring's words change.
 	 */
 	let ringShots = $state.raw({});
 	function refreshRingShots() {
@@ -1733,10 +1733,11 @@
 			const shot = captureRings(ring);
 			const was = ringShots[ring.key];
 			if (!shot.image) next[ring.key] = { error: shot.error };
-			else if (was?.image && sameRing(was.image, shot.image) && was.roots === shot.roots.join(' ')) next[ring.key] = was;
+			else if (was?.image && sameRing(was.image, shot.image) && was.rootsKey === shot.roots.join(' ')) next[ring.key] = was;
 			else {
-				const scene = ringToScene(shot.image, shot.roots);
-				next[ring.key] = { image: shot.image, roots: shot.roots.join(' '), tree: ringTree(scene), stats: ringStats(scene) };
+				const names = ring.roots.split(/[\s,]+/).filter(Boolean);
+				const roots = shot.roots.map((word, i) => ({ name: names[i] ?? `root ${i + 1}`, word }));
+				next[ring.key] = { image: shot.image, roots, rootsKey: shot.roots.join(' '), stats: ringStats(rspScene(shot.image, shot.roots)) };
 			}
 		}
 		if (Object.keys(next).some((k) => next[k] !== ringShots[k]) || Object.keys(next).length !== Object.keys(ringShots).length) ringShots = next;
@@ -1752,6 +1753,29 @@
 		const shots = ringsCfg.map((r) => ringShots[r.key]?.stats).filter(Boolean);
 		return { rings: ringsCfg.length, cells: shots.reduce((s, x) => s + x.cells, 0), words: shots.reduce((s, x) => s + x.words, 0), chains: shots.reduce((s, x) => s + x.rings + x.lists, 0) };
 	});
+	/**
+	 * One word picked across the rings' 3D views, their outlines and memory, and one pointed at.
+	 * A click opens memory there; moving through the outline by key follows in memory if open.
+	 */
+	let ringFocus = $state(-1);
+	let ringHover = $state(-1);
+	function pickRing(addr, how = 'click') {
+		ringFocus = addr;
+		if (how === 'click') openMemAt(addr);
+		else if (memOpen) {
+			memFollow = false;
+			memGo(addr);
+		}
+	}
+	// Picked in memory (a click on a word follows its pointer): the rings follow if it is theirs.
+	$effect(() => {
+		const a = memFocus;
+		if (a < 0 || a === untrack(() => ringFocus)) return;
+		const shots = untrack(() => ringShots);
+		if (Object.values(shots).some((s) => s.image && a >= s.image.beg && a < s.image.end)) ringFocus = a;
+	});
+	// A word's own label, if it has one: nearest-label offsets say nothing inside a ring area.
+	const ringName = (a) => byAddr.get(a)?.[0] ?? '';
 	const ringSummary = (s) => (s ? `${s.cells} cells, ${s.rings} rings, ${s.lists} lists, ${s.names} names; ${oct(s.reached, 0)} of ${oct(s.words, 0)} words reached` : '');
 
 	function ttyConfigFor(p) {
@@ -3256,6 +3280,8 @@
 		ringsCfg = ringsConfigFor(next);
 		ringHeard = {};
 		ringShots = {};
+		ringFocus = -1;
+		ringHover = -1;
 		memView = memViewFor(next);
 		memFollow = true;
 		memShownBase = -1;
@@ -4518,15 +4544,19 @@
 			</div>
 			{#each ringsCfg as ring, i (ring.key)}
 				<Outline id="pdp7-ring-{ring.key}" title={ring.label} hint="{ring.beg} to {ring.end}, from {ring.roots}" summary={ringSummary(ringShots[ring.key]?.stats)} opened={i === 0} bind:open={ringNodeOpen[ring.key]}>
-					<Outline id="pdp7-ring-{ring.key}-3d" title="3D" hint="Drag to turn, shift-drag to pan, wheel to zoom, click a cell to open it in memory" opened bind:open={ring3dOpen[ring.key]}>
+					<Outline id="pdp7-ring-{ring.key}-3d" title="3D" hint="Drag to turn, shift-drag to pan, wheel to zoom; click a word to pick it here, in the tree and in memory" opened bind:open={ring3dOpen[ring.key]}>
 						<div class="row app">
 							<RingView
 								capture={() => captureRings(ring)}
 								implant={ring.implant ? (image) => implantRings(ring, image) : null}
 								hear={(scene) => hearRings(ring, scene)}
-								name={symbolic}
+								name={ringName}
+								toScene={rspScene}
+								focus={ringFocus}
+								hoverAt={ringHover}
+								onHover={(a) => (ringHover = a ?? -1)}
+								onPick={(a) => pickRing(a)}
 								height={ringsHeight + (ring.key === ringsGrowKey ? ringsExtra : 0)}
-								onOpen={(a) => openMemAt(a)}
 							/>
 							<button
 								type="button"
@@ -4538,8 +4568,25 @@
 							></button>
 						</div>
 					</Outline>
-					<Outline id="pdp7-ring-{ring.key}-tree" title="Tree" hint="The same structure as an outline: chains, their cells, what each car leads to; click an address to open memory there" bind:open={ringTreeOpen[ring.key]}>
-						<RingTree tree={ringShots[ring.key]?.tree ?? []} name={symbolic} onOpen={(a) => openMemAt(a)} />
+					<Outline
+						id="pdp7-ring-{ring.key}-tree"
+						title="Tree"
+						hint="The same words as an outline, read as RSPPIX reads them: rings, their elements by name, each element's words. Arrows move and open, Space opens or closes, Enter picks."
+						opened
+						bind:open={ringTreeOpen[ring.key]}
+					>
+						{#key `${programId}:${ring.key}`}
+							<RingTree
+								image={ringShots[ring.key]?.image ?? null}
+								roots={ringShots[ring.key]?.roots ?? []}
+								storeKey="{programId}:{ring.key}"
+								name={ringName}
+								focus={ringFocus}
+								hoverAt={ringHover}
+								onFocus={(a, how) => pickRing(a, how)}
+								onHover={(a) => (ringHover = a ?? -1)}
+							/>
+						{/key}
 					</Outline>
 				</Outline>
 			{/each}

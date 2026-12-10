@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+import type { RingImage } from "./image.js";
+import { explainWord, outlineRows, pathTo } from "./outline.js";
+import type { Overlay } from "./outline.js";
+import { RspGraph, rspKind, rspScene } from "./rsp.js";
+import { DEFAULT_CAMERA, drawList, pick } from "./view.js";
+
+// Forth's ring space as the 1972 RSPPIX left it: RINGS, then SQUARE, TRIANGLE and HEX NAMED,
+// then HELLO WORLD SAID. RSAVINS .RING prints HEX TRIANGLE SQUARE HELLO WORLD.
+const fx = JSON.parse(readFileSync(new URL("../fixtures/forth-rings.json", import.meta.url), "utf8"));
+const image: RingImage = {
+	beg: Number.parseInt(fx.beg, 8),
+	end: Number.parseInt(fx.end, 8),
+	savins: Number.parseInt(fx.savins, 8),
+	words: fx.words.map((w: string) => Number.parseInt(w, 8)),
+};
+const roots = [{ name: "RSAVINS", word: image.savins }];
+
+test("RSPPIX words: ring heads, names, atnames, characters, NIL, nonitems", () => {
+	assert.equal(rspKind(0o155574), "ring");
+	assert.equal(rspKind(0o115553), "name");
+	assert.equal(rspKind(0o055566), "atname");
+	assert.equal(rspKind(0o000310), "char");
+	assert.equal(rspKind(0o100000), "nil");
+	assert.equal(rspKind(0o415570), "nonitem");
+	assert.equal(rspKind(0o020003), "block");
+});
+
+test("the ring goes round by CAR, and each member is named by its element's printname", () => {
+	const g = new RspGraph(image);
+	const head = g.resolve(image.savins)!;
+	const r = g.ring(head);
+	assert.ok(r.closed);
+	assert.deepEqual(
+		r.members.map((m) => g.nameAt(m)),
+		["HEX", "TRIANGLE", "SQUARE", "HELLO", "WORLD"],
+	);
+});
+
+test("the scene draws the ring as a ring, with its members' names", () => {
+	const s = rspScene(image, [image.savins]);
+	const ring = s.chains.find((c) => c.kind === "ring" && c.depth === 0)!;
+	assert.equal(ring.cells.length, 6);
+	const labels = ring.cells.map((a) => s.nodes.find((n) => n.addr === a)!.label);
+	assert.deepEqual(labels.slice(1), ["HEX", "TRIANGLE", "SQUARE", "HELLO", "WORLD"]);
+	assert.ok(s.edges.some((e) => e.kind === "close"));
+	assert.ok(s.chains.some((c) => c.text === "HELLO"));
+	assert.equal(new Set(s.nodes.map((n) => n.addr)).size, s.nodes.length);
+});
+
+test("the outline starts all open, each structure once, with the names in it", () => {
+	const g = new RspGraph(image);
+	const rows = outlineRows(g, roots);
+	assert.equal(rows[0]!.title, "RSAVINS");
+	assert.match(rows[0]!.note, /ring of 5: HEX TRIANGLE SQUARE HELLO WORLD/);
+	const elements = rows.filter((r) => r.kind === "element");
+	assert.deepEqual(
+		elements.map((r) => r.title),
+		["“HEX”", "“TRIANGLE”", "“SQUARE”", "“HELLO”", "“WORLD”"],
+	);
+	assert.ok(elements.every((r) => r.open));
+	assert.ok(rows.some((r) => r.kind === "text" && r.title === "“HELLO”"));
+	// The pointer back to an element's top was met above: closed, not unfolded again.
+	const back = rows.find((r) => r.note === "back to this element's top")!;
+	assert.ok(back.repeat && !back.open && back.expandable);
+});
+
+test("the overlay is kept by path: closed stays closed, a gone path is a ghost, and it comes back", () => {
+	const g = new RspGraph(image);
+	const hex = outlineRows(g, roots).find((r) => r.title === "“HEX”")!;
+	assert.equal(hex.path, "r:RSAVINS/e:HEX");
+	const overlay: Overlay = { [hex.path]: { open: false, label: "“HEX”", addr: hex.addr, at: 0 }, "r:RSAVINS/e:GONE/w:1": { open: true, label: "→ somewhere", addr: 0o15555, at: 0 } };
+	const rows = outlineRows(g, roots, overlay);
+	assert.equal(rows.find((r) => r.path === hex.path)!.open, false);
+	const ghosts = rows.filter((r) => r.ghost);
+	assert.deepEqual(
+		ghosts.map((r) => r.path),
+		["r:RSAVINS/e:GONE", "r:RSAVINS/e:GONE/w:1"],
+	);
+	// The ring rebuilt without HEX: its row is a ghost, closed as the person left it.
+	const without = new RspGraph({ ...image, words: image.words.map((w, i) => (image.beg + i === g.ring(g.resolve(image.savins)!).head ? 0o155553 : w)) });
+	const gone = outlineRows(without, roots, overlay).find((r) => r.path === hex.path)!;
+	assert.ok(gone.ghost && !gone.open);
+	assert.equal(outlineRows(g, roots, overlay).find((r) => r.path === hex.path)!.ghost, false);
+});
+
+test("3D: the picked and pointed-at words are marked, and a click finds the word under it", () => {
+	const s = rspScene(image, [image.savins]);
+	const g = new RspGraph(image);
+	const hello = g.ring(g.resolve(image.savins)!).members[3]!;
+	const world = g.ring(g.resolve(image.savins)!).members[4]!;
+	const marks = drawList(s, { ...DEFAULT_CAMERA, scale: 9 }, 600, 400, new Set(), { focus: hello, hover: world });
+	const node = (a: number) => marks.find((m) => m.type === "node" && m.addr === a);
+	const h = node(hello)!;
+	assert.equal(h.type === "node" && h.mark, "focus");
+	assert.equal(h.type === "node" && h.label, "HELLO");
+	const w = node(world)!;
+	assert.equal(w.type === "node" && w.mark, "hover");
+	assert.equal(h.type === "node" ? pick(marks, h.x, h.y) : null, hello);
+});
+
+test("a word picked elsewhere is found in the outline, and every word explains itself", () => {
+	const g = new RspGraph(image);
+	const hello = g.ring(g.resolve(image.savins)!).members[3]!;
+	const path = pathTo(g, roots, hello)!;
+	assert.equal(path.at(-1), "r:RSAVINS/e:HELLO");
+	assert.match(explainWord(g, g.resolve(image.savins)!).join(" "), /RINGSTART/);
+});
