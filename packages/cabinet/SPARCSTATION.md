@@ -774,6 +774,48 @@ GX's known primitives next, as `fill` and `copyWithin`. The rest of the GX only 
 out to use it. Profiles decide all of it: with the interpreter several times faster than an SS2,
 PostScript interpretation in `xnews` may cost more than its pixels.
 
+## Reading NeWS from the inside
+
+Don, 10 December 2026: "you could write partial evaluators that recorded every postscript
+drawing command a NeWS application made. special interpreter for openwin ps interpreter that
+understands its data structures in memory. just like pixie rings! we will also do this for its
+lisp based processes, look into their sexprs and data."
+
+The RINGS panel already reads PIXIE's rings out of a running SYMELEC's core and shows them live,
+with changed cells lit ([TINY-TITAN.md](TINY-TITAN.md#rings-instead-of-json)). Heinz describes a
+ring as like Lisp's conses. The Apple's readers do the same for Applesoft's tokenized program and
+its variables ([TELETYPE-DASHER.md](TELETYPE-DASHER.md#completion-and-help-basic-on-the-apple-)).
+`xnews` and the Lisps on the workstation can get the same treatment. None of this is built.
+
+- **The PostScript memory, read from outside.** A reader that knows `xnews`'s data structures:
+  objects and their types, dictionaries, strings and arrays, each lightweight process with its
+  operand, execution and dictionary stacks, canvases, events and interests. It shows any NeWS
+  process's stacks and dictionaries as live nodes in the outline, including the class trees
+  `class.ps` builds out of dictionaries, without the process knowing. PSIBER showed these
+  objects from inside, in PostScript. The reader shows them from outside, and PSIBER running in
+  the same server is its oracle. The layouts come from Sun's server sources on the private disk
+  ([NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md)), checked against what OpenWindows 3's
+  `xnews` actually does.
+- **Every drawing command, recorded below PostScript.** A slot on the routine each paint
+  operator runs (`fill`, `stroke`, `show`, `imagecanvas` and the rest) records the operator, its
+  operands, the graphics state, the canvas and the process. That's the distillery of
+  [ROADMAP §18](ROADMAP.md#18-neopsiber-the-outline-grows-into-psiber), done inside Sun's own
+  server rather than in Noticias. Captures written in PostScript redefine the operators by name,
+  so they miss bound procedures and other processes. A slot on the machine code misses nothing.
+  The record gives every NeWS application a display list, and gives programs on the real server
+  "point at the screen, see the code" ([POSTSCRIPT-VIEWS.md](POSTSCRIPT-VIEWS.md)).
+- **Partial evaluation.** A procedure's recorded paints, with the dictionary lookups it made,
+  are that procedure partially evaluated on those inputs: straight-line drawing, with holes
+  where the inputs vary. Guarded on the procedure's body, its arguments and the bindings it
+  looked up, the trace is a Korz slot. The host can redraw from it without running the
+  interpreter, checked in lockstep against the original like the drawing routines above.
+- **The Lisps.** The same kind of reader for the Lisp-based processes on the machine, starting
+  with NeMACS's MLisp: its parsed expressions, symbols, variables and buffers, read out of the
+  process's memory and shown as trees, the way the RINGS panel shows rings.
+
+The order: the PostScript reader first, read-only and useful at once; then the paint record;
+then partial evaluation, as overlays through [Korz′](KORZ-PRIME.md)'s checks.
+
 ## In the page
 
 Built, in `apps/ties`:
