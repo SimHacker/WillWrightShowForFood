@@ -64,6 +64,34 @@ withdrew. No ruling on the merits.
   [Micropolis](https://github.com/SimHacker/MicropolisCore/blob/main/MicropolisGPLLicenseNotice.md)
   ([the contracts](article.md)).
 
+## The best-documented confusion of The Sims with SIM cards
+
+In April 2022, Russia's FSB announced it had stopped a plot to assassinate the state TV host
+Vladimir Solovyov, and released a video of the arrests with photos of the seized evidence: guns, a
+grenade, Nazi paraphernalia, a green wig, and three boxed copies of The Sims 3, which the
+[Washington Post](https://www.washingtonpost.com/video-games/2022/04/26/russian-assassination-sims-3/)
+identified as expansion packs. "I genuinely believe this is a dumb FSB officer being told to get
+three Sims," Eliot Higgins of Bellingcat posted
+([Telegraph](https://www.telegraph.co.uk/world-news/2022/04/25/russias-claim-foiled-western-plot-kill-pro-putin-journalist/)).
+The theory: the people staging the scene were told to plant three SIM cards and bought the game
+instead. The same photos included a note signed, literally, "signature illegible", which looks
+like another instruction followed word for word. A later video from Russia's Investigative
+Committee blurred out the games
+([Lead Stories](https://leadstories.com/hoax-alert/2022/04/fact-check-social-media-posts-may-show-russian-agents-arresting-neo-nazis.html),
+[Vice](https://www.vice.com/en/article/russia-sims-3/),
+[France 24](https://observers.france24.com/en/europe/20220429-fsb-russia-video-arrest-neo-nazi-ukraine-assassination-attempt)).
+The mix-up is the most plausible explanation, not a confirmed one.
+
+How it relates legally: trademark law cares about one kind of confusion, a buyer thinking a product
+comes from someone it doesn't. Courts count evidence of actual confusion heavily. This is a
+different kind: two unrelated things share a word. "SIM" in a phone stands for subscriber identity
+module, and nobody buying a SIM card thinks EA made it, so EA's marks don't reach phone hardware.
+That boundary is the reason the two SIMS applications for non-game products above say "not games"
+in their descriptions of goods. EA took extra time to oppose both, but never filed an opposition
+against either.
+The FSB photo is what a word collision looks like, and it would not help either side in a
+trademark case.
+
 ## Where the line is
 
 US trademark law asks whether buyers would be confused about who made the product. The main
