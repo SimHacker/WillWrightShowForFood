@@ -4636,13 +4636,14 @@
 			</div>
 			{#each ringsCfg as ring, i (ring.key)}
 				<Outline id="pdp7-ring-{ring.key}" title={ring.label} hint="{ring.beg} to {ring.end}, from {ring.roots}" summary={ringSummary(ringShots[ring.key]?.stats)} opened={i === 0} bind:open={ringNodeOpen[ring.key]}>
-					<Outline id="pdp7-ring-{ring.key}-controls" title="Controls" hint="Move through the structure, export and import it, copy and paste, keep it on Titan" opened>
+					<Outline id="pdp7-ring-{ring.key}-controls" title="Controls" hint="Navigate the structure, its views, importing and exporting it, and editing it" opened>
 						{#if ringOutlines[ring.key]}
 							<div class="row app">
 								<RingControls
 									outline={ringOutlines[ring.key]}
 									label={ring.label}
 									titanDir={titanDirOf(ring)}
+									idBase="pdp7-ring-{ring.key}"
 									name={ringName}
 									implant={ring.implant ? (image) => implantRings(ring, image) : null}
 									poke={(words) => pokeRings(ring, words)}

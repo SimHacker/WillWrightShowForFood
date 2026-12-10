@@ -588,8 +588,9 @@ above ([`outline.ts`](../pixie/src/outline.ts), [`RingTree.svelte`](../../apps/t
 
 - Controls sit above the Tree and the 3D view and work on the same picked word
   ([`RingControls.svelte`](../../apps/ties/src/lib/RingControls.svelte), sharing
-  [`ring-outline.svelte.js`](../../apps/ties/src/lib/ring-outline.svelte.js) with the Tree). A
-  compass moves as an adventure game does: Up and Down along a level, Left out, Right in, Top,
+  [`ring-outline.svelte.js`](../../apps/ties/src/lib/ring-outline.svelte.js) with the Tree), in
+  four sub-panels of the outline, each kept open or closed: Navigate, Views, Import and export
+  (files, the clipboard and Titan), and Edit. In Navigate, a compass moves as an adventure game does: Up and Down along a level, Left out, Right in, Top,
   Bottom, Back and Forward, each dim where there is nowhere to go, arrow keys on it too.
 - The outline goes out as YAML that reads as the Tree does
   ([`outline-yaml.ts`](../pixie/src/outline-yaml.ts)): rows nested as indented, each word as
