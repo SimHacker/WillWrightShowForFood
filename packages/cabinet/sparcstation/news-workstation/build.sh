@@ -17,7 +17,10 @@
 #                      README.txt, the root menu (rootmenu.ps, which reads .openwin-menu),
 #                      owm.ps, vwm.ps, tilejets.ps, the scripts in /usr/local/bin, the host
 #   build.sh apps      onto the system work image again: FrameMaker, Virtuoso, the Netscapes and
-#                      Mosaic from Tenox's image, and the NeWS eyes (system runs both)
+#                      Mosaic from Tenox's image, and the NeWS eyes
+#   build.sh news11    onto the system work image again: what NeWS 1.1 loads from ~/.NeWS,
+#                      PSIBER and the tab windows, and the news11 and psiber launchers
+#                      (system runs home, apps and news11)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -57,7 +60,7 @@ install_tar() {
 # scripts in /usr/local/bin, and the host's name. Also onto a work image that has been built on:
 # build.sh home.
 home() {
-	for f in .cshrc .login .user.ps .Xdefaults .xinitrc .openwin-init .openwin-menu README.txt; do
+	for f in .cshrc .login .user.ps .NeWS .Xdefaults .xinitrc .openwin-init .openwin-menu README.txt; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
@@ -72,7 +75,7 @@ home() {
 	$U put "$SYS" "$HERE/vwm.ps" /usr/local/news/vwm.ps --gid 10 --mode 444
 	# The console jet at the top of the screen and the shell jet under it, which .xinitrc runs.
 	$U put "$SYS" "$HERE/tilejets.ps" /usr/local/news/tilejets.ps --gid 10 --mode 444
-	for f in date news11 goodnews psiber simcity simcity-x11 cam openwin-olwm nemacs; do
+	for f in date goodnews simcity simcity-x11 cam openwin-olwm nemacs; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 
@@ -81,6 +84,29 @@ home() {
 	$U put "$SYS" "$T/hosts" /etc/hosts --gid 10 --mode 644
 	echo "$HOST" > "$T/hostname.le0"
 	$U put "$SYS" "$T/hostname.le0" /etc/hostname.le0 --gid 10 --mode 644
+}
+
+# What NeWS 1.1 loads besides its own lib/NeWS, which ~/.NeWS asks for: PSIBER, the latest for
+# NeWS 1.1, litecyber.ps of 31 March 1990, with colour and the highlighting drawn from a backing
+# canvas, and the files it loads, from PieMenus/NeWS/cyber3.tgz, with the fonts it asks for that
+# NeWS 1.1 lacks made stand-ins (psiber11.py); and tabwin.ps without the three
+# lines at its end that open a window. Also onto a work image that has been built on:
+# build.sh news11.
+news11() {
+	mkdir "$T/cyber"
+	bsdtar -xzf "$G/PieMenus/NeWS/cyber3.tgz" -C "$T/cyber"
+	python3 "$HERE/psiber11.py" "$T/cyber/cyber/litecyber.ps"
+	pack "$T/cyber/cyber" "$T/psiber.tar"
+	$U rm "$SYS" /usr/local/psiber 2>/dev/null || true
+	install_tar "$SYS" "$T/psiber.tar" /usr/local/psiber 0 10
+	$U mkdir "$SYS" /usr/local/news11
+	sed '/^\/win framebuffer \/new TabWindow send def$/,$d' "$G/PieMenus/NeWS/tabwin.ps" > "$T/tabwin.ps"
+	! grep -q '/map win send' "$T/tabwin.ps"
+	$U put "$SYS" "$T/tabwin.ps" /usr/local/news11/tabwin.ps --gid 10 --mode 444
+	for f in news11 psiber; do
+		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+	$U check "$SYS"
 }
 
 # Applications from Tenox's SunOS 4.1.4 image for QEMU (virtuallyfun.com, 18 November 2026):
@@ -163,8 +189,7 @@ system() {
 		-e 's|^GNBINDIR = .*|GNBINDIR = $(GNHOME)/bin.SUN4|' -e 's|^CFLAGS = -O -fswitch|CFLAGS = -O|' "$T/Makefile.param"
 	$U put "$SYS" "$T/Makefile.param" /usr/local/goodnews/Makefile.param --gid 10 --mode 644
 
-	pack "$G/noticias/psiber" "$T/psiber.tar"
-	install_tar "$SYS" "$T/psiber.tar" /usr/local/psiber 0 10
+	news11
 
 	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
 	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
@@ -318,6 +343,6 @@ finish() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11" >&2; exit 2 ;;
 esac

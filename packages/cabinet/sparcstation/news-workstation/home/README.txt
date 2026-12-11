@@ -14,7 +14,9 @@ Starting a window system, from the console
                                    by owm.ps with TNT tab windows (plain openwin uses
                                    the console screen)
   openwin-olwm -dev /dev/cgthree0  the same with olwm, Open Look's window manager
-  news11                           the NeWS 1.1 server, with OpenWindows not running
+  news11                           the NeWS 1.1 server, with OpenWindows not running, on
+                                   the console screen; news11 -dev /dev/cgthree0 for the
+                                   colour one. Pie menus and tab windows (~/.NeWS)
   goodnews                         GoodNeWS 1.2 on NeWS 1.1 (does not run yet)
 
 Under owm:
@@ -52,8 +54,9 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
   nemacs file &      NeMACS in a jet under OpenWindows (the root pie's NeMACS opens
                      this file); give it a file, or it waits on a blank screen
   self               Self 4.0 (Sun Labs, 1995); run it in a jet
-  psiber             PSIBER, the CyberSpace Deck (fails: OpenWindows 3's systemdict is
-                     read-only)
+  psiber             PSIBER, the CyberSpace Deck of March 1990, under news11 (also the
+                     PSIBER item on its root pie); click one corner of its window, then
+                     the other. Not yet working: it stops painting on setbackcolor
   gcc, g++, gmake    gcc 2.7.2.3, libg++ 2.7.2 and GNU make 3.79.1, built here
 
 The patched SimCity binaries need no key; DUX's own are kept beside them as sim.dux.
@@ -76,7 +79,8 @@ Where things are
   /usr/local/goodnews         GoodNeWS 1.2
   /usr/local/hypernews        HyperNeWS 1.4, for OpenWindows 2.0 (not tried)
   /usr/local/pdb              PdB 2.1.1 (not tried)
-  /usr/local/psiber           PSIBER
+  /usr/local/psiber           PSIBER for NeWS 1.1 (litecyber.ps, March 1990)
+  /usr/local/news11           tabwin.ps, NeWS 1.1's tab windows
   /usr/local/ties             HyperTIES (its Forth parts need a SPARC Forth)
   /usr/local/self-4.0         Self 4.0
   /usr/NeWS                   the NeWS 1.1 runtime

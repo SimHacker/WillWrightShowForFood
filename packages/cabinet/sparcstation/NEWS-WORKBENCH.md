@@ -779,7 +779,21 @@ and his PDP-7 Forth with its live demo.
    without `SUN/src`. `news_server` is Don's August 1989 SPARC build. `SUN/src` is on the
    source disk, and still on the Mac.
 4. GoodNeWS 1.2 and PSIBER. Installed, and GoodNeWS's C parts are rebuilt for SPARC. Neither
-   runs yet. The NeWS 1.1 server loads its PostScript but draws nothing on the cgthree (on a
+   runs yet. December 2026, on the work disk (`build.sh news11`): `news11` sets `FONTPATH` to
+   NeWS 1.1's own fonts (the `.cshrc` one is OpenWindows', and the server died on
+   `/Times-Roman` in `init.ps`) and takes `-dev /dev/cgthree0`; it comes up on the cgthree.
+   `~/.NeWS`, which Don's `lib/user.ps` loads last, loads PSIBER's `piemenu.ps` (21 November
+   1989), flips the root menu to pies with a PSIBER item, and makes `tabwin.ps`'s `TabWindow`
+   the default window; the root pie shows on the cgthree. PSIBER is now the NeWS 1.1 one,
+   `litecyber.ps` of 31 March 1990 from `PieMenus/NeWS/cyber3.tgz`, the latest with colour and
+   highlighting from a backing canvas (`ti-litecyber.ps` of August 1990 is the same with
+   OpenWindows 2 ports; the December 1991 `litecyber.ps` is for OpenWindows 2). Its font pie
+   menus are for X11/NeWS's Folio faces, which NeWS 1.1 never had; `psiber11.py` makes the
+   missing ones stand in as Times-Roman. It loads, and its window is swept out with two clicks
+   (NeWS 1.1's `getwholerect`: click a corner, move, click the other). Painting then stops on
+   `setbackcolor`, X11/NeWS's, used by the backing canvas code. Next: define it for NeWS 1.1
+   in `psiber11.py`.
+   Before that, the old notes: The NeWS 1.1 server loads its PostScript but draws nothing on the cgthree (on a
    bwtwo it paints its desktop). GoodNeWS's `user.ps` then crashes it with SIGSEGV. The PSIBER
    here is `xncyber.ps`, the X11/NeWS version; on OpenWindows 3 its `systemdict ... put` is
    `invalidaccess`. Next: NeWS 1.1 on the bwtwo, PSIBER on OpenWindows 2.0 or ported.

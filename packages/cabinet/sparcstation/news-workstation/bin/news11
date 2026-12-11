@@ -1,8 +1,15 @@
 #!/bin/sh
 # The NeWS 1.1 server, from the console with OpenWindows not running: news_server.ss1, rebuilt
 # for SunOS 4.1.4 with the cgthree (news11-build.sh), listening on 2000 like OpenWindows, so one
-# NEWSSERVER reaches either.
+# NEWSSERVER reaches either. It opens $FRAMEBUFFER, else /dev/fb, the console's bwtwo;
+# news11 -dev /dev/cgthree0 takes the colour screen, as openwin does.
+case "$1" in
+-dev) FRAMEBUFFER=$2; export FRAMEBUFFER; shift 2 ;;
+esac
 NEWSHOME=/usr/NeWS; export NEWSHOME
+# Its fonts: FONTPATH, else $NEWSHOME/fonts. .cshrc sets FONTPATH to OpenWindows' fonts, which
+# it cannot read (invalidfont on /Times-Roman in init.ps).
+FONTPATH=$NEWSHOME/fonts; export FONTPATH
 NEWSSOCKET=%socketl2000; export NEWSSOCKET
 PATH=$NEWSHOME/bin:$PATH; export PATH
 # What it prints goes to the screen, to ~/news11.log, and to ttya (Serial port A on the page).

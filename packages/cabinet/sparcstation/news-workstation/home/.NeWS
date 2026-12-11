@@ -1,0 +1,24 @@
+% The NeWS workstation under NeWS 1.1 (news11): pie menus, tab windows and PSIBER.
+% /usr/NeWS/lib/user.ps, Don's of 1989, loads this last. OpenWindows reads ~/.user.ps instead.
+systemdict /openwinversion known not {
+systemdict begin
+
+% Pie menus: piemenu.ps of 21 November 1989, PSIBER's copy, newer than lib/NeWS's of March
+% 1989. Loading it makes PieMenu the default menu; the root menu, made before, is flipped.
+{
+  (/usr/local/psiber/piemenu.ps) LoadFile pop
+  /rootmenu where { pop
+    0 (PSIBER) { (psiber) forkunix } /insertitem rootmenu send
+    /rootmenu /flipstyle rootmenu send store
+  } if
+} stopped { (.NeWS: the pie menus did not load\n) print } if
+
+% Tab windows: PieMenus/NeWS/tabwin.ps, a DefaultWindow with its label in a tab on the right,
+% made the default, so psterm's windows and PSIBER's decks get one.
+{
+  (/usr/local/news11/tabwin.ps) LoadFile pop
+  /DefaultWindow TabWindow store
+} stopped { (.NeWS: the tab windows did not load\n) print } if
+
+end % systemdict
+} if
