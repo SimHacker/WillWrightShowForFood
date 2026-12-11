@@ -4638,7 +4638,7 @@
 				<Outline id="pdp7-ring-{ring.key}" title={ring.label} hint="{ring.beg} to {ring.end}, from {ring.roots}" summary={ringSummary(ringShots[ring.key]?.stats)} opened={i === 0} bind:open={ringNodeOpen[ring.key]}>
 					<Outline id="pdp7-ring-{ring.key}-controls" title="Controls" hint="Navigate the structure, its views, importing and exporting it, and editing it" opened>
 						{#if ringOutlines[ring.key]}
-							<div class="row app">
+							<div class="ring-app">
 								<RingControls
 									outline={ringOutlines[ring.key]}
 									label={ring.label}

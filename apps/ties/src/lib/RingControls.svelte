@@ -27,7 +27,6 @@
 	 * }}
 	 */
 	let { outline, label, titanDir, idBase, name = () => '', implant = null, poke = null } = $props();
-	const uid = $props.id();
 
 	let note = $state('');
 	let viewName = $state('');
@@ -230,11 +229,11 @@
 		<div class="panel">
 			<!-- Arrow keys on the compass move through the outline, as they do in the tree. -->
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-			<div class="compass" role="group" aria-label="Move through the outline" aria-describedby="{uid}-keys" onkeydown={compassKey}>
+			<div class="compass" role="group" aria-label="Move through the outline" title="Arrows here or in the tree: Up and Down along a level, Left out, Right in. Home, End. Backspace goes back, Shift+Backspace forward." onkeydown={compassKey}>
 				{#each compass as c (c.move)}
 					{@const r = dest(c.move)}
 					<button type="button" class="chip dir {c.move}" disabled={!r} aria-label={sayMove(c.move)} aria-keyshortcuts={c.shortcut} title="{c.name}: {what[c.move]}{r ? `, ${r.title}` : ' (nowhere to go)'}. Key: {c.keys}" onclick={() => act(c.move)}
-						><span aria-hidden="true">{c.glyph}</span><span class="dir-name">{c.name}</span></button
+						><span aria-hidden="true">{c.glyph}</span></button
 					>
 				{/each}
 			</div>
@@ -246,13 +245,12 @@
 					<button type="button" class="chip" disabled={!here?.expandable} title="Open everything under the picked row (Shift+Space in the tree)" onclick={() => here && outline.setAll(here, true)}>Open all under</button>
 					<button type="button" class="chip" disabled={!here?.expandable} title="Close everything under the picked row" onclick={() => here && outline.setAll(here, false)}>Close all under</button>
 				</div>
-				<p id="{uid}-keys" class="note">Arrows on the compass or in the tree: Up and Down along a level, Left out, Right in. Home, End. Backspace goes back, Shift+Backspace forward.</p>
 			</div>
 		</div>
 	</Outline>
 
 	<Outline id="{idBase}-views" title="Views" hint="Named views of the structure: the tree's opens, closes and row, the 3D view's camera and pick" summary="Tree: {outline.shown.tree || 'as it starts'} · 3D: {outline.shown['3d'] || 'as it starts'}" opened>
-		<div class="panel column">
+		<div class="panel column" title="A tree view is what you opened and closed and the row picked; a 3D view is how you turned, zoomed and panned it, whether it spins, and the word picked. Each keeps itself as you go, and they all go out with Outline YAML and come back with it.">
 			<div class="bar">
 				<input class="view-name" bind:value={viewName} placeholder="Name" aria-label="Name for a new view, or for the view shown" />
 			</div>
@@ -271,7 +269,6 @@
 					<button type="button" class="chip" aria-label="Delete the {sort.label} view" disabled={!shown} title="Delete the {sort.label} view shown: {sort.loses} go for good" onclick={() => outline.removeView(shown)}>Delete</button>
 				</div>
 			{/each}
-			<p class="note">A tree view is what you opened and closed and the row picked; a 3D view is how you turned, zoomed and panned it, whether it spins, and the word picked. Each keeps itself as you go, and they all go out with Outline YAML and come back with it.</p>
 		</div>
 	</Outline>
 
@@ -297,7 +294,7 @@
 				<button type="button" class="chip" disabled={!implant && !poke} title="Paste outline YAML: a row's words go back to their addresses, a whole outline replaces the area" onclick={paste}>Paste</button>
 			</div>
 			<div class="bar" role="group" aria-label="Titan">
-				<span class="lead">Titan</span>
+				<span class="lead" title="Titan keeps files at /browser/{titanDir}/ in this browser, where a program reaches them through tiny-titan's file device">Titan</span>
 				<input class="titan-name" bind:value={titanName} placeholder={base} aria-label="Name to keep it under on Titan" />
 				<button type="button" class="chip" title="Keep the ring area on Titan under this name: the PIX stream on tiny-titan's /browser mount, in this browser" onclick={titanSend}>Send</button>
 				<select bind:value={titanPick} aria-label="Ring files on Titan">
@@ -308,13 +305,12 @@
 				<button type="button" class="chip" disabled={!titanPick} title="Delete the picked file from Titan" onclick={titanDelete}>Delete</button>
 				<button type="button" class="chip" disabled title="A Titan on a server, shared between browsers: planned (TINY-TITAN.md, A real server)">Server</button>
 			</div>
-			<p class="note">Titan keeps files at /browser/{titanDir}/ in this browser, where a program reaches them through tiny-titan's file device.</p>
-			<p class="status" role="status">{note}</p>
+			{#if note}<p class="status" role="status">{note}</p>{/if}
 		</div>
 	</Outline>
 
 	<Outline id="{idBase}-edit" title="Edit" hint="Change the words of the structure" summary="copy, edit, paste for now">
-		<p class="note">For now: copy a row, change its words in the YAML, paste it back. An editor for the picked word, in the tree and the 3D view, comes next.</p>
+		<p class="note">Copy a row, change its words in the YAML, paste it back. A word editor comes next.</p>
 	</Outline>
 </div>
 
@@ -322,14 +318,27 @@
 	.ring-controls {
 		font: 0.75rem ui-monospace, monospace;
 		display: grid;
-		gap: 0.35rem;
+		gap: 0;
+	}
+	.ring-controls :global(.chip),
+	.ring-controls select,
+	.ring-controls input {
+		font: inherit;
+		padding: 0 0.35em;
+		min-height: 0;
+		height: 1.45em;
+		line-height: 1.3;
+	}
+	.ring-controls :global(.chip.dir) {
+		height: 1.5em;
+		padding: 0;
 	}
 	.panel {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.3rem 0.8rem;
+		gap: 0.2rem 0.6rem;
 		align-items: flex-start;
-		padding: 0.2rem 0;
+		padding: 0;
 	}
 	.panel.column {
 		flex-direction: column;
@@ -337,21 +346,15 @@
 	}
 	.compass {
 		display: grid;
-		grid-template-columns: repeat(3, 5.6em);
-		gap: 2px;
+		grid-template-columns: repeat(3, 1.7em);
+		gap: 1px;
 	}
 	.dir {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: 0.1rem 0;
-		line-height: 1.1;
-	}
-	.dir span[aria-hidden] {
-		font-size: 1.05rem;
-	}
-	.dir-name {
-		font-size: 0.65rem;
+		display: grid;
+		place-items: center;
+		height: 1.5em;
+		padding: 0;
+		line-height: 1;
 	}
 	.dir:disabled {
 		opacity: 0.28;
@@ -364,14 +367,14 @@
 		min-width: 0;
 	}
 	.here {
-		margin: 0 0 0.3rem;
+		margin: 0 0 0.15rem;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 	.bar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.3rem;
+		gap: 0.15rem 0.25rem;
 		align-items: center;
 		flex: 1 1 auto;
 	}
@@ -396,6 +399,5 @@
 	}
 	.status {
 		margin: 0;
-		min-height: 1.2em;
 	}
 </style>
