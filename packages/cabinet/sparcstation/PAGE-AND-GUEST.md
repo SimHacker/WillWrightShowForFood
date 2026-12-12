@@ -61,7 +61,7 @@ What it is for:
   browser of the player it is for. The page can also say which screens are being watched and
   by whom, so the menu offers "Open on Bob's screen" rather than probing.
 - **The city for the floor**: its name, date, funds and population a few times a minute, for
-  the table's card on the floor ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)); and saving a city
+  the table's card on the floor ([SIMCITYNET.md](../SIMCITYNET.md#the-floor-walking-up-to-a-strangers-city)); and saving a city
   to the server.
 - **Sound for the second player**, whose X display is `unix:0.1`: SimCity says which head a
   sound is for, and the page plays it in that player's browser.

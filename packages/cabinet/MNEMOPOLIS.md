@@ -26,7 +26,7 @@ nobody's browser holding them up:
 - **A Sun**: SunOS and OpenWindows on a SPARCstation with no screen anyone looks at, running X
   clients that display on players' screens, and SimCity for players who don't want to host.
   Many of them, on instances that start and stop with the rooms, are the SimCityNet shards in
-  [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#tables-on-the-servers-suns-shards-don-12-december-2026).
+  [SIMCITYNET.md](SIMCITYNET.md#tables-on-the-servers-suns-shards-don-12-december-2026).
 - **The PDP-7s**: PDP-7 UNIX, and PIXIE with tiny-titan at the other end of its link.
 
 They are long-running and shared, so what tourists do stays, until the city goes back to its
