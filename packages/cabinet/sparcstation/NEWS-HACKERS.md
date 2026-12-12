@@ -79,10 +79,11 @@ lite is missing:
 How it is put together:
 
 - **A systemdict of its own.** The package dictionary starts as a copy of `systemdict` and of
-  the `NeWS 3 0` package, and defines `/systemdict` as itself. Code that does `systemdict begin`
-  and `def`s, as PSIBER and SoftTTY do, writes into the package instead of failing. The
-  per-session entries (`userdict`, `errordict`, `statusdict`, `$error`, and the session's
-  `userdict` keys) are left out of the copy, so each session still sees its own.
+  the `NeWS 3 0` package, and defines `/systemdict` as itself, so `systemdict /Item known` and
+  the like find lite. The per-session entries (`userdict`, `errordict`, `statusdict`, `$error`,
+  and the session's `userdict` keys) are left out of the copy, so each session still sees its
+  own. But `definepackage` makes it read-only, so a program that writes there (below) still
+  fails, in a different dictionary.
 - **Everything before `definepackage`.** `definepackage` makes the dictionary read-only, so the
   lite files are run inside the `/Lite 3000 dict dup begin ... end definepackage` bracket, as
   TNT's own package file does with its `init.ps`.
@@ -118,6 +119,37 @@ writable version of a compound object". OpenWindows 3's `classend` shares an ins
 variable's initial array or dictionary among all instances, where OpenWindows 2 gave each its own
 copy. It only warns, but two lite windows can then share one list; those values belong in each
 class's `NewInit`.
+
+### What the old programs still trip on
+
+Found by loading them unchanged
+([probe-ow3-nemacs.yml](recipes/news-workstation/probe-ow3-nemacs.yml),
+[probe-ow3-softtty.yml](recipes/news-workstation/probe-ow3-softtty.yml)):
+
+- **Writing into systemdict.** In the package, `systemdict /x 1 put` and `systemdict begin /x 1
+  def end` are `invalidaccess`, as above. NeMACS's `emacs.ps`, PSIBER and SoftTTY all define
+  their classes that way. The plan: a writable dictionary in shared VM, holding what the package
+  holds, as the package's `systemdict`, begun above the package with the session's `userdict`
+  above it again, so a top-level `def` still goes to the session and a `systemdict begin` goes
+  to the shared one, where every session finds it, as on NeWS 1.1. The prelude becomes the
+  package plus that `begin`.
+- **`//name` for a name that is not defined.** NeWS 1.1's scanner looks an immediate name up on
+  the dictionary stack and, if it is not there, leaves the plain literal name, with no error
+  (`PostScript.c`). OpenWindows 3's raises `undefined` in `.psparse_token` and the file stops.
+  SoftTTY's escape table names `//HTS`, `//CTC`, `//ECH` and `//TBC`, which it never defines, and
+  `//stack`. That is the server's behavior, not the program's, so it goes in the package's
+  loader: `run` reads the file, finds its `//` names, and puts each one that is not yet defined
+  in a dictionary under the program's as itself, which is what NeWS 1.1 gave.
+- **Emacs's connection.** NeMACS sends `PRESENTATION` (`emacs.ps`) down its own connection with
+  `ps_runfile`. Until `TrmPS.c` is taught to send the prelude first, `PRESENTATION` can name a
+  two-line file that begins the package and runs `emacs.ps`.
+
+Also for the package: Don's lite pie menus (`PieMenus/NeWS/piemenu.ps`, which PSIBER loads) and
+`tabwin.ps`'s `TabWindow`, which `emacs.ps` uses when they are there (`systemdict /PieMenu
+known`), so every lite program gets pies and tabs. And NeWS 1.1's own widget demo,
+`demo/itemdemo` ("ItemClass for Play!": cycle, radio, button, slider, text, message and array
+items), as the test of `liteitem.ps`; it sizes its window with `reshapefromuser`, so it also
+tests the tracking.
 
 ### Next for lite: joined to OpenWindows 3's services
 
