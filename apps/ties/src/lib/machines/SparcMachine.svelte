@@ -106,24 +106,46 @@
 	const cardsOf = (e) => (Array.isArray(e.runs?.screens) ? e.runs.screens.map(kindOf) : [kindOf(e.runs?.fb)]);
 	const cards = $derived(cardsOf(entry));
 	const multi = $derived(cards.length > 1);
+	/**
+	 * A screen named in `runs.show` or `runs.desktop`: its number, from 1, or its kind, the first of
+	 * that kind. The slot from 0, or -1. @param {typeof entry} e @param {unknown} name
+	 */
+	const slotOf = (e, name) => {
+		const kinds = cardsOf(e);
+		if (typeof name === 'number') return name >= 1 && name <= kinds.length ? name - 1 : -1;
+		return kinds.indexOf(kindOf(name));
+	};
+	/**
+	 * The screens one window system spans side by side, left to right (`runs.desktop` as a list,
+	 * OpenWindows on both cgthrees): the mouse is on all of them, x running on from one into the next.
+	 * @param {typeof entry} e
+	 */
+	const desktopOf = (e) => (Array.isArray(e.runs?.desktop) ? e.runs.desktop.map((n) => slotOf(e, n)).filter((s) => s >= 0) : []);
+	const desktop = $derived(desktopOf(entry));
 	/** Where each screen starts: above the toolbar if `runs.show` names it (the console if there is no list), else in its outline node, closed. @param {typeof entry} e */
 	const startWhere = (e) => {
 		const kinds = cardsOf(e);
-		const show = Array.isArray(e.runs?.show) ? e.runs.show.map(kindOf) : [kinds[0]];
-		return kinds.map((k) => /** @type {'stage' | 'node'} */ (show.includes(k) ? 'stage' : 'node'));
+		const show = Array.isArray(e.runs?.show) ? e.runs.show.map((n) => slotOf(e, n)) : [0];
+		return kinds.map((_, slot) => /** @type {'stage' | 'node'} */ (show.includes(slot) ? 'stage' : 'node'));
 	};
 	/** Each screen's place on the page: above the toolbar, or in its outline node. In a tab of its own, the place it goes back to. */
 	let where = $derived(startWhere(entry));
-	/** The screen the Sun mouse is on: `runs.desktop`, else the first shown. Clicks on another screen only give it the keys. */
+	/** The screen the Sun mouse is on: `runs.desktop` (the first of a list), else the first shown. Clicks on another screen only give it the keys. */
 	let mouseSlot = $derived.by(() => {
-		const kinds = cardsOf(entry);
-		const d = entry.runs?.desktop ? kinds.indexOf(kindOf(entry.runs.desktop)) : -1;
+		const list = desktopOf(entry);
+		const d = list.length ? list[0] : entry.runs?.desktop ? slotOf(entry, entry.runs.desktop) : -1;
 		return d >= 0 ? d : Math.max(0, startWhere(entry).indexOf('stage'));
 	});
+	/** Whether the Sun mouse moves on screen `slot`: the mouse's, or another of its desktop. @param {number} slot */
+	const mouseOn = (slot) => slot === mouseSlot || (desktop.includes(slot) && desktop.includes(mouseSlot));
 	const SCREEN_TAB = 'The screen in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)';
-	const SCREEN_NAMES = { bwtwo: 'bwtwo, monochrome', cgthree: 'cgthree, 8-bit color' };
+	const SCREEN_NAMES = { bwtwo: 'monochrome', cgthree: '8-bit color' };
+	/** Which of its kind screen `slot` is, from 1: SunOS's unit number plus one. @param {number} slot */
+	const unitOf = (slot) => cards.slice(0, slot + 1).filter((k) => k === cards[slot]).length;
+	/** Screen `slot`'s outline node: sparc-screen-<kind>, and -2 for the second of a kind. @param {number} slot */
+	const screenNode = (slot) => `sparc-screen-${cards[slot]}${unitOf(slot) > 1 ? `-${unitOf(slot)}` : ''}`;
 	/** @param {number} slot */
-	const screenTitle = (slot) => `Screen ${slot + 1}: ${SCREEN_NAMES[cards[slot] ?? 'cgthree']}${slot === 0 && multi ? ', the console' : ''}`;
+	const screenTitle = (slot) => `Screen ${slot + 1}: ${cards[slot] ?? 'cgthree'}${unitOf(slot) - 1}, ${SCREEN_NAMES[cards[slot] ?? 'cgthree']}${slot === 0 && multi ? ', the console' : ''}`;
 
 	/** @typedef {{ canvas: HTMLCanvasElement, doc: Document, win: Window, id: number }} View */
 	/** Where each screen is shown now, by slot: its canvas, that canvas's document and window, and the view's id in the worker. @type {(View | null)[]} */
@@ -220,7 +242,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-keys', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -369,6 +391,7 @@
 			system,
 			model: modelId,
 			cards: cards.map((kind) => ({ kind, fcode: url(FCODE[kind]) })),
+			desktop,
 			ram: Number(entry.runs?.ram ?? files.ram),
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url(model.prom),
@@ -555,9 +578,9 @@
 		return { x: (e.clientX - left) / scale, y: (e.clientY - top) / scale, s: 1 / scale };
 	}
 
-	/** Locked, the browser's motion scaled to the frame buffer; unlocked, where its cursor is. Only on the mouse's screen. @param {MouseEvent} e @param {number} slot */
+	/** Locked, the browser's motion scaled to the frame buffer; unlocked, where its cursor is, across the desktop. Only on the mouse's screens. @param {MouseEvent} e @param {number} slot */
 	function place(e, slot) {
-		if (slot !== mouseSlot) return;
+		if (!mouseOn(slot)) return;
 		const p = fbPoint(e, slot);
 		if (!p) return;
 		if (lockedIn()) {
@@ -565,7 +588,9 @@
 			const dy = Math.round(e.movementY * p.s);
 			if (dx || dy) send({ type: 'mouse', dx, dy });
 		} else {
-			send({ type: 'moveTo', x: Math.round(p.x), y: Math.round(p.y) });
+			mouseSlot = slot;
+			const left = Math.max(0, desktop.indexOf(slot)) * 1152;
+			send({ type: 'moveTo', x: left + Math.round(p.x), y: Math.round(p.y) });
 		}
 	}
 
@@ -581,7 +606,7 @@
 		const v = views[slot];
 		v?.canvas.focus();
 		if (lockOnClick && v && v.doc.pointerLockElement !== v.canvas) lockTo(v);
-		if (slot !== mouseSlot) return;
+		if (!mouseOn(slot)) return;
 		place(e, slot);
 		press(sunButton(e.button), true);
 	}
@@ -944,7 +969,7 @@
 		{/if}
 		<canvas
 			{@attach screenView(slot)}
-			class={{ hide: lockedSlot === slot || (tracking && slot === mouseSlot) }}
+			class={{ hide: lockedSlot === slot || (tracking && mouseOn(slot)) }}
 			width="1152"
 			height="900"
 			tabindex="0"
@@ -1016,7 +1041,7 @@
 					</p>
 					{#if multi}
 						<p class="note">
-							This machine has {cards.length} screens, each in a node of its own below: shown above the toolbar, in its node, or in a tab of its own. A screen shown nowhere costs nothing. The Sun mouse is on {screenTitle(mouseSlot)}; a click on another screen gives it the keys.
+							This machine has {cards.length} screens, each in a node of its own below: shown above the toolbar, in its node, or in a tab of its own. A screen shown nowhere costs nothing. {#if desktop.length > 1}The Sun mouse is on {desktop.map((d) => `screen ${d + 1}`).join(' and ')}, one window system side by side, left to right: the cursor goes off one's right edge onto the next. A click on another screen gives it the keys.{:else}The Sun mouse is on {screenTitle(mouseSlot)}; a click on another screen gives it the keys.{/if}
 						</p>
 					{/if}
 				</Outline>
@@ -1030,13 +1055,13 @@
 					</p>
 				</Outline>
 			{:else if key.startsWith('sparc-screen-')}
-				{@const slot = cards.indexOf(kindOf(key.slice('sparc-screen-'.length)))}
-				{#if multi && slot >= 0 && key === `sparc-screen-${cards[slot]}`}
+				{@const slot = cards.findIndex((_, s) => screenNode(s) === key)}
+				{#if multi && slot >= 0}
 					<Outline
 						id={key}
 						move={moveNode}
 						title={screenTitle(slot)}
-						hint={slot === 0 ? 'The console: what the boot PROM and the kernel print, and a login' : 'A screen for a window system: openwin -dev /dev/' + cards[slot] + '0'}
+						hint={slot === 0 ? 'The console: what the boot PROM and the kernel print, and a login' : 'A screen for a window system: openwin -dev /dev/' + cards[slot] + (unitOf(slot) - 1)}
 						summary={wins[slot] ? 'in its own tab' : where[slot] === 'stage' ? 'above the toolbar' : nodeOpen[slot] ? 'here' : 'hidden'}
 						bind:open={nodeOpen[slot]}
 					>

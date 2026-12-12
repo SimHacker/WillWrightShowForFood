@@ -30,10 +30,10 @@ entries:
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Instant
     path: systems/news-workstation-snapshotted
     was: [systems/news-workstation, systems/news]
-    description: "Don's NeWS workstation, resumed at the desktop: logged in as don, with OpenWindows 3 and his Open Window Manager, TNT 3.0.2's pie menus and tab windows, up on the color screen. A SPARCstation 2 with 64 MB on SunOS 4.1.4, the last SunOS 4, with NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, Self 4.0, gcc 2.7.2.3 and libg++ built on the machine, and a second disk of their sources mounted at /src. It has two screens: a bwtwo console, hidden, where the boot and the kernel's messages go, and the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0). Either can go to a window of its own and another monitor."
+    description: "Don's NeWS workstation, resumed at the desktop: logged in as don, with OpenWindows 3 and his Open Window Manager, TNT 3.0.2's pie menus and tab windows, up on the color screen. A SPARCstation 2 with 64 MB on SunOS 4.1.4, the last SunOS 4, with NeMACS, NeWS 1.1, GoodNeWS, PSIBER, HyperNeWS, HyperLook, PdB, HyperTIES, SimCity HyperLook Edition and SimCity for X11, Self 4.0, gcc 2.7.2.3 and libg++ built on the machine, and a second disk of their sources mounted at /src. It has three screens: a bwtwo console, hidden, where the boot and the kernel's messages go; the cgthree OpenWindows runs on (openwin -dev /dev/cgthree0); and a second cgthree, /dev/cgthree1, untouched until a window system opens it. Any of them can go to a window of its own and another monitor."
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
   - id: news-workstation-booted
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Boot
     path: systems/news-workstation-booted
@@ -41,42 +41,49 @@ entries:
     description: "Don's NeWS workstation from power on: the boot PROM's self-test, then SunOS 4.1.4 booting by itself to the login on the monochrome console, the bwtwo. The color screen, the cgthree, is in a node of its own below, hidden. Log in as don; openwin -dev /dev/cgthree0 starts OpenWindows on the color screen, openwin on the console. What the machine writes is kept in this browser for the next boot."
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
-    runs: { system: newsws, screens: [bwtwo, cgthree] }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree] }
   - id: news-workstation-console
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Console Instant
     path: systems/news-workstation-console
     description: "Don's NeWS workstation booted and logged in: SunOS 4.1.4 at don's shell prompt on the monochrome console, the bwtwo, with no window system running yet. openwin -dev /dev/cgthree0 starts OpenWindows 3 on the color screen, the cgthree, in a node of its own below; openwin starts it on the console. The snapshot the window systems' snapshots start from."
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
   - id: simcitynet-x11
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: games/simcitynet-x11
     description: "Multi Player SimCity for X11 2.17 (DUX Software, 1994), the Tcl/Tk SimCity that grew into SimCityNet, at its scenario chooser. Add Player puts another player's windows on another X display. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and olwm on its color screen."
     guide: packages/cabinet/guides/sparc-simcity-x11.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip }
+  - id: simcity-x11-two
+    title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
+    path: games/simcity-x11-two
+    description: "Multi Player SimCity for X11 2.17 (DUX Software, 1994) with two players, one on each of the workstation's two color screens, both at the scenario chooser. One X server, OpenWindows 3 with olwm, runs on both cgthrees (openwin -dev /dev/cgthree0 -dev /dev/cgthree1); SimCity started on unix:0.0, and its SimCity menu's Add Player put the second player on unix:0.1. The two screens are one desktop, side by side: the cursor goes off the right edge of one onto the other."
+    guide: packages/cabinet/guides/sparc-simcity-x11.md
+    tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip }
   - id: simcity-hyperlook
     title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition
     path: games/simcity-hyperlook
     description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992), SimCity on NeWS, its interface built of HyperLook stacks, at its Welcome window. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and the Open Window Manager on its color screen."
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip }
   - id: self-4
     title: SPARCstation SunOS 4.1.4 Self 4.0
     path: languages/self-4
     description: "Self 4.0 (Sun Microsystems Laboratories and Stanford, 1995), David Ungar and Randall B. Smith's language of prototypes and slots, at its Morphic welcome window. The Self VM compiles Self to SPARC, the emulator runs the SPARC in JavaScript, and V8 compiles that to native code. On the NeWS workstation, resumed with Self running under OpenWindows 3 and olwm on its color screen."
     guide: packages/cabinet/guides/sparc-self.md
     tags: { language: self, by: [sun, david-ungar, randall-smith], system: sunos-4-1-4, window-system: x11, year: 1995 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/self-4.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/self-4.zip }
   - id: openboot
     title: SPARCstation OpenBoot
     path: diagnostics/openboot
     description: "OpenBoot, the SPARCstation 2's boot PROM, ROM Rev. 2.9, at its Forth prompt, ok. boot boots SunOS. On the NeWS workstation, resumed at the prompt before booting, on its monochrome console."
     guide: packages/cabinet/guides/sparc-openboot.md
     tags: { language: forth, by: [sun, mitch-bradley] }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/openboot.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/openboot.zip }
   # The workstation's applications, each to be a snapshot of it running, made with the next
   # published disks (build.sh finish): FrameMaker, Virtuoso, the Netscapes and Mosaic are on the
   # work disk only. Until then, not listed.
@@ -86,49 +93,49 @@ entries:
     enabled: false
     description: "FrameMaker 2.1.1 for OPEN LOOK (Frame Technology), the NeWS version of the document processor, with a document open. On the NeWS workstation, resumed with FrameMaker running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: frame-technology, system: sunos-4-1-4, window-system: news }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/framemaker.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/framemaker.zip }
   - id: virtuoso
     title: SPARCstation SunOS 4.1.4 Virtuoso 1.0
     path: applications/virtuoso
     enabled: false
     description: "Altsys Virtuoso 1.0, a PostScript drawing program for NeWS. On the NeWS workstation, resumed with Virtuoso running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: altsys, system: sunos-4-1-4, window-system: news }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/virtuoso.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/virtuoso.zip }
   - id: netscape-1
     title: SPARCstation SunOS 4.1.4 Netscape 1.0
     path: applications/netscape-1
     enabled: false
     description: "Netscape Navigator 1.0 (Netscape Communications, December 1994), the first Netscape, a Motif program for X11. On the NeWS workstation, resumed with Netscape running under OpenWindows 3 on its color screen."
     tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1994 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-1.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-1.zip }
   - id: netscape-4-61
     title: SPARCstation SunOS 4.1.4 Netscape Navigator 4.61
     path: applications/netscape-4-61
     enabled: false
     description: "Netscape Navigator 4.61 (Netscape Communications, 1999), the last Navigator for SunOS 4. On the NeWS workstation, resumed with Navigator running under OpenWindows 3 on its color screen."
     tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1999 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-4-61.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-4-61.zip }
   - id: mosaic
     title: SPARCstation SunOS 4.1.4 NCSA Mosaic 2.7b4
     path: applications/mosaic
     enabled: false
     description: "NCSA Mosaic 2.7b4, the web browser from the National Center for Supercomputing Applications, for X11 and Motif. On the NeWS workstation, resumed with Mosaic running under OpenWindows 3 on its color screen."
     tags: { by: ncsa, system: sunos-4-1-4, window-system: x11 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/mosaic.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/mosaic.zip }
   - id: hyperlook
     title: SPARCstation SunOS 4.1.4 HyperLook 1.5
     path: applications/hyperlook
     enabled: false
     description: "HyperLook 1.5 (The Turing Institute, July 1992), Arthur van Hoff's HyperCard for NeWS: stacks of PostScript, at its introduction stack. On the NeWS workstation, resumed with HyperLook running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: [arthur-van-hoff, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1992 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook.zip }
   - id: cam
     title: SPARCstation SunOS 4.1.4 Cellular Automata Machine
     path: applications/cam
     enabled: false
     description: "Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp. On the NeWS workstation, resumed with it running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
-    runs: { system: newsws, screens: [bwtwo, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/cam.zip }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/cam.zip }
   - id: solaris-2-1-booted
     title: SPARCstation Solaris 2.1 Boot
     path: systems/solaris-2-1-booted

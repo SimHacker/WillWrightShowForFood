@@ -160,6 +160,7 @@ const player = new RecipePlayer(
 		keyboard,
 		mouse,
 		screens: fbs,
+		desktop: mc.desktop,
 		templates,
 		console: () => consoleText,
 		serial: (text) => {

@@ -1,0 +1,37 @@
+recipe: simcity-x11-two
+about: >
+  Multi Player SimCity for X11 on both color screens: OpenWindows 3 with olwm on cgthree0 and
+  cgthree1, one X server with two screens, SimCity started on unix:0.0, and a second player added
+  from its SimCity menu, Add Player..., on unix:0.1, the other screen. Both players at the
+  Chooser.
+include: [lib.yml]
+machine: { desktop: [2, 3] }
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - later: { delay: 200, command: "cd /home/SimCity-X11; ./SimCity > /tmp/sim.log 2>&1" }
+  - shell: openwin-olwm -dev /dev/cgthree0 -dev /dev/cgthree1
+  - mark: openwin
+  - wait: { see: see/use-this-map.png, screen: 2, within: 900 }
+    note: the first player's Chooser
+  - wait: { stable: 3, screen: 2 }
+  - mark: simcity
+  - point: { at: [40, 43], screen: 2 }
+    note: the SimCity menu of SimCity Controls
+  - press: left
+  - wait: 1
+  - point: { at: [60, 118], screen: 2 }
+    note: Add Player...
+  - release: left
+  - wait: { see: see/add-player.png, screen: 2, within: 60 }
+  - click: { at: [300, 240], screen: 2 }
+    note: the display field, which takes the keys when the pointer goes in
+  - type: "unix:0.1\r"
+  - wait: { see: see/use-this-map.png, screen: 3, within: 300 }
+    note: the second player's Chooser
+  - wait: { stable: 3, screen: 3 }
+  - click: { at: [210, 267], screen: 2 }
+    note: Dismiss
+  - wait: { stable: 3, screen: 2 }
+  - mark: two-players
+  - shot: simcity-two
+  - save: simcity-x11-two

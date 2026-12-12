@@ -30,8 +30,9 @@
 // makes a new one and sends it with a new `id`; `unview` with an older id is a place already
 // left, and is ignored. A new view is drawn whole. A screen with no view costs nothing to draw.
 //
-// In: { type: 'start', system, model ('ss1' or 'ss2'), cards: [{ kind, fcode }], ram, disks: [{ id, url }], prom, nvram, snapshot }, with a card
-// for each SBus slot from 1, the first the console; { type: 'view', slot, id,
+// In: { type: 'start', system, model ('ss1' or 'ss2'), cards: [{ kind, fcode }], desktop, ram, disks: [{ id, url }], prom, nvram, snapshot }, with a card
+// for each SBus slot from 1, the first the console, and desktop the slots (from 0) that one window
+// system spans left to right, whose x `moveTo` runs across; { type: 'view', slot, id,
 // canvas }, { type: 'unview', slot, id }, { type: 'key', code,
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, skip },
@@ -43,7 +44,7 @@
 // buffers and not yet written is as it was); they count only if the kernel in memory says the
 // version /vmunix does. Solaris's kernel is not an a.out, and has none.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, audio ({ samples }),
-// cursor and warp ({ x, y }, the OpenWindows cursor found, and moved by a program), snapshot
+// cursor ({ slot, x, y }, the OpenWindows cursor found on that screen) and warp ({ x, y }, moved by a program, on the desktop), snapshot
 // ({ id, bytes, cycles }), error ({ message }), inspect (the pointer, the mouse and the cursor
 // watch as they are, for a test driving the page), mem ({ from, ctx, fetch, words, cpu }, a word
 // null where nothing is mapped), mmu ({ ctx, context, contexts, runs }), symbols ({ values, names,
@@ -527,14 +528,30 @@ function pumpAudio() {
 
 /** The page's pointer as the mouse, and the cursor OpenWindows draws on the cgthree (sparc-pointer.js). */
 const pointer = new Pointer(mouse, () => (m ? m.cpu.cycles / m.model.clock : 0));
-const watch = new CursorWatch();
+/**
+ * The slots, from 0, that one window system runs on side by side, left to right (`start.desktop`):
+ * the pointer's x runs across them. Empty for one screen.
+ * @type {number[]}
+ */
+let desktop = [];
+/** A cursor watch for each cgthree, by slot, since each keeps its own copy of the screen. @type {CursorWatch[]} */
+const watches = [];
+/** The watch that saw the cursor last, for `inspect`. */
+let watch = new CursorWatch();
 
-/** The cursor OpenWindows draws, looked for on the cgthree, before its rows are drawn. @param {Cgthree} fb */
-function watchCursor(fb) {
-	const at = watch.look(fb.vram, fb.dirty, pointer.est);
+/** The cursor OpenWindows draws, looked for on a cgthree, before its rows are drawn. @param {Cgthree} fb @param {number} slot */
+function watchCursor(fb, slot) {
+	const i = desktop.indexOf(slot);
+	if (desktop.length && i < 0) return;
+	const left = Math.max(0, i) * WIDTH;
+	const w = (watches[slot] ??= new CursorWatch());
+	const est = pointer.est;
+	const hint = est && est.x >= left && est.x < left + WIDTH ? { x: est.x - left, y: est.y } : null;
+	const at = w.look(fb.vram, fb.dirty, hint);
 	if (!at) return;
-	pointer.saw(at.x, at.y, at.clean, at.picture);
-	post({ type: 'cursor', x: at.x, y: at.y });
+	watch = w;
+	pointer.saw(left + at.x, at.y, at.clean, at.picture);
+	post({ type: 'cursor', slot, x: at.x, y: at.y });
 }
 
 function pumpPointer() {
@@ -545,19 +562,19 @@ function pumpPointer() {
 function draw() {
 	cards.forEach((fb, slot) => {
 		const v = views[slot];
-		if (v) drawCard(fb, v);
+		if (v) drawCard(fb, v, slot);
 	});
 }
 
-/** @param {Bwtwo | Cgthree} fb @param {NonNullable<(typeof views)[number]>} view */
-function drawCard(fb, view) {
+/** @param {Bwtwo | Cgthree} fb @param {NonNullable<(typeof views)[number]>} view @param {number} slot */
+function drawCard(fb, view, slot) {
 	const { ctx, image, pixels } = view;
 	const dirty = fb.dirty;
 	if (fb instanceof Cgthree && fb.dac.generation !== view.palette) {
 		view.palette = fb.dac.generation;
 		dirty.fill(1);
 	}
-	if (fb instanceof Cgthree) watchCursor(fb);
+	if (fb instanceof Cgthree) watchCursor(fb, slot);
 	let lo = HEIGHT;
 	let hi = -1;
 	for (let y = 0; y < HEIGHT; y++) {
@@ -649,7 +666,7 @@ function loop() {
 	}
 }
 
-/** @param {{ system: string, model: 'ss1' | 'ss2', cards: { kind: 'cgthree' | 'bwtwo', fcode: string }[], ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, snapshot?: string }} start */
+/** @param {{ system: string, model: 'ss1' | 'ss2', cards: { kind: 'cgthree' | 'bwtwo', fcode: string }[], desktop?: number[], ram: number, disks: { id: number, url: string }[], prom: string, nvram: string, snapshot?: string }} start */
 async function boot(start) {
 	post({ type: 'phase', text: 'Fetching the boot PROM, the NVRAM and the frame buffer PROM' });
 	const listed = [start.prom, start.nvram, ...start.cards.map((c) => c.fcode), ...start.disks.map((d) => d.url), start.snapshot].filter((url) => !!url);
@@ -685,6 +702,8 @@ async function boot(start) {
 	start.disks.forEach((d, i) => (scsi[d.id] = new ScsiDisk(/** @type {RangeDisk} */ (disks[i]))));
 	for (let id = 0; id < scsi.length; id++) scsi[id] ??= null;
 	cards = start.cards.map((c, i) => (c.kind === 'bwtwo' ? new Bwtwo(fcodes[i]) : new Cgthree(fcodes[i])));
+	desktop = (start.desktop ?? []).filter((slot) => cards[slot] instanceof Cgthree);
+	pointer.width = WIDTH * Math.max(1, desktop.length);
 	m = new Sun4c({
 		model: start.model === 'ss2' ? SS2 : SS1,
 		rom: prom,
@@ -824,7 +843,7 @@ onmessage = (e) => {
 				m.setTime(Date.now() / 1000);
 				m.scc1.txCycles = 40;
 				pointer.est = null;
-				watch.reset();
+				for (const w of watches) w?.reset();
 				for (const card of cards) card.dirty.fill(1);
 			});
 			return;

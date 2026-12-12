@@ -20,7 +20,8 @@
 #                      Mosaic from Tenox's image, and the NeWS eyes
 #   build.sh news11    onto the system work image again: what NeWS 1.1 loads from ~/.NeWS,
 #                      PSIBER and the tab windows, and the news11 and psiber launchers
-#                      (system runs home, apps and news11)
+#   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases, and
+#                      emacs.ps (system runs home, apps, news11 and nemacs)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -84,6 +85,11 @@ home() {
 	$U put "$SYS" "$T/hosts" /etc/hosts --gid 10 --mode 644
 	echo "$HOST" > "$T/hostname.le0"
 	$U put "$SYS" "$T/hostname.le0" /etc/hostname.le0 --gid 10 --mode 644
+
+	# The second cgthree, in SBus slot 3: the kernel numbers the frame buffers it finds, and
+	# MAKEDEV made only cgthree0. OpenWindows on both is openwin -dev /dev/cgthree0 -dev /dev/cgthree1.
+	$U rm "$SYS" /dev/cgthree1 2>/dev/null || true
+	$U mknod "$SYS" /dev/cgthree1 c 55 1 --gid 10 --mode 666
 }
 
 # What NeWS 1.1 loads besides its own lib/NeWS, which ~/.NeWS asks for: PSIBER, the latest for
@@ -106,6 +112,36 @@ news11() {
 	for f in news11 psiber; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
+	$U check "$SYS"
+}
+
+# NeMACS's library, which the build on the machine left out: what its Makefile's installml,
+# installps and installdb put in /usr/local/lib/emacs, flat (MACDIRTREE and PSDIRTREE unset):
+# the .ml files of maclib's MACDIRS (Emacs compiles its own .mo), the .ps files of ps's PSDIRS,
+# and the databases and their text files; and emacs.ps, Don's NeWS 1.1 driver, which .cshrc
+# names in PRESENTATION. Without maclib Emacs loads no NeWS.ml, binds none of the keys the
+# driver sends, and types them into the buffer. Also onto a work image: build.sh nemacs.
+NEMACS=$G/NeMACS
+nemacs() {
+	local L=$T/emacs-lib
+	mkdir -p "$L/maclib" "$L/ps" "$L/databases"
+	for d in . D.emulate D.public D.term D.uns D.prs D.ada D.cmacs D.viplus; do
+		[ -d "$NEMACS/maclib/$d" ] && cp "$NEMACS/maclib/$d"/*.ml "$L/maclib/"
+	done
+	for d in . D.uns D.demo; do
+		cp "$NEMACS/ps/$d"/*.ps "$L/ps/"
+	done
+	for f in "$NEMACS"/databases/*.dat "$NEMACS"/databases/*.dir "$NEMACS"/databases/*.pag \
+		"$NEMACS"/databases/emacs.startup "$NEMACS"/databases/emacs.news "$NEMACS"/databases/emacs.tutorial; do
+		cp "$f" "$L/databases/"
+	done
+	cp "$G/PieMenus/NeWS/emacs.ps" "$L/emacs.ps"
+	pack "$L" "$T/emacs-lib.tar"
+	for d in maclib ps databases; do
+		$U rm "$SYS" "/usr/local/lib/emacs/$d" 2>/dev/null || true
+	done
+	$U rm "$SYS" /usr/local/lib/emacs/emacs.ps 2>/dev/null || true
+	install_tar "$SYS" "$T/emacs-lib.tar" /usr/local/lib/emacs 0 10
 	$U check "$SYS"
 }
 
@@ -190,6 +226,7 @@ system() {
 	$U put "$SYS" "$T/Makefile.param" /usr/local/goodnews/Makefile.param --gid 10 --mode 644
 
 	news11
+	nemacs
 
 	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
 	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
@@ -343,6 +380,6 @@ finish() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs" >&2; exit 2 ;;
 esac

@@ -3,7 +3,7 @@ machine:
   model: ss2
   ram: 64
   nvram: nvram/sun4_75/timekpr
-  fb: [bwtwo, cgthree]
+  fb: [bwtwo, cgthree, cgthree]
   kbd: true
   disks:
     3: disks/news-workstation.hd

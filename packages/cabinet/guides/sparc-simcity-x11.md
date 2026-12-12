@@ -10,7 +10,7 @@ In the **SimCity Chooser**, **New City** makes a new map, **Load City** opens on
 
 ## Several players
 
-Every window belongs to a player on an X display. **Add Player...** takes a display name: `unix:0` opens a second player's windows on this same screen. Players on other machines (`host:0`) need the emulator's network, which is still to come. The **Talk** line at the bottom of SimCity Controls is how players speak to each other, and there are voting dialogs for decisions the group makes.
+Every window belongs to a player on an X display. **Add Player...** takes a display name: `unix:0` opens a second player's windows on this same screen. Players on other machines (`host:0`) need the emulator's network, which is still to come. **Multi Player SimCity for X11 on Two Screens** is the same game already set up for two: one X server, `openwin -dev /dev/cgthree0 -dev /dev/cgthree1`, runs on both color screens, the first player on `unix:0.0` and the second, added with **Add Player...** as `unix:0.1`, on the screen to the right. The page shows both screens; the mouse is one pointer across them, moving off the right edge of the first onto the second. The **Talk** line at the bottom of SimCity Controls is how players speak to each other, and there are voting dialogs for decisions the group makes.
 
 ## The machine
 

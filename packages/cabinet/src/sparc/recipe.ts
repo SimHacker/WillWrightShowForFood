@@ -72,7 +72,7 @@ export type Op = { where: string } & (
 	| { op: "serial"; text: string }
 	| { op: "move"; dx: number; dy: number; fast: boolean }
 	| { op: "home" }
-	| { op: "point"; at: Point | "found"; offset: Point }
+	| { op: "point"; at: Point | "found"; offset: Point; screen: number | null }
 	| { op: "button"; button: number; down: boolean }
 	| { op: "wait"; until: Wait; within: number }
 	| { op: "shot"; name: string; screen: number | null; rect: Rect | null }
@@ -106,6 +106,11 @@ function pointOf(v: unknown, where: string): Point | "found" {
 function rectOf(v: unknown, where: string): Rect {
 	if (Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === "number")) return [v[0] as number, v[1] as number, v[2] as number, v[3] as number];
 	throw new Error(`${where}: a rectangle is [x, y, w, h], not ${JSON.stringify(v)}`);
+}
+
+/** A pointing step's screen, for a machine whose screens make one desktop (RecipeHost.desktop). */
+function screenOf(o: Record<string, unknown>, where: string): number | null {
+	return o.screen === undefined ? null : numberOf(o.screen, where, "screen");
 }
 
 function numberOf(v: unknown, where: string, what: string): number {
@@ -211,12 +216,12 @@ export function expandRecipe(spec: RecipeSpec, libraries: RecipeSpec[] = []): Op
 					return;
 				}
 				case "point":
-					out.push({ where, op: "point", at: pointOf(Array.isArray(arg) || arg === "found" ? arg : o.at, where), offset: o.offset === undefined ? [0, 0] : (pointOf(o.offset, where) as Point) });
+					out.push({ where, op: "point", at: pointOf(Array.isArray(arg) || arg === "found" ? arg : o.at, where), offset: o.offset === undefined ? [0, 0] : (pointOf(o.offset, where) as Point), screen: screenOf(o, where) });
 					return;
 				case "click": {
 					const plain = typeof arg === "string" && arg !== "found" ? arg : arg === undefined || typeof arg === "number" ? arg : undefined;
 					const at = Array.isArray(arg) || arg === "found" ? arg : o.at;
-					if (at !== undefined) out.push({ where, op: "point", at: pointOf(at, where), offset: o.offset === undefined ? [0, 0] : (pointOf(o.offset, where) as Point) });
+					if (at !== undefined) out.push({ where, op: "point", at: pointOf(at, where), offset: o.offset === undefined ? [0, 0] : (pointOf(o.offset, where) as Point), screen: screenOf(o, where) });
 					const button = buttonOf(plain ?? o.button, where);
 					for (let k = o.twice ? 2 : 1; k > 0; k--) out.push({ where, op: "button", button, down: true }, { where, op: "button", button, down: false });
 					return;
@@ -229,8 +234,9 @@ export function expandRecipe(spec: RecipeSpec, libraries: RecipeSpec[] = []): Op
 					const button = buttonOf(o.button, where);
 					const from = pointOf(o.from, where);
 					const to = pointOf(o.to, where) as Point;
-					out.push({ where, op: "point", at: from, offset: [0, 0] }, { where, op: "button", button, down: true });
-					out.push({ where, op: "point", at: to, offset: [0, 0] }, { where, op: "button", button, down: false });
+					const screen = screenOf(o, where);
+					out.push({ where, op: "point", at: from, offset: [0, 0], screen }, { where, op: "button", button, down: true });
+					out.push({ where, op: "point", at: to, offset: [0, 0], screen }, { where, op: "button", button, down: false });
 					return;
 				}
 				case "shot":
@@ -401,6 +407,13 @@ export interface RecipeHost {
 	mouse: SunMouse | null;
 	/** The frame buffers by slot, screen 1 first. */
 	screens: (Bwtwo | Cgthree)[];
+	/**
+	 * The screens, by number, that one window system runs on side by side, left to right, as
+	 * OpenWindows on both cgthrees: the cursor goes off one's right edge onto the next's left and
+	 * stops at the outer edges. With it a pointing step's point is on its `screen`, the first of
+	 * these unless it says, and `home` pushes to the top right corner of the last.
+	 */
+	desktop?: number[];
 	/** The PNGs the waits look for, decoded (`templatesOf`). */
 	templates: Map<string, Picture>;
 	/** What ttya has printed so far. */
@@ -438,6 +451,8 @@ export class RecipePlayer {
 	pending: Promise<void> | null = null;
 	/** Where the last `see` found its picture: its centre, for `click: found`. */
 	found: Point | null = null;
+	/** The screen the last `see` looked at. */
+	private foundScreen = 1;
 	readonly laps: Lap[] = [];
 	/** Hashes of checks written without one, to paste into the recipe. */
 	readonly learned: { where: string; hash: string }[] = [];
@@ -452,7 +467,7 @@ export class RecipePlayer {
 	private pointer: Point | null = null;
 	private keyEvents: [code: number, down: boolean][] = [];
 	private nextKey = 0;
-	private mouseSteps: (["move", number, number, number] | ["down" | "up", number])[] = [];
+	private mouseSteps: (["move", number, number, number] | ["down" | "up", number] | ["settle"])[] = [];
 	private nextMouse = 0;
 	private armed = new Set<number>();
 	private lap: { label: string; from: number; wall: number };
@@ -559,8 +574,7 @@ export class RecipePlayer {
 				h.serial?.(op.text);
 				return true;
 			case "home":
-				this.queueMove(-2000, -2000, 4);
-				this.pointer = [0, 0];
+				this.home();
 				return true;
 			case "move":
 				this.queueMove(op.dx, op.dy, op.fast ? 4 : 1);
@@ -569,12 +583,11 @@ export class RecipePlayer {
 			case "point": {
 				const base = op.at === "found" ? this.found : op.at;
 				if (!base) return this.fail(op, "point at found, but no see has found anything");
-				const to: Point = [base[0] + op.offset[0], base[1] + op.offset[1]];
-				if (!this.pointer) {
-					this.queueMove(-2000, -2000, 4);
-					this.pointer = [0, 0];
-				}
-				this.queueMove(to[0] - this.pointer[0], to[1] - this.pointer[1], 1);
+				const left = this.desktopLeft(op.screen ?? (op.at === "found" ? this.foundScreen : null));
+				if (left === null) return this.fail(op, `screen ${op.screen} is not one of the desktop's (machine: desktop)`);
+				const to: Point = [left + base[0] + op.offset[0], base[1] + op.offset[1]];
+				const from = this.pointer ?? this.home();
+				this.queueMove(to[0] - from[0], to[1] - from[1], 1);
 				this.pointer = to;
 				return true;
 			}
@@ -650,6 +663,7 @@ export class RecipePlayer {
 				else where = findPicture(screen, image, w.rect, w.tolerance, w.channel);
 				if (where && !w.gone) {
 					this.found = [where[0] + (image.width >> 1), where[1] + (image.height >> 1)];
+					this.foundScreen = w.screen;
 					return true;
 				}
 				if (!where && w.gone) return true;
@@ -684,6 +698,36 @@ export class RecipePlayer {
 		}
 	}
 
+	/**
+	 * Sends the cursor to a corner it stops in, and believes it there: the top left one, or with a
+	 * desktop the top right corner of its last screen, pushing twice past the width of all of them
+	 * (every screen here is 1152 wide): after a resume OpenWindows on two screens dropped most of
+	 * the first push, 6,000 pixels of 6,600, and none of the second. Then it waits for the mouse
+	 * to send all of it, since a step that went out first would cancel some of what the edge stops.
+	 */
+	private home(): Point {
+		const d = this.host.desktop;
+		if (!d?.length) {
+			this.queueMove(-2000, -2000, 4);
+			this.pointer = [0, 0];
+		} else {
+			const width = d.length * BW2_WIDTH;
+			for (let k = 0; k < 2; k++) this.queueMove(width * 2 + 2000, -3000, 16);
+			this.pointer = [width - 1, 0];
+		}
+		this.mouseSteps.push(["settle"]);
+		return this.pointer;
+	}
+
+	/** Where a screen's left edge is on the desktop: 0 without one; null for a screen not on it. */
+	private desktopLeft(screen: number | null): number | null {
+		const d = this.host.desktop;
+		if (!d?.length) return 0;
+		const i = screen === null ? 0 : d.indexOf(screen);
+		if (i < 0) return null;
+		return i * BW2_WIDTH;
+	}
+
 	/** A move split into steps of `px` pixels, a step each 8 ms (10 ms for fast ones). */
 	private queueMove(dx: number, dy: number, px: number): void {
 		const n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / px));
@@ -703,10 +747,16 @@ export class RecipePlayer {
 		const { m, keyboard, mouse } = this.host;
 		const cycles = m.cpu.cycles;
 		if (this.mouseSteps.length && mouse && cycles >= this.nextMouse) {
-			const s = this.mouseSteps.shift()!;
-			if (s[0] === "move") mouse.move(s[1], s[2]);
-			else mouse.button(s[1], s[0] === "down");
-			this.nextMouse = cycles + SECOND * (s[0] !== "move" ? 0.1 : s[3] > 1 ? 0.01 : 0.008);
+			const s = this.mouseSteps[0]!;
+			if (s[0] === "settle") {
+				if (!mouse.moving) this.mouseSteps.shift();
+				this.nextMouse = cycles + SECOND * 0.01;
+			} else {
+				this.mouseSteps.shift();
+				if (s[0] === "move") mouse.move(s[1], s[2]);
+				else mouse.button(s[1], s[0] === "down");
+				this.nextMouse = cycles + SECOND * (s[0] !== "move" ? 0.1 : s[3] > 1 ? 0.01 : 0.008);
+			}
 		}
 		if (this.mouseSteps.length) this.arm(Math.max(this.nextMouse, cycles + 1));
 		if (this.keyEvents.length && keyboard) {

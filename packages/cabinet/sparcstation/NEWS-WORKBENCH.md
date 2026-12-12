@@ -19,7 +19,9 @@ public. The page's entries are `systems/news-workstation-snapshotted` and
   source tape (`openwin/x11news`). Neither of those is published. XView and OLIT are not wanted
   on any disk.
 
-The machine is a SPARCstation 2 with 64 MB, a bwtwo console and a cgthree.
+The machine is a SPARCstation 2 with 64 MB, a bwtwo console and two cgthrees, in SBus slots 1, 2
+and 3. Most entries use the first cgthree and leave the second alone: nothing draws on it, and
+the page draws it only when its view is opened. `simcity-x11-two.zip` runs OpenWindows on both.
 Its snapshots are in `snaps/news-workstation/`, each named for its entry, as the catalog's
 pattern says ([catalog.yml](catalog.yml)). `news-workstation-snapshotted.zip` is logged in as
 `don` on the console with OpenWindows 3 up on the cgthree, saved 400 seconds after a fresh
@@ -57,7 +59,13 @@ V2.20 (11 September 1989), `TrmPS.c` compiled with the 1.1 `psio.h`,
 the server instead of the copy compiled into `TrmPS.cps`. `pipechan.c`
 needed `<sys/fcntl.h>` for `O_NDELAY`. The NeMACS sources were touched to 1 January 1970,
 the date the machine had then, so `make` does not rebuild them on every run. They are not on
-this disk anymore. `/usr/src` is only the SunOS `sun` tree (`/usr/src` is a link to `share/src`).
+this disk anymore. Its library was not installed with it: `/usr/local/lib/emacs` held only `emacs.ps`, so Emacs
+found no `NeWS.ml`, bound none of the sequences the driver sends, and typed them into the buffer
+(`300z` before the text, the frame resumed message `\200\033[300z`), and its first frame came up
+at the driver's 500 by 125 instead of `frame.ml`'s size. `build.sh nemacs` (12 December 2026)
+installs what the Makefile's `installml`, `installps` and `installdb` do, flat: the `.ml` files
+of maclib's `MACDIRS`, the `.ps` files of `ps`'s `PSDIRS`, the databases with their text files,
+and `emacs.ps` from PieMenus. `/usr/src` is only the SunOS `sun` tree (`/usr/src` is a link to `share/src`).
 
 **The clock.** Sun's kernels count the clock chip's year from 1968: 4.1.4 writes 58 for 2026, and
 reads a chip that says 26 as "TOD clock not initialized", then falls back to the file system's
@@ -502,6 +510,20 @@ Out: the reverse-engineering has to come back to git. The source disk on target 
 system the Mac reads with `sunos-ufs get` and `tar`, once the machine is off. The emulator still
 has no CD-ROM target, so installs from CDs depend on MAME.
 
+Next (Don chose it, 12 December 2026): a development disk, so new HyperLook files reach a
+running snapshot without a boot. A snapshot holds the kernel's view of every mounted file
+system (superblock, free maps, inodes and buffers), so a file changed under it would disagree
+with that view and the next write could corrupt the disk; that is why a snapshot records each
+disk's sha1. Both disks are mounted in every snapshot, so today a changed file means `build.sh`,
+`finish` (which repacks 2 GB and changes the sha1, outdating every snapshot) and the recipes
+again. The plan: a small third disk on SCSI target 2, present at boot so the kernel finds it
+(sd2), and not mounted in the base snapshots. A file system that is not mounted leaves nothing
+cached after `umount`, so its image can be rebuilt between runs; the snapshot check skips that
+target's sha1 (marked swappable). The round: build the small disk from HyperLook's sources on
+the Mac (seconds), resume the development snapshot, a recipe step mounts it and starts HyperLook
+from it, and it is unmounted before saving. On the page it is a cartridge of its own. Later,
+perhaps, files over serial port B to a receiver in the guest, for one PostScript file at a time.
+
 Later: the LANCE to a host-side TCP/IP stack, as [the HyperLook repo's
 MACHINE-ROOM.md](https://github.com/SimHacker/hyperlook/blob/main/MACHINE-ROOM.md) plans for
 NeWS clients, so the machine can mount the Mac's checkout over NFS and NeMACS edits the git
@@ -577,9 +599,35 @@ shooting them again.
   The `xset` is typed into the upper jet because the session on that image does not run it,
   and the page's pointer needs a pixel a pixel; `openwin`'s own `-a 1 -t 1` leaves the cgthree
   white. The work disk's `.xinitrc` runs it, so the next snapshot needs no typing.
-- One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumes one
+- One keyboard and one mouse. The page's absolute pointer (`sparc-pointer.js`) assumed one
   screen; with OpenWindows on two, a view's pointer has to land on that screen, through the X
-  screen layout (left or right), since the guest decides which screen the pointer is on.
+  screen layout (left or right), since the guest decides which screen the pointer is on. Built
+  (12 December 2026) for two cgthrees, below.
+- **Two color screens (Don, 12 December 2026).** The base machine has a second cgthree in SBus
+  slot 3 (`cgthree1 at SBus slot 3 0x0 pri 7`): SunOS 4.1.4's sun4c kernel attaches frame
+  buffers from the PROM's device tree (`device-driver cgthree`), so GENERIC takes it, and
+  `build.sh home` makes `/dev/cgthree1` (character 55, 1), which MAKEDEV had not. Every
+  workstation entry has `screens: [bwtwo, cgthree, cgthree]`; the snapshots were all made again
+  on it. `openwin -dev /dev/cgthree0 -dev /dev/cgthree1` (or `openwin-olwm`) runs one X server
+  on both, screens `unix:0.0` and `unix:0.1`; `unix:1` would be a second server. Measured with
+  recipes: the cursor goes off the right edge of `:0.0` onto the left of `:0.1`, the motion
+  carried across to the pixel, and stops at the outer edges, with no wrapping.
+  `simcity-x11-two.yml` starts SimCity for X11 on `unix:0.0`, and its SimCity menu's Add
+  Player... puts the second player on `unix:0.1`: the entry "Multi Player SimCity for X11 on
+  Two Screens" (`games/simcity-x11-two`), both screens shown. In the catalog `runs.show` and
+  `runs.desktop` name a screen by number from 1 or by kind (the first of that kind);
+  `desktop: [2, 3]` makes the two one desktop for the mouse. Locked, the page sends motion and
+  the guest moves the cursor from one screen to the other; unlocked, the worker's pointer is
+  2304 pixels wide, a view's x offset by its place on the desktop, and each cgthree has its own
+  cursor watch. `apps/ties/scripts/screens-check.mjs` checks it headless: both color screens get
+  a view, the second cgthree has its own node, and the pointer over the middle of the second
+  screen goes to x 1728 (1152 + 576). Still to check by hand: the cursor crossing in view, locked
+  and unlocked.
+  Found on the way: just after a snapshot is resumed, OpenWindows on two screens dropped most of
+  the first motion, 1,200 to 6,000 pixels of a long push, and none after; the mouse's state is
+  saved and put back whole (`SunMouse.state`), so it is the guest's. Not chased; recipes home
+  twice. Whether the page sees it too, as a cursor that does not follow for the first moves after
+  a load, is to check.
 
 First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots depend on it):
 

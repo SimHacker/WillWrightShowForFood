@@ -71,8 +71,9 @@ machine:                                 # here or in an include; the recipe's o
   model: ss2                             # ss1 or ss2
   ram: 64                                # MB
   nvram: nvram/sun4_75/timekpr           # in the work directory, like rom and the disks
-  fb: [bwtwo, cgthree]                   # SBus slots from 1; the first is the console
+  fb: [bwtwo, cgthree, cgthree]          # SBus slots from 1; the first is the console
   kbd: true                              # a Type 5 keyboard and a mouse
+  desktop: [2, 3]                        # screens one window system spans, left to right (below)
   disks: { 3: disks/news-workstation.hd, 1: disks/news-workstation-src.hd }
   clock: now                             # or a date, so the screen's clock is the same each run
 steps:
@@ -92,6 +93,15 @@ Times are the machine's, in emulated seconds since power on, counted in SPARCsta
 on either model as `sparc-prom.mjs` counts them. Screens are numbered by slot from 1. Points are
 screen pixels from the top left.
 
+With `desktop`, one window system runs on those screens side by side, as OpenWindows does with
+`openwin -dev /dev/cgthree0 -dev /dev/cgthree1`: the cursor goes off the right edge of one onto
+the left edge of the next, the leftover motion carried across, and stops at the outer edges,
+with no wrapping. A pointing step's point is then on its `screen:` (the desktop's first unless
+it says; `point: found` is on the screen the `see` looked at), and `home` pushes to the top
+right corner of the last screen. Without it the pointer is on one screen and `screen:` is
+ignored. The recipes give it only where OpenWindows spans both cgthrees (`simcity-x11-two.yml`);
+the other screen is still there in the rest, and nothing draws on it.
+
 ## Steps
 
 | Step | What it does |
@@ -104,12 +114,12 @@ screen pixels from the top left.
 | `wait: { see: png }` | Waits until the picture is on the screen: `screen` (1), anywhere, or only `in: [x, y, w, h]`, or exactly `at: [x, y]`. Transparent pixels are not compared; `tolerance` (a fraction of pixels) and `channel` (how far a color may be) make it fuzzy, as in the screen angels' looks. Where it was found is `found`, its centre. |
 | `wait: { gone: png }` | Waits until the picture is no longer there. |
 | `wait: { stable: S }` | Waits until the screen has not changed for S seconds. |
-| `home` | Sends the pointer to the top left corner. |
+| `home` | Sends the pointer to the top left corner (with `desktop`, the top right corner of its last screen, pushed twice: after a resume OpenWindows on two screens dropped most of the first push), and waits for the mouse to send all of it. |
 | `move: [dx, dy]` | Moves the mouse, a pixel each 8 ms; `move: { by: [dx, dy], fast: true }` 4 pixels each 10 ms. |
-| `point: [x, y]` | Moves the pointer there: home first, the first time, then a pixel at a time, which X does not accelerate. `point: found` goes to what the last `see` found; `offset: [dx, dy]` beside it. |
-| `click: left` | Clicks a button (`left`, `middle`, `right`); `click: [x, y]` points there first; `click: { at: found, button: right, twice: true }`. |
+| `point: [x, y]` | Moves the pointer there: home first, the first time, then a pixel at a time, which X does not accelerate. `point: found` goes to what the last `see` found; `offset: [dx, dy]` beside it; `point: { at: [x, y], screen: 3 }` on a desktop's screen. |
+| `click: left` | Clicks a button (`left`, `middle`, `right`); `click: [x, y]` points there first; `click: { at: found, button: right, twice: true }`; `screen:` as for `point`. |
 | `press: left`, `release: left` | One half of a click. |
-| `drag: { from: [x, y], to: [x, y], button: left }` | Points, presses, points, releases. |
+| `drag: { from: [x, y], to: [x, y], button: left }` | Points, presses, points, releases; `screen:` as for `point`. |
 | `shot: name` | Writes every screen as a PNG; `shot: { name, screen: 2, rect: [x, y, w, h] }` one screen, or a rectangle of it, a figure. |
 | `check: { screen, rect, hash }` | Fails unless the rectangle's pixels have that hash. Without a hash it passes, and the run prints the hash and lists it in the report under `learned`, to paste in. |
 | `mark: label` | Starts a lap of the report; `mark: { label, checkpoint: true }` also saves a snapshot there, to resume from. |
@@ -158,4 +168,6 @@ others: `simcity-hyperlook` was done at 276 emulated s (fixed times 800) in 28 s
 `simcitynet-x11` at 547 (900) in 22 s, `self-4` at 360 (900) in 30 s, and `openboot` at 60 in 4 s.
 Started from the console snapshot instead, each skips the boot: `rebuild news-workstation-console`
 made the console in 10 s of wall time (119 emulated s) and the four on it in 8, 20, 18 and 11 s,
-two minutes in all with the upload.
+two minutes in all with the upload. Later that day, after the disk gained the second cgthree and
+NeMACS's library, `rebuild --all --no-upload` remade all seven in 86 s of wall time;
+`simcity-x11-two`, the slowest, took 481 emulated s and 13.6 s of wall time.

@@ -24,7 +24,6 @@ export const HEIGHT = 900;
 /** Seconds of machine time the mouse must be quiet before the screen is believed. */
 const SETTLE = 0.1;
 
-const clampX = (/** @type {number} */ x) => Math.max(0, Math.min(WIDTH - 1, Math.round(x)));
 const clampY = (/** @type {number} */ y) => Math.max(0, Math.min(HEIGHT - 1, Math.round(y)));
 
 export class Pointer {
@@ -53,6 +52,13 @@ export class Pointer {
 		this.hotSpots = new Map();
 		/** The last hot spot measured, waiting for another to agree. @type {{ x: number, y: number, picture: number } | null} */
 		this.lastSpot = null;
+		/** The desktop's width: a screen's, or with OpenWindows on screens side by side all of theirs, x running on from one into the next. */
+		this.width = WIDTH;
+	}
+
+	/** @param {number} x */
+	clampX(x) {
+		return Math.max(0, Math.min(this.width - 1, Math.round(x)));
 	}
 
 	/** @param {number} dx @param {number} dy */
@@ -65,11 +71,11 @@ export class Pointer {
 
 	/** Without pointer lock: the browser's cursor is at x, y in frame-buffer pixels. */
 	moveTo(/** @type {number} */ x, /** @type {number} */ y) {
-		this.target = { x: clampX(x), y: clampY(y) };
+		this.target = { x: this.clampX(x), y: clampY(y) };
 		if (this.homing) return;
 		if (!this.est) {
 			this.homing = true;
-			this.send(-(WIDTH + 100), -(HEIGHT + 100));
+			this.send(-(this.width + 100), -(HEIGHT + 100));
 			return;
 		}
 		this.send(this.target.x - this.est.x, this.target.y - this.est.y);
@@ -82,7 +88,7 @@ export class Pointer {
 		dx = Math.round(dx);
 		dy = Math.round(dy);
 		this.send(dx, dy);
-		if (this.est) this.est = { x: clampX(this.est.x + dx), y: clampY(this.est.y + dy) };
+		if (this.est) this.est = { x: this.clampX(this.est.x + dx), y: clampY(this.est.y + dy) };
 	}
 
 	/** @param {number} n @param {boolean} down */
@@ -143,7 +149,7 @@ export class Pointer {
 			return null;
 		}
 		const k = this.hotSpots.get(seen.picture) ?? { x: 0, y: 0 };
-		const x = clampX(seen.x + k.x);
+		const x = this.clampX(seen.x + k.x);
 		const y = clampY(seen.y + k.y);
 		if (Math.hypot(x - this.est.x, y - this.est.y) <= 48) return null;
 		this.est = { x, y };
