@@ -91,3 +91,53 @@ a time server, tiny-tip, a telnet bridge to an operator's list of real hosts. Ne
 
 In the page, a Network node: join a room by name or link, who is in it, each cabinet's number and
 address, and what is crossing.
+
+## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
+
+The guest's address never changes, so a link has nothing to set but the room: the room's server
+gives each cabinet that joins its number, and with it its address. A link can ask for a number
+(`n=3`), for a name that should stay put. The room goes in the fragment, not the query
+(`…/simcitynet-x11-join/#room=k3x9q`), so it stays out of the server's logs and a reload keeps it.
+
+**The host.** The SimCity page has **Invite players**. It makes a room, joins it as player 1, and
+copies the link to the clipboard. That is all the host does; they keep playing.
+
+**A player joining** opens the link. The page resumes a second snapshot, `simcitynet-x11-join`:
+the same workstation with OpenWindows and olwm up, no SimCity, the display open to the room
+(`xhost +`; the room is the boundary of trust, and it is a sandboxed machine), and SimCity's
+sound server already running on it, idle until a sound comes. The page joins the room and tells
+the host its display is up. Nothing is typed on the joining machine.
+
+**SimCity is told to open the display without the screen.** Add Player... is `AddPlayer
+$display` in `simcity.tcl`, and SimCity's Tcl has the socket commands its sound server uses
+(`connect -server`, `accept`, `filehandler`). So a few lines in `simcity.tcl` listen on a port
+for Tcl from the adapter, `192.168.60.1`, and nobody else. When a player's display is up, the
+host's page sends `AddPlayer player`*n*`:0` there, and SimCity's windows open on the new
+player's screen, with "Added a player on X11 Display" in everyone's Controls window. The host's
+pointer, keys and focus are not touched. Typing on the Talk line would do the same, but it takes
+the focus and the pointer from whoever is playing, and needs the field found on the screen; it
+stays for trying things by hand. The port can talk back, too: a SimCity menu item "Invite
+Players..." could ask the page for the link.
+
+**A display for watching.** A link with `view=maps` joins as a screen of map windows: after
+`AddPlayer`, the host sends the Tcl that opens more Overall Map windows on that display, each
+with its own overlay (population, traffic, pollution, crime), and tiles them, as Don's 1990s
+screenshots of it on a Sun, an SGI and an X terminal had one display of nothing but maps.
+
+**How it grows.** Players only need the host, so the network is a star: each joiner has one
+WebRTC connection, to the host, and the host one to each. Two is the usual game and a few more
+are fine. A link posted to Hacker News would find these limits, roughly in this order:
+
+- **SimCity's file descriptors.** Each display is a connection, and SunOS 4 gives a process 64
+  descriptors (the sound server's trace showed `getdtablesize () = 64`); SimCity's own files and
+  sockets take some, so about 55 players. `limit descriptors 256` in the launcher raises it to
+  SunOS's most.
+- **The host's emulated SPARCstation.** One SimCity draws every player's views on one SS2's
+  CPU and sends them over one emulated 10 Mbit Ethernet; it slows as players join, as it did on
+  real networks.
+- **The host's browser**, with a WebRTC connection per player, and the TURN relay for players
+  behind NATs that need it.
+- **Addresses**: `.11` to `.254`, 244 cabinets in a room.
+
+Every joiner runs a whole SPARCstation in their own browser to be an X terminal. That costs them,
+not the host or the server.
