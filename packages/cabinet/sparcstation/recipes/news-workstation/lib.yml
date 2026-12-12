@@ -1,0 +1,68 @@
+# The NeWS workstation's machine and the steps its recipes share (../../RECIPES.md).
+machine:
+  model: ss2
+  ram: 64
+  nvram: nvram/sun4_75/timekpr
+  fb: [bwtwo, cgthree]
+  kbd: true
+  disks:
+    3: disks/news-workstation.hd
+    1: disks/news-workstation-src.hd
+
+define:
+  shell:
+    about: Types a command and Return.
+    params: [command]
+    steps:
+      - type: "${command}\r"
+
+  login:
+    about: Logs in at the console's login prompt.
+    params: [user]
+    steps:
+      - type: "${user}\r"
+
+  console-login:
+    about: >
+      Waits for the console's login prompt, logs in, and waits for the shell's prompt. The
+      templates are the console font's words, found wherever they are on the screen.
+    params: [user]
+    steps:
+      - wait: { see: see/login.png, within: 400 }
+      - login: ${user}
+      - wait: { see: see/prompt.png, within: 60 }
+
+  desktop-up:
+    about: >
+      Waits for OpenWindows' desktop on the color screen: a jet term's title on its title bar
+      (not focused, the color it has before any click), then the screen still for 3 seconds,
+      the jets and the Virtual Universe drawn. A still screen alone is not enough: between the
+      splash and the desktop the screen is plain blue for 40 seconds. A template of black
+      letters alone is not enough either: it matches the screen while X has it all black.
+    steps:
+      - wait: { see: see/jet-term.png, screen: 2, within: 600 }
+      - wait: { stable: 3, screen: 2, within: 120 }
+
+  openwin:
+    about: Starts OpenWindows 3 on the color screen, from the console's shell.
+    steps:
+      - shell: openwin -dev /dev/cgthree0
+
+  openwin-olwm:
+    about: Starts OpenWindows 3 with olwm, the plain X11 window manager, on the color screen.
+    steps:
+      - shell: openwin-olwm -dev /dev/cgthree0
+
+  later:
+    about: >
+      Runs a command on the X display after a delay, started from the console before OpenWindows,
+      with X's mouse acceleration turned off first, so the page's pointer moves the Sun's one for
+      one.
+    params: [delay, command]
+    steps:
+      - shell: "sh -c 'sleep ${delay}; DISPLAY=unix:0; export DISPLAY; xset m 1 1; ${command}' &"
+
+  pointer-one-to-one:
+    about: Turns off X's mouse acceleration from a shell on the desktop, and clears it.
+    steps:
+      - shell: xset m 1 1; clear

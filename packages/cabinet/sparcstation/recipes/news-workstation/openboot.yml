@@ -1,0 +1,15 @@
+recipe: openboot
+about: >
+  The SPARCstation 2's boot PROM stopped before it boots, in its new command mode, after banner.
+include: [lib.yml]
+from: boot
+steps:
+  - at: 44
+  - type: "{stop-a}"
+  - at: 50
+  - type: n
+  - at: 54
+  - type: "banner\r"
+  - at: 60
+  - shot: banner
+  - save: openboot

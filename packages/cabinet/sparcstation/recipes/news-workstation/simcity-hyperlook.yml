@@ -1,0 +1,21 @@
+recipe: simcity-hyperlook
+about: >
+  HyperLook SimCity on the NeWS workstation's desktop, with the Welcome window and the scenario
+  chooser up.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; simcity &
+  - mark: simcity
+  - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
+    note: the scenario chooser
+  - wait: { stable: 3, screen: 2 }
+  - mark: welcome
+  - shot: welcome
+  - save: simcity-hyperlook

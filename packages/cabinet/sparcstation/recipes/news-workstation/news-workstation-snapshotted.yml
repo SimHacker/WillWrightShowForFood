@@ -1,0 +1,20 @@
+recipe: news-workstation-snapshotted
+about: >
+  Logged in as don, OpenWindows 3 on the color screen, the pointer in the shell jet, X's mouse
+  acceleration off. The catalog's systems/news-workstation-snapshotted.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - mark: logged-in
+  - openwin
+  - desktop-up
+  - mark: openwin
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - pointer-one-to-one
+  - wait: { stable: 3, screen: 2 }
+    note: the shell has cleared and drawn its prompt and cursor
+  - mark: desktop
+  - shot: desktop
+  - save: news-workstation-snapshotted

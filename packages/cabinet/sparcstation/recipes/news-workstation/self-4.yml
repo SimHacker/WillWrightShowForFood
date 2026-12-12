@@ -1,0 +1,17 @@
+recipe: self-4
+about: >
+  Self 4.0 in a cmdtool under OpenWindows 3 with olwm, started on the display a while after the
+  window system.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - later: { delay: 60, command: "cmdtool -Wp 0 450 -Ws 900 400 self" }
+  - openwin-olwm
+  - mark: openwin
+  - wait: { see: see/welcome-to-self.png, screen: 2, within: 900 }
+    note: the welcome world
+  - wait: { stable: 3, screen: 2 }
+  - mark: self
+  - shot: self
+  - save: self-4

@@ -18,18 +18,14 @@
 // on SCSI target 3 defaults to disks/sunos413.hd there; its writes are kept in memory and
 // dropped at exit unless --hd-write is given.
 
-import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync, writeSync, writeFileSync, openSync, closeSync, readSync, fstatSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, writeSync, writeFileSync, openSync, closeSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { createHash } from "node:crypto";
-import { crc32, deflateSync } from "node:zlib";
-import { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "../dist/sparc/bwtwo.js";
-import { Cgthree, CG3_WIDTH } from "../dist/sparc/cgthree.js";
 import { CONTROL, SHIFT, SunKeyboard, SunMouse, TYPE5_CODES, keyForChar } from "../dist/sparc/sunkbd.js";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
+import { FileBlocks, fileSha1, makeCard, writeCardPng as writeCardPngFile } from "./sparc-host.mjs";
 import { disasm } from "../dist/sparc/disasm.js";
 
 const args = process.argv.slice(2);
@@ -59,41 +55,6 @@ const saveNvram = opt("--save-nvram", null);
 const loadPath = opt("--load", null);
 if (savePath && hdWrite) throw new Error("--save keeps the disk's writes in the snapshot; --hd-write has already put them in the image");
 
-/** A raw disk image read through a file descriptor. Writes stay in memory unless --hd-write. */
-class FileBlocks {
-	constructor(path, writable) {
-		this.fd = openSync(path, writable ? "r+" : "r");
-		this.blocks = Math.floor(fstatSync(this.fd).size / 512);
-		this.writable = writable;
-		this.overlay = new Map();
-	}
-	read(lba, count, into) {
-		if (lba + count > this.blocks) return false;
-		readSync(this.fd, into, 0, count * 512, lba * 512);
-		for (let i = 0; i < count; i++) {
-			const b = this.overlay.get(lba + i);
-			if (b) into.set(b, i * 512);
-		}
-		return true;
-	}
-	write(lba, data) {
-		const count = data.length / 512;
-		if (lba + count > this.blocks) return false;
-		if (this.writable) writeSync(this.fd, data, 0, data.length, lba * 512);
-		else for (let i = 0; i < count; i++) this.overlay.set(lba + i, data.slice(i * 512, (i + 1) * 512));
-		return true;
-	}
-	/** The blocks written since the image, for a snapshot. */
-	writtenBlocks() {
-		return this.overlay;
-	}
-	/** Replaces those blocks. */
-	setWrittenBlocks(blocks) {
-		this.overlay.clear();
-		for (const [lba, b] of blocks) this.overlay.set(lba, b.slice());
-	}
-}
-
 const scsi = [];
 if (hdPath !== "none" && existsSync(hdPath)) {
 	const disk = new ScsiDisk(new FileBlocks(hdPath, hdWrite));
@@ -121,12 +82,7 @@ const diskShas = () => {
 	const shas = {};
 	for (const [id, path] of [[3, hdPath !== "none" && existsSync(hdPath) ? hdPath : null], [1, hd1Path]]) {
 		if (!path) continue;
-		const hash = createHash("sha1");
-		const fd = openSync(path, "r");
-		const buf = Buffer.alloc(64 << 20);
-		for (let at = 0, n; (n = readSync(fd, buf, 0, buf.length, at)) > 0; at += n) hash.update(buf.subarray(0, n));
-		closeSync(fd);
-		shas[id] = hash.digest("hex");
+		shas[id] = fileSha1(path);
 	}
 	return shas;
 };
@@ -135,11 +91,7 @@ const diskShas = () => {
 // roms/cgthree.zip. A list, --fb bwtwo,cgthree, puts one in each slot from 1, so the first is the
 // console; a screen's PNG then has the slot in its name, x.png as x.s1.png and x.s2.png.
 const fbName = opt("--fb", null);
-const card = (name) => {
-	if (name === "bwtwo") return new Bwtwo(execFileSync("unzip", ["-p", join(W, "roms/bwtwo.zip"), "bw2_525-1081-01.bin"]));
-	if (name === "cgthree") return new Cgthree(execFileSync("unzip", ["-p", join(W, "roms/cgthree.zip"), "sunw,501-1415.bin"]));
-	throw new Error(`unknown --fb ${name}`);
-};
+const card = (name) => makeCard(name, W);
 const fbs = fbName ? fbName.split(",").map(card) : [];
 const fb = fbs[0] ?? null;
 // --kbd attaches a Type 5 keyboard and a mouse; with a frame buffer the PROM then uses the screen.
@@ -164,38 +116,8 @@ function writePng(file) {
 	fbs.forEach((card, i) => writeCardPng(file.replace(/(\.png)?$/, `.s${i + 1}.png`), card));
 }
 
-/** A screen as a PNG: 1-bit grayscale for the bwtwo, 8-bit with the color map for the cgthree. */
 function writeCardPng(file, fb) {
-	const color = fb instanceof Cgthree;
-	const stride = color ? CG3_WIDTH : BW2_STRIDE;
-	const raw = Buffer.alloc(BW2_HEIGHT * (stride + 1));
-	for (let y = 0; y < BW2_HEIGHT; y++) {
-		const row = y * (stride + 1);
-		if (color) raw.set(fb.vram.subarray(y * stride, (y + 1) * stride), row + 1);
-		else
-			for (let x = 0; x < stride; x++) {
-				const off = y * stride + x;
-				raw[row + 1 + x] = ~(fb.vram[off >> 2] >>> (24 - (off & 3) * 8)) & 0xff;
-			}
-	}
-	const chunk = (type, data) => {
-		const len = Buffer.alloc(4);
-		len.writeUInt32BE(data.length);
-		const td = Buffer.concat([Buffer.from(type), data]);
-		const crc = Buffer.alloc(4);
-		crc.writeUInt32BE(crc32(td));
-		return Buffer.concat([len, td, crc]);
-	};
-	const ihdr = Buffer.alloc(13);
-	ihdr.writeUInt32BE(BW2_WIDTH, 0);
-	ihdr.writeUInt32BE(BW2_HEIGHT, 4);
-	ihdr[8] = color ? 8 : 1;
-	ihdr[9] = color ? 3 : 0;
-	const plte = color ? [chunk("PLTE", Buffer.from(fb.dac.colors))] : [];
-	writeFileSync(
-		file,
-		Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), ...plte, chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]),
-	);
+	writeCardPngFile(file, fb);
 	process.stderr.write(`[screen at ${(m.cpu.cycles / SS1.clock).toFixed(1)} s: ${file}]\n`);
 }
 

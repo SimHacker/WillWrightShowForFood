@@ -243,6 +243,13 @@ file, with every input at a fixed emulated second. The plan:
 - **Recording**: the page records what a person does as a session (inputs stamped in cycles),
   and exports it as a recipe to edit: the hand-made snapshots of "Snapshots from the page"
   become recipes too.
+- **Narrated demos with chapters**: Don: "this will be GREAT for demonstrating Self. I want to
+  record a self demo that plays back and you can link into different parts of it from the
+  document narrating it. one underlying emulator switching snapshots." A demo is a recipe whose
+  `mark`s are its chapters; a mark with `checkpoint: true` saves a snapshot there. A link in the
+  narration names the recipe and a mark: the one emulator loads that checkpoint and plays on from
+  the step after it, so any part starts at once, with no replay from the beginning. The Self demo,
+  from `self-4.zip`, is the first.
 - **Live figures in documents**: Don: "the screen snapshots in the manual can be emulator state
   snapshots that have clipped screenshot views embedded in the document, click to open up the
   live emulator view full size. embedded illustrations could even run live. cropped emulator
@@ -254,7 +261,11 @@ file, with every input at a fixed emulated second. The plan:
   different states": a view is a machine and a rectangle, so one page can hold several views
   into one running machine (a stack and its property sheet, side by side) and views into
   several machines, each resumed from its own snapshot, at the same state or at different
-  ones (before and after `Apply`). The HyperLook manual's screen figures are the first use; the
+  ones (before and after `Apply`). "we can do this treatment to the hyperlook and the simcity
+  manuals! that is why we need a re-runnable tunable iteratable pipeline.": every figure of both
+  manuals is a recipe, so when the emulator, a disk or a figure's setup changes, rerunning the
+  recipes remakes every snapshot and every still, and a figure is tuned by editing its recipe
+  and running it again. The HyperLook manual's screen figures are the first use; the
   screen angels' looks (`src/angel/`) are the same pixel matching, for finding where things are.
 
 ### Snapshots from the page
