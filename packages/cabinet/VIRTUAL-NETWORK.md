@@ -51,7 +51,8 @@ small router:
 
 - **Inside, nothing changes.** The guest is always `192.168.60.2`. Every other machine in the
   room is at its own address in the same `/24`: cabinet *n* is `192.168.60.(10 + n)`, so the
-  first players are `.11`, `.12`, `.13`. The room's server gives each cabinet its *n* when it joins.
+  host, player 0, is `.10`, and the players who join are `.11`, `.12`, `.13`. The room's server
+  gives each cabinet its *n* when it joins.
 - **Outgoing**, the adapter takes the IP packet out of the Ethernet frame and rewrites the source
   address from `.2` to its own `.(10 + n)`, then sends it to the cabinet whose address is the
   destination.
@@ -67,9 +68,9 @@ small router:
   `talk` do; they get a rewrite when someone needs them.
 
 Because every cabinet numbers the others the same way, one `/etc/hosts` serves all of them:
-`player1` is `.11`, `player2` is `.12`, and so on, on the disk once. There is no limit of two,
+`player0` is `.10`, `player1` is `.11`, and so on, on the disk once. There is no limit of two,
 and no snapshot per player: any number of cabinets resume the same snapshot, and each is
-`player`*n* to the others. SimCity's Add Player... takes `player2:0`.
+`player`*n* to the others. SimCity's Add Player... takes `player1:0`.
 
 The adapter can also be the network's router, `192.168.60.1`, to services that are not machines:
 a time server, tiny-tip, a telnet bridge to an operator's list of real hosts. Never an open relay.
@@ -78,12 +79,12 @@ a time server, tiny-tip, a telnet bridge to an operator's list of real hosts. Ne
 
 1. The LANCE's transmit and receive connected through the worker to the page's adapter. Its
    rings have not carried real traffic yet; the first `ping` tests them.
-2. The adapter, and the `BroadcastChannel` transport: two tabs, `ping player2`.
-3. On the disk: `/etc/hosts` with `player1` to `player9`, and a way for the second cabinet to
-   allow the first on its display (`xhost +player1`) and start SimCity's sound server
+2. The adapter, and the `BroadcastChannel` transport: two tabs, `ping player1`.
+3. On the disk: `/etc/hosts` with `player0` to `player244`, and a way for the second cabinet to
+   allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
    a step the page runs on joining.
-4. Add Player... `player2:0` from the first cabinet's SimCity. Both hear their sounds: SimCity's
+4. Add Player... `player1:0` from the first cabinet's SimCity. Both hear their sounds: SimCity's
    `send` to the `Sound` interpreter goes through each player's X server to that player's own
    sound server.
 5. The room's WebSocket on hyperties.org, and WebRTC: two computers.
@@ -99,7 +100,7 @@ gives each cabinet that joins its number, and with it its address. A link can as
 (`n=3`), for a name that should stay put. The room goes in the fragment, not the query
 (`…/simcitynet-x11-join/#room=k3x9q`), so it stays out of the server's logs and a reload keeps it.
 
-**The host.** The SimCity page has **Invite players**. It makes a room, joins it as player 1, and
+**The host.** The SimCity page has **Invite players**. It makes a room, joins it as player 0, and
 copies the link to the clipboard. That is all the host does; they keep playing.
 
 **A player joining** opens the link. The page resumes a second snapshot, `simcitynet-x11-join`:
@@ -137,7 +138,162 @@ are fine. A link posted to Hacker News would find these limits, roughly in this 
   real networks.
 - **The host's browser**, with a WebRTC connection per player, and the TURN relay for players
   behind NATs that need it.
-- **Addresses**: `.11` to `.254`, 244 cabinets in a room.
+- **Addresses**: `.10` to `.254`, 245 cabinets in a room.
 
 Every joiner runs a whole SPARCstation in their own browser to be an X terminal. That costs them,
 not the host or the server.
+
+## SimCityNet on Hacker News: Bridges Between Worlds (Don, 12 December 2026)
+
+A design for a link Don can post, built around the walk-up demo he gave at the InterCHI '93
+Interactive Experience in Amsterdam, whose theme was "Bridges Between Worlds": two networked
+SGI Indigos and anyone who came by. His proposal
+([SimCityNet: a Cooperative Multi User City Simulation](../../characters/will-wright/sources/1993-interchi-simcitynet-proposal/article.md))
+carried the theme through: "bridges between players" (talk, sound and shared cursors),
+"bridges between brands" (one game played across SPARCs, Indigos and X terminals), "bridges
+between dijks" (a model of the Amsterdam neighborhood near the conference), and a video
+projector showing the city's maps and graphs to the whole room.
+
+### What the link does
+
+The posted link is the splash, not a room. Most of the people who click it start a city of
+their own and become its host; the post never puts a hundred people in one SimCity. Each city
+is a room, its host invites whom they like, and the server carries only the meeting. The load
+grows with the number of cities, which costs the server almost nothing, not with the size of
+any one of them, which is where SimCity runs out (see *How it grows*, above).
+
+### Names: a room, a number, a name in the room, a name in the world
+
+- **The room** is named when its host starts it: an Amsterdam bridge and a few random letters
+  (`magere-brug-k3x9`), easy to read aloud and hard to guess.
+- **The player number** is given by the room's server: the host is 0, and each who joins takes
+  the next free one. It is the cabinet's address, `192.168.60.(10 + n)`.
+- **The name in the room**, `player0`, `player1`, ..., is what the guests use: `/etc/hosts` maps
+  it to the address, the same in every cabinet, so it means "player 3 of the room I am in", as a
+  short name in DNS means a host in the search domain. SimCity's player list and its "Added a
+  player on X11 Display" say `player3:0`.
+- **The name in the world** is DNS-shaped, the most specific part first:
+  `player3.magere-brug-k3x9`. The page, the server, links and logs use it, and nothing in the
+  guest has to know it. If guests one day need to reach another room ("bridges between
+  worlds", literally a display in one room opened by a SimCity in another), the adapter at
+  `.1` can answer name lookups for these names and give each foreign cabinet a local address,
+  as it does for its own room. SunOS 4 looks up names in `/etc/hosts` and NIS unless its
+  libc is changed to use the resolver; that has to be tried before anything depends on it.
+- **A person's own name**, typed on the splash, is the page's: the room's list of players shows
+  it beside the number. SimCity could show it too, if the host's page sends it to a few lines of
+  Tcl that the Talk line and the player list read.
+
+### The links
+
+The address bar is always the invite. Copying it and sending it to someone invites them, so
+nothing secret goes in it.
+
+| Link | Does |
+|------|------|
+| `/simcitynet` | the splash |
+| `/simcitynet#room=magere-brug-k3x9` | join that city as the next player |
+| `…#room=magere-brug-k3x9&view=maps` | join as the city's projector: a screen of maps |
+| `…#room=magere-brug-k3x9&n=3` | ask for player 3, a seat that should keep its name |
+
+Each seat has a key from the server, kept in the tab's `sessionStorage`. A reload in the same
+tab claims the same seat and number again; a copied link takes a new seat.
+
+### The splash
+
+One page, quick to read, that starts something with one click:
+
+- **SimCityNet, 1993: Bridges Between Worlds.** Multi Player SimCity for X11, which Don wrote
+  for DUX Software and showed at InterCHI '93, running on an emulated SPARCstation 2 with
+  SunOS 4.1.3 and OpenWindows in your browser, one workstation each, the city running on the
+  host's and drawn over X11 on everyone's, over a virtual Ethernet between browsers.
+- A paragraph of the 1993 proposal, and the screenshots of it on a Sun, an SGI and an X terminal.
+- Three doors, as at the conference:
+  - **Build a city**: a name for yourself, a city (a new one, one of the 23 that come with it,
+    or Amsterdam), and you are the host, with your invite link copied.
+  - **Walk up to a city**: the floor (below), cities whose hosts want strangers.
+  - **Watch the projector**: the floor's busiest city's maps, without running a workstation.
+- Live counts: cities, players, projectors.
+- What to expect: the workstation loads as a 7 MB snapshot, then the disk in 64 KB pieces as it
+  is read; a desktop computer and a recent browser; headphones for the sound; and the mouse and
+  keyboard captured while you play, until you let go of them the browser's usual way.
+
+**Amsterdam** is a city to make: the 1993 proposal's model of the neighborhood near the
+conference, laid out on the page, saved through the control port, and offered on the splash.
+
+### The floor: walking up to a stranger's city
+
+A host can mark their city open. The floor lists open cities: the name, the host's name, the
+players and the seats free, the population and the year, and a small picture of the map that
+the host's page sends every minute. **Walk up** joins as the next player. A host sets the seats
+(four by default, plus a projector), and a full city offers its projector instead.
+
+SimCityNet's own design already answers strangers: big decisions go to a vote, every player
+sees every cursor, and the Talk line is shared. The host can also send a player away, as their
+"I quit!" does: the host's page has SimCity resign that player's windows and the room drops
+them.
+
+### The projector: watching without a workstation
+
+The proposal's projector was a screen the whole room could see, showing maps and graphs so the
+players did not spend their own screen on them. Here it is a seat with `view=maps`: a
+workstation whose screen is the city's maps with their overlays, its graphs and the evaluation.
+To many people at once it is sent as pictures, not as X: the projector's page sends its
+screen to the server every few seconds and watchers load the latest picture, a webcam on the
+projector, as the coffee pots of the early web were watched. A picture every few seconds can be
+cached and served to any number of people. Players in the room can see it live as a WebRTC video
+track of the canvas; that goes from the projector's browser to each watcher, so it suits a
+handful.
+
+### When someone leaves
+
+Tk 3 cannot close an X display (SimCity's `CloseDisplay` is empty), and Xlib's default on a
+broken connection is to print "XIO: fatal IO error" and exit, which would end the game for
+everyone. So leaving has to be handled before the connection breaks:
+
+- **Closing the tab or Quit.** The page tells the room as it goes (`pagehide`), and the host's
+  page has SimCity resign that player's windows (`DoIResign`, as "I quit!" does). The display's
+  connection is left open with nothing drawn on it. The adapter never sends a reset for the
+  departed address; its packets are dropped.
+- **A crash or a lost network.** The room hears of it when the peer's connection closes. Until
+  SimCity resigns the player it may be writing to a display that will never answer, and a full
+  socket buffer would stop SimCity, control port and all. The adapter can prevent that: it
+  sees every packet, so for a departed address it can answer as a TCP sink, acknowledging
+  what SimCity sends so its writes never block. Requests that wait for a reply would still
+  wait. Testing on two tabs comes first: close a joiner's tab during a game and see what
+  SimCity does, then decide between the sink and letting SimCity exit and starting it again.
+- **The city outlives a crash.** The host's page saves the city through the control port
+  every few minutes (`sim SaveCityAs`, the file read back over the port) and keeps it in the
+  browser. If SimCity exits, or the host reloads, the page resumes the host snapshot, loads the
+  city (`sim LoadCity`) and adds back the players still in the room.
+
+### When the host leaves
+
+The city runs in the host's SPARCstation, so a host who leaves takes it with them, unless they
+hand it on. A city file is small, and every player's workstation has SimCity on its disk, so
+**Hand the city to...** sends the latest save to another player, whose page starts SimCity on
+their own workstation, loads it, and adds everyone back. The new host keeps its number, and the
+displays are open to the whole room, so nobody else has to do anything. A host who closes the
+tab without handing on gets the same, done for them, by the player who joined first. The
+host's tab has to stay open while the city runs; a tab in the background is slowed by the
+browser, and so is the city.
+
+### What it costs on hyperties.org
+
+- **Files**: each visitor fetches the emulator, a 7 MB snapshot and the parts of the disk they
+  read, once, then from their browser's cache. These are fixed files with sha1 names that can
+  be cached anywhere.
+- **The meeting**: a WebSocket per person while they are in a room, a few small messages a
+  minute.
+- **Relayed traffic**: only for the pairs whose NATs need TURN. TURN needs a cap per room and
+  in total, so that it fails as "this pair can't connect", not as the server's bandwidth.
+- **Projector pictures**: one upload every few seconds per projector, served from the cache.
+
+### The order of work, after the network
+
+1. The control port in `simcity.tcl`, and **Invite players** and the join snapshot.
+2. Leaving: the two-tab test, then the resign, the sink or the restart.
+3. Saving the city through the port; starting again from the save; handing the city on.
+4. The splash, with **Build a city**.
+5. The projector, and its pictures.
+6. The floor, with open cities, seats and **Walk up**.
+7. Amsterdam.
