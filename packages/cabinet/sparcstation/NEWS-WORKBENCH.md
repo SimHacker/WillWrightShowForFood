@@ -978,6 +978,33 @@ and his PDP-7 Forth with its live demo.
    programs used to put in `systemdict`; a program begins it and loads unchanged but for
    `systemdict` made that dictionary, as `psiber11.py` patches the Deck for news11.
 
+   Done so far (12 December 2026): that dictionary is a package,
+   [Lite.ps.3.0](news-workstation/Lite.ps.3.0), begun as `/Lite 3 0 findpackage beginpackage`.
+   The version is the server's, as with NeWS 3.0, TNT 3.0 and X11 3.0. NeWS 1.1 and
+   OpenWindows 2 have lite built in, so a program for all three begins the package only where
+   `LiteWindow` is missing. Its lite files are OpenWindows 2's, from FrameMaker's copy of that
+   NeWS library. All of them load. Lite windows and menus can be created, painted and reshaped;
+   `map`, which forks the window's event manager, still hangs. Then, joining lite to
+   OpenWindows 3's own services (Don, 12 December 2026):
+   - **Selections**: OpenWindows 2's `selcompat.ps` connected lite programs to the new
+     selection service. Brought up to OpenWindows 3's `selection.ps`, and through
+     `Xselection.ps` to X11's, it lets NeMACS and PSIBER cut and paste with xterm, FrameMaker
+     and the TNT programs.
+   - **Keys and focus**: `kbdcompat.ps` did the same for the keyboard; OpenWindows 3's
+     `keysint.ps`, `keyboard.ps` and `focus.ps` give function keys and the same focus rules as
+     every other window.
+   - **Tracking the mouse**: lite's `getclick`, `getrect` and `interactivemove` run their own
+     event loops; built on `track.ps` and `fullscreen.ps` instead, they track the way TNT's
+     windows do.
+   - **Window frames and menus**: lite windows draw their own frames. They could take owm's
+     tabbed frames and pie menus instead, so a lite program looks like the rest of the desktop.
+   - **Help, damage, defaults**: OpenWindows 3's help, damage and defaults services, for the Help
+     key, repainting, and the user's colors and fonts.
+   - **Instance variables**: OpenWindows 2 gave each instance its own copy of an instance
+     variable's array or dictionary, and OpenWindows 3 shares one among all of them (the
+     warnings on the console as lite loads). Those initial values belong in each class's `new`,
+     or two lite windows can share one list.
+
 ## Risks
 
 - The emulator answers as a Type 5 keyboard. `sun4_keys.ps` is already in
