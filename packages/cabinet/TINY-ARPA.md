@@ -20,7 +20,8 @@ A modem device for any machine's serial port, and a phone network between them.
   and ring drive the card's status lines. Bytes cross the line at the connected rate, so a 300 baud
   line is as slow as a real one. An acoustic coupler mode skips the AT commands: the line is up when the
   handset is down.
-- **The exchange** maps phone numbers to endpoints. An endpoint is another machine in the same
+- **The exchange** maps phone numbers to endpoints, over the transports of
+  [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md). An endpoint is another machine in the same
   page, a machine in another tab (`BroadcastChannel`), a machine on another computer (through
   tiny-titan's WebSocket server), or a service: tiny-tip, a tiny-its, a Forth, a UNIX.
 - **The directory** lives on tiny-titan's server: register a number for an endpoint, look one up,

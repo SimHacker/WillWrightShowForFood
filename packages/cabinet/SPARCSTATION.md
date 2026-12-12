@@ -1035,8 +1035,11 @@ Built, in `apps/ties`:
 Not built:
 
 - **WebGPU** for the frame buffer ([above](#the-frame-buffers)).
-- **The network** later: the LANCE on the cabinet's WebSocket transport
-  ([TINY-ARPA.md](TINY-ARPA.md)), so a NeWS client outside the machine can reach `xnews`.
+- **The network** later: the LANCE on the cabinet's virtual network
+  ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)): rooms met through hyperties.org, WebRTC between
+  cabinets, and 1:1 NAT in each, so every snapshot keeps `192.168.60.2` and is still its own
+  machine on the wire. Then a NeWS client outside the machine can reach `xnews`, and SimCity
+  can add a player on another person's SPARCstation.
 
 ## Order of work
 
