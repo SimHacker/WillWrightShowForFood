@@ -1238,6 +1238,17 @@ and his PDP-7 Forth with its live demo.
       mail, the BBS's sponsor, and the reason a stranger's account works on a machine you
       broke into. Crimesharing is the evil career the player is offered (Don: "Crimesharing
       sounds like a great evil career!").
+    - **crack-ollie.ops5 on the MILNET** (Don): Don's OPS5 break-in program for CMSC421
+      at the University of Maryland ("A useful OPS-5 program", Project 6;
+      [`crack-ollie.ops5.txt`](../../../characters/don-hopkins/sources/crack-ollie.ops5.txt)),
+      an expert system that follows `.rhosts` trust, guessed and missing passwords and a
+      writable `passwd` from host to host. Its world becomes hosts on a simulated MILNET:
+      `tycho`, `basement` (users ron, casey, fawn and ollie), `intimus-007s` ("the ace of
+      security paper shredders", where ollie's `diary` is), `mimsy`, `dormouse`, and `prep`
+      with rms. Its goal is to mail the diary and the notes to `post-talk-rumor` at `ucbvax`.
+      The paper shredder is a host you can log in to. Later, with a VAX emulator, Maryland's
+      own machines come back, mimsy, brillig and gyre (gymble was a Pyramid), so the rlogin
+      pie menus have real hosts to reach.
     - **Titles** (13 December 2026, not yet chosen): Don's "Grand Theft Network" and "Grant
       Theft Edu" (the labs ran on grants, and the hosts are `.edu`) sit close to Grand Theft
       Auto's name, so they fit better inside the game: the BBS's name, the first mail's
