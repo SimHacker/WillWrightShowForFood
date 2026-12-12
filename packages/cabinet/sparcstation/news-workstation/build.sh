@@ -24,7 +24,9 @@
 #                      emacs.ps
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
 #   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
-#                      (system runs home, apps, news11, nemacs, sounddev and simcitynet)
+#   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
+#                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
+#                      (system runs home, apps, news11, nemacs, sounddev, simcitynet and sdi)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -272,6 +274,7 @@ system() {
 
 	news11
 	nemacs
+	sdi
 
 	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
 	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
@@ -426,7 +429,24 @@ finish() {
 	echo "finished; make the snapshots that run on these again (NEWS-WORKBENCH.md)"
 }
 
+# Mark Weiser's SDI for SunView, with his pie menus: the version for Sun-3s and Sun-4s under
+# SunOS 3 and 4.0 (its README: "all known 68020 and SPARC Suns as of 6/1/88"), from
+# PieMenus/SunView/sdi.tgz, in /usr/local/src/sdi, don's, to read and build. make-sdi.sh, there
+# too, builds it on the machine into /usr/local/bin/sdi. Also onto a work image: build.sh sdi.
+sdi() {
+	mkdir -p "$T/sdi"
+	bsdtar -xzf "$G/PieMenus/SunView/sdi.tgz" -C "$T/sdi"
+	# source_converter's main ends without a return, so its exit status is whatever was left
+	# in the register, and 4.1.4's make stops on it.
+	perl -0pi -e 's|(printf\(" \.long __start_of_text\\n"\);\n)\}|$1\texit(0);\n}|' "$T/sdi/sdi/source_converter.c"
+	grep -q 'exit(0)' "$T/sdi/sdi/source_converter.c"
+	cp "$HERE/make-sdi.sh" "$T/sdi/sdi/make-sdi.sh"
+	pack "$T/sdi/sdi" "$T/sdi.tar"
+	$U rm "$SYS" /usr/local/src/sdi 2>/dev/null || true
+	install_tar "$SYS" "$T/sdi.tar" /usr/local/src/sdi 100 10
+}
+
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simcitynet) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simcitynet" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simcitynet | sdi) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simcitynet|sdi" >&2; exit 2 ;;
 esac

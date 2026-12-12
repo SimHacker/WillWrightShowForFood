@@ -26,4 +26,6 @@ cd /usr/local/src/simcity-keygen
 cc -O -o /usr/local/bin/simcity-keygen keygen.c > make.log 2>&1
 echo "keygen: cc exit $?"
 ls -l /usr/local/bin/simcity-keygen
+# Mark Weiser's SDI, from its source in /usr/local/src/sdi (build.sh sdi).
+sh /usr/local/src/sdi/make-sdi.sh | grep -v 'MACHINE BUILD DONE'
 echo "MACHINE BUILD DONE"

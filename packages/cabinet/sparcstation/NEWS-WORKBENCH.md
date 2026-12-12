@@ -28,6 +28,14 @@ disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYC
   and the others on `/sd2` and `/sd3`. No `fstab` line is needed. `probe-rc-disks.yml` tests it.
   A disk is swapped from power on, or into a snapshot taken with the slot empty, never under
   a running system that has it mounted. To do: the page's choice of image for each slot.
+  - **Disks in the browser's own storage** (Don, 12 December 2026): a slot whose disk is a file
+    in the origin private file system, beside the page's snapshots (`cabinet-snapshots`, in
+    `src/save/shelf.ts`), read and written block by block where it lies: a `BlockDevice`
+    (`src/sparc/scsi.ts`) over a `FileSystemSyncAccessHandle`, which a worker, where the
+    machine runs, can read and write synchronously, as `BlockDevice` does. Your own disk, kept
+    across visits. With it, ways to make one (blank, or a copy of a published image), upload
+    one from a file, download one, name and delete them, and, signed in to GitHub or Google
+    Cloud with the right credentials, copy one to or from a repository's release or a bucket.
 
 The machine is a SPARCstation 2 with 64 MB, a bwtwo console and two cgthrees, in SBus slots 1, 2
 and 3. Most entries use the first cgthree and leave the second alone: nothing draws on it, and
@@ -1092,11 +1100,38 @@ and his PDP-7 Forth with its live demo.
       The BBS is a fictional one, a simulation on the network, room for more BBSes later.
     - **The time-traveling magic ARPANET** carries you between machines of different decades,
       which explains the anachronisms: a 1994 Sun reaching a 1980s BBS and a PDP-10 running ITS.
+    - **The next clue is in INFO** (Don): on ITS, something you have to look up in EMACS's
+      INFO, as the tourists learned ITS and Lisp from its documentation. EMACS and INFO are
+      at their best over SUPDUP, so the puzzle wants a SUPDUP terminal (Don: "you need a
+      supdup terminal emulator for the best experience"), which is SoftTTY's SUPDUP, below,
+      finished. On a glass TTY it is still possible, only harder, and a screen angel watching
+      can grade the player on the difficulty they chose by how they connected, and on what
+      they managed on the way: finding SoftTTY in NeWS's pie menus and starting it, say.
     - **The other emulators start when you connect to them** over the virtual network
       ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)): ITS for Zork, the BBS, and others.
     - **Different ways of connecting**, each one a lesson: `telnet` from a shell, a jet, SunView's
       `shelltool`, and SoftTTY, Don's PostScript terminal emulator, run in NeWS with its `telnet`
       (`PieMenus/NeWS/telterm.ps`). SUPDUP to ITS where the terminal speaks it.
+    - **A time-traveling interactive network mystery room** (Don). Solving it means running
+      the demos on every window system here (SunView, NeWS 1.1, OpenWindows, X11), and on the
+      other machines too, down to their hardware. On the PDP-7 with PIXIE, say: start Forth,
+      run its ring demo, and look at the rings it builds, in the PIXIE rings panel's 3D view
+      and in the outline
+      ([the ring outliner](../TINY-TITAN.md#the-ring-outliner)). The word they show is the
+      password for logging in to some other computer. A clue like that can only be read by
+      running the real program on the real machine. Another, found by running the Forth demo
+      ([`forthDemo` in `src/forth.ts`](../src/forth.ts)) to its end: the octal address of the
+      tip of the daisy's top petal. That is 1707, the vector word `213032` that ends at
+      (560, 784), the highest point on the 340, and the word at 1710 starts back down from
+      it. `CS` starts the display list over, so the same lines give the same address every
+      time. You read it by clicking the stroke or looking in the memory panel.
+    - **A seed per player** (Don): the clues come from a random seed, so everyone's are
+      different and a shared answer works only for whoever found it. A walkthrough can still
+      teach the way. For example, a turn before the daisy (`CS 17 RT DAISY HT`) changes which
+      petal is on top and which word draws its tip. The seed also picks the word the PIXIE
+      rings spell, the mail you find and the host it sends you to. The seed is kept with the
+      player's snapshot, the screen angel checks answers against it, and a recipe with a fixed
+      seed plays the story through as its test.
 
     **SoftTTY's SUPDUP and line saving**, as the files have them (`PieMenus/NeWS`): every version
     (`telterm.ps`, `term.ps`, `term-1.ps`, `term-2.ps`, `newterm.ps`, `fasterm.ps`, `dumb.ps`,
