@@ -6,8 +6,8 @@
 NCD X terminal) with David Levitt's Bounce and Marc Canter's Media Band at the MIDI Zoo. The
 tour dates and exhibits are in
 [electric-carnival.md](../../will-wright/sources/art-net-simcity-archive/electric-carnival.md);
-what the cabinet takes from the report is in
-[VIRTUAL-NETWORK.md](../../../packages/cabinet/VIRTUAL-NETWORK.md#the-electric-carnival-lollapalooza-94-don-12-december-2026).*
+SimCityNet's history, and what it takes from the report, is in
+[SIMCITYNET.md](../../../packages/cabinet/SIMCITYNET.md#the-electric-carnival-lollapalooza-94).*
 
 ---
 

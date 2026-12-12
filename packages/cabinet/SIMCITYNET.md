@@ -18,6 +18,54 @@ Soul City's characters sit in them as advisors and mayors. It is all one live em
 the same one Mnemopolis's machines are on: ITS and Zork, MUD at Essex, the PDP-7 and PIXIE,
 NeWS and HyperLook.
 
+## Where it comes from: InterCHI '93 and the Electric Carnival (Don, 12 December 2026)
+
+### InterCHI '93: Bridges Between Worlds
+
+Don gave SimCityNet's walk-up demo at the InterCHI '93 Interactive Experience in Amsterdam,
+whose theme was "Bridges Between Worlds": two networked SGI Indigos and anyone who came by. His
+proposal
+([SimCityNet: a Cooperative Multi User City Simulation](../../characters/will-wright/sources/1993-interchi-simcitynet-proposal/article.md))
+carried the theme through: "bridges between players" (talk, sound and shared cursors),
+"bridges between brands" (one game played across SPARCs, Indigos and X terminals), "bridges
+between dijks" (a model of the Amsterdam neighborhood near the conference), and a video
+projector showing the city's maps and graphs to the whole room.
+
+### The Electric Carnival, Lollapalooza '94
+
+SimCityNet's other walk-up show: Interval Research's Electric Carnival, a tent of 60 or so
+kiosks that traveled with Lollapalooza through the summer of 1994, from Las Vegas on 7 July to
+Los Angeles on 5 September
+([electric-carnival.md](../../characters/will-wright/sources/art-net-simcity-archive/electric-carnival.md)).
+Its SimCity exhibit, "SimCity Without Walls", was two kiosks that carpenters built, one for an
+SGI Indigo (SGI had given Don one to port SimCity to) and one for an NCD X terminal (NCD had
+given him one, for the same), two people sharing one city. Don's SPARCstation 2 stayed home.
+He was there in Englewood, Colorado on 9 July, and in Mountain View on 27 and 28 August, with
+David Levitt's Bounce at the MIDI Zoo beside it and, in Mountain View, Marc Canter's Media
+Band. Don was at Kaleida Labs then, and the
+Carnival was a step on his way to Interval, which hired him in 1996 for a year before Maxis:
+first a talk there (1993), then running into David Levitt at SIGGRAPH as David moved from
+Massachusetts to Palo Alto to work at Interval, then Lollapalooza (Don's recollection; the
+SIGGRAPH year is not pinned down). Kids and adults played, and Interval
+interviewed them, for its research into what people were doing with technology.
+
+Interval's planning report for the tent, excerpted in *Might* and then in *Harper's*
+(["Targeting the Stoned Cyberpunk"](https://harpers.org/archive/1994/12/targeting-the-stoned-cyberpunk/),
+December 1994; kept in the repo as
+[1994-12-harpers-targeting-the-stoned-cyberpunk.md](../../characters/don-hopkins/sources/1994-12-harpers-targeting-the-stoned-cyberpunk.md)),
+expected 15,000 to 30,000 people a concert, most of them sixteen to twenty-four and, it said
+frankly, "drunk, stoned, tripping, or otherwise chemically altered", and Paul Allen paid a
+reported $2 million for the tent. What it says a walk-up crowd needs is the brief for the
+splash and the floor
+([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#simcitynet-on-hacker-news-bridges-between-worlds-don-12-december-2026)),
+sober or not: brief, self-contained experiences; interface images larger
+and clearer than normal; clear signs; facilitators to help people choose; the show keeping
+track of time for them; something to take home, a printout tied to a survey; no heavy-handed
+crowd control ("Humor? Costumes?"); and above all, set them up for success, since they "don't
+want to fail, especially in public." On the
+floor, the waiting room's teachers and advisors are the facilitators, and a seat's first
+minute should already be fun.
+
 ## Under the game, the whole machine (Don, 12 December 2026)
 
 You came to play SimCity, ostensibly. Around the game is a Mnemopolis of its own: NeWS, Self,
