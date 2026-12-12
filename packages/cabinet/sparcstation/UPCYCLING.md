@@ -31,8 +31,10 @@ The journal of how each was found is [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md) (the
   systems, can each have one. A screen nobody is looking at is not drawn
   and costs nothing. `build.sh home` makes `/dev/cgthree1`, which MAKEDEV had not.
 - **64 MB** of memory.
-- **The IDPROM.** A blank one is written as a SPARCstation 1: Ethernet `8:0:20:0:0:1`, host id
-  `51000001`. Real machines had a unique one from the factory.
+- **The IDPROM.** A blank one is written for the model: Ethernet `8:0:20:0:0:1`, host id
+  `51000001` on a SPARCstation 1 and `55000001` on an SS2. Real machines had a unique one from
+  the factory. A `hostid` parameter on the link, to show licenses failing, is designed in
+  [PAGE-AND-GUEST.md](PAGE-AND-GUEST.md#the-machines-id-a-link-that-breaks-the-key).
 - **The clock** is the host's time, set when the machine is built and again when a snapshot is
   loaded, so a machine resumed from a snapshot made last month knows today's date.
 - **The hostname** is `bongo`, Don's SPARCstation 2. ttya's getty is off, since with no frame

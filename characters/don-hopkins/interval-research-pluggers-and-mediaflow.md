@@ -6,6 +6,15 @@
 
 **Massively fun.** Exhilarating to edit **running simulations** in Bounce while live video composited underneath. Interesting people **always visiting** to give talks — Don had already been there **about a year earlier** as a guest speaker on [**pie menus**](pie-menus-chi-88-and-beyond.md) and **SimCity**, then came back to work in the factory.
 
+**The way in, a step at a time** (Don, 12 December 2026, from memory): first the talk; then
+running into [David Levitt](../david-levitt/) at SIGGRAPH, as David was moving from Massachusetts
+to Palo Alto to work at Interval; then Multi Player SimCity at Interval's
+[Electric Carnival](../will-wright/sources/art-net-simcity-archive/electric-carnival.md) on the
+Lollapalooza tour, summer 1994, while Don was still at Kaleida, a warm-up for being hired; then a
+year at Interval (1996–1997); then Maxis. The pie-menu timeline dates the talk with the IBM
+Almaden one of June 1993, which puts it about three years before the hiring rather than one;
+which SIGGRAPH is not pinned down.
+
 ## Two parallel projects (worked on both at once)
 
 **MediaFlow** and **Bounce / Body Electric** were **separate but related** — not one port of the other. Don worked on both simultaneously, plus **Macromedia Director plug-ins**, [**Tom Ngo's ECG**](tom-ngo-embedded-constraint-graphics-at-interval.md), and the [Pluggers](https://donhopkins.com/home/interval/pluggers) component survey.

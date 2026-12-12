@@ -296,7 +296,11 @@ Its SimCity exhibit, "SimCity Without Walls", was two kiosks that carpenters bui
 SGI Indigo (SGI had given Don one to port SimCity to) and one for an NCD X terminal (NCD had
 given him one, for the same), two people sharing one city. Don's SPARCstation 2 stayed home.
 He was there in Englewood, Colorado on 9 July, and in Mountain View on 27 and 28 August, with
-David Levitt's Bounce at the MIDI Zoo beside it. Kids and adults played, and Interval
+David Levitt's Bounce at the MIDI Zoo beside it. Don was at Kaleida Labs then, and the
+Carnival was a step on his way to Interval, which hired him in 1996 for a year before Maxis:
+first a talk there (1993), then running into David Levitt at SIGGRAPH as David moved from
+Massachusetts to Palo Alto to work at Interval, then Lollapalooza (Don's recollection; the
+SIGGRAPH year is not pinned down). Kids and adults played, and Interval
 interviewed them, for its research into what people were doing with technology.
 
 Interval's planning report for the tent, excerpted in *Might* and then in *Harper's* ("Targeting

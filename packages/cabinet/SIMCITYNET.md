@@ -61,6 +61,8 @@ What is on the work disk now, and what is still missing
   ours to modernize: the full Tcl of the released 2.17 is on the disk, loaded at start, and
   changeable while it runs. Nothing a newcomer meets should need the manual.
 - **One person, one vote**, however many screens they have.
+- **Accessibility first**: playable with a one-button mouse, a trackpad, two buttons, a keypad or
+  a finger, with the pie menus still easy, and nothing that needs pointer lock or a chord.
 - **Wide open by default**, a 1993 lab where everyone trusts everyone, and tightened, when a room
   wants it, at the switch, outside every guest.
 - **What matters lives outside the guests**: cities saved on the server, trust rules in the
@@ -96,6 +98,11 @@ about the original worth knowing, and the reference says which. A player can swi
 the middle of a game, since the city is the same file in all of them.
 
 ## The designs, and what each owns
+
+[sparcstation/PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md) owns the guest talking to the
+page (a serial line from Tcl and NeWS, so Open on My Other Screen can show the screen), mouse
+profiles for one, two or three buttons, a keypad and touch, and the `hostid` link that shows
+SimCity's melting copy protection.
 
 | Design | Owns |
 |---|---|
