@@ -224,6 +224,12 @@
 	let wantTimer;
 	/** A screen's stage is the fullscreen element, so that screen and its bar fill its window: which, or -1. */
 	let fullSlot = $state(-1);
+	/** Full screen, the bar is out of sight until the unlocked pointer touches the top edge. */
+	let peek = $state(false);
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let peekTimer;
+	/** The pointer is over the bar itself. */
+	let onBar = false;
 	/** The Sun cursor has been seen following the pointer, so the browser's is hidden over the screen. */
 	let tracking = $state(false);
 	/** @type {{ model: string, seconds: number, speed: number, bytes: number, written: number, kept: boolean, rate: number } | null} */
@@ -305,6 +311,7 @@
 		if (locked) {
 			wantLock = false;
 			mouseSlot = lockedSlot;
+			peek = false;
 		} else if (was >= 0) {
 			const v = views[was];
 			const asked = letting;
@@ -319,6 +326,13 @@
 				showEscNote(escThrough ? `Escape went to the Sun, and the browser let the pointer go: ${again}.` : `Escape let the pointer go, and the Sun did not get it: ${again}.`);
 			}
 		}
+	}
+
+	/** The full-screen bar shown, for `ms` or until the pointer goes down the screen. @param {number} [ms] */
+	function showBar(ms) {
+		peek = true;
+		clearTimeout(peekTimer);
+		if (ms) peekTimer = setTimeout(() => !onBar && (peek = false), ms);
 	}
 
 	/** @param {string} text */
@@ -337,7 +351,9 @@
 	}
 
 	function syncFull() {
+		const was = fullSlot;
 		fullSlot = views.findIndex((v) => !!v && !!v.doc.fullscreenElement && v.doc.fullscreenElement === v.canvas.closest('.stage'));
+		if (fullSlot >= 0 && fullSlot !== was) showBar(3000);
 		// Full screen, Keyboard Lock gives the page Escape: a press is the Sun's, holding it lets go.
 		for (const v of views) {
 			const keyboard = /** @type {any} */ (v?.win.navigator)?.keyboard;
@@ -580,6 +596,10 @@
 
 	/** Locked, the browser's motion scaled to the frame buffer; unlocked, where its cursor is, across the desktop. Only on the mouse's screens. @param {MouseEvent} e @param {number} slot */
 	function place(e, slot) {
+		if (fullSlot === slot && !lockedIn()) {
+			if (e.clientY < 4) showBar();
+			else if (peek && !onBar && e.clientY > 64) peek = false;
+		}
 		if (!mouseOn(slot)) return;
 		const p = fbPoint(e, slot);
 		if (!p) return;
@@ -837,7 +857,7 @@
 
 {#snippet fullButton(/** @type {number} */ slot = -1)}
 	{@const on = slot < 0 ? fullSlot >= 0 : fullSlot === slot}
-	<button type="button" title="The screen and its bar fill the window" onmousedown={(e) => e.preventDefault()} onclick={() => toggleFull(slot)}>
+	<button type="button" title="The screen fills the window or the monitor, and nothing else: with the pointer unlocked, the top edge brings the bar down" onmousedown={(e) => e.preventDefault()} onclick={() => toggleFull(slot)}>
 		<span class="labels"><span class={{ shown: on }}>Leave full screen</span><span class={{ shown: !on }}>Full screen</span></span>
 	</button>
 {/snippet}
@@ -957,9 +977,9 @@
 
 <!-- Screen `slot`, on the page (own false) or filling its own window (own true). -->
 {#snippet screen(/** @type {number} */ slot, /** @type {boolean} */ own)}
-	<div class={['stage', { own }]}>
+	<div class={['stage', { own, peek: peek && fullSlot === slot }]}>
 		{#if own}
-			<div class="fsbar">
+			<div class="fsbar" role="toolbar" tabindex="-1" onmouseenter={() => (onBar = true)} onmouseleave={() => ((onBar = false), (peek = false))}>
 				{@render lockButton(slot)}
 				{@render lockClickBox()}
 				{@render fullButton(slot)}
@@ -992,7 +1012,7 @@
 			}}
 		></canvas>
 		{#if !own && fullSlot === slot}
-			<div class="fsbar">
+			<div class="fsbar" role="toolbar" tabindex="-1" onmouseenter={() => (onBar = true)} onmouseleave={() => ((onBar = false), (peek = false))}>
 				{@render lockButton(slot)}
 				{@render lockClickBox()}
 				{@render fullButton(slot)}
@@ -1145,17 +1165,39 @@
 		flex-direction: column;
 		gap: 0.4rem;
 	}
+	/* Full screen, nothing but the Sun's screen: the bar slides down over it from the top edge. */
 	.stage:fullscreen {
+		position: relative;
 		box-sizing: border-box;
-		padding: 0.5rem;
-		background: #111;
+		padding: 0;
+		background: #000;
 	}
 	.stage:fullscreen canvas {
 		flex: 1;
 		min-height: 0;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		aspect-ratio: auto;
 		object-fit: contain;
+	}
+	.stage:fullscreen canvas:focus {
+		outline: none;
+	}
+	.stage:fullscreen .fsbar {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 1;
+		margin: 0;
+		padding: 0.3rem 0.5rem;
+		background: rgb(17 17 17 / 0.92);
+		color: #ddd;
+		transform: translateY(-100%);
+		transition: transform 0.15s;
+	}
+	.stage:fullscreen.peek .fsbar {
+		transform: none;
 	}
 	/* Its own window: the bar, and the screen as big as the window lets it be, in its shape. */
 	.stage.own {
