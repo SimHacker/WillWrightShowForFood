@@ -3,14 +3,15 @@
 	// shelf the machine pages share. The machine comes in through `take`, which hands over its
 	// snapshot directory, and `put`, which loads one, so a machine in a worker fits as well as one
 	// on the page.
-	import { snapshotShelf } from './snapshot-shelf.js';
+	import { SHELF_CHANGED, snapshotShelf } from './snapshot-shelf.js';
 
 	/**
 	 * @typedef {{ cycles: number, files: [string, Uint8Array][] }} Taken
-	 * suggest: the name a save takes when the box is empty; label otherwise.
-	 * @type {{ cartridge: string, label: string, suggest?: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, unit?: string }}
+	 * suggest: the name a save takes when the box is empty; label otherwise. entry: the catalog
+	 * entry a save is listed under in the tree.
+	 * @type {{ cartridge: string, label: string, suggest?: string, entry?: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, unit?: string }}
 	 */
-	let { cartridge, label, suggest = '', live, take, put, unit = 'instructions' } = $props();
+	let { cartridge, label, suggest = '', entry = '', live, take, put, unit = 'instructions' } = $props();
 
 	/** @type {import('@wwsff/cabinet').SnapshotInfo[]} */
 	let rows = $state([]);
@@ -59,6 +60,7 @@
 		try {
 			note = await act();
 			await refresh();
+			dispatchEvent(new Event(SHELF_CHANGED));
 		} catch (e) {
 			note = e?.message ?? String(e);
 		} finally {
@@ -68,7 +70,7 @@
 
 	/** The machine now, a new snapshot on the shelf, selected. */
 	async function shelve() {
-		const info = await (await lib()).create(handed(await take()), { name: name || suggest || label, cartridge });
+		const info = await (await lib()).create(handed(await take()), { name: name || suggest || label, cartridge, entry });
 		sel = info.slug;
 		name = info.name;
 		return info;

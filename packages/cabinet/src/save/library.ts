@@ -35,12 +35,12 @@ export class SnapshotLibrary {
 	}
 
 	/** Pause the cabinet first. The name becomes the slug, with a number if that slug is taken. */
-	async create(box: Snapshottable, opts: { name: string; cartridge: string }): Promise<SnapshotInfo> {
+	async create(box: Snapshottable, opts: { name: string; cartridge: string; entry?: string }): Promise<SnapshotInfo> {
 		const name = opts.name.trim() || "snapshot";
 		const slug = await this.freshSlug(slugify(name));
 		const store = new MemoryStore();
 		saveTo(store, box, slug);
-		const info: SnapshotInfo = { slug, name, cartridge: opts.cartridge, time: Date.now(), cycles: box.cycles };
+		const info: SnapshotInfo = { slug, name, cartridge: opts.cartridge, time: Date.now(), cycles: box.cycles, ...(opts.entry ? { entry: opts.entry } : {}) };
 		stamp(store, info);
 		await this.shelf.write(slug, store);
 		return info;
@@ -131,6 +131,7 @@ function readInfo(store: MemoryStore, slug: string): SnapshotInfo {
 		cartridge?: string;
 		time?: number;
 		cycles?: number;
+		entry?: string;
 	};
 	if (doc?.format !== "snapshot") throw new Error("not a snapshot");
 	return {
@@ -139,6 +140,7 @@ function readInfo(store: MemoryStore, slug: string): SnapshotInfo {
 		cartridge: String(doc.cartridge ?? ""),
 		time: typeof doc.time === "number" ? doc.time : 0,
 		cycles: typeof doc.cycles === "number" ? doc.cycles : 0,
+		...(doc.entry ? { entry: String(doc.entry) } : {}),
 	};
 }
 
@@ -146,6 +148,6 @@ function stamp(store: MemoryStore, info: SnapshotInfo): void {
 	const doc = parse(store.text("SNAPSHOT.yml")) as Record<string, unknown>;
 	store.put(
 		"SNAPSHOT.yml",
-		toYaml({ ...doc, id: info.slug, name: info.name, slug: info.slug, cartridge: info.cartridge, time: info.time }),
+		toYaml({ ...doc, id: info.slug, name: info.name, slug: info.slug, cartridge: info.cartridge, time: info.time, ...(info.entry ? { entry: info.entry } : {}) }),
 	);
 }

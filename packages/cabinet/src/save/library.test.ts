@@ -150,6 +150,19 @@ test("snapshots: a byte shelf and a directory shelf keep the same files", async 
 	}
 });
 
+test("snapshots: the entry a snapshot was saved from stays with it, through rename, replace and a zip", async () => {
+	const lib = new SnapshotLibrary(new MemoryShelf());
+	const saved = await lib.create(machine(0o55).box, { name: "Welcome", cartridge: "sparc-newsws", entry: "simcity-hyperlook" });
+	assert.equal(saved.entry, "simcity-hyperlook");
+	const renamed = await lib.rename(saved.slug, "Welcome again");
+	assert.equal(renamed.entry, "simcity-hyperlook");
+	assert.equal((await lib.replace(renamed.slug, machine(0o56).box)).entry, "simcity-hyperlook");
+	const zip = await lib.exportZip(renamed.slug);
+	assert.equal((await new SnapshotLibrary(new MemoryShelf()).importZip(zip.bytes)).entry, "simcity-hyperlook");
+	const plain = await lib.create(machine(0o57).box, { name: "Plain", cartridge: "sparc-newsws" });
+	assert.equal("entry" in (await lib.info(plain.slug)), false);
+});
+
 test("snapshots: a deflated zip and a wrapping folder both load", async () => {
 	const lib = new SnapshotLibrary(new MemoryShelf());
 	const saved = await lib.create(machine(0o77).box, { name: "Flat", cartridge: "forth" });

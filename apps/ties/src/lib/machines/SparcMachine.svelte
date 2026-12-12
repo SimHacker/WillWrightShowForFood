@@ -42,6 +42,7 @@
 	import { SparcInspect } from '../sparc-inspect.svelte.js';
 	import AboutPanel from '../AboutPanel.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
+	import { askedSnapshot, cartridgeOf, snapshotAsked } from '../snapshot-shelf.js';
 	import Pinnable from '../Pinnable.svelte';
 	import SunKeys from './SunKeys.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
@@ -331,6 +332,8 @@
 		const url = (/** @type {string} */ path) => new URL(`/packs/sparc/${path}`, location.href).href;
 		const w = new Worker(new URL('../sparc-worker.js', import.meta.url), { type: 'module' });
 		worker = w;
+		// A snapshot from the shelf, named in the address, loads once the worker has a machine.
+		let asked = snapshotAsked();
 		w.onmessage = (e) => {
 			const msg = e.data;
 			if (inspect.hear(msg)) return;
@@ -338,6 +341,12 @@
 			else if (msg.type === 'stats') {
 				stats = msg;
 				leds = msg.leds ?? 0;
+				if (asked) {
+					asked = '';
+					askedSnapshot(cartridgeOf(entry))
+						.then((snap) => snap && putSnap(snap.files).then(() => (phase = `Loaded ${snap.name} from this browser's snapshots.`)))
+						.catch((err) => (error = err?.message ?? String(err)));
+				}
 			}
 			else if (msg.type === 'tty') tty = (tty + msg.text).slice(-8000);
 			else if (msg.type === 'audio') play(msg.samples);
@@ -364,7 +373,7 @@
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url(model.prom),
 			nvram: url(model.nvram),
-			snapshot: entry.runs?.snapshot ? url(String(entry.runs.snapshot)) : ''
+			snapshot: entry.runs?.snapshot && !asked ? url(String(entry.runs.snapshot)) : ''
 		});
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
@@ -1074,7 +1083,7 @@
 				</Outline>
 			{:else if key === 'sparc-snaps'}
 				<Outline id="sparc-snaps" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">
-					<SnapshotsPanel cartridge="sparc-{system}" label={entry.title || 'the SPARCstation'} suggest={entry.id} live={!!stats} take={takeSnap} put={putSnap} unit="cycles" />
+					<SnapshotsPanel cartridge={cartridgeOf(entry)} label={entry.title || 'the SPARCstation'} suggest={entry.id} entry={entry.id} live={!!stats} take={takeSnap} put={putSnap} unit="cycles" />
 					<p class="note">A snapshot is this SPARCstation, on the same disk.</p>
 				</Outline>
 			{:else if key === 'sparc-serial'}

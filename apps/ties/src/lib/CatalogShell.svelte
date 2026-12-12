@@ -12,6 +12,7 @@
 	import { appleApps, catalog, CATALOG_BASE, entryForProgram } from './catalog.js';
 	import { machineFor } from './machines.js';
 	import GuideDoc from './GuideDoc.svelte';
+	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
 
 	/** @typedef {import('@wwsff/catalog').CatalogNode} CatalogNode */
 	/** @typedef {import('@wwsff/catalog').Entry} Entry */
@@ -169,6 +170,41 @@
 	const hrefOf = (node) =>
 		keep(node.entry ? launchUrl(node.entry, {}, { base: CATALOG_BASE }) : node.path ? `${CATALOG_BASE}${node.path}/` : CATALOG_BASE);
 
+	/** The snapshots saved in this browser, newest first. @type {import('@wwsff/cabinet').SnapshotInfo[]} */
+	let saved = $state([]);
+	$effect(() => {
+		const read = () =>
+			snapshotShelf()
+				.then(({ lib }) => lib.list())
+				.then((rows) => (saved = rows))
+				.catch(() => (saved = []));
+		read();
+		addEventListener(SHELF_CHANGED, read);
+		return () => removeEventListener(SHELF_CHANGED, read);
+	});
+	/**
+	 * Each snapshot under the entry it was saved from, or, saved before snapshots said, under the
+	 * first entry that keeps its cartridge, one that boots rather than resumes if there is one.
+	 */
+	const savedUnder = $derived.by(() => {
+		/** @type {Record<string, import('@wwsff/cabinet').SnapshotInfo[]>} */
+		const under = {};
+		const listed = catalog.entries.filter((e) => e.enabled !== false || all);
+		for (const row of saved) {
+			const from = row.entry ? listed.find((e) => e.id === row.entry && cartridgeOf(e) === row.cartridge) : undefined;
+			const same = listed.filter((e) => cartridgeOf(e) === row.cartridge);
+			const home = from ?? same.find((e) => !e.runs?.snapshot) ?? same[0];
+			if (home) (under[home.id] ??= []).push(row);
+		}
+		return under;
+	});
+	/** @param {CatalogNode} node @param {string} slug */
+	const snapHref = (node, slug) => {
+		const at = hrefOf(node);
+		return `${at}${at.includes('?') ? '&' : '?'}snapshot=${encodeURIComponent(slug)}`;
+	};
+	const when = (/** @type {number} */ ms) => (ms ? new Date(ms).toLocaleString() : '');
+
 	/** A link to an entry on another machine than the one running reloads the page, as does another entry on a machine that reboots for each. */
 	/** @param {Entry | undefined} target */
 	const reloads = (target) => {
@@ -298,7 +334,29 @@
 {#snippet branch(/** @type {CatalogNode} */ folder)}
 	{@const node = alone(folder)}
 	{#if node.entry}
-		<li class="leaf">{@render link(node)}</li>
+		{@const snaps = view === 'tree' ? (savedUnder[node.entry.id] ?? []) : []}
+		<li class="leaf">
+			{@render link(node)}
+			{#if snaps.length}
+				<ul class="saved" aria-label="Snapshots of {node.title} saved in this browser">
+					{#each snaps as row (row.slug)}
+						<li class="leaf">
+							<a
+								href={snapHref(node, row.slug)}
+								class="snap"
+								aria-current={node.entry === entry && snapshotAsked() === row.slug ? 'page' : undefined}
+								title="Saved in this browser {when(row.time)}. Click to run {node.title} from it."
+								onclick={(ev) => {
+									if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+									ev.preventDefault();
+									location.assign(snapHref(node, row.slug));
+								}}>{row.name}</a
+							>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</li>
 	{:else}
 		<li>
 			<details open={filtering || view === 'facet' || opened.has(node.path)} ontoggle={(ev) => remember(node.path, ev.currentTarget.open)}>
@@ -628,6 +686,19 @@
 		position: absolute;
 		left: 0.1rem;
 		color: #4f9a50;
+	}
+	ul.saved {
+		padding-left: 0.2rem;
+	}
+	ul.saved li.leaf::before {
+		content: '◦';
+	}
+	a.snap {
+		color: #e8d89f;
+	}
+	a.snap[aria-current='page'] {
+		color: #000;
+		background: #e8d89f;
 	}
 	.none {
 		opacity: 0.7;

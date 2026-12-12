@@ -146,6 +146,13 @@ What it does:
   PSR, TBR and trap as a machine that ran those 40 seconds straight through. An entry with
   `runs.snapshot` set to a zip under `snaps/` in the work directory opens the page at that
   moment instead of at the PROM. The zip is not in this repo.
+  A snapshot saved in the page's Snapshots node is kept in the browser and listed in the
+  catalog's tree under the entry it was saved from (`entry:` in its `SNAPSHOT.yml`), wherever
+  that entry appears; one saved before snapshots recorded their entry goes under the first
+  entry with its cartridge that boots rather than resumes. Its link is the entry's address with
+  `?snapshot=<slug>`: the page boots without the entry's own snapshot and loads the saved one
+  as soon as the machine is running. The KA10 and the Apple ][+ pages load one the same way.
+  `apps/ties/scripts/snapshot-tree-check.mjs` saves one from OpenBoot and runs it from the tree.
 
 Not built: the GX, the network beyond
 the chip, Solaris 2.2 (the disk has 2.1), and the comparison against Unicorn.js and MAME traces that step 1 of the [order of work](#order-of-work)

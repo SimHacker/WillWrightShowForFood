@@ -13,6 +13,7 @@
 	import KorzBrowser from './KorzBrowser.svelte';
 	import KorzSlots from './KorzSlots.svelte';
 	import SnapshotsPanel from './SnapshotsPanel.svelte';
+	import { askedSnapshot, snapshotAsked } from './snapshot-shelf.js';
 	import WebPanel from './WebPanel.svelte';
 	import AppleMemory from './AppleMemory.svelte';
 	import DancePanel from './DancePanel.svelte';
@@ -68,6 +69,15 @@
 	const switches = $derived(s && 'switches' in s ? s.switches : null);
 	const engine = $derived(ENGINES.find((e) => e.id === apple.id)?.label ?? apple.id);
 	const running = $derived(apple.phase === 'running' && !!s);
+	/** The address's ?snapshot=, loaded from the shelf once Korz is running the Apple. */
+	let asked = snapshotAsked();
+	$effect(() => {
+		if (!asked || !running || !apple.korz) return;
+		asked = '';
+		askedSnapshot('apple2plus')
+			.then((snap) => snap && apple.restore(snap.files))
+			.catch((err) => console.warn(err));
+	});
 
 	/** The panel's 15 bytes as a music seed, the `panel:` line of an app in APPS.yml. */
 	const panelSeed = {
