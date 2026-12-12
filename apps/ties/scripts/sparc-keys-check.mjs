@@ -1,6 +1,6 @@
 // Headless check of the SPARCstation page's Sun keys against the dev server: the short row is in
-// a new player's toolbar; a click on the screen does not lock the pointer unless "A click locks
-// the pointer" is checked; Stop pressed on the page stays down until the next key, so Stop then
+// a new player's toolbar; so is "A click locks the pointer", checked, and a click on the screen
+// locks the pointer until it is unchecked; Stop pressed on the page stays down until the next key, so Stop then
 // A from the keyboard is L1-A; Option is the Sun's ◆ Meta; and the whole Type 5 opens in its
 // node. Caps Lock's light is reported: at the PROM it stays off.
 //
@@ -42,9 +42,16 @@ ok('the Sun keys are in a new player\'s toolbar', (await row.count()) === 1);
 ok('with Esc, Stop, Copy, Paste and Help', (await Promise.all(['Esc', 'Stop', 'Copy', 'Paste', 'Help'].map((k) => row.getByRole('button', { name: k, exact: true }).count()))).every((n) => n === 1));
 
 const screen = page.locator('.sparc > .stage canvas');
+const clickLocks = toolbar.getByRole('checkbox', { name: 'A click locks the pointer' });
+ok('"A click locks the pointer" is in a new player\'s toolbar, checked', (await clickLocks.count()) === 1 && (await clickLocks.isChecked()));
 await screen.click();
 await page.waitForTimeout(300);
-ok('a click on the screen does not ask for pointer lock', (await page.evaluate(() => globalThis.__locks)) === 0);
+ok('a click on the screen asks for pointer lock', (await page.evaluate(() => globalThis.__locks)) === 1);
+await page.evaluate(() => document.exitPointerLock());
+await clickLocks.uncheck();
+await screen.click();
+await page.waitForTimeout(300);
+ok('unchecked, a click does not', (await page.evaluate(() => globalThis.__locks)) === 1);
 await keys();
 
 await row.getByRole('button', { name: 'Stop', exact: true }).click();

@@ -921,13 +921,16 @@ Built, in `apps/ties`:
   so Stop, then A, is L1-A. The Caps Lock, Num Lock, Scroll Lock and Compose keys show their
   lights as the host last set them (`SunKeyboard.leds`, in the worker's `stats`; the PROM sets
   none). `apps/ties/scripts/sparc-keys-check.mjs` checks the row, the latching, L1-A, Option as
-  Meta, the board, and that a click does not lock the pointer.
+  Meta, the board, and that a click locks the pointer until "A click locks the pointer" is unchecked.
   Settings say what the page does to the keys and the pointer, each a checkbox at home in its
   node, pinnable, kept in this browser (Preferences resets them):
-  - **A click locks the pointer** (The screen), off at first: off, a click on the screen only
-    takes the keys, the Sun cursor follows the browser's, and Escape is just a key, for vi and
-    Emacs; the Pointer lock button locks. On, a click locks, as the page did before. An Escape
-    that ends a lock says so under the screen for a few seconds, and whether the Sun got it.
+  - **A click locks the pointer** (The screen, and in the toolbar and the full-screen bar beside
+    the Pointer lock button), on at first, so nobody has to leave the screen to lock: a click on
+    the screen locks the pointer, and Escape lets it go. Off, a click only takes the keys, the
+    Sun cursor follows the browser's, and Escape is just a key, for vi and Emacs; the Pointer
+    lock button locks. An Escape that ends a lock says so under the screen for a few seconds,
+    and whether the Sun got it. It was off at first for a while, kept as `sparc-lock-on-click`;
+    it is kept as `sparc-click-locks` now, so a browser that never chose starts with it on.
   - **Option is the Sun's ◆ Meta** (The Sun keyboard), on at first: Option on a Mac, Alt
     elsewhere, goes out as the left or right Meta, so Emacs's M-x is Option-x. Off, Option and
     Alt chords stay the browser's. Command's always do.

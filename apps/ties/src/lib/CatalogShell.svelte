@@ -298,7 +298,7 @@
 {#snippet branch(/** @type {CatalogNode} */ folder)}
 	{@const node = alone(folder)}
 	{#if node.entry}
-		<li>{@render link(node)}</li>
+		<li class="leaf">{@render link(node)}</li>
 	{:else}
 		<li>
 			<details open={filtering || view === 'facet' || opened.has(node.path)} ontoggle={(ev) => remember(node.path, ev.currentTarget.open)}>
@@ -365,7 +365,7 @@
 				{#if view === 'list'}
 					<ul class="flat">
 						{#each [...found].filter((e) => e.runs).sort((a, b) => a.title.localeCompare(b.title)) as e (e.id)}
-							<li>{@render link({ path: e.path, slug: '', title: e.title, entry: e, children: [] })}</li>
+							<li class="leaf">{@render link({ path: e.path, slug: '', title: e.title, entry: e, children: [] })}</li>
 						{/each}
 					</ul>
 				{:else if shown && view === 'tree'}
@@ -618,6 +618,16 @@
 	}
 	li {
 		margin: 0.1rem 0;
+	}
+	li.leaf {
+		position: relative;
+		padding-left: 0.85rem;
+	}
+	li.leaf::before {
+		content: '•';
+		position: absolute;
+		left: 0.1rem;
+		color: #4f9a50;
 	}
 	.none {
 		opacity: 0.7;

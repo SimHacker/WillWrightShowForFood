@@ -169,11 +169,11 @@
 	let escThrough = $state(globalThis.localStorage?.getItem(ESC_THROUGH) !== 'off');
 	/** The page let the pointer go itself (the lock button), so no Escape ended the lock. */
 	let letting = false;
-	const LOCK_CLICK = 'sparc-lock-on-click';
+	const LOCK_CLICK = 'sparc-click-locks';
 	const LOCK_CLICK_TITLE =
 		'Off, the Sun cursor follows yours over the screen, and Escape is only a key, for vi and Emacs; the Pointer lock button locks it. On, a click on the screen locks the pointer, which a program can then move and keep, and Escape lets it go. Without the lock the Sun cursor lands where yours is once OpenWindows moves a pixel for a pixel (xset m 1 1); on the cgthree the page also finds the cursor and keeps to it';
-	/** A click on the screen locks the pointer. Kept in this browser; off unless checked. */
-	let lockOnClick = $state(globalThis.localStorage?.getItem(LOCK_CLICK) === 'on');
+	/** A click on the screen locks the pointer. Kept in this browser; on unless unchecked. */
+	let lockOnClick = $state(globalThis.localStorage?.getItem(LOCK_CLICK) !== 'off');
 	const OPT_META = 'sparc-option-meta';
 	const OPT_META_TITLE =
 		"Option on a Mac, Alt elsewhere, is the Sun's Meta key, the diamond beside the space bar, so Emacs's M-x is Option-x. Off, Option and Alt chords stay the browser's, and the Sun's Meta is the ◆ among the Sun keys. Command stays the browser's either way";
@@ -223,7 +223,7 @@
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
-	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-lock-on-click$/, /^sparc-option-meta$/];
+	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
 	const bar = toolbar('sparc');
 
 	/** @param {any} msg @param {Transferable[]} [transfer] */
@@ -927,6 +927,7 @@
 		{#if own}
 			<div class="fsbar">
 				{@render lockButton(slot)}
+				{@render lockClickBox()}
 				{@render fullButton(slot)}
 				{@render sunKeysRow(true)}
 				<button type="button" title="Put the screen back in the page, and close this window" onmousedown={(e) => e.preventDefault()} onclick={() => screenBack(slot)}>Back to the page</button>
@@ -959,6 +960,7 @@
 		{#if !own && fullSlot === slot}
 			<div class="fsbar">
 				{@render lockButton(slot)}
+				{@render lockClickBox()}
 				{@render fullButton(slot)}
 				{@render sunKeysRow(true)}
 			</div>

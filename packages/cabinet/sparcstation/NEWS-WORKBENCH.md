@@ -789,7 +789,9 @@ Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help and L1-A on one row), and
 Help keys a Mac lacks. The missing cursor under pointer lock is to be found.
 - Escape, in layers (SPARCSTATION.md, "In the page"), built: a click locked the pointer, so an
   Escape for vi ended a lock nobody asked for. Now no lock on a click unless "A click locks the
-  pointer" is checked, so the Sun cursor follows the browser's and Escape is only a key. Locked,
+  pointer" is checked, so the Sun cursor follows the browser's and Escape is only a key. (On 12
+  December 2026 Don asked for it checked at first, in the toolbar beside Pointer lock, so a
+  click locks without going out to the button; unchecking it gives the above.) Locked,
   Escape goes to the Sun too, and a note under the screen says so. Full screen, Keyboard Lock
   (Chrome and Edge; Firefox and Safari have none) gives Escape to the Sun, and holding it leaves.
   And the Esc among the Sun keys, and Ctrl-[. Not tried by hand yet: the real lock's Escape in
