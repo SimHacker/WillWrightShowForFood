@@ -1,0 +1,20 @@
+recipe: probe-psh
+about: >
+  A probe, saving nothing: what OpenWindows 3's psh is and what it sends, to see where a
+  "begin these packages first" hook for old psh scripts could go.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: stty erase '^?' kill '^U'
+  - shell: cat > /tmp/run.sh << 'EOF'
+  - shell: "( file /usr/openwin/bin/psh; ls -l /usr/openwin/bin/psh /usr/openwin/lib/psh* /usr/openwin/share/etc/NeWS/psh* ) > /dev/ttya 2>&1"
+  - shell: "( MANPATH=/usr/openwin/share/man man psh | col -b ) > /dev/ttya 2>&1"
+  - shell: "strings /usr/openwin/bin/psh | egrep -i 'usage|package|\\.ps|NEWS|-[a-z] ' > /dev/ttya 2>&1"
+  - shell: "echo '(DSTACK) = countdictstack == currentpackagestack == (END) =' > /tmp/d.ps"
+  - shell: "psh /tmp/d.ps > /dev/ttya 2>&1"
+  - shell: echo PROBE-END > /dev/ttya
+  - shell: EOF
+  - later: { delay: 150, command: "sh /tmp/run.sh" }
+  - openwin
+  - wait: { console: PROBE-END, within: 900 }

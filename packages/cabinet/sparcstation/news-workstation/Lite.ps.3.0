@@ -17,7 +17,8 @@
 % a copy of systemdict and the NeWS package, since OpenWindows 2 kept both in systemdict, and
 % is named systemdict inside itself, so the lite files' "systemdict begin ... end" and
 % "systemdict /x known" work; Object; SunView?; the procedures of OpenWindows 2's util.ps that
-% OpenWindows 3 lacks, with forkeventmgr made safe for OpenWindows 3; and the lite files.
+% OpenWindows 3 lacks, with forkeventmgr forking as OpenWindows 3's own event managers do;
+% and the lite files.
 %
 % The lite files are OpenWindows 2's (init.ps 23.15, 11 February 1991), from FrameMaker 2.1.1's
 % copy of its NeWS library, /home/framemaker/NeWS: litetext.ps, liteitem.ps, litemenu.ps and
@@ -55,8 +56,17 @@ currentshared true setshared
 	    (Lite: ) LiteSay LiteState /What get LiteSay ( ok\n) LiteSay
 	} ifelse
     } def
-    systemdict { def } forall
-    /NeWS 3 0 findpackage { def } forall
+    % An autoload stub copied here would find itself again after loading its file, forever; a
+    % copy that fetches the name from the stub's own dict at each call sees the loaded value.
+    /LiteCopy { % key value => -
+	dup type dup /arraytype eq exch /packedarraytype eq or { dup rcheck } { false } ifelse {
+	    dup length 6 eq { dup 5 get /AutoLoad eq } { false } ifelse
+	} { false } ifelse
+	{ 4 get 1 index [ 3 1 roll /get cvx /exec cvx ] cvx } if
+	def
+    } def
+    (systemdict copy) { systemdict { LiteCopy } forall } LiteTry
+    (NeWS copy) { /NeWS 3 0 findpackage { LiteCopy } forall } LiteTry
     % Each session's own dictionaries and errors must not be hidden by the copy.
     [ /userdict /errordict /statusdict /$error ] { currentdict exch undef } forall
     % A package loads in a bare process, which may have no userdict.
@@ -82,10 +92,31 @@ currentshared true setshared
     currentdict /LiteUtil undef
 
     % util.ps's forkeventmgr blocks the input queue until the forked manager has expressed its
-    % interests. If the manager fails first, the queue stays blocked and the whole server
-    % stops. This one always unblocks, and reports the failure.
+    % interests; on OpenWindows 3 that deadlocks, the manager waiting on the queue its parent
+    % blocked. This one forks as OpenWindows 3's ClassEventMgr does, with no block, and keeps
+    % the manager running through errors in its callbacks, logging them.
+    /LiteError { % (what) => -
+	(Lite: ) LiteSay LiteSay ( failed: ) LiteSay
+	{ $error /errorname get 100 string cvs LiteSay ( ) LiteSay } stopped pop
+	{ $error /command get 100 string cvs LiteSay } stopped pop
+	(\n) LiteSay
+	[ [ /ostack /estack /message ] { $error 1 index known { $error exch get dup type /arraytype eq {
+	    dup length 6 min 1 index length 1 index sub exch getinterval } if } { pop } ifelse } forall ]
+	{ dup type /arraytype eq { { LiteDump } forall } { LiteDump } ifelse (  --\n) LiteSay } forall
+    } def
+    /LiteDump { % any => -
+	(  ) LiteSay dup type 30 string cvs LiteSay ( ) LiteSay
+	{ dup type /dicttype eq {
+	    dup /ClassName known { /ClassName get 50 string cvs LiteSay } {
+	    dup /PackageName known { (package ) LiteSay /PackageName get 50 string cvs LiteSay } {
+	    length 20 string cvs LiteSay } ifelse } ifelse
+	  } { dup type /arraytype eq { length 20 string cvs LiteSay } { 80 string cvs LiteSay } ifelse } ifelse
+	} stopped { pop } if
+	(\n) LiteSay
+    } def
+    % util.ps loops on /awaitevent load, an operator; OpenWindows 3's loop wants a procedure.
+    /EMgrEventLoop { { awaitevent } loop } def
     /forkeventmgr { % interests => process
-	null blockinputqueue
 	{   {	ExpressEMgrInterests
 		currentprocess /Interests get {
 		    dup /ClientData known {
@@ -96,17 +127,15 @@ currentshared true setshared
 			} { pop } ifelse
 		    } { pop } ifelse
 		} forall
-	    } stopped {
-		unblockinputqueue
-		(Lite: event manager setup failed: ) LiteSay
-		{ $error /errorname get 100 string cvs LiteSay ( ) LiteSay } stopped pop
-		{ $error /command get 100 string cvs LiteSay } stopped pop
-		(\n) LiteSay
-	    } { unblockinputqueue } ifelse
-	    EMgrEventLoop
+	    } stopped { (event manager setup) LiteError } if
+	    { { EMgrEventLoop } stopped {
+		$error /errorname get /killprocess eq { exit } if
+		(event manager callback) LiteError clear pause
+	    } { exit } ifelse } loop
 	} fork
-	pause
 	exch pop
+	dup /ErrorDetailLevel 2 put
+	pause
 	dup cvx /ProcessName (event manager) put
     } def
 
@@ -114,6 +143,18 @@ currentshared true setshared
     (liteitem.ps) LiteRun
     (litemenu.ps) LiteRun
     (litewin.ps) LiteRun
+    % OpenWindows 3 makes a colormap's Installed read-only; the installcolormap operator installs
+    % one, and olwm looks after the default.
+    (colormaps) {
+	/HandleColormap { % event => -
+	    /Canvas get /Colormap get dup /Installed get { pop } { { installcolormap } stopped pop } ifelse
+	} /installmethod LiteWindow send
+    } LiteTry
+    % Lite paints in a forked process, where an error would end the paint without a word.
+    (paint errors) {
+	/CallPaintProcs [ LiteWindow /CallPaintProcs get /stopped cvx
+	    { grestore (paint) LiteError } /if cvx ] cvx /installmethod LiteWindow send
+    } LiteTry
 end definepackage pop
 
 setshared
