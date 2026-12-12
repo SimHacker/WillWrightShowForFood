@@ -213,6 +213,37 @@ All five are saved into `snaps/news-workstation/`.
 `xset m 1 1` turns off X's mouse acceleration, so the page's pointer moves the Sun's one for
 one.
 
+### Snapshot recipes (plan, Don, 12 December 2026; to do)
+
+Don: "a snapshot cambinet could have a script to run to recreate it from a base snapshot. so you
+could edit the script and re-run it to make a new snapshot. including the screen image snapshot."
+And the same scripts as tests and as measurements, as the PDP-7's demo menu plays its scripts
+(`src/symelec-demo.ts`, `src/session.ts`: inputs stamped in machine cycles, so a run is the same
+at any speed, on the page or headless under Node).
+
+Today the recipe of each snapshot above is a `sparc-prom.mjs` command line written in this
+file, with every input at a fixed emulated second. The plan:
+
+- **A recipe file beside each snapshot**, `snaps/<disk>/<ID>.recipe.yml`: the base (a boot from
+  the PROM, or another snapshot by its sha1), the disks by sha1, then steps: type text, move or
+  click the mouse, wait, check, shoot a PNG, save. The snapshot zip and its PNGs are what it
+  makes; `SNAPSHOT.yml` names the recipe and its sha1, so a snapshot says how it was made.
+- **Waits on what the machine shows, not on fixed seconds**: text on ttya, a region of the
+  frame buffer matching a reference crop (its hash, or a tolerance), the screen still for N
+  frames, or the CPU idle. Fixed seconds break whenever the emulator's timing changes; a recipe
+  that waits for the `login:`, the console window or the HyperLook stack keeps working.
+- **One runner, two hosts**: `scripts/sparc-recipe.mjs RECIPE` headless, and the page's demo
+  menu, playing the same file the way the PDP-7's do, with captions.
+- **Tests**: each check passes or fails, and a run fails at the first step whose wait times out,
+  with the screen saved. Rebuilding every snapshot from its recipe after an emulator or disk
+  change is then the regression test of the whole NeWS workstation.
+- **Measurements**: each step's emulated seconds, instructions, wall time and instructions per
+  wall second go into a report (`bench-results/`), so a change to the emulator shows where it
+  got faster or slower, booting, starting OpenWindows, loading HyperLook.
+- **Recording**: the page records what a person does as a session (inputs stamped in cycles),
+  and exports it as a recipe to edit: the hand-made snapshots of "Snapshots from the page"
+  become recipes too.
+
 ### Snapshots from the page
 
 A snapshot can be made by hand on the page instead, set up the way a person would:
