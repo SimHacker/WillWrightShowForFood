@@ -18,6 +18,43 @@ Soul City's characters sit in them as advisors and mayors. It is all one live em
 the same one Mnemopolis's machines are on: ITS and Zork, MUD at Essex, the PDP-7 and PIXIE,
 NeWS and HyperLook.
 
+## Under the game, the whole machine (Don, 12 December 2026)
+
+You came to play SimCity, ostensibly. Around the game is a Mnemopolis of its own: NeWS, Self,
+PSIBER, HyperTIES, NeMACS, HyperLook, PizzaTool, FrameMaker and the other demos. You start
+poking around and take it for a prop, the kind of fake computer a game like GTA VI puts on a
+desk, and then you see how deep it goes. It is all real, you are root, and you can do
+anything: reboot it, drop into the boot PROM's Forth, write a manual in FrameMaker.
+
+What follows for the design:
+
+- **Nothing on the desk is a picture of a program.** Every icon and menu item runs the real
+  thing. Soul City draws the same line between a prop and a bridge
+  ([moollm's SOUL-BRIDGES.md](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-BRIDGES.md)).
+- **Root, on purpose.** Your own Sun is yours to break, and breaking it loses nothing: the
+  cities live on the server and a snapshot puts the machine back. The city's Sun on a shard is
+  the table's, and tightened when a room wants that.
+- **Found, not toured.** The way in is SimCity, and the rest is at the edges: the root pie
+  menu, `~/README.txt`, the guides, the [easter eggs](EASTER-EGGS.md). Nothing a newcomer meets
+  needs any of it; whoever goes looking keeps finding more.
+
+What is on the work disk now, and what is still missing
+([sparc-workbench.md](guides/sparc-workbench.md) has the details):
+
+| | |
+|---|---|
+| NeWS | OpenWindows 3's `xnews`, and NeWS 1.1 on the cgthree |
+| Self | runs under owm ([sparc-self.md](guides/sparc-self.md)) |
+| PSIBER | `psiber` loads it; it writes into `systemdict`, which OpenWindows 3 makes read-only, so fixes are in progress |
+| HyperTIES | its PostScript, MLisp, databases and C; the Forth parts need Sun Forth for SPARC |
+| Sun Forth | missing, not found yet |
+| NeMACS | UniPress Emacs 2.20 with Don's NeWS driver |
+| HyperLook | [sparc-hyperlook.md](guides/sparc-hyperlook.md) |
+| PizzaTool | OpenWindows 3's demo, `/usr/openwin/demo/pizzatool` (its man page is dated 8 March 1991) |
+| FrameMaker | 2.1.1, the NeWS version, with passwords for the emulated machines' host ids |
+| The boot PROM | Stop-A to the `ok` prompt, OpenBoot's Forth, the line that became Open Firmware ([sparc-openboot.md](guides/sparc-openboot.md)) |
+| PageMaker | Aldus never shipped it for Sun. Liken (Andataco, 1992) ran the Macintosh's on SunOS 4.1.1 and 4.1.2 with OpenWindows 2 or 3, according to its ad in *SunExpert*, June 1992. A copy of Liken would put a Mac emulator inside the emulated Sun; wanted |
+
 ## The intentions
 
 - **Fun and easy on its face, from the first click.** The game is SimCity's own, and its Tcl is
