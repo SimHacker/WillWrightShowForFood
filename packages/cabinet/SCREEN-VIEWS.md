@@ -55,6 +55,17 @@ is showing, and the guest knows all three. Two ways to ask it:
   procedures, since `bind` replaces only names that are operators; code bound before them
   (NeWS's own start-up) is missed. A NeWS process then reports the noted canvases' places
   (`getcanvaslocation`, up the parents) and whether they are mapped, a few times a second.
+- **Inside `xnews`, from outside the guest (later).** Find the C function behind the
+  `reshapecanvas` operator in the `xnews` binary and override it from the emulator: when the
+  CPU is about to run that address, a slot reads the canvas and its path out of guest memory,
+  notes them, and lets the original run. Nothing is missed, NeWS's own start-up included, and
+  the guest is not changed at all. The function is found by reading the binary: its symbol table
+  if it kept one ([symbols.ts](src/sparc/symbols.ts) reads a.out tables), otherwise NeWS's
+  table of operators, which pairs the name "reshapecanvas" with the function's address. The
+  same reading can also produce a patched `xnews` that reports the shapes itself and runs on
+  the plain emulator, or on a real Sun. Not yet: it wants the overrides described in
+  [SPARCSTATION.md](SPARCSTATION.md#overrides-at-an-address), and it is the demonstration that
+  a historical program nobody will change again can still be hooked, by analyzing it.
 
 Either way the outlines leave the guest over the cabinet's network
 ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)), a connection to the adapter at `192.168.60.1`, so

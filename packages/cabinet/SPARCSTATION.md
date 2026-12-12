@@ -619,6 +619,35 @@ In the order they are likely to pay:
    would share the browser's files with SunOS through a driver SunOS already has. A small client
    bridging the X selection would share the clipboard.
 
+## Overrides at an address (Don, 12 December 2026; not yet)
+
+The interpreter can run host code in place of guest code at a chosen address, without waiting
+for a compiler. An override names a program, an address in it, and the bytes it expects there,
+and holds a JavaScript function. When the CPU is about to execute that address, and the bytes
+match, the function runs instead: it reads and writes the registers and guest memory as the
+instructions would have, and says where execution goes next, or it just watches and lets the
+original instructions run. It costs nothing until installed: a page with an override on it is
+marked, and only a fetch from a marked page checks the table. The address is virtual, in a
+user program's MMU context, so the check also confirms which program is running (its context,
+and the expected bytes, which a different program at the same address won't have). Compiled
+blocks, when they come, end before an overridden address, as they end at a cache miss.
+
+What goes in the table:
+
+- **Accelerators,** as in item 4 of the list above: `bcopy`, the V7 multiply and divide routines,
+  a program's hot loop, each checked in lockstep against the original it replaces.
+- **Hooks for programs nobody will change again.** `xnews`'s `reshapecanvas` operator, so the
+  page knows every shaped window's outline ([SCREEN-VIEWS.md](SCREEN-VIEWS.md#clipped-to-a-windows-shape-don-12-december-2026)).
+  Finding such a function is reverse engineering: the symbol table if the binary kept one, the
+  strings and tables that point at it otherwise. What is learned can also go into a patched
+  binary that runs on the plain emulator.
+- **Program-specific files.** A program's overrides live in a static file, checked into git
+  beside the disk it is for, written by hand or by an LLM from a recorded profile, and checked
+  by replaying in lockstep: the Korz′ overlays of [KORZ-PRIME.md](KORZ-PRIME.md), for the
+  SPARC, before there is a JIT. In Korz terms each override is a slot on the fetch dispatcher,
+  guarded on its address ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)), and when Korz
+  compiles SPARC code these files become its templates.
+
 ## Compiling SPARC code (first try built, off)
 
 **Where it is.** [compile.ts](src/sparc/compile.ts) is a first try, one function per block, and
