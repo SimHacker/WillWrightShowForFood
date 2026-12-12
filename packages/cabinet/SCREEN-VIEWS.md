@@ -131,6 +131,15 @@ paragraphs; the paragraph under each says when in the city it was written.
 The same document works for a projector seat or a watcher's page, with the pictures from the
 room instead of a machine of its own.
 
+### Characters as advisors, and a mayor
+
+Each map's advisor is a socket, and Soul City plugs characters into it: an advisor with a
+personality, its own notes on the city and the prompts it has developed in the role, watching
+one map or several. A mayor character reads all of them, weighs them, and either acts, with the
+same tools and votes as a human player, or advises the human players at a mayor's level, a plan
+rather than clicks, with "show me" drawing it on the map. The design is in MicropolisCore's
+[micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#advisors-and-a-mayor-who-weighs-them-don-12-december-2026).
+
 ## The order of work
 
 1. Several views of a screen in the worker, cropped by pixels; `<ScreenView>`.
