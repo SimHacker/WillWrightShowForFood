@@ -506,10 +506,10 @@ test("bwtwo: PROM, video memory, and the retrace interrupt on SBus slot 1", () =
 	assert.ok(!fb.irq);
 });
 
-test("cgthree: the Bt458 colour map through word writes, and a byte a pixel", () => {
+test("cgthree: the Bt458 color map through word writes, and a byte a pixel", () => {
 	const cg = new Cgthree(new Uint8Array(0x800));
 	cg.write(0x400000, 1, -1);
-	// Four colour bytes a word, most significant first: red, green, blue of 1, then red of 2.
+	// Four color bytes a word, most significant first: red, green, blue of 1, then red of 2.
 	cg.write(0x400004, 0x11223344, -1);
 	cg.write(0x400004, 0x55660000, 0xffff0000 | 0);
 	assert.deepEqual([...cg.dac.colors.subarray(3, 9)], [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]);

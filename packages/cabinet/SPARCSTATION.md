@@ -7,8 +7,8 @@ against it, as for the PDP-7, the Apple ][ and the KA10.
 
 Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
 multi-user, on the serial console or on a bwtwo or cgthree with a Type 5 keyboard and a
-mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and colour, 3.1 on
-Solaris 2.1 in colour. The same machine runs in a page of the dev server and on the live site,
+mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and color, 3.1 on
+Solaris 2.1 in color. The same machine runs in a page of the dev server and on the live site,
 where both systems boot and start OpenWindows from the page's keyboard and mouse, and a saved
 desktop opens with the boot already done. The disks, PROMs, NVRAM and snapshots are served at
 `/packs/sparc/`, and the page keeps what it has fetched.
@@ -44,7 +44,7 @@ read through a file descriptor. Writes to the disk stay in memory unless `--hd-w
   (processor level 7) as Don's cgthree patch for MAME has them. MAME leaves the bwtwo's
   registers unimplemented. Every video memory write marks its row, for the display to come.
 - **`cgthree.ts`**, **`bt458.ts`** and **`fbc.ts`**: the cgthree after MAME's `cgthree.cpp`
-  with Don's patch: its FCode PROM (`501-1415`, from `cgthree.zip`), the Bt458 colour map at
+  with Don's patch: its FCode PROM (`501-1415`, from `cgthree.zip`), the Bt458 color map at
   `0x400000` taking a word's bytes most significant first, the same video control block as the
   bwtwo (`fbc.ts`, shared) at 66 Hz, and a byte a pixel at `0x800000` and `0xbff800`.
 - **`sunkbd.ts`**: the Type 5 keyboard and the mouse on the keyboard SCC at 1200 baud, after
@@ -108,8 +108,8 @@ What it does:
     --mouse-fast-at 250 -1500 -1000 --mouse-at 255 1091 88 --click-at 266 0 --png /tmp/ow.png
   ```
 
-- **Colour** (`--fb cgthree`): the PROM's logo comes out purple, and both systems run
-  OpenWindows in colour. Solaris 2.1 needs the cgthree: Don installed it in MAME with one, so
+- **Color** (`--fb cgthree`): the PROM's logo comes out purple, and both systems run
+  OpenWindows in color. Solaris 2.1 needs the cgthree: Don installed it in MAME with one, so
   its `/dev/fb` is `/devices/sbus@1,f8000000/cgthree@1,0:cgthree0`, and on the bwtwo `xnews`
   exits with "Incorrect command line argument" (a reconfiguration boot, `reboot -- -r`, starts
   rebuilding `/devices` for the bwtwo). On the cgthree, `/usr/openwin/bin/openwin` brings up
@@ -505,7 +505,7 @@ built to, each to be measured as the PDP-7's rungs were ([BENCHMARKS.md](BENCHMA
   the bus.
 - **Frame-buffer pages are cached the same way.** A page that is entirely pixels remembers the
   byte index in the card's video memory. A hit stores the bytes and marks the row dirty. The
-  colour map and the video control registers still go through the bus.
+  color map and the video control registers still go through the bus.
 - **One dense switch decodes.** `op` and `op3` (or `op2`) together index one switch, which V8
   compiles to a jump table. The loop runs the common arithmetic, the branches and calls, `SAVE`
   and `RESTORE`, the multiply step, `RDPSR` and `WRPSR`, and cached loads and stores including a
@@ -842,7 +842,7 @@ Built, in `apps/ties`:
 
 - **A worker** ([sparc-worker.js](../../apps/ties/src/lib/sparc-worker.js)) runs the machine, as
   the PDP-10 page does, and draws the frame buffer on an `OffscreenCanvas` the page hands it:
-  every 16 ms it puts the band of rows written since the last frame, and a cgthree colour map
+  every 16 ms it puts the band of rows written since the last frame, and a cgthree color map
   change redraws the whole screen. Its speed is the cabinet's notched slider (`RateSlider`):
   .01× to .2×, the real machines by their MIPS (SS1, SS1+, SS2), 2× to 10×, MAX and SKIP,
   each a multiple of the model's own pace. The default, MAX, runs busy code as fast as it

@@ -1,6 +1,6 @@
 #!/bin/sh
 # PSIBER, the CyberSpace Deck, into the NeWS 1.1 server (news11): litecyber.ps of 31 March 1990
-# (PieMenus/NeWS/cyber3.tgz), in colour on the cgthree, highlighting what the pointer is over in
+# (PieMenus/NeWS/cyber3.tgz), in color on the cgthree, highlighting what the pointer is over in
 # the tree from an offscreen copy of each drawn structure. It needs NeWS 1.1's psh, which
 # passes litecyber.ps its arguments, and NeWS 1.1's writable systemdict.
 cd /usr/local/psiber || exit 1

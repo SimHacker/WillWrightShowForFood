@@ -7,8 +7,8 @@ directory, `~/GroundUp/git/sparcstation`, and go to the VM's data disk for the w
 scripts that fetch, build and upload them are in the repo.
 
 In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
-controller and the cgthree's colour map, and the serial console driven over a socket. SunOS 4.1.3
-is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in colour,
+controller and the cgthree's color map, and the serial console driven over a socket. SunOS 4.1.3
+is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in color,
 on a cgthree. SimCity's HyperLook Edition runs on it in demo mode. Solaris 2.1 is installed on a
 second disk, boots multi-user, and runs OpenWindows 3.1 on the cgthree. Not yet: OpenWindows on the TurboGX, a script for the SunOS install, the
 upload.
@@ -94,16 +94,16 @@ registers.
 The fix to SPARC's `ble` and `bg` conditions (`0883f740c5`, August 2026), which 0.289 lacks, was
 the first suspect; master has it and stopped in the same place.
 
-On the cgthree, OpenWindows came up in the colours the PROM had left in the Bt458 RAMDAC (red
+On the cgthree, OpenWindows came up in the colors the PROM had left in the Bt458 RAMDAC (red
 windows on a blue desktop). A trace of the RAMDAC writes found 48, all from the PROM at boot.
-SunOS's cgthree driver loads the colour map in the vertical retrace interrupt, which it turns on
+SunOS's cgthree driver loads the color map in the vertical retrace interrupt, which it turns on
 through the board's fbcontrol registers at `0x400010` (control, with interrupt enable `0x80`) and
 `0x400011` (status, with interrupt pending `0x80`, cleared by a write). MAME did not map them, so
 the interrupt never came. With them mapped and the interrupt raised at vblank on SBus level 5,
-the kernel writes the map, and its writes showed a second problem: it writes the colour data a
+the kernel writes the map, and its writes showed a second problem: it writes the color data a
 32-bit word at a time, four bytes of the R, G, B sequence in one store, where MAME took only the
 top byte. The patch splits each store into its bytes, most significant first, and OpenWindows has
-its own colours (a teal workspace and grey windows).
+its own colors (a teal workspace and grey windows).
 
 ## The console
 
@@ -133,7 +133,7 @@ writes `exit` to `<workdir>/control.cmd`, which it reads; only if MAME is still 
 seconds later does `stop` kill it, which loses the NVRAM. `snap` writes `snap`, which saves a
 screenshot of the frame buffer in `<workdir>/snap`.
 
-`--fb` puts a bwtwo in slot 1, or `--fb cgthree`, `--fb turbogx` or `--fb turbogxp` a colour
+`--fb` puts a bwtwo in slot 1, or `--fb cgthree`, `--fb turbogx` or `--fb turbogxp` a color
 card, with MAME's Sun Type 5 keyboard and mouse taking the Mac's keyboard and mouse while the
 window has focus (`-mouse`). The Mac's left, right and middle buttons are the Sun's left, right
 and middle: SELECT, MENU and ADJUST in OPEN LOOK. Without `-noui_mouse`, which `serve` passes,
@@ -248,7 +248,7 @@ register. Not yet looked into.
 ### SimCity, HyperLook Edition
 
 Unix SimCity HyperLook Edition 1.0 (DUX Software, 1992) needs SunOS 4.1, OpenWindows 3.0, an
-8-bit colour screen and System V shared memory, which the GENERIC kernel has (`ipcs` lists it).
+8-bit color screen and System V shared memory, which the GENERIC kernel has (`ipcs` lists it).
 It comes with the HyperLook 1.5 runtime. Don's copies on the Mac:
 
 | File | Bytes | sha1 | |
@@ -351,7 +351,7 @@ Error: Illegal framebuffer name (/dev/fb)"; the `cgthree` driver is loaded but h
 OPENWINHOME=/usr/openwin; export OPENWINHOME; /usr/openwin/bin/openwin
 ```
 
-OpenWindows 3.1 comes up in colour: the console `cmdtool`, File Manager V3.1 and Help Viewer 1.1.
+OpenWindows 3.1 comes up in color: the console `cmdtool`, File Manager V3.1 and Help Viewer 1.1.
 `xnews`'s usage message lists `-init "NeWS code"`, and it says it was "built by root@greendoor on:
 Mon Nov 9 12:32:06 PST 1992".
 

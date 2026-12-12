@@ -86,7 +86,7 @@ def read(path):
             n = maplen // 3
             zero = (cmap[0], cmap[n], cmap[2 * n])
             one = (cmap[1], cmap[n + 1], cmap[2 * n + 1])
-            # The bit is an INDEX, so honour what the map says the two colours are.
+            # The bit is an INDEX, so honour what the map says the two colors are.
             img = img.point(lambda v: 255 if v else 0)
             if sum(zero) < sum(one):
                 img = img.point(lambda v: 255 - v)

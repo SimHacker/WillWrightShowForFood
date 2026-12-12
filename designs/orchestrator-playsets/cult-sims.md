@@ -221,14 +221,14 @@ than most design documents.
 ### Affinity is to the stand, not to the hat
 
 *Don, 20 Sep 2026: what if affinity was to the stand, and the stand can be configured to
-sell any of a number of hats (or wigs even)? When you changed hat colours or wigs, everyone
+sell any of a number of hats (or wigs even)? When you changed hat colors or wigs, everyone
 in the "cult" of that particular object will be compelled to run over and switch.*
 
 **This is the correction that makes the whole thing work.** Membership points at the
 *object*, and the object has a current stock. The marker is not what you believe in — it is
 whatever the stand is selling today. Which means the doctrine can be changed by whoever
 configures the stand, and the members change with it, because their loyalty was never
-attached to the colour.
+attached to the color.
 
 That is how it actually works, and it is why the Sneetches ending lands: nobody in that
 story was ever loyal to stars, they were loyal to whatever McBean was operating. Orwell
@@ -244,7 +244,7 @@ into an instrument, because the switch measures something no other mechanic in t
 document can:
 
 > **Change red to green. Whoever follows was loyal to the stand. Whoever balks was loyal
-> to the colour. Turn the knob, count the dropouts.**
+> to the color. Turn the knob, count the dropouts.**
 
 Conviction and obedience look identical right up until the doctrine changes, and then they
 separate cleanly. The player runs that experiment themselves and gets a number, which is
@@ -309,7 +309,7 @@ attachable parts with per-feature slots and pairing
 output and players author their own regalia. That is Faceball's "seeds, not showpieces"
 philosophy arriving in Cult Sims, and it makes the swag line **user-generated** — the
 funniest possible cult uniform is the one a player made. Wigs come for free, since the
-appliance is a reskinned WigOMatic and hair colour is the most arbitrary difference
+appliance is a reskinned WigOMatic and hair color is the most arbitrary difference
 available.
 
 ### The pixelation clubs, or: regalia made of absence
@@ -402,7 +402,7 @@ the failure modes are worth naming before the first one is built:
   Degrade to unhatted, do not orphan, and do not touch the other three cults they are in.
 - **A mass re-dress must survive interruption.** The queue is long, and Sims will be
   pulled out of it by fire, death, hunger, or the player. Half-switched membership is the
-  normal state, not an error, so a member wearing last week's colour is *behind*, not
+  normal state, not an error, so a member wearing last week's color is *behind*, not
   broken — and how long the stand tolerates that is a parameter rather than a crash.
 - **Two stands, same color.** Genuinely open: do they merge into one host, or is selling
   the *same* hat the most offensive possible provocation? The second reading is funnier
@@ -545,7 +545,7 @@ the afterlife.** The ghost still wants the hat. Nobody has to write that joke; t
 format commits it.
 
 The corruption is per-channel, which wires this into the faction machinery: Faux News
-builds affinity for *a stand* rather than for a colour, so the `channel binding` parameter
+builds affinity for *a stand* rather than for a color, so the `channel binding` parameter
 stops being bookkeeping and becomes the **transmission path** — channel makes the want, the
 soul carries it, the stand collects. Three stages, three objects, all already designed.
 
@@ -1101,7 +1101,7 @@ without a single coercion state.
   artifacts? (Super Cupid's `clique_partition` topology generates the rival factions, and
   a schism is now concrete — **it is a second stand appearing** — so the open part is
   narrowed to what happens to the shrine, and to whether two stands stocking the same
-  colour merge or feud.)
+  color merge or feud.)
 - **Does the slime itself corrupt, or is it only the receipt?** Secondhand exposure —
   walk through somebody else's puddle, catch somebody else's affinity — is tempting and
   would give the contagion a second vector. The recommendation is **no**: keep the slime

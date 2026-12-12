@@ -591,7 +591,7 @@
 		if (editOn) drawHandles(ctx, edited);
 	}
 
-	// The pointer is one tool at a time: a light pen in one of eight colours, or the editor.
+	// The pointer is one tool at a time: a light pen in one of eight colors, or the editor.
 	const TOOL_KEY = 'cabinet-tool';
 	let tool = $state(untrack(() => {
 		const t = globalThis.localStorage?.getItem(TOOL_KEY);
@@ -3620,7 +3620,7 @@
 							class:on={tool === i}
 							aria-checked={tool === i}
 							aria-label="Light pen {i + 1}"
-							title="Light pen {i + 1}: the pointer is the program's light pen, in this colour"
+							title="Light pen {i + 1}: the pointer is the program's light pen, in this color"
 							style:--pen={c}
 							onclick={() => ((toolMenuOpen = false), setTool(i))}
 						></button>

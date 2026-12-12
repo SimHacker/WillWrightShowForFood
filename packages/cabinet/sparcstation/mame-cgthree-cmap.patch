@@ -25,7 +25,7 @@ index c0e5c8f1..985ee23b 100644
  }
  
 +// The cgthree hands each byte lane of an SBus word access to the Bt458 in turn, most significant
-+// first. SunOS packs four colour bytes into each word written to the colour map (four entries in
++// first. SunOS packs four color bytes into each word written to the color map (four entries in
 +// three words), and writes the start index as a plain word, so the index is the last byte the
 +// address register sees.
 +uint32_t sbus_cgthree_device::ramdac_r(address_space &space, offs_t offset, uint32_t mem_mask)
@@ -79,7 +79,7 @@ index c0e5c8f1..985ee23b 100644
 +}
 +
 +// The video control block after the Bt458 (struct fbcontrol in NetBSD's cgthreereg.h). SunOS
-+// loads the colour map in the vertical retrace interrupt, so without it no colours are set.
++// loads the color map in the vertical retrace interrupt, so without it no colors are set.
 +uint8_t sbus_cgthree_device::fbc_r(offs_t offset)
 +{
 +	return m_fbc[offset];

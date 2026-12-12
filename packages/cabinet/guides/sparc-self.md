@@ -4,7 +4,7 @@ For David Ungar, with appreciation and respect, Christmas 2026.
 
 Self is a programming language with objects and nothing else: no classes, no variables, no control structures. An object is a set of slots, and a slot holds an object. Sending a message to an object looks up a slot by name; if the object has no such slot, the lookup goes on through its parent slots. An object is made by copying another one, its prototype. David Ungar and Randall B. Smith designed it at Xerox PARC in 1986, and their paper "Self: The Power of Simplicity" (OOPSLA 1987) is still the best place to start.
 
-This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running: the "Welcome to Self 4.0" window on the colour screen, and under it the `cmdtool` the VM talks through. Click the screen to lock the pointer to it; Escape lets go.
+This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running: the "Welcome to Self 4.0" window on the color screen, and under it the `cmdtool` the VM talks through. Click the screen to lock the pointer to it; Escape lets go.
 
 ## Running it
 

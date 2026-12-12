@@ -268,7 +268,7 @@ be a second machine to record for the AM radio and a second reference for the di
 > simulation against your tube: points and lines at each of the eight intensities, a single
 > flash timed to the frame, refresh rates from fast to flickering, a moving dot for the trail's
 > decay. Filmed with the camera's exposure, frame rate and white balance locked, they let us fit
-> the simulation to the real P7's brightness, colour and afterglow, and then check it on the
+> the simulation to the real P7's brightness, color and afterglow, and then check it on the
 > demos. Each demo would also have music, cleared for YouTube, cut to the program's own timing,
 > so the film and the emulator run play in sync with the same soundtrack.
 >

@@ -6,8 +6,8 @@
 # model, which starts held in reset by a Digital Output Register the 82072 does not have);
 # Solaris 2.1 panics on the floppy interrupt; and every Solaris SCSI command waits for a timeout,
 # because the DMA chip's interrupt enable did not re-check a pending SCSI interrupt.
-# mame-cgthree-cmap.patch: without it SunOS never loads the cgthree's colour map, so OpenWindows
-# comes up in the PROM's colours. The source goes in the work dir, outside the repo; the binary
+# mame-cgthree-cmap.patch: without it SunOS never loads the cgthree's color map, so OpenWindows
+# comes up in the PROM's colors. The source goes in the work dir, outside the repo; the binary
 # is <workdir>/mame-src/sun, which sunconsole.py uses when it exists.
 #
 #   bash packages/cabinet/scripts/sparc-build-mame.sh [workdir]

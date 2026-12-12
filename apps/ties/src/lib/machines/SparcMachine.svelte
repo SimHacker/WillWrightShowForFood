@@ -120,7 +120,7 @@
 		return d >= 0 ? d : Math.max(0, startWhere(entry).indexOf('stage'));
 	});
 	const SCREEN_TAB = 'The screen in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)';
-	const SCREEN_NAMES = { bwtwo: 'bwtwo, monochrome', cgthree: 'cgthree, 8-bit colour' };
+	const SCREEN_NAMES = { bwtwo: 'bwtwo, monochrome', cgthree: 'cgthree, 8-bit color' };
 	/** @param {number} slot */
 	const screenTitle = (slot) => `Screen ${slot + 1}: ${SCREEN_NAMES[cards[slot] ?? 'cgthree']}${slot === 0 && multi ? ', the console' : ''}`;
 

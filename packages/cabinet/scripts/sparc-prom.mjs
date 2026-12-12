@@ -164,7 +164,7 @@ function writePng(file) {
 	fbs.forEach((card, i) => writeCardPng(file.replace(/(\.png)?$/, `.s${i + 1}.png`), card));
 }
 
-/** A screen as a PNG: 1-bit grayscale for the bwtwo, 8-bit with the colour map for the cgthree. */
+/** A screen as a PNG: 1-bit grayscale for the bwtwo, 8-bit with the color map for the cgthree. */
 function writeCardPng(file, fb) {
 	const color = fb instanceof Cgthree;
 	const stride = color ? CG3_WIDTH : BW2_STRIDE;

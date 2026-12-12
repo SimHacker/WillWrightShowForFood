@@ -50,7 +50,7 @@ the rest of the kit uses — stackable filters, chained in any order, on any par
 | **Size filter** | Scales a part from its base anchor; the root stays pinned and it grows outward, with optional taper and curve |
 | **Rotation engine** | Spins a part on its axis, helicopter style, optionally synced to music BPM |
 | **Pixelization** | Attaches a bounding box that drives a censorship mosaic of the layer underneath |
-| **Lights** | Attachable emitters with colour, intensity, falloff and blink — see [lighting](#lights-are-parts-too-and-lighting-is-what-sells-it) |
+| **Lights** | Attachable emitters with color, intensity, falloff and blink — see [lighting](#lights-are-parts-too-and-lighting-is-what-sells-it) |
 
 They are the visual cousins of [Laurie Anderson](../../characters/laurie-anderson/README.md)'s pitch-shifted **"Voice of Authority"** — a filter that
 manufactures authority — and the size filter is marketed deadpan as its anatomical equivalent, which is
@@ -298,7 +298,7 @@ motto was **Play, Create, Share**, which is this kit's thesis with better market
 
 | Parameter | Notes |
 |---|---|
-| `colour` | Per-light, and the caricature signifier lives here rather than in any photograph |
+| `color` | Per-light, and the caricature signifier lives here rather than in any photograph |
 | `intensity`, `falloff` | The physical read — how much volume the light implies |
 | `blink` | Pattern or rate, and `sync_to_music_bpm` for consistency with the rotation engine |
 | `attach_to` | Any anchor, including a part that is itself deforming |
@@ -340,7 +340,7 @@ sims1_pixelization:
   cells_across: 6            # left figure: 6 huge blocks. right figure: 6 tiny ones.
   grid_space: mesh           # cells ride the deforming surface — see dancing pixels
 light:
-  colour: "#ff6a00"          # the caricature signifier, with no photograph involved
+  color: "#ff6a00"          # the caricature signifier, with no photograph involved
   blink: sync_to_music_bpm   # on the beat, same clock as the spin
   attach_to: the_part        # so the glow deforms with it
 ```

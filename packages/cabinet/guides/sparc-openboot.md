@@ -1,6 +1,6 @@
 # OpenBoot on the NeWS workstation
 
-This page stops at the boot PROM of the NeWS workstation, a SPARCstation 2 with 64 MB, ROM Rev. 2.9, before it boots, with both disks attached. The prompt is `ok`, which is OpenBoot's Forth. It is on the monochrome console, the bwtwo; the colour screen, the cgthree, is in its own node below, hidden. The host id is `55000001`, Ethernet `8:0:20:0:0:1`. The clock is this computer's time.
+This page stops at the boot PROM of the NeWS workstation, a SPARCstation 2 with 64 MB, ROM Rev. 2.9, before it boots, with both disks attached. The prompt is `ok`, which is OpenBoot's Forth. It is on the monochrome console, the bwtwo; the color screen, the cgthree, is in its own node below, hidden. The host id is `55000001`, Ethernet `8:0:20:0:0:1`. The clock is this computer's time.
 
 Click the screen first. Keys then go to the Type 5 keyboard, and the Sun keys your keyboard lacks (Stop, Again, Props, Copy, Paste, Help and the rest) are in the toolbar and, all of them, in **The Sun keyboard** below. Stop there stays down until the next key, so Stop, then A, is L1-A.
 

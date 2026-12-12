@@ -15,7 +15,7 @@
 
 In 1985 a house on a floppy disk had room for exactly one man and one dog, and every disk held a
 different man — Activision serialized each copy at the duplicator and used the number to seed his
-name, his shirt colour and his personality. His accumulated state lives in a 256-byte block that his
+name, his shirt color and his personality. His accumulated state lives in a 256-byte block that his
 own disk drive rewrote as he aged.
 
 He has never had a neighbour. The sequel that would have given him one — producer Sam Nelson's LCP

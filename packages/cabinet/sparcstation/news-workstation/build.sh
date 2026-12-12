@@ -87,7 +87,7 @@ home() {
 }
 
 # What NeWS 1.1 loads besides its own lib/NeWS, which ~/.NeWS asks for: PSIBER, the latest for
-# NeWS 1.1, litecyber.ps of 31 March 1990, with colour and the highlighting drawn from a backing
+# NeWS 1.1, litecyber.ps of 31 March 1990, with color and the highlighting drawn from a backing
 # canvas, and the files it loads, from PieMenus/NeWS/cyber3.tgz, with the fonts it asks for that
 # NeWS 1.1 lacks made stand-ins (psiber11.py); and tabwin.ps without the three
 # lines at its end that open a window. Also onto a work image that has been built on:

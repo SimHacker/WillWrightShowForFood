@@ -13,7 +13,7 @@ The cg3: the server brings its own pixrect drivers (dev/sunw/pixrectint.c), whos
 NeWS's shape entries after libpixrect's. It has none for the cg3, so libpixrect's pr_makefun
 finds SunOS 4.1.4's own cg3_make, whose ops vector is libpixrect's shorter one, and the server
 aborts. This appends a cg3_make that the server's link takes instead: the frame buffer as a
-depth 8 memory pixrect, mapped at the driver's CG3_MMAP_OFFSET, with the colour map through the
+depth 8 memory pixrect, mapped at the driver's CG3_MMAP_OFFSET, with the color map through the
 driver. It maps the frame buffer itself: 4.1.4 libpixrect's pr_makefromfd, which bw2_make uses,
 faults when given that offset.
 
@@ -30,8 +30,8 @@ import os, sys
 CG3 = r'''
 
 /*
- * cg3, the SPARCstation 1's 8 bit colour frame buffer: a memory pixrect over the frame buffer,
- * which the driver maps at CG3_MMAP_OFFSET, with the colour map through the driver.
+ * cg3, the SPARCstation 1's 8 bit color frame buffer: a memory pixrect over the frame buffer,
+ * which the driver maps at CG3_MMAP_OFFSET, with the color map through the driver.
  */
 #include <sun/fbio.h>
 

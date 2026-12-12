@@ -171,7 +171,7 @@ set to a console audience and made authoring the product rather than a bonus mod
 stickers and decorations as things you attach to any object you have built, with the same gesture you
 use for everything else — not as scene settings living in a separate lighting panel. Faceball's
 [lights](adult-section.md#lights-are-parts-too-and-lighting-is-what-sells-it) follow that exactly:
-snap to an anchor, set colour, intensity, falloff and blink, stack freely, including onto a part that is
+snap to an anchor, set color, intensity, falloff and blink, stack freely, including onto a part that is
 itself deforming.
 
 **And lighting is why LBP's handmade world reads as tangible.** Fabric, cardboard and zips feel like

@@ -1,4 +1,4 @@
-// The Brooktree Bt458 colour map, after MAME's video/bt45x.cpp: 256 colours and 4 overlay colours
+// The Brooktree Bt458 color map, after MAME's video/bt45x.cpp: 256 colors and 4 overlay colors
 // of 8-bit red, green and blue, written a component at a time through four ports.
 
 const PORT_ADDRESS = 0;
@@ -12,12 +12,12 @@ const REG_COMMAND = 6;
 const REG_CONTROL = 7;
 
 export class Bt458 {
-	/** Red, green, blue for each of the 256 colours. */
+	/** Red, green, blue for each of the 256 colors. */
 	readonly colors = new Uint8Array(256 * 3);
 	readonly overlay = new Uint8Array(4 * 3);
-	/** The colours as 0xAABBGGRR words, for an RGBA canvas on a little-endian machine. */
+	/** The colors as 0xAABBGGRR words, for an RGBA canvas on a little-endian machine. */
 	readonly abgr = new Uint32Array(256).fill(0xff000000);
-	/** Bumped on every colour change, so a display can tell when to recolour. */
+	/** Bumped on every color change, so a display can tell when to recolor. */
 	generation = 0;
 	address = 0;
 	/** Which of red, green, blue the next palette byte is. */
@@ -85,7 +85,7 @@ export class Bt458 {
 		}
 	}
 
-	/** Rebuilds the display colours from `colors` after a snapshot load. */
+	/** Rebuilds the display colors from `colors` after a snapshot load. */
 	recolor(): void {
 		const c = this.colors;
 		for (let a = 0; a < 256; a++) this.abgr[a] = (0xff000000 | (c[a * 3 + 2]! << 16) | (c[a * 3 + 1]! << 8) | c[a * 3]!) >>> 0;

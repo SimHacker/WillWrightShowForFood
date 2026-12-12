@@ -2,7 +2,7 @@
 
 Don's NeWS workstation on SunOS 4.1.4 (Solaris 1.1.2, 1994), the last SunOS 4. A SPARCstation 2
 with 64 MB, two screens and two disks. The screens are a bwtwo, monochrome, in SBus slot 1, the
-console, where the boot PROM and the kernel's messages go, and a cgthree, 8-bit colour, in slot 2.
+console, where the boot PROM and the kernel's messages go, and a cgthree, 8-bit color, in slot 2.
 The disks are the system on SCSI target 3 (`sd0`) and a
 source disk on target 1 (`sd1`), mounted on `/src` at boot. How it is built, and the history,
 are in [NEWS-WORKBENCH.md](../sparcstation/NEWS-WORKBENCH.md).
@@ -12,7 +12,7 @@ gets the keyboard.
 
 ## Starting
 
-The page opens logged in as `don`, with OpenWindows 3 up on the colour screen
+The page opens logged in as `don`, with OpenWindows 3 up on the color screen
 (`openwin -dev /dev/cgthree0`): a short console `jet` at the top and a `jet` with a shell under
 it. The monochrome console is hidden in its node below the toolbar, "Screen 1: bwtwo"; open it to
 read the boot and the messages SunOS writes there. Either screen can go to a tab of its own,
@@ -22,7 +22,7 @@ with TNT 3.0.2 tab windows, not by `olwm`, and the NeWS windows get the same tab
 
 Booted from power on, the boot PROM tests the board and boots SunOS by itself. Log in as `don` (or `root`; neither has a password) on the
 console and type `openwin` for OpenWindows there, or `openwin -dev /dev/cgthree0` for it on the
-colour screen, then open that screen's node.
+color screen, then open that screen's node.
 
 ## Programs
 

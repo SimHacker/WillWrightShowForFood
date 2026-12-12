@@ -1,6 +1,6 @@
 # SunOS 4.1.3
 
-SunOS 4.1.3, which Sun also called Solaris 1.1, on a SPARCstation 1 with 16 MB and a cgthree colour screen. The disk is the one this machine boots. Log in as `root`. There is no password.
+SunOS 4.1.3, which Sun also called Solaris 1.1, on a SPARCstation 1 with 16 MB and a cgthree color screen. The disk is the one this machine boots. Log in as `root`. There is no password.
 
 Click the screen first so the keyboard and the mouse reach the machine. The first click also opens the speaker. `/dev/audio` is the AMD 79C30, and the page plays it.
 

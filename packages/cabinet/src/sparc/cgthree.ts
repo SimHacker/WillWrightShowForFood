@@ -1,4 +1,4 @@
-// The cgthree, Sun's unaccelerated 8-bit colour SBus frame buffer, 1152 by 900, after MAME's
+// The cgthree, Sun's unaccelerated 8-bit color SBus frame buffer, 1152 by 900, after MAME's
 // bus/sbus/cgthree.cpp with Don's patch: the FCode PROM (501-1415) at 0, the Bt458 at 0x400000,
 // the video control block at 0x400010 (fbc.ts), and a byte a pixel at 0x800000, which MAME also
 // maps at 0xbff800.

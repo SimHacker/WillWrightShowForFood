@@ -46,7 +46,7 @@ prom ss1_v2.9.tar.gz ss1v29.rom 5e95835f1090ea94859bd005757f0e7b5e86181b a45c90b
 prom ss2_v2.9.tar.gz ss2-29.rom ef26afafa2800b8e2e5e994b3a76ca17ce1314b1 69344dd5ea9e5e0e2e87773f9974d5297fbaeac2
 
 # The SBus frame buffers' FCode PROMs, as MAME 0.230 sets: bwtwo (monochrome), cgthree (8-bit
-# colour) and turbogx (cgsix, 8-bit colour with a graphics accelerator).
+# color) and turbogx (cgsix, 8-bit color with a graphics accelerator).
 get https://archive.org/download/roms-0.230_202104/bwtwo.zip "$W/roms/bwtwo.zip" 1226f7e8b677085a708d07623063b6315877f4fd
 get https://archive.org/download/roms-0.230_202104/cgthree.zip "$W/roms/cgthree.zip" 7006f63af13f19addc82001f9b36dc298368955e
 get https://archive.org/download/roms-0.230_202104/turbogx.zip "$W/roms/turbogx.zip" 28cebbed9554d0d3809a0649ba451c1ab79a24e6

@@ -292,11 +292,11 @@ returns no error when the program is not found (bug 1024872). NeWS 1.1 called it
 OpenWindows 2.0 kept that name in `compat.ps` as `/forkunix { runprogram } def`. OpenWindows 3
 has no `compat.ps`, so `.user.ps` defines `forkunix` again.
 
-The colours are in `~/.Xdefaults`: `OpenWindows.WorkspaceColor` `#3f9fbf`, the teal the NeWS
+The colors are in `~/.Xdefaults`: `OpenWindows.WorkspaceColor` `#3f9fbf`, the teal the NeWS
 server paints its own root with (`paintroot.ps`), and `OpenWindows.WindowColor` `#e0c8a0`, a tan,
 for the frames. TNT's framebuffer class takes both from the resource database. olwm is what paints
 the X root, so without it the workspace was X's black and white weave and the frames the OPEN
-LOOK grey; `.xinitrc` now paints the X root with `xsetroot -solid` and the workspace colour.
+LOOK grey; `.xinitrc` now paints the X root with `xsetroot -solid` and the workspace color.
 
 ## What the workbench is for: from the HyperLook Runtime to the HyperLook Funtime
 
@@ -454,7 +454,7 @@ tree directly.
 Every SPARCstation cartridge runs Don's NeWS workstation, the same two disks, and starts
 instantly from a snapshot. They differ only in the window system and the frame buffer, and an
 application cartridge is the same base with the program already open. Solaris 2.1 stays, as its
-own system. The SunOS 4.1.3 entries (cold boot, desktop, NeWS, monochrome) and the colour
+own system. The SunOS 4.1.3 entries (cold boot, desktop, NeWS, monochrome) and the color
 OpenBoot are hidden (`enabled: false`); their disk and snapshots stay on the server unchanged.
 
 | | monochrome (bwtwo) | 8-bit indexed (cgthree) | 24-bit (cgtwelve) |
@@ -785,14 +785,21 @@ and his PDP-7 Forth with its live demo.
    `~/.NeWS`, which Don's `lib/user.ps` loads last, loads PSIBER's `piemenu.ps` (21 November
    1989), flips the root menu to pies with a PSIBER item, and makes `tabwin.ps`'s `TabWindow`
    the default window; the root pie shows on the cgthree. PSIBER is now the NeWS 1.1 one,
-   `litecyber.ps` of 31 March 1990 from `PieMenus/NeWS/cyber3.tgz`, the latest with colour and
+   `litecyber.ps` of 31 March 1990 from `PieMenus/NeWS/cyber3.tgz`, the latest with color and
    highlighting from a backing canvas (`ti-litecyber.ps` of August 1990 is the same with
    OpenWindows 2 ports; the December 1991 `litecyber.ps` is for OpenWindows 2). Its font pie
    menus are for X11/NeWS's Folio faces, which NeWS 1.1 never had; `psiber11.py` makes the
    missing ones stand in as Times-Roman. It loads, and its window is swept out with two clicks
-   (NeWS 1.1's `getwholerect`: click a corner, move, click the other). Painting then stops on
-   `setbackcolor`, X11/NeWS's, used by the backing canvas code. Next: define it for NeWS 1.1
-   in `psiber11.py`.
+   (NeWS 1.1's `getwholerect`: click a corner, move, click the other). The structures are drawn
+   into a 1-bit backing canvas and imaged from it with X11/NeWS's `setbackcolor`; on NeWS 1.1
+   `psiber11.py` paints the fill color and masks the text color through it instead, scaled to
+   the canvas, since NeWS 1.1's `imagecanvas` fills the unit square. The deck now paints its
+   values on the cgthree (`proc(input_wait,'awaitevent')`, `{4}`) with no errors. The
+   highlighting as the pointer tracks over the tree uses the same masking, still to be tried by
+   hand: SunOS accelerates relative mouse moves, so a scripted pointer misses its target.
+   `build.sh finish` was run on 12 December 2026 for Don to set up the PSIBER demo snapshot
+   (NeMACS with frames on interesting files) on the dev page; the images the other snapshots
+   ran on are kept as `disks/news-workstation{,-src}.hd.before-news11`. Nothing is published.
    Before that, the old notes: The NeWS 1.1 server loads its PostScript but draws nothing on the cgthree (on a
    bwtwo it paints its desktop). GoodNeWS's `user.ps` then crashes it with SIGSEGV. The PSIBER
    here is `xncyber.ps`, the X11/NeWS version; on OpenWindows 3 its `systemdict ... put` is

@@ -2,7 +2,7 @@ Don's NeWS workstation: bongo
 =============================
 
 SunOS 4.1.4 on a SPARCstation 2 with 64 MB. Two screens: a bwtwo, monochrome, the
-console (SBus slot 1), and a cgthree, 8-bit colour (slot 2). Two disks: the system
+console (SBus slot 1), and a cgthree, 8-bit color (slot 2). Two disks: the system
 (sd0) and the source disk (sd1), mounted on /src when it is there. root and don have
 no password. L1-A (Stop and A) goes back to the boot PROM.
 
@@ -10,13 +10,13 @@ no password. L1-A (Stop and A) goes back to the boot PROM.
 Starting a window system, from the console
 ------------------------------------------
 
-  openwin -dev /dev/cgthree0       OpenWindows 3 on the colour screen, windows framed
+  openwin -dev /dev/cgthree0       OpenWindows 3 on the color screen, windows framed
                                    by owm.ps with TNT tab windows (plain openwin uses
                                    the console screen)
   openwin-olwm -dev /dev/cgthree0  the same with olwm, Open Look's window manager
   news11                           the NeWS 1.1 server, with OpenWindows not running, on
                                    the console screen; news11 -dev /dev/cgthree0 for the
-                                   colour one. Pie menus and tab windows (~/.NeWS)
+                                   color one. Pie menus and tab windows (~/.NeWS)
   goodnews                         GoodNeWS 1.2 on NeWS 1.1 (does not run yet)
 
 Under owm:
@@ -56,7 +56,7 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
   self               Self 4.0 (Sun Labs, 1995); run it in a jet
   psiber             PSIBER, the CyberSpace Deck of March 1990, under news11 (also the
                      PSIBER item on its root pie); click one corner of its window, then
-                     the other. Not yet working: it stops painting on setbackcolor
+                     the other; in color on the cgthree (news11 -dev /dev/cgthree0)
   gcc, g++, gmake    gcc 2.7.2.3, libg++ 2.7.2 and GNU make 3.79.1, built here
 
 The patched SimCity binaries need no key; DUX's own are kept beside them as sim.dux.
