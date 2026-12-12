@@ -1,0 +1,108 @@
+# Views of a screen: crops anywhere on a page, and the map advisor
+
+This is a design (Don, 12 December 2026). A machine's screen is one canvas in its page today.
+A **view** is any rectangle of a screen, drawn live wherever a page wants it, as many as it
+likes, from the one machine. The first use is SimCity's **map advisor**: a document with a
+live picture of each map overlay between paragraphs that say what it shows, written by an LLM
+from the picture and the city's numbers, refreshed as the city changes.
+
+## Views
+
+The SPARCstation's worker keeps each screen as an `ImageData` and draws the rows that changed
+into the screen's canvas, an `OffscreenCanvas` it was handed
+([sparc-worker.js](../../apps/ties/src/lib/sparc-worker.js), `view()` and `draw()`). A screen
+can have a list of views instead of one, each with a canvas and a rectangle: for each, the
+changed rows that fall inside it are drawn with `putImageData(image, -x, -y, x, lo, w, n)`.
+The rest of the screen costs that view nothing, and a screen nobody shows (a second screen
+used only for maps) costs nothing but its emulation.
+
+- **Crop by pixels**: `screen`, `x`, `y`, `w`, `h`, and a scale (`2` for whole pixels twice
+  the size, `fit` for the box it is in), with `image-rendering: pixelated`. The base case.
+- **Crop by window**: for SimCity, a view can name the window instead, "the map whose overlay
+  is Pollution Density", and ask the control port
+  ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#inviting-players-one-click-to-invite-one-link-to-join-don-12-december-2026))
+  where it is (`winfo rootx`, `winfo rooty`, `winfo width` and `winfo height` of the map's
+  view, and its `MapState`). It asks again when the window moves, so a player can rearrange
+  the screen without breaking the document.
+- **In a page**, a Svelte component, `<ScreenView machine screen crop>`, any number of them,
+  in any layout; and in the markdown the cabinet's documents are written in, a link form
+  that becomes one.
+- **In another tab**, a view gets its pictures from the machine's page as `ImageBitmap`s of
+  its rectangle, over a `BroadcastChannel`, at a rate it asks for.
+- **On another computer**, through the room: the projector's pictures, cropped, or a WebRTC
+  video track of the view.
+
+## The map advisor
+
+A player's second screen (`player1:0.1`, or the host's `:0.1`) holds six Overall Map windows
+in a grid, three across and two down, each 360 by 300 (the 120 by 100 map at three pixels a
+tile), with a different overlay. **Open Maps on My Other Screen** lays them out with `wm
+geometry` and `SetMapState`, so their places are known. The screen is never shown whole; the
+document shows its six maps. A first set, from the Maps menu's overlays:
+
+| Map | `MapState` | What the advisor reads in it |
+|-----|-----------:|------------------------------|
+| Population Density | 6 | where people live, and how crowded |
+| Traffic Density | 8 | the jammed roads, and what they connect |
+| Pollution Density | 9 | where it comes from, and who lives in it |
+| Crime Rate | 10 | where it is, against police coverage |
+| Land Value | 11 | what people pay for, and why |
+| Power Grid | 4 | the plants, the lines, and the unpowered zones |
+
+The others (All, Residential, Commercial, Industrial, Transportation, Rate of Growth, Fire
+Coverage, Police Coverage, Dynamic) are a menu away and can replace any of the six.
+
+### The city as YAML
+
+The picture shows where; the numbers say how much and which way it is going. A SimCity
+`.cty` file is 27120 bytes, big-endian shorts: six histories of 240 (residential, commercial
+and industrial growth, crime, pollution, money), 120 miscellaneous values (the date, the
+funds, the tax rate and budget, the options), and the 120 by 100 map, each tile a number in
+its low ten bits and flags above (powered, conductive, burnable, bulldozable, animated, a
+zone's center). That is the layout the open source Micropolis published; it is checked
+against the 23 cities on the disk before anything relies on it.
+
+The host's page gets the file through the control port (`sim SaveCityAs`, read back over the
+socket) and writes YAML:
+
+- **The city**: its name, the year and month, funds, tax rate, the funding of roads, police
+  and fire, and the score and population when SimCity's evaluation has them (the control port
+  can read what the Evaluation window shows).
+- **The trends**: the last ten years and the last 120 of each history, as SimCity's graphs
+  show them, and their direction.
+- **The map, counted**: zones of each kind and their sizes, roads, rails, power lines, power
+  plants, police and fire stations, parks, water, and how many zones are unpowered.
+- **What each map shows**: the overlay's name and its legend, so the picture's colors mean
+  something.
+
+### Writing the advice
+
+For each map the page sends the hyperties server the map's picture (a 360 by 300 PNG), the
+YAML, the map's name and legend, and the last thing that advisor said. The server, which holds
+the key and the limits, asks an LLM to say what the map shows, what changed since last time,
+and what one thing a player might do, as that map's advisor (the Pollution Advisor, the Traffic
+Advisor), in a paragraph. The answer comes back with the date in the city it is about.
+
+It refreshes when the city has changed: a month or more has passed in the city and the map's
+picture differs from the one last described, no more than once every few minutes, and not at
+all while the document's tab is hidden or the city is paused. The pictures stay live between
+paragraphs; the paragraph under each says when in the city it was written.
+
+### The document
+
+- **The city**, a line: its name, the year, the population, the funds.
+- **For each map**: its name, its live view, the advisor's paragraph and the date it was
+  written, and the legend.
+- **Keep this issue**: the paragraphs, a picture of each map and the YAML, saved as a dated
+  page, so a city's advice can be read back over its years, like a newspaper.
+
+The same document works for a projector seat or a watcher's page, with the pictures from the
+room instead of a machine of its own.
+
+## The order of work
+
+1. Several views of a screen in the worker, cropped by pixels; `<ScreenView>`.
+2. Open Maps on My Other Screen, with the six maps in their places (needs the control port).
+3. The `.cty` to YAML reader, checked against the 23 cities.
+4. The advisor endpoint on the server, its limits, and the refresh rule.
+5. The document, then crops by window, then views in other tabs.

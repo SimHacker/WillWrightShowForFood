@@ -269,7 +269,8 @@ screen to the server every few seconds and watchers load the latest picture, a w
 projector, as the coffee pots of the early web were watched. A picture every few seconds can be
 cached and served to any number of people. Players in the room can see it live as a WebRTC video
 track of the canvas; that goes from the projector's browser to each watcher, so it suits a
-handful.
+handful. Its maps can also be cropped one by one into a page, as the map advisor does
+([SCREEN-VIEWS.md](SCREEN-VIEWS.md)).
 
 ### When someone leaves
 
