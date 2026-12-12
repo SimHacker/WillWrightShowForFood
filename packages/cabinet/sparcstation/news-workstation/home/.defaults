@@ -1,0 +1,4 @@
+SunDefaults_Version 2
+;	SunView's mouse one to one. Sun's default, in /usr/lib/defaults/Input.d, doubles every
+;	motion, so the pointer ran at twice the page's mouse. .sunview runs input_from_defaults.
+/Input/1st_factor "1"

@@ -66,7 +66,7 @@ install_tar() {
 # scripts in /usr/local/bin, and the host's name. Also onto a work image that has been built on:
 # build.sh home.
 home() {
-	for f in .cshrc .login .user.ps .NeWS .Xdefaults .xinitrc .openwin-init .openwin-menu .sunview README.txt; do
+	for f in .cshrc .login .user.ps .NeWS .Xdefaults .xinitrc .openwin-init .openwin-menu .sunview .defaults README.txt; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode

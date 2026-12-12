@@ -3,7 +3,8 @@
 # screens, the smallest 1024 wide: the console and a shell on the left, the clock (an icon,
 # as it starts) and two performance meters along the top, the editors, mail and a game as icons along the bottom.
 # The root menu, on the right button, is /usr/lib/rootmenu. "Save Layout" in its Services
-# menu writes this file again from the tools on the screen.
+# menu writes this file again from the tools on the screen. input_from_defaults, last, gives
+# the mouse the scaling in ~/.defaults.
 #
 cmdtool    -Wp    0   0 -Ww 80 -Wh 8 -Wl "<< CONSOLE >>" -WL console -C -Wb 227 255 225 -Wg
 shelltool  -Wp    0 150 -Ww 80 -Wh 30 -Wl "bongo" -WL bongo -Wb 237 204 255 -Wg
@@ -14,3 +15,4 @@ textedit   -Wi -WP    0 700 -Wb 255 219 212 -Wg README.txt
 mailtool   -Wi -WP   68 700 -Wb 255 255 210 -Wg
 iconedit   -Wi -WP  136 700 -Wb 255 225 233 -Wg
 /usr/games/chesstool -Wi -WP 204 700
+input_from_defaults

@@ -1,0 +1,22 @@
+recipe: sunview-sdi-stills
+about: >
+  The figures of Mark Weiser's SDI, from the sunview-sdi snapshot, saving nothing: a game
+  started, with the cities and the first missiles, then the pie menu of Things to Read, which
+  suspends it, and its About.
+  SunView's pointer goes where a point says after this resume, though not in the run that
+  started SunView.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/sunview-sdi.zip }
+steps:
+  - click: [317, 572]
+    note: the friend cities field, Click to start a new game
+  - wait: 8
+  - shot: sdi-playing
+  - click: [399, 323]
+    note: Things to Read, the control panel's button for Mark's pie menu
+  - wait: 3
+  - shot: sdi-pie
+  - click: [345, 234]
+    note: About, at the top of the pie
+  - wait: 4
+  - shot: sdi-about

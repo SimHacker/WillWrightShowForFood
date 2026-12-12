@@ -1,0 +1,18 @@
+recipe: sunview-sdi
+about: >
+  SunView on the console screen, the bwtwo, with don's tools from home/.sunview and the mouse
+  one to one (home/.defaults), and Mark Weiser's SDI started from the shell tool, built on this
+  machine from its 1988 source in /usr/local/src/sdi (build.sh sdi, make-sdi.sh). SDI places
+  its own windows. Its pie menu is on the control panel's Things to Read button.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sunview
+  - wait: 120
+    note: the tools in .sunview come up; the clock and meters keep the screen changing
+  - point: [300, 450]
+    note: SunView sends the keys to the window under the mouse, the bongo shell tool
+  - shell: cd; sdi &
+  - wait: 60
+  - shot: sunview-sdi
+  - save: sunview-sdi

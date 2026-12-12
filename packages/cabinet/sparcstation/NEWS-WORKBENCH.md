@@ -476,6 +476,48 @@ Services, Save Layout, writes the file again from what is on the screen.
 
 ![SunView on the bwtwo with home/.sunview and the root menu](sunview-bwtwo.png)
 
+Sun's mouse defaults (`/usr/lib/defaults/Input.d`) double every motion ("1st_ceiling" 65535,
+"1st_factor" 2), so under SunView the pointer ran at twice the page's mouse, and a recipe's
+`point` landed twice as far as it asked. `home/.defaults` sets the factor to 1, and the last
+line of `.sunview` runs `input_from_defaults`, which gives the window system what the defaults
+say. SunOS 4.1.4 has no `printf`, and don's shell is csh, so `>&` rather than `2>&1`.
+
+**Mark Weiser's SDI** runs on it, built on the machine. `build.sh sdi` puts the 1988 version,
+for Sun-3s and Sun-4s under SunOS 3 and 4.0, from `PieMenus/SunView/sdi.tgz`, in
+`/usr/local/src/sdi`, don's, to read and build. The 1987 comp.sources.games posting (for Sun-3s
+and SunOS 3) and its 1990 patch are in `PieMenus/SunView/sdi-1987/`. The patch is to the 1987 code and
+doesn't apply to the 1988 one. `make-sdi.sh`, beside the source, builds it as root
+(`machine.sh 'sh /usr/local/src/sdi/make-sdi.sh'`, and `make-on-machine.sh`): `make clean`, then
+`make`, with `.` on the path for the makefile's own tools. The result goes in
+`/usr/local/bin/sdi`, the man page in `/usr/local/man/man6/sdi.6`, and the score file, which
+everyone writes, in `/usr/local/lib/sdi_scores`. All of its C compiles on SunOS 4.1.4 as it
+is. The one change, made by `build.sh`, is an `exit(0)` at the end of `source_converter.c`'s
+`main`, which ended without a return, so its exit status was whatever was left in a register,
+and 4.1.4's `make` stopped on it. `source_converter` turns the game's own source, its man page
+and its history into assembler, so the game can show them. The game is 335,872 bytes (its
+README: "only 340k under 4.0"). `sunview-sdi.yml` starts SunView, runs `sdi` in the shell tool,
+and saves the snapshot:
+
+![SDI under SunView on the bwtwo: its control panel, friend cities and foe launch fields](sunview-sdi.png)
+
+`sunview-sdi-stills.yml` plays on from the snapshot: a click in the friend cities starts a
+game, level 1, with the first missiles coming up in the foe launch field. Then the control
+panel's Things to Read button opens Mark's pie menu (`menu.c`: "Pie menu code -- patent applied
+for."), "Things To Read ('pie' form)": About, Scores, Art, Man, Advice, History, Version and
+Source, the last four the texts `source_converter` built into the game. Its About says "Sdi
+was designed and coded by Mark Weiser while at the University of Maryland. If you like sdi,
+send mark a picture postcard", to him at Xerox PARC's Computer Science Laboratory.
+
+![An SDI game at level 1: the friend cities, the crosshair, and missiles rising in the foe launch field](sdi-playing.png)
+
+![Mark Weiser's pie menu in SDI, Things To Read: About, Scores, Art, Man, Advice, History, Version, Source](sdi-pie.png)
+
+After the resume the pointer goes where a recipe points. In the run that starts SunView it
+lands about (143, 16) off, as if most of the push to the corner before the first point were
+lost. That doesn't matter for typing into the shell tool, but clicks belong in the recipes
+that start from the snapshot. About's Done button didn't take a click there, which is still
+to look into.
+
 ## Media
 
 In `~/GroundUp/git/sparcstation/dl/bitsavers/`, from Bitsavers' Sun directories (the mirror at
@@ -1125,6 +1167,70 @@ and his PDP-7 Forth with its live demo.
       (560, 784), the highest point on the 340, and the word at 1710 starts back down from
       it. `CS` starts the display list over, so the same lines give the same address every
       time. You read it by clicking the stroke or looking in the memory panel.
+    - **An open world** (Don: "grand theft auto simulated world freedom to do things in any
+      order"). The clues are not a single line to follow: the machines are all there and can
+      be tried in any order. The mailbox you found is the map you keep coming back to.
+      Things that happen in the world send it mail with next steps: a login on ITS, a daisy
+      drawn on the PDP-7, a password used. The mail arrives as real mail, the way mail did
+      then: mailtool's flag goes up, `biff` rings, `from` lists it. Once the LANCE carries
+      traffic it comes in through the Sun's own `sendmail`, from the machine where it happened.
+    - **An Apple II BBS to dial into** (Don): a classic BBS program running on the cabinet's
+      Apple II, answering on a modem card, with its message bases and files as a source of
+      clues. It is the other side of the Apple II angel and modem serial cards in
+      [PAGE-AND-GUEST.md](PAGE-AND-GUEST.md).
+    - **RMS's Symbolics message, a clue to find** (Don remembers): RMS put a hack in EMACS that
+      knew from the SUPDUP screen size that you were on a Symbolics Lisp Machine, and printed
+      a snarky message about supporting Symbolics. The clue would be a SoftTTY pie menu item
+      that opens SUPDUP at exactly that size, so ITS EMACS prints it. The Lisp Machine's
+      SUPDUP (`LMWIN; SUPDUP`) sends its window's height and width in characters as TCMXV
+      and TCMXH, which is what EMACS sees. Not found yet (12 December 2026) in the
+      PDP-10/its tree, sources, docs and tapes, binary files included, or in mdw's MIT-AI
+      dump (`ftp.distorted.org.uk/u/mdw/its-ai/`: EMACS, EMACS1, .TECO., INFO, .INFO., SYS
+      to SYS3, SYSNEW, SYSEN1, SYSEN2, SYSENG, HUMOR, HUMOR1, LMWIN), searched for
+      "Symbolics", "Lisp Machine", "LMI", "proprietary" and comparisons of FS WIDTH and
+      FS HEIGHT against numbers. Still to search: the MC and OZ dumps, the rest of the AI
+      dump, and the MIT Lisp Machine sources' own SUPDUP and ZWEI.
+    - **Then we write it** (Don): TECO in an RMS account on ITS, in his EMACS init file
+      (`RMS EMACS` in his directory; EMACS reads `EMACS; * EMACS`, the default init, when a
+      user has none). It looks at the screen size SUPDUP sent (`FS WIDTH`, `FS HEIGHT`) and
+      scolds you when it is the one size the seed picked, so it doesn't have to be a Lisp
+      Machine's. He can scold you for something else, such as using NeWS, which is
+      proprietary. The SoftTTY pie menu item opens SUPDUP at that size. What he says can come
+      from Don's real mail with him. In `PieMenus/NeWS/rms.news.txt`, RMS wrote on 15
+      December 1986 that "X is better than NeWS because X is free and NeWS is not", and Don
+      answered at length. `PieMenus/Misc/freenews.txt` is Don's February 1989 "Freeing NeWS
+      1.1" mail to him. There is also a thread where Don tried to get Sun to release XView
+      under a license RMS approved of (not yet found on the Mac).
+    - **Unlock SimCity on a host it doesn't know** (Don): the angel gives the machine a
+      random host ID (the `hostid` override in [PAGE-AND-GUEST.md](PAGE-AND-GUEST.md)), so
+      SimCity asks for a key. You log in as don, find the SimCity key generator's directory
+      and its source, type `make`, and run it with that host ID. The key unlocks SimCity, and
+      that sends you mail with the next clue. The key generator is built in
+      `/usr/local/src/simcity-keygen` now (`make-on-machine.sh`). The story wants a copy in
+      don's home, with a makefile, to be found. It works on both SimCities, X11 and
+      HyperLook. The HyperLook one has you put a drawing of the city on your HyperLook
+      clipboard (Don). The angel takes it out of the NeWS server and mails it to you as an
+      attachment, with the next clue. SunView's `mailtool` shows text only. OpenWindows 3's
+      (`/usr/openwin/bin/mailtool`, September 1991) has an attachments pane: its strings
+      have `attach_canvas.c`, `attach_ce.c` (the classing engine, which `binder` sets up),
+      "Add Attachment", "Show Attachments" and "Export Attachment". So that mail is read
+      there, and the drawing opens from the pane. Or in Netscape Messenger. The Navigator
+      4.61 in `/usr/netscape` is Netscape Communicator (its binary: "`-mail` Same as
+      `-messenger`", "Show Messenger Mailbox (INBOX)", IMAP folders), so it reads MIME mail
+      with attachments and pictures in the message, from the spool or over POP3 and IMAP.
+      Netscape 1.0 sends mail but doesn't read it.
+    - **Old browsers for different clues** (Don): Netscape 1.0 (1994), Mosaic 2.7b4 and
+      Netscape 4.61 (1999) render the same page differently and know different things
+      (tables, frames, JavaScript, Java), so a page can hide a URL or a file name where only
+      one of them shows it.
+    - **SunView is the base** (Don). You start in SunView, and its `mailtool`, with a mailbox
+      of its own, has the first mail: plain text from long ago, telling you about the other
+      window systems and the programs to run in each, a little at a time. It is the root
+      menu of the whole experience, and where more mail arrives. Each window system has
+      tasks of its own and none is forced on you, so you go across them in any order. The
+      mail readers on the other window systems (OpenWindows' `mailtool`, Netscape
+      Messenger, EMACS's RMAIL) each have their own mailbox, with mail about what you can
+      do there.
     - **A seed per player** (Don): the clues come from a random seed, so everyone's are
       different and a shared answer works only for whoever found it. A walkthrough can still
       teach the way. For example, a turn before the daisy (`CS 17 RT DAISY HT`) changes which
@@ -1132,6 +1238,12 @@ and his PDP-7 Forth with its live demo.
       rings spell, the mail you find and the host it sends you to. The seed is kept with the
       player's snapshot, the screen angel checks answers against it, and a recipe with a fixed
       seed plays the story through as its test.
+    - **The angel deals the cards** (Don). The screen angel running the game can read and
+      write every machine's core and devices, so it can put the seed's choices into the
+      machines themselves: IP addresses and host names in the host tables, user names and
+      passwords in the password files, the word in the PIXIE ring. It doesn't have to decide
+      all of this up front. A detail is generated the first time the story needs it, then
+      cached with the seed, so it stays the same for that player afterwards.
 
     **SoftTTY's SUPDUP and line saving**, as the files have them (`PieMenus/NeWS`): every version
     (`telterm.ps`, `term.ps`, `term-1.ps`, `term-2.ps`, `newterm.ps`, `fasterm.ps`, `dumb.ps`,
@@ -1143,6 +1255,17 @@ and his PDP-7 Forth with its live demo.
     the NeWS tapes, `lloooomm-imports`) has more. So SUPDUP with line saving is to write: the
     `%TD` codes of the SUPDUP protocol on `start-supdup`, and `SavedLines` for its line saving,
     tested against ITS's SUPDUP server.
+
+12. **To do (Don, 13 December 2026): switch window systems from the root menu**, with no
+    command line ("don't make people go through the command line!"). Every window system's
+    root menu gets the others: SunView's (`/usr/lib/rootmenu`, or don's own through the
+    `/SunView/Rootmenu_filename` default, in `.defaults`), OpenWindows' (`home/.openwin-menu`), NeWS 1.1's
+    (in `.user.ps`), and X11's window manager's. One way: a console loop, started from
+    `.login`, runs the window system named in a file in don's home. A menu item writes the
+    name of the next one there and exits the one running, and the loop starts the next.
+
+13. **To do (Don, 13 December 2026): an Apache server on the SPARCstation**, for the
+    browsers on the other machines and on this one, and for the story's pages.
 
 ## Risks
 
