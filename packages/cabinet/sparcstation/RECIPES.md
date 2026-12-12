@@ -99,14 +99,15 @@ the left edge of the next, the leftover motion carried across, and stops at the 
 with no wrapping. A pointing step's point is then on its `screen:` (the desktop's first unless
 it says; `point: found` is on the screen the `see` looked at), and `home` pushes to the top
 right corner of the last screen. Without it the pointer is on one screen and `screen:` is
-ignored. The recipes give it only where OpenWindows spans both cgthrees (`simcity-x11-two.yml`);
+ignored. The recipes give it only where OpenWindows spans both cgthrees (`simcity-x11-two.yml`,
+`simcitynet-x11-other-screen.yml`);
 the other screen is still there in the rest, and nothing draws on it.
 
 ## Steps
 
 | Step | What it does |
 |---|---|
-| `type: text` | Types on the Sun keyboard, a key each 15 ms. `\r` is Return; `{stop-a}` is L1-A; `{Name}` is the key with that KeyboardEvent code (`{F1}`, `{Escape}`). |
+| `type: text` | Types on the Sun keyboard, a key each 15 ms. `\r` is Return; `{stop-a}` is L1-A; `{Name}` is the key with that KeyboardEvent code (`{F1}`, `{Escape}`); braces around anything else are typed as they are, so Tcl and C survive. `\r` and `\n` are turned into Return wherever they are, so a file typed in can't contain them as text. |
 | `serial: text` | Sends text to ttya, the serial console. `{break}` is a BREAK. |
 | `wait: S` | Waits S emulated seconds. |
 | `at: S` | Waits until S emulated seconds since power on. |
@@ -205,3 +206,8 @@ it. What was learned finding SimCity for X11's silent sound server (12 December 
   `exec sh /tmp/t &`. Click the entry first: olwm gives the keys on a click.
 - **Clicks after a resume can land off target**, by 100 to 150 pixels, as some of the first
   motion is lost. Two `home` steps before pointing fix it.
+- **A file can be typed into the guest** before OpenWindows: `sh`, then `stty erase '^?' kill
+  '^U'` (set, so that neither is a character the file uses), then a quoted heredoc,
+  `cat > /tmp/f <<'EOF'`, a `type` step for each line, and `EOF`. 10,484 bytes of Tcl arrived
+  byte for byte in about 6 s of wall time. `su root` asks no password, so a probe can install
+  what it typed as `build.sh` would.

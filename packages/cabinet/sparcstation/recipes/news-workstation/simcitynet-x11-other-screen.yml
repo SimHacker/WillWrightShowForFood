@@ -1,0 +1,41 @@
+recipe: simcitynet-x11-other-screen
+about: >
+  A test of simcitynet.tcl (../../../SIMCITYNET.md), saving no snapshot: SimCity for X11 on the
+  first cgthree, Open on My Other Screen from its SimCity menu opening it on the second with no
+  dialog, and one click on Use This Map starting the game, since one person on two screens has
+  one vote. DUX's 2.17 counted two players there and waited for a second vote.
+include: [lib.yml]
+machine: { desktop: [2, 3] }
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - later: { delay: 150, command: "cd /home/SimCity-X11; ./SimCity > /tmp/sim.log 2>&1" }
+  - shell: openwin-olwm -dev /dev/cgthree0 -dev /dev/cgthree1
+  - mark: openwin
+  - wait: { see: see/use-this-map.png, screen: 2, within: 900 }
+    note: the Chooser, on the first screen only
+  - wait: { stable: 3, screen: 2 }
+  - mark: simcity
+  - home
+  - home
+  - point: { at: [40, 43], screen: 2 }
+    note: the SimCity menu of SimCity Controls
+  - press: left
+  - wait: 1
+  - point: { at: [60, 137], screen: 2 }
+    note: Open on My Other Screen, under Add Player...
+  - wait: 1
+  - shot: { name: menu, screen: 2, rect: [0, 0, 420, 220] }
+  - release: left
+  - wait: { see: see/use-this-map.png, screen: 3, within: 300 }
+    note: the Chooser on the second screen
+  - wait: { stable: 3, screen: 3 }
+  - mark: other-screen
+  - shot: other-screen
+  - wait: { see: see/use-this-map.png, screen: 2, within: 30 }
+  - click: { at: found, screen: 2 }
+    note: one vote
+  - wait: { gone: see/use-this-map.png, screen: 3, within: 120 }
+    note: the game starts on both screens
+  - wait: 20
+  - mark: playing
+  - shot: playing

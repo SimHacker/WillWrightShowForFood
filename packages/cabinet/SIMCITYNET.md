@@ -33,6 +33,30 @@ NeWS and HyperLook.
   commons pays for public tables; credit is social.
 - **Every city's history, eventually, in git**: a commit per save, a branch per table.
 
+## Layers you can switch between (Don, 12 December 2026)
+
+The whole SPARCstation in the browser is the point, and the reference: the Sun's own look,
+OpenWindows' fonts and window manager, a Unix machine of your own to log in to. Beside it go
+cheaper layers, each running the same game a different way, to choose between by what a
+player needs or is curious about:
+
+| Layer | What runs | What it gives up | What it gains |
+|---|---|---|---|
+| The workstation | SunOS, OpenWindows, SimCity's binaries, emulated | load time, the joiner's CPU | everything as it was, a machine to log in to |
+| An X server in the browser | the X protocol drawn by TypeScript; SimCity on a shard's Sun | the Sun's own server and window manager, a machine of your own | a fast start, a phone |
+| Noticias, a NeWS CPU | a PostScript interpreter in TypeScript compatible with NeWS and OpenWindows, running the NeWS code itself (HyperLook, PSIBER, the pie menus) | binaries we can't change | code we can read, change and upcycle directly |
+| Micropolis | the C++ engine in WebAssembly, a web UI | the 1993 program | lockstep rooms, many players, Soul City |
+
+**Side by side, in lockstep where they can be.** Two layers can be fed the same input and
+compared: the same X requests to the Sun's server and to the browser's, their pixels diffed;
+the same PostScript to `xnews` and to Noticias, their canvases diffed; the same `.cty` loaded
+into SimCity 2.17 and into Micropolis and run side by side, their cities compared month by
+month, which shows how far the two engines have drifted apart (their random numbers differ, so
+this one is alignment, not lockstep). Where they agree, the
+cheaper one can stand in; where they differ, the difference is a bug in one of them or a fact
+about the original worth knowing, and the reference says which. A player can switch layers in
+the middle of a game, since the city is the same file in all of them.
+
 ## The designs, and what each owns
 
 | Design | Owns |
@@ -53,11 +77,16 @@ Each step ends in something that can be shown.
    `simcity.tcl` (`build.sh simcitynet`): votes counted by person, and **Open on My Other
    Screen** in the SimCity menu. Shown on the two-screen workstation: one person on both
    cgthrees builds a nuclear plant with no vote, and opens SimCity on the other screen without
-   typing a display. *In progress.*
+   typing a display. *Done on the disk, 12 December 2026*
+   ([UPCYCLING.md](sparcstation/UPCYCLING.md#changed-on-purpose-simcity-for-x11s-tcl-modernized)),
+   tested in every rebuild by `simcitynet-x11-other-screen.yml`; the remade snapshots are not
+   uploaded to the live site yet.
 2. **More Tcl, still one Sun**: the control port (Tcl from `192.168.60.1` only, on a socket),
    with a resign that reports each window's geometry and a reopen that puts them back; saving
-   the city to a file the port can read back; votes made optional and tools given to roles, from
-   the OLPC designs.
+   the city to a file the port can read back; votes made optional. Roles with allowances
+   (tools, abilities, a region of the map to build in, bigger maps for several subdivisions) are
+   a longer-term plan, in MicropolisCore's
+   [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#allowances-tools-abilities-and-regions-don-12-december-2026).
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
    adapter at `.1`, the switch; two machines in one page, `ping m1`.
 4. **Two players**: two tabs, then two computers; Invite players, the join snapshot, `AddPlayer
@@ -72,3 +101,6 @@ Each step ends in something that can be shown.
    proposal's "bridges between dijks" had.
 8. **Lockstep Micropolis rooms**, and Soul City's characters in them.
 9. **Mnemopolis**: the long-running machines and their networks.
+
+The cheaper layers grow beside these, each checked against the workstation: an X server in the
+browser after step 5 (it needs a shard to connect to), and Noticias as it learns NeWS.

@@ -674,6 +674,14 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   mix buffer's test at 0x4bc8 has it) and keeps DUX's binary as `res/sounddev.dux`. Checked:
   `UIMakeSound fancy Computer`, typed on the Talk line and evaluated with Escape, plays 21,689
   samples from the rebuilt `simcitynet-x11.zip`.
+- Done on the disk (12 December 2026): SimCity for X11's Tcl, modernized for SimCityNet
+  (`build.sh simcitynet`, [UPCYCLING.md](UPCYCLING.md#changed-on-purpose-simcity-for-x11s-tcl-modernized)):
+  votes by person, so one person on both cgthrees plays alone with no votes, and Open on My
+  Other Screen in the SimCity menu. Tried first on the console snapshot by typing the file in
+  with a recipe and installing it with `su root`, then built onto the disk, finished, and every
+  snapshot remade (`rebuild --all --no-upload`, 95 s); `simcitynet-x11-other-screen.yml` tests it
+  in each rebuild. Also fixed in `build.sh`: `system` ran `sounddev` before SimCity for X11 was on
+  the disk; it runs after now.
 - Done on the work disk: `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands
   where the browser's is (the snapshots made before it type it into the upper jet).
 - Done on the work disk: server errors in `~/openwin.log` and `~/news11.log`, copied to ttya,

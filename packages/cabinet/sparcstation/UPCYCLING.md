@@ -180,6 +180,35 @@ Licenses, removed so the programs run on this machine. This is an archive for st
   `simcity-keygen`, built on the machine, makes keys for the later Unix versions.
 - **Virtuoso 1.0**: Tenox's patch, two branches changed so it skips its license server.
 
+## Changed on purpose: SimCity for X11's Tcl, modernized
+
+SimCityNet should be fun and easy to play from the first click ([SIMCITYNET.md](../SIMCITYNET.md)),
+and SimCity for X11's interface is Tcl that it loads at start, so it is ours to change. The
+changes are one file, [simcitynet.tcl](news-workstation/simcitynet.tcl), which `build.sh
+simcitynet` puts in `res/` and sources from one line at the end of DUX's `simcity.tcl`; without
+it the game runs as shipped. It can also be sourced into a running SimCity from the Talk line.
+
+![The SimCity menu with Open on My Other Screen](simcitynet-menu.png)
+
+- **Votes are by person, not by window.** 2.17 counted a player for every set of windows, so
+  one person on both screens of a workstation was two players: two votes to start a city, a
+  vote with themselves for every stadium or power plant. A person is now an X display without
+  its screen number (`unix:0.0` and `unix:0.1` are one); `sim Players` counts people, a vote cast
+  on one screen lights the button on all of that person's screens, and one person alone builds
+  with no vote at all, as the C code does when there is one player.
+- **Open on My Other Screen**, under Add Player... in the SimCity menu, opens SimCity on the next
+  screen of the window's own display that has none yet, with no dialog and no display name to
+  type.
+- **Quitting**: a person with more than one screen can close just this one; "I quit!" with
+  others playing closes all of the person's screens.
+- **A 2.17 bug, fixed on the way**: a player who quit left their budget vote behind
+  (`CrushHead` cleaned only the other votes). A closed screen's votes now stay with its person,
+  on one of their other screens.
+
+Tested by [simcitynet-x11-other-screen.yml](recipes/news-workstation/simcitynet-x11-other-screen.yml),
+which every rebuild plays: Open on My Other Screen, then one click on Use This Map starts the
+game on both screens. The same click in DUX's 2.17 was one vote of two, and the Chooser stayed.
+
 ## Kept as it was, though it looks like a hack
 
 - **SimCity's Talk line evaluates Tcl.** In SimCity for X11, Escape in the Talk entry evaluates

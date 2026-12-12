@@ -23,7 +23,8 @@
 #   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases, and
 #                      emacs.ps
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
-#                      (system runs home, apps, news11, nemacs and sounddev)
+#   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
+#                      (system runs home, apps, news11, nemacs, sounddev and simcitynet)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -172,6 +173,21 @@ EOF
 	$U check "$SYS"
 }
 
+# SimCity for X11's Tcl, modernized for SimCityNet (../../SIMCITYNET.md): res/simcitynet.tcl, with
+# votes by person and Open on My Other Screen, and a line at the end of res/simcity.tcl that
+# sources it. simcity.tcl is DUX's otherwise; without simcitynet.tcl it runs as shipped.
+simcitynet() {
+	local R=/home/SimCity-X11/res
+	local line='if [file exists $SimHome/res/simcitynet.tcl] {source $SimHome/res/simcitynet.tcl}'
+	$U get "$SYS" "$R/simcity.tcl" "$T/simcity.tcl"
+	grep -qxF "$line" "$T/simcity.tcl" || printf '%s\n' "$line" >> "$T/simcity.tcl"
+	$U rm "$SYS" "$R/simcity.tcl"
+	$U put "$SYS" "$T/simcity.tcl" "$R/simcity.tcl" --gid 10 --mode 644
+	$U rm "$SYS" "$R/simcitynet.tcl" 2>/dev/null || true
+	$U put "$SYS" "$HERE/simcitynet.tcl" "$R/simcitynet.tcl" --gid 10 --mode 644
+	$U check "$SYS"
+}
+
 # Applications from Tenox's SunOS 4.1.4 image for QEMU (virtuallyfun.com, 18 November 2026):
 # sunos414-lemu.tar.lz from files.42718.net/mirror/tenox/os/sunos/Virtual/qemu/SunOS414, its
 # sunos414.qcow2 made raw with qcow2raw.py into $W/dl/lemu/lemu.hd, which is only read. Also onto
@@ -254,7 +270,6 @@ system() {
 
 	news11
 	nemacs
-	sounddev
 
 	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
 	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
@@ -308,6 +323,8 @@ EOF
 	chmod 755 "$T/x11/SimCity/res/sim"
 	pack "$T/x11/SimCity" "$T/x11.tar"
 	install_tar "$SYS" "$T/x11.tar" /home/SimCity-X11 0 10
+	sounddev
+	simcitynet
 
 	# The key generator for SimCity's later Unix versions; machine.sh compiles it. SunOS 4's cc
 	# is K&R: no // comments, no prototype in a definition.
@@ -408,6 +425,6 @@ finish() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simcitynet) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simcitynet" >&2; exit 2 ;;
 esac
