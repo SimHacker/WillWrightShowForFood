@@ -13,10 +13,12 @@
 %
 %	/LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage } ifelse
 %
-% and the first findpackage on a server loads this file from NeWS/packages. The package holds
-% a copy of systemdict and the NeWS package, since OpenWindows 2 kept both in systemdict, and
-% is named systemdict inside itself, so the lite files' "systemdict begin ... end" and
-% "systemdict /x known" work; Object; SunView?; the procedures of OpenWindows 2's util.ps that
+% and the first findpackage on a server loads this file from NeWS/packages. A program that
+% writes into systemdict, as most of NeWS 1.1's do, also needs LiteBegin; see LiteSystem
+% below. The package holds a copy of systemdict and the NeWS package, since OpenWindows 2
+% kept both in systemdict, and is named systemdict inside itself while it loads, so the lite
+% files' "systemdict begin ... end" and "systemdict /x known" work; Object; SunView?;
+% errored; the procedures of OpenWindows 2's util.ps that
 % OpenWindows 3 lacks, with forkeventmgr forking as OpenWindows 3's own event managers do;
 % and the lite files.
 %
@@ -155,6 +157,32 @@ currentshared true setshared
 	/CallPaintProcs [ LiteWindow /CallPaintProcs get /stopped cvx
 	    { grestore (paint) LiteError } /if cvx ] cvx /installmethod LiteWindow send
     } LiteTry
+    % NeWS 1.1's errored: stopped by its old name.
+    /errored where { pop } { /errored /stopped load def } ifelse
+
+    % Old programs define into systemdict ("systemdict begin /x ... def end", "systemdict /x
+    % v put") and expect every later connection to find what they put there. OpenWindows 3's
+    % systemdict is read-only, and so is this package once defined. LiteSystem is a writable
+    % copy of the package in shared VM, which is systemdict inside the package and inside
+    % itself. LiteBegin puts it on the dictionary stack with the session's userdict above it,
+    % so a program's own definitions still go in its userdict:
+    %
+    %	/LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage LiteBegin } ifelse
+    %
+    % NeWS 1.1 had no private VM. Where the server will not store a private object in a shared
+    % dictionary, the session makes shared ones from LiteBegin on.
+    /LiteSystem currentdict length 2 mul dict def
+    (systemdict stand-in) {
+	currentdict { LiteSystem 3 1 roll put } forall
+	LiteSystem /systemdict LiteSystem put
+	/systemdict LiteSystem def
+    } LiteTry
+    /LiteBegin { % - => -
+	currentshared not {
+	    mark { LiteState /Private 1 array put } stopped { true setshared } if cleartomark
+	} if
+	LiteSystem begin userdict begin
+    } def
 end definepackage pop
 
 setshared

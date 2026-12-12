@@ -1,0 +1,11 @@
+#!/bin/sh
+# SunView, from the console, with its own tools. .cshrc puts OpenWindows first on the path, so
+# the names in ~/.sunview and in the root menu (/usr/lib/rootmenu), cmdtool, shelltool, clock,
+# would be OpenWindows' XView programs, which find no X server under SunView and exit. SunView's
+# are in /usr/bin/sunview1. With no ~/.sunview, SunView reads /usr/lib/.sunview, which this
+# disk lacks (it has the older .suntools), and starts nothing; home/.sunview is Don's.
+# sunview -d /dev/cgthree0 runs it on the color screen.
+PATH=/usr/bin/sunview1:/usr/local/bin:/bin:/usr/bin:/usr/ucb:/usr/games:/etc:/usr/etc:.
+export PATH
+unset DISPLAY LD_LIBRARY_PATH
+exec /usr/bin/sunview "$@"

@@ -1,0 +1,42 @@
+recipe: probe-rc-disks
+about: >
+  A probe, saving nothing. rc.disks on the machine: sd1 unmounted and mounted again on /src, then
+  with a .mountpoint of /work ro.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: cat > /tmp/rc.disks << 'EOF'
+  - shell: "#!/bin/sh"
+  - shell: "# The optional disks, run from rc.local at boot. Any image can go in SCSI targets 1, 2 and 0,"
+  - shell: "# sd1, sd2 and sd3 (lib.yml's machine disks); an empty one is skipped. Each disk says where it"
+  - shell: "# goes in a file at its top, .mountpoint: a path, and \"ro\" after it for read-only. With none,"
+  - shell: "# sd1 goes on /src, where the source disk always has, and the others on /sd2 and /sd3."
+  - shell: "for d in sd1 sd2 sd3; do"
+  - shell: "	part="
+  - shell: "	for p in h a g; do"
+  - shell: "		if mount -r /dev/$d$p /mnt > /dev/null 2>&1; then part=$p; break; fi"
+  - shell: "	done"
+  - shell: "	[ -n \"$part\" ] || continue"
+  - shell: "	set -- \"\""
+  - shell: "	[ -f /mnt/.mountpoint ] && set -- `sed -n 1p /mnt/.mountpoint`"
+  - shell: "	umount /mnt"
+  - shell: "	at=$1"
+  - shell: "	if [ -z \"$at\" ]; then"
+  - shell: "		if [ $d = sd1 ]; then at=/src; else at=/$d; fi"
+  - shell: "	fi"
+  - shell: "	ro="
+  - shell: "	[ \"$2\" = ro ] && ro=-r"
+  - shell: "	[ -n \"$ro\" ] || fsck -p /dev/r$d$part > /dev/null 2>&1"
+  - shell: "	[ -d $at ] || mkdir -p $at"
+  - shell: "	mount $ro /dev/$d$part $at && echo \"$d$part mounted on $at\""
+  - shell: "done"
+  - shell: EOF
+  - shell: cat > /tmp/t.sh << 'EOF'
+  - shell: "cd /; umount /src; df | grep sd1; echo RUN1; sh /tmp/rc.disks; df | grep sd1"
+  - shell: "umount /src; mount /dev/sd1h /mnt; echo '/work ro' > /mnt/.mountpoint; umount /mnt"
+  - shell: "echo RUN2; sh /tmp/rc.disks; df | grep sd1; touch /work/x; ls -d /work/NeMACS"
+  - shell: "umount /work; mount /dev/sd1h /mnt; rm /mnt/.mountpoint; umount /mnt; echo RCD-END"
+  - shell: EOF
+  - shell: su root -c 'sh /tmp/t.sh' > /dev/ttya 2>&1
+  - wait: { console: RCD-END, within: 300 }

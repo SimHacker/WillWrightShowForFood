@@ -1,0 +1,94 @@
+recipe: probe-ow3-systemdict
+about: >
+  A probe, saving nothing: Lite's writable stand-in for systemdict on OpenWindows 3. One psh
+  session begins the package and LiteBegin, writes into systemdict, and loads NeMACS's emacs.ps;
+  a second session looks for what the first one left. Then NeMACS rebuilt with ps_lite, which
+  begins the package before anything else it sends, and run with its NeWS driver.
+include: [lib.yml, lite-install.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: stty erase '^?' kill '^U'
+  - lite-install
+  - shell: cat > /tmp/t.ps << 'EOF'
+  - shell: "/try { exch print ( ) print stopped { (FAILED ) print { $error /errorname get == } stopped pop { $error /command get == } stopped pop } { (ok) = } ifelse } def"
+  - shell: "/stack { countdictstack array dictstack { dup /PackageName known { /PackageName get } { length } ifelse 20 string cvs print ( ) print } forall () = } def"
+  - shell: "/yes { where { pop (yes) } { (no) } ifelse = } def"
+  - shell: "(S errored ) print /errored yes"
+  - shell: "(S shared ) print currentshared =="
+  - shell: "(S package) { /Lite 3 0 findpackage beginpackage } try"
+  - shell: "(S stack ) print stack"
+  - shell: "(S private put) { LiteSystem /LiteProbePrivate 1 array put } try"
+  - shell: "(S shared put) { true setshared LiteSystem /LiteProbeShared 1 array put false setshared } try"
+  - shell: "(S begin) { LiteBegin } try"
+  - shell: "(S shared ) print currentshared =="
+  - shell: "(S stack ) print stack"
+  - shell: "(S errored ) print /errored yes"
+  - shell: "(S def) { systemdict begin { /LiteProbeDef { 1 } def } stopped end { stop } if } try"
+  - shell: "(S put) { systemdict /LiteProbePut 2 put } try"
+  - shell: "(S seen ) print /LiteProbeDef yes"
+  - shell: "(S top) { /LiteProbeTop 3 def currentdict userdict eq == } try"
+  - shell: "(S emacs.ps) { (/usr/local/lib/emacs/emacs.ps) run } try"
+  - shell: "(S EmacsDict ) print /EmacsDict yes"
+  - shell: "(S-END) ="
+  - shell: EOF
+  - shell: cat > /tmp/t2.ps << 'EOF'
+  - shell: "/yes { where { pop (yes) } { (no) } ifelse = } def"
+  - shell: "(T begin) = /Lite 3 0 findpackage beginpackage LiteBegin"
+  - shell: "(T def seen ) print /LiteProbeDef yes"
+  - shell: "(T put seen ) print /LiteProbePut yes"
+  - shell: "(T EmacsDict ) print /EmacsDict yes"
+  - shell: "(T top seen, should be no ) print /LiteProbeTop yes"
+  - shell: "(T-END) ="
+  - shell: EOF
+  - shell: cat > /tmp/mk.sh << 'EOF'
+  - shell: "cd /src/NeMACS/src/D.term"
+  - shell: "grep -s ps_lite TrmPS.cps || ed - TrmPS.cps << 'ED'"
+  - shell: "/^% ps_runfile loads/i"
+  - shell: "% ps_lite begins the Lite package on a server with no lite toolkit of its own"
+  - shell: "% (OpenWindows 3), and LiteBegin's writable stand-in for systemdict, so the"
+  - shell: "% NeWS 1.1 code below runs there.  NeWS 1.1 and OpenWindows 2 have lite, and"
+  - shell: "% are left as they are."
+  - shell: "%"
+  - shell: "cdef ps_lite()"
+  - shell: "    /LiteWindow where { pop } {"
+  - shell: "        { /Lite 3 0 findpackage beginpackage LiteBegin } stopped pop"
+  - shell: "    } ifelse"
+  - shell: ""
+  - shell: "."
+  - shell: "w"
+  - shell: "q"
+  - shell: "ED"
+  - shell: "grep -s ps_lite TrmPS.c || ed - TrmPS.c << 'ED'"
+  - shell: "/char \\*initfn = getenv/-2i"
+  - shell: "    ps_lite ();"
+  - shell: ""
+  - shell: "."
+  - shell: "w"
+  - shell: "q"
+  - shell: "ED"
+  - shell: "grep -n ps_lite TrmPS.cps TrmPS.c"
+  - shell: "rm -f TrmPS.h TrmPS.o ../temacs"
+  - shell: "cd ..; NEWSHOME=/usr/NeWS; export NEWSHOME; PATH=$NEWSHOME/bin:$PATH; export PATH"
+  - shell: "make temacs > /tmp/mk.log 2>&1; echo make temacs exit $?"
+  - shell: "tail -5 /tmp/mk.log"
+  - shell: "make installem > /tmp/mki.log 2>&1; echo make installem exit $?"
+  - shell: "tail -3 /tmp/mki.log; ls -l /usr/local/bin/emacs temacs"
+  - shell: "echo BUILD-END"
+  - shell: EOF
+  - shell: su root -c 'sh /tmp/mk.sh' > /dev/ttya 2>&1
+  - wait: { console: BUILD-END, within: 1800 }
+  - shell: cat > /tmp/run.sh << 'EOF'
+  - shell: "psh /tmp/t.ps > /dev/ttya 2>&1"
+  - shell: "psh /tmp/t2.ps > /dev/ttya 2>&1"
+  - shell: "cd /home/don; PRESENTATION=/usr/local/lib/emacs/emacs.ps; NEWSSERVER='2130706433.2000;localhost'; TERM=ps"
+  - shell: "export PRESENTATION NEWSSERVER TERM; /usr/local/bin/emacs README.txt < /dev/null > /dev/ttya 2>&1 &"
+  - shell: "sleep 200"
+  - shell: "echo LOG > /dev/ttya; cat /tmp/Lite.log > /dev/ttya"
+  - shell: "echo PROBE-END > /dev/ttya"
+  - shell: EOF
+  - later: { delay: 150, command: "sh /tmp/run.sh" }
+  - openwin
+  - wait: { console: PROBE-END, within: 900 }
+  - wait: 20
+  - shot: nemacs

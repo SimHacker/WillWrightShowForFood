@@ -20,6 +20,14 @@ disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYC
   base, plus Sun's NeWS 1.1 server source (`NeWS/SUN/src`) and the OpenWindows 2.0 X11/NeWS
   source tape (`openwin/x11news`). Neither of those is published. XView and OLIT are not wanted
   on any disk.
+- **Optional disks** (12 December 2026): SCSI targets 1, 2 and 0 are slots, `sd1`, `sd2` and
+  `sd3` to SunOS (its `GENERIC` config), and any image can go in one: a recipe's
+  `machine: disks:`, and later the page. At boot `/etc/rc.disks` (`news-workstation/rc.disks`,
+  run from `rc.local`) mounts each disk that is there where the disk says, in `.mountpoint` at
+  its top (`/work ro`, say), and skips an empty slot. With no `.mountpoint`, `sd1` goes on `/src`
+  and the others on `/sd2` and `/sd3`. No `fstab` line is needed. `probe-rc-disks.yml` tests it.
+  A disk is swapped from power on, or into a snapshot taken with the slot empty, never under
+  a running system that has it mounted. To do: the page's choice of image for each slot.
 
 The machine is a SPARCstation 2 with 64 MB, a bwtwo console and two cgthrees, in SBus slots 1, 2
 and 3. Most entries use the first cgthree and leave the second alone: nothing draws on it, and
@@ -435,6 +443,30 @@ disk: NeWS 1.1 in `/usr/NeWS`, OpenWindows 2.0 in `/usr/openwin2` (its `openwin`
 `OPENWINHOME`), OpenWindows 3.0 in `/usr/openwin`. Each takes `/dev/fb`, so one runs at a time.
 If OpenWindows 2.0 misbehaves on 4.1.4, the SunOS 4.1.1 CD below has a sun4c kernel, so a 4.1.1
 disk is the fallback.
+
+### SunView
+
+SunOS 4.1.4's SunView is all on the disk: `sunview`, its tools in `/usr/bin/sunview1` (`cmdtool`,
+`shelltool`, `clock`, `perfmeter`, `mailtool`, `textedit`, `iconedit`, `fontedit`,
+`defaultsedit`, `gfxtool`, `tektool`), `dbxtool`, Sun's root menu (`/usr/lib/rootmenu`), the
+games `chesstool`, `gammontool`, `canfieldtool` and `boggletool` in `/usr/games`,
+`/usr/demo/SUNVIEW`, and `libsuntool`, `libsunwindow`, `libpixrect` and their headers, to build
+SunView programs on the machine (Mark Weiser's SDI, order of work item 10). Run `sunview` from
+the console's shell; `sunview -d /dev/cgthree0` for the color screen.
+
+Don ran it on 12 December 2026 and got the root pattern and nothing else. Two reasons. With no
+`~/.sunview`, SunView reads `/usr/lib/.sunview`, which this disk lacks (it has the older
+`.suntools`), and starts no tools. And `.cshrc` puts `/usr/openwin/bin` first on the path, so
+`cmdtool`, `clock` and the rest, in `.sunview` and in the root menu, were OpenWindows' XView
+programs, which found no X server and exited. `bin/sunview` (installed in `/usr/local/bin` by
+`build.sh home`) puts SunView's own first, unsets `DISPLAY` and `LD_LIBRARY_PATH`, and runs
+`/usr/bin/sunview`. `home/.sunview` is Don's desktop: the console and a shell on the left, the
+clock (an icon, as it starts) and CPU and load meters along the top, and `textedit` on
+`README.txt`, `mailtool`, `iconedit` and `chesstool` as icons along the bottom. The root menu's
+Services, Save Layout, writes the file again from what is on the screen.
+`probe-sunview-desktop.yml` brings it up and opens the root menu:
+
+![SunView on the bwtwo with home/.sunview and the root menu](sunview-bwtwo.png)
 
 ## Media
 
@@ -1036,6 +1068,46 @@ and his PDP-7 Forth with its live demo.
       4.1.4, so with the source it can run there too; a Sun-3 runs a 68k binary as it is.
 
     MAME has Sun-3 machines, as it had the SS1 that was this machine's oracle.
+
+11. **Later (Don, 12 December 2026): stories in the machine.** [Theranos World](https://www.theranos.world/)
+    (Bo Lau, October 2026; [Hacker News](https://news.ycombinator.com/item?id=50009295)) puts you
+    at Elizabeth Holmes's desk in 2016, with her MacBook, her iPhone and an Edison to run, and her
+    real mail, texts and machine records from the trial exhibits. The desktop is drawn to look
+    like the Mac's programs. Here the programs are real. A story here is a user to log in as, whose mail
+    in `mailtool` (SunView's or OpenWindows') tells it, and says what to do next with the
+    machine: a file to find, a program to run, a NeWS window to open, a host to telnet to (ITS,
+    once the network carries it), a stack in HyperLook, a word at the PROM after Stop-A. Each
+    clue is something the vintage software really does, so a recipe that plays the story
+    through is its test, and a snapshot keeps a player's place. The mail goes in
+    `/var/spool/mail` from `build.sh`, like the home directories.
+
+    Don's first story (12 December 2026):
+    - **Found by accident.** You have broken into a Sun 4 and are snooping around, and someone
+      else's mail is there to read, as everyone's was on ITS. Nothing announces it as a game.
+    - **Bruce's BBS.** The mail replays how Don learned to play Zork: "Some dude named Bruce who
+      had a BBS (Bruce's NorthStar Horizon in Northern Virginia) told me how to do it step by
+      step", dial the NBS TIP, `@L 134` to MIT-AI, apply for a tourist account to learn Lisp,
+      then `@L 70` to MIT-DM as URANUS
+      ([Don's 2017 comment](../../../characters/don-hopkins/mit-ai-lab-grateful-tourist-hn.md#15080221)).
+      The BBS is a fictional one, a simulation on the network, room for more BBSes later.
+    - **The time-traveling magic ARPANET** carries you between machines of different decades,
+      which explains the anachronisms: a 1994 Sun reaching a 1980s BBS and a PDP-10 running ITS.
+    - **The other emulators start when you connect to them** over the virtual network
+      ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)): ITS for Zork, the BBS, and others.
+    - **Different ways of connecting**, each one a lesson: `telnet` from a shell, a jet, SunView's
+      `shelltool`, and SoftTTY, Don's PostScript terminal emulator, run in NeWS with its `telnet`
+      (`PieMenus/NeWS/telterm.ps`). SUPDUP to ITS where the terminal speaks it.
+
+    **SoftTTY's SUPDUP and line saving**, as the files have them (`PieMenus/NeWS`): every version
+    (`telterm.ps`, `term.ps`, `term-1.ps`, `term-2.ps`, `newterm.ps`, `fasterm.ps`, `dumb.ps`,
+    `tnterm.ps`, and `term.ps` in the `ties` tree) has the start of SUPDUP, `start-supdup` (in
+    `tnterm.ps` `StartSupdup`), which collects a code's arguments and calls its function, but
+    nothing calls it, and no dispatch table has SUPDUP's `%TD` display codes, bytes 128 to 255:
+    `telterm.ps` ignores them, `tnterm.ps` prints them. Line saving was begun and commented out,
+    in all but `tnterm.ps`: `/SavedSize 258 def` and `/SavedLines SavedSize array def`. No copy on the Mac (the PieMenus tree, `~/GroundUp/Code`,
+    the NeWS tapes, `lloooomm-imports`) has more. So SUPDUP with line saving is to write: the
+    `%TD` codes of the SUPDUP protocol on `start-supdup`, and `SavedLines` for its line saving,
+    tested against ITS's SUPDUP server.
 
 ## Risks
 

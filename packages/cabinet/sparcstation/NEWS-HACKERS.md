@@ -82,8 +82,8 @@ How it is put together:
   the `NeWS 3 0` package, and defines `/systemdict` as itself, so `systemdict /Item known` and
   the like find lite. The per-session entries (`userdict`, `errordict`, `statusdict`, `$error`,
   and the session's `userdict` keys) are left out of the copy, so each session still sees its
-  own. But `definepackage` makes it read-only, so a program that writes there (below) still
-  fails, in a different dictionary.
+  own. `definepackage` makes it read-only, so once it is loaded `systemdict` in the package
+  names `LiteSystem` (below), a writable copy.
 - **Everything before `definepackage`.** `definepackage` makes the dictionary read-only, so the
   lite files are run inside the `/Lite 3000 dict dup begin ... end definepackage` bracket, as
   TNT's own package file does with its `init.ps`.
@@ -126,13 +126,25 @@ Found by loading them unchanged
 ([probe-ow3-nemacs.yml](recipes/news-workstation/probe-ow3-nemacs.yml),
 [probe-ow3-softtty.yml](recipes/news-workstation/probe-ow3-softtty.yml)):
 
-- **Writing into systemdict.** In the package, `systemdict /x 1 put` and `systemdict begin /x 1
-  def end` are `invalidaccess`, as above. NeMACS's `emacs.ps`, PSIBER and SoftTTY all define
-  their classes that way. The plan: a writable dictionary in shared VM, holding what the package
-  holds, as the package's `systemdict`, begun above the package with the session's `userdict`
-  above it again, so a top-level `def` still goes to the session and a `systemdict begin` goes
-  to the shared one, where every session finds it, as on NeWS 1.1. The prelude becomes the
-  package plus that `begin`.
+- **Writing into systemdict: fixed.** In the read-only package, `systemdict /x 1 put` and
+  `systemdict begin /x 1 def end` were `invalidaccess`, and NeMACS's `emacs.ps`, PSIBER and
+  SoftTTY all define their classes that way. Now the package ends by copying itself into
+  `LiteSystem`, a writable dictionary in shared VM, which is `systemdict` inside the package and
+  inside itself. `LiteBegin` begins it above the package and the session's `userdict` above
+  that, so a top-level `def` still goes to the session and a `systemdict begin` goes to the
+  shared one, where every later session finds it, as on NeWS 1.1. The prelude for a program
+  that writes into systemdict:
+
+  ```postscript
+  /LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage LiteBegin } ifelse
+  ```
+
+  [probe-ow3-systemdict.yml](recipes/news-workstation/probe-ow3-systemdict.yml), on the machine:
+  in one session `def` and `put` into `systemdict` work and `emacs.ps` loads with no error; a
+  second session finds both names and `EmacsDict`, and not the first session's top-level `def`.
+  OpenWindows 3 stores a private object in a shared dictionary without complaint, so sessions
+  stay in private VM (`LiteBegin` would make the session shared where a server refused). The
+  package also defines NeWS 1.1's `errored`, `stopped` by its old name, which OpenWindows 3 lacks.
 - **`//name` for a name that is not defined.** NeWS 1.1's scanner looks an immediate name up on
   the dictionary stack and, if it is not there, leaves the plain literal name, with no error
   (`PostScript.c`). OpenWindows 3's raises `undefined` in `.psparse_token` and the file stops.
@@ -140,9 +152,14 @@ Found by loading them unchanged
   `//stack`. That is the server's behavior, not the program's, so it goes in the package's
   loader: `run` reads the file, finds its `//` names, and puts each one that is not yet defined
   in a dictionary under the program's as itself, which is what NeWS 1.1 gave.
-- **Emacs's connection.** NeMACS sends `PRESENTATION` (`emacs.ps`) down its own connection with
-  `ps_runfile`. Until `TrmPS.c` is taught to send the prelude first, `PRESENTATION` can name a
-  two-line file that begins the package and runs `emacs.ps`.
+- **Emacs's connection.** NeMACS's first request to the server, `ps_runfile` for
+  `PRESENTATION`, is `{ (file) run } errored 0 1 ifelse`, and OpenWindows 3 has no `errored`, so
+  it failed before `emacs.ps` was read, and Emacs printed nothing more than its banner. NeMACS
+  now sends `ps_lite` first, the prelude above as a `cdef` in `TrmPS.cps`, which does nothing on
+  NeWS 1.1 and OpenWindows 2 (they have `LiteWindow`); it is rebuilt on the machine with `make
+  temacs` and `make installem` in `/src/NeMACS/src`. Emacs still prints only its banner on
+  OpenWindows 3, so something before or in `ps_lite` still waits (to find: the connection
+  itself, or the 1.1 `libcps`'s encoded tokens, which OpenWindows 3 may read differently).
 
 Also for the package: Don's lite pie menus (`PieMenus/NeWS/piemenu.ps`, which PSIBER loads) and
 `tabwin.ps`'s `TabWindow`, which `emacs.ps` uses when they are there (`systemdict /PieMenu
@@ -234,6 +251,13 @@ biggest piece and not built; the planned way in is shorter: the cabinet's router
 will answer telnet from the Sun and join the connection to one of ITS's MTY terminal lines, the
 first network step in [PDP10.md](../PDP10.md#one-its-for-everyone-the-server-and-its-backplane).
 ITS sees a terminal, SoftTTY sees a socket, and Zork sees a player.
+
+SoftTTY's SUPDUP was begun, not finished: every version has `start-supdup`, to gather a display
+code's arguments, and nothing that calls it, and its line saving (`SavedLines`) is commented
+out. What is there and what is to write is in
+[NEWS-WORKBENCH.md](NEWS-WORKBENCH.md#order-of-work), item 11, with the story it is for: mail
+found on a broken-into Sun 4 that leads, over a time-traveling magic ARPANET, to a fictional BBS
+and to Zork on ITS.
 
 ## Who this is for
 

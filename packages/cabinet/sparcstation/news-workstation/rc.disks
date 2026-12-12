@@ -1,0 +1,24 @@
+#!/bin/sh
+# The optional disks, run from rc.local at boot. Any image can go in SCSI targets 1, 2 and 0,
+# sd1, sd2 and sd3 (lib.yml's machine disks); an empty one is skipped. Each disk says where it
+# goes in a file at its top, .mountpoint: a path, and "ro" after it for read-only. With none,
+# sd1 goes on /src, where the source disk always has, and the others on /sd2 and /sd3.
+for d in sd1 sd2 sd3; do
+	part=
+	for p in h a g; do
+		if mount -r /dev/$d$p /mnt > /dev/null 2>&1; then part=$p; break; fi
+	done
+	[ -n "$part" ] || continue
+	set -- ""
+	[ -f /mnt/.mountpoint ] && set -- `sed -n 1p /mnt/.mountpoint`
+	umount /mnt
+	at=$1
+	if [ -z "$at" ]; then
+		if [ $d = sd1 ]; then at=/src; else at=/$d; fi
+	fi
+	ro=
+	[ "$2" = ro ] && ro=-r
+	[ -n "$ro" ] || fsck -p /dev/r$d$part > /dev/null 2>&1
+	[ -d $at ] || mkdir -p $at
+	mount $ro /dev/$d$part $at && echo "$d$part mounted on $at"
+done

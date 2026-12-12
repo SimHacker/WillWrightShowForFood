@@ -1,0 +1,19 @@
+recipe: probe-sunview
+about: >
+  A probe, saving nothing: which of SunView's files and programs the system disk has, written to
+  the serial port.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: cat > /tmp/sv.sh << 'EOF'
+  - shell: "echo SV-ID; id; echo $HOME; ls -la $HOME"
+  - shell: "echo SV-FILES; ls -l /usr/lib/rootmenu /usr/lib/suntools /usr/lib/sunview* /usr/lib/defaults /usr/lib/.rootmenu $HOME/.sunview $HOME/.rootmenu $HOME/.defaults"
+  - shell: "echo SV-BIN; cd /usr/bin; ls -l sunview suntools shelltool cmdtool clock clocktool perfmeter mailtool textedit iconedit fontedit defaultsedit dbxtool tektool gfxtool lockscreen toolplaces adjacentscreens swin overview snap calctool"
+  - shell: "echo SV-ROOTMENU; cat /usr/lib/rootmenu; echo SV-SUNTOOLS; cat /usr/lib/suntools"
+  - shell: "echo SV-DEMO; ls /usr/demo /usr/demo/* | head -80; ls /usr/games | head -60"
+  - shell: "echo SV-LIBS; ls -l /usr/lib/libsuntool* /usr/lib/libsunwindow* /usr/lib/libpixrect* /usr/include/suntool /usr/include/sunwindow 2>&1 | head -20"
+  - shell: "echo SV-CAT; grep -i sunview /etc/install/*/category* /etc/install/*.list 2>/dev/null | head; ls /etc/install 2>&1 | head -30; echo SV-END"
+  - shell: EOF
+  - shell: sh /tmp/sv.sh > /dev/ttya 2>&1
+  - wait: { console: SV-END, within: 300 }

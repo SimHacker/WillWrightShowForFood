@@ -1,0 +1,9 @@
+recipe: probe-sd-targets
+about: >
+  A probe, saving nothing. Which SCSI target each sd disk is, from the kernel's config and its boot messages.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: "(grep -n 'disk.*sd' /usr/kvm/sys/sun4c/conf/GENERIC; ls /usr/kvm/sys/sun4c/conf; dmesg | grep -i 'sd[0-9]'; df; ls -ld /src /mnt; cat /etc/fstab; echo SD-END) > /dev/ttya 2>&1"
+  - wait: { console: SD-END, within: 120 }

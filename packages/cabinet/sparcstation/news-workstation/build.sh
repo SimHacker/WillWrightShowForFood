@@ -64,7 +64,7 @@ install_tar() {
 # scripts in /usr/local/bin, and the host's name. Also onto a work image that has been built on:
 # build.sh home.
 home() {
-	for f in .cshrc .login .user.ps .NeWS .Xdefaults .xinitrc .openwin-init .openwin-menu README.txt; do
+	for f in .cshrc .login .user.ps .NeWS .Xdefaults .xinitrc .openwin-init .openwin-menu .sunview README.txt; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
 		$U put "$SYS" "$HERE/home/$f" "/$f" --mode $mode
@@ -79,7 +79,7 @@ home() {
 	$U put "$SYS" "$HERE/vwm.ps" /usr/local/news/vwm.ps --gid 10 --mode 444
 	# The console jet at the top of the screen and the shell jet under it, which .xinitrc runs.
 	$U put "$SYS" "$HERE/tilejets.ps" /usr/local/news/tilejets.ps --gid 10 --mode 444
-	for f in date goodnews simcity simcity-x11 cam openwin-olwm nemacs; do
+	for f in date goodnews simcity simcity-x11 cam openwin-olwm nemacs sunview; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 
@@ -245,10 +245,12 @@ system() {
 	$U chown "$SYS" 100:10 /home/don/stacks
 	home
 
-	# The source disk mounts on /src at boot when it is attached, and is skipped when not.
+	# The optional disks, SCSI targets 1, 2 and 0, mount at boot where each says (rc.disks):
+	# the source disk on /src. The lines that mounted only sd1 on /src go.
+	$U put "$SYS" "$HERE/rc.disks" /etc/rc.disks --gid 10 --mode 755
 	$U get "$SYS" /etc/rc.local "$T/rc.local"
-	grep -q 'sd1h /src' "$T/rc.local" || printf '%s\n' '#' '# The source disk, when SCSI target 1 is there.' \
-		'mount /dev/sd1h /src > /dev/null 2>&1 && echo "/src mounted"' >> "$T/rc.local"
+	sed -i '' -e '/^# The source disk, when SCSI target 1 is there\.$/d' -e '/sd1h \/src/d' "$T/rc.local"
+	grep -q 'rc.disks' "$T/rc.local" || printf '%s\n' '#' '# The optional disks.' 'sh /etc/rc.disks' >> "$T/rc.local"
 	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
 	apps
 
