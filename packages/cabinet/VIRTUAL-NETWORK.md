@@ -37,11 +37,9 @@ The data channel for a network is **unordered and unreliable**, as Ethernet is: 
 frame is the guests' TCP's business, and waiting for a retransmission in the browser would only
 add delay. A serial line or a phone call (tiny-mabell) takes a reliable, ordered channel.
 
-Two other transports carry the same messages:
-
-- **Tabs in one browser**: a `BroadcastChannel`, no server at all. This is the first to build:
-  two cabinets in two windows, one person.
-- **Machines in one page**: a function call.
+WebRTC is only for what leaves the browser. Machines in one browser, in one tab or many, talk
+through a **switch** there, and never touch the network or the server. Where a machine is
+decides how its frames go; its address only says who it is (see *Fleets*, below).
 
 ## The adapter: a router and 1:1 NAT in each cabinet
 
@@ -49,31 +47,84 @@ Each cabinet's network card (for the SPARCstation, the emulated LANCE) is not pl
 shared Ethernet. It is plugged into the cabinet's **adapter**, outside the guest, which is a
 small router:
 
-- **Inside, nothing changes.** The guest is always `192.168.60.2`. Every other machine in the
-  room is at its own address in the same `/24`: cabinet *n* is `192.168.60.(10 + n)`, so the
-  host, player 0, is `.10`, and the players who join are `.11`, `.12`, `.13`. The room's server
-  gives each cabinet its *n* when it joins.
+- **Inside, nothing changes.** The guest is always `192.168.60.2`. Its `/24` is its owner's own
+  network, their **fleet**: their machine *m* is `192.168.60.(10 + m)`. Everyone else's machines
+  are on other networks, through the router at `192.168.60.1`: player *p*'s machine *m* is
+  `10.0.`*p*`.(10 + m)`. The host part is the same on both, as an office's machines keep theirs
+  behind its NAT.
 - **Outgoing**, the adapter takes the IP packet out of the Ethernet frame and rewrites the source
-  address from `.2` to its own `.(10 + n)`, then sends it to the cabinet whose address is the
+  address from `.2` to its own: `192.168.60.(10 + m)` to its fleet, `10.0.`*p*`.(10 + m)` to the
+  room. Then it hands the packet to the switch, for the machine whose address is the
   destination.
-- **Incoming**, it rewrites the destination from `.(10 + n)` back to `.2` and hands the guest a
-  frame addressed to its own Ethernet address.
-- **ARP**: when the guest asks who has `.12`, the adapter answers with a made-up Ethernet address
-  for that cabinet (proxy ARP). The guests never see each other's Ethernet addresses, so that
-  every one is `8:0:20:0:0:1` does not matter. Only IP crosses the wire; it is a routed network,
-  not a bridged one.
+- **Incoming**, it rewrites the destination back to `.2` and hands the guest a frame addressed
+  to its own Ethernet address.
+- **ARP**: when the guest asks who has `.12`, or the router `.1`, the adapter answers with a
+  made-up Ethernet address for it (proxy ARP). The guests never see each other's Ethernet
+  addresses, so that every one is `8:0:20:0:0:1` does not matter. Only IP crosses the wire; it
+  is a routed network, not a bridged one. The guest needs a default route to `.1`
+  (`route add default 192.168.60.1 1` in `/etc/rc.local`) for the room's addresses.
 - **Checksums**: the IP header's, and TCP's and UDP's (their pseudo-header includes the
   addresses), are updated for the rewritten address (RFC 1624, incremental).
 - **Addresses in the payload**: X11, telnet, rlogin, rsh and NeWS carry none. FTP's `PORT` and
   `talk` do; they get a rewrite when someone needs them.
 
-Because every cabinet numbers the others the same way, one `/etc/hosts` serves all of them:
-`player0` is `.10`, `player1` is `.11`, and so on, on the disk once. There is no limit of two,
-and no snapshot per player: any number of cabinets resume the same snapshot, and each is
-`player`*n* to the others. SimCity's Add Player... takes `player1:0`.
+Because every cabinet numbers the others the same way, one `/etc/hosts` serves all of them, on
+the disk once:
 
-The adapter can also be the network's router, `192.168.60.1`, to services that are not machines:
+| Name | Address | Is |
+|------|---------|----|
+| `m0`, `m1`, ... | `192.168.60.10`, `.11`, ... | my own machines |
+| `player1` | `10.0.1.10` | player 1's first machine, their workstation |
+| `m2.player1` | `10.0.1.12` | player 1's machine 2 |
+
+There is no limit of two, and no snapshot per player or per machine: any number of cabinets
+resume the same snapshot, and each is `m`*m* to its owner's other machines and
+`m`*m*`.player`*p* to everyone else. SimCity's Add Player... takes `player1:0`.
+
+The adapter is also the network's router, `192.168.60.1`, to services that are not machines:
 a time server, tiny-tip, a telnet bridge to an operator's list of real hosts. Never an open relay.
+
+## Fleets, and the switch in the browser (Don, 12 December 2026)
+
+A player can run several machines: a SPARCstation for SimCity, another for NeWS, ITS on a
+PDP-10, all in one browser, in one tab or several. These are their **fleet**, their own
+network. One scheme names them all, with a relative form for a player's own, as `localhost`
+and a host's own name reach the same machine:
+
+- **Who a machine is** is its owner and its number: the player number is the room's, and the
+  machine number the fleet's, given by the switch as machines start. Machine 0 is the first,
+  the workstation; `player1` is short for `m0.player1`.
+- **My own machines** are `m`*m* on my own network, whether or not I am in a room, and keep
+  their addresses when I join one, leave it, or take another number. Connections inside a fleet
+  never break because of the room.
+- **The world's name** is DNS-shaped, `m2.player1.magere-brug-k3x9`, for the page, the server
+  and links, as for players.
+
+**How a frame goes** depends only on where the destination is, and the guests cannot tell:
+
+- **In this browser**, in this tab or another: the **switch**, a `SharedWorker` for the
+  origin. Each machine's worker registers its owner and number with it. On a machine's first
+  frame to another, the switch gives the two workers a `MessageChannel`, and after that their
+  frames go from worker to worker as transferred `ArrayBuffer`s, batched per slice of
+  emulation, through no page and no server. A frame to my own address from my other machine
+  (`player1` from player 1's `m2`) turns around in the switch.
+- **In another browser**: the switch hands it to the **uplink**, the one tab of the browser
+  that holds its WebRTC connections, chosen among the open tabs with `navigator.locks` (a
+  worker cannot hold an `RTCPeerConnection`). However many machines a player runs, their
+  browser has one connection to each other player's browser.
+- **Elsewhere on the LAN, or the internet**: WebRTC, as above, LAN first.
+
+**Two players in one browser**, as when one person tries a game in two windows, are two
+fleets that happen to share a switch: still `player0` and `player1` to each other, with the
+frames turned around locally. Ownership comes from the page (`fleet=new` in a link starts
+another), not from where the machines run.
+
+**A fleet across computers**, a player's desktop and laptop, is one player in two browsers:
+the room's server introduces their uplinks as it introduces players, and their machines keep
+their numbers.
+
+**Other networks** fit the same numbers. Chaosnet's addresses are a subnet and a host, eight
+bits each: a player's subnet and their machine, as MIT's machines had theirs.
 
 ## Wide open, on purpose (Don, 12 December 2026)
 
@@ -104,9 +155,10 @@ What does need limits is what reaches the real world, all of it outside the gues
 
 1. The LANCE's transmit and receive connected through the worker to the page's adapter. Its
    rings have not carried real traffic yet; the first `ping` tests them.
-2. The adapter, and the `BroadcastChannel` transport: two tabs, `ping player1`.
-3. On the disk: `/etc/hosts` with `player0` to `player244`, the room's trust (above), and a way for the second cabinet to
-   allow the first on its display (`xhost +player0`) and start SimCity's sound server
+2. The adapter and the switch: two machines in one tab, `ping m1`, then two tabs as two
+   players, `ping player1`.
+3. On the disk: `/etc/hosts` as above, the default route, the room's trust (above), and a way
+   for the second cabinet to allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
    a step the page runs on joining.
 4. Add Player... `player1:0` from the first cabinet's SimCity. Both hear their sounds: SimCity's
@@ -121,7 +173,7 @@ address, and what is crossing.
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 
 The guest's address never changes, so a link has nothing to set but the room: the room's server
-gives each cabinet that joins its number, and with it its address. A link can ask for a number
+gives each player who joins their number, and with it their machines' addresses. A link can ask for a number
 (`n=3`), for a name that should stay put. The room goes in the fragment, not the query
 (`…/simcitynet-x11-join/#room=k3x9q`), so it stays out of the server's logs and a reload keeps it.
 
@@ -190,7 +242,7 @@ are fine. A link posted to Hacker News would find these limits, roughly in this 
   real networks.
 - **The host's browser**, with a WebRTC connection per player, and the TURN relay for players
   behind NATs that need it.
-- **Addresses**: `.10` to `.254`, 245 cabinets in a room.
+- **Addresses**: 256 players in a room (`10.0.0` to `10.0.255`), 245 machines each.
 
 Every joiner runs a whole SPARCstation in their own browser to be an X terminal. That costs them,
 not the host or the server.
@@ -219,13 +271,15 @@ any one of them, which is where SimCity runs out (see *How it grows*, above).
 - **The room** is named when its host starts it: an Amsterdam bridge and a few random letters
   (`magere-brug-k3x9`), easy to read aloud and hard to guess.
 - **The player number** is given by the room's server: the host is 0, and each who joins takes
-  the next free one. It is the cabinet's address, `192.168.60.(10 + n)`.
+  the next free one. It is their network's address, `10.0.`*n*`.0`, with their workstation at
+  `10.0.`*n*`.10`.
 - **The name in the room**, `player0`, `player1`, ..., is what the guests use: `/etc/hosts` maps
   it to the address, the same in every cabinet, so it means "player 3 of the room I am in", as a
   short name in DNS means a host in the search domain. SimCity's player list and its "Added a
   player on X11 Display" say `player3:0`.
 - **The name in the world** is DNS-shaped, the most specific part first:
-  `player3.magere-brug-k3x9`. The page, the server, links and logs use it, and nothing in the
+  `player3.magere-brug-k3x9`, or for one of their machines `m2.player3.magere-brug-k3x9` (see
+  *Fleets*). The page, the server, links and logs use it, and nothing in the
   guest has to know it. If guests one day need to reach another room ("bridges between
   worlds", literally a display in one room opened by a SimCity in another), the adapter at
   `.1` can answer name lookups for these names and give each foreign cabinet a local address,
