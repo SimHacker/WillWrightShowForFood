@@ -328,6 +328,18 @@ conference, laid out on the page, saved through the control port, and offered on
 
 ### The floor: walking up to a stranger's city
 
+The floor is drawn as a room of tables, as the Interactive Experience was: each table with its
+city's map spread out on it, live, and chairs around it with the players' names, empty chairs
+to sit in, and the people watching standing around. Four chairs is the default, not a rule: a
+host can set a bigger round table, or a long one, at whatever size the city can carry. A table's
+map is its projector's picture for SimCityNet 1993, and the city itself, drawn by the engine in
+the watcher's browser, for lockstep Micropolis.
+
+**Slower is roomier.** What limits a 1993 table is the host's SimCity drawing everyone's
+windows. A slower city (the Time menu: Pause, Slow, Medium, Fast) and fewer animations (the
+Options menu's Animation, `DoAnimation`) mean fewer drawings each second for each player, so more chairs at the table,
+and a city that waits while people talk, vote and bargain. Cozy is the point, not a compromise.
+
 A host can mark their city open. The floor lists open cities: the name, the host's name, the
 players and the seats free, the population and the year, and a small picture of the map that
 the host's page sends every minute. **Walk up** joins as the next player. A host sets the seats
@@ -445,6 +457,42 @@ everyone. So leaving has to be handled before the connection breaks:
   every few minutes (`sim SaveCityAs`, the file read back over the port) and keeps it in the
   browser. If SimCity exits, or the host reloads, the page resumes the host snapshot, loads the
   city (`sim LoadCity`) and adds back the players still in the room.
+
+### A reload keeps your seat (Don, 12 December 2026)
+
+Could packets wait for a reloaded page, as TCP waits out a network that drops for a moment? For
+a dropout, yes; for a reload, no, and the difference decides where resilience goes.
+
+- **A dropout** (Wi-Fi gone for ten seconds, WebRTC reconnecting) leaves both machines running.
+  The guests' TCP does what it did on any 1993 network: what was lost is sent again, the
+  connection carries on, and nothing above it notices. SimCity stalls while it waits to write
+  to that display, for everyone, as it did on real networks. A dropout of seconds needs nothing
+  but WebRTC reconnecting to the same peer. (If the stall ever matters, the host's adapter
+  could take over delivery for the gap, acknowledging SimCity's data and passing it on when the
+  player is back, as satellite links' TCP proxies do. Not soon.)
+- **A reload** ends the page, and with it the player's whole SPARCstation: its kernel's TCP
+  connections and its X server's windows. There is nothing left for queued packets to reach.
+  Resuming the machine from an earlier snapshot would not help either: its TCP and X state would
+  be behind SimCity's, and the connection would be reset.
+
+So resilience lives at the seat, not the packet. A reload is leaving and coming straight back:
+
+1. The room sees the player's connection go and holds their seat, their number and their
+   address for a while (a couple of minutes), as the seat key in the tab's `sessionStorage`
+   will claim them back.
+2. The host's page has SimCity resign the seat's windows (`DoIResign`), after the control port
+   has asked where they were: each window's kind, screen and `wm geometry`.
+3. The page reloads, the join snapshot resumes, the seat key claims the seat, and the host's
+   page adds the display again (`AddPlayer player`*n*`:0`) and reopens the same windows in the
+   same places.
+
+The city never left the host, so a reload costs the player a few seconds and their scroll
+position, not the game. A reload of the host's page is different: the city is in that
+SPARCstation. The page offers the browser's own "leave this page?" only for the host, and the
+city's save and restart (*When someone leaves*, above) covers the rest, or the table runs on
+the city's Sun on the server and no player's page holds it. For lockstep Micropolis a reload is
+nothing: the room's stream of commands is the queue, and the page takes the checkpoint and the
+commands since and is back.
 
 ### When the host leaves
 
