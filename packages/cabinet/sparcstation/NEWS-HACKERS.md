@@ -168,6 +168,13 @@ tests the tracking.
 - **Frames and menus.** Lite windows draw their own frames. They could take owm's tabbed frames
   and TNT pie menus, the way Don subclassed and mixed into TNT's classes for tab windows and
   pie menus, so a lite program looks like the rest of the desktop.
+- **Rooms and the panner.** To do (Don, 12 December 2026): `vwm.ps` only notices TNT windows.
+  Its `Windows` walks the frame buffer's children and keeps the canvases that are objects
+  descended from `ClassWindow`, and its room and pan methods are installed in `ClassWindow`. A
+  lite window's frame is a plain canvas, and HyperLook's windows are not `ClassWindow`s, so both
+  stay put when the view pans and show in every room. vwm should take any top-level canvas,
+  moving a plain one with `movecanvas` and keeping its room in the canvas, and the Lite package
+  can tell it which canvas is a lite window's frame.
 - **Help, damage, defaults**: the Help key, repainting, the user's colors and fonts.
 - **Installed for real.** `build.sh` puts `Lite.ps.3.0` in `NeWS/packages` and the lite files in
   `NeWS/lite`; today the probe types them in.

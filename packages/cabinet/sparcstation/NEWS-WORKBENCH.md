@@ -815,7 +815,9 @@ All in on owm (Don, 6 December 2026). What it has and lacks:
     `GlobalEventMgr`, which tracks the frames, does.
 
   Checked on clones: a click in each room button, a pan, a drag of a window in the map, and
-  from the root pie Room 2, Room 1, Virtual Universe off and on again. `FindVRoom` is still
+  from the root pie Room 2, Room 1, Virtual Universe off and on again. To do (Don, 12 December
+  2026): teach it lite and HyperLook windows; it notices only TNT ones, since `Windows` keeps
+  only canvases that are `ClassWindow` objects ([NEWS-HACKERS.md](NEWS-HACKERS.md)). `FindVRoom` is still
   not written: with vwm moving the windows themselves, owm puts a new frame on the frame
   buffer where it maps, which is the view.
 - How they fitted together, from Don on Hacker News ([25 and 26 May
