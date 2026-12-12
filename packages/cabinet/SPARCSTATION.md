@@ -35,8 +35,11 @@ read through a file descriptor. Writes to the disk stay in memory unless `--hd-w
 - **`esp.ts`** and **`scsi.ts`**: the NCR 53C90 with MAME's registers, sequence steps and
   interrupt status, and a disk that answers as MAME's `nscsi` hard disk does, down to its
   geometry guess for a raw image and its INQUIRY bytes.
-- **`am7990.ts`**: the LANCE, with its rings in memory through DVMA. Frames the machine sends go
-  to a hook and nowhere else yet; nothing comes in.
+- **`am7990.ts`**: the LANCE, with its rings in memory through DVMA. `Sun4c.plug` connects the
+  frames it sends to the cabinet's adapter ([`src/net/adapter.ts`](src/net/adapter.ts),
+  [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)), and `receiveFrame` hands it frames back once they
+  have crossed the wire at 10 Mbit/s. So far the adapter is only the router at `192.168.60.1`,
+  answering ARP and ping.
 - **`sbus.ts`** and **`bwtwo.ts`**: the three SBus slots at `0x0a000000` in type 1 space (an
   empty one times out) and the bwtwo, after MAME's `bwtwo.cpp`: its FCode PROM (`525-1081-01`,
   from MAME's `bwtwo.zip` in the work directory), 1 MB of video memory, and the video control

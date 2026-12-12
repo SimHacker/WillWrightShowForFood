@@ -62,8 +62,10 @@ The journal of how each was found is [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md) (the
   sight.
 - **The screen** is drawn every 16 ms, the band of rows written since the last frame, not
   scanned out line by line as the card did.
-- **No network yet.** The LANCE is emulated and SunOS brings `le0` up, but no frames leave the
-  machine.
+- **The network is one router so far.** `le0` is plugged into the cabinet's adapter, which
+  answers ARP and ping for `192.168.60.1` and drops everything else
+  ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)). The other machines, the switch and the router's
+  services come next.
 
 ## The page
 

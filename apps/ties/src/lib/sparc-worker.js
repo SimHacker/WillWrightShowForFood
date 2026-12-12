@@ -50,7 +50,7 @@
 // null where nothing is mapped), mmu ({ ctx, context, contexts, runs }), symbols ({ values, names,
 // note }: a Uint32Array and the names joined by newlines, or no values and a note why) and sunos
 // ({ procs, stats }, null each before the kernel's tables are there), for the panels.
-import { Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
+import { Adapter, Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
 import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
@@ -716,6 +716,11 @@ async function boot(start) {
 		mouse
 	});
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
+	// The cabinet's adapter on the LANCE: the router, 192.168.60.1 (VIRTUAL-NETWORK.md).
+	const net = new Adapter();
+	const sun = m;
+	net.toGuest = (f) => sun.receiveFrame(f);
+	m.plug(net);
 	if (start.snapshot) {
 		post({ type: 'phase', text: 'Loading the saved machine' });
 		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''), diskShas);

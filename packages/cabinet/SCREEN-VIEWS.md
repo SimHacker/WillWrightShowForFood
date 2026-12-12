@@ -69,7 +69,8 @@ is showing, and the guest knows all three. Two ways to ask it:
 
 Either way the outlines leave the guest over the cabinet's network
 ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)), a connection to the adapter at `192.168.60.1`, so
-this waits for the LANCE to carry traffic. The page draws the view through the outline (a canvas
+this waits for the adapter to take TCP connections (the LANCE carries frames to it, so far
+only ARP and ping). The page draws the view through the outline (a canvas
 clip, or CSS `clip-path` with the polygon) and keeps it in step as the window moves. A view
 shows what is on the screen within the outline, including anything covering the window, so a
 window meant to be shown off sits on top, or alone on a screen nobody looks at, as the map

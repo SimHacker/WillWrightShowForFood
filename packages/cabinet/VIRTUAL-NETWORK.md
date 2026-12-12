@@ -184,8 +184,8 @@ What does need limits is what reaches the real world, all of it outside the gues
 
 ## For SimCity on two SPARCstations
 
-1. The LANCE's transmit and receive connected through the worker to the page's adapter. Its
-   rings have not carried real traffic yet; the first `ping` tests them.
+1. The LANCE's transmit and receive connected through the worker to the page's adapter.
+   Built (13 December 2026). See *The first ping*, below.
 2. The adapter and the switch: two machines in one tab, `ping m1`, then two tabs as two
    players, `ping player1`.
 3. On the disk: `/etc/hosts` as above, the default route, the room's trust (above), and a way
@@ -200,6 +200,33 @@ What does need limits is what reaches the real world, all of it outside the gues
 
 In the page, a Network node: join a room by name or link, who is in it, each cabinet's number and
 address, and what is crossing.
+
+### The first ping (13 December 2026)
+
+The adapter is [`src/net/adapter.ts`](src/net/adapter.ts), and for now it is only the router.
+It answers ARP for `192.168.60.1` with its own made-up Ethernet address, `2:60:0:0:0:1`
+(locally administered, so no maker's), turns an ICMP echo request to `.1` into the reply with
+both checksums redone, and counts and drops everything else. `Sun4c.plug(adapter)` sends the
+LANCE's frames to it; its frames come back through `Sun4c.receiveFrame`, as a device event once
+they have crossed the wire at 10 Mbit/s. That is never sooner than the next event, so a reply
+made inside the LANCE's transmit waits for the transmit to finish. Frames in flight are not in
+a snapshot. The page's worker (`sparc-worker.js`) and the recipe player (`sparc-recipe.mjs`)
+each plug one in.
+
+[`probe-ping.yml`](sparcstation/recipes/news-workstation/probe-ping.yml) runs it on the NeWS
+workstation from the console snapshot, with nothing changed on the disk (`/etc/hostname.le0`
+already brings `le0` up as `192.168.60.2`):
+
+    192.168.60.1 is alive
+    PING 192.168.60.1: 56 data bytes
+    64 bytes from 192.168.60.1: icmp_seq=0. time=0. ms
+    ...
+    3 packets transmitted, 3 packets received, 0% packet loss
+    ? (192.168.60.1) at 2:60:0:0:0:1
+
+The rings carry real traffic both ways. `netstat -i` counted 9 frames out and 5 in: the guest
+also sends things nobody answers yet, which the adapter drops. Next, the switch, and the
+adapter answering for the fleet's addresses.
 
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 

@@ -1,0 +1,18 @@
+recipe: probe-ping
+about: >
+  A probe, saving nothing. The LANCE's first traffic (VIRTUAL-NETWORK.md): ping the cabinet's
+  router, 192.168.60.1, the adapter outside the guest, which answers ARP and ICMP echo for it.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: cat > /tmp/p.sh << 'EOF'
+  - shell: "/usr/etc/ifconfig le0"
+  - shell: "/usr/etc/ping 192.168.60.1"
+  - shell: "/usr/etc/ping -s 192.168.60.1 56 3"
+  - shell: "/usr/etc/arp -a"
+  - shell: "/usr/ucb/netstat -i"
+  - shell: "echo PING-END"
+  - shell: EOF
+  - shell: su root -c 'sh /tmp/p.sh' > /dev/ttya 2>&1
+  - wait: { console: PING-END, within: 120 }

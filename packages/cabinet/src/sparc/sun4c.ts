@@ -345,6 +345,22 @@ export class Sun4c implements SparcBus {
 		else s.dev.drained?.();
 	}
 
+	/** Plugs the LANCE into a network (the cabinet's adapter): its frames go to port.transmit. */
+	plug(port: { transmit(frame: Uint8Array): void }): void {
+		this.lance.onTransmit = (f) => port.transmit(f);
+	}
+
+	/**
+	 * A frame from the network for the LANCE, arriving once it has crossed the wire at 10 Mbit/s
+	 * (preamble, CRC and gap included). Never sooner, so a reply sent from inside the LANCE's
+	 * transmit waits for it to finish. Frames in flight are not in a snapshot, as a resumed
+	 * machine's cable loses them.
+	 */
+	receiveFrame(frame: Uint8Array): void {
+		const bits = (frame.length + 8 + 4 + 12) * 8;
+		this.schedule(this.cpu.cycles + Math.ceil((bits * this.model.clock) / 10_000_000), () => this.lance.receive(frame));
+	}
+
 	/** Calls fn once the CPU has run to cycle t. */
 	schedule(t: number, fn: () => void, disk = false): void {
 		this.events.push({ t, fn, disk });

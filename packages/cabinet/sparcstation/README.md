@@ -375,8 +375,10 @@ failing on SunOS 4.1.3 is `ldconfig` with the SunView_Users package installed.
   The benchmark stays on 1 January 1992 so its numbers stay comparable.
 - A SimCity key for the HyperLook Edition: the node key check in `Resources/sim`, now for host id
   `51000001`. Without one it runs in demo mode.
-- Networking: nothing is attached to `le0`. A boot from the repaired IDPROM should bring it up as
-  `8:0:20:0:0:1`. An older snapshot still shows `0:0:0:0:0:0` in the boot text it already printed.
+- Networking beyond the router: `le0` comes up as `8:0:20:0:0:1`, `192.168.60.2`, and
+  `ping 192.168.60.1` gets the cabinet's adapter, which answers nothing else yet
+  ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)). An older snapshot still shows
+  `0:0:0:0:0:0` in the boot text it already printed.
 - A script that does the whole install with `sunconsole.py run`, from the steps above.
 - OpenWindows on the TurboGX (the MISC register loop above).
 - Whether OpenWindows 3.1's `xnews` on Solaris 2.1 runs NeWS programs (`psh`).

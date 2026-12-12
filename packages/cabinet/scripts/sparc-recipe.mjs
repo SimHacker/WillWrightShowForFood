@@ -19,6 +19,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
+import { Adapter } from "../dist/net/adapter.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { SunKeyboard, SunMouse } from "../dist/sparc/sunkbd.js";
 import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
@@ -98,6 +99,10 @@ const m = new Sun4c({
 	mouse: mouse ?? undefined,
 });
 m.scc1.txCycles = 40;
+// The cabinet's adapter on the LANCE: the router, 192.168.60.1 (VIRTUAL-NETWORK.md).
+const net = new Adapter();
+net.toGuest = (f) => m.receiveFrame(f);
+m.plug(net);
 
 let consoleText = "";
 m.scc1.a.port = {
