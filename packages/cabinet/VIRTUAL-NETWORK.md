@@ -286,6 +286,27 @@ carried the theme through: "bridges between players" (talk, sound and shared cur
 between dijks" (a model of the Amsterdam neighborhood near the conference), and a video
 projector showing the city's maps and graphs to the whole room.
 
+### The Electric Carnival, Lollapalooza '94 (Don, 12 December 2026)
+
+SimCityNet's other walk-up show: Interval Research's Electric Carnival, a tent of 60 or so
+kiosks that traveled with Lollapalooza through the summer of 1994, from Las Vegas on 7 July to
+Los Angeles on 5 September
+([electric-carnival.md](../../characters/will-wright/sources/art-net-simcity-archive/electric-carnival.md)).
+Its SimCity exhibit, "SimCity Without Walls", was two kiosks that carpenters built, one for an
+SGI Indigo (SGI had given Don one to port SimCity to) and one for an NCD X terminal (NCD had
+given him one, for the same), two people sharing one city. Don's SPARCstation 2 stayed home.
+He was there in Englewood, Colorado on 9 July, and in Mountain View on 27 and 28 August, with
+David Levitt's Bounce at the MIDI Zoo beside it. Kids and adults played, and Interval
+interviewed them, for its research into what people were doing with technology.
+
+Interval's planning report for the tent, excerpted in *Might* and then in *Harper's* ("Targeting
+the Stoned Cyberpunk", December 1994), says what a walk-up crowd needs, and it is the brief for
+the splash and the floor: brief, self-contained experiences; larger and clearer pictures than
+usual; clear signs; facilitators to help people choose; the show keeping track of time for
+them; and above all, set them up for success, since nobody wants to fail in public. On the
+floor, the waiting room's teachers and advisors are the facilitators, and a seat's first
+minute should already be fun.
+
 ### What the link does
 
 The posted link is the splash, not a room. Most of the people who click it start a city of

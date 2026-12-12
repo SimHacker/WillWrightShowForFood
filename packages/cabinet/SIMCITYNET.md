@@ -7,7 +7,8 @@ the order of work.
 ## The destination
 
 A link posted on Hacker News opens a floor of tables, the InterCHI '93 Interactive Experience
-again ("Bridges Between Worlds"): each table a live city with its map spread out, its seats, and
+("Bridges Between Worlds") and the Electric Carnival's tent at Lollapalooza '94 again: each
+table a live city with its map spread out, its seats, and
 the people standing around it. You walk up and sit down, and you are playing Multi Player
 SimCity for X11 as it was in 1993, on a SPARCstation in your browser, with the game's own
 windows, voting, talk and sounds; or you watch, chat, wait for a seat, advise or teach. A
