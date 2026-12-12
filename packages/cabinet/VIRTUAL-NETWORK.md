@@ -290,7 +290,8 @@ projector showing the city's maps and graphs to the whole room.
 
 The posted link is the splash, not a room. Most of the people who click it start a city of
 their own and become its host; the post never puts a hundred people in one SimCity. Each city
-is a room, its host invites whom they like, and the server carries only the meeting. The load
+is a room, its host invites whom they like, and the server carries only the meeting (or, on
+shards, the cities themselves; see *Tables on the server's Suns*, below). The load
 grows with the number of cities, which costs the server almost nothing, not with the size of
 any one of them, which is where SimCity runs out (see *How it grows*, above).
 
@@ -563,6 +564,51 @@ tab without handing on gets the same, done for them, by the player who joined fi
 host's tab has to stay open while the city runs; a tab in the background is slowed by the
 browser, and so is the city.
 
+### Tables on the server's Suns: shards (Don, 12 December 2026)
+
+Simpler, and it scales: **the cities run on headless Suns on the server, and the players' pages
+run only OpenWindows.** Each player's SPARCstation in the browser is an X terminal with a sound
+server, which is what SimCityNet needed of a player's machine in 1993 anyway; SimCity runs on a
+Sun in the server's machine room and opens its windows on their displays.
+
+- **A shard** is a server instance running some number of headless SPARCstations (the emulator
+  in Node, as the recipe runner already runs it, with no screen to draw), each running the
+  SimCity of one or more tables. How many tables a Sun carries and how many Suns an instance
+  carries have to be measured; in 1993 one workstation ran SimCityNet for all its players.
+- **A star, not a mesh**: each player's page has one connection, a WebSocket to the shard, and
+  the shard's router is the room's router. No WebRTC, no TURN, no NATs to get through. The
+  table's Sun takes number 0, so `player0` is the city's machine and people are `player1` and
+  up; traffic between players (`rsh player2`) goes through the star, and the room's trust
+  level is enforced at that one router.
+- **Nobody holds the city**: no host's tab to keep open, no handing the city on, no slowed
+  background tab. A reload is only ever a player's: hold the seat, resign, add the display back.
+  The city saves to the server on its own schedule.
+- **It grows with the rooms**: when a room's chat fills, or someone branches, the new table goes
+  on a running instance with room for it, or a new instance starts. Empty tables save and stop;
+  empty instances shut down.
+- **Distance**: X between the shard and a browser crosses the real internet, so shards go in a
+  few regions and a table goes where its players are. SimCity was written for the networks of
+  1993, so a hundred milliseconds should play; that has to be tried.
+
+Player-hosted tables, as in the sections above, stay for two friends with no server, and a
+school's own server is a shard of its own.
+
+### Paying for it: game masters and the commons (Don, 12 December 2026)
+
+A shard costs real money by the hour, so the project can be paid for the way it is played:
+
+- **Donate and run your own**: a donation becomes credits, hours of a four-seat shard that the
+  donor runs as **game master**: picking the city, the speed and the trust level, who sits and
+  who waits, whether branching is allowed, and when to save.
+- **Or donate to the commons**: hours for public tables, open to anyone and under all their
+  players' control, as any table on the floor.
+- **Credit is social, not power**: a table can show whose beer money keeps it running, if the
+  donor wants their name on it. Players see who bought the next round of servers, and like to
+  play with them. Money buys server hours and nothing inside a city: no votes, no funds, no
+  seats in someone else's game.
+- **A fuel gauge**: once a table-hour's cost is measured, the floor shows it, and how many hours
+  the commons have left, so the donations and what they buy are in plain sight.
+
 ### What it costs on hyperties.org
 
 - **Files**: each visitor fetches the emulator, a 7 MB snapshot and the parts of the disk they
@@ -573,6 +619,8 @@ browser, and so is the city.
 - **Relayed traffic**: only for the pairs whose NATs need TURN. TURN needs a cap per room and
   in total, so that it fails as "this pair can't connect", not as the server's bandwidth.
 - **Projector pictures**: one upload every few seconds per projector, served from the cache.
+- **Shards**: the instances running the cities, by the hour, and the X traffic to every player;
+  paid for by game masters and the commons (above).
 
 ### The order of work, after the network
 
@@ -584,3 +632,6 @@ browser, and so is the city.
 5. The projector, and its pictures.
 6. The floor, with open cities, seats and **Walk up**.
 7. Amsterdam.
+8. Shards: a headless Sun in Node with SimCity and two browsers' X displays over WebSockets,
+   measured for tables per Sun and Suns per instance; then starting and stopping instances,
+   and credits.
