@@ -677,15 +677,17 @@ export class RecipePlayer {
 		return false;
 	}
 
-	/** Keys for text: {stop-a} is L1-A, {Name} the key with that KeyboardEvent.code, and \r \n as typed. */
+	/**
+	 * Keys for text: {stop-a} is L1-A, {Name} the key with that KeyboardEvent.code, and \r \n as
+	 * typed. Braces around anything else are typed as they are, so Tcl's {list} and C's {x} survive.
+	 */
 	private typeKeys(text: string): void {
 		const ev = this.keyEvents;
 		for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{[A-Za-z0-9-]+\})/)) {
+			const code = /^\{\w+\}$/.test(part) ? TYPE5_CODES[part.slice(1, -1)] : undefined;
 			if (part === "{stop-a}") ev.push([0x01, true], [0x4d, true], [0x4d, false], [0x01, false]);
-			else if (/^\{\w+\}$/.test(part)) {
-				const code = TYPE5_CODES[part.slice(1, -1)];
-				if (code !== undefined) ev.push([code, true], [code, false]);
-			} else
+			else if (code !== undefined) ev.push([code, true], [code, false]);
+			else
 				for (const ch of part) {
 					const k = keyForChar(ch);
 					if (!k) continue;
