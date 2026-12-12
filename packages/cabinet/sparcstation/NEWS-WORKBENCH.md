@@ -243,6 +243,19 @@ file, with every input at a fixed emulated second. The plan:
 - **Recording**: the page records what a person does as a session (inputs stamped in cycles),
   and exports it as a recipe to edit: the hand-made snapshots of "Snapshots from the page"
   become recipes too.
+- **Live figures in documents**: Don: "the screen snapshots in the manual can be emulator state
+  snapshots that have clipped screenshot views embedded in the document, click to open up the
+  live emulator view full size. embedded illustrations could even run live. cropped emulator
+  screen." "this is what Prefab was doing!" (Dixon and Fogarty's Prefab, CHI 2010: reverse
+  engineering an interface's widgets from its pixels, and changing them live.) A figure is a
+  recipe: its snapshot, and a `shot` with a rectangle, which is the still in the document.
+  Clicking the still resumes the snapshot in an emulator view cropped to that rectangle, live,
+  and opens it full size. "multiple live windows into one or more emulators at the same or
+  different states": a view is a machine and a rectangle, so one page can hold several views
+  into one running machine (a stack and its property sheet, side by side) and views into
+  several machines, each resumed from its own snapshot, at the same state or at different
+  ones (before and after `Apply`). The HyperLook manual's screen figures are the first use; the
+  screen angels' looks (`src/angel/`) are the same pixel matching, for finding where things are.
 
 ### Snapshots from the page
 
