@@ -75,12 +75,37 @@ and no snapshot per player: any number of cabinets resume the same snapshot, and
 The adapter can also be the network's router, `192.168.60.1`, to services that are not machines:
 a time server, tiny-tip, a telnet bridge to an operator's list of real hosts. Never an open relay.
 
+## Wide open, on purpose (Don, 12 December 2026)
+
+Inside a room, every machine trusts every other, as a 1993 lab did: `+` in `/etc/hosts.equiv`
+and `/.rhosts`, root with no password, the ptys marked `secure` in `/etc/ttytab`, and `xhost +`.
+Anyone in the room can `rlogin player1`, open windows on their screen, or play them a sound:
+
+```sh
+rsh player1 "cat /home/SimCity-X11/res/quack.au > /dev/audio"
+```
+
+That is the fun part, and it stays: it is all a simulation. What a player can break is a
+machine in someone's browser, and everything that matters lives outside the guest. A reload
+brings back the snapshot, and the host's city is saved in the page, not only on the guest's
+disk. Firewalls and passwords can come later, as a room setting, if open rooms on the floor
+need them.
+
+What does need limits is what reaches the real world, all of it outside the guests:
+
+- **The adapter's services at `.1`** reach only what the operator lists, and never relay to the
+  internet at large.
+- **The server**: rooms, messages and TURN bandwidth have caps per person, per room and in
+  total; the advisor's LLM calls have a budget.
+- **Your own speakers and screen**: the page's mute and its pointer and keyboard release are
+  the player's, and nothing in a guest can take them away.
+
 ## For SimCity on two SPARCstations
 
 1. The LANCE's transmit and receive connected through the worker to the page's adapter. Its
    rings have not carried real traffic yet; the first `ping` tests them.
 2. The adapter, and the `BroadcastChannel` transport: two tabs, `ping player1`.
-3. On the disk: `/etc/hosts` with `player0` to `player244`, and a way for the second cabinet to
+3. On the disk: `/etc/hosts` with `player0` to `player244`, the room's trust (above), and a way for the second cabinet to
    allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
    a step the page runs on joining.
