@@ -33,6 +33,26 @@ candidates. That is a WebSocket in the hyperties container, beside `/api`: join 
 number, hear who joins and leaves, and pass messages to one peer. STUN can be a public one at
 first; TURN is coturn on the VM, with its ports opened in the firewall, when someone needs it.
 
+### STUN, TURN and a WebRTC peer in Node (13 December 2026)
+
+- **STUN** needs no package: a Binding response is about 40 lines on `node:dgram`, on UDP 3478,
+  started from the SvelteKit server's `init` hook. Until then, Google's public one. The Node
+  packages for it are stale: `stun` was last released in 2019, `node-turn` in 2020.
+- **TURN** is [coturn](https://github.com/coturn/coturn), the standard open-source TURN and STUN
+  server, in C. It is run, not hosted. GCP has no TURN service; the hosted ones (Cloudflare's,
+  Twilio's, Metered's) charge per gigabyte relayed. On the VM it is the `coturn/coturn`
+  container with host networking (Docker's port mapping copes badly with a relay range of
+  thousands of UDP ports), `external-ip` set to the VM's public and private addresses, a GCP
+  firewall rule for 3478 and the relay range, and `use-auth-secret`: the room's server hands
+  each player a username and password made from the shared secret that expire on their own.
+  Relayed traffic is the VM's egress, billed by GCP.
+- **[werift](https://github.com/shinyoshiaki/werift-webrtc)** is WebRTC in TypeScript for
+  Node, so the server can be a peer in a room: data channels, and media forwarded as RTP
+  packets, not encoded or decoded. That is the shard (milestone 5, a headless Sun in Node that
+  browsers' X displays reach), a recorder, or a forwarder that fans one player's video out to
+  the room. Browsers send each other video without it. Not a dependency yet: nothing needs
+  the server to be a peer until the shard.
+
 The data channel for a network is **unordered and unreliable**, as Ethernet is: a lost or late
 frame is the guests' TCP's business, and waiting for a retransmission in the browser would only
 add delay. A serial line or a phone call (tiny-mabell) takes a reliable, ordered channel.
