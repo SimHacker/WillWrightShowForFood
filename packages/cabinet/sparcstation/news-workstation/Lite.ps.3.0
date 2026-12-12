@@ -1,0 +1,121 @@
+% Lite.ps.3.0: OpenWindows 2's lite toolkit as a package for OpenWindows 3's NeWS server.
+%
+% OpenWindows 3 dropped the lite toolkit (LiteWindow, LiteMenu, LiteItem, LiteText) that
+% NeMACS's emacs.ps, PSIBER and other NeWS 1.1 and OpenWindows 2 programs are built on. It
+% also made systemdict read-only, renamed Object ClassObject, and took the lite event manager
+% out of util.ps. A program begins this package as it would TNT's:
+%
+%	/Lite 3 0 findpackage beginpackage
+%
+% The version is the server's, as with NeWS 3.0, TNT 3.0 and X11 3.0: this is the lite toolkit
+% for OpenWindows 3. NeWS 1.1 and OpenWindows 2 have the lite toolkit built in and need no
+% package, so a program for all three begins it only where lite is missing:
+%
+%	/LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage } ifelse
+%
+% and the first findpackage on a server loads this file from NeWS/packages. The package holds
+% a copy of systemdict and the NeWS package, since OpenWindows 2 kept both in systemdict, and
+% is named systemdict inside itself, so the lite files' "systemdict begin ... end" and
+% "systemdict /x known" work; Object; SunView?; the procedures of OpenWindows 2's util.ps that
+% OpenWindows 3 lacks, with forkeventmgr made safe for OpenWindows 3; and the lite files.
+%
+% The lite files are OpenWindows 2's (init.ps 23.15, 11 February 1991), from FrameMaker 2.1.1's
+% copy of its NeWS library, /home/framemaker/NeWS: litetext.ps, liteitem.ps, litemenu.ps and
+% litewin.ps as they are, and util.ps without its nullprocess and nullevent lines (OpenWindows
+% 3 has its own, and refuses OpenWindows 2's) and with its sleep calibration made a constant.
+% build.sh installs them in NeWS/lite. LiteDir says where they are, /usr/openwin/share/etc/
+% NeWS/lite/ unless set before the first findpackage. Each step is logged to /tmp/Lite.log.
+
+/NeWS 3 0 findpackage beginpackage
+
+currentshared true setshared
+
+% Everything goes in before definepackage, which makes the package read-only.
+/Lite 3000 dict dup begin
+    % Packages load in a bare process, with nowhere to print, so each step is logged to
+    % /tmp/Lite.log, and a failure also goes to the console.
+    /LiteState 4 dict def
+    LiteState /Log { (/tmp/Lite.log) (w) file } stopped { null } if put
+    /LiteSay { % string => -
+	LiteState /Log get dup null ne { dup 3 -1 roll writestring flushfile } { pop pop } ifelse
+    } def
+    /LiteTry { % (what) proc => -
+	LiteState /What 3 index put
+	LiteState /Depth count 3 sub put
+	stopped
+	count LiteState /Depth get sub 1 sub { exch pop } repeat
+	exch pop
+	{
+	    (Lite: ) LiteSay LiteState /What get LiteSay ( failed: ) LiteSay
+	    { $error /errorname get 100 string cvs LiteSay ( ) LiteSay } stopped pop
+	    { $error /command get 100 string cvs LiteSay } stopped pop
+	    (\n) LiteSay
+	    { console (Lite: % failed\n) [ LiteState /What get ] fprintf } stopped pop
+	} {
+	    (Lite: ) LiteSay LiteState /What get LiteSay ( ok\n) LiteSay
+	} ifelse
+    } def
+    systemdict { def } forall
+    /NeWS 3 0 findpackage { def } forall
+    % Each session's own dictionaries and errors must not be hidden by the copy.
+    [ /userdict /errordict /statusdict /$error ] { currentdict exch undef } forall
+    % A package loads in a bare process, which may have no userdict.
+    { userdict { pop dup currentdict exch known { currentdict exch undef } { pop } ifelse } forall } stopped pop
+    % The copy of the NeWS package brought its name and version; these are Lite's.
+    /PackageType 1 def /PackageName /Lite def /MajorVersion 3 def /MinorVersion 0 def
+    % OpenWindows 2 kept the framebuffer in systemdict, and util.ps checks for it there. The
+    % NeWS package's framebuffer reads each session's own.
+    /framebuffer /NeWS 3 0 findpackage /framebuffer get def
+    /LiteDir where { pop LiteDir } { (/usr/openwin/share/etc/NeWS/lite/) } ifelse /LiteDir exch def
+    /systemdict currentdict def
+    /Object ClassObject def
+    /SunView? false def
+
+    /LiteRun { % (file.ps) => -
+	dup LiteDir exch append [ exch /run cvx ] cvx LiteTry
+    } def
+
+    % OpenWindows 2's util.ps into a scratch dict; keep only what OpenWindows 3 lacks.
+    /LiteUtil 400 dict def
+    LiteUtil begin (util.ps) LiteRun end
+    LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall
+    currentdict /LiteUtil undef
+
+    % util.ps's forkeventmgr blocks the input queue until the forked manager has expressed its
+    % interests. If the manager fails first, the queue stays blocked and the whole server
+    % stops. This one always unblocks, and reports the failure.
+    /forkeventmgr { % interests => process
+	null blockinputqueue
+	{   {	ExpressEMgrInterests
+		currentprocess /Interests get {
+		    dup /ClientData known {
+			dup /ClientData get type /dicttype eq {
+			    begin
+				ClientData /CallBack known { {LiteEMgrCallback} EMgrStashProc } if
+			    end
+			} { pop } ifelse
+		    } { pop } ifelse
+		} forall
+	    } stopped {
+		unblockinputqueue
+		(Lite: event manager setup failed: ) LiteSay
+		{ $error /errorname get 100 string cvs LiteSay ( ) LiteSay } stopped pop
+		{ $error /command get 100 string cvs LiteSay } stopped pop
+		(\n) LiteSay
+	    } { unblockinputqueue } ifelse
+	    EMgrEventLoop
+	} fork
+	pause
+	exch pop
+	dup cvx /ProcessName (event manager) put
+    } def
+
+    (litetext.ps) LiteRun
+    (liteitem.ps) LiteRun
+    (litemenu.ps) LiteRun
+    (litewin.ps) LiteRun
+end definepackage pop
+
+setshared
+
+endpackage % /NeWS
