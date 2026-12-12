@@ -945,6 +945,37 @@ and his PDP-7 Forth with its live demo.
    Don's 1989 `CG4_ENABLE_HACK` gave NeWS 1.1 on a cgfour. On the cgthree it uses
    exclusive-or. The plan, through `/dev/sbusN` and the Bt458's overlay colors, is in
    [SPARCSTATION.md](../SPARCSTATION.md) under the overlay and enable planes.
+9. **Next (Don, 12 December 2026): NeWS 1.1's programs on OpenWindows 3**, so the workstation is
+   fit to show NeWS's own people (James Gosling, David Rosenthal, Mike Gallaher of UniPress
+   Emacs, Stan Switzer): NeMACS with its NeWS driver, in windows of its own, not as a terminal
+   editor in a jet or an xterm; PSIBER on the desktop, not only under news11; then HyperTIES's
+   NeWS parts. Both programs fail on OpenWindows 3 the same two ways: they write into
+   `systemdict`, and they are built on NeWS 1.1's lite toolkit, which OpenWindows 3 doesn't
+   have. The probe [probe-ow3-dicts.yml](recipes/news-workstation/probe-ow3-dicts.yml) found
+   what a client may write there (12 December 2026):
+   - `systemdict` is read-only (`systemdict readonly` is the last line of OpenWindows'
+     `init.ps`), and a put into it fails.
+   - A `psh` session's dictionary stack is `systemdict` and `userdict`, two deep, and each
+     session has its own `userdict`: a key one session puts there, the next doesn't see.
+   - `shareddict` is writable and shared, so a key one session puts there, the next finds; but
+     it is not on the dictionary stack, so a name in it has to be looked up, or the dictionary
+     begun.
+   - `Object` and the lite classes are not defined in a plain session (OpenWindows 3's classes
+     are in its `NeWS` package), so they can't stand in for `systemdict`.
+
+   Why PSIBER writes into `systemdict` (`litecyber.ps`): settings that the files it loads and a
+   second `psh` session have to see (`CyberDir`, which the `psiber` launcher puts there from one
+   session for the next; `XNeWS?`, `NewWorld?`, `DontSetDefaultMenu`); stand-ins for procedures
+   a server lacked (`popmsg`, `errored`, `mapcanvas`, `truetype`, `quicksort`, `ClassName`),
+   added only where missing; patches to system classes for X11/NeWS beta 2
+   (`Object /InstanceVarDict`, `MessageItem /printf undef`); and the Deck's own procedures and
+   classes (`array?`, `rd`, which reaps dead debuggers, `NeWSScrollbar` for `textcan.ps`). Only
+   the last needs to be everywhere, because the Deck reaches into other processes; the rest is
+   convenience. The plan for both programs: a NeWS 1.1 dictionary kept in `shareddict`, holding
+   NeWS 1.1's `class.ps` and lite toolkit (`litewin.ps`, `litemenu.ps`, `liteitem.ps`,
+   `liteUI.ps`, `litetext.ps`, all on the disk in `/usr/NeWS/lib/NeWS`) and what they and the
+   programs used to put in `systemdict`; a program begins it and loads unchanged but for
+   `systemdict` made that dictionary, as `psiber11.py` patches the Deck for news11.
 
 ## Risks
 

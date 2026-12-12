@@ -10,7 +10,9 @@
 running into [David Levitt](../david-levitt/) at SIGGRAPH, as David was moving from Massachusetts
 to Palo Alto to work at Interval; then Multi Player SimCity at Interval's
 [Electric Carnival](../will-wright/sources/art-net-simcity-archive/electric-carnival.md) on the
-Lollapalooza tour, summer 1994, while Don was still at Kaleida, a warm-up for being hired; then a
+Lollapalooza tour, summer 1994, while Don was still at Kaleida, a warm-up for being hired
+(Interval's planning report for the tent:
+[Harper's, December 1994](sources/1994-12-harpers-targeting-the-stoned-cyberpunk.md)); then a
 year at Interval (1996–1997); then Maxis. The pie-menu timeline dates the talk with the IBM
 Almaden one of June 1993, which puts it about three years before the hiring rather than one;
 which SIGGRAPH is not pinned down.

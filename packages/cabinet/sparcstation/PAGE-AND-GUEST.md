@@ -14,22 +14,45 @@ lines and posts each to the page. The page's answer goes back into ttyb's receiv
 program reads it as a line. No driver, no network, nothing patched: SunOS's own `zs` driver
 carries it.
 
-- **From Tcl.** SimCity for X11's Tk has `filehandler`, which its chat and its `ListenTo` port
-  already use (`filehandler $sock r HearFrom`): it calls a proc when a file is readable, so a
-  reply arrives as an event, and the game doesn't wait for it. Opening the port is
-  `open /dev/ttyb r+` and an `exec stty` on it for raw mode, to try on Tcl 6.
-- **From NeWS**, `(/dev/ttyb) (r) file` and the like, so HyperLook stacks and PSIBER can use the
-  same channel; and from a shell script with `echo` and `read`.
-- **The carrier.** The emulator holds ttyb's DCD on, so an open never waits for a modem.
-- **The lines** are words, a request number first, so replies can be matched and events told
-  apart: `7 screen-show 1` is answered `7 ok`, or `7 error nobody-there`, and the page can send
-  `- watching 1 Bob` unasked. Tcl splits these with `lindex`, and the page with a split on
-  spaces, with braces for a word that has spaces.
-- **One owner.** Only one program can hold the port. SimCity can hold it at first. Later a
-  small relay on the guest holds it and takes connections on a local TCP port, which
-  SimCity's Tk (`connect`) and NeWS can both open; when the LANCE carries traffic, the relay's
-  far end moves from ttyb to the network ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)) and no
-  client changes.
+**No new protocol: each line speaks the guest's own language** (Don). The guest already has
+interpreters that read commands and print answers, so the page talks to them in their language,
+and what they print comes back to the page. A port carries one language, and the page has a
+**driver** for each: it knows what to send, and how to read what comes back.
+
+- **NeWS: a psh session.** `psh` reads PostScript from its standard input and sends it to the
+  NeWS server, and whatever the server prints comes back on its output. Started with ttyb as
+  both (`psh < /dev/ttyb > /dev/ttyb`, from `.xinitrc` once the server is up), the line is a
+  live PostScript connection: the page sends PostScript, and gets what it prints. A canvas's
+  picture comes back the same way, with `writecanvas` to the connection's file, as a Sun
+  raster image that the driver turns into a picture. HyperLook stacks, PSIBER and the window
+  manager are all reachable from it, with no code in the guest at all.
+- **SimCity: Tcl.** `simcitynet.tcl` opens the port (`open /dev/ttyb r+`, and an `exec stty` on
+  it for raw mode, to try on Tcl 6) and watches it with `filehandler`, which SimCity's Tk
+  already has and its chat uses (`filehandler $sock r HearFrom`), so a command arrives as an
+  event and the game never waits. What the page sends is Tcl, evaluated in the game, and the
+  result goes back as a line. What the game sends unasked is Tcl too, calls the page's driver
+  understands: `UIOpenedHead 1`, `UICity {Magere Brug} 1923 15000 4200`.
+- **A shell**, for anything else: a `sh` on the port, so the page can run a command and read
+  its output. Recipes do this already, typing into the console.
+- **The carrier.** The emulator holds the port's DCD on, so an open never waits for a modem.
+
+**More than one port.** A Sun has two, and ttya carries the console messages and the servers'
+logs, so one language at a time fits on ttyb. More ports come from emulating an SBus serial
+card (which one SunOS 4.1.4 drives is to check), or from a relay on the guest that holds ttyb
+and carries several channels over it, one language each. When the LANCE carries traffic, the
+channels can be TCP connections instead ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)): the NeWS
+server's own port, and SimCity's `ListenTo` port, which 2.17 already has. The drivers on the
+page don't change.
+
+**The same on the Apple II.** Its BASIC and Forth talk to cards in slots: `PR#4` sends `PRINT`
+to slot 4 and `IN#4` reads from it, as DOS 3.3 takes commands after `CHR$(4)`. The Forth disk
+already runs its terminal on a 2651 serial card in slot 4, which the page reaches with
+`serialSend` and `serialTake` ([APPLE2.md](../APPLE2.md#dons-forth)). Two more serial cards
+(microM8 has the Super Serial Card and a virtual modem, [microm8/MODULE-MAP.md](../microm8/MODULE-MAP.md))
+give each machine a **modem**, which dials the other machines on the cabinet's network, and a
+**console for the angel**, a port just for talking to the page: a BASIC program prints a
+request to it and inputs the answer, and Forth reads and writes it with words of its own. The
+angel's driver speaks BASIC lines or Forth text, whichever is on the other end.
 
 What it is for:
 

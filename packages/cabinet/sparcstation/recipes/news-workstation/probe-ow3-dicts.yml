@@ -1,0 +1,39 @@
+recipe: probe-ow3-dicts
+about: >
+  A probe, saving nothing: what OpenWindows 3's NeWS server lets a client write, for porting
+  PSIBER and NeMACS's emacs.ps, which write into systemdict. Two psh sessions in turn report on
+  ttya: whether systemdict, shareddict, userdict and class Object are writable, what is on a
+  client's dictionary stack, and whether a key one session puts in userdict or shareddict is
+  seen by the next.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: stty erase '^?' kill '^U'
+  - shell: cat > /tmp/p1.ps << 'EOF'
+  - shell: "/nm { dup systemdict eq { pop (systemdict) } { dup userdict eq { pop (userdict) } { /shareddict where { pop dup shareddict eq { pop (shareddict) } { pop (other) } ifelse } { pop (other) } ifelse } ifelse } ifelse } def"
+  - shell: (P1 systemdict-writable ) print systemdict wcheck ==
+  - shell: (P1 shareddict ) print /shareddict where { pop shareddict wcheck == } { (none) = } ifelse
+  - shell: (P1 depth ) print countdictstack ==
+  - shell: (P1 stack ) print countdictstack array dictstack { nm print ( ) print } forall () =
+  - shell: (P1 userdict-put ) print { userdict /ProbeU 42 put } stopped { (failed) } { (ok) } ifelse =
+  - shell: (P1 shareddict-put ) print { shareddict /ProbeS 43 put } stopped { (failed) } { (ok) } ifelse =
+  - shell: (P1 systemdict-put ) print { systemdict /ProbeY 45 put } stopped { (failed) } { (ok) } ifelse =
+  - shell: (P1 lite ) print /LiteWindow where { pop (yes) } { (no) } ifelse =
+  - shell: (P1 version ) print version =
+  - shell: (P1 Object-type ) print { Object type } stopped { (failed) } if ==
+  - shell: (P1 Object-put ) print { Object /ProbeO 44 put } stopped { (failed) } { (ok) } ifelse =
+  - shell: (P1 Object-send ) print { /ProbeO2 45 Object { def } exch send } stopped { (failed) } { (ok) } ifelse =
+  - shell: (P1 END) =
+  - shell: EOF
+  - shell: cat > /tmp/p2.ps << 'EOF'
+  - shell: (P2 sees-userdict-key ) print /ProbeU where { pop (yes) } { (no) } ifelse =
+  - shell: (P2 sees-shareddict-key ) print /ProbeS where { pop (yes) } { (no) } ifelse =
+  - shell: (P2 shareddict-has-key ) print /shareddict where { pop shareddict /ProbeS known == } { (none) = } ifelse
+  - shell: (P2 sees-Object-key ) print { Object /ProbeO known } stopped { (failed) } if ==
+  - shell: (P2 sees-Object-send-key ) print { { /ProbeO2 where { pop true } { false } ifelse } Object send } stopped { (failed) } if ==
+  - shell: (PROBE-END) =
+  - shell: EOF
+  - later: { delay: 150, command: "psh /tmp/p1.ps > /dev/ttya 2>&1; psh /tmp/p2.ps > /dev/ttya 2>&1" }
+  - openwin
+  - wait: { console: PROBE-END, within: 900 }

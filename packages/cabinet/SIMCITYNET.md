@@ -48,9 +48,9 @@ What is on the work disk now, and what is still missing
 | PSIBER | `psiber` loads it; it writes into `systemdict`, which OpenWindows 3 makes read-only, so fixes are in progress |
 | HyperTIES | its PostScript, MLisp, databases and C; the Forth parts need Sun Forth for SPARC |
 | Sun Forth | missing, not found yet |
-| NeMACS | UniPress Emacs 2.20 with Don's NeWS driver |
+| NeMACS | UniPress Emacs 2.20 with Don's NeWS driver; under OpenWindows 3 it runs as a terminal editor for now, and its NeWS windows are next ([NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md#order-of-work), item 9) |
 | HyperLook | [sparc-hyperlook.md](guides/sparc-hyperlook.md) |
-| PizzaTool | OpenWindows 3's demo, `/usr/openwin/demo/pizzatool` (its man page is dated 8 March 1991) |
+| PizzaTool | OpenWindows 3's demo, on the disk in `/usr/openwin/demo/pizzatool` (its man page is dated 8 March 1991) |
 | FrameMaker | 2.1.1, the NeWS version, with passwords for the emulated machines' host ids |
 | The boot PROM | Stop-A to the `ok` prompt, OpenBoot's Forth, the line that became Open Firmware ([sparc-openboot.md](guides/sparc-openboot.md)) |
 | PageMaker | Aldus never shipped it for Sun. Liken (Andataco, 1992) ran the Macintosh's on SunOS 4.1.1 and 4.1.2 with OpenWindows 2 or 3, according to its ad in *SunExpert*, June 1992. A copy of Liken would put a Mac emulator inside the emulated Sun; wanted |
