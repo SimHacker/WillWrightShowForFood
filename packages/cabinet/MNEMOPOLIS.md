@@ -1,4 +1,4 @@
-# EmulatorCity: machines on the server, networks side by side, a life you can log in to
+# Mnemopolis: machines on the server, networks side by side, a life you can log in to
 
 This is a design (Don, 12 December 2026). The browser's machines and players' fleets
 ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)) get a city to visit: machines that run all the time
@@ -85,27 +85,43 @@ Cambridge PDP-7 had its Titan link and a teletype, not dial-up lines. With it:
 
 The cabinet says on the screen when a link is one that never existed.
 
-## What to call it
+## The name: Mnemopolis (Don, 12 December 2026)
 
-What Don is building has parts with names, and no name for the whole.
+**Mnemopolis**, the city of memory, a sister to Micropolis. The machines on the server were
+first called EmulatorCity; Mnemopolis is the name of the whole.
 
-- **Autobiographical games**, lately **memoir games**: the established terms, for games
-  (*That Dragon, Cancer*, *Dys4ia*) that tell a designer's life. They depict a life; this runs it.
-- **A memory palace**: the method of loci, rooms to walk through to remember; Don's career
-  memory palace in `characters/don-hopkins/`. A palace is one person's.
-- **Prosopography**: a historian's word for the collective biography of a group, the lives
-  that cross. Accurate, and obscure.
-- **Living history**: museums with working machines and people who show them.
+A name here has to have a story that fits what it names, as Soul City's does (the planned
+town of Floyd McKissick's in North Carolina, whose arrow ours runs the other way:
+[soul-city-namesake.md](../../repo-shows/will-wright-premiere/soul-city-namesake.md)).
+Mnemopolis has one:
 
-Coined, or nearly:
+- **Maurice Roche's *Compact*** (Seuil, 1966; in English from Dalkey Archive, 1988, translated
+  by Mark Polizzotti) is a blind man on his deathbed, walking the cities of his own imagining:
+  "Within your skull you'll haunt Mnemopolis, a lonesome and obscure city." A city of memory,
+  kept before it is gone. Françoise Rojare's graphic translation of a fragment of it,
+  *Mnemopolis*, appeared in *Change* no. 5 (1970), and RIAS and WDR made a radio play of it
+  under that name the same year. Ours is the same city with the lights on and the doors open:
+  many lives, and visitors.
+- **Micropolis**, the name of SimCity's free release, which belongs to someone else, kindly.
+  Mnemopolis stands beside it, clearly its own.
+- **David Marusek's *The Wedding Album*** (1999), whose recorded people want a world of their
+  own and call it Simopolis
+  ([the-wedding-album-and-digital-souls.md](../../characters/david-marusek/the-wedding-album-and-digital-souls.md)).
+  A referent, and the reason the name does not start with "Sim": we keep away from that
+  prefix on purpose.
+- **Mnemonics**: Gibson's *Johnny Mnemonic* (1981), who carries what isn't his in his head,
+  and the mnemonics of machine language, `LTPX`, `JMP`, `:OS`, the words this city is made of.
 
-- **Mnemopolis**, the city of memory, a sister to Micropolis. Maurice Roche's novel *Compact*
-  (1966) gave the name to the city of memory a dying, blind man walks inside his own skull,
-  holding on to what is left before it is gone, so it comes with that meaning already. It is
-  rare enough to be free, and it says city, not palace: many lives, and visitors.
-- **A runnable memoir**: the plain words for what makes it different. The programs are the
-  originals, running, not pictures of them.
-- **EmulatorCity**, Don's name, for the part on the server.
+What else was weighed, and why not:
+
+- **Autobiographical games**, lately **memoir games** (*That Dragon, Cancer*, *Dys4ia*): they
+  depict a life; this runs it.
+- **A memory palace**, the method of loci (Don's career memory palace in
+  `characters/don-hopkins/`): a palace is one person's, and this is a city.
+- **Prosopography**, a historian's word for the collective biography of a group: accurate, and
+  obscure.
+- **A runnable memoir**: the plain words for what makes it different, kept as the description.
+  The programs are the originals, running, not pictures of them.
 
 ## Within reach, and bigger than it looks
 

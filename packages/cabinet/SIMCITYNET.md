@@ -14,7 +14,7 @@ windows, voting, talk and sounds; or you watch, chat, wait for a seat, advise or
 crowded table branches into a new one, from here and now. Schools run their own floor on their
 own server. The same rooms later run Micropolis engines in lockstep, for big slow cozy games, and
 Soul City's characters sit in them as advisors and mayors. It is all one live emulated network,
-the same one EmulatorCity's machines are on: ITS and Zork, MUD at Essex, the PDP-7 and PIXIE,
+the same one Mnemopolis's machines are on: ITS and Zork, MUD at Essex, the PDP-7 and PIXIE,
 NeWS and HyperLook.
 
 ## The intentions
@@ -39,7 +39,7 @@ NeWS and HyperLook.
 |---|---|
 | [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md) | Addresses and names, fleets, the switch in the browser, trust levels, invites, screens and votes, the Hacker News splash, the floor, the waiting room, schools, the projector, leaving, branching, reloads, shards, paying for it |
 | [SCREEN-VIEWS.md](SCREEN-VIEWS.md) | Several views of one screen anywhere on a page, cropped and clipped to a window's shape; the map advisor |
-| [EMULATOR-CITY.md](EMULATOR-CITY.md) | The server's machines, the ways in, networks side by side, the playable memoir |
+| [MNEMOPOLIS.md](MNEMOPOLIS.md) | Mnemopolis, the city of memory: the server's machines, the ways in, networks side by side, the name |
 | [sparcstation/NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md), [sparcstation/UPCYCLING.md](sparcstation/UPCYCLING.md) | The workstation's disks, and the fixes to SimCity for X11 on them |
 | MicropolisCore's [lockstep-multiplayer.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/lockstep-multiplayer.md) | Micropolis engines in lockstep: determinism, the sequencer, checkpoints, rejoining, tables |
 | MicropolisCore's [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md) | Roles as sockets; characters as advisors and mayors |
@@ -71,4 +71,4 @@ Each step ends in something that can be shown.
    the advisor; then Amsterdam, a city of the neighborhood around InterCHI '93, as the 1993
    proposal's "bridges between dijks" had.
 8. **Lockstep Micropolis rooms**, and Soul City's characters in them.
-9. **EmulatorCity**: the long-running machines and their networks.
+9. **Mnemopolis**: the long-running machines and their networks.

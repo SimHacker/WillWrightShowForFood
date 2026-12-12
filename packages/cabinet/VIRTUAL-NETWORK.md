@@ -415,7 +415,7 @@ in it any number of **tables**, each a SimCityNet game with four seats.
   SimCity opens on their screen. Someone who walks away from a seat for a while is asked whether
   they are still playing, and resigned if not.
 - **Tables on the city's Sun.** A table's SimCity can run on a player's workstation, or on
-  [EmulatorCity's](EMULATOR-CITY.md) headless SPARCstation on the server, as DM ran Zork for
+  [Mnemopolis's](MNEMOPOLIS.md) headless SPARCstation on the server, as DM ran Zork for
   whoever was logged in. Then no player's tab holds the game, seats change hands without
   handing the city on, and a table's city lives as long as the server keeps it.
 - **Bigger, slower tables.** Four is SimCityNet 1993's comfortable size, one SimCity drawing
