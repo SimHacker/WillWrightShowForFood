@@ -357,6 +357,26 @@ Don had a monochrome card and a GX.
   those planes look like a cgfour-compatible view supplied by the driver. The cgfour (Sun-3/60
   and the VME Sun-4s) had real ones: 8 bits of color, a 1-bit overlay and a 1-bit enable plane.
   To confirm in a cgsix driver.
+- **Don's overlay hack for NeWS 1.1 (1989).** It was for the cgfour. NeWS 1.1 opened only a
+  cgfour's color plane, so Don's `CG4_ENABLE_HACK` in the server's `cg4_make` (in
+  `dev/sunw/pixrectint.c`, after his first RCS check-in of the sources in December 1988; on
+  with `-DCG4_ENABLE_HACK` in the server Makefile) chooses the plane by the device's name:
+  `/dev/cgfour0_ovl` opens the overlay plane, `/dev/cgfour0_ove` the enable plane, anything
+  else the color plane, with all three names linked to the same device (major 39). PSIBER's
+  `overlay.ps` (class `OverlayWindow`; the patch is in its header) opens the three with
+  `createdevice` and draws its rubber bands and highlights in the overlay, under the enable
+  plane, without touching the color image; without them it falls back to exclusive-or, and
+  X11/NeWS needed no patch. On the NeWS workstation, which has a cgthree, PSIBER logs
+  `pr_open: open failed for /dev/cgfour0_ovl` and uses exclusive-or.
+
+  To give it real planes later: the emulated cgthree could carry a 1-bit overlay and a 1-bit
+  enable plane where a real one has nothing in its slot space, shown through the Bt458's
+  overlay colors (which the cgthree's DAC has and its board never wires), the composite the
+  WebGPU shader already plans for. The server would reach them without a new kernel driver
+  through SunOS's `/dev/sbus0` to `/dev/sbus3` (the memory driver's window on each slot, major 3,
+  minors 32 to 35, root only), by a `cg3_make` in `news11-server.py` that, like Don's hack,
+  picks the plane by the name (`/dev/cgthree0_ovl`, `/dev/cgthree0_ove`), and `overlay.ps`
+  told those names. The cgtwelve has real overlay and enable planes, for a later server.
 
 The plan uses Sun's own boards in place of a custom device. A new 8- or 10-bit frame buffer
 would need a kernel driver and server support in SunOS 4.1.3, in `xnews` and in Solaris 2.2. The

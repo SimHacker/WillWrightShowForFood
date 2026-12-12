@@ -811,6 +811,10 @@ and his PDP-7 Forth with its live demo.
    demo (`br newdb`) and the documentation (`ff doc`).
 7. **Done:** published as the NeWS workstation, two disks and its snapshots, with
    no Sun server or X11/NeWS source.
+8. Later (Don, 12 December 2026): overlay and enable planes for PSIBER's `OverlayWindow`, which
+   Don's 1989 `CG4_ENABLE_HACK` gave NeWS 1.1 on a cgfour. On the cgthree it uses
+   exclusive-or. The plan, through `/dev/sbusN` and the Bt458's overlay colors, is in
+   [SPARCSTATION.md](../SPARCSTATION.md) under the overlay and enable planes.
 
 ## Risks
 
