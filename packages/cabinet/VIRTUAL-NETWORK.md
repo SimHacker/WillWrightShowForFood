@@ -351,13 +351,28 @@ in it any number of **tables**, each a SimCityNet game with four seats.
   its screen every second or two, as the projector does, to the server, and watchers load the
   latest. It is `:OS` for a SPARCstation, and like `:OS` it is open: everyone can be watched.
   Their Talk line and SimCity's messages scroll beside the picture.
-- **One conversation.** The room's chat and each table's Talk line are bridged through the
-  control port (`DoSendMessage` to the players, SimCity's messages back out), so the people
-  waiting talk to the people playing, as DM's tourists did with `:SEND` and the players
-  answered.
-- **Taking a seat.** When a seat frees, the first in the queue is asked; saying yes resumes
-  the join snapshot and the table's SimCity opens on their screen. Someone who walks away from
-  a seat for a while is asked whether they are still playing, and resigned if not.
+- **One conversation.** A table's waiting room is the game's own room, and its chat is the
+  game's Talk line: bridged through the control port (`DoSendMessage` to the players, with the
+  speaker's name; SimCity's messages back out), so what the people waiting say scrolls in the
+  players' Controls windows, and what the players say reaches everyone. The waiting take part
+  before they ever sit down. When the gallery is large, the players can see it as a digest, or
+  only what is addressed to them, so a crowd does not bury the game.
+- **Seeing the city without a workstation.** The people waiting have the city on the web
+  page: the date, population, funds, budget and the evaluation, the graphs, and the map
+  overlays, from the same YAML and the same map pictures as the map advisor
+  ([SCREEN-VIEWS.md](SCREEN-VIEWS.md)). They can follow everything and argue about it with
+  nothing loaded but a page.
+- **Roles that are not seats.** Someone in the room can stay out of the seats on purpose and
+  be an advisor, a coordinator, a reporter writing the city's newspaper, or the teacher: the
+  cast of SimCityNet's governance, which MicropolisCore's role sheets name (mayor, treasurer,
+  planner, builder, reporter;
+  [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md)).
+  A role is a name beside a person in the room's list, and whatever the table lets it do.
+- **Taking a seat**, by the table's rule: the queue in order; a draw among those who want to
+  play; the host or the teacher choosing; or turns, a seat changing hands every city year or
+  every so many minutes. The one chosen says yes, the join snapshot resumes, and the table's
+  SimCity opens on their screen. Someone who walks away from a seat for a while is asked whether
+  they are still playing, and resigned if not.
 - **Tables on the city's Sun.** A table's SimCity can run on a player's workstation, or on
   [EmulatorCity's](EMULATOR-CITY.md) headless SPARCstation on the server, as DM ran Zork for
   whoever was logged in. Then no player's tab holds the game, seats change hands without
@@ -368,6 +383,33 @@ in it any number of **tables**, each a SimCityNet game with four seats.
   every browser and one stream of commands between them, where the watchers run the city too
   ([lockstep-multiplayer.md in MicropolisCore](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/lockstep-multiplayer.md)).
   One waiting room holds both kinds.
+
+### In a school: its own server (Don, 12 December 2026)
+
+This is the setup SimCity was always wanted for in classrooms, and the one Don's 1990s demos
+and the OLPC Micropolis aimed at: constructionist learning, Papert's, where children learn by
+building something shared and arguing about it. A class is a waiting room. Four at the
+workstations, the rest watching the city on the page, advising, coordinating, reporting, voting,
+and taking turns at the seats, with the teacher in the room, not over the shoulder.
+
+A school runs it on its own server, with nothing outside:
+
+- **Everything self-hosted**: the page, the emulators' files and snapshots, the room server,
+  and TURN if the school's network needs it, in one container on a machine the school owns.
+  The hyperties container is already that shape.
+- **No accounts**: a name typed on the splash, a seat key in the tab, nothing kept about a child
+  but what the class chooses to save (a city, its newspaper).
+- **On the school's network only**: WebRTC connects browsers on one LAN directly, so a room on a
+  school server never needs the internet. A server that is not on the internet cannot leak to
+  it.
+- **The advisors are optional**: the LLM advisor is off, or a model the school runs itself, or
+  a service the school chooses; nothing is sent anywhere by default.
+- **The teacher's controls**: who sits, for how long, pausing the city, quieting the gallery,
+  saving the city and the class's chat as the day's work.
+
+The lockstep Micropolis suits a whole class at the seats at once, slower and with more
+negotiation; SimCityNet 1993 suits a few at the workstations and the rest around them, as at
+InterCHI.
 
 ### The projector: watching without a workstation
 
