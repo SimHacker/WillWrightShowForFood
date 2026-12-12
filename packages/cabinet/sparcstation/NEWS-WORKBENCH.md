@@ -940,7 +940,20 @@ and his PDP-7 Forth with its live demo.
    workstation. HyperNeWS 1.4 and PdB 2.1.1 are installed, not tried; HyperNeWS 1.4 wants
    OpenWindows 2.0.
 6. Sun Forth for SPARC, then HyperTIES rebuilt: `make` in the `ties` tree, the space telescope
-   demo (`br newdb`) and the documentation (`ff doc`).
+   demo (`br newdb`) and the documentation (`ff doc`). Don will ask [Mitch Bradley](../../../characters/mitch-bradley/) for Sun Forth
+   for SPARC (12 December 2026). Meanwhile (Don, 12 December 2026), HyperTIES recompiled on
+   SPARC without Forth, if it can be: the formatter is already C (`fmt.c`, `hindmat.c`, Don's,
+   with the index manager, `index.c`, `entry.c` and `master-index.c`, that Don's note to Bill
+   Weiland is about), but its
+   storyboard interpreter is Forth (`fmt.f`). It reads storyboards with Forth's own word parser,
+   so a link has to be written `.~ Hubble Space Telescope~`, the `.~` word and a space, as
+   all of `newdb` is; MS-DOS Hyperties wrote `~Hubble Space Telescope~`. Don remembers a
+   version where Bill wrote his own markup interpreter and fixed that. It is not in
+   `lloooomm-imports/ties`, `lloooomm-imports/archive/HyperTIES` or `~/GroundUp/Code`; what is
+   there of Bill's is Don's note to him about the index manager (`to.bill.txt`) and "The
+   Hyperties Database Format" (Weiland, Plaisant-Schwenn and Shneiderman, 1 March 1988,
+   `doc/billtext.cps`). If it does not turn up, a C storyboard interpreter driving the C
+   formatter, reading both link forms.
 7. **Done:** published as the NeWS workstation, two disks and its snapshots, with
    no Sun server or X11/NeWS source.
 8. Later (Don, 12 December 2026): overlay and enable planes for PSIBER's `OverlayWindow`, which
@@ -1009,6 +1022,20 @@ and his PDP-7 Forth with its live demo.
      variable's array or dictionary, and OpenWindows 3 shares one among all of them (the
      warnings on the console as lite loads). Those initial values belong in each class's `new`,
      or two lite windows can share one list.
+
+10. **Later (Don, 12 December 2026): a Sun-3**, a 68020 machine in the cabinet beside the SPARC,
+    for what only ever ran on 68k Suns. Its software is already here: the SunOS 4.1.1 CD has
+    the Sun-3 executables and the sun3 and sun3x kernels, and the NeWS 1.1 tape's servers are
+    `news_server-mc68010` and `-mc68020`. What it is for:
+    - **Sun-3 Forth**, the 68k build HyperTIES was made with, and HyperTIES's own 68k binaries
+      (`forth`, `f.out`, the `.o` files) and `fmt.exe`, its saved Forth dictionary, as they are.
+    - **GoodNeWS 1.2**'s Sun-3 binaries, unrebuilt.
+    - **uwm with Don's square pie menus on X10**, if it can be dug up, on an X10 server for the
+      Sun-3.
+    - **[Mark Weiser](../../../characters/mark-weiser/)'s SDI with pie menus, on SunView.** SunView also runs on the SPARC's SunOS
+      4.1.4, so with the source it can run there too; a Sun-3 runs a 68k binary as it is.
+
+    MAME has Sun-3 machines, as it had the SS1 that was this machine's oracle.
 
 ## Risks
 
