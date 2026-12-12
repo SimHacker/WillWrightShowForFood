@@ -1231,6 +1231,19 @@ and his PDP-7 Forth with its live demo.
       mail readers on the other window systems (OpenWindows' `mailtool`, Netscape
       Messenger, EMACS's RMAIL) each have their own mailbox, with mail about what you can
       do there.
+    - **Computer Crimeshare Corporation** (Don): a "fictitious" timeshare company that sells
+      its customers time on other people's computers. It plays on the timesharing firms of
+      the time, such as Tymshare, and Seattle's Computer Center Corporation, where Lakeside
+      School's students got computer time for finding bugs. It can be the company behind the
+      mail, the BBS's sponsor, and the reason a stranger's account works on a machine you
+      broke into. Crimesharing is the evil career the player is offered (Don: "Crimesharing
+      sounds like a great evil career!").
+    - **Titles** (13 December 2026, not yet chosen): Don's "Grand Theft Network" and "Grant
+      Theft Edu" (the labs ran on grants, and the hosts are `.edu`) sit close to Grand Theft
+      Auto's name, so they fit better inside the game: the BBS's name, the first mail's
+      subject, a chapter. For the title: Tourist Account (Don's MIT-AI tourist account),
+      HOSTS.TXT (the ARPANET's host table, the map of the network), Time Sharing, The Magic
+      ARPANET.
     - **A seed per player** (Don): the clues come from a random seed, so everyone's are
       different and a shared answer works only for whoever found it. A walkthrough can still
       teach the way. For example, a turn before the daisy (`CS 17 RT DAISY HT`) changes which
