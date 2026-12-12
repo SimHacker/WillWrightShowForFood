@@ -464,6 +464,15 @@ When a table is full and the room is crowded, anyone in it can **open a new tabl
 the city as it is this moment, branched, like a grocery store opening another checkout line.
 Whoever opened it and the next in the queue take its seats, and anyone can walk over to watch.
 
+- **One person says "branch"**, and a branch invite goes out on the room's chat: "Don branched
+  Magere Brug at January 1923. Follow?" The first to click take the new table's seats; later
+  clicks join its line. Nobody votes, and nobody has to follow.
+- **Watchers hop freely** between the two rooms, since watching is a web page and costs no
+  emulator; the two chats can show each other's lines, marked with their table.
+- **Seeing the timelines diverge**: the two maps side by side, and the graphs of both cities
+  drawn on one chart from the month they split, population and funds and crime in two colors.
+  A seated player who hops gives up the seat, the same as leaving.
+
 - **For SimCityNet 1993**, the branch is a save: the host's page saves the city through the
   control port (`sim SaveCityAs`, as the autosave does), and the new table's SimCity starts from
   it, on the first new player's workstation or on the city's Sun. The two cities share their
