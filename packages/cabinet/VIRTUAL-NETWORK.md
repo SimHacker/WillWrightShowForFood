@@ -589,6 +589,11 @@ Sun in the server's machine room and opens its windows on their displays.
 - **Distance**: X between the shard and a browser crosses the real internet, so shards go in a
   few regions and a table goes where its players are. SimCity was written for the networks of
   1993, so a hundred milliseconds should play; that has to be tried.
+- **Animation is X traffic**: SimCity for X11 draws every tile that changes, blinking and
+  turning ones included, as X requests to every display, so the animation can't be left to the
+  player's side as the 2009 Flash client did (it is sliced at a different layer: the server sent
+  map changes, with animated tiles folded into their groups, and the client animated them).
+  Turning off Animation in the Options menu is the shard's way to cut it, at a cost to the look.
 
 Player-hosted tables, as in the sections above, stay for two friends with no server, and a
 school's own server is a shard of its own.
