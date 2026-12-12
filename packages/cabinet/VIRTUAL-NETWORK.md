@@ -125,6 +125,33 @@ Players..." could ask the page for the link.
 with its own overlay (population, traffic, pollution, crime), and tiles them, as Don's 1990s
 screenshots of it on a Sun, an SGI and an X terminal had one display of nothing but maps.
 
+**More than one screen.** A workstation with two framebuffers is one X display with two
+screens, so a player's screens are `player1:0.0` and `player1:0.1` (`player1:1` would be a
+second X server). Joining opens SimCity on screen 0. Add Player... asks for no vote: anyone can
+type any display into it, and `DoNewPlayer` calls `AddPlayer` at once. But it takes the
+dialog, typing the right name, and knowing it. The shortcut, in `whead.tcl` and
+`simcity.tcl`:
+
+- **Open on My Other Screen**, under Add Player... in the SimCity menu, takes this window's
+  display from `winfo screen`, keeps the host and display (`player1:0`), and calls `AddPlayer` on
+  the first of its screens with no SimCity on it yet. If there is none, it says so on the Talk
+  log. **Open Maps on My Other Screen** does the same and then fills that screen with maps, as a
+  projector does.
+- The same proc is what the page calls through the control port, so a player's page can offer
+  it under their screens, and `view=maps` on a second screen is a one-player projector.
+- It only reaches the player's own display. Opening SimCity on someone else's screen is the
+  room's business, an invite, though Add Player... and the Talk line still let anyone do it
+  by hand.
+
+**Votes are by person, not by window.** SimCity counts a player per set of windows:
+`UpdatePlayers` gives `sim Players` the length of `HeadWindows`, `NeededVotes` is that less
+`FreeVotes`, and `DoVote` records the voting head. With two screens a player would have to
+vote twice, and a quit needs every head. The fix: `UpdatePlayers` counts the distinct hosts in
+the heads' displays (the part before the colon, with `""`, `unix` and the host's own name
+all meaning `player0`), `DoVote` and `IsVotingFor` record and check a head's host, and a vote
+cast on one screen lights the button on all of that player's screens. "I quit!" still closes
+the windows on one screen, and the player is gone when their last one is.
+
 **How it grows.** Players only need the host, so the network is a star: each joiner has one
 WebRTC connection, to the host, and the host one to each. Two is the usual game and a few more
 are fine. A link posted to Hacker News would find these limits, roughly in this order:
@@ -290,7 +317,8 @@ browser, and so is the city.
 
 ### The order of work, after the network
 
-1. The control port in `simcity.tcl`, and **Invite players** and the join snapshot.
+1. The control port in `simcity.tcl`, and **Invite players** and the join snapshot. Open on My
+   Other Screen, and votes by person.
 2. Leaving: the two-tab test, then the resign, the sink or the restart.
 3. Saving the city through the port; starting again from the save; handing the city on.
 4. The splash, with **Build a city**.
