@@ -1,0 +1,99 @@
+recipe: probe-ow3-lite
+about: >
+  A probe, saving nothing: whether OpenWindows 2's lite toolkit, which OpenWindows 3 dropped,
+  loads into OpenWindows 3's NeWS server, through news-workstation/lite-ow3.ps (the steps below
+  type it in, comments left out). NeMACS's emacs.ps and PSIBER are built on the lite toolkit.
+  One psh session loads it, reporting each file on ttya, and opens a LiteWindow and a menu.
+  Generated from lite-ow3.ps; regenerate after changing it.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: stty erase '^?' kill '^U'
+  - shell: mkdir -p /tmp/lite && cp /home/framemaker/NeWS/lite*.ps /tmp/lite
+  - shell: sed -e '/^\/nullprocess/d' -e '/^\/nullevent/d' -e 's/100 {0 reallysleep} timefor .5 add cvi 256.0 div 256.0 div 5.0 mul/0.0001/' /home/framemaker/NeWS/util.ps > /tmp/lite/util.ps
+  - shell: cat > /tmp/lite-ow3.ps << 'EOF'
+  - shell: "/NeWS 3 0 findpackage beginpackage"
+  - shell: "shareddict /LiteDict known not {"
+  - shell: "    shareddict /LiteDict 2000 dict put"
+  - shell: "    shareddict /LiteDict get begin"
+  - shell: "    systemdict { def } forall"
+  - shell: "    /NeWS 3 0 findpackage { def } forall"
+  - shell: "    [ /userdict /errordict /statusdict /$error ] { currentdict exch undef } forall"
+  - shell: "    userdict { pop dup currentdict exch known {"
+  - shell: "        LiteVerbose { (lite-ow3: session's own ) print dup 100 string cvs print (\\n) print } if"
+  - shell: "        currentdict exch undef"
+  - shell: "    } { pop } ifelse } forall"
+  - shell: "    /framebuffer framebuffer def"
+  - shell: "    /LiteDir where { pop LiteDir } { (/usr/local/news/lite/) } ifelse /LiteDir exch def"
+  - shell: "    /LiteVerbose where { pop LiteVerbose } { false } ifelse /LiteVerbose exch def"
+  - shell: "    /systemdict currentdict def"
+  - shell: "    /Object ClassObject def"
+  - shell: "    /SunView? false def"
+  - shell: "    /LiteTry { % (what) proc => -"
+  - shell: "        shareddict /LiteDict get /LiteWhat 4 -1 roll put"
+  - shell: "        shareddict /LiteDict get /LiteDepth count 3 sub put"
+  - shell: "        stopped {"
+  - shell: "        count LiteDepth sub { pop } repeat"
+  - shell: "        (lite-ow3: ) print LiteWhat print ( failed: ) print"
+  - shell: "        { $error /errorname get == } stopped pop"
+  - shell: "        { $error /command get == } stopped pop"
+  - shell: "        } { LiteVerbose { (lite-ow3: ) print LiteWhat print ( ok\\n) print } if } ifelse"
+  - shell: "    } def"
+  - shell: "    /LiteRun { % (file.ps) => -"
+  - shell: "        dup LiteDir exch append [ exch /run cvx ] cvx LiteTry"
+  - shell: "    } def"
+  - shell: "    /LiteUtil 400 dict def"
+  - shell: "    LiteUtil begin (util.ps) LiteRun end"
+  - shell: "    LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall"
+  - shell: "    currentdict /LiteUtil undef"
+  - shell: "    (litetext.ps) LiteRun"
+  - shell: "    (liteitem.ps) LiteRun"
+  - shell: "    (litemenu.ps) LiteRun"
+  - shell: "    (litewin.ps) LiteRun"
+  - shell: "    end"
+  - shell: "} if"
+  - shell: "shareddict /LiteDict get begin"
+  - shell: EOF
+  - shell: cat > /tmp/t.ps << 'EOF'
+  - shell: "/LiteVerbose true def /LiteDir (/tmp/lite/) def"
+  - shell: "(/tmp/lite-ow3.ps) run"
+  - shell: "(L util-missing ) print ["
+  - shell: "/CurrentEvent /EMgrEventLoop /EMgrStashProc /ExitConfirmer /ExpressEMgrInterest /ExpressEMgrInterests"
+  - shell: "/InteractionLock /LiteEMgrCallback /NoticeFrame /RefreshAll /Sunlogo /arrayreverseFast"
+  - shell: "/calldoit /compresspointermotion /copytransform /currentangle /cvad /dictkey"
+  - shell: "/doitinterest /dragcanvas /eventmgrinterest /excleventmgrinterest /fboverlay /fillcanvas"
+  - shell: "/forkeventmgr /getanimated /getclick /getfromuser /getrect /getwholerect"
+  - shell: "/interactivemove /list /newlist /nulloutdict /refork /sendtimeoutevent"
+  - shell: "/setshade /stoppedpending? /strokecanvas /synchdone /syncheventmgrinterest /timeoutinterest"
+  - shell: "/timerinterest"
+  - shell: "] { dup where { pop pop } { 100 string cvs print ( ) print } ifelse } forall () ="
+  - shell: "(L DefaultWindow ) print /DefaultWindow where { pop (yes) } { (no) } ifelse ="
+  - shell: "/try { exch print ( ) print stopped { (FAILED ) print { $error /errorname get == } stopped pop { $error /command get == } stopped pop } { (ok) = } ifelse } def"
+  - shell: "(L new) { /win framebuffer /new DefaultWindow send def } try"
+  - shell: "(L paint) { { /FrameLabel (Lite on OpenWindows 3) def /PaintClient { 1 1 .8 setrgbcolor clippath fill 0 setgray /Times-Roman findfont 24 scalefont setfont 20 40 moveto (LiteWindow, OpenWindows 2's lite toolkit) show } def } win send } try"
+  - shell: "(L reshape) { 150 300 520 160 /reshape win send } try"
+  - shell: "(L check) { /CheckCanvases win send } try"
+  - shell: "(L block) { null blockinputqueue unblockinputqueue } try"
+  - shell: "(L interests) { win /FrameInterests get length == } try"
+  - shell: "(L fork) { { } fork pause pop } try"
+  - shell: "(L fork-unblock) { null blockinputqueue { unblockinputqueue } fork pause pop } try"
+  - shell: "(L ErrorHandlers ) print /ErrorHandlers where { pop (yes) } { (no) } ifelse ="
+  - shell: "(L x-express) { win /FrameInterests get ExpressEMgrInterests } try"
+  - shell: "(L x-interests) { currentprocess /Interests get length == } try"
+  - shell: "(L x-pause) { null blockinputqueue unblockinputqueue pause } try"
+  - shell: "(L x-child) { { { win /FrameInterests get ExpressEMgrInterests currentprocess /Interests get length (L child interests ) print ==" 
+  - shell: "  } stopped { (L child FAILED ) print { $error /errorname get == } stopped pop { $error /command get == } stopped pop } if } fork pause pause pop } try"
+  - shell: "(L emgr-empty) { 5 dict forkeventmgr killprocess } try"
+  - shell: "(L emgr-frame) { win /FrameInterests get forkeventmgr /fm exch def } try"
+  - shell: "(L forkeventmgr) { /ForkFrameEventMgr win send } try"
+  - shell: "(L mapped) { win /FrameCanvas get /Mapped true put } try"
+  - shell: "(L menu) { /m [(one) (two) (three)] [{} {} {}] /new DefaultMenu send def } try"
+  - shell: "(PROBE-END) ="
+  - shell: "createevent dup /Name /LiteProbeForever put expressinterest awaitevent"
+  - shell: EOF
+  - later: { delay: 150, command: "psh /tmp/t.ps > /dev/ttya 2>&1 &" }
+  - openwin
+  - wait: { console: PROBE-END, within: 900 }
+  - wait: 20
+  - shot: lite

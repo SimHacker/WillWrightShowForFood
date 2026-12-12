@@ -47,8 +47,13 @@ page don't change.
 **The page on the network (Don, 12 December 2026).** Then the page gets an address of its own
 on the guests' network and runs services there, and a guest reaches them with its own way of
 opening a connection. In NeWS that is the `file` operator: `(%socketcPORT.HOST) (rw) file`
-connects, and `(%socketlPORT) (r) file` listens (the NeWS 2.1 Programmer's Guide; PSIBER's
-`distill.ps` sends its output to `(%socketc2000.tumtum.cs.umd.edu)`, or to `/dev/ttyb`). So a
+connects, and `(%socketlPORT) (r) file` listens (the NeWS 2.1 Programmer's Guide). Don's
+programs already did it. `telterm.ps`, his SoftTTY terminal emulator made into a telnet client
+([PieMenus/NeWS/telterm.ps](https://github.com/SimHacker/PieMenus/blob/main/NeWS/telterm.ps)),
+opens `(%socketc23.)` with the host's name appended and hands the file to the terminal; it was
+last left pointing at port 25, SMTP. PSIBER's `distill.ps` sends its output to
+`(%socketc2000.tumtum.cs.umd.edu)`, or to `/dev/ttyb`, and `speak.ps` writes to a speech
+server at `(%socketc8000.localhost)`. So a
 NeWS program can `run` PostScript served by the page, read the page's replies, or listen for
 the page to connect, with nothing typed in. That ends typing files into the console through a
 heredoc, which a SunOS terminal line limits to 256 characters. The probes do it that way

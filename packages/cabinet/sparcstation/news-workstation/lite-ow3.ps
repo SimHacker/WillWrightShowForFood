@@ -1,0 +1,67 @@
+% lite-ow3.ps: OpenWindows 2's lite toolkit on OpenWindows 3's NeWS server.
+%
+% OpenWindows 3 dropped the lite toolkit (LiteWindow, LiteMenu, LiteItem, LiteText) that
+% NeMACS's emacs.ps, PSIBER and other NeWS 1.1 and OpenWindows 2 programs are built on, made
+% systemdict read-only, renamed Object ClassObject, and took the lite event manager out of
+% util.ps. This builds LiteDict in shareddict, once per server: a copy of systemdict and the
+% NeWS package (OpenWindows 2 kept both in systemdict), named systemdict inside itself so
+% "systemdict begin ... end" and "systemdict /x known" work; Object; SunView?; the procedures
+% of OpenWindows 2's util.ps that OpenWindows 3 lacks; and the lite files. A program then runs
+% with LiteDict begun:
+%
+%	(/usr/local/news/lite-ow3.ps) run
+%
+% The lite files are OpenWindows 2's (init.ps 23.15, 11 February 1991), from FrameMaker
+% 2.1.1's copy of its NeWS library, /home/framemaker/NeWS: litetext.ps, liteitem.ps,
+% litemenu.ps and litewin.ps as they are, and util.ps without its nullprocess and nullevent
+% lines (OpenWindows 3 has its own, and refuses OpenWindows 2's). LiteDir says where they are,
+% /usr/local/news/lite/ unless set before this runs; LiteVerbose true reports each step.
+
+/NeWS 3 0 findpackage beginpackage
+
+shareddict /LiteDict known not {
+    shareddict /LiteDict 2000 dict put
+    shareddict /LiteDict get begin
+	systemdict { def } forall
+	/NeWS 3 0 findpackage { def } forall
+	% Each session's own dictionaries and errors must not be hidden by the copy.
+	[ /userdict /errordict /statusdict /$error ] { currentdict exch undef } forall
+	userdict { pop dup currentdict exch known {
+	    LiteVerbose { (lite-ow3: session's own ) print dup 100 string cvs print (\n) print } if
+	    currentdict exch undef
+	} { pop } ifelse } forall
+	% OpenWindows 2 kept the framebuffer in systemdict, and util.ps checks for it there.
+	/framebuffer framebuffer def
+	/LiteDir where { pop LiteDir } { (/usr/local/news/lite/) } ifelse /LiteDir exch def
+	/LiteVerbose where { pop LiteVerbose } { false } ifelse /LiteVerbose exch def
+	/systemdict currentdict def
+	/Object ClassObject def
+	/SunView? false def
+	/LiteTry { % (what) proc => -
+	    shareddict /LiteDict get /LiteWhat 4 -1 roll put
+	    shareddict /LiteDict get /LiteDepth count 3 sub put
+	    stopped {
+		count LiteDepth sub { pop } repeat
+		(lite-ow3: ) print LiteWhat print ( failed: ) print
+		{ $error /errorname get == } stopped pop
+		{ $error /command get == } stopped pop
+	    } { LiteVerbose { (lite-ow3: ) print LiteWhat print ( ok\n) print } if } ifelse
+	} def
+	/LiteRun { % (file.ps) => -
+	    dup LiteDir exch append [ exch /run cvx ] cvx LiteTry
+	} def
+
+	% OpenWindows 2's util.ps into a scratch dict; keep only what OpenWindows 3 lacks.
+	/LiteUtil 400 dict def
+	LiteUtil begin (util.ps) LiteRun end
+	LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall
+	currentdict /LiteUtil undef
+
+	(litetext.ps) LiteRun
+	(liteitem.ps) LiteRun
+	(litemenu.ps) LiteRun
+	(litewin.ps) LiteRun
+    end
+} if
+
+shareddict /LiteDict get begin
