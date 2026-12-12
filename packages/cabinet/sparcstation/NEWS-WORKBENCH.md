@@ -5,6 +5,8 @@ The NeWS workstation is one cartridge for the emulated SPARCstation
 public. The page's entries are `systems/news-workstation-snapshotted` and
 `systems/news-workstation-booted`, and their guide is
 [guides/sparc-workbench.md](../guides/sparc-workbench.md), which says what is installed where.
+Everything here that departs from a pure, accurate 1994 machine, in the emulator, the page, the
+disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYCLING.md).
 
 - **The system disk,** `disks/news-workstation.hd`, SCSI target 3: SunOS 4.1.4 with NeMACS,
   the NeWS 1.1 SPARC runtime, OpenWindows 2.0 and 3.0, Don's TNT pie menus and tab windows and

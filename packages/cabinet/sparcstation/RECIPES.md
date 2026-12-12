@@ -171,3 +171,37 @@ made the console in 10 s of wall time (119 emulated s) and the four on it in 8, 
 two minutes in all with the upload. Later that day, after the disk gained the second cgthree and
 NeMACS's library, `rebuild --all --no-upload` remade all seven in 86 s of wall time;
 `simcity-x11-two`, the slowest, took 481 emulated s and 13.6 s of wall time.
+
+## A recipe as a probe
+
+A throwaway recipe with no `save` is the quickest way to ask the running guest something: start
+the program as the real recipe does, run commands, and show their output where a `shot` can read
+it. What was learned finding SimCity for X11's silent sound server (12 December 2026,
+[UPCYCLING.md](UPCYCLING.md)):
+
+- **The console is not there once OpenWindows is.** OpenWindows takes the console's output, so
+  `> /dev/console` shows nothing on the bwtwo. Write to a file and show the file in an `xterm`
+  on the color screen, where nothing else is: `xterm -geometry 70x34+640+400 -e vi /tmp/q`.
+  `xterm` and `textedit` started from the console shell need `OPENWINHOME=/usr/openwin` and
+  `LD_LIBRARY_PATH=/usr/openwin/lib`, since that shell started before `openwin` set them.
+  `textedit` did not come up even so; `xterm` did.
+- **Lines of 256 characters or more hang the console's shell** (the tty's input limit), and the
+  steps after them go nowhere. Build a script a short line at a time:
+  `shell: echo '...' >> /tmp/p`, with a `wait: 2` after each so the typing finishes, then run it
+  with `later`. Inside `later`'s command, quote with double quotes: it is already in single
+  quotes.
+- **The guest's `sleep` runs slower than emulated seconds.** A `later` with delay 420 had not
+  run when the recipe ended 570 emulated seconds after typing it; 260 had. Keep delays short and
+  wait on the screen instead.
+- **A background shell's `> /dev/ttya` showed nothing in the harness**, nor did `/dev/cua0`,
+  though the server logs reach it through `tee`; not chased.
+- **SunOS's own tools are on the disk:** `trace -o /tmp/tr prog` for system calls (it buffers;
+  it writes everything when the program exits), `adb` for a `core` (run the program from `/tmp`
+  so it can write one): `$c` the stack, `$r` the registers, `<pc-0t32,0t16?ia` the code around
+  the PC, `0xaddr,0t12/X` memory, `$x` the FPU, and `adb -w` to patch a copy of a binary to try
+  a fix before `build.sh` makes it. `dbx` is there too.
+- **SimCity for X11 runs Tcl typed on its Talk line**, evaluated on Escape, with the result in
+  the Controls window: `send Sound sound play Boing`, `list $SoundServers [winfo interps]`,
+  `exec sh /tmp/t &`. Click the entry first: olwm gives the keys on a click.
+- **Clicks after a resume can land off target**, by 100 to 150 pixels, as some of the first
+  motion is lost. Two `home` steps before pointing fix it.

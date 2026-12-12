@@ -1,0 +1,195 @@
+# Upcycling the SPARCstation: what is not 1994
+
+The SPARCstation in the cabinet is emulated to be the machine: the SPARC integer unit and FPU,
+the sun4c MMU, the SBus cards' own FCode PROMs, the boot PROM, the disk, the audio chip, the
+keyboard and mouse protocols. SunOS 4.1.4 and everything on it run unmodified binaries. But
+nobody here wants a museum piece that is miserable to use. Where a 1994 Sun, a browser and a
+person in 2026 do not fit together, we changed something, on purpose. This file lists all of it:
+what is different from a pure, accurate port, why, where it lives, and how to get the original
+back where that is possible.
+
+There are four kinds of change, and they are kept apart:
+
+- **The machine and the emulator**: how the hardware is configured, and where the emulator
+  takes liberties with time, the disk and sound.
+- **The page**: ways to use the machine that a Sun never had: the pointer, the keys, screens in
+  tabs and full screen, looking inside, snapshots.
+- **The disk's setup**: the software configured for this page, with new files beside the old
+  ones and no original changed.
+- **Fixes and patches to the period software**: bugs in 1989 to 1994 programs fixed, and
+  license checks removed. Each patched binary keeps the original beside it.
+
+The journal of how each was found is [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md) (the disk) and
+[SPARCSTATION.md](../SPARCSTATION.md) (the emulator and the page). This file is the list.
+
+## The machine
+
+- **Three screens.** The NeWS workstation has a bwtwo in SBus slot 1, the console, and two
+  cgthrees in slots 2 and 3 (`fb: [bwtwo, cgthree, cgthree]` in
+  [recipes/news-workstation/lib.yml](recipes/news-workstation/lib.yml)). A real SPARCstation 2
+  could hold the same three cards. The second cgthree is there so two players, or two window
+  systems, can each have one. A screen nobody is looking at is not drawn
+  and costs nothing. `build.sh home` makes `/dev/cgthree1`, which MAKEDEV had not.
+- **64 MB** of memory.
+- **The IDPROM.** A blank one is written as a SPARCstation 1: Ethernet `8:0:20:0:0:1`, host id
+  `51000001`. Real machines had a unique one from the factory.
+- **The clock** is the host's time, set when the machine is built and again when a snapshot is
+  loaded, so a machine resumed from a snapshot made last month knows today's date.
+- **The hostname** is `bongo`, Don's SPARCstation 2. ttya's getty is off, since with no frame
+  buffer the console is ttya and two readers would split every keystroke.
+
+## The emulator: time, the disk, sound, the screen
+
+- **Speed.** The default, MAX, runs busy code as fast as the host can and lets idle time pass at
+  the wall clock's pace, so the window system's key repeat and double clicks, which SunOS times
+  by the machine's clock, still work. SKIP also jumps through idle time, so `sleep` and timed
+  games race. The real speeds are on the same slider: SS1, SS1+ and SS2 by their MIPS. One
+  thing to know: the guest's `sleep` is not an emulated second for an emulated second, so a
+  recipe's long delays in the guest come out later than the recipe's own waits.
+- **Keys at real speed** (on at first): while a key is held, the machine runs no faster than
+  the wall clock, because the PROM, the console and X repeat a held key after a delay on the
+  machine's clock, and flat out a tap lasted long enough to repeat.
+- **The disk is instant.** While the SCSI controller has a transfer pending, the idle loop
+  does not wait, so no seek or rotation time is spent. The disk image is fetched from the site
+  in 64 KB pieces as the machine reads it, cached in the browser, and writes are kept in the
+  browser and played back over the image on the next boot. A page that opens a snapshot keeps no
+  writes and starts from the snapshot each visit.
+- **Sound.** The Am79C30's MAP gain filters are stored and not applied: the byte the driver
+  writes is the sample. The browser will not play sound before a click or a key, so the speaker
+  opens on the first one. The sound stops while the page and its screens' tabs are all out of
+  sight.
+- **The screen** is drawn every 16 ms, the band of rows written since the last frame, not
+  scanned out line by line as the card did.
+- **No network yet.** The LANCE is emulated and SunOS brings `le0` up, but no frames leave the
+  machine.
+
+## The page
+
+All in [SparcMachine.svelte](../../../apps/ties/src/lib/machines/SparcMachine.svelte) and
+[sparc-pointer.js](../../../apps/ties/src/lib/sparc-pointer.js) unless said; the settings are
+kept in the browser, and Preferences resets them.
+
+- **An absolute pointer on a relative mouse.** A Sun mouse only reports motion. With pointer lock
+  off, the page sends where the browser's cursor is and the worker moves the Sun mouse by the
+  difference, after first pushing the cursor into a corner to know where it starts. It finds the
+  cursor X draws by its picture, so once the Sun cursor is seen following, the browser's own is
+  hidden over the screen and there is one cursor. When a program moves the cursor itself, as
+  Open Look does onto a menu or a notice's default button, that jump is noticed and followed.
+  This needs X to move the cursor a pixel for a pixel, which `xset m 1 1` in `.xinitrc` gives.
+- **Pointer lock**, for relative motion as the mouse really was. **A click locks the pointer**
+  (on at first): a click on the screen locks it, and Escape lets it go.
+- **Escape.** The browser keeps Escape for ending pointer lock, and no page can stop it. **Escape
+  goes to the Sun too** (on at first) presses the Sun's Escape when a lock ends that way, so vi
+  and Emacs get theirs. Full screen in Chrome, Keyboard Lock gives the page Escape outright, and
+  holding it down lets go.
+- **The keyboard.** Keys go to the Type 5 while the screen has the focus, the pointer is locked,
+  or nothing else on the page is taking them. The key a Mac labels Delete goes out as the Sun's
+  Delete, the DEL SunOS erases with. **Option is the Sun's ◆ Meta** (on at first), so Emacs's M-x
+  is Option-x. The keys a host keyboard lacks (Stop, Again, Props, Undo, Front, Copy, Open,
+  Paste, Find, Cut, Help, Compose, the Metas, L1-A) are a row of buttons, and the whole Type 5 is
+  a panel, with Stop and the modifiers staying down until the next key, so Stop then A is L1-A.
+- **Screens anywhere.** Each screen can be above the toolbar, in its node in the outline, in a
+  tab of its own (to drag onto another monitor), or full screen. Full screen is the Sun's screen
+  and nothing else; with the pointer unlocked, the top edge brings the bar down. Each place has
+  its own pointer lock, full screen and keys.
+- **One desktop across two screens** (`runs.desktop`): with OpenWindows on both cgthrees, the
+  mouse is one pointer, off the right edge of one onto the next, as on a two-headed Sun.
+- **Looking inside.** The SunOS, Memory and Virtual memory nodes read the running kernel without
+  changing it: processes, load and memory as `ps` and `vmstat` would show them, code and words
+  through the MMU with `/vmunix`'s symbol names, each context's mappings. They read through the
+  page tables without setting the accessed or modified bits, so looking leaves no trace.
+- **Serial port A** is shown as a node; the workstation copies OpenWindows' and NeWS 1.1's server
+  errors to it.
+
+## Snapshots and recipes
+
+- **Resumed, not booted.** Almost every page starts from a snapshot, the machine's memory and
+  state saved at a desktop with a program up, in seconds instead of a boot and a login. A
+  snapshot records the sha1 of the disks it was made on, and the page refuses it on others.
+- **Recipes** ([RECIPES.md](RECIPES.md)) make the snapshots: typed commands, pointer moves and
+  waits for pictures on the screen, played on the emulator off the page, so every snapshot can be
+  made again after the disk changes (`sparc-snap.mjs rebuild --all`).
+- **Snapshots saved in the browser** are listed in the catalog tree under their entries.
+- **Found and worked around, not fixed:** just after a resume, OpenWindows on two screens drops
+  most of the first mouse motion; recipes send the pointer home twice.
+
+## The disk's setup
+
+New files and settings on the NeWS workstation's disk, made by
+[news-workstation/build.sh](news-workstation/build.sh). Nothing that came with SunOS or a
+program is changed here.
+
+- **`.xinitrc`**: `xset m 1 1` (no mouse acceleration, for the page's pointer), `tilejets.ps` (the
+  console jet and the shell jet side by side instead of on top of each other), and the root menu.
+- **The root menu** ([rootmenu.ps](news-workstation/rootmenu.ps)): new code. OpenWindows 3's
+  root menu is olwm's, and owm had only the hooks for one. `rootmenu.ps` reads olwm's own menu
+  file, `~/.openwin-menu`, in the server, and makes each menu a TNT pie menu.
+- **`.cshrc`**: the paths and every NeWS and OpenWindows variable (`OPENWINHOME`, `NEWSHOME`,
+  `NEWSSERVER`, `FONTPATH`, `DISPLAY` and the rest), so every program finds its server; the
+  server logs to `~/openwin.log` and `~/news11.log`, and to ttya.
+- **`/usr/local/bin`** launchers ([news-workstation/bin](news-workstation/bin)): `simcity`,
+  `simcity-x11`, `cam`, `nemacs`, `news11`, `psiber`, `openwin-olwm` and the rest, each starting
+  its program from the right directory with the right environment. `nemacs` runs NeMACS in a jet
+  under OpenWindows 3, where its NeWS 1.1 driver cannot load.
+- **`date`**: SunOS 4's `date` takes the tens digit of `%y` from the years since 1900, so 2026
+  comes out as `<6`. The wrapper in `/usr/local/bin` gives two digits; HyperLook's clock reads it.
+- **`README.txt`** in `/` and `~don`: how to start each window system and each program.
+- **NeMACS's library**, `maclib`, `ps` and the databases, installed where the binary looks.
+- **psterm's termcap** in `/etc/termcap`.
+- **FrameMaker 2.1's passwords** for this machine's host id, worked out by
+  [fmpasswd.py](news-workstation/fmpasswd.py) from how `maker2ol` checks them, since Frame gave
+  them out by phone.
+
+## Fixes and patches to the period software
+
+Bugs that were in the originals, fixed. Where a binary is patched, the original is kept beside it.
+
+- **SimCity for X11's sound server** (`res/sounddev`, DUX 1994). Its test for growing its μ-law
+  buffer is backwards, so the buffer is never made, and the first sound is written through a
+  null pointer. The server dies and SimCity never notices, because it sends without waiting for
+  an answer, so the game was silent. One instruction swapped (`build.sh sounddev`); DUX's is
+  `res/sounddev.dux`.
+- **HyperLook's year.** `SysDate` in HyperLook 1.5's `util.ps` adds 1900 to a two-digit year, so
+  after 1999 the date is a century off. The constant is 2000 now, in the compressed PostScript
+  (`build.sh`).
+- **owm and Motif** ([owm.ps](news-workstation/owm.ps)). Netscape 4.61's license and error
+  dialogs came up 1 by 1 pixel: owm resized a window it had not framed yet without sending the
+  ConfigureNotify Motif waits for, and took the 1 by 1 size hint Motif leaves behind. owm now
+  sends it and takes the bigger of the window's size and the hint. This also fixed Self's
+  windows, which came up 0 by 0.
+- **Rooms and windows in windows** ([vwm.ps](news-workstation/vwm.ps)): every map of a window
+  inside another window's canvas, such as Framed XCalc's, ended in an error in owm's event
+  manager. `vwm.ps` leaves those out of rooms.
+- **NeWS 1.1 on SunOS 4.1.4** ([news11-lib.py](news-workstation/news11-lib.py),
+  [news11-server.py](news-workstation/news11-server.py),
+  [news11-build.sh](news-workstation/news11-build.sh)). Six files of NeWS 1.1's PostScript
+  library were broken by 2011 edits; their RCS heads are put back. `UI.ps` learns the Type 4
+  keyboard. NeWS 1.1 had no cgthree driver, and 4.1.4's libpixrect hands it a short ops
+  vector, so the server is rebuilt on the machine from Sun's 1991 source with a cg3 driver. It
+  listens on port 2000, as OpenWindows does, so one `NEWSSERVER` reaches either.
+- **PSIBER on NeWS 1.1** ([psiber11.py](news-workstation/psiber11.py)): its font menus named
+  X11/NeWS's Folio faces, which NeWS 1.1 never had, so Times-Roman stands in; and it drew through
+  X11/NeWS's `setbackcolor`, which NeWS 1.1 lacks, so it masks the text color through the backing
+  canvas instead.
+- **NeMACS**: the `O_NDELAY` fix, in the NeMACS repository.
+
+Licenses, removed so the programs run on this machine. This is an archive for study.
+
+- **SimCity HyperLook Edition** and **Multi Player SimCity for X11 2.17**: `sim` is a patched
+  binary that needs no key (Tenox's); DUX's are kept as `sim.dux` and `res/sim.dux`.
+  `simcity-keygen`, built on the machine, makes keys for the later Unix versions.
+- **Virtuoso 1.0**: Tenox's patch, two branches changed so it skips its license server.
+
+## Kept as it was, though it looks like a hack
+
+- **SimCity's Talk line evaluates Tcl.** In SimCity for X11, Escape in the Talk entry evaluates
+  the line as Tcl in the game (`DoEvalMessage` in `whead.tcl`) and posts the result to every
+  player's Controls window. Any player can run anything, `exec` included, as `don` on the Sun.
+  DUX shipped it. In a machine sandboxed in a browser it is harmless, and it is how the sound bug
+  was found.
+
+## Not changed, known
+
+- `emacs.ps`, NeMACS's NeWS driver, is NeWS 1.1 only; under OpenWindows 3 NeMACS runs in a jet.
+  Don's TNT driver, `PieMenus/NeWS/tntmacs.ps`, is unfinished.
+- NeWS 1.1's log says `mimsy: unknown host` at startup, from Don's 1989 `lib/user.ps`.
