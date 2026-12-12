@@ -338,6 +338,37 @@ sees every cursor, and the Talk line is shared. The host can also send a player 
 "I quit!" does: the host's page has SimCity resign that player's windows and the room drops
 them.
 
+### The waiting room: tourists on DM (Don, 12 December 2026)
+
+DM let two people play Zork at once. Everyone else logged in anyway, chatted, waited, and
+watched the players with `:OS`. A shared link can be that: a **waiting room** of any size, and
+in it any number of **tables**, each a SimCityNet game with four seats.
+
+- **The waiting room needs no workstation.** It is a page: the chat, the tables with their
+  seats and who is in them, each table's projector picture and population, and a queue per
+  table. Thousands can sit in it; it costs the server a WebSocket each.
+- **Spying.** Pick a player at a table and watch their screen: their page sends a picture of
+  its screen every second or two, as the projector does, to the server, and watchers load the
+  latest. It is `:OS` for a SPARCstation, and like `:OS` it is open: everyone can be watched.
+  Their Talk line and SimCity's messages scroll beside the picture.
+- **One conversation.** The room's chat and each table's Talk line are bridged through the
+  control port (`DoSendMessage` to the players, SimCity's messages back out), so the people
+  waiting talk to the people playing, as DM's tourists did with `:SEND` and the players
+  answered.
+- **Taking a seat.** When a seat frees, the first in the queue is asked; saying yes resumes
+  the join snapshot and the table's SimCity opens on their screen. Someone who walks away from
+  a seat for a while is asked whether they are still playing, and resigned if not.
+- **Tables on the city's Sun.** A table's SimCity can run on a player's workstation, or on
+  [EmulatorCity's](EMULATOR-CITY.md) headless SPARCstation on the server, as DM ran Zork for
+  whoever was logged in. Then no player's tab holds the game, seats change hands without
+  handing the city on, and a table's city lives as long as the server keeps it.
+- **Bigger, slower tables.** Four is SimCityNet 1993's comfortable size, one SimCity drawing
+  every player's screens. Cozy games of eight or sixteen, slower, with more talk, votes and
+  negotiation, are what the other kind of table is for: Micropolis in WebAssembly, an engine in
+  every browser and one stream of commands between them, where the watchers run the city too
+  ([lockstep-multiplayer.md in MicropolisCore](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/lockstep-multiplayer.md)).
+  One waiting room holds both kinds.
+
 ### The projector: watching without a workstation
 
 The proposal's projector was a screen the whole room could see, showing maps and graphs so the
