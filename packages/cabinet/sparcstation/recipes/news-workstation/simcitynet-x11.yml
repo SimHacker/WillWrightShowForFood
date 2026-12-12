@@ -3,9 +3,8 @@ about: >
   SimCityNet for X11 under OpenWindows 3 with olwm, started on the display a while after the
   window system.
 include: [lib.yml]
-from: boot
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
-  - console-login: don
   - later: { delay: 200, command: "cd /home/SimCity-X11; ./SimCity > /tmp/sim.log 2>&1" }
   - openwin-olwm
   - mark: openwin

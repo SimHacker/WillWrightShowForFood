@@ -3,9 +3,8 @@ about: >
   HyperLook SimCity on the NeWS workstation's desktop, with the Welcome window and the scenario
   chooser up.
 include: [lib.yml]
-from: boot
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
-  - console-login: don
   - openwin
   - desktop-up
   - mark: desktop

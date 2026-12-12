@@ -4,6 +4,9 @@
 //   node scripts/sparc-snap.mjs latest                     the newest snapshot zips in ~/Downloads
 //   node scripts/sparc-snap.mjs show ZIP [--out DIR] [--seconds S] [--hd PATH] [--hd1 PATH]
 //   node scripts/sparc-snap.mjs install ZIP ID [--force]
+//   node scripts/sparc-snap.mjs publish ZIP|latest ID [--title T --description D] [--from ENTRY] [--path P]
+//                                  [--no-check] [--no-upload] [--deploy]
+//   node scripts/sparc-snap.mjs rebuild ID... | --all [--no-upload] [--deploy]
 //
 // ZIP is a download from the page's Snapshots panel (Save + Download, or Download), or a snapshot
 // sparc-prom.mjs --save wrote: the same files either way, the page's SNAPSHOT.yml with the name,
@@ -16,17 +19,37 @@
 //
 // install puts the machine snapshot in snaps/<system disk>/<ID>.zip, with its .sha1 sidecar,
 // the place a catalog entry's runs.snapshot names. It does not edit the catalog.
+//
+// publish puts a snapshot in the library and the cloud, a new one or a new version of one:
+// it checks the zip runs on the disks in the work directory (show, unless --no-check),
+// installs it, points catalog entry ID at it, and uploads it to the live site's packs
+// (sparc-packs-upload.sh), unless --no-upload. ZIP latest is the newest snapshot zip in
+// ~/Downloads, as the page's Snapshots node saves them (Save + Download, or Download). An entry
+// already in sparcstation/catalog.yml keeps everything but its snapshot; the page fetches the
+// new zip by its sha1, with no deploy. A new entry needs --title and --description, and takes
+// its runs, tags and guide from --from ENTRY, or from the entry the page saved the snapshot
+// on; its path is --path, or that entry's folder and ID. A new entry is in the catalog, which
+// the site is built from: --deploy commits catalog.yml, pushes, and deploys hyperties.
+//
+// rebuild plays the recipes (sparcstation/RECIPES.md) that save the snapshots named, and every
+// recipe that starts from one of them, base first, then publishes what they saved, each under
+// its catalog entry. --all rebuilds every recipe.
 
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { parse } from "yaml";
+import { parse, parseDocument } from "yaml";
 
 const W = process.env.SPARC_WORK ?? join(homedir(), "GroundUp/git/sparcstation");
-const PROM = join(dirname(fileURLToPath(import.meta.url)), "sparc-prom.mjs");
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PROM = join(HERE, "sparc-prom.mjs");
+const CABINET = dirname(HERE);
+const REPO = resolve(CABINET, "../..");
+const CATALOG = join(CABINET, "sparcstation/catalog.yml");
+const RECIPES = join(CABINET, "sparcstation/recipes");
 // sparc-prom.mjs counts emulated seconds in SPARCstation 1 cycles, 20 MHz, on either model.
 const HARNESS_HZ = 20_000_000;
 
@@ -35,7 +58,7 @@ const opt = (name, dflt) => {
 	const i = rest.indexOf(name);
 	return i >= 0 ? rest[i + 1] : dflt;
 };
-const VALUED = new Set(["--out", "--seconds", "--hd", "--hd1"]);
+const VALUED = new Set(["--out", "--seconds", "--hd", "--hd1", "--title", "--description", "--from", "--path"]);
 const positional = [];
 for (let i = 0; i < rest.length; i++) {
 	if (VALUED.has(rest[i])) i++;
@@ -113,44 +136,214 @@ function show(path) {
 	console.log(pngs.join("\n"));
 }
 
-function install(path, id) {
+/** @returns {{ dest: string, rel: string, sha: string }} */
+function install(path, id, force = rest.includes("--force")) {
 	if (!id || !/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new Error("install needs an ID, the catalog entry's id (lower case, digits, dashes)");
 	const snap = readSnap(path);
 	const disks = disksFor(snap);
 	const system = basename(disks[3], ".hd");
-	const dest = join(W, "snaps", system, `${id}.zip`);
-	if (existsSync(dest) && !rest.includes("--force")) throw new Error(`${dest} is there; --force replaces it`);
+	const rel = `snaps/${system}/${id}.zip`;
+	const dest = join(W, rel);
+	if (existsSync(dest) && !force) throw new Error(`${dest} is there; --force replaces it`);
 	mkdirSync(dirname(dest), { recursive: true });
 	copyFileSync(path, dest);
 	const sha = createHash("sha1").update(readFileSync(dest)).digest("hex");
 	writeFileSync(`${dest}.sha1`, `${sha}\n`);
-	console.log(`${dest}\n${sha}\nruns.snapshot: snaps/${system}/${id}.zip`);
+	console.log(`${dest}\n${sha}\nruns.snapshot: ${rel}`);
+	return { dest, rel, sha };
 }
 
-function latest() {
+/** The snapshot zips in ~/Downloads, newest first. */
+function downloads() {
 	const dir = join(homedir(), "Downloads");
-	const zips = readdirSync(dir)
+	return readdirSync(dir)
 		.filter((f) => f.endsWith(".zip"))
 		.map((f) => ({ f: join(dir, f), t: statSync(join(dir, f)).mtimeMs }))
 		.sort((a, b) => b.t - a.t)
-		.slice(0, 40);
-	for (const { f, t } of zips) {
-		let ok = false;
-		try {
-			ok = isSnapshot(f);
-		} catch {
-			// not a zip unzip can read
-		}
-		if (ok) console.log(`${new Date(t).toISOString()}  ${f}`);
-	}
+		.slice(0, 40)
+		.filter(({ f }) => {
+			try {
+				return isSnapshot(f);
+			} catch {
+				return false;
+			}
+		});
 }
+
+function latest() {
+	for (const { f, t } of downloads()) console.log(`${new Date(t).toISOString()}  ${f}`);
+}
+
+/** The catalog's style: one line each, `{ maps }` padded, `[sequences]` not. Prose is left alone. */
+const catalogText = (doc) =>
+	doc
+		.toString({ lineWidth: 0, flowCollectionPadding: true })
+		.split("\n")
+		.map((line) => (/^\s*(-\s+)?(title|description|about):/.test(line) ? line : line.replace(/\[ ([^[\]]*?) \]/g, "[$1]")))
+		.join("\n");
+/** The frame buffers an entry runs with, as a snapshot's slots list them. */
+const screensOf = (runs) => (Array.isArray(runs.screens) ? runs.screens : [runs.fb ?? "cgthree"]);
+
+/**
+ * Points catalog entry `id` at `rel`, making the entry if it is new; with `write` false, only
+ * throws if it could not.
+ * @returns {boolean} whether catalog.yml changed
+ */
+function catalogEntry(id, rel, snap, write = true) {
+	const doc = parseDocument(readFileSync(CATALOG, "utf8"));
+	const seq = doc.get("entries");
+	const at = seq.items.findIndex((n) => n.get("id") === id);
+	const slots = (snap.requires?.slots ?? []).filter(Boolean);
+	const fits = (runs, who) => {
+		if (screensOf(runs).join(",") !== slots.join(","))
+			throw new Error(`${who} runs on ${screensOf(runs).join(", ")}, and the snapshot was saved with ${slots.join(", ")}`);
+	};
+	if (at >= 0) {
+		const runs = seq.items[at].get("runs");
+		fits(runs.toJSON(), `entry ${id}`);
+		if (runs.get("snapshot") === rel) return false;
+		if (!write) return true;
+		runs.set("snapshot", rel);
+		writeFileSync(CATALOG, catalogText(doc));
+		console.log(`catalog: ${id} now resumes ${rel}`);
+		return true;
+	}
+	const fromId = opt("--from", snap.entry);
+	const title = opt("--title", null);
+	const description = opt("--description", null);
+	const fromAt = seq.items.findIndex((n) => n.get("id") === fromId);
+	const from = fromAt >= 0 ? seq.items[fromAt].toJSON() : null;
+	if (!from) throw new Error(`${id} is not in the catalog; a new entry takes its machine from --from ENTRY${fromId ? ` (there is no entry ${fromId})` : ""}`);
+	const path = opt("--path", `${from.path.split("/")[0]}/${id}`);
+	if (!title || !description) throw new Error(`${id} is not in the catalog; a new entry needs --title and --description (its path would be ${path}, its machine ${fromId}'s)`);
+	fits(from.runs, `entry ${fromId}`);
+	if (!write) return true;
+	const node = doc.createNode({ id, title, path, description, ...(from.guide ? { guide: from.guide } : {}), tags: from.tags, runs: { ...from.runs, snapshot: rel } });
+	for (const key of ["tags", "runs"]) node.get(key).flow = true;
+	seq.items.splice(fromAt + 1, 0, node);
+	writeFileSync(CATALOG, catalogText(doc));
+	console.log(`catalog: new entry ${id} at ${path}, after ${fromId}, resuming ${rel}`);
+	return true;
+}
+
+function upload(rels) {
+	if (!rels.length) return;
+	execFileSync("bash", [join(HERE, "sparc-packs-upload.sh"), ...rels], { stdio: "inherit" });
+}
+
+function deploy(ids) {
+	const git = (...a) => execFileSync("git", ["-C", REPO, ...a], { stdio: "inherit" });
+	git("add", CATALOG);
+	git("commit", "-m", `catalog: SPARCstation snapshot entries ${ids.join(", ")}`);
+	git("push");
+	execFileSync("bash", [join(REPO, "scripts/deploy-remote.sh"), "hyperties"], { stdio: "inherit" });
+}
+
+/** After the snapshots are in the work directory: the cloud, and the site if the catalog changed. */
+function finishPublishing(rels, ids, changed) {
+	if (rest.includes("--no-upload")) console.log(`not uploaded: ${rels.join(" ")}`);
+	else upload(rels);
+	if (!changed) return console.log("The catalog is as it was: the live site fetches the new zips by their sha1, no deploy needed.");
+	if (rest.includes("--deploy")) deploy(ids);
+	else console.log(`catalog.yml changed: commit it and deploy (bash scripts/deploy-remote.sh hyperties), or publish again with --deploy.`);
+}
+
+function publish(zipArg, id) {
+	const zip = zipArg === "latest" ? downloads()[0]?.f : zipArg;
+	if (!zip) throw new Error("no snapshot zip in ~/Downloads");
+	const snap = readSnap(zip);
+	catalogEntry(id, `snaps/${basename(disksFor(snap)[3], ".hd")}/${id}.zip`, snap, false);
+	console.log(`publishing ${zip} as ${id}`);
+	if (!rest.includes("--no-check")) show(zip);
+	const { rel } = install(zip, id, true);
+	const changed = catalogEntry(id, rel, snap);
+	finishPublishing([rel], [id], changed);
+}
+
+/** Every recipe: its file, the snapshots it saves, and the one it starts from. */
+function recipes() {
+	const { expandRecipe, parseRecipe } = RECIPE_LIB;
+	const out = [];
+	for (const dir of readdirSync(RECIPES)) {
+		const at = join(RECIPES, dir);
+		if (!statSync(at).isDirectory()) continue;
+		for (const f of readdirSync(at).filter((n) => n.endsWith(".yml"))) {
+			const file = join(at, f);
+			const raw = parse(readFileSync(file, "utf8"));
+			if (!raw?.recipe) continue;
+			const spec = parseRecipe(readFileSync(file, "utf8"));
+			const libs = (spec.include ?? []).map((i) => ({ recipe: i, steps: [], ...parse(readFileSync(resolve(at, i), "utf8")) }));
+			const saves = expandRecipe(spec, libs)
+				.filter((o) => o.op === "save")
+				.map((o) => o.name);
+			out.push({ file, name: spec.recipe, disk: dir, saves, base: typeof spec.from === "object" ? spec.from.snapshot : null });
+		}
+	}
+	return out;
+}
+
+async function rebuild(ids) {
+	RECIPE_LIB = await import("../dist/sparc/recipe.js");
+	const all = recipes();
+	const makes = (r) => r.saves.map((s) => `snaps/${r.disk}/${s}.zip`);
+	const want = new Set(rest.includes("--all") ? all : []);
+	for (const id of ids) {
+		const r = all.find((x) => x.saves.includes(id) || x.name === id);
+		if (!r) throw new Error(`no recipe saves ${id}`);
+		want.add(r);
+	}
+	for (let grew = true; grew; ) {
+		grew = false;
+		for (const r of all) {
+			if (want.has(r) || !r.base) continue;
+			if ([...want].some((w) => makes(w).includes(r.base))) {
+				want.add(r);
+				grew = true;
+			}
+		}
+	}
+	const order = [];
+	const visit = (r) => {
+		if (order.includes(r)) return;
+		const base = all.find((x) => want.has(x) && makes(x).includes(r.base));
+		if (base) visit(base);
+		order.push(r);
+	};
+	for (const r of want) visit(r);
+	console.log(`rebuilding ${order.map((r) => r.name).join(", ")}`);
+	const rels = [];
+	const changed = [];
+	for (const r of order) {
+		const out = join("/tmp/sparc-recipe", r.name);
+		console.log(`\n== ${r.name}`);
+		execFileSync("node", [join(HERE, "sparc-recipe.mjs"), r.file, "--out", out, "--quiet"], { stdio: ["ignore", "inherit", "inherit"] });
+		for (const s of r.saves) {
+			const zip = join(out, `${s}.zip`);
+			const { rel } = install(zip, s, true);
+			rels.push(rel);
+			try {
+				if (catalogEntry(s, rel, readSnap(zip))) changed.push(s);
+			} catch (e) {
+				console.log(`catalog: ${e.message}`);
+			}
+		}
+	}
+	finishPublishing(rels, changed, changed.length > 0);
+}
+let RECIPE_LIB = null;
 
 try {
 	if (cmd === "latest") latest();
 	else if (cmd === "show" && positional[0]) show(positional[0]);
 	else if (cmd === "install" && positional[0]) install(positional[0], positional[1]);
+	else if (cmd === "publish" && positional[1]) publish(positional[0], positional[1]);
+	else if (cmd === "rebuild" && (positional.length || rest.includes("--all"))) await rebuild(positional);
 	else {
-		process.stderr.write("usage: sparc-snap.mjs latest | show ZIP [--out DIR] [--seconds S] [--hd PATH] [--hd1 PATH] | install ZIP ID [--force]\n");
+		process.stderr.write(
+			"usage: sparc-snap.mjs latest | show ZIP [--out DIR] [--seconds S] [--hd PATH] [--hd1 PATH] | install ZIP ID [--force]\n" +
+				"       | publish ZIP|latest ID [--title T --description D] [--from ENTRY] [--path P] [--no-check] [--no-upload] [--deploy]\n" +
+				"       | rebuild ID... | --all [--no-upload] [--deploy]\n",
+		);
 		process.exit(2);
 	}
 } catch (e) {

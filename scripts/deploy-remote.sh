@@ -17,6 +17,8 @@ ZONE="${GCP_ZONE:-europe-west4-a}"
 INSTANCE="${GCP_INSTANCE:-ebike-safari-1}"
 REPO_DIR="${REPO_DIR:-/opt/WillWrightShowForFood}"
 REMOTE_SCRIPT="${REPO_DIR}/scripts/server-deploy.sh"
+# shellcheck source=gcloud-account.sh
+source "$(dirname "${BASH_SOURCE[0]}")/gcloud-account.sh"
 
 if [[ $# -eq 0 ]]; then
 	echo "Name an app. To see what exists:" >&2

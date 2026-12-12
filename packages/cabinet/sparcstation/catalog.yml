@@ -42,6 +42,13 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree] }
+  - id: news-workstation-console
+    title: SPARCstation SunOS 4.1.4 NeWS Workstation Console Instant
+    path: systems/news-workstation-console
+    description: "Don's NeWS workstation booted and logged in: SunOS 4.1.4 at don's shell prompt on the monochrome console, the bwtwo, with no window system running yet. openwin -dev /dev/cgthree0 starts OpenWindows 3 on the color screen, the cgthree, in a node of its own below; openwin starts it on the console. The snapshot the window systems' snapshots start from."
+    guide: packages/cabinet/guides/sparc-workbench.md
+    tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
+    runs: { system: newsws, screens: [bwtwo, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
   - id: simcitynet-x11
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: games/simcitynet-x11

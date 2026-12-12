@@ -6,18 +6,30 @@
 # copy, checked against their sha1, and only then renamed over it. A .sha1 sidecar is written
 # next to each file, locally and on the server, and the page keys its cache on it.
 #
-#   bash packages/cabinet/scripts/sparc-packs-upload.sh [workdir]
+#   bash packages/cabinet/scripts/sparc-packs-upload.sh [FILE...]
+#
+# With no FILE, everything the page needs: the PROMs, NVRAMs and disks below, and every snapshot
+# sparcstation/catalog.yml names. A FILE is a path in the work directory (SPARC_WORK,
+# ~/GroundUp/git/sparcstation), such as snaps/news-workstation/self-4.zip; sparc-snap.mjs
+# publish and rebuild send the snapshots they made this way.
 set -euo pipefail
 
-W="${1:-$HOME/GroundUp/git/sparcstation}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+W="${SPARC_WORK:-$HOME/GroundUp/git/sparcstation}"
+if [[ $# -eq 1 && -d "$1" ]]; then
+	W="$1"
+	shift
+fi
 PROJECT="${GCP_PROJECT:-ebike-safari}"
 ZONE="${GCP_ZONE:-europe-west4-a}"
 INSTANCE="${GCP_INSTANCE:-ebike-safari-1}"
 DEST=/data/releases/hyperties/packs/sparc
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+# shellcheck source=../../../scripts/gcloud-account.sh
+source "$HERE/../../../scripts/gcloud-account.sh"
 
-FILES=(
+BASE=(
 	roms/sun4_300/ss1v29.rom
 	roms/sun4_300/ss2-29.rom
 	roms/sbus/sunw,501-1415.bin
@@ -27,19 +39,25 @@ FILES=(
 	solaris21/nvram/sun4_60/timekpr
 	snaps/sunos413-openwin.zip
 	snaps/sunos413-shell.zip
-	snaps/sunos413-desktop.zip
-	snaps/openboot.zip
-	snaps/simcity-hyperlook.zip
-	snaps/news-workstation/news-workstation-snapshotted.zip
-	snaps/news-workstation/simcitynet-x11.zip
-	snaps/news-workstation/simcity-hyperlook.zip
-	snaps/news-workstation/self-4.zip
-	snaps/news-workstation/openboot.zip
 	disks/sunos413.hd
 	disks/news-workstation.hd
 	disks/news-workstation-src.hd
 	solaris21/disks/solaris21.hd
 )
+
+if [[ $# -gt 0 ]]; then
+	FILES=("$@")
+else
+	FILES=("${BASE[@]}")
+	# Every snapshot the catalog names that is in the work directory; one an entry names before
+	# it is made (a disabled entry's) is left out.
+	while IFS= read -r rel; do
+		[[ -f "$W/$rel" ]] && FILES+=("$rel")
+	done < <(cd "$HERE/.." && node -e '
+		const { parse } = require("yaml");
+		const c = parse(require("fs").readFileSync("sparcstation/catalog.yml", "utf8"));
+		for (const e of c.entries) if (e.runs?.snapshot) console.log(e.runs.snapshot);')
+fi
 
 remote() { gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="$1"; }
 

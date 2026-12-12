@@ -194,7 +194,10 @@ disks/news-workstation-src.hd --fb bwtwo,cgthree --kbd --keys-at 30 'b\r' --keys
 'don\r'`, then, by emulated second. The `b` at 30 was for the PROM's `>` prompt, where it waited
 while its self-test failed; it now passes, and the PROM boots by itself.
 
-All five are saved into `snaps/news-workstation/`.
+All five are saved into `snaps/news-workstation/`. They are made by recipes now
+([RECIPES.md](RECIPES.md)), with a sixth, `news-workstation-console.zip`, booted and don logged
+in on the console, which the desktops start from; `sparc-snap.mjs rebuild` and `publish` put
+them in the catalog and on the live site. What follows is how the first ones were made.
 
 - `news-workstation-snapshotted.zip`: at 165 `openwin -dev /dev/cgthree0`; the mouse to
   the corner at 380 (`--mouse-fast-at 380 -2000 -2000`), `--mouse-at 383 150 30`, a click at

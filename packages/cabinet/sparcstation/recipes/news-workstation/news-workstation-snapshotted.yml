@@ -3,10 +3,8 @@ about: >
   Logged in as don, OpenWindows 3 on the color screen, the pointer in the shell jet, X's mouse
   acceleration off. The catalog's systems/news-workstation-snapshotted.
 include: [lib.yml]
-from: boot
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
-  - console-login: don
-  - mark: logged-in
   - openwin
   - desktop-up
   - mark: openwin

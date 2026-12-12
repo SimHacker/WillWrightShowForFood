@@ -1,0 +1,14 @@
+recipe: news-workstation-console
+about: >
+  SunOS 4.1.4 booted from power on, don logged in on the console, the bwtwo, at the shell's
+  prompt, with no window system running and the cgthree idle. The catalog's
+  systems/news-workstation-console, and the snapshot the window systems' recipes start from.
+include: [lib.yml]
+from: boot
+steps:
+  - console-login: don
+  - wait: { stable: 2, screen: 1 }
+    note: the prompt and its cursor drawn
+  - mark: logged-in
+  - shot: console
+  - save: news-workstation-console
