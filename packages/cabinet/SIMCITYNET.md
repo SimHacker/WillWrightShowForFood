@@ -51,9 +51,8 @@ What is on the work disk now, and what is still missing
 | NeMACS | UniPress Emacs 2.20 with Don's NeWS driver; under OpenWindows 3 it runs as a terminal editor for now, and its NeWS windows are next ([NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md#order-of-work), item 9) |
 | HyperLook | [sparc-hyperlook.md](guides/sparc-hyperlook.md) |
 | PizzaTool | OpenWindows 3's demo, on the disk in `/usr/openwin/demo/pizzatool` (its man page is dated 8 March 1991) |
-| FrameMaker | 2.1.1, the NeWS version, with passwords for the emulated machines' host ids |
+| FrameMaker | 2.1.1 (August 1991), the NeWS version, with passwords for the emulated machines' host ids. It runs on OpenWindows 3 (Don tested it, 12 December 2026). It is built on The NeWS Toolkit and is the toolkit's showcase, and Stan Switzer wrote most of it (Don). It brings its own copy of the toolkit, `/home/framemaker/NeWS/tnt` (`init.ps` 23.57, 11 February 1991), and its own PostScript in `.fminit2.0/newslib`, mostly as tokenized `maker*.tok` files |
 | The boot PROM | Stop-A to the `ok` prompt, OpenBoot's Forth, the line that became Open Firmware ([sparc-openboot.md](guides/sparc-openboot.md)) |
-| PageMaker | Aldus never shipped it for Sun. Liken (Andataco, 1992) ran the Macintosh's on SunOS 4.1.1 and 4.1.2 with OpenWindows 2 or 3, according to its ad in *SunExpert*, June 1992. A copy of Liken would put a Mac emulator inside the emulated Sun; wanted |
 
 ## The intentions
 

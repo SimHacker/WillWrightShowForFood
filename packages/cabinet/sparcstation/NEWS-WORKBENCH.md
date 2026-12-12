@@ -947,7 +947,8 @@ and his PDP-7 Forth with its live demo.
    [SPARCSTATION.md](../SPARCSTATION.md) under the overlay and enable planes.
 9. **Next (Don, 12 December 2026): NeWS 1.1's programs on OpenWindows 3**, so the workstation is
    fit to show NeWS's own people (James Gosling, David Rosenthal, Mike Gallaher of UniPress
-   Emacs, Stan Switzer): NeMACS with its NeWS driver, in windows of its own, not as a terminal
+   Emacs, Stan Switzer, who wrote most of FrameMaker's NeWS version, which already runs here
+   and is The NeWS Toolkit's showcase): NeMACS with its NeWS driver, in windows of its own, not as a terminal
    editor in a jet or an xterm; PSIBER on the desktop, not only under news11; then HyperTIES's
    NeWS parts. Both programs fail on OpenWindows 3 the same two ways: they write into
    `systemdict`, and they are built on NeWS 1.1's lite toolkit, which OpenWindows 3 doesn't
