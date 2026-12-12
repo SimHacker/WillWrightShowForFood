@@ -83,6 +83,9 @@ resume the same snapshot, and each is `m`*m* to its owner's other machines and
 
 The adapter is also the network's router, `192.168.60.1`, to services that are not machines:
 a time server, tiny-tip, a telnet bridge to an operator's list of real hosts. Never an open relay.
+The same bridge reaches machines with no TCP of their own: a telnet to it from the Sun joins one
+of ITS's MTY terminal lines, so Don's PostScript terminal emulator on the NeWS workstation plays
+Zork on the cabinet's PDP-10 (Don, 12 December 2026; [NEWS-HACKERS.md](sparcstation/NEWS-HACKERS.md#on-the-network)).
 
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 

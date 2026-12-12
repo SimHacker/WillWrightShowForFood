@@ -983,8 +983,11 @@ and his PDP-7 Forth with its live demo.
    The version is the server's, as with NeWS 3.0, TNT 3.0 and X11 3.0. NeWS 1.1 and
    OpenWindows 2 have lite built in, so a program for all three begins the package only where
    `LiteWindow` is missing. Its lite files are OpenWindows 2's, from FrameMaker's copy of that
-   NeWS library. All of them load. Lite windows and menus can be created, painted and reshaped;
-   `map`, which forks the window's event manager, still hangs. Then, joining lite to
+   NeWS library. All of them load. Lite windows and menus can be created, painted and reshaped,
+   and a `LiteWindow` maps with its frame, controls and client painted: `forkeventmgr` blocked
+   the input queue and deadlocked, `EMgrEventLoop` looped on an operator, `HandleColormap` stored
+   into a read-only colormap, and the copied autoload stub for `showicon` loaded `icon.ps`
+   forever. The whole account, for NeWS people, is [NEWS-HACKERS.md](NEWS-HACKERS.md). Then, joining lite to
    OpenWindows 3's own services (Don, 12 December 2026):
    - **Selections**: OpenWindows 2's `selcompat.ps` connected lite programs to the new
      selection service. Brought up to OpenWindows 3's `selection.ps`, and through

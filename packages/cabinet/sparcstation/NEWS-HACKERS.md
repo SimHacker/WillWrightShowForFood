@@ -1,0 +1,206 @@
+# For NeWS hackers: the old programs on the last server
+
+This is for people who wrote NeWS, wrote for it, or used it every day: what we have done to run
+the old software again, how, and what is still broken. The machine is an emulated SPARCstation 2
+in a web page, running SunOS 4.1.4 with all three NeWS servers on its disk, the NeWS
+workstation of [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md). Everything here was found and checked on
+that machine, by scripts that type into it and read its screen and its serial port
+([RECIPES.md](RECIPES.md)).
+
+## The goal
+
+Run as much of the old NeWS software as we can, and run it well enough to use, not just to see
+start. And anything X11 the machine will run, beside it, under the same window manager.
+
+- **One best server.** OpenWindows 3.0's `xnews` (the SunOS 4.1.4 file, built 26 September
+  1991) is the newest server on SunOS 4 and runs X11 and NeWS side by side. The aim is to bring
+  NeWS 1.1 and OpenWindows 2 programs up on it, so one desktop holds PSIBER, NeMACS, HyperLook,
+  FrameMaker and SimCity together, cutting and pasting between them.
+- **The old servers stay.** NeWS 1.1 (`/usr/NeWS`, started by `news11`) and OpenWindows 2.0
+  (`/usr/openwin2`) stay on the disk, to play with and to demo what will not be ported, such as
+  GoodNeWS, and to check a port against the program on the server it was written for.
+- **Patch the toolkit, not the programs.** Don, 12 December 2026: "better to do it less
+  intrusively if possible, patching the toolkit for backwards compat over patching individual
+  apps." A program we do not control should load unchanged. What it needs from the server it was
+  written for comes from a compatibility layer loaded under it. Changing OpenWindows' own
+  services, TNT's event manager say, is for emergencies.
+- **Every fix written down.** What differs from the 1994 originals, and where to get the
+  original back, is in [UPCYCLING.md](UPCYCLING.md). The journal of how each was found is
+  [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md).
+
+## The three servers
+
+| Server | On the disk | State |
+|---|---|---|
+| NeWS 1.1 | `/usr/NeWS`, `news11` | Rebuilt on the machine from Sun's 1991 tree, with a cgthree driver NeWS 1.1 never had (its pixrect drivers stopped at the cg4, and 4.1.4's libpixrect hands it a short ops vector). Six `lib/NeWS` files that 2011 edits broke are back at their RCS heads; `UI.ps` knows the Type 4 keyboard. Listens on port 2000, as OpenWindows does, so one `NEWSSERVER` reaches either |
+| OpenWindows 2.0 | `/usr/openwin2` | The sun4 packages from the SunOS 4.1.1 CD. Not started yet |
+| OpenWindows 3.0 | `/usr/openwin` | Runs, on the bwtwo and on both cgthrees, with Don's Open Window Manager (`owm.ps`) framing the X windows with TNT tab windows |
+
+The server source stays private. The NeWS 1.1 server is built from it on a scratch disk that is
+thrown away, and only the binary reaches the published disk.
+
+## What runs where
+
+| Program | Server | State |
+|---|---|---|
+| HyperLook 1.5 runtime, SimCity HyperLook Edition | OpenWindows 3 | runs |
+| FrameMaker 2.1.1 for OPEN LOOK, the NeWS version | OpenWindows 3, TNT 3.0 | runs. Stan Switzer wrote most of it; it is the TNT showcase, with full keyboard navigation TNT 2.0 lacked |
+| Altsys Virtuoso 1.0 | OpenWindows 3 | runs |
+| TNT pie menus and tab windows 3.0.2, `owm.ps`, `vwm.ps` (rooms and the Virtual Universe) | OpenWindows 3 | run, with fixes below |
+| PSIBER, the CyberSpace Deck (`litecyber.ps`, March 1990) | NeWS 1.1 | loads and paints its deck in color on the cgthree; tracking is still to try by hand |
+| NeMACS, UniPress Emacs 2.20 with Don's `emacs.ps` | NeWS 1.1 | opens its own windows. Under OpenWindows 3 it runs in a jet as a terminal editor, for now |
+| GoodNeWS 1.2 | NeWS 1.1 | installed, C parts rebuilt for SPARC; does not run yet |
+| HyperNeWS 1.4, PdB 2.1.1 | OpenWindows 2 | installed, not tried |
+| X11: Multi Player SimCity 2.17, Self 4.0, Netscape 1.0 and 4.61, Mosaic 2.7b4, xcalc | OpenWindows 3 | run, under owm or olwm |
+
+## Lite on OpenWindows 3: a package
+
+PSIBER and NeMACS fail on OpenWindows 3 the same two ways: they are built on the lite toolkit
+(`DefaultWindow`, `LiteWindow`, `LiteMenu`, `getclick`, `forkeventmgr`), which OpenWindows 3
+dropped, and they write into `systemdict`, which OpenWindows 3 makes read-only (`systemdict
+readonly` is the last line of its `init.ps`). OpenWindows 2 still had lite; FrameMaker 2.1.1
+carries a copy of that NeWS library in `/home/framemaker/NeWS` (its `init.ps` is 23.15,
+91/02/11), and those are the lite files we use.
+
+[Lite.ps.3.0](news-workstation/Lite.ps.3.0) puts them in an OpenWindows 3 package:
+
+```postscript
+/Lite 3 0 findpackage beginpackage
+```
+
+The version is the server's, as with `NeWS 3 0`, `TNT 3 0` and `X11 3 0` in
+`/usr/openwin/share/etc/NeWS/packages`. A program meant for every server begins it only where
+lite is missing:
+
+```postscript
+/LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage } ifelse
+```
+
+How it is put together:
+
+- **A systemdict of its own.** The package dictionary starts as a copy of `systemdict` and of
+  the `NeWS 3 0` package, and defines `/systemdict` as itself. Code that does `systemdict begin`
+  and `def`s, as PSIBER and SoftTTY do, writes into the package instead of failing. The
+  per-session entries (`userdict`, `errordict`, `statusdict`, `$error`, and the session's
+  `userdict` keys) are left out of the copy, so each session still sees its own.
+- **Everything before `definepackage`.** `definepackage` makes the dictionary read-only, so the
+  lite files are run inside the `/Lite 3000 dict dup begin ... end definepackage` bracket, as
+  TNT's own package file does with its `init.ps`.
+- **A loader with a log.** `findpackage` loads the file in a bare process with no `userdict`
+  and no output. Each file is run through `LiteTry`, which writes `ok` or the error, with the
+  operand and execution stacks, to `/tmp/Lite.log`.
+- **util.ps's missing half.** OpenWindows 3's `util.ps` is half the size of OpenWindows 2's (23
+  KB to 48) and lacks about fifty of its procedures, among them `forkeventmgr`, `eventmgrinterest`,
+  `getclick`, `getrect`, `getanimated`, `interactivemove`, `fillcanvas`, `strokecanvas` and
+  `setshade`. OpenWindows 2's `util.ps` is run into a scratch dictionary, and only the names
+  OpenWindows 3 does not already have are kept.
+
+What OpenWindows 3 broke, found one at a time on the machine:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `typecheck` loading `util.ps` | its `nullprocess` and `nullevent` lines (`/TimeStamp 0 put` into an event) | the two lines left out when `util.ps` is installed |
+| `killprocess` at load | the `SLEEPSLOP` calibration, `100 {0 reallysleep} timefor` | a constant |
+| `map` of a lite window hangs the client | `forkeventmgr` does `null blockinputqueue`, forks, and pauses; on OpenWindows 3 the child, expressing its interests, waits on the queue its parent blocked | fork as OpenWindows 3's `ClassEventMgr` does, with no block |
+| the event manager dies on its first event, `typecheck` in `loop` | `EMgrEventLoop` is `/awaitevent load loop`, an operator, and OpenWindows 3's `loop` wants a procedure | `{ awaitevent } loop` |
+| `invalidaccess` in `put` on every EnterEvent | `HandleColormap` stores `/Installed true` in the frame's colormap, read-only on OpenWindows 3 | `installcolormap`, only if it is not installed; olwm and owm look after the default |
+| the frame paints its label and stops; the server is busy forever | the stub that autoloads `showicon`, copied into the package, finds itself again after loading `icon.ps`, and loads it again | the copy of an autoload stub fetches the name from the stub's own dictionary at each call |
+| an error in a callback or a paint goes unseen | lite paints in a forked process, and the event manager's errors kill it quietly | the event manager keeps running through callback errors, and `CallPaintProcs` is wrapped; both log to `/tmp/Lite.log` with `ErrorDetailLevel 2` |
+
+With those, a `LiteWindow` comes up on OpenWindows 3 with its frame, label, close and stretch
+controls, focus lines and a client that paints, and a `DefaultMenu` can be made
+([probe-ow3-lite.yml](recipes/news-workstation/probe-ow3-lite.yml)):
+
+![A LiteWindow on OpenWindows 3](news-workstation-lite-ow3.png)
+
+The console warns, as lite loads, that a class's instance variable "may not be initialized to a
+writable version of a compound object". OpenWindows 3's `classend` shares an instance
+variable's initial array or dictionary among all instances, where OpenWindows 2 gave each its own
+copy. It only warns, but two lite windows can then share one list; those values belong in each
+class's `NewInit`.
+
+### Next for lite: joined to OpenWindows 3's services
+
+- **Tracking the mouse.** `getclick`, `getrect`, `getanimated` and `interactivemove` run their
+  own event loops. Don took the uses of `getanimated` out of HyperNeWS 1.5 when he moved
+  it onto TNT for HyperLook, but we do not control all the code, so the package gets replacements with the same
+  interfaces, built on `track.ps` (`ClassTrackInterest`) and `fullscreen.ps`, that service
+  events and pause the way TNT's own tracking does. SoftTTY's `reshapefromuser` is the first
+  caller.
+- **Selections.** OpenWindows 2's `selcompat.ps` joined lite programs to the selection service.
+  Brought up to OpenWindows 3's `selection.ps`, and through `Xselection.ps` to X11's, NeMACS and
+  PSIBER cut and paste with xterm, FrameMaker and the TNT programs.
+- **Keys and focus.** `kbdcompat.ps` did the same for the keyboard; OpenWindows 3's `keysint.ps`,
+  `keyboard.ps` and `focus.ps` give lite windows function keys and the same focus rules as the
+  rest.
+- **Frames and menus.** Lite windows draw their own frames. They could take owm's tabbed frames
+  and TNT pie menus, the way Don subclassed and mixed into TNT's classes for tab windows and
+  pie menus, so a lite program looks like the rest of the desktop.
+- **Help, damage, defaults**: the Help key, repainting, the user's colors and fonts.
+- **Installed for real.** `build.sh` puts `Lite.ps.3.0` in `NeWS/packages` and the lite files in
+  `NeWS/lite`; today the probe types them in.
+
+Then the programs: NeMACS's `emacs.ps` (and NeMACS can be patched and rebuilt too), PSIBER's
+`litecyber.ps`, SoftTTY, and the rest of the NeWS tape.
+
+## psh, then and now
+
+Old scripts are run with `psh`, and the two psh's differ. NeWS 1.1's (`clientsrc/client/psh.c`,
+9.7 of 88/02/10) takes one file, pastes up to nine more arguments into its text where it says
+`$1` to `$9`, turns a `#` at the very start into `%` so a `#!` line is a comment, and sends
+` quit ` at the end. OpenWindows 3's (24,576 bytes, 26 September 1991) sends any number of files
+and stdin in order over one connection, has `-i` (which sends `$PSHRC`, `~/.pshrc` or
+`$OPENWINHOME/lib/pshrc` first), `-s string` and `-display`, and, its man page says, "no
+mechanism for passing command line arguments to the script itself".
+
+The server gives no hook: each connection's process runs `clearpackagestack` and then executes
+what the client sends (`listener.ps`). So the prelude goes in from the client. For scripts that
+take no arguments, `psh begin.ps old.ps` already works. For the rest, a `psh11` built on the
+machine from the 1.1 source, linked with OpenWindows 3's `libcps`, keeping 1.1's `$1`
+substitution and sending the Lite prelude first, runs NeWS 1.1 scripts unchanged.
+
+## The rest of the desktop
+
+Fixes and additions for OpenWindows 3, each in [UPCYCLING.md](UPCYCLING.md):
+
+- **owm.ps** (1.15, 11 October 1991): Motif dialogs came up 1 by 1, because owm resized a
+  window it had not framed without the ConfigureNotify Motif waits for, and took the 1 by 1
+  size hint Motif leaves behind; Self's windows, hinting 0 by 0, came up 2 by 2. `AutoSticky`,
+  which only `vwm.ps` set, stopped owm on any X window with a `WM_CLASS`. The easter egg from the
+  earlier owm is back as Framed XCalc: every button of an xcalc in a TNT frame of its own.
+- **vwm.ps** (Sun's Virtual Window Manager Prototype, 1.9): rooms and the Virtual Universe
+  panner beside owm, after three fixes (a defaults dictionary left on the stack, a window
+  object nobody held, and room button clicks that went to TNT's `GlobalEventMgr`).
+- **rootmenu.ps**, new: olwm's own menu file, `~/.openwin-menu`, read in the server and made
+  into TNT pie menus, with olwm's keywords as procedures.
+- **forkunix** defined again over `runprogram` (OpenWindows 3 has no `compat.ps`).
+  OpenWindows 3's `sleep` takes `[seconds microseconds]`; NeWS 1's took minutes.
+- **HyperLook 1.5** counts two-digit years from 2000; SunOS 4's `date` printed 2026 as `<6`.
+
+## On the network
+
+The emulated LANCE has no wire yet; the design is [VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md).
+Once it carries frames, NeWS's own socket files work as they did: `(%socketcPORT.HOST) (r) file`
+connects from the server, and `(%socketlPORT)` listens. X11 programs reach other players'
+screens, as SimCity's Add Player... does (SimCityNet, [SIMCITYNET.md](../SIMCITYNET.md)).
+
+Don, 12 December 2026: "love to telnet out with the postscript terminal emulator to the pdp-10
+and play zork in it." The terminal is SoftTTY (`PieMenus/NeWS/telterm.ps`), Don's 1987
+PostScript terminal emulator for Wedge Computer: a `TTY` subclass of lite's `DefaultWindow`,
+whose `telnet` opens `(%socketc23.)` plus the host name from inside the server, with no Unix
+process at all (the file has it at port 25 now; 23 is telnet). It needs the Lite package and
+the tracking replacements for its `reshapefromuser`. The PDP-10 is the cabinet's KA10 running
+ITS, in the same browser or another player's, with Zork. ITS's own TCP needs the IMP, the
+biggest piece and not built; the planned way in is shorter: the cabinet's router (`192.168.60.1`)
+will answer telnet from the Sun and join the connection to one of ITS's MTY terminal lines, the
+first network step in [PDP10.md](../PDP10.md#one-its-for-everyone-the-server-and-its-backplane).
+ITS sees a terminal, SoftTTY sees a socket, and Zork sees a player.
+
+## Who this is for
+
+The people who made NeWS and its programs, so the workstation is fit to show them: James
+Gosling, David Rosenthal, Mike Gallaher of UniPress Emacs, Stan Switzer, and everyone who wrote
+for the NeWS tape. If you wrote something that ran on NeWS and it is not here, or you know why
+something here is broken, Don would like to hear from you.
+
+↑ [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md) · [UPCYCLING.md](UPCYCLING.md) · [SPARCSTATION.md](../SPARCSTATION.md)

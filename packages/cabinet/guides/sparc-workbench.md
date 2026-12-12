@@ -81,6 +81,21 @@ HyperLook's runtime has been changed to count those two digits from 2000.
 | `psiber/`, `news-tape/`, `ties/` | PSIBER, the NeWS tape Don kept at UMD, HyperTIES |
 | `simcity/` | X11 SimCity 2.11 and 2.17, the HyperLook SimCity distribution, `keygen/keygen.c` |
 
+## Old NeWS programs on the newest server
+
+The goal is to run as much of the old NeWS software as possible, well enough to use, together
+with anything X11 the machine will run. OpenWindows 3 is the one server everything should run
+on: NeWS 1.1 and OpenWindows 2 programs are brought up on it with compatibility layers under
+them, the toolkit patched rather than each program. NeWS 1.1 and OpenWindows 2 stay on the disk
+for what will not be ported, GoodNeWS among them.
+
+The first layer is lite, the toolkit PSIBER, NeMACS's `emacs.ps` and SoftTTY are built on,
+which OpenWindows 3 dropped. It is now an OpenWindows 3 package, begun with
+`/Lite 3 0 findpackage beginpackage`, and a lite window comes up on OpenWindows 3 with its frame,
+controls and paint. It is not on the published disk yet. What was changed and why, the fixes,
+the psh differences and what comes next are in
+[NEWS-HACKERS.md](../sparcstation/NEWS-HACKERS.md), written for people who know NeWS.
+
 ## Not working yet
 
 - **NeWS 1.1, GoodNeWS.** The NeWS 1.1 server loads its PostScript but does not draw on the
