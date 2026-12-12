@@ -458,6 +458,27 @@ everyone. So leaving has to be handled before the connection breaks:
   browser. If SimCity exits, or the host reloads, the page resumes the host snapshot, loads the
   city (`sim LoadCity`) and adds back the players still in the room.
 
+### A new table from here and now (Don, 12 December 2026)
+
+When a table is full and the room is crowded, anyone in it can **open a new table from here**:
+the city as it is this moment, branched, like a grocery store opening another checkout line.
+Whoever opened it and the next in the queue take its seats, and anyone can walk over to watch.
+
+- **For SimCityNet 1993**, the branch is a save: the host's page saves the city through the
+  control port (`sim SaveCityAs`, as the autosave does), and the new table's SimCity starts from
+  it, on the first new player's workstation or on the city's Sun. The two cities share their
+  past and go their own ways from that month.
+- **For lockstep Micropolis** it costs nothing: a checkpoint at a tick and a new stream from it,
+  and a branch can start from any earlier checkpoint as easily as from now.
+- **Each table knows where it came from**: its parent table, the city date it branched at, and
+  the save's sha1, kept by the room's server. On the floor a new table stands beside its
+  parent, with a line between them, so the room shows its family tree of cities.
+
+Storing every city's history and branches in a git repository, a commit per save and a branch
+per table, has been the plan all along (MicropolisCore's
+[command-timeline-git-branches.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/command-timeline-git-branches.md));
+the lineage the server keeps is the first step toward it.
+
 ### A reload keeps your seat (Don, 12 December 2026)
 
 Could packets wait for a reloaded page, as TCP waits out a network that drops for a moment? For
