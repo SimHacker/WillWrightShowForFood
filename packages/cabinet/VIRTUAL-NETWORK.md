@@ -142,6 +142,34 @@ brings back the snapshot, and the host's city is saved in the page, not only on 
 disk. Firewalls and passwords can come later, as a room setting, if open rooms on the floor
 need them.
 
+### The meta game
+
+A room of trusting machines is a game of its own, a distributed Core War (Dewdney's, in
+Scientific American, May 1984) played with the real tools of the time: `rsh`, `xhost`,
+`/dev/audio`, windows opened on someone else's screen. It is also the network as it was. A TIP
+asked nobody for a password until the TACs got logins in the 1980s; Americans came across the
+ARPANET to play MUD at Essex; ITS let tourists log in and watch the hackers work. A room can be
+set in that time on purpose, with its etiquette and its pranks, and its history: the worm of
+November 1988 went through exactly this kind of trust between Suns and VAXen, and a sealed room
+could show how, on machines where nothing real is at stake.
+
+### Tightening it, for production work
+
+A room's trust is a setting the host picks at the door, and the floor shows it on the table:
+
+- **Lab, 1993**: wide open, as above. The default for play.
+- **Campus**: each player's machines trust only their own fleet. Root has a password,
+  `/etc/hosts.equiv` and `/.rhosts` are empty, and `xhost` lists only the room's host, so
+  SimCity can open its windows and nothing else can.
+- **Production**: as campus, and the switch passes only what the room needs between players:
+  X from the host to each player's display, and the sound server's connections. Logins and
+  everything else across players are dropped.
+
+The rules that count live in the switch and the room's router, which are the page's and the
+server's and outside every guest, so nothing a player does inside a machine can loosen them. The
+settings in the guests (passwords, `hosts.equiv`, `xhost`) are a build step for each level, and
+they make a tight room behave correctly, rather than make it safe.
+
 What does need limits is what reaches the real world, all of it outside the guests:
 
 - **The adapter's services at `.1`** reach only what the operator lists, and never relay to the
