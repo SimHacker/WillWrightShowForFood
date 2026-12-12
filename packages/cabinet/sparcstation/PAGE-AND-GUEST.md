@@ -44,6 +44,17 @@ channels can be TCP connections instead ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK
 server's own port, and SimCity's `ListenTo` port, which 2.17 already has. The drivers on the
 page don't change.
 
+**The page on the network (Don, 12 December 2026).** Then the page gets an address of its own
+on the guests' network and runs services there, and a guest reaches them with its own way of
+opening a connection. In NeWS that is the `file` operator: `(%socketcPORT.HOST) (rw) file`
+connects, and `(%socketlPORT) (r) file` listens (the NeWS 2.1 Programmer's Guide; PSIBER's
+`distill.ps` sends its output to `(%socketc2000.tumtum.cs.umd.edu)`, or to `/dev/ttyb`). So a
+NeWS program can `run` PostScript served by the page, read the page's replies, or listen for
+the page to connect, with nothing typed in. That ends typing files into the console through a
+heredoc, which a SunOS terminal line limits to 256 characters. The probes do it that way
+today (`probe-ow3-lite.yml` types `lite-ow3.ps` in). SimCity's Tcl has `connect` for the same,
+and a shell has `rsh` and `ftp`.
+
 **The same on the Apple II.** Its BASIC and Forth talk to cards in slots: `PR#4` sends `PRINT`
 to slot 4 and `IN#4` reads from it, as DOS 3.3 takes commands after `CHR$(4)`. The Forth disk
 already runs its terminal on a 2651 serial card in slot 4, which the page reaches with
