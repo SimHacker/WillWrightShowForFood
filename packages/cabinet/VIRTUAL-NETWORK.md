@@ -538,6 +538,15 @@ per table, has been the plan all along (MicropolisCore's
 [command-timeline-git-branches.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/command-timeline-git-branches.md));
 the lineage the server keeps is the first step toward it.
 
+**Tournaments** are many branches at once: a bunch of tables branched from one save point,
+competing on a goal, a rubric or a scenario (a scenario's own win rule, weighted measures from
+the evaluation, or judges who are people or Soul City characters). For SimCityNet 1993 each
+table loads the same save, and the judge reads every city's measures through the control port
+at the deadline. On lockstep Micropolis every entry is a command log from the shared
+checkpoint, so the server scores a replay, and the winner can start the next round. The design
+is in MicropolisCore's
+[lockstep-multiplayer.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/lockstep-multiplayer.md#tournaments-don-12-december-2026).
+
 ### A reload keeps your seat (Don, 12 December 2026)
 
 Could packets wait for a reloaded page, as TCP waits out a network that drops for a moment? For
