@@ -32,6 +32,38 @@ used only for maps) costs nothing but its emulation.
 - **On another computer**, through the room: the projector's pictures, cropped, or a WebRTC
   video track of the view.
 
+## Clipped to a window's shape (Don, 12 December 2026)
+
+A crop is a rectangle; NeWS windows need not be. A NeWS canvas takes the shape of a path with
+`reshapecanvas` (`eoreshapecanvas` for even-odd): Don's round pie menus (`PieMenus/Misc/pie.ps`,
+`c reshapecanvas`), the eyes, HyperLook's lava lamp and pizza tool. (`clipcanvas` is the other
+one, the clip for drawing inside a canvas, as in `damagepath clipcanvas` while repainting; it
+says nothing about the window's outline.) A view of such a window can be clipped to that
+outline, so on the web page the lava lamp is a lava lamp, with the page behind it, and text can
+wrap around it with CSS `shape-outside`.
+
+What the page needs is each shaped window's outline, where it is on the screen, and whether it
+is showing, and the guest knows all three. Two ways to ask it:
+
+- **The X server.** In OpenWindows 3, NeWS canvases are also X windows. If `xnews` has the
+  SHAPE extension (`xdpyinfo` will say), a small X client on the guest asks for each top-level
+  window's geometry and shape rectangles and sends them out when they change. That sees every
+  shaped window, NeWS or X (`oclock`, `xeyes`), however its code was written.
+- **NeWS itself.** Define `reshapecanvas` and `eoreshapecanvas` again, early (in `.user.ps`),
+  as procedures that note the canvas and its path (flattened, `pathforall`) and then do the
+  original. Code loaded after that and `bind`s itself (HyperLook, its stacks) binds to the new
+  procedures, since `bind` replaces only names that are operators; code bound before them
+  (NeWS's own start-up) is missed. A NeWS process then reports the noted canvases' places
+  (`getcanvaslocation`, up the parents) and whether they are mapped, a few times a second.
+
+Either way the outlines leave the guest over the cabinet's network
+([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)), a connection to the adapter at `192.168.60.1`, so
+this waits for the LANCE to carry traffic. The page draws the view through the outline (a canvas
+clip, or CSS `clip-path` with the polygon) and keeps it in step as the window moves. A view
+shows what is on the screen within the outline, including anything covering the window, so a
+window meant to be shown off sits on top, or alone on a screen nobody looks at, as the map
+advisor's maps do.
+
 ## The map advisor
 
 A player's second screen (`player1:0.1`, or the host's `:0.1`) holds six Overall Map windows
