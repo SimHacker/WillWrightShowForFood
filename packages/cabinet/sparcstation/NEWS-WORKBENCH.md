@@ -660,6 +660,18 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   are. X11 SimCity 2.17 (`/home/SimCity-X11`, `simcity-x11 &`): a window's "Add Player..."
   takes an X display, `:0` for a second player on this screen, `host:0` for another machine
   once the emulator has a network. `simcity-keygen` makes new keys.
+- Done on the work disk (12 December 2026): SimCity for X11 plays its sounds. It was silent
+  because its sound server, `res/sounddev`, died on the first sound. Found by running the
+  server under `trace` and reading its `core` with `adb`. It opens `/dev/audio`, does
+  `AUDIO_GETINFO` twice, and segfaults at 0x4e58 storing a μ-law byte through a null
+  pointer. The server mixes into a 16-bit buffer and converts that into a second, μ-law
+  buffer for the Am79C30, and its test for growing the second one is backwards (`cmp n, size;
+  bge`), so that buffer is never made. SimCity sends with `send -quick`, which waits for no
+  answer, so nothing reported the dead server: `winfo interps` still listed `Sound` until the
+  first sound. `build.sh sounddev` turns the compare round at 0x4de0 (`cmp size, n`, as the
+  mix buffer's test at 0x4bc8 has it) and keeps DUX's binary as `res/sounddev.dux`. Checked:
+  `UIMakeSound fancy Computer`, typed on the Talk line and evaluated with Escape, plays 21,689
+  samples from the rebuilt `simcitynet-x11.zip`.
 - Done on the work disk: `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands
   where the browser's is (the snapshots made before it type it into the upper jet).
 - Done on the work disk: server errors in `~/openwin.log` and `~/news11.log`, copied to ttya,

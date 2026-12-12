@@ -21,7 +21,9 @@
 #   build.sh news11    onto the system work image again: what NeWS 1.1 loads from ~/.NeWS,
 #                      PSIBER and the tab windows, and the news11 and psiber launchers
 #   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases, and
-#                      emacs.ps (system runs home, apps, news11 and nemacs)
+#                      emacs.ps
+#   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
+#                      (system runs home, apps, news11, nemacs and sounddev)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -145,6 +147,31 @@ nemacs() {
 	$U check "$SYS"
 }
 
+# SimCity for X11's sound server for /dev/audio, res/sounddev, mixes into 16-bit samples and, for
+# a device that takes only μ-law, as the SPARCstation's Am79C30 does, converts the mix into a
+# second buffer. Its test for growing that buffer is backwards (cmp n, size; bge: grow only when
+# it is already big enough), so the buffer is never made and the first sound is written through
+# a null pointer at 0x4e58. The server dies there, and nobody hears it go: SimCity's
+# send -quick waits for no answer. One instruction, at 0x4de0, the operands the other way round,
+# as the mix buffer's own test at 0x4bc8 has them. DUX's binary is res/sounddev.dux.
+sounddev() {
+	local R=/home/SimCity-X11/res
+	$U get "$SYS" "$R/sounddev.dux" "$T/sounddev.dux" 2>/dev/null || $U get "$SYS" "$R/sounddev" "$T/sounddev.dux"
+	python3 - "$T/sounddev.dux" "$T/sounddev" <<'EOF'
+import sys
+d = bytearray(open(sys.argv[1], "rb").read())
+at = 0x4de0 - 0x2000
+assert d[at:at + 8] == bytes.fromhex("80a480081680000f"), "sounddev: cmp %l2, %o0; bge is not at 0x4de0"
+d[at:at + 4] = bytes.fromhex("80a20012")
+open(sys.argv[2], "wb").write(d)
+EOF
+	$U rm "$SYS" "$R/sounddev" 2>/dev/null || true
+	$U rm "$SYS" "$R/sounddev.dux" 2>/dev/null || true
+	$U put "$SYS" "$T/sounddev.dux" "$R/sounddev.dux" --gid 10 --mode 755
+	$U put "$SYS" "$T/sounddev" "$R/sounddev" --gid 10 --mode 755
+	$U check "$SYS"
+}
+
 # Applications from Tenox's SunOS 4.1.4 image for QEMU (virtuallyfun.com, 18 November 2026):
 # sunos414-lemu.tar.lz from files.42718.net/mirror/tenox/os/sunos/Virtual/qemu/SunOS414, its
 # sunos414.qcow2 made raw with qcow2raw.py into $W/dl/lemu/lemu.hd, which is only read. Also onto
@@ -227,6 +254,7 @@ system() {
 
 	news11
 	nemacs
+	sounddev
 
 	pack "$G/hyperlook/hypernews-1.4/HyperNeWS1.4" "$T/hypernews.tar"
 	install_tar "$SYS" "$T/hypernews.tar" /usr/local/hypernews 0 10
@@ -380,6 +408,6 @@ finish() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev" >&2; exit 2 ;;
 esac
