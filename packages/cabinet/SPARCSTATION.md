@@ -38,8 +38,9 @@ read through a file descriptor. Writes to the disk stay in memory unless `--hd-w
 - **`am7990.ts`**: the LANCE, with its rings in memory through DVMA. `Sun4c.plug` connects the
   frames it sends to the cabinet's adapter ([`src/net/adapter.ts`](src/net/adapter.ts),
   [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)), and `receiveFrame` hands it frames back once they
-  have crossed the wire at 10 Mbit/s. So far the adapter is only the router at `192.168.60.1`,
-  answering ARP and ping.
+  have crossed the wire at 10 Mbit/s. The adapter is the router at `192.168.60.1` and a 1:1 NAT
+  to the switch ([`src/net/switch.ts`](src/net/switch.ts)), which routes between machines in the
+  browser; two SPARCstations reach each other and `ping m1`.
 - **`sbus.ts`** and **`bwtwo.ts`**: the three SBus slots at `0x0a000000` in type 1 space (an
   empty one times out) and the bwtwo, after MAME's `bwtwo.cpp`: its FCode PROM (`525-1081-01`,
   from MAME's `bwtwo.zip` in the work directory), 1 MB of video memory, and the video control

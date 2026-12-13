@@ -206,8 +206,8 @@ What does need limits is what reaches the real world, all of it outside the gues
 
 1. The LANCE's transmit and receive connected through the worker to the page's adapter.
    Built (13 December 2026). See *The first ping*, below.
-2. The adapter and the switch: two machines in one tab, `ping m1`, then two tabs as two
-   players, `ping player1`.
+2. The adapter and the switch: two machines in one tab, `ping m1` (built, 13 December 2026;
+   see *The switch, and two machines*), then two tabs as two players, `ping player1`.
 3. On the disk: `/etc/hosts` as above, the default route, the room's trust (above), and a way
    for the second cabinet to allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
@@ -245,8 +245,33 @@ already brings `le0` up as `192.168.60.2`):
     ? (192.168.60.1) at 2:60:0:0:0:1
 
 The rings carry real traffic both ways. `netstat -i` counted 9 frames out and 5 in: the guest
-also sends things nobody answers yet, which the adapter drops. Next, the switch, and the
-adapter answering for the fleet's addresses.
+also sends things nobody answers yet, which the adapter drops.
+
+### The switch, and two machines (13 December 2026)
+
+The adapter is now the full per-machine router and 1:1 NAT, not only the loopback to `.1`:
+
+- **Proxy ARP** for any address the switch can reach, answered with the made-up `2:60:0:0:1`.
+- **Out**, a packet for another machine has its source rewritten from the guest's `.2` to this
+  machine's fleet address (`192.168.60.(10 + m)`) and is handed to the switch, stripped of its
+  Ethernet header. **In**, the destination is rewritten back to `.2` and wrapped in a frame for
+  the guest. The IP header checksum is recomputed and TCP's and UDP's are repaired incrementally
+  (RFC 1624), so SimCity's TCP crosses, not only ICMP.
+
+The **switch** ([`src/net/switch.ts`](src/net/switch.ts)) routes IP packets between machines by
+destination address. Its routing core is pure and unit-tested with two adapters pinging each
+other and a TCP segment NATed both ways; in the page it lives in a `SharedWorker`
+([`apps/ties/src/lib/sparc-switch.js`](../../apps/ties/src/lib/sparc-switch.js)) shared by every
+machine in the browser, this tab and others. Each machine's worker joins to get its number, m0,
+m1, ..., and the membership is pushed back so the adapters can proxy-ARP for each other. Frames
+cross as transferred `ArrayBuffer`s; the page bridges its dedicated worker's traffic to the
+`SharedWorker` without copying it. So two SPARCstations, in one tab or two, reach each other:
+with `/etc/hosts` naming `m1` as `192.168.60.11`, `ping m1` from `m0` goes out its LANCE, through
+its adapter and the switch, into the other's LANCE, and the reply comes back.
+
+Still to come here: a direct `MessageChannel` between a pair of workers on their first frame, so
+same-tab traffic skips the `SharedWorker` (the optimization above); fleets and a room for more
+than one player; and the WebRTC uplink to other browsers.
 
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 

@@ -2,7 +2,8 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { Am7990 } from "../sparc/am7990.js";
 import { SS1, Sun4c } from "../sparc/sun4c.js";
-import { Adapter, GUEST_IP, ROUTER_IP, ROUTER_MAC, checksum, type Ip4 } from "./adapter.js";
+import { Adapter, FLEET_BASE, GUEST_IP, GUEST_MAC as ADAPTER_GUEST_MAC, ROUTER_IP, ROUTER_MAC, checksum, type Ip4 } from "./adapter.js";
+import { Switch } from "./switch.js";
 
 const GUEST_MAC = [0x08, 0x20, 0x00, 0x0a, 0x01, 0x02];
 
@@ -54,7 +55,7 @@ test("adapter: ARP for the router gets its address; for anyone else, nothing", (
 	assert.deepEqual([...r.subarray(38, 42)], [...GUEST_IP]);
 	net.transmit(arpRequest([192, 168, 60, 5]));
 	assert.equal(got.length, 1);
-	assert.deepEqual(net.counts, { fromGuest: 2, toGuest: 1, arp: 1, ping: 0, dropped: 1 });
+	assert.deepEqual(net.counts, { fromGuest: 2, toGuest: 1, arp: 1, ping: 0, routed: 0, dropped: 1 });
 });
 
 test("adapter: ping to the router comes back with the addresses swapped and both checksums right", () => {
@@ -118,6 +119,121 @@ test("adapter: a LANCE's ARP request out of its transmit ring, the reply into it
 	assert.equal(mem[(rx >>> 1) + 3], 64);
 	const byte = (a: number): number => (a & 1 ? mem[a >>> 1]! & 0xff : mem[a >>> 1]! >>> 8);
 	assert.deepEqual([0x1016, 0x1017, 0x1018, 0x1019, 0x101a, 0x101b].map(byte), [...ROUTER_MAC], "the router's address, as the sender");
+});
+
+/** An ICMP echo (type 8 request, 0 reply) from one address to another, as a guest's Ethernet frame. */
+function icmpFrame(type: number, src: Ip4, dst: Ip4, payload = 56): Uint8Array {
+	const total = 20 + 8 + payload;
+	const f = new Uint8Array(14 + total);
+	f.set(ROUTER_MAC, 0);
+	f.set(GUEST_MAC, 6);
+	f.set([0x08, 0x00, 0x45, 0, total >> 8, total & 0xff, 0x12, 0x34, 0, 0, 255, 1], 12);
+	f.set(src, 26);
+	f.set(dst, 30);
+	const ip = checksum(f, 14, 34);
+	f[24] = ip >> 8;
+	f[25] = ip & 0xff;
+	f.set([type, 0, 0, 0, 0x05, 0x39, 0, 7], 34);
+	for (let i = 0; i < payload; i++) f[42 + i] = i;
+	const icmp = checksum(f, 34, f.length);
+	f[36] = icmp >> 8;
+	f[37] = icmp & 0xff;
+	return f;
+}
+
+/** True if a TCP segment's checksum is right for the given addresses (RFC 793 pseudo-header). */
+function tcpOk(p: Uint8Array, src: Ip4, dst: Ip4): boolean {
+	const ihl = (p[0]! & 15) * 4;
+	const total = (p[2]! << 8) | p[3]!;
+	const tcp = p.subarray(ihl, total);
+	const pseudo = new Uint8Array(12 + tcp.length + (tcp.length & 1));
+	pseudo.set(src, 0);
+	pseudo.set(dst, 4);
+	pseudo[9] = 6;
+	pseudo[10] = tcp.length >> 8;
+	pseudo[11] = tcp.length & 0xff;
+	pseudo.set(tcp, 12);
+	return checksum(pseudo, 0, pseudo.length) === 0;
+}
+
+test("switch: m0 pings m1, the request reaches m1's guest and the reply reaches m0's, NAT and checksums right", () => {
+	const net = new Switch();
+	const m0 = new Adapter();
+	const m1 = new Adapter();
+	const g0: Uint8Array[] = [];
+	const g1: Uint8Array[] = [];
+	m0.toGuest = (f) => g0.push(f);
+	m1.toGuest = (f) => g1.push(f);
+	net.attach(m0, FLEET_BASE); // 192.168.60.10
+	net.attach(m1, [192, 168, 60, 11]);
+
+	// m0's guest (always .2) pings m1, which its /etc/hosts calls .11.
+	m0.transmit(icmpFrame(8, GUEST_IP, [192, 168, 60, 11]));
+	assert.equal(m0.counts.routed, 1, "m0 routed one packet to the switch");
+	assert.equal(net.counts.routed, 1);
+	assert.equal(g1.length, 1, "it reached m1's guest");
+	const req = g1[0]!;
+	assert.deepEqual([...req.subarray(26, 30)], [192, 168, 60, 10], "source is m0's fleet address .10");
+	assert.deepEqual([...req.subarray(30, 34)], [...GUEST_IP], "destination rewritten to the guest's .2");
+	assert.deepEqual([...req.subarray(0, 6)], [...ADAPTER_GUEST_MAC], "addressed to the guest");
+	assert.equal(checksum(req, 14, 34), 0, "IP header checksum");
+	assert.equal(checksum(req, 34, req.length), 0, "ICMP checksum unchanged and valid");
+	assert.equal(req[34], 8, "still an echo request");
+
+	// m1's guest replies (from .2) to .10; it should come back to m0's guest as from .11.
+	m1.transmit(icmpFrame(0, GUEST_IP, [192, 168, 60, 10]));
+	assert.equal(g0.length, 1);
+	const rep = g0[0]!;
+	assert.deepEqual([...rep.subarray(26, 30)], [192, 168, 60, 11], "reply's source is m1, .11");
+	assert.deepEqual([...rep.subarray(30, 34)], [...GUEST_IP], "destination back to .2");
+	assert.equal(checksum(rep, 14, 34), 0);
+	assert.equal(rep[34], 0, "echo reply");
+
+	// Nobody is at .12: proxy ARP declines, and a packet to it is dropped.
+	m0.transmit(icmpFrame(8, GUEST_IP, [192, 168, 60, 12]));
+	assert.equal(m0.counts.dropped, 1, "unreachable, so dropped before the switch");
+	assert.equal(net.counts.routed, 2);
+});
+
+test("switch: NAT rewrites a TCP segment's checksum so it still validates (what SimCity needs)", () => {
+	const net = new Switch();
+	const m0 = new Adapter();
+	const m1 = new Adapter();
+	let out: Uint8Array | null = null;
+	m1.toGuest = (f) => (out = f);
+	net.attach(m0, FLEET_BASE);
+	net.attach(m1, [192, 168, 60, 11]);
+
+	// A SYN from m0's guest (.2) to m1 (.11), checksummed for .2 as the source.
+	const total = 20 + 20;
+	const f = new Uint8Array(14 + total);
+	f.set(ROUTER_MAC, 0);
+	f.set(GUEST_MAC, 6);
+	f.set([0x08, 0x00, 0x45, 0, total >> 8, total & 0xff, 0x45, 0x67, 0x40, 0, 64, 6], 12);
+	f.set(GUEST_IP, 26);
+	f.set([192, 168, 60, 11], 30);
+	const ip = checksum(f, 14, 34);
+	f[24] = ip >> 8;
+	f[25] = ip & 0xff;
+	f.set([0x90, 0x00, 0x00, 0x15, 0, 0, 0x30, 0x39, 0, 0, 0, 0, 0x50, 0x02, 0x20, 0x00], 34);
+	// The TCP checksum, over the pseudo-header, so it starts out valid for .2 as the source.
+	const pseudo = new Uint8Array(12 + 20);
+	pseudo.set(GUEST_IP, 0);
+	pseudo.set([192, 168, 60, 11], 4);
+	pseudo[9] = 6;
+	pseudo[11] = 20;
+	pseudo.set(f.subarray(34, 54), 12);
+	const tc = checksum(pseudo, 0, pseudo.length);
+	f[50] = tc >> 8;
+	f[51] = tc & 0xff;
+	assert.ok(tcpOk(f.subarray(14), GUEST_IP, [192, 168, 60, 11]), "built with a valid checksum");
+
+	m0.transmit(f);
+	assert.ok(out, "reached m1's guest");
+	const p = (out as unknown as Uint8Array).subarray(14);
+	assert.deepEqual([...p.subarray(12, 16)], [192, 168, 60, 10], "source NATed to .10");
+	assert.deepEqual([...p.subarray(16, 20)], [...GUEST_IP], "destination back to .2");
+	assert.ok(tcpOk(p, [192, 168, 60, 10], GUEST_IP), "TCP checksum repaired for the new source");
 });
 
 test("Sun4c: a frame from the network arrives after its time on the wire, not at once", () => {

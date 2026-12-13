@@ -182,8 +182,9 @@ Each step ends in something that can be shown.
    a longer-term plan, in MicropolisCore's
    [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#allowances-tools-abilities-and-regions-don-12-december-2026).
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
-   adapter at `.1` (both built: `ping 192.168.60.1` answers, VIRTUAL-NETWORK.md), the switch;
-   two machines in one page, `ping m1`.
+   adapter at `.1`, the switch; two machines, `ping m1`. Built (13 December 2026,
+   VIRTUAL-NETWORK.md): the switch is a SharedWorker, so the two machines can be in one tab or
+   two. SimCity's `AddPlayer m1:0` over it is the next step.
 4. **Two players**: two tabs, then two computers; Invite players, the join snapshot, `AddPlayer
    player1:0` through the control port, both players hearing their own sounds.
 5. **A shard**: a headless Sun in Node running SimCity, two browsers' X displays reaching it

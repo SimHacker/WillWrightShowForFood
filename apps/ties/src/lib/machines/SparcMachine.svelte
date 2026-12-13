@@ -372,8 +372,18 @@
 		worker = w;
 		// A snapshot from the shelf, named in the address, loads once the worker has a machine.
 		let asked = snapshotAsked();
+		// The switch (VIRTUAL-NETWORK.md): a SharedWorker for the origin, shared with the machines in
+		// other tabs. The dedicated worker's `net` messages are bridged to it, frames as transferred
+		// ArrayBuffers, so two SPARCstations reach each other without the page copying their traffic.
+		const sw = new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module' });
+		sw.port.onmessage = (e) => w.postMessage(e.data, e.data.net === 'frame' ? [e.data.packet] : []);
+		sw.port.start();
 		w.onmessage = (e) => {
 			const msg = e.data;
+			if (msg.net) {
+				sw.port.postMessage(msg, msg.net === 'frame' ? [msg.packet] : []);
+				return;
+			}
 			if (inspect.hear(msg)) return;
 			if (msg.type === 'phase') phase = msg.text;
 			else if (msg.type === 'stats') {
@@ -428,6 +438,8 @@
 			document.removeEventListener('visibilitychange', onHide);
 			for (const w of wins) w?.close();
 			send({ type: 'flush' });
+			sw.port.postMessage({ net: 'bye' });
+			sw.port.close();
 			w.terminate();
 			worker = null;
 		};

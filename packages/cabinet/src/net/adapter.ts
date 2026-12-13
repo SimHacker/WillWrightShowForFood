@@ -1,18 +1,28 @@
 // The cabinet's adapter (VIRTUAL-NETWORK.md): what a machine's Ethernet card is plugged into,
-// outside the guest. For now only the router at 192.168.60.1: it answers ARP for that address and
-// ping to it, and drops the rest. The switch, NAT and the router's services come after.
+// outside the guest. It is two things at once:
+//   - the router at 192.168.60.1, answering ARP and ICMP echo for itself;
+//   - a 1:1 NAT for the guest, which is always 192.168.60.2. Outgoing, it rewrites the source
+//     to the machine's own fleet address and hands the IP packet to the switch; incoming, it
+//     rewrites the destination back to .2 and gives the guest a frame.
+// The switch (switch.ts) routes packets between machines' adapters by address.
 
 /** IPv4 addresses as four numbers. */
 export type Ip4 = readonly [number, number, number, number];
 
 export const GUEST_IP: Ip4 = [192, 168, 60, 2];
 export const ROUTER_IP: Ip4 = [192, 168, 60, 1];
+/** A fleet's first machine, m0; machine m is 192.168.60.(10 + m). */
+export const FLEET_BASE: Ip4 = [192, 168, 60, 10];
 /** Locally administered, so it is no maker's: the adapter's Ethernet address for every address it answers for. */
 export const ROUTER_MAC = Uint8Array.of(0x02, 0x60, 0x00, 0x00, 0x00, 0x01);
+/** Every guest's own Ethernet address (VIRTUAL-NETWORK.md): it does not matter, the network is routed. */
+export const GUEST_MAC = Uint8Array.of(0x08, 0x00, 0x20, 0x00, 0x00, 0x01);
 
 const ETH_ARP = 0x0806;
 const ETH_IP = 0x0800;
 const IP_ICMP = 1;
+const IP_TCP = 6;
+const IP_UDP = 17;
 /** The shortest frame on the wire, less its 4-byte CRC (the LANCE appends that, and strips it). */
 const MIN_FRAME = 60;
 
@@ -22,6 +32,7 @@ export interface AdapterCounts {
 	toGuest: number;
 	arp: number;
 	ping: number;
+	routed: number;
 	dropped: number;
 }
 
@@ -33,6 +44,13 @@ export function checksum(b: Uint8Array, start: number, end: number): number {
 	return ~sum & 0xffff;
 }
 
+/** RFC 1624: a checksum with one 16-bit word changed from old to now, without re-summing the rest. */
+function patch16(sum: number, old: number, now: number): number {
+	let c = (~sum & 0xffff) + (~old & 0xffff) + now;
+	while (c >>> 16) c = (c & 0xffff) + (c >>> 16);
+	return ~c & 0xffff;
+}
+
 function same(b: Uint8Array, at: number, ip: Ip4): boolean {
 	return b[at] === ip[0] && b[at + 1] === ip[1] && b[at + 2] === ip[2] && b[at + 3] === ip[3];
 }
@@ -42,9 +60,19 @@ function frame(length: number): Uint8Array {
 }
 
 export class Adapter {
+	/** This machine's own address on its fleet, 192.168.60.(10 + m). */
+	address: Ip4;
 	/** Where the adapter's frames for the guest go: the machine's card, after their time on the wire. */
 	toGuest: (frame: Uint8Array) => void = () => {};
-	readonly counts: AdapterCounts = { fromGuest: 0, toGuest: 0, arp: 0, ping: 0, dropped: 0 };
+	/** IP packets for other machines (no Ethernet header): the switch routes them by destination. */
+	uplink: (packet: Uint8Array) => void = () => {};
+	/** Whether an address has a machine behind it: the switch's membership. The router, .1, is always reachable and not asked. */
+	reachable: (ip: Ip4) => boolean = () => false;
+	readonly counts: AdapterCounts = { fromGuest: 0, toGuest: 0, arp: 0, ping: 0, routed: 0, dropped: 0 };
+
+	constructor(address: Ip4 = FLEET_BASE) {
+		this.address = address;
+	}
 
 	/** A frame the guest sent. */
 	transmit(f: Uint8Array): void {
@@ -56,6 +84,22 @@ export class Adapter {
 		this.drop();
 	}
 
+	/** An IP packet from the switch (no Ethernet header), addressed to this machine. */
+	deliverPacket(packet: Uint8Array): void {
+		if (packet.length < 20) return this.drop();
+		const p = packet.slice();
+		// 1:1 NAT in: the destination, this machine's fleet address, becomes the guest's .2.
+		this.natRewrite(p, 16, GUEST_IP);
+		const f = frame(14 + p.length);
+		f.set(GUEST_MAC, 0);
+		f.set(ROUTER_MAC, 6);
+		f[12] = ETH_IP >> 8;
+		f[13] = ETH_IP & 0xff;
+		f.set(p, 14);
+		this.counts.toGuest++;
+		this.toGuest(f);
+	}
+
 	private drop(): void {
 		this.counts.dropped++;
 	}
@@ -65,18 +109,19 @@ export class Adapter {
 		this.toGuest(f);
 	}
 
-	/** An ARP request for the router gets the router's Ethernet address. */
+	/** ARP for the router, or proxy ARP for any machine the switch can reach, gets a made-up address. */
 	private arp(f: Uint8Array): void {
 		// Ethernet hardware (1), IPv4 (0x800), 6- and 4-byte addresses, a request (1).
 		if (f.length < 42 || f[14] !== 0 || f[15] !== 1 || f[16] !== 8 || f[17] !== 0 || f[18] !== 6 || f[19] !== 4 || f[20] !== 0 || f[21] !== 1) return this.drop();
-		if (!same(f, 38, ROUTER_IP)) return this.drop();
+		const target: Ip4 = [f[38]!, f[39]!, f[40]!, f[41]!];
+		if (!same(f, 38, ROUTER_IP) && !this.reachable(target)) return this.drop();
 		const r = frame(42);
 		r.set(f.subarray(6, 12), 0);
 		r.set(ROUTER_MAC, 6);
 		r.set(f.subarray(12, 20), 12);
 		r[21] = 2;
 		r.set(ROUTER_MAC, 22);
-		r.set(ROUTER_IP, 28);
+		r.set(target, 28);
 		r.set(f.subarray(22, 32), 32);
 		this.counts.arp++;
 		this.send(r);
@@ -90,8 +135,46 @@ export class Adapter {
 		if (checksum(f, 14, 14 + ihl) !== 0) return this.drop();
 		// Fragments are not reassembled.
 		if (((f[20]! << 8) | f[21]!) & 0x3fff) return this.drop();
-		if (f[23] === IP_ICMP && same(f, 30, ROUTER_IP)) return this.echo(f, ihl, total);
+		const dst: Ip4 = [f[30]!, f[31]!, f[32]!, f[33]!];
+		if (same(f, 30, ROUTER_IP)) {
+			if (f[23] === IP_ICMP) return this.echo(f, ihl, total);
+			return this.drop();
+		}
+		if (this.reachable(dst)) return this.route(f, ihl, total);
 		this.drop();
+	}
+
+	/** 1:1 NAT out: the guest's .2 source becomes this machine's fleet address; the packet goes to the switch. */
+	private route(f: Uint8Array, ihl: number, total: number): void {
+		const p = f.slice(14, 14 + total);
+		this.natRewrite(p, 12, this.address);
+		this.counts.routed++;
+		this.uplink(p);
+	}
+
+	/** Rewrites an address in an IP packet (src at 12, dst at 16) and repairs the header and transport checksums. */
+	private natRewrite(p: Uint8Array, at: number, ip: Ip4): void {
+		const ihl = (p[0]! & 15) * 4;
+		const proto = p[9]!;
+		let tsum = -1;
+		if (proto === IP_TCP) tsum = ihl + 16;
+		else if (proto === IP_UDP && ((p[ihl + 6]! << 8) | p[ihl + 7]!) !== 0) tsum = ihl + 6;
+		for (let w = 0; w < 4; w += 2) {
+			const old = (p[at + w]! << 8) | p[at + w + 1]!;
+			const now = (ip[w]! << 8) | ip[w + 1]!;
+			if (old === now) continue;
+			if (tsum >= 0 && tsum + 1 < p.length) {
+				const c = patch16((p[tsum]! << 8) | p[tsum + 1]!, old, now);
+				p[tsum] = c >> 8;
+				p[tsum + 1] = c & 0xff;
+			}
+			p[at + w] = ip[w]!;
+			p[at + w + 1] = ip[w + 1]!;
+		}
+		p[10] = p[11] = 0;
+		const hc = checksum(p, 0, ihl);
+		p[10] = hc >> 8;
+		p[11] = hc & 0xff;
 	}
 
 	/** An ICMP echo request to the router comes back as its reply. */

@@ -11,4 +11,5 @@ export { Cgthree, CG3_WIDTH, CG3_HEIGHT } from "./cgthree.js";
 export { SunKeyboard, SunMouse, TYPE5_CODES, SHIFT, CONTROL, keyForChar } from "./sunkbd.js";
 export { loadSun4c, loadSun4cZip, saveSun4c, saveSun4cZip } from "./snapshot.js";
 export type { SbusCard } from "./sbus.js";
-export { Adapter, GUEST_IP, ROUTER_IP, ROUTER_MAC, type AdapterCounts } from "../net/adapter.js";
+export { Adapter, GUEST_IP, ROUTER_IP, ROUTER_MAC, GUEST_MAC, FLEET_BASE, type AdapterCounts, type Ip4 } from "../net/adapter.js";
+export { Switch, type SwitchPort } from "../net/switch.js";

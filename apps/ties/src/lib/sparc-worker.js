@@ -375,6 +375,10 @@ async function sizeOf(url) {
 
 /** @type {Sun4c | null} */
 let m = null;
+/** The machine's network adapter, plugged into the LANCE and bridged to the switch SharedWorker. */
+const net = new Adapter();
+/** The fleet's addresses, as `a.b.c.d` strings, pushed from the switch, for the adapter to proxy-ARP from. @type {Set<string>} */
+let members = new Set();
 
 /** /vmunix's symbols from the boot disk's root, read once, if they are the running kernel's. */
 function readSymbols() {
@@ -716,11 +720,15 @@ async function boot(start) {
 		mouse
 	});
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
-	// The cabinet's adapter on the LANCE: the router, 192.168.60.1 (VIRTUAL-NETWORK.md).
-	const net = new Adapter();
+	// The cabinet's adapter on the LANCE: the router at 192.168.60.1, and 1:1 NAT to the switch
+	// (VIRTUAL-NETWORK.md). The switch is a SharedWorker; the page bridges these `net` messages to
+	// it (sparc-switch.js). Its frames to other machines go up as transferred ArrayBuffers.
 	const sun = m;
 	net.toGuest = (f) => sun.receiveFrame(f);
+	net.uplink = (packet) => post({ net: 'frame', packet: packet.buffer }, [packet.buffer]);
+	net.reachable = (ip) => members.has(ip.join('.'));
 	m.plug(net);
+	post({ net: 'join' });
 	if (start.snapshot) {
 		post({ type: 'phase', text: 'Loading the saved machine' });
 		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''), diskShas);
@@ -746,6 +754,17 @@ async function boot(start) {
 
 onmessage = (e) => {
 	const msg = e.data;
+	// From the switch SharedWorker, bridged by the page (sparc-switch.js).
+	if (msg.net === 'frame') return void net.deliverPacket(new Uint8Array(msg.packet));
+	if (msg.net === 'joined') {
+		net.address = msg.address;
+		members = new Set(msg.members.map((/** @type {number[]} */ ip) => ip.join('.')));
+		return;
+	}
+	if (msg.net === 'members') {
+		members = new Set(msg.members.map((/** @type {number[]} */ ip) => ip.join('.')));
+		return;
+	}
 	switch (msg.type) {
 		case 'start':
 			boot(msg).catch((err) => post({ type: 'error', message: err instanceof Error ? err.message : String(err) }));
