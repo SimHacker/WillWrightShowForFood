@@ -253,6 +253,73 @@ export const PROGRAMS = [
 		]
 	},
 	{
+		id: 'adventure',
+		title: 'ADVENTURE',
+		about:
+			"Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. It takes one or two words, a verb and sometimes an object, and knows the ten directions as N, S, E, W, NE, NW, SE, SW, U and D, as well as places to make for, like BUILDING, FOREST, DOWNSTREAM and ENTER. This early build keeps no SCORE and no INVENTORY, and the way out is Control-Z back to DDT, not a QUIT. The way underground is through the well house; XYZZY carries you between it and the debris room.",
+		// WELCOME TO ADVENTURE!! asks about instructions first; the start answers no and sets you down at the end of the road.
+		start: [
+			{ keys: ':adventure\r', wait: 'INSTRUCTIONS' },
+			{ idle: 1 },
+			{ keys: 'no\r', wait: 'GULLY' }
+		],
+		// No QUIT: Control-Z stops the game and comes back to DDT, where :adventure plays again.
+		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop Adventure and come back to DDT, where :adventure plays again' },
+		lines: [],
+		compass: true,
+		speak: true,
+		// A story told at a glass terminal's speed, unless the person has picked a rate.
+		baud: 9600,
+		says: { ...DIRECTIONS },
+		asks: [
+			{ id: 'instructions', when: 'INSTRUCTIONS\\s*\\??\\s*$', say: 'Adventure is asking whether you want its instructions. The start answers No and sets you down at the end of a road; type YES and Return here to read them first.' }
+		],
+		see: [
+			{ label: "MIT's Zork", url: '/machine/games/zork/', title: 'Zork, written in MDL on this same ITS by people who had played this Adventure' },
+			VIDEOS.itsLiveCoding
+		],
+		words: [
+			{
+				title: 'Getting around',
+				lines: [
+					line('enter', 'Enter whatever there is to enter'),
+					line('building', 'Make for the well house, from anywhere above ground'),
+					line('downstream', 'Follow the stream down'),
+					line('forest', 'Off into the forest')
+				]
+			},
+			{
+				title: 'Magic words',
+				lines: [
+					line('xyzzy', 'The magic word by the debris room: it carries you to and from the well house'),
+					line('plugh', 'The other magic word')
+				]
+			},
+			{
+				title: 'In the well house',
+				lines: [
+					line('take keys', 'Take the keys off the ground'),
+					line('take lamp', 'Take the shiny brass lamp'),
+					line('take bottle', 'Take the bottle of water'),
+					line('take food', 'Take the food'),
+					line('on', 'Light the lamp; it is dark below'),
+					line('off', 'Put the lamp out')
+				]
+			},
+			{
+				title: 'Deeper in',
+				lines: [
+					line('look', 'Describe where you are in full again'),
+					line('open grate', 'Open the grate, once you are at it with the keys'),
+					line('wave rod', 'Wave the black rod with the rusty star'),
+					line('drink water', 'Drink from the bottle'),
+					line('eat food', 'Eat the food'),
+					line('help', 'What Adventure knows how to do, in its own words')
+				]
+			}
+		]
+	},
+	{
 		id: 'mud',
 		title: 'MUD',
 		system: 'tops10',
