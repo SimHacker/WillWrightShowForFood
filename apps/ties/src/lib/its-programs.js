@@ -35,8 +35,8 @@ import { VIDEOS } from './game-about.js';
  * `speak`: read aloud until the person turns it off, as a text adventure is; without it, silent
  * until they turn it on. Each program's choice is kept apart (pdp10.svelte.js).
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
- * `caps`: the program knows only capitals (ITS Adventure does), so the compass and the word
- * buttons type what they say in upper case.
+ * `caps`: the program knows only capitals (ITS Adventure does), so the keyboard, a paste, the
+ * compass and the word buttons all type in upper case, as on an upper-case-only terminal.
  * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, speak?: boolean, caps?: boolean }} ItsProgram
  */
 
@@ -258,7 +258,7 @@ export const PROGRAMS = [
 		id: 'adventure',
 		title: 'ADVENTURE',
 		about:
-			"Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. It takes one or two words, a verb and sometimes an object, and knows the ten directions as N, S, E, W, NE, NW, SE, SW, U and D, as well as places to make for, like BUILDING, FOREST, DOWNSTREAM and ENTER. This early build knows only capitals, so type in upper case, or let the buttons do it for you; it keeps no SCORE and no INVENTORY, and the way out is Control-Z back to DDT, not a QUIT. The way underground is through the well house; XYZZY carries you between it and the debris room.",
+			"Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. It takes one or two words, a verb and sometimes an object, and knows the ten directions as N, S, E, W, NE, NW, SE, SW, U and D, as well as places to make for, like BUILDING, FOREST, DOWNSTREAM and ENTER. This early build knows only capitals, so the console types in upper case whatever keys you press; it keeps no SCORE and no INVENTORY, and the way out is Control-Z back to DDT, not a QUIT. The way underground is through the well house; XYZZY carries you between it and the debris room.",
 		// WELCOME TO ADVENTURE!! asks about instructions first; the start answers no and sets you down at the end of the road.
 		start: [
 			{ keys: ':adventure\r', wait: 'INSTRUCTIONS' },
@@ -269,7 +269,7 @@ export const PROGRAMS = [
 		quit: { label: '^Z', keys: '\x1a', title: 'Control-Z: stop Adventure and come back to DDT, where :adventure plays again' },
 		lines: [],
 		compass: true,
-		// Adventure knows only capitals: the compass and words below type what they show in upper case.
+		// Adventure knows only capitals: everything typed into it goes in upper case.
 		caps: true,
 		speak: true,
 		// A story told at a glass terminal's speed, unless the person has picked a rate.

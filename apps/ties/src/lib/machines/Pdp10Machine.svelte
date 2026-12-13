@@ -342,7 +342,7 @@
 		} else if (e.ctrlKey && e.key.length === 1) {
 			const c = e.key.toUpperCase().charCodeAt(0);
 			if (c >= 64 && c < 96) s = String.fromCharCode(c - 64);
-		} else if (e.key.length === 1 && !e.altKey) s = e.key;
+		} else if (e.key.length === 1 && !e.altKey) s = program?.caps ? e.key.toUpperCase() : e.key;
 		if (!s) return;
 		e.preventDefault();
 		pdp10.type(s);
@@ -354,7 +354,8 @@
 		const text = e.clipboardData?.getData('text/plain');
 		if (!text) return;
 		e.preventDefault();
-		pdp10.type(text.replace(/\r?\n/g, '\r'));
+		const typed = text.replace(/\r?\n/g, '\r');
+		pdp10.type(program?.caps ? typed.toUpperCase() : typed);
 		toBottom();
 	}
 
