@@ -1249,6 +1249,16 @@ and his PDP-7 Forth with its live demo.
       The paper shredder is a host you can log in to. Later, with a VAX emulator, Maryland's
       own machines come back, mimsy, brillig and gyre (gymble was a Pyramid), so the rlogin
       pie menus have real hosts to reach.
+    - **The Morris worm on the network** (Don): Robert Morris's worm of 2 November 1988, the
+      one that targeted exactly these machines, the VAX and the Sun-3, loosed on the sandboxed
+      network where it can spread and nothing escapes the browser. The reconstructed source and
+      a note on what it takes to run it (a vulnerable `fingerd` and `sendmail`, two hosts to
+      jump between, passwords and `.rhosts` the angel seeds) are in
+      [`sources/morris-worm/`](sources/morris-worm/README.md). It bites the VAX through the
+      `fingerd` overflow and both the VAX and the Sun through `sendmail` DEBUG; the SPARCstation
+      runs SunOS on SPARC, which the 1988 worm had no payload for, so it watches and runs the
+      cleanup tools, as the real defenders did. An anachronism to run on purpose, next to the
+      crack-ollie shredder, with unpatched 1988 daemons the point rather than a bug.
     - **Titles** (13 December 2026, not yet chosen): Don's "Grand Theft Network" and "Grant
       Theft Edu" (the labs ran on grants, and the hosts are `.edu`) sit close to Grand Theft
       Auto's name, so they fit better inside the game: the BBS's name, the first mail's
