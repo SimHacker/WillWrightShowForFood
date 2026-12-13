@@ -269,6 +269,20 @@ cross as transferred `ArrayBuffer`s; the page bridges its dedicated worker's tra
 with `/etc/hosts` naming `m1` as `192.168.60.11`, `ping m1` from `m0` goes out its LANCE, through
 its adapter and the switch, into the other's LANCE, and the reply comes back.
 
+Headless, the recipe player ([`scripts/sparc-recipe.mjs`](scripts/sparc-recipe.mjs)) proves this
+with two real machines in one process: a recipe's `peers:` lists more machines, each resumed from
+a snapshot and attached to the same switch, running in lockstep with the one being driven.
+[`probe-switch-ping.yml`](sparcstation/recipes/news-workstation/probe-switch-ping.yml) boots two
+NeWS workstations from the console snapshot and pings m1 from m0:
+
+    PING 192.168.60.11: 56 data bytes
+    64 bytes from 192.168.60.11: icmp_seq=0. time=1. ms
+    ...
+    3 packets transmitted, 3 packets received, 0% packet loss
+
+Both guests think they are `192.168.60.2`; the switch and the adapters' NAT give each its own
+address on the wire, m0 `.10` and m1 `.11`.
+
 Still to come here: a direct `MessageChannel` between a pair of workers on their first frame, so
 same-tab traffic skips the `SharedWorker` (the optimization above); fleets and a room for more
 than one player; and the WebRTC uplink to other browsers.

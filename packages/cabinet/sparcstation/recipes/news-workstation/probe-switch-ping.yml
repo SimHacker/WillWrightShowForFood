@@ -1,0 +1,15 @@
+recipe: probe-switch-ping
+about: >
+  A probe, saving nothing. Two NeWS workstations on the switch (VIRTUAL-NETWORK.md): the primary,
+  m0 at 192.168.60.10, pings the peer, m1 at 192.168.60.11. It proves the LANCE, the adapters'
+  1:1 NAT and the switch carry real traffic between two machines, not only to the router. Both
+  resume the same console snapshot; the switch and NAT give each its own address on the wire.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: sh
+  - shell: "su root -c '/usr/etc/ping -s 192.168.60.11 56 3' > /dev/ttya 2>&1"
+  - shell: "echo SWITCH-PING-END > /dev/ttya"
+  - wait: { console: SWITCH-PING-END, within: 180 }

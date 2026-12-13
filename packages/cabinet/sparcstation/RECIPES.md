@@ -66,6 +66,8 @@ recipe: news-workstation-snapshotted     # its name, and the output directory's
 about: Logged in as don, OpenWindows 3 on the color screen.
 include: [lib.yml]                       # definitions, and a machine, shared with other recipes
 from: boot                               # or { snapshot: snaps/news-workstation/x.zip }
+peers:                                   # more machines on the switch (VIRTUAL-NETWORK.md), m1 up
+  - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 within: 600                              # how long a wait may take, unless it says (emulated s)
 machine:                                 # here or in an include; the recipe's own settings win
   model: ss2                             # ss1 or ss2
@@ -88,6 +90,13 @@ steps:
   - shot: desktop
   - save: news-workstation-snapshotted
 ```
+
+`peers:` brings up more machines on the cabinet's switch, the primary being m0 (`192.168.60.10`)
+and the peers m1, m2, ... (`.11`, `.12`). Each resumes its own `from:` snapshot and runs in
+lockstep with the primary, but takes no steps: it is there to answer the network, for a
+two-machine `ping` ([`probe-switch-ping.yml`](recipes/news-workstation/probe-switch-ping.yml))
+and, later, SimCity's `AddPlayer`. The guests are each `192.168.60.2` to themselves; the switch
+and NAT give them their wire addresses (VIRTUAL-NETWORK.md).
 
 Times are the machine's, in emulated seconds since power on, counted in SPARCstation 1 cycles
 on either model as `sparc-prom.mjs` counts them. Screens are numbered by slot from 1. Points are

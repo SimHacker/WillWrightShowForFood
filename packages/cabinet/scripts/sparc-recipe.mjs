@@ -20,6 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { Adapter } from "../dist/net/adapter.js";
+import { Switch } from "../dist/net/switch.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { SunKeyboard, SunMouse } from "../dist/sparc/sunkbd.js";
 import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
@@ -63,12 +64,8 @@ if (!model) throw new Error(`unknown machine model ${mc.model}`);
 const romPath = join(W, mc.rom ?? (model === SS2 ? "roms/sun4_300/ss2-29.rom" : "roms/sun4_300/ss1v29.rom"));
 const nvPath = join(W, mc.nvram ?? (model === SS2 ? "nvram/sun4_75/timekpr" : "nvram/sun4_60/timekpr"));
 
-const scsi = [];
 const diskPaths = {};
-for (const [target, path] of Object.entries(mc.disks ?? {})) {
-	diskPaths[target] = join(W, path);
-	scsi[Number(target)] = new ScsiDisk(new FileBlocks(diskPaths[target], false));
-}
+for (const [target, path] of Object.entries(mc.disks ?? {})) diskPaths[target] = join(W, path);
 /** Each disk's sha1 by SCSI target, from its .sha1 sidecar when it has one, as snapshots record them. */
 let shas = null;
 const diskShas = () => {
@@ -81,28 +78,46 @@ const diskShas = () => {
 	return shas;
 };
 
-const fbs = (Array.isArray(mc.fb) ? mc.fb : mc.fb ? [mc.fb] : []).map((name) => makeCard(name, W));
-const keyboard = mc.kbd ? new SunKeyboard() : null;
-const mouse = mc.kbd ? new SunMouse() : null;
 const clock = mc.clock && mc.clock !== "now" ? Date.parse(mc.clock) / 1000 : Date.now() / 1000;
 if (!Number.isFinite(clock)) throw new Error(`machine clock ${mc.clock} is not a date`);
 
-const m = new Sun4c({
-	model,
-	rom: readFileSync(romPath),
-	nvram: existsSync(nvPath) ? readFileSync(nvPath) : undefined,
-	ramMB: mc.ram ?? 16,
-	epoch: Math.floor(clock),
-	scsi,
-	sbus: fbs.length ? fbs : [null],
-	keyboard: keyboard ?? undefined,
-	mouse: mouse ?? undefined,
-});
-m.scc1.txCycles = 40;
-// The cabinet's adapter on the LANCE: the router, 192.168.60.1 (VIRTUAL-NETWORK.md).
-const net = new Adapter();
-net.toGuest = (f) => m.receiveFrame(f);
-m.plug(net);
+const romBytes = readFileSync(romPath);
+const nvBytes = existsSync(nvPath) ? readFileSync(nvPath) : undefined;
+
+/** One machine from the recipe's config: a primary to drive, or a peer that only answers the network. */
+function buildMachine() {
+	const scsi = [];
+	for (const [target, path] of Object.entries(diskPaths)) scsi[Number(target)] = new ScsiDisk(new FileBlocks(path, false));
+	const fbs = (Array.isArray(mc.fb) ? mc.fb : mc.fb ? [mc.fb] : []).map((name) => makeCard(name, W));
+	const keyboard = mc.kbd ? new SunKeyboard() : null;
+	const mouse = mc.kbd ? new SunMouse() : null;
+	const m = new Sun4c({
+		model,
+		rom: romBytes,
+		nvram: nvBytes,
+		ramMB: mc.ram ?? 16,
+		epoch: Math.floor(clock),
+		scsi,
+		sbus: fbs.length ? fbs : [null],
+		keyboard: keyboard ?? undefined,
+		mouse: mouse ?? undefined,
+	});
+	m.scc1.txCycles = 40;
+	// The cabinet's adapter on the LANCE: the router at 192.168.60.1 and 1:1 NAT to the switch (VIRTUAL-NETWORK.md).
+	const net = new Adapter();
+	net.toGuest = (f) => m.receiveFrame(f);
+	m.plug(net);
+	return { m, net, fbs, keyboard, mouse };
+}
+
+const primary = buildMachine();
+const m = primary.m;
+const fbs = primary.fbs;
+const keyboard = primary.keyboard;
+const mouse = primary.mouse;
+// The switch (VIRTUAL-NETWORK.md): the primary is m0, 192.168.60.10; peers, if any, are m1 up.
+const sw = new Switch();
+sw.attach(primary.net, sw.nextAddress());
 
 let consoleText = "";
 m.scc1.a.port = {
@@ -158,6 +173,21 @@ if (fromMark) {
 	log(`resumed ${zip}`);
 }
 m.setTime(clock);
+
+// Peer machines on the switch (m1, m2, ...): booted from their snapshots, they only answer the
+// network while the primary's recipe runs, for a two-machine ping and, later, SimCity's AddPlayer.
+const peers = [];
+for (const peer of spec.peers ?? []) {
+	const from = peer.from ?? peer;
+	const pm = buildMachine();
+	if (from.snapshot && from.snapshot !== "boot") {
+		await loadSun4cZip(pm.m, readFileSync(join(W, from.snapshot)), diskShas());
+	}
+	pm.m.setTime(clock);
+	sw.attach(pm.net, sw.nextAddress());
+	peers.push(pm);
+	log(`peer ${pm.net.address.join(".")} resumed ${from.snapshot ?? "boot"}`);
+}
 
 const player = new RecipePlayer(
 	{
@@ -228,6 +258,7 @@ for (;;) {
 		if (m.cpu.errorMode) await finish(`the CPU stopped in error mode, trap ${m.cpu.errorTT.toString(16)}`);
 		if (m.cpu.cycles / SECOND > maxSeconds) await finish(`ran past --max ${maxSeconds} emulated s`);
 		m.run(slice);
+		for (const p of peers) p.m.run(slice);
 		feedSerial();
 		player.poll();
 		if (player.pending) await player.pending;
