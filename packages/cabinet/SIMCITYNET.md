@@ -181,10 +181,15 @@ Each step ends in something that can be shown.
    (tools, abilities, a region of the map to build in, bigger maps for several subdivisions) are
    a longer-term plan, in MicropolisCore's
    [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#allowances-tools-abilities-and-regions-don-12-december-2026).
+   The socket is already in the game: DUX linked `tkrawtcp.c` into `res/sim`, so its Tcl has
+   `connect [-server] address_spec`, `accept`, `filehandler f ?mode command?` and `shutdown`.
+   `connect -server` with no address crashes SimCity.
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
    adapter at `.1`, the switch; two machines, `ping m1`. Built (13 December 2026,
    VIRTUAL-NETWORK.md): the switch is a SharedWorker, so the two machines can be in one tab or
-   two. SimCity's `AddPlayer m1:0` over it is the next step.
+   two. SimCity on m0 opens a second player on m1's display over it (13 December 2026,
+   VIRTUAL-NETWORK.md#simcity-on-two-machines-13-december-2026), tested in every rebuild by
+   `probe-simcitynet-addplayer.yml`.
 4. **Two players**: two tabs, then two computers; Invite players, the join snapshot, `AddPlayer
    player1:0` through the control port, both players hearing their own sounds.
 5. **A shard**: a headless Sun in Node running SimCity, two browsers' X displays reaching it

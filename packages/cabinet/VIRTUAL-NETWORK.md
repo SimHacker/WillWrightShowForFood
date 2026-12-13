@@ -212,7 +212,8 @@ What does need limits is what reaches the real world, all of it outside the gues
    for the second cabinet to allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
    a step the page runs on joining.
-4. Add Player... `player1:0` from the first cabinet's SimCity. Both hear their sounds: SimCity's
+4. Add Player... `player1:0` from the first cabinet's SimCity (on the switch, by address, built
+   13 December 2026; see *SimCity on two machines*). Both hear their sounds: SimCity's
    `send` to the `Sound` interpreter goes through each player's X server to that player's own
    sound server.
 5. The room's WebSocket on hyperties.org, and WebRTC: two computers.
@@ -282,6 +283,26 @@ NeWS workstations from the console snapshot and pings m1 from m0:
 
 Both guests think they are `192.168.60.2`; the switch and the adapters' NAT give each its own
 address on the wire, m0 `.10` and m1 `.11`.
+
+### SimCity on two machines (13 December 2026)
+
+[`probe-simcitynet-addplayer.yml`](sparcstation/recipes/news-workstation/probe-simcitynet-addplayer.yml)
+plays two NeWS workstations, each with its own steps. m1 starts OpenWindows with olwm and runs
+`xhost +` until its X server takes it. m0 resumes SimCity for X11 at its Chooser, runs
+`xdpyinfo -display 192.168.60.11:0` from the Talk line until m1 answers, then evaluates
+`AddPlayer 192.168.60.11:0`. SimCity's Controls, Overall Map, Chooser and Notice come up on
+m1's screen, drawn by the SimCity on m0, about 1,990 packets across the switch:
+
+    Added a player on X11 Display "192.168.60.11:0.0".
+
+The network was not what stopped it first. DUX's Tk opens a second X display only when the
+license says Multi Player, and the no-key `sim` never said so; every display but the first
+failed with "couldn't connect to display" before making a socket. Two screens of one display
+share a connection, so the two-cgthree tests never met it. `build.sh simmulti` patches it
+([UPCYCLING.md](sparcstation/UPCYCLING.md#fixes-and-patches-to-the-period-software)).
+
+Not there yet: names (`m1` is not in `/etc/hosts`, so the display is an address), the second
+player's sound server, and the page doing m1's `xhost` and m0's Add Player for two people.
 
 Still to come here: a direct `MessageChannel` between a pair of workers on their first frame, so
 same-tab traffic skips the `SharedWorker` (the optimization above); fleets and a room for more

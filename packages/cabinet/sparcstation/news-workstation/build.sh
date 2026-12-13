@@ -23,10 +23,12 @@
 #   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases, and
 #                      emacs.ps
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
+#   build.sh simmulti  onto the system work image again: SimCity for X11 opening more displays
 #   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
-#                      (system runs home, apps, news11, nemacs, sounddev, simcitynet and sdi)
+#                      (system runs home, apps, news11, nemacs, sounddev, simmulti, simcitynet
+#                      and sdi)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -172,6 +174,30 @@ EOF
 	$U rm "$SYS" "$R/sounddev.dux" 2>/dev/null || true
 	$U put "$SYS" "$T/sounddev.dux" "$R/sounddev.dux" --gid 10 --mode 755
 	$U put "$SYS" "$T/sounddev" "$R/sounddev" --gid 10 --mode 755
+	$U check "$SYS"
+}
+
+# SimCity for X11 with more than one X display (../../SIMCITYNET.md). Tk's GetScreen in res/sim
+# opens a second display only when _MultiEnabled equals _YesYes, which DUX's Multi Player license
+# set; Tenox's patched sim skips the license but leaves them unequal, so every display after the
+# first fails with "couldn't connect", before any socket. Screens of one display share its
+# connection, so two cgthrees worked. The bne at 0x4cbec, after the cmp of the two, becomes a nop.
+# Tenox's binary stays res/sim.tenox; DUX's is res/sim.dux.
+simmulti() {
+	local R=/home/SimCity-X11/res
+	lzip -dc "$TENOX/cracked/sim-217-sunos-patched.lz" > "$T/sim.tenox"
+	python3 - "$T/sim.tenox" "$T/sim" <<'EOF'
+import sys
+d = bytearray(open(sys.argv[1], "rb").read())
+at = 0x4cbe8 - 0x2000
+assert d[at:at + 12] == bytes.fromhex("80a20009 12800005 01000000"), "sim: cmp %o0, %o1; bne is not at 0x4cbe8"
+d[at + 4:at + 8] = bytes.fromhex("01000000")
+open(sys.argv[2], "wb").write(d)
+EOF
+	$U rm "$SYS" "$R/sim" 2>/dev/null || true
+	$U rm "$SYS" "$R/sim.tenox" 2>/dev/null || true
+	$U put "$SYS" "$T/sim.tenox" "$R/sim.tenox" --gid 10 --mode 755
+	$U put "$SYS" "$T/sim" "$R/sim" --gid 10 --mode 755
 	$U check "$SYS"
 }
 
@@ -329,6 +355,7 @@ EOF
 	pack "$T/x11/SimCity" "$T/x11.tar"
 	install_tar "$SYS" "$T/x11.tar" /home/SimCity-X11 0 10
 	sounddev
+	simmulti
 	simcitynet
 
 	# The key generator for SimCity's later Unix versions; machine.sh compiles it. SunOS 4's cc
@@ -447,6 +474,6 @@ sdi() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simcitynet | sdi) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simcitynet|sdi" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | sdi) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|sdi" >&2; exit 2 ;;
 esac

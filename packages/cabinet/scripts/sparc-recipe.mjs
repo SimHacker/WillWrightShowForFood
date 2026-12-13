@@ -119,46 +119,65 @@ const mouse = primary.mouse;
 const sw = new Switch();
 sw.attach(primary.net, sw.nextAddress());
 
-let consoleText = "";
-m.scc1.a.port = {
-	tx(b) {
-		const c = String.fromCharCode(b & 0x7f);
-		consoleText += c;
-		if (!quiet) process.stdout.write(c);
-	},
-};
-const serialIn = [];
-function feedSerial() {
-	if (serialIn[0] === -1) {
-		serialIn.shift();
-		const a = m.scc1.a;
-		a.setLines(a.dcd, a.cts, true);
-		m.schedule(m.cpu.cycles + SS1.clock / 100, () => a.setLines(a.dcd, a.cts, false));
-	} else if (serialIn.length && m.scc1.a.receive(serialIn[0])) serialIn.shift();
+/** A machine's console on ttya: what it printed, and the bytes a recipe's serial steps send it. */
+function consoleOn(mm, echo) {
+	const c = { text: "", queue: [] };
+	mm.scc1.a.port = {
+		tx(b) {
+			const ch = String.fromCharCode(b & 0x7f);
+			c.text += ch;
+			if (echo) process.stdout.write(ch);
+		},
+	};
+	c.send = (text) => {
+		for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{break\})/)) {
+			if (part === "{break}") c.queue.push(-1);
+			else for (const ch of part) c.queue.push(ch.charCodeAt(0));
+		}
+	};
+	c.feed = () => {
+		const a = mm.scc1.a;
+		if (c.queue[0] === -1) {
+			c.queue.shift();
+			a.setLines(a.dcd, a.cts, true);
+			mm.schedule(mm.cpu.cycles + SS1.clock / 100, () => a.setLines(a.dcd, a.cts, false));
+		} else if (c.queue.length && a.receive(c.queue[0])) c.queue.shift();
+	};
+	return c;
 }
+const ttya = consoleOn(m, !quiet);
 
 const log = (s) => process.stderr.write(`[${(m.cpu.cycles / SECOND).toFixed(1)} s] ${s}\n`);
 
-async function shot(name, screen, rect) {
-	const which = screen ? [screen] : fbs.map((_, i) => i + 1);
+/** Shots of one machine's screens; a peer's are named m1-<shot>, m2-<shot>. */
+async function shotOf(pm, prefix, name, screen, rect) {
+	const which = screen ? [screen] : pm.fbs.map((_, i) => i + 1);
 	for (const n of which) {
-		const fb = fbs[n - 1];
+		const fb = pm.fbs[n - 1];
 		if (!fb) throw new Error(`there is no screen ${n}`);
-		const file = join(out, which.length > 1 || (screen && fbs.length > 1) ? `${name}.s${n}.png` : `${name}.png`);
+		const base = `${prefix}${name}`;
+		const file = join(out, which.length > 1 || (screen && pm.fbs.length > 1) ? `${base}.s${n}.png` : `${base}.png`);
 		if (rect) writeFileSync(file, await encodePng(crop(screenPicture(fb), ...rect)));
 		else writeCardPng(file, fb);
 		log(`shot ${file}`);
 	}
 }
+const shot = (name, screen, rect) => shotOf(primary, "", name, screen, rect);
 
-async function save(name) {
-	const file = join(out, `${name}.zip`);
-	writeFileSync(file, await saveSun4cZip(m, name, diskShas()));
+async function saveOf(pm, prefix, name) {
+	const file = join(out, `${prefix}${name}.zip`);
+	writeFileSync(file, await saveSun4cZip(pm.m, name, diskShas()));
 	log(`saved ${file}`);
 }
+const save = (name) => saveOf(primary, "", name);
+
+// A peer's steps are expanded like the recipe's, with the same includes and definitions.
+const peerSpecs = spec.peers ?? [];
+const peerOps = peerSpecs.map((peer) => (peer.steps ? expandRecipe({ ...spec, steps: peer.steps }, libraries) : []));
 
 const templates = new Map();
-for (const png of templatesOf(ops)) templates.set(png, await decodePng(readFileSync(resolve(here, png))));
+for (const png of [...templatesOf(ops), ...peerOps.flatMap((o) => templatesOf(o))])
+	if (!templates.has(png)) templates.set(png, await decodePng(readFileSync(resolve(here, png))));
 
 let start = 0;
 if (fromMark) {
@@ -174,10 +193,34 @@ if (fromMark) {
 }
 m.setTime(clock);
 
-// Peer machines on the switch (m1, m2, ...): booted from their snapshots, they only answer the
-// network while the primary's recipe runs, for a two-machine ping and, later, SimCity's AddPlayer.
+/** A RecipePlayer driving one machine: its keyboard, mouse, screens and console. */
+const playerFor = (pm, con, prefix, theOps, from) =>
+	new RecipePlayer(
+		{
+			m: pm.m,
+			keyboard: pm.keyboard,
+			mouse: pm.mouse,
+			screens: pm.fbs,
+			desktop: mc.desktop,
+			templates,
+			console: () => con.text,
+			serial: con.send,
+			shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
+			save: (name) => saveOf(pm, prefix, name),
+			say: (text) => log(`${prefix}say: ${text}`),
+			log: (s) => log(`${prefix}${s}`),
+			now: () => performance.now(),
+		},
+		theOps,
+		from,
+	);
+
+const player = playerFor(primary, ttya, "", ops, start);
+
+// Peer machines on the switch (m1, m2, ...), each resumed from its snapshot. A peer with steps
+// plays them alongside the primary's, in lockstep; one without only answers the network.
 const peers = [];
-for (const peer of spec.peers ?? []) {
+for (const [i, peer] of peerSpecs.entries()) {
 	const from = peer.from ?? peer;
 	const pm = buildMachine();
 	if (from.snapshot && from.snapshot !== "boot") {
@@ -185,34 +228,13 @@ for (const peer of spec.peers ?? []) {
 	}
 	pm.m.setTime(clock);
 	sw.attach(pm.net, sw.nextAddress());
+	pm.name = `m${i + 1}`;
+	pm.ttya = consoleOn(pm.m, false);
+	if (peerOps[i].length) pm.player = playerFor(pm, pm.ttya, `${pm.name}-`, peerOps[i], 0);
 	peers.push(pm);
-	log(`peer ${pm.net.address.join(".")} resumed ${from.snapshot ?? "boot"}`);
+	log(`peer ${pm.name} ${pm.net.address.join(".")} resumed ${from.snapshot ?? "boot"}${pm.player ? `, ${peerOps[i].length} ops` : ""}`);
 }
-
-const player = new RecipePlayer(
-	{
-		m,
-		keyboard,
-		mouse,
-		screens: fbs,
-		desktop: mc.desktop,
-		templates,
-		console: () => consoleText,
-		serial: (text) => {
-			for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{break\})/)) {
-				if (part === "{break}") serialIn.push(-1);
-				else for (const ch of part) serialIn.push(ch.charCodeAt(0));
-			}
-		},
-		shot,
-		save,
-		say: (text) => log(`say: ${text}`),
-		log,
-		now: () => performance.now(),
-	},
-	ops,
-	start,
-);
+const drivers = [{ name: "m0", player, feed: ttya.feed }, ...peers.filter((p) => p.player).map((p) => ({ name: p.name, player: p.player, feed: p.ttya.feed }))];
 
 const wall0 = performance.now();
 const emu0 = m.cpu.cycles / SECOND;
@@ -220,11 +242,12 @@ let lastProgress = wall0;
 let lastWhere = "";
 
 async function finish(why) {
-	const failed = player.state !== "done";
+	const failed = !!why || player.state !== "done";
 	if (failed) {
 		if (why) player.error ||= why;
 		log(`FAILED: ${player.error}`);
 		if (fbs.length) await shot("failed", null, null);
+		for (const p of peers) if (p.fbs.length) await shotOf(p, `${p.name}-`, "failed", null, null);
 	}
 	const wall = (performance.now() - wall0) / 1000;
 	const emulated = m.cpu.cycles / SECOND - emu0;
@@ -245,6 +268,9 @@ async function finish(why) {
 			speed: l.wall > 0 ? Number(((l.to - l.from) / (l.wall / 1000)).toFixed(2)) : null,
 		})),
 		...(player.learned.length ? { learned: player.learned } : {}),
+		...(peers.length
+			? { network: { switch: { ...sw.counts }, ...Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, { ...p.net.counts }])) } }
+			: {}),
 	};
 	writeFileSync(join(out, "report.yml"), stringify(report));
 	process.stderr.write(`\n${stringify(report)}`);
@@ -259,15 +285,22 @@ for (;;) {
 		if (m.cpu.cycles / SECOND > maxSeconds) await finish(`ran past --max ${maxSeconds} emulated s`);
 		m.run(slice);
 		for (const p of peers) p.m.run(slice);
-		feedSerial();
-		player.poll();
-		if (player.pending) await player.pending;
-		if (player.state !== "playing") await finish("");
+		for (const d of drivers) {
+			if (d.player.state !== "playing") continue;
+			d.feed();
+			d.player.poll();
+			if (d.player.pending) await d.player.pending;
+			if (d.player.state === "failed") await finish(d.player === player ? "" : `${d.name}: ${d.player.error}`);
+		}
+		if (drivers.every((d) => d.player.state === "done")) await finish("");
 	}
 	const now = performance.now();
-	const where = player.current?.where ?? "";
+	const where = drivers
+		.filter((d) => d.player.state === "playing")
+		.map((d) => `${d.name === "m0" || drivers.length === 1 ? "" : `${d.name} `}${d.player.current?.where ?? ""} ${d.player.current?.op ?? ""}`)
+		.join(" | ");
 	if (where !== lastWhere || now - lastProgress > 30_000) {
-		if (where !== lastWhere) log(`${where} ${player.current?.op ?? ""}`);
+		if (where !== lastWhere) log(where);
 		lastWhere = where;
 		lastProgress = now;
 	}

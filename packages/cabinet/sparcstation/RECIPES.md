@@ -68,6 +68,7 @@ include: [lib.yml]                       # definitions, and a machine, shared wi
 from: boot                               # or { snapshot: snaps/news-workstation/x.zip }
 peers:                                   # more machines on the switch (VIRTUAL-NETWORK.md), m1 up
   - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    steps: [openwin-olwm]                # optional: its own steps, played beside the primary's
 within: 600                              # how long a wait may take, unless it says (emulated s)
 machine:                                 # here or in an include; the recipe's own settings win
   model: ss2                             # ss1 or ss2
@@ -93,10 +94,18 @@ steps:
 
 `peers:` brings up more machines on the cabinet's switch, the primary being m0 (`192.168.60.10`)
 and the peers m1, m2, ... (`.11`, `.12`). Each resumes its own `from:` snapshot and runs in
-lockstep with the primary, but takes no steps: it is there to answer the network, for a
-two-machine `ping` ([`probe-switch-ping.yml`](recipes/news-workstation/probe-switch-ping.yml))
-and, later, SimCity's `AddPlayer`. The guests are each `192.168.60.2` to themselves; the switch
-and NAT give them their wire addresses (VIRTUAL-NETWORK.md).
+lockstep with the primary. A peer with no `steps:` only answers the network, as for a
+two-machine `ping` ([`probe-switch-ping.yml`](recipes/news-workstation/probe-switch-ping.yml)).
+A peer with `steps:` plays them on its own keyboard, mouse, screens and console, at the same
+time as the primary plays its own, with the recipe's includes and definitions. Its shots and
+saves are named `m1-<name>`. The run ends when every machine's steps are done, and fails when
+any machine's step fails; then every machine's screens are shot as `failed`, `m1-failed`. To
+make one machine wait for another, wait for what the other does to this machine's screen or
+network: in [`probe-simcitynet-addplayer.yml`](recipes/news-workstation/probe-simcitynet-addplayer.yml),
+m0's SimCity loops on `xdpyinfo` until m1's X server lets it in, and m1 waits to see SimCity's
+Chooser on its own screen. The guests are each `192.168.60.2` to themselves; the switch and NAT
+give them their wire addresses (VIRTUAL-NETWORK.md). With peers, `report.yml` has a `network:`
+section: what each adapter and the switch counted.
 
 Times are the machine's, in emulated seconds since power on, counted in SPARCstation 1 cycles
 on either model as `sparc-prom.mjs` counts them. Screens are numbered by slot from 1. Points are
@@ -209,7 +218,9 @@ it. What was learned finding SimCity for X11's silent sound server (12 December 
   it writes everything when the program exits), `adb` for a `core` (run the program from `/tmp`
   so it can write one): `$c` the stack, `$r` the registers, `<pc-0t32,0t16?ia` the code around
   the PC, `0xaddr,0t12/X` memory, `$x` the FPU, and `adb -w` to patch a copy of a binary to try
-  a fix before `build.sh` makes it. `dbx` is there too.
+  a fix before `build.sh` makes it. `dbx` is there too. `trace -o /tmp/tr -p PID &` attaches to
+  a running process; `kill -INT` the trace and it detaches and writes the file. SunOS's `grep`
+  takes one `-e`; `egrep -v 'a|b|c'` filters several.
 - **SimCity for X11 runs Tcl typed on its Talk line**, evaluated on Escape, with the result in
   the Controls window: `send Sound sound play Boing`, `list $SoundServers [winfo interps]`,
   `exec sh /tmp/t &`. Click the entry first: olwm gives the keys on a click.

@@ -182,6 +182,13 @@ Licenses, removed so the programs run on this machine. This is an archive for st
 - **SimCity HyperLook Edition** and **Multi Player SimCity for X11 2.17**: `sim` is a patched
   binary that needs no key (Tenox's); DUX's are kept as `sim.dux` and `res/sim.dux`.
   `simcity-keygen`, built on the machine, makes keys for the later Unix versions.
+- **More than one player on SimCity for X11** (`build.sh simmulti`). DUX's Tk opens a second X
+  display only when two words, `_MultiEnabled` and `_YesYes`, are equal, which a Multi Player
+  license made them. Tenox's patch skips the license but leaves them unequal, so `AddPlayer`
+  on any other display fails with "couldn't connect to display" before any socket is made.
+  Screens of one display share its connection, which is why two cgthrees worked. One `bne`
+  after their compare in Tk's `GetScreen`, at `0x4cbec`, is a `nop`. Tenox's binary is
+  `res/sim.tenox`.
 - **Virtuoso 1.0**: Tenox's patch, two branches changed so it skips its license server.
 
 ## Changed on purpose: SimCity for X11's Tcl, modernized
