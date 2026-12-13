@@ -187,7 +187,9 @@ Each step ends in something that can be shown.
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
    adapter at `.1`, the switch; two machines, `ping m1`. Built (13 December 2026,
    VIRTUAL-NETWORK.md): the switch is a SharedWorker, so the two machines can be in one tab or
-   two. SimCity on m0 opens a second player on m1's display over it (13 December 2026,
+   two. SimCity on m0 opens a second player on m1's display over it, `AddPlayer m1:0` by name,
+   and each player's sounds play from their own machine's speaker, through the sound server
+   `simcity-sound` starts there (13 December 2026,
    VIRTUAL-NETWORK.md#simcity-on-two-machines-13-december-2026), tested in every rebuild by
    `probe-simcitynet-addplayer.yml`.
 4. **Two players**: two tabs, then two computers; Invite players, the join snapshot, `AddPlayer

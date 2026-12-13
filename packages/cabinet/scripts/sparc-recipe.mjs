@@ -1,6 +1,7 @@
 // Plays a snapshot recipe (sparcstation/RECIPES.md) on the sun4c, headless: the machine it
 // names, from power on or from a snapshot, through its steps, writing its shots, snapshots and a
-// report of how long each stretch took, in emulated seconds and in wall time.
+// report of how long each stretch took, in emulated seconds and in wall time, and how many
+// samples each machine's speaker played that were not silence (heard).
 //
 //   node scripts/sparc-recipe.mjs RECIPE.yml [--out DIR] [--from-mark LABEL] [--max S] [--quiet]
 //   node scripts/sparc-recipe.mjs ops RECIPE.yml        the steps expanded, without running them
@@ -107,7 +108,13 @@ function buildMachine() {
 	const net = new Adapter();
 	net.toGuest = (f) => m.receiveFrame(f);
 	m.plug(net);
-	return { m, net, fbs, keyboard, mouse };
+	return { m, net, fbs, keyboard, mouse, heard: 0 };
+}
+
+// What a machine's speaker played, as the samples that were not silence, for the report.
+const heardBuf = new Float32Array(8192);
+function listen(pm) {
+	for (let n; (n = pm.m.audio.take(heardBuf)); ) for (let i = 0; i < n; i++) if (heardBuf[i] !== 0) pm.heard++;
 }
 
 const primary = buildMachine();
@@ -268,6 +275,7 @@ async function finish(why) {
 			speed: l.wall > 0 ? Number(((l.to - l.from) / (l.wall / 1000)).toFixed(2)) : null,
 		})),
 		...(player.learned.length ? { learned: player.learned } : {}),
+		heard: Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, p.heard])),
 		...(peers.length
 			? { network: { switch: { ...sw.counts }, ...Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, { ...p.net.counts }])) } }
 			: {}),
@@ -284,7 +292,11 @@ for (;;) {
 		if (m.cpu.errorMode) await finish(`the CPU stopped in error mode, trap ${m.cpu.errorTT.toString(16)}`);
 		if (m.cpu.cycles / SECOND > maxSeconds) await finish(`ran past --max ${maxSeconds} emulated s`);
 		m.run(slice);
-		for (const p of peers) p.m.run(slice);
+		listen(primary);
+		for (const p of peers) {
+			p.m.run(slice);
+			listen(p);
+		}
 		for (const d of drivers) {
 			if (d.player.state !== "playing") continue;
 			d.feed();

@@ -179,7 +179,8 @@ changed since it last looked, so waiting costs little.
 ## The report
 
 `report.yml`: the result, the error if it failed, the emulated and wall seconds and their ratio,
-and a lap for each stretch between marks with the same three numbers. On 12 December 2026,
+and a lap for each stretch between marks with the same three numbers, and `heard`: for each
+machine, how many samples its speaker played that were not silence. On 12 December 2026,
 `news-workstation-snapshotted` reached its desktop at 206 emulated seconds in 17 s of wall time,
 where its fixed times had waited to 400: power on to logged in 117 emulated s at about 12 times
 real time, OpenWindows to the desktop 80 s at 12.6. Waiting on the screen also shortened the

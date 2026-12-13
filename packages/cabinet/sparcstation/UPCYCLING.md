@@ -123,8 +123,13 @@ New files and settings on the NeWS workstation's disk, made by
 [news-workstation/build.sh](news-workstation/build.sh). Nothing that came with SunOS or a
 program is changed here.
 
-- **`.xinitrc`**: `xset m 1 1` (no mouse acceleration, for the page's pointer), `tilejets.ps` (the
-  console jet and the shell jet side by side instead of on top of each other), and the root menu.
+- **`.xinitrc`**: `xset m 1 1` (no mouse acceleration, for the page's pointer), `xhost +` (the
+  room's trust, below), `tilejets.ps` (the console jet and the shell jet side by side instead of
+  on top of each other), and the root menu.
+- **The network's names and trust** ([../VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)): `/etc/hosts`
+  names every machine of a room the same way in every cabinet (`m1`, `player1`, `m2.player1`),
+  `/etc/defaultrouter` is the cabinet's adapter, `192.168.60.1`, and root's and don's `.rhosts`
+  say `+`, as a 1993 lab's did. SunOS already came with `+` in `/etc/hosts.equiv`.
 - **The root menu** ([rootmenu.ps](news-workstation/rootmenu.ps)): new code. OpenWindows 3's
   root menu is olwm's, and owm had only the hooks for one. `rootmenu.ps` reads olwm's own menu
   file, `~/.openwin-menu`, in the server, and makes each menu a TNT pie menu.
@@ -133,7 +138,9 @@ program is changed here.
   server logs to `~/openwin.log` and `~/news11.log`, and to ttya.
 - **`/usr/local/bin`** launchers ([news-workstation/bin](news-workstation/bin)): `simcity`,
   `simcity-x11`, `cam`, `nemacs`, `news11`, `psiber`, `openwin-olwm` and the rest, each starting
-  its program from the right directory with the right environment. `nemacs` runs NeMACS in a jet
+  its program from the right directory with the right environment. `simcity-sound` starts SimCity
+  for X11's sound server alone, on the display of a player whose windows another machine's
+  SimCity opens. `nemacs` runs NeMACS in a jet
   under OpenWindows 3, where its NeWS 1.1 driver cannot load.
 - **`date`**: SunOS 4's `date` takes the tens digit of `%y` from the years since 1900, so 2026
   comes out as `<6`. The wrapper in `/usr/local/bin` gives two digits; HyperLook's clock reads it.

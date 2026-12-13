@@ -1,24 +1,28 @@
 recipe: probe-simcitynet-addplayer
 about: >
   A test, saving no snapshot: SimCity for X11 on one SPARCstation adding a player on another's
-  display, over the cabinet's switch (VIRTUAL-NETWORK.md, SIMCITYNET.md step 3). m1 starts
-  OpenWindows with olwm and lets anyone onto its X server; m0 resumes SimCity at its Chooser,
-  waits in the guest until m1's display answers, and evaluates AddPlayer 192.168.60.11:0 on its
-  Talk line. SimCity's X traffic crosses m0's LANCE, both adapters' NAT and the switch, and m1
-  waits to see the Chooser on its own screen. It needs the res/sim build.sh simmulti makes:
-  Tenox's opens only one X display.
+  display, over the cabinet's switch, by name, with the sounds playing on both (VIRTUAL-NETWORK.md,
+  SIMCITYNET.md step 3). m1 starts OpenWindows with olwm, whose .xinitrc lets the room onto its
+  X server, and runs simcity-sound, SimCity's sound server on its display. m0 resumes SimCity at
+  its Chooser, waits in the guest until the Sound interpreter is in m1's display's registry,
+  evaluates AddPlayer m1:0 on its Talk line, then plays a sound to every player. SimCity's X
+  traffic crosses m0's LANCE, both adapters' NAT and the switch, and m1 waits to see the Chooser
+  on its own screen. The report's heard counts what each speaker played. It needs the res/sim
+  build.sh simmulti makes: Tenox's opens only one X display.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 peers:
   - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
     steps:
-      - later: { delay: 60, command: "until xhost +; do sleep 5; done" }
+      - later: { delay: 60, command: simcity-sound }
       - openwin-olwm
       - wait: { see: see/use-this-map.png, screen: 2, within: 1500 }
         note: m0's SimCity, on m1's screen
       - wait: { stable: 3, screen: 2, within: 300 }
       - mark: arrived
       - shot: arrived
+      - wait: 30
+        note: for m0's sound
 steps:
   - home
   - home
@@ -28,8 +32,10 @@ steps:
   - click: { at: [300, 234], screen: 2 }
     note: again, as the first motion after a resume can be lost
   - wait: 2
-  - type: "exec sh -c {until /usr/openwin/bin/xdpyinfo -display 192.168.60.11:0 > /dev/null 2>&1; do sleep 5; done}{Escape}"
-    note: SimCity waits here until m1's X server lets it in
+  - type: "exec sh -c {until /usr/openwin/bin/xprop -display m1:0 -root InterpRegistry 2> /dev/null | grep -s Sound; do sleep 5; done}{Escape}"
+    note: SimCity waits here until m1's X server lets it in and m1's sound server is on it
   - wait: 5
-  - type: "AddPlayer 192.168.60.11:0{Escape}"
+  - type: "AddPlayer m1:0{Escape}"
   - wait: 5
+  - type: "UIMakeSound fancy Computer{Escape}"
+  - wait: 30

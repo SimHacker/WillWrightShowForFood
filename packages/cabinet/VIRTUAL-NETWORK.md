@@ -211,7 +211,9 @@ What does need limits is what reaches the real world, all of it outside the gues
 3. On the disk: `/etc/hosts` as above, the default route, the room's trust (above), and a way
    for the second cabinet to allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
-   a step the page runs on joining.
+   a step the page runs on joining. Built (13 December 2026): `/etc/hosts`, the route and the
+   trust by `build.sh home`, `xhost +` in `.xinitrc`, and the launcher `simcity-sound`; the page
+   running it on joining is to come.
 4. Add Player... `player1:0` from the first cabinet's SimCity (on the switch, by address, built
    13 December 2026; see *SimCity on two machines*). Both hear their sounds: SimCity's
    `send` to the `Sound` interpreter goes through each player's X server to that player's own
@@ -301,8 +303,24 @@ failed with "couldn't connect to display" before making a socket. Two screens of
 share a connection, so the two-cgthree tests never met it. `build.sh simmulti` patches it
 ([UPCYCLING.md](sparcstation/UPCYCLING.md#fixes-and-patches-to-the-period-software)).
 
-Not there yet: names (`m1` is not in `/etc/hosts`, so the display is an address), the second
-player's sound server, and the page doing m1's `xhost` and m0's Add Player for two people.
+Then by name, with sound (13 December 2026). `build.sh home` writes the table above into
+`/etc/hosts` (`m0` to `m15`, and `player0` to `player15` with machines 0 to 3 each),
+`192.168.60.1` into `/etc/defaultrouter`, which SunOS's `rc.local` makes the default route, and
+`+` into root's and don's `.rhosts`; `/etc/hosts.equiv` already had `+`, root no password and
+the ptys `secure`. `.xinitrc` runs `xhost +`. `simcity-sound` starts SimCity's sound server on
+the display it is run on, once the display answers. It is a command and not part of every
+session because the server keeps `/dev/audio` open while it runs, and a SimCity started on that
+machine replaces it with its own.
+
+The test now has m1 run `simcity-sound`, and m0 wait until `Sound` is in m1's `InterpRegistry`
+(`xprop -display m1:0 -root`). Adding the player before that would lose their sound for good:
+SimCity drops a head's sound server after the first `send` that fails. Then m0 evaluates
+`AddPlayer m1:0` and `UIMakeSound fancy Computer`. m1's screen says
+`Added a player on X11 Display "m1:0.0".`, and the report's `heard` has 21,660 samples from
+each machine's speaker, m0's and m1's, and 2,120 frames crossed the switch.
+
+Not there yet: the page running `simcity-sound` on the joining machine and Add Player... on the
+host's, for two people.
 
 Still to come here: a direct `MessageChannel` between a pair of workers on their first frame, so
 same-tab traffic skips the `SharedWorker` (the optimization above); fleets and a room for more

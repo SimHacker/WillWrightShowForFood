@@ -41,7 +41,10 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
   simcity -s Tokyo & a scenario: Bern Boston Rio_de_Janeiro Detroit San_Francisco
                      Dullsville Tokyo Hamburg
   simcity-x11 &      Multi Player SimCity for X11 2.17 (DUX, 1994). Its "Add Player..."
-                     takes an X display: :0 for a second player on this screen
+                     takes an X display: :0 for a second player on this screen, m1:0
+                     for another machine of yours, player1:0 for another player's
+  simcity-sound      on the machine Add Player... named: SimCity's sound server on its
+                     display, so that player hears their sounds; run it before joining
   hyperlook &        the HyperLook 1.5 runtime
   cam &              Don's Cellular Automata Machine for HyperLook, with the Lava Lamp
   maker &            FrameMaker 2.1.1 for OPEN LOOK; try /home/framemaker/docs/Demo.doc

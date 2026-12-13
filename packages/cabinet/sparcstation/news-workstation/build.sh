@@ -83,15 +83,34 @@ home() {
 	$U put "$SYS" "$HERE/vwm.ps" /usr/local/news/vwm.ps --gid 10 --mode 444
 	# The console jet at the top of the screen and the shell jet under it, which .xinitrc runs.
 	$U put "$SYS" "$HERE/tilejets.ps" /usr/local/news/tilejets.ps --gid 10 --mode 444
-	for f in date goodnews simcity simcity-x11 cam openwin-olwm nemacs sunview; do
+	for f in date goodnews simcity simcity-x11 simcity-sound cam openwin-olwm nemacs sunview; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 
-	# The host is bongo, Don's SPARCstation 2. More names for it go after it in /etc/hosts.
-	printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST" > "$T/hosts"
+	# The host is bongo, Don's SPARCstation 2, at 192.168.60.2 in every snapshot; the cabinet's
+	# adapter gives each machine its address on the wire (../../VIRTUAL-NETWORK.md). The names
+	# after it are the same in every cabinet: m0, m1, ... are my own machines, player<p> is player
+	# p's workstation and m<m>.player<p> their machine m. Here 16 machines and 16 players of 4.
+	{
+		printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST"
+		for m in $(seq 0 15); do echo "192.168.60.$((10 + m))	m$m"; done
+		for p in $(seq 0 15); do
+			echo "10.0.$p.10	player$p m0.player$p"
+			for m in 1 2 3; do echo "10.0.$p.$((10 + m))	m$m.player$p"; done
+		done
+	} > "$T/hosts"
 	$U put "$SYS" "$T/hosts" /etc/hosts --gid 10 --mode 644
 	echo "$HOST" > "$T/hostname.le0"
 	$U put "$SYS" "$T/hostname.le0" /etc/hostname.le0 --gid 10 --mode 644
+	# The other networks are through the adapter, the router at .1; rc.local adds the route.
+	echo 192.168.60.1 > "$T/defaultrouter"
+	$U put "$SYS" "$T/defaultrouter" /etc/defaultrouter --gid 10 --mode 644
+	# A room trusts every machine in it, as a 1993 lab did: + in /etc/hosts.equiv (as SunOS
+	# came) and in root's and don's .rhosts, root with no password, the ptys secure in
+	# /etc/ttytab (as SunOS came), and xhost + in .xinitrc.
+	echo + > "$T/rhosts"
+	$U put "$SYS" "$T/rhosts" /.rhosts --gid 10 --mode 644
+	$U put "$SYS" "$T/rhosts" /home/don/.rhosts --uid 100 --gid 10 --mode 644
 
 	# The second cgthree, in SBus slot 3: the kernel numbers the frame buffers it finds, and
 	# MAKEDEV made only cgthree0. OpenWindows on both is openwin -dev /dev/cgthree0 -dev /dev/cgthree1.

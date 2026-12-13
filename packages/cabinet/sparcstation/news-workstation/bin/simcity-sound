@@ -1,0 +1,13 @@
+#!/bin/sh
+# SimCity for X11's sound server on this display, for a player whose windows another machine's
+# SimCity opens here (Add Player... m1:0): it sends each sound to the Sound interpreter on the
+# display that player's window is on. It waits for the display, starts the server in the
+# background and returns. The server keeps /dev/audio open until it is killed, and a SimCity
+# started here replaces it with its own.
+DISPLAY=${DISPLAY-:0}
+export DISPLAY
+until /usr/openwin/bin/xdpyinfo > /dev/null 2>&1; do sleep 5; done
+cd /home/SimCity-X11 || exit 1
+SIMHOME=/home/SimCity-X11 LD_LIBRARY_PATH=/usr/ucblib
+export SIMHOME LD_LIBRARY_PATH
+res/sounddev > /dev/null 2>&1 &

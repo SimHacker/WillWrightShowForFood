@@ -29,6 +29,9 @@ fi
 
 # The cursor moves a pixel for a pixel, so the page's pointer lands where the browser's is.
 xset m 1 1
+# A room trusts its machines, as a 1993 lab did: any of them may open windows here, as another
+# machine's SimCity does when its Add Player... names this display.
+xhost + > /dev/null
 
 $HOME/.openwin-init
 # The console jet at the top of the screen and the shell jet under it (tilejets.ps), once both
