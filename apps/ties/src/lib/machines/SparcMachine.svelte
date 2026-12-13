@@ -234,6 +234,14 @@
 	let tracking = $state(false);
 	/** @type {{ model: string, seconds: number, speed: number, bytes: number, written: number, kept: boolean, rate: number } | null} */
 	let stats = $state(null);
+	/** This machine's address on the switch, as `a.b.c.d`, once it has joined. */
+	let netAddress = $state('');
+	/** Every machine on the switch, this one too. @type {string[]} */
+	let netMembers = $state([]);
+	/** A fleet address's name in the guests' /etc/hosts: 192.168.60.11 is m1. @param {string} ip */
+	const fleetName = (ip) => (ip.startsWith('192.168.60.') ? `m${Number(ip.split('.')[3]) - 10}` : ip);
+	const netName = $derived(netAddress ? fleetName(netAddress) : '');
+	const netOthers = $derived(netMembers.filter((ip) => ip !== netAddress));
 
 	/** The guides in packages/cabinet/guides, each a node of the outline on the pages of the systems it is about. */
 	const GUIDES = [
@@ -248,7 +256,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -376,7 +384,12 @@
 		// other tabs. The dedicated worker's `net` messages are bridged to it, frames as transferred
 		// ArrayBuffers, so two SPARCstations reach each other without the page copying their traffic.
 		const sw = new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module' });
-		sw.port.onmessage = (e) => w.postMessage(e.data, e.data.net === 'frame' ? [e.data.packet] : []);
+		sw.port.onmessage = (e) => {
+			const d = e.data;
+			if (d.net === 'joined') netAddress = d.address.join('.');
+			if (d.net === 'joined' || d.net === 'members') netMembers = d.members.map((/** @type {number[]} */ ip) => ip.join('.'));
+			w.postMessage(d, d.net === 'frame' ? [d.packet] : []);
+		};
 		sw.port.start();
 		w.onmessage = (e) => {
 			const msg = e.data;
@@ -839,7 +852,8 @@
 			bar.offer('key-pace', 'Keys at real speed', keyPaceBox, 'control', ['sparc-run']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
 			bar.offer('sparc-stats', 'Running', statsPanel, 'panel', ['sparc-run'], statsBrief),
-			bar.offer('sparc-disk', 'The disk', diskPanel, 'panel', ['sparc-disk'], diskBrief)
+			bar.offer('sparc-disk', 'The disk', diskPanel, 'panel', ['sparc-disk'], diskBrief),
+			bar.offer('sparc-net', 'The network', netPanel, 'panel', ['sparc-net'], netBrief)
 		];
 		return () => off.forEach((stop) => stop());
 	});
@@ -955,6 +969,32 @@
 			The disk is fetched as the machine reads it.
 		{/if}
 	</p>
+{/snippet}
+
+{#snippet netBrief()}
+	<span>{netName}</span>
+{/snippet}
+
+{#snippet netPanel()}
+	<p class="note">
+		{#if netAddress}
+			This SPARCstation is <code>{netName}</code> on this browser's network, {netAddress} on the wire. Inside, it is
+			192.168.60.2, as every snapshot of it is.
+			{#if netOthers.length}
+				The others: {#each netOthers as ip, i (ip)}{i ? ', ' : ''}<code>{fleetName(ip)}</code> ({ip}){/each}.
+			{:else}
+				No other machine is on it yet. Open this page in another tab, and that one joins it.
+			{/if}
+		{:else}
+			Joining this browser's network.
+		{/if}
+	</p>
+	{#if system === 'newsws' && netAddress}
+		<p class="note">
+			SimCity for X11 with another player: run <code>simcity-sound</code> on this machine, so you hear your
+			sounds, then Add Player... <code>{netName}:0</code> in the SimCity on theirs.
+		</p>
+	{/if}
 {/snippet}
 
 {#snippet windowButton(/** @type {number} */ slot = -1)}
@@ -1137,6 +1177,10 @@
 				<Outline id="sparc-disk" move={moveNode} title="The disk" hint="What has been read from the disk image, and the writes this browser keeps" summary={diskSummary} pin={{ bar, id: 'sparc-disk' }}>
 					{@render diskPanel()}
 					<p class="note">Host ID {modelId === 'ss1' ? '51000001' : '55000001'}. Ethernet address 8:0:20:0:0:1. The clock is this computer's time.</p>
+				</Outline>
+			{:else if key === 'sparc-net'}
+				<Outline id="sparc-net" move={moveNode} title="The network" hint="This machine's name and address on the switch, and the other machines on it, in this tab and others" summary={netName} pin={{ bar, id: 'sparc-net' }}>
+					{@render netPanel()}
 				</Outline>
 			{:else if key === 'sparc-snaps'}
 				<Outline id="sparc-snaps" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">

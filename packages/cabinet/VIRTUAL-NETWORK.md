@@ -319,6 +319,11 @@ SimCity drops a head's sound server after the first `send` that fails. Then m0 e
 `Added a player on X11 Display "m1:0.0".`, and the report's `heard` has 21,660 samples from
 each machine's speaker, m0's and m1's, and 2,120 frames crossed the switch.
 
+In the page, each SPARCstation's **The network** node shows its name and address on the switch
+(`m1`, `192.168.60.11`), the other machines on it, and on the NeWS workstation the two steps:
+`simcity-sound` here, Add Player... `m1:0` there. Checked in two tabs that they name each other
+`m0` and `m1`; Add Player... across two tabs is tested headless so far, not yet by hand.
+
 Not there yet: the page running `simcity-sound` on the joining machine and Add Player... on the
 host's, for two people.
 
