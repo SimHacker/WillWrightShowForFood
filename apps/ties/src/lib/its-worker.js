@@ -21,7 +21,8 @@
 // In: { type: 'start', ... }, { type: 'keys', text }, { type: 'speed', rate, zoom, clocked }, { type: 'dance', on },
 // { type: 'switches', word }.
 // Out: out (text), phase (what it is doing), keyed (the keys a step typed, in order with the
-// output), stats, dance, halt, error. In also: syslog (where
+// output), stats, dance, halt, error, console (a snapshot's paper, for the page to show on a
+// start from one). In also: syslog (where
 // the system job types its log: tty 0 for the console, -1 for nowhere), idle (whether GUNNER may
 // log out an idle console; if not, the console's last input time is kept current once a second).
 //
@@ -35,7 +36,7 @@
 // snapshot directory (ka10/snapshot.ts) with PAGE_FILE beside it; load ({ n, files }) puts one
 // back into the machine running, which must be the same system on the same packs, and answers
 // loaded ({ n }). Either answers snapError ({ n, message }) instead.
-import { ItsMachine, MemoryStore, Tops10Machine, itsJobTable, itsJobs, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs } from '@wwsff/cabinet/ka10';
+import { ItsMachine, MemoryStore, Tops10Machine, itsJobTable, itsJobs, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip } from '@wwsff/cabinet/ka10';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
@@ -51,6 +52,8 @@ const USER_KEY = 0o1000000;
 
 /** What the worker knows about a snapshot that the machine doesn't. */
 const PAGE_FILE = 'page/worker.json';
+/** The console's part of a snapshot, which the page keeps; the worker only forwards it on a start. */
+const CONSOLE_FILE = 'page/console.json';
 
 /** @typedef {{ keys?: string, wait?: string, prompt?: string, idle?: number, phase?: string }} Step */
 
@@ -355,7 +358,7 @@ async function bytesOf(url) {
 }
 
 /**
- * @param {{ boot: 'its' | 'tops10' | 'tape', tape: string, packs: string[], warm: { chunk: number, packs: Record<string, number[]> }, steps: Step[], pass?: string }} start
+ * @param {{ boot: 'its' | 'tops10' | 'tape', tape: string, packs: string[], warm: { chunk: number, packs: Record<string, number[]> }, steps: Step[], pass?: string, snapshot?: string }} start
  */
 async function begin(start) {
 	const tops10 = start.boot === 'tops10';
@@ -373,31 +376,53 @@ async function begin(start) {
 	passAt = start.pass ?? '';
 	if (start.boot !== 'tape') {
 		packs = start.packs.map((url, unit) => new RangePack(url, start.warm.chunk, unit));
-		const todo = packs.flatMap((p) => (start.warm.packs[p.url.slice(p.url.lastIndexOf('/') + 1)] ?? []).map((c) => [p, c]));
-		let done = 0;
-		post({ type: 'phase', text: `Fetching the packs: 0 of ${todo.length} chunks` });
-		const next = async () => {
-			for (let job = todo.shift(); job; job = todo.shift()) {
-				await /** @type {RangePack} */ (job[0]).prefetch(/** @type {number} */ (job[1]));
-				done++;
-				if (done % 8 === 0 || !todo.length) post({ type: 'phase', text: `Fetching the packs: ${done} of ${done + todo.length} chunks` });
-			}
-		};
-		await Promise.all(Array.from({ length: 8 }, next));
+		// A snapshot restores core and the written blocks, so its program is up without the boot's
+		// reads; the rest of a pack is still fetched the moment ITS reads it. Only a boot warms them.
+		if (!start.snapshot) {
+			const todo = packs.flatMap((p) => (start.warm.packs[p.url.slice(p.url.lastIndexOf('/') + 1)] ?? []).map((c) => [p, c]));
+			let done = 0;
+			post({ type: 'phase', text: `Fetching the packs: 0 of ${todo.length} chunks` });
+			const next = async () => {
+				for (let job = todo.shift(); job; job = todo.shift()) {
+					await /** @type {RangePack} */ (job[0]).prefetch(/** @type {number} */ (job[1]));
+					done++;
+					if (done % 8 === 0 || !todo.length) post({ type: 'phase', text: `Fetching the packs: ${done} of ${done + todo.length} chunks` });
+				}
+			};
+			await Promise.all(Array.from({ length: 8 }, next));
+		}
 		packs.forEach((p, u) => m?.dp.attach(u, p));
 	}
-	if (m instanceof Tops10Machine) m.boot();
-	else {
-		m.pt.attach(await bytesOf(start.tape));
-		m.bootPtr();
+	system = start.boot;
+	packNames = packs.map((p) => p.url.slice(p.url.lastIndexOf('/') + 1));
+	if (start.snapshot) {
+		// Load the machine straight from the snapshot, no boot: its state, core and written blocks
+		// (ka10/snapshot.ts), after the same checks the page's load makes. The console's paper is
+		// the page's to keep, so it is handed back rather than loaded here.
+		post({ type: 'phase', text: 'Loading the snapshot' });
+		const res = await fetch(start.snapshot);
+		if (!res.ok) throw new Error(`${start.snapshot} answered ${res.status}`);
+		const store = await unpackZip(new Uint8Array(await res.arrayBuffer()));
+		const page = store.has(PAGE_FILE) ? JSON.parse(store.text(PAGE_FILE)) : {};
+		if (page.system && page.system !== system) throw new Error(`This snapshot is of ${page.system}; this page is running ${system}.`);
+		if (Array.isArray(page.packs) && page.packs.join() !== packNames.join()) throw new Error(`This snapshot was taken on other packs: ${page.packs.join(', ')}.`);
+		m.loadSnapshot(store);
+		up = !!page.up;
+		if (store.has(CONSOLE_FILE)) post({ type: 'console', shown: JSON.parse(store.text(CONSOLE_FILE)) });
+		steps = [];
+		post({ type: 'phase', text: '' });
+	} else {
+		if (m instanceof Tops10Machine) m.boot();
+		else {
+			m.pt.attach(await bytesOf(start.tape));
+			m.bootPtr();
+		}
+		steps = start.steps;
 	}
 	m.cpu.SW = switches;
 	danceFrom(performance.now());
-	steps = start.steps;
 	lastActive = performance.now();
 	lastStatsWall = performance.now();
-	system = start.boot;
-	packNames = packs.map((p) => p.url.slice(p.url.lastIndexOf('/') + 1));
 	ready = true;
 	slice();
 }

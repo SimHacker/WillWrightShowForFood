@@ -26,15 +26,15 @@ entries:
   - id: zork
     title: PDP-10 ITS Zork
     path: games/zork
-    description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10: the page boots ITS, logs in and types :zork."
+    description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and standing West of House; another login boots ITS and types :zork."
     tags: { system: its, by: mit }
-    runs: { program: zork }
+    runs: { program: zork, snapshot: snaps/zork.zip }
   - id: adventure
     title: PDP-10 ITS Adventure
     path: games/adventure
-    description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. The page boots ITS, logs in and types :adventure, and sets you down at the end of a road."
+    description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. A snapshot loads it in an instant, logged in as GUEST and standing at the end of a road; another login boots ITS and types :adventure."
     tags: { system: its, by: crowther-woods }
-    runs: { program: adventure }
+    runs: { program: adventure, snapshot: snaps/adventure.zip }
   - id: mud
     title: PDP-10 TOPS-10 MUD
     path: games/mud

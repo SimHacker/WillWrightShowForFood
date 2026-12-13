@@ -6,7 +6,8 @@ import { sveltekit } from '@sveltejs/kit/vite';
 
 /**
  * In dev, the PDP-10's disk packs, with Range requests: ITS's at /packs/its/ from ITS_PACKS, and
- * TOPS-10's at /packs/tops10/ from TOPS10_PACKS. The live site serves them from the data disk
+ * TOPS-10's at /packs/tops10/ from TOPS10_PACKS; ITS's snapshots sit beside its packs under snaps/.
+ * The live site serves them from the data disk
  * (packages/cabinet/its/README.md, packages/cabinet/tops10/README.md); they are never built in.
  * The SPARCstation's disks, PROMs, NVRAM and snapshots at /packs/sparc/ from SPARC_WORK, by
  * the paths they have there (packages/cabinet/SPARCSTATION.md). The live site serves the same
@@ -15,7 +16,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
  */
 function itsPacks() {
 	const sets = [
-		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^rp03\.[0-3]$/ },
+		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
 		{
 			at: '/packs/sparc/',

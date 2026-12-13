@@ -367,8 +367,10 @@
 
 	/** @param {import('../its-programs.js').ItsLine} line */
 	function sendLine(line) {
-		if (line.steps) pdp10.typeSteps(line.steps);
-		else pdp10.type(line.keys ?? '');
+		// A caps program (Adventure) knows only upper case, so the compass and words type it that way.
+		const up = (/** @type {string} */ keys) => (program?.caps ? keys.toUpperCase() : keys);
+		if (line.steps) pdp10.typeSteps(line.steps.map((s) => (s.keys ? { ...s, keys: up(s.keys) } : s)));
+		else pdp10.type(up(line.keys ?? ''));
 		toBottom();
 		paper?.focus({ preventScroll: true });
 	}

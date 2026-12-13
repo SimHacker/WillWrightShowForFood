@@ -3,22 +3,32 @@
 // `boot ptr` reads DSKDMP off paper tape, then `its` and Altmode G start the system.
 //
 //   node scripts/ka10-its.mjs [workdir] [--rung simh|halves] [--login NAME] [--history N] [--seconds S]
-//                             [--fuzz DIAL] [--cmd TEXT --wait TEXT]...
+//                             [--fuzz DIAL] [--cmd TEXT --wait TEXT]... [--save ZIP]
 //
 // After logging in, each --cmd is typed with a Return and the console is run until it prints
 // the --wait that follows it, so `--cmd :macsym --wait "(C1)" --cmd "diff(x^3,x);" --wait "(C2)"`
 // drives MACSYMA. --fuzz puts the halves switch's floating point through fuzzy.ts with a dial
 // such as ulp=1,rate=0.01 or chop=8. In TEXT, \e is Altmode and ^X is Control-X.
 //
+// --save writes the machine as it stands, once the commands have run, to a snapshot zip the
+// PDP-10 page loads for an instant start (apps/ties/src/lib/its-worker.js): the KA10's state and
+// core, the packs' written blocks (ka10/snapshot.ts), page/worker.json (the system and the packs,
+// so the page loads it only onto the same) and page/console.json (the paper printed since login,
+// so the page shows the opening). It then loads the zip back into a fresh machine and types LOOK,
+// to prove the snapshot resumes. --paper-from TEXT starts the paper at the --cmd TEXT instead,
+// leaving out the steps before it. its/README.md has the commands for each snapshot.
+//
 // workdir holds dskdmp.rim and the packs rp03.0 to rp03.3 from the PDP-10/its
 // project's prebuilt image (default ~/GroundUp/git/its/dl/work). The packs are
 // only read: every block ITS writes stays in memory.
-import { openSync, readSync, readFileSync } from "node:fs";
+import { openSync, readSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { exactFloat } from "../dist/ka10/float.js";
 import { fuzzy, parseDial } from "../dist/ka10/fuzzy.js";
 import { ItsMachine } from "../dist/ka10/its.js";
+import { MemoryStore } from "../dist/save/store.js";
+import { packZip, unpackZip } from "../dist/save/zip.js";
 
 const args = process.argv.slice(2);
 const flag = (name, dflt) => {
@@ -33,6 +43,8 @@ const history = Number(flag("--history", "0"));
 const seconds = Number(flag("--seconds", "120"));
 const rung = flag("--rung", "simh");
 const fuzz = flag("--fuzz", "");
+const save = flag("--save", "");
+const paperFrom = flag("--paper-from", "");
 const cmds = [];
 for (let i = args.indexOf("--cmd"); i >= 0; i = args.indexOf("--cmd")) {
 	const unescape = (t) => t.replace(/\\e/g, "\x1b").replace(/\^([@-_])/g, (_, c) => String.fromCharCode(c.charCodeAt(0) - 64));
@@ -42,6 +54,13 @@ for (let i = args.indexOf("--cmd"); i >= 0; i = args.indexOf("--cmd")) {
 	cmds.push({ text, wait: w });
 }
 const dir = args[0] ?? join(homedir(), "GroundUp/git/its/dl/work");
+
+// The packs by unit, as both this script and the page attach them (apps/ties PACKS): a snapshot
+// saves each unit's written blocks under its number, so the two must agree.
+const PACK_UNITS = ["rp03.2", "rp03.3", "rp03.0", "rp03.1"];
+// The console output already printed when the program's commands began, so the paper a snapshot
+// keeps is the game from its opening on, not the login before it.
+let paperStart = 0;
 
 const BLOCK = 128 * 8;
 class FilePack {
@@ -132,8 +151,10 @@ if (ok) {
 		const t2 = cpu.events.now;
 		while (cpu.events.now < t2 + 2 * ticksPerSecond) cpu.run(10_000);
 		report("login");
+		paperStart = m.output.length;
 		for (const c of cmds) {
 			if (!ok) break;
+			if (c.text === paperFrom) paperStart = m.output.length;
 			mark = m.output.length;
 			m.cty.type(`${c.text}\r`);
 			if (c.wait) ok = runUntil(c.wait, mark);
@@ -144,6 +165,35 @@ if (ok) {
 			report(JSON.stringify(c.text));
 		}
 	}
+}
+if (save && ok) {
+	// The paper the page shows, from the program's opening on: plain lines, control codes dropped.
+	const paper = m.output.slice(paperStart);
+	const lines = paper.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/[\x00-\x09\x0b-\x1f\x7f]/g, ""));
+	while (lines.length > 1 && lines.at(-1) === "") lines.pop();
+
+	const store = new MemoryStore();
+	m.saveSnapshot(store, "its");
+	store.put("page/worker.json", JSON.stringify({ system: "its", packs: PACK_UNITS, up: true }));
+	store.put("page/console.json", JSON.stringify({ lines: lines.length ? lines : [""], told: null }));
+	const bytes = await packZip(store, "auto");
+	mkdirSync(dirname(save), { recursive: true });
+	writeFileSync(save, bytes);
+	console.error(`[saved ${save}: ${(bytes.length / 1024).toFixed(0)} KB, ${store.files.size} files, ${lines.length} lines of paper]`);
+
+	// Load it back into a fresh machine on fresh packs and type LOOK: a game that resumes prints
+	// its room again, so the last --wait text comes back.
+	const room = cmds.at(-1)?.wait ?? "";
+	const check = new ItsMachine({ rung, print: () => {} });
+	PACK_UNITS.forEach((name, u) => check.dp.attach(u, new FilePack(join(dir, name))));
+	check.loadSnapshot(await unpackZip(bytes));
+	const mark = check.output.length;
+	check.cty.type("LOOK\r");
+	const until = check.cpu.events.now + 5 * ticksPerSecond;
+	while (check.cpu.events.now < until && check.output.indexOf(room, mark) < 0) check.cpu.run(10_000);
+	const resumed = !!room && check.output.indexOf(room, mark) >= 0;
+	console.error(resumed ? `[round-trip: LOOK printed ${JSON.stringify(room)} again, the snapshot resumes]` : `[round-trip: LOOK did not print ${JSON.stringify(room)}]`);
+	ok = resumed;
 }
 if (fuzz) console.error(`[fuzz ${fuzz}: ${cpu.float.perturbed} of ${cpu.float.results} floating results changed]`);
 if (cpu.coprocessed) {

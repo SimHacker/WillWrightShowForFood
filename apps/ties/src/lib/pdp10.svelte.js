@@ -262,6 +262,10 @@ class Pdp10 {
 		if (this.switchOn(0)) this.flip(0);
 		const boot = runs.boot === 'tape' || runs.boot === 'tops10' ? runs.boot : 'its';
 		const login = String(values.login ?? 'guest').replace(/[^A-Za-z0-9]/g, '').slice(0, 6) || 'guest';
+		// A snapshot beside the packs (runs.snapshot, snaps/<id>.zip): the worker loads it instead of
+		// booting, for an instant start already in the program (its-worker.js). It was made logged
+		// in as GUEST, so another login boots and logs in as that name instead.
+		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`/packs/${boot === 'tops10' ? 'tops10' : 'its'}/${runs.snapshot}`, location.href).href : '';
 		const program = programFor(String(runs.program ?? 'ddt'));
 		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, !!program?.speak);
 		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
@@ -269,7 +273,7 @@ class Pdp10 {
 		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));
 		/** @type {{ keys?: string, wait?: string, idle?: number, phase?: string }[]} */
 		const steps =
-			boot === 'tape'
+			snapshot || boot === 'tape'
 				? []
 				: boot === 'tops10'
 					? [...TOPS10_BOOT, ...started]
@@ -301,7 +305,7 @@ class Pdp10 {
 		this.system = boot;
 		this.#bootView = this.view;
 		this.#beeper.preload();
-		this.phase = boot === 'tape' ? `Reading ${runs.tape} off paper tape` : 'Starting the worker';
+		this.phase = snapshot ? 'Loading the snapshot' : boot === 'tape' ? `Reading ${runs.tape} off paper tape` : 'Starting the worker';
 		this.error = '';
 		this.halt = null;
 		this.stats = null;
@@ -326,7 +330,8 @@ class Pdp10 {
 			packs: (boot === 'tops10' ? TOPS10_PACKS.map((f) => `/packs/tops10/${f}`) : PACKS).map(abs),
 			warm: boot === 'tops10' ? tops10Warm : warm,
 			steps,
-			pass: runs.pass === undefined ? '' : String(runs.pass)
+			pass: runs.pass === undefined ? '' : String(runs.pass),
+			snapshot
 		});
 		w.postMessage({ type: 'speed', rate: this.rate, zoom: this.zoom, clocked: this.clocked });
 		w.postMessage({ type: 'switches', word: this.switches });
@@ -372,7 +377,20 @@ class Pdp10 {
 	async restore(files) {
 		await this.#ask({ type: 'load', files: [...files].filter(([path]) => path !== CONSOLE_FILE) });
 		const saved = files.get(CONSOLE_FILE);
-		const shown = saved ? JSON.parse(new TextDecoder().decode(saved)) : {};
+		this.#showPaper(saved ? JSON.parse(new TextDecoder().decode(saved)) : {});
+		this.phase = '';
+		this.error = '';
+		this.halt = null;
+		this.running = true;
+	}
+
+	/**
+	 * Show a snapshot's console: the paper as it was, the glass as the paper's last lines, and what
+	 * ITS was told the terminal is. The display starts blank; ^L has ITS draw it again. Used both
+	 * for a restore from the shelf and for a start from a snapshot, whose paper the worker hands back.
+	 * @param {{ lines?: unknown, told?: unknown }} shown
+	 */
+	#showPaper(shown) {
 		this.lines = Array.isArray(shown.lines) && shown.lines.length ? shown.lines.map(String) : [''];
 		this.#col = this.lines.at(-1)?.length ?? 0;
 		this.#pending = '';
@@ -383,11 +401,7 @@ class Pdp10 {
 		this.glass = { lines: this.#glass.lines(), row: this.#glass.row, col: this.#glass.col };
 		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
 		this.display = this.#shown();
-		if (shown.told !== undefined) this.told = shown.told;
-		this.phase = '';
-		this.error = '';
-		this.halt = null;
-		this.running = true;
+		if (shown.told !== undefined) this.told = /** @type {View | null} */ (shown.told);
 	}
 
 	/** Ask for `count` words from `from`, as ITS sees them or, with `user`, the job running now; `mem` gets them. @param {number} from @param {number} count @param {boolean} user */
@@ -603,6 +617,7 @@ class Pdp10 {
 		else if (msg.type === 'symbols') this.symbols = msg.list;
 		else if (msg.type === 'jobs') this.jobs = { jobs: msg.jobs, trees: msg.trees };
 		else if (msg.type === 'jobs10') this.jobs10 = msg.jobs;
+		else if (msg.type === 'console') this.#showPaper(msg.shown);
 		else if (msg.type === 'saved' || msg.type === 'loaded' || msg.type === 'snapError') {
 			const asked = this.#asked.get(msg.n);
 			this.#asked.delete(msg.n);

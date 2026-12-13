@@ -44,6 +44,35 @@ when the page is.
 
 `node scripts/ka10-its-warm.mjs` remakes `warm.json` after the packs or the programs change.
 
+## Snapshots
+
+An entry with `runs.snapshot` (`snaps/<id>.zip`) starts in an instant instead of booting: the
+worker attaches the packs, fetches the zip and loads the KA10 from it (`ka10/snapshot.ts`: the
+processor's state, all of core, the devices, the event queue and every block ITS had written),
+and hands the paper it holds back to the page. Nothing is read off the packs until the running
+program asks for a block. A snapshot is made logged in as GUEST, so the page uses it only for
+that login; any other name boots ITS and logs in as before.
+
+The zips sit beside the packs in `snaps/`, served by `vite dev` from `ITS_PACKS` and on the
+server from `/data/releases/hyperties/packs/its/snaps/`, put there by
+`scripts/its-snaps-upload.sh`. Like the packs they are not in git. A snapshot holds only the
+blocks written on top of the packs it was taken on, so it is remade after the packs change.
+
+`scripts/ka10-its.mjs --save` makes one, after the commands have run, then loads it back into a
+fresh machine and types LOOK to prove it resumes (it must print the last `--wait` again):
+
+| Snapshot | Made with (after `--rung halves --login guest`) |
+| --- | --- |
+| `adventure.zip` | `--cmd :adventure --wait INSTRUCTIONS --cmd no --wait GULLY` |
+| `zork.zip` | `--cmd ':print guest;..new. (udir)' --wait 'FILE NOT FOUND' --cmd ':create guest;_msgs_ guest' --wait 'for help.' --cmd '^C' --wait '*' --cmd :zork --wait 'lies by the door.' --paper-from :zork` |
+
+Zork's first three commands make GUEST's directory and the `_MSGS_` file in it, as the page's boot
+does for `home` programs, so SAVE works from the snapshot. Each snapshot is made on the printing
+console, so the paper and glass views show it as it was; the display view gets no cursor codes from
+it, since ITS was never told it is a display. On loading, ITS prints `KA ITS revived!` (and Zork
+`SYSTEM has been REVIVED!`): its time of day has jumped from when the snapshot was made, as it did
+on a real machine after a long halt.
+
 ## Checked in Node (`scripts/ka10-its.mjs --rung halves --login DON`)
 
 - ITS comes up in 0.9 s of wall time; MACSYMA's `(C1)` in 2.2 s.
