@@ -1,0 +1,41 @@
+recipe: probe-room-addplayer
+about: >
+  A test, saving no snapshot: SimCity for X11 on player 0's workstation adding player 1 in a room
+  (VIRTUAL-NETWORK.md). The two machines are on two switches, one per player, joined by a trunk,
+  which is a function here and a WebRTC data channel between browsers. Player 1's m0 starts
+  OpenWindows with olwm and runs simcity-sound; player 0's SimCity waits until the Sound
+  interpreter is in player1's display's registry, evaluates AddPlayer player1:0 and plays a
+  sound to every player. Each packet crosses the trunk already in the receiving switch's terms,
+  from 10.0.0.10 to 192.168.60.10, so both guests see the other as a 10.0 address. The report's
+  heard counts each speaker's samples.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    player: 1
+    steps:
+      - later: { delay: 60, command: simcity-sound }
+      - openwin-olwm
+      - wait: { see: see/use-this-map.png, screen: 2, within: 1500 }
+        note: player 0's SimCity, on player 1's screen
+      - wait: { stable: 3, screen: 2, within: 300 }
+      - mark: arrived
+      - shot: arrived
+      - wait: 30
+        note: for player 0's sound
+steps:
+  - home
+  - home
+  - click: { at: [300, 234], screen: 2 }
+    note: the Talk line of SimCity Controls
+  - wait: 2
+  - click: { at: [300, 234], screen: 2 }
+    note: again, as the first motion after a resume can be lost
+  - wait: 2
+  - type: "exec sh -c {until /usr/openwin/bin/xprop -display player1:0 -root InterpRegistry 2> /dev/null | grep -s Sound; do sleep 5; done}{Escape}"
+    note: SimCity waits here until player 1's X server lets it in and their sound server is on it
+  - wait: 5
+  - type: "AddPlayer player1:0{Escape}"
+  - wait: 5
+  - type: "UIMakeSound fancy Computer{Escape}"
+  - wait: 30

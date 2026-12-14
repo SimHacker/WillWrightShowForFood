@@ -51,6 +51,31 @@ function patch16(sum: number, old: number, now: number): number {
 	return ~c & 0xffff;
 }
 
+/** Rewrites an address in an IP packet (src at 12, dst at 16) and repairs the header and transport checksums. */
+export function rewriteAddress(p: Uint8Array, at: number, ip: Ip4): void {
+	const ihl = (p[0]! & 15) * 4;
+	const proto = p[9]!;
+	let tsum = -1;
+	if (proto === IP_TCP) tsum = ihl + 16;
+	else if (proto === IP_UDP && ((p[ihl + 6]! << 8) | p[ihl + 7]!) !== 0) tsum = ihl + 6;
+	for (let w = 0; w < 4; w += 2) {
+		const old = (p[at + w]! << 8) | p[at + w + 1]!;
+		const now = (ip[w]! << 8) | ip[w + 1]!;
+		if (old === now) continue;
+		if (tsum >= 0 && tsum + 1 < p.length) {
+			const c = patch16((p[tsum]! << 8) | p[tsum + 1]!, old, now);
+			p[tsum] = c >> 8;
+			p[tsum + 1] = c & 0xff;
+		}
+		p[at + w] = ip[w]!;
+		p[at + w + 1] = ip[w + 1]!;
+	}
+	p[10] = p[11] = 0;
+	const hc = checksum(p, 0, ihl);
+	p[10] = hc >> 8;
+	p[11] = hc & 0xff;
+}
+
 function same(b: Uint8Array, at: number, ip: Ip4): boolean {
 	return b[at] === ip[0] && b[at + 1] === ip[1] && b[at + 2] === ip[2] && b[at + 3] === ip[3];
 }
@@ -89,7 +114,7 @@ export class Adapter {
 		if (packet.length < 20) return this.drop();
 		const p = packet.slice();
 		// 1:1 NAT in: the destination, this machine's fleet address, becomes the guest's .2.
-		this.natRewrite(p, 16, GUEST_IP);
+		rewriteAddress(p, 16, GUEST_IP);
 		const f = frame(14 + p.length);
 		f.set(GUEST_MAC, 0);
 		f.set(ROUTER_MAC, 6);
@@ -147,34 +172,9 @@ export class Adapter {
 	/** 1:1 NAT out: the guest's .2 source becomes this machine's fleet address; the packet goes to the switch. */
 	private route(f: Uint8Array, ihl: number, total: number): void {
 		const p = f.slice(14, 14 + total);
-		this.natRewrite(p, 12, this.address);
+		rewriteAddress(p, 12, this.address);
 		this.counts.routed++;
 		this.uplink(p);
-	}
-
-	/** Rewrites an address in an IP packet (src at 12, dst at 16) and repairs the header and transport checksums. */
-	private natRewrite(p: Uint8Array, at: number, ip: Ip4): void {
-		const ihl = (p[0]! & 15) * 4;
-		const proto = p[9]!;
-		let tsum = -1;
-		if (proto === IP_TCP) tsum = ihl + 16;
-		else if (proto === IP_UDP && ((p[ihl + 6]! << 8) | p[ihl + 7]!) !== 0) tsum = ihl + 6;
-		for (let w = 0; w < 4; w += 2) {
-			const old = (p[at + w]! << 8) | p[at + w + 1]!;
-			const now = (ip[w]! << 8) | ip[w + 1]!;
-			if (old === now) continue;
-			if (tsum >= 0 && tsum + 1 < p.length) {
-				const c = patch16((p[tsum]! << 8) | p[tsum + 1]!, old, now);
-				p[tsum] = c >> 8;
-				p[tsum + 1] = c & 0xff;
-			}
-			p[at + w] = ip[w]!;
-			p[at + w + 1] = ip[w + 1]!;
-		}
-		p[10] = p[11] = 0;
-		const hc = checksum(p, 0, ihl);
-		p[10] = hc >> 8;
-		p[11] = hc & 0xff;
 	}
 
 	/** An ICMP echo request to the router comes back as its reply. */

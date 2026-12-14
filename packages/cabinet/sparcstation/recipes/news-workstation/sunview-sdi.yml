@@ -11,7 +11,7 @@ steps:
   - wait: 120
     note: the tools in .sunview come up; the clock and meters keep the screen changing
   - point: [300, 450]
-    note: SunView sends the keys to the window under the mouse, the bongo shell tool
+    note: SunView sends the keys to the window under the mouse, the tumtum shell tool
   - shell: cd; sdi &
   - wait: 60
   - shot: sunview-sdi

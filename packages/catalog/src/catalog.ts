@@ -485,10 +485,17 @@ export class Catalog {
 				title: this.tagName(f, value),
 				children: es
 					.map((e) => ({ path: e.path, slug: lastSegment(e.path), title: e.title, entry: e, link: true, children: [] }))
-					.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }))
+					.sort(byTitle)
 			}));
 		return { path: f, slug: f, title: titleCase(f), children };
 	}
+}
+
+/**
+ * By title; one title for two entries is a system's boot and its snapshot, and the boot goes first.
+ */
+export function byTitle(a: { title: string; entry?: Entry }, b: { title: string; entry?: Entry }): number {
+	return a.title.localeCompare(b.title, undefined, { numeric: true }) || Number(!!a.entry?.runs?.snapshot) - Number(!!b.entry?.runs?.snapshot);
 }
 
 /**
@@ -502,7 +509,7 @@ function byOrder(folders: Map<string, Folder>) {
 		const ob = folders.get(b.path)?.order ?? b.entry?.order ?? Infinity;
 		const apart = !folders.has(a.path) && !folders.has(b.path) && a.entry && b.entry && a.entry.tags.machine?.[0] !== b.entry.tags.machine?.[0];
 		if (!apart && oa !== ob) return oa - ob;
-		return a.title.localeCompare(b.title, undefined, { numeric: true });
+		return byTitle(a, b);
 	};
 }
 

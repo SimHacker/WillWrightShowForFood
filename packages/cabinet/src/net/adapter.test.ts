@@ -236,6 +236,96 @@ test("switch: NAT rewrites a TCP segment's checksum so it still validates (what 
 	assert.ok(tcpOk(p, [192, 168, 60, 10], GUEST_IP), "TCP checksum repaired for the new source");
 });
 
+/** Two players' fleets, each with an m0 and an m1, and their switches joined by a trunk both ways. */
+function room() {
+	const sw = [new Switch(), new Switch()];
+	const guests: Uint8Array[][] = [[], [], [], []];
+	const machines = [0, 1].flatMap((p) =>
+		[0, 1].map((m) => {
+			const a = new Adapter();
+			a.toGuest = (f) => guests[p * 2 + m]!.push(f);
+			sw[p]!.attach(a, [192, 168, 60, 10 + m]);
+			return a;
+		}),
+	);
+	sw[0]!.player = 0;
+	sw[1]!.player = 1;
+	sw[0]!.setTrunk(1, (packet) => sw[1]!.fromTrunk(0, packet));
+	sw[1]!.setTrunk(0, (packet) => sw[0]!.fromTrunk(1, packet));
+	return { sw, machines, guests };
+}
+
+test("room: player 0's m0 pings player1, and the reply comes back as from player1, checksums right", () => {
+	const { sw, machines, guests } = room();
+	machines[0]!.transmit(icmpFrame(8, GUEST_IP, [10, 0, 1, 10]));
+	assert.equal(sw[0]!.counts.sent, 1);
+	assert.equal(sw[1]!.counts.received, 1);
+	assert.equal(guests[2]!.length, 1, "it reached player 1's m0");
+	const req = guests[2]![0]!;
+	assert.deepEqual([...req.subarray(26, 30)], [10, 0, 0, 10], "from player0's m0, 10.0.0.10");
+	assert.deepEqual([...req.subarray(30, 34)], [...GUEST_IP]);
+	assert.equal(checksum(req, 14, 34), 0);
+	assert.equal(checksum(req, 34, req.length), 0);
+
+	machines[2]!.transmit(icmpFrame(0, GUEST_IP, [10, 0, 0, 10]));
+	assert.equal(guests[0]!.length, 1, "the reply reached player 0's m0");
+	const rep = guests[0]![0]!;
+	assert.deepEqual([...rep.subarray(26, 30)], [10, 0, 1, 10], "from player1");
+	assert.equal(checksum(rep, 14, 34), 0);
+	assert.equal(rep[34], 0);
+
+	// m2.player1 is not there: player 0's side sends it, player 1's switch drops it.
+	machines[0]!.transmit(icmpFrame(8, GUEST_IP, [10, 0, 1, 12]));
+	assert.equal(sw[1]!.counts.dropped, 1);
+	// Player 2 is not in the room: dropped before the switch.
+	machines[0]!.transmit(icmpFrame(8, GUEST_IP, [10, 0, 2, 10]));
+	assert.equal(machines[0]!.counts.dropped, 1);
+});
+
+test("room: a player's own address turns around in its switch, from its own player address", () => {
+	const { sw, machines, guests } = room();
+	machines[0]!.transmit(icmpFrame(8, GUEST_IP, [10, 0, 0, 11]));
+	assert.equal(sw[0]!.counts.sent, 0, "nothing on the trunk");
+	assert.equal(guests[1]!.length, 1, "m1 got it");
+	assert.deepEqual([...guests[1]![0]!.subarray(26, 30)], [10, 0, 0, 10], "from m0.player0, so the reply comes back this way");
+});
+
+test("room: a trunk's packet must come from that trunk's player", () => {
+	const { sw, guests } = room();
+	const p = icmpFrame(8, [10, 0, 5, 10], [192, 168, 60, 10]).slice(14);
+	sw[1]!.fromTrunk(0, p);
+	assert.equal(guests[2]!.length, 0);
+	assert.equal(sw[1]!.counts.dropped, 1);
+});
+
+test("room: a TCP segment to another player still validates after both rewrites", () => {
+	const { machines, guests } = room();
+	const total = 40;
+	const f = new Uint8Array(14 + total);
+	f.set(ROUTER_MAC, 0);
+	f.set(GUEST_MAC, 6);
+	f.set([0x08, 0x00, 0x45, 0, total >> 8, total & 0xff, 0x45, 0x67, 0x40, 0, 64, 6], 12);
+	f.set(GUEST_IP, 26);
+	f.set([10, 0, 1, 10], 30);
+	const ip = checksum(f, 14, 34);
+	f[24] = ip >> 8;
+	f[25] = ip & 0xff;
+	f.set([0x90, 0x00, 0x17, 0x70, 0, 0, 0x30, 0x39, 0, 0, 0, 0, 0x50, 0x02, 0x20, 0x00], 34);
+	const pseudo = new Uint8Array(12 + 20);
+	pseudo.set(GUEST_IP, 0);
+	pseudo.set([10, 0, 1, 10], 4);
+	pseudo[9] = 6;
+	pseudo[11] = 20;
+	pseudo.set(f.subarray(34, 54), 12);
+	const tc = checksum(pseudo, 0, pseudo.length);
+	f[50] = tc >> 8;
+	f[51] = tc & 0xff;
+	machines[0]!.transmit(f);
+	assert.equal(guests[2]!.length, 1);
+	const p = guests[2]![0]!.subarray(14);
+	assert.ok(tcpOk(p, [10, 0, 0, 10], GUEST_IP), "valid for 10.0.0.10 to .2");
+});
+
 test("Sun4c: a frame from the network arrives after its time on the wire, not at once", () => {
 	const m = new Sun4c({ model: SS1, rom: new Uint8Array(4), epoch: 0 });
 	const arrived: number[] = [];

@@ -47,6 +47,8 @@
 	import SunKeys from './SunKeys.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
+	import { roomName, startUplink } from '../room-uplink.js';
+	import NetworkPanel from '../NetworkPanel.svelte';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -242,6 +244,58 @@
 	const fleetName = (ip) => (ip.startsWith('192.168.60.') ? `m${Number(ip.split('.')[3]) - 10}` : ip);
 	const netName = $derived(netAddress ? fleetName(netAddress) : '');
 	const netOthers = $derived(netMembers.filter((ip) => ip !== netAddress));
+	/** The address's settings, in the query or the fragment (`#room=…`, which stays out of the server's logs). */
+	const params =
+		typeof location === 'undefined'
+			? new URLSearchParams()
+			: new URLSearchParams([...new URLSearchParams(location.hash.slice(1)), ...new URLSearchParams(location.search)]);
+	/** The fleet: one switch for each in a browser, so `fleet=b` in the address is a second player in the same browser. */
+	const fleet = params.get('fleet') ?? '';
+	/** The room this tab joins, from `room=` in the address or Start a room. */
+	let roomAsked = $state(params.get('room') ?? '');
+	/** `u` with `room` in its fragment and out of its query. @param {URL} u @param {string} room */
+	const withRoom = (u, room) => {
+		u.searchParams.delete('room');
+		const h = new URLSearchParams(u.hash.slice(1));
+		h.set('room', room);
+		u.hash = h.toString();
+		return u;
+	};
+	/** The room the fleet is in, its player number in it, and the players its channels reach, from the switch. */
+	let netRoom = $state('');
+	let netPlayer = $state(0);
+	/** @type {number[]} */
+	let netPlayers = $state([]);
+	/** What this tab's uplink sees, if it is the fleet's uplink. @type {import('../room-uplink.js').RoomState | null} */
+	let roomState = $state(null);
+	/** This machine's name to the other players: player1 for player 1's m0, m2.player1 for their m2. */
+	const roomHost = $derived(netName === 'm0' ? `player${netPlayer}` : `${netName}.player${netPlayer}`);
+	/** The link that joins this room, on this page. */
+	const roomLink = $derived.by(() => {
+		if (!netRoom || typeof location === 'undefined') return '';
+		const u = new URL(location.href);
+		u.search = '';
+		u.hash = '';
+		return withRoom(u, netRoom).href;
+	});
+	/** Another port on the fleet's switch. */
+	const switchPort = () => new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module', name: fleet ? `fleet-${fleet}` : '' }).port;
+	$effect(() => {
+		const follow = () => {
+			const room = new URLSearchParams(location.hash.slice(1)).get('room');
+			if (room) roomAsked = room;
+		};
+		addEventListener('hashchange', follow);
+		return () => removeEventListener('hashchange', follow);
+	});
+	$effect(() => {
+		if (!roomAsked) return;
+		return startUplink({ room: roomAsked, port: switchPort(), fleet, onstate: (s) => (roomState = s) });
+	});
+	function startRoom() {
+		roomAsked = roomName();
+		history.replaceState(history.state, '', withRoom(new URL(location.href), roomAsked));
+	}
 
 	/** The guides in packages/cabinet/guides, each a node of the outline on the pages of the systems it is about. */
 	const GUIDES = [
@@ -380,21 +434,27 @@
 		worker = w;
 		// A snapshot from the shelf, named in the address, loads once the worker has a machine.
 		let asked = snapshotAsked();
-		// The switch (VIRTUAL-NETWORK.md): a SharedWorker for the origin, shared with the machines in
+		// The fleet's switch (VIRTUAL-NETWORK.md): a SharedWorker, shared with the fleet's machines in
 		// other tabs. The dedicated worker's `net` messages are bridged to it, frames as transferred
 		// ArrayBuffers, so two SPARCstations reach each other without the page copying their traffic.
-		const sw = new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module' });
-		sw.port.onmessage = (e) => {
+		const swPort = switchPort();
+		swPort.onmessage = (e) => {
 			const d = e.data;
 			if (d.net === 'joined') netAddress = d.address.join('.');
-			if (d.net === 'joined' || d.net === 'members') netMembers = d.members.map((/** @type {number[]} */ ip) => ip.join('.'));
+			if (d.net === 'joined' || d.net === 'members') {
+				netMembers = d.members.map((/** @type {number[]} */ ip) => ip.join('.'));
+				netRoom = d.room ?? '';
+				netPlayer = d.player ?? 0;
+				netPlayers = (d.players ?? []).filter((/** @type {number} */ p) => p !== netPlayer);
+			}
 			w.postMessage(d, d.net === 'frame' ? [d.packet] : []);
 		};
-		sw.port.start();
+		swPort.start();
 		w.onmessage = (e) => {
 			const msg = e.data;
 			if (msg.net) {
-				sw.port.postMessage(msg, msg.net === 'frame' ? [msg.packet] : []);
+				if (msg.net === 'join') Object.assign(msg, { title: entry.title, id: entry.id, page: location.pathname });
+				swPort.postMessage(msg, msg.net === 'frame' ? [msg.packet] : []);
 				return;
 			}
 			if (inspect.hear(msg)) return;
@@ -451,8 +511,8 @@
 			document.removeEventListener('visibilitychange', onHide);
 			for (const w of wins) w?.close();
 			send({ type: 'flush' });
-			sw.port.postMessage({ net: 'bye' });
-			sw.port.close();
+			swPort.postMessage({ net: 'bye' });
+			swPort.close();
 			w.terminate();
 			worker = null;
 		};
@@ -972,7 +1032,7 @@
 {/snippet}
 
 {#snippet netBrief()}
-	<span>{netName}</span>
+	<span>{netRoom ? roomHost : netName}</span>
 {/snippet}
 
 {#snippet netPanel()}
@@ -980,21 +1040,45 @@
 		{#if netAddress}
 			This SPARCstation is <code>{netName}</code> on this browser's network, {netAddress} on the wire. Inside, it is
 			192.168.60.2, as every snapshot of it is.
-			{#if netOthers.length}
-				The others: {#each netOthers as ip, i (ip)}{i ? ', ' : ''}<code>{fleetName(ip)}</code> ({ip}){/each}.
-			{:else}
-				No other machine is on it yet. Open this page in another tab, and that one joins it.
+			{#if !netOthers.length}
+				No other machine of yours is on it yet. Open this page in another tab, and that one joins it.
 			{/if}
 		{:else}
 			Joining this browser's network.
 		{/if}
 	</p>
+	{#if netRoom}
+		<p class="note">
+			In the room <code>{netRoom}</code> as player {netPlayer}, so to the others this machine is
+			<code>{roomHost}</code>.
+			{#if netPlayers.length}
+				Reached: {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{/each}.
+			{:else}
+				Nobody else is in it yet.
+			{/if}
+			{#if roomState?.players.some((p) => p.state !== 'open')}
+				Connecting: {#each roomState.players.filter((p) => p.state !== 'open') as p, i (p.player)}{i ? ', ' : ''}<code>player{p.player}</code> ({p.state}){/each}.
+			{/if}
+		</p>
+		<p class="note">Invite: <a href={roomLink}>{roomLink}</a></p>
+	{:else if roomAsked}
+		<p class="note">Joining the room <code>{roomAsked}</code>…</p>
+	{:else if netAddress}
+		<p class="note">
+			<button type="button" onclick={startRoom}>Start a room</button> to play with machines in other browsers, over WebRTC;
+			it gives you a link to send them.
+		</p>
+	{/if}
+	{#if roomState?.error}
+		<p class="note">{roomState.error}</p>
+	{/if}
 	{#if system === 'newsws' && netAddress}
 		<p class="note">
 			SimCity for X11 with another player: run <code>simcity-sound</code> on this machine, so you hear your
-			sounds, then Add Player... <code>{netName}:0</code> in the SimCity on theirs.
+			sounds, then Add Player... <code>{netRoom ? roomHost : netName}:0</code> in the SimCity on theirs.
 		</p>
 	{/if}
+	<NetworkPanel connect={switchPort} self={netAddress} guest={system === 'newsws' ? 'tumtum' : ''} />
 {/snippet}
 
 {#snippet windowButton(/** @type {number} */ slot = -1)}
@@ -1012,7 +1096,7 @@
 {#snippet status()}
 	<p class="status">
 		{#if error}
-			{error}
+			The SPARCstation did not start: above.
 		{:else if escNote}
 			{escNote}
 		{:else if phase}
@@ -1090,6 +1174,7 @@
 {/snippet}
 
 <div class="sparc" {@attach machine}>
+	{#if error}<p class="failed" role="alert">{error}</p>{/if}
 	{#each cards as _kind, slot (slot)}
 		{#if where[slot] === 'stage'}
 			{#if wins[slot]}
@@ -1179,7 +1264,7 @@
 					<p class="note">Host ID {modelId === 'ss1' ? '51000001' : '55000001'}. Ethernet address 8:0:20:0:0:1. The clock is this computer's time.</p>
 				</Outline>
 			{:else if key === 'sparc-net'}
-				<Outline id="sparc-net" move={moveNode} title="The network" hint="This machine's name and address on the switch, and the other machines on it, in this tab and others" summary={netName} pin={{ bar, id: 'sparc-net' }}>
+				<Outline id="sparc-net" move={moveNode} title="The network" hint="Everything on the network, live: this fleet's machines and switch, the other players and how WebRTC reaches them, every connection, the streams, and the configuration" summary={netRoom ? roomHost : netName} pin={{ bar, id: 'sparc-net' }}>
 					{@render netPanel()}
 				</Outline>
 			{:else if key === 'sparc-snaps'}
@@ -1286,6 +1371,13 @@
 	canvas:focus {
 		outline: 2px solid #4a7ab0;
 		outline-offset: -2px;
+	}
+	.failed {
+		margin: 0 0 0.5rem;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid #c8a040;
+		color: #e8d89f;
+		background: #2a2410;
 	}
 	.status {
 		margin: 0;

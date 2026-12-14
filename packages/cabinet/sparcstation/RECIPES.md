@@ -107,6 +107,12 @@ Chooser on its own screen. The guests are each `192.168.60.2` to themselves; the
 give them their wire addresses (VIRTUAL-NETWORK.md). With peers, `report.yml` has a `network:`
 section: what each adapter and the switch counted.
 
+A peer with `player: 1` is another player in a room instead: it gets a switch of its own, joined
+to the primary's by a trunk, a function standing in for the WebRTC data channel between two
+browsers. To the primary it is `player1` (`10.0.1.10`), and the primary is `player0` to it.
+[`probe-room-addplayer.yml`](recipes/news-workstation/probe-room-addplayer.yml) has SimCity on
+player 0 add player 1 this way.
+
 Times are the machine's, in emulated seconds since power on, counted in SPARCstation 1 cycles
 on either model as `sparc-prom.mjs` counts them. Screens are numbered by slot from 1. Points are
 screen pixels from the top left.

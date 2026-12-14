@@ -8,8 +8,8 @@
 	import { untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { afterNavigate, goto } from '$app/navigation';
-	import { parseLaunch, effectiveValues, launchUrl, showAll } from '@wwsff/catalog';
-	import { appleApps, catalog, CATALOG_BASE, entryForProgram } from './catalog.js';
+	import { byTitle, parseLaunch, effectiveValues, launchUrl, showAll } from '@wwsff/catalog';
+	import { appleApps, catalog, CATALOG_BASE, entryForProgram, startOf } from './catalog.js';
 	import { machineFor } from './machines.js';
 	import GuideDoc from './GuideDoc.svelte';
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
@@ -83,6 +83,7 @@
 	const values = $derived(entry ? effectiveValues(entry, launch?.values) : {});
 	const machine = $derived(machineFor(/** @type {string | undefined} */ (entry?.runs?.machine)));
 	const title = $derived(entry?.title ?? (folder?.title || 'Machine Room'));
+	const how = $derived(startOf(entry));
 
 	/** The machine this page has started; another one needs a fresh page. */
 	/** @type {string | undefined} */
@@ -264,7 +265,7 @@
 </script>
 
 <svelte:head>
-	<title>{path ? `${title} — Machine Room` : title}</title>
+	<title>{path ? `${how ? `${how.glyph} ` : ''}${title} — Machine Room` : title}</title>
 	<!-- Prerendered pages cannot see the query, so ?solo is applied by class until the script runs. -->
 	{@html `<script>if (/[?&]solo(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('solo')</script>`}
 </svelte:head>
@@ -285,8 +286,18 @@
 		data-sveltekit-reload={reloads(node.entry) ? '' : undefined}
 		title={node.entry?.description}
 		onclick={(ev) => look(ev, node)}
-		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{node.title}</a
+		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render started(node.entry)}{node.title}{@render startSaid(node.entry)}</a
 	>
+{/snippet}
+
+{#snippet started(/** @type {Entry | undefined} */ e)}
+	{@const s = startOf(e)}
+	{#if s}<span class="start" aria-hidden="true">{s.glyph}</span>{/if}
+{/snippet}
+
+{#snippet startSaid(/** @type {Entry | undefined} */ e)}
+	{@const s = startOf(e)}
+	{#if s}<span class="sr-only">, {s.says}</span>{/if}
 {/snippet}
 
 {#snippet chips(/** @type {Entry} */ e)}
@@ -422,7 +433,7 @@
 			<nav aria-label="Catalog">
 				{#if view === 'list'}
 					<ul class="flat">
-						{#each [...found].filter((e) => e.runs).sort((a, b) => a.title.localeCompare(b.title)) as e (e.id)}
+						{#each [...found].filter((e) => e.runs).sort((a, b) => byTitle({ title: a.title, entry: a }, { title: b.title, entry: b })) as e (e.id)}
 							<li class="leaf">{@render link({ path: e.path, slug: '', title: e.title, entry: e, children: [] })}</li>
 						{/each}
 					</ul>
@@ -461,7 +472,7 @@
 						>{#each crumbs.slice(0, -1) as c, i (c.path)}{#if i}/{/if}<a href={keep(`${CATALOG_BASE}${c.path}/`)}>{c.title}</a>{/each}:</span
 					>
 				{/if}
-				<h1>{title}</h1>
+				<h1>{@render started(entry)}{title}{@render startSaid(entry)}</h1>
 			</div>
 			{#if !solo && (entry?.description ?? folder?.folder?.description)}
 				<p class="about">{entry?.description ?? folder?.folder?.description}</p>
@@ -686,6 +697,29 @@
 		position: absolute;
 		left: 0.1rem;
 		color: #4f9a50;
+	}
+	/* A runnable entry's 🥾 or 📸 hangs between the bullet and the title, so a wrapped title lines up under its first word. */
+	li.leaf:has(> a > .start) {
+		padding-left: calc(0.85rem + 1.4em);
+	}
+	.start {
+		display: inline-block;
+		width: 1.4em;
+		font-style: normal;
+	}
+	li.leaf > a > .start {
+		margin-left: -1.4em;
+	}
+	li.leaf > a[aria-current='page'] > .start {
+		margin-left: calc(-1.4em - 0.25rem);
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	ul.saved {
 		padding-left: 0.2rem;

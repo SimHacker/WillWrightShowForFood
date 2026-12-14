@@ -28,6 +28,11 @@ hyperties.org {
 		reverse_proxy hyperties:3000
 	}
 
+	# The room server, its own container (apps/rooms). WebSocket upgrades pass through as is.
+	handle /rooms/* {
+		reverse_proxy rooms:3001
+	}
+
 	handle {
 		root * /data/releases/hyperties/current
 		@documents not path /_app/immutable/*

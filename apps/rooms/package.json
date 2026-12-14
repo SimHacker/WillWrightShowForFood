@@ -1,0 +1,13 @@
+{
+	"name": "rooms",
+	"private": true,
+	"type": "module",
+	"description": "Where browsers meet to set up WebRTC between their machines (packages/cabinet/VIRTUAL-NETWORK.md)",
+	"scripts": {
+		"start": "node server.mjs",
+		"test": "node --test rooms.test.mjs"
+	},
+	"dependencies": {
+		"ws": "^8.18.0"
+	}
+}

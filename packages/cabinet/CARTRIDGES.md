@@ -447,9 +447,12 @@ folders:
     A program on the bare machine has none ("PDP-7 DUEL", "PDP-10 HHTEST").
   - **Then the thing, by its own historic name and spelling**: DUEL, MACSYMA, "SimCity,
     HyperLook Edition".
-  - **A system with two ways to start** ends in Boot, from power on, or Instant, resumed from a
-    snapshot where it is ready to use: "SPARCstation SunOS 4.1.4 NeWS Workstation Boot" and "…
-    Instant". One that only boots is its name alone ("PDP-7 UNIX", "PDP-10 ITS").
+  - **How it starts is a glyph, not a word.** The catalog's lists, the page's heading and the
+    tab's title put 🥾 before an entry that boots from power on and 📸 before one that resumes a
+    snapshot (`runs.snapshot`), ready to use. A system with both is two entries with one title,
+    "🥾 SPARCstation SunOS 4.1.4 NeWS Workstation" and "📸 SPARCstation SunOS 4.1.4 NeWS
+    Workstation". A screen reader hears "boots from power on" or "resumes a snapshot" after the
+    title instead of the glyph's name.
   - **The tags say all of it and more**, for search and the trees by facet: the machine always,
     the system even where the title leaves it out, and the year, the authors, the publisher and
     the language.

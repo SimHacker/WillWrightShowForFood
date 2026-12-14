@@ -45,7 +45,7 @@ TENOX=$G/DonHopkins/sites/tenox.pdp-11.net/apps/simcity
 U="node $REPO/packages/sunos-ufs/dist/cli.js"
 SYS=$W/disks/news-workstation-work.hd
 SRC=$W/disks/news-workstation-src-work.hd
-HOST=bongo
+HOST=tumtum
 T=$(mktemp -d /tmp/news-workstation.XXXX)
 trap 'rm -rf "$T"' EXIT
 export COPYFILE_DISABLE=1
@@ -68,6 +68,11 @@ install_tar() {
 # scripts in /usr/local/bin, and the host's name. Also onto a work image that has been built on:
 # build.sh home.
 home() {
+	# The Sun console is 80 columns and wraps the 80th character onto a line of its own.
+	if awk 'length($0) > 79 { print FILENAME ":" NR ": " length($0) " columns"; bad = 1 } END { exit !bad }' "$HERE/home/README.txt"; then
+		echo "README.txt: keep lines to 79 columns" >&2
+		return 1
+	fi
 	for f in .cshrc .login .user.ps .NeWS .Xdefaults .xinitrc .openwin-init .openwin-menu .sunview .defaults README.txt; do
 		mode=644
 		case $f in .xinitrc | .openwin-init) mode=755 ;; esac
@@ -87,7 +92,7 @@ home() {
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done
 
-	# The host is bongo, Don's SPARCstation 2, at 192.168.60.2 in every snapshot; the cabinet's
+	# The host is tumtum, the name of Don's Sun 4/110, at 192.168.60.2 in every snapshot; the cabinet's
 	# adapter gives each machine its address on the wire (../../VIRTUAL-NETWORK.md). The names
 	# after it are the same in every cabinet: m0, m1, ... are my own machines, player<p> is player
 	# p's workstation and m<m>.player<p> their machine m. Here 16 machines and 16 players of 4.

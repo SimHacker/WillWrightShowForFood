@@ -9,7 +9,7 @@ Two requirements shape it:
 
 - **Find each other through hyperties.org, then talk directly**, over the LAN when both are on
   one, and through the internet otherwise, with the server carrying traffic only as a last resort.
-- **Leave the machines as they are.** Every snapshot of the NeWS workstation is `bongo`, at
+- **Leave the machines as they are.** Every snapshot of the NeWS workstation is `tumtum`, at
   `192.168.60.2`, with Ethernet `8:0:20:0:0:1`. Resumed in two cabinets they are identical, and
   a snapshot cannot be given a new address without being made again. So the guests keep their
   one address, and the cabinet around each makes it unique on the wire, as NAT does.
@@ -207,7 +207,8 @@ What does need limits is what reaches the real world, all of it outside the gues
 1. The LANCE's transmit and receive connected through the worker to the page's adapter.
    Built (13 December 2026). See *The first ping*, below.
 2. The adapter and the switch: two machines in one tab, `ping m1` (built, 13 December 2026;
-   see *The switch, and two machines*), then two tabs as two players, `ping player1`.
+   see *The switch, and two machines*), then two tabs as two players, `ping player1` (built,
+   14 December 2026; see *Rooms: players over WebRTC*).
 3. On the disk: `/etc/hosts` as above, the default route, the room's trust (above), and a way
    for the second cabinet to allow the first on its display (`xhost +player0`) and start SimCity's sound server
    (`res/sounddev`) on its display, so the second player hears their own sounds: a launcher, or
@@ -218,11 +219,11 @@ What does need limits is what reaches the real world, all of it outside the gues
    13 December 2026; see *SimCity on two machines*). Both hear their sounds: SimCity's
    `send` to the `Sound` interpreter goes through each player's X server to that player's own
    sound server.
-5. The room's WebSocket on hyperties.org, and WebRTC: two computers.
+5. The room's WebSocket on hyperties.org, and WebRTC: two computers. The room server and its
+   container are built; two browsers on one computer reach each other through it.
 6. TURN, if a pair of NATs needs it.
 
-In the page, a Network node: join a room by name or link, who is in it, each cabinet's number and
-address, and what is crossing.
+In the page, The network node shows all of it as it happens (*The network panel*, below).
 
 ### The first ping (13 December 2026)
 
@@ -328,8 +329,69 @@ Not there yet: the page running `simcity-sound` on the joining machine and Add P
 host's, for two people.
 
 Still to come here: a direct `MessageChannel` between a pair of workers on their first frame, so
-same-tab traffic skips the `SharedWorker` (the optimization above); fleets and a room for more
-than one player; and the WebRTC uplink to other browsers.
+same-tab traffic skips the `SharedWorker` (the optimization above).
+
+### Rooms: players over WebRTC (13 and 14 December 2026)
+
+**The switch, for a room.** Each player's switch knows its own player number and routes by
+the address's third byte: `10.0.p.(10 + m)` is player p's machine m, and the player's own
+machines are also `192.168.60.(10 + m)` to it. A packet for another player leaves on that
+player's trunk already rewritten into the receiver's terms, source `10.0.<me>.(10 + m)` and
+destination `192.168.60.(10 + m)`, with the checksums repaired as the adapter repairs them. A
+packet that arrives on player q's trunk must come from `10.0.q.x`; anything else is dropped and
+counted. The routing is in [`src/net/switch.ts`](src/net/switch.ts), unit-tested with two
+switches joined by a trunk.
+
+**Headless**, a recipe peer with `player: 1` is another player with its own switch, the trunk a
+function between the two ([RECIPES.md](sparcstation/RECIPES.md)).
+[`probe-room-addplayer.yml`](sparcstation/recipes/news-workstation/probe-room-addplayer.yml):
+SimCity for X11 on player 0 waits until `Sound` is in `player1:0`'s registry, then
+`AddPlayer player1:0` and a sound; SimCity comes up on player 1's screen and both speakers play.
+
+**The room server** is [`apps/rooms`](../../apps/rooms): a WebSocket at `/rooms/ws` and
+`/rooms/health`, standalone Node in its own container (`wwsff/rooms`, beside the others in the
+compose file), with Caddy sending `/rooms/*` to it. It only introduces: a join gets the
+player's number, who else is there and the ICE servers (Google's STUN for now), and it relays
+the offers, answers and candidates between players. No packet of the machines passes through
+it. In development the Vite server runs the same code (`apps/ties/vite.config.js`).
+
+**In the page**, a fleet is a browser's switch, the `SharedWorker` named by `?fleet=` (none by
+default), so one browser can be two players. The room is in the fragment, `#room=<name>`, and
+the page follows it changing. One tab per fleet holds the uplink, by `navigator.locks`
+([`apps/ties/src/lib/room-uplink.js`](../../apps/ties/src/lib/room-uplink.js)): it talks to the
+room server, makes one `RTCPeerConnection` per other player with a negotiated data channel,
+`ip`, unordered and with no retransmits (IP above makes its own repairs), and carries packets
+between the channel and its switch. When a tab holding the uplink closes, another takes it over.
+A channel queue over 1 MB drops packets rather than grow.
+
+Tested 14 December 2026 in one browser, two tabs as two fleets in one room: from player 0's
+console, `ping player1` said `player1 is alive`, and `rsh player1 who` printed player 1's
+`don` on the console. Next, two computers on hyperties.org.
+
+### The network panel (14 December 2026)
+
+The network node in the page shows the whole network, live, from what the switch, the
+adapters and the uplink report ([`NetworkPanel.svelte`](../../apps/ties/src/lib/NetworkPanel.svelte)).
+A page watching asks the switch for a view each second; nobody watching, nothing is gathered.
+
+- A picture: this fleet's machines, the switch, the room server, each player's trunk with its
+  packets a second, dashed until its channel opens.
+- **Machines on the switch**: name, address on the wire and in the room, what each runs (a link
+  to its page), packets and bytes each way, and its adapter's counts (ARP, pings of `.1`,
+  routed, dropped).
+- **Players**: each player's connection and ICE state, the path ICE chose (direct on one
+  network, across NATs, or a relay, with the round trip), the trunk's counts, and the channel's
+  settings and messages.
+- **Connections**: every TCP, UDP and ICMP conversation the switch has seen, from the end that
+  sent first to the other, by name and service (`player1:shell`, `m1:x11 :0`), with packets,
+  bytes and state; the last 200 are kept.
+- **Streams**: the data channels, and video and audio (none yet: screens and sound cross as X
+  and the sound server's connections inside `ip`).
+- **Configuration**: the addresses inside a machine and on the wire, the router, the room
+  server, the ICE servers, the channel's settings, and on the NeWS workstation `/etc/hosts` as
+  `build.sh home` writes it, with the live lines marked.
+
+Editing the configuration from the panel comes later.
 
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 
@@ -381,14 +443,11 @@ dialog, typing the right name, and knowing it. The shortcut, in `whead.tcl` and
   room's business, an invite, though Add Player... and the Talk line still let anyone do it
   by hand.
 
-**Votes are by person, not by window.** SimCity counts a player per set of windows:
-`UpdatePlayers` gives `sim Players` the length of `HeadWindows`, `NeededVotes` is that less
-`FreeVotes`, and `DoVote` records the voting head. With two screens a player would have to
-vote twice, and a quit needs every head. The fix: `UpdatePlayers` counts the distinct hosts in
-the heads' displays (the part before the colon, with `""`, `unix` and the host's own name
-all meaning `player0`), `DoVote` and `IsVotingFor` record and check a head's host, and a vote
-cast on one screen lights the button on all of that player's screens. "I quit!" still closes
-the windows on one screen, and the player is gone when their last one is.
+**A vote per screen.** SimCity counts a player per screen, as 2.17 did: `sim Players` is the
+number of screens with SimCity on them, and each votes. A person with two screens votes on
+both, which keeps one workstation with two screens a two-player game, the easiest way to show
+multiplayer with one emulated Sun in one browser. The local host's names (`""`, `unix`,
+`localhost`, its own) are one host, so `unix:0.1` and `:0.1` are the same player.
 
 **How it grows.** Players only need the host, so the network is a star: each joiner has one
 WebRTC connection, to the host, and the host one to each. Two is the usual game and a few more

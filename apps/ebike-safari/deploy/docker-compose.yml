@@ -132,6 +132,21 @@ services:
     networks:
       - internal
 
+  rooms:
+    # The room server for the cabinet's network: WebRTC signaling at hyperties.org/rooms/ws
+    # (packages/cabinet/VIRTUAL-NETWORK.md). No state and no secrets, so no mounts and no
+    # env_file. Rooms live in its memory; a restart ends them and the pages rejoin.
+    build:
+      context: ../../rooms
+      dockerfile: deploy/Dockerfile
+    image: wwsff/rooms:${ROOMS_RELEASE:-latest}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    networks:
+      - internal
+
   caddy:
     # Shared ingress: TLS for every site on this VM. The official image, unmodified.
     #

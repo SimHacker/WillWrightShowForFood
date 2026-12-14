@@ -2,8 +2,8 @@ recipe: simcitynet-x11-other-screen
 about: >
   A test of simcitynet.tcl (../../../SIMCITYNET.md), saving no snapshot: SimCity for X11 on the
   first cgthree, Open on My Other Screen from its SimCity menu opening it on the second with no
-  dialog, and one click on Use This Map starting the game, since one person on two screens has
-  one vote. DUX's 2.17 counted two players there and waited for a second vote.
+  dialog, and Use This Map on both screens starting the game: each screen is a player with a
+  vote, so one workstation is a two-player game.
 include: [lib.yml]
 machine: { desktop: [2, 3] }
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
@@ -33,7 +33,12 @@ steps:
   - shot: other-screen
   - wait: { see: see/use-this-map.png, screen: 2, within: 30 }
   - click: { at: found, screen: 2 }
-    note: one vote
+    note: the first screen's vote
+  - wait: 5
+  - wait: { see: see/use-this-map.png, screen: 3, within: 30 }
+    note: one vote of two, so the Chooser stays
+  - click: { at: found, screen: 3 }
+    note: the second screen's vote
   - wait: { gone: see/use-this-map.png, screen: 3, within: 120 }
     note: the game starts on both screens
   - wait: 20

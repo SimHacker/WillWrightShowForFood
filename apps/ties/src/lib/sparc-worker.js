@@ -50,7 +50,7 @@
 // null where nothing is mapped), mmu ({ ctx, context, contexts, runs }), symbols ({ values, names,
 // note }: a Uint32Array and the names joined by newlines, or no values and a note why) and sunos
 // ({ procs, stats }, null each before the kernel's tables are there), for the panels.
-import { Adapter, Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
+import { Adapter, Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
 import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
@@ -379,6 +379,10 @@ let m = null;
 const net = new Adapter();
 /** The fleet's addresses, as `a.b.c.d` strings, pushed from the switch, for the adapter to proxy-ARP from. @type {Set<string>} */
 let members = new Set();
+/** This fleet's player number in its room, and the players whose channels are open, from the switch. */
+let player = 0;
+/** @type {Set<number>} */
+let players = new Set([0]);
 
 /** /vmunix's symbols from the boot disk's root, read once, if they are the running kernel's. */
 function readSymbols() {
@@ -619,6 +623,7 @@ function stats(now) {
 		rate,
 		leds: kbd.leds
 	});
+	post({ net: 'adapter', counts: { ...net.counts } });
 	lastStats = now;
 	statsCycles = cycles;
 	statsWall = now;
@@ -726,7 +731,7 @@ async function boot(start) {
 	const sun = m;
 	net.toGuest = (f) => sun.receiveFrame(f);
 	net.uplink = (packet) => post({ net: 'frame', packet: packet.buffer }, [packet.buffer]);
-	net.reachable = (ip) => members.has(ip.join('.'));
+	net.reachable = (ip) => reachableIn(ip, members, player, players);
 	m.plug(net);
 	post({ net: 'join' });
 	if (start.snapshot) {
@@ -756,13 +761,11 @@ onmessage = (e) => {
 	const msg = e.data;
 	// From the switch SharedWorker, bridged by the page (sparc-switch.js).
 	if (msg.net === 'frame') return void net.deliverPacket(new Uint8Array(msg.packet));
-	if (msg.net === 'joined') {
-		net.address = msg.address;
+	if (msg.net === 'joined' || msg.net === 'members') {
+		if (msg.net === 'joined') net.address = msg.address;
 		members = new Set(msg.members.map((/** @type {number[]} */ ip) => ip.join('.')));
-		return;
-	}
-	if (msg.net === 'members') {
-		members = new Set(msg.members.map((/** @type {number[]} */ ip) => ip.join('.')));
+		player = msg.player ?? 0;
+		players = new Set(msg.players ?? [player]);
 		return;
 	}
 	switch (msg.type) {

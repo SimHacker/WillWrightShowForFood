@@ -3,10 +3,10 @@
 # Sourced at the end of res/simcity.tcl, and safe to source again into
 # a running SimCity from the Talk line (source ... then Escape).
 #
-# Votes are by person, not by window. A person is an X display without
-# its screen number: unix:0.0 and unix:0.1 are one person on two screens,
-# who counts once in sim Players, votes once, and needs no vote at all
-# when they are the only one playing.
+# A player is a screen: unix:0.0 and unix:0.1 are two players with a vote
+# each, as in DUX's 2.17, so one workstation with two screens is a
+# two-player game. The local host's names ("", unix, localhost, its own
+# name) are one host, so unix:0.1 and :0.1 are the same player.
 #
 # Open on My Other Screen, in the SimCity menu, opens SimCity on the next
 # screen of this window's display that has none yet, with no dialog.
@@ -16,9 +16,9 @@
 ########################################################################
 
 
-# The person at a window: its display, host and number, without the
-# screen. The local host is "" however it was named.
-proc SCNPerson {win} {
+# A window's X display, host and number, without the screen. The local
+# host is "" however it was named.
+proc SCNDisplay {win} {
   global HostName
   set s [winfo screen $win]
   set c [string last : $s]
@@ -36,6 +36,12 @@ proc SCNPerson {win} {
     set host ""
   }
   return "$host:$dpy"
+}
+
+
+# The player at a window: its display and screen, so ":0.1" for unix:0.1.
+proc SCNPerson {win} {
+  return "[SCNDisplay $win].[SCNScreenOf $win]"
 }
 
 
@@ -93,8 +99,7 @@ proc IsVotingFor {win name} {
 }
 
 
-# A vote cast on one screen is the person's: casting it again on any of
-# their screens takes it back from all of them.
+# Casting a vote again takes it back.
 proc DoVote {win name notify preview} {
   global VotesFor$name
   set head [WindowLink $win.head]
@@ -120,8 +125,7 @@ proc DoVote {win name notify preview} {
 }
 
 
-# As before, counting people, and the vote button pressed in on every
-# screen of a person who voted.
+# As before, counting players by SCNPerson.
 proc UpdateVotesFor {name wins} {
   set votes [SCNVoteCount $name]
   set needed [NeededVotes]
@@ -171,7 +175,7 @@ proc DoPendTool {view tool x y} {
       ($x == [sim PendingX]) &&
       ($y == [sim PendingY])} {
     if {[IsVotingFor $head Ask]} {
-      # you can only vote once, from any of your screens
+      # you can only vote once
       UIMakeSound edit Oop
     } else {
       UIMakeSound edit Boing
@@ -224,7 +228,8 @@ proc PreviewSupportPlan {view h tool x y} {
 }
 
 
-# A person with more than one screen can close one of them.
+# A player with two heads on one screen, from Add Player... of a screen
+# already playing, can close one of them.
 proc UIQuit {head} {
   set mine [llength [SCNHeadsOf [SCNPerson $head]]]
   set l "{Keep playing.} Quit.No {RejectPlan}"
@@ -285,8 +290,8 @@ proc DoIResign {head} {
 }
 
 
-# A closed screen's votes stay with its person, on one of their other
-# screens; and the budget's votes are cleaned too, which 2.17 forgot.
+# A closed head's votes stay with its player's other head, if they have
+# one; and the budget's votes are cleaned too, which 2.17 forgot.
 if {"[info procs SCN.CrushHead]" == ""} {
   rename CrushHead SCN.CrushHead
 }
@@ -332,10 +337,13 @@ proc UIOpenOnMyOtherScreen {head} {
     set dpy [string range $dpy 0 [expr "$dot - 1"]]
   }
   set base "$base:$dpy"
-  set p [SCNPerson $head]
+  set d [SCNDisplay $head]
   set taken {}
-  foreach h [SCNHeadsOf $p] {
-    lappend taken [SCNScreenOf $h]
+  foreach h $HeadWindows {
+    if {[catch {SCNDisplay $h} q]} continue
+    if {"$q" == "$d"} {
+      lappend taken [SCNScreenOf $h]
+    }
   }
   foreach n {0 1 2 3 4 5 6 7} {
     if {[lsearch $taken $n] != -1} continue

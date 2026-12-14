@@ -224,7 +224,24 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 
 const player = playerFor(primary, ttya, "", ops, start);
 
-// Peer machines on the switch (m1, m2, ...), each resumed from its snapshot. A peer with steps
+// The room (VIRTUAL-NETWORK.md): the primary's switch is player 0's. A peer with `player: p` is on
+// player p's switch, and every pair of switches has a trunk, a function here, a WebRTC data
+// channel in the page.
+const switches = new Map([[0, sw]]);
+function switchOf(p) {
+	if (!switches.has(p)) {
+		const s = new Switch();
+		s.player = p;
+		for (const [q, o] of switches) {
+			s.setTrunk(q, (packet) => o.fromTrunk(p, packet));
+			o.setTrunk(p, (packet) => s.fromTrunk(q, packet));
+		}
+		switches.set(p, s);
+	}
+	return switches.get(p);
+}
+
+// Peer machines (m1, m2, ... in file names), each resumed from its snapshot. A peer with steps
 // plays them alongside the primary's, in lockstep; one without only answers the network.
 const peers = [];
 for (const [i, peer] of peerSpecs.entries()) {
@@ -234,12 +251,14 @@ for (const [i, peer] of peerSpecs.entries()) {
 		await loadSun4cZip(pm.m, readFileSync(join(W, from.snapshot)), diskShas());
 	}
 	pm.m.setTime(clock);
-	sw.attach(pm.net, sw.nextAddress());
+	const psw = switchOf(peer.player ?? 0);
+	psw.attach(pm.net, psw.nextAddress());
+	pm.room = psw.player;
 	pm.name = `m${i + 1}`;
 	pm.ttya = consoleOn(pm.m, false);
 	if (peerOps[i].length) pm.player = playerFor(pm, pm.ttya, `${pm.name}-`, peerOps[i], 0);
 	peers.push(pm);
-	log(`peer ${pm.name} ${pm.net.address.join(".")} resumed ${from.snapshot ?? "boot"}${pm.player ? `, ${peerOps[i].length} ops` : ""}`);
+	log(`peer ${pm.name} ${pm.net.address.join(".")}${pm.room ? ` of player ${pm.room}` : ""} resumed ${from.snapshot ?? "boot"}${pm.player ? `, ${peerOps[i].length} ops` : ""}`);
 }
 const drivers = [{ name: "m0", player, feed: ttya.feed }, ...peers.filter((p) => p.player).map((p) => ({ name: p.name, player: p.player, feed: p.ttya.feed }))];
 
@@ -277,7 +296,7 @@ async function finish(why) {
 		...(player.learned.length ? { learned: player.learned } : {}),
 		heard: Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, p.heard])),
 		...(peers.length
-			? { network: { switch: { ...sw.counts }, ...Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, { ...p.net.counts }])) } }
+			? { network: { ...Object.fromEntries([...switches].map(([p, s]) => [switches.size > 1 ? `switch${p}` : "switch", { ...s.counts }])), ...Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, { ...p.net.counts }])) } }
 			: {}),
 	};
 	writeFileSync(join(out, "report.yml"), stringify(report));

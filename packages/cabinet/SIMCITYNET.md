@@ -108,7 +108,8 @@ What is on the work disk now, and what is still missing
 - **Fun and easy on its face, from the first click.** The game is SimCity's own, and its Tcl is
   ours to modernize: the full Tcl of the released 2.17 is on the disk, loaded at start, and
   changeable while it runs. Nothing a newcomer meets should need the manual.
-- **One person, one vote**, however many screens they have.
+- **A vote per screen**, as SimCity has always counted players, so one workstation with two
+  screens is a two-player game in one browser.
 - **Accessibility first**: playable with a one-button mouse, a trackpad, two buttons, a keypad or
   a finger, with the pie menus still easy, and nothing that needs pointer lock or a chord.
 - **Wide open by default**, a 1993 lab where everyone trusts everyone, and tightened, when a room
@@ -168,10 +169,9 @@ SimCity's melting copy protection.
 Each step ends in something that can be shown.
 
 1. **SimCity's Tcl, on one Sun, no network.** `res/simcitynet.tcl`, sourced at the end of
-   `simcity.tcl` (`build.sh simcitynet`): votes counted by person, and **Open on My Other
-   Screen** in the SimCity menu. Shown on the two-screen workstation: one person on both
-   cgthrees builds a nuclear plant with no vote, and opens SimCity on the other screen without
-   typing a display. *Done on the disk, 12 December 2026*
+   `simcity.tcl` (`build.sh simcitynet`): **Open on My Other Screen** in the SimCity menu, and
+   a quitting player's budget vote cleared. Shown on the two-screen workstation: SimCity opens
+   on the other screen without typing a display, and the two screens vote as two players. *Done on the disk, 12 December 2026*
    ([UPCYCLING.md](sparcstation/UPCYCLING.md#changed-on-purpose-simcity-for-x11s-tcl-modernized)),
    tested in every rebuild by `simcitynet-x11-other-screen.yml`; the remade snapshots are not
    uploaded to the live site yet.
@@ -473,7 +473,7 @@ A shard costs real money by the hour, so the project can be paid for the way it 
 ### The order of work, after the network
 
 1. The control port in `simcity.tcl`, and **Invite players** and the join snapshot. Open on My
-   Other Screen, and votes by person.
+   Other Screen through the port.
 2. Leaving: the two-tab test, then the resign, the sink or the restart.
 3. Saving the city through the port; starting again from the save; handing the city on.
 4. The splash, with **Build a city**.

@@ -16,7 +16,7 @@ steps:
   - shell: "# menu writes this file again from the tools on the screen."
   - shell: "#"
   - shell: "cmdtool    -Wp    0   0 -Ww 80 -Wh 8 -Wl \"<< CONSOLE >>\" -WL console -C -Wb 227 255 225 -Wg"
-  - shell: "shelltool  -Wp    0 150 -Ww 80 -Wh 30 -Wl \"bongo\" -WL bongo -Wb 237 204 255 -Wg"
+  - shell: "shelltool  -Wp    0 150 -Ww 80 -Wh 30 -Wl \"tumtum\" -WL tumtum -Wb 237 204 255 -Wg"
   - shell: "clock      -Wp  620   0 -WP  620   0 -Wb 255 217 238 -Wg"
   - shell: "perfmeter  -Wp  700   0 -Ws 160 100 -v cpu -Wb 255 243 215 -Wg"
   - shell: "perfmeter  -Wp  860   0 -Ws 160 100 -v load -Wb 255 243 215 -Wg"

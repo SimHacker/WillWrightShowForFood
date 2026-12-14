@@ -37,7 +37,7 @@ The journal of how each was found is [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md) (the
   [PAGE-AND-GUEST.md](PAGE-AND-GUEST.md#the-machines-id-a-link-that-breaks-the-key).
 - **The clock** is the host's time, set when the machine is built and again when a snapshot is
   loaded, so a machine resumed from a snapshot made last month knows today's date.
-- **The hostname** is `bongo`, Don's SPARCstation 2. ttya's getty is off, since with no frame
+- **The hostname** is `tumtum`, the name of Don's Sun 4/110. ttya's getty is off, since with no frame
   buffer the console is ttya and two readers would split every keystroke.
 
 ## The emulator: time, the disk, sound, the screen
@@ -208,24 +208,22 @@ it the game runs as shipped. It can also be sourced into a running SimCity from 
 
 ![The SimCity menu with Open on My Other Screen](simcitynet-menu.png)
 
-- **Votes are by person, not by window.** 2.17 counted a player for every set of windows, so
-  one person on both screens of a workstation was two players: two votes to start a city, a
-  vote with themselves for every stadium or power plant. A person is now an X display without
-  its screen number (`unix:0.0` and `unix:0.1` are one); `sim Players` counts people, a vote cast
-  on one screen lights the button on all of that person's screens, and one person alone builds
-  with no vote at all, as the C code does when there is one player.
+- **A vote per screen**, as 2.17 counts players: `unix:0.0` and `unix:0.1` are two players, so
+  one workstation with two screens is a two-player game, the way to show multiplayer with one
+  emulated Sun. The local host's names (`unix`, `localhost`, its own name, none) are one host,
+  so `unix:0.1` and `:0.1` are the same player.
 - **Open on My Other Screen**, under Add Player... in the SimCity menu, opens SimCity on the next
   screen of the window's own display that has none yet, with no dialog and no display name to
   type.
-- **Quitting**: a person with more than one screen can close just this one; "I quit!" with
-  others playing closes all of the person's screens.
+- **Quitting**: a player with two sets of windows on one screen, from Add Player... of a screen
+  already playing, can close just one; "I quit!" with others playing closes both.
 - **A 2.17 bug, fixed on the way**: a player who quit left their budget vote behind
-  (`CrushHead` cleaned only the other votes). A closed screen's votes now stay with its person,
-  on one of their other screens.
+  (`CrushHead` cleaned only the other votes). A closed set of windows' votes go to the player's
+  other set on that screen, if there is one, and are dropped if not.
 
 Tested by [simcitynet-x11-other-screen.yml](recipes/news-workstation/simcitynet-x11-other-screen.yml),
-which every rebuild plays: Open on My Other Screen, then one click on Use This Map starts the
-game on both screens. The same click in DUX's 2.17 was one vote of two, and the Chooser stayed.
+which every rebuild plays: Open on My Other Screen, then Use This Map on each screen, one vote
+of two and then the second, starts the game on both.
 
 ## Kept as it was, though it looks like a hack
 

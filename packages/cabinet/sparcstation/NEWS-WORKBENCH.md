@@ -428,8 +428,8 @@ and bundles `cc`. `disks/sunos413.hd` is the image the published snapshots were 
 SimCity included. It is kept so those snapshots still boot. It is not a second workbench.
 Solaris 2.1 stays a cartridge to play with.
 
-On the page, from 4 December 2026: **NeWS Workstation Snapshotted**, now **SPARCstation SunOS
-4.1.4 NeWS Workstation Instant**
+On the page, from 4 December 2026: **NeWS Workstation Snapshotted**, now **📸 SPARCstation SunOS
+4.1.4 NeWS Workstation**
 (`systems/news-workstation-snapshotted`, first `systems/news-workstation`), system
 `newsws` in `SparcMachine.svelte`, with both disks. It replaced **The NeWS workbench**
 (`snaps/sunos414-jets.zip`) and **SunOS 4.1.4** (a fresh boot of `disks/sunos414.hd`).
@@ -673,9 +673,9 @@ shooting them again.
   cards with `runs.screens`, the ones shown above the toolbar with `runs.show`, and the mouse's
   with `runs.desktop`; each screen has its own outline node, closed and not drawn until opened,
   and its own tab. The PROM makes the bwtwo in the first slot the console (`bwtwo0 at SBus
-  slot 1`, `cgthree0 at SBus slot 2`). Every workstation entry uses it. "SPARCstation SunOS
-  4.1.4 NeWS Workstation Boot" boots on the console, the cgthree hidden. "SPARCstation SunOS 4.1.4
-  NeWS Workstation Instant" is
+  slot 1`, `cgthree0 at SBus slot 2`). Every workstation entry uses it. "🥾 SPARCstation SunOS
+  4.1.4 NeWS Workstation" boots on the console, the cgthree hidden. "📸 SPARCstation SunOS 4.1.4
+  NeWS Workstation" is
   `snaps/news-workstation/news-workstation-snapshotted.zip`: logged in on the console, `openwin -dev /dev/cgthree0`,
   so the boot and the kernel's messages stay on the hidden bwtwo and OpenWindows is on the
   cgthree, the only screen shown. How it is made is under
@@ -758,8 +758,8 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   samples from the rebuilt `simcitynet-x11.zip`.
 - Done on the disk (12 December 2026): SimCity for X11's Tcl, modernized for SimCityNet
   (`build.sh simcitynet`, [UPCYCLING.md](UPCYCLING.md#changed-on-purpose-simcity-for-x11s-tcl-modernized)):
-  votes by person, so one person on both cgthrees plays alone with no votes, and Open on My
-  Other Screen in the SimCity menu. Tried first on the console snapshot by typing the file in
+  Open on My Other Screen in the SimCity menu, a vote per screen as 2.17 has it, and a
+  quitting player's budget vote cleared. Tried first on the console snapshot by typing the file in
   with a recipe and installing it with `su root`, then built onto the disk, finished, and every
   snapshot remade (`rebuild --all --no-upload`, 95 s); `simcitynet-x11-other-screen.yml` tests it
   in each rebuild. Also fixed in `build.sh`: `system` ran `sounddev` before SimCity for X11 was on

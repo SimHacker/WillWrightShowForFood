@@ -49,8 +49,9 @@ while [[ $# -gt 0 ]]; do
 		echo "What each deploy does:"
 		echo "  hyperties     — swaps a symlink. Caddy follows it per request, so nothing restarts."
 		echo "  ebike-safari  — recreates the viewer container from its image. Brief 502s."
+		echo "  rooms         — recreates the room server. Rooms end; pages rejoin, open WebRTC carries on."
 		echo
-		echo "Neither one recreates Caddy, so neither interrupts TLS for the other site."
+		echo "None of them recreates Caddy, so none interrupts TLS for the other sites."
 		echo "A Caddyfile change is scripts/reload-ingress.sh, which is a graceful reload."
 		exit 0
 		;;

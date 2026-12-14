@@ -1,5 +1,6 @@
 export {
 	Catalog,
+	byTitle,
 	slug,
 	slugPath,
 	titleCase,

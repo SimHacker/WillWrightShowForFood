@@ -52,10 +52,26 @@ function itsPacks() {
 	};
 }
 
+/**
+ * In dev, the room server (apps/rooms) on the dev server's own port, at /rooms/ws, so WebRTC
+ * between browsers needs nothing else started. The live site runs it in its own container.
+ * @returns {import('vite').Plugin}
+ */
+function rooms() {
+	return {
+		name: 'rooms',
+		async configureServer(server) {
+			if (!server.httpServer) return;
+			const { attachRooms } = await import('../rooms/attach.mjs');
+			attachRooms(/** @type {import('node:http').Server} */ (server.httpServer));
+		}
+	};
+}
+
 // The live site and the prerendered site. The offline single file is a separate
 // entry point: see vite.bundle.config.js.
 export default {
-	plugins: [sveltekit(), itsPacks()],
+	plugins: [sveltekit(), itsPacks(), rooms()],
 	// The PDP-10's worker imports the KA10, so it is a module.
 	worker: { format: 'es' },
 	server: {
