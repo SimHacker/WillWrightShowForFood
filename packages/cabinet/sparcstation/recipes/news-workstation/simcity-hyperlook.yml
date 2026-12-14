@@ -1,7 +1,7 @@
 recipe: simcity-hyperlook
 about: >
   HyperLook SimCity on the NeWS workstation's desktop. HyperLook starts first, by itself: Done on
-  its licence window leaves its own window at the bottom left (Tools, Draw, Open, Exit) and its
+  its licence window leaves its own window at the top right (Tools, Draw, Open, Exit) and its
   status window at the bottom right. SimCity then starts in that HyperLook, warmed up, and the
   snapshot is taken at the Welcome window and the scenario chooser.
 include: [lib.yml]

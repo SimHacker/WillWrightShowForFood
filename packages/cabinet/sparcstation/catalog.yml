@@ -24,7 +24,7 @@
 # The SunOS 4.1.3 entries are kept, not listed (`enabled: false`): every program on that disk is
 # on the workstation, and their published snapshots are left as they are.
 defaults:
-  picture: /pictures/sparcstation-logo.png  # the logo OpenBoot draws, for entries that boot; a snapshot's picture is its main screen
+  picture: /pictures/sparcstation-logo.png # the logo OpenBoot draws, for entries that boot; a snapshot's picture is its main screen
   tags: { machine: sparc }
   runs: { machine: sparc, fb: cgthree }
 entries:
@@ -52,7 +52,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?52ca24f4
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?fd5d2b26
   - id: simcitynet-x11
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: games/simcitynet-x11
@@ -60,7 +60,7 @@ entries:
     guide: packages/cabinet/guides/sparc-simcity-x11.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: games/simcitynet-x11-guest }
-    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?e463b2c7
+    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?c652030b
   - id: simcity-x11-two
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
     path: games/simcity-x11-two
@@ -68,7 +68,7 @@ entries:
     guide: packages/cabinet/guides/sparc-simcity-x11.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: games/simcitynet-x11-guest }
-    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?2045fa66
+    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?9b4a28e0
   - id: simcitynet-x11-guest
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11, Joining a Game
     path: games/simcitynet-x11-guest
@@ -80,12 +80,12 @@ entries:
   - id: simcity-hyperlook
     title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition
     path: games/simcity-hyperlook
-    description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992), SimCity on NeWS, its interface built of HyperLook stacks, at its Welcome window. On the NeWS workstation, resumed with the HyperLook 1.5 runtime started first, its window at the bottom left, and SimCity running in it, under OpenWindows 3 and the Open Window Manager on its color screen."
-    intro: "One player. Click the screen first, which also turns the sound on, then pick a scenario in the chooser, or New City. HyperLook's own window, at the bottom left under the chooser, has its Tools and opens other stacks."
+    description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992), SimCity on NeWS, its interface built of HyperLook stacks, at its Welcome window. On the NeWS workstation, resumed with the HyperLook 1.5 runtime started first, its window at the top right, and SimCity running in it, under OpenWindows 3 and the Open Window Manager on its color screen."
+    intro: "One player. Click the screen first, which also turns the sound on, then pick a scenario in the chooser, or New City. HyperLook's own window, at the top right, has its Tools and opens other stacks."
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?808d22c4
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?7868419b
   - id: sunview-sdi
     title: SPARCstation SunOS 4.1.4 Mark Weiser's SDI
     path: games/sunview-sdi
@@ -93,7 +93,7 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: mark-weiser, system: sunos-4-1-4, window-system: sunview, year: 1988 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip }
-    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?633ea254
+    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?193477c4
   - id: psiber
     title: SPARCstation SunOS 4.1.4 PSIBER
     path: languages/psiber

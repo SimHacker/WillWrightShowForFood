@@ -38,8 +38,10 @@
 #                      from the markdown in www/ (www.py), and httpd.conf
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
-#                      (system runs home, apps, news11, nemacs, sounddev, simmulti, simcitynet,
-#                      lite, mail, apache and sdi)
+#   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
+#                      year past 1999 and its own window at the top right
+#                      (system runs home, apps, news11, nemacs, sdi, hyperlook, sounddev,
+#                      simmulti, simcitynet, lite, mail and apache)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -380,19 +382,7 @@ system() {
 		$U tar "$W/disks/sunos413.hd" "/home/$d" "$T/$d.tar"
 		install_tar "$SYS" "$T/$d.tar" "/home/$d" 0 10
 	done
-	# HyperLook's SysDate adds 1900 to the two-digit year; past 1999 it adds 2000. The 1900 is
-	# the token 81 07 6c in util.ps's compressed PostScript, and 2000 is 81 07 d0.
-	U_PS=/home/HyperLook1.5-runtime/src/HyperLook/util.ps
-	$U get "$SYS" $U_PS "$T/util.ps"
-	python3 - "$T/util.ps" <<'EOF'
-import sys
-p = sys.argv[1]
-d = open(p, "rb").read()
-old = bytes.fromhex("80 08 80 02 a6 65 a6 37 81 07 6c c9")
-assert d.count(old) == 1, "util.ps: the year's 1900 is not where it was"
-open(p, "wb").write(d.replace(old, bytes.fromhex("80 08 80 02 a6 65 a6 37 81 07 d0 c9")))
-EOF
-	$U put "$SYS" "$T/util.ps" $U_PS --gid 10 --mode 644
+	hyperlook
 	$U get "$SYS" /home/SimCity/Resources/sim "$T/sim.dux"
 	$U put "$SYS" "$T/sim.dux" /home/SimCity/Resources/sim.dux --gid 10 --mode 755
 	lzip -dc "$TENOX/cracked/sim-hyperlook-patched.lz" > "$T/sim-hl"
@@ -668,6 +658,36 @@ www() {
 # SunOS 3 and 4.0 (its README: "all known 68020 and SPARC Suns as of 6/1/88"), from
 # PieMenus/SunView/sdi.tgz, in /usr/local/src/sdi, don's, to read and build. make-sdi.sh, there
 # too, builds it on the machine into /usr/local/bin/sdi. Also onto a work image: build.sh sdi.
+# HyperLook 1.5's runtime, patched where it stands in /home/HyperLook1.5-runtime, in NeWS
+# tokens: 80 is a one-byte integer, 81 a two-byte one. Each patch takes the file as it shipped
+# or as patched, so the step runs again.
+# - SysDate adds 1900 to the two-digit year; past 1999 it adds 2000: util.ps's 81 07 6c, 2000
+#   is 81 07 d0.
+# - HyperLook's own window, the system stack, opens at the top right of the screen, out from
+#   under the windows of what runs in it, 14 and 13 pixels in from the corner as it shipped at
+#   the bottom left: its saved ScreenX 14 and ScreenY 13 become 969 (1152 - 169 wide - 14) and
+#   629 (900 - 258 high - 13).
+hyperlook() {
+	local rt=/home/HyperLook1.5-runtime
+	$U get "$SYS" $rt/src/HyperLook/util.ps "$T/util.ps"
+	$U get "$SYS" $rt/stacks/system/system.stack "$T/system.stack"
+	python3 - "$T/util.ps" "$T/system.stack" <<'EOF'
+import sys
+def patch(p, old, new, what):
+    d = open(p, "rb").read()
+    old, new = bytes.fromhex(old), bytes.fromhex(new)
+    if d.count(new) == 1 and old not in d:
+        return
+    assert d.count(old) == 1, f"{p}: {what} is not where it was"
+    open(p, "wb").write(d.replace(old, new))
+patch(sys.argv[1], "80 08 80 02 a6 65 a6 37 81 07 6c c9", "80 08 80 02 a6 65 a6 37 81 07 d0 c9", "the year's 1900")
+patch(sys.argv[2], "2f 53 63 72 65 65 6e 58 80 0e b4 2f 53 63 72 65 65 6e 59 80 0d b4",
+      "2f 53 63 72 65 65 6e 58 81 03 c9 b4 2f 53 63 72 65 65 6e 59 81 02 75 b4", "ScreenX 14 ScreenY 13")
+EOF
+	$U put "$SYS" "$T/util.ps" $rt/src/HyperLook/util.ps --gid 10 --mode 644
+	$U put "$SYS" "$T/system.stack" $rt/stacks/system/system.stack --gid 10 --mode 644
+}
+
 sdi() {
 	mkdir -p "$T/sdi"
 	bsdtar -xzf "$G/PieMenus/SunView/sdi.tgz" -C "$T/sdi"
@@ -682,6 +702,6 @@ sdi() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | lite | mail | apache | www | sdi) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|lite|mail|apache|www|sdi" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | lite | mail | apache | www | sdi | hyperlook) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|lite|mail|apache|www|sdi|hyperlook" >&2; exit 2 ;;
 esac

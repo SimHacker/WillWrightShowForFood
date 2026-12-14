@@ -174,7 +174,11 @@ Bugs that were in the originals, fixed. Where a binary is patched, the original 
   `res/sounddev.dux`.
 - **HyperLook's year.** `SysDate` in HyperLook 1.5's `util.ps` adds 1900 to a two-digit year, so
   after 1999 the date is a century off. The constant is 2000 now, in the compressed PostScript
-  (`build.sh`).
+  (`build.sh hyperlook`).
+- **HyperLook's own window.** The system stack, with Tools, Draw, Open and Exit, saved its place
+  at the bottom left, where SimCity's scenario chooser covers it. Its saved `ScreenX` and
+  `ScreenY` are the top right now, the same 14 and 13 pixels in from the corner, in the
+  runtime's `stacks/system/system.stack`, so it opens there for every user (`build.sh hyperlook`).
 - **owm and Motif** ([owm.ps](news-workstation/owm.ps)). Netscape 4.61's license and error
   dialogs came up 1 by 1 pixel: owm resized a window it had not framed yet without sending the
   ConfigureNotify Motif waits for, and took the 1 by 1 size hint Motif leaves behind. owm now
