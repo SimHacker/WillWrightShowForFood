@@ -1,0 +1,18 @@
+recipe: live-ow3-nemacs
+about: >
+  NeMACS on OpenWindows 3 to work on by hand: run with sparc-recipe.mjs --live, then
+  sparc-live.mjs /tmp/sparc-recipe/live-ow3-nemacs --psh '...' to look into it from psh, with
+  curTrm its terminal, or steps to type, click and take shots. The repo's Lite.ps.3.0 replaces
+  the disk's package, reading the lite files from /tmp/lite with NeWS 1.1's piemenu.ps, and
+  emacs.ps is the disk's with build.sh's sendascii sed and the terminal in EmacsDict as DebugTrm.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+serve: [../../news-workstation, ../../../../../../PieMenus/NeWS/NeWS-1.1-installed/lib/NeWS]
+steps:
+  - shell: "sed -e 's#^    /curTrm /new EmacsTrm send def#& EmacsDict /DebugTrm curTrm put#' -e 's#16[#]7f and#dup 127 gt { exch PC_META or exch } if &#' /usr/local/lib/emacs/emacs.ps > /tmp/emacs.ps"
+  - shell: "mkdir -p /tmp/lite && cp /usr/openwin/share/etc/NeWS/lite/*.ps /tmp/lite/ && fetch piemenu.ps /tmp/lite/piemenu.ps && fetch Lite.ps.3.0"
+  - shell: "(echo '{ /Lite 3 0 undefinepackage } stopped pop /LiteDir (/tmp/lite/) def'; cat /tmp/Lite.ps.3.0) > /tmp/Lite.ps"
+  - shell: "(/usr/openwin/bin/psh /tmp/Lite.ps && cd && setenv PRESENTATION /tmp/emacs.ps && nemacs README.txt) >& /tmp/nemacs.out &"
+  - wait: 190
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - shot: nemacs

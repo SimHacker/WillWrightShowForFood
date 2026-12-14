@@ -124,6 +124,10 @@ currentshared true setshared
     LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall
     currentdict /LiteUtil undef
 
+    % A NeWS 1.1 operator OpenWindows 3 dropped: a menu clears its overlay with overlayerase,
+    % and on an overlay erasepage does.
+    /overlayerase where { pop } { /overlayerase { erasepage } def } ifelse
+
     % OpenWindows 2's debugger, debug.ps, was in systemdict; OpenWindows 3's is the debug 1 1
     % package, with other names. PSIBER's Debug menu and ps.ps call OpenWindows 2's (dbgbreak,
     % dbglistbreaks, dbgcopystack, DbgErrorHandler...), so that is loaded too: it begins systemdict,
@@ -297,8 +301,10 @@ currentshared true setshared
     % them in an awaitevent loop. OpenWindows 3's keyboard is TNT's KeyService, which gives focus
     % to canvases that are objects with an event manager, and sends them /KeyStart, /StandardKey
     % and /KeyStop there. Here a lite canvas is made such an object (NewMagic), with its own
-    % manager, and its methods send it the old events. Function keys and Meta are not passed
-    % yet.
+    % manager, and its methods send it the old events: a character as its code, and a function
+    % or arrow key's string ("\033[224z" for F1) as an InsertValue, as addfunctionstringsinterest
+    % gave it. NeWS 1.1 put /Meta in a key event's KeyState; OpenWindows 3's KeyState cannot be
+    % written, so Meta comes as the code 128 more, as on X11/NeWS.
     /LiteKeySend { % canvas name action => -
 	createevent begin /Action exch def /Name exch def /Canvas exch def currentdict end
 	sendevent
@@ -311,9 +317,15 @@ currentshared true setshared
 	    /eventmgr { LiteKeyMgr } def
 	    /alive? { true } def
 	    /SetKeyboardFocus { self setkeyboardfocus } def	% timestamp restore? => accepted?
-	    /KeyStart { pop self /RestoreFocus null //LiteKeySend exec /Default true } def
+	    /KeyStart {
+		pop self /RestoreFocus null //LiteKeySend exec
+		[ /ComposedChar /MetaKey /StandardKey /NumPadKey /ArrowString /FunctionString ] true
+	    } def
 	    /KeyStop { pop self /DeSelect /InputFocus //LiteKeySend exec } def
 	    /StandardKey { /Name get self exch /DownTransition //LiteKeySend exec } def
+	    /MetaKey { /Name get 128 add self exch /DownTransition //LiteKeySend exec } def
+	    /FunctionString { /Name get self /InsertValue 3 -1 roll //LiteKeySend exec } def
+	    /ArrowString { /FunctionString self send } def
 	    /NumPadKey { /StandardKey self send } def
 	    /ComposedChar { /StandardKey self send } def
 	classend def
@@ -421,6 +433,96 @@ currentshared true setshared
     (liteitem.ps) LiteRun
     (litemenu.ps) LiteRun
     (litewin.ps) LiteRun
+    % NeWS 1.1's init.ps loaded its piemenu.ps, which made PieMenu the DefaultMenu ("Death to
+    % pulldown menus!"); the lite files leave it LitePullRightMenu. NeMACS makes its menus with
+    % what DefaultMenu was when emacs.ps loaded, and loads a PieMenu itself only for the first menu.
+    (piemenu.ps) LiteRun
+    % A menu item finds its window with ThisWindow, the first window on the send stack. In NeWS
+    % 1.1 a forked process kept the sends it was forked in. In OpenWindows 3 it keeps only the
+    % dictionary stack, and reading SendStack in a forked process brings xnews down. A send
+    % there also takes the sender's dictionaries off the stack, so NeMACS's "/showat MainMenu
+    % {send} /doit curDsp send" leaves no window on it. So each showat keeps a window in the
+    % menu, where its items and submenus find it on the dictionary stack: a window on the
+    % dictionary stack, the parent menu's, or the topmost window under the pointer, found
+    % among the framebuffer's children, each frame canvas naming its window as LiteWindow.
+    % (canvasesunderpoint gives only the topmost canvas's ancestors, and NeMACS's "Loading
+    % menus..." message is the topmost canvas there when the first menu shows.)
+    (ThisWindow) {
+	/ThisWindow { % - => null|window
+	    /FrameCanvas where not {
+		/LiteMenuWindow where { /LiteMenuWindow get } { null } ifelse
+	    } if
+	} def
+	LiteWindow /CreateFrameCanvas
+	[ LiteWindow /CreateFrameCanvas get /exec cvx { FrameCanvas /LiteWindow self put } /exec cvx ] cvx
+	put
+	/LiteWindowAt { % x y => null|window ; the topmost mapped lite window there
+	    framebuffer /TopChild get {
+		dup null eq { exit } if
+		dup /Mapped get 1 index /LiteWindow known and {
+		    dup /LiteWindow get
+		    3 index 1 index /FrameX get sub dup 0 ge exch 2 index /FrameWidth get le and
+		    3 index 2 index /FrameY get sub dup 0 ge exch 3 index /FrameHeight get le and and
+		    { exch pop exit } { pop } ifelse
+		} if
+		/CanvasBelow get
+	    } loop
+	    3 1 roll pop pop
+	} def
+	/LiteShownWindow { % - => null|window
+	    /FrameCanvas where not {
+		currentdict /ParentMenu known { ParentMenu } { null } ifelse
+		dup null ne { dup /LiteMenuWindow known { /LiteMenuWindow get } { pop null } ifelse } if
+		dup null eq {
+		    pop gsave framebuffer setcanvas currentcursorlocation grestore LiteWindowAt
+		} if
+	    } if
+	} def
+	[ LiteMenu LitePullRightMenu SimplePieMenu LayeredPieMenu ] {
+	    dup /showat known {
+		dup /showat get
+		[ { currentdict /LiteMenuWindow LiteShownWindow put } /exec cvx 4 -1 roll /exec cvx ] cvx
+		/showat exch put
+	    } { pop } ifelse
+	} forall
+    } LiteTry
+    % OpenWindows 2's popmsg stays up until it is clicked. NeWS 1.1's also went when the cursor
+    % left it, and NeMACS's "Loading menus..." comes up under the cursor and then lay over Emacs,
+    % taking the clicks meant for it. This is OpenWindows 2's with NeWS 1.1's ExitEvent. Defined
+    % right after compat.ps it did not last.
+    /popmsg { % x y strings => process
+	{
+	    20 dict begin newprocessgroup
+	    dup type /arraytype ne { 1 array astore } if
+	    /strs exch def /y exch def /x exch def
+	    /Times-Roman findfont 24 scalefont setfont 0 setgray
+	    /width 0 def
+	    strs { stringwidth pop width max /width exch def } forall
+	    /height strs length 30 mul def
+	    /x0 x 10 sub def /y0 y 25 add def
+	    /x1 x0 width add 20 add def /y1 y0 height 5 add sub def
+	    x0 y0 10 sub moveto
+	    x0 y1 x1 y1 10 arcto x1 y1 x1 y0 10 arcto
+	    x1 y0 x0 y0 10 arcto x0 y0 x0 y1 10 arcto clear
+	    /cv framebuffer newcanvas def
+	    closepath cv reshapecanvas cv setcanvas
+	    cv /SaveBehind true put cv /Mapped true put
+	    [
+		/Damaged {
+		    pop damagepath clipcanvas clippath 0 setgray fill
+		    /ix0 x0 2 add def /iy0 y0 2 sub def /ix1 x1 2 sub def /iy1 y1 2 add def
+		    ix0 iy0 10 sub moveto
+		    ix0 iy1 ix1 iy1 10 arcto ix1 iy1 ix1 iy0 10 arcto
+		    ix1 iy0 ix0 iy0 10 arcto ix0 iy0 ix0 iy1 10 arcto clear
+		    1 setgray fill
+		    ColorDisplay? { 1 .5 .5 sethsbcolor } { 0 setgray } ifelse
+		    /t y def strs { x t moveto show /t t 30 sub def } forall
+		} null cv eventmgrinterest
+		/LeftMouseButton { pop quit } /UpTransition cv eventmgrinterest
+		/ExitEvent { pop quit } null cv eventmgrinterest
+	    ] forkeventmgr waitprocess pop
+	} fork pause 4 1 roll pop pop pop
+    } def
     % OpenWindows 3 makes a colormap's Installed read-only; the installcolormap operator installs
     % one, and olwm looks after the default.
     (colormaps) {

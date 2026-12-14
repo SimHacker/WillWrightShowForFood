@@ -320,9 +320,32 @@ What it took:
   there was anything to repair, and "Frame 0: main" stayed blank. `build.sh nemacs` installs
   `emacs.ps` with the frame resumed first and, once mapped, asking Emacs to draw all of it
   (`FCPNT`).
+- **Meta.** `sendascii` took Meta from the key event's `KeyState`, which held `/Meta` on NeWS
+  1.1. OpenWindows 3's holds key codes and cannot be written (putting `/Meta` there was
+  `invalidaccess`, and the keyboard process died). The package sends a Meta key as its code plus
+  128, as X11/NeWS did, and `build.sh nemacs` makes `sendascii` turn that bit into `PC_META`.
+  Meta-x prompts.
+- **Function keys.** TNT's `KeyService` sends a function or arrow key as a string, F1 as
+  `(\033[224z)`; the package passes it on as an `InsertValue`, as NeWS 1.1's
+  `addfunctionstringsinterest` did. F1 opens a frame.
+- **Pie menus.** NeWS 1.1's `init.ps` loaded `piemenu.ps`, which made `PieMenu` the
+  `DefaultMenu`, and NeMACS makes its menus from what `DefaultMenu` was when `emacs.ps` loaded.
+  `build.sh lite` installs NeWS 1.1's `piemenu.ps` with the lite files and the package loads it,
+  with `overlayerase` (gone from OpenWindows 3) as `erasepage`. The first right click loads the
+  menus and shows the main pie; Help > History shows the key history.
+- **`ThisWindow`.** A menu item sends to `ThisWindow`, the first window on the send stack. In
+  OpenWindows 3 a forked process keeps its dictionary stack but not its sends, and reading
+  `SendStack` in a menu's process or a window's event manager brought xnews down (`SIGSEGV`) or
+  hung it. A send also takes the sender's dictionaries off the stack, so the first menu, shown by
+  `/showat MainMenu {send} /doit curDsp send`, has no window on the stack either. Each `showat`
+  now keeps a window in the menu: one on the dictionary stack, the parent menu's, or the topmost
+  lite window under the pointer, which each frame canvas names. (`canvasesunderpoint` gives the
+  topmost canvas and its ancestors only, and there the topmost canvas is "Loading menus...".)
+- **`popmsg`.** OpenWindows 2's stays up until it is clicked, and "Loading menus..." stayed. The
+  package's goes when the pointer leaves it too, as NeWS 1.1's did.
 
-To look at: function keys, Meta, the pie menu on the right button and selections with other
-programs are not tried.
+To look at: selections with other programs are not tried. After the first menu, Emacs leaves a
+piece of the main pie's edge on the frame until the next full redraw.
 
 ## psh, then and now
 

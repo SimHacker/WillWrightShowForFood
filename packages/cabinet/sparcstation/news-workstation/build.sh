@@ -182,10 +182,14 @@ nemacs() {
 	# what a frame sends while it is not resumed. On OpenWindows 3 the paint can come first, or its
 	# damage reach Emacs before there is anything to repair, and "Frame 0: main" stayed blank. So
 	# the frame is resumed first, and once mapped asks Emacs to draw all of it (FCPNT).
+	# sendascii takes Meta from the event's KeyState, which held /Meta on NeWS 1.1. OpenWindows 3's
+	# holds key codes and cannot be written, so Meta comes as a character code 128 more, as on
+	# X11/NeWS, and sendascii makes that bit PC_META instead of dropping it.
 	sed -e $'s|^\t/resume frameDsp send\t|\t/isResumed true def /resume frameDsp send\t|' \
 		-e $'s|^\t{ pause newprocessgroup /map super send } fork pop|\t{ pause newprocessgroup /map super send /sendfcpnt parentFrame send } fork pop|' \
+		-e 's|^        3 -1 roll 16#7f and$|        3 -1 roll dup 127 gt { exch PC_META or exch } if 16#7f and|' \
 		"$G/PieMenus/NeWS/emacs.ps" > "$L/emacs.ps"
-	[ "$(grep -c -e '/isResumed true def /resume frameDsp send' -e '/map super send /sendfcpnt parentFrame send' "$L/emacs.ps")" -eq 2 ]
+	[ "$(grep -c -e '/isResumed true def /resume frameDsp send' -e '/map super send /sendfcpnt parentFrame send' -e 'dup 127 gt { exch PC_META or exch } if' "$L/emacs.ps")" -eq 3 ]
 	pack "$L" "$T/emacs-lib.tar"
 	for d in maclib ps databases; do
 		$U rm "$SYS" "/usr/local/lib/emacs/$d" 2>/dev/null || true
@@ -527,6 +531,8 @@ lite() {
 		$U get "$SYS" /home/framemaker/NeWS/$f "$T/$f"
 		$U put "$SYS" "$T/$f" $N/lite/$f --gid 10 --mode 444
 	done
+	# NeWS 1.1's piemenu.ps, which its init.ps loaded and which makes PieMenu the DefaultMenu.
+	$U put "$SYS" "$G/PieMenus/NeWS/NeWS-1.1-installed/lib/NeWS/piemenu.ps" $N/lite/piemenu.ps --gid 10 --mode 444
 	# In NeWS 1.1 self inside /new, after "/new super send begin", is the new
 	# instance; OpenWindows 3's send keeps it the class. The instance is currentdict.
 	$U get "$SYS" /home/framemaker/NeWS/liteitem.ps "$T/liteitem.ps"

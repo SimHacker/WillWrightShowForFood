@@ -683,15 +683,23 @@ export class RecipePlayer {
 	}
 
 	/**
-	 * Keys for text: {stop-a} is L1-A, {Name} the key with that KeyboardEvent.code, and \r \n as
-	 * typed. Braces around anything else are typed as they are, so Tcl's {list} and C's {x} survive.
+	 * Keys for text: {stop-a} is L1-A, {Name} the key with that KeyboardEvent.code, {A+B} B typed
+	 * with A held (as {MetaLeft+KeyX}), and \r \n as typed. Braces around anything else are typed
+	 * as they are, so Tcl's {list} and C's {x} survive.
 	 */
 	private typeKeys(text: string): void {
 		const ev = this.keyEvents;
-		for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{[A-Za-z0-9-]+\})/)) {
-			const code = /^\{\w+\}$/.test(part) ? TYPE5_CODES[part.slice(1, -1)] : undefined;
+		for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{[A-Za-z0-9+-]+\})/)) {
+			const codes = /^\{\w+(\+\w+)*\}$/.test(part) ? part.slice(1, -1).split("+").map((n) => TYPE5_CODES[n]) : [];
+			const code = codes.length === 1 ? codes[0] : undefined;
 			if (part === "{stop-a}") ev.push([0x01, true], [0x4d, true], [0x4d, false], [0x01, false]);
-			else if (code !== undefined) ev.push([code, true], [code, false]);
+			else if (codes.length > 1 && codes.every((c) => c !== undefined)) {
+				const held = codes.slice(0, -1) as number[];
+				const last = codes[codes.length - 1] as number;
+				for (const c of held) ev.push([c, true]);
+				ev.push([last, true], [last, false]);
+				for (const c of held.reverse()) ev.push([c, false]);
+			} else if (code !== undefined) ev.push([code, true], [code, false]);
 			else
 				for (const ch of part) {
 					const k = keyForChar(ch);

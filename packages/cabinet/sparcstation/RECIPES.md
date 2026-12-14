@@ -221,7 +221,30 @@ wall time. The report's `network` counts the TFTP packets. When the change works
 puts it on the disk.
 
 A `shell` step is typed into a terminal, and SunOS's tty keeps 256 characters of a line; a
-longer one is cut off, so split it into several steps.
+longer one is cut off, so split it into several steps. `serve:` can also be a list of
+directories, searched in order.
+
+## A machine to work on
+
+`--live` plays a recipe and then keeps the machine running, waiting for more steps. From
+another shell, `scripts/sparc-live.mjs` plays steps on it, or runs PostScript in a psh, and
+prints what came back, with the console since the steps began:
+
+```sh
+node scripts/sparc-recipe.mjs sparcstation/recipes/news-workstation/live-ow3-nemacs.yml --live > /tmp/live.log 2>&1 &
+L=/tmp/sparc-recipe/live-ow3-nemacs
+node scripts/sparc-live.mjs $L '[{point: [300, 250]}, {press: right}, {wait: 2}, {release: right}, {shot: a}]'
+node scripts/sparc-live.mjs $L --at 370,450 --psh 'EmacsDict /GlobalMainMenu get /LiteMenuWindow get =='
+```
+
+[live-ow3-nemacs.yml](recipes/news-workstation/live-ow3-nemacs.yml) is NeMACS on OpenWindows 3
+with the repo's `Lite.ps.3.0` in place of the disk's package, up in about 12 s of wall time. A
+`--psh` line is typed at the keyboard, so `--at X,Y` first clicks the terminal with the shell
+when another window has the focus. Server errors and an xnews crash show in the live run's
+output. A psh that exits while its menu is up leaves the menu on the screen, holding the
+pointer; start the machine again. `type` holds keys for one key as `{MetaLeft+KeyX}` or
+`{ControlLeft+KeyL}`. A pie menu that warps the pointer to its center does not move where the
+recipe thinks the pointer is, so later `point:` moves count from there.
 
 ## A recipe as a probe
 

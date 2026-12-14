@@ -10,12 +10,15 @@
 // .s2.png with two screens), <save>.zip, @<mark>.zip for a mark's checkpoint, and report.yml.
 // A failed wait or check writes failed.png of every screen, the report, and exits 1.
 // --from-mark LABEL resumes DIR/@LABEL.zip and plays on from the step after that mark.
-// --max S stops a run that passes S emulated seconds (default 7200).
+// --max S stops a run that passes S emulated seconds (default 7200, none with --live).
+// --live keeps the machine running after the steps and plays each DIR/live/*.yml as it appears
+// (a list of steps, or steps:), in name order, writing <file>.out: done or failed, then the log
+// and console since it began; DIR/live/ is served by TFTP as live/ (sparc-live.mjs sends them).
 // Paths in the recipe's machine and from are in the work directory (SPARC_WORK,
 // ~/GroundUp/git/sparcstation); includes and templates are beside the recipe. An include can
 // give the machine too; the recipe's own machine settings win.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parse, stringify } from "yaml";
@@ -56,7 +59,13 @@ if (onlyOps) {
 const out = resolve(opt("--out", join("/tmp/sparc-recipe", spec.recipe)));
 mkdirSync(out, { recursive: true });
 const quiet = args.includes("--quiet");
-const maxSeconds = Number(opt("--max", "7200"));
+const live = args.includes("--live");
+const liveDir = join(out, "live");
+if (live) {
+	mkdirSync(liveDir, { recursive: true });
+	for (const f of readdirSync(liveDir)) rmSync(join(liveDir, f), { force: true });
+}
+const maxSeconds = Number(opt("--max", live ? "Infinity" : "7200"));
 const fromMark = opt("--from-mark", null);
 
 const mc = Object.assign({}, ...libraries.map((l) => l.machine ?? {}), spec.machine ?? {});
@@ -107,7 +116,7 @@ function buildMachine() {
 	// The cabinet's adapter on the LANCE: the router at 192.168.60.1 and 1:1 NAT to the switch (VIRTUAL-NETWORK.md).
 	const net = new Adapter();
 	net.toGuest = (f) => m.receiveFrame(f);
-	if (serveRoot) net.files = served;
+	if (serveRoot || live) net.files = served;
 	m.plug(net);
 	return { m, net, fbs, keyboard, mouse, heard: 0 };
 }
@@ -118,17 +127,22 @@ function listen(pm) {
 	for (let n; (n = pm.m.audio.take(heardBuf)); ) for (let i = 0; i < n; i++) if (heardBuf[i] !== 0) pm.heard++;
 }
 
-// A recipe's serve: directory, by TFTP from every machine's router, read fresh at each request.
-// Names are paths inside it; nothing outside it is served.
-const serveRoot = spec.serve ? resolve(here, spec.serve) : null;
+// A recipe's serve: directory, or list of them, by TFTP from every machine's router, read fresh at
+// each request. Names are paths inside one, the first that has it; nothing outside them is served.
+const serveRoots = [spec.serve ?? []].flat().map((d) => resolve(here, d));
+const serveRoot = serveRoots.length ? serveRoots : null;
 function served(name) {
-	const path = resolve(serveRoot, name.replace(/^\/+/, ""));
-	if (!path.startsWith(serveRoot + "/") || !existsSync(path)) return null;
-	try {
-		return new Uint8Array(readFileSync(path));
-	} catch {
-		return null;
+	const n = name.replace(/^\/+/, "");
+	for (const root of live && n.startsWith("live/") ? [out] : serveRoots) {
+		const path = resolve(root, n);
+		if (!path.startsWith(root + "/") || !existsSync(path)) continue;
+		try {
+			return new Uint8Array(readFileSync(path));
+		} catch {
+			return null;
+		}
 	}
+	return null;
 }
 
 const primary = buildMachine();
@@ -168,7 +182,12 @@ function consoleOn(mm, echo) {
 }
 const ttya = consoleOn(m, !quiet);
 
-const log = (s) => process.stderr.write(`[${(m.cpu.cycles / SECOND).toFixed(1)} s] ${s}\n`);
+let liveJob = null;
+const log = (s) => {
+	const line = `[${(m.cpu.cycles / SECOND).toFixed(1)} s] ${s}`;
+	if (liveJob) liveJob.lines.push(line);
+	process.stderr.write(`${line}\n`);
+};
 
 /** Shots of one machine's screens; a peer's are named m1-<shot>, m2-<shot>. */
 async function shotOf(pm, prefix, name, screen, rect) {
@@ -236,7 +255,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 		from,
 	);
 
-const player = playerFor(primary, ttya, "", ops, start);
+let player = playerFor(primary, ttya, "", ops, start);
 
 // The room (VIRTUAL-NETWORK.md): the primary's switch is player 0's. A peer with `player: p` is on
 // player p's switch, and every pair of switches has a trunk, a function here, a WebRTC data
@@ -275,6 +294,29 @@ for (const [i, peer] of peerSpecs.entries()) {
 	log(`peer ${pm.name} ${pm.net.address.join(".")}${pm.room ? ` of player ${pm.room}` : ""} resumed ${from.snapshot ?? "boot"}${pm.player ? `, ${peerOps[i].length} ops` : ""}`);
 }
 const drivers = [{ name: "m0", player, feed: ttya.feed }, ...peers.filter((p) => p.player).map((p) => ({ name: p.name, player: p.player, feed: p.ttya.feed }))];
+
+function liveDone(status) {
+	writeFileSync(`${liveJob.file}.out`, `${status}\n${liveJob.lines.join("\n")}\n${ttya.text.slice(liveJob.from)}`);
+	rmSync(liveJob.file, { force: true });
+	liveJob = null;
+}
+async function liveNext() {
+	const name = readdirSync(liveDir).filter((f) => f.endsWith(".yml")).sort()[0];
+	if (!name) return;
+	const file = join(liveDir, name);
+	try {
+		const y = parse(readFileSync(file, "utf8"));
+		const liveOps = expandRecipe({ ...spec, steps: Array.isArray(y) ? y : y.steps }, libraries);
+		for (const png of templatesOf(liveOps)) if (!templates.has(png)) templates.set(png, await decodePng(readFileSync(resolve(here, png))));
+		player = playerFor(primary, ttya, "", liveOps, 0);
+		drivers[0].player = player;
+		liveJob = { file, from: ttya.text.length, lines: [] };
+		log(`live ${name}`);
+	} catch (e) {
+		writeFileSync(`${file}.out`, `failed ${e.message}\n`);
+		rmSync(file, { force: true });
+	}
+}
 
 const wall0 = performance.now();
 const emu0 = m.cpu.cycles / SECOND;
@@ -335,10 +377,16 @@ for (;;) {
 			d.feed();
 			d.player.poll();
 			if (d.player.pending) await d.player.pending;
-			if (d.player.state === "failed") await finish(d.player === player ? "" : `${d.name}: ${d.player.error}`);
+			if (d.player.state === "failed" && live && d.player === player) {
+				log(`FAILED: ${player.error}`);
+				if (liveJob) liveDone(`failed ${player.error}`);
+			} else if (d.player.state === "failed") await finish(d.player === player ? "" : `${d.name}: ${d.player.error}`);
 		}
-		if (drivers.every((d) => d.player.state === "done")) await finish("");
+		if (live) {
+			if (liveJob && player.state === "done") liveDone("done");
+		} else if (drivers.every((d) => d.player.state === "done")) await finish("");
 	}
+	if (live && !liveJob && player.state !== "playing") await liveNext();
 	const now = performance.now();
 	const where = drivers
 		.filter((d) => d.player.state === "playing")
