@@ -1,7 +1,9 @@
 recipe: simcity-hyperlook
 about: >
-  HyperLook SimCity on the NeWS workstation's desktop, with the Welcome window and the scenario
-  chooser up.
+  HyperLook SimCity on the NeWS workstation's desktop. HyperLook starts first, by itself: Done on
+  its licence window leaves its own window at the bottom left (Tools, Draw, Open, Exit) and its
+  status window at the bottom right. SimCity then starts in that HyperLook, warmed up, and the
+  snapshot is taken at the Welcome window and the scenario chooser.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
@@ -10,7 +12,19 @@ steps:
   - mark: desktop
   - click: [150, 30]
     note: into the top jet term, so it takes the keys
-  - shell: xset m 1 1; clear; simcity &
+  - shell: xset m 1 1; clear; hyperlook &
+  - mark: hyperlook
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+    note: the licence window's Done button
+  - wait: { stable: 3, screen: 2 }
+  - home  # HyperLook moves the cursor when its window opens, so the recipe's idea of it is stale
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - shot: hyperlook
+  - home
+  - click: [150, 30]
+  - shell: simcity &
   - mark: simcity
   - wait: { see: see/hyperlook-edition.png, screen: 2, within: 600 }
     note: the scenario chooser

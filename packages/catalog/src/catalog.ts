@@ -12,6 +12,7 @@
  *   was      old paths, which resolve to the entry's path
  *   order    where the entry or folder sits among its siblings: lowest first, then by title
  *   guide    a markdown file in the repo, shown with the entry: how to play, what it is
+ *   intro    a sentence or two above the screen, read before anything else: what to do first
  *   tags     facets, each a list of values: { machine: [apple2], year: ["1985"] }
  *   mixins   what a URL may add to the entry at run time (names, or a prefix ending in *)
  *   inputs   the values a URL may set, each with a type, a value path and a default
@@ -48,6 +49,8 @@ export interface Entry {
 	order?: number;
 	/** A markdown file, by its path from the repo root. */
 	guide?: string;
+	/** Plain text above the screen, for what to do first. */
+	intro?: string;
 	/** What to boot: the machine and whatever its adapter reads. Absent: a container. */
 	runs?: Record<string, unknown>;
 	mixins: string[];
@@ -305,6 +308,7 @@ export class Catalog {
 		if (typeof raw.description === "string") entry.description = raw.description;
 		if (typeof raw.order === "number") entry.order = raw.order;
 		if (typeof raw.guide === "string" && raw.guide) entry.guide = raw.guide.replace(/^\/+/, "");
+		if (typeof raw.intro === "string" && raw.intro) entry.intro = raw.intro;
 		if (raw.enabled === false) entry.enabled = false;
 		if (source) entry.source = source;
 		this.#entries.push(entry);

@@ -288,6 +288,7 @@
 		const u = new URL(location.href);
 		u.search = '';
 		u.hash = '';
+		if (entry.runs?.joiner) u.pathname = `/machine/${entry.runs.joiner}/`;
 		return withRoom(u, netRoom).href;
 	});
 	/** Another port on the fleet's switch. Each build names its script anew, so a tab of an older build has a switch of its own. */
@@ -326,10 +327,17 @@
 	});
 	/** A player's name: what they chose, or `player<n>`. @param {number} p */
 	const nameOf = (p) => (p === netPlayer ? playerName(myName) : (netNames[p] ?? '')) || `player${p}`;
-	/** An entry made for several players over the network, which offers a room above the screen. */
+	/** A game for several players over the network, run here: it starts a room and hands out its link. */
 	const multiplayer = $derived(!!entry.tags?.multiplayer?.includes('network'));
-	/** Another player's machine for this game, with none of its own running: the entry's `runs.guest` snapshot, for a tab from the room's link. */
-	const guest = $derived(multiplayer && joined && !!entry.runs?.guest);
+	/** The page for a player invited to someone else's game (`multiplayer: joiner`): no game of its own, no links to hand out. */
+	const guest = $derived(!!entry.tags?.multiplayer?.includes('joiner'));
+	/** The game's page, for a player who opens the joiner's page with no link. */
+	const hostPage = $derived(entry.runs?.host ? `/machine/${entry.runs.host}/` : '');
+	// A link to someone else's room on the game's page goes to the joiner's page (`runs.joiner`).
+	if (joined)
+		untrack(() => {
+			if (entry.tags?.multiplayer?.includes('network') && entry.runs?.joiner) location.replace(`/machine/${entry.runs.joiner}/${location.hash}`);
+		});
 	/**
 	 * The game's own machine, the first (m0) of the player who started the room, asks its SimCity to add each player who comes into the room:
 	 * `join player1:0` on ttyb, which simcitynet.tcl reads (SCNJoins). Once each, again if they
@@ -340,7 +348,7 @@
 	const joinsSent = new Set();
 	const namesSent = new Map();
 	$effect(() => {
-		if (!multiplayer || guest || !netRoom || netName !== 'm0') return;
+		if (!multiplayer || !netRoom || netName !== 'm0') return;
 		const send = (/** @type {string} */ text) => {
 			const msg = { type: 'ttyb', text };
 			if (worker) worker.postMessage(msg);
@@ -572,7 +580,7 @@
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url(model.prom),
 			nvram: url(model.nvram),
-			snapshot: entry.runs?.snapshot && !asked ? url(String(untrack(() => guest) ? entry.runs.guest : entry.runs.snapshot)) : ''
+			snapshot: entry.runs?.snapshot && !asked ? url(String(entry.runs.snapshot)) : ''
 		});
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
@@ -1137,10 +1145,10 @@
 				Connecting: {#each roomState.players.filter((p) => p.state !== 'open') as p, i (p.player)}{i ? ', ' : ''}<code>player{p.player}</code> ({p.state}){/each}.
 			{/if}
 		</p>
-		{@render invite()}
+		{#if !guest}{@render invite()}{/if}
 	{:else if roomAsked}
 		<p class="note">Joining the room <code>{roomAsked}</code>…</p>
-	{:else if netAddress}
+	{:else if netAddress && !guest}
 		<p class="note">
 			<button type="button" onclick={startRoom}>Start a room</button> to play with machines in other browsers, over WebRTC;
 			it gives you a link to send them.
@@ -1181,16 +1189,30 @@
 <!-- Above the screen: playing with others over the network, for the entries made for it. -->
 {#snippet together()}
 	<div class="together">
-		{#if netRoom}
+		{#if guest && !roomAsked}
+			<p class="note">
+				<b>Joining a game of Multi Player SimCity.</b> This page is for a player someone has invited: open the link they sent you, and their SimCity comes onto this screen.
+				{#if hostPage}To run the game yourself and invite others, open <a href={hostPage}>Multi Player SimCity for X11</a>.{/if}
+			</p>
+		{:else if guest}
+			<p class="note">
+				<b>You are joining {nameOf(0)}'s game of Multi Player SimCity.</b> {nameOf(0)} runs SimCity on their SPARCstation; this one is yours, with no SimCity of its own. When their SimCity adds you, which takes a minute or two after both machines are up, its windows open on your screen below: the city, the map, the controls, and a Talk line to chat with the other players. It is one city: what you build, they see. To invite someone else, ask {nameOf(0)} for the link.
+			</p>
+			<p class="note">
+				{#if !netRoom}
+					Joining the room <code>{roomAsked}</code>…
+				{:else if !netPlayers.includes(0)}
+					In the room <code>{netRoom}</code> as <code>{roomHost}</code>, but <code>player0</code>, who runs the game, is not in it now. Their SimCity adds you once they are back.
+				{:else}
+					In the room <code>{netRoom}</code> as <code>{roomHost}</code>, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}.
+				{/if}
+			</p>
+		{:else if netRoom}
 			<p class="note"><b>Multi player, over the network.</b></p>
 			{@render invite()}
 			<p class="note">
 				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}{/if}.
-				{#if guest && !netPlayers.includes(0)}
-					This machine has no SimCity of its own, and <code>player0</code>, who started the room and has the game, is not in it: their SimCity adds this machine once they are back.
-				{:else if guest}
-					This machine has no SimCity of its own: the game's windows open on its screen when the SimCity of the player who started the room adds it.
-				{:else if netName !== 'm0'}
+				{#if netName !== 'm0'}
 					This is another machine of <code>player{netPlayer}</code>'s; the SimCity on <code>player{netPlayer}</code>'s first machine adds the other players.
 				{:else if netPlayers.length}
 					This SimCity adds each player who comes in, and its windows open on their screen.
@@ -1305,7 +1327,11 @@
 
 <div class="sparc" {@attach machine}>
 	{#if error}<p class="failed" role="alert">{error}</p>{/if}
-	{#if multiplayer || netRoom}{@render together()}{/if}
+	{#if multiplayer || guest}
+		{@render together()}
+	{:else if entry.intro}
+		<div class="together"><p class="note">{entry.intro}</p></div>
+	{/if}
 	{#each cards as _kind, slot (slot)}
 		{#if where[slot] === 'stage'}
 			{#if wins[slot]}

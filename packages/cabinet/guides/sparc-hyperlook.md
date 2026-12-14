@@ -1,6 +1,6 @@
 # SimCity, HyperLook Edition
 
-Unix SimCity, HyperLook Edition 1.0, DUX Software, 1992, on the NeWS workstation under OpenWindows 3 and the Open Window Manager. It is installed under `/home/SimCity`, with the HyperLook 1.5 runtime beside it, and `simcity &` in a shell starts it. The page opens with it running: the Welcome window and the scenario chooser.
+Unix SimCity, HyperLook Edition 1.0, DUX Software, 1992, on the NeWS workstation under OpenWindows 3 and the Open Window Manager. It is installed under `/home/SimCity`, with the HyperLook 1.5 runtime beside it, and `simcity &` in a shell starts it. It is for one player. The page opens with it running: the Welcome window and the scenario chooser. HyperLook was started first, by itself (`hyperlook &`, then Done on its licence window), so its own window is open at the bottom left, under the chooser, with Tools, Draw, Open and Exit, and its status window at the bottom right.
 
 Click the screen first. The first click opens the speaker. The game writes its sound to `/dev/audio`, and the page plays it.
 

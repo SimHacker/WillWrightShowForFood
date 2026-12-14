@@ -1,0 +1,15 @@
+recipe: live-hyperlook
+about: >
+  The NeWS workstation's desktop with the HyperLook runtime started and nothing else, kept
+  running (--live) for working out the steps of simcity-hyperlook.yml.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; hyperlook &
+  - wait: 300
+  - wait: { stable: 3, screen: 2 }
+  - shot: { name: hyperlook, screen: 2 }

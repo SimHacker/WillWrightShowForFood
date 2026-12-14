@@ -452,8 +452,13 @@ its own, a switch named for the tab and kept in its session, so it joins as the 
 `player`*n*. A tab opened on the page without the link is still another machine of the same
 player, `m1`.
 
-**The other player's machine** resumes the entry's `runs.guest`, `simcitynet-x11-guest`:
-OpenWindows 3 and olwm on the color screen and `simcity-sound` on the display, no SimCity.
+**The other player's page.** The game's entry names a page for players it invites
+(`runs.joiner: games/simcitynet-x11-guest`), and the room's link opens that page, not the game's.
+A link to someone else's room opened on the game's page goes there too. The joiner's entry
+(`multiplayer: joiner`) resumes `simcitynet-x11-guest`: OpenWindows 3 and olwm on the color
+screen and `simcity-sound` on the display, no SimCity. Above its screen it says whose game this
+is and what happens next, and it hands out no links and starts no rooms: only the player running
+the game invites anyone.
 
 **Add Player, done for them.** The host's page sends `join player`*n*`:0` on ttyb, once for each
 player who comes into the room (the worker's `ttyb` message, three bytes at a time into the
@@ -507,8 +512,8 @@ gives each player who joins their number, and with it their machines' addresses.
 **The host.** The SimCity page has **Invite players**. It makes a room, joins it as player 0, and
 copies the link to the clipboard. That is all the host does; they keep playing.
 
-**A player joining** opens the link. The page resumes a second snapshot, `simcitynet-x11-guest`
-(the entry's `runs.guest`): the same workstation with OpenWindows and olwm up, no SimCity, the
+**A player joining** opens the link, which is the joiner's page (the game's `runs.joiner`). It
+resumes a second snapshot, `simcitynet-x11-guest`: the same workstation with OpenWindows and olwm up, no SimCity, the
 display open to the room (the room is the boundary of trust, and it is a sandboxed machine), and
 SimCity's sound server already running on it, idle until a sound comes. The page joins the room
 as a player of its own. Nothing is typed on the joining machine.
