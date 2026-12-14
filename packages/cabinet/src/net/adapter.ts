@@ -1,6 +1,7 @@
 // The cabinet's adapter (VIRTUAL-NETWORK.md): what a machine's Ethernet card is plugged into,
 // outside the guest. It is two things at once:
-//   - the router at 192.168.60.1, answering ARP and ICMP echo for itself;
+//   - the router at 192.168.60.1, answering ARP and ICMP echo for itself, and TFTP for one
+//     file, names: the machine's names on the network, which the guest cannot know;
 //   - a 1:1 NAT for the guest, which is always 192.168.60.2. Outgoing, it rewrites the source
 //     to the machine's own fleet address and hands the IP packet to the switch; incoming, it
 //     rewrites the destination back to .2 and gives the guest a frame.
@@ -25,6 +26,7 @@ const IP_TCP = 6;
 const IP_UDP = 17;
 /** The shortest frame on the wire, less its 4-byte CRC (the LANCE appends that, and strips it). */
 const MIN_FRAME = 60;
+const TFTP_PORT = 69;
 
 /** What the adapter has seen, for the page's panels and the tests. */
 export interface AdapterCounts {
@@ -32,8 +34,20 @@ export interface AdapterCounts {
 	toGuest: number;
 	arp: number;
 	ping: number;
+	tftp: number;
 	routed: number;
 	dropped: number;
+}
+
+/**
+ * A machine's names on the network, the one it should call itself first (VIRTUAL-NETWORK.md,
+ * "Mail"). Every snapshot is tumtum inside, so only the adapter knows them. They are the room's
+ * names, the same to every machine in it: player p's m0 is player<p>, their machine m is
+ * m<m>.player<p>, and to its own fleet it is also m<m>. Alone, a fleet is player 0.
+ */
+export function machineNames(address: Ip4, player: number): string[] {
+	const m = address[3] - FLEET_BASE[3];
+	return m === 0 ? [`player${player}`, "m0"] : [`m${m}.player${player}`, `m${m}`];
 }
 
 /** The 16-bit ones' complement sum of RFC 1071, over bytes [start, end). */
@@ -93,7 +107,9 @@ export class Adapter {
 	uplink: (packet: Uint8Array) => void = () => {};
 	/** Whether an address has a machine behind it: the switch's membership. The router, .1, is always reachable and not asked. */
 	reachable: (ip: Ip4) => boolean = () => false;
-	readonly counts: AdapterCounts = { fromGuest: 0, toGuest: 0, arp: 0, ping: 0, routed: 0, dropped: 0 };
+	/** This fleet's player number in its room, from the switch: it names the machine. */
+	player: () => number = () => 0;
+	readonly counts: AdapterCounts = { fromGuest: 0, toGuest: 0, arp: 0, ping: 0, tftp: 0, routed: 0, dropped: 0 };
 
 	constructor(address: Ip4 = FLEET_BASE) {
 		this.address = address;
@@ -163,6 +179,7 @@ export class Adapter {
 		const dst: Ip4 = [f[30]!, f[31]!, f[32]!, f[33]!];
 		if (same(f, 30, ROUTER_IP)) {
 			if (f[23] === IP_ICMP) return this.echo(f, ihl, total);
+			if (f[23] === IP_UDP) return this.tftp(f, ihl, total);
 			return this.drop();
 		}
 		if (this.reachable(dst)) return this.route(f, ihl, total);
@@ -175,6 +192,53 @@ export class Adapter {
 		rewriteAddress(p, 12, this.address);
 		this.counts.routed++;
 		this.uplink(p);
+	}
+
+	/**
+	 * TFTP (RFC 1350) at the router, read-only, with one file: names, the machine's names one to a
+	 * line (machineNames). It fits in one block, so a read is a request and a DATA; the client's
+	 * ACK ends it. Any other file is an error, as tftpd's would be.
+	 */
+	private tftp(f: Uint8Array, ihl: number, total: number): void {
+		const udp = 14 + ihl;
+		const end = 14 + total;
+		if (end - udp < 12 || ((f[udp + 2]! << 8) | f[udp + 3]!) !== TFTP_PORT) return this.drop();
+		const op = (f[udp + 8]! << 8) | f[udp + 9]!;
+		if (op === 4) return void this.counts.tftp++;
+		if (op !== 1) return this.drop();
+		const fields = new TextDecoder().decode(f.subarray(udp + 10, end)).split("\0");
+		const [file = "", mode = ""] = fields;
+		let reply: Uint8Array;
+		if (file === "names") {
+			let text = machineNames(this.address, this.player()).join("\n") + "\n";
+			if (mode.toLowerCase() === "netascii") text = text.replace(/\n/g, "\r\n");
+			const data = new TextEncoder().encode(text);
+			reply = new Uint8Array(4 + data.length);
+			reply.set([0, 3, 0, 1]);
+			reply.set(data, 4);
+		} else {
+			const msg = new TextEncoder().encode("File not found\0");
+			reply = new Uint8Array(4 + msg.length);
+			reply.set([0, 5, 0, 1]);
+			reply.set(msg, 4);
+		}
+		const length = 8 + reply.length;
+		const r = frame(14 + 20 + length);
+		r.set(f.subarray(6, 12), 0);
+		r.set(ROUTER_MAC, 6);
+		r[12] = ETH_IP >> 8;
+		r[13] = ETH_IP & 0xff;
+		r.set([0x45, 0, (20 + length) >> 8, (20 + length) & 0xff, 0, 0, 0, 0, 64, IP_UDP, 0, 0], 14);
+		r.set(ROUTER_IP, 26);
+		r.set(f.subarray(26, 30), 30);
+		const ipSum = checksum(r, 14, 34);
+		r[24] = ipSum >> 8;
+		r[25] = ipSum & 0xff;
+		// From port 69, to the client's; a UDP checksum of 0 is none, which IPv4 allows.
+		r.set([0, TFTP_PORT, f[udp]!, f[udp + 1]!, length >> 8, length & 0xff, 0, 0], 34);
+		r.set(reply, 42);
+		this.counts.tftp++;
+		this.send(r);
 	}
 
 	/** An ICMP echo request to the router comes back as its reply. */

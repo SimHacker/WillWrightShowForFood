@@ -120,8 +120,9 @@ kept in the browser, and Preferences resets them.
 ## The disk's setup
 
 New files and settings on the NeWS workstation's disk, made by
-[news-workstation/build.sh](news-workstation/build.sh). Nothing that came with SunOS or a
-program is changed here.
+[news-workstation/build.sh](news-workstation/build.sh). Of what came with SunOS or a program,
+only `/etc/rc.local` (lines added) and `/etc/sendmail.cf` (made from Sun's, below) are changed
+here.
 
 - **`.xinitrc`**: `xset m 1 1` (no mouse acceleration, for the page's pointer), `xhost +` (the
   room's trust, below), `tilejets.ps` (the console jet and the shell jet side by side instead of
@@ -147,6 +148,17 @@ program is changed here.
 - **`README.txt`** in `/` and `~don`: how to start each window system and each program.
 - **NeMACS's library**, `maclib`, `ps` and the databases, installed where the binary looks.
 - **psterm's termcap** in `/etc/termcap`.
+- **Mail between a room's machines** ([../VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md#mail-14-december-2026)):
+  `/etc/sendmail.cf` is made from Sun's subsidiary one with the machine's name in the room, which
+  `netnames` asks the router for by TFTP every 15 seconds (from `rc.local`), and two rules that
+  send mail for the room's machines straight to them. Every snapshot is tumtum inside; without
+  this, mail went to a `mailhost` there is none of, and went out from `@tumtum`.
+- **Apache 1.3.42** (2010) in `/usr/local/apache`, built on the machine with gcc 2.7.2.3 by
+  [make-apache.sh](news-workstation/make-apache.sh) and started by `rc.local`: newer than the
+  machine by sixteen years, as gcc 2.7.2.3 is by three. Its home page, `http://tumtum/`, is a
+  site about the machine made from markdown ([news-workstation/www](news-workstation/www),
+  [www.py](news-workstation/www.py)) as HTML and GIF that Netscape 1.0 can read, and the browsers'
+  launchers open it when given no address.
 - **FrameMaker 2.1's passwords** for this machine's host id, worked out by
   [fmpasswd.py](news-workstation/fmpasswd.py) from how `maker2ol` checks them, since Frame gave
   them out by phone.

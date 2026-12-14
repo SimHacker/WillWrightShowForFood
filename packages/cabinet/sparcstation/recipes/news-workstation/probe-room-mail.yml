@@ -1,0 +1,29 @@
+recipe: probe-room-mail
+about: >
+  A test, saving no snapshot: mail and the web between two players' workstations in a room
+  (VIRTUAL-NETWORK.md, "Mail"). Both resume the console snapshot, so both are tumtum inside;
+  netnames asks each one's router for its names by TFTP, and remakes sendmail.cf with them.
+  Player 1 mails don at player0; player 0 shows its names, the mail as it arrived, from
+  don@player1, and player 1's Apache answering a request for /~don/, all on ttya.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    player: 1
+    steps:
+      - shell: sh
+      - wait: 40
+        note: for netnames, every 15 seconds, to name it player1 and start sendmail again
+      - shell: "echo 'Hello from the other player.' | mail -s 'From player 1' don@player0"
+steps:
+  - shell: sh
+  - wait: 40
+  - shell: "(echo NAMES; cat /etc/sendmail.names) > /dev/ttya"
+  - wait: { console: NAMES, within: 30 }
+  - wait: 60
+    note: for player 1's mail
+  - shell: "(echo MAILBOX; cat /var/spool/mail/don; echo MAILBOX-END) > /dev/ttya 2>&1"
+  - wait: { console: MAILBOX-END, within: 60 }
+  - shell: "((echo 'GET /~don/ HTTP/1.0'; echo; sleep 20) | telnet player1 80; echo WEB-END) > /dev/ttya 2>&1"
+  - wait: { console: WEB-END, within: 120 }
+  - shot: after

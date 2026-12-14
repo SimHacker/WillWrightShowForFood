@@ -25,10 +25,17 @@
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
 #   build.sh simmulti  onto the system work image again: SimCity for X11 opening more displays
 #   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
+#   build.sh mail      onto the system work image again: sendmail for a room's machines, and
+#                      netnames, which names the machine from its router
+#   build.sh apache    onto the system work image again: Apache 1.3.42's source, which
+#                      machine.sh 'sh /usr/local/src/apache_1.3.42/make-apache.sh' builds on
+#                      the machine after make-tools.sh
+#   build.sh www       onto the system work image again, after make-apache.sh: the web site,
+#                      from the markdown in www/ (www.py), and httpd.conf
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
-#                      (system runs home, apps, news11, nemacs, sounddev, simmulti, simcitynet
-#                      and sdi)
+#                      (system runs home, apps, news11, nemacs, sounddev, simmulti, simcitynet,
+#                      mail, apache and sdi)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -381,6 +388,8 @@ EOF
 	sounddev
 	simmulti
 	simcitynet
+	mail
+	apache
 
 	# The key generator for SimCity's later Unix versions; machine.sh compiles it. SunOS 4's cc
 	# is K&R: no // comments, no prototype in a definition.
@@ -480,6 +489,103 @@ finish() {
 	echo "finished; make the snapshots that run on these again (NEWS-WORKBENCH.md)"
 }
 
+# Mail between the machines of a room (VIRTUAL-NETWORK.md, "Mail"). SunOS installs the
+# subsidiary sendmail.cf, which sends straight only to hosts in NIS, of which there are none, and
+# the rest to mailhost; and puts @tumtum on every sender, as every snapshot is tumtum. The
+# template, /etc/sendmail.cf.room, is Sun's with three changes: the name from the router (Dw,
+# before Dj, which is made of it, and Cw), the room's machines in class H, and two rules in
+# ruleset 0 that send mail for them over TCP with the bare user, so the receiver keeps it.
+# netnames, which rc.local runs every 15 seconds, fills it in. Also onto a work image: build.sh mail.
+mail() {
+	$U get "$SYS" /usr/lib/sendmail.subsidiary.cf "$T/sendmail.sub.cf"
+	local hosts
+	hosts=$(echo $(for m in $(seq 0 15); do echo m$m; done; for p in $(seq 0 15); do echo player$p; done))
+	awk -v hosts="$hosts" '
+		/^Dj\$w\.\$m$/ {
+			print "# This machine'"'"'s name on the network and its other names, from the router (netnames)."
+			print "Dw@NAME@"
+			print "Cw@NAMES@"
+			print "# The machines a room can have: m0 to m15 of this fleet, player0 to player15."
+			print "CH" hosts
+			seen++
+		}
+		/^R\$\*<@\$%l>\$\*/ {
+			print "R$*<@$=H>$*\t\t$#ether $@$2 $:$1\t\t\tuser@player1, user@m1"
+			print "R$*<@$-.$=H>$*\t\t$#ether $@$2.$3 $:$1\t\tuser@m1.player1"
+			seen++
+		}
+		{ print }
+		END { if (seen != 2) exit 1 }' "$T/sendmail.sub.cf" > "$T/sendmail.cf.room"
+	$U put "$SYS" "$T/sendmail.cf.room" /etc/sendmail.cf.room --gid 10 --mode 644
+	sed -e "s/@NAME@/$HOST/" -e "s/@NAMES@/$HOST/" "$T/sendmail.cf.room" > "$T/sendmail.cf"
+	$U put "$SYS" "$T/sendmail.cf" /etc/sendmail.cf --gid 10 --mode 644
+	$U rm "$SYS" /etc/sendmail.names 2>/dev/null || true
+	$U put "$SYS" "$HERE/bin/netnames" /usr/local/bin/netnames --gid 10 --mode 755
+	$U get "$SYS" /etc/rc.local "$T/rc.local"
+	if ! grep -q netnames "$T/rc.local"; then
+		awk '{ print } /^\t\/usr\/lib\/sendmail -bd -q1h; echo -n .* sendmail.$/ {
+			print "\t(while :; do /usr/local/bin/netnames; sleep 15; done) < /dev/null > /dev/null 2>&1 &"
+			print "\techo -n \" netnames\""
+			seen++
+		} END { if (seen != 1) exit 1 }' "$T/rc.local" > "$T/rc.local.new"
+		mv "$T/rc.local.new" "$T/rc.local"
+	fi
+	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
+	$U check "$SYS"
+}
+
+# Apache 1.3.42 (2010), the last 1.3, whose Configure knows SunOS 4, from $W/dl/apache: its
+# source in /usr/local/src/apache_1.3.42, don's, with make-apache.sh, which machine.sh
+# 'sh /usr/local/src/apache_1.3.42/make-apache.sh' runs to build and install it in
+# /usr/local/apache; httpd started by rc.local. build.sh www then sets it up and puts the site
+# in. Also onto a work image: build.sh apache.
+apache() {
+	mkdir "$T/apache"
+	gzip -dc "$W/dl/apache/apache_1.3.42.tar.gz" | bsdtar -xf - -C "$T/apache"
+	cp "$HERE/make-apache.sh" "$T/apache/apache_1.3.42/make-apache.sh"
+	pack "$T/apache/apache_1.3.42" "$T/apache.tar"
+	$U rm "$SYS" /usr/local/src/apache_1.3.42 2>/dev/null || true
+	install_tar "$SYS" "$T/apache.tar" /usr/local/src/apache_1.3.42 100 10
+	$U get "$SYS" /etc/rc.local "$T/rc.local"
+	if ! grep -q apache "$T/rc.local"; then
+		awk '/^if \[ -d \/tftpboot -a -f \/tftpboot\/sun2.bb \]; then$/ {
+			print "if [ -f /usr/local/apache/bin/httpd ]; then"
+			print "\t/usr/local/apache/bin/httpd;\techo -n \" httpd\""
+			print "fi"
+			seen++
+		} { print } END { if (seen != 1) exit 1 }' "$T/rc.local" > "$T/rc.local.new"
+		mv "$T/rc.local.new" "$T/rc.local"
+	fi
+	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
+	$U check "$SYS"
+}
+
+# The machine's web site, after make-apache.sh has installed Apache: www/site, markdown and PNG,
+# made into HTML and GIF the disk's browsers read by www.py, in /usr/local/apache/htdocs beside
+# Apache's manual; www/don in don's public_html; and httpd.conf: port 80 (configure chose 8080),
+# nobody and nogroup, and UseCanonicalName Off, so the server names itself with the Host the
+# browser asked for, as the machine has a name in each room. Also onto a work image: build.sh www.
+www() {
+	$U ls "$SYS" /usr/local/apache/htdocs > /dev/null || { echo "no /usr/local/apache: build.sh apache, then make-apache.sh on the machine" >&2; exit 1; }
+	python3 "$HERE/www.py" "$HERE/www/site" "$T/site"
+	python3 "$HERE/www.py" "$HERE/www/don" "$T/don" --home-page ''
+	for f in $($U ls "$SYS" /usr/local/apache/htdocs | awk '$NF ~ /^index\.html/ { print $NF }'); do
+		$U rm "$SYS" "/usr/local/apache/htdocs/$f"
+	done
+	for d in images; do $U rm "$SYS" "/usr/local/apache/htdocs/$d" 2>/dev/null || true; done
+	pack "$T/site" "$T/site.tar"
+	install_tar "$SYS" "$T/site.tar" /usr/local/apache/htdocs 0 10
+	$U rm "$SYS" /home/don/public_html 2>/dev/null || true
+	pack "$T/don" "$T/don.tar"
+	install_tar "$SYS" "$T/don.tar" /home/don/public_html 100 10
+	$U get "$SYS" /usr/local/apache/conf/httpd.conf "$T/httpd.conf"
+	sed -i '' -e 's/^Port 8080$/Port 80/' -e 's/^Group "#-1"$/Group nogroup/' \
+		-e 's/^#ServerName .*/ServerName tumtum/' -e 's/^UseCanonicalName On$/UseCanonicalName Off/' "$T/httpd.conf"
+	grep -q '^Port 80$' "$T/httpd.conf" && grep -q '^Group nogroup$' "$T/httpd.conf" && grep -q '^UseCanonicalName Off$' "$T/httpd.conf"
+	$U put "$SYS" "$T/httpd.conf" /usr/local/apache/conf/httpd.conf --gid 10 --mode 644
+	$U check "$SYS"
+}
+
 # Mark Weiser's SDI for SunView, with his pie menus: the version for Sun-3s and Sun-4s under
 # SunOS 3 and 4.0 (its README: "all known 68020 and SPARC Suns as of 6/1/88"), from
 # PieMenus/SunView/sdi.tgz, in /usr/local/src/sdi, don's, to read and build. make-sdi.sh, there
@@ -498,6 +604,6 @@ sdi() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | sdi) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|sdi" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | mail | apache | www | sdi) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|mail|apache|www|sdi" >&2; exit 2 ;;
 esac

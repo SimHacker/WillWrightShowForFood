@@ -732,6 +732,7 @@ async function boot(start) {
 	net.toGuest = (f) => sun.receiveFrame(f);
 	net.uplink = (packet) => post({ net: 'frame', packet: packet.buffer }, [packet.buffer]);
 	net.reachable = (ip) => reachableIn(ip, members, player, players);
+	net.player = () => player;
 	m.plug(net);
 	post({ net: 'join' });
 	if (start.snapshot) {

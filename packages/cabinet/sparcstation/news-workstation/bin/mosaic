@@ -1,3 +1,5 @@
 #!/bin/sh
 # NCSA Mosaic 2.7b4 (1996), in /usr/mosaic.
+# With no address, this machine's own home page, which build.sh www makes from www/site.
+[ $# -eq 0 ] && set -- http://tumtum/
 exec /usr/mosaic/Mosaic-sun-2.7b4 "$@"

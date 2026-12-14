@@ -366,7 +366,54 @@ A channel queue over 1 MB drops packets rather than grow.
 
 Tested 14 December 2026 in one browser, two tabs as two fleets in one room: from player 0's
 console, `ping player1` said `player1 is alive`, and `rsh player1 who` printed player 1's
-`don` on the console. Next, two computers on hyperties.org.
+`don` on the console. Then on hyperties.org, two tabs through the live room server: ICE
+direct, 1 ms, and pings and `rsh` across the trunk. Next, two computers.
+
+**Where the other player is.** The panel says it in words: in this browser (another tab or
+window), on this computer (another browser), on this local network, across the internet
+(nearby, in this region, across a continent, or long haul, by the round trip), or through a
+TURN relay; with over TCP, through a VPN, over mobile data or over Wi-Fi when the local
+candidate says so. Each uplink tells each player, through the room server's signals, its
+browser's id (kept in `localStorage`, the same in every tab) and a device token (a hash of
+the platform, screen and time zone, so two browsers on one computer share it and nothing
+readable leaves the page). Whether the two share a public address comes from the
+server-reflexive candidates ICE already traded. The guesses are in `placeOf`, in
+`room-uplink.js`; two computers alike in platform, screen and time zone look like one.
+
+### Mail (14 December 2026)
+
+Every snapshot is tumtum inside, so a guest cannot tell its name in the room, and SunOS's
+sendmail put `@tumtum` on every sender: a reply went back to the replier's own machine.
+Only the outside knows the name, so the adapter tells it. The router at `.1` answers TFTP for
+one file, `names`: the machine's names in its room, the room's name for it first (player p's
+m0 is `player<p>`, their machine m `m<m>.player<p>`, and `m<m>` too to its own fleet; alone, a
+fleet is player 0). `machineNames` and the TFTP server are in
+[`src/net/adapter.ts`](src/net/adapter.ts), tested with the requests SunOS's `tftp` sends.
+
+On the NeWS workstation `build.sh mail` makes `/etc/sendmail.cf.room` from Sun's subsidiary
+`sendmail.cf`, which sends straight only to hosts in NIS (there is none) and the rest to
+`mailhost`. Three changes: the name from the router as `$w` (before `$j`, which is made of it)
+and in class `w`; the room's machines, `m0` to `m15` and `player0` to `player15`, in class
+`H`; and two rules in ruleset 0 that send mail for `user@player1` and `user@m1.player1` over
+TCP with the bare user, so the receiver keeps it however it names itself. `netnames`, which
+`rc.local` runs every 15 seconds, fetches the names with `tftp 192.168.60.1`, and when they
+change makes `/etc/sendmail.cf` from the template and starts the sendmail daemon again.
+`mail don@player1` then goes out from `don@player0`, and a reply comes back.
+[`probe-room-mail.yml`](sparcstation/recipes/news-workstation/probe-room-mail.yml): player 1
+mails player 0, which shows its names, the mail, and player 1's Apache answering.
+
+`talk` is not fixed by this: it puts the caller's own address in its packets, `192.168.60.2`
+on every machine, so the answer goes back to the answerer's own machine.
+
+### The web (14 December 2026)
+
+Apache 1.3.42 (2010, the last 1.3) runs on the NeWS workstation, built on the machine by
+`make-apache.sh` with gcc 2.7.2.3; its Configure knows SunOS 4. `httpd.conf` sets
+`UseCanonicalName Off`, so the server names itself with the `Host` the browser asked for:
+`http://player1/` from any machine in the room. The site is a tree of markdown and PNG in
+[`news-workstation/www`](sparcstation/news-workstation/www), which `www.py` makes into the
+HTML and GIF that Netscape 1.0, Mosaic 2.7b4 and Navigator 4.61 read (`build.sh www`). The
+browsers open it when started with no address.
 
 ### The network panel (14 December 2026)
 

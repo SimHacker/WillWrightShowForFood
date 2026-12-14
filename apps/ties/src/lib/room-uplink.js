@@ -17,6 +17,59 @@
 /** A packet waits on a channel with this much already queued: past it, it is dropped, as a full wire would. */
 const QUEUED = 1 << 20;
 
+/** This browser's own id, the same in all its tabs and windows; another profile or browser has its own. */
+function browserId() {
+	try {
+		let id = localStorage.getItem('room-browser');
+		if (!id) localStorage.setItem('room-browser', (id = crypto.randomUUID()));
+		return id;
+	} catch {
+		return '';
+	}
+}
+
+/**
+ * A token two browsers on one computer share: a hash of the platform, the screen and the time
+ * zone, so nothing readable leaves the page. Two computers alike in all of them look like one.
+ */
+async function deviceToken() {
+	try {
+		const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		const text = [navigator.platform, screen.width, screen.height, devicePixelRatio, tz].join('|');
+		const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+		return [...hash.subarray(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
+	} catch {
+		return '';
+	}
+}
+
+/**
+ * Where the other player is, as near as the two browsers can tell: the path ICE chose, what the
+ * other said of itself (its browser and device), whether the two share a public address, and the
+ * round trip. The panel shows `says`; `kind` is browser, computer, local, internet or relay.
+ * @param {{ browser: string, device: string }} me
+ * @param {{ about: { browser?: string, device?: string } | null, remotePublic: Set<string> }} p
+ * @param {Set<string>} mine this browser's public addresses
+ * @param {{ local: any, remote: any, rtt: number | null } | null} path
+ */
+export function placeOf(me, p, mine, path) {
+	if (!path) return { kind: '', says: 'not connected yet' };
+	const types = [path.local?.type, path.remote?.type];
+	const direct = types.every((t) => t === 'host');
+	const shared = [...p.remotePublic].some((ip) => mine.has(ip));
+	const ms = path.rtt == null ? null : path.rtt * 1000;
+	const net = path.local?.network;
+	const also = [path.local?.protocol === 'tcp' ? 'over TCP, as UDP is blocked' : '', net === 'vpn' ? 'through a VPN' : net === 'cellular' ? 'over mobile data' : net === 'wifi' ? 'over Wi-Fi here' : ''].filter(Boolean);
+	const tail = also.length ? `, ${also.join(', ')}` : '';
+	if (types.includes('relay')) return { kind: 'relay', says: `through a TURN relay${path.local?.relay ? ` (${path.local.relay})` : ''}${tail}` };
+	if (p.about?.browser && p.about.browser === me.browser) return { kind: 'browser', says: `in this browser, another tab or window${tail}` };
+	if (direct && p.about?.device && p.about.device === me.device) return { kind: 'computer', says: `on this computer, in another browser${tail}` };
+	if (direct || shared) return { kind: 'local', says: `on this local network${direct ? '' : ', through its router'}${tail}` };
+	const far =
+		ms == null ? 'across the internet' : ms < 15 ? 'nearby, across the internet' : ms < 60 ? 'in this region' : ms < 150 ? 'across a continent' : 'long haul, across an ocean';
+	return { kind: 'internet', says: `${far}${tail}` };
+}
+
 /**
  * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, onstate?: (s: RoomState) => void }} o
  * @returns {() => void} stops it
@@ -30,8 +83,13 @@ export function startUplink(o) {
 	let release = null;
 	/** @type {RoomState} */
 	const st = { room: o.room, player: -1, players: [], server, error: '' };
-	/** @type {Map<number, { pc: RTCPeerConnection, dc: RTCDataChannel, ice: RTCIceCandidateInit[], ready: boolean, dropped: number }>} */
+	/** @type {Map<number, { pc: RTCPeerConnection, dc: RTCDataChannel, ice: RTCIceCandidateInit[], ready: boolean, sent: number, bytesSent: number, received: number, bytesReceived: number, dropped: number, about: { browser?: string, device?: string } | null, remotePublic: Set<string> }>} */
 	const peers = new Map();
+	/** What this browser tells each player about itself, for placeOf. */
+	const me = { browser: browserId(), device: '' };
+	const meReady = deviceToken().then((d) => (me.device = d));
+	/** This browser's public addresses, from its server-reflexive candidates. @type {Set<string>} */
+	const mine = new Set();
 	/** @type {WebSocket | null} */
 	let ws = null;
 	/** @type {RTCIceServer[]} */
@@ -63,15 +121,32 @@ export function startUplink(o) {
 		const pc = new RTCPeerConnection({ iceServers });
 		const dc = pc.createDataChannel('ip', { negotiated: true, id: 0, ordered: false, maxRetransmits: 0 });
 		dc.binaryType = 'arraybuffer';
-		const p = { pc, dc, ice: /** @type {RTCIceCandidateInit[]} */ ([]), ready: false, sent: 0, bytesSent: 0, received: 0, bytesReceived: 0, dropped: 0 };
+		const p = {
+			pc,
+			dc,
+			ice: /** @type {RTCIceCandidateInit[]} */ ([]),
+			ready: false,
+			sent: 0,
+			bytesSent: 0,
+			received: 0,
+			bytesReceived: 0,
+			dropped: 0,
+			about: /** @type {{ browser?: string, device?: string } | null} */ (null),
+			remotePublic: /** @type {Set<string>} */ (new Set())
+		};
 		peers.set(n, p);
+		meReady.then(() => signal({ type: 'signal', to: n, data: { about: me } }));
 		dc.onopen = dc.onclose = () => (tell(), show());
 		dc.onmessage = (e) => {
 			p.received++;
 			p.bytesReceived += e.data.byteLength;
 			o.port.postMessage({ net: 'trunk-in', from: n, packet: e.data }, [e.data]);
 		};
-		pc.onicecandidate = (e) => e.candidate && signal({ type: 'signal', to: n, data: { candidate: e.candidate.toJSON() } });
+		pc.onicecandidate = (e) => {
+			if (!e.candidate) return;
+			if (e.candidate.type === 'srflx' && e.candidate.address) mine.add(e.candidate.address);
+			signal({ type: 'signal', to: n, data: { candidate: e.candidate.toJSON() } });
+		};
 		pc.onconnectionstatechange = () => {
 			show();
 			if (pc.connectionState === 'failed') pc.restartIce();
@@ -98,6 +173,15 @@ export function startUplink(o) {
 	/** @param {number} from @param {any} data */
 	async function onSignal(from, data) {
 		const p = peers.get(from) ?? peer(from, false);
+		if (data.about) return void (p.about = { browser: String(data.about.browser ?? ''), device: String(data.about.device ?? '') });
+		if (data.candidate?.candidate) {
+			try {
+				const c = new RTCIceCandidate(data.candidate);
+				if (c.type === 'srflx' && c.address) p.remotePublic.add(c.address);
+			} catch {
+				// An unreadable candidate still goes to ICE, which decides.
+			}
+		}
 		try {
 			if (data.description) {
 				await p.pc.setRemoteDescription(data.description);
@@ -131,13 +215,15 @@ export function startUplink(o) {
 		/** @param {string} id */
 		const end = (id) => {
 			const c = s?.get(id);
-			return c ? { type: c.candidateType, protocol: c.protocol, relay: c.relayProtocol ?? '' } : null;
+			return c ? { type: c.candidateType, protocol: c.protocol, relay: c.relayProtocol ?? '', network: c.networkType ?? '' } : null;
 		};
+		const path = pair ? { local: end(pair.localCandidateId), remote: end(pair.remoteCandidateId), rtt: pair.currentRoundTripTime ?? null } : null;
 		return {
 			player,
 			connection: p.pc.connectionState,
 			ice: p.pc.iceConnectionState,
-			path: pair ? { local: end(pair.localCandidateId), remote: end(pair.remoteCandidateId), rtt: pair.currentRoundTripTime ?? null } : null,
+			path,
+			where: placeOf(me, p, mine, path),
 			channel: {
 				label: p.dc.label,
 				id: p.dc.id,

@@ -87,6 +87,7 @@ export class Switch {
 		this.attachPort({ address, deliver: (packet) => adapter.deliverPacket(packet) });
 		adapter.uplink = (packet) => this.route(packet);
 		adapter.reachable = (ip) => this.reachable(ip);
+		adapter.player = () => this.player;
 	}
 
 	detach(adapter: Adapter): void {

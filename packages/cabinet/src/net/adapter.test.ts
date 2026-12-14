@@ -55,7 +55,7 @@ test("adapter: ARP for the router gets its address; for anyone else, nothing", (
 	assert.deepEqual([...r.subarray(38, 42)], [...GUEST_IP]);
 	net.transmit(arpRequest([192, 168, 60, 5]));
 	assert.equal(got.length, 1);
-	assert.deepEqual(net.counts, { fromGuest: 2, toGuest: 1, arp: 1, ping: 0, routed: 0, dropped: 1 });
+	assert.deepEqual(net.counts, { fromGuest: 2, toGuest: 1, arp: 1, ping: 0, tftp: 0, routed: 0, dropped: 1 });
 });
 
 test("adapter: ping to the router comes back with the addresses swapped and both checksums right", () => {
@@ -324,6 +324,49 @@ test("room: a TCP segment to another player still validates after both rewrites"
 	assert.equal(guests[2]!.length, 1);
 	const p = guests[2]![0]!.subarray(14);
 	assert.ok(tcpOk(p, [10, 0, 0, 10], GUEST_IP), "valid for 10.0.0.10 to .2");
+});
+
+/** What SunOS's tftp sends to read a file: a request from a port of its own, with no UDP checksum. */
+function tftpRequest(file: string, mode: string, port = 1033): Uint8Array {
+	const body = new TextEncoder().encode(`\0\x01${file}\0${mode}\0`);
+	const total = 20 + 8 + body.length;
+	const f = new Uint8Array(Math.max(60, 14 + total));
+	f.set(ROUTER_MAC, 0);
+	f.set(GUEST_MAC, 6);
+	f.set([0x08, 0x00, 0x45, 0, total >> 8, total & 0xff, 0, 9, 0, 0, 30, 17], 12);
+	f.set(GUEST_IP, 26);
+	f.set(ROUTER_IP, 30);
+	const ip = checksum(f, 14, 34);
+	f[24] = ip >> 8;
+	f[25] = ip & 0xff;
+	f.set([port >> 8, port & 0xff, 0, 69, (8 + body.length) >> 8, (8 + body.length) & 0xff, 0, 0], 34);
+	f.set(body, 42);
+	return f;
+}
+
+test("adapter: TFTP names at the router are the machine's names in its room", () => {
+	const read = (net: Adapter, file: string, mode = "octet") => {
+		const got: Uint8Array[] = [];
+		net.toGuest = (r) => got.push(r);
+		net.transmit(tftpRequest(file, mode));
+		assert.equal(got.length, 1);
+		const r = got[0]!;
+		assert.equal(checksum(r, 14, 34), 0);
+		assert.deepEqual([...r.subarray(26, 30)], [...ROUTER_IP]);
+		assert.deepEqual([...r.subarray(30, 34)], [...GUEST_IP]);
+		assert.deepEqual([...r.subarray(34, 38)], [0, 69, 1033 >> 8, 1033 & 0xff]);
+		const length = (r[38]! << 8) | r[39]!;
+		return { op: r[43]!, block: r[45]!, text: new TextDecoder().decode(r.subarray(46, 34 + length)) };
+	};
+	const alone = new Adapter();
+	assert.deepEqual(read(alone, "names"), { op: 3, block: 1, text: "player0\nm0\n" });
+	const sw = new Switch();
+	sw.player = 3;
+	const m2 = new Adapter();
+	sw.attach(m2, [192, 168, 60, 12]);
+	assert.deepEqual(read(m2, "names", "netascii"), { op: 3, block: 1, text: "m2.player3\r\nm2\r\n" });
+	assert.equal(read(m2, "passwd").op, 5);
+	assert.equal(m2.counts.tftp, 2);
 });
 
 test("Sun4c: a frame from the network arrives after its time on the wire, not at once", () => {

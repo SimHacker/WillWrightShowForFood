@@ -1,0 +1,22 @@
+#!/bin/sh
+# This machine's names on the network, from its router at 192.168.60.1 by TFTP
+# (VIRTUAL-NETWORK.md, "Mail"). Every snapshot is tumtum inside; outside it is player1, or
+# m2.player1, whatever its room calls it. When they change, sendmail.cf is made again from
+# /etc/sendmail.cf.room, so mail goes out from don@player1 and mail for player1 stays here,
+# and the sendmail daemon starts again. rc.local runs this every 15 seconds.
+T=/tmp/netnames.$$
+cd /tmp
+tftp 192.168.60.1 > /dev/null 2>&1 << EOF
+binary
+get names $T
+quit
+EOF
+if [ ! -s $T ]; then rm -f $T; exit 0; fi
+if cmp -s $T /etc/sendmail.names; then rm -f $T; exit 0; fi
+name=`sed -n 1p $T`
+names=`echo \`cat $T\``
+sed -e "s/@NAME@/$name/" -e "s/@NAMES@/$names/" /etc/sendmail.cf.room > /etc/sendmail.cf.new || exit 1
+mv /etc/sendmail.cf.new /etc/sendmail.cf
+mv $T /etc/sendmail.names
+for p in `ps -axc | awk '$NF == "sendmail" { print $1 }'`; do kill $p; done
+/usr/lib/sendmail -bd -q1h

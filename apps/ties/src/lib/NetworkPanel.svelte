@@ -13,8 +13,9 @@
 	 * @typedef {{ address: string, title: string, id: string, page: string, since: number, out: Tally, in: Tally, adapter: Record<string, number> | null }} Machine
 	 * @typedef {{ player: number, out: Tally, in: Tally }} Trunk
 	 * @typedef {{ proto: string, a: string, b: string, ab: Tally, ba: Tally, flags: string, first: number, last: number }} Flow
-	 * @typedef {{ type: string, protocol: string, relay: string } | null} End
-	 * @typedef {{ player: number, connection: string, ice: string, path: { local: End, remote: End, rtt: number | null } | null, channel: Record<string, any>, media: { kind: string, direction: string, mid: string | null }[] }} Peer
+	 * @typedef {{ type: string, protocol: string, relay: string, network?: string } | null} End
+	 * @typedef {{ kind: string, says: string }} Where
+	 * @typedef {{ player: number, connection: string, ice: string, path: { local: End, remote: End, rtt: number | null } | null, where?: Where, channel: Record<string, any>, media: { kind: string, direction: string, mid: string | null }[] }} Peer
 	 * @typedef {{ page: string, server: string, socket: string, room: string, player: number, iceServers: string[], queued: number, error: string, peers: Peer[] }} Uplink
 	 * @typedef {{ at: number, fleet: string, room: string, player: number, players: number[], counts: Record<string, number>, machines: Machine[], trunks: Trunk[], flows: Flow[], uplink: Uplink | null }} View
 	 */
@@ -104,12 +105,16 @@
 		return 'already open';
 	}
 
-	/** @param {NonNullable<Peer['path']>} p */
+	/** The ICE path itself: each end's candidate type, and the transport. @param {NonNullable<Peer['path']>} p */
 	function pathSays(p) {
 		const t = [p.local?.type, p.remote?.type];
-		const how = t.includes('relay') ? 'through a TURN relay' : t.every((x) => x === 'host') ? 'direct, on the same network' : 'direct, across NATs';
-		return `${how}, ${p.local?.protocol ?? '?'}${p.local?.relay ? ` (relay over ${p.local.relay})` : ''}`;
+		const how = t.includes('relay') ? 'relayed' : t.every((x) => x === 'host') ? 'direct' : 'direct, across NATs';
+		return `${how}: ${p.local?.type ?? '?'} to ${p.remote?.type ?? '?'}, ${p.local?.protocol ?? '?'}${p.local?.relay ? ` (relay over ${p.local.relay})` : ''}`;
 	}
+
+	/** Where the other player is, short, for the picture. @param {Peer | undefined} p */
+	const whereShort = (p) =>
+		({ browser: 'this browser', computer: 'this computer', local: 'this network', internet: 'the internet', relay: 'a relay' })[p?.where?.kind ?? ''] ?? p?.connection ?? 'trunk';
 
 	const bytes = (/** @type {number} */ n) => (n < 1024 ? `${n} B` : n < 1 << 20 ? `${(n / 1024).toFixed(1)} KB` : `${(n / (1 << 20)).toFixed(1)} MB`);
 	const per = (/** @type {number | undefined} */ n) => (n ? `${n < 10 ? n.toFixed(1) : Math.round(n)}/s` : '');
@@ -183,7 +188,7 @@
 			<line class={['wire', { waiting: p?.channel.state !== 'open' }]} x1="360" y1={switchY + 22} x2="404" y2={y + 17} />
 			<rect class="box" x="404" y={y} width="190" height="34" rx="4" />
 			<text x="412" y={y + 14}>player{t.player}</text>
-			<text class="small" x="412" y={y + 28}>{p?.path ? pathSays(p.path).split(',')[0] : (p?.connection ?? 'trunk')}{p?.path?.rtt != null ? `, ${Math.round(p.path.rtt * 1000)} ms` : ''}</text>
+			<text class="small" x="412" y={y + 28}>{whereShort(p)}{p?.path?.rtt != null ? `, ${Math.round(p.path.rtt * 1000)} ms` : ''}</text>
 			{#if rate[`p${t.player}`]}<text class="rate" x="382" y={y + 12} text-anchor="middle">{per(rate[`p${t.player}`])}</text>{/if}
 		{/each}
 	</svg>
@@ -219,7 +224,7 @@
 			<p class="note">This fleet is player 0 on its own. Its machines reach each other here; nobody else reaches them.</p>
 		{:else}
 			<table>
-				<thead><tr><th>Player</th><th>Connection</th><th>Path</th><th>Trunk</th><th>Channel</th></tr></thead>
+				<thead><tr><th>Player</th><th>Connection</th><th>Where, and the path</th><th>Trunk</th><th>Channel</th></tr></thead>
 				<tbody>
 					<tr class="me"><td><code>player{v.player}</code></td><td colspan="4">this fleet{v.uplink ? `, its uplink in ${v.uplink.page}` : ''}</td></tr>
 					{#each v.trunks as t (t.player)}
@@ -227,7 +232,9 @@
 						<tr>
 							<td><code>player{t.player}</code></td>
 							<td>{p ? `${p.connection}, ICE ${p.ice}` : 'trunk up'}</td>
-							<td>{#if p?.path}{pathSays(p.path)}{#if p.path.rtt != null}, {Math.round(p.path.rtt * 1000)} ms{/if}{:else}<span class="dim">choosing</span>{/if}</td>
+							<td>
+								{#if p?.path}{p.where?.says ?? ''}{#if p.path.rtt != null}, {Math.round(p.path.rtt * 1000)} ms{/if}<br /><span class="dim">{pathSays(p.path)}</span>{:else}<span class="dim">choosing</span>{/if}
+							</td>
 							<td class="nowrap">out {t.out.packets}, {bytes(t.out.bytes)}<br />in {t.in.packets}, {bytes(t.in.bytes)}</td>
 							<td class="dim">
 								{#if p}
