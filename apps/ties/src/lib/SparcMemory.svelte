@@ -4,7 +4,7 @@
 	// MMU in the current context or another, without touching it. The machine runs in a worker, so
 	// the node asks for its lines four times a second while it is open. Kernel addresses are named
 	// by /vmunix's symbols, when the worker could read them. Below, the registers of the current
-	// window.
+	// window. In an outline node given a height, the listing takes as many lines as fit.
 	import { disasm } from '@wwsff/cabinet/sparc';
 	import { untrack } from 'svelte';
 	import { hex8 } from './sparc-inspect.svelte.js';
@@ -13,6 +13,8 @@
 	let { inspect } = $props();
 
 	const LINES = 16;
+	/** Lines asked for: LINES, or what fits the node's height once it has one. */
+	let count = $state(LINES);
 	const KEY = 'sparc-mem-view';
 	const VIEWS = [
 		['code', 'code', 'A word a line, disassembled'],
@@ -41,7 +43,7 @@
 	});
 	// Asked on a timer, not tracked: each answer moves `from` while following.
 	$effect(() => {
-		const ask = () => inspect.peek(from | 0, LINES, space, view === 'code');
+		const ask = () => inspect.peek(from | 0, count, space, view === 'code');
 		untrack(ask);
 		const id = setInterval(ask, 250);
 		return () => clearInterval(id);
@@ -49,6 +51,28 @@
 	$effect(() => {
 		untrack(() => inspect.askSymbols());
 	});
+	/** The node's body, when dragged to a height, is `.sized`: the spare height under the listing
+	 * becomes lines, or the overflow takes them away, until it fits. @param {HTMLElement} el */
+	function fitLines(el) {
+		const body = el.closest('.body');
+		if (!body) return;
+		const fit = () => {
+			if (!body.classList.contains('sized')) {
+				count = LINES;
+				return;
+			}
+			const line = el.querySelector('.mem-line');
+			const h = line instanceof HTMLElement && line.offsetHeight ? line.offsetHeight : 16;
+			const pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+			const spare = body.getBoundingClientRect().bottom - pad - el.getBoundingClientRect().bottom;
+			const n = Math.max(4, Math.min(256, untrack(() => count) + Math.floor(spare / h)));
+			if (n !== untrack(() => count)) count = n;
+		};
+		const ro = new ResizeObserver(fit);
+		ro.observe(body);
+		ro.observe(el);
+		return () => ro.disconnect();
+	}
 	$effect(() => {
 		const g = inspect.goto;
 		if (g) untrack(() => go(g.va, g.ctx, true));
@@ -100,7 +124,7 @@
 	}
 	/** @param {number} dir */
 	function scroll(dir) {
-		go(((mem?.from ?? base) + dir * LINES * 4) >>> 0);
+		go(((mem?.from ?? base) + dir * count * 4) >>> 0);
 		focus = -1;
 	}
 	/** @param {Event & { currentTarget: HTMLInputElement }} e */
@@ -123,7 +147,7 @@
 	}
 </script>
 
-<div class="mem">
+<div class="mem" {@attach fitLines}>
 	<div class="mem-bar" role="group" aria-label="View">
 		{#each VIEWS as [id, label, hint] (id)}
 			<button type="button" class="mem-view" class:on={view === id} aria-pressed={view === id} title={hint} onclick={() => (view = /** @type {any} */ (id))}>{label}</button>
@@ -146,6 +170,10 @@
 		</select>
 		{#if cpu?.boot && view === 'code'}
 			<span class="mem-hint">boot state: instructions come from the PROM</span>
+		{:else if pc >= 0 && /^_idle(\+|$)/.test(inspect.name(pc))}
+			<span class="mem-hint" title="With nothing to run, SunOS loops in _idle until an interrupt. The emulator jumps that loop straight to the next interrupt, so the PC is always caught at the same place in it, and the registers stay put; the time below still runs."
+				>SunOS is idle</span
+			>
 		{/if}
 	</div>
 	{#each lines as l (l.at)}
@@ -173,6 +201,7 @@
 	{/each}
 	{#if cpu}
 		<div class="mem-cpu" aria-label="The control registers">
+			<span><b>time</b> {cpu.seconds.toFixed(3)} s</span>
 			<span><b>pc</b> {hex8(cpu.pc)}</span>
 			<span><b>npc</b> {hex8(cpu.npc)}</span>
 			<span><b>y</b> {hex8(cpu.y)}</span>

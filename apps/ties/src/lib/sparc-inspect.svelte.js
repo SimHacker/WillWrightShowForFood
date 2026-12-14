@@ -3,7 +3,7 @@
 // symbols, and the SunOS node's processes and counters. Nothing asked changes the machine.
 
 /**
- * @typedef {{ pc: number, npc: number, psr: number, wim: number, tbr: number, y: number, regs: number[], boot: boolean, context: number, contexts: number }} SparcCpu
+ * @typedef {{ seconds: number, pc: number, npc: number, psr: number, wim: number, tbr: number, y: number, regs: number[], boot: boolean, context: number, contexts: number }} SparcCpu
  * @typedef {{ from: number, ctx: number, fetch: boolean, words: (number | null)[], cpu: SparcCpu }} SparcMem
  * @typedef {{ va: number, pa: number, pages: number, pte: number }} SparcRun
  * @typedef {{ ctx: number, context: number, contexts: number, runs: SparcRun[] }} SparcMap

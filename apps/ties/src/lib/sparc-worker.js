@@ -817,7 +817,7 @@ onmessage = (e) => {
 				ctx,
 				fetch: !!msg.fetch,
 				words,
-				cpu: { pc: c.pc, npc: c.npc, psr: c.psr, wim: c.wim, tbr: c.tbr, y: c.y, regs: Array.from({ length: 32 }, (_, i) => c.reg(i)), boot: m.boot, context: m.context, contexts: m.model.ctxMask + 1 }
+				cpu: { seconds: c.cycles / m.model.clock, pc: c.pc, npc: c.npc, psr: c.psr, wim: c.wim, tbr: c.tbr, y: c.y, regs: Array.from({ length: 32 }, (_, i) => c.reg(i)), boot: m.boot, context: m.context, contexts: m.model.ctxMask + 1 }
 			});
 			return;
 		}

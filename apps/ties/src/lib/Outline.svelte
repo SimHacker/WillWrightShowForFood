@@ -7,8 +7,8 @@
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
 	 * `summary` (open or closed, so the outline reads the same either way) and `actions`, buttons
 	 * that work without opening the node; `end`, more of them, at the row's right end. Open and the content's height are kept per `id` in
-	 * this browser. `resize` puts a bar under the content to drag its height; a double click on
-	 * the bar lets it take what it needs again. `opened` is how it starts the first time, before
+	 * this browser. A bar under the content drags its height (`resize`, on unless turned off); a
+	 * double click on the bar lets it take what it needs again. `opened` is how it starts the first time, before
 	 * the person has opened or closed it. `move` lets the person reorder nodes: drag the grip onto
 	 * another node's row to put this one there, or Alt+Up and Alt+Down on the title. `pin` names
 	 * the panel this node's content is offered to the toolbar as: its row gets the 📌 (or ⏏️).
@@ -18,7 +18,7 @@
 	 */
 	/** @typedef {import('svelte').Snippet} Snippet */
 	/** @type {{ id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
-	let { id, title, hint = '', summary, actions, end, resize = false, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
+	let { id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
