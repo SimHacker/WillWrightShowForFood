@@ -2,15 +2,34 @@ recipe: probe-ow3-psiber
 about: >
   A probe, saving nothing: PSIBER on OpenWindows 3 through the Lite 3 0 package, as the root
   pie's PSIBER starts it (news-workstation/bin/psiber, build.sh lite). From the desktop, the top
-  jet runs psiber; then the package's log, /tmp/Lite.log, goes to ttya, and the screen is shot
-  once the Deck's window has settled.
+  jet runs psiber; the Deck's rectangle is swept out, a line typed into its text runs in the
+  debugged process, then the package's log, /tmp/Lite.log, goes to ttya, and the screen is shot.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
 steps:
   - shell: "psiber >& /tmp/psiber.out &"
     note: the jet runs csh
   - wait: 90
-    note: the package loads, then the Deck and its pie menus
+    note: the package loads; litecyber.ps then asks for the Deck's rectangle (reshapefromuser)
+  - click: [120, 160]
+    note: one corner (getwholerect is getclick, then getrect to the next click)
+  - point: [1000, 860]
+  - click: left
+    note: the other corner
+  - wait: 60
+    note: the Deck's items are made, it maps, and its event managers start
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - shot: deck
+  - click: [560, 760]
+    note: into the Deck's text, which takes the focus
+  - wait: 3
+  - type: "3 4 add (cyber) 1 2 3\r"
+    note: Return sends the line to the Deck's debugged process (Spike), whose stack then shows 7 (cyber) 1 2 3
+  - wait: 20
+  - shot: typed
+  - click: [500, 60]
+    note: the focus back to the top jet, for the dump
+  - wait: 3
   - shell: "(echo PSIBER-OUT; cat /tmp/psiber.out; echo LITE-LOG; cat /tmp/Lite.log; echo PSIBER-END) >& /dev/ttya"
   - wait: { console: PSIBER-END, within: 60 }
   - wait: { stable: 3, screen: 2, within: 300 }

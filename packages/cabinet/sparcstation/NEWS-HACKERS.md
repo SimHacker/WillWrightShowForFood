@@ -175,13 +175,15 @@ tests the tracking.
   it onto TNT for HyperLook, but we do not control all the code, so the package gets replacements with the same
   interfaces, built on `track.ps` (`ClassTrackInterest`) and `fullscreen.ps`, that service
   events and pause the way TNT's own tracking does. SoftTTY's `reshapefromuser` is the first
-  caller.
+  caller. Begun: the package's `getanimated` holds `ClassFullScreenInterest` while it runs, as
+  TNT's trackers do, so X does not take the button-up and `getclick` ends (PSIBER, below).
 - **Selections.** OpenWindows 2's `selcompat.ps` joined lite programs to the selection service.
   Brought up to OpenWindows 3's `selection.ps`, and through `Xselection.ps` to X11's, NeMACS and
   PSIBER cut and paste with xterm, FrameMaker and the TNT programs.
 - **Keys and focus: begun.** `kbdcompat.ps` did the same for the keyboard. The package's
-  `addkbdinterests` now makes a lite canvas a `KeyService` client (14 December 2026, below);
-  function keys, Meta and the edit keys are still to pass.
+  `addkbdinterests` now makes a lite canvas a `KeyService` client that takes the focus on a
+  click, and typing into PSIBER works (14 December 2026, below); function keys, Meta and the
+  edit keys are still to pass.
 - **Frames and menus.** Lite windows draw their own frames. They could take owm's tabbed frames
   and TNT pie menus, the way Don subclassed and mixed into TNT's classes for tab windows and
   pie menus, so a lite program looks like the rest of the desktop.
@@ -201,10 +203,13 @@ Then the programs: NeMACS's `emacs.ps` (and NeMACS can be patched and rebuilt to
 
 ### PSIBER on OpenWindows 3 (14 December 2026)
 
-`psiber` on OpenWindows 3 runs `litecyber.ps` through the package, and all of it loads with no
-error ([probe-ow3-psiber.yml](recipes/news-workstation/probe-ow3-psiber.yml)). A small
-window labelled "space" comes up; the Deck itself is not on the screen yet. What it took, all in
-the package or `build.sh lite`, so every lite program gets it:
+`psiber` on OpenWindows 3 runs `litecyber.ps` through the package. It loads with no error, the
+Deck's rectangle is swept out, and the CyberSpace Deck comes up with its Stack and text. A line
+typed there ("3 4 add (cyber) 1 2 3", Return) runs in the Deck's debugged process, Spike, and
+its stack shows as 7, (cyber), 1, 2 and 3 above the process
+([probe-ow3-psiber.yml](recipes/news-workstation/probe-ow3-psiber.yml)). Pie menus, function
+keys and Meta are not tried yet. What it took, all in the package or `build.sh lite`, so every
+lite program gets it:
 
 - **`self` in `/new`.** Lite's `/new` methods do `/new super send begin ... /x self send`, where
   in NeWS 1.1 `self` is the new instance. OpenWindows 3's `send` keeps it the class.
@@ -215,7 +220,8 @@ the package or `build.sh lite`, so every lite program gets it:
   `/set`, which autoloads `kbdcompat.ps` and `selcompat.ps`.
 - **NeWS 1.1's `if` and `ifelse`**, which executed whatever was chosen, procedure or not
   (`Shift 1 -1 ifelse`); OpenWindows 3's want procedures.
-- **Numbers.** NeWS 1.1's were all fixed point, so `idiv` took reals.
+- **Numbers.** NeWS 1.1's were all fixed point, so `idiv` and `mod` took reals, and an array's
+  or a string's index could be 2.0 in `get` and `put` (PSIBER's text rows).
 - **Time.** NeWS 1.1's `currenttime` was minutes, added to and compared as a number.
   OpenWindows 3's is a timeval, `[seconds microseconds]`. In the package `currenttime` is minutes
   since Lite loaded; `sleep` takes minutes, and `def` and `put` of a `TimeStamp` in an event turn
@@ -224,12 +230,32 @@ the package or `build.sh lite`, so every lite program gets it:
   will fail.
 - **Selections.** `setselection`, `getselection`, `clearselection` and the request calls are
   stand-ins that keep a program's own selections by rank; nothing crosses to other programs yet.
+- **The sweep.** `reshapefromuser` is `getclick`, then `getrect` to the next click, both in
+  `getanimated` loops. Under X a click on the root starts a grab that takes the button-up, so
+  `getclick` never ended. The package's `getanimated` activates `ClassFullScreenInterest`, TNT's
+  backstop on the root, while it runs, as TNT's trackers do.
 - **Keys.** `addkbdinterests` makes the canvas an object (`NewMagic`) with its own
   `ClassEventMgr`, a client of TNT's `KeyService`, whose `/KeyStart`, `/StandardKey` and
   `/KeyStop` send the canvas the events `kbdcompat.ps` sent: integer Names on DownTransition,
   `/RestoreFocus`, `/DeSelect` with `/InputFocus`. `addselectioninterests`,
   `revokekbdinterests` and the function key interests are there too; function keys, Meta and
-  the edit keys do not come through yet. Typing into the Deck is not tried yet.
+  the edit keys do not come through yet.
+- **Focus on a click.** `ClassFocus` gives the focus to a client canvas on a click in it, but a
+  lite canvas's items are canvases inside it whose own interests take the click first, and the
+  event names the item's plain canvas. The client also gets a pre-child interest on that click
+  (`IsPreChild`, not exclusive), which names the client's canvas in the event and hands it to
+  `ClassFocus` as its click-to-type would.
+- **The connection back.** The Deck's text talks to the server through a socket it opens back
+  to it: it sends `executive` and `_ReadyProcess`, which forks Spike under the debugger, then
+  the lines typed. OpenWindows 3's listener reads a connection's first two tokens as an
+  authorization method and its data when the server checks them (openwin's `-auth` cookie);
+  `executive` and `_ReadyProcess` failed, and the connection was closed ("Lost it!"). And in
+  NeWS 1.1 the connection found what the program put in systemdict. So a client socket a lite
+  program opens (`%socketc`) starts with `/MIT-MAGIC-COOKIE-1` and the server's own cookie,
+  then `LiteBegin`.
+- **The debugger's operators.** OpenWindows 2's `debug.ps` calls `getprocesses`, which
+  OpenWindows 3 keeps in `debugdict` for its own debug package. The package copies `debugdict`'s
+  names in before it loads `debug.ps`.
 - **TNTCore under the package.** A `send` keeps only the dictionaries the process began with,
   so TNT's code, run in a lite program's process (KeyService taking the canvas), found none of
   its names. The package copies TNTCore's names it does not have itself.

@@ -218,6 +218,9 @@ steps:
 wall time. The report's `network` counts the TFTP packets. When the change works, `build.sh`
 puts it on the disk.
 
+A `shell` step is typed into a terminal, and SunOS's tty keeps 256 characters of a line; a
+longer one is cut off, so split it into several steps.
+
 ## A recipe as a probe
 
 A throwaway recipe with no `save` is the quickest way to ask the running guest something: start

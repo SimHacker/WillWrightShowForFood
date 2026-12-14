@@ -99,6 +99,19 @@ currentshared true setshared
     LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall
     currentdict /LiteUtil undef
 
+    % util.ps's getanimated, under getclick, getrect, getwholerect (reshapefromuser) and
+    % dragcanvas, follows the mouse with interests on no canvas until a button goes up. On
+    % OpenWindows 3 a button going down where nothing in NeWS takes it starts an X grab, and the
+    % up goes to X: the window being swept out followed the pointer and never ended. TNT's
+    % trackers turn on ClassFullScreenInterest, the backstop under every other interest that
+    % keeps X from seeing the events, while they track; so does this.
+    /LiteGetAnimated /getanimated load def
+    /getanimated { % x0 y0 proc => process, which leaves [x y]
+	/activatefullscreen ClassFullScreenInterest send
+	LiteGetAnimated
+	{ waitprocess /deactivatefullscreen ClassFullScreenInterest send } fork exch pop
+    } def
+
     % OpenWindows 2's compat.ps, NeWS 1.1's names that OpenWindows 2 kept (ColorDisplay?,
     % mapcanvas, parentcanvas, popmsg, setcanvasshape, the event and window procedures), the
     % same way. build.sh lite cuts it before /set, which installs a method in Object and
@@ -111,7 +124,9 @@ currentshared true setshared
     % OpenWindows 2's debugger, debug.ps, was in systemdict; OpenWindows 3's is the debug 1 1
     % package, with other names. PSIBER's Debug menu and ps.ps call OpenWindows 2's (dbgbreak,
     % dbglistbreaks, dbgcopystack, DbgErrorHandler...), so that is loaded too: it begins systemdict,
-    % which is this package while it loads.
+    % which is this package while it loads. OpenWindows 3 keeps the debugging operators it calls
+    % (getprocesses...) in debugdict, which the debug package begins; here they go in beside it.
+    (debugdict) { debugdict { currentdict 2 index known { pop pop } { def } ifelse } forall } LiteTry
     (debug.ps) LiteRun
     % NeWS 1.1's breakpoint stopped the process for the debugger. PSIBER ends with it, "so we
     % can catch stdout from psh": the connection stays, and its windows' output comes back.
@@ -137,12 +152,47 @@ currentshared true setshared
     /if { exch { exec } { pop } //ifelse } def			% bool a => a executed, or nothing
     /ifelse { 3 -1 roll { pop } { exch pop } //ifelse exec } def	% bool a b => a or b, executed
 
-    % NeWS 1.1's numbers were all fixed point, so idiv took 1.0 and 8.0 (TextCanvas's
-    % "CanPixWidth PixColWidth idiv"); OpenWindows 3's wants integers.
+    % NeWS 1.1's numbers were all fixed point, so idiv and mod took 1.0 and 8.0 (TextCanvas's
+    % "CanPixWidth PixColWidth idiv", and mod on mouse positions); OpenWindows 3's want integers.
     /idiv {
     	2 copy type /integertype eq exch type /integertype eq and
     	{ //idiv } { div cvi } ifelse
     } def								% num num => int
+    /mod {
+    	2 copy type /integertype eq exch type /integertype eq and
+    	{ //mod } { 2 copy div cvi mul sub } ifelse
+    } def								% num num => num, the sign of the first
+    % And an array's or a string's index could be 2.0 (PSIBER's text rows). A dictionary's
+    % real keys stay as they are.
+    /get { dup type /realtype eq { 1 index type /dicttype ne { cvi } if } if //get } def
+
+    % In NeWS 1.1 a connection a program opened back to the server, as PSIBER's dialog does
+    % with "executive" and "_ReadyProcess", was let in and found everything the program had put
+    % in systemdict. OpenWindows 3's listener takes a connection's first two tokens as an
+    % authorization method and its data when the server checks them (openwin's -auth cookie),
+    % and closes it if they fail. So a client socket a lite program opens starts with the
+    % server's own cookie, then LiteBegin, for LiteSystem.
+    /LiteAuthorize { % file => file
+	/authdatachecked? ClassAuthorization send {
+	    /EnableMITMagicCookie? ClassAuthorization send {
+		dup (/MIT-MAGIC-COOKIE-1 <) writestring
+		/ServerMagicCookie ClassAuthorization send {
+		    dup 16 lt { 1 index (0) writestring } if
+		    16 2 string cvrs 1 index exch writestring
+		} forall
+		dup (>\n) writestring
+	    } { dup (/none ()\n) writestring } ifelse
+	} if
+    } def
+    /file { % name mode => file
+	1 index type /stringtype eq {
+	    1 index (%socketc) anchorsearch { pop pop true } { pop false } ifelse
+	} { false } ifelse
+	3 1 roll //file exch {
+	    LiteAuthorize
+	    dup (/Lite 3 0 findpackage beginpackage LiteBegin\n) writestring dup flushfile
+	} if
+    } def
 
     % NeWS 1.1's time was a number of minutes: "currenttime CaretBlinkRate add" made an event's
     % TimeStamp, "NextMoveTime currenttime sub sleep" waited. OpenWindows 3's is a timeval,
@@ -164,7 +214,11 @@ currentshared true setshared
     /LiteStamp {
     	dup type dup /integertype eq exch /realtype eq or { LiteEpoch LiteTimeval } if
     } def								% minutes or timeval => timeval
-    /put { 1 index /TimeStamp eq { 2 index type /eventtype eq { LiteStamp } if } if //put } def
+    /put {
+    	1 index type /realtype eq { 2 index type /dicttype ne { exch cvi exch } if } if
+    	1 index /TimeStamp eq { 2 index type /eventtype eq { LiteStamp } if } if
+    	//put
+    } def
     /def { 1 index /TimeStamp eq { currentdict type /eventtype eq { LiteStamp } if } if //def } def
 
     % X11/NeWS's extend made room in a dictionary; OpenWindows 3's dictionaries grow by themselves.
@@ -196,6 +250,12 @@ currentshared true setshared
 	    /NumPadKey { /StandardKey self send } def
 	    /ComposedChar { /StandardKey self send } def
 	classend def
+	% ClassFocus gives the focus on a click in a client canvas, but a lite canvas's items
+	% are canvases inside it whose own interests take the click first. This one sees it
+	% before them (IsPreChild) and passes it on, as ClassFocus's click-to-type would, with
+	% the event's Canvas, which is the plain canvas under the pointer, made the client's.
+	/LiteFocusClick 1 dict def
+	LiteFocusClick PointButton { dup dup /Interest get /Canvas get /Canvas exch put false /ClientClick ClassFocus send } put
 	/LiteChars 128 dict def
 	0 1 127 { LiteChars exch dup put } for
 	/LiteSelectionNames 6 dict def
@@ -207,6 +267,12 @@ currentshared true setshared
 	    dup /LiteKeyMgr known not { dup /NewMagic LiteKeyClient send pop } if
 	    dup /LiteKeyMgr get null eq { dup /LiteKeyMgr /new ClassEventMgr send put } if
 	    dup /addclient KeyService send
+	    dup /LiteKeyFocus known not {
+		dup /LiteKeyFocus 1 index /DownTransition LiteFocusClick /new ClassInterest send
+		dup /IsPreChild true put dup /Exclusivity false put
+		dup 3 index /LiteKeyMgr get /addclient exch send
+		put
+	    } if
 	    [ exch
 		dup LiteChars LiteInterest dup /Action /DownTransition put
 		dup /Exclusivity true put dup expressinterest exch
