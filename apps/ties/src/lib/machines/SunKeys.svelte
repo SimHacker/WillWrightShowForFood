@@ -41,13 +41,17 @@
 	/** The keys whose lights the host sets (kbio.h's LED bits). */
 	const LIGHTS = /** @type {Record<number, number>} */ ({ 0x62: 1, 0x43: 2, 0x17: 4, 0x77: 8 });
 
-	/** Each key of FULL with its place on the grid: column and row, from 1. */
+	/**
+	 * Each key of FULL with its place on the grid, column and row from 1, and `fit`: its width in
+	 * quarters for each character of its longest word, which sizes its cap's text.
+	 */
 	const PLACED = FULL.flatMap((row, r) => {
 		let x = 1;
 		return row.flatMap(([cap, code, w = 4, title = '', h = 1]) => {
 			const at = x;
 			x += w;
-			return cap === null ? [] : [{ cap, code, w, h, title, col: at, row: r === 0 ? 1 : r + 2 }];
+			const fit = cap === null ? 0 : w / Math.max(1, ...cap.split(' ').map((word) => word.length));
+			return cap === null ? [] : [{ cap, code, w, h, title, fit, col: at, row: r === 0 ? 1 : r + 2 }];
 		});
 	});
 </script>
@@ -76,12 +80,14 @@
 {/snippet}
 
 {#if full}
-	<div class="board" role="group" aria-label="The Sun Type 5 keyboard">
-		{#each PLACED as k (k.col * 8 + k.row)}
-			<span class="at" style:grid-column="{k.col} / span {k.w}" style:grid-row="{k.row} / span {k.h}">
-				{@render cap(k.cap, k.code, k.title)}
-			</span>
-		{/each}
+	<div class="scroll">
+		<div class="board" role="group" aria-label="The Sun Type 5 keyboard">
+			{#each PLACED as k (k.col * 8 + k.row)}
+				<span class="at" style:grid-column="{k.col} / span {k.w}" style:grid-row="{k.row} / span {k.h}" style:--fit={k.fit}>
+					{@render cap(k.cap, k.code, k.title)}
+				</span>
+			{/each}
+		</div>
 	</div>
 {:else}
 	<span class={['short', { compact }]} role="group" aria-label="Sun keys">
@@ -132,7 +138,13 @@
 		grid-template-columns: repeat(102, minmax(0, 1fr));
 		grid-template-rows: 2rem 0.5rem repeat(5, 2rem);
 		gap: 0.15rem 0;
+		min-width: 40rem;
 		max-width: 60rem;
+		container-type: inline-size;
+	}
+	/* Narrower than the board's least, it scrolls sideways rather than squeezing the caps. */
+	.scroll {
+		overflow-x: auto;
 	}
 	.at {
 		display: flex;
@@ -142,11 +154,13 @@
 	.board .k {
 		flex: 1;
 		min-width: 0;
-		padding: 0 0.1rem;
+		padding: 0;
 		overflow: hidden;
-		text-overflow: ellipsis;
-		font-size: 0.65rem;
+		text-overflow: clip;
+		/* A monospace character is about 0.6em: a key gets the size that fits its longest word across it. */
+		font-size: clamp(0.4rem, calc(var(--fit) * 1.25cqi), 0.65rem);
 		line-height: 1.1;
 		white-space: normal;
+		overflow-wrap: normal;
 	}
 </style>

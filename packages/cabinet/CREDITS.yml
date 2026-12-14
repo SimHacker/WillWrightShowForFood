@@ -13,10 +13,12 @@ about:
   - >-
     The Machine Room runs old computers in the browser, and the programs people wrote for them:
     a DEC PDP-7 with its Type 340 display, light pen and teletype; an Apple ][+ with a Disk II, a
-    Videx card and a cabinet panel; and a PDP-10, a KA10 running MIT's ITS. The PDP-7 and the Apple are
+    Videx card and a cabinet panel; a PDP-10, a KA10 running MIT's ITS; and Sun SPARCstations
+    running SunOS and Solaris, with NeWS and X11. The PDP-7 and the Apple are
     Korz machines: the CPU and devices are described once, then interpreted, resolved or compiled
     to JavaScript, all checked against each other and against SIMH or microM8. The KA10 is SIMH's
     code ported, and a hand-written engine checked against it in lockstep, which the page runs.
+    The SPARCstation is a hand-written interpreter in TypeScript, its devices after MAME's.
   - >-
     The bus dance turns each machine's work into music, the way people once held an AM radio
     to a computer to hear it think. Screen angels watch the screen and explain what is going
@@ -265,6 +267,44 @@ sections:
       - { id: hal-abelson, name: Hal Abelson, kind: person, url: "https://en.wikipedia.org/wiki/Hal_Abelson", for: "Led MIT's Apple Logo, which Terrapin sold" }
       - { id: ucsd-pascal, name: UCSD Pascal, kind: project, url: "https://en.wikipedia.org/wiki/UCSD_Pascal", for: "The p-System Apple Pascal is" }
 
+  - id: sparc
+    title: SPARCstation, NeWS and SimCity
+    about:
+      - >-
+        Sun's SPARCstation 1 and 2, the sun4c, from the boot PROM up: SunOS 4.1.3 and 4.1.4,
+        Solaris 2.1, OpenWindows with its X11/NeWS server, a bwtwo and two cgthrees, a Type 5
+        keyboard and a mouse, and a LANCE on a network that joins machines in the browser and,
+        over WebRTC, other players' machines in a room.
+      - >-
+        The NeWS workstation is Don's, rebuilt: a SPARCstation 2 with 64 MB, named tumtum after
+        his Sun 4/110, with the NeWS programs of the time on its disk. SimCity runs on it twice,
+        in HyperLook and as Multi Player SimCity for X11, beside Self 4.0, Mark Weiser's SDI,
+        FrameMaker, Mosaic and Netscape.
+    entries:
+      - { id: sparcstation-2, name: SPARCstation 2, kind: project, url: "https://en.wikipedia.org/wiki/SPARCstation_2", for: "Sun's sun4c workstation of 1990, the NeWS workstation's machine" }
+      - { id: mame-sun4, name: "MAME's sun4c", kind: project, url: "https://github.com/mamedev/mame/blob/master/src/mame/sun/sun4.cpp", for: "The driver the MMU, timers, SCSI, serial ports and keyboard follow" }
+      - { id: mame-cgthree, name: "MAME's cgthree", kind: project, url: "https://github.com/mamedev/mame/blob/master/src/devices/bus/sbus/cgthree.cpp", for: "The 8-bit color frame buffer, with Don's patch for its video control block" }
+      - { id: mame-bwtwo, name: "MAME's bwtwo", kind: project, url: "https://github.com/mamedev/mame/blob/master/src/devices/bus/sbus/bwtwo.cpp", for: "The monochrome frame buffer, the console" }
+      - { id: openboot, name: Mitch Bradley, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/mitch-bradley", for: "Wrote OpenBoot, the Forth in the boot PROM the SPARCstation starts in, later Open Firmware" }
+      - { id: news, name: NeWS, kind: project, url: "https://en.wikipedia.org/wiki/NeWS", for: "Sun's Network extensible Window System: PostScript as the window system's language" }
+      - { id: james-gosling, name: James Gosling, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/james-gosling", for: "Designed NeWS" }
+      - { id: news-rosenthal, name: David Rosenthal, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/david-rosenthal", for: "Designed NeWS with Gosling" }
+      - { id: owen-densmore, name: Owen Densmore, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/owen-densmore", for: "NeWS's object system, class.ps, which every NeWS toolkit is built on" }
+      - { id: openwindows, name: OpenWindows, kind: project, url: "https://en.wikipedia.org/wiki/OpenWindows", for: "Sun's X11/NeWS server and desktop, version 3 on the workstation" }
+      - { id: tnt, name: The NeWS Toolkit, kind: project, url: "https://en.wikipedia.org/wiki/The_NeWS_Toolkit", for: "OpenWindows's NeWS toolkit; TNT 3.0.2's pie menus and tab windows frame the desktop" }
+      - { id: pie-menus, name: "Don's pie menus", kind: project, url: "https://github.com/SimHacker/PieMenus", for: "Pie menus for NeWS, and owm.ps and vwm.ps, the window manager and the rooms on the desktop" }
+      - { id: arthur-van-hoff, name: Arthur van Hoff, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/arthur-van-hoff", for: "GoodNeWS, HyperNeWS and HyperLook, at the Turing Institute in Glasgow" }
+      - { id: will-wright, name: Will Wright, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/will-wright", for: "SimCity, Maxis, 1989" }
+      - { id: simcity, name: SimCity, kind: project, url: "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)", for: "The city simulator Don brought to HyperLook in 1992 and to X11 for several players in 1994, at DUX Software" }
+      - { id: micropolis, name: Micropolis, kind: project, url: "https://github.com/SimHacker/micropolis", for: "SimCity's free release, from Don's X11 version" }
+      - { id: david-ungar, name: David Ungar, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/david-ungar", for: "Self, with Randall Smith; Self 4.0 from Sun Labs runs on the workstation" }
+      - { id: self-lang, name: Self, kind: project, url: "https://en.wikipedia.org/wiki/Self_(programming_language)", for: "Prototypes instead of classes, and the compilers that made them fast" }
+      - { id: mark-weiser, name: Mark Weiser, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/mark-weiser", for: "SDI, his SunView game, on the workstation" }
+      - { id: tommaso-toffoli, name: Tommaso Toffoli, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/tommaso-toffoli", for: "CAM-6 and Cellular Automata Machines, with Margolus, which Don's CAM for HyperLook follows" }
+      - { id: norman-margolus, name: Norman Margolus, kind: person, url: "https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/norman-margolus", for: "CAM-6 and Cellular Automata Machines, with Toffoli" }
+      - { id: framemaker, name: FrameMaker, kind: project, url: "https://en.wikipedia.org/wiki/FrameMaker", for: "Frame Technology's document processor, 2.1.1 for OPEN LOOK on the disk" }
+      - { id: mosaic, name: NCSA Mosaic, kind: project, url: "https://en.wikipedia.org/wiki/Mosaic_(web_browser)", for: "The web browser of 1993, 2.7b4 on the disk, beside Netscape 1.0 and 4.61" }
+
   - id: music
     title: Music
     about: Where the bus dance's styles, scales and idea come from.
@@ -305,3 +345,9 @@ sections:
       - { id: yo-macsyma, name: MACSYMA, kind: place, url: "/machine/languages/macsyma/", for: "Symbolic algebra under ITS" }
       - { id: yo-zork-its, name: "Zork on ITS", kind: place, url: "/machine/games/zork/", for: "MIT's Zork in MDL on the PDP-10, the whole game, 1977" }
       - { id: yo-zork-apple, name: "Zork on the Apple ][", kind: place, url: "/machine/games/infocom/zork/", for: "Infocom's Zork I, II and III, cut from it, 1981" }
+      - { id: yo-news, name: The NeWS workstation, kind: place, url: "/machine/systems/news-workstation-snapshotted/", for: "Don's SPARCstation 2, tumtum, logged in with OpenWindows 3 up" }
+      - { id: yo-simcity-hyperlook, name: "SimCity, HyperLook Edition", kind: place, url: "/machine/games/simcity-hyperlook/", for: "SimCity in HyperLook on NeWS, DUX Software, 1992" }
+      - { id: yo-simcity-x11, name: Multi Player SimCity for X11, kind: place, url: "/machine/games/simcity-x11-two/", for: "Two players on the workstation's two color screens, DUX Software, 1994" }
+      - { id: yo-self, name: Self 4.0, kind: place, url: "/machine/languages/self-4/", for: "Sun Labs' Self, 1995, on the SPARCstation" }
+      - { id: yo-sdi, name: "Mark Weiser's SDI", kind: place, url: "/machine/games/sunview-sdi/", for: "The SunView game of missiles and cities" }
+      - { id: yo-openboot, name: OpenBoot, kind: place, url: "/machine/diagnostics/openboot/", for: "The SPARCstation's boot PROM at its ok prompt, Forth all the way down" }

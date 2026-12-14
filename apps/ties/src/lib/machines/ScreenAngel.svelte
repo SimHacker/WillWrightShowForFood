@@ -14,6 +14,8 @@
 	import VoicePicker from '../VoicePicker.svelte';
 	import VoiceTone from '../VoiceTone.svelte';
 	import { utterance } from '../voice.svelte.js';
+	import { toolbar } from '../toolbar.svelte.js';
+	import Pinnable from '../Pinnable.svelte';
 
 	/** @typedef {import('@wwsff/cabinet/angel').StateSpec} StateSpec */
 
@@ -82,6 +84,16 @@
 		owed = [];
 		if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
 	};
+
+	const bar = toolbar('apple');
+	$effect(() => {
+		const off = [
+			bar.offer('angel-on', 'The screen angel', angelToggle, 'control', ['apple-angel']),
+			bar.offer('angel-speak', "The screen angel's voice", speakToggle, 'control', ['apple-angel']),
+			bar.offer('angel-hush', 'Hush', hushButton, 'control', ['apple-angel'])
+		];
+		return () => off.forEach((f) => f());
+	});
 
 	/** Lines said before the page had a click or key, which browsers keep quiet until the first. */
 	/** @type {string[]} */
@@ -314,10 +326,46 @@
 	}}
 />
 
+{#snippet angelToggle(compact = false)}
+	<button
+		type="button"
+		class={{ on }}
+		aria-pressed={on}
+		aria-label="Screen angel"
+		title={on
+			? 'The screen angel is on: it says what the game wants, makes the moves it can and asks for typed answers below the screen. Click to have the machine to yourself.'
+			: 'The screen angel is off: the keyboard and every move are yours. Click to have it watch and help again.'}
+		onclick={() => setOn(!on)}>😇{compact ? '' : on ? ' Screen angel on' : ' Screen angel off'}</button
+	>
+{/snippet}
+
+{#snippet speakToggle(compact = false)}
+	<button
+		type="button"
+		class={{ on: on && speaking }}
+		aria-pressed={speaking}
+		aria-label="Speak"
+		disabled={!on}
+		title={!on
+			? 'The screen angel is off, and says nothing.'
+			: speaking
+				? 'Speaking: the screen angel reads aloud what the game wants. Click for quiet; it still shows it.'
+				: 'Quiet: the screen angel shows what the game wants without saying it. Click to hear it.'}
+		onclick={() => setSpeaking(!speaking)}>{speaking ? '🗣' : '🤐'}{compact ? '' : speaking ? ' Speaking' : ' Quiet'}</button
+	>
+{/snippet}
+
+{#snippet hushButton(compact = false)}
+	<button type="button" aria-label="Hush" disabled={!on || !speaking} title="Hush: stop this line now and drop what was waiting to be said. Speaking stays on for the next." onclick={hush}
+		>🤫{compact ? '' : ' Hush'}</button
+	>
+{/snippet}
+
 <section class="angel" aria-label="Screen angel">
 	<div class="bar">
-		<label><input type="checkbox" checked={on} onchange={(e) => setOn(e.currentTarget.checked)} /> Screen angel</label>
-		<label><input type="checkbox" checked={speaking} disabled={!on} onchange={(e) => setSpeaking(e.currentTarget.checked)} /> Speak</label>
+		<Pinnable {bar} id="angel-on" />
+		<Pinnable {bar} id="angel-speak" />
+		<Pinnable {bar} id="angel-hush" />
 		{#if on && speaking}<VoicePicker /><VoiceTone />{/if}
 		{#if on && state}<span class="where" title="The screen angel's state, and Apple time spent in it">{state.id} · {Math.floor(held / 60)}:{String(Math.floor(held % 60)).padStart(2, '0')}</span>{/if}
 	</div>
@@ -404,6 +452,10 @@
 		border-radius: 4px;
 		font: 0.9rem system-ui, sans-serif;
 	}
+	button.on {
+		background: #cfc;
+		color: #000;
+	}
 	/* Wraps rather than squeezing: each control keeps its own size, the labels stay on one line. */
 	.bar {
 		display: flex;
@@ -412,12 +464,6 @@
 		gap: 0.3rem 1rem;
 		font-size: 0.8rem;
 		opacity: 0.85;
-	}
-	.bar > label {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
-		white-space: nowrap;
 	}
 	.bar > :global(*) {
 		flex: none;
