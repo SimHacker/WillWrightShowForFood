@@ -278,8 +278,10 @@
 		u.hash = '';
 		return withRoom(u, netRoom).href;
 	});
+	/** The switch's script. Each build names it anew, so a tab of an older build has a switch of its own. */
+	const switchUrl = new URL('../sparc-switch.js', import.meta.url);
 	/** Another port on the fleet's switch. */
-	const switchPort = () => new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module', name: fleet ? `fleet-${fleet}` : '' }).port;
+	const switchPort = () => new SharedWorker(switchUrl, { type: 'module', name: fleet ? `fleet-${fleet}` : '' }).port;
 	$effect(() => {
 		const follow = () => {
 			const room = new URLSearchParams(location.hash.slice(1)).get('room');
@@ -290,8 +292,17 @@
 	});
 	$effect(() => {
 		if (!roomAsked) return;
-		return startUplink({ room: roomAsked, port: switchPort(), fleet, onstate: (s) => (roomState = s) });
+		return startUplink({ room: roomAsked, port: switchPort(), fleet: `${fleet} ${switchUrl.href}`, onstate: (s) => (roomState = s) });
 	});
+	/** An entry made for several players over the network, which offers a room above the screen. */
+	const multiplayer = $derived(!!entry.tags?.multiplayer?.includes('network'));
+	let copied = $state(false);
+	function copyRoomLink() {
+		navigator.clipboard?.writeText(roomLink).then(() => {
+			copied = true;
+			setTimeout(() => (copied = false), 2000);
+		});
+	}
 	function startRoom() {
 		roomAsked = roomName();
 		history.replaceState(history.state, '', withRoom(new URL(location.href), roomAsked));
@@ -447,6 +458,7 @@
 				netPlayer = d.player ?? 0;
 				netPlayers = (d.players ?? []).filter((/** @type {number} */ p) => p !== netPlayer);
 			}
+			if (d.net === 'joined' && !d.room && multiplayer && !roomAsked) startRoom();
 			w.postMessage(d, d.net === 'frame' ? [d.packet] : []);
 		};
 		swPort.start();
@@ -1060,10 +1072,7 @@
 				Connecting: {#each roomState.players.filter((p) => p.state !== 'open') as p, i (p.player)}{i ? ', ' : ''}<code>player{p.player}</code> ({p.state}){/each}.
 			{/if}
 		</p>
-		<p class="note">
-			Invite: <a href={roomLink} target="_blank" title="Opens it in a new tab, which joins the room as another player; send it to the others">{roomLink}</a>
-			<button type="button" title="Copy the link, to send it" onclick={() => navigator.clipboard?.writeText(roomLink)}>Copy</button>
-		</p>
+		{@render invite()}
 	{:else if roomAsked}
 		<p class="note">Joining the room <code>{roomAsked}</code>…</p>
 	{:else if netAddress}
@@ -1094,6 +1103,31 @@
 	>
 		<span class="labels"><span class={{ shown: out }}>Screen back to the page</span><span class={{ shown: !out }}>Screen in its own tab</span></span>
 	</button>
+{/snippet}
+
+{#snippet invite()}
+	<p class="note invite">
+		Another SPARCstation in this game: open this link in another tab, or send it to someone.<br />
+		<a href={roomLink} target="_blank" title="Opens it in a new tab">{roomLink}</a>
+		<button type="button" title="Copy the link, to send it" onclick={copyRoomLink}>{copied ? 'Copied' : 'Copy'}</button>
+	</p>
+{/snippet}
+
+<!-- Above the screen: playing with others over the network, for the entries made for it. -->
+{#snippet together()}
+	<div class="together">
+		{#if netRoom}
+			<p class="note"><b>Multi player, over the network.</b></p>
+			{@render invite()}
+			<p class="note">
+				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{/each}: in SimCity, Add Player... <code>player{netPlayers[0]}:0</code> puts this city on their screen{:else}; nobody else is in it yet{/if}.
+			</p>
+		{:else}
+			<p class="note">
+				<b>Multi player, over the network.</b> The link for the other players comes here once the machine is up: each gets a SPARCstation of their own, on one network, and SimCity's Add Player puts a city on another player's screen.
+			</p>
+		{/if}
+	</div>
 {/snippet}
 
 {#snippet status()}
@@ -1178,6 +1212,7 @@
 
 <div class="sparc" {@attach machine}>
 	{#if error}<p class="failed" role="alert">{error}</p>{/if}
+	{#if multiplayer || netRoom}{@render together()}{/if}
 	{#each cards as _kind, slot (slot)}
 		{#if where[slot] === 'stage'}
 			{#if wins[slot]}
@@ -1445,6 +1480,12 @@
 		flex-direction: column;
 		font: 0.8rem ui-monospace, monospace;
 		border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.together {
+		margin: 0 0 0.4rem;
+	}
+	.invite a {
+		white-space: nowrap;
 	}
 	.note {
 		margin: 0.3rem 0;
