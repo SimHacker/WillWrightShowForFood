@@ -25,6 +25,14 @@ export default {
 		// Relative asset paths keep a static build servable from any root. A node build is
 		// served from its own origin, where absolute paths are correct and relative ones are
 		// merely harmless, so this stays on for both.
-		paths: { relative: true }
+		paths: { relative: true },
+		prerender: {
+			// The packs (disks, snapshots and their pictures) are on the data disk beside the
+			// releases, never in the build, so a link into them is not a broken one.
+			handleHttpError: ({ path, message }) => {
+				if (path.startsWith('/packs/')) return;
+				throw new Error(message);
+			}
+		}
 	}
 };
