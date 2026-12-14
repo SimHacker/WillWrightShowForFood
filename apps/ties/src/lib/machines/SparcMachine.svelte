@@ -1178,8 +1178,7 @@
 			<p class="note"><b>Multi player, over the network.</b></p>
 			{@render invite()}
 			<p class="note">
-				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}
-							({nameOf(p)}){/if}{/each}{/if}.
+				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}{/if}.
 				{#if guest}
 					This machine has no SimCity of its own: the game's windows open on its screen when the SimCity of the player who started the room adds it.
 				{:else if netName !== 'm0'}
