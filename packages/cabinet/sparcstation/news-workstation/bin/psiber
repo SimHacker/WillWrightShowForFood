@@ -1,8 +1,26 @@
 #!/bin/sh
-# PSIBER, the CyberSpace Deck, into the NeWS 1.1 server (news11): litecyber.ps of 31 March 1990
-# (PieMenus/NeWS/cyber3.tgz), in color on the cgthree, highlighting what the pointer is over in
-# the tree from an offscreen copy of each drawn structure. It needs NeWS 1.1's psh, which
-# passes litecyber.ps its arguments, and NeWS 1.1's writable systemdict.
+# PSIBER, the CyberSpace Deck: litecyber.ps of 31 March 1990 (PieMenus/NeWS/cyber3.tgz), in
+# color on the cgthree, highlighting what the pointer is over in the tree from an offscreen copy
+# of each drawn structure.
+#
+# Under OpenWindows 3 (checkOW finds it running), the Lite 3 0 package stands in for NeWS 1.1's
+# lite toolkit, and LiteBegin for its writable systemdict (Lite.ps.3.0, build.sh lite); the
+# prelude and the Deck go to OpenWindows' psh as one file, so they are one session, without the
+# Deck's #! line, which NeWS 1.1's psh skips and OpenWindows' sends to the server. Under news11
+# it is NeWS 1.1's psh, which passes litecyber.ps its arguments, and its own systemdict.
 cd /usr/local/psiber || exit 1
+/usr/openwin/lib/checkOW ${DISPLAY-:0} > /dev/null 2>&1
+if [ $? -ne 1 ]; then
+	T=/tmp/psiber.$$.ps
+	{
+		echo '/LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage LiteBegin } ifelse'
+		echo 'systemdict /CyberDir (/usr/local/psiber) put'
+		awk 'NR > 1 || !/^#!/' litecyber.ps
+	} > $T
+	/usr/openwin/bin/psh $T
+	status=$?
+	rm -f $T
+	exit $status
+fi
 echo "systemdict /CyberDir (/usr/local/psiber) put" | /usr/NeWS/bin/psh
 exec /usr/NeWS/bin/psh litecyber.ps "$@"

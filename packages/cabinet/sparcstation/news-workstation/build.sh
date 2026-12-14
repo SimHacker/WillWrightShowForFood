@@ -25,8 +25,11 @@
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
 #   build.sh simmulti  onto the system work image again: SimCity for X11 opening more displays
 #   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
-#   build.sh mail      onto the system work image again: sendmail for a room's machines, and
-#                      netnames, which names the machine from its router
+#   build.sh lite      onto the system work image again: the Lite 3 0 package, OpenWindows 2's
+#                      lite toolkit for OpenWindows 3, and psiber, which uses it there
+#   build.sh mail      onto the system work image again: sendmail for a room's machines,
+#                      netnames, which names the machine from its router, and fetch, which
+#                      gets a file from it (a recipe's serve: directory)
 #   build.sh apache    onto the system work image again: Apache 1.3.42's source, which
 #                      machine.sh 'sh /usr/local/src/apache_1.3.42/make-apache.sh' builds on
 #                      the machine after make-tools.sh
@@ -35,7 +38,7 @@
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
 #                      (system runs home, apps, news11, nemacs, sounddev, simmulti, simcitynet,
-#                      mail, apache and sdi)
+#                      lite, mail, apache and sdi)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -388,6 +391,7 @@ EOF
 	sounddev
 	simmulti
 	simcitynet
+	lite
 	mail
 	apache
 
@@ -489,6 +493,45 @@ finish() {
 	echo "finished; make the snapshots that run on these again (NEWS-WORKBENCH.md)"
 }
 
+# The Lite 3 0 package (Lite.ps.3.0, NEWS-HACKERS.md): OpenWindows 2's lite toolkit for
+# OpenWindows 3's server, which dropped it and made systemdict read-only, so NeWS 1.1's programs
+# run there. The package in NeWS/packages, where findpackage looks; the lite files from
+# FrameMaker's copy of OpenWindows 2's NeWS library in NeWS/lite, util.ps without its
+# nullprocess and nullevent lines (OpenWindows 3 has its own and refuses these) and with its
+# sleep calibration a constant; and psiber, which begins the package under OpenWindows 3. Also
+# onto a work image: build.sh lite.
+lite() {
+	local N=/usr/openwin/share/etc/NeWS
+	$U mkdir "$SYS" $N/lite 2>/dev/null || true
+	for f in litetext.ps litemenu.ps litewin.ps; do
+		$U get "$SYS" /home/framemaker/NeWS/$f "$T/$f"
+		$U put "$SYS" "$T/$f" $N/lite/$f --gid 10 --mode 444
+	done
+	# In NeWS 1.1 self inside /new, after "/new super send begin", is the new
+	# instance; OpenWindows 3's send keeps it the class. The instance is currentdict.
+	$U get "$SYS" /home/framemaker/NeWS/liteitem.ps "$T/liteitem.ps"
+	sed -e 's|/maketrackinterests self send|/maketrackinterests currentdict send|' \
+		-e 's|/setrange self send|/setrange currentdict send|' "$T/liteitem.ps" > "$T/liteitem.lite.ps"
+	[ "$(grep -c 'currentdict send' "$T/liteitem.lite.ps")" -ge 2 ]
+	$U put "$SYS" "$T/liteitem.lite.ps" $N/lite/liteitem.ps --gid 10 --mode 444
+	$U get "$SYS" /home/framemaker/NeWS/util.ps "$T/util.ps"
+	sed -e '/^\/nullprocess/d' -e '/^\/nullevent/d' \
+		-e 's/100 {0 reallysleep} timefor .5 add cvi 256.0 div 256.0 div 5.0 mul/0.0001/' "$T/util.ps" > "$T/util.lite.ps"
+	! grep -q '^/nullprocess\|reallysleep} timefor' "$T/util.lite.ps"
+	$U put "$SYS" "$T/util.lite.ps" $N/lite/util.ps --gid 10 --mode 444
+	# OpenWindows 2's compat.ps, from /usr/openwin2, up to /set (Lite.ps.3.0 says why).
+	$U get "$SYS" /usr/openwin2/share/etc/NeWS/compat.ps "$T/compat.ps"
+	sed '/^\/set { % {\/key value/,$d' "$T/compat.ps" > "$T/compat.lite.ps"
+	grep -q '^/ColorDisplay?' "$T/compat.lite.ps" && ! grep -q 'DefineAutoLoads' "$T/compat.lite.ps"
+	$U put "$SYS" "$T/compat.lite.ps" $N/lite/compat.ps --gid 10 --mode 444
+	# And its debugger, which PSIBER's Debug menu is built on.
+	$U get "$SYS" /usr/openwin2/share/etc/NeWS/debug.ps "$T/debug.ps"
+	$U put "$SYS" "$T/debug.ps" $N/lite/debug.ps --gid 10 --mode 444
+	$U put "$SYS" "$HERE/Lite.ps.3.0" $N/packages/Lite.ps.3.0 --gid 10 --mode 444
+	$U put "$SYS" "$HERE/bin/psiber" /usr/local/bin/psiber --gid 10 --mode 755
+	$U check "$SYS"
+}
+
 # Mail between the machines of a room (VIRTUAL-NETWORK.md, "Mail"). SunOS installs the
 # subsidiary sendmail.cf, which sends straight only to hosts in NIS, of which there are none, and
 # the rest to mailhost; and puts @tumtum on every sender, as every snapshot is tumtum. The
@@ -521,6 +564,7 @@ mail() {
 	$U put "$SYS" "$T/sendmail.cf" /etc/sendmail.cf --gid 10 --mode 644
 	$U rm "$SYS" /etc/sendmail.names 2>/dev/null || true
 	$U put "$SYS" "$HERE/bin/netnames" /usr/local/bin/netnames --gid 10 --mode 755
+	$U put "$SYS" "$HERE/bin/fetch" /usr/local/bin/fetch --gid 10 --mode 755
 	$U get "$SYS" /etc/rc.local "$T/rc.local"
 	if ! grep -q netnames "$T/rc.local"; then
 		awk '{ print } /^\t\/usr\/lib\/sendmail -bd -q1h; echo -n .* sendmail.$/ {
@@ -604,6 +648,6 @@ sdi() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | mail | apache | www | sdi) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|mail|apache|www|sdi" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | lite | mail | apache | www | sdi) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|lite|mail|apache|www|sdi" >&2; exit 2 ;;
 esac

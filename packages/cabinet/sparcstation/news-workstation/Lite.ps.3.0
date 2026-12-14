@@ -82,6 +82,12 @@ currentshared true setshared
     /systemdict currentdict def
     /Object ClassObject def
     /SunView? false def
+    % OpenWindows 2's basics.ps: "a post-1.1 version NeWS server". PSIBER takes its X11/NeWS
+    % branches on it, and sets it false where it is missing.
+    /XNeWS? true def
+    % OpenWindows 2's basics.ps: "a post-1.1 version NeWS server". PSIBER takes its X11/NeWS
+    % branches on it, and sets it false where it is missing.
+    /XNeWS? true def
 
     /LiteRun { % (file.ps) => -
 	dup LiteDir exch append [ exch /run cvx ] cvx LiteTry
@@ -92,6 +98,143 @@ currentshared true setshared
     LiteUtil begin (util.ps) LiteRun end
     LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall
     currentdict /LiteUtil undef
+
+    % OpenWindows 2's compat.ps, NeWS 1.1's names that OpenWindows 2 kept (ColorDisplay?,
+    % mapcanvas, parentcanvas, popmsg, setcanvasshape, the event and window procedures), the
+    % same way. build.sh lite cuts it before /set, which installs a method in Object and
+    % autoloads kbdcompat.ps and selcompat.ps, which OpenWindows 3 does not have.
+    /LiteUtil 200 dict def
+    LiteUtil begin (compat.ps) LiteRun end
+    LiteUtil { currentdict 2 index known { pop pop } { def } ifelse } forall
+    currentdict /LiteUtil undef
+
+    % OpenWindows 2's debugger, debug.ps, was in systemdict; OpenWindows 3's is the debug 1 1
+    % package, with other names. PSIBER's Debug menu and ps.ps call OpenWindows 2's (dbgbreak,
+    % dbglistbreaks, dbgcopystack, DbgErrorHandler...), so that is loaded too: it begins systemdict,
+    % which is this package while it loads.
+    (debug.ps) LiteRun
+    % NeWS 1.1's breakpoint stopped the process for the debugger. PSIBER ends with it, "so we
+    % can catch stdout from psh": the connection stays, and its windows' output comes back.
+    /breakpoint where { pop } { /breakpoint { currentprocess suspendprocess } def } ifelse
+
+    % Lite's selections were OpenWindows 2's selcompat.ps, on its selection service; OpenWindows 3's
+    % is TNT's (selection.ps). Until selcompat is brought up to it (NEWS-HACKERS.md), these
+    % stand-ins let a lite program load and keep its own selections, by rank: nothing crosses to
+    % others.
+    /LiteSelections 4 dict def
+    /setselection where { pop } { /setselection { LiteSelections 3 1 roll exch put } def } ifelse	% dict rank => -
+    /getselection where { pop } { /getselection { LiteSelections exch 2 copy known { get } { pop pop null } ifelse } def } ifelse	% rank => dict or null
+    /clearselection where { pop } { /clearselection { LiteSelections exch 2 copy known { undef } { pop pop } ifelse } def } ifelse	% rank => -
+    /selectionrequest where { pop } { /selectionrequest { pop pop null } def } ifelse	% request rank => null
+    /selectionresponse where { pop } { /selectionresponse { pop pop } def } ifelse
+    /selectionsinterests where { pop } { /selectionsinterests { pop pop [] } def } ifelse	% canvas dict => []
+
+    % NeWS 1.1's if and ifelse took any object and executed the one chosen, so a procedure ran and
+    % anything else was pushed: "Shift 1 -1 ifelse", "mono? 0 1 ifelse", "x ItemSFont ItemFont
+    % ifelse", all through PSIBER and the pie menus. OpenWindows 3's want procedures (typecheck).
+    % These are NeWS 1.1's, made of the operators: //ifelse is the operator when each is read, so
+    % if comes first.
+    /if { exch { exec } { pop } //ifelse } def			% bool a => a executed, or nothing
+    /ifelse { 3 -1 roll { pop } { exch pop } //ifelse exec } def	% bool a b => a or b, executed
+
+    % NeWS 1.1's numbers were all fixed point, so idiv took 1.0 and 8.0 (TextCanvas's
+    % "CanPixWidth PixColWidth idiv"); OpenWindows 3's wants integers.
+    /idiv {
+    	2 copy type /integertype eq exch type /integertype eq and
+    	{ //idiv } { div cvi } ifelse
+    } def								% num num => int
+
+    % NeWS 1.1's time was a number of minutes: "currenttime CaretBlinkRate add" made an event's
+    % TimeStamp, "NextMoveTime currenttime sub sleep" waited. OpenWindows 3's is a timeval,
+    % [seconds microseconds], with addtimeval and cmptimeval. Here currenttime is minutes since
+    % Lite was loaded (a real keeps milliseconds for days). sleep takes minutes back to a
+    % timeval, and so do def and put of a TimeStamp in an event, which OpenWindows 3 refuses as
+    % a number. A received event's TimeStamp is still OpenWindows 3's.
+    /LiteEpoch //currenttime 0 get def
+    /currenttime { //currenttime aload pop 1000000 div exch LiteEpoch sub add 60 div } def	% - => minutes
+    /LiteTimeval {						% minutes epoch => timeval
+    	exch 60 mul dup floor dup cvi 4 -1 roll add 3 1 roll sub 1000000 mul cvi
+    	timeval storetimeval
+    } def
+    /sleep {
+    	dup type dup /integertype eq exch /realtype eq or
+    	{ dup 0 lt { pop 0 } if 0 LiteTimeval } if
+    	//sleep
+    } def								% minutes or timeval => -
+    /LiteStamp {
+    	dup type dup /integertype eq exch /realtype eq or { LiteEpoch LiteTimeval } if
+    } def								% minutes or timeval => timeval
+    /put { 1 index /TimeStamp eq { 2 index type /eventtype eq { LiteStamp } if } if //put } def
+    /def { 1 index /TimeStamp eq { currentdict type /eventtype eq { LiteStamp } if } if //def } def
+
+    % X11/NeWS's extend made room in a dictionary; OpenWindows 3's dictionaries grow by themselves.
+    /extend where { pop } { /extend { exch pop } def } ifelse	% int dict => dict
+
+    % OpenWindows 2's kbdcompat.ps gave a lite canvas the keyboard: addkbdinterests expressed
+    % interests in characters (integer Names, DownTransition), InsertValue and the focus events,
+    % and its own event manager turned keystrokes into those events. PSIBER's text canvases read
+    % them in an awaitevent loop. OpenWindows 3's keyboard is TNT's KeyService, which gives focus
+    % to canvases that are objects with an event manager, and sends them /KeyStart, /StandardKey
+    % and /KeyStop there. Here a lite canvas is made such an object (NewMagic), with its own
+    % manager, and its methods send it the old events. Function keys and Meta are not passed
+    % yet.
+    /LiteKeySend { % canvas name action => -
+	createevent begin /Action exch def /Name exch def /Canvas exch def currentdict end
+	sendevent
+    } def
+    /LiteInterest { % canvas name => interest
+	createevent begin /Name exch def /Canvas exch def currentdict end
+    } def
+    (keyboard) {
+	/LiteKeyClient ClassObject dictbegin /LiteKeyMgr null def dictend classbegin
+	    /eventmgr { LiteKeyMgr } def
+	    /alive? { true } def
+	    /SetKeyboardFocus { self setkeyboardfocus } def	% timestamp restore? => accepted?
+	    /KeyStart { pop self /RestoreFocus null //LiteKeySend exec /Default true } def
+	    /KeyStop { pop self /DeSelect /InputFocus //LiteKeySend exec } def
+	    /StandardKey { /Name get self exch /DownTransition //LiteKeySend exec } def
+	    /NumPadKey { /StandardKey self send } def
+	    /ComposedChar { /StandardKey self send } def
+	classend def
+	/LiteChars 128 dict def
+	0 1 127 { LiteChars exch dup put } for
+	/LiteSelectionNames 6 dict def
+	[ /SetSelectionAt /ExtendSelectionTo /ShelveSelection /DeSelect /InsertValue /SelectionRequest ]
+	{ LiteSelectionNames exch dup put } forall
+    } LiteTry
+    /addkbdinterests where { pop } {
+	/addkbdinterests { % canvas => [ chars insertvalue focus ]
+	    dup /LiteKeyMgr known not { dup /NewMagic LiteKeyClient send pop } if
+	    dup /LiteKeyMgr get null eq { dup /LiteKeyMgr /new ClassEventMgr send put } if
+	    dup /addclient KeyService send
+	    [ exch
+		dup LiteChars LiteInterest dup /Action /DownTransition put
+		dup /Exclusivity true put dup expressinterest exch
+		dup /InsertValue LiteInterest dup expressinterest exch
+		[ /AcceptFocus /RestoreFocus /DeSelect ] LiteInterest dup expressinterest
+	    ]
+	} def
+    } ifelse
+    /revokekbdinterests where { pop } {
+	/revokekbdinterests { % [ interests ] canvas => -
+	    dup /LiteKeyMgr known {
+		dup /removeclient KeyService send
+		dup /LiteKeyMgr get dup null ne { /destroy exch send } { pop } ifelse
+		/LiteKeyMgr null put
+	    } { pop } ifelse
+	    { revokeinterest } forall
+	} def
+    } ifelse
+    /addselectioninterests where { pop } {
+	/addselectioninterests { % canvas => [ selection other ]
+	    [ exch dup LiteSelectionNames LiteInterest dup /Exclusivity true put dup expressinterest exch
+	      /LiteNone LiteInterest dup expressinterest ]
+	} def
+    } ifelse
+    [ /addfunctionnamesinterest /addfunctionstringsinterest /addeditkeysinterest ] {
+	dup where { pop pop } { { /LiteNone LiteInterest dup expressinterest } def } ifelse	% canvas => interest
+    } forall
+
 
     % util.ps's forkeventmgr blocks the input queue until the forked manager has expressed its
     % interests; on OpenWindows 3 that deadlocks, the manager waiting on the queue its parent
@@ -171,6 +314,12 @@ currentshared true setshared
     %
     % NeWS 1.1 had no private VM. Where the server will not store a private object in a shared
     % dictionary, the session makes shared ones from LiteBegin on.
+    % TNT's code, run in a lite program's process (KeyService and ClassFocus taking a canvas),
+    % looks its names up there, and a send keeps only the dictionaries the process began with:
+    % so TNTCore goes in too, under everything above.
+    (TNTCore copy) {
+	/TNTCore 3 0 findpackage { currentdict 2 index known { pop pop } { LiteCopy } ifelse } forall
+    } LiteTry
     /LiteSystem currentdict length 2 mul dict def
     (systemdict stand-in) {
 	currentdict { LiteSystem 3 1 roll put } forall

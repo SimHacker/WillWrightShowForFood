@@ -1,0 +1,17 @@
+recipe: probe-ow3-psiber
+about: >
+  A probe, saving nothing: PSIBER on OpenWindows 3 through the Lite 3 0 package, as the root
+  pie's PSIBER starts it (news-workstation/bin/psiber, build.sh lite). From the desktop, the top
+  jet runs psiber; then the package's log, /tmp/Lite.log, goes to ttya, and the screen is shot
+  once the Deck's window has settled.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+steps:
+  - shell: "psiber >& /tmp/psiber.out &"
+    note: the jet runs csh
+  - wait: 90
+    note: the package loads, then the Deck and its pie menus
+  - shell: "(echo PSIBER-OUT; cat /tmp/psiber.out; echo LITE-LOG; cat /tmp/Lite.log; echo PSIBER-END) >& /dev/ttya"
+  - wait: { console: PSIBER-END, within: 60 }
+  - wait: { stable: 3, screen: 2, within: 300 }
+  - shot: psiber

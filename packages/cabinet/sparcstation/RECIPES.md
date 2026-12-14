@@ -198,6 +198,26 @@ two minutes in all with the upload. Later that day, after the disk gained the se
 NeMACS's library, `rebuild --all --no-upload` remade all seven in 86 s of wall time;
 `simcity-x11-two`, the slowest, took 481 emulated s and 13.6 s of wall time.
 
+## Files from the repo
+
+A disk change means `build.sh`, `finish` and remaking every snapshot on that disk, about four
+minutes for the news workstation's. A recipe's `serve:` directory, relative to the recipe, is
+served instead by every machine's router, 192.168.60.1, by TFTP (`adapter.ts`), read afresh at
+each request. In the guest, `fetch NAME [FILE]` (`news-workstation/bin/fetch`, installed by
+`build.sh mail`) gets `NAME`, a path in that directory, into `FILE`, or into `/tmp` under the name's last part
+unless given. A probe resumed from a snapshot fetches the files it is trying and uses them from
+`/tmp`; nothing on the disk changes, so no snapshot has to be made again:
+
+```yaml
+serve: ../../news-workstation
+steps:
+  - shell: "(fetch Lite.ps.3.0 && /usr/openwin/bin/psh /tmp/Lite.ps.3.0 && psiber) >& /tmp/out &"
+```
+
+[probe-ow3-psiber-dev.yml](recipes/news-workstation/probe-ow3-psiber-dev.yml) runs in 5 s of
+wall time. The report's `network` counts the TFTP packets. When the change works, `build.sh`
+puts it on the disk.
+
 ## A recipe as a probe
 
 A throwaway recipe with no `save` is the quickest way to ask the running guest something: start

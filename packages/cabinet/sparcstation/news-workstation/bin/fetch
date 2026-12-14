@@ -1,0 +1,15 @@
+#!/bin/sh
+# fetch NAME [FILE]: a file from this machine's router at 192.168.60.1 by TFTP, into FILE,
+# /tmp/NAME's last part unless given. A recipe's serve: directory is what the router has
+# (RECIPES.md), so a change can be tried in a resumed snapshot without making a disk:
+#	fetch Lite.ps.3.0 && echo '(/tmp/Lite.ps.3.0) run' | psh
+# Exits 1 if nothing came.
+[ $# -ge 1 ] || { echo "usage: fetch NAME [FILE]" >&2; exit 2; }
+F=${2-/tmp/`basename $1`}
+rm -f $F
+tftp 192.168.60.1 > /dev/null 2>&1 << EOF
+binary
+get $1 $F
+quit
+EOF
+[ -s $F ] || { echo "fetch: no $1 from 192.168.60.1" >&2; rm -f $F; exit 1; }

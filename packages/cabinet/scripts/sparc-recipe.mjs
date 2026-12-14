@@ -107,6 +107,7 @@ function buildMachine() {
 	// The cabinet's adapter on the LANCE: the router at 192.168.60.1 and 1:1 NAT to the switch (VIRTUAL-NETWORK.md).
 	const net = new Adapter();
 	net.toGuest = (f) => m.receiveFrame(f);
+	if (serveRoot) net.files = served;
 	m.plug(net);
 	return { m, net, fbs, keyboard, mouse, heard: 0 };
 }
@@ -115,6 +116,19 @@ function buildMachine() {
 const heardBuf = new Float32Array(8192);
 function listen(pm) {
 	for (let n; (n = pm.m.audio.take(heardBuf)); ) for (let i = 0; i < n; i++) if (heardBuf[i] !== 0) pm.heard++;
+}
+
+// A recipe's serve: directory, by TFTP from every machine's router, read fresh at each request.
+// Names are paths inside it; nothing outside it is served.
+const serveRoot = spec.serve ? resolve(here, spec.serve) : null;
+function served(name) {
+	const path = resolve(serveRoot, name.replace(/^\/+/, ""));
+	if (!path.startsWith(serveRoot + "/") || !existsSync(path)) return null;
+	try {
+		return new Uint8Array(readFileSync(path));
+	} catch {
+		return null;
+	}
 }
 
 const primary = buildMachine();
@@ -295,7 +309,7 @@ async function finish(why) {
 		})),
 		...(player.learned.length ? { learned: player.learned } : {}),
 		heard: Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, p.heard])),
-		...(peers.length
+		...(peers.length || serveRoot
 			? { network: { ...Object.fromEntries([...switches].map(([p, s]) => [switches.size > 1 ? `switch${p}` : "switch", { ...s.counts }])), ...Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, { ...p.net.counts }])) } }
 			: {}),
 	};

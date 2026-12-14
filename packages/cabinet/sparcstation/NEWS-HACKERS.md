@@ -179,9 +179,9 @@ tests the tracking.
 - **Selections.** OpenWindows 2's `selcompat.ps` joined lite programs to the selection service.
   Brought up to OpenWindows 3's `selection.ps`, and through `Xselection.ps` to X11's, NeMACS and
   PSIBER cut and paste with xterm, FrameMaker and the TNT programs.
-- **Keys and focus.** `kbdcompat.ps` did the same for the keyboard; OpenWindows 3's `keysint.ps`,
-  `keyboard.ps` and `focus.ps` give lite windows function keys and the same focus rules as the
-  rest.
+- **Keys and focus: begun.** `kbdcompat.ps` did the same for the keyboard. The package's
+  `addkbdinterests` now makes a lite canvas a `KeyService` client (14 December 2026, below);
+  function keys, Meta and the edit keys are still to pass.
 - **Frames and menus.** Lite windows draw their own frames. They could take owm's tabbed frames
   and TNT pie menus, the way Don subclassed and mixed into TNT's classes for tab windows and
   pie menus, so a lite program looks like the rest of the desktop.
@@ -193,11 +193,52 @@ tests the tracking.
   moving a plain one with `movecanvas` and keeping its room in the canvas, and the Lite package
   can tell it which canvas is a lite window's frame.
 - **Help, damage, defaults**: the Help key, repainting, the user's colors and fonts.
-- **Installed for real.** `build.sh` puts `Lite.ps.3.0` in `NeWS/packages` and the lite files in
-  `NeWS/lite`; today the probe types them in.
+- **Installed: done.** `build.sh lite` puts `Lite.ps.3.0` in `NeWS/packages`, the lite files and
+  OpenWindows 2's `compat.ps` and `debug.ps` in `NeWS/lite`, and `psiber` in `/usr/local/bin`.
 
 Then the programs: NeMACS's `emacs.ps` (and NeMACS can be patched and rebuilt too), PSIBER's
 `litecyber.ps`, SoftTTY, and the rest of the NeWS tape.
+
+### PSIBER on OpenWindows 3 (14 December 2026)
+
+`psiber` on OpenWindows 3 runs `litecyber.ps` through the package, and all of it loads with no
+error ([probe-ow3-psiber.yml](recipes/news-workstation/probe-ow3-psiber.yml)). A small
+window labelled "space" comes up; the Deck itself is not on the screen yet. What it took, all in
+the package or `build.sh lite`, so every lite program gets it:
+
+- **`self` in `/new`.** Lite's `/new` methods do `/new super send begin ... /x self send`, where
+  in NeWS 1.1 `self` is the new instance. OpenWindows 3's `send` keeps it the class.
+  `build.sh lite` makes `liteitem.ps`'s two (`maketrackinterests`, `setrange`) send to
+  `currentdict`.
+- **OpenWindows 2's `compat.ps` and `debug.ps`**, from `/usr/openwin2`: `ColorDisplay?` and the
+  other NeWS 1.1 names, and the debugger PSIBER's Debug menu calls. `compat.ps` is cut before
+  `/set`, which autoloads `kbdcompat.ps` and `selcompat.ps`.
+- **NeWS 1.1's `if` and `ifelse`**, which executed whatever was chosen, procedure or not
+  (`Shift 1 -1 ifelse`); OpenWindows 3's want procedures.
+- **Numbers.** NeWS 1.1's were all fixed point, so `idiv` took reals.
+- **Time.** NeWS 1.1's `currenttime` was minutes, added to and compared as a number.
+  OpenWindows 3's is a timeval, `[seconds microseconds]`. In the package `currenttime` is minutes
+  since Lite loaded; `sleep` takes minutes, and `def` and `put` of a `TimeStamp` in an event turn
+  minutes into a timeval, since an OpenWindows 3 event refuses a number there. A received
+  event's `TimeStamp` is still a timeval, so the pie menus' Wocka feedback, which adds to one,
+  will fail.
+- **Selections.** `setselection`, `getselection`, `clearselection` and the request calls are
+  stand-ins that keep a program's own selections by rank; nothing crosses to other programs yet.
+- **Keys.** `addkbdinterests` makes the canvas an object (`NewMagic`) with its own
+  `ClassEventMgr`, a client of TNT's `KeyService`, whose `/KeyStart`, `/StandardKey` and
+  `/KeyStop` send the canvas the events `kbdcompat.ps` sent: integer Names on DownTransition,
+  `/RestoreFocus`, `/DeSelect` with `/InputFocus`. `addselectioninterests`,
+  `revokekbdinterests` and the function key interests are there too; function keys, Meta and
+  the edit keys do not come through yet. Typing into the Deck is not tried yet.
+- **TNTCore under the package.** A `send` keeps only the dictionaries the process began with,
+  so TNT's code, run in a lite program's process (KeyService taking the canvas), found none of
+  its names. The package copies TNTCore's names it does not have itself.
+- **`XNeWS?` true**, as OpenWindows 2's `basics.ps` set it; PSIBER takes its X11/NeWS branches
+  on it. And `breakpoint`, PSIBER's last line, suspends the process, so `psh` stays connected.
+
+[probe-ow3-psiber-dev.yml](recipes/news-workstation/probe-ow3-psiber-dev.yml) tries the repo's
+`Lite.ps.3.0` and `bin/psiber` without a disk change, in 5 s (RECIPES.md, "Files from the
+repo").
 
 ## psh, then and now
 

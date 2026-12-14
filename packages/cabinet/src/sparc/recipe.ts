@@ -57,6 +57,11 @@ export interface RecipeSpec {
 	define?: Record<string, Definition>;
 	/** Emulated seconds a wait may take unless it says; 600 by default. */
 	within?: number;
+	/**
+	 * A directory, relative to the recipe, whose files every machine's router serves by TFTP
+	 * (bin/fetch in the guest): a change tried in a resumed snapshot, without making a disk.
+	 */
+	serve?: string;
 	steps: Step[];
 }
 

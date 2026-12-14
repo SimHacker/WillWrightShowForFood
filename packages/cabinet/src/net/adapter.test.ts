@@ -328,7 +328,14 @@ test("room: a TCP segment to another player still validates after both rewrites"
 
 /** What SunOS's tftp sends to read a file: a request from a port of its own, with no UDP checksum. */
 function tftpRequest(file: string, mode: string, port = 1033): Uint8Array {
-	const body = new TextEncoder().encode(`\0\x01${file}\0${mode}\0`);
+	return tftpPacket(new TextEncoder().encode(`\0\x01${file}\0${mode}\0`), port);
+}
+
+function tftpAck(block: number, port = 1033): Uint8Array {
+	return tftpPacket(Uint8Array.of(0, 4, block >> 8, block & 0xff), port);
+}
+
+function tftpPacket(body: Uint8Array, port: number): Uint8Array {
 	const total = 20 + 8 + body.length;
 	const f = new Uint8Array(Math.max(60, 14 + total));
 	f.set(ROUTER_MAC, 0);
@@ -367,6 +374,39 @@ test("adapter: TFTP names at the router are the machine's names in its room", ()
 	assert.deepEqual(read(m2, "names", "netascii"), { op: 3, block: 1, text: "m2.player3\r\nm2\r\n" });
 	assert.equal(read(m2, "passwd").op, 5);
 	assert.equal(m2.counts.tftp, 2);
+});
+
+test("adapter: TFTP files the host serves come in 512-byte blocks, each on its ACK", () => {
+	const net = new Adapter();
+	const big = Uint8Array.from({ length: 1300 }, (_, i) => i & 0xff);
+	const even = new Uint8Array(1024).fill(7);
+	net.files = (name) => (name === "big" ? big : name === "even" ? even : null);
+	const got: Uint8Array[] = [];
+	net.toGuest = (r) => got.push(r);
+	const last = () => {
+		const r = got.at(-1)!;
+		const length = (r[38]! << 8) | r[39]!;
+		return { op: r[43]!, block: (r[44]! << 8) | r[45]!, data: r.slice(46, 34 + length) };
+	};
+	net.transmit(tftpRequest("big", "octet"));
+	assert.deepEqual([last().op, last().block, last().data.length], [3, 1, 512]);
+	net.transmit(tftpAck(1));
+	assert.deepEqual([last().block, last().data.length], [2, 512]);
+	// Block 2 lost: the client's ACK 1 again gets it again.
+	net.transmit(tftpAck(1));
+	assert.deepEqual([last().block, last().data.length], [2, 512]);
+	net.transmit(tftpAck(2));
+	assert.deepEqual([last().block, [...last().data]], [3, [...big.subarray(1024)]]);
+	const sent = got.length;
+	net.transmit(tftpAck(3));
+	assert.equal(got.length, sent);
+	// A file of whole blocks ends with an empty one.
+	net.transmit(tftpRequest("even", "octet", 1040));
+	net.transmit(tftpAck(1, 1040));
+	net.transmit(tftpAck(2, 1040));
+	assert.deepEqual([last().block, last().data.length], [3, 0]);
+	net.transmit(tftpRequest("missing", "octet"));
+	assert.equal(last().op, 5);
 });
 
 test("Sun4c: a frame from the network arrives after its time on the wire, not at once", () => {
