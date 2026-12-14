@@ -1,0 +1,30 @@
+# The catalog's pictures of machines that boot with nothing on their screens yet: a crop of each
+# machine where it says its own name. A catalog file's `defaults: picture:` names one for all its
+# entries; an entry's own picture (a snapshot's main screen, sparc-snap.mjs) takes its place.
+# Each is cropped about 4:3 around the name, so the catalog's small pictures, cropped to fill,
+# keep it. The photos' licences go with the crops; the catalog's description pane credits them.
+
+sparcstation-logo.png:
+  what: the Sun logo OpenBoot draws in its banner, four times, pixel for pixel
+  from: the openboot snapshot's monochrome console (packages/cabinet/sparcstation/recipes), drawn by the PROM itself
+
+ka10-panel.jpg:
+  what: the left end of a KA10's console panel, "digital KA10", with a property tag reading MASS. INST. OF TECH.
+  by: J. Noel Chiappa
+  licence: GFDL
+  date: 2018-11-22
+  source: https://commons.wikimedia.org/wiki/File:KA10FrontPanel.jpg
+
+pdp7-panel.jpg:
+  what: the "PDP-7" nameplate end of a PDP-7's top panel, with its lights; the Living Computer Museum's PDP-7, which has a Type 340 display
+  by: Jason Scott
+  licence: CC BY 2.0
+  date: 2013-08-30
+  source: https://commons.wikimedia.org/wiki/File:Living_Computer_Museum_IMG_9969_(9636188253).jpg
+
+apple2-badge.jpg:
+  what: an Apple ]['s lid badge and keyboard, at the Computer History Museum
+  by: The wub
+  licence: CC BY-SA 4.0
+  date: 2023-07-15
+  source: https://commons.wikimedia.org/wiki/File:Apple_II,_1977,_Computer_History_Museum.jpg

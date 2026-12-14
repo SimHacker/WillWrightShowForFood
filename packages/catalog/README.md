@@ -35,6 +35,8 @@ entries:
 | `was` | old paths, which resolve to the current one |
 | `order` | where the entry sits among its siblings, lowest first; unordered ones follow by title |
 | `guide` | a markdown file shown with the entry, by its path from the repo root |
+| `intro` | a sentence or two above the screen: what to do first |
+| `picture` | an image of it, by URL: a snapshot's main screen, or, in a catalog file's `defaults`, the machine's logo or front panel for entries that boot with nothing on the screen yet. The catalog shows it small beside the entry, large where you point at it, and in the entry's description pane |
 | `tags` | facets, each a value or a list; `"facet:value"` strings also work |
 | `mixins` | names a URL's `with=` may add; `prefix/*` matches a prefix |
 | `inputs` | values a URL may set: `path`, `type` (string, integer, number, boolean), `default`, `min`, `max`, `values` |

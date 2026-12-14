@@ -9,7 +9,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
  * TOPS-10's at /packs/tops10/ from TOPS10_PACKS; ITS's snapshots sit beside its packs under snaps/.
  * The live site serves them from the data disk
  * (packages/cabinet/its/README.md, packages/cabinet/tops10/README.md); they are never built in.
- * The SPARCstation's disks, PROMs, NVRAM and snapshots at /packs/sparc/ from SPARC_WORK, by
+ * The SPARCstation's disks, PROMs, NVRAM, snapshots and their pictures at /packs/sparc/ from SPARC_WORK, by
  * the paths they have there (packages/cabinet/SPARCSTATION.md). The live site serves the same
  * paths from the data disk.
  * @returns {import('vite').Plugin}
@@ -21,7 +21,7 @@ function itsPacks() {
 		{
 			at: '/packs/sparc/',
 			dir: process.env.SPARC_WORK ?? join(homedir(), 'GroundUp/git/sparcstation'),
-			names: /^(disks\/(sunos413|news-workstation|news-workstation-src)\.hd|solaris21\/disks\/solaris21\.hd|roms\/sun4_300\/(ss1v29|ss2-29)\.rom|nvram\/sun4_75\/timekpr|roms\/sbus\/(bw2_525-1081-01|sunw,501-1415)\.bin|nvram\/sun4_60\/timekpr|solaris21\/nvram\/sun4_60\/timekpr|snaps\/([a-z0-9-]+\/)?[a-z0-9-]+\.zip)(\.sha1)?$/
+			names: /^(disks\/(sunos413|news-workstation|news-workstation-src)\.hd|solaris21\/disks\/solaris21\.hd|roms\/sun4_300\/(ss1v29|ss2-29)\.rom|nvram\/sun4_75\/timekpr|roms\/sbus\/(bw2_525-1081-01|sunw,501-1415)\.bin|nvram\/sun4_60\/timekpr|solaris21\/nvram\/sun4_60\/timekpr|snaps\/([a-z0-9-]+\/)?[a-z0-9-]+\.(zip|png))(\.sha1)?$/
 		}
 	];
 	return {
@@ -35,7 +35,7 @@ function itsPacks() {
 					const size = statSync(file).size;
 					const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
 					res.setHeader('Accept-Ranges', 'bytes');
-					res.setHeader('Content-Type', 'application/octet-stream');
+					res.setHeader('Content-Type', name.endsWith('.png') ? 'image/png' : 'application/octet-stream');
 					if (!m) {
 						res.setHeader('Content-Length', size);
 						return createReadStream(file).pipe(res);

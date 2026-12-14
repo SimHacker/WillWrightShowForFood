@@ -9,7 +9,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { byTitle, parseLaunch, effectiveValues, launchUrl, showAll } from '@wwsff/catalog';
-	import { appleApps, catalog, CATALOG_BASE, entryForProgram, startOf } from './catalog.js';
+	import { appleApps, catalog, CATALOG_BASE, entryForProgram, pictureCredit, startOf } from './catalog.js';
 	import { machineFor } from './machines.js';
 	import GuideDoc from './GuideDoc.svelte';
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
@@ -116,6 +116,23 @@
 	let width = $state(272);
 	let dragAt = $state(/** @type {number | null} */ (null));
 	let viewW = $state(1024);
+	let viewH = $state(768);
+	/** The picture being pointed at, shown large beside the pointer, and its width over its height. @type {{ src: string, x: number, y: number, width: number, aspect: number } | null} */
+	let enlarged = $state(null);
+	/** @param {PointerEvent & { currentTarget: HTMLImageElement }} ev @param {string} src */
+	const enlarge = (ev, src) => {
+		const img = ev.currentTarget;
+		enlarged = { src, x: ev.clientX, y: ev.clientY, width: img.naturalWidth || 1152, aspect: img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1152 / 900 };
+	};
+	/** Where the enlarged picture goes: beside the pointer on the side with more room, inside the window, no bigger than it is. */
+	const enlargedBox = $derived.by(() => {
+		if (!enlarged) return null;
+		const w = Math.min(enlarged.width, viewW * 0.55, (viewH - 16) * enlarged.aspect);
+		const h = w / enlarged.aspect;
+		const left = enlarged.x < viewW / 2 ? enlarged.x + 24 : enlarged.x - 24 - w;
+		const top = Math.max(8, Math.min(enlarged.y - h / 2, viewH - h - 8));
+		return { left, top, w };
+	});
 	const ghost = $derived(dragAt !== null && dragAt < SIDE_CLOSE);
 	const shownWidth = $derived(dragAt === null ? width : Math.max(24, Math.min(dragAt, viewW * 0.6)));
 
@@ -289,8 +306,23 @@
 		data-sveltekit-reload={reloads(node.entry) ? '' : undefined}
 		title={node.entry?.description}
 		onclick={(ev) => look(ev, node)}
-		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render started(node.entry)}{node.title}{@render startSaid(node.entry)}</a
+		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render started(node.entry)}{@render picture(node.entry, 'icon')}{node.title}{@render startSaid(node.entry)}</a
 	>
+{/snippet}
+
+{#snippet picture(/** @type {Entry | undefined} */ e, /** @type {'icon' | 'card'} */ size)}
+	{#if e?.picture}
+		{@const src = e.picture}
+		<img
+			class={['picture', size]}
+			{src}
+			alt=""
+			loading="lazy"
+			onpointerenter={(ev) => enlarge(ev, src)}
+			onpointermove={(ev) => enlarge(ev, src)}
+			onpointerleave={() => (enlarged = null)}
+		/>
+	{/if}
 {/snippet}
 
 {#snippet started(/** @type {Entry | undefined} */ e)}
@@ -326,6 +358,7 @@
 		<ul class="contents featured">
 			{#each picks as e (e.id)}
 				<li>
+					{@render picture(e, 'card')}
 					{@render link({ path: e.path, slug: '', title: e.title, entry: e, children: [] })}
 					{#if e.description}<span class="note">{e.description}</span>{/if}
 				</li>
@@ -336,6 +369,7 @@
 	<ul class="contents">
 		{#each node.children.map(alone) as child (child.path + (child.link ? '@' : ''))}
 			<li>
+				{@render picture(child.entry, 'card')}
 				{@render link(child)}
 				{#if child.entry?.description ?? child.folder?.description}
 					<span class="note">{child.entry?.description ?? child.folder?.description}</span>
@@ -385,7 +419,11 @@
 	{/if}
 {/snippet}
 
-<svelte:window bind:innerWidth={viewW} onkeydowncapture={onkeydown} />
+<svelte:window bind:innerWidth={viewW} bind:innerHeight={viewH} onkeydowncapture={onkeydown} />
+
+{#if enlarged && enlargedBox}
+	<img class="enlarged" src={enlarged.src} alt="" style:left="{enlargedBox.left}px" style:top="{enlargedBox.top}px" style:width="{enlargedBox.w}px" />
+{/if}
 
 <div class={['catalog', { closed: !sidebar, dragging: dragAt !== null }]} style:--side="{shownWidth}px" style:--kept="{width}px">
 	{#if sidebar}
@@ -528,6 +566,13 @@
 				</div>
 				<div class="peekbody">
 					<h2>{p.title}</h2>
+					{#if p.entry?.picture}
+						{@const credit = pictureCredit(p.entry.picture)}
+						<a class="shot" href={p.entry.picture} target="_blank" rel="noopener" title="Full size, in a new tab"
+							><img src={p.entry.picture} alt="{p.title}, as it starts" /></a
+						>
+						{#if credit}<p class="credit"><a href={credit.source} target="_blank" rel="noopener">{credit.says}</a></p>{/if}
+					{/if}
 					{#if p.entry?.description ?? p.folder?.description}
 						<p class="about">{p.entry?.description ?? p.folder?.description}</p>
 					{/if}
@@ -915,6 +960,56 @@
 		opacity: 0.7;
 		font-size: 13px;
 		max-width: 50rem;
+	}
+	.picture {
+		border: 1px solid #1f3a20;
+		background: #000;
+		cursor: zoom-in;
+	}
+	/* One size in the lists, cropped to fill; a machine's picture is cut around its name. */
+	.picture.icon {
+		width: 1.7em;
+		height: 1.3em;
+		object-fit: cover;
+		margin-right: 0.35em;
+		vertical-align: -0.3em;
+	}
+	.contents li:has(> .picture.card) .picture.icon {
+		display: none;
+	}
+	.contents li:has(> .picture.card) {
+		display: flow-root;
+	}
+	.picture.card {
+		float: left;
+		width: 7rem;
+		height: 5.5rem;
+		object-fit: cover;
+		margin: 0.1rem 0.75rem 0.25rem 0;
+	}
+	.enlarged {
+		position: fixed;
+		z-index: 20;
+		pointer-events: none;
+		border: 1px solid #4f9a50;
+		background: #000;
+		box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.8);
+	}
+	.shot {
+		display: block;
+		max-width: 52rem;
+		margin: 0.4rem 0 0.6rem;
+	}
+	.credit {
+		margin: -0.4rem 0 0.6rem;
+		font-size: 12px;
+		opacity: 0.7;
+	}
+	.shot img {
+		display: block;
+		max-width: 100%;
+		max-height: 45vh;
+		border: 1px solid #1f3a20;
 	}
 	@media (max-width: 700px) {
 		.catalog,

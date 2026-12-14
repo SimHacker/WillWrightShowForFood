@@ -5,6 +5,7 @@
 # each other: Forth and its turtle, the light pen, the Ultimate Machine the pen switches off, the
 # hand tracker, the hand that switches it off, then the Turing machines.
 defaults:
+  picture: /pictures/pdp7-panel.jpg  # the PDP-7's nameplate and lights, until an entry has a picture of its own
   tags: { machine: pdp7 }
   runs: { machine: pdp7 }
   inputs:

@@ -9,7 +9,7 @@
 #   bash packages/cabinet/scripts/sparc-packs-upload.sh [FILE...]
 #
 # With no FILE, everything the page needs: the PROMs, NVRAMs and disks below, and every snapshot
-# sparcstation/catalog.yml names. A FILE is a path in the work directory (SPARC_WORK,
+# and picture sparcstation/catalog.yml names. A FILE is a path in the work directory (SPARC_WORK,
 # ~/GroundUp/git/sparcstation), such as snaps/news-workstation/self-4.zip; sparc-snap.mjs
 # publish and rebuild send the snapshots they made this way.
 set -euo pipefail
@@ -56,7 +56,10 @@ else
 	done < <(cd "$HERE/.." && node -e '
 		const { parse } = require("yaml");
 		const c = parse(require("fs").readFileSync("sparcstation/catalog.yml", "utf8"));
-		for (const e of c.entries) if (e.runs?.snapshot) console.log(e.runs.snapshot);')
+		for (const e of c.entries) {
+			if (e.runs?.snapshot) console.log(e.runs.snapshot);
+			if (e.picture?.startsWith("/packs/sparc/")) console.log(e.picture.slice(13).split("?")[0]);
+		}')
 fi
 
 remote() { gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="$1"; }

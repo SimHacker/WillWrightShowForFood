@@ -18,7 +18,8 @@
 // to DIR (default /tmp/sparc-snap/<name>/). It prints what the snapshot says it needs.
 //
 // install puts the machine snapshot in snaps/<system disk>/<ID>.zip, with its .sha1 sidecar,
-// the place a catalog entry's runs.snapshot names. It does not edit the catalog.
+// the place a catalog entry's runs.snapshot names, and the PICTURE.png in it, if it has one,
+// beside it as <ID>.png, which the catalog shows. It does not edit the catalog.
 //
 // publish puts a snapshot in the library and the cloud, a new one or a new version of one:
 // it checks the zip runs on the disks in the work directory (show, unless --no-check),
@@ -35,11 +36,13 @@
 // recipe that starts from one of them and saves a snapshot too, base first, then publishes what
 // they saved, each under its catalog entry. --all rebuilds every recipe that saves one. Probes,
 // which save nothing, run only when named, or all of them with --probes. --dry-run prints the
-// order and stops.
+// order and stops. A recipe's save writes each screen beside its zip; rebuild puts the entry's
+// main screen in the zip as PICTURE.png (the first of runs.desktop, else the first of runs.show,
+// else the console), so the catalog entry's picture is the screen it opens on.
 
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -152,7 +155,35 @@ function install(path, id, force = rest.includes("--force")) {
 	const sha = createHash("sha1").update(readFileSync(dest)).digest("hex");
 	writeFileSync(`${dest}.sha1`, `${sha}\n`);
 	console.log(`${dest}\n${sha}\nruns.snapshot: ${rel}`);
-	return { dest, rel, sha };
+	let picture = null;
+	if (zipNames(dest).includes("PICTURE.png")) {
+		const png = execFileSync("unzip", ["-p", dest, "PICTURE.png"], { maxBuffer: 1 << 26 });
+		picture = rel.replace(/\.zip$/, ".png");
+		writeFileSync(join(W, picture), png);
+		picture += `?${createHash("sha1").update(png).digest("hex").slice(0, 8)}`;
+	}
+	return { dest, rel, sha, picture };
+}
+
+/** The screen an entry opens on, from 0: the first of runs.desktop, else the first of runs.show, else the console. */
+function mainScreen(runs) {
+	const kinds = screensOf(runs);
+	const slot = (n) => (typeof n === "number" ? (n >= 1 && n <= kinds.length ? n - 1 : -1) : kinds.indexOf(n));
+	const desk = Array.isArray(runs.desktop) ? runs.desktop[0] : runs.desktop;
+	const show = Array.isArray(runs.show) ? runs.show.map(slot).filter((n) => n >= 0) : [];
+	const d = desk === undefined ? -1 : slot(desk);
+	return d >= 0 ? d : (show[0] ?? 0);
+}
+
+/** Puts the main screen of catalog entry `id`, as the recipe saved it beside `zip`, in the zip as PICTURE.png. */
+function addPicture(zip, id) {
+	const entry = parse(readFileSync(CATALOG, "utf8")).entries.find((e) => e.id === id);
+	const png = zip.replace(/\.zip$/, `.s${mainScreen(entry?.runs ?? {}) + 1}.png`);
+	if (!existsSync(png)) return console.log(`no picture for ${id}: no ${png}`);
+	const dir = mkdtempSync(join(tmpdir(), "sparc-picture-"));
+	copyFileSync(png, join(dir, "PICTURE.png"));
+	execFileSync("zip", ["-q", "-j", zip, join(dir, "PICTURE.png")]);
+	rmSync(dir, { recursive: true });
 }
 
 /** The snapshot zips in ~/Downloads, newest first. */
@@ -191,7 +222,7 @@ const screensOf = (runs) => (Array.isArray(runs.screens) ? runs.screens : [runs.
  * throws if it could not.
  * @returns {boolean} whether catalog.yml changed
  */
-function catalogEntry(id, rel, snap, write = true) {
+function catalogEntry(id, rel, snap, write = true, picture = null) {
 	const doc = parseDocument(readFileSync(CATALOG, "utf8"));
 	const seq = doc.get("entries");
 	const at = seq.items.findIndex((n) => n.get("id") === id);
@@ -203,11 +234,13 @@ function catalogEntry(id, rel, snap, write = true) {
 	if (at >= 0) {
 		const runs = seq.items[at].get("runs");
 		fits(runs.toJSON(), `entry ${id}`);
-		if (runs.get("snapshot") === rel) return false;
+		const url = picture && `/packs/sparc/${picture}`;
+		if (runs.get("snapshot") === rel && (!url || seq.items[at].get("picture") === url)) return false;
 		if (!write) return true;
 		runs.set("snapshot", rel);
+		if (url) seq.items[at].set("picture", url);
 		writeFileSync(CATALOG, catalogText(doc));
-		console.log(`catalog: ${id} now resumes ${rel}`);
+		console.log(`catalog: ${id} now resumes ${rel}${url ? `, pictured ${url}` : ""}`);
 		return true;
 	}
 	const fromId = opt("--from", snap.entry);
@@ -220,7 +253,7 @@ function catalogEntry(id, rel, snap, write = true) {
 	if (!title || !description) throw new Error(`${id} is not in the catalog; a new entry needs --title and --description (its path would be ${path}, its machine ${fromId}'s)`);
 	fits(from.runs, `entry ${fromId}`);
 	if (!write) return true;
-	const node = doc.createNode({ id, title, path, description, ...(from.guide ? { guide: from.guide } : {}), tags: from.tags, runs: { ...from.runs, snapshot: rel } });
+	const node = doc.createNode({ id, title, path, description, ...(from.guide ? { guide: from.guide } : {}), ...(picture ? { picture: `/packs/sparc/${picture}` } : {}), tags: from.tags, runs: { ...from.runs, snapshot: rel } });
 	for (const key of ["tags", "runs"]) node.get(key).flow = true;
 	seq.items.splice(fromAt + 1, 0, node);
 	writeFileSync(CATALOG, catalogText(doc));
@@ -257,9 +290,9 @@ function publish(zipArg, id) {
 	catalogEntry(id, `snaps/${basename(disksFor(snap)[3], ".hd")}/${id}.zip`, snap, false);
 	console.log(`publishing ${zip} as ${id}`);
 	if (!rest.includes("--no-check")) show(zip);
-	const { rel } = install(zip, id, true);
-	const changed = catalogEntry(id, rel, snap);
-	finishPublishing([rel], [id], changed);
+	const { rel, picture } = install(zip, id, true);
+	const changed = catalogEntry(id, rel, snap, true, picture);
+	finishPublishing([rel, ...(picture ? [picture.split("?")[0]] : [])], [id], changed);
 }
 
 /** Every recipe: its file, the snapshots it saves, and the one it starts from. */
@@ -324,10 +357,11 @@ async function rebuild(ids) {
 		execFileSync("node", [join(HERE, "sparc-recipe.mjs"), r.file, "--out", out, "--quiet"], { stdio: ["ignore", "inherit", "inherit"] });
 		for (const s of r.saves) {
 			const zip = join(out, `${s}.zip`);
-			const { rel } = install(zip, s, true);
-			rels.push(rel);
+			addPicture(zip, s);
+			const { rel, picture } = install(zip, s, true);
+			rels.push(rel, ...(picture ? [picture.split("?")[0]] : []));
 			try {
-				if (catalogEntry(s, rel, readSnap(zip))) changed.push(s);
+				if (catalogEntry(s, rel, readSnap(zip), true, picture)) changed.push(s);
 			} catch (e) {
 				console.log(`catalog: ${e.message}`);
 			}

@@ -5,6 +5,7 @@
 # halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js.
 # README.md says where the tapes and packs come from and where the packs are served.
 defaults:
+  picture: /pictures/ka10-panel.jpg  # the KA10's console, until an entry has a picture of its own
   tags: { machine: pdp10 }
   runs: { machine: pdp10, boot: its }
   inputs:

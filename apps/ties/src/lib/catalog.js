@@ -9,6 +9,7 @@ import { Catalog } from '@wwsff/catalog';
 import { appEntries } from '@wwsff/cabinet/disk-catalog';
 import disksYaml from '../../../../packages/cabinet/disks/apple2/DISKS.yml?raw';
 import appsYaml from '../../../../packages/cabinet/disks/apple2/APPS.yml?raw';
+import picturesYaml from '../../static/pictures/SOURCES.yml?raw';
 
 /** Where the catalog is served; an entry's URL is this plus its path. */
 export const CATALOG_BASE = '/machine/';
@@ -135,4 +136,11 @@ export function entryForApp(/** @type {string} */ id) {
 /** The entry that runs a PDP-7 program, by its id in cabinet-programs.js. */
 export function entryForProgram(/** @type {string} */ id) {
 	return catalog.entries.find((e) => e.runs?.machine === 'pdp7' && e.runs.program === id);
+}
+
+const pictureSources = /** @type {Record<string, { by?: string, licence?: string, source?: string }>} */ (loadYaml(picturesYaml) ?? {});
+/** Who took a machine's picture under /pictures/, and its licence, for its caption; null for a screen. @param {string} url */
+export function pictureCredit(url) {
+	const s = url.startsWith('/pictures/') ? pictureSources[url.slice(10).split('?')[0]] : undefined;
+	return s?.by ? { says: `Photo: ${s.by}, ${s.licence}`, source: s.source ?? '' } : null;
 }

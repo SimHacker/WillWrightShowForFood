@@ -7,7 +7,8 @@
 //   node scripts/sparc-recipe.mjs ops RECIPE.yml        the steps expanded, without running them
 //
 // Files go to DIR, /tmp/sparc-recipe/<recipe>/ unless --out says: <shot>.png (<shot>.s1.png,
-// .s2.png with two screens), <save>.zip, @<mark>.zip for a mark's checkpoint, and report.yml.
+// .s2.png with two screens), <save>.zip with each screen as it was saved, <save>.s1.png on,
+// @<mark>.zip for a mark's checkpoint, and report.yml.
 // A failed wait or check writes failed.png of every screen, the report, and exits 1.
 // --from-mark LABEL resumes DIR/@LABEL.zip and plays on from the step after that mark.
 // --max S stops a run that passes S emulated seconds (default 7200, none with --live).
@@ -208,9 +209,11 @@ async function shotOf(pm, prefix, name, screen, rect) {
 }
 const shot = (name, screen, rect) => shotOf(primary, "", name, screen, rect);
 
+/** The snapshot, and each screen as it was saved beside it, <name>.s1.png on: sparc-snap.mjs takes the entry's main one for its picture. */
 async function saveOf(pm, prefix, name) {
 	const file = join(out, `${prefix}${name}.zip`);
 	writeFileSync(file, await saveSun4cZip(pm.m, name, diskShas()));
+	pm.fbs.forEach((fb, i) => writeCardPng(join(out, `${prefix}${name}.s${i + 1}.png`), fb));
 	log(`saved ${file}`);
 }
 const save = (name) => saveOf(primary, "", name);

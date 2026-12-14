@@ -150,7 +150,7 @@ the other screen is still there in the rest, and nothing draws on it.
 | `shot: name` | Writes every screen as a PNG; `shot: { name, screen: 2, rect: [x, y, w, h] }` one screen, or a rectangle of it, a figure. |
 | `check: { screen, rect, hash }` | Fails unless the rectangle's pixels have that hash. Without a hash it passes, and the run prints the hash and lists it in the report under `learned`, to paste in. |
 | `mark: label` | Starts a lap of the report; `mark: { label, checkpoint: true }` also saves a snapshot there, to resume from. |
-| `save: name` | Saves a snapshot of the machine. |
+| `save: name` | Saves a snapshot of the machine, and each screen beside it as `name.s1.png` on. `sparc-snap.mjs rebuild` puts the entry's main screen in the zip as `PICTURE.png` and next to it as the catalog entry's `picture`. |
 | `say: text` | A caption: the runner prints it; the page will show it. |
 | `repeat: { times: N, steps: [...] }` | The steps N times, with `${n}` the pass, from 1. |
 | `name: argument` | A definition, from the recipe's `define` or an include's. |

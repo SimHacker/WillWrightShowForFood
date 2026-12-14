@@ -6,6 +6,9 @@
 
 export const DISK_IMAGE = /\.(dsk|do|po|nib|woz|2mg|hdv)$/i;
 
+/** The catalog picture of an app that has none of its own (apps/ties/static/pictures/SOURCES.yml). */
+export const APPLE2_PICTURE = "/pictures/apple2-badge.jpg";
+
 export interface AppDisk {
 	/** A DISKS.yml path. */
 	file: string;
@@ -40,6 +43,8 @@ export interface AppleApp {
 	title: string;
 	path: string;
 	description?: string;
+	/** An image of it, by URL: a screen of the program. Absent, the Apple ]['s badge. */
+	picture?: string;
 	order?: number;
 	/** A markdown guide, by its path from the repo root. */
 	guide?: string;
@@ -116,6 +121,7 @@ export function appEntries(catalog: { apps?: AppleApp[] }, disks: { disks?: { fi
 			tags: { machine: "apple2", ...app.tags },
 			runs: { machine: "apple2", app: app.id, ...(app.profile && { profile: app.profile }) },
 		};
+		entry.picture = app.picture ?? APPLE2_PICTURE;
 		if (app.description) entry.description = app.description;
 		if (typeof app.order === "number") entry.order = app.order;
 		if (typeof app.guide === "string") entry.guide = app.guide;

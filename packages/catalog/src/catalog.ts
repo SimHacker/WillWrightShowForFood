@@ -13,6 +13,8 @@
  *   order    where the entry or folder sits among its siblings: lowest first, then by title
  *   guide    a markdown file in the repo, shown with the entry: how to play, what it is
  *   intro    a sentence or two above the screen, read before anything else: what to do first
+ *   picture  an image of it, by URL: a snapshot's main screen, or for a machine that boots with
+ *            nothing on its screen yet, its logo or front panel (a catalog file's `defaults`)
  *   tags     facets, each a list of values: { machine: [apple2], year: ["1985"] }
  *   mixins   what a URL may add to the entry at run time (names, or a prefix ending in *)
  *   inputs   the values a URL may set, each with a type, a value path and a default
@@ -51,6 +53,8 @@ export interface Entry {
 	guide?: string;
 	/** Plain text above the screen, for what to do first. */
 	intro?: string;
+	/** An image of it, by URL. */
+	picture?: string;
 	/** What to boot: the machine and whatever its adapter reads. Absent: a container. */
 	runs?: Record<string, unknown>;
 	mixins: string[];
@@ -309,6 +313,8 @@ export class Catalog {
 		if (typeof raw.order === "number") entry.order = raw.order;
 		if (typeof raw.guide === "string" && raw.guide) entry.guide = raw.guide.replace(/^\/+/, "");
 		if (typeof raw.intro === "string" && raw.intro) entry.intro = raw.intro;
+		const picture = typeof raw.picture === "string" && raw.picture ? raw.picture : typeof defaults.picture === "string" ? defaults.picture : "";
+		if (picture) entry.picture = picture;
 		if (raw.enabled === false) entry.enabled = false;
 		if (source) entry.source = source;
 		this.#entries.push(entry);
