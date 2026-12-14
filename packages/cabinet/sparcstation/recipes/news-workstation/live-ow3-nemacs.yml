@@ -9,7 +9,7 @@ include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
 serve: [../../news-workstation, ../../../../../../PieMenus/NeWS/NeWS-1.1-installed/lib/NeWS]
 steps:
-  - shell: "sed -e 's#^    /curTrm /new EmacsTrm send def#& EmacsDict /DebugTrm curTrm put#' -e 's#16[#]7f and#dup 127 gt { exch PC_META or exch } if &#' /usr/local/lib/emacs/emacs.ps > /tmp/emacs.ps"
+  - shell: "sed -e 's#^    /curTrm /new EmacsTrm send def#& EmacsDict /DebugTrm curTrm put#' -e 's#16[#]7f and#dup 127 gt { exch PC_META or exch } if &#' -e 's#selectionrequest where #/&#' /usr/local/lib/emacs/emacs.ps > /tmp/emacs.ps"
   - shell: "mkdir -p /tmp/lite && cp /usr/openwin/share/etc/NeWS/lite/*.ps /tmp/lite/ && fetch piemenu.ps /tmp/lite/piemenu.ps && fetch Lite.ps.3.0"
   - shell: "(echo '{ /Lite 3 0 undefinepackage } stopped pop /LiteDir (/tmp/lite/) def'; cat /tmp/Lite.ps.3.0) > /tmp/Lite.ps"
   - shell: "(/usr/openwin/bin/psh /tmp/Lite.ps && cd && setenv PRESENTATION /tmp/emacs.ps && nemacs README.txt) >& /tmp/nemacs.out &"

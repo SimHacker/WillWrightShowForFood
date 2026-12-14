@@ -184,12 +184,15 @@ nemacs() {
 	# the frame is resumed first, and once mapped asks Emacs to draw all of it (FCPNT).
 	# sendascii takes Meta from the event's KeyState, which held /Meta on NeWS 1.1. OpenWindows 3's
 	# holds key codes and cannot be written, so Meta comes as a character code 128 more, as on
-	# X11/NeWS, and sendascii makes that bit PC_META instead of dropping it.
+	# X11/NeWS, and sendascii makes that bit PC_META instead of dropping it. stuff-selection asks
+	# "selectionrequest where" with no slash, which runs selectionrequest on the frame below the
+	# rank, and the request put /UnknownRequest in every key of the frame.
 	sed -e $'s|^\t/resume frameDsp send\t|\t/isResumed true def /resume frameDsp send\t|' \
 		-e $'s|^\t{ pause newprocessgroup /map super send } fork pop|\t{ pause newprocessgroup /map super send /sendfcpnt parentFrame send } fork pop|' \
 		-e 's|^        3 -1 roll 16#7f and$|        3 -1 roll dup 127 gt { exch PC_META or exch } if 16#7f and|' \
+		-e $'s|^\tselectionrequest where |\t/selectionrequest where |' \
 		"$G/PieMenus/NeWS/emacs.ps" > "$L/emacs.ps"
-	[ "$(grep -c -e '/isResumed true def /resume frameDsp send' -e '/map super send /sendfcpnt parentFrame send' -e 'dup 127 gt { exch PC_META or exch } if' "$L/emacs.ps")" -eq 3 ]
+	[ "$(grep -c -e '/isResumed true def /resume frameDsp send' -e '/map super send /sendfcpnt parentFrame send' -e 'dup 127 gt { exch PC_META or exch } if' -e '/selectionrequest where ' "$L/emacs.ps")" -eq 4 ]
 	pack "$L" "$T/emacs-lib.tar"
 	for d in maclib ps databases; do
 		$U rm "$SYS" "/usr/local/lib/emacs/$d" 2>/dev/null || true

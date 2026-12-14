@@ -37,7 +37,7 @@ currentshared true setshared
 /Lite 3000 dict dup begin
     % Packages load in a bare process, with nowhere to print, so each step is logged to
     % /tmp/Lite.log, and a failure also goes to the console.
-    /LiteState 4 dict def
+    /LiteState 8 dict def
     LiteState /Log { (/tmp/Lite.log) (w) file } stopped { null } if put
     /LiteSay { % string => -
 	LiteState /Log get dup null ne { dup 3 -1 roll writestring flushfile } { pop pop } ifelse
@@ -139,22 +139,79 @@ currentshared true setshared
     % can catch stdout from psh": the connection stays, and its windows' output comes back.
     /breakpoint where { pop } { /breakpoint { currentprocess suspendprocess } def } ifelse
 
-    % Lite's selections were OpenWindows 2's selcompat.ps, on its selection service; OpenWindows 3's
-    % is TNT's (selection.ps). Until selcompat is brought up to it (NEWS-HACKERS.md), these
-    % stand-ins let a lite program load and keep its own selections, by rank: nothing crosses to
-    % others. A selection's Holder is the canvas holding it, as selcompat.ps made it from the
-    % dict's Canvas (PSIBER's text asks "seldict XNeWS? /Holder /Canvas ifelse get").
+    % Lite's selections were OpenWindows 2's selcompat.ps, on its selection service. OpenWindows 3's
+    % is TNT's: a NeWS 1.1 selection, a dict of what it renders as (ContentsAscii) with the Canvas
+    % and SelectionHolder process holding it, goes into SelectionRegistry inside a LiteSelection,
+    % which answers requests from the dict and sends the holder NeWS 1.1's DeSelect when another
+    % program takes the rank. Xselection.ps joins the registry to X's PRIMARY (PrimarySelection)
+    % and CLIPBOARD (ShelfSelection). getselection of another program's selection is a dict of its
+    % ContentsAscii. selection.ps is not loaded yet when this package is, so the class is made at
+    % the first selection; until it can be, a lite program keeps its own selections by rank, and
+    % nothing crosses to others. A selection's Holder is the canvas holding it, as selcompat.ps
+    % made it from the dict's Canvas (PSIBER's text asks "seldict XNeWS? /Holder /Canvas ifelse
+    % get"). NeMACS's ClearMySelection writes into NeWS 1.1's Selections.
     /LiteSelections 4 dict def
-    /setselection where { pop } {
-	/setselection { % dict rank => -
-	    1 index /Canvas known not { 1 index /Canvas null put } if
-	    1 index /Holder known not { 1 index /Holder 1 index /Canvas get put } if
-	    LiteSelections 3 1 roll exch put
-	} def
-    } ifelse
-    /getselection where { pop } { /getselection { LiteSelections exch 2 copy known { get } { pop pop null } ifelse } def } ifelse	% rank => dict or null
-    /clearselection where { pop } { /clearselection { LiteSelections exch 2 copy known { undef } { pop pop } ifelse } def } ifelse	% rank => -
-    /selectionrequest where { pop } { /selectionrequest { pop pop null } def } ifelse	% request rank => null
+    /Selections where { pop } { /Selections 4 dict def } ifelse
+    /LiteSelectionClass { % - => class|null
+	LiteState /Selection known { LiteState /Selection get } {
+	    systemdict /ClassSelection known {
+		/LiteSelection ClassSelection [ /LiteDict ] classbegin
+		    /NewInit { % dict rank holder => -
+			/NewInit super send /LiteDict exch def
+		    } def
+		    /SingleRequest { % oldval key => newval
+			exch pop LiteDict 1 index known { LiteDict exch get } { pop /UnknownRequest } ifelse
+		    } def
+		    /CanRenderAs { % - => dict
+			LiteDict length dict dup begin LiteDict { pop null def } forall end
+		    } def
+		    /Deselect { % - => -
+			LiteDict /SelectionHolder get dup null ne {
+			    createevent begin
+				/Name /DeSelect def /Process exch def
+				/Canvas LiteDict /Canvas get def /Action Rank def
+			    currentdict end sendevent
+			} { pop } ifelse
+		    } def
+		classend exch pop
+		dup LiteState exch /Selection exch put
+	    } { null } ifelse
+	} ifelse
+    } def
+    /setselection { % dict rank => -
+	1 index /Canvas known not { 1 index /Canvas null put } if
+	1 index /Holder known not { 1 index /Holder 1 index /Canvas get put } if
+	1 index /SelectionHolder known not { 1 index /SelectionHolder currentprocess put } if
+	1 index /Rank 2 index put
+	LiteSelectionClass dup null eq { pop LiteSelections 3 1 roll exch put } {
+	    3 1 roll dup 3 1 roll 1 index /Holder get /new 6 -1 roll send	% rank sel
+	    /setselection SelectionRegistry send
+	} ifelse
+    } def
+    /getselection { % rank => dict|null
+	LiteSelectionClass null eq { LiteSelections exch 2 copy known { get } { pop pop null } ifelse } {
+	    /getselection SelectionRegistry send dup null ne {
+		dup /LiteDict known { /LiteDict get } {
+		    4 dict begin
+			/Canvas null def /Holder null def
+			/ContentsAscii dup /query 3 index send not { () } if def
+			/SelectionObjSize ContentsAscii length def
+			pop currentdict
+		    end
+		} ifelse
+	    } if
+	} ifelse
+    } def
+    /clearselection { % rank => -
+	LiteSelectionClass null eq { LiteSelections exch 2 copy known { undef } { pop pop } ifelse } {
+	    /clearselection SelectionRegistry send
+	} ifelse
+    } def
+    /selectionrequest { % request rank => dict|null
+	LiteSelectionClass null eq { pop pop null } {
+	    /getselection SelectionRegistry send dup null eq { exch pop } { /request exch send } ifelse
+	} ifelse
+    } def
     /selectionresponse where { pop } { /selectionresponse { pop pop } def } ifelse
     /selectionsinterests where { pop } { /selectionsinterests { pop pop [] } def } ifelse	% canvas dict => []
 

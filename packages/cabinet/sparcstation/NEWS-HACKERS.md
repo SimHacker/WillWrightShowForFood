@@ -178,9 +178,11 @@ tests the tracking.
   events and pause the way TNT's own tracking does. SoftTTY's `reshapefromuser` is the first
   caller. Begun: the package's `getanimated` holds `ClassFullScreenInterest` while it runs, as
   TNT's trackers do, so X does not take the button-up and `getclick` ends (PSIBER, below).
-- **Selections.** OpenWindows 2's `selcompat.ps` joined lite programs to the selection service.
-  Brought up to OpenWindows 3's `selection.ps`, and through `Xselection.ps` to X11's, NeMACS and
-  PSIBER cut and paste with xterm, FrameMaker and the TNT programs.
+- **Selections: done for NeMACS.** OpenWindows 2's `selcompat.ps` joined lite programs to the
+  selection service. The package puts a lite selection into OpenWindows 3's `SelectionRegistry`,
+  which `Xselection.ps` joins to X11's PRIMARY and CLIPBOARD, and NeMACS cuts and pastes with
+  xterm both ways (14 December 2026, below). PSIBER, FrameMaker and the TNT programs are not
+  tried.
 - **Keys and focus: begun.** `kbdcompat.ps` did the same for the keyboard. The package's
   `addkbdinterests` now makes a lite canvas a `KeyService` client that takes the focus on a
   click, and typing into PSIBER works (14 December 2026, below); function keys, Meta and the
@@ -232,10 +234,14 @@ so every lite program gets it:
   event's `TimeStamp` and `lasteventtime` give minutes, so the pie menus' Wocka feedback
   ("CurrentEvent /TimeStamp get WockaTime add") works, and `blockinputqueue` takes minutes.
   OpenWindows 3's own code is bound to the operators and still sees timevals.
-- **Selections.** `setselection`, `getselection`, `clearselection` and the request calls are
-  stand-ins that keep a program's own selections by rank; nothing crosses to other programs yet.
-  A selection's `Holder` is its canvas, as `selcompat.ps` made it (PSIBER's double-click asks
-  for it).
+- **Selections.** A NeWS 1.1 selection is a dictionary of what it renders as (`ContentsAscii`),
+  with the `Canvas` and the `SelectionHolder` process. The package's `setselection` puts it into
+  OpenWindows 3's `SelectionRegistry` inside a `LiteSelection`, a `ClassSelection` that answers
+  requests from the dictionary and sends the holder NeWS 1.1's `/DeSelect` when another program
+  takes the rank. `getselection` of another program's selection is a dictionary of its
+  `ContentsAscii`. `selection.ps` loads after the package, so the class is made at the first
+  selection, and until then a program keeps its own selections by rank. A selection's `Holder`
+  is its canvas, as `selcompat.ps` made it (PSIBER's double-click asks for it).
 - **The sweep.** `reshapefromuser` is `getclick`, then `getrect` to the next click, both in
   `getanimated` loops. Under X a click on the root starts a grab that takes the button-up, so
   `getclick` never ended. The package's `getanimated` activates `ClassFullScreenInterest`, TNT's
@@ -343,9 +349,15 @@ What it took:
   topmost canvas and its ancestors only, and there the topmost canvas is "Loading menus...".)
 - **`popmsg`.** OpenWindows 2's stays up until it is clicked, and "Loading menus..." stayed. The
   package's goes when the pointer leaves it too, as NeWS 1.1's did.
+- **Selections.** A region dragged out with the left button is the primary selection, and a
+  middle click pastes it into an xterm. Text selected in an xterm comes into Emacs with M-x
+  `stuff-primary-selection`. `emacs.ps`'s `stuff-selection` asked `selectionrequest where`
+  with no slash, which ran `selectionrequest` with the frame under the rank as the request, and
+  the answer put `/UnknownRequest` in every key of the frame; its input process died at the next
+  drag. `build.sh nemacs` adds the slash.
 
-To look at: selections with other programs are not tried. After the first menu, Emacs leaves a
-piece of the main pie's edge on the frame until the next full redraw.
+To look at: after the first menu, Emacs leaves a piece of the main pie's edge on the frame until
+the next full redraw, and the minibuffer's message can be drawn over the last one.
 
 ## psh, then and now
 
