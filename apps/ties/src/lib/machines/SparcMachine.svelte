@@ -27,6 +27,7 @@
 	 * another only gives it the keys.
 	 */
 	import { getAllContexts, untrack } from 'svelte';
+	import { version } from '$app/environment';
 	import { MemoryStore, packZip, unpackZip } from '@wwsff/cabinet';
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
 	import { hushWhenHidden } from '../hidden-hush.js';
@@ -278,10 +279,8 @@
 		u.hash = '';
 		return withRoom(u, netRoom).href;
 	});
-	/** The switch's script. Each build names it anew, so a tab of an older build has a switch of its own. */
-	const switchUrl = new URL('../sparc-switch.js', import.meta.url);
-	/** Another port on the fleet's switch. */
-	const switchPort = () => new SharedWorker(switchUrl, { type: 'module', name: fleet ? `fleet-${fleet}` : '' }).port;
+	/** Another port on the fleet's switch. Each build names its script anew, so a tab of an older build has a switch of its own. */
+	const switchPort = () => new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module', name: fleet ? `fleet-${fleet}` : '' }).port;
 	$effect(() => {
 		const follow = () => {
 			const room = new URLSearchParams(location.hash.slice(1)).get('room');
@@ -292,7 +291,7 @@
 	});
 	$effect(() => {
 		if (!roomAsked) return;
-		return startUplink({ room: roomAsked, port: switchPort(), fleet: `${fleet} ${switchUrl.href}`, onstate: (s) => (roomState = s) });
+		return startUplink({ room: roomAsked, port: switchPort(), fleet: `${fleet} ${version}`, onstate: (s) => (roomState = s) });
 	});
 	/** An entry made for several players over the network, which offers a room above the screen. */
 	const multiplayer = $derived(!!entry.tags?.multiplayer?.includes('network'));
