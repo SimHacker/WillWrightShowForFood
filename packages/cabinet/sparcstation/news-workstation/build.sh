@@ -177,7 +177,15 @@ nemacs() {
 		"$NEMACS"/databases/emacs.startup "$NEMACS"/databases/emacs.news "$NEMACS"/databases/emacs.tutorial; do
 		cp "$f" "$L/databases/"
 	done
-	cp "$G/PieMenus/NeWS/emacs.ps" "$L/emacs.ps"
+	# Emacs draws a frame before it is mapped. EmacsFrame /resume maps it (a forked process, whose
+	# paint clears it and asks Emacs for it again) before it sets isResumed, and poststring drops
+	# what a frame sends while it is not resumed. On OpenWindows 3 the paint can come first, or its
+	# damage reach Emacs before there is anything to repair, and "Frame 0: main" stayed blank. So
+	# the frame is resumed first, and once mapped asks Emacs to draw all of it (FCPNT).
+	sed -e $'s|^\t/resume frameDsp send\t|\t/isResumed true def /resume frameDsp send\t|' \
+		-e $'s|^\t{ pause newprocessgroup /map super send } fork pop|\t{ pause newprocessgroup /map super send /sendfcpnt parentFrame send } fork pop|' \
+		"$G/PieMenus/NeWS/emacs.ps" > "$L/emacs.ps"
+	[ "$(grep -c -e '/isResumed true def /resume frameDsp send' -e '/map super send /sendfcpnt parentFrame send' "$L/emacs.ps")" -eq 2 ]
 	pack "$L" "$T/emacs-lib.tar"
 	for d in maclib ps databases; do
 		$U rm "$SYS" "/usr/local/lib/emacs/$d" 2>/dev/null || true

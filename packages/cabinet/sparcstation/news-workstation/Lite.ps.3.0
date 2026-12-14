@@ -190,6 +190,19 @@ currentshared true setshared
     /clipcanvas { LiteClipPath //clipcanvas newpath } def
     /eoclipcanvas { LiteClipPath //eoclipcanvas newpath } def
 
+    % NeWS 1.1's classend added a class's instance variables to its superclasses' and checked
+    % nothing. OpenWindows 3's prints on the console for each one a superclass has too
+    % (TabEmacsWindow's BorderTop, StructItem's ItemRadius), each one with a writable string,
+    % array or dict for a default (EmacsTrm's dflFrameLabel), and a redefined class whose
+    % instance variables changed. So it is given none, and they go into InstanceVars after.
+    /classend { % - => classname newclass
+	currentdict /OldInsVars known { currentdict /OldInsVars undef } if
+	NewInsVars dup type /dicttype ne { pop 0 dict } if
+	/NewInsVars 0 dict def
+	//classend exec
+	3 -1 roll { 2 index /InstanceVars get 3 1 roll put } forall
+    } def
+
     % In NeWS 1.1 a connection a program opened back to the server, as PSIBER's dialog does
     % with "executive" and "_ReadyProcess", was let in and found everything the program had put
     % in systemdict. OpenWindows 3's listener takes a connection's first two tokens as an

@@ -114,11 +114,14 @@ controls, focus lines and a client that paints, and a `DefaultMenu` can be made
 
 ![A LiteWindow on OpenWindows 3](news-workstation-lite-ow3.png)
 
-The console warns, as lite loads, that a class's instance variable "may not be initialized to a
-writable version of a compound object". OpenWindows 3's `classend` shares an instance
-variable's initial array or dictionary among all instances, where OpenWindows 2 gave each its own
-copy. It only warns, but two lite windows can then share one list; those values belong in each
-class's `NewInit`.
+OpenWindows 3's `classend` prints on the console, for each class, the instance variables whose
+initial value is a writable array, string or dictionary ("may not be initialized to a writable
+version of a compound object"), those a superclass has too ("is duplicate instance variable"),
+and a redefined class whose instance variables changed. NeWS 1.1's checked none of these. Both
+put the initial value into each instance as it is, so a writable one is shared by every
+instance, and a subclass's value replaces its superclass's. The package's `classend` hands
+OpenWindows 3's an empty `NewInsVars` and puts the class's own into its `InstanceVars` after,
+with the same result and no messages.
 
 ### What the old programs still trip on
 
@@ -310,11 +313,16 @@ What it took:
   tab, paints in a `gsave` and ends `initclip clipcanvas`, which on OpenWindows 3 clipped the
   frame, and the client canvas inside it, to the tab: the first screen stayed and nothing drawn
   after it showed. The package's `clipcanvas` and `eoclipcanvas` do as 1.1's did.
+- **A frame's first repaint.** Emacs draws a new frame before it is mapped. `EmacsFrame`'s
+  `/resume` maps it, in a forked process whose paint clears it and asks Emacs for it again
+  (`FCDAM`), and only then sets `isResumed`; `poststring` drops what a frame sends while it is
+  not resumed. On OpenWindows 3 the paint could come first, or its damage reach Emacs before
+  there was anything to repair, and "Frame 0: main" stayed blank. `build.sh nemacs` installs
+  `emacs.ps` with the frame resumed first and, once mapped, asking Emacs to draw all of it
+  (`FCPNT`).
 
-To look at: "Frame 0: main", the driver's first 500 by 125 frame, shows its banner and then
-stays blank; whether it is the same under news11 is not checked. The console warns that
-`TabEmacsWindow`'s `BorderTop` is a duplicate instance variable. Function keys, Meta, the pie
-menu on the right button and selections with other programs are not tried.
+To look at: function keys, Meta, the pie menu on the right button and selections with other
+programs are not tried.
 
 ## psh, then and now
 
