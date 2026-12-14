@@ -154,6 +154,19 @@
 	const rows = $derived(Math.max(v?.machines.length ?? 0, v?.trunks.length ?? 0, 1));
 	const height = $derived(TOP + rows * ROW + 4);
 	const switchY = $derived(TOP + (rows * ROW) / 2 - 22);
+	/** The switch's box: as wide as its longer line, room name and all, and no narrower than 120. */
+	let switchW = $state(120);
+	const switchL = $derived(300 - switchW / 2);
+	const switchR = $derived(300 + switchW / 2);
+	/** @param {SVGGElement} g */
+	function fitSwitch(g) {
+		$effect(() => {
+			void v?.room;
+			void v?.player;
+			void v?.fleet;
+			switchW = Math.max(120, Math.ceil(g.getBBox().width) + 16);
+		});
+	}
 </script>
 
 {#if !v}
@@ -173,19 +186,21 @@
 		{/if}
 		{#each v.machines as m, i (m.address)}
 			{@const y = TOP + i * ROW}
-			<line class="wire" x1="196" y1={y + 17} x2="240" y2={switchY + 22} />
+			<line class="wire" x1="196" y1={y + 17} x2={switchL} y2={switchY + 22} />
 			<rect class={['box', { me: m.address === self }]} x="6" y={y} width="190" height="34" rx="4" />
 			<text x="14" y={y + 14}>{hostName(m.address)}{m.address === self ? ' (this one)' : ''}</text>
 			<text class="small" x="14" y={y + 28}>{m.address}{v.room ? `, ${roomAddress(m.address)}` : ''}</text>
 			{#if rate[m.address]}<text class="rate" x="218" y={y + 12} text-anchor="middle">{per(rate[m.address])}</text>{/if}
 		{/each}
-		<rect class="switch" x="240" y={switchY} width="120" height="44" rx="4" />
-		<text x="300" y={switchY + 18} text-anchor="middle">switch{v.fleet ? ` ${v.fleet.replace(/^fleet-/, '')}` : ''}</text>
-		<text class="small" x="300" y={switchY + 34} text-anchor="middle">{v.room ? `player${v.player} in ${v.room}` : 'no room'}</text>
+		<rect class="switch" x={switchL} y={switchY} width={switchW} height="44" rx="4" />
+		<g {@attach fitSwitch}>
+			<text x="300" y={switchY + 18} text-anchor="middle">switch{v.fleet ? ` ${v.fleet.replace(/^fleet-/, '')}` : ''}</text>
+			<text class="small" x="300" y={switchY + 34} text-anchor="middle">{v.room ? `player${v.player} in ${v.room}` : 'no room'}</text>
+		</g>
 		{#each v.trunks as t, j (t.player)}
 			{@const y = TOP + j * ROW}
 			{@const p = peerOf(t.player)}
-			<line class={['wire', { waiting: p?.channel.state !== 'open' }]} x1="360" y1={switchY + 22} x2="404" y2={y + 17} />
+			<line class={['wire', { waiting: p?.channel.state !== 'open' }]} x1={switchR} y1={switchY + 22} x2="404" y2={y + 17} />
 			<rect class="box" x="404" y={y} width="190" height="34" rx="4" />
 			<text x="412" y={y + 14}>player{t.player}</text>
 			<text class="small" x="412" y={y + 28}>{whereShort(p)}{p?.path?.rtt != null ? `, ${Math.round(p.path.rtt * 1000)} ms` : ''}</text>

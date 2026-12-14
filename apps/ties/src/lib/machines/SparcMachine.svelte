@@ -1060,7 +1060,10 @@
 				Connecting: {#each roomState.players.filter((p) => p.state !== 'open') as p, i (p.player)}{i ? ', ' : ''}<code>player{p.player}</code> ({p.state}){/each}.
 			{/if}
 		</p>
-		<p class="note">Invite: <a href={roomLink}>{roomLink}</a></p>
+		<p class="note">
+			Invite: <a href={roomLink} target="_blank" title="Opens it in a new tab, which joins the room as another player; send it to the others">{roomLink}</a>
+			<button type="button" title="Copy the link, to send it" onclick={() => navigator.clipboard?.writeText(roomLink)}>Copy</button>
+		</p>
 	{:else if roomAsked}
 		<p class="note">Joining the room <code>{roomAsked}</code>…</p>
 	{:else if netAddress}
