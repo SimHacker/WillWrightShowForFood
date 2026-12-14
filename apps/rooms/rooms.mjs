@@ -67,7 +67,9 @@ export function createRooms(o = {}) {
 					members = new Map();
 					rooms.set(m.room, members);
 				}
-				let n = 0;
+				// 0 is the player who started the room, `host` in their join, again when they come back;
+				// the others count from 1, so a player who joined is never taken for the host.
+				let n = m.host === true && !members.has(0) ? 0 : 1;
 				while (members.has(n)) n++;
 				if (n >= maxPlayers) return refuse('the room is full');
 				room = m.room;

@@ -306,7 +306,14 @@
 	let uplink = null;
 	$effect(() => {
 		if (!roomAsked) return;
-		const u = startUplink({ room: roomAsked, port: switchPort(), fleet: `${fleet} ${version}`, name: untrack(() => myName), onstate: (s) => (roomState = s) });
+		const u = startUplink({
+			room: roomAsked,
+			port: switchPort(),
+			fleet: `${fleet} ${version}`,
+			name: untrack(() => myName),
+			host: sessionStorage.getItem(`room-host:${roomAsked}`) === '1',
+			onstate: (s) => (roomState = s)
+		});
 		uplink = u;
 		return () => {
 			u();
@@ -1179,7 +1186,9 @@
 			{@render invite()}
 			<p class="note">
 				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}{/if}.
-				{#if guest}
+				{#if guest && !netPlayers.includes(0)}
+					This machine has no SimCity of its own, and <code>player0</code>, who started the room and has the game, is not in it: their SimCity adds this machine once they are back.
+				{:else if guest}
 					This machine has no SimCity of its own: the game's windows open on its screen when the SimCity of the player who started the room adds it.
 				{:else if netName !== 'm0'}
 					This is another machine of <code>player{netPlayer}</code>'s; the SimCity on <code>player{netPlayer}</code>'s first machine adds the other players.
@@ -1196,7 +1205,19 @@
 		{/if}
 		<p class="note">
 			<label title="What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser">
-				Your name <input bind:value={myName} maxlength="24" size="16" placeholder={`player${netPlayer}`} />
+				Your name <input
+					bind:value={myName}
+					name="player-name"
+					type="text"
+					maxlength="24"
+					size="16"
+					placeholder={`player${netPlayer}`}
+					autocomplete="off"
+					data-1p-ignore
+					data-lpignore="true"
+					data-bwignore
+					data-form-type="other"
+				/>
 			</label>
 		</p>
 	</div>

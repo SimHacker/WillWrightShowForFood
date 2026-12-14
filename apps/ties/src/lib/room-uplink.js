@@ -75,7 +75,7 @@ export function placeOf(me, p, mine, path) {
 /**
  * `fleet` names the switch, its build as well as its name: a tab left open from an older build has
  * a switch of its own, and an uplink keyed by the name alone would wait on its lock for good.
- * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, onstate?: (s: RoomState) => void }} o
+ * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, host?: boolean, onstate?: (s: RoomState) => void }} o
  * @returns {(() => void) & { rename: (name: string) => void }} stops it; `rename` tells the others a new name
  *
  * @typedef {{ room: string, player: number, players: { player: number, name: string, state: string }[], server: string, error: string }} RoomState
@@ -332,7 +332,7 @@ export function startUplink(o) {
 		ws.onopen = () => {
 			retry = 1000;
 			st.error = '';
-			ws?.send(JSON.stringify({ type: 'join', room: o.room }));
+			ws?.send(JSON.stringify({ type: 'join', room: o.room, host: !!o.host }));
 		};
 		ws.onmessage = (e) => {
 			const m = JSON.parse(String(e.data));

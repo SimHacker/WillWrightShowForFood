@@ -470,6 +470,12 @@ Tested 14 December 2026 headless
 player1:0` on ttyb, and SimCity's windows opened on player 1's screen. A `join player7:0` for no
 machine left SimCity answering.
 
+**Player 0 is the host.** The room server gives 0 to the tab that started the room, which says
+`host` in its join (its session keeps `room-host:<room>`), and again when it comes back after a
+reload. Everyone else counts from 1. Before, the lowest free number went to whoever came next,
+so a guest could become `player0` while the host's tab was away, and the page took a machine
+with no SimCity for the game's. A guest whose room has no `player0` says the host is away.
+
 **Names.** Each player types a name under the invite ("Your name", up to 24 printable
 characters, kept in the browser's `room-name`). The fleet's switch keeps it and gives it to the
 tab holding the uplink, which sends it to the other players in the room's `about` message, again

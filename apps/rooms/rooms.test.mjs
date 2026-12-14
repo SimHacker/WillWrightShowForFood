@@ -8,11 +8,11 @@ function client(rooms) {
 	return { got, ...c, last: () => got[got.length - 1] };
 }
 
-test('rooms: numbers in join order, the host 0; joins, signals and leaves reach the others', () => {
+test('rooms: the host 0, the others from 1; joins, signals and leaves reach the others', () => {
 	const rooms = createRooms();
 	const a = client(rooms);
 	const b = client(rooms);
-	a.message({ type: 'join', room: 'magere-brug-k3x9' });
+	a.message({ type: 'join', room: 'magere-brug-k3x9', host: true });
 	assert.equal(a.last().type, 'welcome');
 	assert.equal(a.last().player, 0);
 	b.message({ type: 'join', room: 'magere-brug-k3x9' });
@@ -24,8 +24,11 @@ test('rooms: numbers in join order, the host 0; joins, signals and leaves reach 
 	assert.deepEqual(b.last(), { type: 'left', player: 0 });
 	const c = client(rooms);
 	c.message({ type: 'join', room: 'magere-brug-k3x9' });
-	assert.equal(c.last().player, 0, 'the lowest free number');
-	assert.deepEqual(rooms.stats().players, 2);
+	assert.equal(c.last().player, 2, 'a player who joined never gets the host\'s 0');
+	const back = client(rooms);
+	back.message({ type: 'join', room: 'magere-brug-k3x9', host: true });
+	assert.equal(back.last().player, 0, 'the host comes back as 0');
+	assert.deepEqual(rooms.stats().players, 3);
 });
 
 test('rooms: bad names, unknown players and floods are refused', () => {
