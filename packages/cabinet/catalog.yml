@@ -52,6 +52,7 @@ folders:
   - { path: people/will-wright, title: "Will Wright", query: { tags: { by: will-wright } } }
   - { path: people/sun, title: "Sun Microsystems", query: { tags: { by: sun } } }
   - { path: people/mit, title: "MIT", query: { tags: { by: mit } } }
+  - { path: people/mitch-bradley, title: "Mitch Bradley", query: { tags: { by: mitch-bradley } }, description: "Forthmacs, Sun's OpenBoot, which became Open Firmware (IEEE 1275), and this cabinet's PDP-7 Forth." }
   - { path: people/crowther-woods, title: "Will Crowther and Don Woods", query: { tags: { by: crowther-woods } } }
   - { path: decades, title: Decades, order: 10, description: "When they were made: the year a program came out, or a machine's system." }
   - { path: decades/1960s, title: "1960s", order: 1, query: { tags: { year: ["1960", "1961", "1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969"] } } }
