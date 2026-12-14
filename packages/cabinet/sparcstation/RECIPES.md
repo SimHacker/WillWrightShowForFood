@@ -40,8 +40,10 @@ node scripts/sparc-snap.mjs publish latest my-snapshot --title "SPARCstation Sun
 node scripts/sparc-snap.mjs publish ~/Downloads/self-4.zip self-4   # a new version of an entry's snapshot
 ```
 
-`rebuild ID` plays the recipe that saves ID and every recipe that starts from what it saves,
-base first, installs each snapshot in the work directory's `snaps/<system disk>/`, points its
+`rebuild ID` plays the recipe that saves ID and every recipe that starts from what it saves
+and saves a snapshot too, base first. Probes save nothing, so they run only when named
+(`rebuild probe-ow3-nemacs`), or all of them with `--probes`; `--dry-run` prints the order
+and stops. It installs each snapshot in the work directory's `snaps/<system disk>/`, points its
 catalog entry at it, and uploads it to the live site's packs (`sparc-packs-upload.sh`, which
 sends only what changed). `publish ZIP ID` does the same for a zip from anywhere, such as a
 snapshot made by hand on the page and saved with Save + Download; `latest` is the newest

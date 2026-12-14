@@ -141,8 +141,8 @@ here.
   `simcity-x11`, `cam`, `nemacs`, `news11`, `psiber`, `openwin-olwm` and the rest, each starting
   its program from the right directory with the right environment. `simcity-sound` starts SimCity
   for X11's sound server alone, on the display of a player whose windows another machine's
-  SimCity opens. `nemacs` runs NeMACS in a jet
-  under OpenWindows 3, where its NeWS 1.1 driver cannot load.
+  SimCity opens. `nemacs` runs NeMACS in its own
+  NeWS windows, under OpenWindows 3 through the Lite package (NEWS-HACKERS.md).
 - **`date`**: SunOS 4's `date` takes the tens digit of `%y` from the years since 1900, so 2026
   comes out as `<6`. The wrapper in `/usr/local/bin` gives two digits; HyperLook's clock reads it.
 - **`README.txt`** in `/` and `~don`: how to start each window system and each program.
@@ -247,6 +247,6 @@ of two and then the second, starts the game on both.
 
 ## Not changed, known
 
-- `emacs.ps`, NeMACS's NeWS driver, is NeWS 1.1 only; under OpenWindows 3 NeMACS runs in a jet.
-  Don's TNT driver, `PieMenus/NeWS/tntmacs.ps`, is unfinished.
+- `emacs.ps`, NeMACS's NeWS driver, is NeWS 1.1's; on OpenWindows 3 it runs through the Lite
+  package. Don's TNT driver, `PieMenus/NeWS/tntmacs.ps`, is unfinished.
 - NeWS 1.1's log says `mimsy: unknown host` at startup, from Don's 1989 `lib/user.ps`.

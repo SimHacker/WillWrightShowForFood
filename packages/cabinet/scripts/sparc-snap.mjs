@@ -6,7 +6,7 @@
 //   node scripts/sparc-snap.mjs install ZIP ID [--force]
 //   node scripts/sparc-snap.mjs publish ZIP|latest ID [--title T --description D] [--from ENTRY] [--path P]
 //                                  [--no-check] [--no-upload] [--deploy]
-//   node scripts/sparc-snap.mjs rebuild ID... | --all [--no-upload] [--deploy]
+//   node scripts/sparc-snap.mjs rebuild ID... | --all [--probes] [--dry-run] [--no-upload] [--deploy]
 //
 // ZIP is a download from the page's Snapshots panel (Save + Download, or Download), or a snapshot
 // sparc-prom.mjs --save wrote: the same files either way, the page's SNAPSHOT.yml with the name,
@@ -32,8 +32,10 @@
 // the site is built from: --deploy commits catalog.yml, pushes, and deploys hyperties.
 //
 // rebuild plays the recipes (sparcstation/RECIPES.md) that save the snapshots named, and every
-// recipe that starts from one of them, base first, then publishes what they saved, each under
-// its catalog entry. --all rebuilds every recipe.
+// recipe that starts from one of them and saves a snapshot too, base first, then publishes what
+// they saved, each under its catalog entry. --all rebuilds every recipe that saves one. Probes,
+// which save nothing, run only when named, or all of them with --probes. --dry-run prints the
+// order and stops.
 
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -286,7 +288,9 @@ async function rebuild(ids) {
 	RECIPE_LIB = await import("../dist/sparc/recipe.js");
 	const all = recipes();
 	const makes = (r) => r.saves.map((s) => `snaps/${r.disk}/${s}.zip`);
-	const want = new Set(rest.includes("--all") ? all : []);
+	const probes = rest.includes("--probes");
+	const kept = (r) => probes || r.saves.length > 0;
+	const want = new Set(rest.includes("--all") ? all.filter(kept) : []);
 	for (const id of ids) {
 		const r = all.find((x) => x.saves.includes(id) || x.name === id);
 		if (!r) throw new Error(`no recipe saves ${id}`);
@@ -295,7 +299,7 @@ async function rebuild(ids) {
 	for (let grew = true; grew; ) {
 		grew = false;
 		for (const r of all) {
-			if (want.has(r) || !r.base) continue;
+			if (want.has(r) || !r.base || !kept(r)) continue;
 			if ([...want].some((w) => makes(w).includes(r.base))) {
 				want.add(r);
 				grew = true;
@@ -311,6 +315,7 @@ async function rebuild(ids) {
 	};
 	for (const r of want) visit(r);
 	console.log(`rebuilding ${order.map((r) => r.name).join(", ")}`);
+	if (rest.includes("--dry-run")) return;
 	const rels = [];
 	const changed = [];
 	for (const r of order) {
@@ -342,7 +347,7 @@ try {
 		process.stderr.write(
 			"usage: sparc-snap.mjs latest | show ZIP [--out DIR] [--seconds S] [--hd PATH] [--hd1 PATH] | install ZIP ID [--force]\n" +
 				"       | publish ZIP|latest ID [--title T --description D] [--from ENTRY] [--path P] [--no-check] [--no-upload] [--deploy]\n" +
-				"       | rebuild ID... | --all [--no-upload] [--deploy]\n",
+				"       | rebuild ID... | --all [--probes] [--dry-run] [--no-upload] [--deploy]\n",
 		);
 		process.exit(2);
 	}

@@ -1,0 +1,31 @@
+recipe: probe-ow3-nemacs-dev
+about: >
+  probe-ow3-nemacs with Lite.ps.3.0 and bin/nemacs as they are in the repo, not on the disk: the
+  router serves news-workstation/ (serve:), the jet fetches them, loads the package from /tmp and
+  runs that nemacs. A change to either is tried in seconds, with no build.sh, no finish and no
+  snapshots made; once it works, build.sh lite or nemacs puts it on the disk. A change to the
+  driver (TrmPS) is built on the machine instead, by make-nemacs.sh.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+serve: ../../news-workstation
+steps:
+  - shell: "(fetch Lite.ps.3.0 && fetch bin/nemacs /tmp/nemacs && /usr/openwin/bin/psh /tmp/Lite.ps.3.0 && cd && sh /tmp/nemacs README.txt) >& /tmp/nemacs.out &"
+    note: the jet runs csh; the driver's findpackage finds the package already defined, from /tmp
+  - wait: 190
+    note: 'the package loads, then emacs.ps; "Frame 0: main" and "Frame 1: README.txt" map'
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - shot: nemacs
+  - click: [280, 220]
+    note: into Frame 1's text
+  - wait: 3
+  - type: "NeMACS on OpenWindows 3.\r"
+    note: inserted at point, at the top of the buffer
+  - wait: 20
+  - shot: typed
+  - click: [338, 506]
+    note: the focus back to the shell jet, below Frame 1
+  - wait: 3
+  - shell: "(echo NEMACS-OUT; cat /tmp/nemacs.out; echo LITE-LOG; cat /tmp/Lite.log; echo NEMACS-END) >& /dev/ttya"
+  - wait: { console: NEMACS-END, within: 60 }
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - shot: dump

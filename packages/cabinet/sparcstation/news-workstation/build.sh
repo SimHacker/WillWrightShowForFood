@@ -20,8 +20,9 @@
 #                      Mosaic from Tenox's image, and the NeWS eyes
 #   build.sh news11    onto the system work image again: what NeWS 1.1 loads from ~/.NeWS,
 #                      PSIBER and the tab windows, and the news11 and psiber launchers
-#   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases, and
-#                      emacs.ps
+#   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases,
+#                      emacs.ps, and the NeWS driver's source, which machine.sh
+#                      'sh /usr/local/src/nemacs/make-nemacs.sh' builds into the binary
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
 #   build.sh simmulti  onto the system work image again: SimCity for X11 opening more displays
 #   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
@@ -183,6 +184,17 @@ nemacs() {
 	done
 	$U rm "$SYS" /usr/local/lib/emacs/emacs.ps 2>/dev/null || true
 	install_tar "$SYS" "$T/emacs-lib.tar" /usr/local/lib/emacs 0 10
+	# The binary's library path (Dfl_EPATH, from the machine's config.o) is
+	# /usr/local/lib/emacs/emacs/maclib and so on, one level down from where the Makefile installs.
+	$U rm "$SYS" /usr/local/lib/emacs/emacs 2>/dev/null || true
+	$U ln "$SYS" . /usr/local/lib/emacs/emacs
+	# The NeWS driver as it is in the NeMACS repo (ps_lite, which OpenWindows 3 needs), for
+	# make-nemacs.sh to build into /usr/local/bin/emacs on the machine.
+	$U mkdir "$SYS" /usr/local/src/nemacs 2>/dev/null || true
+	for f in TrmPS.cps TrmPS.c; do
+		$U put "$SYS" "$NEMACS/src/D.term/$f" /usr/local/src/nemacs/$f --gid 10 --mode 644
+	done
+	$U put "$SYS" "$HERE/make-nemacs.sh" /usr/local/src/nemacs/make-nemacs.sh --gid 10 --mode 755
 	$U check "$SYS"
 }
 
@@ -514,10 +526,15 @@ lite() {
 		-e 's|/setrange self send|/setrange currentdict send|' "$T/liteitem.ps" > "$T/liteitem.lite.ps"
 	[ "$(grep -c 'currentdict send' "$T/liteitem.lite.ps")" -ge 2 ]
 	$U put "$SYS" "$T/liteitem.lite.ps" $N/lite/liteitem.ps --gid 10 --mode 444
+	# sendtimeoutevent reads the event's TimeStamp by name, an OpenWindows 3 timeval; through
+	# get, the package gives it minutes.
 	$U get "$SYS" /home/framemaker/NeWS/util.ps "$T/util.ps"
 	sed -e '/^\/nullprocess/d' -e '/^\/nullevent/d' \
-		-e 's/100 {0 reallysleep} timefor .5 add cvi 256.0 div 256.0 div 5.0 mul/0.0001/' "$T/util.ps" > "$T/util.lite.ps"
+		-e 's/100 {0 reallysleep} timefor .5 add cvi 256.0 div 256.0 div 5.0 mul/0.0001/' \
+		-e 's/^\([[:space:]]*\)TimeStamp dup 0 eq {pop currenttime} if add/\1currentdict \/TimeStamp get dup 0 eq {pop currenttime} if add/' \
+		"$T/util.ps" > "$T/util.lite.ps"
 	! grep -q '^/nullprocess\|reallysleep} timefor' "$T/util.lite.ps"
+	grep -q 'currentdict /TimeStamp get dup 0 eq' "$T/util.lite.ps"
 	$U put "$SYS" "$T/util.lite.ps" $N/lite/util.ps --gid 10 --mode 444
 	# OpenWindows 2's compat.ps, from /usr/openwin2, up to /set (Lite.ps.3.0 says why).
 	$U get "$SYS" /usr/openwin2/share/etc/NeWS/compat.ps "$T/compat.ps"

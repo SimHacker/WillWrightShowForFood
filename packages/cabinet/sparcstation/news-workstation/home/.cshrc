@@ -15,8 +15,10 @@ setenv MANPATH /usr/man:/usr/openwin/share/man:/usr/NeWS/man:$HLHOME/man
 if ( $?prompt ) then
 	set history=32
 	# What the servers print goes to the screen, to ~/openwin.log or ~/news11.log, and to ttya,
-	# which the page shows as Serial port A.
-	alias openwin '/usr/openwin/bin/openwin \!* |& tee ~/openwin.log /dev/ttya'
+	# which the page shows as Serial port A. With no magic cookie (-noauth), the server lets in
+	# NeWS 1.1 clients, whose libcps sends none (NeMACS): with one, it takes a client's first two
+	# tokens for it. .xinitrc's xhost + lets every host in anyway.
+	alias openwin '/usr/openwin/bin/openwin -noauth \!* |& tee ~/openwin.log /dev/ttya'
 endif
 # Where clients connect, set here so every program is told: X clients to DISPLAY, the server on
 # this machine; NeWS clients (psh, NeMACS, HyperLook, PSIBER) to NEWSSERVER,

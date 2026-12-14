@@ -28,6 +28,42 @@ steps:
     note: Return sends the line to the Deck's debugged process (Spike), whose stack then shows 7 (cyber) 1 2 3
   - wait: 20
   - shot: typed
+  - point: [600, 300]
+  - press: right
+  - wait: 0.15
+  - point: [660, 240]
+  - wait: 0.15
+  - release: right
+    note: mouse-ahead into Framebuffer, up and right, before the menu maps; the pie's Wocka feedback fills the slice on the overlay, waiting from the event's TimeStamp, then the frame buffer is pushed
+  - wait: 5
+  - shot: wocka
+  - point: [600, 300]
+    note: the Deck's empty background
+  - press: right
+  - wait: 3
+  - shot: pie
+    note: the Deck's background pie menu
+  - point: [600, 220]
+  - wait: 2
+  - shot: slice
+    note: the slice above the centre highlighted
+  - release: right
+  - wait: 5
+  - shot: chosen
+  - point: [600, 190]
+    note: above the Pallets submenu's centre, its Window slice
+  - click: right
+    note: Window pushes the window pallet, a dict
+  - wait: 5
+  - shot: pallet
+  - click: [237, 563]
+    note: the 7 on the stack, selected
+  - wait: 3
+  - shot: selected
+  - click: { at: [237, 440], twice: true }
+    note: a double-click on the 3 (DoubleClickTime, in minutes) executes it
+  - wait: 3
+  - shot: executed
   - click: [500, 60]
     note: the focus back to the top jet, for the dump
   - wait: 3

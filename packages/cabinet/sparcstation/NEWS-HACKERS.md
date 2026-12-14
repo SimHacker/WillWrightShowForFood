@@ -47,8 +47,8 @@ thrown away, and only the binary reaches the published disk.
 | FrameMaker 2.1.1 for OPEN LOOK, the NeWS version | OpenWindows 3, TNT 3.0 | runs. Stan Switzer wrote most of it; it is the TNT showcase, with full keyboard navigation TNT 2.0 lacked |
 | Altsys Virtuoso 1.0 | OpenWindows 3 | runs |
 | TNT pie menus and tab windows 3.0.2, `owm.ps`, `vwm.ps` (rooms and the Virtual Universe) | OpenWindows 3 | run, with fixes below |
-| PSIBER, the CyberSpace Deck (`litecyber.ps`, March 1990) | NeWS 1.1 | loads and paints its deck in color on the cgthree; tracking is still to try by hand |
-| NeMACS, UniPress Emacs 2.20 with Don's `emacs.ps` | NeWS 1.1 | opens its own windows. Under OpenWindows 3 it runs in a jet as a terminal editor, for now |
+| PSIBER, the CyberSpace Deck (`litecyber.ps`, March 1990) | NeWS 1.1 | runs under news11, and on OpenWindows 3 through the Lite package, with pie menus and typing |
+| NeMACS, UniPress Emacs 2.20 with Don's `emacs.ps` | NeWS 1.1 | opens its own windows under news11, and on OpenWindows 3 through the Lite package |
 | GoodNeWS 1.2 | NeWS 1.1 | installed, C parts rebuilt for SPARC; does not run yet |
 | HyperNeWS 1.4, PdB 2.1.1 | OpenWindows 2 | installed, not tried |
 | X11: Multi Player SimCity 2.17, Self 4.0, Netscape 1.0 and 4.61, Mosaic 2.7b4, xcalc | OpenWindows 3 | run, under owm or olwm |
@@ -156,10 +156,8 @@ Found by loading them unchanged
   `PRESENTATION`, is `{ (file) run } errored 0 1 ifelse`, and OpenWindows 3 has no `errored`, so
   it failed before `emacs.ps` was read, and Emacs printed nothing more than its banner. NeMACS
   now sends `ps_lite` first, the prelude above as a `cdef` in `TrmPS.cps`, which does nothing on
-  NeWS 1.1 and OpenWindows 2 (they have `LiteWindow`); it is rebuilt on the machine with `make
-  temacs` and `make installem` in `/src/NeMACS/src`. Emacs still prints only its banner on
-  OpenWindows 3, so something before or in `ps_lite` still waits (to find: the connection
-  itself, or the 1.1 `libcps`'s encoded tokens, which OpenWindows 3 may read differently).
+  NeWS 1.1 and OpenWindows 2 (they have `LiteWindow`). That and the rest are in "NeMACS on
+  OpenWindows 3" below.
 
 Also for the package: Don's lite pie menus (`PieMenus/NeWS/piemenu.ps`, which PSIBER loads) and
 `tabwin.ps`'s `TabWindow`, which `emacs.ps` uses when they are there (`systemdict /PieMenu
@@ -207,9 +205,11 @@ Then the programs: NeMACS's `emacs.ps` (and NeMACS can be patched and rebuilt to
 Deck's rectangle is swept out, and the CyberSpace Deck comes up with its Stack and text. A line
 typed there ("3 4 add (cyber) 1 2 3", Return) runs in the Deck's debugged process, Spike, and
 its stack shows as 7, (cyber), 1, 2 and 3 above the process
-([probe-ow3-psiber.yml](recipes/news-workstation/probe-ow3-psiber.yml)). Pie menus, function
-keys and Meta are not tried yet. What it took, all in the package or `build.sh lite`, so every
-lite program gets it:
+([probe-ow3-psiber.yml](recipes/news-workstation/probe-ow3-psiber.yml)). The pie menus pop
+up, take mouse-ahead with Wocka feedback and choose, and a double-click in the text selects and
+executes ([probe-ow3-psiber-dev.yml](recipes/news-workstation/probe-ow3-psiber-dev.yml)).
+Function keys and Meta are not tried yet. What it took, all in the package or `build.sh lite`,
+so every lite program gets it:
 
 - **`self` in `/new`.** Lite's `/new` methods do `/new super send begin ... /x self send`, where
   in NeWS 1.1 `self` is the new instance. OpenWindows 3's `send` keeps it the class.
@@ -225,11 +225,14 @@ lite program gets it:
 - **Time.** NeWS 1.1's `currenttime` was minutes, added to and compared as a number.
   OpenWindows 3's is a timeval, `[seconds microseconds]`. In the package `currenttime` is minutes
   since Lite loaded; `sleep` takes minutes, and `def` and `put` of a `TimeStamp` in an event turn
-  minutes into a timeval, since an OpenWindows 3 event refuses a number there. A received
-  event's `TimeStamp` is still a timeval, so the pie menus' Wocka feedback, which adds to one,
-  will fail.
+  minutes into a timeval, since an OpenWindows 3 event refuses a number there. `get` of an
+  event's `TimeStamp` and `lasteventtime` give minutes, so the pie menus' Wocka feedback
+  ("CurrentEvent /TimeStamp get WockaTime add") works, and `blockinputqueue` takes minutes.
+  OpenWindows 3's own code is bound to the operators and still sees timevals.
 - **Selections.** `setselection`, `getselection`, `clearselection` and the request calls are
   stand-ins that keep a program's own selections by rank; nothing crosses to other programs yet.
+  A selection's `Holder` is its canvas, as `selcompat.ps` made it (PSIBER's double-click asks
+  for it).
 - **The sweep.** `reshapefromuser` is `getclick`, then `getrect` to the next click, both in
   `getanimated` loops. Under X a click on the root starts a grab that takes the button-up, so
   `getclick` never ended. The package's `getanimated` activates `ClassFullScreenInterest`, TNT's
@@ -265,6 +268,53 @@ lite program gets it:
 [probe-ow3-psiber-dev.yml](recipes/news-workstation/probe-ow3-psiber-dev.yml) tries the repo's
 `Lite.ps.3.0` and `bin/psiber` without a disk change, in 5 s (RECIPES.md, "Files from the
 repo").
+
+### NeMACS on OpenWindows 3 (14 December 2026)
+
+`nemacs README.txt`, or the root pie's NeMACS, runs Emacs as a NeWS client of OpenWindows 3. The
+driver begins the package, `emacs.ps` makes its frames, and `NeWS.ml` opens the file in "Frame
+1: README.txt" beside "Frame 0: main". A click in the text moves point there, and typing goes
+into the buffer, its mode line marked modified
+([probe-ow3-nemacs.yml](recipes/news-workstation/probe-ow3-nemacs.yml); the `-dev` probe tries
+the repo's `Lite.ps.3.0` and `bin/nemacs` in 5 s):
+
+![NeMACS on OpenWindows 3: README.txt with a typed line](news-workstation-nemacs-ow3.png)
+
+What it took:
+
+- **No magic cookie.** With openwin's cookie the listener reads a client's first two tokens as
+  its authorization, and NeWS 1.1's `libcps` sends none, so the driver's first requests were
+  eaten and Emacs printed only its banner. `.cshrc`'s `openwin` and `openwin-olwm` start the
+  server with `-noauth`, Sun's way for older clients; `.xinitrc`'s `xhost +` already let every
+  host in. NeMACS needs no OpenWindows 3 `libcps`: the wire protocol is the same.
+- **The driver, rebuilt.** The binary on the disk predated `ps_lite`. `build.sh nemacs` puts the
+  NeMACS repo's `TrmPS.cps` and `TrmPS.c` and
+  [make-nemacs.sh](news-workstation/make-nemacs.sh) on the system disk, and `machine.sh 'sh
+  /usr/local/src/nemacs/make-nemacs.sh'` makes the driver and `temacs` again in `/src/NeMACS`
+  and installs `/usr/local/bin/emacs`.
+- **The library path.** The binary looks for `/usr/local/lib/emacs/emacs/maclib` and so on, one
+  level below where the library is installed, so it found no `NeWS.ml` and typed the driver's
+  sequences into the buffer ("300z"). `build.sh nemacs` links `/usr/local/lib/emacs/emacs` to
+  `.`.
+- **`self`.** NeWS 1.1's is the topmost object on the dictionary stack; OpenWindows 3's operator
+  is the object sent to. `EmacsFrame`'s `/new` does `/new super send begin` and stores `self`,
+  the new frame, in its terminal's table, where OpenWindows 3 stored the class, and the frames'
+  timers then sent to the class. The package defines `self` as OpenWindows 3's own `class.ps`
+  does for a server without the operator.
+- **`IsFixedPitch`.** `SetFrameFont` asks for a NeWS 1.1 font's `IsFixedPitch` unless `version`
+  is (2.0); an OpenWindows 3 font has `isFixedPitch`. The package's `get` gives that.
+- **The bitwise operators** took reals, as `idiv` and `mod` did (`encode16` on a frame's size).
+- **`clipcanvas`.** NeWS 1.1's consumed the path (`sh_clipcanvas` ends with `cs_newpath`), and
+  a path of a single current point made no clip; OpenWindows 3's keeps the path, which is why
+  TNT writes `damagepath clipcanvas newpath`. `setframelabel` does `rectpath clipcanvas` on the
+  tab, paints in a `gsave` and ends `initclip clipcanvas`, which on OpenWindows 3 clipped the
+  frame, and the client canvas inside it, to the tab: the first screen stayed and nothing drawn
+  after it showed. The package's `clipcanvas` and `eoclipcanvas` do as 1.1's did.
+
+To look at: "Frame 0: main", the driver's first 500 by 125 frame, shows its banner and then
+stays blank; whether it is the same under news11 is not checked. The console warns that
+`TabEmacsWindow`'s `BorderTop` is a duplicate instance variable. Function keys, Meta, the pie
+menu on the right button and selections with other programs are not tried.
 
 ## psh, then and now
 

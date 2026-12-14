@@ -22,7 +22,7 @@ it; all of them start from a shell, a jet, with `&` after the command.
 | Apps, Netscape 1.0 | `netscape1` | Netscape Navigator 1.0 (1994) |
 | Apps, Navigator 4.61 | `netscape` | Netscape Navigator 4.61 (1999) |
 | Apps, Mosaic | `mosaic` | NCSA Mosaic 2.7b4 (1996) |
-| NeMACS | `nemacs file` | UniPress Emacs 2.20 with Don's NeWS driver, in a jet |
+| NeMACS | `nemacs file` | UniPress Emacs 2.20 with Don's NeWS driver, in its own windows |
 | Self | `self` | Self 4.0 (Sun Labs, 1995), in a jet |
 | NeWS, PSIBER | `psiber` | PSIBER, the CyberSpace Deck of March 1990, under news11 |
 

@@ -85,9 +85,12 @@ currentshared true setshared
     % OpenWindows 2's basics.ps: "a post-1.1 version NeWS server". PSIBER takes its X11/NeWS
     % branches on it, and sets it false where it is missing.
     /XNeWS? true def
-    % OpenWindows 2's basics.ps: "a post-1.1 version NeWS server". PSIBER takes its X11/NeWS
-    % branches on it, and sets it false where it is missing.
-    /XNeWS? true def
+    % NeWS 1.1's self is the topmost object on the dictionary stack (class.ps: "/ParentDict
+    % where pop"); OpenWindows 3's operator is the object sent to. They differ once a method
+    % begins another object: NeMACS's EmacsFrame /new does "/new super send begin" and puts
+    % self, the new frame, in its table, where OpenWindows 3's self is the class. This is
+    % OpenWindows 3's own class.ps self, for a server with no operator.
+    /self { /ParentDictArray where not { currentdict } if } def
 
     /LiteRun { % (file.ps) => -
 	dup LiteDir exch append [ exch /run cvx ] cvx LiteTry
@@ -135,9 +138,16 @@ currentshared true setshared
     % Lite's selections were OpenWindows 2's selcompat.ps, on its selection service; OpenWindows 3's
     % is TNT's (selection.ps). Until selcompat is brought up to it (NEWS-HACKERS.md), these
     % stand-ins let a lite program load and keep its own selections, by rank: nothing crosses to
-    % others.
+    % others. A selection's Holder is the canvas holding it, as selcompat.ps made it from the
+    % dict's Canvas (PSIBER's text asks "seldict XNeWS? /Holder /Canvas ifelse get").
     /LiteSelections 4 dict def
-    /setselection where { pop } { /setselection { LiteSelections 3 1 roll exch put } def } ifelse	% dict rank => -
+    /setselection where { pop } {
+	/setselection { % dict rank => -
+	    1 index /Canvas known not { 1 index /Canvas null put } if
+	    1 index /Holder known not { 1 index /Holder 1 index /Canvas get put } if
+	    LiteSelections 3 1 roll exch put
+	} def
+    } ifelse
     /getselection where { pop } { /getselection { LiteSelections exch 2 copy known { get } { pop pop null } ifelse } def } ifelse	% rank => dict or null
     /clearselection where { pop } { /clearselection { LiteSelections exch 2 copy known { undef } { pop pop } ifelse } def } ifelse	% rank => -
     /selectionrequest where { pop } { /selectionrequest { pop pop null } def } ifelse	% request rank => null
@@ -162,9 +172,23 @@ currentshared true setshared
     	2 copy type /integertype eq exch type /integertype eq and
     	{ //mod } { 2 copy div cvi mul sub } ifelse
     } def								% num num => num, the sign of the first
-    % And an array's or a string's index could be 2.0 (PSIBER's text rows). A dictionary's
-    % real keys stay as they are.
-    /get { dup type /realtype eq { 1 index type /dicttype ne { cvi } if } if //get } def
+    % And the bitwise operators took them too (NeMACS's encode16: "dup 255 and exch -8
+    % bitshift" on a frame's size).
+    /and { dup type /booleantype eq { //and } { cvi exch cvi exch //and } ifelse } def
+    /or { dup type /booleantype eq { //or } { cvi exch cvi exch //or } ifelse } def
+    /xor { dup type /booleantype eq { //xor } { cvi exch cvi exch //xor } ifelse } def
+    /bitshift { cvi exch cvi exch //bitshift } def
+
+    % NeWS 1.1's clipcanvas (sh_clipcanvas) consumed the path, as OpenWindows 3's does not, and a
+    % path with no segments, only a current point, made no shape and so no clip. NeMACS's
+    % setframelabel does "rectpath clipcanvas" on its tab, paints in a gsave and ends "initclip
+    % clipcanvas", which on OpenWindows 3 clipped the frame, and the client inside it, to the tab.
+    /LiteClipPath { % - => - (the path, or none if it has no segments)
+	false { pop pop } { pop pop pop true } { 6 { pop } repeat pop true } {} pathforall
+	not { newpath } if
+    } def
+    /clipcanvas { LiteClipPath //clipcanvas newpath } def
+    /eoclipcanvas { LiteClipPath //eoclipcanvas newpath } def
 
     % In NeWS 1.1 a connection a program opened back to the server, as PSIBER's dialog does
     % with "executive" and "_ReadyProcess", was let in and found everything the program had put
@@ -199,7 +223,10 @@ currentshared true setshared
     % [seconds microseconds], with addtimeval and cmptimeval. Here currenttime is minutes since
     % Lite was loaded (a real keeps milliseconds for days). sleep takes minutes back to a
     % timeval, and so do def and put of a TimeStamp in an event, which OpenWindows 3 refuses as
-    % a number. A received event's TimeStamp is still OpenWindows 3's.
+    % a number. get of an event's TimeStamp and lasteventtime give minutes (the pie menus' Wocka
+    % feedback waits until "CurrentEvent /TimeStamp get WockaTime add"), a never-set [0 0] as 0;
+    % and blockinputqueue's timeout, minutes in NeWS 1.1, is a timeval or null in OpenWindows 3.
+    % OpenWindows 3's own code is bound to the operators, so it still sees timevals.
     /LiteEpoch //currenttime 0 get def
     /currenttime { //currenttime aload pop 1000000 div exch LiteEpoch sub add 60 div } def	% - => minutes
     /LiteTimeval {						% minutes epoch => timeval
@@ -211,6 +238,33 @@ currentshared true setshared
     	{ dup 0 lt { pop 0 } if 0 LiteTimeval } if
     	//sleep
     } def								% minutes or timeval => -
+    /LiteMinutes {						% timeval => minutes
+    	dup type /arraytype eq {
+    	    dup aload pop 0 eq exch 0 eq and
+    	    { pop 0 } { aload pop 1000000 div exch LiteEpoch sub add 60 div } ifelse
+    	} if
+    } def
+    /lasteventtime { //lasteventtime LiteMinutes } def
+    /blockinputqueue {
+    	dup type dup /integertype eq exch /realtype eq or
+    	{ dup 0 lt { pop 0 } if 0 LiteTimeval } if
+    	//blockinputqueue
+    } def								% minutes, timeval or null => -
+    % And an array's or a string's index could be 2.0 (PSIBER's text rows). A dictionary's
+    % real keys stay as they are. A NeWS 1.1 font's IsFixedPitch is isFixedPitch in a font
+    % dictionary of OpenWindows 3 (NeMACS's SetFrameFont asks for the one or the other by
+    % "version (2.0) eq", and this version is 3.000).
+    /get {
+    	dup type /realtype eq { 1 index type /dicttype ne { cvi } if } if
+    	dup /TimeStamp eq { 1 index type /eventtype eq } { false } ifelse
+    	{ //get LiteMinutes } {
+    	    dup /IsFixedPitch eq {
+    	    	1 index type /dicttype eq { 2 copy known not } { false } ifelse
+    	    } { false } ifelse
+    	    { pop /isFixedPitch } if
+    	    //get
+    	} ifelse
+    } def
     /LiteStamp {
     	dup type dup /integertype eq exch /realtype eq or { LiteEpoch LiteTimeval } if
     } def								% minutes or timeval => timeval

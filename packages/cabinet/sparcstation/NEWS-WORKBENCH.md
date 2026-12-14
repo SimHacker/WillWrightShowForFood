@@ -803,17 +803,11 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
     window's frame buffer, and a window inside a window has the outer client's canvas for one,
     so each MapRequest ended in `/undefined` in owm's event manager. `vwm.ps` leaves such windows
     out of rooms (`InRooms?`).
-  - NeMACS from the root pie: `emacs.ps` is the NeWS 1.1 driver and cannot load into
-    OpenWindows 3 (`invalidaccess` on `def`: it writes into `systemdict`, which OW3 makes
-    read-only, and it needs the lite toolkit, which OW3 does not have). `PieMenus/NeWS/tntmacs.ps`
-    is Don's start on a TNT driver, unfinished (to do). Meanwhile `bin/nemacs` runs it in a jet
-    under OpenWindows (asked with `checkOW`, the way `openwin` asks), as a terminal editor, with
-    `NEWSSERVER` unset, `SHELL=/bin/sh` (the jet runs its command with `$SHELL`, and csh's
-    `.cshrc` would set `NEWSSERVER` again) and `TERM=vt100` (the pie's programs get the
-    server's, "unknown"); without OpenWindows it runs Emacs itself, for news11. The binary has
-    no X11 driver. With no file NeMACS waits for a space under its startup message, in a
-    typeout window a jet never shows, so the pie's item opens `~/README.txt`; the jet is 90
-    columns, the README's widest line 87.
+  - NeMACS from the root pie: `bin/nemacs` runs Emacs on the server `NEWSSERVER` names, in its
+    own windows. On OpenWindows 3 the driver begins the Lite package first, and the server runs
+    with `-noauth`, since NeWS 1.1's `libcps` sends no cookie (14 December 2026,
+    [NEWS-HACKERS.md](NEWS-HACKERS.md), "NeMACS on OpenWindows 3"). Before that it ran in a jet
+    as a terminal editor. `PieMenus/NeWS/tntmacs.ps` is Don's start on a TNT driver, unfinished.
   Not tried yet: HyperLook's stacks and cam, the eyes, the NeWS demos, `simcity -n` and the
   scenarios.
 - The console jet at the top of the screen and the shell jet under it, no overlap: jet takes no
