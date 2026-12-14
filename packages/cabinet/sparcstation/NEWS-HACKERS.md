@@ -355,6 +355,19 @@ What it took:
   with no slash, which ran `selectionrequest` with the frame under the rank as the request, and
   the answer put `/UnknownRequest` in every key of the frame; its input process died at the next
   drag. `build.sh nemacs` adds the slash.
+- **Lines left behind.** After M-v, the frame's last line showed the line that had been there
+  before, with the new one drawn over it. Emacs's line insert and delete (`CalcID` in
+  `DspVScreen.c`) asks for one inserted line at the bottom of the scrolling region and then draws
+  the new line as if on a blank one. With no lines left to move, the driver's `PsInslines` and
+  `PsDellines` returned without doing anything, where a terminal blanks the rows from the
+  cursor down. They now blank them (`TrmPS.c`). OpenWindows 3's `copyarea` was not the cause:
+  it moves every row it is given, in `emacs.ps`'s flipped character-cell matrix too
+  ([probe-copyarea](recipes/news-workstation/probe-copyarea.yml)).
+  [probe-nemacs-redisplay](recipes/news-workstation/probe-nemacs-redisplay.yml) scrolls, opens
+  and kills lines, with [nemacs-trace.ps](news-workstation/nemacs-trace.ps) logging every
+  call the driver makes to `emacs.ps`.
+  [probe-nemacs-driver-dev](recipes/news-workstation/probe-nemacs-driver-dev.yml) builds
+  the repo's `TrmPS.c` into the running snapshot and tries it, with no disks made.
 
 To look at: after the first menu, Emacs leaves a piece of the main pie's edge on the frame until
 the next full redraw, and the minibuffer's message can be drawn over the last one.

@@ -1,0 +1,17 @@
+recipe: probe-copyarea
+about: >
+  OpenWindows 3's copyarea, by copyarea-test.ps: ten numbered bands in a flipped matrix like
+  emacs.ps's, five of them copied down one band. The shot shows whether the destination is
+  painted in full, as on NeWS 1.1, or only where it overlaps the source path.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/nemacs.zip }
+serve: ../../news-workstation
+steps:
+  - click: [338, 506]
+    note: the shell jet, below Frame 1
+  - wait: 3
+  - shell: "fetch copyarea-test.ps /tmp/copyarea-test.ps && (/usr/openwin/bin/psh /tmp/copyarea-test.ps >& /tmp/copyarea.out &)"
+  - wait: 15
+  - shot: copyarea
+  - shell: "(echo COPYAREA-OUT; cat /tmp/copyarea.out; echo COPYAREA-END) >& /dev/ttya"
+  - wait: { console: COPYAREA-END, within: 60 }

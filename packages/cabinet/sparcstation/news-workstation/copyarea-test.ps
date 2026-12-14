@@ -1,0 +1,22 @@
+% copyarea-test.ps: does copyarea paint all of its destination, or only where it overlaps the
+% source path? A canvas at 100 100 on the screen, ten numbered bands 20 high, in a matrix
+% flipped like emacs.ps's cellMatrix (y down, one unit a band). Bands 3 to 7 are copied down one
+% band, as insertLines does. Painted in full, the bands read 1 2 3 3 4 5 6 7 9 10; clipped to the
+% source, band 8 still says 8.
+
+/NeWS 3 0 findpackage beginpackage
+{
+/can framebuffer newcanvas def
+gsave framebuffer setcanvas 100 100 translate 0 0 moveto 160 0 rlineto 0 200 rlineto -160 0 rlineto closepath can reshapecanvas grestore
+can /Mapped true put
+can setcanvas
+/Times-Bold findfont 16 scalefont setfont
+0 200 translate 160 -20 scale
+1 1 10 {
+    /i exch def
+    gsave i 2 mod 0 eq { .7 } { 1 } ifelse setgray 0 i 1 sub moveto 1 0 rlineto 0 1 rlineto -1 0 rlineto closepath fill grestore
+    gsave 0 i moveto initmatrix currentpoint translate 0 setgray 10 5 moveto i 4 string cvs show grestore
+} for
+0 2 moveto 1 0 rlineto 0 5 rlineto -1 0 rlineto closepath 0 1 copyarea
+} stopped { (failed ) print $error /errorname get == $error /command get == flush } { (drawn\n) print flush } ifelse
+createevent dup /Name /CopyareaTestNever put expressinterest awaitevent

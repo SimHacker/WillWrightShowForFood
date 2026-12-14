@@ -1,0 +1,37 @@
+recipe: probe-nemacs-redisplay
+about: >
+  NeMACS's redisplay on OpenWindows 3, from the nemacs snapshot: in Frame 1's README.txt, a
+  screen forward (C-v), lines opened (C-o) and killed (C-k C-k), and a screen back (M-v), with
+  a shot after each. nemacs-trace.ps logs every call the driver makes to emacs.ps
+  (insertLines, deleteLines, eraseBlanks, writeChars) to /tmp/nemacs-trace.log, dumped to the
+  console at the end; replayed against the shots, it shows whether a line left behind was
+  drawn wrong or never asked for.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/nemacs.zip }
+serve: ../../news-workstation
+steps:
+  - click: [338, 506]
+    note: the shell jet, below Frame 1
+  - wait: 3
+  - shell: "fetch nemacs-trace.ps /tmp/nemacs-trace.ps && /usr/openwin/bin/psh /tmp/nemacs-trace.ps >& /tmp/trace.out"
+  - wait: 15
+  - click: [280, 220]
+    note: into Frame 1's text
+  - wait: 3
+  - shot: before
+  - type: "{ControlLeft+KeyV}"
+  - wait: 10
+  - shot: forward
+  - type: "{ControlLeft+KeyO}{ControlLeft+KeyO}{ControlLeft+KeyO}"
+  - wait: 10
+  - shot: opened
+  - type: "{ControlLeft+KeyK}{ControlLeft+KeyK}{ControlLeft+KeyK}{ControlLeft+KeyK}"
+  - wait: 10
+  - shot: killed
+  - type: "{Escape}v"
+  - wait: 10
+  - shot: back
+  - click: [338, 506]
+  - wait: 3
+  - shell: "(echo TRACE-OUT; cat /tmp/trace.out; echo TRACE-LOG; cat /tmp/nemacs-trace.log; echo TRACE-END) >& /dev/ttya"
+  - wait: { console: TRACE-END, within: 60 }

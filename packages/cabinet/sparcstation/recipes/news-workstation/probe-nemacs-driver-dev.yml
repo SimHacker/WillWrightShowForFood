@@ -1,0 +1,43 @@
+recipe: probe-nemacs-driver-dev
+about: >
+  The NeMACS NeWS driver (TrmPS.c) as it is in the NeMACS repo, built into the running nemacs
+  snapshot and tried there, with no build.sh and no disks made: Emacs exits, root fetches
+  TrmPS.c beside make-nemacs.sh, which makes temacs in /src/NeMACS and installs it, and the new
+  one starts on README.txt again. Then probe-nemacs-redisplay's keys: C-v, three C-o, four C-k and M-v,
+  with a shot after each. Once it works, build.sh nemacs and make-nemacs.sh put it on the disk.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/nemacs.zip }
+serve: [../../news-workstation, ../../../../../../NeMACS/src/D.term]
+steps:
+  - click: [280, 220]
+    note: into Frame 1's text
+  - wait: 3
+  - type: "{ControlLeft+KeyX}{ControlLeft+KeyC}"
+    note: Emacs exits, so make-nemacs.sh can install over its binary
+  - wait: 10
+  - click: [338, 506]
+    note: the shell jet, below where Frame 1 was
+  - wait: 3
+  - shell: "su root -c 'echo FETCH; /usr/local/bin/fetch TrmPS.c /usr/local/src/nemacs/TrmPS.c && sh /usr/local/src/nemacs/make-nemacs.sh' >& /dev/ttya"
+  - wait: { console: MACHINE BUILD DONE, within: 1800 }
+  - shell: "(cd; nemacs README.txt) >& /tmp/nemacs.out &"
+  - wait: 150
+    note: 'the package is loaded already; emacs.ps, then "Frame 0: main" and "Frame 1: README.txt"'
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - shot: started
+  - click: [280, 220]
+    note: into Frame 1's text
+  - wait: 3
+  - shot: before
+  - type: "{ControlLeft+KeyV}"
+  - wait: 10
+  - shot: forward
+  - type: "{ControlLeft+KeyO}{ControlLeft+KeyO}{ControlLeft+KeyO}"
+  - wait: 10
+  - shot: opened
+  - type: "{ControlLeft+KeyK}{ControlLeft+KeyK}{ControlLeft+KeyK}{ControlLeft+KeyK}"
+  - wait: 10
+  - shot: killed
+  - type: "{Escape}v"
+  - wait: 10
+  - shot: back

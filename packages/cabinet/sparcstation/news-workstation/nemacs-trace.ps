@@ -1,0 +1,43 @@
+% nemacs-trace.ps: logs what the NeMACS driver asks emacs.ps to draw, to /tmp/nemacs-trace.log.
+% Loaded with psh into a server where Emacs is running; it wraps EmacsDsp's drawing methods,
+% so every frame logs from then on. The log is opened by the first call, in Emacs's process; a
+% file psh opened would close when psh exits. Each line is the method and its arguments in
+% character cells, after the frame's font metrics and cellMatrix at the first call.
+
+/Lite 3 0 findpackage beginpackage LiteBegin
+
+{ systemdict begin
+/NemacsTraceFile null def
+/NemacsTraceN { % any => -
+    NemacsTraceFile null eq { /NemacsTraceFile (/tmp/nemacs-trace.log) (w) file store } if
+    dup type /stringtype ne { 40 string cvs } if
+    NemacsTraceFile exch writestring NemacsTraceFile ( ) writestring
+} def
+/NemacsTraceNL { NemacsTraceFile (\n) writestring NemacsTraceFile flushfile } def
+/NemacsTraceSeen false def
+/NemacsTraceFrame { % - => -   in the instance
+    NemacsTraceSeen not {
+        /NemacsTraceSeen true store
+        (metrics) NemacsTraceN
+        [/frameWidth /frameHeight /lineHeight /fontHeight /fontDescent /fontWidth /isFixedPitch]
+        { dup NemacsTraceN load NemacsTraceN } forall
+        (cellMatrix) NemacsTraceN cellMatrix { NemacsTraceN } forall
+        (version) NemacsTraceN version NemacsTraceN
+        NemacsTraceNL
+    } if
+} def
+end } stopped { (systemdict failed ) print $error /errorname get == } { (systemdict ok\n) print } ifelse
+
+{ EmacsDict begin EmacsDsp begin
+/insertLinesUntraced /insertLines load def
+/insertLines { NemacsTraceFrame (IL) NemacsTraceN 3 copy 3 -1 roll NemacsTraceN exch NemacsTraceN NemacsTraceN NemacsTraceNL insertLinesUntraced } def
+/deleteLinesUntraced /deleteLines load def
+/deleteLines { NemacsTraceFrame (DL) NemacsTraceN 3 copy 3 -1 roll NemacsTraceN exch NemacsTraceN NemacsTraceN NemacsTraceNL deleteLinesUntraced } def
+/eraseBlanksUntraced /eraseBlanks load def
+/eraseBlanks { NemacsTraceFrame (ER) NemacsTraceN 3 copy 3 -1 roll NemacsTraceN exch NemacsTraceN NemacsTraceN NemacsTraceNL eraseBlanksUntraced } def
+/writeCharsUntraced /writeChars load def
+/writeChars { NemacsTraceFrame (WC) NemacsTraceN 3 copy exch NemacsTraceN NemacsTraceN NemacsTraceN NemacsTraceNL writeCharsUntraced } def
+/clearScreenUntraced /clearScreen load def
+/clearScreen { (CL) NemacsTraceN NemacsTraceNL clearScreenUntraced } def
+end end } stopped { (EmacsDsp failed ) print $error /errorname get == } { (EmacsDsp ok\n) print } ifelse
+(traced\n) print
