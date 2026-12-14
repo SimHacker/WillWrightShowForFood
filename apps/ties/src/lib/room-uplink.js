@@ -103,7 +103,13 @@ export function startUplink(o) {
 	const show = () =>
 		o.onstate?.({ ...st, players: [...peers].map(([player, p]) => ({ player, name: p.about?.name ?? '', state: p.dc.readyState === 'open' ? 'open' : p.pc.connectionState })) });
 	const tell = () =>
-		o.port.postMessage({ net: 'room', room: st.player >= 0 ? o.room : '', player: Math.max(st.player, 0), open: [...peers].filter(([, p]) => p.dc.readyState === 'open').map(([n]) => n) });
+		o.port.postMessage({
+			net: 'room',
+			room: st.player >= 0 ? o.room : '',
+			player: Math.max(st.player, 0),
+			open: [...peers].filter(([, p]) => p.dc.readyState === 'open').map(([n]) => n),
+			names: Object.fromEntries([...peers].map(([n, p]) => [n, p.about?.name ?? '']))
+		});
 	/** @param {object} m */
 	const signal = (m) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify(m));
 
@@ -145,6 +151,13 @@ export function startUplink(o) {
 
 	o.port.onmessage = (e) => {
 		const d = e.data;
+		if (d.net === 'rename') {
+			const n = playerName(String(d.name ?? ''));
+			if (n === me.name) return;
+			me.name = n;
+			for (const k of peers.keys()) signal({ type: 'signal', to: k, data: { about: me } });
+			return;
+		}
 		if (d.net !== 'trunk') return;
 		const p = peers.get(d.to);
 		if (!p || p.dc.readyState !== 'open') return;
@@ -224,6 +237,7 @@ export function startUplink(o) {
 		if (data.about) {
 			const was = p.about?.name;
 			p.about = { browser: String(data.about.browser ?? ''), device: String(data.about.device ?? ''), name: playerName(String(data.about.name ?? '')) };
+			tell();
 			show();
 			return void logPlayer(from, was === undefined ? 'said who they are' : was !== p.about.name ? `is now called ${p.about.name || `player${from}`}` : 'said who they are again');
 		}
@@ -363,13 +377,8 @@ export function startUplink(o) {
 		o.port.close();
 		release?.();
 	};
-	/** A new name for this player, told to every other. @param {string} name */
-	stop.rename = (name) => {
-		const n = playerName(name);
-		if (n === me.name) return;
-		me.name = n;
-		for (const k of peers.keys()) signal({ type: 'signal', to: k, data: { about: me } });
-	};
+	/** A new name for this player, from any tab of the fleet: the switch keeps it and hands it to the tab holding the uplink, which tells every other player. @param {string} name */
+	stop.rename = (name) => o.port.postMessage({ net: 'name', name: playerName(name) });
 	return stop;
 }
 

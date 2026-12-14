@@ -276,6 +276,8 @@
 	let netPlayer = $state(0);
 	/** @type {number[]} */
 	let netPlayers = $state([]);
+	/** Each player's chosen name, this fleet's own included, from the switch. @type {Record<number, string>} */
+	let netNames = $state({});
 	/** What this tab's uplink sees, if it is the fleet's uplink. @type {import('../room-uplink.js').RoomState | null} */
 	let roomState = $state(null);
 	/** This machine's name to the other players: player1 for player 1's m0, m2.player1 for their m2. */
@@ -316,13 +318,13 @@
 		uplink?.rename(myName);
 	});
 	/** A player's name: what they chose, or `player<n>`. @param {number} p */
-	const nameOf = (p) => (p === netPlayer ? playerName(myName) : (roomState?.players.find((x) => x.player === p)?.name ?? '')) || `player${p}`;
+	const nameOf = (p) => (p === netPlayer ? playerName(myName) : (netNames[p] ?? '')) || `player${p}`;
 	/** An entry made for several players over the network, which offers a room above the screen. */
 	const multiplayer = $derived(!!entry.tags?.multiplayer?.includes('network'));
 	/** Another player's machine for this game, with none of its own running: the entry's `runs.guest` snapshot, for a tab from the room's link. */
 	const guest = $derived(multiplayer && joined && !!entry.runs?.guest);
 	/**
-	 * The game's own machine asks its SimCity to add each player who comes into the room:
+	 * The game's own machine, the first (m0) of the player who started the room, asks its SimCity to add each player who comes into the room:
 	 * `join player1:0` on ttyb, which simcitynet.tcl reads (SCNJoins). Once each, again if they
 	 * leave and come back. Before that, each player's name for its display, `name player1:0
 	 * Alice` (`:0` is this machine's own), sent again when it changes, for the Talk log and the
@@ -331,7 +333,7 @@
 	const joinsSent = new Set();
 	const namesSent = new Map();
 	$effect(() => {
-		if (!multiplayer || guest || !netRoom) return;
+		if (!multiplayer || guest || !netRoom || netName !== 'm0') return;
 		const send = (/** @type {string} */ text) => {
 			const msg = { type: 'ttyb', text };
 			if (worker) worker.postMessage(msg);
@@ -512,6 +514,7 @@
 				netRoom = d.room ?? '';
 				netPlayer = d.player ?? 0;
 				netPlayers = (d.players ?? []).filter((/** @type {number} */ p) => p !== netPlayer);
+				netNames = d.names ?? {};
 			}
 			if (d.net === 'joined' && !d.room && multiplayer && !roomAsked) startRoom();
 			w.postMessage(d, d.net === 'frame' ? [d.packet] : []);
@@ -1179,6 +1182,8 @@
 							({nameOf(p)}){/if}{/each}{/if}.
 				{#if guest}
 					This machine has no SimCity of its own: the game's windows open on its screen when the SimCity of the player who started the room adds it.
+				{:else if netName !== 'm0'}
+					This is another machine of <code>player{netPlayer}</code>'s; the SimCity on <code>player{netPlayer}</code>'s first machine adds the other players.
 				{:else if netPlayers.length}
 					This SimCity adds each player who comes in, and its windows open on their screen.
 				{:else}

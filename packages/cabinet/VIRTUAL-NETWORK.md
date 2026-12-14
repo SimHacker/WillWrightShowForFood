@@ -471,8 +471,11 @@ player1:0` on ttyb, and SimCity's windows opened on player 1's screen. A `join p
 machine left SimCity answering.
 
 **Names.** Each player types a name under the invite ("Your name", up to 24 printable
-characters, kept in the browser's `room-name`). It goes to the other tabs in the room's `about`
-message, again whenever it changes, and the host's page sends `name :0 Don` and `name player1:0
+characters, kept in the browser's `room-name`). The fleet's switch keeps it and gives it to the
+tab holding the uplink, which sends it to the other players in the room's `about` message, again
+whenever it changes. The uplink gives the switch the names it hears with the room, so every
+tab of a fleet shows them. Only the host player's first machine, `m0`, sends `join`. A second
+machine of the same player would add every player again. The host's page sends `name :0 Don` and `name player1:0
 Alice` on ttyb before the joins. The ttyb shell leaves each in `/tmp/scn-name/`, and `SCNJoins`
 reads them in. SimCity's Talk line then says `Alice: hi`. Before, it showed the bare text, from
 anyone. An entry evaluated with Escape says `Alice evaluates: ...`, and the player list shows

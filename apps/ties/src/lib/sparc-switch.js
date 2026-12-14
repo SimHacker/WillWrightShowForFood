@@ -30,6 +30,9 @@ const ports = new Set();
 /** The uplink tab's port, while the fleet is in a room. @type {MessagePort | null} */
 let uplink = null;
 let room = '';
+/** The names the other players chose, from the uplink, and this fleet's player's own, from its tabs. @type {Record<number, string>} */
+let names = {};
+let myName = '';
 /** What the uplink last said about its room server and its WebRTC connections. @type {object | null} */
 let uplinkInfo = null;
 /** Ports that asked for the view. @type {Set<MessagePort>} */
@@ -94,7 +97,7 @@ function observe(pkt) {
 }
 
 function state() {
-	return { net: 'members', members: net.members(), player: net.player, players: net.players(), room };
+	return { net: 'members', members: net.members(), player: net.player, players: net.players(), room, names: { ...names, [net.player]: myName } };
 }
 
 function view() {
@@ -132,11 +135,12 @@ function watch(port, on) {
 	if (on) port.postMessage(view());
 }
 
-/** @param {{ player: number, open: number[], room: string }} r */
+/** @param {{ player: number, open: number[], room: string, names?: Record<number, string> }} r */
 function setRoom(r) {
 	for (const p of net.players()) if (p !== net.player) net.setTrunk(p, null);
 	net.player = r.player;
 	room = r.room;
+	names = r.names ?? {};
 	if (!room) uplinkInfo = null;
 	for (const p of r.open) {
 		if (p === r.player) continue;
@@ -184,6 +188,10 @@ globalThis.onconnect = (e) => {
 		} else if (d.net === 'room') {
 			uplink = port;
 			setRoom(d);
+		} else if (d.net === 'name') {
+			myName = String(d.name ?? '');
+			uplink?.postMessage({ net: 'rename', name: myName });
+			broadcast();
 		} else if (d.net === 'uplink') {
 			if (port === uplink) uplinkInfo = d.info;
 		} else if (d.net === 'trunk-in') {
