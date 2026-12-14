@@ -51,6 +51,7 @@ folders:
   - { path: people/don-hopkins, title: "Don Hopkins", query: { tags: { by: don-hopkins } } }
   - { path: people/will-wright, title: "Will Wright", query: { tags: { by: will-wright } } }
   - { path: people/sun, title: "Sun Microsystems", query: { tags: { by: sun } } }
+  - { path: people/heinz-lemke, title: "Heinz Lemke", query: { tags: { by: heinz-lemke } }, description: "PIXIE / SYMELEC, his circuit editor of 1972 for the PDP-7 and its 340 display." }
   - { path: people/mit, title: "MIT", query: { tags: { by: mit } } }
   - { path: people/mitch-bradley, title: "Mitch Bradley", query: { tags: { by: mitch-bradley } }, description: "Forthmacs, Sun's OpenBoot, which became Open Firmware (IEEE 1275), and this cabinet's PDP-7 Forth." }
   - { path: people/crowther-woods, title: "Will Crowther and Don Woods", query: { tags: { by: crowther-woods } } }
