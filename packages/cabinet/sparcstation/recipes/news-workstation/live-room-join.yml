@@ -1,0 +1,29 @@
+recipe: live-room-join
+about: >
+  Joining SimCity over the network, to work on by hand: run with sparc-recipe.mjs --live. Player
+  0's SimCity (the simcitynet-x11 snapshot) with its Talk line clicked, and player 1's guest:
+  OpenWindows with olwm on the color screen and simcity-sound, no SimCity. The repo's
+  simcitynet.tcl is served; on the Talk line, exec sh -c {/usr/local/bin/fetch simcitynet.tcl
+  /tmp/scn.tcl} then source /tmp/scn.tcl loads it, and a serial step on port b of "join player1:0" asks
+  for player 1.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+serve: ../../news-workstation
+peers:
+  - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    player: 1
+    steps:
+      - later: { delay: 60, command: simcity-sound }
+      - openwin-olwm
+      - wait: 200
+      - wait: { stable: 3, screen: 2, within: 300 }
+      - shot: guest
+steps:
+  - home
+  - home
+  - click: { at: [300, 234], screen: 2 }
+    note: the Talk line of SimCity Controls
+  - wait: 2
+  - click: { at: [300, 234], screen: 2 }
+    note: again, as the first motion after a resume can be lost
+  - wait: 2

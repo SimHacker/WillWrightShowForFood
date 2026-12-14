@@ -193,7 +193,11 @@ Each step ends in something that can be shown.
    VIRTUAL-NETWORK.md#simcity-on-two-machines-13-december-2026), tested in every rebuild by
    `probe-simcitynet-addplayer.yml`.
 4. **Two players**: two tabs, then two computers; Invite players, the join snapshot, `AddPlayer
-   player1:0` through the control port, both players hearing their own sounds.
+   player1:0` through the control port, both players hearing their own sounds. Built for two
+   tabs (14 December 2026, VIRTUAL-NETWORK.md#joining-a-game-14-december-2026): the page starts
+   a room and shows its link; a tab from the link is player 1 and resumes
+   `simcitynet-x11-guest`, a desktop with no SimCity; the host's page writes `join player1:0`
+   on ttyb, and `simcitynet.tcl` adds the player. ttyb stands in for the control port, one way.
 5. **A shard**: a headless Sun in Node running SimCity, two browsers' X displays reaching it
    over WebSockets; measured for tables per Sun, Suns per instance, and play over real
    distances.

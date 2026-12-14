@@ -37,6 +37,7 @@
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, skip },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' },
+// { type: 'ttyb', text } (bytes for ttyb's receiver, which SimCity's simcitynet.tcl reads joins from),
 // { type: 'peek', from, count, ctx, fetch } (words through the MMU, `ctx` null for the current
 // context, `fetch` for instructions, which come from the PROM in the boot state), { type: 'mmu', ctx },
 // { type: 'symbols' }, { type: 'sunos' }. The symbols are /vmunix's on the boot disk's root, read
@@ -472,6 +473,8 @@ let lastLoop = 0;
 let paceWall = 0;
 let paceCycles = 0;
 let tty = '';
+/** Bytes waiting for ttyb's receiver, which holds three. @type {number[]} */
+const ttybIn = [];
 let lastFrame = 0;
 let lastStats = 0;
 let statsCycles = 0;
@@ -645,6 +648,7 @@ function loop() {
 		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode && !m.idleHeld) {
 			m.run(Math.min(200_000, limit - m.cpu.cycles));
 			pumpPointer();
+			if (ttybIn.length && m.scc1.b.receive(/** @type {number} */ (ttybIn[0]))) ttybIn.shift();
 		}
 		// Behind by more than a second (a tab in the background): let the pace go rather than race.
 		if (rate !== Infinity && paced - m.cpu.cycles > m.model.clock) setRate(rate);
@@ -848,6 +852,9 @@ onmessage = (e) => {
 		case 'speed':
 			skip = !!msg.skip;
 			setRate(msg.rate);
+			return;
+		case 'ttyb':
+			for (const ch of msg.text) ttybIn.push(ch.charCodeAt(0) & 0xff);
 			return;
 		case 'keyPace':
 			keyPace = !!msg.on;

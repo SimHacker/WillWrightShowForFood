@@ -1,0 +1,16 @@
+recipe: nemacs
+about: >
+  NeMACS on OpenWindows 3 in its own NeWS windows, as the root pie's NeMACS starts it
+  (news-workstation/bin/nemacs): the driver begins the Lite 3 0 package, emacs.ps makes the
+  frames, and NeWS.ml opens README.txt in one. The catalog's nemacs.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+steps:
+  - shell: "(cd; nemacs README.txt) >& /tmp/nemacs.out &"
+    note: the jet runs csh
+  - wait: 150
+    note: 'the package loads, then emacs.ps; "Frame 0: main" and "Frame 1: README.txt" map'
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - mark: nemacs
+  - shot: nemacs
+  - save: nemacs

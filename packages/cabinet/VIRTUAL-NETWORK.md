@@ -440,6 +440,54 @@ A page watching asks the switch for a view each second; nobody watching, nothing
 
 Editing the configuration from the panel comes later.
 
+### Joining a game (14 December 2026)
+
+The entries tagged `multiplayer: network` (Multi Player SimCity for X11, one screen and two)
+start a room as the page loads, and show its link above the screen with a Copy button.
+
+**Every tab is a player.** The tab that started the room is player 0, and keeps that in its
+session (`room-host:<room>`), over a reload. A tab opened from the room's link gets a fleet of
+its own, a switch named for the tab and kept in its session, so it joins as the next player,
+`player1`, then `player2`. Names are then the same for everyone: a player's machine is
+`player`*n*. A tab opened on the page without the link is still another machine of the same
+player, `m1`.
+
+**The other player's machine** resumes the entry's `runs.guest`, `simcitynet-x11-guest`:
+OpenWindows 3 and olwm on the color screen and `simcity-sound` on the display, no SimCity.
+
+**Add Player, done for them.** The host's page sends `join player`*n*`:0` on ttyb, once for each
+player who comes into the room (the worker's `ttyb` message, three bytes at a time into the
+Z8530's receiver). `/dev/ttyb` is `crw-rw-rw-` and nothing else uses it; `/dev/ttya` is not
+readable by `don`. In `simcitynet.tcl`, `SCNListen` starts a shell that reads ttyb and leaves
+`/tmp/scn-join/player1:0`, and `SCNJoins`, every 5 seconds, pings each one's machine (a player
+can be in the room before their machine is up, and an X connection to no machine holds SimCity
+for a minute and a half), then `AddPlayer player1:0.0`. A display already playing is done; one
+that never answers is dropped after 60 tries.
+
+Tested 14 December 2026 headless
+([`live-room-join.yml`](sparcstation/recipes/news-workstation/live-room-join.yml), a recipe
+`serial` step with `port: b`): SimCity on player 0, a guest desktop on player 1, `join
+player1:0` on ttyb, and SimCity's windows opened on player 1's screen. A `join player7:0` for no
+machine left SimCity answering.
+
+**Names.** Each player types a name under the invite ("Your name", up to 24 printable
+characters, kept in the browser's `room-name`). It goes to the other tabs in the room's `about`
+message, again whenever it changes, and the host's page sends `name :0 Don` and `name player1:0
+Alice` on ttyb before the joins. The ttyb shell leaves each in `/tmp/scn-name/`, and `SCNJoins`
+reads them in. SimCity's Talk line then says `Alice: hi`. Before, it showed the bare text, from
+anyone. An entry evaluated with Escape says `Alice evaluates: ...`, and the player list shows
+`Alice (player1:0.0)`. A display with no name is called by its host, and this machine by
+`hostname`. Tested on the live pair 14 December 2026: a line from each screen showed with its
+name on both.
+
+**What the console says.** Each tab logs to the browser console whenever another player
+changes: comes into the room, says who they are, renames, connects or loses its channel,
+changes ICE state or the chosen route, or leaves. The one-line headline gives the name, what
+they said, the connection, ICE, channel, route and round trip. Under it, collapsed, is
+everything known: browser and device and whether they match this tab's, both public
+addresses, signaling and gathering states, the selected candidate pair, the channel's buffer,
+and the ICE servers in use.
+
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 
 The guest's address never changes, so a link has nothing to set but the room: the room's server
@@ -450,22 +498,21 @@ gives each player who joins their number, and with it their machines' addresses.
 **The host.** The SimCity page has **Invite players**. It makes a room, joins it as player 0, and
 copies the link to the clipboard. That is all the host does; they keep playing.
 
-**A player joining** opens the link. The page resumes a second snapshot, `simcitynet-x11-join`:
-the same workstation with OpenWindows and olwm up, no SimCity, the display open to the room
-(`xhost +`; the room is the boundary of trust, and it is a sandboxed machine), and SimCity's
-sound server already running on it, idle until a sound comes. The page joins the room and tells
-the host its display is up. Nothing is typed on the joining machine.
+**A player joining** opens the link. The page resumes a second snapshot, `simcitynet-x11-guest`
+(the entry's `runs.guest`): the same workstation with OpenWindows and olwm up, no SimCity, the
+display open to the room (the room is the boundary of trust, and it is a sandboxed machine), and
+SimCity's sound server already running on it, idle until a sound comes. The page joins the room
+as a player of its own. Nothing is typed on the joining machine.
 
 **SimCity is told to open the display without the screen.** Add Player... is `AddPlayer
-$display` in `simcity.tcl`, and SimCity's Tcl has the socket commands its sound server uses
-(`connect -server`, `accept`, `filehandler`). So a few lines in `simcity.tcl` listen on a port
-for Tcl from the adapter, `192.168.60.1`, and nobody else. When a player's display is up, the
-host's page sends `AddPlayer player`*n*`:0` there, and SimCity's windows open on the new
-player's screen, with "Added a player on X11 Display" in everyone's Controls window. The host's
-pointer, keys and focus are not touched. Typing on the Talk line would do the same, but it takes
-the focus and the pointer from whoever is playing, and needs the field found on the screen; it
-stays for trying things by hand. The port can talk back, too: a SimCity menu item "Invite
-Players..." could ask the page for the link.
+$display` in `simcity.tcl`. The host's page writes `join player`*n*`:0` on the machine's ttyb
+when player *n* comes into the room, and SimCity adds them (built 14 December 2026, below), so
+its windows open on the new player's screen, with "Added a player on X11 Display" in everyone's
+Controls window. The host's pointer, keys and focus are not touched. Typing on the Talk line
+would do the same, but it takes the focus and the pointer from whoever is playing, and needs the
+field found on the screen; it stays for trying things by hand. A channel that talks back, a
+socket SimCity's Tcl listens on (`connect -server`, `accept`, `filehandler`, the commands its
+sound server uses), could let a SimCity menu item "Invite Players..." ask the page for the link.
 
 **A display for watching.** A link with `view=maps` joins as a screen of map windows: after
 `AddPlayer`, the host sends the Tcl that opens more Overall Map windows on that display, each

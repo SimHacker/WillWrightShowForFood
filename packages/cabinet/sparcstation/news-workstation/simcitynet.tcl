@@ -149,15 +149,17 @@ proc UpdateVotesFor {name wins} {
 
 proc UpdatePlayers {} {
   global HeadWindows PlayerWindows
-  set players ""
+  set players {}
   foreach win $HeadWindows {
-    lappend players [winfo screen $win]
+    lappend players "[SCNNameOf $win] ([winfo screen $win])"
   }
   sim Players [llength [SCNPeople]]
   foreach win $PlayerWindows {
     set list [WindowLink $win.players]
     $list delete 0 end
-    eval "$list insert 0 $players"
+    foreach p $players {
+      $list insert end $p
+    }
   }
   UpdateVotesForUseThisMap
   UpdateVotesForAsk
@@ -412,6 +414,130 @@ proc InitHeadMenus {win} {
 }
 
 
+########################################################################
+# Players who join over the network (VIRTUAL-NETWORK.md): the page writes
+# "join player1:0" on ttyb when a machine comes into the room, a shell
+# reading ttyb leaves /tmp/scn-join/player1:0, and SCNJoins adds that
+# display as a player once its X server lets SimCity in. The machine is
+# pinged first: a player can come into the room before their machine is
+# up, and an X connection to no machine holds SimCity for a minute and a
+# half. A display that never answers is dropped after 60 tries, 5 minutes.
+#
+# The page writes each player's name too, "name player1:0 Alice", and
+# ":0" for this machine's own display: the shell leaves the name in
+# /tmp/scn-name/player1:0, and SimCity puts it before what that player
+# says on the Talk line, and in the player list. A display with no name
+# is called by its host, player1.
+
+
+proc SCNListen {} {
+  global SCNListening
+  if {[info exists SCNListening]} return
+  set SCNListening 1
+  catch {exec sh -c {mkdir -p /tmp/scn-join /tmp/scn-name; while read c a r; do case "$c" in join) : > "/tmp/scn-join/$a";; name) echo "$r" > "/tmp/scn-name/$a";; esac; done < /dev/ttyb} > /dev/null 2> /dev/null &}
+  after 3000 SCNJoins
+}
+
+
+proc SCNJoins {} {
+  global SCNJoinTries HeadWindows
+  after 5000 SCNJoins
+  catch SCNReadNames
+  if {![catch {glob /tmp/scn-join/*} files]} {
+    foreach f $files {
+      set d [file tail $f]
+      set playing 0
+      foreach h $HeadWindows {
+        if {[catch {SCNDisplay $h} q]} continue
+        if {"$q" == "$d"} {
+          set playing 1
+        }
+      }
+      set host [string range $d 0 [expr "[string first : $d] - 1"]]
+      if {!$playing && ![catch {exec /usr/etc/ping $host 2}]} {
+        catch {destroy .scnprobe}
+        if {![catch "toplevel .scnprobe -screen $d.0"]} {
+          destroy .scnprobe
+          sim Flush
+          update idletasks
+          if {"[AddPlayer $d.0]" != ""} {
+            set playing 1
+          }
+        }
+      }
+      if {![info exists SCNJoinTries($d)]} {
+        set SCNJoinTries($d) 0
+      }
+      incr SCNJoinTries($d)
+      if {$playing || ($SCNJoinTries($d) >= 60)} {
+        catch {exec rm -f $f}
+        unset SCNJoinTries($d)
+      }
+    }
+  }
+}
+
+
+proc SCNReadNames {} {
+  global SCNNames HeadWindows
+  if {[catch {glob /tmp/scn-name/*} files]} return
+  set changed 0
+  foreach f $files {
+    if {[catch {exec cat $f} n]} continue
+    set d [file tail $f]
+    set was ""
+    if {[info exists SCNNames($d)]} {
+      set was $SCNNames($d)
+    }
+    if {![info exists SCNNames($d)] || ("$was" != "$n")} {
+      set SCNNames($d) $n
+      set changed 1
+    }
+  }
+  if {$changed && ("$HeadWindows" != "")} {
+    UpdatePlayers
+  }
+}
+
+
+# The name of the player at a window: what they chose, or their host.
+proc SCNNameOf {win} {
+  global SCNNames HostName
+  if {[catch {SCNDisplay $win} d]} {
+    return "someone"
+  }
+  if {[info exists SCNNames($d)]} {
+    return $SCNNames($d)
+  }
+  set host [string range $d 0 [expr "[string first : $d] - 1"]]
+  if {"$host" == ""} {
+    set host $HostName
+  }
+  if {("$host" == "") && [catch {exec hostname} host]} {
+    set host "here"
+  }
+  return $host
+}
+
+
+proc DoEnterMessage {win var} {
+  global $var
+  set msg [eval ident "\$\{$var\}"]
+  DoSendMessage "[SCNNameOf $win]: $msg"
+  $win delete 0 end
+}
+
+
+proc DoEvalMessage {win var} {
+  global $var
+  set command [eval ident "\$\{$var\}"]
+  $win delete 0 end
+  DoSendMessage "[SCNNameOf $win] evaluates: $command"
+  catch {uplevel #0 $command} result
+  DoSendMessage "Result: $result"
+}
+
+
 # Into a SimCity already running.
 foreach win $HeadWindows {
   SCNAddMenuItems $win
@@ -420,3 +546,4 @@ foreach win $HeadWindows {
 if {"$HeadWindows" != ""} {
   UpdatePlayers
 }
+SCNListen

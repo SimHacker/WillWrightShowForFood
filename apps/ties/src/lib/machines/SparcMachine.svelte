@@ -48,7 +48,7 @@
 	import SunKeys from './SunKeys.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
-	import { roomName, startUplink } from '../room-uplink.js';
+	import { playerName, roomName, startUplink } from '../room-uplink.js';
 	import NetworkPanel from '../NetworkPanel.svelte';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
@@ -250,10 +250,19 @@
 		typeof location === 'undefined'
 			? new URLSearchParams()
 			: new URLSearchParams([...new URLSearchParams(location.hash.slice(1)), ...new URLSearchParams(location.search)]);
-	/** The fleet: one switch for each in a browser, so `fleet=b` in the address is a second player in the same browser. */
-	const fleet = params.get('fleet') ?? '';
 	/** The room this tab joins, from `room=` in the address or Start a room. */
-	let roomAsked = $state(params.get('room') ?? '');
+	const roomInLink = params.get('room') ?? '';
+	let roomAsked = $state(roomInLink);
+	/** Whether this tab came from a room's link, not the tab that started the room (which keeps that in its session, over a reload). */
+	const joined = typeof sessionStorage !== 'undefined' && !!roomInLink && !sessionStorage.getItem(`room-host:${roomInLink}`);
+	/**
+	 * The fleet: one switch for each in a browser, so `fleet=b` in the address is a second player in
+	 * the same browser. A tab from a room's link has one of its own, kept over a reload, so every
+	 * tab in a room is a player: player0 the tab that started it, player1 the next, and so on.
+	 */
+	const fleet =
+		params.get('fleet') ??
+		(joined ? (sessionStorage.getItem('sparc-fleet') ?? (sessionStorage.setItem('sparc-fleet', Math.random().toString(36).slice(2, 8)), sessionStorage.getItem('sparc-fleet') ?? '')) : '');
 	/** `u` with `room` in its fragment and out of its query. @param {URL} u @param {string} room */
 	const withRoom = (u, room) => {
 		u.searchParams.delete('room');
@@ -289,12 +298,58 @@
 		addEventListener('hashchange', follow);
 		return () => removeEventListener('hashchange', follow);
 	});
+	/** The name this browser's players go by, chosen above the screen and kept in the browser; empty, they are `player<n>`. */
+	let myName = $state(typeof localStorage === 'undefined' ? '' : (localStorage.getItem('room-name') ?? ''));
+	/** @type {ReturnType<typeof startUplink> | null} */
+	let uplink = null;
 	$effect(() => {
 		if (!roomAsked) return;
-		return startUplink({ room: roomAsked, port: switchPort(), fleet: `${fleet} ${version}`, onstate: (s) => (roomState = s) });
+		const u = startUplink({ room: roomAsked, port: switchPort(), fleet: `${fleet} ${version}`, name: untrack(() => myName), onstate: (s) => (roomState = s) });
+		uplink = u;
+		return () => {
+			u();
+			uplink = null;
+		};
 	});
+	$effect(() => {
+		localStorage.setItem('room-name', myName);
+		uplink?.rename(myName);
+	});
+	/** A player's name: what they chose, or `player<n>`. @param {number} p */
+	const nameOf = (p) => (p === netPlayer ? playerName(myName) : (roomState?.players.find((x) => x.player === p)?.name ?? '')) || `player${p}`;
 	/** An entry made for several players over the network, which offers a room above the screen. */
 	const multiplayer = $derived(!!entry.tags?.multiplayer?.includes('network'));
+	/** Another player's machine for this game, with none of its own running: the entry's `runs.guest` snapshot, for a tab from the room's link. */
+	const guest = $derived(multiplayer && joined && !!entry.runs?.guest);
+	/**
+	 * The game's own machine asks its SimCity to add each player who comes into the room:
+	 * `join player1:0` on ttyb, which simcitynet.tcl reads (SCNJoins). Once each, again if they
+	 * leave and come back. Before that, each player's name for its display, `name player1:0
+	 * Alice` (`:0` is this machine's own), sent again when it changes, for the Talk log and the
+	 * player list.
+	 */
+	const joinsSent = new Set();
+	const namesSent = new Map();
+	$effect(() => {
+		if (!multiplayer || guest || !netRoom) return;
+		const send = (/** @type {string} */ text) => {
+			const msg = { type: 'ttyb', text };
+			if (worker) worker.postMessage(msg);
+			else pending.push([msg, []]);
+		};
+		for (const [display, p] of [[':0', netPlayer], ...netPlayers.map((p) => [`player${p}:0`, p])]) {
+			const name = nameOf(/** @type {number} */ (p));
+			if (namesSent.get(display) === name) continue;
+			namesSent.set(display, name);
+			send(`name ${display} ${name}\n`);
+		}
+		for (const p of [...joinsSent]) if (!netPlayers.includes(p)) joinsSent.delete(p);
+		for (const p of netPlayers) {
+			if (joinsSent.has(p)) continue;
+			joinsSent.add(p);
+			send(`join player${p}:0\n`);
+		}
+	});
 	let copied = $state(false);
 	function copyRoomLink() {
 		navigator.clipboard?.writeText(roomLink).then(() => {
@@ -304,6 +359,7 @@
 	}
 	function startRoom() {
 		roomAsked = roomName();
+		sessionStorage.setItem(`room-host:${roomAsked}`, '1');
 		history.replaceState(history.state, '', withRoom(new URL(location.href), roomAsked));
 	}
 
@@ -506,7 +562,7 @@
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url(model.prom),
 			nvram: url(model.nvram),
-			snapshot: entry.runs?.snapshot && !asked ? url(String(entry.runs.snapshot)) : ''
+			snapshot: entry.runs?.snapshot && !asked ? url(String(untrack(() => guest) ? entry.runs.guest : entry.runs.snapshot)) : ''
 		});
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
@@ -1119,13 +1175,26 @@
 			<p class="note"><b>Multi player, over the network.</b></p>
 			{@render invite()}
 			<p class="note">
-				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{/each}: in SimCity, Add Player... <code>player{netPlayers[0]}:0</code> puts this city on their screen{:else}; nobody else is in it yet{/if}.
+				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}
+							({nameOf(p)}){/if}{/each}{/if}.
+				{#if guest}
+					This machine has no SimCity of its own: the game's windows open on its screen when the SimCity of the player who started the room adds it.
+				{:else if netPlayers.length}
+					This SimCity adds each player who comes in, and its windows open on their screen.
+				{:else}
+					Nobody else is in it yet.
+				{/if}
 			</p>
 		{:else}
 			<p class="note">
 				<b>Multi player, over the network.</b> The link for the other players comes here once the machine is up: each gets a SPARCstation of their own, on one network, and SimCity's Add Player puts a city on another player's screen.
 			</p>
 		{/if}
+		<p class="note">
+			<label title="What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser">
+				Your name <input bind:value={myName} maxlength="24" size="16" placeholder={`player${netPlayer}`} />
+			</label>
+		</p>
 	</div>
 {/snippet}
 

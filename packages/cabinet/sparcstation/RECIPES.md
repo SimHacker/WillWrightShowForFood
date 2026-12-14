@@ -134,7 +134,7 @@ the other screen is still there in the rest, and nothing draws on it.
 | Step | What it does |
 |---|---|
 | `type: text` | Types on the Sun keyboard, a key each 15 ms. `\r` is Return; `{stop-a}` is L1-A; `{Name}` is the key with that KeyboardEvent code (`{F1}`, `{Escape}`); braces around anything else are typed as they are, so Tcl and C survive. `\r` and `\n` are turned into Return wherever they are, so a file typed in can't contain them as text. |
-| `serial: text` | Sends text to ttya, the serial console. `{break}` is a BREAK. |
+| `serial: text` | Sends text to ttya, the serial console. `{break}` is a BREAK. `serial: { text, port: b }` sends it to ttyb. |
 | `wait: S` | Waits S emulated seconds. |
 | `at: S` | Waits until S emulated seconds since power on. |
 | `wait: { console: text }` | Waits until ttya prints the text (after what the last such wait found). |

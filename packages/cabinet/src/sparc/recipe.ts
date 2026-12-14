@@ -74,7 +74,7 @@ export type Wait =
 
 export type Op = { where: string } & (
 	| { op: "keys"; text: string }
-	| { op: "serial"; text: string }
+	| { op: "serial"; text: string; port: "a" | "b" }
 	| { op: "move"; dx: number; dy: number; fast: boolean }
 	| { op: "home" }
 	| { op: "point"; at: Point | "found"; offset: Point; screen: number | null }
@@ -203,7 +203,7 @@ export function expandRecipe(spec: RecipeSpec, libraries: RecipeSpec[] = []): Op
 					out.push({ where, op: "keys", text: stringOf(arg, where, "type") });
 					return;
 				case "serial":
-					out.push({ where, op: "serial", text: stringOf(arg, where, "serial") });
+					out.push({ where, op: "serial", text: stringOf(typeof arg === "string" ? arg : o.text, where, "serial"), port: o.port === "b" ? "b" : "a" });
 					return;
 				case "wait":
 					out.push(waitOf(arg, within, where));
@@ -423,8 +423,8 @@ export interface RecipeHost {
 	templates: Map<string, Picture>;
 	/** What ttya has printed so far. */
 	console?: () => string;
-	/** Text for ttya's receiver; {break} is a BREAK. */
-	serial?: (text: string) => void;
+	/** Text for ttya's receiver, or ttyb's; {break} is a BREAK. */
+	serial?: (text: string, port: "a" | "b") => void;
 	/** Writes a screen, or every screen with no number, whole or a rectangle of it. */
 	shot?: (name: string, screen: number | null, rect: Rect | null) => void | Promise<void>;
 	/** Saves a snapshot of the machine under that name. */
@@ -576,7 +576,7 @@ export class RecipePlayer {
 				this.typeKeys(op.text);
 				return true;
 			case "serial":
-				h.serial?.(op.text);
+				h.serial?.(op.text, op.port);
 				return true;
 			case "home":
 				this.home();

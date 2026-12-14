@@ -1,0 +1,18 @@
+recipe: simcitynet-x11-guest
+about: >
+  A player's desktop for SimCityNet for X11, with no SimCity of its own: OpenWindows 3 with olwm
+  on the color screen, and SimCity's sound server on the display. A page opened from a room's
+  link resumes it, and the SimCity of the player who started the room adds it as a player
+  (simcitynet.tcl, SCNJoins): the game's windows open on this screen.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - later: { delay: 60, command: simcity-sound }
+  - openwin-olwm
+  - mark: openwin
+  - wait: 200
+    note: OpenWindows comes up, then simcity-sound
+  - wait: { stable: 3, screen: 2, within: 300 }
+  - mark: desktop
+  - shot: desktop
+  - save: simcitynet-x11-guest

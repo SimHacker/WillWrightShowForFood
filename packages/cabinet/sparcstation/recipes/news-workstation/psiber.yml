@@ -1,0 +1,24 @@
+recipe: psiber
+about: >
+  PSIBER on OpenWindows 3 through the Lite 3 0 package, as the root pie's PSIBER starts it
+  (news-workstation/bin/psiber, build.sh lite): the Deck swept out across the color screen, its
+  items made and its event managers running, ready to type PostScript into. The catalog's
+  psiber.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
+steps:
+  - shell: "psiber >& /tmp/psiber.out &"
+    note: the jet runs csh
+  - wait: 90
+    note: the package loads; litecyber.ps then asks for the Deck's rectangle (reshapefromuser)
+  - click: [120, 160]
+    note: one corner (getwholerect is getclick, then getrect to the next click)
+  - point: [1000, 860]
+  - click: left
+    note: the other corner
+  - wait: 60
+    note: the Deck's items are made, it maps, and its event managers start
+  - wait: { stable: 3, screen: 2, within: 120 }
+  - mark: deck
+  - shot: deck
+  - save: psiber

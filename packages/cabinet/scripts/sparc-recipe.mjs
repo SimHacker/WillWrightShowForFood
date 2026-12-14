@@ -154,9 +154,9 @@ const mouse = primary.mouse;
 const sw = new Switch();
 sw.attach(primary.net, sw.nextAddress());
 
-/** A machine's console on ttya: what it printed, and the bytes a recipe's serial steps send it. */
+/** A machine's console on ttya: what it printed, and the bytes a recipe's serial steps send it, on ttya or ttyb. */
 function consoleOn(mm, echo) {
-	const c = { text: "", queue: [] };
+	const c = { text: "", queues: { a: [], b: [] } };
 	mm.scc1.a.port = {
 		tx(b) {
 			const ch = String.fromCharCode(b & 0x7f);
@@ -164,19 +164,23 @@ function consoleOn(mm, echo) {
 			if (echo) process.stdout.write(ch);
 		},
 	};
-	c.send = (text) => {
+	c.send = (text, port = "a") => {
+		const queue = c.queues[port];
 		for (const part of text.replace(/\\r/g, "\r").replace(/\\n/g, "\n").split(/(\{break\})/)) {
-			if (part === "{break}") c.queue.push(-1);
-			else for (const ch of part) c.queue.push(ch.charCodeAt(0));
+			if (part === "{break}") queue.push(-1);
+			else for (const ch of part) queue.push(ch.charCodeAt(0));
 		}
 	};
 	c.feed = () => {
-		const a = mm.scc1.a;
-		if (c.queue[0] === -1) {
-			c.queue.shift();
-			a.setLines(a.dcd, a.cts, true);
-			mm.schedule(mm.cpu.cycles + SS1.clock / 100, () => a.setLines(a.dcd, a.cts, false));
-		} else if (c.queue.length && a.receive(c.queue[0])) c.queue.shift();
+		for (const port of ["a", "b"]) {
+			const ch = mm.scc1[port];
+			const queue = c.queues[port];
+			if (queue[0] === -1) {
+				queue.shift();
+				ch.setLines(ch.dcd, ch.cts, true);
+				mm.schedule(mm.cpu.cycles + SS1.clock / 100, () => ch.setLines(ch.dcd, ch.cts, false));
+			} else if (queue.length && ch.receive(queue[0])) queue.shift();
+		}
 	};
 	return c;
 }
@@ -308,8 +312,13 @@ async function liveNext() {
 		const y = parse(readFileSync(file, "utf8"));
 		const liveOps = expandRecipe({ ...spec, steps: Array.isArray(y) ? y : y.steps }, libraries);
 		for (const png of templatesOf(liveOps)) if (!templates.has(png)) templates.set(png, await decodePng(readFileSync(resolve(here, png))));
-		player = playerFor(primary, ttya, "", liveOps, 0);
-		drivers[0].player = player;
+		// `machine: m1` plays them on a peer; its shots are m1-<name>.
+		const peer = y.machine && y.machine !== "m0" ? peers.find((p) => p.name === y.machine) : null;
+		if (y.machine && y.machine !== "m0" && !peer) throw new Error(`there is no machine ${y.machine}`);
+		player = peer ? playerFor(peer, peer.ttya, `${peer.name}-`, liveOps, 0) : playerFor(primary, ttya, "", liveOps, 0);
+		const d = drivers.find((d) => d.name === (peer?.name ?? "m0"));
+		if (d) d.player = player;
+		else drivers.push({ name: peer.name, player, feed: peer.ttya.feed });
 		liveJob = { file, from: ttya.text.length, lines: [] };
 		log(`live ${name}`);
 	} catch (e) {

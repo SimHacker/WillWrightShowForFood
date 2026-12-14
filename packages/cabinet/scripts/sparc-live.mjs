@@ -2,6 +2,7 @@
 // back (done or failed, the log, and the console since the steps began).
 //
 //   node scripts/sparc-live.mjs DIR 'YAML steps'      e.g. '[{shot: a}, {type: "abc"}]'
+//   node scripts/sparc-live.mjs DIR '{machine: m1, steps: [...]}'   on a peer, its shots m1-<name>
 //   node scripts/sparc-live.mjs DIR --psh 'code'      PostScript run by psh, its output on ttya
 //   node scripts/sparc-live.mjs DIR --psh -           the code from stdin
 //

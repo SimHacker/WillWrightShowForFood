@@ -12,7 +12,9 @@
 // open; the switch sends it each packet for another player, already in that player's terms,
 // and it hands what arrives back to the switch, which checks the source. Every two seconds it
 // tells the switch everything it knows, the room server's socket and each connection's WebRTC
-// statistics, for the network panel (NetworkPanel.svelte).
+// statistics, for the network panel (NetworkPanel.svelte). Each change in another player, their
+// arriving, saying who they are, a connection, ICE or channel state, the path ICE chose, their
+// leaving, goes to the browser's console: a line, and under it everything known about them.
 
 /** A packet waits on a channel with this much already queued: past it, it is dropped, as a full wire would. */
 const QUEUED = 1 << 20;
@@ -73,10 +75,10 @@ export function placeOf(me, p, mine, path) {
 /**
  * `fleet` names the switch, its build as well as its name: a tab left open from an older build has
  * a switch of its own, and an uplink keyed by the name alone would wait on its lock for good.
- * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, onstate?: (s: RoomState) => void }} o
- * @returns {() => void} stops it
+ * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, onstate?: (s: RoomState) => void }} o
+ * @returns {(() => void) & { rename: (name: string) => void }} stops it; `rename` tells the others a new name
  *
- * @typedef {{ room: string, player: number, players: { player: number, state: string }[], server: string, error: string }} RoomState
+ * @typedef {{ room: string, player: number, players: { player: number, name: string, state: string }[], server: string, error: string }} RoomState
  */
 export function startUplink(o) {
 	const server = o.server ?? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/rooms/ws`;
@@ -85,10 +87,10 @@ export function startUplink(o) {
 	let release = null;
 	/** @type {RoomState} */
 	const st = { room: o.room, player: -1, players: [], server, error: '' };
-	/** @type {Map<number, { pc: RTCPeerConnection, dc: RTCDataChannel, ice: RTCIceCandidateInit[], ready: boolean, sent: number, bytesSent: number, received: number, bytesReceived: number, dropped: number, about: { browser?: string, device?: string } | null, remotePublic: Set<string> }>} */
+	/** @type {Map<number, { pc: RTCPeerConnection, dc: RTCDataChannel, ice: RTCIceCandidateInit[], ready: boolean, sent: number, bytesSent: number, received: number, bytesReceived: number, dropped: number, about: { browser?: string, device?: string, name?: string } | null, remotePublic: Set<string>, since: number, why: string }>} */
 	const peers = new Map();
-	/** What this browser tells each player about itself, for placeOf. */
-	const me = { browser: browserId(), device: '' };
+	/** What this browser tells each player about itself: for placeOf, and the name its player chose. */
+	const me = { browser: browserId(), device: '', name: playerName(o.name ?? '') };
 	const meReady = deviceToken().then((d) => (me.device = d));
 	/** This browser's public addresses, from its server-reflexive candidates. @type {Set<string>} */
 	const mine = new Set();
@@ -99,11 +101,47 @@ export function startUplink(o) {
 	let retry = 1000;
 
 	const show = () =>
-		o.onstate?.({ ...st, players: [...peers].map(([player, p]) => ({ player, state: p.dc.readyState === 'open' ? 'open' : p.pc.connectionState })) });
+		o.onstate?.({ ...st, players: [...peers].map(([player, p]) => ({ player, name: p.about?.name ?? '', state: p.dc.readyState === 'open' ? 'open' : p.pc.connectionState })) });
 	const tell = () =>
 		o.port.postMessage({ net: 'room', room: st.player >= 0 ? o.room : '', player: Math.max(st.player, 0), open: [...peers].filter(([, p]) => p.dc.readyState === 'open').map(([n]) => n) });
 	/** @param {object} m */
 	const signal = (m) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify(m));
+
+	/** A change in player n, to the console: what happened, then all that is known of them. @param {number} n @param {string} what */
+	async function logPlayer(n, what) {
+		const p = peers.get(n);
+		if (!p) return;
+		const r = await peerReport(n);
+		const rtt = r.path?.rtt == null ? '' : `, ${(r.path.rtt * 1000).toFixed(1)} ms round trip`;
+		const route = r.path ? `, ${r.path.local?.type ?? '?'} to ${r.path.remote?.type ?? '?'} over ${r.path.local?.protocol ?? '?'}` : '';
+		console.groupCollapsed(`room ${o.room}: player${n} ${what}. ${r.where.says}; connection ${r.connection}, ICE ${r.ice}, channel ${r.channel.state}${route}${rtt}`);
+		console.log({
+			player: n,
+			name: p.about?.name || `player${n}`,
+			chosenName: !!p.about?.name,
+			room: o.room,
+			me: `player${st.player}`,
+			inRoomFor: `${((Date.now() - p.since) / 1000).toFixed(0)} s`,
+			came: p.why,
+			where: r.where,
+			browser: p.about?.browser || 'not said yet',
+			sameBrowser: !!p.about?.browser && p.about.browser === me.browser,
+			device: p.about?.device || 'not said yet',
+			sameDevice: !!p.about?.device && p.about.device === me.device,
+			theirPublicAddresses: [...p.remotePublic],
+			myPublicAddresses: [...mine],
+			connection: r.connection,
+			ice: r.ice,
+			signaling: p.pc.signalingState,
+			gathering: p.pc.iceGatheringState,
+			path: r.path,
+			channel: r.channel,
+			media: r.media,
+			server,
+			iceServers: iceServers.flatMap((i) => i.urls)
+		});
+		console.groupEnd();
+	}
 
 	o.port.onmessage = (e) => {
 		const d = e.data;
@@ -133,12 +171,17 @@ export function startUplink(o) {
 			received: 0,
 			bytesReceived: 0,
 			dropped: 0,
-			about: /** @type {{ browser?: string, device?: string } | null} */ (null),
-			remotePublic: /** @type {Set<string>} */ (new Set())
+			about: /** @type {{ browser?: string, device?: string, name?: string } | null} */ (null),
+			remotePublic: /** @type {Set<string>} */ (new Set()),
+			since: Date.now(),
+			why: offer ? 'was in the room when this player joined' : 'joined after this player'
 		};
 		peers.set(n, p);
+		logPlayer(n, offer ? 'is in the room' : 'came into the room');
 		meReady.then(() => signal({ type: 'signal', to: n, data: { about: me } }));
-		dc.onopen = dc.onclose = () => (tell(), show());
+		dc.onopen = dc.onclose = () => (tell(), show(), logPlayer(n, `channel ${dc.readyState}`));
+		pc.oniceconnectionstatechange = () => logPlayer(n, `ICE ${pc.iceConnectionState}`);
+		pc.sctp?.transport.iceTransport.addEventListener('selectedcandidatepairchange', () => logPlayer(n, 'took a new path'));
 		dc.onmessage = (e) => {
 			p.received++;
 			p.bytesReceived += e.data.byteLength;
@@ -151,6 +194,7 @@ export function startUplink(o) {
 		};
 		pc.onconnectionstatechange = () => {
 			show();
+			logPlayer(n, `connection ${pc.connectionState}`);
 			if (pc.connectionState === 'failed') pc.restartIce();
 		};
 		if (offer)
@@ -162,9 +206,11 @@ export function startUplink(o) {
 		return p;
 	}
 
-	function drop(n) {
+	/** @param {number} n @param {string} [why] */
+	function drop(n, why) {
 		const p = peers.get(n);
 		if (!p) return;
+		if (why) console.info(`room ${o.room}: player${n} ${why}, after ${((Date.now() - p.since) / 1000).toFixed(0)} s; it was ${p.about?.browser === me.browser ? 'in this browser' : p.about?.device === me.device ? 'on this computer' : 'elsewhere'}, and sent ${p.received} packets (${p.bytesReceived} bytes), took ${p.sent} (${p.bytesSent} bytes), dropped ${p.dropped}`);
 		peers.delete(n);
 		p.dc.close();
 		p.pc.close();
@@ -175,7 +221,12 @@ export function startUplink(o) {
 	/** @param {number} from @param {any} data */
 	async function onSignal(from, data) {
 		const p = peers.get(from) ?? peer(from, false);
-		if (data.about) return void (p.about = { browser: String(data.about.browser ?? ''), device: String(data.about.device ?? '') });
+		if (data.about) {
+			const was = p.about?.name;
+			p.about = { browser: String(data.about.browser ?? ''), device: String(data.about.device ?? ''), name: playerName(String(data.about.name ?? '')) };
+			show();
+			return void logPlayer(from, was === undefined ? 'said who they are' : was !== p.about.name ? `is now called ${p.about.name || `player${from}`}` : 'said who they are again');
+		}
 		if (data.candidate?.candidate) {
 			try {
 				const c = new RTCIceCandidate(data.candidate);
@@ -274,15 +325,16 @@ export function startUplink(o) {
 			if (m.type === 'welcome') {
 				st.player = m.player;
 				iceServers = m.iceServers ?? [];
+				console.info(`room ${o.room}: this tab is player${m.player}, with ${m.players.length - 1} other${m.players.length === 2 ? '' : 's'} there${m.players.length > 1 ? `: ${m.players.filter((/** @type {number} */ x) => x !== m.player).map((/** @type {number} */ x) => `player${x}`).join(', ')}` : ''}; room server ${server}`);
 				for (const n of m.players) if (n !== m.player) peer(n, true);
 				tell();
 				show();
 			} else if (m.type === 'signal') onSignal(m.from, m.data);
-			else if (m.type === 'left') drop(m.player);
+			else if (m.type === 'left') drop(m.player, 'left the room');
 			else if (m.type === 'error') ((st.error = m.error), show());
 		};
 		ws.onclose = () => {
-			for (const n of [...peers.keys()]) drop(n);
+			for (const n of [...peers.keys()]) drop(n, 'is cut off: the room server went away');
 			st.player = -1;
 			tell();
 			if (stopped) return;
@@ -303,7 +355,7 @@ export function startUplink(o) {
 		.catch((err) => ((st.error = String(err)), show()));
 	show();
 
-	return () => {
+	const stop = () => {
 		stopped = true;
 		ws?.close();
 		for (const n of [...peers.keys()]) drop(n);
@@ -311,6 +363,19 @@ export function startUplink(o) {
 		o.port.close();
 		release?.();
 	};
+	/** A new name for this player, told to every other. @param {string} name */
+	stop.rename = (name) => {
+		const n = playerName(name);
+		if (n === me.name) return;
+		me.name = n;
+		for (const k of peers.keys()) signal({ type: 'signal', to: k, data: { about: me } });
+	};
+	return stop;
+}
+
+/** A name a player chose, as SimCity and the others are given it: printable ASCII, 24 characters at most. @param {string} name */
+export function playerName(name) {
+	return name.replace(/[^\x20-\x7e]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
 }
 
 /** A room's name: an Amsterdam bridge and four random letters and digits, easy to read aloud and hard to guess. */
