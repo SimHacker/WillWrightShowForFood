@@ -59,10 +59,15 @@ server from `/data/releases/hyperties/packs/its/snaps/`, put there by
 blocks written on top of the packs it was taken on, so it is remade after the packs change.
 
 `scripts/ka10-its.mjs --save` makes one, after the commands have run, then loads it back into a
-fresh machine and types LOOK to prove it resumes (it must print the last `--wait` again):
+fresh machine and types LOOK, or `--check`, to prove it resumes (it must print the last `--wait`,
+or `--expect`):
 
 | Snapshot | Made with (after `--rung halves --login guest`) |
 | --- | --- |
+| `its.zip` | `--check :macsym --expect '(C1)'` |
+| `macsyma.zip` | `--cmd :macsym --wait '(C1)' --paper-from :macsym --check 'diff(x^3,x);' --expect '(C2)'` |
+| `maclisp.zip` | `--cmd :lisp --wait 'Alloc?' --cmd n --wait '*' --cmd '(setq base 10. ibase 10. *nopoint t)' --wait T --paper-from :lisp` |
+| `logo.zip` | `--cmd :clogo --wait '?' --paper-from :clogo` |
 | `adventure.zip` | `--cmd :adventure --wait INSTRUCTIONS --cmd no --wait GULLY` |
 | `zork.zip` | `--cmd ':print guest;..new. (udir)' --wait 'FILE NOT FOUND' --cmd ':create guest;_msgs_ guest' --wait 'for help.' --cmd '^C' --wait '*' --cmd :zork --wait 'lies by the door.' --paper-from :zork` |
 

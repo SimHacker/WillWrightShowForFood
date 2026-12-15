@@ -44,6 +44,9 @@
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry, values } = $props();
 
+	/** A program by its id, for the panels and briefs. @param {string} id */
+	const byId = (id) => /** @type {import('../its-programs.js').ItsProgram} */ (PROGRAMS.find((p) => p.id === id));
+
 	const tape = $derived(entry.runs?.boot === 'tape');
 	const mine = $derived(String(entry.runs?.program ?? 'ddt'));
 	const program = $derived(PROGRAMS.find((p) => p.id === mine));
@@ -408,9 +411,9 @@
 	const bar = toolbar('pdp10');
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
-		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, mud: mudPanel, monitor: monitorPanel };
+		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, adventure: adventurePanel, mud: mudPanel, monitor: monitorPanel };
 		/** @type {Record<string, import('svelte').Snippet>} */
-		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, mud: mudBrief, monitor: monitorBrief };
+		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, adventure: adventureBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
@@ -495,7 +498,14 @@
 	});
 	const s = $derived(pdp10.stats);
 	const runSummary = $derived(
-		pdp10.error ? pdp10.error : pdp10.phase || (s ? `${s.mips.toFixed(1)} MIPS · ${Math.floor(s.seconds)} s simulated · ${s.fast ? 'flat out' : 'real time'}` : 'not running yet')
+		pdp10.error
+			? pdp10.error
+			: pdp10.phase ||
+					(pdp10.halt && !pdp10.running
+						? `halted at ${pdp10.halt.pc}`
+						: s
+							? `${s.mips.toFixed(1)} MIPS · ${Math.floor(s.seconds)} s simulated · ${s.fast ? 'flat out' : 'real time'}`
+							: 'not running yet')
 	);
 	const disksSummary = $derived(
 		tape ? 'no packs: a tape on the bare machine' : s ? `${mb(s.packs.reduce((n, p) => n + p.bytes, 0))} fetched · ${s.packs.reduce((n, p) => n + p.dirty, 0)} blocks changed` : 'not read yet'
@@ -770,13 +780,14 @@
 	{@const run = runLine(p)}
 	{#if run}{@render lineButton(run)}{/if}{@render lineButton(p.quit)}
 {/snippet}
-{#snippet ddtBrief()}{@render programBrief(PROGRAMS[0])}{/snippet}
-{#snippet macsymaBrief()}{@render programBrief(PROGRAMS[1])}{/snippet}
-{#snippet lispBrief()}{@render programBrief(PROGRAMS[2])}{/snippet}
-{#snippet logoBrief()}{@render programBrief(PROGRAMS[3])}{/snippet}
-{#snippet zorkBrief()}{@render programBrief(PROGRAMS[4])}{/snippet}
-{#snippet mudBrief()}{@render programBrief(PROGRAMS[5])}{/snippet}
-{#snippet monitorBrief()}{@render programBrief(PROGRAMS[6])}{/snippet}
+{#snippet ddtBrief()}{@render programBrief(byId('ddt'))}{/snippet}
+{#snippet macsymaBrief()}{@render programBrief(byId('macsyma'))}{/snippet}
+{#snippet lispBrief()}{@render programBrief(byId('lisp'))}{/snippet}
+{#snippet logoBrief()}{@render programBrief(byId('logo'))}{/snippet}
+{#snippet zorkBrief()}{@render programBrief(byId('zork'))}{/snippet}
+{#snippet adventureBrief()}{@render programBrief(byId('adventure'))}{/snippet}
+{#snippet mudBrief()}{@render programBrief(byId('mud'))}{/snippet}
+{#snippet monitorBrief()}{@render programBrief(byId('monitor'))}{/snippet}
 {#snippet switchesBrief()}
 	<code title="The data switches in octal, bit 0 first">{dataSwitchesSeedText(pdp10.switches).slice(2)}</code>
 	<button class="die" aria-label="Jiggle" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
@@ -785,13 +796,14 @@
 	<span>{pdp10.phase || (pdp10.running ? 'Running' : pdp10.halt ? 'Halted' : 'Stopped')}</span>{@render readout()}
 {/snippet}
 
-{#snippet ddtPanel()}{@render programPanel(PROGRAMS[0])}{/snippet}
-{#snippet macsymaPanel()}{@render programPanel(PROGRAMS[1])}{/snippet}
-{#snippet lispPanel()}{@render programPanel(PROGRAMS[2])}{/snippet}
-{#snippet logoPanel()}{@render programPanel(PROGRAMS[3])}{/snippet}
-{#snippet zorkPanel()}{@render programPanel(PROGRAMS[4])}{/snippet}
-{#snippet mudPanel()}{@render programPanel(PROGRAMS[5])}{/snippet}
-{#snippet monitorPanel()}{@render programPanel(PROGRAMS[6])}{/snippet}
+{#snippet ddtPanel()}{@render programPanel(byId('ddt'))}{/snippet}
+{#snippet macsymaPanel()}{@render programPanel(byId('macsyma'))}{/snippet}
+{#snippet lispPanel()}{@render programPanel(byId('lisp'))}{/snippet}
+{#snippet logoPanel()}{@render programPanel(byId('logo'))}{/snippet}
+{#snippet zorkPanel()}{@render programPanel(byId('zork'))}{/snippet}
+{#snippet adventurePanel()}{@render programPanel(byId('adventure'))}{/snippet}
+{#snippet mudPanel()}{@render programPanel(byId('mud'))}{/snippet}
+{#snippet monitorPanel()}{@render programPanel(byId('monitor'))}{/snippet}
 
 {#snippet programsNode()}
 	<Outline

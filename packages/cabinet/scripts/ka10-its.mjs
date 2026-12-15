@@ -3,7 +3,7 @@
 // `boot ptr` reads DSKDMP off paper tape, then `its` and Altmode G start the system.
 //
 //   node scripts/ka10-its.mjs [workdir] [--rung simh|halves] [--login NAME] [--history N] [--seconds S]
-//                             [--fuzz DIAL] [--cmd TEXT --wait TEXT]... [--save ZIP]
+//                             [--fuzz DIAL] [--cmd TEXT --wait TEXT]... [--save ZIP [--check TEXT] [--expect TEXT]]
 //
 // After logging in, each --cmd is typed with a Return and the console is run until it prints
 // the --wait that follows it, so `--cmd :macsym --wait "(C1)" --cmd "diff(x^3,x);" --wait "(C2)"`
@@ -15,7 +15,8 @@
 // core, the packs' written blocks (ka10/snapshot.ts), page/worker.json (the system and the packs,
 // so the page loads it only onto the same) and page/console.json (the paper printed since login,
 // so the page shows the opening). It then loads the zip back into a fresh machine and types LOOK,
-// to prove the snapshot resumes. --paper-from TEXT starts the paper at the --cmd TEXT instead,
+// or --check TEXT, and waits for the last --wait, or --expect TEXT, to prove the snapshot
+// resumes. --paper-from TEXT starts the paper at the --cmd TEXT instead,
 // leaving out the steps before it. its/README.md has the commands for each snapshot.
 //
 // workdir holds dskdmp.rim and the packs rp03.0 to rp03.3 from the PDP-10/its
@@ -45,6 +46,8 @@ const rung = flag("--rung", "simh");
 const fuzz = flag("--fuzz", "");
 const save = flag("--save", "");
 const paperFrom = flag("--paper-from", "");
+const checkText = flag("--check", "LOOK");
+const expect = flag("--expect", "");
 const cmds = [];
 for (let i = args.indexOf("--cmd"); i >= 0; i = args.indexOf("--cmd")) {
 	const unescape = (t) => t.replace(/\\e/g, "\x1b").replace(/\^([@-_])/g, (_, c) => String.fromCharCode(c.charCodeAt(0) - 64));
@@ -181,18 +184,19 @@ if (save && ok) {
 	writeFileSync(save, bytes);
 	console.error(`[saved ${save}: ${(bytes.length / 1024).toFixed(0)} KB, ${store.files.size} files, ${lines.length} lines of paper]`);
 
-	// Load it back into a fresh machine on fresh packs and type LOOK: a game that resumes prints
-	// its room again, so the last --wait text comes back.
-	const room = cmds.at(-1)?.wait ?? "";
+	// Load it back into a fresh machine on fresh packs and type --check (LOOK): a game that resumes
+	// prints its room again, so --expect (the last --wait text) comes back.
+	const room = expect || (cmds.at(-1)?.wait ?? "");
 	const check = new ItsMachine({ rung, print: () => {} });
 	PACK_UNITS.forEach((name, u) => check.dp.attach(u, new FilePack(join(dir, name))));
 	check.loadSnapshot(await unpackZip(bytes));
 	const mark = check.output.length;
-	check.cty.type("LOOK\r");
-	const until = check.cpu.events.now + 5 * ticksPerSecond;
+	check.cty.type(`${checkText}\r`);
+	const until = check.cpu.events.now + 10 * ticksPerSecond;
 	while (check.cpu.events.now < until && check.output.indexOf(room, mark) < 0) check.cpu.run(10_000);
 	const resumed = !!room && check.output.indexOf(room, mark) >= 0;
-	console.error(resumed ? `[round-trip: LOOK printed ${JSON.stringify(room)} again, the snapshot resumes]` : `[round-trip: LOOK did not print ${JSON.stringify(room)}]`);
+	const said = `${JSON.stringify(checkText)} printed ${JSON.stringify(room)}`;
+	console.error(resumed ? `[round-trip: ${said}, the snapshot resumes]` : `[round-trip: ${JSON.stringify(checkText)} did not print ${JSON.stringify(room)}]`);
 	ok = resumed;
 }
 if (fuzz) console.error(`[fuzz ${fuzz}: ${cpu.float.perturbed} of ${cpu.float.results} floating results changed]`);

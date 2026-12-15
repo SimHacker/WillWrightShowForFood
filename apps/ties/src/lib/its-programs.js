@@ -478,4 +478,4 @@ export const programFor = (id) => PROGRAMS.find((p) => p.id === id);
  * @param {ItsProgram} p @returns {ItsLine | undefined}
  */
 export const runLine = (p) =>
-	p.start.length ? { label: p.start.map((s) => s.keys.replace(/\r$/, '')).join('\n'), title: `Start ${p.title}`, steps: p.start } : undefined;
+	p.start.length ? { label: p.start.flatMap((s) => (s.keys ? [s.keys.replace(/\r$/, '')] : [])).join('\n'), title: `Start ${p.title}`, steps: p.start } : undefined;

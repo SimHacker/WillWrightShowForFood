@@ -15,15 +15,15 @@ entries:
     title: PDP-10 ITS
     path: systems/its
     order: 1
-    description: "MIT's Incompatible Timesharing System on a KA10 PDP-10, from the PDP-10/its project's packs: boot, log in, and DDT's star prompt."
+    description: "MIT's Incompatible Timesharing System on a KA10 PDP-10, from the PDP-10/its project's packs: logged in, at DDT's star prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS."
     tags: { system: its, by: mit }
-    runs: { program: ddt }
+    runs: { program: ddt, snapshot: snaps/its.zip }
   - id: macsyma
     title: PDP-10 ITS MACSYMA
     path: languages/macsyma
-    description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate."
+    description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate. A snapshot loads it in an instant, logged in as GUEST at its (C1) prompt; another login boots ITS and types :macsym."
     tags: { system: its, by: mit }
-    runs: { program: macsyma }
+    runs: { program: macsyma, snapshot: snaps/macsyma.zip }
   - id: zork
     title: PDP-10 ITS Zork
     path: games/zork
@@ -45,15 +45,15 @@ entries:
   - id: maclisp
     title: PDP-10 ITS MacLisp
     path: languages/maclisp
-    description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10."
+    description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and counting in decimal; another login boots ITS and types :lisp."
     tags: { system: its, by: mit }
-    runs: { program: lisp }
+    runs: { program: lisp, snapshot: snaps/maclisp.zip }
   - id: logo
     title: PDP-10 ITS Logo
     path: languages/logo
-    description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt."
+    description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS and types :clogo."
     tags: { system: its, by: mit }
-    runs: { program: logo }
+    runs: { program: logo, snapshot: snaps/logo.zip }
   - id: hhtest
     title: PDP-10 HHTEST
     path: diagnostics/hhtest
