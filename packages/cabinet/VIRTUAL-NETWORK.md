@@ -243,6 +243,24 @@ What does need limits is what reaches the real world, all of it outside the gues
 - **Your own speakers and screen**: the page's mute and its pointer and keyboard release are
   the player's, and nothing in a guest can take them away.
 
+### Claude as the red team [proposed] (Don, 15 December 2026)
+
+The fun part is letting Claude loose to test all this. It sits at a terminal on a machine in a
+room, typing through the console's language-model grant ([LINES.md](LINES.md)), with the
+period's tools and the room's goals. Its findings go in the repo as bugs.
+
+- **At each trust level:** in a lab room, the meta game: pranks, a worm, windows on another
+  player's screen. In a campus or production room, it tries to cross between players, which
+  the switch should stop.
+- **Against the boundaries outside the guests:** these are the ones that count. The switch's and
+  the router's rules, the adapter's services at `.1`, the server's caps, the page's mute and its
+  pointer and keyboard release. It tries to loosen each from inside a machine, and from a
+  player's browser.
+- **In a sealed room** first, on machines where nothing real is at stake, as the worm of 1988
+  would be shown. Anything aimed at the real server is run by Don, on purpose.
+- **As a player too:** it can be one of the other players in a room, to test what a stranger
+  can do to you.
+
 ## For SimCity on two SPARCstations
 
 1. The LANCE's transmit and receive connected through the worker to the page's adapter.
