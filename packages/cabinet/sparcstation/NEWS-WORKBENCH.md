@@ -1214,7 +1214,10 @@ and his PDP-7 Forth with its live demo.
       with attachments and pictures in the message, from the spool or over POP3 and IMAP.
       Netscape 1.0 sends mail but doesn't read it.
       The mission (Don, 15 December 2026): get a key for another SPARCstation, one without
-      one, so a character can play SimCity (which character is open). A joining player's
+      one, so a character can play SimCity. There can be several characters, each playing a
+      very different game: good or evil, greedy or generous. Their recordings carry their
+      chat comments too, read out loud in each one's own voice (the page's cast of voices).
+      Which characters is open. A joining player's
       machine is unlicensed already ([PAGE-AND-GUEST.md](PAGE-AND-GUEST.md#the-machines-id-a-link-that-breaks-the-key),
       item 4), so that machine can be the one. When the key works, the character plays: the
       machine is given that character's recorded input events, keys and mouse, as an event
