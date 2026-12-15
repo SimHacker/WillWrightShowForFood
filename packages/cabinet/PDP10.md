@@ -9,8 +9,8 @@ memory into its own address space. That last part has its own document,
 The KA10 shares devices with the PDP-7. The PDP-7 has a Korz CPU, a Korz Type 340, a light pen,
 a teletype, a paper tape reader, a Turing machine coprocessor, an Ultimate Machine, a DataHand, a
 link to tiny-titan, and a file service. The KA10 gets its own CPU and bus and uses the same
-device code, each device through a binding for the KA10's I/O instructions
-([DEVICES.md](DEVICES.md#the-layers)). So ITS's 340 programs draw on the same 340 code that
+device code, each device through an adaptor for the KA10's I/O instructions
+([DEVICES.md](DEVICES.md#three-parts-and-a-toolkit)). So ITS's 340 programs draw on the same 340 code that
 PIXIE draws on, the DataHand drives LLOGO's dials as it drives Forth's turtle, and a PDP-10 job
 can map the PDP-7's core into its address space and read PIXIE's rings with half-word
 instructions.

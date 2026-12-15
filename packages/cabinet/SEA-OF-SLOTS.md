@@ -34,7 +34,7 @@ The [PDP-7](https://en.wikipedia.org/wiki/PDP-7) draws lines on a DEC [Type 340]
 a [light pen](https://en.wikipedia.org/wiki/Light_pen), the input device that complements it: the pen sees the beam pass under it and tells
 the program which line you're pointing at.
 
-It also has a [Turing machine coprocessor](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TURING-ENGINE.md) plugged into its I/O bus, and a [DataHand](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/DEVICES.md#the-datahand-layer-by-layer) that reads your
+It also has a [Turing machine coprocessor](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TURING-ENGINE.md) plugged into its I/O bus, and a [DataHand](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/DEVICES.md#the-datahand-part-by-part) that reads your
 hand through a webcam. And it has Marvin Minsky's Ultimate Machine, the box whose only function is
 to switch itself off. [Claude Shannon](https://en.wikipedia.org/wiki/Claude_Shannon) [built the real one](https://www.youtube.com/watch?v=cZ34RDn34Ws), and Minsky [tells how it
 came about](https://www.webofstories.com/play/marvin.minsky/127). Ours is [device 56](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/TURING-ENGINE.md#the-ultimate-machine).

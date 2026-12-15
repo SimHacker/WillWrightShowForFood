@@ -34,14 +34,14 @@ instruction set, with the EAE and 32K of memory, a Type 340 display, light pen, 
 tape and disk. It runs 1960s and 1970s programs from their own binaries: SYMELEC, DUEL, PDP-7
 UNIX and Forth among them. The programs are listed [below](#the-rungs-climbed-so-far). It also
 has devices no PDP-7 ever had: a [Turing engine](TURING-ENGINE.md), Minsky's Ultimate Machine
-(Shannon built it), and a [DataHand](DEVICES.md#the-datahand-layer-by-layer) driven by camera
+(Shannon built it), and a [DataHand](DEVICES.md#the-datahand-part-by-part) driven by camera
 hand tracking.
 
 **Next: invented devices, more CPUs, and features across all of them.**
 
 - More devices: frame buffers, tile engines, and the CAM-6 cellular automata machine
   ([CARTRIDGES.md §5](CARTRIDGES.md#5-the-cellular-automata-machine-as-cartridges)). Other CPUs
-  use the same devices through adaptors, the binding layer in
+  use the same devices through adaptors, as in
   [DEVICES.md](DEVICES.md#how-a-device-reaches-a-machine).
 - More CPUs in TypeScript, sharing the PDP-7's framework, devices and memory map: a KA10
   running ITS ([PDP10.md](PDP10.md)) and a PDP-11 for the GT40 and the Knight TV, joined by

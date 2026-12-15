@@ -693,8 +693,8 @@ Plug virtual devices into virtual machines they were never built for: a VPL Data
 PDP-7, tracking your real hand with computer vision; an Engelbart mouse and keyset on
 the PDP-7, or on an Apple ][ as PDL(0), PDL(1) and three buttons.
 
-The full layering, with an interpreter layer for gestures and accessibility between the
-instrument and the machine, and what's built: [DEVICES.md](DEVICES.md).
+A generic device, a CPU and one adaptor between them, with a toolkit of recognizers for
+gestures and accessibility, and what's built: [DEVICES.md](DEVICES.md).
 
 **Split the device from the port.** A device is two halves:
 

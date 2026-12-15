@@ -7,8 +7,8 @@ stream recorded on the PDP-7's Type 340 plays into the 340 on the KA10, and woul
 340 bound to an Apple ][ or a SPARCstation, unchanged.
 
 This is the port format [DESIGN.md](DESIGN.md#placement-what-can-run-where) already requires
-("plain data stamped with machine time"), written down, at layer 3 of
-[DEVICES.md](DEVICES.md#the-layers), the abstract device. Recordings in a cartridge are made of
+("plain data stamped with machine time"), written down: what a generic device says, before
+its adaptor turns it into what one CPU wants ([DEVICES.md](DEVICES.md#three-parts-and-a-toolkit)). Recordings in a cartridge are made of
 it ([CARTRIDGES.md §3a](CARTRIDGES.md#3a-branching-from-a-running-machine-proposed)).
 
 ## Each device speaks its own dialect
@@ -82,48 +82,53 @@ events:
 Each is defined where its device is: the kinds, their arguments and units, how to apply one to
 the device, and how the device's input is recorded as one.
 
-## Transformers: code between the person and the machine
+## Adaptors: the code between the device and the CPU
 
-Plugging a device into the backplane beside a CPU puts a chain of transformers between the
-device's stream and its binding. A transformer is a TypeScript class with its own state, free to
-do anything that makes the machine easier and more powerful to use:
+Plugging a generic device into the backplane beside a CPU means one adaptor between them
+([DEVICES.md](DEVICES.md#three-parts-and-a-toolkit)). An adaptor is a TypeScript class with its
+own state, free to do anything that makes the machine easier and more powerful to use:
 
-- translate between dialects, and between a device's dialect and what the CPU's binding wants
-  (a pen as a Sun mouse, `hand21` as keyset chords, Type 5 keys as Apple ][ bytes);
-- eat events, change them, and synthesize events of any kind on any schedule;
-- look at the machine through its adapter: its screens as pictures, its text, what a binding can
-  read of its memory (where the SYMELEC cross is);
+- translate between the device's dialect and what the CPU wants (the hand's floating point as
+  scaled 18-bit integers in the Forth turtle's units, a pen as a Sun mouse, Type 5 keys as
+  Apple ][ bytes);
+- eat events, change them, and make events of any kind on any schedule;
+- be the device on the CPU's bus: answer its instructions, raise flags and interrupts, read and
+  write memory;
+- look at the machine: its screens as pictures, its text, its memory (where the SYMELEC cross
+  is);
 - keep state across events: a chord half pressed, a drag in progress, a word half spoken.
 
-DEVICES.md's interpreter layer is made of these: gesture recognizers, chord tables, Dasher, pie
-menus, the mouse profiles of [PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md) (Shift-click
-pies, dwell, sticky modifiers, mouse keys), the pen's interpolation between browser frames, and
-the choice between the camera's hand, the sliders and the demo hand that `hand-controller.js`
-makes today. The screen angel is one too, working in the gaps: it watches the screens and the
-stream, types what the person means, waits out the dialog, offers the moves that work now, and
-plays programs.
+It is written with the adaptor toolkit, so it stays short: fixed point, vectors, register files,
+machine-time scheduling, recognizers (gestures, chords, pie menus, the mouse profiles of
+[PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md), the pen's interpolation between browser
+frames), and for each CPU its instructions, interrupts and memory mapping, declared once for
+both the procedural and the Korz emulators.
 
 ```ts
-interface Transformer {
+interface Adaptor<Event> {
 	readonly name: string;
-	attach(ctx: TransformerContext): void; // now(), at(t, fn), emit(e), screens(), text(), say()
-	event(e: StreamEvent): void;           // pass it on, change it, eat it, or emit others
-	save(): unknown;                       // its state, kept in the machine's snapshots
+	attach(ctx: AdaptorContext): void; // now(), at(t, fn), emit(e), screens(), text(), memory
+	event(e: Event): void;             // from the generic device: use it, keep it, eat it, emit others
+	save(): unknown;                   // its state, kept in the machine's snapshots
 	restore(s: unknown): void;
+	// and the CPU's own device interface: iot() and korzSlots() on the PDP-7, soft switches on the Apple ][
 }
 ```
 
-- **Time.** A transformer is where the person's time meets the machine's. What it emits is
-  stamped in machine time, and what it schedules goes through `at`, on the machine's clock, so a
-  replay comes out the same. The person's timings (a double click, a dwell) are measured on the
-  stamps of the events coming in.
-- **Snapshots** hold every transformer's state, so a resumed machine has the same half-typed
-  chord it was saved with.
-- **Recording** taps the chain at either end: before it, the instrument's events, to play again
-  through a better recognizer later; after it, the device's events, which replay exactly without
-  the transformers. A recording says which.
-- **Trust.** Transformers are code in the repo, reviewed like any device. A cartridge names the
-  ones it wants and sets their options; what arrives inside a cartridge stays data.
+- **Time.** An adaptor is where the person's time meets the machine's. What it emits is stamped
+  in machine time, and what it schedules goes through `at`, on the machine's clock, so a replay
+  comes out the same. The person's timings (a double click, a dwell) are measured on the stamps
+  of the events coming in.
+- **Snapshots** hold every adaptor's state, so a resumed machine has the same half-typed chord
+  it was saved with.
+- **Recordings** are of generic devices, in their dialects. A recording says which one: the hand,
+  to play again through a better recognizer later, or the keyset made from it.
+- **Trust.** Adaptors are code in the repo, reviewed like any device. A cartridge names the ones
+  it wants and sets their options; what arrives inside a cartridge stays data.
+
+The screen angel works in the gaps the same way, at the page: it watches the screens and feeds
+the devices' streams, typing what the person means, waiting out the dialog, offering the moves
+that work now, and playing programs.
 
 ## Programs: the same words, with control
 
@@ -155,6 +160,47 @@ Programs are data from a fixed vocabulary and never JavaScript, since cartridges
 Loops are allowed with a budget: each `repeat` and `until` has a cap on iterations and on machine
 seconds, so a looping program stops instead of hanging the page.
 
+### A drag is a turtle's walk
+
+Building in SimCity is Logo already: a pie menu gesture picks the tool, which is choosing the
+pen, and a drag lays a long road or rail, paints a park or a row of buildings, which is walking
+the turtle with the pen down. A recorded session of that, scooped into a program, reads as
+turtle steps in the game's own units, tiles:
+
+```yaml
+define:
+  ring-road:
+    params: [side]
+    steps:
+      - pick: road                 # the tool pie's slice; the adaptor draws the stroke
+      - pendown
+      - repeat: 4
+        steps: [{ forward: '${side}' }, { right: 90 }]
+      - penup
+steps:
+  - call: ring-road
+    side: 20
+  - pick: residential
+  - repeat: 6
+    steps: [stamp, { forward: 3 }]
+```
+
+Then Logo's ideas apply as they are: procedures with inputs, `repeat`, a grid of avenues from a
+square, a row of houses from a stamp and a step. The adaptor for that machine turns tiles into
+its pointing device's moves, through where the map view is scrolled and how far it is zoomed.
+
+- **A pie selection is a turtle stroke too**: a heading and a distance from where the button
+  went down. Mark-ahead, drawing the gesture without waiting for the menu to show, is the same
+  stroke, so a recorded gesture plays back as one, and a program can say `pick: road` and leave
+  the stroke to the adaptor.
+- **Turning a drag into steps** uses the toolkit's rounding that carries each step's error into
+  the next, as the DataHand plans a hand as turtle moves, so the program's road ends on the tile
+  where the drag did.
+- **The same turtle** draws on the PDP-7's 340 in Forth, walks the floor in
+  [LOGO-TURTLE.md](LOGO-TURTLE.md), and lays roads in SimCity, so a child's square is a ring
+  road on one machine and a picture on another. In a SimCityNet room the other players' strokes
+  arrive as the same events.
+
 ## Sources
 
 A stream can be stored, computed or live, and the player cannot tell which:
@@ -170,9 +216,10 @@ Any source can be recorded, and any recording can be a source.
 
 ## What changes in the code
 
-1. `src/stream/`: the envelope, header, recorder and player, the dialect registry, the
-   transformer chain, and the program interpreter. `SessionRecorder` and `replaySession` become the recorder and the raw
-   player; version 2 sessions are read by mapping `sw`, `pen`, `tty`, `poke` and `go` to their
+1. `src/stream/`: the envelope, header, recorder and player, the dialect registry, the adaptor
+   interface, and the program interpreter, beside the adaptor toolkit
+   ([DEVICES.md](DEVICES.md#built-and-planned)). `SessionRecorder` and `replaySession` become
+   the recorder and the raw player; version 2 sessions are read by mapping `sw`, `pen`, `tty`, `poke` and `go` to their
    dialects.
 2. The PDP-7 page records every pen by number with its color, not only the mouse's pen.
 3. The light pen demos emit `type340-pen` events in seconds, so a demo plays on the KA10's 340
@@ -182,9 +229,8 @@ Any source can be recorded, and any recording can be a source.
 5. The SPARC recipes' ops become `sun-type5`, `sun-mouse` and `serial` events, and `RecipeHost`
    becomes the SPARCstation's machine adapter.
 6. The Apple ][ angel's looks and states run in the same interpreter, with `apple2-keyboard`,
-   and the angel becomes a transformer on every machine; `hand-controller.js`'s choice of hand
-   becomes one too.
-7. The KA10: its switches, teletype and pens.
+   and the angel works on every machine.
+7. The KA10: its switches, teletype and pens, each through a KA10 adaptor.
 
 ## Open questions
 
