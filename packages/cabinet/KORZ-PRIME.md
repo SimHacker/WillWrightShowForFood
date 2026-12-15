@@ -413,8 +413,8 @@ look and type; `truss`, `tap`, `watch`, `break`, `slot` and `resume` on Korz slo
 interpreter, which cost nothing until one is installed
 ([SPARCSTATION.md](SPARCSTATION.md#korz-slots-on-the-interpreter-partly-built-don-15-december-2026)).
 
-**The skill** is the part the model reads. It says which command answers which question, and
-how to chain them, with recipes:
+**The skill** is the part the model reads: [skills/mx/SKILL.md](../../skills/mx/SKILL.md). It
+says which command answers which question, and how to chain them, with recipes:
 - find a process by name, show its files and sockets, follow its output, answer its prompt;
 - watch a SimCity game through its Tcl, and act on what the expect handlers parse;
 - trace one process's system calls with a slot, then remove it;

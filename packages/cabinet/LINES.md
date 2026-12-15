@@ -454,7 +454,8 @@ it yet and `net` misses its sockets. Reading u areas from swap (`sd0b`) closes t
    - `MachineLink` over a Unix socket from the live run, with `mx ls`, `ps`, `stat`, `port`,
      `type`, `shot` and `expect`, in text, JSON and YAML **[built]**;
    - `files` and `net` from the disk's headers **[built]**; u areas from swap;
-   - `mx tcl` and `mx sh`, then the skill;
+   - the skill, [skills/mx/SKILL.md](../../skills/mx/SKILL.md) **[built]**;
+   - `mx tcl` and `mx sh`;
    - `truss`, `tap`, `watch`, `break` and `slot` on the SPARC's slots **[built]**; data
      watchpoints and `inject`;
    - the tab and room carriers, with tokens for roles.
