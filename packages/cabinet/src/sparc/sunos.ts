@@ -146,6 +146,64 @@ function commOf(r: Reader, proc: number, uarea: number): string | null {
 	return r.string(uarea + U_COMM, MAXCOMLEN);
 }
 
+/** SunOS 4.1.4's system calls by number, from the disk's <sys/syscall.h>. `ta 0` with the number in %g1. */
+export const SUNOS_CALLS: Readonly<Record<number, string>> = {
+	1: "exit", 2: "fork", 3: "read", 4: "write", 5: "open", 6: "close", 7: "wait4", 8: "creat",
+	9: "link", 10: "unlink", 11: "execv", 12: "chdir", 14: "mknod", 15: "chmod", 16: "chown",
+	19: "lseek", 20: "getpid", 24: "getuid", 26: "ptrace", 33: "access", 36: "sync", 37: "kill",
+	38: "stat", 40: "lstat", 41: "dup", 42: "pipe", 44: "profil", 47: "getgid", 51: "acct",
+	53: "mctl", 54: "ioctl", 55: "reboot", 57: "symlink", 58: "readlink", 59: "execve", 60: "umask",
+	61: "chroot", 62: "fstat", 64: "getpagesize", 65: "msync", 69: "sbrk", 70: "sstk", 71: "mmap",
+	72: "vadvise", 73: "munmap", 74: "mprotect", 75: "madvise", 76: "vhangup", 78: "mincore",
+	79: "getgroups", 80: "setgroups", 81: "getpgrp", 82: "setpgrp", 83: "setitimer", 85: "swapon",
+	86: "getitimer", 87: "gethostname", 88: "sethostname", 89: "getdtablesize", 90: "dup2",
+	91: "getdopt", 92: "fcntl", 93: "select", 94: "setdopt", 95: "fsync", 96: "setpriority",
+	97: "socket", 98: "connect", 99: "accept", 100: "getpriority", 101: "send", 102: "recv",
+	104: "bind", 105: "setsockopt", 106: "listen", 108: "sigvec", 109: "sigblock", 110: "sigsetmask",
+	111: "sigpause", 112: "sigstack", 113: "recvmsg", 114: "sendmsg", 115: "vtrace",
+	116: "gettimeofday", 117: "getrusage", 118: "getsockopt", 120: "readv", 121: "writev",
+	122: "settimeofday", 123: "fchown", 124: "fchmod", 125: "recvfrom", 126: "setreuid",
+	127: "setregid", 128: "rename", 129: "truncate", 130: "ftruncate", 131: "flock", 133: "sendto",
+	134: "shutdown", 135: "socketpair", 136: "mkdir", 137: "rmdir", 138: "utimes", 140: "adjtime",
+	141: "getpeername", 142: "gethostid", 144: "getrlimit", 145: "setrlimit", 146: "killpg",
+	150: "getsockname", 151: "getmsg", 152: "putmsg", 153: "poll", 155: "nfssvc",
+	156: "getdirentries", 157: "statfs", 158: "fstatfs", 159: "unmount", 160: "async_daemon",
+	161: "getfh", 162: "getdomainname", 163: "setdomainname", 165: "quotactl", 166: "exportfs",
+	167: "mount", 168: "ustat", 169: "semsys", 170: "msgsys", 171: "shmsys", 172: "auditsys",
+	173: "rfssys", 174: "getdents", 175: "setsid", 176: "fchdir", 177: "fchroot", 178: "vpixsys",
+	179: "aioread", 180: "aiowrite", 181: "aiowait", 182: "aiocancel", 183: "sigpending",
+	185: "setpgid", 186: "pathconf", 187: "fpathconf", 188: "sysconf", 189: "uname",
+};
+
+/** The process the kernel is running now (`masterprocp`): its proc, pid and command name. */
+export function sunosCurrent(m: Peek, syms: Symbols): { proc: number; pid: number; comm: string } | null {
+	const at = syms.get("_masterprocp");
+	if (!at) return null;
+	const r = new Reader(m);
+	const proc = r.word(at.value);
+	if (!proc) return null;
+	const pid = r.half(proc + P_PID);
+	if (pid == null) return null;
+	return { proc, pid, comm: commOf(r, proc, r.word(proc + P_UAREA) ?? 0) ?? SYSTEM_NAMES[pid] ?? "" };
+}
+
+/** Bytes of user memory, through the current context; stops at the first unmapped word. */
+export function sunosBytes(m: Peek, va: number, n: number): Uint8Array {
+	const r = new Reader(m);
+	const out = new Uint8Array(n);
+	for (let i = 0; i < n; i++) {
+		const b = r.byte(va + i);
+		if (b == null) return out.subarray(0, i);
+		out[i] = b;
+	}
+	return out;
+}
+
+/** A NUL-terminated string of user memory. */
+export function sunosString(m: Peek, va: number, max = 256): string {
+	return new Reader(m).string(va, max);
+}
+
 /** The processes, in the kernel's allproc order; null if the kernel's tables can't be read. */
 export function sunosProcs(m: Peek, syms: Symbols, limit = 1024): SunosProc[] | null {
 	const allproc = syms.get("_allproc");

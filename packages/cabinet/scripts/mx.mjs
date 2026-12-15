@@ -22,7 +22,17 @@
 //   play FILE.yml|-                 program steps (src/stream/program.ts), with expect cases
 //   save NAME                       a snapshot of the running machine
 //   peek ADDR [COUNT]               words of memory through the MMU (hex address)
+//   truss [PID|NAME...] [--calls read,write] [--fd 0,1] [--bytes N]
+//                                   system calls as they return, truss from outside
+//   tap PID|NAME FD                 the bytes a process reads and writes on a descriptor, raw
+//   watch                           events from slots: stops, emits, errors
+//   break ADDR [--ctx N] [--by BY]  stop before the instruction at ADDR (hex)
+//   slot add FILE|JSON | slot ls | slot rm BY
+//                                   Korz slots as data (src/sparc/slots.ts)
+//   resume                          let a machine a slot stopped run on
 //   raw JSON                        one request as JSON, every reply printed
+//
+// Streams (port, truss, tap, watch) end with ^C, after --count N items, or after --for S seconds.
 //
 // --to defaults to $MX_TO, else the newest /tmp/sparc-recipe/*/link.sock. local:DIR means DIR/link.sock.
 
@@ -41,13 +51,14 @@ for (let i = 0; i < argv.length; i++) {
 	else words.push(a);
 }
 const format = flags.has("json") ? "json" : flags.has("yaml") ? "yaml" : "text";
+process.stdout.on("error", (e) => process.exit(e.code === "EPIPE" ? 0 : 1));
 const [command, ...rest] = words;
 
 function usage(code = 2) {
 	const text = readFileSync(new URL(import.meta.url), "utf8")
 		.split("\n")
 		.filter((l) => l.startsWith("//"))
-		.slice(1, 26)
+		.slice(1, 36)
 		.map((l) => l.replace(/^\/\/ ?/, ""))
 		.join("\n");
 	(code ? process.stderr : process.stdout).write(`${text}\n`);
@@ -132,6 +143,20 @@ const duration = (s) => {
 	const m = Math.floor((s % 3600) / 60);
 	return `${d ? `${d} day${d > 1 ? "s" : ""}, ` : ""}${h}:${String(m).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 };
+
+/** A stream's end: after --count items or --for seconds, if given. */
+function streamEnd(link) {
+	let left = flags.has("count") ? Number(flags.get("count")) : Infinity;
+	const quit = () => {
+		link.close();
+		process.exit(0);
+	};
+	if (flags.has("for")) setTimeout(quit, Number(flags.get("for")) * 1000);
+	process.on("SIGINT", quit);
+	return () => {
+		if (--left <= 0) setTimeout(quit, 50);
+	};
+}
 
 async function main() {
 	const link = open();
@@ -294,6 +319,81 @@ async function main() {
 				for (let i = 0; i < r.words.length; i += 4)
 					lines.push(`${((addr + i * 4) >>> 0).toString(16).padStart(8, "0")}: ${r.words.slice(i, i + 4).map((w) => (w == null ? "--------" : (w >>> 0).toString(16).padStart(8, "0"))).join(" ")}`);
 				print(r, lines.join("\n"));
+				break;
+			}
+			case "truss":
+			case "tap": {
+				const words = command === "tap" ? rest.slice(0, 1) : rest;
+				if (command === "tap" && rest.length < 2) usage();
+				let pids = [];
+				const names = words.filter((w) => !/^\d+$/.test(w));
+				pids = words.filter((w) => /^\d+$/.test(w)).map(Number);
+				if (names.length) {
+					const { procs } = await ask("ps");
+					for (const n of names) {
+						const hit = procs.filter((p) => p.command.includes(n));
+						if (!hit.length) throw new Error(`no process ${n}`);
+						pids.push(...hit.map((p) => p.pid));
+					}
+				}
+				const split = (k) => (flags.has(k) ? String(flags.get(k)).split(",").filter(Boolean) : undefined);
+				const fds = command === "tap" ? [Number(rest[1])] : split("fd")?.map(Number);
+				const calls = command === "tap" ? ["read", "write", "recv", "send", "recvfrom", "sendto"] : split("calls");
+				const bytes = flags.has("bytes") ? Number(flags.get("bytes")) : command === "tap" ? 4096 : undefined;
+				const tick = streamEnd(link);
+				const stream = link.ask("truss", { ...(pids.length ? { pids } : {}), ...(calls ? { calls } : {}), ...(fds ? { fds } : {}), ...(bytes ? { bytes } : {}) }, (c) => {
+					if (format === "json") process.stdout.write(`${JSON.stringify(c)}\n`);
+					else if (format === "yaml") process.stdout.write(`---\n${stringify(c)}`);
+					else if (command === "tap") {
+						if (c.data && c.result > 0) process.stdout.write(Buffer.from(c.data, "latin1"));
+					} else process.stdout.write(`${c.line}\n`);
+					tick();
+				});
+				const r = await stream.done;
+				if (r.error) throw Object.assign(new Error(r.error), { reply: r });
+				return;
+			}
+			case "watch": {
+				const tick = streamEnd(link);
+				const stream = link.ask("watch", {}, (e) => {
+					if (format === "text") process.stdout.write(`${e.kind} ${e.by} ${e.selector} pc ${e.pc} ctx ${e.ctx}${e.args?.length ? ` ${JSON.stringify(e.args)}` : ""}\n`);
+					else print(e);
+					tick();
+				});
+				const r = await stream.done;
+				if (r.error) throw Object.assign(new Error(r.error), { reply: r });
+				return;
+			}
+			case "break": {
+				if (!rest[0]) usage();
+				const pc = parseInt(rest[0], 16) >>> 0;
+				const by = flags.get("by") ?? "mx/break";
+				const r = await ask("slot.add", { spec: { selector: "exec", guard: { pc, ...(flags.has("ctx") ? { ctx: Number(flags.get("ctx")) } : {}) }, by, do: "stop", doc: `break at ${rest[0]}` } });
+				print(r, `break at ${pc.toString(16)} as ${by}`);
+				break;
+			}
+			case "slot": {
+				const [sub, arg] = rest;
+				if (sub === "ls") {
+					const r = await ask("slot.ls");
+					const rows = r.slots.map((x) => ({ ...x, guard: JSON.stringify(x.guard), do: x.do ?? "run", error: x.error ?? "" }));
+					print(r, [table(rows, [["BY", "by"], ["SELECTOR", "selector"], ["DO", "do"], ["COUNT", "count"], ["GUARD", "guard"], ["ERROR", "error"]]), r.stopped ? `stopped at ${r.stopped.pc} by ${r.stopped.by}: ${r.stopped.reason}` : ""].filter(Boolean).join("\n"));
+				} else if (sub === "add") {
+					if (!arg) usage();
+					const text = arg.trim().startsWith("{") ? arg : readFileSync(arg === "-" ? 0 : arg, "utf8");
+					const y = parse(text);
+					for (const spec of Array.isArray(y) ? y : [y]) await ask("slot.add", { spec });
+					print({ added: Array.isArray(y) ? y.length : 1 }, `added ${Array.isArray(y) ? y.length : 1}`);
+				} else if (sub === "rm") {
+					if (!arg) usage();
+					const r = await ask("slot.rm", { by: arg });
+					print(r, `removed ${r.removed}`);
+				} else usage();
+				break;
+			}
+			case "resume": {
+				const r = await ask("resume");
+				print(r, r.was ? `resumed from ${r.was.pc} (${r.was.by})` : "it wasn't stopped");
 				break;
 			}
 			case "raw": {

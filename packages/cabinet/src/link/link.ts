@@ -52,13 +52,24 @@ export interface LinkMachine {
 	net?(): unknown[] | null;
 	/** What is queued in a socket, to be read or sent, as text. */
 	queued?(socket: number, which: "rcv" | "snd"): string;
+	/** System calls as they return, truss from outside; returns the function that stops tracing. */
+	truss?(opts: { pids?: number[] | undefined; calls?: string[] | undefined; fds?: number[] | undefined; bytes?: number | undefined }, out: (call: unknown) => void): () => void;
+	/** Events from slots (stops, emits, errors); returns the function that stops listening. */
+	watch?(fn: (event: unknown) => void): () => void;
+	/** Installs a slot given as data (src/sparc/slots.ts): no code crosses the link. */
+	slotAdd?(spec: Record<string, unknown>): void;
+	slotList?(): unknown[];
+	slotRemove?(by: string): number;
+	/** Why a slot stopped it, or null when it runs. */
+	stopped?(): unknown | null;
+	resume?(): void;
 }
 
 /** What each role may ask; each role has the ones above it too. */
 const ALLOWED: Record<Role, string[]> = {
-	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close"],
-	player: ["port.write", "type", "click"],
-	owner: ["play", "save", "peek"],
+	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls"],
+	player: ["port.write", "type", "click", "truss", "watch"],
+	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume"],
 };
 const RANK: Role[] = ["viewer", "player", "owner"];
 
@@ -180,7 +191,8 @@ export class LinkHost {
 						ports: m.ports(),
 						screens: m.screens?.() ?? 0,
 						seconds: Number(m.now().toFixed(2)),
-						can: (["shot", "type", "click", "play", "save", "peek", "ps", "stat", "files", "net"] as const).filter((k) => typeof m[k] === "function"),
+						can: (["shot", "type", "click", "play", "save", "peek", "ps", "stat", "files", "net", "truss", "slotAdd"] as const).filter((k) => typeof m[k] === "function").map((k) => (k === "slotAdd" ? "slot" : k)),
+						stopped: m.stopped?.() ?? null,
 					})),
 				};
 			case "ps": {
@@ -280,6 +292,42 @@ export class LinkHost {
 				const count = Math.min(q.count == null ? 1 : num(q.count, "count"), 4096);
 				const addr = num(q.addr, "addr") >>> 0;
 				return { machine: m.name, addr, words: this.need(m, "peek")(addr, count) };
+			}
+			case "truss": {
+				const m = this.machine(q.machine);
+				const list = (v: unknown, what: string) => (v == null ? undefined : (Array.isArray(v) ? v : [v]).map((x) => (what === "calls" ? String(x) : num(x, what))));
+				const stop = this.need(m, "truss")(
+					{ pids: list(q.pids, "pids") as number[] | undefined, calls: list(q.calls, "calls") as string[] | undefined, fds: list(q.fds, "fds") as number[] | undefined, bytes: q.bytes == null ? undefined : num(q.bytes, "bytes") },
+					(call) => s.reply({ id: q.id, more: call }),
+				);
+				s.hold(q.id, stop);
+				return undefined;
+			}
+			case "watch": {
+				const m = this.machine(q.machine);
+				s.hold(q.id, this.need(m, "watch")((event) => s.reply({ id: q.id, more: event })));
+				return undefined;
+			}
+			case "slot.add": {
+				const m = this.machine(q.machine);
+				const spec = q.spec;
+				if (!spec || typeof spec !== "object" || Array.isArray(spec)) throw new Error("slot.add needs a spec object");
+				this.need(m, "slotAdd")(spec as Record<string, unknown>);
+				return { machine: m.name, slots: this.need(m, "slotList")() };
+			}
+			case "slot.ls": {
+				const m = this.machine(q.machine);
+				return { machine: m.name, slots: this.need(m, "slotList")(), stopped: m.stopped?.() ?? null };
+			}
+			case "slot.rm": {
+				const m = this.machine(q.machine);
+				return { machine: m.name, removed: this.need(m, "slotRemove")(str(q.by, "by")) };
+			}
+			case "resume": {
+				const m = this.machine(q.machine);
+				const was = m.stopped?.() ?? null;
+				this.need(m, "resume")();
+				return { machine: m.name, was };
 			}
 			default:
 				throw new Error(`no op ${q.op}`);

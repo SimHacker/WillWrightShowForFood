@@ -9,7 +9,7 @@
 import { chmodSync, existsSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { LineFramer, LinkHost } from "../dist/link/index.js";
-import { aoutSymbolsRead, devNames, sunosFiles, sunosNames, sunosProcs, sunosQueued, sunosStats, ttyName } from "../dist/sparc/index.js";
+import { SparcSlots, aoutSymbolsRead, devNames, slotStopped, sunosFiles, sunosNames, sunosProcs, sunosQueued, sunosStats, truss, trussLine, ttyName } from "../dist/sparc/index.js";
 import { Ufs, partitionDevice, readLabel } from "../../sunos-ufs/dist/index.js";
 
 /** Serves a LinkHost on a Unix socket, one session per connection, each the owner's. */
@@ -256,6 +256,23 @@ function kernelView(m, disk) {
 		queued(socket, which) {
 			return new TextDecoder("latin1").decode(sunosQueued(peek, socket, which));
 		},
+		/** truss from outside (src/sparc/truss.ts); each call as a record with its truss line. */
+		trace(slots, opts, out) {
+			const latin1 = new TextDecoder("latin1");
+			return truss(slots, peek, syms(), opts, (c) =>
+				out({
+					pid: c.pid,
+					comm: c.comm,
+					call: c.name,
+					text: c.text,
+					result: c.result,
+					errno: c.errno,
+					...(c.data ? { data: latin1.decode(c.data) } : {}),
+					fd: c.args[0],
+					line: trussLine(c),
+				}),
+			);
+		},
 	};
 }
 
@@ -268,6 +285,8 @@ export function sunLinkMachine(name, run) {
 	const { m, con } = run;
 	const kernel = run.bootDisk ? kernelView(m, diskView(run.bootDisk)) : null;
 	const portKey = (p) => (p === "ttyb" ? "b" : "a");
+	const slots = new SparcSlots(m.cpu);
+	let traces = 0;
 	return {
 		name,
 		kind: "sun4c",
@@ -290,6 +309,16 @@ export function sunLinkMachine(name, run) {
 		save: (saveName) => run.save(saveName),
 		peek: (addr, count) => Array.from({ length: count }, (_, i) => m.peek((addr + i * 4) >>> 0)),
 		...(kernel ? { ps: kernel.ps, stat: kernel.stat, files: kernel.files, net: kernel.net, queued: kernel.queued } : {}),
+		...(kernel ? { truss: (opts, out) => kernel.trace(slots, { ...opts, by: `truss/${++traces}` }, out) } : {}),
+		watch: (fn) => slots.listen((e) => fn({ ...e, pc: hex(e.pc) })),
+		slotAdd: (spec) => {
+			if ("run" in spec) throw new Error("a slot over the link is data: do: stop, emit or count");
+			slots.install(spec);
+		},
+		slotList: () => slots.list(),
+		slotRemove: (by) => slots.remove(by),
+		stopped: () => (slots.stopped && slotStopped(m.cpu) ? { ...slots.stopped, pc: hex(slots.stopped.pc) } : null),
+		resume: () => slots.resume(),
 	};
 }
 

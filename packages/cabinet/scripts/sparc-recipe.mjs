@@ -34,6 +34,7 @@ import { RecipePlayer, SECOND, afterMark, expandRecipe, parseRecipe, screenPictu
 import { crop, decodePng, encodePng } from "../dist/angel/png.js";
 import { FileBlocks, fileSha1, makeCard, writeCardPng } from "./sparc-host.mjs";
 import { LinkHost, serveLink, sunLinkMachine } from "./sparc-link.mjs";
+import { slotStopped } from "../dist/sparc/slots.js";
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -434,9 +435,11 @@ async function finish(why) {
 }
 
 const slice = 20_000;
+/** A slot stopped a machine: the whole run waits, as under a debugger, and the link still answers. */
+const frozen = () => slotStopped(m.cpu) || peers.some((p) => slotStopped(p.m.cpu));
 for (;;) {
 	const until = Date.now() + 50;
-	while (Date.now() < until) {
+	while (Date.now() < until && !frozen()) {
 		if (m.cpu.errorMode) await finish(`the CPU stopped in error mode, trap ${m.cpu.errorTT.toString(16)}`);
 		if (m.cpu.cycles / SECOND > maxSeconds) await finish(`ran past --max ${maxSeconds} emulated s`);
 		m.run(slice);
@@ -471,5 +474,6 @@ for (;;) {
 		lastWhere = where;
 		lastProgress = now;
 	}
-	await new Promise((r) => setImmediate(r));
+	if (frozen()) await new Promise((r) => setTimeout(r, 20));
+	else await new Promise((r) => setImmediate(r));
 }

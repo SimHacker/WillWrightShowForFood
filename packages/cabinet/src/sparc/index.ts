@@ -4,8 +4,13 @@
 export { Sun4c, SS1, SS2, PTE_VALID, PTE_WRITE, PTE_SYSTEM, PTE_NOCACHE, PTE_ACCESSED, PTE_MODIFIED, type Sun4cModel, type Sun4cOptions } from "./sun4c.js";
 export { disasm } from "./disasm.js";
 export { Symbols, aoutSymbols, aoutSymbolsRead, type Symbol } from "./symbols.js";
+export { SparcSlots, slotStopped, slotsIdle, type SparcEvent, type SparcReturn, type SparcSlotContext, type SparcSlotInfo, type SparcSlotSpec, type SparcStop } from "./slots.js";
+export { truss, trussLine, cString, type TrussCall, type TrussOptions } from "./truss.js";
 export {
+	SUNOS_CALLS,
 	devNames,
+	sunosBytes,
+	sunosCurrent,
 	sunosFiles,
 	sunosNames,
 	sunosPath,
@@ -13,6 +18,7 @@ export {
 	sunosQueued,
 	sunosSocket,
 	sunosStats,
+	sunosString,
 	ttyName,
 	type DevDir,
 	type SunosFile,
