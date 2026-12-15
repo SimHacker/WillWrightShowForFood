@@ -92,7 +92,7 @@ found affirming spaces online, more than anywhere else
 ([survey](https://www.thetrevorproject.org/survey-2024/); a cross-sectional survey, so an
 association, not a measured effect of games). That argues for the community layer: shared stories,
 named identities chosen by players, and a place to show your family to people who will cheer: the
-Exchange that was, and Soul City. The core mechanic should stay out of the way; the community around
+Exchange that was, and [Soul City](../../characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md). The core mechanic should stay out of the way; the community around
 it does the affirming.
 
 **Where every theory agrees:** the slap. Under essentialism it punishes what someone is; under
