@@ -352,7 +352,7 @@ is that size.
 
 **The window manager.** A display and panel manager more capable than today's outline, popout and
 to-top replaces them, and its saved state is a view. A user's own views go in their library
-directory and published ones in catalogs ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)).
+directory in storage and published ones in their entries in the library ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)).
 
 ## 6. Live coding, saving, and laying eggs
 
