@@ -95,7 +95,11 @@ mouse stays captured. The page moves its own cursor over the overlay, and a clic
 2. **Pie menus driven by direction under pointer lock.** This is the mouse-ahead pie with no
    screen edge to hit. Take its smoothing and threshold for the pie mouse profile, and for
    pies on the PDP-7 and in the page. A slice that takes a postcard is a `shot` resource
-   ([LINES.md](LINES.md)).
+   ([LINES.md](LINES.md)). The pies get a `selectBy: angle | direction | both` policy in
+   MicropolisCore's `VirtualPointerController` design
+   ([§4.5](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/virtual-pointer-and-pie-cursors.md)),
+   and what goes over the network and into recordings is the slice, not the motion
+   ([EVENT-STREAMS.md](EVENT-STREAMS.md#the-mapping-happens-at-the-persons-page-don-15-december-2026)).
 3. **Prediction and reconciliation for shared pointers** in rooms
    ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)): remote light pens, remote mice, SimCityNet's
    shared cursors. The guest machines run in lockstep, but the cursors drawn over them don't

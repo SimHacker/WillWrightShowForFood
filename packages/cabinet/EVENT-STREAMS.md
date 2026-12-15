@@ -214,6 +214,25 @@ A stream can be stored, computed or live, and the player cannot tell which:
 
 Any source can be recorded, and any recording can be a source.
 
+### The mapping happens at the person's page (Don, 15 December 2026)
+
+The page where the person sits turns their raw input into the events that mean something:
+mouse deltas into a pie slice, a stroke or a point on screen *n*; key presses into text; hand
+landmarks into a chord. Those events go over the network, and those are what is recorded.
+Cursor Camp sends `emote {slice}`, never the motion that picked it
+([CURSOR-CAMP.md](CURSOR-CAMP.md)).
+
+- Fewer, smaller messages on a room's data channel.
+- A recording that reads as what was done, and edits by hand in its YAML: change a slice, cut a
+  stroke, retime a click.
+- Playback on another machine through its own adapter, whatever mouse or tuning the person had.
+- The raw input stays local, kept only when wanted, to run through a better recognizer later,
+  as the hand already is (`hand21` beside the keyset made from it, above).
+
+The pointer under all of this is the virtual pointer, under pointer lock, from MicropolisCore's
+[virtual-pointer-and-pie-cursors.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/virtual-pointer-and-pie-cursors.md)
+(`VirtualPointerController`), with pies that pick by angle, by direction of motion, or both.
+
 ## What changes in the code
 
 1. `src/stream/`: the envelope, header, recorder and player, the dialect registry, the adaptor
