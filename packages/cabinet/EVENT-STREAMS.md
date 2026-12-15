@@ -82,6 +82,49 @@ events:
 Each is defined where its device is: the kinds, their arguments and units, how to apply one to
 the device, and how the device's input is recorded as one.
 
+## Transformers: code between the person and the machine
+
+Plugging a device into the backplane beside a CPU puts a chain of transformers between the
+device's stream and its binding. A transformer is a TypeScript class with its own state, free to
+do anything that makes the machine easier and more powerful to use:
+
+- translate between dialects, and between a device's dialect and what the CPU's binding wants
+  (a pen as a Sun mouse, `hand21` as keyset chords, Type 5 keys as Apple ][ bytes);
+- eat events, change them, and synthesize events of any kind on any schedule;
+- look at the machine through its adapter: its screens as pictures, its text, what a binding can
+  read of its memory (where the SYMELEC cross is);
+- keep state across events: a chord half pressed, a drag in progress, a word half spoken.
+
+DEVICES.md's interpreter layer is made of these: gesture recognizers, chord tables, Dasher, pie
+menus, the mouse profiles of [PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md) (Shift-click
+pies, dwell, sticky modifiers, mouse keys), the pen's interpolation between browser frames, and
+the choice between the camera's hand, the sliders and the demo hand that `hand-controller.js`
+makes today. The screen angel is one too, working in the gaps: it watches the screens and the
+stream, types what the person means, waits out the dialog, offers the moves that work now, and
+plays programs.
+
+```ts
+interface Transformer {
+	readonly name: string;
+	attach(ctx: TransformerContext): void; // now(), at(t, fn), emit(e), screens(), text(), say()
+	event(e: StreamEvent): void;           // pass it on, change it, eat it, or emit others
+	save(): unknown;                       // its state, kept in the machine's snapshots
+	restore(s: unknown): void;
+}
+```
+
+- **Time.** A transformer is where the person's time meets the machine's. What it emits is
+  stamped in machine time, and what it schedules goes through `at`, on the machine's clock, so a
+  replay comes out the same. The person's timings (a double click, a dwell) are measured on the
+  stamps of the events coming in.
+- **Snapshots** hold every transformer's state, so a resumed machine has the same half-typed
+  chord it was saved with.
+- **Recording** taps the chain at either end: before it, the instrument's events, to play again
+  through a better recognizer later; after it, the device's events, which replay exactly without
+  the transformers. A recording says which.
+- **Trust.** Transformers are code in the repo, reviewed like any device. A cartridge names the
+  ones it wants and sets their options; what arrives inside a cartridge stays data.
+
 ## Programs: the same words, with control
 
 A program is YAML whose steps are a device's own kinds, addressed by the device's name, plus a
@@ -127,8 +170,8 @@ Any source can be recorded, and any recording can be a source.
 
 ## What changes in the code
 
-1. `src/stream/`: the envelope, header, recorder and player, the dialect registry, and the
-   program interpreter. `SessionRecorder` and `replaySession` become the recorder and the raw
+1. `src/stream/`: the envelope, header, recorder and player, the dialect registry, the
+   transformer chain, and the program interpreter. `SessionRecorder` and `replaySession` become the recorder and the raw
    player; version 2 sessions are read by mapping `sw`, `pen`, `tty`, `poke` and `go` to their
    dialects.
 2. The PDP-7 page records every pen by number with its color, not only the mouse's pen.
@@ -138,7 +181,9 @@ Any source can be recorded, and any recording can be a source.
    `hand21` frames and played back as the synthetic hand is.
 5. The SPARC recipes' ops become `sun-type5`, `sun-mouse` and `serial` events, and `RecipeHost`
    becomes the SPARCstation's machine adapter.
-6. The Apple ][ angel's looks and states run in the same interpreter, with `apple2-keyboard`.
+6. The Apple ][ angel's looks and states run in the same interpreter, with `apple2-keyboard`,
+   and the angel becomes a transformer on every machine; `hand-controller.js`'s choice of hand
+   becomes one too.
 7. The KA10: its switches, teletype and pens.
 
 ## Open questions

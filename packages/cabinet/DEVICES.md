@@ -32,7 +32,10 @@ Each layer can be swapped without touching the others:
 
 What reaches a device from outside is an event stream at layer 3, each device in its own
 dialect, so a recording, a demo or another player's input plays into the same device on any
-machine ([EVENT-STREAMS.md](EVENT-STREAMS.md)).
+machine ([EVENT-STREAMS.md](EVENT-STREAMS.md)). Interpreters are
+[transformers](EVENT-STREAMS.md#transformers-code-between-the-person-and-the-machine) on that
+stream: TypeScript classes with state that translate, eat and synthesize events, the screen
+angel among them.
 
 ## The DataHand, layer by layer
 
