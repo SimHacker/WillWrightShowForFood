@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { cable } from "./line.js";
-import { Ksr33, SunSerialTty, type TtyEvent } from "./tty.js";
+import { ConsolePorts } from "./ports.js";
+import { Ksr33, Pdp10Tty, SunSerialTty, type TtyEvent } from "./tty.js";
 
 test("cooked: edited here, sent with Return; the machine echoes", () => {
 	const [term, machine] = cable();
@@ -30,7 +31,57 @@ test("raw and half duplex, as a KSR-33: upper case, each key at once, printed as
 	tty.plug(term);
 	tty.typeLine("print");
 	assert.equal(got, "PRINT\r");
-	assert.deepEqual(tty.paper.lines, ["PRINT", ""]);
+	assert.deepEqual(tty.paper.lines, ["PRINT"]);
+	assert.equal(tty.paper.col, 0);
+	machine.write("\nOK\r\n");
+	assert.deepEqual(tty.paper.lines, ["PRINT", "OK", ""]);
+});
+
+test("a KA10's console: raw, no local copy, tabs every 8; ITS's and TOPS-10's keys and prompts", () => {
+	const [term, machine] = cable();
+	let got = "";
+	machine.read((t) => (got += t));
+	const tty = new Pdp10Tty();
+	tty.plug(term);
+	for (const ch of ":listf\r") tty.key(ch);
+	assert.equal(got, ":listf\r");
+	assert.deepEqual(tty.paper.lines, [""]);
+	machine.write("A\tB\r\n*");
+	assert.deepEqual(tty.paper.lines, ["A       B", "*"]);
+	assert.equal(tty.prompt()?.kind, "ddt");
+	assert.ok(tty.assist().controls.some((c) => c.key === "Altmode"));
+	tty.setSystem("tops10");
+	assert.equal(tty.kind, "TOPS-10 console");
+	assert.equal(tty.prompt(), null);
+	machine.write("\r\n.");
+	assert.equal(tty.prompt()?.kind, "monitor");
+});
+
+test("the port registry: transcripts of what printed, typing as a person, ports coming and going", () => {
+	const [term, machine] = cable();
+	let got = "";
+	machine.read((t) => (got += t));
+	const tty = new Ksr33();
+	tty.plug(term);
+	const reg = new ConsolePorts(8);
+	let changes = 0;
+	reg.onChange(() => changes++);
+	const off = reg.add("pdp7", "tty", tty);
+	const m = reg.machine("pdp7")!;
+	assert.deepEqual(m.ports(), ["tty"]);
+	let heard = "";
+	m.listen("tty", (t) => (heard += t));
+	m.write("tty", "run\r");
+	machine.write("\nREADY\r\n");
+	assert.equal(got, "RUN\r");
+	assert.equal(m.text("tty"), "\nREADY\r\n");
+	assert.equal(heard, "RUN\r\nREADY\r\n");
+	reg.reset("pdp7", "tty");
+	assert.equal(m.text("tty"), "");
+	assert.throws(() => m.text("ttyb"), /no port ttyb/);
+	off();
+	assert.equal(reg.machine("pdp7"), null);
+	assert.equal(changes, 2);
 });
 
 test("events: keys, lines, what was sent and heard, bells; prompts", () => {

@@ -19,6 +19,8 @@ machine's serial port) and an adaptor between them. The code is in [src/lines](s
 | `Tty` ([tty.ts](src/lines/tty.ts)) | The line discipline in the page: cooked or raw, echo, end of line, upper case, erase, kill, word erase, reprint, characters sent at once, end of file; events for keys, lines, sent, heard and bells; `assist()` and `prompt()` for the screen angel |
 | `Ksr33` | The PDP-7's teletype: raw, echo, upper case, line feed only feeds, no tabs |
 | `SunSerialTty` | A SPARCstation serial port at a login or shell: cooked, no echo, return ends a line, ^C ^D ^Z ^\ ^S ^Q as buttons |
+| `Pdp10Tty` | A KA10's console with ITS or TOPS-10: raw, no echo, tabs every 8; Altmode ^Z ^G ^S for ITS, ^C ^O ^U ^Z for TOPS-10; DDT's `*` and the monitor's `.` as prompts |
+| `ConsolePorts` ([ports.ts](src/lines/ports.ts)) | The page's consoles by machine and port: transcripts of what printed, typing as a person, `listen`; the port half of `LinkMachine`. One per page in [console-ports.js](../../apps/ties/src/lib/console-ports.js), also `globalThis.consolePorts` |
 | `Monitor` | Watches a line and types nothing: an adaptor's traffic, a port someone else uses |
 | `SimCityTcl`, `SimCityConsoleTty` ([simcity-tcl.ts](src/lines/simcity-tcl.ts)) | SimCity's Tcl over ttyb, below |
 | `TextConsole.svelte` ([apps/ties](../../apps/ties/src/lib/TextConsole.svelte)) | The one console |
@@ -38,8 +40,33 @@ The console works the same for every terminal. Each feature in it can be turned 
   `tty` casting in [cast.svelte.js](../../apps/ties/src/lib/cast.svelte.js).
 - **Screen readers:** a live region announces new lines.
 
-The PDP-7 teletype in `CabinetApplet.svelte` prints on the same `Paper`; its line discipline moves
-to `Tty` next.
+### Every emulator's console on it [in progress] (Don, 16 December 2026)
+
+Every machine's console is a `Tty` subclass drawn by `TextConsole`, and registered by name in the
+page's port registry, so the link can read and type on it like a SPARCstation's ttya.
+
+- **What the console takes from its owner.** A machine with its own speech (the PDP-10's cast for
+  MUD and Zork, the PDP-7's dictation) passes its voice and rings its own bell; the console
+  shows its Speak switch but does not feed it. Controls only one machine has (baud, views, the
+  data switches) go in the console's bar as a snippet. Keys the machine takes before the
+  terminal does (the PDP-7's bindings, its `^\` prefix and Alt commands) go through `onkey`
+  first. Paper or glass is a look: cream paper for a teletype, green for a glass tty.
+- **What every console gets [built].** A height grip, kept per console. Page and arrow keys
+  scroll the paper in key mode. A click on the paper types to it unless it selected text. Keys
+  typed with nothing focused can go to it. In key mode, text that reaches the field without
+  keys (dictation, a phone's keyboard, an IME) goes as typed.
+- **The PDP-10 [built].** `Pdp10Tty`: raw, no echo (ITS and TOPS-10 echo and edit), tabs every
+  8, ITS's or TOPS-10's control keys as buttons, DDT's star and the monitor's dot as prompts.
+  The baud-paced printer in `pdp10.svelte.js` prints onto its paper, and it is the port
+  `pdp10 tty`. The paper view is the `TextConsole`; glass and display stay screens fed the same
+  characters, until `Screen` at the bottom of `Paper` (below) takes them in. In the display
+  view the paper and the port hear nothing, as the old paper did not.
+- **The PDP-7.** `Ksr33` under the teletype: the program's `ttyConfig` sets its discipline
+  (duplex is echo, input is the mode, upcase), and `ttyKey`'s mapping and the eighth bit stay
+  with the machine, which writes the line.
+- **The port registry [built].** `ConsolePorts` keeps each console's transcript since the run began and
+  answers `ports`, `text`, `write` and `listen`, the port half of `LinkMachine`, for the tab
+  carrier to serve.
 
 ## Paper with a screen at the bottom [proposed]
 

@@ -40,6 +40,7 @@
 	import ZorkStart from '../ZorkStart.svelte';
 	import CastVoices from '../CastVoices.svelte';
 	import { Cast } from '../cast.svelte.js';
+	import TextConsole from '../TextConsole.svelte';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry, values } = $props();
@@ -109,7 +110,7 @@
 		if (ask?.id === 'out') pdp10.typeSteps([{ keys: 'login 100,100\r', wait: 'Password:' }, { keys: 'demo1\r', wait: '\n.' }, { keys: 'run mud\r' }]);
 		else pdp10.type('run mud\r');
 		toBottom();
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 	}
 	const arrival = $derived(mine === 'mud' && !arriving && !skipped && (ask?.id === 'name' || ask?.id === 'retry'));
 	/** Zork's start card put away, for the rest of the visit. */
@@ -121,7 +122,7 @@
 	/** Put Zork's card away and give the console the keys, and the key typed on the card, if any. @param {KeyboardEvent} [e] */
 	function playZork(e) {
 		zorkAway = true;
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 		if (e) onkeydown(e);
 	}
 
@@ -225,7 +226,7 @@
 		arriving = a;
 		pdp10.type(`${a.name}\r`);
 		toBottom();
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 	}
 	/** The About of the game the page runs, if it has one: Zork's or MUD's. */
 	const gameAbout = $derived(ABOUT[mine]);
@@ -255,8 +256,19 @@
 	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^easter-eggs$/];
 	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
-	/** @type {HTMLElement | undefined} */
+	/** The glass or display screen, when the console is one. @type {HTMLElement | undefined} */
 	let paper = $state();
+	/** The paper, the machine room's console (TextConsole). @type {TextConsole | undefined} */
+	let term = $state();
+	/** Keys to the console, whichever view it is. */
+	function focusConsole() {
+		if (pdp10.view === 'paper') term?.focus();
+		else paper?.focus({ preventScroll: true });
+	}
+	// Adventure knows only upper case: the console types it that way while it runs.
+	$effect(() => {
+		pdp10.tty.disc = { ...pdp10.tty.disc, upcase: !!program?.caps };
+	});
 	let copied = $state(false);
 	let focused = $state(false);
 
@@ -314,11 +326,12 @@
 
 	/** A click on the paper is for typing, unless it was to select text to copy. */
 	function onpointerup() {
-		if (!globalThis.getSelection?.()?.toString()) paper?.focus({ preventScroll: true });
+		if (!globalThis.getSelection?.()?.toString()) focusConsole();
 	}
 
-	/** Keys typed with nothing else taking them go to the console too. @param {KeyboardEvent} e */
+	/** Keys typed with nothing else taking them go to the console too; the paper takes its own. @param {KeyboardEvent} e */
 	function onwindowkey(e) {
+		if (pdp10.view === 'paper') return;
 		if (e.target === document.body || e.target === document.documentElement) onkeydown(e);
 	}
 
@@ -366,7 +379,7 @@
 	function send(keys) {
 		pdp10.type(keys);
 		toBottom();
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 	}
 
 	/** @param {import('../its-programs.js').ItsLine} line */
@@ -376,20 +389,21 @@
 		if (line.steps) pdp10.typeSteps(line.steps.map((s) => (s.keys ? { ...s, keys: up(s.keys) } : s)));
 		else pdp10.type(up(line.keys ?? ''));
 		toBottom();
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 	}
 
 	/** Typing on the paper brings it back to the line being typed on, and it follows again. */
 	function toBottom() {
 		following = true;
 		if (paper) paper.scrollTop = paper.scrollHeight;
+		term?.toBottom();
 	}
 
 	/** A soundtrack button: the dance on, in this style. @param {import('@wwsff/cabinet/dance').Style} style */
 	function playStyle(style) {
 		if (!pdp10.dance.on) pdp10.dance.toggle();
 		pdp10.dance.setStyle(style);
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 	}
 
 	async function copyPaper() {
@@ -557,7 +571,7 @@
 
 	onMount(() => {
 		pdp10.start(entry, values);
-		paper?.focus({ preventScroll: true });
+		focusConsole();
 		return () => pdp10.stop();
 	});
 </script>
@@ -757,7 +771,7 @@
 					title={pdp10.dance.on ? 'The bus dance is playing the game: click to stop it' : 'Play the bus dance under the game: each room its tune, fights tense, points a fanfare'}
 					onclick={() => {
 						pdp10.dance.toggle();
-						paper?.focus({ preventScroll: true });
+						focusConsole();
 					}}>♫ Music</button
 				>
 				{#each p.styles as id (id)}
@@ -1106,25 +1120,23 @@
 				{/each}
 			</div>
 		{:else}
-			<div
-				class={['paper', { ringing: pdp10.ringing }]}
-				style:height={height === null ? null : `${height}px`}
-				bind:this={paper}
-				tabindex="0"
-				role="textbox"
-				aria-multiline="true"
-				data-keep-focus
-				aria-label="The console teletype: click here and type"
-				{onkeydown}
-				{onpaste}
-				{onpointerup}
-				onfocus={() => (focused = true)}
-				onblur={() => (focused = false)}
-			>
-				{#each pdp10.lines as line, i (i)}<div class="line">{line}{#if i === pdp10.lines.length - 1}<span class="cursor"></span>{/if}</div>{/each}
+			<div class="term" onfocusin={() => (focused = true)} onfocusout={() => (focused = false)}>
+				<TextConsole
+					bind:this={term}
+					bind:height
+					tty={pdp10.tty}
+					label="The console teletype"
+					look="paper"
+					voice={pdp10.voice}
+					rings={false}
+					wrap={false}
+					rows={22.4}
+					heightKey={HEIGHT_KEY}
+					strayKeys
+				/>
 			</div>
 		{/if}
-		<button
+		{#if pdp10.view !== 'paper'}<button
 			type="button"
 			class={['grip', { sizing }]}
 			aria-label="The console's height: drag, or the up and down arrow keys"
@@ -1138,7 +1150,7 @@
 				resize(null);
 				keepHeight();
 			}}
-		></button>
+		></button>{/if}
 		{#if arrival}
 			<MudArrival
 				{cast}
@@ -1148,7 +1160,7 @@
 				onenter={enter}
 				onskip={() => {
 					skipped = true;
-					paper?.focus({ preventScroll: true });
+					focusConsole();
 				}}
 			/>
 		{/if}
@@ -1164,7 +1176,7 @@
 					aria-label="Put this away and stay at the monitor"
 					onclick={() => {
 						againHidden = true;
-						paper?.focus({ preventScroll: true });
+						focusConsole();
 					}}>×</button
 				>
 			</div>
@@ -1201,21 +1213,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
-	}
-	.paper {
-		box-sizing: border-box;
-		height: 28em;
-		overflow: auto;
-		padding: 0.5em 0.7em;
-		background: #f4f0e2;
-		color: #222;
-		font: 0.85rem/1.25 ui-monospace, 'SF Mono', Menlo, monospace;
-		white-space: pre;
-		border-radius: 4px;
-		cursor: text;
-	}
-	.paper:focus {
-		outline: 2px solid #c90;
 	}
 	/* Touching the paper's bottom edge, the width of it, so it reads as the paper's own. */
 	.see {
@@ -1361,15 +1358,6 @@
 		vertical-align: text-bottom;
 		background: currentColor;
 		opacity: 0.25;
-	}
-	.paper:focus .cursor {
-		opacity: 0.8;
-		animation: blink 1s steps(1) infinite;
-	}
-	@keyframes blink {
-		50% {
-			opacity: 0;
-		}
 	}
 	/* One line, so a longer hint never moves the toolbar under it. */
 	.status {

@@ -51,6 +51,8 @@ export type TtyEvent =
 	| { kind: "line"; text: string }
 	| { kind: "sent"; text: string }
 	| { kind: "heard"; text: string }
+	| { kind: "echo"; text: string }
+	| { kind: "paper" }
 	| { kind: "bell" };
 
 const CTRL = (c: string) => String.fromCharCode(c.charCodeAt(0) & 0o37);
@@ -115,6 +117,13 @@ export class Tty {
 		if (this.paper.takeBells()) this.emit({ kind: "bell" });
 	}
 
+	/** Puts text in place of the paper, as edited by hand or kept in a snapshot; '' clears it. Printing goes on at the end. */
+	setPaper(text: string): void {
+		if (text) this.paper.replace(text);
+		else this.paper.reset();
+		this.emit({ kind: "paper" });
+	}
+
 	protected send(text: string): void {
 		if (!text) return;
 		this.line?.write(text);
@@ -122,7 +131,15 @@ export class Tty {
 	}
 
 	private copy(text: string): void {
-		if (this.disc.echo) this.paper.print(text);
+		if (!this.disc.echo || !text) return;
+		this.paper.print(text);
+		this.emit({ kind: "echo", text });
+		if (this.paper.takeBells()) this.emit({ kind: "bell" });
+	}
+
+	/** What the local copy prints for a key typed raw; a machine that maps its keys overrides it. */
+	echoOf(ch: string): string {
+		return ch === "\r" || ch === "\n" ? "\r\n" : ch;
 	}
 
 	/** A key, as the character it makes (Return is "\r"). */
@@ -132,7 +149,7 @@ export class Tty {
 		this.emit({ kind: "key", text: c });
 		if (d.mode === "raw") {
 			const out = c === "\r" || c === "\n" ? d.eol : c;
-			this.copy(c === "\r" || c === "\n" ? "\r\n" : c);
+			this.copy(this.echoOf(c));
 			this.send(out);
 			return;
 		}
@@ -200,14 +217,69 @@ export class Monitor extends Tty {
 	}
 }
 
-/** The PDP-7's KSR-33: upper case, half duplex (it prints what you type), raw, no tabs. */
+/**
+ * The PDP-7's KSR-33: upper case, half duplex (it prints what you type), raw, no tabs. Return's
+ * local copy only returns the carriage; the program sends the line feed.
+ */
 export class Ksr33 extends Tty {
 	override readonly kind = "Teletype KSR-33";
 	constructor(disc: Partial<Discipline> = {}) {
 		super({ mode: "raw", echo: true, upcase: true, eol: "\r", ...disc }, new Paper());
 	}
+	override echoOf(ch: string): string {
+		return ch === "\n" ? "\r" : ch;
+	}
 	override assist(): Assist {
 		return { controls: [{ key: "Ctrl-C", ch: CTRL("C"), does: "the program's own interrupt, if it has one" }], examples: [] };
+	}
+}
+
+/**
+ * A KA10's console teletype, with ITS or TOPS-10 on the other end. The system echoes and edits
+ * the line itself, so every key goes at once and nothing prints here. Tabs stop every 8, as ITS
+ * and TOPS-10 set them; line feed only feeds.
+ */
+export class Pdp10Tty extends Tty {
+	override kind = "ITS console";
+	system: "its" | "tops10" | "tape" = "its";
+	constructor(disc: Partial<Discipline> = {}) {
+		super({ mode: "raw", echo: false, eol: "\r", ...disc }, new Paper({ tabs: 8 }));
+	}
+	/** What the machine boots, which decides the control keys and prompts offered. */
+	setSystem(system: "its" | "tops10" | "tape"): void {
+		this.system = system;
+		this.kind = system === "tops10" ? "TOPS-10 console" : system === "its" ? "ITS console" : "KA10 console";
+	}
+	override assist(): Assist {
+		if (this.system === "tops10")
+			return {
+				controls: [
+					{ key: "Ctrl-C", ch: CTRL("C"), does: "back to the monitor; twice stops a program that reads" },
+					{ key: "Ctrl-O", ch: CTRL("O"), does: "throw away the output until the next input" },
+					{ key: "Ctrl-U", ch: CTRL("U"), does: "erase the line being typed" },
+					{ key: "Ctrl-Z", ch: CTRL("Z"), does: "end of file" },
+				],
+				examples: [
+					{ text: "systat", does: "the jobs and who is logged in" },
+					{ text: "dir", does: "the files in your area" },
+				],
+			};
+		if (this.system === "tape") return { controls: [], examples: [] };
+		return {
+			controls: [
+				{ key: "Altmode", ch: "\x1b", does: "DDT's command character, the Escape key" },
+				{ key: "Ctrl-Z", ch: CTRL("Z"), does: "stop the program and go back to DDT" },
+				{ key: "Ctrl-G", ch: CTRL("G"), does: "quit what Lisp or MACSYMA is doing" },
+				{ key: "Ctrl-S", ch: CTRL("S"), does: "stop the typeout" },
+			],
+			examples: [{ text: ":listf", does: "the files in your directory" }],
+		};
+	}
+	override prompt(): Prompt | null {
+		const last = this.paper.lines[this.paper.lines.length - 1] ?? "";
+		if (this.system === "its" && /^\*$/.test(last)) return { kind: "ddt", ask: "a DDT command" };
+		if (this.system === "tops10" && /^\.$/.test(last)) return { kind: "monitor", ask: "a monitor command" };
+		return super.prompt();
 	}
 }
 

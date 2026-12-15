@@ -1,5 +1,6 @@
 // The PDP-10 page's machine: the worker running the KA10 (its-worker.js), and the console
-// teletype's paper as lines. One per page; starting another entry starts a fresh worker.
+// teletype, a Pdp10Tty (packages/cabinet/src/lines/tty.ts) that TextConsole draws, registered as
+// the port pdp10 tty (console-ports.js). One per page; starting another entry starts a fresh worker.
 //
 // The paper prints at the baud rate the person picks, on this page's clock, whatever speed the
 // KA10 runs at; what ITS sent ahead waits here. The bus dance hears what the worker reports
@@ -19,6 +20,8 @@ import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
 import tops10Warm from '../../../../packages/cabinet/tops10/warm.json';
 import { ItsDisplay } from '@wwsff/cabinet/ka10';
+import { endOf, Pdp10Tty } from '@wwsff/cabinet/lines';
+import { consolePorts } from './console-ports.js';
 import { ITS_CALLS, PDP10_REGIONS, PDP10_VOICES, Tally, dataSwitchWord, dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 import { asset } from '$app/paths';
 import { createBeeper } from './beeper.js';
@@ -66,8 +69,6 @@ const homeSteps = (login) => [
 	{ idle: 1 }
 ];
 const TAPES = /** @type {Record<string, string>} */ ({ 'dskdmp.rim': dskdmpUrl, 'hhtest.rim': hhtestUrl });
-/** Lines of paper kept; older ones are torn off. */
-const PAPER = 2000;
 /** Stands in what is waiting to print for something to do when the paper gets there (`#cues`). */
 const CUE = '\uE000';
 const RATE_KEY = 'pdp10-rate';
@@ -147,7 +148,10 @@ const STIR_HALF = 1500;
 const cps = (baud) => (baud === 110 ? 10 : baud / 10);
 
 class Pdp10 {
-	/** @type {string[]} */
+	/** The console teletype: what prints goes on its paper, and what is typed on it goes to the KA10. */
+	tty = new Pdp10Tty();
+	#port = endOf((text) => this.type(text));
+	/** The paper's lines, as last printed. @type {string[]} */
 	lines = $state.raw(['']);
 	phase = $state('');
 	error = $state('');
@@ -181,7 +185,6 @@ class Pdp10 {
 	#song = null;
 	/** @type {Worker | null} */
 	#worker = null;
-	#col = 0;
 	baud = $state(keptBaud());
 	/** Characters ITS has sent that the paper has not printed yet. */
 	waiting = $state(0);
@@ -246,6 +249,11 @@ class Pdp10 {
 		this.dance.switches = dataSwitchWord(this.switches);
 		this.#beeper.muted = this.bellMuted;
 		this.glass = { lines: this.#glass.lines(), row: 0, col: 0 };
+		this.tty.plug(this.#port.line);
+		this.tty.on((e) => {
+			if (e.kind === 'paper') this.lines = [...this.tty.paper.lines];
+		});
+		consolePorts.add('pdp10', 'tty', this.tty);
 	}
 
 	/**
@@ -291,8 +299,9 @@ class Pdp10 {
 						...(program?.home ? homeSteps(login) : []),
 						...started
 					];
-		this.lines = [''];
-		this.#col = 0;
+		this.tty.setSystem(boot);
+		this.tty.setPaper('');
+		consolePorts.reset('pdp10', 'tty');
 		this.#pending = '';
 		this.#cues = [];
 		this.waiting = 0;
@@ -391,8 +400,7 @@ class Pdp10 {
 	 * @param {{ lines?: unknown, told?: unknown }} shown
 	 */
 	#showPaper(shown) {
-		this.lines = Array.isArray(shown.lines) && shown.lines.length ? shown.lines.map(String) : [''];
-		this.#col = this.lines.at(-1)?.length ?? 0;
+		this.tty.setPaper(Array.isArray(shown.lines) ? shown.lines.map(String).join('\n') : '');
 		this.#pending = '';
 		this.#cues = [];
 		this.waiting = 0;
@@ -684,27 +692,15 @@ class Pdp10 {
 		this.#song?.heard(text);
 		this.#stirUp(STIR.printed * text.length);
 		this.printed += text.length;
-		const lines = this.lines.slice();
-		let line = lines.pop() ?? '';
 		const bells = this.#glass.feed(text);
 		if (bells) this.#ring();
 		this.glass = { lines: this.#glass.lines(), row: this.#glass.row, col: this.#glass.col };
 		for (const ch of text) {
 			this.dance.printed(ch.charCodeAt(0));
 			this.voice.hear(ch.charCodeAt(0));
-			if (ch === '\r') this.#col = 0;
-			else if (ch === '\n') {
-				lines.push(line);
-				line = '';
-			} else if (ch === '\b') this.#col = Math.max(0, this.#col - 1);
-			else if (ch === '\t') this.#col = (Math.floor(this.#col / 8) + 1) * 8;
-			else if (ch >= ' ' && ch !== '\x7f') {
-				line = line.padEnd(this.#col).slice(0, this.#col) + ch + line.slice(this.#col + 1);
-				this.#col++;
-			}
 		}
-		lines.push(line);
-		this.lines = lines.length > PAPER ? lines.slice(-PAPER) : lines;
+		this.#port.hear(text);
+		this.lines = [...this.tty.paper.lines];
 	}
 
 	/** What the display draws: ITS's codes go to the screen; the voice, the dance and the grue hear the text drawn. @param {string} text */

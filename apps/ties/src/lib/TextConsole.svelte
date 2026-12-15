@@ -6,9 +6,15 @@
 	 * control keys and examples it offers, the prompts it knows. This draws it and takes keys.
 	 *
 	 * Cooked, the line is edited here, with history, and goes with Return. Raw, every key goes at
-	 * once. The paper can be edited by hand and copied, while output goes on arriving: Edit makes
-	 * it a text area that follows the paper below your edits (followPaper). Speak reads what the
-	 * machine prints, and with two voices your lines in yours and its in another (cast 'tty').
+	 * once, and the page and arrow keys scroll the paper. The paper can be edited by hand and
+	 * copied, while output goes on arriving: Edit makes it a text area that follows the paper
+	 * below your edits (followPaper). Speak reads what the machine prints, and with two voices
+	 * your lines in yours and its in another (cast 'tty').
+	 *
+	 * What a machine brings of its own: its voice, when it speaks for itself (the PDP-10's cast),
+	 * which the console then neither feeds nor offers; its bell (`rings` false); keys it takes
+	 * first (`onkey`, the PDP-7's bindings); controls for the bar (`tools`); the height, when its
+	 * own grip sizes other views too (`height`, `grip` false). `look` is paper or glass.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
 	import { asset } from '$app/paths';
@@ -24,9 +30,35 @@
 	 *   voiceKey?: string,
 	 *   monitor?: boolean,
 	 *   rows?: number,
+	 *   look?: 'glass' | 'paper',
+	 *   voice?: import('./tty-voice.svelte.js').TtyVoice,
+	 *   rings?: boolean,
+	 *   onkey?: (e: KeyboardEvent) => boolean | void,
+	 *   strayKeys?: boolean,
+	 *   wrap?: boolean,
+	 *   height?: number | null,
+	 *   grip?: boolean,
+	 *   heightKey?: string,
+	 *   tools?: import('svelte').Snippet,
 	 * }}
 	 */
-	let { tty, label, voiceKey = '', monitor = false, rows = 14 } = $props();
+	let {
+		tty,
+		label,
+		voiceKey = '',
+		monitor = false,
+		rows = 14,
+		look = 'glass',
+		voice: ownVoice = undefined,
+		rings = true,
+		onkey = undefined,
+		strayKeys = false,
+		wrap = true,
+		height = $bindable(null),
+		grip = true,
+		heightKey = '',
+		tools = undefined
+	} = $props();
 
 	let lines = $state.raw(['']);
 	let typed = $state('');
@@ -43,20 +75,30 @@
 	let history = [];
 	let back = -1;
 	let dirty = false;
+	/** When the last key was taken and sent. */
+	let keyedAt = 0;
 	/** @type {import('@wwsff/cabinet/lines').PaperMark | null} */
 	let mark = null;
 
 	const beeper = createBeeper({ resolve: asset });
-	const voice = new TtyVoice(`tty-speak-${untrack(() => voiceKey) || 'console'}`, false);
+	const myVoice = new TtyVoice(`tty-speak-${untrack(() => voiceKey) || 'console'}`, false);
 	const cast = new Cast('tty');
 	let twoVoices = $state(false);
 	$effect(() => {
-		voice.cast = twoVoices ? cast : null;
+		myVoice.cast = twoVoices ? cast : null;
 	});
+
+	const MIN_HEIGHT = 60;
+	const keptKey = untrack(() => heightKey || (voiceKey ? `console-height-${voiceKey}` : ''));
+	if (untrack(() => height === null && grip) && keptKey) {
+		const n = Number(globalThis.localStorage?.getItem(keptKey));
+		if (Number.isFinite(n) && n >= MIN_HEIGHT) height = n;
+	}
+	const boxHeight = $derived(height === null ? `${rows * 1.25}em` : `${height}px`);
 
 	const done = $derived(lines.slice(0, -1).join('\n'));
 	const last = $derived(lines[lines.length - 1] ?? '');
-	/** The discipline as the settings show it; the Tty is not reactive itself. */
+	/** The discipline as the settings show it; the Tty is not reactive itself, so each redraw looks again. */
 	let disc = $derived({ ...tty.disc });
 	/** @param {Partial<import('@wwsff/cabinet/lines').Discipline>} change */
 	function setDisc(change) {
@@ -64,9 +106,12 @@
 		disc = { ...tty.disc };
 	}
 	const raw = $derived(disc.mode === 'raw');
-	const assist = $derived(tty.assist());
+	let assist = $derived(tty.assist());
+	let kind = $derived(tty.kind);
 	/** What the paper's prompt asks for, as the field's hint. */
 	let prompt = $state(/** @type {import('@wwsff/cabinet/lines').Prompt | null} */ (null));
+
+	const atBottom = () => !box || box.scrollHeight - box.scrollTop - box.clientHeight < 24;
 
 	/** Once a frame at most: printing is fast, drawing the paper is not. */
 	function redraw() {
@@ -74,7 +119,7 @@
 		dirty = true;
 		requestAnimationFrame(async () => {
 			dirty = false;
-			const atBottom = !box || box.scrollHeight - box.scrollTop - box.clientHeight < 24;
+			const following = atBottom();
 			if (editing && area && mark) {
 				const s = area.selectionStart;
 				const e = area.selectionEnd;
@@ -87,30 +132,51 @@
 			}
 			lines = [...tty.paper.lines];
 			prompt = tty.prompt();
+			if (tty.kind !== kind) {
+				kind = tty.kind;
+				assist = tty.assist();
+			}
+			if (tty.disc.mode !== disc.mode || tty.disc.upcase !== disc.upcase || tty.disc.echo !== disc.echo) disc = { ...tty.disc };
 			await tick();
-			if (box && atBottom) box.scrollTop = box.scrollHeight;
-			if (editing && area && atBottom) area.scrollTop = area.scrollHeight;
+			if (box && following) box.scrollTop = box.scrollHeight;
+			if (editing && area && following) area.scrollTop = area.scrollHeight;
 		});
 	}
 
 	$effect(() => {
 		const t = tty;
+		const v = ownVoice;
 		lines = [...t.paper.lines];
+		redraw();
 		return t.on((e) => {
 			if (e.kind === 'heard') {
-				for (let i = 0; i < e.text.length; i++) voice.hear(e.text.charCodeAt(i));
+				if (!v) for (let i = 0; i < e.text.length; i++) myVoice.hear(e.text.charCodeAt(i));
 				redraw();
-			} else if (e.kind === 'bell') {
-				beeper.ring();
+				return;
+			}
+			if (e.kind === 'bell') {
+				if (rings) beeper.ring();
 				bell = true;
 				setTimeout(() => (bell = false), 200);
-			} else if (e.kind === 'line') voice.typed(`${e.text}\r`);
-			else if (e.kind === 'key' && t.disc.mode === 'raw') voice.typed(e.text);
-			if (e.kind !== 'heard') redraw();
+			} else if (!v && e.kind === 'line') myVoice.typed(`${e.text}\r`);
+			else if (!v && e.kind === 'key' && t.disc.mode === 'raw') myVoice.typed(e.text);
+			redraw();
 		});
 	});
 
-	onMount(() => beeper.preload());
+	onMount(() => {
+		if (rings) beeper.preload();
+	});
+
+	/** Puts the keys on this console's line. */
+	export function focus() {
+		field?.focus({ preventScroll: true });
+	}
+
+	/** Back to the line being typed on; the paper follows again. */
+	export function toBottom() {
+		if (box) box.scrollTop = box.scrollHeight;
+	}
 
 	/** A key as the character it makes, or '' for one the field keeps. @param {KeyboardEvent} e */
 	function charOf(e) {
@@ -119,13 +185,28 @@
 		if (e.key === 'Enter') return '\r';
 		if (e.key === 'Escape') return '\x1b';
 		if (!raw) return '';
-		if (e.key === 'Backspace') return '\x7f';
+		if (e.key === 'Backspace' || e.key === 'Delete') return '\x7f';
 		if (e.key === 'Tab') return '\t';
 		return e.key.length === 1 ? e.key : '';
 	}
 
+	/** Page and arrow keys, raw, scroll the paper: a line, a page, the top, the bottom. @param {KeyboardEvent} e */
+	function scrollKey(e) {
+		if (!box || e.ctrlKey || e.metaKey || e.altKey) return false;
+		const line = 1.25 * parseFloat(getComputedStyle(box).fontSize);
+		const page = box.clientHeight - line;
+		/** @type {Record<string, number>} */
+		const by = { PageUp: -page, PageDown: page, ...(raw ? { ArrowUp: -line, ArrowDown: line, Home: -box.scrollHeight, End: box.scrollHeight } : {}) };
+		if (!(e.key in by)) return false;
+		box.scrollBy({ top: by[e.key] });
+		return true;
+	}
+
 	/** @param {KeyboardEvent} e */
 	function onKey(e) {
+		if (onkey?.(e) || e.defaultPrevented) return;
+		// Copy wins over Control-C while something on the paper is selected.
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && String(globalThis.getSelection?.() ?? '')) return;
 		if (!raw && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
 			if (!history.length) return;
 			e.preventDefault();
@@ -133,9 +214,15 @@
 			typed = back < 0 ? '' : history[history.length - 1 - back];
 			return;
 		}
+		if (scrollKey(e)) {
+			e.preventDefault();
+			return;
+		}
 		const ch = charOf(e);
 		if (!ch) return;
 		e.preventDefault();
+		keyedAt = performance.now();
+		toBottom();
 		if (raw) return tty.key(ch);
 		tty.typing = typed;
 		if (ch === '\r') {
@@ -146,11 +233,36 @@
 		typed = tty.typing;
 	}
 
+	/** Key mode: text that reached the field without keys, from dictation, a phone's keyboard or an IME, goes as typed. @param {Event & { currentTarget: HTMLInputElement }} e */
+	function onInput(e) {
+		const text = e.currentTarget.value;
+		if (!raw || !text) return;
+		e.currentTarget.value = typed = '';
+		// A key already sent: some synthetic typing inserts its text after the key was taken.
+		if (performance.now() - keyedAt < 50) return;
+		toBottom();
+		for (const ch of text) tty.key(ch);
+	}
+
+	/** Keys typed with nothing focused, when the console takes them. @param {KeyboardEvent} e */
+	function onWindowKey(e) {
+		if (!strayKeys || monitor || editing || (e.target !== document.body && e.target !== document.documentElement)) return;
+		if (e.metaKey || e.altKey || e.key === 'Shift' || e.key === 'Control') return;
+		focus();
+		onKey(e);
+	}
+
+	/** A click on the paper is for typing, unless it selected text to copy. */
+	function onPaperUp() {
+		if (!monitor && !String(globalThis.getSelection?.() ?? '')) focus();
+	}
+
 	/** Pasted lines go as typed, each with Return, but the last, which stays to edit. @param {ClipboardEvent} e */
 	function onPaste(e) {
 		const text = e.clipboardData?.getData('text/plain') ?? '';
 		if (!raw && !/[\r\n]/.test(text)) return;
 		e.preventDefault();
+		toBottom();
 		if (raw) {
 			for (const ch of text.replace(/\r\n|\n/g, '\r')) tty.key(ch);
 			return;
@@ -165,13 +277,14 @@
 		tty.typing = typed;
 		tty.key(ch);
 		typed = tty.typing;
-		field?.focus();
+		focus();
 	}
 
 	/** @param {string} text */
 	function example(text) {
-		typed = text;
-		field?.focus();
+		if (raw) tty.typeLine(text);
+		else typed = text;
+		focus();
 	}
 
 	async function edit() {
@@ -186,7 +299,7 @@
 	}
 
 	function keepEdits() {
-		if (area) tty.paper.replace(area.value);
+		if (area) tty.setPaper(area.value);
 		editing = false;
 		mark = null;
 		redraw();
@@ -205,7 +318,7 @@
 	}
 
 	function clear() {
-		tty.paper.reset();
+		tty.setPaper('');
 		if (editing && area) {
 			area.value = '';
 			mark = tty.paper.mark;
@@ -226,11 +339,55 @@
 				.sort((a, b) => a - b);
 	}
 	const tabsText = () => (tty.paper.tabs === false ? '' : String(tty.paper.tabs));
+
+	/** @type {{ y: number, from: number } | null} */
+	let sizing = $state(null);
+	/** @param {number | null} to */
+	function resize(to) {
+		const following = atBottom();
+		height = to === null ? null : Math.round(Math.max(MIN_HEIGHT, Math.min(4000, to)));
+		if (following) tick().then(toBottom);
+	}
+	function keepHeight() {
+		if (!keptKey) return;
+		try {
+			if (height === null) globalThis.localStorage?.removeItem(keptKey);
+			else globalThis.localStorage?.setItem(keptKey, String(height));
+		} catch {
+			/* Storage forbidden: the height lasts until the page goes. */
+		}
+	}
+	/** @param {PointerEvent} e */
+	function gripDown(e) {
+		if (e.button !== 0 || !box) return;
+		e.preventDefault();
+		/** @type {HTMLElement} */ (e.currentTarget).setPointerCapture(e.pointerId);
+		sizing = { y: e.clientY, from: (editing && area ? area : box).offsetHeight };
+	}
+	/** @param {PointerEvent} e */
+	function gripMove(e) {
+		if (sizing) resize(sizing.from + e.clientY - sizing.y);
+	}
+	function gripUp() {
+		if (!sizing) return;
+		sizing = null;
+		keepHeight();
+	}
+	/** A line at a time, five with Shift. @param {KeyboardEvent} e */
+	function gripKey(e) {
+		if (!box || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+		e.preventDefault();
+		const line = 1.25 * parseFloat(getComputedStyle(box).fontSize);
+		resize(box.offsetHeight + (e.key === 'ArrowDown' ? 1 : -1) * line * (e.shiftKey ? 5 : 1));
+		keepHeight();
+	}
 </script>
 
-<div class="console" class:bell>
+<svelte:window onkeydown={onWindowKey} />
+
+<div class={['console', `look-${look}`, { bell }]}>
 	<div class="bar">
-		<span class="kind">{tty.kind}</span>
+		<span class="kind">{kind}</span>
 		{#if editing}
 			<button type="button" onclick={keepEdits} title="The edited text becomes the paper; output goes on below it">Done editing</button>
 		{:else}
@@ -238,17 +395,20 @@
 		{/if}
 		<button type="button" onclick={copy} title="Copy the selection, or the whole paper">Copy</button>
 		<button type="button" onclick={clear}>Clear</button>
-		<label title="Read what the machine prints aloud"><input type="checkbox" checked={voice.speak} onchange={(e) => voice.setSpeak(e.currentTarget.checked)} /> Speak</label>
-		{#if voice.speak}
-			<label title="Your lines in your voice, the machine's in another"><input type="checkbox" bind:checked={twoVoices} /> Two voices</label>
+		{#if !ownVoice}
+			<label title="Read what the machine prints aloud"><input type="checkbox" checked={myVoice.speak} onchange={(e) => myVoice.setSpeak(e.currentTarget.checked)} /> Speak</label>
+			{#if myVoice.speak}
+				<label title="Your lines in your voice, the machine's in another"><input type="checkbox" bind:checked={twoVoices} /> Two voices</label>
+			{/if}
 		{/if}
 		{#if copied}<span class="note" role="status">{copied}</span>{/if}
+		{#if tools}<span class="tools">{@render tools()}</span>{/if}
 	</div>
 
 	{#if editing}
-		<textarea bind:this={area} class="paper edit" style:height="{rows * 1.25}em" aria-label="{label}: the paper, editable" spellcheck="false"></textarea>
+		<textarea bind:this={area} class="paper edit" style:height={boxHeight} aria-label="{label}: the paper, editable" spellcheck="false"></textarea>
 	{/if}
-	<div class="paper" class:hidden={editing} bind:this={box} style:height="{rows * 1.25}em" role="log" aria-label={label}>
+	<div class={['paper', { hidden: editing, nowrap: !wrap }]} bind:this={box} style:height={boxHeight} role="log" aria-label={label} onpointerup={onPaperUp}>
 		{#if done}<pre>{done}</pre>{/if}
 		<div class="live">
 			<pre class="prompt">{last}</pre>
@@ -258,17 +418,35 @@
 					bind:value={typed}
 					type={prompt?.secret && !raw ? 'password' : 'text'}
 					onkeydown={onKey}
+					oninput={onInput}
 					onpaste={onPaste}
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
-					aria-label={prompt ? `${label}: type ${prompt.ask}, then Return` : `${label}: type a line, then Return`}
+					aria-label={raw ? `${label}: keys go straight to the machine` : prompt ? `${label}: type ${prompt.ask}, then Return` : `${label}: type a line, then Return`}
 					placeholder={raw ? 'keys go straight to the machine' : prompt ? prompt.ask : ''}
 				/>
 			{/if}
 		</div>
 	</div>
-	<div class="sr-only" aria-live="polite" aria-atomic="true">{voice.announce}</div>
+	{#if grip}
+		<button
+			type="button"
+			class={['grip', { sizing }]}
+			aria-label="{label}: its height. Drag, or the up and down arrow keys"
+			title="Drag to make the paper taller or shorter. Arrow keys: a line at a time, Shift for five. Double-click: back to the usual height."
+			onpointerdown={gripDown}
+			onpointermove={gripMove}
+			onpointerup={gripUp}
+			onpointercancel={gripUp}
+			onkeydown={gripKey}
+			ondblclick={() => {
+				resize(null);
+				keepHeight();
+			}}
+		></button>
+	{/if}
+	{#if !ownVoice}<div class="sr-only" aria-live="polite" aria-atomic="true">{myVoice.announce}</div>{/if}
 
 	{#if !monitor && (assist.controls.length || assist.examples.length)}
 		<div class="assist">
@@ -292,8 +470,8 @@
 		<details class="settings">
 			<summary>Settings</summary>
 			<p class="row">
-				<label><input type="radio" name="mode" value="cooked" checked={!raw} onchange={() => setDisc({ mode: 'cooked' })} /> Line at a time</label>
-				<label><input type="radio" name="mode" value="raw" checked={raw} onchange={() => setDisc({ mode: 'raw' })} /> Each key</label>
+				<label><input type="radio" name="mode-{label}" value="cooked" checked={!raw} onchange={() => setDisc({ mode: 'cooked' })} /> Line at a time</label>
+				<label><input type="radio" name="mode-{label}" value="raw" checked={raw} onchange={() => setDisc({ mode: 'raw' })} /> Each key</label>
 				<label title="Print what you type, for a machine that does not echo"><input type="checkbox" checked={disc.echo} onchange={(e) => setDisc({ echo: e.currentTarget.checked })} /> Echo</label>
 				<label><input type="checkbox" checked={disc.upcase} onchange={(e) => setDisc({ upcase: e.currentTarget.checked })} /> Upper case</label>
 				<label title="Blank for none, a number for every N columns, or the columns">Tab stops <input class="tabs" value={tabsText()} onchange={(e) => setTabs(e.currentTarget.value)} /></label>
@@ -321,6 +499,9 @@
 		font-weight: bold;
 		margin-right: 0.4rem;
 	}
+	.tools {
+		display: contents;
+	}
 	.note {
 		opacity: 0.8;
 	}
@@ -333,15 +514,32 @@
 		border: 1px solid #1f3a20;
 		box-sizing: border-box;
 		width: 100%;
+		cursor: text;
+	}
+	/* A teletype's paper: black on cream, as the PDP-10's and the PDP-7's print. */
+	.look-paper .paper {
+		background: #f4f0e2;
+		color: #222;
+		border: none;
+		border-radius: 4px;
+		padding: 0.5em 0.7em;
+		font: 0.85rem/1.25 ui-monospace, 'SF Mono', Menlo, monospace;
+	}
+	.look-paper .live input:focus-visible {
+		outline: none;
+	}
+	.look-paper .paper:focus-within {
+		outline: 2px solid #c90;
 	}
 	.bell .paper {
 		border-color: #f0e080;
+		filter: brightness(1.3);
 	}
 	.paper.hidden {
 		display: none;
 	}
 	.paper.edit {
-		resize: vertical;
+		resize: none;
 		white-space: pre;
 		font-size: inherit;
 	}
@@ -350,6 +548,10 @@
 		font: inherit;
 		white-space: pre-wrap;
 		word-break: break-all;
+	}
+	.nowrap pre {
+		white-space: pre;
+		word-break: normal;
 	}
 	.live {
 		display: flex;
@@ -365,8 +567,37 @@
 		font: inherit;
 		padding: 0;
 	}
+	.live input:focus::placeholder {
+		color: transparent;
+	}
 	.live input:focus-visible {
 		outline: 1px dotted #b8f0b8;
+	}
+	.grip {
+		display: grid;
+		width: 100%;
+		padding: 0;
+		margin-top: -0.3rem;
+		border: none;
+		background: none;
+		color: inherit;
+		place-items: center;
+		height: 0.75rem;
+		cursor: ns-resize;
+		touch-action: none;
+	}
+	.grip::before {
+		content: '';
+		width: 3rem;
+		height: 3px;
+		border-radius: 2px;
+		background: currentColor;
+		opacity: 0.3;
+	}
+	.grip:hover::before,
+	.grip:focus-visible::before,
+	.grip.sizing::before {
+		opacity: 0.8;
 	}
 	.ctl {
 		font-family: ui-monospace, monospace;
