@@ -41,6 +41,7 @@
 	import CastVoices from '../CastVoices.svelte';
 	import { Cast } from '../cast.svelte.js';
 	import TextConsole from '../TextConsole.svelte';
+	import { consolePorts } from '../console-ports.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry, values } = $props();
@@ -569,6 +570,7 @@
 	const DRAW = ' Press its top half to put it up, its bottom half down; drag across the switches to draw them that way.';
 	const drawing = switchDrawing({ on: (bit) => pdp10.switchOn(bit), set: (bit, on) => void (pdp10.switchOn(bit) !== on && pdp10.flip(bit)) });
 
+	onMount(() => consolePorts.add('pdp10', 'tty', pdp10.tty));
 	onMount(() => {
 		pdp10.start(entry, values);
 		focusConsole();

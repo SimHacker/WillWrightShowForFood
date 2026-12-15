@@ -23,7 +23,8 @@ export class ConsolePorts {
 		const off = tty.on((e) => {
 			if (e.kind !== "heard" && e.kind !== "echo") return;
 			port.text += e.text;
-			if (port.text.length > this.most) port.text = port.text.slice(-this.most);
+			// Trimmed with a quarter to spare, so a machine printing a character at a time does not copy the whole transcript each time.
+			if (port.text.length > this.most + (this.most >> 2)) port.text = port.text.slice(-this.most);
 			for (const fn of [...port.fns]) {
 				try {
 					fn(e.text);
@@ -64,7 +65,7 @@ export class ConsolePorts {
 		};
 		return {
 			ports: () => [...(this.all.get(machine)?.keys() ?? [])],
-			text: (name) => get(name).text,
+			text: (name) => get(name).text.slice(-this.most),
 			write: (name, text) => {
 				const tty = get(name).tty;
 				for (const ch of text) tty.key(ch);

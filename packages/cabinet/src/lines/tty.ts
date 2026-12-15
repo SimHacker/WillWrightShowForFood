@@ -124,6 +124,14 @@ export class Tty {
 		this.emit({ kind: "paper" });
 	}
 
+	/** A fresh paper with text printed on it as the machine drove it, without ringing or being heard: a snapshot's paper put back. */
+	reprint(text: string): void {
+		this.paper.reset();
+		this.paper.print(text);
+		this.paper.takeBells();
+		this.emit({ kind: "paper" });
+	}
+
 	protected send(text: string): void {
 		if (!text) return;
 		this.line?.write(text);

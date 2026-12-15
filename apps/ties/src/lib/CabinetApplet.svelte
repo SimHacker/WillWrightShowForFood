@@ -6,7 +6,9 @@
 	import { OutlineOrder } from './outline-order.svelte.js';
 	import { onMount, tick, untrack } from 'svelte';
 	import { asset } from '$app/paths';
-	import { Paper } from '@wwsff/cabinet/lines';
+	import { Ksr33, endOf } from '@wwsff/cabinet/lines';
+	import TextConsole from './TextConsole.svelte';
+	import { consolePorts } from './console-ports.js';
 	import { goto } from '$app/navigation';
 	import { createBeeper } from './beeper.js';
 	import { canvasPng, savePicture } from './save-image.js';
@@ -566,7 +568,6 @@
 	}
 
 	function drawFrame() {
-		ttyFlush();
 		if (tty && ttyWaiting !== tty.waiting) ttyWaiting = tty.waiting;
 		const canvas = canvasEl;
 		if (!canvas || !t340) return;
@@ -1630,17 +1631,22 @@
 		if (resetPull >= RESET_PULL) setTimeout(onResetUp, 150);
 	}
 
-	// The KSR-33 on devices 03/04. Paper is a list of lines and a carriage column: CR returns
-	// the carriage, LF feeds the paper, so CR LF, LF CR and a lone CR over a line all print
-	// the way the machine drove them. The keyboard sends upper case with the eighth bit
-	// set, as a KSR-33 does; Return is CR, Backspace and Delete are RUBOUT.
-	const TTY_KEEP = 2000;
+	// The KSR-33 on devices 03/04, a Ksr33 (packages/cabinet/src/lines/tty.ts) that TextConsole
+	// draws, registered as the port pdp7 tty (console-ports.js). Its paper is a list of lines and
+	// a carriage column: CR returns the carriage, LF feeds the paper, so CR LF, LF CR and a lone
+	// CR over a line all print the way the machine drove them. The keyboard sends upper case
+	// with the eighth bit set, as a KSR-33 does; Return is CR, Backspace and Delete are RUBOUT.
 	const TTY_FONT_KEY = 'cabinet-tty-font';
 	const TTY_HEIGHT_KEY = 'cabinet-tty-height';
 	const TTY_FONTS = { xs: 0.55, s: 0.65, m: 0.8, l: 1, xl: 1.3 };
 	let tty = null;
-	let ttyPaper = $state.raw(['']);
-	let ttyCaret = $state(0);
+	const ksr = new Ksr33();
+	/** The teletype's end of the line: what the program prints is heard there; what is typed comes out of it into the machine. */
+	const ttyEnd = endOf((text) => ttyWrite(text));
+	ksr.plug(ttyEnd.line);
+	/** @type {TextConsole | undefined} */
+	let ttyTerm = $state();
+	let ttyBlank = $state(true);
 	/**
 	 * The teletype driver lives here, on the host's side, not in the program. Each program sets
 	 * these when chosen (program.ttyConfig); the settings panel changes them until the next one.
@@ -1670,10 +1676,26 @@
 	// light odometer and load averages included: packages/cabinet/LIGHT-ODOMETER.md.
 	let ttyCfg = $state(untrack(() => ttyConfigFor(programById(programId))));
 	let ttyFont = $state(untrack(() => globalThis.localStorage?.getItem(TTY_FONT_KEY) || 'm'));
-	let ttyHeight = $state(untrack(() => Number(globalThis.localStorage?.getItem(TTY_HEIGHT_KEY)) || 0));
-	let ttyLine = $state('');
+	let ttyHeight = $state(untrack(() => Number(globalThis.localStorage?.getItem(TTY_HEIGHT_KEY)) || null));
 	let ttyCols = $state(0);
 	const ttyLocal = $derived(ttyCfg.duplex === 'half');
+	// The driver's settings are the teletype's discipline: duplex is the local copy, input the
+	// mode. A line is edited with Backspace, RUBOUT and ^U; every other control key goes at once.
+	const TTY_IMMEDIATE = String.fromCharCode(...Array.from({ length: 32 }, (_, i) => i).filter((c) => ![0o10, 0o12, 0o15, 0o25].includes(c)));
+	$effect(() => {
+		ksr.disc = { ...ksr.disc, echo: ttyCfg.duplex === 'half', mode: ttyCfg.input === 'line' ? 'cooked' : 'raw', upcase: !!ttyCfg.upcase, erase: '\x7f\b', kill: '\x15', werase: '', reprint: '', eof: '', immediate: TTY_IMMEDIATE };
+	});
+	onMount(() => consolePorts.add('pdp7', 'tty', ksr));
+	onMount(() =>
+		ksr.on((e) => {
+			if (e.kind === 'bell') beep();
+			else if (e.kind === 'paper') ttyBlank = ksr.paper.text === '';
+			else if (e.kind === 'heard' || e.kind === 'echo') {
+				ttyBlank = false;
+				if (e.kind === 'heard' && !ttyOpen) ttyUnread += e.text.length;
+			}
+		})
+	);
 
 	// PIXIE rings: one entry a ring area, each naming by label or octal address the cells holding
 	// its bounds and its root names. A program's list (program.rings), edited in CONFIG.
@@ -1878,45 +1900,19 @@
 	/** Keys the program has not read. */
 	let ttyWaiting = $state(0);
 	let ttyUnread = $state(0);
-	let ttyBell = $state(false);
-	let ttyEl = $state(null);
-	/** The teletype's paper, the machine room's shared one (LINES.md), as a KSR-33's: line feed only feeds, no tab stops. */
-	const ttyModel = new Paper({ keep: TTY_KEEP });
-	let ttyDirty = false;
 	let ttyRecAt = -1;
 	let ttyRecCodes = [];
 
 	function ttyReset() {
-		ttyModel.reset();
-		ttyPaper = ttyModel.lines;
-		ttyCaret = 0;
+		ksr.setPaper('');
+		consolePorts.reset('pdp7', 'tty');
 		ttyUnread = 0;
-		ttyDirty = false;
-	}
-
-	function ttyApply(code) {
-		return ttyModel.apply(code);
-	}
-
-	function ttyPrint(code) {
-		const c = code & 0o177;
-		if (c === 0o07) {
-			ttyBell = true;
-			setTimeout(() => (ttyBell = false), 200);
-			beep();
-			return;
-		}
-		if (!ttyApply(c)) return;
-		ttyDirty = true;
-		if (!ttyOpen) ttyUnread += 1;
 	}
 
 	/** The teletype's saved paper, without ringing the bell again. */
 	function showPrinted(text) {
-		ttyReset();
-		for (const ch of text) ttyApply(ch.charCodeAt(0));
-		ttyDirty = true;
-		ttyFlush();
+		ttyUnread = 0;
+		ksr.reprint(text);
 	}
 
 	/**
@@ -2027,33 +2023,29 @@
 		}, 350);
 	}
 
-	/** A whole line to the machine, as if typed and Return pressed: the command line and voice use it. */
+	/** A whole line to the machine, as if typed and Return pressed: voice and dictation use it. */
 	function sendLine(text) {
-		const codes = [];
-		for (const ch of text) {
-			const c = charCode(ch);
-			if (c >= 0 && c !== 0o15) codes.push(c);
-		}
-		ttyEchoSkip = String.fromCharCode(...codes);
-		ttyType([...codes, 0o15]);
+		const line = text.replace(/[\r\n]/g, '');
+		ttyEchoSkip = [...(ttyCfg.upcase ? line.toUpperCase() : line)].filter((ch) => charCode(ch) >= 0).join('');
+		ksr.typeLine(line);
 	}
 
-	/** The command line under the paper: dictation, phone keyboards and IMEs all type here. */
-	let cliKeyAt = 0;
-	let cliTimer = null;
-	function onCliKey(e) {
-		cliKeyAt = Date.now();
-		clearTimeout(cliTimer);
-		if (e.key === 'Enter') {
-			e.preventDefault();
-			const text = ttyLine;
-			ttyLine = '';
-			sendLine(text);
-		}
+	/** Text that reached the paper without keys, dictated: a number game waits for a pause, so spelled numbers become digits. */
+	let dictated = '';
+	let dictateTimer = null;
+	function onTtyText(text) {
+		if (!program?.spoken || !ttyCfg.autoEnter) return false;
+		dictated += text;
+		clearTimeout(dictateTimer);
+		dictateTimer = setTimeout(() => {
+			const said = dictated;
+			dictated = '';
+			if (said.trim()) sendSpoken(said);
+		}, ttyCfg.autoEnter);
+		return true;
 	}
-	/** A line that arrived without keystrokes, from dictation or paste, as the program wants it spoken. */
+	/** A line that arrived without keystrokes, from dictation or the microphone, as the program wants it spoken. */
 	function sendSpoken(text) {
-		ttyLine = '';
 		if (!program?.spoken) return sendLine(text);
 		// Number games: the number goes in, "return" or "enter" is Return, and anything else is just talk.
 		const said = program.spoken(text);
@@ -2061,27 +2053,6 @@
 		if (n) sendLine(n);
 		else if (/\b(return|enter)\b/i.test(said)) sendLine('');
 		else voiceNote = `ignored “${text}”`;
-	}
-	function onCliInput(e) {
-		if (ttyCfg.upcase && ttyLine !== ttyLine.toUpperCase()) {
-			const at = cliEl?.selectionStart;
-			ttyLine = cliEl.value = ttyLine.toUpperCase();
-			cliEl.setSelectionRange(at, at);
-		}
-		// Raw input: typed characters go straight through; dictation waits so spelled numbers become digits.
-		const keyed = Date.now() - cliKeyAt <= 150 && e?.inputType !== 'insertFromPaste';
-		if (ttyCfg.input === 'raw' && (keyed || !program?.spoken)) {
-			if (!ttyLine) return;
-			const codes = [...ttyLine].map((ch) => charCode(ch)).filter((c) => c >= 0);
-			ttyLine = '';
-			ttyType(codes);
-			return;
-		}
-		if (!ttyCfg.autoEnter || !ttyLine.trim()) return;
-		// No keydown just before this input: dictation, paste or voice typed it. Send after a pause.
-		clearTimeout(cliTimer);
-		if (e?.inputType === 'insertFromPaste') sendSpoken(ttyLine);
-		else if (Date.now() - cliKeyAt > 150) cliTimer = setTimeout(() => ttyLine.trim() && sendSpoken(ttyLine), ttyCfg.autoEnter);
 	}
 
 	let SpeechRecognition = $state(null);
@@ -2091,7 +2062,6 @@
 	let listening = $state(false);
 	let voiceNote = $state('');
 	let recognizer = null;
-	let cliEl = $state(null);
 	const VOICE_ERRORS = {
 		'not-allowed': 'the microphone is blocked for this page',
 		'service-not-allowed': 'this browser has no speech service here; try Chrome or Safari',
@@ -2109,7 +2079,7 @@
 	 * every handler checks it is still `recognizer`, so nothing it says arrives late.
 	 */
 	function toggleVoice() {
-		cliEl?.focus({ preventScroll: true });
+		ttyTerm?.focus();
 		if (listening) {
 			listening = false;
 			deafen();
@@ -2123,7 +2093,6 @@
 	function deafen() {
 		const rec = recognizer;
 		recognizer = null;
-		ttyLine = '';
 		if (!rec) return;
 		rec.abort();
 		if (listening) voiceNote = 'not listening while the machine speaks';
@@ -2144,11 +2113,9 @@
 				const r = e.results[i];
 				const said = r?.[0]?.transcript?.trim() ?? '';
 				if (!r?.isFinal) {
-					ttyLine = said;
 					voiceNote = `hearing “${said}”`;
 					continue;
 				}
-				ttyLine = '';
 				voiceNote = said ? `heard “${said}”` : 'listening';
 				if (said) sendSpoken(said);
 			}
@@ -2179,64 +2146,78 @@
 		}
 	}
 
-	/** Once a frame at most: printing is fast, rendering the paper is not. */
-	function ttyFlush() {
-		if (!ttyDirty) return;
-		ttyDirty = false;
-		// Follow the output only if the reader has not scrolled up to read something.
-		const atBottom = !ttyEl || ttyEl.scrollHeight - ttyEl.scrollTop - ttyEl.clientHeight < 24;
-		ttyPaper = [...ttyModel.lines];
-		ttyCaret = ttyModel.col;
-		if (ttyEl && atBottom) requestAnimationFrame(() => ttyEl && (ttyEl.scrollTop = ttyEl.scrollHeight));
-	}
-
-	function ttyCode(e) {
-		if (e.metaKey || e.altKey) return -1;
-		if (e.key === 'Enter') return 0o15;
-		if (e.key === 'Backspace' || e.key === 'Delete') return 0o177;
-		if (e.key === 'Escape') return 0o33;
-		if (e.ctrlKey) return /^[a-z@[\\\]^_]$/i.test(e.key) ? e.key.toUpperCase().charCodeAt(0) & 0o37 : -1;
-		if (e.key.length !== 1) return -1;
-		return charCode(e.key);
-	}
-
-	/** A printable character as this program's keyboard sends it: upper case on a KSR-33, lower for UNIX. */
+	/** A character as this program's keyboard sends it: upper case on a KSR-33, lower for UNIX; controls and RUBOUT as they are. */
 	function charCode(ch) {
 		if (ch === '\n') return 0o15;
 		const c = (ttyCfg.upcase ? ch.toUpperCase() : ch).charCodeAt(0);
-		return c >= 0o40 && c < (ttyCfg.upcase ? 0o140 : 0o177) ? c : -1;
+		if (c < 0o40 || c === 0o177) return c;
+		return c < (ttyCfg.upcase ? 0o140 : 0o177) ? c : -1;
 	}
 
-	/** One key to the machine. The program may map what is sent and what the paper shows. */
-	function ttySend(c) {
-		const k = program?.ttyKey?.(c) ?? { send: c | 0o200, echo: c };
-		tty.type(k.send);
-		dance.touch({ kind: 'key', code: c });
-		// A bare CR, as the KSR-33 prints it: SYMELEC sends the LF after a line.
-		if (ttyLocal && k.echo !== null) {
-			ttyPrint(k.echo);
-			ttyHear(k.echo, true);
-			dance.printed(k.echo);
+	/** What a key sends and prints: the program may map both; otherwise the eighth bit set, and the key itself on the paper. */
+	const keyOf = (c) => program?.ttyKey?.(c) ?? { send: c | 0o200, echo: c };
+
+	// The local copy is the program's echo of the key; a bare CR for Return, as the KSR-33
+	// prints it: SYMELEC sends the LF after a line. Nothing while a recording plays the keys.
+	ksr.echoOf = (ch) => {
+		const c = charCode(ch);
+		if (c < 0 || (player && !scripted)) return '';
+		const echo = keyOf(c).echo;
+		return echo === null || echo === undefined ? '' : String.fromCharCode(echo & 0o177);
+	};
+
+	// The buttons under the paper are the program's bindings that send a key: UNIX's ^C is ALT MODE.
+	ksr.assist = () => ({
+		controls: Object.entries(ttyCfg.bindings)
+			.filter(([, b]) => b && typeof b === 'object' && typeof b.send === 'number')
+			.map(([key, b]) => ({ key, ch: String.fromCharCode(b.send), does: b.label ?? `sends ${oct(b.send, 3)}` })),
+		examples: []
+	});
+
+	/** Typing from a script (a demo's operator, a recording played back), which goes in while a player holds the keyboard and is not recorded. */
+	let scripted = false;
+
+	/** What the teletype's keyboard sent, into the machine: each key mapped by the program, the keys recorded. */
+	function ttyWrite(text) {
+		if (!tty || (player && !scripted)) return;
+		const codes = [];
+		for (const ch of text) {
+			const c = charCode(ch);
+			if (c < 0) continue;
+			codes.push(c);
+			const k = keyOf(c);
+			tty.type(k.send);
+			dance.touch({ kind: 'key', code: c });
+			if (ttyLocal && k.echo !== null && k.echo !== undefined) {
+				ttyHear(k.echo, true);
+				dance.printed(k.echo);
+			}
 		}
-	}
-
-	function ttyType(codes) {
-		if (!tty || player || !codes.length) return;
-		for (const c of codes) ttySend(c);
-		ttyFlush();
 		ttyWaiting = tty.waiting;
-		if (!recorder) return;
+		if (!recorder || scripted || !codes.length) return;
 		ttyRecCodes = ttyRecAt === box.cycles ? [...ttyRecCodes, ...codes] : codes;
 		ttyRecAt = box.cycles;
 		recorder.record(box.cycles, 'tty', ...ttyRecCodes);
 	}
 
-	/** A demo's operator at the keyboard: the paper shows what it types, as it shows yours. */
-	function demoType(text) {
-		for (const ch of text) {
-			const c = charCode(ch);
-			if (c >= 0) ttySend(c);
+	/** Keys typed at the teletype as a person would, codes as the keyboard makes them. */
+	function ttyType(codes) {
+		for (const c of codes) ksr.key(String.fromCharCode(c));
+	}
+
+	/** Keys from a script: the paper shows what it types, as it shows yours. */
+	function scriptType(text) {
+		scripted = true;
+		try {
+			for (const ch of text) ksr.key(ch);
+		} finally {
+			scripted = false;
 		}
+	}
+
+	/** A demo's operator at the keyboard. */
+	function demoType(text) {
+		scriptType(text);
 	}
 
 	/** Every key the teletype knows, from this program's bindings: the help under the paper. */
@@ -2315,12 +2296,13 @@
 		tempoUp: () => `dance ${dance.bpm} bpm`
 	};
 
-	function onTtyKey(e) {
+	/** The keys the cabinet takes before the teletype does: the prefix, Alt commands, the program's bindings. True when taken. @param {KeyboardEvent} e */
+	function ttyOwnKey(e) {
 		if (ttyPrefix) {
 			e.preventDefault();
 			e.stopPropagation();
 			prefixKey(e);
-			return;
+			return true;
 		}
 		const alt = altKey(e);
 		if (alt) {
@@ -2328,11 +2310,11 @@
 			e.stopPropagation();
 			runCommand(alt);
 			echo(`Alt-${CODE_LABELS[e.code] ?? e.code.replace(/^(Key|Digit|Arrow)/, '')} ${COMMAND_SAYS[alt]()}`);
-			return;
+			return true;
 		}
 		// Copy wins over ^C when something on the paper is selected; ^V is always paste.
-		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && String(globalThis.getSelection?.() ?? '')) return;
-		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') return;
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && String(globalThis.getSelection?.() ?? '')) return true;
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') return true;
 		const name =
 			e.ctrlKey && !e.metaKey && !e.altKey && e.code === 'Backslash'
 				? 'Ctrl-\\'
@@ -2350,42 +2332,13 @@
 				echo(`${PREFIX}-`, 0);
 			}
 			else if (typeof bound.send === 'number') ttyType([bound.send]);
-			return;
+			return true;
 		}
-		const c = ttyCode(e);
-		if (c < 0) return;
-		e.preventDefault();
-		e.stopPropagation();
-		if (ttyCfg.input === 'line') lineKey(c);
-		else ttyType([c]);
+		return false;
 	}
 
-	/** Line input: edit here, with Backspace and ^U, and send the whole line on Return. */
-	function lineKey(c) {
-		if (c === 0o15) {
-			const codes = [...ttyLine].map((ch) => charCode(ch)).filter((k) => k >= 0);
-			ttyLine = '';
-			ttyType([...codes, 0o15]);
-		} else if (c === 0o177 || c === 0o10) ttyLine = ttyLine.slice(0, -1);
-		else if (c === 0o25) ttyLine = '';
-		else if (c >= 0o40) ttyLine += String.fromCharCode(c);
-		else ttyType([c]);
-	}
-
-	function onTtyPaste(e) {
-		e.preventDefault();
-		const text = e.clipboardData?.getData('text') ?? '';
-		const codes = [];
-		for (const ch of text.replace(/\r\n?/g, '\n')) {
-			const c = charCode(ch);
-			if (c >= 0) codes.push(c);
-		}
-		if (ttyCfg.input === 'line') {
-			for (const c of codes) lineKey(c);
-			// A pasted number in a number game goes in at once, as if Return followed it.
-			if (ttyCfg.autoEnter && ttyLine.trim()) sendSpoken(ttyLine);
-		} else ttyType(codes);
-	}
+	/** The teletype's paper box, once its console is drawn. */
+	const ttyEl = $derived(ttyTerm?.paper() ?? null);
 
 	/** How many characters fit across the paper, for programs that want to know (a SIGWINCH). */
 	function measureTty() {
@@ -2417,18 +2370,6 @@
 		untrack(() => requestAnimationFrame(() => measureTty()));
 	});
 
-	/** The bar under the paper: drag it to set the height, down to one line. Arrows move a line. */
-	function ttyLinePx() {
-		return TTY_FONTS[ttyFont] * 16 * 1.3;
-	}
-	function setTtyHeight(px) {
-		const pad = 8;
-		ttyHeight = Math.round(Math.max(ttyLinePx() + pad, Math.min(2000, px)));
-		store(TTY_HEIGHT_KEY, ttyHeight);
-	}
-	function onTtyGrip(e) {
-		gripDrag(e, () => (ttyEl?.getBoundingClientRect().height ?? 0) - ttyExtra, setTtyHeight);
-	}
 	/**
 	 * A bottom grip: drag or arrow keys change a size; `get` and `set` work in pixels. The grip
 	 * follows the pointer by where the grip is now, not where the drag began, so the page
@@ -2496,20 +2437,8 @@
 		ringsHeight = Math.round(Math.max(120, Math.min(2000, px)));
 		store(RINGS_HEIGHT_KEY, ringsHeight);
 	}
-	function onTtyGripKey(e) {
-		const h = (ttyEl?.getBoundingClientRect().height ?? 0) - ttyExtra;
-		if (e.key === 'ArrowUp') setTtyHeight(h - ttyLinePx());
-		else if (e.key === 'ArrowDown') setTtyHeight(h + ttyLinePx());
-		else return;
-		e.preventDefault();
-	}
-
 	$effect(() => {
-		if (ttyOpen) untrack(() => {
-			ttyUnread = 0;
-			ttyDirty = true;
-			ttyFlush();
-		});
+		if (ttyOpen) untrack(() => (ttyUnread = 0));
 	});
 
 	/** Scroll by whole lines in the current view; leaving the PC stops following it. */
@@ -2925,7 +2854,7 @@
 		tty = new Teletype({
 			printCycles: 1000,
 			onPrint: (c) => {
-				ttyPrint(c);
+				ttyEnd.hear(String.fromCharCode(c & 0o177));
 				ttyHear(c);
 				dance.printed(c);
 			}
@@ -2991,7 +2920,7 @@
 		return {
 			sw: (v) => (cpu.switches = Number(v)),
 			tty: (...codes) => {
-				for (const c of codes) ttySend(Number(c));
+				scriptType(String.fromCharCode(...codes.map(Number)));
 			},
 			pen: (x, y, down, aperture) => {
 				if (aperture) pen.aperture = Number(aperture);
@@ -3365,7 +3294,7 @@
 		memView = memViewFor(next);
 		memFollow = true;
 		memShownBase = -1;
-		ttyLine = '';
+		ksr.typing = '';
 		session = loadSession(next.id);
 		scores = loadScores(next.id);
 		haltAuto = localStorage.getItem(`cabinet-halt-auto-${next.id}`) === 'on';
@@ -4144,7 +4073,6 @@
 			</div>
 		{/snippet}
 		{#snippet ttyRow()}
-			{@const last = ttyPaper[ttyPaper.length - 1] ?? ''}
 			<div class="row app tty" data-panel="tty">
 				{#if program?.help}
 					<p class="tty-help">
@@ -4154,26 +4082,64 @@
 						{/each}
 					</p>
 				{/if}
-				<div
-					class="tty-paper"
-					class:wrap={ttyCfg.wrap}
-					style:font-size="{TTY_FONTS[ttyFont]}rem"
-					style:height={ttyHeight || ttyExtra ? `calc(${ttyHeight ? `${ttyHeight}px` : '12em'} + ${ttyExtra}px)` : null}
-					bind:this={ttyEl}
-					tabindex="0"
-					spellcheck="false"
-					autocorrect="off"
-					autocapitalize="off"
-					writingsuggestions="false"
-					translate="no"
-					data-keep-focus
-					role="textbox"
-					aria-multiline="true"
-					aria-label="Teletype. Click, then type. Return is CR, Backspace is RUBOUT. Select text to copy; paste types it."
-					onkeydown={onTtyKey}
-					onpaste={onTtyPaste}
-					onblur={() => ttyPrefix && ((ttyPrefix = false), echo(''))}
-				><pre>{ttyPaper.slice(0, -1).map((l) => l + '\n').join('')}{last.slice(0, ttyCaret)}<span class="tty-line-edit">{ttyLine}</span><span class="tty-caret" aria-hidden="true">{ttyLine ? ' ' : (last[ttyCaret] ?? ' ')}</span>{ttyLine ? '' : last.slice(ttyCaret + 1)}</pre></div>
+				<div class="tty-term" data-keep-focus onfocusout={() => ttyPrefix && ((ttyPrefix = false), echo(''))}>
+					{#key programId}
+					<TextConsole
+						bind:this={ttyTerm}
+						bind:height={ttyHeight}
+						tty={ksr}
+						label="Teletype"
+						look="teletype"
+						rows={9.6}
+						font={TTY_FONTS[ttyFont]}
+						wrap={ttyCfg.wrap}
+						extra={ttyExtra}
+						heightKey={TTY_HEIGHT_KEY}
+						speaks={false}
+						rings={false}
+						settings={false}
+						onkey={ttyOwnKey}
+						ontext={onTtyText}
+					>
+						{#snippet tools()}
+							{#if SpeechRecognition}
+								<button
+									type="button"
+									class="chip"
+									class:on={listening}
+									aria-pressed={listening}
+									aria-label={listening ? 'Listening. Speak a line; press to stop' : 'Speak a line to the machine'}
+									title="Speak lines until pressed again; each is sent as if typed, with Return"
+									onpointerdown={(e) => e.preventDefault()}
+									onclick={toggleVoice}>🎤</button
+								>
+							{/if}
+							{#if globalThis.speechSynthesis}
+								<button
+									type="button"
+									class="chip"
+									class:on={ttySpeak}
+									aria-pressed={ttySpeak}
+									aria-label="Read what the machine prints aloud"
+									title="Read what the machine prints aloud, for when no screen reader is on"
+									onpointerdown={(e) => e.preventDefault()}
+									onclick={() => setSpeak(!ttySpeak)}>🔊</button
+								>
+							{/if}
+							<button
+								type="button"
+								class="chip"
+								class:on={!ttyMute}
+								aria-pressed={!ttyMute}
+								aria-label={ttyMute ? 'The bell is muted; press to unmute' : 'Mute the bell'}
+								title={ttyMute ? 'The bell (^G) is muted; the paper still flashes' : 'Mute the bell (^G); the paper still flashes'}
+								onpointerdown={(e) => e.preventDefault()}
+								onclick={() => setMute(!ttyMute)}>{ttyMute ? '🔕' : '🔔'}</button
+							>
+						{/snippet}
+					</TextConsole>
+					{/key}
+				</div>
 				<div class="tty-echo-row">
 					<p class="tty-echo" aria-live="polite">{ttyEcho || ' '}</p>
 					<button type="button" class="tty-keys" aria-describedby="tty-keys-help"><span aria-hidden="true">⌨️</span> Keys
@@ -4197,72 +4163,11 @@
 						</span>
 					</button>
 				</div>
-				<button
-					type="button"
-					class="tty-grip"
-					aria-label="Teletype height: drag, or arrow keys a line at a time"
-					title="Drag to make the teletype taller or shorter"
-					onpointerdown={onTtyGrip}
-					onkeydown={onTtyGripKey}
-				></button>
 				<div class="sr-only" aria-live="polite" aria-atomic="true">{ttyAnnounce}</div>
-				<div class="tty-cli-row">
-					<input
-						class="tty-cli"
-						type="text"
-						bind:value={ttyLine}
-						bind:this={cliEl}
-						onkeydown={onCliKey}
-						oninput={onCliInput}
-						autocomplete="off"
-						autocapitalize="off"
-						autocorrect="off"
-						spellcheck="false"
-						writingsuggestions="false"
-						translate="no"
-						data-keep-focus
-						aria-label="Command line: type or dictate, then Return to send it to the {program?.label ?? 'machine'}"
-						placeholder={ttyCfg.input === 'line' ? 'Type or dictate a line, then Return' : 'Keys go straight to the machine'}
-					/>
-					{#if SpeechRecognition}
-						<button
-							type="button"
-							class="chip"
-							class:on={listening}
-							aria-pressed={listening}
-							aria-label={listening ? 'Listening. Speak a line; press to stop' : 'Speak a line to the machine'}
-							title="Speak lines until pressed again; each is sent as if typed, with Return"
-							onpointerdown={(e) => e.preventDefault()}
-							onclick={toggleVoice}>🎤</button
-						>
-					{/if}
-					{#if globalThis.speechSynthesis}
-						<button
-							type="button"
-							class="chip"
-							class:on={ttySpeak}
-							aria-pressed={ttySpeak}
-							aria-label="Read what the machine prints aloud"
-							title="Read what the machine prints aloud, for when no screen reader is on"
-							onpointerdown={(e) => e.preventDefault()}
-							onclick={() => setSpeak(!ttySpeak)}>🔊</button
-						>
-					{/if}
-					<button
-						type="button"
-						class="chip"
-						class:on={!ttyMute}
-						aria-pressed={!ttyMute}
-						aria-label={ttyMute ? 'The bell is muted; press to unmute' : 'Mute the bell'}
-						title={ttyMute ? 'The bell (^G) is muted; the paper still flashes' : 'Mute the bell (^G); the paper still flashes'}
-						onpointerdown={(e) => e.preventDefault()}
-						onclick={() => setMute(!ttyMute)}>{ttyMute ? '🔕' : '🔔'}</button
-					>
-				</div>
 				{#if voiceNote}<p class="mem-hint" role="status">🎤 {voiceNote}</p>{/if}
 				<div class="tty-bar">
 					<span class="mem-hint"
-						>{#if ttyWaiting}{ttyWaiting} {ttyWaiting === 1 ? 'key' : 'keys'} not read yet{paused ? ': the machine is stopped' : traceMs || speed < 0.1 ? ': the machine is running slowly' : ''}.{:else if ttyPaper.length === 1 && !last}Click the paper and type.{/if}</span
+						>{#if ttyWaiting}{ttyWaiting} {ttyWaiting === 1 ? 'key' : 'keys'} not read yet{paused ? ': the machine is stopped' : traceMs || speed < 0.1 ? ': the machine is running slowly' : ''}.{:else if ttyBlank}Click the paper and type.{/if}</span
 					>
 				</div>
 			</div>
@@ -5773,65 +5678,6 @@
 		background: #f55;
 		border-color: #f55;
 	}
-	.tty-paper {
-		margin: 0;
-		height: 12em;
-		overflow: auto;
-		box-sizing: border-box;
-		padding: 0.2rem 0.4rem;
-		font-family: ui-monospace, monospace;
-		font-size: 0.8rem;
-		line-height: 1.3;
-		user-select: text;
-		background: #0c0c08;
-		color: #e8e0c0;
-		border: 1px solid #333;
-		cursor: text;
-	}
-	.tty-paper pre {
-		margin: 0;
-		font: inherit;
-		white-space: pre;
-	}
-	.tty-paper.wrap pre {
-		white-space: pre-wrap;
-		overflow-wrap: break-word;
-	}
-	.tty-line-edit {
-		text-decoration: underline dotted #9fe8a0;
-	}
-	.tty-grip {
-		display: block;
-		width: 100%;
-		height: 9px;
-		padding: 0;
-		cursor: ns-resize;
-		touch-action: none;
-		background: repeating-linear-gradient(90deg, #444 0 6px, transparent 6px 10px) center / 40px 3px no-repeat, #1a1a14;
-		border: 1px solid #333;
-		border-top: 0;
-	}
-	.tty-grip:focus-visible {
-		outline: 1px solid #9fe8a0;
-	}
-	.tty-cli-row {
-		display: flex;
-		gap: 2px;
-		margin-top: 2px;
-	}
-	.tty-cli {
-		flex: 1;
-		min-width: 0;
-		font-family: ui-monospace, monospace;
-		font-size: 0.8rem;
-		padding: 0.15rem 0.4rem;
-		background: #0c0c08;
-		color: #e8e0c0;
-		border: 1px solid #333;
-	}
-	.tty-cli:focus {
-		outline: 1px solid #9fe8a0;
-	}
 	.tty-echo-row {
 		display: flex;
 		align-items: baseline;
@@ -5971,16 +5817,6 @@
 		display: flex;
 		align-items: center;
 		margin-top: 2px;
-	}
-	.tty-paper:focus {
-		outline: 1px solid #9fe8a0;
-	}
-	.tty-caret {
-		background: #555;
-	}
-	.tty-paper:focus .tty-caret {
-		background: #e8e0c0;
-		color: #0c0c08;
 	}
 	.mem-bar {
 		display: flex;

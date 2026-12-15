@@ -51,6 +51,7 @@
 	import { playerName, roomName, startUplink } from '../room-uplink.js';
 	import NetworkPanel from '../NetworkPanel.svelte';
 	import TextConsole from '../TextConsole.svelte';
+	import { consolePorts } from '../console-ports.js';
 	import { endOf, Monitor, SimCityConsoleTty, SimCityTcl, SunSerialTty } from '@wwsff/cabinet/lines';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
@@ -429,6 +430,11 @@
 			simConsole.plug(null);
 			ttyB.plug(portB.line);
 		}
+	});
+	// The consoles as the link's ports (console-ports.js).
+	$effect(() => {
+		const offs = [consolePorts.add('sparc', 'ttya', ttyA), consolePorts.add('sparc', 'ttyb', ttyB), consolePorts.add('sparc', 'simcity', simConsole)];
+		return () => offs.forEach((off) => off());
 	});
 	let simcityVersion = $state('');
 	/** Asks SimCity its version until it answers on ttyb, then greets on its console. */

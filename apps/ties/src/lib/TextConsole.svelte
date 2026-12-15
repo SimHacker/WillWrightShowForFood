@@ -11,10 +11,13 @@
 	 * below your edits (followPaper). Speak reads what the machine prints, and with two voices
 	 * your lines in yours and its in another (cast 'tty').
 	 *
-	 * What a machine brings of its own: its voice, when it speaks for itself (the PDP-10's cast),
-	 * which the console then neither feeds nor offers; its bell (`rings` false); keys it takes
-	 * first (`onkey`, the PDP-7's bindings); controls for the bar (`tools`); the height, when its
-	 * own grip sizes other views too (`height`, `grip` false). `look` is paper or glass.
+	 * What a machine brings of its own: its voice, when it speaks for itself (the PDP-10's cast,
+	 * or `speaks` false for the PDP-7's), which the console then neither feeds nor offers; its
+	 * bell (`rings` false); keys it takes first (`onkey`, the PDP-7's bindings); text that came
+	 * without keys (`ontext`, dictation the number games wait on); controls for the bar
+	 * (`tools`); its own settings (`settings` false); the height, when its own grip sizes other
+	 * views too (`height`, `grip` false), and `extra` when the page grows it to fit the window;
+	 * the type size (`font`, in rem). `look` is paper, teletype or glass.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
 	import { asset } from '$app/paths';
@@ -30,15 +33,20 @@
 	 *   voiceKey?: string,
 	 *   monitor?: boolean,
 	 *   rows?: number,
-	 *   look?: 'glass' | 'paper',
+	 *   look?: 'glass' | 'paper' | 'teletype',
 	 *   voice?: import('./tty-voice.svelte.js').TtyVoice,
+	 *   speaks?: boolean,
 	 *   rings?: boolean,
 	 *   onkey?: (e: KeyboardEvent) => boolean | void,
+	 *   ontext?: (text: string) => boolean | void,
 	 *   strayKeys?: boolean,
 	 *   wrap?: boolean,
 	 *   height?: number | null,
+	 *   extra?: number,
 	 *   grip?: boolean,
 	 *   heightKey?: string,
+	 *   settings?: boolean,
+	 *   font?: number,
 	 *   tools?: import('svelte').Snippet,
 	 * }}
 	 */
@@ -50,15 +58,22 @@
 		rows = 14,
 		look = 'glass',
 		voice: ownVoice = undefined,
+		speaks = true,
 		rings = true,
 		onkey = undefined,
+		ontext = undefined,
 		strayKeys = false,
 		wrap = true,
 		height = $bindable(null),
+		extra = 0,
 		grip = true,
 		heightKey = '',
+		settings = true,
+		font = 0,
 		tools = undefined
 	} = $props();
+	/** The machine speaks for itself; this console's voice stays out of it. */
+	const quiet = $derived(!!ownVoice || !speaks);
 
 	let lines = $state.raw(['']);
 	let typed = $state('');
@@ -94,7 +109,8 @@
 		const n = Number(globalThis.localStorage?.getItem(keptKey));
 		if (Number.isFinite(n) && n >= MIN_HEIGHT) height = n;
 	}
-	const boxHeight = $derived(height === null ? `${rows * 1.25}em` : `${height}px`);
+	const baseHeight = $derived(height === null ? `${rows * 1.25}em` : `${height}px`);
+	const boxHeight = $derived(extra ? `calc(${baseHeight} + ${extra}px)` : baseHeight);
 
 	const done = $derived(lines.slice(0, -1).join('\n'));
 	const last = $derived(lines[lines.length - 1] ?? '');
@@ -145,7 +161,7 @@
 
 	$effect(() => {
 		const t = tty;
-		const v = ownVoice;
+		const v = quiet;
 		lines = [...t.paper.lines];
 		redraw();
 		return t.on((e) => {
@@ -176,6 +192,11 @@
 	/** Back to the line being typed on; the paper follows again. */
 	export function toBottom() {
 		if (box) box.scrollTop = box.scrollHeight;
+	}
+
+	/** The paper's box, for a machine that measures how many columns fit. */
+	export function paper() {
+		return box;
 	}
 
 	/** A key as the character it makes, or '' for one the field keeps. @param {KeyboardEvent} e */
@@ -241,6 +262,7 @@
 		// A key already sent: some synthetic typing inserts its text after the key was taken.
 		if (performance.now() - keyedAt < 50) return;
 		toBottom();
+		if (ontext?.(text)) return;
 		for (const ch of text) tty.key(ch);
 	}
 
@@ -362,7 +384,7 @@
 		if (e.button !== 0 || !box) return;
 		e.preventDefault();
 		/** @type {HTMLElement} */ (e.currentTarget).setPointerCapture(e.pointerId);
-		sizing = { y: e.clientY, from: (editing && area ? area : box).offsetHeight };
+		sizing = { y: e.clientY, from: (editing && area ? area : box).offsetHeight - extra };
 	}
 	/** @param {PointerEvent} e */
 	function gripMove(e) {
@@ -378,7 +400,7 @@
 		if (!box || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
 		e.preventDefault();
 		const line = 1.25 * parseFloat(getComputedStyle(box).fontSize);
-		resize(box.offsetHeight + (e.key === 'ArrowDown' ? 1 : -1) * line * (e.shiftKey ? 5 : 1));
+		resize(box.offsetHeight - extra + (e.key === 'ArrowDown' ? 1 : -1) * line * (e.shiftKey ? 5 : 1));
 		keepHeight();
 	}
 </script>
@@ -395,7 +417,7 @@
 		{/if}
 		<button type="button" onclick={copy} title="Copy the selection, or the whole paper">Copy</button>
 		<button type="button" onclick={clear}>Clear</button>
-		{#if !ownVoice}
+		{#if !quiet}
 			<label title="Read what the machine prints aloud"><input type="checkbox" checked={myVoice.speak} onchange={(e) => myVoice.setSpeak(e.currentTarget.checked)} /> Speak</label>
 			{#if myVoice.speak}
 				<label title="Your lines in your voice, the machine's in another"><input type="checkbox" bind:checked={twoVoices} /> Two voices</label>
@@ -408,7 +430,7 @@
 	{#if editing}
 		<textarea bind:this={area} class="paper edit" style:height={boxHeight} aria-label="{label}: the paper, editable" spellcheck="false"></textarea>
 	{/if}
-	<div class={['paper', { hidden: editing, nowrap: !wrap }]} bind:this={box} style:height={boxHeight} role="log" aria-label={label} onpointerup={onPaperUp}>
+	<div class={['paper', { hidden: editing, nowrap: !wrap }]} bind:this={box} style:height={boxHeight} style:font-size={font ? `${font}rem` : null} role="log" aria-label={label} onpointerup={onPaperUp}>
 		{#if done}<pre>{done}</pre>{/if}
 		<div class="live">
 			<pre class="prompt">{last}</pre>
@@ -446,7 +468,7 @@
 			}}
 		></button>
 	{/if}
-	{#if !ownVoice}<div class="sr-only" aria-live="polite" aria-atomic="true">{myVoice.announce}</div>{/if}
+	{#if !quiet}<div class="sr-only" aria-live="polite" aria-atomic="true">{myVoice.announce}</div>{/if}
 
 	{#if !monitor && (assist.controls.length || assist.examples.length)}
 		<div class="assist">
@@ -466,7 +488,7 @@
 		</div>
 	{/if}
 
-	{#if !monitor}
+	{#if !monitor && settings}
 		<details class="settings">
 			<summary>Settings</summary>
 			<p class="row">
@@ -516,7 +538,7 @@
 		width: 100%;
 		cursor: text;
 	}
-	/* A teletype's paper: black on cream, as the PDP-10's and the PDP-7's print. */
+	/* A teletype's paper: black on cream, as the PDP-10's prints. */
 	.look-paper .paper {
 		background: #f4f0e2;
 		color: #222;
@@ -524,6 +546,18 @@
 		border-radius: 4px;
 		padding: 0.5em 0.7em;
 		font: 0.85rem/1.25 ui-monospace, 'SF Mono', Menlo, monospace;
+	}
+	/* The PDP-7's: pale ink on dark, at the size its settings pick. */
+	.look-teletype .paper {
+		background: #0c0c08;
+		color: #e8e0c0;
+		border-color: #333;
+		padding: 0.2rem 0.4rem;
+		font-size: 0.8rem;
+		line-height: 1.3;
+	}
+	.look-teletype .live input:focus-visible {
+		outline: 1px dotted #9fe8a0;
 	}
 	.look-paper .live input:focus-visible {
 		outline: none;

@@ -1,6 +1,7 @@
 // The PDP-10 page's machine: the worker running the KA10 (its-worker.js), and the console
-// teletype, a Pdp10Tty (packages/cabinet/src/lines/tty.ts) that TextConsole draws, registered as
-// the port pdp10 tty (console-ports.js). One per page; starting another entry starts a fresh worker.
+// teletype, a Pdp10Tty (packages/cabinet/src/lines/tty.ts) that TextConsole draws, which the page
+// registers as the port pdp10 tty (console-ports.js). One per page; starting another entry
+// starts a fresh worker.
 //
 // The paper prints at the baud rate the person picks, on this page's clock, whatever speed the
 // KA10 runs at; what ITS sent ahead waits here. The bus dance hears what the worker reports
@@ -253,7 +254,6 @@ class Pdp10 {
 		this.tty.on((e) => {
 			if (e.kind === 'paper') this.lines = [...this.tty.paper.lines];
 		});
-		consolePorts.add('pdp10', 'tty', this.tty);
 	}
 
 	/**

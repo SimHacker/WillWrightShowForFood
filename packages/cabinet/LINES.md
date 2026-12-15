@@ -40,7 +40,7 @@ The console works the same for every terminal. Each feature in it can be turned 
   `tty` casting in [cast.svelte.js](../../apps/ties/src/lib/cast.svelte.js).
 - **Screen readers:** a live region announces new lines.
 
-### Every emulator's console on it [in progress] (Don, 16 December 2026)
+### Every emulator's console on it [built] (Don, 16 December 2026)
 
 Every machine's console is a `Tty` subclass drawn by `TextConsole`, and registered by name in the
 page's port registry, so the link can read and type on it like a SPARCstation's ttya.
@@ -61,12 +61,37 @@ page's port registry, so the link can read and type on it like a SPARCstation's 
   `pdp10 tty`. The paper view is the `TextConsole`; glass and display stay screens fed the same
   characters, until `Screen` at the bottom of `Paper` (below) takes them in. In the display
   view the paper and the port hear nothing, as the old paper did not.
-- **The PDP-7.** `Ksr33` under the teletype: the program's `ttyConfig` sets its discipline
-  (duplex is echo, input is the mode, upcase), and `ttyKey`'s mapping and the eighth bit stay
-  with the machine, which writes the line.
+- **The PDP-7 [built].** `Ksr33` under the teletype, the port `pdp7 tty`. The program's
+  `ttyConfig` sets its discipline: duplex is echo, input is the mode, upcase; in line mode
+  Backspace, RUBOUT and `^U` edit and every other control key goes at once. The machine owns
+  the far end of the line: `ttyKey`'s mapping and the eighth bit, the keys recorded, and the
+  local copy (`echoOf` asks `ttyKey` what the key prints). The bindings, the `^\` prefix and
+  Alt commands come through `onkey`; bindings that send a key are the buttons under the paper.
+  Its own speech (`speaks` false), its bell, the microphone and dictation (`ontext`, so a number
+  game turns spelled numbers into digits), the type size, and the extra height when the
+  cabinet fits the window stay the cabinet's. Demos and played-back recordings type as a
+  script, past a player holding the keyboard; snapshots put the paper back with `reprint`.
+- **The SPARCstation [built].** ttya, ttyb and SimCity's console are the ports `sparc ttya`,
+  `sparc ttyb` and `sparc simcity`. SimCity's interface line is a `Monitor`, watched and not
+  typed on, so it is not a port.
 - **The port registry [built].** `ConsolePorts` keeps each console's transcript since the run began and
   answers `ports`, `text`, `write` and `listen`, the port half of `LinkMachine`, for the tab
-  carrier to serve.
+  carrier to serve. Each page registers its consoles while it is shown and drops them when
+  it goes.
+- **The view lives with the Tty [proposed].** A `TextConsole` comes and goes: the PDP-7's
+  teletype panel closes, the PDP-10 switches between paper, glass and display, a page is left
+  and come back to. What the person was doing stays on the `Tty`, so whichever console draws
+  it next, here or over the link, carries on:
+  - where the paper is: following the bottom, or scrolled up to a line, kept as a paper mark
+    and not in pixels, since lines fall off the top and the type size changes;
+  - the line being typed (`tty.typing`), the caret in it, and the history;
+  - an edit in progress: the draft, its `followPaper` mark, and the text area's selection.
+
+  A selection on the paper is not kept: it is a moment's gesture, and one brought back would
+  be copied by surprise. Across a reload, only the history is kept, per console in local
+  storage, capped like a shell's, never a line typed at a password prompt. The height is
+  kept already. The paper itself is the machine's to bring back, from a snapshot, and its
+  scroll and edit come with it or not at all.
 
 ## Paper with a screen at the bottom [proposed]
 
