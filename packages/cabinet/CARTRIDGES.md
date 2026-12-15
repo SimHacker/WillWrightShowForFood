@@ -19,7 +19,7 @@ and so that it outlives any of them.
 
 A cartridge says what a program requires and how that maps onto a cabinet. It does not list the devices. Those are installed once on the cabinet, from `devices/` and `cpus/`. UNIX requires a paper-tape reader and an RB09. Forth requires a teletype and a 340. The same PDP-7 cabinet satisfies both. The cartridge's build and boot steps bring the installed devices from empty to the program's initial state: assemble, read in a tape, mount the platter it names. That initial state is computed. The cartridge does not carry a machine image.
 
-The image of a run is a snapshot ([SAVE-FILES.md](SAVE-FILES.md)). Reset throws the cabinet's state away and boots the cartridge again. That is the robust-first path, in Dave Ackley's sense ([ARCHITECTURE-AND-LINEAGE.md](ARCHITECTURE-AND-LINEAGE.md)). One cartridge has as many snapshots as there are saved runs, each with its own state. A snapshot names the cabinet and the cartridge it requires, and may override either, as any selfish object may. The cartridge does not contain the snapshots.
+The image of a run is a snapshot ([SAVE-FILES.md](SAVE-FILES.md)). Reset throws the cabinet's state away and boots the cartridge again. That is the robust-first path, in Dave Ackley's sense ([ARCHITECTURE-AND-LINEAGE.md](ARCHITECTURE-AND-LINEAGE.md)). A snapshot lives inside the cartridge it was saved on, since it only makes sense there, and one cartridge has as many as there are saved runs. A snapshot names the cabinet it requires, and may override it, as any selfish object may. A cartridge branched from another starts from a snapshot instead of from empty ([§3a](#3a-branching-from-a-running-machine-proposed)), and that snapshot is computed too: the parent's start plus the cartridge's recording, cached and rebuilt like a build step.
 
 The running state, the player state, belongs to the cabinet while that cartridge is inserted. The SNAPSHOTS tab lists the snapshots of the cartridge that is selected, and creates, renames, and deletes them by name, slug, and time.
 
@@ -228,6 +228,71 @@ That gives the family Don asked for: one `forth` base, and any number of small c
 are a single user-written `.fs` file each. The same goes for HILO's talk tapes, for CA rules
 over one CAM base, and for SYMELEC with different saved drawings.
 
+## 3a. Branching from a running machine [proposed]
+
+To work out while flying the plane; this is the shape. A cartridge can start where its parent
+left off. It has a parent, the parent's snapshot it starts from, a **recording** of what was done
+from there, and its own starting snapshot, which is the machine after the recording plays. The
+recording is the source; the snapshot is its cached result.
+
+**Branch here.** Start a cartridge, record, and at any point stop and save a new cartridge: its
+parent is the one running, its recording is what you just did, and its starting snapshot is the
+machine as it is now. It is laying an egg ([§6](#6-live-coding-saving-and-laying-eggs)) with a
+recording and a snapshot in it. Then branch again from there.
+
+**The NeWS workstation is the case in point.** One shared disk image with everything installed,
+a cartridge that boots it, and every window system and demo a branch. A disk image is an object
+of its own, with an id, which any number of cartridges refer to; people make their own too, in
+the browser, and sync them to the server when they choose.
+
+```
+disks newsws-sd0, newsws-sd1   the system and source disks, everything installed
+
+newsws-boot                 boots them; its snapshot is the login prompt
+    newsws-openwin          log in as don, start OpenWindows 3 with owm
+      newsws-nemacs         start NeMACS
+        nemacs-pie-menus    a demo, which can have demos of its own, in sequence or as a tree
+      newsws-hyperlook  newsws-psiber  newsws-hyperties ...
+    newsws-news11           NeWS 1.1 on the console
+    newsws-x11-olwm         X11 with olwm
+```
+
+Each child is small: a recording and a snapshot, and everything else inherited. A demo's children
+are its next steps: a chain of them is a sequence, several are a menu of where to go next, the way
+a cartridge's hot views are ([§6b](#6b-making-and-showing-views-todo-design-only)).
+
+**Rebuilding the tree.** A child records its parent's content hash (§3), so a new disk image or
+a fixed `Lite.ps.3.0` in a parent marks every branch below it as out of date. The build replays
+each child's recording from its parent's new start, base first, and saves new snapshots. Updating
+stays a choice, shown as a diff. The SPARCstation does this now for its recipes
+([sparcstation/RECIPES.md](sparcstation/RECIPES.md)): a recipe starts `from: { snapshot }`, plays
+steps and saves a snapshot, and `sparc-snap.mjs rebuild` replays every recipe that starts from a
+rebuilt one. The cartridge tree is that, for every machine and every person.
+
+**A recording has to survive a changed parent.** The recipes wait on what the machine shows, not
+on time (`wait: { stable: 3, screen: 2 }`), and type into a window they click first. A raw
+recording from the page, keys and mouse by time, replays exactly only from an identical start.
+So Branch here keeps both: the raw events, and a script made from them with a wait wherever the
+machine took time, which is what replays after the parent changes.
+
+**People's own.** Anyone signed in with `snapshot:save` branches cartridges of their own, kept in
+their own storage ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)); publishing
+puts one in the library.
+
+**In the same microworld.** SqueakJS and Snap! come in as cartridges with engines of their own,
+a Squeak image as the snapshot and a Snap! project as the files, in the same room as Self 4.0 on
+the SPARCstation: Morphic in Self, and in the Squeak it went on to, side by side. Snap! as a CPU
+or a device of the cabinet is in
+[ARCHITECTURE-AND-LINEAGE.md](ARCHITECTURE-AND-LINEAGE.md).
+
+**[open]**, to settle as it gets built:
+- who owns a branch of someone else's cartridge, and what changes when the parent's owner
+  updates it;
+- import and export: a branch as a zip, as a git directory, as an Internet Archive item;
+- the recording's format, and how much of the raw events a script keeps;
+- branching and merging: two branches of one parent can't merge their memory, so a merge
+  combines recordings and replays them.
+
 ## 4. Live decoding: from a binary back to source
 
 The disassembler already runs in the page ([disasm.ts](src/disasm.ts)), and the assemblers do
@@ -352,7 +417,7 @@ is that size.
 
 **The window manager.** A display and panel manager more capable than today's outline, popout and
 to-top replaces them, and its saved state is a view. A user's own views go in their library
-directory in storage and published ones in their entries in the library ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)).
+directory in storage and published ones in their cartridges in the library ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)).
 
 ## 6. Live coding, saving, and laying eggs
 
@@ -431,6 +496,15 @@ and anything that claims to be a period program, which needs its provenance said
 The PDP-7 and the Apple ][ run under one interface: a browser of everything that can run, the
 running machine's display, and the panels that machine supports. What the browser shows is a
 **catalog**, assembled from entries that can live anywhere.
+
+**Items point at cartridges [proposed].** Cartridges are one flat set, each with a unique id,
+inheriting from each other by id, never nested in each other. What a list shows is an **item**: a
+light reference to a cartridge, like a post with a link in it, that says something about it in
+that context. An item delegates everything to its cartridge and overrides what the context needs:
+a better title or description for that list, extra tags. One cartridge can be an item in any
+number of lists: a category, a "top ten", a guide's tour, a person's favorites. Today an entry is a
+cartridge and its one item at once, and `also:` lists it in more places with no overrides. The
+split gives each listing its own words, and leaves the cartridge one object.
 
 **An entry declares where it appears.** The tree the user browses is independent of where files
 sit on disk. A `catalog.yml` holds one entry, or `entries:` and `folders:` lists, and can sit beside

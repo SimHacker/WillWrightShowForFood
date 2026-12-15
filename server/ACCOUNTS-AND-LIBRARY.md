@@ -30,58 +30,89 @@ the disk's daily snapshot. The app is code only (the emulators, their wasm, the 
 pictures and sounds), so a deploy never touches storage, and adding a cartridge never needs a
 deploy.
 
-**The library** is one directory in storage: what people browse and check out. It is the catalog
-tree, a directory for each category and for each entry, and an entry's directory holds the
-entry and its files. Checking an entry out means running it in the page, downloading it, or
-copying it into your own working copy. The rest of storage is what the site needs beside the
-library: people's own files, uploads on their way in, things deleted and not yet gone.
+**The library** is one directory in storage: what people browse and check out. It holds three
+kinds of thing, each a flat set by unique id, referring to each other by id and never nested in
+each other ([CARTRIDGES.md](../packages/cabinet/CARTRIDGES.md#3a-branching-from-a-running-machine-proposed)):
+
+- **Cartridges**: what runs. A cartridge inherits from others by id, and its snapshots and
+  recordings live inside it, since they only make sense on it.
+- **Disk images**: what cartridges run on, shared by any number of them.
+- **Lists**: what people browse. A category, a "top ten", a guide's tour. A list holds
+  **items**, each a light reference to a cartridge that can give it a better title, description
+  or tags for that list. One cartridge is in as many lists as point at it.
+
+Checking a cartridge out means running it in the page, downloading it, or branching your own from
+it. The rest of storage is what the site needs beside the library: people's own things, uploads
+on their way in, things deleted and not yet gone.
 
 ```
 $STORAGE_ROOT/                       (/data/hyperties/storage)
   storages.yml                       where storage can be served from
-  library/                           browsed and checked out by anyone; a git repository
-    index.json                       generated: the tree, its entries, every file's record
-    machine/                         the Machine Room's tree, served at /machine/
-      TREE.yml                       its title, description and featured entries
-      games/                         a category
-        CATEGORY.yml                 title, order, description
-        zork/                        an entry
-          ENTRY.yml                  the entry, as catalog.yml has it now
-          FILES.yml                  its files' records
-          zork.zip  zork.png         its files
-      systems/news-workstation-snapshotted/
-      machines/sparcstation/         a category that is a query: CATEGORY.yml and no entries
-      disks/sparc/newsws/            base disks are entries too, unlisted: sd0.img, sd1.img
-    soul-city/                       the Soul City tree: the exchange, published uploads
+  library/                           read by anyone; a git repository
+    index.json                       generated: every cartridge, disk, list and file record
+    cartridges/<id>/
+      cartridge.yml                  what it runs, its parents, its start
+      FILES.yml                      its files' records
+      snapshots/<slug>.zip           saved runs; the starting one, for a branch
+      recordings/<slug>.yml          what was done from the parent's start
+      README.md  picture.png ...     its own files
+    disks/<id>/
+      disk.yml                       machine, size, what is installed, the disk it was made from
+      FILES.yml
+      sd0.img
+    lists/machine/                   the Machine Room's lists, served at /machine/
+      LIST.yml                       the root: title, description, featured items
+      games/LIST.yml                 a category: its items, in order
+      machines/sparcstation/LIST.yml a category that is a query on tags
+    lists/soul-city/                 the Soul City exchange's lists
   users/<user-id>/                   the owner and admins only
-    snapshots/<entry>/<slug>.zip
-    views/<entry>/<slug>.yml         saved view configurations (CARTRIDGES.md §6b)
-    checkouts/<entry>/               working copies of entries
+    cartridges/<id>/                 their own branches, snapshots inside
+    disks/<id>/                      their own disk images
+    lists/                           their own lists: favorites, a tour to share
+    views/<cartridge>/<slug>.yml     saved view configurations (CARTRIDGES.md §6b)
     exchange/                        Sims save files and albums before they are published
   incoming/                          uploads being written and checked, then moved into place
   trash/                             deleted files, kept 30 days
 ```
 
-An entry's path in the tree is its directory, so `games/zork` in the catalog is
-`library/machine/games/zork/`. Categories that are queries (`machines/sparcstation`, every entry
-tagged `machine: sparc`) are a directory with only a `CATEGORY.yml`. A new service that needs its
-own state gets its own directory beside `users/`.
+An item names its cartridge by id and its URL is the list's path plus the item's slug, so
+`/machine/games/zork` is the item `zork` in `lists/machine/games/LIST.yml`, pointing at
+`cartridges/its-zork`. A library id is unique across the library; a person's own are unique
+under their name (`don/nemacs-pie-menus`), so publishing one into the library is a rename the
+person agrees to. A new service that needs its own state gets its own directory beside `users/`.
+
+A disk image a person makes is usually a copy-on-write layer over a shared one: the blocks they
+wrote, over the library disk it was made from, as the page's write log is now
+(`sparc-overlay.js`). It costs what they changed, not the whole disk.
 
 What moves out of the app and the releases:
 
 | Now | Moves to |
 |---|---|
-| The four `catalog.yml` under `packages/cabinet`, compiled in by `catalog.js` | `ENTRY.yml` in each entry's directory, `CATEGORY.yml` in each category's, `TREE.yml` from the root |
-| `packages/cabinet/disks/apple2` (45 MB of disks and ROMs, bundled by Vite), `DISKS.yml`, `APPS.yml` | each Apple app's entry directory holds its disks; the shared collection's disks are entries of their own |
-| `/data/releases/hyperties/packs/{its,tops10,sparc}` | base disks under `library/machine/disks/`; each snapshot in its entry's directory |
-| Snapshots saved only in the browser | `users/<id>/snapshots/` |
+| Entries in the four `catalog.yml` under `packages/cabinet`, compiled in by `catalog.js` | each split into a cartridge (`cartridges/<id>/`) and an item in the list at its path; `also:` becomes more items; `folders:` become lists |
+| `packages/cabinet/disks/apple2` (45 MB of disks and ROMs, bundled by Vite), `DISKS.yml`, `APPS.yml` | each disk under `disks/<id>/`; each Apple app a cartridge naming its disks |
+| `/data/releases/hyperties/packs/{its,tops10,sparc}` | each disk under `disks/<id>/`; each snapshot in its cartridge's `snapshots/` |
+| `sparcstation/recipes/*.yml` that save snapshots | each a cartridge's recording, from its parent's snapshot |
+| Snapshots saved only in the browser | the person's own cartridges, in the browser, and in `users/<id>/` when they sync |
 
 The move writes a redirect for every old `/packs/` path to its new place, so old catalogs and
 bookmarks keep working; entries already keep their old paths in `was`.
 
+### Reading, writing and syncing [proposed]
+
+- **Reading the library needs no sign-in.** Anyone can browse, run, download and branch.
+- **Writing needs a sign-in**, and a role for what is written (`snapshot:save` for one's own
+  cartridges and disks, `library:publish` for the library).
+- **A person's own things start in their browser** (OPFS), as snapshots do now, and work with no
+  account. Signed in, they choose what to sync up to their storage directory and down to
+  another browser. Nothing goes to the server without their asking, and nothing of theirs is
+  published, shared or moved into the library without their consent. They can delete what is
+  on the server, and export all of it as a zip.
+- **`users/<id>/` is read only by its owner and admins**, until groups and sharing come.
+
 **History.** `library/` is a git repository that tracks its YAML and Markdown and ignores every
 other file. The `FILES.yml` records it tracks hold each binary's sha1, so the history says
-which bytes every entry had, without the bytes in git. The daily disk snapshot keeps 14 days of
+which bytes every cartridge and disk had, without the bytes in git. The daily disk snapshot keeps 14 days of
 everything; git keeps the library's text forever. The server commits each publish. Don edits in
 a clone, which is small since it has no binaries, and pushes to a bare repository beside it
 (`library.git`), whose hook checks the push out into `library/` and rewrites `index.json`.
@@ -89,10 +120,11 @@ a clone, which is small since it has no binaries, and pushes to a bare repositor
 ### Paths, storages and the storage field
 
 **A path is the content's name.** Catalogs, records, snapshots and the database name a file by
-its path from the storage root: `library/machine/disks/sparc/newsws/sd0.img`,
-`users/42/snapshots/news-workstation-snapshotted/my-desk.zip`. Never a host, never a directory on
-the disk; only the server knows `STORAGE_ROOT`, from its environment. Inside an entry, a file can
-be named relative to the entry's directory (`snapshot: zork.zip`). A copy of a file on any
+its path from the storage root: `library/disks/newsws-sd0/sd0.img`,
+`users/42/cartridges/my-desk/snapshots/start.zip`. Never a host, never a directory on the disk;
+only the server knows `STORAGE_ROOT`, from its environment. Inside a cartridge or a disk, a file
+can be named relative to its directory (`snapshot: snapshots/start.zip`), and another cartridge
+or disk by its id (`disks: [newsws-sd0, newsws-sd1]`). A copy of a file on any
 storage sits at the same path under that storage's base, so moving it means copying it and
 changing one field.
 
@@ -120,7 +152,7 @@ the page.
 
 **Absolute URLs** work in both places:
 
-- An entry can name a file by URL, for content that is not ours: `snapshot:
+- A cartridge can name a file by URL, for content that is not ours: `snapshot:
   https://archive.org/download/<item>/<file>`. It is used as it is. A `sha1` beside it, if
   given, is checked.
 - A record's `storage` list can hold a URL for a copy at another address, such as our own upload
@@ -139,8 +171,8 @@ disk caches are keyed by path and sha1 already, so a promoted file is not fetche
 
 **What every storage and URL must do**: answer with CORS headers for hyperties.org, and support
 HTTP range requests, since the SPARCstation reads its disks by range. An outside URL is checked
-for both before an entry uses it. The Internet Archive redirects downloads to its data servers,
-so its range and CORS behavior is checked before the first archive.org entry goes in.
+for both before a cartridge uses it. The Internet Archive redirects downloads to its data servers,
+so its range and CORS behavior is checked before the first archive.org file goes in.
 
 **On a laptop** the dev server serves a mirror of the library (or the part being worked on) at
 the same `/storage/library/` base, pulled down by `library-pull.mjs`. Nothing else changes in dev.
@@ -170,11 +202,14 @@ Cloudflare R2, saves money. Which one gets used is a line in `storages.yml`.
 ## Snapshot round trip [proposed]
 
 **In the page.** Boot a machine or load a snapshot, work, then Save in the Snapshots panel as
-now. Signed-in users with `snapshot:save` get one more button, **Keep on server**. It sends the
-zip to `POST /api/library/snapshots`, which checks the role and the quota, writes it under
-`users/<id>/snapshots/`, and lists it in that user's shelf on any browser they sign in from.
-`?snapshot=server:<slug>` loads it. An admin's **Publish** makes it an entry: a directory in the library
-with its `ENTRY.yml`, which is how a snapshot reaches everyone without a deploy.
+now, which saves it in the browser, in the cartridge it was saved on: a branch of the library's
+cartridge if it is the person's own. Signed-in users with `snapshot:save` get one more button,
+**Keep on server**. It sends the cartridge, its snapshot and recording to
+`POST /api/storage/cartridges`, which checks the role and the quota, writes it under
+`users/<id>/cartridges/`, and lists it on any browser they sign in from.
+`/machine/~<user>/<id>` opens it. **Publish**, by the owner, asks an admin to copy it into
+`library/cartridges/` and put an item for it in a list, which is how a snapshot reaches everyone
+without a deploy.
 
 **From a laptop.** `sparc-recipe.mjs --live`, work with `sparc-live.mjs`, save the machine to a
 zip, then `node scripts/library-upload.mjs <zip> --cartridge sparc-sunos413` with an API key
@@ -182,8 +217,8 @@ from the account page. That replaces `gcloud compute ssh` for anyone who is not 
 An admin's key can upload disks and ROMs too, which retires `sparc-packs-upload.sh`.
 
 Snapshots already name their base disk by sha1, so a personal snapshot carries only what changed,
-8 to 27 MB for the SPARCstation ones in `snaps/news-workstation`. The base disks stay in
-`library/machine/disks/` once.
+8 to 27 MB for the SPARCstation ones in `snaps/news-workstation`. The disks stay in
+`library/disks/` once.
 
 **Quotas.** Per user, in the database: 1 GB and 200 files to start, raised per person by an admin.
 The upload is refused before it is written if it would go over.
@@ -258,16 +293,16 @@ anyone host, join or rlogin.
 1. **Accounts.** Better Auth in the hyperties container, username and password, the roles above,
    the unlisted sign-in page, Don as admin. Caddy routes the door path from the secret.
 2. **Storage and the library.** The storage root, `/data/hyperties/storage`, with
-   `STORAGE_ROOT` in the container's and Caddy's environment. The catalogs, the Apple II disks
-   and the packs moved into `library/`, an entry to a directory, with redirects from the old
-   `/packs/` paths. `FILES.yml` records, `storages.yml` with `local` only, `index.json`. The
+   `STORAGE_ROOT` in the container's and Caddy's environment. The catalogs split into
+   cartridges and lists, and the Apple II disks and the packs into disks, in `library/`, with
+   redirects from the old `/packs/` paths. `FILES.yml` records, `storages.yml` with `local` only, `index.json`. The
    resolver in the page and the server, absolute URLs included; every `/packs/` and
    Vite-bundled disk URL goes through it. Caddy serving `/storage/`, with `forward_auth` for
    `users/`. The library's git repository. `library-pull.mjs` for laptops.
 3. **Promotion.** `library-stats.mjs` from Caddy's log, `library-promote.mjs` and
    `library-demote.mjs`, once something is popular enough to need it.
-4. **Snapshots to the server.** Keep on server and Publish in the Snapshots panel, quotas,
-   `library-upload.mjs` with API keys.
+4. **People's own, synced.** Branch here (CARTRIDGES.md §3a), cartridges and disks in the
+   browser, Keep on server, sync down, Publish, quotas, `library-upload.mjs` with API keys.
 5. **More ways in.** GitHub and passkeys, linked to existing users. Groups when there is a second
    circle of people to share with.
 6. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
@@ -280,13 +315,15 @@ anyone host, join or rlogin.
 - **[open]** Starting quota.
 - **[decided]** Storage lives in a storage root under the data disk, `STORAGE_ROOT`
   (`/data/hyperties/storage`, the site's name varying), never in `/data` itself. The library,
-  what people browse and check out, is its `library/` directory, a directory per category and
-  per entry.
+  what people browse and check out, is its `library/` directory: cartridges, disks and lists,
+  each a flat set by id, a directory each. Items in lists point at cartridges.
 - **[decided]** Everything is served from the storage root until measured demand says otherwise; cloud
   storage is an optional copy of popular files, never the only one.
 - **[open]** Whether the Apple II disks leave the repository once the library serves them, or a
   copy stays as a seed for a fresh library.
-- **[open]** Whether base disks are unlisted entries under `disks/`, as above, or a shared
-  directory outside the tree.
+- **[decided]** Disk images are objects of their own, by id, shared by any number of
+  cartridges. People make their own, in the browser, synced when they choose.
+- **[decided]** Reading the library needs no sign-in; writing anything does. Nothing of a
+  person's goes to the server, or from their storage to anyone, without their asking.
 - **[open]** The promotion threshold, and the first storage to promote to (Cloud Storage with
   Cloud CDN, or R2).
