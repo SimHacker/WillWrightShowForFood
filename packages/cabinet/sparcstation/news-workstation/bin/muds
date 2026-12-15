@@ -1,0 +1,29 @@
+#!/bin/sh
+# Starts the machine's MUDs as don, each if it is built and not running: TinyMUD 1.5.5 on port
+# 4201 and LambdaMOO 1.8.1 with LambdaCore on 7777 (telnet localhost 4201, telnet localhost 7777).
+# make-muds.sh set up /home/mud; rc.local runs this at boot. Each game dumps its database to
+# .db.new as it runs, and the dump becomes the database at the next start, as the games' own
+# restart scripts do it.
+if [ "`whoami`" = root ]; then
+	exec su don -c /usr/local/bin/muds
+fi
+M=/home/mud
+running() {
+	ps axww | grep "$1" | grep -v grep > /dev/null
+}
+# SunOS 4's sh has no ! before a command, so a running game is skipped with ||.
+if [ -x $M/tinymud/netmud ]; then
+	running 'netmud tinymud' || {
+		cd $M/tinymud
+		if [ -s tinymud.db.new ]; then mv tinymud.db tinymud.db.old; mv tinymud.db.new tinymud.db; fi
+		echo "`date`: started" >> tinymud.log
+		nohup ./netmud tinymud.db tinymud.db.new 4201 >> tinymud.log 2>&1 &
+	}
+fi
+if [ -x $M/moo/moo ]; then
+	running 'moo -l' || {
+		cd $M/moo
+		if [ -s LambdaCore.db.new ]; then mv LambdaCore.db LambdaCore.db.old; mv LambdaCore.db.new LambdaCore.db; fi
+		nohup ./moo -l LambdaCore.log LambdaCore.db LambdaCore.db.new 7777 > /dev/null 2>&1 &
+	}
+fi

@@ -159,6 +159,16 @@ here.
   site about the machine made from markdown ([news-workstation/www](news-workstation/www),
   [www.py](news-workstation/www.py)) as HTML and GIF that Netscape 1.0 can read, and the browsers'
   launchers open it when given no address.
+- **TinyMUD 1.5.5 and LambdaMOO 1.8.1** in `/home/mud`, built on the machine with gcc 2.7.2.3 by
+  [make-muds.sh](news-workstation/make-muds.sh) and started at boot by
+  [muds](news-workstation/bin/muds): `telnet localhost 4201` for TinyMUD, which starts from
+  `small.db`, the core of the original TinyMUD universe, and `telnet localhost 7777` for the
+  MOO, with LambdaCore (2004; the December 1995 core is beside it). Sources are in `/usr/local/src`.
+  The plan (Don, 15 December 2026): the latest, most playable version of each runs, as NeWS 1.1's
+  programs are brought up on OpenWindows 3, and the first surviving version is kept built and
+  runnable beside it. For LambdaMOO, the latest is 1.9 (2025), which needs a C99 compiler, and
+  the first is 1.7.8p4 (1994). For TinyMUD, the last release is 1.5.5 (1990), and the first
+  surviving one is 1.4.1.
 - **FrameMaker 2.1's passwords** for this machine's host id, worked out by
   [fmpasswd.py](news-workstation/fmpasswd.py) from how `maker2ol` checks them, since Frame gave
   them out by phone.

@@ -701,7 +701,43 @@ sdi() {
 	install_tar "$SYS" "$T/sdi.tar" /usr/local/src/sdi 100 10
 }
 
+# TinyMUD 1.5.5 (1990) and LambdaMOO 1.8.1 (2004, whose README lists SunOS 4.1.3 with gcc), from
+# $W/dl/muds: their sources in /usr/local/src/tinymud-1.5.5 and /usr/local/src/MOO-1.8.1, don's,
+# LambdaCore beside the MOO's (latest, and 25Dec95, the oldest kept), and make-muds.sh, which
+# machine.sh 'sh /usr/local/src/make-muds.sh' runs to build them and set up /home/mud. rc.local
+# starts both with /usr/local/bin/muds: TinyMUD on port 4201, the MOO on 7777. Also onto a work
+# image: build.sh muds.
+muds() {
+	local D=$W/dl/muds
+	mkdir -p "$T/muds/tinymud-1.5.5"
+	gzip -dc "$D/tinymud-1.5.5.tar.Z" | bsdtar -xf - -C "$T/muds/tinymud-1.5.5"
+	gzip -dc "$D/LambdaMOO-1.8.1.tar.gz" | bsdtar -xf - -C "$T/muds"
+	gzip -dc "$D/LambdaCore-latest.db.gz" > "$T/muds/MOO-1.8.1/LambdaCore.db"
+	gzip -dc "$D/LambdaCore-25Dec95.db.Z" > "$T/muds/MOO-1.8.1/LambdaCore-25Dec95.db"
+	cp "$D/ProgrammersManual.txt" "$T/muds/MOO-1.8.1/"
+	pack "$T/muds/tinymud-1.5.5" "$T/tinymud.tar"
+	pack "$T/muds/MOO-1.8.1" "$T/moo.tar"
+	$U rm "$SYS" /usr/local/src/tinymud-1.5.5 2>/dev/null || true
+	$U rm "$SYS" /usr/local/src/MOO-1.8.1 2>/dev/null || true
+	install_tar "$SYS" "$T/tinymud.tar" /usr/local/src/tinymud-1.5.5 100 10
+	install_tar "$SYS" "$T/moo.tar" /usr/local/src/MOO-1.8.1 100 10
+	$U put "$SYS" "$HERE/make-muds.sh" /usr/local/src/make-muds.sh --gid 10 --mode 755
+	$U put "$SYS" "$HERE/bin/muds" /usr/local/bin/muds --gid 10 --mode 755
+	$U get "$SYS" /etc/rc.local "$T/rc.local"
+	if ! grep -q /usr/local/bin/muds "$T/rc.local"; then
+		awk '/^if \[ -d \/tftpboot -a -f \/tftpboot\/sun2.bb \]; then$/ {
+			print "if [ -x /usr/local/bin/muds ]; then"
+			print "\t/usr/local/bin/muds;\techo -n \" muds\""
+			print "fi"
+			seen++
+		} { print } END { if (seen != 1) exit 1 }' "$T/rc.local" > "$T/rc.local.new"
+		mv "$T/rc.local.new" "$T/rc.local"
+	fi
+	$U put "$SYS" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
+	$U check "$SYS"
+}
+
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | lite | mail | apache | www | sdi | hyperlook) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|lite|mail|apache|www|sdi|hyperlook" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | lite | mail | apache | www | sdi | hyperlook | muds) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|lite|mail|apache|www|sdi|hyperlook|muds" >&2; exit 2 ;;
 esac

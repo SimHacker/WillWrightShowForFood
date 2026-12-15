@@ -1213,6 +1213,17 @@ and his PDP-7 Forth with its live demo.
       `-messenger`", "Show Messenger Mailbox (INBOX)", IMAP folders), so it reads MIME mail
       with attachments and pictures in the message, from the spool or over POP3 and IMAP.
       Netscape 1.0 sends mail but doesn't read it.
+      The mission (Don, 15 December 2026): get a key for another SPARCstation, one without
+      one, so a character can play SimCity (which character is open). A joining player's
+      machine is unlicensed already ([PAGE-AND-GUEST.md](PAGE-AND-GUEST.md#the-machines-id-a-link-that-breaks-the-key),
+      item 4), so that machine can be the one. When the key works, the character plays: the
+      machine is given that character's recorded input events, keys and mouse, as an event
+      stream ([EVENT-STREAMS.md](../EVENT-STREAMS.md)), so you watch them play. You can
+      interrupt at any time and keep playing yourself, and resume theirs from where they were.
+      The events were recorded against another city, so resumed ones may or may not still do
+      what they did, and that's part of the game. It needs the screen angel to play
+      recordings with take-over and resume, which a recipe player and an expect engine
+      shared by all the machines will give ([LINES.md](../LINES.md)).
     - **Old browsers for different clues** (Don): Netscape 1.0 (1994), Mosaic 2.7b4 and
       Netscape 4.61 (1999) render the same page differently and know different things
       (tables, frames, JavaScript, Java), so a page can hide a URL or a file name where only

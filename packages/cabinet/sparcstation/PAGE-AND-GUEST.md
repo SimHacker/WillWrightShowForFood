@@ -194,3 +194,18 @@ To build it:
 3. **The link**: `hostid=` with any other id, and the as-sold SimCity chosen through the serial
    line, so the guest starts `sim.dux`. How long 2.17's demo lasts is to be measured; the
    HyperLook Edition's is five minutes.
+4. **The other players' machines are unlicensed** (Don, 15 December 2026). The snapshot a
+   joining player gets is SimCity's head, its windows put there by the host's Add Player, and
+   it doesn't run the simulation. It gets an id of its own, so starting SimCity on it runs
+   `sim.dux` in DEMO MODE, and a few minutes later the city melts and shocks you. Only the
+   starting machine's id has a key. The key generator's source and the built command are on
+   the disk, so you can make a key for your own machine. It's a joke wall, easy to knock down,
+   and one of the mystery house's puzzles
+   ([NEWS-WORKBENCH.md](NEWS-WORKBENCH.md), "Unlock SimCity on a host it doesn't know"). It
+   needs:
+   - the `hostid` override per machine: the host keeps `55000001`, and each joiner gets
+     another id (one for each player, so keys made for it stay good);
+   - `simcity` choosing `sim.dux` on a machine whose id has no key in `res/keys/`;
+   - a generator that makes keys 2.17's `sim.dux` accepts. The keygen on the disk makes
+     them for the later Unix versions; whether 2.17 takes them is to be tried, or worked out
+     from `sim.dux` as in item 2.
