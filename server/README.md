@@ -9,6 +9,7 @@ the runbook for acting on it.
 | [`CHECKOUTS.md`](CHECKOUTS.md) | Deploy clone vs model clone vs simulate clone. Same repo, different rules |
 | [`AGENTS-PLAN.md`](AGENTS-PLAN.md) | Plan: sysop agent on the host, mooco worlds in containers, world spec compiled to scripts |
 | [`ACCOUNTS-AND-LIBRARY.md`](ACCOUNTS-AND-LIBRARY.md) | Plan: sign-in with roles, the storage root and the library in it (cartridges, disk images, lists), people's own cartridges synced from the browser, and the Soul City exchange |
+| [`SECURITY.md`](SECURITY.md) | Security by scenario: the public library, sign-in, uploads, serving uploads, others' cartridges, rooms over WebRTC, server rebuilds, operations |
 | `../scripts/server-setup.sh` | Converges a machine onto the manifest. Idempotent — run it whenever you want to know the box is right |
 | `../scripts/server-deploy.sh` | Pull, build and deploy named apps. Nothing deploys unless you name it |
 | `../scripts/reload-ingress.sh` | Validate and gracefully reload Caddy, with no downtime |
