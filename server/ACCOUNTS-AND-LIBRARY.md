@@ -53,7 +53,7 @@ $STORAGE_ROOT/                       (/data/hyperties/storage)
     cartridges/<id>/
       cartridge.yml                  what it runs, its parents, its start
       FILES.yml                      its files' records
-      snapshots/<slug>.zip           saved runs; the starting one, for a branch
+      snapshots/<slug>.zip           its own saved runs; a branch is seeded with one
       recordings/<slug>.yml          what was done from the parent's start
       README.md  picture.png ...     its own files
     disks/<id>/
@@ -84,6 +84,13 @@ person agrees to. A new service that needs its own state gets its own directory 
 A disk image a person makes is usually a copy-on-write layer over a shared one: the blocks they
 wrote, over the library disk it was made from, as the page's write log is now
 (`sparc-overlay.js`). It costs what they changed, not the whole disk.
+
+**Files are never rewritten.** A snapshot, recording or disk image, once written, stays as it
+is; saving again writes a new file and updates the `start` or version that names it. References
+between cartridges and disks carry the sha1 they mean, so a reference to bytes that changed is
+seen, not followed. The server keeps one copy of identical bytes (hard links within the storage
+root, by sha1), so a cartridge holding its own copy of a snapshot costs no space for the copy.
+Old versions are kept while anything names them, then go to `trash/`.
 
 What moves out of the app and the releases:
 

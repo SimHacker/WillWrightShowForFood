@@ -240,6 +240,23 @@ parent is the one running, its recording is what you just did, and its starting 
 machine as it is now. It is laying an egg ([§6](#6-live-coding-saving-and-laying-eggs)) with a
 recording and a snapshot in it. Then branch again from there.
 
+**A cartridge holds its own snapshots.** The branch is seeded with one snapshot, taken then, in
+its own `snapshots/`. It never points into its parent's directory for a snapshot, and snapshots
+never move between cartridges. A cartridge runs from what it holds; it needs its parent's
+snapshot only to rebuild, and names that one by sha1 (`from: { cartridge: newsws-boot, snapshot:
+<sha1> }`), never by path.
+
+**Nothing is rewritten.** A saved snapshot, recording or disk image never changes. Saving again
+makes a new one beside it, and the cartridge's `start` says which is current. So a rewritten
+parent cannot break a child: the child still runs from its own seed, and the build sees that the
+parent's sha1 is no longer the one recorded and offers the rebuild. Disks follow the same rule,
+since a snapshot holds the kernel's memory and is valid only on the exact disk it was saved on
+(SunOS 4.1.3 panicked with "free: freeing free frag" when blocks from an earlier visit were played under
+one, [SPARCSTATION.md](SPARCSTATION.md)): a snapshot names its disks by sha1, and a changed disk is
+a new version, the old one kept while anything names it. Storage keeps identical bytes once, by
+sha1, so a copy costs nothing; a branch costs its one snapshot, 8 to 27 MB on the SPARCstation,
+since a snapshot already carries only the blocks written over its disks.
+
 **The NeWS workstation is the case in point.** One shared disk image with everything installed,
 a cartridge that boots it, and every window system and demo a branch. A disk image is an object
 of its own, with an id, which any number of cartridges refer to; people make their own too, in
@@ -261,8 +278,9 @@ Each child is small: a recording and a snapshot, and everything else inherited. 
 are its next steps: a chain of them is a sequence, several are a menu of where to go next, the way
 a cartridge's hot views are ([§6b](#6b-making-and-showing-views-todo-design-only)).
 
-**Rebuilding the tree.** A child records its parent's content hash (§3), so a new disk image or
-a fixed `Lite.ps.3.0` in a parent marks every branch below it as out of date. The build replays
+**Rebuilding the tree.** A child records its parent's content hash (§3) and the sha1 of the
+snapshot it started from, so a new disk version or a fixed `Lite.ps.3.0` in a parent marks every
+branch below it as out of date. The build replays
 each child's recording from its parent's new start, base first, and saves new snapshots. Updating
 stays a choice, shown as a diff. The SPARCstation does this now for its recipes
 ([sparcstation/RECIPES.md](sparcstation/RECIPES.md)): a recipe starts `from: { snapshot }`, plays
