@@ -382,6 +382,7 @@ Built in [scripts/mx.mjs](scripts/mx.mjs), on [src/link/link.ts](src/link/link.t
 | `mx break ADDR [--ctx N]` | Stops the machine before the instruction at an address |
 | `mx slot add FILE\|JSON`, `mx slot ls`, `mx slot rm BY` | Korz slots as data ([slots.ts](src/sparc/slots.ts)) |
 | `mx resume` | Lets a stopped machine run on |
+| `mx sh CMD [--sh]` | A command at the console's shell; its output through `/dev/ttya`, and its exit status as `mx`'s |
 | `mx save NAME` | A snapshot of the running machine |
 | `mx raw JSON` | One request as JSON, every reply printed |
 
@@ -395,7 +396,7 @@ Proposed:
 | --- | --- |
 | `mx inject PID FD TEXT` | Input to a process's terminal or socket |
 | `mx send DEV KIND ARGS…` | Any device event |
-| `mx tcl CODE`, `mx sh CMD` | SimCity's Tcl over ttyb; a shell command with its exit status |
+| `mx tcl CODE` | SimCity's Tcl over ttyb |
 | `mx poke ADDR WORD…` | Memory, through the MMU or physical |
 | `mx watch ADDR` on data | A read or write watchpoint, once the SPARC has `read` and `write` slots |
 
@@ -455,7 +456,7 @@ it yet and `net` misses its sockets. Reading u areas from swap (`sd0b`) closes t
      `type`, `shot` and `expect`, in text, JSON and YAML **[built]**;
    - `files` and `net` from the disk's headers **[built]**; u areas from swap;
    - the skill, [skills/mx/SKILL.md](../../skills/mx/SKILL.md) **[built]**;
-   - `mx tcl` and `mx sh`;
+   - `mx sh` **[built]**, then `mx tcl`;
    - `truss`, `tap`, `watch`, `break` and `slot` on the SPARC's slots **[built]**; data
      watchpoints and `inject`;
    - the tab and room carriers, with tokens for roles.

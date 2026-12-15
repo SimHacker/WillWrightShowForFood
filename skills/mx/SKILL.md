@@ -52,6 +52,7 @@ Build first if the TypeScript changed: `npx tsc -p tsconfig.json`.
 | What did a serial port print? | `mx read ttya [--since MARK]` |
 | Send characters to a port | `mx write ttya 'text\r'` (`\r \n \t \xHH` work) |
 | A terminal on a port, for a person | `mx port ttya [--raw]` |
+| Run a shell command, get output and status | `mx sh 'CMD'` (`--sh` for Bourne syntax) |
 | Type at the console keyboard | `mx type 'ls -l\n'` |
 | Click | `mx click X,Y [--screen N] [--button 1\|2\|3]` |
 | See the screens | `mx shot [SCREEN]` (prints PNG paths; read them as images) |
@@ -84,8 +85,12 @@ seconds. Use `--for` or `--count` from a tool call, or the call never returns.
 
 ## Recipes
 
-**Run a shell command and get its output.** The console keyboard goes to Don's csh; its
-output goes to the screen, not a port. Send it to ttya and catch it there:
+**Run a shell command and get its output.** `mx sh 'ls -l /etc'` prints the output and exits
+with the command's status. The status is SunOS's: its `ls` exits 0 even for a missing file.
+
+How it works, for when you need a variation: the console keyboard goes to Don's csh, whose
+output goes to the screen, not a port. `mx sh` types the command with its output sent to ttya,
+then an end marker with `$status`, and reads ttya up to the marker. By hand:
 
 ```sh
 mx expect ttya --re 'RESULT (.*)\r' --timeout 30 &

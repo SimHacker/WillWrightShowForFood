@@ -30,6 +30,9 @@
 //   slot add FILE|JSON | slot ls | slot rm BY
 //                                   Korz slots as data (src/sparc/slots.ts)
 //   resume                          let a machine a slot stopped run on
+//   sh CMD... [--sh] [--port P] [--timeout S]
+//                                   a command at the console's shell (csh; --sh for sh), its output
+//                                   through /dev/ttya, exiting with its status
 //   raw JSON                        one request as JSON, every reply printed
 //
 // Streams (port, truss, tap, watch) end with ^C, after --count N items, or after --for S seconds.
@@ -58,7 +61,7 @@ function usage(code = 2) {
 	const text = readFileSync(new URL(import.meta.url), "utf8")
 		.split("\n")
 		.filter((l) => l.startsWith("//"))
-		.slice(1, 36)
+		.slice(1, 39)
 		.map((l) => l.replace(/^\/\/ ?/, ""))
 		.join("\n");
 	(code ? process.stderr : process.stdout).write(`${text}\n`);
@@ -394,6 +397,25 @@ async function main() {
 			case "resume": {
 				const r = await ask("resume");
 				print(r, r.was ? `resumed from ${r.was.pc} (${r.was.by})` : "it wasn't stopped");
+				break;
+			}
+			case "sh": {
+				if (!rest.length) usage();
+				const port = flags.get("port") ?? "ttya";
+				const id = Math.random().toString(36).slice(2, 8);
+				const end = `__MX_${id}_`;
+				const cmd = rest.join(" ");
+				const status = flags.has("sh") ? "$?" : "${status}";
+				const redirect = flags.has("sh") ? `> /dev/${port} 2>&1` : `>& /dev/${port}`;
+				const { mark } = await ask("port.read", { port });
+				const waiting = ask("expect", { port, patterns: [{ re: `${end}(\\d+)__\r?\n` }], since: mark, timeout: flags.has("timeout") ? Number(flags.get("timeout")) : 60 });
+				await ask("type", { text: `( ${cmd} ) ${redirect}; echo ${end}${status}__ > /dev/${port}\n` });
+				const r = await waiting;
+				const out = r.before.replace(/\r\n/g, "\n").replace(/\r/g, "");
+				const code = Number(r.groups[1]);
+				if (format === "text") process.stdout.write(out);
+				else print({ output: out, status: code });
+				process.exitCode = code === 0 ? 0 : code > 255 ? 1 : code;
 				break;
 			}
 			case "raw": {
