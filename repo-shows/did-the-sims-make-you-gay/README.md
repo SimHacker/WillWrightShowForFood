@@ -7,7 +7,7 @@
 | **Status** | proposed |
 | **Type** | group |
 | **Host** | Don Hopkins |
-| **Guests** | Patrick J. Barrett III, Alexander Avila, Jacques Servin |
+| **Guests** | Patrick J. Barrett III, Alexander Avila, Jacques Servin, Blake Jennings, Rictor Norton |
 
 ## Topic
 

@@ -1,0 +1,101 @@
+# Rictor Norton — public portrayal (historian of gay history). NOT Rictor.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: rictor-norton
+name: Rictor Norton
+type: person
+layer: invitation
+signifier: "👤"
+emoji: "📜🏳️‍🌈"
+status: living
+real_being: true
+field: "Social and literary historian of gay history; Mother Clap's Molly House, The Myth of the Modern Homosexual, My Dear Boy"
+home: characters/rictor-norton/
+
+representation:
+  public_figure: true
+  governed_by: ../../schemas/portrayal-standards.md
+  authored_by: don-hopkins
+  consent:
+    state: not_asked
+
+invitation:
+  status: sent              # opening note by Facebook Messenger; invitation.md is the follow-up
+  sent_at: 2026-12-15
+  channel: facebook_messenger
+  document: invitation.md
+  show_seed: repo-shows/did-the-sims-make-you-gay/did-the-sims-make-you-gay.yml
+  also_in:
+    - repo-shows/how-inclusivity-saved-the-sims/SHOW.yml
+    - repo-shows/im-queer-therefore-i-sim/im-queer-therefore-i-sim.yml
+    - repo-shows/simcopter-himbos/simcopter-himbos.yml
+    - repo-shows/lgbtq-sims-cluster/README.md
+  priority: elders_priority  # b. 1945; gay liberation since 1971
+  # contact details kept privately
+
+web:
+  site: https://rictornorton.co.uk/
+  biography: https://rictornorton.co.uk/biogrn.htm
+  wikipedia: https://en.wikipedia.org/wiki/Rictor_Norton
+  sourcebook_18c: https://rictornorton.co.uk/eighteen/
+  interview_notches_2022: https://notchesblog.com/2022/05/07/an-interview-with-historian-rictor-norton/
+
+bio:
+  summary: |
+    Born 25 June 1945, Friendship, New York. BA Florida Southern College 1967; MA and PhD Florida
+    State University 1972, with a dissertation on homosexual themes in English Renaissance
+    literature. Gay Liberation Front, Florida, 1971–72; addressed the Florida State Senate
+    committee against the sodomy statute. Co-edited "The Homosexual Imagination" (College
+    English, November 1974), the first all-gay issue of an academic journal, with his editorial
+    "The Homophobic Imagination". Moved to London in 1973. Research editor at Gay News from late
+    1974 (his biography says to 1978, the NOTCHES interview says late 1979), including the years
+    of the 1977 blasphemy trial over the paper. Foreign Rights Manager for Western Publishing
+    (Golden Books) 1979–90. Spoke at the launch of Britain's LGBT History Month in February 2006.
+  method: |
+    Primary sources first: Old Bailey trial records, newspapers, letters. Keeps a large
+    online sourcebook, Homosexuality in Eighteenth-Century England, and an online section on
+    John Addington Symonds.
+  position: |
+    Calls himself an essentialist: "my approach assumes that homosexuality arises from innate
+    desire, which means we should focus on identity, from self-awareness through to expressions
+    of social community" (NOTCHES, 2022). The Myth of the Modern Homosexual (1997) is his
+    critique of social constructionism, and he disputes Alan Bray's reading of the "sodomite".
+
+books:
+  - { year: 1974, title: "The Homosexual Literary Tradition: An Interpretation" }
+  - { year: 1992, title: "Mother Clap's Molly House: The Gay Subculture in England 1700–1830", note: "2nd ed. 2006" }
+  - { year: 1997, title: "The Myth of the Modern Homosexual: Queer History and the Search for Cultural Unity" }
+  - { year: 1998, title: "My Dear Boy: Gay Love Letters through the Centuries", note: "includes Erasmus's letters to Servatius" }
+  - { year: 1999, title: "Mistress of Udolpho: The Life of Ann Radcliffe" }
+  - { year: 2000, title: "Gothic Readings: The First Wave 1764–1840" }
+
+relationship:
+  kind: historian_invitee
+  don_connection: |
+    No prior contact. Don wrote on 2026-12-15 as a gay software developer from the original
+    Sims team, with links to the same-sex relationships record, and mentioned Rictor's 2000
+    exchange with Chris Crawford about Erasmus.
+
+show_relevance:
+  hooks:
+    - "Historian of how gay history gets written, corrected, and suppressed, for a show about one such correction"
+    - "Essentialist vs constructionist: Don's 1998 per-sex numbers vs Patrick's preference-from-behavior"
+    - "Molly-house 'Marrying Rooms' vs a game that allowed same-sex romance but not marriage"
+    - "Gay News 1974–78/79: a gay paper prosecuted in 1977; SimCopter's himbos patched out in 1996"
+    - "The Crawford exchange: four concessions in 2000, one of them made to the essay"
+
+sources:
+  biography: https://rictornorton.co.uk/biogrn.htm
+  interview: https://notchesblog.com/2022/05/07/an-interview-with-historian-rictor-norton/
+  molly_marriages: https://rictornorton.co.uk/eighteen/maiden.htm
+  mother_clap: https://rictornorton.co.uk/eighteen/mother.htm
+  taking_a_husband: https://rictornorton.co.uk/marriage.htm
+  essentialism: https://rictornorton.co.uk/social03.htm
+  crawford_exchange: sources/erasmus-crawford-exchange.md
+
+see_also:
+  - { path: README.md, why: "Readable room" }
+  - { path: invitation.md, why: "Follow-up invitation" }
+  - { path: ideas.md, why: "Conversation hooks" }
+  - { path: sources/erasmus-crawford-exchange.md, why: "The 2000 exchange and what the essay says now" }
+  - { path: ../patrick-j-barrett-iii/same-sex-relationships-the-record.md, why: "The record he was sent" }

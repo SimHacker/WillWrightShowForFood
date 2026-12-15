@@ -7,7 +7,7 @@
 | **Status** | seed |
 | **Type** | solo_or_panel |
 | **Host** | Don Hopkins |
-| **Guests** | Ian Bogost, Janet Murray, Tanja Sihvonen |
+| **Guests** | Ian Bogost, Janet Murray, Tanja Sihvonen, Jacques Servin, Alexander Avila, Blake Jennings, Rictor Norton |
 | **Consent** | not yet asked |
 
 ## Topic
@@ -33,12 +33,15 @@ QGCon 2020 abstract (canceled); Google Doc integrated to repo 2026-07; Soul City
 6. Ben Shneiderman title: Mister Rogers meets The Sims?
 7. Soul City NC → our Soul City — Nixon backing, Helms foreclosure, second chances
 8. EA buyout fears — what does Soul Saver / Tiny Life exodus actually do for players?
+9. Romance without marriage — molly-house Marrying Rooms (Norton) and the Simprov Wedding Playset: what people build when the rules won't marry them
+10. Homophobia in the rules — Norton's 1974 "The Homophobic Imagination" and the 1998 kiss-slap rule
 
 ## Related
 
 - [ian-bogost](../../characters/ian-bogost)
 - [janet-murray](../../characters/janet-murray)
 - [tanja-sihvonen](../../characters/tanja-sihvonen)
+- [rictor-norton](../../characters/rictor-norton)
 - [ellpeck](../../characters/ellpeck)
 - [soul-city](../../catalogs/soul-city)
 - [SHOW.yml](../will-wright-premiere/ian-bogost-procedural-rhetoric/SHOW.yml)

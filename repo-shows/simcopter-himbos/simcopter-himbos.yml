@@ -52,6 +52,11 @@ segments:
     ask: "1998 Draft 3 cites you by name — how does back door relate to Patrick's front door?"
     public_record: characters/patrick-j-barrett-iii/same-sex-relationships-the-record.md
     group_show: repo-shows/did-the-sims-make-you-gay/did-the-sims-make-you-gay.yml
+  critic_as_censor:
+    ask: "Rictor Norton: 1974 'Critic as Censor', Gay News prosecuted in 1977 while he worked there, Maxis patching out the himbos in 1996. Where does a patch-out sit in the history of censorship?"
+    with: characters/rictor-norton/
+    press: https://en.wikipedia.org/wiki/Whitehouse_v_Lemon
+    optional: true
   ea_2026:
     ask: "PIF / Kushner buyout — what does identity correction look like now?"
     optional: true
@@ -78,3 +83,4 @@ see_also:
   - repo-shows/how-inclusivity-saved-the-sims/SHOW.yml
   - repo-shows/im-queer-therefore-i-sim/im-queer-therefore-i-sim.yml
   - repo-shows/lgbtq-sims-cluster/README.md
+  - characters/rictor-norton/

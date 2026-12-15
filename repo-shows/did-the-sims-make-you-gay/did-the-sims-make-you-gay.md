@@ -1,7 +1,7 @@
 # Did The Sims Make You Gay? 💋🏳️‍🌈
 
 > **Patrick J. Barrett III + Don Hopkins** — with **Alexander Avila**, **Jacques Servin**, and
-> **Blake Jennings** invited as buds. How same-sex romance got into the original Sims, and what a generation of
+> **Blake Jennings** and the historian **Rictor Norton** invited as buds. How same-sex romance got into the original Sims, and what a generation of
 > players did with it.
 
 Working title borrows Alexander Avila's video essay — we **invited Alex** before using it on air
@@ -23,6 +23,7 @@ is also a serious question about microworlds and identity.
 | **Alexander Avila** | [`invitation.md`](../../characters/alexander-avila/invitation.md) | Solo: [`im-queer-therefore-i-sim`](../im-queer-therefore-i-sim/README.md) |
 | **Jacques Servin** | [`invitation.md`](../../characters/jacques-servin/invitation.md) | Solo: [`simcopter-himbos`](../simcopter-himbos/README.md) |
 | **Blake Jennings** | [`invitation.md`](../../characters/blake-jennings/invitation.md) | Sims war-crimes essay — invited Jul 2026 |
+| **Rictor Norton** | [`invitation.md`](../../characters/rictor-norton/invitation.md) | Historian's chair; essentialism vs Patrick's preference-from-behavior |
 
 ## What we'd get into
 
@@ -31,6 +32,7 @@ is also a serious question about microworlds and identity.
 - **How Patrick programmed it** — romantic tags, preference from behavior, not fixed traits
 - **Avila essay + comments** — [`alexander-avila/`](../../characters/alexander-avila/) invited; 1,700+ testimonies in [MOOLLM comment analysis](https://github.com/SimHacker/moollm/blob/main/designs/sims/sims-queer-identity-formation.md#community-response-comment-analysis)
 - **The Sims audience** — builders, modders, storytellers; LGBTQ+ solidarity as core congregation, not sidebar
+- **The historian's chair** — [`rictor-norton/`](../../characters/rictor-norton/): is "did it make you gay" an essentialist question, and which Sims orientation model is the essentialist one? How a historian weighs memory, press and documents
 - **The prequel** — [`jacques-servin/`](../../characters/jacques-servin/) invited; SimCopter himbo easter egg, the "SimCopter fiasco" Don's Draft 3 cites: back door vs front door
 
 Fully async and degradable: the story already stands on the
@@ -43,7 +45,8 @@ See [`did-the-sims-make-you-gay.yml`](did-the-sims-make-you-gay.yml) · Invitati
 [Patrick](../../characters/patrick-j-barrett-iii/invitation.md) ·
 [Avila](../../characters/alexander-avila/invitation.md) ·
 [Servin](../../characters/jacques-servin/invitation.md) ·
-[Jennings](../../characters/blake-jennings/invitation.md). **send_now** · consent varies.
+[Jennings](../../characters/blake-jennings/invitation.md) ·
+[Norton](../../characters/rictor-norton/invitation.md). **send_now** · consent varies.
 
 ## Cross-repo analysis map
 

@@ -6,7 +6,7 @@ show:
   subtitle: "Alexander Avila × Don Hopkins — the essay, 1,712 comments, and what MOOLLM found"
   type: group
   host: Don Hopkins
-  guests: ["Alexander Avila"]
+  guests: ["Alexander Avila", "Rictor Norton"]
   character: characters/alexander-avila/
   topic: |
     Discuss Alexander Avila's "Did The Sims make you gay?" video essay and the wonderful
@@ -51,6 +51,13 @@ segments:
     ask: "Palm wrote 'The Mirror Stage of Games' in MOOLLM adventure — underground houses, fiction as mirror."
     reading: https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/pub/stage/palm-nook/study/the-mirror-stage-of-games.md
 
+  essentialist_reply:
+    ask: "Rictor Norton: desire first, identity after. Does performativity explain the 1,712 testimonies, or do players describe finding something that was already there? Alex answers."
+    with: characters/rictor-norton/
+    reading:
+      - https://rictornorton.co.uk/social03.htm
+      - https://notchesblog.com/2022/05/07/an-interview-with-historian-rictor-norton/
+    book: "The Myth of the Modern Homosexual (1997)"
   companion_essay:
     ask: "Looksmaxxing and M2M transsexuals — performativity vs gaze; Patreon connection."
     video: https://www.youtube.com/watch?v=uox4OMC50-4
@@ -92,3 +99,4 @@ see_also:
   - characters/patrick-j-barrett-iii/
   - characters/don-hopkins/sources/qgcon-inclusivity-paper/
   - repo-shows/flipbook/
+  - characters/rictor-norton/

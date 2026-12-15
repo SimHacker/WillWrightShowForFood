@@ -1,0 +1,104 @@
+# CARD — rictor-norton (public portrayal)
+# NOT the person. Schema: ../../schemas/guest-skills-card.yml
+
+room:
+  id: rictor-norton
+  name: "Rictor Norton"
+  type: [invitation, guest, portrayal]
+
+meta:
+  schema: ../../schemas/guest-skills-card.yml
+  governed_by: ../../schemas/portrayal-standards.md
+
+card:
+  name: "Rictor Norton"
+  title: "Historian of the Molly Houses — primary sources against the myth"
+  rarity: rare
+  signifier: "📜🏳️‍🌈"
+  flavor: "\"I became convinced that LGBTQ history played an important role in the development of community identity and social solidarity.\" (NOTCHES, 2022)"
+
+status: sent
+priority: elders_priority
+shows: [did-the-sims-make-you-gay, how-inclusivity-saved-the-sims, im-queer-therefore-i-sim, simcopter-himbos]
+
+abilities:
+  - id: READ-THE-TRIAL-RECORD
+    name: "Read the Trial Record"
+    type: activated
+    mana: "{1}{W}"
+    conditions:
+      - topic_matches_public_work: true
+    advertisement:
+      method: readTheRecord
+      signature: "readTheRecord(story) → what the primary sources say vs the retelling"
+      score_when:
+        - trigger: published_story_contradicted_by_documents
+          weight: 0.9
+    effect: "Holds a retelling against the documents, as with the Old Bailey molly-house trials and the 1998 Sims design reviews."
+    verifiable: "Mother Clap's Molly House (1992); online sourcebook Homosexuality in Eighteenth-Century England"
+    combos_with: [patrick-j-barrett-iii, don-hopkins]
+
+  - id: ESSENTIALIST-OBJECTION
+    name: "Essentialist Objection"
+    type: activated
+    mana: "{2}"
+    conditions:
+      - topic: [identity, orientation_model, queer_theory]
+    advertisement:
+      method: objectToConstruction
+      signature: "objectToConstruction(theory) → the case that desire comes first and identity follows"
+      score_when:
+        - trigger: discussion_assumes_social_constructionism
+          weight: 0.85
+    effect: "Counterweight to Butler-style performativity on I'm Queer Therefore I Sim; asks which Sims orientation model is essentialist."
+    verifiable: "The Myth of the Modern Homosexual (1997); NOTCHES interview (2022); rictornorton.co.uk/social03.htm"
+    combos_with: [alexander-avila, ian-bogost]
+
+  - id: MARRYING-ROOM
+    name: "The Marrying Room"
+    type: static
+    advertisement:
+      method: marriageHistory
+      signature: "marriageHistory(era) → how same-sex couples married without legal sanction"
+      score_when:
+        - trigger: topic_is_same_sex_marriage
+          weight: 0.8
+    effect: "Molly-house 'Chapels' and the 1728 wedding with 'Bridesmaids', beside Sims 1 romance without marriage and the Simprov Wedding Playset."
+    verifiable: "rictornorton.co.uk/marriage.htm; rictornorton.co.uk/eighteen/maiden.htm"
+
+  - id: CRITIC-AS-CENSOR
+    name: "Critic as Censor"
+    type: activated
+    mana: "{1}"
+    conditions:
+      - topic: [suppression, patch_out, erasure]
+    advertisement:
+      method: traceSuppression
+      signature: "traceSuppression(artifact) → who removed the gay content and what they said about it"
+      score_when:
+        - trigger: gay_content_removed_or_denied
+          weight: 0.8
+    effect: "Reads the SimCopter patch-out and the kiss-slap rule as chapters in the history of homophobia he wrote for Gay News."
+    verifiable: "'Ganymede Raped: Gay Literature — Critic as Censor' (Gay Sunshine, 1974); 'A History of Homophobia' (Gay News, 1975–76)"
+    combos_with: [jacques-servin]
+
+  - id: HOLD-THE-CONCESSION
+    name: "Hold the Concession"
+    type: triggered
+    advertisement:
+      method: checkCorrection
+      signature: "checkCorrection(publication) → which conceded points still stand in print"
+      score_when:
+        - trigger: correction_promised_not_made
+          weight: 0.75
+    effect: "The 2000 Erasmus exchange: four points conceded by Chris Crawford, one removed from the essay."
+    verifiable: "sources/erasmus-crawford-exchange.md (quotes from Crawford's own site)"
+
+invoke_rules:
+  consent: not_asked
+  simulation: false
+
+see_also:
+  - { path: CHARACTER.yml, why: "Bio girder — invitation status" }
+  - { path: invitation.md, why: "Public invitation document" }
+  - { path: sources/erasmus-crawford-exchange.md, why: "The Erasmus exchange, checked 2026-12-15" }

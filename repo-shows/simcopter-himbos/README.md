@@ -8,7 +8,7 @@
 | **Status** | proposed |
 | **Type** | group |
 | **Host** | Don Hopkins |
-| **Guests** | Jacques Servin (Andy Bichlbaum) |
+| **Guests** | Jacques Servin (Andy Bichlbaum), with Rictor Norton |
 
 ## Topic
 
@@ -25,8 +25,12 @@ on [`did-the-sims-make-you-gay`](../did-the-sims-make-you-gay/README.md).
 - [`simcopter-himbos.yml`](simcopter-himbos.yml) — machine reading (seed spec)
 - `SHOW.yml` — *not yet*
 
-## Guest room
+## Guest rooms
 
 [`characters/jacques-servin/`](../../characters/jacques-servin/) · [`invitation.md`](../../characters/jacques-servin/invitation.md)
+
+[`characters/rictor-norton/`](../../characters/rictor-norton/), the historian: his 1974 essay
+"Ganymede Raped: Gay Literature — Critic as Censor", and the 1977 blasphemy trial of *Gay News*,
+where he was research editor.
 
 ↑ [`../lgbtq-sims-cluster/README.md`](../lgbtq-sims-cluster/README.md) · [`../README.md`](../README.md)

@@ -5,7 +5,7 @@ show:
   title: "How Inclusivity Saved The Sims"
   type: solo_or_panel
   host: Don Hopkins
-  guests: ["Ian Bogost", "Janet Murray", "Tanja Sihvonen", "Jacques Servin", "Alexander Avila", "Blake Jennings"]
+  guests: ["Ian Bogost", "Janet Murray", "Tanja Sihvonen", "Jacques Servin", "Alexander Avila", "Blake Jennings", "Rictor Norton"]
   topic: |
     Twenty years of Sims inclusivity — procedural rhetoric (Bogost), agency and storytelling
     (Murray), modding culture (Sihvonen), same-sex design arc (Don → Patrick Barrett),
@@ -45,6 +45,8 @@ discussion_prompts:
   - "Ben Shneiderman title: Mister Rogers meets The Sims?"
   - "Soul City NC → our Soul City — Nixon backing, Helms foreclosure, second chances"
   - "EA buyout fears — what does Soul Saver / Tiny Life exodus actually do for players?"
+  - "Romance without marriage — molly-house Marrying Rooms (Norton) and the Simprov Wedding Playset: what people build when the rules won't marry them"
+  - "Homophobia in the rules — Norton's 1974 \"The Homophobic Imagination\" and the 1998 kiss-slap rule"
 
 ties_to:
   - ../../../characters/ian-bogost/
@@ -53,6 +55,7 @@ ties_to:
   - ../../../characters/jacques-servin/
   - ../../../characters/alexander-avila/
   - ../../../characters/blake-jennings/
+  - ../../../characters/rictor-norton/
   - ../../../characters/ellpeck/
   - ../../../catalogs/soul-city/
   - ../will-wright-premiere/ian-bogost-procedural-rhetoric/SHOW.yml
