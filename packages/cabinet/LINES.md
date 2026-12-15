@@ -342,10 +342,80 @@ Front ends, each a thin layer over `MachineLink`:
 - **The page and Snap!**: the same calls, in the browser, on the page's own machine or a
   room's.
 
+### `mx`, the machine x-ray CLI
+
+Don, 15 December 2026: "the cli that will let us auth and [connect] into any running emulator in
+any web browser or node server and do anything we want like reading and writing from serial
+ports, sending keystrokes and mouse clicks, taking screen snapshots, snapshotting the running
+processes and system stats". And: "we already have 'ps aux' implemented in typescript against
+emulator memory! [...] expose in the emulator cli in both traditional 'human readable' but also
+json and yaml. find a process, browse its open files and network connections and stdins and
+stdouts, read and inject data on any of them, super duper expect scripts!"
+
+`mx` is one command with subcommands, each a `MachineLink` call. It's how Korz′ acts
+([KORZ-PRIME.md](KORZ-PRIME.md#12-the-model-at-the-controls-a-cli-overrides-and-a-skill-proposed)).
+Every listing prints as a person reads it, the way `ps` and `netstat` would. With `--json` or
+`--yaml` it prints the same records as data.
+
+| Command | What it does |
+| --- | --- |
+| `mx ls` | The machines this link can reach, and their ports, screens and devices |
+| `mx ps [-a] [NAME\|PID]` | Processes, read from kernel memory ([sunos.ts](src/sparc/sunos.ts)) |
+| `mx stat` | Host name, uptime, load, memory, CPU split, disk transfers (`vmstat`) |
+| `mx files PID` | A process's open files: path or inode, device, socket, terminal, offset |
+| `mx net` | Sockets: protocol, local and foreign address, state, queued bytes (`netstat`) |
+| `mx port NAME` | A serial port as a terminal: what arrives prints, stdin goes to it |
+| `mx port NAME --since MARK` / `--send TEXT` | Read the transcript, or write to the port, once |
+| `mx tap PID FD` | What a process reads or writes on one descriptor, from a trace slot |
+| `mx inject PID FD TEXT` | Input to a process's terminal or socket |
+| `mx type TEXT`, `mx click X,Y [SCREEN]`, `mx send DEV KIND ARGS…` | Keys, the mouse, any device event |
+| `mx shot [SCREEN] [--rect …]` | A PNG, saved, and its URL printed |
+| `mx expect PORT PATTERN… [--timeout S]` | Waits for a pattern, as `expect` does; prints the match and captures |
+| `mx play FILE.yml` | Program steps, with expect cases ([src/stream/program.ts](src/stream/program.ts)) |
+| `mx tcl CODE`, `mx sh CMD` | SimCity's Tcl over ttyb; a shell command with its exit status |
+| `mx peek ADDR [N]`, `mx poke ADDR WORD…` | Memory, through the MMU or physical |
+| `mx watch ADDR\|SYSCALL…` | A watchpoint slot; prints its events until stopped |
+| `mx slot add FILE`, `mx slot ls`, `mx slot rm BY` | Korz slots under `by: korz-prime/…` |
+| `mx save NAME` | A snapshot of the running machine |
+
+`--to` names the machine, as in the list above: `local:DIR`, `tab:NAME`,
+`room:ROOM/player1`. Joining a room needs a token for a role, given by the room's owner. The
+role limits which commands work, and the red team tests that limit.
+
+**Following a process to its files.** SunOS 4.1 keeps a process's open files in its u area,
+an array of `struct file` pointers. Each file is one of two kinds:
+- a vnode: a file on disk, with its inode, or a device, with its major and minor numbers;
+- a socket: its protocol control block has the addresses and ports, and its two socket buffers
+  hold the bytes queued each way.
+
+Terminals in SunOS 4.1 are STREAMS: a stream head, then `ldterm` and `ttcompat`, then the
+driver. The offsets of these structures come from the disk's own headers, `<sys/user.h>`,
+`<sys/file.h>`, `<sys/socketvar.h>`, `<netinet/in_pcb.h>` and `<sys/stream.h>`, as the
+`struct proc` offsets came from `<sys/proc.h>`.
+
+**Reading and injecting, in three ways:**
+1. **Through the device the line is on.** For a serial port, the port itself; for a socket
+   from outside the guest, the virtual network's switch. This costs nothing and the guest sees
+   what it would see from real hardware.
+2. **Through the guest's own calls.** `TIOCSTI` pushes characters into any terminal's input,
+   and SunOS 4.1 has it. A small helper on the disk, started by `mx sh`, pushes input into a
+   window's pty in cmdtool, shelltool or xterm.
+3. **Through a slot.** A trace slot on the system call trap (`ta 0`, `%g1` the call number)
+   sees every `read` and `write` of a chosen process and descriptor. It copies the buffer
+   through the MMU into an event, and the guest never knows. This is `truss` from outside, and
+   it needs the SPARC's slots at an address
+   ([SPARCSTATION.md](SPARCSTATION.md#overrides-at-an-address-don-12-december-2026-not-yet)).
+
 ## Order of work
 
-0. Ports as sockets, `scn`, `sparc-sh`, then the simcitynet skill (above), on the shared expect
-   engine once the event-stream refactor ([EVENT-STREAMS.md](EVENT-STREAMS.md)) builds.
+0. The machine link and `mx`:
+   - every emulator's consoles as `Tty`s on lines, registered as named ports;
+   - `MachineLink` over a Unix socket from the live run, with `mx ls`, `ps`, `stat`, `port`,
+     `type`, `shot` and `expect`, in text, JSON and YAML;
+   - `mx tcl` and `mx sh`, then the skill;
+   - `files` and `net` from the disk's headers;
+   - `tap`, `watch` and `slot` once the SPARC has slots at an address;
+   - the tab and room carriers, with tokens for roles.
 1. The PDP-7 teletype's discipline onto `Ksr33`; event journaling of `TtyEvent`.
 2. `Screen` at the bottom of `Paper`; xterm's scrollback rules; edit mode around a live screen.
 3. Termcap and terminfo parsing and compiling; tested on `dumb`, `tty33` and `vt52`.

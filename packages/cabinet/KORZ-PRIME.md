@@ -356,6 +356,70 @@ The next build starts from what was promoted. So every build is a test run and a
 pass at once, and coverage of the guest's listing is the measure of how far it has got. A build
 with the same sessions and overlays gives the same result; only the proposals vary.
 
+## 12. The model at the controls: a CLI, overrides, and a skill [proposed]
+
+Don, 15 December 2026:
+
+> the anthropic skill teaches how to combine all these tool to have total x-ray visitiblity into
+> the machine state and control over everything happening, even enabling korz overrides [...]
+> it's an application of korz prime, an implementation of it, giving the llm control over the
+> emulator and machine state via cli and korz overrides
+
+The loop of section 9 needs a way for the model to act. The first implementation is a command
+line, `mx`, specified in [LINES.md](LINES.md#mx-the-machine-x-ray-cli). An agent in an editor
+runs it as a person would. A skill beside it teaches how to combine the commands, with recipes
+and worked examples. MCP comes later, for clients without a shell.
+
+**What the model can see**, from outside the guest and without the guest's help:
+- the guest's processes, with their open files, sockets and terminals, read from kernel memory,
+  as [`sunos.ts`](src/sparc/sunos.ts) already reads `ps` and `vmstat`;
+- what a process reads and writes, from a trace slot on the system call trap;
+- screens as PNGs, serial ports as transcripts, memory through the MMU, symbols, profiles and
+  dumps ([KORZ-DUMP.md](KORZ-DUMP.md));
+- the machine's own state: registers, devices, the event stream.
+
+**What the model can do:**
+- type, click and send device events in any device's dialect;
+- write to any port, and send input to any process's terminal or socket;
+- play program steps with `expect` ([src/stream/program.ts](src/stream/program.ts));
+- poke memory;
+- install Korz slots: the measure, assert and fault slots of section 9, and overrides at an
+  address. Every slot the model installs goes under `by: "korz-prime/<session>"`, so `why` names
+  it and removing the layer takes all of it out.
+
+**Watchpoints that make events.** Don, 15 December 2026: "'watchpoints' and event generator
+hooks. drive the speech and music engines. or simply watchpoints in an ide debugger and program
+visualizer."
+
+A watchpoint is a slot on one address, as
+[SEA-OF-SLOTS.md](SEA-OF-SLOTS.md) has it. Here it can stop the machine, or it can emit an event
+into the machine's stream ([EVENT-STREAMS.md](EVENT-STREAMS.md)) and let the machine run on:
+SimCity's funds changed, a process called `write` on fd 1, the PDP-7's Forth entered a word. Its
+listeners are the same for a person and for a model:
+- the CLI, where `mx watch` prints the events and an `expect` waits on them;
+- the speech engine, which says them as utterances with a voice, a priority and a key
+  ([LINES.md](LINES.md#speech-that-knows-what-to-say-proposed));
+- the bus dance, which plays them as notes ([src/dance.ts](src/dance.ts),
+  [AM-RADIO.md](AM-RADIO.md));
+- an IDE's debugger, as breakpoints and watch expressions;
+- a program visualizer: the heat map, the Korz panel, the ring views.
+
+Events from watchpoints go into recordings like any others, so a run can be heard, seen and
+played back with them.
+
+**The skill** is the part the model reads. It says which command answers which question, and
+how to chain them, with recipes:
+- find a process by name, show its files and sockets, follow its output, answer its prompt;
+- watch a SimCity game through its Tcl, and act on what the expect handlers parse;
+- trace one process's system calls with a slot, then remove it;
+- reproduce a bug from a recorded session, assert the invariant that broke, and bisect.
+
+The rules of the earlier sections hold. Slots that change behavior, such as injected input or a
+faked disk error, are tests, labeled and removable. Slots that only make a run faster are
+checked in lockstep before they count. A model connected over a room is limited to what its
+role allows ([LINES.md](LINES.md#one-api-wherever-the-machine-runs)), and the red team tests
+that limit ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#claude-as-the-red-team-proposed-don-15-december-2026)).
+
 ## Prior art
 
 - Self's adaptive optimization: profile, specialize on what was seen, deoptimize when an
