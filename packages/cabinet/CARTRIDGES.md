@@ -303,8 +303,12 @@ with `${n}` the pass. What it needs next:
 
 - **Parameters**: a recording declares its inputs with defaults (a user name, a file, which
   window system), as a catalog entry's `inputs` do (§7a), so one recording serves many branches.
-- **Conditionals**: `if` on what the machine shows (`see`, `console`, a `check`), and `until`
-  for waiting loops, so a recording copes with a dialog that appears only sometimes.
+- **Conditionals**: `if` and `else` on what the machine shows (`see`, `console`, a `check`);
+  `switch` on which of several pictures is on the screen, the way a select picks the first
+  ready input; and `until` for waiting loops. So a recording copes with a dialog that appears
+  only sometimes, and a demo goes one way or another by what came up.
+- **Loops over scripts**: a demo or a macro played over and over, or over a list (each window
+  system, each file), as a step of another script.
 - **Recording into this form.** The page turns what a person does into these steps: typed text
   as `type`, a click as `click` at a place found by a picture of it where one can be cut, and a
   `wait` on what appeared wherever the machine took time. The raw events, keys and mouse by time,
@@ -312,6 +316,14 @@ with `${n}` the pass. What it needs next:
   replays after the parent changes, and what a person edits.
 - **The other machines.** The same vocabulary over each machine's own devices: the PDP-7's
   teletype, light pen and switches, the Apple's keyboard and paddles, the PDP-10's terminal.
+
+**The screen angel plays them.** The interpreter is the screen angel, which already reads the
+screen to offer or perform an app's moves (§7a). It plays recordings, demos and macros, with
+their switches, ifs and loops, against whatever machine it sits on. It is to every program on
+every machine here what keyboard macros and the Elisp interpreter are to Emacs: record what you
+do, replay it, edit it as text, give it a counter and a question to ask, and grow it into a
+program. Emacs could do that only inside Emacs; the angel does it from outside, by what is on
+the screen and what goes into the keyboard and mouse, so the programs it drives need no changes.
 
 **People's own.** Anyone signed in with `snapshot:save` branches cartridges of their own, kept in
 their own storage ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)); publishing

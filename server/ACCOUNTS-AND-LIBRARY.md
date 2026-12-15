@@ -317,7 +317,7 @@ anyone host, join or rlogin.
 
 ## Open questions
 
-- **[open]** Better Auth, or extend the hand-rolled tables.
+- **[decided]** Better Auth (15 December 2026).
 - **[open]** The door path (Don picks it; it goes in the secret, not here).
 - **[open]** Starting quota.
 - **[decided]** Storage lives in a storage root under the data disk, `STORAGE_ROOT`
