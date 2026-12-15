@@ -149,11 +149,11 @@ function has(c: Coord | readonly Coord[], v: number): boolean {
 function addresses(c: Coord | readonly Coord[] | undefined): number[] {
 	if (c == null) throw new Error("an exec slot needs a pc in its guard");
 	if (Array.isArray(c)) return c.flatMap((x) => addresses(x as Coord));
-	if (typeof c === "number") return [c & ~3];
+	if (typeof c === "number") return [(c & ~3) >>> 0];
 	if (typeof c === "object" && "start" in c) {
 		if (c.length > MAX_PAGES * 4096) throw new Error(`exec span of ${c.length} bytes is more than ${MAX_PAGES} pages`);
 		const out: number[] = [];
-		for (let a = c.start & ~3; a - c.start < c.length; a += 4) out.push(a >>> 0);
+		for (let a = (c.start & ~3) >>> 0; a < c.start + c.length; a += 4) out.push(a >>> 0);
 		return out;
 	}
 	throw new Error("an exec guard's pc is an address, a list or a span");

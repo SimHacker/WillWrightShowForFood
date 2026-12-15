@@ -407,10 +407,11 @@ listeners are the same for a person and for a model:
 Events from watchpoints go into recordings like any others, so a run can be heard, seen and
 played back with them.
 
-The CLI's looking and typing half is built: `mx ps`, `stat`, `files`, `net`, `queued`, `port`,
-`type`, `click`, `shot`, `expect`, `play`, `peek` and `save` on a live SPARCstation
-([LINES.md](LINES.md#mx-the-machine-x-ray-cli)). `watch`, `tap` and `slot` wait for the SPARC's
-slots ([SPARCSTATION.md](SPARCSTATION.md#korz-slots-on-the-interpreter-proposed-don-15-december-2026)).
+Built on a live SPARCstation ([LINES.md](LINES.md#mx-the-machine-x-ray-cli)): `mx ps`, `stat`,
+`files`, `net`, `queued`, `port`, `type`, `click`, `shot`, `expect`, `play`, `peek` and `save` to
+look and type; `truss`, `tap`, `watch`, `break`, `slot` and `resume` on Korz slots in the
+interpreter, which cost nothing until one is installed
+([SPARCSTATION.md](SPARCSTATION.md#korz-slots-on-the-interpreter-partly-built-don-15-december-2026)).
 
 **The skill** is the part the model reads. It says which command answers which question, and
 how to chain them, with recipes:

@@ -376,20 +376,28 @@ Built in [scripts/mx.mjs](scripts/mx.mjs), on [src/link/link.ts](src/link/link.t
 | `mx expect PORT PATTERN… [--re\|--glob] [--timeout S] [--since MARK]` | Waits for the first pattern, as `expect` does; prints which, the match and its groups; exit 1 on timeout |
 | `mx play FILE.yml` | Program steps, with expect cases ([src/stream/program.ts](src/stream/program.ts)) |
 | `mx peek ADDR [COUNT]` | Words of memory through the MMU |
+| `mx truss [PID\|NAME…] [--calls …] [--fd …]` | System calls as they return, with paths, buffers, results and error names: `truss` from outside ([truss.ts](src/sparc/truss.ts)) |
+| `mx tap PID\|NAME FD` | The bytes a process reads and writes on one descriptor, raw |
+| `mx watch` | Events from slots: stops, emits, errors |
+| `mx break ADDR [--ctx N]` | Stops the machine before the instruction at an address |
+| `mx slot add FILE\|JSON`, `mx slot ls`, `mx slot rm BY` | Korz slots as data ([slots.ts](src/sparc/slots.ts)) |
+| `mx resume` | Lets a stopped machine run on |
 | `mx save NAME` | A snapshot of the running machine |
 | `mx raw JSON` | One request as JSON, every reply printed |
+
+Streams (`port`, `truss`, `tap`, `watch`) end with ^C, after `--count N` items, or after
+`--for S` seconds. A trace or a watch lasts as long as its connection; slots added with `slot
+add` or `break` stay until removed.
 
 Proposed:
 
 | Command | What it does |
 | --- | --- |
-| `mx tap PID FD` | What a process reads or writes on one descriptor, from a trace slot |
 | `mx inject PID FD TEXT` | Input to a process's terminal or socket |
 | `mx send DEV KIND ARGS…` | Any device event |
 | `mx tcl CODE`, `mx sh CMD` | SimCity's Tcl over ttyb; a shell command with its exit status |
 | `mx poke ADDR WORD…` | Memory, through the MMU or physical |
-| `mx watch ADDR\|SYSCALL…` | A watchpoint slot; prints its events until stopped |
-| `mx slot add FILE`, `mx slot ls`, `mx slot rm BY` | Korz slots under `by: korz-prime/…` |
+| `mx watch ADDR` on data | A read or write watchpoint, once the SPARC has `read` and `write` slots |
 
 A pattern matches as soon as the text it needs has arrived, as in Tcl's `expect`: `([0-9]+)`
 can match the `4` of `42` before the `2` comes. Say where the match ends, as in `([0-9]+)\r`.
@@ -447,7 +455,8 @@ it yet and `net` misses its sockets. Reading u areas from swap (`sd0b`) closes t
      `type`, `shot` and `expect`, in text, JSON and YAML **[built]**;
    - `files` and `net` from the disk's headers **[built]**; u areas from swap;
    - `mx tcl` and `mx sh`, then the skill;
-   - `tap`, `watch` and `slot` once the SPARC has slots at an address;
+   - `truss`, `tap`, `watch`, `break` and `slot` on the SPARC's slots **[built]**; data
+     watchpoints and `inject`;
    - the tab and room carriers, with tokens for roles.
 1. The PDP-7 teletype's discipline onto `Ksr33`; event journaling of `TtyEvent`.
 2. `Screen` at the bottom of `Paper`; xterm's scrollback rules; edit mode around a live screen.

@@ -197,3 +197,21 @@ test("a trap slot sees %g1 and the arguments, and onReturn the result and the ca
 	slots.removeAll();
 	assert.ok(slotsIdle());
 });
+
+test("an exec slot at a kernel address (top bit set) stops there", () => {
+	const ram = new Ram();
+	const at = 0xf8004800;
+	ram.mem[(at >>> 2) & 0xfff] = f3(2, G1, OR, 0, 1);
+	ram.mem[((at >>> 2) & 0xfff) + 1] = f3(2, G2, OR, 0, 2);
+	const cpu = new Sparc(ram, { nwindows: 7 });
+	cpu.pc = at;
+	cpu.npc = at + 4;
+	const slots = new SparcSlots(cpu);
+	slots.install({ selector: "exec", guard: { pc: { start: at + 4, length: 4 } }, by: "bp", do: "stop" });
+	cpu.run(10);
+	assert.ok(slotStopped(cpu));
+	assert.equal(cpu.pc >>> 0, at + 4);
+	assert.equal(cpu.reg(G1), 1);
+	assert.equal(cpu.reg(G2), 0);
+	slots.removeAll();
+});

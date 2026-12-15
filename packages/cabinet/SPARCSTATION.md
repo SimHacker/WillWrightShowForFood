@@ -652,7 +652,7 @@ What goes in the table:
   guarded on its address ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)), and when Korz
   compiles SPARC code these files become its templates.
 
-### Korz slots on the interpreter [proposed] (Don, 15 December 2026)
+### Korz slots on the interpreter [partly built] (Don, 15 December 2026)
 
 > korz naturally supports execution breakpoints and other kinds of watchpoints at an efficient
 > level, but the procedural sparc emulator we already have could also. would be nice if it
@@ -663,60 +663,82 @@ What goes in the table:
 
 The interpreter takes the same slot specs a sea takes (`SlotSpec` in
 [korz.ts](src/korz/korz.ts): `selector`, `guard`, `layer`, `by`, `run`, `doc`) and runs the ones
-whose selector it knows:
+whose selector it knows ([slots.ts](src/sparc/slots.ts)):
 
-| Selector | Guard dimensions | When it runs |
-| --- | --- | --- |
-| `exec` | `pc`, `ctx`, `s` (supervisor) | before the instruction at that address |
-| `read`, `write` | `va` or `pa`, `ctx`, `size` | on a load or store that touches the range |
-| `trap` | `tt`, `g1` | when a trap is taken; `tt` 0x80 with `g1` the call number is a SunOS system call |
+| Selector | Guard dimensions | When it runs | |
+| --- | --- | --- | --- |
+| `exec` | `pc`, `ctx`, `s` (supervisor) | before the instruction at that address | built |
+| `trap` | `tt`, `g1`, `ctx`, `s`, `pc` | when a trap is taken; `tt` 0x80 with `g1` the call number is a SunOS system call | built |
+| `read`, `write` | `va` or `pa`, `ctx`, `size` | on a load or store that touches the range | proposed |
+
+A guard's value is a number, a list, `{mask, match}` or `{start, length}`; from JSON, `"0x2290"`
+is a number too. An `exec` guard's `pc` has to name addresses (a number, a list or a span), since
+the table is keyed by them.
 
 The layers mean what they mean in a sea:
-- `observe` watches and lets the instruction run.
+- `observe` watches and lets the instruction run. **Built.**
 - `patch` replaces it: the slot sets registers and memory and says where execution goes, which
-  is an override as above.
+  is an override as above. Proposed.
 - A slot can stop the machine with a reason, which `mx` and the page report as a breakpoint.
+  **Built.**
 
-A slot can also emit an event into the machine's stream, as the watchpoints of
-[KORZ-PRIME.md](KORZ-PRIME.md#12-the-model-at-the-controls-a-cli-overrides-and-a-skill-proposed)
-do.
+`run` gets a context: the CPU, `pc`, `npc`, the MMU context, the mode, the trap type, `%g1`,
+`arg(i)` for `%o0`–`%o5`, `stop(reason)`, `emit(kind, ...args)`, and at a trap `onReturn(fn)`,
+which gets `%o0`, `%o1` and the carry when the trap comes back to the instruction after it. A spec
+can also be data, with no `run`, for a CLI or a JSON file: `{selector: "exec", guard: {pc:
+0x2290, ctx: 3}, by: "mx/break", do: "stop"}`, or `do: "emit"` or `do: "count"`. Only data
+crosses the machine link; TypeScript carries the overrides that need code. A slot that throws is
+switched off, with its error in `slot ls` and an `error` event, and the machine runs on.
 
-`run` gets a context: the CPU, the board, the address, the value loaded or stored and its size,
-the trap type, `stop(reason)` and `emit(device, kind, ...args)`. A spec can also be data, with
-no `run`, for the common cases a CLI or a JSON file asks for: `{selector: "exec", guard: {pc:
-0x2290, ctx: 3}, do: "stop"}`, or `do: "emit"` with the event, or `do: "count"`. TypeScript files
-carry the overrides that need code.
+**Nothing installed costs nothing.** The interpreter has no test for slots anywhere: `cpu.ts`
+and `sun4c.ts` are as they were. Installing the first slot in the process wraps `Sparc`'s `step`
+and `trap` on the prototype, and the board's `rememberFetch`, the one place a page enters the
+fetch cache. Removing the last one puts the originals back.
+- **A page with an `exec` slot is kept out of the fetch cache.** The run loop's fast path reads
+  instructions only from cached pages, so every instruction on that page goes through `step()`,
+  and the wrapper looks its address up first. Installing evicts the page's entry, not the whole
+  cache. Pages without slots run as before.
+- **Compiled blocks** run only after a fetch-cache hit, so they never run on a marked page.
+- **`trap()`** is called only from `step()`; its wrapper runs the trap slots before the trap.
+- **A trap's return** is caught by a passing exec point at the instruction after the trap,
+  guarded by the context and the stack pointer, so no `rett` hook is needed.
+- **A stop halts the CPU the way error mode does**, which every run loop already obeys: it sets
+  `errorMode` with `errorTT` −1 (`slotStopped`), and `resume` clears it. `sparc-recipe.mjs --live`
+  freezes the whole run then, peers too, as under a debugger, and keeps answering the link.
 
-**Nothing installed costs nothing.** The run loop's fast path reads instructions only from pages
-held in its fetch cache (`fetchTag`, `fetchBase`), and data only from pages in its data cache.
-Anything else goes through `step()`.
-- **A page with an `exec` slot is never admitted to the fetch cache.** Every instruction on it
-  goes through `step()`, which looks the address up in the slot table. Pages without slots run
-  as now, with no added test.
-- **A page with a `read` or `write` slot is kept out of the data cache** in the same way, and the
-  slow load and store path checks the table.
-- **`trap()` is already off the fast path.** It tests one field, null when no trap slots are
-  installed.
-- **Installing or removing a slot flushes both caches**, so the marks take effect at once.
-- **Compiled blocks don't start on a marked page**, and end before one, as they end at a cache
-  miss.
+Wrapping is there because tests are not free in this loop. With a null test in `step()`,
+`trap()` and `rett` and two fields on `Sparc`, none of them ever true, `sparc-busy-bench`
+ran 2.8% slower: 5.04 s against 4.90 s, six runs of each interleaved on Node 20.19, both ending
+in `eba4401e`.
 
-The cost of a slot is paid only on its own page, by the instructions or accesses on that page.
+The cost of a slot is paid only while it is installed, on its own page, and by `step()` calls
+looking up a map.
 
 What it gives:
-- breakpoints and watchpoints for `mx`, the page and an IDE;
-- the system call trace that `mx tap` needs ([LINES.md](LINES.md#mx-the-machine-x-ray-cli));
+- breakpoints and watchpoints for `mx` (`break`, `watch`, `slot`, `resume`), the page and an IDE;
+- the system call trace, `truss` from outside ([truss.ts](src/sparc/truss.ts), `mx truss` and
+  `mx tap`, [LINES.md](LINES.md#mx-the-machine-x-ray-cli));
 - `reshapecanvas` and the other hooks above;
 - the accelerators of item 4.
+
+**What it showed on tumtum** (15 December 2026): `mx truss` followed `/etc/rc.local`'s netnames
+loop through `sh` writing a tftp script into `/tmp` and becoming `tftp`, which mapped `ld.so` and
+`libc.so.1.9`. `mx truss 146`, on Don's `csh`, followed ``echo hello from `hostname` `` typed
+with `mx type`: a pipe, a fork, `"tumtum\n"` read back, `wait4`, the terminal's process group
+set, `write(1, "hello from tumtum\n", 18)`, the prompt. `mx break f8004800`, the system call
+vector, stopped SunOS at the next call, in context 11; emulated time held while stopped, and
+`mx resume` ran it to the next one, in context 12.
 
 When Korz compiles SPARC code, the same specs go into its sea unchanged.
 
 **Order of work:**
-1. `exec` with `observe` and `stop`.
-2. `trap`, with the system call trace and the current process found from the kernel.
+1. `exec` with `observe` and `stop`. **Built.**
+2. `trap`, with the system call trace and the current process found from the kernel
+   (`masterprocp`). **Built.**
 3. `read` and `write`.
 4. `patch`.
-5. Data specs from `mx slot add`, and from files beside a disk.
+5. Data specs from `mx slot add` **(built)**, and from files beside a disk.
+6. `truss -f`: follow a traced process's children through `fork`'s return.
 
 ## Compiling SPARC code (first try built, off)
 
