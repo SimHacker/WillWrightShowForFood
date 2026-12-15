@@ -15,6 +15,9 @@ DEST=/data/releases/hyperties/packs/its
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
+# shellcheck source=../../../scripts/gcloud-account.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/gcloud-account.sh"
+
 remote() { gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="$1"; }
 
 remote "sudo mkdir -p $DEST && mkdir -p /tmp/its-packs"

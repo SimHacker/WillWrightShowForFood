@@ -14,6 +14,9 @@ ZONE="${GCP_ZONE:-europe-west4-a}"
 INSTANCE="${GCP_INSTANCE:-ebike-safari-1}"
 DEST=/data/releases/hyperties/packs/its/snaps
 
+# shellcheck source=../../../scripts/gcloud-account.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/gcloud-account.sh"
+
 remote() { gcloud compute ssh "$INSTANCE" --zone="$ZONE" --project="$PROJECT" --command="$1"; }
 
 remote "sudo mkdir -p $DEST && mkdir -p /tmp/its-snaps"
