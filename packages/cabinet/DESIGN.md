@@ -941,7 +941,8 @@ each applied at a stated cycle of the receiving machine. That stamp is what
 keeps replay, the session log and lockstep testing exact wherever the far
 side is. A port is a function call when both ends share a thread, a
 `postMessage` between workers, and a WebSocket between hosts. The bus side
-is the same code in every case.
+is the same code in every case. The events up are an event stream, each device in its own
+dialect ([EVENT-STREAMS.md](EVENT-STREAMS.md)).
 
 **Machines are sites with their own clocks.** Two CPUs talk only through
 links (tiny-titan, serial, modem, network), each with a latency in cycles,
@@ -1200,11 +1201,12 @@ scripts:
 ```
 
 Scripts are data, a short list of steps from a fixed vocabulary: read core, look up a hit table,
-type on the teletype, set a register or a panel, call another script, and a conditional. No loops
-and no eval: cartridges arrive by URL and get pasted into LIVE CODING, so a script must not be
-able to run arbitrary JavaScript in the page. Anything that wants a loop belongs in Forth or
-assembler on the machine, where the cabinet can show it. The fixed vocabulary is the limit on
-how far scripts can grow.
+type on the teletype, set a register or a panel, call another script, and a conditional. No eval:
+cartridges arrive by URL and get pasted into LIVE CODING, so a script must not be able to run
+arbitrary JavaScript in the page. Loops come with a budget of iterations and machine seconds, as
+in the programs of [EVENT-STREAMS.md](EVENT-STREAMS.md#programs-the-same-words-with-control);
+a program's real work belongs in Forth or assembler on the machine, where the cabinet can show
+it. The fixed vocabulary is the limit on how far scripts can grow.
 
 **Sources as linguistic motherboard cards.** Each of these sources carries a header of what it is:
 title, description, prompt and style. With that, a program is a card that can be regenerated in

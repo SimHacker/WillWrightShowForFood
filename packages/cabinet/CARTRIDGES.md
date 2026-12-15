@@ -293,7 +293,9 @@ of a virtual machine and returns the machine, and a snapshot if it saves one. Th
 editable data at once: clean enough to read, edit, copy and paste, parameterized, spun into
 loops and woven into conditionals. Doing things on the machine is how the code gets written:
 programming by demonstration, Snap! from the ground up, with blocks as another view of the same
-YAML.
+YAML. Its steps are the devices' own events, each device in its own dialect, so a recording made
+on one machine plays into the same devices on another
+([EVENT-STREAMS.md](EVENT-STREAMS.md)).
 
 The SPARCstation's recipes ([sparcstation/RECIPES.md](sparcstation/RECIPES.md)) are the first
 version of the language, and run today: `type`, `click`, `point` and `drag`; waits on what the

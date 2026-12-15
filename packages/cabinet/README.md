@@ -80,6 +80,10 @@ few metadata fields connect them. The cabinet's package is called a cartridge.
   gesture recognizer or an accessibility interface can plug into any machine, and the Turing
   engine, frame buffers, tile engines and vector displays can run on any of them. The hand and
   the Turing engine are already split this way; the rest is planned.
+- [EVENT-STREAMS.md: what reaches a device, in its own words](EVENT-STREAMS.md): one envelope
+  for recordings, demos, live input and other players' input, each device in its own dialect,
+  so a light pen stream plays into a 340 on any machine; programs are the same words with
+  waits, switches and loops (proposed).
 - [MANIFESTO.md: a federation of emulators](MANIFESTO.md#a-federation-of-emulators-after-microm8):
   other emulators join as peers that trade messages and memory, not as ports into this one.
   The attitude comes from microM8, which "upcycles" the Apple ][.

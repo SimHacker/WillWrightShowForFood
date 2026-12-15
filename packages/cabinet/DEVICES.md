@@ -30,6 +30,10 @@ Each layer can be swapped without touching the others:
 - **Any machine, any emulator.** The same Apple ][ binding of a pointer is paddles and
   pushbuttons whether the Apple ][ is microM8 or something else; only layer 5 changes.
 
+What reaches a device from outside is an event stream at layer 3, each device in its own
+dialect, so a recording, a demo or another player's input plays into the same device on any
+machine ([EVENT-STREAMS.md](EVENT-STREAMS.md)).
+
 ## The DataHand, layer by layer
 
 The DataHand shows what each layer is for. The top is cross-platform and in floating point; the
