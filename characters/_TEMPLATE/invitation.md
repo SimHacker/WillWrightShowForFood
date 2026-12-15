@@ -15,6 +15,9 @@ show_seed: repo-shows/guest-slug/
 
 **Facts:** **Will Wright is in — he's signed on to do the [premiere](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/will-wright-premiere/README.md) and more.** Proposed focus: *(one line — show hook from public work)*. Your character directory is already started — mostly a stub; please correct and expand anything we got wrong.
 
+**Your seats:** questions already waiting for you, on panels that grow by correspondence. Answer any, in any form, or none.
+<!-- python3 scripts/repo-shows/panel.py seats <character-id> -->
+
 **Your links:**
 
 - **Your room:** https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/guest-slug/

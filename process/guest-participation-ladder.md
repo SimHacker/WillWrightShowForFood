@@ -36,8 +36,8 @@ No peck-the-**SUBMIT**-button Skinner-box UX. We hate the frozen HTML convention
 | **0** | Get familiar | Read docs, watch a short clip, skim your character dir if Don pre-researched | Minimal |
 | **1** | Solo video | Record short videos on phone/laptop — walk the repo bundle, tell a story, correct Don's portrayal. Send files; Don adds to git | Low — **default initial ask** |
 | **2** | One-on-one chat | Pick a time that suits you; Don breaks into clips and weaves time-shifted | Medium |
-| **3** | Accretive rounds | After first weave — reply to audience questions, comment on other guests, add artifacts | Ongoing |
-| **4** | Group sync | Multi-person live call — only when guests want it and logistics work | High |
+| **3** | Accretive rounds | After first weave — reply to audience questions, comment on other guests, add artifacts; answer the questions waiting at your [seat on a growing panel](growing-panels.md) | Ongoing |
+| **4** | Group sync | Multi-person live call — only when guests want it and logistics work; a [sitting](growing-panels.md) of whoever can come, not the whole panel | High |
 | **5** | Live Twitch | Holy grail — TicketPR chime-ins, play-along, [performance space](performance-space/README.md) | Highest |
 
 ## Initial ask template

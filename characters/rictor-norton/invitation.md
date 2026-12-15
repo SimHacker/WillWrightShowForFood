@@ -39,7 +39,9 @@ on the documents. The stage is a public GitHub repository, so the sources sit ne
 | [**How Inclusivity Saved The Sims**](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/how-inclusivity-saved-the-sims/README.md) | A panel. The game allowed same-sex romance but not marriage, and players made their own weddings. You wrote "Taking a 'Husband'" for Gay News in 1976 |
 | [**SimCopter Himbos**](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/simcopter-himbos/README.md) | Jacques Servin hid kissing men in SimCopter in 1996; Maxis patched them out and fired him. "Critic as Censor", in software |
 
-Three questions I'd most like to ask you:
+Your seat is already set at one of these: [**Did The Sims Make You Gay?, the panel so far**](https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/did-the-sims-make-you-gay/questions.md#seat-rictor-norton).
+Questions wait there for you, and for Alexander, Patrick and Lumpinou, to answer in any form and in
+any order; the answers collect on one page. The three I'd most like to ask you:
 
 - In 1998 I proposed giving each Sim two numbers, its romantic interest in each sex. Patrick built
   something better: no orientation property at all, preference growing out of what the Sims did.

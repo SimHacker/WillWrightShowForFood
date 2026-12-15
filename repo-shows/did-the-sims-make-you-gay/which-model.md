@@ -100,6 +100,9 @@ performativity it punishes what someone does. It was the one model nobody chose.
 
 ## Questions
 
+These now live on the panel, where each panelist has a seat and answers collect as they arrive:
+[the panel so far](questions.md) ([`questions.yml`](questions.yml)). The first ones asked:
+
 - **Rictor:** Is Patrick's model the anti-essentialist one, as the record says, or is it the model an
   essentialist should want, since it lets innate desire show itself instead of having a number
   assigned? Is a randomly rolled orientation more essentialist, or just more bureaucratic?

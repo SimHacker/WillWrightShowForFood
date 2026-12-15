@@ -5,7 +5,7 @@
 
 meta:
   id: question-tree
-  version: 0.7
+  version: 0.8
   one_line: |
     Recursive question trees in questions.yml — orchestration SSOT. Nodes may attach repo_pointer
     (whole repo/module), discussion (issue/comment), and context-lasers (typed pointer arrays).
@@ -302,6 +302,47 @@ thread_node:
     segment: slug
     sim: boolean
     children: nested thread_node or question-node
+
+panel:
+  what: |
+    A show-level questions.yml: repo-shows/<show>/questions.yml, beside the seed (audience trees live
+    under audience/<id>/questions.yml, so the names never collide). Questions are addressed to one,
+    several or all panelists before anyone meets; answers arrive in any medium; live shows are
+    sittings with any roster. Format: ../process/growing-panels.md
+  root:
+    panel: "{ show: <seed path>, panelists: [character_id, ...] }"
+    questions: "[question-node, ...] — same node schema as above"
+    sittings: "[sitting, ...]"
+  node_extensions:
+    to: "character_id | [character_id, ...] | all"
+    follows: "id of the question or answer this follows up; panelists answer each other across weeks"
+    premise: "what we believe happened — ours, not theirs; Will's premise rule"
+    confidence: "high | medium | low — for the premise"
+    why: "one honest line"
+    status: "adds partly_answered — some addressees have answered, others not yet"
+    answers:
+      - by: character_id
+        date: YYYY-MM-DD
+        medium: "live | email | pull_request | video | audio | call | written"
+        where: "answer file, transcript, or video URL with timestamp"
+        sitting: "sitting id, when answered live"
+        consent: "public | quote_only | summary_only — off-the-record answers are not recorded"
+  sitting:
+    id: slug
+    date: YYYY-MM-DD
+    roster: "[character_id, ...] — any subset, one person to the full panel"
+    medium: "live_video | live_audio | live_text | in_person"
+    questions: "[question id, ...]"
+    recording: "optional path or URL"
+  seats: |
+    A seat is the anchor #seat-<character_id> in the rendered questions.md: the questions addressed to
+    that person plus those for everyone. Invitations link to seats, so a guest arrives at a
+    conversation already in progress with a place kept and questions waiting.
+  tools:
+    render: "scripts/repo-shows/panel.py render <show>|all — questions.yml to questions.md"
+    seats: "scripts/repo-shows/panel.py seats <character_id> — every panel's waiting questions, absolute links"
+  rule: "Only the panelist answers for the panelist. No simulated or paraphrased answers for real people."
+  example: ../repo-shows/did-the-sims-make-you-gay/questions.yml
 
 cross_character:
   same_ref: |

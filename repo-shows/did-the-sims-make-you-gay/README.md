@@ -19,6 +19,7 @@ Alexander Avila's video essay and comment corpus — The Sims audience as congre
 
 - [`did-the-sims-make-you-gay.yml`](did-the-sims-make-you-gay.yml) — machine reading (seed spec)
 - [`did-the-sims-make-you-gay.md`](did-the-sims-make-you-gay.md) — readable edition
+- [`questions.md`](questions.md) — the panel so far: a seat per panelist, questions waiting, answers as they arrive ([`questions.yml`](questions.yml))
 - [`which-model.md`](which-model.md) — segment: essentialism, emergence, and the best orientation model for a game meant to keep people alive
 - `SHOW.yml` — *not yet*; add when ready to run the show (lazy prototype promotion)
 

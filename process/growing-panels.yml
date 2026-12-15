@@ -1,0 +1,44 @@
+# GROWING PANELS — a panel pre-materializes as addressed questions; live shows are sittings
+# Read: growing-panels.md. Fields: ../schemas/question-tree.yml (panel section)
+
+meta:
+  id: growing-panels
+  status: active
+  decided: 2026-12-15  # Don: panels grow from pre-asked questions; any combination sits live
+
+principle: |
+  Questions addressed to one, some or all panelists, asked before anyone meets. Answered live, by
+  email, PR, video, audio or call, whenever. Sittings are live shows with any roster; each answers
+  open questions and adds the audience's. The panel exists as soon as one answer does.
+
+files:
+  questions: "repo-shows/<show>/questions.yml"  # beside the show seed; fields: ../schemas/question-tree.yml#panel
+  readable: "repo-shows/<show>/questions.md"  # rendered, one seat per panelist
+  answers: "repo-shows/<show>/answers/<panelist>/<date>-<question-id>.<ext>"  # text, transcript, or a pointer to video
+
+seats:
+  anchor: "questions.md#seat-<character_id>"
+  holds: "questions addressed to that person, plus those for everyone, with others' answers in view"
+  invitations: "link to the guest's seats on every panel; they arrive at a conversation in progress"
+  render: "python3 scripts/repo-shows/panel.py render <show>|all"
+  list: "python3 scripts/repo-shows/panel.py seats <character_id>  # absolute links, unanswered only"
+
+answer_media: [live, email, pull_request, video, audio, call, written]
+
+sitting:
+  is: "one live show: date, roster (any subset of the panel), audience, questions picked"
+  picks: "open questions addressed to someone present, or worth re-asking for a new audience"
+  adds: "audience questions (TicketPR or live), follow-ups between panelists"
+
+rules:
+  - "Only the panelist answers for the panelist. No simulated or paraphrased answers for real people."
+  - "Consent per answer; off-the-record stays out of the repo."
+  - "Unanswered is fine. Declined, later and silence are honored."
+  - "Not leading; premise and confidence on questions about how something worked."
+
+see_also:
+  - guest-participation-ladder.yml  # tier 3 accretive rounds, tier 4 group sync
+  - ticket-pr.yml                    # audience questions in
+  - live-software-interviews.yml     # sittings inside the guest's running program
+  - ../characters/will-wright/questions/README.md  # premise rule
+first_panel: ../repo-shows/did-the-sims-make-you-gay/questions.yml  # rendered: questions.md

@@ -1,0 +1,123 @@
+# Panel questions — Did The Sims Make You Gay?
+# Format: ../../process/growing-panels.md · Fields: ../../schemas/question-tree.yml#panel
+# Readable edition and seats: questions.md (rendered: scripts/repo-shows/panel.py render did-the-sims-make-you-gay)
+
+panel:
+  show: repo-shows/did-the-sims-make-you-gay/did-the-sims-make-you-gay.yml
+  panelists: [rictor-norton, alexander-avila, patrick-j-barrett-iii, lumpinou, don-hopkins]
+
+questions:
+  - id: whose-essentialism
+    to: [rictor-norton]
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    question: >-
+      In 1998 Don proposed two numbers per Sim, romantic interest in each sex. Patrick built no
+      orientation property at all; preference grew out of what the Sims did. The record says his
+      design "skipped the essentialism entirely." Is it the anti-essentialist model, or the one an
+      essentialist should want, since it lets desire show itself instead of having a number assigned?
+    why: "Norton argues desire comes first and culture names it; the record files Patrick under the opposite theory."
+    status: open
+
+  - id: rolled-orientation
+    to: [rictor-norton]
+    by: don-hopkins
+    asked: 2026-12-15
+    follows: whose-essentialism
+    segment: which-model.md
+    question: "Is a randomly rolled orientation more essentialist, or only more bureaucratic?"
+    status: open
+
+  - id: weighing-memories
+    to: [rictor-norton]
+    by: don-hopkins
+    asked: 2026-12-15
+    question: >-
+      How would you weigh Patrick's memory, a 2014 New Yorker story and the 1998 design documents,
+      when they disagree?
+    why: "The published story of same-sex romance in The Sims contradicts its own design documents."
+    status: open
+
+  - id: marrying-rooms
+    to: [rictor-norton]
+    by: don-hopkins
+    asked: 2026-12-15
+    question: >-
+      The molly houses had their Marrying Rooms; Sims players built underground houses and held their
+      own weddings before the game had marriage for them. What do hidden rooms in a dollhouse have in
+      common with the ones in the trial records?
+    status: open
+
+  - id: parameter-or-label
+    to: [alexander-avila]
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    premise: >-
+      EA's 2022 orientation settings default new Sims to the old behavior: no inherent attraction to
+      a gender, attraction shifting through play.
+    confidence: high
+    question: >-
+      If the 2022 default still behaves like the 2000 game, is the parameter the identity, or a label
+      the player may choose to write?
+    status: open
+
+  - id: played-coming-out
+    to: [alexander-avila]
+    by: don-hopkins
+    asked: 2026-12-15
+    follows: parameter-or-label
+    segment: which-model.md
+    question: "Does Lumpinou's played coming-out restore queerness as something a Sim does, rather than a setting?"
+    status: open
+
+  - id: theory-or-gameplay
+    to: [patrick-j-barrett-iii]
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    question: >-
+      Did you think of your design as a theory at all, or, like Will with SimCity, did you optimize for
+      game play?
+    context-lasers:
+      - https://donhopkins.medium.com/designing-user-interfaces-to-simulation-games-bd7a9d81e62d
+    status: open
+
+  - id: discovery-as-gameplay
+    to: [lumpinou]
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    question: "Why make discovery and coming out gameplay instead of settings, and what did players tell you?"
+    status: open
+
+  - id: what-changed-your-mind
+    to: [don-hopkins]
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    question: "Two numbers in 1998 and the red-herring argument in 2026: what changed your mind?"
+    status: open
+
+  - id: when-it-doesnt-know
+    to: all
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    question: >-
+      For a game meant to be a safe, unjudging place to try things: what should an autonomous Sim do
+      when the player hasn't said who it is?
+    status: open
+
+  - id: best-model-for-a-game
+    to: all
+    by: don-hopkins
+    asked: 2026-12-15
+    segment: which-model.md
+    question: >-
+      Even if the matter isn't settled for people, which model is best inside a game like The Sims,
+      one of whose goals is that nobody feels alone or judged for trying?
+    status: open
+
+sittings: []

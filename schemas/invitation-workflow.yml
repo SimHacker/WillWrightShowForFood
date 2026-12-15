@@ -85,6 +85,7 @@ publication_pattern:
     THREE layers (see process/invitation-email.md):
       1. EMAIL — copy GitHub-rendered characters/<guest>/invitation.md into Apple Mail (~one screen).
       2. invitation.md — public BLUF + absolute links + next step. NO infodump, NO mermaid, NO relative URLs.
+         Links the guest's seats on growing panels (scripts/repo-shows/panel.py seats <id>) — a place kept, questions waiting.
       3. README.md — birds-eye at top; § Deep dive at bottom (unlimited) for guest + public.
     PRIVATE green room — pitch drafts, strategy, call cliff-notes. Don's private green room only.
   scrub_from_public: [money, leverage, fundraising, "same boat", monetization, contact logistics, private correspondence]

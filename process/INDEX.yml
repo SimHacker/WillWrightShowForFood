@@ -52,6 +52,8 @@ show_and_network:
     topic: "Public WWSFF vs Don's private archive — no backfill"
   live-software-interviews.yml:
     topic: "Interview people AND their running software in the Machine Room — PIXIE w/ Heinz, NeWS, NeMACS, Adventure, Scott Adams, SimCityNet w/ Will"
+  growing-panels.yml:
+    topic: "Panels grow from questions addressed to one, some or all panelists; answered live or async in any medium; live shows are sittings with any roster; invitations link to seats"
   sync-with-donhopkins.yml:
     topic: "Export/sync bundle from Don's private archive"
   email-attachment-curation.yml:

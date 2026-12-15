@@ -20,6 +20,7 @@ Human index of yaml girders. **Yaml = machine source of truth.** Markdown facade
 | showmaker-network.yml | [showmaker-network.md](showmaker-network.md) |
 | live-repo.yml | [live-repo.md](live-repo.md) |
 | live-software-interviews.yml | [live-software-interviews.md](live-software-interviews.md) |
+| growing-panels.yml | [growing-panels.md](growing-panels.md) |
 | sync-with-donhopkins.yml | [sync-with-donhopkins.md](sync-with-donhopkins.yml) |
 | party-roster.yml | [party-roster.md](party-roster.md) |
 | repo-show-regulars.yml | [repo-show-regulars.md](repo-show-regulars.md) |
