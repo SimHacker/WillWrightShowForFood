@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * A notched speed slider: drag the puck, click a notch, or use the arrow keys.
-	 * `rates` runs slowest first; a rate with `trace` set is drawn in the trace color.
+	 * `rates` runs slowest first; a rate with `trace` set is drawn in the trace color. An `index`
+	 * of -1 is a pace off the slider: no puck, and the arrow keys start from the fastest end.
 	 * @type {{ rates: { label: string, title: string, trace?: unknown }[], index: number, onpick: (i: number) => void, label?: string, keys?: string }}
 	 */
 	let { rates, index, onpick, label = 'Speed, slowest to fastest', keys = '' } = $props();
@@ -34,7 +35,8 @@
 
 	/** @param {KeyboardEvent} e */
 	function key(e) {
-		const to = { ArrowLeft: index - 1, ArrowDown: index - 1, ArrowRight: index + 1, ArrowUp: index + 1, Home: 0, End: rates.length - 1 }[e.key];
+		const at = index < 0 ? rates.length : index;
+		const to = { ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, Home: 0, End: rates.length - 1 }[e.key];
 		if (to === undefined) return;
 		e.preventDefault();
 		pick(to);
@@ -52,7 +54,7 @@
 	aria-valuemax={rates.length - 1}
 	aria-valuenow={index}
 	aria-valuetext={rates[index]?.title}
-	title="{rates[index]?.title}. Drag, or use the arrow keys.{keys ? ` ${keys}` : ''}"
+	title="{rates[index]?.title ?? label}. Drag, or use the arrow keys.{keys ? ` ${keys}` : ''}"
 	style:width="{(rates.length - 1) * NOTCH + PUCK}px"
 	onpointerdown={down}
 	onpointermove={(e) => dragging && pick(at(e))}
@@ -63,9 +65,11 @@
 	{#each rates as r, i (i)}
 		<span class="rate-notch" class:trace={r.trace} style:left="{i * NOTCH + PUCK / 2}px"></span>
 	{/each}
-	<span class="rate-puck" class:trace={rates[index]?.trace} style:left="{index * NOTCH}px" style:width="{PUCK}px"
-		>{rates[index]?.label}</span
-	>
+	{#if index >= 0}
+		<span class="rate-puck" class:trace={rates[index]?.trace} style:left="{index * NOTCH}px" style:width="{PUCK}px"
+			>{rates[index]?.label}</span
+		>
+	{/if}
 </span>
 
 <style>

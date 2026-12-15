@@ -904,21 +904,24 @@ Built, in `apps/ties`:
   the PDP-10 page does, and draws the frame buffer on an `OffscreenCanvas` the page hands it:
   every 16 ms it puts the band of rows written since the last frame, and a cgthree color map
   change redraws the whole screen. Its speed is the cabinet's notched slider (`RateSlider`):
-  .01× to .2×, the real machines by their MIPS (SS1, SS1+, SS2), 2× to 10×, MAX and SKIP,
-  each a multiple of the model's own pace. The default, MAX, runs busy code as fast as it
-  can and lets idle time pass at the wall clock's pace (the board's `idleBudget`). SunOS's
-  idle loop is found reliably (the idle skip above), so the worker sleeps through it, and the
-  window system's key repeat and double clicks, timed by the machine's clock, work. Waiting
-  for the disk is not idle time: while an ESP event is pending the idle loop jumps without
-  the budget, so the emulated disk stays instant. On the saved desktop, idle, MAX takes 4% of
-  a core of an M4 Max and SKIP 72%; power-on reaches `login:` in under 25 seconds at MAX.
-  So anything timed by `sleep` (PSIBER's demo, animations, the clock) runs at 1× at MAX, slower
-  than at 10×, where idle time is skipped up to ten times the wall clock. SKIP is the old flat
-  out: idle time jumps to the next timer, so the machine's clock, `sleep` and timed games race,
-  at 460× an SS2 and a busy host core with nothing to do. For a second after a key or a mouse
-  button idle time keeps the wall clock, for double clicks; a held key keeps it anyway
-  (`keysDown`). Pointer motion does not count: the browser's cursor resting on the screen
-  sends it all the time.
+  .01× to .2×, the real machines by their MIPS (SS1, SS1+, SS2), 2× to 10×, and MAX, each a
+  multiple of the model's own pace. Each runs the machine's clock at that pace, idle time
+  skipped up to it, so anything timed by `sleep` (PSIBER's demo, animations, the clock) runs
+  at the slider's speed. MAX is flat out: idle time jumps to the next timer, so the machine's
+  clock, `sleep` and timed games race, at 460× an SS2 and a busy host core with nothing to do.
+  For a second after a key or a mouse button idle time keeps the wall clock, for double
+  clicks; a held key keeps it anyway (`keysDown`). Pointer motion does not count: the
+  browser's cursor resting on the screen sends it all the time.
+
+  AUTO, the button beside the slider and the default, runs busy code as fast as it can and
+  lets idle time pass at the wall clock's pace (the board's `idleBudget`). It is off the
+  slider because it is fastest at busy code and 1× at idle time, so a timed demo runs at 1×.
+  SunOS's idle loop is found reliably (the idle skip above), so the worker sleeps through it,
+  and the window system's key repeat and double clicks, timed by the machine's clock, work.
+  Waiting for the disk is not idle time: while an ESP event is pending the idle loop jumps
+  without the budget, so the emulated disk stays instant. On the saved desktop, idle, AUTO
+  takes 4% of a core of an M4 Max and MAX 72%; power-on reaches `login:` in under 25 seconds
+  at AUTO.
 - **The disk** is read by synchronous HTTP range requests in 64 KB chunks. A fetched chunk,
   and the PROM, NVRAM, FCode and snapshot, are appended to a cache in the browser's origin
   private file system, keyed by the file's sha1, and read back on the next visit. Writes made by

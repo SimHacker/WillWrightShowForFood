@@ -79,8 +79,10 @@
 	];
 	/**
 	 * The speed slider's paces, slowest first, each a multiple of the model's own pace: slower
-	 * ones, the real machines by their MIPS, faster ones, then MAX, busy code flat out with idle
-	 * time at the wall clock's pace, and SKIP, idle time skipped too.
+	 * ones, the real machines by their MIPS, faster ones, then MAX, flat out with idle time
+	 * skipped. Each runs the machine's clock, and so its sleeps and timed demos, at that pace.
+	 * AUTO, the default, is off the slider (`AUTO_PACE`), since it is fastest at busy code and 1×
+	 * at idle time.
 	 * @param {keyof typeof MODELS} modelId
 	 */
 	function ratesFor(modelId) {
@@ -94,10 +96,12 @@
 			...[0.01, 0.02, 0.05, 0.1, 0.2, 0.5].filter((r) => r < lo * 0.9).map(times),
 			...real,
 			...[2, 3, 5, 10].filter((r) => r > hi * 1.1).map(times),
-			{ rate: Infinity, skip: false, label: 'MAX', title: "As fast as this computer can go while the machine is busy. Idle time passes at the wall clock's pace, so its clock, its sleeps, animations and timed demos run at 1×, and a machine with nothing to do costs this computer almost nothing" },
-			{ rate: Infinity, skip: true, label: 'SKIP', title: 'MAX with idle time skipped: the machine jumps to its next timer, so its clock, its sleeps, animations and timed demos race too, and it keeps a core of this computer busy with nothing to do. A second after a key or a button, idle time keeps the wall clock, for double clicks' }
+			{ rate: Infinity, skip: true, label: 'MAX', title: 'As fast as this computer can go, idle time skipped: the machine jumps to its next timer, so its clock, its sleeps, animations and timed demos race too, and it keeps a core of this computer busy with nothing to do. A second after a key or a button, idle time keeps the wall clock, for double clicks' }
 		];
 	}
+	const AUTO_PACE = { rate: Infinity, skip: false };
+	const AUTO_TITLE =
+		"Busy code as fast as this computer can go, idle time at the wall clock's pace: the machine's clock, its sleeps, animations and timed demos run at 1×, and a machine with nothing to do costs this computer almost nothing. The default. Picking a speed on the slider turns it off";
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
 	/** @type {keyof typeof MODELS} */
 	const modelId = $derived(entry.runs?.model === 'ss1' || entry.runs?.model === 'ss2' ? entry.runs.model : (SYSTEMS[system] ?? SYSTEMS.sunos413).model === 'ss1' ? 'ss1' : 'ss2');
@@ -175,12 +179,11 @@
 		if (!st) return '';
 		return `${st.hostname}, ${inspect.sunos?.procs?.length ?? 0} processes, load ${st.load[0].toFixed(2)}`;
 	});
-	/** The pace picked on the speed slider. */
-	let pace = $state({ rate: Infinity, skip: false });
-	const paceAt = $derived.by(() => {
-		const i = rates.findIndex((r) => r.rate === pace.rate && r.skip === pace.skip);
-		return i >= 0 ? i : rates.findIndex((r) => r.label === 'MAX');
-	});
+	/** The pace picked on the speed slider, or AUTO. */
+	let pace = $state({ ...AUTO_PACE });
+	const auto = $derived(pace.rate === AUTO_PACE.rate && pace.skip === AUTO_PACE.skip);
+	/** The slider's notch, -1 at AUTO. */
+	const paceAt = $derived(rates.findIndex((r) => r.rate === pace.rate && r.skip === pace.skip));
 	const KEY_PACE = 'sparc-key-pace';
 	const KEY_PACE_TITLE =
 		"While a key is held down, the machine runs no faster than a real one. The boot PROM, SunOS's console and X repeat a held key after a delay timed by the machine's own clock, so at MAX a quick tap would last long enough there to repeat: wwwwoooorrrdddd. Lit while it is slowing the machine. Off, the machine keeps its speed and a tap can repeat";
@@ -887,12 +890,16 @@
 			send({ type: 'key', code, down: isDown });
 	}
 
+	/** @param {{ rate: number, skip: boolean }} p */
+	function setPace(p) {
+		pace = { rate: p.rate, skip: p.skip };
+		send({ type: 'speed', rate: p.rate, skip: p.skip });
+	}
+
 	/** @param {number} i */
 	function pickPace(i) {
 		const r = rates[i];
-		if (!r) return;
-		pace = { rate: r.rate, skip: r.skip };
-		send({ type: 'speed', rate: r.rate, skip: r.skip });
+		if (r) setPace(r);
 	}
 
 	/** @param {boolean} on */
@@ -1038,7 +1045,10 @@
 {/snippet}
 
 {#snippet speedMenu()}
-	<RateSlider label="The SPARCstation's speed, slowest to fastest" {rates} index={paceAt} onpick={pickPace} />
+	<span class="speed">
+		<RateSlider label="The SPARCstation's speed, slowest to fastest" {rates} index={paceAt} onpick={pickPace} />
+		<button type="button" class={['auto', { on: auto }]} aria-pressed={auto} title={AUTO_TITLE} onmousedown={(e) => e.preventDefault()} onclick={() => setPace(AUTO_PACE)}>AUTO</button>
+	</span>
 {/snippet}
 
 {#snippet escBox()}
@@ -1081,7 +1091,7 @@
 {/snippet}
 
 {#snippet readout()}
-	<span class="readout" title="How fast the SPARCstation is running, against the real one at its own clock (an SS1's 20 MHz, an SS2's 40). At MAX an idle machine reads about 1×, since its idle time passes at the wall clock's pace">
+	<span class="readout" title="How fast the SPARCstation is running, against the real one at its own clock (an SS1's 20 MHz, an SS2's 40). At AUTO an idle machine reads about 1×, since its idle time passes at the wall clock's pace">
 		{stats ? `${stats.speed.toFixed(1)}×` : ''}
 	</span>
 {/snippet}
@@ -1583,6 +1593,20 @@
 		border-radius: 3px;
 		white-space: nowrap;
 		cursor: pointer;
+	}
+	.speed {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+	}
+	.auto {
+		font: 0.62rem ui-monospace, monospace;
+		padding: 0 0.3rem;
+		height: 1.4rem;
+	}
+	.auto.on {
+		background: #9fe8a0;
+		color: #000;
 	}
 	.sunkeys {
 		display: inline-flex;
