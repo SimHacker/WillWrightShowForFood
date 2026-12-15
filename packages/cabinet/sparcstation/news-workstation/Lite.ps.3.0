@@ -461,11 +461,26 @@ currentshared true setshared
 	} stopped { pop } if
 	(\n) LiteSay
     } def
+    % An expressed interest in a mouse button is synchronous in OpenWindows 3: delivering its
+    % event blocks the input queue until the process unblocks it. NeWS 1.1 had no such interests
+    % and its programs never unblock, so the queue stayed blocked until xnews broke the lock
+    % ("input queue lock broken!") 20 seconds on, and a lite frame's menu came up then. Lite's
+    % interests are made asynchronous once expressed, as they were in NeWS 1.1.
+    /LiteAsync { % interest => -
+	dup type /eventtype eq {
+	    dup /Synchronous get { /Synchronous false put } { pop } ifelse
+	} { pop } ifelse
+    } def
+    /expressinterest { % interest [process] => -
+	dup type /processtype eq { 1 index 3 1 roll } { dup } ifelse
+	//expressinterest //LiteAsync exec
+    } def
     % util.ps loops on /awaitevent load, an operator; OpenWindows 3's loop wants a procedure.
     /EMgrEventLoop { { awaitevent } loop } def
     /forkeventmgr { % interests => process
 	{   {	ExpressEMgrInterests
 		currentprocess /Interests get {
+		    dup //LiteAsync exec
 		    dup /ClientData known {
 			dup /ClientData get type /dicttype eq {
 			    begin
@@ -479,11 +494,20 @@ currentshared true setshared
 		$error /errorname get /killprocess eq { exit } if
 		(event manager callback) LiteError clear pause
 	    } { exit } ifelse } loop
-	} fork
+	} //fork
 	exch pop
 	dup /ErrorDetailLevel 2 put
 	pause
 	dup cvx /ProcessName (event manager) put
+    } def
+    % An uncaught error in an OpenWindows 3 process ends its whole process group; in NeWS 1.1 it
+    % ended the process. A lite window's menus and moves are forked in its frame's event manager,
+    % so one failing menu item ended the frame with them, and the frame took no more clicks. A
+    % process forked here logs its error and ends alone.
+    /fork { % proc => process
+	[ exch /stopped cvx {
+	    $error /errorname get /killprocess ne { (forked process) LiteError } if
+	} /if cvx ] cvx //fork
     } def
 
     (litetext.ps) LiteRun
@@ -500,10 +524,12 @@ currentshared true setshared
     % there also takes the sender's dictionaries off the stack, so NeMACS's "/showat MainMenu
     % {send} /doit curDsp send" leaves no window on it. So each showat keeps a window in the
     % menu, where its items and submenus find it on the dictionary stack: a window on the
-    % dictionary stack, the parent menu's, or the topmost window under the pointer, found
-    % among the framebuffer's children, each frame canvas naming its window as LiteWindow.
-    % (canvasesunderpoint gives only the topmost canvas's ancestors, and NeMACS's "Loading
-    % menus..." message is the topmost canvas there when the first menu shows.)
+    % dictionary stack, the parent menu's, the one whose frame canvas holds the canvas of the
+    % event the menu shows at, or the topmost window under the pointer. Each frame canvas names
+    % its window as LiteWindow. The frame canvas's shape takes in a tabbed window's tab, which
+    % lies past FrameWidth. (canvasesunderpoint gives only the topmost canvas's ancestors, and
+    % NeMACS's "Loading menus..." message is the topmost canvas there when the first menu shows,
+    % so the framebuffer's children are searched after it.)
     (ThisWindow) {
 	/ThisWindow { % - => null|window
 	    /FrameCanvas where not {
@@ -513,23 +539,37 @@ currentshared true setshared
 	LiteWindow /CreateFrameCanvas
 	[ LiteWindow /CreateFrameCanvas get /exec cvx { FrameCanvas /LiteWindow self put } /exec cvx ] cvx
 	put
-	/LiteWindowAt { % x y => null|window ; the topmost mapped lite window there
-	    framebuffer /TopChild get {
-		dup null eq { exit } if
-		dup /Mapped get 1 index /LiteWindow known and {
-		    dup /LiteWindow get
-		    3 index 1 index /FrameX get sub dup 0 ge exch 2 index /FrameWidth get le and
-		    3 index 2 index /FrameY get sub dup 0 ge exch 3 index /FrameHeight get le and and
-		    { exch pop exit } { pop } ifelse
-		} if
-		/CanvasBelow get
+	/LiteCanvasWindow { % canvas|null => null|window ; the lite window whose frame holds it
+	    null exch {
+		dup type /canvastype ne { pop exit } if
+		dup /LiteWindow known { /LiteWindow get exch pop exit } if
+		/Parent get
 	    } loop
+	} def
+	/LiteWindowAt { % x y => null|window ; the topmost mapped lite window there
+	    2 copy gsave framebuffer setcanvas { canvasesunderpoint } stopped { pop pop [] } if grestore
+	    null exch { dup /LiteWindow known { /LiteWindow get exch pop exit } { pop } ifelse } forall
+	    dup null eq {
+		pop framebuffer /TopChild get {
+		    dup null eq { exit } if
+		    dup /Mapped get 1 index /LiteWindow known and {
+			dup /LiteWindow get
+			3 index 1 index /FrameX get sub dup 0 ge exch 2 index /FrameWidth get le and
+			3 index 2 index /FrameY get sub dup 0 ge exch 3 index /FrameHeight get le and and
+			{ exch pop exit } { pop } ifelse
+		    } if
+		    /CanvasBelow get
+		} loop
+	    } if
 	    3 1 roll pop pop
 	} def
-	/LiteShownWindow { % - => null|window
+	/LiteShownWindow { % event|x y => event|x y null|window
 	    /FrameCanvas where not {
 		currentdict /ParentMenu known { ParentMenu } { null } ifelse
 		dup null ne { dup /LiteMenuWindow known { /LiteMenuWindow get } { pop null } ifelse } if
+		dup null eq {
+		    pop 0 index type /eventtype eq { 0 index /Canvas get } { null } ifelse LiteCanvasWindow
+		} if
 		dup null eq {
 		    pop gsave framebuffer setcanvas currentcursorlocation grestore LiteWindowAt
 		} if
@@ -538,7 +578,7 @@ currentshared true setshared
 	[ LiteMenu LitePullRightMenu SimplePieMenu LayeredPieMenu ] {
 	    dup /showat known {
 		dup /showat get
-		[ { currentdict /LiteMenuWindow LiteShownWindow put } /exec cvx 4 -1 roll /exec cvx ] cvx
+		[ { LiteShownWindow currentdict /LiteMenuWindow 3 -1 roll put } /exec cvx 4 -1 roll /exec cvx ] cvx
 		/showat exch put
 	    } { pop } ifelse
 	} forall

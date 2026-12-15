@@ -368,9 +368,27 @@ What it took:
   call the driver makes to `emacs.ps`.
   [probe-nemacs-driver-dev](recipes/news-workstation/probe-nemacs-driver-dev.yml) builds
   the repo's `TrmPS.c` into the running snapshot and tries it, with no disks made.
+- **Frame menus 20 seconds late.** A right press on a frame or its tab brought the frame pie
+  up only when xnews printed "input queue lock broken!". OpenWindows 3 makes an expressed
+  interest in a mouse button `Synchronous`: delivering its event blocks the input queue until
+  the process unblocks it, which no NeWS 1.1 program does. `Lite.ps.3.0`'s `expressinterest` and
+  `forkeventmgr` set `Synchronous` false once an interest is expressed. The pie now comes up on
+  its own delay and tracks.
+- **A frame that stopped taking clicks.** An uncaught error ends a process's whole group in
+  OpenWindows 3, where NeWS 1.1 ended the process. Menus and moves fork inside the frame's event
+  manager, so one failing item (Close sent to a null `ThisWindow`) ended the frame with it, and
+  later presses fell through to owm's root menu. Lite's `fork` runs the procedure under `stopped`
+  and logs the error.
+- **The tab had no window.** A menu found its window by the frame's rectangle, and a tabbed
+  window's tab lies past `FrameWidth`. It now walks up from the canvas of the event it shows at
+  to the frame canvas, then asks `canvasesunderpoint`, then the old rectangles.
 
 To look at: after the first menu, Emacs leaves a piece of the main pie's edge on the frame until
-the next full redraw, and the minibuffer's message can be drawn over the last one.
+the next full redraw, and the minibuffer's message can be drawn over the last one. A NeMACS pie
+left up in click mode keeps its exclusive right-button interests while owm's root pie comes up
+over it. The first move outline after a while flashed a screen from minutes before, and
+`interactivemove`'s outline is drawn under TNT windows with its horizontal lines running to the
+screen's edge.
 
 ## psh, then and now
 
