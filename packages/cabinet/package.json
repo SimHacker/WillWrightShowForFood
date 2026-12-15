@@ -21,12 +21,13 @@
 		"./angel": "./dist/angel/angel.js",
 		"./angel/png": "./dist/angel/png.js",
 		"./lines": "./dist/lines/index.js",
-		"./stream": "./dist/stream/index.js"
+		"./stream": "./dist/stream/index.js",
+		"./link": "./dist/link/index.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.json",
 		"bench:korz": "tsc -p tsconfig.json && node scripts/korz-bench.mjs",
-		"test": "tsc -p tsconfig.json && node --test dist/*.test.js dist/apple2/*.test.js dist/c64/*.test.js dist/m6502/*.test.js dist/microm8/*.test.js dist/korz/*.test.js dist/korz/apple2/*.test.js dist/save/*.test.js dist/ka10/*.test.js dist/lisp/*.test.js dist/angel/*.test.js dist/sparc/*.test.js dist/net/*.test.js dist/lines/*.test.js dist/stream/*.test.js"
+		"test": "tsc -p tsconfig.json && node --test dist/*.test.js dist/apple2/*.test.js dist/c64/*.test.js dist/m6502/*.test.js dist/microm8/*.test.js dist/korz/*.test.js dist/korz/apple2/*.test.js dist/save/*.test.js dist/ka10/*.test.js dist/lisp/*.test.js dist/angel/*.test.js dist/sparc/*.test.js dist/net/*.test.js dist/lines/*.test.js dist/stream/*.test.js dist/link/*.test.js"
 	},
 	"dependencies": {
 		"@wwsff/bridge": "workspace:*",

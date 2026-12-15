@@ -1,0 +1,10 @@
+recipe: live-mx
+about: >
+  A machine for mx to talk to (LINES.md, "mx, the machine x-ray CLI"): the NeWS workstation resumed
+  at its console, nothing played. Run with --live; mx finds DIR/link.sock.
+    node scripts/sparc-recipe.mjs sparcstation/recipes/news-workstation/live-mx.yml --live --quiet
+    node scripts/mx.mjs ps
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - wait: 1

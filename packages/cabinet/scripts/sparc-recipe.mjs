@@ -15,6 +15,7 @@
 // --live keeps the machine running after the steps and plays each DIR/live/*.yml as it appears
 // (a list of steps, or steps:), in name order, writing <file>.out: done or failed, then the log
 // and console since it began; DIR/live/ is served by TFTP as live/ (sparc-live.mjs sends them).
+// It also serves the machine link on DIR/link.sock, every machine of the run on it (mx.mjs).
 // Paths in the recipe's machine and from are in the work directory (SPARC_WORK,
 // ~/GroundUp/git/sparcstation); includes and templates are beside the recipe. An include can
 // give the machine too; the recipe's own machine settings win.
@@ -32,6 +33,7 @@ import { loadSun4cZip, saveSun4cZip } from "../dist/sparc/snapshot.js";
 import { RecipePlayer, SECOND, afterMark, expandRecipe, parseRecipe, screenPicture, templatesOf } from "../dist/sparc/recipe.js";
 import { crop, decodePng, encodePng } from "../dist/angel/png.js";
 import { FileBlocks, fileSha1, makeCard, writeCardPng } from "./sparc-host.mjs";
+import { LinkHost, serveLink, sunLinkMachine } from "./sparc-link.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -98,7 +100,8 @@ const nvBytes = existsSync(nvPath) ? readFileSync(nvPath) : undefined;
 /** One machine from the recipe's config: a primary to drive, or a peer that only answers the network. */
 function buildMachine() {
 	const scsi = [];
-	for (const [target, path] of Object.entries(diskPaths)) scsi[Number(target)] = new ScsiDisk(new FileBlocks(path, false));
+	const blocks = [];
+	for (const [target, path] of Object.entries(diskPaths)) scsi[Number(target)] = new ScsiDisk((blocks[Number(target)] = new FileBlocks(path, false)));
 	const fbs = (Array.isArray(mc.fb) ? mc.fb : mc.fb ? [mc.fb] : []).map((name) => makeCard(name, W));
 	const keyboard = mc.kbd ? new SunKeyboard() : null;
 	const mouse = mc.kbd ? new SunMouse() : null;
@@ -119,7 +122,7 @@ function buildMachine() {
 	net.toGuest = (f) => m.receiveFrame(f);
 	if (serveRoot || live) net.files = served;
 	m.plug(net);
-	return { m, net, fbs, keyboard, mouse, heard: 0 };
+	return { m, net, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
 }
 
 // What a machine's speaker played, as the samples that were not silence, for the report.
@@ -157,12 +160,20 @@ sw.attach(primary.net, sw.nextAddress());
 
 /** A machine's serial ports: what it printed on ttya (`text`) and ttyb (`textB`), and the bytes a recipe's serial steps send it, on ttya or ttyb. */
 function consoleOn(mm, echo) {
-	const c = { text: "", textB: "", queues: { a: [], b: [] } };
+	const c = { text: "", textB: "", queues: { a: [], b: [] }, fns: { a: new Set(), b: new Set() } };
+	const heard = (port, ch) => {
+		for (const fn of [...c.fns[port]]) fn(ch);
+	};
+	c.listen = (port, fn) => {
+		c.fns[port].add(fn);
+		return () => c.fns[port].delete(fn);
+	};
 	mm.scc1.a.port = {
 		tx(b) {
 			const ch = String.fromCharCode(b & 0x7f);
 			c.text += ch;
 			if (echo) process.stdout.write(ch);
+			heard("a", ch);
 		},
 	};
 	let lineB = "";
@@ -170,6 +181,7 @@ function consoleOn(mm, echo) {
 		tx(b) {
 			const ch = String.fromCharCode(b & 0x7f);
 			c.textB += ch;
+			heard("b", ch);
 			if (ch === "\n") {
 				log(`ttyb: ${lineB.replace(/\r$/, "")}`);
 				lineB = "";
@@ -182,6 +194,10 @@ function consoleOn(mm, echo) {
 			if (part === "{break}") queue.push(-1);
 			else for (const ch of part) queue.push(ch.charCodeAt(0));
 		}
+	};
+	/** Characters as they are, for the link: no escapes, no breaks. */
+	c.sendRaw = (text, port = "a") => {
+		for (const ch of text) c.queues[port].push(ch.charCodeAt(0) & 0xff);
 	};
 	c.feed = () => {
 		for (const port of ["a", "b"]) {
@@ -208,6 +224,7 @@ const log = (s) => {
 /** Shots of one machine's screens; a peer's are named m1-<shot>, m2-<shot>. */
 async function shotOf(pm, prefix, name, screen, rect) {
 	const which = screen ? [screen] : pm.fbs.map((_, i) => i + 1);
+	const files = [];
 	for (const n of which) {
 		const fb = pm.fbs[n - 1];
 		if (!fb) throw new Error(`there is no screen ${n}`);
@@ -216,7 +233,9 @@ async function shotOf(pm, prefix, name, screen, rect) {
 		if (rect) writeFileSync(file, await encodePng(crop(screenPicture(fb), ...rect)));
 		else writeCardPng(file, fb);
 		log(`shot ${file}`);
+		files.push(file);
 	}
+	return files.join(" ");
 }
 const shot = (name, screen, rect) => shotOf(primary, "", name, screen, rect);
 
@@ -226,6 +245,7 @@ async function saveOf(pm, prefix, name) {
 	writeFileSync(file, await saveSun4cZip(pm.m, name, diskShas()));
 	pm.fbs.forEach((fb, i) => writeCardPng(join(out, `${prefix}${name}.s${i + 1}.png`), fb));
 	log(`saved ${file}`);
+	return file;
 }
 const save = (name) => saveOf(primary, "", name);
 
@@ -314,16 +334,22 @@ for (const [i, peer] of peerSpecs.entries()) {
 const drivers = [{ name: "m0", player, feed: ttya.feed }, ...peers.filter((p) => p.player).map((p) => ({ name: p.name, player: p.player, feed: p.ttya.feed }))];
 
 function liveDone(status) {
-	writeFileSync(`${liveJob.file}.out`, `${status}\n${liveJob.lines.join("\n")}\n${ttya.text.slice(liveJob.from)}`);
-	rmSync(liveJob.file, { force: true });
+	if (liveJob.resolve) liveJob.resolve({ ok: status === "done", ...(status === "done" ? {} : { error: status.replace(/^failed /, "") }), log: liveJob.lines });
+	else {
+		writeFileSync(`${liveJob.file}.out`, `${status}\n${liveJob.lines.join("\n")}\n${ttya.text.slice(liveJob.from)}`);
+		rmSync(liveJob.file, { force: true });
+	}
 	liveJob = null;
 }
+/** Steps from the link, played in turn with the live directory's files, before them. */
+const linkJobs = [];
 async function liveNext() {
-	const name = readdirSync(liveDir).filter((f) => f.endsWith(".yml")).sort()[0];
-	if (!name) return;
-	const file = join(liveDir, name);
+	const job = linkJobs.shift();
+	const name = job ? null : readdirSync(liveDir).filter((f) => f.endsWith(".yml")).sort()[0];
+	if (!job && !name) return;
+	const file = job ? null : join(liveDir, name);
 	try {
-		const y = parse(readFileSync(file, "utf8"));
+		const y = job ? job.steps : parse(readFileSync(file, "utf8"));
 		const liveOps = expandRecipe({ ...spec, steps: Array.isArray(y) ? y : y.steps }, libraries);
 		for (const png of templatesOf(liveOps)) if (!templates.has(png)) templates.set(png, await decodePng(readFileSync(resolve(here, png))));
 		// `machine: m1` plays them on a peer; its shots are m1-<name>.
@@ -333,12 +359,36 @@ async function liveNext() {
 		const d = drivers.find((d) => d.name === (peer?.name ?? "m0"));
 		if (d) d.player = player;
 		else drivers.push({ name: peer.name, player, feed: peer.ttya.feed });
-		liveJob = { file, from: ttya.text.length, lines: [] };
-		log(`live ${name}`);
+		liveJob = { file, from: ttya.text.length, lines: [], resolve: job?.resolve };
+		log(job ? `link play` : `live ${name}`);
 	} catch (e) {
-		writeFileSync(`${file}.out`, `failed ${e.message}\n`);
-		rmSync(file, { force: true });
+		if (job) job.resolve({ ok: false, error: e.message, log: [] });
+		else {
+			writeFileSync(`${file}.out`, `failed ${e.message}\n`);
+			rmSync(file, { force: true });
+		}
 	}
+}
+
+// The machine link: m0 and its peers, each with its own console and boot disk.
+if (live) {
+	const runOf = (pm, con, prefix) => ({
+		m: pm.m,
+		con,
+		bootDisk: pm.bootDisk,
+		screens: pm.fbs.length,
+		seconds: () => pm.m.cpu.cycles / SECOND,
+		shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
+		save: (name) => saveOf(pm, prefix, name),
+		play: (steps) =>
+			new Promise((resolve) => {
+				const list = Array.isArray(steps) ? steps : steps?.steps;
+				if (!Array.isArray(list)) return resolve({ ok: false, error: "steps are a list", log: [] });
+				linkJobs.push({ steps: { ...(prefix ? { machine: prefix.slice(0, -1) } : {}), steps: list }, resolve });
+			}),
+	});
+	const host = new LinkHost([sunLinkMachine("m0", runOf(primary, ttya, "")), ...peers.map((p) => sunLinkMachine(p.name, runOf(p, p.ttya, `${p.name}-`)))]);
+	serveLink(join(out, "link.sock"), host, log);
 }
 
 const wall0 = performance.now();
@@ -395,9 +445,10 @@ for (;;) {
 			p.m.run(slice);
 			listen(p);
 		}
+		ttya.feed();
+		for (const p of peers) p.ttya.feed();
 		for (const d of drivers) {
 			if (d.player.state !== "playing") continue;
-			d.feed();
 			d.player.poll();
 			if (d.player.pending) await d.player.pending;
 			if (d.player.state === "failed" && live && d.player === player) {

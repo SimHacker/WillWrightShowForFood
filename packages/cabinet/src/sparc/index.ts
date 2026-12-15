@@ -4,7 +4,24 @@
 export { Sun4c, SS1, SS2, PTE_VALID, PTE_WRITE, PTE_SYSTEM, PTE_NOCACHE, PTE_ACCESSED, PTE_MODIFIED, type Sun4cModel, type Sun4cOptions } from "./sun4c.js";
 export { disasm } from "./disasm.js";
 export { Symbols, aoutSymbols, aoutSymbolsRead, type Symbol } from "./symbols.js";
-export { sunosProcs, sunosStats, type SunosProc, type SunosStats, type Vm } from "./sunos.js";
+export {
+	devNames,
+	sunosFiles,
+	sunosNames,
+	sunosPath,
+	sunosProcs,
+	sunosQueued,
+	sunosSocket,
+	sunosStats,
+	ttyName,
+	type DevDir,
+	type SunosFile,
+	type SunosNames,
+	type SunosProc,
+	type SunosSocket,
+	type SunosStats,
+	type Vm,
+} from "./sunos.js";
 export { ScsiDisk, MemoryBlocks, type BlockDevice } from "./scsi.js";
 export { Bwtwo, BW2_WIDTH, BW2_HEIGHT, BW2_STRIDE } from "./bwtwo.js";
 export { Cgthree, CG3_WIDTH, CG3_HEIGHT } from "./cgthree.js";
