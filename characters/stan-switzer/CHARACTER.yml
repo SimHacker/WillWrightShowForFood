@@ -1,0 +1,71 @@
+# STAN SWITZER — character card
+# Portrayal: real person, consent not yet asked. See ../../schemas/portrayal-standards.md
+# Every fact here is from his own posts to NeWS-makers and comp.windows.news (1988-1990),
+# archived in PieMenus/NeWS/site-archive/news-makers/, or is marked as Don's account.
+
+id: stan-switzer
+name: "Stan Switzer"
+type: person
+layer: profile
+role: "NeWS hacker at Bellcore · KeySee · FrameMaker's NeWS version at Frame (Don's account)"
+signifier: "⌨️"
+real_being: true
+portrayal:
+  standard: ../../schemas/portrayal-standards.md
+  notes: "Quotes only from his archived posts. The Frame years are Don's account until Stan confirms or corrects them."
+
+representation:
+  public_figure: false
+  consent:
+    state: not_asked
+
+invitation:
+  status: draft
+  channel: unknown  # no current contact found; Don to find one
+  show_seed: repo-shows/david-rosenthal/
+  also_in:
+    - process/live-software-interviews.md  # NeWS sitting with Rosenthal and van Hoff
+  priority: warm_lead
+
+bio:
+  bellcore:
+    years: "1988-1990 in the archive"
+    where: "Bellcore (Bell Communications Research)"
+    source: sources/news-makers-posts.md
+  keysee:
+    date: 1988-09-27
+    what: "Displays the Sun keyboard and, from the first update, simulates it: type with the mouse, with Shift, Meta and Control sticky"
+    why: "\"Ever since I got ahold of Don Hopkins's MouSee I have been toying with writing something that does for the Keyboard what MouSee does for the Mouse.\""
+    v1_1: "1988-10-29: a button to switch cursor-follows-mouse and click-to-type; middle and right buttons map to Control and Shift"
+    file: https://github.com/SimHacker/PieMenus/blob/master/NeWS/keysee.ps
+  lite_and_colors: "LiteWindow patches to allow pretty colors, getcolors, setcolor (23 October 1988)"
+  programs_posted:
+    - "wbounce, RunIt, Kanji font browser (October 1988)"
+    - "Iterated function system fractal generator (October 1988)"
+    - "blankscreen.ps, a NeWS screensaver and lock, and nclock (March 1989)"
+    - "Windows in windows in windows (April 1989)"
+    - "A PostScript Quine (September 1989)"
+    - "A simple graph item (October 1989)"
+    - "NeWS protocol tracer, a socket example (October 1989)"
+    - "UUNET face-file display program (August 1989)"
+  ideas_posted:
+    client_toolkit: "June 1989: server-side code should invoke reusable, modular client-side facilities; 'it is the user that controls the program, not the program controls the user'"
+    double_click: "October 1989: double-click detection in NeWS, waiting for a timeout, a click, or movement beyond a jiggle, with blockinputqueue so no event is missed"
+    tnt: "December 1989: 'Objective-C or PostScript with the object-oriented extensions and a powerful toolkit are pretty good too. Looked at tNt yet?'"
+    sun: "1 March 1990: 'For heaven's sake, put us out of your misery.' Either commit to NeWS or give it up"
+  frame:
+    account: don
+    claim: "Went to Frame and wrote most of FrameMaker's NeWS version on TNT; added full keyboard navigation of the user interface, which TNT 2.0 lacked; showed how to subclass and mix into TNT's classes in PostScript"
+    running_here: "FrameMaker 2.1.1 for NeWS runs on the cabinet's SPARCstation under OpenWindows 3"
+    confirm_with: stan-switzer
+
+why_the_show_cares:
+  - "KeySee is the on-screen keyboard and sticky-modifier adaptor the Machine Room needs for phones, touchpads and Mac keyboards, written in NeWS in 1988"
+  - "FrameMaker for NeWS, the biggest commercial TNT program, running live, with the person who wrote it"
+  - "A NeWS sitting with David Rosenthal and Arthur van Hoff"
+
+connections:
+  don_hopkins: "MouSee begat KeySee; both on NeWS-makers, which Don ran"
+  david_rosenthal: "NeWS architect; the NeWS sitting"
+  arthur_van_hoff: "TNT-era NeWS; HyperLook"
+  mike_gallaher: "NeMACS, keyboard-driven editing on NeWS"

@@ -31,7 +31,7 @@ guests:  # state 2026-12-15
     machine: sparc
     runs: true
     missing: [news_display_per_person_over_room]
-  - who: [david-rosenthal, stan-switzer, arthur-van-hoff]  # stan-switzer: no room yet
+  - who: [david-rosenthal, stan-switzer, arthur-van-hoff]  # stan-switzer: KeySee is also the on-screen keyboard adaptor
     software: [NeWS 1.1, PSIBER, TNT, FrameMaker 2.1.1 NeWS, HyperLook 1.5, GoodNeWS 1.2, HyperNeWS 1.4, PdB 2.1.1]
     machine: sparc
     runs: partial  # GoodNeWS installed, does not run; HyperNeWS + PdB not tried

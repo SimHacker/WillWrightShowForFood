@@ -52,15 +52,21 @@ any order; the answers collect on one page. The three I'd most like to ask you:
 - The molly houses had their Marrying Rooms; Sims players built underground houses. What do hidden
   rooms in a dollhouse have in common with the ones you found in the trial records?
 
-On Erasmus: I've put your 2000 exchange with Chris Crawford on your page, from his own site. Of the
-four points he conceded, one has left his essay since. I'd welcome your corrections to how I've
-told it.
+And whenever you like, Erasmus himself: the letters to Servatius you put in *My Dear Boy*. Your
+page has a short section on them.
+
+Beyond the Sims shows, the larger argument here is about who keeps queer players' stories. Soul City
+is a plan to keep characters and their histories in open files players own, where no publisher can
+take them down. A historian who has kept primary sources online for thirty years would see things in
+it we don't.
 
 **Your links:**
 
 - **Your page:** https://github.com/SimHacker/WillWrightShowForFood/tree/main/characters/rictor-norton/
 - **Hooks:** https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/rictor-norton/ideas.md
-- **The Erasmus exchange:** https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/rictor-norton/sources/erasmus-crawford-exchange.md
+- **Your seat on the panel:** https://github.com/SimHacker/WillWrightShowForFood/blob/main/repo-shows/did-the-sims-make-you-gay/questions.md#seat-rictor-norton
+- **Soul City:** https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md
+- **More rooms you might like:** https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/rictor-norton/README.md#rooms-you-might-like
 - **The Sims record:** https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/patrick-j-barrett-iii/same-sex-relationships-the-record.md
 
 **Next step:** if this sounds interesting, reply with "yes", "later" or "no". All three are fine.

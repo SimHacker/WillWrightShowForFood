@@ -40,7 +40,7 @@ From his [biography](https://rictornorton.co.uk/biogrn.htm) and the
 | 1997 | *The Myth of the Modern Homosexual*, a critique of social constructionism |
 | 1998 | *My Dear Boy: Gay Love Letters through the Centuries* |
 | 1999–2000 | *Mistress of Udolpho: The Life of Ann Radcliffe*; *Gothic Readings* |
-| 2000 | Correspondence with Chris Crawford about Erasmus ([below](#erasmus-and-chris-crawford-2000)) |
+| 2000 | Public correspondence on Erasmus and his letters to Servatius ([below](#erasmus)) |
 | 2005 | Civil partnership with his partner of nearly thirty years |
 | 2006 | Spoke at the launch of Britain's LGBT History Month |
 
@@ -75,27 +75,66 @@ trial records, letters and newspapers, and he has written about each theme the s
 4. **The patch-out.** In 1996 Maxis patched Jacques Servin's kissing himbos out of SimCopter and
    fired him. In 1977 a court fined *Gay News* for a poem. Rictor's 1974 essay "Ganymede Raped:
    Gay Literature — Critic as Censor" is about how gay content gets removed and explained away.
-5. **Corrections that don't land.** See the Erasmus exchange below.
+5. **Corrections that don't land.** The New Yorker's "accident" story has been retold for a decade
+   after the design documents were published. A repo keeps the claim and its correction in one
+   history, as his sourcebooks keep the trial records beside what was later written about them.
+6. **Community as archive.** Sims players kept their own history: family albums, saved
+   neighborhoods, the Exchange. His site has kept gay history online since the 1990s.
+   [Soul City](../don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md) is the
+   plan to keep the players' stories where no owner can take them down.
 
 ---
 
-## Erasmus and Chris Crawford (2000)
+## Erasmus
 
-In April 2000 the game designer Chris Crawford emailed the owners of websites that listed Erasmus
-among historical gay men, citing his essay
-[*Erasmus Was Not Gay*](https://www.erasmatazz.com/library/erasmus-the-hero/erasmus-was-not-gay/).
-Rictor answered, and Crawford published the whole correspondence on his site. Over two letters
-Crawford conceded four points and promised to change his site twice: "I will remove the reference
-from my website" and "I shall correct my web page."
+*My Dear Boy* (1998) includes Erasmus's letters to his friend Servatius, written when both were
+young canons at the monastery of Steyn. The claim that Erasmus loved men runs back at least to
+Havelock Ellis's *Sexual Inversion* (1897) and Xavier Mayne's *The Intersexes* (1908), and Brian
+Cummings takes it up in ["Gay Erasmus"](https://www.cambridge.org/core/journals/renaissance-quarterly/article/gay-erasmus/3C04DED0CB9A256421CE1D7B6831576F)
+(*Renaissance Quarterly*). The arguments against usually rest on the letters' literary
+conventions, and Rictor has answered those point by point. What the letters say, and how a
+historian reads love in a culture with no word for it, would make a conversation of its own.
 
-Checked on 2026-12-15, one of the four concessions reached the essay. It still names a 1933
-biography as the first claim that Erasmus was gay, though Rictor pointed to Havelock Ellis (1897)
-and Xavier Mayne (1908). It still argues from the Julius II epigram ("Scratch one argument",
-Crawford wrote) and from Erasmus's literary criteria for love ("my argument collapses"). The essay
-was edited in 2012 and calls the exchange "a lively and quite interesting discussion of the finer
-points".
+Background: [his 2000 correspondence on the evidence](sources/erasmus-crawford-exchange.md) ·
+[*My Dear Boy*: contents](https://rictornorton.co.uk/dearboy.htm) ·
+[*The Myth of the Modern Homosexual*: essentialism](https://rictornorton.co.uk/social03.htm)
 
-Quotes, dates and links: [`sources/erasmus-crawford-exchange.md`](sources/erasmus-crawford-exchange.md).
+---
+
+## Rooms you might like
+
+The Sims material here is one part of a larger argument about who gets to tell, keep and own
+queer stories in games. Places to wander:
+
+- **[Soul City and Soul Saver](../don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md):**
+  when publishers and censorship markets can take representation back, keep the characters and
+  their stories in open files players own. Don calls it an underground railroad for player souls.
+  The platform: [Soul City catalog](../../catalogs/soul-city/README.md).
+- **[How Inclusivity Saved The Sims](../don-hopkins/sources/qgcon-inclusivity-paper/README.md):**
+  Don's QGCon paper, and the [panel show](../../repo-shows/how-inclusivity-saved-the-sims/README.md).
+- **[Objects that argue](../don-hopkins/sources/qgcon-inclusivity-paper/objects-that-argue.md):**
+  the SimProv Wedding Playset's marriage contract never checked gender, and issued same-sex
+  marriage licenses in a mass-market American product about two years before any American
+  jurisdiction did. [How deep the paperwork went](../../catalogs/simprov/wedding-playset-depth.md).
+- **[Reading the prototype](../don-hopkins/sources/qgcon-inclusivity-paper/reading-the-prototype.md):**
+  Don's own account of calling the 1998 kiss-slap rule homophobic, and why his worry then was
+  suicide.
+- **[Which model?](../../repo-shows/did-the-sims-make-you-gay/which-model.md):** essentialism,
+  emergence, and the best orientation model for a game meant to be a safe place to try things.
+  [Your seat on the panel](../../repo-shows/did-the-sims-make-you-gay/questions.md#seat-rictor-norton).
+- **The community's own archive:** [the Sims Exchange](../will-wright/sources/2004-01-12-sims-exchange/README.md),
+  where players published family albums and stories, and the
+  [Sims 1 community today](../../catalogs/sims1-community-landscape.md).
+- **[Queer identity formation in The Sims](https://github.com/SimHacker/moollm/blob/main/designs/sims/sims-queer-identity-formation.md):**
+  Alexander Avila's essay and the players who answered it.
+- **Representation, with its subjects:** [portrayal standards and subject rights](../../schemas/portrayal-standards.md#subject-rights)
+  (every person portrayed here can correct or remove their page),
+  [representation ethics](https://github.com/SimHacker/moollm/tree/main/skills/representation-ethics),
+  and [no-ai-gloss](https://github.com/SimHacker/moollm/tree/main/skills/no-ai-gloss), the rule
+  that calls homophobia homophobia rather than "controversy".
+- **People:** [Patrick Barrett](../patrick-j-barrett-iii/), [Alexander Avila](../alexander-avila/),
+  [Lumpinou](../lumpinou/), [Jacques Servin](../jacques-servin/),
+  [Ian Bogost](../ian-bogost/) on procedural rhetoric.
 
 ---
 
@@ -109,6 +148,10 @@ The full list is in [`ideas.md`](ideas.md). The short version:
   or because it let players answer it themselves?
 - **"Did The Sims make you gay?"** is an essentialist-versus-constructionist question in four words.
 - **Molly marriages and Sims weddings:** what people built when the rules wouldn't marry them.
+- **Erasmus and Servatius:** what the letters say, read by someone who has read a great many love
+  letters between men.
+- **Soul City:** the players' stories kept in files they own, and what a historian of
+  suppressed sources would want from it.
 - **Back door and front door:** SimCopter's himbos, the 1977 *Gay News* trial, and what gets patched
   out.
 - **Keeping sources online:** his site since the 1990s, and a git repo that keeps the claim and the
@@ -122,7 +165,7 @@ The full list is in [`ideas.md`](ideas.md). The short version:
 |------|------|
 | [invitation.md](invitation.md) | Follow-up invitation |
 | [ideas.md](ideas.md) | Conversation hooks and show seeds |
-| [sources/erasmus-crawford-exchange.md](sources/erasmus-crawford-exchange.md) | The 2000 exchange and what the essay says now |
+| [sources/erasmus-crawford-exchange.md](sources/erasmus-crawford-exchange.md) | The 2000 correspondence on Erasmus, with the page checked in 2026 |
 | [CHARACTER.yml](CHARACTER.yml) | Machine-readable portrayal |
 | [CARD.yml](CARD.yml) | Abilities for show segments |
 | [GLANCE.yml](GLANCE.yml) | One-screen sniff |

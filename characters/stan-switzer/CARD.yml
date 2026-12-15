@@ -1,0 +1,66 @@
+# CARD — stan-switzer (public portrayal)
+# NOT the person. Schema: ../../schemas/guest-skills-card.yml
+
+room:
+  id: stan-switzer
+  name: "Stan Switzer"
+  type: [invitation, guest, portrayal]
+
+meta:
+  schema: ../../schemas/guest-skills-card.yml
+  governed_by: ../../schemas/portrayal-standards.md
+
+card:
+  name: "Stan Switzer"
+  title: "KeySee — the keyboard you can see, and type on with a mouse"
+  rarity: rare
+  signifier: "⌨️"
+  flavor: "\"One good hack deserves another.\" (KeySee, comp.windows.news, 27 September 1988)"
+
+status: draft
+priority: warm_lead
+shows: [david-rosenthal]
+
+abilities:
+  - id: KEYSEE
+    name: "KeySee"
+    type: activated
+    mana: "{1}{U}"
+    advertisement:
+      method: keySee
+      signature: "keySee(keyboard) → every key shown as it goes down, and typeable with the mouse"
+      score_when:
+        - trigger: input_device_lacks_keys  # phone, touchpad, Mac keyboard on a Sun program
+          weight: 0.9
+    effect: "Shows the keyboard and simulates it: sticky Shift, Meta and Control; middle and right buttons as Control and Shift."
+    verifiable: "PieMenus/NeWS/keysee.ps; NeWS-makers 29 September and 29 October 1988"
+    combos_with: [don-hopkins]
+
+  - id: STICKY-MODIFIERS
+    name: "Sticky Modifiers"
+    type: static
+    effect: "One click down, another up: chords for people who can only press one thing at a time."
+    verifiable: "KeySee update, 29 September 1988"
+
+  - id: NO-MISSED-EVENTS
+    name: "No Missed Events"
+    type: activated
+    mana: "{U}"
+    advertisement:
+      method: doubleClick
+      signature: "doubleClick?() → another click within the delay, ignoring jiggle"
+    effect: "Waits for a timeout, a click or a real move, with the input queue blocked so nothing slips past."
+    verifiable: "NeWS-makers, 25 October 1989"
+
+  - id: USER-CONTROLS-THE-PROGRAM
+    name: "The User Controls the Program"
+    type: static
+    effect: "Server-side code calls reusable client-side facilities; the program never takes over the user."
+    verifiable: "\"Client Toolkit mechanism for NeWS\", NeWS-makers, 8 June 1989"
+
+  - id: TNT-FRAMEMAKER
+    name: "FrameMaker on TNT"
+    type: legendary
+    effect: "Most of FrameMaker's NeWS version, with keyboard navigation TNT 2.0 lacked."
+    verifiable: "Don's account; to confirm with Stan. FrameMaker 2.1.1 for NeWS runs on the cabinet's SPARCstation."
+    combos_with: [arthur-van-hoff, david-rosenthal]

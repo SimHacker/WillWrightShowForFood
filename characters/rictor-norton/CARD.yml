@@ -82,17 +82,33 @@ abilities:
     verifiable: "'Ganymede Raped: Gay Literature — Critic as Censor' (Gay Sunshine, 1974); 'A History of Homophobia' (Gay News, 1975–76)"
     combos_with: [jacques-servin]
 
-  - id: HOLD-THE-CONCESSION
-    name: "Hold the Concession"
-    type: triggered
+  - id: READ-THE-LETTERS
+    name: "Read the Letters"
+    type: activated
+    mana: "{1}{W}"
+    conditions:
+      - topic: [erasmus, love_letters, historical_identity]
     advertisement:
-      method: checkCorrection
-      signature: "checkCorrection(publication) → which conceded points still stand in print"
+      method: readTheLetters
+      signature: "readTheLetters(correspondence) → what love between men looks like in the words of an era without the word"
       score_when:
-        - trigger: correction_promised_not_made
+        - trigger: historical_figure_sexuality_disputed
+          weight: 0.8
+    effect: "Erasmus's letters to Servatius, from My Dear Boy; the claim from Ellis (1897) and Mayne (1908) to Cummings's 'Gay Erasmus'."
+    verifiable: "My Dear Boy (1998); rictornorton.co.uk/dearboy.htm; sources/erasmus-crawford-exchange.md (his 2000 correspondence)"
+
+  - id: KEEP-THE-ARCHIVE
+    name: "Keep the Archive"
+    type: static
+    advertisement:
+      method: keepTheSources
+      signature: "keepTheSources(community) → what to save so the history can be written later"
+      score_when:
+        - trigger: topic_is_soul_city_or_community_archive
           weight: 0.75
-    effect: "The 2000 Erasmus exchange: four points conceded by Chris Crawford, one removed from the essay."
-    verifiable: "sources/erasmus-crawford-exchange.md (quotes from Crawford's own site)"
+    effect: "Thirty years of online sourcebooks, beside Soul City and the Sims Exchange: keeping queer players' stories where no owner can remove them."
+    verifiable: "rictornorton.co.uk/eighteen/; ../don-hopkins/sources/qgcon-inclusivity-paper/soul-city-soul-saver-thesis.md"
+    combos_with: [don-hopkins]
 
 invoke_rules:
   consent: not_asked
@@ -101,4 +117,4 @@ invoke_rules:
 see_also:
   - { path: CHARACTER.yml, why: "Bio girder — invitation status" }
   - { path: invitation.md, why: "Public invitation document" }
-  - { path: sources/erasmus-crawford-exchange.md, why: "The Erasmus exchange, checked 2026-12-15" }
+  - { path: sources/erasmus-crawford-exchange.md, why: "The 2000 correspondence on Erasmus" }
