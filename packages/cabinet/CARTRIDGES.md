@@ -287,11 +287,31 @@ stays a choice, shown as a diff. The SPARCstation does this now for its recipes
 steps and saves a snapshot, and `sparc-snap.mjs rebuild` replays every recipe that starts from a
 rebuilt one. The cartridge tree is that, for every machine and every person.
 
-**A recording has to survive a changed parent.** The recipes wait on what the machine shows, not
-on time (`wait: { stable: 3, screen: 2 }`), and type into a window they click first. A raw
-recording from the page, keys and mouse by time, replays exactly only from an identical start.
-So Branch here keeps both: the raw events, and a script made from them with a wait wherever the
-machine took time, which is what replays after the parent changes.
+**A recording is a program.** It is written into the cartridge as YAML, `recordings/<slug>.yml`,
+with the sha1 of the parent snapshot it was applied to. An interpreter runs it against a snapshot
+of a virtual machine and returns the machine, and a snapshot if it saves one. The YAML is code and
+editable data at once: clean enough to read, edit, copy and paste, parameterized, spun into
+loops and woven into conditionals. Doing things on the machine is how the code gets written:
+programming by demonstration, Snap! from the ground up, with blocks as another view of the same
+YAML.
+
+The SPARCstation's recipes ([sparcstation/RECIPES.md](sparcstation/RECIPES.md)) are the first
+version of the language, and run today: `type`, `click`, `point` and `drag`; waits on what the
+machine shows (`wait: { see: png }`, `wait: { stable: S }`, `wait: { console: text }`); `check`;
+`shot`; `save`, which returns a snapshot; `define`, named steps with an argument; and `repeat`,
+with `${n}` the pass. What it needs next:
+
+- **Parameters**: a recording declares its inputs with defaults (a user name, a file, which
+  window system), as a catalog entry's `inputs` do (§7a), so one recording serves many branches.
+- **Conditionals**: `if` on what the machine shows (`see`, `console`, a `check`), and `until`
+  for waiting loops, so a recording copes with a dialog that appears only sometimes.
+- **Recording into this form.** The page turns what a person does into these steps: typed text
+  as `type`, a click as `click` at a place found by a picture of it where one can be cut, and a
+  `wait` on what appeared wherever the machine took time. The raw events, keys and mouse by time,
+  are kept beside it, since only they replay exactly from an identical start; the steps are what
+  replays after the parent changes, and what a person edits.
+- **The other machines.** The same vocabulary over each machine's own devices: the PDP-7's
+  teletype, light pen and switches, the Apple's keyboard and paddles, the PDP-10's terminal.
 
 **People's own.** Anyone signed in with `snapshot:save` branches cartridges of their own, kept in
 their own storage ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)); publishing
@@ -307,7 +327,8 @@ or a device of the cabinet is in
 - who owns a branch of someone else's cartridge, and what changes when the parent's owner
   updates it;
 - import and export: a branch as a zip, as a git directory, as an Internet Archive item;
-- the recording's format, and how much of the raw events a script keeps;
+- how much of the raw events a recording's steps keep, and how a picture to wait for is cut
+  from the screen when it is recorded;
 - branching and merging: two branches of one parent can't merge their memory, so a merge
   combines recordings and replays them.
 

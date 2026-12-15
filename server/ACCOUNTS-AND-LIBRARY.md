@@ -54,7 +54,7 @@ $STORAGE_ROOT/                       (/data/hyperties/storage)
       cartridge.yml                  what it runs, its parents, its start
       FILES.yml                      its files' records
       snapshots/<slug>.zip           its own saved runs; a branch is seeded with one
-      recordings/<slug>.yml          what was done from the parent's start
+      recordings/<slug>.yml          programs of steps, each with the snapshot it ran on (CARTRIDGES.md §3a)
       README.md  picture.png ...     its own files
     disks/<id>/
       disk.yml                       machine, size, what is installed, the disk it was made from
