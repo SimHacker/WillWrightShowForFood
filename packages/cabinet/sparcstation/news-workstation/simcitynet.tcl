@@ -416,26 +416,186 @@ proc InitHeadMenus {win} {
 
 ########################################################################
 # Players who join over the network (VIRTUAL-NETWORK.md): the page writes
-# "join player1:0" on ttyb when a machine comes into the room, a shell
-# reading ttyb leaves /tmp/scn-join/player1:0, and SCNJoins adds that
-# display as a player once its X server lets SimCity in. The machine is
-# pinged first: a player can come into the room before their machine is
-# up, and an X connection to no machine holds SimCity for a minute and a
-# half. A display that never answers is dropped after 60 tries, 5 minutes.
+# "join player1:0" on ttyb when a machine comes into the room, SimCity
+# leaves /tmp/scn-join/player1:0, and SCNJoins adds that display as a
+# player once its X server lets SimCity in. The machine is pinged first:
+# a player can come into the room before their machine is up, and an X
+# connection to no machine holds SimCity for a minute and a half. A
+# display that never answers is dropped after 60 tries, 5 minutes.
 #
 # The page writes each player's name too, "name player1:0 Alice", and
-# ":0" for this machine's own display: the shell leaves the name in
-# /tmp/scn-name/player1:0, and SimCity puts it before what that player
-# says on the Talk line, and in the player list. A display with no name
-# is called by its host, player1.
+# ":0" for this machine's own display: SimCity leaves the name in
+# /tmp/scn-name/player1:0, and puts it before what that player says on
+# the Talk line, and in the player list. A display with no name is
+# called by its host, player1.
+#
+# ttyb is the line to the page (PAGE-AND-GUEST.md). SimCity reads it
+# itself with filehandler, a line at a time, so a line is an event and
+# the game never waits. Each line says what it is:
+#
+#   join DISPLAY          a player to add
+#   name DISPLAY NAME     a player's name
+#   c TEXT                a line typed on SimCity's console: gathered
+#                         until it is a whole Tcl command, then evaluated
+#                         at the top level. What it returns comes back as
+#                         "c LINE" lines, then "c. ok", "c. error", or
+#                         "c. more" while the command is not yet whole.
+#   u- ID TEXT            the page's own interface: part of request ID
+#   u+ ID TEXT            part of request ID, and the end of a line of it
+#   u ID TEXT             the last part: the request is evaluated, and its
+#                         result comes back as "u ID LINE" lines, then
+#                         "u. ID ok" or "u. ID error"
+#
+# The tty keeps 255 characters of a line, so a long request comes in
+# parts. If SimCity cannot open ttyb, a shell reads it as before, for
+# joins and names only.
 
 
 proc SCNListen {} {
-  global SCNListening
-  if {[info exists SCNListening]} return
-  set SCNListening 1
-  catch {exec sh -c {mkdir -p /tmp/scn-join /tmp/scn-name; while read c a r; do case "$c" in join) : > "/tmp/scn-join/$a";; name) echo "$r" > "/tmp/scn-name/$a";; esac; done < /dev/ttyb} > /dev/null 2> /dev/null &}
-  after 3000 SCNJoins
+  global SCNPort SCNListening SCNConsoleText
+  if {[info exists SCNPort]} return
+  catch {exec mkdir -p /tmp/scn-join /tmp/scn-name}
+  if {[info exists SCNListening]} {
+    # The shell an older simcitynet.tcl started on ttyb, in a game running since.
+    # It ignores SIGTERM, as SimCity does, and would take lines meant for SimCity.
+    catch {exec sh -c {kill -9 `ps axww | awk '/scn-join/ && !/awk/ {print $1}'`}}
+  }
+  set SCNConsoleText ""
+  # One file to read and one to write: through one r+ file, stdio writes the
+  # line it last read back out ahead of the answer.
+  if {[catch {
+    set f [open /dev/ttyb r]
+    set out [open /dev/ttyb w]
+    catch {exec sh -c {stty -echo < /dev/ttyb > /dev/ttyb}}
+    catch {exec sh -c {stty 38400 < /dev/ttyb > /dev/ttyb}}
+    filehandler $f r SCNHear
+    set SCNPort $out
+  }]} {
+    catch {exec sh -c {while read c a r; do case "$c" in join) : > "/tmp/scn-join/$a";; name) echo "$r" > "/tmp/scn-name/$a";; esac; done < /dev/ttyb} > /dev/null 2> /dev/null &}
+  }
+  if {![info exists SCNListening]} {
+    set SCNListening 1
+    after 3000 SCNJoins
+  }
+}
+
+
+# A string's first word, and the rest after one space, as a list of two.
+proc SCNWord {s} {
+  set sp [string first " " $s]
+  if {$sp < 0} {
+    return [list $s ""]
+  }
+  return [list [string range $s 0 [expr $sp-1]] [string range $s [expr $sp+1] end]]
+}
+
+
+proc SCNHear {mode f} {
+  global SCNPort
+  if {[gets $f line] < 0} {
+    # filehandler closes the file it reads itself at EOF.
+    catch {close $SCNPort}
+    catch {unset SCNPort}
+    return
+  }
+  set w [SCNWord [string trimright $line [format %c 13]]]
+  set rest [lindex $w 1]
+  case [lindex $w 0] {
+    join {SCNAsked join $rest}
+    name {SCNAsked name $rest}
+    c {SCNConsole $rest}
+    u- {SCNRequest $rest 0 0}
+    u+ {SCNRequest $rest 1 0}
+    u {SCNRequest $rest 0 1}
+  }
+}
+
+
+proc SCNAsked {what rest} {
+  set w [SCNWord $rest]
+  set d [lindex $w 0]
+  if {("$d" == "") || ([string first / $d] >= 0)} return
+  case $what {
+    join {
+      catch {exec touch /tmp/scn-join/$d}
+    }
+    name {
+      catch {
+        set f [open /tmp/scn-name/$d w]
+        puts $f [lindex $w 1]
+        close $f
+      }
+    }
+  }
+}
+
+
+# Lines back to the page, each with its tag.
+proc SCNSend {tag text} {
+  global SCNPort
+  if {![info exists SCNPort]} return
+  foreach line [split $text [format %c 10]] {
+    puts $SCNPort "$tag $line"
+  }
+  flush $SCNPort
+}
+
+
+# Whether text is a whole command. SimCity's Tcl 6 has no info complete, and
+# its list parser fails on the open braces and quotes that want more lines.
+proc SCNComplete {text} {
+  if {![catch {info complete $text} whole]} {
+    return $whole
+  }
+  if {[catch {llength $text} why]} {
+    if {[string match "unmatched open*" $why]} {
+      return 0
+    }
+  }
+  return 1
+}
+
+
+proc SCNConsole {text} {
+  global SCNConsoleText
+  set SCNConsoleText "$SCNConsoleText$text[format %c 10]"
+  if {![SCNComplete $SCNConsoleText]} {
+    SCNSend c. more
+    return
+  }
+  set command $SCNConsoleText
+  set SCNConsoleText ""
+  set code [catch {uplevel #0 $command} result]
+  SCNSend c $result
+  if {$code == 1} {
+    SCNSend c. error
+  } else {
+    SCNSend c. ok
+  }
+}
+
+
+proc SCNRequest {rest newline last} {
+  global SCNRequests
+  set w [SCNWord $rest]
+  set id [lindex $w 0]
+  if {![info exists SCNRequests($id)]} {
+    set SCNRequests($id) ""
+  }
+  set SCNRequests($id) "$SCNRequests($id)[lindex $w 1]"
+  if {$newline} {
+    set SCNRequests($id) "$SCNRequests($id)[format %c 10]"
+  }
+  if {!$last} return
+  set command $SCNRequests($id)
+  unset SCNRequests($id)
+  set code [catch {uplevel #0 $command} result]
+  SCNSend "u $id" $result
+  if {$code == 1} {
+    SCNSend "u. $id" error
+  } else {
+    SCNSend "u. $id" ok
+  }
 }
 
 

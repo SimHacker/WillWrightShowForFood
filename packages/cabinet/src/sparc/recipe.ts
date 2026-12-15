@@ -68,7 +68,7 @@ export interface RecipeSpec {
 export type Wait =
 	| { kind: "for"; seconds: number }
 	| { kind: "until"; seconds: number }
-	| { kind: "console"; text: string }
+	| { kind: "console"; text: string; port: "a" | "b" }
 	| { kind: "see"; png: string; screen: number; at: Point | null; rect: Rect | null; tolerance: number; channel: number; gone: boolean }
 	| { kind: "stable"; seconds: number; screen: number };
 
@@ -157,7 +157,11 @@ function waitOf(arg: unknown, within: number, where: string): Op {
 	const screen = w.screen === undefined ? 1 : numberOf(w.screen, where, "screen");
 	if (w.for !== undefined) return { where, op: "wait", until: { kind: "for", seconds: numberOf(w.for, where, "for") }, within: limit };
 	if (w.until !== undefined) return { where, op: "wait", until: { kind: "until", seconds: numberOf(w.until, where, "until") }, within: limit };
-	if (w.console !== undefined) return { where, op: "wait", until: { kind: "console", text: stringOf(w.console, where, "console") }, within: limit };
+	if (w.console !== undefined) {
+		const port = w.port === undefined ? "a" : w.port;
+		if (port !== "a" && port !== "b") throw new Error(`${where}: port is a or b`);
+		return { where, op: "wait", until: { kind: "console", text: stringOf(w.console, where, "console"), port }, within: limit };
+	}
 	if (w.stable !== undefined) return { where, op: "wait", until: { kind: "stable", seconds: numberOf(w.stable, where, "stable"), screen }, within: limit };
 	const see = w.see ?? w.gone;
 	if (see !== undefined)
@@ -421,8 +425,8 @@ export interface RecipeHost {
 	desktop?: number[];
 	/** The PNGs the waits look for, decoded (`templatesOf`). */
 	templates: Map<string, Picture>;
-	/** What ttya has printed so far. */
-	console?: () => string;
+	/** What ttya, or ttyb, has printed so far. */
+	console?: (port?: "a" | "b") => string;
 	/** Text for ttya's receiver, or ttyb's; {break} is a BREAK. */
 	serial?: (text: string, port: "a" | "b") => void;
 	/** Writes a screen, or every screen with no number, whole or a rectangle of it. */
@@ -468,7 +472,7 @@ export class RecipePlayer {
 	private nextLook = 0;
 	private lastVram = -1;
 	private stableSince = 0;
-	private consoleFrom = 0;
+	private consoleFrom = { a: 0, b: 0 };
 	private pointer: Point | null = null;
 	private keyEvents: [code: number, down: boolean][] = [];
 	private nextKey = 0;
@@ -643,10 +647,10 @@ export class RecipePlayer {
 			return false;
 		}
 		if (w.kind === "console") {
-			const text = this.host.console?.() ?? "";
-			const k = text.indexOf(w.text, this.consoleFrom);
+			const text = this.host.console?.(w.port) ?? "";
+			const k = text.indexOf(w.text, this.consoleFrom[w.port]);
 			if (k >= 0) {
-				this.consoleFrom = k + w.text.length;
+				this.consoleFrom[w.port] = k + w.text.length;
 				return true;
 			}
 		} else if (cycles >= this.nextLook) {
@@ -675,7 +679,7 @@ export class RecipePlayer {
 			}
 		}
 		if (cycles >= this.deadline) {
-			const what = w.kind === "console" ? `"${w.text}" on ttya` : w.kind === "stable" ? `screen ${w.screen} still for ${w.seconds} s` : `${w.gone ? "the end of" : ""} ${w.png} on screen ${w.screen}`;
+			const what = w.kind === "console" ? `"${w.text}" on tty${w.port}` : w.kind === "stable" ? `screen ${w.screen} still for ${w.seconds} s` : `${w.gone ? "the end of" : ""} ${w.png} on screen ${w.screen}`;
 			return this.fail(op, `waited ${op.within} emulated s for ${what.trim()}`);
 		}
 		this.arm(Math.min(this.nextLook, this.deadline));

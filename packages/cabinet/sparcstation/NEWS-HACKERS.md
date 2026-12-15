@@ -278,6 +278,14 @@ so every lite program gets it:
 `Lite.ps.3.0` and `bin/psiber` without a disk change, in 5 s (RECIPES.md, "Files from the
 repo").
 
+To do (Don, 15 December 2026): **a long line back from Spike kills the Deck.** After `stack` in
+the Deck printed `process(0x3fd470, 'Spike', runnable) (don@DonHopkins.com) array{4} 3`, the
+Deck's reader process (unnamed) stopped with `/rangecheck` in `readline`, in the loop
+`psh-socket CanWidth string readline ... writeatcaret`. OpenWindows 3's `readline` gives a
+rangecheck when the line is longer than its string. The Deck took no more input. An error there
+should print in the executive, and the Deck should keep reading: read a long line in pieces, and
+catch errors in the loop.
+
 ### NeMACS on OpenWindows 3 (14 December 2026)
 
 `nemacs README.txt`, or the root pie's NeMACS, runs Emacs as a NeWS client of OpenWindows 3. The

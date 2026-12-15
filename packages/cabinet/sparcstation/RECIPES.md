@@ -137,7 +137,7 @@ the other screen is still there in the rest, and nothing draws on it.
 | `serial: text` | Sends text to ttya, the serial console. `{break}` is a BREAK. `serial: { text, port: b }` sends it to ttyb. |
 | `wait: S` | Waits S emulated seconds. |
 | `at: S` | Waits until S emulated seconds since power on. |
-| `wait: { console: text }` | Waits until ttya prints the text (after what the last such wait found). |
+| `wait: { console: text }` | Waits until ttya prints the text (after what the last such wait found). `port: b` waits on ttyb, whose lines the run logs as `ttyb: ...`. |
 | `wait: { see: png }` | Waits until the picture is on the screen: `screen` (1), anywhere, or only `in: [x, y, w, h]`, or exactly `at: [x, y]`. Transparent pixels are not compared; `tolerance` (a fraction of pixels) and `channel` (how far a color may be) make it fuzzy, as in the screen angels' looks. Where it was found is `found`, its centre. |
 | `wait: { gone: png }` | Waits until the picture is no longer there. |
 | `wait: { stable: S }` | Waits until the screen has not changed for S seconds. |

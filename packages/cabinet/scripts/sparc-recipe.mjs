@@ -155,14 +155,25 @@ const mouse = primary.mouse;
 const sw = new Switch();
 sw.attach(primary.net, sw.nextAddress());
 
-/** A machine's console on ttya: what it printed, and the bytes a recipe's serial steps send it, on ttya or ttyb. */
+/** A machine's serial ports: what it printed on ttya (`text`) and ttyb (`textB`), and the bytes a recipe's serial steps send it, on ttya or ttyb. */
 function consoleOn(mm, echo) {
-	const c = { text: "", queues: { a: [], b: [] } };
+	const c = { text: "", textB: "", queues: { a: [], b: [] } };
 	mm.scc1.a.port = {
 		tx(b) {
 			const ch = String.fromCharCode(b & 0x7f);
 			c.text += ch;
 			if (echo) process.stdout.write(ch);
+		},
+	};
+	let lineB = "";
+	mm.scc1.b.port = {
+		tx(b) {
+			const ch = String.fromCharCode(b & 0x7f);
+			c.textB += ch;
+			if (ch === "\n") {
+				log(`ttyb: ${lineB.replace(/\r$/, "")}`);
+				lineB = "";
+			} else lineB += ch;
 		},
 	};
 	c.send = (text, port = "a") => {
@@ -250,7 +261,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 			screens: pm.fbs,
 			desktop: mc.desktop,
 			templates,
-			console: () => con.text,
+			console: (port) => (port === "b" ? con.textB : con.text),
 			serial: con.send,
 			shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
 			save: (name) => saveOf(pm, prefix, name),

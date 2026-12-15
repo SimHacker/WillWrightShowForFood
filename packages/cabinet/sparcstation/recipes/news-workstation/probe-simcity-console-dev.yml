@@ -1,0 +1,44 @@
+recipe: probe-simcity-console-dev
+about: >
+  SimCity's console on ttyb (simcitynet.tcl, PAGE-AND-GUEST.md), with simcitynet.tcl as it is in
+  the repo: the router serves news-workstation/, the Talk line fetches it and sources it into
+  the running SimCity, and then lines on ttyb ask SimCity things on both channels, the console a
+  person types on (c) and the page's own interface (u), and the answers are waited for on ttyb.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+serve: ../../news-workstation
+steps:
+  - home
+  - home
+  - click: { at: [300, 234], screen: 2 }
+    note: the Talk line of SimCity Controls
+  - wait: 2
+  - click: { at: [300, 234], screen: 2 }
+    note: again, as the first motion after a resume can be lost
+  - wait: 2
+  - type: "exec sh -c {/usr/local/bin/fetch simcitynet.tcl /tmp/scn.tcl}{Escape}"
+  - wait: 10
+  - type: "source /tmp/scn.tcl{Escape}"
+    note: SCNListen opens ttyb, stops the older shell reading it, and listens
+  - wait: 10
+  - serial: { text: "c sim Version\n", port: b }
+  - wait: { console: "c. ok", port: b, within: 60 }
+  - serial: { text: "c proc twice {x} {\n", port: b }
+  - wait: { console: "c. more", port: b, within: 30 }
+    note: not a whole command yet
+  - serial: { text: "c   return [expr $x*2]\n", port: b }
+  - wait: { console: "c. more", port: b, within: 30 }
+  - serial: { text: "c }\n", port: b }
+  - wait: { console: "c. ok", port: b, within: 30 }
+  - serial: { text: "u 1 twice 21\n", port: b }
+  - wait: { console: "u 1 42", port: b, within: 30 }
+    note: the interface calls what the console defined
+  - wait: { console: "u. 1 ok", port: b, within: 30 }
+  - serial: { text: "u- 2 sim Fu\nu 2 nds\n", port: b }
+    note: a request in two parts
+  - wait: { console: "u. 2 ok", port: b, within: 30 }
+  - serial: { text: "u 3 no-such-command\n", port: b }
+  - wait: { console: "u. 3 error", port: b, within: 30 }
+  - serial: { text: "c info procs SCN*\n", port: b }
+  - wait: { console: "c. ok", port: b, within: 60 }
+  - shot: console
