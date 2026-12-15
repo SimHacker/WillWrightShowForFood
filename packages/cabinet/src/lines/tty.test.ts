@@ -99,4 +99,12 @@ test("events: keys, lines, what was sent and heard, bells; prompts", () => {
 		{ kind: "line", text: "don" },
 		{ kind: "sent", text: "don\r" },
 	]);
+	machine.write("\r\nPassword: ");
+	assert.equal(tty.prompt()?.secret, true);
+});
+
+test("a KSR-33's password prompt is not secret: its local copy prints every key", () => {
+	const tty = new Ksr33();
+	tty.receive("\r\npassword: ");
+	assert.deepEqual(tty.prompt(), { kind: "password", ask: "the password", secret: false });
 });

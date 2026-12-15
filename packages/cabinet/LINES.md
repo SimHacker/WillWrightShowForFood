@@ -89,7 +89,10 @@ page's port registry, so the link can read and type on it like a SPARCstation's 
 
   A selection on the paper is not kept: it is a moment's gesture, and one brought back would
   be copied by surprise. Across a reload, only the history is kept, per console in local
-  storage, capped like a shell's, never a line typed at a password prompt. The height is
+  storage, capped like a shell's, never a line typed at a prompt the terminal calls secret.
+  That is the terminal's to say: a glass tty's `Password:` is secret, since the far end stops
+  echoing it; a KSR-33's is not, since its local copy prints every key. PDP-7 UNIX's
+  `password: ken` is on the paper for all to read, as it was. The height is
   kept already. The paper itself is the machine's to bring back, from a snapshot, and its
   scroll and edit come with it or not at all.
 

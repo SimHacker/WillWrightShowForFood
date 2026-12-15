@@ -240,6 +240,11 @@ export class Ksr33 extends Tty {
 	override assist(): Assist {
 		return { controls: [{ key: "Ctrl-C", ch: CTRL("C"), does: "the program's own interrupt, if it has one" }], examples: [] };
 	}
+	/** A password asked for here is printed as typed, as on the PDP-7 under UNIX: nothing to hide. */
+	override prompt(): Prompt | null {
+		const p = super.prompt();
+		return p?.secret ? { ...p, secret: false } : p;
+	}
 }
 
 /**
