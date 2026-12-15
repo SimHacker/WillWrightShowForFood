@@ -1,5 +1,5 @@
 import type { Line } from "./line.js";
-import { Paper } from "./paper.js";
+import { Paper, type PaperMark } from "./paper.js";
 
 /**
  * A terminal in the machine room: a paper, a keyboard, and between the keyboard and the line
@@ -43,6 +43,21 @@ export type Assist = {
 	examples: { text: string; does: string }[];
 };
 
+/**
+ * Where the person was, kept with the terminal so whichever console draws it next carries on
+ * (LINES.md): a console comes and goes with its panel or view; the terminal stays.
+ */
+export type TtyView = {
+	/** Following the bottom (null), or scrolled up with this line at the top, numbered since the paper began. */
+	top: number | null;
+	/** The caret in the line being typed (`typing`). */
+	caret: number;
+	/** Lines sent, oldest first. */
+	history: string[];
+	/** An edit of the paper in progress: the draft, where it follows the paper from, and its selection. */
+	edit: { draft: string; mark: PaperMark; from: number; to: number } | null;
+};
+
 /** A prompt the paper ends with, and what it asks for. */
 export type Prompt = { kind: string; ask: string; secret?: boolean };
 
@@ -77,6 +92,7 @@ export class Tty {
 	readonly paper: Paper;
 	/** The line being typed, cooked. */
 	typing = "";
+	view: TtyView = { top: null, caret: 0, history: [], edit: null };
 	private readonly fns = new Set<(e: TtyEvent) => void>();
 	private line: Line | null = null;
 	private unread: (() => void) | null = null;

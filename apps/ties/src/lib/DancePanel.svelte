@@ -172,7 +172,7 @@
 		aria-label={dance.on ? 'Stop the dance' : 'Play the dance'}
 		title={dance.on ? 'Stop the bus dance' : "Play the bus dance: hear the machine work, each part its own instrument"}
 		onpointerdown={(e) => e.preventDefault()}
-		onclick={() => dance.toggle()}>{dance.on ? '⏹️' : '▶️'}{compact ? '💃' : dance.on ? ' Stop' : ' Play'}</button
+		onclick={() => dance.toggle()}>{dance.on ? '⏹️' : '▶️'}{compact ? ' DANCE 💃' : dance.on ? ' Stop' : ' Play'}</button
 	>
 {/snippet}
 

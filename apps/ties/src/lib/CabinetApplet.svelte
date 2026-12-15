@@ -3901,14 +3901,17 @@
 					onclick={onStep}>⏭️</button
 				>
 				<RateSlider rates={RATES} index={rateIndex} onpick={setRate} keys={EMULATOR_KEYS_HELP} />
-				<button
-					type="button"
-					class="chip"
-					class:on={dance.on}
-					aria-pressed={dance.on}
-					title="{dance.on ? 'Stop' : 'Play'} the bus dance: hear the PDP-7, the 340 and the Forth device work, each its own instrument, over a saucer hum that rises with the speed. Its controls are under VM Radio."
-					onclick={() => dance.toggle()}><span aria-hidden="true">{dance.on ? '⏹️' : '▶️'}</span> DANCE</button
-				>
+				{#if embedded}
+					<!-- Embedded, there is no toolbar to hold the dance's button. -->
+					<button
+						type="button"
+						class="chip"
+						class:on={dance.on}
+						aria-pressed={dance.on}
+						title="{dance.on ? 'Stop' : 'Play'} the bus dance: hear the PDP-7, the 340 and the Forth device work, each its own instrument, over a saucer hum that rises with the speed. Its controls are under VM Radio."
+						onclick={() => dance.toggle()}><span aria-hidden="true">{dance.on ? '⏹️' : '▶️'}</span> DANCE <span aria-hidden="true">💃</span></button
+					>
+				{/if}
 				<span class="reset-pull">
 					{#if resetPull >= 0}
 						<span class="reset-track" style:height="{RESET_PULL}px" aria-hidden="true"
