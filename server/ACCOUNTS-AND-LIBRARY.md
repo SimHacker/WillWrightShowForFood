@@ -19,44 +19,118 @@ Markers: **[decided]**, **[proposed]**, **[open]**.
 
 ## The library on the data disk [proposed]
 
-One tree, `/data/library`, beside `/data/releases`. Releases stay code and articles; everything
-people make or curate moves here, so a deploy never touches it and the daily disk snapshot
-covers it.
+`/data/library` holds everything that is content: every catalog, every disk, ROM, snapshot and
+upload. It is the single source of truth, and the disk's daily snapshot backs it up. The app is
+code only (the emulators, their wasm, the site's own pictures and sounds). A deploy never touches
+the library, and adding a cartridge never needs a deploy.
+
+What moves out of the app:
+
+| Now | Moves to |
+|---|---|
+| The four `catalog.yml` under `packages/cabinet`, compiled in by `catalog.js` | `catalogs/` |
+| `packages/cabinet/disks/apple2` (45 MB of disks and ROMs, bundled by Vite), `DISKS.yml`, `APPS.yml` | `apple2/`, `catalogs/apple2/` |
+| `/data/releases/hyperties/packs/{its,tops10,sparc}` | `packs/` |
+| Snapshots saved only in the browser | `users/<id>/snapshots/` |
 
 ```
 /data/library/
-  public/                     read by anyone
-    packs/its/ tops10/ sparc/   the disk packs, moved from /data/releases/hyperties/packs
-    catalogs/<name>/catalog.yml  catalog entries added without a rebuild
+  storages.yml                where content can be served from
+  index.json                  generated: every catalog's entries and every file's record
+  catalogs/                   a git repository on the disk, so catalogs keep their history
+    cabinet/ sparcstation/ its/ tapes/ apple2/
+  packs/its/ tops10/ sparc/   disk packs and their snapshots
+  apple2/                     Apple II disks and ROMs
+  exchange/                   published Soul City uploads
   users/<user-id>/            the owner and admins only
-    snapshots/<cartridge>/<slug>.zip  + <slug>.yml (name, cartridge, made, from)
+    snapshots/<cartridge>/<slug>.zip
+    views/<cartridge>/<slug>.yml  saved view configurations (CARTRIDGES.md §6b)
     exchange/                 Sims save files and albums before they are published
-  exchange/                   published Soul City uploads, read by anyone
 ```
 
-`/data/releases/hyperties/packs` becomes a link to `public/packs`, so every `/packs/` URL in old
-catalogs and bookmarks keeps working.
+Everything is readable by anyone except `users/` and `catalogs/.git`. The daily disk snapshot
+keeps 14 days; the catalogs' git history keeps the rest of their past. The server commits
+each publish. Don edits catalogs in a clone and pushes to a bare repository beside it
+(`catalogs.git`), whose hook checks the push out into `catalogs/` and rewrites `index.json`.
 
-### Serving from more than one place
+`/data/releases/hyperties/packs` becomes a link to `packs/`, so old `/packs/` URLs keep working.
 
-A catalog names files relative to its library root, never by host. The page has a short list of
-roots, each a base URL:
+### Paths, storages and the storage field
+
+**A path is the content's name.** Catalogs, records, snapshots and the database all name a file
+by its path from the library's root: `packs/sparc/newsws/sd0.img`,
+`users/42/snapshots/sparc-newsws/my-desk.zip`. Never a host, never `/data`. A copy of that file
+on any storage sits at the same path under that storage's base, so moving it means copying it
+and changing one field.
+
+**A storage is a base URL**, listed in `storages.yml`:
 
 ```yaml
-roots:
-  library: /library/                                    # Caddy, off /data/library/public
-  artifacts: https://storage.googleapis.com/wwsff-artifacts/   # the bucket microM8 already uses
-  laptop: http://localhost:5199/packs/                  # a dev server
+library: { base: /library/ }                                   # Caddy, off /data/library; always there
+gcs:     { base: https://storage.googleapis.com/wwsff-library/ }
+r2:      { base: https://library.hyperties.org/, enabled: false }   # a later host, for example
 ```
 
-Moving a tree to a bucket, a CDN or another server changes one line. Public files go out through
-Caddy's `file_server`, as articles do, so they still serve when the container is down. Private
-files go through Caddy too, behind `forward_auth` to the container: the container answers yes or
-no for the path and the session, and Caddy sends the bytes.
+**Each file has a record** with its sha1, its size and its `storage`, the places it can be
+fetched from, best first. `library` is the default, and is always kept.
 
-The page builds its catalog from the compiled-in entries **and** from `/library/catalogs/index.json`,
-which the container rewrites when something is published. If the fetch fails, the built-in
-catalog is still there.
+```yaml
+sd0.img:
+  sha1: 3f1c...
+  size: 1073741824
+  storage: [gcs, library]
+```
+
+The records are YAML beside the files, a `FILES.yml` in each directory, written only by the
+server, so the disk stays the truth. `index.json` gathers them for the page.
+
+**Absolute URLs** work in both places:
+
+- A catalog can name a file by URL, for content that is not ours: `snapshot:
+  https://archive.org/download/<item>/<file>`. It is used as it is. A `sha1` beside it, if
+  given, is checked.
+- A record's `storage` list can hold a URL for a copy at another address, such as our own upload
+  to the Internet Archive under its name there: `storage: [library,
+  https://archive.org/download/<item>/sd0.img]`.
+
+**One resolver** turns a reference into a URL, in the page and on the server:
+
+1. An absolute URL is used as it is.
+2. A path's record gives its `storage` list. The first storage that is enabled, plus the path,
+   or the URL listed, is tried. If it fails, the next one is.
+3. A path with no record is on `library`.
+
+Every list ends at `library`, so a bucket that goes away costs speed, not files. The browser's
+disk caches are keyed by path and sha1 already, so a promoted file is not fetched again.
+
+**What every storage and URL must do**: answer with CORS headers for hyperties.org, and support
+HTTP range requests, since the SPARCstation reads its disks by range. An outside URL is checked
+for both before a catalog uses it. The Internet Archive redirects downloads to its data servers,
+so its range and CORS behavior is checked before the first archive.org entry goes in.
+
+**On a laptop** the dev server serves a mirror of the library (or the part being worked on) at
+the same `/library/` base, pulled down by `library-pull.mjs`. Nothing else changes in dev.
+
+### Serving
+
+Public files go out through Caddy's `file_server`, as articles do, so they still serve when the
+container is down. `users/` goes through Caddy too, behind `forward_auth` to the container: the
+container answers yes or no for the path and the session, and Caddy sends the bytes.
+
+The page fetches `/library/index.json` at start and builds its catalog from it. It keeps the
+last good copy in the browser's storage and uses that if the fetch fails.
+
+### Promoting popular files [proposed]
+
+Files live on `/data` until demand says otherwise. Caddy's JSON access log already records each
+request; `library-stats.mjs` adds up requests and bytes by path by day. When a file crosses a
+threshold, `library-promote.mjs <path> <storage>` copies it, checks its sha1 at the destination,
+puts the storage first in its record and rewrites `index.json`. `library-demote.mjs` takes it out
+again. Neither touches the copy on `/data`.
+
+Cloud Storage's internet egress costs about what the VM's does, so a bucket alone takes load off
+the VM without saving money. Cloud CDN in front of it, or a host with no egress charge such as
+Cloudflare R2, saves money. Which one gets used is a line in `storages.yml`.
 
 ## Snapshot round trip [proposed]
 
@@ -64,16 +138,16 @@ catalog is still there.
 now. Signed-in users with `snapshot:save` get one more button, **Keep on server**. It sends the
 zip to `POST /api/library/snapshots`, which checks the role and the quota, writes it under
 `users/<id>/snapshots/`, and lists it in that user's shelf on any browser they sign in from.
-`?snapshot=server:<slug>` loads it. An admin's **Publish** copies it into `public/` and adds a
-catalog entry, which is how a snapshot reaches everyone without a rebuild.
+`?snapshot=server:<slug>` loads it. An admin's **Publish** copies it into `packs/` and adds a
+catalog entry, which is how a snapshot reaches everyone without a deploy.
 
 **From a laptop.** `sparc-recipe.mjs --live`, work with `sparc-live.mjs`, save the machine to a
 zip, then `node scripts/library-upload.mjs <zip> --cartridge sparc-sunos413` with an API key
 from the account page. That replaces `gcloud compute ssh` for anyone who is not an admin.
-`sparc-packs-upload.sh` stays for disks and ROMs.
+An admin's key can upload disks and ROMs too, which retires `sparc-packs-upload.sh`.
 
 Snapshots already name their base disk by sha1, so a personal snapshot carries only what changed,
-8 to 27 MB for the SPARCstation ones in `snaps/news-workstation`. The disks stay in `public/packs`
+8 to 27 MB for the SPARCstation ones in `snaps/news-workstation`. The disks stay in `packs/`
 once.
 
 **Quotas.** Per user, in the database: 1 GB and 200 files to start, raised per person by an admin.
@@ -148,14 +222,18 @@ anyone host, join or rlogin.
 
 1. **Accounts.** Better Auth in the hyperties container, username and password, the roles above,
    the unlisted sign-in page, Don as admin. Caddy routes the door path from the secret.
-2. **The library.** `/data/library` on the disk, packs moved with the old path linked, Caddy
-   serving `public/` and `forward_auth` for `users/`, the catalog index merged into the page's
-   catalog.
-3. **Snapshots to the server.** Keep on server and Publish in the Snapshots panel, quotas,
+2. **The library.** `/data/library` on the disk: the packs moved with the old path linked, the
+   catalogs and Apple II disks moved out of the app, `FILES.yml` records, `storages.yml` with
+   `library` only, `index.json`. The resolver in the page and the server, absolute URLs included;
+   every `/packs/` and Vite-bundled disk URL goes through it. Caddy serving the tree and
+   `forward_auth` for `users/`. The catalogs' git repository. `library-pull.mjs` for laptops.
+3. **Promotion.** `library-stats.mjs` from Caddy's log, `library-promote.mjs` and
+   `library-demote.mjs`, once something is popular enough to need it.
+4. **Snapshots to the server.** Keep on server and Publish in the Snapshots panel, quotas,
    `library-upload.mjs` with API keys.
-4. **More ways in.** GitHub and passkeys, linked to existing users. Groups when there is a second
+5. **More ways in.** GitHub and passkeys, linked to existing users. Groups when there is a second
    circle of people to share with.
-5. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
+6. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
    published to `exchange/` by a moderator, with album pages.
 
 ## Open questions
@@ -163,5 +241,9 @@ anyone host, join or rlogin.
 - **[open]** Better Auth, or extend the hand-rolled tables.
 - **[open]** The door path (Don picks it; it goes in the secret, not here).
 - **[open]** Starting quota.
-- **[open]** Whether published files move to the `wwsff-artifacts` bucket now or stay on the disk
-  until traffic says otherwise.
+- **[decided]** Everything is served from `/data` until measured demand says otherwise; cloud
+  storage is an optional copy of popular files, never the only one.
+- **[open]** Whether the Apple II disks leave the repository once the library serves them, or a
+  copy stays as a seed for a fresh library.
+- **[open]** The promotion threshold, and the first storage to promote to (Cloud Storage with
+  Cloud CDN, or R2).

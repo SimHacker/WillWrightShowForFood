@@ -328,6 +328,32 @@ and typing exactly what the session recorded, and a live user's own input appear
 character's hands. The binding from a real device to a virtual one is the cartridge's, as it is
 today for keys and switches.
 
+## 6b. Making and showing: views [todo, design only]
+
+To design, not to build yet. Starting a cartridge is two steps that are mixed together today.
+
+**Making the stuff.** The cartridge builds everything it has on the page: any number of
+machines and CPUs (a SimCityNet host and its guests, a PDP-7 beside its 340, an Apple II), each
+one's devices and displays, and every panel and component (memory, trace, source, snapshots,
+network). Making a display does not show it. A display with no view costs nothing, as the
+SPARCstation worker already works: a screen is drawn only while it has a canvas.
+
+**Showing the parts.** Then a **view configuration** loads, which says which displays and panels
+are open, where, how big, popped out or not, zoomed and scrolled. A view is data: named, saved,
+and many per cartridge. Switching views changes only what is shown, never what runs.
+
+The catalog's `runs` mixes the two now: `screens: [bwtwo, cgthree, cgthree]` and `desktop` build
+the machine, and `show: [cgthree]` is a view. `show` moves into a `views` list with a default.
+
+**Hot views.** A cartridge offers a menu of named views. Picking one goes there, and ECG blends
+between view configurations ([VIEW-BLENDING.md](../ecg/VIEW-BLENDING.md)), so going to another
+view is a move rather than a jump, and resizing a panel moves the blend toward the views where it
+is that size.
+
+**The window manager.** A display and panel manager more capable than today's outline, popout and
+to-top replaces them, and its saved state is a view. A user's own views go in their library
+directory and published ones in catalogs ([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)).
+
 ## 6. Live coding, saving, and laying eggs
 
 Every edit in the page, of any resource, makes a **working copy**: the cartridge plus a stack

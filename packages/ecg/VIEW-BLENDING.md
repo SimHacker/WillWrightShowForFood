@@ -93,6 +93,9 @@ hand become places on the map, connected to the views they came from.
   applet inside an article, previews.
 - **The cabinet's panels**: the machine, its memory, the source, the scanned listing, the trace, at
   the sizes a person likes for each task.
+- **A cartridge's hot views**: a menu of named view configurations over the machines, displays and
+  panels the cartridge made, blended when you go from one to another
+  ([CARTRIDGES.md](../cabinet/CARTRIDGES.md#6b-making-and-showing-views-todo-design-only)).
 - **The portrait's camera and tours**: blending camera poses and time scales between authored
   viewpoints.
 - **Screen Angel's live views**: windows captured as textures and composed in a space of our own
