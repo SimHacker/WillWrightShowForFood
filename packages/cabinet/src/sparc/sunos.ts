@@ -26,6 +26,10 @@ const P_SSIZE = 92;
 const P_RSSIZE = 96;
 const P_WCHAN = 108;
 const P_PCTCPU = 112;
+const P_PGRP = 66;
+const P_SESSP = 152;
+const S_SID = 0;
+const S_TTYD = 12;
 const SLOAD = 0x1;
 const SSYS = 0x2;
 const FSCALE = 256;
@@ -58,6 +62,12 @@ export interface SunosProc {
 	cpu: number;
 	loaded: boolean;
 	system: boolean;
+	pgrp: number;
+	/** The session's id, and its controlling terminal as a device number (major << 8 | minor), 0 for none. */
+	sid: number;
+	tty: number;
+	/** The u area's address, for the files. */
+	uarea: number;
 }
 
 export interface SunosStats {
@@ -154,6 +164,7 @@ export function sunosProcs(m: Peek, syms: Symbols, limit = 1024): SunosProc[] | 
 		const ssize = r.word(p + P_SSIZE) ?? 0;
 		const wchan = r.word(p + P_WCHAN) ?? 0;
 		const system = !!(flag & SSYS);
+		const sess = r.word(p + P_SESSP) ?? 0;
 		out.push({
 			addr: p,
 			pid,
@@ -171,6 +182,10 @@ export function sunosProcs(m: Peek, syms: Symbols, limit = 1024): SunosProc[] | 
 			cpu: (r.word(p + P_PCTCPU) ?? 0) / FSCALE,
 			loaded: !!(flag & SLOAD),
 			system,
+			pgrp: r.half(p + P_PGRP) ?? 0,
+			sid: sess ? (r.word(sess + S_SID) ?? 0) : 0,
+			tty: sess ? (r.half(sess + S_TTYD) ?? 0) : 0,
+			uarea,
 		});
 		p = r.word(p + P_NXT);
 	}

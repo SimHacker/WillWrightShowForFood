@@ -652,6 +652,72 @@ What goes in the table:
   guarded on its address ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes)), and when Korz
   compiles SPARC code these files become its templates.
 
+### Korz slots on the interpreter [proposed] (Don, 15 December 2026)
+
+> korz naturally supports execution breakpoints and other kinds of watchpoints at an efficient
+> level, but the procedural sparc emulator we already have could also. would be nice if it
+> accepted korz expressions (the json or typescript objects describing slots that we create to
+> add to various korz seas) to plug in, but the emulator understood a particular subset of korz
+> break and watch points and could call them without slowing down measurably, or at least not
+> slowing down when there are not any of them, like korz promises.
+
+The interpreter takes the same slot specs a sea takes (`SlotSpec` in
+[korz.ts](src/korz/korz.ts): `selector`, `guard`, `layer`, `by`, `run`, `doc`) and runs the ones
+whose selector it knows:
+
+| Selector | Guard dimensions | When it runs |
+| --- | --- | --- |
+| `exec` | `pc`, `ctx`, `s` (supervisor) | before the instruction at that address |
+| `read`, `write` | `va` or `pa`, `ctx`, `size` | on a load or store that touches the range |
+| `trap` | `tt`, `g1` | when a trap is taken; `tt` 0x80 with `g1` the call number is a SunOS system call |
+
+The layers mean what they mean in a sea:
+- `observe` watches and lets the instruction run.
+- `patch` replaces it: the slot sets registers and memory and says where execution goes, which
+  is an override as above.
+- A slot can stop the machine with a reason, which `mx` and the page report as a breakpoint.
+
+A slot can also emit an event into the machine's stream, as the watchpoints of
+[KORZ-PRIME.md](KORZ-PRIME.md#12-the-model-at-the-controls-a-cli-overrides-and-a-skill-proposed)
+do.
+
+`run` gets a context: the CPU, the board, the address, the value loaded or stored and its size,
+the trap type, `stop(reason)` and `emit(device, kind, ...args)`. A spec can also be data, with
+no `run`, for the common cases a CLI or a JSON file asks for: `{selector: "exec", guard: {pc:
+0x2290, ctx: 3}, do: "stop"}`, or `do: "emit"` with the event, or `do: "count"`. TypeScript files
+carry the overrides that need code.
+
+**Nothing installed costs nothing.** The run loop's fast path reads instructions only from pages
+held in its fetch cache (`fetchTag`, `fetchBase`), and data only from pages in its data cache.
+Anything else goes through `step()`.
+- **A page with an `exec` slot is never admitted to the fetch cache.** Every instruction on it
+  goes through `step()`, which looks the address up in the slot table. Pages without slots run
+  as now, with no added test.
+- **A page with a `read` or `write` slot is kept out of the data cache** in the same way, and the
+  slow load and store path checks the table.
+- **`trap()` is already off the fast path.** It tests one field, null when no trap slots are
+  installed.
+- **Installing or removing a slot flushes both caches**, so the marks take effect at once.
+- **Compiled blocks don't start on a marked page**, and end before one, as they end at a cache
+  miss.
+
+The cost of a slot is paid only on its own page, by the instructions or accesses on that page.
+
+What it gives:
+- breakpoints and watchpoints for `mx`, the page and an IDE;
+- the system call trace that `mx tap` needs ([LINES.md](LINES.md#mx-the-machine-x-ray-cli));
+- `reshapecanvas` and the other hooks above;
+- the accelerators of item 4.
+
+When Korz compiles SPARC code, the same specs go into its sea unchanged.
+
+**Order of work:**
+1. `exec` with `observe` and `stop`.
+2. `trap`, with the system call trace and the current process found from the kernel.
+3. `read` and `write`.
+4. `patch`.
+5. Data specs from `mx slot add`, and from files beside a disk.
+
 ## Compiling SPARC code (first try built, off)
 
 **Where it is.** [compile.ts](src/sparc/compile.ts) is a first try, one function per block, and
