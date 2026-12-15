@@ -164,11 +164,10 @@ here.
   [muds](news-workstation/bin/muds): `telnet localhost 4201` for TinyMUD, which starts from
   `small.db`, the core of the original TinyMUD universe, and `telnet localhost 7777` for the
   MOO, with LambdaCore (2004; the December 1995 core is beside it). Sources are in `/usr/local/src`.
-  The plan (Don, 15 December 2026): the latest, most playable version of each runs, as NeWS 1.1's
-  programs are brought up on OpenWindows 3, and the first surviving version is kept built and
-  runnable beside it. For LambdaMOO, the latest is 1.9 (2025), which needs a C99 compiler, and
-  the first is 1.7.8p4 (1994). For TinyMUD, the last release is 1.5.5 (1990), and the first
-  surviving one is 1.4.1.
+  These are the best, most playable versions of each that people will recognize (Don, 15
+  December 2026). This machine is a museum of the mid-1980s to 1990s, of old software recovered,
+  not a catalog of recent versions. More versions can come later: the first surviving ones are
+  TinyMUD 1.4.1 and LambdaMOO 1.7.8p4 (1994).
 - **FrameMaker 2.1's passwords** for this machine's host id, worked out by
   [fmpasswd.py](news-workstation/fmpasswd.py) from how `maker2ol` checks them, since Frame gave
   them out by phone.

@@ -149,6 +149,47 @@ their numbers.
 **Other networks** fit the same numbers. Chaosnet's addresses are a subnet and a host, eight
 bits each: a player's subnet and their machine, as MIT's machines had theirs.
 
+## Instance groups: an in-browser cloud [proposed] (Don, 15 December 2026)
+
+A fleet's machines are configured as **instance groups**, as a cloud configures its servers:
+
+- **An instance template** points at a snapshot inside a cartridge (a saved session to start
+  from) and adds parameters to customize it. Templates are selfish objects, as snapshots are
+  ([SAVE-FILES.md](SAVE-FILES.md)): a template inherits from another and overrides what it
+  changes. A template is a level of indirection, and a place to inject values.
+- **An instance group** has a template, a minimum and maximum number of instances, and its own
+  values for the template's parameters. Each instance gets an **instance id**, injected into the
+  parameters, as a recipe's definitions get theirs (`${instance}`): its machine number, its
+  name, its host id, its disk overlay.
+- **A single machine is a group of one.** Nothing is configured one way for one machine and
+  another way for several.
+- **Anyone can turn a group's maximum from 0 to 1, or to n**: one SPARCstation, or one for each
+  player.
+- **An admin interface** lets super users go into edit mode to create, delete and reconfigure
+  groups and templates.
+
+**Networks from templates and modules.** Configuring a network by hand gets complicated, so
+common setups come as preconfigured templates and modules you switch on:
+- add another SPARCstation as a SimCityNet client of the first;
+- connect two fleets over WebRTC;
+- add other people to your own network in a particular role and configuration: a player with
+  their own machine, a viewer, a second operator at your console.
+
+The unlicensed joining machine of
+[PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md#the-machines-id-a-link-that-breaks-the-key)
+is such a template: SimCity's head, with the instance's own host id.
+
+**Remote devices and viewers.** Other people can drive and watch a machine from their own
+browsers, over the room's channels:
+- **Input:** a remote light pen on the PDP-7, and remote mice and keyboards on any machine.
+  Their devices send event streams ([EVENT-STREAMS.md](EVENT-STREAMS.md)) to the machine's
+  devices, as local ones do.
+- **Viewers:** remote screens. The 340's remote views use tiny-titan
+  ([340-WINDOWS.md](340-WINDOWS.md)); other machines use frames
+  ([SCREEN-VIEWS.md](SCREEN-VIEWS.md)).
+- **Roles:** a person's role in the network decides which devices they may drive and which
+  screens they see.
+
 ## Wide open, on purpose (Don, 12 December 2026)
 
 Inside a room, every machine trusts every other, as a 1993 lab did: `+` in `/etc/hosts.equiv`
