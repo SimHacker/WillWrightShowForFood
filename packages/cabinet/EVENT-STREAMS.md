@@ -232,6 +232,43 @@ Any source can be recorded, and any recording can be a source.
    and the angel works on every machine.
 7. The KA10: its switches, teletype and pens, each through a KA10 adaptor.
 
+### The layout being built [in progress] (Don, 15 December 2026)
+
+Don asked for the recording, playback and transformation code to be one set that every
+emulator uses, so the machines and their devices can talk to each other, and for the screen
+angel to do everything expect does and more, on terminals, serial ports and window system apps.
+The layout:
+
+- `src/angel/picture.ts`: picture matching shared by the Apple angel and the SPARC recipes:
+  `mismatch`, `findPicture` and `rectHash`. Written.
+- `src/stream/expect.ts`: `ExpectBuffer` (exact text, glob or regular expression, first
+  pattern in order wins, consumed through the match, captures as `${0}`..`${9}`, `sync` for a
+  transcript) and `Expecter`, which uses promises, for a page. Written.
+- `src/stream/stream.ts`: `Stream`, `StreamEvent`, `Sink`, `Bindings`; `Recorder` (level kinds
+  coalesce at one tick), `StreamPlayer` (poll by ticks, `stop`, `resume`), `streamScript` (the
+  PDP-7 demo runner's generator form), and the transforms `retime`, `shift`, `select`, `rename`,
+  `merge` and `mapEvents`. Written.
+- `src/stream/dialects.ts`: the dialect registry (kinds, arity, levels, `text` expansion), the
+  built-in dialects from the table above, named translators, and a `Patchbay` that connects a
+  source of one dialect to a device of another.
+- `src/stream/machine.ts`: `MachineAdapter`: a clock (`now()` in ticks, `hz`, `wake(t)`),
+  screens (`picture()`, `stamp()`, width), ports by name (`text()`, `send()`), paced `KeyDriver`
+  and `PointerDriver`, devices as sinks, and `shot`, `save`, `say` and `log`.
+- `src/stream/program.ts`: the program expander and player, generic over a `MachineAdapter`,
+  taken from `RecipePlayer` and `expandRecipe` unchanged in what they do. New steps: `expect`
+  on a port with cases (each with its steps), `again` (expect's `exp_continue`), `timeout`;
+  `send` to a port; `event` to a device. The cases compile to linear ops with jumps, so marks
+  and `afterMark` still work. Text in `type`, `send` and `say` fills `${0}`..`${9}` from the
+  last match when it plays.
+- `src/sparc/recipe.ts`: the SPARCstation's adapter (`SunKeys` and `SunPointer` keep the
+  Type 5 and mouse pacing as tuned, screens through `screenPicture` and the frame buffer's
+  hash, ports `a` and `b`) and `RecipePlayer`, a subclass of the program player with the same
+  constructor and members, so `sparc-recipe.mjs`, `sparc-snap.mjs` and the tests are unchanged.
+- `src/session.ts`: version 2 sessions read and written through the stream recorder and player,
+  with `SessionRecorder`, `replaySession` and `isSession` keeping their signatures.
+- Then the Apple angel's states as a program on an Apple adapter, the PDP-7's pens as
+  `type340-pen`, and live sources over a room's data channel through the patchbay.
+
 ## Open questions
 
 - A compact form for long `hand21` recordings: deltas, or binary beside the YAML.
