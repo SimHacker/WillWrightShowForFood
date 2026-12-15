@@ -80,6 +80,10 @@ segments:
     invitation: characters/blake-jennings/invitation.md
     video: https://www.youtube.com/watch?v=zMD44gcSIJw
     outreach: "invited_2026-07-16"
+  which_model:
+    ask: "Not settled for humans; which model is best for a game meant to be a safe, unjudging place to try things? Slap, Don's two numbers, Patrick's behavior-not-property, EA 2022 settings + exploring, Lumpinou's played discovery."
+    with: [characters/rictor-norton/, characters/alexander-avila/, characters/patrick-j-barrett-iii/, characters/lumpinou/]
+    doc: repo-shows/did-the-sims-make-you-gay/which-model.md
   historian_chair:
     ask: "Is the title an essentialist question? Don's 1998 per-sex numbers vs Patrick's preference-from-behavior — which model is essentialist? How to weigh Patrick's memory, the 2014 New Yorker story and the 1998 documents?"
     with: characters/rictor-norton/

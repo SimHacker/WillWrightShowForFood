@@ -21,7 +21,8 @@
    sex." Patrick's build: no orientation property; preference from behavior. The record calls
    Patrick's design the one that "skipped the essentialism". Rictor would say desire comes first.
    Is a per-Sim number innate desire, or a label imposed from outside? Is Patrick's emergent
-   preference construction, or desire discovering itself?
+   preference construction, or desire discovering itself? Segment:
+   [Which model?](../../repo-shows/did-the-sims-make-you-gay/which-model.md)
 3. **"Did The Sims make you gay?"** Avila's title is the essentialism question. The comment corpus
    has both answers: players who say a game let them find out, and counter-testimonies. What would
    *The Myth of the Modern Homosexual* say to the commenters?

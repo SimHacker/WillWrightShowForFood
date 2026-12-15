@@ -32,6 +32,7 @@ is also a serious question about microworlds and identity.
 - **How Patrick programmed it** — romantic tags, preference from behavior, not fixed traits
 - **Avila essay + comments** — [`alexander-avila/`](../../characters/alexander-avila/) invited; 1,700+ testimonies in [MOOLLM comment analysis](https://github.com/SimHacker/moollm/blob/main/designs/sims/sims-queer-identity-formation.md#community-response-comment-analysis)
 - **The Sims audience** — builders, modders, storytellers; LGBTQ+ solidarity as core congregation, not sidebar
+- **Which model?** — [segment](which-model.md): the slap, Don's two numbers, Patrick's behavior-not-property, EA's 2022 settings, Lumpinou's overhaul, and which serves a safe place to try things
 - **The historian's chair** — [`rictor-norton/`](../../characters/rictor-norton/): is "did it make you gay" an essentialist question, and which Sims orientation model is the essentialist one? How a historian weighs memory, press and documents
 - **The prequel** — [`jacques-servin/`](../../characters/jacques-servin/) invited; SimCopter himbo easter egg, the "SimCopter fiasco" Don's Draft 3 cites: back door vs front door
 
