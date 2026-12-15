@@ -259,14 +259,59 @@ The plan:
    (`src/stream/expect.ts`). Its patterns have handlers that turn output into events:
    SimCity's messages, money and disasters, a shell's prompt, a login. The CLI (`--expect`),
    the live run's programs (`expect` with cases), and the page's watchers (above) share it.
-5. **A skill, not an MCP server.** An agent in an editor runs commands and reads stdout, so a
-   CLI with a skill beside it works in every one of them. The skill,
-   `skills/simcitynet/SKILL.md`, comes once the CLI works. It covers starting a live run, one
-   shot commands, the SimCity Tcl worth knowing (`sim`, tools, scenarios, disasters), the
-   shells, and the expect handlers. An MCP server can come later, if a client without a shell
-   needs one.
+5. **A skill first.** An agent in an editor runs commands and reads stdout, so a CLI with a
+   skill beside it works in every one of them. The skill, `skills/simcitynet/SKILL.md`, comes
+   once the CLI works. It covers starting a live run, one shot commands, the SimCity Tcl worth
+   knowing (`sim`, tools, scenarios, disasters), the shells, and the expect handlers.
 6. **The page too.** `SimCityTcl` already speaks the protocol in the browser. A localhost
    helper with a WebSocket to the page would let the same CLI drive a machine in a tab.
+
+### One API, wherever the machine runs
+
+A machine can be in this Node process, in a live run beside it, in a tab on this Mac, or in
+someone else's page in a room. Everything that talks to one uses the same interface,
+`MachineLink`. Where the machine is only decides how the link is carried.
+
+```ts
+interface MachineLink {
+	ports(): string[];                                   // ttya, ttyb, a pty
+	open(port: string): Line;                            // a live line: text in, text out
+	tcl(code: string): Promise<Reply>;                   // SimCity's u protocol
+	shell(cmd: string, port?: string): Promise<Reply>;   // with its exit status
+	play(steps: Step[]): Promise<Reply>;                 // program steps (src/stream/program.ts)
+	expect(port: string, patterns: Pattern[], seconds: number): Promise<Matched | null>;
+	shot(screen?: number): Promise<Uint8Array>;          // a PNG
+	send(device: string, kind: string, ...args: Arg[]): void;  // a device event, in its dialect
+	watch(port: string, handlers: Handler[]): () => void;      // expect handlers on the output
+}
+```
+
+How a link is carried:
+- **In process.** The emulator runs in the same Node process, as `sparc-recipe.mjs` runs it.
+  The link calls the machine adapter (`src/stream/machine.ts`) directly.
+- **Local.** A live run listens on a Unix socket. A CLI on the Mac connects to it.
+- **Tab.** A localhost helper and a WebSocket reach a machine in this Mac's browser.
+- **Room.** A WebRTC data channel reaches a machine in someone's page, through the room server
+  ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)). A Node CLI joins the room as a peer, with
+  `node-datachannel` or `werift` for WebRTC, in a role the room gives it. The role decides
+  which methods it may call: a viewer may `shot`, a player may `send`, only the owner may
+  `shell`. The red team tests that boundary
+  ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#claude-as-the-red-team-proposed-don-15-december-2026)).
+
+Every carrier uses the same messages, JSON with an ID: a request
+`{id, op, ...args}`; partial answers `{id, more: ...}` while it runs (console lines, a shell's
+output); and a last `{id, ok, ...}` or `{id, error}`. Only the framing differs between a
+socket, a WebSocket and a data channel.
+
+Front ends, each a thin layer over `MachineLink`:
+- **CLI**: `scn`, `sparc-sh`, `sparc-live`, each with `--to` naming the machine: `local:DIR`,
+  `tab:NAME`, `room:ROOM/player1`, or none for a machine of its own in process.
+- **MCP server**: one tool for each method (`tcl`, `shell`, `play`, `shot`, `expect`, `send`),
+  for clients without a shell, and for images and streaming the CLI cannot give an agent.
+- **Skill**: says how to use the CLI and the MCP tools, and what SimCity's Tcl and the shells
+  can do.
+- **The page and Snap!**: the same calls, in the browser, on the page's own machine or a
+  room's.
 
 ## Order of work
 
