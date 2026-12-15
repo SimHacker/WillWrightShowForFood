@@ -17,8 +17,8 @@
 // as they can and idle time passes at the wall clock's pace (the board's `idleBudget`): SunOS's
 // idle loop is found, and the worker sleeps through it, so a machine with nothing to do costs
 // almost nothing. With `skip` the idle loop jumps to the next timer instead, and the machine's
-// clock races, except for ten seconds after a key or mouse event, since the window system times
-// key repeat and double clicks by that clock.
+// clock races, except for a second after a key or a mouse button, since the window system times
+// double clicks by that clock (a held key keeps the wall clock's pace anyway, `keysDown`).
 //
 // A start with `snapshot` set, a zip from the work directory, loads that machine instead of booting.
 // `disks` lists each disk with its SCSI target: 3 is the boot disk (sd0), 1 the NeWS
@@ -59,8 +59,12 @@ import { CursorWatch, Pointer } from './sparc-pointer.js';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
-/** How long after a key or mouse event idle time keeps the wall clock's pace, with `skip`. */
-const PACE_AFTER_INPUT_MS = 10_000;
+/**
+ * How long after a key or a mouse button idle time keeps the wall clock's pace, with `skip`: a
+ * double click's second press is timed by the machine's clock. Pointer motion does not count;
+ * the browser's cursor resting on the screen sends it all the time.
+ */
+const PACE_AFTER_INPUT_MS = 1000;
 const FRAME_MS = 16;
 const STATS_MS = 500;
 const WIDTH = 1152;
@@ -489,7 +493,7 @@ function setRate(r) {
 	if (keysDown.size && was > 1 !== r > 1) heldNow();
 }
 
-/** Input from the page: with `skip`, idle time keeps the wall clock's pace for a while. */
+/** A key or a button from the page: with `skip`, idle time keeps the wall clock's pace for a while. */
 function touched() {
 	lastInput = performance.now();
 }
@@ -795,11 +799,9 @@ onmessage = (e) => {
 			kbd.allUp();
 			return;
 		case 'mouse':
-			touched();
 			pointer.moveBy(msg.dx, msg.dy);
 			return;
 		case 'moveTo':
-			touched();
 			pointer.moveTo(msg.x, msg.y);
 			return;
 		case 'button':

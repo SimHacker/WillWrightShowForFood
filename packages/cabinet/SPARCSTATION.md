@@ -912,9 +912,13 @@ Built, in `apps/ties`:
   for the disk is not idle time: while an ESP event is pending the idle loop jumps without
   the budget, so the emulated disk stays instant. On the saved desktop, idle, MAX takes 4% of
   a core of an M4 Max and SKIP 72%; power-on reaches `login:` in under 25 seconds at MAX.
-  SKIP is the old flat out: idle time jumps to the next timer (except for ten seconds after
-  a key or mouse event), so the machine's clock, `sleep` and timed games race, at 460× an SS2
-  and a busy host core with nothing to do.
+  So anything timed by `sleep` (PSIBER's demo, animations, the clock) runs at 1× at MAX, slower
+  than at 10×, where idle time is skipped up to ten times the wall clock. SKIP is the old flat
+  out: idle time jumps to the next timer, so the machine's clock, `sleep` and timed games race,
+  at 460× an SS2 and a busy host core with nothing to do. For a second after a key or a mouse
+  button idle time keeps the wall clock, for double clicks; a held key keeps it anyway
+  (`keysDown`). Pointer motion does not count: the browser's cursor resting on the screen
+  sends it all the time.
 - **The disk** is read by synchronous HTTP range requests in 64 KB chunks. A fetched chunk,
   and the PROM, NVRAM, FCode and snapshot, are appended to a cache in the browser's origin
   private file system, keyed by the file's sha1, and read back on the next visit. Writes made by

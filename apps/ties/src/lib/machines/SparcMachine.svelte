@@ -94,8 +94,8 @@
 			...[0.01, 0.02, 0.05, 0.1, 0.2, 0.5].filter((r) => r < lo * 0.9).map(times),
 			...real,
 			...[2, 3, 5, 10].filter((r) => r > hi * 1.1).map(times),
-			{ rate: Infinity, skip: false, label: 'MAX', title: "As fast as this computer can go while the machine is busy. Idle time passes at the wall clock's pace, so a machine with nothing to do costs this computer almost nothing" },
-			{ rate: Infinity, skip: true, label: 'SKIP', title: 'MAX, with idle time skipped too: the machine jumps to its next timer, so its clock, its sleeps and timed games race, and it keeps a core of this computer busy with nothing to do' }
+			{ rate: Infinity, skip: false, label: 'MAX', title: "As fast as this computer can go while the machine is busy. Idle time passes at the wall clock's pace, so its clock, its sleeps, animations and timed demos run at 1×, and a machine with nothing to do costs this computer almost nothing" },
+			{ rate: Infinity, skip: true, label: 'SKIP', title: 'MAX with idle time skipped: the machine jumps to its next timer, so its clock, its sleeps, animations and timed demos race too, and it keeps a core of this computer busy with nothing to do. A second after a key or a button, idle time keeps the wall clock, for double clicks' }
 		];
 	}
 	const system = $derived(/** @type {keyof typeof SYSTEMS} */ (String(entry.runs?.system ?? 'sunos413')));
