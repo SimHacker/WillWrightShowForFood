@@ -222,8 +222,56 @@ to edit. The probe
 [probe-simcity-console-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-console-dev.yml)
 checks both channels on the emulated machine.
 
+## From the Mac's desktop: ports as sockets, a CLI, and a SimCity skill [proposed] (Don, 15 December 2026)
+
+A language model in an editor (Claude or Copilot in VS Code, Claude Code, Cursor) should be able to talk
+to the running game and to the machine's shells, the way a person at a terminal would.
+
+What there is today:
+- `sparc-recipe.mjs --live` keeps a machine running under Node after its steps.
+- `sparc-live.mjs DIR 'steps'` drops a YAML file of steps into `DIR/live/`, waits for the run
+  to play it, and prints done or failed, the log, and ttya's output since. `--psh` runs
+  PostScript in psh with its output on ttya. It is one shot only, through files, and reaches
+  ttya only.
+- ttyb carries SimCity's protocol (`c` and `u` lines, above) to the page; under Node nothing
+  speaks it yet.
+
+The plan:
+1. **Ports as sockets.** The live run listens on a Unix socket for each serial port,
+   `DIR/ports/ttya` and `DIR/ports/ttyb`, raw bytes both ways, for any number of clients.
+   `nc -U DIR/ports/ttya` is then a terminal on the console from the Mac.
+2. **`scn`, a CLI over ttyb's `u` protocol.**
+   - `scn 'sim Funds'` is one shot: it prints the result lines, and exits 0 on `ok` and 1 on
+     `error`. Each call takes a fresh ID, so several can be in flight.
+   - `scn -f file.tcl` takes a file, and `scn -` takes stdin.
+   - `scn` with no arguments is a Tcl console over `c` lines, with a prompt and `more` for an
+     unfinished command, for a person.
+
+   The state lives in SimCity's interpreter, so the CLI keeps none. An agent needs no
+   persistent process: the procedures and globals it defines are still there on its next call.
+3. **Shells the same way.**
+   - `sparc-sh 'cmd'` runs a command on ttya's shell. The CLI sends the command followed by an
+     echo of a unique end marker and `$?`, and reads up to the marker.
+   - psh works as `sparc-live --psh` does, and csh like sh.
+   - More shells than the two serial ports means telnet or rlogin into the guest over the
+     virtual network, from a TCP client on the Node side of the switch. That comes later.
+4. **Expect handlers that parse the console.** A watcher on a port runs the expect engine
+   (`src/stream/expect.ts`). Its patterns have handlers that turn output into events:
+   SimCity's messages, money and disasters, a shell's prompt, a login. The CLI (`--expect`),
+   the live run's programs (`expect` with cases), and the page's watchers (above) share it.
+5. **A skill, not an MCP server.** An agent in an editor runs commands and reads stdout, so a
+   CLI with a skill beside it works in every one of them. The skill,
+   `skills/simcitynet/SKILL.md`, comes once the CLI works. It covers starting a live run, one
+   shot commands, the SimCity Tcl worth knowing (`sim`, tools, scenarios, disasters), the
+   shells, and the expect handlers. An MCP server can come later, if a client without a shell
+   needs one.
+6. **The page too.** `SimCityTcl` already speaks the protocol in the browser. A localhost
+   helper with a WebSocket to the page would let the same CLI drive a machine in a tab.
+
 ## Order of work
 
+0. Ports as sockets, `scn`, `sparc-sh`, then the simcitynet skill (above), on the shared expect
+   engine once the event-stream refactor ([EVENT-STREAMS.md](EVENT-STREAMS.md)) builds.
 1. The PDP-7 teletype's discipline onto `Ksr33`; event journaling of `TtyEvent`.
 2. `Screen` at the bottom of `Paper`; xterm's scrollback rules; edit mode around a live screen.
 3. Termcap and terminfo parsing and compiling; tested on `dumb`, `tty33` and `vt52`.
