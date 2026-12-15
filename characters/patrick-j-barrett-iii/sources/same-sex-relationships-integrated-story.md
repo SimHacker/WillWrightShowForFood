@@ -24,10 +24,10 @@ This is the story supported by Don's **marked-up PDFs** and the sequence on [don
 | ~1998-10-22 | Patrick hired | Tasked with implementing social interactions |
 | Implementation | Patrick | Implemented same-sex romance **on his own initiative** — romantic tags; preference from **behavior over time**, not a fixed personality enum. **Production database had not yet spec'd Don's reviews** when Patrick started; Will had not yet returned with implementation recommendations |
 | Review | Will | Liked interactions; glad same-sex support was **"back in the game"** (Barrett attestation) |
-| 1999-04 E3 | Demo | Two female Sims **autonomously** kiss during live presentation; positive press |
+| 1999-05-13 E3 | Demo | Two female Sims **autonomously** kiss during live presentation; positive press |
 | 2000-01-31 | Ship | Same-sex relationships from day one |
 | 2014 | Press | Simon Parkin interviews Barrett — [*The New Yorker*](https://www.newyorker.com/tech/annals-of-technology/the-kiss-that-changed-video-games) |
-| 2023– | Don publishes docs | Marked-up design reviews go public; reframes 2014 "accident" narrative |
+| 2019-07 | Don publishes docs | Marked-up design reviews go public ([PC Gamer](https://www.pcgamer.com/unearthed-the-sims-design-docs-show-the-debate-over-same-sex-relationships/), 19 Jul 2019); reframes 2014 "accident" narrative |
 | 2026 | Repo | Standing open invitation to Patrick — **both perspectives already integrated** from past Don + Patrick conversations; anything more he ever wants to add is welcome, in any form |
 
 **Don's sequence (after talking with Patrick):**
