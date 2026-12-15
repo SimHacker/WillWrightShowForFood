@@ -261,7 +261,7 @@ export class LinkHost {
 			case "shot": {
 				const m = this.machine(q.machine);
 				const rect = Array.isArray(q.rect) && q.rect.length === 4 ? (q.rect.map((v) => num(v, "rect")) as [number, number, number, number]) : null;
-				const name = typeof q.name === "string" && /^[\w.-]+$/.test(q.name) ? q.name : `shot-${Date.now().toString(36)}`;
+				const name = typeof q.name === "string" && /^[\w.-]+$/.test(q.name) ? q.name : `shot-${new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15)}`;
 				const where = await this.need(m, "shot")(q.screen == null ? null : num(q.screen, "screen"), rect, name);
 				return { machine: m.name, file: where, url: `machine://${m.name}/shot/${name}.png` };
 			}

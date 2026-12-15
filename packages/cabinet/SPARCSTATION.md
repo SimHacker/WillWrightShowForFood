@@ -1094,7 +1094,11 @@ Built, in `apps/ties`:
     offsets come from the disk's own `<sys/proc.h>`. The command name is `u_comm`, 876 bytes
     into the u area (`<sun4c/pcb.h>` makes the pcb 868 bytes), and `u_procp` has to point back
     at the proc for it to count. A process asleep long enough has its u area swapped out, so
-    its name isn't in memory; `ps` gets that from swap.
+    its name isn't in memory; `ps` gets that from swap. The same reader follows a process's
+    u area to its open files, vnodes, inodes and sockets, names them from the kernel's name
+    cache, and reads the bytes queued in a socket (`sunosFiles`, `sunosSocket`,
+    `sunosQueued`). `mx files` and `mx net` print them
+    ([LINES.md](LINES.md#mx-the-machine-x-ray-cli)).
   - **Memory**: code or words through the MMU, in any context. It follows the PC, shows the
     registers, and goes to branch and call targets when they are clicked.
   - **Virtual memory**: each context's ranges, where their frames are, and their bits.

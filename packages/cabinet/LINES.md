@@ -222,7 +222,7 @@ to edit. The probe
 [probe-simcity-console-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-console-dev.yml)
 checks both channels on the emulated machine.
 
-## From the Mac's desktop: ports as sockets, a CLI, and a SimCity skill [proposed] (Don, 15 December 2026)
+## From the Mac's desktop: ports as sockets, a CLI, and a SimCity skill [partly built] (Don, 15 December 2026)
 
 A language model in an editor (Claude or Copilot in VS Code, Claude Code, Cursor) should be able to talk
 to the running game and to the machine's shells, the way a person at a terminal would.
@@ -357,26 +357,42 @@ stdouts, read and inject data on any of them, super duper expect scripts!"
 Every listing prints as a person reads it, the way `ps` and `netstat` would. With `--json` or
 `--yaml` it prints the same records as data.
 
+Built in [scripts/mx.mjs](scripts/mx.mjs), on [src/link/link.ts](src/link/link.ts), served by
+`sparc-recipe.mjs --live` on `DIR/link.sock`
+([sparc-link.mjs](scripts/sparc-link.mjs)):
+
 | Command | What it does |
 | --- | --- |
-| `mx ls` | The machines this link can reach, and their ports, screens and devices |
-| `mx ps [-a] [NAME\|PID]` | Processes, read from kernel memory ([sunos.ts](src/sparc/sunos.ts)) |
-| `mx stat` | Host name, uptime, load, memory, CPU split, disk transfers (`vmstat`) |
-| `mx files PID` | A process's open files: path or inode, device, socket, terminal, offset |
-| `mx net` | Sockets: protocol, local and foreign address, state, queued bytes (`netstat`) |
-| `mx port NAME` | A serial port as a terminal: what arrives prints, stdin goes to it |
-| `mx port NAME --since MARK` / `--send TEXT` | Read the transcript, or write to the port, once |
+| `mx ls` | The machines this link can reach, their ports and screens, and what each can do |
+| `mx ps [NAME\|PID]` | Processes, read from kernel memory ([sunos.ts](src/sparc/sunos.ts)), with users from the disk's `/etc/passwd` and terminals from its `/dev` |
+| `mx stat` | Host name, uptime, load, memory, CPU split, rates, disk transfers (`vmstat`) |
+| `mx files PID\|NAME` | A process's open files: path, device, socket or terminal, mode, offset |
+| `mx net` | Every socket with the processes holding it: protocol, addresses, state, queued bytes (`netstat`, `fstat`) |
+| `mx queued SOCKET [rcv\|snd]` | The bytes waiting in a socket, read from its mbuf chain |
+| `mx read PORT [--since MARK]`, `mx write PORT TEXT` | A port's transcript and its mark; characters to a port |
+| `mx port PORT [--raw]` | A serial port as a terminal: lines go with Return, or every key with `--raw`; `^]` quits |
+| `mx type TEXT`, `mx click X,Y [--screen N] [--button B]` | Keys and the mouse |
+| `mx shot [SCREEN] [--rect X,Y,W,H]` | A PNG per screen, saved; the file names printed |
+| `mx expect PORT PATTERN… [--re\|--glob] [--timeout S] [--since MARK]` | Waits for the first pattern, as `expect` does; prints which, the match and its groups; exit 1 on timeout |
+| `mx play FILE.yml` | Program steps, with expect cases ([src/stream/program.ts](src/stream/program.ts)) |
+| `mx peek ADDR [COUNT]` | Words of memory through the MMU |
+| `mx save NAME` | A snapshot of the running machine |
+| `mx raw JSON` | One request as JSON, every reply printed |
+
+Proposed:
+
+| Command | What it does |
+| --- | --- |
 | `mx tap PID FD` | What a process reads or writes on one descriptor, from a trace slot |
 | `mx inject PID FD TEXT` | Input to a process's terminal or socket |
-| `mx type TEXT`, `mx click X,Y [SCREEN]`, `mx send DEV KIND ARGS…` | Keys, the mouse, any device event |
-| `mx shot [SCREEN] [--rect …]` | A PNG, saved, and its URL printed |
-| `mx expect PORT PATTERN… [--timeout S]` | Waits for a pattern, as `expect` does; prints the match and captures |
-| `mx play FILE.yml` | Program steps, with expect cases ([src/stream/program.ts](src/stream/program.ts)) |
+| `mx send DEV KIND ARGS…` | Any device event |
 | `mx tcl CODE`, `mx sh CMD` | SimCity's Tcl over ttyb; a shell command with its exit status |
-| `mx peek ADDR [N]`, `mx poke ADDR WORD…` | Memory, through the MMU or physical |
+| `mx poke ADDR WORD…` | Memory, through the MMU or physical |
 | `mx watch ADDR\|SYSCALL…` | A watchpoint slot; prints its events until stopped |
 | `mx slot add FILE`, `mx slot ls`, `mx slot rm BY` | Korz slots under `by: korz-prime/…` |
-| `mx save NAME` | A snapshot of the running machine |
+
+A pattern matches as soon as the text it needs has arrived, as in Tcl's `expect`: `([0-9]+)`
+can match the `4` of `42` before the `2` comes. Say where the match ends, as in `([0-9]+)\r`.
 
 `--to` names the machine, as in the list above: `local:DIR`, `tab:NAME`,
 `room:ROOM/player1`. Joining a room needs a token for a role, given by the room's owner. The
@@ -389,9 +405,26 @@ an array of `struct file` pointers. Each file is one of two kinds:
   hold the bytes queued each way.
 
 Terminals in SunOS 4.1 are STREAMS: a stream head, then `ldterm` and `ttcompat`, then the
-driver. The offsets of these structures come from the disk's own headers, `<sys/user.h>`,
-`<sys/file.h>`, `<sys/socketvar.h>`, `<netinet/in_pcb.h>` and `<sys/stream.h>`, as the
-`struct proc` offsets came from `<sys/proc.h>`.
+driver. Pipes are pairs of AF_UNIX sockets, so `net` shows them with the processes at both
+ends. The offsets come from the disk's own headers, `<sys/user.h>`, `<sys/file.h>`,
+`<sys/vnode.h>`, `<ufs/inode.h>`, `<sys/socketvar.h>`, `<netinet/in_pcb.h>`, `<sys/unpcb.h>`
+and `<sys/dnlc.h>`, as the `struct proc` offsets came from `<sys/proc.h>`.
+
+**Naming a file.** A vnode carries no name. The kernel's name cache (`ncache`, the DNLC) maps a
+directory's vnode and a name to the vnode inside it, so walking it backwards from a file to
+`rootdir` gives the path, crossing each mount from a file system's root vnode (`VROOT`) to the
+directory it covers. When the cache has forgotten a file, the host finds it on the disk: the
+inode's device gives the partition, the disk's `/etc/fstab` gives where it's mounted, and a
+walk of that partition gives the path to the inode.
+
+**What it showed on tumtum** (SunOS 4.1.4, the news-workstation snapshot, 15 December 2026):
+`ps` listed 27 processes; `files 92` found the console's `sh` reading `/etc/rc.local` at
+offset 6223; `files httpd` found `tcp *.80 LISTEN` on descriptor 16 and Apache's logs under
+`/usr/local/apache/logs/`. `mx type` typed a command at the console that wrote `hostname` and
+`expr 6 \* 7` to `/dev/ttya`, and `mx expect ttya` caught `MX-HELLO tumtum 42` there.
+
+A swapped-out process's u area is on the swap partition, not in memory, so `files` can't read
+it yet and `net` misses its sockets. Reading u areas from swap (`sd0b`) closes that gap.
 
 **Reading and injecting, in three ways:**
 1. **Through the device the line is on.** For a serial port, the port itself; for a socket
@@ -411,9 +444,9 @@ driver. The offsets of these structures come from the disk's own headers, `<sys/
 0. The machine link and `mx`:
    - every emulator's consoles as `Tty`s on lines, registered as named ports;
    - `MachineLink` over a Unix socket from the live run, with `mx ls`, `ps`, `stat`, `port`,
-     `type`, `shot` and `expect`, in text, JSON and YAML;
+     `type`, `shot` and `expect`, in text, JSON and YAML **[built]**;
+   - `files` and `net` from the disk's headers **[built]**; u areas from swap;
    - `mx tcl` and `mx sh`, then the skill;
-   - `files` and `net` from the disk's headers;
    - `tap`, `watch` and `slot` once the SPARC has slots at an address;
    - the tab and room carriers, with tokens for roles.
 1. The PDP-7 teletype's discipline onto `Ksr33`; event journaling of `TtyEvent`.
