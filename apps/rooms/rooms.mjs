@@ -7,32 +7,67 @@
 // One process holds its rooms in memory. More than one, in other containers, would share them
 // through Postgres (a rooms table, LISTEN/NOTIFY for signals); not needed for one VM.
 
+import { createHmac } from 'node:crypto';
+
 const NAME = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
 /**
- * @param {{ maxPlayers?: number, maxRooms?: number, burst?: number, perSecond?: number, iceServers?: object[] }} [o]
+ * TURN credentials for coturn's `use-auth-secret`: the username is when they expire, the password
+ * the username signed with the secret both share, so coturn checks them with no list of users.
+ * @param {{ urls: string[], secret: string, ttl?: number }} turn @param {number} now ms
+ */
+export function turnCredentials(turn, now) {
+	const username = `${Math.floor(now / 1000) + (turn.ttl ?? 6 * 3600)}:rooms`;
+	const credential = createHmac('sha1', turn.secret).update(username).digest('base64');
+	return { urls: turn.urls, username, credential };
+}
+
+/**
+ * `turn` adds a TURN server to each welcome's ICE servers, with credentials of its own. A join
+ * shows who is in a room, so joins are limited per address (`joinsPerMinute`), which keeps room
+ * names from being guessed by trying them.
+ * @param {{ maxPlayers?: number, maxRooms?: number, burst?: number, perSecond?: number, joinsPerMinute?: number, iceServers?: object[], turn?: { urls: string[], secret: string, ttl?: number }, now?: () => number }} [o]
  */
 export function createRooms(o = {}) {
 	const maxPlayers = o.maxPlayers ?? 256;
 	const maxRooms = o.maxRooms ?? 1000;
 	const burst = o.burst ?? 200;
 	const perSecond = o.perSecond ?? 50;
-	const iceServers = o.iceServers ?? [{ urls: 'stun:stun.l.google.com:19302' }];
+	const joinsPerMinute = o.joinsPerMinute ?? 30;
+	const now = o.now ?? Date.now;
+	const stun = o.iceServers ?? [{ urls: 'stun:stun.l.google.com:19302' }];
+	const iceServers = () => (o.turn ? [...stun, turnCredentials(o.turn, now())] : stun);
 	/** @type {Map<string, Map<number, { send(m: object): void }>>} */
 	const rooms = new Map();
+	/** Recent joins by address: when each was. @type {Map<string, number[]>} */
+	const joinsBy = new Map();
 	const counts = { joins: 0, signals: 0, refused: 0 };
+
+	/** @param {string} address */
+	function mayJoin(address) {
+		const t = now();
+		const recent = (joinsBy.get(address) ?? []).filter((at) => t - at < 60_000);
+		if (recent.length >= joinsPerMinute) {
+			joinsBy.set(address, recent);
+			return false;
+		}
+		recent.push(t);
+		joinsBy.set(address, recent);
+		if (joinsBy.size > 10_000) for (const [a, ts] of joinsBy) if (ts.every((at) => t - at >= 60_000)) joinsBy.delete(a);
+		return true;
+	}
 
 	/**
 	 * One connection: `send` delivers a message object to it; the returned functions take its
-	 * messages and its close.
-	 * @param {(m: object) => void} send
+	 * messages and its close. `address` is where it comes from, for the join limit.
+	 * @param {(m: object) => void} send @param {string} [address]
 	 */
-	function connection(send) {
+	function connection(send, address = '') {
 		/** @type {string | null} */
 		let room = null;
 		let player = -1;
 		let tokens = burst;
-		let at = Date.now();
+		let at = now();
 		const peer = { send };
 
 		function refuse(why) {
@@ -52,14 +87,15 @@ export function createRooms(o = {}) {
 
 		/** @param {any} m */
 		function message(m) {
-			const now = Date.now();
-			tokens = Math.min(burst, tokens + ((now - at) / 1000) * perSecond);
-			at = now;
+			const t = now();
+			tokens = Math.min(burst, tokens + ((t - at) / 1000) * perSecond);
+			at = t;
 			if (tokens < 1) return refuse('too many messages');
 			tokens--;
 			if (!m || typeof m !== 'object') return refuse('not a message');
 			if (m.type === 'join') {
 				if (typeof m.room !== 'string' || !NAME.test(m.room)) return refuse('a room is named in lower case letters, digits and dashes');
+				if (!mayJoin(address)) return refuse('too many joins from here; wait a minute');
 				leave();
 				let members = rooms.get(m.room);
 				if (!members) {
@@ -77,7 +113,7 @@ export function createRooms(o = {}) {
 				counts.joins++;
 				members.forEach((p) => p.send({ type: 'joined', player }));
 				members.set(player, peer);
-				send({ type: 'welcome', room, player, players: [...members.keys()].sort((a, b) => a - b), iceServers });
+				send({ type: 'welcome', room, player, players: [...members.keys()].sort((a, b) => a - b), iceServers: iceServers() });
 				return;
 			}
 			if (m.type === 'signal') {

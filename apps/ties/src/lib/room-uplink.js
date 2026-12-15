@@ -75,7 +75,9 @@ export function placeOf(me, p, mine, path) {
 /**
  * `fleet` names the switch, its build as well as its name: a tab left open from an older build has
  * a switch of its own, and an uplink keyed by the name alone would wait on its lock for good.
- * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, host?: boolean, onstate?: (s: RoomState) => void }} o
+ * `relay` sends everything through the room server's TURN relay, so the other players never learn
+ * this player's address (nor the relay theirs, beyond what TURN must).
+ * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, host?: boolean, relay?: boolean, onstate?: (s: RoomState) => void }} o
  * @returns {(() => void) & { rename: (name: string) => void }} stops it; `rename` tells the others a new name
  *
  * @typedef {{ room: string, player: number, players: { player: number, name: string, state: string }[], server: string, error: string }} RoomState
@@ -171,7 +173,7 @@ export function startUplink(o) {
 
 	/** @param {number} n @param {boolean} offer */
 	function peer(n, offer) {
-		const pc = new RTCPeerConnection({ iceServers });
+		const pc = new RTCPeerConnection({ iceServers, iceTransportPolicy: o.relay ? 'relay' : 'all' });
 		const dc = pc.createDataChannel('ip', { negotiated: true, id: 0, ordered: false, maxRetransmits: 0 });
 		dc.binaryType = 'arraybuffer';
 		const p = {
@@ -339,6 +341,7 @@ export function startUplink(o) {
 			if (m.type === 'welcome') {
 				st.player = m.player;
 				iceServers = m.iceServers ?? [];
+				if (o.relay && !iceServers.some((s) => s.username)) st.error = 'Relay only was asked for, and this room server has no TURN relay, so no player can be reached.';
 				console.info(`room ${o.room}: this tab is player${m.player}, with ${m.players.length - 1} other${m.players.length === 2 ? '' : 's'} there${m.players.length > 1 ? `: ${m.players.filter((/** @type {number} */ x) => x !== m.player).map((/** @type {number} */ x) => `player${x}`).join(', ')}` : ''}; room server ${server}`);
 				for (const n of m.players) if (n !== m.player) peer(n, true);
 				tell();
@@ -387,10 +390,14 @@ export function playerName(name) {
 	return name.replace(/[^\x20-\x7e]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
 }
 
-/** A room's name: an Amsterdam bridge and four random letters and digits, easy to read aloud and hard to guess. */
+/**
+ * A room's name: an Amsterdam bridge and eight random letters and digits, about 40 bits. A join
+ * shows who is in a room, and the room server lets an address try 30 a minute, so finding a room
+ * by trying names would take one address a hundred thousand years.
+ */
 export function roomName() {
 	const bridges = ['magere-brug', 'blauwbrug', 'hoge-sluis', 'torontobrug'];
 	const a = 'abcdefghjkmnpqrstuvwxyz23456789';
-	const r = crypto.getRandomValues(new Uint8Array(4));
-	return `${bridges[r[0] % bridges.length]}-${[...r].map((b) => a[b % a.length]).join('')}`;
+	const r = crypto.getRandomValues(new Uint32Array(9));
+	return `${bridges[r[0] % bridges.length]}-${[...r.slice(1)].map((b) => a[b % a.length]).join('')}`;
 }

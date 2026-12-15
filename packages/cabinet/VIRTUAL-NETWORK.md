@@ -120,7 +120,7 @@ and a host's own name reach the same machine:
 - **My own machines** are `m`*m* on my own network, whether or not I am in a room, and keep
   their addresses when I join one, leave it, or take another number. Connections inside a fleet
   never break because of the room.
-- **The world's name** is DNS-shaped, `m2.player1.magere-brug-k3x9`, for the page, the server
+- **The world's name** is DNS-shaped, `m2.player1.magere-brug-k3x9q2mp`, for the page, the server
   and links, as for players.
 
 **How a frame goes** depends only on where the destination is, and the guests cannot tell:
@@ -355,6 +355,16 @@ player's number, who else is there and the ICE servers (Google's STUN for now), 
 the offers, answers and candidates between players. No packet of the machines passes through
 it. In development the Vite server runs the same code (`apps/ties/vite.config.js`).
 
+What it lets in ([server/SECURITY.md §6](../../server/SECURITY.md)): pages from hyperties.org
+only, 64 connections from one address, and 30 joins a minute from one address, since a join
+shows who is in a room; with room names of eight random characters after the bridge, that
+makes a room impractical to find by trying names. With `TURN_SECRET` and `TURN_URLS` it adds
+the TURN relay to each welcome, with credentials made for that player that expire after six
+hours; coturn checks them with the same secret and keeps no list of users
+([`deploy/turnserver.conf`](../../apps/rooms/deploy/turnserver.conf), the `turn` service in
+compose, not deployed yet). `relay=1` in a player's link connects that player only through the
+relay, so the others never see their address.
+
 **In the page**, a fleet is a browser's switch, the `SharedWorker` named by `?fleet=` (none by
 default), so one browser can be two players. The room is in the fragment, `#room=<name>`, and
 the page follows it changing. One tab per fleet holds the uplink, by `navigator.locks`
@@ -507,7 +517,7 @@ and the ICE servers in use.
 The guest's address never changes, so a link has nothing to set but the room: the room's server
 gives each player who joins their number, and with it their machines' addresses. A link can ask for a number
 (`n=3`), for a name that should stay put. The room goes in the fragment, not the query
-(`…/simcitynet-x11-join/#room=k3x9q`), so it stays out of the server's logs and a reload keeps it.
+(`…/simcitynet-x11-join/#room=magere-brug-k3x9q2mp`), so it stays out of the server's logs and a reload keeps it.
 
 **The host.** The SimCity page has **Invite players**. It makes a room, joins it as player 0, and
 copies the link to the clipboard. That is all the host does; they keep playing.
@@ -585,8 +595,8 @@ are SimCityNet's design, in
 
 ### Names: a room, a number, a name in the room, a name in the world
 
-- **The room** is named when its host starts it: an Amsterdam bridge and a few random letters
-  (`magere-brug-k3x9`), easy to read aloud and hard to guess.
+- **The room** is named when its host starts it: an Amsterdam bridge and eight random letters and digits
+  (`magere-brug-k3x9q2mp`), easy to read aloud and hard to guess.
 - **The player number** is given by the room's server: the host is 0, and each who joins takes
   the next free one. It is their network's address, `10.0.`*n*`.0`, with their workstation at
   `10.0.`*n*`.10`.
@@ -595,7 +605,7 @@ are SimCityNet's design, in
   short name in DNS means a host in the search domain. SimCity's player list and its "Added a
   player on X11 Display" say `player3:0`.
 - **The name in the world** is DNS-shaped, the most specific part first:
-  `player3.magere-brug-k3x9`, or for one of their machines `m2.player3.magere-brug-k3x9` (see
+  `player3.magere-brug-k3x9q2mp`, or for one of their machines `m2.player3.magere-brug-k3x9q2mp` (see
   *Fleets*). The page, the server, links and logs use it, and nothing in the
   guest has to know it. If guests one day need to reach another room ("bridges between
   worlds", literally a display in one room opened by a SimCity in another), the adapter at
@@ -614,9 +624,9 @@ nothing secret goes in it.
 | Link | Does |
 |------|------|
 | `/simcitynet` | the splash |
-| `/simcitynet#room=magere-brug-k3x9` | join that city as the next player |
-| `…#room=magere-brug-k3x9&view=maps` | join as the city's projector: a screen of maps |
-| `…#room=magere-brug-k3x9&n=3` | ask for player 3, a seat that should keep its name |
+| `/simcitynet#room=magere-brug-k3x9q2mp` | join that city as the next player |
+| `…#room=magere-brug-k3x9q2mp&view=maps` | join as the city's projector: a screen of maps |
+| `…#room=magere-brug-k3x9q2mp&n=3` | ask for player 3, a seat that should keep its name |
 
 Each seat has a key from the server, kept in the tab's `sessionStorage`. A reload in the same
 tab claims the same seat and number again; a copied link takes a new seat.

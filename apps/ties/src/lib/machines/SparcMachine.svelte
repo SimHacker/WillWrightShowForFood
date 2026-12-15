@@ -316,6 +316,7 @@
 			fleet: `${fleet} ${version}`,
 			name: untrack(() => myName),
 			host: sessionStorage.getItem(`room-host:${roomAsked}`) === '1',
+			relay: params.get('relay') === '1',
 			onstate: (s) => (roomState = s)
 		});
 		uplink = u;

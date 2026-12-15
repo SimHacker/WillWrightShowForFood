@@ -134,18 +134,39 @@ services:
 
   rooms:
     # The room server for the cabinet's network: WebRTC signaling at hyperties.org/rooms/ws
-    # (packages/cabinet/VIRTUAL-NETWORK.md). No state and no secrets, so no mounts and no
-    # env_file. Rooms live in its memory; a restart ends them and the pages rejoin.
+    # (packages/cabinet/VIRTUAL-NETWORK.md). No state and no mounts. Rooms live in its memory; a
+    # restart ends them and the pages rejoin. With TURN, TURN_SECRET and TURN_URLS come from the
+    # turn service's env file; without it, players get STUN only.
     build:
       context: ../../rooms
       dockerfile: deploy/Dockerfile
     image: wwsff/rooms:${ROOMS_RELEASE:-latest}
     restart: unless-stopped
+    env_file:
+      - path: ${DATA_ROOT:-/data}/secrets/rooms/turn.env
+        required: false
     environment:
       NODE_ENV: production
       PORT: 3001
+      ROOMS_ORIGINS: https://hyperties.org
+      ROOMS_TRUST_PROXY: '1'
     networks:
       - internal
+
+  turn:
+    # The TURN relay for players whose NATs won't connect directly (apps/rooms/deploy/turnserver.conf).
+    # Not started by a plain `up`: `docker compose --profile turn up -d turn`. It needs
+    # /data/secrets/rooms/turn.env (TURN_SECRET, TURN_EXTERNAL_IP as public/private), the same
+    # TURN_SECRET and TURN_URLS in the rooms service, and 3478 and 49152-49407/udp open in ufw and
+    # the GCP firewall. Host networking: Docker's port mapping copes badly with a relay range.
+    image: coturn/coturn:4.6
+    profiles: [turn]
+    restart: unless-stopped
+    network_mode: host
+    env_file: ${DATA_ROOT:-/data}/secrets/rooms/turn.env
+    volumes:
+      - ../../rooms/deploy/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    entrypoint: ['sh', '-c', 'exec turnserver -c /etc/coturn/turnserver.conf --static-auth-secret="$$TURN_SECRET" --external-ip="$$TURN_EXTERNAL_IP"']
 
   caddy:
     # Shared ingress: TLS for every site on this VM. The official image, unmodified.

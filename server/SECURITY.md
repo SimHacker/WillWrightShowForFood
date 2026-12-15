@@ -103,20 +103,32 @@ and `rsh` across; two computers not yet.
 - **[have]** Inside a room, how far the machines trust each other is the room's setting, from a
   1993 lab with `+` in `hosts.equiv` to campus rules (VIRTUAL-NETWORK.md). That is play, inside
   the guests, and can't touch the host.
-- **[need]** The WebSocket upgrade checks Origin (hyperties.org, and localhost in development),
-  and a cap on connections per address.
-- **[need]** Private rooms by invite: a random code of 128 bits in the link, not a guessable name.
-  Hosting a room needs `rooms:host`; joining needs the link.
-- **[need]** A player sees the others' public addresses in the ICE candidates (browsers already
-  hide local ones behind mDNS names). Rooms with strangers offer relay only
-  (`iceTransportPolicy: 'relay'`), through TURN.
-- **[need]** TURN (coturn) with `use-auth-secret`: credentials made per player that expire; and
-  `denied-peer-ip` for 10/8, 172.16/12, 192.168/16, 127/8 and 169.254/16, so the relay can't be
-  used to reach the VM's network or the cloud metadata server. Bandwidth capped per person.
+- **[have]** The WebSocket upgrade refuses pages from other sites (`ROOMS_ORIGINS`,
+  hyperties.org in compose; any in development) and caps connections per address at 64
+  (`ROOMS_PER_ADDRESS`; a classroom shares one address). Behind Caddy the address is the last
+  of `X-Forwarded-For` (`ROOMS_TRUST_PROXY`). Tested in `apps/rooms/rooms.test.mjs`.
+- **[have]** A room's name is an Amsterdam bridge and eight random letters and digits, about
+  40 bits, still short enough to read aloud. A join shows who is in a room, so the server allows
+  an address 30 joins a minute: finding a room by trying names would take one address about a
+  hundred thousand years. **[need]** Hosting a room needs `rooms:host`, once there are accounts.
+- **[have]** A player sees the others' public addresses in the ICE candidates (browsers already
+  hide local ones behind mDNS names). `relay=1` in a player's link sends that player's traffic
+  only through TURN (`iceTransportPolicy: 'relay'`), so no one learns their address; without a
+  TURN server it says so and connects no one. **[need]** Offer it on the page for rooms with
+  strangers.
+- **[have]** The room server makes TURN credentials per player that expire (coturn's
+  `use-auth-secret`; `TURN_SECRET` and `TURN_URLS`, six hours by default) and hands them out in
+  the welcome. **[need]** Deploy coturn: the `turn` service in compose (a profile, so a plain
+  `up` leaves it alone) with
+  [`apps/rooms/deploy/turnserver.conf`](../apps/rooms/deploy/turnserver.conf), which denies
+  relaying to 10/8, 172.16/12, 192.168/16, 100.64/10, 127/8 and 169.254/16 (the VM's network
+  and the cloud metadata server) and caps bandwidth per person; `/data/secrets/rooms/turn.env`;
+  3478 and 49152–49407/udp open in ufw and the GCP firewall.
 - **[have]** The adapter's services at `.1` answer only what is listed and never route to the
   internet. **[need]** Keep it so: a guest that could reach the internet would be an open SunOS
   4 machine, sendmail and all, on our address.
-- **[need]** No offers, answers or candidates in the logs.
+- **[have]** The room server logs no offers, answers or candidates; it logs nothing per
+  message.
 
 ## 7. Rebuilding on the server
 
