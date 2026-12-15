@@ -20,6 +20,13 @@ Run it: [hyperties.org/machine/unix/](https://hyperties.org/machine/unix/),
 The historical and philosophical architecture: [ARCHITECTURE-AND-LINEAGE.md](ARCHITECTURE-AND-LINEAGE.md).
 Forth, the 340 and co-processors from a teaching angle, and where CAM-6 fits: [TEACHING.md](TEACHING.md).
 
+**Why it is part of the show.** Many of the people Will Wright Show For Food wants to interview
+wrote software that no longer runs. The Machine Room brings it back so the interview can happen
+inside it, live and with several people at the controls: PIXIE with Heinz Lemke, NeWS and NeMACS
+with its authors, Adventure with Don Woods, Scott Adams's adventures, SimCityNet with Will Wright.
+What each guest's software needs is in
+[interviews over running software](../../process/live-software-interviews.md).
+
 ## Where this is going, and why
 
 **Done.** One machine, a PDP-7 emulated in TypeScript and running in the browser: the whole

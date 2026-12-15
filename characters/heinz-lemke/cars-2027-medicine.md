@@ -762,6 +762,10 @@ one system in their workflow that cannot be replaced or changed, with how people
   same verbs, the visible queue, fork and diff. A sketch toward PIXIE III, built only after
   Mario's answers show what the model should contain.
 - The student PIXIE re-implementation, if Roy's group finishes it.
+- The session planned in PIXIE: Heinz and Don drawing the CARS 2027 plans on the emulated PDP-7
+  together, a light pen each, each from home, recorded so any moment can be reopened.
+  A small case of Mario's question about several people working one model. What it needs is in
+  [interviews over running software](../../process/live-software-interviews.md).
 
 ## Rules for this work
 

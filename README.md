@@ -71,8 +71,10 @@ A show is announced ahead of time, usually on Hacker News. Before it, you read t
 you follow along with whatever you like: vim, Emacs, Cursor, a notebook, or paper. AI is optional,
 and people who program by hand are as welcome as anyone.
 
-The guest is the topic, starting from their own work. Questions come in as issues, pull requests,
-and live chat. To get a seat, submit a [TicketPR](process/ticket-pr.yml): a pull request adding
+The guest is the topic, starting from their own work. When that work is software that no longer
+runs, the [Machine Room](packages/cabinet/README.md) recreates it, and the interview happens inside
+it, with the guest driving: [interviews over running software](process/live-software-interviews.md).
+Questions come in as issues, pull requests, and live chat. To get a seat, submit a [TicketPR](process/ticket-pr.yml): a pull request adding
 your questions under `repo-shows/<show>/audience/<your-github-username>/`. It's free. An issue or a
 comment on the announcement works too.
 

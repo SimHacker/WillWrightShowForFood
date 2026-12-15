@@ -32,6 +32,7 @@
 | Read | Girder |
 |------|--------|
 | [repo-show-format.md](repo-show-format.md) | [`repo-show-format.yml`](repo-show-format.yml) |
+| [live-software-interviews.md](live-software-interviews.md) | [`live-software-interviews.yml`](live-software-interviews.yml) |
 | [ticket-pr.md](ticket-pr.md) | [`ticket-pr.yml`](ticket-pr.yml) |
 | [play-along-skills.md](play-along-skills.md) | [`play-along-skills.yml`](play-along-skills.yml) |
 | [guest-participation-ladder.md](guest-participation-ladder.md) | [`guest-participation-ladder.yml`](guest-participation-ladder.yml) |

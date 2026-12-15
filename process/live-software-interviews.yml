@@ -1,0 +1,63 @@
+# LIVE SOFTWARE INTERVIEWS — the guest, the host and the audience inside the guest's running program
+# Read: live-software-interviews.md. The machines: ../packages/cabinet/README.md
+
+meta:
+  id: live-software-interviews
+  status: active
+  decided: 2026-12-15  # Don: the machine room is an essential part of WWSFF, not a side project
+
+principle: |
+  Interview people AND their software. The guest's program runs live, recreated in the Machine
+  Room; everyone in the room sees the same machine and can be handed control; everyone's video sits
+  beside it. While the guests are alive and active.
+
+episode:
+  people: "video + audio per person, same page as the machines"
+  machines: "one or more running machines, one shared state"
+  control: { pdp7: pen_per_person, its: terminal_per_person, sparc: display_per_person }
+  room: ../packages/cabinet/VIRTUAL-NETWORK.md
+  record: "video + input log + snapshots in git; deterministic, so any moment can be resumed and taken over"
+  audience: [../packages/cabinet/SIMCITYNET.md, ../apps/stream-gateway/README.md]
+
+guests:  # state 2026-12-15
+  - who: [heinz-lemke, david-rosenthal]
+    software: PIXIE (1969), SYMELEC 1972 listing
+    machine: pdp7
+    runs: true
+    use: "plan the CARS 2027 HCI session (Berlin, 29 June 2027) in PIXIE; show it there"
+    missing: [pen_interpolation, pens_over_network, load_saved_model, rsp_export, line_printer_copy]  # save already reaches tiny-titan
+  - who: [james-gosling, mike-gallaher, don-hopkins]
+    software: NeMACS (UniPress Emacs 2.20 + emacs.ps)
+    machine: sparc
+    runs: true
+    missing: [news_display_per_person_over_room]
+  - who: [david-rosenthal, stan-switzer, arthur-van-hoff]  # stan-switzer: no room yet
+    software: [NeWS 1.1, PSIBER, TNT, FrameMaker 2.1.1 NeWS, HyperLook 1.5, GoodNeWS 1.2, HyperNeWS 1.4, PdB 2.1.1]
+    machine: sparc
+    runs: partial  # GoodNeWS installed, does not run; HyperNeWS + PdB not tried
+    missing: [goodnews_running, openwindows2_started, shared_news_displays]
+  - who: [scott-adams]
+    software: Adventure International games, SAGA, Questprobe
+    machine: apple2
+    runs: true
+    missing: [trs80, shared_keyboard]
+  - who: [don-woods, lars-brinkhoff]
+    software: Adventure
+    machine: pdp10_its
+    runs: true
+    missing: [terminal_per_person, os_spy, version_1977]
+  - who: [will-wright, don-hopkins]
+    software: Multi Player SimCity for X11 (SimCityNet, 1993)
+    machine: sparc
+    runs: true  # two players over WebRTC on one computer
+    missing: [room_server_deployed, turn, lockstep_micropolis]
+
+shared_work:  # in order
+  - room_server_deployed   # built + tested, not deployed
+  - webrtc_audio_video     # not built
+  - machine_sharing        # host-and-views or lockstep, per machine
+  - handing_over_control
+  - replayable_recording
+  - audience_outside_room
+
+order_proposed: [heinz-pixie, will-simcitynet, woods-and-adams, news-reunion-and-nemacs]

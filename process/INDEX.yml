@@ -50,6 +50,8 @@ show_and_network:
     topic: "Graph of linked shows — PR adds nodes"
   live-repo.yml:
     topic: "Public WWSFF vs Don's private archive — no backfill"
+  live-software-interviews.yml:
+    topic: "Interview people AND their running software in the Machine Room — PIXIE w/ Heinz, NeWS, NeMACS, Adventure, Scott Adams, SimCityNet w/ Will"
   sync-with-donhopkins.yml:
     topic: "Export/sync bundle from Don's private archive"
   email-attachment-curation.yml:
