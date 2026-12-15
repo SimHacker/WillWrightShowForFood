@@ -32,9 +32,25 @@ virtual pointer
 moves through an **arrangement**: where each screen sits beside the others, as in a Mac's
 Displays settings. Pushing off the right edge of one screen enters the next.
 
-- **The arrangement is separate from the page's layout.** Screens may be stacked in the outline,
-  in tabs, in their own browser tabs ([node-window.js](../../apps/ties/src/lib/node-window.js)),
-  or grouped at the top of the emulator. The pointer still moves by the arrangement.
+- **The arrangement is separate from the page's layout.** Don, 15 December 2026: "a workstation
+  will describe the physical position of the screens so it can lay them out and track the cursor
+  across them, even if the user has made non-1:1 layouts [...] so we don't need to leave cursor
+  lock in one div and re-enter it by clicking in another, so we can glide between screens
+  smoothly no matter how they are laid out on the browser document."
+
+  The page's layout can be anything: screens stacked in the outline, one at a time, a vertical
+  column or a horizontal strip to swipe on a phone, tabs, their own browser tabs
+  ([node-window.js](../../apps/ties/src/lib/node-window.js)), grouped at the top of the
+  emulator, or live crops embedded in a document ([SCREEN-VIEWS.md](SCREEN-VIEWS.md)). The
+  pointer moves by the arrangement in every one of them.
+- **The lock doesn't have to hold the screens.** Under pointer lock, motion goes to the one
+  locked element wherever it is, and the page draws the cursor itself. So the lock stays on
+  while the pointer crosses from one view to another anywhere on the page, with no click to
+  leave one element and enter the next. The cursor is drawn in every view that shows the place
+  it is at: the screen's own view, a crop that contains it, a thumbnail.
+- **When no view shows where the pointer is**, the workstation says so: an arrow at the edge of
+  the nearest view, pointing to it, or a small window that follows it, by a setting. A crop
+  that is too narrow for its use can grow to follow the pointer.
 - **The layout can follow the pointer.** Crossing into a screen that is closed or in a hidden
   tab can open it, bring its tab forward, or show it in a small window by the edge, as the
   workstation's settings say.
@@ -66,7 +82,9 @@ the gesture, not the motion.
 
 ## Order of work
 
-1. A `Workstation` element and its arrangement, with the SPARC's two screens moved onto it.
+1. A `Workstation` object: its arrangement (each screen's size and place on the desk), its
+   devices, and the views that show its screens, each view mapping page pixels to screen
+   pixels. One pointer lock for all of them, with the SPARC's two screens moved onto it.
 2. Crossing between screens of different machines: the SPARC and the Apple on one desk.
 3. Layouts that follow the pointer: tabs, the outline, own-tab windows.
 4. Workstations in the room's presence, and handing a screen to someone else.
