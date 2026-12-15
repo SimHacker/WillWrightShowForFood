@@ -19,7 +19,12 @@ Markers: **[decided]**, **[proposed]**, **[open]**.
 
 ## The library on the data disk [proposed]
 
-`/data/library` holds everything that is content: every catalog, every disk, ROM, snapshot and
+`/data` is the instance's data disk, and each service has its own directory there
+(`/data/postgres`, `/data/caddy`, `/data/releases`, `/data/hyperties/cache`). The library is one
+more: a **storage root**, `STORAGE_ROOT`, `/data/hyperties/storage` for hyperties.org. Another
+site on the same disk has its own, under its own name. Nothing is written into `/data` itself.
+
+The storage root holds everything that is content: every catalog, every disk, ROM, snapshot and
 upload. It is the single source of truth, and the disk's daily snapshot backs it up. The app is
 code only (the emulators, their wasm, the site's own pictures and sounds). A deploy never touches
 the library, and adding a cartridge never needs a deploy.
@@ -34,7 +39,7 @@ What moves out of the app:
 | Snapshots saved only in the browser | `users/<id>/snapshots/` |
 
 ```
-/data/library/
+$STORAGE_ROOT/                (/data/hyperties/storage)
   storages.yml                where content can be served from
   index.json                  generated: every catalog's entries and every file's record
   catalogs/                   a git repository on the disk, so catalogs keep their history
@@ -59,14 +64,15 @@ each publish. Don edits catalogs in a clone and pushes to a bare repository besi
 
 **A path is the content's name.** Catalogs, records, snapshots and the database all name a file
 by its path from the library's root: `packs/sparc/newsws/sd0.img`,
-`users/42/snapshots/sparc-newsws/my-desk.zip`. Never a host, never `/data`. A copy of that file
+`users/42/snapshots/sparc-newsws/my-desk.zip`. Never a host, never a directory on the disk;
+only the server knows `STORAGE_ROOT`, from its environment. A copy of that file
 on any storage sits at the same path under that storage's base, so moving it means copying it
 and changing one field.
 
 **A storage is a base URL**, listed in `storages.yml`:
 
 ```yaml
-library: { base: /library/ }                                   # Caddy, off /data/library; always there
+library: { base: /library/ }                                   # Caddy, off $STORAGE_ROOT; always there
 gcs:     { base: https://storage.googleapis.com/wwsff-library/ }
 r2:      { base: https://library.hyperties.org/, enabled: false }   # a later host, for example
 ```
@@ -122,11 +128,11 @@ last good copy in the browser's storage and uses that if the fetch fails.
 
 ### Promoting popular files [proposed]
 
-Files live on `/data` until demand says otherwise. Caddy's JSON access log already records each
+Files live in the storage root until demand says otherwise. Caddy's JSON access log already records each
 request; `library-stats.mjs` adds up requests and bytes by path by day. When a file crosses a
 threshold, `library-promote.mjs <path> <storage>` copies it, checks its sha1 at the destination,
 puts the storage first in its record and rewrites `index.json`. `library-demote.mjs` takes it out
-again. Neither touches the copy on `/data`.
+again. Neither touches the copy in the storage root.
 
 Cloud Storage's internet egress costs about what the VM's does, so a bucket alone takes load off
 the VM without saving money. Cloud CDN in front of it, or a host with no egress charge such as
@@ -222,7 +228,8 @@ anyone host, join or rlogin.
 
 1. **Accounts.** Better Auth in the hyperties container, username and password, the roles above,
    the unlisted sign-in page, Don as admin. Caddy routes the door path from the secret.
-2. **The library.** `/data/library` on the disk: the packs moved with the old path linked, the
+2. **The library.** The storage root, `/data/hyperties/storage`, with `STORAGE_ROOT` in the
+   container's and Caddy's environment: the packs moved with the old path linked, the
    catalogs and Apple II disks moved out of the app, `FILES.yml` records, `storages.yml` with
    `library` only, `index.json`. The resolver in the page and the server, absolute URLs included;
    every `/packs/` and Vite-bundled disk URL goes through it. Caddy serving the tree and
@@ -241,7 +248,9 @@ anyone host, join or rlogin.
 - **[open]** Better Auth, or extend the hand-rolled tables.
 - **[open]** The door path (Don picks it; it goes in the secret, not here).
 - **[open]** Starting quota.
-- **[decided]** Everything is served from `/data` until measured demand says otherwise; cloud
+- **[decided]** The library lives in a storage root under the data disk, `STORAGE_ROOT`
+  (`/data/hyperties/storage`, the site's name varying), never in `/data` itself.
+- **[decided]** Everything is served from the storage root until measured demand says otherwise; cloud
   storage is an optional copy of popular files, never the only one.
 - **[open]** Whether the Apple II disks leave the repository once the library serves them, or a
   copy stays as a seed for a fresh library.
