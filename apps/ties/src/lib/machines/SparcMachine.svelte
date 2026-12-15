@@ -50,6 +50,8 @@
 	import { toolbar } from '../toolbar.svelte.js';
 	import { playerName, roomName, startUplink } from '../room-uplink.js';
 	import NetworkPanel from '../NetworkPanel.svelte';
+	import TextConsole from '../TextConsole.svelte';
+	import { endOf, Monitor, SimCityConsoleTty, SimCityTcl, SunSerialTty } from '@wwsff/cabinet/lines';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -172,6 +174,14 @@
 	let phase = $state('Starting');
 	let error = $state('');
 	let tty = $state('');
+	/**
+	 * The serial ports as lines (LINES.md): what the machine sends on each comes from the worker,
+	 * and what is written to them goes to it. A terminal, or an adaptor, plugs into a line.
+	 */
+	const portA = endOf((text) => send({ type: 'ttya', text }));
+	const portB = endOf((text) => send({ type: 'ttyb', text }));
+	const ttyA = new SunSerialTty();
+	ttyA.plug(portA.line);
 	/** The memory and virtual memory nodes' questions to the worker, and its answers. */
 	const inspect = new SparcInspect((msg) => send(msg));
 	const sunosSummary = $derived.by(() => {
@@ -397,7 +407,52 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
+
+	/**
+	 * SimCity for X11's page: its Tcl on ttyb (simcitynet.tcl's console), through the adaptor
+	 * that gives a console to type on, the interface's line to watch, and eval for the guide.
+	 */
+	const simcityPage = $derived(entry.guide === 'packages/cabinet/guides/sparc-simcity-x11.md' && !guest);
+	const simcity = new SimCityTcl(portB.line);
+	const simConsole = new SimCityConsoleTty();
+	const simTraffic = new Monitor();
+	simTraffic.plug(simcity.traffic);
+	const ttyB = new SunSerialTty();
+	/** What is plugged into ttyb: SimCity's console, or a glass tty on the port itself. */
+	let plugB = $state(untrack(() => (simcityPage ? 'simcity' : 'glass')));
+	$effect(() => {
+		if (plugB === 'simcity') {
+			ttyB.plug(null);
+			simConsole.plug(simcity.console);
+		} else {
+			simConsole.plug(null);
+			ttyB.plug(portB.line);
+		}
+	});
+	let simcityVersion = $state('');
+	/** Asks SimCity its version until it answers on ttyb, then greets on its console. */
+	$effect(() => {
+		if (!simcityPage || !stats || simcityVersion) return;
+		let asking = false;
+		const ask = () => {
+			if (asking) return;
+			asking = true;
+			simcity
+				.eval('sim Version', 8000)
+				.then((v) => {
+					simcityVersion = v || '?';
+					simConsole.receive(`SimCity ${v}: its Tcl, on ttyb. Type a command, or Try one.\n% `);
+				})
+				.catch(() => {})
+				.finally(() => (asking = false));
+		};
+		ask();
+		const id = setInterval(ask, 10_000);
+		return () => clearInterval(id);
+	});
+	/** Runs a guide's ```simcity block: the interface's line, so it never mixes with what is typed on the console. @param {string} lang @param {string} code */
+	const runInGuide = (lang, code) => (lang === 'simcity' ? simcity.eval(code) : Promise.reject(new Error(`Nothing here runs ${lang}.`)));
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -558,7 +613,10 @@
 						.catch((err) => (error = err?.message ?? String(err)));
 				}
 			}
-			else if (msg.type === 'tty') tty = (tty + msg.text).slice(-8000);
+			else if (msg.type === 'tty') {
+				tty = (tty + msg.text).slice(-8000);
+				portA.hear(msg.text);
+			} else if (msg.type === 'ttyb') portB.hear(msg.text);
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') tracking = true;
@@ -1441,9 +1499,39 @@
 					<p class="note">A snapshot is this SPARCstation, on the same disk.</p>
 				</Outline>
 			{:else if key === 'sparc-serial'}
-				<Outline id="sparc-serial" move={moveNode} detach title="Serial port A" hint="What the machine prints on ttya, beside the screen" summary={tty ? 'text' : 'quiet'}>
-					<pre>{tty}</pre>
+				<Outline id="sparc-serial" move={moveNode} detach title="Serial port A" hint="A glass tty on ttya: what the machine prints there, and a line to type to it" summary={tty ? 'text' : 'quiet'}>
+					<TextConsole tty={ttyA} label="ttya" voiceKey="sparc-ttya" />
 				</Outline>
+			{:else if key === 'sparc-serial-b'}
+				<Outline id="sparc-serial-b" move={moveNode} detach title="Serial port B" hint="What is plugged into ttyb: SimCity's console, or a glass tty" summary={plugB === 'simcity' ? "SimCity's console" : 'glass tty'}>
+					<p class="row">
+						<label><input type="radio" bind:group={plugB} value="simcity" /> SimCity's console</label>
+						<label><input type="radio" bind:group={plugB} value="glass" /> A glass tty</label>
+					</p>
+					{#if plugB === 'glass'}
+						<TextConsole tty={ttyB} label="ttyb" voiceKey="sparc-ttyb" />
+					{:else}
+						<p class="note">SimCity's console is its own node{simcityPage ? ', above' : ', on its pages'}.</p>
+					{/if}
+				</Outline>
+			{:else if key === 'sparc-simcity'}
+				{#if simcityPage}
+					<Outline id="sparc-simcity" move={moveNode} detach title="SimCity's console" hint="SimCity's Tcl, typed to on ttyb, as the PDP-10's console types to ITS" summary={simcityVersion ? `SimCity ${simcityVersion} answers` : 'waiting for SimCity'}>
+						{#if plugB === 'simcity'}
+							{#if !simcityVersion}
+								<p class="note">Waiting for SimCity to answer on ttyb. It answers once simcitynet.tcl with the console is on its disk and the game is running.</p>
+							{/if}
+							<TextConsole tty={simConsole} label="SimCity's console" voiceKey="simcity-console" />
+							<details>
+								<summary>The interface's line</summary>
+								<p class="note">What the page itself asks SimCity on ttyb (&gt; sent, &lt; answered), the guide's Run buttons included.</p>
+								<TextConsole tty={simTraffic} label="SimCity's interface line" monitor rows={8} />
+							</details>
+						{:else}
+							<p class="note">ttyb has a glass tty plugged in; choose SimCity's console in Serial port B.</p>
+						{/if}
+					</Outline>
+				{/if}
 			{:else if key === 'sparc-prefs'}
 				<Outline id="sparc-prefs" move={moveNode} title="Preferences" hint="The toolbar and the outline, as this browser keeps them" summary="">
 					<PagePrefs {bar} keys={PREF_KEYS} />
@@ -1454,7 +1542,7 @@
 				{@const guide = guides.find((g) => g.id === key)}
 				{#if guide}
 					<Outline id={guide.id} move={moveNode} detach title={guide.title} hint={guide.hint} summary={guide.at === entry.guide ? 'this page' : ''} opened={guide.at === entry.guide}>
-						<GuideDoc at={guide.at} />
+						<GuideDoc at={guide.at} run={simcityPage ? runInGuide : undefined} />
 					</Outline>
 				{/if}
 			{/if}
@@ -1635,11 +1723,5 @@
 		margin: 0.3rem 0;
 		opacity: 0.85;
 		font-family: system-ui, sans-serif;
-	}
-	pre {
-		max-height: 20rem;
-		overflow: auto;
-		white-space: pre-wrap;
-		font-size: 0.85em;
 	}
 </style>

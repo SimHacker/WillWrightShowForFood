@@ -1,0 +1,235 @@
+# Lines, terminals and the one console
+
+A line carries characters both ways: a serial port, a network socket, an emulator's serial card, a
+pipe to a program in the page. A terminal plugs into a line and shows it to a person, or to a
+program, or to a language model allowed to type. The machine room has one console that every
+machine shares. Each piece of hardware has its own subclass of it, set up to match the hardware
+and the help the screen angel gives. Later, modems on an emulated phone network join the machines,
+and so do IMPs and gateways, until the network looks as it did when it grew.
+
+This is the line-shaped case of [DEVICES.md](DEVICES.md): a device (the terminal), a CPU (the
+machine's serial port) and an adaptor between them. The code is in [src/lines](src/lines).
+
+## What is built
+
+| Piece | What it does |
+| --- | --- |
+| `Line` ([line.ts](src/lines/line.ts)) | `write(text)` and `read(fn)`; `cable()` makes two connected ends, `plug(a, b)` connects two lines, `endOf(send)` wraps a port |
+| `Paper` ([paper.ts](src/lines/paper.ts)) | Column-addressed paper: CR returns, LF feeds (and returns when `newline` is set), BS backs up, tab stops `false`, every N or a list of columns, BEL counted, escape sequences dropped if asked, the last `keep` lines kept |
+| `Tty` ([tty.ts](src/lines/tty.ts)) | The line discipline in the page: cooked or raw, echo, end of line, upper case, erase, kill, word erase, reprint, characters sent at once, end of file; events for keys, lines, sent, heard and bells; `assist()` and `prompt()` for the screen angel |
+| `Ksr33` | The PDP-7's teletype: raw, echo, upper case, line feed only feeds, no tabs |
+| `SunSerialTty` | A SPARCstation serial port at a login or shell: cooked, no echo, return ends a line, ^C ^D ^Z ^\ ^S ^Q as buttons |
+| `Monitor` | Watches a line and types nothing: an adaptor's traffic, a port someone else uses |
+| `SimCityTcl`, `SimCityConsoleTty` ([simcity-tcl.ts](src/lines/simcity-tcl.ts)) | SimCity's Tcl over ttyb, below |
+| `TextConsole.svelte` ([apps/ties](../../apps/ties/src/lib/TextConsole.svelte)) | The one console |
+
+The console works the same for every terminal. Each feature in it can be turned on, off or set:
+- **Typing:** line or key mode, echo, upper case, tab stops.
+- **Help:** buttons for the control characters the terminal uses, and a Try list of examples that go
+  into the field to edit before sending.
+- **History:** up and down arrows bring back sent lines. A multi-line paste goes out a line at a
+  time.
+- **Edit mode:** the paper becomes text to delete, fix and copy. Output that arrives while you edit
+  is added at the end without moving what you are working on: the live last line is replaced in
+  place, and anything new follows it. Done keeps your edits.
+- **Copy:** copies the selection, or the whole paper.
+- **Bell:** the ASR-33 bell sound and a flash.
+- **Speech:** two voices, one for what you type and one for what the machine prints, from the
+  `tty` casting in [cast.svelte.js](../../apps/ties/src/lib/cast.svelte.js).
+- **Screen readers:** a live region announces new lines.
+
+The PDP-7 teletype in `CabinetApplet.svelte` prints on the same `Paper`; its line discipline moves
+to `Tty` next.
+
+## Paper with a screen at the bottom [proposed]
+
+Emacs has had two kinds of window on a process. `M-x shell` (comint) is a transcript with local
+line editing. `M-x term` (Per Bothner's term.el) is a terminal emulator, and it combines the two:
+the buffer is a transcript that keeps growing, a full-screen program gets a screen-sized region at
+its bottom, and everything above that region is ordinary text to search, edit and copy. term.el
+also has a line mode and a character mode, which are `Tty`'s cooked and raw.
+
+The console takes the same shape. `Paper` becomes the transcript. A terminal that can address the
+cursor adds a `Screen` at the bottom of it: cells, cursor, scroll region and attributes. A
+teletype, a DECwriter or a glass tty has no screen; it is only paper.
+
+What goes into the scrollback follows xterm:
+
+- A line that scrolls off the top goes onto the paper only when the scroll region starts at the
+  top line. xterm keeps `saveLines` of them.
+- Full-screen programs switch to the alternate screen (terminfo `smcup` and `rmcup`, termcap `ti`
+  and `te`; `\E[?1049h` and `\E[?1049l` in xterm). The alternate screen adds nothing to the paper,
+  so when `vi` or `less` exits, the transcript is as it was. xterm's `titeInhibit` turns the switch
+  off; the console has the same switch.
+- Clearing the screen throws it away in xterm. Some newer terminals push it onto the paper
+  first; that is a setting.
+- Termcap already describes terminals that kept text off the screen: `da` and `db` (display
+  retained above or below) and HP's `ml` and `mu` (memory lock and unlock).
+
+Edit mode works on the paper above the screen. While a program owns the screen, the screen region
+stays live and read-only.
+
+## Terminals from termcap [proposed]
+
+James Gosling's NeWS terminal emulator was set up from a termcap entry, and OpenWindows' jet does
+the same: a virtual virtual terminal that emulates whatever the entry describes. The console does
+the same. A termcap or terminfo entry lists every string a program may send (`cm=\E[%i%d;%dH`) and
+what the keys send (`k*`). Each string compiles into a matcher that runs an operation on the
+screen or the paper. The flags choose the model:
+- `hc` hardcopy: paper only;
+- `os`: overstrike, drawn as struck-over characters;
+- `am` and `xn`: autowrap, with its newline glitch;
+- `pt` and `it#`: the tab stops. `tty33` has no `pt`, so its tabs stay off.
+
+An entry comes from one of two places:
+- ncurses's `misc/terminfo.src`, maintained by Thomas Dickey, who also maintains xterm and vttest:
+  the newest descriptions of everything.
+- The guest's own `/etc/termcap`, for period accuracy. When the console compiles the entry that
+  the guest's curses reads, with `TERM` set to match, the two agree by construction, bugs
+  included.
+
+Termcap only lists what programs may send. It doesn't cover replies (device attributes,
+answerback), DEC private modes, mouse tracking, OSC titles, bracketed paste, character sets beyond
+`ac`, or 256 and direct color. So the terminals come in tiers:
+
+1. **Glass tty, teletype, DECwriter:** `Paper`, set up from the entry's flags.
+2. **Any entry:** the compiled decoder, enough for curses programs.
+3. **xterm, VT100, VT52, H19:** decoders written by hand and checked with vttest running on the
+   emulated machines. VT100 is xterm with modes turned off. The H19 is a VT52 plus about thirty
+   sequences, and has an ANSI mode. The compiled decoder checks the hand-written ones: send every
+   string capability of an entry through both and compare the screens.
+
+What termcap can't say goes in a YAML file per terminal, keyed by the termcap name, with an
+optional JS module:
+- paper or glass, line length, baud and character timing;
+- the glyph ROM, how overstrike is drawn, the bell's sound;
+- the whole keyboard and the answerback;
+- the default discipline (line or key mode) and the voices;
+- extra sequences, as code.
+
+Later terminals: AAA, the Knight TV, SUPDUP (which is a protocol that carries a terminal
+description, and a good fit).
+
+## Speech that knows what to say [proposed]
+
+Screen output reaches a speech engine as utterances, not as a stream of characters. Each one says
+how much to say and whether it can be interrupted:
+
+| Field | Meaning |
+| --- | --- |
+| `text`, `short` | What to say, and a short version for when the queue is long or the thing was heard before |
+| `voice` | You, the machine, the narrator, or one per kind of text |
+| `priority` | Interrupt now, queue, say when idle, or drop if not said soon |
+| `preempt` | Whether a later utterance may cut this one off |
+| `key` | Replaces a queued utterance with the same key: a status line or a clock says only its latest value |
+
+The rules start simple:
+- What you type speaks at once in your voice, and the next key cuts it off.
+- Machine output is queued in the machine's voice. When the output arrives faster than speech, the
+  console says the short versions, then a count of what it skipped.
+- A screen region the program rewrites in place, such as a status line, speaks under its key and
+  only when it changes.
+
+Infocom's VERBOSE, BRIEF and SUPERBRIEF are the same choice, made by the game; the console can
+make it for any program.
+
+This has precedents:
+- T. V. Raman's Emacspeak drives its speech servers with a line protocol of Tcl commands: `q` to
+  queue, `d` to dispatch, `s` to stop, `l` for a letter, `t` for a tone, `a` for an audio icon.
+  Its voice-lock gives each kind of text its own voice, the way font-lock gives it a color.
+- Speech Dispatcher's messages carry priorities: important, message, text, notification and
+  progress.
+- ARIA live regions are `polite` or `assertive`.
+
+The console's protocol can be Emacspeak's, so its speech servers and the page's voices take the
+same commands. `TtyVoice` and `Cast` in the page become one speech server among several.
+
+## Watchers: programs on the line [proposed]
+
+Gosling Emacs ran subprocesses with MLisp procedures called on their output. GNU Emacs has
+process filters and sentinels, and comint, term, shells, debuggers and IDEs are built on them. MUD
+clients grew the same thing as triggers: TinyFugue's patterns, zMUD's and Mudlet's mappers that
+draw rooms from the text going by. Trizbort draws a map from an interactive fiction transcript.
+
+A watcher is a program on a terminal's line. It hears the text, matches patterns, and can:
+
+- **Mark the paper:** regions with a kind (a room heading, an error, a prompt, a SimCity result)
+  that the console can color, fold, link or speak in their own voice.
+- **Speak:** utterances with the fields above, so a room description is said in full on the first
+  visit and by its short version after.
+- **Keep a model:** rooms, exits and what was carried, built from a move command and the room
+  heading that comes back; drawn as a map of the rooms visited.
+- **Show it beside the paper:** the map, the inventory, a SimCity budget, a Forth stack.
+- **Send:** answer a "Press RETURN", log in, or run a script. Sending needs a grant, the same one a
+  language model needs to type.
+
+Watchers are how the IDEs get built: a Tcl IDE on SimCity's console, a PSIBER-like browser on a
+PostScript line, Dasher and completion at the teletype ([TELETYPE-DASHER.md](TELETYPE-DASHER.md)).
+A watcher that only reads can be recomputed from the journal, so its model and marks need no save
+format of their own.
+
+## Journaling, and the Little Computer People's angel [proposed]
+
+Every `TtyEvent` (key, line, sent, heard, bell) goes into the machine's event stream
+([EVENT-STREAMS.md](EVENT-STREAMS.md)), so a session can be played back, and watchers can be rerun
+over it.
+
+The LCP screen angel ([UPCYCLING-LCP.md](UPCYCLING-LCP.md#the-screen-angel)) stays as it is. Its
+"enter your name", "enter the date" and "enter a line of chat" fields don't become full consoles.
+They share the layer below: the same `prompt()` and `assist()` shapes (what is asked, which
+controls, which examples), the same speech utterances, and the same events in the journal.
+
+## Terminals that are machines
+
+- **The Apple II as a terminal:** Don's Forth H19 terminal runs on the 2651 serial card in slot 4
+  ([APPLE2.md](APPLE2.md)). Plugging the emulated Apple's serial card into the SPARCstation's
+  ttyb makes it the terminal, on its own 80-column screen.
+- **Real terminals:** a real H19 or VT100 on WebSerial, on a cabinet line
+  ([MNEMOPOLIS.md](MNEMOPOLIS.md)).
+- **A language model:** a terminal it types into, under the same grant as a watcher that sends.
+
+## Modems, phones, BBSes and the network [proposed]
+
+- **Modems:** D.C. Hayes's Micromodem II for the Apple II, and the AT command set. They plug into
+  any serial port, the SPARCstation's or the Apple's.
+- **Phones:** tiny-mabell dials numbers that reach machines, with area codes, ringing and busy
+  ([MNEMOPOLIS.md](MNEMOPOLIS.md)).
+- **BBSes:** first a cartridge with an Apple II BBS, then a snapshot of it already loaded with
+  interactive fiction, to dial into.
+- **The packet networks:** PDP-10 serial port banks, IMPs and TIPs, and the US–UK gateway, as the
+  network grew ([TINY-ARPA.md](TINY-ARPA.md), [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md)).
+
+## SimCity's console [built]
+
+SimCity 2.17's Tcl answers on the SPARCstation's ttyb
+([simcitynet.tcl](sparcstation/news-workstation/simcitynet.tcl), [SIMCITYNET.md](SIMCITYNET.md)).
+
+Lines from the page to SimCity:
+- `c TEXT` is a line typed at the console. `c- TEXT` is part of a long line.
+- `u ID TEXT` is a request from the interface. `u- ID TEXT` and `u+ ID TEXT` carry its parts.
+
+SimCity's answers:
+- `c LINE`… then `c. ok`, `c. error` or `c. more`.
+- `u ID LINE`… then `u. ID ok` or `u. ID error`.
+
+`SimCityTcl` splits the two:
+- `console` is a line for `SimCityConsoleTty`;
+- `eval()` returns a promise for the interface and for Snap!;
+- `traffic` is a line for a `Monitor`, behind "The interface's line" in the page.
+
+The guide's ```` ```simcity ```` blocks get Run buttons, and their `${name=default}` become fields
+to edit. The probe
+[probe-simcity-console-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-console-dev.yml)
+checks both channels on the emulated machine.
+
+## Order of work
+
+1. The PDP-7 teletype's discipline onto `Ksr33`; event journaling of `TtyEvent`.
+2. `Screen` at the bottom of `Paper`; xterm's scrollback rules; edit mode around a live screen.
+3. Termcap and terminfo parsing and compiling; tested on `dumb`, `tty33` and `vt52`.
+4. Hand-written VT100 and xterm, checked with vttest; then VT52 and H19.
+5. The speech protocol (Emacspeak's commands) with `TtyVoice` as its first server.
+6. Watchers: marks, speech, a model, a map; first on an interactive fiction game, then SimCity's
+   console as a Tcl IDE.
+7. The Apple II's serial card on a SPARCstation port; WebSerial.
+8. Hayes modems and tiny-mabell; the Apple II BBS cartridge.

@@ -37,14 +37,16 @@
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, skip },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' },
-// { type: 'ttyb', text } (bytes for ttyb's receiver, which SimCity's simcitynet.tcl reads joins from),
+// { type: 'ttya', text } and { type: 'ttyb', text } (bytes for the serial ports' receivers; SimCity's
+// simcitynet.tcl reads requests from ttyb),
 // { type: 'peek', from, count, ctx, fetch } (words through the MMU, `ctx` null for the current
 // context, `fetch` for instructions, which come from the PROM in the boot state), { type: 'mmu', ctx },
 // { type: 'symbols' }, { type: 'sunos' }. The symbols are /vmunix's on the boot disk's root, read
 // once, through a device that refuses writes, as the disk is now (a file the kernel has in its
 // buffers and not yet written is as it was); they count only if the kernel in memory says the
 // version /vmunix does. Solaris's kernel is not an a.out, and has none.
-// Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), stats, audio ({ samples }),
+// Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), ttyb ({ text }, and on
+// ttyb), stats, audio ({ samples }),
 // cursor ({ slot, x, y }, the OpenWindows cursor found on that screen) and warp ({ x, y }, moved by a program, on the desktop), snapshot
 // ({ id, bytes, cycles }), error ({ message }), inspect (the pointer, the mouse and the cursor
 // watch as they are, for a test driving the page), mem ({ from, ctx, fetch, words, cpu }, a word
@@ -477,7 +479,10 @@ let lastLoop = 0;
 let paceWall = 0;
 let paceCycles = 0;
 let tty = '';
-/** Bytes waiting for ttyb's receiver, which holds three. @type {number[]} */
+let ttyb = '';
+/** Bytes waiting for ttya's and ttyb's receivers, which hold three each. @type {number[]} */
+const ttyaIn = [];
+/** @type {number[]} */
 const ttybIn = [];
 let lastFrame = 0;
 let lastStats = 0;
@@ -652,7 +657,8 @@ function loop() {
 		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode && !m.idleHeld) {
 			m.run(Math.min(200_000, limit - m.cpu.cycles));
 			pumpPointer();
-			if (ttybIn.length && m.scc1.b.receive(/** @type {number} */ (ttybIn[0]))) ttybIn.shift();
+			while (ttyaIn.length && m.scc1.a.receive(/** @type {number} */ (ttyaIn[0]))) ttyaIn.shift();
+			while (ttybIn.length && m.scc1.b.receive(/** @type {number} */ (ttybIn[0]))) ttybIn.shift();
 		}
 		// Behind by more than a second (a tab in the background): let the pace go rather than race.
 		if (rate !== Infinity && paced - m.cpu.cycles > m.model.clock) setRate(rate);
@@ -665,6 +671,10 @@ function loop() {
 		if (tty) {
 			post({ type: 'tty', text: tty });
 			tty = '';
+		}
+		if (ttyb) {
+			post({ type: 'ttyb', text: ttyb });
+			ttyb = '';
 		}
 		if (now - lastFrame >= FRAME_MS) {
 			draw();
@@ -733,6 +743,7 @@ async function boot(start) {
 		mouse
 	});
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
+	m.scc1.b.port = { tx: (b) => (ttyb += String.fromCharCode(b & 0x7f)) };
 	// The cabinet's adapter on the LANCE: the router at 192.168.60.1, and 1:1 NAT to the switch
 	// (VIRTUAL-NETWORK.md). The switch is a SharedWorker; the page bridges these `net` messages to
 	// it (sparc-switch.js). Its frames to other machines go up as transferred ArrayBuffers.
@@ -854,6 +865,9 @@ onmessage = (e) => {
 		case 'speed':
 			skip = !!msg.skip;
 			setRate(msg.rate);
+			return;
+		case 'ttya':
+			for (const ch of msg.text) ttyaIn.push(ch.charCodeAt(0) & 0xff);
 			return;
 		case 'ttyb':
 			for (const ch of msg.text) ttybIn.push(ch.charCodeAt(0) & 0xff);

@@ -6,6 +6,7 @@
 	import { OutlineOrder } from './outline-order.svelte.js';
 	import { onMount, tick, untrack } from 'svelte';
 	import { asset } from '$app/paths';
+	import { Paper } from '@wwsff/cabinet/lines';
 	import { goto } from '$app/navigation';
 	import { createBeeper } from './beeper.js';
 	import { canvasPng, savePicture } from './save-image.js';
@@ -1879,35 +1880,22 @@
 	let ttyUnread = $state(0);
 	let ttyBell = $state(false);
 	let ttyEl = $state(null);
-	let ttyLines = [''];
-	let ttyCol = 0;
+	/** The teletype's paper, the machine room's shared one (LINES.md), as a KSR-33's: line feed only feeds, no tab stops. */
+	const ttyModel = new Paper({ keep: TTY_KEEP });
 	let ttyDirty = false;
 	let ttyRecAt = -1;
 	let ttyRecCodes = [];
 
 	function ttyReset() {
-		ttyLines = [''];
-		ttyCol = 0;
-		ttyPaper = ttyLines;
+		ttyModel.reset();
+		ttyPaper = ttyModel.lines;
 		ttyCaret = 0;
 		ttyUnread = 0;
 		ttyDirty = false;
 	}
 
 	function ttyApply(code) {
-		const c = code & 0o177;
-		if (c === 0o15) ttyCol = 0;
-		else if (c === 0o10) ttyCol = Math.max(0, ttyCol - 1);
-		else if (c === 0o12) {
-			ttyLines.push('');
-			if (ttyLines.length > TTY_KEEP) ttyLines.splice(0, ttyLines.length - TTY_KEEP);
-		} else if (c >= 0o40 && c < 0o177) {
-			const i = ttyLines.length - 1;
-			const line = ttyLines[i].padEnd(ttyCol);
-			ttyLines[i] = line.slice(0, ttyCol) + String.fromCharCode(c) + line.slice(ttyCol + 1);
-			ttyCol += 1;
-		} else return false;
-		return true;
+		return ttyModel.apply(code);
 	}
 
 	function ttyPrint(code) {
@@ -2197,8 +2185,8 @@
 		ttyDirty = false;
 		// Follow the output only if the reader has not scrolled up to read something.
 		const atBottom = !ttyEl || ttyEl.scrollHeight - ttyEl.scrollTop - ttyEl.clientHeight < 24;
-		ttyPaper = [...ttyLines];
-		ttyCaret = ttyCol;
+		ttyPaper = [...ttyModel.lines];
+		ttyCaret = ttyModel.col;
 		if (ttyEl && atBottom) requestAnimationFrame(() => ttyEl && (ttyEl.scrollTop = ttyEl.scrollHeight));
 	}
 

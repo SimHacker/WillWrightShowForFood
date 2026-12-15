@@ -1,9 +1,61 @@
 <script>
-	/** A guide: a markdown file in the repo, rendered; a link to it while it loads or if it can't. */
+	/**
+	 * A guide: a markdown file in the repo, rendered; a link to it while it loads or if it can't.
+	 * With `run`, a fenced block in a language the page runs (```simcity) gets a Run button and
+	 * its answer, and each `${name=default}` in it is a field to change before running: how much
+	 * money, which scenario.
+	 */
 	import { loadRepoDoc, githubUrl } from './repo-docs.js';
 
-	/** @type {{ at: string }} */
-	let { at } = $props();
+	/** @type {{ at: string, run?: (lang: string, code: string) => Promise<string> }} */
+	let { at, run } = $props();
+
+	/** Runnable blocks in the rendered guide, made with the DOM since the guide is HTML. @param {HTMLElement} node */
+	function runnable(node) {
+		if (!run) return;
+		const go = run;
+		for (const code of node.querySelectorAll('pre > code[class^="language-"]')) {
+			const lang = code.className.replace(/^language-/, '');
+			if (lang !== 'simcity') continue;
+			const pre = /** @type {HTMLElement} */ (code.parentElement);
+			if (pre.dataset.runnable) continue;
+			pre.dataset.runnable = '1';
+			const src = code.textContent ?? '';
+			code.textContent = '';
+			const re = /\$\{(\w+)=([^}]*)\}/g;
+			let from = 0;
+			for (let m; (m = re.exec(src)); from = re.lastIndex) {
+				code.append(src.slice(from, m.index));
+				const field = document.createElement('input');
+				field.value = m[2];
+				field.size = Math.max(3, m[2].length + 1);
+				field.setAttribute('aria-label', m[1]);
+				field.title = m[1];
+				code.append(field);
+			}
+			code.append(src.slice(from));
+			const bar = document.createElement('div');
+			bar.className = 'run';
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.textContent = 'Run';
+			const out = document.createElement('output');
+			button.onclick = async () => {
+				const text = [...code.childNodes].map((n) => (n instanceof HTMLInputElement ? n.value : n.textContent)).join('').replace(/\n$/, '');
+				out.className = '';
+				out.textContent = '…';
+				try {
+					const r = await go(lang, text);
+					out.textContent = r === '' ? 'done' : r;
+				} catch (e) {
+					out.className = 'error';
+					out.textContent = e instanceof Error ? e.message : String(e);
+				}
+			};
+			bar.append(button, out);
+			pre.after(bar);
+		}
+	}
 </script>
 
 {#key at}
@@ -12,7 +64,7 @@
 	{:then html}
 		{#if html}
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-			<div class="doc">{@html html}</div>
+			<div class="doc" {@attach runnable}>{@html html}</div>
 		{:else}
 			<p class="wait"><a href={githubUrl(at)} target="_blank" rel="noopener">{at}</a></p>
 		{/if}
@@ -55,5 +107,25 @@
 	.doc :global(img) {
 		max-width: 100%;
 		image-rendering: pixelated;
+	}
+	.doc :global(pre code input) {
+		font: inherit;
+		background: #13240f;
+		color: #f0e080;
+		border: 1px solid #3a5a30;
+		padding: 0 0.2rem;
+	}
+	.doc :global(.run) {
+		display: flex;
+		gap: 0.5rem;
+		align-items: baseline;
+		margin: -0.4rem 0 0.8rem;
+	}
+	.doc :global(.run output) {
+		font-family: ui-monospace, monospace;
+		white-space: pre-wrap;
+	}
+	.doc :global(.run output.error) {
+		color: #f08080;
 	}
 </style>

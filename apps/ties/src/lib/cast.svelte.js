@@ -36,6 +36,13 @@ const CASTINGS = {
 		normal: { you: { rate: 1, pitch: 1 }, narrator: { rate: 1.2, pitch: 1.15 } },
 		samples: { you: 'I am here. Look.', narrator: 'Welcome! By what name shall I call you?' }
 	},
+	// A terminal: what you type in your voice, what the machine prints in a lower, quicker one.
+	tty: {
+		narrator: STORYTELLER,
+		lang: /^en-US/i,
+		normal: { you: { rate: 1, pitch: 1 }, narrator: { rate: 1.1, pitch: 0.85 } },
+		samples: { you: 'Who is logged in?', narrator: 'don, console, since nine.' }
+	},
 	zork: {
 		narrator: STORYTELLER,
 		lang: /^en-US/i,

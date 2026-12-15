@@ -435,6 +435,7 @@ proc InitHeadMenus {win} {
 #
 #   join DISPLAY          a player to add
 #   name DISPLAY NAME     a player's name
+#   c- TEXT               part of a long line typed on the console
 #   c TEXT                a line typed on SimCity's console: gathered
 #                         until it is a whole Tcl command, then evaluated
 #                         at the top level. What it returns comes back as
@@ -503,6 +504,7 @@ proc SCNHear {mode f} {
   case [lindex $w 0] {
     join {SCNAsked join $rest}
     name {SCNAsked name $rest}
+    c- {SCNConsolePart $rest}
     c {SCNConsole $rest}
     u- {SCNRequest $rest 0 0}
     u+ {SCNRequest $rest 1 0}
@@ -530,10 +532,10 @@ proc SCNAsked {what rest} {
 }
 
 
-# Lines back to the page, each with its tag.
+# Lines back to the page, each with its tag; none for empty text.
 proc SCNSend {tag text} {
   global SCNPort
-  if {![info exists SCNPort]} return
+  if {![info exists SCNPort] || ("$text" == "")} return
   foreach line [split $text [format %c 10]] {
     puts $SCNPort "$tag $line"
   }
@@ -553,6 +555,12 @@ proc SCNComplete {text} {
     }
   }
   return 1
+}
+
+
+proc SCNConsolePart {text} {
+  global SCNConsoleText
+  set SCNConsoleText "$SCNConsoleText$text"
 }
 
 
