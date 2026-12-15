@@ -1,6 +1,9 @@
 import { parse } from "yaml";
 import type { Music } from "../dance.js";
 import { type Picture, decodePng } from "./png.js";
+import { mismatch } from "./picture.js";
+
+export { mismatch };
 
 /**
  * A screen angel: watches a machine's screen as pixels, the same pixels the page's canvas
@@ -214,39 +217,6 @@ export function newLines(before: string[], now: string[]): string[] {
 }
 
 const list = (v: string | string[] | undefined): string[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
-
-/**
- * The fraction of a look's opaque pixels that differ from the screen where it sits. Stops
- * counting once more than `give` of them differ, so an exact look fails at its first wrong pixel.
- */
-export function mismatch(screen: Picture, look: Pick<Look, "image" | "at" | "channel">, give = 1): number {
-	const { image, at } = look;
-	if (!image || !at) return 1;
-	const near = look.channel ?? 0;
-	const [x0, y0] = at;
-	if (x0 < 0 || y0 < 0 || x0 + image.width > screen.width || y0 + image.height > screen.height) return 1;
-	let opaque = 0;
-	for (let t = 3; t < image.data.length; t += 4) if (image.data[t]! >= 128) opaque++;
-	if (!opaque) return 1;
-	const limit = give * opaque;
-	let differ = 0;
-	for (let y = 0; y < image.height; y++) {
-		for (let x = 0; x < image.width; x++) {
-			const t = (y * image.width + x) * 4;
-			if (image.data[t + 3]! < 128) continue;
-			const s = ((y0 + y) * screen.width + x0 + x) * 4;
-			if (
-				Math.abs(image.data[t]! - screen.data[s]!) > near ||
-				Math.abs(image.data[t + 1]! - screen.data[s + 1]!) > near ||
-				Math.abs(image.data[t + 2]! - screen.data[s + 2]!) > near
-			) {
-				differ++;
-				if (differ > limit) return differ / opaque;
-			}
-		}
-	}
-	return differ / opaque;
-}
 
 /** Whether a look is on the screen: a text look in the rows, a picture exact by default, or within its tolerance and channel. */
 export const sees = (screen: Picture, look: Look, text = ""): boolean => {

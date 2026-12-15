@@ -303,6 +303,35 @@ Every carrier uses the same messages, JSON with an ID: a request
 output); and a last `{id, ok, ...}` or `{id, error}`. Only the framing differs between a
 socket, a WebSocket and a data channel.
 
+**Generated content has a URL.** A screen, a transcript, a city's map or a memory dump is a
+resource, as MCP has them. The link names it with a URL and serves it when asked, rather than
+putting the bytes into every answer:
+
+- `machine://player1/screen/1.png`, and `machine://player1/screen/1.png?rect=0,0,400,300`
+- `machine://player1/port/ttya.txt` (the whole transcript), `machine://player1/port/ttya.txt?since=MARK`
+- `machine://player1/simcity/map.json`, `.../simcity/budget.json`, `.../simcity/evaluation.json`
+- `machine://player1/shot/NAME.png` for what a program's `shot` wrote
+
+`shot()` and `play()` return such URLs. The MCP server lists them as resources and reads them.
+The CLI prints them, and `--save DIR` fetches them to files. The page shows them.
+
+**The work goes where it is cheap.** The guest's interpreters, Tcl 6 in SimCity, PostScript in
+NeWS, sh, do only what is easy and fast for them. The TypeScript side, which has the time and
+the libraries, does everything else. This is how the DataHand adapter fits a modern hand to an
+18-bit PDP-7.
+
+- **The guest sends its raw data in its own simplest form.** For SimCity's map, that means rows
+  of tile numbers, as hex or as plain words in a Tcl list. SimCity's Tcl `sim` commands already
+  read the map, the budget and the evaluation, so the guest adds little code of its own.
+- **The TypeScript side does the rest.** It parses the data, gives it names, makes JSON and
+  PNGs from it, compares two of them, and keeps history.
+- **JSON can go to the guest where that is simpler** for its side, behind a PostScript or Tcl
+  front: data the guest reads with a short parser, or a request already expanded by
+  TypeScript, so the guest only evaluates.
+- **Nothing is built on the guest that TypeScript could do instead.** That rules out JSON
+  writers in Tcl, image encoders in PostScript, and loops over every tile in Tcl where one
+  bulk command returns the whole map.
+
 Front ends, each a thin layer over `MachineLink`:
 - **CLI**: `scn`, `sparc-sh`, `sparc-live`, each with `--to` naming the machine: `local:DIR`,
   `tab:NAME`, `room:ROOM/player1`, or none for a machine of its own in process.

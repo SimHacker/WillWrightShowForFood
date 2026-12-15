@@ -1,4 +1,5 @@
 import type { DemoScript } from "./symelec-demo.js";
+import { sinkOf, streamScript, type Arg, type Bindings, type Stream, type StreamEvent } from "./stream/stream.js";
 
 /**
  * A recorded session: everything that reached the machine from outside,
@@ -14,6 +15,10 @@ import type { DemoScript } from "./symelec-demo.js";
  * A replayer applies the kinds it has handlers for and skips the rest, so
  * a session with new kinds (Tiny Titan messages, say) still plays on an
  * older page.
+ *
+ * Version 2 is how the PDP-7 page stores them. It is an event stream
+ * (EVENT-STREAMS.md) in a shorter form: `streamOfSession` and
+ * `sessionOfStream` go between the two, and a replay is the stream player's.
  */
 export type SessionEvent = [cycle: number, kind: string, ...args: (number | string)[]];
 
@@ -26,6 +31,55 @@ export interface Session {
 }
 
 export type SessionHandlers = Record<string, (...args: (number | string)[]) => void>;
+
+/** A session kind as a stream's device, its dialect, and that dialect's kind. */
+const KINDS: Record<string, [device: string, dialect: string, kind: string]> = {
+	sw: ["sw", "pdp7-switches", "set"],
+	pen: ["pen0", "type340-pen", "at"],
+	tty: ["tty", "ksr33", "key"],
+	poke: ["core", "pdp7-core", "poke"],
+	go: ["core", "pdp7-core", "go"],
+};
+
+/** A kind with no dialect yet is a device of its own name, with one kind of its own name. */
+const asStream = (kind: string): [string, string, string] => KINDS[kind] ?? [kind, kind, kind];
+
+export function streamOfSession(s: Session): Stream {
+	const devices: Stream["devices"] = { sw: { dialect: "pdp7-switches" } };
+	const events: StreamEvent[] = [[0, "sw", "set", s.switches]];
+	for (const [cycle, kind, ...args] of s.events) {
+		const [device, dialect, k] = asStream(kind);
+		devices[device] ??= { dialect };
+		events.push([cycle, device, k, ...args]);
+	}
+	return { stream: s.program, timebase: PDP7_HZ, machine: "pdp7", devices, events, length: s.cycles };
+}
+
+/** The PDP-7's memory cycles a second: 1.75 microseconds each. */
+export const PDP7_HZ = 571428;
+
+/** A stream in a PDP-7's timebase as a session; events of devices a session has no kind for are left out. */
+export function sessionOfStream(st: Stream): Session {
+	const back = new Map(Object.entries(KINDS).map(([kind, [device, , k]]) => [`${device} ${k}`, kind]));
+	const events: SessionEvent[] = [];
+	let switches = 0;
+	for (const [t, device, k, ...args] of st.events) {
+		const kind = back.get(`${device} ${k}`) ?? (device === k ? k : null);
+		if (kind === "sw" && t === 0 && !events.length) switches = Number(args[0]);
+		else if (kind) events.push([t, kind, ...args]);
+	}
+	return { version: 2, program: st.stream, switches, events, cycles: st.length ?? st.events.at(-1)?.[0] ?? 0 };
+}
+
+/** Handlers by session kind as a stream's bindings. */
+export function sessionBindings(handlers: SessionHandlers): Bindings {
+	const bind: Record<string, Record<string, (...args: Arg[]) => void>> = {};
+	for (const [kind, f] of Object.entries(handlers)) {
+		const [device, , k] = asStream(kind);
+		(bind[device] ??= {})[k] = f;
+	}
+	return Object.fromEntries(Object.entries(bind).map(([d, kinds]) => [d, sinkOf(kinds)]));
+}
 
 export class SessionRecorder {
 	private readonly start: number;
@@ -53,16 +107,7 @@ export class SessionRecorder {
 /** A demo script that plays a session back from a fresh boot. */
 export function* replaySession(handlers: SessionHandlers, s: Session, caption: string): DemoScript {
 	yield caption;
-	handlers.sw?.(s.switches);
-	let at = 0;
-	for (const [cycle, kind, ...args] of s.events) {
-		if (cycle > at) {
-			yield cycle - at;
-			at = cycle;
-		}
-		handlers[kind]?.(...args);
-	}
-	if (s.cycles > at) yield s.cycles - at;
+	yield* streamScript(streamOfSession(s), sessionBindings(handlers));
 }
 
 export function isSession(x: unknown): x is Session {
