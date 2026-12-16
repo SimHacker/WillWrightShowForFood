@@ -303,11 +303,19 @@ sessions. A group's files go in the storage root on the data disk, as a person's
 `groups/<id>/` beside `users/<id>/`, read and written by its members as their roles allow,
 through the same `forward_auth` check. A private server keeps both on its own persistent volume.
 
-### Networking needs a sign-in
+### Networking with and without a sign-in
 
-Running machines alone stays open to anyone, with no account. Hosting or joining a room needs a
-sign-in. Then every player in a room is a known person, not a typed name: a room's table shows
-who they are, a player can block someone, and a group's admins can moderate their own rooms.
+Running machines alone stays open to anyone, with no account. Rooms come in two kinds:
+
+- **Signed-in rooms.** Every player is a known person, not a typed name: a room's table shows who
+  they are, a player can block someone, and a group's admins can moderate their own rooms.
+  Grants and roles apply.
+- **Public rooms and demos, no account needed.** Anyone with the link can join, with a typed
+  name, as rooms work today. The table marks them as guests, and the room's preset decides what
+  a guest may do (Lab 1993 by default, watcher only for a demo on a stage).
+
+Each site turns public rooms on or off in its settings. hyperties.org keeps them on; a closed
+family or school server would turn them off.
 
 ### Groups
 

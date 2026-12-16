@@ -110,9 +110,10 @@ and `rsh` across; two computers not yet.
 - **[have]** A room's name is an Amsterdam bridge and eight random letters and digits, about
   40 bits, still short enough to read aloud. A join shows who is in a room, so the server allows
   an address 30 joins a minute: finding a room by trying names would take one address about a
-  hundred thousand years. **[need]** Hosting or joining a room needs a sign-in and a grant for
-  the room's game, with the player's role enforced by the room server and the page's switch;
-  blocking and moderation by each group's admins
+  hundred thousand years. **[need]** Signed-in rooms: a grant for the room's game, with the
+  player's role enforced by the room server and the page's switch; blocking and moderation by
+  each group's admins. Public rooms and demos with no account stay, as a setting each site turns
+  on or off
   ([groups, game roles and private servers](ACCOUNTS-AND-LIBRARY.md#groups-game-roles-and-private-servers-proposed-don-16-december-2026)).
 - **[have]** A player sees the others' public addresses in the ICE candidates (browsers already
   hide local ones behind mDNS names). `relay=1` in a player's link sends that player's traffic
