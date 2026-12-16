@@ -117,19 +117,37 @@
 	let dragAt = $state(/** @type {number | null} */ (null));
 	let viewW = $state(1024);
 	let viewH = $state(768);
-	/** The picture being pointed at, shown large beside the pointer, and its width over its height. @type {{ src: string, x: number, y: number, width: number, aspect: number } | null} */
+	/**
+	 * The picture being pointed at, shown large beside the pointer with its title and description,
+	 * since it covers the item they are written on. `aspect` is its width over its height.
+	 * @type {{ src: string, title?: string, description?: string, x: number, y: number, width: number, aspect: number } | null}
+	 */
 	let enlarged = $state(null);
-	/** @param {PointerEvent & { currentTarget: HTMLImageElement }} ev @param {string} src */
-	const enlarge = (ev, src) => {
+	/** The enlarged figure's height with its words, measured, to keep it inside the window. */
+	let enlargedH = $state(0);
+	/** Height kept for the title and description when sizing the picture. */
+	const CAPTION_ROOM = 170;
+	/** @param {PointerEvent & { currentTarget: HTMLImageElement }} ev @param {string} src @param {string} [title] @param {string} [description] */
+	const enlarge = (ev, src, title, description) => {
 		const img = ev.currentTarget;
-		enlarged = { src, x: ev.clientX, y: ev.clientY, width: img.naturalWidth || 1152, aspect: img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1152 / 900 };
+		enlarged = {
+			src,
+			title,
+			description,
+			x: ev.clientX,
+			y: ev.clientY,
+			width: img.naturalWidth || 1152,
+			aspect: img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1152 / 900
+		};
 	};
 	/** Where the enlarged picture goes: beside the pointer on the side with more room, inside the window, no bigger than it is. */
 	const enlargedBox = $derived.by(() => {
 		if (!enlarged) return null;
-		const w = Math.min(enlarged.width, viewW * 0.55, (viewH - 16) * enlarged.aspect);
-		const h = w / enlarged.aspect;
-		const left = enlarged.x < viewW / 2 ? enlarged.x + 24 : enlarged.x - 24 - w;
+		const room = enlarged.title || enlarged.description ? CAPTION_ROOM : 0;
+		const w = Math.max(160, Math.min(enlarged.width, viewW * 0.55, (viewH - 16 - room) * enlarged.aspect));
+		const h = enlargedH || w / enlarged.aspect + room;
+		const beside = enlarged.x < viewW / 2 ? enlarged.x + 24 : enlarged.x - 24 - w;
+		const left = Math.max(8, Math.min(beside, viewW - w - 8));
 		const top = Math.max(8, Math.min(enlarged.y - h / 2, viewH - h - 8));
 		return { left, top, w };
 	});
@@ -309,7 +327,8 @@
 		data-sveltekit-reload={reloads(node.entry) ? '' : undefined}
 		title={node.entry?.description}
 		onclick={(ev) => look(ev, node)}
-		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render started(node.entry)}{@render picture(node.entry?.picture, 'icon')}{node.title}{@render startSaid(node.entry)}</a
+		ondblclick={(ev) => (ev.preventDefault(), go(node))}
+		>{@render started(node.entry)}{@render picture(node.entry?.picture, 'icon', node.title, node.entry?.description)}{node.title}{@render startSaid(node.entry)}</a
 	>
 {/snippet}
 
@@ -321,12 +340,17 @@
 			aria-hidden="true"
 			data-sveltekit-reload={reloads(node.entry) ? '' : undefined}
 			onclick={(ev) => look(ev, node)}
-			ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render picture(node.entry.picture, 'card')}</a
+			ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render picture(node.entry.picture, 'card', node.title, node.entry.description)}</a
 		>
 	{/if}
 {/snippet}
 
-{#snippet picture(/** @type {string | undefined} */ src, /** @type {'icon' | 'card'} */ size)}
+{#snippet picture(
+	/** @type {string | undefined} */ src,
+	/** @type {'icon' | 'card'} */ size,
+	/** @type {string | undefined} */ title,
+	/** @type {string | undefined} */ description
+)}
 	{#if src}
 		<img
 			class={['picture', size]}
@@ -334,8 +358,8 @@
 			alt=""
 			title=""
 			loading="lazy"
-			onpointerenter={(ev) => enlarge(ev, src)}
-			onpointermove={(ev) => enlarge(ev, src)}
+			onpointerenter={(ev) => enlarge(ev, src, title, description)}
+			onpointermove={(ev) => enlarge(ev, src, title, description)}
 			onpointerleave={() => (enlarged = null)}
 		/>
 	{/if}
@@ -415,7 +439,7 @@
 									if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
 									ev.preventDefault();
 									location.assign(snapHref(node, row.slug));
-								}}><span class="start" aria-hidden="true">📸</span>{@render picture(row.picture, 'icon')}{row.name}<span class="sr-only">, resumes a snapshot saved in this browser</span></a
+								}}><span class="start" aria-hidden="true">📸</span>{@render picture(row.picture, 'icon', row.name, `${node.title}, saved in this browser ${when(row.time)}`)}{row.name}<span class="sr-only">, resumes a snapshot saved in this browser</span></a
 							>
 						</li>
 					{/each}
@@ -439,7 +463,18 @@
 <svelte:window bind:innerWidth={viewW} bind:innerHeight={viewH} onkeydowncapture={onkeydown} />
 
 {#if enlarged && enlargedBox}
-	<img class="enlarged" src={enlarged.src} alt="" style:left="{enlargedBox.left}px" style:top="{enlargedBox.top}px" style:width="{enlargedBox.w}px" />
+	<figure
+		class="enlarged"
+		aria-hidden="true"
+		bind:offsetHeight={enlargedH}
+		style:left="{enlargedBox.left}px"
+		style:top="{enlargedBox.top}px"
+		style:width="{enlargedBox.w}px"
+	>
+		{#if enlarged.title}<h1>{enlarged.title}</h1>{/if}
+		<img src={enlarged.src} alt="" />
+		{#if enlarged.description}<figcaption><span>{enlarged.description}</span></figcaption>{/if}
+	</figure>
 {/if}
 
 <div class={['catalog', { closed: !sidebar, dragging: dragAt !== null }]} style:--side="{shownWidth}px" style:--kept="{width}px">
@@ -1010,10 +1045,36 @@
 	.enlarged {
 		position: fixed;
 		z-index: 20;
+		margin: 0;
 		pointer-events: none;
 		border: 1px solid #4f9a50;
 		background: #000;
+		color: #d8e8d8;
 		box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.8);
+	}
+	.enlarged h1 {
+		color: #9fd89f;
+		margin: 0;
+		padding: 0.35rem 0.6rem 0.4rem;
+		font-size: 1.9rem;
+		line-height: 1.15;
+	}
+	.enlarged img {
+		display: block;
+		width: 100%;
+	}
+	.enlarged figcaption {
+		padding: 0.45rem 0.6rem 0.55rem;
+		font-size: 15px;
+		line-height: 1.35;
+		opacity: 0.85;
+	}
+	.enlarged figcaption span {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 5;
+		line-clamp: 5;
+		overflow: hidden;
 	}
 	.shot {
 		display: block;
