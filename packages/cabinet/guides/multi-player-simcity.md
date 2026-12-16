@@ -131,6 +131,27 @@ https://hyperties.org/machine/systems/news-workstation/simcity-x11/join/#room=ma
 **The network** panel beside the screen says how each player is reached: directly, through the
 local network, or through a TURN relay.
 
+### Who you let in
+
+When you share a link, you open your SPARCstation to everyone who joins. The machines in a room
+trust each other the way a 1993 lab did: root has no password, any machine can `rlogin` to any
+other, and any player can open windows on your screen. They can read your files, watch what you
+type, play sounds, take over your city or crash your machine. That is part of the game. It is a
+virtual world: the machine is an emulator in your browser tab, and it can't reach your computer
+any more than another web page can. A reload brings back a fresh machine.
+
+Five things do cross from the room to the real world:
+
+- **Your internet address.** Players who connect directly see it. Add `&relay=1` to keep it from
+  them.
+- **What you type.** Another player can read every key. Don't type a real password or anything
+  private into the machine.
+- **What you see and hear.** Anyone in the room can put any picture, text or sound on your
+  screen. Play with strangers only if you are fine with that.
+- **What you take out.** A screenshot is only a picture. Text or a file copied out of the machine
+  came from whoever was in the room. Don't run it on your computer.
+- **The link.** Anyone who has it can join. Send it only to the people you want to play with.
+
 ### At one computer
 
 - [Play on two screens](https://hyperties.org/machine/systems/news-workstation/simcity-x11/two-screens/):

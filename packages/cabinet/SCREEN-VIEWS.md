@@ -152,6 +152,20 @@ same tools and votes as a human player, or advises the human players at a mayor'
 rather than clicks, with "show me" drawing it on the map. The design is in MicropolisCore's
 [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#advisors-and-a-mayor-who-weighs-them-don-12-december-2026).
 
+## Copy screen and Copy clip [proposed] (Don, 16 December 2026)
+
+Every emulator screen gets two buttons: the SPARCstation's (each screen of a two-screen machine),
+the Apple ]['s, the PDP-10's terminals and the PDP-7's 340.
+
+- **Copy screen** puts the whole screen on the clipboard as a PNG, at the machine's own pixels,
+  ready to paste into a chat, a bug report or a document.
+- **Copy clip** lets you drag out a rectangle on the screen, then puts that part on the
+  clipboard as a PNG. Escape cancels.
+
+The 340 copies as PNG only; its SVG export stays the whole display. Both build on
+`apps/ties/src/lib/save-image.js` (`copyPicture` starts the clipboard write inside the click,
+which Safari requires), and use the same button and the same drag on every machine.
+
 ## The order of work
 
 1. Several views of a screen in the worker, cropped by pixels; `<ScreenView>`.

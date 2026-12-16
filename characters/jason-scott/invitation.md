@@ -81,6 +81,35 @@ The Sims 1 running in the browser, open source. The same WebGPU renderer will dr
 340, the Teletype and Heinz at the console in 3D, which makes modelling the machines mostly an
 art task ([the portrait](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/PORTRAIT.md)).
 
+## Since October: four machines, and a network between them
+
+The cabinet became a [Machine Room](https://hyperties.org/machine/). Beside the PDP-7 there are now:
+
+- **A PDP-10** running ITS, from the PDP-10/its project's build: MIT's Zork in MDL
+  ([play](https://hyperties.org/machine/games/zork/)), MacLisp and
+  [MACSYMA](https://hyperties.org/machine/languages/macsyma/). And TOPS-10 running Richard
+  Bartle's Essex [MUD](https://hyperties.org/machine/games/mud/).
+- **An Apple ][**, checked against microM8: [Little Computer People](https://hyperties.org/machine/games/little-computer-people/),
+  Infocom, Scott Adams, Terrapin Logo, Apple Pascal and my own ProDOS Forth.
+- **A SPARCstation 2** running SunOS 4.1.4 and OpenWindows 3, with NeWS
+  ([the desktop](https://hyperties.org/machine/systems/news-workstation/desktop/)). On it run the
+  two SimCitys I ported for DUX Software:
+  [SimCity, HyperLook Edition](https://hyperties.org/machine/systems/news-workstation/simcity-hyperlook/)
+  (1992) and Multi Player SimCity for X11 (1994).
+
+The machines are networked now. Each has an Ethernet adapter on a switch in the page, and players
+in different browsers join a room by link: their machines talk over WebRTC, through a TURN relay
+when they must. Two people can [play Multi Player SimCity](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/multi-player-simcity.md)
+together today, each with their own screen, voting on expensive builds and disasters
+([my 2016 demo on Linux](https://www.youtube.com/watch?v=_fVl4dGwUrA) shows the game).
+
+That raises questions I'd like your view on, collected as notes:
+[the agenda](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-agenda.md) ·
+[the Archive](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-archive.md) ·
+[rights](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-rights.md) ·
+[security](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-security.md) ·
+[networking](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-networking.md).
+
 ## Why I think you'd find it interesting
 
 You and the Archive made click-to-play emulation normal at library scale, and the cabinet's design
@@ -144,11 +173,18 @@ care I think Zork's source deserves too. Snorax's
 
 ## Things I'd like to talk about
 
-1. Whether cabinet tapes, listings and disk images would make sense as Archive items, with the
-   cabinet running them the way the Emularity runs MAME and DOSBox.
-2. A durable home for the PIXIE films and the Cambridge scans, with Cambridge's blessing.
-3. The Apple II thread from 2025: the cabinet's virtual instruments (an Engelbart mouse and keyset,
-   the DataHand) are designed to plug into an Apple ][ as well, once it has a 6502.
+1. Whether cabinet tapes, listings, disk images and snapshots would make sense as Archive items,
+   with the cabinet running them the way the Emularity runs MAME and DOSBox, and what the Archive
+   needs from an emulator to run it there
+   ([notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-archive.md)).
+   Rights come with that: what can be published, by whom, and how the Archive handles software
+   whose owner never released it, like SunOS, or no longer exists, like DUX
+   ([notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-rights.md)).
+2. Networked emulation: multiplayer for the software that was made for more than one person, and
+   keeping visitors safe when emulated machines talk to each other
+   ([networking](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-networking.md) ·
+   [security](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-security.md)).
+3. A durable home for the PIXIE films and the Cambridge scans, with Cambridge's blessing.
 4. Your own work, on a **Repo Show**: a recorded conversation whose stage is a public GitHub repo.
    textfiles.com and the BBS era, *GET LAMP*, Archive Team, and emulation at library scale.
 5. Adventures, MUDs and LLMs: what *GET LAMP*'s interviews say about play that MOOLLM should learn
