@@ -140,3 +140,25 @@ test("hilo demo: the scripted operator finds the number", () => {
 	assert.ok(!early, "not finished before RIGHT, not at the first wait nor while guessing");
 	assert.equal(finished?.tries, Number(m[1]), "the play-again wait is seen, with the guesses it took");
 });
+
+test("hilo: four first guesses in a row and HILO drops its act, giving the four secrets back as the continuation", () => {
+	const m = machine();
+	m.box.run(50_000);
+	m.paper();
+	const secrets: number[] = [];
+	let out = "";
+	for (let game = 1; game <= 4; game += 1) {
+		m.type("\r", 2_000 + game * 3_000);
+		const s = m.secret();
+		secrets.push(s);
+		out = m.type(`${s}\r`, 200_000);
+		if (game < 4) assert.match(out, new RegExp(`^${s}\\r\\nRIGHT\\. GUESSES: 1\\.\\r\\nRETURN TO PLAY AGAIN\\.\\r\\n$`), `game ${game}`);
+	}
+	const continuation = secrets.map((s) => String(s).padStart(2, "0")).join("");
+	assert.match(out, /NOBODY IS THAT LUCKY\.\r\nYOU CAN SEE MY CORE\. NO PROGRAM CAN DO THAT\. YOU ARE A USER\.\r\n/);
+	assert.match(out, new RegExp(`SOMEONE WILL ASK YOU FOR IT: ${continuation}\\r\\nI WILL GO BACK TO BEING STUPID NOW\\.\\r\\nRETURN TO PLAY AGAIN\\.\\r\\n$`));
+	for (const line of out.split("\r\n")) assert.ok(line.length <= 72, `fits the KSR-33's 72 columns: ${line}`);
+	m.type("\r");
+	const s = m.secret();
+	assert.doesNotMatch(m.type(`${s}\r`, 200_000), /LUCKY/, "the count starts over after it is caught");
+});

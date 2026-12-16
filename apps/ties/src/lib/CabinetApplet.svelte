@@ -403,7 +403,7 @@
 			if (c) {
 				challengeRow = c.win(done) ? challengeRow + 1 : 0;
 				if (challengeRow >= c.row) {
-					challenges.complete(c.id);
+					challenges.complete(c.id, c.clue?.read(cpu) ?? null);
 					challengeRow = 0;
 					challengeNews = `${c.label}: done, ${c.row} in a row.`;
 				} else challengeNews = challengeRow ? `${c.label}: ${challengeRow} of ${c.row}.` : '';
@@ -4085,6 +4085,7 @@
 							>{when ? `Done ${new Date(when).toLocaleDateString()}.` : ''}
 							{challengeRow ? `${challengeRow} of ${c.row} in a row.` : when ? 'Again?' : ''}</span
 						>
+						{#if c.clue && challenges.clue(c.id)}<span class="challenge-clue">Your {c.clue.label}: <code>{challenges.clue(c.id)}</code>.</span>{/if}
 						<span class="sr-only" aria-live="polite">{challengeNews}</span>
 					</p>
 					{#if c.how?.length}

@@ -491,7 +491,13 @@ export const PROGRAMS = [
 				{ text: 'Return to play again, and look again: the number is new each game.' }
 			],
 			row: 4,
-			win: (done) => done.tries === 1
+			win: (done) => done.tries === 1,
+			// HILO catches the streak itself and prints the four secrets as a continuation: the clue
+			// this goal leaves for the next, different for every player.
+			clue: {
+				label: 'continuation',
+				read: (cpu) => ['k1', 'k2', 'k3', 'k4'].map((k) => String(cpu.read(hiloProgram?.symbols.get(k) ?? 0) & 0o777777).padStart(2, '0')).join('')
+			}
 		},
 		demoTitle: 'Reboot and let a scripted operator play one game by halving',
 		switches: 0,
