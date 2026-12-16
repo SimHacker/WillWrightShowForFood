@@ -1,0 +1,14 @@
+recipe: probe-toolchain
+about: >
+  A test, saving no snapshot: what the SimCityNet workstation has for building SimCity from
+  source. The C compilers and assembler, X11 and OpenWindows headers and libraries, an XPM
+  library, the running sim and how it is linked, and the free space. The answers are in
+  m0-titan.txt.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+steps:
+  - wait: 2
+  - event: [titan, rsh, "uname -a; cat /etc/motd | head -3; ls -l /usr/bin/cc /usr/lib/ccom /usr/lib/cpp /usr/lib/c2 /usr/lib/iropt /usr/lib/cg /bin/as /usr/bin/ld /usr/bin/make /usr/ucb/cc /usr/lang/acc /usr/lang/SC* /usr/local/bin/gcc* /usr/local/lib/gcc* 2>&1; echo; ls /usr/openwin/include/X11 | head -20; ls /usr/openwin/include/X11 | wc -l; ls -l /usr/openwin/lib/libX11* /usr/openwin/lib/libXext* /usr/lib/libXpm* /usr/local/lib/libXpm* /usr/openwin/lib/libXpm* 2>&1; ls /usr/include/stdio.h /usr/include/sys/socket.h 2>&1; df -k / /usr /tmp /home 2>&1"]
+  - wait: { console: "rsh status", port: titan, within: 600 }
+  - event: [titan, rsh, "ps axww | grep -v grep | grep -i sim; ls -l /usr/local/simcity* /usr/local/games 2>&1 | head; for f in `ps axww | awk '/res\\/sim/ {print $5}'`; do file $f; ls -l $f; done"]
+  - wait: { console: "rsh status", port: titan, within: 600 }
