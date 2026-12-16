@@ -8,7 +8,10 @@
   library scale, and what still doesn't.
 - Sound in browser emulation: what the Emularity learned since 2015, when Jason told David sound
   was one of the hardest problems; and the cabinet's [AM radio](../../packages/cabinet/AM-RADIO.md),
-  which models the transistor radio hackers set on the PDP-7.
+  which models the transistor radio hackers set on the PDP-7. The easier and more melodic
+  alternative is the [bus dance](../../packages/cabinet/AM-RADIO.md#approaches-from-physics-to-pure-invention):
+  a music engine driven by the emulator, the Korz instrumentation and the devices it watches,
+  playing on the PDP-7 and the Apple ][ today.
 - Rescuing the Living Computer Museum's PDP-7 videos, the only recordings of its "munching tunes"
   on a radio; one was declined by the Wayback Machine in September 2026.
 - David Rosenthal's 2015 Mellon report on emulation: his QA description of Jason's method (boot
