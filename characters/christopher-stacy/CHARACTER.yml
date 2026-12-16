@@ -29,6 +29,11 @@ bio:
     7 Sep 1982) and "A Guide to ITS Operations: Useful Spells And Incantations" (AI WP 227,
     27 Jan 1982).
 
+with_don: >
+  Welcomed Don to the AI Lab when Don visited as a kid, and showed him around. In his office,
+  with a Lisp machine and an Ann Arbor Ambassador, he pointed at the stereo: "This is the Most
+  Important Machine In The Room." Then he put on some music. (Don's memory, told 16 December 2026.)
+
 sources:
   local:
     - sources/ai-wp-235-getting-started-1982/AI_WP_235.pdf

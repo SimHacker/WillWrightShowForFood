@@ -73,6 +73,15 @@ text, with links to the copies on the ITS wiki and the Wayback Machine.
   12-yr-old..." is addressed to him. Kent's page on
   [`:TEACH;LISP` and the bright 12-year-olds](../kent-pitman/teach-lisp.md) quotes it.
 
+## Don's visit
+
+Don, visiting the AI Lab as a kid, was welcomed by Chris Stacy, who showed him around. In
+Chris's office, with a Lisp machine, an Ann Arbor Ambassador and other hardware, Chris pointed
+at the stereo, said "This is the Most Important Machine In The Room", and put on some music.
+The lab had played music on purpose for years: the PDP-6's two speakers and stereo amplifier,
+which Guy Steele heard play a Brandenburg concerto when he toured the lab at about twelve
+([AM radio](../../packages/cabinet/AM-RADIO.md)).
+
 ## Conversation
 
 Not invited yet. Things to ask him: how the guide was written and updated,
