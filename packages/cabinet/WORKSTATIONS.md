@@ -95,6 +95,32 @@ number of views, with no lock where none is needed yet:
 
 A second view goes in beside the first, and a lock goes on the row when a screen wants one.
 
+### The Apple's views: both hi-res pages, and the Videoterm apart [planned] (Don, 16 December 2026)
+
+Don: "you could have a hgr view and an hgr2 view to watch double buffered drawing happen!" And a
+separate 80-column card view, so the Apple's own 40-column text, GR or HGR page shows at the same
+time as the Videoterm.
+
+Today the glass shows one picture: what the soft switches select, with the Videoterm's canvas on
+top of it while the Videoterm is showing. The plan is more views in the Apple's row, each one
+opened, closed and moved like the SPARC's screens:
+- **HGR and HGR2**: hi-res pages 1 (`$2000`) and 2 (`$4000`) painted from RAM every frame,
+  whichever one the switches show. A program that draws on one page while showing the other
+  draws in plain sight. `paint` in `korz-apple.svelte.js` already does it with the mode fixed:
+  `{ graphics: true, hires: true, mixed: false, page2 }`.
+- **TEXT, TEXT2, GR and GR2** the same way, from `$400` and `$800`, for programs that flip text
+  or lo-res pages.
+- **The Videoterm** as its own view, painted every frame whether it is showing or not
+  (`Videx.paint`), and the monitor showing the Apple's own video under it, not covered. Then
+  the 40-column screen and the 80 columns are both readable at once.
+- **Which page is showing** is marked on its view, from the soft switches   (`modes()`: `HGR2`,
+  `TEXT`, `MIXED`).
+
+On the Korz rungs only: microM8 keeps its memory behind the Go core. The Apple //e's 80 columns
+interleave two 40-column pages, main and auxiliary memory, so a view of one text page shows
+every other character. The Korz Apples are ][+ boards whose 80 columns come from the
+Videoterm's own screen RAM, so that case doesn't come up.
+
 This is what x2x (1990s, X11), Synergy (2001), Microsoft's Mouse without Borders and Apple's
 Universal Control do across real computers: one mouse and keyboard, many screens, an
 arrangement of edges.

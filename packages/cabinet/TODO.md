@@ -30,6 +30,9 @@ to 32K.
 
 ## Will
 
+- **The Apple's views**: HGR and HGR2 side by side to watch double-buffered drawing, the text
+  and lo-res pages, and the Videoterm as its own view beside the Apple's 40 columns
+  ([WORKSTATIONS.md](WORKSTATIONS.md#the-apples-views-both-hi-res-pages-and-the-videoterm-apart-planned-don-16-december-2026)).
 - **Separate pens mode** (cabinet setting): a hit flag, coordinates and tag latch per pen
   ([DESIGN.md, The light pen](DESIGN.md#the-light-pen)).
 - **Forth pen words** `pen?`, `pen@`, `resume`, `tag@`, and Forth interrupt handlers
