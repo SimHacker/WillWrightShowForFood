@@ -637,8 +637,10 @@ folders:
     and MUD; the PDP-7's programs booted fresh, HILO, LANDER and UNIX on paper, SYMELEC, the
     light pen test, DUEL and the Forth programs on the 340; the Forth programs built as the
     page builds them, kernel and rings assembled, their files compiled on the machine, with
-    their devices and the page's waving hand; not the SPARCstation, whose snapshot recipes save
-    their own screen), writes
+    their devices and the page's waving hand; the Apple apps in `disks/apple2/APPS.yml` booted
+    on the Korz Apple ][+ from their first start's disks, or the shot's `start`, with `insert`
+    and `actions` steps that do what the app's action buttons do, pictured as a PNG; not the
+    SPARCstation, whose snapshot recipes save their own screen), writes
     `apps/ties/static/pictures/shots/<id>.svg`, and sets the entry's `picture:` to it with
     `?` and the first eight hex digits of its SHA-1, leaving the YAML's comments alone. Paper
     and 340 pictures are SVG: the paper's lines (`src/save/picture.ts` `paperSvg`) in a

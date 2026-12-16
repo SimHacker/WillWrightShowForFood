@@ -12,8 +12,9 @@
 // paper instead of writing anything.
 //
 // A shot:
-//   from: paper            what is pictured: paper (the console's or teletype's last lines)
-//                          or 340 (the PDP-7's Type 340: every stroke of a refresh)
+//   from: paper            what is pictured: paper (the console's or teletype's last lines),
+//                          340 (the PDP-7's Type 340: every stroke of a refresh) or screen (an
+//                          Apple app's, disks/apple2/APPS.yml, as a PNG: apple2-<id>.png)
 //   rows: 36               paper: how many of the last lines; cols: how wide, longer lines cut
 //   refresh: 20000         340: how many cycles of strokes make the picture
 //   steps:                 after the snapshot loads: type TEXT (\r Return, \e Altmode, ^X
@@ -70,11 +71,15 @@ import { Type340 } from "../dist/plugins/type340.js";
 import { loadSymelec } from "../dist/symelec-fixtures.js";
 import { paperSvg } from "../dist/save/picture.js";
 import { unpackZip } from "../dist/save/zip.js";
+import { Apple2Plus, DiskII, glyphsFromRom, HIRES_PALETTE, hiresLine, textRows } from "../dist/korz/apple2/index.js";
+import { Korz6502 } from "../dist/korz/m6502.js";
+import { encodePng } from "../dist/angel/png.js";
+import { APPLE_HZ } from "../dist/angel/angel.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CABINET = join(HERE, "..");
 const SHOTS = join(CABINET, "../../apps/ties/static/pictures/shots");
-const CATALOGS = ["its/catalog.yml", "tapes/catalog.yml"];
+const CATALOGS = ["its/catalog.yml", "tapes/catalog.yml", "disks/apple2/APPS.yml"];
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -415,7 +420,109 @@ const pdp7Screen = async (entry, shot) => {
 	return toSvg([...strokes.values()], { size: 512 });
 };
 
+/**
+ * An Apple app booted on the Korz Apple ][+ with a language card, its first start's disks in
+ * the drives (or the shot's `start`, by label), the shot's steps played: run S, type TEXT, wait
+ * TEXT (until the text screen shows it), insert { drive1: disk } as an app's actions do, and
+ * actions S (for S seconds the app's actions answer the prompts they name, as on the page). The screen as a PNG, each line twice, text white on
+ * black and graphics in color, as scripts/lcp-angel.mjs paints it.
+ */
+async function appleScreen(entry, shot) {
+	const roms = (f) => new Uint8Array(readFileSync(join(CABINET, "roms/apple2", f)));
+	const start = shot.start ? entry.starts.find((s) => s.label === shot.start) : entry.starts[0];
+	if (!start) throw new Error(`${entry.id}: no start ${shot.start}`);
+	const board = new Apple2Plus(roms("apple2plus.rom"));
+	board.installLanguageCard();
+	const disk = new DiskII(roms("diskii.rom"));
+	const insert = (drive, id) => {
+		const file = entry.disks[id]?.file;
+		if (!file) throw new Error(`${entry.id}: no disk ${id}`);
+		disk.insert(drive, new Uint8Array(readFileSync(join(CABINET, "disks/apple2", file))), file.split("/").at(-1));
+	};
+	start.drives.forEach((id, i) => insert(i + 1, id));
+	board.plug(6, disk);
+	const cpu = new Korz6502(board, { korz: "compile" });
+	cpu.reset();
+	const keys = [];
+	const run = (seconds) => {
+		const end = board.cycles + seconds * APPLE_HZ;
+		while (board.cycles < end) {
+			cpu.step();
+			if (keys.length && !(board.key & 0x80)) board.press(keys.shift());
+		}
+	};
+	const screenText = () => textRows((a) => board.ram[a] ?? 0, board.mode().page2 ? 0x800 : 0x400).join("\n");
+	for (const step of shot.steps ?? []) {
+		if (step.run !== undefined) run(Number(step.run));
+		else if (step.insert) for (const [drive, id] of Object.entries(step.insert)) insert(Number(drive.replace("drive", "")), id);
+		else if (step.actions !== undefined) {
+			// The app's actions answer their prompts, as the page's screen angel does, a screen once.
+			let answered = "";
+			for (let t = 0; t < Number(step.actions); t += 0.25) {
+				run(0.25);
+				const text = screenText();
+				// The longest prompt on the screen: FLIP DISK OVER AND HIT RETURN, not HIT RETURN.
+				const act = keys.length ? undefined : (entry.actions ?? []).filter((a) => a.prompt && text.includes(a.prompt)).sort((a, b) => b.prompt.length - a.prompt.length)[0];
+				if (!act || answered === text) continue;
+				answered = text;
+				for (const [drive, id] of Object.entries(act.insert ?? {})) insert(Number(drive.replace("drive", "")), start.use?.[id] ?? id);
+				for (const c of act.keys ?? "") keys.push(c.charCodeAt(0));
+			}
+		}
+		else if (step.type !== undefined) for (const c of unescape(String(step.type))) keys.push(c.charCodeAt(0));
+		else if (step.wait !== undefined) {
+			const text = unescape(String(step.wait));
+			let spent = 0;
+			while (spent < 120 && !screenText().includes(text)) {
+				run(0.25);
+				spent += 0.25;
+			}
+			if (!screenText().includes(text)) throw new Error(`${entry.id}: gave up waiting for ${JSON.stringify(text)}; the screen says\n${screenText()}`);
+		}
+	}
+	while (keys.length) run(0.05);
+	run(0.5);
+	const face = glyphsFromRom(roms("chargen.rom"));
+	const W = 560, H = 192;
+	const data = new Uint8ClampedArray(W * H * 2 * 4);
+	const put = (x, y, [r, g, b]) => {
+		for (const yy of [2 * y, 2 * y + 1]) data.set([r, g, b, 255], (yy * W + x) * 4);
+	};
+	const mode = board.mode();
+	const ram = board.ram;
+	const hiresBytes = new Uint8Array(40);
+	for (let y = 0; y < H; y++) {
+		const below = mode.mixed && y >= 160;
+		const hires = mode.graphics && mode.hires && !below;
+		const lores = mode.graphics && !mode.hires && !below;
+		const textAt = (mode.page2 ? 0x800 : 0x400) + ((y >> 3) & 7) * 0x80 + (y >> 6) * 0x28;
+		if (hires) {
+			const at = (mode.page2 ? 0x4000 : 0x2000) + (y & 7) * 0x400 + ((y >> 3) & 7) * 0x80 + (y >> 6) * 0x28;
+			for (let col = 0; col < 40; col++) hiresBytes[col] = ram[at + col] ?? 0;
+			const colors = hiresLine(hiresBytes);
+			for (let x = 0; x < W; x++) put(x, y, HIRES_PALETTE[colors[x]] ?? [0, 0, 0]);
+			continue;
+		}
+		for (let col = 0; col < 40; col++) {
+			const byte = ram[textAt + col] ?? 0;
+			if (lores) {
+				const color = HIRES_PALETTE[y & 4 ? byte >> 4 : byte & 0xf] ?? [0, 0, 0];
+				for (let b = 0; b < 14; b++) put(col * 14 + b, y, color);
+				continue;
+			}
+			const bits = (face[(byte & 0x3f) * 8 + (y & 7)] ?? 0) ^ (byte < 0x40 ? 0x7f : 0);
+			for (let b = 0; b < 7; b++) {
+				const c = (bits >> b) & 1 ? [0xf0, 0xf0, 0xf0] : [0, 0, 0];
+				put(col * 14 + b * 2, y, c);
+				put(col * 14 + b * 2 + 1, y, c);
+			}
+		}
+	}
+	return { png: await encodePng({ width: W, height: H * 2, data }) };
+}
+
 const PICTURERS = {
+	apple2: { screen: appleScreen },
 	pdp10: { paper: (entry, shot) => (entry.runs.boot === "tops10" ? tops10Paper(entry, shot) : itsPaper(entry, shot)) },
 	pdp7: { paper: pdp7Paper, 340: pdp7Screen },
 };
@@ -433,10 +540,14 @@ for (const rel of CATALOGS) {
 	const doc = parseDocument(readFileSync(file, "utf8"));
 	const defaults = doc.get("defaults")?.toJSON() ?? {};
 	let changed = false;
-	for (const node of doc.get("entries").items) {
+	const apps = !doc.has("entries");
+	for (const node of doc.get(apps ? "apps" : "entries").items) {
 		const raw = node.toJSON();
-		if (!raw.shot || (wanted.size && !wanted.has(raw.id))) continue;
-		const entry = { ...raw, runs: { ...defaults.runs, ...raw.runs } };
+		// An Apple app's catalog id is apple2:<id> (src/apple2/disk-catalog.ts), its picture apple2-<id>.
+		const id = apps ? `apple2:${raw.id}` : raw.id;
+		const file = id.replace(":", "-");
+		if (!raw.shot || (wanted.size && !wanted.has(id))) continue;
+		const entry = { ...raw, runs: apps ? { machine: "apple2" } : { ...defaults.runs, ...raw.runs } };
 		const from = raw.shot.from ?? "paper";
 		const make = PICTURERS[entry.runs.machine]?.[from];
 		if (!make) {
@@ -448,13 +559,14 @@ for (const rel of CATALOGS) {
 			// Paper comes back as lines; a screen as its SVG.
 			const got = await make(entry, raw.shot);
 			if (dry) {
-				console.log(`== ${raw.id}\n${typeof got === "string" ? `${(got.match(/<(line|circle) /g) ?? []).length} strokes` : got.slice(-Number(raw.shot.rows ?? 36)).join("\n")}`);
+				const said = got.png ? `${got.png.length} bytes of PNG` : typeof got === "string" ? `${(got.match(/<(line|circle) /g) ?? []).length} strokes` : got.slice(-Number(raw.shot.rows ?? 36)).join("\n");
+				console.log(`== ${id}\n${said}`);
 				continue;
 			}
-			const svg = typeof got === "string" ? got : paperSvg(got, { cols: raw.shot.cols, rows: raw.shot.rows });
+			const [bytes, ext] = got.png ? [got.png, "png"] : [typeof got === "string" ? got : paperSvg(got, { cols: raw.shot.cols, rows: raw.shot.rows }), "svg"];
 			mkdirSync(SHOTS, { recursive: true });
-			writeFileSync(join(SHOTS, `${raw.id}.svg`), svg);
-			const url = `/pictures/shots/${raw.id}.svg?${createHash("sha1").update(svg).digest("hex").slice(0, 8)}`;
+			writeFileSync(join(SHOTS, `${file}.${ext}`), bytes);
+			const url = `/pictures/shots/${file}.${ext}?${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
 			if (node.get("picture") !== url) {
 				if (node.has("picture")) node.set("picture", url);
 				else {
@@ -463,7 +575,7 @@ for (const rel of CATALOGS) {
 				}
 				changed = true;
 			}
-			console.log(`${raw.id}: ${url}`);
+			console.log(`${id}: ${url}`);
 		} catch (e) {
 			console.error(e.message);
 			failed++;

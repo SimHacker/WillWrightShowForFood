@@ -39,8 +39,8 @@
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
-#                      year past 1999 and its own window at the top right
-#                      (system runs home, apps, news11, nemacs, sdi, hyperlook, sounddev,
+#                      year past 1999, its own window at the top right and its status window
+#                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook, sounddev,
 #                      simmulti, simcitynet, lite, mail and apache)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
@@ -661,11 +661,15 @@ www() {
 #   under the windows of what runs in it, 14 and 13 pixels in from the corner as it shipped at
 #   the bottom left: its saved ScreenX 14 and ScreenY 13 become 969 (1152 - 169 wide - 14) and
 #   629 (900 - 258 high - 13).
+# - Its status window, as it shipped at the bottom right over the Virtual Universe, opens under
+#   it, 13 pixels below, the two right edges in line: ScreenX 803 and ScreenY 9 become 801
+#   (969 + 169 - 337 wide) and 535 (629 - 13 - 81 high).
 hyperlook() {
 	local rt=/home/HyperLook1.5-runtime
 	$U get "$SYS" $rt/src/HyperLook/util.ps "$T/util.ps"
 	$U get "$SYS" $rt/stacks/system/system.stack "$T/system.stack"
-	python3 - "$T/util.ps" "$T/system.stack" <<'EOF'
+	$U get "$SYS" $rt/stacks/system/SystemStatus.stack "$T/SystemStatus.stack"
+	python3 - "$T/util.ps" "$T/system.stack" "$T/SystemStatus.stack" <<'EOF'
 import sys
 def patch(p, old, new, what):
     d = open(p, "rb").read()
@@ -677,9 +681,12 @@ def patch(p, old, new, what):
 patch(sys.argv[1], "80 08 80 02 a6 65 a6 37 81 07 6c c9", "80 08 80 02 a6 65 a6 37 81 07 d0 c9", "the year's 1900")
 patch(sys.argv[2], "2f 53 63 72 65 65 6e 58 80 0e b4 2f 53 63 72 65 65 6e 59 80 0d b4",
       "2f 53 63 72 65 65 6e 58 81 03 c9 b4 2f 53 63 72 65 65 6e 59 81 02 75 b4", "ScreenX 14 ScreenY 13")
+patch(sys.argv[3], "2f 53 63 72 65 65 6e 58 81 03 23 b4 2f 53 63 72 65 65 6e 59 80 09 b4",
+      "2f 53 63 72 65 65 6e 58 81 03 21 b4 2f 53 63 72 65 65 6e 59 81 02 17 b4", "ScreenX 803 ScreenY 9")
 EOF
 	$U put "$SYS" "$T/util.ps" $rt/src/HyperLook/util.ps --gid 10 --mode 644
 	$U put "$SYS" "$T/system.stack" $rt/stacks/system/system.stack --gid 10 --mode 644
+	$U put "$SYS" "$T/SystemStatus.stack" $rt/stacks/system/SystemStatus.stack --gid 10 --mode 644
 }
 
 sdi() {
