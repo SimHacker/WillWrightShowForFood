@@ -112,7 +112,7 @@ Paths are folded to lower case (the teletype has none) and mounted by prefix, lo
 | `/browser` | the browser's localStorage, three bytes a word, base64 | `StorageMount` |
 | `/proc` | made on demand from the cabinet's state, read-only | `ProcMount` |
 | `/user` | planned: the person's own files, a folder picked with the File System Access API, or a synced store | |
-| `/net` | planned: a TitanPort over WebSocket, tiny-titan as a real server | |
+| `/net` | planned: a TitanPort over WebSocket, tiny-titan as a real server, at its own address on the cabinet's network ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#titan-on-the-network-an-address-that-is-us-proposed-don-16-december-2026)) | |
 
 A name ending `.gz` is stored gzipped and unzipped on read (CompressionStream). Other suffixes
 could pick other codecs the same way.

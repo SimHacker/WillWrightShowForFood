@@ -107,6 +107,61 @@ The same bridge reaches machines with no TCP of their own: a telnet to it from t
 of ITS's MTY terminal lines, so Don's PostScript terminal emulator on the NeWS workstation plays
 Zork on the cabinet's PDP-10 (Don, 12 December 2026; [NEWS-HACKERS.md](sparcstation/NEWS-HACKERS.md#on-the-network)).
 
+## Titan on the network: an address that is us [proposed] (Don, 16 December 2026)
+
+Serial lines are scarce: a Sun has two, and SimCityNet already uses ttyb for its whole channel.
+Both of the guest's interpreters can listen on a socket instead, so the cabinet's side wants
+an address of its own on the network, one that guests can connect to and that connects to
+them. That address is tiny-titan, the realm's one host behind every machine
+([TINY-TITAN.md](TINY-TITAN.md#one-titan-for-every-machine)), given a TCP stack.
+
+- **The address.** To its own fleet's guests, Titan is the router, `192.168.60.1`, which every
+  adapter already answers for: the adapter hands what is for `.1` to its realm's Titan
+  instead of answering it alone. To the room, player *p*'s Titan is `10.0.`*p*`.1` (machines
+  start at `.10`), so another player's Titan or Sun can reach ours. ARP, ICMP and TFTP at `.1`
+  stay as they are.
+- **The stack.** A small TCP in TypeScript (`src/net/tcp.ts`): open and listen, in-order data,
+  retransmission on a timer, a fixed window, and no congestion control. The wire is a switch in
+  the browser that loses nothing but a full queue. Tested against frames SunOS 4's TCP sends.
+- **The API is the port the lines already use.** `titan.net.connect(ip, port)` and
+  `titan.net.listen(port, fn)` give the same `{ write, read }` byte port as ttyb
+  (`@wwsff/simcitynet`'s `Port`), so `SimCityTcl` runs over a TCP connection unchanged, and a
+  psh connection is a line like any other.
+- **Connecting to ourselves.** Titan's own services listen at its address. The guests reach them,
+  other players' machines reach them through the room, and the page reaches them too, without
+  packets: a connection from Titan to its own address is a loopback pair. One way in, wherever
+  the caller is:
+  - the machine link's JSON lines on a port, so a Tcl or PostScript program in the guest can
+    drive the cabinet, its own machine and the others;
+  - tiny-tip and the telnet bridge on 23;
+  - time on 37, and names, which TFTP serves today;
+  - the file mounts (`/tmp`, `/browser`, later `/user`), as what tiny-titan's `/net` mount
+    planned.
+- **Beyond the room.** In Node (a live run, `sparc-link.mjs`), Titan's `connect` can reach a
+  real host with `node:net`. In a browser it goes through a WebSocket relay on hyperties.org.
+  Both reach only an operator's list of hosts, never an open relay.
+
+What listens in the guest:
+
+- **SimCity's Tcl.** DUX linked `tkrawtcp.c` into `res/sim`, so its Tcl listens with
+  `connect -server "" PORT` (every address; `connect -server` alone crashes it), takes a
+  connection with `accept`, and reads it with `filehandler FILE r PROC`. `accept` sets
+  `connect_info(FILE)` to the peer's address and port, so the control port refuses anyone but
+  `192.168.60.1`. What comes in is evaluated in SimCity's own interpreter, as on ttyb. The
+  SimCityNet protocol moves to this connection as it is (`c`, `u`, `e`, `b`, `r`), and ttyb goes
+  back to being a serial line.
+- **NeWS.** The server listens on 2000, and every connection is a new PostScript process with
+  its own dictionary stack, as psh's are. Sending `executive` makes that connection a read,
+  evaluate, print loop. `(%socketlPORT) (r) file` and `acceptconnection` listen on any other
+  port.
+- **HyperLook SimCity.** When WASM Micropolis replaces `sim`, the protocol adaptor is the client
+  connection. What it sends runs in that connection's process, with its dictionary stack and
+  userdict, so an executive in the client's context is the adaptor passing typed PostScript
+  through. **[open]** Running in another process's context from a new connection: NeWS
+  processes do not execute each other's code, so it would go as an event to a process that
+  handles it by executing it. That depends on how HyperLook's client connection takes events,
+  to be read from its client library.
+
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 
 A player can run several machines: a SPARCstation for SimCity, another for NeWS, ITS on a

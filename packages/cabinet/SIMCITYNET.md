@@ -185,6 +185,9 @@ Each step ends in something that can be shown.
    The socket is already in the game: DUX linked `tkrawtcp.c` into `res/sim`, so its Tcl has
    `connect [-server] address_spec`, `accept`, `filehandler f ?mode command?` and `shutdown`.
    `connect -server` with no address crashes SimCity.
+   The port's other end is Titan at `192.168.60.1`, with a TCP stack of its own, and the whole
+   ttyb protocol moves to it
+   ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#titan-on-the-network-an-address-that-is-us-proposed-don-16-december-2026)).
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
    adapter at `.1`, the switch; two machines, `ping m1`. Built (13 December 2026,
    VIRTUAL-NETWORK.md): the switch is a SharedWorker, so the two machines can be in one tab or
