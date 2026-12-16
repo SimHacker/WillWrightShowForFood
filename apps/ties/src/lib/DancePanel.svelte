@@ -5,7 +5,8 @@
 	 * play/stop again, the volume, style, Eno tracks, tempo and listened words, `extra` (the
 	 * Apple's Prompts switch), and the music seed: the machine's switches, jiggled, copied as a
 	 * line for a cartridge's definition or as a link, pasted back, and kept as named favorites.
-	 * `speech` names the machine's own speech switch on the same toolbar, drawn right after DANCE.
+	 * `speech` names the machine's own speech switch on the same toolbar, drawn just before DANCE,
+	 * so the dice after DANCE stays beside it.
 	 */
 	import Outline from './Outline.svelte';
 	import Pinnable from './Pinnable.svelte';
@@ -170,7 +171,7 @@
 
 <!-- The dance's controls; compact is the toolbar's look. -->
 {#snippet play(compact = false)}
-	<button
+	{#if speech && bar.controls.has(speech)}<span class="speech">{@render bar.controls.get(speech)?.render(compact)}</span>{/if}<button
 		type="button"
 		class={{ chip, on: dance.on }}
 		aria-pressed={dance.on}
@@ -178,7 +179,7 @@
 		title={dance.on ? 'Stop the bus dance' : "Play the bus dance: hear the machine work, each part its own instrument"}
 		onpointerdown={(e) => e.preventDefault()}
 		onclick={() => dance.toggle()}>{dance.on ? '⏹️' : '▶️'} DANCE 💃</button
-	>{#if speech}{@render bar.controls.get(speech)?.render(compact)}{/if}
+	>
 {/snippet}
 
 {#snippet actions()}
@@ -435,6 +436,10 @@
 </Outline>
 
 <style>
+	.speech {
+		display: inline-flex;
+		margin-right: 0.4rem;
+	}
 	.die {
 		background: #eee;
 		color: #000;

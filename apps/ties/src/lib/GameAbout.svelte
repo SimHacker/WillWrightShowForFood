@@ -40,16 +40,18 @@
 		flex-wrap: wrap;
 		gap: 0.2rem 1rem;
 	}
+	/* Each name runs on into what it is, as a line of prose: no column of white beside the names. */
 	.names {
-		display: grid;
-		grid-template-columns: max-content 1fr;
-		gap: 0.15rem 0.7rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		line-height: 1.35;
 	}
-	.names li {
-		display: contents;
+	.names .for {
+		margin-left: 0.5em;
 	}
 	.for {
 		opacity: 0.7;

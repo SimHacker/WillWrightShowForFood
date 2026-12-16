@@ -3947,6 +3947,7 @@
 				<RateSlider rates={RATES} index={rateIndex} onpick={setRate} keys={EMULATOR_KEYS_HELP} />
 				{#if embedded}
 					<!-- Embedded, there is no toolbar to hold the dance's button. -->
+					<span class="speech-chip">{@render ttySpeakChip(true)}</span>
 					<button
 						type="button"
 						class="chip"
@@ -3954,7 +3955,7 @@
 						aria-pressed={dance.on}
 						title="{dance.on ? 'Stop' : 'Play'} the bus dance: hear the PDP-7, the 340 and the Forth device work, each its own instrument, over a saucer hum that rises with the speed. Its controls are under VM Radio."
 						onclick={() => dance.toggle()}><span aria-hidden="true">{dance.on ? '⏹️' : '▶️'}</span> DANCE <span aria-hidden="true">💃</span></button
-					>{@render ttySpeakChip(true)}
+					>
 				{/if}
 				<span class="reset-pull">
 					{#if resetPull >= 0}
@@ -4742,6 +4743,10 @@
 </figure>
 
 <style>
+	/* The row's own spacing applies to the chip inside. */
+	.speech-chip {
+		display: contents;
+	}
 	.headline {
 		margin: 0 0 0.4rem;
 	}
