@@ -400,7 +400,7 @@
 		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-workbench', title: 'Guide: NeWS Workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws'] },
 		{ id: 'sparc-guide-self', title: 'Guide: Self', at: 'packages/cabinet/guides/sparc-self.md', hint: 'Self 4.0, and compilers all the way down', systems: ['newsws'] },
-		{ id: 'sparc-guide-simcity-x11', title: 'Guide: Multi Player SimCity for X11', at: 'packages/cabinet/guides/sparc-simcity-x11.md', hint: 'SimCity 2.17, Tcl/Tk, several players', systems: [] },
+		{ id: 'sparc-guide-simcity-x11', title: 'Guide: Multi Player SimCity, quick start', at: 'packages/cabinet/guides/multi-player-simcity.md', hint: 'Mouse, keys, and playing alone, at one computer, or across the network', systems: [] },
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },
 		{ id: 'sparc-guide-openwindows', title: 'Guide: OpenWindows 3', at: 'packages/cabinet/guides/sparc-openwindows.md', hint: 'The desktop, its tools, and the speaker', systems: ['sunos413'] },
 		{ id: 'sparc-guide-news', title: 'Guide: NeWS', at: 'packages/cabinet/guides/sparc-news.md', hint: 'The PostScript window system under OpenWindows', systems: ['sunos413'] },
@@ -416,7 +416,7 @@
 	 * as a call, through the adaptor that gives a console to type on, the interface's line to
 	 * watch, and eval for the guide. ttyb is a serial line with a glass tty on it.
 	 */
-	const simcityPage = $derived(entry.guide === 'packages/cabinet/guides/sparc-simcity-x11.md' && !guest);
+	const simcityPage = $derived(entry.guide === 'packages/cabinet/guides/multi-player-simcity.md' && !guest);
 	const simcities = new SimCityPort();
 	/** Counts SimCitys calling in and going, for what depends on one being there. */
 	let simcityCalls = $state(0);
