@@ -23,6 +23,7 @@ machine's serial port) and an adaptor between them. The code is in [src/lines](s
 | `ConsolePorts` ([ports.ts](src/lines/ports.ts)) | The page's consoles by machine and port: transcripts of what printed, typing as a person, `listen`; the port half of `LinkMachine`. One per page in [console-ports.js](../../apps/ties/src/lib/console-ports.js), also `globalThis.consolePorts` |
 | `Monitor` | Watches a line and types nothing: an adaptor's traffic, a port someone else uses |
 | `SimCityTcl`, `SimCityConsoleTty` ([simcity-tcl.ts](src/lines/simcity-tcl.ts)) | SimCity's Tcl over ttyb, below |
+| `SimCityCity` ([simcity-city.ts](src/lines/simcity-city.ts)) | The city read and set through that Tcl, parsed: SimCity as a service, below |
 | `TextConsole.svelte` ([apps/ties](../../apps/ties/src/lib/TextConsole.svelte)) | The one console |
 
 The console works the same for every terminal. Each feature in it can be turned on, off or set:
@@ -60,7 +61,8 @@ page's port registry, so the link can read and type on it like a SPARCstation's 
   The baud-paced printer in `pdp10.svelte.js` prints onto its paper, and it is the port
   `pdp10 tty`. The paper view is the `TextConsole`; glass and display stay screens fed the same
   characters, until `Screen` at the bottom of `Paper` (below) takes them in. In the display
-  view the paper and the port hear nothing, as the old paper did not.
+  view the paper and the port hear the text drawn, a space for each move of the cursor, not
+  ITS's display codes.
 - **The PDP-7 [built].** `Ksr33` under the teletype, the port `pdp7 tty`. The program's
   `ttyConfig` sets its discipline: duplex is echo, input is the mode, upcase; in line mode
   Backspace, RUBOUT and `^U` edit and every other control key goes at once. The machine owns
@@ -71,9 +73,9 @@ page's port registry, so the link can read and type on it like a SPARCstation's 
   game turns spelled numbers into digits), the type size, and the extra height when the
   cabinet fits the window stay the cabinet's. Demos and played-back recordings type as a
   script, past a player holding the keyboard; snapshots put the paper back with `reprint`.
-- **The SPARCstation [built].** ttya, ttyb and SimCity's console are the ports `sparc ttya`,
-  `sparc ttyb` and `sparc simcity`. SimCity's interface line is a `Monitor`, watched and not
-  typed on, so it is not a port.
+- **The SPARCstation [built].** ttya is the port `sparc ttya`. ttyb is `sparc ttyb` while a
+  glass tty is plugged into it, and `sparc simcity`, SimCity's console, while SimCity has the
+  line. SimCity's interface line is a `Monitor`, watched and not typed on, so it is not a port.
 - **The port registry [built].** `ConsolePorts` keeps each console's transcript since the run began and
   answers `ports`, `text`, `write` and `listen`, the port half of `LinkMachine`, for the tab
   carrier to serve. Each page registers its consoles while it is shown and drops them when
@@ -288,6 +290,60 @@ to edit. The probe
 [probe-simcity-console-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-console-dev.yml)
 checks both channels on the emulated machine.
 
+## SimCity as a service [built] (Don, 16 December 2026)
+
+SimCity on ttyb, for the screen angel, Snap!, the guides, the link, and people hacking. The
+guest does the cheap part and TypeScript the rest:
+
+- **In SimCity** ([simcitynet.tcl](sparcstation/news-workstation/simcitynet.tcl)):
+  - `SCNKeep` wraps the `UISet` procedures SimCity calls to show what changed (date, funds,
+    evaluation, demand, message, options, speed, level, name), so each keeps its last
+    arguments.
+  - `SCNCity` returns `sim`'s settings and those arguments, as name and value pairs in one
+    Tcl list.
+  - `SCNTiles x y w h` returns a rectangle of the map, a row a line, four hex digits a tile,
+    masked to 16 bits since `sim Tile` prints a powered tile as a negative short.
+  - A message also goes to the page as it happens, `e message TEXT`, the third channel on the
+    line beside `c` and `u`.
+- **On the page** ([simcity-city.ts](src/lines/simcity-city.ts)): `SimCityCity` over any
+  `eval`, so it runs in the page and in Node alike.
+  - `state()` parses `SCNCity` into named values: name, date, funds, tax, speed, options,
+    funding, demand, and the evaluation (population, class, score, the worst problems,
+    approval), and keeps the raw pairs.
+  - `set(what, value)` checks the range before Tcl sees it. `tiles(x, y, w, h)` gives a
+    `Uint16Array`, and `TILE` names the bits. `tile(x, y, value?)` reads or sets one tile.
+  - `say(text)` talks on every player's Talk line. `events(fn)` hears the messages.
+  - With an older simcitynet.tcl on the disk, plain Tcl does `SCNCity`'s and `SCNTiles`' work,
+    without the evaluation.
+- **On the SPARCstation's page.** SimCity's node shows the city above its console, read every 5
+  seconds while SimCity answers, and SimCity's last message. The same object is `simcity` in
+  devtools: `await simcity.state()`, `simcity.set('tax', 0)`, `simcity.say('hello')`,
+  `simcity.events(console.log)`, `await simcity.tcl('sim Speed 3')`.
+- **On the link** ([link.ts](src/link/link.ts)). A machine that runs SimCity answers
+  `simcity()`, and the link adds these ops:
+  - `city`, `city.tiles` and `city.events` for viewers;
+  - `city.set` and `city.say` for players;
+  - `tcl` for the owner only, since SimCity's Tcl can `exec`.
+
+The probe
+[probe-simcity-city-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-city-dev.yml)
+checks the guest side on SimCity 2.17. In the game saved in the snapshot, `SCNCity` gave
+`CityName {} Year 1900 Funds 20000 TaxRate 7 Speed 0`…, paused before anything had called a
+`UISet` procedure. A 10 by 4 region came back in a fraction of a second, and a message reached
+the page as `e message`. The whole map, 12,000 `sim Tile` calls, takes 5.9 seconds in SimCity's
+Tcl. That is fine for a region, and too slow to poll. The cheap way to the whole map is from
+outside: SimCity's `Map` array is in its process's memory, so the page can read it as the
+link's `peek` reads the kernel, given the array's address from the symbols of the `simcity`
+binary [proposed].
+
+The page's snapshot of SimCity on the site predates the console in simcitynet.tcl, so SimCity
+there does not answer on ttyb until the snapshot is made again.
+
+Next:
+- a SimCity screen angel that reads the messages and the evaluation, and speaks or acts on them;
+- Snap! blocks over `SimCityCity`;
+- the map from memory.
+
 ## From the Mac's desktop: ports as sockets, a CLI, and a SimCity skill [partly built] (Don, 15 December 2026)
 
 A language model in an editor (Claude or Copilot in VS Code, Claude Code, Cursor) should be able to talk
@@ -387,8 +443,10 @@ the libraries, does everything else. This is how the DataHand adapter fits a mod
 18-bit PDP-7.
 
 - **The guest sends its raw data in its own simplest form.** For SimCity's map, that means rows
-  of tile numbers, as hex or as plain words in a Tcl list. SimCity's Tcl `sim` commands already
-  read the map, the budget and the evaluation, so the guest adds little code of its own.
+  of tile numbers, as hex or as plain words in a Tcl list. SimCity's Tcl `sim` commands read
+  its settings and one tile at a time, and SimCity hands its date, money, demand and evaluation
+  to Tcl procedures it calls (`UISetDate`, `UISetEvaluation`), so the guest adds little code of
+  its own ([SimCity as a service](#simcity-as-a-service-built), below).
 - **The TypeScript side does the rest.** It parses the data, gives it names, makes JSON and
   PNGs from it, compares two of them, and keeps history.
 - **JSON can go to the guest where that is simpler** for its side, behind a PostScript or Tcl
@@ -396,7 +454,8 @@ the libraries, does everything else. This is how the DataHand adapter fits a mod
   TypeScript, so the guest only evaluates.
 - **Nothing is built on the guest that TypeScript could do instead.** That rules out JSON
   writers in Tcl, image encoders in PostScript, and loops over every tile in Tcl where one
-  bulk command returns the whole map.
+  bulk command returns the whole map. SimCity 2.17 has no such command, so the whole map is
+  cheapest read from its memory, below.
 
 Front ends, each a thin layer over `MachineLink`:
 - **CLI**: `scn`, `sparc-sh`, `sparc-live`, each with `--to` naming the machine: `local:DIR`,

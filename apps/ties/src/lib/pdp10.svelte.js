@@ -703,7 +703,7 @@ class Pdp10 {
 		this.lines = [...this.tty.paper.lines];
 	}
 
-	/** What the display draws: ITS's codes go to the screen; the voice, the dance and the grue hear the text drawn. @param {string} text */
+	/** What the display draws: ITS's codes go to the screen; the voice, the dance, the grue and the port hear the text drawn. @param {string} text */
 	#draw(text) {
 		const d = this.#display;
 		const bells = d.bells;
@@ -715,6 +715,10 @@ class Pdp10 {
 		for (const ch of said) {
 			this.dance.printed(ch.charCodeAt(0));
 			this.voice.hear(ch.charCodeAt(0));
+		}
+		if (said) {
+			this.#port.hear(said);
+			this.lines = [...this.tty.paper.lines];
 		}
 		this.display = this.#shown();
 	}

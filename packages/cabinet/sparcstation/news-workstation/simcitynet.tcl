@@ -447,6 +447,9 @@ proc InitHeadMenus {win} {
 #                         result comes back as "u ID LINE" lines, then
 #                         "u. ID ok" or "u. ID error"
 #
+# and to the page unasked, "e message TEXT" for each of SimCity's messages
+# (SCNKeep, below).
+#
 # The tty keeps 255 characters of a line, so a long request comes in
 # parts. If SimCity cannot open ttyb, a shell reads it as before, for
 # joins and names only.
@@ -703,6 +706,69 @@ proc DoEvalMessage {win var} {
   DoSendMessage "[SCNNameOf $win] evaluates: $command"
   catch {uplevel #0 $command} result
   DoSendMessage "Result: $result"
+}
+
+
+# The city for the page (LINES.md, "SimCity as a service"). SimCity tells its
+# interface what changed by calling UISet procedures; SCNKeep wraps one so
+# it keeps its last arguments, and the page reads them all with SCNCity in
+# one request and parses them itself. A message also goes to the page as it
+# happens, as "e message TEXT". Wrapping twice keeps the first original.
+proc SCNKeep {name} {
+  if {"[info procs $name]" == ""} return
+  if {"[info procs SCNWas$name]" == ""} {
+    rename $name SCNWas$name
+  }
+  proc $name {args} "global SCNLast; set SCNLast($name) \$args; SCNTell $name \$args; eval SCNWas$name \$args"
+}
+
+
+proc SCNTell {name argv} {
+  case $name {
+    UISetMessage {SCNSend "e message" [lindex $argv 0]}
+  }
+}
+
+
+set SCNKept {UISetDate UISetFunds UISetEvaluation UISetDemand UISetMessage UISetOptions UISetSpeed UISetGameLevel UISetCityName}
+
+
+# Name and value pairs: sim's settings, then each kept UISet procedure's
+# last arguments as a list, under its name.
+proc SCNCity {} {
+  global SCNLast SCNKept
+  set r {}
+  foreach k {CityName Year Funds TaxRate Speed GameLevel Disasters AutoBudget AutoBulldoze AutoGoto Sound FireFund PoliceFund RoadFund} {
+    if {![catch {sim $k} v]} {
+      lappend r $k $v
+    }
+  }
+  foreach k $SCNKept {
+    if {[info exists SCNLast($k)]} {
+      lappend r $k $SCNLast($k)
+    }
+  }
+  return $r
+}
+
+
+# The map from column x, row y, w wide and h high: a row of tiles a line,
+# each tile 4 hex digits, its 10-bit number and the flags above it.
+proc SCNTiles {x y w h} {
+  set r ""
+  for {set j $y} {$j < $y + $h} {incr j} {
+    set row ""
+    for {set i $x} {$i < $x + $w} {incr i} {
+      append row [format %04x [expr {[sim Tile $i $j] & 65535}]]
+    }
+    append r $row [format %c 10]
+  }
+  return [string trimright $r [format %c 10]]
+}
+
+
+foreach p $SCNKept {
+  SCNKeep $p
 }
 
 

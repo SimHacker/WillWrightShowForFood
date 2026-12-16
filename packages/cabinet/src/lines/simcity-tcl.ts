@@ -10,7 +10,8 @@ import { type Assist, type Discipline, type Prompt, Tty } from "./tty.js";
  *   while it is not yet whole;
  * - the interface (`u`), which the page's own code, its guides and Snap! use: `eval` sends a
  *   command and gives a promise of its result. `traffic` is a line that shows each request and
- *   answer on it, both ways, for a terminal kept closed until someone wants to see.
+ *   answer on it, both ways, for a terminal kept closed until someone wants to see;
+ * - events (`e`), what SimCity tells as it happens, such as its messages, to `onEvent`.
  *
  * The guest's tty keeps 255 characters of a line, so long text goes in parts of `part`, and it
  * is 7 bits with the control characters its line discipline acts on, so those are sent as `?`.
@@ -155,9 +156,23 @@ export class SimCityTcl {
 				else p.reject(new Error(result || "error"));
 				return;
 			}
+			case "e": {
+				this.trafficOut.hear(`< ${line}\n`);
+				const [kind, text] = word(rest);
+				for (const fn of [...this.events]) fn(kind, text);
+				return;
+			}
 			default:
 				this.trafficOut.hear(`< ${line}\n`);
 		}
+	}
+
+	private readonly events = new Set<(kind: string, text: string) => void>();
+
+	/** What SimCity tells as it happens, "e KIND TEXT" on the line: a message is ("message", text). Returns the function that stops listening. */
+	onEvent(fn: (kind: string, text: string) => void): () => void {
+		this.events.add(fn);
+		return () => this.events.delete(fn);
 	}
 }
 

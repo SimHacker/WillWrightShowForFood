@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { SimCityCity } from "../lines/simcity-city.js";
 import { LineFramer, LinkHost, mayAsk, type LinkMachine, type Reply } from "./link.js";
 
 function fake(): LinkMachine & { print(port: string, text: string): void; typed: string[] } {
@@ -100,4 +101,47 @@ test("LineFramer: lines of JSON across chunks", () => {
 	f.push('{"id":1,"op":"ls"}\n{"id":2,');
 	f.push('"op":"ps"}\n\nnot json\n');
 	assert.deepEqual(got, [{ id: 1, op: "ls" }, { id: 2, op: "ps" }, { id: 0, op: "", bad: "not json" }]);
+});
+
+test("SimCity's city: viewers read it, players set it and talk, only the owner runs Tcl", async () => {
+	const sent: string[] = [];
+	let tell: ((kind: string, text: string) => void) | null = null;
+	const city = new SimCityCity(
+		async (code) => {
+			sent.push(code);
+			if (code === "SCNCity") return "CityName Haywards Year 1904 Funds 5000";
+			if (code.startsWith("SCNTiles")) return "000280f4";
+			return "7";
+		},
+		(fn) => {
+			tell = fn;
+			return () => (tell = null);
+		},
+	);
+	const m = { ...fake(), simcity: () => city };
+	const host = new LinkHost([m]);
+	const v = client(host, "viewer");
+	await v.s.handle({ id: 1, op: "city" });
+	assert.equal((v.last().city as { name: string; funds: number }).funds, 5000);
+	await v.s.handle({ id: 2, op: "city.tiles", x: 3, y: 4, w: 2, h: 1 });
+	assert.deepEqual(v.last().rows, ["000280f4"]);
+	await v.s.handle({ id: 3, op: "city.set", what: "tax", value: 0 });
+	assert.match(v.last().error!, /needs a role above viewer/);
+	await v.s.handle({ id: 4, op: "city.events" });
+	tell!("message", "Fire reported !");
+	assert.deepEqual(v.last(), { id: 4, more: { kind: "message", text: "Fire reported !" } });
+	await v.s.handle({ id: 5, op: "close", of: 4 });
+	assert.equal(tell, null);
+	const p = client(host, "player");
+	await p.s.handle({ id: 1, op: "city.set", what: "tax", value: 0 });
+	await p.s.handle({ id: 2, op: "city.say", text: "hi" });
+	await p.s.handle({ id: 3, op: "tcl", code: "exec rm -rf /" });
+	assert.match(p.last().error!, /needs a role above player/);
+	const o = client(host, "owner");
+	await o.s.handle({ id: 1, op: "tcl", code: "sim Speed" });
+	assert.equal(o.last().result, "7");
+	assert.deepEqual(sent, ["SCNCity", "SCNTiles 3 4 2 1", "sim TaxRate 0", "DoSendMessage {SimCity's angel: hi}", "sim Speed"]);
+	const plain = client(new LinkHost([fake()]));
+	await plain.s.handle({ id: 1, op: "city" });
+	assert.match(plain.last().error!, /not running SimCity/);
 });

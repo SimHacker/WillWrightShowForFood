@@ -15,6 +15,7 @@
  * A role limits what a client may ask. A local socket is the owner's; a room gives a client the
  * role its token names. The red team tests that limit (VIRTUAL-NETWORK.md).
  */
+import type { Setting, SimCityCity } from "../lines/simcity-city.js";
 import { ExpectBuffer, patternOf, type Matched, type Pattern } from "../stream/expect.js";
 
 export type Role = "viewer" | "player" | "owner";
@@ -63,13 +64,15 @@ export interface LinkMachine {
 	/** Why a slot stopped it, or null when it runs. */
 	stopped?(): unknown | null;
 	resume?(): void;
+	/** SimCity's city, when the machine runs SimCity with simcitynet.tcl's service on a line; null when not. */
+	simcity?(): SimCityCity | null;
 }
 
-/** What each role may ask; each role has the ones above it too. */
+/** What each role may ask; each role has the ones above it too. Tcl is the owner's: SimCity's Tcl can exec. */
 const ALLOWED: Record<Role, string[]> = {
-	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls"],
-	player: ["port.write", "type", "click", "truss", "watch"],
-	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume"],
+	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls", "city", "city.tiles", "city.events"],
+	player: ["port.write", "type", "click", "truss", "watch", "city.set", "city.say"],
+	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl"],
 };
 const RANK: Role[] = ["viewer", "player", "owner"];
 
@@ -191,7 +194,7 @@ export class LinkHost {
 						ports: m.ports(),
 						screens: m.screens?.() ?? 0,
 						seconds: Number(m.now().toFixed(2)),
-						can: (["shot", "type", "click", "play", "save", "peek", "ps", "stat", "files", "net", "truss", "slotAdd"] as const).filter((k) => typeof m[k] === "function").map((k) => (k === "slotAdd" ? "slot" : k)),
+						can: [...(["shot", "type", "click", "play", "save", "peek", "ps", "stat", "files", "net", "truss", "slotAdd"] as const).filter((k) => typeof m[k] === "function").map((k) => (k === "slotAdd" ? "slot" : k)), ...(m.simcity?.() ? ["simcity"] : [])],
 						stopped: m.stopped?.() ?? null,
 					})),
 				};
@@ -329,9 +332,50 @@ export class LinkHost {
 				this.need(m, "resume")();
 				return { machine: m.name, was };
 			}
+			case "tcl": {
+				const m = this.machine(q.machine);
+				return { machine: m.name, result: await this.city(m).tcl(str(q.code, "code")) };
+			}
+			case "city": {
+				const m = this.machine(q.machine);
+				return { machine: m.name, city: await this.city(m).state() };
+			}
+			case "city.tiles": {
+				const m = this.machine(q.machine);
+				const n = (v: unknown, what: string, d: number) => (v == null ? d : num(v, what));
+				const t = await this.city(m).tiles(n(q.x, "x", 0), n(q.y, "y", 0), n(q.w, "w", 120), n(q.h, "h", 100));
+				const rows: string[] = [];
+				for (let j = 0; j < t.h; j++) rows.push([...t.tiles.subarray(j * t.w, (j + 1) * t.w)].map((v) => v.toString(16).padStart(4, "0")).join(""));
+				return { machine: m.name, x: t.x, y: t.y, w: t.w, h: t.h, rows };
+			}
+			case "city.set": {
+				const m = this.machine(q.machine);
+				const v = q.value;
+				if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") throw new Error("value is missing");
+				return { machine: m.name, now: await this.city(m).set(str(q.what, "what") as Setting, v) };
+			}
+			case "city.say": {
+				const m = this.machine(q.machine);
+				await this.city(m).say(str(q.text, "text"), typeof q.from === "string" ? q.from : undefined);
+				return { machine: m.name };
+			}
+			case "city.events": {
+				const m = this.machine(q.machine);
+				s.hold(
+					q.id,
+					this.city(m).events((kind, text) => s.reply({ id: q.id, more: { kind, text } })),
+				);
+				return undefined;
+			}
 			default:
 				throw new Error(`no op ${q.op}`);
 		}
+	}
+
+	private city(m: LinkMachine): SimCityCity {
+		const c = m.simcity?.();
+		if (!c) throw new Error(`${m.name} is not running SimCity with its service on a line`);
+		return c;
 	}
 
 	/**

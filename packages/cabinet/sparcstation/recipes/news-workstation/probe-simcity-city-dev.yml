@@ -1,0 +1,37 @@
+recipe: probe-simcity-city-dev
+about: >
+  The city as the page reads it over ttyb (LINES.md, "SimCity as a service"), with
+  simcitynet.tcl as it is in the repo: SCNCity's one line of state, the tiles of a region as
+  hex rows, and SimCity's messages as they happen on the e channel.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+serve: ../../news-workstation
+steps:
+  - home
+  - home
+  - click: { at: [300, 234], screen: 2 }
+    note: the Talk line of SimCity Controls
+  - wait: 2
+  - click: { at: [300, 234], screen: 2 }
+    note: again, as the first motion after a resume can be lost
+  - wait: 2
+  - type: "exec sh -c {/usr/local/bin/fetch simcitynet.tcl /tmp/scn.tcl}{Escape}"
+  - wait: 10
+  - type: "source /tmp/scn.tcl{Escape}"
+  - wait: 10
+  - serial: { text: "u 1 info procs UISet*\n", port: b }
+  - wait: { console: "u. 1 ", port: b, within: 60 }
+  - serial: { text: "u 2 info args UISetEvaluation\n", port: b }
+  - wait: { console: "u. 2 ", port: b, within: 30 }
+  - serial: { text: "u 3 list [sim CityName] [sim Year] [sim Funds] [sim TaxRate] [sim Speed] [sim GameLevel] [sim Disasters] [sim AutoBudget] [sim AutoBulldoze] [sim AutoGoto]\n", port: b }
+  - wait: { console: "u. 3 ", port: b, within: 30 }
+  - serial: { text: "u 4 SCNCity\n", port: b }
+  - wait: { console: "u. 4 ", port: b, within: 30 }
+  - serial: { text: "u 5 SCNTiles 50 40 10 4\n", port: b }
+  - wait: { console: "u. 5 ", port: b, within: 30 }
+  - serial: { text: "u 6 time {SCNTiles 0 0 120 100} 1\n", port: b }
+  - wait: { console: "u. 6 ", port: b, within: 300 }
+  - serial: { text: "u 7 UISetMessage {A probe says hello.}\n", port: b }
+  - wait: { console: "e message", port: b, within: 30 }
+  - wait: { console: "u. 7 ", port: b, within: 30 }
+  - shot: city

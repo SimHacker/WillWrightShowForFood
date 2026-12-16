@@ -52,7 +52,7 @@
 	import NetworkPanel from '../NetworkPanel.svelte';
 	import TextConsole from '../TextConsole.svelte';
 	import { consolePorts } from '../console-ports.js';
-	import { endOf, Monitor, SimCityConsoleTty, SimCityTcl, SunSerialTty } from '@wwsff/cabinet/lines';
+	import { endOf, Monitor, SimCityCity, SimCityConsoleTty, SimCityTcl, SunSerialTty } from '@wwsff/cabinet/lines';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -431,11 +431,46 @@
 			ttyB.plug(portB.line);
 		}
 	});
-	// The consoles as the link's ports (console-ports.js).
+	// The consoles as the link's ports (console-ports.js): ttyb's glass tty or SimCity's console, whichever has the line.
 	$effect(() => {
-		const offs = [consolePorts.add('sparc', 'ttya', ttyA), consolePorts.add('sparc', 'ttyb', ttyB), consolePorts.add('sparc', 'simcity', simConsole)];
+		const offs = [consolePorts.add('sparc', 'ttya', ttyA), plugB === 'simcity' ? consolePorts.add('sparc', 'simcity', simConsole) : consolePorts.add('sparc', 'ttyb', ttyB)];
 		return () => offs.forEach((off) => off());
 	});
+	/** SimCity as a service (simcity-city.ts): the city read and set through its Tcl, for the readout, the guides, and anyone in devtools as `simcity`. */
+	const city = new SimCityCity(
+		(code, ms) => simcity.eval(code, ms),
+		(fn) => simcity.onEvent(fn),
+	);
+	/** @type {import('@wwsff/cabinet/lines').CityState | null} */
+	let cityNow = $state(null);
+	let cityMessage = $state('');
+	$effect(() => {
+		if (!simcityPage || !simcityVersion || plugB !== 'simcity') return;
+		const w = /** @type {any} */ (window);
+		w.simcity = city;
+		const off = city.events((kind, text) => {
+			if (kind === 'message') cityMessage = text;
+		});
+		let asking = false;
+		const read = () => {
+			if (asking || document.hidden) return;
+			asking = true;
+			city
+				.state()
+				.then((s) => (cityNow = s))
+				.catch(() => {})
+				.finally(() => (asking = false));
+		};
+		read();
+		const id = setInterval(read, 5000);
+		return () => {
+			clearInterval(id);
+			off();
+			if (w.simcity === city) delete w.simcity;
+		};
+	});
+	/** @param {number | null} n */
+	const money = (n) => (n == null ? '?' : `$${n.toLocaleString('en-US')}`);
 	let simcityVersion = $state('');
 	/** Asks SimCity its version until it answers on ttyb, then greets on its console. */
 	$effect(() => {
@@ -1527,6 +1562,18 @@
 							{#if !simcityVersion}
 								<p class="note">Waiting for SimCity to answer on ttyb. It answers once simcitynet.tcl with the console is on its disk and the game is running.</p>
 							{/if}
+							{#if cityNow}
+								{@const ev = cityNow.evaluation}
+								<p class="city" aria-live="polite">
+									<b>{cityNow.name || 'A city with no name'}</b>
+									{cityNow.date ?? cityNow.year}
+									· {money(cityNow.funds)}
+									{#if ev}· {ev.population?.toLocaleString('en-US') ?? '?'} people, {ev.cityClass.toLowerCase()}, score {ev.score ?? '?'}{/if}
+									· tax {cityNow.tax ?? '?'}%
+									· {cityNow.speed === 0 ? 'paused' : `speed ${cityNow.speed ?? '?'}`}
+									{#if cityMessage}<br /><span class="said">{cityMessage}</span>{/if}
+								</p>
+							{/if}
 							<TextConsole tty={simConsole} label="SimCity's console" voiceKey="simcity-console" />
 							<details>
 								<summary>The interface's line</summary>
@@ -1712,6 +1759,14 @@
 	.keypace.held {
 		background: #f5c66a;
 		color: #000;
+	}
+	.city {
+		margin: 0 0 0.4rem;
+		font: 0.8rem ui-monospace, monospace;
+	}
+	.city .said {
+		opacity: 0.8;
+		font-style: italic;
 	}
 	.outline {
 		display: flex;

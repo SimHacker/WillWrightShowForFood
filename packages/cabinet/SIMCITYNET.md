@@ -197,7 +197,10 @@ Each step ends in something that can be shown.
    tabs (14 December 2026, VIRTUAL-NETWORK.md#joining-a-game-14-december-2026): the page starts
    a room and shows its link; a tab from the link is player 1 and resumes
    `simcitynet-x11-guest`, a desktop with no SimCity; the host's page writes `join player1:0`
-   on ttyb, and `simcitynet.tcl` adds the player. ttyb stands in for the control port, one way.
+   on ttyb, and `simcitynet.tcl` adds the player. ttyb stands in for the control port. It
+   carries joins and names to SimCity, and since 16 December both ways: SimCity's console,
+   requests and their answers, and SimCity's messages to the page. The page reads the city
+   through it ([LINES.md](LINES.md#simcity-as-a-service-built)).
 5. **A shard**: a headless Sun in Node running SimCity, two browsers' X displays reaching it
    over WebSockets; measured for tables per Sun, Suns per instance, and play over real
    distances.
