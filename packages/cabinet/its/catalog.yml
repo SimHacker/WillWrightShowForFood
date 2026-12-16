@@ -100,9 +100,3 @@ entries:
     tags: { system: its, by: mit }
     runs: { program: logo, snapshot: snaps/logo.zip }
     shot: { from: paper, steps: [{ start: true }, { type: "MAKE \"X\" 7\r" }, { run: 1 }, { type: "PRINT PRODUCT :X :X\r" }, { wait: "49" }] }
-  - id: hhtest
-    title: PDP-10 HHTEST
-    path: diagnostics/hhtest
-    description: "The ITS build's test of the \"hack hack\" for 340 display interrupts, punched on paper tape and run on a bare KA10 PDP-10. It passes by halting at 201."
-    tags: { by: mit }
-    runs: { boot: tape, tape: hhtest.rim, pass: "201" }

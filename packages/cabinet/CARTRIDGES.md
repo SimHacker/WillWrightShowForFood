@@ -597,7 +597,7 @@ folders:
     "SPARCstation SunOS 4.1.4 Self 4.0"; on the Apple, for the system disks and the
     environments ("Apple ][ DOS 3.3", "Apple ][ ProDOS 8", "Apple ][ Pascal", "Apple ][ Don
     Hopkins's ProDOS Forth"), not for a game that only boots it ("Apple ][ Zork I, II and III").
-    A program on the bare machine has none ("PDP-7 DUEL", "PDP-10 HHTEST").
+    A program on the bare machine has none ("PDP-7 DUEL").
   - **Then the thing, by its own historic name and spelling**: DUEL, MACSYMA, "SimCity,
     HyperLook Edition".
   - **How it starts is a glyph, not a word.** The catalog's lists, the page's heading and the
