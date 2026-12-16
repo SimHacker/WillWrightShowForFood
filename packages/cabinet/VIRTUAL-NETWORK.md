@@ -927,6 +927,19 @@ held: `player1: holding X slot 1 of 1 on the guest's server, IDs from 0xb00000`.
 Build pie on both screens, and lists each SimCity window's display and ID: `0xb0003f` on the
 host's, `0xc00042` on player 1's, and the palette and pie whole on both.
 
+**How many players the slots allow.** The joiner snapshot's X server takes 43 more connections,
+IDs `0xb00000` to `0x3500000`, and refuses the 44th (`probe-x-slot-limit.yml`). Player `p`
+needs `p` held slots and one more for SimCity, so the slots allow 42 players. That is about
+the 64 descriptors a SunOS 4 process has by default. The host's SimCity is one process with a
+connection to every display, so it should meet the same limit at about the same count; that is
+not measured yet. Each slot is six
+segments with nothing waiting on either side: no retransmissions, and the X server's reply
+carries the guest's ACK. The recipe gives Titan a turn only every 50 ms of wall time, about 10
+emulated seconds while the guest idles, so a slot takes 15 to 30 emulated seconds there; the
+page's worker gives Titan a turn every few milliseconds. The same "to support multiple
+displays" change is in `tkbitmap.c` and `tkcursor.c`, and the 2.11 SunOS binary of September
+1993 already lacks all three panics, so every SimCityNet release had the bug.
+
 **What the console says.** Each tab logs to the browser console whenever another player
 changes: comes into the room, says who they are, renames, connects or loses its channel,
 changes ICE state or the chosen route, or leaves. The one-line headline gives the name, what
