@@ -64,3 +64,6 @@ __pycache__/
 
 # scanmap.py OCR cache
 characters/heinz-lemke/sources/pixie-assembler-listing-1972/.build/
+
+# psiber11.py output for the -dev probes (probe-ow3-psiber-dev.yml)
+packages/cabinet/sparcstation/news-workstation/dev/

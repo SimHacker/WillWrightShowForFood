@@ -24,6 +24,13 @@ backcolor   Each structure is drawn once into a 1-bit backing canvas, and imaged
             imagemaskcanvas fill the unit square, as NeMACS's paint.ps knows (clippath pathbbox
             scale); unscaled, each box got one pixel. BackingScale scales to the backing
             canvas's size first, in the first popup too; on X11/NeWS it does nothing.
+
+reader      The Deck reads what Spike prints with `psh-socket CanWidth string readline`.
+            OpenWindows 3's readline gives a rangecheck when the line is longer than the
+            string, which stopped the reader and the Deck with it (a `stack` showing a
+            process). SafeReadLine reads a character at a time and returns the string full,
+            the rest of the line coming as the next line. And an error in the loop prints in
+            the Deck, and the reader goes on.
 """
 import re
 import sys
@@ -124,6 +131,43 @@ def backcolor(s):
     return s
 
 
-for fix in (fonts, backcolor):
+def reader(s):
+    s = once(s, "systemdict /XNeWS? known not {\n  systemdict /XNeWS? false put\n} if\n",
+             "systemdict /XNeWS? known not {\n  systemdict /XNeWS? false put\n} if\n\n"
+             f"% {MARK} readline without its rangecheck: a line longer than the string\n"
+             "% comes back as the full string, the rest as the next line.\n"
+             "systemdict /SafeReadLine { % file string => substring true | false\n"
+             "  0 {\n"
+             "    2 index read not {\n"
+             "      dup 0 eq { pop pop pop false } { 0 exch getinterval exch pop true } ifelse exit\n"
+             "    } if\n"
+             "    dup 10 eq { pop 0 exch getinterval exch pop true exit } if\n"
+             "    2 index 2 index 3 -1 roll put\n"
+             "    1 add\n"
+             "    dup 2 index length eq { pop exch pop true exit } if\n"
+             "  } loop\n"
+             "} put\n",
+             "the XNeWS? default, for the reader")
+    s = once(s,
+             "\t/incoming {\n"
+             "\t  { { psh-socket CanWidth string readline false eq {\n",
+             "\t/incoming {\n"
+             f"\t  {{ {{ {{ psh-socket CanWidth string SafeReadLine false eq {{ % {MARK}\n",
+             "the reader's readline")
+    s = once(s,
+             "\t      ] false writeatcaret\n"
+             "%\t      psh-socket bytesavailable 0 eq { prompt } if\n"
+             "\t    } loop\n",
+             "\t      ] false writeatcaret\n"
+             "%\t      psh-socket bytesavailable 0 eq { prompt } if\n"
+             f"\t    }} errored {{ % {MARK}\n"
+             "\t      [() (An error in the Deck's reader; it reads on.) ()] false writeatcaret\n"
+             "\t    } if\n"
+             "\t    } loop\n",
+             "the end of the reader's loop")
+    return s
+
+
+for fix in (fonts, backcolor, reader):
     s = fix(s)
 open(path, "w", encoding="latin1").write(s)

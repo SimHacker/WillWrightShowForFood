@@ -3,13 +3,16 @@ about: >
   probe-ow3-psiber with Lite.ps.3.0 and bin/psiber as they are in the repo, not on the disk:
   the router serves news-workstation/ (serve:), the jet fetches them, loads the package from
   /tmp and runs that psiber. A change to either is tried in seconds, with no build.sh, no
-  finish and no snapshots made; once it works, build.sh lite puts it on the disk.
+  finish and no snapshots made; once it works, build.sh lite puts it on the disk. The Deck is
+  psiber11.py's litecyber.ps, made first in news-workstation/dev/ (gitignored):
+  mkdir -p dev && bsdtar -xzOf PieMenus/NeWS/cyber3.tgz cyber/litecyber.ps > dev/litecyber.ps
+  && python3 psiber11.py dev/litecyber.ps; build.sh news11 puts it on the disk.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
 serve: ../../news-workstation
 steps:
-  - shell: "(fetch Lite.ps.3.0 && fetch bin/psiber /tmp/psiber && /usr/openwin/bin/psh /tmp/Lite.ps.3.0 && sh /tmp/psiber) >& /tmp/psiber.out &"
-    note: the jet runs csh; findpackage finds the package already defined, from /tmp
+  - shell: "(fetch Lite.ps.3.0 && fetch bin/psiber /tmp/psiber && fetch dev/litecyber.ps /tmp/litecyber.ps && sed 's# litecyber.ps$# /tmp/litecyber.ps#' /tmp/psiber > /tmp/psiber.sh && /usr/openwin/bin/psh /tmp/Lite.ps.3.0 && sh /tmp/psiber.sh) >& /tmp/psiber.out &"
+    note: the jet runs csh; findpackage finds the package already defined, from /tmp; psiber runs the fetched Deck
   - wait: 90
     note: the package loads; litecyber.ps then asks for the Deck's rectangle (reshapefromuser)
   - click: [120, 160]
@@ -28,6 +31,13 @@ steps:
     note: Return sends the line to the Deck's debugged process (Spike), whose stack then shows 7 (cyber) 1 2 3
   - wait: 20
   - shot: typed
+  - type: "1000 string 0 1 999 { 1 index exch 65 put } for =\r"
+    note: a line of 1000 A's back from Spike, longer than the reader's string (OpenWindows 3's readline gave a rangecheck, and the Deck stopped reading)
+  - wait: 30
+  - type: "3 4 add =\r"
+    note: 7 printed after the A's says the Deck is still reading
+  - wait: 20
+  - shot: long-line
   - point: [600, 300]
   - press: right
   - wait: 0.15

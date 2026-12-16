@@ -278,13 +278,21 @@ so every lite program gets it:
 `Lite.ps.3.0` and `bin/psiber` without a disk change, in 5 s (RECIPES.md, "Files from the
 repo").
 
-To do (Don, 15 December 2026): **a long line back from Spike kills the Deck.** After `stack` in
-the Deck printed `process(0x3fd470, 'Spike', runnable) (don@DonHopkins.com) array{4} 3`, the
-Deck's reader process (unnamed) stopped with `/rangecheck` in `readline`, in the loop
+**A long line back from Spike killed the Deck** (Don, 15 December 2026; fixed 16 December).
+After `stack` in the Deck printed `process(0x3fd470, 'Spike', runnable) (don@DonHopkins.com)
+array{4} 3`, the Deck's reader process stopped with `/rangecheck` in `readline`, in the loop
 `psh-socket CanWidth string readline ... writeatcaret`. OpenWindows 3's `readline` gives a
-rangecheck when the line is longer than its string. The Deck took no more input. An error there
-should print in the executive, and the Deck should keep reading: read a long line in pieces, and
-catch errors in the loop.
+rangecheck when the line is longer than its string, and the Deck took no more input.
+[psiber11.py](news-workstation/psiber11.py) (`reader`) changes the installed `litecyber.ps`:
+- `SafeReadLine` reads a character at a time and returns the string full, so a long line comes
+  in pieces;
+- an error in the reader's loop prints "An error in the Deck's reader; it reads on." in the
+  Deck, and the loop goes on.
+
+[probe-ow3-psiber-dev.yml](recipes/news-workstation/probe-ow3-psiber-dev.yml) has Spike print
+1000 A's, then `3 4 add =`: the A's come back in pieces and 7 follows. With `readline` put back
+and the catch kept, each piece printed the error line and 7 still followed. On the disk at the
+next `build.sh news11`.
 
 ### NeMACS on OpenWindows 3 (14 December 2026)
 
