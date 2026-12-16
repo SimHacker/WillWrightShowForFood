@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * A game's two voices (cast.svelte.js), side by side: yours, saying what you type, and the
-	 * narrator's, saying what the game prints; each its voice, speed and pitch, and a Hear button.
+	 * narrator's, saying what the game prints; each its voice, and a Hear button left of its speed
+	 * and pitch.
 	 * On MUD's arrival card, and in the PDP-10's Console node while MUD or Zork runs.
 	 */
 	import { onMount } from 'svelte';
@@ -39,28 +40,30 @@
 			{:else}
 				<p class="none">This browser has no voices to speak with.</p>
 			{/if}
-			{#each TUNE as k (k)}
-				{@const t = TONE[k]}
-				{@const normal = cast.normal(part.role)[k]}
-				<label class="tune" title="{t.label}, {t.min} to {t.max}; {normal} is normal. Double-click to set it back.">
-					<span>{t.label}</span>
-					<input
-						type="range"
-						min={t.min}
-						max={t.max}
-						step={t.step}
-						value={cast[part.role][k]}
-						oninput={(e) => cast.set(part.role, { [k]: Number(e.currentTarget.value) })}
-						onchange={() => cast.sample(part.role, part.sample())}
-						ondblclick={() => {
-							cast.set(part.role, { [k]: normal });
-							cast.sample(part.role, part.sample());
-						}}
-					/>
-					<output>{cast[part.role][k].toFixed(2)}</output>
-				</label>
-			{/each}
-			<button type="button" class="hear" onclick={() => cast.sample(part.role, part.sample())}>▶ Hear</button>
+			<div class="tunes">
+				<button type="button" class="hear" onclick={() => cast.sample(part.role, part.sample())}>▶ Hear</button>
+				{#each TUNE as k (k)}
+					{@const t = TONE[k]}
+					{@const normal = cast.normal(part.role)[k]}
+					<label class="tune" title="{t.label}, {t.min} to {t.max}; {normal} is normal. Double-click to set it back.">
+						<span>{t.label}</span>
+						<input
+							type="range"
+							min={t.min}
+							max={t.max}
+							step={t.step}
+							value={cast[part.role][k]}
+							oninput={(e) => cast.set(part.role, { [k]: Number(e.currentTarget.value) })}
+							onchange={() => cast.sample(part.role, part.sample())}
+							ondblclick={() => {
+								cast.set(part.role, { [k]: normal });
+								cast.sample(part.role, part.sample());
+							}}
+						/>
+						<output>{cast[part.role][k].toFixed(2)}</output>
+					</label>
+				{/each}
+			</div>
 		</fieldset>
 	{/each}
 </div>
@@ -92,7 +95,14 @@
 		margin: 0;
 		opacity: 0.85;
 	}
+	/* Hear to the left of both sliders, as tall as the two, so a part is three rows high. */
+	.tunes {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.25rem 0.5rem;
+	}
 	.tune {
+		grid-column: 2;
 		display: grid;
 		grid-template-columns: 3.2rem minmax(0, 1fr) 2.6em;
 		align-items: center;
@@ -105,6 +115,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.hear {
-		align-self: flex-start;
+		grid-column: 1;
+		grid-row: 1 / span 2;
 	}
 </style>

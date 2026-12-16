@@ -78,11 +78,11 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
-		margin-top: 1.5rem;
+		margin-top: 0.8rem;
 	}
 	.play {
-		padding: 0.55em 2.2em;
-		font: 700 1.5rem/1.2 system-ui, sans-serif;
+		padding: 0.4em 1.6em;
+		font: 700 1.15rem/1.2 system-ui, sans-serif;
 		color: #1a1813;
 		background: var(--cast-accent);
 		border: none;
