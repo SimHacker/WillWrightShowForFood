@@ -479,6 +479,13 @@ export const PROGRAMS = [
 		listen: 'guess!0-99 secret~0-99',
 		// Play again? The fewer guesses it took, the bigger the hooray.
 		finish: (cpu) => (hiloProgram ? hiloFinished(cpu, hiloProgram) : null),
+		challenge: {
+			id: 'hilo-mind-reader',
+			label: 'Mind Reader',
+			goal: 'Guess the number on your first try, four games in a row. Looking in memory is allowed: find the secret with the Memory panel and its symbol list. Memory is in octal; HILO wants decimal.',
+			row: 4,
+			win: (done) => done.tries === 1
+		},
 		demoTitle: 'Reboot and let a scripted operator play one game by halving',
 		switches: 0,
 		switchLabels: null,

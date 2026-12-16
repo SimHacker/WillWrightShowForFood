@@ -73,6 +73,7 @@
 	import MachineToolbar from './MachineToolbar.svelte';
 	import { toolbar } from './toolbar.svelte.js';
 	import { BusDance, speedLoad } from './bus-dance.svelte.js';
+	import { challenges } from './challenges.svelte.js';
 	import { Deltas, PDP7_VOICES, Tally, pages, switchesSeedText, switchesSeedWord, watchedName } from '@wwsff/cabinet/dance';
 	import { forthCell } from '@wwsff/cabinet/forth-dict';
 	import KorzBrowser from './KorzBrowser.svelte';
@@ -388,13 +389,32 @@
 	// Looked up again every couple of seconds, since a Forth program can define one at any time.
 	let danceCells = [];
 	let danceLookup = { text: '', at: -Infinity };
-	// A program's finish (program.finish: HILO's play-again, DUEL's halt) heard once, as it comes.
-	let danceFinished = false;
+	// A program's finish (program.finish: HILO's play-again, DUEL's halt) heard once, as it comes,
+	// every frame, music or not: the dance cheers it, and the program's challenge counts it.
+	let finished = false;
+	/** Wins in a row toward the program's challenge; a loss, a reboot or another program starts it over. */
+	let challengeRow = $state(0);
+	function hearFinish() {
+		if (!cpu) return;
+		const done = program?.finish?.(cpu) ?? null;
+		if (done && !finished) {
+			dance.celebrate(done.score, done.pan ?? 0);
+			const c = program?.challenge;
+			if (c) {
+				challengeRow = c.win(done) ? challengeRow + 1 : 0;
+				if (challengeRow >= c.row) {
+					challenges.complete(c.id);
+					challengeRow = 0;
+					challengeNews = `${c.label}: done, ${c.row} in a row.`;
+				} else challengeNews = challengeRow ? `${c.label}: ${challengeRow} of ${c.row}.` : '';
+			}
+		}
+		finished = !!done;
+	}
+	/** What the challenge line last said happened, for screen readers. */
+	let challengeNews = $state('');
 	function danceWatched() {
 		if (!cpu) return [];
-		const done = program?.finish?.(cpu) ?? null;
-		if (done && !danceFinished) dance.celebrate(done.score, done.pan ?? 0);
-		danceFinished = !!done;
 		ringListen();
 		const ms = performance.now();
 		if (danceLookup.text !== dance.listen || ms - danceLookup.at > 2000) {
@@ -501,6 +521,7 @@
 		dance.pen({ x, y, down, under: under.slice(0, 3), tip });
 	}
 	function danceFrame(now) {
+		hearFinish();
 		dance.switches = switches;
 		dance.frame(now, danceHits, danceGauges, danceWatched);
 		dancePenNow();
@@ -2884,6 +2905,9 @@
 		if (ttyCols) program.onTtyResize?.({ cpu, cols: ttyCols });
 		if (typeAhead && program.typeAhead) demoType(program.typeAhead);
 		symbols = program.symbols?.() ?? [];
+		challengeRow = 0;
+		challengeNews = '';
+		finished = false;
 		dance.listen = program.listen ?? '';
 		dance.regions = pages(program.coreWords ?? CORE);
 		monitor = new Monitor({
@@ -4029,8 +4053,28 @@
 			</div>
 		{/snippet}
 		{#snippet playNode()}
-			<Outline id="pdp7-play" move={moveNode} title="Play" hint="Demos, and recording and replaying what you do" bind:open={playOpen} summary={recording ? 'recording' : demoOn ? (demoHeld ? 'paused, yours now' : 'playing the demo') : ''}>
+			<Outline
+				id="pdp7-play"
+				move={moveNode}
+				title="Play"
+				hint="Demos, recording and replaying what you do, and the program's challenge"
+				bind:open={playOpen}
+				summary={recording ? 'recording' : demoOn ? (demoHeld ? 'paused, yours now' : 'playing the demo') : challengeRow ? `${program.challenge.label} ${challengeRow}/${program.challenge.row}` : ''}
+			>
 				{@render playRow()}
+				{#if program?.challenge}
+					{@const c = program.challenge}
+					{@const when = challenges.when(c.id)}
+					<p class="challenge" class:done={!!when}>
+						<strong>Challenge: {c.label}.</strong>
+						{c.goal}
+						<span class="challenge-row"
+							>{when ? `Done ${new Date(when).toLocaleDateString()}.` : ''}
+							{challengeRow ? `${challengeRow} of ${c.row} in a row.` : when ? 'Again?' : ''}</span
+						>
+						<span class="sr-only" aria-live="polite">{challengeNews}</span>
+					</p>
+				{/if}
 			</Outline>
 		{/snippet}
 		{#snippet progNode()}
@@ -5872,6 +5916,17 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
+	}
+	.challenge {
+		margin: 0.4em 0 0.2em;
+		font-size: 0.9em;
+		line-height: 1.35;
+	}
+	.challenge.done strong::after {
+		content: ' ✓';
+	}
+	.challenge-row {
+		font-weight: 600;
 	}
 	.tty-bar {
 		display: flex;
