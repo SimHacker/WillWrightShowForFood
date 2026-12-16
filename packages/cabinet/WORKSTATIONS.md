@@ -64,9 +64,32 @@ Displays settings. Pushing off the right edge of one screen enters the next.
 The SPARC page already does part of this inside one machine:
 - `runs.desktop` makes OpenWindows one pointer across two cgthrees;
 - "The mouse here" moves the Sun mouse to another screen;
-- each place a screen can go has its own pointer lock.
+- the screens above the toolbar share one pointer lock (below);
+- a screen full screen or in its own tab has its own lock.
 
 The workstation takes that out of `SparcMachine.svelte` and makes it work across machines.
+
+### The SPARC's screens above the toolbar [built] (Don, 16 December 2026)
+
+Don: "how about for sparc at least make all the screens in the top of the page in the same div
+that is the target for pointer capture, so you don't have to esc-move-click between screens."
+
+The screens above the toolbar sit side by side in one row, `.screens` in `SparcMachine.svelte`,
+and a click on any of them locks the pointer to the row. Their order in the row is the
+arrangement: Screen 1 (the bwtwo console) on the left when it is there, then the cgthrees.
+- **On the Sun mouse's screens** (`runs.desktop`, or the one "The mouse here" picked), motion
+  goes to the Sun as counts, as before, and the Sun draws its cursor. The page keeps where the
+  pointer is, and the worker's cursor watch corrects it from where the Sun's cursor is drawn.
+  Between two desktop screens the Sun crosses by itself.
+- **Past the outer edge of the Sun's desktop**, onto a screen the Sun's mouse isn't on, the page
+  moves the pointer and draws an arrow there. Buttons there do nothing.
+- **Back onto a mouse screen**, the page puts the Sun's cursor where the pointer comes in, with
+  the absolute move the unlocked page uses.
+- **Full screen and own tabs** lock their own canvas, as before.
+
+The PDP-7's 340 sits in the same kind of row, `.screens` in `CabinetApplet.svelte`, with no
+lock: the light pen points at the tube. It is there for more displays beside the 340, or a lock
+if one is wanted.
 
 This is what x2x (1990s, X11), Synergy (2001), Microsoft's Mouse without Borders and Apple's
 Universal Control do across real computers: one mouse and keyboard, many screens, an

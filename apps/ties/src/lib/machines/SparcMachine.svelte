@@ -600,15 +600,29 @@
 		const shown = views.findIndex((v) => !!v);
 		return shown >= 0 ? shown : mouseSlot;
 	};
-	const lockedIn = () => views.some((v) => !!v && v.doc.pointerLockElement === v.canvas);
+	/** The row of screens above the toolbar, all of them one target for pointer lock. @type {HTMLDivElement | undefined} */
+	let row = $state();
+	/** The screens in the row, left to right. */
+	const rowSlots = $derived(cards.map((_, slot) => slot).filter((slot) => where[slot] === 'stage' && !wins[slot]));
+	/**
+	 * Locked to the row, where the pointer is: a screen and a point in its frame buffer. On the Sun
+	 * mouse's screens it follows the Sun's cursor; past their outer edges it goes on to the next
+	 * screen in the row, where the page draws it. @type {{ slot: number, x: number, y: number } | null}
+	 */
+	let rowAt = $state(null);
+	/** Where the Sun's cursor was last seen, by the worker's cursor watch. @type {{ slot: number, x: number, y: number } | null} */
+	let sunCursor = null;
+	const rowLocked = () => !!row && document.pointerLockElement === row;
+	const lockedIn = () => rowLocked() || views.some((v) => !!v && v.doc.pointerLockElement === v.canvas);
 
 	function syncLock() {
 		const was = lockedSlot;
-		lockedSlot = views.findIndex((v) => !!v && v.doc.pointerLockElement === v.canvas);
-		locked = lockedSlot >= 0;
+		if (!rowLocked()) rowAt = null;
+		lockedSlot = rowLocked() ? (rowAt?.slot ?? -1) : views.findIndex((v) => !!v && v.doc.pointerLockElement === v.canvas);
+		locked = lockedIn();
 		if (locked) {
 			wantLock = false;
-			mouseSlot = lockedSlot;
+			if (!rowLocked()) mouseSlot = lockedSlot;
 			peek = false;
 		} else if (was >= 0) {
 			const v = views[was];
@@ -717,7 +731,14 @@
 			else if (msg.type === 'callClosed') calls.get(msg.id)?.end(msg.why);
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
-			else if (msg.type === 'cursor') tracking = true;
+			else if (msg.type === 'cursor') {
+				tracking = true;
+				sunCursor = { slot: msg.slot, x: msg.x, y: msg.y };
+				if (rowAt && mouseOn(rowAt.slot) && mouseOn(msg.slot)) {
+					rowAt = { ...sunCursor };
+					lockedSlot = msg.slot;
+				}
+			}
 			else if (msg.type === 'held') keyHeld = msg.on;
 			else if (msg.type === 'warp') {
 				if (lockedIn()) return;
@@ -960,10 +981,61 @@
 		active = slot;
 		const v = views[slot];
 		v?.canvas.focus();
-		if (lockOnClick && v && v.doc.pointerLockElement !== v.canvas) lockTo(v);
+		if (lockOnClick && v && !lockedIn()) lockTo(v, fbPoint(e, slot) ?? undefined);
 		if (!mouseOn(slot)) return;
 		place(e, slot);
 		press(sunButton(e.button), true);
+	}
+
+	/** Frame-buffer pixels per client pixel on screen `slot`'s canvas. @param {number} slot */
+	const fbScale = (slot) => {
+		const c = views[slot]?.canvas;
+		const w = c?.getBoundingClientRect().width;
+		return c && w ? c.width / w : 1;
+	};
+
+	/**
+	 * Motion with the pointer locked to the row. On the Sun mouse's screens it goes to the Sun, and
+	 * the Sun's cursor says where it went; past their outer edge, and across screens the Sun has no
+	 * mouse on, the page moves the pointer itself. Onto a mouse screen again, the Sun's cursor is
+	 * put where the pointer comes in. @param {MouseEvent} e
+	 */
+	function rowMove(e) {
+		if (!rowLocked() || !rowAt) return;
+		let { slot, x, y } = rowAt;
+		const k = fbScale(slot);
+		const dx = e.movementX * k;
+		const dy = e.movementY * k;
+		if (mouseOn(slot)) {
+			const sx = Math.round(dx);
+			const sy = Math.round(dy);
+			if (sx || sy) send({ type: 'mouse', dx: sx, dy: sy });
+		}
+		x += dx;
+		y = Math.max(0, Math.min(899, y + dy));
+		const i = rowSlots.indexOf(slot);
+		const next = x < 0 ? rowSlots[i - 1] : x >= 1152 ? rowSlots[i + 1] : undefined;
+		if (next === undefined) x = Math.max(0, Math.min(1151, x));
+		else {
+			const sunCrosses = mouseOn(slot) && mouseOn(next) && Math.abs(desktop.indexOf(next) - desktop.indexOf(slot)) === 1;
+			x = x < 0 ? (sunCrosses ? x + 1152 : 1151) : sunCrosses ? x - 1152 : 0;
+			if (!sunCrosses && mouseOn(next)) {
+				const left = Math.max(0, desktop.indexOf(next)) * 1152;
+				send({ type: 'moveTo', x: left + Math.round(x), y: Math.round(y) });
+			}
+			slot = next;
+			active = slot;
+			lockedSlot = slot;
+		}
+		rowAt = { slot, x, y };
+	}
+
+	/** A button with the pointer locked to the row: the Sun's, on its mouse's screens. @param {MouseEvent} e */
+	function rowDown(e) {
+		if (!rowLocked() || !rowAt) return;
+		e.preventDefault();
+		openSpeaker();
+		if (mouseOn(rowAt.slot)) press(sunButton(e.button), true);
 	}
 
 	/** A button pressed on the screen is let go however the focus went meanwhile. @param {MouseEvent} e */
@@ -1101,7 +1173,7 @@
 		const v = views[pick(slot)];
 		if (!v || elsewhere(v)) return;
 		const { canvas, doc } = v;
-		if (doc.pointerLockElement === canvas) {
+		if (doc.pointerLockElement === canvas || (doc === document && rowLocked())) {
 			letting = true;
 			doc.exitPointerLock();
 			return;
@@ -1110,10 +1182,21 @@
 		await lockTo(v);
 	}
 
-	/** @param {View} v */
-	async function lockTo(v) {
+	/**
+	 * The lock for screen `v`: the row it is in, so the pointer goes on from one screen to the next,
+	 * or its canvas alone, full screen or in a window of its own. `at` is where in its frame buffer
+	 * the pointer starts; with none, where the Sun's cursor was last seen on it, or its middle.
+	 * @param {View} v @param {{ x: number, y: number }} [at]
+	 */
+	async function lockTo(v, at) {
+		const slot = views.indexOf(v);
+		const inRow = !!row && v.doc === document && fullSlot < 0 && rowSlots.includes(slot);
+		if (inRow) {
+			const seen = sunCursor?.slot === slot ? sunCursor : null;
+			rowAt = { slot, x: at?.x ?? seen?.x ?? 576, y: at?.y ?? seen?.y ?? 450 };
+		}
 		try {
-			await v.canvas.requestPointerLock();
+			await (inRow ? /** @type {HTMLDivElement} */ (row) : v.canvas).requestPointerLock();
 		} catch {
 			/* The browser declined. The button stays off. */
 		}
@@ -1476,6 +1559,11 @@
 				letGo();
 			}}
 		></canvas>
+		{#if !own && rowAt?.slot === slot && !mouseOn(slot)}
+			<svg class="arrow" viewBox="0 0 12 19" aria-hidden="true" style:left="{(rowAt.x / 1152) * 100}%" style:top="{(rowAt.y / 900) * 100}%">
+				<path d="M0.5 0.5v15l4-4 3 7 2.5-1-3-7h5.5z" />
+			</svg>
+		{/if}
 		{#if !own && fullSlot === slot}
 			<div class="fsbar" role="toolbar" tabindex="-1" onmouseenter={() => (onBar = true)} onmouseleave={() => ((onBar = false), (peek = false))}>
 				{@render lockButton(slot)}
@@ -1509,15 +1597,18 @@
 	{:else if entry.intro}
 		<div class="together"><p class="note">{entry.intro}</p></div>
 	{/if}
-	{#each cards as _kind, slot (slot)}
-		{#if where[slot] === 'stage'}
-			{#if wins[slot]}
-				<div class="stage away">{@render screenElsewhere(slot)}</div>
-			{:else}
-				{@render screen(slot, false)}
+	<!-- The screens above the toolbar, side by side like the Sun's desktop: one target for pointer lock, so the pointer goes from screen to screen. -->
+	<div class="screens" role="presentation" bind:this={row} onmousedown={rowDown} onmouseup={(e) => rowLocked() && up(e)} onmousemove={rowMove} oncontextmenu={(e) => e.preventDefault()}>
+		{#each cards as _kind, slot (slot)}
+			{#if where[slot] === 'stage'}
+				{#if wins[slot]}
+					<div class="stage away">{@render screenElsewhere(slot)}</div>
+				{:else}
+					{@render screen(slot, false)}
+				{/if}
 			{/if}
-		{/if}
-	{/each}
+		{/each}
+	</div>
 	{@render status()}
 	<MachineToolbar {bar} label="The SPARCstation's toolbar" />
 	<div class="outline" aria-label="The SPARCstation's outline">
@@ -1666,10 +1757,28 @@
 		gap: 0.5rem;
 		max-width: 1152px;
 	}
+	.screens {
+		display: flex;
+		gap: 0.4rem;
+		align-items: flex-start;
+	}
+	.screens > .stage {
+		flex: 1 1 0;
+		min-width: 0;
+	}
 	.stage {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
+	}
+	.arrow {
+		position: absolute;
+		width: 18px;
+		pointer-events: none;
+		fill: #000;
+		stroke: #fff;
+		stroke-width: 1;
 	}
 	/* Full screen, nothing but the Sun's screen: the bar slides down over it from the top edge. */
 	.stage:fullscreen {

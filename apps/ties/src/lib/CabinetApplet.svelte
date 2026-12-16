@@ -3742,6 +3742,8 @@
 	{#if !displayOpen && haltInfo && status === 'live'}
 		{@render haltPanel(true)}
 	{/if}
+	<!-- The machine's screens, side by side: one target for pointer lock, as on the SPARCstation, if a screen here ever wants it. The 340 doesn't: the light pen points at the tube. -->
+	<div class="screens">
 	<div class="tube-wrap" id="cabinet-tube" data-panel="display" style:width="{side}px" hidden={!displayOpen}>
 		<canvas
 			bind:this={canvasEl}
@@ -3795,6 +3797,7 @@
 		{#each ['tube-left', 'tube-right', 'tube-bottom'] as edge (edge)}
 			{@render edgeGrip(edge)}
 		{/each}
+	</div>
 	</div>
 	<!-- Fixed order: key help, the strip of tabs, then compartments in tab order. -->
 	<figcaption bind:this={captionEl}>
@@ -4808,6 +4811,12 @@
 		border: 1px solid var(--ink, #000);
 		background: #000;
 		color: #9fe8a0;
+	}
+	.screens {
+		display: flex;
+		justify-content: center;
+		gap: 0.4rem;
+		max-width: 100%;
 	}
 	.tube-wrap {
 		position: relative;
