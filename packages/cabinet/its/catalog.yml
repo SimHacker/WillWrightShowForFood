@@ -2,7 +2,9 @@
 # the way the PDP-10/its project's build.tcl boots it on SIMH, and a program typed after logging
 # in. `runs.boot` is `its` (DSKDMP off paper tape, then the packs), `tops10` (DEC's TOPS-10 6.03
 # from its own packs, ../tops10/README.md) or `tape` (a RIM tape run on the bare machine until it
-# halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js.
+# halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js. `runs.snapshotAt: ddt`
+# says the snapshot is at DDT and the page types the program's start after loading it, so the
+# program's opening prints, and is read aloud, as after a boot.
 # README.md says where the tapes and packs come from and where the packs are served.
 defaults:
   picture: /pictures/ka10-panel.jpg # the KA10's console, until an entry has a picture of its own
@@ -31,11 +33,11 @@ entries:
   - id: zork
     title: PDP-10 ITS Zork
     path: games/zork
-    description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and standing West of House; another login boots ITS and types :zork."
+    description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads ITS in an instant, logged in as GUEST, and the page types :zork, so Zork's opening prints and is read aloud; another login boots ITS and types :zork."
     picture: /pictures/shots/zork.svg?c69ba4eb
     tags: { system: its, by: mit }
-    runs: { program: zork, snapshot: snaps/zork.zip }
-    shot: { from: paper, steps: [{ type: "\r" }, { run: 2 }, { start: true }, { type: "look\r" }, { wait: "mailbox" }, { type: "open mailbox\r" }, { wait: "leaflet" }, { type: "read leaflet\r" }, { wait: "contained within" }] }
+    runs: { program: zork, snapshot: snaps/zork.zip, snapshotAt: ddt }
+    shot: { from: paper, steps: [{ type: ":zork\r" }, { wait: "West of House" }, { run: 2 }, { start: true }, { type: "look\r" }, { wait: "mailbox" }, { type: "open mailbox\r" }, { wait: "leaflet" }, { type: "read leaflet\r" }, { wait: "contained within" }] }
   - id: adventure
     title: PDP-10 ITS Adventure
     path: games/adventure

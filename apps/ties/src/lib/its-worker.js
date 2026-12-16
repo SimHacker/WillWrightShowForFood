@@ -409,8 +409,8 @@ async function begin(start) {
 		m.loadSnapshot(store);
 		up = !!page.up;
 		if (store.has(CONSOLE_FILE)) post({ type: 'console', shown: JSON.parse(store.text(CONSOLE_FILE)) });
-		steps = [];
-		post({ type: 'phase', text: '' });
+		steps = start.steps;
+		if (!steps.length) post({ type: 'phase', text: '' });
 	} else {
 		if (m instanceof Tops10Machine) m.boot();
 		else {

@@ -272,16 +272,24 @@ class Pdp10 {
 		const login = String(values.login ?? 'guest').replace(/[^A-Za-z0-9]/g, '').slice(0, 6) || 'guest';
 		// A snapshot beside the packs (runs.snapshot, snaps/<id>.zip): the worker loads it instead of
 		// booting, for an instant start already in the program (its-worker.js). It was made logged
-		// in as GUEST, so another login boots and logs in as that name instead.
+		// in as GUEST, so another login boots and logs in as that name instead. One made at DDT
+		// (runs.snapshotAt: ddt) gets the program's start typed after the load, so the program's
+		// opening prints, and is read aloud, as after a boot.
 		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`/packs/${boot === 'tops10' ? 'tops10' : 'its'}/${runs.snapshot}`, location.href).href : '';
 		const program = programFor(String(runs.program ?? 'ddt'));
 		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, false);
 		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
 		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));
+		const told =
+			this.view === 'paper'
+				? []
+				: [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, ...(this.view === 'display' ? [CLEAR] : []), { idle: 1 }];
 		/** @type {{ keys?: string, wait?: string, idle?: number, phase?: string }[]} */
 		const steps =
-			snapshot || boot === 'tape'
+			snapshot && runs.snapshotAt === 'ddt'
+				? [{ idle: 3 }, ...told, ...started]
+				: snapshot || boot === 'tape'
 				? []
 				: boot === 'tops10'
 					? [...TOPS10_BOOT, ...started]
@@ -293,9 +301,7 @@ class Pdp10 {
 						{ idle: 1 },
 						{ keys: `:login ${login}\r`, wait: 'Happy hacking', phase: `Logging in as ${login.toUpperCase()}` },
 						{ idle: 2 },
-						...(this.view === 'paper'
-							? []
-							: [{ keys: `${TCTYP[this.view]}\r`, wait: '*', phase: `Telling ITS the console is ${this.view === 'glass' ? 'glass' : 'a display'}` }, ...(this.view === 'display' ? [CLEAR] : []), { idle: 1 }]),
+						...told,
 						...(program?.home ? homeSteps(login) : []),
 						...started
 					];

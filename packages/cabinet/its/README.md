@@ -69,10 +69,12 @@ or `--expect`):
 | `maclisp.zip` | `--cmd :lisp --wait 'Alloc?' --cmd n --wait '*' --cmd '(setq base 10. ibase 10. *nopoint t)' --wait T --paper-from :lisp` |
 | `logo.zip` | `--cmd :clogo --wait '?' --paper-from :clogo` |
 | `adventure.zip` | `--cmd :adventure --wait INSTRUCTIONS --cmd no --wait GULLY` |
-| `zork.zip` | `--cmd ':print guest;..new. (udir)' --wait 'FILE NOT FOUND' --cmd ':create guest;_msgs_ guest' --wait 'for help.' --cmd '^C' --wait '*' --cmd :zork --wait 'lies by the door.' --paper-from :zork` |
+| `zork.zip` | `--cmd ':print guest;..new. (udir)' --wait 'FILE NOT FOUND' --cmd ':create guest;_msgs_ guest' --wait 'for help.' --cmd '^C' --wait '*' --check ':zork' --expect 'West of House'` |
 
 Zork's first three commands make GUEST's directory and the `_MSGS_` file in it, as the page's boot
-does for `home` programs, so SAVE works from the snapshot. Each snapshot is made on the printing
+does for `home` programs, so SAVE works from the snapshot. Its snapshot stops at DDT, and its
+entry says `snapshotAt: ddt`: after the load the page waits out ITS's revival, tells ITS the
+console's kind, and types `:zork`, so Zork's opening prints, and is read aloud, as after a boot. Each snapshot is made on the printing
 console, so the paper and glass views show it as it was; the display view gets no cursor codes from
 it, since ITS was never told it is a display. On loading, ITS prints `KA ITS revived!` (and Zork
 `SYSTEM has been REVIVED!`): its time of day has jumped from when the snapshot was made, as it did
