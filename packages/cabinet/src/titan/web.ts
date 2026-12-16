@@ -9,7 +9,7 @@
  *   PUT /files/NAME     stores one
  *
  * Titan's own reports are the network, TCP, its files and this web; whoever runs Titan adds
- * more with `add` (the SPARCstation's worker: the machine and SunOS; the recipe: SimCity).
+ * more with `add`: the machines and their screens (machines.ts), SunOS, SimCity.
  */
 import type { Adapter } from "../net/adapter.js";
 import { GUEST_IP, GUEST_MAC, ROUTER_IP, ROUTER_MAC, machineNames } from "../net/adapter.js";
@@ -21,6 +21,8 @@ import { columns, since, size, tableRows, type Block, type Report } from "./repo
 
 export { columns, since, size, type Block, type Report, type Table } from "./report.js";
 export { sunosReport, vmunixSymbols, type SunosView } from "./sunos-report.js";
+export { frameBufferPicture, machinesReport, type Machine, type Screen } from "./machines.js";
+export { encodeGif, encodeJpeg, rgba, shrink, type Indexed } from "./images.js";
 
 /** What Page.svelte is given: a block's table already laid out as lines, a heading's link. */
 export type PageProps = {
@@ -75,8 +77,13 @@ export class TitanWeb {
 		port = 80,
 	) {
 		this.reports.push(this.networkReport(), this.tcpReport(), this.filesReport(), this.webReport());
-		this.stop = serveHttp(net.tcp, port, (req) => {
-			const res = this.answer(req);
+		this.stop = serveHttp(net.tcp, port, async (req) => {
+			let res: HttpResponse;
+			try {
+				res = await this.answer(req);
+			} catch (e) {
+				res = errorPage(500, (e as Error).message);
+			}
 			this.logged(req, res);
 			return res;
 		});
@@ -89,7 +96,8 @@ export class TitanWeb {
 		else this.reports.push(r);
 	}
 
-	private get names(): string[] {
+	/** The guest's names in the room, the first what it is called: player0, m1.player2. */
+	get names(): string[] {
 		return machineNames(this.net.address, this.net.player());
 	}
 
@@ -126,7 +134,7 @@ export class TitanWeb {
 		return this.render("Titan", "/", blocks);
 	}
 
-	answer(req: HttpRequest): HttpResponse {
+	answer(req: HttpRequest): HttpResponse | Promise<HttpResponse> {
 		const file = /^\/files\/(.+)$/.exec(req.path)?.[1];
 		if (file) {
 			if (req.method === "PUT") {
@@ -144,6 +152,8 @@ export class TitanWeb {
 		const r = this.reports.find((x) => path === x.path || path.startsWith(`${x.path}/`));
 		if (!r) return errorPage(404, `Titan has no ${req.path}.`);
 		const sub = path.slice(r.path.length + 1);
+		const raw = r.file?.(sub);
+		if (raw) return raw;
 		let blocks: Block[] | null;
 		try {
 			blocks = r.blocks(sub);

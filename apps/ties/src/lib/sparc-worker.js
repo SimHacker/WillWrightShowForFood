@@ -57,7 +57,7 @@
 // ({ procs, stats }, null each before the kernel's tables are there), for the panels.
 import { Adapter, Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
 import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
-import { TitanWeb, columns, since, size, sunosReport } from '@wwsff/cabinet/titan';
+import { TitanWeb, columns, frameBufferPicture, machinesReport, since, size, sunosReport } from '@wwsff/cabinet/titan';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
 import { CursorWatch, Pointer } from './sparc-pointer.js';
@@ -389,65 +389,68 @@ let m = null;
 const net = new Adapter();
 /** Titan's web on port 80, http://titan/ to the guest's browsers (VIRTUAL-NETWORK.md, "Titan's web"). */
 const web = new TitanWeb(net);
-/** What the page started the machine with, for Titan's machine page. @type {any} */
+/** What the page started the machine with, for Titan's machines page. @type {any} */
 let started = null;
 /** The machine's speed over the last stats interval, as a multiple of its own clock. */
 let lastSpeed = 0;
-web.add({
-	path: '/machine',
-	title: 'The machine',
-	summary: () => {
-		if (!m) return 'not started';
-		const s = m.cpu.cycles / m.model.clock;
-		return `${m.model.name}, ${m.model.clock / 1e6} MHz, ${started?.ram ?? '?'} MB, ${cards.length} screen${cards.length === 1 ? '' : 's'}\n${since(s * 1000)} of its time, lately at ${lastSpeed.toFixed(2)} times its own speed`;
-	},
-	blocks: (sub) => {
-		if (sub) return null;
-		if (!m) return [{ p: 'No machine has started.' }];
-		const s = m.cpu.cycles / m.model.clock;
+/** What a screen is, for Titan's pages. @param {number} i */
+const screenTitle = (i) => `${cards[i] instanceof Cgthree ? 'cgthree, 1152 by 900, 8-bit color' : 'bwtwo, 1152 by 900, monochrome'}, in SBus slot ${i + 1}${i === 0 ? ', the console' : ''}${desktop.includes(i) ? ', on the desktop' : ''}`;
+web.add(
+	machinesReport(() => {
+		const sun = m;
+		if (!sun) return [];
 		return [
 			{
-				heading: 'The machine',
-				pre: columns(
-					[
-						['model', m.model.name],
-						['CPU clock', `${m.model.clock / 1e6} MHz`],
-						['memory', `${started?.ram ?? '?'} MB`],
-						['system', started?.system ?? '?'],
-						['started from', started?.snapshot ? `the snapshot ${started.snapshot.split('/').pop()}` : 'its disk, booted']
-					],
-					[0, 1]
-				)
-			},
-			{
-				heading: 'Its time',
-				pre: columns(
-					[
-						['cycles', m.cpu.cycles],
-						['its time', `${since(s * 1000)} (${s.toFixed(1)} seconds)`],
-						['lately', `${lastSpeed.toFixed(2)} times its own speed`],
-						['pace', rate === Infinity ? 'flat out' : `${rate} times its own speed`],
-						['idle time', skip ? 'skipped to the next timer' : "kept to the wall clock's pace"]
-					],
-					[0, 1]
-				)
-			},
-			{
-				heading: 'Screens',
-				table: { head: ['slot', 'card', ''], rows: cards.map((c, i) => [i + 1, c instanceof Cgthree ? 'cgthree, 8-bit color' : 'bwtwo, monochrome', i === 0 ? 'the console' : desktop.includes(i) ? 'on the desktop' : '']), left: [1, 2] }
-			},
-			{
-				heading: 'Disks',
-				table: {
-					head: ['target', 'image', 'size', 'fetched', 'written', 'kept'],
-					rows: disks.map((d, i) => [diskIds[i] ?? '?', d.url.split('/').pop() ?? d.url, size(d.blocks * 512), size(d.bytes), `${d.written.size} blocks`, d.overlay?.kept ? 'yes' : 'no']),
-					left: [1]
-				}
-			},
-			{ p: 'A disk is fetched 64K at a time, the moment the machine reads it, and kept in the browser. What the machine writes is kept apart, in a log played back on the next boot, unless it started from a snapshot.' }
+				name: web.names[0] ?? 'player0',
+				summary: () => {
+					const s = sun.cpu.cycles / sun.model.clock;
+					return `${sun.model.name}, ${sun.model.clock / 1e6} MHz, ${started?.ram ?? '?'} MB, ${cards.length} screen${cards.length === 1 ? '' : 's'}\n${since(s * 1000)} of its time, lately at ${lastSpeed.toFixed(2)} times its own speed`;
+				},
+				blocks: () => {
+					const s = sun.cpu.cycles / sun.model.clock;
+					return [
+						{
+							heading: 'The machine',
+							pre: columns(
+								[
+									['model', sun.model.name],
+									['CPU clock', `${sun.model.clock / 1e6} MHz`],
+									['memory', `${started?.ram ?? '?'} MB`],
+									['system', started?.system ?? '?'],
+									['started from', started?.snapshot ? `the snapshot ${started.snapshot.split('/').pop()}` : 'its disk, booted']
+								],
+								[0, 1]
+							)
+						},
+						{
+							heading: 'Its time',
+							pre: columns(
+								[
+									['cycles', sun.cpu.cycles],
+									['its time', `${since(s * 1000)} (${s.toFixed(1)} seconds)`],
+									['lately', `${lastSpeed.toFixed(2)} times its own speed`],
+									['pace', rate === Infinity ? 'flat out' : `${rate} times its own speed`],
+									['idle time', skip ? 'skipped to the next timer' : "kept to the wall clock's pace"]
+								],
+								[0, 1]
+							)
+						},
+						{
+							heading: 'Disks',
+							table: {
+								head: ['target', 'image', 'size', 'fetched', 'written', 'kept'],
+								rows: disks.map((d, i) => [diskIds[i] ?? '?', d.url.split('/').pop() ?? d.url, size(d.blocks * 512), size(d.bytes), `${d.written.size} blocks`, d.overlay?.kept ? 'yes' : 'no']),
+								left: [1]
+							}
+						},
+						{ p: 'A disk is fetched 64K at a time, the moment the machine reads it, and kept in the browser. What the machine writes is kept apart, in a log played back on the next boot, unless it started from a snapshot.' }
+					];
+				},
+				screens: () => cards.map((c, i) => ({ name: String(i + 1), title: screenTitle(i), picture: () => frameBufferPicture(c) }))
+			}
 		];
-	}
-});
+	})
+);
 web.add(sunosReport(() => (m ? { m, syms: readSymbols(), note: symbolsNote } : null)));
 /** Connections to the ports the page listens on at Titan's address, by call id: SimCity's 7777. @type {Map<number, import('@wwsff/cabinet/sparc').Conn>} */
 const calls = new Map();

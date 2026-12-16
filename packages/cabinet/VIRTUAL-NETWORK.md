@@ -298,14 +298,29 @@ they are reached.
   - `/files`: its files, linked, with sizes; `/files/NAME` gets one and PUT stores one;
   - `/web`: the browsers that have asked, by User-Agent, and the last hundred requests.
 
-  The page's worker adds `/machine` (model, clock, memory, cycles, its time and speed, pace,
-  screens, and each disk's image, size, what has been fetched and written). Both the worker and
+  The page's worker and the recipe add `/machines` (below). Both the worker and
   `sparc-recipe.mjs` add `/sunos` (`src/titan/sunos-report.ts`): what `ps` and `vmstat` would say,
   read from the kernel's memory through /vmunix's symbols; `/sunos/PID` for one process, with its
   parent, children and open files; `/sunos/net` for every socket, as `netstat -a`, with the
   processes that have it. The recipe adds `/simcity`, the SimCitys on Titan's 7777.
   `probe-titan-dev.yml` fetches the dashboard, `/sunos` and `/sunos/net` from the guest with
   `telnet`, and finds SimCity's own connection to Titan in the guest kernel's sockets.
+- **Titan's machines [built].** (Don, 16 December 2026.) A registry of machines, each with a
+  registry of screens, each screen a picture taken when asked (`src/titan/machines.ts`):
+  `/machines` lists each machine's lines and its screens small; `/machines/NAME` is what the
+  machine says of itself (the worker: model, clock, memory, cycles, its time and speed, pace,
+  and each disk's image, size, what has been fetched and written) and its screens;
+  `/machines/NAME/screens/N` is one screen whole. The pictures are `N.gif`, `N.jpg`, `N.png`
+  and `N-small.gif`, a quarter the size each way, point sampled so the colors stay the
+  screen's. Pages embed GIF, which every one of these browsers shows inline and which a screen
+  is already: a cgthree's memory is indexes into its DAC's colors, a bwtwo's bits two colors
+  (`frameBufferPicture`). GIF87a and baseline JPEG are Titan's own encoders
+  (`src/titan/images.ts`), PNG the cabinet's. On a SimCity desktop of 47 colors the GIF is 61K
+  in 18 ms and the same as the screen pixel for pixel; the JPEG is 323K at 33 dB, so JPEG is
+  for photographs. Today a Titan has the machine it runs beside; the room's other machines
+  join the registry when Titans ask each other over the switch. SunOS's `telnet` will not
+  fetch a binary: an IAC DM in the data makes it discard what came before. The guests'
+  browsers will.
 - **Markdown as pages [proposed].** The repo's markdown, served as the pages `www.py` makes at
   build time, but on request: markdown-it, tables as definition lists for Netscape 1.0, links to
   `.md` as links to pages, PNG as GIF.

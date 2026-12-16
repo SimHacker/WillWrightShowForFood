@@ -30,6 +30,13 @@
 		<pre>{#each b.rows as r, j (j)}{#if r.href}<a href={r.href}>{r.first}</a>{:else}{r.first}{/if}{r.rest}
 {/each}</pre>
 	{/if}
+	{#if b.images}
+		<p>
+			{#each b.images as im (im.src)}
+				{#if im.href}<a href={im.href}><img src={im.src} alt={im.alt} border="0" /></a>{:else}<img src={im.src} alt={im.alt} />{/if}
+			{/each}
+		</p>
+	{/if}
 	{#if b.links}
 		<ul>
 			{#each b.links as l (l.href)}

@@ -6,7 +6,7 @@ about: >
   it is, a request, a Talk line heard as e chat, the city saved to Titan and loaded back on a file
   connection of its own; NeWS on 2000; SunOS's tftp putting a file on Titan and getting it back;
   and Titan's web fetched by telnet: its dashboard, and its SunOS pages, which read ps and
-  netstat from the guest kernel's memory.
+  netstat from the guest kernel's memory, and a screen as a GIF.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 serve: ../../news-workstation
@@ -52,5 +52,10 @@ steps:
   - event: [titan, rsh, "(echo 'GET /sunos/net HTTP/1.0'; echo; sleep 10) | telnet titan 80 | sed 's/<[^>]*>//g' | grep 1.7777 | tr a-z A-Z"]
   - wait: { console: "ESTABLISHED", port: titan, within: 120 }
     note: SimCity's own connection to Titan, found in the guest kernel's socket table by Titan
+  - event: [titan, rsh, "(echo 'HEAD /machines/player0/screens/2.gif HTTP/1.0'; echo; sleep 10) | telnet titan 80 | grep Content- | tr a-z A-Z"]
+  - wait: { console: "CONTENT-TYPE: IMAGE/GIF", port: titan, within: 120 }
+    note: the second screen, SimCity's, as Titan took it from the frame buffer. HEAD, because
+      telnet is no client for binaries; an IAC DM in the data makes it discard what came before
+
   - wait: 5
   - shot: titan

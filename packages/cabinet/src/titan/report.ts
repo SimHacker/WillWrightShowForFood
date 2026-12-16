@@ -1,19 +1,21 @@
 /**
  * Titan's reports (VIRTUAL-NETWORK.md, "Titan's web"): what Titan knows about one thing, as a few
  * lines on its dashboard and a page of its own, with pages under that for the details. Titan has
- * its own (web.ts); whoever runs it adds more: the machine, SunOS, SimCity.
+ * its own (web.ts); whoever runs it adds more: the machines, SunOS, SimCity.
  */
+import type { HttpResponse } from "../net/http.js";
 
 /** A table in a <PRE>: the first column left, the rest right, except those listed in `left`; a row's first cell links to `hrefs[i]`. */
 export type Table = { head?: string[]; rows: (string | number)[][]; hrefs?: (string | undefined)[]; left?: number[] };
 
-/** Part of a page: a heading, then any of a paragraph, preformatted text, a table, a list of links. */
+/** Part of a page: a heading, then any of a paragraph, preformatted text, a table, a list of links, pictures (GIF or JPEG, for these browsers). */
 export type Block = {
 	heading?: string;
 	p?: string;
 	pre?: string;
 	table?: Table;
 	links?: { href: string; text: string; note?: string }[];
+	images?: { src: string; alt: string; href?: string }[];
 };
 
 export type Report = {
@@ -24,6 +26,8 @@ export type Report = {
 	summary: () => string;
 	/** Its page (sub "") or one under it (sub "1" for `/sunos/1`); null is no such page. */
 	blocks: (sub: string) => Block[] | null;
+	/** What is not a page under it, a picture: asked first; null for a page. */
+	file?: (sub: string) => HttpResponse | Promise<HttpResponse> | null;
 };
 
 /** Rows as columns of text, the first left and the rest right (or as `left` says), for a <PRE>. */

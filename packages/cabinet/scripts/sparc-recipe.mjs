@@ -27,7 +27,7 @@ import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { Adapter } from "../dist/net/adapter.js";
 import { TitanConsole } from "../dist/net/titan-console.js";
-import { TitanWeb, sunosReport, vmunixSymbols } from "../dist/titan/web.js";
+import { TitanWeb, frameBufferPicture, machinesReport, sunosReport, vmunixSymbols } from "../dist/titan/web.js";
 import { Ufs, partitionDevice, readLabel } from "@wwsff/sunos-ufs";
 import { SimCityPort } from "@wwsff/simcitynet";
 import { Switch } from "../dist/net/switch.js";
@@ -143,6 +143,16 @@ function buildMachine() {
 		summary: () => (simcities.list.length ? simcities.list.map((c) => `${c.kind} on ${c.host}, pid ${c.pid}`).join("\n") : "no SimCity has called"),
 		blocks: (sub) => (sub ? null : [simcities.list.length ? { table: { head: ["kind", "host", "pid", "from"], rows: simcities.list.map((c) => [c.kind, c.host, c.pid, c.remote]), left: [0, 1, 3] } } : { p: "No SimCity has called Titan on 7777." }]),
 	});
+	web.add(
+		machinesReport(() => [
+			{
+				name: web.names[0],
+				summary: () => `${m.model.name}, ${m.model.clock / 1e6} MHz, ${fbs.length} screen${fbs.length === 1 ? "" : "s"}, in a recipe\n${Math.round(m.cpu.cycles / m.model.clock)} seconds of its time`,
+				blocks: () => [{ p: `${m.model.name} in sparc-recipe.mjs, ${Math.round(m.cpu.cycles / m.model.clock)} seconds of its time.` }],
+				screens: () => fbs.map((fb, i) => ({ name: String(i + 1), title: `${fb.dac ? "cgthree, 8-bit color" : "bwtwo, monochrome"}, in SBus slot ${i + 1}`, picture: () => frameBufferPicture(fb) })),
+			},
+		]),
+	);
 	const bootBlocks = blocks[3] ?? blocks.find(Boolean);
 	let syms;
 	web.add(

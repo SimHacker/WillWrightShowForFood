@@ -5,7 +5,7 @@ import { answerText, parseHead } from "../net/http.js";
 import type { Conn } from "../net/stack.js";
 import { oldHtml } from "./old-html.js";
 import { tableRows } from "./report.js";
-import { TitanWeb, columns } from "./web.js";
+import { TitanWeb, columns, machinesReport } from "./web.js";
 
 /** Everything Titan answers on one connection to its own port 80, as a browser at the other end gets it. */
 async function fetchFromTitan(net: Adapter, request: string): Promise<string> {
@@ -68,5 +68,25 @@ test("Titan's web: the dashboard, reports and their pages, a file put by HTTP go
 	assert.match(await fetchFromTitan(net, "GET /files HTTP/1.0\r\n\r\n"), /href="\/files\/city\.cty">city\.cty<\/a>, 4 bytes/);
 	assert.match(await fetchFromTitan(net, "GET / HTTP/1.0\r\n\r\n"), /1 file, 4 bytes: city\.cty/);
 	assert.match(await fetchFromTitan(net, "GET /nothing HTTP/1.0\r\n\r\n"), /^HTTP\/1\.0 404 Not Found/);
+	web.stop();
+});
+
+test("Titan's machines: the registry, a machine, a screen's page and its pictures as GIF, JPEG and PNG", async () => {
+	const net = new Adapter();
+	const web = new TitanWeb(net);
+	const picture = () => ({ width: 16, height: 8, pixels: Uint8Array.from({ length: 128 }, (_, i) => i & 1), palette: Uint8Array.of(255, 255, 255, 0, 0, 0) });
+	web.add(machinesReport(() => [{ name: "player0", summary: () => "a test machine", blocks: () => [{ p: "Its own words." }], screens: () => [{ name: "1", title: "a bwtwo", picture }] }]));
+	const list = await fetchFromTitan(net, "GET /machines HTTP/1.0\r\n\r\n");
+	assert.match(list, /<a href="\/machines\/player0">player0<\/a>[\s\S]*<a href="\/machines\/player0\/screens\/1"><img src="\/machines\/player0\/screens\/1-small\.gif" alt="\[player0 screen 1\]" border="0"><\/a>/);
+	assert.match(await fetchFromTitan(net, "GET / HTTP/1.0\r\n\r\n"), /player0: a test machine/);
+	assert.match(await fetchFromTitan(net, "GET /machines/player0 HTTP/1.0\r\n\r\n"), /Its own words\./);
+	assert.match(await fetchFromTitan(net, "GET /machines/player0/screens/1 HTTP/1.0\r\n\r\n"), /<img src="\/machines\/player0\/screens\/1\.gif"/);
+	const gif = await fetchFromTitan(net, "GET /machines/player0/screens/1.gif HTTP/1.0\r\n\r\n");
+	assert.match(gif, /Content-Type: image\/gif\r\n[\s\S]*\r\n\r\nGIF87a\x10\x00\x08\x00/);
+	assert.match(await fetchFromTitan(net, "GET /machines/player0/screens/1-small.gif HTTP/1.0\r\n\r\n"), /\r\n\r\nGIF87a\x04\x00\x02\x00/);
+	assert.match(await fetchFromTitan(net, "GET /machines/player0/screens/1.jpg HTTP/1.0\r\n\r\n"), /Content-Type: image\/jpeg\r\n[\s\S]*\r\n\r\n\xff\xd8/);
+	assert.match(await fetchFromTitan(net, "GET /machines/player0/screens/1.png HTTP/1.0\r\n\r\n"), /Content-Type: image\/png\r\n[\s\S]*\r\n\r\n\x89PNG/);
+	assert.match(await fetchFromTitan(net, "GET /machines/player0/screens/2.gif HTTP/1.0\r\n\r\n"), /^HTTP\/1\.0 404/);
+	assert.match(await fetchFromTitan(net, "GET /machines/player9 HTTP/1.0\r\n\r\n"), /^HTTP\/1\.0 404/);
 	web.stop();
 });
