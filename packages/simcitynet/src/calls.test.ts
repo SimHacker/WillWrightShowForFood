@@ -67,6 +67,31 @@ test("two kinds on one machine, each its own line; the latest of a kind has it",
 	assert.equal(changes, 2);
 });
 
+test("a SimCity hanging up fails what it owed, and the next starts clean", async () => {
+	const port = new SimCityPort();
+	const tcl = port.tcl();
+	const first = dial("192.168.60.2:1031");
+	port.take(first.call);
+	first.guest.write("h x11 tumtum 261\n");
+	const lost = tcl.eval("sim Year");
+	first.guest.write("u 1 19");
+	first.call.close();
+	await assert.rejects(lost, /x11 261 hung up/);
+	const queued = tcl.eval("sim CityName");
+	const next = dial("192.168.60.2:1032");
+	port.take(next.call);
+	next.guest.write("h x11 tumtum 262\n");
+	assert.equal(next.heard(), "u 2 sim CityName\n");
+	next.guest.write("u 2 Haywood\nu. 2 ok\n");
+	assert.equal(await queued, "Haywood");
+	const replaced = tcl.eval("sim Year");
+	const third = dial("192.168.60.2:1033");
+	port.take(third.call);
+	third.guest.write("h x11 tumtum 263\n");
+	await assert.rejects(replaced, /x11 262 gave the line to 263/);
+	tcl.close();
+});
+
 test("a file for a request goes on its own connection, once, and then it closes", async () => {
 	const port = new SimCityPort();
 	const x11 = dial("192.168.60.2:1031");

@@ -229,9 +229,74 @@ directly ([sunos-ufs](../sunos-ufs/README.md), "Mounting an image on the Mac").
   a port on the Mac's localhost, the Mac mounts the running machine read-write:
   `mount -t nfs -o vers=2,udp,port=P,mountport=Q,resvport localhost:/ DIR`. Titan has no UDP yet
   beyond TFTP at `.1`. Whether macOS's `mount_nfs` still speaks version 2 is to be tried.
+- **Titan's UDP [proposed] (Don, 16 December 2026).** A `Udp` beside `Tcp` in `src/net/`:
+  `bind(port, fn(bytes, from))` and `send(host, port, bytes, fromPort)`, the 8-byte header and
+  the checksum TCP already makes (0 from the guest is none). The adapter hands UDP at `.1` to it,
+  and its TFTP server becomes the handler on 69.
+- **Titan as the guest's NFS client [proposed].** On UDP, Sun RPC (XDR, AUTH_UNIX as uid 0) and
+  three programs: portmap's GETPORT, mountd's MNT, NFS version 2's LOOKUP, GETATTR, READDIR,
+  READ, WRITE, CREATE, REMOVE, MKDIR. Then the cabinet reads and writes any file of a running
+  machine through its own kernel, with no shell and no quoting, as link ops and recipe events,
+  and could serve them to the Mac as NFS version 3 from Node, as `sunos-ufs` would serve a
+  stopped image. The guest needs `/etc/exports`, which makes `rc.local` start `nfsd` and
+  `rpc.mountd`.
+- **Fragments.** The adapter drops IP fragments, and SunOS's NFS reads and writes 8 KB at a time,
+  more than a frame. As the client, Titan asks for 1 KB at a time and nothing fragments; a Mac
+  mounting through a relay says `rsize=1024,wsize=1024`, or the adapter reassembles.
 - **A mailbox disk, for bulk.** A SCSI target with no file system, whose blocks Titan's code
   answers (`ScsiDisk` takes any `BlockDevice`); the guest reads and writes it with `dd` on the raw
   device, which skips the buffer cache.
+
+### Titan's web, files and printer (Don, 16 December 2026)
+
+Titan serves what the guests' own programs ask for, in the protocols of their time: TFTP, HTTP
+for the browsers on the disk, lpd for `lpr`, later NFS and WebDAV, and on other machines their own
+networks (the PDP-7's Titan device, Chaosnet). Its files are its own tree, the same whichever way
+they are reached.
+
+- **TFTP both ways [built].** Besides `names` and the files the host serves, the guest puts
+  files with SunOS's `tftp` (`put FILE`), and gets them back. They go in `Adapter.stored`, under
+  the name given, and `received` tells whoever runs Titan; a recipe notes "received NAME N
+  bytes" in Titan's text. Netascii, `tftp`'s mode unless told `binary`, is CR LF on the wire, both
+  ways (`adapter.test.ts`).
+- **Titan's web [built].** HTTP/1.0 on port 80 of Titan's address, `http://titan/`, for Netscape
+  1.0, Mosaic 2.7b4 and Navigator 4.61 (`src/net/http.ts`, on any stack; a request line with no
+  version is HTTP/0.9). No HTTPS, which none of them speak. Pages are Svelte components rendered
+  on the server, compiled by `scripts/build-svelte.mjs`, into the HTML of 1994
+  (`src/titan/old-html.ts`, by `www.py`'s rules): no style sheets, no scripts, no `<!-- -->`
+  from Svelte, `<hr>` not `<hr/>`, ISO 8859-1 with ASCII punctuation. The first page, `/`, says
+  hello with Titan's counts, connections, files and the SimCitys on its line;
+  `/files/NAME` gets and PUTs Titan's files (`src/titan/web.ts`). The page's worker and
+  `sparc-recipe.mjs` both run it.
+- **Markdown as pages [proposed].** The repo's markdown, served as the pages `www.py` makes at
+  build time, but on request: markdown-it, tables as definition lists for Netscape 1.0, links to
+  `.md` as links to pages, PNG as GIF.
+- **An admin interface [proposed].** Titan's web grows into the cabinet's own console, for any
+  browser on any machine: the machines, the network panel's connections, SimCity's line, the
+  files, the printer's queue.
+- **WebDAV [proposed].** Titan's trees (its files, the repo's, `/tmp`, `/browser`) by WebDAV on
+  the same server: `PROPFIND`, `MKCOL`, `PUT`, `DELETE`, `MOVE`, so anything that speaks it,
+  the Mac's Finder included, browses Titan as a disk, and a Sun's client can too.
+- **A printer for `lpr` [proposed].** Titan answers lpd (RFC 1179) on 515: a printcap entry
+  `lp|titan:rm=titan:rp=pdf:sd=/var/spool/lpd/titan:` on the guest, and `lpr` sends the job,
+  a control file and a data file, to Titan. Each print comes out as a PDF to download or print
+  from the browser, and is listed on Titan's web. Plain text is set in Courier by Titan itself
+  (a PDF writer in TypeScript). PostScript goes by one of three ways, by the queue named:
+  - `pdf`: Ghostscript's `ps2pdf`, a PDF with the text and lines as they were; in Node the
+    host's `gs`, in the browser Ghostscript compiled to WASM, loaded at the first print;
+  - `newsprint`, as Sun's NeWSprint did for printers with no PostScript of their own (the
+    SPARCprinter): the guest's own NeWS renders each page on a canvas, and the raster comes back
+    (`writecanvas`) to be the PDF's page image. Period correct, and needs nothing but the guest;
+  - `distill`: Glenn Reid's Distillery (`still.ps`) run in NeWS first, which unrolls a program
+    into the plain PostScript PDF was made from, then `pdf`
+    (`repo-shows/postscript-distillery-to-pdf`).
+
+  microm8's Apple II printer is the model: it reads a program's Epson ESC/P codes and draws the
+  text and dots into a PDF (`core/hardware/common/escp_pdf.go`, with gopdf). Ported, the Apple's
+  pages come out of the same printer.
+- **A GatorBox, later [proposed].** Cayman's GatorBox put LocalTalk Macs on Ethernet and gave them
+  NFS as AppleShare volumes. Titan between an emulated Mac and the Suns can do the same, AppleTalk
+  on one side and NFS on the other.
 
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 

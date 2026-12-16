@@ -2,7 +2,8 @@
 // outside the guest. It is two things at once:
 //   - the router at 192.168.60.1, answering ARP and ICMP echo for itself, and TFTP for names:
 //     the machine's names on the network, which the guest cannot know; and, where the host
-//     serves them (files), files from outside, for trying a change without making a disk;
+//     serves them (files), files from outside, for trying a change without making a disk; and
+//     files the guest puts there, which it can get back (stored);
 //   - a 1:1 NAT for the guest, which is always 192.168.60.2. Outgoing, it rewrites the source
 //     to the machine's own fleet address and hands the IP packet to the switch; incoming, it
 //     rewrites the destination back to .2 and gives the guest a frame.
@@ -95,6 +96,29 @@ export function rewriteAddress(p: Uint8Array, at: number, ip: Ip4): void {
 	p[11] = hc & 0xff;
 }
 
+/** Netascii (RFC 764) on the wire: a newline is CR LF, and a CR alone is CR NUL. */
+export function toNetascii(b: Uint8Array): Uint8Array {
+	const out: number[] = [];
+	for (const c of b) {
+		if (c === 10) out.push(13, 10);
+		else if (c === 13) out.push(13, 0);
+		else out.push(c);
+	}
+	return Uint8Array.from(out);
+}
+
+export function fromNetascii(b: Uint8Array): Uint8Array {
+	const out: number[] = [];
+	for (let i = 0; i < b.length; i++) {
+		const c = b[i]!;
+		if (c === 13 && (b[i + 1] === 10 || b[i + 1] === 0)) {
+			out.push(b[i + 1] === 10 ? 10 : 13);
+			i++;
+		} else out.push(c);
+	}
+	return Uint8Array.from(out);
+}
+
 function same(b: Uint8Array, at: number, ip: Ip4): boolean {
 	return b[at] === ip[0] && b[at + 1] === ip[1] && b[at + 2] === ip[2] && b[at + 3] === ip[3];
 }
@@ -116,8 +140,14 @@ export class Adapter {
 	player: () => number = () => 0;
 	/** Files the host serves by TFTP besides names, by the name asked for; null is not found. */
 	files: (name: string) => Uint8Array | null = () => null;
+	/** Titan's own files, by name: what the guest puts by TFTP, which it can get back, and the web serves. */
+	readonly stored = new Map<string, Uint8Array>();
+	/** Told of each file the guest puts, once it is all there. */
+	received: (name: string, bytes: Uint8Array) => void = () => {};
 	/** TFTP reads under way, by the client's port: what is being sent, and the last block sent. */
 	private readonly reads = new Map<number, { data: Uint8Array; block: number }>();
+	/** TFTP writes under way, by the client's port: the name, the mode, the blocks so far. */
+	private readonly writes = new Map<number, { name: string; netascii: boolean; chunks: Uint8Array[]; block: number }>();
 	readonly counts: AdapterCounts = { fromGuest: 0, toGuest: 0, arp: 0, ping: 0, tftp: 0, routed: 0, dropped: 0 };
 	/** Titan's TCP at the router's address: the guest is 192.168.60.2 to it. */
 	readonly tcp: Tcp;
@@ -220,11 +250,14 @@ export class Adapter {
 	}
 
 	/**
-	 * TFTP (RFC 1350) at the router, read-only: names, the machine's names one to a line
-	 * (machineNames), and whatever files serves. A read is a request, then DATA blocks of 512
-	 * bytes, each ACKed, the short one last. Everything is on port 69: the client takes the
-	 * port of the first DATA as the server's, and ACKs there. An ACK for the block before the
-	 * last one sent asks for it again. A file not there is an error, as tftpd's would be.
+	 * TFTP (RFC 1350) at the router. Reads: names, the machine's names one to a line
+	 * (machineNames), then what the guest has put (stored), then whatever files serves. A read is
+	 * a request, then DATA blocks of 512 bytes, each ACKed, the short one last. Everything is on
+	 * port 69: the client takes the port of the first DATA as the server's, and ACKs there. An
+	 * ACK for the block before the last one sent asks for it again. A file not there is an error,
+	 * as tftpd's would be. Writes: a request, ACK 0, then each DATA ACKed, the short one last; the
+	 * file goes in stored, under its name as given. A block sent again is ACKed again. Netascii,
+	 * SunOS tftp's mode unless told `binary`, is CR LF for a newline on the wire, both ways.
 	 */
 	private tftp(f: Uint8Array, ihl: number, total: number): void {
 		const udp = 14 + ihl;
@@ -232,6 +265,36 @@ export class Adapter {
 		if (end - udp < 12 || ((f[udp + 2]! << 8) | f[udp + 3]!) !== TFTP_PORT) return this.drop();
 		const port = (f[udp]! << 8) | f[udp + 1]!;
 		const op = (f[udp + 8]! << 8) | f[udp + 9]!;
+		if (op === 2) {
+			const [name = "", mode = ""] = new TextDecoder("latin1").decode(f.subarray(udp + 10, end)).split("\0");
+			if (!name) return this.tftpError(f, port, 2, "No name");
+			this.reads.delete(port);
+			this.writes.set(port, { name, netascii: mode.toLowerCase() === "netascii", chunks: [], block: 0 });
+			return this.tftpAck(f, port, 0);
+		}
+		if (op === 3) {
+			const w = this.writes.get(port);
+			const n = (f[udp + 10]! << 8) | f[udp + 11]!;
+			if (!w) return this.drop();
+			if (n === (w.block & 0xffff)) return this.tftpAck(f, port, n);
+			if (n !== ((w.block + 1) & 0xffff)) return this.drop();
+			const chunk = f.slice(udp + 12, end);
+			w.chunks.push(chunk);
+			w.block++;
+			this.tftpAck(f, port, n);
+			if (chunk.length === TFTP_BLOCK) return;
+			const whole = new Uint8Array(w.chunks.reduce((s, c) => s + c.length, 0));
+			let at = 0;
+			for (const c of w.chunks) {
+				whole.set(c, at);
+				at += c.length;
+			}
+			const bytes = w.netascii ? fromNetascii(whole) : whole;
+			this.stored.set(w.name, bytes);
+			w.chunks = [];
+			this.received(w.name, bytes);
+			return;
+		}
 		if (op === 4) {
 			const read = this.reads.get(port);
 			const acked = (f[udp + 10]! << 8) | f[udp + 11]!;
@@ -245,18 +308,27 @@ export class Adapter {
 		if (op !== 1) return this.drop();
 		const fields = new TextDecoder().decode(f.subarray(udp + 10, end)).split("\0");
 		const [file = "", mode = ""] = fields;
-		let data = file === "names" ? new TextEncoder().encode(machineNames(this.address, this.player()).join("\n") + "\n") : this.files(file);
+		let data = file === "names" ? new TextEncoder().encode(machineNames(this.address, this.player()).join("\n") + "\n") : (this.stored.get(file) ?? this.files(file));
+		this.writes.delete(port);
 		if (!data) {
 			this.reads.delete(port);
-			const msg = new TextEncoder().encode("File not found\0");
-			const reply = new Uint8Array(4 + msg.length);
-			reply.set([0, 5, 0, 1]);
-			reply.set(msg, 4);
-			return this.tftpSend(f, port, reply);
+			return this.tftpError(f, port, 1, "File not found");
 		}
-		if (mode.toLowerCase() === "netascii") data = new TextEncoder().encode(new TextDecoder("latin1").decode(data).replace(/\r?\n/g, "\r\n"));
+		if (mode.toLowerCase() === "netascii") data = toNetascii(data);
 		this.reads.set(port, { data, block: 1 });
 		this.tftpData(f, port, data, 1);
+	}
+
+	private tftpAck(f: Uint8Array, port: number, n: number): void {
+		this.tftpSend(f, port, Uint8Array.of(0, 4, (n >> 8) & 0xff, n & 0xff));
+	}
+
+	private tftpError(f: Uint8Array, port: number, code: number, why: string): void {
+		const msg = new TextEncoder().encode(`${why}\0`);
+		const reply = new Uint8Array(4 + msg.length);
+		reply.set([0, 5, 0, code]);
+		reply.set(msg, 4);
+		this.tftpSend(f, port, reply);
 	}
 
 	/** DATA block n (from 1) of data. */

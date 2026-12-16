@@ -55,6 +55,7 @@
 // ({ procs, stats }, null each before the kernel's tables are there), for the panels.
 import { Adapter, Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
 import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
+import { TitanWeb } from '@wwsff/cabinet/titan';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
 import { CursorWatch, Pointer } from './sparc-pointer.js';
@@ -384,6 +385,8 @@ async function sizeOf(url) {
 let m = null;
 /** The machine's network adapter, plugged into the LANCE and bridged to the switch SharedWorker. */
 const net = new Adapter();
+/** Titan's web on port 80, http://titan/ to the guest's browsers (VIRTUAL-NETWORK.md, "Titan's web"). */
+new TitanWeb(net);
 /** The fleet's addresses, as `a.b.c.d` strings, pushed from the switch, for the adapter to proxy-ARP from. @type {Set<string>} */
 let members = new Set();
 /** This fleet's player number in its room, and the players whose channels are open, from the switch. */

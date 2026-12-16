@@ -13,7 +13,8 @@ import { SimCityTcl, type SimCityTclOpts } from "./tcl.js";
  *
  * Each kind has one line and one SimCityTcl, made when first asked for and kept while SimCitys
  * of that kind come and go: the latest to call in has the line, and what is written while none
- * is there waits for the next.
+ * is there waits for the next. When the one with the line goes or another takes it, requests
+ * it had not answered fail, and its half-said line is dropped.
  */
 
 /** A connection as Titan's TCP gives it: a byte port that closes, and the address at the other end. */
@@ -113,14 +114,18 @@ export class SimCityPort {
 	private answer(call: Call, kind: string, host: string, pid: string, rest: string): void {
 		const caller = { kind, host, pid, remote: call.remote, call };
 		const k = this.kind(kind);
+		const before = this.latest(kind);
 		this.callers.push(caller);
+		if (before) k.tcl?.hungUp(`${kind} ${before.pid} gave the line to ${pid}`);
 		const hear = (text: string) => {
 			this.said += text;
 			if (this.latest(kind) === caller) k.out.hear(text);
 		};
 		call.read(hear);
 		call.closed(() => {
+			const had = this.latest(kind) === caller;
 			this.callers.splice(this.callers.indexOf(caller), 1);
+			if (had) k.tcl?.hungUp(`${kind} ${pid} hung up`);
 			this.tell();
 		});
 		this.tell();

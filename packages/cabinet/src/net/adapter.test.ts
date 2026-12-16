@@ -409,6 +409,40 @@ test("adapter: TFTP files the host serves come in 512-byte blocks, each on its A
 	assert.equal(last().op, 5);
 });
 
+test("adapter: TFTP put from the guest, each block ACKed, kept, and got back as it was", () => {
+	const net = new Adapter();
+	const got: Uint8Array[] = [];
+	net.toGuest = (r) => got.push(r);
+	const heard: string[] = [];
+	net.received = (name, bytes) => heard.push(`${name} ${bytes.length}`);
+	const last = () => {
+		const r = got.at(-1)!;
+		const length = (r[38]! << 8) | r[39]!;
+		return { op: r[43]!, block: (r[44]! << 8) | r[45]!, data: r.slice(46, 34 + length) };
+	};
+	const data = (n: number, bytes: Uint8Array, port = 1050) => tftpPacket(Uint8Array.of(0, 3, n >> 8, n & 0xff, ...bytes), port);
+	const file = Uint8Array.from({ length: 700 }, (_, i) => (i * 7) & 0xff);
+	net.transmit(tftpPacket(new TextEncoder().encode("\0\x02city.cty\0octet\0"), 1050));
+	assert.deepEqual([last().op, last().block], [4, 0]);
+	net.transmit(data(1, file.subarray(0, 512)));
+	assert.deepEqual([last().op, last().block], [4, 1]);
+	// Our ACK 1 lost: block 1 again is ACKed again, and kept once.
+	net.transmit(data(1, file.subarray(0, 512)));
+	assert.deepEqual([last().op, last().block], [4, 1]);
+	net.transmit(data(2, file.subarray(512)));
+	assert.deepEqual([last().op, last().block], [4, 2]);
+	assert.deepEqual(heard, ["city.cty 700"]);
+	assert.deepEqual([...net.stored.get("city.cty")!], [...file]);
+	net.transmit(tftpRequest("city.cty", "octet", 1051));
+	assert.deepEqual([last().block, last().data.length], [1, 512]);
+	// Netascii: CR LF on the wire is a newline, CR NUL a CR.
+	net.transmit(tftpPacket(new TextEncoder().encode("\0\x02note\0netascii\0"), 1052));
+	net.transmit(data(1, new TextEncoder().encode("one\r\ntwo\r\0\r\n"), 1052));
+	assert.equal(new TextDecoder().decode(net.stored.get("note")), "one\ntwo\r\n");
+	net.transmit(tftpRequest("note", "netascii", 1053));
+	assert.equal(new TextDecoder().decode(last().data), "one\r\ntwo\r\0\r\n");
+});
+
 test("Sun4c: a frame from the network arrives after its time on the wire, not at once", () => {
 	const m = new Sun4c({ model: SS1, rom: new Uint8Array(4), epoch: 0 });
 	const arrived: number[] = [];

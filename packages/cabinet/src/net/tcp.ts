@@ -478,6 +478,14 @@ export class Tcp implements Stack {
 		this.tries = options.tries ?? 8;
 	}
 
+	/** The connections open now, and the ports listened on, for a status page. */
+	get list(): { connections: { local: string; remote: string; state: string }[]; listening: number[] } {
+		return {
+			connections: [...this.conns.values()].map((c) => ({ local: c.local, remote: c.remote, state: c.state })),
+			listening: [...this.listeners.keys()].sort((a, b) => a - b),
+		};
+	}
+
 	private key(ip: Ip4, port: number, localPort: number): string {
 		return `${ipText(ip)}:${port}:${localPort}`;
 	}

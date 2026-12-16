@@ -4,7 +4,8 @@ about: >
   lines"), with simcitynet.tcl as it is in the repo. Titan's TCP at 192.168.60.1: a root shell by
   rsh, which fetches simcitynet.tcl onto the machine; SimCity dialing Titan's 7777 and saying what
   it is, a request, a Talk line heard as e chat, the city saved to Titan and loaded back on a file
-  connection of its own; and NeWS on 2000.
+  connection of its own; NeWS on 2000; SunOS's tftp putting a file on Titan and getting it back;
+  and Titan's web, its hello page fetched by telnet.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 serve: ../../news-workstation
@@ -31,12 +32,18 @@ steps:
   - wait: { console: "saved 27120 bytes", port: simcity, within: 300 }
   - event: [simcity, load, "Round Trip"]
   - wait: { console: "loaded ", port: simcity, within: 300 }
-    note: what SCNLoadCityFile answers is sim CityName, which this build garbles
+    note: this snapshot's sim predates patch-sim.py's city name fix, so the name is not checked here
+      (probe-simcity-name-dev.yml does)
   - event: [titan, rsh, "cmp /tmp/scn-save/city.cty /tmp/scn-load/city.cty && echo the same city"]
   - wait: { console: "the same city", port: titan, within: 120 }
   - event: [titan, connect, 2000]
   - wait: { console: "connected 2000", port: titan, within: 120 }
   - serial: { text: "(Titan here) == 3 4 add == flush\n", port: titan }
   - wait: { console: "Titan here", port: titan, within: 60 }
+  - event: [titan, rsh, "cd /tmp; echo hello from `hostname` > hi.txt; (echo binary; echo put hi.txt; echo get hi.txt hi2.txt; echo quit) | tftp titan; cmp hi.txt hi2.txt && echo TFTP BOTH WAYS | tr A-Z a-z"]
+  - wait: { console: "received hi.txt 18 bytes", port: titan, within: 120 }
+  - wait: { console: "tftp both ways", port: titan, within: 120 }
+  - event: [titan, rsh, "(echo 'GET / HTTP/1.0'; echo; sleep 5) | telnet titan 80 | grep istening | tr a-z A-Z"]
+  - wait: { console: "LISTENING ON 80 7777", port: titan, within: 120 }
   - wait: 5
   - shot: titan

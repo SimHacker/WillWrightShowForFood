@@ -42,7 +42,8 @@ export class TitanConsole {
 		return this.said;
 	}
 
-	private note(s: string): void {
+	/** Adds a line to the transcript: what Titan heard or did besides its events. */
+	note(s: string): void {
 		this.said += s.endsWith("\n") ? s : `${s}\n`;
 	}
 
@@ -79,19 +80,20 @@ export class TitanConsole {
 				const files = this.files;
 				if (!files) return this.note(`titan: no files here to ${kind}`);
 				const [a, b, mode] = args.map(String);
+				if (!a || !b) return this.note(kind === "put" ? "titan: put FILE PATH MODE?" : "titan: get PATH FILE");
 				const failed = (e: Error) => this.note(`${kind} error: ${e.message}`);
-				if (kind === "put")
-					try {
-						const bytes = files.read(a!);
-						put(this.tcp, this.guest, b!, bytes, mode).then(() => this.note(`put ${b} ${bytes.length} bytes`), failed);
-					} catch (e) {
-						failed(e as Error);
-					}
-				else
-					get(this.tcp, this.guest, a!).then((bytes) => {
-						files.write(b!, bytes);
+				const go = async () => {
+					if (kind === "put") {
+						const bytes = files.read(a);
+						await put(this.tcp, this.guest, b, bytes, mode);
+						this.note(`put ${b} ${bytes.length} bytes`);
+					} else {
+						const bytes = await get(this.tcp, this.guest, a);
+						files.write(b, bytes);
 						this.note(`got ${a} ${bytes.length} bytes`);
-					}, failed);
+					}
+				};
+				go().catch(failed);
 				return;
 			}
 			case "connect": {

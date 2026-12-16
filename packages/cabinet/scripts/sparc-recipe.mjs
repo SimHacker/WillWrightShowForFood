@@ -27,6 +27,7 @@ import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { Adapter } from "../dist/net/adapter.js";
 import { TitanConsole } from "../dist/net/titan-console.js";
+import { TitanWeb, columns } from "../dist/titan/web.js";
 import { SimCityPort } from "@wwsff/simcitynet";
 import { Switch } from "../dist/net/switch.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
@@ -132,6 +133,10 @@ function buildMachine() {
 	const titan = new TitanConsole(net.tcp, undefined, titanFiles);
 	const simcities = new SimCityPort();
 	net.tcp.listen(7777, (c) => simcities.take(c));
+	// Files the guest puts by TFTP or HTTP, noted in Titan's text; and Titan's web on 80.
+	net.received = (name, bytes) => titan.note(`received ${name} ${bytes.length} bytes`);
+	const web = new TitanWeb(net);
+	web.sections = () => (simcities.list.length ? [{ title: "SimCity", text: columns(simcities.list.map((c) => [c.kind, c.host, c.pid, c.remote])) }] : []);
 	return { m, net, titan, simcities, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
 }
 

@@ -159,6 +159,16 @@ export class SimCityTcl {
 		for (const id of [...this.pending.keys()]) this.finish(id, new Error(`request ${id}: the line closed`));
 	}
 
+	/**
+	 * The SimCity at the other end went, or another took the line: what was half heard is dropped,
+	 * and what waits for its answer fails. The line itself stays, for the next.
+	 */
+	hungUp(why = "SimCity hung up"): void {
+		this.buf = "";
+		this.file = null;
+		for (const id of [...this.pending.keys()]) this.finish(id, new Error(`request ${id}: ${why}`));
+	}
+
 	/** The bytes request `id` came with, once, if there are `n` of them: SimCity's `r PID ID N`. */
 	upload(id: string, n: number): Uint8Array | null {
 		const p = this.pending.get(id);
