@@ -198,9 +198,13 @@ care I think Zork's source deserves too. Snorax's
 5. Adventures, MUDs and LLMs: what *GET LAMP*'s interviews say about play that MOOLLM should learn
    from, and reading Zork's source with the care Knuth gave Adventure.
 6. Sound. In David's 2015 report on emulation you told him that sound was one of the hardest
-   problems for emulators in JavaScript, because the ear notices small flaws the eye forgives. The
-   cabinet has no sound yet, and the plan is unusual: hackers set a transistor radio on the PDP-7
-   and listened to its memory cycles play "munching tunes," so the cabinet will model the radio
+   problems for emulators in JavaScript, because the ear notices small flaws the eye forgives.
+   Hackers set a transistor radio on the PDP-7 and listened to its memory cycles play "munching
+   tunes." What grew out of that we call VM Radio: instead of picking up interference, it tunes
+   straight into the emulator, the program counter, the display list and a game's state, and
+   gives each program a sound of its own. Its first receiver plays now: the bus dance, a DANCE
+   button on the PDP-7 and the Apple ][ that turns each machine's work into music, so a Forth
+   boot plays the disk head stepping across the tracks. A model of the radio itself is next
    ([AM-RADIO.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/AM-RADIO.md)).
    I'd like to learn what eleven years of the Emularity taught you about browser audio. And the
    only recordings of a real PDP-7 on a radio are the Living Computer Museum's, whose YouTube

@@ -308,7 +308,12 @@
 		u.search = '';
 		u.hash = '';
 		if (entry.runs?.joiner) u.pathname = `/machine/${entry.runs.joiner}/`;
-		return withRoom(u, netRoom).href;
+		withRoom(u, netRoom);
+		const h = new URLSearchParams(u.hash.slice(1));
+		if (playerName(myName)) h.set('from', playerName(myName));
+		if (playerName(theirName)) h.set('you', playerName(theirName));
+		u.hash = h.toString();
+		return u.href;
 	});
 	/** Another port on the fleet's switch. Each build names its script anew, so a tab of an older build has a switch of its own. */
 	const switchPort = () => new SharedWorker(new URL('../sparc-switch.js', import.meta.url), { type: 'module', name: fleet ? `fleet-${fleet}` : '' }).port;
@@ -320,8 +325,31 @@
 		addEventListener('hashchange', follow);
 		return () => removeEventListener('hashchange', follow);
 	});
-	/** The name this browser's players go by, chosen above the screen and kept in the browser; empty, they are `player<n>`. */
-	let myName = $state(typeof localStorage === 'undefined' ? '' : (localStorage.getItem('room-name') ?? ''));
+	/**
+	 * The name this player goes by, chosen above the screen; empty, they are `player<n>`. The player who starts
+	 * rooms keeps theirs in the browser, Foo at first. A tab from an invitation keeps its own, in the tab: at
+	 * first the name the invitation suggested (`you=`), which its player may change.
+	 */
+	let myName = $state(
+		typeof localStorage === 'undefined'
+			? ''
+			: joined
+				? (sessionStorage.getItem(`room-name:${roomInLink}`) ?? playerName(params.get('you') ?? ''))
+				: localStorage.getItem('room-name') || 'Foo'
+	);
+	/** The name of whoever sent the invitation (`from=`), until the room says it. */
+	const fromInLink = playerName(params.get('from') ?? '');
+	/** The name the next invitation suggests, Bar0, then Bar1 once that one is handed out (copied or opened), and so on; kept in the tab. */
+	let theirName = $state(typeof sessionStorage === 'undefined' ? 'Bar0' : (sessionStorage.getItem('room-their') ?? 'Bar0'));
+	let invitesOut = Number(typeof sessionStorage === 'undefined' ? 0 : (sessionStorage.getItem('room-invites') ?? 0));
+	/** An invitation went out with `theirName`: the next suggests the next name, Bar3 after Bar2, or Bar<n> after one typed in. */
+	function invited() {
+		invitesOut++;
+		const m = /^(.*?)(\d+)$/.exec(theirName);
+		theirName = m ? `${m[1]}${Number(m[2]) + 1}` : `Bar${invitesOut}`;
+		sessionStorage.setItem('room-invites', String(invitesOut));
+		sessionStorage.setItem('room-their', theirName);
+	}
 	/** @type {ReturnType<typeof startUplink> | null} */
 	let uplink = null;
 	$effect(() => {
@@ -342,11 +370,12 @@
 		};
 	});
 	$effect(() => {
-		localStorage.setItem('room-name', myName);
+		if (joined) sessionStorage.setItem(`room-name:${roomInLink}`, myName);
+		else localStorage.setItem('room-name', myName);
 		uplink?.rename(myName);
 	});
 	/** A player's name: what they chose, or `player<n>`. @param {number} p */
-	const nameOf = (p) => (p === netPlayer ? playerName(myName) : (netNames[p] ?? '')) || `player${p}`;
+	const nameOf = (p) => (p === netPlayer ? playerName(myName) : (netNames[p] ?? '')) || (p === 0 && joined ? fromInLink : '') || `player${p}`;
 	/** A game for several players over the network, run here: it starts a room and hands out its link. */
 	const multiplayer = $derived(!!entry.tags?.multiplayer?.includes('network'));
 	/** The page for a player invited to someone else's game (`multiplayer: joiner`): no game of its own, no links to hand out. */
@@ -389,7 +418,15 @@
 		navigator.clipboard?.writeText(roomLink).then(() => {
 			copied = true;
 			setTimeout(() => (copied = false), 2000);
+			invited();
 		});
+	}
+	/** Opens the invitation in a new tab, then readies the next. @param {MouseEvent} e */
+	function openRoomLink(e) {
+		if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+		open(roomLink, '_blank');
+		invited();
 	}
 	function startRoom() {
 		roomAsked = roomName();
@@ -1440,8 +1477,8 @@
 
 {#snippet invite()}
 	<p class="note invite">
-		Another SPARCstation in this game: open this link in another tab, or send it to someone.<br />
-		<a href={roomLink} target="_blank" title="Opens it in a new tab">{roomLink}</a>
+		Another SPARCstation in this game: open this link in another tab, or send it to someone. Each link handed out suggests the next name.<br />
+		<a href={roomLink} target="_blank" title="Opens it in a new tab" onclick={openRoomLink}>{roomLink}</a>
 		<button type="button" title="Copy the link, to send it" onclick={copyRoomLink}>{copied ? 'Copied' : 'Copy'}</button>
 	</p>
 {/snippet}
@@ -1469,6 +1506,7 @@
 			</p>
 		{:else if netRoom}
 			<p class="note"><b>Multi player, over the network.</b></p>
+			{@render names()}
 			{@render invite()}
 			<p class="note">
 				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}{/if}.
@@ -1485,24 +1523,34 @@
 				<b>Multi player, over the network.</b> The link for the other players comes here once the machine is up: each gets a SPARCstation of their own, on one network, and SimCity's Add Player puts a city on another player's screen.
 			</p>
 		{/if}
-		<p class="note">
-			<label title="What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser">
-				Your name <input
-					bind:value={myName}
-					name="player-name"
-					type="text"
-					maxlength="24"
-					size="16"
-					placeholder={`player${netPlayer}`}
-					autocomplete="off"
-					data-1p-ignore
-					data-lpignore="true"
-					data-bwignore
-					data-form-type="other"
-				/>
-			</label>
-		</p>
+		{#if !netRoom || guest || joined}{@render names()}{/if}
 	</div>
+{/snippet}
+
+{#snippet nameInput(/** @type {string} */ name, /** @type {string} */ placeholder, /** @type {string} */ title, /** @type {boolean} */ theirs)}
+	<label {title}>
+		{theirs ? 'Their name' : 'Your name'}
+		{#if theirs}
+			<input bind:value={theirName} {name} type="text" maxlength="24" size="12" {placeholder} autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" />
+		{:else}
+			<input bind:value={myName} {name} type="text" maxlength="24" size="12" {placeholder} autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" />
+		{/if}
+	</label>
+{/snippet}
+
+<!-- The names: an invited player sees who invited them and the name suggested for them; the player who starts the room names themselves and the next player invited. -->
+{#snippet names()}
+	<p class="note names">
+		{#if guest || joined}
+			<span title="Who invited you: the name they chose">Their name <b>{nameOf(0)}</b></span>
+			{@render nameInput('player-name', `player${netPlayer}`, 'The name they suggested for you; change it if you like. The other players see it, and SimCity puts it before what you say on its Talk line', false)}
+		{:else}
+			{@render nameInput('player-name', `player${netPlayer}`, 'What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser', false)}
+			{#if netRoom}
+				{@render nameInput('their-name', 'Bar0', 'The name the link suggests for the player you invite; they can change it. Copying or opening the link moves on to the next', true)}
+			{/if}
+		{/if}
+	</p>
 {/snippet}
 
 {#snippet status()}
@@ -1941,6 +1989,12 @@
 	}
 	.together {
 		margin: 0 0 0.4rem;
+	}
+	.names {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em 1.5em;
+		align-items: baseline;
 	}
 	.invite a {
 		white-space: nowrap;

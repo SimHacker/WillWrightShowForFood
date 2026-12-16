@@ -866,8 +866,14 @@ reload. Everyone else counts from 1. Before, the lowest free number went to whoe
 so a guest could become `player0` while the host's tab was away, and the page took a machine
 with no SimCity for the game's. A guest whose room has no `player0` says the host is away.
 
-**Names.** Each player types a name under the invite ("Your name", up to 24 printable
-characters, kept in the browser's `room-name`). The fleet's switch keeps it and gives it to the
+**Names.** Every name has a default, so a demo needs no typing. Names are up to 24 printable
+characters. The host's page has "Your name" (Foo at first, kept in the browser's `room-name`)
+and "Their name" (Bar0) above the invite. The link carries both: `#room=…&from=Foo&you=Bar0`.
+Each link handed out, by Copy or by opening it, moves Their name on to the next: Bar1, Bar2, or
+the next number after one typed in. The count is kept in the tab. The invited page shows
+"Their name" as text, from `from=` until the room says it, and "Your name" filled in from
+`you=`, theirs to change. The tab keeps it as `room-name:<room>`, so a joiner tab in the host's
+browser doesn't take the host's name. The fleet's switch keeps a player's name and gives it to the
 tab holding the uplink, which sends it to the other players in the room's `about` message, again
 whenever it changes. The uplink gives the switch the names it hears with the room, so every
 tab of a fleet shows them. Only the host player's first machine, `m0`, sends `join`. A second

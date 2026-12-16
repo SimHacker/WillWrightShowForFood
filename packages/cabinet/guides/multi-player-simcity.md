@@ -103,10 +103,14 @@ Meta** turns that on and off. Command (⌘) always stays the browser's.
 It is one procedure for every distance.
 
 1. **Host:** open [Play](https://hyperties.org/machine/systems/news-workstation/simcity-x11/play/).
-   Type **Your name** above the screen; it goes before what you say on the Talk line.
+   **Your name** above the screen goes before what you say on the Talk line; it starts as Foo.
 2. When the machine is up, the invite link appears above the screen:
-   **Another SPARCstation in this game**. Press **Copy** and send it by email or chat.
-3. **Each player** opens the link. Their own SPARCstation starts in their browser. In a minute or
+   **Another SPARCstation in this game**, with **Their name** beside Your name: the name the link
+   suggests for the player you invite, Bar0 at first. Press **Copy** and send it by email or
+   chat. Each link you copy or open moves Their name on to Bar1, Bar2 and so on, so every
+   player gets a name of their own without anyone typing.
+3. **Each player** opens the link. The page shows **Their name** (the host's) and **Your name**
+   filled in with the name the link suggested, which they can change. Their own SPARCstation starts in their browser. In a minute or
    two the host's SimCity adds them, and the city, map, controls and Talk line open on their screen.
 4. Keep your tab open. Closing it leaves the game.
 
