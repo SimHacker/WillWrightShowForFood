@@ -2165,10 +2165,10 @@
 	const keyOf = (c) => program?.ttyKey?.(c) ?? { send: c | 0o200, echo: c };
 
 	// The local copy is the program's echo of the key; a bare CR for Return, as the KSR-33
-	// prints it: SYMELEC sends the LF after a line. Nothing while a recording plays the keys.
+	// prints it: SYMELEC sends the LF after a line.
 	ksr.echoOf = (ch) => {
 		const c = charCode(ch);
-		if (c < 0 || (player && !scripted)) return '';
+		if (c < 0) return '';
 		const echo = keyOf(c).echo;
 		return echo === null || echo === undefined ? '' : String.fromCharCode(echo & 0o177);
 	};
@@ -2181,12 +2181,13 @@
 		examples: []
 	});
 
-	/** Typing from a script (a demo's operator, a recording played back), which goes in while a player holds the keyboard and is not recorded. */
+	/** Typing from a script (a demo's operator, a recording played back), which is not recorded; a person's typing takes the demo over. */
 	let scripted = false;
 
 	/** What the teletype's keyboard sent, into the machine: each key mapped by the program, the keys recorded. */
 	function ttyWrite(text) {
-		if (!tty || (player && !scripted)) return;
+		if (!tty) return;
+		if (player && !demoHeld && !scripted) holdDemo();
 		const codes = [];
 		for (const ch of text) {
 			const c = charCode(ch);
@@ -2954,6 +2955,14 @@
 		if (pen) pen.enabled = false;
 	}
 
+	/** A press anywhere in the cabinet takes the demo over before it lands, so the press does what it says;
+	 * the demo's own PAUSE and PLAY buttons are left to toggle it. @param {PointerEvent} ev */
+	function reachIn(ev) {
+		if (!player || demoHeld) return;
+		if (/** @type {HTMLElement | null} */ (ev.target)?.closest?.('[data-demo-control]')) return;
+		holdDemo();
+	}
+
 	/** The person reached in: the demo waits where it is, and the pen, keys and editor are theirs. */
 	function holdDemo() {
 		demoHeld = true;
@@ -3103,10 +3112,7 @@
 	}
 
 	async function onSnapSave() {
-		if (demoDriving) {
-			snapNote = 'Pause the demo first.';
-			return;
-		}
+		if (demoDriving) holdDemo();
 		if (status !== 'live' || !box) return;
 		paused = true;
 		try {
@@ -3135,10 +3141,7 @@
 
 	async function onSnapLoad() {
 		if (!snapSel || !box || status !== 'live') return;
-		if (demoDriving) {
-			snapNote = 'Pause the demo first.';
-			return;
-		}
+		if (demoDriving) holdDemo();
 		paused = true;
 		try {
 			stopDemo();
@@ -3169,10 +3172,7 @@
 
 	async function onSnapReplace() {
 		if (!snapSel || status !== 'live' || !box) return;
-		if (demoDriving) {
-			snapNote = 'Pause the demo first.';
-			return;
-		}
+		if (demoDriving) holdDemo();
 		paused = true;
 		try {
 			const info = await (await shelf()).replace(snapSel, box);
@@ -3640,7 +3640,7 @@
 		onkeydown={(e) => onEdgeKey(e, edge)}
 	></div>
 {/snippet}
-<figure class="cabinet-applet" data-applet="cabinet" bind:this={figureEl} bind:clientWidth={figW} style:min-height={figHeight ? `${figHeight}px` : null} onpointerover={showGloss} onfocusin={showGloss}>
+<figure class="cabinet-applet" data-applet="cabinet" bind:this={figureEl} bind:clientWidth={figW} style:min-height={figHeight ? `${figHeight}px` : null} onpointerover={showGloss} onfocusin={showGloss} onpointerdowncapture={reachIn}>
 	<!-- The program comes first, so opening or closing the display never moves the menu. -->
 	<div class="row menu top">
 		<select
@@ -3648,7 +3648,7 @@
 			aria-label="Program"
 			title={program?.title}
 			value={programId}
-			disabled={status === 'booting' || demoDriving}
+			disabled={status === 'booting'}
 			onchange={onProgram}
 		>
 			{#each PROGRAMS as p (p.id)}
@@ -3660,7 +3660,7 @@
 			aria-label="CPU implementation"
 			title={CPUS.find((c) => c.id === cpuLevel)?.title}
 			value={cpuLevel}
-			disabled={status === 'booting' || demoDriving}
+			disabled={status === 'booting'}
 			onchange={onCpu}
 		>
 			{#each CPUS as c (c.id)}
@@ -3673,7 +3673,7 @@
 				aria-label="Forth implementation"
 				title={cpuLevel === 'pdp7' ? 'The Forth device is Korz slots: pick a Korz CPU to plug it in' : FORTHS.find((f) => f.id === forthLevel)?.title}
 				value={cpuLevel === 'pdp7' ? 'software' : forthLevel}
-				disabled={status === 'booting' || demoDriving}
+				disabled={status === 'booting'}
 				onchange={onForth}
 			>
 				{#each FORTHS as f (f.id)}
@@ -3830,8 +3830,9 @@
 				<button
 					type="button"
 					class="demo"
+					data-demo-control
 					disabled={status !== 'live' || (demoOn ? false : recording)}
-					title={demoHeld ? 'Play: the demo goes on from where you took over' : demoOn ? 'Pause the demo here; a click on the screen or a key does too' : program.demoTitle}
+					title={demoHeld ? 'Play: the demo goes on from where you took over' : demoOn ? 'Pause the demo here; a click anywhere or a key does too' : program.demoTitle}
 					onclick={() => onDemo(false)}>{demoHeld ? 'PLAY' : demoOn ? 'PAUSE' : 'DEMO'}</button
 				>
 			{/if}
@@ -3843,14 +3844,15 @@
 				title={recording
 					? 'Stop recording and keep it'
 					: 'Record: reboot, then record switches, keys and pen until pressed again'}
-				disabled={status !== 'live' || demoDriving}
+				disabled={status !== 'live'}
 				onclick={onRecord}>⏺️</button
 			>
 			<button
 				type="button"
 				class="icon"
 				aria-label={demoHeld ? 'Play' : demoOn ? 'Pause' : 'Replay recording'}
-				title={demoHeld ? 'Play: go on from where you took over' : demoOn ? 'Pause here; a click on the screen or a key does too' : 'Replay the recording from a fresh boot'}
+				data-demo-control
+				title={demoHeld ? 'Play: go on from where you took over' : demoOn ? 'Pause here; a click anywhere or a key does too' : 'Replay the recording from a fresh boot'}
 				disabled={status !== 'live' || recording || (!demoOn && !session)}
 				onclick={() => onDemo(true)}>{demoHeld ? '▶️' : demoOn ? '⏸️' : '📼'}</button
 			>
@@ -3923,7 +3925,7 @@
 					type="button"
 					class="icon"
 					aria-label="Step"
-					disabled={status !== 'live' || demoDriving}
+					disabled={status !== 'live'}
 					title="Step: stop, then execute one instruction ([)"
 					onclick={onStep}>⏭️</button
 				>
@@ -3949,7 +3951,7 @@
 						type="button"
 						class="icon"
 						aria-label="Reset: pull down to confirm"
-						disabled={status === 'booting' || demoDriving}
+						disabled={status === 'booting'}
 						title="Reset: drag down and let go to clear core and boot {program?.label ?? 'the program'} again. Keys: arrow down."
 						style:transform={resetPull > 0 ? `translateY(${resetPull}px)` : undefined}
 						onpointerdown={onResetDown}
