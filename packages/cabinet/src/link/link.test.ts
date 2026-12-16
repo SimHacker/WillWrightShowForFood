@@ -43,6 +43,22 @@ test("roles: a viewer reads, a player types, only the owner plays", () => {
 	assert.ok(mayAsk("owner", "peek"));
 });
 
+test("rsh: a root shell on the guest, the owner's alone; tumtum when no host is named", async () => {
+	const m = fake();
+	const asked: string[] = [];
+	m.rsh = async (host, script) => (asked.push(`${host}: ${script}`), { status: 0, output: "uid=0(root)" });
+	const host = new LinkHost([m]);
+	const p = client(host, "player");
+	await p.s.handle({ id: 1, op: "rsh", script: "id" });
+	assert.match(p.last().error!, /needs a role above player/);
+	const o = client(host, "owner");
+	await o.s.handle({ id: 2, op: "rsh", script: "id" });
+	assert.deepEqual(o.last(), { id: 2, ok: true, machine: "m0", status: 0, output: "uid=0(root)" });
+	assert.deepEqual(asked, ["tumtum: id"]);
+	await o.s.handle({ id: 3, op: "ls" });
+	assert.ok((o.last().machines as { can: string[] }[])[0]!.can.includes("rsh"));
+});
+
 test("hello, ls, ps, port.read and port.write", async () => {
 	const m = fake();
 	const host = new LinkHost([m]);

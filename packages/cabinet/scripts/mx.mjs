@@ -33,6 +33,8 @@
 //   sh CMD... [--sh] [--port P] [--timeout S]
 //                                   a command at the console's shell (csh; --sh for sh), its output
 //                                   through /dev/ttya, exiting with its status
+//   rsh CMD... [--host H]           a script run by /bin/sh as root, by Titan's rsh, on tumtum or H:
+//                                   no keyboard, so whatever window has the focus keeps it; - reads stdin
 //   get URL [-o FILE] [-i]          a page or file over HTTP, from Titan's TCP: http://titan/,
 //                                   the guest's http://tumtum/; a bare /PATH is Titan's. -i: headers too
 //   head URL                        the status line and headers
@@ -429,6 +431,15 @@ async function main() {
 				if (format === "text") process.stdout.write(out);
 				else print({ output: out, status: code });
 				process.exitCode = code === 0 ? 0 : code > 255 ? 1 : code;
+				break;
+			}
+			case "rsh": {
+				if (!rest.length) usage();
+				const script = rest.length === 1 && rest[0] === "-" ? readFileSync(0, "utf8") : rest.join(" ");
+				const r = await ask("rsh", { script, ...(flags.has("host") && { host: flags.get("host") }) });
+				if (format === "text") process.stdout.write(r.output + (r.output && !r.output.endsWith("\n") ? "\n" : ""));
+				else print(r);
+				process.exitCode = r.status === 0 ? 0 : r.status > 255 || r.status < 0 ? 1 : r.status;
 				break;
 			}
 			case "get":

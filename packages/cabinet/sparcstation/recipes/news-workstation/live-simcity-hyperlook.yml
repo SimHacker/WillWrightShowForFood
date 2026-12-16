@@ -1,0 +1,20 @@
+recipe: live-simcity-hyperlook
+about: >
+  SimCity, HyperLook Edition at its scenario chooser, fresh from its snapshot, kept running for mx
+  to drive (LINES.md). Two ways in. The real mouse, by mx play: the editor's tool pie pops with
+  the right button over the view (top pie clockwise from the top: Zone, Road, Rail, Query, Build,
+  Park, Wire, Dozer), a road is one left press and one release, the Disasters menu pops with the
+  right button on its title. Or PostScript, by mx rsh running psh on the guest: a psh connection
+  needs the NeWS package and HyperLook's class begun, and messages should go by PostSend, which
+  runs them in the target stack's own event manager (hyperlook MACHINE-ROOM.md, "A port into
+  SimCity's client"). PostSend is in the funtime source; on these disks it is loaded live first.
+    node scripts/sparc-recipe.mjs sparcstation/recipes/news-workstation/live-simcity-hyperlook.yml --live --quiet
+    node scripts/mx.mjs rsh - <<'EOF'
+    ( echo '/NeWS 3 0 findpackage beginpackage shareddict /HyperLook get begin'
+      echo '[0] /Action /SimCityMap /DullsvilleScenario FindObject PostSend end endpackage'
+    ) | DISPLAY=unix:0 /usr/openwin/bin/psh
+    EOF
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcity-hyperlook.zip }
+steps:
+  - wait: 1

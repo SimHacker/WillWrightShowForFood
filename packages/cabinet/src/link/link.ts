@@ -66,6 +66,8 @@ export interface LinkMachine {
 	resume?(): void;
 	/** An HTTP request from Titan, to Titan's own web or a server on the guest (`http://titan/`, `http://tumtum/`); any method. */
 	http?(method: string, url: string, headers: Record<string, string>, body: Uint8Array): Promise<{ status: number; reason: string; version: string; headers: Record<string, string>; body: Uint8Array }>;
+	/** A script run by /bin/sh as root on a guest, by Titan's rsh (`tumtum` when no host is named): its output and exit status. */
+	rsh?(host: string, script: string): Promise<{ status: number; output: string }>;
 	/** The SimCity the machine runs, through the API every SimCity supports (SimCity for X11 through SimCityNet on a line); null when none. */
 	simcity?(): SimCity | null;
 }
@@ -74,7 +76,7 @@ export interface LinkMachine {
 const ALLOWED: Record<Role, string[]> = {
 	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls", "city", "city.tiles", "city.tile", "city.events"],
 	player: ["port.write", "type", "click", "truss", "watch", "http", "city.set", "city.say", "city.save"],
-	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl", "city.load", "city.tile.set"],
+	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl", "rsh", "city.load", "city.tile.set"],
 };
 const RANK: Role[] = ["viewer", "player", "owner"];
 
@@ -196,7 +198,7 @@ export class LinkHost {
 						ports: m.ports(),
 						screens: m.screens?.() ?? 0,
 						seconds: Number(m.now().toFixed(2)),
-						can: [...(["shot", "type", "click", "play", "save", "peek", "ps", "stat", "files", "net", "truss", "http", "slotAdd"] as const).filter((k) => typeof m[k] === "function").map((k) => (k === "slotAdd" ? "slot" : k)), ...(m.simcity?.() ? ["simcity"] : [])],
+						can: [...(["shot", "type", "click", "play", "save", "peek", "ps", "stat", "files", "net", "truss", "http", "rsh", "slotAdd"] as const).filter((k) => typeof m[k] === "function").map((k) => (k === "slotAdd" ? "slot" : k)), ...(m.simcity?.() ? ["simcity"] : [])],
 						stopped: m.stopped?.() ?? null,
 					})),
 				};
@@ -299,6 +301,11 @@ export class LinkHost {
 				const headers = q.headers && typeof q.headers === "object" ? Object.fromEntries(Object.entries(q.headers).map(([k, v]) => [k, String(v)])) : {};
 				const r = await this.need(m, "http")(str(q.method ?? "GET", "method"), str(q.url, "url"), headers, body);
 				return { machine: m.name, status: r.status, reason: r.reason, version: r.version, headers: r.headers, length: r.body.length, body: btoa(latin1(r.body)) };
+			}
+			case "rsh": {
+				const m = this.machine(q.machine);
+				const r = await this.need(m, "rsh")(q.host == null ? "tumtum" : str(q.host, "host"), str(q.script, "script"));
+				return { machine: m.name, status: r.status, output: r.output };
 			}
 			case "peek": {
 				const m = this.machine(q.machine);
