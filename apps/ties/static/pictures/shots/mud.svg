@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 779 584" width="779" height="584">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">RUN MUD</text>
+<text x="12" y="88">ESSEX UNIVERSITY: Multi-User Dungeon.</text>
+<text x="12" y="120">This Mud created: 1st December 1979 at 15:38:37</text>
+<text x="12" y="136">Origin of version: 14:00:20.</text>
+<text x="12" y="152">Welcome! By what name shall I call you?</text>
+<text x="12" y="168">*visitor</text>
+<text x="12" y="184">Creating new persona:</text>
+<text x="12" y="216">What sex do you wish to be?</text>
+<text x="12" y="232">*male</text>
+<text x="12" y="248">OK</text>
+<text x="12" y="280">Give me a password for this persona of up to 9 letters, please.</text>
+<text x="12" y="296">*</text>
+<text x="12" y="328">Hello, Visitor!</text>
+<text x="12" y="360">Narrow road between lands.</text>
+<text x="12" y="376">You are stood on a narrow road between The Land and whence you came. To</text>
+<text x="12" y="392">north and south are the small foothills of a pair of majestic mountains,</text>
+<text x="12" y="408">a large wall running round. To the west the road continues, where in the</text>
+<text x="12" y="424">distance you can see a thatched cottage opposite an ancient cemetery. Th</text>
+<text x="12" y="440">out is to the east, where a shroud of mist covers the secret pass by whi</text>
+<text x="12" y="456">entered The Land.</text>
+<text x="12" y="488">*w</text>
+<text x="12" y="504">Narrow road.</text>
+<text x="12" y="520">You are on a narrow east-west road with forest to the north and gorse sc</text>
+<text x="12" y="536">the south.</text>
+<text x="12" y="568">*</text>
+</g>
+</svg>

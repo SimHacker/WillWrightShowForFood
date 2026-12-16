@@ -618,14 +618,16 @@ folders:
     - `steps`: input that brings the program to a moment that looks like itself, run after the
       snapshot loads, or after the boot when there is none: `type` (text; `\r` is Return, `\e`
       Altmode, `^X` Control-X), `wait` (text the console prints), `run` (seconds of machine
-      time). Zork opens the mailbox and reads the leaflet; MACSYMA integrates; HILO halves its
+      time). Zork opens the mailbox and reads the leaflet; MACSYMA integrates; the TOPS-10
+      monitor types HELLO.MAC and runs it; MUD makes a new persona and walks west; HILO halves its
       way to the secret, which the headless machine picks the same every time; LANDER flies
       the tracking pilot's burns to a perfect landing. The steps run on a copy, so the
       snapshot stays as it was made.
     - `rows` and `cols`: how much of the paper is pictured, its last lines.
 
     `scripts/catalog-pictures.mjs [id...]` replays each entry's `shot` headless (paper so far:
-    ITS from its snapshot, and the PDP-7's HILO and LANDER booted fresh), writes
+    ITS from its snapshot; TOPS-10 booted from its packs and logged in as the page does it, for
+    the monitor and MUD; the PDP-7's HILO and LANDER booted fresh), writes
     `apps/ties/static/pictures/shots/<id>.svg`, and sets the entry's `picture:` to it with
     `?` and the first eight hex digits of its SHA-1, leaving the YAML's comments alone. Paper
     and 340 pictures are SVG: the paper's lines (`src/save/picture.ts` `paperSvg`) in a

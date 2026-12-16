@@ -4,10 +4,12 @@
 // steps, pictures what it says to, writes apps/ties/static/pictures/shots/<id>.svg and points the
 // entry's `picture:` at it with ?<sha1 prefix>, leaving the catalog file's comments alone.
 //
-//   node scripts/catalog-pictures.mjs [id...] [--its DIR] [--dry]
+//   node scripts/catalog-pictures.mjs [id...] [--its DIR] [--tops10 DIR] [--dry]
 //
 // With no ids, every entry with a `shot`. --its is the ITS packs and snaps/ (ITS_PACKS, default
-// ~/GroundUp/git/its/dl/pdp10-ka). --dry prints the paper instead of writing anything.
+// ~/GroundUp/git/its/dl/pdp10-ka); --tops10 is TOPS-10's four packs (TOPS10_PACKS, default
+// ~/GroundUp/git/tops10/disks), which an entry with runs.boot tops10 boots. --dry prints the
+// paper instead of writing anything.
 //
 // A shot:
 //   from: paper            what is pictured: paper (the console's or teletype's last lines)
@@ -26,6 +28,7 @@ import { parseDocument } from "yaml";
 import { Cabinet } from "../dist/cabinet.js";
 import { assembleHilo, bootHilo } from "../dist/hilo.js";
 import { ItsMachine } from "../dist/ka10/its.js";
+import { Tops10Machine } from "../dist/ka10/tops10.js";
 import { keepTtyPresent, setSystemLog } from "../dist/ka10/its-symbols.js";
 import { assembleLander, bootLander } from "../dist/lander.js";
 import { Pdp7 } from "../dist/plugins/pdp7.js";
@@ -52,6 +55,7 @@ const has = (name) => {
 	return i >= 0;
 };
 const itsDir = opt("--its", process.env.ITS_PACKS ?? join(homedir(), "GroundUp/git/its/dl/pdp10-ka"));
+const tops10Dir = opt("--tops10", process.env.TOPS10_PACKS ?? join(homedir(), "GroundUp/git/tops10/disks"));
 const dry = has("--dry");
 const wanted = new Set(args);
 
@@ -79,6 +83,74 @@ class FilePack {
 	}
 }
 
+/** A shot's steps on a KA10's console; where its `start` step put the picture's first line, or -1. */
+function playKa10(m, entry, shot, runFor) {
+	const cpu = m.cpu;
+	const second = 1_000_000 * cpu.events.ticksPerUsec;
+	let mark = 0;
+	let start = -1;
+	for (const step of shot.steps ?? []) {
+		if (step.start) start = m.output.length;
+		else if (step.type !== undefined) {
+			mark = m.output.length;
+			m.cty.type(unescape(String(step.type)));
+		} else if (step.wait !== undefined) {
+			const text = unescape(String(step.wait));
+			const until = cpu.events.now + 60 * second;
+			while (cpu.events.now < until && m.output.indexOf(text, mark) < 0) runFor(0.01);
+			const at = m.output.indexOf(text, mark);
+			if (at < 0) throw new Error(`${entry.id}: gave up waiting for ${JSON.stringify(text)}; the console ends ${JSON.stringify(m.output.slice(-300))}`);
+			const eol = cpu.events.now + 10 * second;
+			while (cpu.events.now < eol && !/[\r\n]/.test(m.output.slice(at + text.length))) runFor(0.01);
+		} else if (step.run !== undefined) runFor(Number(step.run));
+	}
+	return start;
+}
+
+/**
+ * TOPS-10 booted from its packs as pdp10.svelte.js's TOPS10_BOOT boots it in the page: the
+ * monitor's questions, NO INITIA, [100,100]'s login, TTY NO CRLF. Each answer waits half a
+ * second, since a key typed before the monitor's prompt is lost.
+ */
+const TOPS10_BOOT = [
+	["SYSTEM", "WHY RELOAD:"],
+	["SCHED", "DATE:"],
+	["DEC-1-79", "TIME:"],
+	["1400", "STARTUP OPTION"],
+	["NO INITIA", "OFF-LINE\r\n."],
+	["login 100,100", "Password:"],
+	["demo1", "\n."],
+	["tty no crlf", "\n."],
+];
+
+/** TOPS-10 booted and logged in, the shot's steps typed. */
+async function tops10Paper(entry, shot) {
+	const m = new Tops10Machine({ rung: "halves", print: () => {} });
+	["ka_dskb0.rp3", "ka_dskb1.rp3", "ka_dskb2.rp3", "ka_dskb3.rp3"].forEach((name, u) => m.dp.attach(u, new FilePack(join(tops10Dir, name))));
+	m.boot();
+	const cpu = m.cpu;
+	const second = 1_000_000 * cpu.events.ticksPerUsec;
+	const runFor = (s) => {
+		const until = cpu.events.now + s * second;
+		while (cpu.events.now < until) cpu.run(10_000);
+	};
+	const waitFor = (text, from) => {
+		const until = cpu.events.now + 300 * second;
+		while (cpu.events.now < until && m.output.indexOf(text, from) < 0) cpu.run(10_000);
+		if (m.output.indexOf(text, from) < 0) throw new Error(`${entry.id}: TOPS-10's boot gave up waiting for ${JSON.stringify(text)}; the console ends ${JSON.stringify(m.output.slice(-300))}`);
+	};
+	waitFor("\r\n", 0);
+	for (const [keys, wait] of TOPS10_BOOT) {
+		runFor(0.5);
+		const mark = m.output.length;
+		m.cty.type(`${keys}\r`);
+		waitFor(wait, mark);
+	}
+	runFor(0.5);
+	const start = playKa10(m, entry, shot, runFor);
+	return plain(m.output.slice(Math.max(start, 0)));
+}
+
 /** ITS from the entry's snapshot, the shot's steps typed: the paper as the page would show it. */
 async function itsPaper(entry, shot) {
 	const snap = entry.runs?.snapshot;
@@ -101,23 +173,7 @@ async function itsPaper(entry, shot) {
 	};
 	// ITS says it was revived a moment after the load; keys typed while it does are lost.
 	runFor(3);
-	let mark = 0;
-	let start = -1;
-	for (const step of shot.steps ?? []) {
-		if (step.start) start = m.output.length;
-		else if (step.type !== undefined) {
-			mark = m.output.length;
-			m.cty.type(unescape(String(step.type)));
-		} else if (step.wait !== undefined) {
-			const text = unescape(String(step.wait));
-			const until = cpu.events.now + 60 * second;
-			while (cpu.events.now < until && m.output.indexOf(text, mark) < 0) cpu.run(10_000);
-			const at = m.output.indexOf(text, mark);
-			if (at < 0) throw new Error(`${entry.id}: gave up waiting for ${JSON.stringify(text)}; the console ends ${JSON.stringify(m.output.slice(-300))}`);
-			const eol = cpu.events.now + 10 * second;
-			while (cpu.events.now < eol && !/[\r\n]/.test(m.output.slice(at + text.length))) cpu.run(10_000);
-		} else if (step.run !== undefined) runFor(Number(step.run));
-	}
+	const start = playKa10(m, entry, shot, runFor);
 	if (start >= 0) return plain(m.output.slice(start));
 	const printed = plain(m.output);
 	// The held paper's last line, the prompt, goes on with the first line printed after the load.
@@ -168,7 +224,7 @@ async function pdp7Paper(entry, shot) {
 }
 
 const PICTURERS = {
-	pdp10: { paper: itsPaper },
+	pdp10: { paper: (entry, shot) => (entry.runs.boot === "tops10" ? tops10Paper(entry, shot) : itsPaper(entry, shot)) },
 	pdp7: { paper: pdp7Paper },
 };
 

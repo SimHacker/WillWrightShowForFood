@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 456" width="608" height="456">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">DIR *.MAC</text>
+<text x="12" y="56">HELLO   MAC     1  &lt;057&gt;   21-Apr-78    DSKB:   [100,100]</text>
+<text x="12" y="72">DBADAT  MAC     7  &lt;057&gt;   28-Nov-79</text>
+<text x="12" y="88">MBOOTS  MAC    42  &lt;057&gt;   28-Nov-79</text>
+<text x="12" y="104">WSCPA   MAC     1  &lt;057&gt;   28-Nov-79</text>
+<text x="12" y="120">GT      MAC     1  &lt;057&gt;    1-Dec-79</text>
+<text x="12" y="136">  Total of 52 blocks in 5 files on DSKB: [100,100]</text>
+<text x="12" y="216">.TYPE HELLO.MAC</text>
+<text x="12" y="232">        TITLE HELLO WORLD</text>
+<text x="12" y="248">SEARCH UUOSYM</text>
+<text x="12" y="264">LAB:    ASCIZ /Hello World!</text>
+<text x="12" y="280">/</text>
+<text x="12" y="296">START:  RESET</text>
+<text x="12" y="312">  OUTSTR        LAB</text>
+<text x="12" y="328">   MONRT.</text>
+<text x="12" y="344">    END START</text>
+<text x="12" y="376">.RUN HELLO</text>
+<text x="12" y="408">Hello World!</text>
+<text x="12" y="440">.</text>
+</g>
+</svg>
