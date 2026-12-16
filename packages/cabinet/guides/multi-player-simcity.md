@@ -4,6 +4,10 @@ Multi Player SimCity for X11 2.17 (DUX Software, 1994), Will Wright's SimCity wi
 multi-player Tcl/Tk interface, running on an emulated SPARCstation 2 in your browser. Everyone
 builds one city. Nothing to install.
 
+**Watch first:** [Multi Player SimCityNet for X11 on Linux](https://www.youtube.com/watch?v=_fVl4dGwUrA)
+(Don Hopkins, 2016, 15 minutes): the views, the dynamic zone filter, two players voting, the pie
+menus and the chalk. It is the same game on a Linux laptop.
+
 | To | Open |
 |---|---|
 | Play alone, or start a game others join | [Play](https://hyperties.org/machine/systems/news-workstation/simcity-x11/play/) |
@@ -51,7 +55,25 @@ the arrow keys.
 ![The Editor's pie menu, open on the city: Road, Bulldozer, Zone, Wire, Rail, Chalk, Build and Eraser around the cursor](multi-player-simcity/pie-menu.png)
 
 *The tool pie. Zone opens a second pie (Res, Com, Ind, Fire, Police, Query); Build opens another
-(Coal, Nuclear, Stadium, Park, Seaport, Airport). Flick through both without stopping.*
+(Coal, Nuclear, Stadium, Park, Seaport, Airport). The pies are laid out like the Editor's tool
+palette, so each teaches the other; flick through both levels without stopping, and the palette
+can go.*
+
+**Chalk** draws on the city without building anything, for pointing things out to the other
+players; **Eraser** rubs it out.
+
+**More views:** Windows › Editor Copy and Map Copy open as many as you like, one on the power
+plants, one on downtown.
+
+**Find a place:** in the Map, Zones › Dynamic shows only the zones that pass the filters in
+Windows › Frob (the Frob-O-Matic): a two-ended slider each for Population Density, Rate of Growth,
+Traffic Density, Pollution Density, Crime Rate, Land Value, Police Coverage and Fire Coverage. Drag
+them and the map answers as you go: low density, fast growth, no crime.
+
+![The Frob-O-Matic's sliders beside the Map in Zones › Dynamic, most of the city filtered away](multi-player-simcity/frob.png)
+
+*The dynamic zone filter, after Ben Shneiderman's dynamic queries: the zones left on the map are
+the ones every slider lets through.*
 
 ## Keyboard
 
@@ -124,16 +146,21 @@ local network, or through a TURN relay.
 
 ### Deciding together
 
-With more than one player, anything costing $1,000 or more (coal and nuclear power plants,
-stadiums, seaports, airports) becomes a plan. A green dialog asks everyone **Veto plan.**,
-**Goto plan.** or **Support plan!**, and it is built when every player supports it. Choosing the
-map and the budget are votes too. The vote button's border shows how many votes are still needed.
+With more than one player, the big decisions take everyone's vote. A vote button's border is
+thicker for each vote still needed, and the **Talk** line is for the negotiation.
+
+| Decision | How it goes |
+|---|---|
+| The map | Anyone can try New City, Load City or a scenario; **Previous Map** and **Next Map** undo and redo each other's picks. **Use This Map** is the vote. |
+| The budget | **Continue With These Figures** is the vote. Turn on Options › Auto Budget to skip it. |
+| A disaster | One player asks; the others answer **I guess so.** or **No way!**, and one No way cancels it. |
+| A build of $1,000 or more | Coal and nuclear power plants, stadiums, seaports, airports. The building hovers over the ground as a plan, and a green dialog asks **Veto plan.**, **Goto plan.** (takes you there to look) or **Support plan!**. The asker's support is already in. Building the same thing in the same place also supports it. Zones, roads, wires, rail, parks, police and fire stations need no vote. |
+| Add Player... | No vote. |
+| Quit Playing! | **I quit!** always works and the others play on; **Everyone quit!** needs everyone, and anyone can answer **Keep playing.** |
 
 ![A plan to build: the dialog with Veto plan, Goto plan and Support plan, on two players' screens](multi-player-simcity/plan-vote.png)
 
 *A plan to build a nuclear power plant, waiting for the other player's vote.*
-
-**Quit Playing!** asks whether you quit (the others play on) or everyone quits.
 
 ## The machine
 
@@ -143,4 +170,5 @@ again, from `/home/SimCity-X11`. **L1-A** aborts to the boot PROM. The game play
 through `/dev/audio`. A player's SPARCstation reaches the host's over an emulated Ethernet carried
 between the browsers by WebRTC ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md),
 [SIMCITYNET.md](../SIMCITYNET.md)). A line of Tcl on the Talk line, ended with **Escape** instead
-of Return, runs in SimCity, and every player sees the command and its result.
+of Return, runs in SimCity, and every player sees the command and its result: `sim Funds 999999`
+then Escape, when the city runs out of money.
