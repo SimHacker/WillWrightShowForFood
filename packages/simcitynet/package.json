@@ -1,0 +1,21 @@
+{
+	"name": "@wwsff/simcitynet",
+	"version": "0.1.0",
+	"private": true,
+	"description": "SimCityNet's client half: SimCity for X11's Tcl over a byte port (SimCityTcl), its city as the shared SimCity API (SimCityCity), files both ways. No emulator in it; the page, Node or a real serial port gives the port.",
+	"type": "module",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"test": "tsc -p tsconfig.json && node --test dist/*.test.js"
+	},
+	"dependencies": {
+		"@micropolis/city": "link:../../../MicropolisCore/packages/city"
+	},
+	"devDependencies": {
+		"@types/node": "^20.17.0",
+		"typescript": "^5.8.0"
+	}
+}

@@ -21,6 +21,8 @@ set -euo pipefail
 
 # shellcheck source=lib/apps.sh
 source "$(dirname "$0")/lib/apps.sh"
+# shellcheck source=lib/micropoliscore.sh
+source "$(dirname "$0")/lib/micropoliscore.sh"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 
 PULL=0
@@ -86,6 +88,7 @@ if [[ $PULL -eq 1 ]]; then
 		git reset --hard origin/main
 	fi
 	git --no-pager log -1 --format='at %h %s (%an, %ar)'
+	micropoliscore_pull
 fi
 
 if [[ $BUILD -eq 1 ]]; then

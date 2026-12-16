@@ -20,6 +20,11 @@ if [[ "${1:-}" == "--no-install" ]]; then
 fi
 
 if [[ $INSTALL -eq 1 ]]; then
+	# Packages here link to @micropolis/city in MicropolisCore beside this repository.
+	# shellcheck source=lib/micropoliscore.sh
+	source "$(dirname "$0")/lib/micropoliscore.sh"
+	micropoliscore_ensure
+	micropoliscore_build
 	# --frozen-lockfile in CI so a stale lockfile fails instead of being silently updated.
 	# Locally an out-of-date lockfile is a normal state mid-work, so let pnpm resolve it.
 	if [[ -n "${CI:-}" ]]; then

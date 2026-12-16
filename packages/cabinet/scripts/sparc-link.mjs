@@ -9,6 +9,7 @@
 import { chmodSync, existsSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { LineFramer, LinkHost } from "../dist/link/index.js";
+import { SimCityCity, SimCityTcl } from "@wwsff/simcitynet";
 import { SparcSlots, aoutSymbolsRead, devNames, slotStopped, sunosFiles, sunosNames, sunosProcs, sunosQueued, sunosStats, truss, trussLine, ttyName } from "../dist/sparc/index.js";
 import { Ufs, partitionDevice, readLabel } from "../../sunos-ufs/dist/index.js";
 
@@ -287,6 +288,9 @@ export function sunLinkMachine(name, run) {
 	const portKey = (p) => (p === "ttyb" ? "b" : "a");
 	const slots = new SparcSlots(m.cpu);
 	let traces = 0;
+	// SimCity's Tcl on ttyb, made when first asked for: simcitynet.tcl answers only once SimCity runs it.
+	let city = null;
+	const simcity = () => (city ??= new SimCityCity(new SimCityTcl({ write: (t) => con.sendRaw(t, "b"), read: (fn) => con.listenRawB(fn) })));
 	return {
 		name,
 		kind: "sun4c",
@@ -319,6 +323,7 @@ export function sunLinkMachine(name, run) {
 		slotRemove: (by) => slots.remove(by),
 		stopped: () => (slots.stopped && slotStopped(m.cpu) ? { ...slots.stopped, pc: hex(slots.stopped.pc) } : null),
 		resume: () => slots.resume(),
+		simcity,
 	};
 }
 

@@ -743,7 +743,8 @@ async function boot(start) {
 		mouse
 	});
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
-	m.scc1.b.port = { tx: (b) => (ttyb += String.fromCharCode(b & 0x7f)) };
+	// ttyb is 8 bits: SimCity's files come raw on it (SimCityNet); its text has parity in bit 7, which the page drops.
+	m.scc1.b.port = { tx: (b) => (ttyb += String.fromCharCode(b & 0xff)) };
 	// The cabinet's adapter on the LANCE: the router at 192.168.60.1, and 1:1 NAT to the switch
 	// (VIRTUAL-NETWORK.md). The switch is a SharedWorker; the page bridges these `net` messages to
 	// it (sparc-switch.js). Its frames to other machines go up as transferred ArrayBuffers.

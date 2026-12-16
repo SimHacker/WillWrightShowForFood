@@ -52,7 +52,8 @@
 	import NetworkPanel from '../NetworkPanel.svelte';
 	import TextConsole from '../TextConsole.svelte';
 	import { consolePorts } from '../console-ports.js';
-	import { endOf, Monitor, SimCityCity, SimCityConsoleTty, SimCityTcl, SunSerialTty } from '@wwsff/cabinet/lines';
+	import { endOf, Monitor, SimCityConsoleTty, SunSerialTty } from '@wwsff/cabinet/lines';
+	import { SimCityCity, SimCityTcl } from '@wwsff/simcitynet';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -181,6 +182,8 @@
 	 */
 	const portA = endOf((text) => send({ type: 'ttya', text }));
 	const portB = endOf((text) => send({ type: 'ttyb', text }));
+	/** ttyb's characters without the parity bit, for a glass tty; SimCity's console takes all 8 for its files. @param {string} text */
+	const sevenBits = (text) => text.replace(/[\x80-\xff]/g, (c) => String.fromCharCode(c.charCodeAt(0) & 0x7f));
 	const ttyA = new SunSerialTty();
 	ttyA.plug(portA.line);
 	/** The memory and virtual memory nodes' questions to the worker, and its answers. */
@@ -436,12 +439,9 @@
 		const offs = [consolePorts.add('sparc', 'ttya', ttyA), plugB === 'simcity' ? consolePorts.add('sparc', 'simcity', simConsole) : consolePorts.add('sparc', 'ttyb', ttyB)];
 		return () => offs.forEach((off) => off());
 	});
-	/** SimCity as a service (simcity-city.ts): the city read and set through its Tcl, for the readout, the guides, and anyone in devtools as `simcity`. */
-	const city = new SimCityCity(
-		(code, ms) => simcity.eval(code, ms),
-		(fn) => simcity.onEvent(fn),
-	);
-	/** @type {import('@wwsff/cabinet/lines').CityState | null} */
+	/** SimCity as a service (@wwsff/simcitynet): the city read and set through its Tcl, for the readout, the guides, and anyone in devtools as `simcity`. */
+	const city = new SimCityCity(simcity);
+	/** @type {import('@wwsff/simcitynet').TclCityState | null} */
 	let cityNow = $state(null);
 	let cityMessage = $state('');
 	$effect(() => {
@@ -657,7 +657,7 @@
 			else if (msg.type === 'tty') {
 				tty = (tty + msg.text).slice(-8000);
 				portA.hear(msg.text);
-			} else if (msg.type === 'ttyb') portB.hear(msg.text);
+			} else if (msg.type === 'ttyb') portB.hear(plugB === 'simcity' ? msg.text : sevenBits(msg.text));
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') tracking = true;

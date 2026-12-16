@@ -22,8 +22,8 @@ machine's serial port) and an adaptor between them. The code is in [src/lines](s
 | `Pdp10Tty` | A KA10's console with ITS or TOPS-10: raw, no echo, tabs every 8; Altmode ^Z ^G ^S for ITS, ^C ^O ^U ^Z for TOPS-10; DDT's `*` and the monitor's `.` as prompts |
 | `ConsolePorts` ([ports.ts](src/lines/ports.ts)) | The page's consoles by machine and port: transcripts of what printed, typing as a person, `listen`; the port half of `LinkMachine`. One per page in [console-ports.js](../../apps/ties/src/lib/console-ports.js), also `globalThis.consolePorts` |
 | `Monitor` | Watches a line and types nothing: an adaptor's traffic, a port someone else uses |
-| `SimCityTcl`, `SimCityConsoleTty` ([simcity-tcl.ts](src/lines/simcity-tcl.ts)) | SimCity's Tcl over ttyb, below |
-| `SimCityCity` ([simcity-city.ts](src/lines/simcity-city.ts)) | The city read and set through that Tcl, parsed: SimCity as a service, below |
+| `SimCityTcl` ([@wwsff/simcitynet](../simcitynet/src/tcl.ts)), `SimCityConsoleTty` ([simcity-console.ts](src/lines/simcity-console.ts)) | SimCity's Tcl over ttyb, below |
+| `SimCityCity` ([@wwsff/simcitynet](../simcitynet/src/city.ts)) | The city read and set through that Tcl, as the API every SimCity supports: SimCity as a service, below |
 | `TextConsole.svelte` ([apps/ties](../../apps/ties/src/lib/TextConsole.svelte)) | The one console |
 
 The console works the same for every terminal. Each feature in it can be turned on, off or set:
@@ -305,14 +305,21 @@ guest does the cheap part and TypeScript the rest:
     masked to 16 bits since `sim Tile` prints a powered tile as a negative short.
   - A message also goes to the page as it happens, `e message TEXT`, the third channel on the
     line beside `c` and `u`.
-- **On the page** ([simcity-city.ts](src/lines/simcity-city.ts)): `SimCityCity` over any
-  `eval`, so it runs in the page and in Node alike.
+- **Anywhere** ([@wwsff/simcitynet](../simcitynet/src/city.ts)): `SimCityCity` over any way to
+  SimCity's Tcl, so it runs in the page, in Node, or on a real serial port. No emulator is in
+  the package. It implements the API every SimCity supports, from `@micropolis/city` in
+  MicropolisCore ([One SimCity API](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/one-simcity-api.md)),
+  which also reads, writes and analyses the city files it saves and loads.
   - `state()` parses `SCNCity` into named values: name, date, funds, tax, speed, options,
     funding, demand, and the evaluation (population, class, score, the worst problems,
     approval), and keeps the raw pairs.
   - `set(what, value)` checks the range before Tcl sees it. `tiles(x, y, w, h)` gives a
-    `Uint16Array`, and `TILE` names the bits. `tile(x, y, value?)` reads or sets one tile.
+    `Uint16Array`, and `TileBits` in `@micropolis/city` names the bits. `tile(x, y, value?)` reads or sets one tile.
   - `say(text)` talks on every player's Talk line. `events(fn)` hears the messages.
+  - `save()` gives the city as a `.cty` file, and `load(bytes, name)` plays one: SimCity saves
+    to a fixed path in `/tmp` and `SCNSendFile` sends it as `b ID N` and N raw bytes; the page
+    answers `SCNReceiveFile`'s `r ID N` with the bytes. ttyb goes raw for the bytes and back
+    (`SCNRaw`), and the page holds everything else it would send until an upload is written.
 - **On the SPARCstation's page.** SimCity's node shows the city above its console, read every 5
   seconds while SimCity answers, and SimCity's last message. The same object is `simcity` in
   devtools: `await simcity.state()`, `simcity.set('tax', 0)`, `simcity.say('hello')`,
@@ -320,8 +327,11 @@ guest does the cheap part and TypeScript the rest:
 - **On the link** ([link.ts](src/link/link.ts)). A machine that runs SimCity answers
   `simcity()`, and the link adds these ops:
   - `city`, `city.tiles` and `city.events` for viewers;
-  - `city.set` and `city.say` for players;
-  - `tcl` for the owner only, since SimCity's Tcl can `exec`.
+  - `city.set`, `city.say` and `city.save` for players;
+  - `tcl` and `city.load` for the owner only, since SimCity's Tcl can `exec`.
+
+  The link takes any SimCity behind `simcity()`, not only this one: a city file serves the same
+  ops, and `tcl` is refused where there is no Tcl.
 
 The probe
 [probe-simcity-city-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-city-dev.yml)

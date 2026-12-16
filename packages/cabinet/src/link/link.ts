@@ -15,7 +15,7 @@
  * A role limits what a client may ask. A local socket is the owner's; a room gives a client the
  * role its token names. The red team tests that limit (VIRTUAL-NETWORK.md).
  */
-import type { Setting, SimCityCity } from "../lines/simcity-city.js";
+import type { Setting, SimCity } from "@micropolis/city";
 import { ExpectBuffer, patternOf, type Matched, type Pattern } from "../stream/expect.js";
 
 export type Role = "viewer" | "player" | "owner";
@@ -64,15 +64,15 @@ export interface LinkMachine {
 	/** Why a slot stopped it, or null when it runs. */
 	stopped?(): unknown | null;
 	resume?(): void;
-	/** SimCity's city, when the machine runs SimCity with simcitynet.tcl's service on a line; null when not. */
-	simcity?(): SimCityCity | null;
+	/** The SimCity the machine runs, through the API every SimCity supports (SimCity for X11 through SimCityNet on a line); null when none. */
+	simcity?(): SimCity | null;
 }
 
 /** What each role may ask; each role has the ones above it too. Tcl is the owner's: SimCity's Tcl can exec. */
 const ALLOWED: Record<Role, string[]> = {
 	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls", "city", "city.tiles", "city.events"],
-	player: ["port.write", "type", "click", "truss", "watch", "city.set", "city.say"],
-	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl"],
+	player: ["port.write", "type", "click", "truss", "watch", "city.set", "city.say", "city.save"],
+	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl", "city.load"],
 };
 const RANK: Role[] = ["viewer", "player", "owner"];
 
@@ -334,7 +334,9 @@ export class LinkHost {
 			}
 			case "tcl": {
 				const m = this.machine(q.machine);
-				return { machine: m.name, result: await this.city(m).tcl(str(q.code, "code")) };
+				const c = this.city(m) as SimCity & { tcl?: (code: string) => Promise<string> };
+				if (typeof c.tcl !== "function") throw new Error(`${m.name}'s SimCity (${c.implementation}) has no Tcl`);
+				return { machine: m.name, result: await c.tcl(str(q.code, "code")) };
 			}
 			case "city": {
 				const m = this.machine(q.machine);
@@ -356,14 +358,31 @@ export class LinkHost {
 			}
 			case "city.say": {
 				const m = this.machine(q.machine);
-				await this.city(m).say(str(q.text, "text"), typeof q.from === "string" ? q.from : undefined);
+				const c = this.city(m);
+				if (!c.say) throw new Error(`${m.name}'s SimCity (${c.implementation}) cannot say`);
+				await c.say(str(q.text, "text"), typeof q.from === "string" ? q.from : undefined);
 				return { machine: m.name };
+			}
+			case "city.save": {
+				const m = this.machine(q.machine);
+				const bytes = await this.city(m).save();
+				let s = "";
+				for (const b of bytes) s += String.fromCharCode(b);
+				return { machine: m.name, size: bytes.length, base64: btoa(s) };
+			}
+			case "city.load": {
+				const m = this.machine(q.machine);
+				const s = atob(str(q.base64, "base64"));
+				const bytes = Uint8Array.from(s, (c) => c.charCodeAt(0));
+				return { machine: m.name, name: await this.city(m).load(bytes, typeof q.name === "string" ? q.name : undefined) };
 			}
 			case "city.events": {
 				const m = this.machine(q.machine);
+				const c = this.city(m);
+				if (!c.events) throw new Error(`${m.name}'s SimCity (${c.implementation}) tells no events`);
 				s.hold(
 					q.id,
-					this.city(m).events((kind, text) => s.reply({ id: q.id, more: { kind, text } })),
+					c.events((kind, text) => s.reply({ id: q.id, more: { kind, text } })),
 				);
 				return undefined;
 			}
@@ -372,9 +391,9 @@ export class LinkHost {
 		}
 	}
 
-	private city(m: LinkMachine): SimCityCity {
+	private city(m: LinkMachine): SimCity {
 		const c = m.simcity?.();
-		if (!c) throw new Error(`${m.name} is not running SimCity with its service on a line`);
+		if (!c) throw new Error(`${m.name} is not running a SimCity the link can reach`);
 		return c;
 	}
 

@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cable } from "./line.js";
-import { parseCity, parseTiles, SimCityCity, TILE, tclList, tclWord } from "./simcity-city.js";
-import { SimCityTcl } from "./simcity-tcl.js";
+import { TileBits } from "@micropolis/city";
+import { cable } from "./port.js";
+import { parseCity, parseTiles, SimCityCity, type SimCityLine, tclList, tclWord } from "./city.js";
+import { SimCityTcl } from "./tcl.js";
+
+/** A stand-in line that answers each command with `answer`. */
+function lineOf(answer: (code: string) => Promise<string>): SimCityLine {
+	return { call: async (code) => ({ result: await answer(code), bytes: null }) };
+}
 
 test("tclList reads braces, quotes and backslashes as Tcl does", () => {
 	assert.deepEqual(tclList("a {b c} {} {d {e f}} \"g h\" i\\ j"), ["a", "b c", "", "d {e f}", "g h", "i j"]);
@@ -52,18 +58,20 @@ test("parseTiles reads hex rows; a tile's flags are above its number", () => {
 	const t = parseTiles("0002000280f4\n000000000004", 50, 40, 3, 2);
 	assert.deepEqual([...t.tiles], [2, 2, 0x80f4, 0, 0, 4]);
 	const v = t.tiles[2] as number;
-	assert.equal(v & TILE.number, 0xf4);
-	assert.ok(v & TILE.powered);
+	assert.equal(v & TileBits.LOMASK, 0xf4);
+	assert.ok(v & TileBits.PWRBIT);
 });
 
 test("SimCityCity: what it sends, and the checks before", async () => {
 	const sent: string[] = [];
-	const city = new SimCityCity(async (code) => {
-		sent.push(code);
-		if (code.startsWith("SCNTiles")) return "00010002\n00030004";
-		if (code.startsWith("sim Tile")) return "-32524";
-		return "ok";
-	});
+	const city = new SimCityCity(
+		lineOf(async (code) => {
+			sent.push(code);
+			if (code.startsWith("SCNTiles")) return "00010002\n00030004";
+			if (code.startsWith("sim Tile")) return "-32524";
+			return "ok";
+		}),
+	);
 	await city.set("tax", 0);
 	await city.set("name", "New {Haywards}");
 	await city.set("disasters", false);

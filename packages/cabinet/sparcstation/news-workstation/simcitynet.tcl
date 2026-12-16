@@ -450,6 +450,12 @@ proc InitHeadMenus {win} {
 # and to the page unasked, "e message TEXT" for each of SimCity's messages
 # (SCNKeep, below).
 #
+# Files, for request ID, 8 bits on a raw line (SCNRaw, below):
+#
+#   b ID N                then N bytes of a file SimCity sends (SCNSendFile)
+#   r ID N                SimCity asks for N bytes, which the page sends
+#                         next and nothing else before them (SCNReceiveFile)
+#
 # The tty keeps 255 characters of a line, so a long request comes in
 # parts. If SimCity cannot open ttyb, a shell reads it as before, for
 # joins and names only.
@@ -587,7 +593,7 @@ proc SCNConsole {text} {
 
 
 proc SCNRequest {rest newline last} {
-  global SCNRequests
+  global SCNRequests SCNId
   set w [SCNWord $rest]
   set id [lindex $w 0]
   if {![info exists SCNRequests($id)]} {
@@ -600,7 +606,9 @@ proc SCNRequest {rest newline last} {
   if {!$last} return
   set command $SCNRequests($id)
   unset SCNRequests($id)
+  set SCNId $id
   set code [catch {uplevel #0 $command} result]
+  set SCNId ""
   SCNSend "u $id" $result
   if {$code == 1} {
     SCNSend "u. $id" error
@@ -769,6 +777,95 @@ proc SCNTiles {x y w h} {
 
 foreach p $SCNKept {
   SCNKeep $p
+}
+
+
+# Files both ways on ttyb, 8 bits and exactly so many bytes, for the request
+# running (SCNId). SCNSendFile says "b ID N" and sends the file's N bytes
+# right after the newline. SCNReceiveFile says "r ID N", and the page,
+# which sends nothing else until then, sends N bytes. The line is raw for
+# those bytes alone: ttyb is 7 bits with even parity, and turns CR into NL
+# and ^S into a stop. /usr/5bin/stty works on its input and keeps the modes
+# with -g, so they go back as they were. SimCity waits for the bytes, about
+# 7 seconds for a city at 38400 baud; a page that never sends them lets it
+# go after a minute and a half.
+proc SCNRaw {script} {
+  exec sh -c "s=`/usr/5bin/stty -g < /dev/ttyb`; /usr/5bin/stty raw -echo cs8 -parenb -istrip -icrnl -inlcr -igncr -ixon -ixany -opost < /dev/ttyb; $script; /usr/5bin/stty \$s < /dev/ttyb"
+}
+
+
+proc SCNFileFor {} {
+  global SCNId
+  if {![info exists SCNId] || ("$SCNId" == "")} {
+    error "a file goes only to a request on the interface"
+  }
+  return $SCNId
+}
+
+
+proc SCNSendFile {path} {
+  set id [SCNFileFor]
+  set n [lindex [exec wc -c $path] 0]
+  SCNSend "b $id" $n
+  SCNRaw "cat $path > /dev/ttyb"
+  return $n
+}
+
+
+proc SCNReceiveFile {n path} {
+  set id [SCNFileFor]
+  catch {exec rm -f $path}
+  SCNRaw "echo r $id $n > /dev/ttyb; dd bs=1 count=$n < /dev/ttyb > $path 2> /dev/null & p=\$!; (sleep 90; kill \$p) > /dev/null 2>&1 & wait \$p"
+  set got 0
+  catch {set got [lindex [exec wc -c $path] 0]}
+  if {$got != $n} {
+    error "got $got of $n bytes"
+  }
+  return $n
+}
+
+
+# The city as SimCity saves it, to the page. SaveCityAs names the city
+# after the file, tells every player it saved, and keeps the file's name
+# for the next Save, so the telling is off for it, and the city's name and
+# the game's file name are put back.
+proc SCNSaveCity {} {
+  set was [sim CityFileName]
+  set name [sim CityName]
+  catch {exec mkdir -p /tmp/scn-save}
+  set path /tmp/scn-save/city.cty
+  rename UIDidSaveCity SCNDidSaveCity
+  proc UIDidSaveCity {} {}
+  set code [catch {sim SaveCityAs $path} why]
+  rename UIDidSaveCity {}
+  rename SCNDidSaveCity UIDidSaveCity
+  if {"$was" == "(null)"} {
+    set was {}
+  }
+  sim CityFileName $was
+  sim CityName $name
+  if {$code} {
+    error $why
+  }
+  SCNSendFile $path
+}
+
+
+# A city from the page, N bytes, loaded as the city called NAME and played.
+proc SCNLoadCity {n name} {
+  global State
+  catch {exec mkdir -p /tmp/scn-load}
+  set path /tmp/scn-load/city.cty
+  SCNReceiveFile $n $path
+  sim LoadCity $path
+  if {"[sim CityFileName]" != "$path"} {
+    error "SimCity did not load the city"
+  }
+  sim CityName $name
+  if {[info exists State] && ("$State" != "play")} {
+    catch UIPlayGame
+  }
+  return [sim CityName]
 }
 
 

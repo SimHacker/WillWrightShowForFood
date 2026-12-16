@@ -178,13 +178,23 @@ function consoleOn(mm, echo) {
 		},
 	};
 	let lineB = "";
+	// ttyb's text has even parity in the eighth bit; a file SimCity sends on it is 8 bits, so rawB hears every bit.
+	const rawB = new Set();
+	c.listenRawB = (fn) => {
+		rawB.add(fn);
+		return () => rawB.delete(fn);
+	};
 	mm.scc1.b.port = {
 		tx(b) {
 			const ch = String.fromCharCode(b & 0x7f);
 			c.textB += ch;
 			heard("b", ch);
+			if (rawB.size) {
+				const raw = String.fromCharCode(b & 0xff);
+				for (const fn of [...rawB]) fn(raw);
+			}
 			if (ch === "\n") {
-				log(`ttyb: ${lineB.replace(/\r$/, "")}`);
+				log(`ttyb: ${lineB.replace(/\r$/, "").replace(/[^\t\x20-\x7e]/g, ".").slice(0, 160)}`);
 				lineB = "";
 			} else lineB += ch;
 		},

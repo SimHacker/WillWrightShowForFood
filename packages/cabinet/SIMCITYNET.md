@@ -160,6 +160,7 @@ SimCity's melting copy protection.
 | [SCREEN-VIEWS.md](SCREEN-VIEWS.md) | Several views of one screen anywhere on a page, cropped and clipped to a window's shape; the map advisor |
 | [MNEMOPOLIS.md](MNEMOPOLIS.md) | Mnemopolis, the city of memory: the server's machines, the ways in, networks side by side, the name |
 | [sparcstation/NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md), [sparcstation/UPCYCLING.md](sparcstation/UPCYCLING.md) | The workstation's disks, and the fixes to SimCity for X11 on them |
+| MicropolisCore's [one-simcity-api.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/one-simcity-api.md) | The API every SimCity supports (city files, state, map, settings, chat), SimCityNet's adaptor to it, HyperLook SimCity on WASM Micropolis, and one city carried full circle through every SimCity |
 | MicropolisCore's [lockstep-multiplayer.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/lockstep-multiplayer.md) | Micropolis engines in lockstep: determinism, the sequencer, checkpoints, rejoining, tables |
 | MicropolisCore's [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md) | Roles as sockets; characters as advisors and mayors |
 | MicropolisCore's [command-timeline-git-branches.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/command-timeline-git-branches.md) | City history and branches in git |

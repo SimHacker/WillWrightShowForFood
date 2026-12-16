@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SimCityCity } from "../lines/simcity-city.js";
+import { FileCity } from "@micropolis/city";
+import { SimCityCity } from "@wwsff/simcitynet";
 import { LineFramer, LinkHost, mayAsk, type LinkMachine, type Reply } from "./link.js";
 
 function fake(): LinkMachine & { print(port: string, text: string): void; typed: string[] } {
@@ -106,18 +107,18 @@ test("LineFramer: lines of JSON across chunks", () => {
 test("SimCity's city: viewers read it, players set it and talk, only the owner runs Tcl", async () => {
 	const sent: string[] = [];
 	let tell: ((kind: string, text: string) => void) | null = null;
-	const city = new SimCityCity(
-		async (code) => {
+	const city = new SimCityCity({
+		call: async (code) => {
 			sent.push(code);
-			if (code === "SCNCity") return "CityName Haywards Year 1904 Funds 5000";
-			if (code.startsWith("SCNTiles")) return "000280f4";
-			return "7";
+			if (code === "SCNCity") return { result: "CityName Haywards Year 1904 Funds 5000", bytes: null };
+			if (code.startsWith("SCNTiles")) return { result: "000280f4", bytes: null };
+			return { result: "7", bytes: null };
 		},
-		(fn) => {
+		onEvent: (fn) => {
 			tell = fn;
 			return () => (tell = null);
 		},
-	);
+	});
 	const m = { ...fake(), simcity: () => city };
 	const host = new LinkHost([m]);
 	const v = client(host, "viewer");
@@ -143,5 +144,26 @@ test("SimCity's city: viewers read it, players set it and talk, only the owner r
 	assert.deepEqual(sent, ["SCNCity", "SCNTiles 3 4 2 1", "sim TaxRate 0", "DoSendMessage {SimCity's angel: hi}", "sim Speed"]);
 	const plain = client(new LinkHost([fake()]));
 	await plain.s.handle({ id: 1, op: "city" });
-	assert.match(plain.last().error!, /not running SimCity/);
+	assert.match(plain.last().error!, /not running a SimCity/);
+});
+
+test("the link serves any SimCity: a city file saves to one and loads into another, and Tcl is only where there is Tcl", async () => {
+	const file = new FileCity(undefined, "Dusty");
+	await file.set("year", 1960);
+	const other = new FileCity();
+	const host = new LinkHost([
+		{ ...fake(), simcity: () => file },
+		{ ...fake(), name: "other", simcity: () => other },
+	]);
+	const o = client(host, "owner");
+	await o.s.handle({ id: 1, op: "city.save" });
+	const saved = o.last() as unknown as { size: number; base64: string };
+	assert.equal(saved.size, 27120);
+	await o.s.handle({ id: 2, op: "city.load", machine: "other", base64: saved.base64, name: "Moved" });
+	await o.s.handle({ id: 3, op: "city", machine: "other" });
+	assert.deepEqual((({ name, year }) => ({ name, year }))(o.last().city as { name: string; year: number }), { name: "Moved", year: 1960 });
+	await o.s.handle({ id: 4, op: "tcl", code: "sim Speed" });
+	assert.match(o.last().error!, /SimCity \(file\) has no Tcl/);
+	await o.s.handle({ id: 5, op: "city.say", text: "hi" });
+	assert.match(o.last().error!, /cannot say/);
 });

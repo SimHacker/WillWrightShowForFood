@@ -26,6 +26,8 @@ APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(cd "$APP_DIR/../.." && pwd)"
 # shellcheck source=../../../scripts/lib/release.sh
 source "$REPO/scripts/lib/release.sh"
+# shellcheck source=../../../scripts/lib/micropoliscore.sh
+source "$REPO/scripts/lib/micropoliscore.sh"
 
 MODE="${SVELTE_ADAPTER:-static}"
 while [[ $# -gt 0 ]]; do
@@ -59,6 +61,9 @@ ID="$(release_id)"
 STAGE="$(stage_dir "$APP" "$ID")"
 
 echo "Building $APP $ID (adapter: $MODE)"
+
+# @micropolis/city is linked from MicropolisCore beside this repository and exports from its dist/.
+micropoliscore_build
 
 # A lockfile that disagrees with package.json should fail the build rather than be quietly
 # rewritten, but only where nobody can react to it. On a laptop mid-change, resolving is the

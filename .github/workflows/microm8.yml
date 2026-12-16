@@ -32,6 +32,8 @@ jobs:
         with:
           node-version: 26
           cache: pnpm
+      # cabinet links to @micropolis/city in MicropolisCore, beside this checkout
+      - run: bash -c 'source scripts/lib/micropoliscore.sh && micropoliscore_ensure && micropoliscore_build'
       - run: pnpm install --frozen-lockfile --filter @wwsff/cabinet
       - id: release
         working-directory: packages/cabinet
