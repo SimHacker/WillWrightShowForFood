@@ -30,10 +30,9 @@ the console: `solaris-2-1-login` boots it to `console login:` and pictures the c
 `news-workstation-login` does for SunOS 4.1.4. `openboot` stops the boot PROM and types
 `banner` and `words`, so its picture is the Forth's dictionary.
 
-The NeWS workstation's disks in the work directory are newer than the live site's, so the
-snapshots made on them stay in the work directory until the disks go up with them (`rebuild
---no-upload`): `news-workstation-login`, whose entry stays `enabled: false` until then, and
-`openboot`'s `words` version, the live site keeping the `banner` one it has.
+A snapshot runs only on the disk images it was made on, so when a recipe remakes the disks,
+the disks and every snapshot made on them go up together: `bash scripts/sparc-packs-upload.sh`
+with no files sends everything the catalog names that changed.
 
 `news-workstation-console` is the base: SunOS booted from power on and don logged in on the
 console, no window system yet. The others start from its snapshot

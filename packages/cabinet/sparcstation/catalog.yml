@@ -65,7 +65,6 @@ entries:
     path: systems/news-workstation/login
     name: "Login prompt"
     order: 2
-    enabled: false # made on the work directory's disks, newer than the live site's; on with their upload
     description: "Don's NeWS workstation booted from power on to the login prompt on the monochrome console, the bwtwo, nobody logged in yet. Log in as don; openwin -dev /dev/cgthree0 starts OpenWindows 3 on the color screen, the cgthree, in a node of its own below, hidden; openwin starts it on the console."
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
