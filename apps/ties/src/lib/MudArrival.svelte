@@ -56,8 +56,8 @@
 	</div>
 	<GameSound {dance} {tty} {cast} {name} />
 	<div class="go">
-		<button type="submit" class="enter" disabled={!ok}>Enter the Land</button>
-		<button type="button" onclick={onskip}>I'll type it myself</button>
+		<button type="submit" class="enter" disabled={!ok}>▶ Enter the Land</button>
+		<button type="button" class="skip" onclick={onskip}>I'll type it myself</button>
 	</div>
 </form>
 
@@ -136,8 +136,23 @@
 		opacity: 0.45;
 		cursor: default;
 	}
-	.enter:focus-visible {
+	.enter:focus-visible,
+	.skip:focus-visible {
 		outline: 3px solid #fff;
 		outline-offset: 3px;
+	}
+	/* The other way in: plainly a button, and plainly second. */
+	.skip {
+		margin-top: 0.3rem;
+		padding: 0.4em 1.4em;
+		font: 600 1rem/1.2 system-ui, sans-serif;
+		color: var(--cast-accent);
+		background: transparent;
+		border: 1px solid var(--cast-accent);
+		border-radius: 6px;
+		cursor: pointer;
+	}
+	.skip:hover {
+		background: color-mix(in srgb, var(--cast-accent) 15%, transparent);
 	}
 </style>

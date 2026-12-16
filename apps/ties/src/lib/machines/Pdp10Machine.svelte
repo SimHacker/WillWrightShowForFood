@@ -1289,14 +1289,19 @@
 		font: 600 0.95rem system-ui, sans-serif;
 		box-shadow: 0 2px 10px rgb(0 0 0 / 0.4);
 	}
+	/* The call to action, as on the arrival card, a size smaller so the corner stays a corner. */
 	.again .play {
-		font: inherit;
-		padding: 0.35em 0.9em;
+		padding: 0.45em 1.4em;
+		font: 700 1.2rem/1.2 system-ui, sans-serif;
 		background: #f5c66a;
 		color: #1a1813;
 		border: none;
-		border-radius: 4px;
+		border-radius: 6px;
+		box-shadow: 0 0 0 3px rgb(245 198 106 / 0.35);
 		cursor: pointer;
+	}
+	.again .play:hover {
+		filter: brightness(1.1);
 	}
 	.again .put-away {
 		font: inherit;
