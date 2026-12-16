@@ -1,7 +1,8 @@
 /**
  * A picture of a console's paper (CARTRIDGES.md §7a): its last lines as an SVG, ink on paper in
  * a monospaced face, as wide as its longest line up to `cols` and then made 4:3, so a small
- * picture shows the text as large as it can. scripts/catalog-pictures.mjs draws catalog entries'
+ * picture shows the text as large as it can. Its `rows` are its own: the page's console stays
+ * the height that suits typing at it. scripts/catalog-pictures.mjs draws catalog entries'
  * pictures with it, and a machine page a snapshot's when it is saved.
  */
 export function paperSvg(lines: readonly string[], opts: { cols?: number; rows?: number } = {}): string {

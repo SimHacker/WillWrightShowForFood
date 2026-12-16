@@ -4120,7 +4120,7 @@
 						tty={ksr}
 						label="Teletype"
 						look="paper"
-						rows={program.display === false ? 50 : 9.6}
+						rows={program.display === false ? 24 : 9.6}
 						font={TTY_FONTS[ttyFont]}
 						wrap={ttyCfg.wrap}
 						extra={ttyExtra}

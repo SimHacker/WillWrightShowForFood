@@ -1134,7 +1134,7 @@
 					voice={pdp10.voice}
 					rings={false}
 					wrap={false}
-					rows={36}
+					rows={24}
 					heightKey={HEIGHT_KEY}
 					strayKeys
 				/>
