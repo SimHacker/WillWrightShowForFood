@@ -531,11 +531,6 @@
 <div class={['console', `look-${look}`, { bell }]}>
 	<div class="bar">
 		<span class="kind">{kind}</span>
-		{#if editing}
-			<button type="button" onclick={keepEdits} title="The edited text becomes the paper; output goes on below it">Done editing</button>
-		{:else}
-			<button type="button" onclick={edit} title="Edit the paper by hand; output goes on arriving below your edits">Edit</button>
-		{/if}
 		<button type="button" onclick={copy} title="Copy the selection, or the whole paper">Copy</button>
 		<button type="button" onclick={clear}>Clear</button>
 		{#if !quiet}
@@ -544,12 +539,18 @@
 				<label title="Your lines in your voice, the machine's in another"><input type="checkbox" bind:checked={twoVoices} /> Two voices</label>
 			{/if}
 		{/if}
-		{#if copied}<span class="note" role="status">{copied}</span>{/if}
 		{#if tools}<span class="tools">{@render tools()}</span>{/if}
+		<!-- Last, as its label changes width: nothing after it moves. -->
+		{#if editing}
+			<button type="button" onclick={keepEdits} title="The edited text becomes the paper; output goes on below it">Done editing</button>
+		{:else}
+			<button type="button" onclick={edit} title="Edit the paper by hand; output goes on arriving below your edits">Edit</button>
+		{/if}
+		{#if copied}<span class="note" role="status">{copied}</span>{/if}
 	</div>
 
 	{#if editing}
-		<textarea bind:this={area} class="paper edit" style:height={boxHeight} aria-label="{label}: the paper, editable" spellcheck="false"></textarea>
+		<textarea bind:this={area} class={['paper', 'edit', { nowrap: !wrap }]} style:height={boxHeight} style:font-size={font ? `${font}rem` : null} aria-label="{label}: the paper, editable" spellcheck="false"></textarea>
 	{/if}
 	<div class={['paper', { hidden: editing, nowrap: !wrap }]} bind:this={box} style:height={boxHeight} style:font-size={font ? `${font}rem` : null} onscroll={onScroll} role="log" aria-label={label} onpointerup={onPaperUp}>
 		{#if done}<pre>{done}</pre>{/if}
@@ -648,10 +649,14 @@
 	.note {
 		opacity: 0.8;
 	}
+	/* The paper and the textarea that edits it are one box: every measurement here is both's. */
 	.paper {
+		display: block;
+		margin: 0;
 		overflow: auto;
 		background: #050a05;
 		color: #b8f0b8;
+		font: inherit;
 		font-family: ui-monospace, monospace;
 		padding: 0.3rem 0.5rem;
 		border: 1px solid #1f3a20;
@@ -683,8 +688,12 @@
 	}
 	.paper.edit {
 		resize: none;
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+	.paper.edit.nowrap {
 		white-space: pre;
-		font-size: inherit;
+		word-break: normal;
 	}
 	pre {
 		margin: 0;
