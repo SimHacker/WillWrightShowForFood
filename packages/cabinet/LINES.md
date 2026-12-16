@@ -523,6 +523,9 @@ Built in [scripts/mx.mjs](scripts/mx.mjs), on [src/link/link.ts](src/link/link.t
 | `mx break ADDR [--ctx N]` | Stops the machine before the instruction at an address |
 | `mx slot add FILE\|JSON`, `mx slot ls`, `mx slot rm BY` | Korz slots as data ([slots.ts](src/sparc/slots.ts)) |
 | `mx resume` | Lets a stopped machine run on |
+| `mx get URL [-o FILE] [-i]`, `mx head URL` | A page or file over HTTP/1.0 from the machine's Titan: `http://titan/` is Titan's own web, `http://tumtum/` (or the machine's room name) the guest's Apache; a bare `/PATH` is Titan's. Binary-safe; exit 1 for a status of 400 or more |
+| `mx put URL FILE\|-`, `mx post URL FILE\|- [--type T]`, `mx delete URL` | A body up: `put http://titan/files/NAME` is a file Titan keeps |
+| `mx http METHOD URL [FILE\|-] [-H 'Name: value']…` | Any method, WebDAV's included, for the servers that speak it |
 | `mx sh CMD [--sh]` | A command at the console's shell; its output through `/dev/ttya`, and its exit status as `mx`'s |
 | `mx save NAME` | A snapshot of the running machine |
 | `mx raw JSON` | One request as JSON, every reply printed |

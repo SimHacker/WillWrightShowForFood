@@ -423,6 +423,7 @@ if (live) {
 	const runOf = (pm, con, prefix) => ({
 		m: pm.m,
 		con,
+		net: pm.net,
 		simcities: pm.simcities,
 		bootDisk: pm.bootDisk,
 		screens: pm.fbs.length,

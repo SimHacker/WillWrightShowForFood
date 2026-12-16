@@ -3,7 +3,8 @@
  * Mosaic 2.7b4 and Navigator 4.61 on the NeWS workstation, and anything else on the network.
  * HTTP/1.0 on any stack's connections, one request to a connection, closed after the answer; no
  * TLS, which none of them had. A request line with no version is HTTP/0.9, answered with the
- * body alone. A body comes with Content-Length, as PUT and POST send it.
+ * body alone. A body comes with Content-Length, as PUT and POST send it. And the client side,
+ * `httpFetch`, for Titan and the CLI to ask the guests' servers and Titan's own.
  */
 import type { Conn, Stack } from "./stack.js";
 
@@ -160,4 +161,58 @@ export function serveConn(c: Conn, handler: HttpHandler): void {
 /** Serves HTTP on `port` of `stack`; returns the function that stops it. */
 export function serveHttp(stack: Stack, port: number, handler: HttpHandler): () => void {
 	return stack.listen(port, (c) => serveConn(c, handler));
+}
+
+/** An answer as a client reads it. HTTP/0.9's is all body, status 200. */
+export type HttpReply = { status: number; reason: string; version: string; headers: Record<string, string>; body: Uint8Array };
+
+/**
+ * One request, as the browsers of 1994 make it: a new connection on `stack` to `address`:`port`,
+ * HTTP/1.0, the answer read until the server closes (or Content-Length is in). Any method goes,
+ * WebDAV's too; a body is sent with Content-Length.
+ */
+export async function httpFetch(
+	stack: Stack,
+	address: string,
+	port: number,
+	req: { method?: string; path: string; headers?: Record<string, string>; body?: Uint8Array },
+	timeoutMs = 60_000,
+): Promise<HttpReply> {
+	const c = await stack.connect(address, port);
+	const body = req.body ?? new Uint8Array(0);
+	const head = [`${(req.method ?? "GET").toUpperCase()} ${req.path || "/"} HTTP/1.0`, ...Object.entries({ "User-Agent": "mx (Titan)", ...req.headers }).map(([k, v]) => `${k}: ${v}`)];
+	if (body.length || /^(PUT|POST)$/i.test(req.method ?? "")) head.push(`Content-Length: ${body.length}`);
+	return new Promise((ok, fail) => {
+		let got = "";
+		let done = false;
+		const end = (why?: string) => {
+			if (done) return;
+			done = true;
+			clearTimeout(timer);
+			stopRead();
+			stopClosed();
+			c.close();
+			const split = /\r?\n\r?\n/.exec(got);
+			const status = /^HTTP\/(\d\.\d)\s+(\d{3})\s*([^\r\n]*)/.exec(got);
+			if (!status) {
+				if (why && !got) return fail(new Error(why));
+				return ok({ status: 200, reason: "", version: "HTTP/0.9", headers: {}, body: bytesOf(got) });
+			}
+			const headers: Record<string, string> = {};
+			for (const line of got.slice(0, split?.index ?? got.length).split(/\r?\n/).slice(1)) {
+				const colon = line.indexOf(":");
+				if (colon > 0) headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+			}
+			ok({ status: Number(status[2]), reason: status[3]!, version: `HTTP/${status[1]}`, headers, body: split ? bytesOf(got.slice(split.index + split[0].length)) : new Uint8Array(0) });
+		};
+		const stopRead = c.read((text) => {
+			got += text;
+			const split = /\r?\n\r?\n/.exec(got);
+			const length = split && /\r?\ncontent-length:\s*(\d+)/i.exec(got.slice(0, split.index));
+			if (split && (length || /^HEAD$/i.test(req.method ?? "")) && got.length - split.index - split[0].length >= Number(length?.[1] ?? 0)) end();
+		});
+		const stopClosed = c.closed((why) => end(why));
+		const timer = setTimeout(() => end(`no answer from ${address}:${port} in ${timeoutMs / 1000} s`), timeoutMs);
+		c.write(`${head.join("\r\n")}\r\n\r\n${latin1(body)}`);
+	});
 }

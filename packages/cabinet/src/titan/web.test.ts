@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Adapter, ROUTER_IP } from "../net/adapter.js";
-import { answerText, parseHead } from "../net/http.js";
+import { Adapter, ROUTER_IP, hostAddress } from "../net/adapter.js";
+import { answerText, httpFetch, parseHead } from "../net/http.js";
 import type { Conn } from "../net/stack.js";
 import { oldHtml } from "./old-html.js";
 import { tableRows } from "./report.js";
@@ -68,6 +68,29 @@ test("Titan's web: the dashboard, reports and their pages, a file put by HTTP go
 	assert.match(await fetchFromTitan(net, "GET /files HTTP/1.0\r\n\r\n"), /href="\/files\/city\.cty">city\.cty<\/a>, 4 bytes/);
 	assert.match(await fetchFromTitan(net, "GET / HTTP/1.0\r\n\r\n"), /1 file, 4 bytes: city\.cty/);
 	assert.match(await fetchFromTitan(net, "GET /nothing HTTP/1.0\r\n\r\n"), /^HTTP\/1\.0 404 Not Found/);
+	web.stop();
+});
+
+test("httpFetch: GET, HEAD, PUT and GET back of binary bytes, a 404, over Titan's TCP; hostAddress", async () => {
+	const net = new Adapter();
+	const web = new TitanWeb(net);
+	const at = ROUTER_IP.join(".");
+	const page = await httpFetch(net.tcp, at, 80, { path: "/tcp" });
+	assert.equal(page.status, 200);
+	assert.equal(page.headers["content-type"], "text/html");
+	assert.match(new TextDecoder("latin1").decode(page.body), /<h1>TCP<\/h1>/);
+	const head = await httpFetch(net.tcp, at, 80, { method: "HEAD", path: "/" });
+	assert.equal(head.body.length, 0);
+	assert.ok(Number(head.headers["content-length"]) > 100);
+	const bytes = Uint8Array.from({ length: 3000 }, (_, i) => (i * 251) & 255);
+	const put = await httpFetch(net.tcp, at, 80, { method: "PUT", path: "/files/all.bin", body: bytes });
+	assert.equal(put.status, 201);
+	assert.deepEqual((await httpFetch(net.tcp, at, 80, { path: "/files/all.bin" })).body, bytes);
+	const missing = await httpFetch(net.tcp, at, 80, { path: "/no/such" });
+	assert.deepEqual([missing.status, missing.reason], [404, "Not Found"]);
+	assert.equal((await httpFetch(net.tcp, at, 80, { path: "/web" })).body.length > 0, true);
+	assert.match(new TextDecoder("latin1").decode((await httpFetch(net.tcp, at, 80, { path: "/web" })).body), /mx \(Titan\)/);
+	assert.deepEqual(["titan", "TumTum", "player3", "m1", "10.0.0.7", "elsewhere"].map((n) => hostAddress(n, ["player3", "m0"])), ["192.168.60.1", "192.168.60.2", "192.168.60.2", null, "10.0.0.7", null]);
 	web.stop();
 });
 

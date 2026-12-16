@@ -33,13 +33,21 @@
 //   sh CMD... [--sh] [--port P] [--timeout S]
 //                                   a command at the console's shell (csh; --sh for sh), its output
 //                                   through /dev/ttya, exiting with its status
+//   get URL [-o FILE] [-i]          a page or file over HTTP, from Titan's TCP: http://titan/,
+//                                   the guest's http://tumtum/; a bare /PATH is Titan's. -i: headers too
+//   head URL                        the status line and headers
+//   put URL FILE|-                  a file up (Titan keeps it at /files/NAME)
+//   post URL FILE|- [--type T]      a body, as a form or a CGI script gets it
+//   delete URL
+//   http METHOD URL [FILE|-] [-H 'Name: value']...
+//                                   any method, WebDAV's included; exit 1 for a status of 400 or more
 //   raw JSON                        one request as JSON, every reply printed
 //
 // Streams (port, truss, tap, watch) end with ^C, after --count N items, or after --for S seconds.
 //
 // --to defaults to $MX_TO, else the newest /tmp/sparc-recipe/*/link.sock. local:DIR means DIR/link.sock.
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
@@ -47,9 +55,14 @@ import { parse, stringify } from "yaml";
 const argv = process.argv.slice(2);
 const flags = new Map();
 const words = [];
+/** --header, as often as given. */
+const headerFlags = [];
 for (let i = 0; i < argv.length; i++) {
 	const a = argv[i];
-	if (a === "--json" || a === "--yaml" || a === "--raw" || a === "--re" || a === "--glob") flags.set(a.slice(2), true);
+	if (a === "--json" || a === "--yaml" || a === "--raw" || a === "--re" || a === "--glob" || a === "--include") flags.set(a.slice(2), true);
+	else if (a === "-o") flags.set("out", argv[++i]);
+	else if (a === "-i") flags.set("include", true);
+	else if (a === "--header" || a === "-H") headerFlags.push(argv[++i]);
 	else if (a.startsWith("--")) flags.set(a.slice(2), argv[++i]);
 	else words.push(a);
 }
@@ -58,10 +71,10 @@ process.stdout.on("error", (e) => process.exit(e.code === "EPIPE" ? 0 : 1));
 const [command, ...rest] = words;
 
 function usage(code = 2) {
-	const text = readFileSync(new URL(import.meta.url), "utf8")
-		.split("\n")
-		.filter((l) => l.startsWith("//"))
-		.slice(1, 39)
+	const lines = readFileSync(new URL(import.meta.url), "utf8").split("\n").slice(1);
+	const text = lines
+		.slice(0, lines.findIndex((l) => !l.startsWith("//")))
+		.slice(1)
 		.map((l) => l.replace(/^\/\/ ?/, ""))
 		.join("\n");
 	(code ? process.stderr : process.stdout).write(`${text}\n`);
@@ -416,6 +429,40 @@ async function main() {
 				if (format === "text") process.stdout.write(out);
 				else print({ output: out, status: code });
 				process.exitCode = code === 0 ? 0 : code > 255 ? 1 : code;
+				break;
+			}
+			case "get":
+			case "head":
+			case "put":
+			case "post":
+			case "delete":
+			case "http": {
+				const [method, url, from] = command === "http" ? [rest[0]?.toUpperCase(), rest[1], rest[2]] : [command.toUpperCase(), rest[0], rest[1]];
+				if (!method || !url || ((method === "PUT" || method === "POST") && !from)) usage();
+				const headers = Object.fromEntries(headerFlags.map((h) => [h.slice(0, h.indexOf(":")).trim(), h.slice(h.indexOf(":") + 1).trim()]));
+				if (flags.has("type")) headers["Content-Type"] = flags.get("type");
+				else if (method === "POST") headers["Content-Type"] ??= "application/x-www-form-urlencoded";
+				const body = from ? readFileSync(from === "-" ? 0 : from) : Buffer.alloc(0);
+				const r = await ask("http", { method, url, headers, body: body.toString("base64") });
+				const bytes = Buffer.from(r.body, "base64");
+				const head = `${r.version} ${r.status} ${r.reason}\n${Object.entries(r.headers)
+					.map(([k, v]) => `${k}: ${v}\n`)
+					.join("")}`;
+				if (format !== "text") {
+					const textual = /^text\/|xml|json|javascript|postscript/.test(r.headers["content-type"] ?? "text/plain");
+					print({ status: r.status, reason: r.reason, version: r.version, headers: r.headers, length: r.length, ...(textual ? { body: bytes.toString("latin1") } : { base64: r.body }) });
+				} else if (method === "HEAD") process.stdout.write(head);
+				else {
+					if (flags.has("include")) process.stdout.write(`${head}\n`);
+					if (flags.has("out")) {
+						writeFileSync(flags.get("out"), bytes);
+						process.stderr.write(`${r.status} ${r.reason}: ${bytes.length} bytes to ${flags.get("out")}\n`);
+					} else process.stdout.write(bytes);
+				}
+				if (r.status >= 400) {
+					if (format === "text" && !flags.has("include") && method !== "HEAD") process.stderr.write(`${r.status} ${r.reason}\n`);
+					process.exitCode = 1;
+				}
 				break;
 			}
 			case "raw": {

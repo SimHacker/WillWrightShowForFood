@@ -321,6 +321,17 @@ they are reached.
   join the registry when Titans ask each other over the switch. SunOS's `telnet` will not
   fetch a binary: an IAC DM in the data makes it discard what came before. The guests'
   browsers will.
+- **HTTP from the CLI [built].** (Don, 16 December 2026.) `mx get`, `head`, `put`, `post`,
+  `delete`, and `mx http METHOD` for any other (LINES.md, "mx"): the link's `http` request, a
+  player's, goes to the machine's Titan, whose TCP makes the request as a browser of 1994 would
+  (`httpFetch` in `src/net/http.ts`: HTTP/1.0, one request to a connection, the answer read to
+  the close or its Content-Length). `titan` is Titan's own web; `tumtum`, `localhost` and the
+  machine's room names are the guest, so `mx get http://tumtum/` is the NeWS workstation's
+  Apache 1.3.42 over the guest's own network (`hostAddress` in `src/net/adapter.ts`). Tried live:
+  Titan's pages, the guest's home page, a screen's GIF (PIL reads it), 5000 random bytes put and
+  got back the same, a 404 and a PROPFIND's 405 exiting 1. Other machines in the room come when
+  Titans route to each other; WebDAV's methods go now, and Titan answers them once it serves
+  WebDAV.
 - **Markdown as pages [proposed].** The repo's markdown, served as the pages `www.py` makes at
   build time, but on request: markdown-it, tables as definition lists for Netscape 1.0, links to
   `.md` as links to pages, PNG as GIF.

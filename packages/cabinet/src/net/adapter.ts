@@ -56,6 +56,19 @@ export function machineNames(address: Ip4, player: number): string[] {
 	return m === 0 ? [`player${player}`, "m0"] : [`m${m}.player${player}`, `m${m}`];
 }
 
+/**
+ * A name as Titan's TCP reaches it, `a.b.c.d`, or null: Titan itself by `titan` or its address,
+ * the guest by `tumtum`, `localhost` or its names in the room (machineNames), and dotted addresses
+ * as they are. The room's other machines come when Titans route to each other.
+ */
+export function hostAddress(name: string, guestNames: string[]): string | null {
+	const n = name.toLowerCase();
+	if (/^\d+\.\d+\.\d+\.\d+$/.test(n)) return n;
+	if (n === "titan" || n === "router") return ROUTER_IP.join(".");
+	if (n === "tumtum" || n === "localhost" || guestNames.includes(n)) return GUEST_IP.join(".");
+	return null;
+}
+
 /** The 16-bit ones' complement sum of RFC 1071, over bytes [start, end). */
 export function checksum(b: Uint8Array, start: number, end: number): number {
 	let sum = 0;

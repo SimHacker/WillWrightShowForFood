@@ -11,6 +11,8 @@ import { createServer } from "node:net";
 import { LineFramer, LinkHost } from "../dist/link/index.js";
 import { SparcSlots, aoutSymbolsRead, devNames, slotStopped, sunosFiles, sunosNames, sunosProcs, sunosQueued, sunosStats, truss, trussLine, ttyName } from "../dist/sparc/index.js";
 import { Ufs, partitionDevice, readLabel } from "../../sunos-ufs/dist/index.js";
+import { hostAddress, machineNames } from "../dist/net/adapter.js";
+import { httpFetch } from "../dist/net/http.js";
 
 /** Serves a LinkHost on a Unix socket, one session per connection, each the owner's. */
 export function serveLink(path, host, log = () => {}) {
@@ -321,6 +323,17 @@ export function sunLinkMachine(name, run) {
 		slotRemove: (by) => slots.remove(by),
 		stopped: () => (slots.stopped && slotStopped(m.cpu) ? { ...slots.stopped, pc: hex(slots.stopped.pc) } : null),
 		resume: () => slots.resume(),
+		...(run.net
+			? {
+					http: (method, url, headers, body) => {
+						const u = new URL(/^[a-z]+:\/\//i.test(url) ? url : url.startsWith("/") ? `http://titan${url}` : `http://${url}`);
+						if (u.protocol !== "http:") throw new Error(`${u.protocol} is not spoken here: HTTP only, as in 1994`);
+						const address = hostAddress(u.hostname, machineNames(run.net.address, run.net.player()));
+						if (!address) throw new Error(`${u.hostname}: not a host this machine's Titan reaches (titan, tumtum, its room names, or an address)`);
+						return httpFetch(run.net.tcp, address, Number(u.port) || 80, { method, path: `${u.pathname}${u.search}`, headers: { Host: u.host, ...headers }, body });
+					},
+				}
+			: {}),
 		simcity,
 	};
 }
