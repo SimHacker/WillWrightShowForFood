@@ -70,9 +70,9 @@ export interface LinkMachine {
 
 /** What each role may ask; each role has the ones above it too. Tcl is the owner's: SimCity's Tcl can exec. */
 const ALLOWED: Record<Role, string[]> = {
-	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls", "city", "city.tiles", "city.events"],
+	viewer: ["hello", "ls", "ps", "stat", "files", "net", "queued", "port.read", "port.open", "expect", "shot", "close", "slot.ls", "city", "city.tiles", "city.tile", "city.events"],
 	player: ["port.write", "type", "click", "truss", "watch", "city.set", "city.say", "city.save"],
-	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl", "city.load"],
+	owner: ["play", "save", "peek", "slot.add", "slot.rm", "resume", "tcl", "city.load", "city.tile.set"],
 };
 const RANK: Role[] = ["viewer", "player", "owner"];
 
@@ -349,6 +349,12 @@ export class LinkHost {
 				const rows: string[] = [];
 				for (let j = 0; j < t.h; j++) rows.push([...t.tiles.subarray(j * t.w, (j + 1) * t.w)].map((v) => v.toString(16).padStart(4, "0")).join(""));
 				return { machine: m.name, x: t.x, y: t.y, w: t.w, h: t.h, rows };
+			}
+			case "city.tile":
+			case "city.tile.set": {
+				const m = this.machine(q.machine);
+				const value = q.op === "city.tile.set" ? num(q.value, "value") : undefined;
+				return { machine: m.name, tile: await this.city(m).tile(num(q.x, "x"), num(q.y, "y"), value) };
 			}
 			case "city.set": {
 				const m = this.machine(q.machine);

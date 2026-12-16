@@ -162,6 +162,12 @@ test("the link serves any SimCity: a city file saves to one and loads into anoth
 	await o.s.handle({ id: 2, op: "city.load", machine: "other", base64: saved.base64, name: "Moved" });
 	await o.s.handle({ id: 3, op: "city", machine: "other" });
 	assert.deepEqual((({ name, year }) => ({ name, year }))(o.last().city as { name: string; year: number }), { name: "Moved", year: 1960 });
+	await o.s.handle({ id: 6, op: "city.tile.set", machine: "other", x: 5, y: 6, value: 0x2b });
+	const v = client(host, "viewer");
+	await v.s.handle({ id: 1, op: "city.tile", machine: "other", x: 5, y: 6 });
+	assert.equal(v.last().tile, 0x2b);
+	await v.s.handle({ id: 2, op: "city.tile.set", machine: "other", x: 5, y: 6, value: 0 });
+	assert.match(v.last().error!, /needs a role above viewer/);
 	await o.s.handle({ id: 4, op: "tcl", code: "sim Speed" });
 	assert.match(o.last().error!, /SimCity \(file\) has no Tcl/);
 	await o.s.handle({ id: 5, op: "city.say", text: "hi" });

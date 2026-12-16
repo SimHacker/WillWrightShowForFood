@@ -448,7 +448,7 @@ proc InitHeadMenus {win} {
 #                         "u. ID ok" or "u. ID error"
 #
 # and to the page unasked, "e message TEXT" for each of SimCity's messages
-# (SCNKeep, below).
+# and "e chat TEXT" for each line on the Talk lines (SCNKeep, below).
 #
 # Files, for request ID, 8 bits on a raw line (SCNRaw, below):
 #
@@ -734,6 +734,7 @@ proc SCNKeep {name} {
 proc SCNTell {name argv} {
   case $name {
     UISetMessage {SCNSend "e message" [lindex $argv 0]}
+    DoSendMessage {SCNSend "e chat" [lindex $argv 0]}
   }
 }
 
@@ -778,6 +779,10 @@ proc SCNTiles {x y w h} {
 foreach p $SCNKept {
   SCNKeep $p
 }
+
+# Every line on the Talk lines, "NAME: TEXT" from a player, an agent or the
+# angel, also goes to the page as "e chat TEXT", for agents to hear.
+SCNKeep DoSendMessage
 
 
 # Files both ways on ttyb, 8 bits and exactly so many bytes, for the request

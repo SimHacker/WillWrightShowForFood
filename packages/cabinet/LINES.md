@@ -315,7 +315,11 @@ guest does the cheap part and TypeScript the rest:
     approval), and keeps the raw pairs.
   - `set(what, value)` checks the range before Tcl sees it. `tiles(x, y, w, h)` gives a
     `Uint16Array`, and `TileBits` in `@micropolis/city` names the bits. `tile(x, y, value?)` reads or sets one tile.
-  - `say(text)` talks on every player's Talk line. `events(fn)` hears the messages.
+  - `say(text, from)` talks on every player's Talk line as `FROM: TEXT`. `events(fn)` hears
+    SimCity's messages (kind `message`) and every Talk line (kind `chat`), which
+    `simcitynet.tcl` sends as `e chat TEXT` from `DoSendMessage`. Agents join the chat through
+    `ChatAgent` in `@micropolis/city`, or MicropolisCore's CLI against the link socket:
+    `micropolis chat say | listen | serve --sim link:RUN/link.sock`.
   - `save()` gives the city as a `.cty` file, and `load(bytes, name)` plays one: SimCity saves
     to a fixed path in `/tmp` and `SCNSendFile` sends it as `b ID N` and N raw bytes; the page
     answers `SCNReceiveFile`'s `r ID N` with the bytes. ttyb goes raw for the bytes and back
@@ -326,9 +330,10 @@ guest does the cheap part and TypeScript the rest:
   `simcity.events(console.log)`, `await simcity.tcl('sim Speed 3')`.
 - **On the link** ([link.ts](src/link/link.ts)). A machine that runs SimCity answers
   `simcity()`, and the link adds these ops:
-  - `city`, `city.tiles` and `city.events` for viewers;
+  - `city`, `city.tiles`, `city.tile` and `city.events` for viewers;
   - `city.set`, `city.say` and `city.save` for players;
-  - `tcl` and `city.load` for the owner only, since SimCity's Tcl can `exec`.
+  - `tcl`, `city.load` and `city.tile.set` for the owner only, since SimCity's Tcl can `exec`
+    and writing a tile skips the game's rules.
 
   The link takes any SimCity behind `simcity()`, not only this one: a city file serves the same
   ops, and `tcl` is refused where there is no Tcl.
