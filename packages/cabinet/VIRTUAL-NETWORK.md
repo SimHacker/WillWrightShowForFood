@@ -905,6 +905,28 @@ The fixes:
   a dead connection gets a reset and SimCity dials again. The redial after a closed connection
   spread `SCNHost`, the host and port, into one argument; that is fixed too.
 
+**A joiner holds X slots, so SimCity's icons keep their sizes (16 December 2026).** Once the
+game ran, the joiner's pie menu icons and the editor's palette buttons came out the wrong sizes,
+clipped. On the host's own screen they were right. An X server gives a new connection its
+lowest free slot, and the slot is the high bits of every resource ID the client makes. The
+host's workstation and the joiner's are resumed from like snapshots with the same clients
+running, so SimCity got slot `0xb00000` on both, and made the same pixmap IDs on both displays.
+Tk 3's pixmap table is keyed by the ID alone (`tkpixmap.c`, `Tk_SizeOfPixmap`; Don's patch
+there, "to support multiple displays", only stopped the panic when an ID came twice), so one display's icons were laid
+out and drawn at the other's sizes. Two screens of one workstation never showed it: one server,
+two slots.
+
+The 1994 binary stays as it is. The joiner's page (`xslots` in the worker's start message)
+holds `p` slots on its own X server from Titan, `p` being its player number, as soon as the
+guest runs and the room gives the number: connections that send the X setup and nothing else
+(`src/net/xslot.ts`, `holdXSlot`). SimCity dials a player only once it answers ping and a probe
+window opens there (`SCNJoins`, every 5 seconds), so Titan is first, and SimCity's slot on
+player `p`'s display is `p` further on than on the host's. The browser console says what was
+held: `player1: holding X slot 1 of 1 on the guest's server, IDs from 0xb00000`.
+`probe-pixmap-ids.yml` adds a joiner after `event: [titan, hold-x, 1]`, starts a city, posts the
+Build pie on both screens, and lists each SimCity window's display and ID: `0xb0003f` on the
+host's, `0xc00042` on player 1's, and the palette and pie whole on both.
+
 **What the console says.** Each tab logs to the browser console whenever another player
 changes: comes into the room, says who they are, renames, connects or loses its channel,
 changes ICE state or the chosen route, or leaves. The one-line headline gives the name, what

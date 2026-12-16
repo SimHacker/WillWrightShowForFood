@@ -1,23 +1,36 @@
 recipe: probe-pixmap-ids
 about: >
   A test, saving no snapshot: player 0's SimCity adds player 1, whose machine is the joiner
-  snapshot, as on the page, then lists its windows on both X servers. The high bits of an X
-  resource ID are the server's base for that connection. Tk 3's pixmap table (tkpixmap.c,
-  Tk_SizeOfPixmap) is keyed by the ID alone, so two connections with the same base give a pixmap
-  on one display the size of another on the other: pie menu icons clipped on the joiner's screen.
+  snapshot, as on the page, starts a city and posts each editor's Build pie, on both screens.
+  Tk 3's pixmap table (tkpixmap.c, Tk_SizeOfPixmap) is keyed by the X resource ID alone, and
+  the high bits of an ID are the server's base for the connection. Both servers gave SimCity
+  0xb00000, and player 1's palette and pie icons came out the wrong sizes, clipped (16 December
+  2026). Player 1 holds one X slot first, as the joiner's page does (xslot.ts), and SimCity's
+  windows there start at 0xc00000; the last line lists each window's display and ID.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 peers:
   - from: { snapshot: snaps/news-workstation/simcitynet-x11-guest.zip }
     player: 1
     steps:
+      - event: [titan, hold-x, 1]
+        note: as the joiner's page does for player 1, before SimCity dials in
       - wait: { see: see/use-this-map.png, screen: 2, within: 1500 }
         note: player 0's SimCity, on player 1's screen
-      - wait: { stable: 3, screen: 2, within: 300 }
-      - shot: arrived
+      - wait: 330
+      - shot: p1-a
+      - wait: 60
+      - shot: p1-b
 steps:
   - wait: { console: "h x11 tumtum ", port: simcity, within: 60 }
   - serial: { text: "join player1:0\n", port: simcity }
-  - wait: 400
+  - wait: 300
+  - serial: { text: "c UIUseThisMap\n", port: simcity }
+  - wait: 60
   - serial: { text: "c list editors $EditorWindows heads $HeadWindows\n", port: simcity }
   - wait: 5
+  - serial: { text: "c foreach e $EditorWindows {$e.buildpie post 600 400}\n", port: simcity }
+  - wait: 10
+  - shot: p0-pie
+  - serial: { text: "c foreach w [concat $HeadWindows $EditorWindows] {lappend ids $w [winfo screen $w] [winfo id $w]}; set ids\n", port: simcity }
+  - wait: 200

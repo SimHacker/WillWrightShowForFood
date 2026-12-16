@@ -14,11 +14,14 @@
  *   event: [titan, use, PORT]      writes on the latest open connection with PORT at either end
  *   event: [titan, close]          closes the one written on
  *   event: [titan, trace, on|off]  each TCP segment in and out, as a line
+ *   event: [titan, hold-x, N]      holds N X client slots on the guest's X server (xslot.ts):
+ *                                  "holding X slot, IDs from 0xBASE" for each
  *   serial: { text: ..., port: titan }   writes on it
  */
 import { get, put, run } from "./rsh.js";
 import type { Conn } from "./stack.js";
 import { segmentText, type Tcp } from "./tcp.js";
+import { holdXSlot } from "./xslot.js";
 
 /** The host's files, for put and get: in Node, paths beside the recipe and in its output. */
 export interface TitanFiles {
@@ -31,6 +34,8 @@ export class TitanConsole {
 	private conn: Conn | null = null;
 	private readonly open: Conn[] = [];
 	private readonly stopListening = new Map<number, () => void>();
+	/** X client slots held on the guest's server, kept open for the run. */
+	private readonly held: Conn[] = [];
 
 	constructor(
 		readonly tcp: Tcp,
@@ -126,6 +131,17 @@ export class TitanConsole {
 			case "trace":
 				this.tcp.trace = args[0] === "off" ? null : (dir, seg) => this.note(`${dir === "in" ? "<" : ">"} ${segmentText(seg)}`);
 				return;
+			case "hold-x": {
+				const hold = async (n: number) => {
+					for (let i = 0; i < n; i++) {
+						const { conn, base } = await holdXSlot(this.tcp, this.guest);
+						this.held.push(conn);
+						this.note(base < 0 ? "X server refused the slot" : `holding X slot, IDs from 0x${base.toString(16)}`);
+					}
+				};
+				hold(Number(args[0] ?? 1)).catch((e: Error) => this.note(`hold-x error: ${e.message}`));
+				return;
+			}
 			default:
 				this.note(`titan: no ${kind}`);
 		}

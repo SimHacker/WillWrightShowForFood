@@ -55,7 +55,7 @@
 // null where nothing is mapped), mmu ({ ctx, context, contexts, runs }), symbols ({ values, names,
 // note }: a Uint32Array and the names joined by newlines, or no values and a note why) and sunos
 // ({ procs, stats }, null each before the kernel's tables are there), for the panels.
-import { Adapter, Bwtwo, Cgthree, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
+import { Adapter, Bwtwo, Cgthree, GUEST_IP, SS1, SS2, ScsiDisk, holdXSlot, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4cZip, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
 import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
 import { TitanWeb, columns, frameBufferPicture, machinesReport, since, size, sunosReport } from '@wwsff/cabinet/titan';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
@@ -479,6 +479,41 @@ let player = 0;
 /** @type {Set<number>} */
 let players = new Set([0]);
 
+/**
+ * X client slots on the guest's X server, held for player p from when the guest runs: p
+ * connections from Titan, made before the SimCity that adds this player dials in, so its
+ * resource IDs here differ from those on every other player's display (xslot.ts). For the page
+ * of a player invited to a game.
+ */
+let xslots = false;
+let guestUp = false;
+/** @type {import('@wwsff/cabinet/sparc').Conn[]} */
+const xHeld = [];
+let xHolding = false;
+async function holdXSlots() {
+	if (!xslots || !guestUp || xHolding) return;
+	xHolding = true;
+	try {
+		while (xHeld.length < player) {
+			const { conn, base } = await holdXSlot(net.tcp, GUEST_IP.join('.'));
+			xHeld.push(conn);
+			conn.closed(() => {
+				const i = xHeld.indexOf(conn);
+				if (i >= 0) xHeld.splice(i, 1);
+			});
+			if (base < 0) {
+				console.warn(`player${player}: the guest's X server refused Titan, so SimCity's icons may come out the wrong size here`);
+				break;
+			}
+			console.info(`player${player}: holding X slot ${xHeld.length} of ${player} on the guest's server, IDs from 0x${base.toString(16)}`);
+		}
+	} catch (err) {
+		console.warn(`player${player}: could not hold X slots on the guest's server`, err);
+	} finally {
+		xHolding = false;
+	}
+}
+
 /** /vmunix's symbols from the boot disk's root, read once, if they are the running kernel's. */
 function readSymbols() {
 	if (!m) return null;
@@ -897,6 +932,8 @@ async function boot(start) {
 	setRate(rate);
 	post({ type: 'phase', text: '' });
 	loop();
+	guestUp = true;
+	holdXSlots();
 }
 
 onmessage = (e) => {
@@ -908,10 +945,12 @@ onmessage = (e) => {
 		members = new Set(msg.members.map((/** @type {number[]} */ ip) => ip.join('.')));
 		player = msg.player ?? 0;
 		players = new Set(msg.players ?? [player]);
+		holdXSlots();
 		return;
 	}
 	switch (msg.type) {
 		case 'start':
+			xslots = !!msg.xslots;
 			boot(msg).catch((err) => post({ type: 'error', message: err instanceof Error ? err.message : String(err) }));
 			return;
 		case 'view':

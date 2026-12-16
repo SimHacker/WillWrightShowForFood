@@ -39,4 +39,5 @@ export { Tcp, parseIp, ipText, type TcpOptions } from "../net/tcp.js";
 export { rsh, rshOpen, run, type RshOptions } from "../net/rsh.js";
 export type { Conn, Stack } from "../net/stack.js";
 export { TitanConsole } from "../net/titan-console.js";
+export { holdXSlot } from "../net/xslot.js";
 export { Switch, playerIp, reachableIn, type SwitchPort } from "../net/switch.js";
