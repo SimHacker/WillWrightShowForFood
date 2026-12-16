@@ -1,0 +1,23 @@
+recipe: probe-pixmap-ids
+about: >
+  A test, saving no snapshot: player 0's SimCity adds player 1, whose machine is the joiner
+  snapshot, as on the page, then lists its windows on both X servers. The high bits of an X
+  resource ID are the server's base for that connection. Tk 3's pixmap table (tkpixmap.c,
+  Tk_SizeOfPixmap) is keyed by the ID alone, so two connections with the same base give a pixmap
+  on one display the size of another on the other: pie menu icons clipped on the joiner's screen.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/simcitynet-x11-guest.zip }
+    player: 1
+    steps:
+      - wait: { see: see/use-this-map.png, screen: 2, within: 1500 }
+        note: player 0's SimCity, on player 1's screen
+      - wait: { stable: 3, screen: 2, within: 300 }
+      - shot: arrived
+steps:
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 60 }
+  - serial: { text: "join player1:0\n", port: simcity }
+  - wait: 400
+  - serial: { text: "c list editors $EditorWindows heads $HeadWindows\n", port: simcity }
+  - wait: 5
