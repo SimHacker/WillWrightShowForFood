@@ -185,11 +185,14 @@
 	/**
 	 * The KA10's own count, from when the boot's typing is done, since Zoom flies the boot through a
 	 * hundred million or so. Zoom runs 12 million a second while the machine answers, the real speed
-	 * half a million: a minute and a half of answers, or half an hour left alone.
+	 * half a million: a minute and a half of answers, or half an hour left alone. In a game on the
+	 * machine's clock (MUD) the count goes no faster than a KA10 at its own pace in the time spent,
+	 * so a faster speed set for the game doesn't bring it in minutes.
 	 */
 	const MONKEY = 1_000_000_000;
-	/** @type {number | null} */
-	let monkeyFrom = null;
+	/** The stats the count last moved at, with this page's clock then, in seconds. @type {{ instructions: number, seconds: number, wall: number } | null} */
+	let monkeyAt = null;
+	let monkeyCount = 0;
 	/** The billion has gone by this boot: one try, even when another video was up and it stayed in. */
 	let monkeyed = false;
 	/** The boot has shown a phase: the next time there is none, its typing is done. */
@@ -197,14 +200,23 @@
 	$effect(() => {
 		const s = pdp10.stats;
 		if (!s) {
-			monkeyFrom = null;
+			monkeyAt = null;
+			monkeyCount = 0;
 			monkeyed = false;
 			phased = false;
 		} else if (pdp10.phase) phased = true;
 		else if (phased && !monkeyed) {
+			const last = monkeyAt;
+			const wall = performance.now() / 1000;
+			monkeyAt = { instructions: s.instructions, seconds: s.seconds, wall };
 			// A snapshot loaded from earlier in a run starts the count again from there.
-			if (monkeyFrom === null || s.instructions < monkeyFrom) monkeyFrom = s.instructions;
-			if (s.instructions - monkeyFrom >= MONKEY) {
+			if (!last || s.instructions < last.instructions) monkeyCount = 0;
+			else {
+				const ran = s.instructions - last.instructions;
+				const simulated = s.seconds - last.seconds;
+				monkeyCount += program?.clock && simulated > 0 ? ran * Math.min(1, (wall - last.wall) / simulated) : ran;
+			}
+			if (monkeyCount >= MONKEY) {
 				monkeyed = true;
 				eggs.hatch('cycles');
 			}
