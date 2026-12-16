@@ -189,9 +189,10 @@ Each step ends in something that can be shown.
    Built (16 December 2026): SimCity dials Titan's 7777 and the ttyb protocol runs on the
    connection, requests, events and saved cities
    ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#titan-on-the-network-an-address-that-is-us-don-16-december-2026)).
-   Next, ttyb retires as SimCity's control surface, and one machine runs SimCity for X11 and
+   ttyb has retired as SimCity's control surface: the page, the recipe runner, the link and
+   the probes all take SimCity's connection. Next, one machine runs SimCity for X11 and
    HyperLook SimCity side by side
-   ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#simcity-without-serial-lines-proposed-don-16-december-2026)).
+   ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#simcity-without-serial-lines-partly-built-don-16-december-2026)).
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
    adapter at `.1`, the switch; two machines, `ping m1`. Built (13 December 2026,
    VIRTUAL-NETWORK.md): the switch is a SharedWorker, so the two machines can be in one tab or
@@ -205,10 +206,10 @@ Each step ends in something that can be shown.
    tabs (14 December 2026, VIRTUAL-NETWORK.md#joining-a-game-14-december-2026): the page starts
    a room and shows its link; a tab from the link is player 1 and resumes
    `simcitynet-x11-guest`, a desktop with no SimCity; the host's page writes `join player1:0`
-   on ttyb, and `simcitynet.tcl` adds the player. ttyb stands in for the control port. It
-   carries joins and names to SimCity, and since 16 December both ways: SimCity's console,
-   requests and their answers, and SimCity's messages to the page. The page reads the city
-   through it ([LINES.md](LINES.md#simcity-as-a-service-built)).
+   on SimCity's connection to Titan, and `simcitynet.tcl` adds the player. The connection
+   carries joins and names to SimCity, sent again each time it calls in, and both ways
+   SimCity's console, requests and their answers, and SimCity's messages to the page. The page
+   reads the city through it ([LINES.md](LINES.md#simcity-as-a-service-built)).
 5. **A shard**: a headless Sun in Node running SimCity, two browsers' X displays reaching it
    over WebSockets; measured for tables per Sun, Suns per instance, and play over real
    distances.

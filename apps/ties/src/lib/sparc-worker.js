@@ -37,8 +37,9 @@
 // down }, { type: 'allUp' }, { type: 'mouse', dx, dy } (pointer lock's motion), { type: 'moveTo',
 // x, y } (the browser's cursor, without), { type: 'button', n, down }, { type: 'speed', rate, skip },
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' },
-// { type: 'ttya', text } and { type: 'ttyb', text } (bytes for the serial ports' receivers; SimCity's
-// simcitynet.tcl reads requests from ttyb),
+// { type: 'ttya', text } and { type: 'ttyb', text } (bytes for the serial ports' receivers),
+// { type: 'listen', port } (connections to that port of Titan's address, 192.168.60.1, go to the
+// page as calls), { type: 'callWrite', id, text } and { type: 'callClose', id },
 // { type: 'peek', from, count, ctx, fetch } (words through the MMU, `ctx` null for the current
 // context, `fetch` for instructions, which come from the PROM in the boot state), { type: 'mmu', ctx },
 // { type: 'symbols' }, { type: 'sunos' }. The symbols are /vmunix's on the boot disk's root, read
@@ -46,7 +47,8 @@
 // buffers and not yet written is as it was); they count only if the kernel in memory says the
 // version /vmunix does. Solaris's kernel is not an a.out, and has none.
 // Out: phase ({ text }), tty ({ text }, what the machine sends on ttya), ttyb ({ text }, and on
-// ttyb), stats, audio ({ samples }),
+// ttyb), call ({ id, port, remote }, a connection to a port the page listens on), callData
+// ({ id, text }), callClosed ({ id, why }), stats, audio ({ samples }),
 // cursor ({ slot, x, y }, the OpenWindows cursor found on that screen) and warp ({ x, y }, moved by a program, on the desktop), snapshot
 // ({ id, bytes, cycles }), error ({ message }), inspect (the pointer, the mouse and the cursor
 // watch as they are, for a test driving the page), mem ({ from, ctx, fetch, words, cpu }, a word
@@ -387,6 +389,26 @@ let m = null;
 const net = new Adapter();
 /** Titan's web on port 80, http://titan/ to the guest's browsers (VIRTUAL-NETWORK.md, "Titan's web"). */
 new TitanWeb(net);
+/** Connections to the ports the page listens on at Titan's address, by call id: SimCity's 7777. @type {Map<number, import('@wwsff/cabinet/sparc').Conn>} */
+const calls = new Map();
+/** @type {Set<number>} */
+const listening = new Set();
+let lastCall = 0;
+/** Listens on `port` of Titan's TCP; each connection goes to the page as a call. @param {number} port */
+function listenForPage(port) {
+	if (listening.has(port)) return;
+	listening.add(port);
+	net.tcp.listen(port, (c) => {
+		const id = ++lastCall;
+		calls.set(id, c);
+		post({ type: 'call', id, port, remote: c.remote });
+		c.read((text) => post({ type: 'callData', id, text }));
+		c.closed((why) => {
+			calls.delete(id);
+			post({ type: 'callClosed', id, why });
+		});
+	});
+}
 /** The fleet's addresses, as `a.b.c.d` strings, pushed from the switch, for the adapter to proxy-ARP from. @type {Set<string>} */
 let members = new Set();
 /** This fleet's player number in its room, and the players whose channels are open, from the switch. */
@@ -746,7 +768,7 @@ async function boot(start) {
 		mouse
 	});
 	m.scc1.a.port = { tx: (b) => (tty += String.fromCharCode(b & 0x7f)) };
-	// ttyb is 8 bits: SimCity's files come raw on it (SimCityNet); its text has parity in bit 7, which the page drops.
+	// ttyb is 8 bits as sent; its text has parity in bit 7, which the page drops.
 	m.scc1.b.port = { tx: (b) => (ttyb += String.fromCharCode(b & 0xff)) };
 	// The cabinet's adapter on the LANCE: the router at 192.168.60.1, and 1:1 NAT to the switch
 	// (VIRTUAL-NETWORK.md). The switch is a SharedWorker; the page bridges these `net` messages to
@@ -875,6 +897,15 @@ onmessage = (e) => {
 			return;
 		case 'ttyb':
 			for (const ch of msg.text) ttybIn.push(ch.charCodeAt(0) & 0xff);
+			return;
+		case 'listen':
+			listenForPage(Number(msg.port));
+			return;
+		case 'callWrite':
+			calls.get(msg.id)?.write(msg.text);
+			return;
+		case 'callClose':
+			calls.get(msg.id)?.close();
 			return;
 		case 'keyPace':
 			keyPace = !!msg.on;

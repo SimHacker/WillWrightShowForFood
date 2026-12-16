@@ -22,7 +22,7 @@ machine's serial port) and an adaptor between them. The code is in [src/lines](s
 | `Pdp10Tty` | A KA10's console with ITS or TOPS-10: raw, no echo, tabs every 8; Altmode ^Z ^G ^S for ITS, ^C ^O ^U ^Z for TOPS-10; DDT's `*` and the monitor's `.` as prompts |
 | `ConsolePorts` ([ports.ts](src/lines/ports.ts)) | The page's consoles by machine and port: transcripts of what printed, typing as a person, `listen`; the port half of `LinkMachine`. One per page in [console-ports.js](../../apps/ties/src/lib/console-ports.js), also `globalThis.consolePorts` |
 | `Monitor` | Watches a line and types nothing: an adaptor's traffic, a port someone else uses |
-| `SimCityTcl` ([@wwsff/simcitynet](../simcitynet/src/tcl.ts)), `SimCityConsoleTty` ([simcity-console.ts](src/lines/simcity-console.ts)) | SimCity's Tcl over ttyb, below |
+| `SimCityTcl` ([@wwsff/simcitynet](../simcitynet/src/tcl.ts)), `SimCityConsoleTty` ([simcity-console.ts](src/lines/simcity-console.ts)) | SimCity's Tcl on its connection to Titan, below |
 | `SimCityCity` ([@wwsff/simcitynet](../simcitynet/src/city.ts)) | The city read and set through that Tcl, as the API every SimCity supports: SimCity as a service, below |
 | `TextConsole.svelte` ([apps/ties](../../apps/ties/src/lib/TextConsole.svelte)) | The one console |
 
@@ -269,8 +269,10 @@ controls, which examples), the same speech utterances, and the same events in th
 
 ## SimCity's console [built]
 
-SimCity 2.17's Tcl answers on the SPARCstation's ttyb
-([simcitynet.tcl](sparcstation/news-workstation/simcitynet.tcl), [SIMCITYNET.md](SIMCITYNET.md)).
+SimCity 2.17's Tcl answers on the connection it dials to Titan's 7777
+([simcitynet.tcl](sparcstation/news-workstation/simcitynet.tcl), [SIMCITYNET.md](SIMCITYNET.md),
+[VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md), "SimCity without serial lines"). The worker passes the
+connection to the page, which hands it to `SimCityPort`; ttyb is a serial line again.
 
 Lines from the page to SimCity:
 - `c TEXT` is a line typed at the console. `c- TEXT` is part of a long line.
@@ -292,7 +294,7 @@ checks both channels on the emulated machine.
 
 ## SimCity as a service [built] (Don, 16 December 2026)
 
-SimCity on ttyb, for the screen angel, Snap!, the guides, the link, and people hacking. The
+SimCity on its line to Titan, for the screen angel, Snap!, the guides, the link, and people hacking. The
 guest does the cheap part and TypeScript the rest:
 
 - **In SimCity** ([simcitynet.tcl](sparcstation/news-workstation/simcitynet.tcl)):
@@ -321,9 +323,9 @@ guest does the cheap part and TypeScript the rest:
     `ChatAgent` in `@micropolis/city`, or MicropolisCore's CLI against the link socket:
     `micropolis chat say | listen | serve --sim link:RUN/link.sock`.
   - `save()` gives the city as a `.cty` file, and `load(bytes, name)` plays one: SimCity saves
-    to a fixed path in `/tmp` and `SCNSendFile` sends it as `b ID N` and N raw bytes; the page
-    answers `SCNReceiveFile`'s `r ID N` with the bytes. ttyb goes raw for the bytes and back
-    (`SCNRaw`), and the page holds everything else it would send until an upload is written.
+    to a fixed path in `/tmp` and `SCNSendFile` sends it on the line as `b ID N` and N bytes. For
+    a load, `SCNReceiveFile` dials 7777 again and says `r PID ID N`, and Titan writes the bytes
+    and closes: Tcl 6's strings end at a NUL, so a file cannot come on the line.
 - **On the SPARCstation's page.** SimCity's node shows the city above its console, read every 5
   seconds while SimCity answers, and SimCity's last message. The same object is `simcity` in
   devtools: `await simcity.state()`, `simcity.set('tax', 0)`, `simcity.say('hello')`,
@@ -349,8 +351,8 @@ outside: SimCity's `Map` array is in its process's memory, so the page can read 
 link's `peek` reads the kernel, given the array's address from the symbols of the `simcity`
 binary [proposed].
 
-The page's snapshot of SimCity on the site predates the console in simcitynet.tcl, so SimCity
-there does not answer on ttyb until the snapshot is made again.
+The page's snapshot of SimCity on the site predates `simcitynet.tcl`'s dial, so SimCity there
+does not call Titan until the snapshot is made again.
 
 Next:
 - a SimCity screen angel that reads the messages and the evaluation, and speaks or acts on them;
@@ -368,14 +370,15 @@ What there is today:
   to play it, and prints done or failed, the log, and ttya's output since. `--psh` runs
   PostScript in psh with its output on ttya. It is one shot only, through files, and reaches
   ttya only.
-- ttyb carries SimCity's protocol (`c` and `u` lines, above) to the page; under Node nothing
-  speaks it yet.
+- SimCity's protocol (`c` and `u` lines, above) runs on its connection to Titan's 7777, in the
+  page and under Node: `sparc-recipe.mjs`'s `simcity` port and device, and the link's
+  `simcity()`.
 
 The plan:
 1. **Ports as sockets.** The live run listens on a Unix socket for each serial port,
    `DIR/ports/ttya` and `DIR/ports/ttyb`, raw bytes both ways, for any number of clients.
    `nc -U DIR/ports/ttya` is then a terminal on the console from the Mac.
-2. **`scn`, a CLI over ttyb's `u` protocol.**
+2. **`scn`, a CLI over SimCity's `u` protocol.**
    - `scn 'sim Funds'` is one shot: it prints the result lines, and exits 0 on `ok` and 1 on
      `error`. Each call takes a fresh ID, so several can be in flight.
    - `scn -f file.tcl` takes a file, and `scn -` takes stdin.
@@ -534,7 +537,7 @@ Proposed:
 | --- | --- |
 | `mx inject PID FD TEXT` | Input to a process's terminal or socket |
 | `mx send DEV KIND ARGS…` | Any device event |
-| `mx tcl CODE` | SimCity's Tcl over ttyb |
+| `mx tcl CODE` | SimCity's Tcl, on its line to Titan |
 | `mx poke ADDR WORD…` | Memory, through the MMU or physical |
 | `mx watch ADDR` on data | A read or write watchpoint, once the SPARC has `read` and `write` slots |
 

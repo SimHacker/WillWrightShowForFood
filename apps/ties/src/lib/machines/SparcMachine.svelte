@@ -53,7 +53,7 @@
 	import TextConsole from '../TextConsole.svelte';
 	import { consolePorts } from '../console-ports.js';
 	import { endOf, Monitor, SimCityConsoleTty, SunSerialTty } from '@wwsff/cabinet/lines';
-	import { SimCityCity, SimCityTcl } from '@wwsff/simcitynet';
+	import { SimCityCity, SimCityPort } from '@wwsff/simcitynet';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -182,7 +182,7 @@
 	 */
 	const portA = endOf((text) => send({ type: 'ttya', text }));
 	const portB = endOf((text) => send({ type: 'ttyb', text }));
-	/** ttyb's characters without the parity bit, for a glass tty; SimCity's console takes all 8 for its files. @param {string} text */
+	/** ttyb's characters without the parity bit, for a glass tty. @param {string} text */
 	const sevenBits = (text) => text.replace(/[\x80-\xff]/g, (c) => String.fromCharCode(c.charCodeAt(0) & 0x7f));
 	const ttyA = new SunSerialTty();
 	ttyA.plug(portA.line);
@@ -358,20 +358,17 @@
 		});
 	/**
 	 * The game's own machine, the first (m0) of the player who started the room, asks its SimCity to add each player who comes into the room:
-	 * `join player1:0` on ttyb, which simcitynet.tcl reads (SCNJoins). Once each, again if they
-	 * leave and come back. Before that, each player's name for its display, `name player1:0
+	 * `join player1:0` on SimCity's line to Titan, which simcitynet.tcl reads (SCNJoins). Once each, again if they
+	 * leave and come back, and all again each time SimCity calls in. Before that, each player's name for its display, `name player1:0
 	 * Alice` (`:0` is this machine's own), sent again when it changes, for the Talk log and the
 	 * player list.
 	 */
 	const joinsSent = new Set();
 	const namesSent = new Map();
 	$effect(() => {
-		if (!multiplayer || !netRoom || netName !== 'm0') return;
-		const send = (/** @type {string} */ text) => {
-			const msg = { type: 'ttyb', text };
-			if (worker) worker.postMessage(msg);
-			else pending.push([msg, []]);
-		};
+		void simcityCalls;
+		if (!multiplayer || !netRoom || netName !== 'm0' || !simcityHere()) return;
+		const send = (/** @type {string} */ text) => simcities.line('x11').write(text);
 		for (const [display, p] of [[':0', netPlayer], ...netPlayers.map((p) => [`player${p}:0`, p])]) {
 			const name = nameOf(/** @type {number} */ (p));
 			if (namesSent.get(display) === name) continue;
@@ -414,29 +411,66 @@
 	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
 
 	/**
-	 * SimCity for X11's page: its Tcl on ttyb (simcitynet.tcl's console), through the adaptor
-	 * that gives a console to type on, the interface's line to watch, and eval for the guide.
+	 * SimCity for X11's page: its Tcl on the connection it dials to Titan's 7777 (simcitynet.tcl's
+	 * SCNDial; VIRTUAL-NETWORK.md, "SimCity without serial lines"), which the worker passes here
+	 * as a call, through the adaptor that gives a console to type on, the interface's line to
+	 * watch, and eval for the guide. ttyb is a serial line with a glass tty on it.
 	 */
 	const simcityPage = $derived(entry.guide === 'packages/cabinet/guides/sparc-simcity-x11.md' && !guest);
-	const simcity = new SimCityTcl(portB.line);
+	const simcities = new SimCityPort();
+	/** Counts SimCitys calling in and going, for what depends on one being there. */
+	let simcityCalls = $state(0);
+	const simcityHere = () => simcities.list.some((c) => c.kind === 'x11');
+	simcities.onChange(() => {
+		joinsSent.clear();
+		namesSent.clear();
+		simcityCalls++;
+	});
+	/** The worker's calls to the page, by id: each one's ends. @type {Map<number, { hear: (text: string) => void, end: (why?: string) => void }>} */
+	const calls = new Map();
+	/** A call from the worker as SimCityPort takes it. @param {number} id @param {string} remote @returns {import('@wwsff/simcitynet').Call} */
+	function callOf(id, remote) {
+		/** @type {Set<(text: string) => void>} */
+		const heard = new Set();
+		/** @type {Set<(why?: string) => void>} */
+		const ended = new Set();
+		let done = false;
+		calls.set(id, {
+			hear: (text) => heard.forEach((fn) => fn(text)),
+			end: (why) => {
+				if (done) return;
+				done = true;
+				calls.delete(id);
+				ended.forEach((fn) => fn(why));
+			}
+		});
+		return {
+			remote,
+			write: (text) => {
+				if (!done) send({ type: 'callWrite', id, text });
+			},
+			read: (fn) => {
+				heard.add(fn);
+				return () => heard.delete(fn);
+			},
+			closed: (fn) => {
+				ended.add(fn);
+			},
+			close: () => {
+				if (!done) send({ type: 'callClose', id });
+			}
+		};
+	}
+	const simcity = simcities.tcl('x11');
 	const simConsole = new SimCityConsoleTty();
+	simConsole.plug(simcity.console);
 	const simTraffic = new Monitor();
 	simTraffic.plug(simcity.traffic);
 	const ttyB = new SunSerialTty();
-	/** What is plugged into ttyb: SimCity's console, or a glass tty on the port itself. */
-	let plugB = $state(untrack(() => (simcityPage ? 'simcity' : 'glass')));
+	ttyB.plug(portB.line);
+	// The consoles as the link's ports (console-ports.js).
 	$effect(() => {
-		if (plugB === 'simcity') {
-			ttyB.plug(null);
-			simConsole.plug(simcity.console);
-		} else {
-			simConsole.plug(null);
-			ttyB.plug(portB.line);
-		}
-	});
-	// The consoles as the link's ports (console-ports.js): ttyb's glass tty or SimCity's console, whichever has the line.
-	$effect(() => {
-		const offs = [consolePorts.add('sparc', 'ttya', ttyA), plugB === 'simcity' ? consolePorts.add('sparc', 'simcity', simConsole) : consolePorts.add('sparc', 'ttyb', ttyB)];
+		const offs = [consolePorts.add('sparc', 'ttya', ttyA), consolePorts.add('sparc', 'ttyb', ttyB), consolePorts.add('sparc', 'simcity', simConsole)];
 		return () => offs.forEach((off) => off());
 	});
 	/** SimCity as a service (@wwsff/simcitynet): the city read and set through its Tcl, for the readout, the guides, and anyone in devtools as `simcity`. */
@@ -445,7 +479,7 @@
 	let cityNow = $state(null);
 	let cityMessage = $state('');
 	$effect(() => {
-		if (!simcityPage || !simcityVersion || plugB !== 'simcity') return;
+		if (!simcityPage || !simcityVersion) return;
 		const w = /** @type {any} */ (window);
 		w.simcity = city;
 		const off = city.events((kind, text) => {
@@ -472,25 +506,20 @@
 	/** @param {number | null} n */
 	const money = (n) => (n == null ? '?' : `$${n.toLocaleString('en-US')}`);
 	let simcityVersion = $state('');
-	/** Asks SimCity its version until it answers on ttyb, then greets on its console. */
+	/** Asks SimCity its version each time it calls in, then greets on its console. */
 	$effect(() => {
-		if (!simcityPage || !stats || simcityVersion) return;
-		let asking = false;
-		const ask = () => {
-			if (asking) return;
-			asking = true;
-			simcity
-				.eval('sim Version', 8000)
-				.then((v) => {
-					simcityVersion = v || '?';
-					simConsole.receive(`SimCity ${v}: its Tcl, on ttyb. Type a command, or Try one.\n% `);
-				})
-				.catch(() => {})
-				.finally(() => (asking = false));
-		};
-		ask();
-		const id = setInterval(ask, 10_000);
-		return () => clearInterval(id);
+		void simcityCalls;
+		if (!simcityPage || !simcityHere()) {
+			simcityVersion = '';
+			return;
+		}
+		simcity
+			.eval('sim Version', 8000)
+			.then((v) => {
+				simcityVersion = v || '?';
+				simConsole.receive(`SimCity ${v}: its Tcl, on its connection to Titan. Type a command, or Try one.\n% `);
+			})
+			.catch(() => {});
 	});
 	/** Runs a guide's ```simcity block: the interface's line, so it never mixes with what is typed on the console. @param {string} lang @param {string} code */
 	const runInGuide = (lang, code) => (lang === 'simcity' ? simcity.eval(code) : Promise.reject(new Error(`Nothing here runs ${lang}.`)));
@@ -657,7 +686,11 @@
 			else if (msg.type === 'tty') {
 				tty = (tty + msg.text).slice(-8000);
 				portA.hear(msg.text);
-			} else if (msg.type === 'ttyb') portB.hear(plugB === 'simcity' ? msg.text : sevenBits(msg.text));
+			} else if (msg.type === 'ttyb') portB.hear(sevenBits(msg.text));
+			else if (msg.type === 'call') {
+				if (msg.port === 7777) simcities.take(callOf(msg.id, msg.remote));
+			} else if (msg.type === 'callData') calls.get(msg.id)?.hear(msg.text);
+			else if (msg.type === 'callClosed') calls.get(msg.id)?.end(msg.why);
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') tracking = true;
@@ -688,6 +721,7 @@
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
 		w.postMessage({ type: 'keyPace', on: untrack(() => keyPace) });
+		w.postMessage({ type: 'listen', port: 7777 });
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
 		pending = [];
 		const onHide = () => {
@@ -703,6 +737,7 @@
 			swPort.close();
 			w.terminate();
 			worker = null;
+			for (const c of [...calls.values()]) c.end('the machine stopped');
 		};
 	}
 
@@ -1544,23 +1579,14 @@
 					<TextConsole tty={ttyA} label="ttya" voiceKey="sparc-ttya" />
 				</Outline>
 			{:else if key === 'sparc-serial-b'}
-				<Outline id="sparc-serial-b" move={moveNode} detach title="Serial port B" hint="What is plugged into ttyb: SimCity's console, or a glass tty" summary={plugB === 'simcity' ? "SimCity's console" : 'glass tty'}>
-					<p class="row">
-						<label><input type="radio" bind:group={plugB} value="simcity" /> SimCity's console</label>
-						<label><input type="radio" bind:group={plugB} value="glass" /> A glass tty</label>
-					</p>
-					{#if plugB === 'glass'}
-						<TextConsole tty={ttyB} label="ttyb" voiceKey="sparc-ttyb" />
-					{:else}
-						<p class="note">SimCity's console is its own node{simcityPage ? ', above' : ', on its pages'}.</p>
-					{/if}
+				<Outline id="sparc-serial-b" move={moveNode} detach title="Serial port B" hint="A glass tty on ttyb: what the machine prints there, and a line to type to it" summary="glass tty">
+					<TextConsole tty={ttyB} label="ttyb" voiceKey="sparc-ttyb" />
 				</Outline>
 			{:else if key === 'sparc-simcity'}
 				{#if simcityPage}
-					<Outline id="sparc-simcity" move={moveNode} detach title="SimCity's console" hint="SimCity's Tcl, typed to on ttyb, as the PDP-10's console types to ITS" summary={simcityVersion ? `SimCity ${simcityVersion} answers` : 'waiting for SimCity'}>
-						{#if plugB === 'simcity'}
+					<Outline id="sparc-simcity" move={moveNode} detach title="SimCity's console" hint="SimCity's Tcl, on the connection it dials to Titan, as the PDP-10's console types to ITS" summary={simcityVersion ? `SimCity ${simcityVersion} answers` : 'waiting for SimCity'}>
 							{#if !simcityVersion}
-								<p class="note">Waiting for SimCity to answer on ttyb. It answers once simcitynet.tcl with the console is on its disk and the game is running.</p>
+								<p class="note">Waiting for SimCity to call Titan. It calls once simcitynet.tcl is on its disk and the game has started.</p>
 							{/if}
 							{#if cityNow}
 								{@const ev = cityNow.evaluation}
@@ -1577,12 +1603,9 @@
 							<TextConsole tty={simConsole} label="SimCity's console" voiceKey="simcity-console" />
 							<details>
 								<summary>The interface's line</summary>
-								<p class="note">What the page itself asks SimCity on ttyb (&gt; sent, &lt; answered), the guide's Run buttons included.</p>
+								<p class="note">What the page itself asks SimCity (&gt; sent, &lt; answered), the guide's Run buttons included.</p>
 								<TextConsole tty={simTraffic} label="SimCity's interface line" monitor rows={8} />
 							</details>
-						{:else}
-							<p class="note">ttyb has a glass tty plugged in; choose SimCity's console in Serial port B.</p>
-						{/if}
 					</Outline>
 				{/if}
 			{:else if key === 'sparc-prefs'}

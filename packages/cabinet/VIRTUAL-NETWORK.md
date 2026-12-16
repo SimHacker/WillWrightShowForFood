@@ -198,12 +198,16 @@ with WASM Micropolis running on its own as a third city behind the same API (`@m
 - **The protocol without the tty [built].** No parity bit to drop, no 255-character lines, no
   control characters to hide from a line discipline, no raw line, no holding the line while a
   file goes up. The parts (`-`, `+`) stay for text of several lines.
-- **Multiplayer's lines move too.** `join` and `name` go on the control connection. **[proposed]**
-  The page sends them again each time SimCity calls in.
+- **Multiplayer's lines move too [built].** `join` and `name` go on the control connection, and
+  the page sends them all again each time SimCity calls in.
 - **What went.** `SCNListen`, `SCNRaw`, the shell that read ttyb while SimCity was not running,
-  and `SimCityTcl`'s tty handling. **[proposed]** The page's "Serial port B: SimCity's console"
-  choice, with the worker passing Titan's connections on 7777 to the page; the probes still on
-  `port: b`.
+  `SimCityTcl`'s tty handling, and the page's "Serial port B: SimCity's console" choice: ttyb has
+  a glass tty on it. The page asks its worker to `listen` on 7777, and the worker passes each
+  connection to it as a call (`call`, `callData`, `callClosed` out; `callWrite`, `callClose`
+  in), which the page's `SimCityPort` takes. Every SimCity probe is on `port: simcity`.
+- **A SimCity hanging up [built].** When the SimCity with the line goes, or another of its kind
+  calls in, what it was asked and had not answered fails at once, and its half-said line is
+  dropped (`SimCityTcl.hungUp`), so the next starts clean.
 - **When SimCity calls [built].** A SimCity starting dials once it has started: its start
   (`UIStartSimCity`) makes a new city, which would replace one Titan loaded before it. Sourced
   into a running game, `simcitynet.tcl` dials at once.
