@@ -17,6 +17,12 @@
 - David Rosenthal's 2015 Mellon report on emulation: his QA description of Jason's method (boot
   it, post it, let the people who remember it comment), and execution versus experiential fidelity
   ([notes and PDF](../david-rosenthal/sources/rosenthal-emulation-2015.md)).
+- Music on purpose at the MIT AI Lab: the PDP-6's two speakers and stereo amplifier, which Guy
+  Steele heard play a Brandenburg concerto when he toured the lab at about twelve
+  ([AM radio](../../packages/cabinet/AM-RADIO.md)). Don, visiting the lab as a kid, was welcomed
+  and shown around by Chris Stacy. In Chris's office, with a Lisp machine, an Ann Arbor
+  Ambassador and other hardware, Chris pointed at the stereo, said "This is the Most Important
+  Machine In The Room", and put on some music.
 - Vector displays in the browser: the Internet Arcade's hard cases in 2014, and the cabinet's Type
   340 (PIXIE, DUEL, Spacewar).
 - Software with its paper: the cabinet maps every word in core to its scanned listing page. Is that
