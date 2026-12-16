@@ -274,6 +274,8 @@
 	/** @param {CatalogNode} node */
 	function go(node) {
 		peek = null;
+		// An entry opens with the catalog put away, as a page loaded on an entry does.
+		if (node.entry) sidebar = false;
 		const href = hrefOf(node);
 		if (reloads(node.entry)) location.assign(href);
 		else goto(href);
