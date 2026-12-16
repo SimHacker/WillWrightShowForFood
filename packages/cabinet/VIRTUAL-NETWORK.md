@@ -181,10 +181,10 @@ What Titan talks to in the guest:
   HyperLook objects take `Send` from any process, and a record written on `sim`'s file is `sim`
   being told something, the same as a button's message. What it lacks is the client's own
   dictionaries, because HyperLook records the program's Unix process id, not its NeWS process.
-  The plan, as a PostScript file loaded after HyperLook, the way `simcitynet.tcl` is loaded after
-  SimCity:
-  - wrap the step where a client connects so it also keeps that connection's dictionary stack
-    (`dictstack`, which holds its userdict) and its NeWS process;
+  The plan changes HyperLook's own PostScript, kept decoded as source and built into the
+  runtime (encoded again, or left as plain PostScript), with no binary patched:
+  - where a client connects, also keep that connection's dictionary stack (`dictstack`, which
+    holds its userdict) and its NeWS process;
   - listen on a port (`acceptconnection`, a process per caller). Each caller begins `sim`'s
     saved dictionaries, gets two words, one to send `sim` a message and one to send a SimCity
     stack a message, and then gets `executive`;
