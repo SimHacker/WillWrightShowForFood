@@ -49,7 +49,7 @@ entries:
     path: games/mud
     description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     picture: /pictures/shots/mud.svg?40008d23
-    tags: { system: tops-10, by: [essex, roy-trubshaw, richard-bartle] }
+    tags: { system: tops-10, by: [essex, roy-trubshaw, richard-bartle], multiplayer: timesharing }  # players on the terminals of one machine
     runs: { boot: tops10, program: mud }
     shot:
       from: paper

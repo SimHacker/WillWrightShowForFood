@@ -170,7 +170,8 @@
 
 	/** A folder holding one thing is that thing: no one opens a folder to find a single entry. The
 	 * shelves (folders with an `order`) stay shelves, so the room's map doesn't change with what is on them,
-	 * and so do saved filters, whose name (who made it, the machine) is what the entry is filed under. */
+	 * and so do saved filters, whose name (who made it, the machine) is what the entry is filed under.
+	 * The By view's groups stay too: there the folder's name is the answer. */
 	/** @param {CatalogNode} node @returns {CatalogNode} */
 	const alone = (node) =>
 		!node.entry && node.children.length === 1 && node.folder?.order === undefined && !node.folder?.query
@@ -380,7 +381,7 @@
 {/snippet}
 
 {#snippet branch(/** @type {CatalogNode} */ folder)}
-	{@const node = alone(folder)}
+	{@const node = view === 'facet' ? folder : alone(folder)}
 	{#if node.entry}
 		{@const snaps = view === 'tree' ? (savedUnder[node.entry.id] ?? []) : []}
 		<li class="leaf">
@@ -568,8 +569,8 @@
 					<h2>{p.title}</h2>
 					{#if p.entry?.picture}
 						{@const credit = pictureCredit(p.entry.picture)}
-						<a class="shot" href={p.entry.picture} target="_blank" rel="noopener" title="Full size, in a new tab"
-							><img src={p.entry.picture} alt="{p.title}, as it starts" /></a
+						<button class="shot" disabled={peekHere} onclick={() => go(p)} title={peekHere ? 'This is the page you are on' : 'Run it'}
+							><img src={p.entry.picture} alt="{p.title}, as it starts" /></button
 						>
 						{#if credit}<p class="credit"><a href={credit.source} target="_blank" rel="noopener">{credit.says}</a></p>{/if}
 					{/if}
@@ -999,6 +1000,13 @@
 		display: block;
 		max-width: 52rem;
 		margin: 0.4rem 0 0.6rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+	.shot:disabled {
+		cursor: default;
 	}
 	.credit {
 		margin: -0.4rem 0 0.6rem;

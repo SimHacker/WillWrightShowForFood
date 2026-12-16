@@ -71,7 +71,7 @@ import { Type340 } from "../dist/plugins/type340.js";
 import { loadSymelec } from "../dist/symelec-fixtures.js";
 import { paperSvg } from "../dist/save/picture.js";
 import { unpackZip } from "../dist/save/zip.js";
-import { Apple2Plus, DiskII, glyphsFromRom, HIRES_PALETTE, hiresLine, textRows } from "../dist/korz/apple2/index.js";
+import { Apple2Plus, DiskII, glyphsFromRom, HIRES_PALETTE, hiresLine, textRows, VIDEX_PICTURE_HEIGHT, VIDEX_PICTURE_WIDTH, Videx } from "../dist/korz/apple2/index.js";
 import { Korz6502 } from "../dist/korz/m6502.js";
 import { encodePng } from "../dist/angel/png.js";
 import { APPLE_HZ } from "../dist/angel/angel.js";
@@ -441,6 +441,9 @@ async function appleScreen(entry, shot) {
 	};
 	start.drives.forEach((id, i) => insert(i + 1, id));
 	board.plug(6, disk);
+	const videx = entry.profile?.includes("videx") ? new Videx(roms("videx-fw24.rom"), roms("videx-chr.rom")) : null;
+	if (videx) board.plug(3, videx);
+	const onVidex = () => !!videx && Videx.showing(board.annunciators, board.graphics);
 	const cpu = new Korz6502(board, { korz: "compile" });
 	cpu.reset();
 	const keys = [];
@@ -451,7 +454,7 @@ async function appleScreen(entry, shot) {
 			if (keys.length && !(board.key & 0x80)) board.press(keys.shift());
 		}
 	};
-	const screenText = () => textRows((a) => board.ram[a] ?? 0, board.mode().page2 ? 0x800 : 0x400).join("\n");
+	const screenText = () => onVidex() ? videx.text().join("\n") : textRows((a) => board.ram[a] ?? 0, board.mode().page2 ? 0x800 : 0x400).join("\n");
 	for (const step of shot.steps ?? []) {
 		if (step.run !== undefined) run(Number(step.run));
 		else if (step.insert) for (const [drive, id] of Object.entries(step.insert)) insert(Number(drive.replace("drive", "")), id);
@@ -482,6 +485,14 @@ async function appleScreen(entry, shot) {
 	}
 	while (keys.length) run(0.05);
 	run(0.5);
+	if (onVidex()) {
+		const W = VIDEX_PICTURE_WIDTH, H = VIDEX_PICTURE_HEIGHT;
+		const once = new Uint8ClampedArray(W * H * 4);
+		videx.paint(once, 0, [0xff, 0xff, 0xff], [0, 0, 0]);
+		const data = new Uint8ClampedArray(W * H * 2 * 4);
+		for (let y = 0; y < H; y++) for (const yy of [2 * y, 2 * y + 1]) data.set(once.subarray(y * W * 4, (y + 1) * W * 4), yy * W * 4);
+		return { png: await encodePng({ width: W, height: H * 2, data }) };
+	}
 	const face = glyphsFromRom(roms("chargen.rom"));
 	const W = 560, H = 192;
 	const data = new Uint8ClampedArray(W * H * 2 * 4);

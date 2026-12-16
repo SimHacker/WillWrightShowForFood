@@ -16,7 +16,7 @@ entries:
   - id: symelec
     title: PDP-7 PIXIE / SYMELEC
     path: applications/pixie-symelec
-    description: "Heinz Lemke's circuit editor of 1972 for the PDP-7 and its 340 display, from the listing."
+    description: "PIXIE, the light pen drawing system Heinz Lemke, Neil Wiseman and John Hiles built at Cambridge in 1969, running SYMELEC, its 1972 circuit editor, assembled from the printed listing. A ring of symbols around the pen's cursor picks what to draw next: one of the first radial menus, the draftsman's symbol template moved onto the screen. Drawings are PIXIE rings, linked structures like Lisp's conses, which SYMELEC can send down the line to Titan, the university's mainframe."
     picture: /pictures/shots/symelec.svg?d9abb04a
     tags: { year: 1972, by: heinz-lemke }
     runs: { program: symelec }

@@ -221,8 +221,10 @@ apps:
 
   - id: hopkins-forth
     title: "Apple ][ Don Hopkins's ProDOS Forth"
+    shot: { from: screen, steps: [{ wait: "Warm start." }, { run: 1 }, { type: ": SQUARE DUP * ;\r" }, { run: 1 }, { type: "12 SQUARE .\r" }, { run: 1 }, { type: ": STARS 0 DO 42 EMIT LOOP ;\r" }, { run: 1 }, { type: "20 STARS\r" }, { run: 2 }] }
     path: languages/don-hopkins-prodos-forth
     description: "Don's ProDOS Forth and H19 terminal (1986-88), on an Apple ][+ with a Videx card and a serial card in slot 4."
+    picture: /pictures/shots/apple2-hopkins-forth.png?9ed6c04b
     tags: { by: don-hopkins, language: forth }
     profile: apple2-plus-videx
     disks:

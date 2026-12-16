@@ -123,14 +123,11 @@ describe("videx videoterm", { skip: !haveMicroM8() && "microm8/dist not built" }
 		await until("5", () => m.videxText().some((r) => /2 3 \+ \. ?5\b/.test(r)), 30);
 	});
 
-	test("forth-ok.po, without `term` in block 4, starts at the Forth prompt", async () => {
+	test("forth-ok.po, with zap-mbuff for `term` in block 4, starts at the Forth prompt", async () => {
 		m.boot("forth-ok.po", new Uint8Array(readFileSync(FORTH_OK)));
 		await until("the last test's screen cleared", () => !m.videxText().some((r) => r.includes("2 3 + .")), 60);
 		await until("banner", () => m.videxText().some((r) => r.includes("Duh, huh, it worked again!")), 90);
 		await until("warm start", () => m.videxText().some((r) => r.includes("Warm start.")), 30);
-		// The first line after the warm start prints its echo and Ok. but not its output.
-		m.type("\r");
-		await sleep(1000);
 		m.type("7 6 * .\r");
 		await until("42", () => m.videxText().some((r) => /7 6 \* \. ?42\b/.test(r)), 30);
 	});

@@ -78,8 +78,8 @@ for (const rung of ["switch", "resolve", "compile"] as const) {
 		assert.match(screen(), /Duh, huh, it worked again!/);
 		assert.match(screen(), /Warm start\./);
 		assert.ok(Videx.showing(board.annunciators, board.graphics), "annunciator 0 on, text mode: the monitor shows the Videx");
-		// The first line after the warm start echoes and says Ok. without its output, in microM8 too.
-		const keys = [..."\r7 6 * .\r"].map((c) => c.charCodeAt(0));
+		// The first line counts: block 4's zap-mbuff empties the modem ring, whose saved byte would end it.
+		const keys = [..."7 6 * .\r"].map((c) => c.charCodeAt(0));
 		let last = board.cycles;
 		run(30_000_000, () => {
 			if (keys.length && !(board.key & 0x80) && board.cycles - last > 200_000) {

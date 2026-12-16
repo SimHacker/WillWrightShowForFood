@@ -78,8 +78,15 @@ registers and command at `$CE00`-`$CE03` in slot 4's `$C800` space, selected by 
 the card's interrupt latch at `$CE41` (on) and `$CE40` (off). The page's `microM8.serialSend`
 and `serialTake` are the other end of the line. Left Option is button 0 (Meta) and right Option
 is button 1, held while the other key types as itself: right Option-F enters Forth.
-`forth/forth-ok.po` is the same disk with `term` blanked out of block 4; it stops at the Forth
-prompt. Both are in [DISKS.yml](../../../../packages/cabinet/disks/apple2/DISKS.yml).
+`forth/forth-ok.po` is the same disk with `term` in block 4 replaced by `zap-mbuff`; it stops at
+the Forth prompt. Both are in [DISKS.yml](../../../../packages/cabinet/disks/apple2/DISKS.yml).
+
+`H19.SYSTEM` was saved with one unread byte in the modem ring: `MBUFF-IN` is `$2E8F`,
+`MBUFF-OUT` is `$2E8E`, the byte at `$2E8E` is 0, and `MINPUT` is on. `EXPECT` reads keys through
+`ESCKEY` and `MIKEY>`, which takes modem input when no key is down, so the first `EXPECT` stores
+that 0 at the start of the TIB and the typed line goes in one byte later. The 0 is the null word,
+which ends `INTERPRET` at once: the first line echoes and says `Ok.` without running. `ZAP-MBUFF`
+(`MBUFF-IN @ MBUFF-OUT !`) empties the ring, so in block 4 it makes the first line count.
 
 `forth-ok.po` also runs on the Korz Apple, on every rung (switch, resolver, compiler), with the
 cabinet's own TypeScript Videx in slot 3 (`src/korz/apple2/videx.ts`; the test is `videx.test.ts`).
