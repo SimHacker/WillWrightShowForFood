@@ -35,7 +35,7 @@
 <section class="start" aria-label="Starting Zork" {onkeydown}>
 	<h2>Zork</h2>
 	<p class="lede">
-		The whole Zork, as MIT wrote it, on ITS. While the PDP-10 boots and starts it, choose how it sounds: the music is the machine at work, and with Speech on you hear
+		The original Zork, written in MDL (<a href="https://github.com/MITDDC/zork" target="_blank" rel="noopener noreferrer">source on GitHub</a>). While the PDP-10 boots and starts it, choose how it sounds: the music is the machine at work, and with Speech on you hear
 		two voices, yours saying what you type and the narrator's reading what Zork says.
 	</p>
 	<GameSound {dance} {tty} {cast} />
