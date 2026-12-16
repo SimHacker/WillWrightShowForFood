@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">look</text>
+<text x="12" y="40">West of House</text>
+<text x="12" y="56">This is an open field west of a white house, with a boarded front door.</text>
+<text x="12" y="72">There is a small mailbox here.</text>
+<text x="12" y="88">A rubber mat saying 'Welcome to Zork!' lies by the door.</text>
+<text x="12" y="104">&gt;open mailbox</text>
+<text x="12" y="120">Opening the mailbox reveals a leaflet.</text>
+<text x="12" y="136">&gt;read leaflet</text>
+<text x="12" y="152">Taken.</text>
+<text x="12" y="168">                  WELCOME TO ZORK</text>
+<text x="12" y="200">    ZORK is a game of adventure, danger, and low cunning.  In it you</text>
+<text x="12" y="216">will explore some of the most amazing territory ever seen by mortal</text>
+<text x="12" y="232">man.  Hardened adventurers have run screaming from the terrors</text>
+<text x="12" y="248">contained within!</text>
+</g>
+</svg>

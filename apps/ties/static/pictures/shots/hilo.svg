@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 523 392" width="523" height="392">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">HILO, FOR THE PDP-7 TELETYPE.</text>
+<text x="12" y="40">I THINK OF A NUMBER FROM 0 TO 99. YOU GUESS IT.</text>
+<text x="12" y="56">PRESS RETURN TO START.</text>
+<text x="12" y="72">I AM THINKING OF A NUMBER.</text>
+<text x="12" y="88">YOUR GUESS?</text>
+<text x="12" y="104">49</text>
+<text x="12" y="120">LOWER THAN 49.</text>
+<text x="12" y="136">YOUR GUESS?</text>
+<text x="12" y="152">24</text>
+<text x="12" y="168">HIGHER THAN 24.</text>
+<text x="12" y="184">YOUR GUESS?</text>
+<text x="12" y="200">36</text>
+<text x="12" y="216">HIGHER THAN 36.</text>
+<text x="12" y="232">YOUR GUESS?</text>
+<text x="12" y="248">42</text>
+<text x="12" y="264">HIGHER THAN 42.</text>
+<text x="12" y="280">YOUR GUESS?</text>
+<text x="12" y="296">45</text>
+<text x="12" y="312">HIGHER THAN 45.</text>
+<text x="12" y="328">YOUR GUESS?</text>
+<text x="12" y="344">47</text>
+<text x="12" y="360">RIGHT. GUESSES: 6.</text>
+<text x="12" y="376">RETURN TO PLAY AGAIN.</text>
+</g>
+</svg>

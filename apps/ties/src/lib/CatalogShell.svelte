@@ -306,13 +306,12 @@
 		data-sveltekit-reload={reloads(node.entry) ? '' : undefined}
 		title={node.entry?.description}
 		onclick={(ev) => look(ev, node)}
-		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render started(node.entry)}{@render picture(node.entry, 'icon')}{node.title}{@render startSaid(node.entry)}</a
+		ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render started(node.entry)}{@render picture(node.entry?.picture, 'icon')}{node.title}{@render startSaid(node.entry)}</a
 	>
 {/snippet}
 
-{#snippet picture(/** @type {Entry | undefined} */ e, /** @type {'icon' | 'card'} */ size)}
-	{#if e?.picture}
-		{@const src = e.picture}
+{#snippet picture(/** @type {string | undefined} */ src, /** @type {'icon' | 'card'} */ size)}
+	{#if src}
 		<img
 			class={['picture', size]}
 			{src}
@@ -358,7 +357,7 @@
 		<ul class="contents featured">
 			{#each picks as e (e.id)}
 				<li>
-					{@render picture(e, 'card')}
+					{@render picture(e.picture, 'card')}
 					{@render link({ path: e.path, slug: '', title: e.title, entry: e, children: [] })}
 					{#if e.description}<span class="note">{e.description}</span>{/if}
 				</li>
@@ -369,7 +368,7 @@
 	<ul class="contents">
 		{#each node.children.map(alone) as child (child.path + (child.link ? '@' : ''))}
 			<li>
-				{@render picture(child.entry, 'card')}
+				{@render picture(child.entry?.picture, 'card')}
 				{@render link(child)}
 				{#if child.entry?.description ?? child.folder?.description}
 					<span class="note">{child.entry?.description ?? child.folder?.description}</span>
@@ -398,7 +397,7 @@
 									if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
 									ev.preventDefault();
 									location.assign(snapHref(node, row.slug));
-								}}>{row.name}</a
+								}}><span class="start" aria-hidden="true">📸</span>{@render picture(row.picture, 'icon')}{row.name}<span class="sr-only">, resumes a snapshot saved in this browser</span></a
 							>
 						</li>
 					{/each}

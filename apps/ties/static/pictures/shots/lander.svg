@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 757 568" width="757" height="568">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">LANDER, FOR THE PDP-7 TELETYPE.</text>
+<text x="12" y="40">YOU ARE 500 FEET UP, FALLING AT 50 FEET A SECOND.</text>
+<text x="12" y="56">YOU HAVE 60 UNITS OF FUEL.</text>
+<text x="12" y="72">EACH SECOND, TYPE A BURN FROM 0 TO 30, THEN RETURN.</text>
+<text x="12" y="88">EACH UNIT GIVES 2 FEET A SECOND OF THRUST. THE MOON PULLS 5.</text>
+<text x="12" y="104">RETURN ALONE BURNS NOTHING.</text>
+<text x="12" y="120">PRESS RETURN TO START.</text>
+<text x="12" y="136">TIME IS 0. ALTITUDE IS 500. SPEED IS -50. FUEL IS 60. YOUR BURN?</text>
+<text x="12" y="152">0</text>
+<text x="12" y="168">TIME IS 1. ALTITUDE IS 447.5. SPEED IS -55. FUEL IS 60. YOUR BURN?</text>
+<text x="12" y="184">0</text>
+<text x="12" y="200">TIME IS 2. ALTITUDE IS 390. SPEED IS -60. FUEL IS 60. YOUR BURN?</text>
+<text x="12" y="216">0</text>
+<text x="12" y="232">TIME IS 3. ALTITUDE IS 327.5. SPEED IS -65. FUEL IS 60. YOUR BURN?</text>
+<text x="12" y="248">3</text>
+<text x="12" y="264">TIME IS 4. ALTITUDE IS 263. SPEED IS -64. FUEL IS 57. YOUR BURN?</text>
+<text x="12" y="280">6</text>
+<text x="12" y="296">TIME IS 5. ALTITUDE IS 202.5. SPEED IS -57. FUEL IS 51. YOUR BURN?</text>
+<text x="12" y="312">7</text>
+<text x="12" y="328">TIME IS 6. ALTITUDE IS 150. SPEED IS -48. FUEL IS 44. YOUR BURN?</text>
+<text x="12" y="344">6</text>
+<text x="12" y="360">TIME IS 7. ALTITUDE IS 105.5. SPEED IS -41. FUEL IS 38. YOUR BURN?</text>
+<text x="12" y="376">6</text>
+<text x="12" y="392">TIME IS 8. ALTITUDE IS 68. SPEED IS -34. FUEL IS 32. YOUR BURN?</text>
+<text x="12" y="408">7</text>
+<text x="12" y="424">TIME IS 9. ALTITUDE IS 38.5. SPEED IS -25. FUEL IS 25. YOUR BURN?</text>
+<text x="12" y="440">7</text>
+<text x="12" y="456">TIME IS 10. ALTITUDE IS 18. SPEED IS -16. FUEL IS 18. YOUR BURN?</text>
+<text x="12" y="472">6</text>
+<text x="12" y="488">TIME IS 11. ALTITUDE IS 5.5. SPEED IS -9. FUEL IS 12. YOUR BURN?</text>
+<text x="12" y="504">6</text>
+<text x="12" y="520">CONTACT AT 2 FEET A SECOND, WITH 6 UNITS LEFT.</text>
+<text x="12" y="536">PERFECT LANDING.</text>
+<text x="12" y="552">RETURN TO FLY AGAIN.</text>
+</g>
+</svg>

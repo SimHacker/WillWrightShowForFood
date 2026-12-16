@@ -440,6 +440,10 @@
 				live={running}
 				take={async () => apple.snapshot()}
 				put={(files) => apple.restore(files)}
+				picture={async () => {
+					const png = await apple.picture();
+					return png ? ['PICTURE.png', png] : null;
+				}}
 				unit="cycles"
 			/>
 			<p class="off">

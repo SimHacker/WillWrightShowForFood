@@ -2,7 +2,8 @@ import type { ByteStore } from "../plugins/titan-files.js";
 import { MemoryStore } from "./store.js";
 
 /** One saved moment, as SNAPSHOT.yml names it. `time` is milliseconds. `entry` is the catalog
- * entry it was saved from, when the page that saved it said. */
+ * entry it was saved from, when the page that saved it said. `picture` is a data: URL of its
+ * PICTURE.svg or PICTURE.png, what its console or screen showed when it was saved. */
 export type SnapshotInfo = {
 	slug: string;
 	name: string;
@@ -10,6 +11,7 @@ export type SnapshotInfo = {
 	time: number;
 	cycles: number;
 	entry?: string;
+	picture?: string;
 };
 
 /** Where a shelf keeps snapshot directories. The page and the tests share this. */

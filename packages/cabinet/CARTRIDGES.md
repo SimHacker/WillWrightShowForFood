@@ -605,7 +605,36 @@ folders:
     snapshot (`runs.snapshot`), ready to use. A system with both is two entries with one title,
     "🥾 SPARCstation SunOS 4.1.4 NeWS Workstation" and "📸 SPARCstation SunOS 4.1.4 NeWS
     Workstation". A screen reader hears "boots from power on" or "resumes a snapshot" after the
-    title instead of the glyph's name.
+    title instead of the glyph's name. A snapshot saved in the browser is listed under its entry
+    with 📸 too.
+  - **Each entry has a picture of itself, and the cartridge says how to make it again.**
+    `picture:` is the thumbnail in the tree and the picture on the entry's card; a machine's
+    defaults give its panel or nameplate until an entry has its own. `shot:` is how it is made,
+    so it can be made again whenever the program, the snapshot or the emulator changes:
+    - `from`: what is pictured. `paper` is the console's last lines as text (ITS, TOPS-10, the
+      PDP-7's teletype programs such as HILO and LANDER); `340` is the Type 340's last frame
+      (DUEL, SYMELEC); `screen` is the framebuffer (the SPARCstation, whose snapshot recipes
+      already save it).
+    - `steps`: input that brings the program to a moment that looks like itself, run after the
+      snapshot loads, or after the boot when there is none: `type` (text; `\r` is Return, `\e`
+      Altmode, `^X` Control-X), `wait` (text the console prints), `run` (seconds of machine
+      time). Zork opens the mailbox and reads the leaflet; MACSYMA integrates; HILO halves its
+      way to the secret, which the headless machine picks the same every time; LANDER flies
+      the tracking pilot's burns to a perfect landing. The steps run on a copy, so the
+      snapshot stays as it was made.
+    - `rows` and `cols`: how much of the paper is pictured, its last lines.
+
+    `scripts/catalog-pictures.mjs [id...]` replays each entry's `shot` headless (paper so far:
+    ITS from its snapshot, and the PDP-7's HILO and LANDER booted fresh), writes
+    `apps/ties/static/pictures/shots/<id>.svg`, and sets the entry's `picture:` to it with
+    `?` and the first eight hex digits of its SHA-1, leaving the YAML's comments alone. Paper
+    and 340 pictures are SVG: the paper's lines (`src/save/picture.ts` `paperSvg`) in a
+    monospaced face on its color, as wide as the longest line and then made 4:3, and the 340's
+    segments as `media.ts` `toSvg` draws them. A snapshot saved in the browser gets its picture
+    the moment it is saved: the machine's page draws what its console or screen shows into
+    `PICTURE.svg` or `PICTURE.png` in the snapshot's directory, the name `sparc-snap.mjs`
+    already gives a SPARCstation snapshot's main screen, and the tree and the snapshots panel
+    show it.
   - **The tags say all of it and more**, for search and the trees by facet: the machine always,
     the system even where the title leaves it out, and the year, the authors, the publisher and
     the language.

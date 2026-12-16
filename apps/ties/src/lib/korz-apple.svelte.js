@@ -1038,6 +1038,13 @@ class KorzApple {
 		return this.#disk?.image(/** @type {1 | 2} */ (drive + 1)) ?? null;
 	}
 
+	/** The screen as a PNG, a snapshot's PICTURE.png (CARTRIDGES.md §7a). @returns {Promise<Uint8Array>} */
+	async picture() {
+		const canvas = new OffscreenCanvas(FRAME_WIDTH, FRAME_HEIGHT);
+		canvas.getContext('2d')?.putImageData(new ImageData(this.#pixels.slice(), FRAME_WIDTH, FRAME_HEIGHT), 0, 0);
+		return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());
+	}
+
 	/** @param {HTMLCanvasElement} canvas @param {HTMLCanvasElement | null} [videxCanvas] */
 	attach(canvas, videxCanvas = null) {
 		const ctx = canvas.getContext('2d');

@@ -12,6 +12,7 @@
 	import { launchUrl } from '@wwsff/catalog';
 	import { dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 	import { disassemble10 } from '@wwsff/cabinet/ka10';
+	import { paperSvg } from '@wwsff/cabinet';
 	import AboutPanel from '../AboutPanel.svelte';
 	import WebPanel from '../WebPanel.svelte';
 	import { switchDrawing } from '../switch-drawing.js';
@@ -1054,6 +1055,7 @@
 			live={!!pdp10.stats}
 			take={() => pdp10.snapshot()}
 			put={(files) => pdp10.restore(files)}
+			picture={async () => ['PICTURE.svg', new TextEncoder().encode(paperSvg(pdp10.lines))]}
 		/>
 		<p class="note">
 			A snapshot loads into {snapOf === 'tape' ? 'the bare machine' : `${SYSTEM_NAMES[snapOf]} on the same packs`}, once it has started; any {snapOf === 'tape' ? 'tape entry' : `${SYSTEM_NAMES[snapOf]} entry`}
@@ -1132,7 +1134,7 @@
 					voice={pdp10.voice}
 					rings={false}
 					wrap={false}
-					rows={22.4}
+					rows={36}
 					heightKey={HEIGHT_KEY}
 					strayKeys
 				/>

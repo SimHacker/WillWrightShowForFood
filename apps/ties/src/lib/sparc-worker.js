@@ -544,6 +544,24 @@ const mouse = new SunMouse();
  */
 const views = [];
 
+/**
+ * The first screen with a view as a PNG a third its size, a snapshot's PICTURE.png (CARTRIDGES.md
+ * §7a); null when no screen is shown.
+ * @returns {Promise<Uint8Array | null>}
+ */
+async function screenPicture() {
+	const shown = views.find((v) => !!v);
+	if (!shown) return null;
+	const full = new OffscreenCanvas(WIDTH, HEIGHT);
+	full.getContext('2d')?.putImageData(shown.image, 0, 0);
+	const small = new OffscreenCanvas(WIDTH / 3, HEIGHT / 3);
+	const ctx = small.getContext('2d');
+	if (!ctx) return null;
+	ctx.imageSmoothingQuality = 'high';
+	ctx.drawImage(full, 0, 0, small.width, small.height);
+	return new Uint8Array(await (await small.convertToBlob({ type: 'image/png' })).arrayBuffer());
+}
+
 /** @param {number} slot @param {number} id @param {OffscreenCanvas} canvas */
 function view(slot, id, canvas) {
 	const ctx = canvas.getContext('2d');
@@ -984,7 +1002,9 @@ onmessage = (e) => {
 			return;
 		case 'snapshot':
 			if (!m) return;
-			saveSun4cZip(m, 'sparc', diskShas).then((bytes) => post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles }));
+			Promise.all([saveSun4cZip(m, 'sparc', diskShas), screenPicture().catch(() => null)]).then(([bytes, picture]) =>
+				post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles, ...(picture ? { picture } : {}) })
+			);
 			return;
 		case 'restore':
 			if (!m) return;

@@ -5,55 +5,80 @@
 # halts). `runs.program` is an id in apps/ties/src/lib/its-programs.js.
 # README.md says where the tapes and packs come from and where the packs are served.
 defaults:
-  picture: /pictures/ka10-panel.jpg  # the KA10's console, until an entry has a picture of its own
+  picture: /pictures/ka10-panel.jpg # the KA10's console, until an entry has a picture of its own
   tags: { machine: pdp10 }
   runs: { machine: pdp10, boot: its }
   inputs:
     login: { type: string, default: guest, title: Login Name }
+folders:
+  - path: systems/tops-10
+    title: PDP-10 TOPS-10
+    description: "DEC's TOPS-10 6.03 on a KA10 PDP-10, from its own packs: the page boots it and logs in as [100,100]. Its monitor at the dot, and MUD, which ran on it at Essex."
 entries:
   - id: its
     title: PDP-10 ITS
     path: systems/its
     order: 1
     description: "MIT's Incompatible Timesharing System on a KA10 PDP-10, from the PDP-10/its project's packs: logged in, at DDT's star prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS."
+    picture: /pictures/shots/its.svg?0fc15ef4
     tags: { system: its, by: mit }
     runs: { program: ddt, snapshot: snaps/its.zip }
+    shot: { from: paper, steps: [{ start: true }, { type: ":peek\r" }, { wait: "Null time" }, { run: 1 }] }
   - id: macsyma
     title: PDP-10 ITS MACSYMA
     path: languages/macsyma
     description: "Project MAC's symbolic algebra system, release 1001, on ITS on a KA10 PDP-10: differentiate, factor, integrate. A snapshot loads it in an instant, logged in as GUEST at its (C1) prompt; another login boots ITS and types :macsym."
+    picture: /pictures/shots/macsyma.svg?9bdc9f9c
     tags: { system: its, by: mit }
     runs: { program: macsyma, snapshot: snaps/macsyma.zip }
+    shot: { from: paper, steps: [{ start: true }, { type: "diff(x^3,x);\r" }, { wait: "(C2)" }, { type: "expand((x+1)^5);\r" }, { wait: "(C3)" }, { type: "integrate(1/(1+x^2),x);\r" }, { wait: "(C4)" }] }
   - id: zork
     title: PDP-10 ITS Zork
     path: games/zork
     description: "Zork as MIT's Dynamic Modelling group wrote it in MDL from 1977, the whole game that Infocom later cut into Zork I, II and III, on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and standing West of House; another login boots ITS and types :zork."
+    picture: /pictures/shots/zork.svg?c69ba4eb
     tags: { system: its, by: mit }
     runs: { program: zork, snapshot: snaps/zork.zip }
+    shot: { from: paper, steps: [{ type: "\r" }, { run: 2 }, { start: true }, { type: "look\r" }, { wait: "mailbox" }, { type: "open mailbox\r" }, { wait: "leaflet" }, { type: "read leaflet\r" }, { wait: "contained within" }] }
   - id: adventure
     title: PDP-10 ITS Adventure
     path: games/adventure
     description: "Adventure, the Colossal Cave that Will Crowther wrote at BBN and Don Woods finished at Stanford, on ITS on a KA10 PDP-10: the game Zork and MUD grew out of. A snapshot loads it in an instant, logged in as GUEST and standing at the end of a road; another login boots ITS and types :adventure."
+    picture: /pictures/shots/adventure.svg?974f50a1
     tags: { system: its, by: crowther-woods }
     runs: { program: adventure, snapshot: snaps/adventure.zip }
+    shot: { from: paper, steps: [{ start: true }, { type: "IN\r" }, { wait: "BUILDING" }, { type: "TAKE LAMP\r" }, { wait: "OK" }] }
   - id: mud
     title: PDP-10 TOPS-10 MUD
     path: games/mud
+    also: [systems/tops-10]
     description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     tags: { system: tops-10, by: [essex, roy-trubshaw, richard-bartle] }
     runs: { boot: tops10, program: mud }
+  - id: tops-10
+    title: PDP-10 TOPS-10 Monitor
+    name: Monitor
+    path: systems/tops-10/monitor
+    order: 1
+    description: "DEC's TOPS-10 6.03 on a KA10 PDP-10 at its monitor's dot prompt: the page boots TOPS-10 from its packs and logs in as [100,100], MUD's account. DIR lists MUD's files; R runs a program from SYS:."
+    tags: { system: tops-10, by: dec }
+    runs: { boot: tops10, program: monitor }
   - id: maclisp
     title: PDP-10 ITS MacLisp
     path: languages/maclisp
     description: "MIT's Lisp, the one MACSYMA is written in, at its star prompt on ITS on a KA10 PDP-10. A snapshot loads it in an instant, logged in as GUEST and counting in decimal; another login boots ITS and types :lisp."
+    picture: /pictures/shots/maclisp.svg?f52a43e5
     tags: { system: its, by: mit }
     runs: { program: lisp, snapshot: snaps/maclisp.zip }
+    shot: { from: paper, steps: [{ start: true }, { type: "(defun fact (n) (cond ((zerop n) 1) (t (times n (fact (sub1 n))))))\r" }, { wait: "FACT" }, { type: "(fact 30)\r" }, { wait: "2652528598" }] }
   - id: logo
     title: PDP-10 ITS Logo
     path: languages/logo
     description: "CLOGO, the MIT AI Lab's Logo, on ITS on a KA10 PDP-10, at its question-mark prompt. A snapshot loads it in an instant, logged in as GUEST; another login boots ITS and types :clogo."
+    picture: /pictures/shots/logo.svg?612d78f1
     tags: { system: its, by: mit }
     runs: { program: logo, snapshot: snaps/logo.zip }
+    shot: { from: paper, steps: [{ start: true }, { type: "MAKE \"X\" 7\r" }, { run: 1 }, { type: "PRINT PRODUCT :X :X\r" }, { wait: "49" }] }
   - id: hhtest
     title: PDP-10 HHTEST
     path: diagnostics/hhtest

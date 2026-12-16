@@ -50,7 +50,10 @@
 		ST340_VEDGE,
 		SnapshotLibrary,
 		ByteShelf,
-		openOpfsShelf
+		openOpfsShelf,
+		saveCabinet,
+		toSvg,
+		paperSvg
 	} from '@wwsff/cabinet';
 	import { changedNodes, implant, ringPhrase, ringStats, rspScene, sayPhrase } from '@wwsff/pixie';
 	import { PROGRAMS, DEFAULT_PROGRAM } from './cabinet-programs.js';
@@ -1637,7 +1640,8 @@
 	// CR over a line all print the way the machine drove them. The keyboard sends upper case
 	// with the eighth bit set, as a KSR-33 does; Return is CR, Backspace and Delete are RUBOUT.
 	const TTY_FONT_KEY = 'cabinet-tty-font';
-	const TTY_HEIGHT_KEY = 'cabinet-tty-height';
+	// The teletype alone is the whole show for a program without a display, so its height is kept apart.
+	const ttyHeightKey = $derived(program.display === false ? 'cabinet-paper-height' : 'cabinet-tty-height');
 	const TTY_FONTS = { xs: 0.55, s: 0.65, m: 0.8, l: 1, xl: 1.3 };
 	let tty = null;
 	const ksr = new Ksr33();
@@ -1676,7 +1680,10 @@
 	// light odometer and load averages included: packages/cabinet/LIGHT-ODOMETER.md.
 	let ttyCfg = $state(untrack(() => ttyConfigFor(programById(programId))));
 	let ttyFont = $state(untrack(() => globalThis.localStorage?.getItem(TTY_FONT_KEY) || 'm'));
-	let ttyHeight = $state(untrack(() => Number(globalThis.localStorage?.getItem(TTY_HEIGHT_KEY)) || null));
+	let ttyHeight = $derived.by(() => {
+		const n = Number(globalThis.localStorage?.getItem(ttyHeightKey));
+		return n >= 60 ? n : null;
+	});
 	let ttyCols = $state(0);
 	const ttyLocal = $derived(ttyCfg.duplex === 'half');
 	// The driver's settings are the teletype's discipline: duplex is the local copy, input the
@@ -3088,6 +3095,13 @@
 		snapNote = '';
 	}
 
+	/** What the 340 shows, or else the teletype's paper, as a snapshot's PICTURE.svg (CARTRIDGES.md §7a). */
+	function snapPicture() {
+		const segs = t340?.lastFrame?.segments ?? [];
+		if (segs.some((s) => s.intensify)) return toSvg(segs, { size: 512 });
+		return ksr.paper.text ? paperSvg(ksr.paper.lines) : null;
+	}
+
 	async function onSnapSave() {
 		if (demoDriving) {
 			snapNote = 'Pause the demo first.';
@@ -3096,7 +3110,20 @@
 		if (status !== 'live' || !box) return;
 		paused = true;
 		try {
-			const info = await (await shelf()).create(box, { name: snapName || program?.label || 'snapshot', cartridge: programId });
+			const cab = box;
+			const pic = snapPicture();
+			/** @type {import('@wwsff/cabinet').Snapshottable} */
+			const saving = pic
+				? {
+						cycles: cab.cycles,
+						saveSnapshot: (store, id) => {
+							saveCabinet(store, cab, id);
+							store.put('PICTURE.svg', pic);
+						},
+						loadSnapshot() {}
+					}
+				: cab;
+			const info = await (await shelf()).create(saving, { name: snapName || program?.label || 'snapshot', cartridge: programId });
 			snapSel = info.slug;
 			snapName = info.name;
 			snapNote = `Saved ${info.name}.`;
@@ -4092,12 +4119,12 @@
 						bind:height={ttyHeight}
 						tty={ksr}
 						label="Teletype"
-						look="teletype"
-						rows={9.6}
+						look="paper"
+						rows={program.display === false ? 50 : 9.6}
 						font={TTY_FONTS[ttyFont]}
 						wrap={ttyCfg.wrap}
 						extra={ttyExtra}
-						heightKey={TTY_HEIGHT_KEY}
+						heightKey={ttyHeightKey}
 						speaks={false}
 						rings={false}
 						settings={false}

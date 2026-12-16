@@ -1,6 +1,7 @@
 import { parse } from "yaml";
 import { Cabinet } from "../cabinet.js";
 import { loadCabinet, saveCabinet } from "./cabinet.js";
+import { PICTURE_FILES } from "./picture.js";
 import { type SnapshotInfo, type SnapshotShelf } from "./shelf.js";
 import { MemoryStore } from "./store.js";
 import { toYaml } from "./yaml.js";
@@ -134,6 +135,7 @@ function readInfo(store: MemoryStore, slug: string): SnapshotInfo {
 		entry?: string;
 	};
 	if (doc?.format !== "snapshot") throw new Error("not a snapshot");
+	const picture = pictureOf(store);
 	return {
 		slug: String(doc.slug || slug),
 		name: String(doc.name || doc.id || slug),
@@ -141,7 +143,19 @@ function readInfo(store: MemoryStore, slug: string): SnapshotInfo {
 		time: typeof doc.time === "number" ? doc.time : 0,
 		cycles: typeof doc.cycles === "number" ? doc.cycles : 0,
 		...(doc.entry ? { entry: String(doc.entry) } : {}),
+		...(picture ? { picture } : {}),
 	};
+}
+
+function pictureOf(store: MemoryStore): string | undefined {
+	for (const [file, type] of Object.entries(PICTURE_FILES)) {
+		const bytes = store.get(file);
+		if (!bytes) continue;
+		let text = "";
+		for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+		return `data:${type};base64,${btoa(text)}`;
+	}
+	return undefined;
 }
 
 function stamp(store: MemoryStore, info: SnapshotInfo): void {

@@ -396,6 +396,11 @@ class AppleEngine {
 		return korzApple.snapshot();
 	}
 
+	/** The screen as a PNG, for a snapshot's picture; null on microM8. */
+	async picture() {
+		return this.id === 'microm8' ? null : korzApple.picture();
+	}
+
 	/** @param {Map<string, Uint8Array>} files */
 	restore(files) {
 		if (this.id === 'microm8') throw new Error('microM8 has no snapshots; pick a Korz level in the emulator menu.');

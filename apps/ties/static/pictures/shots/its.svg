@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 649 487" width="649" height="487">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">:peek</text>
+<text x="12" y="56">KA ITS 1652  Peek 632   12/15/2026 05:01:14  Up time = 14</text>
+<text x="12" y="72">Memory: Free=517   Runnable Total=191 Out=96   Users: High=13 Runnable=4</text>
+<text x="12" y="88">Index Uname Jname Sname     Status   TTY    Core Out %Time    Time PIs</text>
+<text x="12" y="104">  0 SYS    SYS    SYS        HANG    ?        74   0  27%          5</text>
+<text x="12" y="120">  1 CORE   JOB    CORE       UUO     ?         0   0   4%          1</text>
+<text x="12" y="136">  2 ___002 DEMSTR ___002     SLEEP   ?         1   0   0%</text>
+<text x="12" y="152">  3 GUEST  HACTRN      0     HANG    &gt;        30   9   7%          1</text>
+<text x="12" y="168">  4  GUEST  PEEK        0    +TTYBO  T0       11   3   6%</text>
+<text x="12" y="184">  6 TARAKA CNAVRL CNAVRL     EVAL    ?        27  15   2%</text>
+<text x="12" y="200">  7 TARAKA PAPSAV PAPSAV     EVAL    ?         1   0   0%</text>
+<text x="12" y="216"> 10 TARAKA NAMDRG NAMDRG     EVAL    ?        26   0  11%          2</text>
+<text x="12" y="232"> 11 PFTHMG DRAGON PFTHMG     +EVAL   ?         6   0  37%          3</text>
+<text x="12" y="248">Fair Share 35%     Totals:                   176      94%         14</text>
+<text x="12" y="264">Logout time = 3       Lost 1%  Idle 1%  Null time =</text>
+</g>
+</svg>

@@ -3,7 +3,9 @@ import test from "node:test";
 import { Cabinet } from "../cabinet.js";
 import type { ByteStore } from "../plugins/titan-files.js";
 import { Pdp7, pdp7 } from "../plugins/pdp7.js";
+import { saveCabinet } from "./cabinet.js";
 import { SnapshotLibrary } from "./library.js";
+import { paperSvg } from "./picture.js";
 import { ByteShelf, DirectoryShelf, type DirHandle, type FileHandle, MemoryShelf } from "./shelf.js";
 import { MemoryStore } from "./store.js";
 import { packZip, unpackZip } from "./zip.js";
@@ -178,4 +180,26 @@ test("snapshots: a deflated zip and a wrapping folder both load", async () => {
 		await lib.load(imported.slug, box);
 		assert.equal(box.cpu.read(3), 0o77);
 	}
+});
+
+test("a snapshot's PICTURE.svg comes back in its info as a data: URL", async () => {
+	const { box } = machine(0o123);
+	const lib = new SnapshotLibrary(new MemoryShelf());
+	const svg = paperSvg(["(C1) diff(x^3,x);", "(D1) 3 X"]);
+	const pictured = {
+		cycles: box.cycles,
+		saveSnapshot: (store: MemoryStore, id: string) => {
+			saveCabinet(store, box, id);
+			store.put("PICTURE.svg", svg);
+		},
+		loadSnapshot() {},
+	};
+	const info = await lib.create(pictured, { name: "macsyma", cartridge: "pdp10-its" });
+	assert.equal(info.picture, undefined);
+	const picture = (await lib.list())[0]?.picture ?? "";
+	assert.ok(picture.startsWith("data:image/svg+xml;base64,"));
+	const bytes = Uint8Array.from(atob(picture.split(",")[1] ?? ""), (c) => c.charCodeAt(0));
+	assert.equal(new TextDecoder().decode(bytes), svg);
+	const plain = await lib.create(box, { name: "bare", cartridge: "pdp10-its" });
+	assert.equal((await lib.info(plain.slug)).picture, undefined);
 });

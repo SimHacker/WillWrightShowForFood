@@ -8,10 +8,18 @@
 	/**
 	 * @typedef {{ cycles: number, files: [string, Uint8Array][] }} Taken
 	 * suggest: the name a save takes when the box is empty; label otherwise. entry: the catalog
-	 * entry a save is listed under in the tree.
-	 * @type {{ cartridge: string, label: string, suggest?: string, entry?: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, unit?: string }}
+	 * entry a save is listed under in the tree. picture: what the console or screen shows now, as
+	 * PICTURE.svg or PICTURE.png, saved with the snapshot for the tree to show.
+	 * @type {{ cartridge: string, label: string, suggest?: string, entry?: string, live: boolean, take: () => Promise<Taken>, put: (files: Map<string, Uint8Array>) => Promise<void>, picture?: () => Promise<[string, Uint8Array] | null>, unit?: string }}
 	 */
-	let { cartridge, label, suggest = '', entry = '', live, take, put, unit = 'instructions' } = $props();
+	let { cartridge, label, suggest = '', entry = '', live, take, put, picture, unit = 'instructions' } = $props();
+
+	/** The machine's snapshot directory, and its picture when it can draw one. */
+	async function taken() {
+		const got = await take();
+		const pic = await picture?.().catch(() => null);
+		return pic ? { cycles: got.cycles, files: [...got.files.filter(([path]) => !path.startsWith('PICTURE.')), pic] } : got;
+	}
 
 	/** @type {import('@wwsff/cabinet').SnapshotInfo[]} */
 	let rows = $state([]);
@@ -70,7 +78,7 @@
 
 	/** The machine now, a new snapshot on the shelf, selected. */
 	async function shelve() {
-		const info = await (await lib()).create(handed(await take()), { name: name || suggest || label, cartridge, entry });
+		const info = await (await lib()).create(handed(await taken()), { name: name || suggest || label, cartridge, entry });
 		sel = info.slug;
 		name = info.name;
 		return info;
@@ -98,7 +106,7 @@
 
 	const replace = () =>
 		run('Saving…', async () => {
-			const info = await (await lib()).replace(sel, handed(await take()));
+			const info = await (await lib()).replace(sel, handed(await taken()));
 			return `Replaced ${info.name}.`;
 		});
 
@@ -174,6 +182,7 @@
 		{#each rows as row (row.slug)}
 			<li>
 				<button type="button" class={['snap', { on: sel === row.slug }]} aria-pressed={sel === row.slug} onclick={() => pick(row)}>
+					{#if row.picture}<img class="picture" src={row.picture} alt="" />{/if}
 					<span class="title">{row.name}</span>
 					<span class="meta">{row.slug} · {when(row.time)} · {row.cycles.toLocaleString()} {unit}</span>
 				</button>
@@ -228,6 +237,14 @@
 	}
 	.title {
 		font-weight: bold;
+	}
+	.picture {
+		align-self: center;
+		width: 3.2em;
+		height: 2.4em;
+		object-fit: cover;
+		object-position: left top;
+		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 	}
 	.meta {
 		opacity: 0.7;

@@ -157,3 +157,4 @@ export { SnapshotLibrary, type Snapshottable, slugify } from "./save/library.js"
 export { ByteShelf, DirectoryShelf, MemoryShelf, openOpfsShelf } from "./save/shelf.js";
 export type { DirHandle, FileHandle, SnapshotInfo, SnapshotShelf } from "./save/shelf.js";
 export { packZip, unpackZip } from "./save/zip.js";
+export { paperSvg, PICTURE_FILES } from "./save/picture.js";

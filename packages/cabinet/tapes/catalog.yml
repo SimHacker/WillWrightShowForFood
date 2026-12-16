@@ -39,15 +39,64 @@ entries:
     title: PDP-7 HILO
     path: games/hilo
     description: "A number guessing game on the PDP-7's teletype, written for this cabinet in 2026."
+    picture: /pictures/shots/hilo.svg?268c8c9d
     tags: { year: 2026 }
     runs: { program: hilo }
+    shot:
+      from: paper
+      steps:
+        - type: "\r"
+        - wait: "GUESS?"
+        - type: "49\r"
+        - wait: "GUESS?"
+        - type: "24\r"
+        - wait: "GUESS?"
+        - type: "36\r"
+        - wait: "GUESS?"
+        - type: "42\r"
+        - wait: "GUESS?"
+        - type: "45\r"
+        - wait: "GUESS?"
+        - type: "47\r"
+        - wait: "PLAY AGAIN"
     was: [hilo]
   - id: lander
     title: PDP-7 LANDER
     path: games/lander
     description: "A lunar landing game on the PDP-7's teletype: type the fuel to burn each second. Written for this cabinet in 2026."
+    picture: /pictures/shots/lander.svg?521e19f2
     tags: { year: 2026 }
     runs: { program: lander }
+    shot:
+      from: paper
+      cols: 80
+      steps:
+        - type: "\r"
+        - wait: "BURN?"
+        - type: "0\r"
+        - wait: "BURN?"
+        - type: "0\r"
+        - wait: "BURN?"
+        - type: "0\r"
+        - wait: "BURN?"
+        - type: "3\r"
+        - wait: "BURN?"
+        - type: "6\r"
+        - wait: "BURN?"
+        - type: "7\r"
+        - wait: "BURN?"
+        - type: "6\r"
+        - wait: "BURN?"
+        - type: "6\r"
+        - wait: "BURN?"
+        - type: "7\r"
+        - wait: "BURN?"
+        - type: "7\r"
+        - wait: "BURN?"
+        - type: "6\r"
+        - wait: "BURN?"
+        - type: "6\r"
+        - wait: "LANDING."
     was: [lander]
   - id: forth
     title: PDP-7 Forth + Turtle

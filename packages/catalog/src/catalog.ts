@@ -17,6 +17,9 @@
  *   intro    a sentence or two above the screen, read before anything else: what to do first
  *   picture  an image of it, by URL: a snapshot's main screen, or for a machine that boots with
  *            nothing on its screen yet, its logo or front panel (a catalog file's `defaults`)
+ *   shot     how its picture is made again: what is pictured and the input that gets there
+ *            (packages/cabinet/CARTRIDGES.md §7a). Read by scripts/catalog-pictures.mjs, not kept
+ *            in the entry
  *   tags     facets, each a list of values: { machine: [apple2], year: ["1985"] }
  *   mixins   what a URL may add to the entry at run time (names, or a prefix ending in *)
  *   inputs   the values a URL may set, each with a type, a value path and a default

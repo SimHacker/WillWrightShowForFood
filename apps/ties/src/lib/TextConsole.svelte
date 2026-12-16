@@ -17,7 +17,7 @@
 	 * without keys (`ontext`, dictation the number games wait on); controls for the bar
 	 * (`tools`); its own settings (`settings` false); the height, when its own grip sizes other
 	 * views too (`height`, `grip` false), and `extra` when the page grows it to fit the window;
-	 * the type size (`font`, in rem). `look` is paper, teletype or glass.
+	 * the type size (`font`, in rem). `look` is paper or glass.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
 	import { asset } from '$app/paths';
@@ -33,7 +33,7 @@
 	 *   voiceKey?: string,
 	 *   monitor?: boolean,
 	 *   rows?: number,
-	 *   look?: 'glass' | 'paper' | 'teletype',
+	 *   look?: 'glass' | 'paper',
 	 *   voice?: import('./tty-voice.svelte.js').TtyVoice,
 	 *   speaks?: boolean,
 	 *   rings?: boolean,
@@ -659,7 +659,7 @@
 		width: 100%;
 		cursor: text;
 	}
-	/* A teletype's paper: black on cream, as the PDP-10's prints. */
+	/* A teletype's paper: black on cream. */
 	.look-paper .paper {
 		background: #f4f0e2;
 		color: #222;
@@ -667,18 +667,6 @@
 		border-radius: 4px;
 		padding: 0.5em 0.7em;
 		font: 0.85rem/1.25 ui-monospace, 'SF Mono', Menlo, monospace;
-	}
-	/* The PDP-7's: pale ink on dark, at the size its settings pick. */
-	.look-teletype .paper {
-		background: #0c0c08;
-		color: #e8e0c0;
-		border-color: #333;
-		padding: 0.2rem 0.4rem;
-		font-size: 0.8rem;
-		line-height: 1.3;
-	}
-	.look-teletype .live input:focus-visible {
-		outline: 1px dotted #9fe8a0;
 	}
 	.look-paper .live input:focus-visible {
 		outline: none;

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 402" width="536" height="402">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">IN</text>
+<text x="12" y="40">YOU ARE INSIDE A BUILDING, A WELL HOUSE FOR A LARGE SPRING.</text>
+<text x="12" y="88">THERE ARE SOME KEYS ON THE GROUND HERE.</text>
+<text x="12" y="136">THERE IS A SHINY BRASS LAMP NEARBY.</text>
+<text x="12" y="184">THERE IS FOOD HERE.</text>
+<text x="12" y="232">THERE IS A BOTTLE OF WATER HERE.</text>
+<text x="12" y="280">TAKE LAMP</text>
+<text x="12" y="296">OK</text>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 408" width="544" height="408">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">diff(x^3,x);</text>
+<text x="12" y="56">                                        2</text>
+<text x="12" y="72">(D1)                                 3 X</text>
+<text x="12" y="104">(C2) expand((x+1)^5);</text>
+<text x="12" y="136">                      5      4       3       2</text>
+<text x="12" y="152">(D2)                 X  + 5 X  + 10 X  + 10 X  + 5 X + 1</text>
+<text x="12" y="184">(C3) integrate(1/(1+x^2),x);</text>
+<text x="12" y="232">SIN FASL DSK MACSYM being loaded</text>
+<text x="12" y="248">Loading done</text>
+<text x="12" y="280">SININT FASL DSK MACSYM being loaded</text>
+<text x="12" y="296">Loading done</text>
+<text x="12" y="328">SCHATC FASL DSK MACSYM being loaded</text>
+<text x="12" y="344">Loading done</text>
+<text x="12" y="360">(D3)                               ATAN(X)</text>
+<text x="12" y="392">(C4)</text>
+</g>
+</svg>

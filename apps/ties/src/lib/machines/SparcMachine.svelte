@@ -538,7 +538,8 @@
 
 	/**
 	 * The machine as it is, for the snapshots shelf: the files of the worker's zip, SNAPSHOT.yml
-	 * and all, so a shelf's zip is a snapshot the catalog and sparc-prom.mjs --load take as it is.
+	 * and all, so a shelf's zip is a snapshot the catalog and sparc-prom.mjs --load take as it is,
+	 * and PICTURE.png, the screen shown, as sparc-snap.mjs puts it in a recipe's snapshot.
 	 * @returns {Promise<{ cycles: number, files: [string, Uint8Array][] }>}
 	 */
 	function takeSnap() {
@@ -552,7 +553,10 @@
 			}, 30000);
 			snapWait = (msg) => {
 				clearTimeout(timer);
-				unpackZip(msg.bytes).then((store) => resolve({ cycles: msg.cycles, files: [...store.files] }), reject);
+				unpackZip(msg.bytes).then((store) => {
+					if (msg.picture) store.put('PICTURE.png', msg.picture);
+					resolve({ cycles: msg.cycles, files: [...store.files] });
+				}, reject);
 			};
 			send({ type: 'snapshot', id });
 		});
