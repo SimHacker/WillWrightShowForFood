@@ -1,13 +1,17 @@
 recipe: probe-simcity-console-dev
 about: >
-  SimCity's console on ttyb (simcitynet.tcl, PAGE-AND-GUEST.md), with simcitynet.tcl as it is in
-  the repo: the router serves news-workstation/, the Talk line fetches it and sources it into
-  the running SimCity, and then lines on ttyb ask SimCity things on both channels, the console a
-  person types on (c) and the page's own interface (u), and the answers are waited for on ttyb.
+  SimCity's console on its connection to Titan (simcitynet.tcl, VIRTUAL-NETWORK.md, "SimCity
+  without serial lines"), with simcitynet.tcl as it is in the repo: Titan fetches it onto the
+  machine by rsh, the Talk line sources it into the running SimCity, which dials Titan's 7777,
+  and then lines ask SimCity things on both channels, the console a person types on (c) and the
+  page's own interface (u).
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 serve: ../../news-workstation
 steps:
+  - wait: 2
+  - event: [titan, rsh, "/usr/local/bin/fetch simcitynet.tcl /tmp/scn.tcl; grep -s titan /etc/hosts || echo '192.168.60.1 titan' >> /etc/hosts"]
+  - wait: { console: "rsh status", port: titan, within: 300 }
   - home
   - home
   - click: { at: [300, 234], screen: 2 }
@@ -16,29 +20,26 @@ steps:
   - click: { at: [300, 234], screen: 2 }
     note: again, as the first motion after a resume can be lost
   - wait: 2
-  - type: "exec sh -c {/usr/local/bin/fetch simcitynet.tcl /tmp/scn.tcl}{Escape}"
-  - wait: 10
   - type: "source /tmp/scn.tcl{Escape}"
-    note: SCNListen opens ttyb, stops the older shell reading it, and listens
-  - wait: 10
-  - serial: { text: "c sim Version\n", port: b }
-  - wait: { console: "c. ok", port: b, within: 60 }
-  - serial: { text: "c proc twice {x} {\n", port: b }
-  - wait: { console: "c. more", port: b, within: 30 }
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 120 }
+  - serial: { text: "c sim Version\n", port: simcity }
+  - wait: { console: "c. ok", port: simcity, within: 60 }
+  - serial: { text: "c proc twice {x} {\n", port: simcity }
+  - wait: { console: "c. more", port: simcity, within: 30 }
     note: not a whole command yet
-  - serial: { text: "c   return [expr $x*2]\n", port: b }
-  - wait: { console: "c. more", port: b, within: 30 }
-  - serial: { text: "c }\n", port: b }
-  - wait: { console: "c. ok", port: b, within: 30 }
-  - serial: { text: "u 1 twice 21\n", port: b }
-  - wait: { console: "u 1 42", port: b, within: 30 }
+  - serial: { text: "c   return [expr $x*2]\n", port: simcity }
+  - wait: { console: "c. more", port: simcity, within: 30 }
+  - serial: { text: "c }\n", port: simcity }
+  - wait: { console: "c. ok", port: simcity, within: 30 }
+  - serial: { text: "u 1 twice 21\n", port: simcity }
+  - wait: { console: "u 1 42", port: simcity, within: 30 }
     note: the interface calls what the console defined
-  - wait: { console: "u. 1 ok", port: b, within: 30 }
-  - serial: { text: "u- 2 sim Fu\nu 2 nds\n", port: b }
+  - wait: { console: "u. 1 ok", port: simcity, within: 30 }
+  - serial: { text: "u- 2 sim Fu\nu 2 nds\n", port: simcity }
     note: a request in two parts
-  - wait: { console: "u. 2 ok", port: b, within: 30 }
-  - serial: { text: "u 3 no-such-command\n", port: b }
-  - wait: { console: "u. 3 error", port: b, within: 30 }
-  - serial: { text: "c info procs SCN*\n", port: b }
-  - wait: { console: "c. ok", port: b, within: 60 }
+  - wait: { console: "u. 2 ok", port: simcity, within: 30 }
+  - serial: { text: "u 3 no-such-command\n", port: simcity }
+  - wait: { console: "u. 3 error", port: simcity, within: 30 }
+  - serial: { text: "c info procs SCN*\n", port: simcity }
+  - wait: { console: "c. ok", port: simcity, within: 60 }
   - shot: console
