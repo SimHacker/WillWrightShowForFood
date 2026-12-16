@@ -49,11 +49,10 @@ guests:  # state 2026-12-15
   - who: [will-wright, don-hopkins]
     software: Multi Player SimCity for X11 (SimCityNet, 1993)
     machine: sparc
-    runs: true  # two players over WebRTC on one computer
-    missing: [room_server_deployed, turn, lockstep_micropolis]
+    runs: true  # two players over WebRTC; room server and TURN relay live on hyperties.org
+    missing: [lockstep_micropolis]
 
 shared_work:  # in order
-  - room_server_deployed   # built + tested, not deployed
   - webrtc_audio_video     # not built
   - machine_sharing        # host-and-views or lockstep, per machine
   - handing_over_control

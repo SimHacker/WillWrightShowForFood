@@ -118,12 +118,14 @@ and `rsh` across; two computers not yet.
   strangers.
 - **[have]** The room server makes TURN credentials per player that expire (coturn's
   `use-auth-secret`; `TURN_SECRET` and `TURN_URLS`, six hours by default) and hands them out in
-  the welcome. **[need]** Deploy coturn: the `turn` service in compose (a profile, so a plain
-  `up` leaves it alone) with
-  [`apps/rooms/deploy/turnserver.conf`](../apps/rooms/deploy/turnserver.conf), which denies
-  relaying to 10/8, 172.16/12, 192.168/16, 100.64/10, 127/8 and 169.254/16 (the VM's network
-  and the cloud metadata server) and caps bandwidth per person; `/data/secrets/rooms/turn.env`;
-  3478 and 49152–49407/udp open in ufw and the GCP firewall.
+  the welcome. **[have]** coturn, deployed 16 December 2026: the `turn` service in compose (a
+  profile, so a plain `up` leaves it alone; `docker compose --profile turn up -d turn` starts
+  it) with [`apps/rooms/deploy/turnserver.conf`](../apps/rooms/deploy/turnserver.conf), which
+  denies relaying to 10/8, 172.16/12, 192.168/16, 100.64/10, 127/8 and 169.254/16 (the VM's
+  network and the cloud metadata server) and caps bandwidth per person. The secret, the
+  external address and the URLs are in `/data/secrets/rooms/turn.env` (root, 600), read by both
+  coturn and the rooms container. 3478 (UDP and TCP) and 49152–49407/udp are open in ufw and in
+  the GCP rule `allow-turn`, which applies to instances tagged `turn-server`.
 - **[have]** The adapter's services at `.1` answer only what is listed and never route to the
   internet. **[need]** Keep it so: a guest that could reach the internet would be an open SunOS
   4 machine, sendmail and all, on our address.

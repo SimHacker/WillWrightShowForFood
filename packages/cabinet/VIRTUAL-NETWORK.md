@@ -690,8 +690,10 @@ makes a room impractical to find by trying names. With `TURN_SECRET` and `TURN_U
 the TURN relay to each welcome, with credentials made for that player that expire after six
 hours; coturn checks them with the same secret and keeps no list of users
 ([`deploy/turnserver.conf`](../../apps/rooms/deploy/turnserver.conf), the `turn` service in
-compose, not deployed yet). `relay=1` in a player's link connects that player only through the
-relay, so the others never see their address.
+compose, live on hyperties.org since 16 December 2026). `relay=1` in a player's link connects
+that player only through the relay, so the others never see their address. Two relay-only
+peers in one page, both relayed through it, open a data channel in about 270 ms with a 34 ms
+round trip from Amsterdam.
 
 **In the page**, a fleet is a browser's switch, the `SharedWorker` named by `?fleet=` (none by
 default), so one browser can be two players. The room is in the fragment, `#room=<name>`, and

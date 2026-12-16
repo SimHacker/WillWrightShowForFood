@@ -12,10 +12,10 @@ Music and speech start off; press DANCE where the tour says to.
 
 - One browser for the host. A second computer on the same LAN, and a third person somewhere else
   on the internet, for the network part.
-- Try the long-haul join with that person first. The room server offers STUN only, no TURN relay
-  yet: most home routers connect directly, but an office network or a phone carrier's NAT may
-  not. Deploy TURN first ([VIRTUAL-NETWORK.md](../../packages/cabinet/VIRTUAL-NETWORK.md#stun-turn-and-a-webrtc-peer-in-node-13-december-2026)),
-  or say on camera which kinds of network work today.
+- Try the long-haul join with that person first. Most home routers connect directly; an office
+  network or a phone carrier's NAT goes through the TURN relay on hyperties.org
+  ([VIRTUAL-NETWORK.md](../../packages/cabinet/VIRTUAL-NETWORK.md#stun-turn-and-a-webrtc-peer-in-node-13-december-2026)).
+  `relay=1` in the joiner's link forces the relay, to show that path on camera.
 - Open each page once before recording, so the packs are in the browser's cache.
 
 ## 0:00 The Machine Room

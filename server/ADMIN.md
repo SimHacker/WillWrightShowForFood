@@ -13,7 +13,7 @@ and control the containers beside it, Caddy first.
   rooms, players, joins, signals, refusals.
 - **Caddy** is the ingress for every site. It has its admin API on `localhost:2019` inside its
   own container, and no access log.
-- **coturn**, when it runs, is on the host network.
+- **coturn** runs on the host network, started by its compose profile (`turn`).
 
 ## The pages
 
@@ -68,7 +68,7 @@ route, so nothing here is reachable from the internet.
   start time to `/data/admin/status.json` every 30 seconds. Hyperties mounts `/data/admin`
   read-only.
 - **coturn**: its Prometheus exporter (`--prometheus`), reached from hyperties through the
-  host gateway, shows allocations and traffic. This comes with the TURN deploy.
+  host gateway, shows allocations and traffic. coturn runs without it so far.
 
 ## Order of work
 
@@ -76,4 +76,4 @@ route, so nothing here is reachable from the internet.
 2. The `/admin` gate in `hooks.server.js` and the People page.
 3. The rooms admin listener and the Rooms page.
 4. Caddy's `admin` network, access log, upstreams and metrics, and the Traffic and Containers pages.
-5. The host status timer; the Errors page; coturn with the TURN deploy.
+5. The host status timer; the Errors page; coturn's exporter.
