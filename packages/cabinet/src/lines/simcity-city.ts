@@ -223,19 +223,8 @@ export class SimCityCity {
 		return this.onEvent(fn);
 	}
 
-	/** The city now. A simcitynet.tcl older than SCNCity gives only sim's settings, with no evaluation. */
 	async state(): Promise<CityState> {
-		return parseCity(await this.service("SCNCity", `set r {}; foreach k {${Object.values(SETTINGS).map((s) => s.sim).join(" ")}} {if {![catch {sim $k} v]} {lappend r $k $v}}; set r`));
-	}
-
-	/** One of simcitynet.tcl's procedures, or the same work in plain Tcl when the guest's copy is older. */
-	private async service(code: string, plain: string, timeoutMs?: number): Promise<string> {
-		try {
-			return await this.tcl(code, timeoutMs);
-		} catch (e) {
-			if (!/invalid command name "SCN/.test(String(e instanceof Error ? e.message : e))) throw e;
-			return this.tcl(plain, timeoutMs);
-		}
+		return parseCity(await this.tcl("SCNCity"));
 	}
 
 	/** Changes one setting; booleans are 1 and 0. Returns what SimCity says it is now. */
@@ -252,9 +241,7 @@ export class SimCityCity {
 	async tiles(x = 0, y = 0, w = WORLD_W, h = WORLD_H): Promise<Tiles> {
 		const r = clampRect(x, y, w, h);
 		if (!r[2] || !r[3]) return { x: r[0], y: r[1], w: r[2], h: r[3], tiles: new Uint16Array(0) };
-		const [x0, y0, w0, h0] = r;
-		const plain = `set r {}; for {set j ${y0}} {$j < ${y0 + h0}} {incr j} {set row {}; for {set i ${x0}} {$i < ${x0 + w0}} {incr i} {append row [format %04x [expr {[sim Tile $i $j] & 65535}]]}; lappend r $row}; join $r "\\n"`;
-		const text = await this.service(`SCNTiles ${r.join(" ")}`, plain, 60_000 + w0 * h0 * 2);
+		const text = await this.tcl(`SCNTiles ${r.join(" ")}`, 60_000 + r[2] * r[3] * 2);
 		return parseTiles(text, ...r);
 	}
 

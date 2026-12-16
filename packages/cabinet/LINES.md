@@ -313,8 +313,6 @@ guest does the cheap part and TypeScript the rest:
   - `set(what, value)` checks the range before Tcl sees it. `tiles(x, y, w, h)` gives a
     `Uint16Array`, and `TILE` names the bits. `tile(x, y, value?)` reads or sets one tile.
   - `say(text)` talks on every player's Talk line. `events(fn)` hears the messages.
-  - With an older simcitynet.tcl on the disk, plain Tcl does `SCNCity`'s and `SCNTiles`' work,
-    without the evaluation.
 - **On the SPARCstation's page.** SimCity's node shows the city above its console, read every 5
   seconds while SimCity answers, and SimCity's last message. The same object is `simcity` in
   devtools: `await simcity.state()`, `simcity.set('tax', 0)`, `simcity.say('hello')`,

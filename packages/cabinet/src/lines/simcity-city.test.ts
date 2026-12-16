@@ -87,18 +87,3 @@ test("SimCityTcl hears events on the e channel", () => {
 	assert.deepEqual(heard, [["message", "Fire reported !"]]);
 	sc.close();
 });
-
-test("SimCityCity on an older simcitynet.tcl: plain Tcl does SCNCity's and SCNTiles' work", async () => {
-	const sent: string[] = [];
-	const city = new SimCityCity(async (code) => {
-		sent.push(code);
-		if (code.startsWith("SCN")) throw new Error(`invalid command name "${code.split(" ")[0]}"`);
-		if (code.startsWith("set r {}; foreach")) return "CityName {} Year 1900 Funds 20000";
-		return "00020004";
-	});
-	assert.equal((await city.state()).funds, 20000);
-	assert.deepEqual([...(await city.tiles(0, 0, 2, 1)).tiles], [2, 4]);
-	assert.match(sent[1] as string, /^set r \{\}; foreach k \{CityName Year Funds TaxRate/);
-	assert.match(sent[3] as string, /for \{set j 0\} \{\$j < 1\}.*\{\$i < 2\}.*join \$r "\\n"$/);
-	await assert.rejects(new SimCityCity(async () => Promise.reject(new Error("no answer"))).state(), /no answer/);
-});
