@@ -111,13 +111,33 @@
 		font-size: 0.8em;
 		opacity: 0.7;
 	}
+	/* The call to action, as Zork's Play Zork: big, centered, with room above it. */
 	.go {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
+		flex-direction: column;
 		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
 	}
 	.enter {
-		font-weight: 600;
+		padding: 0.55em 2.2em;
+		font: 700 1.5rem/1.2 system-ui, sans-serif;
+		color: #1a1813;
+		background: var(--cast-accent);
+		border: none;
+		border-radius: 8px;
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--cast-accent) 35%, transparent), 0 4px 14px rgb(0 0 0 / 0.5);
+		cursor: pointer;
+	}
+	.enter:hover:enabled {
+		filter: brightness(1.1);
+	}
+	.enter:disabled {
+		opacity: 0.45;
+		cursor: default;
+	}
+	.enter:focus-visible {
+		outline: 3px solid #fff;
+		outline-offset: 3px;
 	}
 </style>

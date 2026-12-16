@@ -1,7 +1,8 @@
 <script>
 	/**
-	 * How a game sounds, on its start card: a Music switch and a Speech switch, each showing its
-	 * controls only while it is on. Music is the bus dance (its volume, style and tempo); speech
+	 * How a game sounds, on its start card: Music and Speech checkboxes, each showing its controls
+	 * only while it is ticked. Checkboxes, not toggle buttons: a box says plainly whether it is on,
+	 * and stays quieter than the card's call to action. Music is the bus dance (its volume, style and tempo); speech
 	 * is the console read aloud, by the game's cast of two voices (CastVoices.svelte), or one
 	 * voice for a game without a cast. Both are kept as the outline's Dance and Console nodes keep them.
 	 */
@@ -24,26 +25,28 @@
 
 <div class="sound">
 	<div class="switches">
-		<button
-			type="button"
-			class="switch"
-			aria-label="Music"
-			aria-pressed={dance.on}
-			title={dance.on ? 'Turn the music off' : 'Turn the music on: the machine at work, played as music'}
-			onclick={() => dance.toggle()}
-		>
-			<span aria-hidden="true">🎵</span> Music <span class="state">{dance.on ? 'On' : 'Off'}</span>
-		</button>
-		<button
-			type="button"
-			class="switch"
-			aria-label="Speech"
-			aria-pressed={tty.speak}
-			title={tty.speak ? 'Turn reading aloud off' : 'Turn reading aloud on: what you type, and what the game says'}
-			onclick={() => tty.setSpeak(!tty.speak)}
-		>
-			<span aria-hidden="true">🗣️</span> Speech <span class="state">{tty.speak ? 'On' : 'Off'}</span>
-		</button>
+		<label class="switch" title="Music: the machine at work, played as music">
+			<input
+				type="checkbox"
+				checked={dance.on}
+				onchange={(e) => {
+					dance.toggle();
+					e.currentTarget.checked = dance.on;
+				}}
+			/>
+			<span aria-hidden="true">🎵</span> Music
+		</label>
+		<label class="switch" title="Speech: what you type, and what the game says, read aloud">
+			<input
+				type="checkbox"
+				checked={tty.speak}
+				onchange={(e) => {
+					tty.setSpeak(e.currentTarget.checked);
+					e.currentTarget.checked = tty.speak;
+				}}
+			/>
+			<span aria-hidden="true">🗣️</span> Speech
+		</label>
 	</div>
 	{#if dance.on}
 		<fieldset>
@@ -85,28 +88,16 @@
 		flex-wrap: wrap;
 		gap: 0.6rem;
 	}
-	/* The same size on or off. */
+	.switches {
+		gap: 0.4rem 1.4rem;
+	}
 	.switch {
-		box-sizing: border-box;
-		min-width: 9.5em;
-		padding: 0.35em 0.8em;
-		font: inherit;
-		font-weight: 600;
-		text-align: left;
-		border-radius: 4px;
-		border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-		background: transparent;
-		color: inherit;
 		cursor: pointer;
 	}
-	.switch[aria-pressed='true'] {
-		background: var(--cast-accent, #9fe8a0);
-		border-color: var(--cast-accent, #9fe8a0);
-		color: #1a1813;
-	}
-	.state {
-		display: inline-block;
-		width: 2.2em;
+	.switch input {
+		margin: 0;
+		accent-color: var(--cast-accent, #9fe8a0);
+		cursor: pointer;
 	}
 	fieldset {
 		margin: 0;

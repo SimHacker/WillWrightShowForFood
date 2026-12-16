@@ -72,14 +72,30 @@
 		margin: 0;
 		opacity: 0.85;
 	}
+	/* The call to action: big, centered, with room above it. */
 	.go {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
+		flex-direction: column;
 		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
 	}
 	.play {
-		font-weight: 600;
+		padding: 0.55em 2.2em;
+		font: 700 1.5rem/1.2 system-ui, sans-serif;
+		color: #1a1813;
+		background: var(--cast-accent);
+		border: none;
+		border-radius: 8px;
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--cast-accent) 35%, transparent), 0 4px 14px rgb(0 0 0 / 0.5);
+		cursor: pointer;
+	}
+	.play:hover {
+		filter: brightness(1.1);
+	}
+	.play:focus-visible {
+		outline: 3px solid #fff;
+		outline-offset: 3px;
 	}
 	.ready {
 		opacity: 0.8;
