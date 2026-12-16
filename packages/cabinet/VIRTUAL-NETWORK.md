@@ -838,6 +838,16 @@ anyone. An entry evaluated with Escape says `Alice evaluates: ...`, and the play
 `hostname`. Tested on the live pair 14 December 2026: a line from each screen showed with its
 name on both.
 
+**Open (16 December 2026): SimCity after a resume never calls Titan.** Don's two tabs on the
+live site showed "No packets have crossed the switch yet" and `m0` with ARP 0, and SimCity's
+windows never came up on the joiner. On the live Play page, the outline's "SimCity's console"
+node (`sparc-simcity`) still said "waiting for SimCity" 136 s after the snapshot resumed. The
+page sends `name` and `join` only once SimCity has called (`simcityCalls`, `simcityHere()` in
+`SparcMachine.svelte`), so no join goes out. The likely cause is that `SCNDial`
+(`simcitynet.tcl`) finds `SCNNet` already set, from before the snapshot, and returns, leaving a
+connection that died with the snapshot. To check next: `SCNNet`'s state in the resumed SimCity,
+and whether a redial on resume (or a snapshot taken before the dial) brings the console up.
+
 **What the console says.** Each tab logs to the browser console whenever another player
 changes: comes into the room, says who they are, renames, connects or loses its channel,
 changes ICE state or the chosen route, or leaves. The one-line headline gives the name, what

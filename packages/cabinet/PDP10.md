@@ -493,10 +493,52 @@ richer one than paper could be:
 **ANIMAL needs an INQUIR entry.** `:games;animal` runs Kent Pitman's ANIMAL II with the lab's
 learned tree (`GAMES; ANIMAL SAVE`), but it looks the player up in INQUIR and quits without one:
 "Hey! You should run :INQUIR. I don't play with strangers." The packs' INQUIR database
-(`src/inquir/_upd1_.*`) has only the daemons. For an ANIMAL entry, the snapshot is made after
-GUEST has run `:INQUIR`, the update has reached `INQUIR; LSR1` (INQUPD), and ANIMAL has said
-"Howdy"; the same entry is also the first step of the guide's `:INQUIR` section. That is a
-`ka10-its.mjs --save` recipe, as for the other snapshots ([its/README.md](its/README.md#snapshots)).
+(`src/inquir/_upd1_.*`) has only the daemons. The entries go into the packs
+([Accounts, INQUIR and PWORD](#accounts-inquir-and-pword-planned)); the ANIMAL snapshot is made
+after that, once ANIMAL has said "Howdy".
+
+## Accounts, INQUIR and PWORD [planned]
+
+(Don, 16 December 2026.) Logins for the home directories the packs already have, an INQUIR
+entry for Don, and PWORD as an option, so a visitor can apply for an account the way tourists
+did.
+
+**Who.** The packs have home directories `A2DEH`, `CSTACY`, `GLS`, `KMP`, `LARS`, `MINSKY` and
+`RMS` (from `src/`). Lars Brinkhoff's is `LARS`. The first accounts: `A2DEH`, `RMS`, `MINSKY`,
+`CSTACY`, each with its user name as the password. More accounts and directories later.
+
+**INQUIR.** One entry, `A2DEH`: name "Hopkins, Don" (INQUIR's "Last, First", which ANIMAL
+splits to say "Howdy, Don"), group `T` (tourist), nothing else. GUEST needs one too for ANIMAL to
+play with visitors: "Guest, Tourist", group `T`. The way in is the build's: write the request
+file `INQUIR; .UPD1. >` (`BEGIN:`, one `ITEM:<tab>value` line per field, `SUNAME` required,
+`END:`), then run `INQUIR; INQUPD BIN` as a job named `INQUPD`, which merges it into
+`INQUIR; LSR1` and stops at `:KILL` (PDP-10/its `build/basics.tcl`).
+
+**PWORD and PANDA.** Both assemble from `SYSEN1; PWORD` (`$$PAND`). The build installs PANDA as
+`SYS; TS PANDA` with its password set to **panda** (`spword/107150326162`), and PWORD as
+`SYS; ATSIGN PWORD`, which nothing loads: ITS loads `SYS; ATSIGN HACTRN` for a new console
+(`its.1652`), and that is DDT. PWORD logs you in and then loads `SYS; ATSIGN DDT`, so turning it
+on means putting DDT at `ATSIGN DDT` and pointing `ATSIGN HACTRN` at PWORD. Its database
+starts from `CSTACY; BIG DAT` (PWINIT, which also sets "we allow applications"; PWORD's `:ACOUNT`
+takes them). In PANDA, `SET <name> -ON` adds a user; "if the user is not in the database, it
+defaults his password to his UNAME". That is the rule Don asked for.
+
+**Optional.** Without PWORD, ITS asks for no password and any name logs in, as on MIT-AI for
+tourists. That stays the default. PWORD is a separate snapshot (or entry) whose ^Z gets PWORD's
+login, so applying for an account is something to try, not a gate.
+
+**Into every image.** `ka10-its.mjs` keeps ITS's writes in memory. Two flags make them pack
+files: `--keys TEXT` types without a Return (LOCK's answers), and `--commit DIR` writes each pack
+with its written blocks applied. One run, logged in as GUEST:
+1. `:create` the INQUIR request, then run INQUPD.
+2. Run `:panda` with `SET A2DEH -ON`, `SET RMS -ON`, `SET MINSKY -ON` and `SET CSTACY -ON`.
+3. Shut down the way the build does: `:lock`, `5kill`, `y`, ^C, `q`, `:logout`, then
+   "SHUTDOWN COMPLETE".
+
+Then: boot the new packs and check `:whois a2deh` and ANIMAL's "Howdy". Upload the packs, remake
+`warm.json`, and remake and upload every snapshot (its, macsyma, maclisp, logo, adventure,
+zork). Then ANIMAL's own entry and snapshot. Story users' mail and files
+([the mystery room](sparcstation/NEWS-WORKBENCH.md)) go in by the same run.
 
 ## MacLisp, fast and in view
 

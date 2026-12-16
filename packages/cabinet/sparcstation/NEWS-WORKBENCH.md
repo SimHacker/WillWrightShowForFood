@@ -1161,6 +1161,25 @@ and his PDP-7 Forth with its live demo.
       (560, 784), the highest point on the 340, and the word at 1710 starts back down from
       it. `CS` starts the display list over, so the same lines give the same address every
       time. You read it by clicking the stroke or looking in the memory panel.
+    - **Mailboxes on ITS** (Don, 16 December 2026). ITS has no file protection: anyone can
+      `:print` anyone's mail (`MINSKY; MINSKY MAIL`) or list their directory, so snooping is
+      just using the system. The packs' home directories (`MINSKY`, `RMS`, `CSTACY`, `A2DEH`,
+      ...) get logins ([PDP10.md](../PDP10.md#accounts-inquir-and-pword-planned)), and their
+      mail is part of the room.
+      - **Real people get only real mail.** Nothing is written in the name of Marvin Minsky,
+        RMS, Chris Stacy or anyone else who lived. `MINSKY`'s mailbox holds real messages:
+        his 11 March 1981 `*BBOARD` Universal Turing Machine
+        ([teco-utm](../../../characters/marvin-minsky/sources/teco-utm/)), and what Henry
+        Minsky chooses from his archive of Marvin's email. That needs Henry's go-ahead, and his
+        say over which letters, since the other side of each letter is a real person too.
+      - **Fictional users tell the story.** Made-up people with their own user names, INQUIR
+        entries, home directories, files, and mail to each other: they carry the clues, the
+        passwords and the plot. Each name is checked against the real ITS user names
+        (INQUIR, the PDP-10/its tree, its-vault) so that none borrows a real person's, and the
+        repo keeps the list of who is fictional. Their mail can mention real programs, memos and
+        events; it doesn't put words in real people's mouths.
+      - **Passwords as clues.** With PWORD on, a fictional user's password is found in
+        someone's mail or files, or by running something, as with the PDP-7 rings above.
     - **An open world** (Don: "grand theft auto simulated world freedom to do things in any
       order"). The clues are not a single line to follow: the machines are all there and can
       be tried in any order. The mailbox you found is the map you keep coming back to.
