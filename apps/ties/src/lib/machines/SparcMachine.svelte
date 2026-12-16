@@ -26,7 +26,8 @@
 	 * mouse is on one screen (`runs.desktop`, or the one pointer lock was last on); a click on
 	 * another only gives it the keys.
 	 */
-	import { getAllContexts, untrack } from 'svelte';
+	import { getAllContexts, tick, untrack } from 'svelte';
+	import { reveal } from '../outline-reveal.svelte.js';
 	import { version } from '$app/environment';
 	import { MemoryStore, packZip, unpackZip } from '@wwsff/cabinet';
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
@@ -420,6 +421,18 @@
 			setTimeout(() => (copied = false), 2000);
 			invited();
 		});
+	}
+	/** Opens the page's guide in the outline, below the screen, and scrolls to it. */
+	async function showGuide() {
+		const id = guides.find((g) => g.at === entry.guide)?.id;
+		if (!id) return;
+		reveal.ids = [id];
+		reveal.n++;
+		await tick();
+		await tick();
+		reveal.ids = [];
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		document.querySelector(`[data-outline="${id}"]`)?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
 	}
 	/** Opens the invitation in a new tab, then readies the next. @param {MouseEvent} e */
 	function openRoomLink(e) {
@@ -1442,7 +1455,7 @@
 				Connecting: {#each roomState.players.filter((p) => p.state !== 'open') as p, i (p.player)}{i ? ', ' : ''}<code>player{p.player}</code> ({p.state}){/each}.
 			{/if}
 		</p>
-		{#if !guest}{@render invite()}{/if}
+		{#if !guest}<p class="note row">{@render invite()}</p>{/if}
 	{:else if roomAsked}
 		<p class="note">Joining the room <code>{roomAsked}</code>…</p>
 	{:else if netAddress && !guest}
@@ -1476,54 +1489,51 @@
 {/snippet}
 
 {#snippet invite()}
-	<p class="note invite">
-		Another SPARCstation in this game: open this link in another tab, or send it to someone. Each link handed out suggests the next name.<br />
-		<a href={roomLink} target="_blank" title="Opens it in a new tab" onclick={openRoomLink}>{roomLink}</a>
-		<button type="button" title="Copy the link, to send it" onclick={copyRoomLink}>{copied ? 'Copied' : 'Copy'}</button>
-	</p>
+	<span class="invite">
+		<button type="button" title="Copy the invitation link, to send it. The next one suggests the next name" onclick={copyRoomLink}>{copied ? 'Copied' : 'Copy invite'}</button>
+		<a href={roomLink} target="_blank" title="Open the invitation in a new tab, another player in this browser" onclick={openRoomLink}>open it here</a>
+	</span>
+{/snippet}
+
+{#snippet guideButton()}
+	{#if entry.guide}<button type="button" title="The guide, below the screen: mouse, keys, and playing together" onclick={showGuide}>How to play</button>{/if}
+{/snippet}
+
+{#snippet roomLine()}
+	{#if !netRoom}
+		Joining…
+	{:else}
+		{#each [...new Set([netPlayer, ...netPlayers])] as p, i (p)}{i ? ', ' : ''}{p === netPlayer ? 'you' : nameOf(p)} <span class="who">player{p}</span>{/each}{#if !netPlayers.length}; nobody else yet{/if}.
+		{#if guest && !netPlayers.includes(0)}{nameOf(0)}, who runs the game, is away.{/if}
+		{#if !guest && netName !== 'm0'}The SimCity on player{netPlayer}'s first machine adds the others.{/if}
+	{/if}
 {/snippet}
 
 <!-- Above the screen: playing with others over the network, for the entries made for it. -->
 {#snippet together()}
 	<div class="together">
 		{#if guest && !roomAsked}
-			<p class="note">
-				<b>Joining a game of Multi Player SimCity.</b> This page is for a player someone has invited: open the link they sent you, and their SimCity comes onto this screen.
-				{#if hostPage}To run the game yourself and invite others, open <a href={hostPage}>Multi Player SimCity for X11</a>.{/if}
+			<p class="note row">
+				<b>Joining a game:</b> open the invite link you were sent.
+				{#if hostPage}<a href={hostPage}>Start one yourself</a>{/if}
+				{@render guideButton()}
 			</p>
 		{:else if guest}
-			<p class="note">
-				<b>You are joining {nameOf(0)}'s game of Multi Player SimCity.</b> {nameOf(0)} runs SimCity on their SPARCstation; this one is yours, and runs no SimCity of its own, though it has one. When their SimCity adds you, which takes a minute or two after both machines are up, its windows open on your screen below: the city, the map, the controls, and a Talk line to chat with the other players. It is one city: what you build, they see. To invite someone else, ask {nameOf(0)} for the link.
+			<p class="note row">
+				<b>{nameOf(0)}'s game:</b> {@render names()}
+				{@render guideButton()}
 			</p>
-			<p class="note">
-				{#if !netRoom}
-					Joining the room <code>{roomAsked}</code>…
-				{:else if !netPlayers.includes(0)}
-					In the room <code>{netRoom}</code> as <code>{roomHost}</code>, but <code>player0</code>, who runs the game, is not in it now. Their SimCity adds you once they are back.
-				{:else}
-					In the room <code>{netRoom}</code> as <code>{roomHost}</code>, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}.
-				{/if}
-			</p>
-		{:else if netRoom}
-			<p class="note"><b>Multi player, over the network.</b></p>
-			{@render names()}
-			{@render invite()}
-			<p class="note">
-				In the room <code>{netRoom}</code> as <code>{roomHost}</code>{#if netPlayers.length}, with {#each netPlayers as p, i (p)}{i ? ', ' : ''}<code>player{p}</code>{#if nameOf(p) !== `player${p}`}{' '}({nameOf(p)}){/if}{/each}{/if}.
-				{#if netName !== 'm0'}
-					This is another machine of <code>player{netPlayer}</code>'s; the SimCity on <code>player{netPlayer}</code>'s first machine adds the other players.
-				{:else if netPlayers.length}
-					This SimCity adds each player who comes in, and its windows open on their screen.
-				{:else}
-					Nobody else is in it yet.
-				{/if}
-			</p>
+			<p class="note small">Their SimCity opens its windows here a minute or two after both machines are up. Playing: {@render roomLine()}</p>
 		{:else}
-			<p class="note">
-				<b>Multi player, over the network.</b> The link for the other players comes here once the machine is up: each gets a SPARCstation of their own, on one network, and SimCity's Add Player puts a city on another player's screen.
+			<p class="note row">
+				<b>Multi player:</b> {@render names()}
+				{#if netRoom}{@render invite()}{/if}
+				{@render guideButton()}
+			</p>
+			<p class="note small">
+				{#if netRoom}Playing: {@render roomLine()}{:else}The invite comes once the machine is up.{/if}
 			</p>
 		{/if}
-		{#if !netRoom || guest || joined}{@render names()}{/if}
 	</div>
 {/snippet}
 
@@ -1540,17 +1550,14 @@
 
 <!-- The names: an invited player sees who invited them and the name suggested for them; the player who starts the room names themselves and the next player invited. -->
 {#snippet names()}
-	<p class="note names">
-		{#if guest || joined}
-			<span title="Who invited you: the name they chose">Their name <b>{nameOf(0)}</b></span>
-			{@render nameInput('player-name', `player${netPlayer}`, 'The name they suggested for you; change it if you like. The other players see it, and SimCity puts it before what you say on its Talk line', false)}
-		{:else}
-			{@render nameInput('player-name', `player${netPlayer}`, 'What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser', false)}
-			{#if netRoom}
-				{@render nameInput('their-name', 'Bar0', 'The name the link suggests for the player you invite; they can change it. Copying or opening the link moves on to the next', true)}
-			{/if}
+	{#if guest || joined}
+		{@render nameInput('player-name', `player${netPlayer}`, 'The name they suggested for you; change it if you like. The other players see it, and SimCity puts it before what you say on its Talk line', false)}
+	{:else}
+		{@render nameInput('player-name', `player${netPlayer}`, 'What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser', false)}
+		{#if netRoom}
+			{@render nameInput('their-name', 'Bar0', 'The name the invite suggests for the player you send it to; they can change it. Copying or opening the invite moves on to the next', true)}
 		{/if}
-	</p>
+	{/if}
 {/snippet}
 
 {#snippet status()}
@@ -1990,13 +1997,25 @@
 	.together {
 		margin: 0 0 0.4rem;
 	}
-	.names {
+	.together .row {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4em 1.5em;
+		gap: 0.3em 1em;
 		align-items: baseline;
 	}
-	.invite a {
+	.together .small {
+		font-size: 0.85em;
+		margin-top: 0;
+	}
+	.who {
+		opacity: 0.6;
+		font-family: ui-monospace, monospace;
+		font-size: 0.9em;
+	}
+	.invite {
+		display: inline-flex;
+		gap: 0.6em;
+		align-items: baseline;
 		white-space: nowrap;
 	}
 	.note {
