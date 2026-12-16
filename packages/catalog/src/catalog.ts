@@ -8,6 +8,8 @@
  *            picked out at the top, by id or path, wherever they live)
  *   root     the folder above everything, declared in a file's `root:`: the welcome
  *   path     slugs, one per level: games/simulations/little-computer-people. Its URL too.
+ *   name     what the tree calls it in its own folder, without what the folders already say;
+ *            the title stays for the page and for listings elsewhere
  *   also     folders the entry is also listed in; its URL stays its path
  *   was      old paths, which resolve to the entry's path
  *   order    where the entry or folder sits among its siblings: lowest first, then by title
@@ -47,6 +49,8 @@ export interface Entry {
 	also: string[];
 	was: string[];
 	tags: Record<string, string[]>;
+	/** The tree's label in the entry's own folder. */
+	name?: string;
 	description?: string;
 	order?: number;
 	/** A markdown file, by its path from the repo root. */
@@ -309,6 +313,7 @@ export class Catalog {
 			inputs: { ...normalizeInputs(defaults.inputs), ...normalizeInputs(raw.inputs) }
 		};
 		if (runs) entry.runs = runs;
+		if (typeof raw.name === "string" && raw.name) entry.name = raw.name;
 		if (typeof raw.description === "string") entry.description = raw.description;
 		if (typeof raw.order === "number") entry.order = raw.order;
 		if (typeof raw.guide === "string" && raw.guide) entry.guide = raw.guide.replace(/^\/+/, "");
@@ -426,7 +431,7 @@ export class Catalog {
 		const node: CatalogNode = {
 			path,
 			slug: lastSegment(path),
-			title: folder && this.#folders.has(path) ? folder.title : own?.title ?? folder?.title ?? "",
+			title: folder && this.#folders.has(path) ? folder.title : (!link && own?.name) || own?.title || folder?.title || "",
 			children: []
 		};
 		if (folder) node.folder = folder;

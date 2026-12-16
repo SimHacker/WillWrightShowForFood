@@ -79,6 +79,13 @@ test("the root resolves, declared or not, and features entries from anywhere", (
 	assert.ok(parseLaunch(c, "/machine/")?.folder, "the bare address is the root folder");
 });
 
+test("a name labels the entry in its own folder; listings elsewhere and the entry keep the title", () => {
+	const c = sample().add({ entries: [{ id: "ws-console", title: "SPARCstation NeWS Workstation Console", name: "Console", path: "systems/news-workstation/console", also: ["games"] }] }, "ws.yml");
+	assert.equal(c.entry("ws-console")!.title, "SPARCstation NeWS Workstation Console");
+	assert.equal(c.tree("systems/news-workstation")!.children[0]?.title, "Console");
+	assert.equal(c.tree("games")!.children.find((n) => n.entry?.id === "ws-console")?.title, "SPARCstation NeWS Workstation Console");
+});
+
 test("the tree comes from the paths; folders are implied or declared", () => {
 	const c = sample();
 	const root = c.tree()!;
