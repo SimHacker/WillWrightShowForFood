@@ -103,10 +103,12 @@ and players in different browsers join a room by link:
 their machines talk over WebRTC, through a TURN relay
 when they must. 
 They each run a web server and several historic web browsers, 
-they can send email and remotely log in to each other,
-even run X11 and NeWS applications.
-Two people can [play Multi Player SimCity](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/multi-player-simcity.md)
-together today, each with their own screen, voting on expensive builds and disasters
+and they can send email, remotely log in to each other,
+even run distributed X11 and NeWS applications over WebRTC.
+
+Two or more people can [play Multi Player SimCity](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/multi-player-simcity.md)
+together today,
+each with their own X11 display on a SPARCstation 2 running OpenWindows 3.0, voting on expensive builds and disasters
 ([my 2016 demo on Linux](https://www.youtube.com/watch?v=_fVl4dGwUrA) shows the game).
 
 That raises questions I'd like your view on, collected as notes:
