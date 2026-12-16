@@ -482,7 +482,14 @@ export const PROGRAMS = [
 		challenge: {
 			id: 'hilo-mind-reader',
 			label: 'Mind Reader',
-			goal: 'Guess the number on your first try, four games in a row. Looking in memory is allowed: find the secret with the Memory panel and its symbol list. Memory is in octal; HILO wants decimal.',
+			goal: 'Guess the number on your first try, four games in a row. Looking in memory is allowed.',
+			where: { path: 'games/hilo', machine: 'PDP-7', program: 'HILO' },
+			how: [
+				{ text: 'Press Return in the Teletype: HILO picks its number.' },
+				{ text: 'Open Memory and pick SECRET from the symbol list.', show: { node: 'pdp7-mem', symbol: 'secret' } },
+				{ text: 'The word is in octal: 000041 is 4 eights and 1, so 33 (EXPLAIN says it in decimal). Type that and Return.' },
+				{ text: 'Return to play again, and look again: the number is new each game.' }
+			],
 			row: 4,
 			win: (done) => done.tries === 1
 		},

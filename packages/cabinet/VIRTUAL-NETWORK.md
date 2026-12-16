@@ -486,6 +486,47 @@ set in that time on purpose, with its etiquette and its pranks, and its history:
 November 1988 went through exactly this kind of trust between Suns and VAXen, and a sealed room
 could show how, on machines where nothing real is at stake.
 
+### The map of goals [proposed] (Don, 16 December 2026)
+
+Like the map in Grand Theft Auto, with its places and the goals waiting at them, and a browser
+of them all: a map of the network that shows goals on particular machines, window systems and
+applications. You have to get there, but the point is showing you how, so it isn't hard; you
+just have to do it. The mystery room ([NEWS-WORKBENCH.md](sparcstation/NEWS-WORKBENCH.md),
+item 11) hides its clues. The map is the other half: it says what there is to do, and where.
+
+- **Places, nested.** A machine (the PDP-7, the KA10, a SPARCstation, the Apple II), then its
+  system or window system (ITS, TOPS-10, SunView, NeWS 1.1, OpenWindows, X11), then the program
+  (HILO, Zork, ANIMAL, MUD, SimCity, HyperLook, PSIBER). In a room, the machines are the
+  players' machines by address, as the network panel already lists them.
+- **A goal says where and how.** Each one names its place (the catalog entry, and the machine,
+  system and program) and its steps. A step can have a "show me" that opens the place: the
+  page, the outline node, the word in memory, the window. The steps tell you which login,
+  which window system, which menu or pie, which panel.
+- **The machine judges.** A goal is done when the machine shows it happened, read from the
+  machine itself: HILO's finish and its guess count, ANIMAL's "Howdy", a window opened on
+  another player's screen. Probe recipes play each goal through and are its test.
+- **Kept, then shared.** Done goals are kept in the browser first; in a room, the room can
+  show who did what.
+- **Two views of one list.** A browser lists the goals by place, done or not. The map draws
+  the network: machines as places with their systems and programs inside, and goals pinned to
+  them. Both read the same registry: the catalog entries and the goals the programs declare.
+
+Built (16 December 2026): the registry's first entry. HILO's **Mind Reader**: guess right on
+the first try four games in a row, by reading `SECRET` in the Memory panel
+([tapes/hilo/README.md](tapes/hilo/README.md)). `apps/ties/src/lib/challenges.svelte.js` keeps
+what is done. Each challenge in `cabinet-programs.js` carries `where`, `how` with "show me"
+steps, and how many wins in a row. The Play node states it, counts the streak and lists the
+steps.
+
+Candidates already in these docs:
+- the 340 daisy's top petal at 1707, in the PDP-7 Forth demo;
+- ANIMAL saying "Howdy" on ITS, once INQUIR knows you
+  ([PDP10.md](PDP10.md#accounts-inquir-and-pword-planned));
+- SimCity's windows opened on another player's screen;
+- `quack.au` played on someone else's Sun;
+- SoftTTY found in NeWS's pie menus;
+- PSIBER's deck open on OpenWindows.
+
 ### Tightening it, for production work
 
 A room's trust is a setting the host picks at the door, and the floor shows it on the table:

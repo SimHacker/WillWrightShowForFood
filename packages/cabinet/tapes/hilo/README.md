@@ -31,8 +31,10 @@ bit set.
 the first try, four games in a row. The way to do it is to look: the
 Memory panel's symbol list goes to `SECRET`, which `game` sets from
 `seed` when each game begins and which stays put while you type. The
-panel shows it in octal (`000041`), and HILO wants decimal (33). The
-page's Play node states the challenge and counts the streak from
+panel shows it in octal (`000041`), and HILO wants decimal (33);
+EXPLAIN says a variable's value in decimal. The page's Play node states
+the challenge, lists the steps under How (the second has a "Show me"
+that opens Memory at `SECRET`), and counts the streak from
 HILO's finishes (`hiloFinished`); a game that takes two guesses, a
 reboot, or another program starts the count over. Done is kept in the
 browser (`challenges-done`, `apps/ties/src/lib/challenges.svelte.js`).

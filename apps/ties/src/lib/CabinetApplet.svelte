@@ -413,6 +413,17 @@
 	}
 	/** What the challenge line last said happened, for screen readers. */
 	let challengeNews = $state('');
+	/** A challenge step's "show me": open the node it names, at the word it names, and bring it into view. */
+	function showMe(show) {
+		if (show.node === 'pdp7-mem') {
+			memOpen = true;
+			memView = 'code';
+			memFollow = false;
+			const at = show.symbol ? byName.get(show.symbol.toUpperCase()) : undefined;
+			if (at !== undefined) memGo(at, true);
+		}
+		requestAnimationFrame(() => document.querySelector(`[data-outline="${show.node}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+	}
 	function danceWatched() {
 		if (!cpu) return [];
 		ringListen();
@@ -1491,6 +1502,8 @@
 	// Every address the program has started the 340 at: SYMELEC alternates its menu and its picture.
 	let displayStarts = new Set();
 	function says(at, w) {
+		const si = sourceMap?.line.get(at);
+		if (si !== undefined && /\(variable\)\s*$/.test(sourceMap.lines[si]?.text ?? '')) return `a variable, holding ${w} in decimal`;
 		const mode = displayModes.get(at);
 		return mode === undefined ? explain(w, symbolic) : `340: ${explainDisplay(w, mode, symbolic)}`;
 	}
@@ -4074,6 +4087,19 @@
 						>
 						<span class="sr-only" aria-live="polite">{challengeNews}</span>
 					</p>
+					{#if c.how?.length}
+						<details class="challenge-how">
+							<summary>How</summary>
+							<ol>
+								{#each c.how as step, i (i)}
+									<li>
+										{step.text}
+										{#if step.show}<button type="button" class="show-me" onclick={() => showMe(step.show)}>Show me</button>{/if}
+									</li>
+								{/each}
+							</ol>
+						</details>
+					{/if}
 				{/if}
 			</Outline>
 		{/snippet}
@@ -5927,6 +5953,18 @@
 	}
 	.challenge-row {
 		font-weight: 600;
+	}
+	.challenge-how {
+		font-size: 0.9em;
+		margin: 0 0 0.3em;
+	}
+	.challenge-how ol {
+		margin: 0.2em 0;
+		padding-left: 1.6em;
+	}
+	.show-me {
+		margin-left: 0.4em;
+		font-size: 0.9em;
 	}
 	.tty-bar {
 		display: flex;
