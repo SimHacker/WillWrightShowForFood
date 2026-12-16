@@ -9,7 +9,6 @@
 import { chmodSync, existsSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { LineFramer, LinkHost } from "../dist/link/index.js";
-import { SimCityCity, SimCityTcl } from "@wwsff/simcitynet";
 import { SparcSlots, aoutSymbolsRead, devNames, slotStopped, sunosFiles, sunosNames, sunosProcs, sunosQueued, sunosStats, truss, trussLine, ttyName } from "../dist/sparc/index.js";
 import { Ufs, partitionDevice, readLabel } from "../../sunos-ufs/dist/index.js";
 
@@ -279,8 +278,8 @@ function kernelView(m, disk) {
 
 /**
  * A machine of the live run as a LinkMachine. `run` holds what sparc-recipe.mjs has for it: the
- * board (m), its console (con, with text, textB, send and listeners), its boot disk's blocks, and
- * functions to shoot, save and queue steps.
+ * board (m), its console (con, with text, textB, send and listeners), the port its SimCitys dial
+ * (simcities), its boot disk's blocks, and functions to shoot, save and queue steps.
  */
 export function sunLinkMachine(name, run) {
 	const { m, con } = run;
@@ -288,9 +287,8 @@ export function sunLinkMachine(name, run) {
 	const portKey = (p) => (p === "ttyb" ? "b" : "a");
 	const slots = new SparcSlots(m.cpu);
 	let traces = 0;
-	// SimCity's Tcl on ttyb, made when first asked for: simcitynet.tcl answers only once SimCity runs it.
-	let city = null;
-	const simcity = () => (city ??= new SimCityCity(new SimCityTcl({ write: (t) => con.sendRaw(t, "b"), read: (fn) => con.listenRawB(fn) })));
+	// SimCity for X11 on the machine, on the connection it dials to Titan's 7777 (simcitynet.tcl's SCNDial).
+	const simcity = () => run.simcities.city("x11");
 	return {
 		name,
 		kind: "sun4c",

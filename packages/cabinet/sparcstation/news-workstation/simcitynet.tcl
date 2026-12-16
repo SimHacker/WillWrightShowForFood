@@ -415,23 +415,28 @@ proc InitHeadMenus {win} {
 
 
 ########################################################################
-# Players who join over the network (VIRTUAL-NETWORK.md): the page writes
-# "join player1:0" on ttyb when a machine comes into the room, SimCity
-# leaves /tmp/scn-join/player1:0, and SCNJoins adds that display as a
-# player once its X server lets SimCity in. The machine is pinged first:
-# a player can come into the room before their machine is up, and an X
-# connection to no machine holds SimCity for a minute and a half. A
-# display that never answers is dropped after 60 tries, 5 minutes.
+# Players who join over the network (VIRTUAL-NETWORK.md): the page sends
+# "join player1:0" when a machine comes into the room, SimCity leaves
+# /tmp/scn-join/player1:0, and SCNJoins adds that display as a player once
+# its X server lets SimCity in. The machine is pinged first: a player can
+# come into the room before their machine is up, and an X connection to no
+# machine holds SimCity for a minute and a half. A display that never
+# answers is dropped after 60 tries, 5 minutes.
 #
-# The page writes each player's name too, "name player1:0 Alice", and
-# ":0" for this machine's own display: SimCity leaves the name in
-# /tmp/scn-name/player1:0, and puts it before what that player says on
-# the Talk line, and in the player list. A display with no name is
-# called by its host, player1.
+# The page sends each player's name too, "name player1:0 Alice", and ":0"
+# for this machine's own display: SimCity leaves the name in
+# /tmp/scn-name/player1:0, and puts it before what that player says on the
+# Talk line, and in the player list. A display with no name is called by
+# its host, player1.
 #
-# ttyb is the line to the page (PAGE-AND-GUEST.md). SimCity reads it
-# itself with filehandler, a line at a time, so a line is an event and
-# the game never waits. Each line says what it is:
+# The control connection (VIRTUAL-NETWORK.md, "SimCity without serial
+# lines"): SimCity dials Titan, the cabinet at 192.168.60.1, on 7777, and
+# says what it is first, "h x11 HOST PID". It dials because DUX's accept
+# kills SimCity; again every 5 seconds until Titan answers, and again when
+# the connection closes. Unbuffered, a line read leaves the next in the
+# socket, where filehandler sees it, so a line is an event and the game
+# never waits; one file reads and its dup writes. Each line says what it
+# is:
 #
 #   join DISPLAY          a player to add
 #   name DISPLAY NAME     a player's name
@@ -450,43 +455,35 @@ proc InitHeadMenus {win} {
 # and to the page unasked, "e message TEXT" for each of SimCity's messages
 # and "e chat TEXT" for each line on the Talk lines (SCNKeep, below).
 #
-# Files, for request ID, 8 bits on a raw line (SCNRaw, below):
+# Files, for request ID (SCNSendFile and SCNReceiveFile, below):
 #
-#   b ID N                then N bytes of a file SimCity sends (SCNSendFile)
-#   r ID N                SimCity asks for N bytes, which the page sends
-#                         next and nothing else before them (SCNReceiveFile)
-#
-# The tty keeps 255 characters of a line, so a long request comes in
-# parts. If SimCity cannot open ttyb, a shell reads it as before, for
-# joins and names only.
+#   b ID N                then N bytes of a file SimCity sends
+#   r PID ID N            the first line of a second connection, for a file
+#                         SimCity asks for: Titan sends its N bytes and
+#                         closes
 
 
-proc SCNListen {} {
-  global SCNPort SCNListening SCNConsoleText
-  if {[info exists SCNPort]} return
+proc SCNDial {{host 192.168.60.1} {port 7777}} {
+  global SCNNet SCNPort SCNHost SCNMe SCNConsoleText
+  if {[info exists SCNNet]} return
   catch {exec mkdir -p /tmp/scn-join /tmp/scn-name}
-  if {[info exists SCNListening]} {
-    # The shell an older simcitynet.tcl started on ttyb, in a game running since.
-    # It ignores SIGTERM, as SimCity does, and would take lines meant for SimCity.
-    catch {exec sh -c {kill -9 `ps axww | awk '/scn-join/ && !/awk/ {print $1}'`}}
+  set SCNHost [list $host $port]
+  if {[catch {id process} SCNMe]} {
+    set SCNMe 0
   }
+  set hello "x11 [exec hostname] $SCNMe"
+  if {[catch {connect $host $port} f]} {
+    after 5000 SCNDial $host $port
+    return
+  }
+  catch {fcntl $f NOBUF 1}
+  set out [dup $f]
+  catch {fcntl $out NOBUF 1}
+  set SCNNet $f
+  set SCNPort $out
   set SCNConsoleText ""
-  # One file to read and one to write: through one r+ file, stdio writes the
-  # line it last read back out ahead of the answer.
-  if {[catch {
-    set f [open /dev/ttyb r]
-    set out [open /dev/ttyb w]
-    catch {exec sh -c {stty -echo < /dev/ttyb > /dev/ttyb}}
-    catch {exec sh -c {stty 38400 < /dev/ttyb > /dev/ttyb}}
-    filehandler $f r SCNHear
-    set SCNPort $out
-  }]} {
-    catch {exec sh -c {while read c a r; do case "$c" in join) : > "/tmp/scn-join/$a";; name) echo "$r" > "/tmp/scn-name/$a";; esac; done < /dev/ttyb} > /dev/null 2> /dev/null &}
-  }
-  if {![info exists SCNListening]} {
-    set SCNListening 1
-    after 3000 SCNJoins
-  }
+  filehandler $f r SCNHear
+  SCNSend h $hello
 }
 
 
@@ -501,56 +498,13 @@ proc SCNWord {s} {
 
 
 proc SCNHear {mode f} {
-  global SCNPort
+  global SCNNet SCNPort SCNHost
   if {[gets $f line] < 0} {
     # filehandler closes the file it reads itself at EOF.
-    catch {close $SCNPort}
-    catch {unset SCNPort}
-    return
-  }
-  SCNLine $line
-}
-
-
-# The control port (VIRTUAL-NETWORK.md, "Titan on the network"): ttyb's
-# protocol on a TCP connection to Titan, at 192.168.60.1, which is always
-# this machine's own adapter. SimCity dials, as DUX's accept kills it; it
-# tries again every 5 seconds until Titan answers, and again when the
-# connection closes. While one is open, the answers go to it, and back to
-# ttyb when it closes. Unbuffered, a line read leaves the next in the
-# socket, where filehandler sees it; one file reads and its dup writes.
-proc SCNDial {{host 192.168.60.1} {port 7777}} {
-  global SCNNet SCNPort SCNTtyPort
-  if {[info exists SCNNet]} return
-  if {[catch {connect $host $port} f]} {
-    after 5000 SCNDial $host $port
-    return
-  }
-  catch {fcntl $f NOBUF 1}
-  set out [dup $f]
-  catch {fcntl $out NOBUF 1}
-  if {[info exists SCNPort]} {
-    set SCNTtyPort $SCNPort
-  }
-  set SCNNet [list $f $out $host $port]
-  set SCNPort $out
-  filehandler $f r SCNHearNet
-}
-
-
-proc SCNHearNet {mode f} {
-  global SCNNet SCNPort SCNTtyPort
-  if {[gets $f line] < 0} {
-    if {[info exists SCNNet] && ("[lindex $SCNNet 0]" == "$f")} {
-      catch {close [lindex $SCNNet 1]}
-      set again [lrange $SCNNet 2 3]
-      unset SCNNet
-      if {[info exists SCNTtyPort]} {
-        set SCNPort $SCNTtyPort
-      } else {
-        catch {unset SCNPort}
-      }
-      after 5000 SCNDial $again
+    if {[info exists SCNNet] && ("$SCNNet" == "$f")} {
+      catch {close $SCNPort}
+      unset SCNNet SCNPort
+      after 5000 SCNDial $SCNHost
     }
     return
   }
@@ -836,20 +790,11 @@ foreach p $SCNKept {
 SCNKeep DoSendMessage
 
 
-# Files both ways on ttyb, 8 bits and exactly so many bytes, for the request
-# running (SCNId). SCNSendFile says "b ID N" and sends the file's N bytes
-# right after the newline. SCNReceiveFile says "r ID N", and the page,
-# which sends nothing else until then, sends N bytes. The line is raw for
-# those bytes alone: ttyb is 7 bits with even parity, and turns CR into NL
-# and ^S into a stop. /usr/5bin/stty works on its input and keeps the modes
-# with -g, so they go back as they were. SimCity waits for the bytes, about
-# 7 seconds for a city at 38400 baud; a page that never sends them lets it
-# go after a minute and a half.
-proc SCNRaw {script} {
-  exec sh -c "s=`/usr/5bin/stty -g < /dev/ttyb`; /usr/5bin/stty raw -echo cs8 -parenb -istrip -icrnl -inlcr -igncr -ixon -ixany -opost < /dev/ttyb; $script; /usr/5bin/stty \$s < /dev/ttyb"
-}
-
-
+# Files, for the request running (SCNId). SCNSendFile says "b ID N" and
+# sends the file's N bytes right after the newline. SCNReceiveFile dials
+# Titan again and says "r PID ID N"; Titan sends the N bytes the request
+# came with and closes, and copyfile stops at the end. A file cannot come
+# on the control connection: Tcl 6's strings end at a NUL.
 proc SCNFileFor {} {
   global SCNId
   if {![info exists SCNId] || ("$SCNId" == "")} {
@@ -860,31 +805,31 @@ proc SCNFileFor {} {
 
 
 proc SCNSendFile {path} {
-  global SCNNet SCNPort
+  global SCNPort
   set id [SCNFileFor]
   set n [lindex [exec wc -c $path] 0]
   SCNSend "b $id" $n
-  if {[info exists SCNNet]} {
-    set in [open $path r]
-    copyfile $in $SCNPort
-    close $in
-    return $n
-  }
-  SCNRaw "cat $path > /dev/ttyb"
+  set in [open $path r]
+  copyfile $in $SCNPort
+  close $in
   return $n
 }
 
 
 proc SCNReceiveFile {n path} {
-  global SCNNet
-  if {[info exists SCNNet]} {
-    error "on the network a file comes by rsh, then SCNLoadCityFile"
-  }
+  global SCNHost SCNMe
   set id [SCNFileFor]
   catch {exec rm -f $path}
-  SCNRaw "echo r $id $n > /dev/ttyb; dd bs=1 count=$n < /dev/ttyb > $path 2> /dev/null & p=\$!; (sleep 90; kill \$p) > /dev/null 2>&1 & wait \$p"
-  set got 0
-  catch {set got [lindex [exec wc -c $path] 0]}
+  set f [connect [lindex $SCNHost 0] [lindex $SCNHost 1]]
+  set w [dup $f]
+  puts $w "r $SCNMe $id $n"
+  flush $w
+  close $w
+  set to [open $path w]
+  copyfile $f $to
+  close $to
+  close $f
+  set got [lindex [exec wc -c $path] 0]
   if {$got != $n} {
     error "got $got of $n bytes"
   }
@@ -927,7 +872,7 @@ proc SCNLoadCity {n name} {
 }
 
 
-# A city file already on the machine, put there by rsh, loaded as NAME and played.
+# A city file already on the machine, loaded as NAME and played.
 proc SCNLoadCityFile {path name} {
   global State
   sim LoadCity $path
@@ -950,5 +895,8 @@ foreach win $HeadWindows {
 if {"$HeadWindows" != ""} {
   UpdatePlayers
 }
-SCNListen
+if {![info exists SCNListening]} {
+  set SCNListening 1
+  after 3000 SCNJoins
+}
 SCNDial

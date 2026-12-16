@@ -27,6 +27,7 @@ import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { Adapter } from "../dist/net/adapter.js";
 import { TitanConsole } from "../dist/net/titan-console.js";
+import { SimCityPort } from "@wwsff/simcitynet";
 import { Switch } from "../dist/net/switch.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { SunKeyboard, SunMouse } from "../dist/sparc/sunkbd.js";
@@ -124,9 +125,12 @@ function buildMachine() {
 	net.toGuest = (f) => m.receiveFrame(f);
 	if (serveRoot || live) net.files = served;
 	m.plug(net);
-	// Titan on the machine's network, at the router's address: the recipe's titan device and port.
+	// Titan on the machine's network, at the router's address: the recipe's titan device and port,
+	// and the port the machine's SimCitys dial, 7777: the recipe's simcity port and the link's cities.
 	const titan = new TitanConsole(net.tcp);
-	return { m, net, titan, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
+	const simcities = new SimCityPort();
+	net.tcp.listen(7777, (c) => simcities.take(c));
+	return { m, net, titan, simcities, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
 }
 
 // What a machine's speaker played, as the samples that were not silence, for the report.
@@ -300,6 +304,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 			shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
 			save: (name) => saveOf(pm, prefix, name),
 			titan: pm.titan,
+			simcities: pm.simcities,
 			say: (text) => log(`${prefix}say: ${text}`),
 			log: (s) => log(`${prefix}${s}`),
 			now: () => performance.now(),
@@ -390,6 +395,7 @@ if (live) {
 	const runOf = (pm, con, prefix) => ({
 		m: pm.m,
 		con,
+		simcities: pm.simcities,
 		bootDisk: pm.bootDisk,
 		screens: pm.fbs.length,
 		seconds: () => pm.m.cpu.cycles / SECOND,
@@ -445,6 +451,7 @@ async function finish(why) {
 	};
 	for (const [n, p] of [["m0", primary], ...peers.map((p) => [p.name, p])]) {
 		if (p.titan.text()) writeFileSync(join(out, `${n}-titan.txt`), p.titan.text());
+		if (p.simcities.text()) writeFileSync(join(out, `${n}-simcity.txt`), p.simcities.text());
 	}
 	writeFileSync(join(out, "report.yml"), stringify(report));
 	process.stderr.write(`\n${stringify(report)}`);

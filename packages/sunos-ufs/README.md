@@ -148,3 +148,32 @@ skipped when those are missing, and write only to overlays in memory, never to t
 - The page: a catalog entry naming the image a snapshot runs on, checked against `disk.yml`.
 - Done: the NeWS workstation's two disks are built through it
   (`../cabinet/sparcstation/news-workstation/build.sh`).
+
+## Mounting an image on the Mac [proposed] (Don, 16 December 2026)
+
+A disk image mounted read-write on the Mac, at a directory, for building and browsing a disk
+while no emulator runs on it: Finder, `cp`, an editor and `git diff` on a Sun's files, then
+`sunos-ufs check` before it boots again. A running machine is another matter: its kernel holds
+the superblock, cylinder groups, inodes and directories in memory and writes them back when it
+likes, so a write from outside is lost or corrupts the file system. A running machine's files go
+through its own kernel instead, by its NFS server through Titan
+(`../cabinet/VIRTUAL-NETWORK.md`, "Titan on the network").
+
+- **No FUSE.** The Mac has neither macFUSE nor FUSE-T, and macFUSE's kernel extension needs
+  Recovery to allow. `mount_nfs` comes with macOS, so `sunos-ufs mount IMAGE DIR` serves the
+  image as NFS version 3 over TCP on localhost, from Node, and mounts it:
+  `mount -t nfs -o vers=3,tcp,port=P,mountport=P,locallocks,nolocks,noac localhost:/ DIR`. One
+  program answers MOUNT and NFS on one port, so no portmapper.
+- **What it needs from `Ufs`.** It has `lookup`, `stat`, `entries`, `readRange`, `writeFile`,
+  `mkdir`, `unlink`, `rmdir` and symlinks. It lacks `rename`, a write at an offset, truncation,
+  and setting a mode, owner or times on an existing inode. NFS writes come in pieces: a file
+  open for writing is kept in memory and written whole at COMMIT, or when it has been quiet for
+  a second.
+- **Names and owners.** The Mac sees the image's own uids, gids and modes, as an NFS client sees
+  any server's; a Mac user is not mapped to `don` or `root`. File handles are the inode number
+  and its generation.
+- **One writer.** `mount` takes a lock on the image, and the emulator and `sunos-ufs` refuse an
+  image that is locked. `umount` flushes, unlocks and runs `check`.
+- **Other disks later.** The same server can front any file system a cabinet emulates, through
+  one interface: the PDP-10's, the Apple II's DOS 3.3 and ProDOS disks.
+

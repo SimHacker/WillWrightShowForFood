@@ -61,7 +61,7 @@ test("parts: long lines in pieces, lines of the text ended with +", () => {
 	assert.deepEqual(partsOf("u", "7", "ab\ncd", 3), ["u+ 7 ab", "u 7 cd"]);
 	assert.deepEqual(partsOf("u", "7", "", 3), ["u 7 "]);
 	assert.deepEqual(partsOf("c", "", "abcd", 3), ["c- abc", "c d"]);
-	assert.deepEqual(partsOf("u", "1", "a\x03b\u00e9", 10), ["u 1 a?b?"]);
+	assert.deepEqual(partsOf("u", "1", "a\x03b\u00e9\u2014", 10), ["u 1 a?b\u00e9?"]);
 });
 
 test("eval: results, errors, and requests in parts", async () => {
@@ -113,7 +113,7 @@ test("no answer: eval fails after its time, and close fails the rest", async () 
 	await assert.rejects(waiting, /closed/);
 });
 
-test("files: b ID N brings N raw bytes to the request; text loses its parity bit", async () => {
+test("files: b ID N brings N bytes to the request", async () => {
 	const [page, guest] = cable();
 	const sc = new SimCityTcl(page);
 	const asked: string[] = [];
@@ -121,33 +121,27 @@ test("files: b ID N brings N raw bytes to the request; text loses its parity bit
 	const r = sc.call("SCNSaveCity");
 	assert.deepEqual(asked, ["u 1 SCNSaveCity\n"]);
 	guest.write("b 1 6\r\n\x00\n\xff\x80A");
-	guest.write("\r\xf5 1 6\n\xf5. 1 ok\n");
+	guest.write("\ru 1 6\nu. 1 ok\n");
 	const got = await r;
 	assert.equal(got.result, "6");
 	assert.deepEqual([...(got.bytes ?? [])], [0, 10, 255, 128, 65, 13]);
 	sc.close();
 });
 
-test("files: r ID N takes the upload, and the page sends nothing else until it is sent", async () => {
+test("files: upload gives a request's bytes once, when SimCity asks for as many", async () => {
 	const [page, guest] = cable();
 	const sc = new SimCityTcl(page);
 	const asked: string[] = [];
 	guest.read((t) => asked.push(t));
 	const load = sc.call("SCNLoadCity 3 x", { upload: Uint8Array.of(1, 0, 255) });
 	const year = sc.eval("sim Year");
-	sc.console.write("sim Funds\n");
-	const second = sc.call("SCNLoadCity 1 y", { upload: Uint8Array.of(7) });
-	const after = sc.eval("sim Speed");
-	assert.deepEqual(asked, ["u 1 SCNLoadCity 3 x\n"]);
-	guest.write("r 1 3\n");
-	assert.deepEqual(asked, ["u 1 SCNLoadCity 3 x\n", "\x01\x00\xff", "u 2 sim Year\n", "c sim Funds\n", "u 3 SCNLoadCity 1 y\n"]);
+	assert.deepEqual(asked, ["u 1 SCNLoadCity 3 x\n", "u 2 sim Year\n"]);
+	assert.equal(sc.upload("1", 2), null);
+	assert.equal(sc.upload("2", 3), null);
+	assert.deepEqual([...(sc.upload("1", 3) ?? [])], [1, 0, 255]);
+	assert.equal(sc.upload("1", 3), null);
 	guest.write("u 1 x\nu. 1 ok\nu 2 1900\nu. 2 ok\n");
 	assert.equal((await load).result, "x");
 	assert.equal(await year, "1900");
-	guest.write("u. 3 error\n");
-	await assert.rejects(second, /error/);
-	assert.equal(asked.at(-1), "u 4 sim Speed\n");
-	guest.write("u 4 3\nu. 4 ok\n");
-	assert.equal(await after, "3");
 	sc.close();
 });

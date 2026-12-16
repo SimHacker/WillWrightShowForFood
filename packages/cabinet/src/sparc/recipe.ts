@@ -1,3 +1,4 @@
+import type { SimCityPort } from "@wwsff/simcitynet";
 import type { TitanConsole } from "../net/titan-console.js";
 import { type Picture } from "../angel/png.js";
 import { findPicture, rectHash, type Point, type Rect } from "../angel/picture.js";
@@ -110,6 +111,8 @@ export interface RecipeHost {
 	now?: () => number;
 	/** Titan on the machine's network: the device and port `titan` (TitanConsole). */
 	titan?: TitanConsole;
+	/** The port the machine's SimCitys dial, Titan's 7777: the port `simcity`, what they say, and lines to SimCity for X11. */
+	simcities?: SimCityPort;
 }
 
 /** Wakes at cycles, once each, so a machine idling does not run past them. */
@@ -275,13 +278,14 @@ export function sunAdapter(host: RecipeHost): MachineAdapter {
 		screens: host.screens.map(sunScreen),
 		...(host.desktop ? { desktop: host.desktop } : {}),
 		templates: host.templates,
-		ports: { a: port("a"), b: port("b"), ...(host.titan ? { titan: { text: () => host.titan!.text(), send: (t: string) => host.titan!.send(t) } } : {}) },
+		ports: { a: port("a"), b: port("b"), ...(host.titan ? { titan: { text: () => host.titan!.text(), send: (t: string) => host.titan!.send(t) } } : {}), ...(host.simcities ? { simcity: { text: () => host.simcities!.text(), send: (t: string) => host.simcities!.line("x11").write(t) } } : {}) },
 		defaultPort: "a",
 		keys,
 		pointer,
 		devices: {
 			...(keys ? { kbd: { event: (kind, args) => (kind === "text" ? keys.type(String(args[0])) : (kind === "down" || kind === "up") && keys.key(Number(args[0]), kind === "down")) } } : {}),
 			...(host.titan ? { titan: { event: (kind: string, args: (string | number)[]) => host.titan!.event(kind, args) } } : {}),
+			...(host.simcities ? { simcity: simcityDevice(host.simcities) } : {}),
 			...(pointer ? { mouse: { event: (kind, args) => (kind === "move" ? pointer.move(Number(args[0]), Number(args[1]), 1) : kind === "button" && pointer.button(Number(args[0]), !!Number(args[1]))) } } : {}),
 		},
 		...(host.shot ? { shot: host.shot } : {}),
@@ -289,6 +293,32 @@ export function sunAdapter(host: RecipeHost): MachineAdapter {
 		...(host.say ? { say: host.say } : {}),
 		...(host.log ? { log: host.log } : {}),
 		...(host.now ? { wall: host.now } : {}),
+	};
+}
+
+/**
+ * SimCity for X11 as a recipe's device, through the port it dials, with what happens noted in
+ * the port's text:
+ *
+ *   event: [simcity, save]         SimCity saves the city and sends it: "saved N bytes"
+ *   event: [simcity, load, NAME]   sends the city saved last back, as NAME: "loaded NAME"
+ */
+function simcityDevice(port: SimCityPort): { event: (kind: string, args: (string | number)[]) => void } {
+	let saved: Uint8Array | null = null;
+	const failed = (e: Error) => port.note(`simcity error: ${e.message}`);
+	return {
+		event: (kind, args) => {
+			const city = port.city("x11");
+			if (kind === "save")
+				city.save().then((bytes) => {
+					saved = bytes;
+					port.note(`saved ${bytes.length} bytes`);
+				}, failed);
+			else if (kind === "load") {
+				if (!saved) return port.note("simcity error: nothing saved to load");
+				city.load(saved, String(args[0] ?? "city")).then((name) => port.note(`loaded ${name}`), failed);
+			} else port.note(`simcity: no ${kind}`);
+		},
 	};
 }
 

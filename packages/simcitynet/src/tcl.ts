@@ -2,8 +2,9 @@ import { Listeners, type Port } from "./port.js";
 
 /**
  * SimCity's Tcl on a byte port, the client half of SimCityNet's protocol, whose other half is
- * simcitynet.tcl in SimCity on the guest's ttyb (WWSFF packages/cabinet/LINES.md, "SimCity's
- * console"). One line carries these, tagged:
+ * simcitynet.tcl in SimCity, on the connection SimCity dials to Titan (WWSFF
+ * packages/cabinet/VIRTUAL-NETWORK.md, "SimCity without serial lines"). One line carries these,
+ * tagged:
  *
  * - the console (`c`), which a person types on: `console` is a line that a terminal plugs into,
  *   where SimCity answers as a Tcl shell does, with a prompt when a command is done and another
@@ -12,14 +13,12 @@ import { Listeners, type Port } from "./port.js";
  *   command and gives a promise of its result. `traffic` is a line that shows each request and
  *   answer on it, both ways, for a terminal kept closed until someone wants to see;
  * - events (`e`), what SimCity tells as it happens, such as its messages, to `onEvent`;
- * - files, both ways, for a request: `b ID N` from SimCity, then N bytes of a file it sends;
- *   `r ID N` from SimCity, asking for the N bytes `call`'s `upload` holds. The line is raw, 8
- *   bits, for those bytes alone, and this side sends nothing
- *   else until an upload is done.
+ * - files, for a request: `b ID N` from SimCity, then N bytes of a file it sends. A file to
+ *   SimCity, `call`'s `upload`, goes on a connection of its own, which SimCityPort answers with
+ *   `upload`: Tcl 6's strings end at a NUL.
  *
- * The guest's tty keeps 255 characters of a line, so long text goes in parts of `part`, and it
- * is 7 bits with the control characters its line discipline acts on, so those are sent as `?`.
- * Its text comes with even parity in the eighth bit, which is dropped here.
+ * Text of several lines goes in parts, and so does a line longer than `part`. Control
+ * characters are sent as `?`.
  */
 export type SimCityTclOpts = {
 	/** The most characters of text in one line sent. */
@@ -48,9 +47,9 @@ type Pending = {
 	timer: ReturnType<typeof setTimeout> | null;
 };
 
-/** Text the guest's line discipline passes through as it is: printable ASCII and tab. */
+/** Text that goes on a line as it is: control characters, and what is not one byte, as `?`. */
 export function lineSafe(text: string): string {
-	return text.replace(/[^\t\x20-\x7e]/g, "?");
+	return text.replace(/[^\t\x20-\x7e\xa0-\xff]/g, "?");
 }
 
 /** `text` in pieces of at most `n`, and one empty piece for empty text. */
@@ -78,8 +77,6 @@ export function partsOf(tag: string, id: string, text: string, part: number): st
 	return out;
 }
 
-const seven = (s: string) => s.replace(/[\x80-\xff]/g, (c) => String.fromCharCode(c.charCodeAt(0) & 0x7f));
-
 export class SimCityTcl {
 	readonly console: Port;
 	readonly traffic: Port;
@@ -96,16 +93,13 @@ export class SimCityTcl {
 	/** What has come and is not yet a whole line, or the rest of a file. */
 	private buf = "";
 	private file: { id: string; left: number; chunks: string[]; size: number } | null = null;
-	/** The request whose upload the line waits for, and what waits to be sent after it. */
-	private holding: string | null = null;
-	private held: { text: string; id: string; upload: boolean }[] = [];
 	private typedPart = "";
 
 	constructor(
 		private readonly port: Port,
 		opts: SimCityTclOpts = {},
 	) {
-		this.part = opts.part ?? 200;
+		this.part = opts.part ?? 4000;
 		this.timeoutMs = opts.timeoutMs ?? 60_000;
 		this.prompt = opts.prompt ?? "% ";
 		this.more = opts.more ?? "> ";
@@ -138,13 +132,13 @@ export class SimCityTcl {
 			const timer = timeoutMs
 				? setTimeout(() => {
 						this.trafficOut.hear(`! ${id} no answer in ${Math.round(timeoutMs / 1000)} s\n`);
-						this.finish(id, new Error("SimCity did not answer: is simcitynet.tcl's console running on ttyb?"));
+						this.finish(id, new Error("SimCity did not answer: is it connected to Titan (simcitynet.tcl's SCNDial)?"));
 					}, timeoutMs)
 				: null;
 			this.pending.set(id, { lines: [], bytes: null, upload: opts.upload ?? null, resolve, reject, timer });
 			const parts = partsOf("u", id, command, this.part);
 			for (const p of parts) this.trafficOut.hear(`> ${p}\n`);
-			this.send(parts, id, !!opts.upload);
+			this.send(parts);
 		});
 	}
 
@@ -165,24 +159,18 @@ export class SimCityTcl {
 		for (const id of [...this.pending.keys()]) this.finish(id, new Error(`request ${id}: the line closed`));
 	}
 
-	/** Lines to the guest, or held while an upload is under way; a request with an upload holds what follows it. */
-	private send(lines: string[], id = "", upload = false): void {
-		const text = lines.map((l) => `${l}\n`).join("");
-		if (this.holding) this.held.push({ text, id, upload });
-		else {
-			this.port.write(text);
-			if (upload) this.holding = id;
-		}
+	/** The bytes request `id` came with, once, if there are `n` of them: SimCity's `r PID ID N`. */
+	upload(id: string, n: number): Uint8Array | null {
+		const p = this.pending.get(id);
+		if (!p?.upload || p.upload.length !== n) return null;
+		const bytes = p.upload;
+		p.upload = null;
+		this.trafficOut.hear(`> ${n} bytes\n`);
+		return bytes;
 	}
 
-	private release(id: string): void {
-		if (this.holding !== id) return;
-		this.holding = null;
-		while (this.held.length && !this.holding) {
-			const h = this.held.shift() as (typeof this.held)[number];
-			this.port.write(h.text);
-			if (h.upload) this.holding = h.id;
-		}
+	private send(lines: string[]): void {
+		this.port.write(lines.map((l) => `${l}\n`).join(""));
 	}
 
 	private finish(id: string, error: Error | null): void {
@@ -190,8 +178,6 @@ export class SimCityTcl {
 		if (!p) return;
 		this.pending.delete(id);
 		if (p.timer) clearTimeout(p.timer);
-		this.held = this.held.filter((h) => h.id !== id);
-		this.release(id);
 		if (this.file?.id === id) this.file = null;
 		if (error) p.reject(error);
 		else p.resolve({ result: p.lines.join("\n"), bytes: p.bytes });
@@ -220,7 +206,7 @@ export class SimCityTcl {
 			}
 			const nl = this.buf.indexOf("\n");
 			if (nl < 0) return;
-			const line = seven(this.buf.slice(0, nl)).replace(/\r$/, "");
+			const line = this.buf.slice(0, nl).replace(/\r$/, "");
 			this.buf = this.buf.slice(nl + 1);
 			this.hear(line);
 		}
@@ -254,19 +240,6 @@ export class SimCityTcl {
 				const [id, n] = word(rest);
 				const size = Number(n);
 				if (Number.isInteger(size) && size > 0) this.file = { id, left: size, chunks: [], size };
-				return;
-			}
-			case "r": {
-				this.trafficOut.hear(`< ${line}\n`);
-				const [id, n] = word(rest);
-				const p = this.pending.get(id);
-				if (!p?.upload || Number(n) !== p.upload.length) return;
-				let s = "";
-				for (const b of p.upload) s += String.fromCharCode(b);
-				this.port.write(s);
-				this.trafficOut.hear(`> ${p.upload.length} bytes\n`);
-				p.upload = null;
-				this.release(id);
 				return;
 			}
 			case "e": {

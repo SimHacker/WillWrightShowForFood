@@ -177,7 +177,7 @@ What Titan talks to in the guest:
   executing it. That depends on how HyperLook's client connection takes events, to be read from
   its client library.
 
-### SimCity without serial lines [proposed] (Don, 16 December 2026)
+### SimCity without serial lines [partly built] (Don, 16 December 2026)
 
 SimCity's control surface leaves ttyb for good, and ttyb goes back to being a serial line. TCP
 ports take its place, and one machine can then run more than one SimCity: SimCity for X11 and
@@ -185,20 +185,46 @@ HyperLook SimCity side by side on one SPARCstation, both driven from the page, t
 with WASM Micropolis running on its own as a third city behind the same API (`@micropolis/city`'s
 `SimCity`).
 
-- **One port, many callers.** Every SimCity dials Titan's 7777 and says first what it is:
-  `h KIND HOST PID` (`h x11 tumtum 261`). Titan keeps one `SimCityTcl` per caller, keyed by the
-  caller's address and PID, and the link and the page name a city by machine and kind.
-- **A file to SimCity on its own connection.** For a request with a file, SimCity dials 7777
-  again and says `r PID ID N`; Titan writes the N bytes and closes, and SimCity's `copyfile`
-  stops at the end. Files from SimCity stay on the control connection (`b ID N`, then the bytes).
-- **The protocol without the tty.** No parity bit to drop, no 255-character lines, no control
-  characters to hide from a line discipline, and no holding the line while a file goes up. The
-  parts (`-`, `+`) stay for text of several lines.
-- **Multiplayer's lines move too.** `join` and `name`, which the page sends to `SCNJoins`, go on
-  the control connection.
-- **What goes.** `SCNListen`, `SCNHear`, `SCNRaw` and the shell that read ttyb while SimCity was
-  not running; the page's "Serial port B: SimCity's console" choice; `SimCityTcl`'s tty options;
-  the probes' `port: b` steps, which become `port: titan`.
+- **One port, many callers [built].** Every SimCity dials Titan's 7777 and says first what it
+  is: `h KIND HOST PID` (`h x11 tumtum 261`; the PID is TclX's `id process`, as this Tcl has no
+  `pid`). `SimCityPort` (`@wwsff/simcitynet`, `calls.ts`) keeps one line and one `SimCityTcl`
+  per kind, which last while SimCitys of that kind come and go; the latest to call in has the
+  line. `sparc-recipe.mjs` gives each machine one, as the recipe port `simcity` and the link's
+  `simcity()`.
+- **A file to SimCity on its own connection [built].** For a request with a file, SimCity dials
+  7777 again and says `r PID ID N`; Titan writes the N bytes and closes, and SimCity's
+  `copyfile` stops at the end. Files from SimCity stay on the control connection (`b ID N`,
+  then the bytes). The probe saves the city to Titan (27120 bytes) and loads it back so.
+- **The protocol without the tty [built].** No parity bit to drop, no 255-character lines, no
+  control characters to hide from a line discipline, no raw line, no holding the line while a
+  file goes up. The parts (`-`, `+`) stay for text of several lines.
+- **Multiplayer's lines move too.** `join` and `name` go on the control connection. **[proposed]**
+  The page sends them again each time SimCity calls in.
+- **What went.** `SCNListen`, `SCNRaw`, the shell that read ttyb while SimCity was not running,
+  and `SimCityTcl`'s tty handling. **[proposed]** The page's "Serial port B: SimCity's console"
+  choice, with the worker passing Titan's connections on 7777 to the page; the probes still on
+  `port: b`.
+- **[open] `sim CityName` answers garbage** in this build: `tU\` in the snapshot's game, and after
+  a load a piece of Tcl source, `ts State] && ("$State" != "play")`, so `SCNLoadCityFile`'s answer
+  and `SCNCity`'s name are not to be trusted until it is understood.
+
+### A running machine's files from the Mac [proposed] (Don, 16 December 2026)
+
+A file written into a running machine's disk image is lost or corrupts the file system: its
+kernel holds the superblock, cylinder groups, inodes and directories in memory. So the files of a
+running machine go through its own kernel. A stopped machine's image can be mounted on the Mac
+directly ([sunos-ufs](../sunos-ufs/README.md), "Mounting an image on the Mac").
+
+- **Get and put by rsh.** `cat PATH` brings a file out and `cat > PATH` puts one in, 8 bits both
+  ways, as root; as link ops, the CLI names a file and gets its bytes.
+- **The machine's NFS server.** SunOS 4 serves NFS version 2 over UDP (`nfsd`, `mountd`,
+  `portmap`). With `/etc/exports` on the disk, the daemons started, and a UDP relay in Titan from
+  a port on the Mac's localhost, the Mac mounts the running machine read-write:
+  `mount -t nfs -o vers=2,udp,port=P,mountport=Q,resvport localhost:/ DIR`. Titan has no UDP yet
+  beyond TFTP at `.1`. Whether macOS's `mount_nfs` still speaks version 2 is to be tried.
+- **A mailbox disk, for bulk.** A SCSI target with no file system, whose blocks Titan's code
+  answers (`ScsiDisk` takes any `BlockDevice`); the guest reads and writes it with `dd` on the raw
+  device, which skips the buffer cache.
 
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 
