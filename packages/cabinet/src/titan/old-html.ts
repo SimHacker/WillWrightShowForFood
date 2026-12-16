@@ -24,9 +24,18 @@ export function latin1Html(html: string): string {
 	return html.replace(/[^\x00-\xff]|\u00a0/gu, (c) => ASCII[c] ?? `&#${c.codePointAt(0)};`);
 }
 
-/** Svelte's server output for these browsers: its hydration comments gone, and `<hr/>` as `<hr>`. */
+/**
+ * Svelte's server output for these browsers: its hydration comments gone, `<hr/>` as `<hr>`, and
+ * a line before each block tag, for View Source. Inside a <PRE> there are only text and links.
+ */
 export function oldHtml(html: string): string {
-	return latin1Html(html.replace(/<!--[\s\S]*?-->/g, "").replace(/<([a-zA-Z][a-zA-Z0-9]*)([^<>]*?)\s*\/>/g, "<$1$2>"));
+	return latin1Html(
+		html
+			.replace(/<!--[\s\S]*?-->/g, "")
+			.replace(/<([a-zA-Z][a-zA-Z0-9]*)([^<>]*?)\s*\/>/g, "<$1$2>")
+			.replace(/\s*(<(?:h[1-6]|p|pre|ul|ol|dl|li|hr|address|table|tr)\b)/gi, "\n$1")
+			.replace(/^\n/, ""),
+	);
 }
 
 /** A whole page: a title, and a component rendered with its props as the body. */

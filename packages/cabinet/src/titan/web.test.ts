@@ -4,7 +4,8 @@ import { Adapter, ROUTER_IP } from "../net/adapter.js";
 import { answerText, parseHead } from "../net/http.js";
 import type { Conn } from "../net/stack.js";
 import { oldHtml } from "./old-html.js";
-import { TitanWeb } from "./web.js";
+import { tableRows } from "./report.js";
+import { TitanWeb, columns } from "./web.js";
 
 /** Everything Titan answers on one connection to its own port 80, as a browser at the other end gets it. */
 async function fetchFromTitan(net: Adapter, request: string): Promise<string> {
@@ -27,17 +28,35 @@ test("http: a request's head, 0.9 to 1.1, and the answer's", () => {
 });
 
 test("old HTML: no Svelte comments, no XHTML slashes, Latin-1 with ASCII punctuation", () => {
-	assert.equal(oldHtml("<!--[--><p>a \u2014 b\u2019s \u2603</p><hr/><br /><!--]-->"), "<p>a -- b's &#9731;</p><hr><br>");
+	assert.equal(oldHtml("<!--[--><p>a \u2014 b\u2019s \u2603</p><hr/><br /><!--]-->"), "<p>a -- b's &#9731;</p>\n<hr><br>");
 });
 
-test("Titan's web: hello at /, a file put by HTTP got back, 404 for the rest, over Titan's own TCP", async () => {
+test("columns and tables: padded, a row's first cell linked", () => {
+	assert.equal(columns([["a", 1], ["bbb", 22]]), "a     1\nbbb  22");
+	assert.deepEqual(tableRows({ head: ["PID", "CMD"], rows: [[1, "init"], [22, "sh"]], hrefs: ["/sunos/1", "/sunos/22"], left: [1] }), [
+		{ first: "PID", rest: "  CMD" },
+		{ href: "/sunos/1", first: "  1", rest: "  init" },
+		{ href: "/sunos/22", first: " 22", rest: "  sh" },
+	]);
+});
+
+test("Titan's web: the dashboard, reports and their pages, a file put by HTTP got back, 404 for the rest, over Titan's own TCP", async () => {
 	const net = new Adapter();
 	const web = new TitanWeb(net);
-	const hello = await fetchFromTitan(net, "GET / HTTP/1.0\r\nUser-Agent: Mozilla/1.0N\r\n\r\n");
-	assert.match(hello, /^HTTP\/1\.0 200 OK\r\n/);
-	assert.match(hello, /<H1>|<h1>Titan<\/h1>/);
-	assert.match(hello, /Listening on 80\./);
-	assert.doesNotMatch(hello, /<!--|\/>/);
+	web.add({ path: "/things", title: "Things", summary: () => "two things", blocks: (sub) => (sub === "" ? [{ table: { rows: [["one"], ["two"]], hrefs: ["/things/one"] } }] : sub === "one" ? [{ p: "The first thing." }] : null) });
+	const dash = await fetchFromTitan(net, "GET / HTTP/1.0\r\nUser-Agent: Mozilla/1.0N\r\n\r\n");
+	assert.match(dash, /^HTTP\/1\.0 200 OK\r\n/);
+	assert.match(dash, /<h1>Titan<\/h1>/);
+	assert.match(dash, /<h2><a href="\/tcp">TCP<\/a><\/h2>\s*<pre>listening on 80\n/);
+	assert.match(dash, /<h2><a href="\/things">Things<\/a><\/h2>\s*<pre>two things<\/pre>/);
+	assert.match(dash, /<b>Titan<\/b> \| +<a href="\/network">Network<\/a>/);
+	assert.doesNotMatch(dash, /<!--|\/>/);
+	assert.match(await fetchFromTitan(net, "GET /things/ HTTP/1.0\r\n\r\n"), /<pre><a href="\/things\/one">one<\/a>\ntwo\n<\/pre>/);
+	assert.match(await fetchFromTitan(net, "GET /things/one HTTP/1.0\r\n\r\n"), /<title>Things: one<\/title>[\s\S]*<p>The first thing\.<\/p>/i);
+	assert.match(await fetchFromTitan(net, "GET /things/three HTTP/1.0\r\n\r\n"), /^HTTP\/1\.0 404/);
+	const tcp = await fetchFromTitan(net, "GET /tcp HTTP/1.0\r\n\r\n");
+	assert.match(tcp, /<pre>port  service\n  80  http\n<\/pre>/);
+	assert.match(await fetchFromTitan(net, "GET /web HTTP/1.0\r\n\r\n"), /Mozilla\/1\.0N[\s\S]*GET +\/tcp +200/);
 	const zeroNine = await fetchFromTitan(net, "GET /\r\n");
 	assert.match(zeroNine, /^<HTML>/);
 	const file = Uint8Array.of(0, 1, 2, 255);
@@ -46,7 +65,8 @@ test("Titan's web: hello at /, a file put by HTTP got back, 404 for the rest, ov
 	assert.deepEqual([...net.stored.get("city.cty")!], [...file]);
 	const got = await fetchFromTitan(net, "GET /files/city.cty HTTP/1.0\r\n\r\n");
 	assert.ok(got.endsWith("\r\n\r\n\x00\x01\x02\xff"));
-	assert.match(await fetchFromTitan(net, "GET / HTTP/1.0\r\n\r\n"), /href="\/files\/city\.cty">city\.cty<\/a>, 4 bytes/);
+	assert.match(await fetchFromTitan(net, "GET /files HTTP/1.0\r\n\r\n"), /href="\/files\/city\.cty">city\.cty<\/a>, 4 bytes/);
+	assert.match(await fetchFromTitan(net, "GET / HTTP/1.0\r\n\r\n"), /1 file, 4 bytes: city\.cty/);
 	assert.match(await fetchFromTitan(net, "GET /nothing HTTP/1.0\r\n\r\n"), /^HTTP\/1\.0 404 Not Found/);
 	web.stop();
 });

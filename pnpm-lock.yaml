@@ -117,6 +117,9 @@ importers:
       '@wwsff/catalog':
         specifier: workspace:*
         version: link:../catalog
+      '@wwsff/sunos-ufs':
+        specifier: workspace:*
+        version: link:../sunos-ufs
       typescript:
         specifier: ^5.8.0
         version: 5.9.3

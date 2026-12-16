@@ -285,16 +285,34 @@ they are reached.
   version is HTTP/0.9). No HTTPS, which none of them speak. Pages are Svelte components rendered
   on the server, compiled by `scripts/build-svelte.mjs`, into the HTML of 1994
   (`src/titan/old-html.ts`, by `www.py`'s rules): no style sheets, no scripts, no `<!-- -->`
-  from Svelte, `<hr>` not `<hr/>`, ISO 8859-1 with ASCII punctuation. The first page, `/`, says
-  hello with Titan's counts, connections, files and the SimCitys on its line;
-  `/files/NAME` gets and PUTs Titan's files (`src/titan/web.ts`). The page's worker and
-  `sparc-recipe.mjs` both run it.
+  from Svelte, `<hr>` not `<hr/>`, ISO 8859-1 with ASCII punctuation, and no tables, which
+  Netscape 1.0 lacks: columns are `<PRE>`, with a row's first cell a link.
+- **Titan's dashboard [built].** `/` greets the browser by its address, says what Titan runs in,
+  and links the machine's own site; then each report's few lines, its heading a link to its page,
+  and every page has the reports' links at the top and bottom. A report (`src/titan/report.ts`)
+  is a path, a title, a summary and blocks, with pages under its path; one Svelte component,
+  `pages/Page.svelte`, draws them all, so whoever runs Titan adds a report without Svelte
+  (`TitanWeb.add`). Titan's own:
+  - `/network`: its addresses and the guest's, IP and Ethernet; the guest's names; the counts;
+  - `/tcp`: ports listened on, with their `/etc/services` names; connections; counts;
+  - `/files`: its files, linked, with sizes; `/files/NAME` gets one and PUT stores one;
+  - `/web`: the browsers that have asked, by User-Agent, and the last hundred requests.
+
+  The page's worker adds `/machine` (model, clock, memory, cycles, its time and speed, pace,
+  screens, and each disk's image, size, what has been fetched and written). Both the worker and
+  `sparc-recipe.mjs` add `/sunos` (`src/titan/sunos-report.ts`): what `ps` and `vmstat` would say,
+  read from the kernel's memory through /vmunix's symbols; `/sunos/PID` for one process, with its
+  parent, children and open files; `/sunos/net` for every socket, as `netstat -a`, with the
+  processes that have it. The recipe adds `/simcity`, the SimCitys on Titan's 7777.
+  `probe-titan-dev.yml` fetches the dashboard, `/sunos` and `/sunos/net` from the guest with
+  `telnet`, and finds SimCity's own connection to Titan in the guest kernel's sockets.
 - **Markdown as pages [proposed].** The repo's markdown, served as the pages `www.py` makes at
   build time, but on request: markdown-it, tables as definition lists for Netscape 1.0, links to
   `.md` as links to pages, PNG as GIF.
-- **An admin interface [proposed].** Titan's web grows into the cabinet's own console, for any
-  browser on any machine: the machines, the network panel's connections, SimCity's line, the
-  files, the printer's queue.
+- **An admin interface [proposed].** The dashboard grows from reading into doing, for any
+  browser on any machine: forms (Netscape 1.0 has them) to set the pace, kill a process, put a
+  file, hang up a SimCity, and later the printer's queue. Reports gain actions the way they
+  gained pages, as paths under their own.
 - **WebDAV [proposed].** Titan's trees (its files, the repo's, `/tmp`, `/browser`) by WebDAV on
   the same server: `PROPFIND`, `MKCOL`, `PUT`, `DELETE`, `MOVE`, so anything that speaks it,
   the Mac's Finder included, browses Titan as a disk, and a Sun's client can too.

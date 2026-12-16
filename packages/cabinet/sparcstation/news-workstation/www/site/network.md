@@ -57,8 +57,9 @@ here is the other player's home page, and `http://player1/~don/` their don's.
 The router, 192.168.60.1, is `titan` in `/etc/hosts`. It is the cabinet itself, the program
 running this machine in the browser, and it answers on the network as a host of its own.
 
-- [Titan's web](http://titan/): its own pages, with what it has seen on the network, its
-  connections, and its files.
+- [Titan's web](http://titan/): a dashboard of what Titan knows, with a page for each part: the
+  network, its connections, its files, the browsers that have asked, this machine, and SunOS as
+  `ps` and `netstat` would tell it, read from the kernel's memory from outside.
 - SimCity calls Titan on port 7777, and the page runs the game through that connection.
 - Titan logs in here as root by `rsh` to put files on this machine and run things for the
   page.

@@ -27,7 +27,8 @@ import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { Adapter } from "../dist/net/adapter.js";
 import { TitanConsole } from "../dist/net/titan-console.js";
-import { TitanWeb, columns } from "../dist/titan/web.js";
+import { TitanWeb, sunosReport, vmunixSymbols } from "../dist/titan/web.js";
+import { Ufs, partitionDevice, readLabel } from "@wwsff/sunos-ufs";
 import { SimCityPort } from "@wwsff/simcitynet";
 import { Switch } from "../dist/net/switch.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
@@ -136,7 +137,27 @@ function buildMachine() {
 	// Files the guest puts by TFTP or HTTP, noted in Titan's text; and Titan's web on 80.
 	net.received = (name, bytes) => titan.note(`received ${name} ${bytes.length} bytes`);
 	const web = new TitanWeb(net);
-	web.sections = () => (simcities.list.length ? [{ title: "SimCity", text: columns(simcities.list.map((c) => [c.kind, c.host, c.pid, c.remote])) }] : []);
+	web.add({
+		path: "/simcity",
+		title: "SimCity",
+		summary: () => (simcities.list.length ? simcities.list.map((c) => `${c.kind} on ${c.host}, pid ${c.pid}`).join("\n") : "no SimCity has called"),
+		blocks: (sub) => (sub ? null : [simcities.list.length ? { table: { head: ["kind", "host", "pid", "from"], rows: simcities.list.map((c) => [c.kind, c.host, c.pid, c.remote]), left: [0, 1, 3] } } : { p: "No SimCity has called Titan on 7777." }]),
+	});
+	const bootBlocks = blocks[3] ?? blocks.find(Boolean);
+	let syms;
+	web.add(
+		sunosReport(() => {
+			if (syms === undefined) {
+				try {
+					const device = { blocks: bootBlocks.blocks, read: (lba, n, into) => bootBlocks.read(lba, n, into), write: () => false };
+					syms = vmunixSymbols(new Ufs(partitionDevice(device, readLabel(device), "a")));
+				} catch (e) {
+					syms = `The boot disk's root holds no SunOS 4 file system (${e.message}).`;
+				}
+			}
+			return typeof syms === "string" ? { m, syms: null, note: syms } : { m, syms, note: "" };
+		}),
+	);
 	return { m, net, titan, simcities, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
 }
 

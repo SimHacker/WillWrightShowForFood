@@ -5,7 +5,8 @@ about: >
   rsh, which fetches simcitynet.tcl onto the machine; SimCity dialing Titan's 7777 and saying what
   it is, a request, a Talk line heard as e chat, the city saved to Titan and loaded back on a file
   connection of its own; NeWS on 2000; SunOS's tftp putting a file on Titan and getting it back;
-  and Titan's web, its hello page fetched by telnet.
+  and Titan's web fetched by telnet: its dashboard, and its SunOS pages, which read ps and
+  netstat from the guest kernel's memory.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 serve: ../../news-workstation
@@ -45,5 +46,11 @@ steps:
   - wait: { console: "tftp both ways", port: titan, within: 120 }
   - event: [titan, rsh, "(echo 'GET / HTTP/1.0'; echo; sleep 5) | telnet titan 80 | grep istening | tr a-z A-Z"]
   - wait: { console: "LISTENING ON 80 7777", port: titan, within: 120 }
+  - event: [titan, rsh, "(echo 'GET /sunos HTTP/1.0'; echo; sleep 10) | telnet titan 80 | sed 's/<[^>]*>//g' | grep -w inetd | tr a-z A-Z"]
+  - wait: { console: "INETD", port: titan, within: 120 }
+    note: ps from outside, read from the kernel's memory by Titan, fetched by the guest
+  - event: [titan, rsh, "(echo 'GET /sunos/net HTTP/1.0'; echo; sleep 10) | telnet titan 80 | sed 's/<[^>]*>//g' | grep 1.7777 | tr a-z A-Z"]
+  - wait: { console: "ESTABLISHED", port: titan, within: 120 }
+    note: SimCity's own connection to Titan, found in the guest kernel's socket table by Titan
   - wait: 5
   - shot: titan
