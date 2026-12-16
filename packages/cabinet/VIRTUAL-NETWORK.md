@@ -154,6 +154,13 @@ What listens in the guest:
   its own dictionary stack, as psh's are. Sending `executive` makes that connection a read,
   evaluate, print loop. `(%socketlPORT) (r) file` and `acceptconnection` listen on any other
   port.
+- **A root shell, for magic.** Nothing to add to the guest. Root's `.rhosts` says `+`
+  (`build.sh`), as `/etc/hosts.equiv` did when SunOS came, so Titan speaks the client side of
+  `rsh` (port 514: one command, its output and its errors) and `rlogin` (513: a root session on a
+  pty, the ptys secure in `/etc/ttytab`). Both trust a client port below 1024, which Titan's
+  stack picks freely. Then the cabinet works on a running machine as root without typing on its
+  console: put files, restart SimCity, read logs, run a probe's checks. The recipes keep typing
+  on the console for what is about the screen.
 - **HyperLook SimCity.** When WASM Micropolis replaces `sim`, the protocol adaptor is the client
   connection. What it sends runs in that connection's process, with its dictionary stack and
   userdict, so an executive in the client's context is the adaptor passing typed PostScript
