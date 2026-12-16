@@ -508,6 +508,57 @@ proc SCNHear {mode f} {
     catch {unset SCNPort}
     return
   }
+  SCNLine $line
+}
+
+
+# The control port (VIRTUAL-NETWORK.md, "Titan on the network"): ttyb's
+# protocol on a TCP connection to Titan, at 192.168.60.1, which is always
+# this machine's own adapter. SimCity dials, as DUX's accept kills it; it
+# tries again every 5 seconds until Titan answers, and again when the
+# connection closes. While one is open, the answers go to it, and back to
+# ttyb when it closes. Unbuffered, a line read leaves the next in the
+# socket, where filehandler sees it; one file reads and its dup writes.
+proc SCNDial {{host 192.168.60.1} {port 7777}} {
+  global SCNNet SCNPort SCNTtyPort
+  if {[info exists SCNNet]} return
+  if {[catch {connect $host $port} f]} {
+    after 5000 SCNDial $host $port
+    return
+  }
+  catch {fcntl $f NOBUF 1}
+  set out [dup $f]
+  catch {fcntl $out NOBUF 1}
+  if {[info exists SCNPort]} {
+    set SCNTtyPort $SCNPort
+  }
+  set SCNNet [list $f $out $host $port]
+  set SCNPort $out
+  filehandler $f r SCNHearNet
+}
+
+
+proc SCNHearNet {mode f} {
+  global SCNNet SCNPort SCNTtyPort
+  if {[gets $f line] < 0} {
+    if {[info exists SCNNet] && ("[lindex $SCNNet 0]" == "$f")} {
+      catch {close [lindex $SCNNet 1]}
+      set again [lrange $SCNNet 2 3]
+      unset SCNNet
+      if {[info exists SCNTtyPort]} {
+        set SCNPort $SCNTtyPort
+      } else {
+        catch {unset SCNPort}
+      }
+      after 5000 SCNDial $again
+    }
+    return
+  }
+  SCNLine $line
+}
+
+
+proc SCNLine {line} {
   set w [SCNWord [string trimright $line [format %c 13]]]
   set rest [lindex $w 1]
   case [lindex $w 0] {
@@ -809,15 +860,26 @@ proc SCNFileFor {} {
 
 
 proc SCNSendFile {path} {
+  global SCNNet SCNPort
   set id [SCNFileFor]
   set n [lindex [exec wc -c $path] 0]
   SCNSend "b $id" $n
+  if {[info exists SCNNet]} {
+    set in [open $path r]
+    copyfile $in $SCNPort
+    close $in
+    return $n
+  }
   SCNRaw "cat $path > /dev/ttyb"
   return $n
 }
 
 
 proc SCNReceiveFile {n path} {
+  global SCNNet
+  if {[info exists SCNNet]} {
+    error "on the network a file comes by rsh, then SCNLoadCityFile"
+  }
   set id [SCNFileFor]
   catch {exec rm -f $path}
   SCNRaw "echo r $id $n > /dev/ttyb; dd bs=1 count=$n < /dev/ttyb > $path 2> /dev/null & p=\$!; (sleep 90; kill \$p) > /dev/null 2>&1 & wait \$p"
@@ -858,10 +920,16 @@ proc SCNSaveCity {} {
 
 # A city from the page, N bytes, loaded as the city called NAME and played.
 proc SCNLoadCity {n name} {
-  global State
   catch {exec mkdir -p /tmp/scn-load}
   set path /tmp/scn-load/city.cty
   SCNReceiveFile $n $path
+  return [SCNLoadCityFile $path $name]
+}
+
+
+# A city file already on the machine, put there by rsh, loaded as NAME and played.
+proc SCNLoadCityFile {path name} {
+  global State
   sim LoadCity $path
   if {"[sim CityFileName]" != "$path"} {
     error "SimCity did not load the city"
@@ -883,3 +951,4 @@ if {"$HeadWindows" != ""} {
   UpdatePlayers
 }
 SCNListen
+SCNDial

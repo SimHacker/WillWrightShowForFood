@@ -109,10 +109,13 @@ home() {
 	# adapter gives each machine its address on the wire (../../VIRTUAL-NETWORK.md). The names
 	# after it are the same in every cabinet: m0, m1, ... are my own machines, player<p> is player
 	# p's workstation and m<m>.player<p> their machine m. Here 16 machines and 16 players of 4.
+	# titan is the cabinet itself, at the router's address (VIRTUAL-NETWORK.md, "Titan on the
+	# network"); xnews closes a connection from a host it cannot name.
 	{
-		printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.2	$HOST"
+		printf '%s\n' '#' '# Internet host table' '#' '127.0.0.1	localhost loghost' "192.168.60.1	titan" "192.168.60.2	$HOST"
 		for m in $(seq 0 15); do echo "192.168.60.$((10 + m))	m$m"; done
 		for p in $(seq 0 15); do
+			echo "10.0.$p.1	titan.player$p"
 			echo "10.0.$p.10	player$p m0.player$p"
 			for m in 1 2 3; do echo "10.0.$p.$((10 + m))	m$m.player$p"; done
 		done

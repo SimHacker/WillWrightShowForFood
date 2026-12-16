@@ -184,10 +184,14 @@ Each step ends in something that can be shown.
    [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#allowances-tools-abilities-and-regions-don-12-december-2026).
    The socket is already in the game: DUX linked `tkrawtcp.c` into `res/sim`, so its Tcl has
    `connect [-server] address_spec`, `accept`, `filehandler f ?mode command?` and `shutdown`.
-   `connect -server` with no address crashes SimCity.
-   The port's other end is Titan at `192.168.60.1`, with a TCP stack of its own, and the whole
-   ttyb protocol moves to it
-   ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#titan-on-the-network-an-address-that-is-us-proposed-don-16-december-2026)).
+   `connect -server` with no address crashes SimCity, and so does `accept`, so SimCity dials
+   out instead: the port's other end is Titan at `192.168.60.1`, with a TCP stack of its own.
+   Built (16 December 2026): SimCity dials Titan's 7777 and the ttyb protocol runs on the
+   connection, requests, events and saved cities
+   ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#titan-on-the-network-an-address-that-is-us-don-16-december-2026)).
+   Next, ttyb retires as SimCity's control surface, and one machine runs SimCity for X11 and
+   HyperLook SimCity side by side
+   ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#simcity-without-serial-lines-proposed-don-16-december-2026)).
 3. **The network in one tab**: the LANCE's rings carrying frames through the worker, the
    adapter at `.1`, the switch; two machines, `ping m1`. Built (13 December 2026,
    VIRTUAL-NETWORK.md): the switch is a SharedWorker, so the two machines can be in one tab or

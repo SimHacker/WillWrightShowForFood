@@ -6,10 +6,13 @@
 //   - a 1:1 NAT for the guest, which is always 192.168.60.2. Outgoing, it rewrites the source
 //     to the machine's own fleet address and hands the IP packet to the switch; incoming, it
 //     rewrites the destination back to .2 and gives the guest a frame.
-// The switch (switch.ts) routes packets between machines' adapters by address.
+// The switch (switch.ts) routes packets between machines' adapters by address. TCP for .1 goes
+// to Titan's stack (tcp.ts), which connects to the guest and takes its connections.
 
-/** IPv4 addresses as four numbers. */
-export type Ip4 = readonly [number, number, number, number];
+import { Tcp, type Ip4 } from "./tcp.js";
+
+export type { Ip4 };
+
 
 export const GUEST_IP: Ip4 = [192, 168, 60, 2];
 export const ROUTER_IP: Ip4 = [192, 168, 60, 1];
@@ -116,9 +119,24 @@ export class Adapter {
 	/** TFTP reads under way, by the client's port: what is being sent, and the last block sent. */
 	private readonly reads = new Map<number, { data: Uint8Array; block: number }>();
 	readonly counts: AdapterCounts = { fromGuest: 0, toGuest: 0, arp: 0, ping: 0, tftp: 0, routed: 0, dropped: 0 };
+	/** Titan's TCP at the router's address: the guest is 192.168.60.2 to it. */
+	readonly tcp: Tcp;
 
 	constructor(address: Ip4 = FLEET_BASE) {
 		this.address = address;
+		this.tcp = new Tcp(ROUTER_IP, (p) => this.fromTitan(p));
+	}
+
+	/** An IP packet from Titan's stack, for the guest. */
+	private fromTitan(p: Uint8Array): void {
+		if (!same(p, 16, GUEST_IP)) return this.drop();
+		const f = frame(14 + p.length);
+		f.set(GUEST_MAC, 0);
+		f.set(ROUTER_MAC, 6);
+		f[12] = ETH_IP >> 8;
+		f[13] = ETH_IP & 0xff;
+		f.set(p, 14);
+		this.send(f);
 	}
 
 	/** A frame the guest sent. */
@@ -186,6 +204,7 @@ export class Adapter {
 		if (same(f, 30, ROUTER_IP)) {
 			if (f[23] === IP_ICMP) return this.echo(f, ihl, total);
 			if (f[23] === IP_UDP) return this.tftp(f, ihl, total);
+			if (f[23] === IP_TCP) return this.tcp.deliver(f.slice(14, 14 + total));
 			return this.drop();
 		}
 		if (this.reachable(dst)) return this.route(f, ihl, total);

@@ -1,3 +1,4 @@
+import type { TitanConsole } from "../net/titan-console.js";
 import { type Picture } from "../angel/png.js";
 import { findPicture, rectHash, type Point, type Rect } from "../angel/picture.js";
 import type { KeyDriver, MachineAdapter, PointerDriver, Port, Screen } from "../stream/machine.js";
@@ -107,6 +108,8 @@ export interface RecipeHost {
 	log?: (text: string) => void;
 	/** Wall clock in milliseconds. */
 	now?: () => number;
+	/** Titan on the machine's network: the device and port `titan` (TitanConsole). */
+	titan?: TitanConsole;
 }
 
 /** Wakes at cycles, once each, so a machine idling does not run past them. */
@@ -272,12 +275,13 @@ export function sunAdapter(host: RecipeHost): MachineAdapter {
 		screens: host.screens.map(sunScreen),
 		...(host.desktop ? { desktop: host.desktop } : {}),
 		templates: host.templates,
-		ports: { a: port("a"), b: port("b") },
+		ports: { a: port("a"), b: port("b"), ...(host.titan ? { titan: { text: () => host.titan!.text(), send: (t: string) => host.titan!.send(t) } } : {}) },
 		defaultPort: "a",
 		keys,
 		pointer,
 		devices: {
 			...(keys ? { kbd: { event: (kind, args) => (kind === "text" ? keys.type(String(args[0])) : (kind === "down" || kind === "up") && keys.key(Number(args[0]), kind === "down")) } } : {}),
+			...(host.titan ? { titan: { event: (kind: string, args: (string | number)[]) => host.titan!.event(kind, args) } } : {}),
 			...(pointer ? { mouse: { event: (kind, args) => (kind === "move" ? pointer.move(Number(args[0]), Number(args[1]), 1) : kind === "button" && pointer.button(Number(args[0]), !!Number(args[1]))) } } : {}),
 		},
 		...(host.shot ? { shot: host.shot } : {}),

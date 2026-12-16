@@ -1,0 +1,47 @@
+recipe: probe-titan-dev
+about: >
+  Titan on the network (VIRTUAL-NETWORK.md, "Titan on the network"), with simcitynet.tcl as it
+  is in the repo. Titan's TCP at 192.168.60.1: a root shell by rsh, which fetches simcitynet.tcl
+  onto the machine; SimCity's control port, the ttyb protocol on a connection SimCity dials to
+  Titan, with a Talk line heard as e chat and a city saved over it; and NeWS's port 2000.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+serve: ../../news-workstation
+steps:
+  - wait: 2
+  - event: [titan, rsh, "hostname; id; /usr/local/bin/fetch simcitynet.tcl /tmp/scn.tcl; ls -l /tmp/scn.tcl"]
+  - wait: { console: "rsh status", port: titan, within: 300 }
+  - event: [titan, listen, 7777]
+  - home
+  - home
+  - click: { at: [300, 234], screen: 2 }
+    note: the Talk line of SimCity Controls; the snapshot's simcitynet.tcl has no requests on ttyb
+  - wait: 2
+  - click: { at: [300, 234], screen: 2 }
+    note: again, as the first motion after a resume can be lost
+  - wait: 2
+  - type: "source /tmp/scn.tcl{Escape}"
+  - wait: { console: "accepted 7777", port: titan, within: 120 }
+  - serial: { text: "u 2 list [sim CityName] [sim Year] [info commands fcntl] [info commands dup] [info commands copyfile]\n", port: titan }
+  - wait: { console: "u. 2 ", port: titan, within: 60 }
+  - serial: { text: "u 3 DoSendMessage {Titan: hello over TCP}\n", port: titan }
+  - wait: { console: "e chat Titan: hello over TCP", port: titan, within: 60 }
+  - wait: { console: "u. 3 ", port: titan, within: 60 }
+  - serial: { text: "u 4 SCNSaveCity\n", port: titan }
+  - wait: { console: "u. 4 ", port: titan, within: 300 }
+  - serial: { text: "u 5 list $SCNNet [info exists SCNTtyPort]\n", port: titan }
+  - wait: { console: "u. 5 ", port: titan, within: 60 }
+  - event: [titan, close]
+  - wait: { console: "closed 7777", port: titan, within: 60 }
+  - serial: { text: "u 6 list ttyb answers again\n", port: b }
+  - wait: { console: "u. 6 ", port: b, within: 60 }
+  - wait: { console: "accepted 7777", port: titan, within: 60 }
+  - serial: { text: "u 7 list dialed again\n", port: titan }
+  - wait: { console: "u. 7 ", port: titan, within: 60 }
+  - event: [titan, rsh, "ls -l /tmp/scn-save/city.cty; netstat -an | grep 7777; grep -s titan /etc/hosts || echo '192.168.60.1 titan' >> /etc/hosts"]
+  - wait: { console: "rsh status", port: titan, within: 120 }
+  - event: [titan, connect, 2000]
+  - wait: { console: "2000", port: titan, within: 120 }
+  - serial: { text: "(Titan here) == 3 4 add == flush\n", port: titan }
+  - wait: { console: "Titan here", port: titan, within: 60 }
+  - shot: titan

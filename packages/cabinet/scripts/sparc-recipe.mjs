@@ -26,6 +26,7 @@ import { dirname, join, resolve } from "node:path";
 import { parse, stringify } from "yaml";
 import { Sun4c, SS1, SS2 } from "../dist/sparc/sun4c.js";
 import { Adapter } from "../dist/net/adapter.js";
+import { TitanConsole } from "../dist/net/titan-console.js";
 import { Switch } from "../dist/net/switch.js";
 import { ScsiDisk } from "../dist/sparc/scsi.js";
 import { SunKeyboard, SunMouse } from "../dist/sparc/sunkbd.js";
@@ -123,7 +124,9 @@ function buildMachine() {
 	net.toGuest = (f) => m.receiveFrame(f);
 	if (serveRoot || live) net.files = served;
 	m.plug(net);
-	return { m, net, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
+	// Titan on the machine's network, at the router's address: the recipe's titan device and port.
+	const titan = new TitanConsole(net.tcp);
+	return { m, net, titan, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };
 }
 
 // What a machine's speaker played, as the samples that were not silence, for the report.
@@ -296,6 +299,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 			serial: con.send,
 			shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
 			save: (name) => saveOf(pm, prefix, name),
+			titan: pm.titan,
 			say: (text) => log(`${prefix}say: ${text}`),
 			log: (s) => log(`${prefix}${s}`),
 			now: () => performance.now(),
@@ -439,6 +443,9 @@ async function finish(why) {
 			? { network: { ...Object.fromEntries([...switches].map(([p, s]) => [switches.size > 1 ? `switch${p}` : "switch", { ...s.counts }])), ...Object.fromEntries([["m0", primary], ...peers.map((p) => [p.name, p])].map(([n, p]) => [n, { ...p.net.counts }])) } }
 			: {}),
 	};
+	for (const [n, p] of [["m0", primary], ...peers.map((p) => [p.name, p])]) {
+		if (p.titan.text()) writeFileSync(join(out, `${n}-titan.txt`), p.titan.text());
+	}
 	writeFileSync(join(out, "report.yml"), stringify(report));
 	process.stderr.write(`\n${stringify(report)}`);
 	process.exit(failed ? 1 : 0);

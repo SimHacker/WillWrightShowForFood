@@ -107,67 +107,98 @@ The same bridge reaches machines with no TCP of their own: a telnet to it from t
 of ITS's MTY terminal lines, so Don's PostScript terminal emulator on the NeWS workstation plays
 Zork on the cabinet's PDP-10 (Don, 12 December 2026; [NEWS-HACKERS.md](sparcstation/NEWS-HACKERS.md#on-the-network)).
 
-## Titan on the network: an address that is us [proposed] (Don, 16 December 2026)
+## Titan on the network: an address that is us (Don, 16 December 2026)
 
-Serial lines are scarce: a Sun has two, and SimCityNet already uses ttyb for its whole channel.
-Both of the guest's interpreters can listen on a socket instead, so the cabinet's side wants
-an address of its own on the network, one that guests can connect to and that connects to
-them. That address is tiny-titan, the realm's one host behind every machine
-([TINY-TITAN.md](TINY-TITAN.md#one-titan-for-every-machine)), given a TCP stack.
+Serial lines are scarce: a Sun has two, and SimCityNet used ttyb for its whole channel. Both of
+the guest's interpreters can use sockets instead, so the cabinet's side has an address of its own
+on the network, one that guests connect to and that connects to them. That address is
+tiny-titan, the realm's one host behind every machine
+([TINY-TITAN.md](TINY-TITAN.md#one-titan-for-every-machine)), with a TCP stack.
 
-- **The address.** To its own fleet's guests, Titan is the router, `192.168.60.1`, which every
-  adapter already answers for: the adapter hands what is for `.1` to its realm's Titan
-  instead of answering it alone. To the room, player *p*'s Titan is `10.0.`*p*`.1` (machines
-  start at `.10`), so another player's Titan or Sun can reach ours. ARP, ICMP and TFTP at `.1`
-  stay as they are.
-- **The stack.** A small TCP in TypeScript (`src/net/tcp.ts`): open and listen, in-order data,
-  retransmission on a timer, a fixed window, and no congestion control. The wire is a switch in
-  the browser that loses nothing but a full queue. Tested against frames SunOS 4's TCP sends.
-- **The API is the port the lines already use.** `titan.net.connect(ip, port)` and
-  `titan.net.listen(port, fn)` give the same `{ write, read }` byte port as ttyb
-  (`@wwsff/simcitynet`'s `Port`), so `SimCityTcl` runs over a TCP connection unchanged, and a
-  psh connection is a line like any other.
-- **Connecting to ourselves.** Titan's own services listen at its address. The guests reach them,
-  other players' machines reach them through the room, and the page reaches them too, without
-  packets: a connection from Titan to its own address is a loopback pair. One way in, wherever
-  the caller is:
+- **The address [built].** To its own fleet's guests, Titan is the router, `192.168.60.1`, named
+  `titan` in the guest's `/etc/hosts` (`build.sh`); xnews closes a connection from a host it
+  cannot name. The adapter hands TCP for `.1` to Titan's stack (`src/net/adapter.ts`); ARP,
+  ICMP, UDP and TFTP at `.1` are answered as before. **[proposed]** To the room, player *p*'s
+  Titan is `10.0.`*p*`.1`, `titan.player`*p* in the hosts file, so another player's Titan or
+  Sun can reach ours.
+- **The stack [built].** A small TCP in TypeScript (`src/net/tcp.ts`): open and listen, in-order
+  data, go-back-N retransmission with a doubling timer, a probe when the peer's window is shut,
+  no congestion control and no TIME_WAIT. The wire is a switch in the browser that loses nothing
+  but a full queue. `tcp.test.ts` runs it against itself, with loss, and the probe
+  `probe-titan-dev.yml` runs it against SunOS 4.1.1's TCP: rsh, SimCity and NeWS.
+- **One interface for every network's stack.** `src/net/stack.ts`: a `Stack` has `listen(service,
+  fn)` and `connect(address, service)`, and a `Conn` has `write`, `read`, `closed`, `close` and
+  its two ends. Bytes are latin1 text, the shape of simcitynet's `Port`, so `SimCityTcl` runs
+  over a TCP connection as it ran over ttyb, and a psh connection is a line like any other.
+  **[proposed]** The other stacks go behind the same interface: Chaosnet for the PDP-10 and the
+  Lisp Machines, NCP for the ARPANET simulator, and the phone network for the Ma Bell simulator
+  ([MNEMOPOLIS.md](MNEMOPOLIS.md), "Networks side by side").
+- **Connecting to ourselves.** A connection from Titan to its own address is a loopback pair, with
+  no packets, so the page reaches Titan's services as the guests do. **[proposed]** What Titan
+  serves:
   - the machine link's JSON lines on a port, so a Tcl or PostScript program in the guest can
     drive the cabinet, its own machine and the others;
   - tiny-tip and the telnet bridge on 23;
   - time on 37, and names, which TFTP serves today;
-  - the file mounts (`/tmp`, `/browser`, later `/user`), as what tiny-titan's `/net` mount
-    planned.
-- **Beyond the room.** In Node (a live run, `sparc-link.mjs`), Titan's `connect` can reach a
-  real host with `node:net`. In a browser it goes through a WebSocket relay on hyperties.org.
-  Both reach only an operator's list of hosts, never an open relay.
+  - the file mounts (`/tmp`, `/browser`, later `/user`), as tiny-titan's `/net` mount planned.
+- **Beyond the room [proposed].** In Node (a live run, `sparc-link.mjs`), Titan's `connect` can
+  reach a real host with `node:net`. In a browser it goes through a WebSocket relay on
+  hyperties.org. Both reach only an operator's list of hosts, never an open relay.
 
-What listens in the guest:
+What Titan talks to in the guest:
 
-- **SimCity's Tcl.** DUX linked `tkrawtcp.c` into `res/sim`, so its Tcl listens with
-  `connect -server "" PORT` (every address; `connect -server` alone crashes it), takes a
-  connection with `accept`, and reads it with `filehandler FILE r PROC`. `accept` sets
-  `connect_info(FILE)` to the peer's address and port, so the control port refuses anyone but
-  `192.168.60.1`. What comes in is evaluated in SimCity's own interpreter, as on ttyb. The
-  SimCityNet protocol moves to this connection as it is (`c`, `u`, `e`, `b`, `r`), and ttyb goes
-  back to being a serial line.
-- **NeWS.** The server listens on 2000, and every connection is a new PostScript process with
-  its own dictionary stack, as psh's are. Sending `executive` makes that connection a read,
-  evaluate, print loop. `(%socketlPORT) (r) file` and `acceptconnection` listen on any other
-  port.
-- **A root shell, for magic.** Nothing to add to the guest. Root's `.rhosts` says `+`
-  (`build.sh`), as `/etc/hosts.equiv` did when SunOS came, so Titan speaks the client side of
-  `rsh` (port 514: one command, its output and its errors) and `rlogin` (513: a root session on a
-  pty, the ptys secure in `/etc/ttytab`). Both trust a client port below 1024, which Titan's
-  stack picks freely. Then the cabinet works on a running machine as root without typing on its
-  console: put files, restart SimCity, read logs, run a probe's checks. The recipes keep typing
-  on the console for what is about the screen.
-- **HyperLook SimCity.** When WASM Micropolis replaces `sim`, the protocol adaptor is the client
-  connection. What it sends runs in that connection's process, with its dictionary stack and
-  userdict, so an executive in the client's context is the adaptor passing typed PostScript
-  through. **[open]** Running in another process's context from a new connection: NeWS
-  processes do not execute each other's code, so it would go as an event to a process that
-  handles it by executing it. That depends on how HyperLook's client connection takes events,
-  to be read from its client library.
+- **A root shell, for magic [built].** Nothing to add to the guest. Root's `.rhosts` says `+`
+  (`build.sh`), so Titan speaks the client side of `rsh` (port 514) from a port below 1024
+  (`src/net/rsh.ts`): `rsh` gives a command's output, and `run` sends a script to `/bin/sh` on
+  its input (root's login shell is csh) and gives its exit status too. The probe fetches
+  `simcitynet.tcl` onto the machine this way, as `uid=0(root)`, adds `titan` to `/etc/hosts` on
+  older disks, and reads `netstat`. Then the cabinet works on a running machine as root without
+  typing on its console: put files, restart SimCity, read logs, run a probe's checks.
+  **[proposed]** `rlogin` (513), a root session on a pty, as a terminal in the page.
+- **SimCity's Tcl [built].** SimCity dials Titan: `connect 192.168.60.1 7777` (`SCNDial` in
+  `simcitynet.tcl`), again every 5 seconds until Titan answers, and again when the connection
+  closes. It does not listen, as the other way kills it: DUX linked `tkrawtcp.c` into `res/sim`,
+  and its `accept` crashes SimCity with no core, as `connect -server` with no address does. Over
+  the connection go the SimCityNet protocol's lines as on ttyb (`u` requests and answers, `e`
+  events, `b` files from SimCity), unbuffered (`fcntl FILE NOBUF 1`), read with `filehandler` and
+  written on a `dup` of the socket. The probe asks SimCity's state, says a Talk line and hears it
+  back as `e chat`, and takes a saved city, 27120 bytes, sent with `copyfile`; Titan closes, and
+  SimCity dials back from a new port. A file to SimCity cannot go on the line: Tcl 6's strings
+  end at a NUL. See "SimCity without serial lines" below.
+- **NeWS [built].** The server listens on 2000, and every connection is a new PostScript process
+  with its own dictionary stack, as psh's are: Titan's `(Titan here) == 3 4 add == flush` prints
+  `(Titan here)` and `7`. Sending `executive` makes the connection a read, evaluate, print loop.
+  `(%socketlPORT) (r) file` and `acceptconnection` listen on any other port.
+- **HyperLook SimCity [open].** When WASM Micropolis replaces `sim`, the protocol adaptor is the
+  client connection. What it sends runs in that connection's process, with its dictionary stack
+  and userdict, so an executive in the client's context is the adaptor passing typed PostScript
+  through. Running in another process's context from a new connection: NeWS processes do not
+  execute each other's code, so it would go as an event to a process that handles it by
+  executing it. That depends on how HyperLook's client connection takes events, to be read from
+  its client library.
+
+### SimCity without serial lines [proposed] (Don, 16 December 2026)
+
+SimCity's control surface leaves ttyb for good, and ttyb goes back to being a serial line. TCP
+ports take its place, and one machine can then run more than one SimCity: SimCity for X11 and
+HyperLook SimCity side by side on one SPARCstation, both driven from the page, trading save files,
+with WASM Micropolis running on its own as a third city behind the same API (`@micropolis/city`'s
+`SimCity`).
+
+- **One port, many callers.** Every SimCity dials Titan's 7777 and says first what it is:
+  `h KIND HOST PID` (`h x11 tumtum 261`). Titan keeps one `SimCityTcl` per caller, keyed by the
+  caller's address and PID, and the link and the page name a city by machine and kind.
+- **A file to SimCity on its own connection.** For a request with a file, SimCity dials 7777
+  again and says `r PID ID N`; Titan writes the N bytes and closes, and SimCity's `copyfile`
+  stops at the end. Files from SimCity stay on the control connection (`b ID N`, then the bytes).
+- **The protocol without the tty.** No parity bit to drop, no 255-character lines, no control
+  characters to hide from a line discipline, and no holding the line while a file goes up. The
+  parts (`-`, `+`) stay for text of several lines.
+- **Multiplayer's lines move too.** `join` and `name`, which the page sends to `SCNJoins`, go on
+  the control connection.
+- **What goes.** `SCNListen`, `SCNHear`, `SCNRaw` and the shell that read ttyb while SimCity was
+  not running; the page's "Serial port B: SimCity's console" choice; `SimCityTcl`'s tty options;
+  the probes' `port: b` steps, which become `port: titan`.
 
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 
