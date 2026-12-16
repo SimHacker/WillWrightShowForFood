@@ -25,6 +25,16 @@ failed run also writes `failed.png` of every screen and exits 1. `--from-mark LA
 `@LABEL.zip` and plays on from the step after that mark. Installing a snapshot is a separate
 step: `node scripts/sparc-snap.mjs install ZIP ID`.
 
+Solaris 2.1's are in [recipes/solaris21/](recipes/solaris21/), on its own disk with a bwtwo as
+the console: `solaris-2-1-login` boots it to `console login:` and pictures the console, as
+`news-workstation-login` does for SunOS 4.1.4. `openboot` stops the boot PROM and types
+`banner` and `words`, so its picture is the Forth's dictionary.
+
+The NeWS workstation's disks in the work directory are newer than the live site's, so the
+snapshots made on them stay in the work directory until the disks go up with them (`rebuild
+--no-upload`): `news-workstation-login`, whose entry stays `enabled: false` until then, and
+`openboot`'s `words` version, the live site keeping the `banner` one it has.
+
 `news-workstation-console` is the base: SunOS booted from power on and don logged in on the
 console, no window system yet. The others start from its snapshot
 (`from: { snapshot: snaps/news-workstation/news-workstation-console.zip }`) and go on to their

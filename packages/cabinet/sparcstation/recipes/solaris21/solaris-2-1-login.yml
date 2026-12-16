@@ -1,0 +1,12 @@
+recipe: solaris-2-1-login
+about: >
+  Solaris 2.1 booted from power on to the console's login prompt on the bwtwo, nobody logged in
+  yet. The catalog's systems/solaris-2-1/login, and its picture, the console.
+include: [lib.yml]
+from: boot
+steps:
+  - wait: { see: ../news-workstation/see/login.png, within: 900 }
+  - wait: { stable: 2, screen: 1 }
+    note: the prompt and its cursor drawn
+  - shot: console
+  - save: solaris-2-1-login

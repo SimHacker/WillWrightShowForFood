@@ -1,0 +1,12 @@
+recipe: news-workstation-login
+about: >
+  SunOS 4.1.4 booted from power on to the login prompt on the console, the bwtwo, nobody logged
+  in yet. The catalog's systems/news-workstation/login, and its picture, the console.
+include: [lib.yml]
+from: boot
+steps:
+  - wait: { see: see/login.png, within: 400 }
+  - wait: { stable: 2, screen: 1 }
+    note: the prompt and its cursor drawn
+  - shot: console
+  - save: news-workstation-login

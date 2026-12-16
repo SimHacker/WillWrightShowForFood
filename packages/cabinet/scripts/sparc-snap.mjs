@@ -83,11 +83,13 @@ function readSnap(file) {
 }
 
 /** The work directory's disk images by the sha1 in their sidecars. */
+/** The disk images in the work directory's disks/, and in a system's own, such as solaris21/disks/, by sha1. */
 function imagesBySha() {
-	const dir = join(W, "disks");
+	const dirs = [join(W, "disks"), ...readdirSync(W).map((d) => join(W, d, "disks")).filter((d) => existsSync(d) && statSync(d).isDirectory())];
 	const out = new Map();
-	for (const f of readdirSync(dir))
-		if (f.endsWith(".hd.sha1")) out.set(readFileSync(join(dir, f), "utf8").trim().split(/\s/)[0], join(dir, f.slice(0, -5)));
+	for (const dir of dirs)
+		for (const f of readdirSync(dir))
+			if (f.endsWith(".hd.sha1")) out.set(readFileSync(join(dir, f), "utf8").trim().split(/\s/)[0], join(dir, f.slice(0, -5)));
 	return out;
 }
 

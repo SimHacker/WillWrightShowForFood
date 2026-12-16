@@ -1,0 +1,10 @@
+# Solaris 2.1's machine (../../RECIPES.md): the page's solaris21, a SPARCstation 2 with 64 MB on
+# Solaris 2.1's own disk, here with a bwtwo, Sun's monochrome frame buffer, as its console.
+machine:
+  model: ss2
+  ram: 64
+  nvram: nvram/sun4_75/timekpr
+  fb: [bwtwo]
+  kbd: true
+  disks:
+    3: solaris21/disks/solaris21.hd
