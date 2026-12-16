@@ -981,7 +981,10 @@
 	.contents li:has(> .picture.card) {
 		display: flow-root;
 	}
+	/* Above the text that wraps it, whose boxes run under the float and would take the pointer. */
 	.picture.card {
+		position: relative;
+		z-index: 1;
 		float: left;
 		width: 7rem;
 		height: 5.5rem;
