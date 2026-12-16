@@ -2,7 +2,7 @@ recipe: simcity-hyperlook-detroit
 about: >
   SimCity, HyperLook Edition with the Detroit 1972 crime scenario loaded, from the
   simcity-hyperlook snapshot: its thumbnail in the scenario chooser clicked, the city's windows
-  open, and a pie menu up over the map.
+  open. Its picture has a pie menu up over the map; the snapshot does not.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcity-hyperlook.zip }
 steps:
@@ -15,7 +15,10 @@ steps:
     note: Go With These Figures, on the Fiscal Budget window the turn of the year opens
   - wait: 3
     note: the city runs again, so the screen never stays still
+  - save: simcity-hyperlook-detroit
   - click: { at: [855, 560], button: right }
     note: a pie menu over the editor's map, up after the click, as NeWS pie menus stay when clicked
   - wait: 2
-  - save: simcity-hyperlook-detroit
+  # The saved screens are the catalog's picture; this shot, by the save's name, replaces them with
+  # the pie menu up, while the snapshot resumes with no menu in the way.
+  - shot: simcity-hyperlook-detroit

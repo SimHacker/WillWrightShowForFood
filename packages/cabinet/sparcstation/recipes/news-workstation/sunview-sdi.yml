@@ -14,5 +14,5 @@ steps:
     note: SunView sends the keys to the window under the mouse, the tumtum shell tool
   - shell: cd; sdi &
   - wait: 60
-  - shot: sunview-sdi
-  - save: sunview-sdi
+  - shot: sunview-sdi-title
+  - save: sunview-sdi-title  # the title screen; the catalog entry is the game under way, from sunview-sdi-game

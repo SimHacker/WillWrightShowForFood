@@ -311,6 +311,19 @@
 	>
 {/snippet}
 
+{#snippet card(/** @type {CatalogNode} */ node)}
+	{#if node.entry?.picture}
+		<a
+			href={hrefOf(node)}
+			tabindex="-1"
+			aria-hidden="true"
+			data-sveltekit-reload={reloads(node.entry) ? '' : undefined}
+			onclick={(ev) => look(ev, node)}
+			ondblclick={(ev) => (ev.preventDefault(), go(node))}>{@render picture(node.entry.picture, 'card')}</a
+		>
+	{/if}
+{/snippet}
+
 {#snippet picture(/** @type {string | undefined} */ src, /** @type {'icon' | 'card'} */ size)}
 	{#if src}
 		<img
@@ -358,9 +371,10 @@
 		<h2 class="section">Start here</h2>
 		<ul class="contents featured">
 			{#each picks as e (e.id)}
+				{@const node = { path: e.path, slug: '', title: e.title, entry: e, children: [] }}
 				<li>
-					{@render picture(e.picture, 'card')}
-					{@render link({ path: e.path, slug: '', title: e.title, entry: e, children: [] })}
+					{@render card(node)}
+					{@render link(node)}
 					{#if e.description}<span class="note">{e.description}</span>{/if}
 				</li>
 			{/each}
@@ -370,7 +384,7 @@
 	<ul class="contents">
 		{#each node.children.map(alone) as child (child.path + (child.link ? '@' : ''))}
 			<li>
-				{@render picture(child.entry?.picture, 'card')}
+				{@render card(child)}
 				{@render link(child)}
 				{#if child.entry?.description ?? child.folder?.description}
 					<span class="note">{child.entry?.description ?? child.folder?.description}</span>
@@ -975,10 +989,10 @@
 		margin-right: 0.35em;
 		vertical-align: -0.3em;
 	}
-	.contents li:has(> .picture.card) .picture.icon {
+	.contents li:has(.picture.card) .picture.icon {
 		display: none;
 	}
-	.contents li:has(> .picture.card) {
+	.contents li:has(.picture.card) {
 		display: flow-root;
 	}
 	/* Above the text that wraps it, whose boxes run under the float and would take the pointer. */

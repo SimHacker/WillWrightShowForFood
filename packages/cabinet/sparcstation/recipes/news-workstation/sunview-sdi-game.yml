@@ -1,11 +1,11 @@
 recipe: sunview-sdi-game
 about: >
-  Mark Weiser's SDI with a game under way, from the sunview-sdi snapshot: the friend cities
+  Mark Weiser's SDI with a game under way, from the sunview-sdi-title snapshot: the friend cities
   standing, the foe's missiles launched and coming in, and interceptors fired with the left
   button bursting in the friend sky. SunView's pointer goes where a point says after this
   resume, though not in the run that started SunView.
 include: [lib.yml]
-from: { snapshot: snaps/news-workstation/sunview-sdi.zip }
+from: { snapshot: snaps/news-workstation/sunview-sdi-title.zip }
 steps:
   - click: [317, 572]
     note: the friend cities field, Click to start a new game
@@ -16,4 +16,4 @@ steps:
   - click: [252, 450]
   - click: [320, 470]
   - wait: 0.7
-  - save: sunview-sdi-game
+  - save: sunview-sdi

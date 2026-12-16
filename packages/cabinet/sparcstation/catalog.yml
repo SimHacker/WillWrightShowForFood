@@ -135,8 +135,8 @@ entries:
     path: systems/news-workstation/simcity-hyperlook/detroit
     name: "Detroit 1972: Crime"
     also: [games]
-    description: "SimCity, HyperLook Edition 1.0 (DUX Software, 1992) playing the Detroit 1972 scenario: the automobile capital in recession, ten years to bring crime down and rebuild its industry. Resumed with the city loaded, its editor, maps and the scenario's story open, and a pie menu of the editor's tools up over the map: Zone and Build. On the NeWS workstation, under OpenWindows 3 on its color screen."
-    intro: "Click the screen first, which also turns the sound on. Pick a tool from the pie, or click away from it; the right button over the map brings it back."
+    description: "SimCity, HyperLook Edition (DUX Software, 1992) playing the Detroit 1972 scenario: the automobile capital in recession, with ten years to bring crime down and rebuild its industry."
+    intro: "Click the screen first, which also turns the sound on. The right button over the map pops up the editor's pie menu of tools."
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip }
@@ -151,7 +151,7 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: mark-weiser, system: sunos-4-1-4, window-system: sunview, year: 1988 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip }
-    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?dd04c3c2
+    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?17bb94b7
   - id: psiber
     title: SPARCstation SunOS 4.1.4 PSIBER
     path: systems/news-workstation/psiber
