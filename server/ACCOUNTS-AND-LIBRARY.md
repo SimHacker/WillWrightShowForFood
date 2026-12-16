@@ -297,6 +297,12 @@ anyone host, join or rlogin.
 
 ## Groups, game roles and private servers [proposed] (Don, 16 December 2026)
 
+The hyperties server (named for now after the site) manages all of it. Groups, memberships,
+invitations, grants, blocks and reports are rows in its Postgres, beside Better Auth's users and
+sessions. A group's files go in the storage root on the data disk, as a person's do:
+`groups/<id>/` beside `users/<id>/`, read and written by its members as their roles allow,
+through the same `forward_auth` check. A private server keeps both on its own persistent volume.
+
 ### Networking needs a sign-in
 
 Running machines alone stays open to anyone, with no account. Hosting or joining a room needs a
