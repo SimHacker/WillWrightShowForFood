@@ -316,6 +316,7 @@
 			class={['picture', size]}
 			{src}
 			alt=""
+			title=""
 			loading="lazy"
 			onpointerenter={(ev) => enlarge(ev, src)}
 			onpointermove={(ev) => enlarge(ev, src)}

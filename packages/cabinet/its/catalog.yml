@@ -10,10 +10,6 @@ defaults:
   runs: { machine: pdp10, boot: its }
   inputs:
     login: { type: string, default: guest, title: Login Name }
-folders:
-  - path: systems/tops-10
-    title: PDP-10 TOPS-10
-    description: "DEC's TOPS-10 6.03 on a KA10 PDP-10, from its own packs: the page boots it and logs in as [100,100]. Its monitor at the dot, and MUD, which ran on it at Essex."
 entries:
   - id: its
     title: PDP-10 ITS
@@ -51,7 +47,6 @@ entries:
   - id: mud
     title: PDP-10 TOPS-10 MUD
     path: games/mud
-    also: [systems/tops-10]
     description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     picture: /pictures/shots/mud.svg?40008d23
     tags: { system: tops-10, by: [essex, roy-trubshaw, richard-bartle] }
@@ -71,10 +66,10 @@ entries:
         - type: "w\r"
         - run: 10
   - id: tops-10
-    title: PDP-10 TOPS-10 Monitor
-    name: Monitor
-    path: systems/tops-10/monitor
-    order: 1
+    title: PDP-10 TOPS-10
+    path: systems/tops-10
+    order: 2
+    was: [systems/tops-10/monitor]
     description: "DEC's TOPS-10 6.03 on a KA10 PDP-10 at its monitor's dot prompt: the page boots TOPS-10 from its packs and logs in as [100,100], MUD's account. DIR lists MUD's files; R runs a program from SYS:."
     picture: /pictures/shots/tops-10.svg?74d56f7b
     tags: { system: tops-10, by: dec }
