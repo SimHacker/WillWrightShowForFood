@@ -1,6 +1,6 @@
 recipe: simcitynet-x11-guest
 about: >
-  A player's desktop for SimCityNet for X11, with no SimCity of its own: OpenWindows 3 with olwm
+  A player's desktop for SimCityNet for X11, running no SimCity of its own, though it has one: OpenWindows 3 with olwm
   on the color screen, and SimCity's sound server on the display. A page opened from a room's
   link resumes it, and the SimCity of the player who started the room adds it as a player
   (simcitynet.tcl, SCNJoins): the game's windows open on this screen.

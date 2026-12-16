@@ -102,7 +102,7 @@ entries:
     order: 3
     also: [games]
     was: [games/simcitynet-x11-guest]
-    description: "The page for a player invited to someone else's game of Multi Player SimCity for X11 2.17: the link they send opens it. This workstation has no SimCity of its own; the SimCity of the player who started the game adds it, and the game's windows open on its screen. On the NeWS workstation, resumed with OpenWindows 3 and olwm on its color screen, and SimCity's sound server on the display."
+    description: "The page for a player invited to someone else's game of Multi Player SimCity for X11 2.17: the link they send opens it. This workstation runs no SimCity of its own, though it has one; the SimCity of the player who started the game adds it, and the game's windows open on its screen. On the NeWS workstation, resumed with OpenWindows 3 and olwm on its color screen, and SimCity's sound server on the display."
     guide: packages/cabinet/guides/sparc-simcity-x11.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: joiner }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11-guest.zip, host: systems/news-workstation/simcity-x11/play }

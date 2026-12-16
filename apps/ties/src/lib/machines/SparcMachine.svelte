@@ -1341,7 +1341,7 @@
 			</p>
 		{:else if guest}
 			<p class="note">
-				<b>You are joining {nameOf(0)}'s game of Multi Player SimCity.</b> {nameOf(0)} runs SimCity on their SPARCstation; this one is yours, with no SimCity of its own. When their SimCity adds you, which takes a minute or two after both machines are up, its windows open on your screen below: the city, the map, the controls, and a Talk line to chat with the other players. It is one city: what you build, they see. To invite someone else, ask {nameOf(0)} for the link.
+				<b>You are joining {nameOf(0)}'s game of Multi Player SimCity.</b> {nameOf(0)} runs SimCity on their SPARCstation; this one is yours, and runs no SimCity of its own, though it has one. When their SimCity adds you, which takes a minute or two after both machines are up, its windows open on your screen below: the city, the map, the controls, and a Talk line to chat with the other players. It is one city: what you build, they see. To invite someone else, ask {nameOf(0)} for the link.
 			</p>
 			<p class="note">
 				{#if !netRoom}
