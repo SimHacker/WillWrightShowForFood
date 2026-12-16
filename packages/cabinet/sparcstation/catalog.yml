@@ -60,6 +60,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree] }
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?ee3d3ac1 # where it boots to: the login prompt
   - id: news-workstation-login
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Login
     path: systems/news-workstation/login
@@ -135,11 +136,11 @@ entries:
     name: "Mark Weiser's SDI"
     also: [games]
     was: [games/sunview-sdi]
-    description: "SDI (1987 to 1988), Mark Weiser's missile defense game for SunView, with his pie menus, started and ready to play: click in the friend cities to start a game. The left button aims an interceptor, the middle drops rocks, the right pops up an x-ray laser, and the control panel's Things to Read opens a pie menu of its source, history, man page and more. Built on the machine from Mark's 1988 source in /usr/local/src/sdi. On the NeWS workstation, resumed under SunView on its monochrome console."
+    description: "SDI (1987 to 1988), Mark Weiser's missile defense game for SunView, with his pie menus, a game under way: the foe's missiles coming down on the friend cities and three interceptors bursting in their sky. The left button aims an interceptor, the middle drops rocks, the right pops up an x-ray laser, and the control panel's Things to Read opens a pie menu of its source, history, man page and more. Built on the machine from Mark's 1988 source in /usr/local/src/sdi. On the NeWS workstation, resumed under SunView on its monochrome console."
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: mark-weiser, system: sunos-4-1-4, window-system: sunview, year: 1988 }
-    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip }
-    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?a85cc347
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi-game.zip }
+    picture: /packs/sparc/snaps/news-workstation/sunview-sdi-game.png?d9bf6ec1
   - id: psiber
     title: SPARCstation SunOS 4.1.4 PSIBER
     path: systems/news-workstation/psiber
@@ -265,6 +266,7 @@ entries:
     guide: packages/cabinet/guides/sparc-solaris.md
     tags: { by: sun, system: solaris-2-1, window-system: [news, x11], year: 1992 }
     runs: { system: solaris21 }
+    picture: /packs/sparc/snaps/solaris21/solaris-2-1-login.png?40e69ca5 # where it boots to: the login prompt
   - id: solaris-2-1-login
     title: SPARCstation Solaris 2.1 Login
     path: systems/solaris-2-1-login
