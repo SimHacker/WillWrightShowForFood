@@ -172,10 +172,27 @@ What Titan talks to in the guest:
 - **HyperLook SimCity [open].** When WASM Micropolis replaces `sim`, the protocol adaptor is the
   client connection. What it sends runs in that connection's process, with its dictionary stack
   and userdict, so an executive in the client's context is the adaptor passing typed PostScript
-  through. Running in another process's context from a new connection: NeWS processes do not
-  execute each other's code, so it would go as an event to a process that handles it by
-  executing it. That depends on how HyperLook's client connection takes events, to be read from
-  its client library.
+  through.
+- **A port into HyperLook SimCity [proposed].** (Don, 16 December 2026: connect, and have the
+  SimCity client's userdict on your dictionary stack, to command the simulator as the stacks do
+  and message the stacks.) Nothing listens for this yet. HyperLook keeps its C clients by their
+  connection files, and a message to a client is a typed record written on that file, under a
+  monitor, from whatever process sends it. So a new connection can already reach both ends.
+  HyperLook objects take `Send` from any process, and a record written on `sim`'s file is `sim`
+  being told something, the same as a button's message. What it lacks is the client's own
+  dictionaries, because HyperLook records the program's Unix process id, not its NeWS process.
+  The plan, as a PostScript file loaded after HyperLook, the way `simcitynet.tcl` is loaded after
+  SimCity:
+  - wrap the step where a client connects so it also keeps that connection's dictionary stack
+    (`dictstack`, which holds its userdict) and its NeWS process;
+  - listen on a port (`acceptconnection`, a process per caller). Each caller begins `sim`'s
+    saved dictionaries, gets two words, one to send `sim` a message and one to send a SimCity
+    stack a message, and then gets `executive`;
+  - one catch: a client procedure that writes to `currentfile` writes to the caller, not to
+    `sim`, so the words write to `sim`'s file by name.
+
+  Its port goes in `/etc/services`, and the page calls it as it calls Titan's other ports, so
+  Snap! and the console drive HyperLook SimCity with the same API as SimCity for X11.
 
 ### SimCity without serial lines [partly built] (Don, 16 December 2026)
 
@@ -281,6 +298,19 @@ they are reached.
 - **WebDAV [proposed].** Titan's trees (its files, the repo's, `/tmp`, `/browser`) by WebDAV on
   the same server: `PROPFIND`, `MKCOL`, `PUT`, `DELETE`, `MOVE`, so anything that speaks it,
   the Mac's Finder included, browses Titan as a disk, and a Sun's client can too.
+- **Titan as an NFS server [proposed].** On Titan's UDP, the server side of the same RPC programs
+  (portmap, mountd, NFS version 2), so the guest mounts Titan's trees with its own `mount`, and
+  every program on it reads and writes them as files:
+  - `titan:/files`, Titan's own files, the ones TFTP and the web see;
+  - `titan:/browser`, the browser's own storage for this site (the origin private file system),
+    which lasts between visits, so work done on the Sun outlives its snapshot;
+  - `titan:/user`, a folder of the user's own disk, when the user picks one and grants it
+    (the File System Access API's directory picker, Chrome and Edge). Nothing is exported until
+    then, the grant can be read-only, and the browser asks again each session. For development:
+    edit on the Mac, compile and run on the Sun, the same files.
+
+  In `/etc/fstab` as `titan:/browser /browser nfs rw,soft,rsize=1024,wsize=1024 0 0`: a kilobyte
+  at a time keeps every datagram in one frame, since the adapter does not reassemble fragments.
 - **A printer for `lpr` [proposed].** Titan answers lpd (RFC 1179) on 515: a printcap entry
   `lp|titan:rm=titan:rp=pdf:sd=/var/spool/lpd/titan:` on the guest, and `lpr` sends the job,
   a control file and a data file, to Titan. Each print comes out as a PDF to download or print
