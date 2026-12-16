@@ -470,6 +470,34 @@ house, and the people in it can be the cabinet's characters.
 mounts, the drawing store, the services, the clocks, and the map. Each machine reaches it through
 its own kind of I/O instruction, with the request block in its own word size.
 
+## Chris Stacy's guides in the emulator [planned]
+
+(Don, 16 December 2026.) [Christopher Stacy](../../characters/christopher-stacy/README.md)'s
+*Getting Started Computing at the AI Lab* (AI WP 235, 1982) and *A Guide to ITS Operations:
+Useful Spells And Incantations* (AI WP 227, 1982) become a guided tour of the page's ITS, a
+richer one than paper could be:
+
+- **"Using ITS", chapter 6, as buttons.** Each section (logging in, `--More--`, `:INFO`, jobs,
+  files, wholines, login inits, `:INQUIR`, SENDs, comlinks, TALK, mail) is a group of lines in
+  the shape `its-programs.js` already gives DDT, MACSYMA and Zork: a button types the command,
+  his text sits beside it, and `wait` steps go on when ITS answers. Where ITS's answer differs
+  from 1982's (no MIT-AI, no network), the step says so.
+- **The spells on a machine that may break.** WP 227 is crash recovery. The page can crash ITS
+  on purpose, let the reader cast the spell, and put the machine back from a snapshot if the
+  spell goes wrong.
+- **The Knight TV chapter** beside an emulated Knight TV, once the TV-11 runs
+  ([The ninth floor](#the-ninth-floor-the-tv-11-the-door-the-elevator-and-the-tourists)).
+- **His code is on the packs.** The ITS build makes `GUNNER`, `NETRTN` and `TBMOFF` from
+  `src/cstacy/`; GUNNER logs in on every boot. The tour can show them running.
+
+**ANIMAL needs an INQUIR entry.** `:games;animal` runs Kent Pitman's ANIMAL II with the lab's
+learned tree (`GAMES; ANIMAL SAVE`), but it looks the player up in INQUIR and quits without one:
+"Hey! You should run :INQUIR. I don't play with strangers." The packs' INQUIR database
+(`src/inquir/_upd1_.*`) has only the daemons. For an ANIMAL entry, the snapshot is made after
+GUEST has run `:INQUIR`, the update has reached `INQUIR; LSR1` (INQUPD), and ANIMAL has said
+"Howdy"; the same entry is also the first step of the guide's `:INQUIR` section. That is a
+`ka10-its.mjs --save` recipe, as for the other snapshots ([its/README.md](its/README.md#snapshots)).
+
 ## MacLisp, fast and in view
 
 A goal, not built. MacLisp is part of the ITS build in [PDP-10/its](https://github.com/PDP-10/its),

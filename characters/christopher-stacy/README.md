@@ -84,9 +84,11 @@ which Guy Steele heard play a Brandenburg concerto when he toured the lab at abo
 
 ## Conversation
 
-Not invited yet. Things to ask him: how the guide was written and updated,
-what newcomers got wrong most often, who kept the TV-11 alive, and what the
-lab was like for a tourist from his side of the desk.
+An [invitation](invitation.md) is drafted, not sent. The things to talk about are in
+[ideas.md](ideas.md): the lab, MIT-AI, mail and mailing lists, the ARPANET and the TACs, his
+programs that the ITS restoration still builds, his 19 nodes in ANIMAL, and his two guides
+made into an interactive tour of the cabinet's ITS
+([the plan](../../packages/cabinet/PDP10.md#chris-stacys-guides-in-the-emulator-planned)).
 
 ↑ [Characters](../README.md) · [Kent Pitman](../kent-pitman/README.md) ·
 [Lars Brinkhoff](../lars-brinkhoff/)

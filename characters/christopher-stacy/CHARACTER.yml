@@ -20,8 +20,10 @@ representation:
   authored_by: don-hopkins
 
 invitation:
-  status: stub
-  note: "Room started to host his two AI Lab working papers, which document the Knight TV door/elevator commands and the 10/11 interface. Not invited."
+  status: draft
+  draft: invitation.md      # not sent; no contact route recorded yet
+  ideas: ideas.md           # the lab, PDP-10s, mail and mailing lists, the ARPANET, his code on the packs, ANIMAL, the guides made interactive
+  note: "Invitation drafted 16 Dec 2026, not sent. The hook: his WP 235 and WP 227 made into an interactive guide to the cabinet's ITS (PDP10.md, Chris Stacy's guides in the emulator)."
 
 bio:
   summary: >
