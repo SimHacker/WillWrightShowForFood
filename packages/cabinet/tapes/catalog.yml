@@ -119,45 +119,93 @@ entries:
     path: languages/forth-turtle
     order: 1
     description: "Mitch Bradley's PDP-7 Forth, with turtle graphics on the 340. Type at the teletype: 4 0 DO 200 FD 90 RT LOOP"
+    picture: /pictures/shots/forth.svg?a4850c83
     tags: { year: 2026, by: mitch-bradley, language: forth }
     runs: { program: forth }
+    shot:
+      from: 340
+      steps:
+        - run: 1
+        - type: ": SQ 4 0 DO 200 FD 90 RT LOOP ;\r"
+        - run: 1
+        - type: "CS 36 0 DO SQ 10 RT LOOP\r"
+        - run: 10
     was: [forth]
   - id: turing
     title: PDP-7 Turing Machine
     path: devices/turing-machine
     order: 5
     description: "Turing machines on PDP-7 device 54, the tape drawn on the 340 by its 342 character generator: busy beavers, a binary counter, and Minsky's universal machine, compiled from TM-Forth."
+    picture: /pictures/shots/turing.svg?172473be
     tags: { year: 2026, language: forth }
     runs: { program: turing }
+    shot:
+      from: 340
+      refresh: 1200000
+      steps:
+        - type: "DEMO\r"
+        - run: 5
     was: [turing]
   - id: ultimate
     title: PDP-7 Ultimate Machine
     path: devices/ultimate-machine
     order: 2
     description: "Minsky's Ultimate Machine, the box whose only function is to switch itself off: PDP-7 device 56, drawn on the 340 by Forth. Click the switch with the light pen."
+    picture: /pictures/shots/ultimate.svg?6b439a7a
     tags: { year: 2026, language: forth }
     runs: { program: ultimate }
+    shot:
+      from: 340
+      steps:
+        - demo: true
     was: [ultimate]
   - id: hand
     title: PDP-7 DataHand
     path: devices/datahand
     order: 3
     description: "A hand tracker as PDP-7 device 57: each bone a 3D turtle move (yaw, pitch, length), drawn by Forth on the 340. Allow the camera and hold up your hand."
+    picture: /pictures/shots/hand.svg?0866e824
     tags: { year: 2026, language: forth, needs: camera }
     runs: { program: hand }
+    shot:
+      from: 340
+      refresh: 600000 # one frame of the waving hand; two overlay
+      steps:
+        - type: "DATAHAND\r"
+        - run: 4
     was: [hand]
   - id: ultimate-hand
     title: PDP-7 Ultimate Hand
     path: devices/ultimate-hand
     order: 4
     description: "Minsky's Ultimate Machine on the PDP-7's 340 display, and you are its hand. Show the camera your hand, then touch the switch."
+    picture: /pictures/shots/ultimate-hand.svg?02b20723
     tags: { year: 2026, language: forth, needs: camera }
     runs: { program: ultimate-hand }
+    shot:
+      from: 340
+      refresh: 600000
+      steps:
+        - type: "ULTIMATE-HAND\r"
+        - run: 8
     was: [ultimate-hand]
   - id: unix
     title: PDP-7 UNIX
     path: systems/pdp-7-unix
     description: "PDP-7 UNIX, Thompson and Ritchie, from the pdp7-unix restoration: booted off an emulated RB09 disk. Log in as ken or dmr, the password the same."
+    picture: /pictures/shots/unix.svg?76b25893
     tags: { year: 1969, by: [ken-thompson, dennis-ritchie] }
     runs: { program: unix }
+    shot:
+      from: paper
+      steps:
+        - wait: "login: "
+        - type: "ken\r"
+        - wait: "password: "
+        - type: "ken\r"
+        - wait: "@ "
+        - type: "ls\r"
+        - wait: "@ "
+        - type: "date\r"
+        - wait: "@ "
     was: [unix]

@@ -623,16 +623,22 @@ folders:
       the light pen test play their own Demo (`demo`); DUEL's ships fly on its console
       switches (`switches`, held down is 0); HILO halves its way to the secret, which the
       headless machine picks the same every time; LANDER flies the tracking pilot's burns to a
-      perfect landing. The steps run on a copy, so the snapshot stays as it was made.
+      perfect landing; Mitch Bradley's Forth draws a flower of squares with the turtle; Turing,
+      the Data Hand and the Ultimate Data Hand take the word the page types ahead for them;
+      PDP-7 UNIX logs ken in and runs `ls` and `date`. The steps run on a copy, so the snapshot
+      stays as it was made.
     - `rows` and `cols`: how much of the paper is pictured, its last lines. `refresh`: how many
       cycles of the 340's strokes make its picture, each stroke once at its brightest, since a
-      frame arrives in pieces.
+      frame arrives in pieces. A Forth program that draws a frame every 600,000 cycles, such as
+      the Data Hand, needs that many; more lays two frames over each other.
 
     `scripts/catalog-pictures.mjs [id...]` replays each entry's `shot` headless (ITS from its
     snapshot; TOPS-10 booted from its packs and logged in as the page does it, for the monitor
-    and MUD; the PDP-7's programs booted fresh, HILO and LANDER on paper, SYMELEC, the light
-    pen test and DUEL on the 340; not yet the Forth programs, which boot UNIX and type their
-    source in, nor the SPARCstation, whose snapshot recipes save their own screen), writes
+    and MUD; the PDP-7's programs booted fresh, HILO, LANDER and UNIX on paper, SYMELEC, the
+    light pen test, DUEL and the Forth programs on the 340; the Forth programs built as the
+    page builds them, kernel and rings assembled, their files compiled on the machine, with
+    their devices and the page's waving hand; not the SPARCstation, whose snapshot recipes save
+    their own screen), writes
     `apps/ties/static/pictures/shots/<id>.svg`, and sets the entry's `picture:` to it with
     `?` and the first eight hex digits of its SHA-1, leaving the YAML's comments alone. Paper
     and 340 pictures are SVG: the paper's lines (`src/save/picture.ts` `paperSvg`) in a

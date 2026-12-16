@@ -1,0 +1,879 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="512" height="512">
+<rect width="1024" height="1024" fill="#0a0f0a"/>
+<line x1="470" y1="563" x2="391" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1400" data-cycle="13623910" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="391" y1="563" x2="312" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1401" data-cycle="13623911" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="312" y1="563" x2="312" y2="643" stroke-width="1.5" stroke-linecap="round" data-addr="0o1402" data-cycle="13623912" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="312" y1="643" x2="312" y2="723" stroke-width="1.5" stroke-linecap="round" data-addr="0o1403" data-cycle="13623913" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="312" y1="723" x2="412" y2="723" stroke-width="1.5" stroke-linecap="round" data-addr="0o1404" data-cycle="13623914" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="412" y1="723" x2="512" y2="723" stroke-width="1.5" stroke-linecap="round" data-addr="0o1405" data-cycle="13623915" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="512" y1="723" x2="612" y2="723" stroke-width="1.5" stroke-linecap="round" data-addr="0o1406" data-cycle="13623916" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="612" y1="723" x2="712" y2="723" stroke-width="1.5" stroke-linecap="round" data-addr="0o1407" data-cycle="13623917" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="712" y1="723" x2="712" y2="643" stroke-width="1.5" stroke-linecap="round" data-addr="0o1410" data-cycle="13623918" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="712" y1="643" x2="712" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1411" data-cycle="13623919" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="712" y1="563" x2="680" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1412" data-cycle="13623920" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="380" y1="563" x2="385" y2="553" stroke-width="1.5" stroke-linecap="round" data-addr="0o1423" data-cycle="13623929" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="385" y1="553" x2="415" y2="553" stroke-width="1.5" stroke-linecap="round" data-addr="0o1424" data-cycle="13623930" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="415" y1="553" x2="420" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1425" data-cycle="13623931" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="360" y1="623" x2="440" y2="623" stroke-width="1.5" stroke-linecap="round" data-addr="0o1427" data-cycle="13623933" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="440" y1="623" x2="440" y2="583" stroke-width="1.5" stroke-linecap="round" data-addr="0o1430" data-cycle="13623934" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="440" y1="583" x2="360" y2="583" stroke-width="1.5" stroke-linecap="round" data-addr="0o1431" data-cycle="13623935" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="360" y1="583" x2="360" y2="623" stroke-width="1.5" stroke-linecap="round" data-addr="0o1432" data-cycle="13623936" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="360" y1="615" x2="440" y2="615" stroke-width="1.5" stroke-linecap="round" data-addr="0o1434" data-cycle="13623938" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="360" y1="607" x2="440" y2="607" stroke-width="1.5" stroke-linecap="round" data-addr="0o1436" data-cycle="13623940" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="360" y1="599" x2="440" y2="599" stroke-width="1.5" stroke-linecap="round" data-addr="0o1440" data-cycle="13623942" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="360" y1="591" x2="440" y2="591" stroke-width="1.5" stroke-linecap="round" data-addr="0o1442" data-cycle="13623944" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="192" y1="823" x2="216" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1452" data-cycle="13623952" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="216" y1="823" x2="216" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1453" data-cycle="13623953" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="216" y1="799" x2="192" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1454" data-cycle="13623954" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="192" y1="799" x2="192" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1455" data-cycle="13623955" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="186" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="186" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="186" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="186" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="186" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="188" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="188" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="190" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="190" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="192" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="192" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="194" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="194" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="194" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="194" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="194" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="198" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="200" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="200" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="202" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="202" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="204" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="204" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="206" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="206" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="210" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="212" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="212" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="214" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="214" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="216" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="216" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="218" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<circle cx="218" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1461" data-cycle="13623959" data-frame="51113"/>
+<line x1="280" y1="823" x2="304" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1470" data-cycle="13623966" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="304" y1="823" x2="304" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1471" data-cycle="13623967" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="304" y1="799" x2="280" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1472" data-cycle="13623968" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="280" y1="799" x2="280" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1473" data-cycle="13623969" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="268" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="268" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="268" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="268" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="268" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="268" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="268" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="270" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="272" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="274" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="276" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="280" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="280" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="280" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="280" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="280" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="280" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="282" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="282" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="284" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="284" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="286" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="286" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="288" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="288" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="288" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="288" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="288" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="288" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="294" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="294" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="296" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="298" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="298" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1477" data-cycle="13623973" data-frame="51113"/>
+<circle cx="304" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="306" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="308" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="310" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<circle cx="312" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1500" data-cycle="13623974" data-frame="51113"/>
+<line x1="368" y1="823" x2="392" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1506" data-cycle="13623980" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="392" y1="823" x2="392" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1507" data-cycle="13623981" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="392" y1="799" x2="368" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1510" data-cycle="13623982" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="368" y1="799" x2="368" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1511" data-cycle="13623983" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="356" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="356" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="356" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="356" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="356" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="358" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="358" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="360" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="360" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="362" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="362" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="364" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="364" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="364" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="364" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="364" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="368" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="370" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="370" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="372" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="372" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="374" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="374" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="376" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="376" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="380" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="382" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="382" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="382" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="384" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="384" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="384" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="386" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="386" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="386" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="388" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="388" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="388" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1515" data-cycle="13623987" data-frame="51113"/>
+<circle cx="392" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="392" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="392" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="392" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="392" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="392" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="392" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="394" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="396" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="398" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<circle cx="400" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1516" data-cycle="13623988" data-frame="51113"/>
+<line x1="456" y1="823" x2="480" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1524" data-cycle="13623994" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="480" y1="823" x2="480" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1525" data-cycle="13623995" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="480" y1="799" x2="456" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1526" data-cycle="13623996" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="456" y1="799" x2="456" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1527" data-cycle="13623997" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="438" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="438" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="438" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="438" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="438" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="438" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="438" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="440" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="440" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="442" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="442" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="442" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="444" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="444" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="444" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="446" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="446" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="446" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="450" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="452" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="452" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="452" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="454" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="454" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="454" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="456" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="456" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="456" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="458" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="458" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="458" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="462" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="462" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="462" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="462" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="462" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="462" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="464" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="464" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="466" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="466" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="468" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="468" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="470" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="470" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="470" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="470" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="470" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="470" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1533" data-cycle="13624001" data-frame="51113"/>
+<circle cx="474" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="474" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="474" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="474" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="474" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="476" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="476" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="478" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="478" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="480" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="480" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="482" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="482" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="486" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="488" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="490" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="492" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<circle cx="494" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1534" data-cycle="13624002" data-frame="51113"/>
+<line x1="544" y1="823" x2="568" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1542" data-cycle="13624008" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="568" y1="823" x2="568" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1543" data-cycle="13624009" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="568" y1="799" x2="544" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1544" data-cycle="13624010" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="544" y1="799" x2="544" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1545" data-cycle="13624011" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="526" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="526" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="526" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="526" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="526" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="526" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="526" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="528" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="528" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="530" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="530" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="532" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="532" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="534" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="534" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="538" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="540" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="540" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="542" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="542" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="542" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="544" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="544" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="544" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="546" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="546" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="546" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="550" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="552" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="552" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="552" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="554" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="554" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="554" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="556" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="556" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="556" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="558" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="558" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="558" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1551" data-cycle="13624015" data-frame="51113"/>
+<circle cx="562" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="562" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="562" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="564" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="564" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="564" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="566" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="566" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="566" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="568" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="568" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="568" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="570" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="570" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="570" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="574" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="574" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="574" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="576" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="576" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="576" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="578" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="578" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="578" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="580" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="580" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="580" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="582" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="582" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<circle cx="582" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1552" data-cycle="13624016" data-frame="51113"/>
+<line x1="632" y1="823" x2="656" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1560" data-cycle="13624022" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="656" y1="823" x2="656" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1561" data-cycle="13624023" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="656" y1="799" x2="632" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1562" data-cycle="13624024" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="632" y1="799" x2="632" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1563" data-cycle="13624025" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="608" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="608" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="608" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="608" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="608" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="608" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="608" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="610" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="610" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="612" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="612" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="612" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="614" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="614" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="614" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="616" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="616" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="616" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="620" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="622" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="622" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="622" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="624" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="624" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="624" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="626" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="626" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="626" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="628" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="628" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="628" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="632" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="634" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="636" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="638" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="640" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1567" data-cycle="13624029" data-frame="51113"/>
+<circle cx="644" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="644" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="644" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="644" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="644" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="644" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="646" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="648" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="650" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="652" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="652" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="652" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="652" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="652" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="652" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="656" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="658" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="658" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="660" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="660" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="660" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="662" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="662" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="662" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="664" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="664" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="664" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="668" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="670" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="672" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="674" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<circle cx="676" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1570" data-cycle="13624030" data-frame="51113"/>
+<line x1="720" y1="823" x2="744" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1577" data-cycle="13624037" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="744" y1="823" x2="744" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1600" data-cycle="13624038" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="744" y1="799" x2="720" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1601" data-cycle="13624039" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="720" y1="799" x2="720" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1602" data-cycle="13624040" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="702" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="702" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="702" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="702" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="702" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="704" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="704" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="706" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="706" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="708" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="708" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="710" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="710" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="714" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="716" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="718" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="720" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="722" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="726" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="726" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="726" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="726" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="726" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="728" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="728" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="730" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="730" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="732" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="732" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="734" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="734" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="734" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="734" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="734" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1606" data-cycle="13624044" data-frame="51113"/>
+<circle cx="738" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="738" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="738" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="740" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="740" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="740" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="742" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="742" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="742" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="744" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="744" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="744" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="746" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="746" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="746" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="750" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="752" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="752" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="752" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="754" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="754" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="754" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="756" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="756" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="756" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="758" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="758" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<circle cx="758" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1607" data-cycle="13624045" data-frame="51113"/>
+<line x1="808" y1="823" x2="832" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1615" data-cycle="13624051" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="832" y1="823" x2="832" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1616" data-cycle="13624052" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="832" y1="799" x2="808" y2="799" stroke-width="1.5" stroke-linecap="round" data-addr="0o1617" data-cycle="13624053" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="808" y1="799" x2="808" y2="823" stroke-width="1.5" stroke-linecap="round" data-addr="0o1620" data-cycle="13624054" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="796" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="796" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="796" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="796" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="796" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="796" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="796" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="798" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="798" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="800" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="800" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="800" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="802" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="802" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="802" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="804" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="804" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="804" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="808" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="810" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="810" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="810" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="812" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="812" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="812" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="814" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="814" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="814" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="816" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="816" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="816" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="820" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="820" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="820" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="822" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="822" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="822" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="824" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="824" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="824" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="826" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="826" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="826" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="828" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="828" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="828" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1624" data-cycle="13624058" data-frame="51113"/>
+<circle cx="832" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="834" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="791" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="789" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="787" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="785" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="783" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="781" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="836" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="838" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<circle cx="840" cy="779" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1625" data-cycle="13624059" data-frame="51113"/>
+<line x1="312" y1="869" x2="312" y2="857" stroke-width="1.5" stroke-linecap="round" data-addr="0o1634" data-cycle="13624066" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="712" y1="869" x2="712" y2="857" stroke-width="1.5" stroke-linecap="round" data-addr="0o1641" data-cycle="13624071" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="312" y1="899" x2="312" y2="887" stroke-width="1.5" stroke-linecap="round" data-addr="0o1646" data-cycle="13624076" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="712" y1="899" x2="712" y2="887" stroke-width="1.5" stroke-linecap="round" data-addr="0o1653" data-cycle="13624081" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="264" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="868" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="866" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="864" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="862" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="860" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="266" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="268" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="270" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="272" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="278" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="278" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="868" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="866" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="864" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="862" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="860" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="280" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="282" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="282" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="868" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="866" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="864" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="862" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="860" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="288" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="290" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="290" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="292" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="292" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="294" cy="870" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="294" cy="858" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="296" cy="868" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="296" cy="866" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="296" cy="864" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="296" cy="862" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="296" cy="860" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1665" data-cycle="13624091" data-frame="51113"/>
+<circle cx="264" cy="900" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="264" cy="898" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="264" cy="896" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="264" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="264" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="264" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="266" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="266" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="268" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="268" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="270" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="270" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="272" cy="900" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="272" cy="898" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="272" cy="896" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="272" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="272" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="272" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="900" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="898" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="896" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="276" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="278" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="278" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="280" cy="896" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="280" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="280" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="282" cy="898" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="282" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="282" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="284" cy="900" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="284" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="284" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="900" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="898" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="896" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="288" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="290" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="292" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="294" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="900" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="898" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="896" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="894" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="892" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="890" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="296" cy="888" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1676" data-cycle="13624100" data-frame="51113"/>
+<circle cx="228" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="228" cy="934" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="228" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="228" cy="930" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="228" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="230" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="230" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="232" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="232" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="234" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="234" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="236" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="236" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="240" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="242" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="244" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="244" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="244" cy="934" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="244" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="244" cy="930" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="246" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="248" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="252" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="252" cy="934" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="252" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="252" cy="930" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="252" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="254" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="254" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="256" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="256" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="258" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="258" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="260" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="260" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1707" data-cycle="13624109" data-frame="51113"/>
+<circle cx="264" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="264" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="264" cy="934" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="264" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="264" cy="930" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="264" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="264" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="266" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="268" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="270" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="272" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="934" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="930" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="276" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="278" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="278" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="278" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="280" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="280" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="280" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="282" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="282" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="282" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="284" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="284" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="284" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="288" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="288" cy="930" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="288" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="290" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="290" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="290" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="292" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="292" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="292" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="294" cy="938" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="294" cy="932" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="294" cy="926" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="296" cy="936" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="296" cy="934" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<circle cx="296" cy="928" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1710" data-cycle="13624110" data-frame="51113"/>
+<line x1="680" y1="563" x2="575" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1724" data-cycle="13624122" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="575" y1="563" x2="470" y2="563" stroke-width="1.5" stroke-linecap="round" data-addr="0o1725" data-cycle="13624123" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="400" y1="553" x2="370" y2="511" stroke-width="1.5" stroke-linecap="round" data-addr="0o1732" data-cycle="13624128" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="366" y1="515" x2="374" y2="515" stroke-width="1.5" stroke-linecap="round" data-addr="0o1734" data-cycle="13624130" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="374" y1="515" x2="374" y2="507" stroke-width="1.5" stroke-linecap="round" data-addr="0o1735" data-cycle="13624131" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="374" y1="507" x2="366" y2="507" stroke-width="1.5" stroke-linecap="round" data-addr="0o1736" data-cycle="13624132" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="366" y1="507" x2="366" y2="515" stroke-width="1.5" stroke-linecap="round" data-addr="0o1737" data-cycle="13624133" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<circle cx="382" cy="645" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="382" cy="643" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="382" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="382" cy="639" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="382" cy="637" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="384" cy="647" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="384" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="386" cy="647" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="386" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="388" cy="647" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="388" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="390" cy="645" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="390" cy="643" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="390" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="390" cy="639" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="390" cy="637" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="647" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="645" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="643" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="639" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="637" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="394" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="396" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="396" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="398" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="398" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="400" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="400" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="402" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="402" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="647" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="645" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="643" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="639" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="637" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="406" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="408" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="408" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="410" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="410" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="412" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="412" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="414" cy="641" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<circle cx="414" cy="635" r="1.5" fill="#9fe8a0" fill-opacity="1.00" data-addr="0o1747" data-cycle="13624141" data-frame="51113"/>
+<g data-subr="0o12413">
+<line x1="188" y1="811" x2="220" y2="811" stroke-width="1.5" stroke-linecap="round" data-addr="0o12414" data-cycle="13624153" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="204" y1="827" x2="204" y2="795" stroke-width="1.5" stroke-linecap="round" data-addr="0o12416" data-cycle="13624155" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="195" y1="820" x2="213" y2="802" stroke-width="1.5" stroke-linecap="round" data-addr="0o12420" data-cycle="13624157" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="195" y1="802" x2="213" y2="820" stroke-width="1.5" stroke-linecap="round" data-addr="0o12422" data-cycle="13624159" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="190" y1="811" x2="222" y2="811" stroke-width="1.5" stroke-linecap="round" data-addr="0o12424" data-cycle="13624161" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="206" y1="827" x2="206" y2="795" stroke-width="1.5" stroke-linecap="round" data-addr="0o12426" data-cycle="13624163" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="197" y1="820" x2="215" y2="802" stroke-width="1.5" stroke-linecap="round" data-addr="0o12430" data-cycle="13624165" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="197" y1="802" x2="215" y2="820" stroke-width="1.5" stroke-linecap="round" data-addr="0o12432" data-cycle="13624167" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="190" y1="809" x2="222" y2="809" stroke-width="1.5" stroke-linecap="round" data-addr="0o12434" data-cycle="13624169" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="206" y1="825" x2="206" y2="793" stroke-width="1.5" stroke-linecap="round" data-addr="0o12436" data-cycle="13624171" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="197" y1="818" x2="215" y2="800" stroke-width="1.5" stroke-linecap="round" data-addr="0o12440" data-cycle="13624173" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="197" y1="800" x2="215" y2="818" stroke-width="1.5" stroke-linecap="round" data-addr="0o12442" data-cycle="13624175" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="188" y1="809" x2="220" y2="809" stroke-width="1.5" stroke-linecap="round" data-addr="0o12444" data-cycle="13624177" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="204" y1="825" x2="204" y2="793" stroke-width="1.5" stroke-linecap="round" data-addr="0o12446" data-cycle="13624179" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="195" y1="818" x2="213" y2="800" stroke-width="1.5" stroke-linecap="round" data-addr="0o12450" data-cycle="13624181" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="195" y1="800" x2="213" y2="818" stroke-width="1.5" stroke-linecap="round" data-addr="0o12452" data-cycle="13624183" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+</g>
+<line x1="312" y1="943" x2="312" y2="919" stroke-width="1.5" stroke-linecap="round" data-addr="0o1777" data-cycle="13624199" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+<line x1="322" y1="943" x2="322" y2="919" stroke-width="1.5" stroke-linecap="round" data-addr="0o2001" data-cycle="13624201" data-frame="51113" stroke="#9fe8a0" stroke-opacity="1.00"/>
+</svg>

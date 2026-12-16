@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 376" width="501" height="376">
+<rect width="100%" height="100%" fill="#f6f1df"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#262420">
+<text x="12" y="24">login: ken</text>
+<text x="12" y="40">password: ken</text>
+<text x="12" y="56">@ ls</text>
+<text x="12" y="72">..</text>
+<text x="12" y="88">dd</text>
+<text x="12" y="104">maksys.s</text>
+<text x="12" y="120">moostat</text>
+<text x="12" y="136">s1.s</text>
+<text x="12" y="152">s2.s</text>
+<text x="12" y="168">s3.s</text>
+<text x="12" y="184">s4.s</text>
+<text x="12" y="200">s5.s</text>
+<text x="12" y="216">s6.s</text>
+<text x="12" y="232">s7.s</text>
+<text x="12" y="248">s8.s</text>
+<text x="12" y="264">sop.s</text>
+<text x="12" y="280">system</text>
+<text x="12" y="296">sys.rc</text>
+<text x="12" y="312">trysys.s</text>
+<text x="12" y="328">@ date</text>
+<text x="12" y="344">Thu Jan 01 1970 00:00:13</text>
+<text x="12" y="360">@</text>
+</g>
+</svg>

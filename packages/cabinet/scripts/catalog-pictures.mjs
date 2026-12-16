@@ -24,6 +24,7 @@
 //                                demo (the program's own Demo, played to its end)
 // The picture is taken when the last step is done.
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -31,7 +32,30 @@ import { fileURLToPath } from "node:url";
 import { parseDocument } from "yaml";
 import { Cabinet } from "../dist/cabinet.js";
 import { assembleHilo, bootHilo } from "../dist/hilo.js";
-import { DemoPlayer, LP370_SWITCHES, LP370_TAPES, assembleLp370, bootDuel, bootLp370, houseDemo, lp370Demo, toSvg } from "../dist/index.js";
+import {
+	assembleForthKernel,
+	assembleLp370,
+	bootDuel,
+	bootForth,
+	bootLp370,
+	bootUnixV0,
+	compileForth,
+	DataHand,
+	DemoPlayer,
+	forthDemo,
+	houseDemo,
+	LP370_SWITCHES,
+	LP370_TAPES,
+	lp370Demo,
+	parseRbImage,
+	toSvg,
+	TuringDevice,
+	turingDemo,
+	UltimateMachine,
+	ultimateDemo,
+	UM_DEFAULT_TIMING,
+	wavingHand,
+} from "../dist/index.js";
 import { ItsMachine } from "../dist/ka10/its.js";
 import { Tops10Machine } from "../dist/ka10/tops10.js";
 import { keepTtyPresent, setSystemLog } from "../dist/ka10/its-symbols.js";
@@ -222,7 +246,62 @@ const PDP7_PROGRAMS = {
 			cpu.switches = 0o777777;
 		},
 	},
+	forth: forthProgram({ rings: true, demo: (h) => forthDemo(h) }),
+	turing: forthProgram({
+		extras: ["code.fs", "interrupt.fs", "tags.fs", "turing.fs", "pcomp-tm.fs"],
+		devices: (cpu) => [new TuringDevice({ fetch: (a) => cpu.read(a), store: (a, w) => cpu.write(a, w), rate: 1 / 3 })],
+		demo: (h) => turingDemo(h),
+	}),
+	ultimate: forthProgram({
+		extras: ["code.fs", "interrupt.fs", "tags.fs", "ultimate.fs"],
+		devices: () => [new UltimateMachine(timesTiming(4))],
+		demo: (h) => ultimateDemo(h),
+	}),
+	hand: forthProgram({
+		extras: ["code.fs", "tags.fs", "clip.fs", "turtle3d.fs", "datahand.fs"],
+		devices: (cpu, my) => [(my.hand = new DataHand())],
+		// The page's synthetic hand, waving, until a camera sees one: fed each step at machine time.
+		tick: (my, t) => my.hand.feed(wavingHand(t)),
+	}),
+	"ultimate-hand": forthProgram({
+		extras: ["code.fs", "tags.fs", "clip.fs", "turtle3d.fs", "datahand.fs", "ultimate-hand.fs"],
+		devices: (cpu, my) => [(my.hand = new DataHand()), new UltimateMachine(timesTiming(50))],
+		tick: (my, t) => my.hand.feed(wavingHand(t)),
+	}),
 };
+
+/** The Ultimate Machine's timing slowed n times, as cabinet-programs.js slows it for the page. */
+function timesTiming(n) {
+	return Object.fromEntries(Object.entries(UM_DEFAULT_TIMING).map(([k, v]) => [k, v * n]));
+}
+
+/**
+ * Mitch Bradley's PDP-7 Forth as cabinet-programs.js's forthProgram builds it: as7 sop.s
+ * kernel-names-full.s end.s, PIXIE's rings before end.s if `rings`, then the prelude, CREATE
+ * DOES>, the turtle, the rings' words and the program's own files compiled on the machine.
+ */
+function forthProgram({ rings = false, extras = [], devices, demo, tick }) {
+	let image = null;
+	const forth = (f) => tapeText(`pdp7forth/${f}`);
+	return {
+		devices,
+		tick,
+		demo,
+		boot: ({ cpu }) => {
+			image ??= compileForth({
+				kernel: assembleForthKernel({
+					sop: tapeText("pdp7unix/sop.s"),
+					kernel: forth("kernel-names-full.s"),
+					end: forth("end.s"),
+					kernelName: "kernel-names-full.s",
+					pixie: rings ? { glue: forth("pixie.s"), rsppix: forth("rsppix.s") } : undefined,
+				}),
+				sources: ["prelude.fs", "does.fs", "turtle.fs", ...(rings ? ["pixie.fs"] : []), ...extras].map(forth),
+			});
+			bootForth(cpu, image);
+		},
+	};
+}
 
 /** A PDP-7 program booted fresh with its teletype and 340, the shot's steps played. */
 function pdp7Run(entry, shot) {
@@ -233,13 +312,24 @@ function pdp7Run(entry, shot) {
 	const pen = new LightPen({ aperture: 12, name: "shot", enabled: false });
 	const t340 = new Type340({ fetch: (a) => cpu.read(a), store: (a, w) => cpu.write(a, w), pens: [pen] });
 	const ptr = new PaperTape();
-	const box = new Cabinet({ cpu, devices: [tty, t340, new Clock({ cpu }), ptr, new TinyTitan()] });
-	t340.clock = () => box.cycles;
 	const my = {};
+	const box = new Cabinet({ cpu, devices: [tty, t340, new Clock({ cpu }), ptr, new TinyTitan(), ...(prog.devices?.(cpu, my) ?? [])] });
+	t340.clock = () => box.cycles;
 	prog.boot({ cpu, box, ptr }, my);
 	// 1.75 us a memory cycle.
 	const second = 571_429;
-	box.run(second / 5);
+	/** Runs n cycles, a program's `tick` between every 50,000 with the machine's time in seconds. */
+	const run = (n) => {
+		if (!prog.tick) return box.run(n);
+		let step = {};
+		for (let left = n; left > 0; left -= 50_000) {
+			prog.tick(my, box.cycles / second);
+			step = box.run(Math.min(left, 50_000));
+		}
+		return step;
+	};
+	const typeKey = (c) => tty.type((c === "\n" ? 0o15 : c.charCodeAt(0)) | 0o200);
+	run(second / 5);
 	let mark = 0;
 	let start = -1;
 	for (const step of shot.steps ?? []) {
@@ -247,32 +337,62 @@ function pdp7Run(entry, shot) {
 		else if (step.type !== undefined) {
 			mark = tty.printed().length;
 			for (const c of unescape(String(step.type))) {
-				tty.type(c.charCodeAt(0) | 0o200);
-				box.run(2_000);
+				typeKey(c);
+				run(2_000);
 			}
 		} else if (step.wait !== undefined) {
 			const text = unescape(String(step.wait));
 			let spent = 0;
-			while (spent < 60 * second && tty.printed().indexOf(text, mark) < 0) { box.run(10_000); spent += 10_000; }
+			while (spent < 60 * second && tty.printed().indexOf(text, mark) < 0) {
+				run(10_000);
+				spent += 10_000;
+			}
 			const at = tty.printed().indexOf(text, mark);
 			if (at < 0) throw new Error(`${entry.id}: gave up waiting for ${JSON.stringify(text)}; the paper ends ${JSON.stringify(tty.printed().slice(-300))}`);
 			spent = 0;
-			while (spent < 10 * second && !/[\r\n]/.test(tty.printed().slice(at + text.length))) { box.run(10_000); spent += 10_000; }
-		} else if (step.run !== undefined) box.run(Math.round(Number(step.run) * second));
+			while (spent < 10 * second && !/[\r\n]/.test(tty.printed().slice(at + text.length))) {
+				run(10_000);
+				spent += 10_000;
+			}
+		} else if (step.run !== undefined) run(Math.round(Number(step.run) * second));
 		else if (step.switches !== undefined) cpu.switches = Number(step.switches);
 		else if (step.demo) {
 			if (!prog.demo) throw new Error(`${entry.id}: ${entry.runs.program} has no demo`);
-			const player = new DemoPlayer(prog.demo({ cpu, pen }, my));
+			const type = (text) => {
+				for (const c of text) typeKey(c);
+			};
+			const player = new DemoPlayer(prog.demo({ cpu, pen, type }, my));
 			let spent = 0;
-			while (!player.done && spent < 200_000_000) spent += player.advance((n) => box.run(n), 50_000);
+			while (!player.done && spent < 200_000_000) spent += player.advance(run, 50_000);
 			if (!player.done) throw new Error(`${entry.id}: the demo did not finish`);
 		}
 	}
-	box.run(second / 5);
-	return { tty, t340, box, start };
+	run(second / 5);
+	return { tty, t340, box: { run }, start };
+}
+
+/**
+ * PDP-7 UNIX from the pdp7-unix restoration, booted off the RB09 as unixv0.ts's bootUnixV0 boots
+ * it, the shot's steps typed as its teletype takes them.
+ */
+function unixPaper(entry, shot) {
+	const u = bootUnixV0({ image: parseRbImage(gunzipSync(tapeBytes("unixv0/image.fs.gz"))), bootTape: tapeBytes("unixv0/boot.rim") });
+	const second = 571_429;
+	let start = -1;
+	for (const step of shot.steps ?? []) {
+		if (step.start) start = u.paper().length;
+		else if (step.type !== undefined) u.type(unescape(String(step.type)));
+		else if (step.wait !== undefined) {
+			const text = unescape(String(step.wait));
+			if (!u.runUntil(text, 120 * second)) throw new Error(`${entry.id}: gave up waiting for ${JSON.stringify(text)}; the paper ends ${JSON.stringify(u.paper().slice(-300))}`);
+		} else if (step.run !== undefined) u.box.run(Math.round(Number(step.run) * second));
+	}
+	// The kernel ends a line with LF, then CR.
+	return plain(u.paper().slice(Math.max(start, 0)).replace(/\n\r/g, "\n"));
 }
 
 const pdp7Paper = async (entry, shot) => {
+	if (entry.runs?.program === "unix") return unixPaper(entry, shot);
 	const { tty, start } = pdp7Run(entry, shot);
 	return plain(tty.printed().slice(Math.max(start, 0)));
 };
