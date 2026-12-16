@@ -204,19 +204,26 @@ with WASM Micropolis running on its own as a third city behind the same API (`@m
   and `SimCityTcl`'s tty handling. **[proposed]** The page's "Serial port B: SimCity's console"
   choice, with the worker passing Titan's connections on 7777 to the page; the probes still on
   `port: b`.
-- **[open] `sim CityName` answers garbage** in this build: `tU\` in the snapshot's game, and after
-  a load a piece of Tcl source, `ts State] && ("$State" != "play")`, so `SCNLoadCityFile`'s answer
-  and `SCNCity`'s name are not to be trusted until it is understood.
+- **When SimCity calls [built].** A SimCity starting dials once it has started: its start
+  (`UIStartSimCity`) makes a new city, which would replace one Titan loaded before it. Sourced
+  into a running game, `simcitynet.tcl` dials at once.
+- **The city's name [built].** `sim CityName` answered with garbage, as `setAnyCityName` kept a
+  pointer into Tcl's argument buffer; `patch-sim.py` makes it keep a copy (UPCYCLING.md). A
+  restarted SimCity holds `Round Trip` as `Round_Trip` through other commands and a save, and a
+  load answers with the loaded city's name (`probe-simcity-name-dev.yml`).
 
-### A running machine's files from the Mac [proposed] (Don, 16 December 2026)
+### A running machine's files from the Mac [partly built] (Don, 16 December 2026)
 
 A file written into a running machine's disk image is lost or corrupts the file system: its
 kernel holds the superblock, cylinder groups, inodes and directories in memory. So the files of a
 running machine go through its own kernel. A stopped machine's image can be mounted on the Mac
 directly ([sunos-ufs](../sunos-ufs/README.md), "Mounting an image on the Mac").
 
-- **Get and put by rsh.** `cat PATH` brings a file out and `cat > PATH` puts one in, 8 bits both
-  ways, as root; as link ops, the CLI names a file and gets its bytes.
+- **Get and put by rsh [built].** `get` (`cat PATH`) brings a file out and `put`
+  (`cat > PATH`, then `chmod`) puts one in, 8 bits both ways, as root (`src/net/rsh.ts`). A
+  recipe's `titan` events `put FILE PATH MODE` and `get PATH FILE` use them; the name probe puts
+  a patched `sim` on the machine and restarts SimCity so. **[proposed]** The same as link ops,
+  where the CLI names a file and gets its bytes.
 - **The machine's NFS server.** SunOS 4 serves NFS version 2 over UDP (`nfsd`, `mountd`,
   `portmap`). With `/etc/exports` on the disk, the daemons started, and a UDP relay in Titan from
   a port on the Mac's localhost, the Mac mounts the running machine read-write:

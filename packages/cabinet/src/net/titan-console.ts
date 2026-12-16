@@ -4,6 +4,9 @@
  *
  *   event: [titan, rsh, COMMAND]   runs COMMAND with /bin/sh as root on the guest: "rsh> COMMAND",
  *                                  its output, "rsh status N"
+ *   event: [titan, put, FILE, PATH, MODE?]   writes the host's FILE to PATH on the guest, as root:
+ *                                  "put PATH N bytes"
+ *   event: [titan, get, PATH, FILE]   reads PATH from the guest into the host's FILE: "got PATH N bytes"
  *   event: [titan, connect, PORT]  opens a connection to the guest's PORT, the one written on:
  *                                  "connected PORT", then what it sends, then "closed PORT"
  *   event: [titan, listen, PORT]   answers PORT at Titan's address: "accepted PORT from ADDRESS";
@@ -13,9 +16,15 @@
  *   event: [titan, trace, on|off]  each TCP segment in and out, as a line
  *   serial: { text: ..., port: titan }   writes on it
  */
-import { run } from "./rsh.js";
+import { get, put, run } from "./rsh.js";
 import type { Conn } from "./stack.js";
 import { segmentText, type Tcp } from "./tcp.js";
+
+/** The host's files, for put and get: in Node, paths beside the recipe and in its output. */
+export interface TitanFiles {
+	read(file: string): Uint8Array;
+	write(file: string, bytes: Uint8Array): void;
+}
 
 export class TitanConsole {
 	private said = "";
@@ -26,6 +35,7 @@ export class TitanConsole {
 	constructor(
 		readonly tcp: Tcp,
 		readonly guest = "192.168.60.2",
+		readonly files: TitanFiles | null = null,
 	) {}
 
 	text(): string {
@@ -62,6 +72,26 @@ export class TitanConsole {
 					(r) => this.note(`${r.output}${r.output ? "\n" : ""}rsh status ${r.status}`),
 					(e: Error) => this.note(`rsh error: ${e.message}`),
 				);
+				return;
+			}
+			case "put":
+			case "get": {
+				const files = this.files;
+				if (!files) return this.note(`titan: no files here to ${kind}`);
+				const [a, b, mode] = args.map(String);
+				const failed = (e: Error) => this.note(`${kind} error: ${e.message}`);
+				if (kind === "put")
+					try {
+						const bytes = files.read(a!);
+						put(this.tcp, this.guest, b!, bytes, mode).then(() => this.note(`put ${b} ${bytes.length} bytes`), failed);
+					} catch (e) {
+						failed(e as Error);
+					}
+				else
+					get(this.tcp, this.guest, a!).then((bytes) => {
+						files.write(b!, bytes);
+						this.note(`got ${a} ${bytes.length} bytes`);
+					}, failed);
 				return;
 			}
 			case "connect": {

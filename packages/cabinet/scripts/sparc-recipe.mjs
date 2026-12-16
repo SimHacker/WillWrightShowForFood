@@ -63,6 +63,8 @@ if (onlyOps) {
 }
 
 const out = resolve(opt("--out", join("/tmp/sparc-recipe", spec.recipe)));
+/** Titan's files for put and get: a file put is beside the recipe, or absolute; a file got goes to the output directory. */
+const titanFiles = { read: (f) => readFileSync(resolve(here, f)), write: (f, b) => writeFileSync(join(out, f), b) };
 mkdirSync(out, { recursive: true });
 const quiet = args.includes("--quiet");
 const live = args.includes("--live");
@@ -127,7 +129,7 @@ function buildMachine() {
 	m.plug(net);
 	// Titan on the machine's network, at the router's address: the recipe's titan device and port,
 	// and the port the machine's SimCitys dial, 7777: the recipe's simcity port and the link's cities.
-	const titan = new TitanConsole(net.tcp);
+	const titan = new TitanConsole(net.tcp, undefined, titanFiles);
 	const simcities = new SimCityPort();
 	net.tcp.listen(7777, (c) => simcities.take(c));
 	return { m, net, titan, simcities, fbs, keyboard, mouse, heard: 0, bootDisk: blocks[3] ?? blocks.find(Boolean) ?? null };

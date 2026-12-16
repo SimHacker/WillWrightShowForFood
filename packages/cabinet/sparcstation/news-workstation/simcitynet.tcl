@@ -11,7 +11,7 @@
 # Open on My Other Screen, in the SimCity menu, opens SimCity on the next
 # screen of this window's display that has none yet, with no dialog.
 #
-# Tcl 6: case, not switch. No backslash-n in strings: the recipes that
+# Tcl 6: case, not switch; no elseif. No backslash-n in strings: the recipes that
 # type this file into the guest turn it into a newline.
 ########################################################################
 
@@ -899,4 +899,16 @@ if {![info exists SCNListening]} {
   set SCNListening 1
   after 3000 SCNJoins
 }
-SCNDial
+# A SimCity starting dials once it has started: UIStartSimCity makes a new
+# city, which would replace one the page loaded before it.
+if {"$HeadWindows" != ""} {
+  SCNDial
+} else {
+  if {"[info procs SCNStartSimCity]" == ""} {
+    rename UIStartSimCity SCNStartSimCity
+    proc UIStartSimCity {args} {
+      eval SCNStartSimCity $args
+      SCNDial
+    }
+  }
+}

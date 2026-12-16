@@ -4,7 +4,8 @@
  * guest. rshd takes, from a client port below 1024: the port for errors ("0": none, errors come
  * on this connection), the client's user, the user to be, and the command, each ending in NUL.
  * It answers NUL and the command's output, or 1 and why not. The command's input is this
- * connection, so `run` sends a script to /bin/sh, whatever root's login shell is.
+ * connection, so `run` sends a script to /bin/sh, whatever root's login shell is, and `put`
+ * sends a file to `cat`. Bytes are latin1 text, 8 bits both ways.
  */
 import { Hearers, type Conn } from "./stack.js";
 import type { Tcp } from "./tcp.js";
@@ -90,3 +91,35 @@ export async function run(tcp: Tcp, host: string, script: string, o: RshOptions 
 	if (at < 0) return { status: -1, output: out };
 	return { status: Number(out.slice(at + STATUS.length - 1).trim()), output: out.slice(0, at).replace(/\n$/, "") };
 }
+
+/** A file of the guest's, by `cat`; an Error if it cannot be read. */
+export async function get(tcp: Tcp, host: string, path: string, o: RshOptions = {}): Promise<Uint8Array> {
+	const out = await rsh(tcp, host, `cat ${quote(path)} && echo -n ${GOT}`, o);
+	if (!out.endsWith(GOT)) throw new Error(`get ${path}: ${out.trim() || "failed"}`);
+	return bytesOf(out.slice(0, -GOT.length));
+}
+
+/** Writes `bytes` to `path` on the guest, by `cat`, with `mode` if given; an Error if it cannot. */
+export async function put(tcp: Tcp, host: string, path: string, bytes: Uint8Array, mode?: string, o: RshOptions = {}): Promise<void> {
+	const chmod = mode ? ` && chmod ${mode} ${quote(path)}` : "";
+	const c = await rshOpen(tcp, host, `cat > ${quote(path)}${chmod} && echo ${OK}`, o);
+	const done = collect(c);
+	c.write(textOf(bytes));
+	c.close();
+	const out = await done;
+	if (!out.includes(OK)) throw new Error(`put ${path}: ${out.trim() || "failed"}`);
+}
+
+const OK = "@titan-put-ok";
+const GOT = "@titan-get-ok";
+
+/** A word for /bin/sh and csh alike: in single quotes, with a quote as '\''. */
+const quote = (s: string) => `'${s.replace(/'/g, "'\\''")}'`;
+
+const textOf = (bytes: Uint8Array) => {
+	let s = "";
+	for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
+	return s;
+};
+
+const bytesOf = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0) & 0xff);

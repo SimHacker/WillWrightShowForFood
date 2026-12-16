@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Adapter, GUEST_IP, GUEST_MAC, ROUTER_MAC } from "./adapter.js";
-import { rsh, run } from "./rsh.js";
+import { get, put, rsh, run } from "./rsh.js";
 import type { Conn } from "./stack.js";
 import { Tcp, parseSegment, type Ip4 } from "./tcp.js";
 
@@ -96,6 +96,8 @@ function fakeRshd(t: Tcp, shell: (command: string, user: string, input: string) 
 		const port = Number(c.remote.split(":")[1]);
 		let got = "";
 		let started = false;
+		let ran = "";
+		let as = "";
 		c.read((x) => {
 			got += x;
 			const f = got.split("\0");
@@ -106,6 +108,8 @@ function fakeRshd(t: Tcp, shell: (command: string, user: string, input: string) 
 					return c.close();
 				}
 				const [, , user, command] = f;
+				ran = command!;
+				as = user!;
 				c.write("\0");
 				got = f.slice(4).join("\0");
 				const out = shell(command!, user!, "");
@@ -116,7 +120,7 @@ function fakeRshd(t: Tcp, shell: (command: string, user: string, input: string) 
 				return;
 			}
 			if (started) {
-				const out = shell("/bin/sh", "root", got);
+				const out = shell(ran, as, got);
 				if (out !== null) {
 					c.write(out);
 					c.close();
@@ -135,6 +139,26 @@ test("rsh runs a command as root from a reserved port; run sends a script and re
 	});
 	assert.equal(await rsh(a, "192.168.60.2", "hostname"), "root ran hostname\n");
 	assert.deepEqual(await run(a, "192.168.60.2", "hostname\nexit 3"), { status: 3, output: "tumtum" });
+});
+
+test("get and put carry 8 bits both ways, a last newline included, and say when they fail", async () => {
+	const { a, b } = pair();
+	const files = new Map<string, string>([["/etc/x", "a\0b\xff\n"]]);
+	const putting = "\0\x01\xfe\xff\n";
+	fakeRshd(b, (command, _user, input) => {
+		let m = /^cat '([^']*)' && echo -n (@\S+)$/.exec(command);
+		if (m) return files.has(m[1]!) ? files.get(m[1]!)! + m[2] : `cat: ${m[1]}: No such file or directory\n`;
+		m = /^cat > '([^']*)' && chmod 755 '[^']*' && echo (@\S+)$/.exec(command);
+		if (m && input === putting) {
+			files.set(m[1]!, input);
+			return `${m[2]}\n`;
+		}
+		return null;
+	});
+	assert.deepEqual([...(await get(a, "192.168.60.2", "/etc/x"))], [97, 0, 98, 255, 10]);
+	await assert.rejects(get(a, "192.168.60.2", "/nope"), /No such file/);
+	await put(a, "192.168.60.2", "/tmp/y", Uint8Array.from(putting, (c) => c.charCodeAt(0)), "755");
+	assert.equal(files.get("/tmp/y"), putting);
 });
 
 test("the adapter gives Titan's TCP what the guest sends to .1, and frames Titan's packets for the guest", async () => {

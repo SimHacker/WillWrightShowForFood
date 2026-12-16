@@ -243,23 +243,14 @@ EOF
 	$U check "$SYS"
 }
 
-# SimCity for X11 with more than one X display (../../SIMCITYNET.md). Tk's GetScreen in res/sim
-# opens a second display only when _MultiEnabled equals _YesYes, which DUX's Multi Player license
-# set; Tenox's patched sim skips the license but leaves them unequal, so every display after the
-# first fails with "couldn't connect", before any socket. Screens of one display share its
-# connection, so two cgthrees worked. The bne at 0x4cbec, after the cmp of the two, becomes a nop.
-# Tenox's binary stays res/sim.tenox; DUX's is res/sim.dux.
+# SimCity for X11's res/sim, Tenox's binary that needs no key, fixed by patch-sim.py: more than one
+# X display (../../SIMCITYNET.md), as DUX's Multi Player license allowed, and the city's name kept
+# as a copy, where DUX kept a pointer into Tcl's storage. Tenox's binary stays res/sim.tenox;
+# DUX's is res/sim.dux.
 simmulti() {
 	local R=/home/SimCity-X11/res
 	lzip -dc "$TENOX/cracked/sim-217-sunos-patched.lz" > "$T/sim.tenox"
-	python3 - "$T/sim.tenox" "$T/sim" <<'EOF'
-import sys
-d = bytearray(open(sys.argv[1], "rb").read())
-at = 0x4cbe8 - 0x2000
-assert d[at:at + 12] == bytes.fromhex("80a20009 12800005 01000000"), "sim: cmp %o0, %o1; bne is not at 0x4cbe8"
-d[at + 4:at + 8] = bytes.fromhex("01000000")
-open(sys.argv[2], "wb").write(d)
-EOF
+	python3 "$HERE/patch-sim.py" "$T/sim.tenox" "$T/sim"
 	$U rm "$SYS" "$R/sim" 2>/dev/null || true
 	$U rm "$SYS" "$R/sim.tenox" 2>/dev/null || true
 	$U put "$SYS" "$T/sim.tenox" "$R/sim.tenox" --gid 10 --mode 755

@@ -220,7 +220,15 @@ Licenses, removed so the programs run on this machine. This is an archive for st
   on any other display fails with "couldn't connect to display" before any socket is made.
   Screens of one display share its connection, which is why two cgthrees worked. One `bne`
   after their compare in Tk's `GetScreen`, at `0x4cbec`, is a `nop`. Tenox's binary is
-  `res/sim.tenox`.
+  `res/sim.tenox`; `patch-sim.py` makes `sim` from it, checking the old bytes before each patch.
+- **SimCity's city name** (`patch-sim.py`). `setAnyCityName` kept the pointer it was given
+  instead of a copy, and `sim CityName NAME` gives it an argument word from Tcl's `Tcl_Eval`,
+  which lives in a buffer the next command reuses. So `sim CityName` answered with pieces of
+  later Tcl source, and a city saved after a rename carried the garbage. Its body now calls a
+  routine in the zero padding at `0xf3d40` that copies the name with `malloc` and `strcpy`
+  (keeping the original pointer if `malloc` fails) and stores the copy in `CityName`. The old
+  name is never freed: the first is a string constant. The same fix is in the OLPC source,
+  `micropolis-activity/src/sim/w_util.c`.
 - **Virtuoso 1.0**: Tenox's patch, two branches changed so it skips its license server.
 
 ## Changed on purpose: SimCity for X11's Tcl, modernized
