@@ -89,7 +89,7 @@ entries:
     order: 1
     also: [games]
     was: [games/simcitynet-x11]
-    description: "Multi Player SimCity for X11 2.17 (DUX Software, 1994), the Tcl/Tk SimCity that grew into SimCityNet, at its scenario chooser. Add Player puts another player's windows on another X display. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and olwm on its color screen."
+    description: "SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX Software, 1994), rebuilt from source in 2026, the Tcl/Tk SimCity that grew into SimCityNet, at its scenario chooser. Add Player puts another player's windows on another X display. On the NeWS workstation, resumed with SimCity running under OpenWindows 3 and olwm on its color screen."
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: systems/news-workstation/simcity-x11/join }
@@ -101,7 +101,7 @@ entries:
     order: 2
     also: [games]
     was: [games/simcity-x11-two]
-    description: "Multi Player SimCity for X11 2.17 (DUX Software, 1994) with two players, one on each of the workstation's two color screens, both at the scenario chooser. One X server, OpenWindows 3 with olwm, runs on both cgthrees (openwin -dev /dev/cgthree0 -dev /dev/cgthree1); SimCity started on unix:0.0, and its SimCity menu's Add Player put the second player on unix:0.1. The two screens are one desktop, side by side: the cursor goes off the right edge of one onto the other."
+    description: "SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX Software, 1994), rebuilt from source in 2026, with two players, one on each of the workstation's two color screens, both at the scenario chooser. One X server, OpenWindows 3 with olwm, runs on both cgthrees (openwin -dev /dev/cgthree0 -dev /dev/cgthree1); SimCity started on unix:0.0, and its SimCity menu's Add Player put the second player on unix:0.1. The two screens are one desktop, side by side: the cursor goes off the right edge of one onto the other."
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join }
@@ -113,7 +113,7 @@ entries:
     order: 3
     also: [games]
     was: [games/simcitynet-x11-guest]
-    description: "The page for a player invited to someone else's game of Multi Player SimCity for X11 2.17: the link they send opens it. This workstation runs no SimCity of its own, though it has one; the SimCity of the player who started the game adds it, and the game's windows open on its screen. On the NeWS workstation, resumed with OpenWindows 3 and olwm on its color screen, and SimCity's sound server on the display."
+    description: "The page for a player invited to someone else's game of SimCity for X11 version 5.0: the link they send opens it. This workstation runs no SimCity of its own, though it has one; the SimCity of the player who started the game adds it, and the game's windows open on its screen. On the NeWS workstation, resumed with OpenWindows 3 and olwm on its color screen, and SimCity's sound server on the display."
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: joiner }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11-guest.zip, host: systems/news-workstation/simcity-x11/play }
