@@ -33,6 +33,8 @@
 	import { APPLE_HZ } from '@wwsff/cabinet/angel';
 	import { EMULATOR_KEYS_HELP, emulatorKey, nextTempo } from './emulator-keys.js';
 	import { collectionDisks } from './catalog.js';
+	import ScreenCopy from './ScreenCopy.svelte';
+	import { canvasScreen } from './screen-copy.js';
 
 	/** @typedef {{ name: string, label?: string, profile?: string, enabled?: boolean, url: () => Promise<string> }} Disk */
 	/**
@@ -205,7 +207,16 @@
 	function videx(el) {
 		// Mounts after the Apple canvas, so `canvas` is already set.
 		if (!canvas) return;
+		videxCanvas = el;
 		return apple.attach(canvas, el);
+	}
+
+	/** @type {HTMLCanvasElement | undefined} */
+	let videxCanvas;
+	/** The screen showing, the Videoterm's 80 columns or the Apple's own, at its own pixels with each row twice, as it shows. */
+	function copyScreens() {
+		const shown = apple.videxShowing ? videxCanvas : canvas;
+		return shown ? [canvasScreen(shown, { tall: 2 })] : [];
 	}
 
 	/** @param {string} name @param {ArrayBuffer} data @param {string} [profile] */
@@ -388,6 +399,7 @@
 			bar.offer('mute', 'Mute', mute, 'control', ['apple-sound']),
 			bar.offer('caps', 'Caps Lock', caps, 'control', ['apple-io']),
 			bar.offer('joystick', 'Joystick', joystick, 'control', ['apple-io']),
+			bar.offer('copy-screen', 'Copy screen and Copy clip', copyButtons, 'control', ['apple-io']),
 			bar.offer('insert-file', 'Insert file', fileInput, 'control', DISKS),
 			bar.offer('save-disk', 'Save disk', saveDisk, 'control', DISKS)
 		];
@@ -540,6 +552,10 @@
 		title="Caps Lock: DOS 3.3 and Integer BASIC only know capitals"
 		onclick={() => ((apple.caps = !apple.caps), canvas?.focus({ preventScroll: true }))}>⇪{compact ? '' : ' Caps Lock'}</button
 	>
+{/snippet}
+
+{#snippet copyButtons(compact = false)}
+	<ScreenCopy screens={copyScreens} {compact} />
 {/snippet}
 
 {#snippet joystick(compact = false)}

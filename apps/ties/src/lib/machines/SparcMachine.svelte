@@ -31,6 +31,8 @@
 	import { MemoryStore, packZip, unpackZip } from '@wwsff/cabinet';
 	import { TYPE5_CODES } from '@wwsff/cabinet/sparc';
 	import { hushWhenHidden } from '../hidden-hush.js';
+	import ScreenCopy from '../ScreenCopy.svelte';
+	import { pngBlob } from '../screen-copy.js';
 	import { openNodeWindow } from '../node-window.js';
 	import MachineToolbar from '../MachineToolbar.svelte';
 	import Outline from '../Outline.svelte';
@@ -536,6 +538,24 @@
 	/** @type {((msg: any) => void) | null} */
 	let snapWait = null;
 
+	let pngSeq = 0;
+	/** Copy screen's requests waiting for the worker's picture, by id. @type {Map<number, (png: Uint8Array | null) => void>} */
+	const pngWaits = new Map();
+	/** Screen `slot` at the frame buffer's own 1152 by 900, from the worker. @param {number} slot @returns {Promise<Blob>} */
+	const slotPng = (slot) =>
+		new Promise((resolve, reject) => {
+			const id = ++pngSeq;
+			pngWaits.set(id, (png) => (png ? resolve(pngBlob(png)) : reject(new Error('that screen is not showing'))));
+			send({ type: 'screenPng', slot, id });
+		});
+	/** The screens shown on this page, the active one first, for Copy screen and Copy clip. */
+	const copyScreens = () =>
+		views
+			.map((v, slot) => ({ v, slot }))
+			.filter(({ v }) => v && v.doc === document)
+			.sort((a, b) => (b.slot === active ? 1 : 0) - (a.slot === active ? 1 : 0))
+			.map(({ v, slot }) => ({ el: /** @type {View} */ (v).canvas, width: 1152, height: 900, png: () => slotPng(slot) }));
+
 	/**
 	 * The machine as it is, for the snapshots shelf: the files of the worker's zip, SNAPSHOT.yml
 	 * and all, so a shelf's zip is a snapshot the catalog and sparc-prom.mjs --load take as it is,
@@ -704,6 +724,9 @@
 				wantLock = true;
 				clearTimeout(wantTimer);
 				wantTimer = setTimeout(() => (wantLock = false), 8000);
+			} else if (msg.type === 'screenPng') {
+				pngWaits.get(msg.id)?.(msg.png);
+				pngWaits.delete(msg.id);
 			} else if (msg.type === 'snapshot' && snapWait && msg.id === snapSeq) {
 				const done = snapWait;
 				snapWait = null;
@@ -1138,6 +1161,7 @@
 			bar.offer('option-meta', 'Option is the Sun’s Meta', optMetaBox, 'control', ['sparc-keys']),
 			bar.offer('sun-keyboard', 'The Sun keyboard', sunBoard, 'panel', ['sparc-keys']),
 			bar.offer('screen-window', 'The screen in its own tab', barWindow, 'control', ['sparc-screen']),
+			bar.offer('copy-screen', 'Copy screen and Copy clip', copyButtons, 'control', ['sparc-screen']),
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
 			bar.offer('key-pace', 'Keys at real speed', keyPaceBox, 'control', ['sparc-run']),
@@ -1209,6 +1233,10 @@
 		<input type="checkbox" checked={optMeta} onchange={(e) => setOptMeta(e.currentTarget.checked)} />
 		Option is the Sun’s ◆ Meta
 	</label>
+{/snippet}
+
+{#snippet copyButtons(/** @type {boolean} */ compact)}
+	<ScreenCopy screens={copyScreens} {compact} />
 {/snippet}
 
 {#snippet sunKeysRow(/** @type {boolean} */ compact)}
@@ -1497,6 +1525,7 @@
 			{#if key === 'sparc-screen'}
 				<Outline id="sparc-screen" move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
 					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /><Pinnable {bar} id="screen-window" /></p>
+					<p class="row"><Pinnable {bar} id="copy-screen" /></p>
 					<p class="row"><Pinnable {bar} id="lock-on-click" /><Pinnable {bar} id="escape-through" /></p>
 					<p class="note">{lockTitle}</p>
 					<p class="note">

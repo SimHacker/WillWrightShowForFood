@@ -42,6 +42,8 @@
 	import CastVoices from '../CastVoices.svelte';
 	import { Cast } from '../cast.svelte.js';
 	import TextConsole from '../TextConsole.svelte';
+	import ScreenCopy from '../ScreenCopy.svelte';
+	import { textScreen } from '../screen-copy.js';
 	import { consolePorts } from '../console-ports.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
@@ -263,6 +265,13 @@
 
 	/** The glass or display screen, when the console is one. @type {HTMLElement | undefined} */
 	let paper = $state();
+	/** The paper's frame, around the TextConsole. @type {HTMLDivElement | undefined} */
+	let termBox = $state();
+	/** What shows of the console, glass, display or paper, drawn as a picture for Copy screen and Copy clip. */
+	const copyScreens = () => {
+		const el = pdp10.view === 'paper' ? termBox?.querySelector('.paper:not(.hidden)') : paper;
+		return el instanceof HTMLElement ? [textScreen(el)] : [];
+	};
 	/** The paper, the machine room's console (TextConsole). @type {TextConsole | undefined} */
 	let term = $state();
 	/** Keys to the console, whichever view it is. */
@@ -446,6 +455,7 @@
 			bar.offer('ctrl-z', 'Control-Z', ctrlZKey, 'control', ['pdp10-programs', 'pdp10-prog-ddt']),
 			bar.offer('ctrl-g', 'Control-G', ctrlGKey, 'control', ['pdp10-programs', 'pdp10-prog-ddt']),
 			bar.offer('copy-paper', 'Copy the paper', copyButton, 'control', ['pdp10-run']),
+			bar.offer('copy-screen', 'Copy screen and Copy clip', copyScreenButtons, 'control', ['pdp10-run']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['pdp10-run']),
 			bar.offer('pdp10-stats', 'Running', statsPanel, 'panel', ['pdp10-run'], statsBrief),
 			bar.offer('pdp10-packs', 'The packs', packsPanel, 'panel', ['pdp10-disks']),
@@ -683,6 +693,10 @@
 	<button aria-label="Control-G, quit" title="Control-G: quit what Lisp or MACSYMA is doing, back to its prompt" onclick={() => send('\x07')}>{compact ? '^G' : '^G Quit'}</button>
 {/snippet}
 
+{#snippet copyScreenButtons(compact = false)}
+	<ScreenCopy screens={copyScreens} {compact} />
+{/snippet}
+
 {#snippet copyButton(compact = false)}
 	<button aria-label={copied ? 'Copied' : 'Copy the paper'} title="Copy everything on the paper as text" onclick={copyPaper}>{copied ? '✓' : compact ? '📋' : '📋 Copy the paper'}</button>
 {/snippet}
@@ -856,7 +870,7 @@
 
 {#snippet runNode()}
 	<Outline id="pdp10-run" move={moveNode} title="Run: the KA10" hint="Starting again, how fast it runs, and what it has done" summary={runSummary} pin={{ bar, id: 'pdp10-stats' }}>
-		<div class="row"><Pinnable {bar} id="restart" /><Pinnable {bar} id="speed" /><Pinnable {bar} id="copy-paper" /><Pinnable {bar} id="readout" /></div>
+		<div class="row"><Pinnable {bar} id="restart" /><Pinnable {bar} id="speed" /><Pinnable {bar} id="copy-paper" /><Pinnable {bar} id="copy-screen" /><Pinnable {bar} id="readout" /></div>
 		{@render statsPanel()}
 		<Outline id="pdp10-switches-node" title="Data switches" hint="The console's 36 data switches: a program reads them with .RDSW, and the bus dance's music turns on them" summary={dataSwitchesSeedText(pdp10.switches)} pin={{ bar, id: 'pdp10-switches' }}>
 			{@render switchesPanel()}
@@ -1127,7 +1141,7 @@
 				{/each}
 			</div>
 		{:else}
-			<div class="term" onfocusin={() => (focused = true)} onfocusout={() => (focused = false)}>
+			<div class="term" bind:this={termBox} onfocusin={() => (focused = true)} onfocusout={() => (focused = false)}>
 				<TextConsole
 					bind:this={term}
 					bind:height

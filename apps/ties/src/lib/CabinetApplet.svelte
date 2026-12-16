@@ -12,6 +12,8 @@
 	import { goto } from '$app/navigation';
 	import { createBeeper } from './beeper.js';
 	import { canvasPng, savePicture } from './save-image.js';
+	import ScreenCopy from './ScreenCopy.svelte';
+	import { canvasScreen } from './screen-copy.js';
 	import { switchDrawing } from './switch-drawing.js';
 	import {
 		Pdp7,
@@ -85,6 +87,9 @@
 	/** The page's toolbar: what is pinned from About, the dance, and reading aloud beside it. */
 	const aboutBar = toolbar('pdp7');
 	$effect(() => aboutBar.offer('tty-speak', 'Speak', ttySpeakChip, 'control', ['pdp7-tty']));
+	$effect(() => aboutBar.offer('copy-screen', 'Copy screen and Copy clip', copyButtons, 'control', []));
+	/** The 340's tube at its canvas's own 1024 by 1024, for Copy screen and Copy clip. */
+	const copyScreens = () => (canvasEl && displayOpen ? [canvasScreen(canvasEl)] : []);
 	/** The outline's top-level nodes, first to last; a person can drag them into another order, kept here. */
 	const ORDER = ['pdp7-viewer', 'pdp7-dance', 'pdp7-play', 'pdp7-prog', 'pdp7-tty', 'pdp7-regs', 'pdp7-mem', 'pdp7-rings', 'pdp7-debug', 'pdp7-snaps', 'pdp7-config', 'pdp7-about'];
 	const outline = new OutlineOrder('pdp7-outline-order', ORDER);
@@ -3621,6 +3626,10 @@
 		</div>
 	</div>
 {/snippet}
+{#snippet copyButtons(compact = false)}
+	<ScreenCopy screens={copyScreens} {compact} />
+{/snippet}
+
 {#snippet ttySpeakChip(compact = false)}
 	{#if globalThis.speechSynthesis}
 		<button

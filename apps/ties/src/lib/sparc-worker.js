@@ -562,6 +562,19 @@ async function screenPicture() {
 	return new Uint8Array(await (await small.convertToBlob({ type: 'image/png' })).arrayBuffer());
 }
 
+/**
+ * Screen `slot` as a PNG at the frame buffer's own size, for Copy screen and Copy clip; null when
+ * it has no view.
+ * @param {number} slot @returns {Promise<Uint8Array | null>}
+ */
+async function screenPng(slot) {
+	const shown = views[slot];
+	if (!shown) return null;
+	const canvas = new OffscreenCanvas(WIDTH, HEIGHT);
+	canvas.getContext('2d')?.putImageData(shown.image, 0, 0);
+	return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());
+}
+
 /** @param {number} slot @param {number} id @param {OffscreenCanvas} canvas */
 function view(slot, id, canvas) {
 	const ctx = canvas.getContext('2d');
@@ -1004,6 +1017,12 @@ onmessage = (e) => {
 			if (!m) return;
 			Promise.all([saveSun4cZip(m, 'sparc', diskShas), screenPicture().catch(() => null)]).then(([bytes, picture]) =>
 				post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles, ...(picture ? { picture } : {}) })
+			);
+			return;
+		case 'screenPng':
+			screenPng(msg.slot).then(
+				(png) => post({ type: 'screenPng', id: msg.id, png }),
+				() => post({ type: 'screenPng', id: msg.id, png: null })
 			);
 			return;
 		case 'restore':

@@ -97,9 +97,15 @@ The cabinet became a [Machine Room](https://hyperties.org/machine/). Beside the 
   [SimCity, HyperLook Edition](https://hyperties.org/machine/systems/news-workstation/simcity-hyperlook/)
   (1992) and Multi Player SimCity for X11 (1994).
 
-The machines are networked now. Each has an Ethernet adapter on a switch in the page, and players
-in different browsers join a room by link: their machines talk over WebRTC, through a TURN relay
-when they must. Two people can [play Multi Player SimCity](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/multi-player-simcity.md)
+The machines are networked now. 
+Each has an Ethernet adapter on a switch in the page, 
+and players in different browsers join a room by link: 
+their machines talk over WebRTC, through a TURN relay
+when they must. 
+They each run a web server and several historic web browsers, 
+they can send email and remotely log in to each other,
+even run X11 and NeWS applications.
+Two people can [play Multi Player SimCity](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/guides/multi-player-simcity.md)
 together today, each with their own screen, voting on expensive builds and disasters
 ([my 2016 demo on Linux](https://www.youtube.com/watch?v=_fVl4dGwUrA) shows the game).
 

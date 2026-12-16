@@ -393,6 +393,7 @@
 		<div class="row">
 			<Pinnable {bar} id="caps" />
 			<Pinnable {bar} id="joystick" />
+			<Pinnable {bar} id="copy-screen" />
 		</div>
 		{@render ioPanel(false)}
 	</Outline>

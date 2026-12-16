@@ -152,19 +152,30 @@ same tools and votes as a human player, or advises the human players at a mayor'
 rather than clicks, with "show me" drawing it on the map. The design is in MicropolisCore's
 [micropolis-role-sheets.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/micropolis-role-sheets.md#advisors-and-a-mayor-who-weighs-them-don-12-december-2026).
 
-## Copy screen and Copy clip [proposed] (Don, 16 December 2026)
+## Copy screen and Copy clip [built] (Don, 16 December 2026)
 
-Every emulator screen gets two buttons: the SPARCstation's (each screen of a two-screen machine),
-the Apple ]['s, the PDP-10's terminals and the PDP-7's 340.
+Every emulator screen has two buttons, 📷 and ✂️, in the toolbar by default:
 
-- **Copy screen** puts the whole screen on the clipboard as a PNG, at the machine's own pixels,
-  ready to paste into a chat, a bug report or a document.
-- **Copy clip** lets you drag out a rectangle on the screen, then puts that part on the
-  clipboard as a PNG. Escape cancels.
+- **Copy screen** puts the whole screen on the clipboard as a PNG, ready to paste into a chat, a
+  bug report or a document.
+- **Copy clip** dashes a frame around each screen on the page; drag out a rectangle on one, and
+  that part goes on the clipboard as a PNG. A click without a drag copies that whole screen;
+  Escape cancels.
 
-The 340 copies as PNG only; its SVG export stays the whole display. Both build on
-`apps/ties/src/lib/save-image.js` (`copyPicture` starts the clipboard write inside the click,
-which Safari requires), and use the same button and the same drag on every machine.
+The picture is always the machine's own pixels, never the page's scaled view: the drag is taken
+back to the frame buffer's pixels (through `object-fit: contain` bars, in full screen) and cut
+from the full-size picture.
+
+| Machine | Picture | From |
+|---|---|---|
+| SPARCstation | 1152 × 900, each screen | the worker's image of the frame buffer (`screenPng`); the page's canvases belong to the worker. Copy screen takes the screen last clicked. |
+| Apple ][ | 560 × 384; the Videoterm 720 × 432 | the canvas's 560 × 192 with each row twice, as the page shows it: every pixel kept, none blended |
+| PDP-7 | 1024 × 1024 | the 340's canvas |
+| PDP-10 | twice the console's size on the page | glass, display and paper are text in the page, with no frame buffer: what shows is drawn into a picture in their own fonts and colors |
+
+`apps/ties/src/lib/screen-copy.js` does the copying and the drag; `ScreenCopy.svelte` is the two
+buttons. Both build on `save-image.js`, whose `copyPicture` starts the clipboard write inside the
+click (or the drag's release), which Safari requires. The 340's SVG export stays the whole display.
 
 ## The order of work
 
