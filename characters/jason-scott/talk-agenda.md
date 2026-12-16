@@ -25,7 +25,7 @@ The links in those emails still work: `/cabinet/...` redirects to `/machine/...`
 1. **[The Archive](talk-archive.md).** What it takes for archive.org to host and run what the
    Machine Room runs, and what Don can build to fit. This is the one with a concrete next step.
 2. **[Rights](talk-rights.md).** What can be published, by whom, and where the line is in practice.
-   SunOS, DUX's SimCity binaries, commercial Apple ][ disks, and copy protection kept as part
+   SunOS, DUX's SimCity binaries, commercial Apple ][ disks, copy protection, and key generator kept as part
    of the artifact.
 3. **[Security](talk-security.md).** Emulated machines on a network, inside archive.org pages.
 4. **[Networking](talk-networking.md).** Multiplayer emulation: rooms, WebRTC, TURN, and what
@@ -44,7 +44,7 @@ Repo Show.
 - The machines are networked now, with a 1993 lab's trust inside a room and the real limits
   outside the guests, and I'd like your view before strangers use it.
 - Multi Player SimCity runs between browsers today, and I think multiplayer is the next thing
-  emulation at library scale is missing.
+  emulation at library scale is missing. Making MUD (currently running on a PDP-10 running TOPS-10) actually accept multiple players over the network is next, and trivial now that SimCityNet works. 
 
 ## Formats
 

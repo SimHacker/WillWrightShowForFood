@@ -503,6 +503,10 @@ server's and outside every guest, so nothing a player does inside a machine can 
 settings in the guests (passwords, `hosts.equiv`, `xhost`) are a build step for each level, and
 they make a tight room behave correctly, rather than make it safe.
 
+The levels become presets of per-person grants once rooms need a sign-in: who may join which
+game, and in what role (root, screen, mayor, watcher), granted by a group's own admins
+([ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md#groups-game-roles-and-private-servers-proposed-don-16-december-2026)).
+
 What does need limits is what reaches the real world, all of it outside the guests:
 
 - **The adapter's services at `.1`** reach only what the operator lists, and never relay to the

@@ -295,6 +295,96 @@ sessions and roles are what protect anything.
 The rooms container checks the same session cookie through `/api/auth/session` before letting
 anyone host, join or rlogin.
 
+## Groups, game roles and private servers [proposed] (Don, 16 December 2026)
+
+### Networking needs a sign-in
+
+Running machines alone stays open to anyone, with no account. Hosting or joining a room needs a
+sign-in. Then every player in a room is a known person, not a typed name: a room's table shows
+who they are, a player can block someone, and a group's admins can moderate their own rooms.
+
+### Groups
+
+A **group** is a family, a circle of friends, a club, a school or a class. It has members,
+admins chosen from them, and invitations. Groups hold groups: a school holds its classes, a club
+its teams, so a teacher runs a class without running the school. Each group's admins decide who
+is in it, whom it trusts, and what each member may do. Nobody above them has to approve.
+
+Better Auth's organization plugin covers most of this: organizations with members, invitations,
+teams inside an organization, and roles defined per organization.
+
+### Grants: who may join which game, as what
+
+You manage whom you trust, and what they can do, down to a single game. A **grant** gives a
+person or a group a role in one game, or in every game:
+
+```yaml
+- to: group:van-der-berg-family
+  game: simcity-x11            # a cartridge id, or "*" for every game
+  role: player
+- to: user:42
+  game: simcity-x11
+  role: mayor
+- to: group:class-4b
+  game: its-zork
+  role: watcher
+```
+
+With no grant for a game, you can't join its rooms. A group's admins grant within their group
+and its subgroups; a room's host can grant in that one room for its length.
+
+**Each game declares its own roles** in its cartridge, with what each may do, so a game brings
+roles no one had to add to the server:
+
+| Game | Roles it might declare |
+|---|---|
+| Multi Player SimCity | mayor (builds without a vote), player (builds, votes), adviser (talks, votes, can't build), watcher (sees the city) |
+| A machine of one's own | root (log in, change anything), screen (open windows on my display, play sounds), talk |
+| ITS | hacker (a login), tourist (a terminal, watches `:WHO`), watcher |
+| MUD | player, wizard, watcher |
+
+**Where a role takes effect**, outside the guests where nothing a player does can loosen it:
+
+- **The room server** admits only players with a grant for the room's game, and tells every
+  page each player's role.
+- **The page's switch** passes each player's packets by role: X11 to a player's display only from
+  players with `screen`, rlogin only from `root`, nothing at all from a watcher, who only sees.
+  The room trust levels in
+  [VIRTUAL-NETWORK.md](../packages/cabinet/VIRTUAL-NETWORK.md#tightening-it-for-production-work)
+  (Lab 1993, Campus, Production) become presets of these grants.
+- **The game**: SimCity's `simcitynet.tcl` already counts votes by person, so it can take each
+  player's role from the page and give a mayor's build no vote, or an adviser no tools.
+
+### Private servers, white label
+
+The same software runs as a community's own server, with its name and look, its own users, and
+its own admins:
+
+- **A slice of hyperties.org**: a top-level group with its own address and branding, on Don's
+  servers.
+- **On their own machine**: the containers (site, rooms, TURN, Postgres) with Docker Compose on a
+  school's or a family's computer, reachable only on their own network if they like.
+- **In any cloud**: the same containers on any VM.
+
+A server can be **closed**: no sign-up, only invitations, and its rooms only for its own users.
+Its admins run it themselves: members, groups, grants, blocks and reports.
+
+### Moderation
+
+Blocking is the player's own: a person you block can't join your rooms or message you. A group's
+admins can remove a player from a room, suspend a member, and act on reports. A server's admins
+can act on anyone on the server.
+
+### Open questions
+
+- **[open]** Can players from two servers join one room? It would need the servers to trust each
+  other's identities, which is federation.
+- **[open]** What a room keeps for moderation: who joined and when, the Talk line, nothing?
+- **[open]** Accounts for children: who can create one, and what a child's account can do by
+  default.
+- **[open]** Whether one install hosts many communities (slices), or each community gets its own
+  install, or both.
+
 ## Milestones
 
 1. **Accounts.** Better Auth in the hyperties container, username and password, the roles above,
@@ -310,9 +400,12 @@ anyone host, join or rlogin.
    `library-demote.mjs`, once something is popular enough to need it.
 4. **People's own, synced.** Branch here (CARTRIDGES.md §3a), cartridges and disks in the
    browser, Keep on server, sync down, Publish, quotas, `library-upload.mjs` with API keys.
-5. **More ways in.** GitHub and passkeys, linked to existing users. Groups when there is a second
-   circle of people to share with.
-6. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
+5. **More ways in.** GitHub and passkeys, linked to existing users.
+6. **Groups and grants.** Sign-in to host or join rooms, groups with subgroups, grants per game,
+   game roles from cartridges, roles in the room server and the switch, blocking.
+7. **Private servers.** White-label slices of hyperties.org, then the containers packaged to run
+   anywhere, closed by invitation.
+8. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
    published into `library/soul-city/` by a moderator, with album pages.
 
 ## Open questions
