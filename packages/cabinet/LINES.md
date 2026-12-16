@@ -78,7 +78,7 @@ page's port registry, so the link can read and type on it like a SPARCstation's 
   answers `ports`, `text`, `write` and `listen`, the port half of `LinkMachine`, for the tab
   carrier to serve. Each page registers its consoles while it is shown and drops them when
   it goes.
-- **The view lives with the Tty [proposed].** A `TextConsole` comes and goes: the PDP-7's
+- **The view lives with the Tty [built].** A `TextConsole` comes and goes: the PDP-7's
   teletype panel closes, the PDP-10 switches between paper, glass and display, a page is left
   and come back to. What the person was doing stays on the `Tty`, so whichever console draws
   it next, here or over the link, carries on:
@@ -95,6 +95,17 @@ page's port registry, so the link can read and type on it like a SPARCstation's 
   `password: ken` is on the paper for all to read, as it was. The height is
   kept already. The paper itself is the machine's to bring back, from a snapshot, and its
   scroll and edit come with it or not at all.
+
+  How it is done: `tty.view` (`TtyView`) holds the top line, the caret, the history and the
+  edit; `tty.typing` the line. The console finds the top line from the text's layout, by
+  binary search over where each line starts, not by pointing, so it works with the paper
+  scrolled out of the window, and ignores the scroll a box makes as its panel hides it. The
+  caret and an unkept edit are read from the field and the text area as they go. On its way
+  back, the console puts the caret in first, since that scrolls the field into view, then the
+  scroll, then the edit, which follows whatever printed meanwhile. A line sent by anyone, a
+  port included, leaves the field showing what the Tty has left: in line mode a port's keys
+  join a line half typed, as two hands on one keyboard would. The history is kept under
+  `console-history-` and the console's key.
 
 ## Paper with a screen at the bottom [proposed]
 

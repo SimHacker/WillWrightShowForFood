@@ -76,7 +76,8 @@
 	const quiet = $derived(!!ownVoice || !speaks);
 
 	let lines = $state.raw(['']);
-	let typed = $state('');
+	/** The line being typed, cooked; it starts as the Tty left it, for a console drawn again. */
+	let typed = $state(untrack(() => (tty.disc.mode === 'raw' ? '' : tty.typing)));
 	let bell = $state(false);
 	let editing = $state(false);
 	let copied = $state('');
@@ -86,8 +87,6 @@
 	let field = $state();
 	/** @type {HTMLTextAreaElement | undefined} */
 	let area = $state();
-	/** @type {string[]} */
-	let history = [];
 	let back = -1;
 	let dirty = false;
 	/** When the last key was taken and sent. */
@@ -109,6 +108,120 @@
 		const n = Number(globalThis.localStorage?.getItem(keptKey));
 		if (Number.isFinite(n) && n >= MIN_HEIGHT) height = n;
 	}
+	/**
+	 * The person's view, kept on the Tty (TtyView, LINES.md) so a console drawn again carries on:
+	 * the lines sent, kept across reloads too; where the paper was scrolled; the caret in the
+	 * line; an edit of the paper in progress.
+	 */
+	const view = untrack(() => tty.view);
+	const historyKey = untrack(() => (voiceKey || heightKey ? `console-history-${voiceKey || heightKey}` : ''));
+	const HISTORY_MOST = 200;
+	if (historyKey && !view.history.length) {
+		try {
+			const kept = JSON.parse(globalThis.localStorage?.getItem(historyKey) ?? '[]');
+			if (Array.isArray(kept)) view.history = kept.filter((l) => typeof l === 'string').slice(-HISTORY_MOST);
+		} catch {
+			/* Unreadable: no history. */
+		}
+	}
+	/** A line sent, onto the history, unless the prompt it answered is secret. @param {string} text */
+	function remember(text) {
+		if (!text.trim() || prompt?.secret) return;
+		view.history = [...view.history.filter((l) => l !== text), text].slice(-HISTORY_MOST);
+		if (!historyKey) return;
+		try {
+			globalThis.localStorage?.setItem(historyKey, JSON.stringify(view.history));
+		} catch {
+			/* Storage forbidden: the history lasts until the page goes. */
+		}
+	}
+	/**
+	 * The paper's printed lines as laid out: how many, and where line i starts on the page. From
+	 * the text's layout, not by pointing, so it works with the paper scrolled out of the window.
+	 */
+	function layout() {
+		const text = box?.querySelector('pre:not(.prompt)')?.firstChild;
+		if (!text) return null;
+		const s = text.textContent ?? '';
+		/** @type {number[]} */
+		const starts = [0];
+		for (let i = s.indexOf('\n'); i >= 0; i = s.indexOf('\n', i + 1)) starts.push(i + 1);
+		const range = document.createRange();
+		/** @param {number} i */
+		const top = (i) => {
+			const at = Math.min(starts[i], s.length);
+			range.setStart(text, at);
+			range.setEnd(text, Math.min(at + 1, s.length));
+			return (range.getClientRects()[0] ?? range.getBoundingClientRect()).top;
+		};
+		return { count: starts.length, top };
+	}
+	/** Where the paper's text starts on the page, inside its padding. */
+	const boxTop = () => (box ? box.getBoundingClientRect().top + parseFloat(getComputedStyle(box).paddingTop) : 0);
+	/** The line at the top of the paper's box, numbered since the paper began, or null following the bottom. */
+	function topLine() {
+		if (!box || atBottom()) return null;
+		const l = layout();
+		if (!l) return null;
+		const edge = boxTop() + 1;
+		let lo = 0;
+		let hi = l.count - 1;
+		while (lo < hi) {
+			const mid = (lo + hi + 1) >> 1;
+			if (l.top(mid) <= edge) lo = mid;
+			else hi = mid - 1;
+		}
+		return tty.paper.dropped + lo;
+	}
+	function onScroll() {
+		// A box hidden as its panel closes scrolls to nothing on the way out; that is not the person scrolling.
+		if (!box?.isConnected || !box.clientHeight) return;
+		view.top = topLine();
+	}
+	/** Back to where the view was: following, or with its top line at the top. */
+	function restoreScroll() {
+		if (!box) return;
+		const i = view.top === null ? -1 : view.top - tty.paper.dropped;
+		const l = layout();
+		if (i < 0 || !l || i >= l.count) return toBottom();
+		box.scrollTop += l.top(i) - boxTop();
+		view.top = topLine();
+	}
+	// What the elements hold is read as they go: the caret and the line, and an edit not yet kept.
+	$effect(() => {
+		const f = field;
+		if (!f) return;
+		return () => {
+			view.caret = f.selectionStart ?? f.value.length;
+			if (tty.disc.mode !== 'raw') tty.typing = f.value;
+		};
+	});
+	$effect(() => {
+		const a = area;
+		if (!a) return;
+		return () => {
+			if (editing && mark) view.edit = { draft: a.value, mark, from: a.selectionStart, to: a.selectionEnd };
+		};
+	});
+	onMount(() => {
+		const edit = view.edit;
+		view.edit = null;
+		tick().then(async () => {
+			// The caret first: putting it in the field scrolls the field, at the paper's foot, into view.
+			field?.setSelectionRange(view.caret, view.caret);
+			restoreScroll();
+			if (!edit) return;
+			editing = true;
+			await tick();
+			if (!area) return;
+			const next = followPaper(edit.draft, edit.mark, tty.paper);
+			mark = next.mark;
+			area.value = next.copy;
+			area.setSelectionRange(edit.from, edit.to);
+			area.scrollTop = area.scrollHeight;
+		});
+	});
+
 	const baseHeight = $derived(height === null ? `${rows * 1.25}em` : `${height}px`);
 	const boxHeight = $derived(extra ? `calc(${baseHeight} + ${extra}px)` : baseHeight);
 
@@ -174,7 +287,11 @@
 				if (rings) beeper.ring();
 				bell = true;
 				setTimeout(() => (bell = false), 200);
-			} else if (!v && e.kind === 'line') myVoice.typed(`${e.text}\r`);
+			} else if (e.kind === 'line') {
+				// Sent by anyone, the port too: the field shows what the Tty is left with.
+				if (t.disc.mode !== 'raw') typed = t.typing;
+				if (!v) myVoice.typed(`${e.text}\r`);
+			}
 			else if (!v && e.kind === 'key' && t.disc.mode === 'raw') myVoice.typed(e.text);
 			redraw();
 		});
@@ -229,6 +346,7 @@
 		// Copy wins over Control-C while something on the paper is selected.
 		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && String(globalThis.getSelection?.() ?? '')) return;
 		if (!raw && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+			const history = view.history;
 			if (!history.length) return;
 			e.preventDefault();
 			back = e.key === 'ArrowUp' ? Math.min(history.length - 1, back + 1) : Math.max(-1, back - 1);
@@ -247,7 +365,7 @@
 		if (raw) return tty.key(ch);
 		tty.typing = typed;
 		if (ch === '\r') {
-			if (typed.trim()) history = [...history.slice(-199), typed];
+			remember(typed);
 			back = -1;
 			tty.enter();
 		} else tty.key(ch);
@@ -291,7 +409,10 @@
 		}
 		const parts = (typed + text).split(/\r\n|\r|\n/);
 		typed = parts.pop() ?? '';
-		for (const p of parts) tty.typeLine(p);
+		for (const p of parts) {
+			remember(p);
+			tty.typeLine(p);
+		}
 	}
 
 	/** @param {string} ch */
@@ -430,7 +551,7 @@
 	{#if editing}
 		<textarea bind:this={area} class="paper edit" style:height={boxHeight} aria-label="{label}: the paper, editable" spellcheck="false"></textarea>
 	{/if}
-	<div class={['paper', { hidden: editing, nowrap: !wrap }]} bind:this={box} style:height={boxHeight} style:font-size={font ? `${font}rem` : null} role="log" aria-label={label} onpointerup={onPaperUp}>
+	<div class={['paper', { hidden: editing, nowrap: !wrap }]} bind:this={box} style:height={boxHeight} style:font-size={font ? `${font}rem` : null} onscroll={onScroll} role="log" aria-label={label} onpointerup={onPaperUp}>
 		{#if done}<pre>{done}</pre>{/if}
 		<div class="live">
 			<pre class="prompt">{last}</pre>
