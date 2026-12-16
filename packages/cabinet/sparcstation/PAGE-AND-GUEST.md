@@ -165,7 +165,8 @@ This is how the SimCity sold by DUX (from 1992) enforced its license: the demo w
 game, and when the time was up the city was destroyed in front of you by the same cellular
 automata the game used elsewhere, an event worth watching rather than a nag screen
 ([hyperlook-news-postscript-simcity.md](../../../characters/don-hopkins/hyperlook-news-postscript-simcity.md#the-demo-that-melts-your-city-drm-as-entertainment)).
-In 2.17 for X11 it is all on the disk, in DUX's `sim.dux` and its Tcl:
+In 2.17 for X11 it is all in DUX's `sim` (`sim.dux` below) and its Tcl, in
+`/src/simcity/x11/2.17/SimCity` on the source disk:
 
 - `sim.dux` looks for a key for `[sim HostID]` in `res/keys/` (or `$SIMCITY_KEYDIR`): node locked
   for one player or for several, or floating from a license server. Without one it says
@@ -238,8 +239,9 @@ To build it:
    needs:
    - the `hostid` override per machine: the host keeps `55000001`, and each joiner gets
      another id (one for each player, so keys made for it stay good);
-   - `sim` on both SimCitys being DUX's original (`sim.dux`, with `patch-sim.py`'s city name
-     fix for 2.17), and a key for 55000001 in each password file;
+   - DUX's originals running: 2.17's `sim.dux` with `patch-sim.py`'s city name fix in place of
+     SimCity for X11 5.0, which has no key check, and the HyperLook Edition's `sim.dux`; a key
+     for 55000001 in each password file;
    - a generator for each version's node keys, worked out from the binaries as in item 2: a
      Python one for `build.sh`, and a C one built on the machine next to `simcity-keygen`, so
      the player who calls the 800 number can be their own DUX operator.

@@ -229,7 +229,8 @@ with WASM Micropolis running on its own as a third city behind the same API (`@m
   (`UIStartSimCity`) makes a new city, which would replace one Titan loaded before it. Sourced
   into a running game, `simcitynet.tcl` dials at once.
 - **The city's name [built].** `sim CityName` answered with garbage, as `setAnyCityName` kept a
-  pointer into Tcl's argument buffer; `patch-sim.py` makes it keep a copy (UPCYCLING.md). A
+  pointer into Tcl's argument buffer; SimCity 5.0 keeps a copy, as `patch-sim.py` made 2.17's
+  binary do (UPCYCLING.md). A
   restarted SimCity holds `Round Trip` as `Round_Trip` through other commands and a save, and a
   load answers with the loaded city's name (`probe-simcity-name-dev.yml`).
 
@@ -674,7 +675,8 @@ m1's screen, drawn by the SimCity on m0, about 1,990 packets across the switch:
 The network was not what stopped it first. DUX's Tk opens a second X display only when the
 license says Multi Player, and the no-key `sim` never said so; every display but the first
 failed with "couldn't connect to display" before making a socket. Two screens of one display
-share a connection, so the two-cgthree tests never met it. `build.sh simmulti` patches it
+share a connection, so the two-cgthree tests never met it. `patch-sim.py` patched it in 2.17;
+SimCity 5.0, on the disk now, has no license check
 ([UPCYCLING.md](sparcstation/UPCYCLING.md#fixes-and-patches-to-the-period-software)).
 
 Then by name, with sound (13 December 2026). `build.sh home` writes the table above into
@@ -905,7 +907,7 @@ The fixes:
   a dead connection gets a reset and SimCity dials again. The redial after a closed connection
   spread `SCNHost`, the host and port, into one argument; that is fixed too.
 
-**A joiner holds X slots, so SimCity's icons keep their sizes (16 December 2026).** Once the
+**SimCity's icons at another display's sizes (16 December 2026).** Once the
 game ran, the joiner's pie menu icons and the editor's palette buttons came out the wrong sizes,
 clipped. On the host's own screen they were right. An X server gives a new connection its
 lowest free slot, and the slot is the high bits of every resource ID the client makes. The
@@ -916,21 +918,22 @@ there, "to support multiple displays", only stopped the panic when an ID came tw
 out and drawn at the other's sizes. Two screens of one workstation never showed it: one server,
 two slots.
 
-The 1994 binary stays as it is. The joiner's page (`xslots` in the worker's start message)
-holds `p` slots on its own X server from Titan, `p` being its player number, as soon as the
-guest runs and the room gives the number: connections that send the X setup and nothing else
-(`src/net/xslot.ts`, `holdXSlot`). SimCity dials a player only once it answers ping and a probe
-window opens there (`SCNJoins`, every 5 seconds), so Titan is first, and SimCity's slot on
-player `p`'s display is `p` further on than on the host's. The browser console says what was
-held: `player1: holding X slot 1 of 1 on the guest's server, IDs from 0xb00000`.
-`probe-pixmap-ids.yml` adds a joiner after `event: [titan, hold-x, 1]`, starts a city, posts the
-Build pie on both screens, and lists each SimCity window's display and ID: `0xb0003f` on the
-host's, `0xc00042` on player 1's, and the palette and pie whole on both.
+For 2.17 the joiner's page held `p` slots on its own X server from Titan, `p` being its player
+number: connections that send the X setup and nothing else (`src/net/xslot.ts`, `holdXSlot`),
+so SimCity's slot on player `p`'s display was `p` further on than on the host's.
 
-**How many players the slots allow.** The joiner snapshot's X server takes 43 more connections,
-IDs `0xb00000` to `0x3500000`, and refuses the 44th (`probe-x-slot-limit.yml`). Player `p`
-needs `p` held slots and one more for SimCity, so the slots allow 42 players. That is about
-the 64 descriptors a SunOS 4 process has by default. The host's SimCity is one process with a
+SimCity 5.0, on the disk now, fixes it in Tk: the pixmap, bitmap and cursor tables are keyed by
+display and ID, and `Tk_SizeOfPixmap` and the other lookups take the display, as in Tk 4.0.
+The page holds no slots. With two and three players on 5.0 and every server giving SimCity
+`0xb00000` up, players 1 and 2 even the same window ID, every palette and pie is whole.
+`probe-pixmap-ids.yml` adds a joiner with no slots held, starts a city, posts the Build pie
+on both screens, and lists each SimCity window's display and ID.
+
+**How many players the slots allowed.** The joiner snapshot's X server takes 43 more
+connections, IDs `0xb00000` to `0x3500000`, and refuses the 44th (`probe-x-slot-limit.yml`).
+With 2.17, player `p` needed `p` held slots and one more for SimCity, so the slots allowed 42
+players; with 5.0 a joiner's server needs only SimCity's one. 42 is about the 64 descriptors a
+SunOS 4 process has by default. The host's SimCity is one process with a
 connection to every display, so it should meet the same limit at about the same count; that is
 not measured yet. Each slot is six
 segments with nothing waiting on either side: no retransmissions, and the X server's reply
@@ -938,7 +941,7 @@ carries the guest's ACK. The recipe gives Titan a turn only every 50 ms of wall 
 emulated seconds while the guest idles, so a slot takes 15 to 30 emulated seconds there; the
 page's worker gives Titan a turn every few milliseconds. The same "to support multiple
 displays" change is in `tkbitmap.c` and `tkcursor.c`, and the 2.11 SunOS binary of September
-1993 already lacks all three panics, so every SimCityNet release had the bug.
+1993 already lacks all three panics, so every SimCityNet release before 5.0 had the bug.
 
 **What the console says.** Each tab logs to the browser console whenever another player
 changes: comes into the room, says who they are, renames, connects or loses its channel,

@@ -24,8 +24,8 @@
 #                      emacs.ps, and the NeWS driver's source, which machine.sh
 #                      'sh /usr/local/src/nemacs/make-nemacs.sh' builds into the binary
 #   build.sh sounddev  onto the system work image again: SimCity for X11's sound server, fixed
-#   build.sh simmulti  onto the system work image again: SimCity for X11 opening more displays
-#   build.sh simcitynet  onto the system work image again: SimCity for X11's Tcl, modernized
+#   build.sh simcity5  onto the system work image again: SimCity for X11 version 5.0, in place of
+#                      2.17, with simcitynet.tcl and the fixed sound server
 #   build.sh lite      onto the system work image again: the Lite 3 0 package, OpenWindows 2's
 #                      lite toolkit for OpenWindows 3, and psiber, which uses it there
 #   build.sh mail      onto the system work image again: sendmail for a room's machines,
@@ -40,8 +40,8 @@
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
-#                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook, sounddev,
-#                      simmulti, simcitynet, lite, mail and apache)
+#                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook,
+#                      simcity5, lite, mail and apache)
 #
 # Between system and finish: tools (after source), machine.sh to build the C parts on the
 # machine itself, machine.sh 'sh /usr/local/src/make-tools.sh' for the compilers and Self's VM,
@@ -243,34 +243,24 @@ EOF
 	$U check "$SYS"
 }
 
-# SimCity for X11's res/sim, Tenox's binary that needs no key, fixed by patch-sim.py: more than one
-# X display (../../SIMCITYNET.md), as DUX's Multi Player license allowed, and the city's name kept
-# as a copy, where DUX kept a pointer into Tcl's storage. Tenox's binary stays res/sim.tenox;
-# DUX's is res/sim.dux.
-simmulti() {
-	local R=/home/SimCity-X11/res
-	lzip -dc "$TENOX/cracked/sim-217-sunos-patched.lz" > "$T/sim.tenox"
-	python3 "$HERE/patch-sim.py" "$T/sim.tenox" "$T/sim"
-	$U rm "$SYS" "$R/sim" 2>/dev/null || true
-	$U rm "$SYS" "$R/sim.tenox" 2>/dev/null || true
-	$U put "$SYS" "$T/sim.tenox" "$R/sim.tenox" --gid 10 --mode 755
-	$U put "$SYS" "$T/sim" "$R/sim" --gid 10 --mode 755
-	$U check "$SYS"
-}
-
-# SimCity for X11's Tcl, modernized for SimCityNet (../../SIMCITYNET.md): res/simcitynet.tcl, with
-# votes by person and Open on My Other Screen, and a line at the end of res/simcity.tcl that
-# sources it. simcity.tcl is DUX's otherwise; without simcitynet.tcl it runs as shipped.
-simcitynet() {
-	local R=/home/SimCity-X11/res
-	local line='if [file exists $SimHome/res/simcitynet.tcl] {source $SimHome/res/simcitynet.tcl}'
-	$U get "$SYS" "$R/simcity.tcl" "$T/simcity.tcl"
-	grep -qxF "$line" "$T/simcity.tcl" || printf '%s\n' "$line" >> "$T/simcity.tcl"
-	$U rm "$SYS" "$R/simcity.tcl"
-	$U put "$SYS" "$T/simcity.tcl" "$R/simcity.tcl" --gid 10 --mode 644
-	$U rm "$SYS" "$R/simcitynet.tcl" 2>/dev/null || true
-	$U put "$SYS" "$HERE/simcitynet.tcl" "$R/simcitynet.tcl" --gid 10 --mode 644
-	$U check "$SYS"
+# SimCity for X11 version 5.0 at /home/SimCity-X11, in place of 2.17: DUX's 2.17 interface on the
+# 2007 C, with the license gone, Tk's pixmap, bitmap and cursor tables keyed by display (so no X
+# slots need holding for a joiner), and the plane crash back. Built from source on the emulated
+# machine, in Don's private SimCityMachineRoom repository ($G/SimCityMachineRoom, sparc/build.sh);
+# only what runs comes onto the disk: the launcher, res, images, cities and build/sim as
+# res/sim, never the source. simcitynet.tcl joins res, and the sound server is the fixed
+# sounddev (sounddev, above). The 2.11 and 2.17 releases stay on the source disk in /simcity.
+simcity5() {
+	local M=$G/SimCityMachineRoom R=/home/SimCity-X11
+	[ -s "$M/build/sim" ] || { echo "no $M/build/sim: run its sparc/build.sh" >&2; exit 1; }
+	mkdir "$T/sc5"
+	(cd "$M" && bsdtar -cf - --no-mac-metadata --no-xattrs --exclude '*~' SimCity res images cities) | bsdtar -xf - -C "$T/sc5"
+	cp "$M/build/sim" "$T/sc5/res/sim" && chmod 755 "$T/sc5/res/sim"
+	cp "$HERE/simcitynet.tcl" "$T/sc5/res/simcitynet.tcl"
+	pack "$T/sc5" "$T/sc5.tar"
+	$U rm "$SYS" "$R" 2>/dev/null || true
+	install_tar "$SYS" "$T/sc5.tar" "$R" 0 10
+	sounddev
 }
 
 # Applications from Tenox's SunOS 4.1.4 image for QEMU (virtuallyfun.com, 18 November 2026):
@@ -392,16 +382,7 @@ system() {
 	pack "$T/stacks" "$T/stacks.tar"
 	install_tar "$SYS" "$T/stacks.tar" /usr/local/hyperlook-stacks 0 10
 
-	# Multi Player SimCity for X11 2.17; res/sim is the patched one, DUX's is res/sim.dux.
-	mkdir "$T/x11" && lzip -dc "$TENOX/SimCity-2.17-SunOS.tar.lz" | bsdtar -xf - -C "$T/x11"
-	mv "$T/x11/SimCity/res/sim" "$T/x11/SimCity/res/sim.dux"
-	lzip -dc "$TENOX/cracked/sim-217-sunos-patched.lz" > "$T/x11/SimCity/res/sim"
-	chmod 755 "$T/x11/SimCity/res/sim"
-	pack "$T/x11/SimCity" "$T/x11.tar"
-	install_tar "$SYS" "$T/x11.tar" /home/SimCity-X11 0 10
-	sounddev
-	simmulti
-	simcitynet
+	simcity5
 	lite
 	mail
 	apache
@@ -739,6 +720,6 @@ muds() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simmulti | simcitynet | lite | mail | apache | www | sdi | hyperlook | muds) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simmulti|simcitynet|lite|mail|apache|www|sdi|hyperlook|muds" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds" >&2; exit 2 ;;
 esac

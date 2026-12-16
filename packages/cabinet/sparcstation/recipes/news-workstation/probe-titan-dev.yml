@@ -32,9 +32,7 @@ steps:
   - event: [simcity, save]
   - wait: { console: "saved 27120 bytes", port: simcity, within: 300 }
   - event: [simcity, load, "Round Trip"]
-  - wait: { console: "loaded ", port: simcity, within: 300 }
-    note: this snapshot's sim predates patch-sim.py's city name fix, so the name is not checked here
-      (probe-simcity-name-dev.yml does)
+  - wait: { console: "loaded Round_Trip", port: simcity, within: 300 }
   - event: [titan, rsh, "cmp /tmp/scn-save/city.cty /tmp/scn-load/city.cty && echo the same city"]
   - wait: { console: "the same city", port: titan, within: 120 }
   - event: [titan, connect, 2000]

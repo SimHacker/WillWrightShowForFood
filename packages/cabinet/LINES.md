@@ -269,7 +269,7 @@ controls, which examples), the same speech utterances, and the same events in th
 
 ## SimCity's console [built]
 
-SimCity 2.17's Tcl answers on the connection it dials to Titan's 7777
+SimCity's Tcl answers on the connection it dials to Titan's 7777
 ([simcitynet.tcl](sparcstation/news-workstation/simcitynet.tcl), [SIMCITYNET.md](SIMCITYNET.md),
 [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md), "SimCity without serial lines"). The worker passes the
 connection to the page, which hands it to `SimCityPort`; ttyb is a serial line again.
@@ -342,7 +342,7 @@ guest does the cheap part and TypeScript the rest:
 
 The probe
 [probe-simcity-city-dev.yml](sparcstation/recipes/news-workstation/probe-simcity-city-dev.yml)
-checks the guest side on SimCity 2.17. In the game saved in the snapshot, `SCNCity` gave
+checks the guest side. On SimCity 2.17, in the game saved in the snapshot, `SCNCity` gave
 `CityName {} Year 1900 Funds 20000 TaxRate 7 Speed 0`…, paused before anything had called a
 `UISet` procedure. A 10 by 4 region came back in a fraction of a second, and a message reached
 the page as `e message`. The whole map, 12,000 `sim Tile` calls, takes 5.9 seconds in SimCity's
@@ -470,7 +470,7 @@ the libraries, does everything else. This is how the DataHand adapter fits a mod
   TypeScript, so the guest only evaluates.
 - **Nothing is built on the guest that TypeScript could do instead.** That rules out JSON
   writers in Tcl, image encoders in PostScript, and loops over every tile in Tcl where one
-  bulk command returns the whole map. SimCity 2.17 has no such command, so the whole map is
+  bulk command returns the whole map. SimCity has no such command, so the whole map is
   cheapest read from its memory, below.
 
 Front ends, each a thin layer over `MachineLink`:

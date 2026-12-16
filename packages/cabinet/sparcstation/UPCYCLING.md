@@ -211,17 +211,24 @@ Bugs that were in the originals, fixed. Where a binary is patched, the original 
 
 Licenses, removed so the programs run on this machine. This is an archive for study.
 
-- **SimCity HyperLook Edition** and **Multi Player SimCity for X11 2.17**: `sim` is a patched
-  binary that needs no key (Tenox's); DUX's are kept as `sim.dux` and `res/sim.dux`.
-  `simcity-keygen`, built on the machine, makes keys for the later Unix versions.
-- **More than one player on SimCity for X11** (`build.sh simmulti`). DUX's Tk opens a second X
+- **SimCity HyperLook Edition**: `sim` is a patched binary that needs no key (Tenox's); DUX's is
+  kept as `sim.dux`. `simcity-keygen`, built on the machine, makes keys for the later Unix
+  versions.
+- **SimCity for X11 version 5.0** (`build.sh simcity5`), in `/home/SimCity-X11` in place of
+  Multi Player SimCity for X11 2.17: 2.17's interface, DUX's Tcl, on the 2007 C, built from
+  source on this machine. It has no license: the key window, its handlers and the Multi Player
+  check are gone. Tk's pixmap, bitmap and cursor tables are keyed by display and ID, so a
+  joiner's icons keep their sizes ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)); the city's name
+  is kept as a copy; the bulldozer's sound stops; and the plane crash is back. DUX's 2.11 and
+  2.17 are on the source disk, in `/simcity/x11`.
+- **More than one player on SimCity for X11 2.17** (`patch-sim.py`). DUX's Tk opens a second X
   display only when two words, `_MultiEnabled` and `_YesYes`, are equal, which a Multi Player
   license made them. Tenox's patch skips the license but leaves them unequal, so `AddPlayer`
   on any other display fails with "couldn't connect to display" before any socket is made.
   Screens of one display share its connection, which is why two cgthrees worked. One `bne`
-  after their compare in Tk's `GetScreen`, at `0x4cbec`, is a `nop`. Tenox's binary is
-  `res/sim.tenox`; `patch-sim.py` makes `sim` from it, checking the old bytes before each patch.
-- **SimCity's city name** (`patch-sim.py`). `setAnyCityName` kept the pointer it was given
+  after their compare in Tk's `GetScreen`, at `0x4cbec`, is a `nop`. `patch-sim.py sim.tenox
+  sim` makes the patched binary from Tenox's, checking the old bytes before each patch.
+- **SimCity 2.17's city name** (`patch-sim.py`). `setAnyCityName` kept the pointer it was given
   instead of a copy, and `sim CityName NAME` gives it an argument word from Tcl's `Tcl_Eval`,
   which lives in a buffer the next command reuses. So `sim CityName` answered with pieces of
   later Tcl source, and a city saved after a rename carried the garbage. Its body now calls a
@@ -236,8 +243,8 @@ Licenses, removed so the programs run on this machine. This is an archive for st
 SimCityNet should be fun and easy to play from the first click ([SIMCITYNET.md](../SIMCITYNET.md)),
 and SimCity for X11's interface is Tcl that it loads at start, so it is ours to change. The
 changes are one file, [simcitynet.tcl](news-workstation/simcitynet.tcl), which `build.sh
-simcitynet` puts in `res/` and sources from one line at the end of DUX's `simcity.tcl`; without
-it the game runs as shipped. It can also be sourced into a running SimCity from the Talk line.
+simcity5` puts in `res/` and SimCity 5.0's `simcity.tcl` sources at its end; without it the
+game runs on its own. It can also be sourced into a running SimCity from the Talk line.
 
 ![The SimCity menu with Open on My Other Screen](simcitynet-menu.png)
 

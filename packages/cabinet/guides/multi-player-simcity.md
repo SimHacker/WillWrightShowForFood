@@ -1,7 +1,8 @@
 # Multi Player SimCity: quick start
 
-Multi Player SimCity for X11 2.17 (DUX Software, 1994), Will Wright's SimCity with Don Hopkins's
-multi-player Tcl/Tk interface, running on an emulated SPARCstation 2 in your browser. Everyone
+SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX Software, 1994), Will Wright's
+SimCity with Don Hopkins's multi-player Tcl/Tk interface, rebuilt from source in 2026, running on
+an emulated SPARCstation 2 in your browser. Everyone
 builds one city. Nothing to install.
 
 **Watch first:** [Multi Player SimCityNet for X11 on Linux](https://www.youtube.com/watch?v=_fVl4dGwUrA)

@@ -45,7 +45,8 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
   simcity &          SimCity, HyperLook Edition (DUX, 1992)
   simcity -s Tokyo & a scenario: Bern Boston Rio_de_Janeiro Detroit
                      San_Francisco Dullsville Tokyo Hamburg
-  simcity-x11 &      Multi Player SimCity for X11 2.17 (DUX, 1994). Its
+  simcity-x11 &      SimCity for X11 version 5.0: Multi Player SimCity for
+                     X11 (DUX, 1994), built from source here. Its
                      "Add Player..." takes an X display: :0 for a second
                      player on this screen, m1:0 for another machine of
                      yours, player1:0 for another player's
@@ -71,9 +72,9 @@ Programs (in a jet, under OpenWindows; most are in the root pie too)
                      (news11 -dev /dev/cgthree0)
   gcc, g++, gmake    gcc 2.7.2.3, libg++ 2.7.2 and GNU make 3.79.1, built here
 
-The patched SimCity binaries need no key; DUX's own are kept beside them as
-sim.dux. simcity-keygen type host name email prints a key for SimCity's later
-Unix versions:
+The HyperLook SimCity's patched binary needs no key; DUX's own is kept beside
+it as sim.dux. SimCity for X11 5.0 has no key at all. simcity-keygen type host
+name email prints a key for SimCity's later Unix versions:
   simcity-keygen 1 ss1 "Don Hopkins" don@donhopkins.com
                                                   gives AUEUAFTT8P
 
@@ -84,8 +85,8 @@ Where things are
   /home/SimCity               SimCity, HyperLook Edition (Resources/sim,
                               patched)
   /home/HyperLook1.5-runtime  HyperLook 1.5, $HLHOME
-  /home/SimCity-X11           Multi Player SimCity for X11 2.17 (res/sim,
-                              patched)
+  /home/SimCity-X11           SimCity for X11 version 5.0; DUX's 2.11 and
+                              2.17 are in /src/simcity/x11
   /home/framemaker            FrameMaker 2.1.1
   /usr/virtuoso               Virtuoso 1.0
   /usr/netscape1, /usr/netscape, /usr/mosaic

@@ -7,8 +7,7 @@ about: >
   its Chooser, waits in the guest until the Sound interpreter is in m1's display's registry,
   evaluates AddPlayer m1:0 on its Talk line, then plays a sound to every player. SimCity's X
   traffic crosses m0's LANCE, both adapters' NAT and the switch, and m1 waits to see the Chooser
-  on its own screen. The report's heard counts what each speaker played. It needs the res/sim
-  build.sh simmulti makes: Tenox's opens only one X display.
+  on its own screen. The report's heard counts what each speaker played.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 peers:

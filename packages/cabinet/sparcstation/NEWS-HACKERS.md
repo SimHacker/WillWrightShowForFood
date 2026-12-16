@@ -51,7 +51,7 @@ thrown away, and only the binary reaches the published disk.
 | NeMACS, UniPress Emacs 2.20 with Don's `emacs.ps` | NeWS 1.1 | opens its own windows under news11, and on OpenWindows 3 through the Lite package |
 | GoodNeWS 1.2 | NeWS 1.1 | installed, C parts rebuilt for SPARC; does not run yet |
 | HyperNeWS 1.4, PdB 2.1.1 | OpenWindows 2 | installed, not tried |
-| X11: Multi Player SimCity 2.17, Self 4.0, Netscape 1.0 and 4.61, Mosaic 2.7b4, xcalc | OpenWindows 3 | run, under owm or olwm |
+| X11: SimCity for X11 5.0, Self 4.0, Netscape 1.0 and 4.61, Mosaic 2.7b4, xcalc | OpenWindows 3 | run, under owm or olwm |
 
 ## Lite on OpenWindows 3: a package
 

@@ -70,7 +70,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-login.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?28495b57
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?7784a1e8
   - id: news-workstation-console
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Console
     path: systems/news-workstation/console
@@ -81,7 +81,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?482c2623
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?0961b702
   - id: simcitynet-x11
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: systems/news-workstation/simcity-x11/play
@@ -93,7 +93,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: systems/news-workstation/simcity-x11/join }
-    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?47107b67
+    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?940d8f58
   - id: simcity-x11-two
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
     path: systems/news-workstation/simcity-x11/two-screens
@@ -105,7 +105,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join }
-    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?4305797b
+    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?588eccf7
   - id: simcitynet-x11-guest
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11, Joining a Game
     path: systems/news-workstation/simcity-x11/join
@@ -129,7 +129,7 @@ entries:
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?ee02bb28
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?3f7bd26c
   - id: simcity-hyperlook-detroit
     title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition, Detroit 1972
     path: systems/news-workstation/simcity-hyperlook/detroit
@@ -140,7 +140,7 @@ entries:
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?053f76e4
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?69346504
   - id: sunview-sdi
     title: SPARCstation SunOS 4.1.4 Mark Weiser's SDI
     path: systems/news-workstation/sdi
@@ -151,7 +151,7 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: mark-weiser, system: sunos-4-1-4, window-system: sunview, year: 1988 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip }
-    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?17bb94b7
+    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?c607d5b6
   - id: psiber
     title: SPARCstation SunOS 4.1.4 PSIBER
     path: systems/news-workstation/psiber
@@ -162,7 +162,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/psiber.zip }
-    picture: /packs/sparc/snaps/news-workstation/psiber.png?9997117a
+    picture: /packs/sparc/snaps/news-workstation/psiber.png?a5c3616d
   - id: nemacs
     title: SPARCstation SunOS 4.1.4 NeMACS
     path: systems/news-workstation/nemacs

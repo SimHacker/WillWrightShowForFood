@@ -764,6 +764,18 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
   snapshot remade (`rebuild --all --no-upload`, 95 s); `simcitynet-x11-other-screen.yml` tests it
   in each rebuild. Also fixed in `build.sh`: `system` ran `sounddev` before SimCity for X11 was on
   the disk; it runs after now.
+- Done on the disks (16 December 2026): SimCity for X11 version 5.0 in `/home/SimCity-X11` in
+  place of 2.17 (`build.sh simcity5`, [UPCYCLING.md](UPCYCLING.md)): 2.17's interface and DUX's
+  Tcl on the 2007 C, built from source on this machine with gcc 2.7.2.3; only the binary and
+  its files go on the disk. Its Tk keys bitmaps, pixmaps and cursors by display as well as X
+  identifier, so a player whose X server hands out the same identifiers as another's gets
+  whole palettes and pies ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)), and the page no
+  longer holds X client slots open to prevent it. Open on My Other Screen is in its own SimCity
+  menu, and `simcitynet.tcl` is sourced at the end of `simcity.tcl`. `sounddev` is still
+  DUX's, patched. Checked on the emulator: every tool, the budget, each disaster, save and
+  load, and the sounds; two and three players on servers that all gave out the same
+  identifiers. `build.sh simmulti` and `build.sh simcitynet` are gone; `patch-sim.py` stays,
+  for running 2.17 itself.
 - Done on the work disk: `xset m 1 1` in `.xinitrc`, so the page's absolute pointer lands
   where the browser's is (the snapshots made before it type it into the upper jet).
 - Done on the work disk: server errors in `~/openwin.log` and `~/news11.log`, copied to ttya,

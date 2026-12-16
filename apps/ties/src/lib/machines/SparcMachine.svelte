@@ -814,8 +814,7 @@
 			disks: [{ id: 3, url: url(files.disk) }, ...(files.src ? [{ id: 1, url: url(files.src) }] : [])],
 			prom: url(model.prom),
 			nvram: url(model.nvram),
-			snapshot: entry.runs?.snapshot && !asked ? url(String(entry.runs.snapshot)) : '',
-			xslots: untrack(() => guest)
+			snapshot: entry.runs?.snapshot && !asked ? url(String(entry.runs.snapshot)) : ''
 		});
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });

@@ -106,8 +106,8 @@ What is on the work disk now, and what is still missing
 ## The intentions
 
 - **Fun and easy on its face, from the first click.** The game is SimCity's own, and its Tcl is
-  ours to modernize: the full Tcl of the released 2.17 is on the disk, loaded at start, and
-  changeable while it runs. Nothing a newcomer meets should need the manual.
+  ours to modernize: SimCity for X11 version 5.0 carries the full Tcl of the released 2.17, on
+  the disk, loaded at start, and changeable while it runs. Nothing a newcomer meets should need the manual.
 - **A vote per screen**, as SimCity has always counted players, so one workstation with two
   screens is a two-player game in one browser.
 - **Accessibility first**: playable with a one-button mouse, a trackpad, two buttons, a keypad or
@@ -170,7 +170,7 @@ SimCity's melting copy protection.
 Each step ends in something that can be shown.
 
 1. **SimCity's Tcl, on one Sun, no network.** `res/simcitynet.tcl`, sourced at the end of
-   `simcity.tcl` (`build.sh simcitynet`): **Open on My Other Screen** in the SimCity menu, and
+   `simcity.tcl` (`build.sh simcity5` puts it in `res/`): **Open on My Other Screen** in the SimCity menu, and
    a quitting player's budget vote cleared. Shown on the two-screen workstation: SimCity opens
    on the other screen without typing a display, and the two screens vote as two players. *Done on the disk, 12 December 2026*
    ([UPCYCLING.md](sparcstation/UPCYCLING.md#changed-on-purpose-simcity-for-x11s-tcl-modernized)),

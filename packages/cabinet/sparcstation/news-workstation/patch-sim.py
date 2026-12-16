@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Multi Player SimCity for X11 2.17's res/sim, Tenox's binary that needs no key, fixed
-(build.sh simmulti, ../../SIMCITYNET.md, ../UPCYCLING.md):
+(../../SIMCITYNET.md, ../UPCYCLING.md). The disk carries SimCity 5.0 now (build.sh simcity5),
+which makes both fixes in its source; this is for running 2.17 itself:
 
   python3 patch-sim.py sim.tenox sim
 

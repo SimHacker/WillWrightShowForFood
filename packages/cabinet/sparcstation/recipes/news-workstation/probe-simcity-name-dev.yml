@@ -1,23 +1,23 @@
 recipe: probe-simcity-name-dev
 about: >
-  SimCity's city name, kept as a copy by patch-sim.py (setAnyCityName kept a pointer into Tcl's
-  storage), tried on a running machine without a new disk: Titan puts the patched binary, made
-  first with `python3 sparcstation/news-workstation/patch-sim.py sim.tenox /tmp/sim.patched`, and
-  simcitynet.tcl as it is in the repo, restarts SimCity as don, and asks its name after other
-  commands have used Tcl's storage, after a save and after a load.
+  SimCity's city name, which SimCity 5.0 keeps as a copy (2.17's setAnyCityName kept a pointer
+  into Tcl's storage; patch-sim.py fixes 2.17's binary), tried on a running machine without a
+  new disk: Titan fetches simcitynet.tcl as it is in the repo, restarts SimCity as don, and asks
+  its name after other commands have used Tcl's storage, after a save and after a load.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 serve: ../../news-workstation
 steps:
   - wait: 2
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
+    note: the snapshot's SimCity dialing again on resume, heard here so that the wait after the
+      restart hears only the new one
   - event: [titan, rsh, "cd /home/SimCity-X11/res; /usr/local/bin/fetch simcitynet.tcl simcitynet.tcl; grep -s titan /etc/hosts || echo '192.168.60.1 titan' >> /etc/hosts"]
   - wait: { console: "rsh status", port: titan, within: 300 }
-  - event: [titan, put, /tmp/sim.patched, /home/SimCity-X11/res/sim.name, "755"]
-  - wait: { console: "put /home/SimCity-X11/res/sim.name ", port: titan, within: 600 }
-  - event: [titan, rsh, "cd /home/SimCity-X11; kill -9 `ps ax | awk '/res\\/sim/ && !/awk/ {print $1}'`; cp res/sim.name res/sim; cmp res/sim res/sim.name && su don -c 'cd /home/SimCity-X11; setenv DISPLAY :0; ./SimCity < /dev/null >& /tmp/sim.log &'; echo started"]
-  - wait: { console: "started", port: titan, within: 120 }
-    note: su runs don's login shell, csh
+  - event: [titan, rsh, "cd /home/SimCity-X11; kill -9 `ps ax | awk '/res\\/sim/ && !/awk/ {print $1}'`; su don -c 'cd /home/SimCity-X11; setenv DISPLAY :0; ./SimCity < /dev/null >& /tmp/sim.log &'"]
   - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
+    note: su runs don's login shell, csh. The rsh does not end while the new SimCity runs, so
+      Titan prints nothing for it; the new SimCity's hello is the sign
   - serial: { text: "u 1 sim CityName {Round Trip}\n", port: simcity }
   - wait: { console: "u. 1 ok", port: simcity, within: 60 }
   - serial: { text: "u 2 list [info exists State] [sim Year] [string length {words to take the place where the name was, and more words after them}]\n", port: simcity }

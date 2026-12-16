@@ -1,8 +1,9 @@
 recipe: probe-x-slot-limit
 about: >
   A test, saving no snapshot: how many X client slots Titan can hold on the joiner snapshot's
-  server. Player p's page holds p slots before the host's SimCity dials in (xslot.ts), so the
-  server's limit is the most players a game can have. Each slot prints a line in
+  server (xslot.ts). For SimCity 2.17, player p's page held p slots before the host's SimCity
+  dialed in, so this limit was the most players a game could have; 5.0 needs no held slots
+  (VIRTUAL-NETWORK.md, "SimCity's icons at another display's sizes"). Each slot prints a line in
   m0-titan.txt, and the first refusal or error marks the limit. The recipe runs the machine
   for 50 ms of wall time between Titan's turns, about 10 emulated seconds while the guest
   idles, so a slot takes 15 to 30 emulated seconds here; the page gives Titan a turn every few

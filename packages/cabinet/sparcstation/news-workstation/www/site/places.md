@@ -8,7 +8,7 @@ there. Three screens: a bwtwo, monochrome, the console; and two cgthrees, 8-bit 
 |---|---|
 | `/home/SimCity` | SimCity, HyperLook Edition |
 | `/home/HyperLook1.5-runtime` | HyperLook 1.5, `$HLHOME` |
-| `/home/SimCity-X11` | Multi Player SimCity for X11 2.17 |
+| `/home/SimCity-X11` | SimCity for X11 version 5.0 |
 | `/home/framemaker` | FrameMaker 2.1.1 |
 | `/usr/virtuoso` | Virtuoso 1.0 |
 | `/usr/netscape1`, `/usr/netscape`, `/usr/mosaic` | the web browsers |

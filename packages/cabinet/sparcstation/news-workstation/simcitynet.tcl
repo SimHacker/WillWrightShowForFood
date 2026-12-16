@@ -363,57 +363,6 @@ proc UIOpenOnMyOtherScreen {head} {
 }
 
 
-# The SimCity menu: Open on My Other Screen after Add Player..., the
-# three entries after it put back below it.
-proc SCNAddMenuItems {win} {
-  global SCNMenu
-  if {[info exists SCNMenu($win)]} return
-  set SCNMenu($win) 1
-  set m $win.f1.simcity.m
-  $m delete 4
-  $m delete 4
-  $m delete 4
-  $m add command -label {Open on My Other Screen} -command "UIOpenOnMyOtherScreen $win"
-  $m add command -label {Get Key...} -command "UIGetKey $win"
-  $m add command -label {Choose City!} -command "UISelectCity $win"
-  $m add command -label {Quit Playing!} -command "UIQuit $win"
-}
-
-
-if {"[info procs SCN.MakeWindow.head]" == ""} {
-  rename MakeWindow.head SCN.MakeWindow.head
-}
-proc MakeWindow.head {{display ":0"}} {
-  set win [SCN.MakeWindow.head $display]
-  if {"$win" != ""} {
-    SCNAddMenuItems $win
-  }
-  return $win
-}
-
-
-# InitHeadMenus enables and disables entries 1, 2 and 5 (Choose City!),
-# which is 6 now.
-if {"[info procs SCN.InitHeadMenus]" == ""} {
-  rename InitHeadMenus SCN.InitHeadMenus
-}
-proc InitHeadMenus {win} {
-  global State SCNMenu
-  SCN.InitHeadMenus $win
-  if {![info exists SCNMenu($win)]} return
-  set m0 [WindowLink $win.m0]
-  case $State {
-    scenario {
-      $m0 enable 5
-      $m0 disable 6
-    }
-    play {
-      $m0 enable 6
-    }
-  }
-}
-
-
 ########################################################################
 # Players who join over the network (VIRTUAL-NETWORK.md): the page sends
 # "join player1:0" when a machine comes into the room, SimCity leaves

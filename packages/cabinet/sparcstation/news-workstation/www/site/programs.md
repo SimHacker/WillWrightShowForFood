@@ -34,7 +34,7 @@ The browsers open this site's home page when started with no address.
 |---|---|---|
 | Games, SimCity | `simcity` | SimCity, HyperLook Edition (DUX, 1992) |
 | Games, Scenarios | `simcity -s Tokyo` | a scenario: Bern Boston Rio_de_Janeiro Detroit San_Francisco Dullsville Tokyo Hamburg |
-| Games, SimCity X11 | `simcity-x11` | Multi Player SimCity for X11 2.17 (DUX, 1994) |
+| Games, SimCity X11 | `simcity-x11` | SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX, 1994), built from source in 2026 |
 
 Multi Player SimCity's SimCity menu opens a second player on another X display with
 Add Player, or on this workstation's other screen with Open on My Other Screen:

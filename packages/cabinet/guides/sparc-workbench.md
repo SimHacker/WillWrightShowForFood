@@ -31,7 +31,7 @@ Type these in the shell jet. Each one starts in the background with `&`.
 | Command | What |
 |---|---|
 | `simcity &` | SimCity, HyperLook Edition 1.0 (DUX, 1992), with the patched `sim` that needs no key: the Welcome window and the scenario chooser |
-| `simcity-x11 &` | Multi Player SimCity for X11 2.17 (DUX, 1994), Tcl/Tk, also patched; its windows get tabs from `owm.ps` |
+| `simcity-x11 &` | SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX, 1994), Tcl/Tk, built from source in 2026 and needing no key; its windows get tabs from `owm.ps` |
 | `hyperlook &` | the HyperLook 1.5 runtime by itself, with its licence and Info window |
 | `emacs file` | NeMACS: UniPress Emacs 2.20 with Don's NeWS driver, `emacs.ps` |
 | `self` | Self 4.0 (Sun Labs, 1995), in the foreground in a `cmdtool`; its windows need olwm, see [Self](sparc-self.md) |
@@ -51,7 +51,7 @@ whole city has not been tried. NeMACS opening its own NeWS window has not been t
 |---|---|
 | `/home/SimCity` | SimCity, HyperLook Edition, as on the 4.1.3 disk. `Resources/sim` is the patched binary; DUX's is `Resources/sim.dux` |
 | `/home/HyperLook1.5-runtime` | the HyperLook 1.5 runtime (July 1992), `$HLHOME` |
-| `/home/SimCity-X11` | Multi Player SimCity for X11 2.17; `res/sim` patched, DUX's `res/sim.dux` |
+| `/home/SimCity-X11` | SimCity for X11 version 5.0; DUX's 2.11 and 2.17 are in `/src/simcity/x11` |
 | `/usr/local/hyperlook-stacks` | the HyperLook stacks of the OpenLook CD-ROM: CAM, Happy, HyperLook-Clocks, Flowers |
 | `/usr/local/hypernews` | HyperNeWS 1.4 (1990), for OpenWindows 2.0. Not tried |
 | `/usr/local/pdb` | PdB 2.1.1, the sun4 binaries. Not tried |
