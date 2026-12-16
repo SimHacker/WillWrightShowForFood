@@ -1097,6 +1097,8 @@
 
 <section class="pdp10" aria-label="The PDP-10">
 	<div class="console">
+		<!-- The machine's screens, side by side: one target for pointer lock, as on the SPARCstation, if a screen here ever wants it. The console shows one view at a time: paper, glass or display. -->
+		<div class="screens">
 		{#if pdp10.view === 'glass'}
 			<div
 				class={['glass', { ringing: pdp10.ringing }]}
@@ -1157,6 +1159,7 @@
 				/>
 			</div>
 		{/if}
+		</div>
 		{#if pdp10.view !== 'paper'}<button
 			type="button"
 			class={['grip', { sizing }]}
@@ -1249,6 +1252,14 @@
 	/* MUD's arrival card lies over the console. */
 	.console {
 		position: relative;
+	}
+	.screens {
+		display: flex;
+		gap: 0.4rem;
+	}
+	.screens > * {
+		flex: 1 1 0;
+		min-width: 0;
 	}
 	/* At the monitor after MUD: in the paper's top corner, over old lines, never the newest. */
 	.again {

@@ -87,9 +87,13 @@ arrangement: Screen 1 (the bwtwo console) on the left when it is there, then the
   the absolute move the unlocked page uses.
 - **Full screen and own tabs** lock their own canvas, as before.
 
-The PDP-7's 340 sits in the same kind of row, `.screens` in `CabinetApplet.svelte`, with no
-lock: the light pen points at the tube. It is there for more displays beside the 340, or a lock
-if one is wanted.
+Every machine's screens sit in the same kind of row, `.screens`, a workstation holding any
+number of views, with no lock where none is needed yet:
+- the PDP-7's 340 in `CabinetApplet.svelte`: the light pen points at the tube;
+- the Apple's glass in `MicroM8.svelte`: the monitor and the Videoterm share it;
+- the PDP-10's console in `Pdp10Machine.svelte`: paper, glass or display, one at a time.
+
+A second view goes in beside the first, and a lock goes on the row when a screen wants one.
 
 This is what x2x (1990s, X11), Synergy (2001), Microsoft's Mouse without Borders and Apple's
 Universal Control do across real computers: one mouse and keyboard, many screens, an

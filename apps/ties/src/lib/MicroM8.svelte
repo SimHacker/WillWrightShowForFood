@@ -416,6 +416,8 @@
 <svelte:window {onkeydown} {onkeyup} {onblur} {onpaste} {onpointerdown} />
 
 <div class="microm8" {@attach (el) => void (root = el)}>
+	<!-- The machine's screens, side by side: one target for pointer lock, as on the SPARCstation, if a screen here ever wants it. The Apple's monitor and its Videoterm share one glass. -->
+	<div class="screens">
 	<div class={['glass', { dragging, engaged }]}>
 		<canvas
 			{@attach mountGlass}
@@ -444,6 +446,7 @@
 			aria-label="Videx 80-column screen"
 		></canvas>
 		{#if apple.locked && engaged}<p class="locked" role="status">{apple.locked}</p>{/if}
+	</div>
 	</div>
 
 	<WebPanel id="apple-popup" top />
@@ -614,6 +617,10 @@
 		flex-direction: column;
 		gap: 0.5rem;
 		max-width: 1120px;
+	}
+	.screens {
+		display: flex;
+		gap: 0.4rem;
 	}
 	.glass {
 		--bezel: 8px;
