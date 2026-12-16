@@ -13,11 +13,15 @@
 //
 // A shot:
 //   from: paper            what is pictured: paper (the console's or teletype's last lines)
-//   rows: 36               how many of the last lines; cols: how wide, longer lines cut
+//                          or 340 (the PDP-7's Type 340: every stroke of a refresh)
+//   rows: 36               paper: how many of the last lines; cols: how wide, longer lines cut
+//   refresh: 20000         340: how many cycles of strokes make the picture
 //   steps:                 after the snapshot loads: type TEXT (\r Return, \e Altmode, ^X
 //     - type: "open mailbox\r"   Control-X), wait TEXT (until the console prints it), run S
 //     - wait: "leaflet"          (seconds of machine time), start (the picture's paper begins
-//                                here, not with the paper the snapshot holds)
+//                                here, not with the paper the snapshot holds); on the PDP-7
+//                                also switches N (the console switches; held down is 0) and
+//                                demo (the program's own Demo, played to its end)
 // The picture is taken when the last step is done.
 import { createHash } from "node:crypto";
 import { mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
@@ -27,12 +31,19 @@ import { fileURLToPath } from "node:url";
 import { parseDocument } from "yaml";
 import { Cabinet } from "../dist/cabinet.js";
 import { assembleHilo, bootHilo } from "../dist/hilo.js";
+import { DemoPlayer, LP370_SWITCHES, LP370_TAPES, assembleLp370, bootDuel, bootLp370, houseDemo, lp370Demo, toSvg } from "../dist/index.js";
 import { ItsMachine } from "../dist/ka10/its.js";
 import { Tops10Machine } from "../dist/ka10/tops10.js";
 import { keepTtyPresent, setSystemLog } from "../dist/ka10/its-symbols.js";
 import { assembleLander, bootLander } from "../dist/lander.js";
 import { Pdp7 } from "../dist/plugins/pdp7.js";
+import { Clock } from "../dist/plugins/clock.js";
+import { LightPen } from "../dist/plugins/lightpen.js";
+import { PaperTape } from "../dist/plugins/papertape.js";
 import { Teletype } from "../dist/plugins/teletype.js";
+import { TinyTitan } from "../dist/plugins/tiny-titan.js";
+import { Type340 } from "../dist/plugins/type340.js";
+import { loadSymelec } from "../dist/symelec-fixtures.js";
 import { paperSvg } from "../dist/save/picture.js";
 import { unpackZip } from "../dist/save/zip.js";
 
@@ -180,22 +191,52 @@ async function itsPaper(entry, shot) {
 	return held.length ? [...held.slice(0, -1), held.at(-1) + (printed[0] ?? ""), ...printed.slice(1)] : printed;
 }
 
-/** The PDP-7 programs a shot can boot, as cabinet-programs.js boots them. */
+const tapeText = (rel) => readFileSync(join(CABINET, "tapes", rel), "utf8");
+const tapeBytes = (rel) => readFileSync(join(CABINET, "tapes", rel));
+
+/**
+ * The PDP-7 programs a shot can boot, as cabinet-programs.js boots them: the switches it sets,
+ * and the demo its Demo button plays, which a shot's `demo` step plays to the end.
+ */
 const PDP7_PROGRAMS = {
-	hilo: { tape: "hilo/hilo.s", assemble: assembleHilo, boot: bootHilo },
-	lander: { tape: "lander/lander.s", assemble: assembleLander, boot: bootLander },
+	hilo: { boot: ({ cpu }) => bootHilo(cpu, assembleHilo(tapeText("hilo/hilo.s"), tapeText("lib/readln.s"))) },
+	lander: { boot: ({ cpu }) => bootLander(cpu, assembleLander(tapeText("lander/lander.s"), tapeText("lib/readln.s"))) },
+	symelec: {
+		// What the house demo needs: without bigpic the display file runs out before the flag.
+		boot: ({ cpu }) => {
+			loadSymelec(cpu, ["core8k", "bigpic"]);
+			cpu.pc = 0o22;
+		},
+		demo: (h) => houseDemo(h),
+	},
+	lp370: {
+		boot: ({ cpu }, my) => {
+			my.program = assembleLp370(Object.fromEntries(LP370_TAPES.map((n) => [n, tapeText(`lp370/${n}`)])));
+			bootLp370(cpu, my.program, LP370_SWITCHES.sensitivity | LP370_SWITCHES.intensity(7));
+		},
+		demo: (h, my) => lp370Demo(h, my.program),
+	},
+	duel: {
+		boot: ({ cpu, box, ptr }) => {
+			if (!bootDuel(box, cpu, ptr, tapeBytes("duel/rim.pt"), tapeBytes("duel/duel.pt"))) throw new Error("DUEL did not load to 646");
+			cpu.switches = 0o777777;
+		},
+	},
 };
 
-/** A PDP-7 program booted fresh, the shot's steps typed on its teletype. */
-async function pdp7Paper(entry, shot) {
+/** A PDP-7 program booted fresh with its teletype and 340, the shot's steps played. */
+function pdp7Run(entry, shot) {
 	const prog = PDP7_PROGRAMS[entry.runs?.program];
 	if (!prog) throw new Error(`${entry.id}: no way yet to boot PDP-7 program ${entry.runs?.program}`);
-	const tape = (rel) => readFileSync(join(CABINET, "tapes", rel), "utf8");
-	const program = prog.assemble(tape(prog.tape), tape("lib/readln.s"));
 	const cpu = new Pdp7({ coreWords: 8192 });
 	const tty = new Teletype({ printCycles: 100 });
-	const box = new Cabinet({ cpu, devices: [tty] });
-	prog.boot(cpu, program);
+	const pen = new LightPen({ aperture: 12, name: "shot", enabled: false });
+	const t340 = new Type340({ fetch: (a) => cpu.read(a), store: (a, w) => cpu.write(a, w), pens: [pen] });
+	const ptr = new PaperTape();
+	const box = new Cabinet({ cpu, devices: [tty, t340, new Clock({ cpu }), ptr, new TinyTitan()] });
+	t340.clock = () => box.cycles;
+	const my = {};
+	prog.boot({ cpu, box, ptr }, my);
 	// 1.75 us a memory cycle.
 	const second = 571_429;
 	box.run(second / 5);
@@ -218,14 +259,45 @@ async function pdp7Paper(entry, shot) {
 			spent = 0;
 			while (spent < 10 * second && !/[\r\n]/.test(tty.printed().slice(at + text.length))) { box.run(10_000); spent += 10_000; }
 		} else if (step.run !== undefined) box.run(Math.round(Number(step.run) * second));
+		else if (step.switches !== undefined) cpu.switches = Number(step.switches);
+		else if (step.demo) {
+			if (!prog.demo) throw new Error(`${entry.id}: ${entry.runs.program} has no demo`);
+			const player = new DemoPlayer(prog.demo({ cpu, pen }, my));
+			let spent = 0;
+			while (!player.done && spent < 200_000_000) spent += player.advance((n) => box.run(n), 50_000);
+			if (!player.done) throw new Error(`${entry.id}: the demo did not finish`);
+		}
 	}
 	box.run(second / 5);
-	return plain(tty.printed().slice(Math.max(start, 0)));
+	return { tty, t340, box, start };
 }
+
+const pdp7Paper = async (entry, shot) => {
+	const { tty, start } = pdp7Run(entry, shot);
+	return plain(tty.printed().slice(Math.max(start, 0)));
+};
+
+/** What the 340 draws in a refresh (`refresh` cycles, default 20000), as media.ts's toSvg draws it. */
+const pdp7Screen = async (entry, shot) => {
+	const { t340, box } = pdp7Run(entry, shot);
+	// A frame arrives in pieces: the picture is every piece of a whole refresh, each stroke
+	// once, at its brightest, since a program redraws the same ones many times over.
+	const strokes = new Map();
+	t340.onFrame = (f) => {
+		for (const s of f.segments) {
+			if (!s.intensify) continue;
+			const key = `${s.x0},${s.y0},${s.x1},${s.y1}`;
+			if ((strokes.get(key)?.intensity ?? -1) < s.intensity) strokes.set(key, s);
+		}
+	};
+	box.run(Number(shot.refresh ?? 20_000));
+	t340.onFrame = undefined;
+	return toSvg([...strokes.values()], { size: 512 });
+};
 
 const PICTURERS = {
 	pdp10: { paper: (entry, shot) => (entry.runs.boot === "tops10" ? tops10Paper(entry, shot) : itsPaper(entry, shot)) },
-	pdp7: { paper: pdp7Paper },
+	pdp7: { paper: pdp7Paper, 340: pdp7Screen },
 };
 
 const catalogText = (doc) =>
@@ -253,12 +325,13 @@ for (const rel of CATALOGS) {
 			continue;
 		}
 		try {
-			const lines = await make(entry, raw.shot);
+			// Paper comes back as lines; a screen as its SVG.
+			const got = await make(entry, raw.shot);
 			if (dry) {
-				console.log(`== ${raw.id}\n${lines.slice(-Number(raw.shot.rows ?? 36)).join("\n")}`);
+				console.log(`== ${raw.id}\n${typeof got === "string" ? `${(got.match(/<(line|circle) /g) ?? []).length} strokes` : got.slice(-Number(raw.shot.rows ?? 36)).join("\n")}`);
 				continue;
 			}
-			const svg = paperSvg(lines, { cols: raw.shot.cols, rows: raw.shot.rows });
+			const svg = typeof got === "string" ? got : paperSvg(got, { cols: raw.shot.cols, rows: raw.shot.rows });
 			mkdirSync(SHOTS, { recursive: true });
 			writeFileSync(join(SHOTS, `${raw.id}.svg`), svg);
 			const url = `/pictures/shots/${raw.id}.svg?${createHash("sha1").update(svg).digest("hex").slice(0, 8)}`;

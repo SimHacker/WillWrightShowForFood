@@ -5,7 +5,7 @@
 # each other: Forth and its turtle, the light pen, the Ultimate Machine the pen switches off, the
 # hand tracker, the hand that switches it off, then the Turing machines.
 defaults:
-  picture: /pictures/pdp7-panel.jpg  # the PDP-7's nameplate and lights, until an entry has a picture of its own
+  picture: /pictures/pdp7-panel.jpg # the PDP-7's nameplate and lights, until an entry has a picture of its own
   tags: { machine: pdp7 }
   runs: { machine: pdp7 }
   inputs:
@@ -17,23 +17,39 @@ entries:
     title: PDP-7 PIXIE / SYMELEC
     path: applications/pixie-symelec
     description: "Heinz Lemke's circuit editor of 1972 for the PDP-7 and its 340 display, from the listing."
+    picture: /pictures/shots/symelec.svg?d9abb04a
     tags: { year: 1972, by: heinz-lemke }
     runs: { program: symelec }
+    shot:
+      from: 340
+      steps:
+        - demo: true
     was: [symelec]
   - id: lp370
     title: PDP-7 Light Pen Test
     path: diagnostics/light-pen-test
     order: 1
     description: "Type 370 light pen test for the PDP-7's 340 display, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
+    picture: /pictures/shots/lp370.svg?a6eaf633
     tags: { year: 1964, by: c-stein, publisher: dec }
     runs: { program: lp370 }
+    shot:
+      from: 340
+      steps:
+        - demo: true
     was: [lp370, devices/light-pen-test]
   - id: duel
     title: PDP-7 DUEL
     path: games/duel
     description: "Spacewar for two on a PDP-7, DECUS 7-40, from paper tape via the RIM loader. A control is active with its switch down."
+    picture: /pictures/shots/duel.svg?2ea6e1f1
     tags: { year: 1968, publisher: decus }
     runs: { program: duel }
+    shot:
+      from: 340
+      steps:
+        - switches: 0o60023 # left ship forward and fire; right ship forward, fire and turn left
+        - run: 1.5
     was: [duel]
   - id: hilo
     title: PDP-7 HILO
