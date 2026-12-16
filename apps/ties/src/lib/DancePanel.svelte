@@ -5,6 +5,7 @@
 	 * play/stop again, the volume, style, Eno tracks, tempo and listened words, `extra` (the
 	 * Apple's Prompts switch), and the music seed: the machine's switches, jiggled, copied as a
 	 * line for a cartridge's definition or as a link, pasted back, and kept as named favorites.
+	 * `speech` names the machine's own speech switch on the same toolbar, drawn right after DANCE.
 	 */
 	import Outline from './Outline.svelte';
 	import Pinnable from './Pinnable.svelte';
@@ -23,8 +24,8 @@
 	 * favorites.
 	 * @typedef {{ machine: string, text: () => string, digits: () => string, paste: (text: string) => boolean, where: string }} Seed
 	 */
-	/** @type {{ id: string, title?: string, dance: import('./bus-dance.svelte.js').BusDance, chip?: boolean, listen?: boolean, twist?: boolean, jiggle?: () => void, seed?: Seed, extra?: import('svelte').Snippet, move?: (id: string, to: string | number) => void, opened?: boolean }} */
-	let { id, title = 'Dance', dance, chip = false, listen = false, twist = false, jiggle, seed, extra, move, opened = false } = $props();
+	/** @type {{ id: string, title?: string, dance: import('./bus-dance.svelte.js').BusDance, chip?: boolean, listen?: boolean, twist?: boolean, jiggle?: () => void, seed?: Seed, extra?: import('svelte').Snippet, move?: (id: string, to: string | number) => void, opened?: boolean, speech?: string }} */
+	let { id, title = 'Dance', dance, chip = false, listen = false, twist = false, jiggle, seed, extra, move, opened = false, speech } = $props();
 
 	const rates = TEMPOS.map((bpm) => ({ label: String(bpm), title: `${bpm} beats a minute, sixteenths ${Math.round(15000 / bpm)} ms apart` }));
 	const tempoIndex = $derived(Math.max(0, TEMPOS.indexOf(dance.bpm)));
@@ -54,6 +55,10 @@
 				bar.offer('music-history', 'Music history', stepper, 'control', inSeed)
 			);
 		return () => off.forEach((f) => f());
+	});
+	// The speech switch rides with DANCE, so it is not in the toolbar a second time on its own.
+	$effect(() => {
+		if (speech && bar.has(speech)) bar.unpin(speech);
 	});
 
 	const favorites = $derived(seed ? seedFavorites(seed.machine) : null);
@@ -173,7 +178,7 @@
 		title={dance.on ? 'Stop the bus dance' : "Play the bus dance: hear the machine work, each part its own instrument"}
 		onpointerdown={(e) => e.preventDefault()}
 		onclick={() => dance.toggle()}>{dance.on ? '⏹️' : '▶️'} DANCE 💃</button
-	>
+	>{#if speech}{@render bar.controls.get(speech)?.render(compact)}{/if}
 {/snippet}
 
 {#snippet actions()}

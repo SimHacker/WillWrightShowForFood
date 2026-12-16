@@ -42,8 +42,8 @@ export const STYLES = [
 	}
 ];
 
-/** Whether the dance is on, for every machine and page; on until someone turns it off. */
-const ON = 'dance-on';
+/** Whether the dance is on, for every machine and page; off until someone turns it on. */
+const ON = 'music-on';
 /** @param {string} key */
 const kept = (key) => {
 	try {
@@ -145,7 +145,7 @@ export class BusDance {
 		this.#engine = engine;
 		this.#key = `dance-${key}`;
 		const asked = urlMusic();
-		const on = asked ?? kept(ON) !== false;
+		const on = asked ?? kept(ON) === true;
 		const was = kept(this.#key);
 		if (STYLES.some((s) => s.id === was?.style)) this.style = this.#dance.style = was.style;
 		if (TEMPOS.includes(was?.bpm)) this.#bpm = was.bpm;
@@ -175,10 +175,9 @@ export class BusDance {
 		window.addEventListener('keydown', go, true);
 	}
 
-	/** The choices a person makes are kept: on or off for every machine, style, tempo and loops for each engine's. */
+	/** The choices a person makes are kept: style, tempo and loops for each engine's; on or off, by toggle, for every machine. */
 	#save() {
 		try {
-			globalThis.localStorage?.setItem(ON, JSON.stringify(this.on));
 			globalThis.localStorage?.setItem(this.#key, JSON.stringify({ style: this.style, bpm: this.#bpm, loops: this.loops, volume: this.#volume, muted: this.#muted, engine: this.#engineLevel }));
 		} catch {
 			/* Storage full or forbidden: the dance just forgets. */
@@ -199,7 +198,11 @@ export class BusDance {
 			this.player.start();
 			this.player.engine(this.#engine);
 		} else this.player.stop();
-		this.#save();
+		try {
+			globalThis.localStorage?.setItem(ON, JSON.stringify(this.on));
+		} catch {
+			/* Storage full or forbidden: off again next time. */
+		}
 	}
 
 	/** @param {Style} style */

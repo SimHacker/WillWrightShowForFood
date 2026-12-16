@@ -21,7 +21,7 @@ a closed node has not drawn them. The labels say nothing of what sets them off.
 | PDP-10 | Lars Brinkhoff's PDP-10 playlist | dying in MUD, or MUD ending, on TOPS-10 | `Pdp10Machine.svelte` |
 | ITS | Computerphile's PiDP10, from 6:17, where Spacewar is stopped with Control-Z and its number of suns changed in DDT while it runs ("the command line of ITS is the debugger"), then on through Lars's PDP-10 playlist | the console going back to DDT from Zork, by quit, SAVE or Control-Z | `Pdp10Machine.svelte`, from the job table |
 | Billion Cycle Monkey | Aldo Nova, "Monkey On Your Back" | the KA10 running 1,000,000,000 instructions after the boot's typing is done | `Pdp10Machine.svelte`, from the stats |
-| Code Monkey | Jonathan Coulton, "Code Monkey" | a program to program with starting: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10; on the Apple, pressing a start of an app that is a language (Forth, both Logos, Pascal) | `Pdp10Machine.svelte`, from the job tables; `AppleApp.svelte`, from `tags.language` in APPS.yml |
+| Code Monkey | Jonathan Coulton, "Code Monkey" | ten minutes in a program to program with: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10; on the Apple, ten minutes after pressing a start of an app that is a language (Forth, both Logos, Pascal) | `Pdp10Machine.svelte`, from the job tables; `AppleApp.svelte`, from `tags.language` in APPS.yml |
 
 **The cycle monkey** counts instructions, since the simulator keeps no count of clock cycles,
 and counts from when the boot's typing is done, since Zoom flies the boot through a hundred
@@ -35,11 +35,12 @@ to come up and idles at 0.3 million a simulated second; TOPS-10 starts in 8 mill
 million a second in MUD.) Aldo Nova's video is number 38 of Lars's PDP-10 playlist: a hacker at a
 terminal is zapped by the machine and beamed, in dots, into its room of tapes and disk drives.
 
-**Code Monkey** hatches when a coding program starts with none running before it, so a session in
-MIDAS pops it once, and starting one again after leaving pops it again. The names are `CODING`
-in `Pdp10Machine.svelte`, matched against ITS's job names and TOPS-10's program names. On the
-Apple it is a press, a start button or the first click on the screen, not the start the page does
-by itself on opening, so the language is not covered up before anyone has typed in it.
+**Code Monkey** hatches after ten minutes of programming (`CODE_MONKEY_MS`), not when it starts:
+a coding program has been running all that time, counted from when the page finished starting the
+machine, so a snapshot that resumes in MacLisp or MACSYMA does not cover it up on arrival. Leaving
+the program stops the count. The names are `CODING` in `Pdp10Machine.svelte`, matched against
+ITS's job names and TOPS-10's program names. On the Apple the count starts with a press, a start
+button or the first click on the screen, not the start the page does by itself on opening.
 
 ## The hunt (plan, not built)
 

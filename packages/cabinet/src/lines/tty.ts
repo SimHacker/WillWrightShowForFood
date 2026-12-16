@@ -288,10 +288,7 @@ export class Pdp10Tty extends Tty {
 					{ key: "Ctrl-U", ch: CTRL("U"), does: "erase the line being typed" },
 					{ key: "Ctrl-Z", ch: CTRL("Z"), does: "end of file" },
 				],
-				examples: [
-					{ text: "systat", does: "the jobs and who is logged in" },
-					{ text: "dir", does: "the files in your area" },
-				],
+				examples: [],
 			};
 		if (this.system === "tape") return { controls: [], examples: [] };
 		return {
@@ -301,7 +298,7 @@ export class Pdp10Tty extends Tty {
 				{ key: "Ctrl-G", ch: CTRL("G"), does: "quit what Lisp or MACSYMA is doing" },
 				{ key: "Ctrl-S", ch: CTRL("S"), does: "stop the typeout" },
 			],
-			examples: [{ text: ":listf", does: "the files in your directory" }],
+			examples: [],
 		};
 	}
 	override prompt(): Prompt | null {

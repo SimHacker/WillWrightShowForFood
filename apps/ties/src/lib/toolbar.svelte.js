@@ -29,8 +29,8 @@ import { seekHome } from './outline-reveal.svelte.js';
 
 /** The toolbar a new player gets, by machine: the machine, time, then what reaches it, the music; and how fast. */
 const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>} */ ({
-	apple: { left: ['reboot', 'reset', 'pause', 'step', 'speed', 'mute', 'angel-speak', 'caps', 'joystick', 'dance-play', 'jiggle'], right: ['readout'] },
-	pdp10: { left: ['restart', 'speed', 'tty-view', 'baud', 'tty-speak', 'altmode', 'ctrl-z', 'ctrl-g', 'copy-paper', 'dance-play', 'jiggle'], right: ['readout'] },
+	apple: { left: ['reboot', 'reset', 'pause', 'step', 'speed', 'mute', 'caps', 'joystick', 'dance-play', 'jiggle'], right: ['readout'] },
+	pdp10: { left: ['restart', 'speed', 'tty-view', 'baud', 'altmode', 'ctrl-z', 'ctrl-g', 'copy-paper', 'dance-play', 'jiggle'], right: ['readout'] },
 	pdp7: { left: ['dance-play', 'jiggle'], right: [] },
 	sparc: { left: ['pointer-lock', 'lock-on-click', 'fullscreen', 'speed', 'sun-keys'], right: ['readout'] }
 });

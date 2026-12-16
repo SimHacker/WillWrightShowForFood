@@ -349,6 +349,7 @@
 			jiggle={apple.panel ? () => apple.flip(Math.floor(Math.random() * 120)) : undefined}
 			seed={apple.panel ? panelSeed : undefined}
 			extra={apple.panel ? promptsHome : undefined}
+			speech="angel-speak"
 		/>
 	{/if}
 {/snippet}

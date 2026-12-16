@@ -27,6 +27,9 @@ export const EGGS = [
 const KEY = 'easter-eggs';
 
 /** What an egg's box does, here and on its video. */
+/** How long a language or a program to program with is in use before Code Monkey comes. */
+export const CODE_MONKEY_MS = 10 * 60 * 1000;
+
 export const EGG_TIP = 'Ticked, this video pops up by itself whenever its moment comes. Unticked, it stays quiet.';
 
 const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);

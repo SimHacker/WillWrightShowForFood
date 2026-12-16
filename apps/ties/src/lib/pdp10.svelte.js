@@ -275,7 +275,7 @@ class Pdp10 {
 		// in as GUEST, so another login boots and logs in as that name instead.
 		const snapshot = runs.snapshot && login.toLowerCase() === 'guest' ? new URL(`/packs/${boot === 'tops10' ? 'tops10' : 'its'}/${runs.snapshot}`, location.href).href : '';
 		const program = programFor(String(runs.program ?? 'ddt'));
-		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, !!program?.speak);
+		this.voice.use(`pdp10-speak-${program?.id ?? (boot === 'tape' ? 'tape' : 'ddt')}`, false);
 		this.#programBaud = program && !keptBaudChoice() ? (program.baud ?? FIRST_BAUD) : 0;
 		this.#song = program?.song === 'mud' ? new MudSong(this.dance) : null;
 		const started = (program?.start ?? []).map((s, i) => ({ ...s, ...(i === 0 ? { phase: `Starting ${program?.title}` } : {}) }));

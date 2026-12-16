@@ -87,13 +87,13 @@
 
 	/** The machine this page has started; another one needs a fresh page. */
 	/** @type {string | undefined} */
-	let running = $state();
+	let runningNow = $state();
 
 	/** The entry's machine adapter, imported once; this page is that machine's from then on. */
 	/** @param {NonNullable<ReturnType<typeof machineFor>>} m */
 	const start = (m) =>
 		m.adapter().then((mod) => {
-			running = m.name;
+			runningNow = m.name;
 			return mod;
 		});
 
@@ -231,6 +231,8 @@
 	/** @param {Entry | undefined} target */
 	const reloads = (target) => {
 		const other = /** @type {string | undefined} */ (target?.runs?.machine);
+		// While its code is still loading, the page is already the entry's machine's.
+		const running = runningNow ?? machine?.name;
 		if (running === undefined || other === undefined) return false;
 		const m = machineFor(other);
 		return other !== running ? m?.fresh === true : m?.reboot === true && target !== entry;

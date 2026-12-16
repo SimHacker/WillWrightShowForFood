@@ -928,7 +928,7 @@ second at a time (`HIBER`) to move the monsters. After two Control-Cs it is `^C`
 The ITS easter egg watches the console's tree. Once it has been typed to Zork, the next time it is
 typed to HACTRN (DDT), after a quit or a Control-Z, Lars Brinkhoff's overview of ITS pops up. It
 does not pop again while it is playing, and it does not pop again until Zork has been entered again.
-The same tables start Code Monkey when MIDAS, TECO, MACRO or another coding program starts
+The same tables start Code Monkey after ten minutes in MIDAS, TECO, MACRO or another coding program
 ([EASTER-EGGS.md](EASTER-EGGS.md)).
 
 ### Terminals, next

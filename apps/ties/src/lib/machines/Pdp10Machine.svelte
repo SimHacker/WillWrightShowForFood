@@ -34,7 +34,7 @@
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
 	import { askedSnapshot, cartridgeOf, snapshotAsked } from '../snapshot-shelf.js';
 	import KorzDump from '../KorzDump.svelte';
-	import { eggs } from '../easter-eggs.svelte.js';
+	import { CODE_MONKEY_MS, eggs } from '../easter-eggs.svelte.js';
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
 	import MudArrival from '../MudArrival.svelte';
@@ -211,14 +211,17 @@
 
 	/** Programs to write programs with: ITS's job names and TOPS-10's program names. */
 	const CODING = new Set(['MIDAS', 'FAIL', 'STINK', 'PALX', 'LISP', 'COMPLR', 'MUDDLE', 'MDL', 'TECO', 'EMACS', 'MACRO', 'COMPIL', 'FORTRA', 'F40', 'LINK', 'LOADER', 'SOS', 'BASIC', 'ALGOL', 'COBOL', 'BLISS', 'CREF']);
-	/** A coding program was running at the last look: the next one to start, after none, hatches it. */
-	let coding = false;
+	/** A coding program running, counted from when the page has finished starting the machine. @type {ReturnType<typeof setTimeout> | undefined} */
+	let codeTimer;
 	$effect(() => {
 		const names = system === 'tops10' ? (pdp10.jobs10 ?? []).map((j) => j.program) : (pdp10.jobs?.jobs ?? []).flatMap((j) => [j.jname, j.xjname]);
-		const now = names.some((n) => CODING.has(n));
-		if (now && !coding) eggs.hatch('code');
-		coding = now;
+		const now = !pdp10.phase && names.some((n) => CODING.has(n));
+		if (!now) {
+			clearTimeout(codeTimer);
+			codeTimer = undefined;
+		} else codeTimer ??= setTimeout(() => eggs.hatch('code'), CODE_MONKEY_MS);
 	});
+	$effect(() => () => clearTimeout(codeTimer));
 
 	/** @param {{ name: string, sex: string, password: string }} a */
 	function enter(a) {
@@ -943,7 +946,7 @@
 		hint="The console: paper, a glass screen or a display, how fast it prints, speaking, the bell"
 		summary="{VIEWS.find((v) => v.id === pdp10.view)?.label} · {BAUDS.find((b) => b.baud === pdp10.baud)?.label}{pdp10.voice.speak ? ' · speaking' : ''}"
 	>
-		<div class="row"><Pinnable {bar} id="tty-view" /><Pinnable {bar} id="baud" /><Pinnable {bar} id="tty-speak" /><Pinnable {bar} id="tty-hush" /><Pinnable {bar} id="tty-bell" /></div>
+		<div class="row"><Pinnable {bar} id="tty-view" /><Pinnable {bar} id="baud" />{@render speakToggle(false)}<Pinnable {bar} id="tty-hush" /><Pinnable {bar} id="tty-bell" /></div>
 		<p class="note">
 			<label title="ITS's system job types LOGIN, GUNNER, DRAGON, the time and the like on its console. Off, the page sets SYSCN to -1 once ITS is up, and the system job's log goes to the null device."
 				><input type="checkbox" checked={pdp10.systemLog} onchange={(e) => pdp10.setSystemLog(e.currentTarget.checked)} /> System log on the console</label
@@ -981,7 +984,7 @@
 {/snippet}
 
 {#snippet danceNode()}
-	<DancePanel id="pdp10" move={moveNode} dance={pdp10.dance} twist {jiggle} {seed} />
+	<DancePanel id="pdp10" move={moveNode} dance={pdp10.dance} twist {jiggle} {seed} speech="tty-speak" />
 {/snippet}
 
 {#snippet disksNode()}

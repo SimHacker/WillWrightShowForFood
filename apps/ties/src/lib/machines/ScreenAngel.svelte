@@ -31,7 +31,7 @@
 	let { path, move, moves = $bindable(null), controls, guide } = $props();
 
 	const ON = 'screen-angel';
-	const SPEAK = 'screen-angel-speak';
+	const SPEAK = 'screen-angel-speech';
 	const REQUESTS = 'screen-angel-requests';
 	/** The requests under the field: open unless closed last time. */
 	let requestsOpen = $state(globalThis.localStorage?.getItem(REQUESTS) !== 'closed');
@@ -41,7 +41,7 @@
 	const LOCKED = 'Keys go to the field below the screen. Turn the screen angel off to type here.';
 
 	let on = $state(true);
-	let speaking = $state(true);
+	let speaking = $state(false);
 	/** @type {StateSpec | null} */
 	let state = $state(null);
 	let answered = $state(false);
@@ -298,7 +298,7 @@
 
 	onMount(() => {
 		on = localStorage.getItem(ON) !== 'off';
-		speaking = localStorage.getItem(SPEAK) !== 'off';
+		speaking = localStorage.getItem(SPEAK) === 'on';
 		let gone = false;
 		loadAngel(path).then(
 			(a) => {
@@ -364,7 +364,7 @@
 <section class="angel" aria-label="Screen angel">
 	<div class="bar">
 		<Pinnable {bar} id="angel-on" />
-		<Pinnable {bar} id="angel-speak" />
+		{@render speakToggle(false)}
 		<Pinnable {bar} id="angel-hush" />
 		{#if on && speaking}<VoicePicker /><VoiceTone />{/if}
 		{#if on && state}<span class="where" title="The screen angel's state, and Apple time spent in it">{state.id} · {Math.floor(held / 60)}:{String(Math.floor(held % 60)).padStart(2, '0')}</span>{/if}

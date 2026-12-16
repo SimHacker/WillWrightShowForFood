@@ -82,8 +82,9 @@
 	// `onprogram`, when given, owns the program menu: a pick is passed to it (the catalog page
 	// navigates to that program's entry), and the applet switches when `spec.program` changes.
 	let { spec, embedded = false, onprogram = undefined } = $props();
-	/** The page's toolbar, for now only what is pinned from About. */
+	/** The page's toolbar: what is pinned from About, the dance, and reading aloud beside it. */
 	const aboutBar = toolbar('pdp7');
+	$effect(() => aboutBar.offer('tty-speak', 'Speak', ttySpeakChip, 'control', ['pdp7-tty']));
 	/** The outline's top-level nodes, first to last; a person can drag them into another order, kept here. */
 	const ORDER = ['pdp7-viewer', 'pdp7-dance', 'pdp7-play', 'pdp7-prog', 'pdp7-tty', 'pdp7-regs', 'pdp7-mem', 'pdp7-rings', 'pdp7-debug', 'pdp7-snaps', 'pdp7-config', 'pdp7-about'];
 	const outline = new OutlineOrder('pdp7-outline-order', ORDER);
@@ -3620,6 +3621,20 @@
 		</div>
 	</div>
 {/snippet}
+{#snippet ttySpeakChip(compact = false)}
+	{#if globalThis.speechSynthesis}
+		<button
+			type="button"
+			class="chip"
+			class:on={ttySpeak}
+			aria-pressed={ttySpeak}
+			aria-label="Read what the machine prints aloud"
+			title="Read what the machine prints aloud, for when no screen reader is on"
+			onpointerdown={(e) => e.preventDefault()}
+			onclick={() => setSpeak(!ttySpeak)}>{ttySpeak ? '🗣' : '🤐'}{compact ? '' : ' SPEECH'}</button
+		>
+	{/if}
+{/snippet}
 {#snippet edgeGrip(edge)}
 	<div
 		class="edge {edge}"
@@ -3939,7 +3954,7 @@
 						aria-pressed={dance.on}
 						title="{dance.on ? 'Stop' : 'Play'} the bus dance: hear the PDP-7, the 340 and the Forth device work, each its own instrument, over a saucer hum that rises with the speed. Its controls are under VM Radio."
 						onclick={() => dance.toggle()}><span aria-hidden="true">{dance.on ? '⏹️' : '▶️'}</span> DANCE <span aria-hidden="true">💃</span></button
-					>
+					>{@render ttySpeakChip(true)}
 				{/if}
 				<span class="reset-pull">
 					{#if resetPull >= 0}
@@ -3996,6 +4011,7 @@
 					twist
 					jiggle={status === 'live' ? jiggle : undefined}
 					seed={status === 'live' ? switchesSeed : undefined}
+					speech="tty-speak"
 				/>
 			</div>
 		{/snippet}
@@ -4146,18 +4162,7 @@
 									onclick={toggleVoice}>🎤</button
 								>
 							{/if}
-							{#if globalThis.speechSynthesis}
-								<button
-									type="button"
-									class="chip"
-									class:on={ttySpeak}
-									aria-pressed={ttySpeak}
-									aria-label="Read what the machine prints aloud"
-									title="Read what the machine prints aloud, for when no screen reader is on"
-									onpointerdown={(e) => e.preventDefault()}
-									onclick={() => setSpeak(!ttySpeak)}>🔊</button
-								>
-							{/if}
+							{@render ttySpeakChip(true)}
 							<button
 								type="button"
 								class="chip"

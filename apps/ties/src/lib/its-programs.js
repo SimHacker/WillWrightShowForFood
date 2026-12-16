@@ -32,12 +32,10 @@ import { VIDEOS } from './game-about.js';
  * `says`: short words said in full when the line you typed is read aloud (tty-voice.svelte.js `sayLine`).
  * `home`: before `start`, the boot makes the login's directory and the `_MSGS_` file in it, which
  * is what Zork's SAVE needs (ITS's doc/games.md); without them a guest's save fails.
- * `speak`: read aloud until the person turns it off, as a text adventure is; without it, silent
- * until they turn it on. Each program's choice is kept apart (pdp10.svelte.js).
  * @typedef {{ id: string, when: string, say: string }} ItsAsk
  * `caps`: the program knows only capitals (ITS Adventure does), so the keyboard, a paste, the
  * compass and the word buttons all type in upper case, as on an upper-case-only terminal.
- * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, speak?: boolean, caps?: boolean }} ItsProgram
+ * @typedef {{ id: string, title: string, about: string, start: ItsStep[], quit: ItsLine, lines: ItsLine[], words?: ItsWords[], compass?: boolean, see?: ItsSee[], asks?: ItsAsk[], play?: string, says?: Record<string, string>, baud?: number, styles?: import('@wwsff/cabinet/dance').Style[], song?: 'mud', system?: 'tops10', clock?: boolean, home?: boolean, caps?: boolean }} ItsProgram
  */
 
 /** The compass rose's directions, as Zork takes them, in the rose's reading order, with LOOK in the middle. */
@@ -186,7 +184,6 @@ export const PROGRAMS = [
 		lines: [],
 		compass: true,
 		home: true,
-		speak: true,
 		// A story told at a glass terminal's 960 characters a second, unless the person has picked a rate.
 		baud: 9600,
 		says: { ...DIRECTIONS, i: 'inventory', l: 'look' },
@@ -271,7 +268,6 @@ export const PROGRAMS = [
 		compass: true,
 		// Adventure knows only capitals: everything typed into it goes in upper case.
 		caps: true,
-		speak: true,
 		// A story told at a glass terminal's speed, unless the person has picked a rate.
 		baud: 9600,
 		says: { ...DIRECTIONS },
@@ -336,7 +332,6 @@ export const PROGRAMS = [
 		],
 		compass: true,
 		baud: 9600,
-		speak: true,
 		styles: ['minor', 'dorian', 'phrygian', 'lydian', 'wholetone', 'bp'],
 		song: 'mud',
 		// MUDLIB.BCL's own words: checkname, get.sex and the password questions; then the monitor's.
