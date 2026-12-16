@@ -54,7 +54,7 @@ SIMH and checked against it. It runs in a web page. Today it runs:
   [ultimate-hand.fs](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/tapes/pdp7forth/ultimate-hand.fs) is the top-level Forth file that ties it together: the Ultimate
   Machine, the DataHand, a 3D turtle and the Type 340.
 
-[Everything in the cabinet](https://hyperties.org/machine/) ·
+[Everything in the Machine Room](https://hyperties.org/machine/) ·
 [source](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet)
 
 Every word in core maps to its source line and to the scanned page of the listing it came from,
@@ -120,10 +120,10 @@ That raises questions I'd like your view on, collected as notes:
 
 ## Why I think you'd find it interesting
 
-You and the Archive made click-to-play emulation normal at library scale, and the cabinet's design
+You and the Archive made click-to-play emulation normal at library scale, and the Machine Room's design
 notes adopt your lessons about save-state portability as rules
 ([WEB-BENCH.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/WEB-BENCH.md)).
-The cabinet covers machines that MAME doesn't, including the 340's vector display (you noted in
+The Machine Room covers machines that MAME doesn't, including the 340's vector display (you noted in
 2014 that vector games were among the hard cases for the Internet Arcade). It keeps the software
 and its documents together, which I hope fits the Archive's "Access Drives Preservation."
 
@@ -134,7 +134,7 @@ By this October the library's embedded copies had become unreachable, and for no
 copies are on YouTube: [B&W](https://youtu.be/j9R63T2xGCA) · [color](https://youtu.be/lCrl5QmQ9aA).
 
 I wrote an [open letter to computer museums, libraries, archives and retro computing enthusiasts](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/FOR-MUSEUMS.md)
-about what the cabinet offers them and what would help. It was written with people like you and
+about what the Machine Room offers them and what would help. It was written with people like you and
 David in mind.
 
 ## Adventures and MUDs
@@ -181,8 +181,8 @@ care I think Zork's source deserves too. Snorax's
 
 ## Things I'd like to talk about
 
-1. Whether cabinet tapes, listings, disk images and snapshots would make sense as Archive items,
-   with the cabinet running them the way the Emularity runs MAME and DOSBox, and what the Archive
+1. Whether the Machine Room's tapes, listings, disk images and snapshots would make sense as Archive items,
+   with the Machine Room running them the way the Emularity runs MAME and DOSBox, and what the Archive
    needs from an emulator to run it there
    ([notes](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/jason-scott/talk-archive.md)).
    Rights come with that: what can be published, by whom, and how the Archive handles software
@@ -231,7 +231,7 @@ are up to.
   where he vouches for the Archive's PDP-1 Spacewar from having played its cousins on the
   Cambridge PDP-7 and 340, and describes your crowdsourced QA
 
-**The cabinet**
+**The Machine Room**
 
 - [README](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/README.md) ·
   [manifesto](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/MANIFESTO.md) ·

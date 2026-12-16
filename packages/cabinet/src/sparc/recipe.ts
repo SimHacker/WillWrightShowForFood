@@ -46,6 +46,12 @@ export interface RecipeSpec extends ProgramSpec {
 	 * (bin/fetch in the guest): a change tried in a resumed snapshot, without making a disk.
 	 */
 	serve?: string;
+	/**
+	 * Which of Titan's ports answer; all do unless set false. `simcity: false` leaves 7777 closed,
+	 * for a recipe that saves a running SimCity: one saved after it has called carries that call
+	 * into every resume, where nobody is on the other end, and never calls the page's Titan.
+	 */
+	titan?: { simcity?: boolean };
 }
 
 export const parseRecipe = (text: string): RecipeSpec => parseProgram<RecipeSpec>(text);

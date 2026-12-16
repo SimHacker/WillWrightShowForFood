@@ -133,7 +133,7 @@ function buildMachine() {
 	// and the port the machine's SimCitys dial, 7777: the recipe's simcity port and the link's cities.
 	const titan = new TitanConsole(net.tcp, undefined, titanFiles);
 	const simcities = new SimCityPort();
-	net.tcp.listen(7777, (c) => simcities.take(c));
+	if (spec.titan?.simcity !== false) net.tcp.listen(7777, (c) => simcities.take(c));
 	// Files the guest puts by TFTP or HTTP, noted in Titan's text; and Titan's web on 80.
 	net.received = (name, bytes) => titan.note(`received ${name} ${bytes.length} bytes`);
 	const web = new TitanWeb(net);

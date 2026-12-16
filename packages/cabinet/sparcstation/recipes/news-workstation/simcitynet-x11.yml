@@ -3,6 +3,9 @@ about: >
   SimCityNet for X11 under OpenWindows 3 with olwm, started on the display a while after the
   window system.
 include: [lib.yml]
+# Saved before SimCity has called Titan: it retries every 5 seconds, so the resumed SimCity calls
+# the page's Titan, and the page can send it players to add.
+titan: { simcity: false }
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
   - later: { delay: 200, command: "cd /home/SimCity-X11; ./SimCity > /tmp/sim.log 2>&1" }

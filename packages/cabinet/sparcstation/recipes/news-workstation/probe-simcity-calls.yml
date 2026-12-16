@@ -1,0 +1,12 @@
+recipe: probe-simcity-calls
+about: >
+  The SimCity in the play snapshot calls Titan by itself once resumed, as it must on the page:
+  the page sends players to add only on that call. A snapshot saved after SimCity had called
+  carries a connection with nobody on the other end, and SimCity never calls again (16 December
+  2026; simcitynet-x11.yml now saves it with Titan's 7777 closed).
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+steps:
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 60 }
+  - serial: { text: "c sim Version\n", port: simcity }
+  - wait: { console: "c. ok", port: simcity, within: 60 }

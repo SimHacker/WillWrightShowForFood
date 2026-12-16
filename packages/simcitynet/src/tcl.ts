@@ -258,6 +258,9 @@ export class SimCityTcl {
 				for (const fn of [...this.events]) fn(kind, text);
 				return;
 			}
+			case "k":
+				// SimCity's keep-alive: it is there only to be reset on a connection nobody holds.
+				return;
 			default:
 				this.trafficOut.hear(`< ${line}\n`);
 		}

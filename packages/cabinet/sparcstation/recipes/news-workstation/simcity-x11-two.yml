@@ -5,6 +5,8 @@ about: >
   from its SimCity menu, Add Player..., on unix:0.1, the other screen. Both players at the
   Chooser.
 include: [lib.yml]
+# Saved before SimCity has called Titan, so the resumed SimCity calls the page's (simcitynet-x11.yml).
+titan: { simcity: false }
 machine: { desktop: [2, 3] }
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:

@@ -438,6 +438,8 @@ proc InitHeadMenus {win} {
 # never waits; one file reads and its dup writes. Each line says what it
 # is:
 #
+#   k alive               (from SimCity) every 30 s, so a dead connection
+#                         is found and dialed again (SCNAlive)
 #   join DISPLAY          a player to add
 #   name DISPLAY NAME     a player's name
 #   c- TEXT               part of a long line typed on the console
@@ -487,6 +489,19 @@ proc SCNDial {{host 192.168.60.1} {port 7777}} {
 }
 
 
+# A line every 30 seconds while connected. A snapshot saved with the
+# connection up resumes with nobody on the other end and nothing to say;
+# this line gets a reset from the Titan there, the read ends, and SimCity
+# dials again.
+proc SCNAlive {} {
+  global SCNNet
+  if {[info exists SCNNet]} {
+    catch {SCNSend k alive}
+  }
+  after 30000 SCNAlive
+}
+
+
 # A string's first word, and the rest after one space, as a list of two.
 proc SCNWord {s} {
   set sp [string first " " $s]
@@ -504,7 +519,7 @@ proc SCNHear {mode f} {
     if {[info exists SCNNet] && ("$SCNNet" == "$f")} {
       catch {close $SCNPort}
       unset SCNNet SCNPort
-      after 5000 SCNDial $SCNHost
+      eval after 5000 SCNDial $SCNHost
     }
     return
   }
@@ -898,6 +913,7 @@ if {"$HeadWindows" != ""} {
 if {![info exists SCNListening]} {
   set SCNListening 1
   after 3000 SCNJoins
+  after 30000 SCNAlive
 }
 # A SimCity starting dials once it has started: UIStartSimCity makes a new
 # city, which would replace one the page loaded before it.

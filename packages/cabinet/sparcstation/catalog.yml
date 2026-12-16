@@ -93,7 +93,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: systems/news-workstation/simcity-x11/join }
-    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?dcc3e422
+    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?47107b67
   - id: simcity-x11-two
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
     path: systems/news-workstation/simcity-x11/two-screens
@@ -105,7 +105,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join }
-    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?ab293b0f
+    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?4305797b
   - id: simcitynet-x11-guest
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11, Joining a Game
     path: systems/news-workstation/simcity-x11/join

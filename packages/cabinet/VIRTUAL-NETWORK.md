@@ -879,15 +879,25 @@ anyone. An entry evaluated with Escape says `Alice evaluates: ...`, and the play
 `hostname`. Tested on the live pair 14 December 2026: a line from each screen showed with its
 name on both.
 
-**Open (16 December 2026): SimCity after a resume never calls Titan.** Don's two tabs on the
-live site showed "No packets have crossed the switch yet" and `m0` with ARP 0, and SimCity's
-windows never came up on the joiner. On the live Play page, the outline's "SimCity's console"
-node (`sparc-simcity`) still said "waiting for SimCity" 136 s after the snapshot resumed. The
-page sends `name` and `join` only once SimCity has called (`simcityCalls`, `simcityHere()` in
-`SparcMachine.svelte`), so no join goes out. The likely cause is that `SCNDial`
-(`simcitynet.tcl`) finds `SCNNet` already set, from before the snapshot, and returns, leaving a
-connection that died with the snapshot. To check next: `SCNNet`'s state in the resumed SimCity,
-and whether a redial on resume (or a snapshot taken before the dial) brings the console up.
+**A snapshot must not hold SimCity's call (16 December 2026).** Don's two tabs on the live
+site joined the room over WebRTC (ICE connected, host to host, UDP), but showed "No packets
+have crossed the switch yet", `m0` with ARP 0, and no SimCity windows on the joiner. The
+outline's "SimCity's console" node said "waiting for SimCity" for good. The page sends `name`
+and `join` only once SimCity has called Titan's 7777 (`simcityCalls`, `simcityHere()` in
+`SparcMachine.svelte`), and it never called. `sparc-recipe.mjs` always answers 7777, so when
+`simcitynet-x11.yml` made the snapshot, SimCity had already called the recipe's Titan
+(`/tmp/sparc-recipe/simcitynet-x11/m0-simcity.txt`: `h x11 tumtum 282`), and every resume
+carried that connection, with nobody on the other end. `SCNNet` was set, so SimCity never
+dialed again and had nothing to say on the dead one.
+
+The fixes:
+- **The recipes.** A recipe can close the port with `titan: { simcity: false }`. The two
+  recipes that save a running SimCity (`simcitynet-x11.yml`, `simcity-x11-two.yml`) do: their
+  SimCity is refused and retries every 5 seconds, so once resumed it calls the page's Titan.
+  `probe-simcity-calls.yml` resumes the snapshot and waits for the call.
+- **`simcitynet.tcl`, at the next disk build.** `SCNAlive` sends `k alive` every 30 seconds, so
+  a dead connection gets a reset and SimCity dials again. The redial after a closed connection
+  spread `SCNHost`, the host and port, into one argument; that is fixed too.
 
 **What the console says.** Each tab logs to the browser console whenever another player
 changes: comes into the room, says who they are, renames, connects or loses its channel,
