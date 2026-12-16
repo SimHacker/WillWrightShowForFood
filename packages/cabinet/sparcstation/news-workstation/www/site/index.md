@@ -11,13 +11,17 @@ Every machine in a room is tumtum to itself. To the others it is `player0`, `pla
 
 - [Programs](programs.md): what runs here, from the root menu and from a shell.
 - [Where things are](places.md): the directories, and the two disks.
-- [The network](network.md): names, mail, remote shells, X displays, the web, and
-  SimCity with other players.
+- [The network](network.md): names, mail, remote shells, X displays, the web,
+  SimCity with other players, and Titan.
 
 ## Elsewhere on this server
 
 - [Don's home page](/~don/), in `/home/don/public_html`.
 - [The Apache 1.3 manual](/manual/).
+
+## Elsewhere on the network
+
+- [Titan](http://titan/), the cabinet's own web server, at the router's address.
 
 A page of your own goes in `public_html` in your home directory, and is `/~you/` here.
 

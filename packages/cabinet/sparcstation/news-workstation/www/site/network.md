@@ -51,3 +51,21 @@ with its windows on another's:
 
 Apache serves this site on port 80 to every machine in the room: `http://player1/` from
 here is the other player's home page, and `http://player1/~don/` their don's.
+
+## Titan
+
+The router, 192.168.60.1, is `titan` in `/etc/hosts`. It is the cabinet itself, the program
+running this machine in the browser, and it answers on the network as a host of its own.
+
+- [Titan's web](http://titan/): its own pages, with what it has seen on the network, its
+  connections, and its files.
+- SimCity calls Titan on port 7777, and the page runs the game through that connection.
+- Titan logs in here as root by `rsh` to put files on this machine and run things for the
+  page.
+
+Files go to Titan and back by TFTP. Titan keeps them, and lists them on its web page:
+
+    tftp titan
+    tftp> binary
+    tftp> put city.cty
+    tftp> get city.cty

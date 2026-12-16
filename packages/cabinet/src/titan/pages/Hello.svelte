@@ -10,6 +10,7 @@
 	written in TypeScript, running beside {stats.names.join(", ")} in the same browser tab or Node
 	process. It has been up {stats.up}.
 </p>
+<p>The machine's own site is <a href="http://{stats.names[0]}/">{stats.names[0]}</a>, served by its Apache.</p>
 
 <h2>The network</h2>
 <pre>{stats.network}</pre>
