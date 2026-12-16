@@ -178,6 +178,38 @@ In 2.17 for X11 it is all on the disk, in DUX's `sim.dux` and its Tcl:
 - The disk's `sim` is Tenox's patched binary that needs no key, and `sim.dux` is the original
   ([UPCYCLING.md](UPCYCLING.md)). A demonstration runs `sim.dux`.
 
+Don, 16 December 2026: run DUX's original binaries, not Tenox's. The machine that runs the
+simulator gets a key made for its id and put in place; the players' machines have other ids,
+so SimCity started on one of them runs in demo mode and melts, unless you run the key
+generator on the disk and install a key yourself. The point is to show how software was
+unlocked before e-commerce: the demo melts your city, the Get Key window gives DUX's 800
+number, you call, read them your host id, pay by credit card over the phone, and type in the
+key they read back. Only node locked keys: Elan's network license manager (`SimCity_elmd`,
+`elmadmin`, floating licenses) stays on the disk as it came and is not used.
+
+What the disks hold:
+
+- **Two key schemes, maybe three.** The HyperLook Edition (1992) reads node keys from
+  `/home/SimCity/Resources/Passwords`, ten characters a line, each after a `# Key for host
+  NAME id HEX on DATE.` comment, which `GetKey` appends. 2.17 for X11 (1994) appends to
+  `res/passwrds` (its `instkey`, type 0) and looks in `res/keys/` too. A file holds keys for
+  any number of hosts; Don: it takes the best one that works (Multi Player over Single Player in
+  2.17; to be seen in the code). `SimCityKeyGen/keygen.c` (type, host, name and email hashed
+  to ten of `ABCEFHJKMNPRTUVWXY34789`) is for the later Unix SimCity; that alphabet is in
+  neither binary.
+- **2.17's `sim.dux` kept its symbols**: `_UpdateLicense`, `_GotLicense`, `_Passwords`,
+  `_SimCmdHostID`, `_HandleInstallKey`, `_DemoMode`, `_DoEndOfDemo`, `_DoMeltdown`, with Elan's
+  client library linked in (`elm_hostcode`, `elm_code`, `elm_checksum`, `elm_rad36`,
+  `elm_salt`). The HyperLook Edition's is stripped and carries the same library's version
+  strings (`elm_client.c` 4.27 10/22/91, `elm_code.c` 4.7 8/28/91). The node check is worked
+  out from 2.17 first, then looked for in the HyperLook Edition, as `fmpasswd.py` was for
+  FrameMaker.
+- **Tenox's patches are small.** 2.17: five bytes, branches at 0x2b08, 0x3208, 0x321c,
+  0x12308 and 0x12480; the rest of `sim.tenox` is `sim.dux`, so `patch-sim.py`'s city name fix
+  applies to `sim.dux` at the same addresses. With a Multi Player key DUX's license makes
+  `_MultiEnabled` equal `_YesYes`, so its `GetScreen` patch should not be needed (to be tried).
+  The HyperLook Edition: four branches made `nop`, at 0x48f8, 0x4938, 0x4958 and 0x49ac.
+
 To build it:
 
 1. **The parameter.** SunOS reads the IDPROM when it boots, and the machines here start from
@@ -205,7 +237,8 @@ To build it:
    needs:
    - the `hostid` override per machine: the host keeps `55000001`, and each joiner gets
      another id (one for each player, so keys made for it stay good);
-   - `simcity` choosing `sim.dux` on a machine whose id has no key in `res/keys/`;
-   - a generator that makes keys 2.17's `sim.dux` accepts. The keygen on the disk makes
-     them for the later Unix versions; whether 2.17 takes them is to be tried, or worked out
-     from `sim.dux` as in item 2.
+   - `sim` on both SimCitys being DUX's original (`sim.dux`, with `patch-sim.py`'s city name
+     fix for 2.17), and a key for 55000001 in each password file;
+   - a generator for each version's node keys, worked out from the binaries as in item 2: a
+     Python one for `build.sh`, and a C one built on the machine next to `simcity-keygen`, so
+     the player who calls the 800 number can be their own DUX operator.
