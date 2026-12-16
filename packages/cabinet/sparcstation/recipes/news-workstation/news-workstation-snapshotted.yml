@@ -1,7 +1,7 @@
 recipe: news-workstation-snapshotted
 about: >
   Logged in as don, OpenWindows 3 on the color screen, the pointer in the shell jet, X's mouse
-  acceleration off. The catalog's systems/news-workstation-snapshotted.
+  acceleration off. The catalog's systems/news-workstation/desktop.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:

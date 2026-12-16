@@ -345,9 +345,9 @@ sections:
       - { id: yo-macsyma, name: MACSYMA, kind: place, url: "/machine/languages/macsyma/", for: "Symbolic algebra under ITS" }
       - { id: yo-zork-its, name: "Zork on ITS", kind: place, url: "/machine/games/zork/", for: "MIT's Zork in MDL on the PDP-10, the whole game, 1977" }
       - { id: yo-zork-apple, name: "Zork on the Apple ][", kind: place, url: "/machine/games/infocom/zork/", for: "Infocom's Zork I, II and III, cut from it, 1981" }
-      - { id: yo-news, name: The NeWS workstation, kind: place, url: "/machine/systems/news-workstation-snapshotted/", for: "Don's SPARCstation 2, tumtum, logged in with OpenWindows 3 up" }
-      - { id: yo-simcity-hyperlook, name: "SimCity, HyperLook Edition", kind: place, url: "/machine/games/simcity-hyperlook/", for: "SimCity in HyperLook on NeWS, DUX Software, 1992" }
-      - { id: yo-simcity-x11, name: Multi Player SimCity for X11, kind: place, url: "/machine/games/simcity-x11-two/", for: "Two players on the workstation's two color screens, DUX Software, 1994" }
-      - { id: yo-self, name: Self 4.0, kind: place, url: "/machine/languages/self-4/", for: "Sun Labs' Self, 1995, on the SPARCstation" }
-      - { id: yo-sdi, name: "Mark Weiser's SDI", kind: place, url: "/machine/games/sunview-sdi/", for: "The SunView game of missiles and cities" }
-      - { id: yo-openboot, name: OpenBoot, kind: place, url: "/machine/diagnostics/openboot/", for: "The SPARCstation's boot PROM at its ok prompt, Forth all the way down" }
+      - { id: yo-news, name: The NeWS workstation, kind: place, url: "/machine/systems/news-workstation/desktop/", for: "Don's SPARCstation 2, tumtum, logged in with OpenWindows 3 up" }
+      - { id: yo-simcity-hyperlook, name: "SimCity, HyperLook Edition", kind: place, url: "/machine/systems/news-workstation/simcity-hyperlook/", for: "SimCity in HyperLook on NeWS, DUX Software, 1992" }
+      - { id: yo-simcity-x11, name: Multi Player SimCity for X11, kind: place, url: "/machine/systems/news-workstation/simcity-x11/two-screens/", for: "Two players on the workstation's two color screens, DUX Software, 1994" }
+      - { id: yo-self, name: Self 4.0, kind: place, url: "/machine/systems/news-workstation/self-4/", for: "Sun Labs' Self, 1995, on the SPARCstation" }
+      - { id: yo-sdi, name: "Mark Weiser's SDI", kind: place, url: "/machine/systems/news-workstation/sdi/", for: "The SunView game of missiles and cities" }
+      - { id: yo-openboot, name: OpenBoot, kind: place, url: "/machine/systems/news-workstation/openboot/", for: "The SPARCstation's boot PROM at its ok prompt, Forth all the way down" }

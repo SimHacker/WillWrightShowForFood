@@ -791,7 +791,7 @@ its own, a switch named for the tab and kept in its session, so it joins as the 
 player, `m1`.
 
 **The other player's page.** The game's entry names a page for players it invites
-(`runs.joiner: games/simcitynet-x11-guest`), and the room's link opens that page, not the game's.
+(`runs.joiner: systems/news-workstation/simcity-x11/join`), and the room's link opens that page, not the game's.
 A link to someone else's room opened on the game's page goes there too. The joiner's entry
 (`multiplayer: joiner`) resumes `simcitynet-x11-guest`: OpenWindows 3 and olwm on the color
 screen and `simcity-sound` on the display, no SimCity. Above its screen it says whose game this

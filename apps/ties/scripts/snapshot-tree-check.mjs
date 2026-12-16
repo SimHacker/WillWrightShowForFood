@@ -19,7 +19,7 @@ await ctx.addInitScript(() => {
 const p = await ctx.newPage();
 p.on('pageerror', (e) => console.log('page error', e.message));
 const ok = (w, c) => console.log(`${c ? 'ok  ' : 'FAIL'} ${w}`);
-await p.goto(`${BASE}/machine/diagnostics/openboot/`);
+await p.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
 await p.waitForFunction(() => /emulated|s on the machine/.test(document.body.innerText), null, { timeout: 60000 }).catch(() => {});
 await p.waitForTimeout(4000);
 const snaps = p.locator('button[aria-expanded]', { hasText: 'Snapshots' }).first();

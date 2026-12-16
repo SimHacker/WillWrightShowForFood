@@ -196,7 +196,8 @@ What the disks hold:
   any number of hosts; Don: it takes the best one that works (Multi Player over Single Player in
   2.17; to be seen in the code). `SimCityKeyGen/keygen.c` (type, host, name and email hashed
   to ten of `ABCEFHJKMNPRTUVWXY34789`) is for the later Unix SimCity; that alphabet is in
-  neither binary.
+  neither binary. It is made for reading a key over the phone (Don): no `0 O D Q`, `1 I L`,
+  `2 Z`, `5 S` or `6 G`, which are mistaken for each other said aloud or written down.
 - **2.17's `sim.dux` kept its symbols**: `_UpdateLicense`, `_GotLicense`, `_Passwords`,
   `_SimCmdHostID`, `_HandleInstallKey`, `_DemoMode`, `_DoEndOfDemo`, `_DoMeltdown`, with Elan's
   client library linked in (`elm_hostcode`, `elm_code`, `elm_checksum`, `elm_rad36`,

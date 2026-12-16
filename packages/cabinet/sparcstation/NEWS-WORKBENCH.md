@@ -2,8 +2,8 @@
 
 The NeWS workstation is one cartridge for the emulated SPARCstation
 ([SPARCSTATION.md](../SPARCSTATION.md)): SunOS 4.1.4, the last of that line, on two disks, both
-public. The page's entries are `systems/news-workstation-snapshotted` and
-`systems/news-workstation-booted`, and their guide is
+public. The page's entries are `systems/news-workstation/desktop` and
+`systems/news-workstation/booted`, and their guide is
 [guides/sparc-workbench.md](../guides/sparc-workbench.md), which says what is installed where.
 Everything here that departs from a pure, accurate 1994 machine, in the emulator, the page, the
 disk's setup and fixes to the period software, is listed in [UPCYCLING.md](UPCYCLING.md).
@@ -430,7 +430,7 @@ Solaris 2.1 stays a cartridge to play with.
 
 On the page, from 4 December 2026: **NeWS Workstation Snapshotted**, now **📸 SPARCstation SunOS
 4.1.4 NeWS Workstation**
-(`systems/news-workstation-snapshotted`, first `systems/news-workstation`), system
+(`systems/news-workstation/desktop`, first `systems/news-workstation`), system
 `newsws` in `SparcMachine.svelte`, with both disks. It replaced **The NeWS workbench**
 (`snaps/sunos414-jets.zip`) and **SunOS 4.1.4** (a fresh boot of `disks/sunos414.hd`).
 
@@ -698,7 +698,7 @@ shooting them again.
   carried across to the pixel, and stops at the outer edges, with no wrapping.
   `simcity-x11-two.yml` starts SimCity for X11 on `unix:0.0`, and its SimCity menu's Add
   Player... puts the second player on `unix:0.1`: the entry "Multi Player SimCity for X11 on
-  Two Screens" (`games/simcity-x11-two`), both screens shown. In the catalog `runs.show` and
+  Two Screens" (`systems/news-workstation/simcity-x11/two-screens`), both screens shown. In the catalog `runs.show` and
   `runs.desktop` name a screen by number from 1 or by kind (the first of that kind);
   `desktop: [2, 3]` makes the two one desktop for the mouse. Locked, the page sends motion and
   the guest moves the cursor from one screen to the other; unlocked, the worker's pointer is

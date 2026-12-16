@@ -17,7 +17,7 @@ const ok = (what, cond) => console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`);
 const context = await browser.newContext({ viewport: { width: 1300, height: 1100 }, acceptDownloads: true });
 const page = await context.newPage();
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
-await page.goto(`${BASE}/machine/diagnostics/openboot/`);
+await page.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
 await page.waitForSelector('.sparc > .stage canvas');
 await page.waitForTimeout(12000);
 

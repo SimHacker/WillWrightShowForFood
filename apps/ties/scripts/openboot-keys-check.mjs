@@ -13,7 +13,7 @@ const browser = await chromium.launch({ executablePath: exe, headless: true });
 const context = await browser.newContext({ viewport: { width: 1300, height: 1100 } });
 const page = await context.newPage();
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
-await page.goto(`${BASE}/machine/diagnostics/openboot/`);
+await page.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
 const canvas = page.locator('.sparc > .stage canvas').first();
 await canvas.waitFor();
 await page.waitForTimeout(15000);

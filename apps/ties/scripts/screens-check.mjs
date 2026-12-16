@@ -30,7 +30,7 @@ const sent = async () => page.evaluate(() => globalThis.__sent);
 const views = async () => (await sent()).filter((m) => m.type === 'view' || m.type === 'unview').map((m) => `${m.type} ${m.slot}#${m.id}`);
 const ok = (what, cond) => console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`);
 
-await page.goto(`${BASE}/machine/systems/news-workstation-snapshotted/`);
+await page.goto(`${BASE}/machine/systems/news-workstation/desktop/`);
 await page.waitForSelector('.stage canvas');
 await page.waitForTimeout(12000);
 const start = (await sent()).find((m) => m.type === 'start');
@@ -99,7 +99,7 @@ await fresh.addInitScript(() => {
 });
 const boot = await fresh.newPage();
 boot.on('pageerror', (e) => errors.push(`boot: ${e.message}`));
-await boot.goto(`${BASE}/machine/systems/news-workstation-booted/`);
+await boot.goto(`${BASE}/machine/systems/news-workstation/booted/`);
 await boot.waitForSelector('.stage canvas');
 await boot.waitForTimeout(20000);
 const bootViews = (await boot.evaluate(() => globalThis.__sent)).filter((m) => m.type === 'view').map((m) => m.slot);
@@ -121,7 +121,7 @@ await two.addInitScript(() => {
 });
 const sim = await two.newPage();
 sim.on('pageerror', (e) => errors.push(`two: ${e.message}`));
-await sim.goto(`${BASE}/machine/games/simcity-x11-two/`);
+await sim.goto(`${BASE}/machine/systems/news-workstation/simcity-x11/two-screens/`);
 await sim.waitForSelector('.stage canvas');
 await sim.waitForTimeout(15000);
 const simSent = await sim.evaluate(() => globalThis.__sent);

@@ -22,7 +22,7 @@ await context.addInitScript(() => {
 });
 const page = await context.newPage();
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
-await page.goto(`${BASE}/machine/diagnostics/openboot/`);
+await page.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
 await page.waitForSelector('.sparc > .stage canvas');
 await page.waitForTimeout(12000);
 

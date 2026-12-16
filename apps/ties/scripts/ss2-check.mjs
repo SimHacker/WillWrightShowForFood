@@ -30,7 +30,7 @@ async function open(path) {
 	return { context, page, start: async () => page.evaluate(() => globalThis.__start) };
 }
 
-for (const path of ['systems/news-workstation-snapshotted', 'languages/self-4', 'games/simcitynet-x11', 'games/simcity-hyperlook', 'diagnostics/openboot']) {
+for (const path of ['systems/news-workstation/desktop', 'systems/news-workstation/self-4', 'systems/news-workstation/simcity-x11/play', 'systems/news-workstation/simcity-hyperlook', 'systems/news-workstation/openboot']) {
 	const { context, page, start } = await open(path);
 	await page.waitForTimeout(20000);
 	const s = await start();
@@ -45,7 +45,7 @@ for (const path of ['systems/news-workstation-snapshotted', 'languages/self-4', 
 }
 
 {
-	const { context, page, start } = await open('systems/news-workstation-booted');
+	const { context, page, start } = await open('systems/news-workstation/booted');
 	const s = await start();
 	ok(`power on starts ${s?.model} with ${s?.ram} MB from ${s?.prom}, ${s?.nvram}`, s?.model === 'ss2' && s?.ram === 64 && s?.prom?.endsWith('ss2-29.rom') && s?.nvram?.endsWith('sun4_75/timekpr'));
 	await page.waitForTimeout(20000);
