@@ -1019,6 +1019,25 @@ and his PDP-7 Forth with its live demo.
 
 ## Order of work
 
+Now (Don, 17 December 2026): NeWS 1.1 and OpenWindows 3 only; OpenWindows 2.0 and HyperNeWS 1.4
+are not wanted. First the NeWS 1.1 demos made excellent: GoodNeWS's (Pete's movie, Cheryl's
+picture, the chess editor, Scrabble, the color and gray pallets, the performance monitor, the
+manual, a drawing in the drawing tool) and NeWS 1.1's own, each probed, fixed and a snapshot.
+Then NeMACS and PSIBER on OpenWindows 3: the Lite window frames, the left button's drag, the
+right button's pie, the hang.
+
+GoodNeWS's demos, probed 17 December 2026 (`probe-goodnews-demos*.yml`, `probe-goodnews-draw.yml`),
+all run: Pete's movie, Cheryl's picture, chess, Scrabble, the pallets, newsmon, the drawing tool
+with `draw/garfield` opened, and the manual in the TeX Previewer. Two fixes. The Console's csh
+lacked GoodNeWS's bin (`home/.cshrc` puts it first when `GNHOME` is set). `gf2vfont`, which
+dvinews runs to make a TeX font for NeWS, fell off the end of `main`, so on SPARC it exited
+with whatever the register held and dvinews gave up; `make-on-machine.sh` now adds `exit(0)`,
+and `goodnews/gf2vfont` is that build, compiled on the machine (`probe-goodnews-gf.yml`), which
+`build.sh goodnews` installs. GoodNeWS gives the keyboard to the window under the pointer, so
+a recipe points into a dialog before typing. Next: the snapshots for these, then NeWS 1.1's own
+demos (`/usr/NeWS/demo`: psh scripts plus SPARC go, gammon, ico, roundclock; the Preview menu
+needs `/usr/NeWS/smi`, which the disk lacks).
+
 1. **Done: SunOS 4.1.4.** The CD's own miniroot cannot do it. Its `newfs`, `ls` and `/bin/echo`
    die with a bus error or a memory fault under this MAME, while `tar`, `cp`, `cat` and `mkfs -N`
    run; the ones that die are the dynamically linked NMAGIC (`0410`) binaries, and `mkfs` dies
@@ -1187,6 +1206,10 @@ and his PDP-7 Forth with its live demo.
       then `@L 70` to MIT-DM as URANUS
       ([Don's 2017 comment](../../../characters/don-hopkins/mit-ai-lab-grateful-tourist-hn.md#15080221)).
       The BBS is a fictional one, a simulation on the network, room for more BBSes later.
+      **Todo (Don, 17 December 2026): a NorthStar Horizon emulator** for Bruce's BBS to run on,
+      so it is a real Z80 S-100 machine answering the call, not a script. SIMH's AltairZ80
+      (`simh/AltairZ80`) already has the North Star floppy controllers (`s100_mdsa.c`,
+      `s100_mdsad.c`); start there, and find a BBS program and North Star DOS or CP/M disks for it.
     - **The time-traveling magic ARPANET** carries you between machines of different decades,
       which explains the anachronisms: a 1994 Sun reaching a 1980s BBS and a PDP-10 running ITS.
     - **The next clue is in INFO** (Don): on ITS, something you have to look up in EMACS's

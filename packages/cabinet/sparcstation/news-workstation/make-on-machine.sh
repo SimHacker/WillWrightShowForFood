@@ -17,6 +17,11 @@ for f in bin.SUN3/*; do
 done
 rm bin
 ln -s bin.SUN4 bin
+# gf2vfont's main falls off its end: on SPARC the exit status is what the register held, and
+# dvinews, which runs it to make a TeX font for NeWS, takes nonzero as failure.
+grep -s 'exit(0);' tools/dvinews/gf2vfont.c ||
+	awk '{print} /fclose\(gfin\);/{print "\texit(0);"}' tools/dvinews/gf2vfont.c > /tmp/gf2vfont.c &&
+	cp /tmp/gf2vfont.c tools/dvinews/gf2vfont.c
 make -k install > $GNHOME/make-sun4.log 2>&1
 echo "goodnews: make exit $?"
 # Makefile.param's .ps rule makes tools/mterm/mterm, the psh script, of mterm.ps, the terminal's

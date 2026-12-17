@@ -1,0 +1,30 @@
+recipe: probe-goodnews-demos2
+about: >
+  GoodNeWS 1.2's demos and tools on NeWS 1.1, each typed into its Console, which is a terminal,
+  one after another, with a shot after each: what runs, what errs, where its window goes.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: "goodnews -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 250
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - click: [200, 150]
+    note: into the Console
+  - wait: 3
+  - click: [200, 150]
+  - wait: 2
+  - type: "$GNHOME/bin/bw.pallet &\r"
+  - wait: 150
+  - shot: bw-pallet
+  - click: [200, 150]
+  - wait: 2
+  - type: "$GNHOME/bin/newsmon &\r"
+  - wait: 150
+  - shot: newsmon
+  - click: [200, 150]
+  - wait: 2
+  - type: "$GNHOME/bin/goodnews.man &\r"
+  - wait: 150
+  - shot: manual
+  - wait: 300
+  - shot: manual-later

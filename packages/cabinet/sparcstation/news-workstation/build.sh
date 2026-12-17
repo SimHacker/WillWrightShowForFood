@@ -167,12 +167,15 @@ news11() {
 }
 
 # GoodNeWS's terminal, mterm, a psh script, which make-on-machine.sh's make install replaced with
-# mterm.ps (Makefile.param's .ps rule); its console, mconsole, runs it.
+# mterm.ps (Makefile.param's .ps rule); its console, mconsole, runs it. And gf2vfont as
+# make-on-machine.sh now builds it, exiting 0, compiled on the machine (probe-goodnews-gf.yml).
 goodnews() {
 	for f in /usr/local/goodnews/bin.SUN4/mterm /usr/local/goodnews/tools/mterm/mterm; do
 		$U rm "$SYS" "$f" 2>/dev/null || true
 		$U put "$SYS" "$G/hyperlook/goodnews-1.2/bin.SUN3/mterm" "$f" --gid 10 --mode 755
 	done
+	$U rm "$SYS" /usr/local/goodnews/bin.SUN4/gf2vfont 2>/dev/null || true
+	$U put "$SYS" "$HERE/goodnews/gf2vfont" /usr/local/goodnews/bin.SUN4/gf2vfont --gid 10 --mode 755
 	$U check "$SYS"
 }
 

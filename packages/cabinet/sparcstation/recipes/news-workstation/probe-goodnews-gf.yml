@@ -1,0 +1,20 @@
+recipe: probe-goodnews-gf
+about: >
+  GoodNeWS's gf2vfont, which dvinews runs to make a TeX font for NeWS, falls off the end of
+  main; on SPARC that exits with whatever is in the register (3), and dvinews gives up on the
+  manual. Compiled again in /tmp with exit(0) at the end, run, and the disk saved, so
+  build.sh goodnews can take the binary off it.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: "mkdir /tmp/gf; cd /tmp/gf; set D=/usr/local/goodnews/tools"
+  - wait: 3
+  - shell: "awk '{print} /fclose\\(gfin\\);/{print \"\\texit(0);\"}' $D/dvinews/gf2vfont.c > gf2vfont.c; tail -4 gf2vfont.c"
+  - wait: 10
+  - shell: "/bin/cc -O -I$D/dvinews -c gf2vfont.c && /bin/cc -o gf2vfont $D/dvi2ps/findfile.o $D/dvi2ps/gf.o gf2vfont.o; ls -l gf2vfont"
+  - wait: 120
+  - wait: { stable: 5, screen: 1, within: 300 }
+  - shell: "./gf2vfont /usr/local/goodnews/fonts/gf/gf118/cmr17.118gf /tmp/gf/Cmr17.118gf; echo status $status"
+  - wait: 60
+  - shot: built
+  - save: gf2vfont-built

@@ -1,0 +1,43 @@
+recipe: probe-goodnews-draw
+about: >
+  GoodNeWS's drawing tool loading one of its drawings: its canvas menu's Open, a path typed into
+  the file dialog. Then its manual, with ~/.cshrc as in the repo (GoodNeWS's bin on the path).
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+serve: ../../news-workstation
+steps:
+  - shell: "fetch home/.cshrc ~/.cshrc; mkdir /tmp/gfbin; fetch goodnews/gf2vfont /tmp/gfbin/gf2vfont; chmod 755 /tmp/gfbin/gf2vfont"
+  - wait: 15
+  - shell: "goodnews -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 250
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - click: [200, 150]
+  - wait: 2
+  - type: "newsdraw &\r"
+  - wait: 150
+  - shot: newsdraw
+  - point: [430, 520]
+    note: the drawing tool's panel, below its tools; its canvas keeps the right button for sizing
+  - press: right
+  - wait: 10
+  - shot: draw-menu
+  - point: [454, 535]
+    note: File, the first item; released there it chooses its first, Open
+  - wait: 3
+  - release: right
+  - wait: 20
+  - shot: dialog
+  - point: [574, 243]
+    note: the dialog's field; GoodNeWS gives the keyboard to the window under the pointer
+  - wait: 3
+  - type: "{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}{Backspace}"
+  - wait: 5
+  - type: "/usr/local/goodnews/draw/garfield\r"
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 300 }
+  - shot: drawing
+  - click: [200, 150]
+  - wait: 2
+  - type: "set path=(/tmp/gfbin $path); setenv SHELL /bin/sh; goodnews.man &\r"
+  - wait: 600
+  - shot: manual
