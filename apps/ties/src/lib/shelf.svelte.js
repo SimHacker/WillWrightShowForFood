@@ -20,6 +20,18 @@
  * @typedef {{ start?: Record<string, boolean>, top?: string[], groups?: Record<string, ShelfGroup> }} ShelfPlan
  */
 
+/** The shelves of the pages now showing, so going to a place can bring it out first. @type {Set<Shelf>} */
+const shelves = new Set();
+
+/**
+ * Bring out any of these places that are put away, on whichever shelf has them: called on the
+ * way to a place (outline-reveal's seekHome, places' goTo), so nothing is gone to that isn't there.
+ * @param {string[]} ids
+ */
+export function bringOut(ids) {
+	for (const shelf of shelves) for (const id of ids) if (shelf.has(id) && !shelf.out(id)) shelf.bring(id);
+}
+
 export class Shelf {
 	#key;
 	/** The person's own choices, by place id: true out, false put away. @type {Record<string, boolean>} */
@@ -38,6 +50,12 @@ export class Shelf {
 		} catch {
 			/* nothing kept */
 		}
+		shelves.add(this);
+	}
+
+	/** The page is going: this shelf no longer answers for its places. */
+	dispose() {
+		shelves.delete(this);
 	}
 
 	/** @param {string} id */

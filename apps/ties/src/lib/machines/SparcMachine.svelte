@@ -511,6 +511,7 @@
 		{ id: 'sparc-guide-openwindows', title: 'Guide: OpenWindows 3', at: 'packages/cabinet/guides/sparc-openwindows.md', hint: 'The desktop, its tools, and the speaker', systems: ['sunos413'] },
 		{ id: 'sparc-guide-news', title: 'Guide: NeWS', at: 'packages/cabinet/guides/sparc-news.md', hint: 'The PostScript window system under OpenWindows', systems: ['sunos413'] },
 		{ id: 'sparc-guide-hyperlook', title: 'Guide: HyperLook and SimCity', at: 'packages/cabinet/guides/sparc-hyperlook.md', hint: 'HyperLook, and SimCity built on it', systems: ['sunos413'] },
+		{ id: 'sparc-guide-room', title: 'Guide: the Machine Room', at: 'packages/cabinet/guides/machine-room.md', hint: 'How these pages work: the outline, Places, the pies, the toolbar', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
@@ -639,6 +640,7 @@
 	 */
 	const shelf = new Shelf(`shelf:sparc:${untrack(() => entry.id)}`);
 	setContext('shelf', shelf);
+	$effect(() => () => shelf.dispose());
 	/** Every place this page has, each in its group. A node with a screen in it stays out. */
 	const shelfPlaces = $derived([
 		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide })),

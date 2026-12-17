@@ -6,11 +6,13 @@
 // still finds it).
 
 import { tick } from 'svelte';
+import { bringOut } from './shelf.svelte.js';
 
 export const reveal = $state({ ids: /** @type {string[]} */ ([]), n: 0 });
 
 /** @param {string[]} path the outline node ids from the top down @param {string} home */
 export async function seekHome(path, home) {
+	bringOut(path);
 	reveal.ids = path;
 	reveal.n++;
 	for (let i = 0; i <= path.length; i++) await tick();

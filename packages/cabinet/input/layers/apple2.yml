@@ -1,0 +1,28 @@
+# The Apple ]['s layers (INPUT-PROFILES.md), the machine's first: so far what its page starts
+# with out of the shelf (apps/ties/WEBTOP.md, "The shelf"). Its keyboard, paddles and joystick
+# as devices, and the mapping onto them, come next (INPUT-PROFILES.md, "Each machine").
+
+apple2-workstation:
+  kind: machine
+  name: Apple ][+
+  about: >-
+    An Apple ][+ with its keyboard, two disk drives, a speaker and the game port. Its page starts
+    with the program's own places out (the screen angel with the program's guide, what the game
+    is, what it is played with), or the disk drives when no program is named, and everything else
+    on the shelf.
+  devices: {}
+  options:
+    places:
+      on: true
+      about: >-
+        What is out in the outline at the start, and how the base menu lists the rest. A
+        program's own places always start out.
+      start: { program: true }
+      top: [program]
+      groups:
+        program: { title: This program, about: "What the game wants, what it is, and what it is played with" }
+        guides: { title: Guides }
+        machine: { title: The machine, about: "The two disk drives, the speaker and the cassette, snapshots" }
+        music: { title: Music, about: "The bus dance: the machine's work as music" }
+        inside: { title: Looking inside, about: "The 6502, memory, I/O and Korz: debugging and live coding" }
+        page: { title: This page, about: "The viewer, preferences, and what the Machine Room is" }

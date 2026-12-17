@@ -40,7 +40,10 @@ Kando's menu editor, the bags of Ultima Online and Glitch.
   in the outline (OUTLINE-AND-TOOLBAR.md, "Prototypes in the warehouse, instances at home").
 - **Places** (`places.svelte.js`): the page's index of its places as they are drawn, with `goTo`,
   which opens the nodes on the way and brings the place into view.
-- **The shelf** (`shelf.svelte.js`) [new, on the SPARC pages]: below.
+- **The shelf** (`shelf.svelte.js`) [new, on the SPARC and Apple ][ pages]: below.
+- **A guide to all of this for the people using it**:
+  [packages/cabinet/guides/machine-room.md](../../packages/cabinet/guides/machine-room.md), in
+  every shelved page's Guides.
 - **The base menu** (`PlacesPie.svelte`) [new]: below.
 - **The row's pie** (`Outline.svelte`) [new, on every machine's outline]: below.
 
@@ -65,6 +68,11 @@ incrementally open stuff up. But you can find out what is possible to open."
   into the outline, opens it and goes to it; the ✕ on a row, or "Put away" on its pie, puts it
   back. Kept per entry in this browser; Preferences forgets it with the rest.
 - A node with a screen showing in it can't be put away.
+- On the Apple ][ (`input/layers/apple2.yml`), a program's own places start out: Little Computer
+  People's page starts with the screen angel, which holds the game's guide, and Play; a bare
+  Apple starts with its disk drives.
+- Going to a place brings it out first if it is put away, from anywhere: the toolbar's find in
+  the outline, a link from the Korz browser into Memory, a link into the viewer.
 - A new visitor to a SPARC page sees one node, its guide, where there were nineteen, and under
   it a line saying how many places are put away, in which groups, with ☰ Places in it.
 - For whoever wants it all: "Everything out" and "Back to the start", in the menu under This
@@ -103,11 +111,11 @@ is across it.
 Each step is small and leaves the page working; the order may change as the pieces show what
 they want to be.
 
-1. **The shelf on every machine.** The Apple ][, the PDP-7 and the PDP-10 pages list their
-   places and take a plan from their own layers (`input/layers/apple2.yml` and so on, which the
-   input stack needs for them anyway). Per program: Little Computer People's page starts with
-   the guide to Little Computer People, with the guide to the Apple ][ next in the menu; Zork's
-   with Zork's. Deep groups everywhere, kept out of the way until asked for: the debugger and
+1. **The shelf on every machine.** The SPARC and Apple ][ pages have it; the PDP-7 and the
+   PDP-10 pages list their places and take a plan from layers of their own next. Per program,
+   through layers a catalog entry names (the Apple's programs don't name layers yet, so today
+   every Apple program gets the Apple's plan): a guide to the Apple ][ itself, which doesn't
+   exist yet, next to each program's own; Zork's page starting with Zork's guide. Deep groups everywhere, kept out of the way until asked for: the debugger and
    live coding (Korz, slots, breakpoints), memory, music and the dance, voices and speech,
    customizing the interface.
 2. **About as a tree in the menu.** About is one big node with a tree inside it. Its sections
@@ -190,7 +198,10 @@ they want to be.
   to a place and for a row's own operations (its buttons and keys, its pie, dragging its grip).
   It doesn't yet for the toolbar's (putting in, taking out, reordering), which have buttons and
   dragging but no pie and little keyboard.
-- The shelf is on the SPARC pages only. On the others the base menu still lists the outline as
-  drawn, and nothing can be put away.
+- The shelf is on the SPARC and Apple ][ pages. On the PDP-7 and PDP-10 pages nothing can be put
+  away yet, and they have no base menu.
+- The Apple page's screen angel throws in a headless browser (`angel/picture.js`, `mismatch`
+  reading a screen that isn't there), repeatedly. Not looked into; it may only be the headless
+  browser.
 - A right press on the page now opens a pie, not the browser's menu, except with Shift. Worth
   watching whether people miss the browser's menu on text they want to copy from a guide.

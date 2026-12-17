@@ -17,6 +17,12 @@
 	import WebPanel from './WebPanel.svelte';
 	import AppleMemory from './AppleMemory.svelte';
 	import DancePanel from './DancePanel.svelte';
+	import GuideDoc from './GuideDoc.svelte';
+	import PlacesPie from './PlacesPie.svelte';
+	import { Shelf } from './shelf.svelte.js';
+	import { stackFor } from './input-stack.js';
+	import { webPanel } from './web-panel.svelte.js';
+	import { setContext, untrack } from 'svelte';
 	import Outline from './Outline.svelte';
 	import PagePrefs from './PagePrefs.svelte';
 	import AboutPanel from './AboutPanel.svelte';
@@ -40,7 +46,7 @@
 	 * the game wants, the game, its disks and sound,
 	 * the dance, then what is under the lid. A person can drag them into another order, kept here.
 	 */
-	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
+	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -121,7 +127,7 @@
 	});
 
 	/** What this page keeps in this browser; the dance's on/off (dance-on) is every machine's, and stays. */
-	const PREF_KEYS = [/^toolbar-apple$/, /^apple-/, /^outline:apple-/, /^korz-browser-/, /^dance-diesel$/, /^screen-angel/, /^easter-eggs$/];
+	const PREF_KEYS = [/^shelf:apple/, /^toolbar-apple$/, /^apple-/, /^outline:apple-/, /^korz-browser-/, /^dance-diesel$/, /^screen-angel/, /^easter-eggs$/];
 
 	const notRunning = 'not running yet';
 	const cpuSummary = $derived(running && s ? `PC $${hex(s.pc, 4)} · ${apple.mhz.toFixed(2)} MHz · ${engine}` : notRunning);
@@ -134,7 +140,42 @@
 	const disksSummary = $derived(apple.drives.map((name, d) => `${d + 1}: ${name ? labelOf(name) : 'empty'}`).join(' · '));
 	const memSummary = $derived(!apple.korz ? 'inside microM8' : running ? 'hex, the 6502 code, the trace' : notRunning);
 	/** @type {Record<string, () => ReturnType<import('svelte').Snippet>>} */
-	const NODES = $derived({ 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
+	/**
+	 * The shelf (shelf.svelte.js, WEBTOP.md): the outline starts with this program's own places
+	 * (the screen angel with its guide, what the game is, what it is played with), or the drives
+	 * when no program is named, and the rest wait in Places. What starts out is the Apple's layer's
+	 * (packages/cabinet/input/layers/apple2.yml). Kept per program in this browser.
+	 */
+	const shelf = new Shelf(`shelf:apple:${untrack(() => apple.about || apple.appAbout) || 'apple'}`);
+	setContext('shelf', shelf);
+	$effect(() => () => shelf.dispose());
+	const hasProgram = $derived(!!angel || !!play || !!gameAbout);
+	const shelfPlaces = $derived([
+		...(angel ? [{ id: 'apple-angel', title: 'Screen angel: what the game wants', hint: 'What the game is asking for, the moves done for you, and its guide', group: 'program' }] : []),
+		...(gameAbout ? [{ id: 'apple-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
+		...(play ? [{ id: 'apple-play', title: playTitle, hint: 'What the game is played with: its starts, its moves and its characters', group: 'program' }] : []),
+		{ id: 'apple-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+		{ id: 'apple-disks', title: 'Disks: the two drives', hint: 'What is in each drive; put in another disk or a file, or save one', group: 'machine', essential: !hasProgram },
+		{ id: 'apple-sound', title: 'Sound: the speaker and the cassette', hint: "The Apple's own sound, apart from the dance", group: 'machine' },
+		{ id: 'apple-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
+		...(apple.dance ? [{ id: 'apple-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
+		{ id: 'apple-snaps', title: 'Snapshots', hint: 'Save the Apple as it is now, and come back to it later', group: 'machine' },
+		{ id: 'apple-cpu', title: 'CPU: the 6502', hint: 'Running it, its registers and flags, the cycles it has run', group: 'inside' },
+		{ id: 'apple-mem', title: 'Memory', hint: 'Hex, the 6502 code disassembled, and the trace of instructions run', group: 'inside' },
+		{ id: 'apple-io', title: 'I/O: video, annunciators, drives, game port', hint: 'The soft switches, the joystick and the game port', group: 'inside' },
+		{ id: 'apple-korz', title: 'Korz: the emulator and the 6502\'s sea', hint: 'Which emulator runs the Apple, its slots and the compiled code: live coding', group: 'inside' },
+		{ id: 'apple-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
+		{ id: 'apple-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+	]);
+	const applePlan = stackFor('apple2-workstation', undefined, [], []).options.places;
+	$effect(() => {
+		shelf.places = shelfPlaces;
+		shelf.plan = applePlan?.on ? /** @type {import('./shelf.svelte.js').ShelfPlan} */ (applePlan.params) : {};
+	});
+	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
+	$effect(() => bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['apple-prefs']));
+
+	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
 {#snippet prompts(compact = false)}
@@ -283,6 +324,16 @@
 			<dd>{apple.gamepad ? `gamepad: ${apple.gamepad}` : apple.mouseStick ? 'joystick: the pointer' : 'nothing plugged in'}</dd>
 		</dl>
 	{/if}
+{/snippet}
+
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} {shelf} />
+{/snippet}
+
+{#snippet roomGuideNode()}
+	<Outline id="apple-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
+	</Outline>
 {/snippet}
 
 {#snippet viewerNode()}
@@ -466,14 +517,25 @@
 	</Outline>
 {/snippet}
 
+<PlacesPie button={false} side={true} {shelf} />
 <section class="panels" aria-label="The Apple's outline">
-	{#each order as key (key)}
-		{@render NODES[key]()}
+	{#each order.filter((k) => shelf.out(k)) as key (key)}
+		{@render NODES[key]?.()}
 	{/each}
+	{#if shelf.away}
+		<p class="shelfnote">
+			{shelf.away} more {shelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
+			<PlacesPie {shelf} /> lists them and brings any of them out; a right click on the page opens it too.
+		</p>
+	{/if}
 </section>
 
 
 <style>
+	.shelfnote {
+		margin: 0.8rem 0.4rem;
+		opacity: 0.85;
+	}
 	.panels {
 		display: flex;
 		flex-direction: column;
