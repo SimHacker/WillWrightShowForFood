@@ -50,6 +50,7 @@
 	import Pinnable from '../Pinnable.svelte';
 	import SunKeys, { STICKY } from './SunKeys.svelte';
 	import VirtualMouse from './VirtualMouse.svelte';
+	import PlacesPie from '../PlacesPie.svelte';
 	import { stackFor, mapperFor } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
@@ -1347,6 +1348,7 @@
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
 			bar.offer('key-pace', 'Keys at real speed', keyPaceBox, 'control', ['sparc-run']),
+			bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['sparc-keys']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
 			bar.offer('sparc-stats', 'Running', statsPanel, 'panel', ['sparc-run'], statsBrief),
 			bar.offer('sparc-disk', 'The disk', diskPanel, 'panel', ['sparc-disk'], diskBrief),
@@ -1436,6 +1438,10 @@
 
 {#snippet sunBoard()}
 	<SunKeys full {latched} {leds} onkey={sunKey} />
+{/snippet}
+
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} />
 {/snippet}
 
 {#snippet keyPaceBox()}
@@ -1711,6 +1717,7 @@
 	</p>
 {/snippet}
 
+<PlacesPie button={false} side={true} />
 <div class="sparc" {@attach machine}>
 	{#if error}<p class="failed" role="alert">{error}</p>{/if}
 	{#if multiplayer || guest}

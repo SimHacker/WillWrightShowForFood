@@ -2,6 +2,7 @@
 	import { getAllContexts, getContext, setContext, untrack } from 'svelte';
 	import { openNodeWindow } from './node-window.js';
 	import { reveal } from './outline-reveal.svelte.js';
+	import { register } from './places.svelte.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
@@ -22,6 +23,10 @@
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
+	/** The node this one is in, for the page's index of places (places.svelte.js). */
+	const parent = /** @type {string | null} */ (getContext('outline-parent') ?? null);
+	setContext('outline-parent', untrack(() => id));
+	$effect(() => register({ id, title, hint, parent }));
 	const contexts = getAllContexts();
 	const pinned = $derived(!!pin && pin.bar.has(pin.id));
 	const pinLabel = $derived(pin ? (pin.bar.controls.get(pin.id)?.label ?? title) : '');

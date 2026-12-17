@@ -214,6 +214,32 @@ played back through a stack. They become one system, on the stream layer of
   `poke` and `go`; the demo player becomes the stream player; and the same player plays the
   angel's macros, parameterized and placed relative to what the angel finds on the screen.
 
+## InputSee: seeing what the hands did [planned]
+
+Don's MouSee, for NeWS 1.1, drew what the mouse did so a video of a demo could show it: thin
+lines for moves, thick lines for drags, a half circle filled below where a button went down and
+above where it came up, so a pie menu's press, flick and release, or a drag, reads at a glance;
+and it drew the skeletons of the pie and linear menus as strokes, building up among the moves
+and presses into one picture of the session's mouse. KeySee did the same for the keyboard. The
+webtop gets both, as InputSee, the way screencasters overlay clicks and keystrokes to teach.
+
+- **A watcher on the stack**, not a recorder of its own: it reads the same events the mapper
+  sends the machine and the recorder records (above), so it shows the real mouse, the mouse on
+  the page, the pies on keys, the angel's macros and a recording played back alike, each in its
+  own color if wanted.
+- **The marks**: moves thin, drags thick (by which button, by color), presses and releases as
+  lower and upper half circles; pies as their skeletons, the centre, the spokes and the chosen
+  slice's stroke, from the pie's own events (open, current slice, choice), not guessed from the
+  motion; linear menus as their item stacks; keys as keycaps along a line, chords as stacked
+  caps, held keys as bars until released.
+- **A window or an overlay**: a panel of its own (a place, like any other), or a translucent
+  layer over a machine's screen where old marks fade, so the screen stays readable.
+- **Recordable and shareable**: a picture of a session is its event stream, so it can be
+  replayed, cut, captioned, and drawn again at another size.
+
+Order: after the recording and playback work, which gives it its stream; the mouse marks first,
+then keys, then menu skeletons.
+
 ## The angel at the top
 
 Some gestures will never map well onto a person's devices. SunView's secondary selection, as Don
@@ -319,6 +345,8 @@ pen, when those machines come.
    pies (L1-A with its confirmation).
 11. Recording and playback as one system: the PDP-7's demos, the SPARC recipes and the angel's
    macros, recorded above the mapper and played through the stack.
+12. InputSee: MouSee's marks and menu skeletons, then KeySee's keys, in a window or a fading
+   overlay, from the same stream.
 
 ↑ [PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md) · [EVENT-STREAMS.md](EVENT-STREAMS.md) ·
 [WORKSTATIONS.md](WORKSTATIONS.md) · [sparcstation/WORK-CONTEXT.md](sparcstation/WORK-CONTEXT.md)
