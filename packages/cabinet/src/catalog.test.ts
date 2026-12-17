@@ -67,7 +67,7 @@ test("the tree and the URLs work on the real catalog", () => {
 		["SunOS 4.1.4", "Solaris 2.1", "OpenBoot"],
 		"a machine's folder holds its systems, those with something listed"
 	);
-	for (const machine of ["machines/sparcstation", "machines/pdp-10"])
+	for (const machine of ["machines/sparcstation", "machines/pdp-10", "machines/pdp-7", "machines/apple-ii"])
 		assert.deepEqual(catalog.tree(machine)!.children.filter((n) => n.entry).map((n) => n.entry!.id), [], `${machine} lists every entry in a system's folder, none beside them`);
 	assert.ok(
 		catalog.tree("machines/sparcstation/sunos-4-1-4")!.children.every((n) => n.entry?.tags.system?.includes("sunos-4-1-4")),
@@ -87,7 +87,11 @@ test("the tree and the URLs work on the real catalog", () => {
 	assert.equal(parseLaunch(catalog, "/machine/games/infocom/zork/")!.entry?.runs?.app, "zork");
 	assert.equal(parseLaunch(catalog, "/machine/games/zork/")!.entry?.runs?.program, "zork");
 	assert.ok(catalog.tree("languages")!.children.every((n) => n.entry), "languages is one flat list");
-	assert.equal(catalog.tree("machines/pdp-7")!.children.length, catalog.find({ tags: { machine: "pdp7" } }).length);
+	assert.equal(
+		catalog.tree("machines/pdp-7")!.children.reduce((n, system) => n + system.children.length, 0),
+		catalog.find({ tags: { machine: "pdp7" } }).length,
+		"every PDP-7 entry is in one of its systems' folders"
+	);
 
 	const duel = parseLaunch(catalog, "/machine/games/duel/", "size=768&with=anything")!;
 	assert.equal(duel.entry?.runs?.program, "duel");

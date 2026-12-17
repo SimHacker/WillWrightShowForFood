@@ -18,7 +18,7 @@ entries:
     path: applications/pixie-symelec
     description: "PIXIE, the light pen drawing system Heinz Lemke, Neil Wiseman and John Hiles built at Cambridge in 1969, running SYMELEC, its 1972 circuit editor, assembled from the printed listing. A ring of symbols around the pen's cursor picks what to draw next: one of the first radial menus, the draftsman's symbol template moved onto the screen. Drawings are PIXIE rings, linked structures like Lisp's conses, which SYMELEC can send down the line to Titan, the university's mainframe."
     picture: /pictures/shots/symelec.svg?d9abb04a
-    tags: { year: 1972, by: heinz-lemke }
+    tags: { year: 1972, by: heinz-lemke, system: paper-tape }
     runs: { program: symelec }
     shot:
       from: 340
@@ -31,7 +31,7 @@ entries:
     order: 1
     description: "Type 370 light pen test for the PDP-7's 340 display, DEC-4-45-M, C. Stein, 1964: sensitivity, follow and field of view. Page 6 is reconstructed."
     picture: /pictures/shots/lp370.svg?a6eaf633
-    tags: { year: 1964, by: c-stein, publisher: dec }
+    tags: { year: 1964, by: c-stein, publisher: dec, system: paper-tape }
     runs: { program: lp370 }
     shot:
       from: 340
@@ -43,7 +43,7 @@ entries:
     path: games/duel
     description: "Spacewar for two on a PDP-7, DECUS 7-40, from paper tape via the RIM loader. A control is active with its switch down."
     picture: /pictures/shots/duel.svg?2ea6e1f1
-    tags: { year: 1968, publisher: decus }
+    tags: { year: 1968, publisher: decus, system: paper-tape }
     runs: { program: duel }
     shot:
       from: 340
@@ -56,7 +56,7 @@ entries:
     path: games/hilo
     description: "A number guessing game on the PDP-7's teletype, written for this cabinet in 2026."
     picture: /pictures/shots/hilo.svg?268c8c9d
-    tags: { year: 2026 }
+    tags: { year: 2026, system: paper-tape }
     runs: { program: hilo }
     shot:
       from: paper
@@ -81,7 +81,7 @@ entries:
     path: games/lander
     description: "A lunar landing game on the PDP-7's teletype: type the fuel to burn each second. Written for this cabinet in 2026."
     picture: /pictures/shots/lander.svg?521e19f2
-    tags: { year: 2026 }
+    tags: { year: 2026, system: paper-tape }
     runs: { program: lander }
     shot:
       from: paper
@@ -120,7 +120,7 @@ entries:
     order: 1
     description: "Mitch Bradley's PDP-7 Forth, with turtle graphics on the 340. Type at the teletype: 4 0 DO 200 FD 90 RT LOOP"
     picture: /pictures/shots/forth.svg?a4850c83
-    tags: { year: 2026, by: mitch-bradley, language: forth }
+    tags: { year: 2026, by: mitch-bradley, language: forth, system: forth }
     runs: { program: forth }
     shot:
       from: 340
@@ -137,7 +137,7 @@ entries:
     order: 5
     description: "Turing machines on PDP-7 device 54, the tape drawn on the 340 by its 342 character generator: busy beavers, a binary counter, and Minsky's universal machine, compiled from TM-Forth."
     picture: /pictures/shots/turing.svg?172473be
-    tags: { year: 2026, language: forth }
+    tags: { year: 2026, language: forth, system: forth }
     runs: { program: turing }
     shot:
       from: 340
@@ -152,7 +152,7 @@ entries:
     order: 2
     description: "Minsky's Ultimate Machine, the box whose only function is to switch itself off: PDP-7 device 56, drawn on the 340 by Forth. Click the switch with the light pen."
     picture: /pictures/shots/ultimate.svg?6b439a7a
-    tags: { year: 2026, language: forth }
+    tags: { year: 2026, language: forth, system: forth }
     runs: { program: ultimate }
     shot:
       from: 340
@@ -165,7 +165,7 @@ entries:
     order: 3
     description: "A hand tracker as PDP-7 device 57: each bone a 3D turtle move (yaw, pitch, length), drawn by Forth on the 340. Allow the camera and hold up your hand."
     picture: /pictures/shots/hand.svg?0866e824
-    tags: { year: 2026, language: forth, needs: camera }
+    tags: { year: 2026, language: forth, needs: camera, system: forth }
     runs: { program: hand }
     shot:
       from: 340
@@ -180,7 +180,7 @@ entries:
     order: 4
     description: "Minsky's Ultimate Machine on the PDP-7's 340 display, and you are its hand. Show the camera your hand, then touch the switch."
     picture: /pictures/shots/ultimate-hand.svg?02b20723
-    tags: { year: 2026, language: forth, needs: camera }
+    tags: { year: 2026, language: forth, needs: camera, system: forth }
     runs: { program: ultimate-hand }
     shot:
       from: 340
@@ -194,7 +194,7 @@ entries:
     path: systems/pdp-7-unix
     description: "PDP-7 UNIX, Thompson and Ritchie, from the pdp7-unix restoration: booted off an emulated RB09 disk. Log in as ken or dmr, the password the same."
     picture: /pictures/shots/unix.svg?76b25893
-    tags: { year: 1969, by: [ken-thompson, dennis-ritchie] }
+    tags: { year: 1969, by: [ken-thompson, dennis-ritchie], system: unix }
     runs: { program: unix }
     shot:
       from: paper

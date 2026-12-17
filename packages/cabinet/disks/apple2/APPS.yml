@@ -23,7 +23,7 @@ apps:
     title: "Apple ][ Wizardry: Proving Grounds of the Mad Overlord"
     path: games/wizardry
     description: "Sir-Tech's dungeon crawl, 1981, on an Apple ][+. Boot from the boot disk alone; after S)tart, the game asks for the scenario disk in drive 1."
-    tags: { publisher: sir-tech, year: 1981 }
+    tags: { publisher: sir-tech, year: 1981, system: apple-pascal }
     enabled: false
     panel: "dd6d18c1b70d49150525a15bf60179"
     # A //e's slot 3 firmware answers Pascal's console probe and switches on 80 columns, and
@@ -53,7 +53,7 @@ apps:
     path: games/little-computer-people
     description: "A little person moves into the house on the disk and lives there, on an Apple ][+. 4am's crack of Activision's Research Project disk: it boots the guestbook side, then asks for the disk to be turned over."
     picture: /pictures/shots/apple2-little-computer-people.png?ba1aeb4c
-    tags: { publisher: activision, year: 1985, by: david-crane }
+    tags: { publisher: activision, year: 1985, by: david-crane, system: own-loader }
     panel: "5e008f19aa647512d128e8e34d3f6e"
     guide: packages/cabinet/guides/little-computer-people.md
     angel: packages/cabinet/angels/little-computer-people/ANGEL.yml
@@ -96,7 +96,7 @@ apps:
     path: games/mind-mirror
     description: "Map your own mind, or anyone's, then play out their life, on an Apple ][+. 4am's crack of the program disk, with the Digital Gang crack's two simulation disks."
     picture: /pictures/shots/apple2-mind-mirror.png?c2217053
-    tags: { publisher: electronic-arts, year: 1985, by: timothy-leary }
+    tags: { publisher: electronic-arts, year: 1985, by: timothy-leary, system: own-loader }
     panel: "7bcc82db10f3c9e8a9747b0a6802c5"
     guide: packages/cabinet/guides/mind-mirror.md
     disks:
@@ -119,7 +119,7 @@ apps:
     path: games/infocom/zork
     description: "Infocom's Zork trilogy on an Apple ][+, cut from the MIT Zork that runs on the PDP-10's ITS, on 4am's cracks: one start for each game. Each asks whether to use 80 columns; the 40-column answer is given by itself."
     picture: /pictures/shots/apple2-zork.png?1fc7ddea
-    tags: { publisher: infocom, year: 1981, by: infocom }
+    tags: { publisher: infocom, year: 1981, by: infocom, system: own-loader }
     drives: 1
     disks:
       zork-i: { file: collection/infocom/zork-i-r88b-4am.dsk, label: "Zork I: The Great Underground Empire" }
@@ -148,7 +148,7 @@ apps:
     path: games/scott-adams
     description: "Scott Adams's adventures for Adventure International on an Apple ][+, two-word commands: the text games 1 to 12 from two menu disks, then the SAGA games with pictures, Claymorgue, Questprobe and Buckaroo Banzai. Each start reaches its game's prompt by itself: the page picks the game from the menu, turns the letter's pages, starts a new game and turns the disk over."
     picture: /pictures/shots/apple2-scott-adams.png?84ec4edd
-    tags: { publisher: adventure-international, year: 1978, by: scott-adams }
+    tags: { publisher: adventure-international, year: 1978, by: scott-adams, system: dos-3-3 }
     drives: 1
     speed: 100
     # Each start was booted on microM8 to its prompt (WHAT SHALL I DO?, or SAGA+'s I want you to).
@@ -225,7 +225,7 @@ apps:
     path: languages/don-hopkins-prodos-forth
     description: "Don's ProDOS Forth and H19 terminal (1986-88), on an Apple ][+ with a Videx card and a serial card in slot 4."
     picture: /pictures/shots/apple2-hopkins-forth.png?9ed6c04b
-    tags: { by: don-hopkins, language: forth }
+    tags: { by: don-hopkins, language: forth, system: prodos }
     profile: apple2-plus-videx
     disks:
       prompt: { file: forth/forth-ok.po, label: "Forth, Starting at the Prompt" }
@@ -238,7 +238,7 @@ apps:
     title: "Apple ][ Apple Logo II"
     path: languages/apple-logo-ii
     description: "Logo Computer Systems' Logo for the Apple //e (1984): turtle graphics and lists."
-    tags: { language: logo, publisher: apple, year: 1984 }
+    tags: { language: logo, publisher: apple, year: 1984, system: prodos }
     # It asks for a /prefix/ and goes no further.
     enabled: false
     disks:
@@ -252,7 +252,7 @@ apps:
     path: languages/terrapin-logo
     description: "MIT's Logo for the Apple ][ (1981), written by Leigh Klotz, Patrick Sobalvarro and Stephen Hain under Hal Abelson, sold by Terrapin. Turtle graphics on the hi-res screen with four lines of text below."
     picture: /pictures/shots/apple2-terrapin-logo.png?44f14e50
-    tags: { language: logo, publisher: terrapin, year: 1982, by: hal-abelson }
+    tags: { language: logo, publisher: terrapin, year: 1982, by: hal-abelson, system: dos-3-3 }
     drives: 1
     disks:
       v1-3: { file: logo/terrapin-logo-1.3-4am.dsk, label: "Terrapin Logo 1.3" }
@@ -267,7 +267,7 @@ apps:
     path: languages/apple-pascal
     description: "Apple II Pascal 1.1 (1980), from UCSD Pascal II.1: editor, filer, compiler and assembler. Wizardry was written in it."
     picture: /pictures/shots/apple2-apple-pascal.png?0bf4e991
-    tags: { language: pascal, publisher: apple, year: 1980 }
+    tags: { language: pascal, publisher: apple, year: 1980, system: apple-pascal }
     disks:
       boot: { file: pascal/apple-pascal-disk-1.dsk, label: "Boot, Editor and Filer" }
       compiler: { file: pascal/apple-pascal-disk-2.dsk, label: "Compiler, Linker and Assembler" }
@@ -282,7 +282,7 @@ apps:
     path: systems/apple-dos-3-3
     description: "The January 1983 System Master on an Apple ][+: Applesoft BASIC and DOS commands."
     picture: /pictures/shots/apple2-apple-dos-3-3.png?4a9353c5
-    tags: { publisher: apple, year: 1983 }
+    tags: { publisher: apple, year: 1983, system: dos-3-3 }
     disks:
       master: { file: dos33/dos-3.3-january-1983.dsk, label: "System Master" }
     starts:
@@ -294,7 +294,7 @@ apps:
     path: systems/prodos-8
     description: "Apple's ProDOS User's Disk (1.1.1, 1983), which boots on a ][+, and ProDOS 8 2.0.3 with BASIC.SYSTEM, which needs an enhanced //e: pick microM8 for it."
     picture: /pictures/shots/apple2-prodos.png?860c54d7
-    tags: { publisher: apple }
+    tags: { publisher: apple, system: prodos }
     disks:
       users: { file: prodos/prodos-1.1.1-users-disk.dsk, label: "ProDOS 1.1.1 User's Disk" }
       system: { file: prodos/prodos-8-2.0.3.dsk, label: "ProDOS 8 2.0.3 (enhanced //e)" }
