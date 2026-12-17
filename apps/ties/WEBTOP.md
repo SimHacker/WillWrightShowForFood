@@ -113,7 +113,9 @@ they want to be.
    - **Many of a kind** (a view of a screen, SimCity's map and editor windows, a memory view at an
      address, a watch): the menu holds the thing to make them from. Choosing it makes an instance
      (the first of each comes for free); taking one out leaves the maker behind. The menu also
-     lists the instances there are, to go to. This is OUTLINE-AND-TOOLBAR.md's prototypes and
+     lists the instances there are, to go to. Don, 17 December 2026: the item for such a thing
+     is a submenu listing each one there is (choose it to go there; its own submenu to bring it
+     here, delete it, or pop up its menu), plus one for "create new". This is OUTLINE-AND-TOOLBAR.md's prototypes and
      instances, and the webtop's dispensers (`TAKE REF` and `TAKE OBJECT`), with the shelf as
      the warehouse. A menu can be configured either way for a thing: live in the menu, or brought
      out with a pointer left behind.
