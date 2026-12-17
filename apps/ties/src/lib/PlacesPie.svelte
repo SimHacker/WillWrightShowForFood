@@ -1,14 +1,19 @@
 <script>
 	/**
-	 * The page's places as nested pie menus (WEBTOP.md, "Places"): the outline's top nodes in
-	 * Blender's order, opposite pairs first, at most eight to a pie with the rest behind "More…"
-	 * (the outline's order is taken as the order of importance), and each node with nodes in it a
-	 * submenu whose first item goes to the node itself. Choosing a place opens the nodes on the way and brings it into
+	 * The base menu of a page: its places as nested pie menus (WEBTOP.md, "The shelf" and
+	 * "Places"). With a shelf, it lists everything the page has, out or put away: this page's own
+	 * guide and the program's places first, then the groups (guides, screens, the machine, the
+	 * network, looking inside, this page), each a submenu; a place put away is marked ＋, and
+	 * choosing it brings it out into the outline and goes to it, while one that is out is just
+	 * gone to. Without a shelf, it lists the outline's nodes as they are drawn. At most eight to a
+	 * pie, the rest behind "More…"; a node with nodes in it is a submenu whose first item goes to
+	 * the node itself. Choosing a place opens the nodes on the way and brings it into
 	 * view. A submenu has its way back pinned opposite the direction it was opened in.
 	 *
 	 * It opens on the mouse's side buttons (back and forward) anywhere on the page, kept from the
-	 * browser's history while the page is open, or on its button (`button`) for a press, a flick
-	 * and a release; from the keyboard, Enter on the button opens it to be picked with the
+	 * browser's history while the page is open; on a right press on the page's background (not on
+	 * a screen, a control, a link or text being edited; Shift-right-click is still the browser's
+	 * own menu); or on its button (`button`) for a press, a flick and a release; from the keyboard, Enter on the button opens it to be picked with the
 	 * keypad's directions. The places are those drawn so far this visit (places.svelte.js), so
 	 * the menus grow as the outline is explored.
 	 */
@@ -16,8 +21,8 @@
 	import { fromList, withMore } from '@micropolis/pie';
 	import { goTo, inside } from './places.svelte.js';
 
-	/** `side`: this one opens on the mouse's side buttons; one per page. @type {{ button?: boolean, side?: boolean, compact?: boolean }} */
-	let { button = true, side: onSide = false, compact = false } = $props();
+	/** `side`: this one opens on the mouse's side buttons and the background; one per page. @type {{ button?: boolean, side?: boolean, compact?: boolean, shelf?: import('./shelf.svelte.js').Shelf }} */
+	let { button = true, side: onSide = false, compact = false, shelf } = $props();
 
 	/** @type {{ x: number, y: number } | null} */
 	let at = $state(null);
@@ -39,13 +44,40 @@
 		return make(withMore(items, 8, 'More…', (rest) => make(rest, `More of ${title}`)));
 	}
 
-	const menu = $derived(at ? menuFor(null, 'Places') : null);
+	/** A place on the shelf as an item: marked when it is put away, a submenu when it is out and has nodes in it. @param {import('./shelf.svelte.js').ShelfPlace} p @returns {import('@micropolis/pie').Item} */
+	const shelfItem = (p) => {
+		const out = shelf?.out(p.id) ?? true;
+		return {
+			label: out ? p.title : `＋ ${p.title}`,
+			about: out ? p.hint : `Bring ${p.title} out into the outline${p.hint ? `: ${p.hint}` : ''}`,
+			action: { goto: p.id },
+			submenu: out && inside(p.id).length ? menuFor(p.id, p.title) : undefined
+		};
+	};
+
+	/** The shelf's menu: what matters first, then the groups, each a submenu (one of one place is that place). */
+	function shelfMenu() {
+		if (!shelf) return menuFor(null, 'Places');
+		/** @param {import('@micropolis/pie').Item[]} list @param {string} label */
+		const make = (list, label) => fromList(list, { label, labels: { radius: 70 } });
+		const { direct, groups } = shelf.menu();
+		const items = [
+			...direct.map(shelfItem),
+			...groups.map((g) => (g.places.length === 1 ? shelfItem(g.places[0]) : { label: g.title, about: g.about, submenu: make(withMore(g.places.map(shelfItem), 8, 'More…', (rest) => make(rest, `More of ${g.title}`)), g.title) }))
+		];
+		return make(withMore(items, 8, 'More…', (rest) => make(rest, 'More places')), 'Places');
+	}
+
+	const menu = $derived(at ? shelfMenu() : null);
 
 	const SIDE = new Set([3, 4]);
 
+	/** A right press on the page's background: not on something that takes the mouse itself. @param {MouseEvent} e */
+	const onBackground = (e) => e.button === 2 && !e.shiftKey && e.target instanceof Element && !e.target.closest('canvas, input, textarea, select, button, a, [contenteditable], .pie, .console, pre');
+
 	/** @param {MouseEvent} e */
 	function side(e) {
-		if (!onSide || !SIDE.has(e.button)) return;
+		if (!onSide || !(SIDE.has(e.button) || onBackground(e))) return;
 		e.preventDefault();
 		if (e.type === 'mousedown' && !at) {
 			pressed = true;
@@ -75,14 +107,16 @@
 	function chose(_id, item) {
 		at = null;
 		const to = /** @type {{ goto?: string } | undefined} */ (item?.action)?.goto;
-		if (to) goTo(to);
+		if (!to) return;
+		if (shelf && !shelf.out(to)) shelf.bring(to);
+		goTo(to);
 	}
 </script>
 
-<svelte:window onmousedown={side} onmouseup={side} onauxclick={side} />
+<svelte:window onmousedown={side} onmouseup={side} onauxclick={side} oncontextmenu={(e) => onSide && onBackground(e) && e.preventDefault()} />
 
 {#if button}
-	<button type="button" class={['places', { compact }]} title="The page's places as pie menus: press, flick toward one, let go. The mouse's side buttons open it anywhere" onpointerdown={fromButton} onkeydown={fromKey}>◔ Places</button>
+	<button type="button" class={['places', { compact }]} title="The page's places as pie menus: press, flick toward one, let go. The mouse's side buttons open it anywhere" onpointerdown={fromButton} onkeydown={fromKey}>☰ Places</button>
 {/if}
 
 {#if at && menu}

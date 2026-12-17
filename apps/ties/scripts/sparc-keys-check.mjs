@@ -72,7 +72,18 @@ await page.keyboard.up('Alt');
 await page.waitForTimeout(200);
 ok('Option-x is ◆ Meta with x', same(await keys(), [[0x78, true], [0x65, true], [0x65, false], [0x78, false]]));
 
+// The Sun keyboard's node starts put away (the shelf): Places brings it out, opened.
+const places = toolbar.locator('button.places');
+const pl = await places.boundingBox();
+await page.mouse.move(pl.x + pl.width / 2, pl.y + pl.height / 2);
+await page.mouse.down();
+await page.waitForTimeout(400);
+const kb = await page.locator('.pie .label', { hasText: 'The Sun keyboard' }).boundingBox();
+await page.mouse.move(kb.x + kb.width / 2, kb.y + kb.height / 2, { steps: 5 });
+await page.mouse.up();
+await page.waitForTimeout(800);
 const twisty = page.locator('button.twisty', { has: page.locator('.title', { hasText: /^The Sun keyboard$/ }) });
+ok('Places brings the Sun keyboard\'s node out of the shelf', (await twisty.count()) === 1);
 if ((await twisty.getAttribute('aria-expanded')) !== 'true') await twisty.evaluate((el) => el.click());
 const board = page.locator('.outline [aria-label^="The Sun Type 5 keyboard"]');
 await board.waitFor();

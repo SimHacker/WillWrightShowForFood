@@ -1,0 +1,123 @@
+// The shelf: which of a page's places are out in the outline and which are put away (WEBTOP.md,
+// "The shelf"). A machine page has many more places than a person wants at once, so the outline
+// starts with the few this machine and this program need, and the rest wait on the shelf, listed
+// in the base menu (PlacesPie), to be brought out one at a time and put away again.
+//
+// The page says what exists (`places`: each with its id, title, hint and group); the input
+// stack's `places` option says what starts out (by id or by group) and how the menu is ordered,
+// so a machine, a window system and a program each add their own (packages/cabinet/input/layers);
+// and the person's own bringing out and putting away is kept in this browser, per entry.
+//
+// Today every place is one of a kind: bringing it out shows the one there is, or goes to it if
+// it is out. Places there can be many of (a second view of a screen, another map of a city) are
+// the next step, as instances made from the place on the shelf.
+
+/**
+ * @typedef {{ id: string, title: string, hint?: string, group: string, essential?: boolean, held?: boolean }} ShelfPlace
+ *   essential: out at the start whatever the stack says (this page's own guide);
+ *   held: out now whatever anyone says (a node that has the screen in it).
+ * @typedef {{ title: string, about?: string }} ShelfGroup
+ * @typedef {{ start?: Record<string, boolean>, top?: string[], groups?: Record<string, ShelfGroup> }} ShelfPlan
+ */
+
+export class Shelf {
+	#key;
+	/** The person's own choices, by place id: true out, false put away. @type {Record<string, boolean>} */
+	choices = $state({});
+	/** What exists on this page now. @type {ShelfPlace[]} */
+	places = $state([]);
+	/** What starts out, the menu's order and the groups' names, from the stack. @type {ShelfPlan} */
+	plan = $state({});
+
+	/** @param {string} key where this browser keeps the person's choices */
+	constructor(key) {
+		this.#key = key;
+		try {
+			const kept = JSON.parse(globalThis.localStorage?.getItem(key) ?? '{}');
+			if (kept && typeof kept === 'object') this.choices = kept;
+		} catch {
+			/* nothing kept */
+		}
+	}
+
+	/** @param {string} id */
+	place(id) {
+		return this.places.find((p) => p.id === id);
+	}
+
+	/** A place starts out: essential, or named by the plan, itself or its group. @param {ShelfPlace} p */
+	startsOut(p) {
+		const s = this.plan.start ?? {};
+		return !!p.essential || (s[p.id] ?? s[p.group] ?? false);
+	}
+
+	/** The place is out in the outline. One the page doesn't list (another machine's) is out. @param {string} id */
+	out(id) {
+		const p = this.place(id);
+		if (!p) return true;
+		if (p.held) return true;
+		return this.choices[id] ?? this.startsOut(p);
+	}
+
+	/** Is this id one the shelf looks after: a place the page listed. @param {string} id */
+	has(id) {
+		return !!this.place(id);
+	}
+
+	#save() {
+		try {
+			globalThis.localStorage?.setItem(this.#key, JSON.stringify(this.choices));
+		} catch {
+			/* kept for this visit only */
+		}
+	}
+
+	/** @param {string} id */
+	bring(id) {
+		this.choices = { ...this.choices, [id]: true };
+		this.#save();
+	}
+
+	/** @param {string} id */
+	putAway(id) {
+		this.choices = { ...this.choices, [id]: false };
+		this.#save();
+	}
+
+	/** Back to what this machine and program start with. */
+	reset() {
+		this.choices = {};
+		this.#save();
+	}
+
+	/** The group's title, or its id. @param {string} group */
+	groupTitle(group) {
+		return this.plan.groups?.[group]?.title ?? group;
+	}
+
+	/**
+	 * The menu: the essential places first, then the plan's `top`, each a place or a group whose
+	 * places are listed directly, then every other group that has places, in the plan's order.
+	 * @returns {{ direct: ShelfPlace[], groups: { id: string, title: string, about?: string, places: ShelfPlace[] }[] }}
+	 */
+	menu() {
+		/** @type {ShelfPlace[]} */
+		const direct = this.places.filter((p) => p.essential);
+		const taken = new Set(direct.map((p) => p.id));
+		for (const t of this.plan.top ?? []) {
+			for (const p of this.places) {
+				if ((p.id === t || p.group === t) && !taken.has(p.id)) {
+					direct.push(p);
+					taken.add(p.id);
+				}
+			}
+		}
+		const order = [...Object.keys(this.plan.groups ?? {}), ...this.places.map((p) => p.group)];
+		const groups = [];
+		for (const g of new Set(order)) {
+			const places = this.places.filter((p) => p.group === g && !taken.has(p.id));
+			if (places.length) groups.push({ id: g, title: this.groupTitle(g), about: this.plan.groups?.[g]?.about, places });
+		}
+		return { direct, groups };
+	}
+}

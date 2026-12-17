@@ -26,7 +26,7 @@
 	 * mouse is on one screen (`runs.desktop`, or the one pointer lock was last on); a click on
 	 * another only gives it the keys.
 	 */
-	import { getAllContexts, tick, untrack } from 'svelte';
+	import { getAllContexts, setContext, tick, untrack } from 'svelte';
 	import { reveal } from '../outline-reveal.svelte.js';
 	import { version } from '$app/environment';
 	import { MemoryStore, packZip, unpackZip } from '@wwsff/cabinet';
@@ -51,6 +51,7 @@
 	import SunKeys, { STICKY } from './SunKeys.svelte';
 	import VirtualMouse from './VirtualMouse.svelte';
 	import PlacesPie from '../PlacesPie.svelte';
+	import { Shelf } from '../shelf.svelte.js';
 	import { stackFor, mapperFor } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
@@ -623,7 +624,37 @@
 	const outline = new OutlineOrder('sparc-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
-	const PREF_KEYS = [/^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
+
+	/**
+	 * The shelf (shelf.svelte.js): the outline starts with the few places this machine and
+	 * program need, and the rest wait in Places to be brought out. Kept per entry in this browser.
+	 */
+	const shelf = new Shelf(`shelf:sparc:${untrack(() => entry.id)}`);
+	setContext('shelf', shelf);
+	/** Every place this page has, each in its group. A node with a screen in it stays out. */
+	const shelfPlaces = $derived([
+		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide })),
+		...(simcityPage ? [{ id: 'sparc-simcity', title: "SimCity's console", hint: "SimCity's Tcl, on the connection it dials to Titan", group: 'program' }] : []),
+		{ id: 'sparc-keys', title: 'The Sun keyboard', hint: 'The keys a host keyboard lacks, and the whole keyboard', group: 'input' },
+		{ id: 'sparc-screen', title: 'The screen', hint: 'The pointer, the keyboard, and the screen filling the window', group: 'screens' },
+		...(multi ? cards.map((_, slot) => ({ id: screenNode(slot), title: screenTitle(slot), hint: 'Where this screen is shown', group: 'screens', held: where[slot] === 'node' && !wins[slot] && !!nodeOpen[slot] })) : []),
+		{ id: 'sparc-run', title: 'Run', hint: 'How fast it runs, and Stop-A back to the PROM', group: 'machine' },
+		{ id: 'sparc-disk', title: 'The disk', hint: 'What has been read from the disk image, and the writes this browser keeps', group: 'machine' },
+		{ id: 'sparc-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and load one back into it', group: 'machine' },
+		{ id: 'sparc-net', title: 'The network', hint: 'Everything on the network, live', group: 'network' },
+		{ id: 'sparc-serial', title: 'Serial port A', hint: 'A glass tty on ttya', group: 'network' },
+		{ id: 'sparc-serial-b', title: 'Serial port B', hint: 'A glass tty on ttyb', group: 'network' },
+		{ id: 'sparc-sunos', title: 'SunOS', hint: "Its processes, load and counters, read from the kernel's memory", group: 'inside' },
+		{ id: 'sparc-memory', title: 'Memory', hint: 'Code and words through the MMU, and the registers', group: 'inside' },
+		{ id: 'sparc-map', title: 'Virtual memory', hint: 'What each MMU context maps', group: 'inside' },
+		{ id: 'sparc-prefs', title: 'Preferences', hint: 'The toolbar and the outline, as this browser keeps them', group: 'page' },
+		{ id: 'sparc-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+	]);
+	$effect(() => {
+		shelf.places = shelfPlaces;
+		shelf.plan = inputStack.options.places?.on ? /** @type {import('../shelf.svelte.js').ShelfPlan} */ (inputStack.options.places.params) : {};
+	});
+	const PREF_KEYS = [/^shelf:sparc:/, /^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
 	const bar = toolbar('sparc');
 
 	/** @param {any} msg @param {Transferable[]} [transfer] */
@@ -1449,7 +1480,7 @@
 {/snippet}
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
-	<PlacesPie {compact} />
+	<PlacesPie {compact} {shelf} />
 {/snippet}
 
 {#snippet keyPaceBox()}
@@ -1725,7 +1756,7 @@
 	</p>
 {/snippet}
 
-<PlacesPie button={false} side={true} />
+<PlacesPie button={false} side={true} {shelf} />
 <div class="sparc" {@attach machine}>
 	{#if error}<p class="failed" role="alert">{error}</p>{/if}
 	{#if multiplayer || guest}
@@ -1748,7 +1779,7 @@
 	{@render status()}
 	<MachineToolbar {bar} label="The SPARCstation's toolbar" />
 	<div class="outline" aria-label="The SPARCstation's outline">
-		{#each order as key (key)}
+		{#each order.filter((k) => shelf.out(k)) as key (key)}
 			{#if key === 'sparc-screen'}
 				<Outline id="sparc-screen" move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
 					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /><Pinnable {bar} id="screen-window" /></p>

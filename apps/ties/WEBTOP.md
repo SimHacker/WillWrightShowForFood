@@ -38,57 +38,128 @@ Kando's menu editor, the bags of Ultima Online and Glitch.
 - **The toolbar** (`toolbar.svelte.js`): a component offers a control or panel as a snippet that
   draws compact or at home; 📌 puts a live instance in the toolbar, the prototype staying home
   in the outline (OUTLINE-AND-TOOLBAR.md, "Prototypes in the warehouse, instances at home").
-- **Places** (`places.svelte.js`) [new]: the page's index of its places, every outline node with
-  its title and the node it is in, registered as it is drawn and kept once seen, with `goTo`,
-  which opens the nodes on the way and brings the place into view. The first thing every later
-  way in is built on.
-- **The places pie** (`PlacesPie.svelte`) [new]: the places as nested pie menus, from
-  MicropolisCore's `@micropolis/pie`: the top places in Blender's order, at most eight to a pie
-  with the rest behind "More…" (the outline's order taken as the order of importance), each
-  place with places in it a submenu whose first item goes to it and whose way back is pinned
-  opposite the direction it was opened in. It opens on the mouse's side buttons anywhere on the
-  page (kept from the browser's back and forward) or from the toolbar's ◔ Places, pressed and
-  flicked; from the keyboard, Enter on Places, then the arrows to aim, Tab to step, Enter to
-  choose, with what is current spoken to a screen reader. Checked headless
-  (`scripts/places-pie-check.mjs`): by pointer and by keyboard, a choice bringing its node into
-  view, the side button.
+- **Places** (`places.svelte.js`): the page's index of its places as they are drawn, with `goTo`,
+  which opens the nodes on the way and brings the place into view.
+- **The shelf** (`shelf.svelte.js`) [new, on the SPARC pages]: below.
+- **The base menu** (`PlacesPie.svelte`) [new]: below.
+- **The row's pie** (`Outline.svelte`) [new, on every machine's outline]: below.
+
+## The shelf: an outline that starts nearly empty
+
+Don, 17 December 2026: "There are way too many top-level items in the emulator user interfaces.
+It's overwhelming when I would rather it come up with very few, just the essential ones for each
+app. [...] the outline will start pretty empty at first. And you'll just have the main stuff you
+need to work with that application. Or that window system or that computer. And you
+incrementally open stuff up. But you can find out what is possible to open."
+
+- **The page says what exists**: each place with its id, title, hint and group (guides, this
+  program, keyboard and mouse, screens, the machine, network and serial lines, looking inside,
+  this page).
+- **The layers say what starts out.** The input stack's `places` option
+  (`packages/cabinet/input/layers/sun.yml`) names the places or groups that begin out, the ones
+  listed first in the menu, and the groups in the menu's order. A machine's layer sets the base;
+  a window system's or a program's layer adds its own, so Multi Player SimCity's entries start
+  with SimCity's console out, and every entry starts with its own guide. A catalog entry already
+  names its layers (`runs.input`), so nothing new is needed per entry.
+- **The person brings out and puts away.** Choosing a put-away place in the base menu brings it
+  into the outline, opens it and goes to it; the ✕ on a row, or "Put away" on its pie, puts it
+  back. Kept per entry in this browser; Preferences forgets it with the rest.
+- A node with a screen showing in it can't be put away.
+- A new visitor to a SPARC page sees one node, its guide, where there were nineteen.
+
+## The base menu
+
+One menu from which everything on the page can be found and opened: ☰ Places in the toolbar, a
+right press on the page's background (Shift-right-click is still the browser's own menu), the
+mouse's side buttons anywhere, and Enter on ☰ Places from the keyboard.
+
+- This page's own guide and this program's places come first, then the groups, each a submenu,
+  the deep ones (looking inside, this page) last. At most eight to a pie.
+- A place that is put away is marked ＋; one that is out and has nodes in it is a submenu, whose
+  first item goes to the place itself.
+- Today every place is one of a kind: choosing it opens the one there is, or goes to it.
+
+## The row's pie
+
+Every outline row, on a right press or the Menu key (or Shift-F10) on its title: the centre opens
+or closes it; up and down move it; left puts it away; right gives it a tab of its own; up and
+right pins it into the toolbar. The directions are the same on every row, and a row leaves empty
+what it can't do. The diagonals are free for what comes next (a window, a side, a copy).
 
 ## Where it goes
 
 Each step is small and leaves the page working; the order may change as the pieces show what
 they want to be.
 
-1. **Pies over everything offered.** The places pie lists places; next, the controls and panels
-   each place offers (`bar.controls`, by their homes), so a control can be used from the pie
-   itself: a checkbox toggles, a button presses, a slider takes the pie's pull-out distance as
-   its value. Using a control through a pie is the same command as using it at home.
-2. **A place's pie on its row.** The outline row's own pie (press and hold on its title): open,
-   close, to its own tab, into the toolbar, pin a copy, go to its parent and children. The 📌,
-   ⏏️ and ⧉ become slices of it, as OUTLINE-AND-TOOLBAR.md's "To come" foresaw ("A pie menu on
-   a control or panel offers where to put it").
-3. **Pinned pies as containers.** A pie pinned up stays as a panel; its empty slots are drop
-   targets (`data-slot`, in `PieMenu.svelte` already). Drag a control, a panel or a place into a
-   slot to put a reference there; drag one out to take it. Drop on the centre to make a
-   submenu. Menus become bags inside bags, and a pinned pie is a toolbox the person made.
-4. **Dragging the 📌, and the current target** (OUTLINE-AND-TOOLBAR.md, "To come"): the pin
-   carries a new instance from the warehouse to anything that receives it: a toolbar row, a
-   pie's slot, an outline node, a window's edge.
-5. **Containers of every kind, one protocol.** Rows and columns, a window's edges (Blender's
-   and PSIBER's edge strips), sidebars inside and outside the page, a tiling layout, a freeform
-   space of overlapping windows, a pinned pie, an outline node. Each takes items by the same
-   drop and gives them by the same drag, with references and objects told apart. A frame
-   (FRAMES.md) wraps whatever is put in: title, tab, close, pin, its concern's commands.
-6. **Tabs that are icons that are windows.** A collapsed thing is its tab; a tab can be an icon
-   (its emoji, the top of its semantic pyramid); an opened one is its panel, attached or in a
-   window of its own; a closed window's icon keeps drawing (ROUND-WINDOWS.md, "iconify keeps
-   drawing"). PSIBER's tabs could sit on any edge of a window; so can these.
-7. **Rooms and a scrolling desktop**, as vwm gave OpenWindows: arrangements of all this saved as
-   view records (the toolbar's ids and places, as OUTLINE-AND-TOOLBAR.md's "Sharing views"
-   describes), switched between, panned across, shared as links, and joined to the cabinet's
-   rooms of people and machines (packages/cabinet/WORKSTATIONS.md, VIRTUAL-NETWORK.md).
-8. **Transclusion and popups**: any place, panel or document shown inside another, live, as
-   gwern.net's popups show a link's target and Ted Nelson's transclusion shows the source with
-   its connection drawn.
+1. **The shelf on every machine.** The Apple ][, the PDP-7 and the PDP-10 pages list their
+   places and take a plan from their own layers (`input/layers/apple2.yml` and so on, which the
+   input stack needs for them anyway). Per program: Little Computer People's page starts with
+   the guide to Little Computer People, with the guide to the Apple ][ next in the menu; Zork's
+   with Zork's. Deep groups everywhere, kept out of the way until asked for: the debugger and
+   live coding (Korz, slots, breakpoints), memory, music and the dance, voices and speech,
+   customizing the interface.
+2. **About as a tree in the menu.** About is one big node with a tree inside it. Its sections
+   come from `CREDITS.yml`, so the menu can list them without drawing them, as a submenu of
+   submenus: reach in for one section (a person, a machine's history, a paper) and bring just
+   that out, into the outline, a side, or a tab of its own. Guides and documentation the same:
+   a guide's headings as its submenu.
+3. **Where to bring it out.** Choosing a place brings it to the outline today. The menu item's
+   own pie (press and hold on it, or a second ring) offers where: into the outline, the toolbar,
+   a side of the window, a tab of its own, a window of its own, another room. "Open in another
+   tab" is the one people want most, and works already from the row (⧉).
+4. **One of a kind, and many of a kind.** Two kinds of thing live in menus:
+   - **One of a kind** (a machine's disk, its preferences, Snapshots): it stays in the menu;
+     choosing it opens the one there is, or goes to it.
+   - **Many of a kind** (a view of a screen, SimCity's map and editor windows, a memory view at an
+     address, a watch): the menu holds the thing to make them from. Choosing it makes an instance
+     (the first of each comes for free); taking one out leaves the maker behind. The menu also
+     lists the instances there are, to go to. This is OUTLINE-AND-TOOLBAR.md's prototypes and
+     instances, and the webtop's dispensers (`TAKE REF` and `TAKE OBJECT`), with the shelf as
+     the warehouse. A menu can be configured either way for a thing: live in the menu, or brought
+     out with a pointer left behind.
+   - First users: a second view of one screen (two views of a cgthree, each zoomed or cropped its
+     own way, SCREEN-VIEWS.md), and several screens each with several views.
+5. **The top of the page joins in.** The screens and the toolbar's rows of controls sit above the
+   outline and outside it, laid out by wrapping. They become places like the rest: a screen is
+   a view in a frame; the toolbar is one command bar among several.
+6. **Command bars made of anything.** Any widgets composed into a bar, as the toolbar composes
+   offered controls now; bars placed along an edge, hidden, opened, and slid out; more than one
+   bar; a bar a program's layer provides (SimCity's tools) beside the person's own.
+7. **Docks on the inside and the outside of a frame.** A bar or a widget docks on an inside edge
+   of a window, as a sidebar or a strip, or on an outside edge, hanging off the frame like a
+   tab. PSIBER's tabs sat on any edge of a window, and the edge carried meaning; so can these.
+8. **The frame as a membrane.** Don: "like a cell has a membrane, and these protein machines
+   that float in the lipids to bring protons or chemicals in and out. So the idea is a window
+   frame can be put into an outline, or it can be brought out into a window, or it can be used
+   as a sidebar. And those communicate with the outside world with these sockets or tabs." A
+   frame (moollm's FRAMES.md: a wrapper that adds one concern's commands to a view) is the
+   membrane; what sits in it, facing in and out, are its sockets: a tab, a pin, a connector to
+   another frame, a handle. The same frame lives in an outline node, a window, or a side, and
+   what passes through its sockets doesn't change when it moves.
+9. **The tab is the handle.** A tab is what a collapsed thing shows and what a person grabs:
+   attached to its frame, or detached and living somewhere else (a tab bar, a pie's slice, an
+   edge) while still being the way to its frame. Tabs are icons; an icon keeps drawing
+   (ROUND-WINDOWS.md).
+10. **Arranging the screens.** What people most want to arrange is the machine's screens: side
+   by side, one large and one small, in tabs, across monitors, full screen. WORKSTATIONS.md has
+   the pointer crossing them; this is their layout, saved and switched as below.
+11. **Spaces to compose in.** The outline is one; then tiled rows and columns, sidebars, a
+   freeform space of overlapping windows over everything, and designated spaces: rooms and a
+   scrolling virtual desktop, as vwm gave OpenWindows, each a view record that can be saved,
+   switched to, panned across and shared as a link, and joined to the cabinet's rooms of people
+   and machines.
+12. **Pies for all of it.** The row's pie is the first of the management pies. Next: a pie on
+    every tab and frame (the same directions as the row's, plus where to dock); on a bar (hide,
+    slide, which edge); on a pie itself (pin it up, edit it); on the background of a space (new
+    window, arrange, which room). The same directions mean the same things on all of them.
+13. **Pinned pies as containers, and dragging.** A pie pinned up stays as a panel; its empty slots
+    are drop targets already. Drag a control, a panel or a place into a slot for a reference, out
+    of one to take it; drop on the centre to make a submenu. Menus become bags inside bags, as in
+    Ultima Online and Glitch, and what is dragged out of one drops into an outline, a row or
+    column, an edge, a tab bar, a tiled or freeform space.
+14. **Transclusion and popups**: any place, panel or document shown inside another, live, as
+    gwern.net's popups show a link's target and Ted Nelson's transclusion shows the source with
+    its connection drawn.
 
 ## To watch
 
@@ -101,6 +172,11 @@ they want to be.
   Grouping the outline's nodes into a few named top places (the machine, its screens, its
   devices, looking inside, the guides) would give submenus people can predict; the outline's
   order is only a stand-in for importance.
-- The three-surface rule (keyboard, pie, direct manipulation, one command) holds for going to a
-  place; it does not yet hold for the outline's own operations (open, close, move, pin, detach),
-  which are still only buttons on the rows.
+- The three-surface rule (keyboard, pie, direct manipulation, one command) now holds for going
+  to a place and for a row's own operations (its buttons and keys, its pie, dragging its grip).
+  It doesn't yet for the toolbar's (putting in, taking out, reordering), which have buttons and
+  dragging but no pie and little keyboard.
+- The shelf is on the SPARC pages only. On the others the base menu still lists the outline as
+  drawn, and nothing can be put away.
+- A right press on the page now opens a pie, not the browser's menu, except with Shift. Worth
+  watching whether people miss the browser's menu on text they want to copy from a guide.

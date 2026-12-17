@@ -57,6 +57,26 @@ sun-workstation:
       about: The Sun keys a host keyboard lacks, as a row of buttons on the page.
       relieves: [keys-the-host-lacks, chords]
       keys: [Escape, Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help, Compose, MetaLeft]
+    places:
+      on: true
+      about: >-
+        Which of the page's places are out in its outline at the start, and how the base menu
+        (Places) lists the rest (apps/ties/WEBTOP.md, "The shelf"). The page says what exists and
+        which group each place is in; this says what a person needs first. `start` names places
+        or whole groups that begin out (this page's own guide always does); `top` names the ones
+        listed first in the menu, before the groups; `groups` names the groups, in the menu's
+        order, the deep ones last. A window system's or a program's layer adds its own.
+      start: {}
+      top: [program, sparc-keys]
+      groups:
+        guides: { title: Guides, about: "The guides to this machine, its systems and its programs" }
+        program: { title: This program }
+        input: { title: Keyboard and mouse }
+        screens: { title: Screens, about: "Each screen and where it is shown" }
+        machine: { title: The machine, about: "Speed, the disk, snapshots" }
+        network: { title: Network and serial lines }
+        inside: { title: Looking inside, about: "The running kernel, memory and the MMU, for debugging" }
+        page: { title: This page, about: "Preferences, and what the Machine Room is" }
 
 sun-workstation-type4:
   kind: machine
@@ -193,6 +213,9 @@ simcity-x11:
     In the editor the left button applies the tool and Control-left constrains it, the middle
     drags the view, the right is the tool pie; arrow keys pan and Tab applies the tool once
     (PAGE-AND-GUEST.md).
+  options:
+    places:
+      start: { program: true }
 
 simcity-hyperlook:
   kind: app

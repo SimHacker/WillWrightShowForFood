@@ -13,6 +13,9 @@ another CPU behind the same interface) is organized by one simple idea:
    a column under it, in the order they were put in, and dragged into another order after.
 4. **Then they share views, and move between them.** (To come; see below.)
 
+Where this goes next, the outline starting nearly empty with the rest on a shelf, the base menu,
+pies on rows, docks, frames and spaces, is in [WEBTOP.md](WEBTOP.md).
+
 The grain is the person's choice: the whole dance, or just its play button; all of the CPU,
 or just the 15 bytes at $C041 that twist the music.
 

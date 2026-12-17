@@ -48,6 +48,8 @@ export function pathTo(id) {
 
 /** Open the nodes on the way to a place, then bring it into view and flash it. @param {string} id */
 export async function goTo(id) {
+	// A place just brought out of the shelf is drawn a moment later, and is known only then.
+	for (let tries = 60; !places.get(id)?.drawn && tries > 0; tries--) await new Promise((r) => setTimeout(r, 16));
 	const path = pathTo(id);
 	reveal.ids = path;
 	reveal.n++;

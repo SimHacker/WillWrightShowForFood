@@ -3,6 +3,8 @@
 	import { openNodeWindow } from './node-window.js';
 	import { reveal } from './outline-reveal.svelte.js';
 	import { register } from './places.svelte.js';
+	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import { CENTER, pie } from '@micropolis/pie';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
@@ -16,6 +18,12 @@
 	 * `detach` gives the row a ⧉ that moves the content into a tab of its own (node-window.js)
 	 * and back; the row stays as its proxy. Only content that uses its own document, not the
 	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own").
+	 *
+	 * Everything the row's buttons and keys do is also on the row's pie (WEBTOP.md, "The row's
+	 * pie"), opened by a right press on the row or the Menu key (or Shift-F10) on its title, with
+	 * the same directions on every row: up and down move it, left puts it away, right gives it a
+	 * tab of its own, up and right pins it, and the centre opens or closes it. A direction a row
+	 * has nothing for stays empty.
 	 */
 	/** @typedef {import('svelte').Snippet} Snippet */
 	/** @type {{ id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
@@ -27,6 +35,9 @@
 	const parent = /** @type {string | null} */ (getContext('outline-parent') ?? null);
 	setContext('outline-parent', untrack(() => id));
 	$effect(() => register({ id, title, hint, parent }));
+	/** The page's shelf, where a top node can be put away, to be brought back from Places (shelf.svelte.js). */
+	const shelf = /** @type {import('./shelf.svelte.js').Shelf | undefined} */ (getContext('shelf'));
+	const canPutAway = $derived(!!shelf && parent === null && shelf.has(id) && !shelf.place(id)?.held);
 	const contexts = getAllContexts();
 	const pinned = $derived(!!pin && pin.bar.has(pin.id));
 	const pinLabel = $derived(pin ? (pin.bar.controls.get(pin.id)?.label ?? title) : '');
@@ -66,6 +77,54 @@
 	function toggle() {
 		open = !open;
 		save();
+	}
+
+	/** Where the row's pie is open, and whether by a press (tracked until let go) or a key. @type {{ x: number, y: number, pressed: boolean } | null} */
+	let rowPieAt = $state(null);
+	/** The row's pie: eight directions that mean the same on every row, filled with what this row can do. */
+	const rowPie = $derived(
+		rowPieAt
+			? pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
+					move ? { label: 'Move up', action: 'up' } : undefined,
+					pin ? { label: pinned ? 'Out of the toolbar' : 'Into the toolbar', action: 'pin' } : undefined,
+					detach ? { label: away ? 'Show its tab' : 'A tab of its own', action: 'tab' } : undefined,
+					undefined,
+					move ? { label: 'Move down', action: 'down' } : undefined,
+					undefined,
+					canPutAway ? { label: 'Put away', action: 'away' } : undefined,
+					undefined
+				])
+			: null
+	);
+
+	/** @param {string} choice @param {import('@micropolis/pie').Item | undefined} item */
+	function rowChose(choice, item) {
+		rowPieAt = null;
+		if (choice === CENTER) return toggle();
+		const a = item?.action;
+		if (a === 'up') move?.(id, -1);
+		else if (a === 'down') move?.(id, 1);
+		else if (a === 'pin') pin?.bar.toggle(pin.id);
+		else if (a === 'tab') popOut();
+		else if (a === 'away') shelf?.putAway(id);
+	}
+
+	/** A right press on the row, not on one of its controls: the row's pie. Shift leaves the browser's own menu. @param {MouseEvent} e */
+	function rowPress(e) {
+		const t = /** @type {Element | null} */ (e.target);
+		if (e.button !== 2 || e.shiftKey || !t?.closest || t.closest('a, input, select, textarea')) return;
+		e.preventDefault();
+		e.stopPropagation();
+		rowPieAt = { x: e.clientX, y: e.clientY, pressed: true };
+	}
+
+	/** The Menu key or Shift-F10 on the title: the row's pie, to be picked in. @param {KeyboardEvent} e */
+	function rowMenuKey(e) {
+		if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		rowPieAt = { x: r.left + 40, y: r.top + r.height / 2, pressed: false };
 	}
 
 	/** Into a tab of its own, or to it if it is there. */
@@ -157,6 +216,8 @@
 			if (!t?.closest || t.closest('button, a, input, select, textarea, label, .grip')) return;
 			toggle();
 		}}
+		onmousedown={rowPress}
+		oncontextmenu={(e) => !e.shiftKey && e.preventDefault()}
 		ondragover={(e) => {
 			if (!move || !e.dataTransfer?.types.includes(DRAG)) return;
 			e.preventDefault();
@@ -189,10 +250,11 @@
 				type="button"
 				class="twisty"
 				aria-expanded={open}
-				aria-keyshortcuts={move ? 'Alt+ArrowUp Alt+ArrowDown' : undefined}
+				aria-keyshortcuts={move ? 'Alt+ArrowUp Alt+ArrowDown ContextMenu Shift+F10' : 'ContextMenu Shift+F10'}
+				aria-haspopup="menu"
 				title={hint || (open ? `Close ${title}` : `Open ${title}`)}
 				onclick={toggle}
-				onkeydown={moveKey}
+				onkeydown={(e) => (moveKey(e), rowMenuKey(e))}
 				><span class="tri" aria-hidden="true">{open ? '▾' : '▸'}</span><span class="title">{title}</span></button
 			></span
 		>
@@ -213,6 +275,9 @@
 				title={away ? `Show the tab ${title} is in` : `${title} in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)`}
 				onclick={popOut}>⧉</button
 			>
+		{/if}
+		{#if canPutAway}
+			<button type="button" class="pin away" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (☰, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
 		{/if}
 		{#if actions}<span class="actions">{@render actions()}</span>{/if}
 		{#if typeof summary === 'string'}
@@ -248,6 +313,10 @@
 		{/if}
 	{/if}
 </section>
+
+{#if rowPieAt && rowPie}
+	<PieMenu pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} policy={{ showDelay: 150 }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
+{/if}
 
 {#snippet windowBody()}
 	<div class="window-body">
