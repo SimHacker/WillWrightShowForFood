@@ -230,13 +230,14 @@ export class SunPointer implements PointerDriver {
 	 * Sends the cursor to a corner it stops in, and believes it there: the top left one, or with a
 	 * desktop the top right corner of its last screen, pushing twice past the width of all of them:
 	 * after a resume OpenWindows on two screens dropped most of the first push, 6,000 pixels of
-	 * 6,600, and none of the second. Then it waits for the mouse to send all of it, since a step
-	 * that went out first would cancel some of what the edge stops.
+	 * 6,600, and none of the second, and NeWS 1.1 just started kept 432 of the first 2,000. Then
+	 * it waits for the mouse to send all of it, since a step that went out first would cancel some
+	 * of what the edge stops.
 	 */
 	home(width: number | null): Point {
 		let at: Point;
 		if (width === null) {
-			this.move(-2000, -2000, 4);
+			for (let k = 0; k < 2; k++) this.move(-2000, -2000, 4);
 			at = [0, 0];
 		} else {
 			for (let k = 0; k < 2; k++) this.move(width * 2 + 2000, -3000, 16);

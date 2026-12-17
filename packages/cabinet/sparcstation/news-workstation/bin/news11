@@ -13,4 +13,6 @@ FONTPATH=$NEWSHOME/fonts; export FONTPATH
 NEWSSOCKET=%socketl2000; export NEWSSOCKET
 PATH=$NEWSHOME/bin:$PATH; export PATH
 # What it prints goes to the screen, to ~/news11.log, and to ttya (Serial port A on the page).
-$NEWSHOME/bin/news_server.ss1 "$@" 2>&1 | tee $HOME/news11.log /dev/ttya
+# Its input is /dev/null: what it starts (forkunix, the menus' programs) inherits it, and Emacs
+# reading or setting the console it was started from, from the background, was stopped.
+$NEWSHOME/bin/news_server.ss1 "$@" < /dev/null 2>&1 | tee $HOME/news11.log /dev/ttya

@@ -3,14 +3,15 @@
 # color on the cgthree, highlighting what the pointer is over in the tree from an offscreen copy
 # of each drawn structure.
 #
-# Under OpenWindows 3 (checkOW finds it running), the Lite 3 0 package stands in for NeWS 1.1's
-# lite toolkit, and LiteBegin for its writable systemdict (Lite.ps.3.0, build.sh lite); the
-# prelude and the Deck go to OpenWindows' psh as one file, so they are one session, without the
-# Deck's #! line, which NeWS 1.1's psh skips and OpenWindows' sends to the server. Under news11
-# it is NeWS 1.1's psh, which passes litecyber.ps its arguments, and its own systemdict.
+# Under OpenWindows 3, the Lite 3 0 package stands in for NeWS 1.1's lite toolkit, and
+# LiteBegin for its writable systemdict (Lite.ps.3.0, build.sh lite); the prelude and the Deck
+# go to OpenWindows' psh as one file, so they are one session, without the Deck's #! line, which
+# NeWS 1.1's psh skips and OpenWindows' sends to the server. Under news11 it is NeWS 1.1's psh,
+# which passes litecyber.ps its arguments, and its own systemdict. The server says which it is,
+# as ~/.NeWS asks: OpenWindows' checkOW only finds a server on port 2000, where news11 is too.
 cd /usr/local/psiber || exit 1
-/usr/openwin/lib/checkOW ${DISPLAY-:0} > /dev/null 2>&1
-if [ $? -ne 1 ]; then
+if echo 'systemdict /openwinversion known { (OpenWindows\n) } { (NeWS\n) } ifelse print' |
+	/usr/NeWS/bin/psh 2> /dev/null | grep -s OpenWindows; then
 	T=/tmp/psiber.$$.ps
 	{
 		echo '/LiteWindow where { pop } { /Lite 3 0 findpackage beginpackage LiteBegin } ifelse'

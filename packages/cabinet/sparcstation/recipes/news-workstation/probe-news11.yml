@@ -1,0 +1,70 @@
+recipe: probe-news11
+about: >
+  NeWS 1.1 (news11) on the cgthree from the console, with home/.NeWS, keypad.ps and bin/news11
+  as they are in the repo, fetched from the router (serve:) before the server starts, so a
+  change is tried with no build.sh: the root pie, NeMACS from its Applications pie, then PSIBER
+  from its top slice. Once the server runs it has the console's keyboard, so nothing more is
+  typed to the shell; dev/news11-probe.sh, started first, waits and reports on ttya.
+  keypad.ps is PieMenus/NeWS/keypad.ps, copied into news-workstation/dev/ (gitignored).
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+serve: ../../news-workstation
+steps:
+  - shell: "fetch home/.NeWS ~/.NeWS && fetch dev/keypad.ps && fetch bin/news11 && fetch bin/nemacs && fetch bin/psiber && su root -c 'cp /tmp/keypad.ps /usr/local/news11/keypad.ps; cp /tmp/news11 /tmp/nemacs /tmp/psiber /usr/local/bin'"
+  - wait: 10
+  - shell: "(fetch dev/news11-probe.sh && sh /tmp/news11-probe.sh 250) &"
+  - wait: 3
+  - shell: "sh -c 'while :; do echo BEAT `date`; sleep 30; done' > /dev/ttya &"
+  - wait: 5
+  - shell: "news11 -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 150
+    note: the server paints its desktop, then user.ps and ~/.NeWS load behind "Please wait"
+  - wait: { stable: 10, screen: 2, within: 400 }
+  - shot: up
+  - point: [576, 450]
+  - press: right
+  - wait: 3
+  - point: [611, 401]
+    note: up and right, the Applications slice, at 54 degrees of ten with PSIBER at the top
+  - wait: 2
+  - release: right
+  - wait: 5
+  - shot: apps-menu
+  - click: { at: [554, 382], button: right }
+    note: NeMACS, at 162 degrees in the Applications pie centred where the root pie was released
+  - wait: 1
+  - shot: chose-nemacs
+  - wait: 300
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - shot: nemacs
+  - click: [787, 45]
+    note: into Frame 0's text
+  - wait: 3
+  - type: "Hello from NeWS 1.1\r"
+  - wait: 20
+  - shot: typed
+  - drag: { from: [855, 10], to: [500, 300], button: left }
+    note: Frame 0's title bar, to move it
+  - wait: 20
+  - shot: dragged
+  - point: [500, 300]
+  - press: right
+  - wait: 5
+  - shot: frame-menu
+  - release: right
+  - wait: 10
+  - point: [900, 600]
+  - press: right
+  - wait: 3
+  - point: [900, 540]
+    note: straight up, PSIBER
+  - wait: 2
+  - release: right
+  - wait: 60
+  - click: [120, 160]
+    note: one corner of the Deck (getwholerect)
+  - point: [1000, 860]
+  - click: left
+  - wait: 60
+  - wait: { stable: 5, screen: 2, within: 300 }
+  - shot: deck

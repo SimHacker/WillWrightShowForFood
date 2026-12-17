@@ -1,16 +1,23 @@
-% The NeWS workstation under NeWS 1.1 (news11): pie menus, tab windows and PSIBER.
-% /usr/NeWS/lib/user.ps, Don's of 1989, loads this last. OpenWindows reads ~/.user.ps instead.
+% The NeWS workstation under NeWS 1.1 (news11): pie menus, tab windows, PSIBER, and the rest of
+% Don's 1989 .NeWS (PieMenus/NeWS/.NeWS). /usr/NeWS/lib/user.ps, Don's of 1989, loads this
+% last. OpenWindows reads ~/.user.ps instead. Each part is stopped on its own, so one that fails
+% says so on the server's log (~/news11.log, ttya) and the rest still load.
 systemdict /openwinversion known not {
 systemdict begin
 
+% The mouse one to one. The server takes its input through SunWindows, whose default scaling
+% doubles fast motion, so the page's pointer ran ahead of the browser's. input_from_defaults
+% gives the server's window (WINDOW_PARENT, which the server sets for what it starts) the
+% scaling in ~/.defaults, as .sunview does under SunView.
+{ (/usr/bin/input_from_defaults) forkunix } stopped { (.NeWS: input_from_defaults\n) print } if
+
 % Pie menus: piemenu.ps of 21 November 1989, PSIBER's copy, newer than lib/NeWS's of March
-% 1989. Loading it makes PieMenu the default menu; the root menu, made before, is flipped.
+% 1989. Loading it makes PieMenu the default menu for menus made after; the root menu, made
+% before, is flipped at the end of this file, once everything below has added its items.
 {
   (/usr/local/psiber/piemenu.ps) LoadFile pop
-  /rootmenu where { pop
-    0 (PSIBER) { (psiber) forkunix } /insertitem rootmenu send
-    /rootmenu /flipstyle rootmenu send store
-  } if
+  PieMenu /RetainCanvas? false put
+  0 (PSIBER) { (psiber) forkunix } /insertitem rootmenu send
 } stopped { (.NeWS: the pie menus did not load\n) print } if
 
 % Tab windows: PieMenus/NeWS/tabwin.ps, a DefaultWindow with its label in a tab on the right,
@@ -19,6 +26,219 @@ systemdict begin
   (/usr/local/news11/tabwin.ps) LoadFile pop
   /DefaultWindow TabWindow store
 } stopped { (.NeWS: the tab windows did not load\n) print } if
+
+/UserName /don def
+UserProfile /UserName (don) put
+
+% The hosts netsecurity.ps (loaded by user.ps) lets connect: the University of Maryland's, and
+% the cabinet's machines and players (build.sh home's /etc/hosts).
+{
+  RemoteHostRegistry begin {
+    bensun.cs.umd.edu tumtum.cs.umd.edu amanda.cs.umd.edu rath.cs.umd.edu
+    ballast.cs.umd.edu flubber.cs.umd.edu haigha.cs.umd.edu
+    witsend.cs.umd.edu
+    brillig.umd.edu gyre.umd.edu mimsy.umd.edu
+    news1 news2 news3 news4 news5 news6 news7 news8 news9
+    tumtum titan m0 m1 m2 m3 player0 player1 player2 player3
+  } {true def} forall
+  end
+} stopped { (.NeWS: RemoteHostRegistry\n) print } if
+
+/printexeclevel { % process/xstack level => -
+10 dict begin
+    /level exch def
+    /xstack exch dup type /processtype eq {/ExecutionStack get} if def
+    /p xstack level 2 mul get cvlit def
+    /str 100 string def
+
+    p type {
+      /filetype {
+	(Level %\n    %\n) [level p] printf
+      }
+      /stringtype {
+	(Level %\n    %\n)
+	[ level
+	  p dup length 70 lt
+	  { litstring }
+	  { length (string{%}) sprintf } ifelse
+        ] printf
+
+      }
+      /Default {
+        /ix xstack level 2 mul 1 add get def
+        /i ix def
+	(Level %\n) [level] printf
+	(  { ) print /x 4 def
+	p { /i i 1 sub def
+	    dup type {
+	      /stringtype { litstring }
+	      /nametype { dup xcheck not {(/%) sprintf} { str cvs } ifelse }
+	      /Default { str cvs }
+	    } case					% ai
+	    dup length
+	    i 0 eq {2 add (* )}{1 add ( )} ifelse	% ai str count
+            exch /dx exch def		% ai str
+	    /x x dx add dup 75 ge {(\n    ) print pop 4 dx add} if def
+	    exch print print
+	    pause
+	} forall
+	(} (*%,%)\n) [ix 1 sub p length] printf
+      }
+    } case
+    4 {pause} repeat
+end
+} def
+
+/dbgcopystack { % - => - (copies our op stack to the entered process)
+DbgBreaksExist {
+    DbgDict /DbgEnteredProcess get null ne {
+	count array astore aload			% args
+        {begin clear ClientData aload pop end}		% args proc
+	dbgcall						% -
+    } {
+        ("dbgcopystack" can only be called from an entered process.\n) print
+    } ifelse
+} if
+} def
+
+/po { % obj => - (print object)
+  10 dict begin
+    /tab {(        )print} def
+    {   exch =
+	dup type [
+	    /dicttype {
+		tab dup length exch maxlength (dictionary[%:%]\n) printf
+	    }
+	    /arraytype {
+	        dup xcheck {
+	            tab ==
+	        } {
+	            dup length 0 eq {
+	                tab ==
+	            }{
+	                {tab =} forall
+	            } ifelse
+	        } ifelse
+	    }
+	    /Default {tab =}
+	] case
+    } forall
+  end
+} def
+
+% Snapping windows to each other and the keypad's function keys. undercur.ps, the underline
+% cursor, is not in Don's trees.
+{ (NeWS/snap.ps) LoadFile pop } stopped { (.NeWS: snap.ps\n) print } if
+{ (/usr/local/news11/keypad.ps) LoadFile pop } stopped { (.NeWS: keypad.ps\n) print } if
+
+% The journal demos and Work setup, in the Journalling menu user.ps moved to Applications. The
+% journals are Don's of 1988 and 1989; /usr/NeWS/lib/hello is the one on this disk.
+{
+  /journaldemomenu [
+    (Hello) { (hello) playdemo }
+    (Setup) { (demo.setup) playdemo }
+    (Long) { (demo.long) playdemo }
+    (Medium) { (demo.medium) playdemo }
+    (Short) { (demo.short) playdemo }
+  ] /new DefaultMenu send def
+
+  0 (Work setup) { (work.setup) playdemo }
+  /insertitem journalmenu send
+  3 (Forever) { Journal /PlayForever true put }
+  /insertitem journalmenu send
+  4 (Demos...) journaldemomenu
+  /insertitem journalmenu send
+  5 (Once) { Journal /PlayForever false put }
+  /insertitem journalmenu send
+} stopped { (.NeWS: the journal menu\n) print } if
+
+{
+  2 (Size) { gsave framebuffer setcanvas
+	       currentcursorlocation
+	       [(Size:) vmstatus exch pop exch pop 10 string cvs (KBytes)]
+	       popmsg pop }
+  /insertitem applicationsmenu send
+
+  6 (NeMACS) { (nemacs) forkunix }
+  /insertitem applicationsmenu send
+} stopped { (.NeWS: the applications menu\n) print } if
+
+{
+  /sunview1menu where { pop
+    sunview1menu /searchaction rootmenu send {
+      dup /deleteitem rootmenu send
+    } if
+    2 (SunStools =>) sunview1menu /insertitem applicationsmenu send
+    6 (--) {} /insertitem applicationsmenu send
+  } if
+} stopped { (.NeWS: the SunView menu\n) print } if
+
+% Stuff: New! makes an item of the primary selection, which then types it into the focus.
+{
+  /stuffmenu [
+    (New!) {
+      10 dict begin
+        /ContentsAscii null def
+        currentdict /PrimarySelection selectionrequest
+        ContentsAscii null ne {
+          999
+	  ContentsAscii dup length 24 gt { % index key
+	    0 24 getinterval (>) append % index key>
+          } if
+	  [ ContentsAscii ] {
+	    createevent begin
+	      /Name /InsertValue def
+	      /Action exch def
+	      currentinputfocus dup null ne {
+	        aload pop % can proc
+	        /Process exch def
+	        /Canvas exch def
+	        currentdict sendevent
+	      } if
+	    end % event
+	  } append cvx % index key> proc
+	  /insertitem stuffmenu send
+        } if
+      end % selection-dict
+    }
+  ] /new DefaultMenu send def
+  4 (Stuff =>) stuffmenu /insertitem rootmenu send
+} stopped { (.NeWS: the Stuff menu\n) print } if
+
+% The root menu and its submenus flipped to pies. flipstyle makes new menus, so the names in
+% systemdict are pointed at them (user.ps's redefinemenu), or items added later, as Stuff's New!
+% adds them, would go into the old menus.
+{
+  /rootmenu /flipstyle rootmenu send store
+  [
+    [/applicationsmenu	/rootmenu		(Applications =>)]
+    [/terminalmenu	/applicationsmenu	(Terminals =>)]
+    [/fixedterminalmenu	/terminalmenu		(Fixed =>)]
+    [/ntermmenu		/terminalmenu		(Scrolling =>)]
+    [/journalmenu	/applicationsmenu	(Journalling =>)]
+    [/journaldemomenu	/journalmenu		(Demos...)]
+    [/sunview1menu	/applicationsmenu	(SunStools =>)]
+    [/rootdemomenu	/rootmenu		(Demos =>)]
+    [/userinterfacemenu	/rootmenu		(User Interface =>)]
+    [/lookandfeelmenu	/userinterfacemenu	(Look & Feel =>)]
+    [/netmenu		/rootmenu		(Net =>)]
+    [/stuffmenu		/rootmenu		(Stuff =>)]
+  ] {
+    aload pop exch load exch mark 4 1 roll
+    { redefinemenu } stopped { (.NeWS: redefinemenu\n) print } if
+    cleartomark
+  } forall
+} stopped { (.NeWS: flipping the root menu\n) print } if
+
+% Abbreviations
+/top {/TopChild get} def
+/below {/CanvasBelow get} def
+
+systemdict /abort-o-matic known {
+  abort-o-matic type /processtype eq {
+    abort-o-matic killprocess
+  } if
+} if
 
 end % systemdict
 } if

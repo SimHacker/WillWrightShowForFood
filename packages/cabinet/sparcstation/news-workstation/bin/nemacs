@@ -4,4 +4,11 @@
 # NeWS 1.1; on OpenWindows 3 the driver begins the Lite package first (Lite.ps.3.0), and the
 # server must take a client with no magic cookie, as .cshrc's openwin -noauth starts it. With
 # no server, Emacs runs in the terminal it was started from.
+#
+# NeWS 1.1 starts its menus' programs with TERM=PostScript, and then Emacs takes the server's
+# name from its terminal device, EMACS_DEVICE, not NEWSSERVER (TrmPS.c, MayFindServer): with no
+# terminal it had no server, and exited.
+case "$TERM" in
+ps | PostScript) EMACS_DEVICE=${EMACS_DEVICE-$NEWSSERVER}; export EMACS_DEVICE ;;
+esac
 exec /usr/local/bin/emacs "$@"
