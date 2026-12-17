@@ -1,0 +1,108 @@
+# Pointing devices, as data (INPUT-PROFILES.md, "Devices"); the same fields as keyboards.yml.
+# `buttons` by id with `n`, the device's own number for it (a Sun mouse's bit, a browser's
+# MouseEvent.button). `states` is Buxton's three-state model: 0 out of range, 1 tracking,
+# 2 dragging. A device without state 1 (a finger) cannot point without pressing, so anything a
+# program does on hover needs a mapping.
+
+pointer:
+  kind: pointer
+  name: A pointing device
+  senses: motion
+  dimensions: 2
+  direct: false
+  states: [1, 2]
+  buttons: {}
+
+mouse:
+  extends: [pointer]
+  name: A mouse
+  motion: relative
+  pragmatics:
+    hands: one
+    fine-motor: true
+    about: >-
+      Relative motion and buttons under the fingers. Holding a button while moving (a drag) is
+      the device's state 2; holding two buttons, or a button and a key, is a chord.
+
+sun-mouse:
+  extends: [mouse]
+  name: Sun optical mouse (three buttons)
+  machine: sun
+  about: >-
+    Five-byte packets of relative motion and three buttons on the keyboard's serial line
+    (src/sparc/sunkbd.ts, SunMouse). OPEN LOOK calls the buttons SELECT, ADJUST and MENU.
+  buttons:
+    left: { n: 0, legend: SELECT }
+    middle: { n: 1, legend: ADJUST }
+    right: { n: 2, legend: MENU }
+
+# The person's own devices.
+
+host-mouse:
+  extends: [mouse]
+  name: A host's mouse, as a browser reports it
+  buttons:
+    left: { n: 0 }
+    middle: { n: 1 }
+    right: { n: 2 }
+    back: { n: 3 }
+    forward: { n: 4 }
+
+three-button-wheel-mouse:
+  extends: [host-mouse]
+  name: Three-button mouse with a wheel (the wheel is the middle button)
+  wheels:
+    vertical: { axis: y, notched: true }
+  pragmatics:
+    about: >-
+      Pressing the wheel is the middle button, so a middle-button drag holds the wheel down;
+      rolling it while pressed is easy to do by accident.
+
+trackpad:
+  extends: [pointer]
+  name: Trackpad
+  motion: relative
+  buttons:
+    left: { n: 0, about: a click with one finger }
+    right: { n: 2, about: "a click with two fingers, or Control-click on a Mac" }
+  wheels:
+    scroll: { axis: y, notched: false, about: "two fingers moved, and sideways for x" }
+    pinch: { axis: zoom, notched: false }
+  pragmatics:
+    hands: one
+    about: >-
+      No middle button. A drag is a click held while the finger moves, or a three-finger drag
+      where the system allows it.
+
+touch-screen:
+  extends: [pointer]
+  name: Touch screen
+  senses: position
+  direct: true
+  motion: absolute
+  states: [0, 2]
+  buttons:
+    touch: { n: 0 }
+  gestures: [tap, long-press, two-finger-drag, two-finger-tap, pinch]
+  pragmatics:
+    hands: one
+    fine-motor: false
+    about: >-
+      No tracking: a finger is out of range or pressing. The finger hides what it points at,
+      and a fingertip is larger than most 1990s targets.
+
+# Machines' pointing devices beyond the Sun's.
+
+type340-light-pen:
+  extends: [pointer]
+  name: Type 370 light pen on a Type 340 display
+  machine: pdp7
+  senses: light
+  direct: true
+  motion: absolute
+  states: [0, 1, 2]
+  about: >-
+    Senses the display's beam where the pen is held, so it only sees what is being drawn; the
+    tip switch enables it. The 340's dialect is type340-pen (EVENT-STREAMS.md).
+  buttons:
+    tip: { n: 0, legend: tip switch }

@@ -1,0 +1,41 @@
+# The person's own devices, the second layer from the top (INPUT-PROFILES.md). The person picks
+# the ones they have on the page; each adds the mappings that device needs on any machine. The
+# person's own settings go above these.
+
+three-button-mouse:
+  kind: devices
+  name: Three-button mouse, the wheel as the middle button
+  about: The buttons go to the machine's as they are. What the wheel does is up to each program's layer.
+  device: three-button-wheel-mouse
+
+trackpad:
+  kind: devices
+  name: Trackpad
+  about: >-
+    No middle button: Command-click is the middle button on a Mac. A two-finger click is the
+    right button already.
+  device: trackpad
+  options:
+    middle-by:
+      on: { mac: true, else: false }
+      needs: [chord]
+      relieves: [missing-button]
+      buttons: { Mod+left: middle }
+
+two-button-mouse:
+  kind: devices
+  name: Two-button mouse
+  about: "No middle button: Command-click is the middle button on a Mac."
+  device: host-mouse
+  options:
+    middle-by:
+      on: { mac: true, else: false }
+      needs: [chord]
+      relieves: [missing-button]
+      buttons: { Mod+left: middle }
+
+touch:
+  kind: devices
+  name: Touch screen
+  about: Planned (INPUT-PROFILES.md, step 7).
+  device: touch-screen

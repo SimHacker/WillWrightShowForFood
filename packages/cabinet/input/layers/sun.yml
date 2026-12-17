@@ -1,0 +1,187 @@
+# The Sun's input layers (INPUT-PROFILES.md), bottom to top: the workstation, its window
+# systems, toolkits and programs. A catalog entry names the ones above the workstation in
+# `runs.input`. Each option is on or off (`on`, which may depend on the host) with parameters;
+# a layer above changes only what it names.
+#
+# Each option also says what it is for: `needs`, what using it asks of the person, and
+# `relieves`, what it saves them (INPUT-PROFILES.md, "Marking up the stack").
+
+sun-workstation:
+  kind: machine
+  name: Sun workstation
+  about: >-
+    A SPARCstation with its Type 5 keyboard and three-button mouse. The options here hold for
+    every program on it.
+  devices: { keyboard: sun-type5, mouse: sun-mouse }
+  options:
+    host-keys:
+      on: true
+      about: >-
+        The host's keys as the Sun's. The Mac's Delete (the browser's Backspace) is the Sun's
+        Delete, which SunOS erases with; Option is the Sun's Meta (diamond), for Emacs's M-x;
+        Command, and the Windows key, stay the browser's, with every chord they are in.
+      map:
+        Backspace: Delete
+        ControlRight: ControlLeft
+        AltLeft: MetaLeft
+        AltRight: MetaRight
+        MetaLeft: browser
+        MetaRight: browser
+        ContextMenu: Compose
+    edit-keys:
+      on: { mac: true, else: false }
+      about: >-
+        The Mac's Command chords for Copy, Cut, Paste, Undo and Find are the Sun's own keys for
+        them. Off elsewhere: there they would be Control chords, which Sun programs use.
+      relieves: [keys-the-host-lacks]
+      chords: { Mod+KeyC: Copy, Mod+KeyX: Cut, Mod+KeyV: Paste, Mod+KeyZ: Undo, Mod+Shift+KeyZ: Again, Mod+KeyF: Find }
+    help-key:
+      on: { mac: true, else: false }
+      about: The Sun's Help, at the pointer, from Command-/.
+      relieves: [keys-the-host-lacks]
+      chords: { Mod+Slash: Help }
+    buttons:
+      on: true
+      about: The host's three buttons as the Sun's SELECT, ADJUST and MENU.
+      buttons: { left: left, middle: middle, right: right }
+    keys-at-anchor:
+      on: true
+      about: >-
+        A key pressed on the page's Sun keys goes where the Sun pointer was before the person
+        left the screen: where it rested, was clicked, or was when the lock ended. So Help,
+        Props, Front and Copy act on what was under it, not on the screen's edge.
+      relieves: [pointer-travel, pointer-lock]
+      rest-ms: 400
+    key-bar:
+      on: true
+      about: The Sun keys a host keyboard lacks, as a row of buttons on the page.
+      relieves: [keys-the-host-lacks, chords]
+      keys: [Escape, Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help, Compose, MetaLeft]
+
+# Window systems.
+
+sunview:
+  kind: window-system
+  extends: [sun-workstation]
+  name: SunView
+  about: >-
+    SunOS's own window system. The left keys Stop to Cut act on windows and text as their labels
+    say; which programs use which is to find.
+  options:
+    hold-keys:
+      on: true
+      about: >-
+        Copy, Paste, Cut and Find stay down when pressed on the page, until pressed again, so one
+        can be held while the mouse selects on the screen: SunView's secondary selection, as Don
+        remembers it, is made by holding such a key while selecting. Which keys and which programs
+        is to find on the machine.
+      needs: [two-places]
+      relieves: [keys-the-host-lacks, chords]
+      keys: [Copy, Paste, Cut, Find]
+
+news-1.1:
+  kind: window-system
+  extends: [sun-workstation]
+  name: NeWS 1.1
+  about: >-
+    The left button brings a window to the front, the middle moves it, the right is its menu, and
+    on the background the root menu (Don's pies). What NeWS 1.1's own programs do with the left
+    keys and Help is to find.
+
+openwindows:
+  kind: window-system
+  extends: [sun-workstation]
+  name: OpenWindows (OPEN LOOK, X11/NeWS)
+  about: >-
+    OPEN LOOK: SELECT, ADJUST and MENU on the three buttons; Help shows help for what is under
+    the pointer; Props, Front, Open, Copy, Paste, Cut, Undo, Again and Find act on the window or
+    selection under it.
+  options:
+    key-bar:
+      keys: [Escape, Help, Props, Front, Open, Copy, Paste, Cut, Undo, Again, Find, Stop, Compose, MetaLeft]
+
+# Toolkits. Each names what it adds or takes away from its window system's input; most are
+# still to find.
+
+tnt:
+  kind: toolkit
+  extends: [openwindows]
+  name: The NeWS Toolkit (TNT)
+  about: OPEN LOOK in PostScript, with Don's pie menus and tab windows on this workstation.
+
+lite:
+  kind: toolkit
+  extends: [sun-workstation]
+  name: NeWS 1.1's lite toolkit
+  about: >-
+    LiteWindow and LiteMenu, on NeWS 1.1 or, through the Lite 3 package, on OpenWindows 3. Its
+    focus, frame buttons and menus follow NeWS 1.1's. It names no window system: the entry does,
+    news-1.1 or openwindows.
+
+xview:
+  kind: toolkit
+  extends: [openwindows]
+  name: XView
+
+tk:
+  kind: toolkit
+  extends: [openwindows]
+  name: Tcl/Tk 3
+  about: >-
+    Tk's widgets: Shift-left adjusts a selection, the middle button drags to scroll, menus take
+    any button.
+
+hyperlook:
+  kind: toolkit
+  extends: [tnt]
+  name: HyperLook
+  about: Stacks of TNT objects; its editing and drawing bindings are to find from the stacks.
+
+# Programs.
+
+goodnews:
+  kind: app
+  extends: [news-1.1]
+  name: GoodNeWS 1.2
+  about: >-
+    The right button on the background is its root menu, and in the drawing tool it sizes; the
+    keyboard focus follows the pointer, so keys go where the pointer is.
+
+nemacs:
+  kind: app
+  extends: [lite]
+  name: NeMACS (UniPress Emacs with its NeWS driver)
+  about: Emacs in NeWS windows. Option is Meta; Emacs needs every Control chord.
+  options:
+    edit-keys: { on: false }
+
+psiber:
+  kind: app
+  extends: [lite]
+  name: PSIBER, the CyberSpace Deck
+  about: Pie menus on the right button with mouse-ahead; typing into the Deck.
+
+simcity-x11:
+  kind: app
+  extends: [tk]
+  name: Multi Player SimCity for X11
+  about: >-
+    In the editor the left button applies the tool and Control-left constrains it, the middle
+    drags the view, the right is the tool pie; arrow keys pan and Tab applies the tool once
+    (PAGE-AND-GUEST.md).
+
+simcity-hyperlook:
+  kind: app
+  extends: [hyperlook]
+  name: SimCity, HyperLook Edition
+
+framemaker:
+  kind: app
+  extends: [tnt]
+  name: FrameMaker 2.1.1 for OPEN LOOK
+
+self-4:
+  kind: app
+  extends: [openwindows]
+  name: Self 4.0
+  about: Its three buttons' roles in the Self 4 interface are to find.

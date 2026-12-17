@@ -1,0 +1,160 @@
+# Keyboards, as data (INPUT-PROFILES.md, "Devices"). Each is a spec by id; `extends` merges its
+# ancestors under it. Keys are by id (a KeyboardEvent.code where the host has the same key, the
+# key's own name where it has not); `rows` lay them out for a picture, in quarters of a key:
+# `Id` is 4 wide, `Id/6` six, `Id/4x2` two rows high, `gap/2` a space.
+#
+# Every device says what it senses and what using it takes, after Buxton's taxonomy of input
+# devices and his lexical and pragmatic considerations (1983): `senses` (keys, position,
+# motion, pressure, angle), `direct` (on the screen itself, or through an intermediary),
+# `states` (his three-state model, 1990: 0 out of range, 1 tracking, 2 dragging, for pointers),
+# and `pragmatics`, what it asks of the hands and the body.
+
+keyboard:
+  kind: keyboard
+  name: A keyboard
+  senses: keys
+  direct: false
+  pragmatics:
+    hands: two
+    chords: true            # modifiers held while another key goes down
+    about: >-
+      Discrete keys. Chords ask for two keys at once, which sticky modifiers on a picture of the
+      keyboard replace with two presses.
+  keys: {}
+
+sun-type5:
+  extends: [keyboard]
+  name: Sun Type 5 keyboard (U.S.A.)
+  machine: sun
+  about: >-
+    The Sun Type 5 as the SPARCstation's keyboard serial line speaks it: make and break scan
+    codes at 1200 baud (src/sparc/sunkbd.ts). The keys a host keyboard lacks are the left block,
+    Stop to Cut, and Help, Compose, the two Meta (diamond) keys and Alt Graph.
+  codes: Type 5 scan codes
+  breaks: [1]
+  keys:
+    Help: { legend: "Help", code: 0x76, role: command, about: "Help: Open Look’s help for what is under the pointer" }
+    Escape: { legend: "Esc", code: 0x1d, role: control, about: "Escape, for vi and Emacs, with no pointer lock or full screen to end" }
+    F1: { legend: "F1", code: 0x05, role: function }
+    F2: { legend: "F2", code: 0x06, role: function }
+    F3: { legend: "F3", code: 0x08, role: function }
+    F4: { legend: "F4", code: 0x0a, role: function }
+    F5: { legend: "F5", code: 0x0c, role: function }
+    F6: { legend: "F6", code: 0x0e, role: function }
+    F7: { legend: "F7", code: 0x10, role: function }
+    F8: { legend: "F8", code: 0x11, role: function }
+    F9: { legend: "F9", code: 0x12, role: function }
+    F10: { legend: "F10", code: 0x07, role: function }
+    F11: { legend: "F11", code: 0x09, role: function }
+    F12: { legend: "F12", code: 0x0b, role: function }
+    PrintScreen: { legend: "Pr Sc", code: 0x16, role: system }
+    ScrollLock: { light: 4, legend: "Scroll Lock", code: 0x17, role: lock }
+    Pause: { legend: "Pause", code: 0x15, role: system }
+    AudioVolumeMute: { legend: "Mute", code: 0x2d, role: system }
+    AudioVolumeDown: { legend: "Vol −", code: 0x02, role: system }
+    AudioVolumeUp: { legend: "Vol +", code: 0x04, role: system }
+    Power: { legend: "Power", code: 0x30, role: system, about: "Power, as the Type 5 sends it; what it does is up to the system" }
+    Stop: { legend: "Stop", code: 0x01, role: command, sticky: true, about: "Stop (L1). It stays down until the next key: Stop, then A, is L1-A, the boot PROM’s ok prompt" }
+    Again: { legend: "Again", code: 0x03, role: command, about: "Again (L2): the last thing again" }
+    Backquote: { legend: "`", code: 0x2a, role: character, shifted: "~" }
+    Digit1: { legend: "1", code: 0x1e, role: character, shifted: "!" }
+    Digit2: { legend: "2", code: 0x1f, role: character, shifted: "@" }
+    Digit3: { legend: "3", code: 0x20, role: character, shifted: "#" }
+    Digit4: { legend: "4", code: 0x21, role: character, shifted: "$" }
+    Digit5: { legend: "5", code: 0x22, role: character, shifted: "%" }
+    Digit6: { legend: "6", code: 0x23, role: character, shifted: "^" }
+    Digit7: { legend: "7", code: 0x24, role: character, shifted: "&" }
+    Digit8: { legend: "8", code: 0x25, role: character, shifted: "*" }
+    Digit9: { legend: "9", code: 0x26, role: character, shifted: "(" }
+    Digit0: { legend: "0", code: 0x27, role: character, shifted: ")" }
+    Minus: { legend: "-", code: 0x28, role: character, shifted: "_" }
+    Equal: { legend: "=", code: 0x29, role: character, shifted: "+" }
+    Backspace: { legend: "Back Space", code: 0x2b, role: edit }
+    Insert: { legend: "Insert", code: 0x2c, role: edit }
+    Home: { legend: "Home", code: 0x34, role: edit }
+    PageUp: { legend: "Pg Up", code: 0x60, role: edit }
+    NumLock: { light: 1, legend: "Num Lock", code: 0x62, role: lock }
+    NumpadDivide: { legend: "/", code: 0x2e, role: keypad }
+    NumpadMultiply: { legend: "*", code: 0x2f, role: keypad }
+    NumpadSubtract: { legend: "-", code: 0x47, role: keypad }
+    Props: { legend: "Props", code: 0x19, role: command, about: "Props (L3): the properties of the window or tool under the pointer" }
+    Undo: { legend: "Undo", code: 0x1a, role: command, about: "Undo (L4)" }
+    Tab: { legend: "Tab", code: 0x35, role: control }
+    KeyQ: { legend: "Q", code: 0x36, role: character }
+    KeyW: { legend: "W", code: 0x37, role: character }
+    KeyE: { legend: "E", code: 0x38, role: character }
+    KeyR: { legend: "R", code: 0x39, role: character }
+    KeyT: { legend: "T", code: 0x3a, role: character }
+    KeyY: { legend: "Y", code: 0x3b, role: character }
+    KeyU: { legend: "U", code: 0x3c, role: character }
+    KeyI: { legend: "I", code: 0x3d, role: character }
+    KeyO: { legend: "O", code: 0x3e, role: character }
+    KeyP: { legend: "P", code: 0x3f, role: character }
+    BracketLeft: { legend: "[", code: 0x40, role: character, shifted: "{" }
+    BracketRight: { legend: "]", code: 0x41, role: character, shifted: "}" }
+    Backslash: { legend: "\\", code: 0x58, role: character, shifted: "|" }
+    Delete: { legend: "Delete", code: 0x42, role: edit }
+    End: { legend: "End", code: 0x4a, role: edit }
+    PageDown: { legend: "Pg Dn", code: 0x7b, role: edit }
+    Numpad7: { legend: "7", code: 0x44, role: keypad }
+    Numpad8: { legend: "8", code: 0x45, role: keypad }
+    Numpad9: { legend: "9", code: 0x46, role: keypad }
+    NumpadAdd: { legend: "+", code: 0x7d, role: keypad }
+    Front: { legend: "Front", code: 0x31, role: command, about: "Front (L5): the window under the pointer to the front, or to the back if it is in front" }
+    Copy: { legend: "Copy", code: 0x33, role: command, about: "Copy (L6): the selection to the clipboard" }
+    ControlLeft: { legend: "Control", code: 0x4c, role: modifier, sticky: true }
+    KeyA: { legend: "A", code: 0x4d, role: character }
+    KeyS: { legend: "S", code: 0x4e, role: character }
+    KeyD: { legend: "D", code: 0x4f, role: character }
+    KeyF: { legend: "F", code: 0x50, role: character }
+    KeyG: { legend: "G", code: 0x51, role: character }
+    KeyH: { legend: "H", code: 0x52, role: character }
+    KeyJ: { legend: "J", code: 0x53, role: character }
+    KeyK: { legend: "K", code: 0x54, role: character }
+    KeyL: { legend: "L", code: 0x55, role: character }
+    Semicolon: { legend: ";", code: 0x56, role: character, shifted: ":" }
+    Quote: { legend: "'", code: 0x57, role: character, shifted: "\"" }
+    Enter: { legend: "Return", code: 0x59, role: control }
+    Numpad4: { legend: "4", code: 0x5b, role: keypad }
+    Numpad5: { legend: "5", code: 0x5c, role: keypad }
+    Numpad6: { legend: "6", code: 0x5d, role: keypad }
+    Open: { legend: "Open", code: 0x48, role: command, about: "Open (L7): the window under the pointer to its icon, or the icon to its window" }
+    Paste: { legend: "Paste", code: 0x49, role: command, about: "Paste (L8): the clipboard at the caret" }
+    ShiftLeft: { legend: "Shift", code: 0x63, role: modifier, sticky: true }
+    KeyZ: { legend: "Z", code: 0x64, role: character }
+    KeyX: { legend: "X", code: 0x65, role: character }
+    KeyC: { legend: "C", code: 0x66, role: character }
+    KeyV: { legend: "V", code: 0x67, role: character }
+    KeyB: { legend: "B", code: 0x68, role: character }
+    KeyN: { legend: "N", code: 0x69, role: character }
+    KeyM: { legend: "M", code: 0x6a, role: character }
+    Comma: { legend: ",", code: 0x6b, role: character, shifted: "<" }
+    Period: { legend: ".", code: 0x6c, role: character, shifted: ">" }
+    Slash: { legend: "/", code: 0x6d, role: character, shifted: "?" }
+    ShiftRight: { legend: "Shift", code: 0x6e, role: modifier, sticky: true }
+    ArrowUp: { legend: "↑", code: 0x14, role: edit }
+    Numpad1: { legend: "1", code: 0x70, role: keypad }
+    Numpad2: { legend: "2", code: 0x71, role: keypad }
+    Numpad3: { legend: "3", code: 0x72, role: keypad }
+    NumpadEnter: { legend: "Enter", code: 0x5a, role: keypad }
+    Find: { legend: "Find", code: 0x5f, role: command, about: "Find (L9): the selection again, further on" }
+    Cut: { legend: "Cut", code: 0x61, role: command, about: "Cut (L10): the selection to the clipboard, and out of the text" }
+    CapsLock: { light: 8, legend: "Caps Lock", code: 0x77, role: lock }
+    Alt: { legend: "Alt", code: 0x13, role: modifier, sticky: true }
+    MetaLeft: { legend: "◆", code: 0x78, role: modifier, sticky: true, about: "Meta, the diamond key. It stays down until the next key, for Emacs’s Meta" }
+    Space: { legend: "Space", code: 0x79, role: control, about: "Space" }
+    MetaRight: { legend: "◆", code: 0x7a, role: modifier, sticky: true, about: "Meta, the diamond key. It stays down until the next key, for Emacs’s Meta" }
+    Compose: { light: 2, legend: "Compose", code: 0x43, role: system, about: "Compose: the next two keys make one character, as a and ' make á" }
+    AltGraph: { legend: "Alt Graph", code: 0x0d, role: modifier, sticky: true }
+    ArrowLeft: { legend: "←", code: 0x18, role: edit }
+    ArrowDown: { legend: "↓", code: 0x1b, role: edit }
+    ArrowRight: { legend: "→", code: 0x1c, role: edit }
+    Numpad0: { legend: "0", code: 0x5e, role: keypad }
+    NumpadDecimal: { legend: ".", code: 0x32, role: keypad }
+  rows:
+    - [Help/8, gap/2, Escape, gap/4, F1, F2, F3, F4, gap/2, F5, F6, F7, F8, gap/2, F9, F10, F11, F12, gap/2, PrintScreen, ScrollLock, Pause, gap/2, AudioVolumeMute, AudioVolumeDown, AudioVolumeUp, Power]
+    - [Stop, Again, gap/2, Backquote, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, Minus, Equal, Backspace/8, gap/2, Insert, Home, PageUp, gap/2, NumLock, NumpadDivide, NumpadMultiply, NumpadSubtract]
+    - [Props, Undo, gap/2, Tab/6, KeyQ, KeyW, KeyE, KeyR, KeyT, KeyY, KeyU, KeyI, KeyO, KeyP, BracketLeft, BracketRight, Backslash/6, gap/2, Delete, End, PageDown, gap/2, Numpad7, Numpad8, Numpad9, NumpadAdd/4x2]
+    - [Front, Copy, gap/2, ControlLeft/7, KeyA, KeyS, KeyD, KeyF, KeyG, KeyH, KeyJ, KeyK, KeyL, Semicolon, Quote, Enter/9, gap/16, Numpad4, Numpad5, Numpad6]
+    - [Open, Paste, gap/2, ShiftLeft/9, KeyZ, KeyX, KeyC, KeyV, KeyB, KeyN, KeyM, Comma, Period, Slash, ShiftRight/11, gap/6, ArrowUp, gap/6, Numpad1, Numpad2, Numpad3, NumpadEnter/4x2]
+    - [Find, Cut, gap/2, CapsLock/6, Alt, MetaLeft/6, Space/28, MetaRight/6, Compose, AltGraph/6, gap/2, ArrowLeft, ArrowDown, ArrowRight, gap/2, Numpad0/8, NumpadDecimal]
