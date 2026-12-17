@@ -100,11 +100,17 @@ stack can name.
   - **Command chords on a Mac**: Command-C, X, V, Z, Shift-Z and F are the Sun's Copy, Cut,
     Paste, Undo, Again and Find; Command-/ is Help. NeMACS's layer turns them off.
   - **Command-click as the middle button**, with the trackpad or two-button mouse layer chosen.
-  - **Hold keys** (SunView's layer): Copy, Paste, Cut and Find stay down when pressed on the page
-    until pressed again, for gestures that hold a function key while the mouse selects.
+  - **The mouse on the page** (below): a picture of the Sun mouse beside the Sun keys, whose body
+    is dragged to move the Sun's pointer and whose buttons have pies.
+  - **Hold keys**, an option in SunView's layer, off: Copy, Paste, Cut and Find staying down until
+    pressed again, for SunView's secondary selection. A page key is a plain press otherwise; the
+    general way to hold a key is its pie (below).
 - **Checks**: `apps/ties/scripts/sparc-keys-check.mjs` (the Sun keys as before) and
-  `sparc-input-check.mjs` (chords, the anchor, the trackpad layer), headless against the dev
-  server.
+  `sparc-input-check.mjs` (chords, the anchor, the mouse on the page and its pies, the trackpad
+  layer), headless against the dev server.
+- **Pie menus**: MicropolisCore's `@micropolis/pie`, in layers (shape, layouts, contents, a
+  DOM-free tracker, a Svelte component), with its design and where it is going in its
+  [README](https://github.com/SimHacker/MicropolisCore/blob/main/packages/pie/README.md).
 
 Not yet: the Input panel (devices are chosen with `localStorage['input-devices']` for now), the
 wheel, touch, `runs.input` on the catalog's entries, `when:`.
@@ -135,6 +141,79 @@ phone's keyboard through a hidden text field.
 host keeps (Control-W, N and T in Windows browsers; Control-Space and Control-arrows on macOS).
 `keyboard-lock` uses Chrome's Keyboard Lock in full screen.
 
+## The mouse on the page
+
+Mapping the person's pointer straight onto the machine's screen is one way. The other is
+indirect: the person's pointer and keyboard stay among the page's controls and work pictures of
+the machine's devices, which can be upholstered with whatever makes them easy to use.
+
+- **The mouse** [built]: the Sun mouse drawn beside the Sun keys, its buttons from the device
+  data. Drag its body and the Sun's pointer moves with no button down; the browser locks the
+  pointer to the body for that drag only, and lets it go at the end. A button clicks on a click;
+  pressed and held, it opens its pie: up holds the button down, down lets it go, right
+  double-clicks, left is empty and keeps its place. A held button stays down while the body is
+  dragged, which is a drag on the Sun. The drag's end sets the anchor, so keys from the page go
+  where the mouse left the pointer.
+- **Next**: the wheel on the picture (rolled by dragging it, or by the person's own wheel over
+  it), a gain setting, the other devices drawn the same way (the Apple's paddles, the 340's
+  pen, a SUPDUP keyboard's extra shifts), and touch, where this is the natural way in.
+
+## Pies on keys and buttons [designed]
+
+Every key and button on the page, and on the pictures of devices, gets a pie, as data, so
+holding, repeating and anything else a key can do is a gesture on that key and not a mode of the
+keyboard. A click is still a plain press and release.
+
+- **Press and hold to open it.** Released in the centre, it does nothing.
+- **Up** presses the key and holds it; **down** lets it go. Held keys show held.
+- **Right** repeats the key, at a rate set by how far out the pointer is pulled (the pie's
+  pull-out), until released or pulled back.
+- **Left** is empty for now, its direction kept. Candidates: put the key on the mouse, so a click
+  on the screen sends it there once or each time; a submenu of everything that can be done with a
+  key (send it with modifiers, at the anchor, after a delay, into a macro).
+- **Key-specific pies** come from the device data and the layers. Stop (L1) has A up, which opens
+  a second pie asking "Are you sure?" with Yes down, so L1-A (the abort to the boot PROM) is hard
+  to do by accident and easy when meant. A program's layer can give a key a pie of its own: Help
+  with "help for this", "help index"; Front with "front", "back".
+
+The data, in a machine layer, with per-key and per-layer overrides merging as everything else
+in the stack does:
+
+```yaml
+key-pies:
+  on: true
+  dwell-ms: 300
+  default:                     # every key's pie, by direction
+    up: { label: Hold down, do: press }
+    down: { label: Let go, do: release }
+    right: { label: Repeat, do: repeat, pull: { param: rate, from: 2, to: 30 } }
+    left: {}                   # empty, kept
+  keys:
+    Stop:
+      up: { label: A, pie: { about: "L1-A: the boot PROM's monitor. Are you sure?", down: { label: Yes, do: [press Stop, tap KeyA, release Stop] } } }
+```
+
+The mouse's button pies are the same pie with Double click on the right until repeat is built.
+
+## Recording and playing back
+
+The PDP-7's demo recorder and player (`src/session.ts`, `SessionRecorder` and `replaySession`),
+the SPARC recipes and the angel's macros are one thing: recordings of what the person did,
+played back through a stack. They become one system, on the stream layer of
+[EVENT-STREAMS.md](EVENT-STREAMS.md):
+
+- **Recorded above the mapper**, as events that mean something (a key by its device id, a click
+  at a place, a pie's slice, a drag on the light pen), with the stack that was in force named in
+  the recording's header.
+- **Played back through the stack**, so a recording made with a trackpad plays on a three-button
+  mouse, and one made on the page's pictures plays as the machine's own events.
+- **Raw input kept beside it** when wanted, to run through a better recognizer later, as the
+  hand's frames already are.
+- The PDP-7's demos (the light pen demos, SYMELEC's house, DUEL) move from version 2 sessions to
+  the stream recorder, read through the mapping EVENT-STREAMS.md gives for `sw`, `pen`, `tty`,
+  `poke` and `go`; the demo player becomes the stream player; and the same player plays the
+  angel's macros, parameterized and placed relative to what the angel finds on the screen.
+
 ## The angel at the top
 
 Some gestures will never map well onto a person's devices. SunView's secondary selection, as Don
@@ -149,9 +228,10 @@ under the pointer takes, and offers it there:
 - **A context pie** that leaves the machine's pointer where it is and acts at that place: click
   any button, send the button or key its own trigger took, press Help, Copy, Paste, Props, Front,
   start a secondary selection and end it when the drag is done. Its slices are the options of the
-  stack, so every option is reachable from the screen. Its trigger is an option too: a spare
-  mouse button (the Logitech's side buttons), a chord the program doesn't use, a dwell, a long
-  press on a phone. The keypad picks its slices, as Don's pies do.
+  stack, so every option is reachable from the screen. Its trigger is an option too, and the
+  default is the mouse's side buttons (back and forward), which no program on these machines
+  uses (Don, 17 December 2026); otherwise a chord the program doesn't use, a dwell, a long press
+  on a phone. The keypad picks its slices, as Don's pies do.
 - **Transient overlays** for activities with steps: a dialog the angel fills in, a drag it does
   with a modifier held, a sequence of menu choices.
 - **Macros**: recorded at the person's page as events with meaning, not raw motion
@@ -174,8 +254,10 @@ programs. What each needs:
 **SPARCstation** ([SPARCSTATION.md](SPARCSTATION.md)). Built as above. Next: `runs.input` on
 every SPARC entry; per-program layers found by probes (NeWS 1.1's own use of the left keys and
 Help, GoodNeWS's drawing tool's zoom, NeMACS's scroll commands for the wheel, PSIBER, HyperLook's
-stacks and HyperDraw's zoom and pan, Self 4's buttons); the wheel for SimCity's pan; a Type 4
-keyboard (`extends: [sun-type5]`) for the SS1 and SS2 as Sun shipped them.
+stacks and HyperDraw's zoom and pan, Self 4's buttons); the wheel for SimCity's pan; the Type 4
+keyboard, as the SS1 and SS2 shipped (Don, 17 December 2026: yes, soon): a device that extends
+the Type 5 with its differences, its layout and scan codes to be taken from MAME's Sun keyboard
+and Sun's documentation, not from memory.
 
 **PDP-7 with the Type 340** ([README.md](README.md), [LIGHTPEN.md](LIGHTPEN.md),
 [DEVICES.md](DEVICES.md)). Devices: the teletype's keyboard (upper case, its own control keys),
@@ -230,8 +312,13 @@ pen, when those machines come.
    paddles; SUPDUP and the console. Their pages' own key handling moves into the mapper as the
    Sun's did.
 8. Per-program layers, found by probes and checked by recipes, as each program gets its snapshot.
-9. The angel: `when:` by the program under the pointer, the context pie, transient overlays,
-   macros and programming by demonstration; Screen Angel's keys on a desktop.
+9. The angel: `when:` by the program under the pointer, the context pie on the mouse's side
+   buttons, transient overlays, macros and programming by demonstration; Screen Angel's keys on
+   a desktop.
+10. Pies on every key and button, from the data: hold, let go, repeat by pull-out, key-specific
+   pies (L1-A with its confirmation).
+11. Recording and playback as one system: the PDP-7's demos, the SPARC recipes and the angel's
+   macros, recorded above the mapper and played through the stack.
 
 ↑ [PAGE-AND-GUEST.md](sparcstation/PAGE-AND-GUEST.md) · [EVENT-STREAMS.md](EVENT-STREAMS.md) ·
 [WORKSTATIONS.md](WORKSTATIONS.md) · [sparcstation/WORK-CONTEXT.md](sparcstation/WORK-CONTEXT.md)

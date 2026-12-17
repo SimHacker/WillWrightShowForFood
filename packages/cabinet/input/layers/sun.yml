@@ -69,12 +69,12 @@ sunview:
     say; which programs use which is to find.
   options:
     hold-keys:
-      on: true
+      on: false
       about: >-
-        Copy, Paste, Cut and Find stay down when pressed on the page, until pressed again, so one
-        can be held while the mouse selects on the screen: SunView's secondary selection, as Don
-        remembers it, is made by holding such a key while selecting. Which keys and which programs
-        is to find on the machine.
+        Off: a page key is a plain press and release. On, Copy, Paste, Cut and Find stay down when
+        pressed on the page until pressed again, for SunView's secondary selection (a function
+        key held while the mouse selects), which few people use. The general way to hold any key
+        is its pie (INPUT-PROFILES.md, "Pies on keys and buttons").
       needs: [two-places]
       relieves: [keys-the-host-lacks, chords]
       keys: [Copy, Paste, Cut, Find]

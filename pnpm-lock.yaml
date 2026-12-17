@@ -24,6 +24,9 @@ importers:
       '@micropolis/city':
         specifier: link:../../../MicropolisCore/packages/city
         version: link:../../../MicropolisCore/packages/city
+      '@micropolis/pie':
+        specifier: link:../../../MicropolisCore/packages/pie
+        version: link:../../../MicropolisCore/packages/pie
       '@wwsff/cabinet':
         specifier: workspace:*
         version: link:../../packages/cabinet

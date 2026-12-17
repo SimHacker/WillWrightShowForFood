@@ -34,6 +34,11 @@
 	 * The Sun keys a host keyboard lacks: the short row (Stop to Help, Compose and Meta), or the
 	 * whole Type 5. A click presses the key and lets it go; the keys that stay down until the
 	 * next one (`latched`) are the parent's to keep.
+	 *
+	 * Designed, not built (INPUT-PROFILES.md, "Pies on keys and buttons"): pressed and held, every
+	 * key here opens a pie from the input stack's data: up holds it down, down lets it go, right
+	 * repeats it at a rate set by how far out the pointer is pulled, left is kept empty, and a key
+	 * can have a pie of its own (Stop's A, with "Are you sure?", for L1-A).
 	 * `bar` names the short row's keys (the stack's key-bar option).
 	 * @type {{ full?: boolean, compact?: boolean, latched?: number[], leds?: number, bar?: string[], onkey: (code: number) => void }}
 	 */

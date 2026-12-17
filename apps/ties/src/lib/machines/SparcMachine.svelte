@@ -49,6 +49,7 @@
 	import { askedSnapshot, cartridgeOf, snapshotAsked } from '../snapshot-shelf.js';
 	import Pinnable from '../Pinnable.svelte';
 	import SunKeys, { STICKY } from './SunKeys.svelte';
+	import VirtualMouse from './VirtualMouse.svelte';
 	import { stackFor, mapperFor } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
@@ -245,6 +246,8 @@
 	const holdKeys = $derived(
 		inputStack.options['hold-keys']?.on ? /** @type {string[]} */ (inputStack.options['hold-keys'].params.keys ?? []).map((id) => mapper.keyboard.keys[id]?.code).filter((c) => c !== undefined) : []
 	);
+	/** The machine mouse's buttons, for the mouse on the page, in their order. */
+	const mouseButtons = $derived(Object.values(mapper.mouse?.buttons ?? {}).sort((a, b) => a.n - b.n));
 	/** Keys pressed on the page go where the Sun pointer was before the pointer left the screen. */
 	const keysAtAnchor = $derived(!!inputStack.options['keys-at-anchor']?.on);
 	const restMs = $derived(Number(inputStack.options['keys-at-anchor']?.params['rest-ms'] ?? 400));
@@ -1420,6 +1423,12 @@
 
 {#snippet sunKeysRow(/** @type {boolean} */ compact)}
 	<span class="sunkeys">
+		<VirtualMouse
+			buttons={mouseButtons}
+			onmove={(dx, dy) => send({ type: 'mouse', dx, dy })}
+			onbutton={(n, down) => press(n, down)}
+			onrest={() => keysAtAnchor && send({ type: 'anchor', op: 'set' })}
+		/>
 		<SunKeys {compact} {latched} {leds} bar={keyBar} onkey={sunKey} />
 		{@render stopButton()}
 	</span>

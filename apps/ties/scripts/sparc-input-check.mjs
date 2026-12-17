@@ -30,9 +30,12 @@ await context.addInitScript(() => {
 		if (msg?.type === 'key') globalThis.__sent.push(['key', msg.code, msg.down, !!msg.after]);
 		else if (msg?.type === 'button') globalThis.__sent.push(['button', msg.n, msg.down]);
 		else if (msg?.type === 'anchor') globalThis.__sent.push(['anchor', msg.op]);
+		else if (msg?.type === 'mouse') globalThis.__sent.push(['mouse', msg.dx, msg.dy]);
 		return post.call(this, msg, t);
 	};
-	Element.prototype.requestPointerLock = function () {};
+	Element.prototype.requestPointerLock = function () {
+		return Promise.resolve();
+	};
 });
 const page = await context.newPage();
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
@@ -76,6 +79,49 @@ await page.waitForTimeout(300);
 const helped = (await sent()).filter((x) => x[0] !== 'button');
 if (process.env.SHOW) console.log(JSON.stringify(helped));
 ok('Help from the page goes back to the anchor, then is pressed there', same(helped, [['anchor', 'go'], ['key', 0x76, true, true], ['key', 0x76, false, true]]));
+
+// The mouse on the page: its body moves the Sun pointer with no button; its buttons click, and
+// their pies hold and let go.
+const vmouse = toolbar.locator('.vmouse');
+const vb = await vmouse.locator('.body').boundingBox();
+await sent();
+await page.mouse.move(vb.x + vb.width / 2, vb.y + vb.height / 2);
+await page.mouse.down();
+await page.mouse.move(vb.x + vb.width / 2 + 40, vb.y + vb.height / 2 + 10, { steps: 4 });
+await page.mouse.up();
+await page.waitForTimeout(200);
+const dragged = await sent();
+if (process.env.SHOW) console.log(JSON.stringify(dragged));
+const moved = only(dragged, 'mouse').reduce((a, m) => [a[0] + m[1], a[1] + m[2]], [0, 0]);
+ok('dragging the mouse’s body moves the Sun pointer, with no button', moved[0] === 40 && moved[1] === 10 && only(dragged, 'button').length === 0);
+const left = vmouse.locator('.b').nth(0);
+const lb = await left.boundingBox();
+await page.mouse.move(lb.x + lb.width / 2, lb.y + lb.height / 2);
+await page.mouse.down();
+await page.mouse.up();
+await page.waitForTimeout(200);
+ok('a click on its left button clicks the Sun’s', same(only(await sent(), 'button'), [['button', 0, true], ['button', 0, false]]));
+const middle = vmouse.locator('.b').nth(1);
+const mb = await middle.boundingBox();
+const mx = mb.x + mb.width / 2;
+const my = mb.y + mb.height / 2;
+await page.mouse.move(mx, my);
+await page.mouse.down();
+await page.waitForTimeout(400);
+await page.mouse.move(mx, my - 50, { steps: 5 });
+await page.waitForTimeout(200);
+ok('pressed and held, its pie shows', (await page.locator('.pie').count()) === 1);
+await page.screenshot({ path: process.env.PIE_SHOT ?? '/tmp/sparc-pie.png', clip: { x: mx - 140, y: my - 140, width: 280, height: 280 } });
+await page.mouse.up();
+await page.waitForTimeout(200);
+ok('flicked up, the middle button is held down', same(only(await sent(), 'button'), [['button', 1, true]]) && (await middle.getAttribute('aria-pressed')) === 'true');
+await page.mouse.move(mx, my);
+await page.mouse.down();
+await page.waitForTimeout(400);
+await page.mouse.move(mx, my + 50, { steps: 5 });
+await page.mouse.up();
+await page.waitForTimeout(200);
+ok('flicked down, it is let go', same(only(await sent(), 'button'), [['button', 1, false]]));
 
 await page.evaluate(() => localStorage.setItem('input-devices', JSON.stringify(['trackpad'])));
 await page.reload();
