@@ -21,6 +21,10 @@ export const layers = library(layerFiles);
 
 export const host = hostFrom(globalThis.navigator);
 
+/** Layer names already reported as unknown, so each is reported once. @type {Set<string>} */
+const warned = new Set();
+for (const lib of [devices, layers]) for (const p of lib.problems) console.warn(`input: ${p.source}: ${p.message}`);
+
 const DEVICES_KEY = 'input-devices';
 
 /** The person's devices layers (host.yml), by id, as they chose them. @returns {string[]} */
@@ -53,6 +57,7 @@ export const deviceLayers = () => layers.ids().filter((id) => layers.resolve(id)
 export function stackFor(machine, named, user = []) {
 	const ids = [machine, ...(Array.isArray(named) ? named.map(String) : typeof named === 'string' ? [named] : []), ...myDevices()];
 	const known = ids.filter((id) => layers.has(id));
+	for (const id of ids) if (!layers.has(id) && !warned.has(id)) (warned.add(id), console.warn(`input: no layer named ${id} (packages/cabinet/input/layers); left out`));
 	return resolveStack(layers, known, host, user);
 }
 

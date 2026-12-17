@@ -10,6 +10,10 @@
 	 * button and holds it, down lets it go; right double-clicks, until repeat by pull-out distance
 	 * comes; left is left empty, its place kept. A held button stays down while the body is
 	 * dragged, which is a drag on the machine.
+	 *
+	 * From the keyboard: the body takes the arrow keys (eight pixels a press, one with Shift), and
+	 * a button takes Enter or Space to click (or to let go, when held), H to hold it down, L to
+	 * let it go and D to double-click.
 	 */
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { CENTER, pie } from '@micropolis/pie';
@@ -47,6 +51,31 @@
 			{ label: 'Let go', action: 'release', disabled: !down },
 			undefined
 		]);
+	/** The open button's pie, made once for as long as it is open and the button's state the same. */
+	const openPie = $derived(open ? buttonPie(held.includes(open.n)) : null);
+
+	/** A button from the keyboard: Enter or Space clicks, H holds, L lets go, D double-clicks. @param {KeyboardEvent} e @param {number} n */
+	function buttonKey(e, n) {
+		const k = e.key.toLowerCase();
+		if (k === 'enter' || k === ' ') held.includes(n) ? hold(n, false) : click(n);
+		else if (k === 'h') hold(n, true);
+		else if (k === 'l') hold(n, false);
+		else if (k === 'd') click(n, 2);
+		else return;
+		e.preventDefault();
+		e.stopPropagation();
+	}
+
+	/** The body from the keyboard: the arrows move the pointer, eight pixels or with Shift one. @param {KeyboardEvent} e */
+	function bodyKey(e) {
+		const step = e.shiftKey ? 1 : 8;
+		const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+		if (!d) return;
+		e.preventDefault();
+		e.stopPropagation();
+		onmove(d[0], d[1]);
+		onrest?.();
+	}
 
 	/** @param {number} n */
 	function click(n, times = 1) {
@@ -105,7 +134,7 @@
 	/** @param {PointerEvent} e */
 	function bodyMove(e) {
 		if (!dragging) return;
-		const locked = document.pointerLockElement === body;
+		const locked = body?.ownerDocument.pointerLockElement === body;
 		const dx = locked ? e.movementX : e.clientX - last.x;
 		const dy = locked ? e.movementY : e.clientY - last.y;
 		last = { x: e.clientX, y: e.clientY };
@@ -122,7 +151,8 @@
 		if (!dragging) return;
 		dragging = false;
 		body?.releasePointerCapture(e.pointerId);
-		if (document.pointerLockElement === body) document.exitPointerLock();
+		const doc = body?.ownerDocument;
+		if (doc && doc.pointerLockElement === body) doc.exitPointerLock();
 		onrest?.();
 	}
 </script>
@@ -134,28 +164,29 @@
 				type="button"
 				class={['b', { down: held.includes(b.n) }]}
 				aria-pressed={held.includes(b.n) || undefined}
-				aria-label={`${b.legend ?? b.id} button: click to click, press for more`}
+				aria-label={`The Sun mouse's ${b.id} button${b.legend ? ` (${b.legend})` : ''}: Enter clicks, H holds it down, L lets it go, D double-clicks`}
 				onpointerdown={(e) => buttonDown(e, b.n)}
+				onkeydown={(e) => buttonKey(e, b.n)}
 				onclick={(e) => e.preventDefault()}
 			></button>
 		{/each}
 	</span>
-	<span
+	<button
+		type="button"
 		class="body"
-		role="slider"
-		tabindex="-1"
-		aria-label="Drag to move the Sun's pointer"
-		aria-valuenow={0}
+		aria-label="Move the Sun's pointer: drag this, or use the arrow keys, with Shift for one pixel"
 		bind:this={body}
 		onpointerdown={bodyDown}
 		onpointermove={bodyMove}
 		onpointerup={bodyUp}
 		onpointercancel={bodyUp}
-	>{held.length ? 'drag' : 'move'}</span>
+		onkeydown={bodyKey}
+		onclick={(e) => e.preventDefault()}>{held.length ? 'drag' : 'move'}</button
+	>
 </span>
 
-{#if open}
-	<PieMenu pie={buttonPie(held.includes(open.n))} at={open.at} pressed={true} policy={{ showDelay: 200 }} onchoose={chose} oncancel={() => (open = null)} />
+{#if open && openPie}
+	<PieMenu pie={openPie} at={open.at} pressed={true} policy={{ showDelay: 200 }} onchoose={chose} oncancel={() => (open = null)} />
 {/if}
 
 <style>
@@ -191,6 +222,9 @@
 	}
 	.body {
 		display: block;
+		width: 100%;
+		padding: 0;
+		font: inherit;
 		height: 1.5rem;
 		border: 1px solid #6b655a;
 		border-top: none;

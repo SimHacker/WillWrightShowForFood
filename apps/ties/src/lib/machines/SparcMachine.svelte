@@ -238,6 +238,11 @@
 	const inputStack = $derived(stackFor('sun-workstation', entry.runs?.input, userLayers));
 	/** Host keys and buttons into the Type 5 and the Sun mouse, by the stack. */
 	const mapper = $derived(mapperFor(inputStack));
+	// A new stack makes a new mapper: what the old one still held down is let go first.
+	$effect(() => {
+		const m = mapper;
+		return () => sendOut(m.reset());
+	});
 	/** The key bar's keys, by id, or none when it is off. */
 	const keyBar = $derived(inputStack.options['key-bar']?.on ? /** @type {string[]} */ (inputStack.options['key-bar'].params.keys ?? []) : []);
 	/**
@@ -1431,7 +1436,7 @@
 		<VirtualMouse
 			buttons={mouseButtons}
 			onmove={(dx, dy) => send({ type: 'mouse', dx, dy })}
-			onbutton={(n, down) => press(n, down)}
+			onbutton={(n, down) => send({ type: 'button', n, down })}
 			onrest={() => keysAtAnchor && send({ type: 'anchor', op: 'set' })}
 		/>
 		<SunKeys {compact} {latched} {leds} bar={keyBar} keyboard={mapper.keyboard.id} onkey={sunKey} />

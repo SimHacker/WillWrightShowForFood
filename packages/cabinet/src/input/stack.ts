@@ -27,12 +27,17 @@ export interface Host {
 	touch: boolean;
 }
 
-/** The host from a browser's navigator, or a Node process. */
+/**
+ * The host from a browser's navigator. An iPad says it is a Mac, and gives itself away by having
+ * touch points, which no Mac has.
+ */
 export function hostFrom(nav?: { platform?: string; userAgent?: string; maxTouchPoints?: number }): Host {
 	const ua = `${nav?.platform ?? ""} ${nav?.userAgent ?? ""}`;
-	const os: Os = /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : /Linux|X11/.test(ua) ? "linux" : "other";
-	const touch = (nav?.maxTouchPoints ?? 0) > 0 && (os === "ios" || os === "android");
-	return { os: os === "mac" && (nav?.maxTouchPoints ?? 0) > 1 && /iPad|Mobile/.test(ua) ? "ios" : os, pointer: touch ? "touch" : "mouse", touch };
+	const points = nav?.maxTouchPoints ?? 0;
+	let os: Os = /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : /Linux|X11/.test(ua) ? "linux" : "other";
+	if (os === "mac" && points > 1) os = "ios";
+	const touch = os === "ios" || os === "android";
+	return { os, pointer: touch ? "touch" : "mouse", touch };
 }
 
 /**

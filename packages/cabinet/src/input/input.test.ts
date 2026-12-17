@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
 import { TYPE5_CODES } from "../sparc/sunkbd.js";
-import { InputMapper, Library, device, isKeyboard, isPointer, layout, resolveStack, type Host, type HostKey, type Layer } from "./index.js";
+import { InputMapper, Library, device, hostFrom, isKeyboard, isPointer, layout, resolveStack, type Host, type HostKey, type Layer } from "./index.js";
 
 const root = new URL("../../input/", import.meta.url);
 
@@ -82,10 +82,19 @@ test("the Sun workstation maps every host key as the page did, Option as Meta", 
 test("Command chords: the Sun's Copy on a Mac, the browser's otherwise", () => {
 	const m = mapper(["openwindows"], mac);
 	assert.deepEqual(m.key(k("MetaLeft", true, { meta: true })), { out: [], browser: true });
-	assert.deepEqual(m.key(k("KeyC", true, { meta: true })).out, [{ type: "key", code: 0x33, down: true }]);
-	assert.deepEqual(m.key(k("KeyC", false, { meta: true })).out, [{ type: "key", code: 0x33, down: false }]);
+	// A tap at once: macOS sends no key-up for C while Command is down.
+	assert.deepEqual(m.key(k("KeyC", true, { meta: true })).out, [
+		{ type: "key", code: 0x33, down: true },
+		{ type: "key", code: 0x33, down: false }
+	]);
+	assert.deepEqual(m.key(k("KeyC", true, { meta: true, repeat: true })), { out: [], browser: false }, "its repeats are swallowed");
+	assert.deepEqual(m.key(k("KeyC", false, { meta: true })), { out: [], browser: false }, "and its key-up, if one comes");
+	assert.deepEqual(m.key(k("KeyC", true, { meta: true })).out.length, 2, "and it taps again the next time");
 	assert.equal(m.key(k("KeyR", true, { meta: true })).browser, true);
-	assert.deepEqual(m.key(k("Slash", true, { meta: true })).out, [{ type: "key", code: 0x76, down: true }]);
+	assert.deepEqual(m.key(k("Slash", true, { meta: true })).out, [
+		{ type: "key", code: 0x76, down: true },
+		{ type: "key", code: 0x76, down: false }
+	]);
 });
 
 test("NeMACS leaves the Command chords to the browser, and Control chords to Emacs", () => {
@@ -159,4 +168,18 @@ test("the Type 4: the Type 5's codes where they share keys, its own where not, l
 	assert.deepEqual(problems, []);
 	assert.equal(keys.length, Object.keys(t4.keys).length, "every key placed once");
 	assert.equal(new Set(keys.map((k) => k.id)).size, keys.length);
+});
+
+test("hostFrom: an iPad that says it is a Mac is told by its touch points", () => {
+	assert.deepEqual(hostFrom({ platform: "MacIntel", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", maxTouchPoints: 0 }), { os: "mac", pointer: "mouse", touch: false });
+	assert.deepEqual(hostFrom({ platform: "MacIntel", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", maxTouchPoints: 5 }), { os: "ios", pointer: "touch", touch: true });
+	assert.equal(hostFrom({ platform: "Win32", userAgent: "Windows NT 10.0", maxTouchPoints: 10 }).os, "windows", "a Windows laptop with a touch screen is still a mouse machine");
+	assert.equal(hostFrom({ platform: "Linux armv8l", userAgent: "Android 14", maxTouchPoints: 5 }).pointer, "touch");
+});
+
+test("after a Command chord whose key-up never came, the key typed plainly goes down and up", () => {
+	const m = mapper(["openwindows"], mac);
+	m.key(k("KeyC", true, { meta: true }));
+	assert.deepEqual(m.key(k("KeyC", true)).out, [{ type: "key", code: 0x66, down: true }]);
+	assert.deepEqual(m.key(k("KeyC", false)).out, [{ type: "key", code: 0x66, down: false }]);
 });

@@ -81,7 +81,6 @@ sun-workstation-type4:
         End: Numpad1
         PageDown: Numpad3
         Insert: Numpad0
-        Backspace: Delete
 
 # Window systems.
 

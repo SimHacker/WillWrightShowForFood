@@ -8,7 +8,9 @@
  *              left to the browser. A host code that names one of the keyboard's keys is that key.
  *              A modifier left to the browser makes every chord with it the browser's.
  *   (chords)   any option with `chords: { "Mod+KeyC": Copy }`: a host chord as one device key. The
- *              chord's modifiers that were already sent to the machine are let go around it.
+ *              chord's modifiers that were already sent to the machine are let go around it. A
+ *              chord with Command (Meta) is a tap, pressed and let go at once: while Command is
+ *              down, macOS sends the browser no key-up for the other key, so holding can't be told.
  *   (buttons)  any option with `buttons: { left: left, "Mod+left": middle }`: host buttons as
  *              device buttons. A plain name matches whatever modifiers are held; a chord matches
  *              exactly.
@@ -80,6 +82,8 @@ export class InputMapper {
 	private suspended = new Set<string>();
 	/** Host keys down as a chord, and what they pressed and let go. */
 	private chording = new Map<string, { code: number; suspended: string[] }>();
+	/** Host keys tapped as a Command chord, whose key-up, if one comes, is not the browser's. */
+	private tapped = new Set<string>();
 	/** Host buttons down and the device button each pressed. */
 	private pressed = new Map<number, { n: number; suspended: string[] }>();
 	problems: string[] = [];
@@ -148,6 +152,7 @@ export class InputMapper {
 	key(e: HostKey): Mapped {
 		const out: DeviceEvent[] = [];
 		if (!e.down) {
+			if (this.tapped.delete(e.code)) return { out, browser: false };
 			const ch = this.chording.get(e.code);
 			if (ch) {
 				this.chording.delete(e.code);
@@ -162,6 +167,7 @@ export class InputMapper {
 			return { out, browser: false };
 		}
 		if (this.chording.has(e.code) || this.sent.has(e.code)) return { out, browser: false };
+		if (e.repeat && this.tapped.has(e.code)) return { out, browser: false };
 		const mods = held(e);
 		const chord = this.chords.find((c) => c.name === e.code && sameSet(c.mods, mods));
 		if (chord) {
@@ -169,9 +175,16 @@ export class InputMapper {
 			if (!key) return { out, browser: true };
 			const suspended = this.suspend(chord.mods, out);
 			out.push({ type: "key", code: key.code, down: true });
-			this.chording.set(e.code, { code: key.code, suspended });
+			if (chord.mods.has("Meta")) {
+				out.push({ type: "key", code: key.code, down: false });
+				this.resume(suspended, out);
+				this.tapped.add(e.code);
+			} else this.chording.set(e.code, { code: key.code, suspended });
 			return { out, browser: false };
 		}
+		// A plain press: any key-up owed from a Command chord on this key never came (macOS), and
+		// this press's own key-up must go through.
+		this.tapped.delete(e.code);
 		const id = this.keyFor(e.code);
 		if (id === undefined || id === "browser" || this.browserFlags(e)) return { out, browser: true };
 		const key = this.keyboard.keys[id];
@@ -225,6 +238,7 @@ export class InputMapper {
 		this.chording.clear();
 		this.sent.clear();
 		this.suspended.clear();
+		this.tapped.clear();
 		return out;
 	}
 }

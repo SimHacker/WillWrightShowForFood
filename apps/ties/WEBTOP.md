@@ -43,12 +43,15 @@ Kando's menu editor, the bags of Ultima Online and Glitch.
   which opens the nodes on the way and brings the place into view. The first thing every later
   way in is built on.
 - **The places pie** (`PlacesPie.svelte`) [new]: the places as nested pie menus, from
-  MicropolisCore's `@micropolis/pie`: the top places in Blender's order, overflow as lists in
-  the south and north slices, each place with places in it a submenu whose first item goes to it
-  and whose way back is pinned opposite the direction it was opened in. It opens on the mouse's
-  side buttons anywhere on the page (kept from the browser's back and forward) or from the
-  toolbar's ◔ Places, pressed and flicked. Checked headless: the pie, a choice bringing its node
-  into view, the side button.
+  MicropolisCore's `@micropolis/pie`: the top places in Blender's order, at most eight to a pie
+  with the rest behind "More…" (the outline's order taken as the order of importance), each
+  place with places in it a submenu whose first item goes to it and whose way back is pinned
+  opposite the direction it was opened in. It opens on the mouse's side buttons anywhere on the
+  page (kept from the browser's back and forward) or from the toolbar's ◔ Places, pressed and
+  flicked; from the keyboard, Enter on Places, then the arrows to aim, Tab to step, Enter to
+  choose, with what is current spoken to a screen reader. Checked headless
+  (`scripts/places-pie-check.mjs`): by pointer and by keyboard, a choice bringing its node into
+  view, the side button.
 
 ## Where it goes
 
@@ -94,6 +97,10 @@ they want to be.
   against bringing labels to the pointer.
 - The places are known only once drawn. A node could declare its children's titles without
   drawing them, so the pie knows a closed node's insides.
-- Nineteen places in one pie is past what a pie does well. The guides (at most eight, then
-  rings, lists, or submenus by group) and grouping the outline's nodes into a few top places
-  matter more as the page grows.
+- "More…" keeps each pie to eight, but it groups by position in the outline, not by meaning.
+  Grouping the outline's nodes into a few named top places (the machine, its screens, its
+  devices, looking inside, the guides) would give submenus people can predict; the outline's
+  order is only a stand-in for importance.
+- The three-surface rule (keyboard, pie, direct manipulation, one command) holds for going to a
+  place; it does not yet hold for the outline's own operations (open, close, move, pin, detach),
+  which are still only buttons on the rows.

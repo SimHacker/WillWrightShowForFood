@@ -83,8 +83,8 @@ stack can name.
   and deep merges (`library.ts`); devices and keyboard layout (`devices.ts`); layers, host
   conditions (`on: { mac: true, else: false }`) and the resolved stack, each option recording
   which layers set it (`stack.ts`); and the mapper from host keys and buttons to device keys and
-  buttons (`mapper.ts`). Eleven tests (`input.test.ts`), among them one that the stack reproduces
-  the page's former hand-coded mapping for every key.
+  buttons (`mapper.ts`). Its tests (`input.test.ts`) include one that the stack reproduces the
+  page's former hand-coded mapping for every key.
 - **The data**: [devices/keyboards.yml](input/devices/keyboards.yml) (the Type 5, 118 keys),
   [devices/pointers.yml](input/devices/pointers.yml) (the Sun mouse, host mice, trackpad, touch
   screen, the 340's light pen), [layers/sun.yml](input/layers/sun.yml) (the workstation, three
@@ -98,10 +98,13 @@ stack can name.
     ring marks the place while the pointer is away. Checked on the OpenWindows desktop: Help from
     the page brings up OPEN LOOK's spot help for the window the pointer rested on.
   - **Command chords on a Mac**: Command-C, X, V, Z, Shift-Z and F are the Sun's Copy, Cut,
-    Paste, Undo, Again and Find; Command-/ is Help. NeMACS's layer turns them off.
+    Paste, Undo, Again and Find; Command-/ is Help. NeMACS's layer turns them off. Each is a tap,
+    pressed and let go at once: while Command is down, macOS sends the browser no key-up for the
+    other key, so the Sun's key could never be held and would never have been let go.
   - **Command-click as the middle button**, with the trackpad or two-button mouse layer chosen.
   - **The mouse on the page** (below): a picture of the Sun mouse beside the Sun keys, whose body
-    is dragged to move the Sun's pointer and whose buttons have pies.
+    is dragged to move the Sun's pointer and whose buttons have pies; from the keyboard, the
+    arrows move it and Enter clicks.
   - **Hold keys**, an option in SunView's layer, off: Copy, Paste, Cut and Find staying down until
     pressed again, for SunView's secondary selection. A page key is a plain press otherwise; the
     general way to hold a key is its pie (below).
@@ -110,15 +113,35 @@ stack can name.
   0x00), and the machine layer `sun-workstation-type4` that picks it and maps the host's arrows
   and editing keys onto its keypad. The worker takes the layout byte from the stack; the page
   draws the stack's keyboard. Opt-in per entry; not yet booted with.
-- **Checks**: `apps/ties/scripts/sparc-keys-check.mjs` (the Sun keys as before) and
-  `sparc-input-check.mjs` (chords, the anchor, the mouse on the page and its pies, the trackpad
-  layer), headless against the dev server.
+- **Checks**, headless against the dev server, in `apps/ties/scripts/`: `sparc-keys-check.mjs`
+  (the Sun keys as before), `sparc-input-check.mjs` (chords, the anchor, the mouse on the page
+  and its pies, the trackpad layer) and `places-pie-check.mjs` (the places pie by pointer and by
+  keyboard, the mouse on the page by keyboard).
 - **Pie menus**: MicropolisCore's `@micropolis/pie`, in layers (shape, layouts, contents, a
   DOM-free tracker, a Svelte component), with its design and where it is going in its
   [README](https://github.com/SimHacker/MicropolisCore/blob/main/packages/pie/README.md).
 
 Not yet: the Input panel (devices are chosen with `localStorage['input-devices']` for now), the
-wheel, touch, `runs.input` on the catalog's entries, `when:`.
+wheel, touch, `when:`.
+
+### Checked, and not
+
+Everything above is checked in a headless Chrome on a Mac, which is not a person at a machine.
+Known to differ, or never tried:
+
+- **A real Mac's keyboard.** Headless Chrome sends key-ups that macOS doesn't (the Command
+  chords above were found this way, by reading, not by the checks). Other chords with Command
+  held may hide more of the same.
+- **Real side buttons.** The places pie opens on a made-up button 3 event; whether Chrome on
+  each system lets the page keep back and forward from the history on `mouseup` is to try with
+  a mouse that has them.
+- **Windows and Linux hosts**, where `Mod` is Control and the layers turn the Command chords off:
+  resolved in tests, never run in a browser there.
+- **Touch**: the layer exists and does nothing yet; an iPad is recognized (it says it is a Mac
+  and gives itself away by its touch points).
+- **The Type 4**: its layout and codes are MAME's, and nothing has booted with it, so SunOS's
+  reading of its layout byte and its keypad arrows are untried.
+- **A screen in a window of its own**: the pies listen on the page's window, not the screen's.
 
 ## The options
 
@@ -159,6 +182,10 @@ the machine's devices, which can be upholstered with whatever makes them easy to
   double-clicks, left is empty and keeps its place. A held button stays down while the body is
   dragged, which is a drag on the Sun. The drag's end sets the anchor, so keys from the page go
   where the mouse left the pointer.
+- **From the keyboard** [built]: the body takes the arrow keys, eight pixels a press and one
+  with Shift; a button takes Enter or Space to click (or let go), H to hold it down, L to let it
+  go, D to double-click. The buttons it holds are its own: the real pointer passing over the
+  screen and off again doesn't let them go.
 - **Next**: the wheel on the picture (rolled by dragging it, or by the person's own wheel over
   it), a gain setting, the other devices drawn the same way (the Apple's paddles, the 340's
   pen, a SUPDUP keyboard's extra shifts), and touch, where this is the natural way in.
@@ -331,8 +358,10 @@ pen, when those machines come.
 ## Order of work
 
 1. Done: the library, the devices and layers as data, the mapper, the Sun page on it, keys at the
-   anchor, the Mac's Command chords, Command-click on trackpads, hold keys; tests and checks.
-2. `runs.input` on the SPARC entries, from their window systems and programs.
+   anchor, the Mac's Command chords, Command-click on trackpads, hold keys, the mouse on the
+   page, the Type 4, `runs.input` on the SPARC entries; tests and checks.
+2. Try what "Checked, and not" lists on real machines: a Mac's keyboard, a mouse with side
+   buttons, Windows, a boot with the Type 4.
 3. The Input panel: the person's devices, each option with its `about`, `needs` and `relieves`,
    on and off, kept per entry; saved snapshots carrying the settings in `SNAPSHOT.yml`.
 4. The wheel and the trackpad, then pinch: SimCity's pan and NeMACS's scrolling.
