@@ -2,15 +2,21 @@
 	import { device, isKeyboard, layout } from '@wwsff/cabinet/input';
 	import { devices } from '../input-stack.js';
 
-	/** The Sun Type 5 (U.S.A.), from packages/cabinet/input/devices/keyboards.yml. */
-	const KB = device(devices, 'sun-type5');
-	if (!isKeyboard(KB)) throw new Error('sun-type5 is not a keyboard');
+	/** A keyboard from packages/cabinet/input/devices/keyboards.yml. @param {string} id */
+	function keyboardOf(id) {
+		const kb = device(devices, id);
+		if (!isKeyboard(kb)) throw new Error(`${id} is not a keyboard`);
+		return kb;
+	}
+	/** The Sun Type 5 (U.S.A.), whose sticky keys the page latches; every Sun keyboard has them. */
+	const KB = keyboardOf('sun-type5');
 
 	/**
-	 * Each key on the picture's grid, and `fit`: its width in quarters for each character of its
-	 * longest word, which sizes its cap's text.
+	 * Each key of a keyboard on the picture's grid, and `fit`: its width in quarters for each
+	 * character of its longest word, which sizes its cap's text.
+	 * @param {import('@wwsff/cabinet/input').Keyboard} kb
 	 */
-	const PLACED = layout(KB).keys.map((k) => ({
+	const placedOf = (kb) => layout(kb).keys.map((k) => ({
 		...k,
 		cap: k.id === 'Space' ? '' : k.legend,
 		title: k.about ?? (k.sticky ? 'It stays down until the next key' : ''),
@@ -24,7 +30,7 @@
 	export const STICKY = new Set(Object.values(KB.keys).filter((k) => k.sticky).map((k) => k.code));
 
 	/** The key bar's keys, by id, as caps: the short row. @param {string[]} ids */
-	const barKeys = (ids) => ids.map((id) => KB.keys[id]).filter((k) => !!k).map((k) => [k.legend, k.code, 4, k.about ?? (k.sticky ? 'It stays down until the next key' : '')]);
+	const barKeys = (ids, k = KB) => ids.map((id) => k.keys[id]).filter((k) => !!k).map((k) => [k.legend, k.code, 4, k.about ?? (k.sticky ? 'It stays down until the next key' : '')]);
 
 	const DEFAULT_BAR = ['Escape', 'Stop', 'Again', 'Props', 'Undo', 'Front', 'Copy', 'Open', 'Paste', 'Find', 'Cut', 'Help', 'Compose', 'MetaLeft'];
 </script>
@@ -40,11 +46,15 @@
 	 * repeats it at a rate set by how far out the pointer is pulled, left is kept empty, and a key
 	 * can have a pie of its own (Stop's A, with "Are you sure?", for L1-A).
 	 * `bar` names the short row's keys (the stack's key-bar option).
-	 * @type {{ full?: boolean, compact?: boolean, latched?: number[], leds?: number, bar?: string[], onkey: (code: number) => void }}
+	 * `keyboard` is the device drawn, by id (the input stack's machine layer names it).
+	 * @type {{ full?: boolean, compact?: boolean, latched?: number[], leds?: number, bar?: string[], keyboard?: string, onkey: (code: number) => void }}
 	 */
-	let { full = false, compact = false, latched = [], leds = 0, bar = DEFAULT_BAR, onkey } = $props();
+	let { full = false, compact = false, latched = [], leds = 0, bar = DEFAULT_BAR, keyboard = 'sun-type5', onkey } = $props();
 
-	const SHORT = $derived(barKeys(bar));
+	const kb = $derived(keyboardOf(keyboard));
+	const PLACED = $derived(placedOf(kb));
+
+	const SHORT = $derived(barKeys(bar, kb));
 
 	const lit = (/** @type {number} */ code) => !!(LIGHTS[code] && leds & LIGHTS[code]);
 </script>
@@ -62,7 +72,7 @@
 
 {#if full}
 	<div class="scroll">
-		<div class="board" role="group" aria-label="The Sun Type 5 keyboard">
+		<div class="board" role="group" aria-label={`The ${kb.name ?? 'Sun keyboard'}`}>
 			{#each PLACED as k (k.col * 8 + k.row)}
 				<span class="at" style:grid-column="{k.col} / span {k.w}" style:grid-row="{k.row} / span {k.h}" style:--fit={k.fit}>
 					{@render cap(k.cap, k.code, k.title)}

@@ -31,6 +31,9 @@ sun-type5:
     codes at 1200 baud (src/sparc/sunkbd.ts). The keys a host keyboard lacks are the left block,
     Stop to Cut, and Help, Compose, the two Meta (diamond) keys and Alt Graph.
   codes: Type 5 scan codes
+  # What the keyboard answers to the host's layout request (MAME's hlekbd.cpp): a Type 5 and a
+  # Type 4 both identify as type 4, and the layout byte tells them apart.
+  layout-code: 0x21
   breaks: [1]
   keys:
     Help: { legend: "Help", code: 0x76, role: command, about: "Help: Open Look’s help for what is under the pointer" }
@@ -158,3 +161,44 @@ sun-type5:
     - [Front, Copy, gap/2, ControlLeft/7, KeyA, KeyS, KeyD, KeyF, KeyG, KeyH, KeyJ, KeyK, KeyL, Semicolon, Quote, Enter/9, gap/16, Numpad4, Numpad5, Numpad6]
     - [Open, Paste, gap/2, ShiftLeft/9, KeyZ, KeyX, KeyC, KeyV, KeyB, KeyN, KeyM, Comma, Period, Slash, ShiftRight/11, gap/6, ArrowUp, gap/6, Numpad1, Numpad2, Numpad3, NumpadEnter/4x2]
     - [Find, Cut, gap/2, CapsLock/6, Alt, MetaLeft/6, Space/28, MetaRight/6, Compose, AltGraph/6, gap/2, ArrowLeft, ArrowDown, ArrowRight, gap/2, Numpad0/8, NumpadDecimal]
+
+sun-type4:
+  extends: [sun-type5]
+  name: Sun Type 4 keyboard (U.S.A.)
+  about: >-
+    The keyboard the SPARCstation 1 and 2 shipped with. The same scan codes as the Type 5 where
+    they share keys, from MAME's hlekbd.cpp (its Type 4 layout and input ports): no separate
+    arrow and editing keys (the arrows are on the keypad, as R8, R10, R12 and R14), a keypad
+    with =, Pause, PrSc, Scroll Lock and Num Lock above it, Line Feed right of the right Shift,
+    Help at the bottom left, a double-height Return, and the layout byte 0x00.
+  layout-code: 0x00
+  keys:
+    # Type 5 keys a Type 4 hasn't.
+    AudioVolumeMute: null
+    AudioVolumeDown: null
+    AudioVolumeUp: null
+    Power: null
+    Insert: null
+    Home: null
+    PageUp: null
+    End: null
+    PageDown: null
+    ArrowUp: null
+    ArrowLeft: null
+    ArrowDown: null
+    ArrowRight: null
+    # Its own. 0x2d is the keypad's = here; the Type 5 reuses it for Mute.
+    NumpadEqual: { legend: "=", code: 0x2d, role: keypad }
+    LineFeed: { legend: "Line Feed", code: 0x6f, role: control }
+    Numpad8: { shifted: "↑" }
+    Numpad4: { shifted: "←" }
+    Numpad6: { shifted: "→" }
+    Numpad2: { shifted: "↓" }
+  breaks: []
+  rows:
+    - [Stop, Again, gap/2, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, Backslash, gap/2, Delete, gap/2, Pause, PrintScreen, ScrollLock, NumLock]
+    - [Props, Undo, gap/2, Escape, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, Minus, Equal, Backspace/8, gap/2, NumpadEqual, NumpadDivide, NumpadMultiply, NumpadSubtract]
+    - [Front, Copy, gap/2, Tab/6, KeyQ, KeyW, KeyE, KeyR, KeyT, KeyY, KeyU, KeyI, KeyO, KeyP, BracketLeft, BracketRight, gap/2, Enter/8x2, gap/2, Numpad7, Numpad8, Numpad9]
+    - [Open, Paste, gap/2, ControlLeft/7, KeyA, KeyS, KeyD, KeyF, KeyG, KeyH, KeyJ, KeyK, KeyL, Semicolon, Quote, Backquote, gap/10, Numpad4, Numpad5, Numpad6, NumpadAdd/4x2]
+    - [Find, Cut, gap/2, ShiftLeft/9, KeyZ, KeyX, KeyC, KeyV, KeyB, KeyN, KeyM, Comma, Period, Slash, ShiftRight/7, LineFeed/6, gap/2, Numpad1, Numpad2, Numpad3]
+    - [Help/8, gap/2, CapsLock/6, Alt, MetaLeft/6, Space/28, MetaRight/6, Compose, AltGraph/6, gap/2, Numpad0/8, NumpadDecimal, NumpadEnter]

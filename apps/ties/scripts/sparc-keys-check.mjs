@@ -74,7 +74,7 @@ ok('Option-x is ◆ Meta with x', same(await keys(), [[0x78, true], [0x65, true]
 
 const twisty = page.locator('button.twisty', { has: page.locator('.title', { hasText: /^The Sun keyboard$/ }) });
 if ((await twisty.getAttribute('aria-expanded')) !== 'true') await twisty.evaluate((el) => el.click());
-const board = page.locator('.outline [aria-label="The Sun Type 5 keyboard"]');
+const board = page.locator('.outline [aria-label^="The Sun Type 5 keyboard"]');
 await board.waitFor();
 const n = await board.getByRole('button').count();
 ok(`the whole Type 5 opens in its node (${n} keys)`, n >= 100);

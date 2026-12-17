@@ -58,6 +58,31 @@ sun-workstation:
       relieves: [keys-the-host-lacks, chords]
       keys: [Escape, Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut, Help, Compose, MetaLeft]
 
+sun-workstation-type4:
+  kind: machine
+  extends: [sun-workstation]
+  name: Sun workstation with a Type 4 keyboard
+  about: >-
+    The SPARCstation 1 and 2 as they shipped, with the Type 4 (keyboards.yml). It has no arrow or
+    editing keys of its own: the host's arrows are the keypad's R8, R10, R12 and R14, and Home,
+    Page Up, End, Page Down and Insert are R7, R9, R13, R15 and the keypad's 0, as SunOS's Type 4
+    key tables read them. A snapshot keeps the keyboard it was made with, so an entry takes this
+    layer only for a machine booted with it.
+  devices: { keyboard: sun-type4 }
+  options:
+    host-keys:
+      map:
+        ArrowUp: Numpad8
+        ArrowLeft: Numpad4
+        ArrowRight: Numpad6
+        ArrowDown: Numpad2
+        Home: Numpad7
+        PageUp: Numpad9
+        End: Numpad1
+        PageDown: Numpad3
+        Insert: Numpad0
+        Backspace: Delete
+
 # Window systems.
 
 sunview:

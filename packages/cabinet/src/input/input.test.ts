@@ -144,3 +144,19 @@ test("the 340's light pen is a device like the others", () => {
 	assert.deepEqual(pen.states, [0, 1, 2]);
 	assert.equal(pen.buttons.tip!.n, 0);
 });
+
+test("the Type 4: the Type 5's codes where they share keys, its own where not, laid out as MAME has it", () => {
+	const t4 = device(devices, "sun-type4");
+	assert.ok(isKeyboard(t4));
+	assert.equal(t4["layout-code"], 0x00);
+	assert.equal(device(devices, "sun-type5")["layout-code"], 0x21);
+	assert.equal(t4.keys.ArrowUp, undefined);
+	assert.equal(t4.keys.AudioVolumeMute, undefined);
+	assert.equal(t4.keys.NumpadEqual?.code, 0x2d);
+	assert.equal(t4.keys.LineFeed?.code, 0x6f);
+	assert.equal(t4.keys.Help?.code, 0x76);
+	const { keys, problems } = layout(t4);
+	assert.deepEqual(problems, []);
+	assert.equal(keys.length, Object.keys(t4.keys).length, "every key placed once");
+	assert.equal(new Set(keys.map((k) => k.id)).size, keys.length);
+});

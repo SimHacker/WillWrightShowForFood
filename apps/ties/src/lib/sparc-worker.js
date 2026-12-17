@@ -935,6 +935,11 @@ onmessage = (e) => {
 			else go();
 			return;
 		}
+		case 'keyboard':
+			// Which keyboard the input stack's machine layer has: the layout byte it reports
+			// (keyboards.yml's layout-code), read by the system when it asks, at boot.
+			if (typeof msg.layout === 'number') kbd.layout = msg.layout & 0x3f;
+			return;
 		case 'anchor':
 			// Where keys pressed on the page go: the Sun pointer's place, kept, and gone back to.
 			if (msg.op === 'set' && pointer.est) {

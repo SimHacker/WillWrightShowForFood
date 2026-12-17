@@ -861,6 +861,9 @@
 		const p = untrack(() => pace);
 		w.postMessage({ type: 'speed', rate: p.rate, skip: p.skip });
 		w.postMessage({ type: 'keyPace', on: untrack(() => keyPace) });
+		// The keyboard the input stack names, by its layout byte; a snapshot's own keyboard wins.
+		const kbLayout = untrack(() => mapper.keyboard['layout-code']);
+		if (typeof kbLayout === 'number') w.postMessage({ type: 'keyboard', layout: kbLayout });
 		w.postMessage({ type: 'listen', port: 7777 });
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
 		pending = [];
@@ -1431,13 +1434,13 @@
 			onbutton={(n, down) => press(n, down)}
 			onrest={() => keysAtAnchor && send({ type: 'anchor', op: 'set' })}
 		/>
-		<SunKeys {compact} {latched} {leds} bar={keyBar} onkey={sunKey} />
+		<SunKeys {compact} {latched} {leds} bar={keyBar} keyboard={mapper.keyboard.id} onkey={sunKey} />
 		{@render stopButton()}
 	</span>
 {/snippet}
 
 {#snippet sunBoard()}
-	<SunKeys full {latched} {leds} onkey={sunKey} />
+	<SunKeys full {latched} {leds} keyboard={mapper.keyboard.id} onkey={sunKey} />
 {/snippet}
 
 {#snippet placesButton(/** @type {boolean} */ compact)}
