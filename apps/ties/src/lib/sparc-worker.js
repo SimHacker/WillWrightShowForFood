@@ -942,9 +942,16 @@ onmessage = (e) => {
 			return;
 		case 'anchor':
 			// Where keys pressed on the page go: the Sun pointer's place, kept, and gone back to.
-			if (msg.op === 'set' && pointer.est) {
-				anchor = { ...pointer.est };
-				post({ type: 'anchor', ...anchor });
+			if (msg.op === 'set') {
+				// Kept once the pointer's motion has gone out: on a machine just resumed, the first
+				// motion homes the pointer through a corner first, and until then where it is isn't known.
+				const keep = () => {
+					if (!pointer.est) return;
+					anchor = { ...pointer.est };
+					post({ type: 'anchor', ...anchor });
+				};
+				if (pointer.moving || pointer.homing || pointer.buttons.length || pointer.later.length || !pointer.est) pointer.later.push(keep);
+				else keep();
 			} else if (msg.op === 'go' && anchor) pointer.moveTo(anchor.x, anchor.y);
 			return;
 		case 'allUp':

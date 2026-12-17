@@ -105,6 +105,11 @@ stack can name.
   - **Hold keys**, an option in SunView's layer, off: Copy, Paste, Cut and Find staying down until
     pressed again, for SunView's secondary selection. A page key is a plain press otherwise; the
     general way to hold a key is its pie (below).
+- **The Type 4** (17 December 2026), from MAME's `hlekbd.cpp`: a device extending the Type 5
+  (its keys where they share them, no arrow or editing cluster, keypad =, Line Feed, layout byte
+  0x00), and the machine layer `sun-workstation-type4` that picks it and maps the host's arrows
+  and editing keys onto its keypad. The worker takes the layout byte from the stack; the page
+  draws the stack's keyboard. Opt-in per entry; not yet booted with.
 - **Checks**: `apps/ties/scripts/sparc-keys-check.mjs` (the Sun keys as before) and
   `sparc-input-check.mjs` (chords, the anchor, the mouse on the page and its pies, the trackpad
   layer), headless against the dev server.
