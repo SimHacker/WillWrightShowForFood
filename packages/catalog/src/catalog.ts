@@ -442,11 +442,19 @@ export class Catalog {
 		if (link) node.link = true;
 		if (link) return node;
 		if (folder?.query) {
-			// Its own folders first, narrower filters (machines/sparcstation/sunos-4-1-4), then what matches.
+			// Its own folders first, narrower filters (machines/sparcstation/sunos-4-1-4), then what
+			// matches and none of them holds.
 			const folders = [...(this.#children.get(path) ?? [])].map((c) => this.#node(c, false, undefined, all)).filter((n) => !n.entry && n.children.length > 0);
+			const held = new Set<string>();
+			const hold = (n: CatalogNode): void => {
+				if (n.entry) held.add(n.entry.id);
+				n.children.forEach(hold);
+			};
+			folders.forEach(hold);
 			node.children = [
 				...folders.sort(byOrder(this.#folders)),
 				...this.find({ ...folder.query, all })
+					.filter((e) => !held.has(e.id))
 					.map((e) => ({ path: e.path, slug: lastSegment(e.path), title: e.title, entry: e, link: true, children: [] }))
 					.sort(byHome(this.#folders))
 			];

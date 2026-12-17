@@ -42,7 +42,7 @@ folders:
   - { path: machines/apple-ii, title: "Apple ][", query: { tags: { machine: apple2 } } }
   - { path: machines/sparcstation, title: "SPARCstation", query: { tags: { machine: sparc } } }
   - { path: machines, title: Machines, order: 6 }
-  # Inside a machine, its systems: the machine's folder lists these first, then everything.
+  # Inside a machine, its systems: the machine's folder lists these first, then what none of them holds.
   - { path: machines/pdp-10/its, title: "ITS", order: 1, query: { tags: { system: its } } }
   - { path: machines/pdp-10/tops-10, title: "TOPS-10", order: 2, query: { tags: { system: tops-10 } } }
   - { path: machines/sparcstation/sunos-4-1-4, title: "SunOS 4.1.4", order: 1, query: { tags: { system: sunos-4-1-4 } } }

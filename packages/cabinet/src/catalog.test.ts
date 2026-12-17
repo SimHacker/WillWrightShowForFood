@@ -67,7 +67,8 @@ test("the tree and the URLs work on the real catalog", () => {
 		["SunOS 4.1.4", "Solaris 2.1"],
 		"a machine's folder starts with its systems, those with something listed"
 	);
-	assert.ok(sparc.some((n) => n.entry?.id === "openboot"), "then everything on the machine");
+	assert.ok(sparc.some((n) => n.entry?.id === "openboot"), "then what runs on the machine under no system");
+	assert.ok(!sparc.some((n) => n.entry?.tags.system?.length), "and nothing its systems' folders already hold");
 	assert.ok(
 		catalog.tree("machines/sparcstation/sunos-4-1-4")!.children.every((n) => n.entry?.tags.system?.includes("sunos-4-1-4")),
 		"a system's folder holds what runs on it"
