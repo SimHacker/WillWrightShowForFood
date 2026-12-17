@@ -75,8 +75,12 @@ Three NeWS servers are on the disk:
   allowed to connect, the mouse set one to one). The launchers (`news11`, `nemacs`, `psiber`)
   tell the two servers apart by asking the server, not by `checkOW`, since both answer on
   port 2000. `probe-news11.yml` tries all of it from the repo without a disk build.
+  NeMACS (one binary and one `emacs.ps` for both servers) and PSIBER run on it, and so does
+  GoodNeWS 1.2 (`goodnews`, below). Snapshots: `news11`, `news11-nemacs`, `news11-psiber`,
+  `goodnews`, in the catalog's "NeWS 1.1" folder.
 - **OpenWindows 2.0** (`/usr/openwin2`), installed and not started; HyperNeWS 1.4 and PdB 2.1.1
-  wait for it.
+  wait for it. Don, 17 December 2026: OpenWindows 2.0 is not wanted for now; NeWS 1.1 and
+  OpenWindows 3 are.
 
 `news-workstation/build.sh` makes the disks in stages (`system`, `source`, `tools`, `apps`,
 `lite`, `nemacs`, `news11`, `finish`); `machine.sh` boots the work disks to build C programs on
@@ -140,7 +144,101 @@ node scripts/sparc-recipe.mjs sparcstation/recipes/news-workstation/live-ow3-nem
 
 A snapshot runs only on the disk images it was made on (it records their sha1s), so rebuilding
 the disks means remaking every snapshot: `sparc-snap.mjs rebuild ID` (or `--all`) plays the
-recipes base first. Probes run only when named or with `--probes`.
+recipes base first. Probes run only when named or with `--probes`. For the NeWS workstation,
+name the IDs rather than `--all`, which also remakes the Solaris ones.
+
+## Now and next (17 December 2026)
+
+Don's order: **NeWS 1.1 and OpenWindows 3 only.** First the NeWS 1.1 demos made excellent,
+each probed, fixed and given a snapshot; then NeMACS and PSIBER on OpenWindows 3.
+
+1. **GoodNeWS's demos on NeWS 1.1.** All run when typed into GoodNeWS's Console: Pete's movie,
+   Cheryl's picture, chess, Scrabble, the color and gray pallets, the color triangle, newsmon,
+   the drawing tool with `draw/garfield` opened from its File menu, and the manual in the TeX
+   Previewer. The fixes are in [NEWS-WORKBENCH.md](NEWS-WORKBENCH.md#order-of-work) and committed:
+   GoodNeWS's bin first on the Console's path (`home/.cshrc`), and `gf2vfont` exiting 0
+   (`make-on-machine.sh`, and the binary in `news-workstation/goodnews/`, which
+   `build.sh goodnews` installs). **Still to do:** put those on the disk (`build.sh home`,
+   `build.sh goodnews`, `build.sh finish`); a snapshot recipe for each demo, starting from
+   `goodnews.yml`, and its catalog entry; remake the snapshots locally.
+2. **NeWS 1.1's own demos**, from its root menu's Demos (`lib/NeWS/demomenu.ps`): psh scripts in
+   `/usr/NeWS/demo` plus SPARC programs (go, gammon, ico, roundclock). Not yet probed. The
+   Preview submenu runs `psview` on files in `/usr/NeWS/smi`, which the disk does not have.
+3. **NeMACS and PSIBER on OpenWindows 3.** Don's report: NeMACS "comes up, I
+   can select text and move the cursor with the mouse, but the lite window frames are broken,
+   left button does not drag, right button does not pop up pie menu, system hangs." Start in
+   `Lite.ps.3.0` (the lite frames' event handling under TNT) with the `-dev` probes. PSIBER on
+   OpenWindows 3 also dies after a `rangecheck` in the Deck's reader; errors typed into the
+   Deck should print and the Deck keep running.
+4. **Uploading** the remade disks and snapshots waits for Don to say so.
+
+Further out, in the docs that hold them: SimCity as a service and Snap! blocks over it
+([../LINES.md](../LINES.md)), two players' browsers over WebRTC and the TURN relay
+([../VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)), the stories in the machine and the
+NorthStar Horizon for Bruce's BBS ([NEWS-WORKBENCH.md](NEWS-WORKBENCH.md), item 11).
+
+## Driving a machine from the command line
+
+Everything below runs from `packages/cabinet` after `pnpm build`.
+
+**A recipe** ([RECIPES.md](RECIPES.md)) boots or resumes a snapshot and plays steps: `shell:`
+(typed at the console with Return), `type:` (with `{Backspace}`, `{ControlLeft+KeyX}` and the
+like), `click:`, `point:`, `press:`/`release:` a button, `drag:`, `wait:` seconds or
+`{stable: S, screen: N, within: S}`, `shot:` and `save:`. Coordinates are the screen's own
+(1152×900); the shots are scaled to 1024 wide, so a position read off a shot is multiplied by
+1.125.
+
+```sh
+node scripts/sparc-recipe.mjs sparcstation/recipes/news-workstation/probe-goodnews-draw.yml > /tmp/run.log 2>&1
+ls /tmp/sparc-recipe/probe-goodnews-draw/   # NAME.s1.png (bwtwo console), NAME.s2.png (first cgthree), ...
+```
+
+**Files from the repo without a disk build:** a recipe's `serve:` directory is what the router
+at 192.168.60.1 hands out by TFTP, and `fetch NAME [FILE]` on the guest gets it, binary-safe
+(`fetch home/.cshrc ~/.cshrc`, `fetch goodnews/gf2vfont /tmp/gfbin/gf2vfont`).
+
+**Files off the guest:** end the recipe with `save: NAME`, then put the saved disk writes on a
+copy of the disk and copy the file out:
+
+```sh
+U="node ../sunos-ufs/dist/cli.js"; D=~/GroundUp/git/sparcstation/disks
+$U apply $D/news-workstation.hd /tmp/sparc-recipe/RECIPE/NAME.zip --target 3 --out /tmp/x.hd
+$U get /tmp/x.hd /tmp/gf/gf2vfont sparcstation/news-workstation/goodnews/gf2vfont; rm /tmp/x.hd
+```
+
+Disk 3 is the system disk and 1 the source disk; `SNAPSHOT.yml` in the zip lists them by sha1.
+The same tool reads and writes the images directly (`ls`, `cat`, `put`, `rm`, `chmod`,
+`chown`, `check`); `build.sh` is made of such calls.
+
+**Building and remaking:**
+
+```sh
+cd sparcstation/news-workstation && bash build.sh goodnews && bash build.sh finish && cd ../..
+node scripts/sparc-snap.mjs rebuild news-workstation-console news-workstation-login openboot news11 goodnews --no-upload
+```
+
+**A machine kept running:** `sparc-recipe.mjs RECIPE --live &` keeps it up after the steps.
+`sparc-live.mjs DIR 'YAML steps'` plays more steps on it, and `--psh 'code'` runs PostScript
+in the window server. `mx` ([../LINES.md](../LINES.md), "`mx`, the machine x-ray CLI") speaks
+to the same run over `DIR/link.sock`: `mx ps`, `mx net`, `mx files`, `mx truss`, `mx shot`,
+`mx type`, `mx click`, `mx read`/`write`/`expect` on serial ports, `mx rsh` for a root shell
+through Titan, `mx peek`, breakpoints and Korz slots. Today `mx --to` carries only `local:DIR`;
+`tab:` (a machine in this Mac's browser) and `room:` (a machine in someone's page, over the
+room's WebRTC data channel) are designed in LINES.md, "One API, wherever the machine runs".
+WebRTC today carries the guests' Ethernet between players' browsers through the room server
+(`apps/rooms`, `apps/ties/src/lib/room-uplink.js`).
+
+**Learned while driving NeWS 1.1 and GoodNeWS:**
+- NeWS 1.1 frames: the left button brings a window to the top, the middle button moves it,
+  the right button is the frame's menu. A right press on the background opens Don's root pie;
+  a pie left up swallows the steps after it, so a recipe ends a pie with a release or a click.
+- GoodNeWS's root menu is on the right button. Releasing on an item with a submenu (») chooses
+  the submenu's first item. Its keyboard focus follows the pointer: point into a dialog before
+  typing. Its Console is a terminal: click it, then `type:` commands with `&`.
+- GoodNeWS's drawing tool keeps the right button for sizing in its canvas; its menu (File,
+  Edit, Special, Fonts, Magnification) is on the tool panel at the left.
+- Messages to `/dev/console` under GoodNeWS go to its Console window, not the bwtwo.
+- Animated screens never become stable: use fixed waits there, not `stable:`.
 
 ## Serving it: hyperties.org
 
