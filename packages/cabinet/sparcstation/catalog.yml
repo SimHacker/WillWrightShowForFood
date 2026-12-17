@@ -35,6 +35,9 @@ folders:
   - path: systems/news-workstation
     title: SPARCstation NeWS Workstation
     description: "Don's NeWS workstation, a SPARCstation 2 with 64 MB, three screens and two disks on SunOS 4.1.4, booted from power on or resumed from a snapshot, and every snapshot made from it: each starts from the workstation and adds a program running."
+  - path: systems/news-workstation/news11
+    title: NeWS 1.1
+    description: "Sun's NeWS 1.1 server on the workstation's color screen in place of OpenWindows 3, with Don's 1989 setup: pie menus, tab windows and his extensions, and the NeWS 1.1 programs they were written for, NeMACS and PSIBER."
   - path: systems/news-workstation/simcity-x11
     title: Multi Player SimCity for X11
     description: "Play starts a game; Add Player in its SimCity menu puts another player's windows on another X display. Join is the page a game's invite link opens for the player it invites: its SimCity windows come from the host's game. You can open Join yourself, and it waits for a host to add it."
@@ -70,7 +73,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-login.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?2f00dc9c
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?18af5315
   - id: news-workstation-console
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Console
     path: systems/news-workstation/console
@@ -81,7 +84,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?459455a9
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?26d0a383
   - id: simcitynet-x11
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: systems/news-workstation/simcity-x11/play
@@ -93,7 +96,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: systems/news-workstation/simcity-x11/join }
-    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?0e523ca4
+    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?ef886f4f
   - id: simcity-x11-two
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
     path: systems/news-workstation/simcity-x11/two-screens
@@ -105,7 +108,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join }
-    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?85af940e
+    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?bbd756ec
   - id: simcitynet-x11-guest
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11, Joining a Game
     path: systems/news-workstation/simcity-x11/join
@@ -140,7 +143,7 @@ entries:
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?20322467
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?2419c7e0
   - id: sunview-sdi
     title: SPARCstation SunOS 4.1.4 Mark Weiser's SDI
     path: systems/news-workstation/sdi
@@ -151,7 +154,7 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: mark-weiser, system: sunos-4-1-4, window-system: sunview, year: 1988 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip }
-    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?7143a113
+    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?c3289b0f
   - id: psiber
     title: SPARCstation SunOS 4.1.4 PSIBER
     path: systems/news-workstation/psiber
@@ -162,7 +165,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/psiber.zip }
-    picture: /packs/sparc/snaps/news-workstation/psiber.png?3b3b56b9
+    picture: /packs/sparc/snaps/news-workstation/psiber.png?7b97b9bc
   - id: nemacs
     title: SPARCstation SunOS 4.1.4 NeMACS
     path: systems/news-workstation/nemacs
@@ -173,7 +176,39 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/nemacs.zip }
-    picture: /packs/sparc/snaps/news-workstation/nemacs.png?cc7e1d2d
+    picture: /packs/sparc/snaps/news-workstation/nemacs.png?ef343690
+  - id: news11
+    title: SPARCstation SunOS 4.1.4 NeWS Workstation NeWS 1.1
+    path: systems/news-workstation/news11/desktop
+    name: "Desktop"
+    order: 1
+    description: "NeWS 1.1 (Sun, 1988) on the color screen, set up as Don ran it in 1989: his pie menus, with the root menu a pie, tab windows, snapping windows, the keypad's function keys, the journalling menus and his user.ps and .NeWS additions. Right-click the background: PSIBER is the top slice, NeMACS is in Applications. Windows move with the middle button on their frames; the left brings one to the top and the right pops up its menu. On the NeWS workstation, resumed with news11 started from the console."
+    guide: packages/cabinet/guides/sparc-workbench.md
+    tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news11.zip }
+    picture: /packs/sparc/snaps/news-workstation/news11.png?f1b91a80
+  - id: news11-nemacs
+    title: SPARCstation SunOS 4.1.4 NeMACS NeWS 1.1
+    path: systems/news-workstation/news11/nemacs
+    name: "NeMACS"
+    order: 2
+    also: [applications]
+    description: "NeMACS, UniPress Emacs 2.20 with its NeWS interface, on the NeWS 1.1 it was written for, chosen from the Applications pie, with README.txt visited in its frame. The same Emacs, emacs.ps and launcher as on OpenWindows 3. On the NeWS workstation, resumed under NeWS 1.1 on the color screen."
+    guide: packages/cabinet/guides/sparc-workbench.md
+    tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news11-nemacs.zip }
+    picture: /packs/sparc/snaps/news-workstation/news11-nemacs.png?fd369c92
+  - id: news11-psiber
+    title: SPARCstation SunOS 4.1.4 PSIBER NeWS 1.1
+    path: systems/news-workstation/news11/psiber
+    name: "PSIBER"
+    order: 3
+    also: [languages]
+    description: "PSIBER, Don Hopkins's PostScript debugger, on the NeWS 1.1 it was written for: the CyberSpace Deck of March 1990 (litecyber.ps) through NeWS 1.1's psh, chosen from the root pie's top slice. PostScript typed into the Deck's text runs in the debugged process. On the NeWS workstation, resumed with the Deck swept out across the color screen under NeWS 1.1."
+    guide: packages/cabinet/guides/sparc-workbench.md
+    tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/news11-psiber.zip }
+    picture: /packs/sparc/snaps/news-workstation/news11-psiber.png?367e5051
   - id: self-4
     title: SPARCstation SunOS 4.1.4 Self 4.0
     path: systems/news-workstation/self-4

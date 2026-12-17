@@ -1,0 +1,37 @@
+recipe: news11-nemacs
+about: >
+  NeMACS on NeWS 1.1, chosen from the root pie's Applications pie (bin/nemacs, which gives Emacs
+  the server through EMACS_DEVICE under TERM=PostScript), its frame moved to the middle of the
+  screen with the middle button and README.txt visited in it. The catalog's
+  systems/news-workstation/news11/nemacs.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news11.zip }
+steps:
+  - point: [576, 450]
+  - press: right
+  - wait: 3
+  - point: [611, 401]
+    note: up and right, the Applications slice, at 54 degrees of ten with PSIBER at the top
+  - wait: 2
+  - release: right
+  - wait: 5
+  - click: { at: [554, 382], button: right }
+    note: NeMACS, at 162 degrees in the Applications pie centred where the root pie was released
+  - wait: 300
+    note: 'Emacs loads emacs.ps and NeWS.ml; "Frame 0: main" maps at the top right'
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - drag: { from: [855, 10], to: [576, 250], button: middle }
+    note: Frame 0's title; NeWS 1.1's frames move with the middle button (litewin.ps)
+  - wait: 20
+  - click: [500, 290]
+    note: into the frame's text
+  - wait: 3
+  - type: "{ControlLeft+KeyX}{ControlLeft+KeyV}"
+    note: visit-file
+  - wait: 5
+  - type: "README.txt\r"
+  - wait: 30
+  - wait: { stable: 5, screen: 2, within: 300 }
+  - mark: nemacs
+  - shot: nemacs
+  - save: news11-nemacs

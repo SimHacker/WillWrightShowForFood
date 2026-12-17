@@ -1,0 +1,17 @@
+recipe: news11
+about: >
+  NeWS 1.1 on the color screen, the cgthree, started from the console (news11 -dev
+  /dev/cgthree0), with what ~/.NeWS loads: Don's pie menus, the root menu flipped to a pie, tab
+  windows, snap.ps, keypad.ps, the journalling menus and his 1989 additions. The catalog's
+  systems/news-workstation/news11/desktop, and the snapshot the NeWS 1.1 programs' recipes start
+  from. Once the server runs it has the console's keyboard.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: "news11 -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 150
+    note: the server paints its desktop, then user.ps and ~/.NeWS load behind "Please wait"
+  - wait: { stable: 10, screen: 2, within: 400 }
+  - mark: news11
+  - shot: news11
+  - save: news11

@@ -1,0 +1,27 @@
+recipe: news11-psiber
+about: >
+  PSIBER on NeWS 1.1, chosen from the root pie's top slice (bin/psiber, NeWS 1.1's psh and
+  litecyber.ps): the Deck swept out across the color screen, ready to type PostScript into. The
+  catalog's systems/news-workstation/news11/psiber.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news11.zip }
+steps:
+  - point: [900, 600]
+  - press: right
+  - wait: 3
+  - point: [900, 540]
+    note: straight up, PSIBER
+  - wait: 2
+  - release: right
+  - wait: 60
+    note: litecyber.ps loads, then asks for the Deck's rectangle (getwholerect)
+  - click: [120, 160]
+    note: one corner of the Deck
+  - point: [1000, 860]
+  - click: left
+    note: the other corner
+  - wait: 60
+  - wait: { stable: 5, screen: 2, within: 300 }
+  - mark: deck
+  - shot: deck
+  - save: news11-psiber

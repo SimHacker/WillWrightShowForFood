@@ -1,0 +1,28 @@
+recipe: probe-news11-psiber
+about: >
+  PSIBER from the root pie on NeWS 1.1 started from the console, with litecyber.ps as
+  psiber11.py patches it now (news-workstation/dev/litecyber.ps, gitignored), fetched from the
+  router before the server starts. news11-psiber.yml does the same from the news11 snapshot.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+serve: ../../news-workstation
+steps:
+  - shell: "fetch dev/litecyber.ps && su root -c 'cp /tmp/litecyber.ps /usr/local/psiber/litecyber.ps'"
+  - wait: 10
+  - shell: "news11 -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 150
+  - wait: { stable: 10, screen: 2, within: 400 }
+  - point: [900, 600]
+  - press: right
+  - wait: 3
+  - point: [900, 540]
+    note: straight up, PSIBER
+  - wait: 2
+  - release: right
+  - wait: 60
+  - click: [120, 160]
+  - point: [1000, 860]
+  - click: left
+  - wait: 60
+  - wait: { stable: 5, screen: 2, within: 300 }
+  - shot: deck

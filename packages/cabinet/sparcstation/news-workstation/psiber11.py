@@ -135,8 +135,10 @@ def reader(s):
     s = once(s, "systemdict /XNeWS? known not {\n  systemdict /XNeWS? false put\n} if\n",
              "systemdict /XNeWS? known not {\n  systemdict /XNeWS? false put\n} if\n\n"
              f"% {MARK} readline without its rangecheck: a line longer than the string\n"
-             "% comes back as the full string, the rest as the next line.\n"
-             "systemdict /SafeReadLine { % file string => substring true | false\n"
+             "% comes back as the full string, the rest as the next line. On OpenWindows only: NeWS\n"
+             "% 1.1's read of the Deck's socket is an ioerror where its readline waits for the line.\n"
+             "systemdict /SafeReadLine systemdict /openwinversion known not { /readline load } {\n"
+             "{ % file string => substring true | false\n"
              "  0 {\n"
              "    2 index read not {\n"
              "      dup 0 eq { pop pop pop false } { 0 exch getinterval exch pop true } ifelse exit\n"
@@ -146,13 +148,13 @@ def reader(s):
              "    1 add\n"
              "    dup 2 index length eq { pop exch pop true exit } if\n"
              "  } loop\n"
-             "} put\n",
+             "} } ifelse put\n",
              "the XNeWS? default, for the reader")
     s = once(s,
              "\t/incoming {\n"
              "\t  { { psh-socket CanWidth string readline false eq {\n",
              "\t/incoming {\n"
-             f"\t  {{ {{ {{ psh-socket CanWidth string SafeReadLine false eq {{ % {MARK}\n",
+             f"\t  {{ /reader-errors 0 def {{ {{ psh-socket CanWidth string SafeReadLine false eq {{ % {MARK}\n",
              "the reader's readline")
     s = once(s,
              "\t      ] false writeatcaret\n"
@@ -161,7 +163,16 @@ def reader(s):
              "\t      ] false writeatcaret\n"
              "%\t      psh-socket bytesavailable 0 eq { prompt } if\n"
              f"\t    }} errored {{ % {MARK}\n"
-             "\t      [() (An error in the Deck's reader; it reads on.) ()] false writeatcaret\n"
+             "\t      [() (An error in the Deck's reader: )\n"
+             "\t       { $error /errorname get 40 string cvs } stopped { (?) } if append ( in ) append\n"
+             "\t       { $error /command get 40 string cvs } stopped { (?) } if append ()] false writeatcaret\n"
+             "\t      /reader-errors reader-errors 1 add def\n"
+             "\t      reader-errors 10 ge {\n"
+             "\t        [() (Lost it!) ()] false writeatcaret\n"
+             "\t        /incoming null store\n"
+             "\t        currentprocess killprocess\n"
+             "\t      } if\n"
+             "\t      1 60 div sleep\n"
              "\t    } if\n"
              "\t    } loop\n",
              "the end of the reader's loop")

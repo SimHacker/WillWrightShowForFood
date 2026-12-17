@@ -156,6 +156,8 @@ news11() {
 	sed '/^\/win framebuffer \/new TabWindow send def$/,$d' "$G/PieMenus/NeWS/tabwin.ps" > "$T/tabwin.ps"
 	! grep -q '/map win send' "$T/tabwin.ps"
 	$U put "$SYS" "$T/tabwin.ps" /usr/local/news11/tabwin.ps --gid 10 --mode 444
+	# The keypad's function keys, which ~/.NeWS loads after snap.ps.
+	$U put "$SYS" "$G/PieMenus/NeWS/keypad.ps" /usr/local/news11/keypad.ps --gid 10 --mode 444
 	for f in news11 psiber; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
 	done

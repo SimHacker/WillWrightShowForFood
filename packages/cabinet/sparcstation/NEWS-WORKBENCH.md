@@ -832,7 +832,17 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
     `keypad.ps`, the journalling menus and Don's 1989 additions, and flips the root menu to pies
     last, redefining the submenu names, or what is inserted afterwards goes into the old menus.
     The guest's clock runs at about half the emulated rate, so a guest `sleep N` takes about 2N
-    emulated seconds.
+    emulated seconds. The Deck's reader reads its executive's connection with `SafeReadLine`
+    (`psiber11.py`), which reads a character at a time so a long line from Spike on
+    OpenWindows 3 is no rangecheck; on NeWS 1.1 that `read` is an ioerror where `readline` waits
+    for the line, so there it is `readline`. An error in the reader prints with its name and
+    operator, waits a second, and after ten the reader gives up ("Lost it!") instead of looping
+    ([probe-news11-psiber.yml](recipes/news-workstation/probe-news11-psiber.yml)). The catalog's
+    NeWS 1.1 folder, `systems/news-workstation/news11/`, has the desktop
+    ([news11.yml](recipes/news-workstation/news11.yml)), NeMACS with README.txt
+    ([news11-nemacs.yml](recipes/news-workstation/news11-nemacs.yml)) and PSIBER
+    ([news11-psiber.yml](recipes/news-workstation/news11-psiber.yml)); made on the disks of
+    17 December, not uploaded yet.
   Not tried yet: HyperLook's stacks and cam, the eyes, the NeWS demos, `simcity -n` and the
   scenarios.
 - The console jet at the top of the screen and the shell jet under it, no overlap: jet takes no
