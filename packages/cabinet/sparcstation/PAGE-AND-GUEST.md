@@ -143,6 +143,9 @@ with:
 - **Sticky modifiers**, as the Type 5 panel already does: Shift or Control pressed and let go
   applies to the next click, so no click needs two hands.
 
+The options, the profiles as data and the order of work, for every program on the machine and
+not only SimCity, are in [INPUT-PROFILES.md](../INPUT-PROFILES.md).
+
 The work is split three ways: the page turns events into Sun mouse and keyboard packets by the
 profile (the smart mouse driver); the emulator carries them as a Sun mouse would; and
 `simcitynet.tcl` adds the bindings that need the program's help, such as a constrain key, the

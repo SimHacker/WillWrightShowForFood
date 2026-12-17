@@ -172,6 +172,11 @@ each probed, fixed and given a snapshot; then NeMACS and PSIBER on OpenWindows 3
    Deck should print and the Deck keep running.
 4. **Uploading** the remade disks and snapshots waits for Don to say so.
 
+Beside that work, making each program usable from a trackpad, a Windows laptop, a wheel mouse
+or a phone: input profiles as data in the catalog entry and the snapshot, built in the order of
+[../INPUT-PROFILES.md](../INPUT-PROFILES.md), starting with keys sent at a place on the screen
+(Help, Copy, Paste) and the wheel.
+
 Further out, in the docs that hold them: SimCity as a service and Snap! blocks over it
 ([../LINES.md](../LINES.md)), two players' browsers over WebRTC and the TURN relay
 ([../VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md)), the stories in the machine and the
