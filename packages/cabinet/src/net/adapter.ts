@@ -10,7 +10,7 @@
 // The switch (switch.ts) routes packets between machines' adapters by address. TCP for .1 goes
 // to Titan's stack (tcp.ts), which connects to the guest and takes its connections.
 
-import { Tcp, type Ip4 } from "./tcp.js";
+import { Tcp, buildSegment, parseSegment, type Ip4 } from "./tcp.js";
 
 export type { Ip4 };
 
@@ -29,6 +29,10 @@ const ETH_IP = 0x0800;
 const IP_ICMP = 1;
 const IP_TCP = 6;
 const IP_UDP = 17;
+const TCP_FIN = 1;
+const TCP_SYN = 2;
+const TCP_RST = 4;
+const TCP_ACK = 16;
 /** The shortest frame on the wire, less its 4-byte CRC (the LANCE appends that, and strips it). */
 const MIN_FRAME = 60;
 const TFTP_PORT = 69;
@@ -251,7 +255,35 @@ export class Adapter {
 			return this.drop();
 		}
 		if (this.reachable(dst)) return this.route(f, ihl, total);
+		if (dst[0] === 10 && dst[1] === 0 && f[23] === IP_TCP) return this.reset(f.slice(14, 14 + total));
 		this.drop();
+	}
+
+	/**
+	 * A TCP segment for a player's machine that is not in the room, their tab closed: a reset
+	 * back, as that machine would send after a restart, so the guest's connection ends now rather
+	 * than when its TCP gives up, minutes later. SimCity's X connection to a player who left is
+	 * the one that matters: it hangs the game until it ends.
+	 */
+	private reset(p: Uint8Array): void {
+		this.drop();
+		const s = parseSegment(p);
+		if (!s || s.flags & TCP_RST) return;
+		const acked = !!(s.flags & TCP_ACK);
+		const length = s.data.length + (s.flags & TCP_SYN ? 1 : 0) + (s.flags & TCP_FIN ? 1 : 0);
+		this.fromTitan(
+			buildSegment({
+				src: s.dst,
+				dst: s.src,
+				srcPort: s.dstPort,
+				dstPort: s.srcPort,
+				seq: acked ? s.ack : 0,
+				ack: acked ? 0 : (s.seq + length) >>> 0,
+				flags: acked ? TCP_RST : TCP_RST | TCP_ACK,
+				window: 0,
+				data: new Uint8Array(0),
+			}),
+		);
 	}
 
 	/** 1:1 NAT out: the guest's .2 source becomes this machine's fleet address; the packet goes to the switch. */

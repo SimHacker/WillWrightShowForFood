@@ -856,6 +856,15 @@ can be in the room before their machine is up, and an X connection to no machine
 for a minute and a half), then `AddPlayer player1:0.0`. A display already playing is done; one
 that never answers is dropped after 60 tries.
 
+A third player who came in late was sometimes never added (Don, 16 December 2026). Every `exec`
+in SimCity's Tcl lost a file descriptor (the 2007 tree's `Tcl_CreatePipeline` opened its
+`mkstemp` files twice), `SCNReadNames` runs `exec cat` per name every five seconds, and a few
+minutes into a game SunOS's 64 were gone: the join's `exec touch` failed with "Too many open
+files" inside a `catch`
+([`probe-simcitynet-late-join.yml`](sparcstation/recipes/news-workstation/probe-simcitynet-late-join.yml),
+[`probe-simcity-fd-leak.yml`](sparcstation/recipes/news-workstation/probe-simcity-fd-leak.yml)).
+SimCity's Tcl is fixed in 5.0's next build, and the lowest free descriptor stays level.
+
 Tested 14 December 2026 headless
 ([`live-room-join.yml`](sparcstation/recipes/news-workstation/live-room-join.yml), a recipe
 `serial` step with `port: b`): SimCity on player 0, a guest desktop on player 1, `join
@@ -1072,21 +1081,24 @@ tab claims the same seat and number again; a copied link takes a new seat.
 
 ### When someone leaves
 
-Tk 3 cannot close an X display (SimCity's `CloseDisplay` is empty), and Xlib's default on a
-broken connection is to print "XIO: fatal IO error" and exit, which would end the game for
-everyone. So leaving has to be handled before the connection breaks:
+**[built]** Closing a joiner's tab hung the host's SimCity (Don, 17 December 2026): the
+switch dropped every packet for the departed player, so SimCity's X writes went unanswered, its
+send buffer filled, and the game stopped for everyone until the guest's TCP gave up and Xlib's
+default handler exited. Two halves now end it in a second:
 
-- **Closing the tab or Quit.** The page tells the room as it goes (`pagehide`), and the host's
-  page has SimCity resign that player's windows (`DoIResign`, as "I quit!" does). The display's
-  connection is left open with nothing drawn on it. The adapter never sends a reset for the
-  departed address; its packets are dropped.
-- **A crash or a lost network.** The room hears of it when the peer's connection closes. Until
-  SimCity resigns the player it may be writing to a display that will never answer, and a full
-  socket buffer would stop SimCity, control port and all. The adapter can prevent that: it
-  sees every packet, so for a departed address it can answer as a TCP sink, acknowledging
-  what SimCity sends so its writes never block. Requests that wait for a reply would still
-  wait. Testing on two tabs comes first: close a joiner's tab during a game and see what
-  SimCity does, then decide between the sink and letting SimCity exit and starting it again.
+- **The adapter resets.** A TCP segment from the guest for a player address (`10.0.p.h`) that
+  the switch cannot reach gets a reset back, as that machine would send after a restart (RFC
+  793: `RST` at the acked sequence, or `RST ACK` for a SYN). The guest's connection ends at
+  once; anything else for an unreachable address is still dropped
+  ([`adapter.ts`](src/net/adapter.ts), unit-tested in `adapter.test.ts`).
+- **SimCity survives a lost display** (5.0, built in SimCityMachineRoom). Its X I/O error
+  handler exits only for the host's own display. For a player's, it jumps back to the main
+  loop, Xlib skipping that display's I/O from then on, and the Tcl's `UIDisplayLost` closes the
+  player's windows, says "The player on X11 Display player2:0 has left." and counts the vote
+  without them. SIGPIPE is ignored, so the write that meets the reset is an error, not a signal.
+- **Tested** by a recipe event, `event: [room, leave, P]`, which takes player P's trunks down as
+  a closed tab does: three players start a city, player 2 leaves, and SimCity answers with two
+  heads, a year three later, and player 1's screen still drawing.
 - **The city outlives a crash.** The host's page saves the city through the control port
   every few minutes (`sim SaveCityAs`, the file read back over the port) and keeps it in the
   browser. If SimCity exits, or the host reloads, the page resumes the host snapshot, loads the

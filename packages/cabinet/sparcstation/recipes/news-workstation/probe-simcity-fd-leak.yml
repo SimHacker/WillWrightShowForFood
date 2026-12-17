@@ -1,0 +1,24 @@
+recipe: probe-simcity-fd-leak
+about: >
+  A test, saving no snapshot: whether SimCity's Tcl loses a file descriptor to each exec. A late
+  third player's join failed with "Too many open files" (SunOS 4 gives a process 64), and
+  simcitynet.tcl's SCNReadNames runs `exec cat` on each name file every five seconds. SimCity
+  shows its lowest free descriptor (the next open's fileN), runs exec 20 times, shows it again,
+  then again after a minute with two name files in /tmp/scn-name. A leak makes it climb; the
+  fixed Tcl (SimCityMachineRoom's tclunxut.c) keeps it level.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+steps:
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
+  - serial: { text: "c proc Free {} {set f [open /dev/null]; close $f; return $f}\n", port: simcity }
+  - wait: 5
+  - serial: { text: "c list free0 [Free]\n", port: simcity }
+  - wait: { console: "c free0", port: simcity, within: 60 }
+  - serial: { text: "c for {set i 0} {$i < 20} {incr i} {exec cat /etc/motd}; list free1 [Free]\n", port: simcity }
+  - wait: { console: "c free1", port: simcity, within: 120 }
+  - serial: { text: "c for {set i 0} {$i < 20} {incr i} {catch {exec touch /tmp/fdleak}}; list free2 [Free]\n", port: simcity }
+  - wait: { console: "c free2", port: simcity, within: 120 }
+  - serial: { text: "name :0 Alice\nname player1:0 Bar0\n", port: simcity }
+  - wait: 60
+  - serial: { text: "c list free3 [Free]\n", port: simcity }
+  - wait: { console: "c free3", port: simcity, within: 60 }

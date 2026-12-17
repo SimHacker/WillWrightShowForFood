@@ -4,6 +4,7 @@ import { Am7990 } from "../sparc/am7990.js";
 import { SS1, Sun4c } from "../sparc/sun4c.js";
 import { Adapter, FLEET_BASE, GUEST_IP, GUEST_MAC as ADAPTER_GUEST_MAC, ROUTER_IP, ROUTER_MAC, checksum, type Ip4 } from "./adapter.js";
 import { Switch } from "./switch.js";
+import { buildSegment, parseSegment } from "./tcp.js";
 
 const GUEST_MAC = [0x08, 0x20, 0x00, 0x0a, 0x01, 0x02];
 
@@ -460,4 +461,37 @@ test("Sun4c: a frame from the network arrives after its time on the wire, not at
 	assert.equal(arrived.length, 0);
 	run(due);
 	assert.equal(arrived.length, 1);
+});
+
+test("a TCP segment for a player not in the room is reset, as a restarted machine would", () => {
+	const a = new Adapter();
+	const back: Uint8Array[] = [];
+	a.toGuest = (f) => back.push(f);
+	const player2: Ip4 = [10, 0, 2, 10];
+	const send = (flags: number, seq: number, ack: number, data = new Uint8Array(0), to: Ip4 = player2) => {
+		const p = buildSegment({ src: GUEST_IP, dst: to, srcPort: 1032, dstPort: 6000, seq, ack, flags, window: 4096, data });
+		const f = new Uint8Array(14 + p.length);
+		f.set(ROUTER_MAC, 0);
+		f.set(GUEST_MAC, 6);
+		f[12] = 0x08;
+		f.set(p, 14);
+		a.transmit(f);
+	};
+
+	send(2, 1000, 0);
+	const r1 = parseSegment(back[0]!.subarray(14));
+	assert.ok(r1, "a SYN is answered with a segment whose checksums are right");
+	assert.deepEqual([r1.src, r1.dst, r1.srcPort, r1.dstPort], [player2, GUEST_IP, 6000, 1032]);
+	assert.equal(r1.flags, 4 | 16, "RST ACK");
+	assert.equal(r1.ack, 1001, "acking the SYN");
+
+	send(16 | 8, 5000, 7000, new Uint8Array(100));
+	const r2 = parseSegment(back[1]!.subarray(14));
+	assert.equal(r2?.flags, 4, "data on a connection gets a bare RST");
+	assert.equal(r2?.seq, 7000, "at the sequence number the guest acked");
+
+	send(4, 5100, 0);
+	assert.equal(back.length, 2, "a reset is not answered");
+	send(2, 1, 0, new Uint8Array(0), [8, 8, 8, 8]);
+	assert.equal(back.length, 2, "nor is an address beyond the room");
 });

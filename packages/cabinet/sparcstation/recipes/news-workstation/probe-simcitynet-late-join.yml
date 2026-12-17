@@ -1,0 +1,39 @@
+recipe: probe-simcitynet-late-join
+about: >
+  A test, saving no snapshot: a third player who comes into the room after the game has started,
+  as the page sees it when a second invitation is opened later. Player 0's SimCity gets the
+  lines the host's page sends: the names, join player1:0, then Use This Map, and two minutes
+  later name and join for player 2. Each joiner should see player 0's SimCity on its screen.
+  SimCity's join folder and players are listed before and after, so a join that never starts
+  shows where it stopped.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/simcitynet-x11-guest.zip }
+    player: 1
+    steps:
+      - wait: { see: see/use-this-map.png, screen: 2, within: 3000 }
+        note: player 0's SimCity, on player 1's screen
+      - shot: p1
+  - from: { snapshot: snaps/news-workstation/simcitynet-x11-guest.zip }
+    player: 2
+    steps:
+      - wait: 3000
+      - shot: p2
+steps:
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
+  - serial: { text: "name :0 Alice\nname player1:0 Bar0\njoin player1:0\n", port: simcity }
+  - wait: 240
+  - serial: { text: "c list joins [glob -nocomplain /tmp/scn-join/*] heads $HeadWindows\n", port: simcity }
+  - wait: { console: "c. ok", port: simcity, within: 60 }
+  - serial: { text: "c UIUseThisMap\n", port: simcity }
+  - wait: 120
+  - serial: { text: "name player2:0 Bar1\njoin player2:0\n", port: simcity }
+  - wait: 10
+  - serial: { text: "c list joins2 [glob -nocomplain /tmp/scn-join/*] tries [array names SCNJoinTries] names [glob -nocomplain /tmp/scn-name/*]\n", port: simcity }
+  - wait: 10
+  - serial: { text: "c list touch [catch {exec touch /tmp/scn-join/player2:0} e] $e joins [glob -nocomplain /tmp/scn-join/*]\n", port: simcity }
+  - wait: 300
+  - serial: { text: "c list joins3 [glob -nocomplain /tmp/scn-join/*] heads $HeadWindows\n", port: simcity }
+  - wait: 20
+  - shot: p0

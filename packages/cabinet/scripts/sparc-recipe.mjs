@@ -332,6 +332,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 			shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
 			save: (name) => saveOf(pm, prefix, name),
 			titan: pm.titan,
+			room: { leave: (p) => leaveRoom(p) },
 			simcities: pm.simcities,
 			say: (text) => log(`${prefix}say: ${text}`),
 			log: (s) => log(`${prefix}${s}`),
@@ -358,6 +359,17 @@ function switchOf(p) {
 		switches.set(p, s);
 	}
 	return switches.get(p);
+}
+
+/** Player p leaves, as when their tab closes: every trunk to their switch goes down, and their machines run on alone. */
+function leaveRoom(p) {
+	const gone = switches.get(p);
+	for (const [q, o] of switches) {
+		if (q === p) continue;
+		o.setTrunk(p, null);
+		gone?.setTrunk(q, null);
+	}
+	log(`player ${p} left the room`);
 }
 
 // Peer machines (m1, m2, ... in file names), each resumed from its snapshot. A peer with steps
