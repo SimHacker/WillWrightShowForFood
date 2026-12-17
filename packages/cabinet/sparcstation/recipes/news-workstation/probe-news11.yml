@@ -43,8 +43,8 @@ steps:
   - type: "Hello from NeWS 1.1\r"
   - wait: 20
   - shot: typed
-  - drag: { from: [855, 10], to: [500, 300], button: left }
-    note: Frame 0's title bar, to move it
+  - drag: { from: [855, 10], to: [500, 300], button: middle }
+    note: Frame 0's title; NeWS 1.1's frames move with the middle button (litewin.ps, AdjustButton /slide), the left one brings them to the top
   - wait: 20
   - shot: dragged
   - point: [500, 300]
@@ -52,7 +52,11 @@ steps:
   - wait: 5
   - shot: frame-menu
   - release: right
+  - wait: 5
+  - click: { at: [500, 300], button: right }
+    note: a click in the centre of a pie left up takes it down
   - wait: 10
+  - shot: menu-gone
   - point: [900, 600]
   - press: right
   - wait: 3

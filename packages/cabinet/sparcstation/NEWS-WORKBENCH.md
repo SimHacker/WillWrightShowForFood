@@ -820,6 +820,19 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
     with `-noauth`, since NeWS 1.1's `libcps` sends no cookie (14 December 2026,
     [NEWS-HACKERS.md](NEWS-HACKERS.md), "NeMACS on OpenWindows 3"). Before that it ran in a jet
     as a terminal editor. `PieMenus/NeWS/tntmacs.ps` is Don's start on a TNT driver, unfinished.
+  - NeMACS and PSIBER on NeWS 1.1 from the pies (17 December 2026,
+    [probe-news11.yml](recipes/news-workstation/probe-news11.yml)): one Emacs binary, one
+    `emacs.ps` and one `bin/nemacs` serve both servers. NeWS 1.1 starts a menu's program with
+    `TERM=PostScript`, and Emacs then takes the server's name from `EMACS_DEVICE`, not
+    `NEWSSERVER` (`TrmPS.c`, `MayFindServer`), so `bin/nemacs` sets it. Frame 0 takes typing,
+    moves with the middle button and opens Don's frame pie with the right one, as NeWS 1.1's
+    `litewin.ps` binds them (left brings a frame to the top). `bin/psiber` asks the server
+    whether it is OpenWindows, as `~/.NeWS` does: OpenWindows' `checkOW` only finds a server on
+    port 2000, where `news11` is too. `~/.NeWS` loads the pie menus, tab windows, `snap.ps`,
+    `keypad.ps`, the journalling menus and Don's 1989 additions, and flips the root menu to pies
+    last, redefining the submenu names, or what is inserted afterwards goes into the old menus.
+    The guest's clock runs at about half the emulated rate, so a guest `sleep N` takes about 2N
+    emulated seconds.
   Not tried yet: HyperLook's stacks and cam, the eyes, the NeWS demos, `simcity -n` and the
   scenarios.
 - The console jet at the top of the screen and the shell jet under it, no overlap: jet takes no
