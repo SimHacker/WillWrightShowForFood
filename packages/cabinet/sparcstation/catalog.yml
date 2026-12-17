@@ -193,7 +193,7 @@ entries:
     was: [diagnostics/openboot]
     description: "OpenBoot, the SPARCstation 2's boot PROM, ROM Rev. 2.9, at its Forth prompt, ok. boot boots SunOS. On the NeWS workstation, resumed at the prompt before booting, on its monochrome console."
     guide: packages/cabinet/guides/sparc-openboot.md
-    tags: { language: forth, by: [sun, mitch-bradley] }
+    tags: { language: forth, by: [sun, mitch-bradley], system: openboot }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/openboot.zip }
     picture: /packs/sparc/snaps/news-workstation/openboot.png?82412484
   # The workstation's applications, each to be a snapshot of it running, made with the next

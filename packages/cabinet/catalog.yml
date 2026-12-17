@@ -42,12 +42,14 @@ folders:
   - { path: machines/apple-ii, title: "Apple ][", query: { tags: { machine: apple2 } } }
   - { path: machines/sparcstation, title: "SPARCstation", query: { tags: { machine: sparc } } }
   - { path: machines, title: Machines, order: 6 }
-  # Inside a machine, its systems: the machine's folder lists these first, then what none of them holds.
+  # Inside a machine, its systems: every entry on the machine goes in one, so the machine's
+  # folder holds only these.
   - { path: machines/pdp-10/its, title: "ITS", order: 1, query: { tags: { system: its } } }
   - { path: machines/pdp-10/tops-10, title: "TOPS-10", order: 2, query: { tags: { system: tops-10 } } }
   - { path: machines/sparcstation/sunos-4-1-4, title: "SunOS 4.1.4", order: 1, query: { tags: { system: sunos-4-1-4 } } }
   - { path: machines/sparcstation/solaris-2-1, title: "Solaris 2.1", order: 2, query: { tags: { system: solaris-2-1 } } }
-  - { path: machines/sparcstation/sunos-4-1-3, title: "SunOS 4.1.3", order: 3, query: { tags: { system: sunos-4-1-3 } } }
+  - { path: machines/sparcstation/openboot, title: "OpenBoot", order: 3, query: { tags: { system: openboot } }, description: "The boot PROM's Forth, before any system is booted." }
+  - { path: machines/sparcstation/sunos-4-1-3, title: "SunOS 4.1.3", order: 4, query: { tags: { system: sunos-4-1-3 } } }
   # Categories across the machines, each a saved filter on a tag.
   - { path: window-systems, title: Window Systems, order: 8, description: "The window systems the programs draw with, whatever machine they are on." }
   - { path: window-systems/news, title: "NeWS", order: 1, query: { tags: { window-system: news } }, description: "Sun's Network extensible Window System: PostScript in the server, programs as PostScript sent to it. NeWS 1.1, and X11/NeWS in OpenWindows 2 and 3." }

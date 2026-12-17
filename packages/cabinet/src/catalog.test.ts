@@ -64,11 +64,11 @@ test("the tree and the URLs work on the real catalog", () => {
 	const sparc = catalog.tree("machines/sparcstation")!.children;
 	assert.deepEqual(
 		sparc.filter((n) => !n.entry).map((n) => n.title),
-		["SunOS 4.1.4", "Solaris 2.1"],
-		"a machine's folder starts with its systems, those with something listed"
+		["SunOS 4.1.4", "Solaris 2.1", "OpenBoot"],
+		"a machine's folder holds its systems, those with something listed"
 	);
-	assert.ok(sparc.some((n) => n.entry?.id === "openboot"), "then what runs on the machine under no system");
-	assert.ok(!sparc.some((n) => n.entry?.tags.system?.length), "and nothing its systems' folders already hold");
+	for (const machine of ["machines/sparcstation", "machines/pdp-10"])
+		assert.deepEqual(catalog.tree(machine)!.children.filter((n) => n.entry).map((n) => n.entry!.id), [], `${machine} lists every entry in a system's folder, none beside them`);
 	assert.ok(
 		catalog.tree("machines/sparcstation/sunos-4-1-4")!.children.every((n) => n.entry?.tags.system?.includes("sunos-4-1-4")),
 		"a system's folder holds what runs on it"
