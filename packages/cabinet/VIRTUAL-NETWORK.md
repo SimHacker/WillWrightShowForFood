@@ -863,7 +863,7 @@ minutes into a game SunOS's 64 were gone: the join's `exec touch` failed with "T
 files" inside a `catch`
 ([`probe-simcitynet-late-join.yml`](sparcstation/recipes/news-workstation/probe-simcitynet-late-join.yml),
 [`probe-simcity-fd-leak.yml`](sparcstation/recipes/news-workstation/probe-simcity-fd-leak.yml)).
-SimCity's Tcl is fixed in 5.0's next build, and the lowest free descriptor stays level.
+SimCity's Tcl now uses the descriptor `mkstemp` returns, and the counts stay level.
 
 Tested 14 December 2026 headless
 ([`live-room-join.yml`](sparcstation/recipes/news-workstation/live-room-join.yml), a recipe

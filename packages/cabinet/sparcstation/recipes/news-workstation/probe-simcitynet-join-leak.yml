@@ -1,0 +1,30 @@
+recipe: probe-simcitynet-join-leak
+about: >
+  A test, saving no snapshot, kept for the way it found the leak: with player 1 playing and
+  SCNJoins stubbed out, SimCity lists the descriptors it has in use, before and after exec, and
+  Titan runs pstat as root for SimCity's open files (pstat -u 282) and the file table (pstat -f).
+  Each exec left one more descriptor in use, a read-write vnode at offset 0 with one reference:
+  the stderr file mkstemp opened, which Tcl_CreatePipeline dropped before opening the file again.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/simcitynet-x11-guest.zip }
+    player: 1
+    steps:
+      - wait: 3000
+steps:
+  - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
+  - serial: { text: "c proc Free {} {set n 0; set fs {}; while {($n < 70) && ![catch {open /dev/null} f]} {lappend fs $f; incr n}; foreach f $fs {close $f}; return $n}\n", port: simcity }
+  - serial: { text: "name :0 Alice\nname player1:0 Bar0\njoin player1:0\n", port: simcity }
+  - wait: 40
+  - serial: { text: "c proc SCNJoins {} {after 5000 SCNJoins}\n", port: simcity }
+  - serial: { text: "c proc Used {} {set fs {}; set free {}; while {![catch {open /dev/null} f]} {lappend fs $f; lappend free [string range $f 4 end]}; foreach f $fs {close $f}; set used {}; for {set n 0} {$n < 64} {incr n} {if {[lsearch $free $n] < 0} {lappend used $n}}; return $used}\n", port: simcity }
+  - wait: 10
+  - serial: { text: "c list used0 [Used]\n", port: simcity }
+  - wait: { console: "c used0", port: simcity, within: 60 }
+  - serial: { text: "c exec echo hi; list used1 [Used]\n", port: simcity }
+  - wait: { console: "c used1", port: simcity, within: 60 }
+  - serial: { text: "c exec echo hi; exec echo hi; list used3 [Used]\n", port: simcity }
+  - wait: { console: "c used3", port: simcity, within: 60 }
+  - event: [titan, rsh, "/usr/etc/pstat -u 282 2>&1; /usr/etc/pstat -f 2>&1; E=end; echo PS-$E"]
+  - wait: { console: "PS-end", port: titan, within: 600 }

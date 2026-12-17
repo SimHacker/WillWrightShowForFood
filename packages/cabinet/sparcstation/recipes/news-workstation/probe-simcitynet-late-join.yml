@@ -4,8 +4,9 @@ about: >
   as the page sees it when a second invitation is opened later. Player 0's SimCity gets the
   lines the host's page sends: the names, join player1:0, then Use This Map, and two minutes
   later name and join for player 2. Each joiner should see player 0's SimCity on its screen.
-  SimCity's join folder and players are listed before and after, so a join that never starts
-  shows where it stopped.
+  SimCity's join folder, players and free file descriptors are listed along the way, so a join
+  that never starts shows where it stopped. It found every exec losing a descriptor until a
+  late join's `exec touch` failed with "Too many open files" (probe-simcitynet-join-leak).
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 peers:
@@ -22,17 +23,45 @@ peers:
       - shot: p2
 steps:
   - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
+  - serial: { text: "c proc Free {} {set n 0; set fs {}; while {($n < 70) && ![catch {open /dev/null} f]} {lappend fs $f; incr n}; foreach f $fs {close $f}; return $n}\n", port: simcity }
+  - serial: { text: "c list free0 [Free]\n", port: simcity }
+  - wait: { console: "c free0", port: simcity, within: 60 }
   - serial: { text: "name :0 Alice\nname player1:0 Bar0\njoin player1:0\n", port: simcity }
-  - wait: 240
-  - serial: { text: "c list joins [glob -nocomplain /tmp/scn-join/*] heads $HeadWindows\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t20 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t40 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t60 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t80 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t100 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t120 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t140 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t160 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t180 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t200 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t220 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - wait: 20
+  - serial: { text: "c list t240 free [Free] tries [array names SCNJoinTries] heads [llength $HeadWindows]\n", port: simcity }
+  - serial: { text: "c list joins [glob -nocomplain /tmp/scn-join/*] heads $HeadWindows free [Free]\n", port: simcity }
   - wait: { console: "c. ok", port: simcity, within: 60 }
   - serial: { text: "c UIUseThisMap\n", port: simcity }
-  - wait: 120
+  - wait: 60
+  - serial: { text: "c list free60 [Free]\n", port: simcity }
+  - wait: 60
+  - serial: { text: "c list free120 [Free]\n", port: simcity }
+  - wait: 5
   - serial: { text: "name player2:0 Bar1\njoin player2:0\n", port: simcity }
   - wait: 10
   - serial: { text: "c list joins2 [glob -nocomplain /tmp/scn-join/*] tries [array names SCNJoinTries] names [glob -nocomplain /tmp/scn-name/*]\n", port: simcity }
-  - wait: 10
-  - serial: { text: "c list touch [catch {exec touch /tmp/scn-join/player2:0} e] $e joins [glob -nocomplain /tmp/scn-join/*]\n", port: simcity }
   - wait: 300
   - serial: { text: "c list joins3 [glob -nocomplain /tmp/scn-join/*] heads $HeadWindows\n", port: simcity }
   - wait: 20

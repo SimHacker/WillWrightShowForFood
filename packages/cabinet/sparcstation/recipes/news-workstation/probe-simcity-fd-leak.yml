@@ -3,14 +3,15 @@ about: >
   A test, saving no snapshot: whether SimCity's Tcl loses a file descriptor to each exec. A late
   third player's join failed with "Too many open files" (SunOS 4 gives a process 64), and
   simcitynet.tcl's SCNReadNames runs `exec cat` on each name file every five seconds. SimCity
-  shows its lowest free descriptor (the next open's fileN), runs exec 20 times, shows it again,
-  then again after a minute with two name files in /tmp/scn-name. A leak makes it climb; the
-  fixed Tcl (SimCityMachineRoom's tclunxut.c) keeps it level.
+  counts the descriptors it can still open, runs exec 20 times, counts again, does 20 more, then
+  waits a minute with two name files in /tmp/scn-name and counts a last time. Before the fix to
+  Tcl_CreatePipeline the counts went 54, 34, 14, 2; fixed, they stay level. (The lowest free
+  descriptor is no measure: a leak lands above any hole and leaves it level.)
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/simcitynet-x11.zip }
 steps:
   - wait: { console: "h x11 tumtum ", port: simcity, within: 600 }
-  - serial: { text: "c proc Free {} {set f [open /dev/null]; close $f; return $f}\n", port: simcity }
+  - serial: { text: "c proc Free {} {set n 0; set fs {}; while {($n < 70) && ![catch {open /dev/null} f]} {lappend fs $f; incr n}; foreach f $fs {close $f}; return $n}\n", port: simcity }
   - wait: 5
   - serial: { text: "c list free0 [Free]\n", port: simcity }
   - wait: { console: "c free0", port: simcity, within: 60 }
