@@ -21,16 +21,18 @@ test("a character ROM keeps the low 7 bits and the first 64 glyphs", () => {
 
 test("the ][+ character ROM draws an inverse @, and a bare boot shows APPLE ][", () => {
 	const glyphs = glyphsFromRom(new Uint8Array(readFileSync(new URL("chargen.rom", roms))));
-	assert.equal(glyphs[8], 0x08, "the A starts with its top pixel");
+	assert.equal(glyphs[8], 0, "the A's first row is the gap above it");
+	assert.equal(glyphs[9], 0x08, "the A's top pixel is on the second row");
 	assert.equal(glyphs.subarray(32 * 8, 33 * 8).every((b) => b === 0), true, "the space is empty");
 	const prompt = new Uint8Array(0x800);
 	prompt[0x400] = 0xc1;
 	prompt[0x401] = 0x20;
 	const cursor = picture(prompt, { graphics: false, mixed: false, page2: false, hires: false }, glyphs, false);
-	assert.equal(cursor[6], 1, "the A's top pixel is the third dot");
-	assert.equal(cursor[12], 0, "the A's blank right column stays dark beside the cursor");
-	assert.equal(cursor[13], 0);
-	assert.equal(cursor[14], 1, "the cursor is its own cell");
+	assert.equal(cursor[6], 0, "the A's top row is dark");
+	assert.equal(cursor[560 + 6], 1, "the A's top pixel is the third dot of the second row");
+	assert.equal(cursor[560 + 12], 0, "the A's blank right column stays dark beside the cursor");
+	assert.equal(cursor[560 + 13], 0);
+	assert.equal(cursor[560 + 14], 1, "the cursor is its own cell");
 	const ram = new Uint8Array(0x800);
 	const inverse = picture(ram, { graphics: false, mixed: false, page2: false, hires: false }, glyphs, false);
 	let on = 0;

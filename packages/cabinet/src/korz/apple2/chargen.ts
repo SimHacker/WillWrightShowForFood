@@ -1,6 +1,7 @@
 /**
  * The motherboard character generator socket. A ROM is 64 glyphs of 8 rows. A row is
- * the low 7 bits, bit 0 at the left. The eighth row is the gap under the letter.
+ * the low 7 bits, bit 0 at the left. The first row is the gap above the letter, as in
+ * Apple's ROM, so inverse text has a lit line over the letters and none under them.
  * The emulator's own default is roms/apple2/chargen.rom. A cartridge passes a ROM
  * in this layout and it replaces that default.
  */
