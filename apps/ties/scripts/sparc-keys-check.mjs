@@ -31,7 +31,7 @@ await context.addInitScript(() => {
 const page = await context.newPage();
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
 await page.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
-await page.waitForSelector('.sparc > .stage canvas');
+await page.waitForSelector('.sparc .screens .stage canvas');
 await page.waitForTimeout(12000);
 const keys = () => page.evaluate(() => globalThis.__keys.splice(0));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -41,7 +41,7 @@ const row = toolbar.locator('[aria-label="Sun keys"]');
 ok('the Sun keys are in a new player\'s toolbar', (await row.count()) === 1);
 ok('with Esc, Stop, Copy, Paste and Help', (await Promise.all(['Esc', 'Stop', 'Copy', 'Paste', 'Help'].map((k) => row.getByRole('button', { name: k, exact: true }).count()))).every((n) => n === 1));
 
-const screen = page.locator('.sparc > .stage canvas');
+const screen = page.locator('.sparc .screens .stage canvas');
 const clickLocks = toolbar.getByRole('checkbox', { name: 'A click locks the pointer' });
 ok('"A click locks the pointer" is in a new player\'s toolbar, checked', (await clickLocks.count()) === 1 && (await clickLocks.isChecked()));
 await screen.click();

@@ -48,7 +48,8 @@
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
 	import { askedSnapshot, cartridgeOf, snapshotAsked } from '../snapshot-shelf.js';
 	import Pinnable from '../Pinnable.svelte';
-	import SunKeys from './SunKeys.svelte';
+	import SunKeys, { STICKY } from './SunKeys.svelte';
+	import { stackFor, mapperFor } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
 	import { playerName, roomName, startUplink } from '../room-uplink.js';
@@ -225,6 +226,41 @@
 		"Option on a Mac, Alt elsewhere, is the Sun's Meta key, the diamond beside the space bar, so Emacs's M-x is Option-x. Off, Option and Alt chords stay the browser's, and the Sun's Meta is the ◆ among the Sun keys. Command stays the browser's either way";
 	/** Option and Alt are the Sun's ◆ Meta. Kept in this browser. */
 	let optMeta = $state(globalThis.localStorage?.getItem(OPT_META) !== 'off');
+	/**
+	 * The person's settings as the top of the input stack (INPUT-PROFILES.md): with Option not the
+	 * Sun's Meta, Option and Alt go back to the browser.
+	 * @type {import('@wwsff/cabinet/input').Layer[]}
+	 */
+	const userLayers = $derived(optMeta ? [] : [{ id: 'user', kind: 'user', options: { 'host-keys': { map: { AltLeft: 'browser', AltRight: 'browser' } } } }]);
+	/** The input stack: the Sun workstation, the layers the entry names in runs.input, the person's devices and settings. */
+	const inputStack = $derived(stackFor('sun-workstation', entry.runs?.input, userLayers));
+	/** Host keys and buttons into the Type 5 and the Sun mouse, by the stack. */
+	const mapper = $derived(mapperFor(inputStack));
+	/** The key bar's keys, by id, or none when it is off. */
+	const keyBar = $derived(inputStack.options['key-bar']?.on ? /** @type {string[]} */ (inputStack.options['key-bar'].params.keys ?? []) : []);
+	/**
+	 * Keys that stay down when pressed on the page until pressed again (hold-keys), for gestures
+	 * that hold a key the host lacks while the mouse works on the screen. By Type 5 code.
+	 */
+	const holdKeys = $derived(
+		inputStack.options['hold-keys']?.on ? /** @type {string[]} */ (inputStack.options['hold-keys'].params.keys ?? []).map((id) => mapper.keyboard.keys[id]?.code).filter((c) => c !== undefined) : []
+	);
+	/** Keys pressed on the page go where the Sun pointer was before the pointer left the screen. */
+	const keysAtAnchor = $derived(!!inputStack.options['keys-at-anchor']?.on);
+	const restMs = $derived(Number(inputStack.options['keys-at-anchor']?.params['rest-ms'] ?? 400));
+	/** Where keys from the page go, on the desktop, as the worker last set it. @type {{ x: number, y: number } | null} */
+	let anchor = $state(null);
+	/** The browser's pointer is over one of the screens. */
+	let overScreen = $state(false);
+	let restTimer = 0;
+	/** The screen the anchor is on: by its place across the desktop, or the mouse's screen. @param {{ x: number, y: number }} a */
+	const anchorSlot = (a) => (desktop.length ? (desktop[Math.floor(a.x / 1152)] ?? -1) : mouseSlot);
+	/** The Sun pointer's place, kept as the anchor once it has rested. */
+	function restSoon() {
+		if (!keysAtAnchor) return;
+		clearTimeout(restTimer);
+		restTimer = window.setTimeout(() => send({ type: 'anchor', op: 'set' }), restMs);
+	}
 	/** Sun keys pressed on the page that stay down until the next key: Stop, Meta, Shift and the like. @type {number[]} */
 	let latched = $state([]);
 	/** The keyboard's lights as the host last set them: Num Lock 1, Compose 2, Scroll Lock 4, Caps Lock 8. */
@@ -675,6 +711,7 @@
 			if (!rowLocked()) mouseSlot = lockedSlot;
 			peek = false;
 		} else if (was >= 0) {
+			if (keysAtAnchor) send({ type: 'anchor', op: 'set' });
 			const v = views[was];
 			const asked = letting;
 			letting = false;
@@ -790,6 +827,7 @@
 				}
 			}
 			else if (msg.type === 'held') keyHeld = msg.on;
+			else if (msg.type === 'anchor') anchor = { x: msg.x, y: msg.y };
 			else if (msg.type === 'warp') {
 				if (lockedIn()) return;
 				wantLock = true;
@@ -891,6 +929,7 @@
 	/** Buttons and keys up: a screen lost the focus, or went somewhere else. */
 	function letGo() {
 		releasePointer();
+		mapper.reset();
 		send({ type: 'allUp' });
 		latched = [];
 	}
@@ -967,8 +1006,16 @@
 	/** Sun buttons held down, bits 0, 1 and 2, so the pointer leaving the screen releases them. */
 	let held = 0;
 
-	/** @param {number} button Browser button: 0 left, 1 middle, 2 right. */
-	const sunButton = (button) => (button < 2 ? button : 2);
+	/** A browser button event as the mapper reads it. @param {MouseEvent} e @param {boolean} down */
+	const hostButton = (e, down) => ({ button: e.button, down, shift: e.shiftKey, ctrl: e.ctrlKey, alt: e.altKey, meta: e.metaKey });
+
+	/** What the mapper made of a host event, sent to the Sun. @param {import('@wwsff/cabinet/input').DeviceEvent[]} out */
+	function sendOut(out) {
+		for (const o of out) {
+			if (o.type === 'button') press(o.n, o.down);
+			else send({ type: 'key', code: o.code, down: o.down });
+		}
+	}
 
 	/** @param {number} n @param {boolean} isDown */
 	function press(n, isDown) {
@@ -979,6 +1026,7 @@
 
 	/** Buttons up, when the pointer leaves the screen or the screen loses the focus. */
 	function releasePointer() {
+		sendOut(mapper.releaseButtons());
 		for (let n = 0; n < 3; n++) if (held & (1 << n)) send({ type: 'button', n, down: false });
 		held = 0;
 	}
@@ -1018,6 +1066,7 @@
 			const left = Math.max(0, desktop.indexOf(slot)) * 1152;
 			send({ type: 'moveTo', x: left + Math.round(p.x), y: Math.round(p.y) });
 		}
+		restSoon();
 	}
 
 	/**
@@ -1034,7 +1083,8 @@
 		if (lockOnClick && v && !lockedIn()) lockTo(v, fbPoint(e, slot) ?? undefined);
 		if (!mouseOn(slot)) return;
 		place(e, slot);
-		press(sunButton(e.button), true);
+		sendOut(mapper.button(hostButton(e, true)).out);
+		if (keysAtAnchor) send({ type: 'anchor', op: 'set' });
 	}
 
 	/** Frame-buffer pixels per client pixel on screen `slot`'s canvas. @param {number} slot */
@@ -1052,6 +1102,7 @@
 	 */
 	function rowMove(e) {
 		if (!rowLocked() || !rowAt) return;
+		restSoon();
 		let { slot, x, y } = rowAt;
 		const k = fbScale(slot);
 		const dx = e.movementX * k;
@@ -1085,34 +1136,27 @@
 		if (!rowLocked() || !rowAt) return;
 		e.preventDefault();
 		openSpeaker();
-		if (mouseOn(rowAt.slot)) press(sunButton(e.button), true);
+		if (mouseOn(rowAt.slot)) sendOut(mapper.button(hostButton(e, true)).out);
 	}
 
 	/** A button pressed on the screen is let go however the focus went meanwhile. @param {MouseEvent} e */
 	function up(e) {
-		const n = sunButton(e.button);
-		if (held & (1 << n)) press(n, false);
+		sendOut(mapper.button(hostButton(e, false)).out);
 	}
 
 	/** @param {KeyboardEvent} e @param {boolean} isDown */
 	function key(e, isDown) {
 		openSpeaker();
-		const code = optMeta && OPTION[e.code] ? OPTION[e.code] : TYPE5_CODES[e.code];
-		if (code === undefined) return;
+		const r = mapper.key({ code: e.code, down: isDown, repeat: e.repeat, shift: e.shiftKey, ctrl: e.ctrlKey, alt: e.altKey, meta: e.metaKey });
+		if (r.browser) return;
 		e.preventDefault();
-		if (isDown && e.repeat) return;
 		if (isDown && e.code === 'Escape') escAt = performance.now();
-		send({ type: 'key', code, down: isDown });
-		if (!isDown && latched.length && !LATCHING.has(code)) unlatch();
+		sendOut(r.out);
+		if (!isDown && latched.length && r.out.some((o) => o.type === 'key' && !LATCHING.has(o.code))) unlatch();
 	}
 
-	/** Option and Alt as the Sun's left and right ◆ Meta. @type {Record<string, number>} */
-	const OPTION = { AltLeft: 0x78, AltRight: 0x7a };
-	/** Option and Alt chords stay the browser's unless they are the Sun's Meta; Command's always do. @param {KeyboardEvent} e */
-	const browsers = (e) => e.metaKey || (e.altKey && !optMeta);
-
-	/** The Sun keys that stay down until the next key when pressed on the page: Stop, the ◆ Metas, Shifts, Control, Alt and Alt Graph. */
-	const LATCHING = new Set([0x01, 0x78, 0x7a, 0x63, 0x6e, 0x4c, 0x13, 0x0d]);
+	/** The Sun keys that stay down until the next key when pressed on the page: Stop, the ◆ Metas, Shifts, Control, Alt and Alt Graph (the keys marked sticky in keyboards.yml). */
+	const LATCHING = $derived(new Set([...STICKY, ...holdKeys]));
 
 	/** A Sun key pressed on the page: one that latches goes down, or up if it is down; any other is pressed and let go, and lets the latched ones go after it. @param {number} code */
 	function sunKey(code) {
@@ -1124,13 +1168,17 @@
 			latched = was ? latched.filter((c) => c !== code) : [...latched, code];
 			return;
 		}
-		send({ type: 'key', code, down: true });
-		send({ type: 'key', code, down: false });
-		unlatch();
+		// Away from the screen, the key goes where the Sun pointer was before it left: the worker
+		// moves it back there and presses the key once the motion has gone out.
+		const after = keysAtAnchor && !locked && !overScreen && !!anchor;
+		if (after) send({ type: 'anchor', op: 'go' });
+		send({ type: 'key', code, down: true, after });
+		send({ type: 'key', code, down: false, after });
+		unlatch(after);
 	}
 
-	function unlatch() {
-		for (const code of latched) send({ type: 'key', code, down: false });
+	function unlatch(after = false) {
+		for (const code of latched) send({ type: 'key', code, down: false, after });
 		latched = [];
 	}
 
@@ -1142,7 +1190,6 @@
 			const tag = t.tagName;
 			if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable) return;
 		}
-		if (browsers(e)) return;
 		const mine = focused() || t === document.body || t === document.documentElement;
 		if (!mine) return;
 		key(e, isDown);
@@ -1158,7 +1205,6 @@
 		const t = /** @type {HTMLElement | null} */ (e.target);
 		const tag = t?.tagName;
 		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t?.isContentEditable) return;
-		if (browsers(e)) return;
 		key(e, isDown);
 	}
 
@@ -1374,7 +1420,7 @@
 
 {#snippet sunKeysRow(/** @type {boolean} */ compact)}
 	<span class="sunkeys">
-		<SunKeys {compact} {latched} {leds} onkey={sunKey} />
+		<SunKeys {compact} {latched} {leds} bar={keyBar} onkey={sunKey} />
 		{@render stopButton()}
 	</span>
 {/snippet}
@@ -1600,7 +1646,11 @@
 			onmousedown={(e) => down(e, slot)}
 			onmouseup={up}
 			onmousemove={(e) => place(e, slot)}
+			onmouseenter={() => (overScreen = true)}
 			onmouseleave={() => {
+				overScreen = false;
+				// Motion on the way out is not a rest: the anchor stays where the pointer last stopped.
+				clearTimeout(restTimer);
 				if (!locked) releasePointer();
 			}}
 			oncontextmenu={(e) => e.preventDefault()}
@@ -1614,6 +1664,13 @@
 				letGo();
 			}}
 		></canvas>
+		{#if keysAtAnchor && anchor && !locked && !overScreen && anchorSlot(anchor) === slot}
+			<svg class="anchor" viewBox="0 0 20 20" aria-hidden="true" style:left="{((anchor.x % 1152) / 1152) * 100}%" style:top="{(anchor.y / 900) * 100}%">
+				<title>Keys pressed on the page go here</title>
+				<circle cx="10" cy="10" r="7" />
+				<circle cx="10" cy="10" r="1.5" />
+			</svg>
+		{/if}
 		{#if !own && rowAt?.slot === slot && !mouseOn(slot)}
 			<svg class="arrow" viewBox="0 0 12 19" aria-hidden="true" style:left="{(rowAt.x / 1152) * 100}%" style:top="{(rowAt.y / 900) * 100}%">
 				<path d="M0.5 0.5v15l4-4 3 7 2.5-1-3-7h5.5z" />
@@ -1826,6 +1883,17 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
+	}
+	.anchor {
+		position: absolute;
+		width: 1.4rem;
+		height: 1.4rem;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+		fill: none;
+		stroke: #f5c66a;
+		stroke-width: 2;
+		filter: drop-shadow(0 0 1px #000);
 	}
 	.arrow {
 		position: absolute;

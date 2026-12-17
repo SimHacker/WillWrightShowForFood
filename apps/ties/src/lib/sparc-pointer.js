@@ -41,6 +41,8 @@ export class Pointer {
 		this.homing = false;
 		/** @type {{ n: number, down: boolean }[]} */
 		this.buttons = [];
+		/** What waits for the motion and the buttons before it to go out: keys pressed at the anchor. @type {(() => void)[]} */
+		this.later = [];
 		/** When the mouse last finished sending; null while it is sending. @type {number | null} */
 		this.quietSince = 0;
 		/** When the mouse last finished sending motion, as against buttons. */
@@ -129,6 +131,11 @@ export class Pointer {
 			this.mouse.button(b.n, b.down);
 			this.quietSince = null;
 			return null;
+		}
+		if (this.later.length) {
+			const due = this.later;
+			this.later = [];
+			for (const f of due) f();
 		}
 		if (!this.seen || now - this.quietSince < SETTLE || now - this.seen.at < SETTLE) return null;
 		const seen = this.seen;

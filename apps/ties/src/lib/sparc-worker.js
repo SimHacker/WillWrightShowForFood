@@ -693,6 +693,9 @@ function watchCursor(fb, slot) {
 	post({ type: 'cursor', slot, x: at.x, y: at.y });
 }
 
+/** Where keys pressed on the page go, on the desktop: the Sun pointer's place when it last rested. @type {{ x: number, y: number } | null} */
+let anchor = null;
+
 function pumpPointer() {
 	if (pointer.pump() === 'warp' && pointer.est) post({ type: 'warp', ...pointer.est });
 }
@@ -920,11 +923,24 @@ onmessage = (e) => {
 		case 'unview':
 			if (views[msg.slot]?.id === msg.id) views[msg.slot] = null;
 			return;
-		case 'key':
-			touched();
-			keyHeld(msg.code, msg.down);
-			if (msg.down) kbd.keyDown(msg.code);
-			else kbd.keyUp(msg.code);
+		case 'key': {
+			const go = () => {
+				touched();
+				keyHeld(msg.code, msg.down);
+				if (msg.down) kbd.keyDown(msg.code);
+				else kbd.keyUp(msg.code);
+			};
+			// A key pressed at the anchor waits for the pointer to get there (INPUT-PROFILES.md).
+			if (msg.after && (pointer.moving || pointer.homing || pointer.buttons.length || pointer.later.length)) pointer.later.push(go);
+			else go();
+			return;
+		}
+		case 'anchor':
+			// Where keys pressed on the page go: the Sun pointer's place, kept, and gone back to.
+			if (msg.op === 'set' && pointer.est) {
+				anchor = { ...pointer.est };
+				post({ type: 'anchor', ...anchor });
+			} else if (msg.op === 'go' && anchor) pointer.moveTo(anchor.x, anchor.y);
 			return;
 		case 'allUp':
 			keysDown.clear();
