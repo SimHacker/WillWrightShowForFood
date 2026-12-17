@@ -11,7 +11,7 @@ it; all of them start from a shell, a jet, with `&` after the command.
 | `openwin -dev /dev/cgthree0` | OpenWindows 3 on the color screen, windows framed by owm.ps with TNT tab windows |
 | `openwin-olwm -dev /dev/cgthree0` | the same with olwm, Open Look's window manager |
 | `news11` | the NeWS 1.1 server, with OpenWindows not running, on the console screen |
-| `goodnews` | GoodNeWS 1.2 on NeWS 1.1 (does not run yet) |
+| `goodnews` | GoodNeWS 1.2 on NeWS 1.1, like `news11`: `goodnews -dev /dev/cgthree0` for the color screen. Its root menu is on the right button |
 
 ## Applications
 

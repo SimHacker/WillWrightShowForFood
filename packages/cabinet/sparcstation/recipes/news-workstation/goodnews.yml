@@ -1,0 +1,25 @@
+recipe: goodnews
+about: >
+  GoodNeWS 1.2 (Arthur van Hoff, Turing Institute, 1989) on NeWS 1.1 on the color screen,
+  started from the console (goodnews -dev /dev/cgthree0), with its Console and its drawing tool,
+  newsdraw, chosen from the root menu's Tools. The catalog's
+  systems/news-workstation/news11/goodnews. Once the server runs it has the console's keyboard.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - shell: "goodnews -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 250
+    note: GoodNeWS loads from its user.ps; bin/goodnews then starts input_from_defaults and the Console
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - point: [800, 200]
+  - press: right
+  - wait: 3
+  - point: [824, 233]
+    note: Tools, the second item; released there it chooses its first, Drawing tool
+  - wait: 3
+  - release: right
+  - wait: 120
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - mark: goodnews
+  - shot: goodnews
+  - save: goodnews

@@ -19,6 +19,10 @@ rm bin
 ln -s bin.SUN4 bin
 make -k install > $GNHOME/make-sun4.log 2>&1
 echo "goodnews: make exit $?"
+# Makefile.param's .ps rule makes tools/mterm/mterm, the psh script, of mterm.ps, the terminal's
+# PostScript methods, and installs that; bin.SUN3 has the script.
+cp bin.SUN3/mterm tools/mterm/mterm
+cp bin.SUN3/mterm bin.SUN4/mterm
 ls -l bin.SUN4
 
 # The SimCity key generator.

@@ -49,8 +49,8 @@ thrown away, and only the binary reaches the published disk.
 | TNT pie menus and tab windows 3.0.2, `owm.ps`, `vwm.ps` (rooms and the Virtual Universe) | OpenWindows 3 | run, with fixes below |
 | PSIBER, the CyberSpace Deck (`litecyber.ps`, March 1990) | NeWS 1.1 | runs under news11, and on OpenWindows 3 through the Lite package, with pie menus and typing |
 | NeMACS, UniPress Emacs 2.20 with Don's `emacs.ps` | NeWS 1.1 | opens its own windows under news11, and on OpenWindows 3 through the Lite package |
-| GoodNeWS 1.2 | NeWS 1.1 | installed, C parts rebuilt for SPARC; does not run yet |
-| HyperNeWS 1.4, PdB 2.1.1 | OpenWindows 2 | installed, not tried |
+| GoodNeWS 1.2 | NeWS 1.1 | runs under `goodnews`, its C parts rebuilt for SPARC: the Console, terminals, the drawing tool |
+| HyperNeWS 1.4, PdB 2.1.1 | OpenWindows 2 | installed, not tried; no earlier HyperNeWS survives |
 | X11: SimCity for X11 5.0, Self 4.0, Netscape 1.0 and 4.61, Mosaic 2.7b4, xcalc | OpenWindows 3 | run, under owm or olwm |
 
 ## Lite on OpenWindows 3: a package

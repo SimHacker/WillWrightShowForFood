@@ -1,9 +1,28 @@
 #!/bin/sh
-# GoodNeWS 1.2 on the NeWS 1.1 server, from the console with OpenWindows not running.
-# The server loads $HOME/user.ps, so it runs with HOME set to GoodNeWS's directory.
+# GoodNeWS 1.2 on the NeWS 1.1 server, from the console with OpenWindows not running, as news11
+# starts it: goodnews -dev /dev/cgthree0 takes the color screen. GoodNeWS's README: NEWSHOME is
+# NeWS 1.1, GNHOME is GoodNeWS's directory, its bin is on the PATH, and its user.ps is the
+# server's, which loads GoodNeWS and makes its root menu. The server runs in GNHOME, where it
+# finds that user.ps before its own library's.
+#
+# user.ps starts GoodNeWS's console, mconsole, before the server listens, so its psh cannot
+# connect. Once the server takes a connection, the server starts it again, and
+# input_from_defaults, which ~/.NeWS starts under news11: without it NeWS 1.1 doubles every
+# move of the mouse.
+case "$1" in
+-dev) FRAMEBUFFER=$2; export FRAMEBUFFER; shift 2 ;;
+esac
 NEWSHOME=/usr/NeWS; export NEWSHOME
 GNHOME=/usr/local/goodnews; export GNHOME
+FONTPATH=$NEWSHOME/fonts; export FONTPATH
+NEWSSOCKET=%socketl2000; export NEWSSOCKET
 PATH=$GNHOME/bin:$NEWSHOME/bin:$PATH; export PATH
-HOME=$GNHOME; export HOME
 cd $GNHOME
-exec $NEWSHOME/bin/news_server "$@"
+(
+	sleep 30
+	until echo '(/usr/bin/input_from_defaults) forkunix (mconsole) forkunix' |
+		$NEWSHOME/bin/psh > /dev/null 2>&1; do
+		sleep 10
+	done
+) &
+$NEWSHOME/bin/news_server.ss1 "$@" < /dev/null 2>&1 | tee /tmp/goodnews.log /dev/ttya

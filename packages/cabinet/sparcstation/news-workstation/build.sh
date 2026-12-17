@@ -20,6 +20,8 @@
 #                      Mosaic from Tenox's image, and the NeWS eyes
 #   build.sh news11    onto the system work image again: what NeWS 1.1 loads from ~/.NeWS,
 #                      PSIBER and the tab windows, and the news11 and psiber launchers
+#   build.sh goodnews  onto the system work image again: GoodNeWS's mterm script, which the
+#                      build on the machine replaced with mterm.ps (make-on-machine.sh)
 #   build.sh nemacs    onto the system work image again: NeMACS's maclib, ps and databases,
 #                      emacs.ps, and the NeWS driver's source, which machine.sh
 #                      'sh /usr/local/src/nemacs/make-nemacs.sh' builds into the binary
@@ -160,6 +162,16 @@ news11() {
 	$U put "$SYS" "$G/PieMenus/NeWS/keypad.ps" /usr/local/news11/keypad.ps --gid 10 --mode 444
 	for f in news11 psiber; do
 		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+	$U check "$SYS"
+}
+
+# GoodNeWS's terminal, mterm, a psh script, which make-on-machine.sh's make install replaced with
+# mterm.ps (Makefile.param's .ps rule); its console, mconsole, runs it.
+goodnews() {
+	for f in /usr/local/goodnews/bin.SUN4/mterm /usr/local/goodnews/tools/mterm/mterm; do
+		$U rm "$SYS" "$f" 2>/dev/null || true
+		$U put "$SYS" "$G/hyperlook/goodnews-1.2/bin.SUN3/mterm" "$f" --gid 10 --mode 755
 	done
 	$U check "$SYS"
 }
@@ -722,6 +734,6 @@ muds() {
 }
 
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds" >&2; exit 2 ;;
 esac

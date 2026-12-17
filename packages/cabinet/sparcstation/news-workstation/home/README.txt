@@ -21,7 +21,10 @@ Starting a window system, from the console
                                    running, on the console screen;
                                    news11 -dev /dev/cgthree0 for the color
                                    one. Pie menus and tab windows (~/.NeWS)
-  goodnews                         GoodNeWS 1.2 on NeWS 1.1 (does not run yet)
+  goodnews                         GoodNeWS 1.2 on NeWS 1.1, like news11:
+                                   goodnews -dev /dev/cgthree0 for the
+                                   color screen. Its root menu is on the
+                                   right button
 
 Under owm:
   - The right button on the background is the root pie menu, read from

@@ -1,0 +1,26 @@
+recipe: probe-goodnews
+about: >
+  GoodNeWS 1.2 on NeWS 1.1 on the cgthree, from the console, with bin/goodnews as it is in the
+  repo, fetched from the router (serve:) before the server starts. Once the server runs it has
+  the console's keyboard; what it prints goes to ttya. Then the root menu.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+serve: ../../news-workstation
+steps:
+  - shell: "fetch bin/goodnews && fetch dev/mterm && su root -c 'cp /tmp/goodnews /usr/local/bin/goodnews; cp /tmp/mterm /usr/local/goodnews/bin.SUN4/mterm'"
+  - wait: 10
+  - shell: "goodnews -dev /dev/cgthree0 >& /dev/null &"
+  - wait: 250
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - shot: up
+  - point: [800, 200]
+  - press: right
+  - wait: 3
+  - point: [824, 233]
+    note: Tools, the second item; released there it chooses its first, Drawing tool
+  - wait: 3
+  - shot: tools
+  - release: right
+  - wait: 120
+  - wait: { stable: 10, screen: 2, within: 600 }
+  - shot: newsdraw

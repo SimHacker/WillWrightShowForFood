@@ -843,6 +843,24 @@ First: NeMACS on NeWS 1.1. Before any snapshot, the disk work (all snapshots dep
     ([news11-nemacs.yml](recipes/news-workstation/news11-nemacs.yml)) and PSIBER
     ([news11-psiber.yml](recipes/news-workstation/news11-psiber.yml)); made on the disks of
     17 December, not uploaded yet.
+  - GoodNeWS 1.2 on NeWS 1.1 (17 December 2026,
+    [probe-goodnews.yml](recipes/news-workstation/probe-goodnews.yml),
+    [goodnews.yml](recipes/news-workstation/goodnews.yml), the catalog's
+    `systems/news-workstation/news11/goodnews`). `bin/goodnews` starts the server as `news11`
+    does, in `/usr/local/goodnews`, where `(user.ps) LoadFile` finds GoodNeWS's `user.ps` before
+    the library's. That `user.ps` starts the Console, `mconsole`, before the server listens, so
+    its `psh` cannot connect; the launcher waits for the server and has it start `mconsole` and
+    `input_from_defaults`, without which NeWS 1.1 doubles every move of the mouse. The build on
+    the machine had installed `mterm.ps` as `mterm`: `Makefile.param`'s `.ps` rule makes
+    `tools/mterm/mterm` of it. `make-on-machine.sh` and `build.sh goodnews` put the script back
+    from `bin.SUN3`. The root menu is GoodNeWS's, on the right button; released on an item with
+    a submenu it chooses the submenu's first item (Tools: the drawing tool).
+  - HyperNeWS before 1.4 is not in the archive. GoodNeWS 1.2's `HYPERNEWS` (Arthur, 7 June 1989):
+    HyperNeWS 1.2 was left out of that release, not yet ported to the release NeWS 1.1. Neither
+    the Turing tapes' listings (`projects.dir`, `people.dir`), Arthur's home directory tape, nor
+    `hypernews.tar.gz` has an earlier one; they have HyperNeWS 1.4 (for OpenWindows 2.0, in
+    `/usr/local/hypernews`), the 1990 sources in `hyperlook/hypernews-1990`, and the GoodNeWS and
+    HyperNeWS graph tools in `hyperlook/turing/goodnews-graph`.
   Not tried yet: HyperLook's stacks and cam, the eyes, the NeWS demos, `simcity -n` and the
   scenarios.
 - The console jet at the top of the screen and the shell jet under it, no overlap: jet takes no
