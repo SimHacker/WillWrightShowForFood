@@ -43,7 +43,8 @@
 	}
 </script>
 
-<button
+<span class="copy"
+	><button
 	type="button"
 	data-keep-focus
 	aria-label="Copy screen"
@@ -58,11 +59,16 @@
 	title="Drag out a rectangle on the screen to copy that part to the clipboard as a PNG, at the machine's own pixels. Escape cancels."
 	onmousedown={(e) => e.preventDefault()}
 	onclick={clip}>{compact ? '✂️' : '✂️ Copy clip'}</button
->{#if said}<span class="said" role="status">{said}</span>{/if}
+	>{#if said}<span class="said" role="status">{said}</span>{/if}</span
+>
 
 <style>
+	.copy {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+	}
 	.said {
-		margin-left: 0.4em;
 		font-size: 0.85em;
 		opacity: 0.85;
 		white-space: nowrap;

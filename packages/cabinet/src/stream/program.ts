@@ -63,6 +63,7 @@ export type Op = { where: string } & (
 	| { op: "check"; screen: number; rect: Rect; hash: string | null }
 	| { op: "mark"; label: string; checkpoint: boolean }
 	| { op: "save"; name: string }
+	| { op: "picture"; name: string }
 	| { op: "say"; text: string }
 );
 
@@ -259,6 +260,9 @@ export function expandProgram(spec: ProgramSpec, libraries: ProgramSpec[] = []):
 					return;
 				case "save":
 					out.push({ where, op: "save", name: stringOf(arg, where, "save") });
+					return;
+				case "picture":
+					out.push({ where, op: "picture", name: stringOf(arg, where, "picture") });
 					return;
 				case "say":
 					out.push({ where, op: "say", text: stringOf(arg, where, "say") });
@@ -513,8 +517,9 @@ export class ProgramPlayer {
 			case "jump":
 				this.jumpTo = op.to;
 				return true;
-			case "shot": {
-				const r = m.shot?.(op.name, op.screen, op.rect);
+			case "shot":
+			case "picture": {
+				const r = op.op === "shot" ? m.shot?.(op.name, op.screen, op.rect) : m.shot?.(`${op.name}.picture`, null, null);
 				if (r) this.pending = r.then(() => void (this.pending = null));
 				return true;
 			}

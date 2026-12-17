@@ -3,7 +3,9 @@ about: >
   SunView on the console screen, the bwtwo, with don's tools from home/.sunview and the mouse
   one to one (home/.defaults), and Mark Weiser's SDI started from the shell tool, built on this
   machine from its 1988 source in /usr/local/src/sdi (build.sh sdi, make-sdi.sh). SDI places
-  its own windows. Its pie menu is on the control panel's Things to Read button.
+  its own windows. Its pie menu is on the control panel's Things to Read button. Saved at its
+  title, before a game starts, for the catalog entry to resume; the entry's picture is a game
+  under way, from sunview-sdi-game.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
@@ -15,4 +17,4 @@ steps:
   - shell: cd; sdi &
   - wait: 60
   - shot: sunview-sdi-title
-  - save: sunview-sdi-title  # the title screen; the catalog entry is the game under way, from sunview-sdi-game
+  - save: sunview-sdi

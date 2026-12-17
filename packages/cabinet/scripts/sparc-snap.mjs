@@ -38,7 +38,9 @@
 // which save nothing, run only when named, or all of them with --probes. --dry-run prints the
 // order and stops. A recipe's save writes each screen beside its zip; rebuild puts the entry's
 // main screen in the zip as PICTURE.png (the first of runs.desktop, else the first of runs.show,
-// else the console), so the catalog entry's picture is the screen it opens on.
+// else the console), so the catalog entry's picture is the screen it opens on, unless a recipe
+// starting from it has `picture: ID`: then that main screen is the entry's picture, the action
+// under way, while the snapshot resumes before it starts.
 
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -188,6 +190,31 @@ function addPicture(zip, id) {
 	rmSync(dir, { recursive: true });
 }
 
+/** A recipe's `picture: id`, the entry's main screen, as snaps/<disk>/<id>.png with ?<sha1 prefix>. */
+function installPicture(out, id, disk) {
+	const entry = parse(readFileSync(CATALOG, "utf8")).entries.find((e) => e.id === id);
+	if (!entry) return console.log(`picture: ${id} is not in the catalog`), null;
+	const many = join(out, `${id}.picture.s${mainScreen(entry.runs ?? {}) + 1}.png`);
+	const png = existsSync(many) ? many : join(out, `${id}.picture.png`);
+	if (!existsSync(png)) return console.log(`picture: no ${png}`), null;
+	const rel = `snaps/${disk}/${id}.png`;
+	const bytes = readFileSync(png);
+	writeFileSync(join(W, rel), bytes);
+	return `${rel}?${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
+}
+
+/** Points catalog entry `id`'s picture at `picture`. @returns {boolean} whether catalog.yml changed */
+function setPicture(id, picture) {
+	const doc = parseDocument(readFileSync(CATALOG, "utf8"));
+	const node = doc.get("entries").items.find((n) => n.get("id") === id);
+	const url = `/packs/sparc/${picture}`;
+	if (!node || node.get("picture") === url) return false;
+	node.set("picture", url);
+	writeFileSync(CATALOG, catalogText(doc));
+	console.log(`catalog: ${id} pictured ${url}`);
+	return true;
+}
+
 /** The snapshot zips in ~/Downloads, newest first. */
 function downloads() {
 	const dir = join(homedir(), "Downloads");
@@ -310,10 +337,10 @@ function recipes() {
 			if (!raw?.recipe) continue;
 			const spec = parseRecipe(readFileSync(file, "utf8"));
 			const libs = (spec.include ?? []).map((i) => ({ recipe: i, steps: [], ...parse(readFileSync(resolve(at, i), "utf8")) }));
-			const saves = expandRecipe(spec, libs)
-				.filter((o) => o.op === "save")
-				.map((o) => o.name);
-			out.push({ file, name: spec.recipe, disk: dir, saves, base: typeof spec.from === "object" ? spec.from.snapshot : null });
+			const ops = expandRecipe(spec, libs);
+			const saves = ops.filter((o) => o.op === "save").map((o) => o.name);
+			const pictures = ops.filter((o) => o.op === "picture").map((o) => o.name);
+			out.push({ file, name: spec.recipe, disk: dir, saves, pictures, base: typeof spec.from === "object" ? spec.from.snapshot : null });
 		}
 	}
 	return out;
@@ -324,7 +351,7 @@ async function rebuild(ids) {
 	const all = recipes();
 	const makes = (r) => r.saves.map((s) => `snaps/${r.disk}/${s}.zip`);
 	const probes = rest.includes("--probes");
-	const kept = (r) => probes || r.saves.length > 0;
+	const kept = (r) => probes || r.saves.length > 0 || r.pictures.length > 0;
 	const want = new Set(rest.includes("--all") ? all.filter(kept) : []);
 	for (const id of ids) {
 		const r = all.find((x) => x.saves.includes(id) || x.name === id);
@@ -353,6 +380,7 @@ async function rebuild(ids) {
 	if (rest.includes("--dry-run")) return;
 	const rels = [];
 	const changed = [];
+	const pictured = new Set(order.flatMap((r) => r.pictures));
 	for (const r of order) {
 		const out = join("/tmp/sparc-recipe", r.name);
 		console.log(`\n== ${r.name}`);
@@ -363,10 +391,16 @@ async function rebuild(ids) {
 			const { rel, picture } = install(zip, s, true);
 			rels.push(rel, ...(picture ? [picture.split("?")[0]] : []));
 			try {
-				if (catalogEntry(s, rel, readSnap(zip), true, picture)) changed.push(s);
+				if (catalogEntry(s, rel, readSnap(zip), true, pictured.has(s) ? null : picture)) changed.push(s);
 			} catch (e) {
 				console.log(`catalog: ${e.message}`);
 			}
+		}
+		for (const id of r.pictures) {
+			const picture = installPicture(out, id, r.disk);
+			if (!picture) continue;
+			rels.push(picture.split("?")[0]);
+			if (setPicture(id, picture)) changed.push(id);
 		}
 	}
 	finishPublishing(rels, changed, changed.length > 0);

@@ -410,6 +410,7 @@
 		position: relative;
 		display: inline-flex;
 		align-items: center;
+		gap: 0.3rem;
 		margin-inline: 0.2rem;
 	}
 	/* Where the lifted item would land: room its size, opening and closing. */
