@@ -61,9 +61,19 @@
 		/** @param {import('@micropolis/pie').Item[]} list @param {string} label */
 		const make = (list, label) => fromList(list, { label, labels: { radius: 70 } });
 		const { direct, groups } = shelf.menu();
+		/** The whole outline at once, and back to the start: with this page's own places, or at the top if it has none. */
+		const whole = [
+			{ label: 'Everything out', about: 'Bring every place of this page out into the outline at once', action: { shelf: 'all' } },
+			{ label: 'Back to the start', about: 'Put away all but what this machine and program start with', action: { shelf: 'reset' } }
+		];
+		const hasPage = groups.some((g) => g.id === 'page');
 		const items = [
 			...direct.map(shelfItem),
-			...groups.map((g) => (g.places.length === 1 ? shelfItem(g.places[0]) : { label: g.title, about: g.about, submenu: make(withMore(g.places.map(shelfItem), 8, 'More…', (rest) => make(rest, `More of ${g.title}`)), g.title) }))
+			...groups.map((g) => {
+				const list = [...g.places.map(shelfItem), ...(g.id === 'page' ? whole : [])];
+				return list.length === 1 ? list[0] : { label: g.title, about: g.about, submenu: make(withMore(list, 8, 'More…', (rest) => make(rest, `More of ${g.title}`)), g.title) };
+			}),
+			...(hasPage ? [] : whole)
 		];
 		return make(withMore(items, 8, 'More…', (rest) => make(rest, 'More places')), 'Places');
 	}
@@ -106,7 +116,10 @@
 	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
 	function chose(_id, item) {
 		at = null;
-		const to = /** @type {{ goto?: string } | undefined} */ (item?.action)?.goto;
+		const act = /** @type {{ goto?: string, shelf?: string } | undefined} */ (item?.action);
+		if (act?.shelf === 'all') return shelf?.bringAll();
+		if (act?.shelf === 'reset') return shelf?.reset();
+		const to = act?.goto;
 		if (!to) return;
 		if (shelf && !shelf.out(to)) shelf.bring(to);
 		goTo(to);

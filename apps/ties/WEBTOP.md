@@ -65,7 +65,10 @@ incrementally open stuff up. But you can find out what is possible to open."
   into the outline, opens it and goes to it; the ✕ on a row, or "Put away" on its pie, puts it
   back. Kept per entry in this browser; Preferences forgets it with the rest.
 - A node with a screen showing in it can't be put away.
-- A new visitor to a SPARC page sees one node, its guide, where there were nineteen.
+- A new visitor to a SPARC page sees one node, its guide, where there were nineteen, and under
+  it a line saying how many places are put away, in which groups, with ☰ Places in it.
+- For whoever wants it all: "Everything out" and "Back to the start", in the menu under This
+  page.
 
 ## The base menu
 
@@ -77,6 +80,9 @@ mouse's side buttons anywhere, and Enter on ☰ Places from the keyboard.
   the deep ones (looking inside, this page) last. At most eight to a pie.
 - A place that is put away is marked ＋; one that is out and has nodes in it is a submenu, whose
   first item goes to the place itself.
+- Each item's description shows beside the pie while it is current (and is spoken), so the menu
+  explains itself to someone reading it for the first time, and is out of the way of someone who
+  flicks.
 - Today every place is one of a kind: choosing it opens the one there is, or goes to it.
 
 ## The row's pie
@@ -85,6 +91,12 @@ Every outline row, on a right press or the Menu key (or Shift-F10) on its title:
 or closes it; up and down move it; left puts it away; right gives it a tab of its own; up and
 right pins it into the toolbar. The directions are the same on every row, and a row leaves empty
 what it can't do. The diagonals are free for what comes next (a window, a side, a copy).
+
+A toolbar control has the same kind of pie (a right press on it, or the Menu key on its grip),
+with moving along the way the toolbar is laid out: left and right along the row, down to take
+it out (back to the outline below), up to find its home there, and the other end of the row up
+and right. The rule for all the management pies: moving follows the layout's own axis, and away
+is across it.
 
 ## Where it goes
 

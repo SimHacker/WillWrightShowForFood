@@ -1,4 +1,6 @@
 <script>
+	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import { pie } from '@micropolis/pie';
 	/**
 	 * The person's toolbar under a machine's screen (see toolbar.svelte.js): the controls they
 	 * pinned on a row, in their order, at its left end or its right (the speed readout); then
@@ -272,6 +274,59 @@
 		const el = /** @type {HTMLElement} */ (e.currentTarget);
 		requestAnimationFrame(() => el.focus({ preventScroll: true }));
 	}
+
+	/**
+	 * A control's pie (WEBTOP.md, "The row's pie"): a right press on it, or the Menu key on its
+	 * grip. Moving follows the way the toolbar is laid out: left and right along the row, up and
+	 * down among the panels under it. Down takes a row's control out, back to the outline below;
+	 * up finds its home there; for a panel those are left and right.
+	 * @type {{ id: string, label: string, way: 'row' | 'column', x: number, y: number, pressed: boolean } | null}
+	 */
+	let slotPieAt = $state(null);
+	const slotPie = $derived.by(() => {
+		if (!slotPieAt) return null;
+		const row = slotPieAt.way === 'row';
+		const back = { label: row ? 'Move left' : 'Move up', action: 'back' };
+		const on = { label: row ? 'Move right' : 'Move down', action: 'on' };
+		const out = { label: 'Take out', about: `Take ${slotPieAt.label} out of the toolbar; the 📌 by it in the outline puts it back`, action: 'out' };
+		const home = { label: 'Find in the outline', about: `Go to ${slotPieAt.label}'s home in the outline`, action: 'home' };
+		const far = row ? { label: 'To the other end', about: 'The other end of the row', action: 'far' } : undefined;
+		// Eight directions from the top, clockwise.
+		const items = row ? [home, far, on, undefined, out, undefined, back, undefined] : [back, undefined, home, undefined, on, undefined, out, undefined];
+		return pie({ count: 8, center: { radius: 12 }, labels: { radius: 60 }, label: slotPieAt.label }, items);
+	});
+
+	/** @param {string} _choice @param {import('@micropolis/pie').Item | undefined} item */
+	function slotChose(_choice, item) {
+		const at = slotPieAt;
+		slotPieAt = null;
+		if (!at) return;
+		const a = item?.action;
+		if (a === 'back') bar.move(at.id, -1);
+		else if (a === 'on') bar.move(at.id, 1);
+		else if (a === 'out') bar.unpin(at.id);
+		else if (a === 'home') bar.seek(at.id);
+		else if (a === 'far') bar.toSide(at.id, bar.side(at.id) === 'left' ? 'right' : 'left');
+	}
+
+	/** @param {MouseEvent} e @param {{ id: string, label: string }} c @param {'row' | 'column'} way */
+	function slotPress(e, c, way) {
+		if (e.button !== 2 || e.shiftKey) return;
+		const t = /** @type {Element | null} */ (e.target);
+		if (t?.closest?.('input[type="text"], textarea, canvas')) return;
+		e.preventDefault();
+		e.stopPropagation();
+		slotPieAt = { id: c.id, label: c.label, way, x: e.clientX, y: e.clientY, pressed: true };
+	}
+
+	/** @param {KeyboardEvent} e @param {{ id: string, label: string }} c @param {'row' | 'column'} way */
+	function slotMenuKey(e, c, way) {
+		if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		slotPieAt = { id: c.id, label: c.label, way, x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: false };
+	}
 </script>
 
 {#snippet handles(/** @type {{ id: string, label: string }} */ c, /** @type {Layout} */ layout)}
@@ -288,7 +343,7 @@
 				onclick={() => bar.seek(c.id)}
 				ondragstart={(e) => start(e, c.id, layout)}
 				ondragend={end}
-				onkeydown={(e) => key(e, c.id, way)}>⠿</button
+				onkeydown={(e) => (key(e, c.id, way), slotMenuKey(e, c, way))}>⠿</button
 			>
 		{:else}
 			<button
@@ -318,8 +373,9 @@
 		onpointerenter={(e) => enter(e, c.id)}
 		onpointerleave={(e) => leave(e, c.id)}
 		onpointerdowncapture={(e) => seekPress(e, c.id)}
-		onmousedowncapture={(e) => seekPress(e, c.id)}
+		onmousedowncapture={(e) => (slotPress(e, c, 'row'), seekPress(e, c.id))}
 		onclickcapture={(e) => seekPress(e, c.id)}
+		oncontextmenu={(e) => !e.shiftKey && e.preventDefault()}
 	>
 		{@render c.render(true)}{@render handles(c, side)}
 	</span>
@@ -372,6 +428,10 @@
 		</div>
 	{/if}
 </div>
+
+{#if slotPieAt && slotPie}
+	<PieMenu pie={slotPie} at={slotPieAt} pressed={slotPieAt.pressed} policy={{ showDelay: 150 }} onchoose={slotChose} oncancel={() => (slotPieAt = null)} />
+{/if}
 
 <style>
 	.toolbar {

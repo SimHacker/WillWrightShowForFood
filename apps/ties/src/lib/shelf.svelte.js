@@ -84,6 +84,17 @@ export class Shelf {
 		this.#save();
 	}
 
+	/** Everything the page has, out at once: the whole outline, for whoever wants it all. */
+	bringAll() {
+		this.choices = Object.fromEntries(this.places.map((p) => [p.id, true]));
+		this.#save();
+	}
+
+	/** How many places are put away now. */
+	get away() {
+		return this.places.filter((p) => !this.out(p.id)).length;
+	}
+
 	/** Back to what this machine and program start with. */
 	reset() {
 		this.choices = {};

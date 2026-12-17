@@ -40,6 +40,9 @@ const sent = () => page.evaluate(() => globalThis.__sent.splice(0));
 const topNodes = () => page.evaluate(() => [...document.querySelectorAll('.sparc section.node')].filter((s) => !s.parentElement.closest('section.node')).map((s) => s.getAttribute('aria-label')));
 ok('a new visitor\'s outline has only this page\'s guide out', JSON.stringify(await topNodes()) === JSON.stringify(['Guide: OpenBoot']));
 
+const note = page.locator('.shelfnote');
+ok('a line under the outline says what is put away and where it went', (await note.count()) === 1 && /\d+ more places are put away/.test(await note.textContent()) && (await note.locator('button.places').count()) === 1);
+
 // By the pointer.
 const btn = page.locator('button.places').first();
 ok('the Places button is in the toolbar', (await btn.count()) === 1);
@@ -92,7 +95,8 @@ ok('Enter on Places opens the pie, drawn at once', (await page.locator('.pie').c
 await page.keyboard.press('ArrowRight');
 await page.waitForTimeout(100);
 const east = await page.locator('.pie .label.current').allTextContents();
-ok('the right arrow aims east, and it is spoken', east.length === 1 && (await page.locator('.pie .spoken').textContent()) === east[0]);
+ok('the right arrow aims east, and it is spoken', east.length === 1 && (await page.locator('.pie .spoken').textContent()).startsWith(east[0].replace('＋ ', '＋ ')));
+ok('and what it is shows beside the pie', (await page.locator('.pie .about').count()) === 1);
 await page.keyboard.down('ArrowUp');
 await page.keyboard.down('ArrowRight');
 await page.waitForTimeout(100);
@@ -114,6 +118,46 @@ await page.keyboard.press('Escape');
 await page.waitForTimeout(200);
 ok('Escape closes it all', (await page.locator('.pie').count()) === 0);
 ok('and none of it was typed into the Sun', (await sent()).length === 0);
+
+// The whole outline at once, and back: in This page's submenu.
+const pick2 = async (label) => {
+	const l = await page.locator('.pie .label', { hasText: label }).first().boundingBox();
+	await page.mouse.move(l.x + l.width / 2, l.y + l.height / 2, { steps: 5 });
+	await page.waitForTimeout(100);
+	await page.mouse.down();
+	await page.mouse.up();
+	await page.waitForTimeout(400);
+};
+await btn.focus();
+await page.keyboard.press('Enter');
+await page.waitForTimeout(300);
+await pick2('This page');
+await pick2('Everything out');
+const all = await topNodes();
+ok(`Everything out brings the whole outline (${all.length} nodes), and the line goes`, all.length >= 12 && (await page.locator('.shelfnote').count()) === 0);
+await btn.focus();
+await page.keyboard.press('Enter');
+await page.waitForTimeout(300);
+await pick2('This page');
+await pick2('Back to the start');
+ok('Back to the start puts it all away again', JSON.stringify(await topNodes()) === JSON.stringify(['Guide: OpenBoot']));
+
+// A toolbar control's pie.
+const slot = page.locator('[aria-label="The SPARCstation\'s toolbar"] [data-item][aria-label="Speed"]').first();
+if (await slot.count()) {
+	const sb = await slot.boundingBox();
+	await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2);
+	await page.mouse.down({ button: 'right' });
+	await page.waitForTimeout(400);
+	const tl = await page.locator('.pie .label').allTextContents();
+	ok(`a right press on a toolbar control opens its pie (${tl.join(' | ')})`, tl.includes('Take out') && tl.includes('Move left') && tl.includes('Move right') && tl.includes('Find in the outline'));
+	if (process.env.BAR_SHOT) await page.screenshot({ path: process.env.BAR_SHOT, clip: { x: Math.max(0, sb.x - 200), y: Math.max(0, sb.y - 170), width: 440, height: 360 } });
+	const to = await page.locator('.pie .label', { hasText: 'Take out' }).boundingBox();
+	await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 5 });
+	await page.mouse.up({ button: 'right' });
+	await page.waitForTimeout(300);
+	ok('flicked down to Take out, it leaves the toolbar', (await slot.count()) === 0);
+} else ok('the Speed control is in the toolbar to try its pie on', false);
 
 // The row's pie: a right press on an outline row, and the Menu key on its title.
 const guideRow = page.locator('section.node[aria-label="Guide: OpenBoot"] > .head');

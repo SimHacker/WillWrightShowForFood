@@ -52,7 +52,7 @@
 	import VirtualMouse from './VirtualMouse.svelte';
 	import PlacesPie from '../PlacesPie.svelte';
 	import { Shelf } from '../shelf.svelte.js';
-	import { stackFor, mapperFor } from '../input-stack.js';
+	import { stackFor, mapperFor, deviceLayers, myDevices, setMyDevices } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
 	import { playerName, roomName, startUplink } from '../room-uplink.js';
@@ -235,8 +235,16 @@
 	 * @type {import('@wwsff/cabinet/input').Layer[]}
 	 */
 	const userLayers = $derived(optMeta ? [] : [{ id: 'user', kind: 'user', options: { 'host-keys': { map: { AltLeft: 'browser', AltRight: 'browser' } } } }]);
+	/** The pointing device the person says they have, a devices layer of host.yml, or none said. Kept in this browser. */
+	let myDevice = $state(myDevices()[0] ?? '');
+	const DEVICES = deviceLayers().filter((d) => d.id !== 'touch');
+	/** @param {string} id */
+	function setMyDevice(id) {
+		myDevice = id;
+		setMyDevices(id ? [id] : []);
+	}
 	/** The input stack: the Sun workstation, the layers the entry names in runs.input, the person's devices and settings. */
-	const inputStack = $derived(stackFor('sun-workstation', entry.runs?.input, userLayers));
+	const inputStack = $derived(stackFor('sun-workstation', entry.runs?.input, userLayers, myDevice ? [myDevice] : []));
 	/** Host keys and buttons into the Type 5 and the Sun mouse, by the stack. */
 	const mapper = $derived(mapperFor(inputStack));
 	// A new stack makes a new mapper: what the old one still held down is let go first.
@@ -650,11 +658,13 @@
 		{ id: 'sparc-prefs', title: 'Preferences', hint: 'The toolbar and the outline, as this browser keeps them', group: 'page' },
 		{ id: 'sparc-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
 	]);
+	/** The groups that have places put away, as a list to read. */
+	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	$effect(() => {
 		shelf.places = shelfPlaces;
 		shelf.plan = inputStack.options.places?.on ? /** @type {import('../shelf.svelte.js').ShelfPlan} */ (inputStack.options.places.params) : {};
 	});
-	const PREF_KEYS = [/^shelf:sparc:/, /^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
+	const PREF_KEYS = [/^input-devices$/, /^shelf:sparc:/, /^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
 	const bar = toolbar('sparc');
 
 	/** @param {any} msg @param {Transferable[]} [transfer] */
@@ -1901,6 +1911,16 @@
 				{/if}
 			{:else if key === 'sparc-prefs'}
 				<Outline id="sparc-prefs" move={moveNode} title="Preferences" hint="The toolbar and the outline, as this browser keeps them" summary="">
+					<p class="row">
+						<label title="What you point with, so the page can give you what it lacks: with a trackpad or a two-button mouse on a Mac, Command-click is the Sun's middle button">
+							Your pointing device:
+							<select value={myDevice} onchange={(e) => setMyDevice(e.currentTarget.value)}>
+								<option value="">not said</option>
+								{#each DEVICES as d (d.id)}<option value={d.id}>{d.name}</option>{/each}
+							</select>
+						</label>
+					</p>
+					{#if myDevice}<p class="note">{DEVICES.find((d) => d.id === myDevice)?.about}</p>{/if}
 					<PagePrefs {bar} keys={PREF_KEYS} />
 				</Outline>
 			{:else if key === 'sparc-about'}
@@ -1914,6 +1934,12 @@
 				{/if}
 			{/if}
 		{/each}
+		{#if shelf.away}
+			<p class="note shelfnote">
+				{shelf.away} more {shelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
+				<PlacesPie {shelf} /> lists them and brings any of them out; a right click on the page opens it too.
+			</p>
+		{/if}
 	</div>
 </div>
 
@@ -1949,6 +1975,10 @@
 		stroke: #f5c66a;
 		stroke-width: 2;
 		filter: drop-shadow(0 0 1px #000);
+	}
+	.shelfnote {
+		margin: 0.8rem 0.4rem;
+		opacity: 0.85;
 	}
 	.arrow {
 		position: absolute;

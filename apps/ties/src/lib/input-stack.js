@@ -46,16 +46,22 @@ export function setMyDevices(ids) {
 	}
 }
 
-/** The devices layers a person can choose from. */
-export const deviceLayers = () => layers.ids().filter((id) => layers.resolve(id).kind === 'devices');
+/** The devices layers a person can choose from, each with its name and what it does. */
+export const deviceLayers = () =>
+	layers
+		.ids()
+		.map((id) => ({ id, ...layers.resolve(id) }))
+		.filter((l) => l.kind === 'devices')
+		.map((l) => ({ id: l.id, name: String(l.name ?? l.id), about: String(l.about ?? '') }));
 
 /**
  * The stack for a catalog entry: its machine layer, the layers its `runs.input` names, the
  * person's devices, and on top the person's own settings as a layer of data.
  * @param {string} machine @param {unknown} named @param {import('@wwsff/cabinet/input').Layer[]} [user]
+ * @param {string[]} [mine] the person's devices layers; as kept in this browser if not given
  */
-export function stackFor(machine, named, user = []) {
-	const ids = [machine, ...(Array.isArray(named) ? named.map(String) : typeof named === 'string' ? [named] : []), ...myDevices()];
+export function stackFor(machine, named, user = [], mine = myDevices()) {
+	const ids = [machine, ...(Array.isArray(named) ? named.map(String) : typeof named === 'string' ? [named] : []), ...mine];
 	const known = ids.filter((id) => layers.has(id));
 	for (const id of ids) if (!layers.has(id) && !warned.has(id)) (warned.add(id), console.warn(`input: no layer named ${id} (packages/cabinet/input/layers); left out`));
 	return resolveStack(layers, known, host, user);

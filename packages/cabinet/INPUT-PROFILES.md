@@ -121,8 +121,11 @@ stack can name.
   DOM-free tracker, a Svelte component), with its design and where it is going in its
   [README](https://github.com/SimHacker/MicropolisCore/blob/main/packages/pie/README.md).
 
-Not yet: the Input panel (devices are chosen with `localStorage['input-devices']` for now), the
-wheel, touch, `when:`.
+- **Your pointing device**, in Preferences: three-button mouse, trackpad or two-button mouse,
+  the first of the Input panel. It picks the devices layer, kept in this browser.
+
+Not yet: the rest of the Input panel (each option on and off, with what it needs and relieves),
+the wheel, touch, `when:`.
 
 ### Checked, and not
 
