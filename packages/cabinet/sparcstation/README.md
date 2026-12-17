@@ -6,6 +6,9 @@ for lockstep. Like the ITS and TOPS-10 packs, the big files stay out of git. The
 directory, `~/GroundUp/git/sparcstation`, and go to the VM's data disk for the web app; the
 scripts that fetch, build and upload them are in the repo.
 
+For a map of the whole SPARC and NeWS work, from the emulator to the deploy, start with
+[WORK-CONTEXT.md](WORK-CONTEXT.md).
+
 In progress. Built: the downloads with their sha1s, a MAME build with fixes to the SS1's floppy
 controller and the cgthree's color map, and the serial console driven over a socket. SunOS 4.1.3
 is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in color,
