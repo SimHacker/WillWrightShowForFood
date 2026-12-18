@@ -80,33 +80,60 @@ away light up is the link from the gesture to the source that
 [PORTRAIT.md](PORTRAIT.md), "From pen contact to executing source", follows one event at a time;
 this view shows all of them at once.
 
+## The paper, in four stages
+
+Each stage is made from the one before and kept, with the transform between them, so a place in
+any stage can be taken to the same place in any other.
+
+1. **The scans, as they are.** One image a page, skewed and shifted as the scanner left them,
+   with the sprocket holes and margins. `scripts/scanmap.py` in
+   [the archive](../../characters/heinz-lemke/sources/pixie-assembler-listing-1972/README.md)
+   has measured a rectangle for each line from its ink (`ScanRect` in [source.ts](src/source.ts)).
+   This is the evidence, and it is never altered.
+2. **The pages, registered.** Each page gets a correction: rotate, scale, translate, clip. After
+   it every page is the same size, its lines are level, and its print area is in the same place,
+   since a lineprinter prints on a fixed grid of columns and lines. The sprocket holes and the
+   printed grid give the fit. The line rectangles go through the same correction, then are
+   cleaned against the grid: fragments of one line joined, baselines levelled, heights and left
+   edges made equal, each box snapped to its row and columns. From here a rectangle is a row and
+   a span of columns, and a character has a cell.
+3. **The listing, resynthesized.** With every character in a known cell, the page can be drawn
+   again from the transcription: the same characters in the same places, at any resolution, in
+   any face, a lineprinter face or a modern one. It lies exactly over the registered scan, so
+   the two can be switched or faded between, and a difference between them is a transcription
+   error or a mark on the paper worth looking at.
+4. **The listing, pageless.** Each registered page is clipped to its lines, dropping its heading,
+   margins and the fold, and the clipped pages are joined top to bottom at the line pitch into
+   one tall listing with no sign that it was ever in pages. Both versions exist at this stage:
+   the scanned ink and the resynthesized text. A line's place is its number times the pitch.
+
+The memory panel's listing view shows any of these for the code it is disassembling: the
+original scan, the registered page, or the clean listing in the face a person chooses.
+
+The printer prints stage 2 and the strip is stage 2 unfolded, since those are paper with pages.
+Segments are cut from stage 4.
+
 ## Segments: the unit every arrangement is made of
 
-A routine rarely starts at the top of a page or ends at the bottom. Cutting the listing at the
-program's joints cuts most pages into a top, a bottom, or a middle that belong to different
-pieces of code. So the unit is not the page but the **segment**:
+A routine rarely starts at the top of a page or ends at the bottom, so the unit is not the page
+but the **segment**: a horizontal slice of the pageless listing, from one line to another.
 
 ```yaml
 segment:
   id: pen-tracking
   title: Pen tracking
   about: Follows the cross under the light pen, one increment a frame.
-  clips:                 # in order, top to bottom
-    - { page: 41, y0: 612, y1: 1980 }    # the bottom of one page
-    - { page: 42 }                       # a whole page
-    - { page: 43, y0: 0,   y1: 744 }     # the top of the next
+  lines: [2114, 2236]    # first and last line of the listing
 ```
 
-A segment is a series of pages, each with the rectangle of it that belongs. Drawn, the clips
-are stacked one under the next with the page furniture between them left out, and that one tall
-piece of paper is what a person sees and what is placed in the world. Every line of the listing
-is in exactly one segment, so each line of code appears once, among the code it belongs with.
+Cut from the pageless listing, a segment is already one piece of paper, and that piece is what
+a person sees and what is placed in the world. Every line of the listing is in exactly one
+segment, so each line of code appears once, among the code it belongs with.
 
-The clip edges come from the source map, which already has each line's rectangle on its page: a
-segment is a first and a last line, and its clips are the union of the line rectangles between
-them, page by page. The same map run the other way takes an address to its segment and to the
-place within it, which is all the spot, the heat and the camera need. They work the same on a
-segment as on the strip.
+Going back through the stages gives the segment on the paper it came from: a series of pages,
+each with the rectangle of it that belongs (the bottom of one page, a whole page, the top of the
+next). The printer needs that to know where to cut. The source map takes an address to a line,
+so to its segment and its place within it, which is all the spot, the heat and the camera need.
 
 What goes in is the multi-page scan and the line-by-line source map. What comes out is the
 segments, each a piece of paper of its own size, laid out on a flat map. That is the memory
@@ -209,14 +236,17 @@ the scene always says what the scale is.
 
 1. The heat map and the spot on the existing flat listing view: per-line counts in the run loop,
    beside the per-bit counts the lamps need. No 3D. This is useful on its own.
-2. Segments: the data, the first cut from the listing, the check that every line is in one
-   segment once, and a segment drawn as its clips stacked.
-3. The 2D map: the grid of whole pages, and the segments laid out as the memory palace, each
+2. The paper's stages: pages registered and rectangles cleaned to the grid; the listing
+   resynthesized over the scan in a chosen face; the pageless listing. The listing view shows
+   whichever is asked for.
+3. Segments: the data, the first cut from the listing, the check that every line is in one
+   segment once.
+4. The 2D map: the grid of whole pages, and the segments laid out as the memory palace, each
    with the spot, the heat, and zoom down to a readable line.
-4. The camera that follows the counter over the map: close, cluster, and travel.
-5. Recorded input beside the map, on one clock, with scrubbing.
-6. The strip in 3D, with a corridor and a building to measure it against.
-7. The printer, printing and folding, and the pages cut and flown to their places.
-8. Media as data, and the tool that renders anything on any of them at true size: cards and
+5. The camera that follows the counter over the map: close, cluster, and travel.
+6. Recorded input beside the map, on one clock, with scrubbing.
+7. The strip in 3D, with a corridor and a building to measure it against.
+8. The printer, printing and folding, and the pages cut and flown to their places.
+9. Media as data, and the tool that renders anything on any of them at true size: cards and
    paper tape first, drawn from the real characters and bits.
-9. Programs side by side on one medium, with a person and a ruler.
+10. Programs side by side on one medium, with a person and a ruler.
