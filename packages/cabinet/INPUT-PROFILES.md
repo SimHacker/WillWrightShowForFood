@@ -168,6 +168,21 @@ press the right button, two fingers dragged the layer's pan, two tapped the midd
 pinch the zoom; `touch-offset` draws the cursor above the finger; `soft-keyboard` brings up the
 phone's keyboard through a hidden text field.
 
+**Remote gestures: the pad and the tilt.** The finger can't be moved and covers what it
+touches, so on a phone the page does not pretend to direct touch where it can't give it. The
+virtual cursor is the one thing every pointing source drives, and each source says honestly
+what it is:
+
+- `touch-pad`: the lower part of the screen, the keyboard's place, is a pad; the finger's motion
+  there moves the virtual cursor over the machine's screen or a pie drawn above, and lifting the
+  finger is the release (lift-off). A tap on the pad is a click where the cursor is.
+- `tilt`: the device's orientation (DeviceOrientationEvent, after the page asks permission),
+  smoothed over time, as a direction and a rate: a pie chooses by it, and a screen's cursor can
+  drift by it. Motion gestures (a flick of the whole device, a shake) are recognized here once,
+  as events any layer can map, not inside any program.
+- Both feed the same virtual cursor as a mouse under pointer lock and the keys, so a pie, a
+  machine's screen and the mouse on the page see motion and never ask where it came from.
+
 **Keys the browser or the system eats.** `emacs-keys` maps chosen keys to the Control chords a
 host keeps (Control-W, N and T in Windows browsers; Control-Space and Control-arrows on macOS).
 `keyboard-lock` uses Chrome's Keyboard Lock in full screen.
