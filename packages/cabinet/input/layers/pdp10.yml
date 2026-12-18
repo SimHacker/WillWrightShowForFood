@@ -1,0 +1,24 @@
+# The KA10's layers (INPUT-PROFILES.md), the machine's first: so far what its page starts with out
+# of the shelf (apps/ties/WEBTOP.md, "The shelf"). Its terminals as devices, and the mapping onto
+# them, come next (INPUT-PROFILES.md, "Each machine").
+
+pdp10-workstation:
+  kind: machine
+  name: PDP-10 (KA10)
+  about: >-
+    A KA10 with its console teletype, running ITS or TOPS-10. Its page starts with what to type
+    and the program's own place out, and everything else on the shelf.
+  devices: {}
+  options:
+    places:
+      on: true
+      about: What is out in the outline at the start, and how the base menu lists the rest.
+      start: { program: true }
+      top: [program]
+      groups:
+        program: { title: This program, about: "What to type, and what the program is" }
+        guides: { title: Guides }
+        machine: { title: The machine, about: "The console, running, the disk packs, snapshots" }
+        music: { title: Music, about: "The bus dance: the machine's work as music" }
+        inside: { title: Looking inside, about: "Memory, the jobs, and Korz: debugging and live coding" }
+        page: { title: This page, about: "The viewer, preferences, and what the Machine Room is" }

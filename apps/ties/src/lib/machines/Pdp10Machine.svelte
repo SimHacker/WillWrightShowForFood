@@ -8,7 +8,12 @@
 	 * About. Anything with a 📌 goes in the toolbar.
 	 */
 	import { OutlineOrder } from '../outline-order.svelte.js';
-	import { onMount, tick, untrack } from 'svelte';
+	import { onMount, setContext, tick, untrack } from 'svelte';
+	import PlacesPie from '../PlacesPie.svelte';
+	import GuideDoc from '../GuideDoc.svelte';
+	import { Shelf } from '../shelf.svelte.js';
+	import { stackFor } from '../input-stack.js';
+	import { webPanel } from '../web-panel.svelte.js';
 	import { launchUrl } from '@wwsff/catalog';
 	import { dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 	import { disassemble10 } from '@wwsff/cabinet/ka10';
@@ -267,12 +272,43 @@
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-guide-room', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
+
+	/**
+	 * The shelf (shelf.svelte.js, WEBTOP.md): the outline starts with what to type and the program's
+	 * own place, and the rest wait in Places. What starts out is the KA10's layer's
+	 * (packages/cabinet/input/layers/pdp10.yml). Kept per system and program in this browser.
+	 */
+	const shelf = new Shelf(`shelf:pdp10:${untrack(() => `${system}:${mine ?? ''}`)}`);
+	setContext('shelf', shelf);
+	$effect(() => () => shelf.dispose());
+	const shelfPlaces = $derived([
+		{ id: 'pdp10-programs', title: system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type', hint: 'Programs to run, and what to type to them', group: 'program' },
+		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
+		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
+		{ id: 'pdp10-run', title: 'Run: the KA10', hint: 'Starting again, how fast it runs, and what it has done', group: 'machine' },
+		{ id: 'pdp10-disks', title: 'Disks: the four RP03 packs', hint: 'The packs it boots from', group: 'machine' },
+		{ id: 'pdp10-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and come back to it later', group: 'machine' },
+		...(pdp10.dance ? [{ id: 'pdp10-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
+		{ id: 'pdp10-mem', title: 'Memory', hint: "The KA10's memory and registers", group: 'inside' },
+		{ id: 'pdp10-jobs', title: 'Jobs', hint: 'What the system is running', group: 'inside' },
+		{ id: 'pdp10-korz', title: 'Korz: the emulator, its rungs and the sea to come', hint: 'Which emulator runs it: live coding', group: 'inside' },
+		{ id: 'pdp10-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
+		{ id: 'pdp10-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
+		{ id: 'pdp10-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+	]);
+	const pdp10Plan = stackFor('pdp10-workstation', undefined, [], []).options.places;
+	$effect(() => {
+		shelf.places = shelfPlaces;
+		shelf.plan = pdp10Plan?.on ? /** @type {import('../shelf.svelte.js').ShelfPlan} */ (pdp10Plan.params) : {};
+	});
+	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
 
-	const PREF_KEYS = [/^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^easter-eggs$/];
+	const PREF_KEYS = [/^shelf:pdp10/, /^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^easter-eggs$/];
 	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
 	/** The glass or display screen, when the console is one. @type {HTMLElement | undefined} */
@@ -456,6 +492,7 @@
 		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, adventure: adventureBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
+			bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['pdp10-prefs']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
 			bar.offer('baud', "the console's baud rate", baudMenu, 'control', ['pdp10-console']),
 			bar.offer('tty-view', 'Paper, glass or display', viewSwitch, 'control', ['pdp10-console']),
@@ -603,6 +640,10 @@
 		return () => pdp10.stop();
 	});
 </script>
+
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} {shelf} />
+{/snippet}
 
 {#snippet restartButton(compact = false)}
 	<button aria-label="Start again" title="Start {pdp10.title || entry.title} again from the tape: everything ITS wrote is gone" onclick={restart}>{compact ? '⏻' : '⏻ Start again'}</button>
@@ -1225,8 +1266,9 @@
 	{#if pdp10.error}<p class="status failed">{pdp10.error}</p>{/if}
 	<WebPanel id="pdp10-popup" top />
 	<MachineToolbar {bar} label="The PDP-10's toolbar" />
+	<PlacesPie button={false} side={true} {shelf} />
 	<div class="outline" aria-label="The PDP-10's outline">
-		{#each order as key (key)}
+		{#each order.filter((k) => shelf.out(k)) as key (key)}
 			{#if key === 'pdp10-viewer'}<WebPanel id="pdp10-viewer" move={moveNode} />
 			{:else if key === 'pdp10-programs'}{@render programsNode()}
 			{:else if key === 'pdp10-game'}{@render gameNode()}
@@ -1239,8 +1281,18 @@
 			{:else if key === 'pdp10-korz'}{@render korzNode()}
 			{:else if key === 'pdp10-snaps'}{@render snapsNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}
-			{:else if key === 'pdp10-about'}{@render aboutNode()}{/if}
+			{:else if key === 'pdp10-about'}{@render aboutNode()}
+			{:else if key === 'pdp10-guide-room'}
+				<Outline id="pdp10-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+					<GuideDoc at="packages/cabinet/guides/machine-room.md" />
+				</Outline>{/if}
 		{/each}
+		{#if shelf.away}
+			<p class="shelfnote">
+				{shelf.away} more {shelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
+				<PlacesPie {shelf} /> lists them and brings any of them out; a right click on the page opens it too.
+			</p>
+		{/if}
 	</div>
 </section>
 
@@ -1251,6 +1303,10 @@
 		gap: 0.4rem;
 	}
 	/* Touching the paper's bottom edge, the width of it, so it reads as the paper's own. */
+	.shelfnote {
+		margin: 0.8rem 0.4rem;
+		opacity: 0.85;
+	}
 	.see {
 		display: inline-block;
 		margin-right: 1em;

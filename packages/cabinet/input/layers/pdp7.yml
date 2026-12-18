@@ -1,0 +1,25 @@
+# The PDP-7's layers (INPUT-PROFILES.md), the machine's first: so far what its page starts with out
+# of the shelf (apps/ties/WEBTOP.md, "The shelf"). Its teletype, switches and the 340's light pen
+# as devices, and the mouse as the pen, come next (INPUT-PROFILES.md, "Each machine").
+
+pdp7-workstation:
+  kind: machine
+  name: PDP-7 with a Type 340 display
+  about: >-
+    A PDP-7 with its teletype, front panel and Type 340 display with light pen. Its page starts
+    with the program's own places out (Play, the program's panel, the teletype), and everything
+    else on the shelf.
+  devices: {}
+  options:
+    places:
+      on: true
+      about: What is out in the outline at the start, and how the base menu lists the rest.
+      start: { program: true }
+      top: [program]
+      groups:
+        program: { title: This program, about: "Play, the program's own panel, and the teletype" }
+        guides: { title: Guides }
+        machine: { title: The machine, about: "Snapshots and settings" }
+        music: { title: Music, about: "The bus dance: the machine's work as music" }
+        inside: { title: Looking inside, about: "The front panel, memory, PIXIE's rings and Korz: debugging and live coding" }
+        page: { title: This page, about: "The viewer, and what the Machine Room is" }

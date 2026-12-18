@@ -1,6 +1,6 @@
 recipe: netscape-1
 about: >
-  Netscape Navigator 1.0, December 1994, at the machine's own web site (http://tumtum/). Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
+  Netscape Navigator 1.0, December 1994, at the machine's own web site (http://tumtum/), its licence agreement accepted and its notice of a new disk cache dismissed, as the first run asks. Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
   until the screen settles, with no picture to wait for yet.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
@@ -13,6 +13,17 @@ steps:
   - shell: xset m 1 1; clear; netscape1 &
   - mark: started
   - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+    note: the licence agreement, the first time Navigator runs
+  - click: [180, 621]
+    note: Accept
+  - mark: accepted
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+    note: its notice that it made a disk cache directory, also only the first time
+  - click: [378, 524]
+    note: OK
+  - wait: 30
   - wait: { stable: 5, screen: 2, within: 600 }
   - home
   - shot: netscape-1

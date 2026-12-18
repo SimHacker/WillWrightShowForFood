@@ -1,7 +1,7 @@
 recipe: cam
 about: >
   Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp, on the HyperLook 1.5 runtime. Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
-  until the screen settles, with no picture to wait for yet.
+  for a fixed time: its Lava Lamp keeps the screen moving.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
@@ -13,7 +13,7 @@ steps:
   - shell: xset m 1 1; clear; cam &
   - mark: started
   - wait: 300
-  - wait: { stable: 5, screen: 2, within: 600 }
+    note: the Lava Lamp keeps the screen moving, so it never settles; a fixed wait
   - home
   - shot: cam
   - save: cam

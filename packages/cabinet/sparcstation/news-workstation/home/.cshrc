@@ -7,8 +7,12 @@ setenv NEWSHOME /usr/NeWS
 setenv HLHOME /home/HyperLook1.5-runtime
 # NeWS 1.1's bin comes after OpenWindows': both have a psh.
 set path=(/usr/openwin/bin /usr/openwin/demo /usr/local/bin $HLHOME/bin /bin /usr/bin /usr/ucb /etc /usr/etc /usr/NeWS/bin .)
-# Under GoodNeWS (bin/goodnews sets GNHOME), its programs and NeWS 1.1's come first.
-if ( $?GNHOME ) set path=($GNHOME/bin /usr/NeWS/bin $path)
+# Under GoodNeWS (bin/goodnews sets GNHOME), its programs and NeWS 1.1's come first. The block
+# form, not one line: csh expands every variable on an if's line before it tests, so a one-line
+# if says "GNHOME: Undefined variable" in every shell where GNHOME isn't set.
+if ( $?GNHOME ) then
+	set path=($GNHOME/bin /usr/NeWS/bin $path)
+endif
 setenv LD_LIBRARY_PATH /usr/openwin/lib
 setenv FONTPATH /usr/openwin/lib/fonts
 setenv HELPPATH /usr/openwin/lib/locale:/usr/openwin/lib/help

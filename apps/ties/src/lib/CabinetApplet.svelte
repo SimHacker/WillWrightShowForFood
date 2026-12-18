@@ -4,7 +4,12 @@
 	 * with a menu of programs (cabinet-programs.js). See apps/ties/CABINET-APPLET.md.
 	 */
 	import { OutlineOrder } from './outline-order.svelte.js';
-	import { onMount, tick, untrack } from 'svelte';
+	import { onMount, setContext, tick, untrack } from 'svelte';
+	import PlacesPie from './PlacesPie.svelte';
+	import GuideDoc from './GuideDoc.svelte';
+	import { Shelf } from './shelf.svelte.js';
+	import { stackFor } from './input-stack.js';
+	import { webPanel } from './web-panel.svelte.js';
 	import { asset } from '$app/paths';
 	import { Ksr33, endOf } from '@wwsff/cabinet/lines';
 	import TextConsole from './TextConsole.svelte';
@@ -89,11 +94,23 @@
 	const aboutBar = toolbar('pdp7');
 	$effect(() => aboutBar.offer('tty-speak', 'Speak', ttySpeakChip, 'control', ['pdp7-tty']));
 	$effect(() => aboutBar.offer('copy-screen', 'Copy screen and Copy clip', copyButtons, 'control', []));
+	$effect(() => (embedded ? undefined : aboutBar.offer('places', 'Places, as pie menus', placesButton, 'control', [])));
 	/** The 340's tube at its canvas's own 1024 by 1024, for Copy screen and Copy clip. */
 	const copyScreens = () => (canvasEl && displayOpen ? [canvasScreen(canvasEl)] : []);
 	/** The outline's top-level nodes, first to last; a person can drag them into another order, kept here. */
-	const ORDER = ['pdp7-viewer', 'pdp7-dance', 'pdp7-play', 'pdp7-prog', 'pdp7-tty', 'pdp7-regs', 'pdp7-mem', 'pdp7-rings', 'pdp7-debug', 'pdp7-snaps', 'pdp7-config', 'pdp7-about'];
+	const ORDER = ['pdp7-viewer', 'pdp7-dance', 'pdp7-play', 'pdp7-prog', 'pdp7-tty', 'pdp7-guide-room', 'pdp7-regs', 'pdp7-mem', 'pdp7-rings', 'pdp7-debug', 'pdp7-snaps', 'pdp7-config', 'pdp7-about'];
 	const outline = new OutlineOrder('pdp7-outline-order', ORDER);
+
+	/**
+	 * The shelf (shelf.svelte.js, WEBTOP.md), on the machine's own page, not where the cabinet is
+	 * embedded in an article: the outline starts with the program's own places (Play, its panel,
+	 * the teletype), and the rest wait in Places. What starts out is the PDP-7's layer's
+	 * (packages/cabinet/input/layers/pdp7.yml).
+	 */
+	const placesShelf = new Shelf('shelf:pdp7');
+	if (!untrack(() => embedded)) setContext('shelf', placesShelf);
+	$effect(() => () => placesShelf.dispose());
+	const pdp7Plan = stackFor('pdp7-workstation', undefined, [], []).options.places;
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
 
@@ -1163,6 +1180,26 @@
 	let progPrompt = $state('');
 	let progHint = $state('');
 	const hasProgPanel = $derived(!!program?.panel);
+	const shelfPlaces = $derived([
+		{ id: 'pdp7-play', title: 'Play', hint: "Demos, recording and replaying what you do, and the program's challenge", group: 'program' },
+		...(hasProgPanel ? [{ id: 'pdp7-prog', title: program.panel.label, hint: program.panel.title, group: 'program' }] : []),
+		{ id: 'pdp7-tty', title: 'Teletype', hint: 'What the program prints, and a keyboard', group: 'program' },
+		{ id: 'pdp7-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+		{ id: 'pdp7-snaps', title: 'Snapshots', hint: 'Snapshots of this program: save, load, download, upload', group: 'machine' },
+		{ id: 'pdp7-config', title: 'Settings', hint: 'Settings for the teletype and more', group: 'machine' },
+		{ id: 'pdp7-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' },
+		{ id: 'pdp7-regs', title: 'Front panel and registers', hint: 'The AC switches, the processor, the display and the device flags', group: 'inside' },
+		{ id: 'pdp7-mem', title: 'Memory', hint: '18-bit words of core', group: 'inside' },
+		...(hasRings ? [{ id: 'pdp7-rings', title: 'PIXIE rings', hint: 'The ring structures in core, each in 3D and as an outline', group: 'inside' }] : []),
+		{ id: 'pdp7-debug', title: "Korz: the CPU's and the 340's seas", hint: 'Which slot decides, what it costs, and the compiled code: live coding', group: 'inside' },
+		{ id: 'pdp7-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
+		{ id: 'pdp7-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+	]);
+	$effect(() => {
+		placesShelf.places = embedded ? [] : shelfPlaces;
+		placesShelf.plan = pdp7Plan?.on ? /** @type {import('./shelf.svelte.js').ShelfPlan} */ (pdp7Plan.params) : {};
+	});
+	const awayGroups = $derived([...new Set(placesShelf.places.filter((p) => !placesShelf.out(p.id)).map((p) => placesShelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	// Slots and Korz sit in the Debugging node.
 	let debugOpen = $state(untrack(() => slotsOpen || korzOpen));
 	// Opened or closed in the outline: keep the set, let the newest hungry panel take the spare
@@ -3663,6 +3700,10 @@
 		</div>
 	</div>
 {/snippet}
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} shelf={placesShelf} />
+{/snippet}
+
 {#snippet copyButtons(compact = false)}
 	<ScreenCopy screens={copyScreens} {compact} />
 {/snippet}
@@ -4167,10 +4208,22 @@
 		<!-- The panels, as an outline: each node opens and closes on its own, and remembers; drag a grip to reorder. -->
 		<WebPanel id="pdp7-popup" top />
 		{#if !embedded}<MachineToolbar bar={aboutBar} label="The PDP-7's toolbar" />{/if}
-		{#each order as key (key)}
-			{@const NODES = { 'pdp7-viewer': viewerNode, 'pdp7-dance': danceNode, 'pdp7-play': playNode, 'pdp7-prog': progNode, 'pdp7-tty': ttyNode, 'pdp7-regs': regsNode, 'pdp7-mem': memNode, 'pdp7-rings': ringsNode, 'pdp7-debug': debugNode, 'pdp7-snaps': snapsNode, 'pdp7-config': configNode, 'pdp7-about': aboutNode }}
-			{@render NODES[key]()}
+		{#if !embedded}<PlacesPie button={false} side={true} shelf={placesShelf} />{/if}
+		{#each order.filter((k) => embedded || placesShelf.out(k)) as key (key)}
+			{@const NODES = { 'pdp7-guide-room': roomGuideNode, 'pdp7-viewer': viewerNode, 'pdp7-dance': danceNode, 'pdp7-play': playNode, 'pdp7-prog': progNode, 'pdp7-tty': ttyNode, 'pdp7-regs': regsNode, 'pdp7-mem': memNode, 'pdp7-rings': ringsNode, 'pdp7-debug': debugNode, 'pdp7-snaps': snapsNode, 'pdp7-config': configNode, 'pdp7-about': aboutNode }}
+			{@render NODES[key]?.()}
 		{/each}
+		{#if !embedded && placesShelf.away}
+			<p class="shelfnote">
+				{placesShelf.away} more {placesShelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
+				<PlacesPie shelf={placesShelf} /> lists them and brings any of them out; a right click on the page opens it too.
+			</p>
+		{/if}
+		{#snippet roomGuideNode()}
+			<Outline id="pdp7-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+				<GuideDoc at="packages/cabinet/guides/machine-room.md" />
+			</Outline>
+		{/snippet}
 		{#snippet memGrip()}
 			<button
 				type="button"
@@ -6172,5 +6225,9 @@
 	button:disabled {
 		opacity: 0.35;
 		cursor: default;
+	}
+	.shelfnote {
+		margin: 0.8rem 0.4rem;
+		opacity: 0.85;
 	}
 </style>
