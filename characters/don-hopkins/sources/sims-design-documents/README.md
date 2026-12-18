@@ -14,5 +14,8 @@ CONFIDENTIAL markings are 1998 Maxis-internal; Don published these as historical
 
 Provenance details: [the record, "Which words are mine"](../../../patrick-j-barrett-iii/same-sex-relationships-the-record.md#which-words-are-mine----how-to-read-the-markup).
 
+A plan to mark which words are Don's in the Word-reviewed drafts, and to outline and transcribe
+the handwriting on the scanned one: [the paper stack](../../../../packages/cabinet/PAPER-STACK.md).
+
 Canonical home: [donhopkins.com/home/TheSims/](https://donhopkins.com/home/TheSims/) -- these
 copies exist so repo links keep working whatever happens to any single server.

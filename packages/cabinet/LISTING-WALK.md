@@ -29,6 +29,9 @@ Small programs are measured in storeys of unfolded paper and large ones in store
 (A page 11 inches deep and 55 lines long, as this listing's are taken to be, a sheet 0.09 mm
 thick, a storey 3.6 m. To check against the real paper.) For readers: [PIXIE-LISTING.md](PIXIE-LISTING.md).
 
+The layers this needs, the tool for looking at and repairing them, and the same stack for other
+documents (design documents, handwritten notes, disassemblies): [PAPER-STACK.md](PAPER-STACK.md).
+
 ## The printer
 
 A 3D lineprinter beside the cabinet, with the scanned pages mapped onto its paper. It prints the
@@ -139,8 +142,12 @@ any stage can be taken to the same place in any other.
    way wear does on a real printout. Pointing at a stain opens its notes: what the code does,
    a bug found there, a question for Heinz. Notes are attached to lines, so they follow the code
    into every arrangement, and a stain is the one aged mark that is not noise: it is turned on
-   and off separately from the rest. Heinz's own pencil marks are on the scan already and get
-   notes the same way.
+   and off separately from the rest.
+
+   **Pencil and handwriting.** Heinz's pencilled corrections and notes are on the scan already.
+   Each is outlined, transcribed and tied to the line it is about, and can be shown on the
+   resynthesized page in a pencil's line. New ones can be written the same way: a correction
+   pencilled over a line, a note in the margin, each with its author.
 
 4. **The listing, pageless.** Each registered page is clipped to its lines, dropping its heading,
    margins and the fold, and the clipped pages are joined top to bottom at the line pitch into
