@@ -1,0 +1,8 @@
+#!/bin/sh
+# Garnet 3.0 on CMU Common Lisp 18a: Brad Myers's user interface toolkit from Carnegie Mellon,
+# in the Lisp it was tested on, on this machine's X server. Starts garnet.core (make-garnet.sh)
+# and reconnects it to $DISPLAY. Type (demos) for the demos controller; (hello) lists the rest.
+CMUCLLIB=/usr/local/lib/cmucl/lib; export CMUCLLIB
+: ${DISPLAY:=unix:0}; export DISPLAY
+exec /usr/local/lib/cmucl/bin/lisp -core /usr/local/lib/garnet/garnet.core -noinit \
+	-eval '(progn (opal:reconnect-garnet) (load "/usr/local/lib/garnet/start.lisp") (hello))' "$@"

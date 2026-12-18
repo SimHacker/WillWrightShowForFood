@@ -40,6 +40,9 @@
 #                      from the markdown in www/ (www.py), and httpd.conf
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
+#   build.sh lisp      onto the system work image again: CMU Common Lisp 18a and Garnet 3.0's
+#                      source, which MACHINE_FB=cgthree machine.sh
+#                      'sh /usr/local/src/make-garnet.sh' compiles on the machine
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
 #                      under it (system runs home, apps, news11, nemacs, sdi, hyperlook,
@@ -736,7 +739,41 @@ muds() {
 	$U check "$SYS"
 }
 
+# CMU Common Lisp 18a for SunOS 4.1 (1997, public domain), with its extras (CLX, Hemlock, the
+# Motif interface), in /usr/local/lib/cmucl, and Garnet 3.0 (Brad Myers's user interface toolkit
+# from Carnegie Mellon, 1994, public domain, the 1995 patches already in its source) in
+# /usr/local/lib/garnet, its loader pointed there, from $W/dl/cmucl and $W/dl/garnet. Then
+# MACHINE_FB=cgthree machine.sh 'sh /usr/local/src/make-garnet.sh' builds the cores and compiles
+# Garnet on the machine with its X server up. Also onto a work image: build.sh lisp.
+lisp() {
+	local D=$W/dl
+	mkdir -p "$T/cmucl" "$T/garnet"
+	bsdtar -xzf "$D/cmucl/cmucl-18a.sparc.sunos41.tgz" -C "$T/cmucl"
+	bsdtar -xzf "$D/cmucl/cmucl-18a.sparc.sunos41.extra.tgz" -C "$T/cmucl"
+	gzip -dc "$D/garnet/src.tar.Z" | bsdtar -xf - -C "$T/garnet"
+	gzip -dc "$D/garnet/lib.tar.Z" | bsdtar -xf - -C "$T/garnet"
+	cp "$D/garnet/FTPINSTR.UNIX" "$D/garnet/FAQ" "$D/garnet/changes3.0.txt" "$T/garnet/"
+	# FTPINSTR.UNIX: copy the garnet-* files up, and fill in where Garnet is.
+	cp "$T/garnet/src/"garnet-* "$T/garnet/"
+	perl -0pi -e 's|\(defvar garnet-version \(Get-Garnet-Version\)\)|(defvar garnet-version :external)|; s|"\*\*FILL THIS IN\*\*"(\s+;; SET THIS\s+;; Values useful at CMU:\s+#\+\(or pa hpux\))|"/usr/local/lib/cmucl/lib/subsystems/"$1|; s|"\*\*FILL THIS IN\*\*"|"/usr/local/lib/garnet/"|' "$T/garnet/garnet-loader.lisp"
+	grep -q '(defvar garnet-version :external)' "$T/garnet/garnet-loader.lisp"
+	! grep -q 'FILL THIS IN' "$T/garnet/garnet-loader.lisp"
+	for f in make-core compile-garnet save-garnet start; do cp "$HERE/lisp/$f.lisp" "$T/garnet/"; done
+	pack "$T/cmucl" "$T/cmucl.tar"
+	pack "$T/garnet" "$T/garnet.tar"
+	$U rm "$SYS" /usr/local/lib/cmucl 2>/dev/null || true
+	$U rm "$SYS" /usr/local/lib/garnet 2>/dev/null || true
+	install_tar "$SYS" "$T/cmucl.tar" /usr/local/lib/cmucl 0 10
+	install_tar "$SYS" "$T/garnet.tar" /usr/local/lib/garnet 100 10
+	$U put "$SYS" "$HERE/make-garnet.sh" /usr/local/src/make-garnet.sh --gid 10 --mode 755
+	for f in lisp garnet; do
+		$U rm "$SYS" "/usr/local/bin/$f" 2>/dev/null || true
+		$U put "$SYS" "$HERE/bin/$f" "/usr/local/bin/$f" --gid 10 --mode 755
+	done
+	$U check "$SYS"
+}
+
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds | lisp) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds|lisp" >&2; exit 2 ;;
 esac

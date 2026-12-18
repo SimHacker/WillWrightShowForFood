@@ -1,0 +1,5 @@
+#!/bin/sh
+# CMU Common Lisp 18a (1997, public domain), with CLX and Hemlock in its core: (ed) starts
+# Hemlock, the Emacs written in Lisp, in an X window. garnet starts it with Garnet loaded.
+CMUCLLIB=/usr/local/lib/cmucl/lib; export CMUCLLIB
+exec /usr/local/lib/cmucl/bin/lisp "$@"

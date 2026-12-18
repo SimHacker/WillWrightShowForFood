@@ -1418,3 +1418,35 @@ needs `/usr/NeWS/smi`, which the disk lacks).
   rebuilt, and the Forth dictionaries depend on finding Sun Forth for SPARC.
 
 ↑ [SPARCSTATION.md](../SPARCSTATION.md) · [README.md](README.md)
+
+## Laying the disk out for paging
+
+The page reads the disk by HTTP range requests, 64 KB at a time
+([SPARCSTATION.md](../SPARCSTATION.md), "In the page"), so a visitor pays for the chunks a
+program touches, not for the disk. What is on the disk costs nothing until it is used. Two
+things decide how many chunks a program touches: how big it is, and how scattered its blocks
+are. The second is a choice the build can make.
+
+Today the build adds each package to a clone of a disk that has been written and rewritten, so
+a program's files are wherever the free blocks were, and a chunk fetched for one program is
+mostly other programs' blocks. `build.sh finish` already writes fresh images; it could also
+write them in order:
+
+- **By application.** Each package (FrameMaker, the Netscapes, SimCity, CMU CL and Garnet, the
+  MUDs) goes in its own contiguous run of cylinder groups, its directories first, then its
+  files in the order the program opens them, so starting one fetches a few runs of adjacent
+  chunks.
+- **The common part first.** What every boot reads (the kernel, `/etc`, libc, OpenWindows'
+  server and fonts) together at the front, so every snapshot shares the same first chunks and
+  the browser's cache is warm for all of them.
+- **Order learned from use.** The emulator can log every block a snapshot reads, in order,
+  while a recipe drives the program. Those logs say both where to put the files and what to
+  fetch ahead: a snapshot can carry the list of chunks its program will want next, and the page
+  can fetch them before the guest asks, while the person is reading the first screen. Later the
+  list can be learned from real visits, merged across them, so the page pre-pages what people
+  actually go on to do.
+
+Every snapshot names the sha1 of the disk it was made on, so a relaid disk means remaking the
+snapshots, as any `finish` does now. A relaid disk is a good point to add many more programs:
+the cost of carrying them is the size of the image on the server, not anyone's download.
+
