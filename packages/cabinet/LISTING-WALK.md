@@ -16,6 +16,19 @@ nothing to the emulator and reads what is already there:
 | where the machine is | the program counter, each cycle |
 | what the person did | the recorded pen and Teletype events ([PORTRAIT.md](PORTRAIT.md), "One history, several views") |
 
+## The measure
+
+128 pages unfolded is a ten-storey building. Use that as the benchmark, since a building with a
+person at its door is something everyone has stood beside:
+
+- **Unfolded, a storey is about 13 pages,** about 700 lines. PIXIE is ten storeys.
+- **Folded, a storey of stacked fanfold is about 40,000 pages,** about 2.2 million lines, some
+  300 PIXIEs. PIXIE's own stack is a little over a centimetre.
+
+Small programs are measured in storeys of unfolded paper and large ones in storeys of stack.
+(A page 11 inches deep and 55 lines long, as this listing's are taken to be, a sheet 0.09 mm
+thick, a storey 3.6 m. To check against the real paper.) For readers: [PIXIE-LISTING.md](PIXIE-LISTING.md).
+
 ## The printer
 
 A 3D lineprinter beside the cabinet, with the scanned pages mapped onto its paper. It prints the
@@ -65,7 +78,7 @@ tightens the window until it is following single instructions.
 Two marks on the paper, from the same counter:
 
 - **The spot.** A spotlight or a laser dot on the line being executed, bright where the counter
-  is and fading behind it, so its recent path is a trail. A lamp's brightness in the portrait is
+  is and fading behind it, so its recent path is a trail, like an aircraft's contrail. A lamp's brightness in the portrait is
   the share of cycles its bit was up; the spot is the same thing for a line of code.
 - **The heat map.** A count per line of how often it has run, drawn as a tint on the paper. Over
   a session it shows how much of the listing ran at all, which parts ran constantly (the display
@@ -179,6 +192,27 @@ Nothing here is particular to PIXIE. Any program with a source map gets the walk
 pen test, the Forth kernel, PDP-7 Unix. Where there is no scan, the paper is the listing the
 assembler makes, set in a lineprinter face. Two programs side by side at the same scale compare
 their sizes directly.
+
+## Code that is written while it runs
+
+The Type 340 runs display instructions from the same core as the PDP-7. The light buttons'
+display file is in the listing, but the picture's is not: `COMPIL` writes `PERMDF` from the
+rings each time an element is finished, and `TEMPDF` is rewritten as an element is drawn. There
+is no source for those words. The view makes one:
+
+- The display file is disassembled from core as 340 instructions (parameter, point, vector,
+  increment, character, subroutine), each word drawn as a line of generated listing in the same
+  face as the rest.
+- A generated segment is placed in the palace beside the code that wrote it, found from the
+  address of the instruction that stored each word. It grows, shrinks and is rewritten as the
+  program runs, and the words just written are marked.
+- The 340 has a spot and heat of its own, in another colour, moving over the display file at the
+  display's rate. A stroke on the tube already carries the address of the word that drew it
+  (`Segment.addr`), so pointing at a stroke finds its line, the code that wrote the line, and
+  the pen event that code was answering.
+
+The same holds for any data a program writes: the ring structure, tables, buffers for the Titan
+link. A generated segment is a view of a range of core with a format, placed by who writes it.
 
 ## Any software, on any medium
 

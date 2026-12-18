@@ -17,6 +17,9 @@ with. The sources for every claim are linked inline; the corpus is indexed at th
 [Cambridge sources and contact leads](#cambridge-sources-and-contact-leads) ·
 [Where everything is](#where-everything-is)
 
+The listing itself, how big it is and how we want to show the machine running over it:
+[PIXIE-LISTING.md](PIXIE-LISTING.md).
+
 ## What PIXIE is
 
 PIXIE is an interactive graphical editor for graph-theoretic models (electronic circuits, syntax
