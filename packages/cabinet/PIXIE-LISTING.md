@@ -63,7 +63,9 @@ its tables, its gaps. Point anywhere and zoom in to a readable page.
 **Cleaned.** The scanned pages are straightened and brought to one size, so the lines sit on the
 printer's own grid. Then the page can be drawn again from the transcription, every character in
 its place, sharp at any size and in any typeface, lying exactly over the scan. A reader chooses
-the original ink or the clean text. Where the two differ is either a mistake in the
+the original ink or the clean text. The paper is drawn again as well, from a description of the
+stock, and the marks of a real printer and of fifty years can be put back on, as settings: uneven
+strike, a worn ribbon, yellowing, creases. Where the two differ is either a mistake in the
 transcription or a pencil mark of Heinz's.
 
 **Without pages.** The page headings and margins are taken out and the pages joined into one

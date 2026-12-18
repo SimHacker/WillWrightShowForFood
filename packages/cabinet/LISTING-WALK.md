@@ -115,6 +115,23 @@ any stage can be taken to the same place in any other.
    any face, a lineprinter face or a modern one. It lies exactly over the registered scan, so
    the two can be switched or faded between, and a difference between them is a transcription
    error or a mark on the paper worth looking at.
+   The paper behind the text is resynthesized too, from a style sheet: the sheet's size, its
+   colour, the ruled or green-barred bands and their pitch, the sprocket holes and their spacing,
+   the perforations at the fold and the tear-off edges, any printed form heading, and images
+   where a texture does better than a rule. A style sheet describes a kind of paper, so the
+   same listing can be put on plain stock, green bar, or the paper Heinz's was printed on, and
+   other programs get paper by naming one.
+
+   On top of the clean result, procedural effects make it look like what a lineprinter made,
+   each one a named setting that can be turned off: uneven hammer strike from column to column,
+   characters a little high or low on the drum or chain, ribbon wear and fading across the
+   width, ink spread into the paper, smudges and ghost strikes, a slightly skewed feed. And age:
+   yellowing from the edges in, foxing, fold creases, faded ink, pencil and coffee. All of it is
+   seeded, so a page looks the same each time, and all of it is labelled as synthetic: the scan
+   is the evidence and this is a rendering. The settings can be fitted to the real scans, so
+   the synthetic page is tuned until it is hard to tell from Heinz's, which is also a measure of
+   how well the printer is understood.
+
 4. **The listing, pageless.** Each registered page is clipped to its lines, dropping its heading,
    margins and the fold, and the clipped pages are joined top to bottom at the line pitch into
    one tall listing with no sign that it was ever in pages. Both versions exist at this stage:
@@ -271,7 +288,8 @@ the scene always says what the scale is.
 1. The heat map and the spot on the existing flat listing view: per-line counts in the run loop,
    beside the per-bit counts the lamps need. No 3D. This is useful on its own.
 2. The paper's stages: pages registered and rectangles cleaned to the grid; the listing
-   resynthesized over the scan in a chosen face; the pageless listing. The listing view shows
+   resynthesized over the scan in a chosen face, on paper from a style sheet, with the printer's
+   and age's effects as settings; the pageless listing. The listing view shows
    whichever is asked for.
 3. Segments: the data, the first cut from the listing, the check that every line is in one
    segment once.
