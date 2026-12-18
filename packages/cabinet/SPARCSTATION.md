@@ -357,6 +357,9 @@ determinism in either. Multiprocessing stays out of scope.
 
 Don had a monochrome card and a GX.
 
+More screens and more kinds without more slots, one emulated card with several heads made by
+its own FCode: [sparcstation/MULTIHEAD.md](sparcstation/MULTIHEAD.md).
+
 - **The monochrome SBus card is a bwtwo** (MG1 `501-1419`, MG2 `501-1455`; TME ships the FCode
   PROM of a `501-1561`). The name cgone belongs to a Sun-1 color board.
 - **The GX is the cgsix**, project name LEGO, for Low End Graphics Option. It is an accelerated 8-bit
