@@ -22,8 +22,8 @@
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
 	import { lockFor } from './pie-prefs.svelte.js';
 
-	/** `side`: this one opens on the mouse's side buttons and the background; one per page. @type {{ button?: boolean, side?: boolean, compact?: boolean, shelf?: import('./shelf.svelte.js').Shelf }} */
-	let { button = true, side: onSide = false, compact = false, shelf } = $props();
+	/** `side`: this one opens on the mouse's side buttons and the background; one per page. `handle`: the page's round handle, for the start of its toolbar. @type {{ button?: boolean, side?: boolean, handle?: boolean, compact?: boolean, shelf?: import('./shelf.svelte.js').Shelf }} */
+	let { button = true, side: onSide = false, handle = false, compact = false, shelf } = $props();
 
 	/** @type {{ x: number, y: number } | null} */
 	let at = $state(null);
@@ -80,6 +80,18 @@
 
 <svelte:window onmousedown={side} onmouseup={side} onauxclick={side} oncontextmenu={(e) => onSide && onBackground(e) && pieAllowed(e) && e.preventDefault()} />
 
+{#if handle}
+	<!-- The page's own handle, first in its toolbar and always there: nothing moves it or takes it out. -->
+	<button
+		type="button"
+		class="handle"
+		aria-label="This page's menu: Places"
+		title="This page's menu, always here: everything on the page, out or put away. Press and flick, or click"
+		onpointerdown={fromButton}
+		onkeydown={fromKey}>☰</button
+	>
+{/if}
+
 {#if button}
 	<button type="button" class={['places', { compact }]} title="The page's places as pie menus: press, flick toward one, let go. The mouse's side buttons open it anywhere" onpointerdown={fromButton} onkeydown={fromKey}>☰ Places</button>
 {/if}
@@ -92,6 +104,22 @@
 	.places {
 		font: inherit;
 		white-space: nowrap;
+	}
+	.handle {
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		font-size: 1.2rem;
+		line-height: 1;
+		border: 1px solid rgb(245 239 227 / 0.35);
+		background: rgb(26 24 19 / 0.75);
+		color: #f4efe3;
+		cursor: context-menu;
+		touch-action: none;
+	}
+	.handle:hover,
+	.handle:focus-visible {
+		background: rgb(26 24 19 / 0.95);
 	}
 	.places.compact {
 		font-size: 0.8rem;

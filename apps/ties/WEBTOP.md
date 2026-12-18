@@ -115,6 +115,39 @@ itself whether, where and how it pops up any other pie in response to a click on
 Next for the frames: drag any item from any of these menus onto the frame to make it a button
 there; the same handle and view menu on the toolbar's slots, on tabs and on panes.
 
+## Peeking: a frame's menu shows what it holds
+
+A frame's content publishes more than commands on its view menu (Outline's `menu`): readouts of
+its state, which are not choices, and submenus of more of them. Pressing a frame's handle and
+flicking to its content's submenu is then a way to look at a panel without opening it, and to
+let go and be back where you were. On the SPARC page: the screen (lock, full screen, its own tab,
+the screens, whether the pointer is locked), Run (how long and how fast it has run, the speeds
+as a dial, L1-A, keys at real speed), the disk (what has been read and written, and a note on how
+the disk is fetched) and the network (its name, the other machines). A submenu whose items are a
+scale (`ordered`) goes clockwise like a dial; a readout that is text to read (`wrap`) is drawn
+below the pie as its note, as a card is, as Don's Punkemon pie menus showed whole cards.
+
+Next for readouts:
+
+- **Hypertext in readouts.** A note can be hypertext: text with links, pictures with shaped
+  links in them. A link calls back into the menus: it opens a submenu, a tab, a panel, or a
+  browser where the "put the next browser here" cursor says, the way a reading list opens its
+  next item.
+- **A pie on every link: where it goes, and where to put it.** As HyperTIES did, a link says
+  where it leads before it is followed. Its pie has the destination's description as a readout
+  in the bottom slice (choosing it does the default: follow the link), and the other slices
+  choose the disposition: replace what is here, open in a tab or a window of its own, append to
+  the reading list, open as a panel in the current list being browsed, insert at the outline's
+  cursor, or push onto the stack of the programming-by-demonstration environment, which brings
+  the link's metadata, and its contents if wanted, into the LLM's attention. The same
+  directions on every link, so a flick is a habit.
+- **Graphs and widgets** as readouts (`widget`), for a value over time.
+- **Dragging an item out** onto a frame or the toolbar to make it a button there.
+
+**The page's handle.** Every machine page has a handle in its bottom left corner, ☰, that is
+always there: nothing closes it, nothing puts it away, so the page's menu (Places, with its
+commands) can always be reached, whatever has been put away or taken out of the toolbar.
+
 ## Moving attention: what OpenLaszlo taught
 
 OpenLaszlo drew corner chevrons around the text field that had the keyboard's focus, and when Tab

@@ -1265,7 +1265,9 @@
 	</p>
 	{#if pdp10.error}<p class="status failed">{pdp10.error}</p>{/if}
 	<WebPanel id="pdp10-popup" top />
-	<MachineToolbar {bar} label="The PDP-10's toolbar" />
+	<MachineToolbar {bar} label="The PDP-10's toolbar">
+		{#snippet lead()}<PlacesPie button={false} handle shelf={shelf} />{/snippet}
+	</MachineToolbar>
 	<PlacesPie button={false} side={true} {shelf} />
 	<div class="outline" aria-label="The PDP-10's outline">
 		{#each order.filter((k) => shelf.out(k)) as key (key)}

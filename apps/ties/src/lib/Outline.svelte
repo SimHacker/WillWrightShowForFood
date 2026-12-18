@@ -30,7 +30,14 @@
 	 * content publishes on its frame, as a submenu. A direction a row has nothing for stays empty.
 	 */
 	/** @typedef {import('svelte').Snippet} Snippet */
-	/** @typedef {{ label: string, about?: string, run: () => void, disabled?: boolean }} FrameItem a command the content publishes on its frame's view menu */
+	/**
+	 * @typedef {{ label: string, about?: string, run?: () => void, disabled?: boolean, readout?: boolean, wrap?: boolean, items?: FrameItem[], ordered?: boolean }} FrameItem
+	 * What the content publishes on its frame's view menu: a command (`run`), a readout of its
+	 * state (`readout`, not a choice), or a submenu (`items`), to peek deeper. The pie is a way to
+	 * look at a panel without opening it, as well as to work it. `ordered`: the submenu's items
+	 * are a scale (speeds, sizes) and go clockwise from the top like a dial, one slice each.
+	 * `wrap`: a readout that is text to read, drawn below the pie as its note.
+	 */
 	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
 	let { icon = '🪟', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
@@ -87,27 +94,39 @@
 	/** Where the row's pie is open, whether by a press (tracked until let go) or a key, and whether from the handle, where a click shows the menu rather than choosing its centre. @type {{ x: number, y: number, pressed: boolean, handle?: boolean, lock?: boolean } | null} */
 	let rowPieAt = $state(null);
 	/** The row's pie: eight directions that mean the same on every row, filled with what this row can do. */
-	/** What the content publishes, read when the pie opens. @type {FrameItem[]} */
-	let frameItems = [];
+	/** What the content publishes, read when the pie opens, by path ("2", "2.0"). @type {Map<string, FrameItem>} */
+	let frameItems = new Map();
+	/** The content's items as a pie, its submenus as pies, each at most eight with the rest behind More…. @param {FrameItem[]} list @param {string} label @param {string} at */
+	function framePie(list, label, at, ordered = false) {
+		// Wrapped readouts are text to read: the pie's note, below it, not slices.
+		const note = list.filter((f) => f.wrap).map((f) => f.label).join('\n\n') || undefined;
+		const items = list.filter((f) => !f.wrap).map((f, i) => {
+				const path = at ? `${at}.${i}` : `${i}`;
+				frameItems.set(path, f);
+				return {
+					label: f.label,
+					about: f.about,
+					disabled: f.disabled,
+					readout: f.readout,
+					wrap: f.wrap,
+					action: f.run ? { frame: path } : undefined,
+					submenu: f.items?.length ? framePie(f.items, f.label, path, !!f.ordered) : undefined
+				};
+			});
+		const made = ordered ? pie({ count: items.length, center: { radius: 14 }, labels: { radius: items.length > 8 ? 104 : 70 }, label }, items) : fromList(items, { label, labels: { radius: 70 } });
+		return note ? { ...made, note } : made;
+	}
 	/** The row's pie, made when it opens and kept while it is up, so a change in what the row
 	 * shows (a demo starting) doesn't take it back to its top while it is being used. */
 	const rowPie = $derived(rowPieAt ? untrack(makeRowPie) : null);
 	function makeRowPie() {
-		frameItems = menu ? menu() : [];
+		frameItems = new Map();
+		const published = menu ? menu() : [];
 		return pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
 					move ? { label: 'Move up', about: `Move ${title} up the outline`, action: 'up' } : undefined,
 					pin ? { label: pinned ? 'Out of the toolbar' : 'Into the toolbar', action: 'pin' } : undefined,
 					detach ? { label: away ? 'Show its tab' : 'A tab of its own', about: `${title} live in a browser tab of its own`, action: 'tab' } : undefined,
-					frameItems.length
-						? {
-								label: `${title}…`,
-								about: `What ${title} offers`,
-								submenu: fromList(
-									frameItems.map((f, i) => ({ label: f.label, about: f.about, disabled: f.disabled, action: { frame: i } })),
-									{ label: title, labels: { radius: 70 } }
-								)
-							}
-						: undefined,
+					published.length ? { label: `${title}…`, about: `What ${title} shows and offers`, submenu: framePie(published, title, '') } : undefined,
 					move ? { label: 'Move down', about: `Move ${title} down the outline`, action: 'down' } : undefined,
 					{ label: 'Places…', about: "Everything on this page, out or put away", submenu: placesMenu(shelf) },
 					canPutAway ? { label: 'Put away', about: `Put ${title} away; Places brings it back`, action: 'away' } : undefined,
@@ -122,7 +141,7 @@
 		rowPieAt = null;
 		if (choice === CENTER) return toggle();
 		const a = item?.action;
-		if (a && typeof a === 'object' && 'frame' in a) return items[/** @type {{ frame: number }} */ (a).frame]?.run();
+		if (a && typeof a === 'object' && 'frame' in a) return items.get(/** @type {{ frame: string }} */ (a).frame)?.run?.();
 		if (choosePlace(shelf, item)) return;
 		if (a === 'up') move?.(id, -1);
 		else if (a === 'down') move?.(id, 1);

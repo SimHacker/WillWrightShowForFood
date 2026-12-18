@@ -27,8 +27,8 @@
 	 * in: its width is part of its target, and opening it never moves what the pointer is over.
 	 */
 
-	/** @type {{ bar: import('./toolbar.svelte.js').Toolbar, label: string }} */
-	let { bar, label } = $props();
+	/** `lead`: what always stands first in the row, before any control, and can't be moved or taken out: the page's handle. @type {{ bar: import('./toolbar.svelte.js').Toolbar, label: string, lead?: import('svelte').Snippet }} */
+	let { bar, label, lead } = $props();
 
 	$effect(() => bar.show());
 
@@ -394,6 +394,7 @@
 
 <div class="toolbar" bind:this={root} style:--lift={lift ? `${lift.width}px` : null}>
 	<div class="row" role="toolbar" aria-label={label}>
+		{#if lead}<span class="lead">{@render lead()}</span>{/if}
 		{#each /** @type {const} */ (['left', 'right']) as side (side)}
 			{@const list = side === 'left' ? left : right}
 			<span
@@ -634,5 +635,10 @@
 	}
 	.panel .body {
 		padding: 0.15rem 0.4rem 0.3rem;
+	}
+	.lead {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
 	}
 </style>

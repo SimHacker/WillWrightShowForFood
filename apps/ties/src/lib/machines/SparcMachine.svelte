@@ -1421,6 +1421,56 @@
 		stats ? `${(stats.bytes / 1048576).toFixed(0)} MB read${stats.written ? `, ${stats.written} written` : ''}` : ''
 	);
 
+	// What each frame publishes on its view menu (Outline's `menu`): its commands, and readouts of
+	// its state, so a pie is a way to peek at a panel without opening it.
+	/** @typedef {import('../Outline.svelte').FrameItem} FrameItem */
+	const screenMenu = () =>
+		/** @type {FrameItem[]} */ ([
+			{ label: locked ? 'Let the pointer go' : 'Lock the pointer', about: lockTitle, run: () => toggleLock() },
+			{ label: 'Full screen', about: 'The screen fills this monitor', run: () => toggleFull() },
+			{ label: 'Its own tab', about: SCREEN_TAB, run: () => screenOut() },
+			...(multi
+				? [
+						{
+							label: 'Screens',
+							about: one ? 'One screen at a time: show another' : 'Side by side',
+							items: [
+								...arrange.map((slot) => ({ label: `${slot + 1} ${cards[slot]}${one && slot === shownSlot ? ' ✓' : ''}`, about: screenTitle(slot), disabled: !one, run: () => showScreen(slot) })),
+								{ label: one ? 'Side by side' : 'One at a time', about: 'One screen at a time, the next brought in at an edge; or side by side', run: () => setOne(!oneAtATime) }
+							]
+						}
+					]
+				: []),
+			{ label: `Pointer lock ${locked ? 'on' : 'off'}`, readout: true, about: 'Whether the page has the pointer' }
+		]);
+	const runMenu = () =>
+		/** @type {FrameItem[]} */ ([
+			{ label: runSummary, readout: true, about: stats ? `${stats.seconds.toFixed(0)} seconds on the machine, at ${stats.speed.toFixed(1)} times a real ${stats.model}` : 'Starting' },
+			{
+				label: 'Speed',
+				about: 'How fast it runs: as a real machine of the time, or faster',
+				ordered: true,
+				items: [...rates.map((r, i) => ({ label: `${r.label}${i === paceAt ? ' ✓' : ''}`, about: r.title, run: () => pickPace(i) })), { label: `AUTO${auto ? ' ✓' : ''}`, about: AUTO_TITLE, run: () => setPace(AUTO_PACE) }]
+			},
+			{ label: 'L1-A', about: 'Stop-A: back to the boot PROM', run: stopA },
+			{ label: `Keys at real speed${keyPace ? ' ✓' : ''}`, about: 'Typed keys reach the machine at a typist’s pace', run: () => setKeyPace(!keyPace) }
+		]);
+	const diskMenu = () =>
+		/** @type {FrameItem[]} */ ([
+			{ label: stats ? `${(stats.bytes / 1048576).toFixed(0)} MB read` : 'Nothing read yet', readout: true, about: 'Read from the disk image so far, a chunk at a time as the machine asks' },
+			{ label: `${stats?.written ?? 0} blocks written`, readout: true, about: stats?.kept ? 'Kept in this browser for the next boot' : 'Gone when the page goes: a saved machine starts from itself each time' },
+			{
+				label: `The disk is fetched as the machine reads it, 64 KB at a time, and kept in this browser for next time.${stats?.kept ? ' Its writes are kept here too, for the next boot.' : ' A saved machine starts from itself each visit, so its writes go with the page.'}`,
+				readout: true,
+				wrap: true
+			}
+		]);
+	const netMenu = () =>
+		/** @type {FrameItem[]} */ ([
+			{ label: netName || 'Joining', readout: true, about: netAddress ? `${netAddress} on this browser's network; 192.168.60.2 inside` : "Joining this browser's network" },
+			{ label: `${netOthers.length} other machine${netOthers.length === 1 ? '' : 's'}`, readout: true, about: netOthers.length ? netOthers.map((ip) => fleetName(ip)).join(', ') : 'Open this page in another tab, and that one joins' }
+		]);
+
 	$effect(() => {
 		const off = [
 			bar.offer('pointer-lock', 'Pointer lock', barLock, 'control', ['sparc-screen']),
@@ -1845,11 +1895,13 @@
 		{/each}
 	</div>
 	{@render status()}
-	<MachineToolbar {bar} label="The SPARCstation's toolbar" />
+	<MachineToolbar {bar} label="The SPARCstation's toolbar">
+		{#snippet lead()}<PlacesPie button={false} handle shelf={shelf} />{/snippet}
+	</MachineToolbar>
 	<div class="outline" aria-label="The SPARCstation's outline">
 		{#each order.filter((k) => shelf.out(k)) as key (key)}
 			{#if key === 'sparc-screen'}
-				<Outline id="sparc-screen" move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
+				<Outline id="sparc-screen" icon="🖥️" menu={screenMenu} move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
 					<p class="row"><Pinnable {bar} id="pointer-lock" /><Pinnable {bar} id="fullscreen" /><Pinnable {bar} id="screen-window" /></p>
 					<p class="row"><Pinnable {bar} id="copy-screen" /></p>
 					<p class="row"><Pinnable {bar} id="lock-on-click" /><Pinnable {bar} id="escape-through" /></p>
@@ -1864,7 +1916,7 @@
 					{/if}
 				</Outline>
 			{:else if key === 'sparc-keys'}
-				<Outline id="sparc-keys" move={moveNode} title="The Sun keyboard" hint="Stop, Again, Props, Copy, Paste, Help and the other keys a host keyboard lacks, and the whole Type 5" summary={latched.length ? 'keys held' : ''} pin={{ bar, id: 'sun-keyboard' }}>
+				<Outline id="sparc-keys" icon="⌨️" move={moveNode} title="The Sun keyboard" hint="Stop, Again, Props, Copy, Paste, Help and the other keys a host keyboard lacks, and the whole Type 5" summary={latched.length ? 'keys held' : ''} pin={{ bar, id: 'sun-keyboard' }}>
 					<p class="row"><Pinnable {bar} id="sun-keys" /></p>
 					<p class="row"><Pinnable {bar} id="option-meta" /></p>
 					{@render sunBoard()}
@@ -1902,7 +1954,7 @@
 					</Outline>
 				{/if}
 			{:else if key === 'sparc-run'}
-				<Outline id="sparc-run" move={moveNode} title="Run" hint="How fast it runs, and Stop-A back to the PROM" summary={runSummary} pin={{ bar, id: 'sparc-stats' }}>
+				<Outline id="sparc-run" icon="⚙️" menu={runMenu} move={moveNode} title="Run" hint="How fast it runs, and Stop-A back to the PROM" summary={runSummary} pin={{ bar, id: 'sparc-stats' }}>
 					<p class="row"><Pinnable {bar} id="speed" /><Pinnable {bar} id="stop-a" /><Pinnable {bar} id="readout" /></p>
 					<p class="row"><Pinnable {bar} id="key-pace" /></p>
 					{@render statsPanel()}
@@ -1920,16 +1972,16 @@
 					<SparcMap {inspect} />
 				</Outline>
 			{:else if key === 'sparc-disk'}
-				<Outline id="sparc-disk" move={moveNode} title="The disk" hint="What has been read from the disk image, and the writes this browser keeps" summary={diskSummary} pin={{ bar, id: 'sparc-disk' }}>
+				<Outline id="sparc-disk" icon="💾" menu={diskMenu} move={moveNode} title="The disk" hint="What has been read from the disk image, and the writes this browser keeps" summary={diskSummary} pin={{ bar, id: 'sparc-disk' }}>
 					{@render diskPanel()}
 					<p class="note">Host ID {modelId === 'ss1' ? '51000001' : '55000001'}. Ethernet address 8:0:20:0:0:1. The clock is this computer's time.</p>
 				</Outline>
 			{:else if key === 'sparc-net'}
-				<Outline id="sparc-net" move={moveNode} title="The network" hint="Everything on the network, live: this fleet's machines and switch, the other players and how WebRTC reaches them, every connection, the streams, and the configuration" summary={netRoom ? roomHost : netName} pin={{ bar, id: 'sparc-net' }}>
+				<Outline id="sparc-net" icon="🌐" menu={netMenu} move={moveNode} title="The network" hint="Everything on the network, live: this fleet's machines and switch, the other players and how WebRTC reaches them, every connection, the streams, and the configuration" summary={netRoom ? roomHost : netName} pin={{ bar, id: 'sparc-net' }}>
 					{@render netPanel()}
 				</Outline>
 			{:else if key === 'sparc-snaps'}
-				<Outline id="sparc-snaps" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">
+				<Outline id="sparc-snaps" icon="📸" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">
 					<SnapshotsPanel cartridge={cartridgeOf(entry)} label={entry.title || 'the SPARCstation'} suggest={entry.id} entry={entry.id} live={!!stats} take={takeSnap} put={putSnap} unit="cycles" />
 					<p class="note">A snapshot is this SPARCstation, on the same disk.</p>
 				</Outline>
@@ -1968,7 +2020,7 @@
 					</Outline>
 				{/if}
 			{:else if key === 'sparc-prefs'}
-				<Outline id="sparc-prefs" move={moveNode} title="Preferences" hint="The toolbar and the outline, as this browser keeps them" summary="">
+				<Outline id="sparc-prefs" icon="🔧" move={moveNode} title="Preferences" hint="The toolbar and the outline, as this browser keeps them" summary="">
 					<p class="row">
 						<label title="What you point with, so the page can give you what it lacks: with a trackpad or a two-button mouse on a Mac, Command-click is the Sun's middle button">
 							Your pointing device:
