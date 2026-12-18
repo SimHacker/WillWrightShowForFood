@@ -153,6 +153,58 @@ pen test, the Forth kernel, PDP-7 Unix. Where there is no scan, the paper is the
 assembler makes, set in a lineprinter face. Two programs side by side at the same scale compare
 their sizes directly.
 
+## Any software, on any medium
+
+There is a photograph from 1969 of Margaret Hamilton, who led the software team for the Apollo
+guidance computers at the MIT Instrumentation Laboratory, standing beside the listings of that
+software, stacked as tall as she is. Nobody needs the line count explained after seeing it. The
+listing walk is that photograph for PIXIE, and the Machine Room should be able to take it of
+anything: any program or data it holds, rendered at true size on any medium, the medium it came
+on or one from another era.
+
+A medium is data, like a device in the input stack ([INPUT-PROFILES.md](INPUT-PROFILES.md)): how
+much it holds per unit, the unit's real dimensions, how units pile up, and how it looks.
+
+```yaml
+medium:
+  id: punched-card-80
+  title: 80-column punched cards
+  holds: { text: one line of up to 80 characters a card }
+  unit: { width: 187.3mm, height: 82.6mm, thick: 0.18mm }
+  piles: { as: deck, box: 2000 }
+  draws: the holes of each card's own characters, and the line printed along its top
+```
+
+What goes on it is real: a card is punched with that line's characters, a tape with that word's
+bits, so zooming in on any unit reads back the data it carries, and the source map still runs
+from an address to the card, the frame or the line. The spot and the heat work on a card deck as
+they do on paper.
+
+PIXIE's two programs, by the files in [tapes/symelec](tapes/symelec/README.md) (6,068 lines and
+about 165,000 characters of source; 5,407 words of core), to be computed by the tool and not
+taken from this table:
+
+| Medium | PIXIE on it |
+|---|---|
+| lineprinter fanfold, 11 inch | 128 pages, about 36 m unfolded |
+| 80-column cards, the source | about 6,100 cards: a deck a little over a metre tall, three boxes |
+| paper tape, the source, 10 characters an inch | about 420 m |
+| paper tape, the binary, three frames a word | about 41 m |
+| a 64 GB USB stick, the source | one part in about 390,000 of it |
+
+Media to have: fanfold listings, punched cards, paper tape, DECtape, magnetic tape reels, core
+planes (the bits as cores, at their real pitch), disk packs, 8 and 5¼ and 3½ inch floppies,
+cartridges and ROM chips, CD-ROM, USB sticks and SD cards. Printed books too, for the size of
+documentation.
+
+Then the comparison. Programs from different eras stand side by side on one medium, at one
+scale, with a person among them: PIXIE, PDP-7 Unix, the Apollo guidance software, ITS, SunOS,
+NeWS, SimCity, a web browser of today. The same program can stand on several media at once. The
+anachronisms are the point: a modern browser as a card deck is a building, and PIXIE on a USB
+stick cannot be found without a microscope. Sizes that differ by a factor of a million fit no
+single view, so the camera moves between scales the way the listing walk's does, and a ruler in
+the scene always says what the scale is.
+
 ## Order of work
 
 1. The heat map and the spot on the existing flat listing view: per-line counts in the run loop,
@@ -165,3 +217,6 @@ their sizes directly.
 5. Recorded input beside the map, on one clock, with scrubbing.
 6. The strip in 3D, with a corridor and a building to measure it against.
 7. The printer, printing and folding, and the pages cut and flown to their places.
+8. Media as data, and the tool that renders anything on any of them at true size: cards and
+   paper tape first, drawn from the real characters and bits.
+9. Programs side by side on one medium, with a person and a ruler.
