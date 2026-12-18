@@ -10,7 +10,7 @@ Every machine in the Machine Room, the PDP-7, the Apple ][, the PDP-10 and the S
 
 ## Places: where everything else is
 
-A machine page has many more parts than anyone wants at once: the drives, the network, memory, the debugger, the music, preferences, and what the Machine Room is. On the SPARCstation and Apple ][ pages they start put away, and a line under the outline says how many and of what kind. On the other machines they are all in the outline for now.
+A machine page has many more parts than anyone wants at once: the drives, the network, memory, the debugger, the music, preferences, and what the Machine Room is. They start put away, and a line under the outline says how many and of what kind; what starts out is what the program on the page needs first.
 
 **☰ Places** lists every part of the page, out or put away. Open it any of four ways:
 

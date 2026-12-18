@@ -40,7 +40,7 @@ Kando's menu editor, the bags of Ultima Online and Glitch.
   in the outline (OUTLINE-AND-TOOLBAR.md, "Prototypes in the warehouse, instances at home").
 - **Places** (`places.svelte.js`): the page's index of its places as they are drawn, with `goTo`,
   which opens the nodes on the way and brings the place into view.
-- **The shelf** (`shelf.svelte.js`) [new, on the SPARC and Apple ][ pages]: below.
+- **The shelf** (`shelf.svelte.js`) [new, on every machine's page]: below.
 - **A guide to all of this for the people using it**:
   [packages/cabinet/guides/machine-room.md](../../packages/cabinet/guides/machine-room.md), in
   every shelved page's Guides.
@@ -111,8 +111,8 @@ is across it.
 Each step is small and leaves the page working; the order may change as the pieces show what
 they want to be.
 
-1. **The shelf on every machine.** The SPARC and Apple ][ pages have it; the PDP-7 and the
-   PDP-10 pages list their places and take a plan from layers of their own next. Per program,
+1. **The shelf per program.** Every machine's page has the shelf now, each with its machine's
+   layer file (`input/layers/sun.yml`, `apple2.yml`, `pdp7.yml`, `pdp10.yml`). Per program,
    through layers a catalog entry names (the Apple's programs don't name layers yet, so today
    every Apple program gets the Apple's plan): a guide to the Apple ][ itself, which doesn't
    exist yet, next to each program's own; Zork's page starting with Zork's guide. Deep groups everywhere, kept out of the way until asked for: the debugger and
@@ -198,10 +198,7 @@ they want to be.
   to a place and for a row's own operations (its buttons and keys, its pie, dragging its grip).
   It doesn't yet for the toolbar's (putting in, taking out, reordering), which have buttons and
   dragging but no pie and little keyboard.
-- The shelf is on the SPARC and Apple ][ pages. On the PDP-7 and PDP-10 pages nothing can be put
-  away yet, and they have no base menu.
-- The Apple page's screen angel throws in a headless browser (`angel/picture.js`, `mismatch`
-  reading a screen that isn't there), repeatedly. Not looked into; it may only be the headless
-  browser.
+- Where the PDP-7's cabinet is embedded in an article, it keeps its whole outline: the shelf is
+  for the machine's own page.
 - A right press on the page now opens a pie, not the browser's menu, except with Shift. Worth
   watching whether people miss the browser's menu on text they want to copy from a guide.
