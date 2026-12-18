@@ -141,7 +141,13 @@ cursor may have moved on (a window dragged in OpenWindows, a pie released far ou
 remembers where the press was and, as the lock ends, draws the way home: a line from where the
 virtual cursor was to the press point with a repeating gradient running along it toward home,
 or the cursor itself animated back, by the rules above. The press point is usually the object
-the menu was opened on, so the eyes come back to it. For a machine's screen the machine's
+the menu was opened on, so the eyes come back to it.
+
+**Echoing the stroke (to try).** While the homecoming animation runs, the motion the person
+makes is buffered, not lost or applied out of sight. When the animation ends, the buffer is
+played back quickly from home (with any motion arriving meanwhile added to its end) until it is
+empty, and then the cursor is in real time again. The person sees the stroke they just made,
+echoed back, and nothing they did was thrown away. For a machine's screen the machine's
 pointer is moved home first (to follow the system pointer again), and the line shows the jump
 it made.
 

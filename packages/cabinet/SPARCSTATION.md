@@ -1021,6 +1021,13 @@ Built, in `apps/ties`:
   kernel's memory, and blocks written after it on an earlier visit disagree with that memory:
   SunOS 4.1.3 panicked with "free: freeing free frag" on the SimCity page when they were
   replayed. Loading a snapshot from the Snapshots node stops the boot log for the same reason.
+- **One screen at a time** (the default with more than one screen; the toolbar's screens
+  control switches it, and picks a screen): the row above the toolbar shows one screen, and the
+  pointer locked to it going off its left or right edge brings in the screen on that side,
+  arriving at the edge it came from; when the Sun's own cursor crosses to another of its screens
+  (an X desktop over several), the page shows that one. Left to right is `runs.arrange`, else
+  slot order. The SS2 has three SBus slots, all in use (bwtwo, cgthree, cgthree); there is no
+  24-bit card in the emulator.
 - **The keyboard and mouse**
   ([SparcMachine.svelte](../../apps/ties/src/lib/machines/SparcMachine.svelte)). Under the screen
   is the same toolbar and outline as the other machines: the screen, the guides, the run, the

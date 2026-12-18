@@ -32,7 +32,7 @@ const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>}
 	apple: { left: ['reboot', 'reset', 'pause', 'step', 'speed', 'mute', 'caps', 'joystick', 'dance-play', 'jiggle', 'copy-screen', 'places'], right: ['readout'] },
 	pdp10: { left: ['restart', 'speed', 'tty-view', 'baud', 'altmode', 'ctrl-z', 'ctrl-g', 'copy-paper', 'copy-screen', 'dance-play', 'jiggle', 'places'], right: ['readout'] },
 	pdp7: { left: ['copy-screen', 'dance-play', 'jiggle', 'places'], right: [] },
-	sparc: { left: ['pointer-lock', 'lock-on-click', 'fullscreen', 'copy-screen', 'speed', 'sun-keys', 'places'], right: ['readout'] }
+	sparc: { left: ['pointer-lock', 'lock-on-click', 'fullscreen', 'screens', 'copy-screen', 'speed', 'sun-keys', 'places'], right: ['readout'] }
 });
 
 export class Toolbar {

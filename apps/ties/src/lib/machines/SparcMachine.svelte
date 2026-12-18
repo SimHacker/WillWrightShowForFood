@@ -742,8 +742,39 @@
 	};
 	/** The row of screens above the toolbar, all of them one target for pointer lock. @type {HTMLDivElement | undefined} */
 	let row = $state();
-	/** The screens in the row, left to right. */
-	const rowSlots = $derived(cards.map((_, slot) => slot).filter((slot) => where[slot] === 'stage' && !wins[slot]));
+	/**
+	 * The screens left to right, as the Sun's desktop has them: `runs.arrange` (numbers or kinds,
+	 * as `runs.show`), else slot order, the console first.
+	 */
+	const arrange = $derived(Array.isArray(entry.runs?.arrange) ? entry.runs.arrange.map((/** @type {unknown} */ n) => slotOf(entry, n)).filter((/** @type {number} */ s) => s >= 0) : cards.map((_, slot) => slot));
+	/**
+	 * One screen at a time (the default with more than one): the row shows only `current`, and the
+	 * pointer going off its left or right edge brings in the screen on that side, arriving at the
+	 * edge it came from, as the Sun's own pointer crosses its desktop. Off, the screens shown above
+	 * the toolbar sit side by side.
+	 */
+	const ONE_KEY = 'sparc-one-screen';
+	let oneAtATime = $state(globalThis.localStorage?.getItem(ONE_KEY) !== 'off');
+	const one = $derived(multi && oneAtATime);
+	/** The screen shown, one at a time: the Sun mouse's to begin with. */
+	let current = $state(-1);
+	const shownSlot = $derived(current >= 0 ? current : mouseSlot);
+	/** @param {boolean} on */
+	function setOne(on) {
+		oneAtATime = on;
+		try {
+			globalThis.localStorage?.setItem(ONE_KEY, on ? 'on' : 'off');
+		} catch {
+			/* kept for this visit */
+		}
+	}
+	/** Show screen `slot`, one at a time. @param {number} slot */
+	function showScreen(slot) {
+		current = slot;
+		active = slot;
+	}
+	/** The screens in the row, left to right: one at a time, every screen not in a window of its own (only the current one is drawn); else those placed above the toolbar. */
+	const rowSlots = $derived(one ? arrange.filter((slot) => !wins[slot]) : cards.map((_, slot) => slot).filter((slot) => where[slot] === 'stage' && !wins[slot]));
 	/**
 	 * Locked to the row, where the pointer is: a screen and a point in its frame buffer. On the Sun
 	 * mouse's screens it follows the Sun's cursor; past their outer edges it goes on to the next
@@ -874,6 +905,8 @@
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') {
 				tracking = true;
+				// The Sun's pointer crossed to another of its screens: show that one.
+				if (one && sunCursor && msg.slot !== sunCursor.slot && msg.slot !== shownSlot) showScreen(msg.slot);
 				sunCursor = { slot: msg.slot, x: msg.x, y: msg.y };
 				if (rowAt && mouseOn(rowAt.slot) && mouseOn(msg.slot)) {
 					rowAt = { ...sunCursor };
@@ -1184,6 +1217,7 @@
 			slot = next;
 			active = slot;
 			lockedSlot = slot;
+			if (one) current = slot;
 		}
 		rowAt = { slot, x, y };
 	}
@@ -1391,6 +1425,7 @@
 		const off = [
 			bar.offer('pointer-lock', 'Pointer lock', barLock, 'control', ['sparc-screen']),
 			bar.offer('fullscreen', 'Full screen', barFull, 'control', ['sparc-screen']),
+			...(multi ? [bar.offer('screens', 'The screens', screensControl, 'control', ['sparc-screen'])] : []),
 			bar.offer('lock-on-click', 'A click locks the pointer', lockClickBox, 'control', ['sparc-screen']),
 			bar.offer('escape-through', 'Escape goes to the Sun too', escBox, 'control', ['sparc-screen']),
 			bar.offer('sun-keys', 'the Sun keys', sunKeysRow, 'control', ['sparc-keys']),
@@ -1415,6 +1450,25 @@
 
 <!-- A screen's buttons take its slot; the toolbar's, with none, act on the screen last used. The
      toolbar renders what it is offered with an argument of its own, so it gets these. -->
+{#snippet screensControl()}
+	<span class="screens-pick" role="group" aria-label="The screens">
+		{#each arrange as slot (slot)}
+			<button
+				type="button"
+				class={{ on: one ? slot === shownSlot : where[slot] === 'stage' }}
+				aria-pressed={one ? slot === shownSlot : where[slot] === 'stage'}
+				title={`${screenTitle(slot)}${one ? ': show it' : ''}`}
+				disabled={!one}
+				onmousedown={(e) => e.preventDefault()}
+				onclick={() => showScreen(slot)}>{slot + 1} {cards[slot] === 'bwtwo' ? '◐' : '🎨'}</button
+			>
+		{/each}
+		<label title="One screen at a time, the next brought in as the pointer goes off an edge; or side by side"
+			><input type="checkbox" checked={oneAtATime} onchange={(e) => setOne(e.currentTarget.checked)} /> one at a time</label
+		>
+	</span>
+{/snippet}
+
 {#snippet barLock()}{@render lockButton()}{/snippet}
 {#snippet barFull()}{@render fullButton()}{/snippet}
 {#snippet barWindow()}{@render windowButton()}{/snippet}
@@ -1781,7 +1835,7 @@
 	<!-- The screens above the toolbar, side by side like the Sun's desktop: one target for pointer lock, so the pointer goes from screen to screen. -->
 	<div class="screens" role="presentation" bind:this={row} onmousedown={rowDown} onmouseup={(e) => rowLocked() && up(e)} onmousemove={rowMove} oncontextmenu={(e) => e.preventDefault()}>
 		{#each cards as _kind, slot (slot)}
-			{#if where[slot] === 'stage'}
+			{#if one ? slot === shownSlot : where[slot] === 'stage'}
 				{#if wins[slot]}
 					<div class="stage away">{@render screenElsewhere(slot)}</div>
 				{:else}
@@ -2179,5 +2233,13 @@
 		margin: 0.3rem 0;
 		opacity: 0.85;
 		font-family: system-ui, sans-serif;
+	}
+	.screens-pick {
+		display: inline-flex;
+		gap: 0.2rem;
+		align-items: center;
+	}
+	.screens-pick button.on {
+		outline: 2px solid currentColor;
 	}
 </style>
