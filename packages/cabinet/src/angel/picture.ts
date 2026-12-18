@@ -8,6 +8,12 @@ import type { Picture } from "./png.js";
  */
 
 export type Point = [x: number, y: number];
+
+/**
+ * A screen with pixels to look at. Before a machine draws its first frame, what it hands over may
+ * have none (no data, no width); nothing is found on such a screen and nothing matches it.
+ */
+export const hasPixels = (p: Picture | null | undefined): p is Picture => !!p?.data && p.width > 0 && p.height > 0;
 export type Rect = [x: number, y: number, w: number, h: number];
 
 /** A template placed on the screen, with how far a color may be from its own and still match. */
@@ -23,7 +29,7 @@ export interface Placed {
  */
 export function mismatch(screen: Picture, look: Placed, give = 1): number {
 	const { image, at } = look;
-	if (!image || !at) return 1;
+	if (!image || !at || !hasPixels(screen)) return 1;
 	const near = look.channel ?? 0;
 	const [x0, y0] = at;
 	if (x0 < 0 || y0 < 0 || x0 + image.width > screen.width || y0 + image.height > screen.height) return 1;
@@ -53,6 +59,7 @@ export function mismatch(screen: Picture, look: Placed, give = 1): number {
 /** FNV-1a of a rectangle's red, green and blue, as 8 hex digits: what a check compares. */
 export function rectHash(p: Picture, [x0, y0, w, h]: Rect): string {
 	let hash = 0x811c9dc5;
+	if (!hasPixels(p)) return "";
 	for (let y = y0; y < y0 + h; y++)
 		for (let x = x0; x < x0 + w; x++) {
 			const o = (y * p.width + x) * 4;
@@ -104,6 +111,7 @@ function prepare(image: Picture): Prepared {
  * first wrong pixel; with a tolerance or a channel `mismatch` judges each place.
  */
 export function findPicture(screen: Picture, image: Picture, rect: Rect | null, tolerance = 0, channel = 0): Point | null {
+	if (!hasPixels(screen)) return null;
 	const [rx, ry, rw, rh] = rect ?? [0, 0, screen.width, screen.height];
 	const { x: px, y: py, rgb } = prepare(image);
 	if (!rgb.length) return null;

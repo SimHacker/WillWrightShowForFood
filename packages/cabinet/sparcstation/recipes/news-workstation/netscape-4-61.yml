@@ -1,0 +1,19 @@
+recipe: netscape-4-61
+about: >
+  Netscape Navigator 4.61, 1999, the last Navigator for SunOS 4, at the machine's own web site (http://tumtum/). Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
+  until the screen settles, with no picture to wait for yet.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; netscape &
+  - mark: started
+  - wait: 300
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - home
+  - shot: netscape-4-61
+  - save: netscape-4-61

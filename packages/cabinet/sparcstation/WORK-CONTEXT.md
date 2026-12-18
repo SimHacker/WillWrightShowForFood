@@ -278,15 +278,3 @@ The Machine Room is served from hyperties.org, the `apps/ties` SvelteKit app, on
   commit and a site deploy (`sparc-snap.mjs publish ... --deploy` does both).
 - **Locally**, `npm run dev` in `apps/ties` serves the same `/packs/sparc/` paths from
   `SPARC_WORK`.
-
-## Docs that lag the work
-
-Found while writing this; worth fixing when next in those files:
-
-- [NEWS-HACKERS.md](NEWS-HACKERS.md), "On the network", says the router answers ping and nothing
-  else. Titan now has a TCP stack at `192.168.60.1` with rsh, HTTP, TFTP and SimCity's calls on
-  7777 ([../VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md), "Titan on the network").
-- [README.md](README.md)'s opening paragraph lists "the upload" as not yet done; its own
-  "Serving" section describes `sparc-packs-upload.sh`.
-- [../SPARCSTATION.md](../SPARCSTATION.md)'s status paragraph speaks of the SPARCstation 1 and
-  SunOS 4.1.3; the NeWS workstation everyone runs is an SS2 on SunOS 4.1.4.

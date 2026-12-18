@@ -1,0 +1,19 @@
+recipe: virtuoso
+about: >
+  Altsys Virtuoso 1.0, a PostScript drawing program for NeWS, started on the desktop. Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
+  until the screen settles, with no picture to wait for yet.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; virtuoso &
+  - mark: started
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - home
+  - shot: virtuoso
+  - save: virtuoso

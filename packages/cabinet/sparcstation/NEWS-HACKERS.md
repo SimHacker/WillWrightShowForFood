@@ -442,8 +442,9 @@ Fixes and additions for OpenWindows 3, each in [UPCYCLING.md](UPCYCLING.md):
 
 ## On the network
 
-The emulated LANCE reaches the cabinet's router, `192.168.60.1`, which answers ping and nothing
-else yet; the design is [VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md). Once it carries TCP, NeWS's own socket files work as they did: `(%socketcPORT.HOST) (r) file`
+The emulated LANCE reaches the cabinet's router, `192.168.60.1`, which is Titan: a TCP stack
+that answers rsh, HTTP, TFTP and SimCity's calls on port 7777 ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md),
+"Titan on the network"). NeWS's own socket files work over it as they did: `(%socketcPORT.HOST) (r) file`
 connects from the server, and `(%socketlPORT)` listens. X11 programs reach other players'
 screens, as SimCity's Add Player... does (SimCityNet, [SIMCITYNET.md](../SIMCITYNET.md)).
 

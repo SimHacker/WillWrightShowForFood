@@ -1,0 +1,19 @@
+recipe: framemaker
+about: >
+  FrameMaker 2.1.1 for OPEN LOOK, the NeWS version, with its Demo.doc open: copied to /tmp first, since the one in docs is read-only. Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
+  until the screen settles, with no picture to wait for yet.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; cp /home/framemaker/docs/Demo.doc /tmp; maker /tmp/Demo.doc &
+  - mark: started
+  - wait: 300
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - home
+  - shot: framemaker
+  - save: framemaker

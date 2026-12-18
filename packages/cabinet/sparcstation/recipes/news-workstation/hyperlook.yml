@@ -1,0 +1,24 @@
+recipe: hyperlook
+about: >
+  HyperLook 1.5 on the NeWS workstation's desktop, at its own window and status window, once
+  Done on its licence window: the first half of simcity-hyperlook, saved where it stops.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; hyperlook &
+  - mark: hyperlook
+  - wait: { see: see/hyperlook-licence-done.png, screen: 2, within: 600 }
+    note: the licence window's Done button
+  - wait: { stable: 3, screen: 2 }
+  - home  # HyperLook moves the cursor when its window opens, so the recipe's idea of it is stale
+  - point: found
+  - click: left
+  - wait: { stable: 3, screen: 2 }
+  - home
+  - shot: hyperlook
+  - save: hyperlook

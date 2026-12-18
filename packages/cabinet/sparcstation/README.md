@@ -13,8 +13,8 @@ In progress. Built: the downloads with their sha1s, a MAME build with fixes to t
 controller and the cgthree's color map, and the serial console driven over a socket. SunOS 4.1.3
 is installed on the disk and boots multi-user, and OpenWindows 3 runs on a bwtwo and, in color,
 on a cgthree. SimCity's HyperLook Edition runs on it in demo mode. Solaris 2.1 is installed on a
-second disk, boots multi-user, and runs OpenWindows 3.1 on the cgthree. Not yet: OpenWindows on the TurboGX, a script for the SunOS install, the
-upload.
+second disk, boots multi-user, and runs OpenWindows 3.1 on the cgthree. Not yet: OpenWindows on the TurboGX, a script for the SunOS install. The
+upload is `sparc-packs-upload.sh` (Serving, below).
 
 ## Downloads
 

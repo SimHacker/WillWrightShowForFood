@@ -5,7 +5,9 @@ SunOS 4.1.3 with OpenWindows 3 and its X11/NeWS server, and Solaris 2.2 with Ope
 The first build is a hand-written interpreter tuned for V8. The Korz rungs come after it, checked
 against it, as for the PDP-7, the Apple ][ and the KA10.
 
-Status: the SPARCstation 1 runs in Node, from its boot PROM to SunOS 4.1.3 and Solaris 2.1
+Status: the SPARCstation 1 and 2 run in Node and in the page. The one most people use is the NeWS
+workstation, a SPARCstation 2 with 64 MB on SunOS 4.1.4 (sparcstation/NEWS-WORKBENCH.md). Below,
+how it got here: the SPARCstation 1 from its boot PROM to SunOS 4.1.3 and Solaris 2.1
 multi-user, on the serial console or on a bwtwo or cgthree with a Type 5 keyboard and a
 mouse, and OpenWindows runs on both: 3 on SunOS 4.1.3 in monochrome and color, 3.1 on
 Solaris 2.1 in color. The same machine runs in a page of the dev server and on the live site,

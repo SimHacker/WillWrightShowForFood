@@ -1,0 +1,19 @@
+recipe: mosaic
+about: >
+  NCSA Mosaic 2.7b4 for X11 and Motif, at the machine's own web site (http://tumtum/). Under OpenWindows 3 and the Open Window Manager, started from the shell jet; waited for
+  until the screen settles, with no picture to wait for yet.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; mosaic &
+  - mark: started
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - home
+  - shot: mosaic
+  - save: mosaic

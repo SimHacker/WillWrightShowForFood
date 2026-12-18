@@ -137,3 +137,12 @@ test("Scott Adams's games name their own About and go every way", async () => {
 function zorks(a: Awaited<ReturnType<typeof textAngel>>) {
 	return (a.spec.games ?? []).filter((g) => g.id.startsWith("zork"));
 }
+
+test("a screen with no pixels yet matches nothing and is hashed as nothing", async () => {
+	const { mismatch, findPicture, rectHash } = await import("./picture.js");
+	const image = { width: 1, height: 1, data: new Uint8ClampedArray([255, 255, 255, 255]) };
+	const empty = {} as unknown as Parameters<typeof mismatch>[0];
+	assert.equal(mismatch(empty, { image, at: [0, 0] }), 1);
+	assert.equal(findPicture(empty, image, null), null);
+	assert.equal(rectHash(empty, [0, 0, 2, 2]), "");
+});
