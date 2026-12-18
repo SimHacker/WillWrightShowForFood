@@ -192,6 +192,16 @@ headings, comment banners, labels that are called from elsewhere, the runs of co
 person then names the segments, joins and splits them, and the result is kept as data beside
 the listing.
 
+**Built, a first version on the PDP-7 itself.** A second PDP-7 runs SYMELEC's house demo out of
+sight; the telemeter (device 53) reports what it executes; and Forth on the watching PDP-7 draws
+SYMELEC's core as a palace of labelled rooms on its own 340, a point at each instruction as it
+runs, from a ring of the last 256. The busiest code is struck on every pass and glows. The
+page's Phosphor screen lets the glow fade in real time, so slowing the machine shows the 340's
+beam drawing the palace a stroke at a time. It is on the menu as "Watching PIXIE": tests in
+[telemeter.test.ts](src/telemeter.test.ts), the Forth in [watch.fs](tapes/pdp7forth/watch.fs),
+and the next step, reading the watched core straight out of the watcher's own memory banks, in
+[CORE-LINKS.md](CORE-LINKS.md), "Spying".
+
 ## Other arrangements of the same paper
 
 One strip gives the true length but is too tall to read while it is all in view. The same pages,

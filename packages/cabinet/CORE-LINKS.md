@@ -103,6 +103,56 @@ The far end of a link doesn't have to be a CPU:
 - **Other emulators**, through microM8's module or debug WebSocket ([MICROM8.md](MICROM8.md)), and
   real machines through a FujiNet-style bridge.
 
+## Spying: one machine's memory in another's banks
+
+The first use with a picture: one PDP-7 watching another run
+([LISTING-WALK.md](LISTING-WALK.md), "The light and the heat"). Built today, the watcher learns
+what the watched machine *did* from a device, the telemeter on code 53
+([telemeter.ts](src/plugins/telemeter.ts), [watch.fs](tapes/pdp7forth/watch.fs)): a queue of
+sampled instruction addresses, already turned into a room and an offset by the source map, which
+Forth plots on its 340 as a palace of the watched core. Core links add what the watched machine
+*is*, with no device at all: its memory appears in the watcher's own address space, and the
+watcher reads it with ordinary instructions.
+
+A PDP-7 with the Type 148 extension has four 8K banks
+([FORTH-HIGH-MEMORY.md](FORTH-HIGH-MEMORY.md)); Forth and its display list stay in bank 0, and
+`X@` reads any other. So the watcher's banks 1 to 3 are planes, each a link:
+
+| Watcher's bank | Linked to | Codec |
+|---|---|---|
+| 1 | the watched PDP-7's bank 0, its core, read only | none: 18 bits to 18 bits |
+| 2 | the watched machine's state as a typed block: PC, AC, MQ, link, the interrupt flags, each device's registers and flags, the 340's position and mode | structure |
+| 3 | planes made on the host side: each address's execution count (the heat), when it last ran, when it was last written; and the source map, address to room and cell | structure |
+
+A watcher's loop is then plain Forth: for each address in a room, `X@` its count and its last
+run from bank 3, its word from bank 1, and draw the cell lit by how hot and how recent. Changing
+a word in bank 1 changes the watched machine, if the link is made writable; that is the
+debugger, from the inside. The telemeter is still the way to know the order things ran in, which
+a snapshot of state cannot give.
+
+**A PDP-10 in a PDP-7's banks.** A PDP-10 word is 36 bits, two 18-bit halves, which is what the
+PDP-10 itself calls left and right. Linked into a PDP-7 it takes two banks: the left halves of
+an 8K stretch of PDP-10 memory in one, the right halves in the other, the same address in each.
+A PDP-7 then reads a PDP-10's instruction as two words, the opcode, AC and indirect bits on the
+left and the address on the right, and a palace of an ITS job is drawn the same way as one of
+SYMELEC. Which 8K of the PDP-10's 256K words the link shows is the link's base, which the
+watcher can move by a write to its control word, the way a pager moves a window.
+
+This is the direction ITS went at MIT-AI, where the PDP-10 mapped the memory of the PDP-11s
+around it into its own address space through the Rubin 10/11 interface ([MAPPING.md](MAPPING.md))
+and programs on the 10 read and wrote the 11s' core as their own. Here the small machine maps
+the big one, and any machine in the room can be the one looking.
+
+What it needs, in order:
+
+1. Links from one cabinet's core into a bank of another's, read only, through the backplane's
+   `MemoryPort` ([MAPPING.md](MAPPING.md)).
+2. The state block and the host-made planes (heat, last run, last write, the source map) as
+   typed blocks.
+3. A version of watch.fs that draws from the banks, with the telemeter's queue for the trail.
+4. Writable links, with the watched machine stopped or at a safe point.
+5. The 36-bit split codec, and a PDP-7 watching an ITS job on the PDP-10.
+
 ## Order of work
 
 1. `CoreLink` over `MemoryPort`, shared mode, same width, between two PDP-7s; a debugger view of

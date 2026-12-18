@@ -625,6 +625,87 @@
 		ctx.globalAlpha = 1;
 	}
 
+	// The phosphor screen: the glass keeps what the beam put on it and lets it go in real time,
+	// whatever speed the machine runs at. Each stroke is added to the glow as the 340 draws it, the
+	// glow fades by a fixed fraction a second and spreads a little into its neighbours, and the
+	// beam's latest spot is drawn on top in the blue-white of P7's fast flash. At full speed the 340
+	// passes over a picture hundreds of times a second and it holds steady; slowed down, the beam
+	// can be seen drawing it a stroke at a time, and the strokes behind it fading.
+	const GLOW = { persistence: 0.35, spread: 0.6, strokes: 200_000 };
+	let fresh = [];
+	let glowCanvas = null;
+	let glowScratch = null;
+	let glowAt = 0;
+	function collectStroke(s) {
+		if (screenMode !== 'phosphor' || !s.intensify) return;
+		if (fresh.length < GLOW.strokes) fresh.push(s);
+		else fresh[fresh.length - 1] = s;
+	}
+	function glowBuffers() {
+		if (glowCanvas) return true;
+		if (typeof OffscreenCanvas === 'undefined') return false;
+		glowCanvas = new OffscreenCanvas(1024, 1024);
+		glowScratch = new OffscreenCanvas(1024, 1024);
+		return true;
+	}
+	function drawGlow(ctx) {
+		if (!glowBuffers()) return;
+		const g = glowCanvas.getContext('2d');
+		const now = performance.now();
+		const dt = glowAt ? Math.min(0.5, (now - glowAt) / 1000) : 0;
+		glowAt = now;
+		// Fade, and spread by a fraction of a pixel, through the scratch buffer.
+		const keep = Math.exp(-dt / GLOW.persistence);
+		const sc = glowScratch.getContext('2d');
+		sc.globalCompositeOperation = 'copy';
+		sc.filter = dt > 0 && GLOW.spread > 0 ? `blur(${GLOW.spread * Math.min(1, dt * 30)}px)` : 'none';
+		sc.drawImage(glowCanvas, 0, 0);
+		sc.filter = 'none';
+		g.globalCompositeOperation = 'copy';
+		g.globalAlpha = keep;
+		g.drawImage(glowScratch, 0, 0);
+		g.globalAlpha = 1;
+		// The strokes drawn since the last frame, each once however often the 340 passed over it.
+		// Lighten: a stroke brings the glass up to its own brightness, never past the phosphor's green.
+		g.globalCompositeOperation = 'lighten';
+		const seen = integrate([{ segments: fresh }]);
+		const passes = Math.max(1, ...[...seen.values()].map((v) => v.n));
+		g.strokeStyle = '#9fe8a0';
+		g.fillStyle = '#9fe8a0';
+		g.lineCap = 'round';
+		for (const { s, n } of seen.values()) {
+			const a = phosphor(s.intensity, Math.min(1, (n / passes) * 2));
+			const y0 = 1023 - s.y0;
+			if (s.x0 === s.x1 && s.y0 === s.y1) {
+				g.globalAlpha = Math.min(1, a * 1.6);
+				const d = Math.max(2, s.scale || 1);
+				g.fillRect(s.x0 - d / 2, y0 - d / 2, d, d);
+			} else {
+				g.globalAlpha = a;
+				g.lineWidth = 0.9 + 0.9 * (Math.min(Math.max(s.intensity ?? 7, 0), 7) / 7);
+				g.beginPath();
+				g.moveTo(s.x0, y0);
+				g.lineTo(s.x1, 1023 - s.y1);
+				g.stroke();
+			}
+		}
+		g.globalAlpha = 1;
+		g.globalCompositeOperation = 'source-over';
+		ctx.drawImage(glowCanvas, 0, 0);
+		// The beam's spot, slowed enough to be seen: where the last stroke ended.
+		const last = fresh.at(-1);
+		if (last && speed < 1) {
+			ctx.save();
+			ctx.globalCompositeOperation = 'lighter';
+			ctx.fillStyle = 'rgba(200, 220, 255, 0.9)';
+			ctx.beginPath();
+			ctx.arc(last.x1, 1023 - last.y1, 3, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.restore();
+		}
+		fresh = [];
+	}
+
 	function drawFrame() {
 		if (tty && ttyWaiting !== tty.waiting) ttyWaiting = tty.waiting;
 		const canvas = canvasEl;
@@ -641,7 +722,8 @@
 		const edited = editOn || steadyScreen ? editPicture() : null;
 		const frames = steadyScreen ? [{ segments: edited }] : batch.length ? batch : [{ segments: t340.lastFrame?.segments ?? t340.segments }];
 		const seen = integrate(frames);
-		drawSegments(ctx, seen, frames.length);
+		if (screenMode === 'phosphor' && !editOn) drawGlow(ctx);
+		else drawSegments(ctx, seen, frames.length);
 		batch = [];
 		const showPen = !editOn && ((player && !demoHeld) || pressedId !== null);
 		if (showPen) sensePen(seen, frames.length);
@@ -690,6 +772,8 @@
 	const steadyScreen = $derived(screenMode === 'steady' || (screenMode === 'auto' && (paused || traceMs > 0 || speed < 1)));
 	function setScreenMode(m) {
 		screenMode = m;
+		fresh = [];
+		glowCanvas?.getContext('2d').clearRect(0, 0, 1024, 1024);
 		store(SCREEN_KEY, m);
 	}
 
@@ -2926,7 +3010,8 @@
 			fetch: (/** @type {number} */ a) => cpu.read(a),
 			store: (/** @type {number} */ a, /** @type {number} */ w) => cpu.write(a, w),
 			pens: [pen],
-			onFrame: collectFrame
+			onFrame: collectFrame,
+			onSegment: collectStroke
 		};
 		t340 =
 			cpuLevel === 'pdp7'
@@ -3660,7 +3745,7 @@
 					onclick={() => ((toolMenuOpen = false), setTool('edit'))}><span class="tool-arrow" aria-hidden="true">↖</span> Edit 340 instructions</button
 				>
 				<span class="tool-head">Display</span>
-				{#each [['auto', 'Auto: steady below 1× or stopped'], ['steady', "Steady: core as it is now, every frame"], ['machine', "Machine: the 340's own refreshes, flicker and all"]] as [m, label] (m)}
+				{#each [['auto', 'Auto: steady below 1× or stopped'], ['steady', "Steady: core as it is now, every frame"], ['machine', "Machine: the 340's own refreshes, flicker and all"], ['phosphor', 'Phosphor: glows where the beam draws and fades in real time; slow the speed to watch the beam']] as [m, label] (m)}
 					<button
 						type="button"
 						role="menuitemradio"

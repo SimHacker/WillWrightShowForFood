@@ -103,6 +103,8 @@ export { TinyTitan, EchoPort, BlockletHost } from "./plugins/tiny-titan.js";
 export type { TitanPort, TinyTitanOpts } from "./plugins/tiny-titan.js";
 export { TitanFiles, FILES_DEVICE, FILE_OP, FILE_ERR, MemoryMount, ProcMount, StorageMount, textWords, wordsText, wordsToBytes, bytesToWords, gzip, gunzip } from "./plugins/titan-files.js";
 export type { FileMount, ByteStore, CoreAccess, TitanFilesOpts } from "./plugins/titan-files.js";
+export { Telemeter, palace, roomTable, name342, placeOf, watch, sampleRoom, sampleOffset, SAMPLE_WRITE, WATCH_PITCH, WATCH_COLS } from "./plugins/telemeter.js";
+export type { Room, PalaceOpts, TelemeterOpts, Watchable } from "./plugins/telemeter.js";
 export { UltimateMachine, UM_MAX, UM_TICK, UM_PHASE, UM_PHASES, UM_DEFAULT_TIMING } from "./plugins/ultimate.js";
 export type { UltimateOpts, UltimatePhase, UltimatePose, UltimateTiming } from "./plugins/ultimate.js";
 export { ONE as HAND_ONE, FINGERS, FINGER_CHAINS, JOINT_MAX, HAND_CHAINS, bends, flexes, headingOf, syntheticHand, GESTURES, wavingHand } from "./plugins/hand.js";

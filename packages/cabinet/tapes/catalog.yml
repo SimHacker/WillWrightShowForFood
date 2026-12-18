@@ -189,6 +189,19 @@ entries:
         - type: "ULTIMATE-HAND\r"
         - run: 8
     was: [ultimate-hand]
+  - id: watch
+    title: PDP-7 Watching PIXIE
+    path: devices/watching-pixie
+    order: 5
+    description: "One PDP-7 watching another: a second PDP-7 runs PIXIE's house demo, and Forth on this one draws a map of its core on the 340, lighting each instruction as it runs, so the busiest code glows. Device 53, the telemeter."
+    tags: { year: 2026, language: forth, system: forth }
+    runs: { program: watch }
+    shot:
+      from: 340
+      refresh: 1200000
+      steps:
+        - run: 8
+    was: [watch]
   - id: unix
     title: PDP-7 UNIX
     path: systems/pdp-7-unix

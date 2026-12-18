@@ -45,7 +45,18 @@ import {
 	HAND_CHAINS,
 	HAND_REG,
 	UM_DEFAULT_TIMING,
-	spokenNumbers
+	spokenNumbers,
+	Cabinet,
+	Pdp7,
+	Type340,
+	LightPen,
+	Teletype,
+	Clock,
+	TinyTitan,
+	DemoPlayer,
+	Telemeter,
+	palace,
+	watch
 } from '@wwsff/cabinet';
 import { loadSymelec } from './symelec-boot.js';
 import { createHandController } from './hand-controller.js';
@@ -219,6 +230,7 @@ const FORTH_EXTRAS = {
 	'datahand.fs': () => import('../../../../packages/cabinet/tapes/pdp7forth/datahand.fs?raw'),
 	'ultimate-hand.fs': () => import('../../../../packages/cabinet/tapes/pdp7forth/ultimate-hand.fs?raw'),
 	'turing.fs': () => import('../../../../packages/cabinet/tapes/pdp7forth/turing.fs?raw'),
+	'watch.fs': () => import('../../../../packages/cabinet/tapes/pdp7forth/watch.fs?raw'),
 	'pcomp-tm.fs': () => import('../../../../packages/cabinet/tapes/pdp7forth/pcomp-tm.fs?raw')
 };
 
@@ -569,6 +581,45 @@ export const PROGRAMS = [
 		demoTitle: 'Reboot, list the machines, step and run BUSY2, run the UTM, let BCOUNT run free',
 		// A transition every three cycles when it runs free; Forth draws a frame every 100,000 or so.
 		peripherals: ({ cpu }) => [new TuringDevice({ fetch: (a) => cpu.read(a), store: (a, w) => cpu.write(a, w), rate: 1 / 3 })]
+	}),
+	forthProgram({
+		id: 'watch',
+		label: 'Watching PIXIE (2026)',
+		kernelFile: 'kernel-names-full.s',
+		extras: ['code.fs', 'watch.fs'],
+		pixie: false,
+		title: "One PDP-7 watching another: a second PDP-7 runs PIXIE's house demo out of sight, and Forth on this one draws a map of its core and a point wherever it executes, so the code that runs most glows brightest.",
+		help: {
+			text: 'WATCH is already running: the cabinet types it for you at boot. Each box is a stretch of the watched machine\'s core, named for its first label; each point is an instruction it has just run. Try the Phosphor screen and slow the speed to watch the beam draw. Any key stops it; then 4 RATE WATCH runs the watched machine at 1/16 speed, 64 RATE in step, 0 RATE holds it, n EVERY tells of one instruction in n, WRITES adds writes to core, and 1000 HITS . says how often address 1000 has run.',
+			links: [
+				{ label: 'watch.fs', href: `${CABINET}/tapes/pdp7forth/watch.fs` },
+				{ label: 'the telemeter', href: `${CABINET}/src/plugins/telemeter.ts` },
+				{ label: 'the plan', href: `${CABINET}/LISTING-WALK.md#the-light-and-the-heat` }
+			]
+		},
+		typeAhead: 'WATCH\n',
+		listen: 'dp rp sp',
+		demoTitle: 'Reboot and type WATCH',
+		// The watched machine: SYMELEC with the house demo playing, a cabinet of its own, run by the
+		// telemeter at a rate the watcher sets. When the demo ends the program runs on idle.
+		peripherals: () => {
+			const cpu = new Pdp7({ coreWords: 8192 });
+			loadSymelec(cpu, ['core8k', 'bigpic']);
+			const pen = new LightPen({ aperture: 12, name: 'demo', enabled: false });
+			const t340 = new Type340({ fetch: (a) => cpu.read(a), store: (a, w) => cpu.write(a, w), pens: [pen] });
+			const box = new Cabinet({ cpu, devices: [t340, new Teletype({ printCycles: 200 }), new Clock({ cpu }), new TinyTitan()] });
+			t340.clock = () => box.cycles;
+			cpu.pc = 0o22;
+			let player = null;
+			const advance = (n) => {
+				if (!player && box.cycles > 3_000_000) player = new DemoPlayer(houseDemo({ cpu, pen }));
+				if (player && !player.done) player.advance((k) => box.run(k), n);
+				else box.run(n);
+			};
+			const tele = new Telemeter({ rooms: palace(parseSymbolTsv(symelecSymbols), { words: 8192 }), words: 8192, advance });
+			watch(cpu, tele);
+			return [tele];
+		}
 	}),
 	forthProgram({
 		id: 'ultimate',
