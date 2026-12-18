@@ -1,0 +1,27 @@
+recipe: garnet
+about: >
+  Garnet 3.0, Brad Myers's user interface toolkit from Carnegie Mellon (1987-1994), on CMU
+  Common Lisp 18a, with its demos controller open: one window with a button for each demo.
+  garnet.core has all of Garnet loaded (make-garnet.sh); /usr/local/bin/garnet starts it in the
+  top jet term and reconnects it to the X server, and (demos) opens the controller. Under
+  OpenWindows 3 and the Open Window Manager.
+include: [lib.yml]
+from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+steps:
+  - openwin
+  - desktop-up
+  - mark: desktop
+  - click: [150, 30]
+    note: into the top jet term, so it takes the keys
+  - shell: xset m 1 1; clear; garnet
+  - mark: started
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+    note: the Lisp prompt, after (hello) lists what to type
+  - type: "(demos)\r"
+  - mark: demos
+  - wait: 120
+  - wait: { stable: 5, screen: 2, within: 600 }
+  - home
+  - shot: garnet
+  - save: garnet
