@@ -80,6 +80,44 @@ away light up is the link from the gesture to the source that
 [PORTRAIT.md](PORTRAIT.md), "From pen contact to executing source", follows one event at a time;
 this view shows all of them at once.
 
+## Segments: the unit every arrangement is made of
+
+A routine rarely starts at the top of a page or ends at the bottom. Cutting the listing at the
+program's joints cuts most pages into a top, a bottom, or a middle that belong to different
+pieces of code. So the unit is not the page but the **segment**:
+
+```yaml
+segment:
+  id: pen-tracking
+  title: Pen tracking
+  about: Follows the cross under the light pen, one increment a frame.
+  clips:                 # in order, top to bottom
+    - { page: 41, y0: 612, y1: 1980 }    # the bottom of one page
+    - { page: 42 }                       # a whole page
+    - { page: 43, y0: 0,   y1: 744 }     # the top of the next
+```
+
+A segment is a series of pages, each with the rectangle of it that belongs. Drawn, the clips
+are stacked one under the next with the page furniture between them left out, and that one tall
+piece of paper is what a person sees and what is placed in the world. Every line of the listing
+is in exactly one segment, so each line of code appears once, among the code it belongs with.
+
+The clip edges come from the source map, which already has each line's rectangle on its page: a
+segment is a first and a last line, and its clips are the union of the line rectangles between
+them, page by page. The same map run the other way takes an address to its segment and to the
+place within it, which is all the spot, the heat and the camera need. They work the same on a
+segment as on the strip.
+
+What goes in is the multi-page scan and the line-by-line source map. What comes out is the
+segments, each a piece of paper of its own size, laid out on a flat map. That is the memory
+palace in 2D, and it needs no 3D model of anything. A check comes with it: the segments' lines,
+taken together, are the listing's lines, none missing and none twice.
+
+Deciding where the cuts go is the work. A first pass takes them from the listing itself: page
+headings, comment banners, labels that are called from elsewhere, the runs of constants. A
+person then names the segments, joins and splits them, and the result is kept as data beside
+the listing.
+
 ## Other arrangements of the same paper
 
 One strip gives the true length but is too tall to read while it is all in view. The same pages,
@@ -103,6 +141,11 @@ The arrangements are views a person switches between, with the paper moving from
 next so nothing is lost track of: the strip folds into the grid, the grid's sheets walk to their
 rooms.
 
+The segments also fold back the other way. In page order, their clips are the listing again, so
+the paper the printer prints on is the same paper. When the 3D printer exists, a page comes out
+of it, is cut along its segment edges, and each piece flies to its place in the world and joins
+the piece before it. Printing the listing builds the palace.
+
 ## Other programs
 
 Nothing here is particular to PIXIE. Any program with a source map gets the walk: DEC's light
@@ -114,9 +157,11 @@ their sizes directly.
 
 1. The heat map and the spot on the existing flat listing view: per-line counts in the run loop,
    beside the per-bit counts the lamps need. No 3D. This is useful on its own.
-2. The grid of scanned pages in 2D, all in view, with the spot, the heat and zoom to a page.
-3. The strip in 3D, with a corridor and a building to measure it against, and a free camera.
-4. The camera that follows the counter: close, cluster, and travel.
-5. Recorded input beside the strip, on one clock, with scrubbing.
-6. The sections cut at the program's joints, then the memory palace.
-7. The printer, printing and folding.
+2. Segments: the data, the first cut from the listing, the check that every line is in one
+   segment once, and a segment drawn as its clips stacked.
+3. The 2D map: the grid of whole pages, and the segments laid out as the memory palace, each
+   with the spot, the heat, and zoom down to a readable line.
+4. The camera that follows the counter over the map: close, cluster, and travel.
+5. Recorded input beside the map, on one clock, with scrubbing.
+6. The strip in 3D, with a corridor and a building to measure it against.
+7. The printer, printing and folding, and the pages cut and flown to their places.
