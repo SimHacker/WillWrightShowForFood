@@ -273,6 +273,9 @@ instructions in core, the disassembly and the scanned lineprinter
 listing; then the program's response on the display and the operator's
 next move. Every view reads the same event history.
 
+The whole listing as a thing with a size, printed, unfolded and walked by the program counter:
+[LISTING-WALK.md](LISTING-WALK.md).
+
 ### Touchscreens: the finger is part of the interface
 
 From the user's viewpoint a fingertip hides the target; a side view
