@@ -72,6 +72,39 @@ down to the instruction executing under it. The upper layers are about the docum
 the same for everyone. The lower ones are about one machine at one moment, its memory and its
 devices, which is what a snapshot holds.
 
+## Side links: hypermedia for code
+
+Up and down the layers is one direction. The other is sideways, between documents: from a place
+in one to the place in another that is about the same thing. With both, a program is hypermedia
+from its design, through its source, to the memory it is executing in.
+
+For PIXIE the documents beside the listing are in
+[Heinz's sources](../../characters/heinz-lemke/sources/): his
+[thesis](../../characters/heinz-lemke/sources/phd-thesis-1972/), whose Appendix 4 is the user
+manual; the 1969 paper; his 1967 system analysis; his handwritten notes; Wiseman's notes on the
+radial menus; the two films; and his letters this year answering questions about the code. Each
+of these goes through the same stack, as far as it needs. A link then joins places:
+
+- the pen tracking routine in the listing ↔ the thesis's account of tracking ↔ the passage in
+  the film where the cross follows the pen;
+- a light button's handler ↔ its entry in the user manual ↔ the drawing of the menu in the notes;
+- the block transfer code ↔ the planning document for the Titan link;
+- a pencilled correction ↔ the letter in which Heinz said what it was for;
+- a figure in the thesis ↔ the ring structure in core that is the thing drawn.
+
+A link is data: two places, each a document, a layer and a range, with what the relation is
+(describes, specifies, corrects, shows, cites) and who made it. Because places are kept by line
+and not by pixel, a link made on the scan holds on the clean listing, on the piece in the
+palace, and on the running machine. As HyperTIES links do, each says where it leads before it is
+followed, and the other end opens beside what is being read, not in place of it. On the listing,
+a line with links has a mark in the margin; in the palace, a piece's documents stand beside it.
+
+The links run from a film too, by time: a moment in the 1969 film, the recorded session that
+reproduces it, and the code that ran during it.
+
+The same for any program with documents about it: The Sims' design documents beside its code,
+a manual beside the firmware it describes, a paper beside the program it reports.
+
 ## Documents to do first
 
 - **The PIXIE listing,** as [LISTING-WALK.md](LISTING-WALK.md) says. Heinz's pencilled
@@ -101,3 +134,5 @@ devices, which is what a snapshot holds.
 4. Marks: outlining and transcribing, on Heinz's pencil corrections first.
 5. Attribution, on Draft 3 of the Sims design document; then the handwritten Draft 5.
 6. Notes attached to lines; then the layers above, with [LISTING-WALK.md](LISTING-WALK.md).
+7. Side links: the data, the margin marks, and the first set by hand, the listing to the thesis
+   and the user manual.

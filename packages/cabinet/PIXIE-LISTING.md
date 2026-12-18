@@ -79,6 +79,11 @@ a library of its own, is off to one side. People remember where things are in a 
 than where they are in a text. After a while in this one, a person knows where pen tracking
 lives, and recognises it when the machine goes there.
 
+**With what was written about it.** Lines of the listing link to the places that describe
+them: the thesis and its user manual, the 1969 paper, Heinz's notebooks and handwritten notes,
+the films, his letters. A reader goes from a routine to the page that explains it and back,
+and from there down to the memory it is running in ([PAPER-STACK.md](PAPER-STACK.md)).
+
 ## Watching it run
 
 On any of those views, with the machine running:
