@@ -643,7 +643,9 @@
 	$effect(() => () => shelf.dispose());
 	/** Every place this page has, each in its group. A node with a screen in it stays out. */
 	const shelfPlaces = $derived([
-		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide })),
+		// This page's own guide starts out; with none (FrameMaker, Virtuoso, the browsers), the
+		// guide to the Machine Room itself does, so a new visitor's outline is never empty.
+		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide || (!guides.some((o) => o.at === entry.guide) && g.id === 'sparc-guide-room') })),
 		...(simcityPage ? [{ id: 'sparc-simcity', title: "SimCity's console", hint: "SimCity's Tcl, on the connection it dials to Titan", group: 'program' }] : []),
 		{ id: 'sparc-keys', title: 'The Sun keyboard', hint: 'The keys a host keyboard lacks, and the whole keyboard', group: 'input' },
 		{ id: 'sparc-screen', title: 'The screen', hint: 'The pointer, the keyboard, and the screen filling the window', group: 'screens' },
