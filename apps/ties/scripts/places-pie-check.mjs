@@ -16,6 +16,8 @@ const BASE = process.env.BASE ?? 'http://localhost:5199';
 const exe = process.env.CHROME ?? `${homedir()}/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const browser = await chromium.launch({ executablePath: exe, headless: true });
 const page = await browser.newPage({ viewport: { width: 1300, height: 1100 } });
+// Pies tracked by position: the synthetic moves carry no movementX for a locked pie to follow.
+await page.addInitScript(() => localStorage.setItem('pie-pointer-lock', 'off'));
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
 let failed = 0;
 const ok = (what, cond) => {

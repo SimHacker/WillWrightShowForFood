@@ -6,6 +6,7 @@
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { CENTER, fromList, pie } from '@micropolis/pie';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
+	import { lockFor } from './pie-prefs.svelte.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
@@ -83,7 +84,7 @@
 		save();
 	}
 
-	/** Where the row's pie is open, whether by a press (tracked until let go) or a key, and whether from the handle, where a click shows the menu rather than choosing its centre. @type {{ x: number, y: number, pressed: boolean, handle?: boolean } | null} */
+	/** Where the row's pie is open, whether by a press (tracked until let go) or a key, and whether from the handle, where a click shows the menu rather than choosing its centre. @type {{ x: number, y: number, pressed: boolean, handle?: boolean, lock?: boolean } | null} */
 	let rowPieAt = $state(null);
 	/** The row's pie: eight directions that mean the same on every row, filled with what this row can do. */
 	/** What the content publishes, read when the pie opens. @type {FrameItem[]} */
@@ -136,7 +137,7 @@
 		if (e.button !== 2 || e.shiftKey || !t?.closest || t.closest('a, input, select, textarea') || !pieAllowed(e)) return;
 		e.preventDefault();
 		e.stopPropagation();
-		rowPieAt = { x: e.clientX, y: e.clientY, pressed: true };
+		rowPieAt = { x: e.clientX, y: e.clientY, pressed: true, lock: lockFor(e) };
 	}
 
 	/** The Menu key or Shift-F10 on the title: the row's pie, to be picked in. @param {KeyboardEvent} e */
@@ -154,7 +155,7 @@
 		e.preventDefault();
 		e.stopPropagation();
 		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
-		rowPieAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: true, handle: true };
+		rowPieAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: true, handle: true, lock: lockFor(e) };
 	}
 
 	/** Enter or Space on the handle: the view menu, to be picked in. @param {KeyboardEvent} e */
@@ -364,7 +365,7 @@
 </section>
 
 {#if rowPieAt && rowPie}
-	<PieMenu pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} policy={{ showDelay: 150, clickChoosesCenter: !rowPieAt.handle }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
+	<PieMenu pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} lock={!!rowPieAt.lock} policy={{ showDelay: 150, clickChoosesCenter: !rowPieAt.handle }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
 {/if}
 
 {#snippet windowBody()}

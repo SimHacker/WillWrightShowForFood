@@ -2,6 +2,7 @@
 	import { untrack } from 'svelte';
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { pieAllowed } from './places-menu.js';
+	import { lockFor } from './pie-prefs.svelte.js';
 	import { pie } from '@micropolis/pie';
 	/**
 	 * The person's toolbar under a machine's screen (see toolbar.svelte.js): the controls they
@@ -282,7 +283,7 @@
 	 * grip. Moving follows the way the toolbar is laid out: left and right along the row, up and
 	 * down among the panels under it. Down takes a row's control out, back to the outline below;
 	 * up finds its home there; for a panel those are left and right.
-	 * @type {{ id: string, label: string, way: 'row' | 'column', x: number, y: number, pressed: boolean } | null}
+	 * @type {{ id: string, label: string, way: 'row' | 'column', x: number, y: number, pressed: boolean, lock?: boolean } | null}
 	 */
 	let slotPieAt = $state(null);
 	// Made when it opens and kept while it is up (untrack), as the rows' pies are.
@@ -324,7 +325,7 @@
 		if (t?.closest?.('input[type="text"], textarea, canvas')) return;
 		e.preventDefault();
 		e.stopPropagation();
-		slotPieAt = { id: c.id, label: c.label, way, x: e.clientX, y: e.clientY, pressed: true };
+		slotPieAt = { id: c.id, label: c.label, way, x: e.clientX, y: e.clientY, pressed: true, lock: lockFor(e) };
 	}
 
 	/** @param {KeyboardEvent} e @param {{ id: string, label: string }} c @param {'row' | 'column'} way */
@@ -438,7 +439,7 @@
 </div>
 
 {#if slotPieAt && slotPie}
-	<PieMenu pie={slotPie} at={slotPieAt} pressed={slotPieAt.pressed} policy={{ showDelay: 150 }} onchoose={slotChose} oncancel={() => (slotPieAt = null)} />
+	<PieMenu pie={slotPie} at={slotPieAt} pressed={slotPieAt.pressed} lock={!!slotPieAt.lock} policy={{ showDelay: 150 }} onchoose={slotChose} oncancel={() => (slotPieAt = null)} />
 {/if}
 
 <style>

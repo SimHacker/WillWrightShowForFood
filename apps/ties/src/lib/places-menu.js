@@ -5,6 +5,7 @@
  */
 import { fromList, withMore } from '@micropolis/pie';
 import { goTo, inside } from './places.svelte.js';
+import { piePrefs, setPieLock } from './pie-prefs.svelte.js';
 
 /** @typedef {import('@micropolis/pie').Item} Item */
 /** @typedef {import('@micropolis/pie').Pie} Pie */
@@ -43,7 +44,14 @@ export function placesMenu(shelf) {
 	const { direct, groups } = shelf.menu();
 	const whole = [
 		{ label: 'Everything out', about: 'Bring every place of this page out into the outline at once', action: { shelf: 'all' } },
-		{ label: 'Back to the start', about: 'Put away all but what this machine and program start with', action: { shelf: 'reset' } }
+		{ label: 'Back to the start', about: 'Put away all but what this machine and program start with', action: { shelf: 'reset' } },
+		{
+			label: piePrefs.lock ? 'Pies hold the pointer ✓' : 'Pies hold the pointer',
+			about: piePrefs.lock
+				? 'On: a pie opened with the mouse takes the pointer while it is up and gives it back where you pressed. Choose to turn it off'
+				: 'Off: pies follow the pointer where it is. Choose to let a pie take the pointer while it is up, so it can be drawn wherever it fits',
+			action: { pref: 'pie-lock' }
+		}
 	];
 	const hasPage = groups.some((g) => g.id === 'page');
 	const items = [
@@ -62,8 +70,9 @@ export function placesMenu(shelf) {
  * @param {Shelf | undefined} shelf @param {Item | undefined} item
  */
 export function choosePlace(shelf, item) {
-	const act = /** @type {{ goto?: string, shelf?: string } | undefined} */ (item?.action);
+	const act = /** @type {{ goto?: string, shelf?: string, pref?: string } | undefined} */ (item?.action);
 	if (!act || typeof act !== 'object') return false;
+	if (act.pref === 'pie-lock') return setPieLock(!piePrefs.lock), true;
 	if (act.shelf === 'all') return shelf?.bringAll(), true;
 	if (act.shelf === 'reset') return shelf?.reset(), true;
 	if (!act.goto) return false;

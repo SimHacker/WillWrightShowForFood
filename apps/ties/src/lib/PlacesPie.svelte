@@ -20,6 +20,7 @@
 	import { untrack } from 'svelte';
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
+	import { lockFor } from './pie-prefs.svelte.js';
 
 	/** `side`: this one opens on the mouse's side buttons and the background; one per page. @type {{ button?: boolean, side?: boolean, compact?: boolean, shelf?: import('./shelf.svelte.js').Shelf }} */
 	let { button = true, side: onSide = false, compact = false, shelf } = $props();
@@ -28,6 +29,8 @@
 	let at = $state(null);
 	/** Opened by a press, tracked until it is let go; or from the keyboard, to be picked in. */
 	let pressed = $state(true);
+	/** Opened by a mouse press, with the preference on: the pie holds the pointer while it is up. */
+	let lock = $state(false);
 
 	/** Made when it opens and kept while it is up, as the rows' pies are. */
 	const menu = $derived(at ? untrack(() => placesMenu(shelf)) : null);
@@ -43,6 +46,7 @@
 		e.preventDefault();
 		if (e.type === 'mousedown' && !at) {
 			pressed = true;
+			lock = lockFor(e);
 			at = { x: e.clientX, y: e.clientY };
 		}
 	}
@@ -52,6 +56,7 @@
 		e.preventDefault();
 		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
 		pressed = true;
+		lock = lockFor(e);
 		at = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 	}
 
@@ -62,6 +67,7 @@
 		e.stopPropagation();
 		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
 		pressed = false;
+		lock = false;
 		at = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 	}
 
@@ -79,7 +85,7 @@
 {/if}
 
 {#if at && menu}
-	<PieMenu pie={menu} {at} {pressed} policy={{ showDelay: 150 }} onchoose={chose} oncancel={() => (at = null)} />
+	<PieMenu pie={menu} {at} {pressed} {lock} policy={{ showDelay: 150 }} onchoose={chose} oncancel={() => (at = null)} />
 {/if}
 
 <style>

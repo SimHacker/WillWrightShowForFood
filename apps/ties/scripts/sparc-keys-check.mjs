@@ -29,6 +29,8 @@ await context.addInitScript(() => {
 	};
 });
 const page = await context.newPage();
+// Pies tracked by position: the synthetic moves carry no movementX for a locked pie to follow.
+await page.addInitScript(() => localStorage.setItem('pie-pointer-lock', 'off'));
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
 await page.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
 await page.waitForSelector('.sparc .screens .stage canvas');

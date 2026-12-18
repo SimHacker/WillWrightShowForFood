@@ -161,7 +161,13 @@ virtual cursor to its centre, draw the cursor and the pie in the same layer, and
 pointer back where the choice left it. That goes on the pointer-lock and virtual-cursor module
 the SPARC page already has, which also works without the lock.
 
-Off the screen, a pie too near the window's edge is drawn moved inward to fit. The real pointer
+A pie opened by a mouse press takes the pointer while it is up (pointer lock, on by default;
+"Pies hold the pointer" in Places turns it off, for this browser): it tracks pure motion from its
+drawn centre with a cursor of its own, can be drawn wherever it fits, and lets go when it
+closes, when the system pointer comes back where the press was. Touch, pens and keys never lock.
+The way back to the press point is drawn later, with the virtual cursor.
+
+Without the lock, off the screen, a pie too near the window's edge is drawn moved inward to fit. The real pointer
 can't be moved, so while the press that opened it is held, a flick is tracked by motion as if the
 pointer had been warped to the centre, a ring marks that place, and a label the real pointer is
 on still wins; once clicked up, the pie follows the real pointer. While a pie is up, a press or a

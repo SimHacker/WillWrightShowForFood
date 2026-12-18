@@ -12,6 +12,8 @@ const BASE = process.env.BASE ?? 'http://localhost:5199';
 const exe = process.env.CHROME ?? `${homedir()}/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const browser = await chromium.launch({ executablePath: exe, headless: true });
 const page = await browser.newPage({ viewport: { width: 1300, height: 1100 } });
+// Pies tracked by position: the synthetic moves carry no movementX for a locked pie to follow.
+await page.addInitScript(() => sessionStorage.getItem('pie-lock-test') || localStorage.setItem('pie-pointer-lock', 'off'));
 page.on('pageerror', (e) => console.log(`page error: ${e.message}`));
 let failed = 0;
 const ok = (what, cond) => {
@@ -78,6 +80,41 @@ await page.waitForTimeout(300);
 ok('Enter on the handle opens the frame\'s pie', (await page.locator('.pie').count()) === 1);
 await page.keyboard.press('Escape');
 await page.waitForTimeout(200);
+
+// With the preference on, a pie opened by a mouse press asks for the pointer, and one opened by a key doesn't.
+await page.evaluate(() => {
+	localStorage.setItem('pie-pointer-lock', 'on');
+	sessionStorage.setItem('pie-lock-test', '1');
+	globalThis.__locks = 0;
+	Element.prototype.requestPointerLock = function () {
+		globalThis.__locks++;
+		return Promise.resolve();
+	};
+});
+await page.reload();
+await page.waitForSelector('section.node[data-outline="pdp7-play"]', { timeout: 30000 });
+await page.waitForTimeout(3000);
+await page.evaluate(() => {
+	globalThis.__locks = 0;
+	Element.prototype.requestPointerLock = function () {
+		globalThis.__locks++;
+		return Promise.resolve();
+	};
+});
+const hp = await center(page.locator('section.node[data-outline="pdp7-play"] > .head > button.handle'));
+await page.mouse.move(hp.x, hp.y);
+await page.mouse.down();
+await page.waitForTimeout(300);
+ok('a pie opened by a mouse press asks for the pointer', (await page.evaluate(() => globalThis.__locks)) === 1);
+await page.mouse.up();
+await page.keyboard.press('Escape');
+await page.waitForTimeout(200);
+await page.locator('section.node[data-outline="pdp7-play"] > .head > button.handle').focus();
+await page.keyboard.press('Enter');
+await page.waitForTimeout(300);
+ok('one opened by a key does not', (await page.evaluate(() => globalThis.__locks)) === 1);
+await page.keyboard.press('Escape');
+await page.evaluate(() => (sessionStorage.removeItem('pie-lock-test'), localStorage.setItem('pie-pointer-lock', 'off')));
 
 // A right press on the machine's screen: no page pie. On the PDP-7 the screen is a canvas.
 const canvas = page.locator('canvas').first();
