@@ -132,6 +132,16 @@ any stage can be taken to the same place in any other.
    the synthetic page is tuned until it is hard to tell from Heinz's, which is also a measure of
    how well the printer is understood.
 
+   **Coffee stains mark where someone has been.** A stain on the paper is the sign that a
+   person stopped over that code: it is put where a note is attached, a ring for a note, a
+   spill for a long one, more rings where more people have written. From far off the stains
+   show which parts of the listing have been studied and which nobody has looked at yet, the
+   way wear does on a real printout. Pointing at a stain opens its notes: what the code does,
+   a bug found there, a question for Heinz. Notes are attached to lines, so they follow the code
+   into every arrangement, and a stain is the one aged mark that is not noise: it is turned on
+   and off separately from the rest. Heinz's own pencil marks are on the scan already and get
+   notes the same way.
+
 4. **The listing, pageless.** Each registered page is clipped to its lines, dropping its heading,
    margins and the fold, and the clipped pages are joined top to bottom at the line pitch into
    one tall listing with no sign that it was ever in pages. Both versions exist at this stage:

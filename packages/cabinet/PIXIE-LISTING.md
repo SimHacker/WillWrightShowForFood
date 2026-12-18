@@ -65,7 +65,8 @@ printer's own grid. Then the page can be drawn again from the transcription, eve
 its place, sharp at any size and in any typeface, lying exactly over the scan. A reader chooses
 the original ink or the clean text. The paper is drawn again as well, from a description of the
 stock, and the marks of a real printer and of fifty years can be put back on, as settings: uneven
-strike, a worn ribbon, yellowing, creases. Where the two differ is either a mistake in the
+strike, a worn ribbon, yellowing, creases. A coffee stain marks code that someone has studied and
+written a note about, and opens the note. Where the two differ is either a mistake in the
 transcription or a pencil mark of Heinz's.
 
 **Without pages.** The page headings and margins are taken out and the pages joined into one
