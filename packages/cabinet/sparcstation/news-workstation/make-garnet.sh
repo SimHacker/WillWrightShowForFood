@@ -9,13 +9,18 @@
 #  3. garnet.core: that Lisp with all of Garnet loaded and the display let go, which
 #     /usr/local/bin/garnet starts and reconnects. Loading Garnet's binaries takes minutes;
 #     the core starts in seconds.
-# The logs are /usr/local/lib/garnet/*.log.
+# The logs are /usr/local/lib/garnet/*.log, and go to ttya as they are written. An error in
+# the Lisp prints and quits rather than waiting in the debugger for someone to type.
 PATH=/usr/local/bin:/usr/openwin/bin:/usr/bin:/bin:/usr/ucb:/usr/etc; export PATH
 OPENWINHOME=/usr/openwin; export OPENWINHOME
 LD_LIBRARY_PATH=/usr/openwin/lib; export LD_LIBRARY_PATH
 CMUCLLIB=/usr/local/lib/cmucl/lib; export CMUCLLIB
 G=/usr/local/lib/garnet
 L=/usr/local/lib/cmucl
+
+# A sync a minute, so a run stopped by machine.sh's time limit leaves the disk as it was then.
+(while :; do sleep 60; sync; done) &
+S=$!
 
 # The X server, by itself: no window manager, nobody logged in to it.
 /usr/openwin/bin/xnews :0 -nobanner -nosunview < /dev/null > /tmp/xnews.log 2>&1 &
@@ -32,24 +37,18 @@ echo "xnews is up"
 cd $G
 if [ ! -f $L/lib/lisp.core.plain ]; then
 	cp $L/lib/lisp.core $L/lib/lisp.core.plain
-	lisp -core $L/lib/lisp.core.plain -noinit -load $G/make-core.lisp > $G/core.log 2>&1
-	echo "lisp.core with CLX and Hemlock: exit $?"
-	tail -5 $G/core.log
+	lisp -core $L/lib/lisp.core.plain -noinit -load $G/make-core.lisp < /dev/null 2>&1 | tee $G/core.log
 fi
 
 if [ ! -d $G/bin ]; then
-	lisp -noinit -load $G/compile-garnet.lisp > $G/compile.log 2>&1
-	echo "garnet compile: exit $?"
-	tail -15 $G/compile.log
+	lisp -noinit -load $G/compile-garnet.lisp < /dev/null 2>&1 | tee $G/compile.log
 	csh -f $G/garnet-after-compile > $G/after-compile.log 2>&1
 	echo "garnet-after-compile: exit $?"
 	tail -5 $G/after-compile.log
 fi
 
-lisp -noinit -load $G/save-garnet.lisp > $G/save.log 2>&1
-echo "garnet.core: exit $?"
-tail -10 $G/save.log
+lisp -noinit -load $G/save-garnet.lisp < /dev/null 2>&1 | tee $G/save.log
 ls -l $L/lib/lisp.core $G/garnet.core
 
-kill $X
+kill $X $S
 chown -R 100 $G

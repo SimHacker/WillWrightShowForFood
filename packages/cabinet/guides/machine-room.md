@@ -37,13 +37,17 @@ From the keyboard: the arrow keys aim (two together aim between them), Tab steps
 
 ## Rows
 
-Each row of the outline opens and closes with a click. Press the right button on a row (or the Menu key on its title) for its pie, which has the same directions on every row:
+Each row of the outline opens and closes with a click. The emoji at the left end of a row is its handle: press it for the row's pie, or click it and the pie stays up to be clicked in. A right press on a row, or the Menu key on its title, opens the same pie. It has the same directions on every row:
 
 - the middle opens or closes it;
 - up and down move it up or down the outline (so does dragging its ⠿ grip, or Alt with the up and down arrows);
 - left puts it away;
 - right gives it a browser tab of its own, live, which you can drag to another window or monitor (⧉ on the row does the same);
-- up and right puts it in the toolbar (📌 on the row does the same).
+- up and right puts it in the toolbar (📌 on the row does the same);
+- down and left is Places, from any row;
+- down and right is what the row's content offers, if it offers anything: on the PDP-7's Play, the demo, recording and replaying.
+
+Pies don't open over a machine's screen: there the mouse buttons are the machine's.
 
 ## The toolbar
 

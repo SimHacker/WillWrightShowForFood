@@ -93,12 +93,45 @@ mouse's side buttons anywhere, and Enter on ☰ Places from the keyboard.
   flicks.
 - Today every place is one of a kind: choosing it opens the one there is, or goes to it.
 
-## The row's pie
+## The row's pie: each frame's view menu
 
-Every outline row, on a right press or the Menu key (or Shift-F10) on its title: the centre opens
-or closes it; up and down move it; left puts it away; right gives it a tab of its own; up and
-right pins it into the toolbar. The directions are the same on every row, and a row leaves empty
-what it can't do. The diagonals are free for what comes next (a window, a side, a copy).
+Every outline row is a frame, and has the frame's view menu, as PSIBER's tabbed frames had: a
+pie of what can be done with any frame, the same directions on every one. It opens from the
+row's handle, an emoji at its left end big enough to point at (each node can choose its own,
+🎬 for Play; 🪟 otherwise): press it and flick, or click it and the menu stays up to be clicked
+in. A right press on the row, or the Menu key (or Shift-F10) on its title, opens the same pie.
+
+- the centre opens or closes it;
+- up and down move it; left puts it away; right gives it a tab of its own; up and right pins it
+  into the toolbar;
+- down and left is Places, the page's whole base menu, from any frame;
+- down and right is kept for the content: what the thing in the frame publishes on its frame
+  (`menu` on `Outline`), as a submenu named for it. The PDP-7's Play node publishes Demo,
+  Record, Replay and Download, the same as its row of buttons.
+
+A row leaves empty what it can't do, so the directions never move. The content decides for
+itself whether, where and how it pops up any other pie in response to a click on it.
+
+Next for the frames: drag any item from any of these menus onto the frame to make it a button
+there; the same handle and view menu on the toolbar's slots, on tabs and on panes.
+
+## Pies and the machine's screen
+
+For now, no page pie opens over a machine's screen or while the pointer is locked
+(`pieAllowed`, places-menu.js): a right press there and the mouse's side buttons are the
+machine's. Pies there should work better than anywhere, since under pointer lock the page draws
+the pointer itself and can put it where it likes: open a pie at the machine's pointer, warp the
+virtual cursor to its centre, draw the cursor and the pie in the same layer, and give the
+pointer back where the choice left it. That goes on the pointer-lock and virtual-cursor module
+the SPARC page already has, which also works without the lock.
+
+Off the screen, a pie too near the window's edge is drawn moved inward to fit. The real pointer
+can't be moved, so while the press that opened it is held, a flick is tracked by motion as if the
+pointer had been warped to the centre, a ring marks that place, and a label the real pointer is
+on still wins; once clicked up, the pie follows the real pointer. While a pie is up, a press or a
+click on it is its own and never reaches the page under it, nor does the click after a choice.
+A pie is made when it opens and kept while it is up, so the page changing under it (a demo
+starting) doesn't take it back to its top.
 
 A toolbar control has the same kind of pie (a right press on it, or the Menu key on its grip),
 with moving along the way the toolbar is laid out: left and right along the row, down to take

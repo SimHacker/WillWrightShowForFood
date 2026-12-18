@@ -32,8 +32,9 @@ if [ -n "${MACHINE_AT_BOOT:-}" ]; then
 		--fb cgthree --kbd \
 		--seconds "${MACHINE_SECONDS:-4000}" \
 		--done "MACHINE BUILD DONE" </dev/null || status=$?
-	$U put "$HD" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
+	# A run stopped by --seconds leaves the file systems unclean, and put refuses those.
 	$U fix "$HD" > /dev/null
+	$U put "$HD" "$T/rc.local" /etc/rc.local --gid 10 --mode 644
 	$U check "$HD"
 	rm -rf "$T"
 	exit $status

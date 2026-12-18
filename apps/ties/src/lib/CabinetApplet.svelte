@@ -3614,6 +3614,17 @@
 		for (const code of [...held]) onKey({ code, preventDefault() {} }, false);
 	}
 
+	/** What the Play node publishes on its frame's view menu: the same as its row of buttons. */
+	function playMenu() {
+		const live = status === 'live';
+		return [
+			{ label: demoHeld ? 'Play on' : demoOn ? 'Pause' : 'Demo', about: demoHeld ? 'Go on from where you took over' : demoOn ? 'Pause the demo here' : 'Reboot and play the demo', run: () => onDemo(false), disabled: !live || (!demoOn && !canDemo) },
+			{ label: recording ? 'Stop recording' : 'Record', about: recording ? 'Stop recording what you do' : 'Reboot and record what you do', run: () => (recording ? stopRecording() : onRecord()), disabled: !live },
+			{ label: 'Replay', about: 'Replay the recording from a fresh boot', run: () => onDemo(true), disabled: !live || recording || demoOn || !session },
+			{ label: 'Download', about: 'Download the recording as JSON', run: onDownloadSession, disabled: !session || recording }
+		];
+	}
+
 	function onDemo(replay = false) {
 		if (player) {
 			if (demoHeld) resumeDemo();
@@ -4194,6 +4205,8 @@
 		{#snippet playNode()}
 			<Outline
 				id="pdp7-play"
+				icon="🎬"
+				menu={playMenu}
 				move={moveNode}
 				title="Play"
 				hint="Demos, recording and replaying what you do, and the program's challenge"

@@ -1,5 +1,7 @@
 <script>
+	import { untrack } from 'svelte';
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import { pieAllowed } from './places-menu.js';
 	import { pie } from '@micropolis/pie';
 	/**
 	 * The person's toolbar under a machine's screen (see toolbar.svelte.js): the controls they
@@ -283,8 +285,14 @@
 	 * @type {{ id: string, label: string, way: 'row' | 'column', x: number, y: number, pressed: boolean } | null}
 	 */
 	let slotPieAt = $state(null);
+	// Made when it opens and kept while it is up (untrack), as the rows' pies are.
 	const slotPie = $derived.by(() => {
 		if (!slotPieAt) return null;
+		const at = slotPieAt;
+		return untrack(() => makeSlotPie(at));
+	});
+	/** @param {NonNullable<typeof slotPieAt>} slotPieAt */
+	function makeSlotPie(slotPieAt) {
 		const row = slotPieAt.way === 'row';
 		const back = { label: row ? 'Move left' : 'Move up', action: 'back' };
 		const on = { label: row ? 'Move right' : 'Move down', action: 'on' };
@@ -294,7 +302,7 @@
 		// Eight directions from the top, clockwise.
 		const items = row ? [home, far, on, undefined, out, undefined, back, undefined] : [back, undefined, home, undefined, on, undefined, out, undefined];
 		return pie({ count: 8, center: { radius: 12 }, labels: { radius: 60 }, label: slotPieAt.label }, items);
-	});
+	}
 
 	/** @param {string} _choice @param {import('@micropolis/pie').Item | undefined} item */
 	function slotChose(_choice, item) {
@@ -311,7 +319,7 @@
 
 	/** @param {MouseEvent} e @param {{ id: string, label: string }} c @param {'row' | 'column'} way */
 	function slotPress(e, c, way) {
-		if (e.button !== 2 || e.shiftKey) return;
+		if (e.button !== 2 || e.shiftKey || !pieAllowed(e)) return;
 		const t = /** @type {Element | null} */ (e.target);
 		if (t?.closest?.('input[type="text"], textarea, canvas')) return;
 		e.preventDefault();

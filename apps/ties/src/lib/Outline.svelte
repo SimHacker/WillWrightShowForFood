@@ -4,7 +4,8 @@
 	import { reveal } from './outline-reveal.svelte.js';
 	import { register } from './places.svelte.js';
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
-	import { CENTER, pie } from '@micropolis/pie';
+	import { CENTER, fromList, pie } from '@micropolis/pie';
+	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
@@ -19,15 +20,18 @@
 	 * and back; the row stays as its proxy. Only content that uses its own document, not the
 	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own").
 	 *
-	 * Everything the row's buttons and keys do is also on the row's pie (WEBTOP.md, "The row's
-	 * pie"), opened by a right press on the row or the Menu key (or Shift-F10) on its title, with
+	 * Everything the row's buttons and keys do is also on the row's pie, its view menu (WEBTOP.md,
+	 * "The row's pie"), as PSIBER's frames had: opened by pressing the row's handle, the `icon` at
+	 * its left, by a right press on the row, or by the Menu key (or Shift-F10) on its title, with
 	 * the same directions on every row: up and down move it, left puts it away, right gives it a
-	 * tab of its own, up and right pins it, and the centre opens or closes it. A direction a row
-	 * has nothing for stays empty.
+	 * tab of its own, up and right pins it, down and left is the page's Places, and the centre
+	 * opens or closes it. Down and right is kept for what is in the frame: `menu`, items its
+	 * content publishes on its frame, as a submenu. A direction a row has nothing for stays empty.
 	 */
 	/** @typedef {import('svelte').Snippet} Snippet */
-	/** @type {{ id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
-	let { id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
+	/** @typedef {{ label: string, about?: string, run: () => void, disabled?: boolean }} FrameItem a command the content publishes on its frame's view menu */
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
+	let { icon = '🪟', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
@@ -79,29 +83,46 @@
 		save();
 	}
 
-	/** Where the row's pie is open, and whether by a press (tracked until let go) or a key. @type {{ x: number, y: number, pressed: boolean } | null} */
+	/** Where the row's pie is open, whether by a press (tracked until let go) or a key, and whether from the handle, where a click shows the menu rather than choosing its centre. @type {{ x: number, y: number, pressed: boolean, handle?: boolean } | null} */
 	let rowPieAt = $state(null);
 	/** The row's pie: eight directions that mean the same on every row, filled with what this row can do. */
-	const rowPie = $derived(
-		rowPieAt
-			? pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
-					move ? { label: 'Move up', action: 'up' } : undefined,
+	/** What the content publishes, read when the pie opens. @type {FrameItem[]} */
+	let frameItems = [];
+	/** The row's pie, made when it opens and kept while it is up, so a change in what the row
+	 * shows (a demo starting) doesn't take it back to its top while it is being used. */
+	const rowPie = $derived(rowPieAt ? untrack(makeRowPie) : null);
+	function makeRowPie() {
+		frameItems = menu ? menu() : [];
+		return pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
+					move ? { label: 'Move up', about: `Move ${title} up the outline`, action: 'up' } : undefined,
 					pin ? { label: pinned ? 'Out of the toolbar' : 'Into the toolbar', action: 'pin' } : undefined,
-					detach ? { label: away ? 'Show its tab' : 'A tab of its own', action: 'tab' } : undefined,
-					undefined,
-					move ? { label: 'Move down', action: 'down' } : undefined,
-					undefined,
-					canPutAway ? { label: 'Put away', action: 'away' } : undefined,
+					detach ? { label: away ? 'Show its tab' : 'A tab of its own', about: `${title} live in a browser tab of its own`, action: 'tab' } : undefined,
+					frameItems.length
+						? {
+								label: `${title}…`,
+								about: `What ${title} offers`,
+								submenu: fromList(
+									frameItems.map((f, i) => ({ label: f.label, about: f.about, disabled: f.disabled, action: { frame: i } })),
+									{ label: title, labels: { radius: 70 } }
+								)
+							}
+						: undefined,
+					move ? { label: 'Move down', about: `Move ${title} down the outline`, action: 'down' } : undefined,
+					{ label: 'Places…', about: "Everything on this page, out or put away", submenu: placesMenu(shelf) },
+					canPutAway ? { label: 'Put away', about: `Put ${title} away; Places brings it back`, action: 'away' } : undefined,
 					undefined
-				])
-			: null
-	);
+				]);
+	}
 
 	/** @param {string} choice @param {import('@micropolis/pie').Item | undefined} item */
 	function rowChose(choice, item) {
+		// The content's commands are read while the pie is open; take this one before closing it.
+		const items = frameItems;
 		rowPieAt = null;
 		if (choice === CENTER) return toggle();
 		const a = item?.action;
+		if (a && typeof a === 'object' && 'frame' in a) return items[/** @type {{ frame: number }} */ (a).frame]?.run();
+		if (choosePlace(shelf, item)) return;
 		if (a === 'up') move?.(id, -1);
 		else if (a === 'down') move?.(id, 1);
 		else if (a === 'pin') pin?.bar.toggle(pin.id);
@@ -112,7 +133,7 @@
 	/** A right press on the row, not on one of its controls: the row's pie. Shift leaves the browser's own menu. @param {MouseEvent} e */
 	function rowPress(e) {
 		const t = /** @type {Element | null} */ (e.target);
-		if (e.button !== 2 || e.shiftKey || !t?.closest || t.closest('a, input, select, textarea')) return;
+		if (e.button !== 2 || e.shiftKey || !t?.closest || t.closest('a, input, select, textarea') || !pieAllowed(e)) return;
 		e.preventDefault();
 		e.stopPropagation();
 		rowPieAt = { x: e.clientX, y: e.clientY, pressed: true };
@@ -125,6 +146,24 @@
 		e.stopPropagation();
 		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
 		rowPieAt = { x: r.left + 40, y: r.top + r.height / 2, pressed: false };
+	}
+
+	/** The handle pressed: the view menu, tracked until let go (a press let go in place leaves it up). @param {PointerEvent} e */
+	function handleDown(e) {
+		if (e.button !== 0 && e.pointerType === 'mouse') return;
+		e.preventDefault();
+		e.stopPropagation();
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		rowPieAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: true, handle: true };
+	}
+
+	/** Enter or Space on the handle: the view menu, to be picked in. @param {KeyboardEvent} e */
+	function handleKey(e) {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		e.preventDefault();
+		e.stopPropagation();
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		rowPieAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: false };
 	}
 
 	/** Into a tab of its own, or to it if it is there. */
@@ -245,6 +284,16 @@
 				}}>⠿</span
 			>
 		{/if}
+		<button
+			type="button"
+			class="handle"
+			aria-haspopup="menu"
+			aria-label={`${title}: its menu`}
+			title={`${title}: press for its menu, flick toward an item and let go, or click and pick. Move it, put it away, give it a tab of its own, Places, and what ${title} offers`}
+			onpointerdown={handleDown}
+			onkeydown={handleKey}
+			onclick={(e) => e.preventDefault()}>{icon}</button
+		>
 		<span class="heading" role="heading" aria-level={level}
 			><button
 				type="button"
@@ -315,7 +364,7 @@
 </section>
 
 {#if rowPieAt && rowPie}
-	<PieMenu pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} policy={{ showDelay: 150 }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
+	<PieMenu pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} policy={{ showDelay: 150, clickChoosesCenter: !rowPieAt.handle }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
 {/if}
 
 {#snippet windowBody()}
@@ -354,6 +403,23 @@
 	}
 	.head.over {
 		box-shadow: inset 0 2px 0 currentColor;
+	}
+	.handle {
+		flex: none;
+		font-size: 1.2rem;
+		line-height: 1;
+		min-width: 1.9rem;
+		min-height: 1.9rem;
+		padding: 0.1rem;
+		border: none;
+		border-radius: 0.4rem;
+		background: none;
+		cursor: context-menu;
+		touch-action: none;
+	}
+	.handle:hover,
+	.handle:focus-visible {
+		background: color-mix(in srgb, currentColor 12%, transparent);
 	}
 	.grip {
 		flex: none;
