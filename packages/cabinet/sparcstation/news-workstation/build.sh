@@ -41,7 +41,7 @@
 #   build.sh sdi       onto the system work image again: Mark Weiser's SDI's source, which
 #                      machine.sh 'sh /usr/local/src/sdi/make-sdi.sh' builds on the machine
 #   build.sh lisp      onto the system work image again: CMU Common Lisp 18a and Garnet 3.0's
-#                      source, which MACHINE_FB=cgthree machine.sh
+#                      source, which MACHINE_AT_BOOT=1 machine.sh
 #                      'sh /usr/local/src/make-garnet.sh' compiles on the machine
 #   build.sh hyperlook onto the system work image again: HyperLook 1.5's runtime patched, the
 #                      year past 1999, its own window at the top right and its status window
@@ -743,7 +743,7 @@ muds() {
 # Motif interface), in /usr/local/lib/cmucl, and Garnet 3.0 (Brad Myers's user interface toolkit
 # from Carnegie Mellon, 1994, public domain, the 1995 patches already in its source) in
 # /usr/local/lib/garnet, its loader pointed there, from $W/dl/cmucl and $W/dl/garnet. Then
-# MACHINE_FB=cgthree machine.sh 'sh /usr/local/src/make-garnet.sh' builds the cores and compiles
+# MACHINE_AT_BOOT=1 machine.sh 'sh /usr/local/src/make-garnet.sh' builds the cores and compiles
 # Garnet on the machine with its X server up. Also onto a work image: build.sh lisp.
 lisp() {
 	local D=$W/dl

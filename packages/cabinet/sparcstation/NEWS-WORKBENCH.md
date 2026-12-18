@@ -1446,6 +1446,44 @@ write them in order:
   list can be learned from real visits, merged across them, so the page pre-pages what people
   actually go on to do.
 
+**A snapshot's caching hint.** The list of chunks travels with the snapshot, in the order
+they were first read, each with the emulated time it was first wanted. The page uses it in one
+of three ways, chosen per snapshot and remembered:
+
+- **Off:** nothing is fetched until the guest asks for it, as now.
+- **Behind:** the list is fetched in the background while the machine runs, ahead of where the
+  guest has got to, and paused while the guest is waiting on a read of its own.
+- **First:** the machine waits until the list is in, then starts, so nothing it does stalls on
+  the network. For a demo in front of an audience, or a slow connection.
+
+**The control and the readout.** A node in the outline, "The disk", beside the run and the
+snapshots, and a slot for it in the toolbar:
+
+- what is cached and what is not: chunks held of chunks in the hint, of chunks on the disk, in
+  bytes, and how fast they are coming;
+- a strip of the disk, a cell a chunk, lit when it is held, outlined when the hint wants it, and
+  flashing when the guest is reading it now, so the layout and the reading can both be seen;
+- off, behind and first; pause and resume; start now without waiting; and forget what this
+  browser has kept;
+- what the guest has stalled on: how many reads waited for the network, and for how long.
+
+While the machine waits for the hint, the page says something while it loads, a line at a time,
+in the spirit of the loading screens of SimCity 2000 and The Sims ("Reticulating splines"):
+lines of the period and the machine. A few to start:
+
+- Warming the cgthree's colour map
+- Seeking to cylinder 171
+- Consulting the yellow pages
+- Reticulating the NeWS canvas hierarchy
+- Waiting for the DECtape to stop spinning (wrong machine)
+- Asking the Sun for its hostid nicely
+- Compiling PostScript in reverse Polish
+- Persuading the phosphor
+- Paging in the good parts first
+
+The lines are data, per machine and per snapshot, so a snapshot of SimCity can reticulate and
+one of Garnet can constrain its formulas.
+
 Every snapshot names the sha1 of the disk it was made on, so a relaid disk means remaking the
 snapshots, as any `finish` does now. A relaid disk is a good point to add many more programs:
 the cost of carrying them is the size of the image on the server, not anyone's download.
