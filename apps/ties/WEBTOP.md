@@ -115,6 +115,36 @@ itself whether, where and how it pops up any other pie in response to a click on
 Next for the frames: drag any item from any of these menus onto the frame to make it a button
 there; the same handle and view menu on the toolbar's slots, on tabs and on panes.
 
+## Moving attention: what OpenLaszlo taught
+
+OpenLaszlo drew corner chevrons around the text field that had the keyboard's focus, and when Tab
+moved the focus, the chevrons' box animated from the old field to the new one (Don's account).
+It worked and was practical: it served the person by taking their eyes where the focus went,
+and was not decoration. The rules it followed are the webtop's for anything that moves: the
+keyboard's focus, a cursor, the machine's pointer, an agent, a sprite, a tool, a guide taking
+someone through the page.
+
+- **Move first, then show the move.** The state changes at once (the focus is in the new field,
+  the key goes there); the animation follows and never holds anything up.
+- **Short.** A few hundred milliseconds, enough for the eye to follow and no more.
+- **Reoriented in flight.** If the target moves again before the animation ends, it turns from
+  where it is toward the new place; it never finishes the old trip first or jumps.
+- **From where the eyes were to where they should go.** It starts at the old place, so it can be
+  followed, and ends exactly on the new one.
+- **Only for moves the person didn't make with their own hand.** Their own pointer motion needs
+  no animation; a focus that Tab moved, a cursor that came back by itself, a guide that went to
+  the next place, do.
+
+**The pointer's homecoming.** When a pointer lock ends, the system pointer reappears where the
+press was, which the browser can't change, while the machine's pointer or the pie's virtual
+cursor may have moved on (a window dragged in OpenWindows, a pie released far out). The page
+remembers where the press was and, as the lock ends, draws the way home: a line from where the
+virtual cursor was to the press point with a repeating gradient running along it toward home,
+or the cursor itself animated back, by the rules above. The press point is usually the object
+the menu was opened on, so the eyes come back to it. For a machine's screen the machine's
+pointer is moved home first (to follow the system pointer again), and the line shows the jump
+it made.
+
 ## Pies and the machine's screen
 
 For now, no page pie opens over a machine's screen or while the pointer is locked
