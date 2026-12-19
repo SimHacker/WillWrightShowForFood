@@ -5,6 +5,8 @@ MIT's AI Lab had it: a KA10 with the lab's own paging box, extra interrupt level
 display, and a cable to eight PDP-11s through which any user program could map another machine's
 memory into its own address space. That last part has its own document,
 [MAPPING.md](MAPPING.md). This one is the CPU, its bus, and the devices it shares with the PDP-7.
+How it compares with SIMH, klh10, the ITS project, arpanet-zoo and the Lisp Machine emulators, with
+timings, is in [PDP10-NEIGHBOURS.md](PDP10-NEIGHBOURS.md).
 
 The KA10 shares devices with the PDP-7. The PDP-7 has a Korz CPU, a Korz Type 340, a light pen,
 a teletype, a paper tape reader, a Turing machine coprocessor, an Ultimate Machine, a DataHand, a

@@ -31,8 +31,8 @@ the `arpa` command.
 
 Our own: the KA10 in TypeScript (`src/ka10`, SIMH's `kx10` ported and checked against it). It runs
 ITS and TOPS-10 6.03 with Essex MUD in the browser ([PDP10.md](PDP10.md)). Our other machines are
-the PDP-7s, the Apple ][ (microM8), the SPARCstation, and the PDP-11/05s of the GT40 and Knight
-TV.
+the PDP-7s, the Apple ][ (microM8) and the SPARCstation. The PDP-11s of the GT40 and the Knight
+TV are planned; no PDP-11 is built yet.
 
 ## The protocols on their wires
 
