@@ -77,6 +77,9 @@ network:
 
 ## Ways to work together
 
+The design for the first three, with WebRTC as the backbone and a gateway on hyperties.org, is
+[ARPA-GATEWAY.md](ARPA-GATEWAY.md).
+
 1. **A Machine Room segment on the server.** Mnemopolis's server ([MNEMOPOLIS.md](MNEMOPOLIS.md),
    "Networks side by side") runs an arpanet-zoo segment of its own, joined by a line to aap's or
    Oscar's (mode B, through the rendezvous server), and its hosts appear on the Machine Room

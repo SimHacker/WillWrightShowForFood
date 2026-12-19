@@ -71,6 +71,33 @@ cross to the ARPANET, log in on AI, SUPDUP over Chaosnet to MC) are paths throug
 each hop a machine that really did it. Each frame carries its network's name; the switch never
 mixes them, and transports (in the page, between tabs, WebRTC, the server) carry them all.
 
+## Titan as the gateway
+
+(Don, 19 December 2026.) Titan, the host behind every machine in a realm
+([TINY-TITAN.md](TINY-TITAN.md#one-titan-for-every-machine)), is on every network at once, so
+it is the hub that joins them. It has one stack per network behind one interface
+(`src/net/stack.ts`): a network name, `listen(service)` and `connect(address, service)`. A
+service is a port, a Chaosnet contact name or a phone number. A connection is a byte stream with
+its ends in its own network's notation. TCP/IP is built; Chaosnet, NCP for the ARPANET and
+tiny-mabell's phone calls are to come.
+
+- **A gateway joins connections.** Titan takes a connection on one network and opens one on
+  another, then copies bytes both ways. The gateways of the period mostly worked at this level: a
+  TIP, MIT's Chaosnet-to-ARPANET gateways, and the 1983 mail bridges between the ARPANET and
+  MILNET.
+- **Routing between IP networks.** After 1 January 1983 the ARPANET was IP network 10, and
+  MILNET, split off later that year, was network 26. Between them Titan routes packets as the
+  gateways did. The adapter already rewrites addresses and checksums.
+- **The era's rules, or all of them joined.** In 1984 only the mail bridges joined the ARPANET
+  and MILNET, and they passed only mail. A network's table says which networks may reach which,
+  and through which gateways. Titan can follow the period's table or join everything. A link
+  that never existed is labeled on the screen.
+- **Frames carry their network's name.** The switch carries one network today, TCP/IP; each
+  network is its own kind of port.
+
+How Titan joins aap's arpanet-zoo, a running ARPANET on native simulators, with WebRTC as the
+backbone and a gateway on hyperties.org: [ARPA-GATEWAY.md](ARPA-GATEWAY.md).
+
 ## The PDP-7 with modems (upcycling)
 
 A serial interface cabinet for the PDP-7, with modems on tiny-mabell, is an upcycling: the
