@@ -77,7 +77,7 @@ network:
 
 ## Ways to work together
 
-The design for the first three, with WebRTC as the backbone and a gateway on hyperties.org, is
+How it is built, layer by layer: [ARPANET-ZOO-ARCHITECTURE.md](ARPANET-ZOO-ARCHITECTURE.md). The design for the first three, with WebRTC as the backbone and a gateway on hyperties.org, is
 [ARPA-GATEWAY.md](ARPA-GATEWAY.md).
 
 1. **A Machine Room segment on the server.** Mnemopolis's server ([MNEMOPOLIS.md](MNEMOPOLIS.md),

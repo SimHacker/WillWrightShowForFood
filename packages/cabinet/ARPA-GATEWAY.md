@@ -74,9 +74,12 @@ lost. So the switch gets a new kind of port. No browser ever sends real UDP.
   host's end). A link joins two port names. The switch delivers within a browser, the uplink
   sends over WebRTC between browsers, and the gateway sends to real UDP.
 - **Unreliable, like the wire.** The IMPs retransmit and declare a line down after missed
-  hellos, as they did on real modem lines. Their sequence numbers are carried, not acted on.
-  1822 host links expect no loss; on loopback and in a browser they get none, and over WebRTC
-  they get very little.
+  hellos, as they did on real modem lines. SIMH's receiver drops any datagram numbered below
+  the one it expects, so whatever sits in the middle renumbers on the way in, as arpanet-zoo's
+  line bridge does (`Bridge.renumber`); otherwise a restarted far end is ignored until its
+  numbers catch up. 1822 host links expect no loss; on loopback and in a browser they get none,
+  and over WebRTC very little. The IMP times its lines by its own clock, not by delivery
+  ([ARPANET-ZOO-ARCHITECTURE.md](ARPANET-ZOO-ARCHITECTURE.md#6-the-wire)).
 - **The gateway on hyperties.org** is a Node process (werift, as planned for the shard), one
   peer in each room that wants the ARPANET. For each link it joins a WebRTC data channel to:
   - **a local UDP port**, when an arpanet-zoo segment runs on the VM. That is SIMH's own
@@ -103,13 +106,17 @@ step works without the next.
    behind the `Stack` interface. It handles 1822 leaders, the Host-Host control link and ICP, and
    TELNET. It attaches to an IMP's host interface by port name, as LINUX (host 261) attaches
    with linux-ncp. linux-ncp is the reference and the test oracle. Titan is then a host in every
-   system's table, permanently, at a fixed address.
+   system's table, permanently, at a fixed address. Until `ncp.ts` exists, Titan can use
+   linux-ncp's `ncpd` on the server through its Unix datagram API (LISTEN, READ, WRITE, CLOSE),
+   as arpanet-zoo's Multics front end does.
 3. **A TIP for the network.** The IMP program arpanet-zoo runs has no TIP terminal handler, so
    tiny-tip supplies one ([TINY-ARPA.md](TINY-ARPA.md#tiny-tip-the-terminal-imp)). It is a
    tiny-mabell phone number, answered by tiny-tip, which uses Titan's NCP stack for `@L 134`.
    It follows the BBN manual's commands.
-4. **Browser hosts.** Our KA10 gets an IMP interface: SIMH's `ka10_imp.c` ported, as the rest of
-   `kx10` was. Its 1822 datagrams go into the switch at `imp/N/host/K`. A browser ITS is then
+4. **Browser hosts.** Our KA10 gets an IMP interface, ported as the rest of `kx10` was, from
+   aap's `ka10-simh` fork (branch `fable/imp`): upstream SIMH's IMP device has only its Ethernet
+   and TCP/IP mode, and the NCP mode over SIMH's UDP, with the MIT, BBN and WAITS interfaces, is
+   in the fork. Its 1822 datagrams go into the switch at `imp/N/host/K`. A browser ITS is then
    a real ARPANET host, MIT-AI's twin in a tab. Its host number is fixed, assembled into ITS
    (`IMPUS`), so the browser hosts are lent from a pool of preassigned addresses, one per instance
    ([VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#instance-groups-an-in-browser-cloud-proposed)).
