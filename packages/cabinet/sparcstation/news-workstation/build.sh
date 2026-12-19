@@ -752,6 +752,8 @@ lisp() {
 	bsdtar -xzf "$D/cmucl/cmucl-18a.sparc.sunos41.extra.tgz" -C "$T/cmucl"
 	gzip -dc "$D/garnet/src.tar.Z" | bsdtar -xf - -C "$T/garnet"
 	gzip -dc "$D/garnet/lib.tar.Z" | bsdtar -xf - -C "$T/garnet"
+	# The CMUCL tarball is root-only (lisp 0700); everyone runs it.
+	chmod -R a+rX "$T/cmucl" "$T/garnet"
 	cp "$D/garnet/FTPINSTR.UNIX" "$D/garnet/FAQ" "$D/garnet/changes3.0.txt" "$T/garnet/"
 	# FTPINSTR.UNIX: copy the garnet-* files up, and fill in where Garnet is.
 	cp "$T/garnet/src/"garnet-* "$T/garnet/"
