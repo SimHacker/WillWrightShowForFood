@@ -585,6 +585,19 @@
 							? `${s.mips.toFixed(1)} MIPS · ${Math.floor(s.seconds)} s simulated · ${s.fast ? 'flat out' : 'real time'}`
 							: 'not running yet')
 	);
+	// What the frames publish on their view menus: readouts of the KA10's state, the speeds as a dial.
+	const runMenu = () => [
+		{ label: runSummary || 'Starting', readout: true, about: 'What the KA10 is doing' },
+		{
+			label: 'Speed',
+			about: 'How fast the KA10 runs',
+			ordered: true,
+			items: RATES.map((r) => ({ label: `${r.label ?? `${r.rate}×`}${r.rate === pdp10.rate ? ' ✓' : ''}`, about: r.title, run: () => pdp10.setRate(r.rate) }))
+		},
+		{ label: `Zoom${pdp10.zoom ? ' ✓' : ''}`, about: ZOOM_TIP, run: () => pdp10.toggleZoom() },
+		{ label: 'Start again', about: `Start ${pdp10.title || entry.title} again from the tape: everything ITS wrote is gone`, run: restart }
+	];
+	const disksMenu = () => [{ label: disksSummary, readout: true, about: 'The four RP03 packs, fetched a chunk at a time as ITS reads them' }];
 	const disksSummary = $derived(
 		tape ? 'no packs: a tape on the bare machine' : s ? `${mb(s.packs.reduce((n, p) => n + p.bytes, 0))} fetched · ${s.packs.reduce((n, p) => n + p.dirty, 0)} blocks changed` : 'not read yet'
 	);
@@ -922,7 +935,7 @@
 {/snippet}
 
 {#snippet runNode()}
-	<Outline id="pdp10-run" move={moveNode} title="Run: the KA10" hint="Starting again, how fast it runs, and what it has done" summary={runSummary} pin={{ bar, id: 'pdp10-stats' }}>
+	<Outline id="pdp10-run" icon="⚙️" menu={runMenu} move={moveNode} title="Run: the KA10" hint="Starting again, how fast it runs, and what it has done" summary={runSummary} pin={{ bar, id: 'pdp10-stats' }}>
 		<div class="row"><Pinnable {bar} id="restart" /><Pinnable {bar} id="speed" /><Pinnable {bar} id="copy-paper" /><Pinnable {bar} id="copy-screen" /><Pinnable {bar} id="readout" /></div>
 		{@render statsPanel()}
 		<Outline id="pdp10-switches-node" title="Data switches" hint="The console's 36 data switches: a program reads them with .RDSW, and the bus dance's music turns on them" summary={dataSwitchesSeedText(pdp10.switches)} pin={{ bar, id: 'pdp10-switches' }}>
@@ -1055,7 +1068,7 @@
 {/snippet}
 
 {#snippet disksNode()}
-	<Outline id="pdp10-disks" move={moveNode} title="Disks: the four RP03 packs" hint="The packs {SYSTEM_NAMES[system]} boots from, fetched a chunk at a time as it reads them" summary={disksSummary} pin={{ bar, id: 'pdp10-packs' }}>
+	<Outline id="pdp10-disks" icon="💾" menu={disksMenu} move={moveNode} title="Disks: the four RP03 packs" hint="The packs {SYSTEM_NAMES[system]} boots from, fetched a chunk at a time as it reads them" summary={disksSummary} pin={{ bar, id: 'pdp10-packs' }}>
 		{@render packsPanel()}
 		<p class="note">
 			{#if system === 'tops10'}
@@ -1136,7 +1149,7 @@
 {/snippet}
 
 {#snippet prefsNode()}
-	<Outline id="pdp10-prefs" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
+	<Outline id="pdp10-prefs" icon="🔧" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
 		<PagePrefs {bar} keys={PREF_KEYS} />
 		<EasterEggs />
 	</Outline>

@@ -3614,6 +3614,34 @@
 		for (const code of [...held]) onKey({ code, preventDefault() {} }, false);
 	}
 
+	/** The PDP-7's registers, read now, for a peek: the PC, AC, link and MQ in octal, and what it is doing. */
+	function regsMenu() {
+		const live = status === 'live' && !!cpu;
+		const r = (/** @type {string} */ name, /** @type {number} */ v, /** @type {number} */ w, /** @type {string} */ about) => ({ label: `${name} ${oct(v, w)}`, readout: true, about });
+		return [
+			...(live
+				? [
+						r('PC', cpu.pc, 5, 'The program counter: the address of the next instruction'),
+						r('AC', cpu.ac, 6, 'The accumulator, 18 bits'),
+						{ label: `L ${cpu.link ? 1 : 0}  MQ ${oct(cpu.mq ?? 0, 6)}`, readout: true, about: 'The link bit, and the EAE’s MQ register' },
+						{ label: cpu.halted ? 'Halted' : paused ? 'Paused' : 'Running', readout: true, about: `${box?.cycles ?? 0} cycles since it was booted` }
+					]
+				: [{ label: status || 'Starting', readout: true }]),
+			{ label: paused ? 'Run' : 'Pause', about: paused ? 'Let it run' : 'Stop it where it is', run: () => (paused = !paused), disabled: !live },
+			{ label: 'Step', about: 'One instruction, then stop', run: onStep, disabled: !live },
+			{ label: 'Reboot', about: 'Load the program again and start it', run: () => onReset() }
+		];
+	}
+
+	/** Memory, for a peek: the word at the PC, and the way to it. */
+	function memMenu() {
+		if (status !== 'live' || !cpu) return [{ label: status || 'Starting', readout: true }];
+		return [
+			{ label: `${oct(cpu.pc, 5)}: ${oct(cpu.read(cpu.pc), 6)}`, readout: true, about: 'The word at the PC, in octal' },
+			{ label: 'Show the PC', about: 'The memory panel at the PC, following it', run: showPc }
+		];
+	}
+
 	/** What the Play node publishes on its frame's view menu: the same as its row of buttons. */
 	function playMenu() {
 		const live = status === 'live';
@@ -4251,18 +4279,18 @@
 			{/if}
 		{/snippet}
 		{#snippet ttyNode()}
-			<Outline id="pdp7-tty" move={moveNode} title="Teletype" hint="What the program prints, and a keyboard" bind:open={ttyOpen} summary={ttyUnread ? `${ttyUnread > 999 ? '999+' : ttyUnread} new characters` : ''}>
+			<Outline id="pdp7-tty" icon="📠" move={moveNode} title="Teletype" hint="What the program prints, and a keyboard" bind:open={ttyOpen} summary={ttyUnread ? `${ttyUnread > 999 ? '999+' : ttyUnread} new characters` : ''}>
 				{@render ttyRow()}
 			</Outline>
 		{/snippet}
 		{#snippet regsNode()}
-			<Outline id="pdp7-regs" move={moveNode} title="Front panel and registers" hint="The AC switches, the processor, the display and the device flags" bind:open={regsOpen} summary={halted ? 'Halted' : ''}>
+			<Outline id="pdp7-regs" icon="🎛️" menu={regsMenu} move={moveNode} title="Front panel and registers" hint="The AC switches, the processor, the display and the device flags" bind:open={regsOpen} summary={halted ? 'Halted' : ''}>
 				{@render frontPanel()}
 				{#if regs}{@render regsBody()}{/if}
 			</Outline>
 		{/snippet}
 		{#snippet memNode()}
-			<Outline id="pdp7-mem" move={moveNode} title="Memory" hint="{CORE / 1024}K of 18-bit words" bind:open={memOpen}>
+			<Outline id="pdp7-mem" icon="🧠" menu={memMenu} move={moveNode} title="Memory" hint="{CORE / 1024}K of 18-bit words" bind:open={memOpen}>
 				{@render memBody()}
 			</Outline>
 		{/snippet}
@@ -4291,12 +4319,12 @@
 			</Outline>
 		{/snippet}
 		{#snippet snapsNode()}
-			<Outline id="pdp7-snaps" move={moveNode} title="Snapshots" hint="Snapshots of this program: save, load, rename, delete, download, upload" bind:open={snapsOpen}>
+			<Outline id="pdp7-snaps" icon="📸" move={moveNode} title="Snapshots" hint="Snapshots of this program: save, load, rename, delete, download, upload" bind:open={snapsOpen}>
 				{@render snapsBody()}
 			</Outline>
 		{/snippet}
 		{#snippet configNode()}
-			<Outline id="pdp7-config" move={moveNode} title="Settings" hint="Settings for the teletype and more. Each program sets them for you when you choose it." bind:open={configOpen}>
+			<Outline id="pdp7-config" icon="🔧" move={moveNode} title="Settings" hint="Settings for the teletype and more. Each program sets them for you when you choose it." bind:open={configOpen}>
 				{@render configBody()}
 			</Outline>
 		{/snippet}
