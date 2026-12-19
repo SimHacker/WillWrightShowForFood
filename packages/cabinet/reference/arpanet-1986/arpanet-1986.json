@@ -1,0 +1,1660 @@
+{
+ "name": "arpanet-1986",
+ "description": "the ARPANET of May 1986: every IMP and line of the table Mike Brescia (BBN) mailed Don Hopkins on 30 May 1986; IMPs only, no hosts yet",
+ "inherit": {
+  "from": "../network.json",
+  "keys": [
+   "sources",
+   "settings",
+   "portoffset",
+   "runtime"
+  ]
+ },
+ "history": {
+  "date": "1986-05-30",
+  "source": "Mike Brescia <brescia@bbnccv.arpa> to Don Hopkins, \"Re: network maps\", 30 May 86: \"the line number (arbitrary identifier) and then the imp at each end, along with the modem port number at each imp\"",
+  "data": "reference/arpanet-1986/brescia-1986-05-30.txt in WillWrightShowForFood packages/cabinet, made into this file by scripts/arpanet-1986.mjs",
+  "numbers": "IMPs numbered 63 or less keep their 1986 number; the others (1986 numbers 68-126) get the lowest free numbers, their 1986 number in history.number",
+  "modems": "the IMP 3050 program numbers modem lines 1-5 per IMP in the order of \"lines\" (here the 1986 line number); the 1986 C/30 modem ports are in each line's history.ports",
+  "imp_types": "in 1986 these were mostly C/30 IMPs; all run here as H316 with the IMP 3050 program",
+  "pseudoscientific": "Don's PSIBER pictures of this map, one page per IMP: www.art.net/~hopkins/Don/arpanet/index-large.html, later donhopkins.com/home/catalog/arpanet/"
+ },
+ "live": {
+  "imps": [
+   6,
+   44,
+   13,
+   31,
+   5,
+   63,
+   19,
+   9
+  ],
+  "note": "MIT (MIT6, MIT44, MIT77), CCA, RCC5, BBN63, BBN82 and HARV: the IMPs between MIT and BBN"
+ },
+ "imps": [
+  {
+   "number": 1,
+   "site": "UCLA",
+   "type": "IMP",
+   "history": {
+    "name": "UCLA",
+    "number": 1
+   }
+  },
+  {
+   "number": 2,
+   "site": "SRI2",
+   "type": "IMP",
+   "history": {
+    "name": "SRI2",
+    "number": 2
+   }
+  },
+  {
+   "number": 3,
+   "site": "SAC2",
+   "type": "IMP",
+   "history": {
+    "name": "SAC2",
+    "number": 3
+   }
+  },
+  {
+   "number": 4,
+   "site": "UTAH",
+   "type": "IMP",
+   "history": {
+    "name": "UTAH",
+    "number": 4
+   }
+  },
+  {
+   "number": 5,
+   "site": "RCC5",
+   "type": "IMP",
+   "history": {
+    "name": "RCC5",
+    "number": 5
+   }
+  },
+  {
+   "number": 6,
+   "site": "MIT6",
+   "type": "IMP",
+   "history": {
+    "name": "MIT6",
+    "number": 6
+   }
+  },
+  {
+   "number": 7,
+   "site": "RAND",
+   "type": "IMP",
+   "history": {
+    "name": "RAND",
+    "number": 7
+   }
+  },
+  {
+   "number": 8,
+   "site": "LBL2",
+   "type": "IMP",
+   "history": {
+    "name": "LBL2",
+    "number": 68
+   }
+  },
+  {
+   "number": 9,
+   "site": "HARV",
+   "type": "IMP",
+   "history": {
+    "name": "HARV",
+    "number": 9
+   }
+  },
+  {
+   "number": 10,
+   "site": "LINC",
+   "type": "IMP",
+   "history": {
+    "name": "LINC",
+    "number": 10
+   }
+  },
+  {
+   "number": 11,
+   "site": "STAN",
+   "type": "IMP",
+   "history": {
+    "name": "STAN",
+    "number": 11
+   }
+  },
+  {
+   "number": 12,
+   "site": "SRI12",
+   "type": "IMP",
+   "history": {
+    "name": "SRI12",
+    "number": 12
+   }
+  },
+  {
+   "number": 13,
+   "site": "MIT77",
+   "type": "IMP",
+   "history": {
+    "name": "MIT77",
+    "number": 77
+   }
+  },
+  {
+   "number": 14,
+   "site": "CMU",
+   "type": "IMP",
+   "history": {
+    "name": "CMU",
+    "number": 14
+   }
+  },
+  {
+   "number": 15,
+   "site": "UROCH",
+   "type": "IMP",
+   "history": {
+    "name": "UROCH",
+    "number": 15
+   }
+  },
+  {
+   "number": 16,
+   "site": "BERK",
+   "type": "IMP",
+   "history": {
+    "name": "BERK",
+    "number": 78
+   }
+  },
+  {
+   "number": 17,
+   "site": "DEC",
+   "type": "IMP",
+   "history": {
+    "name": "DEC",
+    "number": 79
+   }
+  },
+  {
+   "number": 18,
+   "site": "SAC",
+   "type": "IMP",
+   "history": {
+    "name": "SAC",
+    "number": 80
+   }
+  },
+  {
+   "number": 19,
+   "site": "BBN82",
+   "type": "IMP",
+   "history": {
+    "name": "BBN82",
+    "number": 82
+   }
+  },
+  {
+   "number": 20,
+   "site": "DCEC",
+   "type": "IMP",
+   "history": {
+    "name": "DCEC",
+    "number": 20
+   }
+  },
+  {
+   "number": 21,
+   "site": "COLUM",
+   "type": "IMP",
+   "history": {
+    "name": "COLUM",
+    "number": 89
+   }
+  },
+  {
+   "number": 22,
+   "site": "ISI22",
+   "type": "IMP",
+   "history": {
+    "name": "ISI22",
+    "number": 22
+   }
+  },
+  {
+   "number": 23,
+   "site": "USC",
+   "type": "IMP",
+   "history": {
+    "name": "USC",
+    "number": 23
+   }
+  },
+  {
+   "number": 24,
+   "site": "WASH",
+   "type": "IMP",
+   "history": {
+    "name": "WASH",
+    "number": 91
+   }
+  },
+  {
+   "number": 25,
+   "site": "CSS",
+   "type": "IMP",
+   "history": {
+    "name": "CSS",
+    "number": 25
+   }
+  },
+  {
+   "number": 26,
+   "site": "WISC",
+   "type": "IMP",
+   "history": {
+    "name": "WISC",
+    "number": 94
+   }
+  },
+  {
+   "number": 27,
+   "site": "ISI27",
+   "type": "IMP",
+   "history": {
+    "name": "ISI27",
+    "number": 27
+   }
+  },
+  {
+   "number": 28,
+   "site": "ARPA",
+   "type": "IMP",
+   "history": {
+    "name": "ARPA",
+    "number": 28
+   }
+  },
+  {
+   "number": 29,
+   "site": "UDEL",
+   "type": "IMP",
+   "history": {
+    "name": "UDEL",
+    "number": 96
+   }
+  },
+  {
+   "number": 30,
+   "site": "BRX25",
+   "type": "IMP",
+   "history": {
+    "name": "BRX25",
+    "number": 99
+   }
+  },
+  {
+   "number": 31,
+   "site": "CCA",
+   "type": "IMP",
+   "history": {
+    "name": "CCA",
+    "number": 31
+   }
+  },
+  {
+   "number": 32,
+   "site": "XEROX",
+   "type": "IMP",
+   "history": {
+    "name": "XEROX",
+    "number": 32
+   }
+  },
+  {
+   "number": 33,
+   "site": "SR107",
+   "type": "IMP",
+   "history": {
+    "name": "SR107",
+    "number": 107
+   }
+  },
+  {
+   "number": 34,
+   "site": "MTR2",
+   "type": "IMP",
+   "history": {
+    "name": "MTR2",
+    "number": 111
+   }
+  },
+  {
+   "number": 35,
+   "site": "ARADC",
+   "type": "IMP",
+   "history": {
+    "name": "ARADC",
+    "number": 119
+   }
+  },
+  {
+   "number": 36,
+   "site": "US121",
+   "type": "IMP",
+   "history": {
+    "name": "US121",
+    "number": 121
+   }
+  },
+  {
+   "number": 37,
+   "site": "PURDU",
+   "type": "IMP",
+   "history": {
+    "name": "PURDU",
+    "number": 37
+   }
+  },
+  {
+   "number": 38,
+   "site": "BRAGG",
+   "type": "IMP",
+   "history": {
+    "name": "BRAGG",
+    "number": 38
+   }
+  },
+  {
+   "number": 39,
+   "site": "NSA2",
+   "type": "IMP",
+   "history": {
+    "name": "NSA2",
+    "number": 126
+   }
+  },
+  {
+   "number": 44,
+   "site": "MIT44",
+   "type": "IMP",
+   "history": {
+    "name": "MIT44",
+    "number": 44
+   }
+  },
+  {
+   "number": 46,
+   "site": "COLNS",
+   "type": "IMP",
+   "history": {
+    "name": "COLNS",
+    "number": 46
+   }
+  },
+  {
+   "number": 51,
+   "site": "SRI51",
+   "type": "IMP",
+   "history": {
+    "name": "SRI51",
+    "number": 51
+   }
+  },
+  {
+   "number": 52,
+   "site": "ISI52",
+   "type": "IMP",
+   "history": {
+    "name": "ISI52",
+    "number": 52
+   }
+  },
+  {
+   "number": 54,
+   "site": "CIT",
+   "type": "IMP",
+   "history": {
+    "name": "CIT",
+    "number": 54
+   }
+  },
+  {
+   "number": 56,
+   "site": "SUMEX",
+   "type": "IMP",
+   "history": {
+    "name": "SUMEX",
+    "number": 56
+   }
+  },
+  {
+   "number": 62,
+   "site": "TEXAS",
+   "type": "IMP",
+   "history": {
+    "name": "TEXAS",
+    "number": 62
+   }
+  },
+  {
+   "number": 63,
+   "site": "BBN63",
+   "type": "IMP",
+   "history": {
+    "name": "BBN63",
+    "number": 63
+   }
+  }
+ ],
+ "lines": [
+  {
+   "imps": [
+    5,
+    63
+   ],
+   "history": {
+    "line": 1,
+    "ends": [
+     "RCC5",
+     "BBN63"
+    ],
+    "ports": [
+     5,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    6,
+    31
+   ],
+   "history": {
+    "line": 2,
+    "ends": [
+     "MIT6",
+     "CCA"
+    ],
+    "ports": [
+     0,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    1,
+    27
+   ],
+   "history": {
+    "line": 3,
+    "ends": [
+     "UCLA",
+     "ISI27"
+    ],
+    "ports": [
+     4,
+     4
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    12,
+    33
+   ],
+   "history": {
+    "line": 4,
+    "ends": [
+     "SRI12",
+     "SR107"
+    ],
+    "ports": [
+     0,
+     3
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    23,
+    54
+   ],
+   "history": {
+    "line": 5,
+    "ends": [
+     "USC",
+     "CIT"
+    ],
+    "ports": [
+     2,
+     0
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    1,
+    54
+   ],
+   "history": {
+    "line": 7,
+    "ends": [
+     "UCLA",
+     "CIT"
+    ],
+    "ports": [
+     0,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    2,
+    32
+   ],
+   "history": {
+    "line": 8,
+    "ends": [
+     "SRI2",
+     "XEROX"
+    ],
+    "ports": [
+     2,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    3,
+    18
+   ],
+   "history": {
+    "line": 10,
+    "ends": [
+     "SAC2",
+     "SAC"
+    ],
+    "ports": [
+     0,
+     0
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    20,
+    39
+   ],
+   "history": {
+    "line": 11,
+    "ends": [
+     "DCEC",
+     "NSA2"
+    ],
+    "ports": [
+     1,
+     0
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    11,
+    22
+   ],
+   "history": {
+    "line": 12,
+    "ends": [
+     "STAN",
+     "ISI22"
+    ],
+    "ports": [
+     1,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    9,
+    19
+   ],
+   "history": {
+    "line": 13,
+    "ends": [
+     "HARV",
+     "BBN82"
+    ],
+    "ports": [
+     0,
+     4
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    16,
+    24
+   ],
+   "history": {
+    "line": 14,
+    "ends": [
+     "BERK",
+     "WASH"
+    ],
+    "ports": [
+     0,
+     0
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    10,
+    34
+   ],
+   "history": {
+    "line": 15,
+    "ends": [
+     "LINC",
+     "MTR2"
+    ],
+    "ports": [
+     4,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    10,
+    35
+   ],
+   "history": {
+    "line": 16,
+    "ends": [
+     "LINC",
+     "ARADC"
+    ],
+    "ports": [
+     1,
+     0
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    20,
+    28
+   ],
+   "history": {
+    "line": 18,
+    "ends": [
+     "DCEC",
+     "ARPA"
+    ],
+    "ports": [
+     0,
+     4
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    25,
+    34
+   ],
+   "history": {
+    "line": 19,
+    "ends": [
+     "CSS",
+     "MTR2"
+    ],
+    "ports": [
+     0,
+     0
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    19,
+    21
+   ],
+   "history": {
+    "line": 20,
+    "ends": [
+     "BBN82",
+     "COLUM"
+    ],
+    "ports": [
+     0,
+     0
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    25,
+    28
+   ],
+   "history": {
+    "line": 21,
+    "ends": [
+     "CSS",
+     "ARPA"
+    ],
+    "ports": [
+     2,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    14,
+    21
+   ],
+   "history": {
+    "line": 22,
+    "ends": [
+     "CMU",
+     "COLUM"
+    ],
+    "ports": [
+     2,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    46,
+    62
+   ],
+   "history": {
+    "line": 28,
+    "ends": [
+     "COLNS",
+     "TEXAS"
+    ],
+    "ports": [
+     3,
+     3
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    46,
+    18
+   ],
+   "history": {
+    "line": 29,
+    "ends": [
+     "COLNS",
+     "SAC"
+    ],
+    "ports": [
+     5,
+     4
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    4,
+    24
+   ],
+   "history": {
+    "line": 30,
+    "ends": [
+     "UTAH",
+     "WASH"
+    ],
+    "ports": [
+     3,
+     3
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    5,
+    31
+   ],
+   "history": {
+    "line": 31,
+    "ends": [
+     "RCC5",
+     "CCA"
+    ],
+    "ports": [
+     2,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    32,
+    56
+   ],
+   "history": {
+    "line": 35,
+    "ends": [
+     "XEROX",
+     "SUMEX"
+    ],
+    "ports": [
+     0,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    7,
+    52
+   ],
+   "history": {
+    "line": 36,
+    "ends": [
+     "RAND",
+     "ISI52"
+    ],
+    "ports": [
+     0,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    32,
+    16
+   ],
+   "history": {
+    "line": 37,
+    "ends": [
+     "XEROX",
+     "BERK"
+    ],
+    "ports": [
+     2,
+     3
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    15,
+    26
+   ],
+   "history": {
+    "line": 42,
+    "ends": [
+     "UROCH",
+     "WISC"
+    ],
+    "ports": [
+     1,
+     3
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    10,
+    13
+   ],
+   "history": {
+    "line": 45,
+    "ends": [
+     "LINC",
+     "MIT77"
+    ],
+    "ports": [
+     2,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    2,
+    16
+   ],
+   "history": {
+    "line": 47,
+    "ends": [
+     "SRI2",
+     "BERK"
+    ],
+    "ports": [
+     6,
+     4
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    11,
+    51
+   ],
+   "history": {
+    "line": 48,
+    "ends": [
+     "STAN",
+     "SRI51"
+    ],
+    "ports": [
+     3,
+     0
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    25,
+    29
+   ],
+   "history": {
+    "line": 50,
+    "ends": [
+     "CSS",
+     "UDEL"
+    ],
+    "ports": [
+     1,
+     1
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    9,
+    17
+   ],
+   "history": {
+    "line": 61,
+    "ends": [
+     "HARV",
+     "DEC"
+    ],
+    "ports": [
+     1,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    7,
+    23
+   ],
+   "history": {
+    "line": 65,
+    "ends": [
+     "RAND",
+     "USC"
+    ],
+    "ports": [
+     1,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    11,
+    56
+   ],
+   "history": {
+    "line": 67,
+    "ends": [
+     "STAN",
+     "SUMEX"
+    ],
+    "ports": [
+     2,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    8,
+    16
+   ],
+   "history": {
+    "line": 71,
+    "ends": [
+     "LBL2",
+     "BERK"
+    ],
+    "ports": [
+     1,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    31,
+    29
+   ],
+   "history": {
+    "line": 72,
+    "ends": [
+     "CCA",
+     "UDEL"
+    ],
+    "ports": [
+     0,
+     2
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    10,
+    17
+   ],
+   "history": {
+    "line": 74,
+    "ends": [
+     "LINC",
+     "DEC"
+    ],
+    "ports": [
+     3,
+     0
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    4,
+    8
+   ],
+   "history": {
+    "line": 76,
+    "ends": [
+     "UTAH",
+     "LBL2"
+    ],
+    "ports": [
+     0,
+     0
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    2,
+    46
+   ],
+   "history": {
+    "line": 77,
+    "ends": [
+     "SRI2",
+     "COLNS"
+    ],
+    "ports": [
+     5,
+     4
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    22,
+    27
+   ],
+   "history": {
+    "line": 78,
+    "ends": [
+     "ISI22",
+     "ISI27"
+    ],
+    "ports": [
+     0,
+     2
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    23,
+    36
+   ],
+   "history": {
+    "line": 79,
+    "ends": [
+     "USC",
+     "US121"
+    ],
+    "ports": [
+     4,
+     4
+    ],
+    "medium": "land",
+    "kbps": 19.2
+   }
+  },
+  {
+   "imps": [
+    23,
+    28
+   ],
+   "history": {
+    "line": 87,
+    "ends": [
+     "USC",
+     "ARPA"
+    ],
+    "ports": [
+     0,
+     2
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    1,
+    32
+   ],
+   "history": {
+    "line": 90,
+    "ends": [
+     "UCLA",
+     "XEROX"
+    ],
+    "ports": [
+     3,
+     3
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    20,
+    38
+   ],
+   "history": {
+    "line": 100,
+    "ends": [
+     "DCEC",
+     "BRAGG"
+    ],
+    "ports": [
+     4,
+     3
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    22,
+    52
+   ],
+   "history": {
+    "line": 102,
+    "ends": [
+     "ISI22",
+     "ISI52"
+    ],
+    "ports": [
+     1,
+     0
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    2,
+    51
+   ],
+   "history": {
+    "line": 107,
+    "ends": [
+     "SRI2",
+     "SRI51"
+    ],
+    "ports": [
+     3,
+     3
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    6,
+    44
+   ],
+   "history": {
+    "line": 109,
+    "ends": [
+     "MIT6",
+     "MIT44"
+    ],
+    "ports": [
+     1,
+     0
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    27,
+    52
+   ],
+   "history": {
+    "line": 110,
+    "ends": [
+     "ISI27",
+     "ISI52"
+    ],
+    "ports": [
+     1,
+     1
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    44,
+    13
+   ],
+   "history": {
+    "line": 114,
+    "ends": [
+     "MIT44",
+     "MIT77"
+    ],
+    "ports": [
+     1,
+     0
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    6,
+    13
+   ],
+   "history": {
+    "line": 115,
+    "ends": [
+     "MIT6",
+     "MIT77"
+    ],
+    "ports": [
+     2,
+     2
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    51,
+    33
+   ],
+   "history": {
+    "line": 120,
+    "ends": [
+     "SRI51",
+     "SR107"
+    ],
+    "ports": [
+     2,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    2,
+    33
+   ],
+   "history": {
+    "line": 123,
+    "ends": [
+     "SRI2",
+     "SR107"
+    ],
+    "ports": [
+     4,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    18,
+    26
+   ],
+   "history": {
+    "line": 124,
+    "ends": [
+     "SAC",
+     "WISC"
+    ],
+    "ports": [
+     2,
+     1
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    15,
+    35
+   ],
+   "history": {
+    "line": 128,
+    "ends": [
+     "UROCH",
+     "ARADC"
+    ],
+    "ports": [
+     0,
+     1
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    63,
+    19
+   ],
+   "history": {
+    "line": 130,
+    "ends": [
+     "BBN63",
+     "BBN82"
+    ],
+    "ports": [
+     5,
+     1
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    5,
+    15
+   ],
+   "history": {
+    "line": 137,
+    "ends": [
+     "RCC5",
+     "UROCH"
+    ],
+    "ports": [
+     0,
+     2
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    1,
+    62
+   ],
+   "history": {
+    "line": 144,
+    "ends": [
+     "UCLA",
+     "TEXAS"
+    ],
+    "ports": [
+     2,
+     5
+    ],
+    "medium": "land",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    14,
+    20
+   ],
+   "history": {
+    "line": 145,
+    "ends": [
+     "CMU",
+     "DCEC"
+    ],
+    "ports": [
+     4,
+     3
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    14,
+    37
+   ],
+   "history": {
+    "line": 146,
+    "ends": [
+     "CMU",
+     "PURDU"
+    ],
+    "ports": [
+     3,
+     5
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    5,
+    19
+   ],
+   "history": {
+    "line": 151,
+    "ends": [
+     "RCC5",
+     "BBN82"
+    ],
+    "ports": [
+     3,
+     3
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    38,
+    62
+   ],
+   "history": {
+    "line": 152,
+    "ends": [
+     "BRAGG",
+     "TEXAS"
+    ],
+    "ports": [
+     2,
+     4
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  },
+  {
+   "imps": [
+    63,
+    30
+   ],
+   "history": {
+    "line": 154,
+    "ends": [
+     "BBN63",
+     "BRX25"
+    ],
+    "ports": [
+     3,
+     0
+    ],
+    "medium": "in-house",
+    "kbps": 50
+   }
+  },
+  {
+   "imps": [
+    4,
+    18
+   ],
+   "history": {
+    "line": 156,
+    "ends": [
+     "UTAH",
+     "SAC"
+    ],
+    "ports": [
+     2,
+     3
+    ],
+    "medium": "land",
+    "kbps": 56
+   }
+  }
+ ],
+ "hosts": []
+}

@@ -159,6 +159,13 @@ arpanet-zoo's control room is for its operator. Ours is for visitors, and comes 
   messages per second. The map is drawn from `/api/topology` and our own segment's state, in
   BBN's logical-map style. Each host is a link with a pie of dispositions: TELNET to it, open its
   console read-only, show it on the map, open its page.
+- **The 1986 map.** Mike Brescia's line table of May 1986
+  ([reference/arpanet-1986/](reference/arpanet-1986/README.md)) is the map Don drew in PSIBER
+  and later on the web, with a page per IMP. It also loads in arpanet-zoo as `arpanet-1986.json`:
+  47 IMPs and 63 lines on the IMP 3050 program, 16 of the IMPs renumbered. On the map, each IMP
+  is a node with its 1986 name. Each line is labelled with its 1986 number and speed, and drawn
+  lit when the running network has it up. PSIBER's views of the same network of objects are a
+  second way to look at it.
 - **IMP panels** drawn from `/api/imp/N` and our browser IMPs' own registers: the H316's lights
   and switches, and each line's counts.
 - **Terminals** are the cabinet's own: the Teletype, the H19 on the Apple, the Datapoint and

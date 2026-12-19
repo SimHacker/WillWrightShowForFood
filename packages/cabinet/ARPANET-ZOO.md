@@ -101,6 +101,10 @@ How it is built, layer by layer: [ARPANET-ZOO-ARCHITECTURE.md](ARPANET-ZOO-ARCHI
 4. **Their control room, our webtop.** Their page and ours solve the same problems (a map,
    consoles as tabs, a front panel, a log). Our outline, Places and pie menus could host their
    panels, and their logical map and lamp panel are things our pages lack.
+5. **The ARPANET of 1986.** arpanet-zoo has the networks of 1973 and 1975. Mike Brescia's line
+   table of May 1986, which Don has kept since then, describes a third
+   ([reference/arpanet-1986/](reference/arpanet-1986/README.md)). It comes as a network file in
+   their format, with 47 IMPs and 63 lines, ready to offer aap for `networks/`.
 
 ## To ask first
 
