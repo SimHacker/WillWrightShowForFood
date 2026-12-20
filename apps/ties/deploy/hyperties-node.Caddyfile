@@ -16,6 +16,20 @@ hyperties.org {
 	@immutable path /_app/immutable/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
+	# Shared memory, opted into per page: ?shared=1 makes the page cross-origin isolated, so a
+	# machine's worker can put core in a SharedArrayBuffer and the page read it directly. Only
+	# that page loses embeds that don't allow it; every other page is served as before.
+	# credentialless, not require-corp, so cross-origin images still load (Chrome, Firefox);
+	# browsers without it simply aren't isolated, and the page asks the worker as always.
+	@shared query shared=1
+	header @shared Cross-Origin-Opener-Policy "same-origin"
+	header @shared Cross-Origin-Embedder-Policy "credentialless"
+
+	# A worker started by an isolated page must carry a compatible policy of its own. On a page
+	# that isn't isolated this changes nothing the workers fetch: same-origin packs, and CORS.
+	@workers path /_app/immutable/workers/*
+	header @workers Cross-Origin-Embedder-Policy "credentialless"
+
 	handle /proxy/* {
 		reverse_proxy hyperties:3000
 	}

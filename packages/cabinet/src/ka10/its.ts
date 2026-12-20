@@ -8,8 +8,8 @@ import { type Ka10Box, loadKa10, saveKa10 } from "./snapshot.js";
 /** Which engine steps the processor: SIMH's code ported, or the hand-written halves. */
 export type RungName = "simh" | "halves";
 
-export function makeRung(rung: RungName): Ka10Rung {
-	const opts = { memWords: 1024 * 1024, its: true, mpx: true };
+export function makeRung(rung: RungName, shared = false): Ka10Rung {
+	const opts = { memWords: 1024 * 1024, its: true, mpx: true, shared };
 	return rung === "halves" ? new Ka10Halves(opts) : new Ka10(opts);
 }
 
@@ -28,8 +28,9 @@ export class ItsMachine {
 	output = "";
 
 	/** `print` gets the console's characters, `lineOut` the TK10's, with the line 0–15 (TTY 1–16). */
-	constructor(opts: { rung?: RungName; now?: () => Date; print?: (ch: number) => void; lineOut?: (line: number, ch: number) => void } = {}) {
-		this.cpu = makeRung(opts.rung ?? "simh");
+	/** `shared` puts the halves rung's core in shared memory, where the host allows it. */
+	constructor(opts: { rung?: RungName; shared?: boolean; now?: () => Date; print?: (ch: number) => void; lineOut?: (line: number, ch: number) => void } = {}) {
+		this.cpu = makeRung(opts.rung ?? "simh", opts.shared);
 		this.cty = new Cty(this.cpu, (ch) => {
 			this.output += String.fromCharCode(ch);
 			opts.print?.(ch);

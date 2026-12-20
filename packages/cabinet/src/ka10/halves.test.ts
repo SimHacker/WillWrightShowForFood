@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { Ka10Halves } from "./halves.js";
+import { Ka10Halves, lookSourceOf, lookWord } from "./halves.js";
 import { Ka10 } from "./ka10.js";
 
 const FMASK = 0o777777777777n;
@@ -95,4 +95,38 @@ test("ASHC agrees with the SIMH port, overflow and C's shift counts mod 64 inclu
 	b.PC = 0o1000;
 	b.step(1);
 	assert.equal(b.coprocessed[0o244], 0);
+});
+
+test("shared core: the page's lookWord reads what look reads, through ITS's page tables", () => {
+	const cpu = new Ka10Halves({ memWords: 64 * 1024, its: true, shared: true });
+	const core = cpu.sharedCore();
+	assert.ok(core, "core is shared where SharedArrayBuffer exists");
+	for (let i = 0; i < cpu.memWords; i++) {
+		cpu.L[i] = i & 0o777777;
+		cpu.R[i] = (i * 7) & 0o777777;
+	}
+	for (let i = 0; i < 16; i++) cpu.FM[i] = 0o1000 + i;
+	// User pages 0 and 1 map to physical pages 5 and 9; the table is at 0o1000.
+	cpu.L[0o1000] = (2 << 16) | 5;
+	cpu.R[0o1000] = (1 << 16) | 9;
+	cpu.page_enable = 1;
+	cpu.dbr1 = (7 << 19) | 0o1000;
+	cpu.PC = 0o2345;
+	cpu.FLAGS = 0o200;
+	cpu.publishLook();
+	const page = lookSourceOf({ L: new Uint32Array(core.L), R: new Uint32Array(core.R), regs: new Float64Array(core.regs), memWords: core.memWords });
+	assert.equal(page.PC, 0o2345);
+	assert.equal(page.FLAGS, 0o200);
+	for (const user of [false, true]) {
+		for (const addr of [0, 7, 0o17, 0o20, 0o1777, 0o2000, 0o3777, 0o4000, 0o7777, 0o400000]) {
+			assert.equal(lookWord(page, addr, user), cpu.look(addr, user), `${user ? "user" : "exec"} ${addr.toString(8)}`);
+		}
+	}
+	assert.equal(lookWord(page, 0o100, true), (5 * 1024 + 0o100) * 262144 + (((5 * 1024 + 0o100) * 7) & 0o777777));
+	assert.equal(lookWord(page, 0o4000, true), null, "an unmapped page is null");
+});
+
+test("unshared core: no shared memory is offered", () => {
+	const cpu = new Ka10Halves({ memWords: 1024 });
+	assert.equal(cpu.sharedCore(), null);
 });

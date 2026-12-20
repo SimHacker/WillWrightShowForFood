@@ -17,6 +17,7 @@ export {
 	symbols10,
 	type Word10,
 } from "./disasm10.js";
+export { LOOK_REGS, type LookSource, lookSourceOf, lookWord, type SharedCore } from "./halves.js";
 export { ItsMachine, makeRung, type RungName } from "./its.js";
 export { Tops10Machine } from "./tops10.js";
 export { type Ka10Snapshot, loadKa10, saveKa10 } from "./snapshot.js";

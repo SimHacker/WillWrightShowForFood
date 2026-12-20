@@ -49,6 +49,10 @@ export interface Ka10Rung extends Ka10Bus {
 	setState(s: Ka10State): void;
 	/** A word as ITS (exec) or the running job (user) sees it, changing nothing; null where no page is (the halves rung has it). */
 	look?(addr: number, user: boolean): number | null;
+	/** Core and registers in shared memory, for another thread to read; null when not shared. */
+	sharedCore?(): import("./halves.js").SharedCore | null;
+	/** Copy the registers another thread reads with core into shared memory. */
+	publishLook?(): void;
 	saveMemory(): Uint8Array;
 	loadMemory(bytes: Uint8Array): void;
 }

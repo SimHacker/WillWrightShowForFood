@@ -17,8 +17,8 @@ export class Tops10Machine {
 	readonly dp: Rp10;
 	output = "";
 
-	constructor(opts: { rung?: RungName; print?: (ch: number) => void } = {}) {
-		const o = { memWords: 256 * 1024, its: false, mpx: false };
+	constructor(opts: { rung?: RungName; shared?: boolean; print?: (ch: number) => void } = {}) {
+		const o = { memWords: 256 * 1024, its: false, mpx: false, shared: !!opts.shared };
 		this.cpu = opts.rung === "halves" ? new Ka10Halves(o) : new Ka10(o);
 		this.cty = new Cty(this.cpu, (ch) => {
 			this.output += String.fromCharCode(ch);

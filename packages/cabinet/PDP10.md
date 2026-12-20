@@ -911,11 +911,15 @@ with `peek`. Each crossing is a message, about a frame late. So:
   the dance's notes are events the page plays when they arrive. Sound made from the instruction
   stream itself, sample by sample (an AM radio beside the CPU), needs the worker to post sample
   buffers the page plays a little late ([AM-RADIO.md](AM-RADIO.md)).
-- **No live view of core.** The memory node sees a snapshot per `peek`. A `SharedArrayBuffer`
-  would give the page and an audio worklet core, the registers and the counters live, but it needs
-  COOP/COEP headers that make the site cross-origin isolated, which breaks embedding other sites
-  (the video pop-ups); [WEB-BENCH.md](WEB-BENCH.md) and [DESIGN.md](DESIGN.md) keep to messages
-  until one thread stops being enough.
+- **A live view of core, opted into.** By default the memory node asks with `peek` and gets a
+  snapshot back. With `?shared=1` on the page's address (or the memory node's **shared** button,
+  which reloads the page), the server sends the cross-origin isolation headers, the worker puts
+  core in a `SharedArrayBuffer` (`Ka10Halves`' `shared` option), publishes the accumulators and
+  pager registers after every slice (`publishLook`), and the page reads words itself through the
+  same page-table walk (`lookWord`). It's an optimization: where the browser doesn't isolate the
+  page, everything works by asking, as before. Only the opted-in page loses embeds of sites that
+  don't allow it. A word read while the worker is writing it can show one half old and one half
+  new, which a monitor can live with. An audio worklet could read the same core next.
 
 **Planned: a switch, and measurements.** The worker stays the default. A toolbar switch runs the
 same machine on the page's thread instead, as the PDP-7 runs: the packs' chunks fetched with

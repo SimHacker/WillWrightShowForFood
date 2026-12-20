@@ -127,6 +127,24 @@
 		go(a, true);
 		if (!/^[0-7]+$/.test(text)) user = false;
 	}
+
+	// Shared memory is an optimization the page opts into: ?shared=1 makes the server send the
+	// cross-origin isolation headers, the worker puts core in a SharedArrayBuffer, and this panel
+	// reads words itself instead of asking. Switching reloads the page, so the machine restarts.
+	const asked = typeof location !== 'undefined' && new URL(location.href).searchParams.get('shared') === '1';
+	const sharedTitle = $derived(
+		pdp10.sharedMemory
+			? "Reading the KA10's memory directly, shared with its worker. Click to stop: reloads the page and restarts the machine."
+			: asked
+				? "This browser didn't make the page cross-origin isolated, so memory is read by asking the worker. Click to stop asking for it."
+				: 'Read memory directly instead of asking the worker each time. Reloads the page with ?shared=1 and restarts the machine; on that page, embedded videos may not load.'
+	);
+	function toggleShared() {
+		const u = new URL(location.href);
+		if (asked) u.searchParams.delete('shared');
+		else u.searchParams.set('shared', '1');
+		location.assign(u);
+	}
 </script>
 
 <div class="mem">
@@ -153,6 +171,7 @@
 		{#if pc >= 0}
 			<button type="button" class="mem-view mem-pc-go" title="Show the PC" onclick={showPc}>👉 PC {o6(pc)} {pcUser ? '(job)' : symbolic(pc, false) || '(ITS)'}</button>
 		{/if}
+		<button type="button" class="mem-view" class:on={pdp10.sharedMemory} aria-pressed={pdp10.sharedMemory} title={sharedTitle} onclick={toggleShared}>shared</button>
 	</div>
 	<div class="mem-bar">
 		<button type="button" class="icon" aria-label="Back" title="Back" disabled={!trail.length} onclick={goBack}>◀</button>

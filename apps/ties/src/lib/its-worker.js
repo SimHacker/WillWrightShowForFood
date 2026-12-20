@@ -27,7 +27,9 @@
 // log out an idle console; if not, the console's last input time is kept current once a second).
 //
 // The memory node: peek ({ from, count, user }) answers mem, the words as ITS or the running job
-// sees them, with the PC and the accumulators; once ITS is up, symbols posts exec DDT's table.
+// sees them, with the PC and the accumulators. When the page is cross-origin isolated, core is in
+// shared memory: the worker posts shared ({ core }) once, publishes the registers after every
+// slice, and the page reads words itself; once ITS is up, symbols posts exec DDT's table.
 // Jobs: every JOBS_MS, read out of core: on ITS as PEEK reads them (ka10/its-jobs.ts), posted as
 // { type: 'jobs', jobs, trees }; on TOPS-10 as SYSTAT reads them through GETTAB's tables
 // (ka10/tops10-jobs.ts), posted as { type: 'jobs10', jobs }; each when anything but a PC changed.
@@ -345,6 +347,7 @@ function slice() {
 		post({ type: 'out', text: out });
 		out = '';
 	}
+	cpu.publishLook?.();
 	stats(performance.now());
 	dance(performance.now());
 	if (!stopped) setTimeout(slice, fastNow ? 0 : 10);
@@ -371,7 +374,15 @@ async function begin(start) {
 		lastActive = performance.now();
 	};
 	onTops10 = tops10;
-	m = tops10 ? new Tops10Machine({ rung: 'halves', print }) : new ItsMachine({ rung: 'halves', print });
+	// Core in shared memory when the page is cross-origin isolated, so the memory panel reads it
+	// without asking; otherwise it asks with peek, as before.
+	const shared = !!globalThis.crossOriginIsolated;
+	m = tops10 ? new Tops10Machine({ rung: 'halves', shared, print }) : new ItsMachine({ rung: 'halves', shared, print });
+	const core = m.cpu.sharedCore?.() ?? null;
+	if (core) {
+		m.cpu.publishLook?.();
+		post({ type: 'shared', core });
+	}
 	tps = 1_000_000 * m.cpu.events.ticksPerUsec;
 	passAt = start.pass ?? '';
 	if (start.boot !== 'tape') {

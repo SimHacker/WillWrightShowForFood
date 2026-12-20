@@ -20,7 +20,7 @@ import dskdmpUrl from '../../../../packages/cabinet/its/dskdmp.rim?url';
 import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
 import tops10Warm from '../../../../packages/cabinet/tops10/warm.json';
-import { ItsDisplay } from '@wwsff/cabinet/ka10';
+import { ItsDisplay, lookSourceOf, lookWord } from '@wwsff/cabinet/ka10';
 import { endOf, Pdp10Tty } from '@wwsff/cabinet/lines';
 import { consolePorts } from './console-ports.js';
 import { ITS_CALLS, PDP10_REGIONS, PDP10_VOICES, Tally, dataSwitchWord, dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
@@ -72,6 +72,8 @@ const homeSteps = (login) => [
 const TAPES = /** @type {Record<string, string>} */ ({ 'dskdmp.rim': dskdmpUrl, 'hhtest.rim': hhtestUrl });
 /** Stands in what is waiting to print for something to do when the paper gets there (`#cues`). */
 const CUE = '\uE000';
+/** The KA10's user-mode flag (USER in ka10/defs.ts). */
+const USER_FLAG = 0o200;
 const RATE_KEY = 'pdp10-rate';
 const ZOOM_KEY = 'pdp10-zoom';
 const BAUD_KEY = 'pdp10-baud';
@@ -186,6 +188,14 @@ class Pdp10 {
 	#song = null;
 	/** @type {Worker | null} */
 	#worker = null;
+	/**
+	 * The worker's core and registers in shared memory, when the page is cross-origin isolated:
+	 * `peek` reads them itself instead of asking. An optimization; null means ask, as always.
+	 * @type {{ L: Uint32Array, R: Uint32Array, regs: Float64Array, memWords: number } | null}
+	 */
+	#shared = null;
+	/** Whether the memory node is reading shared memory directly. */
+	sharedMemory = $state(false);
 	baud = $state(keptBaud());
 	/** Characters ITS has sent that the paper has not printed yet. */
 	waiting = $state(0);
@@ -325,6 +335,8 @@ class Pdp10 {
 		this.halt = null;
 		this.stats = null;
 		this.mem = null;
+		this.#shared = null;
+		this.sharedMemory = false;
 		this.symbols = [];
 		this.jobs = null;
 		this.jobs10 = null;
@@ -420,12 +432,22 @@ class Pdp10 {
 
 	/** Ask for `count` words from `from`, as ITS sees them or, with `user`, the job running now; `mem` gets them. @param {number} from @param {number} count @param {boolean} user */
 	peek(from, count, user) {
-		this.#worker?.postMessage({ type: 'peek', from, count, user });
+		const core = this.#shared;
+		if (!core) {
+			this.#worker?.postMessage({ type: 'peek', from, count, user });
+			return;
+		}
+		const s = lookSourceOf(core);
+		const n = Math.max(0, Math.min(256, count | 0));
+		const words = Array.from({ length: n }, (_, i) => lookWord(s, (from + i) & 0o777777, user));
+		this.mem = { from, user, words, pc: s.PC, pcUser: (s.FLAGS & USER_FLAG) !== 0, acs: Array.from(s.FM) };
 	}
 
 	stop() {
 		this.#worker?.terminate();
 		this.#worker = null;
+		this.#shared = null;
+		this.sharedMemory = false;
 		for (const { no } of this.#asked.values()) no(new Error('The machine stopped.'));
 		this.#asked.clear();
 		this.running = false;
@@ -628,6 +650,11 @@ class Pdp10 {
 		}
 		else if (msg.type === 'stats') this.stats = msg;
 		else if (msg.type === 'mem') this.mem = msg;
+		else if (msg.type === 'shared') {
+			const { L, R, regs, memWords } = msg.core;
+			this.#shared = { L: new Uint32Array(L), R: new Uint32Array(R), regs: new Float64Array(regs), memWords };
+			this.sharedMemory = true;
+		}
 		else if (msg.type === 'symbols') this.symbols = msg.list;
 		else if (msg.type === 'jobs') this.jobs = { jobs: msg.jobs, trees: msg.trees };
 		else if (msg.type === 'jobs10') this.jobs10 = msg.jobs;
