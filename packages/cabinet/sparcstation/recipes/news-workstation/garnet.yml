@@ -2,22 +2,23 @@ recipe: garnet
 about: >
   Garnet 3.0, Brad Myers's user interface toolkit from Carnegie Mellon (1987-1994), on CMU
   Common Lisp 18a, with its demos controller open: one window with a button for each demo.
-  garnet.core has all of Garnet loaded (make-garnet.sh); /usr/local/bin/garnet starts it in the
-  top jet term and reconnects it to the X server, and (demos) opens the controller. Under
-  OpenWindows 3 and the Open Window Manager.
+  garnet.core has all of Garnet loaded (make-garnet.sh); /usr/local/bin/garnet starts it and
+  reconnects it to the X server, and (demos) opens the controller. Under OpenWindows 3 with
+  olwm, the plain X11 window manager, Garnet's Lisp in a cmdtool started on the display a while
+  after the window system.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
-  - openwin
-  - desktop-up
-  - mark: desktop
-  - click: [150, 30]
-    note: into the top jet term, so it takes the keys
-  - shell: xset m 1 1; clear; garnet
-  - mark: started
-  - wait: 120
-  - wait: { stable: 5, screen: 2, within: 600 }
-    note: the Lisp prompt, after (hello) lists what to type
+  - later: { delay: 60, command: "cmdtool -Wp 0 450 -Ws 900 400 garnet" }
+  - openwin-olwm
+  - mark: openwin
+  - wait: 240
+  - wait: { stable: 5, screen: 2, within: 900 }
+    note: the Lisp prompt in the cmdtool, after (hello) lists what to type
+  - click: { at: [450, 700], screen: 2 }
+    note: into the cmdtool, so it takes the keys
+  - wait: 5
+    note: olwm gives the cmdtool the focus before the first key
   - type: "(demos)\r"
   - mark: demos
   - wait: 120

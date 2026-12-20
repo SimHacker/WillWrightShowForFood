@@ -27,18 +27,37 @@ real Chaosnet. Browser support is out of scope for open-simh, the ITS project an
 
 ## Ours against SIMH on this Mac
 
-ITS was booted from the same four RP03 packs (PDP-10/its's `pdp10-ka` image), along the same path:
-DSKDMP, then `its` and Altmode G, to `KA ITS 1652 IN OPERATION`. That is 19.1 million
-instructions, or 59.6 simulated seconds.
+Two measurements, on the same Mac and under the same load.
+
+**Raw speed: a bare loop.** `SOJG 1,.` counting down 100 million, then HALT. No operating system
+and no clock are involved.
 
 | | Wall time | Speed |
 |---|---|---|
-| SIMH `pdp10-ka`, native, `set cpu noidle` | 2.62 s | about 7.3 MIPS |
-| Ours, halves rung, under Node | 0.98 s | 20.5 MIPS |
+| SIMH `pdp10-ka`, the build in `~/GroundUp/git/simh` | 1.96 s | about 51 MIPS |
+| SIMH `pdp10-ka`, rebuilt at `-O3` | 1.87 s | about 53 MIPS |
+| Ours, halves rung, under Node | 2.14 s | 46.8 MIPS |
 
-Ours is the port of SIMH's `kx10_cpu.c` plus the hand-written halves rung (18-bit halves in
-`Uint32Array`s). The port itself runs at about 7 MIPS ([PDP10.md](PDP10.md)), the same as SIMH.
-A real KA10 ran about 0.35 MIPS.
+Per instruction, the halves rung is within about 10% of native SIMH. The SIMH port in TypeScript
+runs about a third as fast on the ITS boot (6.6 against 20.8 MIPS), because it keeps SIMH's
+64-bit words as BigInts. The halves rung
+keeps a word as a double below 2^36 and core as two `Uint32Array`s of 18-bit halves. V8 compiles
+that to integer and float operations, with no BigInt and no allocation.
+
+**Booting ITS.** From the same four RP03 packs, along the same path: DSKDMP, then `its` and
+Altmode G, to `KA ITS 1652 IN OPERATION`.
+
+| | Wall time | What ITS's clock read |
+|---|---|---|
+| SIMH `pdp10-ka`, `set cpu noidle` | 2.4–2.7 s | 5.4 s: 323 ticks at 60 Hz, calibrated to the wall clock |
+| Ours, halves rung | 0.96 s | 59.6 s, on 19.1 million instructions |
+
+Ours is 2.5 times faster to boot, but the CPU isn't the reason. ITS's boot waits on its clock.
+SIMH's clock follows the wall: ITS's waits take real time, and SIMH spins at full speed through
+them. Ours follows a KA10's instruction times: a wait costs what a real KA10 would have executed
+in it, and the simulated clock runs ahead of the wall. A real KA10 ran about 0.35 MIPS, so our
+59.6 simulated seconds are about what the real machine took. SIMH's `set clock nocalibrate` did
+not change its calibration in this build.
 
 Feature by feature:
 

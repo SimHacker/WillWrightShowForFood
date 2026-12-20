@@ -93,15 +93,60 @@ lost. So the switch gets a new kind of port. No browser ever sends real UDP.
   keeps arpanet-zoo's idle rule: it sleeps when it has nothing to do and runs on the wall clock.
   An IMP that must stay up runs on the gateway, not in a tab.
 
+## Our own runner: the same code in the page and in Node
+
+arpanet-zoo's `arpa` needs Linux: it reads `/proc`, copies disks with Linux calls, and runs each
+node as a process in tmux. Ours does the same job with none of that. It is TypeScript, and it
+runs one way in a browser and in Node.
+
+- **One description.** It reads arpanet-zoo's `network.json` format, so their networks and ours
+  load alike. Two extensions:
+  - IMPs marked `"level": "high"` lift the IMP program's limits: IMP numbers above 63 and more
+    than four hosts an IMP.
+  - A `"net"` field on IMPs and hosts (`arpanet`, `milnet`), with gateways listed on both.
+- **Nodes are workers.** Every IMP and host runs in a Web Worker in the page, or a
+  `worker_threads` worker in Node, from the same module. A node reports its own state: lines up,
+  messages counted, the system's prompt seen. The runner asks the nodes; there is no `/proc`.
+- **Disks are our packs.** They are read over HTTP with Range requests and written to an overlay,
+  as the KA10's RP03s are now. Nothing is copied. A node's snapshot is our snapshot zip. The
+  network's snapshot is every node's, plus each line's state.
+- **The links are the switch** (below). Between workers in one page, or in one Node process, the
+  switch delivers directly. Between pages, and between a page and the server, the links are
+  WebRTC data channels: the browser's own, and werift in Node.
+- **Real UDP only on the server.** The gateway is a Node process on the Linux VM. It is the one
+  place a link leaves for real UDP: to SIMH's `h316` and KA10, to an arpanet-zoo segment's ports
+  or `AZ` bridges, and to cbridge for Chaosnet. A browser never sends UDP, and a page never
+  needs the server unless it joins something outside itself.
+- **The CLI is the page's runner in Node.** `node scripts/arpa.mjs` takes `arpa`'s verbs: `list`,
+  `status`, `graph`, `up`, `down`, `console`, `tty`, `telnet` and `snapshot`. It runs the same
+  workers. A test that passes on the command line passes in the page, and the server's
+  always-on IMPs are this CLI under systemd.
+- **Terminals are ours.** A node's console is a byte stream to the cabinet's terminals in the
+  page, or to stdin and stdout in the CLI. There is no tmux.
+
+## IMPs at two levels
+
+- **Instruction level.** The H316 in TypeScript runs BBN's IMP program 3050, for the 1970s
+  networks. It is what a visitor sees with lights on a panel. It keeps the program's limits:
+  IMPs 0–63, five lines, and four interfaces shared between lines and hosts.
+- **High level.** An IMP written in TypeScript, as Titan is: 1822 to its hosts, routing, RFNMs,
+  and line up and down. It has neither limit. The 1986 networks need it: 47 ARPANET IMPs numbered
+  up to 126, MILNET's 123 up to 195, and up to 15 hosts on one IMP.
+- **Both at once.** The two meet at the host interface, 1822, which is easy: a host can't tell
+  which level its IMP is. They also meet on modem lines, where the high-level IMP has to speak
+  the IMP-to-IMP protocol, with the 3050 program's source as its specification. A stretch of
+  network can run at high level while the IMPs a visitor opens run as H316s. To its neighbours,
+  swapping an IMP from one level to the other looks like that IMP restarting, and they route
+  around it.
+
 ## Where each piece runs
 
-Each of these can run natively next to arpanet-zoo, in Node on the server, or in a browser. Each
-step works without the next.
+Each step works without the next.
 
-1. **Our segment on the VM.** arpanet-zoo itself, unchanged, on the hyperties.org VM, as a
-   segment with an IMP number of our own. It is joined to aap's or Oscar's segment by an `AZ`
-   line. Its control room stays on loopback. The gateway reads its JSON API and our pages draw
-   their own views from it: the map, the IMP panels and the lamps, read-only to the public.
+1. **Our network on the VM.** Our runner's CLI, on the hyperties.org VM, runs the IMPs and hosts
+   that must stay up. Pages join it through the gateway over WebRTC. arpanet-zoo is a neighbour,
+   not a part: an `AZ` line joins its segments (aap's, Oscar's) to ours. Our pages draw the map,
+   the IMP panels and the lamps from our own nodes.
 2. **Titan as an ARPANET host.** An NCP stack in TypeScript (`src/net/ncp.ts`), the `arpa` stack
    behind the `Stack` interface. It handles 1822 leaders, the Host-Host control link and ICP, and
    TELNET. It attaches to an IMP's host interface by port name, as LINUX (host 261) attaches
@@ -151,6 +196,39 @@ came in through UCL's gateway. Titan's splice to it is labeled that way on the s
 device 240 ([PDP10.md](PDP10.md)) gives it lines, and each line can be the far end of a phone call
 or a Titan connection, so several players meet in MUD.
 
+## 1986: ARPANET, MILNET and the mailbridges
+
+arpanet-zoo models 1972–75: its networks are the logical maps of September 1973 and October 1975.
+For 1986 we have two sources, both in [reference/arpanet-1986/](reference/arpanet-1986/README.md):
+
+- **Mike Brescia's line table of 30 May 1986:** every ARPANET line, with 47 IMPs.
+- **The DoD Internet Host Table of 5 May 1986** (version 536, from SRI-NIC):
+  - ARPANET, net 10: the same 47 IMPs, with 218 hosts and gateways.
+  - MILNET, net 26: 123 IMPs, with 482 hosts and gateways.
+
+ARPANET and MILNET were split in 1983 and joined by seven gateways, the "mailbridges". Each was an
+LSI-11/23, on an ARPANET IMP and a MILNET IMP:
+
+| Gateway | ARPANET | MILNET |
+|---|---|---|
+| BBN-MILNET-GW | 10.5.0.5 (RCC5) | 26.2.0.49 |
+| DCEC-MILNET-GW | 10.7.0.20 (DCEC) | 26.0.0.104 |
+| ISI-MILNET-GW | 10.2.0.22 (ISI22) | 26.0.0.103 |
+| ARPA-MILNET-GW | 10.2.0.28 (ARPA) | 26.0.0.106 |
+| SRI-MILNET-GW | 10.4.0.51 (SRI51) | 26.2.0.73 |
+| LBL-MILNET-GW | 10.0.0.68 (LBL2) | 26.3.0.34 |
+| SAC-MILNET-GW | 10.2.0.80 (SAC) | 26.0.0.105 |
+
+Maryland was on MILNET. MIMSY.UMD.EDU, Maryland's computer science VAX-11/785, is `26.2.0.57, 128.8.128.8`. That is host 2
+on MILNET IMP 57, and UMD's own network beside it. IMP 57 also served DOCKMASTER (NSA's
+Multics), COINS-GATEWAY and MARYLAND-GW.
+
+- **What a 1986 network needs.** High-level IMPs, which keep the real numbers. Gateways are
+  hosts on both networks that forward IP between them, as the mailbridges did. Titan can be one,
+  labelled as ours.
+- **Missing.** MILNET's lines. The host table gives MILNET's IMPs but not how they were joined.
+  Until a MILNET logical map of the time turns up, MILNET is drawn as IMPs without lines.
+
 ## The user interface
 
 arpanet-zoo's control room is for its operator. Ours is for visitors, and comes from the same data:
@@ -161,9 +239,10 @@ arpanet-zoo's control room is for its operator. Ours is for visitors, and comes 
   console read-only, show it on the map, open its page.
 - **The 1986 map.** Mike Brescia's line table of May 1986
   ([reference/arpanet-1986/](reference/arpanet-1986/README.md)) is the map Don drew in PSIBER
-  and later on the web, with a page per IMP. It also loads in arpanet-zoo as `arpanet-1986.json`:
-  47 IMPs and 63 lines on the IMP 3050 program, 16 of the IMPs renumbered. On the map, each IMP
-  is a node with its 1986 name. Each line is labelled with its 1986 number and speed, and drawn
+  and later on the web, with a page per IMP (the pages are kept in `reference/arpanet-1986/web/`).
+  On our high-level IMPs it runs with its real IMP numbers. It also loads in arpanet-zoo as
+  `arpanet-1986.json`, where the IMP program's 6-bit IMP number forces 16 IMPs to be renumbered.
+  On the map, each IMP is a node with its 1986 name. Each line is labelled with its 1986 number and speed, and drawn
   lit when the running network has it up. PSIBER's views of the same network of objects are a
   second way to look at it.
 - **IMP panels** drawn from `/api/imp/N` and our browser IMPs' own registers: the H316's lights
@@ -184,17 +263,20 @@ arpanet-zoo's control room is for its operator. Ours is for visitors, and comes 
 
 ## Order of work
 
-1. The `arpa` network in the switch: port names, links, SIMH's datagram as the frame, tests on
-   loopback with a native `h316`.
-2. The gateway's UDP side for a segment on the VM, and arpanet-zoo running there as our segment.
-3. `ncp.ts`, tested against linux-ncp, then Titan as a host. TELNET from MIT-AI to Titan, and to
-   MUD through it.
-4. tiny-tip on tiny-mabell, and the Apple's H19 dialing it.
-5. The `AZ` bridge in TypeScript, to join aap's and Oscar's segments.
-6. The KA10's IMP interface, a browser ITS as an ARPANET host.
-7. The DC10 for TOPS-10's lines.
-8. The H316 in TypeScript: browser IMPs.
+1. **The runner and the `arpa` network in the switch.** Port names, links, and SIMH's datagram as
+   the frame, in the page and in Node. Tests run on loopback against a native `h316`.
+2. **The high-level IMP**, with the 1986 ARPANET from Mike's table on it, IMPs only.
+3. **`ncp.ts`**, tested against linux-ncp. Then Titan as a host: TELNET from one Titan to
+   another across the 1986 map, and to MUD.
+4. **The gateway's UDP side** on the VM: SIMH's IMPs and KA10s as neighbours.
+5. **tiny-tip** on tiny-mabell, and the Apple's H19 dialling it.
+6. **The `AZ` bridge** in TypeScript, to join aap's and Oscar's segments.
+7. **The KA10's IMP interface**: a browser ITS as an ARPANET host.
+8. **MILNET** on high-level IMPs, and gateways between it and the ARPANET.
+9. **The DC10** for TOPS-10's lines.
+10. **The H316 in TypeScript**: browser IMPs at instruction level, and the line protocol between
+    the two levels.
 
-Before step 5, ask aap for a license (the repository has none) and for an IMP number for our
+Before step 6, ask aap for a license (the repository has none) and for an IMP number for our
 segment. Ask Oscar about joining his MIT segment, and Lars about linux-ncp as the oracle
 ([ARPANET-ZOO.md](ARPANET-ZOO.md#to-ask-first)).
