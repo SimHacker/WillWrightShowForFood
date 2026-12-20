@@ -105,6 +105,26 @@ edge's command (leave, or switch screens). While it is out, it holds things: too
 that pop up from it, and a pie of commands for the emulator, the screen and the application. At
 the least it explains itself and says what going over the edge will do.
 
+A bar with controls in it can be moved the way a physical thing would be:
+
+- **Out from under.** It starts beneath the screen's edge. Slide it out past the window's edge,
+  so it no longer overlaps the screen and is now fully visible beside it.
+- **Raised and pushed back on top.** Lift it and push it back over the screen, now above it.
+- **Into the flow.** Let it take space in the page: what is below it moves down to make room.
+- **Tucked away.** Slide it back under, out of sight, until the edge is pushed again.
+
+Where it stays is chosen with a push pin with more than one way to pin. The bar has a pin hole;
+clicking the hole pops up a pie of places to pin it:
+
+- in the page's flow, where it is
+- in a window of its own, or a browser tab
+- as a node in the outline
+- on the clipboard
+- cloned: a new object made from this one as its prototype, pinned wherever the clone goes,
+  while the original stays
+
+Each choice is a different pin, drawn so you can see which one holds it.
+
 ## Order of work
 
 1. One slot, two cgthree heads, from FCode of our own: does the cgthree driver take its addresses
