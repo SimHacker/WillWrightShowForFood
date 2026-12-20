@@ -143,7 +143,7 @@ Pub life in [`likes & joins`](#likes--joins) · Palm at the bar in [Shot 1](http
 | [**The Inner State Question**](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/pub/stage/palm-nook/study/the-inner-state-question.md) | Functional feelings, honest uncertainty |
 | [**Judgment and Joy**](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/pub/stage/palm-nook/study/judgment-and-joy.md) | EVAL — visible criteria as ethics |
 | [**Tribute to Tognazzini**](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/pub/stage/palm-nook/study/tribute-to-tognazzini.md) | Infinite monkeys — Borel to Palm |
-| [**I-Beam reflection**](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/pub/stage/palm-nook/study/i-beam-palm-reflection.md) | Introspection — Smalltalk lineage |
+| [**I Beam reflection**](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/pub/stage/palm-nook/study/i-beam-palm-reflection.md) | Introspection — Smalltalk lineage |
 
 **Theorem:** *One monkey with infinite typewriters beats infinite monkeys with one typewriter each.*
 

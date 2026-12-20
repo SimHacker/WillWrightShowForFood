@@ -173,8 +173,8 @@ bob_and_clippy:
       The I-beam text cursor is the most successful assistant on the desktop and has no face. It
       shows where the next thing will happen before it happens, sits on the document instead of in
       front of it, and never says a word. Allen Cypher's Eager turned its prediction green on the
-      real menu item instead of popping up a character. MOOLLM's I-Beam character takes that as its
-      job: 'I-Beam's job is the green pixel. Not an agent instead of an interface: an interface to
+      real menu item instead of popping up a character. MOOLLM's I Beam character takes that as its
+      job: 'I Beam's job is the green pixel. Not an agent instead of an interface: an interface to
       agency.' https://github.com/SimHacker/moollm/blob/main/skills/cursor-mirror/characters/i-beam/CONSTITUTION.md
     contrast: "Clippy masks itself with a face and hides its reasoning; the I-beam has no mask and shows its intent as a position. Nass's finding cuts the I-beam's way: people already treat the cursor socially, so it needs nothing added, only to be legible."
 
