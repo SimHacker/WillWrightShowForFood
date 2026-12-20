@@ -243,6 +243,52 @@ he lived.
   export: [the Little Computer People show](../../repo-shows/little-computer-people/README.md) and
   the [Apple ][ floppy bridge design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/apple-ii-floppy-bridge.md).
 
+## Family album events [design]
+
+The screen angel already knows each moment of a visit by sight. Each one can become a family
+album page: a snapshot of the screen, a line of narration, and two times. These pages are what
+he takes with him to Soul City, and from there to Tiny Life and The Sims.
+
+**The letter.** He writes to you on his typewriter. The angel reads the letter off the hi-res
+screen as he types it, by matching the game's own letter shapes, cut from the screen the way its
+other looks are (`angel-cut.mjs`), line by line as each one is finished. When he pulls the page
+out, the angel keeps the whole text and a snapshot of him at the typewriter with the letter on
+it. That is an album page on its own: a letter from him, in his words, with the picture of him
+writing it.
+
+**The other moments**, each a snapshot and a line of narration as the angel sees it happen:
+
+- you sign the guestbook with your name
+- you give the date
+- he starts to move in
+- he has finished moving in and is home
+- later: the phone, a record, a book, a meal, a pat, his dog
+
+**Two clocks.** Every page carries the game's time: the date you gave and the time of day in
+his house, because an album is a story told in its own world. It also carries Apple time:
+how long that moment took in emulated cycles at the Apple ][+'s 1.020 MHz, which is how long
+you would have waited at a real Apple, beside how long you actually waited. Moving in is about
+five minutes of Apple time; with the Korz compiler running the 6502 as JavaScript, at a hundred
+times, it is seconds. The page can say so: the time the screen angel and the Korz compiler
+gave back to you, as a caption.
+
+**Pages and where they go.** A page is Soul City's page: the picture, the text, the times, Dublin
+Core metadata, and the character it belongs to
+([souvenirs](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUVENIRS.md),
+[the family album as StoryMaker](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md)).
+They travel with his `CHARACTER.yml` out of the House side, into Soul City, into a Tiny Life
+household's story, and into a Sims family album.
+
+**Teleporting a Sim in and out.** The House side keeps his name in eight bytes at `$2D` and the
+researcher's at `$41` ([lcp.ts](src/apple2/lcp.ts)). Writing a Sim's name there, cut to fit and
+capitalized as the game would, and moving him in on the Korz Apple, brings that Sim into Little
+Computer People as a resident. When he leaves, his album pages from the visit are spliced into
+the Sims save's family album, so they appear when The Sims runs: his letter, his move-in, his
+days in the house. The Sims side needs the album writer in the
+[sims1 Soul Bridge](../../catalogs/soul-city/sims1-soul-bridge.md), which isn't built yet, and
+the rest of his Little Computer People state isn't decoded yet, so for now what crosses is his
+name, his researcher and the pages.
+
 ## The people
 
 [Rich Gold](../../characters/rich-gold/README.md) had the idea, a Pet Person you would boot and
