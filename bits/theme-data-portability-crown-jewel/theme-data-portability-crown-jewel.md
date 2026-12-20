@@ -17,6 +17,19 @@ Will said it on a Stanford stage in 1996: characters, homes, cities, objects, id
 
 **Precedent:** Steve Alvey **SimSlice** — SimCity inside The Sims (shipped deep bridge).
 
+## Against enclosure: Orion Reed
+
+Orion Reed's essay "Digital Topology & Economic Power" (February 2026) argues that control
+follows the boundaries of digital objects: the file gave users agency, then proprietary
+formats, internalization and the cloud moved the boundary to the vendor. This theme is the
+game-shaped version of his argument. Will's 1996 wish was the file-era norm (Dollhouse read a
+SimCity file); EA kept the collecting half of the hobby model and sold it back through a
+store, and in 2026 its marketplace made creators' objects exclusive to EA. An EA-built
+portability format would have been portability as enclosure. Soul City is the other answer:
+souls as files in git, with history, relations and authorship in the repository.
+
+The full argument, written for Reed: [Files, souls and machines](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md).
+
 ---
 
 ## Anchor artifacts
