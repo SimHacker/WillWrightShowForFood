@@ -447,7 +447,7 @@ disk still boots. The banner says 1985. What I lost is the source that built the
 macro assembly, and the Forth around it. Some blocks of Forth are still on the disk. The build is
 not.
 
-When the [Apple ][ emulator](APPLE2.md) is far enough along, I want the same kind of stack the PDP-7 already
+When the [Apple \]\[ emulator](APPLE2.md) is far enough along, I want the same kind of stack the PDP-7 already
 has, running entirely in the browser. A 6502 macro assembler and a disassembler, in TypeScript.
 Beside them, a reader and a writer for Apple ][ threaded Forth and for 6502 assembly, so a screen
 of code and a block of memory are the same object from either side.

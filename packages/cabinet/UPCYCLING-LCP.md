@@ -241,7 +241,7 @@ he lived.
 - **Where he goes.** [Tiny Life](https://tinylifegame.com/), by
   [Ell](../../characters/ellpeck/README.md), a game in the spirit of The Sims with household
   export: [the Little Computer People show](../../repo-shows/little-computer-people/README.md) and
-  the [Apple ][ floppy bridge design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/apple-ii-floppy-bridge.md).
+  the [Apple \]\[ floppy bridge design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/apple-ii-floppy-bridge.md).
 
 ## Family album events [design]
 

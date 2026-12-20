@@ -13,7 +13,7 @@ the [Pet Rock](https://en.wikipedia.org/wiki/Pet_Rock), that you would boot and 
 person answers you, and argued with Gold about whether he should. Both positions shipped: Little
 Computer People is watched more than played, and The Sims, fifteen years later, is played.
 
-This is the [Apple ][+](https://en.wikipedia.org/wiki/Apple_II_Plus) version, running on the
+This is the [Apple \]\[+](https://en.wikipedia.org/wiki/Apple_II_Plus) version, running on the
 cabinet's own Apple emulator. How the page makes it easy to play, and why, is in
 [Upcycling Little Computer People](../UPCYCLING-LCP.md).
 
