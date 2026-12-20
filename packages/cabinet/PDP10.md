@@ -911,8 +911,11 @@ with `peek`. Each crossing is a message, about a frame late. So:
   the dance's notes are events the page plays when they arrive. Sound made from the instruction
   stream itself, sample by sample (an AM radio beside the CPU), needs the worker to post sample
   buffers the page plays a little late ([AM-RADIO.md](AM-RADIO.md)).
-- **A live view of core, opted into.** By default the memory node asks with `peek` and gets a
-  snapshot back. With `?shared=1` on the page's address (or the memory node's **shared** button,
+- **A live view of core, where the browser allows it.** In desktop Chrome 137 and later the
+  machine pages are served with `Document-Isolation-Policy`, which isolates the page by itself
+  and still lets it embed anything, so shared memory is on there with nothing to do. Elsewhere
+  the memory node asks with `peek` and gets a snapshot back, unless the page opts in: with
+  `?shared=1` on the page's address (or the memory node's **shared** button,
   which reloads the page), the server sends the cross-origin isolation headers, the worker puts
   core in a `SharedArrayBuffer` (`Ka10Halves`' `shared` option), publishes the accumulators and
   pager registers after every slice (`publishLook`), and the page reads words itself through the

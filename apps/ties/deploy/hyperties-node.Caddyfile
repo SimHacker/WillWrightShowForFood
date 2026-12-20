@@ -16,9 +16,17 @@ hyperties.org {
 	@immutable path /_app/immutable/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
-	# Shared memory, opted into per page: ?shared=1 makes the page cross-origin isolated, so a
-	# machine's worker can put core in a SharedArrayBuffer and the page read it directly. Only
-	# that page loses embeds that don't allow it; every other page is served as before.
+	# Shared memory by default where the browser can isolate one document without the rest of
+	# the page: Document-Isolation-Policy (Chrome 137+, desktop) makes the machine pages
+	# cross-origin isolated with no requirements on their iframes, so YouTube embeds still work.
+	# Browsers without it ignore the header and the page asks the worker, as always.
+	@machine path /machine /machine/*
+	header @machine Document-Isolation-Policy "isolate-and-credentialless"
+
+	# Shared memory opted into per page, for browsers without Document-Isolation-Policy:
+	# ?shared=1 makes the page cross-origin isolated with COOP and COEP, so a machine's worker can
+	# put core in a SharedArrayBuffer and the page read it directly. Only that page loses embeds
+	# that don't allow it; every other page is served as before.
 	# credentialless, not require-corp, so cross-origin images still load (Chrome, Firefox);
 	# browsers without it simply aren't isolated, and the page asks the worker as always.
 	@shared query shared=1
