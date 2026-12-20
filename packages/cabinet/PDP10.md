@@ -1071,7 +1071,9 @@ others. `/tmp/its-tty1.mjs` is the probe: it boots, dumps TTY 0 and 1's `TTYSTS`
 
 Not on the cabinet yet: MDL long lines and Zork's long sessions are untested past a few
 commands. Zork (`:zork`), MDL (`:mdl`, Muddle 56; Altmode evaluates), Haunt (`:haunt`) and the
-three programs on the page run.
+three programs on the page run. Haunt is on the page too, with a snapshot at its bus stop: walking
+there only brings you back to the corner, by its rules (`src/haunt/haunto.mps`), and WAIT, then
+ENTER BUS, takes you to the mansion.
 
 ## MUD on a KA10, under TOPS-10
 

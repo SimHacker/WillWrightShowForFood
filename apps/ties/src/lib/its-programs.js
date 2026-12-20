@@ -320,6 +320,63 @@ export const PROGRAMS = [
 		]
 	},
 	{
+		id: 'haunt',
+		title: 'HAUNT',
+		about:
+			"Haunt, John Laird's adventure of 1979 to 1982 at Carnegie-Mellon, before he built Soar, written as rules in OPS4, a production system running in MacLisp, on ITS on a KA10 PDP-10. A man built a mansion, CHEZ MOOSE, after a crazed moose killed his wife, and was never seen again; you may be his lost descendant, and the house's treasures are yours if you get them to the lawn and get off the estate alive. It starts at a bus stop, where walking only brings you back to the same corner: WAIT for the bus and ENTER BUS with your tokens. Directions are N, S, E, W, U and D, or FORWARD, BACK, LEFT and RIGHT, and THEN strings commands together. STOP ends the game and gives your score.",
+		// It asks whether you have played before; the start answers no, which prints the story and sets you at the bus stop.
+		start: [
+			{ keys: ':haunt\r', wait: 'played before' },
+			{ idle: 1 },
+			{ keys: 'no\r', wait: 'next bus stop.' }
+		],
+		quit: line('stop', 'End the adventure: Haunt gives your score and goes back to DDT, where :haunt plays again'),
+		lines: [],
+		baud: 9600,
+		says: { ...DIRECTIONS, inven: 'inventory' },
+		asks: [
+			{ id: 'played', when: 'played before\\s*\\?\\s*\\[yes\\]\\s*\\*?\\s*$', say: 'Haunt asks whether you have played before. No prints the story of the house and sets you at the bus stop; Yes skips the story.' },
+			{ id: 'command', when: '(^|\\n)\\*\\s*$', say: 'Haunt waits at the *: type one to five words and press Return, like WAIT, ENTER BUS or LOOK.' }
+		],
+		play: 'command',
+		see: [
+			{ label: "MIT's Zork", url: '/machine/games/zork/', title: 'Zork, in MDL on this same ITS' },
+			{ label: 'Adventure', url: '/machine/games/adventure/', title: 'The Colossal Cave, on this same ITS' }
+		],
+		words: [
+			{
+				title: 'At the bus stop',
+				lines: [
+					line('wait', 'Wait for a bus; walking only brings you back to this corner'),
+					line('enter bus', 'Get on the bus, once one has stopped; it takes a token'),
+					line('get off', 'Leave the bus at the end of the line')
+				]
+			},
+			{
+				title: 'Getting around',
+				lines: [
+					line('n', 'North'),
+					line('s', 'South'),
+					line('e', 'East'),
+					line('w', 'West'),
+					line('u', 'Up'),
+					line('d', 'Down'),
+					line('look', 'Describe where you are again')
+				]
+			},
+			{
+				title: 'The game',
+				lines: [
+					line('inven', 'What you hold'),
+					line('score', 'Your score, out of 440'),
+					line('news', 'What is new in this version'),
+					line('help', 'Ask for help; Haunt may give it'),
+					line('stop', 'End the adventure, with your score')
+				]
+			}
+		]
+	},
+	{
 		id: 'mud',
 		title: 'MUD',
 		system: 'tops10',

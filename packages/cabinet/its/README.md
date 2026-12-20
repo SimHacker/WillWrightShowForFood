@@ -69,6 +69,7 @@ or `--expect`):
 | `maclisp.zip` | `--cmd :lisp --wait 'Alloc?' --cmd n --wait '*' --cmd '(setq base 10. ibase 10. *nopoint t)' --wait T --paper-from :lisp` |
 | `logo.zip` | `--cmd :clogo --wait '?' --paper-from :clogo` |
 | `adventure.zip` | `--cmd :adventure --wait INSTRUCTIONS --cmd no --wait GULLY` |
+| `haunt.zip` | `--cmd :haunt --wait 'played before' --cmd no --wait 'next bus stop.' --paper-from :haunt --check look --expect 'bus stop'` |
 | `zork.zip` | `--cmd ':print guest;..new. (udir)' --wait 'FILE NOT FOUND' --cmd ':create guest;_msgs_ guest' --wait 'for help.' --cmd '^C' --wait '*' --check ':zork' --expect 'West of House'` |
 
 Zork's first three commands make GUEST's directory and the `_MSGS_` file in it, as the page's boot

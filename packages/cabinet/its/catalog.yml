@@ -46,12 +46,20 @@ entries:
     tags: { system: its, by: crowther-woods }
     runs: { program: adventure, snapshot: snaps/adventure.zip }
     shot: { from: paper, steps: [{ start: true }, { type: "IN\r" }, { wait: "BUILDING" }, { type: "TAKE LAMP\r" }, { wait: "OK" }] }
+  - id: haunt
+    title: PDP-10 ITS Haunt
+    path: games/haunt
+    description: "Haunt, John Laird's adventure of 1979 to 1982 at Carnegie-Mellon, written as rules in OPS4, a production system in MacLisp, on ITS on a KA10 PDP-10: find the treasures of CHEZ MOOSE, a haunted mansion, and get off the estate alive. A snapshot loads it in an instant, logged in as GUEST and standing at the bus stop where it starts; another login boots ITS and types :haunt."
+    picture: /pictures/shots/haunt.svg?ceb965d7
+    tags: { system: its, by: john-laird }
+    runs: { program: haunt, snapshot: snaps/haunt.zip }
+    shot: { from: paper, steps: [{ start: true }, { type: "wait\r" }, { wait: "stopped in front" }, { type: "enter bus\r" }, { wait: "END OF THE LINE" }, { type: "get off\r" }, { wait: "CHEZ MOOSE" }] }
   - id: mud
     title: PDP-10 TOPS-10 MUD
     path: games/mud
     description: "Essex MUD, Roy Trubshaw and Richard Bartle's Multi-User Dungeon of 1978, the first MUD, built from its 1986 sources for a KA10 PDP-10 and run under TOPS-10 6.03: the page boots TOPS-10, logs in and types RUN MUD, and MUD asks your name. Every room has its own tune."
     picture: /pictures/shots/mud.svg?40008d23
-    tags: { system: tops-10, by: [essex, roy-trubshaw, richard-bartle], multiplayer: timesharing }  # players on the terminals of one machine
+    tags: { system: tops-10, by: [essex, roy-trubshaw, richard-bartle], multiplayer: timesharing } # players on the terminals of one machine
     runs: { boot: tops10, program: mud }
     shot:
       from: paper
