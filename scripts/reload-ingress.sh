@@ -57,6 +57,14 @@ if [[ "$MODE" == validate ]]; then
 	exit 0
 fi
 
+# The main Caddyfile is a single-file bind mount. When git replaces the file, the running
+# container keeps the old one, so a reload would quietly reload the old config. If what the
+# container sees differs from the file here, only a recreate picks the new one up.
+if [[ "$MODE" == reload ]] && ! docker compose exec -T caddy cat "$CONFIG" | cmp -s - "$COMPOSE_DIR/Caddyfile"; then
+	echo "The running Caddy still sees an old $CONFIG (git replaced the file under its bind mount): recreating."
+	MODE=recreate
+fi
+
 if [[ "$MODE" == recreate ]]; then
 	echo "Recreating caddy — every site on this VM will see a brief TLS interruption."
 	# --no-deps or compose recreates the viewer too, because caddy depends_on it and its
