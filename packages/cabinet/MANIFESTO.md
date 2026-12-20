@@ -37,6 +37,8 @@ unchanged. Where we depart, we say so, and the original is still one click away.
 ## Teach, coach, guide, demonstrate
 
 The Machine Room and its screen angels are for teaching, coaching, guiding and demonstrating.
+(A screen angel is any helper that stays with you and works for you, one per machine, device,
+system, application or task; see [Not one angel](https://github.com/SimHacker/MicropolisCore/blob/main/apps/screen-angel/README.md#not-one-angel).)
 Madeline Autumn-Rose's [SC-40: Successfully Networked](https://www.youtube.com/watch?v=_9C8re93068)
 (2015) shows what running these machines is like with none of that. It is real restoration, on a
 real SC-40 (one of CompuServe's PDP-10s), and the machine works. Nearly all of its sixteen
