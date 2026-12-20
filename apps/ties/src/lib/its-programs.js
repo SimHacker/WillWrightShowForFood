@@ -522,6 +522,36 @@ export const PROGRAMS = [
 	}
 ];
 
+/**
+ * Where each program's source is: in the PDP-10/its project at the commit our packs were built
+ * from (packages/cabinet/its/README.md), so the source is the one that runs. MUD's is in its own
+ * `see`. Added to the end of each program's `see`.
+ */
+const ITS_COMMIT = 'f2d00b83d7405c647547eb82e284aa66f3e3da69';
+/** @param {string} label @param {string} path @param {string} title @param {boolean} [dir] @returns {ItsSee} */
+const its = (label, path, title, dir = false) => ({
+	label,
+	url: `https://github.com/PDP-10/its/${dir ? 'tree' : 'blob'}/${ITS_COMMIT}/${path}`,
+	title
+});
+/** @type {Record<string, ItsSee[]>} */
+const SOURCES = {
+	ddt: [its('DDT source', 'src/sysen1/ddt.1549', 'DDT 1549 in MIDAS, the version this ITS runs: its banner says DDT.1549')],
+	macsyma: [
+		its('MACSYMA source', 'src/maxsrc', "MACSYMA's Lisp source, compiled by MacLisp's COMPLR", true),
+		its('How it is built', 'build/macsyma.tcl', "The ITS project's script that compiles MACSYMA's source and builds it")
+	],
+	lisp: [its('MacLisp source', 'src/l', 'MacLisp in MIDAS: *LISP and its parts, dumped as SYS;PURQIO', true)],
+	logo: [its('CLOGO source', 'src/rjl/logo.49', 'CLOGO in MIDAS, assembled with the turtle on')],
+	zork: [its('Zork source', 'src/lcf', "Zork in MDL: the rooms, the parser, the actions and the dungeon's database, as this ITS compiles them", true)],
+	adventure: [
+		its('Adventure source', 'src/games/advent.f4', 'ADVENT in FORTRAN IV, compiled under F40 and dumped with DECUUO'),
+		its('Its database', 'src/games/advent.dat', "The cave's rooms, words and messages that ADVENT reads")
+	],
+	haunt: [its('Haunt source', 'src/haunt', "Haunt's rules in OPS4 (HAUNTO, HAUNTP, HAUNTH, HAUNTB) and OPS4 itself in MacLisp", true)]
+};
+for (const p of PROGRAMS) if (SOURCES[p.id]) p.see = [...(p.see ?? []), ...SOURCES[p.id]];
+
 /** @param {string} id */
 export const programFor = (id) => PROGRAMS.find((p) => p.id === id);
 

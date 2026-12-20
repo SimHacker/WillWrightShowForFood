@@ -106,3 +106,8 @@ the psh differences and what comes next are in
 - **HyperTIES** needs Sun Forth for SPARC, which has not been found.
 
 **L1-A** is Stop and A, back to the boot PROM.
+
+## Source
+
+- How this machine is built: [sparcstation/news-workstation](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/sparcstation/news-workstation) (`build.sh`, the Lisp and Garnet scripts), its recipes in [sparcstation/recipes/news-workstation](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/sparcstation/recipes/news-workstation), and the story in [NEWS-WORKBENCH.md](https://github.com/SimHacker/WillWrightShowForFood/blob/main/packages/cabinet/sparcstation/NEWS-WORKBENCH.md).
+- The free software on its source disk is in `/src`, as built here.

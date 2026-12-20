@@ -75,3 +75,7 @@ Every machine here is open while it runs. Under **Looking inside** in Places are
 These pages are growing into a place to read, run and change old software together, drawing on three things. From gwern.net: anything can be shown beside or inside what you are reading, without leaving it. From HyperTIES, the hypertext system this site is named for: every link says where it leads before you follow it, and pie menus choose where it opens. From PSIBER, a visual debugger for the NeWS window system: the running program's own objects are on the screen to be pointed at, pulled out, and changed.
 
 What is here now is the first part: an outline that starts small, one menu to find everything, and pies on the rows and controls. Next are windows and side panels for the parts, more than one view of a screen, and menus you make yourself by dragging things into them.
+
+## Source
+
+- [SimHacker/WillWrightShowForFood](https://github.com/SimHacker/WillWrightShowForFood): all of it. The machines and their emulators are in [packages/cabinet](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet), and the pages in [apps/ties](https://github.com/SimHacker/WillWrightShowForFood/tree/main/apps/ties).

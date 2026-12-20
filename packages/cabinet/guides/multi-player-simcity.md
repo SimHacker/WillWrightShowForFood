@@ -198,3 +198,9 @@ between the browsers by WebRTC ([VIRTUAL-NETWORK.md](../VIRTUAL-NETWORK.md),
 [SIMCITYNET.md](../SIMCITYNET.md)). A line of Tcl on the Talk line, ended with **Escape** instead
 of Return, runs in SimCity, and every player sees the command and its result: `sim Funds 999999`
 then Escape, when the city runs out of money.
+
+## Source
+
+- [SimHacker/micropolis](https://github.com/SimHacker/micropolis): Multi Player SimCity for X11's C and TCL/Tk code, released under the GPL as Micropolis. `micropolis-activity` is its last form, for the OLPC.
+- [SimHacker/MicropolisCore](https://github.com/SimHacker/MicropolisCore): the simulator rewritten in C++, separate from any interface.
+- How this machine was built: [sparcstation/news-workstation](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/sparcstation/news-workstation).

@@ -13,3 +13,8 @@ Click the screen first. The first click opens the speaker. The game writes its s
 The Sun cursor goes where yours is over the screen. **Pointer lock** under the screen keeps the pointer in it, and Escape lets go; with "A click locks the pointer" checked, a click on the screen locks it. HyperLook is Open Look, and it sets the cursor position. When it does, the **Pointer lock** button lights up for a few seconds and your next move brings the cursor back. With the lock on, the pointer stays in the screen and the jump stays.
 
 **L1-A** aborts to the boot PROM.
+
+## Source
+
+- [SimHacker/micropolis](https://github.com/SimHacker/micropolis): SimCity's simulator, the C code this edition shares with SimCity for X11, released under the GPL as Micropolis. HyperLook's own source and this edition's PostScript interface are not public.
+- [SimHacker/PieMenus, NeWS](https://github.com/SimHacker/PieMenus/tree/master/NeWS): Don's NeWS code, from the same years.

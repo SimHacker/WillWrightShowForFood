@@ -17,3 +17,7 @@ If the screen says `>` and `Type b (boot), c (continue), or n (new command mode)
 ## Stop-A
 
 **L1-A** under the screen is Stop held with A. During a boot, or from SunOS, it returns to this monitor. From `>` type `n` again to get back to `ok`.
+
+## Source
+
+- [MitchBradley/OpenFirmware](https://github.com/MitchBradley/OpenFirmware): Open Firmware, Mitch Bradley's Forth boot firmware that became IEEE 1275. It includes the core OpenBoot code, which Sun released under a variant of the BSD licence; most of the rest is under the MIT licence. The OpenBoot 2 in this SPARCstation 2's PROM is an earlier version of that code.

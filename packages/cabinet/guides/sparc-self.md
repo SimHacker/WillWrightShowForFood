@@ -57,3 +57,9 @@ So Self's ideas, carried to V8 by the people who had them, are what make the emu
 Self 4.0 came from Sun Microsystems Laboratories at `self.sunlabs.com`; the release's files are dated July 1995. The copies here were recovered from the Internet Archive's captures of that site from 1996: the SunOS release (`Self-4.0.sunos.tar.gz`, in uuencoded parts), the VM sources, the Self sources and the installer. The license allows copies that keep the copyright notice, the disclaimer and the list of authors; they are in `/src/self-4.0/LICENSE` and `/usr/local/self-4.0/LICENSE`.
 
 Self 2.0.1 (1992) and Self 3.0 (1993) were on FTP servers at Stanford and Manchester that the Internet Archive did not keep. Self is still developed, for Linux and macOS, at [selflanguage.org](https://selflanguage.org).
+
+## Source
+
+- [russellallen/self](https://github.com/russellallen/self): Self's repository, the VM and the world, from the releases of the 1990s to today.
+- The 4.0 sources this machine has are on its source disk, in `/src/self-4.0`.
+- How this machine was built: [sparcstation/news-workstation](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet/sparcstation/news-workstation).
