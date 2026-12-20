@@ -83,6 +83,28 @@ moves the pointer from one to the next at their edges ([SPARCSTATION.md](../SPAR
 Overlay and enable planes are drawn as the hardware composes them: the overlay where the enable
 plane is set, the colour planes elsewhere.
 
+### Pushing against the edges [built]
+
+With the pointer locked to the screens, the edges are a buffer you can feel and read, not a
+trap. One screen at a time, pushing past the left or right edge builds up, with a glow along
+that edge and a label naming the next screen; push far enough and it comes up. Pushing past the
+top or bottom the same way lets go of pointer lock, and a ring closes on the spot where the
+browser puts the pointer back, where the lock began. Moving back in, or a pause, springs the
+push back, so brushing an edge never switches or leaves. Screens side by side are crossed
+straight over. Entering the lock is always a click, and leaving returns there. The order is the
+screens' left-to-right list; arbitrary arrangement isn't needed in a browser showing one screen
+at a time, and in a tiling or overlapping layout each screen is its own window.
+
+### Edge bars [later]
+
+The push buffer at an edge can grow into a bar of its own, like the Mac's icon bar along the
+bottom: a few inches deep, standing in for a menu bar a mile high. Crossing the window's bottom
+edge into the top of the bar starts it sliding into view, carrying the cursor with it like a
+character on a moving platform. Backing off drops it again; moving on through it performs the
+edge's command (leave, or switch screens). While it is out, it holds things: toolbar icons, menus
+that pop up from it, and a pie of commands for the emulator, the screen and the application. At
+the least it explains itself and says what going over the edge will do.
+
 ## Order of work
 
 1. One slot, two cgthree heads, from FCode of our own: does the cgthree driver take its addresses
