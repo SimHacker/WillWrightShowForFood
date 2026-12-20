@@ -781,6 +781,22 @@
 	 * screen in the row, where the page draws it. @type {{ slot: number, x: number, y: number } | null}
 	 */
 	let rowAt = $state(null);
+	/**
+	 * Pushing against an edge with the pointer locked to the row. One screen at a time, pushing past
+	 * the left or right edge far enough shows the next screen; past the top or bottom, far enough
+	 * lets go of the pointer. `amount` runs from 0 to 1; the screen shows the push growing along
+	 * that edge and says what more pushing will do. Moving back in, or a pause, springs it back.
+	 * @type {{ slot: number, edge: 'left' | 'right' | 'top' | 'bottom', amount: number, to: number | null } | null}
+	 */
+	let push = $state(null);
+	let pushTimer = 0;
+	/** Frame-buffer pixels of push past a side edge that switch screens, and past the top or bottom that let go. */
+	const PUSH_SWITCH = 240;
+	const PUSH_LEAVE = 320;
+	/** Where the pointer was pressed last, in the page: where it comes back when the lock ends. */
+	let pressedAt = { x: 0, y: 0 };
+	/** Where the lock began, while a ring there shows where the pointer has come back to. @type {{ x: number, y: number } | null} */
+	let backAt = $state(null);
 	/** Where the Sun's cursor was last seen, by the worker's cursor watch. @type {{ slot: number, x: number, y: number } | null} */
 	let sunCursor = null;
 	const rowLocked = () => !!row && document.pointerLockElement === row;
@@ -788,7 +804,10 @@
 
 	function syncLock() {
 		const was = lockedSlot;
-		if (!rowLocked()) rowAt = null;
+		if (!rowLocked()) {
+			rowAt = null;
+			push = null;
+		}
 		lockedSlot = rowLocked() ? (rowAt?.slot ?? -1) : views.findIndex((v) => !!v && v.doc.pointerLockElement === v.canvas);
 		locked = lockedIn();
 		if (locked) {
@@ -1193,34 +1212,73 @@
 	function rowMove(e) {
 		if (!rowLocked() || !rowAt) return;
 		restSoon();
-		let { slot, x, y } = rowAt;
+		const { slot, x, y } = rowAt;
 		const k = fbScale(slot);
-		const dx = e.movementX * k;
-		const dy = e.movementY * k;
+		const nx = x + e.movementX * k;
+		const ny = y + e.movementY * k;
+		const i = rowSlots.indexOf(slot);
+		const side = nx < 0 ? 'left' : nx > 1151 ? 'right' : null;
+		const next = side === 'left' ? rowSlots[i - 1] : side === 'right' ? rowSlots[i + 1] : undefined;
+		const over = side === 'left' ? -nx : side === 'right' ? nx - 1151 : 0;
+		// Side by side, the next screen is right there: go straight on. One at a time, push to switch.
+		if (next !== undefined && (!one || over >= PUSH_SWITCH)) {
+			crossTo(next, side === 'right' ? 0 : 1151, ny);
+			return;
+		}
+		const clamp = (/** @type {number} */ v, /** @type {number} */ hi) => Math.max(0, Math.min(hi, v));
+		const cx = clamp(nx, 1151);
+		const cy = clamp(ny, 899);
 		if (mouseOn(slot)) {
-			const sx = Math.round(dx);
-			const sy = Math.round(dy);
+			// The Sun gets motion inside the screen only; the push past an edge is the page's.
+			const sx = Math.round(cx) - Math.round(clamp(x, 1151));
+			const sy = Math.round(cy) - Math.round(clamp(y, 899));
 			if (sx || sy) send({ type: 'mouse', dx: sx, dy: sy });
 		}
-		x += dx;
-		y = Math.max(0, Math.min(899, y + dy));
-		const i = rowSlots.indexOf(slot);
-		const next = x < 0 ? rowSlots[i - 1] : x >= 1152 ? rowSlots[i + 1] : undefined;
-		if (next === undefined) x = Math.max(0, Math.min(1151, x));
-		else {
-			const sunCrosses = mouseOn(slot) && mouseOn(next) && Math.abs(desktop.indexOf(next) - desktop.indexOf(slot)) === 1;
-			x = x < 0 ? (sunCrosses ? x + 1152 : 1151) : sunCrosses ? x - 1152 : 0;
-			if (!sunCrosses && mouseOn(next)) {
-				const left = Math.max(0, desktop.indexOf(next)) * 1152;
-				send({ type: 'moveTo', x: left + Math.round(x), y: Math.round(y) });
-			}
-			slot = next;
-			active = slot;
-			lockedSlot = slot;
-			if (one) current = slot;
+		const vside = ny < 0 ? 'top' : ny > 899 ? 'bottom' : null;
+		const vover = vside === 'top' ? -ny : vside === 'bottom' ? ny - 899 : 0;
+		if (vover >= PUSH_LEAVE) {
+			leaveRow();
+			return;
 		}
-		rowAt = { slot, x, y };
+		// Overshoot is kept only where pushing does something; elsewhere the edge stops the pointer.
+		rowAt = { slot, x: next !== undefined ? nx : cx, y: ny };
+		push = vside ? { slot, edge: vside, amount: vover / PUSH_LEAVE, to: null } : next !== undefined && side ? { slot, edge: side, amount: over / PUSH_SWITCH, to: next } : null;
+		clearTimeout(pushTimer);
+		if (push)
+			pushTimer = setTimeout(() => {
+				// A pause springs the push back to the edge.
+				if (rowAt) rowAt = { slot: rowAt.slot, x: clamp(rowAt.x, 1151), y: clamp(rowAt.y, 899) };
+				push = null;
+			}, 700);
 	}
+
+	/** Go on to screen `next` in the row, at `x`, with the Sun's cursor put there if it has the mouse. @param {number} next @param {number} x @param {number} y */
+	function crossTo(next, x, y) {
+		y = Math.max(0, Math.min(899, y));
+		if (mouseOn(next)) {
+			const left = Math.max(0, desktop.indexOf(next)) * 1152;
+			send({ type: 'moveTo', x: left + Math.round(x), y: Math.round(y) });
+		}
+		clearTimeout(pushTimer);
+		push = null;
+		active = next;
+		lockedSlot = next;
+		if (one) current = next;
+		rowAt = { slot: next, x, y };
+	}
+
+	/** Pushed out past the top or bottom: let go of the pointer, and ring where it comes back. */
+	function leaveRow() {
+		clearTimeout(pushTimer);
+		push = null;
+		letting = true;
+		document.exitPointerLock();
+		backAt = { ...pressedAt };
+		setTimeout(() => (backAt = null), 1400);
+	}
+
+	/** What more pushing will do, said on the screen. @param {NonNullable<typeof push>} p */
+	const pushSays = (p) => (p.to === null ? (p.amount > 0.85 ? 'Let go of the mouse' : 'Keep pushing to let go of the mouse') : p.amount > 0.85 ? screenTitle(p.to) : `Keep pushing for ${screenTitle(p.to)}`);
 
 	/** A button with the pointer locked to the row: the Sun's, on its mouse's screens. @param {MouseEvent} e */
 	function rowDown(e) {
@@ -1496,7 +1554,7 @@
 	});
 </script>
 
-<svelte:window onkeydown={(e) => onwindowkey(e, true)} onkeyup={(e) => onwindowkey(e, false)} />
+<svelte:window onkeydown={(e) => onwindowkey(e, true)} onkeyup={(e) => onwindowkey(e, false)} onpointerdowncapture={(e) => !lockedIn() && (pressedAt = { x: e.clientX, y: e.clientY })} />
 
 <!-- A screen's buttons take its slot; the toolbar's, with none, act on the screen last used. The
      toolbar renders what it is offered with an argument of its own, so it gets these. -->
@@ -1808,6 +1866,9 @@
 				<button type="button" title="Put the screen back in the page, and close this window" onmousedown={(e) => e.preventDefault()} onclick={() => screenBack(slot)}>Back to the page</button>
 			</div>
 		{/if}
+		{#if push && push.slot === slot}
+			<div class="push push-{push.edge}" style:--p={Math.min(1, push.amount)} aria-live="polite"><span>{pushSays(push)}</span></div>
+		{/if}
 		<canvas
 			{@attach screenView(slot)}
 			class={{ hide: lockedSlot === slot || (tracking && mouseOn(slot)) }}
@@ -1894,6 +1955,9 @@
 			{/if}
 		{/each}
 	</div>
+	{#if backAt}
+		<div class="back-at" style:left="{backAt.x}px" style:top="{backAt.y}px" aria-hidden="true"></div>
+	{/if}
 	{@render status()}
 	<MachineToolbar {bar} label="The SPARCstation's toolbar">
 		{#snippet lead()}<PlacesPie button={false} handle shelf={shelf} />{/snippet}
@@ -2068,6 +2132,43 @@
 	.screens > .stage {
 		flex: 1 1 0;
 		min-width: 0;
+	}
+	/* Pushing against an edge: a glow along it that grows with the push, and what more will do. */
+	.push {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		display: flex;
+		color: #1b1405;
+		font: 600 0.95rem/1.2 system-ui, sans-serif;
+		--glow: rgb(245 198 106 / calc(0.25 + 0.6 * var(--p)));
+	}
+	.push span {
+		margin: 0.6rem;
+		padding: 0.3rem 0.6rem;
+		border-radius: 0.4rem;
+		background: rgb(245 198 106 / calc(0.55 + 0.45 * var(--p)));
+	}
+	.push-left { background: linear-gradient(to right, var(--glow), transparent calc(4% + 22% * var(--p))); align-items: center; justify-content: flex-start; }
+	.push-right { background: linear-gradient(to left, var(--glow), transparent calc(4% + 22% * var(--p))); align-items: center; justify-content: flex-end; }
+	.push-top { background: linear-gradient(to bottom, var(--glow), transparent calc(4% + 22% * var(--p))); align-items: flex-start; justify-content: center; }
+	.push-bottom { background: linear-gradient(to top, var(--glow), transparent calc(4% + 22% * var(--p))); align-items: flex-end; justify-content: center; }
+	/* Where the pointer comes back when pushing out lets it go: a ring that closes on it. */
+	.back-at {
+		position: fixed;
+		width: 3rem;
+		height: 3rem;
+		margin: -1.5rem 0 0 -1.5rem;
+		border: 3px solid #f5c66a;
+		border-radius: 50%;
+		pointer-events: none;
+		z-index: 50;
+		animation: back-at 1.4s ease-out forwards;
+	}
+	@keyframes back-at {
+		from { transform: scale(3); opacity: 0; }
+		30% { opacity: 1; }
+		to { transform: scale(0.4); opacity: 0; }
 	}
 	.stage {
 		position: relative;
