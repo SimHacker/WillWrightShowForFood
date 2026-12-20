@@ -196,8 +196,10 @@ services:
     volumes:
       # Image-mandated config paths, out of git, read-only. Not state.
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      # Owned by apps/ties, mounted rather than copied, so a redirect edit is a reload.
-      - ../../ties/deploy/hyperties-node.Caddyfile:/etc/caddy/hyperties-node.Caddyfile:ro
+      # Owned by apps/ties, mounted rather than copied, so an edit is a reload. The directory,
+      # not the file: git replaces a file it updates, and a single-file bind mount keeps
+      # showing the old one until the container is recreated.
+      - ../../ties/deploy:/etc/caddy/ties:ro
       # SHARED, read-only: the WHOLE releases tree, not one app's corner of it. This is what
       # makes adding a site a Caddyfile block and nothing else -- a new app's releases appear
       # here the moment its first deploy lands, with no edit to this file and no restart.

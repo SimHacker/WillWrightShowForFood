@@ -25,6 +25,6 @@ www.{$DOMAIN} {
 #
 # HyperTIES: hyperties.org, .net, .link, served as files from a release directory.
 # Name-based virtual hosting, so one Caddy and one IP carry both sites and each name gets
-# its own certificate. The imported file is owned by apps/ties and mounted into /etc/caddy
+# its own certificate. The imported file is owned by apps/ties, whose deploy directory is mounted at /etc/caddy/ties
 # by compose -- add a site here by importing it, not by editing this block.
-import hyperties-node.Caddyfile
+import ties/hyperties-node.Caddyfile
