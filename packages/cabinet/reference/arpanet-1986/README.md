@@ -34,6 +34,8 @@ list, 30 July 2025), when ARPA required passwords on ITS, Mike wrote the code fo
   adjacency from `arpa.map`, and `packages/pixie/src/psiber.ts` draws it. That import has no
   line numbers, modem ports, media or speeds; this table has all four.
 
+This table is the example in [Files, souls and machines](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md): a plain text file that still parses forty years on.
+
 ## Why arpanet-zoo needs renumbering, and we don't
 
 arpanet-zoo models the ARPANET of 1972–75: the logical maps of September 1973 and October 1975.

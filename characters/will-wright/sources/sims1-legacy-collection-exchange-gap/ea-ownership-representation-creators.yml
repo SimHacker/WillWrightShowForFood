@@ -21,7 +21,8 @@ sims4_medical_wearables:
     and Family Album. Contrast with fears after 2025 ownership change.
 
 ea_private_buyout:
-  note: "Public reporting late 2025 — verify exact closing date, PIF %, CFIUS outcome before citing"
+  note: "Closed 4 August 2026 (EA announcement https://www.ea.com/id/news/ea-announces-completion-of-acquisition). PIF % and CFIUS outcome still unverified."
+  discussed_in: https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md
   reported:
     deal_size: "~$55B leveraged buyout"
     lead_investors: [Silver Lake, Affinity Partners (Jared Kushner reported in press)]

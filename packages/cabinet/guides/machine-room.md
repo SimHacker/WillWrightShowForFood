@@ -79,3 +79,4 @@ What is here now is the first part: an outline that starts small, one menu to fi
 ## Source
 
 - [SimHacker/WillWrightShowForFood](https://github.com/SimHacker/WillWrightShowForFood): all of it. The machines and their emulators are in [packages/cabinet](https://github.com/SimHacker/WillWrightShowForFood/tree/main/packages/cabinet), and the pages in [apps/ties](https://github.com/SimHacker/WillWrightShowForFood/tree/main/apps/ties).
+- [Files, souls and machines](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md): why the machines are kept as downloadable files with their source beside them.

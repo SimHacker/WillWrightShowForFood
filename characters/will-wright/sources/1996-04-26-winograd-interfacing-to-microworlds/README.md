@@ -126,6 +126,7 @@ published article.
 
 | Sibling | → |
 |---------|---|
+| Reply to Orion Reed | [DIGITAL-TOPOLOGY-REPLY](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md): this talk's data-portability answer, set against data enclosure |
 | Soul of The Sims | [2008-02-10-soul-of-the-sims](../2008-02-10-soul-of-the-sims/README.md) |
 | Open-source saga | [simcity-open-source-saga](../simcity-open-source-saga/README.md) |
 | Terry Winograd | [terry-winograd](../../../terry-winograd/README.md) · [CS547 archive](../../../terry-winograd/media/cs547-ARCHIVE.md) |
