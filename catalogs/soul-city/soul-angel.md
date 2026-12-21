@@ -1,126 +1,141 @@
-# SoulAngel — a guardian angel for your games
+# SoulAngel: a companion app for your games
 
-*The universal capture, album, and broadcast companion. Machine-readable
-spec: [soul-angel.yml](soul-angel.yml).*
+*A capture, album and broadcast companion that works with any game. The
+machine-readable specification is [soul-angel.yml](soul-angel.yml).*
 
-**In one line:** always-on DVR, universal family album, machinima and
-streaming studio, and per-game **Soul Bridges** that read and write the
-game's own soul — saves, albums, characters — from a web overlay. The
-Sims 1 is the first bridge, not the product.
+SoulAngel is a native desktop app that combines an always-on video
+recorder (DVR), a family album that works across games, a machinima and
+streaming studio, and per-game plugins called Soul Bridges. A Soul Bridge
+reads and writes a game's own saved data (saves, albums, characters) from
+a web overlay. The Sims 1 is the first bridge, not the whole product.
 
-## The name and the inversion
+## The name, and how the product changed
 
-The lineage runs SimAngel (working title) → MicropolisAngel (EA
-trademark respect) → **SoulAngel** (Micropolis is licensed too — the
-same reason micropolis-home became Soul City). Soul is the family name:
-Soul City (web), SoulAngel (native), Soul Bridges (per-game plugins),
-Soul City Broadcast Network (channels).
+The name went from SimAngel (working title) to MicropolisAngel (to
+respect EA's trademark) to SoulAngel, because Micropolis is a licensed
+name too; micropolis-home became Soul City for the same reason. "Soul" is
+the family name: Soul City (the web hub), SoulAngel (the native app),
+Soul Bridges (per-game plugins) and the Soul City Broadcast Network
+(channels).
 
-The product inverted along the way: it *was* a Sims 1 companion with
-streaming bolted on; it *is* a universal capture/album/broadcast engine
-with game bridges plugged in. Album + DVR + narrate + publish works on
-**any** game with zero integration; deep integration (save read/write,
-native album round-trip) is a per-game plugin. That makes Mac viable
-(no Mac Sims, plenty of Mac games), makes the product Steam-general,
-and makes each new bridge a content drop instead of a new app.
+The product was first planned as a Sims 1 companion with streaming added
+on. It is now planned as a general capture, album and broadcast engine
+with game bridges as plugins. Album, DVR, narration and publishing work
+with any game and need no integration. Deeper integration (reading and
+writing saves, round trips with a game's own album) is a per-game plugin.
+That makes a Mac version worthwhile (there is no Mac version of The Sims,
+but there are many Mac games), makes the product useful for Steam games
+in general, and means each new bridge is a content update rather than a
+new app.
 
 ## Three tiers
 
-1. **Universal** (requires nothing from the game): always-on DVR ring
-   buffer; instant-replay scrub — pause the game and walk back in time
-   on video; still capture from the live frame or any DVR timestamp;
-   a family album of captioned, ordered story cards; voice narration;
-   publish to Soul City and remix others' albums; Twitch/YouTube/OBS
-   gateway for live performance.
+1. **Universal** (needs nothing from the game): an always-on DVR ring
+   buffer; instant replay, so you can pause the game and scrub back
+   through the video; still capture from the live frame or any DVR
+   timestamp; a family album of captioned story cards in order; voice
+   narration; publishing to Soul City and remixing other people's
+   albums; a Twitch, YouTube and OBS gateway for live performance.
 2. **Soul Bridge** (per-game plugin): a TypeScript module in the web
-   overlay — save file read/write/edit/generate, character (soul)
-   enumeration, native album round-trip where the game has one. First
-   bridge: [the sims1 Soul Bridge](sims1-soul-bridge.md).
-3. **Broadcast** (Soul City account): membership in the Soul City
-   Broadcast Network — scheduled shows, channels, federation
-   syndication.
+   overlay that reads, writes, edits and generates save files, lists the
+   characters (souls), and does round trips with the game's own album
+   where it has one. The first bridge is [the sims1 Soul
+   Bridge](sims1-soul-bridge.md).
+3. **Broadcast** (needs a Soul City account): membership in the Soul City
+   Broadcast Network, with scheduled shows, channels and syndication
+   between federated servers.
 
 ## The Soul Album engine
 
-Naming discipline: **Soul Album** is our generic cross-game schema;
-**Family Album** is the Sims feature and fan vocabulary. The Sims 1
-bridge imports and exports between them — bridges uplift game
-vocabulary into game-independent schemas, never co-opt it.
+Naming: **Soul Album** is our schema, which is the same across games;
+**Family Album** is the name the Sims and its fans use for the game's
+feature. The Sims 1 bridge imports and exports between the two. Bridges
+translate a game's vocabulary into game-independent schemas; they don't
+take over the game's names for their own use.
 
-The claim: everything the built-in Sims Family Album does, plus video,
-voice, and the network. Each card carries an image (live capture, DVR
-scrub, or import), a caption (typed, voice-narrated, or
-assistant-drafted and human-edited), optional narration audio, and
-provenance — game id, save id, soul ids, DVR timestamp. The card cites
-the moment. (Same shape as MOOLLM's thoughtful-commitment: freeze the
-reasoning behind the artifact.)
+The Soul Album aims to do everything the built-in Sims Family Album does,
+and add video, voice and the network. Each card carries an image (live
+capture, DVR scrub or import), a caption (typed, voice-narrated, or
+drafted by the assistant and edited by a person), optional narration
+audio, and provenance: game id, save id, soul ids and DVR timestamp. So
+each card records the moment it came from. This is the same approach as
+MOOLLM's thoughtful-commitment skill, which stores the reasoning behind
+an artifact along with it.
 
-The Sims 1 round-trip is real, not scraped: the game stores Family
-Album pages on disk as paired image and caption files and rescans the
-directory when the album UI opens, so SoulAngel can read *and write*
-the album while the game runs — external edits appear on the next album
-open, no injection.
+The Sims 1 round trip reads the game's real files rather than scraping
+the screen. The game stores Family Album pages on disk as pairs of image
+and caption files and rescans the directory when the album window opens.
+SoulAngel can therefore read and write the album while the game runs, and
+external edits appear the next time the album is opened, with no code
+injected into the game.
 
 ### This is StoryMaker's sixth life
 
-The Soul Album is not a new idea; it is the newest body for a data
-model that has survived five previous incarnations: **StoryMaker**
-(Stupid Fun Club, 2011 -- geo server plus iPhone app; scene cards
-with photo, text, GPS, links;
-[Don's 2011 provenance](../../process/storymaker-stories-and-scenes.md))
--> **Bar Karma** (the broadcast writers' room: community-linked scene
-cards became a Current TV show;
-[overview](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/bar-karma/overview.md))
--> **Urban Safari** (field geo capture, now
-[in amber](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/urban-safari/overview.md))
--> **ShowMaker** (the git-native
-[show graph](../../process/showmaker-network.md): a show is a graph
-walk over StoryMaker content) -> **Ebike Safari** (the
-[new FIT pipeline](../../apps/ebike-safari/README.md): GPS tracks as
-scene sequences) -> **Soul Album**.
+The Soul Album data model has been implemented five times before:
 
-The invariant across all six: **scenes, sequences, links, story
-graphs**. A card with an image, caption, and provenance; an ordered
-sequence of cards; typed links between cards; a graph you can walk,
-fork, and broadcast. What changes each time is the substrate (hosted
-server -> git), the capture source (phone camera -> game DVR), and
-the venue (one cable show -> every game on the machine). The Sims 1
-Family Album round-trip means the sixth body plugs directly into the
-1999 ancestor of the whole idea: captioned picture cards in a
-directory, telling a story.
+- **StoryMaker** (Stupid Fun Club, 2011): a geo server and iPhone app
+  with scene cards holding a photo, text, GPS position and links
+  ([Don's 2011 provenance](../../process/storymaker-stories-and-scenes.md)).
+- **Bar Karma**: a Current TV show whose writers' room used scene cards
+  linked by the online community
+  ([overview](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/bar-karma/overview.md)).
+- **Urban Safari**: field capture with geolocation, now archived and no
+  longer developed
+  ([overview](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/urban-safari/overview.md)).
+- **ShowMaker**: the [show graph](../../process/showmaker-network.md)
+  kept in git, where a show is a walk through a graph of StoryMaker
+  content.
+- **Ebike Safari**: the [new FIT pipeline](../../apps/ebike-safari/README.md),
+  which turns GPS tracks into sequences of scenes.
 
-## Broadcast network — TV, radio, magazine
+The Soul Album is the sixth.
 
-The liminal city has a station: **TV** (live gateway, machinima
-premieres, Repo Show simulcast), **radio** (narrated albums as podcast
-episodes, TTS story readings), **magazine** (published albums as web
-stories — the Sims Exchange revival, cross-game). Repo Shows are the
-programming; SCBN is the station; SoulAngel is the camera truck.
+All six share the same four parts: scenes, sequences, links and story
+graphs. A scene is a card with an image, caption and provenance; a
+sequence is an ordered list of cards; links are typed connections
+between cards; and a story graph can be walked, forked and broadcast.
+What changes each time is where the data is stored (a hosted server,
+then git), where the pictures come from (a phone camera, then a game's
+DVR) and where it is shown (one cable show, then any game on the
+computer). The Sims 1 Family Album, from 1999, is an early example of the
+same idea: captioned picture cards in a directory that tell a story. The
+round trip lets the Soul Album read and write it directly.
+
+## Broadcast network: TV, radio, magazine
+
+Soul City has a broadcast network with three outlets: **TV** (the live
+gateway, machinima premieres, simulcasts of Repo Shows), **radio**
+(narrated albums as podcast episodes, text-to-speech story readings) and
+a **magazine** (published albums as web stories, a revival of the Sims
+Exchange that works across games). Repo Shows are the programs, the Soul
+City Broadcast Network (SCBN) is the station, and SoulAngel is the
+recording equipment.
 
 ## Platforms and product
 
-Windows first (WinUI 3 + WebView2, Windows.Graphics.Capture + NVENC);
-Mac after v1 (ScreenCaptureKit + VideoToolbox — viable because the
-universal tier needs no Sims). Paid Steam Software listing; bridges are
-free content updates; optional subscription meters AI-assist API
-tokens and never gates the core album and DVR. Fan bridges are
-fan-made and disclaimed; the engine is ours. Not endorsed by or
-affiliated with any game publisher.
+Windows first (WinUI 3 with WebView2, Windows.Graphics.Capture with
+NVENC); Mac after version 1 (ScreenCaptureKit with VideoToolbox), which is
+possible because the universal tier doesn't need The Sims. It will be a
+paid listing in Steam's Software section. Bridges are free content
+updates. An optional subscription pays for AI-assist API tokens and never
+locks the core album and DVR. Fan bridges are made by fans and carry a
+disclaimer; the engine is ours. Not endorsed by or affiliated with any
+game publisher.
 
 ## Rollout
 
-1. Soul City web hub live (unchanged prerequisite).
-2. SoulAngel Windows: universal tier with the Sims 1 bridge as launch
-   showcase.
-3. Bridge SDK docs — third parties write Soul Bridges for their
-   favorite games.
+1. Soul City web hub live (still a prerequisite).
+2. SoulAngel for Windows: the universal tier, with the Sims 1 bridge as
+   the launch example.
+3. Bridge SDK documentation, so third parties can write Soul Bridges for
+   their favorite games.
 4. Mac universal tier.
-5. SCBN channels as audience forms.
+5. SCBN channels as audiences form.
 
 ## Related
 
 - [The sims1 Soul Bridge module](sims1-soul-bridge.md)
-- [StoryMaker stories and scenes](../../process/storymaker-stories-and-scenes.md) · [ShowMaker network](../../process/showmaker-network.md) — the Soul Album's ancestry
+- [StoryMaker stories and scenes](../../process/storymaker-stories-and-scenes.md) · [ShowMaker network](../../process/showmaker-network.md): earlier versions of the Soul Album's data model
 - [Browser ecosystem spec](browser-ecosystem.md) · [GitHub distribution model](github-distribution-model.md)
 - [Steam Community Guide strategy](steam-community-guide.md)
 - [Soul City catalog](README.md)
