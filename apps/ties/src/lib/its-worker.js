@@ -34,16 +34,22 @@
 // { type: 'jobs', jobs, trees }; on TOPS-10 as SYSTAT reads them through GETTAB's tables
 // (ka10/tops10-jobs.ts), posted as { type: 'jobs10', jobs }; each when anything but a PC changed.
 //
-// MDL: watch ({ globals, zork, open }) asks for the memory of the job the console types to, read
-// at the same pace while anything is wanted, and only while that job waits for a key, so nothing
-// is half changed. Answers mdl when it differs: { job, globals, opened, zork }, or { job, none }
-// when the job is not an MDL. `open` holds paths into the globals (ka10/mdl.ts, follow), as JSON.
+// Objects: watch ({ zork, worlds, browse }) asks for what is in the memory of the jobs whose
+// language has a reader (ka10/maclisp.ts, ka10/mdl.ts), at the same pace while anything is wanted.
+// A job is read only while it waits in a system call or is stopped, so nothing is half changed.
+// Answers, each when it differs: worlds ({ list }), every such job with its number bases and
+// other facts; browse ({ job, view }), one job's globals, roots and what is open (objects.ts), for
+// `browse: { job, globals, open }`, where a null job is the console's; and zork ({ zork }).
+//
+// Lines: line ({ line, on, steps }) plugs a terminal into the TK10's line, ITS's TTY line + 1, and
+// types the steps at it; lineKeys ({ line, text }) types. Answers lineOut ({ line, text }) and
+// linePhase ({ line, text }), empty when its steps are done.
 //
 // Snapshots, between slices: save ({ n }) answers saved ({ n, cycles, files }), the machine's
 // snapshot directory (ka10/snapshot.ts) with PAGE_FILE beside it; load ({ n, files }) puts one
 // back into the machine running, which must be the same system on the same packs, and answers
 // loaded ({ n }). Either answers snapError ({ n, message }) instead.
-import { ItsMachine, MemoryStore, Tops10Machine, Mdl, itsJobCore, itsJobOnTty, itsJobTable, itsJobs, itsPageMaps, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip, zorkState } from '@wwsff/cabinet/ka10';
+import { ItsMachine, MemoryStore, Tops10Machine, MacLisp, Mdl, browseObjects, itsAcTable, itsJobAcs, itsJobCore, itsJobOnTty, itsJobTable, itsJobs, itsPageMaps, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip, zorkState } from '@wwsff/cabinet/ka10';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
@@ -186,12 +192,75 @@ let zoom = true;
 let clocked = false;
 let lastActive = 0;
 let out = '';
-/** Output since the current step began, for its wait. */
-let since = '';
-/** @type {Step[]} */
-let steps = [];
-let stepStarted = false;
-let idleUntil = 0;
+/** Types steps at a terminal, each when what it waits for has printed. */
+class Typist {
+	/** @param {(keys: string) => void} type @param {(text: string) => void} phase */
+	constructor(type, phase) {
+		this.type = type;
+		this.phase = phase;
+		/** @type {Step[]} */
+		this.steps = [];
+		/** Output since the current step began, for its wait. */
+		this.since = '';
+		this.started = false;
+		this.idleUntil = 0;
+	}
+
+	/** @param {string} c */
+	heard(c) {
+		if (this.steps.length) this.since += c;
+	}
+
+	drop() {
+		this.steps = [];
+		this.started = false;
+		this.since = '';
+	}
+
+	/** The next step as far as it can go now. @param {number} now simulated time */
+	run(now) {
+		while (this.steps.length) {
+			const s = this.steps[0];
+			if (!this.started) {
+				this.started = true;
+				this.since = '';
+				if (s.phase) this.phase(s.phase);
+				if (s.keys) this.type(s.keys);
+				if (s.idle) this.idleUntil = now + s.idle * tps;
+			}
+			if (s.wait && !this.since.includes(s.wait)) return;
+			if (s.prompt && !this.since.endsWith(s.prompt)) return;
+			if (s.idle && now < this.idleUntil) return;
+			this.steps.shift();
+			this.started = false;
+			if (!this.steps.length) this.phase('');
+		}
+	}
+}
+
+const operator = new Typist(
+	(keys) => {
+		m?.cty.type(keys);
+		if (out) post({ type: 'out', text: out });
+		out = '';
+		post({ type: 'keyed', keys });
+	},
+	(text) => post({ type: 'phase', text })
+);
+/** The terminals plugged into the TK10, by line. @type {Map<number, { out: string, typist: Typist }>} */
+const lines = new Map();
+
+/** @param {number} line @param {boolean} on @param {Step[]} steps */
+function plug(line, on, steps) {
+	if (!(m instanceof ItsMachine)) return;
+	const tk = m.tk;
+	tk.connect(line, on);
+	if (!on) return void lines.delete(line);
+	const typist = lines.get(line)?.typist ?? new Typist((keys) => tk.type(line, keys), (text) => post({ type: 'linePhase', line, text }));
+	typist.steps.push(...steps);
+	lines.set(line, { out: '', typist });
+	lastActive = performance.now();
+}
 /** @type {{ wall: number, sim: number } | null} */
 let anchor = null;
 /** The PC a tape passes by halting at, octal; empty for ITS. */
@@ -221,10 +290,17 @@ let jobTable10 = null;
 let onTops10 = false;
 let jobsAt = 0;
 let jobsKey = '';
-/** What the page is looking at in MDL. @type {{ globals: boolean, zork: boolean, open: string[] }} */
-let watching = { globals: false, zork: false, open: [] };
-let mdlAt = 0;
-let mdlKey = '';
+/** What the page is looking at in the jobs' memory. @type {{ zork: boolean, worlds: boolean, browse: { job: number | null, globals: boolean, open: string[] } | null }} */
+let watching = { zork: false, worlds: false, browse: null };
+let looksAt = 0;
+/** What was last posted, by message. @type {Map<string, string>} */
+const said = new Map();
+/** The jobs a reader knows, as last read, and the rest with when to try again. @type {Map<string, { world: Record<string, unknown> | null, again: number }>} */
+const known = new Map();
+/** A job no reader knows is tried again after this: DDT loads a program into a job it has made. */
+const AGAIN_MS = 3000;
+/** @type {import('@wwsff/cabinet/ka10').ItsAcTable | null} */
+let acTable = null;
 /** @type {number | null} */
 let pageMaps = null;
 /** @type {import('@wwsff/cabinet/ka10').JobCore | undefined} */
@@ -239,31 +315,15 @@ let ready = false;
 /** @param {Record<string, unknown>} msg */
 const post = (msg) => postMessage(msg);
 
-/** Run the boot script's next step as far as it can go now. */
+/** Every typist's next step, as far as it can go now. */
 function script() {
-	const cpu = m?.cpu;
-	while (cpu && steps.length) {
-		const s = steps[0];
-		if (!stepStarted) {
-			stepStarted = true;
-			since = '';
-			if (s.phase) post({ type: 'phase', text: s.phase });
-			if (s.keys) {
-				m?.cty.type(s.keys);
-				if (out) post({ type: 'out', text: out });
-				out = '';
-				post({ type: 'keyed', keys: s.keys });
-			}
-			if (s.idle) idleUntil = cpu.events.now + s.idle * tps;
-		}
-		if (s.wait && !since.includes(s.wait)) return;
-		if (s.prompt && !since.endsWith(s.prompt)) return;
-		if (s.idle && cpu.events.now < idleUntil) return;
-		steps.shift();
-		stepStarted = false;
-		if (!steps.length) post({ type: 'phase', text: '' });
-	}
+	const now = m?.cpu.events.now ?? 0;
+	operator.run(now);
+	for (const { typist } of lines.values()) typist.run(now);
 }
+
+/** Someone is being typed to, or has keys waiting to be read. */
+const typing = () => operator.steps.length > 0 || (m?.cty.typeahead ?? 0) > 0 || [...lines].some(([line, l]) => l.typist.steps.length > 0 || (m instanceof ItsMachine && m.tk.typeahead(line) > 0));
 
 /** What the halves rung has handed the SIMH port, as [opcode, count] pairs, most first. @returns {[number, number][]} */
 function handedOver(cpu) {
@@ -303,34 +363,50 @@ function halted(why) {
 	return true;
 }
 
-/** @param {import('@wwsff/cabinet/ka10').Ka10} cpu @param {import('@wwsff/cabinet/ka10').ItsJobTable} table */
-function lookAtMdl(cpu, table) {
-	const job = itsJobOnTty(itsJobs(cpu, table), 0)?.job;
-	if (!job || job.state !== 'blocked') return;
+/** @param {string} type @param {Record<string, unknown>} msg */
+function postChanged(type, msg) {
+	const key = JSON.stringify(msg);
+	if (said.get(type) !== key) post({ type, ...msg });
+	said.set(type, key);
+}
+
+/** @param {import('@wwsff/cabinet/ka10').Ka10} cpu @param {import('@wwsff/cabinet/ka10').ItsJobTable} table @param {number} now */
+function lookAtObjects(cpu, table, now) {
 	pageMaps ??= itsPageMaps(cpu);
-	if (pageMaps === null) return;
-	jobCore = itsJobCore(cpu, table, pageMaps, job.number, jobCore);
-	const mdl = Mdl.find(jobCore.words);
-	const name = job.xjname || job.jname;
-	/** @param {import('@wwsff/cabinet/ka10').MdlValue} v */
-	const row = (v) => ({ type: v.type, text: mdl?.print(v, 1).slice(0, 300) ?? '', more: !!mdl?.inside(v, 1) });
-	const answer = !mdl
-		? { job: name, none: true }
-		: {
-				job: name,
-				globals: watching.globals ? mdl.globals().map((g) => ({ name: g.name, oblist: g.oblist, ...row(g.value) })) : null,
-				opened: Object.fromEntries(
-					watching.open.map((key) => {
-						const [global, oblist, ...path] = JSON.parse(key);
-						const v = mdl.follow(global, oblist, path);
-						return [key, (v && mdl.inside(v)?.map(row)) ?? null];
-					})
-				),
-				zork: watching.zork ? zorkState(mdl) : null
-			};
-	const key = JSON.stringify(answer);
-	if (key !== mdlKey) post({ type: 'mdl', ...answer });
-	mdlKey = key;
+	acTable ??= itsAcTable(cpu);
+	if (pageMaps === null || acTable === null) return;
+	const all = itsJobs(cpu, table);
+	const mine = itsJobOnTty(all, 0)?.job?.number ?? null;
+	const key = (/** @type {import('@wwsff/cabinet/ka10').ItsJob} */ j) => `${j.number} ${j.uname} ${j.jname}`;
+	const wanted = (/** @type {number} */ n) => watching.worlds || n === mine || n === watching.browse?.job;
+	/** @type {number | null} */
+	let shown = watching.browse ? (watching.browse.job ?? mine) : null;
+	const isWorld = (/** @type {number | null} */ n) => all.jobs.some((j) => j.number === n && known.get(key(j))?.world);
+	if (watching.browse && !isWorld(shown)) shown = all.jobs.find((j) => isWorld(j.number))?.number ?? shown;
+	for (const k of known.keys()) if (!all.jobs.some((j) => key(j) === k)) known.delete(k);
+	let browsed = false;
+	for (const job of all.jobs) {
+		const before = known.get(key(job));
+		if (!wanted(job.number) || job.state === 'running' || (before && !before.world && now < before.again)) continue;
+		jobCore = itsJobCore(cpu, table, pageMaps, job.number, jobCore);
+		const mdl = Mdl.find(jobCore.words);
+		const world = mdl ?? MacLisp.find(jobCore.words);
+		known.set(key(job), { world: world && { language: world.language, facts: world.facts() }, again: now + AGAIN_MS });
+		if (mdl && watching.zork && job.number === mine) postChanged('zork', { zork: zorkState(mdl) });
+		if (world && watching.browse && job.number === shown) {
+			browsed = true;
+			postChanged('browse', { job: job.number, view: browseObjects(world, itsJobAcs(cpu, table, acTable, job), watching.browse) });
+		}
+	}
+	if (watching.browse && !browsed && !isWorld(shown)) postChanged('browse', { job: null, view: null });
+	if (watching.worlds) {
+		const list = all.jobs.flatMap((j) => {
+			const world = known.get(key(j))?.world;
+			const tree = all.trees.find((t) => t.jobs.includes(j.number));
+			return world ? [{ job: j.number, uname: j.uname, jname: j.jname, state: j.state, tty: tree?.tty ?? null, current: tree?.current === j.number, ...world }] : [];
+		});
+		postChanged('worlds', { list });
+	}
 }
 
 function slice() {
@@ -338,7 +414,7 @@ function slice() {
 	const cpu = m.cpu;
 	const t0 = performance.now();
 	try {
-		fastNow = rate === Infinity || (zoom && (steps.length > 0 || m.cty.typeahead > 0 || (!clocked && t0 - lastActive < QUIET_MS)));
+		fastNow = rate === Infinity || (zoom && (typing() || (!clocked && t0 - lastActive < QUIET_MS)));
 		if (fastNow) {
 			anchor = null;
 			while (performance.now() - t0 < SLICE_MS) {
@@ -360,7 +436,10 @@ function slice() {
 		post({ type: 'error', message: e instanceof Error ? e.message : String(e) });
 	}
 	if (up && sysLogSet !== sysLog && setSystemLog(cpu, sysLog)) sysLogSet = sysLog;
-	if (up && !idleLogout && t0 - presentAt > 1000 && keepTtyPresent(cpu, 0)) presentAt = t0;
+	if (up && !idleLogout && t0 - presentAt > 1000 && keepTtyPresent(cpu, 0)) {
+		presentAt = t0;
+		for (const line of lines.keys()) keepTtyPresent(cpu, line + 1);
+	}
 	if (up && !symbolsSent) {
 		const list = itsSymbols(cpu);
 		if (list.length) post({ type: 'symbols', list });
@@ -376,9 +455,9 @@ function slice() {
 			jobsKey = key;
 		}
 	}
-	if (up && jobTable && (watching.globals || watching.zork) && t0 - mdlAt > JOBS_MS) {
-		mdlAt = t0;
-		lookAtMdl(cpu, jobTable);
+	if (up && jobTable && (watching.worlds || watching.zork || watching.browse) && t0 - looksAt > JOBS_MS) {
+		looksAt = t0;
+		lookAtObjects(cpu, jobTable, t0);
 	}
 	if (onTops10 && t0 - jobsAt > JOBS_MS) {
 		jobsAt = t0;
@@ -393,6 +472,10 @@ function slice() {
 	if (out) {
 		post({ type: 'out', text: out });
 		out = '';
+	}
+	for (const [line, l] of lines) {
+		if (l.out) post({ type: 'lineOut', line, text: l.out });
+		l.out = '';
 	}
 	cpu.publishLook?.();
 	stats(performance.now());
@@ -416,15 +499,24 @@ async function begin(start) {
 	const print = (ch) => {
 		const c = String.fromCharCode(ch);
 		out += c;
-		if (steps.length) since += c;
+		operator.heard(c);
 		if (!up && !tops10) up = (tail = (tail + c).slice(-12)) === 'IN OPERATION';
+		lastActive = performance.now();
+	};
+	/** @param {number} line @param {number} ch */
+	const lineOut = (line, ch) => {
+		const l = lines.get(line);
+		if (!l) return;
+		const c = String.fromCharCode(ch);
+		l.out += c;
+		l.typist.heard(c);
 		lastActive = performance.now();
 	};
 	onTops10 = tops10;
 	// Core in shared memory when the page is cross-origin isolated, so the memory panel reads it
 	// without asking; otherwise it asks with peek, as before.
 	const shared = !!globalThis.crossOriginIsolated;
-	m = tops10 ? new Tops10Machine({ rung: 'halves', shared, print }) : new ItsMachine({ rung: 'halves', shared, print });
+	m = tops10 ? new Tops10Machine({ rung: 'halves', shared, print }) : new ItsMachine({ rung: 'halves', shared, print, lineOut });
 	const core = m.cpu.sharedCore?.() ?? null;
 	if (core) {
 		m.cpu.publishLook?.();
@@ -467,15 +559,15 @@ async function begin(start) {
 		m.loadSnapshot(store);
 		up = !!page.up;
 		if (store.has(CONSOLE_FILE)) post({ type: 'console', shown: JSON.parse(store.text(CONSOLE_FILE)) });
-		steps = start.steps;
-		if (!steps.length) post({ type: 'phase', text: '' });
+		operator.steps = start.steps;
+		if (!start.steps.length) post({ type: 'phase', text: '' });
 	} else {
 		if (m instanceof Tops10Machine) m.boot();
 		else {
 			m.pt.attach(await bytesOf(start.tape));
 			m.bootPtr();
 		}
-		steps = start.steps;
+		operator.steps = start.steps;
 	}
 	m.cpu.SW = switches;
 	danceFrom(performance.now());
@@ -505,15 +597,20 @@ function loadSnapshot(n, files) {
 	if (Array.isArray(page.packs) && page.packs.join() !== packNames.join()) throw new Error(`This snapshot was taken on other packs: ${page.packs.join(', ')}.`);
 	m.loadSnapshot(store);
 	m.cpu.SW = switches;
-	steps = [];
-	stepStarted = false;
-	since = out = tail = '';
+	operator.drop();
+	for (const [line, l] of lines) {
+		l.typist.drop();
+		if (m instanceof ItsMachine) m.tk.connect(line);
+	}
+	out = tail = '';
 	up = !!page.up;
 	symbolsSent = false;
 	sysLogSet = null;
 	jobTable = jobTable10 = null;
-	pageMaps = null;
-	jobsKey = mdlKey = '';
+	pageMaps = acTable = null;
+	jobsKey = '';
+	said.clear();
+	known.clear();
 	anchor = null;
 	lastActive = performance.now();
 	lastInstructions = m.cpu.instructions;
@@ -537,7 +634,7 @@ onmessage = (e) => {
 		m.cty.type(msg.text);
 		lastActive = performance.now();
 	} else if (msg.type === 'steps' && m) {
-		steps.push(...msg.steps);
+		operator.steps.push(...msg.steps);
 		lastActive = performance.now();
 	} else if (msg.type === 'speed') {
 		rate = Number(msg.rate) > 0 ? Number(msg.rate) : 1;
@@ -563,8 +660,13 @@ onmessage = (e) => {
 		}
 	} else if (msg.type === 'watch') {
 		watching = msg.watching;
-		mdlAt = 0;
-		mdlKey = '';
+		looksAt = 0;
+		said.clear();
+	} else if (msg.type === 'line') {
+		plug(Number(msg.line), !!msg.on, msg.steps ?? []);
+	} else if (msg.type === 'lineKeys') {
+		if (m instanceof ItsMachine) m.tk.type(Number(msg.line), String(msg.text));
+		lastActive = performance.now();
 	} else if (msg.type === 'peek' && m) {
 		const cpu = m.cpu;
 		const user = !!msg.user;

@@ -12,6 +12,8 @@
  *
  * MDL's garbage collector moves objects, so an address is good only within one copy of memory.
  */
+import type { ObjectItem, ObjectRoot, ObjectWorld } from "../objects.js";
+
 const H = 0o1000000;
 const TYPE = 0o17777;
 const SAT = 0o777;
@@ -55,7 +57,21 @@ function ascii(w: number): string {
 	return s;
 }
 
-export class Mdl {
+/** The transfer vector's first slots, in the order SPECS makes them, without HASHTB, which our ITS's MDL is too old to have; after them, the atoms MDL's code names. */
+const SLOTS = [
+	"TYPVEC", "TYPBOT", "TTICHN", "TTOCHN", "ROOT", "INITIAL", "INTERRUPTS", "ERRORS", "MUDDLE", "GRAPHS", "INTNUM", "INTVEC", "ASOVEC", "SPSTOR", "PVSTOR",
+	...Array.from({ length: 16 }, (_, i) => `CHNL${i}`), ...Array.from({ length: 15 }, (_, i) => `IPCS${i + 1}`),
+	"NODES", "DUMNOD", "EVATYP", "APLTYP", "PRNTYP", "TD.GET", "TD.PUT", "TD.AGC", "TD.LNT", "TD.PTY", "RCYCHN", "GLOBASE", "GLOBSP", "PURVEC", "STOLST", "GLOTOP"
+];
+/** The process vector: its number, sixteen registers, then these (SPECS, ADDPV). */
+const PROCESS = ["TBINIT", "TPBASE", "SPBASE", "PBASE", "RESFUN", ".BLOCK", "MESS", "FACTI", "LSTRES"];
+const FRAME = 7;
+const BINDING = 6;
+/** Where MDL's own code starts: a function called from below it is an RSUBR, a vector with its name second. */
+const HIBOT = 0o700000;
+
+export class Mdl implements ObjectWorld<MdlValue> {
+	readonly language = "MDL";
 	/** Type names by number, and the storage type of each. */
 	readonly types: string[] = [];
 	private readonly sats: number[] = [];
@@ -64,7 +80,7 @@ export class Mdl {
 	private readonly atomType: number;
 	private table: Map<string, MdlGlobal[]> | null = null;
 
-	private constructor(readonly words: Float64Array, start: number, n: number) {
+	private constructor(readonly words: Float64Array, private readonly start: number, n: number) {
 		this.atomType = left(this.at(start));
 		for (let i = 0; i < n; i++) {
 			// A type whose name is on a page not in core still has its number and its storage type.
@@ -172,8 +188,103 @@ export class Mdl {
 		return null;
 	}
 
+	/** Every global with a value, for a browser. */
+	globals(): ObjectItem<MdlValue>[] {
+		return this.globalList().map((g) => ({ label: g.name, key: `${g.name} ${g.oblist}`, value: g.value }));
+	}
+
+	facts(): { label: string; text: string }[] {
+		return [{ label: "Types", text: `${this.types.filter((t) => t !== "INTERNAL").length}, ${this.types.length} with MDL's own` }];
+	}
+
+	typeOf(v: MdlValue): string {
+		return v.type;
+	}
+
+	/** The transfer vector, through which MDL's code reaches every object it names: its first slot points at the type table. */
+	private transfer(): number {
+		const vector = this.types.indexOf("VECTOR");
+		for (let a = 0o1000; a < 0o10000; a++) {
+			if (left(this.at(a)) === vector && right(this.at(a + 1)) === this.start && left(this.at(a + 2)) === vector) return a;
+		}
+		return 0;
+	}
+
+	/** The name of the function a frame is for (CFUNCT in MAIN). */
+	private functionName(f: number): string {
+		return this.atomName(f >= HIBOT ? this.at(right(this.at(f - 1))) : this.at(f + 3)) || `code at ${f.toString(8)}`;
+	}
+
+	/** The stack's frames and the bindings made in them, the oldest first (TPMK in AGC walks it so). */
+	private stack(from: number, to: number): { frames: { name: string; at: number; items: ObjectItem<MdlValue>[] }[]; bindings: ObjectItem<MdlValue>[] } {
+		const at = (after: string) => this.types.indexOf(after) + 1;
+		const entry = at("CHARACTER");
+		const binds = [at("UNBOUND"), at("READA") + 1];
+		const frames = [{ name: "before the first call", at: from, items: [] as ObjectItem<MdlValue>[] }];
+		const bindings: ObjectItem<MdlValue>[] = [];
+		for (let a = from; a < to && this.inCore(a); ) {
+			const code = left(this.at(a)) & TYPE;
+			const items = frames.at(-1)!.items;
+			if (code === entry) {
+				frames.push({ name: this.functionName(right(this.at(a))), at: a, items: [] });
+				a += FRAME;
+			} else if (binds.includes(code)) {
+				const item = { label: this.atomName(this.at(a + 1)) || "(name not in core)", key: String(a), value: this.value(a + 2) };
+				bindings.push(item);
+				items.push({ ...item, label: `${item.label} =` });
+				a += BINDING;
+			} else {
+				if (this.at(a) || this.at(a + 1)) items.push({ label: String(items.length + 1), value: this.value(a) });
+				a += 2;
+			}
+		}
+		return { frames, bindings };
+	}
+
+	/**
+	 * What MDL's collector starts from (AGC, MARK PHASE): the running process, whose vector holds its
+	 * stacks, and the transfer vector, and through that the oblists, channels and types.
+	 */
+	roots(acs: number[]): ObjectRoot<MdlValue>[] {
+		const out: ObjectRoot<MdlValue>[] = [];
+		const add = (id: string, title: string, about: string, items: ObjectItem<MdlValue>[]) => {
+			if (items.length) out.push({ id, title, about, items });
+		};
+		const tv = this.transfer();
+		if (!tv) return out;
+		const slot = (name: string) => this.value(tv + 2 * SLOTS.indexOf(name));
+		const some = (names: string[], label = (n: string) => n) => names.map((n) => ({ label: label(n), value: slot(n) })).filter((i) => i.value.word);
+		const process = right(slot("PVSTOR").word);
+		const own = (name: string) => this.value(process + 2 * (17 + PROCESS.indexOf(name)));
+		const { frames, bindings } = this.stack(right(own("TPBASE").word) + 1, right(acs[11] ?? 0));
+		add("stack", "The stack", "The functions now running, the newest first, each with its bindings and what it has put on the stack since it was called: the last of those are the next function's arguments",
+			frames.filter((f, i) => i || f.items.length).map((f) => ({ label: f.name, key: String(f.at), type: "FRAME", text: f.items.map((i) => (i.value ? this.print(i.value, 0) : "")).join(" "), items: f.items })).reverse());
+		add("bindings", "Bindings", "Every variable bound by a function now running, the newest first: its local value", bindings.slice().reverse());
+		add("process", "The process", "What else the process vector points at", [".BLOCK", "MESS", "FACTI", "LSTRES"].map((label) => ({ label, value: own(label) })).filter((i) => i.value.word));
+		add("oblists", "Oblists", "Where atoms are looked up by name, and what a name read in finds", some(["ROOT", "INITIAL", "INTERRUPTS", "ERRORS", "MUDDLE"]));
+		add("channels", "Channels", "Files and terminals open now", some(["TTICHN", "TTOCHN", ...SLOTS.filter((s) => /^(CHNL|IPCS)/.test(s))]));
+		add("associations", "Associations", "Properties, put on any object by any other with PUTPROP", this.associations(slot("ASOVEC")));
+		add("tables", "Tables", "The types, and how each is evaluated, applied and printed; interrupts; storage that does not move", some(["TYPVEC", "EVATYP", "APLTYP", "PRNTYP", "INTVEC", "PURVEC", "STOLST"]));
+		const atoms: ObjectItem<MdlValue>[] = [];
+		for (let a = tv + 2 * SLOTS.length; this.at(a) && !hasBit(this.at(a), 2 ** 35); a += 2) atoms.push({ label: String(atoms.length + 1), value: this.value(a) });
+		add("transfer", "The transfer vector", "Every atom and constant MDL's own code names", atoms);
+		return out;
+	}
+
+	/** A vector of chains, each link eight words: the object, its value, the indicator, the next (PUTGET). */
+	private associations(table: MdlValue): ObjectItem<MdlValue>[] {
+		const out: ObjectItem<MdlValue>[] = [];
+		for (let i = 0; i < count(table.word); i++) {
+			for (let a = right(this.at(right(table.word) + i)), n = 0; a && this.inCore(a) && n < 200; a = right(this.at(a + 7)), n++) {
+				const [item, value, name] = [this.value(a), this.value(a + 2), this.value(a + 4)];
+				out.push({ label: this.print(name, 0), key: String(a), type: value.type, text: `${this.print(value)}  of ${this.print(item, 0)}`, items: [{ label: "of", value: item }, { label: "value", value }] });
+			}
+		}
+		return out;
+	}
+
 	/** Every global with a value, sorted by name. */
-	globals(): MdlGlobal[] {
+	globalList(): MdlGlobal[] {
 		return [...this.byName().values()].flat().sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.oblist - b.oblist));
 	}
 
@@ -206,31 +317,20 @@ export class Mdl {
 		return this.value(slot);
 	}
 
-	/**
-	 * The value a path leads to: a global, then which item of it, and of that. A path stays good
-	 * when the garbage collector has moved everything it goes through. An atom's one item is its
-	 * global value.
-	 */
-	follow(name: string, oblist: number | null, path: number[]): MdlValue | null {
-		const all = this.byName().get(name) ?? [];
-		let v: MdlValue | null = (oblist === null ? all[0] : all.find((g) => g.oblist === oblist))?.value ?? null;
-		for (const i of path) v = v && (this.inside(v)?.[i] ?? null);
-		return v;
-	}
-
 	/** What a browser opens a value to; null if there is nothing inside, or it is not in core. */
-	inside(v: MdlValue, most = 400): MdlValue[] | null {
+	inside(v: MdlValue, most = 400): ObjectItem<MdlValue>[] | null {
 		if (v.type === "CODE") return null;
 		if (v.prim === "ATOM") {
 			const value = this.valueOf(v);
-			return value && value.type !== "UNBOUND" ? [value] : null;
+			return value && value.type !== "UNBOUND" ? [{ label: "value", value }] : null;
 		}
 		const items = this.items(v, most);
-		return items?.length ? items : null;
+		return items?.length ? items.map((value, i) => ({ label: String(i + 1), value })) : null;
 	}
 
 	/** A value as MDL would print it, cut short: depth says how far in to go. */
 	print(v: MdlValue, depth = 1, most = 8): string {
+		if (v.type === "UNBOUND") return "unbound";
 		const as = (prim: string, s: string) => (v.type === prim ? s : `#${v.type} ${s}`);
 		switch (v.prim) {
 			case "FIX": {
@@ -240,11 +340,11 @@ export class Mdl {
 				return as("FIX", v.word % 2 === 0 && /^[!-~]{1,5}$/.test(s) ? JSON.stringify(s) : v.word.toString(8).padStart(12, "0"));
 			}
 			case "FLOAT":
-				return String(Number(float(v.word).toPrecision(8)));
+				return String(Number(pdp10Float(v.word).toPrecision(8)));
 			case "CHARACTER":
 				return `!\\${ascii(v.word)}`;
 			case "ATOM":
-				return as("ATOM", this.atomName(v.word) || "?");
+				return as("ATOM", this.atomName(v.word) || (this.inCore(right(v.word)) ? "?" : "(not in core)"));
 			case "STRING":
 				return as("STRING", JSON.stringify(this.string(v) ?? "(not in core)").replace(/\\r\\n/g, " "));
 			case "LIST":
@@ -263,7 +363,7 @@ export class Mdl {
 }
 
 /** A PDP-10 float: sign, exponent in excess 128, a 27-bit fraction; a negative is the whole word's negative. */
-function float(w: number): number {
+export function pdp10Float(w: number): number {
 	const s = signed(w);
 	const m = Math.abs(s);
 	return Math.sign(s) * ((m % 2 ** 27) / 2 ** 27) * 2 ** (Math.floor(m / 2 ** 27) - 128);

@@ -44,7 +44,8 @@
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
 	import MudArrival from '../MudArrival.svelte';
-	import MdlGlobals from '../MdlGlobals.svelte';
+	import LispsPanel from '../LispsPanel.svelte';
+	import LispDuel from '../LispDuel.svelte';
 	import ZorkDashboard from '../ZorkDashboard.svelte';
 	import ZorkStart from '../ZorkStart.svelte';
 	import CastVoices from '../CastVoices.svelte';
@@ -273,7 +274,7 @@
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-mdl', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 
 	/**
@@ -288,6 +289,7 @@
 		{ id: 'pdp10-programs', title: system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type', hint: 'Programs to run, and what to type to them', group: 'program' },
 		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork', title: 'Zork Dashboard', hint: "Where everyone is and what they carry, read out of Zork's memory. It gives the game away", group: 'program' }] : []),
+		...(mine === 'lisp' ? [{ id: 'pdp10-duel', title: 'Lisp duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: 'program' }] : []),
 		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 		{ id: 'pdp10-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
@@ -297,7 +299,7 @@
 		...(pdp10.dance ? [{ id: 'pdp10-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
 		{ id: 'pdp10-mem', title: 'Memory', hint: "The KA10's memory and registers", group: 'inside' },
 		{ id: 'pdp10-jobs', title: 'Jobs', hint: 'What the system is running', group: 'inside' },
-		...(mine === 'zork' ? [{ id: 'pdp10-mdl', title: 'MDL Globals', hint: "Every global variable in the running MDL, and what is inside it", group: 'inside' }] : []),
+		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-lisps', title: 'Lisps: globals and GC roots', hint: 'Every MacLisp and MDL running, its global variables, what its garbage collector starts from, and what is inside them', group: 'inside' }] : []),
 		{ id: 'pdp10-korz', title: 'Korz: the emulator, its rungs and the sea to come', hint: 'Which emulator runs it: live coding', group: 'inside' },
 		{ id: 'pdp10-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
 		{ id: 'pdp10-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
@@ -1299,7 +1301,8 @@
 			{:else if key === 'pdp10-mem'}{@render memNode()}
 			{:else if key === 'pdp10-jobs'}{@render jobsNode()}
 			{:else if key === 'pdp10-zork'}<ZorkDashboard move={moveNode} />
-			{:else if key === 'pdp10-mdl'}<MdlGlobals move={moveNode} />
+			{:else if key === 'pdp10-lisps'}<LispsPanel move={moveNode} />
+			{:else if key === 'pdp10-duel'}<LispDuel move={moveNode} />
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}
 			{:else if key === 'pdp10-korz'}{@render korzNode()}

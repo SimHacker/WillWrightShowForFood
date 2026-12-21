@@ -155,6 +155,10 @@ type Tk10Line = { conn: boolean; keys: number[]; txdone: boolean; txNext: number
  * scanner goes round the lines and interrupts for the first that finished a character or has one
  * waiting. Each line runs at its own baud rate, in simulated time: a character takes ten bit
  * times, out and in, so typing never runs ahead of the line.
+ *
+ * The scanner stops at the line it interrupts for until ITS has answered; ITS's routine checks that
+ * it has (NTY1 in SYSTEM; TS3TTY). SIMH's does not stop ("the GO bit is not yet properly modeled"),
+ * so a second line's flag can take the first's place, and the first never prints again.
  */
 export class Tk10 {
 	private status = 0;
@@ -177,6 +181,8 @@ export class Tk10 {
 		const l = this.lines[line]!;
 		l.conn = on;
 		if (!on) l.keys.length = 0;
+		// Ready to print: a snapshot of an ITS that waits for this line's flag goes on from here.
+		else l.txdone = false;
 	}
 
 	/** A line's speed in bits a second, 0 for as fast as ITS sends. */
@@ -234,10 +240,8 @@ export class Tk10 {
 					this.status &= ~TK10_ODONE;
 					if (!(this.status & TK10_IDONE)) this.status &= ~TK10_INT;
 				}
-				if (d & TK10_RQINT) {
-					this.status &= ~TK10_TYI;
-					this.status |= ((this.status & TK10_TYO) >> 4) | TK10_ODONE | TK10_INT;
-				}
+				// The line's own flag, for the scanner to find: another line's may be waiting for ITS now.
+				if (d & TK10_RQINT) this.lines[this.port]!.txdone = false;
 				if (d & TK10_SELECT) this.status = (this.status & ~TK10_TYO) | (d & TK10_TYO);
 				this.status = (this.status & ~TK10_PIA) | (d & TK10_PIA);
 				this.irq();
@@ -272,6 +276,7 @@ export class Tk10 {
 
 	private svc(): void {
 		this.cpu.events.activate(this.unit, this.interval);
+		if (this.status & TK10_INT) return;
 		const now = this.cpu.events.now;
 		for (let i = 0; i < TK10_LINES; i++) {
 			this.scan = (this.scan + 1) & 0o17;

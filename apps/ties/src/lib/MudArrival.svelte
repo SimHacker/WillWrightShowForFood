@@ -118,6 +118,8 @@
 		align-items: center;
 		gap: 0.5rem;
 		margin-top: 0.8rem;
+		flex: none;
+		padding-bottom: 1.2rem;
 	}
 	.enter {
 		padding: 0.4em 1.6em;

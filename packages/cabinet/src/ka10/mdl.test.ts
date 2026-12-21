@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { browseObjects } from "../objects.js";
 import { Mdl } from "./mdl.js";
 import { zorkState } from "./zork.js";
 
@@ -111,8 +112,10 @@ test("MDL's values are read by its own type table", () => {
 	assert.equal(print("GREETING"), '("Hello, sailor!" 7)');
 	assert.match(print("HERE"), /^#ROOM \[#PSTRING "MTROL" "Long\." "The Troll Room"/);
 	// The troll, by path: the first of VILLAINS, then his name.
-	assert.equal(mdl.print(mdl.follow("VILLAINS", null, [0, 2])!), '"troll"');
-	assert.equal(mdl.follow("VILLAINS", null, [3]), null);
+	const villains = JSON.stringify(["globals", mdl.globals().find((g) => g.label === "VILLAINS")!.key, "0"]);
+	const view = browseObjects(mdl, [], { globals: false, open: [villains, villains.replace("]", ',"3"]')] });
+	assert.equal(view.opened[villains]?.[2]?.text, '"troll"');
+	assert.equal(view.opened[villains.replace("]", ',"3"]')], null);
 });
 
 test("no MDL in memory is null, not a guess", () => {

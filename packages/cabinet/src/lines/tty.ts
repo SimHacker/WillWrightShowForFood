@@ -271,8 +271,9 @@ export class Ksr33 extends Tty {
 export class Pdp10Tty extends Tty {
 	override kind = "ITS console";
 	system: "its" | "tops10" | "tape" = "its";
-	constructor(disc: Partial<Discipline> = {}) {
-		super({ mode: "raw", echo: false, eol: "\r", ...disc }, new Paper({ tabs: 8 }));
+	/** ITS takes a terminal on a line to have a screen until told: `new Paper({ tabs: 8, dropEscapes: true })` leaves those codes out. */
+	constructor(disc: Partial<Discipline> = {}, paper = new Paper({ tabs: 8 })) {
+		super({ mode: "raw", echo: false, eol: "\r", ...disc }, paper);
 	}
 	/** What the machine boots, which decides the control keys and prompts offered. */
 	setSystem(system: "its" | "tops10" | "tape"): void {

@@ -10,7 +10,7 @@
 	/** @type {{ move?: (id: string, to: string | number) => void }} */
 	let { move } = $props();
 
-	const z = $derived(pdp10.mdl?.zork ?? null);
+	const z = $derived(pdp10.zork);
 	const troll = $derived(z?.villains.find((v) => v.name === 'troll'));
 	const guard = $derived(z?.guards.find((g) => g.flag === 'TROLL-FLAG'));
 	const me = $derived(z?.actors.find((a) => a.winner));
@@ -28,8 +28,8 @@
 
 	/** Watch while the panel is open. */
 	function watched() {
-		pdp10.watch({ zork: true });
-		return () => pdp10.watch({ zork: false });
+		pdp10.watch('zork', { zork: true });
+		return () => pdp10.watch('zork', null);
 	}
 </script>
 

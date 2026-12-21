@@ -5,7 +5,7 @@
  * core: never touched, or on the drum. Reading changes nothing, and does not bring a page in.
  */
 import type { Ka10Bus } from "./bus.js";
-import type { ItsJobTable } from "./its-jobs.js";
+import type { ItsJob, ItsJobTable } from "./its-jobs.js";
 import { ITS_DDT, itsSymbols } from "./its-symbols.js";
 
 const PAGE = 1024;
@@ -36,4 +36,19 @@ export function itsJobCore(bus: Ka10Bus, t: ItsJobTable, maps: number, job: numb
 		pages++;
 	}
 	return { words, pages };
+}
+
+/** Where ITS keeps jobs' accumulators: UUOACS while a job is in a system call, AC0S while it is out of one. */
+export type ItsAcTable = { UUOACS: number; AC0S: number };
+
+export function itsAcTable(bus: Ka10Bus, ddt = ITS_DDT): ItsAcTable | null {
+	const found: Partial<ItsAcTable> = {};
+	for (const s of itsSymbols(bus, ddt)) if (s.name === "UUOACS" || s.name === "AC0S") found[s.name] = s.value & 0o777777;
+	return found.UUOACS && found.AC0S ? (found as ItsAcTable) : null;
+}
+
+/** A job's own sixteen accumulators. A running job's are in the processor, and what is here is old. */
+export function itsJobAcs(bus: Ka10Bus, t: ItsJobTable, acs: ItsAcTable, job: ItsJob): number[] {
+	const at = (job.state === "blocked" ? acs.UUOACS : acs.AC0S) + job.number * t.LUBLK;
+	return at + 16 > bus.memWords ? [] : Array.from({ length: 16 }, (_, i) => Number(bus.examine(at + i)));
 }

@@ -21,7 +21,8 @@ import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
 import tops10Warm from '../../../../packages/cabinet/tops10/warm.json';
 import { ItsDisplay, lookSourceOf, lookWord } from '@wwsff/cabinet/ka10';
-import { endOf, Pdp10Tty } from '@wwsff/cabinet/lines';
+import { SvelteMap } from 'svelte/reactivity';
+import { endOf, Paper, Pdp10Tty } from '@wwsff/cabinet/lines';
 import { consolePorts } from './console-ports.js';
 import { ITS_CALLS, PDP10_REGIONS, PDP10_VOICES, Tally, dataSwitchWord, dataSwitchesSeedText, dataSwitchesSeedWord } from '@wwsff/cabinet/dance';
 import { asset } from '$app/paths';
@@ -116,7 +117,6 @@ export const BAUDS = [
 /** A program prints at this until the person picks a baud: the boot before it prints Instant. */
 const FIRST_BAUD = 9600;
 /** @typedef {'paper' | 'glass' | 'display'} View */
-/** A value in MDL's memory: its type, as MDL would print it, and whether it opens. @typedef {{ name: string, oblist: number, type: string, text: string, more: boolean }} MdlRow */
 export const VIEWS = /** @type {{ id: View, label: string, title: string }[]} */ ([
 	{ id: 'paper', label: 'Paper', title: 'A printing teletype: everything printed stays on the paper, to scroll back through' },
 	{ id: 'glass', label: 'Glass', title: 'A glass teletype: 24 lines on a screen, scrolling; ITS erases rubouts and stops at --More-- for each screenful' },
@@ -148,6 +148,34 @@ const PI_USUAL = 0.05;
 /** Milliseconds for the stir to fade by half. */
 const STIR_HALF = 1500;
 
+/**
+ * A job whose language has a reader, and what it says of itself.
+ * @typedef {{ job: number, uname: string, jname: string, state: string, tty: number | null, current: boolean, language: string, facts: { label: string, text: string }[] }} ItsWorld
+ */
+
+/** What a panel wants read. @typedef {{ zork?: boolean, worlds?: boolean, browse?: { job: number | null, globals: boolean, open: string[] } | null }} Watch */
+
+/** A terminal on one of the TK10's lines: its paper, and what is being typed at it for you. */
+export class PluggedTty {
+	tty = new Pdp10Tty({}, new Paper({ tabs: 8, dropEscapes: true }));
+	phase = $state('');
+	#port;
+
+	/** @param {string} name @param {(text: string) => void} type */
+	constructor(name, type) {
+		this.type = type;
+		this.#port = endOf(type);
+		this.tty.setSystem('its');
+		this.tty.kind = name;
+		this.tty.plug(this.#port.line);
+	}
+
+	/** @param {string} text */
+	hear(text) {
+		this.#port.hear(text);
+	}
+}
+
 /** Characters a second: 11 bits a character at 110 baud, 10 above. @param {number} baud */
 const cps = (baud) => (baud === 110 ? 10 : baud / 10);
 
@@ -172,13 +200,16 @@ class Pdp10 {
 	jobs = $state.raw(null);
 	/** TOPS-10's jobs, read out of core through GETTAB's tables every half second. @type {import('@wwsff/cabinet/ka10').Tops10Job[] | null} */
 	jobs10 = $state.raw(null);
-	/**
-	 * What the panels watching MDL see: the globals, what is open under them, and Zork's state.
-	 * @type {{ job: string, none?: boolean, globals?: MdlRow[] | null, opened?: Record<string, MdlRow[] | null>, zork?: import('@wwsff/cabinet/ka10').ZorkState | null } | null}
-	 */
-	mdl = $state.raw(null);
-	/** @type {{ globals: boolean, zork: boolean, open: string[] }} */
-	#watching = { globals: false, zork: false, open: [] };
+	/** Zork's state, while its dashboard watches. @type {import('@wwsff/cabinet/ka10').ZorkState | null} */
+	zork = $state.raw(null);
+	/** Every job whose objects can be read, while a panel watches. @type {ItsWorld[]} */
+	worlds = $state.raw([]);
+	/** The objects of one of them: the one asked for, or the console's. @type {{ job: number | null, view: import('@wwsff/cabinet/ka10').ObjectView | null } | null} */
+	browsed = $state.raw(null);
+	/** @type {{ zork: boolean, worlds: boolean, browse: { job: number | null, globals: boolean, open: string[] } | null }} */
+	#watching = { zork: false, worlds: false, browse: null };
+	/** Terminals plugged into the TK10, by line: ITS's TTY is the line and one. @type {SvelteMap<number, PluggedTty>} */
+	plugged = new SvelteMap();
 	/** @type {{ pc: string, pass: boolean | null } | null} */
 	halt = $state.raw(null);
 	/** The KA10's pace while it is quiet, or all the time without `zoom`: 1 a real KA10, Infinity flat out. */
@@ -348,7 +379,10 @@ class Pdp10 {
 		this.symbols = [];
 		this.jobs = null;
 		this.jobs10 = null;
-		this.mdl = null;
+		this.zork = null;
+		this.worlds = [];
+		this.browsed = null;
+		this.plugged.clear();
 		this.title = entry.title;
 		this.running = true;
 		const w = new Worker(new URL('./its-worker.js', import.meta.url), { type: 'module' });
@@ -440,10 +474,27 @@ class Pdp10 {
 		if (shown.told !== undefined) this.told = /** @type {View | null} */ (shown.told);
 	}
 
-	/** Watch MDL's memory, or stop: each panel sets its own part. @param {Partial<{ globals: boolean, zork: boolean, open: string[] }>} what */
-	watch(what) {
-		this.#watching = { ...this.#watching, ...what };
+	/** What each panel watches. @type {Map<string, Watch>} */
+	#watchers = new Map();
+
+	/** Look into the jobs' memory for one panel, or with null stop looking for it. @param {string} who @param {Watch | null} what */
+	watch(who, what) {
+		if (what) this.#watchers.set(who, what);
+		else this.#watchers.delete(who);
+		const all = [...this.#watchers.values()];
+		this.#watching = { zork: all.some((w) => w.zork), worlds: all.some((w) => w.worlds), browse: all.find((w) => w.browse)?.browse ?? null };
 		this.#worker?.postMessage({ type: 'watch', watching: this.#watching });
+	}
+
+	/**
+	 * Plug a terminal into a free line, ITS's TTY line + 1, and type `steps` at it.
+	 * @param {number} line @param {import('./its-programs.js').ItsStep[]} steps
+	 */
+	plug(line, steps) {
+		const t = this.plugged.get(line) ?? new PluggedTty(`ITS TTY ${line + 1}`, (text) => this.#worker?.postMessage({ type: 'lineKeys', line, text }));
+		this.plugged.set(line, t);
+		this.#worker?.postMessage({ type: 'line', line, on: true, steps: $state.snapshot(steps) });
+		return t;
 	}
 
 	/** Ask for `count` words from `from`, as ITS sees them or, with `user`, the job running now; `mem` gets them. @param {number} from @param {number} count @param {boolean} user */
@@ -674,7 +725,14 @@ class Pdp10 {
 		else if (msg.type === 'symbols') this.symbols = msg.list;
 		else if (msg.type === 'jobs') this.jobs = { jobs: msg.jobs, trees: msg.trees };
 		else if (msg.type === 'jobs10') this.jobs10 = msg.jobs;
-		else if (msg.type === 'mdl') this.mdl = msg;
+		else if (msg.type === 'zork') this.zork = msg.zork;
+		else if (msg.type === 'worlds') this.worlds = msg.list;
+		else if (msg.type === 'browse') this.browsed = msg;
+		else if (msg.type === 'lineOut') this.plugged.get(msg.line)?.hear(msg.text);
+		else if (msg.type === 'linePhase') {
+			const t = this.plugged.get(msg.line);
+			if (t) t.phase = msg.text;
+		}
 		else if (msg.type === 'console') this.#showPaper(msg.shown);
 		else if (msg.type === 'saved' || msg.type === 'loaded' || msg.type === 'snapError') {
 			const asked = this.#asked.get(msg.n);

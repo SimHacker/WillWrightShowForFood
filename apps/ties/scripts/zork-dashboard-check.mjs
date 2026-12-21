@@ -1,4 +1,4 @@
-// Headless check of the Zork Dashboard and MDL Globals against the dev server or a live site: play
+// Headless check of the Zork Dashboard and MDL's globals and roots against the dev server or a live site: play
 // to the troll room on the page's KA10, and compare what the panels read out of memory with what
 // Zork printed; then kill the troll, and see TROLL-FLAG change.
 //
@@ -38,9 +38,9 @@ async function bringOut(title, group) {
 ok('Zork starts', await until(/West of House/));
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/zork-start.png` });
 await bringOut('Zork Dashboard', /program/i);
-await bringOut('MDL Globals', /inside/i);
+await bringOut('Lisps:', /inside/i);
 ok('the dashboard finds you at West of House', await until(/West of House\s*WHOUS/, '.zork'));
-await p.locator('.screen, .paper, [aria-label*="console" i]').first().click().catch(() => {});
+await p.locator('.term .paper input').first().focus();
 const say = async (line, room) => {
 	await p.keyboard.type(`${line}\n`, { delay: 15 });
 	if (room) ok(`${line}: ${room}`, await until(new RegExp(room), '.zork'));
@@ -61,6 +61,8 @@ ok('the browser has TROLL-FLAG', await until(/TROLL-FLAG\s*FALSE\s*<>/, '.global
 await p.getByLabel('Find a global by name').fill('VILLAINS');
 await p.locator('.globals button', { hasText: 'VILLAINS' }).click();
 ok('VILLAINS opens on the troll', await until(/1\s*OBJECT[\s\S]*troll/, '.globals'));
+await p.locator('.roots button', { hasText: 'The stack' }).click();
+ok('the stack has the reader waiting for a line', await until(/READST[\s\S]*RDCOM/, '.roots'));
 if (process.env.SHOTS) await p.locator('.troll').evaluate((e) => e.scrollIntoView()).then(() => p.screenshot({ path: `${process.env.SHOTS}/zork-troll.png` }));
 await p.getByLabel('Find a global by name').fill('TROLL-FLAG');
 let gone = false;

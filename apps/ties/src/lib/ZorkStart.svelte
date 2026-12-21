@@ -78,7 +78,10 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.5rem;
+		/* Neither shrinks nor meets the card's edge when the card scrolls: the last line keeps its descenders. */
+		flex: none;
 		margin-top: 0.8rem;
+		padding-bottom: 1.2rem;
 	}
 	.play {
 		padding: 0.4em 1.6em;

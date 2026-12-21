@@ -544,8 +544,9 @@ zork). Then ANIMAL's own entry and snapshot. Story users' mail and files
 
 ## MacLisp, fast and in view
 
-A goal, not built. MacLisp is part of the ITS build in [PDP-10/its](https://github.com/PDP-10/its),
-so it comes with phase 5. It tests this design in two ways:
+MacLisp runs on the page, and its objects can be browsed
+([below](#lisp-mdl-and-zork-read-out-of-core)); the 3D view here is a goal, not built. It tests this
+design in two ways:
 
 - **It runs on half-words.** A cons is one word, CAR in the left half and CDR in the right, so
   `CAR` is `HLRZ` and `CDR` is `HRRZ`, and NIL tests are jumps on a half. Lists are walked with
@@ -565,8 +566,7 @@ for types and walks conses from roots: the obarray of interned symbols, their pr
 values, and the stack. The planes add what core alone can't show. The writer plane shows which
 function last did a `RPLACA` or `RPLACD` on a cell, the heat plane shows which lists are being
 walked, and the age of each write shows the free list being used up and refilled by the garbage
-collector. The segment size, the table's layout and the roots' addresses come from the MacLisp
-sources, which are still to read.
+collector. `src/ka10/maclisp.ts` already reads the segment table and the roots.
 
 ## The switch boots ITS
 
@@ -823,8 +823,7 @@ that reads them is the screen half of a SUPDUP terminal, on any line. On a 7-bit
 them itself, so the CTY's seven bits were never in the way; what was missing was a terminal that
 reads them.
 
-This does not wait on the TK10 stall; that is the hardwired lines, not the console. SUPDUP's
-other half, the connection's terminal options and size sent at login, is for the network and
+SUPDUP's other half, the connection's terminal options and size sent at login, is for the network and
 comes with Chaosnet below.
 
 ## One ITS for everyone: the server and its backplane
@@ -1010,21 +1009,42 @@ does not pop again while it is playing, and it does not pop again until Zork has
 The same tables start Code Monkey after ten minutes in MIDAS, TECO, MACRO or another coding program
 ([EASTER-EGGS.md](EASTER-EGGS.md)).
 
-### Zork and MDL, read out of core
+### Lisp, MDL and Zork, read out of core
 
-Two nodes on Zork's page read the memory of the job the console types to, every half second, while
-they are open and the job waits for a key. They read only.
+The page can look inside any MacLisp or MDL running on ITS, whoever's job it is and whatever
+program is written in it: Macsyma, Haunt, Zork, or a bare prompt. The **Lisps** node has a menu of
+them. For the one chosen it lists every global with its value, and everything the garbage collector
+starts from, and opens any object as deep as it goes. Each keeps its own search, type and open rows
+while another is looked at. It is read only, twice a second, while the node is open and the job
+waits for a key.
 
 - `itsJobCore` (`src/ka10/its-core.ts`) follows the job's page map, which ITS keeps at `UPGMP` in
-  its user variables, and copies the job's memory as the job sees it. A page Zork has not used yet
-  is not in core, and what is on it is reported as not in core. Playing brings more in.
+  its user variables, and copies the job's memory as the job sees it. A page the program has not
+  used yet is not in core, and what is on it is reported as not in core. `itsJobAcs` gives the
+  job's registers, which say where its stacks end.
+- `browseObjects` (`src/objects.ts`) is the browser, and knows no language. What is open is a path
+  from a global or a root, followed again in each new copy, because a collector can move everything.
+- `MacLisp` (`src/ka10/maclisp.ts`) finds the table of internal addresses that MacLisp keeps for
+  loading compiled code, by its names in SQUOZE, and from it the segment table, which gives every
+  address a type. Its roots, in the collector's order (`L; GCBIB`): registers, the stack, the
+  bindings in force, protected cells, interrupt functions, obarrays, arrays and read macros.
 - `Mdl` (`src/ka10/mdl.ts`) reads MDL's own type table, so Zork's `ROOM`, `ADV` and `OBJECT` are
-  found by name, then every global on the global stack, and prints values as MDL would. The MDL
-  Globals node lists them all, by name or type, and opens any of them as deep as it goes. What is
-  open is kept as a path from the global, because the garbage collector moves objects.
-- `zorkState` (`src/ka10/zork.ts`) knows the order of the slots in `LCF; DEFS`. The Zork Dashboard
-  node shows the room and its exits, who is where with what, and every thing in the game that is in
-  core. The thief on his rounds is in no room; his demon's record, `ROBBER-DEMON`, says where he is.
+  found by name. Its roots: the process's registers, the stack as frames, bindings and values, the
+  transfer vector and the associations.
+
+**Another language** is one class that implements `ObjectWorld`: `facts`, `globals`, `roots`,
+`typeOf`, `print` and `inside`. Add its `find` to the worker's list (`its-worker.js`) and it is in the
+menu; the panel (`ObjectBrowser.svelte`) needs nothing.
+
+**The Lisp duel**, on MacLisp's page, runs a second Lisp on TTY 1, MERLIN's, beside GUEST's on the
+console. MacLisp reads numbers in the base `IBASE` and prints them in the base `BASE`, two globals any
+program can set. Each side shows both, read from its memory, and casts spells: a `setq` typed at the
+other Lisp. A 10 is always the base it is read in, so `(setq ibase 10)` never breaks a spell. `10.`
+with a point is always decimal, and does. `(setq base 'roman)` prints twenty as `XX`.
+
+`zorkState` (`src/ka10/zork.ts`) knows the order of the slots in `LCF; DEFS`. The Zork Dashboard node
+shows the room and its exits, who is where with what, and every thing in the game that is in core.
+The thief on his rounds is in no room; his demon's record, `ROBBER-DEMON`, says where he is.
 
 The troll and `TROLL-FLAG` are shown side by side. Three exits from the Troll Room ask the flag, not
 the troll. Only his death or being knocked out sets it (`LCF; ACT1`, `TROLL`), so if he goes any
@@ -1032,10 +1052,10 @@ other way the exits still say he fends you off. The panel turns red when the two
 version (`ROOMS 395`) `GIVE TROLL TO TROLL` answers "You are not carrying that", because `DROPPER`
 wants the gift in your hands, so the bug cannot be reached that way here.
 
-Checked by `src/ka10/mdl.test.ts`, which builds the disagreement in a made memory, and by
-`apps/ties/scripts/zork-dashboard-check.mjs`, which plays to the troll in a browser. To come: writing
-as well as reading. Stepping into the robot should take only `WINNER` and `HERE`, as `COMMAND`
-(`LCF; ROOMS`) sets them when you tell him to do something.
+Checked by `maclisp.test.ts` and `mdl.test.ts`, on made memories, and in a browser by
+`apps/ties/scripts/lisps-check.mjs`, which duels, and `zork-dashboard-check.mjs`, which plays to the
+troll. To come: writing as well as reading. Stepping into the robot should take only `WINNER` and
+`HERE`, as `COMMAND` (`LCF; ROOMS`) sets them when you tell him to do something.
 
 ### Terminals, next
 
@@ -1085,23 +1105,11 @@ displays on TK10 lines, two so UNTALK can run between them.
    prints IN OPERATION the worker sets `SYSCN` to -1 (`setSystemLog` in `ka10/its-symbols.ts`),
    and the log goes to the null device unless the Console node's checkbox keeps it.
 
-**Where the TK10 stands (27 November 2026).** The device is in (`Tk10` in `ka10/devices.ts`),
-but no terminal is on the page yet. Probed in Node with line 0 (TTY 1) plugged in:
-
-- At boot ITS starts sending the line its setup string, `\e[4;18;20l\e[6;12h\e[1Q\e[>27;…l\e[>`,
-  and stops partway: after the last `\e[>` nothing more comes, ever.
-- ^Z typed on the line works: `TTYSTS` for TTY 1 goes from `400000,,777777` (free) to
-  `000001,,005544`, a job owns it, and `UTTYI`/`UTTYO` move on. `SYSDBG` and `DEDTIM` are 0, and
-  `TTYSTA`'s %TACFM is set, so ZFLAG lets it through.
-- But no output follows, so DDT's greeting never reaches the line.
-
-So the fault is output: the TK10's output-done flag stops reaching ITS. Next, compare against
-SIMH line by line: `tmxr_txdone_ln` reports 1 only on a change to ready, and for a line that is
-not connected SIMH paces it by `txnexttime` too; ours flags unconnected lines at once on every
-scan. Also check how ITS's NTY1 interrupt routine (`SYSTEM; TS3TTY`) answers an ODONE for a line
-with nothing to send (CONO STOP), and whether the scan's `return` after one flag starves the
-others. `/tmp/its-tty1.mjs` is the probe: it boots, dumps TTY 0 and 1's `TTYSTS`, `TTYSTA`,
-`TTYTYP`, `TTYOPT`, `TCTYP`, then types ^Z and dumps them again.
+**The TK10 works.** ITS logs a user in on TTY 1 and runs programs there; the Lisp duel is the first
+thing on the page to use it. The scanner must stop while an interrupt is pending. The device has one
+register for the line and its done flags, so a scan that goes on, as SIMH's does, can replace one
+line's done flag with another's before ITS has read it, and ITS then waits for the first for good.
+Checked by `src/ka10/tk10.test.ts`.
 
 Not on the cabinet yet: MDL long lines and Zork's long sessions are untested past a few
 commands. Zork (`:zork`), MDL (`:mdl`, Muddle 56; Altmode evaluates), Haunt (`:haunt`) and the
