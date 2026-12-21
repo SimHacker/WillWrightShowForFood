@@ -134,7 +134,7 @@ Screen Angel does with a game from 2000, and it has a research lineage:
   then adds behaviour the application never had (target-aware pointing, the bubble cursor,
   previews, translated or re-laid-out interfaces) without the application's source, across
   toolkits, platforms and remote desktops.
-  ([project](http://homes.cs.washington.edu/~mdixon/research/prefab/))
+  ([project](https://doi.org/10.1145/1753326.1753554))
 - **aQuery**, Don's proposal to select and query accessibility trees the way jQuery selects the
   DOM, combining screen scraping with accessibility APIs because each covers what the other misses.
   ([wiki](https://donhopkins.com/mediawiki/index.php/AQuery))

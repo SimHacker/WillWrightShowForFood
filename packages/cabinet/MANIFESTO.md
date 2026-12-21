@@ -159,7 +159,7 @@ program. The idea is borrowed. Richard Potter's
 [Triggers](http://acypher.com/wwid/Chapters/17Triggers.html) (HCIL, 1991) read a Mac's screen
 pixels to drive applications that offered no other way in, and gave MacDraw II a tool palette it
 lacked. Morgan Dixon and James Fogarty's
-[Prefab](https://web.archive.org/web/20131005022032/http://homes.cs.washington.edu/~mdixon/research/prefab/) recovered interface structure
+[Prefab](https://web.archive.org/web/20131005022032/https://doi.org/10.1145/1753326.1753554) recovered interface structure
 from pixels alone and added target-aware pointing to programs whose source it never saw. Simon
 Schneegans's [Kando](https://kando.menu/) lays pie menus over any desktop application, and Don's
 [aQuery](https://web.archive.org/web/20180826132551/http://donhopkins.com/mediawiki/index.php/AQuery) selects accessibility trees the way
