@@ -1,12 +1,13 @@
-# A Repo Show alongside The Great 8-Bit Debate
+# AI and retro computing: a Repo Show alongside The Great 8-Bit Debate
 
 [The Great 8-Bit Debate](https://www.youtube.com/watch?v=K7wx1vioCN0) is a panel on Asaf Saar's
 CorgiMind channel, first broadcast live on 19 December 2026: "Does AI Belong in Retro Game
 Development?", with Adam "Wacek" Wacławski, Jonathan Adar and Javier A. Rivera. Asaf has asked for
 topics and panelists for the next one.
 
-Their show is theirs. This folder is our own [Repo Show](../../process/repo-show-format.md),
-run in parallel with it, to show how a Repo Show works: a page that plays their video with Don's
+Their show is theirs. This folder is our own [Repo Show](../../process/repo-show-format.md), on AI
+and retro computing on machines of every word size (the PDP-7's 18 bits, the PDP-10's 36, the
+SPARCstation's 32, the Apple ]['s 8), run in parallel with it, to show how a Repo Show works: a page that plays their video with Don's
 demos beside it, and a stream of events timed to the video, each a link that loads a machine in
 the state being talked about. Click the ones you want, or let them all open in the emulator beside
 the video as it plays. It works the same live, during a broadcast, and afterwards, on the

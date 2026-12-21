@@ -2,6 +2,6 @@
 # order shown. `at` is the time into the recording; `open` a Machine Room page; `snapshot` a state
 # in the snapshot store, by hash, when there is one.
 
-show: great-8-bit-debate
+show: ai-and-retro-computing
 recording:            # the broadcast's recording, once there is one
 stops: []
