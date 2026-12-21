@@ -290,6 +290,10 @@ A speedrun by the person who wrote the game (Don, 21 December 2026), played into
 - **Race it.** The author's run and yours side by side, from the same start.
 - **Play it again slowly, with the reasons.** The author talks over the same recording, stopping it
   where a choice was made. The fast run shows what they do; the slow one shows how they think.
+- **Or never hurry at all: the Weed Run.** The opposite of a speedrun (Don). No clock and no goal.
+  Wander off, watch the traffic, name the streets, see what happens if you leave the fire alone.
+  The pauses stay in, with a control to skip them, and the score is how many times someone says
+  "wait, look at that". Each of those gets a snapshot, so anyone can go and look too.
 
 The first one could be Don building a city at full speed in SimCity HyperLook Edition, with its pie
 menus, on the SPARCstation. He did that in front of Don Norman at Ted Selker's workshop at IBM
