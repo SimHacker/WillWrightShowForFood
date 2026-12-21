@@ -70,6 +70,101 @@ token.
 - **Who may play is a grant.** Groups, grants and game roles (host, player, watcher) are in the
   accounts plan; a show's audience can watch with no sign-in, and taking a turn asks for one.
 
+## Turns: what each player did [parent built, the rest proposed] (Don, 21 December 2026)
+
+Don: "when somebody uploads a snapshot, it should point to its parent snapshot and have a journal
+of events to play back to recreate its state in lockstep." And: "as you hand a snapshot around
+each player gets a recording of their inputs to play into the simulation, and they can upload
+that to the server if they consent, and then that becomes part of the show!"
+
+A **turn** is three things: the snapshot it started from, the journal of what the player did, and
+the snapshot it ended at. The game is the tree of turns.
+
+- **The parent** [built]. `SNAPSHOT.yml` has `state`, the SHA-1 of the machine's files, which
+  renaming or zipping the snapshot doesn't change, and `from: { state, name, shared }`, the
+  snapshot the machine continued from; `shared` is the hash in the link it was opened from. It is
+  left out when the machine was started afresh, and when it started from an entry's own snapshot
+  (to do).
+- **The journal**: `JOURNAL.yml` in the snapshot, an event stream ([EVENT-STREAMS.md](EVENT-STREAMS.md))
+  whose `from.snapshot` is the parent's `state`, stamped in machine time. The page keeps one from
+  the moment a snapshot is loaded, so nobody has to press Record.
+- **A journal is checked, not trusted.** Load the parent, play the journal, and hash the machine:
+  if it is the child's `state`, the journal is exact, and the child is a cached result that can be
+  thrown away and made again. If not, the turn is still watchable but is not marked exact.
+- **Every input has to be in it.** On the PDP-7 the recorder has the switches, the pen, the
+  teletype, pokes and restarts from a halt. Edits made in the ring views write core without
+  passing through it, and a demo's typing is left out on purpose; both have to go in. The Apple ][
+  is next (keyboard, paddles, disk swaps), then the PDP-10 and the SPARCstation, where anything
+  that follows the wall clock or a second worker breaks an exact replay.
+- **Consent is per turn.** The journal stays in the player's browser. Passing the snapshot on
+  doesn't send it. At the end of a turn the page plays it back to the player and asks: share it,
+  with a name or without, or keep it. It holds everything typed, mistakes and passwords included,
+  so the player sees it before saying yes. Saying yes to the room and yes to the show are separate
+  questions. A player can take a turn back later: the server drops the journal, the ending
+  snapshot stays, and the tree still joins up.
+- **In the show**, the turns play end to end from the first snapshot: the whole game, each player
+  named as they agreed to be, at any speed, stopping anywhere to take over. Journals are a few
+  kilobytes where video is megabytes, and what plays is the machine, not a picture of it.
+
+### A gesture as a post [proposed]
+
+Don: "like tweeting but gesturing with input devices, which becomes reusable content itself,
+embeddable in visual programming by demonstration live coding substrate."
+
+A short turn is a post: a circuit drawn with the pen, a loop flown, a riff on the switches. It has
+an author, a link and replies, and a reply is a turn that starts where it ended, so a thread is a
+branch of the tree. It embeds in a page as a small running machine.
+
+Played into the state it was made in, it is exact. To be **reused** somewhere else it has to
+become a program: the raw events turned into steps that name what they acted on and wait for what
+they expect, with parameters, as [CARTRIDGES.md §3a](CARTRIDGES.md#3a-branching-from-a-running-machine-proposed)
+describes. Then it is a block: drop it into another program, repeat it, put a condition round it,
+change its arguments, and open it to see the gesture it came from. The post keeps both: the
+events as the original, the steps as the part to edit.
+
+## One machine, many screens [proposed] (Don, 21 December 2026)
+
+Don: "multi user simcitynet might work by running users in the same web browser or node server,
+then remoting views of their screens and remoting events over the net, instead of them running the
+clients. then we don't need separate sparcstation emulators for each player, we just have one
+multi headed ss with as many color displays as we can fit in it (like our own mega s-bus card
+that has multiple reconfigurable displays)."
+
+A third way to keep people together, beside snapshots and lockstep: **one machine runs, and what
+crosses the network is screens out and device events in.** It needs no determinism, a phone can
+join, and a player downloads no emulator, disk or snapshot. It suits SimCityNet, which was
+already one program drawing on everyone's displays; those displays become heads on one Sun.
+
+**What crosses the network belongs to the device**, as its events do in [EVENT-STREAMS.md](EVENT-STREAMS.md):
+
+| Device | Out | In |
+|---|---|---|
+| A frame buffer (cgthree, bwtwo) | the rectangles that changed and the color map, as VNC sends them | `sun-mouse`, `sun-type5` |
+| The Type 340 | its strokes, or its display list, drawn by the viewer's own 340 and phosphor ([340-WINDOWS.md](340-WINDOWS.md)) | `type340-pen` |
+| A teletype or terminal | characters | keys |
+| The Apple ][ | the screen page's bytes and the soft switches, painted by the viewer | keys, paddles |
+| Micropolis | the tiles that changed inside each view's rectangle | tools and commands |
+
+Micropolis's row was the web SimCity of the OpenLaszlo client: the views said which rectangles they
+showed, and the Python server sent each its tile updates over AMF to Flash. The same rule serves
+every row: a viewer says what it shows, and gets the changes inside it.
+
+- **The cursor is drawn by the viewer**, at once, and the machine's own cursor catches up, so a
+  slow link delays what a click does but not the pointer ([CURSOR-CAMP.md](CURSOR-CAMP.md)).
+- **Where it runs**: the host's tab for a few friends, with the host's upload paying for every
+  screen; or Node on a server, which is a shard ([SIMCITYNET.md](SIMCITYNET.md#tables-on-the-servers-suns-shards-don-12-december-2026)).
+- **The SBus card.** A sun4c has three slots of 32 MB, and a cgthree uses about 1 MB of its slot
+  for pixels, so space is no limit. One card's FCode can declare several devices; whether the
+  PROM and SunOS's own cgthree driver then attach each as `cgthree0`, `cgthree1` and on is the
+  first thing to try. If they do, no driver has to be written.
+- **[open] A mouse and keyboard for each head.** One window server on many screens has one
+  pointer, which is right for one person with two screens and wrong for two people. Each player
+  needs a window server of their own with input devices of their own, and SunOS has one
+  `/dev/mouse` and one `/dev/kbd`. This decides whether the design works, so it comes before the
+  card.
+- **[open] How many players one Sun carries.** Every player's window server and SimCity itself
+  share one emulated CPU, where separate Suns each bring their own. To measure with two heads.
+
 ## Machines
 
 The Apple ][ and the PDP-7, PDP-10 and SPARCstation run now, so pass it on, back and forth and
@@ -91,5 +186,8 @@ emulator.
    need.
 4. Game events in cartridges, read the way Screen Angels read the screen.
 5. Lockstep, machine by machine, as each is shown to be deterministic.
-6. All at once, with remote controllers on the machine's own ports.
-7. A Commodore 64 emulator (and the Atari 8-bit), for M.U.L.E. and the C64 Little Computer People.
+6. Turns: the PDP-7's journal, checked by replaying it; then asking the player and sharing it;
+   then playing a tree of turns in a show; then the Apple ][.
+7. One machine, many screens: two window servers with separate input on one Sun, then the card.
+8. All at once, with remote controllers on the machine's own ports.
+9. A Commodore 64 emulator (and the Atari 8-bit), for M.U.L.E. and the C64 Little Computer People.

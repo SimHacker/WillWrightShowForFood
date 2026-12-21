@@ -47,7 +47,7 @@
 	import { SparcInspect } from '../sparc-inspect.svelte.js';
 	import AboutPanel from '../AboutPanel.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
-	import { askedSnapshot, cartridgeOf, snapshotAsked } from '../snapshot-shelf.js';
+	import { cartridgeOf, openAsked, snapshotAsked } from '../snapshot-shelf.js';
 	import Pinnable from '../Pinnable.svelte';
 	import SunKeys, { STICKY } from './SunKeys.svelte';
 	import VirtualMouse from './VirtualMouse.svelte';
@@ -881,7 +881,7 @@
 		const url = (/** @type {string} */ path) => new URL(`/packs/sparc/${path}`, location.href).href;
 		const w = new Worker(new URL('../sparc-worker.js', import.meta.url), { type: 'module' });
 		worker = w;
-		// A snapshot from the shelf, named in the address, loads once the worker has a machine.
+		// The snapshot named in the address loads once the worker has a machine.
 		let asked = snapshotAsked();
 		// The fleet's switch (VIRTUAL-NETWORK.md): a SharedWorker, shared with the fleet's machines in
 		// other tabs. The dedicated worker's `net` messages are bridged to it, frames as transferred
@@ -915,9 +915,7 @@
 				leds = msg.leds ?? 0;
 				if (asked) {
 					asked = '';
-					askedSnapshot(cartridgeOf(entry))
-						.then((snap) => snap && putSnap(snap.files).then(() => (phase = `Loaded ${snap.name} from this browser's snapshots.`)))
-						.catch((err) => (error = err?.message ?? String(err)));
+					openAsked(cartridgeOf(entry), putSnap);
 				}
 			}
 			else if (msg.type === 'tty') {

@@ -13,6 +13,7 @@
 	import { machineFor } from './machines.js';
 	import GuideDoc from './GuideDoc.svelte';
 	import { SHELF_CHANGED, cartridgeOf, snapshotAsked, snapshotShelf } from './snapshot-shelf.js';
+	import SnapshotNotice from './SnapshotNotice.svelte';
 
 	/** @typedef {import('@wwsff/catalog').CatalogNode} CatalogNode */
 	/** @typedef {import('@wwsff/catalog').Entry} Entry */
@@ -583,6 +584,7 @@
 		</header>
 
 		{#if entry && machine}
+			<SnapshotNotice />
 			<div class="machine">
 				{#key machine}
 					{#await start(machine)}

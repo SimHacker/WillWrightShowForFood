@@ -23,7 +23,8 @@
 
 	$effect(() => {
 		apple.appAbout = app.about ?? '';
-		return () => (apple.appAbout = '');
+		apple.appEntry = `apple2:${app.id}`;
+		return () => (apple.appAbout = apple.appEntry = '');
 	});
 
 	/** Set across a reload when a start needs another machine profile: `<app id>#<start>`. */

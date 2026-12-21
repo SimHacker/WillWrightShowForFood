@@ -137,9 +137,10 @@ then run it.
 - **The broadcast channel**: the room server gains a channel per show. Hosts post stops; the
   server keeps the show's trail in memory (and in Postgres, so a restart keeps it) and sends each
   new stop to every page following the show. A page that joins late gets the trail so far.
-- **Loading a snapshot by link**: `?snapshot=sha1:<hash>` on a machine page fetches the snapshot
-  from the store, checks its hash, and loads it once the machine runs, as `?snapshot=` loads one
-  from the visitor's own shelf today.
+- **Loading a snapshot by link** (built): `?snapshot=sha1:<hash>` on a machine page fetches the
+  snapshot from the store, checks its hash, and loads it once the machine runs. Until hosts can
+  upload from the page, `packages/cabinet/scripts/snapshot-share.mjs` puts one there and prints its
+  link.
 - **No accounts for viewers.** Following needs nothing; suggesting a stop asks for a name to show
   the hosts, and nothing more.
 

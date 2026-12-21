@@ -3,7 +3,9 @@ import { MemoryStore } from "./store.js";
 
 /** One saved moment, as SNAPSHOT.yml names it. `time` is milliseconds. `entry` is the catalog
  * entry it was saved from, when the page that saved it said. `picture` is a data: URL of its
- * PICTURE.svg or PICTURE.png, what its console or screen showed when it was saved. */
+ * PICTURE.svg or PICTURE.png, what its console or screen showed when it was saved. `state` is the
+ * SHA-1 of the machine's own files (`stateHash`), the same whatever the snapshot is called or
+ * however it is zipped. `from` is the snapshot the machine continued from, absent when it is not known. */
 export type SnapshotInfo = {
 	slug: string;
 	name: string;
@@ -12,7 +14,12 @@ export type SnapshotInfo = {
 	cycles: number;
 	entry?: string;
 	picture?: string;
+	state?: string;
+	from?: SnapshotParent;
 };
+
+/** A snapshot another continued from: its `state`, what it was called, and the SHA-1 in its link when it was opened from one. */
+export type SnapshotParent = { state: string; name?: string; shared?: string };
 
 /** Where a shelf keeps snapshot directories. The page and the tests share this. */
 export interface SnapshotShelf {

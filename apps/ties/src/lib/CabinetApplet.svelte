@@ -59,12 +59,16 @@
 		ByteShelf,
 		openOpfsShelf,
 		saveCabinet,
+		loadCabinet,
+		MemoryStore,
 		toSvg,
 		paperSvg
 	} from '@wwsff/cabinet';
 	import { changedNodes, implant, ringPhrase, ringStats, rspScene, sayPhrase } from '@wwsff/pixie';
 	import { PROGRAMS, DEFAULT_PROGRAM } from './cabinet-programs.js';
 	import { useApplets } from './applets.svelte.js';
+	import { openAsked, snapshotAsked } from './snapshot-shelf.js';
+	import { asParent } from './snapshot-parent.js';
 	import RingView from './RingView.svelte';
 	import RingTree from './RingTree.svelte';
 	import RingControls from './RingControls.svelte';
@@ -2998,6 +3002,7 @@
 	 */
 	function bootMachine({ typeAhead = true } = {}) {
 		stopDemo();
+		snapFrom = undefined;
 		const coreWords = program.coreWords ?? 8192;
 		cpu = cpuLevel === 'pdp7' ? new Pdp7({ coreWords }) : new KorzPdp7({ coreWords, korz: cpuLevel });
 		displayStarts = new Set();
@@ -3276,6 +3281,9 @@
 		return ksr.paper.text ? paperSvg(ksr.paper.lines) : null;
 	}
 
+	/** The snapshot this PDP-7 continued from: the last it loaded or was saved as since it booted. @type {import('@wwsff/cabinet').SnapshotParent | undefined} */
+	let snapFrom;
+
 	async function onSnapSave() {
 		if (demoDriving) holdDemo();
 		if (status !== 'live' || !box) return;
@@ -3294,7 +3302,8 @@
 						loadSnapshot() {}
 					}
 				: cab;
-			const info = await (await shelf()).create(saving, { name: snapName || program?.label || 'snapshot', cartridge: programId });
+			const info = await (await shelf()).create(saving, { name: snapName || program?.label || 'snapshot', cartridge: programId, from: snapFrom });
+			snapFrom = asParent(info);
 			snapSel = info.slug;
 			snapName = info.name;
 			snapNote = `Saved ${info.name}.`;
@@ -3311,6 +3320,7 @@
 		try {
 			stopDemo();
 			const info = await (await shelf()).load(snapSel, box);
+			snapFrom = asParent(info);
 			switches = cpu.switches;
 			halted = cpu.halted;
 			showPrinted(tty.printed());
@@ -3320,6 +3330,21 @@
 		} catch (e) {
 			snapNote = e?.message ?? String(e);
 		}
+	}
+
+	/** The address's ?snapshot= into the booted machine, which then runs on from there. @param {Map<string, Uint8Array>} files @param {import('@wwsff/cabinet').SnapshotParent} [from] */
+	function putAsked(files, from) {
+		if (!box) throw new Error('The PDP-7 did not start.');
+		stopDemo();
+		const store = new MemoryStore();
+		for (const [path, bytes] of files) store.put(path, bytes);
+		loadCabinet(store, box);
+		snapFrom = from;
+		switches = cpu.switches;
+		halted = cpu.halted;
+		showPrinted(tty.printed());
+		refreshMem();
+		refreshRegs();
 	}
 
 	async function onSnapRename() {
@@ -3340,7 +3365,8 @@
 		if (demoDriving) holdDemo();
 		paused = true;
 		try {
-			const info = await (await shelf()).replace(snapSel, box);
+			const info = await (await shelf()).replace(snapSel, box, snapFrom);
+			snapFrom = asParent(info);
 			snapNote = `Replaced ${info.name}.`;
 			await refreshSnaps();
 		} catch (e) {
@@ -3395,7 +3421,7 @@
 	}
 
 	/** Load the program's tapes, boot it, and keep the machine running. */
-	async function boot() {
+	async function boot(opts = {}) {
 		status = 'booting';
 		error = null;
 		fault = null;
@@ -3406,7 +3432,7 @@
 		held.clear();
 		clearHalt();
 		await program.load?.();
-		bootMachine();
+		bootMachine(opts);
 		cyclesAtReadout = 0;
 		status = 'live';
 	}
@@ -3685,11 +3711,15 @@
 				}
 
 				session = loadSession(programId);
-				await boot();
+				// The machine in a snapshot has had its typing done.
+				const asked = !embedded && !!snapshotAsked();
+				await boot({ typeAhead: !asked });
 				if (cancelled) return;
 				syncToggles();
+				if (asked) await openAsked(programId, putAsked);
+				if (cancelled) return;
 
-				if (spec.demo && canDemo) startDemo();
+				if (spec.demo && canDemo && !asked) startDemo();
 				running = true;
 				drawFrame();
 				raf = requestAnimationFrame(loop);

@@ -4,6 +4,7 @@
 	// snapshot directory, and `put`, which loads one, so a machine in a worker fits as well as one
 	// on the page.
 	import { SHELF_CHANGED, snapshotShelf } from './snapshot-shelf.js';
+	import { asParent, continueFrom, parentOf } from './snapshot-parent.js';
 
 	/**
 	 * @typedef {{ cycles: number, files: [string, Uint8Array][] }} Taken
@@ -78,7 +79,8 @@
 
 	/** The machine now, a new snapshot on the shelf, selected. */
 	async function shelve() {
-		const info = await (await lib()).create(handed(await taken()), { name: name || suggest || label, cartridge, entry });
+		const info = await (await lib()).create(handed(await taken()), { name: name || suggest || label, cartridge, entry, from: parentOf(cartridge) });
+		continueFrom(cartridge, asParent(info));
 		sel = info.slug;
 		name = info.name;
 		return info;
@@ -93,6 +95,7 @@
 			const info = await (await lib()).load(sel, { cycles: 0, saveSnapshot() {}, loadSnapshot: (store) => (got = store) });
 			if (!got) throw new Error('The snapshot is empty.');
 			await put(/** @type {import('@wwsff/cabinet').MemoryStore} */ (got).files);
+			continueFrom(cartridge, asParent(info));
 			return `Loaded ${info.name}.`;
 		});
 
@@ -106,7 +109,8 @@
 
 	const replace = () =>
 		run('Saving…', async () => {
-			const info = await (await lib()).replace(sel, handed(await taken()));
+			const info = await (await lib()).replace(sel, handed(await taken()), parentOf(cartridge));
+			continueFrom(cartridge, asParent(info));
 			return `Replaced ${info.name}.`;
 		});
 

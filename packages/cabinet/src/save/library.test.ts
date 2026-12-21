@@ -203,3 +203,22 @@ test("a snapshot's PICTURE.svg comes back in its info as a data: URL", async () 
 	const plain = await lib.create(box, { name: "bare", cartridge: "pdp10-its" });
 	assert.equal((await lib.info(plain.slug)).picture, undefined);
 });
+
+test("a snapshot says which one it continued from, by a hash that renaming and zipping leave alone", async () => {
+	const { cpu, box } = machine(0o1234);
+	const lib = new SnapshotLibrary(new MemoryShelf());
+	const first = await lib.create(box, { name: "First", cartridge: "demo" });
+	const again = await lib.create(box, { name: "Same machine", cartridge: "demo" });
+	assert.match(first.state!, /^[0-9a-f]{40}$/);
+	assert.equal(again.state, first.state);
+	assert.equal(first.from, undefined);
+	cpu.write(3, 0o4321);
+	const next = await lib.create(box, { name: "Next", cartridge: "demo", from: { state: first.state!, name: first.name } });
+	assert.notEqual(next.state, first.state);
+	const renamed = await lib.rename(next.slug, "Another name");
+	const other = new SnapshotLibrary(new MemoryShelf());
+	const came = await other.importZip((await lib.exportZip(renamed.slug)).bytes);
+	assert.equal(came.state, next.state);
+	assert.deepEqual(came.from, { state: first.state, name: "First" });
+	assert.equal((await lib.replace(renamed.slug, box)).from, undefined);
+});

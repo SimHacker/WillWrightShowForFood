@@ -12,10 +12,12 @@ import { sveltekit } from '@sveltejs/kit/vite';
  * The SPARCstation's disks, PROMs, NVRAM, snapshots and their pictures at /packs/sparc/ from SPARC_WORK, by
  * the paths they have there (packages/cabinet/SPARCSTATION.md). The live site serves the same
  * paths from the data disk.
+ * Shared snapshots at /packs/shared/, by sha1, from SHARED_SNAPS (packages/cabinet/scripts/snapshot-share.mjs).
  * @returns {import('vite').Plugin}
  */
 function itsPacks() {
 	const sets = [
+		{ at: '/packs/shared/', dir: process.env.SHARED_SNAPS ?? fileURLToPath(new URL('./.shared-snaps', import.meta.url)), names: /^[0-9a-f]{40}\.zip$/ },
 		{ at: '/packs/its/', dir: process.env.ITS_PACKS ?? join(homedir(), 'GroundUp/git/its/dl/pdp10-ka'), names: /^(rp03\.[0-3]|snaps\/[a-z0-9-]+\.zip)$/ },
 		{ at: '/packs/tops10/', dir: process.env.TOPS10_PACKS ?? join(homedir(), 'GroundUp/git/tops10/out'), names: /^ka_dskb[0-3]\.rp3$/ },
 		{

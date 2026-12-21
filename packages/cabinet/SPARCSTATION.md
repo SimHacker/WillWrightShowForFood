@@ -157,7 +157,9 @@ What it does:
   that entry appears; one saved before snapshots recorded their entry goes under the first
   entry with its cartridge that boots rather than resumes. Its link is the entry's address with
   `?snapshot=<slug>`: the page boots without the entry's own snapshot and loads the saved one
-  as soon as the machine is running. The KA10 and the Apple ][+ pages load one the same way.
+  as soon as the machine is running. The KA10, Apple ][+ and PDP-7 pages load one the same way.
+  `?snapshot=sha1:<hash>` opens a shared one in any browser: `scripts/snapshot-share.mjs` uploads a
+  downloaded zip and prints its link, and `apps/ties/scripts/snapshot-share-check.mjs` checks it.
   `apps/ties/scripts/snapshot-tree-check.mjs` saves one from OpenBoot and runs it from the tree.
 
 Not built: the GX, the network beyond

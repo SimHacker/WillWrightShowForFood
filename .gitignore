@@ -4,6 +4,8 @@
 .venv/
 node_modules/
 dist/
+# Shared snapshots on this laptop; the server has the published ones (snapshot-share.mjs)
+apps/ties/.shared-snaps/
 .DS_Store
 *.swp
 # Build / IDE

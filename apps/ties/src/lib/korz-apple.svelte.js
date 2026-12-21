@@ -10,6 +10,7 @@
 
 import { APPLE_HZ } from '@wwsff/cabinet/angel';
 import { hushWhenHidden } from './hidden-hush.js';
+import { startedAfresh } from './snapshot-parent.js';
 import {
 	Apple2Plus,
 	COUT1,
@@ -877,6 +878,7 @@ class KorzApple {
 
 	/** @param {DiskIn[]} entries */
 	async #boot(entries) {
+		startedAfresh();
 		this.phase = 'loading';
 		this.error = '';
 		try {

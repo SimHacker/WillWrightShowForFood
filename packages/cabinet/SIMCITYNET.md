@@ -454,6 +454,10 @@ Sun in the server's machine room and opens its windows on their displays.
   map changes, with animated tiles folded into their groups, and the client animated them).
   Turning off Animation in the Options menu is the shard's way to cut it, at a cost to the look.
 
+Another shape for a shard, or for a host's tab, is one Sun with a screen for each player, sent to
+their browsers as pictures instead of X
+([PLAYING-TOGETHER.md](PLAYING-TOGETHER.md#one-machine-many-screens-proposed-don-21-december-2026)).
+
 Player-hosted tables, as in [VIRTUAL-NETWORK.md](VIRTUAL-NETWORK.md#inviting-players-one-click-to-invite-one-link-to-join-don-12-december-2026), stay for two friends with no server, and a
 school's own server is a shard of its own.
 

@@ -11,6 +11,7 @@ const BASE = process.env.BASE ?? 'http://localhost:5199';
 const exe = process.env.CHROME ?? `${homedir()}/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const b = await chromium.launch({ executablePath: exe, headless: true });
 const ctx = await b.newContext({ viewport: { width: 1300, height: 1000 } });
+await ctx.addInitScript(() => localStorage.setItem('pie-pointer-lock', 'off'));
 await ctx.addInitScript(() => {
 	const post = Worker.prototype.postMessage;
 	globalThis.__msgs = [];
@@ -22,8 +23,24 @@ const ok = (w, c) => console.log(`${c ? 'ok  ' : 'FAIL'} ${w}`);
 await p.goto(`${BASE}/machine/systems/news-workstation/openboot/`);
 await p.waitForFunction(() => /emulated|s on the machine/.test(document.body.innerText), null, { timeout: 60000 }).catch(() => {});
 await p.waitForTimeout(4000);
-const snaps = p.locator('button[aria-expanded]', { hasText: 'Snapshots' }).first();
-await snaps.click();
+/** Snapshots starts put away: Places, then The machine, brings it out. */
+const openSnaps = async (p) => {
+	const twisty = p.locator('button.twisty', { has: p.locator('.title', { hasText: /^Snapshots$/ }) });
+	const pick = async (label) => {
+		const at = await p.locator('.pie .label', { hasText: label }).first().boundingBox();
+		if (!at) throw new Error(`no ${label} in the pie: ${(await p.locator('.pie .label').allTextContents()).join(' | ')}`);
+		await p.mouse.click(at.x + at.width / 2, at.y + at.height / 2);
+		await p.waitForTimeout(500);
+	};
+	if (!(await twisty.count())) {
+		await p.locator('button.places:visible').first().click();
+		await p.waitForTimeout(500);
+		if (!(await p.locator('.pie .label', { hasText: 'Snapshots' }).count())) await pick(/machine/i);
+		await pick('Snapshots');
+	}
+	if ((await twisty.getAttribute('aria-expanded')) !== 'true') await twisty.click();
+};
+await openSnaps(p);
 await p.getByLabel('Snapshot name').fill('Tree test');
 await p.getByTitle('Save the machine now as a new snapshot', { exact: true }).click();
 await p.waitForFunction(() => /Saved Tree test/.test(document.body.innerText), null, { timeout: 60000 });
@@ -35,7 +52,7 @@ ok(`listed in the tree (${await link.count()} places)`, (await link.count()) >= 
 const href = await link.first().getAttribute('href');
 console.log('href', href);
 const leaf = await link.first().evaluate((a) => a.closest('ul.saved').parentElement.querySelector(':scope > a').textContent);
-ok(`under ${leaf}`, leaf === 'SPARCstation OpenBoot');
+ok(`under ${leaf}`, /OpenBoot/.test(leaf));
 await p.locator('aside a.snap:visible', { hasText: 'Tree test' }).first().click();
 await p.waitForURL(/snapshot=tree-test/);
 await p.waitForFunction(() => globalThis.__msgs.some((m) => m.type === 'restore'), null, { timeout: 90000 }).catch(() => {});

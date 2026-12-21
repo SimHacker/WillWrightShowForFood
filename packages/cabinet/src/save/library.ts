@@ -2,7 +2,7 @@ import { parse } from "yaml";
 import { Cabinet } from "../cabinet.js";
 import { loadCabinet, saveCabinet } from "./cabinet.js";
 import { PICTURE_FILES } from "./picture.js";
-import { type SnapshotInfo, type SnapshotShelf } from "./shelf.js";
+import { type SnapshotInfo, type SnapshotParent, type SnapshotShelf } from "./shelf.js";
 import { MemoryStore } from "./store.js";
 import { toYaml } from "./yaml.js";
 import { packZip, unpackZip } from "./zip.js";
@@ -12,6 +12,19 @@ export type Snapshottable = Cabinet | { readonly cycles: number; saveSnapshot(st
 
 const saveTo = (store: MemoryStore, box: Snapshottable, id: string): void => (box instanceof Cabinet ? saveCabinet(store, box, id) : box.saveSnapshot(store, id));
 const loadFrom = (store: MemoryStore, box: Snapshottable): void => (box instanceof Cabinet ? loadCabinet(store, box) : box.loadSnapshot(store));
+
+/** About the snapshot, not the machine: left out of `stateHash`. */
+const ABOUT = /^(SNAPSHOT\.yml|PICTURE\.[a-z]+|JOURNAL\.yml)$/;
+
+/** The SHA-1 of the machine's files, by path. Undefined where the browser gives a page no digests (plain http). */
+export async function stateHash(store: MemoryStore): Promise<string | undefined> {
+	const subtle = globalThis.crypto?.subtle;
+	if (!subtle) return undefined;
+	const hex = async (data: Uint8Array) => [...new Uint8Array(await subtle.digest("SHA-1", new Uint8Array(data)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+	const lines: string[] = [];
+	for (const path of [...store.files.keys()].filter((p) => !ABOUT.test(p)).sort()) lines.push(`${await hex(store.files.get(path)!)} ${path}\n`);
+	return hex(new TextEncoder().encode(lines.join("")));
+}
 
 /** Named snapshots of one machine, kept on a shelf and passed around as a zip. */
 export class SnapshotLibrary {
@@ -36,23 +49,34 @@ export class SnapshotLibrary {
 	}
 
 	/** Pause the cabinet first. The name becomes the slug, with a number if that slug is taken. */
-	async create(box: Snapshottable, opts: { name: string; cartridge: string; entry?: string }): Promise<SnapshotInfo> {
+	async create(box: Snapshottable, opts: { name: string; cartridge: string; entry?: string; from?: SnapshotParent }): Promise<SnapshotInfo> {
 		const name = opts.name.trim() || "snapshot";
 		const slug = await this.freshSlug(slugify(name));
 		const store = new MemoryStore();
 		saveTo(store, box, slug);
-		const info: SnapshotInfo = { slug, name, cartridge: opts.cartridge, time: Date.now(), cycles: box.cycles, ...(opts.entry ? { entry: opts.entry } : {}) };
+		const state = await stateHash(store);
+		const info: SnapshotInfo = {
+			slug,
+			name,
+			cartridge: opts.cartridge,
+			time: Date.now(),
+			cycles: box.cycles,
+			...(opts.entry ? { entry: opts.entry } : {}),
+			...(state ? { state } : {}),
+			...(opts.from ? { from: opts.from } : {}),
+		};
 		stamp(store, info);
 		await this.shelf.write(slug, store);
 		return info;
 	}
 
-	/** The same name and slug, the machine as it is now. */
-	async replace(slug: string, box: Snapshottable): Promise<SnapshotInfo> {
-		const prev = await this.info(slug);
+	/** The same name and slug, the machine as it is now, and what it continued from. */
+	async replace(slug: string, box: Snapshottable, from?: SnapshotParent): Promise<SnapshotInfo> {
+		const { state: _state, from: _from, ...prev } = await this.info(slug);
 		const store = new MemoryStore();
 		saveTo(store, box, slug);
-		const info: SnapshotInfo = { ...prev, time: Date.now(), cycles: box.cycles };
+		const state = await stateHash(store);
+		const info: SnapshotInfo = { ...prev, time: Date.now(), cycles: box.cycles, ...(state ? { state } : {}), ...(from ? { from } : {}) };
 		stamp(store, info);
 		await this.shelf.write(slug, store);
 		return info;
@@ -75,11 +99,13 @@ export class SnapshotLibrary {
 		await this.shelf.remove(slug);
 	}
 
-	/** Load into a cabinet that already has the same devices. */
+	/** Load into a cabinet that already has the same devices. One saved before `state` was recorded gets it worked out here. */
 	async load(slug: string, box: Snapshottable): Promise<SnapshotInfo> {
 		const store = await this.shelf.read(slug);
 		loadFrom(store, box);
-		return readInfo(store, slug);
+		const info = readInfo(store, slug);
+		const state = info.state ?? (await stateHash(store));
+		return { ...info, ...(state ? { state } : {}) };
 	}
 
 	async exportZip(slug: string): Promise<{ name: string; bytes: Uint8Array }> {
@@ -133,6 +159,8 @@ function readInfo(store: MemoryStore, slug: string): SnapshotInfo {
 		time?: number;
 		cycles?: number;
 		entry?: string;
+		state?: string;
+		from?: SnapshotParent;
 	};
 	if (doc?.format !== "snapshot") throw new Error("not a snapshot");
 	const picture = pictureOf(store);
@@ -144,6 +172,8 @@ function readInfo(store: MemoryStore, slug: string): SnapshotInfo {
 		cycles: typeof doc.cycles === "number" ? doc.cycles : 0,
 		...(doc.entry ? { entry: String(doc.entry) } : {}),
 		...(picture ? { picture } : {}),
+		...(doc.state ? { state: String(doc.state) } : {}),
+		...(doc.from?.state ? { from: doc.from } : {}),
 	};
 }
 
@@ -162,6 +192,6 @@ function stamp(store: MemoryStore, info: SnapshotInfo): void {
 	const doc = parse(store.text("SNAPSHOT.yml")) as Record<string, unknown>;
 	store.put(
 		"SNAPSHOT.yml",
-		toYaml({ ...doc, id: info.slug, name: info.name, slug: info.slug, cartridge: info.cartridge, time: info.time, ...(info.entry ? { entry: info.entry } : {}) }),
+		toYaml({ ...doc, id: info.slug, name: info.name, slug: info.slug, cartridge: info.cartridge, time: info.time, ...(info.entry ? { entry: info.entry } : {}), ...(info.state ? { state: info.state } : {}), ...(info.from ? { from: { ...info.from } } : {}) }),
 	);
 }

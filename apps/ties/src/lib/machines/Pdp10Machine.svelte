@@ -38,7 +38,7 @@
 	import { STYLES } from '../bus-dance.svelte.js';
 	import EasterEggs from '../EasterEggs.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
-	import { askedSnapshot, cartridgeOf, snapshotAsked } from '../snapshot-shelf.js';
+	import { cartridgeOf, openAsked, snapshotAsked } from '../snapshot-shelf.js';
 	import KorzDump from '../KorzDump.svelte';
 	import { CODE_MONKEY_MS, eggs } from '../easter-eggs.svelte.js';
 	import { ABOUT } from '../game-about.js';
@@ -260,14 +260,12 @@
 	const SYSTEM_NAMES = { its: 'ITS', tops10: 'TOPS-10' };
 	/** What a snapshot of this entry is of: the system it boots, or the bare machine a tape runs on. */
 	const snapOf = $derived(entry.runs?.boot === 'tape' ? 'tape' : system);
-	/** The address's ?snapshot=, loaded from the shelf once the KA10 has started. */
+	/** The address's ?snapshot=, loaded once the KA10 has started. */
 	let shelfAsked = snapshotAsked();
 	$effect(() => {
 		if (!shelfAsked || !pdp10.stats) return;
 		shelfAsked = '';
-		askedSnapshot(cartridgeOf(entry))
-			.then((snap) => snap && pdp10.restore(snap.files))
-			.catch((err) => console.warn(err));
+		openAsked(cartridgeOf(entry), (files) => pdp10.restore(files));
 	});
 	const offered = $derived(PROGRAMS.filter((p) => (p.system ?? 'its') === system));
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
