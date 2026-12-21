@@ -86,7 +86,7 @@ patches Freud: censors suppress not just forbidden *content* but defective *reas
 "negative meta-knowledge… may be a large portion of all we know." The memo never specifies how
 censors get **learned**. The proposed resolution (derived live in a
 [MOOLLM transcript](https://github.com/SimHacker/moollm/blob/main/skills/no-ai-joking/examples/2026-07-30-difference-between-a-duck-transcript.md),
-now wired into the [soul model](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md#minds-all-the-way-down--minsky-to-drescher)):
+now wired into the [soul model](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md#from-minsky-to-drescher)):
 **a censor is a schema with the sign bit flipped** — same context/action/result triple, result marked
 *harmful*, response *suppress*; **marginal attribution over one's own failures** is the missing
 learning rule; **laughter is the training signal** that mints a censor.

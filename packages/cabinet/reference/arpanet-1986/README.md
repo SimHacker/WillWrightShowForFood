@@ -3,7 +3,8 @@
 Mike Brescia mailed Don a table of every ARPANET line on 30 May 1986. At the time he was at BBN
 (`brescia@bbnccv.arpa`) and Don was at Maryland (`don@brillig.umd.edu`). Mike's covering note:
 "It lists the line number (arbitrary identifier) and then the imp at each end, along with the
-modem port number at each imp." He asked for a bitmap of the map in return.
+modem port number at each imp." He asked for a bitmap of the map in return. (An IMP, or Interface Message Processor, was one of
+the ARPANET's packet switches.)
 
 Earlier, Mike was in MIT's Dynamic Modeling group. By Jack Haverty's account (internet-history
 list, 30 July 2025), when ARPA required passwords on ITS, Mike wrote the code for MIT-DM.
@@ -16,21 +17,22 @@ list, 30 July 2025), when ARPA required passwords on ITS, Mike wrote the code fo
 | `arpa-noc` | From the same NeWS directory: the 47 IMP names in alphabetical order, numbered 4642 to 4688. What those numbers were for is not recorded. |
 | `HOSTS.TXT.19860505` | The DoD Internet Host Table of 5 May 1986, version 536, from SRI-NIC, via [ttkzw/hosts.txt](https://github.com/ttkzw/hosts.txt/blob/master/pub/hosts/19860505/HOSTS.TXT). ARPANET (net 10): the same 47 IMPs, 218 hosts and gateways. MILNET (net 26): 123 IMPs numbered up to 195, 482 hosts and gateways. |
 | `web/` | Don's ARPANET Psiber Space pages, from the Wayback Machine's captures of `donhopkins.com/home/catalog/arpanet/`. Each IMP has `NAME.gif` (the IMP with its neighbours around it, and theirs around them), `NAME-i.gif`, and pages `-large`, `-small` and `-text`, plus the `index-*` pages. The pages say they were "woven by the ScriptX language and class library from Kaleida Labs". |
-| `arpanet-1986.json` | The table as an arpanet-zoo network description (`networks/` format). It is made by `scripts/arpanet-1986.mjs`; don't edit it by hand. |
+| `arpanet-1986.json` | The table as an arpanet-zoo network description (`networks/` format). arpanet-zoo is a simulator of the early ARPANET. It is made by `scripts/arpanet-1986.mjs`; don't edit it by hand. |
 
 ## What Don made from it
 
-- **NeWS and PSIBER.** Don ran the table through Emacs to make `arpa.map`: one PostScript
-  dictionary per IMP, keyed by its neighbours' names. PSIBER replaces each neighbour's name with
+- NeWS and PSIBER. NeWS was Sun's window system, programmed in PostScript, and PSIBER
+  was Don's visual debugger for it. Don ran the table through Emacs to make `arpa.map`: one
+  PostScript dictionary per IMP, keyed by its neighbours' names. PSIBER replaces each neighbour's name with
   that neighbour's dictionary, so the map becomes one network of objects. The Pseudo Scientific
   Visualizer drew it as Figure 10 of the PSIBER paper, "two views of a map of the ARPAnet".
   Sources are in `PieMenus/NeWS/arpa.map`, `arpa-map.ps` and `PSIBER/*/arpa.map`.
-- **Web pages: ARPANET Psiber Space.** There was one page per IMP, made with ScriptX: a picture
+- Web pages: ARPANET Psiber Space. There was one page per IMP, made with ScriptX: a picture
   of the IMP with its neighbours (`NAME.gif`), an image-map picture (`NAME-i.gif`), and large,
   small and text pages linking each IMP to its neighbours. They were at
   `www.art.net/~hopkins/Don/arpanet/index-large.html` and later at
   `donhopkins.com/home/catalog/arpanet/`. All 239 files are kept in `web/`.
-- **The cabinet.** Today `characters/don-hopkins/code/psiber/maps/arpanet.yml` holds the
+- The cabinet. Today `characters/don-hopkins/code/psiber/maps/arpanet.yml` holds the
   adjacency from `arpa.map`, and `packages/pixie/src/psiber.ts` draws it. That import has no
   line numbers, modem ports, media or speeds; this table has all four.
 
@@ -62,7 +64,7 @@ lines per IMP, and numbers each IMP's lines in the order of the description's `l
 1986 network was mostly C/30 IMPs, with IMP numbers up to 126 and modem ports 0 to 6. The
 converter does this:
 
-- **IMP numbers.** The 31 IMPs numbered 63 or less keep their numbers. The other 16 get the
+- IMP numbers. The 31 IMPs numbered 63 or less keep their numbers. The other 16 get the
   lowest free numbers:
 
   | IMP | 1986 number | Number here |
@@ -85,13 +87,13 @@ converter does this:
   | NSA2 | 126 | 39 |
 
   Each IMP keeps its 1986 name and number in `history`.
-- **Lines.** Lines are listed in order of their 1986 line numbers. Each keeps the 1986 line
+- Lines. Lines are listed in order of their 1986 line numbers. Each keeps the 1986 line
   number, both modem ports, the medium and the speed in `history`.
-- **Fit.** No IMP has more than five lines. SRI2 has exactly five, which leaves room for two
+- Fit. No IMP has more than five lines. SRI2 has exactly five, which leaves room for two
   hosts.
-- **Live by default.** The default live set is the 8 IMPs between MIT and BBN: MIT6, MIT44,
+- Live by default. The default live set is the 8 IMPs between MIT and BBN: MIT6, MIT44,
   MIT77, CCA, RCC5, BBN63, BBN82 and HARV. The other IMPs stay dark until a profile lights them.
-- **No hosts.** `HOSTS.TXT.19860505` has them, but 15 of the 47 IMPs use more host
+- No hosts. `HOSTS.TXT.19860505` has them, but 15 of the 47 IMPs use more host
   ports than the IMP program has.
 
 Checked against arpanet-zoo at `934065a`, using a copy in a scratch directory. With

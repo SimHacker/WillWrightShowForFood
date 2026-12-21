@@ -1,9 +1,8 @@
 # The cabinet manifesto
 
-**We control the horizontal. We control the vertical.** The emulator gives us every register,
-every word of core, every device, and the host around them, all at once. None of it is a black
-box. When something can be improved, we change it on whichever side is closest: the program, the
-emulated device or the host. The emulated 1960s machine behaves as the original did; everything
+The emulator gives us every register, every word of core, every device, and the host around
+them, all at once, and we can see inside all of it. When something can be improved, we change it
+on whichever side is closest: the program, the emulated device or the host. The emulated 1960s machine behaves as the original did; everything
 around it is ours to design.
 
 This page sets out the design principles. [DESIGN.md](DESIGN.md) is the plan, and [README.md](README.md) is what
@@ -14,22 +13,21 @@ runs today.
 We bend the rules and depart from realism whenever that honors someone, lets more people in, or
 makes it more fun. Realism is a way to reach those, not a goal of its own.
 
-- **Tribute.** Listings say who assembled them, and the name goes to whoever wrote the code, even
+- Tribute: listings say who assembled them, and the name goes to whoever wrote the code, even
   where the real machine had no logins. Heinz Lemke's `HL1470` is real. Mitch Bradley is `wmb`, as
   he always is, and his Forth says `wmb,claude`, in his lower case, because Claude wrote it with him.
   C. Stein's 1964 PDP-4 never asked for a user name, but the listing says `CSTEIN` anyway. DUEL's
   is `PETERSON,VINER`, because it had two authors, and HILO and LANDER say `A2DEH,CLAUDE`.
-- **Accessibility.** The teletype wraps, scrolls, zooms, reads aloud and takes dictation. No KSR-33
+- Accessibility: the teletype wraps, scrolls, zooms, reads aloud and takes dictation. No KSR-33
   ever did.
-- **Abstract people, real machines.** Heinz at the light pen, Mitch at his Forth, Ken and dmr at
-  UNIX, Don (the long-haired redhead from his photo in The Sims credits), and a robot for AI:
+- Simple people, realistic machines: Heinz at the light pen, Mitch at his Forth, Ken Thompson and
+  Dennis Ritchie (dmr) at UNIX, Don (the long-haired redhead from his photo in The Sims credits), and a robot for AI:
   retro Sims 1 characters animated by [VitaMoo](https://vitamoo.space), Don's open source
   TypeScript reimplementation of the Sims 1 animation system, at a photogrammetric PDP-7. The
-  robot is The Sims' housecleaning robot, as generic as possible on purpose: it stands for AI, not
-  for any particular one. This is
-  Scott McCloud's masking effect from *Understanding Comics*: a simple character in a realistic
-  scene is one you can identify with, and step into, while the scene stays real.
-- **Fun.** HILO takes "ninety nine" by voice, and the bell rings when you rub out too far.
+  robot is The Sims' housecleaning robot, kept as generic as possible so that it stands for AI in
+  general, not for any particular AI. This is Scott McCloud's masking effect from *Understanding Comics*: a simple
+  character in a realistic scene is one you can identify with, and step into, while the scene stays real.
+- Fun: HILO takes "ninety nine" by voice, and the bell rings when you rub out too far.
 
 The machine itself stays faithful: every instruction does what the PDP-7 did, and old code runs
 unchanged. Where we depart, we say so, and the original is still one click away.
@@ -62,25 +60,27 @@ On a real PDP-7 the program has to do everything itself, because the teletype do
 of its own. In the cabinet, the emulator and its teletype are software we wrote, so the driver can
 run on the host's side, where it is easier to write.
 
-- **Duplex, line or raw input, key bindings** belong to the teletype, not the program. Each
+- Duplex, line or raw input, and key bindings belong to the teletype, not the program. Each
   cartridge sets them: UNIX is half duplex with SIMH's UNIX key mapping, and Forth is full
   duplex because it echoes itself. ^S and ^Q can stop and start the machine. ^C can send the
   interrupt that UNIX calls ALT MODE. ^\ is the emulator's own prefix, Emacs-style: the
   key after it, unshifted, talks to the cabinet, not the program (`^\ [` slower, `^\ ]`
   faster, `^\ Return` jiggles a console switch, `^\ ?` the list), and ^\ twice sends a ^\.
   Alt with the same keys does it without the prefix. ^T, the system's status, is next.
-- **SIGWINCH for a program that has never heard of it.** Mitch Bradley's Forth breaks the WORDS
+- SIGWINCH for a program that has never heard of it. (SIGWINCH is the Unix signal that tells a
+  program its window has changed size.) Mitch Bradley's Forth breaks the WORDS
   listing at 60 columns, from one constant, `dm60`. The assembler's symbol table tells the
   teletype where that constant is, so when the paper is resized, the teletype writes its width
   there. Forth breaks its lines at the right edge, with no change to Mitch's code.
-- **Terminal features outside the program.** The teletype can be as comfortable as a modern terminal:
+- Terminal features outside the program. The teletype can be as comfortable as a modern terminal:
   scroll back, copy and paste, font sizes, a height you drag. A faithful KSR-33, with its sound and
   its paper, gets built separately, from video loops and 3D models. This one is for hacking.
-- **Accessible input and output.** A screen reader hears what the machine prints as soon as it pauses, the
+- Accessible input and output. A screen reader hears what the machine prints as soon as it pauses, the
   prompt included, and not the echo of what you just typed. The command line under the paper is
   a real text field, so dictation, phone keyboards and input methods all work, and 🎤 sends a
   spoken line. HILO, a teletype game from a machine with no screen, plays by ear and voice.
-- **Dasher, steered by the program's own grammar.** The emulator can read what the running
+- Dasher, steered by the program's own grammar. (Dasher is an input method where you steer
+  through letters laid out by how likely they are to come next.) The emulator can read what the running
   program would accept next (Forth's dictionary, PIXIE's commands, UNIX's files) straight out of
   core, so a Dasher-style input offers only those, sized by how likely they are, for anyone who
   steers with a mouse, a finger, their eyes or one switch. For people who type, the same reading
@@ -94,13 +94,13 @@ On real hardware, a PDP-7 and a mainframe communicate over a wire. Here they sha
 Two PDP-7s, an Apple ][ and a PDP-10 can run side by side on the
 [tiny-titan](TINY-TITAN.md) bus:
 
-- **messages** between them, and **interrupts on arrival**, after ITS's core links;
-- **shared memory**, with locks tiny-titan manages, as MIT-AI did in hardware when a PDP-10 job
+- messages between them, and interrupts when a message arrives, modeled on ITS's core links;
+- shared memory, with locks tiny-titan manages, as MIT-AI did in hardware when a PDP-10 job
   could map a PDP-11's memory into its own address space ([MAPPING.md](MAPPING.md));
-- **tiny-titan as the switchboard**, the file server and cloud storage, and the gateway to the
+- tiny-titan as the switchboard, the file server and cloud storage, and the gateway to the
   real internet.
 
-Because they share a process, one machine can **read another's memory**. tiny-titan can walk PIXIE's
+Because they share a process, one machine can read another's memory. tiny-titan can walk PIXIE's
 ring structures in the PDP-7's core while it runs, lift each pixie out into a file, and then
 check that serializing it and loading it back gives the same rings. No PDP-7 program has to be
 written or changed for that. It is a debugger, a file system and a network test at once, and it
@@ -108,7 +108,7 @@ works because no machine's memory is closed to the others.
 
 ## A federation of emulators, after microM8
 
-**microM8 is the model for what an emulator can give the person using it.** April and Melody
+microM8 is our model for what an emulator can give the person using it. April and Melody
 Ayres-Griffiths's Apple ][ emulator ([Paleotronic](https://paleotronic.com/software/microm8/))
 calls it "upcycling": it runs the machine faithfully and then adds what it never had. Its
 additions include graphics in 3D and HD with cameras you can move; live rewind; a web debugger
@@ -116,11 +116,11 @@ that runs time backwards, with trace recording and memory heat maps; an Epson FX
 to color PDF; a mouse that drives programs written for a joystick; Applesoft and Logo rewritten
 in Go, with 3D modes added; and microPAK, one file that gives an old program new colors, music,
 backdrops and controls, which is the nearest thing anywhere to our cartridge. It now also has an
-HTTP API and an MCP server, so another program, or an AI, can drive it. Much of this page is microM8's attitude, applied to a
-PDP-7. Don has been telling people so since 2018, when Melody ported his 1983 Logo Adventure to Apple
+HTTP API and an MCP server, so another program, or an AI, can drive it. Much of this page applies
+microM8's approach to a PDP-7. Don has been telling people so since 2018, when Melody ported his 1983 Logo Adventure to Apple
 Logo ([HN](https://news.ycombinator.com/item?id=18409959)).
 
-**Other emulators join as peers, not as ports.** The cabinet doesn't need to contain every machine.
+Other emulators join as peers; we don't port them into the cabinet. The cabinet doesn't need to contain every machine.
 It needs every machine to be able to talk to every other one. tiny-titan is the hub: each instance
 of each emulator, ours or anyone's, registers with it, and an Apple ][ running ProDOS Logo and a
 PDP-7 running Mitch's Forth exchange messages through it, each in its own operating system, at its
@@ -128,19 +128,20 @@ own speed, in its own window. Thomas Cherryhomes's [FujiNet](https://fujinet.onl
 for real 8-bit machines, a software-defined peripheral that puts an Atari or an Apple ][ on the
 network through its own bus. The cabinet does it for emulated ones, and the two can meet.
 
-**tiny-titan translates.** Its own language is PIXIE's rings, the PDP-7's data structure, so the
+tiny-titan translates. Its own language is PIXIE's rings, the PDP-7's data structure, so the
 PDP-7 needs no parser. For everyone else it converts rings to and from JSON, YAML and XML, and
 to whatever a peer speaks: Logo commands for a turtle, MCP calls for microM8, HTTP for a web
 service. MOOLLM's adventure has [C-3PO](https://github.com/SimHacker/moollm/blob/main/examples/adventure-4/characters/robots/README.md),
-the protocol droid, on its robot roster, as a voice for these translations.
+the translator robot from *Star Wars*, on its robot roster, as a voice for these translations.
 
-**The first demo.** Forth on the PDP-7 builds a PIXIE ring describing a figure and sends it to
+The first demo: Forth on the PDP-7 builds a PIXIE ring describing a figure and sends it to
 tiny-titan. tiny-titan translates the ring into Logo and passes it to microM8, running beside the
 PDP-7 in another view, whose 3D turtle draws it. microM8's MCP server can take it today, as typed
 Logo or as interpreter code. The plan is in [TINY-TITAN.md](TINY-TITAN.md#the-hub-for-every-emulator).
 
-**Members keep their own formats and licenses.** Each member keeps its own code, its own formats
-and its own license inside the federation, the way an organelle keeps its own DNA inside a cell: microM8's
+Members keep their own formats and licenses. Each member keeps its own code, its own formats
+and its own license inside the federation. Soul City has the same rule for organelles, the parts of
+a character that stay in their own game's format. microM8's
 YAML presets and microPAKs stay microM8's, read and written in their own terms, with their
 authors' names on them. microM8's source is MIT. The cabinet's license isn't chosen yet; a
 permissive one (BSD or MIT) would let code and formats pass both ways with nothing more than a
@@ -151,7 +152,7 @@ how their machines talk, and nothing else.
 
 A program on the menu is really a whole configuration: what to load and from where, how to build
 it, its devices and their settings, the keyboard, the panels, the help and the demo. We call that
-a **cartridge**, and everything the cabinet knows about a program is in its cartridge or referred
+a cartridge, and everything the cabinet knows about a program is in its cartridge or referred
 to by it. It can carry small pieces of code of its own, such as the SIGWINCH handler that finds
 Forth's constant, and call emulator utilities written for that one program. This is deliberate:
 the emulator adapts the running program to the person using it, and the person's input to the
@@ -198,19 +199,20 @@ one file of switches, and every copy still builds with the original tools.
 
 ## Many hands on one machine
 
-**Engelbart had two cursors on one screen in 1968.** In the Mother of All Demos, Bill Paxton in
+Engelbart had two cursors on one screen in 1968. In the Mother of All Demos, his
+demonstration of the NLS system, Bill Paxton in
 Menlo Park and Engelbart in San Francisco each had a cursor on the same document. The cabinet
 already has room for more than one pointer: its `IDPN` extension on device 11 says which of up to
 eight light pens fired, and stock software never issues it, so nothing old is disturbed.
 
-- **Several people in one PIXIE.** Several light pens, one per person, drawing in the same
+- Several people in one PIXIE: several light pens, one per person, drawing in the same
   SYMELEC at once.
-- **Two ways to share a machine.** One central simulation that everyone watches and pokes, or
+- Two ways to share a machine: one central simulation that everyone watches and pokes, or
   lockstep copies in every browser that agree cycle by cycle, because the emulator is
   deterministic and the pen's input is data.
-- **Distributed graphics.** The 340's segment stream goes to every screen.
-- **A cursor playground** with pointer capture, for trying multi-cursor ideas, pie menus and
-  flick-to-fly, Mario-cannon navigation
+- Distributed graphics: the 340's segment stream goes to every screen.
+- A cursor playground with pointer capture, for trying multi-cursor ideas, pie menus, and
+  navigation where you flick an item to fly to it, like the cannons in Mario games
   ([MediaGraph](../../repo-shows/ebike-safari/ebike-safari.md), 2010–13), before they go into
   PIXIE.
 

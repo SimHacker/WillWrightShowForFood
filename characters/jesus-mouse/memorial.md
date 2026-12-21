@@ -42,6 +42,6 @@ Thread echo (same HN page):
 
 > **sparks1970:** I think Jesus Mouse was onto something. I've been to the Vatican. I don't think Jesus would have been impressed.
 
-**Soul Model receipt:** blended soul vs two minds — [SOUL-MODEL.md § Jesus Mouse](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md#jesus-mouse--blended-soul-vs-two-minds)
+**Soul Model receipt:** blended soul vs two minds — [SOUL-MODEL.md § Jesus Mouse](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md#jesus-mouse-jesus-christ-and-mickey-mouse-in-one-soul)
 
 **Kin:** [Donald Michie — Duckmouse](../donald-michie/) — parallel import gag, opposite axis: `from donald_duck import pronunciation.donald as donald` / `from mickey_mouse import pronunciation.mmickey as michie`. Cartoon alchemy as said name (colleagues + biology), not costume.

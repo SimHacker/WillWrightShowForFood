@@ -34,7 +34,7 @@ a pie menu.
 - **PSIBER's Pseudo-Scientific Visualizer is a recursive pixie ring projector,** in Don's
   words: each object drawn as a ring around its center, each member a ring of its own, as
   deep as you look. So the PSIBER view on a second tube
-  ([fun list](../../process/crazy-idea-jam.md#-pdp-7-fun-list), two tubes, one heap) is
+  ([fun list](../../process/crazy-idea-jam.md#pdp-7-fun-list), two tubes, one heap) is
   that projector pointed at live pixies, and the pie at point is its first level.
 - **The folklore maps onto the design:**
   - Step into a pixie ring and you dance until someone outside pulls you out. Walk a ring
@@ -185,7 +185,7 @@ capability is reachable only by asking the agent. People are agents too. tiny-it
   writes a script and tiny-its demonstrates it back to you, step by step, point moving on
   the graph, before or while it runs.
 
-And the [player at the gate](../../process/crazy-idea-jam.md#-the-player-at-the-gate): the
+And the [player at the gate](../../process/crazy-idea-jam.md#the-player-stays-in-control): the
 human stays in the middle of every transformation. A deployment can put any verb in
 **propose** mode for any user: the command is queued, not run, with its `EXPLAIN`, and a
 person approves, edits or cancels it. The queue is visible and cancellable, like the Sims'

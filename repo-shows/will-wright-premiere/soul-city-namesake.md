@@ -1,77 +1,80 @@
-# Soul City, North Carolina — the namesake (not to be confused with, but inspired by)
+# Soul City, North Carolina: where our Soul City's name comes from
 
-Our **Soul City** — the liminal city between games where souls travel, meet, and mate — is **not to
-be confused with, but inspired by, Soul City, North Carolina**: the anti-racist planned town that
-civil rights leader **Floyd B. McKissick** built on former plantation land in the 1970s, with —
-surprisingly — **Richard Nixon's support**.
+Our Soul City is the city between games where characters' souls travel, meet and have families.
+(A soul here is the file that holds a character's identity so it can move from one game to
+another.) It is not to be confused with, but inspired by, Soul City, North Carolina: the
+anti-racist planned town that the civil rights leader Floyd B. McKissick built on former
+plantation land in the 1970s, with the support, perhaps surprisingly, of Richard Nixon.
 
 Watch this first: [The anti-racist town in the American South, explained](https://www.youtube.com/watch?v=R2karaKGgkk)
-(Vox, *Missing Chapter*, 2023 — with McKissick's son, former NC Senator Floyd McKissick Jr., and
-Jane Ball-Groom, one of the town's first residents, who lives there still).
+(Vox, *Missing Chapter*, 2023). It features McKissick's son, the former North Carolina state
+senator Floyd McKissick Jr., and Jane Ball-Groom, one of the town's first residents, who still
+lives there.
 
-## What happened, truthfully and briefly
+## What happened
 
-**The man.** Floyd B. McKissick: first Black law student at the University of North Carolina,
-attorney for arrested protesters, head of CORE, one of the organizers of the 1963 March on
-Washington. He'd seen European cities rebuilt from rubble after WWII and asked: what if Black
-Americans could build and lead a city of their own?
+The founder. Floyd B. McKissick was the first Black law student at the University of North
+Carolina, an attorney for arrested protesters, head of CORE (the Congress of Racial Equality),
+and one of the organizers of the 1963 March on Washington. He had seen European cities rebuilt
+from rubble after the Second World War, and asked whether Black Americans could build and lead
+a city of their own.
 
-**The dream.** A planned, multiracial city — Black-built and Black-led, open to everyone — on
-thousands of acres of former plantation land in Warren County, North Carolina. "A city without
-prejudice, without poverty." Black economic power through Black capitalism: jobs ten minutes from
-home, industry feeding community, a reverse migration bringing people back to the rural South.
-Reclaiming the land mattered: a community representing the future, on ground representing the
-worst of the past.
+The plan. A planned, multiracial city, built and led by Black Americans and open to everyone, on
+thousands of acres of former plantation land in Warren County, North Carolina: "A city without
+prejudice, without poverty." The economic plan was Black capitalism: jobs ten minutes from home,
+industry supporting the community, and a reverse migration bringing people back to the rural
+South. The site mattered to McKissick: a community meant for the future, on land associated with
+the worst of the past.
 
-**The surprise ally.** McKissick pitched Johnson, then Robert Kennedy — who was assassinated. So
-he made a calculated, controversial move: he took the idea to Nixon, who backed it (Black
-capitalism fit his coalition math — support came from strategy, not conviction). In July 1972,
-Soul City became one of only 13 projects funded under HUD's New Communities program — $14 million,
-the **first new town in America built with federal backing by a Black-led development company**.
+Nixon's backing. McKissick took the idea to President Johnson, then to Robert Kennedy, who was
+assassinated. He then made a calculated and controversial choice and took it to Nixon, who backed
+it. Nixon's reasons were political: Black capitalism suited the coalition he was building. In
+July 1972 Soul City became one of only 13 projects funded under HUD's New Communities program,
+with $14 million. It was the first new town in America built with federal backing by a
+development company led by Black Americans.
 
-**What they built, from red clay, in seven years.** The largest regional water system in North
-Carolina at the time — *it still operates today*. Roads, electricity, a fire department, a health
-clinic, a pool and park that still serve the community, the first residential village, and
-**Soultech 1** — a 73,000-square-foot industrial incubator meant to seed 24,000 jobs. "From
+What they built in seven years, starting from bare red clay: the largest regional water system
+in North Carolina at the time, which still operates; roads, electricity, a fire department, a
+health clinic, a pool and a park that still serve the community; the first residential village;
+and Soultech 1, a 73,000-square-foot industrial incubator intended to lead to 24,000 jobs. "From
 nothing came... a lot. We rose up."
 
-**What killed it.** Not incompetence — the audit is the record. Senator **Jesse Helms**, a
-segregationist who fought federal money flowing into his own state, attacked the project
-relentlessly; in 1975 he and an ally demanded a federal audit that froze funding for over a year.
-The audit **cleared Soul City of major wrongdoing** — but the smear campaign (amplified by
-hostile press) had already scared away residents and industry, in an oil-shocked economy where no
-anchor employer would commit to a freestanding rural new town. HUD pulled out in 1979. McKissick
-had to foreclose.
+Why it failed. Senator Jesse Helms, a segregationist who opposed federal money going into his
+own state, attacked the project continually. In 1975 he and an ally demanded a federal audit,
+which froze funding for more than a year. The audit cleared Soul City of major wrongdoing. By
+then the attacks, repeated by a hostile press, had already driven away residents and industry,
+and in an economy hit by the oil shock no large employer would commit to a new town on its own
+in the countryside. HUD pulled out in 1979, and McKissick had to foreclose.
 
-**The coda.** Soultech 1 — the building meant to be the engine of Black economic second chances —
-today houses a **prison work complex**. McKissick never left; he lived in Soul City until his
-death in 1991 and is buried there. And Warren County made history again anyway: the 1982 protests
-against a toxic landfill there — McKissick among the hundreds arrested — are considered the birth
-of the **environmental justice movement**.
+Afterwards. Soultech 1, the building meant to start Black economic development there, now houses
+a prison work complex. McKissick stayed; he lived in Soul City until his death in 1991 and is
+buried there. Warren County made history again in 1982, when protests against a toxic waste
+landfill there, with McKissick among the hundreds arrested, began what is considered the
+environmental justice movement.
 
-His family's verdict, and ours: a place that embodies **possibility, not failure**. "It's about
-hope. It's about dreams."
+His family describes the town as a place that stands for possibility rather than failure, and we
+agree: "It's about hope. It's about dreams."
 
-## Why our Soul City carries the name
+## Why our Soul City uses the name
 
-An homage, carried carefully:
+The name is a tribute, and we use it with care:
 
-- **A city built for souls to thrive.** McKissick built a city where people written off by the
-  world around them could live, work, and be somebody. Our Soul City is the city where every
-  game's souls — including the stranded ones in abandoned saves nobody can visit anymore — get to
-  live, meet, and continue.
-- **Second chances, inverted coda.** The real Soul City's incubator became a prison. Ours runs
-  the arrow the other way: souls locked in dead formats and orphaned games get drained, carried,
-  and given new lives in living worlds ("repossessing lost souls" —
-  [`game-bridge-soul-hydraulics.yml`](game-bridge-soul-hydraulics.yml)). Nobody's soul belongs to
-  a defunct platform.
-- **No senator can defund it.** GPL-3 and a git repo: infrastructure that can't be foreclosed on,
-  smeared into insolvency, or audit-frozen. The failure mode that killed the real Soul City is
-  the exact failure mode free software was built to survive.
+- A city where souls can thrive. McKissick built a city where people the surrounding society had
+  written off could live, work and be somebody. Our Soul City is where every game's characters can
+  live, meet and continue, including the ones stranded in saves of abandoned games that nobody
+  can open any more.
+- Second chances, in the other direction. The real Soul City's incubator became a prison. Ours
+  does the opposite: characters locked in dead file formats and abandoned games are taken out,
+  carried over and given new lives in games that still run ("repossessing lost souls", in
+  [`game-bridge-soul-hydraulics.yml`](game-bridge-soul-hydraulics.yml)). No character's soul
+  should belong to a platform that no longer exists.
+- It can't be defunded by a senator. It is GPL-3 software in a git repository, so it can't be
+  foreclosed on, driven into insolvency by a smear campaign, or frozen by an audit. Those are the
+  ways the real Soul City was stopped, and free software is designed to survive them.
 
-**House rule:** whenever the show introduces Soul City, we say the namesake sentence — *not to be
-confused with, but inspired by* — and point at the history (link the Vox video). The name is a
-tribute; tributes name their sources.
+House rule: whenever the show introduces Soul City, we say the namesake sentence ("not to be
+confused with, but inspired by") and point to the history by linking the Vox video. The name is a
+tribute, and a tribute should name its source.
 
 ## Sources
 

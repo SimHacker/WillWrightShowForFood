@@ -1,36 +1,36 @@
 # The Machine Room: how these pages work
 
-Every machine in the Machine Room, the PDP-7, the Apple ][, the PDP-10 and the SPARCstation, has the same kind of page around it. This guide is to the page, not to any one machine. Each machine and program has a guide of its own, which is the first thing its page shows.
+Every machine in the Machine Room (the PDP-7, the Apple ][, the PDP-10 and the SPARCstation) has the same kind of page around it. This guide is to the page, not to any one machine. Each machine and program has a guide of its own, which is the first thing its page shows.
 
 ## What is on a page
 
-- **The screen**, at the top: the machine's own display. Click it and type; the keys go to the machine.
-- **The toolbar**, under the screen: the controls used most. It is yours to change.
-- **The outline**, under the toolbar: everything else about the machine, in rows that open and close. It starts with only what you need first.
+- The screen, at the top: the machine's own display. Click it and type; the keys go to the machine.
+- The toolbar, under the screen: the controls used most. It is yours to change.
+- The outline, under the toolbar: everything else about the machine, in rows that open and close. It starts with only what you need first.
 
 ## Places: where everything else is
 
 A machine page has many more parts than anyone wants at once: the drives, the network, memory, the debugger, the music, preferences, and what the Machine Room is. They start put away, and a line under the outline says how many and of what kind; what starts out is what the program on the page needs first.
 
-**☰ Places** lists every part of the page, out or put away. Open it any of four ways:
+☰ Places lists every part of the page, out or put away. Open it any of four ways:
 
-- press **☰ Places** in the toolbar;
+- press ☰ Places in the toolbar;
 - press the right mouse button on the page's background (hold Shift for the browser's own menu);
 - press one of the mouse's side buttons, anywhere;
 - from the keyboard, Tab to ☰ Places and press Enter.
 
-This page's guide and this program's own parts come first, then groups: guides, screens, the machine, the network, looking inside, this page. A part marked **＋** is put away: choosing it brings it out into the outline, opens it, and goes to it. A part that is already out is just gone to. Under **This page**, **Everything out** brings the whole outline at once, and **Back to the start** puts it back as it began.
+This page's guide and this program's own parts come first, then groups: guides, screens, the machine, the network, looking inside, this page. A part marked ＋ is put away: choosing it brings it out into the outline, opens it, and goes to it. A part that is already out is just gone to. Under "This page", "Everything out" brings the whole outline at once, and "Back to the start" puts it back as it began.
 
-To put a part away, press the **✕** on its row. What you bring out and put away is remembered for each page in this browser.
+To put a part away, press the ✕ on its row. What you bring out and put away is remembered for each page in this browser.
 
 ## Pie menus
 
 Places is a pie menu, and so are the menus on rows and controls. The items are round the pointer, each in its own direction.
 
-- **Press, move toward an item, let go.** The direction is what counts, not the distance, so you can move as far as you like to be sure.
-- **Or click, then click an item.** A press let go without moving leaves the menu up.
-- **Let go in the middle** to choose nothing. In a menu inside a menu, the middle goes back, and so does the **Back** item, which is always opposite the way you came in.
-- **Once you know where an item is, don't wait for the menu.** Press, flick, and let go: the menu only draws when your hand stops, and a quick flick chooses without it.
+- Press, move toward an item, and let go. The direction is what counts, not the distance, so you can move as far as you like to be sure.
+- Or click, then click an item. A press let go without moving leaves the menu up.
+- Let go in the middle to choose nothing. In a menu inside a menu, the middle goes back, and so does the Back item, which is always opposite the way you came in.
+- Once you know where an item is, you don't have to wait for the menu. Press, flick, and let go: the menu only draws when your hand stops, and a quick flick chooses without it.
 - What an item is shows beside the menu while you point at it.
 
 From the keyboard: the arrow keys aim (two together aim between them), Tab steps through every item, Enter chooses, Escape closes. A numeric keypad picks by direction at once: 8 is up, 6 is right, 5 is the middle.
@@ -51,24 +51,24 @@ Pies don't open over a machine's screen: there the mouse buttons are the machine
 
 ## The toolbar
 
-A **📌** beside a control or a part in the outline puts a copy of it in the toolbar; **⏏️** takes it out. The original stays where it was in the outline, and both work. Drag a control by its ⠿ grip to move it.
+A 📌 beside a control or a part in the outline puts a copy of it in the toolbar; ⏏️ takes it out. The original stays where it was in the outline, and both work. Drag a control by its ⠿ grip to move it.
 
 Press the right button on a control in the toolbar for its pie: left and right move it along the row, down takes it out, up finds its home in the outline, and up and right sends it to the other end of the row.
 
 ## On the SPARCstation
 
-- **The Sun's keys.** A Sun keyboard has keys yours lacks: Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut and Help. They are a row of buttons in the toolbar, and the whole keyboard is in **The Sun keyboard**, in Places.
-- **Keys go where the pointer was.** Help, Copy and the others act on what is under the Sun's pointer. Rest the pointer on something, move off the screen to the buttons, and press one: the Sun's pointer goes back to where it rested first. A ring marks the place.
-- **On a Mac**, Command-C, X, V and Z are the Sun's Copy, Cut, Paste and Undo, and Command-/ is Help. Option is the Sun's Meta key, for Emacs.
-- **The mouse on the page**, the little mouse beside the Sun's keys: drag its body to move the Sun's pointer without pressing anything; click one of its three buttons to click; press a button and move up to hold it down, down to let it go, right to double-click. With a button held, dragging the body drags on the Sun. From the keyboard, the arrow keys move it and Enter clicks.
-- **Your pointing device.** A Sun mouse has three buttons. If you have a trackpad or a two-button mouse, say so under **Preferences**, in Places: on a Mac, Command-click is then the Sun's middle button.
-- **The pointer.** A click on the screen locks your pointer to it, as a real mouse would be, and Escape lets it go. Turn that off in the toolbar to have the Sun's pointer follow yours instead.
+- The Sun's keys. A Sun keyboard has keys yours lacks: Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut and Help. They are a row of buttons in the toolbar, and the whole keyboard is in "The Sun keyboard", in Places.
+- Keys go where the pointer was. Help, Copy and the others act on what is under the Sun's pointer. Rest the pointer on something, move off the screen to the buttons, and press one: the Sun's pointer goes back to where it rested first. A ring marks the place.
+- On a Mac, Command-C, X, V and Z are the Sun's Copy, Cut, Paste and Undo, and Command-/ is Help. Option is the Sun's Meta key, for Emacs.
+- The mouse on the page, the little mouse beside the Sun's keys: drag its body to move the Sun's pointer without pressing anything; click one of its three buttons to click; press a button and move up to hold it down, down to let it go, right to double-click. With a button held, dragging the body drags on the Sun. From the keyboard, the arrow keys move it and Enter clicks.
+- Your pointing device. A Sun mouse has three buttons. If you have a trackpad or a two-button mouse, say so under "Preferences", in Places: on a Mac, Command-click is then the Sun's middle button.
+- The pointer. A click on the screen locks your pointer to it, as a real mouse would be, and Escape lets it go. Turn that off in the toolbar to have the Sun's pointer follow yours instead.
 
 ## Looking inside, and changing it while it runs
 
-Every machine here is open while it runs. Under **Looking inside** in Places are its processor, its memory, and on some machines the running system's own tables, read without disturbing them. On the Apple ][ and the PDP-7, **Korz** shows the emulator itself: which piece of it answers the instruction running now, and the code it compiled.
+Every machine here is open while it runs. Under "Looking inside" in Places are its processor, its memory, and on some machines the running system's own tables, read without disturbing them. On the Apple ][ and the PDP-7, "Korz" shows the emulator itself (built with Korz, David Ungar's programming language): which piece of it answers the instruction running now, and the code it compiled.
 
-**Snapshots** saves a machine exactly as it is, and loads one back. A snapshot is kept in your browser; you can download it and send it to someone.
+"Snapshots" saves a machine exactly as it is, and loads one back. A snapshot is kept in your browser; you can download it and send it to someone.
 
 ## Where this is going
 

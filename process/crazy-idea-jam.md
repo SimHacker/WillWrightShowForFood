@@ -1,86 +1,95 @@
-# 🤯 Crazy Idea Jam
+# Crazy Idea Jam
 
-> *AI proposes; the **PLAYER** disposes. Now let's get weird with it.*
+The rule for everything on this page: AI can propose, and the player decides. Within that rule,
+the ideas can be as strange as we like.
 
-This is where the show keeps the ideas that make Will lean in, raise an eyebrow and say *"wait,
-do that one."* Some are serious enough to bet a decade on. Some are jokes that turned out to be
-load-bearing. Most are both. Every one is real, taken from Don's design notes and the show seeds
-already in this repo.
+This is where the show keeps the ideas most likely to interest Will. Some are serious enough to
+spend a decade on. Some started as jokes and turned out to matter. Most are both. Every one is
+real, taken from Don's design notes and from the show ideas already in this repository.
 
-Ideas come from everyone: the audience, Will especially, Don even, famous over-reachers like
-Peter Molyneux, and you. Anyone can propose; the player disposes.
+Ideas come from everyone: the audience, Will especially, Don, people known for promising more
+than a game could deliver, like Peter Molyneux, and you. Anyone can propose an idea; the player
+decides what happens.
 
-**House rules:** keep it kind, keep it true, keep it weird. The wildest idea in the room still
-has to *run* one day.
+House rules: be kind, be truthful, and be as strange as you like. Even the strangest idea here
+should be something that could run one day.
 
-**Girder:** [`crazy-idea-jam.yml`](crazy-idea-jam.yml) · **Trail:** [stupid-fun-forward](trails/stupid-fun-forward.md) · **Serious arc:** [vision-and-ambition.md](vision-and-ambition.md) ([one-breath start](vision-and-ambition.md#vision-and-ambition) · [`long-now-and-later`](vision-and-ambition.md#long-now-and-later) · [girder](vision-and-ambition.yml))
+Machine-readable version: [`crazy-idea-jam.yml`](crazy-idea-jam.yml) · Reading path: [stupid-fun-forward](trails/stupid-fun-forward.md) · The serious long-term plan: [vision-and-ambition.md](vision-and-ambition.md) ([short version](vision-and-ambition.md#vision-and-ambition) · [`long-now-and-later`](vision-and-ambition.md#long-now-and-later) · [YAML version](vision-and-ambition.yml))
 
 ---
 
 <a id="the-crown-jewel"></a>
 <a id="data-portability-crown-jewel"></a>
 
-## 💎 The crown jewel
+## The main goal: data portability
 
-*The goal Will named on a Stanford stage in 1996, which still hasn't shipped. Everything else
-here is a facet of it.*
+This is the goal Will named at Stanford in 1996, which still hasn't shipped. The project calls it
+the crown jewel. Everything else on this page relates to it.
 
-### 💎 Data portability between games
+### Data portability between games
 
-Characters, homes, cities and *memories* moving between games and universes. Will said it out
-loud in 1996, and nobody shipped it. Every bridge we build is one cut of this jewel, which is
-why they're worth building.
+Characters, homes, cities and memories moving between games and game worlds. Will said it out
+loud in 1996, and nobody has shipped it. Every bridge we build (a tool that reads and writes two
+games' save files so something can cross between them) does part of it, which is why the bridges
+are worth building.
 
 <a id="character-endosymbiosis"></a>
 
-### 🦠 Character endosymbiosis
+### Character endosymbiosis
 
-A cross-game character is a *cell*, and each game it visits gets engulfed as an *organelle*
-with its own DNA. Powers accrete in parallel; the soul file stays canonical and the runtimes
-are disposable. Lynn Margulis as a save format.
+The model for a character that travels between games is endosymbiosis, Lynn Margulis's theory
+that cells gained parts such as mitochondria by absorbing other organisms, which kept their own
+DNA. The character is the cell. Each game she visits becomes an organelle: a part of her kept in
+that game's own format. Her abilities from each game build up side by side. Her soul file (the
+file that holds who she is) is the master copy, and each game's running copy of her can be
+thrown away and rebuilt.
 
 <a id="identity-threads-through"></a>
 
-### 📖 Identity threads through
+### Identity carries across games
 
-Stats cross between worlds too, but the magic is identity: the same self across wildly
-different forms, with story as the thread the stats hang on. Import a Stardew life into The
-Sims as a photo album you shelve, read on the couch and leave out for guests.
+Stats cross between worlds too, but what matters most is identity: the same person in very
+different forms, with her story connecting the stats. For example, bring a Stardew Valley life
+into The Sims as a photo album you put on the shelf, read on the couch and leave out for guests.
 
 ---
 
-## 🛂 The player at the gate
+## The player stays in control
 
-*The constitutional layer: the human stays in the middle of every transformation, and the
-machine never gets the last word.*
+This is the basic rule: a person stays in the middle of every transformation, and the machine
+never gets the last word.
 
 <a id="player-in-the-middle"></a>
 
-### 🛂 Player-in-the-Middle (PITM)
+### Player-in-the-Middle (PITM)
 
-Syncing between games is itself a game, never silent and never automatic. You're the customs
-officer at every membrane: AI proposes, you dispose. Maxwell's Daemon, *Papers, Please*, Saint
-Peter at the gate and Satan at the back door. Gatekeeping as gameplay.
+Syncing between games is itself a game, never silent and never automatic. You are the customs
+officer at every crossing between games: the AI proposes, and you decide. Examples of deciding
+what gets through as a game: Maxwell's demon (the thought experiment in which a being at a door
+sorts fast molecules from slow ones), and *Papers, Please*, the game about checking documents at
+a border. The checks go both ways, on what comes in and on what goes out.
 
 <a id="import-the-virtue-filter-the-vice"></a>
 
-### 🧪 Import the virtue, filter the vice
+### Import the virtue, filter the vice
 
-Learn from a problematic genius by importing them as a filtered persona organelle: keep the
-virtues, and keep the "bullshit and exploitation" valve firmly shut. First test subject:
-MrBeast's tenacity, minus the hype.
+Learn from someone talented but problematic by bringing them in as a filtered persona, an
+organelle that holds only the parts of their character you choose: keep the virtues, and keep
+the "bullshit and exploitation" shut out. The first test subject: MrBeast's persistence, without
+the hype.
 
 <a id="sync-config-is-gameplay"></a>
 
-### 🔧 Sync-config is gameplay
+### Sync-config is gameplay
 
-Turn the boring part, wiring the cross-game bridges, into casual mini-games: Widget Workshop
-patches you build and swap. The Wedding Album round-trips a couple through Sims 1, 2, 3 and 4,
-each edition a clean organelle.
+Turn the dull part, setting up the bridges between games, into small casual games: patches you
+build and swap, in the style of Maxis's Widget Workshop (a 1995 game about building
+contraptions). The Wedding Album takes a couple through Sims 1, 2, 3 and 4 and back, with each
+game's version kept separately as its own organelle.
 
 <a id="interface-to-agency"></a>
 
-### 🧭 An interface to agency
+### An interface to agency
 
 Anything an agent can do, a person should be able to do through an interface, and no
 capability should be reachable only by asking the agent. The agent may bring more attention,
@@ -98,262 +107,272 @@ any of them can be set to wait for a human to approve.
 
 ---
 
-## 🤖 Stupid Fun Club energy
+## Stupid Fun Club ideas
 
-*The blasphemous wing. Every one of these has been prototyped, proposed, or sincerely
-threatened.*
+The Stupid Fun Club (SFC) is Will Wright's think tank and studio, where Don worked with him. These are the irreverent ideas. Every one has been prototyped, proposed, or seriously
+threatened.
 
 <a id="robo-resurrection"></a>
 
-### 🤖⛪ RoboResurrection
+### RoboResurrection
 
-SLATS LIVES. Revive the old Stupid Fun Club robot-brain code on air. Slats calls in with his own
-face and voice, gets interviewed, gets reprogrammed, and gets interviewed again, and the diff
-is the drama. Do it on Easter Sunday. Start a cult. "It seemed to be the thing to do at the
-time."
+Bring Slats back. Slats was a robot from SFC's robot work; revive his old control code on air.
+Slats calls in with his own face and voice, gets interviewed, gets reprogrammed, and gets
+interviewed again, and the difference between the two interviews is the story. Air it on Easter
+Sunday, and start a cult around it. "It seemed to be the thing to do at the time."
 
 <a id="phoneloper"></a>
 
-### 🗣️ Phoneloper
+### Phoneloper
 
 Drag diphones around, bend the pitch track, and "phonescope" synthetic speech over a real
-voice. Hold the spacebar while dragging the pitch envelope and it *sings*: an accidental
-granular synth. Don's 2003 SFC expressive-speech toy, in Python on Flite.
+voice. Hold the spacebar while dragging the pitch envelope and it sings, which makes it an
+accidental granular synthesizer. Don's 2003 SFC expressive-speech toy, written in Python on
+Flite.
 
-It wasn't the Slats voice, which went ViaVoice, then SAPI, then Cepstral. The synth family
-tree runs Festival, Flite, Cepstral. [Demo](https://www.youtube.com/watch?v=qy5cqV8ypIs); the
-source can be released soon.
+It wasn't the Slats voice, which used ViaVoice, then SAPI, then Cepstral. The synthesizers
+descend from one another in the order Festival, Flite, Cepstral.
+[Demo](https://www.youtube.com/watch?v=qy5cqV8ypIs); the source can be released soon.
 
 <a id="rhetoric-organ-semantic-modulator-keyboard"></a>
 
-### 🎹🗣️ The Rhetoric Organ
+### The Rhetoric Organ
 
 A chorded keyboard of rhetorical figures (EPIZEUXIS, DIACOPE, POLYSYNDETON, ALLITERATION) with
-mood, register and persona faders, playing a streaming LLM in real time. Organ stops for prose.
-Chords are registrations: DIACOPE plus EPANALEPSIS is the DRILL BABY DRILL preset. Velocity is
-intensity: whale on ALLITERATION locked to S and you get Lem's Electronic Bard (*"Seduced,
-shaggy Samson snored…"*, where Kandel translated the constraint, not the words).
+faders for mood, register and persona, playing a streaming LLM in real time, the way organ stops
+change an organ's sound. Chords are combinations of figures: DIACOPE plus EPANALEPSIS is the
+DRILL BABY DRILL preset. Velocity is intensity: press hard on ALLITERATION locked to S and you
+get Lem's Electronic Bard from *The Cyberiad* (*"Seduced, shaggy Samson snored…"*, where the
+translator, Michael Kandel, translated the constraint rather than the words).
 
-It completes the Slats robopoetry loop with the missing instrument on the text side:
-recognizer, organ console, Phoneloper, distorter, room, and round again. Keys are K-lines, and
-a chord is a Korz context vector ([Korz′](../characters/david-ungar/korz/design.md)).
+It completes the Slats robot-poetry loop by adding the missing instrument on the text side:
+speech recognizer, organ console, Phoneloper, distorter, room, and back to the start. Keys are
+K-lines (Marvin Minsky's term for a memory that reactivates a set of ideas), and a chord is a
+Korz context vector ([Korz′](../characters/david-ungar/korz/design.md)).
 
-Ancestors: the 1939 Bell Labs Voder (they chorded phonemes; we chord semantics), Oblique
-Strategies (a K-line deck; ours is chorded and continuous), Oulipo, Lucier, Homeric bards.
-Invite David Levitt: machine improvisation in musical dialects is literally his thesis, and
-Hookup patches the stations live on stage. [Full write-up](../characters/don-hopkins/rhetoric-organ-semantic-modulator-keyboard.md)
+Ancestors: the 1939 Bell Labs Voder (its operators chorded speech sounds; we chord meanings),
+Brian Eno's Oblique Strategies cards (a deck of K-lines; ours is chorded and continuous), Oulipo,
+Alvin Lucier, and the Homeric bards. Invite David Levitt: his thesis was on machine
+improvisation in musical styles, and his visual programming language Hookup can connect the
+pieces live on stage. [Full write-up](../characters/don-hopkins/rhetoric-organ-semantic-modulator-keyboard.md)
 
 <a id="amsterdam-coffeeshops-app"></a>
 
-### 🍃 Amsterdam Coffeeshops app
+### Amsterdam Coffeeshops app
 
-Don's 2009 iPhone app with every coffeeshop in Amsterdam, hacked at the Bluebird on the way
-home from his TomTom day job, on his own time. It taught him iPhone and web-server programming
-before he rejoined SFC. Never released, and ripe to reincarnate. A spreadsheet of every shop
-drove it. [Demo (ASMR)](https://www.youtube.com/watch?v=nG90XG3STz8)
+Don's 2009 iPhone app listing every coffeeshop in Amsterdam, written at the Bluebird coffeeshop
+on the way home from his day job at TomTom, on his own time. It taught him iPhone and web server
+programming before he rejoined SFC. It was never released, and could be revived. A spreadsheet
+of every shop drove it. [Demo (ASMR)](https://www.youtube.com/watch?v=nG90XG3STz8)
 
 <a id="bongo-bingo"></a>
 
-### 🚲🎯 Bongo Bingo
+### Bongo Bingo
 
-A Foursquare web game on the same coffeeshop database, also built on Don's own time while he
-worked at TomTom. You get a bingo card of random shops and bike across town to check in at
-each, GPS-verified, saying what you tried, which fed back into the spreadsheet. The true
-ancestor of StoryMaker, Bar Karma and Urban Safari.
+A Foursquare web game using the same coffeeshop database, also built on Don's own time while he
+worked at TomTom. You get a bingo card of random shops and cycle across town to check in at
+each one, verified by GPS, saying what you tried, which went back into the spreadsheet. It is
+the direct ancestor of StoryMaker, Bar Karma and Urban Safari.
 
 <a id="iloci-memory-palace"></a>
 
-### 🏛️ iLoci (Memory Palace)
+### iLoci (Memory Palace)
 
-An iPhone app for the Method of Loci: rooms you *kiss together* to link and unlink, which makes
-it secretly a pie-menu network editor. Don built it on his own time in 2008, mostly at the
-Bluebird, and gave a talk about it at Mobile Dev Camp Amsterdam.
+An iPhone app for the Method of Loci, the memory technique of placing things to remember in
+imagined rooms. You drag rooms together until they touch to link or unlink them, which makes it
+a pie-menu network editor as well. Don built it on his own time in 2008, mostly at the Bluebird,
+and gave a talk about it at Mobile Dev Camp Amsterdam.
 [Talk (recorded)](https://www.youtube.com/watch?v=03ddG3jWF98)
 
-With Coffeeshops and Bongo Bingo it matched exactly what Will was working on (CurrentTV,
-community GPS storytelling). Don showed them at an Amsterdam meetup, which Will missed, then
-sent him the videos. Will's answer: "I'm leaving EA. Want to work together again?"
+With Coffeeshops and Bongo Bingo, it matched what Will was working on at the time (CurrentTV,
+storytelling by a community using GPS). Don showed them at an Amsterdam meetup, which Will
+missed, then sent him the videos. Will's answer: "I'm leaving EA. Want to work together again?"
 
 <a id="creationtv-storymaker"></a>
 
-### 📺 CreationTV → StoryMaker
+### CreationTV → StoryMaker
 
 An iPhone prototype for Will at SFC that became StoryMaker, the branching collaborative
 storytelling system behind CurrentTV's [Bar Karma](https://en.wikipedia.org/wiki/Bar_Karma):
-the first online community-developed TV series, voted on and built by its audience, and aired
-on real TV. MediaWiki, Python, Flash, iPad, Facebook and Unity3D. The direct ancestor of
-audience-as-cast and questions-as-PRs. [Demo](https://www.youtube.com/watch?v=Nb_-J1lv-B8)
+the first TV series developed by an online community, voted on and built by its audience, and
+broadcast on real television. MediaWiki, Python, Flash, iPad, Facebook and Unity3D. It is the
+direct ancestor of the show's ideas of the audience as cast and questions as pull requests.
+[Demo](https://www.youtube.com/watch?v=Nb_-J1lv-B8)
 
 <a id="mediagraph"></a>
 
-### 🎵🥧 MediaGraph
+### MediaGraph
 
-SFC, Unity, July 2015: songs and roads, a pie for each song (radius, cellular-automata biome),
-kiss-to-toggle links, flick a song to travel like a Mario cannon, and level-of-detail terrain.
+SFC, Unity, July 2015: songs connected by roads. Each song is a pie, with a radius and a
+cellular-automata biome. You drag songs together until they touch to
+link or unlink them, flick a song to fly to it the way the cannons launch you in Mario games, and
+the terrain has level-of-detail rendering.
 [YouTube](https://www.youtube.com/watch?v=2KfeHNIXYUc) · [Medium](https://donhopkins.medium.com/mediagraph-demo-a7534add63e5)
 
 <a id="urban-safari-gps-storytelling"></a>
 
-### 🗺️ Urban Safari (GPS storytelling)
+### Urban Safari (GPS storytelling)
 
-The geolocated branch of StoryMaker: capture scene cards in the field and follow other people's
-paths through a shared graph. Layar AR, a Facebook album round trip, playtested on Bar Karma's
-audience. [2011 demo](https://www.youtube.com/watch?v=Db8KGNoeKHE), and in 2026 it comes back
-live with an eBike layer.
+The location-based branch of StoryMaker: capture scene cards in the field and follow other
+people's paths through a shared graph. Layar augmented reality, a round trip through Facebook
+albums, and playtests with Bar Karma's audience.
+[2011 demo](https://www.youtube.com/watch?v=Db8KGNoeKHE). In 2026 it comes back, live, with an
+eBike layer.
 
 <a id="ebike-safari"></a>
 
-### 🚴🎤 eBike Safari
+### eBike Safari
 
-Singing while biking. Voystick is the main navigation: warble along a pie wedge's arc to hop
-between places and cards, and switch freely between that and plain spoken commands. Lineage:
-Logo Adventure, DreamScape, MediaFlow (Lisp and QuickTime), iLoci, MediaGraph, Urban Safari.
+Singing while cycling. Voystick is the main way to navigate: vary your pitch along the arc of a
+pie menu's slice to move between places and cards, and switch freely between that and plain
+spoken commands. Its ancestors: Logo Adventure, DreamScape, MediaFlow (Lisp and QuickTime),
+iLoci, MediaGraph and Urban Safari.
 
 <a id="voystick-homomorphic-vocal-joystick"></a>
 
-### 🎙️ Voystick (homomorphic vocal joystick)
+### Voystick (homomorphic vocal joystick)
 
-Pitch is Y and vowel is X: a gestural voice channel underneath speech recognition. It runs
+Pitch is Y and vowel is X: a channel of vocal gestures underneath speech recognition. It runs
 beside ordinary spoken commands, questions and tool selection (SpeechAnalyzer), and the rider
-switches between the two or combines them ("Invader" plus a warble along the wedge). Don's best
-gestural UI, built for Urban Safari's card graphs.
+switches between the two or combines them (saying "Invader" while varying the pitch along the
+slice). It is Don's best gestural interface, built for Urban Safari's card graphs.
 [CMU lecture](https://scs.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=f0600d9d-282e-4b83-a6f4-a9f2003ad407) · [show](../repo-shows/voystick-pink-trombone/README.md)
 
 <a id="dreamscape-scriptx"></a>
 
-### 🌀 DreamScape (ScriptX)
+### DreamScape (ScriptX)
 
-The ancestor of it all: Don's 1995 WWDC demo for Kaleida. Rooms and objects, bump icons
-together to connect them, and a Netscape bridge publishing the live world as web pages. Its
-design goal, "link globally, interact locally," runs through much of Don's work since. Demoed
-live without crashing, and the origin of the mantra "a nurturing environment, not a killer
-app." [WWDC demo](https://www.youtube.com/watch?v=5NytloOy7WM)
+An early ancestor of much of this: Don's 1995 WWDC demo for Kaleida. Rooms and objects, icons
+you bump together to connect them, and a Netscape bridge that published the live world as web
+pages. Its design goal, "link globally, interact locally," runs through much of Don's work since.
+It was demonstrated live without crashing, and it is where the phrase "a nurturing environment,
+not a killer app" comes from. [WWDC demo](https://www.youtube.com/watch?v=5NytloOy7WM)
 
 <a id="soul-bridge-afterlife"></a>
 
-### 👻 Afterlife soul bridge
+### Afterlife soul bridge
 
-A two-way soul ledger between LucasArts' *Afterlife* and The Sims. Heaven and hell as upstream
-supply for downstream worlds. The bridge is the gameplay.
+A two-way record of souls passing between LucasArts' *Afterlife* and The Sims. Heaven and hell
+supply souls to other games, and running the bridge is the game.
 
 <a id="hell-is-full-zombie-sims"></a>
 
-### 🧟 Hell is full → ZombieSims
+### Hell is full → ZombieSims
 
-"Hell is full." Debit damned souls by religion, spawn matching zombie waves in SimFreaks and
-SimSlice skins, scale up toward *They Are Billions* horde pressure, then round-trip the carnage
-back to the hell ledger. Interview the suppliers: are these zombies artisanal? Farm-grown? Soil
-to spike?
+"Hell is full." Take damned souls out of the ledger by religion, spawn matching waves of zombies
+in SimFreaks and SimSlice skins, scale up toward the hordes of *They Are Billions*, then send the
+results back to the hell ledger. A comedy segment: interview the suppliers about the zombies as
+if they were food. Are they artisanal? Farm-grown? "Soil to spike"?
 
 <a id="yoot-boot-and-seaman"></a>
 
-### 🐟 Yoot Boot & Seaman
+### Yoot Boot & Seaman
 
-A clean-room Yoot successor, named with Yoot on air. The working title is YOOT BOOT, because
-BOOT is BOAT in Dutch. It channels Seaman: a creature that remembers you, judges you, and
-insults you between life lessons. 1999's most forward-thinking idea was treating the player as
-someone worth being rude to.
+A clean-room successor to Yoot Tower, named together with its designer, Yoot Saito, on air. The working title
+is YOOT BOOT, because "boot" is Dutch for "boat". It follows Seaman, Yoot's 1999 creature game:
+a creature that remembers you, judges you, and insults you between life lessons. Seaman was ahead
+of its time in treating the player as someone worth being rude to.
 
-He designs it with us and we code it for him: tower, boat, cruise liner, spaceship, submarine,
-whatever. And it's time to bring Seaman back for the LLM era. (Yoot Tower itself is delayed by
-licensing: abstract only, no pressure.)
+He designs it with us and we write the code for him: a tower, boat, cruise liner, spaceship,
+submarine or anything else. It's also time to bring Seaman back with an LLM. (Yoot Tower itself
+is held up by licensing: abstract only, no pressure.)
 
 <a id="cellular-automata-as-drm"></a>
 
-### 🫠 Cellular automata as DRM
+### Cellular automata as DRM
 
 The 1991 free-but-not-free demo: play for five minutes, and if you haven't bought a licence the
-cellular automata wake up and *melt your city*. The same rules later became the hypnotic
-"Space Inventory":
+cellular automata start up and melt your city. The same rules later became the "Space Inventory"
+animations, which are good to watch:
 [SimCity Micropolis Tile Sets — Space Inventory Cellular Automata to Jerry Martin's "Chill Resolve"](https://www.youtube.com/watch?v=319i7slXcbI)
 and [Micropolis Web Space Inventory Cellular Automata Music 1](https://www.youtube.com/watch?v=BBVyCpmVQew).
-You can watch for hours. Punishment and beauty from one engine.
+You can watch them for hours. The same engine produced the punishment and the animations.
 
 <a id="pie-menus-put-out-fires"></a>
 
-### 🥧🔥 Pie menus put out fires
+### Pie menus put out fires
 
-Don Norman complained that pie menus made SimCity *too* easy: build fast, oops, nuclear
-meltdown, merrily on your way. Don's rebuttal: *"Linear menus caused the meltdown. The round
-menus put the fires out."* A live argument about whether making things easy helps or hurts
-learning.
+Don Norman complained that pie menus made SimCity too easy: you build quickly, cause a nuclear
+meltdown, and carry on. Don's reply: *"Linear menus caused the meltdown. The round menus put the
+fires out."* It is a real argument about whether making things easy helps or hurts learning.
 
 ---
 
-## 🧵 PDP-7 fun list
+## PDP-7 fun list
 
-*Things to do with the emulated PDP-7 that PIXIE ran on, now that it has a Forth: new
-languages for it, many machines sharing pixies, and tiny-its to run them all. The designs
-behind them are in the cabinet docs:
+Things to do with the emulated PDP-7 that PIXIE ran on, now that it has a Forth. (PIXIE is Heinz
+Lemke's interactive graphics system from the early 1970s, and a pixie is one of its ring data
+structures.) The list covers new languages for it, many machines sharing pixies, and tiny-its to
+run them all. The designs are in the cabinet docs:
 [DESIGN](../packages/cabinet/DESIGN.md), [TINY-TITAN](../packages/cabinet/TINY-TITAN.md) and
 [TINY-ITS](../packages/cabinet/TINY-ITS.md). Background:
-[Mitch Bradley's PDP-7 Forth](../packages/cabinet/reference/PDP7-FORTH.md).*
+[Mitch Bradley's PDP-7 Forth](../packages/cabinet/reference/PDP7-FORTH.md).
 
 <a id="xct-threading-writeup"></a>
 
-### 🧵 Name Mitch's threading
+### Name Mitch's threading
 
-Mitch's PDP-7 Forth runs every thread cell with one `XCT` instruction. Each cell *is* a PDP-7
+Mitch's PDP-7 Forth runs every thread cell with one `XCT` instruction. Each cell is a PDP-7
 instruction, and its opcode is its type. It may be a new kind of threading. Write it up with
-Mitch and check it with Anton Ertl: *XCT threading* for the paper, *indirectly direct
-threading* for the T-shirt.
+Mitch and check it with Anton Ertl: "XCT threading" for the paper, and "indirectly direct
+threading" as the joke name.
 
 <a id="pdp7-lisp"></a>
 
-### 🥤 A Lisp for the PDP-7
+### A Lisp for the PDP-7
 
 None we know of survives. Deutsch's 1964 PDP-1 Lisp does, but the two machines aren't
-compatible. Port it, or grow one on Mitch's Forth with PIXIE's ring cells as the heap (NIL is
+compatible. Port it, or build one on Mitch's Forth with PIXIE's ring cells as the heap (NIL is
 the `JMS` opcode).
 
 <a id="cheney-on-the-pdp7"></a>
 
-### 🚇 Cheney on the PDP-7
+### Cheney on the PDP-7
 
 A continuation-passing Scheme done Henry Baker's way ("Cheney on the M.T.A."): compile to CPS,
-let the stack grow, and evacuate it with Cheney's copying collector. C. J. Cheney published
+let the stack grow, and clear it out with Cheney's copying collector. C. J. Cheney published
 that collector from Cambridge in 1970, and Heinz's thesis thanks him for PIXIE's new garbage
-collector, so he's already on this machine.
+collector, so his work is already on this machine.
 
 <a id="many-pdp7s-one-ring-heap"></a>
 
-### 🔗 Many PDP-7s, one ring heap
+### Many PDP-7s, one ring heap
 
 Run several PDP-7s side by side and let them share memory holding pixies (PIXIE's ring
 structures). A pixie's pointers are plain addresses, so the shared window sits at the same
 address in every machine.
 
-The trick is to leave PIXIE alone and share where it already keeps its data, the top of its
-8K. PIXIE draws and edits; Forth or Lisp on the other machines read the same rings live. The
-emulator is the lock: the others run only while PIXIE sits in its idle loop, where nothing is
-half-built. Our own programs can lock with the PDP-7's `ISZ`.
+The approach is to leave PIXIE unchanged and share the memory where it already keeps its data,
+the top of its 8K. PIXIE draws and edits; Forth or Lisp on the other machines read the same
+rings live. The emulator does the locking: the other machines run only while PIXIE is in its idle
+loop, where nothing is half-built. Our own programs can lock with the PDP-7's `ISZ`.
 
 Details, with addresses: [DESIGN.md](../packages/cabinet/DESIGN.md#the-application-layer-packagespixie-separate-module),
 "Sharing PIXIE's own window".
 
 <a id="two-tubes-one-heap"></a>
 
-### 🔭 Two tubes, one heap
+### Two tubes, one heap
 
-Two round 340 tubes side by side. PIXIE edits a circuit on the left. On the right, Forth reads
-the same rings and draws them however it likes: another zoom, the netlist as a graph, or a
+Two round 340 display tubes side by side. PIXIE edits a circuit on the left. On the right, Forth
+reads the same rings and draws them however it likes: another zoom, the netlist as a graph, or a
 PSIBER view after Don's 1989
 [PSIBER Space Deck](https://medium.com/@donhopkins/the-shape-of-psiber-space-october-1989-19e2dfa4d91e),
-with rings drawn as rings and the free list thinning as the collector sweeps.
+with rings drawn as rings and the free list getting shorter as the collector sweeps.
 
-It works both ways. Point the pen at Forth's tube and Forth can edit the ring it hit. PIXIE's
-tube catches up when PIXIE recompiles its picture, which the emulator can trigger by pressing
-PIXIE's own buttons, the way the demo scripts already do. (Which button that is, we still have
-to find.)
+It works both ways. Point the light pen at Forth's tube and Forth can edit the ring it hit.
+PIXIE's tube catches up when PIXIE recompiles its picture, which the emulator can trigger by
+pressing PIXIE's own buttons, the way the demo scripts already do. (We still have to find which
+button that is.)
 
 <a id="vm-messages"></a>
 
-### 📨 VMs send each other messages
+### VMs send each other messages
 
-PIXIE already has two inboxes, and neither needs a change. One is its teletype: wire another
-machine's teletype output to PIXIE's keyboard and it can type PIXIE's commands. The other is
-the link to Titan: type `TITAN` to PIXIE and answer as Titan, and you can hand PIXIE a whole
-new drawing through its 1972 code. That makes tiny-titan a switchboard.
+PIXIE already has two inputs, and neither needs a change. One is its teletype: connect another
+machine's teletype output to PIXIE's keyboard and it can type PIXIE's commands. The other is the
+link to Titan: type `TITAN` to PIXIE and answer as Titan, and you can give PIXIE a whole new
+drawing through its 1972 code. That makes tiny-titan a switchboard.
 
 Between our own machines we can add a proper mailbox. A message can be a single pointer into
 shared memory rather than a copy. ITS did this with core links, which could interrupt the
@@ -362,7 +381,7 @@ machines that ask for it, and carry `SEND` and `EVAL`.
 
 <a id="tiny-its"></a>
 
-### 🏫 tiny-its
+### tiny-its
 
 A command line for a room full of emulated machines, named after MIT's Incompatible
 Timesharing System. It isn't a timesharing system itself: the machines run in parallel, and
@@ -370,15 +389,15 @@ tiny-its is how you and your scripts reach all of them over a plain teletype lin
 
 What you do with it:
 
-- **Walk and edit pixies.** Point and mark as in Emacs; rooms and exits as in a MUD, which is
+- Walk and edit pixies. Point and mark as in Emacs; rooms and exits as in a MUD, which is
   MOOLLM's world view with rings in place of directories.
-- **Debug and control.** Every machine is a job, as under ITS's HACTRN: list, boot, stop,
+- Debug and control. Every machine is a job, as under ITS's HACTRN: list, boot, stop,
   continue, examine, deposit, assemble, disassemble, dump, load. It can debug itself, like
   PSIBER, from anywhere tiny-titan reaches.
-- **Manage the room.** Map shared memory, set locks, mount devices on running machines, link
+- Manage the room. Map shared memory, set locks, mount devices on running machines, link
   teletypes into pipes. A deployment is a docker-compose file with a command line.
-- **Script it.** A script is a turtle walking a graph, written by hand or recorded by doing it
-  once, with Emacs's `SAVE-EXCURSION` to wander off and come back.
+- Script it. A script is a turtle walking a graph, written by hand or recorded by doing it
+  once, with Emacs's `SAVE-EXCURSION` to go elsewhere and come back.
 
 It should be easy to learn: TOPS-20's `?` help and completion, by way of Mitch's own
 TENEX-style completion in Open Firmware, and the whole thing written in Forth. An LLM can type
@@ -390,7 +409,7 @@ Design: [TINY-ITS.md](../packages/cabinet/TINY-ITS.md) and
 
 <a id="unix-on-the-cabinet"></a>
 
-### 🐚 Unix on the cabinet
+### Unix on the cabinet
 
 The 1969–70 PDP-7 Unix, restored by Warren Toomey and the pdp7-unix team from Norman Wilson's
 scans, running next to PIXIE on the same kind of machine. It needs one device we don't have
@@ -400,19 +419,19 @@ switchboard. [cabinet README, Next](../packages/cabinet/README.md#next)
 
 <a id="display-list-protocol"></a>
 
-### 📡 The display list is the protocol
+### The display list is the protocol
 
 Run any number of PDP-7s on a server and make the browser tab a terminal. The 340's display
-list comes down, as the segment rows the emulator already writes, and pen, teletype and
-switch events go up. The pen stays in the machine, so hits land in machine time while the tab
-draws its own pointer. Later, send the 340 its program instead of its output, the way NeWS
+list comes down, as the segment rows the emulator already writes, and light pen, teletype and
+switch events go up. The light pen stays in the machine, so hits land in machine time while the
+tab draws its own pointer. Later, send the 340 its program instead of its output, the way NeWS
 sent PostScript. [DESIGN.md](../packages/cabinet/DESIGN.md#local-mode-and-remote-mode)
 
 <a id="teletype-pipes"></a>
 
-### 🔌 Teletype pipes
+### Teletype pipes
 
-Wire one machine's teletype output to another's input: `PIPE FORTH | PIXIE | LOG`. The
+Connect one machine's teletype output to another's input: `PIPE FORTH | PIXIE | LOG`. The
 emulator holds back the sender until the receiver has read, so nothing is lost and no program
 changes. Files can stand in for the paper tape punch and reader, and a person or an LLM can sit
 at either end. PDP-7 Unix never had pipes; now its machines do.
@@ -420,35 +439,37 @@ at either end. PDP-7 Unix never had pipes; now its machines do.
 
 <a id="hilbert-heat-map"></a>
 
-### 🗺️ Memory heat map on a space-filling curve
+### Memory heat map on a space-filling curve
 
 Count every read and write, then draw all of memory on a Hilbert curve (8K words as two 64×64
 squares end to end), so neighbouring addresses stay neighbours on screen. Watch PIXIE's free
-list churn and its garbage collector sweep.
+list change and its garbage collector sweep.
 [DESIGN.md](../packages/cabinet/DESIGN.md#the-application-layer-packagespixie-separate-module)
 
 <a id="pixie-space"></a>
 
-### ✨ Pixie space
+### Pixie space
 
 NeWS had magic dictionaries and Linux has `/proc`. Give each machine a magic segment: memory
 the emulator fills with live pixies describing that machine, its devices, locks and symbols.
-Read them to look, change them to act, and follow a link to walk into another machine. Then
-make Linda's tuple space with pixies instead of tuples. Live magic pixies traveling between
-worlds. [TINY-ITS.md](../packages/cabinet/TINY-ITS.md#magic-segments-and-pixie-space)
+Read them to look, change them to act, and follow a link to go into another machine. Then build
+Linda's tuple space with pixies instead of tuples, so live pixies can move between machines.
+[TINY-ITS.md](../packages/cabinet/TINY-ITS.md#magic-segments-and-pixie-space)
 
 <a id="pixie-rings-are-pie-menus"></a>
 
-### 🍄 Pixie rings are pie menus
+### Pixie rings are pie menus
 
-A pixie ring is mushrooms around a centre, joined underground by a mycelium nobody sees. That
-is an RSP ring, and drawn around its centre it is a pie menu: you in the middle, the rings
-through you as slices, flick to go, and every slice a way back, because rings come home.
+A pixie ring (also called a fairy ring) is a ring of mushrooms around a centre, connected
+underground by fungus that nobody sees. PIXIE's RSP rings have the same shape, and an RSP ring
+drawn around its centre is a pie menu: you are in the middle, the rings that pass through you
+are the slices, you flick to go, and every slice is a way back, because rings return to where
+they started.
 
-PIXIE's lightbuttons already rode in a ring around the tracking cross in 1972, and PSIBER's
-Pseudo-Scientific Visualizer is a recursive pixie ring projector.
+PIXIE's lightbuttons already sat in a ring around the tracking cross in 1972, and PSIBER's
+Pseudo-Scientific Visualizer is, in Don's words, a recursive pixie ring projector.
 
-The folklore reads like the manual:
+The folklore about pixie rings matches how the menus behave:
 
 - step in and you dance until someone outside pulls you out;
 - run round nine times, never ten;
@@ -458,7 +479,7 @@ The folklore reads like the manual:
 
 <a id="apple-ii-in-the-mix"></a>
 
-### 🍎 An Apple ][ in the mix
+### An Apple ][ in the mix
 
 Later: a 6502 next to the PDP-7s, run by the same tiny-its. It trades messages and events
 rather than rings, since it has 8-bit bytes, and Apple Logo's turtle can race Mitch's.
@@ -466,110 +487,115 @@ rather than rings, since it has 8-bit bytes, and Apple Logo's turtle can race Mi
 
 <a id="turtles-all-the-way-up"></a>
 
-### 🐢 Turtles all the way up
+### The whole stack of interpreters
 
 The whole stack, each layer an interpreter or compiler for the one above:
 
-- **native CPU**, itself decoding x86 or ARM into micro-ops;
-- **JIT**, V8 or JavaScriptCore or SpiderMonkey;
-- **JavaScript**;
-- **TypeScript**, which exists only at build time: `tsc` erases it, the tiny-titan of the
-  stack;
-- **PDP-7**, the [cabinet](../packages/cabinet/README.md), running SYMELEC and DUEL today;
-- **Forth**, Mitch's, running on SIMH, waiting for a loader in the cabinet;
-- **Lisp**, in Forth, to do;
-- **RSP**, the ring library PIXIE is built on, as Lisp words, to do;
-- **Type 340 display**, a computer of its own, with its own instructions and program counter,
-  its vectors drawn on a canvas by a GPU, the oldest lap of the wheel drawn by the newest;
-- **turtle**, Logo drawing into pixie rings you can pick up with the pen, to do.
+- native CPU, itself decoding x86 or ARM into micro-ops;
+- JIT, V8 or JavaScriptCore or SpiderMonkey;
+- JavaScript;
+- TypeScript, which exists only at build time: `tsc` erases it, so it plays the part of
+  tiny-titan in the stack;
+- PDP-7, the [cabinet](../packages/cabinet/README.md), running SYMELEC and DUEL today;
+- Forth, Mitch's, running on SIMH, waiting for a loader in the cabinet;
+- Lisp, in Forth, to do;
+- RSP, the ring library PIXIE is built on, as Lisp words, to do;
+- Type 340 display, a computer of its own, with its own instructions and program counter,
+  its vectors drawn on a canvas by a GPU, so the oldest part of the stack is drawn by the newest
+  hardware;
+- turtle, Logo drawing into pixie rings you can pick up with the light pen, to do.
 
-That's seven program counters stacked, and the JIT turns a PDP-7 `XCT` into x86 or ARM in the
-end. Honest budget: 8K words is tight (Forth takes 2.8K, SYMELEC alone was 5K), so give the
-cabinet 16K.
+That's seven program counters stacked, and in the end the JIT turns a PDP-7 `XCT` into x86 or
+ARM. A realistic memory budget: 8K words is tight (Forth takes 2.8K, and SYMELEC alone was 5K),
+so give the cabinet 16K.
 
 ---
 
-## 🚀 Forward-thinking foundations
+## Forward-thinking foundations
 
-*The serious wing. Quieter, but these are the ones that rearrange how everything else works.*
+The serious ideas. They get less attention, but they change how everything else works.
 
 <a id="github-as-mmorpg-multiverse"></a>
 
-### 🌌 GitHub as MMORPG multiverse
+### GitHub as MMORPG multiverse
 
-Branches are parallel universes, PRs are timeline merges, issues are the tavern, and every
-viewer gets a playspace. Reclaim "repo" from the tow truck: Repo Man, Woman and Bot honorifics,
-quest levels that onboard kids through web-editor PRs, badges from Actions.
+Branches are parallel universes, pull requests merge timelines, issues are the tavern where
+people meet, and every viewer gets a space to play in. Take the word "repo" back from car
+repossession: titles like Repo Man, Repo Woman and Repo Bot, quest levels that teach children to
+contribute through pull requests in GitHub's web editor, and badges awarded by GitHub Actions.
 
 <a id="self-times-moollm"></a>
 
-### 🪞 Self × MOOLLM
+### Self × MOOLLM
 
 Prototype-based objects for the LLM era: directories as prototypes, the Stage Magic Principle
-as the semantic pyramid, Idea Scavenging as persistent characters. Built live with David Ungar;
-artisanal hand-programming against intentional AI.
+as the semantic pyramid, Idea Scavenging as persistent characters. Built live with David Ungar,
+co-creator of the Self language; programming by hand, carefully, set against deliberate use of
+AI.
 
 <a id="simulator-effect"></a>
 
-### 🧠 The Simulator Effect
+### The Simulator Effect
 
-Games run on two computers: the tame one on the desk and the wild one in the player's head. The
-whole trick is offloading simulation into the player's brain. Rule of thumb: never simulate
-more than one layer below what the player can see.
+Games run on two computers: the simple one on the desk and the much more complex one in the
+player's head. The method is to move as much of the simulation as possible into the player's
+imagination. Rule of thumb: never simulate more than one layer below what the player can see.
 
 <a id="full-nutrient-cycle"></a>
 
-### 🌱 Full nutrient cycle
+### Full nutrient cycle
 
-Land, seed, crop, food, body, mind, shit, land. As cellular automatists we cover the whole loop.
-Water is donations; fertilizer is tokens. A nurturing environment, not a killer app: the Flower
-Child nurtures, and the buyout extracts.
+Land, seed, crop, food, body, mind, shit, land. As people who build cellular automata, we cover
+the whole loop. In this cycle, donations are the water and tokens are the fertilizer. A
+nurturing environment, not a killer app: Don (credited in The Sims as its User Interface Flower
+Child) wants to nurture, and the buyout extracts.
 
 <a id="educational-data-literacy"></a>
 
-### 📊 Educational data & GitHub literacy
+### Educational data & GitHub literacy
 
-Make the sim export its guts. Prof. Upmanu Lall at Columbia wanted SimCity to spit out
-spreadsheets, so students from any department could learn science through a game they relate
-to. The modern version streams Micropolis and Yoot Tower telemetry into d3 and Grafana. Don's
-OPTIMUS proposal of about 2002 only became possible after the open-sourcing.
+Make the simulation export its internal data. Prof. Upmanu Lall at Columbia wanted SimCity to
+produce spreadsheets, so students from any department could learn science through a game they
+relate to. The modern version streams Micropolis and Yoot Tower telemetry into d3 and Grafana.
+Don's OPTIMUS proposal of about 2002 only became possible after SimCity was released as open
+source.
 
-And GitHub literacy is what this is all about: collaborating on GitHub is an essential skill
-for kids and grown-ups, and it applies to everything.
+GitHub literacy is central to all of this: working together on GitHub is an essential skill for
+children and adults, and it applies to everything.
 
 <a id="scriptable-simulators"></a>
 
-### 🧩 Scriptable simulators
+### Scriptable simulators
 
-Push the UI out of the engine and let players reprogram the rest. Emscripten and embind let you
-subclass the C++ engine in JavaScript, with zones, agents and robots as plug-ins. Put Snap! or
-Blockly on top so kids can live-code the sim. PacBot follows the roads eating traffic, and the
-Church of Pacmania worships and feeds it. The spirit of SimAntics' visual programming, made
-easy.
+Push the user interface out of the engine and let players reprogram the rest. Emscripten and
+embind let you subclass the C++ engine in JavaScript, with zones, agents and robots as plug-ins.
+Put Snap! or Blockly on top so children can live-code the simulation. PacBot follows the roads
+eating traffic, and the Church of Pacmania worships and feeds it. It carries on the visual
+programming of SimAntics, The Sims' behavior language, and makes it easy.
 
 <a id="towers-in-micropolis"></a>
 
-### 🏙️ Towers in Micropolis
+### Towers in Micropolis
 
-Put several Yoot Towers inside your Micropolis city. Same Maxis era, same WASM, embind and
-SvelteKit stack, so a tower becomes a building in a city. Data portability you can point at.
+Put several Yoot Towers inside your Micropolis city. They come from the same Maxis era and use
+the same WASM, embind and SvelteKit stack, so a tower becomes a building in a city. It is a
+visible example of data portability.
 
 <a id="engelbart-keyset-3d-replica"></a>
 
-### 🖱️⌨️ Engelbart keyset, democratized
+### Engelbart keyset, available to everyone
 
 3D-scan an original Engelbart mouse and five-key chord keyset, and publish a free printable
 model. It could range from a plastic toy that rolls and clicks up to a working Bluetooth
 replica with real wheels and the right weight, for any Mac or PC. The Computer History
-Museum's shop sells kits and assembled sets; the files stay free forever. Preservation by
-proliferation: put a tool built to augment human intellect back in everyone's hand.
+Museum's shop sells kits and assembled sets; the files stay free forever. Preserving it by
+making many copies puts a tool built to augment human intellect back in everyone's hands.
 (Preservation framing only.)
 
 ---
 
-## 🌶️ How an idea graduates
+## How an idea graduates
 
-An idea earns its way out of the jam by becoming runnable: a [show seed](../repo-shows/README.md),
-a [schema](../schemas/README.md), a harvested [skill](../skills/README.md) in the cauldron, or a
-[trail node](cross-links.yml). Until then it lives here, simmering, and occasionally singing
-when you hold the spacebar.
+An idea leaves this page when it becomes something that runs: a [show seed](../repo-shows/README.md),
+a [schema](../schemas/README.md), a [skill](../skills/README.md) added to the skills collection,
+or a [trail node](cross-links.yml). Until then it stays here.
