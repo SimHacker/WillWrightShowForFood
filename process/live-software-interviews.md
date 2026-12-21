@@ -81,6 +81,34 @@ Built once, used by all of them, in order:
    [SIMCITYNET.md](../packages/cabinet/SIMCITYNET.md#the-projector-watching-without-a-workstation),
    and a broadcast through the [stream gateway](../apps/stream-gateway/README.md).
 
+## Will Wright plays SimCity [proposed]
+
+Two recordings (Don, 21 December 2026). Will accepted the show in July; he hasn't been asked about
+these two yet.
+
+**Will plays and talks.** SimCity HyperLook Edition on the SPARCstation, or whichever version he
+likes. He builds a city from bare land and says why as he goes: what he looks at first, what he
+expects to happen, what he makes happen just to see. No script. It suits recording on his own, at
+his own time, or with Don asking questions.
+
+**Will and Don play together.** Multi Player SimCity for X11, one city, a seat each. It is a
+cooperative game with voting, so the two players have to talk each other into things, and the
+conversation comes from the game. Don builds fast with the pie menus. Don Norman's question to him
+was ["Isn't the whole point of SimCity how you think?"](crazy-idea-jam.md#pie-menus-put-out-fires),
+and Will is the person to ask.
+
+What is kept from each:
+
+- the video, with both voices;
+- a snapshot and the saved city at each turning point, linked from that moment in the video, so
+  anyone can open the city there and take it another way;
+- the input recording, as [the author's run](../packages/cabinet/microm8/TRANSPARENCY.md#the-authors-run).
+
+Before Will is asked to sit down: for the first, SimCity started, saved and resumed on a computer
+like his, and a way to keep the snapshots he makes. For the second, also a full game between two
+computers in two places, which has not been tried; two tabs in one browser work. An ordinary video
+call can carry the talking and be the recording.
+
 ## Across time zones
 
 The guests are in California, Europe and Australia, and busy. The

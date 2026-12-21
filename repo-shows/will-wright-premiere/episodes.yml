@@ -26,6 +26,16 @@ flows-from-it:                 # candidate follow-up shows (from will-wright-ser
   - id: proxi-sims-bridge
     topic: "THE data-portability payoff: design a Proxi ⇔ Soul City ⇔ Sims bridge — the thing Will NAILED in 1996 (moving characters/homes/cities/objects/ideas/memories between universes), finally built, connecting his own games, with a Timothy Leary Mind Mirror personality layer. See game-bridge-proxi-sims1.yml."
 
+  - id: will-plays-simcity
+    topic: "Will plays SimCity and talks: a city from bare land, saying why as he goes. Recorded with snapshots anyone can take over."
+    consent: not_asked
+    design: ../../process/live-software-interviews.md  # Will Wright plays SimCity
+  - id: will-and-don-simcitynet
+    topic: "Will and Don share one city in Multi Player SimCity for X11 (1993), voting and talking each other into things."
+    consent: not_asked
+    needs: "a full game between two computers in two places"
+    design: ../../process/live-software-interviews.md
+
 seeded-by-the-1996-video:
   source: ../../characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/
   note: "Will's 1996 Winograd talk could anchor a WHOLE show — maybe several. Candidate episodes drawn straight from it:"
