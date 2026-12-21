@@ -122,6 +122,66 @@ describes. Then it is a block: drop it into another program, repeat it, put a co
 change its arguments, and open it to see the gesture it came from. The post keeps both: the
 events as the original, the steps as the part to edit.
 
+### Memes: segments you can play into another game [proposed]
+
+Don: "mark up segments of speed runs and demos as replayable "memes" including the audio and
+video segment of the time, and your inputs. Then you can play those episodes back into other
+simulations. this should work great for Zork, an episode that moves you from room a to room z can
+be an option in room a. but also for platformers or other games like simcity, drawing patterns
+like neighborhoods, and going into "pending" tool mode that has
+undo/redo/voting/budget/proposals/pr/review/merge."
+
+A **meme** is a marked segment of a turn: its inputs, the voice and video of the person playing at
+that moment, and what it needs and does.
+
+```yaml
+meme: window-to-cellar
+from: { turn: 3f9c0a..., start: 41250, end: 96400 }   # machine time in the turn's journal
+media: { file: don-zork.webm, start: 71.2, end: 168.0 }
+needs: { room: West of House }                       # where it can be offered
+steps:
+  - { say: "north", then: { room: North of House } }
+  - { say: "east", then: { room: Behind House } }
+  # and on by the window, the kitchen, the living room and the trap door
+ends: { room: Cellar }                                # how it knows it worked
+```
+
+- **Media and machine share marks.** The recording notes the machine's time against the video's
+  every so often, so a cut in one is a cut in the other, at any playback speed. Sharing a voice or a
+  face is asked separately from sharing the inputs.
+- **How well it travels** depends on the game:
+
+| Game | Played into another state | What makes it work |
+|---|---|---|
+| Zork | works well | It waits for each command, and says where you are after it. Each step checks the room it expected and stops if it is wrong. |
+| SimCity | works well as tool calls, badly as mouse motion | Record "road from here to here", in tiles from an anchor, and place the anchor anywhere. |
+| A platformer | only from its own snapshot | Jumps are timed to the frame, so a small difference soon misses. Elsewhere it needs a player that watches the screen and corrects. |
+
+- **In Zork**, standing in room A offers every meme that starts there: "to the Cellar, Don's way".
+  Chained, they are a map of routes people have found. What you carry matters as well as the room
+  (a lit lamp, the trap door open), so `needs` can name objects. The thief and the troll are
+  random, which is why a meme checks every step and hands the keyboard back when it is surprised.
+  Reinforcement learning has the same object by the same name: an *option* is where it can start,
+  what to do, and when it is over (Sutton, Precup and Singh, 1999).
+- **In SimCity**, a neighborhood is a meme placed as a plan before it is built: shown on the map with
+  its cost, moved about, undone, voted on, then built or dropped. MicropolisCore owns that part:
+  ghosts, plans, votes and blueprints (a saved plan with an anchor, which is what a SimCity meme
+  adds its author's voice and video to) in
+  [lockstep-multiplayer.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/lockstep-multiplayer.md),
+  branches, conflicts and merging by replay in
+  [command-timeline-git-branches.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/command-timeline-git-branches.md),
+  and the game made of it in
+  [github-as-mmorpg-multiverse.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/github-as-mmorpg-multiverse.md).
+  Its engine has the start of a pending mode: `ToolEffects` collects a tool's changes and their
+  cost, then applies them all if the city can pay, or none. A plan is one of those kept open over
+  many tools.
+- **A meme merged into a city** is a pull request: the author, the video of them drawing it, the
+  tiles it changes, the cost, and the vote. If the land has changed since, it is replayed on the city
+  as it is now, and what no longer fits is shown.
+
+First one to build: Zork I on the Apple ][, which already has buttons that type its commands and a
+screen angel that reads its text.
+
 ## One machine, many screens [proposed] (Don, 21 December 2026)
 
 Don: "multi user simcitynet might work by running users in the same web browser or node server,
@@ -188,6 +248,7 @@ emulator.
 5. Lockstep, machine by machine, as each is shown to be deterministic.
 6. Turns: the PDP-7's journal, checked by replaying it; then asking the player and sharing it;
    then playing a tree of turns in a show; then the Apple ][.
-7. One machine, many screens: two window servers with separate input on one Sun, then the card.
-8. All at once, with remote controllers on the machine's own ports.
-9. A Commodore 64 emulator (and the Atari 8-bit), for M.U.L.E. and the C64 Little Computer People.
+7. Memes, in Zork I first: mark a segment, and offer it in the room it starts from.
+8. One machine, many screens: two window servers with separate input on one Sun, then the card.
+9. All at once, with remote controllers on the machine's own ports.
+10. A Commodore 64 emulator (and the Atari 8-bit), for M.U.L.E. and the C64 Little Computer People.
