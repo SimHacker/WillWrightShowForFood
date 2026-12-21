@@ -4,7 +4,12 @@
 	 * machine page. They are kept in this browser and shared by every page (pie-prefs.svelte.js);
 	 * a change shows on the next pie opened. Right-click anywhere on the page to try one.
 	 */
+	import { COLOR_PROFILES } from '@micropolis/pie';
+	import { goTo } from './places.svelte.js';
 	import { PIE_DEFAULTS, PIE_MARKS, piePrefs, resetPiePrefs, setPieLock, setPiePref } from './pie-prefs.svelte.js';
+
+	/** The page's Pie menus node (how to use them, and menus to try), when it has one. @type {{ pies?: string }} */
+	let { pies } = $props();
 </script>
 
 <fieldset class="pies">
@@ -35,6 +40,12 @@
 			{/each}
 		</select>
 	</label>
+	<label title="The colours of every pie: noir is a dark shadow with black labels on white; paper a light shadow; pastel and deep are tinted">
+		Colours
+		<select value={piePrefs.colors} onchange={(e) => setPiePref('colors', e.currentTarget.value)}>
+			{#each Object.keys(COLOR_PROFILES) as name (name)}<option value={name}>{name}</option>{/each}
+		</select>
+	</label>
 	<label class="range" title="How long the pointer must stay still before the menu is drawn. Moving at once chooses by direction without waiting for it, which is fastest once you know where items are">
 		Wait before drawing the menu
 		<input type="range" min="0" max="600" step="25" value={piePrefs.delay} oninput={(e) => setPiePref('delay', Number(e.currentTarget.value))} />
@@ -46,8 +57,9 @@
 		<span class="value">{Math.round(piePrefs.shadow * 100)}%</span>
 	</label>
 	<p class="note">
-		Kept in this browser for every page. Right-click anywhere to try a pie.
-		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, emoji marks, lists hanging from their labels, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
+		Kept in this browser for every page. Right-click anywhere to try a pie{pies ? ', or' : '.'}
+		{#if pies}<button type="button" title="🥧 How pie menus work, and a set of menus to try" onclick={() => goTo(pies)}>Try them</button>{/if}
+		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, emoji marks, lists hanging from their labels, noir colours, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
 	</p>
 </fieldset>
 

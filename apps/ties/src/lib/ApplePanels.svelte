@@ -26,6 +26,7 @@
 	import Outline from './Outline.svelte';
 	import PagePrefs from './PagePrefs.svelte';
 	import AboutPanel from './AboutPanel.svelte';
+	import PieGuide from './PieGuide.svelte';
 	import GameAbout from './GameAbout.svelte';
 	import { ABOUT } from './game-about.js';
 	import Pinnable from './Pinnable.svelte';
@@ -46,7 +47,7 @@
 	 * the game wants, the game, its disks and sound,
 	 * the dance, then what is under the lid. A person can drag them into another order, kept here.
 	 */
-	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
+	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-pies', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -155,6 +156,7 @@
 		...(gameAbout ? [{ id: 'apple-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
 		...(play ? [{ id: 'apple-play', title: playTitle, hint: 'What the game is played with: its starts, its moves and its characters', group: 'program' }] : []),
 		{ id: 'apple-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+		{ id: 'apple-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'apple-disks', title: 'Disks: the two drives', hint: 'What is in each drive; put in another disk or a file, or save one', group: 'machine', essential: !hasProgram },
 		{ id: 'apple-sound', title: 'Sound: the speaker and the cassette', hint: "The Apple's own sound, apart from the dance", group: 'machine' },
 		{ id: 'apple-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
@@ -175,7 +177,7 @@
 	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	$effect(() => bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['apple-prefs']));
 
-	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
+	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-pies': piesNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
 {#snippet prompts(compact = false)}
@@ -477,6 +479,10 @@
 	<AboutPanel {bar} machine="apple" move={moveNode} />
 {/snippet}
 
+{#snippet piesNode()}
+	<PieGuide machine="apple" move={moveNode} />
+{/snippet}
+
 {#snippet snapsNode()}
 	<Outline
 		id="apple-snaps"
@@ -512,7 +518,7 @@
 
 {#snippet prefsNode()}
 	<Outline id="apple-prefs" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
-		<PagePrefs {bar} keys={PREF_KEYS} kept="your saved music seeds" />
+		<PagePrefs {bar} keys={PREF_KEYS} kept="your saved music seeds" pies="apple-pies" />
 		<EasterEggs />
 	</Outline>
 {/snippet}

@@ -26,6 +26,7 @@
 	import Pdp10Memory from '../Pdp10Memory.svelte';
 	import Outline from '../Outline.svelte';
 	import PagePrefs from '../PagePrefs.svelte';
+	import PieGuide from '../PieGuide.svelte';
 	import Pinnable from '../Pinnable.svelte';
 	import VoicePicker from '../VoicePicker.svelte';
 	import VoiceTone from '../VoiceTone.svelte';
@@ -272,7 +273,7 @@
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-guide-room', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-jobs', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 
 	/**
@@ -287,6 +288,7 @@
 		{ id: 'pdp10-programs', title: system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type', hint: 'Programs to run, and what to type to them', group: 'program' },
 		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
 		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+		{ id: 'pdp10-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
 		{ id: 'pdp10-run', title: 'Run: the KA10', hint: 'Starting again, how fast it runs, and what it has done', group: 'machine' },
 		{ id: 'pdp10-disks', title: 'Disks: the four RP03 packs', hint: 'The packs it boots from', group: 'machine' },
@@ -1150,7 +1152,7 @@
 
 {#snippet prefsNode()}
 	<Outline id="pdp10-prefs" icon="🔧" move={moveNode} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
-		<PagePrefs {bar} keys={PREF_KEYS} />
+		<PagePrefs {bar} keys={PREF_KEYS} pies="pdp10-pies" />
 		<EasterEggs />
 	</Outline>
 {/snippet}
@@ -1297,6 +1299,7 @@
 			{:else if key === 'pdp10-snaps'}{@render snapsNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}
 			{:else if key === 'pdp10-about'}{@render aboutNode()}
+			{:else if key === 'pdp10-pies'}<PieGuide machine="pdp10" move={moveNode} />
 			{:else if key === 'pdp10-guide-room'}
 				<Outline id="pdp10-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 					<GuideDoc at="packages/cabinet/guides/machine-room.md" />

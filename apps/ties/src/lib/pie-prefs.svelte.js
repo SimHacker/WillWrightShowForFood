@@ -9,6 +9,8 @@
  * by default, and also switched from Places on any page. Touch and pens never lock, and a pie
  * whose lock is refused works as without one.
  */
+import { COLOR_PROFILES } from '@micropolis/pie';
+
 const LOCK_KEY = 'pie-pointer-lock';
 const KEY = 'pie-prefs';
 
@@ -29,7 +31,9 @@ export const PIE_DEFAULTS = Object.freeze({
 	/** Which marks end a label that opens a submenu: a set from PIE_MARKS. */
 	marks: 'emoji',
 	/** Each slice's label and list justified by its direction so they grow away from the centre, rather than hanging from the label's line. */
-	away: false
+	away: false,
+	/** The colour profile: a name in @micropolis/pie's COLOR_PROFILES. */
+	colors: 'noir'
 });
 
 /** The sets of marks after labels that open a submenu (a pie, a linear menu) or run a command. */
@@ -106,6 +110,7 @@ export const pieProps = () => ({
 	edgeSlide: piePrefs.slide,
 	backSlice: piePrefs.backSlice,
 	shadow: { opacity: piePrefs.shadow },
+	colors: COLOR_PROFILES[piePrefs.colors] ?? COLOR_PROFILES.noir,
 	layout: piePrefs.away ? { justify: /** @type {const} */ ('away') } : {},
 	marks: piePrefs.marks === 'none' ? false : (PIE_MARKS[/** @type {keyof typeof PIE_MARKS} */ (piePrefs.marks)] ?? PIE_MARKS.emoji)
 });

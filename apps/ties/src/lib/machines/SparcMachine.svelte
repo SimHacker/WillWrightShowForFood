@@ -39,6 +39,7 @@
 	import Outline from '../Outline.svelte';
 	import { OutlineOrder } from '../outline-order.svelte.js';
 	import PagePrefs from '../PagePrefs.svelte';
+	import PieGuide from '../PieGuide.svelte';
 	import RateSlider from '../RateSlider.svelte';
 	import SparcMap from '../SparcMap.svelte';
 	import SparcMemory from '../SparcMemory.svelte';
@@ -521,7 +522,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
 
 	/**
 	 * SimCity for X11's page: its Tcl on the connection it dials to Titan's 7777 (simcitynet.tcl's
@@ -666,6 +667,7 @@
 		{ id: 'sparc-memory', title: 'Memory', hint: 'Code and words through the MMU, and the registers', group: 'inside' },
 		{ id: 'sparc-map', title: 'Virtual memory', hint: 'What each MMU context maps', group: 'inside' },
 		{ id: 'sparc-prefs', title: 'Preferences', hint: 'The toolbar and the outline, as this browser keeps them', group: 'page' },
+{ id: 'sparc-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'sparc-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
 	]);
 	/** The groups that have places put away, as a list to read. */
@@ -2128,8 +2130,10 @@
 						</label>
 					</p>
 					{#if myDevice}<p class="note">{DEVICES.find((d) => d.id === myDevice)?.about}</p>{/if}
-					<PagePrefs {bar} keys={PREF_KEYS} />
+					<PagePrefs {bar} keys={PREF_KEYS} pies="sparc-pies" />
 				</Outline>
+			{:else if key === 'sparc-pies'}
+				<PieGuide machine="sparc" move={moveNode} />
 			{:else if key === 'sparc-about'}
 				<AboutPanel {bar} machine="sparc" move={moveNode} />
 			{:else}

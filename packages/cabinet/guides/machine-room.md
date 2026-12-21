@@ -51,7 +51,7 @@ Each row of the outline opens and closes with a click. The emoji at the left end
 
 Pies don't open over a machine's screen: there the mouse buttons are the machine's.
 
-How pies look and behave is under "Machine Room Preferences", in Places: whether they hold the pointer, show their title and descriptions, slide in from the window's edge, and have a back slice in submenus; which marks end items that open another menu; whether lists grow away from the centre; how long to wait before drawing the menu; and how dark the shadow behind the labels is. The settings are kept in this browser for every page.
+How pies look and behave is under "Machine Room Preferences", in Places: whether they hold the pointer, show their title and descriptions, slide in from the window's edge, and have a back slice in submenus; which marks end items that open another menu; whether lists grow away from the centre; their colours; how long to wait before drawing the menu; and how dark the shadow behind the labels is. The settings are kept in this browser for every page. "Pie menus: how to use them, and menus to try", in the guides in Places (or Try them, by the pie settings), explains them and has a set of menus to try, with links to the code, design notes, papers and videos.
 
 ## The toolbar
 
