@@ -27,7 +27,9 @@ export const PIE_DEFAULTS = Object.freeze({
 	/** How dark the shadow behind the labels is, 0 to 1. */
 	shadow: 0.78,
 	/** Which marks end a label that opens a submenu: a set from PIE_MARKS. */
-	marks: 'emoji'
+	marks: 'emoji',
+	/** Each slice's label and list justified by its direction so they grow away from the centre, rather than hanging from the label's line. */
+	away: false
 });
 
 /** The sets of marks after labels that open a submenu (a pie, a linear menu) or run a command. */
@@ -104,5 +106,6 @@ export const pieProps = () => ({
 	edgeSlide: piePrefs.slide,
 	backSlice: piePrefs.backSlice,
 	shadow: { opacity: piePrefs.shadow },
+	layout: piePrefs.away ? { justify: /** @type {const} */ ('away') } : {},
 	marks: piePrefs.marks === 'none' ? false : (PIE_MARKS[/** @type {keyof typeof PIE_MARKS} */ (piePrefs.marks)] ?? PIE_MARKS.emoji)
 });

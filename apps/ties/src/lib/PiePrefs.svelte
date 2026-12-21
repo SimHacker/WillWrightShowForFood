@@ -24,6 +24,9 @@
 	<label title="In a submenu, a slice opposite the way you came in goes back to the menu before. Releasing in the centre always goes back either way">
 		<input type="checkbox" checked={piePrefs.backSlice} onchange={(e) => setPiePref('backSlice', e.currentTarget.checked)} /> A back slice in submenus
 	</label>
+	<label title="Each item and the list under it grow away from the centre: above the centre they stand on their point, below it they hang from it, at the sides they are centred on it">
+		<input type="checkbox" checked={piePrefs.away} onchange={(e) => setPiePref('away', e.currentTarget.checked)} /> Lists grow away from the centre
+	</label>
 	<label title="The small mark at the end of a label that opens another menu: a pie for a pie menu, lines for a list">
 		Submenu marks
 		<select value={piePrefs.marks} onchange={(e) => setPiePref('marks', e.currentTarget.value)}>
@@ -44,7 +47,7 @@
 	</label>
 	<p class="note">
 		Kept in this browser for every page. Right-click anywhere to try a pie.
-		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, emoji marks, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
+		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, emoji marks, lists hanging from their labels, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
 	</p>
 </fieldset>
 
