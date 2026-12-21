@@ -1,7 +1,7 @@
 # tiny-titan: the Titan end of PIXIE's link
 
-*tiny-titan stands in for the Titan end of Wiseman's link, well enough that 1972 PIXIE on our
-emulated PDP-7 uploads its drawings to it.*
+tiny-titan stands in for the Titan end of Wiseman's link, well enough that 1972 PIXIE on our
+emulated PDP-7 uploads its drawings to it.
 
 Titan was Cambridge's Atlas 2, a room-sized machine that ran the university. PIXIE's PDP-7 was
 its satellite. Over Neil Wiseman's custom link, the PDP-7 stored drawings in the Titan filestore
@@ -23,13 +23,13 @@ program runs; simulation models a process), it is two things:
   10](reference/cambridge-supervisor/pd10-titan-pdp7-link.md) gives Titan: the PDP-7 asks, and
   Titan's header decides the direction. It is the real protocol with no machine behind it.
 
-It comes in rungs:
+It comes in stages:
 
 - **Stub**, with no port: `LSF` always skips. The browser applet runs this.
 - **Loopback**, with `EchoPort`.
 - **Listener**, with `BlockletHost`: it records what PIXIE sends.
 
-Serving back and the filestore are the next rungs. If an Atlas 2 emulator ever exists, it docks
+Serving back and the filestore are the next stages. If an Atlas 2 emulator ever exists, it docks
 behind `TitanPort` and tiny-titan shrinks to the link card.
 
 ## What it does now
@@ -52,7 +52,7 @@ stub: `LSF` always skips, and a `TITAN` command typed at an empty socket returns
 instead of wedging the machine.
 
 **`TitanPort`** is the seam: five calls a transport can carry anywhere, `control / send / recv /
-ready / disconnect`. The PDP-7 polls `LSF`, so the 1969 wait loop *is* the await, and no
+ready / disconnect`. The PDP-7 polls `LSF`, so the 1969 wait loop does the waiting, and no
 callbacks are needed. An in-process port answers at once. A remote port buffers arriving frames
 behind `ready()`, and the same 1972 software works unmodified over a WebSocket.
 
@@ -81,7 +81,7 @@ Two wire details:
 - The CPU strips bit `010` from every IOT as clear-AC, so the device sees `LRB18` (702252) as
   pulse 42, not 52.
 - The NAK instruction is spelled `LLB6 10`. It reaches the device as control 0 with the
-  accumulator pre-cleared, because the `010` *is* the clear-AC bit.
+  accumulator pre-cleared, because the `010` is the clear-AC bit.
 
 ### Files by name: device 24
 
@@ -132,7 +132,7 @@ and LOAD of a whole core image as files, which gives every program save and rest
 
 ## What it could do
 
-Every rung below is the same `BlockletHost` with more behind it. The device and the 1972
+Every stage below is the same `BlockletHost` with more behind it. The device and the 1972
 software never change.
 
 ### One Titan for every machine
@@ -173,7 +173,7 @@ other end of one: a serial line's far end can be a Titan port.
 
 There is one Titan per realm, and realms can be joined. Two tabs or a tab and a server are two Titans joined over
 tiny-bus, each the host for its own machines. A test makes its own with `new Titan()`, so tests
-don't share state. Robust-first, as the stub is now: with no Titan, every door answers "not
+don't share state. Following the cabinet's robust-first rule (a missing part must never hang the machine), as the stub does now: with no Titan, every door answers "not
 here" and no machine wedges.
 
 ### One call for the host: CALL on device 24
@@ -270,7 +270,7 @@ or YAML. Send uses the same snapshot. Geometry from the rings comes in two steps
 1. **Let 1972 SYMELEC do it.** `implant` already puts a ring image into a running machine's
    ring area. Implant the drawing into a scratch SYMELEC, let its own down-compiler build the
    permanent display file, and read that with `preview340`. This needs no knowledge of what the
-   blocks mean, and it is right by construction.
+   blocks mean, and it is correct by construction.
 2. **Port the walk.** Read the down-compiler in the
    [listing](../../characters/heinz-lemke/sources/pixie-assembler-listing-1972/symelec-listing.txt)
    and write the same walk in TypeScript over a `RingImage`: element blocks to strokes, with
@@ -318,7 +318,7 @@ watch the tube. The codec's format truth is the wire envelope in
 [TITAN-LINK-PROTOCOL.md](reference/TITAN-LINK-PROTOCOL.md): atoms with the top 5 bits zero, NIL
 spelled as the `JMS` opcode value, block headers of `20000` plus a 13-bit length.
 
-This rung was prototyped and lost. `packages/pixie/dist/pixie.test.js` (compiled 25 Sep) calls a
+This stage was prototyped, and the code was lost. `packages/pixie/dist/pixie.test.js` (compiled 25 Sep) calls a
 `BlockletHost.serving(encodeTransfer(photo))` that is not in the source. It served a photograph
 of the boot workspace back and asserted that the checksums matched. Its note says SYMELEC's
 name-list rebuild halts on an empty `SAVINS`, so the payload must be a well-formed drawing. Two
@@ -461,7 +461,7 @@ endpoint:
   can be fed this way: HILO's talk tapes, UNIX at its shell.
 
 **tiny-its** is the command line over these services, named after MIT's Incompatible Timesharing
-System (itself a joke on CTSS, as tiny-titan is one on Titan). tiny-titan is the link card and
+System (its name is a pun on MIT's earlier Compatible Time-Sharing System, CTSS, as tiny-titan's is on Titan). tiny-titan is the link card and
 the session. tiny-its is the job manager, debugger and memory mapper behind it, for machines that
 were never timeshared. Its language and what it manages are designed in
 [TINY-ITS.md](TINY-ITS.md#what-it-manages).
@@ -548,7 +548,7 @@ should not destroy. we should be robust first."
   and `implant` moves the whole structure, so an address alone would reopen a stranger. Each
   step keeps what it last resolved to: its index, the printname it bore, and the address. It
   resolves by printname first, then by index, then by address, and says which it used.
-- **Gone is a state, not a deletion.** A step that no longer resolves stays in the overlay,
+- **A missing path stays in the overlay.** A step that no longer resolves stays in the overlay,
   dimmed, with what it last showed and when. Its opened children stay under it. When the path
   resolves again, it comes back live, opened as it was. Only the person deletes a ghost.
 - **Many views of one structure.** Any node can open a new view rooted there, PSIBER-style, and

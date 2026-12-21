@@ -94,7 +94,7 @@ the locals into a look chord. Declare does the cousin move for UI: name OL linea
 language small enough for an LLM context. Show candy if the reunion lands on "what syntax
 do models already know how to read?"
 → [`../jesus-mouse/sources/latent-imports.md`](../jesus-mouse/sources/latent-imports.md)
-· apex: [SOUL-MODEL.md](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md#differently-architected-examples-same-cartoon-grammar)
+· apex: [SOUL-MODEL.md](https://github.com/SimHacker/moollm/blob/main/skills/soul-city/SOUL-MODEL.md#examples)
 
 ### 15. Push vs pull — David answers on the record (Aug 2026)
 Declare = **push**, spreadsheet model, compiler-derived dependency tree (sees into functions).

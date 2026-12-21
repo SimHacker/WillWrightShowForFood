@@ -3,14 +3,14 @@
 *Sniff:* [`CARD.yml`](CARD.yml) · [`GLANCE.yml`](GLANCE.yml) · [`ROOM.yml`](ROOM.yml) · [`SIMULATION.yml`](SIMULATION.yml)
 
 *The kickoff show. It has no set topic; the subject is Will Wright. The other
-shows (the simulation effect, Proxi, original SimCity intent, post-mortems…)
+shows (the simulation effect, Proxi, original SimCity intent, post-mortems and so on)
 follow from this one.*
 
 > *"So you have a Repo to Show us?"*
 
-Browse in any order → [`BROWSE.md`](BROWSE.md) *(Slats first if you like)* 🤖⛪
+Browse in any order: [`BROWSE.md`](BROWSE.md) (Slats, the robot character, comes first if you like).
 
-![The User Interface Flower Child — Don's Sims credits icon](../../characters/will-wright/media/DonHopkinsSimsCreditsIcon.jpg)
+![The User Interface Flower Child, Don's Sims credits icon](../../characters/will-wright/media/DonHopkinsSimsCreditsIcon.jpg)
 
 *(The "User Interface Flower Child," Don's icon from The Sims credits: a robed
 hacker-wizard reading by a lava lamp, under a wall of stars, with flowers at his
@@ -18,9 +18,9 @@ feet.)*
 
 ## Navigation
 
-*(Skeleton: [`GLANCE.yml`](GLANCE.yml) — human links target README overlay)*
+*(Skeleton: [`GLANCE.yml`](GLANCE.yml); the human links go to the README overlay.)*
 
-| Room | → | Why |
+| Room | Link | Why |
 |------|---|-----|
 | **Up** | [repo-shows](../README.md) | All planted shows |
 | **Evidence** | [sources](../../characters/will-wright/sources/README.md) | Essays, mail, prototypes |
@@ -29,11 +29,11 @@ feet.)*
 | **Audience** | [audience](audience/README.md) | TicketPR roster; join before the show airs |
 | **Ideas** | [ideas pack](../will-wright-premiere-ideas/README.md) | Gags, themes, episode seeds |
 | **Media** | [media](../../characters/will-wright/media/README.md) | Flower Child + sims-series gallery |
-| **Venue** | [venue](venue/README.md) | Theater map · balconies 🤡💀 |
+| **Venue** | [venue](venue/README.md) | Theater map and balconies |
 | **Guest** | [portrayal](../../characters/will-wright/README.md) | Will's invitation + CARD |
 | **Siblings** | [terry-winograd](../terry-winograd/README.md) · [drew-carey](https://github.com/SimHacker/WillWrightShowForFood/tree/main/repo-shows/drew-carey/README.md) · [game-bridge](game-bridge-proxi-sims1.yml) | Related shows |
 
-**Suggested read order:** README → BROWSE → 1996 → sources → catalogs → audience → sims-series gallery → venue → invitation *(full list in GLANCE)*
+**Suggested read order:** README, BROWSE, 1996, sources, catalogs, audience, sims-series gallery, venue, invitation (full list in GLANCE)
 
 ## What this is
 
@@ -68,13 +68,13 @@ shows. (See `episodes.yml`.)
 ## How it runs
 
 See [`../../process/repo-show-format.md`](../../process/repo-show-format.md) for the full
-definition (HN → RTFR → Repo Man → **TicketPR** → Don Philahue → cauldron → skills + Cursor).
+definition (HN, RTFR, Repo Man, **TicketPR**, Don Philahue, cauldron, skills and Cursor, in that order).
 
-**Audience:** submit a [TicketPR](audience/README.md): copy [`../../_TEMPLATE/audience/`](../_TEMPLATE/audience/README.md) for MOOLLM character stack + [`CHARACTER.md`](../_TEMPLATE/audience/CHARACTER.md). Minimum: `questions.yml`.
+**Audience:** submit a [TicketPR](audience/README.md) (an audience ticket submitted as a pull request): copy [`../../_TEMPLATE/audience/`](../_TEMPLATE/audience/README.md) for MOOLLM character stack + [`CHARACTER.md`](../_TEMPLATE/audience/CHARACTER.md). Minimum: `questions.yml`.
 
-Short version: RTFR on your own machine (AI optional). Man-vs-machine competitions welcome.
-Repo Man guest; audience TicketPRs + issues; Philahue harvests and wrangles live; cauldron → breed techniques via git.
-Your show on your branch → PR into the ShowMaker network: [`../../process/showmaker-network.md`](../../process/showmaker-network.md)
+Short version: RTFR (read the repo) on your own machine, with AI optional. Man-versus-machine competitions are welcome.
+The Repo Man is the guest; the audience contributes TicketPRs and issues; Philahue gathers and organizes them live; techniques bred in the cauldron are shared through git.
+Put your show on your own branch, then open a PR into the ShowMaker network: [`../../process/showmaker-network.md`](../../process/showmaker-network.md)
 
 ## Status
 
@@ -84,31 +84,31 @@ Next: finish organizing the repo, gather audience TicketPRs, schedule the kickof
 
 ## Files
 
-- **`BROWSE.md`** — Will's landing page: click anything in any order (Slats up top).
-- **`INTRO-NARRATIVE.md`** — Micropolis + Repo Show mapping, wedding playset, proof-of-prior-art, agitprop framing.
-- **`../../catalogs/`** — [`../../catalogs/README.md`](../../catalogs/README.md) · [`get-the-sims-on-steam.md`](../../catalogs/get-the-sims-on-steam.md) · [`GLANCE.yml`](../../catalogs/GLANCE.yml)
-- **`../../characters/will-wright/sources/`** — [`../../characters/will-wright/sources/README.md`](../../characters/will-wright/sources/README.md) · [`GLANCE.yml`](../../characters/will-wright/sources/GLANCE.yml) · [complete slug index](../../characters/will-wright/sources/README.md#complete-slug-index)
-- `SHOW.yml` — the show instance (inherits from the SHOW skill).
-- **`audience/`** — [`audience/README.md`](audience/README.md) · [`GLANCE.yml`](audience/GLANCE.yml)
-- **`../../characters/will-wright/media/`** — [`../../characters/will-wright/media/README.md`](../../characters/will-wright/media/README.md) · [`sims-series-README.md`](../../characters/will-wright/media/sims-series-README.md)
-- **`venue/`** — [`venue/README.md`](venue/README.md) · [`GLANCE.yml`](venue/GLANCE.yml)
-- `invitation.md` — accepted invitation (public).
-- [RoboResurrection](slats-reincarnation.md) — optional show segment (Slats quest).
-- `episodes.yml` — the kickoff + the topical episodes that flow from it.
-- `../../characters/will-wright/media/` — the Flower-Child icon.
+- **`BROWSE.md`**: Will's landing page; click anything in any order (Slats up top).
+- **`INTRO-NARRATIVE.md`**: Micropolis and Repo Show mapping, wedding playset, proof of prior art, agitprop framing.
+- **`../../catalogs/`**: [`../../catalogs/README.md`](../../catalogs/README.md) · [`get-the-sims-on-steam.md`](../../catalogs/get-the-sims-on-steam.md) · [`GLANCE.yml`](../../catalogs/GLANCE.yml)
+- **`../../characters/will-wright/sources/`**: [`../../characters/will-wright/sources/README.md`](../../characters/will-wright/sources/README.md) · [`GLANCE.yml`](../../characters/will-wright/sources/GLANCE.yml) · [complete slug index](../../characters/will-wright/sources/README.md#complete-slug-index)
+- `SHOW.yml`: the show instance (inherits from the SHOW skill).
+- **`audience/`**: [`audience/README.md`](audience/README.md) · [`GLANCE.yml`](audience/GLANCE.yml)
+- **`../../characters/will-wright/media/`**: [`../../characters/will-wright/media/README.md`](../../characters/will-wright/media/README.md) · [`sims-series-README.md`](../../characters/will-wright/media/sims-series-README.md)
+- **`venue/`**: [`venue/README.md`](venue/README.md) · [`GLANCE.yml`](venue/GLANCE.yml)
+- `invitation.md`: accepted invitation (public).
+- [RoboResurrection](slats-reincarnation.md): optional show segment (Slats quest).
+- `episodes.yml`: the kickoff + the topical episodes that flow from it.
+- `../../characters/will-wright/media/`: the Flower Child icon.
 
 ---
 
 ## Museum map
 
-This show is stop #1–2 on the guest-will and player playlists. Full map: [ENTRYWAYS.md](../../ENTRYWAYS.md)
+This show is stops 1 and 2 on the guest-will and player playlists. Full map: [ENTRYWAYS.md](../../ENTRYWAYS.md)
 
-| Doorway | → | Why |
+| Doorway | Link | Why |
 |---------|---|-----|
-| **Guest (Will)** | [playlist](../../process/entryways/guest-will.md) | invitation → here → 1996 → portrait → CARD |
+| **Guest (Will)** | [playlist](../../process/entryways/guest-will.md) | invitation, here, 1996, portrait, CARD |
 | **Player** | [playlist](../../process/entryways/player.md) | 1996 talk first; no git needed |
-| **constructionist-lineage** | [trail](../../process/trails/constructionist-lineage.md) | 1996 → this show → Micropolis open lineage |
-| **All doorways** | [ENTRYWAYS.md](../../ENTRYWAYS.md) · [TRAILS.md](../../TRAILS.md) | watcher · hacker · AI · retro · educator · producer · publisher |
+| **constructionist-lineage** | [trail](../../process/trails/constructionist-lineage.md) | 1996, this show, Micropolis open lineage |
+| **All doorways** | [ENTRYWAYS.md](../../ENTRYWAYS.md) · [TRAILS.md](../../TRAILS.md) | watcher, hacker, AI, retro, educator, producer, publisher |
 
 ---
 

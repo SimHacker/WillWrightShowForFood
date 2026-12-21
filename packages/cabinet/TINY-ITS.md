@@ -18,7 +18,7 @@ ask Heinz whether he minds the name.) A ring in a pixie is a pixie ring.
 ## Pixie rings are pie menus
 
 A [pixie ring](https://en.wikipedia.org/wiki/Fairy_ring) is mushrooms in a circle around a
-center, joined underground by one mycelium nobody sees. That is an RSP ring: members around
+center, joined underground by a mycelium (the fungus's thread network, which can't be seen from above). That is an RSP ring: members around
 an owner, joined by pointers under the picture. And things in a circle around a center are
 a pie menu.
 
@@ -422,14 +422,14 @@ scripts and handlers above. `UP` and `DOWN` start and stop the lot; `WHO` is `ps
 Hot mounting. `MOUNT (DEVICE) 340 (ON) FORTH` plugs a device into a running VM, and
 `UNMOUNT` pulls it, onto other VMs or onto tiny-its's own. A device is a plugin on the
 backplane at its device codes, and PDP-7 programs poll device flags, so mounting one a
-program never asks about is harmless. Pulling one it uses is pulling a card: its skips stop
+program never asks about is harmless. Unmounting one it uses makes its skip instructions stop
 skipping. tiny-its can mount a 340 on itself to draw the pixie network around point while
 you walk it.
 
 ## Why not make every document a graph?
 
-Frontier leaned into trees: UserLand's object database and scripts were outlines, and that
-made a whole system out of one data shape. PIXIE's rings go one step further. An element
+UserLand Frontier used trees: its object database and scripts were outlines, and that
+built a whole system on one data shape. PIXIE's rings go one step further. An element
 can sit on many rings at once, so sharing, cycles and many-to-many links are represented
 directly, where a tree (an outline, JSON, XML) has to represent them with IDs. So:
 

@@ -1,4 +1,4 @@
-# The browser ecosystem: replacing the Exchange without asking permission
+# The browser ecosystem: replacing the Exchange without EA's involvement
 
 *Soul City's specification for Sims 1 tools that run in the browser:
 reading and writing saves with consent, with no zip files, no file

@@ -8,7 +8,7 @@
 | In memoriam | [Rich Gold](../../characters/rich-gold/) (1950–2003) — conceived it, and argued against the interactivity |
 | Destination | [Ell / Tiny Life](../../characters/ellpeck/) — where the person moves in |
 | Lineage | [Will Wright](../../characters/will-wright/) cites LCP as an ancestor of The Sims and took feedback from Gold while making it |
-| Technical design | [apple-ii-floppy-bridge.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/apple-ii-floppy-bridge.md) · [federation entry](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/federation-peer-games.md#little-computer-people-activision-1985--the-headwater) |
+| Technical design | [apple-ii-floppy-bridge.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/apple-ii-floppy-bridge.md) · [federation entry](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/federation-peer-games.md#little-computer-people-activision-1985) |
 | Protocol | moollm [`soul-city`](https://github.com/SimHacker/moollm/tree/main/skills/soul-city) |
 
 ## The premise

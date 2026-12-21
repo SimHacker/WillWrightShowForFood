@@ -69,7 +69,7 @@ SoulAngel can therefore read and write the album while the game runs, and
 external edits appear the next time the album is opened, with no code
 injected into the game.
 
-### This is StoryMaker's sixth life
+### The Soul Album data model has precedents
 
 The Soul Album data model has been implemented five times before:
 
@@ -88,7 +88,7 @@ The Soul Album data model has been implemented five times before:
 - **Ebike Safari**: the [new FIT pipeline](../../apps/ebike-safari/README.md),
   which turns GPS tracks into sequences of scenes.
 
-The Soul Album is the sixth.
+The Soul Album is the sixth implementation.
 
 All six share the same four parts: scenes, sequences, links and story
 graphs. A scene is a card with an image, caption and provenance; a
