@@ -14,7 +14,7 @@
 	let { machine, move } = $props();
 
 	/** The pie library as the page runs it: the commit this build of the Machine Room uses. */
-	const PIE_COMMIT = '6650ad02d070f35e43e2640b95746f36b5d636b5';
+	const PIE_COMMIT = 'e929fbf998ece03e117e93d7ec641e6296a62aa1';
 	const core = (/** @type {string} */ path, tree = false) => `https://github.com/SimHacker/MicropolisCore/${tree ? 'tree' : 'blob'}/${PIE_COMMIT}/${path}`;
 
 	// What the demos hold between openings.
@@ -186,12 +186,14 @@
 			<li>
 				Design notes: <a href={core('documentation/designs/gesture-space-and-pie-menus.md')} target="_blank" rel="noopener">gesture space</a>,
 				<a href={core('documentation/designs/pie-menus-fitts-law.md')} target="_blank" rel="noopener">pie menus and Fitts' law</a>,
-				<a href={core('documentation/designs/virtual-pointer-and-pie-cursors.md')} target="_blank" rel="noopener">the virtual pointer and pie cursors</a>.
+				<a href={core('documentation/designs/virtual-pointer-and-pie-cursors.md')} target="_blank" rel="noopener">the virtual pointer and pie cursors</a>,
+				<a href={core('documentation/designs/color-and-font-pies.md')} target="_blank" rel="noopener">colour and font pies</a>,
+				<a href={core('documentation/designs/link-disposition-pie.md')} target="_blank" rel="noopener">the link disposition pie</a>.
 			</li>
 			<li>
 				Papers: Callahan, Hopkins, Weiser and Shneiderman,
 				<a href="https://doi.org/10.1145/57167.57182" target="_blank" rel="noopener">"An Empirical Comparison of Pie vs. Linear Menus"</a>, CHI '88; Don Hopkins,
-				<a href="https://donhopkins.medium.com/the-design-and-implementation-of-pie-menus-d54c02de5079" target="_blank" rel="noopener">"The Design and Implementation of Pie Menus"</a>,
+				<a href="https://donhopkins.medium.com/the-design-and-implementation-of-pie-menus-80db1e1b5293" target="_blank" rel="noopener">"The Design and Implementation of Pie Menus"</a>,
 				Dr. Dobb's Journal, December 1991.
 			</li>
 			<li>
