@@ -27,10 +27,29 @@ between friends, with nothing installed.
 - **Watching.** Any number of people following without the controls: the audience of a show,
   learning a game by watching it played, waiting for their turn.
 
+## Passing devices
+
+What is passed is a device, or a set of them, the machine's own: the light pen on PIXIE and the
+340 ([LIGHTPEN.md](LIGHTPEN.md)), one player's ship controls in DUEL (Spacewar for two on the
+PDP-7), an Apple ]['s paddle knob and its button, a joystick, the keyboard. Each is its own token.
+Holding a device means your mouse, keys or game controller drive that device on everyone's
+machine, and only that device:
+
+- **One device, passed round.** The light pen goes from person to person, each drawing on the same
+  340 in turn while the rest watch.
+- **One device each.** Two people play DUEL, each holding one ship's controls; two more play an
+  Apple ][ paddle game, a knob and button each.
+- **A set, passed as one.** A player's whole station (a ship's four controls, a joystick and its
+  fire button) goes to the next player together.
+
+A cartridge says which devices its machine has and how they group into stations, so a room can
+offer them by name ("the light pen", "player 2's ship") and pass them by the same rules as any
+token.
+
 ## How it works
 
-- **The controls are a token.** The room has one holder per controller (one for pass it on, one
-  per port for all at once). Only the holder's inputs go to the machine; the room server relays
+- **The controls are tokens**, one per device or station (above). The room has one holder for
+  each (one for pass it on, one per port or station for all at once). Only the holder's inputs go to the machine; the room server relays
   them, and moves the token by the room's rules. If the holder leaves, it goes back to the host.
 - **Everyone runs their own copy.** Watchers and players all run the machine in their own
   browsers. Two ways to keep the copies together:

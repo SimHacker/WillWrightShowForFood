@@ -39,6 +39,10 @@ most.
   needs each emulator to give the same result from the same start and the same inputs, which
   depends on its clock not following the wall clock; we check each machine before using it this
   way.
+- **Passing the controls around.** A device of the machine's own, passed from viewer to viewer:
+  the light pen on the PDP-7's display, one player's ship controls in Spacewar, an Apple ]['s
+  paddle knob and button. Whoever holds it drives it on everyone's machine; one each for
+  two-player games.
 - **Watching from inside the Machine Room.** Your stream and chat in a panel, beside the
   machines, with links from the hosts (only the hosts and moderators) loading them as they are
   posted.
