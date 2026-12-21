@@ -1,6 +1,6 @@
 # Plan: our Repo Show alongside the panel, public documents, demos and the live trail
 
-This is our own Repo Show, run in parallel with Asaf Saar's show by agreement: their video in an
+This is our own Repo Show, to run in parallel with Asaf Saar's show if its hosts agree: their video in an
 overlay with Don's demos and an event stream timed to it ([LIVE-TRAIL.md](LIVE-TRAIL.md)).
 
 The working collection for this panel is private, in Don's own repository: an archive of the

@@ -13,8 +13,9 @@ the state being talked about. Click the ones you want, or let them all open in t
 the video as it plays. It works the same live, during a broadcast, and afterwards, on the
 recording.
 
-It is done with the hosts' agreement, explained and asked for beforehand. Their video is played
-in YouTube's own player, not copied; their chat stays theirs; the overlay is ours, and says so.
+It is a proposal: nothing runs alongside their show unless the hosts agree to it, explained and
+asked for beforehand ([PROPOSAL.md](PROPOSAL.md)). Their video would be played in YouTube's own
+player, not copied; their chat stays theirs; the overlay is ours, and says so.
 The same treatment can be given to any show Don takes part in with other people, on the same
 terms.
 
