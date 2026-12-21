@@ -10,6 +10,8 @@
 	 * `keys` match the localStorage keys the page keeps; `kept` says what a reset leaves alone.
 	 * @type {{ bar: import('./toolbar.svelte.js').Toolbar, keys: RegExp[], kept?: string }}
 	 */
+	import PiePrefs from './PiePrefs.svelte';
+
 	let { bar, keys, kept = '' } = $props();
 
 	let said = $state('');
@@ -42,6 +44,7 @@
 </script>
 
 <div class="prefs">
+	<PiePrefs />
 	<div class="row">
 		<button type="button" title="Put the toolbar back as it first came: its controls, their order and ends" onclick={resetToolbar}><span aria-hidden="true">↺</span> Reset the toolbar</button>
 		<button type="button" title="Forget everything this page keeps in this browser (outline, sizes, views, volumes, the toolbar) and reload it as it first came" onclick={resetAll}

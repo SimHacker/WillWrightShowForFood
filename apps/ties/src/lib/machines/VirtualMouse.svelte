@@ -16,6 +16,7 @@
 	 * let it go and D to double-click.
 	 */
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import { pieProps, piePrefs } from '../pie-prefs.svelte.js';
 	import { CENTER, pie } from '@micropolis/pie';
 
 	/**
@@ -186,7 +187,7 @@
 </span>
 
 {#if open && openPie}
-	<PieMenu pie={openPie} at={open.at} pressed={true} policy={{ showDelay: 200 }} onchoose={chose} oncancel={() => (open = null)} />
+	<PieMenu {...pieProps()} pie={openPie} at={open.at} pressed={true} policy={{ showDelay: piePrefs.delay }} onchoose={chose} oncancel={() => (open = null)} />
 {/if}
 
 <style>

@@ -2,7 +2,7 @@
 	import { untrack } from 'svelte';
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { pieAllowed } from './places-menu.js';
-	import { lockFor } from './pie-prefs.svelte.js';
+	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 	import { pie } from '@micropolis/pie';
 	/**
 	 * The person's toolbar under a machine's screen (see toolbar.svelte.js): the controls they
@@ -440,7 +440,7 @@
 </div>
 
 {#if slotPieAt && slotPie}
-	<PieMenu pie={slotPie} at={slotPieAt} pressed={slotPieAt.pressed} lock={!!slotPieAt.lock} policy={{ showDelay: 150 }} onchoose={slotChose} oncancel={() => (slotPieAt = null)} />
+	<PieMenu {...pieProps()} pie={slotPie} at={slotPieAt} pressed={slotPieAt.pressed} lock={!!slotPieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={slotChose} oncancel={() => (slotPieAt = null)} />
 {/if}
 
 <style>

@@ -49,6 +49,8 @@ Each row of the outline opens and closes with a click. The emoji at the left end
 
 Pies don't open over a machine's screen: there the mouse buttons are the machine's.
 
+How pies look and behave is under "Machine Room Preferences", in Places: whether they hold the pointer, show their title and descriptions, slide in from the window's edge, and have a back slice in submenus; how long to wait before drawing the menu; and how dark the shadow behind the labels is. The settings are kept in this browser for every page.
+
 ## The toolbar
 
 A 📌 beside a control or a part in the outline puts a copy of it in the toolbar; ⏏️ takes it out. The original stays where it was in the outline, and both work. Drag a control by its ⠿ grip to move it.

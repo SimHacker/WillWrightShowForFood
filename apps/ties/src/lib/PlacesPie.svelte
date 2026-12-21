@@ -20,7 +20,7 @@
 	import { untrack } from 'svelte';
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
-	import { lockFor } from './pie-prefs.svelte.js';
+	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 
 	/** `side`: this one opens on the mouse's side buttons and the background; one per page. `handle`: the page's round handle, for the start of its toolbar. @type {{ button?: boolean, side?: boolean, handle?: boolean, compact?: boolean, shelf?: import('./shelf.svelte.js').Shelf }} */
 	let { button = true, side: onSide = false, handle = false, compact = false, shelf } = $props();
@@ -97,7 +97,7 @@
 {/if}
 
 {#if at && menu}
-	<PieMenu pie={menu} {at} {pressed} {lock} policy={{ showDelay: 150 }} onchoose={chose} oncancel={() => (at = null)} />
+	<PieMenu {...pieProps()} pie={menu} {at} {pressed} {lock} policy={{ showDelay: piePrefs.delay }} onchoose={chose} oncancel={() => (at = null)} />
 {/if}
 
 <style>

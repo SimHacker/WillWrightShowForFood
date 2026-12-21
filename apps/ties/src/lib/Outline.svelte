@@ -6,7 +6,7 @@
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { CENTER, fromList, pie } from '@micropolis/pie';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
-	import { lockFor } from './pie-prefs.svelte.js';
+	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
@@ -384,7 +384,7 @@
 </section>
 
 {#if rowPieAt && rowPie}
-	<PieMenu pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} lock={!!rowPieAt.lock} policy={{ showDelay: 150, clickChoosesCenter: !rowPieAt.handle }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
+	<PieMenu {...pieProps()} pie={rowPie} at={rowPieAt} pressed={rowPieAt.pressed} lock={!!rowPieAt.lock} policy={{ showDelay: piePrefs.delay, clickChoosesCenter: !rowPieAt.handle }} onchoose={rowChose} oncancel={() => (rowPieAt = null)} />
 {/if}
 
 {#snippet windowBody()}

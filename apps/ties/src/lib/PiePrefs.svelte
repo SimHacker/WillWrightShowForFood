@@ -1,0 +1,77 @@
+<script>
+	/**
+	 * The pie menu settings a person is likely to want, under Machine Room Preferences on every
+	 * machine page. They are kept in this browser and shared by every page (pie-prefs.svelte.js);
+	 * a change shows on the next pie opened. Right-click anywhere on the page to try one.
+	 */
+	import { PIE_DEFAULTS, piePrefs, resetPiePrefs, setPieLock, setPiePref } from './pie-prefs.svelte.js';
+</script>
+
+<fieldset class="pies">
+	<legend>Pie menus</legend>
+	<label title="While a pie opened by a mouse press is up, it takes the pointer and draws a cursor of its own, so it can be drawn wherever it fits; the pointer comes back where you pressed when it closes">
+		<input type="checkbox" checked={piePrefs.lock} onchange={(e) => setPieLock(e.currentTarget.checked)} /> Pies hold the pointer
+	</label>
+	<label title="The menu's name, large, above it">
+		<input type="checkbox" checked={piePrefs.title} onchange={(e) => setPiePref('title', e.currentTarget.checked)} /> Show the menu's title
+	</label>
+	<label title="Below the menu: what the item under the pointer does, or what the whole menu is for while nothing is selected">
+		<input type="checkbox" checked={piePrefs.describe} onchange={(e) => setPiePref('describe', e.currentTarget.checked)} /> Show descriptions
+	</label>
+	<label title="When a menu opens too near the window's edge, it slides into view, carrying the cursor with it, instead of appearing already moved in">
+		<input type="checkbox" checked={piePrefs.slide} onchange={(e) => setPiePref('slide', e.currentTarget.checked)} /> Slide in from the window's edge
+	</label>
+	<label title="In a submenu, a slice opposite the way you came in goes back to the menu before. Releasing in the centre always goes back either way">
+		<input type="checkbox" checked={piePrefs.backSlice} onchange={(e) => setPiePref('backSlice', e.currentTarget.checked)} /> A back slice in submenus
+	</label>
+	<label class="range" title="How long the pointer must stay still before the menu is drawn. Moving at once chooses by direction without waiting for it, which is fastest once you know where items are">
+		Wait before drawing the menu
+		<input type="range" min="0" max="600" step="25" value={piePrefs.delay} oninput={(e) => setPiePref('delay', Number(e.currentTarget.value))} />
+		<span class="value">{piePrefs.delay} ms</span>
+	</label>
+	<label class="range" title="How dark the shadow behind the labels is, so they stand out against what is behind the menu">
+		Shadow darkness
+		<input type="range" min="0" max="1" step="0.05" value={piePrefs.shadow} oninput={(e) => setPiePref('shadow', Number(e.currentTarget.value))} />
+		<span class="value">{Math.round(piePrefs.shadow * 100)}%</span>
+	</label>
+	<p class="note">
+		Kept in this browser for every page. Right-click anywhere to try a pie.
+		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
+	</p>
+</fieldset>
+
+<style>
+	.pies {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		margin: 0 0 0.6rem;
+		padding: 0.4rem 0.6rem 0.5rem;
+		border: 1px solid rgb(255 255 255 / 0.2);
+		border-radius: 0.3rem;
+	}
+	legend {
+		padding: 0 0.3rem;
+		font-weight: 600;
+	}
+	label {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.range input {
+		width: 10rem;
+	}
+	.value {
+		min-width: 3.5rem;
+		font-variant-numeric: tabular-nums;
+		opacity: 0.8;
+	}
+	.note {
+		margin: 0.2rem 0 0;
+		opacity: 0.75;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+</style>
