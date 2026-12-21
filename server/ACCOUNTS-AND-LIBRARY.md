@@ -419,7 +419,10 @@ can act on anyone on the server.
    game roles from cartridges, roles in the room server and the switch, blocking.
 7. **Private servers.** White-label slices of hyperties.org, then the containers packaged to run
    anywhere, closed by invitation.
-8. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
+8. **Playing together.** Passing a running machine around a room, snapshot volleyball, players
+   at once on one machine: [PLAYING-TOGETHER.md](../packages/cabinet/PLAYING-TOGETHER.md), on the
+   groups and grants of milestone 6.
+9. **The Soul City exchange.** Uploads of save files and family albums to `users/<id>/exchange`,
    published into `library/soul-city/` by a moderator, with album pages.
 
 ## Open questions

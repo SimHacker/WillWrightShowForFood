@@ -66,7 +66,9 @@ that machine in the state shown and the recording at that moment.
 6. Tours, starting with the PDP-7 roof.
 7. The rigs.
 8. Lockstep: every viewer's emulator started from the same snapshot and fed the host's inputs,
-   once each machine's clock is shown to be deterministic.
+   once each machine's clock is shown to be deterministic. Passing the machine around the
+   audience, a turn each, and snapshot volleyball:
+   [PLAYING-TOGETHER.md](../../packages/cabinet/PLAYING-TOGETHER.md).
 9. Sign-in, and sharing snapshots and floppies with their metadata, guides, documentation,
    history and Screen Angels: Machine Room cartridges
    ([CARTRIDGES.md](../../packages/cabinet/CARTRIDGES.md)).
