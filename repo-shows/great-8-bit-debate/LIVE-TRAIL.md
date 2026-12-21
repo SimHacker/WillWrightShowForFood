@@ -1,7 +1,30 @@
-# The live trail: using the Machine Room together during a broadcast
+# The overlay and the live trail: a Repo Show alongside another show
 
 Status: design. Builds on the Machine Room's snapshots, its catalog, and the room server
 (`apps/rooms`), which today only introduces browsers to one another for multi-player machines.
+
+## The overlay
+
+A page on our site plays the other show's video in YouTube's own player (its embed and player
+API, so the video is never copied and its views count as theirs), with the Machine Room beside it
+and an event stream between them, like a chat column:
+
+- **The video**: the live stream during a broadcast, the recording afterwards.
+- **The event stream**: the trail's stops (below), each shown when the video reaches its time,
+  with a link that loads the machine in that state. Seeking the video moves the stream with it;
+  pausing the video pauses it.
+- **The emulator**: beside the video. With **Open all** on (the default), each stop opens there
+  as the video reaches it, so a viewer can just watch both; with it off, the stream is a list of
+  links to click. Taking over a machine pauses nothing: the video plays on, and the next stop
+  waits until the viewer has finished with this one, or opens in a new pane, as they choose.
+
+The same stream is posted to the show's own chat as plain links, where the hosts allow it, so
+people watching on YouTube see the links without leaving.
+
+**By agreement.** A Repo Show runs alongside another show only with its hosts' agreement, asked
+for and explained beforehand: what the overlay is, that it embeds their video rather than copying
+it, what goes in their chat and who posts it. The page says whose show it is, links to it, and
+says the overlay is ours.
 
 ## What it is for
 

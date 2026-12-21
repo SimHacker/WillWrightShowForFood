@@ -1,13 +1,21 @@
-# The Great 8-Bit Debate: emulation, AI and retro computing
+# A Repo Show alongside The Great 8-Bit Debate
 
 [The Great 8-Bit Debate](https://www.youtube.com/watch?v=K7wx1vioCN0) is a panel on Asaf Saar's
 CorgiMind channel, first broadcast live on 19 December 2026: "Does AI Belong in Retro Game
 Development?", with Adam "Wacek" Wacławski, Jonathan Adar and Javier A. Rivera. Asaf has asked for
 topics and panelists for the next one.
 
-This folder holds what Don Hopkins brings to that conversation: machines that run in a browser,
-documents about them, and a trail of the links shown during a broadcast, so anyone watching, live
-or later, can open the same machine at the same moment and try it themselves.
+Their show is theirs. This folder is our own [Repo Show](../../process/repo-show-format.md),
+run in parallel with it, to show how a Repo Show works: a page that plays their video with Don's
+demos beside it, and a stream of events timed to the video, each a link that loads a machine in
+the state being talked about. Click the ones you want, or let them all open in the emulator beside
+the video as it plays. It works the same live, during a broadcast, and afterwards, on the
+recording.
+
+It is done with the hosts' agreement, explained and asked for beforehand. Their video is played
+in YouTube's own player, not copied; their chat stays theirs; the overlay is ours, and says so.
+The same treatment can be given to any show Don takes part in with other people, on the same
+terms.
 
 ## Machines to try
 
@@ -37,6 +45,6 @@ install.
 
 - [PLAN.md](PLAN.md): what goes here, what stays private, the demos to build into the Machine
   Room, and the work in order.
-- [LIVE-TRAIL.md](LIVE-TRAIL.md): the design for using the Machine Room together during a live
-  broadcast, and the trail of links it leaves.
+- [LIVE-TRAIL.md](LIVE-TRAIL.md): the design: the overlay of their video, the event stream
+  timed to it, and the Machine Room beside it, live and on the recording.
 - [trail.yml](trail.yml): the trail itself, one stop per machine shown.

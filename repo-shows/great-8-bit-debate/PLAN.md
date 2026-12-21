@@ -1,4 +1,7 @@
-# Plan: the panel folder, public documents, demos and the live trail
+# Plan: our Repo Show alongside the panel, public documents, demos and the live trail
+
+This is our own Repo Show, run in parallel with Asaf Saar's show by agreement: their video in an
+overlay with Don's demos and an event stream timed to it ([LIVE-TRAIL.md](LIVE-TRAIL.md)).
 
 The working collection for this panel is private, in Don's own repository: an archive of the
 public panel and a private group discussion, drafts of messages, notes on people, and offline
@@ -50,11 +53,14 @@ that machine in the state shown and the recording at that moment.
 
 ## Order of work
 
-1. This folder, the plan, and the trail's design.
+1. This folder, the plan, and the design. Ask the hosts, and explain the overlay, before it runs
+   alongside their show.
 2. Snapshots that can be shared by link: a snapshot uploaded to our snapshot store gets an
    address any visitor can open, not only the browser that saved it.
-3. The trail page, from [trail.yml](trail.yml): each stop a machine, a snapshot, a note, and a
-   time in the recording.
+3. The overlay page, from [trail.yml](trail.yml): their video in YouTube's player, the event
+   stream timed to it, and the emulator beside it, opening each stop (or all of them) as the
+   video reaches it. This works on a recording first, so it can be built and tried before any
+   broadcast.
 4. Live: the hosts' console, the broadcast channel in the room server, and following along.
 5. The public documents, one at a time, each reviewed by Don.
 6. Tours, starting with the PDP-7 roof.
