@@ -24,6 +24,7 @@ meta:
 shows:
   planted:
     flipbook/: "★ GRAPHICS DEPARTMENT. Illustrated narration B-roll — FLIPBOOK.yml beats + assets per show. QGCon paper acts 1–3 seeded. Spec: ../process/post-production/flipbook-shows.yml. Complements Howard Penner Pop-Up overlays."
+    great-8-bit-debate/:       "Asaf Saar's CorgiMind panel on AI in retro game development (first broadcast 19 Dec 2026). Machines to try, the plan for public documents, and the live trail: viewers run the machines shown, and the trail of snapshot links stays up after the broadcast. LIVE-TRAIL.md, PLAN.md, trail.yml."
     will-wright-premiere/:              "★ FIRST PLANTED SHOW. Topic-less kickoff (Will IS the topic), centered on the 1996 Winograd video. Holds SHOW.yml + README + episodes.yml + suggested-questions.yml + ../characters/will-wright/sources/ + invitation at ../characters/will-wright/invitation.md + the Flower-Child icon. Topical shows flow from it. (Seed: will-wright-series.yml.)"
     moollm-readings/:          "★ READINGS SHOW. Long-form MOOLLM script readings on YouTube — primes guests on characters, lore, AI, Apple ][ nostalgia, science. Three primer episodes in episodes.yml; distinct from casual interviews and rare live Twitch specials."
     will-wright-premiere/sims-team-steering-committee-playthrough/: "★ PLAY the Jun 1998 steering committee build live with Jamie/Bobo/Irk/Patrick/Don (+ Will?) — Edith + SimAntics reunion. Link IA; do not host binary."

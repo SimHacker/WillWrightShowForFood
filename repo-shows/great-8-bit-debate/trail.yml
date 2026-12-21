@@ -1,0 +1,7 @@
+# The trail of machines shown in a broadcast (LIVE-TRAIL.md). One stop per machine shown, in the
+# order shown. `at` is the time into the recording; `open` a Machine Room page; `snapshot` a state
+# in the snapshot store, by hash, when there is one.
+
+show: great-8-bit-debate
+recording:            # the broadcast's recording, once there is one
+stops: []
