@@ -53,8 +53,8 @@ that machine in the state shown and the recording at that moment.
 
 ## Order of work
 
-1. This folder, the plan, and the design. Ask the hosts, and explain the overlay, before it runs
-   alongside their show.
+1. This folder, the plan, and the design. Ask the hosts for their feedback, with
+   [PROPOSAL.md](PROPOSAL.md), and explain the overlay, before it runs alongside their show.
 2. Snapshots that can be shared by link: a snapshot uploaded to our snapshot store gets an
    address any visitor can open, not only the browser that saved it.
 3. The overlay page, from [trail.yml](trail.yml): their video in YouTube's player, the event
@@ -65,3 +65,10 @@ that machine in the state shown and the recording at that moment.
 5. The public documents, one at a time, each reviewed by Don.
 6. Tours, starting with the PDP-7 roof.
 7. The rigs.
+8. Lockstep: every viewer's emulator started from the same snapshot and fed the host's inputs,
+   once each machine's clock is shown to be deterministic.
+9. Sign-in, and sharing snapshots and floppies with their metadata, guides, documentation,
+   history and Screen Angels: Machine Room cartridges
+   ([CARTRIDGES.md](../../packages/cabinet/CARTRIDGES.md)).
+10. A cartridge maker in the manner of HyperLook: build a cartridge by showing the machine what to
+    do (programming by demonstration).

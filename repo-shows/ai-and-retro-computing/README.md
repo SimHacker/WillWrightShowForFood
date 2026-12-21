@@ -44,6 +44,8 @@ install.
 
 ## In this folder
 
+- [PROPOSAL.md](PROPOSAL.md): for the hosts and panelists: what we'd like to do, how their show
+  stays theirs, the tools they can use for their own shows, and what we'd like to know.
 - [PLAN.md](PLAN.md): what goes here, what stays private, the demos to build into the Machine
   Room, and the work in order.
 - [LIVE-TRAIL.md](LIVE-TRAIL.md): the design: the overlay of their video, the event stream
