@@ -282,6 +282,22 @@ A demo is the same thing published: a session that opens in the cabinet already 
 boot-state URLs of [WEB-BENCH.md](../WEB-BENCH.md), with the input grid and the overlays available
 to anyone who wants to see how it was made.
 
+### The author's run
+
+A speedrun by the person who wrote the game (Don, 21 December 2026), played into your own machine:
+
+- **Stop it anywhere and take over**, from exactly where the author was.
+- **Race it.** The author's run and yours side by side, from the same start.
+- **Play it again slowly, with the reasons.** The author talks over the same recording, stopping it
+  where a choice was made. The fast run shows what they do; the slow one shows how they think.
+
+The first one could be Don building a city at full speed in SimCity HyperLook Edition, with its pie
+menus, on the SPARCstation. He did that in front of Don Norman at Ted Selker's workshop at IBM
+Almaden ([video](https://www.youtube.com/watch?v=5GCPQxJttf0),
+[the exchange](../../../process/crazy-idea-jam.md#pie-menus-put-out-fires)). The SPARCstation
+follows the wall clock in places, so a replay there may not come out exactly the same. Snapshots
+along the run keep each stretch close, and taking over works from any of them.
+
 ## Peers: three ways to share a machine
 
 ### Lockstep: send the inputs

@@ -292,9 +292,18 @@ You can watch them for hours. The same engine produced the punishment and the an
 
 ### Pie menus put out fires
 
-Don Norman complained that pie menus made SimCity too easy: you build quickly, cause a nuclear
-meltdown, and carry on. Don's reply: *"Linear menus caused the meltdown. The round menus put the
-fires out."* It is a real argument about whether making things easy helps or hurts learning.
+Don Norman watched Don play SimCity very fast with pie menus, at Ted Selker's workshop at IBM
+Almaden ([video](https://www.youtube.com/watch?v=5GCPQxJttf0)), and called them "a brilliant
+solution to the wrong problems": easy to put out the fires, but why were there fires? Don:
+*"Linear menus caused the meltdown. But the round menus put the fires out."* Norman: *"Don't you
+think a major cause of the meltdown was having a nuclear power plant in the middle of the city?"*
+Don: *"The good thing about the pie menus is that they make it really easy to build a city really
+fast without thinking about it. Don't laugh! I've been living in Northern Virginia!"* Norman:
+*"Isn't the whole point of SimCity how you think?"*
+
+It is a real argument about whether making things easy helps or hurts learning. An answer to
+build: [the author's speedrun](../packages/cabinet/microm8/TRANSPARENCY.md#the-authors-run), played
+fast, then again slowly with the reasons.
 
 ---
 
