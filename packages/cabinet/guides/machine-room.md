@@ -29,9 +29,11 @@ Places is a pie menu, and so are the menus on rows and controls. The items are r
 
 - Press, move toward an item, and let go. The direction is what counts, not the distance, so you can move as far as you like to be sure.
 - Or click, then click an item. A press let go without moving leaves the menu up.
-- Let go in the middle to choose nothing. In a menu inside a menu, the middle goes back, and so does the Back item, which is always opposite the way you came in.
+- Let go in the middle to choose nothing. In a menu inside a menu, the middle goes back. With the back slice on in Preferences, so does a Back item opposite the way you came in.
 - Once you know where an item is, you don't have to wait for the menu. Press, flick, and let go: the menu only draws when your hand stops, and a quick flick chooses without it.
-- What an item is shows beside the menu while you point at it.
+- The menu's name is above it. Below it is what the item you point at does, or what the whole menu is for while you point at nothing.
+- Items you can choose are white with round corners. Square grey boxes, like the name and the description, are information to read, not choices.
+- An item that opens another menu ends with a small mark: 🥧 for a pie, ☰ for a list. Preferences can change the marks to arrows or turn them off.
 
 From the keyboard: the arrow keys aim (two together aim between them), Tab steps through every item, Enter chooses, Escape closes. A numeric keypad picks by direction at once: 8 is up, 6 is right, 5 is the middle.
 
@@ -49,7 +51,7 @@ Each row of the outline opens and closes with a click. The emoji at the left end
 
 Pies don't open over a machine's screen: there the mouse buttons are the machine's.
 
-How pies look and behave is under "Machine Room Preferences", in Places: whether they hold the pointer, show their title and descriptions, slide in from the window's edge, and have a back slice in submenus; how long to wait before drawing the menu; and how dark the shadow behind the labels is. The settings are kept in this browser for every page.
+How pies look and behave is under "Machine Room Preferences", in Places: whether they hold the pointer, show their title and descriptions, slide in from the window's edge, and have a back slice in submenus; which marks end items that open another menu; how long to wait before drawing the menu; and how dark the shadow behind the labels is. The settings are kept in this browser for every page.
 
 ## The toolbar
 

@@ -4,7 +4,7 @@
 	 * machine page. They are kept in this browser and shared by every page (pie-prefs.svelte.js);
 	 * a change shows on the next pie opened. Right-click anywhere on the page to try one.
 	 */
-	import { PIE_DEFAULTS, piePrefs, resetPiePrefs, setPieLock, setPiePref } from './pie-prefs.svelte.js';
+	import { PIE_DEFAULTS, PIE_MARKS, piePrefs, resetPiePrefs, setPieLock, setPiePref } from './pie-prefs.svelte.js';
 </script>
 
 <fieldset class="pies">
@@ -24,6 +24,14 @@
 	<label title="In a submenu, a slice opposite the way you came in goes back to the menu before. Releasing in the centre always goes back either way">
 		<input type="checkbox" checked={piePrefs.backSlice} onchange={(e) => setPiePref('backSlice', e.currentTarget.checked)} /> A back slice in submenus
 	</label>
+	<label title="The small mark at the end of a label that opens another menu: a pie for a pie menu, lines for a list">
+		Submenu marks
+		<select value={piePrefs.marks} onchange={(e) => setPiePref('marks', e.currentTarget.value)}>
+			{#each Object.entries(PIE_MARKS) as [key, set] (key)}
+				<option value={key}>{set.name}{'pie' in set ? ` ${set.pie} ${set.menu}` : ''}</option>
+			{/each}
+		</select>
+	</label>
 	<label class="range" title="How long the pointer must stay still before the menu is drawn. Moving at once chooses by direction without waiting for it, which is fastest once you know where items are">
 		Wait before drawing the menu
 		<input type="range" min="0" max="600" step="25" value={piePrefs.delay} oninput={(e) => setPiePref('delay', Number(e.currentTarget.value))} />
@@ -36,7 +44,7 @@
 	</label>
 	<p class="note">
 		Kept in this browser for every page. Right-click anywhere to try a pie.
-		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
+		<button type="button" title={`Put the pie settings back: title and descriptions on, no slide or back slice, emoji marks, ${PIE_DEFAULTS.delay} ms, ${Math.round(PIE_DEFAULTS.shadow * 100)}% shadow, pies holding the pointer`} onclick={resetPiePrefs}>Defaults</button>
 	</p>
 </fieldset>
 

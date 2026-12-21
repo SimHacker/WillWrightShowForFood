@@ -25,7 +25,16 @@ export const PIE_DEFAULTS = Object.freeze({
 	/** Milliseconds the pointer must be still before the menu is drawn; moving at once chooses without it. */
 	delay: 150,
 	/** How dark the shadow behind the labels is, 0 to 1. */
-	shadow: 0.78
+	shadow: 0.78,
+	/** Which marks end a label that opens a submenu: a set from PIE_MARKS. */
+	marks: 'emoji'
+});
+
+/** The sets of marks after labels that open a submenu (a pie, a linear menu) or run a command. */
+export const PIE_MARKS = Object.freeze({
+	emoji: { name: 'Emoji', pie: '🥧', menu: '☰', command: '' },
+	arrows: { name: 'Arrows', pie: '▸', menu: '▾', command: '' },
+	none: { name: 'None' }
 });
 
 /** @returns {Partial<typeof PIE_DEFAULTS>} */
@@ -94,5 +103,6 @@ export const pieProps = () => ({
 	describe: piePrefs.describe,
 	edgeSlide: piePrefs.slide,
 	backSlice: piePrefs.backSlice,
-	shadow: { opacity: piePrefs.shadow }
+	shadow: { opacity: piePrefs.shadow },
+	marks: piePrefs.marks === 'none' ? false : (PIE_MARKS[/** @type {keyof typeof PIE_MARKS} */ (piePrefs.marks)] ?? PIE_MARKS.emoji)
 });
