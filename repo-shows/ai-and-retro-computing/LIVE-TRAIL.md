@@ -26,6 +26,29 @@ for and explained beforehand: what the overlay is, that it embeds their video ra
 it, what goes in their chat and who posts it. The page says whose show it is, links to it, and
 says the overlay is ours.
 
+## Watching from inside the Machine Room
+
+The other way round: the show plays in a panel of the Machine Room, and the Machine Room answers
+the show. A viewer opens a machine page, puts the live stream in the viewer panel (the viewer
+already plays YouTube, `/live/` addresses included), and watches with sound and picture while the
+machine beside it, or the machines it opens, follow what the show is talking about.
+
+The panel listens for load events and acts on them: a stop arrives, and the machine it names
+loads the state it names, in this page or in a new pane, as the viewer chooses (the same Open all
+switch as the overlay). The events come on either of two channels:
+
+- **Our own channel** (the room server's show channel, below): the primary one, fast and ours,
+  with nothing to parse.
+- **The show's YouTube chat**, where the hosts agree: a host posts a Machine Room link in the
+  chat, and it becomes a stop. Our server reads the live chat once, through the YouTube Data API,
+  and passes the stops on over our channel; viewers' pages never poll YouTube themselves (the API
+  is metered per key, so one reader serves everyone). Only messages from the chat's owner and its
+  moderators (the API marks both) become stops, so nobody else can make every viewer's machine
+  load something; other people's links show as links to click, nothing more.
+
+The panel can also show the show's chat itself, beside the stream, in YouTube's own chat embed,
+so a viewer can watch, listen, read the chat and run the machines without leaving the page.
+
 ## What it is for
 
 During a live panel, the hosts show machines: a PDP-7 drawing on its 340, Little Computer People
@@ -92,6 +115,9 @@ then run it.
   the hosts, and nothing more.
 
 ## Open questions
+
+- Whether the hosts want stops posted in their chat, or only on our channel with one pinned link
+  in the chat to the overlay.
 
 - How the host key is issued and kept: per show, set by Don, stored on the server.
 - Whether viewers' suggestions should be visible to other viewers once accepted, with their
