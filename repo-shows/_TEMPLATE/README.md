@@ -1,23 +1,27 @@
-# Repo Show template — plant a new episode directory
-# GLANCE = nav/metadata SSOT · CARD = interface · README renders nav for humans
-# Constitution: ../../process/repo-show-format.md#description-scaffolding
+# Repo Show template
 
-what: |
-  Skeleton for a cardified show-room — SHOW girder + multi-resolution advertisements.
-  Audience TicketPRs copy from audience/ sub-template.
-  Lazy prototype: seed as `<name>.yml` + human README.md; promote to SHOW.yml when ready to run.
+Copy this directory to start a new episode. GLANCE.yml holds the navigation and metadata, CARD.yml
+the interface, and this README the same navigation for people. The format is defined in
+[repo-show-format.md](../../process/repo-show-format.md#description-scaffolding).
 
-read_order:
-  - README.md
-  - "<name>.yml or SHOW.yml"
-  - SHOW.yml
-  - CARD.yml
-  - GLANCE.yml
-  - ROOM.yml
-  - audience/
+Each show is a directory with a SHOW file and advertisements at several levels of detail.
+Audience members' ticket pull requests copy from the [audience/](audience/) template. Start small:
+seed the show as `<name>.yml` with a README for people, and promote it to SHOW.yml when it's
+ready to run.
 
-see_also:
-  - { path: audience/, why: "Per-character TicketPR template" }
-  - { path: ../will-wright-premiere/, why: "Flagship worked example" }
-  - { path: ../../process/repo-show-format.md, why: "Canonical format" }
-  - { path: ../../skills/repo-show/, why: "Orchestrator skill" }
+## Read in this order
+
+1. README.md
+2. `<name>.yml`, or SHOW.yml once it exists
+3. SHOW.yml
+4. CARD.yml
+5. GLANCE.yml
+6. ROOM.yml
+7. [audience/](audience/)
+
+## See also
+
+- [audience/](audience/): the template for each audience member's ticket pull request
+- [will-wright-premiere/](../will-wright-premiere/): the flagship worked example
+- [repo-show-format.md](../../process/repo-show-format.md): the format itself
+- [skills/repo-show/](../../skills/repo-show/): the skill that runs a show
