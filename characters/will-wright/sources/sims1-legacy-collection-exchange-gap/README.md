@@ -1,39 +1,54 @@
-# Sims 1 Legacy Collection — Exchange gap & community sharing (research)
-# Don research dump 2026-07-07 — verify dates/claims before on-air; not legal advice.
+# The Sims 1 Legacy Collection and the missing Exchange
 
-meta:
-  id: sims1-legacy-collection-exchange-gap
-  purpose: |
-    Document why EA's Jan 2025 Legacy Collection re-release omits the Exchange — and where the
-    fan economy moved. Feeds Soul City / SoulAngel Exchange revival design.
-  legacy_collection_release: "2025-01-31"
-  see_also:
-    - ../2004-01-12-sims-exchange/
-    - ../../../../catalogs/sims1-community-landscape.yml
-    - ../../../../catalogs/soul-city/sims1-soul-bridge.yml
+Research notes by Don Hopkins, July 2026. Dates and claims should be checked before they're
+used on air. This is not legal advice.
 
-files:
-  exchange_history: exchange-history-and-ui.yml
-  steam_release: legacy-collection-steam-changes.yml
-  riperiperi_renderer: riperiperi-legacy-collection-technical-overview.md  # Vulkan/DPI reverse — FreeSO author gist
-  community_today: community-sharing-today.yml
-  simfileshare_official: simfileshare-official.yml
-  reddit_community: reddit-legacy-edition-community.yml
-  ea_era: ea-ownership-representation-creators.yml
-  gap_analysis: gap-analysis-steam-complete.yml
+EA re-released The Sims on Steam as the Legacy Collection on 31 January 2025, without the
+Exchange, the website where players shared their Sims, houses and family album stories. These
+notes record what was left out, where the players' sharing moved instead, and what Soul City
+would need to do to bring the Exchange back.
 
-revival_thesis: |
-  The Sims 1 on Steam ships **without** the storytelling + UCC pipeline that made the game a medium.
-  Community survives via SimFileShare, ModTheSims, Discord — manual, browser-based, fragile.
-  **Soul City browser ecosystem** replaces zip + file manager + the dead Share button: local
-  save read/write with consent, catalog server for discover/install/publish, virus scan, GUID tools,
-  graveyard manager — offline-capable, at least as convenient as the old UCP Internet button.
-  Spec: ../../../../catalogs/soul-city/browser-ecosystem.yml
-  Git lane: ../../../../catalogs/soul-city/github-distribution-model.yml
+## What's here
 
-show_beats:
-  - "Will on Exchange as the durable innovation (HN: creators won)"
-  - "Walk through original UCP Internet button + Generate Web Pages hook — then what's missing on Steam"
-  - "Heather/Steve + SimFileShare workflow — what a tray-app / Soul City hub fixes"
-  - "Creator solidarity post-buyout — why revival must be attribution-first, non-extractive"
-  - "Identity pronoun surfing — how players narrate Sims stories (ties Dev Diaries beat)"
+| File | What it covers |
+|---|---|
+| [exchange-history-and-ui.yml](exchange-history-and-ui.yml) | The original Exchange: its user interface, how data flowed, and when it was shut down |
+| [legacy-collection-steam-changes.yml](legacy-collection-steam-changes.yml) | What changed in the January 2025 Steam re-release |
+| [riperiperi-legacy-collection-technical-overview.md](riperiperi-legacy-collection-technical-overview.md) | The Legacy Collection's new Vulkan renderer and DPI handling, from the FreeSO author's notes |
+| [community-sharing-today.yml](community-sharing-today.yml) | How players share now: SimFileShare, fan hubs, and where the workflow breaks |
+| [simfileshare-official.yml](simfileshare-official.yml) | SimFileShare's own documentation, FAQ and Q&A |
+| [reddit-legacy-edition-community.yml](reddit-legacy-edition-community.yml) | What players said about the Legacy edition on r/thesims1 |
+| [ea-ownership-representation-creators.yml](ea-ownership-representation-creators.yml) | EA's sale, representation in The Sims, and the creators who left EA's creator program |
+| [gap-analysis-steam-complete.yml](gap-analysis-steam-complete.yml) | What the Steam release lacks compared with the original Exchange, and a plan to fill each gap |
+
+## The argument
+
+The Sims 1 on Steam ships without the storytelling and sharing that made the game a medium:
+the Exchange, and the family album's links to it. Players still share, through SimFileShare,
+Mod The Sims and Discord, but by hand: download a zip, unpack it, find the right folder.
+
+Soul City's browser tools are meant to replace that, and the dead Share button with it:
+- read and write local saves, with the player's consent
+- a catalog server to discover, install and publish
+- virus scanning, tools for object GUIDs, and a manager for the graveyard of dead Sims
+- working offline, and at least as convenient as the original game's Internet button
+
+Specifications: [Soul City's browser ecosystem](../../../../catalogs/soul-city/browser-ecosystem.md)
+and [publishing through git and GitHub](../../../../catalogs/soul-city/github-distribution-model.md).
+
+## For the show
+
+- Will on the Exchange as the innovation that lasted: on Hacker News, the creators won.
+- A walk through the original Internet button and its "Generate Web Pages" feature, then what
+  is missing on Steam.
+- Heather and Steve's SimFileShare workflow, and what a tray app or the Soul City hub would fix.
+- Creators after EA's sale: why a revival has to credit creators first and take nothing from
+  them.
+- Identity and pronouns in how players narrate their Sims' stories (ties to the Dev Diaries
+  beat).
+
+## See also
+
+- [The Sims Exchange, 2004](../2004-01-12-sims-exchange/)
+- [The Sims 1 community landscape](../../../../catalogs/sims1-community-landscape.md)
+- [The Sims 1 Soul Bridge](../../../../catalogs/soul-city/sims1-soul-bridge.md)
