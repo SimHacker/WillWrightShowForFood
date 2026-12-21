@@ -55,22 +55,26 @@ that machine in the state shown and the recording at that moment.
 
 1. This folder, the plan, and the design. Ask the hosts for their feedback, with
    [PROPOSAL.md](PROPOSAL.md), and explain the overlay, before it runs alongside their show.
-2. Snapshots that can be shared by link: a snapshot uploaded to our snapshot store gets an
+2. The show's cartridge and its base snapshot, published and announced a week before (the show,
+   as a class: [LIVE-TRAIL.md](LIVE-TRAIL.md#the-show-as-a-class)). Hosts' snapshots published
+   during the show with a host key, loaded by consenting viewers from the show channel; viewers
+   publishing their own waits for sign-in (step 10).
+3. Snapshots that can be shared by link: a snapshot uploaded to our snapshot store gets an
    address any visitor can open, not only the browser that saved it.
-3. The overlay page, from [trail.yml](trail.yml): their video in YouTube's player, the event
+4. The overlay page, from [trail.yml](trail.yml): their video in YouTube's player, the event
    stream timed to it, and the emulator beside it, opening each stop (or all of them) as the
    video reaches it. This works on a recording first, so it can be built and tried before any
    broadcast.
-4. Live: the hosts' console, the broadcast channel in the room server, and following along.
-5. The public documents, one at a time, each reviewed by Don.
-6. Tours, starting with the PDP-7 roof.
-7. The rigs.
-8. Lockstep: every viewer's emulator started from the same snapshot and fed the host's inputs,
+5. Live: the hosts' console, the broadcast channel in the room server, and following along.
+6. The public documents, one at a time, each reviewed by Don.
+7. Tours, starting with the PDP-7 roof.
+8. The rigs.
+9. Lockstep: every viewer's emulator started from the same snapshot and fed the host's inputs,
    once each machine's clock is shown to be deterministic. Passing the machine around the
    audience, a turn each, and snapshot volleyball:
    [PLAYING-TOGETHER.md](../../packages/cabinet/PLAYING-TOGETHER.md).
-9. Sign-in, and sharing snapshots and floppies with their metadata, guides, documentation,
+10. Sign-in, and sharing snapshots and floppies with their metadata, guides, documentation,
    history and Screen Angels: Machine Room cartridges
    ([CARTRIDGES.md](../../packages/cabinet/CARTRIDGES.md)).
-10. A cartridge maker in the manner of HyperLook: build a cartridge by showing the machine what to
+11. A cartridge maker in the manner of HyperLook: build a cartridge by showing the machine what to
     do (programming by demonstration).

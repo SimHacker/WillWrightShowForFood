@@ -3,6 +3,35 @@
 Status: design. Builds on the Machine Room's snapshots, its catalog, and the room server
 (`apps/rooms`), which today only introduces browsers to one another for multi-player machines.
 
+## The show, as a class
+
+1. **A week before.** The show's own cartridge is published with a base snapshot: the machine,
+   the software, and the state the show starts from. It is announced with the show, so anyone can
+   open it, play with it and come with questions.
+2. **Show and tell.** During the show, a panelist starts from that base snapshot, sets something
+   up in their emulator while everyone watches, and explains it.
+3. **Hand it out.** The panelist publishes a snapshot of their machine as it is now. It goes to
+   our snapshot store, and its link goes out on the show's channel and in the chat. Every viewer
+   who has said yes loads it at once into the machine they are running; a link opened from the
+   chat starts a new one in that state. The whole class has the same machine in front of them.
+4. **Questions and answers**, about the machine everyone now has.
+5. **Play.** Viewers try things on their own copies, and make something of their own.
+6. **Everyone's show and tell.** A viewer publishes their own snapshot and shows it; the hosts
+   can put it on the trail for everyone. Anyone can run a show of their own the same way.
+
+**Trusted links, loaded only with consent.** A running machine loads a snapshot by itself only
+when the viewer has turned that on, only from the show's channel, and only from the hosts (and,
+later, people the hosts have granted it to). Links anyone else posts are links to click.
+Loading one replaces what the viewer was doing, so the page keeps their current state as a
+snapshot of their own first, to go back to.
+
+**What is needed for it, and when.** The first show needs only the hosts to publish: the show's
+cartridge in the catalog (which already holds snapshots fetched by hash), an upload to the
+snapshot store with a host key, snapshot links any browser can open, the show channel in the room
+server, and the consent switch. Viewers publishing their own snapshots needs sign-in and
+storage ([../../server/ACCOUNTS-AND-LIBRARY.md](../../server/ACCOUNTS-AND-LIBRARY.md)), and
+comes after.
+
 ## The overlay
 
 A page on our site plays the other show's video in YouTube's own player (its embed and player
