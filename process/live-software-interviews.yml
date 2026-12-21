@@ -16,10 +16,10 @@ episode:
   machines: "one or more running machines, one shared state"
   control: { pdp7: pen_per_person, its: terminal_per_person, sparc: display_per_person }
   room: ../packages/cabinet/VIRTUAL-NETWORK.md
-  record: "video + input log + snapshots in git; deterministic, so any moment can be resumed and taken over"
+  record: "video + input log + snapshots in git; resume and take over at any snapshot, or any moment on a deterministic machine"
   audience: [../packages/cabinet/SIMCITYNET.md, ../apps/stream-gateway/README.md]
 
-guests:  # state 2026-12-15
+guests:  # state 2026-12-21
   - who: [heinz-lemke, david-rosenthal]
     software: PIXIE (1969), SYMELEC 1972 listing
     machine: pdp7
@@ -50,7 +50,24 @@ guests:  # state 2026-12-15
     software: Multi Player SimCity for X11 (SimCityNet, 1993)
     machine: sparc
     runs: true  # two players over WebRTC; room server and TURN relay live on hyperties.org
-    missing: [lockstep_micropolis]
+    missing: [test_between_two_computers, lockstep_micropolis]
+  - who: [alan-kay, dan-ingalls, craig-latta]
+    software: Smalltalk on SqueakJS (Vanessa Freudenberg)
+    machine: squeakjs  # a cartridge with its own engine; the Squeak image is the snapshot
+    runs: elsewhere    # squeak.js.org; not in the Machine Room
+    missing: [cartridge, image_as_snapshot, guests_choose_images]
+  - who: [jens-monig, brian-harvey]
+    software: Snap!
+    machine: snap      # a cartridge with its own engine, and blocks that drive the other machines
+    runs: elsewhere    # snap.berkeley.edu; not in the Machine Room
+    missing: [cartridge, pdp7_block_library]
+
+time_zones:  # live-software-interviews.md, Across time zones
+  default: solo or one-on-one; group sittings only when guests choose  # guest-participation-ladder.md
+  machine_waits: "the room keeps a current snapshot; the next person carries on or branches, days apart"
+  sitting: "an hour, on a machine everyone has already used; a second sitting for far zones starts from the last snapshot"
+  invitation: "guest marks hours in local time; page finds the overlap; calendar file; one link before, during, after"
+  first_version: [snapshot_links_any_browser, room_current_snapshot, pass_the_controls, ordinary_video_call_beside]
 
 shared_work:  # in order
   - webrtc_audio_video     # not built
@@ -59,4 +76,4 @@ shared_work:  # in order
   - replayable_recording
   - audience_outside_room
 
-order_proposed: [heinz-pixie, will-simcitynet, woods-and-adams, news-reunion-and-nemacs]
+order_proposed: [heinz-pixie, will-simcitynet, woods-and-adams, news-reunion-and-nemacs, snap-and-smalltalk]

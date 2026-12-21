@@ -85,7 +85,10 @@ emulator.
    milestones 1 to 4): snapshots, floppies, disk images and cartridges people can make, keep and
    share.
 2. Snapshots made and shared in a few clicks, with what they are and where they came from.
-3. Pass it on and snapshot volleyball, by snapshots, in rooms, with the token and its rules.
+3. Pass it on and snapshot volleyball, by snapshots, in rooms, with the token and its rules. A room
+   keeps its current snapshot, so turns can be days and time zones apart, as the
+   [interviews over running software](../../process/live-software-interviews.md#across-time-zones)
+   need.
 4. Game events in cartridges, read the way Screen Angels read the screen.
 5. Lockstep, machine by machine, as each is shown to be deterministic.
 6. All at once, with remote controllers on the machine's own ports.
