@@ -129,7 +129,8 @@ few metadata fields connect them. The cabinet's package is called a cartridge.
   archives.
 
 **Running beside the PDP-7:** the Apple ][, through microM8 compiled to WebAssembly
-([APPLE2.md](APPLE2.md)).
+([APPLE2.md](APPLE2.md)). Planned for it: a font shop, to play text adventures in any typeface
+([FONT-SHOP.md](FONT-SHOP.md)).
 
 **Planned machines,** each in TypeScript on the PDP-7's framework: a KA10 running ITS
 ([PDP10.md](PDP10.md)), a PDP-11 (the GT40 and the Knight TV), a PDP-8, a PDP-1, and Knuth's MIX. They're listed with their sources [below](#next).
