@@ -40,7 +40,7 @@ The full argument, written for Reed: [Files, souls and machines](https://github.
 
 | Page | What's there |
 |------|--------------|
-| [Crazy Idea Jam: data portability](../../process/crazy-idea-jam.md#the-crown-jewel) | Short reactions from show guests to the idea |
+| [Crazy Idea Jam: data portability](../../process/crazy-idea-jam.md#the-crown-jewel) | The list of related ideas this one leads, including endosymbiosis and Player-in-the-Middle |
 | [Character endosymbiosis](../../process/character-endosymbiosis.md) | How a character keeps parts of itself from each game, named after Lynn Margulis's theory of how cells absorbed other organisms |
 | [Repo Shows](../../repo-shows/README.md) | Show ideas built on bridges between particular games |
 | [The 1996 transcript](../../characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md) | Will stating the goal, in his own words |
