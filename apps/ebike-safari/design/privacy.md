@@ -150,6 +150,23 @@ went into, withdrawal recomputes the aggregate without them, and the published b
 that removing one rider changes little — which is the same property that makes them safe to publish in
 the first place.
 
+## Order of work
+
+Don, 21 December 2026. Hiding where a ride starts is hard to do well, for the reasons above, so it
+isn't first, and nothing should claim to do it until it has been attacked with the published methods.
+
+1. **A ride editor.** Clean up (GPS spikes, forgotten stops, a ride split in two or two joined),
+   redact (cut a stretch, an end or a place) and annotate (notes, names, pictures along the track).
+   The original stays untouched; an edit is a list of steps applied to it, and a published ride is
+   built from the result. So nothing cut survives in its distance, times, series or thumbnails.
+2. **Who can see it**: private, a password, anyone with the link, or public, per ride. The server
+   decides before it sends anything. Rides that aren't public live in the rider's own storage
+   ([ACCOUNTS-AND-LIBRARY.md](../../../server/ACCOUNTS-AND-LIBRARY.md)), never in a public repo.
+3. **Filters**: by date, place, length, tag and who can see it, to choose what to share as a set.
+4. **Private regions**, as declared above, proposing cuts in the editor for the rider to check.
+   Tested across a whole set of rides, since one clipped ride can look safe when fifty together
+   point at the door.
+
 ## Flags are not stalking
 
 A live fake-wait flag ([`wait-points.md`](wait-points.md)) is a game tap.
