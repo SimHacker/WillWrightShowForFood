@@ -71,6 +71,7 @@ events:
 | `type340-pen` | `at x y down`, `aperture n`, `color #rrggbb` (the page's, until the 340 has color, [ROADMAP row 22](ROADMAP.md)) | `LightPen`, `session.ts` `pen` |
 | `ksr33` | `key code`, `text` | `session.ts` `tty` |
 | `pdp7-switches`, `ka10-switches` | `set word` | `session.ts` `sw` |
+| `page-state` | `set id json`: a piece of the page around the machine, whole ([below](#the-page-in-a-recording)) | `session.ts` `page`, `page-state.svelte.js` |
 | `pdp7-core` | `poke addr word...`, `go pc` (bound to the machine) | `session.ts` `poke`, `go` |
 | `sun-type5` | `down code`, `up code`, `text` | `sunkbd.ts` |
 | `sun-mouse` | `move dx dy`, `button n down` | `sunkbd.ts` |
@@ -129,6 +130,24 @@ interface Adaptor<Event> {
 The screen angel works in the gaps the same way, at the page: it watches the screens and feeds
 the devices' streams, typing what the person means, waiting out the dialog, offering the moves
 that work now, and playing programs.
+
+## The page in a recording
+
+A recording of the PDP-7 page keeps the page as well as the machine: which nodes are open and how
+tall, what is out of Places, the outline's order, the toolbar, the music (style, tempo, tracks, on or
+off), the memory view, the speed, the screen's size and the tool. Each piece registers with
+[`page-state.svelte.js`](../../apps/ties/src/lib/page-state.svelte.js) under an id. The whole page is
+in the recording at cycle 0, and each piece again when it changes, as `page id json`.
+
+Page events never reach the machine, so a replay computes the same with them or without. A player
+with no handler for them skips them. A replay shows the recorded page and saves none of it; at the
+end each piece goes back to what the viewer had, or to what the viewer changed it to meanwhile.
+**Replay page changes**, in the Play row, turns that off: the machine plays and the page is left
+alone. Turned off or on during a replay, it takes effect at once.
+
+Volume and mute are not recorded: how loud it is is the listener's. Scrolling, the 3D views' camera
+and which menu is open are not recorded yet. Only the PDP-7 page records today; the other machines'
+nodes and music register already, and need a recorder.
 
 ## Programs: the same words, with control
 

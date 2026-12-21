@@ -12,6 +12,10 @@ import { sinkOf, streamScript, type Arg, type Bindings, type Stream, type Stream
  *   pen  x y down aperture      light pen, 340 grid; down 1 or 0
  *   tty  code...                teletype keys, 7-bit; the KSR-33 adds the eighth bit
  *   poke addr word...           a deposit from outside the machine (Monitor.poke)
+ *   go   pc                     a restart from a halt
+ *   page id json                a piece of the page around the machine, whole: all of it at
+ *                               cycle 0, then each piece when it changes. It never reaches the
+ *                               machine, so a replay runs the same with it or without.
  * A replayer applies the kinds it has handlers for and skips the rest, so
  * a session with new kinds (Tiny Titan messages, say) still plays on an
  * older page.
@@ -39,7 +43,11 @@ const KINDS: Record<string, [device: string, dialect: string, kind: string]> = {
 	tty: ["tty", "ksr33", "key"],
 	poke: ["core", "pdp7-core", "poke"],
 	go: ["core", "pdp7-core", "go"],
+	page: ["page", "page-state", "set"],
 };
+
+/** Kinds whose first argument says which of several things they set. */
+const KEYED = new Set(["poke", "page"]);
 
 /** A kind with no dialect yet is a device of its own name, with one kind of its own name. */
 const asStream = (kind: string): [string, string, string] => KINDS[kind] ?? [kind, kind, kind];
@@ -90,11 +98,11 @@ export class SessionRecorder {
 		this.session = { version: 2, program, switches, events: [], cycles: 0 };
 	}
 
-	/** Two events of one kind at one cycle: only the later one ever reached the machine. */
+	/** Two events of one kind, for one thing, at one cycle: only the later one ever reached the machine. */
 	record(now: number, kind: string, ...args: (number | string)[]): void {
 		const at = now - this.start;
 		const last = this.session.events.at(-1);
-		if (last && last[0] === at && last[1] === kind) this.session.events[this.session.events.length - 1] = [at, kind, ...args];
+		if (last && last[0] === at && last[1] === kind && (!KEYED.has(kind) || last[2] === args[0])) this.session.events[this.session.events.length - 1] = [at, kind, ...args];
 		else this.session.events.push([at, kind, ...args]);
 	}
 

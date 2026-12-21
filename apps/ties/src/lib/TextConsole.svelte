@@ -18,6 +18,10 @@
 	 * (`tools`); its own settings (`settings` false); the height, when its own grip sizes other
 	 * views too (`height`, `grip` false), and `extra` when the page grows it to fit the window;
 	 * the type size (`font`, in rem). `look` is paper or glass.
+	 *
+	 * Its settings are a property sheet: out of sight until asked for on the terminal's pie (the ⌨️
+	 * at the start of its bar, or the menu of the outline node it is in, which takes `menu()`), then
+	 * an outline node under the terminal that folds, and that its ✕ dismisses.
 	 */
 	import { onMount, tick, untrack } from 'svelte';
 	import { asset } from '$app/paths';
@@ -25,6 +29,10 @@
 	import { createBeeper } from './beeper.js';
 	import { TtyVoice } from './tty-voice.svelte.js';
 	import { Cast } from './cast.svelte.js';
+	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import { fromList } from '@micropolis/pie';
+	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
+	import Outline from './Outline.svelte';
 
 	/**
 	 * @type {{
@@ -483,6 +491,52 @@
 	}
 	const tabsText = () => (tty.paper.tabs === false ? '' : String(tty.paper.tabs));
 
+	/** The settings' sheet is on the page, and unfolded. */
+	let sheet = $state(false);
+	let sheetOpen = $state(true);
+	/** @type {HTMLElement | undefined} */
+	let sheetEl = $state();
+	/** @type {HTMLButtonElement | undefined} */
+	let handleEl = $state();
+	async function openSheet() {
+		sheet = sheetOpen = true;
+		await tick();
+		sheetEl?.scrollIntoView({ block: 'nearest' });
+		sheetEl?.querySelector('input')?.focus({ preventScroll: true });
+	}
+	function dismissSheet() {
+		sheet = false;
+		handleEl?.focus({ preventScroll: true });
+	}
+
+	/** What the terminal offers, for its pie and for the frame it is in. @returns {import('./Outline.svelte').FrameItem[]} */
+	export function menu() {
+		return [
+			{ label: 'Copy', about: 'Copy the selection, or the whole paper', run: copy },
+			...(!monitor && settings ? [{ label: 'Settings…', about: 'How this terminal takes keys and prints: a sheet under it', run: openSheet }] : []),
+			{ label: 'Clear', about: 'A clean sheet of paper', run: clear },
+			editing ? { label: 'Done editing', about: 'The edited text becomes the paper', run: keepEdits } : { label: 'Edit', about: 'Edit the paper by hand', run: edit }
+		];
+	}
+	/** @type {{ x: number, y: number, pressed: boolean, lock: boolean, items: import('./Outline.svelte').FrameItem[] } | null} */
+	let pieAt = $state.raw(null);
+	const terminalPie = $derived(pieAt && fromList(pieAt.items.map((f, i) => ({ label: f.label, about: f.about, action: `${i}` })), { label, labels: { radius: 64 } }));
+	/** @param {PointerEvent | KeyboardEvent} e */
+	function openPie(e) {
+		const press = e.type === 'pointerdown';
+		if (!press && /** @type {KeyboardEvent} */ (e).key !== 'Enter' && /** @type {KeyboardEvent} */ (e).key !== ' ') return;
+		e.preventDefault();
+		e.stopPropagation();
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		pieAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: press, lock: press && lockFor(/** @type {PointerEvent} */ (e)), items: menu() };
+	}
+	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	function pieChose(_id, item) {
+		const f = pieAt?.items[Number(item?.action)];
+		pieAt = null;
+		f?.run?.();
+	}
+
 	/** @type {{ y: number, from: number } | null} */
 	let sizing = $state(null);
 	/** @param {number | null} to */
@@ -530,6 +584,7 @@
 
 <div class={['console', `look-${look}`, { bell }]}>
 	<div class="bar">
+		<button type="button" class="handle" bind:this={handleEl} aria-haspopup="menu" aria-label="{label}: its menu" title="🥧 {label}: press for its menu, flick toward an item and let go, or click and pick" onpointerdown={openPie} onkeydown={openPie}>⌨️</button>
 		<span class="kind">{kind}</span>
 		<button type="button" onclick={copy} title="Copy the selection, or the whole paper">Copy</button>
 		<button type="button" onclick={clear}>Clear</button>
@@ -610,21 +665,42 @@
 		</div>
 	{/if}
 
-	{#if !monitor && settings}
-		<details class="settings">
-			<summary>Settings</summary>
-			<p class="row">
-				<label><input type="radio" name="mode-{label}" value="cooked" checked={!raw} onchange={() => setDisc({ mode: 'cooked' })} /> Line at a time</label>
-				<label><input type="radio" name="mode-{label}" value="raw" checked={raw} onchange={() => setDisc({ mode: 'raw' })} /> Each key</label>
-				<label title="Print what you type, for a machine that does not echo"><input type="checkbox" checked={disc.echo} onchange={(e) => setDisc({ echo: e.currentTarget.checked })} /> Echo</label>
-				<label><input type="checkbox" checked={disc.upcase} onchange={(e) => setDisc({ upcase: e.currentTarget.checked })} /> Upper case</label>
-				<label title="Blank for none, a number for every N columns, or the columns">Tab stops <input class="tabs" value={tabsText()} onchange={(e) => setTabs(e.currentTarget.value)} /></label>
-			</p>
-		</details>
+	{#if sheet}
+		<div class="sheet" bind:this={sheetEl}>
+			<Outline id="tty-settings-{voiceKey || label}" icon="🎚️" title="{label}: settings" hint="How this terminal takes keys and prints" resize={false} bind:open={sheetOpen} ondismiss={dismissSheet}>
+				<p class="row">
+					<label><input type="radio" name="mode-{label}" value="cooked" checked={!raw} onchange={() => setDisc({ mode: 'cooked' })} /> Line at a time</label>
+					<label><input type="radio" name="mode-{label}" value="raw" checked={raw} onchange={() => setDisc({ mode: 'raw' })} /> Each key</label>
+					<label title="Print what you type, for a machine that does not echo"><input type="checkbox" checked={disc.echo} onchange={(e) => setDisc({ echo: e.currentTarget.checked })} /> Echo</label>
+					<label><input type="checkbox" checked={disc.upcase} onchange={(e) => setDisc({ upcase: e.currentTarget.checked })} /> Upper case</label>
+					<label title="Blank for none, a number for every N columns, or the columns">Tab stops <input class="tabs" value={tabsText()} onchange={(e) => setTabs(e.currentTarget.value)} /></label>
+				</p>
+			</Outline>
+		</div>
 	{/if}
 </div>
 
+{#if pieAt && terminalPie}
+	<PieMenu {...pieProps()} pie={terminalPie} at={pieAt} pressed={pieAt.pressed} lock={pieAt.lock} policy={{ showDelay: piePrefs.delay }} onchoose={pieChose} oncancel={() => (pieAt = null)} />
+{/if}
+
 <style>
+	.handle {
+		font-size: 1.2rem;
+		line-height: 1;
+		min-width: 1.9rem;
+		min-height: 1.9rem;
+		padding: 0.1rem;
+		border: none;
+		border-radius: 0.4rem;
+		background: none;
+		cursor: context-menu;
+		touch-action: none;
+	}
+	.handle:hover,
+	.handle:focus-visible {
+		background: color-mix(in srgb, currentColor 12%, transparent);
+	}
 	.console {
 		display: flex;
 		flex-direction: column;

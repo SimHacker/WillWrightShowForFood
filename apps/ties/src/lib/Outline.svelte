@@ -1,4 +1,5 @@
 <script>
+	import { pagePart } from './page-state.svelte.js';
 	import { getAllContexts, getContext, setContext, untrack } from 'svelte';
 	import { openNodeWindow } from './node-window.js';
 	import { reveal } from './outline-reveal.svelte.js';
@@ -37,9 +38,11 @@
 	 * look at a panel without opening it, as well as to work it. `ordered`: the submenu's items
 	 * are a scale (speeds, sizes) and go clockwise from the top like a dial, one slice each.
 	 * `wrap`: a readout that is text to read, drawn below the pie as its note.
+	 * `ondismiss`: this node was opened for the moment (a property sheet); its ✕, and left on its
+	 * pie, take it away again.
 	 */
-	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
-	let { icon = '🥧', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, ondismiss?: () => void, children: Snippet }} */
+	let { icon = '🥧', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, ondismiss, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
@@ -77,6 +80,17 @@
 			/* Storage full or forbidden: the outline forgets. */
 		}
 	}
+
+	$effect(() =>
+		pagePart(
+			`outline:${id}`,
+			() => ({ open: !!open, height }),
+			(v) => {
+				open = !!v.open;
+				height = typeof v.height === 'number' ? v.height : null;
+			}
+		)
+	);
 
 	// Opened from outside: on the way to a control's home (outline-reveal.svelte.js).
 	$effect(() => {
@@ -129,7 +143,7 @@
 					published.length ? { label: `${title}…`, about: `What ${title} shows and offers`, submenu: framePie(published, title, '') } : undefined,
 					move ? { label: 'Move down', about: `Move ${title} down the outline`, action: 'down' } : undefined,
 					{ label: 'Places…', about: "Everything on this page, out or put away", submenu: placesMenu(shelf) },
-					canPutAway ? { label: 'Put away', about: `Put ${title} away; Places brings it back`, action: 'away' } : undefined,
+					ondismiss ? { label: 'Dismiss', about: `Take ${title} away`, action: 'dismiss' } : canPutAway ? { label: 'Put away', about: `Put ${title} away; Places brings it back`, action: 'away' } : undefined,
 					undefined
 				]);
 	}
@@ -148,6 +162,7 @@
 		else if (a === 'pin') pin?.bar.toggle(pin.id);
 		else if (a === 'tab') popOut();
 		else if (a === 'away') shelf?.putAway(id);
+		else if (a === 'dismiss') ondismiss?.();
 	}
 
 	/** A right press on the row, not on one of its controls: the row's pie. Shift leaves the browser's own menu. @param {MouseEvent} e */
@@ -345,7 +360,9 @@
 				onclick={popOut}>⧉</button
 			>
 		{/if}
-		{#if canPutAway}
+		{#if ondismiss}
+			<button type="button" class="pin away" aria-label={`Dismiss ${title}`} title={`Dismiss ${title}`} onclick={ondismiss}>✕</button>
+		{:else if canPutAway}
 			<button type="button" class="pin away" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (🥧, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
 		{/if}
 		{#if actions}<span class="actions">{@render actions()}</span>{/if}

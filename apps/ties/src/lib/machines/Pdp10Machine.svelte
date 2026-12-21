@@ -1025,6 +1025,7 @@
 {#snippet consoleNode()}
 	<Outline
 		id="pdp10-console"
+		menu={() => term?.menu() ?? []}
 		move={moveNode}
 		title="Console"
 		hint="The console: paper, a glass screen or a display, how fast it prints, speaking, the bell"
@@ -1067,8 +1068,8 @@
 	</Outline>
 {/snippet}
 
-{#snippet danceNode()}
-	<DancePanel id="pdp10" move={moveNode} dance={pdp10.dance} twist {jiggle} {seed} speech="tty-speak" />
+{#snippet danceNode(away = false)}
+	<DancePanel {away} id="pdp10" move={moveNode} dance={pdp10.dance} twist {jiggle} {seed} speech="tty-speak" />
 {/snippet}
 
 {#snippet disksNode()}
@@ -1159,8 +1160,8 @@
 	</Outline>
 {/snippet}
 
-{#snippet aboutNode()}
-	<AboutPanel {bar} machine="pdp10" move={moveNode} />
+{#snippet aboutNode(away = false)}
+	<AboutPanel {away} {bar} machine="pdp10" move={moveNode} />
 {/snippet}
 
 <svelte:window onkeydown={onwindowkey} onpointermove={drawing.move} onpointerup={drawing.up} onpointercancel={drawing.up} />
@@ -1287,6 +1288,8 @@
 	</MachineToolbar>
 	<PlacesPie button={false} side={true} {shelf} />
 	<div class="outline" aria-label="The PDP-10's outline">
+		{#if shelf.has('pdp10-dance') && !shelf.out('pdp10-dance')}{@render danceNode(true)}{/if}
+		{#if shelf.has('pdp10-about') && !shelf.out('pdp10-about')}{@render aboutNode(true)}{/if}
 		{#each order.filter((k) => shelf.out(k)) as key (key)}
 			{#if key === 'pdp10-viewer'}<WebPanel id="pdp10-viewer" move={moveNode} />
 			{:else if key === 'pdp10-programs'}{@render programsNode()}
@@ -1564,6 +1567,8 @@
 	}
 	.views {
 		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
 	}
 	.views .on,
 	.on {

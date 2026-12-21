@@ -38,7 +38,7 @@
 	 * play: the app's own controls (AppleApp: starts, moves, characters), first and open.
 	 * appDisks: the app's disks by what they are for. disks: the drives' controls from the screen
 	 * (MicroM8): pick a drive, put in a disk or a file, save one.
-	 * @type {{ labelOf?: (file: string) => string, angel?: import('svelte').Snippet, play?: import('svelte').Snippet, playTitle?: string, appDisks?: import('svelte').Snippet, disks?: import('svelte').Snippet }}
+	 * @type {{ labelOf?: (file: string) => string, angel?: import('svelte').Snippet<[boolean]>, play?: import('svelte').Snippet, playTitle?: string, appDisks?: import('svelte').Snippet, disks?: import('svelte').Snippet }}
 	 */
 	let { labelOf = (file) => file.slice(file.lastIndexOf('/') + 1), angel, play, playTitle = 'Play', appDisks, disks } = $props();
 
@@ -175,6 +175,10 @@
 	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	$effect(() => bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['apple-prefs']));
 
+	/** The angel's node, open or closed; undefined until it has been on the page. @type {boolean | undefined} */
+	let angelOpen = $state();
+	/** Pinned, the angel's switches keep it watching with its node closed or put away. */
+	const angelBehind = $derived(!!angel && (bar.has('angel-on') || bar.has('angel-hush')) && (!shelf.out('apple-angel') || angelOpen === false));
 	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-pies': piesNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
@@ -342,8 +346,8 @@
 
 {#snippet angelNode()}
 	{#if angel}
-		<Outline id="apple-angel" move={moveNode} title="Screen angel: what the game wants" hint="The screen angel watches the screen, says what the game is asking for, and does the moves for you" opened>
-			{@render angel()}
+		<Outline id="apple-angel" move={moveNode} title="Screen angel: what the game wants" hint="The screen angel watches the screen, says what the game is asking for, and does the moves for you" opened bind:open={angelOpen}>
+			{@render angel(false)}
 		</Outline>
 	{/if}
 {/snippet}
@@ -390,9 +394,10 @@
 	</Outline>
 {/snippet}
 
-{#snippet danceNode()}
+{#snippet danceNode(away = false)}
 	{#if apple.dance}
 		<DancePanel
+			{away}
 			id="apple"
 			move={moveNode}
 			dance={apple.dance}
@@ -473,8 +478,8 @@
 	</Outline>
 {/snippet}
 
-{#snippet aboutNode()}
-	<AboutPanel {bar} machine="apple" move={moveNode} />
+{#snippet aboutNode(away = false)}
+	<AboutPanel {away} {bar} machine="apple" move={moveNode} />
 {/snippet}
 
 {#snippet piesNode()}
@@ -524,6 +529,9 @@
 
 <PlacesPie button={false} side={true} {shelf} />
 <section class="panels" aria-label="The Apple's outline">
+	{#if shelf.has('apple-dance') && !shelf.out('apple-dance')}{@render danceNode(true)}{/if}
+	{#if shelf.has('apple-about') && !shelf.out('apple-about')}{@render aboutNode(true)}{/if}
+	{#if angelBehind}{@render angel?.(true)}{/if}
 	{#each order.filter((k) => shelf.out(k)) as key (key)}
 		{@render NODES[key]?.()}
 	{/each}

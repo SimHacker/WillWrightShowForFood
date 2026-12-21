@@ -79,6 +79,7 @@
 	import Outline from './Outline.svelte';
 	import WebPanel from './WebPanel.svelte';
 	import AboutPanel from './AboutPanel.svelte';
+	import { pagePart, pageReplay, watchPage } from './page-state.svelte.js';
 	import MachineToolbar from './MachineToolbar.svelte';
 	import { toolbar } from './toolbar.svelte.js';
 	import { BusDance, speedLoad } from './bus-dance.svelte.js';
@@ -1295,10 +1296,12 @@
 	let wasOpen = {};
 	$effect(() => {
 		const now = { play: playOpen, tty: ttyOpen, regs: regsOpen, mem: memOpen, rings: ringsOpen, config: configOpen, prog: progOpen, slots: slotsOpen, korz: korzOpen, snaps: snapsOpen };
+		// A recording's panels are not kept; what is open when it ends is.
+		const keeping = !pageReplay.playing;
 		untrack(() => {
 			for (const k in now) if (now[k] && !wasOpen[k]) opened(k);
 			wasOpen = now;
-			storePanels();
+			if (keeping) storePanels();
 			refreshRegs();
 			refreshSlots();
 		});
@@ -2628,6 +2631,38 @@
 		refreshMem();
 	}
 
+	// The page's arrangement, for a recording (page-state.svelte.js); each node adds itself.
+	$effect(() => pagePart('toolbar:pdp7', () => aboutBar.places, (v) => aboutBar.showPlaces(v)));
+	$effect(() => pagePart('places:pdp7', () => placesShelf.choices, (v) => (placesShelf.choices = v)));
+	$effect(() => pagePart('order:pdp7', () => outline.order, (v) => (outline.order = [...v.filter((k) => ORDER.includes(k)), ...ORDER.filter((k) => !v.includes(k))])));
+	$effect(() => pagePart('pdp7:folds', () => ({ slots: slotsFolds, trees: ringTreeOpen }), (v) => {
+		Object.assign(slotsFolds, v.slots);
+		ringTreeOpen = v.trees ?? {};
+	}));
+	/** What this page shows of the machine: the memory window, unless it follows the PC, the speed, the tube and the tool. */
+	$effect(() =>
+		pagePart(
+			'pdp7:views',
+			() => ({ view: memView, follow: memFollow, ...(memFollow ? {} : { base: memBase, top: srcTop }), speed, screen: screenMode, side: userSide, height: figHeight, tool, source: sourceId }),
+			(v) => {
+				if (v.view !== memView && MEM_VIEWS.some(([id]) => id === v.view)) setView(v.view);
+				memFollow = !!v.follow;
+				if (typeof v.base === 'number') memBase = v.base;
+				if (typeof v.top === 'number') srcTop = v.top;
+				if (typeof v.speed === 'number') speed = v.speed;
+				if (typeof v.screen === 'string') screenMode = v.screen;
+				userSide = typeof v.side === 'number' ? v.side : null;
+				figHeight = typeof v.height === 'number' ? v.height : null;
+				if (v.tool === 'edit' || PEN_COLORS[v.tool]) {
+					tool = v.tool;
+					if (pen && tool !== 'edit') pen.color = PEN_COLORS[tool];
+				}
+				if (sourceMaps.some((m) => m.meta?.id === v.source)) sourceId = v.source;
+				queueMicrotask(refreshMem);
+			}
+		)
+	);
+
 	function setView(v) {
 		memView = v;
 		memShownBase = -1;
@@ -3083,6 +3118,7 @@
 		pressedId = null;
 		stopRecording();
 		bootMachine({ typeAhead: replay });
+		if (replay && session) pageReplay.begin();
 		const script = replay
 			? session && replaySession(replayHandlers(), session, 'Replaying the recording')
 			: program.demo?.({ cpu, pen, type: demoType, show: showPanel });
@@ -3106,6 +3142,7 @@
 				pen.enabled = !!down;
 			},
 			poke: (addr, ...words) => monitor?.poke(Number(addr), words.map(Number)),
+			page: (id, json) => pageReplay.event(String(id), String(json)),
 			go: (pc) => {
 				cpu.halted = false;
 				cpu.pc = Number(pc);
@@ -3119,6 +3156,7 @@
 	}
 
 	function stopDemo() {
+		if (player) pageReplay.end();
 		player = null;
 		demoOn = false;
 		demoHeld = false;
@@ -3160,6 +3198,11 @@
 	}
 	let session = $state(null);
 	let recorder = null;
+	let unwatchPage = () => {};
+	$effect(() => () => {
+		unwatchPage();
+		if (player) pageReplay.end();
+	});
 	let recording = $state(false);
 	const canDemo = $derived(!!program?.demo);
 
@@ -3171,16 +3214,19 @@
 		await onReset();
 		if (status !== 'live') return;
 		recorder = new SessionRecorder(programId, cpu.switches, box.cycles);
+		unwatchPage = watchPage((id, json) => recorder?.record(box.cycles, 'page', id, json));
 		recording = true;
 		canvasEl?.focus({ preventScroll: true });
 	}
 
 	function stopRecording() {
 		if (!recorder) return;
+		unwatchPage();
 		const s = recorder.finish(box.cycles);
 		recorder = null;
 		recording = false;
-		if (s.events.length === 0) return;
+		// Only the page as it was at the start: nothing was done.
+		if (s.events.every(([at, kind]) => at === 0 && kind === 'page')) return;
 		session = s;
 		try {
 			localStorage.setItem(sessionKey(s.program), JSON.stringify(s));
@@ -4102,7 +4148,7 @@
 				aria-label={recording ? 'Stop recording' : 'Record'}
 				title={recording
 					? 'Stop recording and keep it'
-					: 'Record: reboot, then record switches, keys and pen until pressed again'}
+					: 'Record: reboot, then record switches, keys, pen and what you do to the page until pressed again'}
 				disabled={status !== 'live'}
 				onclick={onRecord}>⏺️</button
 			>
@@ -4122,6 +4168,11 @@
 				title="Download the recording as JSON"
 				disabled={!session || recording}
 				onclick={onDownloadSession}>⬇️</button
+			>
+			<label
+				data-demo-control
+				title="A recording also keeps the page: which panels were open, the toolbar, the music, the memory view. On, a replay shows them here, and puts yours back at the end. Off, it plays the machine alone and leaves your page as it is."
+				><input type="checkbox" checked={pageReplay.follow} onchange={(e) => pageReplay.setFollow(e.currentTarget.checked)} /> Replay page changes</label
 			>
 			{#if demoOn || recording}
 				<span class="demo-caption" aria-live="polite">{demoHeld ? 'Paused: yours now. PLAY goes on from here; Reset ends it.' : demoOn ? demoCaption : 'Recording. ⏺ again to stop.'}</span>
@@ -4244,9 +4295,10 @@
 		{#snippet viewerNode()}
 			<WebPanel id="pdp7-viewer" move={moveNode} />
 		{/snippet}
-		{#snippet danceNode()}
-			<div class="row dance-row" data-panel="dance" role="group" aria-label="VM Radio: the bus dance">
+		{#snippet danceNode(away = false)}
+			<div class="row dance-row" style:display={away ? 'none' : null} data-panel="dance" role="group" aria-label="VM Radio: the bus dance">
 				<DancePanel
+					{away}
 					id="pdp7"
 					move={moveNode}
 					title="VM Radio: the bus dance"
@@ -4358,8 +4410,8 @@
 				{@render configBody()}
 			</Outline>
 		{/snippet}
-		{#snippet aboutNode()}
-			{#if !embedded}<AboutPanel bar={aboutBar} machine="pdp7" move={moveNode} />{/if}
+		{#snippet aboutNode(away = false)}
+			{#if !embedded}<AboutPanel {away} bar={aboutBar} machine="pdp7" move={moveNode} />{/if}
 		{/snippet}
 		<!-- The panels, as an outline: each node opens and closes on its own, and remembers; drag a grip to reorder. -->
 		<WebPanel id="pdp7-popup" top />
@@ -4367,6 +4419,8 @@
 		{#snippet lead()}<PlacesPie button={false} handle shelf={placesShelf} />{/snippet}
 	</MachineToolbar>{/if}
 		{#if !embedded}<PlacesPie button={false} side={true} shelf={placesShelf} />{/if}
+		{#if !embedded && placesShelf.has('pdp7-dance') && !placesShelf.out('pdp7-dance')}{@render danceNode(true)}{/if}
+		{#if !embedded && placesShelf.has('pdp7-about') && !placesShelf.out('pdp7-about')}{@render aboutNode(true)}{/if}
 		{#each order.filter((k) => embedded || placesShelf.out(k)) as key (key)}
 			{@const NODES = { 'pdp7-guide-room': roomGuideNode, 'pdp7-viewer': viewerNode, 'pdp7-dance': danceNode, 'pdp7-play': playNode, 'pdp7-prog': progNode, 'pdp7-tty': ttyNode, 'pdp7-regs': regsNode, 'pdp7-mem': memNode, 'pdp7-rings': ringsNode, 'pdp7-debug': debugNode, 'pdp7-snaps': snapsNode, 'pdp7-config': configNode, 'pdp7-about': aboutNode }}
 			{@render NODES[key]?.()}

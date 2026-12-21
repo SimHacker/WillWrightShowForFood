@@ -3,7 +3,9 @@
 	 * A screen angel beside the Apple: it watches the machine's own 560x192 pixels, keeps the
 	 * game's state from what it sees, says what the game wants, makes the moves it can make
 	 * alone and asks for typed answers in a page field while the machine's keyboard is off.
-	 * Turned off, the player has the machine and every move to themselves.
+	 * Turned off, the player has the machine and every move to themselves. `away`: its node is closed
+	 * or put away and its switches are in the toolbar. It watches and speaks, but with no field to
+	 * type in, it asks nothing and leaves the keyboard alone.
 	 */
 	import { onMount, tick } from 'svelte';
 	import { askKeys, fillNow, fillReply, finishedLines, newLines, placeOf } from '@wwsff/cabinet/angel';
@@ -26,9 +28,10 @@
 	 *   moves?: string[] | null,
 	 *   controls?: import('svelte').Snippet,
 	 *   guide?: import('svelte').Snippet,
+	 *   away?: boolean,
 	 * }}
 	 */
-	let { path, move, moves = $bindable(null), controls, guide } = $props();
+	let { path, move, moves = $bindable(null), controls, guide, away = false } = $props();
 
 	const ON = 'screen-angel';
 	const SPEAK = 'screen-angel-speech';
@@ -67,13 +70,13 @@
 		return () => (apple.about = '');
 	});
 
-	const ask = $derived(on && !answered ? state?.ask : undefined);
+	const ask = $derived(on && !away && !answered ? state?.ask : undefined);
 
 	$effect(() => {
 		moves = state ? (state.moves ?? []) : null;
 	});
 	$effect(() => {
-		apple.locked = on && state?.lock ? LOCKED : '';
+		apple.locked = on && !away && state?.lock ? LOCKED : '';
 	});
 	$effect(() => {
 		apple.chat = on && ask ? (field ?? null) : null;
@@ -361,78 +364,80 @@
 	>
 {/snippet}
 
-<section class="angel" aria-label="Screen angel">
-	<div class="bar">
-		<Pinnable {bar} id="angel-on" />
-		{@render speakToggle(false)}
-		<Pinnable {bar} id="angel-hush" />
-		{#if on && speaking}<VoicePicker /><VoiceTone />{/if}
-		{#if on && state}<span class="where" title="The screen angel's state, and Apple time spent in it">{state.id} · {Math.floor(held / 60)}:{String(Math.floor(held % 60)).padStart(2, '0')}</span>{/if}
-	</div>
-	{#if on}
-		<p class="say" aria-live="polite">{state?.say ?? 'Watching the screen.'}</p>
-		{@render controls?.()}
-		{#if game}<AdventurePad {game} {place} />{/if}
-		{#if ask}
-			<form onsubmit={answer}>
-				<label>
-					<span>{ask.label}</span>
-					<input bind:this={field} bind:value maxlength={ask.maxlength} autocomplete="off" spellcheck="false" class={{ upper: ask.upper }} />
-				</label>
-				<button type="submit" disabled={state?.id === 'name' && !value.trim()}>OK</button>
-				{#if ask.hint}<small>{ask.hint}</small>{/if}
-				{#if ask.examples?.length || ask.groups?.length}
-					{@const count = (ask.examples?.length ?? 0) + (ask.groups ?? []).reduce((n, g) => n + g.examples.length, 0)}
-					<details
-						class="requests"
-						open={requestsOpen}
-						ontoggle={(e) => {
-							requestsOpen = e.currentTarget.open;
-							globalThis.localStorage?.setItem(REQUESTS, requestsOpen ? 'open' : 'closed');
-						}}
-					>
-						<summary>{count} {count === 1 ? 'request' : 'requests'} to pick from: click one to put it in the field, double-click to send it</summary>
-						{#if ask.examples?.length}
-							<p class="examples">
-								{#each ask.examples as e (e)}
-									<button type="button" class="example" title="Click to put this in the field; double-click to send it" onclick={() => use(e)}>{e}</button>
-								{/each}
-							</p>
-						{/if}
-						{#each ask.groups ?? [] as g (g.label)}
-							<div class="group">
-								<h4>{g.label}</h4>
+{#if !away}
+	<section class="angel" aria-label="Screen angel">
+		<div class="bar">
+			<Pinnable {bar} id="angel-on" />
+			{@render speakToggle(false)}
+			<Pinnable {bar} id="angel-hush" />
+			{#if on && speaking}<VoicePicker /><VoiceTone />{/if}
+			{#if on && state}<span class="where" title="The screen angel's state, and Apple time spent in it">{state.id} · {Math.floor(held / 60)}:{String(Math.floor(held % 60)).padStart(2, '0')}</span>{/if}
+		</div>
+		{#if on}
+			<p class="say" aria-live="polite">{state?.say ?? 'Watching the screen.'}</p>
+			{@render controls?.()}
+			{#if game}<AdventurePad {game} {place} />{/if}
+			{#if ask}
+				<form onsubmit={answer}>
+					<label>
+						<span>{ask.label}</span>
+						<input bind:this={field} bind:value maxlength={ask.maxlength} autocomplete="off" spellcheck="false" class={{ upper: ask.upper }} />
+					</label>
+					<button type="submit" disabled={state?.id === 'name' && !value.trim()}>OK</button>
+					{#if ask.hint}<small>{ask.hint}</small>{/if}
+					{#if ask.examples?.length || ask.groups?.length}
+						{@const count = (ask.examples?.length ?? 0) + (ask.groups ?? []).reduce((n, g) => n + g.examples.length, 0)}
+						<details
+							class="requests"
+							open={requestsOpen}
+							ontoggle={(e) => {
+								requestsOpen = e.currentTarget.open;
+								globalThis.localStorage?.setItem(REQUESTS, requestsOpen ? 'open' : 'closed');
+							}}
+						>
+							<summary>{count} {count === 1 ? 'request' : 'requests'} to pick from: click one to put it in the field, double-click to send it</summary>
+							{#if ask.examples?.length}
 								<p class="examples">
-									{#each g.examples as e (e)}
+									{#each ask.examples as e (e)}
 										<button type="button" class="example" title="Click to put this in the field; double-click to send it" onclick={() => use(e)}>{e}</button>
 									{/each}
 								</p>
-							</div>
-						{/each}
-					</details>
-				{/if}
-			</form>
+							{/if}
+							{#each ask.groups ?? [] as g (g.label)}
+								<div class="group">
+									<h4>{g.label}</h4>
+									<p class="examples">
+										{#each g.examples as e (e)}
+											<button type="button" class="example" title="Click to put this in the field; double-click to send it" onclick={() => use(e)}>{e}</button>
+										{/each}
+									</p>
+								</div>
+							{/each}
+						</details>
+					{/if}
+				</form>
+			{/if}
+		{:else}
+			<p class="say">Off: the keyboard goes to the Apple; the moves that fit the screen are shown.</p>
+			{@render controls?.()}
+			{#if game}<AdventurePad {game} {place} />{/if}
 		{/if}
-	{:else}
-		<p class="say">Off: the keyboard goes to the Apple; the moves that fit the screen are shown.</p>
-		{@render controls?.()}
-		{#if game}<AdventurePad {game} {place} />{/if}
-	{/if}
-	{#if failed}<p class="say failed">{failed}</p>{/if}
-	{#if guide}
-		<details
-			class="guide"
-			open={guideOpen}
-			ontoggle={(e) => {
-				guideOpen = e.currentTarget.open;
-				globalThis.localStorage?.setItem(GUIDE, guideOpen ? 'open' : 'closed');
-			}}
-		>
-			<summary>Guide</summary>
-			{@render guide()}
-		</details>
-	{/if}
-</section>
+		{#if failed}<p class="say failed">{failed}</p>{/if}
+		{#if guide}
+			<details
+				class="guide"
+				open={guideOpen}
+				ontoggle={(e) => {
+					guideOpen = e.currentTarget.open;
+					globalThis.localStorage?.setItem(GUIDE, guideOpen ? 'open' : 'closed');
+				}}
+			>
+				<summary>Guide</summary>
+				{@render guide()}
+			</details>
+		{/if}
+	</section>
+{/if}
 
 <style>
 	.guide {

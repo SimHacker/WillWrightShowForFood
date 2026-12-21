@@ -5,7 +5,7 @@ import { Patchbay, check, textEvents, translation } from "./dialects.js";
 import type { MachineAdapter } from "./machine.js";
 import { ProgramPlayer, afterMark, expandProgram, parseProgram } from "./program.js";
 import { Recorder, StreamPlayer, merge, rename, retime, sinkOf, streamScript, type Arg, type Stream } from "./stream.js";
-import { isSession, replaySession, sessionOfStream, streamOfSession, type Session } from "../session.js";
+import { SessionRecorder, isSession, replaySession, sessionOfStream, streamOfSession, type Session } from "../session.js";
 
 test("expect: the first pattern in order wins, and the buffer is used up through the match", () => {
 	const b = new ExpectBuffer();
@@ -200,4 +200,24 @@ test("sessions: version 2 as a stream and back, and replayed through the stream 
 	assert.deepEqual(yields, ["Replaying", 10, 10, 10, 10]);
 	assert.deepEqual(seen, [`sw ${0o200000}`, "pen 512 600 1 2", "tty 65"]);
 	assert.deepEqual([...streamScript(st, {})], [10, 10, 10, 10]);
+});
+
+test("a session keeps the page beside the machine, each piece by its id, and plays without it", () => {
+	const rec = new SessionRecorder("spacewar", 0, 100);
+	rec.record(100, "page", "outline:mem", '{"open":false}');
+	rec.record(100, "page", "toolbar:pdp7", "{}");
+	rec.record(150, "page", "outline:mem", '{"open":true}');
+	rec.record(150, "page", "outline:mem", '{"open":true,"height":90}');
+	rec.record(150, "sw", 5);
+	const s = rec.finish(200);
+	assert.equal(s.events.length, 4, "one piece twice at one cycle is its later state; two pieces are both kept");
+	assert.ok(isSession(JSON.parse(JSON.stringify(s))));
+	assert.deepEqual(sessionOfStream(streamOfSession(s)).events, s.events);
+	const run = (page: boolean) => {
+		const got: string[] = [];
+		const yields = [...replaySession({ sw: (v) => got.push(`sw ${v}`), ...(page ? { page: (id, json) => got.push(`${id} ${json}`) } : {}) }, s, "replay")];
+		return { got, cycles: yields.slice(1).reduce((n: number, y) => n + Number(y), 0) };
+	};
+	assert.deepEqual(run(true).got, ["sw 0", 'outline:mem {"open":false}', "toolbar:pdp7 {}", 'outline:mem {"open":true,"height":90}', "sw 5"]);
+	assert.deepEqual(run(false), { got: ["sw 0", "sw 5"], cycles: run(true).cycles });
 });

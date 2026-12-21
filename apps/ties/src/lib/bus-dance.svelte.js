@@ -89,8 +89,8 @@ export class BusDance {
 		this.#bpm = v;
 		this.#save();
 	}
-	#volume = $state(1);
-	/** The dance's loudness, 0 to 1, kept with the style and tempo. */
+	#volume = $state(0.5);
+	/** The dance's loudness, 0 to 1, half until the person sets it; kept with the style and tempo. */
 	get volume() {
 		return this.#volume;
 	}
@@ -260,6 +260,21 @@ export class BusDance {
 		if (typeof s.bpm === 'number' && s.bpm >= 20 && s.bpm <= 400) this.#bpm = s.bpm;
 		if (typeof s.loops === 'number') this.loops = this.#dance.loops = enoLayers(s.loops);
 		this.#save();
+	}
+
+	/** The music as a recording of the page shows it, kept nowhere: `settings`, and whether it plays. @param {{ on?: boolean, style?: string, bpm?: number, loops?: number }} s */
+	show(s) {
+		const style = STYLES.find((x) => x.id === s.style)?.id;
+		if (style) this.style = this.#dance.style = style;
+		if (typeof s.bpm === 'number' && s.bpm >= 20 && s.bpm <= 400) this.#bpm = s.bpm;
+		if (typeof s.loops === 'number') this.loops = this.#dance.loops = enoLayers(s.loops);
+		if (typeof s.on !== 'boolean' || s.on === this.on) return;
+		this.on = s.on;
+		this.asleep = false;
+		if (this.on) {
+			this.player.start();
+			this.player.engine(this.#engine);
+		} else this.player.stop();
 	}
 
 	/** Memory's named regions; the first voice's hits warm them, and each warm one hums. @param {readonly Region[]} list */

@@ -5,10 +5,13 @@
 	 * play/stop again, the volume, style, Eno tracks, tempo and listened words, `extra` (the
 	 * Apple's Prompts switch), and the music seed: the machine's switches, jiggled, copied as a
 	 * line for a cartridge's definition or as a link, pasted back, and kept as named favorites.
+	 * `away` is for when the node is put away in Places: nothing shows here, but the toolbar still
+	 * has the controls, DANCE and the dice among its defaults.
 	 * `speech` names the machine's own speech switch on the same toolbar, drawn just before DANCE,
 	 * so the dice after DANCE stays beside it.
 	 */
 	import Outline from './Outline.svelte';
+	import { pagePart } from './page-state.svelte.js';
 	import Pinnable from './Pinnable.svelte';
 	import { toolbar } from './toolbar.svelte.js';
 	import RateSlider from './RateSlider.svelte';
@@ -25,8 +28,8 @@
 	 * favorites.
 	 * @typedef {{ machine: string, text: () => string, digits: () => string, paste: (text: string) => boolean, where: string }} Seed
 	 */
-	/** @type {{ id: string, title?: string, dance: import('./bus-dance.svelte.js').BusDance, chip?: boolean, listen?: boolean, twist?: boolean, jiggle?: () => void, seed?: Seed, extra?: import('svelte').Snippet, move?: (id: string, to: string | number) => void, opened?: boolean, speech?: string }} */
-	let { id, title = 'Dance', dance, chip = false, listen = false, twist = false, jiggle, seed, extra, move, opened = false, speech } = $props();
+	/** @type {{ id: string, title?: string, dance: import('./bus-dance.svelte.js').BusDance, chip?: boolean, listen?: boolean, twist?: boolean, jiggle?: () => void, seed?: Seed, extra?: import('svelte').Snippet, move?: (id: string, to: string | number) => void, opened?: boolean, speech?: string, away?: boolean }} */
+	let { id, title = 'Dance', dance, chip = false, listen = false, twist = false, jiggle, seed, extra, move, opened = false, speech, away = false } = $props();
 
 	const rates = TEMPOS.map((bpm) => ({ label: String(bpm), title: `${bpm} beats a minute, sixteenths ${Math.round(15000 / bpm)} ms apart` }));
 	const tempoIndex = $derived(Math.max(0, TEMPOS.indexOf(dance.bpm)));
@@ -57,6 +60,7 @@
 			);
 		return () => off.forEach((f) => f());
 	});
+	$effect(() => pagePart(`dance:${id}`, () => ({ on: dance.on, ...dance.settings }), (v) => dance.show(v)));
 	// The speech switch rides with DANCE, so it is not in the toolbar a second time on its own.
 	$effect(() => {
 		if (speech && bar.has(speech)) bar.unpin(speech);
@@ -399,41 +403,43 @@
 		{#if said}<p class="said" role="status">{said}</p>{/if}
 {/snippet}
 
-<Outline id="{id}-dance" {title} hint="The bus dance: the machine's work as music" {summary} {actions} {move} {opened}>
-	<div class="row">
-		<Pinnable {bar} id="dance-play" />
-		<Pinnable {bar} id="dance-mute" />
-		<Pinnable {bar} id="dance-volume" />
-	</div>
-	<div class="row">
-		<Pinnable {bar} id="dance-style" />
-		<Pinnable {bar} id="eno" />
-		<Pinnable {bar} id="dance-tempo" />
-		<Pinnable {bar} id="dance-engine" />
-	</div>
-	{#if listen || extra}
+{#if !away}
+	<Outline id="{id}-dance" {title} hint="The bus dance: the machine's work as music" {summary} {actions} {move} {opened}>
 		<div class="row">
-			{#if listen}
-				<input
-					class={['listen', { chip }]}
-					aria-label="Words to listen to"
-					title="Words in core the dance listens to, by name: labels, or Forth variables and constants. Each one gets its own quiet loop that steps along as its value changes. name!0-99 sings its value as a pitch instead, at once when it changes; name~0-99 whistles it now and then."
-					placeholder="listen to…"
-					size="16"
-					value={dance.listen}
-					onchange={(e) => (dance.listen = e.currentTarget.value)}
-					onkeydown={(e) => e.stopPropagation()}
-				/>
-			{/if}
-			{#if extra}{@render extra()}{/if}
+			<Pinnable {bar} id="dance-play" />
+			<Pinnable {bar} id="dance-mute" />
+			<Pinnable {bar} id="dance-volume" />
 		</div>
-	{/if}
-	{#if seed || jiggle || twist}
-		<Outline id="{id}-dance-seed" title="Music seed" hint="The switches twist the music: their word is hashed, so every combination skews, phases and picks its own effects. All off is the plain dance." summary={[digits, twist ? dance.twist || 'all off, plain' : ''].filter(Boolean).join(' · ')} pin={{ bar, id: 'music-seed' }}>
-			{@render seedPanel(false)}
-		</Outline>
-	{/if}
-</Outline>
+		<div class="row">
+			<Pinnable {bar} id="dance-style" />
+			<Pinnable {bar} id="eno" />
+			<Pinnable {bar} id="dance-tempo" />
+			<Pinnable {bar} id="dance-engine" />
+		</div>
+		{#if listen || extra}
+			<div class="row">
+				{#if listen}
+					<input
+						class={['listen', { chip }]}
+						aria-label="Words to listen to"
+						title="Words in core the dance listens to, by name: labels, or Forth variables and constants. Each one gets its own quiet loop that steps along as its value changes. name!0-99 sings its value as a pitch instead, at once when it changes; name~0-99 whistles it now and then."
+						placeholder="listen to…"
+						size="16"
+						value={dance.listen}
+						onchange={(e) => (dance.listen = e.currentTarget.value)}
+						onkeydown={(e) => e.stopPropagation()}
+					/>
+				{/if}
+				{#if extra}{@render extra()}{/if}
+			</div>
+		{/if}
+		{#if seed || jiggle || twist}
+			<Outline id="{id}-dance-seed" title="Music seed" hint="The switches twist the music: their word is hashed, so every combination skews, phases and picks its own effects. All off is the plain dance." summary={[digits, twist ? dance.twist || 'all off, plain' : ''].filter(Boolean).join(' · ')} pin={{ bar, id: 'music-seed' }}>
+				{@render seedPanel(false)}
+			</Outline>
+		{/if}
+	</Outline>
+{/if}
 
 <style>
 	.speech {
@@ -506,9 +512,12 @@
 	/* One row of joined buttons, a layer each. */
 	.eno {
 		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
 	}
 	.stepper {
 		display: inline-flex;
+		gap: 0.4rem;
 		align-items: stretch;
 	}
 	.stepper button {
@@ -520,13 +529,10 @@
 	}
 	.stepper select {
 		max-width: 12rem;
-		margin: 0 -1px;
+		margin: 0;
 	}
-	/* A fixed size, lit or not, so a row of them never shifts as they toggle: one border
-	   between neighbors (each overlaps the one before by its width), the same grey lit or
-	   not, and the lit one drawn over its neighbors so its edge shows whole. */
+	/* A fixed size, lit or not, so a row of them never shifts as they toggle. */
 	.eno button {
-		position: relative;
 		box-sizing: border-box;
 		width: 3.2em;
 		margin: 0;
@@ -535,26 +541,5 @@
 		font-weight: normal;
 		text-align: center;
 		font-variant-numeric: tabular-nums;
-	}
-	.eno button.on {
-		z-index: 1;
-		border-color: #777;
-	}
-	.eno button:focus-visible {
-		z-index: 2;
-	}
-	.eno button + button,
-	.eno button.on + button,
-	.eno button + button.on {
-		margin-left: -1px;
-	}
-	.eno button:first-child {
-		border-radius: 4px 0 0 4px;
-	}
-	.eno button:last-child {
-		border-radius: 0 4px 4px 0;
-	}
-	.eno button:not(:first-child):not(:last-child) {
-		border-radius: 0;
 	}
 </style>

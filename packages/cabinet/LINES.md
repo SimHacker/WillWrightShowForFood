@@ -28,6 +28,9 @@ machine's serial port) and an adaptor between them. The code is in [src/lines](s
 
 The console works the same for every terminal. Each feature in it can be turned on, off or set:
 - **Typing:** line or key mode, echo, upper case, tab stops.
+  They are a property sheet, off the page until asked for: **Settings…** on the terminal's pie (its
+  ⌨️, or the menu of the outline row it is in) opens an outline node under the terminal, which folds,
+  and which its ✕ dismisses.
 - **Help:** buttons for the control characters the terminal uses, and a Try list of examples that go
   into the field to edit before sending.
 - **History:** up and down arrows bring back sent lines. A multi-line paste goes out a line at a

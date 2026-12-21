@@ -1515,6 +1515,10 @@
 	// What each frame publishes on its view menu (Outline's `menu`): its commands, and readouts of
 	// its state, so a pie is a way to peek at a panel without opening it.
 	/** @typedef {import('../Outline.svelte').FrameItem} FrameItem */
+	/** The serial ports' consoles, whose menus their rows show. @type {TextConsole | undefined} */
+	let termA = $state();
+	/** @type {TextConsole | undefined} */
+	let termB = $state();
 	const screenMenu = () =>
 		/** @type {FrameItem[]} */ ([
 			{ label: locked ? 'Let the pointer go' : 'Lock the pointer', about: lockTitle, run: () => toggleLock() },
@@ -1996,6 +2000,7 @@
 		{#snippet lead()}<PlacesPie button={false} handle shelf={shelf} />{/snippet}
 	</MachineToolbar>
 	<div class="outline" aria-label="The SPARCstation's outline">
+		{#if shelf.has('sparc-about') && !shelf.out('sparc-about')}<AboutPanel away {bar} machine="sparc" />{/if}
 		{#each order.filter((k) => shelf.out(k)) as key (key)}
 			{#if key === 'sparc-screen'}
 				<Outline id="sparc-screen" icon="🖥️" menu={screenMenu} move={moveNode} title="The screen" hint="The pointer, the keyboard, and the screen filling the window" summary={locked ? 'Pointer lock on' : wantLock ? 'Open Look moved the pointer' : 'Pointer lock off'}>
@@ -2083,12 +2088,12 @@
 					<p class="note">A snapshot is this SPARCstation, on the same disk.</p>
 				</Outline>
 			{:else if key === 'sparc-serial'}
-				<Outline id="sparc-serial" move={moveNode} detach title="Serial port A" hint="A glass tty on ttya: what the machine prints there, and a line to type to it" summary={tty ? 'text' : 'quiet'}>
-					<TextConsole tty={ttyA} label="ttya" voiceKey="sparc-ttya" />
+				<Outline id="sparc-serial" menu={() => termA?.menu() ?? []} move={moveNode} detach title="Serial port A" hint="A glass tty on ttya: what the machine prints there, and a line to type to it" summary={tty ? 'text' : 'quiet'}>
+					<TextConsole bind:this={termA} tty={ttyA} label="ttya" voiceKey="sparc-ttya" />
 				</Outline>
 			{:else if key === 'sparc-serial-b'}
-				<Outline id="sparc-serial-b" move={moveNode} detach title="Serial port B" hint="A glass tty on ttyb: what the machine prints there, and a line to type to it" summary="glass tty">
-					<TextConsole tty={ttyB} label="ttyb" voiceKey="sparc-ttyb" />
+				<Outline id="sparc-serial-b" menu={() => termB?.menu() ?? []} move={moveNode} detach title="Serial port B" hint="A glass tty on ttyb: what the machine prints there, and a line to type to it" summary="glass tty">
+					<TextConsole bind:this={termB} tty={ttyB} label="ttyb" voiceKey="sparc-ttyb" />
 				</Outline>
 			{:else if key === 'sparc-simcity'}
 				{#if simcityPage}

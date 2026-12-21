@@ -82,6 +82,12 @@ export class Toolbar {
 		}
 	}
 
+	/** The toolbar as a recording of the page shows it, kept nowhere. @param {Record<string, Place>} places */
+	showPlaces(places) {
+		this.places = places;
+		this.#fill();
+	}
+
 	/** Which end of the row a control is at. @param {string} id @returns {Side} */
 	side(id) {
 		return this.places[id]?.side ?? 'left';

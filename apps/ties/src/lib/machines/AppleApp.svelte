@@ -195,8 +195,8 @@
 	{/if}
 {/snippet}
 
-{#snippet angel()}
-	<ScreenAngel path={app.angel ?? ''} move={moveNamed} bind:moves={allowed} controls={movesRow} guide={app.guide ? guideDoc : undefined} />
+{#snippet angel(/** @type {boolean} */ away)}
+	<ScreenAngel {away} path={app.angel ?? ''} move={moveNamed} bind:moves={allowed} controls={movesRow} guide={app.guide ? guideDoc : undefined} />
 {/snippet}
 
 {#snippet guideDoc()}
