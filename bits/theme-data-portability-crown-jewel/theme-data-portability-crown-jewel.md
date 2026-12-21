@@ -1,59 +1,62 @@
-
-
 ↑ [All themes](../../repo-shows/README.md) · [Ideas](../../repo-shows/README.md)
 
-# Theme — Data portability (crown jewel)
+# Theme: data portability
 
-> *Will's 1996 named goal still unshipped — every bridge seed is one facet.*
+Will Wright named this goal in 1996, and it still hasn't shipped. Every bridge between games in
+this repository is part of it.
 
-
-**Shows:** will-wright · **Status:** ready
+Shows: will-wright · Status: ready
 
 ---
 
-## The thread
+## The idea
 
-Will said it on a Stanford stage in 1996: characters, homes, cities, objects, ideas, and *memories* moving between games and universes. Nobody shipped it. Every bridge in this repo — SimSlice, Stardew hooks, endosymbiosis, Player-in-the-Middle — is one cut of the same jewel.
+In his 1996 talk at Stanford, Will described characters, homes, cities, objects, ideas and
+memories moving from one game to another. Nobody shipped it. Every bridge in this repository
+works on part of it: SimSlice, hooks into Stardew Valley, character endosymbiosis (characters
+keeping parts of themselves from each game they've lived in), and Player-in-the-Middle (every
+transfer between games is shown to the player, who approves or rejects it).
 
-**Precedent:** Steve Alvey **SimSlice** — SimCity inside The Sims (shipped deep bridge).
+The closest thing anyone has shipped is Steve Alvey's SimSlice, which put a working SimCity
+inside The Sims.
 
 ## Against enclosure: Orion Reed
 
 Orion Reed's essay "Digital Topology & Economic Power" (February 2026) argues that control
 follows the boundaries of digital objects: the file gave users agency, then proprietary
-formats, internalization and the cloud moved the boundary to the vendor. This theme is the
-game-shaped version of his argument. Will's 1996 wish was the file-era norm (Dollhouse read a
-SimCity file); EA kept the collecting half of the hobby model and sold it back through a
-store, and in 2026 its marketplace made creators' objects exclusive to EA. An EA-built
-portability format would have been portability as enclosure. Soul City is the other answer:
-souls as files in git, with history, relations and authorship in the repository.
+formats, applications that keep your data inside them, and the cloud moved that control to the
+vendor. This theme is the same argument about games. Will's 1996 wish assumed the file as the
+unit of data: his Dollhouse prototype read a SimCity file. EA kept the add-on half of his
+"hobby model" and sold it through a store, and in 2026 its marketplace made creators' objects
+exclusive to EA. A portability format built by EA would have tied players to EA's games. Soul
+City is the other answer: characters kept as files in git, with their history, relationships
+and authorship in the repository.
 
 The full argument, written for Reed: [Files, souls and machines](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md).
 
 ---
 
-## Anchor artifacts
+## Where to read more
 
-| Stop | Why wander here |
-|------|-----------------|
-| [**Crazy Idea Jam — crown jewel**](../../process/crazy-idea-jam.md#-the-crown-jewel) | Reactor blurbs — the jewel in context |
-| [**CRAZY-IDEA-JAM.md**](../../process/crazy-idea-jam.md#data-portability-crown-jewel) | Machine girder — `#data-portability-crown-jewel` |
-| [**Character endosymbiosis**](../../process/character-endosymbiosis.md) | Lynn Margulis as save format — soul-file + organelles |
-| [Bridge proposals](../../repo-shows/README.md) | Show seeds orbiting the jewel |
-| [**1996 transcript**](../../characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md) | Will names the goal — primary source |
-| [**VISION.md**](../../process/vision-and-ambition.md) | Long arc — stated ambition, no launch promise |
-| [**MicropolisCore**](https://github.com/SimHacker/MicropolisCore) | Open architecture Lall wanted in 2002 — now shipping |
+| Page | What's there |
+|------|--------------|
+| [Crazy Idea Jam: data portability](../../process/crazy-idea-jam.md#the-crown-jewel) | Short reactions from show guests to the idea |
+| [Character endosymbiosis](../../process/character-endosymbiosis.md) | How a character keeps parts of itself from each game, named after Lynn Margulis's theory of how cells absorbed other organisms |
+| [Repo Shows](../../repo-shows/README.md) | Show ideas built on bridges between particular games |
+| [The 1996 transcript](../../characters/will-wright/sources/1996-04-26-winograd-interfacing-to-microworlds/transcript.md) | Will stating the goal, in his own words |
+| [Vision and ambition](../../process/vision-and-ambition.md) | What this project hopes to do over the long term, with no promised dates |
+| [MicropolisCore](https://github.com/SimHacker/MicropolisCore) | The open SimCity architecture Upmanu Lall asked for in a 2002 proposal, now being built |
 
 ---
 
 ## Related themes
 
-| Theme | Link |
-|-------|------|
-| Reply to Orion Reed | [DIGITAL-TOPOLOGY-REPLY](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md) — Will 1996, what Maxis and EA shipped, Soul City, moollm, the Machine Room |
-| Simulation effect | [../theme-simulation-effect/theme-simulation-effect.md](../theme-simulation-effect/theme-simulation-effect.md) |
-| Educators' track | [../../process/tracks/educators-track/educators-track.md](../../process/tracks/educators-track/educators-track.md) — Lall data-lab format modernized |
-| Human control | [../theme-human-control-and-authorship/theme-human-control-and-authorship.md](../theme-human-control-and-authorship/theme-human-control-and-authorship.md) — PITM at every membrane |
+| Theme | What it adds |
+|-------|--------------|
+| [Reply to Orion Reed](https://github.com/SimHacker/moollm/blob/main/designs/DIGITAL-TOPOLOGY-REPLY.md) | Will in 1996, what Maxis and EA shipped, Soul City, moollm, the Machine Room |
+| [Simulation effect](../theme-simulation-effect/theme-simulation-effect.md) | |
+| [Educators' track](../../process/tracks/educators-track/educators-track.md) | Upmanu Lall's SimCity data lab, brought up to date |
+| [Human control](../theme-human-control-and-authorship/theme-human-control-and-authorship.md) | The player approves every transfer between games |
 
 ---
 
