@@ -494,7 +494,7 @@
 				take={async () => apple.snapshot()}
 				put={(files) => apple.restore(files)}
 				picture={async () => {
-					const png = await apple.picture();
+					const png = await apple.picturePng();
 					return png ? ['PICTURE.png', png] : null;
 				}}
 				unit="cycles"

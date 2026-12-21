@@ -1038,8 +1038,12 @@ class KorzApple {
 		return this.#disk?.image(/** @type {1 | 2} */ (drive + 1)) ?? null;
 	}
 
-	/** The screen as a PNG, a snapshot's PICTURE.png (CARTRIDGES.md §7a). @returns {Promise<Uint8Array>} */
-	async picture() {
+	/**
+	 * The screen as a PNG, a snapshot's PICTURE.png (CARTRIDGES.md §7a). Not named `picture`: that
+	 * is the getter the screen angel reads the live frame from, and a method of the same name would
+	 * replace it. @returns {Promise<Uint8Array>}
+	 */
+	async picturePng() {
 		const canvas = new OffscreenCanvas(FRAME_WIDTH, FRAME_HEIGHT);
 		canvas.getContext('2d')?.putImageData(new ImageData(this.#pixels.slice(), FRAME_WIDTH, FRAME_HEIGHT), 0, 0);
 		return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());

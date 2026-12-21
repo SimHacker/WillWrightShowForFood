@@ -327,8 +327,13 @@
 	/** The room this tab joins, from `room=` in the address or Start a room. */
 	const roomInLink = params.get('room') ?? '';
 	let roomAsked = $state(roomInLink);
-	/** Whether this tab came from a room's link, not the tab that started the room (which keeps that in its session, over a reload). */
-	const joined = typeof sessionStorage !== 'undefined' && !!roomInLink && !sessionStorage.getItem(`room-host:${roomInLink}`);
+	/**
+	 * Whether this tab came from a room's link, not the tab that started the room (which keeps that in
+	 * its session, over a reload). An invitation names the player it's for (`you=`), so a link with a
+	 * name in it always joins: a tab opened from the host's page starts with a copy of the host's
+	 * session, `room-host` mark and all, and would otherwise take itself for the host.
+	 */
+	const joined = typeof sessionStorage !== 'undefined' && !!roomInLink && (params.has('you') || !sessionStorage.getItem(`room-host:${roomInLink}`));
 	/**
 	 * The fleet: one switch for each in a browser, so `fleet=b` in the address is a second player in
 	 * the same browser. A tab from a room's link has one of its own, kept over a reload, so every
@@ -492,7 +497,8 @@
 	function openRoomLink(e) {
 		if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 		e.preventDefault();
-		open(roomLink, '_blank');
+		// noopener: the new tab gets a session of its own, not a copy of the host's.
+		open(roomLink, '_blank', 'noopener');
 		invited();
 	}
 	function startRoom() {
@@ -1212,44 +1218,71 @@
 	function rowMove(e) {
 		if (!rowLocked() || !rowAt) return;
 		restSoon();
-		const { slot, x, y } = rowAt;
-		const k = fbScale(slot);
-		const nx = x + e.movementX * k;
-		const ny = y + e.movementY * k;
-		const i = rowSlots.indexOf(slot);
-		const side = nx < 0 ? 'left' : nx > 1151 ? 'right' : null;
-		const next = side === 'left' ? rowSlots[i - 1] : side === 'right' ? rowSlots[i + 1] : undefined;
-		const over = side === 'left' ? -nx : side === 'right' ? nx - 1151 : 0;
-		// Side by side, the next screen is right there: go straight on. One at a time, push to switch.
-		if (next !== undefined && (!one || over >= PUSH_SWITCH)) {
-			crossTo(next, side === 'right' ? 0 : 1151, ny);
-			return;
-		}
+		const { slot } = rowAt;
 		const clamp = (/** @type {number} */ v, /** @type {number} */ hi) => Math.max(0, Math.min(hi, v));
-		const cx = clamp(nx, 1151);
-		const cy = clamp(ny, 899);
+		const k = fbScale(slot);
+		const dx = e.movementX * k;
+		const dy = e.movementY * k;
+		// Where the pointer really is. When the Sun has the mouse, that is its own cursor as the cursor
+		// watch last saw it: the Sun accelerates motion, so adding up the browser's motion drifts away
+		// from it, and an edge judged by the sum shows a push where the cursor isn't.
+		const seen = mouseOn(slot) && sunCursor?.slot === slot ? sunCursor : null;
+		const x = clamp(seen ? seen.x : rowAt.x, 1151);
+		const y = clamp(seen ? seen.y : rowAt.y, 899);
+		const cx = clamp(x + dx, 1151);
+		const cy = clamp(y + dy, 899);
 		if (mouseOn(slot)) {
-			// The Sun gets motion inside the screen only; the push past an edge is the page's.
-			const sx = Math.round(cx) - Math.round(clamp(x, 1151));
-			const sy = Math.round(cy) - Math.round(clamp(y, 899));
+			// The Sun gets motion inside the screen only; pushing past an edge is the page's.
+			const sx = Math.round(cx) - Math.round(x);
+			const sy = Math.round(cy) - Math.round(y);
 			if (sx || sy) send({ type: 'mouse', dx: sx, dy: sy });
 		}
-		const vside = ny < 0 ? 'top' : ny > 899 ? 'bottom' : null;
-		const vover = vside === 'top' ? -ny : vside === 'bottom' ? ny - 899 : 0;
-		if (vover >= PUSH_LEAVE) {
-			leaveRow();
+		rowAt = { slot, x: cx, y: cy };
+		// A push counts only while the pointer is at an edge (within a few pixels) and moving out
+		// past it; moving back in takes the push back, and leaving the edge ends it.
+		const NEAR = 3;
+		const i = rowSlots.indexOf(slot);
+		/** @type {{ edge: 'left' | 'right' | 'top' | 'bottom', out: number, to: number | null } | null} */
+		let at = null;
+		if (x <= NEAR && dx < 0) at = { edge: 'left', out: -dx, to: rowSlots[i - 1] ?? null };
+		else if (x >= 1151 - NEAR && dx > 0) at = { edge: 'right', out: dx, to: rowSlots[i + 1] ?? null };
+		else if (y <= NEAR && dy < 0) at = { edge: 'top', out: -dy, to: null };
+		else if (y >= 899 - NEAR && dy > 0) at = { edge: 'bottom', out: dy, to: null };
+		if (at && (at.edge === 'left' || at.edge === 'right') && at.to === null) at = null; // no screen that way: the edge just stops it
+		if (at && at.to !== null && !one) {
+			// Side by side, the next screen is right there: go straight on.
+			crossTo(at.to, at.edge === 'right' ? 0 : 1151, cy);
 			return;
 		}
-		// Overshoot is kept only where pushing does something; elsewhere the edge stops the pointer.
-		rowAt = { slot, x: next !== undefined ? nx : cx, y: ny };
-		push = vside ? { slot, edge: vside, amount: vover / PUSH_LEAVE, to: null } : next !== undefined && side ? { slot, edge: side, amount: over / PUSH_SWITCH, to: next } : null;
+		const going = push && push.slot === slot ? push : null;
+		const inward = going && ((going.edge === 'left' && dx > 0) || (going.edge === 'right' && dx < 0) || (going.edge === 'top' && dy > 0) || (going.edge === 'bottom' && dy < 0));
+		const need = (/** @type {string} */ edge) => (edge === 'top' || edge === 'bottom' ? PUSH_LEAVE : PUSH_SWITCH);
+		let pushed = 0;
+		let edge = /** @type {'left' | 'right' | 'top' | 'bottom' | null} */ (null);
+		let to = /** @type {number | null} */ (null);
+		if (at) {
+			edge = at.edge;
+			to = at.to;
+			pushed = (going && going.edge === at.edge ? going.amount * need(at.edge) : 0) + at.out;
+		} else if (going && inward) {
+			edge = going.edge;
+			to = going.to;
+			const back = Math.abs(going.edge === 'left' || going.edge === 'right' ? dx : dy);
+			pushed = going.amount * need(going.edge) - back;
+		}
 		clearTimeout(pushTimer);
-		if (push)
-			pushTimer = setTimeout(() => {
-				// A pause springs the push back to the edge.
-				if (rowAt) rowAt = { slot: rowAt.slot, x: clamp(rowAt.x, 1151), y: clamp(rowAt.y, 899) };
-				push = null;
-			}, 700);
+		if (!edge || pushed <= 0) {
+			push = null;
+			return;
+		}
+		if (pushed >= need(edge)) {
+			if (edge === 'top' || edge === 'bottom') leaveRow();
+			else if (to !== null) crossTo(to, edge === 'right' ? 0 : 1151, cy);
+			return;
+		}
+		push = { slot, edge, amount: pushed / need(edge), to };
+		// A pause springs the push back.
+		pushTimer = setTimeout(() => (push = null), 700);
 	}
 
 	/** Go on to screen `next` in the row, at `x`, with the Sun's cursor put there if it has the mouse. @param {number} next @param {number} x @param {number} y */

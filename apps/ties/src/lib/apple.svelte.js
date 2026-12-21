@@ -396,9 +396,13 @@ class AppleEngine {
 		return korzApple.snapshot();
 	}
 
-	/** The screen as a PNG, for a snapshot's picture; null on microM8. */
-	async picture() {
-		return this.id === 'microm8' ? null : korzApple.picture();
+	/**
+	 * The screen as a PNG, for a snapshot's picture; null on microM8. Not named `picture`: that is
+	 * the getter the screen angel reads the live frame from, and a method of the same name would
+	 * replace it.
+	 */
+	async picturePng() {
+		return this.id === 'microm8' ? null : korzApple.picturePng();
 	}
 
 	/** @param {Map<string, Uint8Array>} files */

@@ -123,6 +123,38 @@ export const ABOUT = {
 		],
 		songs: [SONGS.pitchDark, SONGS.walkthrough, SONGS.textAdventure, SONGS.allThisTime, SONGS.internetSucks]
 	},
+	haunt: {
+		id: 'haunt',
+		title: 'About Haunt',
+		lines: [
+			"John Laird wrote Haunt at Carnegie-Mellon from 1979 to 1982, as a text adventure written entirely in rules for OPS4, a production system that ran in MacLisp. He went on to build Soar, a general architecture for intelligent behaviour built from the same kind of rules.",
+			"The game starts at a bus stop. Walking only brings you back to the same corner: wait for the bus, enter it with your tokens, and get off at the gate of CHEZ MOOSE, the mansion whose treasures are yours if you get them out and leave alive. STOP ends the game and gives your score."
+		],
+		links: [
+			{ label: 'Haunt sources', url: 'https://github.com/PDP-10/its/tree/f2d00b83d7405c647547eb82e284aa66f3e3da69/src/haunt', title: 'The OPS4 rules for Haunt, and OPS4 itself, in the ITS sources this page runs' },
+			{ label: 'John Laird', url: 'https://en.wikipedia.org/wiki/John_E._Laird', title: "Haunt's author, later a creator of the Soar cognitive architecture" },
+			{ label: 'Soar', url: 'https://en.wikipedia.org/wiki/Soar_(cognitive_architecture)', title: 'The architecture Laird built after Haunt, from production rules' },
+			{ label: 'OPS5', url: 'https://en.wikipedia.org/wiki/OPS5', title: 'The rule language that followed OPS4, the one Haunt was written in' },
+			{ label: "MIT's Zork on ITS", url: '/machine/games/zork/', title: 'Another adventure from the same years, on the same machine' },
+			{ label: 'Adventure on ITS', url: '/machine/games/adventure/', title: "Crowther and Woods' Colossal Cave, which started the genre" }
+		],
+		songs: [SONGS.textAdventure, SONGS.pitchDark, SONGS.walkthrough]
+	},
+	adventure: {
+		id: 'adventure',
+		title: 'About Adventure',
+		lines: [
+			"Will Crowther wrote Adventure at BBN in 1976, in FORTRAN on a PDP-10, drawing on the caves he had mapped in Kentucky. Don Woods found it at Stanford in 1977 and, with Crowther's blessing, expanded it into the Colossal Cave game that spread to computers everywhere.",
+			"It is the game Zork and MUD grew out of. Commands are one or two words; the first five letters of each word count."
+		],
+		links: [
+			{ label: 'Adventure sources', url: 'https://github.com/PDP-10/its/blob/f2d00b83d7405c647547eb82e284aa66f3e3da69/src/games/advent.f4', title: 'The FORTRAN source this page runs, from the ITS sources' },
+			{ label: 'Colossal Cave Adventure', url: 'https://en.wikipedia.org/wiki/Colossal_Cave_Adventure', title: 'Its history, from Crowther and Woods on' },
+			{ label: "MIT's Zork on ITS", url: '/machine/games/zork/', title: 'The game MIT wrote after playing Adventure' },
+			{ label: 'MUD on TOPS-10', url: '/machine/games/mud/', title: 'Essex MUD, the first multi-user dungeon' }
+		],
+		songs: [SONGS.pitchDark, SONGS.walkthrough, SONGS.textAdventure]
+	},
 	mud: {
 		id: 'mud',
 		title: 'About MUD',
