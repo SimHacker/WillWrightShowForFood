@@ -29,3 +29,6 @@ export { type DisplayOpts, ItsDisplay, TD } from "./its-display.js";
 export { type ItsJob, type ItsJobState, type ItsJobs, type ItsJobTable, type ItsTree, itsJobOnTty, itsJobs, itsJobTable } from "./its-jobs.js";
 export { ITS_DDT, type ItsSym, itsAddress, itsSymbol, itsSymbols, keepTtyPresent, setSystemLog, squoze, unsquoze } from "./its-symbols.js";
 export { Ka10 } from "./ka10.js";
+export { itsJobCore, itsPageMaps, type JobCore } from "./its-core.js";
+export { Mdl, type MdlGlobal, type MdlValue } from "./mdl.js";
+export { type ZorkActor, type ZorkExit, type ZorkGuard, type ZorkState, type ZorkThing, type ZorkVillain, zorkState } from "./zork.js";

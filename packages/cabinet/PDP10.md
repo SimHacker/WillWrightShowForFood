@@ -1010,6 +1010,33 @@ does not pop again while it is playing, and it does not pop again until Zork has
 The same tables start Code Monkey after ten minutes in MIDAS, TECO, MACRO or another coding program
 ([EASTER-EGGS.md](EASTER-EGGS.md)).
 
+### Zork and MDL, read out of core
+
+Two nodes on Zork's page read the memory of the job the console types to, every half second, while
+they are open and the job waits for a key. They read only.
+
+- `itsJobCore` (`src/ka10/its-core.ts`) follows the job's page map, which ITS keeps at `UPGMP` in
+  its user variables, and copies the job's memory as the job sees it. A page Zork has not used yet
+  is not in core, and what is on it is reported as not in core. Playing brings more in.
+- `Mdl` (`src/ka10/mdl.ts`) reads MDL's own type table, so Zork's `ROOM`, `ADV` and `OBJECT` are
+  found by name, then every global on the global stack, and prints values as MDL would. The MDL
+  Globals node lists them all, by name or type, and opens any of them as deep as it goes. What is
+  open is kept as a path from the global, because the garbage collector moves objects.
+- `zorkState` (`src/ka10/zork.ts`) knows the order of the slots in `LCF; DEFS`. The Zork Dashboard
+  node shows the room and its exits, who is where with what, and every thing in the game that is in
+  core. The thief on his rounds is in no room; his demon's record, `ROBBER-DEMON`, says where he is.
+
+The troll and `TROLL-FLAG` are shown side by side. Three exits from the Troll Room ask the flag, not
+the troll. Only his death or being knocked out sets it (`LCF; ACT1`, `TROLL`), so if he goes any
+other way the exits still say he fends you off. The panel turns red when the two disagree. In this
+version (`ROOMS 395`) `GIVE TROLL TO TROLL` answers "You are not carrying that", because `DROPPER`
+wants the gift in your hands, so the bug cannot be reached that way here.
+
+Checked by `src/ka10/mdl.test.ts`, which builds the disagreement in a made memory, and by
+`apps/ties/scripts/zork-dashboard-check.mjs`, which plays to the troll in a browser. To come: writing
+as well as reading. Stepping into the robot should take only `WINNER` and `HERE`, as `COMMAND`
+(`LCF; ROOMS`) sets them when you tell him to do something.
+
 ### Terminals, next
 
 **SUPDUP.** The display is built for the console (above). ITS's `Software` type, `%TNSFW`, is

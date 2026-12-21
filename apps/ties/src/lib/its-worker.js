@@ -34,11 +34,16 @@
 // { type: 'jobs', jobs, trees }; on TOPS-10 as SYSTAT reads them through GETTAB's tables
 // (ka10/tops10-jobs.ts), posted as { type: 'jobs10', jobs }; each when anything but a PC changed.
 //
+// MDL: watch ({ globals, zork, open }) asks for the memory of the job the console types to, read
+// at the same pace while anything is wanted, and only while that job waits for a key, so nothing
+// is half changed. Answers mdl when it differs: { job, globals, opened, zork }, or { job, none }
+// when the job is not an MDL. `open` holds paths into the globals (ka10/mdl.ts, follow), as JSON.
+//
 // Snapshots, between slices: save ({ n }) answers saved ({ n, cycles, files }), the machine's
 // snapshot directory (ka10/snapshot.ts) with PAGE_FILE beside it; load ({ n, files }) puts one
 // back into the machine running, which must be the same system on the same packs, and answers
 // loaded ({ n }). Either answers snapError ({ n, message }) instead.
-import { ItsMachine, MemoryStore, Tops10Machine, itsJobTable, itsJobs, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip } from '@wwsff/cabinet/ka10';
+import { ItsMachine, MemoryStore, Tops10Machine, Mdl, itsJobCore, itsJobOnTty, itsJobTable, itsJobs, itsPageMaps, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip, zorkState } from '@wwsff/cabinet/ka10';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
@@ -216,6 +221,14 @@ let jobTable10 = null;
 let onTops10 = false;
 let jobsAt = 0;
 let jobsKey = '';
+/** What the page is looking at in MDL. @type {{ globals: boolean, zork: boolean, open: string[] }} */
+let watching = { globals: false, zork: false, open: [] };
+let mdlAt = 0;
+let mdlKey = '';
+/** @type {number | null} */
+let pageMaps = null;
+/** @type {import('@wwsff/cabinet/ka10').JobCore | undefined} */
+let jobCore;
 /** What `start` booted, and the packs' file names: a snapshot loads only onto the same. */
 let system = '';
 /** @type {string[]} */
@@ -290,6 +303,36 @@ function halted(why) {
 	return true;
 }
 
+/** @param {import('@wwsff/cabinet/ka10').Ka10} cpu @param {import('@wwsff/cabinet/ka10').ItsJobTable} table */
+function lookAtMdl(cpu, table) {
+	const job = itsJobOnTty(itsJobs(cpu, table), 0)?.job;
+	if (!job || job.state !== 'blocked') return;
+	pageMaps ??= itsPageMaps(cpu);
+	if (pageMaps === null) return;
+	jobCore = itsJobCore(cpu, table, pageMaps, job.number, jobCore);
+	const mdl = Mdl.find(jobCore.words);
+	const name = job.xjname || job.jname;
+	/** @param {import('@wwsff/cabinet/ka10').MdlValue} v */
+	const row = (v) => ({ type: v.type, text: mdl?.print(v, 1).slice(0, 300) ?? '', more: !!mdl?.inside(v, 1) });
+	const answer = !mdl
+		? { job: name, none: true }
+		: {
+				job: name,
+				globals: watching.globals ? mdl.globals().map((g) => ({ name: g.name, oblist: g.oblist, ...row(g.value) })) : null,
+				opened: Object.fromEntries(
+					watching.open.map((key) => {
+						const [global, oblist, ...path] = JSON.parse(key);
+						const v = mdl.follow(global, oblist, path);
+						return [key, (v && mdl.inside(v)?.map(row)) ?? null];
+					})
+				),
+				zork: watching.zork ? zorkState(mdl) : null
+			};
+	const key = JSON.stringify(answer);
+	if (key !== mdlKey) post({ type: 'mdl', ...answer });
+	mdlKey = key;
+}
+
 function slice() {
 	if (stopped || !m) return;
 	const cpu = m.cpu;
@@ -332,6 +375,10 @@ function slice() {
 			if (key !== jobsKey) post({ type: 'jobs', ...all });
 			jobsKey = key;
 		}
+	}
+	if (up && jobTable && (watching.globals || watching.zork) && t0 - mdlAt > JOBS_MS) {
+		mdlAt = t0;
+		lookAtMdl(cpu, jobTable);
 	}
 	if (onTops10 && t0 - jobsAt > JOBS_MS) {
 		jobsAt = t0;
@@ -465,7 +512,8 @@ function loadSnapshot(n, files) {
 	symbolsSent = false;
 	sysLogSet = null;
 	jobTable = jobTable10 = null;
-	jobsKey = '';
+	pageMaps = null;
+	jobsKey = mdlKey = '';
 	anchor = null;
 	lastActive = performance.now();
 	lastInstructions = m.cpu.instructions;
@@ -513,6 +561,10 @@ onmessage = (e) => {
 		} catch (err) {
 			post({ type: 'snapError', n: msg.n, message: err instanceof Error ? err.message : String(err) });
 		}
+	} else if (msg.type === 'watch') {
+		watching = msg.watching;
+		mdlAt = 0;
+		mdlKey = '';
 	} else if (msg.type === 'peek' && m) {
 		const cpu = m.cpu;
 		const user = !!msg.user;

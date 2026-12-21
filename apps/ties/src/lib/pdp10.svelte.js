@@ -116,6 +116,7 @@ export const BAUDS = [
 /** A program prints at this until the person picks a baud: the boot before it prints Instant. */
 const FIRST_BAUD = 9600;
 /** @typedef {'paper' | 'glass' | 'display'} View */
+/** A value in MDL's memory: its type, as MDL would print it, and whether it opens. @typedef {{ name: string, oblist: number, type: string, text: string, more: boolean }} MdlRow */
 export const VIEWS = /** @type {{ id: View, label: string, title: string }[]} */ ([
 	{ id: 'paper', label: 'Paper', title: 'A printing teletype: everything printed stays on the paper, to scroll back through' },
 	{ id: 'glass', label: 'Glass', title: 'A glass teletype: 24 lines on a screen, scrolling; ITS erases rubouts and stops at --More-- for each screenful' },
@@ -171,6 +172,13 @@ class Pdp10 {
 	jobs = $state.raw(null);
 	/** TOPS-10's jobs, read out of core through GETTAB's tables every half second. @type {import('@wwsff/cabinet/ka10').Tops10Job[] | null} */
 	jobs10 = $state.raw(null);
+	/**
+	 * What the panels watching MDL see: the globals, what is open under them, and Zork's state.
+	 * @type {{ job: string, none?: boolean, globals?: MdlRow[] | null, opened?: Record<string, MdlRow[] | null>, zork?: import('@wwsff/cabinet/ka10').ZorkState | null } | null}
+	 */
+	mdl = $state.raw(null);
+	/** @type {{ globals: boolean, zork: boolean, open: string[] }} */
+	#watching = { globals: false, zork: false, open: [] };
 	/** @type {{ pc: string, pass: boolean | null } | null} */
 	halt = $state.raw(null);
 	/** The KA10's pace while it is quiet, or all the time without `zoom`: 1 a real KA10, Infinity flat out. */
@@ -340,10 +348,12 @@ class Pdp10 {
 		this.symbols = [];
 		this.jobs = null;
 		this.jobs10 = null;
+		this.mdl = null;
 		this.title = entry.title;
 		this.running = true;
 		const w = new Worker(new URL('./its-worker.js', import.meta.url), { type: 'module' });
 		this.#worker = w;
+		w.postMessage({ type: 'watch', watching: this.#watching });
 		w.onmessage = (e) => this.#heard(e.data);
 		w.onerror = (e) => {
 			this.error = e.message || 'the worker failed';
@@ -428,6 +438,12 @@ class Pdp10 {
 		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
 		this.display = this.#shown();
 		if (shown.told !== undefined) this.told = /** @type {View | null} */ (shown.told);
+	}
+
+	/** Watch MDL's memory, or stop: each panel sets its own part. @param {Partial<{ globals: boolean, zork: boolean, open: string[] }>} what */
+	watch(what) {
+		this.#watching = { ...this.#watching, ...what };
+		this.#worker?.postMessage({ type: 'watch', watching: this.#watching });
 	}
 
 	/** Ask for `count` words from `from`, as ITS sees them or, with `user`, the job running now; `mem` gets them. @param {number} from @param {number} count @param {boolean} user */
@@ -658,6 +674,7 @@ class Pdp10 {
 		else if (msg.type === 'symbols') this.symbols = msg.list;
 		else if (msg.type === 'jobs') this.jobs = { jobs: msg.jobs, trees: msg.trees };
 		else if (msg.type === 'jobs10') this.jobs10 = msg.jobs;
+		else if (msg.type === 'mdl') this.mdl = msg;
 		else if (msg.type === 'console') this.#showPaper(msg.shown);
 		else if (msg.type === 'saved' || msg.type === 'loaded' || msg.type === 'snapError') {
 			const asked = this.#asked.get(msg.n);
