@@ -74,15 +74,15 @@ incrementally open stuff up. But you can find out what is possible to open."
 - Going to a place brings it out first if it is put away, from anywhere: the toolbar's find in
   the outline, a link from the Korz browser into Memory, a link into the viewer.
 - A new visitor to a SPARC page sees one node, its guide, where there were nineteen, and under
-  it a line saying how many places are put away, in which groups, with ☰ Places in it.
+  it a line saying how many places are put away, in which groups, with 🥧 Places in it.
 - For whoever wants it all: "Everything out" and "Back to the start", in the menu under This
   page.
 
 ## The base menu
 
-One menu from which everything on the page can be found and opened: ☰ Places in the toolbar, a
+One menu from which everything on the page can be found and opened: 🥧 Places in the toolbar, a
 right press on the page's background (Shift-right-click is still the browser's own menu), the
-mouse's side buttons anywhere, and Enter on ☰ Places from the keyboard.
+mouse's side buttons anywhere, and Enter on 🥧 Places from the keyboard.
 
 - This page's own guide and this program's places come first, then the groups, each a submenu,
   the deep ones (looking inside, this page) last. At most eight to a pie.
@@ -98,7 +98,7 @@ mouse's side buttons anywhere, and Enter on ☰ Places from the keyboard.
 Every outline row is a frame, and has the frame's view menu, as PSIBER's tabbed frames had: a
 pie of what can be done with any frame, the same directions on every one. It opens from the
 row's handle, an emoji at its left end big enough to point at (each node can choose its own,
-🎬 for Play; 🪟 otherwise): press it and flick, or click it and the menu stays up to be clicked
+🎬 for Play; 🥧 otherwise, the pie being the sign of a menu): press it and flick, or click it and the menu stays up to be clicked
 in. A right press on the row, or the Menu key (or Shift-F10) on its title, opens the same pie.
 
 - the centre opens or closes it;
@@ -144,7 +144,7 @@ Next for readouts:
 - **Graphs and widgets** as readouts (`widget`), for a value over time.
 - **Dragging an item out** onto a frame or the toolbar to make it a button there.
 
-**The page's handle.** Every machine page has a handle in its bottom left corner, ☰, that is
+**The page's handle.** Every machine page has a handle in its bottom left corner, 🥧, that is
 always there: nothing closes it, nothing puts it away, so the page's menu (Places, with its
 commands) can always be reached, whatever has been put away or taken out of the toolbar.
 
@@ -293,19 +293,15 @@ they want to be.
 
 ## To watch
 
-- The pie needs the screen edge handled: opened near the bottom, the south slice's list runs
-  off the window. MicropolisCore's virtual-pointer-and-pie-cursors.md weighs clamping the menu
-  against bringing labels to the pointer.
 - The places are known only once drawn. A node could declare its children's titles without
   drawing them, so the pie knows a closed node's insides.
 - "More…" keeps each pie to eight, but it groups by position in the outline, not by meaning.
   Grouping the outline's nodes into a few named top places (the machine, its screens, its
   devices, looking inside, the guides) would give submenus people can predict; the outline's
   order is only a stand-in for importance.
-- The three-surface rule (keyboard, pie, direct manipulation, one command) now holds for going
-  to a place and for a row's own operations (its buttons and keys, its pie, dragging its grip).
-  It doesn't yet for the toolbar's (putting in, taking out, reordering), which have buttons and
-  dragging but no pie and little keyboard.
+- The three-surface rule (keyboard, pie, direct manipulation, one command) holds for going to a
+  place, for a row's own operations (its buttons and keys, its pie, dragging its grip), and for
+  the toolbar's slots (arrow keys, a right-press pie, dragging).
 - Where the PDP-7's cabinet is embedded in an article, it keeps its whole outline: the shelf is
   for the machine's own page.
 - A right press on the page now opens a pie, not the browser's menu, except with Shift. Worth

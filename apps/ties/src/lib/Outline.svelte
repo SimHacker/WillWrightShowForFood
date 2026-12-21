@@ -39,7 +39,7 @@
 	 * `wrap`: a readout that is text to read, drawn below the pie as its note.
 	 */
 	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, children: Snippet }} */
-	let { icon = '🪟', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
+	let { icon = '🥧', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
@@ -309,7 +309,7 @@
 			class="handle"
 			aria-haspopup="menu"
 			aria-label={`${title}: its menu`}
-			title={`${title}: press for its menu, flick toward an item and let go, or click and pick. Move it, put it away, give it a tab of its own, Places, and what ${title} offers`}
+			title={`🥧 ${title}: press for its menu, flick toward an item and let go, or click and pick. Move it, put it away, give it a tab of its own, Places, and what ${title} offers`}
 			onpointerdown={handleDown}
 			onkeydown={handleKey}
 			onclick={(e) => e.preventDefault()}>{icon}</button
@@ -346,7 +346,7 @@
 			>
 		{/if}
 		{#if canPutAway}
-			<button type="button" class="pin away" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (☰, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
+			<button type="button" class="pin away" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (🥧, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
 		{/if}
 		{#if actions}<span class="actions">{@render actions()}</span>{/if}
 		{#if typeof summary === 'string'}

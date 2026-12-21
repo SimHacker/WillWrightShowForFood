@@ -14,7 +14,7 @@ gets the keyboard.
 
 The page opens logged in as `don`, with OpenWindows 3 up on the color screen
 (`openwin -dev /dev/cgthree0`): a short console `jet` at the top and a `jet` with a shell under
-it. The monochrome console is put away: ☰ Places, Screens, "Screen 1: bwtwo" brings it out, to
+it. The monochrome console is put away: 🥧 Places, Screens, "Screen 1: bwtwo" brings it out, to
 read the boot and the messages SunOS writes there. Either screen can go to a tab of its own,
 to drag to another monitor and fill it. The X windows are framed by Don's Open Window Manager (`owm.ps`)
 with TNT 3.0.2 tab windows, not by `olwm`, and the NeWS windows get the same tabs from

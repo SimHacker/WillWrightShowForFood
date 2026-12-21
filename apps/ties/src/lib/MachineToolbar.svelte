@@ -348,7 +348,7 @@
 				draggable="true"
 				tabindex={way === 'row' ? -1 : 0}
 				aria-label="Move {c.label}: drag it, or the arrow keys; press it to find {c.label} in the outline"
-				title="Drag to move {c.label}, or use the arrow keys on this. Click: find {c.label} in the outline ({SEEK} on it does too)."
+				title="Drag to move {c.label}, or use the arrow keys on this. Click: find {c.label} in the outline ({SEEK} on it does too). 🥧 Right press: its menu."
 				onclick={() => bar.seek(c.id)}
 				ondragstart={(e) => start(e, c.id, layout)}
 				ondragend={end}

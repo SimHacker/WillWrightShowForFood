@@ -158,7 +158,7 @@
 	}
 </script>
 
-<span class={['vmouse', { dragging }]} title="The Sun mouse: drag its body to move the Sun's pointer with no button down. Click a button to click; press one and flick up to hold it down, down to let it go, right to double-click">
+<span class={['vmouse', { dragging }]} title="The Sun mouse: drag its body to move the Sun's pointer with no button down. Click a button to click; 🥧 press one and flick up to hold it down, down to let it go, right to double-click">
 	<span class="buttons">
 		{#each buttons as b (b.id)}
 			<button

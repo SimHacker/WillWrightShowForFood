@@ -86,14 +86,14 @@
 		type="button"
 		class="handle"
 		aria-label="This page's menu: Places"
-		title="This page's menu, always here: everything on the page, out or put away. Press and flick, or click"
+		title="🥧 This page's menu, always here: everything on the page, out or put away. Press and flick, or click"
 		onpointerdown={fromButton}
-		onkeydown={fromKey}>☰</button
+		onkeydown={fromKey}>🥧</button
 	>
 {/if}
 
 {#if button}
-	<button type="button" class={['places', { compact }]} title="The page's places as pie menus: press, flick toward one, let go. The mouse's side buttons open it anywhere" onpointerdown={fromButton} onkeydown={fromKey}>☰ Places</button>
+	<button type="button" class={['places', { compact }]} title="🥧 The page's places as pie menus: press, flick toward one, let go. The mouse's side buttons open it anywhere" onpointerdown={fromButton} onkeydown={fromKey}>🥧 Places</button>
 {/if}
 
 {#if at && menu}

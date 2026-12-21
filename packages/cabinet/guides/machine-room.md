@@ -12,12 +12,12 @@ Every machine in the Machine Room (the PDP-7, the Apple ][, the PDP-10 and the S
 
 A machine page has many more parts than anyone wants at once: the drives, the network, memory, the debugger, the music, preferences, and what the Machine Room is. They start put away, and a line under the outline says how many and of what kind; what starts out is what the program on the page needs first.
 
-☰ Places lists every part of the page, out or put away. Open it any of four ways:
+🥧 Places lists every part of the page, out or put away. Open it any of four ways:
 
-- press ☰ Places in the toolbar;
+- press 🥧 Places in the toolbar;
 - press the right mouse button on the page's background (hold Shift for the browser's own menu);
 - press one of the mouse's side buttons, anywhere;
-- from the keyboard, Tab to ☰ Places and press Enter.
+- from the keyboard, Tab to 🥧 Places and press Enter.
 
 This page's guide and this program's own parts come first, then groups: guides, screens, the machine, the network, looking inside, this page. A part marked ＋ is put away: choosing it brings it out into the outline, opens it, and goes to it. A part that is already out is just gone to. Under "This page", "Everything out" brings the whole outline at once, and "Back to the start" puts it back as it began.
 
@@ -32,14 +32,14 @@ Places is a pie menu, and so are the menus on rows and controls. The items are r
 - Let go in the middle to choose nothing. In a menu inside a menu, the middle goes back. With the back slice on in Preferences, so does a Back item opposite the way you came in.
 - Once you know where an item is, you don't have to wait for the menu. Press, flick, and let go: the menu only draws when your hand stops, and a quick flick chooses without it.
 - The menu's name is above it. Below it is what the item you point at does, or what the whole menu is for while you point at nothing.
-- Items you can choose are white with round corners. Square grey boxes, like the name and the description, are information to read, not choices.
-- An item that opens another menu ends with a small mark: 🥧 for a pie, ☰ for a list. Preferences can change the marks to arrows or turn them off.
+- Items you can choose are white with round corners. Square grey boxes, like the name and the description, are information to read, not choices. Letting go on one, or clicking it, reads it aloud to a screen reader and leaves the menu up.
+- 🥧 marks anything that opens a pie: a row's handle, Places, and the start of a tooltip. An item that opens another menu ends with a small mark: 🥧 for a pie, ☰ for a list. Preferences can change the marks to arrows or turn them off.
 
 From the keyboard: the arrow keys aim (two together aim between them), Tab steps through every item, Enter chooses, Escape closes. A numeric keypad picks by direction at once: 8 is up, 6 is right, 5 is the middle.
 
 ## Rows
 
-Each row of the outline opens and closes with a click. The emoji at the left end of a row is its handle: press it for the row's pie, or click it and the pie stays up to be clicked in. A right press on a row, or the Menu key on its title, opens the same pie. It has the same directions on every row:
+Each row of the outline opens and closes with a click. The emoji at the left end of a row is its handle (🥧 unless the row has one of its own): press it for the row's pie, or click it and the pie stays up to be clicked in. A right press on a row, or the Menu key on its title, opens the same pie. It has the same directions on every row:
 
 - the middle opens or closes it;
 - up and down move it up or down the outline (so does dragging its ⠿ grip, or Alt with the up and down arrows);
