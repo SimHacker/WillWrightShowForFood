@@ -8,6 +8,24 @@ save files and family albums as The Sims Exchange let them.
 
 Markers: **[decided]**, **[proposed]**, **[open]**.
 
+## Principles [decided] (Don, 21 December 2026)
+
+- **No sign-in for anything safe to do anonymously.** Browsing, reading, running any machine,
+  playing, following a show, saving snapshots in your own browser, and downloading anything that
+  is published (the library, a show's snapshots, your own snapshots from your browser) need no
+  account. Published things are read-only to anyone who isn't their owner.
+- **Your data is yours.** What you make is kept in your own browser until you choose to put it
+  on the server, and on the server it belongs to you: you can download all of it, at any time,
+  in plain files, and delete it. Nothing of yours is shared without your consent, and the site
+  says plainly what is kept and who can see it.
+- **Sign up at the moment you need to, without losing anything.** When you do something that
+  needs an account (publishing a snapshot, joining a game that asks for one, keeping files on the
+  server), the page offers sign-up or sign-in there and then, and what you were doing carries on
+  afterwards: the snapshot you were about to publish is still there, now in your account.
+- **Once signed in, capabilities are granted, not assumed.** A new account can keep and share its
+  own things. Anything more (hosting rooms, publishing to a show, moderating) is a role or a
+  grant, given deliberately, each one narrow, and visible to the person holding it.
+
 ## Where it stands
 
 | Piece | Today |
@@ -285,12 +303,17 @@ migrate the hashes.
 
 ### Signing in [proposed]
 
-The sign-in page lives at a path nothing links to, set by `HYPERTIES_DOOR` in
-`/data/secrets/hyperties/door.env`, never in this public repo. Caddy routes it to the container by
-the same variable. The page signs in, signs out, links more accounts and makes API keys. The
-public site shows nothing different to a visitor; a signed-in user sees a small badge on the
-machine pages with their name and the server shelf. The unlisted path keeps the site clean; the
-sessions and roles are what protect anything.
+Sign-up and sign-in are offered where they are needed, in the page, as the principles say: a
+small dialog over what you are doing, which closes back into it. A visitor who never needs an
+account never sees a sign-in form. A signed-in user sees a small badge on the machine pages with
+their name, their server shelf, and a page of their own: their accounts (ways to sign in), their
+roles and grants, their files, Download everything, and Delete my account.
+
+Until public sign-up opens, the first accounts (Don's, as admin, and people trusted with demos)
+use a sign-in page at a path nothing links to, set by `HYPERTIES_DOOR` in
+`/data/secrets/hyperties/door.env`, never in this public repo, and routed by Caddy from the same
+variable. It stays as the admin's door afterwards. The sessions and roles are what protect
+anything; the unlisted path only keeps sign-up closed until it is ready.
 
 The rooms container checks the same session cookie through `/api/auth/session` before letting
 anyone host, join or rlogin.
@@ -442,5 +465,8 @@ can act on anyone on the server.
   cartridges. People make their own, in the browser, synced when they choose.
 - **[decided]** Reading the library needs no sign-in; writing anything does. Nothing of a
   person's goes to the server, or from their storage to anyone, without their asking.
+- **[decided]** Anonymous use of everything safe to do anonymously, downloads included; sign-up
+  in context when needed, carrying on what you were doing; your data downloadable and deletable
+  by you; roles and grants given deliberately and narrowly (Principles, 21 December 2026).
 - **[open]** The promotion threshold, and the first storage to promote to (Cloud Storage with
   Cloud CDN, or R2).
