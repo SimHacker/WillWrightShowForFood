@@ -30,6 +30,11 @@ flows-from-it:                 # candidate follow-up shows (from will-wright-ser
     topic: "Will plays SimCity and talks: a city from bare land, saying why as he goes. Recorded with snapshots anyone can take over."
     consent: not_asked
     design: ../../process/live-software-interviews.md  # Will Wright plays SimCity
+  - id: will-roasts-hyperlook-simcity
+    topic: "Will plays SimCity HyperLook Edition cold and roasts Don's user interface, drag queen style: the screws in the corners, the menus, Don's own voice as the sound effects."
+    consent: not_asked  # Will's own lines or none; the jokes in the design are Don's
+    fallback: "a drag queen roasts, Will as expert witness"
+    design: ../../process/live-software-interviews.md
   - id: will-and-don-simcitynet
     topic: "Will and Don share one city in Multi Player SimCity for X11 (1993), voting and talking each other into things."
     consent: not_asked

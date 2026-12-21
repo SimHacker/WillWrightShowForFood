@@ -83,8 +83,8 @@ Built once, used by all of them, in order:
 
 ## Will Wright plays SimCity [proposed]
 
-Two recordings (Don, 21 December 2026). Will accepted the show in July; he hasn't been asked about
-these two yet.
+Three recordings (Don, 21 December 2026). Will accepted the show in July; he hasn't been asked about
+these yet.
 
 **Will plays and talks.** SimCity HyperLook Edition on the SPARCstation, or whichever version he
 likes. He builds a city from bare land and says why as he goes: what he looks at first, what he
@@ -96,6 +96,30 @@ cooperative game with voting, so the two players have to talk each other into th
 conversation comes from the game. Don builds fast with the pie menus. Don Norman's question to him
 was ["Isn't the whole point of SimCity how you think?"](crazy-idea-jam.md#pie-menus-put-out-fires),
 and Will is the person to ask.
+
+**The roast.** Will plays SimCity HyperLook Edition cold and reads its user interface to filth, the
+way a drag queen would: harsh, funny because it's true, and loving. The interface is Don's, so Don
+is the one being roasted, and he asked for it. His opening line, to show how it's done: "Oh honey,
+your window frames are so performatively skewmorphic, with actual screws in each corner. They're not
+pop-up windows, they're screw-up windows!"
+
+The targets ([screenshot](../characters/don-hopkins/media/micropolis-gallery/hyperlook-simcity-sun.png)):
+
+- a screw in every corner of every window, the pop-up menus with their own bolt, and brushed-metal
+  gray as far as the eye can see;
+- the Priority menu: Snore Snore, Putter Putter, Chug Chug, Tick Tock, Buzz Buzz, Zoom Zoom, Flat Out!;
+- the Time menu, which goes past Fast to Faster, Even Faster, Hyper Turbo and Like an Arrow;
+- two pie menus over a city already buried in windows;
+- the About box, with five logos;
+- all of it drawn in PostScript, a language for printers;
+- the sound effects, which are Don's own voice: the "uh-uh", the "oops", the menu items read aloud.
+  Drawing with the tools plays, mixes and repeats them, so whoever is roasting can make Don heckle
+  himself in rhythm.
+
+Will says his own lines, or none. Nobody writes jokes and puts them in his mouth: the ones here are
+Don's. If it isn't Will's kind of fun, a drag queen can do it, with Will beside her as the
+expert witness. Don answers from the next chair, and the fixes people laugh loudest at become
+issues.
 
 What is kept from each:
 
