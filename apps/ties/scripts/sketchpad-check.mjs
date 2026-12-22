@@ -123,6 +123,52 @@ const whole = await shape();
 await memberPie('Lines', 0, -60, 'pie-members', [0, -60]); // in drawing 2
 ok('remember makes two lines an instance', (await count('Lines')) === 1 && (await count('Instances')) === 1);
 ok('joined to the third at both ends', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); return [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
+// Turn and Resize show what they would do on the instance itself, notch by notch, and cancelling puts it back.
+{
+	const posed = () => inFrame(() => { const i = [...app.drawing().things].find((t) => 'master' in t); return [(i.angle * 180) / Math.PI, i.size, ...[...i.attachers].flatMap((h) => [h.x, h.y])]; });
+	const same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1e-6);
+	const turned = (a, b) => Math.round((((b[0] - a[0]) % 360) + 540) % 360) - 180;
+	const r = await p.getByRole('region', { name: 'Instances' }).locator('li button').first().boundingBox();
+	const [x, y] = [r.x + 60, r.y + r.height / 2];
+	/** Its submenu at (dx, dy), then the pointer out `d` that way. */
+	const openAt = async (dx, dy) => (await pieUp(x, y, dx, dy), await p.waitForTimeout(400));
+	const out = async (dx, dy, deg, d) => (await p.mouse.move(x + dx + d * Math.sin((deg * Math.PI) / 180), y + dy - d * Math.cos((deg * Math.PI) / 180), { steps: 5 }), await p.waitForTimeout(80), posed());
+	const shotOf = async (name) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${name}.png` });
+	const w0 = await posed();
+	await openAt(60, 0);
+	const one = await out(60, 0, 252, 80);
+	const two = await out(60, 0, 252, 170);
+	await shotOf('pie-turn');
+	const flip = await out(60, 0, 180, 76);
+	ok(`turn shows each notch as it is pulled (${[one, two, flip].map((q) => turned(w0, q))})`, turned(w0, one) === 45 && turned(w0, two) > 45 && turned(w0, two) % 45 === 0 && Math.abs(turned(w0, flip)) === 180);
+	await p.keyboard.press('Escape');
+	await p.waitForTimeout(500);
+	ok('and cancelling puts it all back', same(w0, await posed()));
+	await openAt(45, 45);
+	const big = await out(45, 45, 0, 170);
+	await shotOf('pie-resize');
+	const near = [];
+	for (const d of [30, 33, 36, 140, 143]) near.push((await out(45, 45, 0, d))[1] / w0[1]);
+	ok(`bigger grows with every few pixels (${near.map((v) => v.toFixed(3))})`, near.every((v, i) => v > (near[i - 1] ?? 1)));
+	const small = await out(45, 45, 180, 76);
+	const twice = [];
+	for (const d of [80, 170, 215]) twice.push((await out(45, 45, 90, d))[1] / w0[1]);
+	ok(`double goes by doubling (${twice})`, twice.every((v) => Math.abs(Math.log2(v) - Math.round(Math.log2(v))) < 1e-9) && twice[2] > twice[0]);
+	ok(`bigger and smaller pull out (${[big, small].map((q) => (q[1] / w0[1]).toFixed(2))})`, big[1] > w0[1] * 1.3 && small[1] < w0[1]);
+	await out(45, 45, 0, 76);
+	const kept = await posed();
+	await p.mouse.down();
+	await p.mouse.up();
+	await p.waitForTimeout(500);
+	ok('choosing keeps what is shown', same(kept, await posed()) && kept[1] > w0[1]);
+	await openAt(45, 45);
+	await out(45, 45, 180, 76);
+	await p.mouse.down();
+	await p.mouse.up();
+	await p.waitForTimeout(500);
+	ok('and smaller by as much undoes it', Math.abs((await posed())[1] / w0[1] - 1) < 0.08);
+	await inFrame((v) => { const i = [...app.drawing().things].find((t) => 'master' in t); i.size = v[1]; [...i.attachers].forEach((h, k) => Object.assign(h, { x: v[2 + 2 * k], y: v[3 + 2 * k] })); }, w0);
+}
 await memberPie('Instances', 0, -60, 'pie-members-instance', [45, -45]); // in drawing 3
 ok('an instance can be remembered too, and is still joined', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); const inner = [...i.master.things][0]; return !!inner.master && [...i.master.constraints.constraints].length === 2 && [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
 await memberPie('Instances', 0, 60, 'pie-members-instance');
@@ -142,6 +188,19 @@ ok(`copy to puts a line in another drawing, and the next beside it (${first}, ${
 await memberPie('Lines', -60, 0, 'pie-copy-from', [45, 45]);
 ok('copy from brings them both here', (await count('Lines')) === 5 && (await count('Instances')) === 0);
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/sketchpad.png` });
+ok('leaving a drawing with an instance of an emptied one keeps its points', await inFrame(() => {
+	const D = app.drawings;
+	D['8'].addLine({ x: -50, y: 0 }, { x: 50, y: 20 });
+	D['9'].addLine({ x: 0, y: 0 }, { x: 100, y: 100 });
+	D['9'].addInstance(D['8'], { x: 30, y: 30 }, 60, 0);
+	D['8'].clear();
+	const here = app.drawingId(app.drawing());
+	app.switchToDrawing('9');
+	app.switchToDrawing(here);
+	const good = [...D['9'].things].filter((t) => t.a).every((t) => [t.a.x, t.a.y, t.b.x, t.b.y].every(Number.isFinite));
+	D['9'].clear();
+	return good;
+}));
 const [saved, lines] = [await count('Constraints'), await count('Lines')];
 const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export' }).click()]);
 const file = await d.path();

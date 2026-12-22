@@ -128,6 +128,49 @@ defineDialect({
 });
 
 defineDialect({
+	name: "page-state",
+	about: "The page around the machine, a piece at a time, whole, as JSON. It never reaches the machine.",
+	kinds: { set: { args: ["id", "json"] } },
+});
+
+defineDialect({
+	name: "apple2-board",
+	about: "The Apple ][ beyond its keyboard: RESET, the cabinet's panel at $C041 (a bit flipped, or all 15 bytes), and a disk put in a drive, 0 or 1: its name, the file beside the recording that is its image, 1 if write-protected, and the hardware it asks for.",
+	kinds: { reset: { args: [] }, flip: { args: ["bit"] }, panel: { args: ["byte..."], level: true }, insert: { args: ["drive", "name", "file", "protect", "profile"] } },
+});
+
+defineDialect({
+	name: "ka10-its",
+	about: "The TK10's lines, 0 to 15, plugged in or out and typed on; and what the page writes in ITS's own tables: that a console is typed on now, and where the system job logs.",
+	kinds: { line: { args: ["line", "on"] }, text: { args: ["line", "text"] }, present: { args: ["tty"] }, log: { args: ["tty"] } },
+});
+
+defineDialect({
+	name: "web-pointer",
+	about: "A page's pointer, as the browser tells it: places in CSS pixels, Shift, Ctrl, Alt and Meta as bits 0 to 3 of mods, a wheel's time in milliseconds, a pinch's scale, and the size of the window it is in.",
+	kinds: {
+		down: { args: ["x", "y", "mods", "type"] },
+		move: { args: ["x", "y", "mods", "type"] },
+		up: { args: ["x", "y", "mods", "type"] },
+		wheel: { args: ["dx", "dy", "mods", "ms"] },
+		pinch: { args: ["scale", "first", "mods"] },
+		size: { args: ["w", "h"], level: true },
+	},
+});
+
+defineDialect({
+	name: "web-keys",
+	about: "A page's keyboard, as the browser tells it: the key's meaning, the key itself, and Shift, Ctrl, Alt and Meta as bits 0 to 3.",
+	kinds: { down: { args: ["key", "code", "mods"] }, up: { args: ["key", "code", "mods"] }, blur: { args: [] } },
+});
+
+defineDialect({
+	name: "sketchpad",
+	about: "Alex Warth's Sketchpad beyond its pen and keys: a command from the page's menus, its arguments as JSON with #n for the nth thing in the drawing; how many rounds the solver had time for in a frame that ran out of it; and how many milliseconds had gone by.",
+	kinds: { do: { args: ["name", "json"] }, budget: { args: ["rounds"] }, at: { args: ["ms"], level: true } },
+});
+
+defineDialect({
 	name: "apple2-gameport",
 	about: "The Apple ][ game port: paddles 0 to 3 at 0 to 255, buttons 0 to 2.",
 	kinds: { paddle: { args: ["n", "value"], level: true }, button: { args: ["n", "down"], level: true } },

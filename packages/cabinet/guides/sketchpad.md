@@ -6,14 +6,17 @@ made it true: these lines are equal, this one is level, this point is on that li
 a thing once and use it many times, and changing the original changed every copy.
 
 The one on this page is Alex Warth's, written from scratch so that people can use Sketchpad again
-instead of only watching films of it. The program is his, unchanged. The panel beside it, which
-reads its memory while you draw, is Machine Room's.
+instead of only watching films of it. The files are his, unchanged. The panel beside it, which
+reads its memory while you draw, the buttons and the menus are Machine Room's, added from outside as it runs.
 
 ## Your first drawing
 
-Point at the black drawing area first, so your keys go to it.
+Every key below has a button over the drawing, except the digits, which are beside it in Live Data.
+Choose a tool, then click in the drawing. The line under the buttons says what to do and which key
+does the same. If you use the keys, point at the black drawing area first, so they go to it.
 
-1. **Draw a triangle.** Hold ⌘ (the Windows key on a PC) and click three corners, then the first one again.
+1. **Draw a triangle.** Choose **Lines**, or hold ⌘ (the Windows key on a PC, Super on Linux), and click
+   three corners, then the first one again. Esc ends the line.
 2. **Make a side level.** Point at the side nearest to level and press `H`.
 3. **Solve.** Hold the space bar. The side levels itself and the rest follows. In Live Data, the
    constraint's error falls to 0.
@@ -24,7 +27,7 @@ Point at the black drawing area first, so your keys go to it.
 
 | To | Do this |
 |---|---|
-| Draw lines | hold ⌘ or the Windows key, and click |
+| Draw lines | hold ⌘, the Windows key or Super, and click |
 | Draw an arc | hold `A`, and click the centre, then the two ends |
 | Move something | drag it |
 | Delete something | point at it and press Backspace |
@@ -67,6 +70,12 @@ they do in Alex's Sketchpad; the menus are ours, and each choice runs one of his
     are true again.
 - The other directions add constraints: on a line, **Level**, **Equal** and **Fix Length**; on a
   point, **Fix Place** and **Weight**; on an instance, **Full Size**.
+- **Turn** and **Resize**, on an instance, pull out: the farther you move along the slice, the more
+  it does, and the drawing shows it as you go. Leave the menu without choosing and it goes back.
+  - **Turn** goes clockwise down the right and anticlockwise down the left, by 1°, 10°, 45° or 90°
+    at each notch. **180°**, at the bottom where the two meet, is a single flip.
+  - **Resize** has **Bigger** up and **Smaller** down, by any amount, and **Double** right and
+    **Half** left, again at each notch.
 
 Ted Nelson says the Macintosh changed cut and paste to mean "[hide and plug](https://web.archive.org/web/20061205020749/almaden.ibm.com/almaden/npuc97/1996/tnelson.htm)":
 you can't see what is on the clipboard, and anything you put there destroys what was there before.
@@ -76,6 +85,17 @@ copy forgets where it came from. An instance doesn't: change its master and it c
 A right press on the background opens the drawing's own menu: solve, go to another drawing, insert
 one drawing in another, copy and paste. The rest of the page has pies as well: press 🥧 in the
 toolbar, or the handle at the left of any row below.
+
+## Recording and snapshots
+
+**Record**, below the drawing, keeps what you do with the pen, the keys, the buttons and the menus,
+and what you do to this page. **Replay** does it all again from the same start, and says whether the
+drawing ended exactly as it did. Press in the drawing during a replay to take over from there.
+Starting either one loads Sketchpad afresh with your drawings in it, so its history begins there.
+**Put My Drawings Back** returns what you had before a replay.
+
+**Keep** saves a recording as a snapshot. **Snapshots**, in Places, saves every drawing as it is, to
+load again later. They stay in this browser unless you download them.
 
 ## The videos
 

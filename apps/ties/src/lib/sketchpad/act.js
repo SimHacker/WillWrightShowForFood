@@ -65,10 +65,45 @@ export function equal(win, keys) {
 	return missed.length ? `Something else is on top of ${missed.join(', ')}` : '';
 }
 
-/** @param {any} win @param {string} key @param {number} degrees anticlockwise */
-export const turn = (win, key, degrees) => aim(win, key) && win.app.rotateInstanceBy((degrees * Math.PI) / 180);
-/** @param {any} win @param {string} key @param {number} by */
-export const scale = (win, key, by) => aim(win, key) && win.app.scaleInstanceBy(by);
+/** Where everything in the drawing was before `pose`, to put back. @type {{ drawing: any, was: [any, { x: number, y: number, angle?: number, size?: number }][] } | null} */
+let before = null;
+
+/**
+ * Turn and scale these instances about their middles, from how they were when this first was
+ * called: again with other numbers it starts from there again, so a menu can show what it would
+ * do as the pointer moves. `settle` ends it, keeping what is shown or putting everything back.
+ * @param {any} win @param {string[]} keys @param {number} degrees clockwise @param {number} by
+ */
+export function pose(win, keys, degrees, by) {
+	const drawing = win.app.drawing();
+	const things = keys.map(liveObject).filter(Boolean);
+	if (before) putBack();
+	else {
+		const was = new Map();
+		const note = (/** @type {any} */ t) => was.set(t, 'master' in t ? { x: t.x, y: t.y, angle: t.angle, size: t.size } : { x: t.x, y: t.y });
+		drawing.things.forEach((/** @type {any} */ t) => ('master' in t && note(t), t.forEachHandle(note)));
+		before = { drawing, was: [...was] };
+	}
+	const a = (-degrees * Math.PI) / 180;
+	const [c, s] = [Math.cos(a) * by, Math.sin(a) * by];
+	for (const t of things) {
+		t.angle += a;
+		t.size *= by;
+		for (const h of t.attachers) {
+			const [x, y] = [h.x - t.x, h.y - t.y];
+			h.x = t.x + x * c - y * s;
+			h.y = t.y + x * s + y * c;
+		}
+	}
+}
+function putBack() {
+	for (const [t, was] of before?.was ?? []) Object.assign(t, was);
+}
+/** @param {any} _win @param {boolean} keep */
+export function settle(_win, keep) {
+	if (!keep) putBack();
+	before = null;
+}
 
 /**
  * The opposite of his dismember: these things become the master in an empty drawing, with an
@@ -203,14 +238,21 @@ export function copyFrom(win, id, at) {
 
 /**
  * Knock these things' points a little out of place, all but the fixed ones, and turn an instance a
- * little: something for the solver to put right. @param {any} win @param {string[]} keys
+ * little: something for the solver to put right.
+ * @param {any} win @param {string[]} keys @param {number} seed the same one knocks them the same way
  */
-export function misremember(win, keys) {
+export function misremember(win, keys, seed) {
 	const { app } = win;
+	const random = () => {
+		seed = (seed + 0x6d2b79f5) | 0;
+		let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
 	const fixed = new Set();
 	app.drawing().constraints.forEach((/** @type {any} */ c) => c.displayName === 'fixed point' && c.forEachHandle((/** @type {any} */ h) => fixed.add(h)));
 	const points = new Set();
-	const off = () => (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 20);
+	const off = () => (random() < 0.5 ? -1 : 1) * (10 + random() * 20);
 	for (const t of keys.map(liveObject).filter(Boolean)) {
 		t.forEachHandle((/** @type {any} */ h) => fixed.has(h) || points.add(h));
 		if ('master' in t) t.angle += off() / 100;
@@ -221,16 +263,6 @@ export function misremember(win, keys) {
 
 /** @param {any} win @param {string} key */
 export const removeConstraint = (win, key) => win.app.drawing().constraints.remove(liveObject(key));
-
-/** Solve as holding the space bar for a second would. @param {any} win */
-export function solve(win) {
-	let left = 60;
-	const step = () => {
-		win.app.solve();
-		if (--left > 0) requestAnimationFrame(step);
-	};
-	step();
-}
 
 /** Put another drawing in this one, where the menu was opened. @param {any} win @param {string} id @param {Position | null} at on the frame's screen */
 export function insert(win, id, at) {

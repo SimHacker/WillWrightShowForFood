@@ -25,6 +25,8 @@ export interface Stream {
 	events: StreamEvent[];
 	/** How long it runs, in ticks, past its last event. */
 	length?: number;
+	/** Of the machine where it ends (`sumOf` its snapshot), so a replay can tell whether it ended the same. */
+	sum?: string;
 }
 
 /** What a device does with an event: one function for all its kinds. Unknown kinds are its to skip. */

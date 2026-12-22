@@ -4,15 +4,16 @@
 sketchpad-workstation:
   kind: machine
   name: Sketchpad
-  about: Alex Warth's Sketchpad in the browser, with its guide and his videos out at the start.
+  about: Alex Warth's Sketchpad in the browser, with its guide, his videos and the recorder out at the start.
   devices: {}
   options:
     places:
       on: true
       about: What is out in the outline at the start, and how the base menu lists the rest.
-      start: { program: true }
-      top: [program]
+      start: { program: true, sketchpad-tape: true }
+      top: [program, save]
       groups:
         program: { title: Program, about: "The guide to Sketchpad and Alex's videos" }
+        save: { title: Save, about: Recordings and snapshots of the drawings }
         guides: { title: Help }
         page: { title: Settings, about: "Preferences, and what this page shows" }

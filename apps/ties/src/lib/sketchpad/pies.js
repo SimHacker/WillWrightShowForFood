@@ -4,13 +4,12 @@
  * of them: up selects, down deletes, left shows. Only data and what each choice runs are here.
  */
 import { pie } from '@micropolis/pie';
-import { act, copyFrom, copyTo, equal, general, insert, misremember, openDrawing, remember, removeConstraint, scale, solve, turn } from './act.js';
 
 /** @typedef {import('@micropolis/pie').Item} Item */
 /** @typedef {import('./read.js').Look} Look */
 /**
  * @typedef {{
- *   win: any, now: Look, at: { x: number, y: number } | null, chosen: Set<string>,
+ *   act: (name: string, ...args: any[]) => any, now: Look, at: { x: number, y: number } | null, chosen: Set<string>,
  *   show: (key: string) => void, toggle: (key: string) => void, clear: () => void, trouble: (why: string) => void
  * }} Context
  */
@@ -32,7 +31,40 @@ const which = (label, about, c, says, run, can = () => true) => ({
 	submenu: eight(label, c.now.drawings.filter((d) => d.id !== c.now.drawing).map((d) => item(`${d.id}${d.count ? ' •' : ''}`, says(d), () => run(d.id), { disabled: !can(d) })))
 });
 /** @param {Context} c */
-const copyFromPie = (c) => which('Copy From', 'Everything in another drawing, as plain lines and points here', c, (d) => (d.count ? `Copy its ${d.count} things here` : 'Empty'), (id) => c.trouble(copyFrom(c.win, id, c.at)), (d) => d.count > 0);
+const copyFromPie = (c) => which('Copy From', 'Everything in another drawing, as plain lines and points here', c, (d) => (d.count ? `Copy its ${d.count} things here` : 'Empty'), (id) => c.trouble(c.act('copyFrom', id, c.at)), (d) => d.count > 0);
+
+/** An item whose thing shows what choosing it would do, while it is pointed at. @param {string} label @param {string} about @param {string[]} keys @param {Context} c @param {(n: number) => [degrees: number, by: number]} to @param {Partial<Item>} [more] @returns {Item} */
+const posed = (label, about, keys, c, to, more = {}) =>
+	item(label, about, () => c.act('settle', true), { preview: (n) => (n === null ? c.act('settle', false) : c.act('pose', keys, ...to(n))), ...more });
+
+/**
+ * Clockwise down the right and anticlockwise down the left, by more at a time, to the half turn at
+ * the bottom, where the two meet. Each turns again at every notch it is pulled out, as far as all
+ * the way round. Nothing is at the top. @param {string[]} keys @param {string} them @param {Context} c
+ */
+function turnPie(keys, them, c) {
+	/** Pixels between notches: four are easy to tell apart, and 360 have to be near each other. @type {[number, number][]} */
+	const steps = [[1, 6], [10, 14], [45, 26], [90, 44]];
+	const side = (/** @type {1 | -1} */ way) =>
+		steps.map(([by, step]) => {
+			const arrow = way > 0 ? '↻' : '↺';
+			return posed(`${arrow} ${by}°`, `Turn ${them} ${by}° ${way > 0 ? 'clockwise' : 'anticlockwise'}. Pull out for more, ${by}° at each notch`, keys, c, (n) => [way * by * n, 1], { pull: { step, most: 360 / by, text: (n) => `${arrow} ${by * n}°` } });
+		});
+	return pie({ count: 10, label: 'Turn', labels: { radius: 76 } }, [null, ...side(1), posed('180°', `Turn ${them} upside down`, keys, c, () => [180, 1]), ...side(-1).reverse()]);
+}
+
+/**
+ * Opposites are opposite: bigger up and smaller down, by any amount, as far as they are pulled;
+ * double right and half left, once and again at each notch. @param {string[]} keys @param {string} them @param {Context} c
+ */
+function resizePie(keys, them, c) {
+	const percent = (/** @type {number} */ by) => `${(by * 100).toFixed(by < 0.1 ? 1 : 0)}%`;
+	const smooth = (/** @type {string} */ label, /** @type {number} */ each) =>
+		posed(label, `Make ${them} ${label.toLowerCase()}, by as much as you pull it out`, keys, c, (n) => [0, each ** n], { pull: { step: 60, most: 10, smooth: true, text: (n) => `${label} ${percent(each ** n)}` } });
+	const notched = (/** @type {string} */ label, /** @type {string} */ about, /** @type {number} */ each) =>
+		posed(label, `Make ${them} ${about}. Pull out to do it again at each notch`, keys, c, (n) => [0, each ** n], { pull: { step: 40, most: 4, text: (n) => (each > 1 ? `${2 ** n} Times` : `1/${2 ** n}`) } });
+	return pie({ count: 4, label: 'Resize', labels: { radius: 70 } }, [smooth('Bigger', 1.4), notched('Double', 'twice as big', 2), smooth('Smaller', 1 / 1.4), notched('Half', 'half as big', 0.5)]);
+}
 
 /** The menu for one thing. @param {string} key @param {Context} c */
 export function thingPie(key, c) {
@@ -42,7 +74,7 @@ export function thingPie(key, c) {
 	const same = c.chosen.has(key) ? [key, ...[...c.chosen].filter((k) => k !== key && k.startsWith(`${n.kind} `))] : [key];
 	const them = same.length > 1 ? `the ${same.length} selected ${n.kind}s` : n.name;
 	/** @param {import('./act.js').Command} command */
-	const run = (command) => () => c.trouble(act(c.win, command, same));
+	const run = (command) => () => c.trouble(c.act('act', command, same));
 	const select = item(c.chosen.has(key) ? 'Deselect' : 'Select', 'Select several things to act on them together', () => c.toggle(key));
 	const show = item('Show', `Show ${n.name} in the details`, () => c.show(key));
 	const remove = item('Delete', `Delete ${them}`, run('delete'));
@@ -60,18 +92,18 @@ export function thingPie(key, c) {
 		label: 'Members',
 		about: 'Put things together, or take one apart',
 		submenu: eight('Members', [
-			which('Remember', `Make ${all} one thing: the master in an empty drawing, and an instance of it here`, c, (d) => (d.count ? 'Has something in it already' : `Drawing ${d.id} becomes the master`), (id) => c.trouble(remember(c.win, members, id)), (d) => !d.count),
-			item('Recollect', 'Solve, until everything is where its constraints say', () => (c.now.nodes.some((m) => m.kind === 'constraint') ? solve(c.win) : c.trouble('There are no constraints to recollect it by.'))),
-			which('Copy To', `Put a copy of ${all} in another drawing`, c, (d) => (d.count ? `Add it beside the ${d.count} things there` : 'Empty'), (id) => c.trouble(copyTo(c.win, members, id))),
-			n.master ? item('Open Master', `Open drawing ${n.master}, which it is an instance of`, () => openDrawing(c.win, String(n.master))) : null,
+			which('Remember', `Make ${all} one thing: the master in an empty drawing, and an instance of it here`, c, (d) => (d.count ? 'Has something in it already' : `Drawing ${d.id} becomes the master`), (id) => c.trouble(c.act('remember', members, id)), (d) => !d.count),
+			item('Recollect', 'Solve, until everything is where its constraints say', () => (c.now.nodes.some((m) => m.kind === 'constraint') ? c.act('solve') : c.trouble('There are no constraints to recollect it by.'))),
+			which('Copy To', `Put a copy of ${all} in another drawing`, c, (d) => (d.count ? `Add it beside the ${d.count} things there` : 'Empty'), (id) => c.trouble(c.act('copyTo', members, id))),
+			n.master ? item('Open Master', `Open drawing ${n.master}, which it is an instance of`, () => c.act('openDrawing', String(n.master))) : null,
 			item('Dismember', 'Its own lines and points again, no longer an instance', () => (n.kind === 'instance' ? run('dismember')() : c.trouble(`${n.name} has no members to dis.`))),
-			item('Misremember', `Knock ${all} a little out of place, for Recollect to put right`, () => c.trouble(misremember(c.win, members))),
+			item('Misremember', `Knock ${all} a little out of place, for Recollect to put right`, () => c.trouble(c.act('misremember', members, Math.floor(Math.random() * 2 ** 31)))),
 			copyFromPie(c),
 			null
 		])
 	};
 
-	if (n.kind === 'constraint') return eight(n.name, [null, null, null, null, item('Delete', 'Take this constraint away', () => removeConstraint(c.win, key)), null, show, null]);
+	if (n.kind === 'constraint') return eight(n.name, [null, null, null, null, item('Delete', 'Take this constraint away', () => c.act('removeConstraint', key)), null, show, null]);
 	if (n.kind === 'point')
 		return eight(n.name, [select, item('Fix Place', `Keep ${them} where it is`, run('place')), item('Attacher', 'Let instances of this drawing be joined here, or stop', run('attacher')), item('Weight', `Hang a weight on ${them}`, run('weight')), null, null, show, constraints]);
 	if (n.kind === 'line') {
@@ -79,7 +111,7 @@ export function thingPie(key, c) {
 		return eight(n.name, [
 			select,
 			item('Level', `Make ${them} level or upright, whichever is nearer`, run('level')),
-			item('Equal', others.length ? `Make it as long as the ${others.length} selected` : 'Select another line first, then choose this', () => c.trouble(equal(c.win, [key, ...others])), { disabled: !others.length }),
+			item('Equal', others.length ? `Make it as long as the ${others.length} selected` : 'Select another line first, then choose this', () => c.trouble(c.act('equal', [key, ...others])), { disabled: !others.length }),
 			item('Fix Length', `Keep ${them} this long`, run('length')),
 			remove,
 			memory,
@@ -92,8 +124,8 @@ export function thingPie(key, c) {
 	return eight(n.name, [
 		select,
 		item('Full Size', "Keep it the size of its master", run('size')),
-		{ label: 'Turn', about: 'Turn it', submenu: eight('Turn', [item('180°', 'Upside down', () => turn(c.win, key, 180)), item('45° right', '', () => turn(c.win, key, -45)), item('90° right', '', () => turn(c.win, key, -90)), item('15° right', '', () => turn(c.win, key, -15)), null, item('15° left', '', () => turn(c.win, key, 15)), item('90° left', '', () => turn(c.win, key, 90)), item('45° left', '', () => turn(c.win, key, 45))]) },
-		{ label: 'Resize', about: 'Make it bigger or smaller', submenu: pie({ count: 4, label: 'Resize', labels: { radius: 70 } }, [item('Double', '', () => scale(c.win, key, 2)), item('Bigger', 'A quarter bigger', () => scale(c.win, key, 1.25)), item('Half', '', () => scale(c.win, key, 0.5)), item('Smaller', 'A fifth smaller', () => scale(c.win, key, 0.8))]) },
+		{ label: 'Turn', about: `Turn ${them}`, submenu: turnPie(same, them, c) },
+		{ label: 'Resize', about: `Make ${them} bigger or smaller`, submenu: resizePie(same, them, c) },
 		remove,
 		memory,
 		show,
@@ -105,13 +137,13 @@ export function thingPie(key, c) {
 export function rootPie(c) {
 	const full = c.now.drawings.filter((d) => d.count && d.id !== c.now.drawing);
 	/** @param {'reCenter' | 'copy' | 'paste' | 'toggleAutoSolve' | 'toggleConstraintList'} command */
-	const run = (command) => () => general(c.win, command, c.at);
+	const run = (command) => () => c.act('general', command, c.at);
 	return eight(`Drawing ${c.now.drawing}`, [
-		item('Solve', 'Make the constraints true, as holding the space bar does', () => solve(c.win)),
+		item('Solve', 'Make the constraints true, as holding the space bar does', () => c.act('solve')),
 		item('Keep Solving', 'Solve all the time, or stop', run('toggleAutoSolve')),
-		{ label: 'Drawings', about: 'Go to another drawing', submenu: round('Drawings', c.now.drawings.map((d) => item(`${d.id}${d.count ? ' •' : ''}`, d.count ? `${d.count} things` : 'Empty', () => openDrawing(c.win, d.id)))) },
+		{ label: 'Drawings', about: 'Go to another drawing', submenu: round('Drawings', c.now.drawings.map((d) => item(`${d.id}${d.count ? ' •' : ''}`, d.count ? `${d.count} things` : 'Empty', () => c.act('openDrawing', d.id)))) },
 		full.length
-			? { label: 'Insert', about: 'Put another drawing in this one', submenu: round('Insert', full.map((d) => item(`Drawing ${d.id}`, `An instance of it, ${d.count} things`, () => insert(c.win, d.id, c.at)))) }
+			? { label: 'Insert', about: 'Put another drawing in this one', submenu: round('Insert', full.map((d) => item(`Drawing ${d.id}`, `An instance of it, ${d.count} things`, () => c.act('insert', d.id, c.at)))) }
 			: item('Insert', 'Draw something in another drawing first, then put it in this one', () => {}, { disabled: true }),
 		{ label: 'View', about: 'The middle, and the selection', submenu: pie({ count: 2, label: 'View' }, [item('Center Here', 'Bring this place to the middle', run('reCenter'), { disabled: !c.at }), item('Select None', 'Forget what is selected', c.clear, { disabled: !c.chosen.size })]) },
 		item('Paste', 'The drawing last copied', run('paste')),

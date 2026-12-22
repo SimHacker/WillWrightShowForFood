@@ -27,6 +27,12 @@ function numberOf(kind, o) {
 	return n;
 }
 
+/** Number from 1 again: the program was loaded afresh, and nothing of the old one is left. */
+export function renumber() {
+	for (const kind of Object.keys(last)) delete last[kind];
+	live = new Map();
+}
+
 /** @param {any} t @returns {Kind} */
 const kindOf = (t) => ('master' in t ? 'instance' : 'isGuide' in t ? 'line' : 'c' in t ? 'arc' : 'point');
 const TITLE = { point: 'Point', line: 'Line', arc: 'Arc', instance: 'Instance', constraint: 'Constraint' };

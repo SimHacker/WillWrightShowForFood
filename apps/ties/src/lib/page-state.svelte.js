@@ -33,6 +33,19 @@ export function pagePart(id, get, set) {
 }
 
 /**
+ * What every machine page has around its machine: the toolbar, what is out of Places, and the
+ * outline's order. Each node adds itself (Outline.svelte).
+ * @param {string} name @param {{ places: any, showPlaces: (v: any) => void }} bar @param {{ choices: Record<string, boolean> }} shelf @param {{ order: string[], all: string[] }} outline
+ */
+export function pageArrangement(name, bar, shelf, outline) {
+	$effect(() => pagePart(`toolbar:${name}`, () => bar.places, (v) => bar.showPlaces(v)));
+	$effect(() => pagePart(`places:${name}`, () => shelf.choices, (v) => (shelf.choices = v)));
+	$effect(() =>
+		pagePart(`order:${name}`, () => outline.order, (v) => (outline.order = [...v.filter((/** @type {string} */ k) => outline.all.includes(k)), ...outline.all.filter((k) => !v.includes(k))]))
+	);
+}
+
+/**
  * Tell `said` the whole page now, then each piece as it changes, until the returned stop. A node
  * that first appears later (one inside a node just opened) is told when it does.
  * @param {(id: string, json: string) => void} said

@@ -12,9 +12,12 @@
 	import PieGuide from '$lib/PieGuide.svelte';
 	import PlacesPie from '$lib/PlacesPie.svelte';
 	import ShelfNote from '$lib/ShelfNote.svelte';
+	import SnapshotsPanel from '$lib/SnapshotsPanel.svelte';
+	import TapePanel from '$lib/TapePanel.svelte';
 	import VideoSeries from '$lib/VideoSeries.svelte';
 	import WebPanel from '$lib/WebPanel.svelte';
 	import { stackFor } from '$lib/input-stack.js';
+	import { pageArrangement, pagePart } from '$lib/page-state.svelte.js';
 	import { Shelf } from '$lib/shelf.svelte.js';
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
@@ -22,8 +25,10 @@
 	import PieMenu from '@micropolis/pie/PieMenu.svelte';
 	import { lockFor, piePrefs, pieProps } from '$lib/pie-prefs.svelte.js';
 	import { rootPie, thingPie } from '$lib/sketchpad/pies.js';
+	import { META, SHOWS, TOOLS, toolOf } from '$lib/sketchpad/tools.js';
 	import { TOUR } from '$lib/sketchpad/videos.js';
-	import { exportState, importState, keyAt, look, movePoint, openDrawing, pointAt } from '$lib/sketchpad/read.js';
+	import { Port } from '$lib/sketchpad/port.svelte.js';
+	import { look, pointAt } from '$lib/sketchpad/read.js';
 
 	/** @typedef {import('$lib/sketchpad/read.js').Node} Node */
 
@@ -44,12 +49,25 @@
 	let picked = $state('');
 	let labels = $state(true);
 	let trouble = $state('');
+	/** His settings, for the buttons that turn them on and off. @type {Record<string, any>} */
+	let settings = $state.raw({});
+	const tool = $derived(toolOf(port.tool));
 	/** What changed at the last look, by key. @type {Set<string>} */
 	let changed = $state.raw(new Set());
 	/** @type {Map<string, string>} */
 	let before = new Map();
 
 	const win = () => /** @type {any} */ (frame?.contentWindow);
+	/** Told when the program next loads. */
+	let whenLoaded = () => {};
+	let loads = $state(0);
+	const port = new Port(
+		() =>
+			new Promise((done) => {
+				whenLoaded = () => done(undefined);
+				loads += 1;
+			})
+	);
 	const nodes = $derived(new Map((now?.nodes ?? []).map((n) => [n.key, n])));
 	const lit = $derived(pointed || picked);
 	/** The lit node and everything it refers to or that refers to it. */
@@ -82,7 +100,9 @@
 		const id = setInterval(() => {
 			if (document.hidden) return;
 			try {
-				now = look(win());
+				const seen = look(win());
+				if (seen || !port.loading) now = seen;
+				if (seen) settings = { ...win().config() };
 			} catch (e) {
 				trouble = e instanceof Error ? e.message : String(e);
 				return;
@@ -97,13 +117,14 @@
 	/**
 	 * The program's page, given to the frame as its own document so that it takes this page's
 	 * isolation policy. Fetched by the frame itself, the two could differ, and the browser would
-	 * then keep this page from reading it.
+	 * then keep this page from reading it. The port gets its window first.
 	 */
 	let program = $state('');
 	$effect(() => {
+		/** @type {any} */ (window).sketchpadPort = port;
 		fetch('/sketchpad/index.html')
 			.then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${r.status}`))))
-			.then((t) => (program = t))
+			.then((t) => (program = t.replace('<script type="module"', '<script>parent.sketchpadPort.install(window)<\/script>$&')))
 			.catch((e) => (program = `<p>Sketchpad did not load: ${e.message}</p>`));
 	});
 
@@ -114,7 +135,7 @@
 
 	function save() {
 		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([exportState(win())], { type: 'application/json' }));
+		a.href = URL.createObjectURL(new Blob([port.command('exportState')], { type: 'application/json' }));
 		a.download = 'sketchpad.json';
 		a.click();
 		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -125,7 +146,7 @@
 		e.currentTarget.value = '';
 		if (!file) return;
 		try {
-			importState(win(), await file.text());
+			port.command('importState', await file.text());
 			trouble = '';
 		} catch (err) {
 			trouble = err instanceof Error ? err.message : String(err);
@@ -147,7 +168,7 @@
 	 */
 	function openPie(key, page, at, pressed, lock) {
 		if (!now) return;
-		const context = { win: win(), now, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why) };
+		const context = { act: (/** @type {string} */ name, /** @type {any[]} */ ...args) => port.command(name, ...args), now, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why) };
 		pointed = key;
 		menu = { ...page, pie: key ? thingPie(key, context) : rootPie(context), pressed, lock };
 	}
@@ -186,6 +207,8 @@
 		giveKeys();
 		const w = win();
 		if (!w?.document) return;
+		port.loaded();
+		whenLoaded();
 		let held = false;
 		/** @param {PointerEvent} e */
 		const onPage = (e) => {
@@ -202,7 +225,7 @@
 				held = true;
 				const at = { x: e.clientX, y: e.clientY };
 				window.focus();
-				openPie(keyAt(w, at), onPage(e), at, true, false);
+				openPie(port.command('aim', at), onPage(e), at, true, false);
 			},
 			true
 		);
@@ -228,12 +251,14 @@
 	const shelf = new Shelf('shelf:sketchpad');
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
-	const outline = new OutlineOrder('sketchpad-outline-order', ['sketchpad-viewer', 'sketchpad-guide', 'sketchpad-videos', 'sketchpad-guide-room', 'sketchpad-pies', 'sketchpad-prefs', 'sketchpad-about']);
+	const outline = new OutlineOrder('sketchpad-outline-order', ['sketchpad-viewer', 'sketchpad-guide', 'sketchpad-videos', 'sketchpad-tape', 'sketchpad-snaps', 'sketchpad-guide-room', 'sketchpad-pies', 'sketchpad-prefs', 'sketchpad-about']);
 	const plan = stackFor('sketchpad-workstation', undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
 			{ id: 'sketchpad-guide', title: 'Guide: Sketchpad', hint: 'What Sketchpad was, who made it and this one, and a first drawing to follow', group: 'program' },
 			{ id: 'sketchpad-videos', title: 'Videos', hint: "Alex Warth's A Guided Tour of Sketchpad, every part of it", group: 'program' },
+			{ id: 'sketchpad-tape', title: 'Record and replay', hint: 'Record what you do to the drawing and this page, and play it back', group: 'machine' },
+			{ id: 'sketchpad-snaps', title: 'Snapshots', hint: 'Save every drawing as it is, and come back to it later', group: 'machine' },
 			{ id: 'sketchpad-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 			{ id: 'sketchpad-pies', title: 'Pie menus', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 			{ id: 'sketchpad-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the drawing', group: 'page', held: !!webPanel.view },
@@ -246,7 +271,33 @@
 		const off = [bar.offer('live-data', 'Live Data', dataButton, 'control', []), bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['sketchpad-prefs'])];
 		return () => off.forEach((f) => f());
 	});
-	const NODES = { 'sketchpad-viewer': viewerNode, 'sketchpad-guide': guideNode, 'sketchpad-videos': videosNode, 'sketchpad-guide-room': roomGuideNode, 'sketchpad-pies': piesNode, 'sketchpad-prefs': prefsNode, 'sketchpad-about': aboutNode };
+	const NODES = { 'sketchpad-viewer': viewerNode, 'sketchpad-guide': guideNode, 'sketchpad-videos': videosNode, 'sketchpad-tape': tapeNode, 'sketchpad-snaps': snapsNode, 'sketchpad-guide-room': roomGuideNode, 'sketchpad-pies': piesNode, 'sketchpad-prefs': prefsNode, 'sketchpad-about': aboutNode };
+	pageArrangement('sketchpad', bar, shelf, outline);
+	// What is picked and selected, by its place in the drawing: its name may differ in a replay.
+	$effect(() =>
+		pagePart(
+			'sketchpad:data',
+			() => {
+				const keys = (now?.nodes ?? []).map((n) => n.key);
+				return { labels, showData, tool: port.tool, picked: keys.indexOf(picked), chosen: [...chosen].map((k) => keys.indexOf(String(k))).filter((i) => i >= 0) };
+			},
+			(v) => {
+				const keys = (look(win())?.nodes ?? []).map((n) => n.key);
+				({ labels, showData } = v);
+				port.tool = v.tool ?? '';
+				picked = keys[v.picked] ?? '';
+				chosen.clear();
+				for (const i of v.chosen) if (keys[i]) chosen.add(keys[i]);
+			}
+		)
+	);
+	async function take() {
+		if (port.reel.mode !== 'idle') throw new Error('Stop the recording first.');
+		return { cycles: 0, files: port.snapshot() };
+	}
+	let room = $state({ w: 0, h: 0 });
+	/** A replay's window is the size it was recorded at, scaled to fit. */
+	const fit = $derived(port.sheet ? `width: ${port.sheet.w}px; height: ${port.sheet.h}px; transform: scale(${Math.min(room.w / port.sheet.w, room.h / port.sheet.h)})` : '');
 	/** What this page keeps in this browser. */
 	const PREF_KEYS = [/^shelf:sketchpad$/, /^toolbar-sketchpad$/, /^sketchpad-/, /^outline:sketchpad-/];
 
@@ -275,6 +326,20 @@
 		<VideoSeries series={TOUR} />
 	</Outline>
 {/snippet}
+{#snippet tapeNode()}
+	<Outline id="sketchpad-tape" icon="📼" move={outline.move} detach title="Record and replay" hint="Record what you do to the drawing and this page, and play it back" summary={port.reel.mode === 'recording' ? 'recording' : port.reel.mode === 'playing' ? 'replaying' : ''}>
+		<TapePanel tape={port.reel} cartridge="sketchpad" entry="sketchpad" name="Sketchpad recording" live={!!now} />
+		<p class="note">
+			The pen, the keys, the menus' commands and the size of the drawing are recorded, and how much the solver did. The menus themselves are not shown again. Starting one loads Sketchpad afresh with your drawings in it, so its history (T) begins there.
+			{#if port.mine && port.reel.mode === 'idle'}<button type="button" onclick={() => port.putBack()}>Put My Drawings Back</button>{/if}
+		</p>
+	</Outline>
+{/snippet}
+{#snippet snapsNode()}
+	<Outline id="sketchpad-snaps" icon="📸" move={outline.move} detach title="Snapshots" hint="Save every drawing as it is, and come back to it later">
+		<SnapshotsPanel cartridge="sketchpad" label="Sketchpad" suggest="Sketchpad" entry="sketchpad" live={!!now} take={take} put={(files) => port.restore(files)} />
+	</Outline>
+{/snippet}
 {#snippet roomGuideNode()}
 	<Outline id="sketchpad-guide-room" move={outline.move} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
@@ -299,8 +364,39 @@
 	By <a href="https://alexwarth.github.io/">Alex Warth</a> at <a href="https://www.inkandswitch.com/project/sketchpad/">Ink &amp; Switch</a>, after Ivan Sutherland's Sketchpad of 1963 · <a href="https://github.com/alexwarth/sutherland">source</a>, MIT licence · <a href="https://github.com/alexwarth/sutherland#controls-for-desktop">controls</a>
 </p>
 <div class={['work', { wide: !showData }]}>
-	<div class="screen">
-		<iframe bind:this={frame} srcdoc={program} title="Sketchpad, by Alex Warth" class={{ under: menu }} onpointerenter={giveKeys} onload={listen}></iframe>
+	<div class="tools" role="toolbar" aria-label="Drawing tools">
+		<div class="kit"><button type="button" aria-pressed={!port.tool} title="Drag things, as his program does with no key held (Esc)" onclick={() => port.take('')}>Drag</button></div>
+		{#each TOOLS as g (g.title)}
+			<div class="kit" role="group" aria-label={g.title}>
+				<span>{g.title}</span>
+				{#each g.tools as t (t.id)}
+					<button type="button" aria-pressed={port.tool === t.id} title="{t.help} Key: {t.keys}" onclick={() => port.take(port.tool === t.id ? '' : t.id)}>{t.label}</button>
+				{/each}
+			</div>
+		{/each}
+		<div class="kit" role="group" aria-label="Solve">
+			<button type="button" title="Make the constraints true. Key: hold the space bar" onclick={() => port.command('solve')}>Solve</button>
+			<button type="button" aria-pressed={!!settings.autoSolve} title="Solve all the time. Key: Shift-S" onclick={() => port.command('general', 'toggleAutoSolve', null)}>Keep Solving</button>
+		</div>
+		<div class="kit" role="group" aria-label="View">
+			<button type="button" title="Zoom in. Pinch, or Control and scroll" onclick={() => port.command('zoom', -22)}>Zoom In</button>
+			<button type="button" title="Zoom out. Pinch, or Control and scroll" onclick={() => port.command('zoom', 22)}>Zoom Out</button>
+			<details>
+				<summary>Show</summary>
+				<div class="shows">
+					{#each SHOWS as s (s.label)}
+						<button type="button" aria-pressed={s.is ? !!settings[s.is] : undefined} title="Key: {s.keys}" onclick={() => port.command('tap', s.key, s.code, null)}>{s.label} <kbd>{s.keys}</kbd></button>
+					{/each}
+				</div>
+			</details>
+		</div>
+		<p class="help" aria-live="polite">
+			{#if tool}<b>{tool.label}:</b> {tool.help} Without the button: <kbd>{tool.keys}</kbd>{:else}<b>Drag</b> anything to move it. To draw, choose Lines, or hold <kbd>{META}</kbd> and click. Right press a thing for its menu.{/if}
+		</p>
+	</div>
+	<div class="screen" bind:clientWidth={room.w} bind:clientHeight={room.h}>
+		<div class="sheet" style={fit}>
+		<iframe bind:this={frame} srcdoc={program && `${program}<!-- ${loads} -->`} title="Sketchpad, by Alex Warth" class={{ under: menu }} onpointerenter={giveKeys} onload={listen}></iframe>
 		<svg class="over" aria-hidden="true">
 			{#each now?.nodes ?? [] as n (n.key)}
 				{#if n.kind === 'constraint' && near.has(n.key)}
@@ -314,13 +410,14 @@
 				{#if near.has(n.key) || (labels && n.kind === 'point')}<text x={n.at.x + 11} y={n.at.y - 8} class={n.kind}>{n.kind === 'point' ? n.name.slice(6) : n.name}</text>{/if}
 			{/each}
 		</svg>
+		</div>
 	</div>
 	<!-- Every part has a place of its own that nothing else moves: what changes scrolls inside it. -->
 	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<section class="data" aria-label="Live data" hidden={!showData} onmousedown={dataPress} oncontextmenu={(e) => !e.shiftKey && e.preventDefault()}>
 		<div class="bar">
 			{#each now?.drawings ?? [] as d (d.id)}
-				<button type="button" aria-pressed={d.id === now?.drawing} title="Drawing {d.id}: {d.count} things" onclick={() => openDrawing(win(), d.id)}>{d.id}{d.count ? '•' : ''}</button>
+				<button type="button" aria-pressed={d.id === now?.drawing} title="Drawing {d.id}: {d.count} things" onclick={() => port.command('openDrawing', d.id)}>{d.id}{d.count ? '•' : ''}</button>
 			{/each}
 			<label><input type="checkbox" bind:checked={labels} /> Labels</label>
 			<button type="button" title="Save every drawing and its constraints to a file" onclick={save}>Export</button>
@@ -378,15 +475,15 @@
 				<strong>{pickedNode.name}</strong> {pickedNode.text}
 				{#if pickedNode.kind === 'point'}
 					{@const p = pointAt(picked)}
-					<label>x <input type="number" step="1" value={p?.x.toFixed(1)} onchange={(e) => movePoint(picked, 'x', e.currentTarget.valueAsNumber)} /></label>
-					<label>y <input type="number" step="1" value={p?.y.toFixed(1)} onchange={(e) => movePoint(picked, 'y', e.currentTarget.valueAsNumber)} /></label>
+					<label>x <input type="number" step="1" value={p?.x.toFixed(1)} onchange={(e) => port.command('movePoint', picked, 'x', e.currentTarget.valueAsNumber)} /></label>
+					<label>y <input type="number" step="1" value={p?.y.toFixed(1)} onchange={(e) => port.command('movePoint', picked, 'y', e.currentTarget.valueAsNumber)} /></label>
 				{/if}
 				{#if pickedNode.points.length || pickedNode.things.length}<div>Refers to {#each [...pickedNode.points, ...pickedNode.things] as k (k)}{@render ref(k)}{/each}</div>{/if}
 				{#if usedBy.length}<div>Used by {#each usedBy as n (n.key)}{@render ref(n.key)}{/each}</div>{/if}
 			{:else if !now}
 				Starting…
 			{:else if !now.nodes.length}
-				Nothing drawn yet. Hold ⌘ (or the Windows key) and click in the drawing to draw lines. Right press anything for its menu.
+				Nothing drawn yet. Choose Lines, or hold {META}, and click in the drawing. Right press anything for its menu.
 			{:else}
 				Click anything above for its details. Right press it, or the drawing, for its menu.
 			{/if}
@@ -416,7 +513,7 @@
 		--point: #fd5;
 		--constraint: #f96;
 		display: grid;
-		grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(16rem, 24rem);
+		grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(16rem, 24rem);
 		height: max(26rem, 72dvh);
 		background: #111;
 		color: #ddd;
@@ -424,6 +521,45 @@
 	}
 	.work.wide {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.tools {
+		display: flex;
+		grid-column: 1 / -1;
+		flex-wrap: wrap;
+		gap: 0.3rem 0.9rem;
+		padding: 0.35rem 0.6rem;
+		border-bottom: 1px solid #333;
+	}
+	.kit {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem;
+	}
+	.kit > span {
+		opacity: 0.7;
+	}
+	.help {
+		flex-basis: 100%;
+		min-height: 1.4em;
+		margin: 0;
+	}
+	details {
+		position: relative;
+	}
+	summary {
+		cursor: pointer;
+	}
+	.shows {
+		display: grid;
+		position: absolute;
+		z-index: 5;
+		right: 0;
+		gap: 0.25rem;
+		width: 13rem;
+		padding: 0.4rem;
+		border: 1px solid #555;
+		background: #111;
 	}
 	.by {
 		margin: 0.2rem 0 0.4rem;
@@ -441,6 +577,12 @@
 	.screen {
 		position: relative;
 		min-height: 0;
+	}
+	.sheet {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		transform-origin: 0 0;
 	}
 	iframe {
 		display: block;
@@ -488,6 +630,24 @@
 	.details {
 		overflow: auto;
 		scrollbar-gutter: stable;
+	}
+	/* An edge, and a scrollbar that is always there when there is more: a Mac hides its own, and what is cut off looks as if it went on under the next thing. */
+	.mapbox,
+	.list ul {
+		border: 1px solid #333;
+		border-radius: 0.2rem;
+	}
+	.mapbox::-webkit-scrollbar,
+	.list ul::-webkit-scrollbar,
+	.details::-webkit-scrollbar {
+		width: 9px;
+		height: 9px;
+	}
+	.mapbox::-webkit-scrollbar-thumb,
+	.list ul::-webkit-scrollbar-thumb,
+	.details::-webkit-scrollbar-thumb {
+		border-radius: 5px;
+		background: #777;
 	}
 	.lists {
 		display: grid;
@@ -633,7 +793,7 @@
 	@media (max-width: 700px) {
 		.work {
 			height: auto;
-			grid-template: 60dvh 34rem / minmax(0, 1fr);
+			grid-template: auto 60dvh 34rem / minmax(0, 1fr);
 		}
 		.data {
 			border-left: 0;
