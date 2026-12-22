@@ -4,7 +4,7 @@
 
 *By Don Hopkins. First published [on Medium](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797), May 11, 2018.*
 
-[Run PizzaTool in your browser](https://hyperties.org/machine/systems/news-workstation/pizzatool/) · [The mail](pizzatool-mail.md) · [The source](pizzatool.txt) · [The manual page](pizzatool.6.txt)
+[Run PizzaTool in your browser](https://hyperties.org/machine/systems/news-workstation/pizzatool/) · [The mail](pizzatool-mail.md) · [The demo, word for word](pizzatool-hacker-news-2019.md) · [The source](pizzatool.txt) · [The manual page](pizzatool.6.txt)
 
 ![PizzaTool on OpenWindows: the main window, toppings, styles, and half a pizza in its round window](images/pizzatool-openwindows.png)
 

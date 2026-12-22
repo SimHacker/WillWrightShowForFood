@@ -12,6 +12,7 @@ demo, unrestricted license.
 |---|---|
 | [the-story-of-pizzatool.md](the-story-of-pizzatool.md) | Don's story of it, from his 2018 [Medium article](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797), pictures included |
 | [pizzatool-mail.md](pizzatool-mail.md) | The mail, October 1990 to August 1991, made readable from [pizzatool-mail.txt](pizzatool-mail.txt) |
+| [pizzatool-hacker-news-2019.md](pizzatool-hacker-news-2019.md) | The Exploratorium demo word for word, and the Hacker News thread, XBugTool included |
 | [pizzatool.txt](pizzatool.txt) | The whole program — a `psh` shell script full of object-oriented PostScript |
 | [pizzatool.6.txt](pizzatool.6.txt) | The man page, section 6 (games), as any serious pizza-ordering tool deserves |
 

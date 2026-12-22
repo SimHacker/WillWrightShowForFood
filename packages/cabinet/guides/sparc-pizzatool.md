@@ -3,10 +3,12 @@
 ## Play with your food
 
 - **Spin it.** Drag the pizza with the left button and let go while it's still moving. Click it to stop.
-- **Start it over.** Uncheck a topping, and the pizza is painted again from the crust up. Checking one
-  sprinkles it on top.
+- **Start it over.** Uncheck a topping, and the pizza stops and is painted again from the crust up. Throw
+  it again while the toppings land. Checking one sprinkles it on top.
 - **Put a picture on it.** In RasterRap, click a picture at the right edge to choose it, then drag that
-  same picture onto the pizza.
+  same picture onto the pizza. Put the Mona Lisa in, spin her, then check some bell peppers.
+- **Wash it out.** Do the same with the wave, the last picture in the list, and spin.
+- **Make it small.** Drag a corner of the pizza's window inward. A small pizza spins really fast.
 - **Vandalize the Mona Lisa.** Choose an effect at RasterRap's left edge, then drag in its big picture.
   Some effects use the picture chosen at the right.
 - **Read the terminals.** The top one has the manual, the one below it the program's source. Click one
@@ -15,7 +17,8 @@
   copy smears it a little more. Don once left it running over Christmas, and came back to a pizza that
   had melted completely.
 
-The story of PizzaTool and its mail have tabs of their own beside this one. The rest of this page is
+The story of PizzaTool, its mail, and the demo Don gave of it at the Exploratorium have tabs of their
+own beside this one. The rest of this page is
 PizzaTool's own manual, as OpenWindows 3 installed it.
 
 **PIZZATOOL(6)** · Games and Demos · 8 March 1991
@@ -82,4 +85,5 @@ PostScript with The NeWS Toolkit.
 - [The whole program](../../../characters/don-hopkins/code/pizzatool/pizzatool.txt), a shell script full of PostScript, the same one that's in the lower terminal
 - [This manual page's source](../../../characters/don-hopkins/code/pizzatool/pizzatool.6.txt)
 - [Its mail](../../../characters/don-hopkins/code/pizzatool/pizzatool-mail.md), October 1990 to August 1991: the first order, the fax server's receipt, and everybody who wanted a copy
+- [The demo at the Exploratorium](../../../characters/don-hopkins/code/pizzatool/pizzatool-hacker-news-2019.md), word for word, and a talk about it on Hacker News in 2019. [The video](https://www.youtube.com/watch?v=avJnpDKHxPY&t=21m43s)
 - [Who thought of it and who built what](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/1991-pizzatool-provenance-unix-today.md), the engineers' 1991 letter to UNIX Today
