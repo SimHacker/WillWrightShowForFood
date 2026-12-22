@@ -197,6 +197,12 @@
 			? alone(/** @type {CatalogNode} */ (node.children[0]))
 			: node;
 
+	/** A level's own pages, then its folders: a page after a folder reads as if it were inside it. @param {CatalogNode[]} children */
+	const pagesFirst = (children) => {
+		const isPage = (/** @type {CatalogNode} */ c) => !!(view === 'facet' ? c : alone(c)).entry;
+		return [...children.filter(isPage), ...children.filter((c) => !isPage(c))];
+	};
+
 	/** The tree with only the branches that hold a found entry. */
 	/** @param {CatalogNode} node @returns {CatalogNode | undefined} */
 	function prune(node) {
@@ -411,7 +417,7 @@
 		<h2 class="section">Everything</h2>
 	{/if}
 	<ul class="contents">
-		{#each node.children.map(alone) as child (child.path + (child.link ? '@' : ''))}
+		{#each pagesFirst(node.children).map(alone) as child (child.path + (child.link ? '@' : ''))}
 			<li>
 				{@render card(child)}
 				{@render link(child)}
@@ -454,7 +460,7 @@
 			<details open={filtering || view === 'facet' || opened.has(node.path)} ontoggle={(ev) => remember(node.path, ev.currentTarget.open)}>
 				<summary>{@render link(node)}</summary>
 				<ul>
-					{#each node.children as child (child.path + (child.link ? '@' : ''))}
+					{#each pagesFirst(node.children) as child (child.path + (child.link ? '@' : ''))}
 						{@render branch(child)}
 					{/each}
 				</ul>
@@ -538,7 +544,7 @@
 						<li class="root">
 							{@render anchor({ ...shown, title: shown.title || 'Machine Room' })}
 							<ul>
-								{#each shown.children as child (child.path + (child.link ? '@' : ''))}
+								{#each pagesFirst(shown.children) as child (child.path + (child.link ? '@' : ''))}
 									{@render branch(child)}
 								{/each}
 							</ul>
@@ -546,7 +552,7 @@
 					</ul>
 				{:else if shown}
 					<ul class="tree">
-						{#each shown.children as child (child.path + (child.link ? '@' : ''))}
+						{#each pagesFirst(shown.children) as child (child.path + (child.link ? '@' : ''))}
 							{@render branch(child)}
 						{/each}
 					</ul>
