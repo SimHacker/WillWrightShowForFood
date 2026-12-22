@@ -27,6 +27,7 @@ import {
 	VIDEX_COLUMNS,
 	VIDEX_PICTURE_HEIGHT,
 	VIDEX_PICTURE_WIDTH,
+	Mockingboard,
 	Videx,
 	glyphsFromRom,
 	hiresLine,
@@ -189,7 +190,7 @@ async function romFile(url, bytes) {
 }
 
 /** @typedef {{ name: string, bytes: Uint8Array, drive: number, protect?: boolean, profile?: string }} DiskIn */
-/** @typedef {{ board: Apple2Plus, cpu: M6502, disk: DiskII, videx: Videx | null, inDrive: string[] }} Made */
+/** @typedef {{ board: Apple2Plus, cpu: M6502, disk: DiskII, videx: Videx | null, mockingboard: Mockingboard, inDrive: string[] }} Made */
 
 /** What the page knows of a snapshot's disks and the cabinet doesn't: their names. */
 const PAGE_FILE = 'page/apple.json';
@@ -237,6 +238,11 @@ class KorzApple {
 	#wantVidex = true;
 	/** @type {import('@wwsff/cabinet/korz/apple2').Videx | null} */
 	#videx = null;
+	/** The Mockingboard is in slot 4 of every board: music for the games that look for one. */
+	/** @type {import('@wwsff/cabinet/korz/apple2').Mockingboard | null} */
+	#mockingboard = null;
+	#left = new Float32Array(44100);
+	#right = new Float32Array(44100);
 	#videxPixels = new Uint8ClampedArray(VIDEX_PICTURE_WIDTH * VIDEX_PICTURE_HEIGHT * 4);
 	#fields = 0;
 	/** A cartridge's character ROM, in the motherboard socket's layout. Null uses the ][+ generator. */
@@ -386,7 +392,10 @@ class KorzApple {
 			board: {
 				dialect: 'apple2-board',
 				kinds: {
-					reset: () => this.#cpu?.reset(),
+					reset: () => {
+						this.#board?.reset();
+						this.#cpu?.reset();
+					},
 					flip: (bit) => (this.#board?.flip(Number(bit)), this.#readPanel()),
 					panel: (...bytes) => (this.#board?.panel.set(bytes.map(Number)), this.#readPanel()),
 					insert: (drive, name, file, protect, profile) => {
@@ -488,17 +497,21 @@ class KorzApple {
 		board.plug(6, disk);
 		const videx = this.#wantVidex ? new Videx(rom.videxFirmware, rom.videxChars) : null;
 		if (videx) board.plug(3, videx);
+		const mockingboard = new Mockingboard();
+		board.plug(4, mockingboard);
 		const cpu = this.rung === 'switch' ? new M6502(board) : new Korz6502(board, { korz: this.rung });
+		board.wire(cpu);
 		cpu.reset();
-		return { board, cpu, disk, videx, inDrive };
+		return { board, cpu, disk, videx, mockingboard, inDrive };
 	}
 
 	/** Make it the page's Apple: its timing, picture, status and panel from where it is now. @param {Made} made */
-	#install({ board, cpu, disk, videx, inDrive }) {
+	#install({ board, cpu, disk, videx, mockingboard, inDrive }) {
 		this.#board = board;
 		this.#cpu = cpu;
 		this.#disk = disk;
 		this.#videx = videx;
+		this.#mockingboard = mockingboard;
 		this.#inDrive = inDrive;
 		this.#mark = board.cycles;
 		this.#heard = board.cycles;
@@ -917,7 +930,10 @@ class KorzApple {
 		const audio = this.#audio;
 		const warp = this.traceMs > 0 ? 0 : this.warp;
 		const heard = this.sound && !!audio && warp >= SPEAKER_SPEEDS.min && warp <= SPEAKER_SPEEDS.max;
-		this.#listenForMusic(heard && end > start ? (flips.length * APPLE_HZ) / (end - start) : 0);
+		const card = this.#mockingboard;
+		const music = !!card?.loud;
+		this.#listenForMusic(!heard || end <= start ? 0 : music ? 2 * DUCK_ON : (flips.length * APPLE_HZ) / (end - start));
+		if (!heard) card?.skip();
 		if (!this.sound || !audio || end <= start) return;
 		if (warp < SPEAKER_SPEEDS.min || warp > SPEAKER_SPEEDS.max) {
 			this.#cone = { x: board.speaker & 1 ? 1 : -1, y: 0 };
@@ -939,11 +955,19 @@ class KorzApple {
 			samples[s] = 0.5 * y;
 		}
 		this.#cone = { x, y };
+		if (card) {
+			card.render(this.#left, this.#right, n, start, end);
+			for (let s = 0; s < n; s++) {
+				this.#left[s] += samples[s];
+				this.#right[s] += samples[s];
+			}
+		}
 		const now = audio.ctx.currentTime;
 		if (audio.next < now + 0.02) audio.next = now + 0.05;
 		if (audio.next > now + 0.3) return;
-		const buffer = audio.ctx.createBuffer(1, n, rate);
-		buffer.copyToChannel(samples.subarray(0, n), 0);
+		const buffer = audio.ctx.createBuffer(2, n, rate);
+		buffer.copyToChannel((card ? this.#left : samples).subarray(0, n), 0);
+		buffer.copyToChannel((card ? this.#right : samples).subarray(0, n), 1);
 		const src = audio.ctx.createBufferSource();
 		src.buffer = buffer;
 		src.connect(audio.out);
@@ -1006,14 +1030,14 @@ class KorzApple {
 
 	/**
 	 * The Apple now, as the cabinet saves it (`saveApple`: the 6502, RAM and switches, the language
-	 * card, the Disk II with its disks as written, the Videx), and the names of the disks.
+	 * card, the Disk II with its disks as written, the Videx, the Mockingboard), and the names of the disks.
 	 */
 	snapshot() {
 		const board = this.#board;
 		const cpu = this.#cpu;
 		if (!board || !cpu || this.phase !== 'running') throw new Error('The Apple is not running.');
 		const store = new MemoryStore();
-		saveApple(store, { board, cpu, disk: this.#disk, videx: this.#videx }, 'apple');
+		saveApple(store, { board, cpu, disk: this.#disk, videx: this.#videx, mockingboard: this.#mockingboard }, 'apple');
 		const drives = this.#inDrive.map((name, i) => (name ? { name, profile: this.#images[i]?.name === name ? (this.#images[i]?.profile ?? '') : '' } : null));
 		store.put(PAGE_FILE, new TextEncoder().encode(JSON.stringify({ drives })));
 		return { cycles: board.cycles, files: [...store.files] };

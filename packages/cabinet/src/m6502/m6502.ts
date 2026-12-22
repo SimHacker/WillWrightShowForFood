@@ -62,6 +62,8 @@ export type M6502State = {
 	nmiPending: boolean;
 	/** A taken branch that stayed in its page hides IRQ for the next instruction. */
 	irqDelay: boolean;
+	/** SEI or PLP has just set I: the poll had already seen it clear, so a waiting IRQ is still taken. */
+	irqLate?: boolean;
 	/** RDY. False holds the chip on the current read; writes always complete. */
 	ready: boolean;
 	jammed: boolean;
@@ -94,6 +96,7 @@ export class M6502 {
 	nmiPrev = false;
 	nmiPending = false;
 	irqDelay = false;
+	irqLate = false;
 	ready = true;
 	jammed = false;
 	/** High byte of the address before indexing. The unstable stores mask with this plus one. */
@@ -131,6 +134,7 @@ export class M6502 {
 		this.p |= I;
 		this.nmiPending = false;
 		this.irqDelay = false;
+		this.irqLate = false;
 		this.jammed = false;
 	}
 
@@ -149,6 +153,7 @@ export class M6502 {
 			nmiPrev: this.nmiPrev,
 			nmiPending: this.nmiPending,
 			irqDelay: this.irqDelay,
+			irqLate: this.irqLate,
 			ready: this.ready,
 			jammed: this.jammed,
 		};
@@ -169,6 +174,7 @@ export class M6502 {
 		this.nmiPrev = s.nmiPrev;
 		this.nmiPending = s.nmiPending;
 		this.irqDelay = s.irqDelay;
+		this.irqLate = s.irqLate ?? false;
 		this.ready = s.ready;
 		this.jammed = s.jammed;
 	}
@@ -188,12 +194,14 @@ export function cpuPoll(cpu: M6502): number {
 	if (cpu.nmi && !cpu.nmiPrev) cpu.nmiPending = true;
 	cpu.nmiPrev = cpu.nmi;
 	const delayed = cpu.irqDelay;
+	const late = cpu.irqLate;
 	cpu.irqDelay = false;
+	cpu.irqLate = false;
 	if (cpu.nmiPending) {
 		cpu.nmiPending = false;
 		return 0xfffa;
 	}
-	if (!delayed && cpu.irq && (cpu.p & I) === 0) return 0xfffe;
+	if (!delayed && cpu.irq && (late || (cpu.p & I) === 0)) return 0xfffe;
 	return -1;
 }
 
@@ -681,7 +689,9 @@ function php(cpu: M6502): void {
 function plp(cpu: M6502): void {
 	implied(cpu);
 	read(cpu, 0x100 | cpu.s);
+	const was = cpu.p;
 	cpu.p = (pull(cpu) & ~B) | U;
+	maskMoved(cpu, was);
 }
 
 function pha(cpu: M6502): void {
@@ -771,7 +781,20 @@ function las(cpu: M6502): void {
 
 function flag(cpu: M6502, set: number, clear: number): void {
 	implied(cpu);
-	cpu.p = (cpu.p & ~clear) | set;
+	const was = cpu.p;
+	cpu.p = (was & ~clear) | set;
+	maskMoved(cpu, was);
+}
+
+/**
+ * CLI, SEI and PLP change I in their last cycle, after the poll in the cycle before. The poll
+ * went by the old I, so CLI lets one more instruction run and SEI doesn't stop a waiting IRQ.
+ * RTI pulls P early enough for its own poll.
+ */
+function maskMoved(cpu: M6502, was: number): void {
+	if (((cpu.p ^ was) & I) === 0) return;
+	if (was & I) cpu.irqDelay = true;
+	else cpu.irqLate = true;
 }
 
 // The opcode matrix, one row per high nibble, the way the datasheet draws it.

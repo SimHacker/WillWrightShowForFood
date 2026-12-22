@@ -5,6 +5,7 @@ import { toYaml } from "../../save/yaml.js";
 import { Korz6502 } from "../m6502.js";
 import type { DiskII, DiskIIState } from "./disk2.js";
 import type { Apple2Plus, Apple2PlusState } from "./plus.js";
+import type { Mockingboard, MockingboardState } from "./mockingboard.js";
 import type { Videx } from "./videx.js";
 
 export type AppleSnapshot = {
@@ -16,7 +17,7 @@ export type AppleSnapshot = {
 };
 
 /** What an Apple shows a snapshot: the board, its 6502, and the cards it has. */
-export type AppleBox = { board: Apple2Plus; cpu: M6502; disk: DiskII | null; videx: Videx | null };
+export type AppleBox = { board: Apple2Plus; cpu: M6502; disk: DiskII | null; videx: Videx | null; mockingboard?: Mockingboard | null };
 
 const CPU = "cpus/6502/state.yml";
 const BOARD = "board/state.yml";
@@ -26,12 +27,13 @@ const LANGUAGE_RAM = "devices/language/ram.bin";
 const DISK = "devices/disk2/state.yml";
 const VIDEX = "devices/videx/state.yml";
 const VIDEX_RAM = "devices/videx/ram.bin";
+const MOCKINGBOARD = "devices/mockingboard/state.yml";
 const disk = (n: number): { dos: string; nibbles: string } => ({ dos: `devices/disk2/drive${n}.dsk`, nibbles: `devices/disk2/drive${n}.nib` });
 const loadedDrives = (s: DiskIIState): number[] => s.drives.flatMap((d, i) => (d.loaded ? [i + 1] : []));
 
 /**
  * Save an Apple between instructions: the 6502, the board's RAM and switches, the language
- * card, the Disk II with both disks as they are now, and the Videx. The ROMs are not saved;
+ * card, the Disk II with both disks as they are now, the Videx and the Mockingboard. The ROMs are not saved;
  * loading wants a board built with the same ones.
  */
 export function saveApple(store: MemoryStore, box: AppleBox, id: string): void {
@@ -58,6 +60,7 @@ export function saveApple(store: MemoryStore, box: AppleBox, id: string): void {
 		store.put(VIDEX, toYaml(box.videx.state()));
 		store.put(VIDEX_RAM, box.videx.ram);
 	}
+	if (box.mockingboard) store.put(MOCKINGBOARD, toYaml(box.mockingboard.state()));
 }
 
 const need = (store: MemoryStore, path: string): Uint8Array => {
@@ -85,12 +88,16 @@ export function loadApple(store: MemoryStore, box: AppleBox): AppleSnapshot {
 	}
 	const videx = store.has(VIDEX) ? { state: parse(store.text(VIDEX)), ram: need(store, VIDEX_RAM) } : null;
 	if (videx && !box.videx) throw new Error("the snapshot has a Videx; this board doesn't");
+	const mockingboard = store.has(MOCKINGBOARD) ? (parse(store.text(MOCKINGBOARD)) as MockingboardState) : null;
+	if (mockingboard && !box.mockingboard) throw new Error("the snapshot has a Mockingboard; this board doesn't");
 
 	board.setState(boardState, ram);
 	if (language) board.language!.setState(language.state, language.bytes);
 	if (diskState) box.disk!.setState(diskState, images);
 	if (videx) box.videx!.setState(videx.state, videx.ram);
+	if (mockingboard) box.mockingboard!.setState(mockingboard);
 	cpu.restore(cpuState);
+	board.settle();
 	if (cpu instanceof Korz6502) cpu.compiler?.flush();
 	return snap;
 }

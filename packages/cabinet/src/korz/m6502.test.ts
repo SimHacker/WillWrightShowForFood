@@ -200,6 +200,28 @@ test("6502 compile: an IRQ is taken between instructions, with the switch", () =
 	assert.ok((korz.p & 4) !== 0);
 });
 
+test("6502 rungs: CLI lets one instruction run before a waiting IRQ, and SEI doesn't stop one", () => {
+	for (const rung of ["interpret", "resolve", "compile"] as const) {
+		// SEI; CLI; INX; INX with the line down: one INX runs.
+		const cli = pair({ korz: rung }, [0x78, 0x58, 0xe8, 0xe8]);
+		// SEI; CLI; SEI; INX: the handler comes after the second SEI, with I pushed set.
+		const sei = pair({ korz: rung }, [0x78, 0x58, 0x78, 0xe8]);
+		for (const { korz, sw } of [cli, sei]) {
+			for (const m of [korz, sw]) {
+				plant((m.bus as Ram).mem, 0xfffe, [0x00, 0x09]);
+				plant((m.bus as Ram).mem, 0x900, [0x4c, 0x00, 0x09]);
+				m.p |= 4;
+				m.irq = true;
+			}
+			lock(korz, sw, 6);
+			assert.equal(korz.pc, 0x900);
+		}
+		assert.equal(cli.sw.x, 1, rung);
+		assert.equal(sei.sw.x, 0, rung);
+		assert.equal((sei.sw.bus as Ram).mem[0x100 + ((sei.sw.s + 1) & 0xff)]! & 4, 4, rung);
+	}
+});
+
 test("6502 rungs: a soup of opcodes stays with the switch", () => {
 	const soup = Array.from({ length: 256 }, (_, i) => (i * 17 + 3) & 0xff);
 	for (const rung of ["interpret", "resolve", "compile"] as const) {

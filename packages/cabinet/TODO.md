@@ -83,8 +83,16 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
   - **Serial.** The 2651 card we already wrote for microM8, then the Super Serial Card's 6551.
   - **A hard disk**, as a ProDOS block device. The blocks are the medium. The card is registers
     or a firmware entry, not a //e part.
-  - **Audio.** The speaker's clicks become samples. A Mockingboard is the later card, a 6522 and
-    an AY-3-8910.
+  - **Speech for the Mockingboard**, the SSI 263 or SC-01 some of them carried. The sound half is
+    built ([mockingboard.ts](src/korz/apple2/mockingboard.ts)).
+  - **Mouse**, slot 4 or another, with its interrupts, for pie menus on an Apple. The board has the
+    IRQ line and timed events a card needs ([README](src/korz/apple2/README.md#the-mockingboard)).
+  - **ThunderClock**, date and time for ProDOS.
+  - **The //e**, a board beside the ][+: 64K of auxiliary RAM and the switches that map it
+    (80STORE, RAMRD, RAMWRT, ALTZP, INTCXROM, SLOTC3ROM) with their status reads at `$C011`-`$C01F`;
+    80-column text, double lo-res and double hi-res from both banks at once; its own 16K ROM and
+    character ROM; lower case and the two Apple keys. The unenhanced one runs the 6502 we have. The
+    enhanced one wants the 65C02's new instructions, which `wdc65c02` in m6502.ts does not have yet.
   - **Accelerators**, a fetch in place of a routine, declining when the bytes have changed or a
     breakpoint sits inside ([microm8/STACK.md](microm8/STACK.md#accelerators-typescript-in-place-of-a-6502-routine)).
     `WAIT` at `$FCA8`, then `MOVE` at `$FE2C`, the memory blit. DOS 3.3 RWTS at `$BD00`: a read

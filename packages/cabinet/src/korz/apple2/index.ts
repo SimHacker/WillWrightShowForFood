@@ -11,4 +11,5 @@ export { Korz6502 } from "../m6502.js";
 export { M6502 } from "../../m6502/m6502.js";
 export { FRAME_HEIGHT, FRAME_WIDTH, HIRES_PALETTE, hiresLine } from "./scan.js";
 export { glyphsFromRom } from "./chargen.js";
+export { Mockingboard } from "./mockingboard.js";
 export { VIDEX_COLUMNS, VIDEX_PICTURE_HEIGHT, VIDEX_PICTURE_WIDTH, Videx } from "./videx.js";

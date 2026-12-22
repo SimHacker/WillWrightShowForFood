@@ -13,6 +13,8 @@ import { scanAddress, type ScanMode } from "./scan.js";
  *
  * A cartridge plugs into expansion slots 1–7. Its ROM page is `$Cn00`, its switches are
  * `$C0n0`, and a read of its page selects its `$C800`–`$CFFF` ROM until `$CFFF`. The language
+ * card can keep registers in its page instead, hold the IRQ line down, and ask to be called at a
+ * cycle (`due`, `event`), which is how the Mockingboard's timers run. The language
  * card is `installLanguageCard`: slot 0's `$C080`, banking its own RAM over `$D000`.
  *
  * The cabinet adds a panel no Apple had: `$C041`–`$C04F`, fifteen bytes of bits that both the
@@ -32,7 +34,20 @@ export type Card = {
 	expansionWrite?(offset: number, value: number): void;
 	readSwitch?(offset: number, cycles: number): number | null;
 	writeSwitch?(offset: number, value: number, cycles: number): void;
+	/** The `$Cn00` page of a card with registers there. Null from a read leaves the byte to `rom`. */
+	readPage?(offset: number, cycles: number): number | null;
+	writePage?(offset: number, value: number, cycles: number): void;
+	/** The IRQ line, held down while true. Read after an access to the card and after `event`. */
+	irq?: boolean;
+	/** The bus cycle the card next wants `event` at, or Infinity. Asked when `irq` is. */
+	due?(): number;
+	event?(cycles: number): void;
+	/** The slot's RESET line. */
+	reset?(): void;
 };
+
+/** What the board pulls when a card asks for an interrupt: the 6502. */
+export type Interruptible = { irq: boolean };
 
 export type VideoEvent = ScanMode & { cycle: number };
 
@@ -104,6 +119,9 @@ export class Apple2Plus implements Bus {
 	readonly video: VideoEvent[] = [{ cycle: 0, graphics: false, mixed: false, page2: false, hires: false }];
 	/** The language card, once `installLanguageCard` has put it in slot 0. */
 	language: LanguageCard | null = null;
+	private cpu: Interruptible | null = null;
+	/** The first cycle any card asked for. One compare a cycle, so cards with nothing due cost no more. */
+	private due = Infinity;
 	private readonly cards: (Card | null)[] = [null, null, null, null, null, null, null, null];
 
 	constructor(rom: Uint8Array) {
@@ -139,6 +157,37 @@ export class Apple2Plus implements Bus {
 		if (slot < 1 || slot > 7) throw new Error(`expansion slot ${slot} is not 1–7`);
 		this.cards[slot] = card;
 		if (!card && this.expansion === slot) this.expansion = 0;
+		this.settle();
+	}
+
+	/** Join the slots' IRQ line to the 6502. */
+	wire(cpu: Interruptible): void {
+		this.cpu = cpu;
+		this.settle();
+	}
+
+	/** The RESET line to the slots. The 6502 has its own `reset`. */
+	reset(): void {
+		for (const card of this.cards) card?.reset?.();
+		this.settle();
+	}
+
+	/** Read every card's IRQ line and next event again, after one of them may have changed. */
+	settle(): void {
+		let due = Infinity;
+		let irq = false;
+		for (const card of this.cards) {
+			if (!card) continue;
+			if (card.irq) irq = true;
+			if (card.due) due = Math.min(due, card.due());
+		}
+		this.due = due;
+		if (this.cpu) this.cpu.irq = irq;
+	}
+
+	private events(): void {
+		for (const card of this.cards) if (card?.due && card.event && card.due() <= this.cycles) card.event(this.cycles);
+		this.settle();
 	}
 
 	/** The person flips panel bit `n`, 0–119. */
@@ -236,6 +285,7 @@ export class Apple2Plus implements Bus {
 	private tick(): number {
 		const addr = scanAddress(this.cycles, this.mode());
 		this.cycles += 1;
+		if (this.cycles >= this.due) this.events();
 		return addr < this.ram.length ? this.ram[addr]! : 0;
 	}
 
@@ -251,7 +301,7 @@ export class Apple2Plus implements Bus {
 		else if (addr === 0xcfff) this.expansion = 0;
 		else if (addr >= 0xc800) {
 			if (this.expansion) this.cards[this.expansion]?.expansionWrite?.(addr - 0xc800, this.floating);
-		} else this.touchSlot(addr);
+		} else this.writeSlot(addr);
 	}
 
 	private readSwitch(a: number, scanned: number): number {
@@ -280,7 +330,13 @@ export class Apple2Plus implements Bus {
 		const page = addr >> 8;
 		if (page >= 0xc1 && page <= 0xc7) {
 			this.expansion = page & 7;
-			const rom = this.cards[page & 7]?.rom;
+			const card = this.cards[page & 7];
+			if (card?.readPage) {
+				const byte = card.readPage(addr & 0xff, this.cycles);
+				this.settle();
+				if (byte !== null) return this.drive(byte);
+			}
+			const rom = card?.rom;
 			if (rom) return this.drive(rom[addr & 0xff] ?? 0);
 			return this.drive(scanned);
 		}
@@ -292,9 +348,14 @@ export class Apple2Plus implements Bus {
 		return this.expansionByte(addr - 0xc800, scanned);
 	}
 
-	private touchSlot(addr: number): void {
+	private writeSlot(addr: number): void {
 		const page = addr >> 8;
-		if (page >= 0xc1 && page <= 0xc7) this.expansion = page & 7;
+		if (page < 0xc1 || page > 0xc7) return;
+		this.expansion = page & 7;
+		const card = this.cards[page & 7];
+		if (!card?.writePage) return;
+		card.writePage(addr & 0xff, this.floating, this.cycles);
+		this.settle();
 	}
 
 	private expansionByte(offset: number, scanned: number): number {

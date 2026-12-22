@@ -115,8 +115,8 @@ implied(0xba, `m.x=m.s;${NZ("m.x")}`);
 implied(0x9a, "m.s=m.x;");
 implied(0x18, "m.p&=~1;");
 implied(0x38, "m.p|=1;");
-implied(0x58, "m.p&=~4;");
-implied(0x78, "m.p|=4;");
+implied(0x58, "if(m.p&4)m.irqDelay=true;m.p&=~4;");
+implied(0x78, "if((m.p&4)===0)m.irqLate=true;m.p|=4;");
 implied(0xd8, "m.p&=~8;");
 implied(0xf8, "m.p|=8;");
 implied(0xb8, "m.p&=~64;");
@@ -143,7 +143,7 @@ export type Compilable = M6502 & { one(): void; lastRun: number };
 
 /** The poll, in the block, so a pin is seen between instructions without a call. */
 function pollAt(at: number): string {
-	return `if(m.nmi&&!m.nmiPrev)m.nmiPending=true;m.nmiPrev=m.nmi;{const delayed=m.irqDelay;m.irqDelay=false;if(m.nmiPending){m.nmiPending=false;m.pc=${at};interrupt(m,0xfffa);return n+1;}if(!delayed&&m.irq&&(m.p&4)===0){m.pc=${at};interrupt(m,0xfffe);return n+1;}}`;
+	return `if(m.nmi&&!m.nmiPrev)m.nmiPending=true;m.nmiPrev=m.nmi;{const delayed=m.irqDelay,late=m.irqLate;m.irqDelay=false;m.irqLate=false;if(m.nmiPending){m.nmiPending=false;m.pc=${at};interrupt(m,0xfffa);return n+1;}if(!delayed&&m.irq&&(late||(m.p&4)===0)){m.pc=${at};interrupt(m,0xfffe);return n+1;}}`;
 }
 
 /** One opcode a block was compiled from. `inlined` is false for the switch call a block can start with. */
