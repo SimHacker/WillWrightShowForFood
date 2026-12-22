@@ -515,6 +515,7 @@
 	const GUIDES = [
 		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-workbench', title: 'Guide: NeWS Workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws'] },
+		{ id: 'sparc-guide-pizzatool', title: 'Guide: man pizzatool', at: 'packages/cabinet/guides/sparc-pizzatool.md', hint: 'PizzaTool\'s manual page, and where it came from', systems: [] },
 		{ id: 'sparc-guide-self', title: 'Guide: Self', at: 'packages/cabinet/guides/sparc-self.md', hint: 'Self 4.0, and compilers all the way down', systems: ['newsws'] },
 		{ id: 'sparc-guide-simcity-x11', title: 'Guide: SimCity', at: 'packages/cabinet/guides/multi-player-simcity.md', hint: 'Mouse, keys, and playing alone, at one computer, or across the network', systems: [] },
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },

@@ -1,14 +1,19 @@
 recipe: pizzatool
 about: >
   PizzaTool, Don's NeWS and TNT program that ordered pizza by fax, as OpenWindows 3 shipped it
-  (/usr/openwin/demo/pizzatool), on the color screen with six toppings picked and the round
-  preview open. Nothing is ordered. The catalog's pizzatool.
+  (/usr/openwin/demo/pizzatool), on the color screen with six toppings picked, the round
+  preview open and man pizzatool in the terminal. Nothing is ordered. The catalog's pizzatool.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
 steps:
   - shell: "/usr/openwin/demo/pizzatool >& /tmp/pizzatool.out &"
     note: the jet runs csh
   - wait: 60
+  - click: [640, 560]
+    note: into the big jet term, below PizzaTool's window, so it takes the keys
+  - shell: "stty rows 26; clear; man pizzatool"
+    note: its manual, 26 lines a page, so --More-- shows above the window put below it
+  - wait: 40
   - wait: { stable: 5, screen: 2, within: 300 }
   - home
   - home
@@ -38,6 +43,9 @@ steps:
   - drag: { from: [146, 44], to: [677, 584], button: left }
     note: the round pizza, moved onto the open desktop by its title bar
   - wait: 20
+  - drag: { from: [225, 24], to: [225, 510], button: left }
+    note: the main window, moved down off the manual
+  - wait: 10
   - wait: { stable: 3, screen: 2, within: 120 }
   - mark: up
   - shot: pizzatool

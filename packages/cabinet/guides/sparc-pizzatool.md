@@ -1,0 +1,70 @@
+# man pizzatool
+
+PizzaTool's own manual page, as OpenWindows 3 installed it. On the machine, `man pizzatool` in a
+terminal shows the same page: click the big jet term and press Space for the rest.
+
+**PIZZATOOL(6)** · Games and Demos · 8 March 1991
+
+## Name
+
+pizzatool: a graphical pizza menu user interface
+
+## Synopsis
+
+`/usr/openwin/demo/pizzatool`
+
+## Description
+
+*PizzaTool* is a NeWS and tnt application that lets you select a pizza by choosing toppings from
+checkboxes and menus, and preview a drawing of your pizza in a round spinning window.
+
+The main PizzaTool window has some buttons, menus, and text fields that you can use to configure
+your order. The "Pizza Parlor" menu selects between various pizza servers. The "Topping..."
+"Preview..." and "Edit..." buttons pop up associated control panels. The "Order!" button sends your
+order to the pizza server. You need to fill in your name and address so they know who you are and
+where to deliver your pizza.
+
+The Topping panel has a "Preview..." button that pops up the pizza preview panel, and an "Order!"
+button to send your order, like the main PizzaTool window. There are settings to select how big a
+pizza you want, and to choose a whole or a half pizza. There is an abbreviated menu button for
+selecting popular pizza styles, and lots and lots of checkboxes, for selecting individual toppings.
+The field at the bottom of the panel displays the estimated cost of the currently selected pizza.
+
+Popping up the pizza Preview panel paints a picture of the particular pizza you've picked. The round
+pizza is magically suspended in the hollow frame (it's supposed to be that way), and you can resize
+the frame to get a closer look at the pizza. Pressing the *MENU* button over the pizza pops up a menu
+of popular pizza styles, and you can spin the pizza around with the *SELECT* button, to cook it.
+
+The Pizza Menu Editor panel is for use by authorized pizza parlor personell only. It can be used to
+add, delete, rename, and edit pizza styles, and to change all the prices.
+
+## See also
+
+- *The NeWS Toolkit Reference Manual*
+- *NeWS 2.1 Programmer's Guide*
+- *OPEN LOOK Graphical User Interface Functional Specification*
+
+## Notes
+
+NeWS is a registered trademark of Sun Microsystems, Inc. OPEN LOOK is a trademark of AT&T.
+
+## Bugs
+
+There is presently no way to pay off your tab.
+
+## On this page
+
+- *SELECT* is the left mouse button and *MENU* is the right one.
+- "Order!" sends nothing out of this page. The machine has no mail or fax connection to the outside.
+
+## Where it came from
+
+Ordering food from a workstation was David LaValle's idea, at NeXT in 1989. Ben Stoltz built the
+first working one at Sun, for Tony & Alba's Pizza, and Don Hopkins wrote this one in
+PostScript with The NeWS Toolkit.
+
+- [The Story of Sun Microsystems PizzaTool](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797), by Don
+- [The whole program](https://www.donhopkins.com/home/archive/NeWS/pizzatool.txt), a shell script full of PostScript
+- [This manual page's source](https://www.donhopkins.com/home/archive/NeWS/pizzatool.6.txt)
+- [Mail from its first days](https://www.donhopkins.com/home/archive/NeWS/pizzatool-mail.txt), October 1990, with an order and the fax server's receipt
+- [Who thought of it and who built what](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/1991-pizzatool-provenance-unix-today.md), the engineers' 1991 letter to UNIX Today
