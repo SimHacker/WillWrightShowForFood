@@ -105,18 +105,30 @@ md.renderer.rules.image = (tokens, idx, options, env, self) => {
 	return defaultImage(tokens, idx, options, env, self);
 };
 
+// Headings get GitHub's ids on a page of their own, so a link to a section works there. Beside a
+// machine there can be several docs on one page, whose ids would collide, so there they get none.
+md.renderer.rules.heading_open = (tokens, idx, options, env, self) => {
+	if (env.ids) {
+		const base = (tokens[idx + 1]?.content ?? '').toLowerCase().replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+		const n = env.ids.get(base) ?? 0;
+		env.ids.set(base, n + 1);
+		tokens[idx].attrSet('id', n ? `${base}-${n}` : base);
+	}
+	return self.renderToken(tokens, idx, options);
+};
+
 function stripFrontmatter(text) {
 	const m = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(text);
 	return m ? text.slice(m[0].length) : text;
 }
 
-/** Fetch and render a repo doc. Resolves to null when the path is not on the allow-list. */
-export async function loadRepoDoc(path) {
+/** Fetch and render a repo doc. Resolves to null when the path is not on the allow-list. `ids` gives its headings ids. @param {string} path @param {{ ids?: boolean }} [o] */
+export async function loadRepoDoc(path, o = {}) {
 	const key = normalize(path);
 	const loader = byPath.get(key);
 	if (!loader) return null;
 	const raw = await loader();
-	return md.render(stripFrontmatter(raw), { path: key });
+	return md.render(stripFrontmatter(raw), { path: key, ids: o.ids ? new Map() : null });
 }
 
 /** A repo doc's first heading, without its marks. @param {string} path */
