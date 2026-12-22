@@ -4,12 +4,13 @@
  * of them: up selects, down deletes, left shows. Only data and what each choice runs are here.
  */
 import { pie } from '@micropolis/pie';
+import { SHOWS } from './tools.js';
 
 /** @typedef {import('@micropolis/pie').Item} Item */
 /** @typedef {import('./read.js').Look} Look */
 /**
  * @typedef {{
- *   act: (name: string, ...args: any[]) => any, now: Look, at: { x: number, y: number } | null, chosen: Set<string>,
+ *   act: (name: string, ...args: any[]) => any, now: Look, settings: Record<string, any>, at: { x: number, y: number } | null, chosen: Set<string>,
  *   show: (key: string) => void, toggle: (key: string) => void, clear: () => void, trouble: (why: string) => void
  * }} Context
  */
@@ -133,19 +134,40 @@ export function thingPie(key, c) {
 	]);
 }
 
+/**
+ * What to look at: the middle up and the selection down, where they always were, and his display
+ * settings at the sides, with a check mark on each that is on. @param {Context} c
+ */
+function viewPie(c) {
+	const show = (/** @type {string} */ label, /** @type {string} */ about) => {
+		const s = /** @type {typeof SHOWS[number]} */ (SHOWS.find((s) => s.label === label));
+		return item(label, `${about}. Key: ${s.keys}`, () => c.act('tap', s.key, s.code, null), s.is ? { checked: !!c.settings[s.is] } : {});
+	};
+	return eight('View', [
+		item('Center Here', 'Bring this place to the middle', () => c.act('general', 'reCenter', c.at), { disabled: !c.at }),
+		show('Tension Labels', 'A number on each fixed length: how far off it is'),
+		show('Attacher Lines', 'Lines from an instance to where it is joined'),
+		show('Flicker', 'Flicker, as the TX-2 did'),
+		item('Select None', 'Forget what is selected', c.clear, { disabled: !c.chosen.size }),
+		show('Debug', 'His debugging display'),
+		show('Solver Picture', 'His picture of the solver at work'),
+		show('Constraint List', 'The constraints, listed over the drawing')
+	]);
+}
+
 /** The menu for the background. @param {Context} c */
 export function rootPie(c) {
 	const full = c.now.drawings.filter((d) => d.count && d.id !== c.now.drawing);
-	/** @param {'reCenter' | 'copy' | 'paste' | 'toggleAutoSolve' | 'toggleConstraintList'} command */
+	/** @param {'copy' | 'paste' | 'toggleAutoSolve'} command */
 	const run = (command) => () => c.act('general', command, c.at);
 	return eight(`Drawing ${c.now.drawing}`, [
 		item('Solve', 'Make the constraints true, as holding the space bar does', () => c.act('solve')),
-		item('Keep Solving', 'Solve all the time, or stop', run('toggleAutoSolve')),
+		item('Keep Solving', c.settings.autoSolve ? 'On: it solves all the time. Choose this to stop. Key: Shift-S' : 'Off. Choose this to solve all the time. Key: Shift-S', run('toggleAutoSolve'), { checked: !!c.settings.autoSolve }),
 		{ label: 'Drawings', about: 'Go to another drawing', submenu: round('Drawings', c.now.drawings.map((d) => item(`${d.id}${d.count ? ' •' : ''}`, d.count ? `${d.count} things` : 'Empty', () => c.act('openDrawing', d.id)))) },
 		full.length
 			? { label: 'Insert', about: 'Put another drawing in this one', submenu: round('Insert', full.map((d) => item(`Drawing ${d.id}`, `An instance of it, ${d.count} things`, () => c.act('insert', d.id, c.at)))) }
 			: item('Insert', 'Draw something in another drawing first, then put it in this one', () => {}, { disabled: true }),
-		{ label: 'View', about: 'The middle, and the selection', submenu: pie({ count: 2, label: 'View' }, [item('Center Here', 'Bring this place to the middle', run('reCenter'), { disabled: !c.at }), item('Select None', 'Forget what is selected', c.clear, { disabled: !c.chosen.size })]) },
+		{ label: 'View', about: 'The middle, the selection, and what to show', submenu: viewPie(c) },
 		item('Paste', 'The drawing last copied', run('paste')),
 		item('Copy', 'Copy this whole drawing', run('copy')),
 		copyFromPie(c)

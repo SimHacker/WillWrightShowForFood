@@ -273,7 +273,12 @@
 		shelfAsked = '';
 		openAsked(cartridgeOf(entry), (files) => pdp10.restore(files));
 	});
-	const offered = $derived(PROGRAMS.filter((p) => (p.system ?? 'its') === system));
+	/** The entry that lists all of the system's programs. A program's own page lists it and the system's prompt. */
+	const HOST = { its: { program: 'ddt', entry: 'its' }, tops10: { program: 'monitor', entry: 'tops-10' } };
+	const whole = $derived(mine === HOST[system].program || !program);
+	const installed = $derived(PROGRAMS.filter((p) => (p.system ?? 'its') === system));
+	const offered = $derived(installed.filter((p) => whole || p.id === mine || p.id === HOST[system].program));
+	const wholeEntry = $derived(offered.length === installed.length ? undefined : catalog.entry(HOST[system].entry));
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
@@ -499,9 +504,9 @@
 	const bar = toolbar('pdp10');
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
-		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, adventure: adventurePanel, mud: mudPanel, monitor: monitorPanel };
+		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, adventure: adventurePanel, haunt: hauntPanel, mud: mudPanel, monitor: monitorPanel };
 		/** @type {Record<string, import('svelte').Snippet>} */
-		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, adventure: adventureBrief, mud: mudBrief, monitor: monitorBrief };
+		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, adventure: adventureBrief, haunt: hauntBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
@@ -893,6 +898,7 @@
 {#snippet logoBrief()}{@render programBrief(byId('logo'))}{/snippet}
 {#snippet zorkBrief()}{@render programBrief(byId('zork'))}{/snippet}
 {#snippet adventureBrief()}{@render programBrief(byId('adventure'))}{/snippet}
+{#snippet hauntBrief()}{@render programBrief(byId('haunt'))}{/snippet}
 {#snippet mudBrief()}{@render programBrief(byId('mud'))}{/snippet}
 {#snippet monitorBrief()}{@render programBrief(byId('monitor'))}{/snippet}
 {#snippet switchesBrief()}
@@ -909,6 +915,7 @@
 {#snippet logoPanel()}{@render programPanel(byId('logo'))}{/snippet}
 {#snippet zorkPanel()}{@render programPanel(byId('zork'))}{/snippet}
 {#snippet adventurePanel()}{@render programPanel(byId('adventure'))}{/snippet}
+{#snippet hauntPanel()}{@render programPanel(byId('haunt'))}{/snippet}
 {#snippet mudPanel()}{@render programPanel(byId('mud'))}{/snippet}
 {#snippet monitorPanel()}{@render programPanel(byId('monitor'))}{/snippet}
 
@@ -927,6 +934,7 @@
 				{@render bar.controls.get(`prog-${p.id}`)?.render(false)}
 			</Outline>
 		{/each}
+		{#if wholeEntry}<p class="note">{SYSTEM_NAMES[system]}'s other programs are on its own page: <a href={launchUrl(wholeEntry, {}, { base: CATALOG_BASE })}>{wholeEntry.title}</a></p>{/if}
 	</Outline>
 {/snippet}
 

@@ -53,6 +53,7 @@
 		>
 	</div>
 	<p class="note">{said || `This page keeps ${stored().length} settings in this browser.${kept ? ` A reset keeps ${kept}.` : ''}`}</p>
+	<p class="note">To see the whole site as a new visitor does, add <code>?reset</code> to any address here. It forgets every setting at once, without asking, and Sketchpad's drawings and saved music seeds too. A private window does it without forgetting anything.</p>
 </div>
 
 <style>

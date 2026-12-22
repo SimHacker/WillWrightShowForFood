@@ -168,7 +168,7 @@
 	 */
 	function openPie(key, page, at, pressed, lock) {
 		if (!now) return;
-		const context = { act: (/** @type {string} */ name, /** @type {any[]} */ ...args) => port.command(name, ...args), now, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why) };
+		const context = { act: (/** @type {string} */ name, /** @type {any[]} */ ...args) => port.command(name, ...args), now, settings: win()?.config() ?? settings, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why) };
 		pointed = key;
 		menu = { ...page, pie: key ? thingPie(key, context) : rootPie(context), pressed, lock };
 	}

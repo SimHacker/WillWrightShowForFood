@@ -24,6 +24,18 @@ await tool('Arc'); await click(450, 300); await click(520, 300); await click(450
 await tool('Text'); await click(100, 420); await p.keyboard.type('hi'); await p.keyboard.press('Escape'); is('text', await see(), '{"instance":2,"arc":1,"line":3,"constraints":4}');
 await tool('Delete'); await click(480, 130); is('delete', await see(), '{"instance":2,"arc":1,"line":2,"constraints":3}');
 await tool('Keep Solving'); ok('keep solving', await f.evaluate(() => config().autoSolve));
+/** Right press on the background and move by each step in turn. */
+const pieBy = async (...steps) => { const q = await r(); let [x, y] = [q.x + 640, q.y + 300]; await p.mouse.move(x, y); await p.mouse.down({ button: 'right' }); await p.waitForTimeout(500); for (const [dx, dy] of steps) { await p.mouse.move((x += dx), (y += dy), { steps: 6 }); await p.waitForTimeout(700); } if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/pie-${steps.length}.png` }); };
+await pieBy([45, -45]);
+ok('the pie checks Keep Solving when it is on', (await p.getByRole('menuitemcheckbox', { name: /Keep Solving/ }).getAttribute('aria-checked')) === 'true');
+await p.mouse.up({ button: 'right' }); await p.waitForTimeout(500);
+ok('and choosing it there stops', !(await f.evaluate(() => config().autoSolve)));
+await pieBy([0, 90]);
+await p.mouse.up({ button: 'right' }); await p.waitForTimeout(600);
+if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/pie-view.png` });
+ok('View has the display settings', (await p.getByRole('menuitemcheckbox', { name: /Tension Labels/ }).getAttribute('aria-checked')) === 'true');
+const t = await p.getByRole('menuitemcheckbox', { name: /Tension Labels/ }).boundingBox(); await p.mouse.click(t.x + t.width / 2, t.y + t.height / 2); await p.waitForTimeout(500);
+ok('and turns them off', !(await f.evaluate(() => config().showDistanceConstraintLabels)));
 await b.close();
 console.log(bad ? `${bad} FAILED` : 'ALL OK');
 process.exit(bad ? 1 : 0);

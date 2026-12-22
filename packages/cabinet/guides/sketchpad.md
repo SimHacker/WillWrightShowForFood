@@ -83,7 +83,8 @@ Here the other eight drawings are the clipboard. You can look at any of them, an
 copy forgets where it came from. An instance doesn't: change its master and it changes too.
 
 A right press on the background opens the drawing's own menu: solve, go to another drawing, insert
-one drawing in another, copy and paste. The rest of the page has pies as well: press 🥧 in the
+one drawing in another, copy and paste. **Solve** is up, and **Keep Solving** is up and to the
+right, with a check mark while it's on. **View**, down, has what to show, checked the same way. The rest of the page has pies as well: press 🥧 in the
 toolbar, or the handle at the left of any row below.
 
 ## Recording and snapshots
