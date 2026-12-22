@@ -129,7 +129,7 @@ thrilled to discuss it on a Repo Show — funny product, serious prior art, pate
   scrub-puppets and the pie-menu-as-simplex UI — direct manipulation, no AI required (AI's a bonus
   for *authoring* targets; ECG still *solves* the weights).
 
-*Status: design target in MicropolisCore portal + Soul City craft-shop specs. The engine is being designed as courseware in [`packages/ecg/`](../../packages/ecg/README.md): lessons, design, patent reading, references.*
+*Status: design target in MicropolisCore portal + Soul City craft-shop specs. The engine runs, as a page you can play with: [Toward a blend you can push](https://hyperties.org/read/ecg/toward-a-blend-you-can-push/). Its source, lessons, design and patent reading are in [`packages/ecg/`](../../packages/ecg/README.md).*
 
 ## 2013 — ECG conscience at Syntertainment
 
