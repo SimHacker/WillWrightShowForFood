@@ -48,7 +48,15 @@ export type ZorkState = {
 	villains: ZorkVillain[];
 	guards: ZorkGuard[];
 	/** The rooms and things whose pages are in core. The rest are in the game, but not touched yet. */
-	rooms: { id: string; name: string; seen: boolean }[];
+	rooms: {
+		id: string;
+		name: string;
+		seen: boolean;
+		/** You could see in it now: by its own light, or by something burning in it or carried there. */
+		lit: boolean;
+		/** What lights a room that has no light of its own; null when it has, or is dark. */
+		litBy: string | null;
+	}[];
 	things: ZorkThing[];
 	/** Every flag an exit asks, and every door: true when it lets you by. */
 	flags: Record<string, boolean>;
@@ -117,6 +125,31 @@ export function zorkState(mdl: Mdl): ZorkState | null {
 			};
 		});
 
+	// LIT? and LFCN (LCF; UTIL): what is on, here or in what is open or can be seen through, or in an actor's hands.
+	const is = (o: MdlValue, name: string) => hasBit(slot(o, THING.flags).word, bit(name));
+	const burning = (list: MdlValue, deep = 0): string | null => {
+		for (const o of mdl.items(list) ?? []) {
+			if (o.type !== thing || !mdl.inCore(right(o.word))) continue;
+			if (is(o, "ONBIT")) return thingName(o) || "something";
+			if (is(o, "OVISON") && (is(o, "OPENBIT") || is(o, "TRANSBIT"))) for (const c of mdl.items(slot(o, THING.contents)) ?? []) if (c.type === thing && is(c, "ONBIT")) return thingName(c) || "something";
+			const actor = is(o, "ACTORBIT") && deep < 4 ? prop(o, "OACTOR") : null;
+			const his = actor?.type === winner.type ? burning(slot(actor, ACTOR.objects), deep + 1) : null;
+			if (his) return his;
+		}
+		return null;
+	};
+	const player = mdl.global("PLAYER");
+	const always = mdl.global("ALWAYS-LIT");
+	const light = (r: MdlValue): { lit: boolean; litBy: string | null } => {
+		if (hasBit(slot(r, ROOM.bits).word, bit("RLIGHTBIT"))) return { lit: true, litBy: null };
+		let by = burning(slot(r, ROOM.objects));
+		if (!by && same(r, here)) {
+			by = burning(slot(winner, ACTOR.objects));
+			if (!by && player && !same(player, winner) && same(slot(player, ACTOR.room), here)) by = burning(slot(player, ACTOR.objects));
+		}
+		return { lit: !!by || (!!always && always.type !== "FALSE"), litBy: by };
+	};
+
 	const guards: ZorkGuard[] = [];
 	for (const g of GUARDS) {
 		const v = villains.find((x) => x.word === g.villain);
@@ -161,7 +194,7 @@ export function zorkState(mdl: Mdl): ZorkState | null {
 		villains: villains.map(({ word: _, ...v }) => v),
 		guards,
 		rooms: all.rooms
-			.map((r) => ({ id: roomId(r), name: roomName(r) ?? "", seen: hasBit(slot(r, ROOM.bits).word, bit("RSEENBIT")) }))
+			.map((r) => ({ id: roomId(r), name: roomName(r) ?? "", seen: hasBit(slot(r, ROOM.bits).word, bit("RSEENBIT")), ...light(r) }))
 			.filter((r) => r.id)
 			.sort((a, b) => (a.id < b.id ? -1 : 1)),
 		things: all.things

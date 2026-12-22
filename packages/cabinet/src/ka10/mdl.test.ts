@@ -65,7 +65,7 @@ class Heap {
 	}
 }
 
-function world(over: { flag: boolean; troll: boolean }) {
+function world(over: { flag: boolean; troll: boolean; lamp?: boolean; glows?: boolean }) {
 	const h = new Heap();
 	// The type table has to be longer than anything that could pass for one.
 	const names = [...NAMES, ...Array.from({ length: 40 }, (_, i) => `SPARE-${i}`)];
@@ -76,18 +76,18 @@ function world(over: { flag: boolean; troll: boolean }) {
 		const at = h.put(...w.map((x) => h.chars(x)[0]!), h.type("PSTRING") * H);
 		return h.v("UVECTOR", h.ptr(at, w.length));
 	};
-	const bits = { VILLAIN: 2 ** 25, FIGHTBIT: 2 ** 24, OPENBIT: 2 ** 29, RSEENBIT: 1 };
+	const bits = { VILLAIN: 2 ** 25, FIGHTBIT: 2 ** 24, OPENBIT: 2 ** 29, ONBIT: 2 ** 31, RSEENBIT: 1, RLIGHTBIT: 2 };
 	for (const [n, b] of Object.entries(bits)) h.global(n, h.v("FIX", b));
 	h.global("TROLL-FLAG", over.flag ? h.v("ATOM", h.atom("T")) : no);
 
 	const passage = h.vec("ROOM", id("PASS1"), h.str("Long."), h.str("East-West Passage"), h.vec("EXIT"), h.list(), no, h.v("FIX", 0), h.list());
 	const cexit = h.vec("CEXIT", h.v("ATOM", h.atom("TROLL-FLAG")), passage, h.str("The troll fends you off with a menacing gesture."), no);
-	const room = h.vec("ROOM", id("MTROL"), h.str("Long."), h.str("The Troll Room"), h.vec("EXIT", id("NORTH"), cexit), h.list(), no, h.v("FIX", 1), h.list());
+	const room = h.vec("ROOM", id("MTROL"), h.str("Long."), h.str("The Troll Room"), h.vec("EXIT", id("NORTH"), cexit), h.list(), no, h.v("FIX", over.glows ? 3 : 1), h.list());
 	const thing = (name: string, word: string, flags: number, contents: [number, number], at: [number, number], ...props: [number, number][]) =>
 		h.vec("OBJECT", words(word), words(), h.str(name), h.v("FIX", flags), no, contents, no, at, h.list(...props));
 	const axe = thing("bloody axe", "AXE", 0, h.list(), no);
 	const troll = thing("troll", "TROLL", bits.VILLAIN, h.list(axe), over.troll ? room : no, h.v("ATOM", h.atom("OSTRENGTH")), h.v("FIX", 2));
-	const lamp = thing("lamp", "LAMP", 0, h.list(), no);
+	const lamp = thing("lamp", "LAMP", over.lamp ? bits.ONBIT : 0, h.list(), no);
 	const self = thing("cretin", "ME", 0, h.list(), no);
 	h.words[(room[1] % H) + 9] = over.troll ? h.list(troll)[1] : 0;
 	h.global("VILLAINS", h.list(troll));
@@ -116,6 +116,14 @@ test("MDL's values are read by its own type table", () => {
 	const view = browseObjects(mdl, [], { globals: false, open: [villains, villains.replace("]", ',"3"]')] });
 	assert.equal(view.opened[villains]?.[2]?.text, '"troll"');
 	assert.equal(view.opened[villains.replace("]", ',"3"]')], null);
+});
+
+test("a room is lit as LIT? has it: by itself, or by the lamp in your hands", () => {
+	const light = (over: { lamp?: boolean; glows?: boolean }) =>
+		Object.fromEntries(zorkState(Mdl.find(world({ flag: false, troll: true, ...over }))!)!.rooms.map((r) => [r.id, [r.lit, r.litBy]]));
+	assert.deepEqual(light({}), { MTROL: [false, null], PASS1: [false, null] });
+	assert.deepEqual(light({ lamp: true }), { MTROL: [true, "lamp"], PASS1: [false, null] });
+	assert.deepEqual(light({ lamp: true, glows: true }), { MTROL: [true, null], PASS1: [false, null] });
 });
 
 test("no MDL in memory is null, not a guess", () => {

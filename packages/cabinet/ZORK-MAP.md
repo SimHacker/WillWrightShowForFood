@@ -2,7 +2,9 @@
 
 The map is on [Zork's page](https://hyperties.org/machine/games/zork/): bring out **Zork Map** from
 Places. It draws the rooms you have been in as you play, says where you are, and shows each door and
-flag as it is in Zork's memory now. In your own room, its ways are buttons that type the direction to
+flag as it is in Zork's memory now. A room is drawn bright while it is lit and darker
+while it is not, by the game's own rule (`LIT?` in `LCF; UTIL`): its own light, or something switched on
+in it or in your hands. Turn the lamp off and the room you are in goes dark on the map. In your own room, its ways are buttons that type the direction to
 Zork. What else reads Zork is in [PDP10.md](PDP10.md), "Lisp, MDL and Zork, read out of core".
 
 ## Three layers, joined by the game's own IDs

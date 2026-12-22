@@ -19,7 +19,7 @@ export const SONGS = {
 		label: 'It Is Pitch Dark, by MC Frontalot',
 		url: 'https://www.youtube.com/watch?v=YeV0pLRyM7o',
 		title: 'His song of 2007, its video directed by Jason Scott while he was filming Get Lamp, his film about the text adventures',
-		heard: /likely to be eaten by a grue/i
+		heard: /likely to be eaten by a grue|it is now pitch black/i
 	},
 	walkthrough: {
 		label: 'Walkthrough, by Debs & Errol',

@@ -57,6 +57,14 @@
 			return [{ id: p.id, d: `M${s.x},${s.y}L${end.x},${end.y}`, mid: end, end, angle: 0, kind: kind(e), open: lets(e), oneWay: false, stub: true }];
 		})
 	);
+	const lights = $derived(new Map(z?.rooms.map((r) => [r.id, r]) ?? []));
+	/** Dark now, by the game's own rule; as the source has it for a room not in its memory yet. @param {import('@wwsff/cabinet/zork').DungeonRoom} r */
+	const dark = (r) => !(lights.get(r.id)?.lit ?? r.bits.includes('LIGHT'));
+	/** The light in a room, in words. @param {import('@wwsff/cabinet/zork').DungeonRoom} r */
+	function lightIn(r) {
+		const by = lights.get(r.id)?.litBy;
+		return by ? `Lit by the ${by}. ` : dark(r) ? (r.id === here ? 'It is dark: you may be eaten by a grue. ' : 'Dark without a light. ') : '';
+	}
 	/** Who is where, but for you: only when everything is shown. @type {Record<string, string[]>} */
 	const people = $derived.by(() => {
 		/** @type {Record<string, string[]>} */
@@ -268,8 +276,8 @@
 				{#each shown as r (r.id)}
 					{@const c = centre(map.at(r.id))}
 					{@const name = wrap(r.name || r.id)}
-					<g data-room={r.id} class={['room', { here: r.id === here, picked: r.id === about?.id, unseen: !been.has(r.id), dark: !r.bits.includes('LIGHT') }]} style:--region={REGIONS[r.region]?.colour} transform="translate({c.x} {c.y})">
-						<title>{r.name || r.id}{alike.has(r.name) ? `, ${r.id}` : ''}: {REGIONS[r.region]?.name}</title>
+					<g data-room={r.id} class={['room', { here: r.id === here, picked: r.id === about?.id, unseen: !been.has(r.id), dark: dark(r) }]} style:--region={REGIONS[r.region]?.colour} transform="translate({c.x} {c.y})">
+						<title>{r.name || r.id}{alike.has(r.name) ? `, ${r.id}` : ''}: {REGIONS[r.region]?.name}{dark(r) ? ', dark' : ''}</title>
 						<rect x={-BOX.w / 2} y={-BOX.h / 2} width={BOX.w} height={BOX.h} rx="6" />
 						{#each name as line, i (i)}<text y={(i - (name.length - 1) / 2) * 12 + 4}>{line}</text>{/each}
 						{#if alike.has(r.name)}<text class="id" y={BOX.h / 2 - 3}>{r.id}</text>{/if}
@@ -301,11 +309,11 @@
 					{/each}
 				</ul>
 				{#if thingsIn(about.id).length}<p><b>{been.has(about.id) ? 'Here' : 'Here at the start'}:</b> {thingsIn(about.id).join(', ')}</p>{/if}
-				<p class="note">{about.value ? `${about.value} points for getting here. ` : ''}{about.bits.includes('SACRED') ? 'The thief never comes here. ' : ''}{about.bits.includes('LIGHT') ? '' : 'Dark without a light. '}{about.code ? `Its routine is ${about.code}. ` : ''}DUNG 356, line {about.line}.</p>
+				<p class="note">{about.value ? `${about.value} points for getting here. ` : ''}{about.bits.includes('SACRED') ? 'The thief never comes here. ' : ''}{lightIn(about)}{about.code ? `Its routine is ${about.code}. ` : ''}DUNG 356, line {about.line}.</p>
 			</section>
 		{/if}
 		<p class="key note">
-			<span><span class="line"></span> a passage</span> <span><span class="dot door"></span> a door</span> <span><span class="dot asks"></span> asks a question first</span> <span><span class="dot shut"></span> shut now</span> <span>▸ one way only</span> <span>a short line: not tried yet</span>
+			<span><span class="line"></span> a passage</span> <span><span class="dot door"></span> a door</span> <span><span class="dot asks"></span> asks a question first</span> <span><span class="dot shut"></span> shut now</span> <span>▸ one way only</span> <span><span class="dim"></span> dark now</span> <span>a short line: not tried yet</span>
 		</p>
 	</div>
 </Outline>
@@ -378,9 +386,12 @@
 		fill: color-mix(in srgb, var(--region) 80%, white);
 		stroke: #0006;
 		stroke-width: 1.5;
+		transition: fill 0.4s;
 	}
+	/* Dark, and still easy to read: the region's colour shows through, under white letters. */
 	.room.dark rect {
-		fill: color-mix(in srgb, var(--region) 72%, black);
+		fill: color-mix(in srgb, var(--region) 38%, black);
+		stroke: color-mix(in srgb, var(--region) 70%, black);
 	}
 	.room.unseen {
 		opacity: 0.6;
@@ -462,6 +473,15 @@
 		border: 1px solid currentColor;
 		border-radius: 50%;
 		background: var(--gate);
+	}
+	.dim {
+		display: inline-block;
+		width: 1.4em;
+		height: 0.8em;
+		border: 1px solid #888;
+		border-radius: 3px;
+		background: #333;
+		vertical-align: middle;
 	}
 	.dot.asks {
 		--gate: #e8b339;

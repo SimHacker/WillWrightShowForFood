@@ -1,13 +1,13 @@
 /**
  * Zork's grue, on any machine that runs Zork: when the game says you are likely to be eaten by a
- * grue, the Grue easter egg hatches (easter-eggs.svelte.js), MC Frontalot's "It Is Pitch Dark"
+ * grue, or that it is now pitch black (your lamp went off in the dark), the Grue easter egg hatches (easter-eggs.svelte.js), MC Frontalot's "It Is Pitch Dark"
  * (2007, directed by Jason Scott while filming Get Lamp), unless it is unticked.
  * The PDP-10 hears its printed paper (`heard`); the Apple shows its screen rows (`saw`).
  */
 import { eggs } from './easter-eggs.svelte.js';
 import { SONGS } from './game-about.js';
 
-/** The words every Zork says, in either case, however the lines break them. */
+/** The words every Zork says, in capitals or not, however the lines break them. */
 const WARNING = /** @type {RegExp} */ (SONGS.pitchDark.heard);
 
 class Grue {
