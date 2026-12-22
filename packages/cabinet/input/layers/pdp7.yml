@@ -17,9 +17,10 @@ pdp7-workstation:
       start: { program: true }
       top: [program]
       groups:
-        program: { title: This program, about: "Play, the program's own panel, and the teletype" }
-        guides: { title: Guides }
-        machine: { title: The machine, about: "Snapshots and settings" }
-        music: { title: Music, about: "The bus dance: the machine's work as music" }
-        inside: { title: Looking inside, about: "The front panel, memory, PIXIE's rings and Korz: debugging and live coding" }
-        page: { title: This page, about: "The viewer, and what the Machine Room is" }
+        program: { title: Program, about: "Play, the program's own panel, and the teletype" }
+        guides: { title: Help }
+        machine: { title: Computer, about: "Speed, disks and sound" }
+        save: { title: Save, about: "Record and replay what you do, and save the computer as it is now" }
+        music: { title: Music, about: "The computer's work, heard as music" }
+        inside: { title: Debug, about: "The front panel, memory, PIXIE's rings and Korz: debugging and live coding" }
+        page: { title: Settings, about: "Preferences, and what this page shows" }

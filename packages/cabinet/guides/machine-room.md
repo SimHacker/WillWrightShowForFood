@@ -19,7 +19,7 @@ A machine page has many more parts than anyone wants at once: the drives, the ne
 - press one of the mouse's side buttons, anywhere;
 - from the keyboard, Tab to that 🥧 and press Enter.
 
-This page's guide and this program's own parts come first, then groups: guides, screens, the machine, the network, looking inside, this page. A part marked ＋ is put away: choosing it brings it out into the outline, opens it, and goes to it. A part that is already out is just gone to. Under "This page", "Everything out" brings the whole outline at once, and "Back to the start" puts it back as it began.
+This program's own parts come first, then the rest in groups: Help, Screens, Computer, Save, Debug and Settings. The page's guide is first under Help. Choosing a part goes to it, bringing it out into the outline first if it was put away. A 🥧 after a name means it opens another menu. Under Settings, "Show all" brings out every part at once, and "Reset" goes back to what the page starts with.
 
 To put a part away, press the ✕ on its row. What you bring out and put away is remembered for each page in this browser.
 
@@ -70,7 +70,7 @@ Press the right button on a control in the toolbar for its pie: left and right m
 
 ## Looking inside, and changing it while it runs
 
-Every machine here is open while it runs. Under "Looking inside" in Places are its processor, its memory, and on some machines the running system's own tables, read without disturbing them. On the Apple ][ and the PDP-7, "Korz" shows the emulator itself (built with Korz, David Ungar's programming language): which piece of it answers the instruction running now, and the code it compiled.
+Every machine here is open while it runs. Under "Debug" in Places are its processor, its memory, and on some machines the running system's own tables, read without disturbing them. On the Apple ][ and the PDP-7, "Korz" shows the emulator itself (built with Korz, David Ungar's programming language): which piece of it answers the instruction running now, and the code it compiled.
 
 "Snapshots" saves a machine exactly as it is, and loads one back. A snapshot is kept in your browser; you can download it and send it to someone.
 

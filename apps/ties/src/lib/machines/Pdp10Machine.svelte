@@ -10,6 +10,7 @@
 	import { OutlineOrder } from '../outline-order.svelte.js';
 	import { onMount, setContext, tick, untrack } from 'svelte';
 	import PlacesPie from '../PlacesPie.svelte';
+	import ShelfNote from '../ShelfNote.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { Shelf } from '../shelf.svelte.js';
 	import { stackFor } from '../input-stack.js';
@@ -312,7 +313,6 @@
 		shelf.places = shelfPlaces;
 		shelf.plan = pdp10Plan?.on ? /** @type {import('../shelf.svelte.js').ShelfPlan} */ (pdp10Plan.params) : {};
 	});
-	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
 
@@ -1313,12 +1313,7 @@
 					<GuideDoc at="packages/cabinet/guides/machine-room.md" />
 				</Outline>{/if}
 		{/each}
-		{#if shelf.away}
-			<p class="shelfnote">
-				{shelf.away} more {shelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
-				<PlacesPie {shelf} /> lists them and brings any of them out; a right click on the page opens it too.
-			</p>
-		{/if}
+		<ShelfNote {shelf} />
 	</div>
 </section>
 
@@ -1329,10 +1324,6 @@
 		gap: 0.4rem;
 	}
 	/* Touching the paper's bottom edge, the width of it, so it reads as the paper's own. */
-	.shelfnote {
-		margin: 0.8rem 0.4rem;
-		opacity: 0.85;
-	}
 	.see {
 		display: inline-block;
 		margin-right: 1em;

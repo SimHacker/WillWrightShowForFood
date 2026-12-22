@@ -52,6 +52,7 @@
 	import SunKeys, { STICKY } from './SunKeys.svelte';
 	import VirtualMouse from './VirtualMouse.svelte';
 	import PlacesPie from '../PlacesPie.svelte';
+	import ShelfNote from '../ShelfNote.svelte';
 	import { Shelf } from '../shelf.svelte.js';
 	import { stackFor, mapperFor, deviceLayers, myDevices, setMyDevices } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
@@ -670,8 +671,6 @@
 { id: 'sparc-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'sparc-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
 	]);
-	/** The groups that have places put away, as a list to read. */
-	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	$effect(() => {
 		shelf.places = shelfPlaces;
 		shelf.plan = inputStack.options.places?.on ? /** @type {import('../shelf.svelte.js').ShelfPlan} */ (inputStack.options.places.params) : {};
@@ -2146,12 +2145,7 @@
 				{/if}
 			{/if}
 		{/each}
-		{#if shelf.away}
-			<p class="note shelfnote">
-				{shelf.away} more {shelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
-				<PlacesPie {shelf} /> lists them and brings any of them out; a right click on the page opens it too.
-			</p>
-		{/if}
+		<ShelfNote {shelf} />
 	</div>
 </div>
 
@@ -2224,10 +2218,6 @@
 		stroke: #f5c66a;
 		stroke-width: 2;
 		filter: drop-shadow(0 0 1px #000);
-	}
-	.shelfnote {
-		margin: 0.8rem 0.4rem;
-		opacity: 0.85;
 	}
 	.arrow {
 		position: absolute;

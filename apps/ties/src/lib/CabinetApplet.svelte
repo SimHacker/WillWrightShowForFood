@@ -6,6 +6,7 @@
 	import { OutlineOrder } from './outline-order.svelte.js';
 	import { onMount, setContext, tick, untrack } from 'svelte';
 	import PlacesPie from './PlacesPie.svelte';
+	import ShelfNote from './ShelfNote.svelte';
 	import GuideDoc from './GuideDoc.svelte';
 	import { Shelf } from './shelf.svelte.js';
 	import { stackFor } from './input-stack.js';
@@ -1287,7 +1288,6 @@
 		placesShelf.places = embedded ? [] : shelfPlaces;
 		placesShelf.plan = pdp7Plan?.on ? /** @type {import('./shelf.svelte.js').ShelfPlan} */ (pdp7Plan.params) : {};
 	});
-	const awayGroups = $derived([...new Set(placesShelf.places.filter((p) => !placesShelf.out(p.id)).map((p) => placesShelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	// Slots and Korz sit in the Debugging node.
 	let debugOpen = $state(untrack(() => slotsOpen || korzOpen));
 	// Opened or closed in the outline: keep the set, let the newest hungry panel take the spare
@@ -4420,12 +4420,7 @@
 			{@const NODES = { 'pdp7-guide-room': roomGuideNode, 'pdp7-viewer': viewerNode, 'pdp7-dance': danceNode, 'pdp7-play': playNode, 'pdp7-prog': progNode, 'pdp7-tty': ttyNode, 'pdp7-regs': regsNode, 'pdp7-mem': memNode, 'pdp7-rings': ringsNode, 'pdp7-debug': debugNode, 'pdp7-snaps': snapsNode, 'pdp7-config': configNode, 'pdp7-about': aboutNode }}
 			{@render NODES[key]?.()}
 		{/each}
-		{#if !embedded && placesShelf.away}
-			<p class="shelfnote">
-				{placesShelf.away} more {placesShelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
-				<PlacesPie shelf={placesShelf} /> lists them and brings any of them out; a right click on the page opens it too.
-			</p>
-		{/if}
+		{#if !embedded}<ShelfNote shelf={placesShelf} />{/if}
 		{#snippet roomGuideNode()}
 			<Outline id="pdp7-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 				<GuideDoc at="packages/cabinet/guides/machine-room.md" />
@@ -6432,9 +6427,5 @@
 	button:disabled {
 		opacity: 0.35;
 		cursor: default;
-	}
-	.shelfnote {
-		margin: 0.8rem 0.4rem;
-		opacity: 0.85;
 	}
 </style>

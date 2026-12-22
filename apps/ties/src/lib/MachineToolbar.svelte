@@ -297,9 +297,9 @@
 		const row = slotPieAt.way === 'row';
 		const back = { label: row ? 'Move left' : 'Move up', action: 'back' };
 		const on = { label: row ? 'Move right' : 'Move down', action: 'on' };
-		const out = { label: 'Take out', about: `Take ${slotPieAt.label} out of the toolbar; the 📌 by it in the outline puts it back`, action: 'out' };
-		const home = { label: 'Find in the outline', about: `Go to ${slotPieAt.label}'s home in the outline`, action: 'home' };
-		const far = row ? { label: 'To the other end', about: 'The other end of the row', action: 'far' } : undefined;
+		const out = { label: 'Remove', about: `Take ${slotPieAt.label} out of the toolbar; the 📌 by it in the outline puts it back`, action: 'out' };
+		const home = { label: 'Find', about: `Go to ${slotPieAt.label}'s home in the outline`, action: 'home' };
+		const far = row ? { label: 'Far end', about: 'The other end of the row', action: 'far' } : undefined;
 		// Eight directions from the top, clockwise.
 		const items = row ? [home, far, on, undefined, out, undefined, back, undefined] : [back, undefined, home, undefined, on, undefined, out, undefined];
 		return pie({ count: 8, center: { radius: 12 }, labels: { radius: 60 }, label: slotPieAt.label }, items);

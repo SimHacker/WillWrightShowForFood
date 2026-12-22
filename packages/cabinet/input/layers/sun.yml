@@ -69,14 +69,15 @@ sun-workstation:
       start: {}
       top: [program, sparc-keys]
       groups:
-        guides: { title: Guides, about: "The guides to this machine, its systems and its programs" }
-        program: { title: This program }
-        input: { title: Keyboard and mouse }
+        guides: { title: Help, about: "The guides to this machine, its systems and its programs" }
+        program: { title: Program }
+        input: { title: Keyboard }
         screens: { title: Screens, about: "Each screen and where it is shown" }
-        machine: { title: The machine, about: "Speed, the disk, snapshots" }
-        network: { title: Network and serial lines }
-        inside: { title: Looking inside, about: "The running kernel, memory and the MMU, for debugging" }
-        page: { title: This page, about: "Preferences, and what the Machine Room is" }
+        machine: { title: Computer, about: "Speed, disks and sound" }
+        save: { title: Save, about: "Record and replay what you do, and save the computer as it is now" }
+        network: { title: Network }
+        inside: { title: Debug, about: "The running kernel, memory and the MMU, for debugging" }
+        page: { title: Settings, about: "Preferences, and what this page shows" }
 
 sun-workstation-type4:
   kind: machine

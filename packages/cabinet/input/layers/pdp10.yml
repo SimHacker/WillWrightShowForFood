@@ -16,9 +16,10 @@ pdp10-workstation:
       start: { program: true }
       top: [program]
       groups:
-        program: { title: This program, about: "What to type, and what the program is" }
-        guides: { title: Guides }
-        machine: { title: The machine, about: "The console, running, the disk packs, snapshots" }
-        music: { title: Music, about: "The bus dance: the machine's work as music" }
-        inside: { title: Looking inside, about: "Memory, the jobs, and Korz: debugging and live coding" }
-        page: { title: This page, about: "The viewer, preferences, and what the Machine Room is" }
+        program: { title: Program, about: "What to type, and what the program is" }
+        guides: { title: Help }
+        machine: { title: Computer, about: "Speed, disks and sound" }
+        save: { title: Save, about: "Record and replay what you do, and save the computer as it is now" }
+        music: { title: Music, about: "The computer's work, heard as music" }
+        inside: { title: Debug, about: "Memory, the jobs, and Korz: debugging and live coding" }
+        page: { title: Settings, about: "Preferences, and what this page shows" }

@@ -138,12 +138,12 @@
 		const published = menu ? menu() : [];
 		return pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
 					move ? { label: 'Move up', about: `Move ${title} up the outline`, action: 'up' } : undefined,
-					pin ? { label: pinned ? 'Out of the toolbar' : 'Into the toolbar', action: 'pin' } : undefined,
-					detach ? { label: away ? 'Show its tab' : 'A tab of its own', about: `${title} live in a browser tab of its own`, action: 'tab' } : undefined,
-					published.length ? { label: `${title}…`, about: `What ${title} shows and offers`, submenu: framePie(published, title, '') } : undefined,
+					pin ? { label: pinned ? 'Unpin' : 'Pin', about: pinned ? `Take ${title} out of the toolbar` : `Put ${title} in the toolbar`, action: 'pin' } : undefined,
+					detach ? { label: away ? 'Show tab' : 'New tab', about: `${title} live in a browser tab of its own`, action: 'tab' } : undefined,
+					published.length ? { label: 'Options', about: `What ${title} shows and offers`, submenu: framePie(published, title, '') } : undefined,
 					move ? { label: 'Move down', about: `Move ${title} down the outline`, action: 'down' } : undefined,
-					{ label: 'Places…', about: "Everything on this page, out or put away", submenu: placesMenu(shelf) },
-					ondismiss ? { label: 'Dismiss', about: `Take ${title} away`, action: 'dismiss' } : canPutAway ? { label: 'Put away', about: `Put ${title} away; Places brings it back`, action: 'away' } : undefined,
+					{ label: 'Go to', about: 'Any other part of this page', submenu: placesMenu(shelf) },
+					ondismiss ? { label: 'Remove', about: `Take ${title} away`, action: 'dismiss' } : canPutAway ? { label: 'Hide', about: `Hide ${title}; the 🥧 menu brings it back`, action: 'away' } : undefined,
 					undefined
 				]);
 	}

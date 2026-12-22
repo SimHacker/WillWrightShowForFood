@@ -6,6 +6,7 @@
 import { fromList, withMore } from '@micropolis/pie';
 import { goTo, inside } from './places.svelte.js';
 import { piePrefs, setPieLock } from './pie-prefs.svelte.js';
+import { placeName } from './place-names.js';
 
 /** @typedef {import('@micropolis/pie').Item} Item */
 /** @typedef {import('@micropolis/pie').Pie} Pie */
@@ -18,21 +19,21 @@ const make = (list, label) => fromList(list, { label, labels: { radius: 70 } });
 function menuFor(parent, title) {
 	/** @type {Item[]} */
 	const items = inside(parent).map((p) => ({
-		label: p.title,
+		label: placeName(p),
 		about: p.hint || undefined,
 		action: { goto: p.id },
 		submenu: inside(p.id).length ? menuFor(p.id, p.title) : undefined
 	}));
-	if (parent) items.unshift({ label: `${title} ↵`, about: `Go to ${title}`, action: { goto: parent } });
-	return make(withMore(items, 8, 'More…', (rest) => make(rest, `More of ${title}`)), title);
+	if (parent) items.unshift({ label: 'Go there', about: `Go to ${title}`, action: { goto: parent } });
+	return make(withMore(items, 8, 'More', (rest) => make(rest, `More of ${title}`)), title);
 }
 
-/** A place on the shelf as an item: marked ＋ when it is put away, a submenu when it is out and has nodes in it. @param {Shelf | undefined} shelf @param {import('./shelf.svelte.js').ShelfPlace} p @returns {Item} */
+/** A place on the shelf as an item, by its plain name: a submenu when it is out and has nodes in it. @param {Shelf | undefined} shelf @param {import('./shelf.svelte.js').ShelfPlace} p @returns {Item} */
 function shelfItem(shelf, p) {
 	const out = shelf?.out(p.id) ?? true;
 	return {
-		label: out ? p.title : `＋ ${p.title}`,
-		about: out ? p.hint : `Bring ${p.title} out into the outline${p.hint ? `: ${p.hint}` : ''}`,
+		label: placeName(p),
+		about: p.hint,
 		action: { goto: p.id },
 		submenu: out && inside(p.id).length ? menuFor(p.id, p.title) : undefined
 	};
@@ -43,10 +44,10 @@ export function placesMenu(shelf) {
 	if (!shelf) return menuFor(null, 'Places');
 	const { direct, groups } = shelf.menu();
 	const whole = [
-		{ label: 'Everything out', about: 'Bring every place of this page out into the outline at once', action: { shelf: 'all' } },
-		{ label: 'Back to the start', about: 'Put away all but what this machine and program start with', action: { shelf: 'reset' } },
+		{ label: 'Show all', about: 'Show every part of this page below the screen', action: { shelf: 'all' } },
+		{ label: 'Reset', about: 'Show only what this page starts with', action: { shelf: 'reset' } },
 		{
-			label: piePrefs.lock ? 'Pies hold the pointer ✓' : 'Pies hold the pointer',
+			label: piePrefs.lock ? 'Mouse lock:\non' : 'Mouse lock:\noff',
 			about: piePrefs.lock
 				? 'On: a pie opened with the mouse takes the pointer while it is up and gives it back where you pressed. Choose to turn it off'
 				: 'Off: pies follow the pointer where it is. Choose to let a pie take the pointer while it is up, so it can be drawn wherever it fits',
@@ -58,11 +59,11 @@ export function placesMenu(shelf) {
 		...direct.map((p) => shelfItem(shelf, p)),
 		...groups.map((g) => {
 			const list = [...g.places.map((p) => shelfItem(shelf, p)), ...(g.id === 'page' ? whole : [])];
-			return list.length === 1 ? list[0] : { label: g.title, about: g.about, submenu: make(withMore(list, 8, 'More…', (rest) => make(rest, `More of ${g.title}`)), g.title) };
+			return list.length === 1 ? list[0] : { label: g.title, about: g.about, submenu: make(withMore(list, 8, 'More', (rest) => make(rest, `More of ${g.title}`)), g.title) };
 		}),
 		...(hasPage ? [] : whole)
 	];
-	return make(withMore(items, 8, 'More…', (rest) => make(rest, 'More places')), 'Places');
+	return make(withMore(items, 8, 'More', (rest) => make(rest, 'More')), 'Go to');
 }
 
 /**

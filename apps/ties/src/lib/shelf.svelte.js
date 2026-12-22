@@ -20,6 +20,8 @@
  * @typedef {{ start?: Record<string, boolean>, top?: string[], groups?: Record<string, ShelfGroup> }} ShelfPlan
  */
 
+import { placeGroup } from './place-names.js';
+
 /** The shelves of the pages now showing, so going to a place can bring it out first. @type {Set<Shelf>} */
 const shelves = new Set();
 
@@ -125,26 +127,26 @@ export class Shelf {
 	}
 
 	/**
-	 * The menu: the essential places first, then the plan's `top`, each a place or a group whose
+	 * The menu: the essential places first (a guide goes first in its group instead), then the plan's `top`, each a place or a group whose
 	 * places are listed directly, then every other group that has places, in the plan's order.
 	 * @returns {{ direct: ShelfPlace[], groups: { id: string, title: string, about?: string, places: ShelfPlace[] }[] }}
 	 */
 	menu() {
 		/** @type {ShelfPlace[]} */
-		const direct = this.places.filter((p) => p.essential);
+		const direct = this.places.filter((p) => p.essential && placeGroup(p) !== 'guides');
 		const taken = new Set(direct.map((p) => p.id));
 		for (const t of this.plan.top ?? []) {
 			for (const p of this.places) {
-				if ((p.id === t || p.group === t) && !taken.has(p.id)) {
+				if ((p.id === t || placeGroup(p) === t) && !taken.has(p.id)) {
 					direct.push(p);
 					taken.add(p.id);
 				}
 			}
 		}
-		const order = [...Object.keys(this.plan.groups ?? {}), ...this.places.map((p) => p.group)];
+		const order = [...Object.keys(this.plan.groups ?? {}), ...this.places.map(placeGroup)];
 		const groups = [];
 		for (const g of new Set(order)) {
-			const places = this.places.filter((p) => p.group === g && !taken.has(p.id));
+			const places = this.places.filter((p) => placeGroup(p) === g && !taken.has(p.id)).sort((a, b) => Number(!!b.essential) - Number(!!a.essential));
 			if (places.length) groups.push({ id: g, title: this.groupTitle(g), about: this.plan.groups?.[g]?.about, places });
 		}
 		return { direct, groups };

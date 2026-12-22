@@ -19,6 +19,7 @@
 	import DancePanel from './DancePanel.svelte';
 	import GuideDoc from './GuideDoc.svelte';
 	import PlacesPie from './PlacesPie.svelte';
+	import ShelfNote from './ShelfNote.svelte';
 	import { Shelf } from './shelf.svelte.js';
 	import { stackFor } from './input-stack.js';
 	import { webPanel } from './web-panel.svelte.js';
@@ -172,7 +173,6 @@
 		shelf.places = shelfPlaces;
 		shelf.plan = applePlan?.on ? /** @type {import('./shelf.svelte.js').ShelfPlan} */ (applePlan.params) : {};
 	});
-	const awayGroups = $derived([...new Set(shelf.places.filter((p) => !shelf.out(p.id)).map((p) => shelf.groupTitle(p.group).toLowerCase()))].join(', '));
 	$effect(() => bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['apple-prefs']));
 
 	/** The angel's node, open or closed; undefined until it has been on the page. @type {boolean | undefined} */
@@ -535,20 +535,11 @@
 	{#each order.filter((k) => shelf.out(k)) as key (key)}
 		{@render NODES[key]?.()}
 	{/each}
-	{#if shelf.away}
-		<p class="shelfnote">
-			{shelf.away} more {shelf.away === 1 ? 'place is' : 'places are'} put away, so this page starts with what you need first: {awayGroups}.
-			<PlacesPie {shelf} /> lists them and brings any of them out; a right click on the page opens it too.
-		</p>
-	{/if}
+	<ShelfNote {shelf} />
 </section>
 
 
 <style>
-	.shelfnote {
-		margin: 0.8rem 0.4rem;
-		opacity: 0.85;
-	}
 	.panels {
 		display: flex;
 		flex-direction: column;

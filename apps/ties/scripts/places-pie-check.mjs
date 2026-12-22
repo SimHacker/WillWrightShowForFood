@@ -1,7 +1,7 @@
 // Headless check of the shelf, the places pie and the keyboard's ways in (apps/ties/WEBTOP.md,
 // packages/cabinet/INPUT-PROFILES.md) against the dev server: a new visitor's outline has only
 // this page's guide out; the toolbar's Places pressed and held shows at most eight items, the
-// put-away ones marked ＋; choosing one brings its node out and into view, and its ✕ puts it
+// parts put away among them; choosing one brings its node out and into view, and its ✕ puts it
 // away again; a side button and a right press on the background open the pie without the
 // browser's own going back or menu; from the keyboard, Enter opens the pie, the arrows aim (two
 // together between them) and what is current is spoken, Tab steps to a group, Enter opens it
@@ -46,8 +46,8 @@ const note = page.locator('.shelfnote');
 ok('a line under the outline says what is put away and where it went', (await note.count()) === 1 && /\d+ more places are put away/.test(await note.textContent()) && (await note.locator('button.places').count()) === 1);
 
 // By the pointer.
-const btn = page.locator('button.places').first();
-ok('the Places button is in the toolbar', (await btn.count()) === 1);
+const btn = page.locator('.toolbar button.handle[aria-label^="Menu"]').first();
+ok('the menu's pie is in the toolbar', (await btn.count()) === 1);
 const b = await btn.boundingBox();
 const cx = b.x + b.width / 2;
 const cy = b.y + b.height / 2;
@@ -56,8 +56,8 @@ await page.mouse.down();
 await page.waitForTimeout(400);
 const labels = await page.locator('.pie .label').allTextContents();
 ok(`pressed and held, the places pie shows, at most eight (${labels.length})`, labels.length > 0 && labels.length <= 8);
-ok('what is put away is marked, and the groups are there', labels.includes('＋ The Sun keyboard') && labels.includes('Looking inside') && labels.includes('This page'));
-const pick = page.locator('.pie .label', { hasText: 'The Sun keyboard' });
+ok(`plain short names, and the groups are there (${labels.join(' | ')})`, labels.some((l) => l.startsWith('Keyboard')) && labels.some((l) => l.startsWith('Debug')) && !labels.some((l) => l.includes('＋') || l.length > 16));
+const pick = page.locator('.pie .label', { hasText: 'Keyboard' });
 const name = 'The Sun keyboard';
 const pb = await pick.boundingBox();
 await page.mouse.move(pb.x + pb.width / 2, pb.y + pb.height / 2, { steps: 6 });
@@ -97,7 +97,7 @@ ok('Enter on Places opens the pie, drawn at once', (await page.locator('.pie').c
 await page.keyboard.press('ArrowRight');
 await page.waitForTimeout(100);
 const east = await page.locator('.pie .label.current').allTextContents();
-ok('the right arrow aims east, and it is spoken', east.length === 1 && (await page.locator('.pie .spoken').textContent()).startsWith(east[0].replace('＋ ', '＋ ')));
+ok('the right arrow aims east, and it is spoken', east.length === 1 && (await page.locator('.pie .spoken').textContent()).startsWith(east[0]));
 ok('and what it is shows beside the pie', (await page.locator('.pie .about').count()) === 1);
 await page.keyboard.down('ArrowUp');
 await page.keyboard.down('ArrowRight');
@@ -109,13 +109,13 @@ ok('up and right together aim north-east', ne.length === 1 && ne[0] !== east[0])
 let found = false;
 for (let i = 0; i < 12 && !found; i++) {
 	await page.keyboard.press('Tab');
-	found = (await page.locator('.pie .label.current').allTextContents())[0] === 'Looking inside';
+	found = (await page.locator('.pie .label.current').allTextContents())[0]?.startsWith('Debug');
 }
-ok('Tab steps round to Looking inside', found);
+ok('Tab steps round to Debug', found);
 await page.keyboard.press('Enter');
 await page.waitForTimeout(300);
 const more = await page.locator('.pie .label').allTextContents();
-ok(`Enter opens it, with Back and its places put away (${more.join(' | ')})`, (await page.locator('.pie .title').textContent()) === 'Looking inside' && more.includes('Back') && more.includes('＋ Memory') && more.length <= 8);
+ok(`Enter opens it, with Back and its places put away (${more.join(' | ')})`, (await page.locator('.pie .title').textContent()) === 'Debug' && more.includes('Back') && more.includes('Memory') && more.length <= 8);
 await page.keyboard.press('Escape');
 await page.waitForTimeout(200);
 ok('Escape closes it all', (await page.locator('.pie').count()) === 0);

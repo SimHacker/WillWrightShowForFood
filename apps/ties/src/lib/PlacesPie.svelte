@@ -3,7 +3,7 @@
 	 * The base menu of a page: its places as nested pie menus (WEBTOP.md, "The shelf" and
 	 * "Places"). With a shelf, it lists everything the page has, out or put away: this page's own
 	 * guide and the program's places first, then the groups (guides, screens, the machine, the
-	 * network, looking inside, this page), each a submenu; a place put away is marked ＋, and
+	 * network, looking inside, this page), each a submenu; a place put away looks the same, and
 	 * choosing it brings it out into the outline and goes to it, while one that is out is just
 	 * gone to. Without a shelf, it lists the outline's nodes as they are drawn. At most eight to a
 	 * pie, the rest behind "More…"; a node with nodes in it is a submenu whose first item goes to
@@ -85,15 +85,15 @@
 	<button
 		type="button"
 		class="handle"
-		aria-label="This page's menu: Places"
-		title="🥧 This page's menu, always here: everything on the page, out or put away. Press and flick, or click"
+		aria-label="Menu: go to any part of this page"
+		title="🥧 Menu: go to any part of this page. Press and flick, or click"
 		onpointerdown={fromButton}
 		onkeydown={fromKey}>🥧</button
 	>
 {/if}
 
 {#if button}
-	<button type="button" class={['places', { compact }]} title="🥧 The page's places as pie menus: press, flick toward one, let go. The mouse's side buttons open it anywhere" onpointerdown={fromButton} onkeydown={fromKey}>🥧 Places</button>
+	<button type="button" class={['places', { compact }]} title="🥧 Menu: go to any part of this page. Press, flick toward one, and let go" onpointerdown={fromButton} onkeydown={fromKey}>🥧 Places</button>
 {/if}
 
 {#if at && menu}
