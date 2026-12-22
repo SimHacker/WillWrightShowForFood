@@ -77,15 +77,15 @@ export const scale = (win, key, by) => aim(win, key) && win.app.scaleInstanceBy(
  * point or hangs a weight on it stays outside, holding the instance.
  * @param {any} win @param {string[]} keys lines, arcs and instances @returns {string} what went wrong, or ''
  */
-export function embody(win, keys) {
+export function remember(win, keys) {
 	const { app } = win;
 	const drawing = app.drawing();
 	const inside = new Set(keys.map(liveObject).filter(Boolean));
-	if (!inside.size) return 'There is nothing here to embody. Select some lines first.';
+	if (!inside.size) return 'There is nothing here to remember. Select some lines first.';
 	const all = Object.values(app.drawings);
 	const used = new Set(all.flatMap((d) => [...d.things].map((t) => t.master)));
 	const master = all.find((d) => d !== drawing && d.isEmpty() && !used.has(d));
-	if (!master) return 'Every drawing is somebody already. Empty one, and it can be the body.';
+	if (!master) return 'All nine drawings are full, so there is nowhere to remember it. Empty one first.';
 	master.clear();
 
 	/** @param {(h: any) => void} fn @param {boolean} within */
@@ -129,6 +129,24 @@ export function embody(win, keys) {
 	const ends = [...instance.attachers];
 	[...master.attachers].forEach((own, i) => drawing.replaceHandle(ends[i], outside.get(own)));
 	return '';
+}
+
+/**
+ * Knock these things' points a little out of place, all but the fixed ones, and turn an instance a
+ * little: something for the solver to put right. @param {any} win @param {string[]} keys
+ */
+export function misremember(win, keys) {
+	const { app } = win;
+	const fixed = new Set();
+	app.drawing().constraints.forEach((/** @type {any} */ c) => c.displayName === 'fixed point' && c.forEachHandle((/** @type {any} */ h) => fixed.add(h)));
+	const points = new Set();
+	const off = () => (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 20);
+	for (const t of keys.map(liveObject).filter(Boolean)) {
+		t.forEachHandle((/** @type {any} */ h) => fixed.has(h) || points.add(h));
+		if ('master' in t) t.angle += off() / 100;
+	}
+	for (const h of points) h.moveBy(off(), off());
+	return points.size || keys.some((k) => k.startsWith('instance ')) ? '' : 'Every point of it is fixed. It remembers perfectly.';
 }
 
 /** @param {any} win @param {string} key */

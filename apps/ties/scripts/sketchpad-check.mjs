@@ -94,11 +94,11 @@ const con = await p.getByRole('region', { name: 'Constraints' }).locator('li but
 await pieUp(con.x + 60, con.y + con.height / 2, 0, 60);
 await p.waitForTimeout(300);
 ok('down deletes a constraint', (await count('Constraints')) === 2);
-// Embody two of the three lines, and take them apart again.
+// Remember two of the three lines as one thing, and dismember it again.
 const inFrame = (fn, arg) => p.frames().find((f) => f !== p.mainFrame() && f.url().startsWith('about:srcdoc')).evaluate(fn, arg);
 const shape = () => inFrame(() => JSON.stringify([...app.drawing().things].filter((t) => t.a).map((t) => [t.a, t.b].map((h) => `${Math.round(h.x)},${Math.round(h.y)}`).sort().join(' ')).sort()));
-/** A thing's Body menu, from its row, then that way. */
-const bodyPie = async (title, dx, dy, shot) => {
+/** A thing's Members menu, from its row, then that way. */
+const memberPie = async (title, dx, dy, shot) => {
 	const r = await p.getByRole('region', { name: title }).locator('li button').first().boundingBox();
 	const [x, y] = [r.x + 60, r.y + r.height / 2];
 	await pieUp(x, y, -45, 45);
@@ -113,14 +113,20 @@ const lineRows = p.getByRole('region', { name: 'Lines' }).locator('li button');
 for (let i = 0; i < 2; i++) if (!(await lineRows.nth(i).evaluate((e) => e.classList.contains('chosen')))) await lineRows.nth(i).click({ modifiers: ['Meta'] });
 if (await lineRows.nth(2).evaluate((e) => e.classList.contains('chosen'))) await lineRows.nth(2).click({ modifiers: ['Meta'] });
 const whole = await shape();
-await bodyPie('Lines', 0, -60, 'pie-body');
-ok('embody makes two lines an instance', (await count('Lines')) === 1 && (await count('Instances')) === 1);
+await memberPie('Lines', 0, -60, 'pie-members');
+ok('remember makes two lines an instance', (await count('Lines')) === 1 && (await count('Instances')) === 1);
 ok('joined to the third at both ends', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); return [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
-await bodyPie('Instances', 0, -60, 'pie-body-instance');
-ok('an instance can be embodied too, and is still joined', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); const inner = [...i.master.things][0]; return !!inner.master && [...i.master.constraints.constraints].length === 2 && [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
-await bodyPie('Instances', 0, 60, 'pie-body-instance');
-await bodyPie('Instances', 0, 60, 'pie-body-instance');
-ok('and disembody, twice, gives the same three lines back', (await count('Lines')) === 3 && (await count('Instances')) === 0 && (await shape()) === whole);
+await memberPie('Instances', 0, -60, 'pie-members-instance');
+ok('an instance can be remembered too, and is still joined', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); const inner = [...i.master.things][0]; return !!inner.master && [...i.master.constraints.constraints].length === 2 && [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
+await memberPie('Instances', 0, 60, 'pie-members-instance');
+await memberPie('Instances', 0, 60, 'pie-members-instance');
+ok('and dismember, twice, gives the same three lines back', (await count('Lines')) === 3 && (await count('Instances')) === 0 && (await shape()) === whole);
+const offBy = async () => Number((await p.getByRole('region', { name: 'Constraints' }).locator('.count').innerText()).match(/off by ([\d.]+)/)[1]);
+await memberPie('Lines', -60, 0, 'pie-members');
+const astray = await offBy();
+await memberPie('Lines', 60, 0, 'pie-members');
+await p.waitForTimeout(1500);
+ok(`misremember puts it out, and recollect puts it right (off by ${astray}, then ${await offBy()})`, astray > 1 && (await offBy()) < 0.5 && (await count('Lines')) === 3);
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/sketchpad.png` });
 const saved = await count('Constraints');
 const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export' }).click()]);

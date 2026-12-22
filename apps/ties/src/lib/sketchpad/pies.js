@@ -4,7 +4,7 @@
  * of them: up selects, down deletes, left shows. Only data and what each choice runs are here.
  */
 import { pie } from '@micropolis/pie';
-import { act, embody, equal, general, insert, openDrawing, removeConstraint, scale, solve, turn } from './act.js';
+import { act, equal, general, insert, misremember, openDrawing, remember, removeConstraint, scale, solve, turn } from './act.js';
 
 /** @typedef {import('@micropolis/pie').Item} Item */
 /** @typedef {import('./read.js').Look} Look */
@@ -40,22 +40,21 @@ export function thingPie(key, c) {
 		? { label: 'Constraints', about: `The ${on.length} on ${n.name}. Choose one to show it`, submenu: round('Constraints', on.slice(0, 8).map((m) => item(m.name, m.text, () => c.show(m.key)))) }
 		: null;
 
-	/** What it is made of. Up and down are opposites that work; the other axis is Alex's joke, carried on. */
-	const bodies = [...new Set([key, ...(c.chosen.has(key) ? c.chosen : [])])].filter((k) => /^(line|arc|instance) /.test(k));
+	/** Up and down, whether it has members; left and right, whether they are where they should be. */
+	const members = [...new Set([key, ...(c.chosen.has(key) ? c.chosen : [])])].filter((k) => /^(line|arc|instance) /.test(k));
+	const all = members.length > 1 ? `the ${members.length} selected` : n.name;
 	/** @type {Item} */
-	const body = {
-		label: 'Body',
-		about: 'Make things one, or take one apart',
-		submenu: eight('Body', [
-			item('Embody', `Group ${bodies.length > 1 ? `the ${bodies.length} selected` : n.name}: a master in an empty drawing, and an instance of it here`, () => c.trouble(embody(c.win, bodies))),
+	const memory = {
+		label: 'Members',
+		about: 'Put things together, or take one apart',
+		submenu: eight('Members', [
+			item('Remember', `Make ${all} one thing: a master in an empty drawing, and an instance of it here`, () => c.trouble(remember(c.win, members))),
 			n.master ? item('Open Master', `Open drawing ${n.master}, which it is an instance of`, () => openDrawing(c.win, String(n.master))) : null,
-			item('Rebody', 'The same soul, another body', () => c.trouble(`${n.name} is between bodies. Rebody is not yet implemented.`)),
+			item('Recollect', 'Solve, until everything is where its constraints say', () => (on.length || c.now.nodes.some((m) => m.kind === 'constraint') ? solve(c.win) : c.trouble('There are no constraints to recollect it by.'))),
 			null,
-			n.kind === 'instance'
-				? item('Disembody', "Alex's dismember: its own lines and points again, no longer an instance", run('dismember'))
-				: item('Disembody', 'Take it out of its body', () => c.trouble(`${n.name} has no body to leave. It is all spirit.`)),
+			item('Dismember', 'Its own lines and points again, no longer an instance', () => (n.kind === 'instance' ? run('dismember')() : c.trouble(`${n.name} has no members to dis.`))),
 			null,
-			item('Debody', 'Just the body, please', () => c.trouble(`The body was holding up ${n.name}. Debody is not yet implemented.`)),
+			item('Misremember', `Knock ${all} a little out of place, for Recollect to put right`, () => c.trouble(misremember(c.win, members))),
 			null
 		])
 	};
@@ -71,12 +70,12 @@ export function thingPie(key, c) {
 			item('Equal', others.length ? `Make it as long as the ${others.length} selected` : 'Select another line first, then choose this', () => c.trouble(equal(c.win, [key, ...others])), { disabled: !others.length }),
 			item('Fix Length', `Keep ${them} this long`, run('length')),
 			remove,
-			body,
+			memory,
 			show,
 			constraints
 		]);
 	}
-	if (n.kind === 'arc') return eight(n.name, [select, null, null, null, remove, body, show, constraints]);
+	if (n.kind === 'arc') return eight(n.name, [select, null, null, null, remove, memory, show, constraints]);
 	const master = n.master ?? '';
 	return eight(n.name, [
 		select,
@@ -84,7 +83,7 @@ export function thingPie(key, c) {
 		{ label: 'Turn', about: 'Turn it', submenu: eight('Turn', [item('180°', 'Upside down', () => turn(c.win, key, 180)), item('45° right', '', () => turn(c.win, key, -45)), item('90° right', '', () => turn(c.win, key, -90)), item('15° right', '', () => turn(c.win, key, -15)), null, item('15° left', '', () => turn(c.win, key, 15)), item('90° left', '', () => turn(c.win, key, 90)), item('45° left', '', () => turn(c.win, key, 45))]) },
 		{ label: 'Resize', about: 'Make it bigger or smaller', submenu: pie({ count: 4, label: 'Resize', labels: { radius: 70 } }, [item('Double', '', () => scale(c.win, key, 2)), item('Bigger', 'A quarter bigger', () => scale(c.win, key, 1.25)), item('Half', '', () => scale(c.win, key, 0.5)), item('Smaller', 'A fifth smaller', () => scale(c.win, key, 0.8))]) },
 		remove,
-		body,
+		memory,
 		show,
 		constraints
 	]);
