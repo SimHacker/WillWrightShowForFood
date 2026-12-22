@@ -678,6 +678,9 @@ const watches = [];
 /** The watch that saw the cursor last, for `inspect`. */
 let watch = new CursorWatch();
 
+/** Whether the page has been told a screen's cursor is lost, by slot. @type {boolean[]} */
+const lostSaid = [];
+
 /** The cursor OpenWindows draws, looked for on a cgthree, before its rows are drawn. @param {Cgthree} fb @param {number} slot */
 function watchCursor(fb, slot) {
 	const i = desktop.indexOf(slot);
@@ -686,17 +689,49 @@ function watchCursor(fb, slot) {
 	const w = (watches[slot] ??= new CursorWatch());
 	const est = pointer.est;
 	const hint = est && est.x >= left && est.x < left + WIDTH ? { x: est.x - left, y: est.y } : null;
-	const at = w.look(fb.vram, fb.dirty, hint);
+	const at = w.look(fb.vram, fb.dirty, hint, pointer.since);
+	if (w.lost !== !!lostSaid[slot]) {
+		lostSaid[slot] = w.lost;
+		if (w.lost) post({ type: 'cursor', slot, lost: true });
+	}
 	if (!at) return;
 	watch = w;
 	pointer.saw(left + at.x, at.y, at.clean, at.picture);
-	post({ type: 'cursor', slot, x: at.x, y: at.y });
+	post({ type: 'cursor', slot, ...pointer.hot(at), clean: at.clean });
 }
 
 /** Where keys pressed on the page go, on the desktop: the Sun pointer's place when it last rested. @type {{ x: number, y: number } | null} */
 let anchor = null;
 
+/**
+ * A machine just resumed is slow to answer its first mouse motion: the window system stops for
+ * about eight seconds and drops most of what is sent meanwhile. So the mouse is moved a little to
+ * and fro as soon as the machine runs, until the cursor is seen to move, which also teaches the
+ * watch its picture. The page's own first motion ends it.
+ */
+const WARM_UPS = 60;
+/** How far each way, in pixels: clear of the cursor's old place, so the watch sees two pictures. */
+const WARM_BY = 48;
+let warmUps = 0;
+let warmAt = 0;
+let warmSide = 1;
+function warmPointer() {
+	if (!warmUps) return;
+	if (pointer.homing || pointer.target || pointer.buttons.length) warmUps = 0;
+	else if (pointer.est) {
+		// Seen to move: back to where it was, and done.
+		if (warmSide < 0) pointer.moveBy(-WARM_BY, 0);
+		warmUps = 0;
+	} else if (!pointer.moving && !mouse.moving && pointer.now() >= warmAt) {
+		pointer.send(WARM_BY * warmSide, 0);
+		warmSide = -warmSide;
+		warmAt = pointer.now() + 0.25;
+		warmUps--;
+	}
+}
+
 function pumpPointer() {
+	warmPointer();
 	if (pointer.pump() === 'warp' && pointer.est) post({ type: 'warp', ...pointer.est });
 }
 
@@ -882,6 +917,7 @@ async function boot(start) {
 	if (start.snapshot) {
 		post({ type: 'phase', text: 'Loading the saved machine' });
 		await loadSun4cZip(m, await cachedBytes(start.snapshot, shas[start.snapshot] ?? ''), diskShas);
+		warmUps = WARM_UPS;
 	}
 	m.setTime(Date.now() / 1000);
 	if (start.snapshot) for (const disk of disks) await OverlayLog.forget(overlayName(disk.url, start.snapshot, shas[disk.url]));
@@ -963,7 +999,13 @@ onmessage = (e) => {
 			pointer.moveBy(msg.dx, msg.dy);
 			return;
 		case 'moveTo':
-			pointer.moveTo(msg.x, msg.y);
+			if (msg.from && desktop.length) {
+				// Across to another screen of the desktop: its watch looks for the same cursor.
+				const to = desktop[Math.floor(msg.x / WIDTH)];
+				const was = watches[desktop[Math.floor(msg.from.x / WIDTH)]];
+				if (to !== undefined && was) (watches[to] ??= new CursorWatch()).adopt(was);
+			}
+			pointer.moveTo(msg.x, msg.y, { from: msg.from, over: msg.over });
 			return;
 		case 'button':
 			touched();
@@ -1062,6 +1104,8 @@ onmessage = (e) => {
 				m.scc1.txCycles = 40;
 				pointer.est = null;
 				for (const w of watches) w?.reset();
+				warmUps = WARM_UPS;
+				warmSide = 1;
 				for (const card of cards) card.dirty.fill(1);
 			});
 			return;

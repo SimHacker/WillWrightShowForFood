@@ -1053,7 +1053,13 @@ Built, in `apps/ties`:
   screen. Each picture's hot spot is measured from where moves leave it. A jump of more than 48
   pixels that no motion caused, as Open Look makes onto a menu or a notice's default button and
   back, is a warp: the belief takes the new place and the Pointer lock button lights for a few
-  seconds. A button waits until the motion before it has gone out. Pointer lock on, motion is
+  seconds. A machine just resumed stops answering the mouse for about eight seconds after its
+  first motion and drops most of what is sent meanwhile, so the worker nudges the mouse to and fro
+  as it starts, until the cursor is seen to move. With the pointer locked, pushing against an edge
+  counts ("Keep pushing") only once the Sun's own cursor is seen there, or gone from where it was
+  last seen with motion enough since to have reached it; crossing to the next screen puts the
+  Sun's cursor at the side it comes in by (`apps/ties/scripts/sparc-edge-check.mjs`). A button
+  waits until the motion before it has gone out. Pointer lock on, motion is
   the browser's movement scaled to the frame buffer. `node scripts/sparc-pointer-check.mjs
   snaps/sunos413-desktop.zip` drives the pointer against a loaded snapshot as the page does,
   stops at fixed and random places (`SEED`), clicks Next Page in the Help Viewer, and has the

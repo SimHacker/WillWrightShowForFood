@@ -804,8 +804,18 @@
 	let pressedAt = { x: 0, y: 0 };
 	/** Where the lock began, while a ring there shows where the pointer has come back to. @type {{ x: number, y: number } | null} */
 	let backAt = $state(null);
-	/** Where the Sun's cursor was last seen, by the worker's cursor watch. @type {{ slot: number, x: number, y: number } | null} */
+	/**
+	 * Where the Sun's cursor was last seen, by the worker's cursor watch, the motion sent since
+	 * (`dx`, `dy`), and whether it has gone from there (`lost`), as when an edge cuts it off.
+	 * @type {{ slot: number, x: number, y: number, dx: number, dy: number, lost: boolean } | null}
+	 */
 	let sunCursor = null;
+	/** The screen just crossed to: sightings of the cursor on any other are ignored until then. @type {{ slot: number, until: number } | null} */
+	let crossing = null;
+	/** When the pointer came to rest against the edge it is at, or 0 away from the edges. */
+	let edgeSince = 0;
+	/** How long the Sun's cursor has to draw itself at the edge before a push there counts, in ms. */
+	const EDGE_SETTLE = 80;
 	const rowLocked = () => !!row && document.pointerLockElement === row;
 	const lockedIn = () => rowLocked() || views.some((v) => !!v && v.doc.pointerLockElement === v.canvas);
 
@@ -928,12 +938,19 @@
 			else if (msg.type === 'audio') play(msg.samples);
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') {
+				if (msg.lost) {
+					if (sunCursor?.slot === msg.slot) sunCursor.lost = true;
+					return;
+				}
 				tracking = true;
+				// Just after crossing, a last sighting from the screen left behind is old news.
+				if (crossing && msg.slot !== crossing.slot && performance.now() < crossing.until) return;
+				crossing = null;
 				// The Sun's pointer crossed to another of its screens: show that one.
 				if (one && sunCursor && msg.slot !== sunCursor.slot && msg.slot !== shownSlot) showScreen(msg.slot);
-				sunCursor = { slot: msg.slot, x: msg.x, y: msg.y };
+				sunCursor = { slot: msg.slot, x: msg.x, y: msg.y, dx: 0, dy: 0, lost: false };
 				if (rowAt && mouseOn(rowAt.slot) && mouseOn(msg.slot)) {
-					rowAt = { ...sunCursor };
+					sighted(msg);
 					lockedSlot = msg.slot;
 				}
 			}
@@ -1209,6 +1226,35 @@
 	};
 
 	/**
+	 * The Sun's cursor seen while locked to the row: the pointer is there. A sighting among other
+	 * drawing counts only near where the pointer should be. At an edge the cursor is cut off and
+	 * its place is rough, so a sighting that close leaves the pointer against the edge.
+	 * @param {{ slot: number, x: number, y: number, clean?: boolean }} at
+	 */
+	function sighted(at) {
+		if (!rowAt) return;
+		const same = rowAt.slot === at.slot;
+		if (same && !at.clean && Math.hypot(at.x - rowAt.x, at.y - rowAt.y) > 64) return;
+		const ROUGH = 12;
+		const keep = (/** @type {number} */ was, /** @type {number} */ now, /** @type {number} */ hi) =>
+			same && ((was <= 0 && now <= ROUGH) || (was >= hi && now >= hi - ROUGH)) ? was : Math.max(0, Math.min(hi, now));
+		rowAt = { slot: at.slot, x: keep(rowAt.x, at.x, 1151), y: keep(rowAt.y, at.y, 899) };
+	}
+
+	/**
+	 * The Sun's own cursor is against this side of screen `slot`: seen there, or gone from where it
+	 * was last seen with motion enough since to have reached it, as when the edge cuts it off. The
+	 * motion sent is not enough by itself, since the Sun drops it while it is busy.
+	 * @param {number} slot @param {'left' | 'right' | 'top' | 'bottom'} side
+	 */
+	function sunAt(slot, side) {
+		const s = sunCursor;
+		if (!s || s.slot !== slot) return false;
+		const [gap, out] = side === 'left' ? [s.x, -s.dx] : side === 'right' ? [1151 - s.x, s.dx] : side === 'top' ? [s.y, -s.dy] : [899 - s.y, s.dy];
+		return gap <= 12 || (s.lost && out >= gap);
+	}
+
+	/**
 	 * Motion with the pointer locked to the row. On the Sun mouse's screens it goes to the Sun, and
 	 * the Sun's cursor says where it went; past their outer edge, and across screens the Sun has no
 	 * mouse on, the page moves the pointer itself. Onto a mouse screen again, the Sun's cursor is
@@ -1217,36 +1263,44 @@
 	function rowMove(e) {
 		if (!rowLocked() || !rowAt) return;
 		restSoon();
-		const { slot } = rowAt;
+		// Where the pointer is: the Sun's cursor where it was last seen (`sighted`), and the motion since.
+		const { slot, x, y } = rowAt;
 		const clamp = (/** @type {number} */ v, /** @type {number} */ hi) => Math.max(0, Math.min(hi, v));
 		const k = fbScale(slot);
 		const dx = e.movementX * k;
 		const dy = e.movementY * k;
-		// Where the pointer really is. When the Sun has the mouse, that is its own cursor as the cursor
-		// watch last saw it: the Sun accelerates motion, so adding up the browser's motion drifts away
-		// from it, and an edge judged by the sum shows a push where the cursor isn't.
-		const seen = mouseOn(slot) && sunCursor?.slot === slot ? sunCursor : null;
-		const x = clamp(seen ? seen.x : rowAt.x, 1151);
-		const y = clamp(seen ? seen.y : rowAt.y, 899);
 		const cx = clamp(x + dx, 1151);
 		const cy = clamp(y + dy, 899);
 		if (mouseOn(slot)) {
-			// The Sun gets motion inside the screen only; pushing past an edge is the page's.
-			const sx = Math.round(cx) - Math.round(x);
-			const sy = Math.round(cy) - Math.round(y);
+			// All of it goes to the Sun, whose cursor stops at the desktop's edges by itself, so it is
+			// surely there before a push begins. Only toward another screen of its desktop is it held
+			// at the edge, since there the cursor would go straight on.
+			const d = desktop.indexOf(slot);
+			const held = d >= 0 && ((x + dx < 0 && d > 0) || (x + dx > 1151 && d < desktop.length - 1));
+			const sx = Math.round(held ? cx : x + dx) - Math.round(x);
+			const sy = Math.round(y + dy) - Math.round(y);
 			if (sx || sy) send({ type: 'mouse', dx: sx, dy: sy });
+			if (sunCursor?.slot === slot) {
+				sunCursor.dx += sx;
+				sunCursor.dy += sy;
+			}
 		}
 		rowAt = { slot, x: cx, y: cy };
-		// A push counts only while the pointer is at an edge (within a few pixels) and moving out
-		// past it; moving back in takes the push back, and leaving the edge ends it.
-		const NEAR = 3;
+		// A push counts only once the pointer is against an edge, its last pixel, and moving out past
+		// it; moving back in takes the push back, and leaving the edge ends it.
+		const now = performance.now();
+		if (cx > 0 && cx < 1151 && cy > 0 && cy < 899) edgeSince = 0;
+		else edgeSince ||= now;
+		const side = cx <= 0 && dx < 0 ? 'left' : cx >= 1151 && dx > 0 ? 'right' : cy <= 0 ? 'top' : 'bottom';
+		const there = !mouseOn(slot) || (now - edgeSince >= EDGE_SETTLE && sunAt(slot, side));
 		const i = rowSlots.indexOf(slot);
 		/** @type {{ edge: 'left' | 'right' | 'top' | 'bottom', out: number, to: number | null } | null} */
 		let at = null;
-		if (x <= NEAR && dx < 0) at = { edge: 'left', out: -dx, to: rowSlots[i - 1] ?? null };
-		else if (x >= 1151 - NEAR && dx > 0) at = { edge: 'right', out: dx, to: rowSlots[i + 1] ?? null };
-		else if (y <= NEAR && dy < 0) at = { edge: 'top', out: -dy, to: null };
-		else if (y >= 899 - NEAR && dy > 0) at = { edge: 'bottom', out: dy, to: null };
+		if (!there) at = null;
+		else if (x <= 0 && dx < 0) at = { edge: 'left', out: -dx, to: rowSlots[i - 1] ?? null };
+		else if (x >= 1151 && dx > 0) at = { edge: 'right', out: dx, to: rowSlots[i + 1] ?? null };
+		else if (y <= 0 && dy < 0) at = { edge: 'top', out: -dy, to: null };
+		else if (y >= 899 && dy > 0) at = { edge: 'bottom', out: dy, to: null };
 		if (at && (at.edge === 'left' || at.edge === 'right') && at.to === null) at = null; // no screen that way: the edge just stops it
 		if (at && at.to !== null && !one) {
 			// Side by side, the next screen is right there: go straight on.
@@ -1284,15 +1338,25 @@
 		pushTimer = setTimeout(() => (push = null), 700);
 	}
 
-	/** Go on to screen `next` in the row, at `x`, with the Sun's cursor put there if it has the mouse. @param {number} next @param {number} x @param {number} y */
+	/**
+	 * Go on to screen `next` in the row, at `x`, one side of it. If the Sun has the mouse there its
+	 * cursor goes to that side: from the next screen of its desktop, a step over the edge between
+	 * them; from a screen it has no mouse on, pushed against its desktop's outer edge.
+	 * @param {number} next @param {number} x @param {number} y
+	 */
 	function crossTo(next, x, y) {
 		y = Math.max(0, Math.min(899, y));
 		if (mouseOn(next)) {
-			const left = Math.max(0, desktop.indexOf(next)) * 1152;
-			send({ type: 'moveTo', x: left + Math.round(x), y: Math.round(y) });
+			const leftOf = (/** @type {number} */ slot) => Math.max(0, desktop.indexOf(slot)) * 1152;
+			const to = { type: 'moveTo', x: leftOf(next) + Math.round(x), y: Math.round(y) };
+			if (rowAt && mouseOn(rowAt.slot)) send({ ...to, from: { x: leftOf(rowAt.slot) + Math.round(rowAt.x), y: Math.round(rowAt.y) } });
+			else send({ ...to, over: x > 576 ? 60 : -60 });
+			sunCursor = null;
+			crossing = { slot: next, until: performance.now() + 1000 };
 		}
 		clearTimeout(pushTimer);
 		push = null;
+		edgeSince = 0;
 		active = next;
 		lockedSlot = next;
 		if (one) current = next;
@@ -1470,7 +1534,9 @@
 		const inRow = !!row && v.doc === document && fullSlot < 0 && rowSlots.includes(slot);
 		if (inRow) {
 			const seen = sunCursor?.slot === slot ? sunCursor : null;
-			rowAt = { slot, x: at?.x ?? seen?.x ?? 576, y: at?.y ?? seen?.y ?? 450 };
+			// The Sun's cursor where it is seen; on its way to the click, it is seen again as it goes.
+			rowAt = { slot, x: seen?.x ?? at?.x ?? 576, y: seen?.y ?? at?.y ?? 450 };
+			edgeSince = 0;
 		}
 		try {
 			await (inRow ? /** @type {HTMLDivElement} */ (row) : v.canvas).requestPointerLock();

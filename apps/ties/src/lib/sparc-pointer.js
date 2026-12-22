@@ -48,6 +48,8 @@ export class Pointer {
 		/** When the mouse last finished sending motion, as against buttons. */
 		this.movedAt = 0;
 		this.moving = false;
+		/** The motion sent since the cursor was last seen, so what moved the same way can be known for it. */
+		this.since = { x: 0, y: 0 };
 		/** The newest cursor seen, not yet weighed. @type {{ x: number, y: number, at: number, clean: boolean, picture: number } | null} */
 		this.seen = null;
 		/** From each picture's corner, plus a pixel, to its hot spot. @type {Map<number, { x: number, y: number }>} */
@@ -67,20 +69,29 @@ export class Pointer {
 	send(dx, dy) {
 		if (!dx && !dy) return;
 		this.mouse.move(dx, dy);
+		this.since.x += dx;
+		this.since.y += dy;
 		this.quietSince = null;
 		this.moving = true;
 	}
 
-	/** Without pointer lock: the browser's cursor is at x, y in frame-buffer pixels. */
-	moveTo(/** @type {number} */ x, /** @type {number} */ y) {
+	/**
+	 * Without pointer lock: the browser's cursor is at x, y in frame-buffer pixels. `from`, where
+	 * the page knows the Sun cursor to be, as at an edge it was pushed against, corrects the belief
+	 * first. `over` is how much further to push toward an outer edge of the desktop, where the
+	 * cursor stops, so it lands there even if the belief was off.
+	 * @param {number} x @param {number} y @param {{ from?: { x: number, y: number }, over?: number }} [how]
+	 */
+	moveTo(x, y, { from, over = 0 } = {}) {
 		this.target = { x: this.clampX(x), y: clampY(y) };
+		if (from && this.est) this.est = { x: this.clampX(from.x), y: clampY(from.y) };
 		if (this.homing) return;
 		if (!this.est) {
 			this.homing = true;
 			this.send(-(this.width + 100), -(HEIGHT + 100));
 			return;
 		}
-		this.send(this.target.x - this.est.x, this.target.y - this.est.y);
+		this.send(this.target.x - this.est.x + over, this.target.y - this.est.y);
 		this.est = { ...this.target };
 	}
 
@@ -102,6 +113,13 @@ export class Pointer {
 	/** The cursor as CursorWatch found it: a pixel in from its picture's corner. */
 	saw(/** @type {number} */ x, /** @type {number} */ y, clean = false, picture = 0) {
 		this.seen = { x, y, at: this.now(), clean, picture };
+		this.since = { x: 0, y: 0 };
+	}
+
+	/** A sighting as the hot spot's place, by what is known of its picture. @param {{ x: number, y: number, picture: number }} at */
+	hot(at) {
+		const k = this.hotSpots.get(at.picture) ?? { x: 0, y: 0 };
+		return { x: at.x + k.x, y: at.y + k.y };
 	}
 
 	/**
@@ -164,6 +182,16 @@ export class Pointer {
 	}
 }
 
+/**
+ * Could motion `sent` have moved the cursor by dx, dy: no further each way than was sent, give or
+ * take where a picture's hot spot is in it. Less is possible: edges stop it, and a busy Sun drops some.
+ * @param {number} dx @param {number} dy @param {{ x: number, y: number }} sent
+ */
+const within = (dx, dy, sent) => {
+	const SLACK = 14;
+	return dx >= Math.min(0, sent.x) - SLACK && dx <= Math.max(0, sent.x) + SLACK && dy >= Math.min(0, sent.y) - SLACK && dy <= Math.max(0, sent.y) + SLACK;
+};
+
 /** @typedef {{ x0: number, y0: number, x1: number, y1: number, n: number }} Patch x1 past the end, y1 the last row */
 
 /**
@@ -182,6 +210,8 @@ export class CursorWatch {
 	constructor() {
 		/** @type {Uint8Array | null} */
 		this.copy = null;
+		/** The rows changed this frame, as they were before it. @type {Uint8Array} */
+		this.before = new Uint8Array(WIDTH * HEIGHT);
 		/** The hot spot where the cursor was last found. @type {{ x: number, y: number } | null} */
 		this.at = null;
 		/** The cursor's picture: offsets from its corner, and the pixel there. */
@@ -190,6 +220,8 @@ export class CursorWatch {
 		this.v = new Uint8Array(0);
 		this.w = 18;
 		this.h = 18;
+		/** The cursor has left the place it was last found, and has not been found since. */
+		this.lost = false;
 		/** Counts the pictures learned, so the pointer can keep each one's hot spot. */
 		this.picture = 0;
 		/** The pixels changed this frame, a run at a time: row, first x, end x. */
@@ -238,6 +270,36 @@ export class CursorWatch {
 		return best;
 	}
 
+	/**
+	 * Did what was in patch a move to patch b: the pixels b shows now are the ones a showed before
+	 * this frame, in more than one color, and b is from a the way the mouse was sent.
+	 * @param {Uint8Array} vram @param {Patch} a @param {Patch} b @param {{ x: number, y: number }} since
+	 */
+	moved(vram, a, b, since) {
+		if ((b.x0 - a.x0) * since.x + (b.y0 - a.y0) * since.y <= 0 || !within(b.x0 - a.x0, b.y0 - a.y0, since)) return false;
+		for (let oy = -2; oy <= 2; oy++)
+			for (let ox = -2; ox <= 2; ox++) {
+				let n = 0;
+				let same = 0;
+				const colors = new Set();
+				for (let i = 0; i < this.runs.length; i += 3) {
+					const y = this.runs[i];
+					const ay = y - b.y0 + a.y0 + oy;
+					if (y < b.y0 || y > b.y1 || ay < 0 || ay >= HEIGHT || ay < a.y0 || ay > a.y1) continue;
+					for (let x = Math.max(b.x0, this.runs[i + 1]); x < Math.min(b.x1, this.runs[i + 2]); x++) {
+						const ax = x - b.x0 + a.x0 + ox;
+						if (ax < a.x0 || ax >= a.x1) continue;
+						const v = vram[y * WIDTH + x];
+						n++;
+						if (this.before[ay * WIDTH + ax] === v) same++;
+						colors.add(v);
+					}
+				}
+				if (n >= 40 && colors.size > 1 && same >= n * 0.9) return true;
+			}
+		return false;
+	}
+
 	/** How many of the picture's pixels differ with its corner at x, y, counting up to `upTo`. */
 	misses(/** @type {Uint8Array} */ vram, /** @type {number} */ x, /** @type {number} */ y, upTo = Infinity) {
 		let miss = 0;
@@ -253,11 +315,12 @@ export class CursorWatch {
 	 * @param {Uint8Array} vram one byte a pixel, WIDTH by HEIGHT
 	 * @param {Uint8Array} dirty a byte a row, set where the machine wrote; not cleared here
 	 * @param {{ x: number, y: number } | null} [hint] where the pointer believes the cursor is
+	 * @param {{ x: number, y: number }} [since] the motion sent since the cursor was last seen
 	 * @returns {{ x: number, y: number, clean: boolean, picture: number } | null} a pixel in from the
 	 *   picture's corner, when the cursor was found somewhere new; clean when the frame changed
 	 *   nothing else, as a warp does; picture counts the pictures learned
 	 */
-	look(vram, dirty, hint = null) {
+	look(vram, dirty, hint = null, since = { x: 0, y: 0 }) {
 		if (!this.copy) {
 			this.copy = vram.slice();
 			return null;
@@ -291,6 +354,7 @@ export class CursorWatch {
 				} else if (patches.length < 64) patches.push({ x0, y0: y, x1: x, y1: y, n: x - x0 });
 				else many = true;
 			}
+			this.before.set(copy.subarray(base, base + WIDTH), base);
 			copy.set(vram.subarray(base, base + WIDTH), base);
 		}
 		if (all.x1 === 0) return null;
@@ -303,6 +367,7 @@ export class CursorWatch {
 		// the drawing; but once it is gone from its old place, the picture found exactly anywhere
 		// in what changed is the cursor.
 		const gone = !!was && this.v.length > 0 && this.misses(vram, ox, oy) > this.v.length / 16;
+		if (gone) this.lost = true;
 		const sought = () => (gone ? this.find(vram, all, 1 / 16, { x: ox, y: oy }) : null);
 		if (many || patches.length > 6) {
 			const c = sought();
@@ -332,8 +397,12 @@ export class CursorWatch {
 			const near = hint ? cursors.filter((p) => Math.hypot(p.x0 + 1 - hint.x, p.y0 + 1 - hint.y) < 24) : [];
 			const alike = cursors.length === 2 && Math.abs(cursors[0].x1 - cursors[0].x0 - (cursors[1].x1 - cursors[1].x0)) <= 3 && Math.abs(cursors[0].y1 - cursors[0].y0 - (cursors[1].y1 - cursors[1].y0)) <= 3;
 			let pick = null;
-			if (old && away.length === 1 && patches.length === 2) pick = away[0];
+			// Something else drawn as the cursor changes shape, as a button lit under it, is not where the mouse went.
+			if (old && away.length === 1 && patches.length === 2 && ((!since.x && !since.y) || within(away[0].x0 - ox, away[0].y0 - oy, since))) pick = away[0];
 			else if (!old && near.length === 1 && patches.length === 2 && alike) pick = near[0];
+			// Wherever it is: the same picture gone from one place and drawn in another, the way the
+			// mouse went. The Sun drops motion while it is busy, so the belief can be far off.
+			else if (cursors.length === 2) pick = cursors.find((p, i) => this.moved(vram, cursors[1 - i], p, since)) ?? null;
 			if (!pick || pick.x1 - pick.x0 > 22 || pick.y1 - pick.y0 > 21) return null;
 			this.learn(vram, pick);
 			this.picture++;
@@ -355,10 +424,18 @@ export class CursorWatch {
 
 	/** The cursor is at corner now: the sighting, or null when it has not moved. */
 	found(/** @type {{ x: number, y: number }} */ corner, /** @type {boolean} */ clean) {
+		this.lost = false;
 		const at = { x: corner.x + 1, y: corner.y + 1 };
 		if (this.at && at.x === this.at.x && at.y === this.at.y) return null;
 		this.at = at;
 		return { ...at, clean, picture: this.picture };
+	}
+
+	/** Starts with the picture another screen's watch has learned, for a cursor crossing from there. @param {CursorWatch} other */
+	adopt(other) {
+		if (!other.v.length) return;
+		({ dx: this.dx, dy: this.dy, v: this.v, w: this.w, h: this.h, picture: this.picture } = other);
+		this.at = null;
 	}
 
 	/** Forget the copy and the picture, after a snapshot replaces the screen. */
