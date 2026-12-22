@@ -567,7 +567,16 @@ built to, each to be measured as the PDP-7's rungs were ([BENCHMARKS.md](BENCHMA
   flags. Once that branch has been taken twice and the instructions in between are only loads,
   `sethi`, tests into `%g0` and branches, the CPU jumps to the next timer interrupt or device
   event, and the counter-timers advance by that many microseconds in one step. A loop that
-  counts down a register still runs. On the saved OpenWindows desktop that is most of the
+  counts down a register still runs, and so does one that walks a linked list: a register one lap
+  leaves for the next means the loop is getting somewhere. The jump is a whole number of laps, so
+  the machine is where running every lap would have it. A device or timer set to go off sooner than
+  the run in hand ends that run, and a program reading a counter gets the time at that instruction.
+  Together these make the machine's state depend only on its inputs and its cycle count, not on
+  how the page divides up its runs, which a recording needs
+  ([EVENT-STREAMS.md](EVENT-STREAMS.md#recording-on-the-apple-the-pdp-10-and-the-sparcstation)).
+  `scripts/sparc-slices.mjs` checks it: one machine in long runs, one that never skips, one in
+  random slices and one in slices with compiled blocks, held to the same registers every 100,000
+  cycles through 42 seconds of OpenWindows starting. On the saved OpenWindows desktop that is most of the
   instructions ([BENCHMARKS.md](BENCHMARKS.md#sparcstation-1)). In Korz the same idea is an
   accelerator slot ([KORZ-MACHINES.md](KORZ-MACHINES.md#where-it-goes), "a UNIX idle loop").
 - **No allocation in the loop**, so the garbage collector has nothing to collect while it runs.

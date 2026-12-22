@@ -9,7 +9,9 @@
 // can be different colors. The palette is the scan renderer's.
 
 import { APPLE_HZ } from '@wwsff/cabinet/angel';
+import { Tape, sumOf } from '@wwsff/cabinet/stream';
 import { hushWhenHidden } from './hidden-hush.js';
+import { MachineTape } from './machine-tape.svelte.js';
 import { startedAfresh } from './snapshot-parent.js';
 import {
 	Apple2Plus,
@@ -191,6 +193,8 @@ async function romFile(url, bytes) {
 
 /** What the page knows of a snapshot's disks and the cabinet doesn't: their names. */
 const PAGE_FILE = 'page/apple.json';
+/** Where the disks put in during a recording are kept beside it, by number. */
+const INSERTED = 'inserted/';
 
 class KorzApple {
 	/** @type {'compile' | 'switch' | 'resolve' | 'interpret'} */
@@ -369,6 +373,79 @@ class KorzApple {
 		this.#chargen = rom ? glyphsFromRom(rom) : null;
 	}
 
+	/**
+	 * What reaches the Apple from outside, on tape (packages/cabinet/src/stream/tape.ts), at the
+	 * board's own cycle count. `#step` runs one instruction at a time close to an event, so each
+	 * one goes in at the cycle it did.
+	 */
+	#reel = new Tape({
+		now: () => this.#board?.cycles ?? 0,
+		hz: () => APPLE_HZ,
+		devices: {
+			keyboard: { dialect: 'apple2-keyboard', kinds: { key: (byte) => this.#key(Number(byte) & 0x7f) } },
+			board: {
+				dialect: 'apple2-board',
+				kinds: {
+					reset: () => this.#cpu?.reset(),
+					flip: (bit) => (this.#board?.flip(Number(bit)), this.#readPanel()),
+					panel: (...bytes) => (this.#board?.panel.set(bytes.map(Number)), this.#readPanel()),
+					insert: (drive, name, file, protect, profile) => {
+						const bytes = this.#inserted.get(String(file));
+						if (bytes) this.#putIn({ name: String(name), bytes: bytes.slice(), drive: Number(drive), protect: !!Number(protect), profile: String(profile) });
+					}
+				}
+			}
+		},
+		page: (id, json) => this.tape.heard({ op: 'page', id, json }),
+		ended: (stream) => this.tape.heard({ op: 'ended', same: stream.sum ? stream.sum === this.#sum() : null })
+	});
+	/** The disks put in during the recording in hand, by file. @type {Map<string, Uint8Array>} */
+	#inserted = new Map();
+
+	/** Recording and playing back (machine-tape.svelte.js). */
+	tape = new MachineTape({
+		begin: async (name) => {
+			const { files } = this.snapshot();
+			this.#inserted = new Map();
+			this.#reel.record(name, 'apple2plus');
+			return { files };
+		},
+		finish: async () => {
+			const stream = this.#reel.finish();
+			if (stream) stream.sum = this.#sum();
+			return stream;
+		},
+		extra: () => [...this.#inserted],
+		play: async (files, recording) => {
+			await this.#ensureRom();
+			this.#inserted = new Map(files.filter(([path]) => path.startsWith(INSERTED)));
+			this.#load(new Map(files));
+			this.#reel.play(recording);
+		},
+		stop: () => this.#reel.stop(),
+		note: (id, json) => this.#reel.note(id, json)
+	});
+
+	#sum() {
+		return sumOf(this.snapshot().files, (path) => path === 'SNAPSHOT.yml');
+	}
+
+	/** The person did something to the Apple: a replay stops there, and the Apple is theirs. */
+	#mine() {
+		if (this.#reel.mode !== 'playing') return;
+		this.#reel.stop();
+		this.tape.heard({ op: 'taken' });
+	}
+
+	/** The board is about to be replaced: a recording ends here, and is kept; so does a replay. */
+	#newBoard() {
+		if (this.#reel.mode === 'recording') return this.tape.stop();
+		else if (this.#reel.mode === 'playing') {
+			this.#reel.stop();
+			this.tape.dropped();
+		}
+	}
+
 	/** The name of the disk the board's controller holds, by drive. */
 	#inDrive = ['', ''];
 
@@ -450,14 +527,15 @@ class KorzApple {
 			this.#seed = bytes.slice();
 			return;
 		}
-		this.#board.panel.set(bytes);
-		this.#readPanel();
+		this.#mine();
+		this.#reel.put('board', 'panel', ...bytes);
 	}
 
 	/** The person flips panel bit `n`, 0 to 119: `$C041` holds bits 0–7, bit 0 its low bit. @param {number} n */
 	flip(n) {
-		this.#board?.flip(n);
-		this.#readPanel();
+		if (!this.#board) return;
+		this.#mine();
+		this.#reel.put('board', 'flip', n);
 	}
 
 	/** @param {import('@wwsff/cabinet/korz/apple2').Apple2Plus} board */
@@ -482,8 +560,12 @@ class KorzApple {
 	#pump() {
 		const board = this.#board;
 		if (!board || !this.#keys.length || board.key & 0x80) return;
-		const code = this.#keys.shift() ?? 0;
-		board.press(code);
+		this.#reel.put('keyboard', 'key', (this.#keys.shift() ?? 0) | 0x80);
+	}
+
+	/** A key reaches the keyboard's latch. @param {number} code */
+	#key(code) {
+		this.#board?.press(code);
 		this.#keyed(code);
 	}
 
@@ -512,6 +594,8 @@ class KorzApple {
 		const cpu = this.#cpu;
 		const board = this.#board;
 		if (!cpu || !board || board.cycles >= limit) return;
+		const playing = this.#reel.mode === 'playing';
+		if (playing) limit = this.#reel.until(limit);
 		const trace = this.#trace;
 		if (trace) {
 			const pc = cpu.pc;
@@ -527,7 +611,8 @@ class KorzApple {
 			this.#dancePcs.add(cpu.pc);
 			if (CALLS.has(cpu.pc)) this.#callPcs.add(cpu.pc);
 		}
-		this.#pump();
+		if (playing) this.#reel.poll();
+		else this.#pump();
 	}
 
 	/**
@@ -609,16 +694,16 @@ class KorzApple {
 	/** Put prompt `mode`'s seed in the panel, or with null put back what it replaced. @param {Prompt | null} mode */
 	#promptPanel(mode) {
 		const board = this.#board;
-		if (!board) return;
+		// While a recording plays, the panel is what the recording says it was.
+		if (!board || this.#reel.mode === 'playing') return;
 		const seed = mode ? panelSeedBytes(this.#promptKept[mode]?.seed ?? PROMPT_PANELS[mode]) : null;
 		if (seed) {
 			this.#panelBefore ??= board.panel.slice();
-			board.panel.set(seed);
+			this.#reel.put('board', 'panel', ...seed);
 		} else if (this.#panelBefore) {
-			board.panel.set(this.#panelBefore);
+			this.#reel.put('board', 'panel', ...this.#panelBefore);
 			this.#panelBefore = null;
 		}
-		this.#readPanel();
 	}
 
 	/**
@@ -879,6 +964,7 @@ class KorzApple {
 	/** @param {DiskIn[]} entries */
 	async #boot(entries) {
 		startedAfresh();
+		this.#newBoard();
 		this.phase = 'loading';
 		this.error = '';
 		try {
@@ -912,6 +998,7 @@ class KorzApple {
 
 	/** Another rung, the Apple carried across as a snapshot: it goes on where it was. @param {'compile' | 'switch' | 'resolve' | 'interpret'} rung */
 	use(rung) {
+		this.#newBoard();
 		const files = this.#rom && this.phase === 'running' ? new Map(this.snapshot().files) : null;
 		this.rung = rung;
 		if (files) this.#load(files);
@@ -935,7 +1022,9 @@ class KorzApple {
 	/** Put a snapshot back on this page's rung, its disks in the drives. @param {Map<string, Uint8Array>} files */
 	async restore(files) {
 		await this.#ensureRom();
+		await this.#newBoard();
 		this.#load(files);
+		this.tape.found(files);
 	}
 
 	/** @param {Map<string, Uint8Array>} files */
@@ -984,15 +1073,28 @@ class KorzApple {
 	 */
 	async insert(name, bytes, drive = 0, profile = '', protect = false) {
 		const entry = { name, bytes, drive, protect, profile };
-		if (profile.includes('videx')) {
-			this.#wantVidex = true;
-			if (this.#board && !this.#videx) this.#plugVidex(this.#board);
-		}
 		if (this.phase !== 'running') {
+			if (profile.includes('videx')) this.#wantVidex = true;
 			const next = [...this.#images];
 			next[drive] = entry;
 			await this.boot(/** @type {DiskIn[]} */ (next.filter((e) => e)));
 			return;
+		}
+		this.#mine();
+		if (this.#reel.mode === 'recording') {
+			const file = `${INSERTED}${this.#inserted.size + 1}`;
+			this.#inserted.set(file, bytes.slice());
+			this.#reel.log('board', 'insert', drive, name, file, protect ? 1 : 0, profile);
+		}
+		this.#putIn(entry);
+	}
+
+	/** A disk goes into a drive of the running Apple, with the Videx if it asks for one. @param {DiskIn} entry */
+	#putIn(entry) {
+		const { name, bytes, drive, protect, profile } = entry;
+		if (profile?.includes('videx')) {
+			this.#wantVidex = true;
+			if (this.#board && !this.#videx) this.#plugVidex(this.#board);
 		}
 		this.#images[drive] = entry;
 		this.#disk?.insert(/** @type {1 | 2} */ (drive + 1), bytes, name);
@@ -1005,6 +1107,7 @@ class KorzApple {
 
 	reboot() {
 		if (!this.#rom) return;
+		this.#newBoard();
 		this.#keys.length = 0;
 		this.#talk.clear();
 		this.#screenTalk.clear();
@@ -1013,12 +1116,14 @@ class KorzApple {
 	}
 
 	reset() {
+		this.#mine();
 		this.#keys.length = 0;
-		this.#cpu?.reset();
+		this.#reel.put('board', 'reset');
 	}
 
 	/** @param {string} text */
 	type(text) {
+		this.#mine();
 		for (const ch of text.replaceAll('\n', '\r')) {
 			const c = ch.charCodeAt(0);
 			if (c < 128) this.#keys.push(c);
@@ -1030,8 +1135,8 @@ class KorzApple {
 		if (this.locked || !this.#board) return false;
 		const code = appleKey(ev, this.caps);
 		if (code === null) return false;
-		this.#board.press(code);
-		this.#keyed(code);
+		this.#mine();
+		this.#reel.put('keyboard', 'key', code | 0x80);
 		return true;
 	}
 

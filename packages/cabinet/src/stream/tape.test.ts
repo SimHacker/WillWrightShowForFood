@@ -49,6 +49,15 @@ test("a tape played from the same start, in other slices, ends at the same tick 
 	assert.deepEqual(seen, ['outline:mem {"open":true}']);
 });
 
+test("an event that takes the machine time is stamped when it began", () => {
+	let now = 0;
+	const tape = new Tape({ now: () => now, hz: () => 100, devices: { board: { dialect: "apple2-board", kinds: { reset: () => void (now += 7) } } } });
+	tape.record("t", "toy");
+	now = 50;
+	tape.put("board", "reset");
+	assert.equal(tape.finish()!.events[0]![0], 50);
+});
+
 test("with the tape on, the wall's clock is the recording's", () => {
 	const a = machine();
 	a.tape.record("t", "toy");

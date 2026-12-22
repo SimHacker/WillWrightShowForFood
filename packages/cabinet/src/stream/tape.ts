@@ -55,8 +55,10 @@ export class Tape {
 	/** Something from outside, for a device: false, and nothing done, while a recording plays. */
 	put(device: string, kind: string, ...args: Arg[]): boolean {
 		if (this.mode === "playing") return false;
+		// The time before it is done: a 6502's reset takes cycles of its own.
+		const at = this.opts.now();
 		this.opts.devices[device]?.kinds[kind]?.(...args);
-		this.recorder?.record(this.opts.now(), device, kind, ...args);
+		this.recorder?.record(at, device, kind, ...args);
 		return true;
 	}
 

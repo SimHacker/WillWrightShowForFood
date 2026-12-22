@@ -82,7 +82,7 @@
 	import EngelbartPanel from './EngelbartPanel.svelte';
 	import WebPanel from './WebPanel.svelte';
 	import AboutPanel from './AboutPanel.svelte';
-	import { pagePart, pageReplay, watchPage } from './page-state.svelte.js';
+	import { pageArrangement, pagePart, pageReplay, watchPage } from './page-state.svelte.js';
 	import MachineToolbar from './MachineToolbar.svelte';
 	import { toolbar } from './toolbar.svelte.js';
 	import { BusDance, speedLoad } from './bus-dance.svelte.js';
@@ -2634,9 +2634,7 @@
 	}
 
 	// The page's arrangement, for a recording (page-state.svelte.js); each node adds itself.
-	$effect(() => pagePart('toolbar:pdp7', () => aboutBar.places, (v) => aboutBar.showPlaces(v)));
-	$effect(() => pagePart('places:pdp7', () => placesShelf.choices, (v) => (placesShelf.choices = v)));
-	$effect(() => pagePart('order:pdp7', () => outline.order, (v) => (outline.order = [...v.filter((k) => ORDER.includes(k)), ...ORDER.filter((k) => !v.includes(k))])));
+	pageArrangement('pdp7', aboutBar, placesShelf, outline);
 	$effect(() => pagePart('pdp7:folds', () => ({ slots: slotsFolds, trees: ringTreeOpen }), (v) => {
 		Object.assign(slotsFolds, v.slots);
 		ringTreeOpen = v.trees ?? {};

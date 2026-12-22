@@ -13,6 +13,8 @@
 	import KorzBrowser from './KorzBrowser.svelte';
 	import KorzSlots from './KorzSlots.svelte';
 	import SnapshotsPanel from './SnapshotsPanel.svelte';
+	import TapePanel from './TapePanel.svelte';
+	import { pageArrangement } from './page-state.svelte.js';
 	import { openAsked, snapshotAsked } from './snapshot-shelf.js';
 	import WebPanel from './WebPanel.svelte';
 	import AppleMemory from './AppleMemory.svelte';
@@ -65,7 +67,7 @@
 		},
 		button: (n, down) => apple.button('pad', n, down)
 	};
-	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-pies', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-engelbart', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
+	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-pies', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-engelbart', 'apple-korz', 'apple-tape', 'apple-snaps', 'apple-prefs', 'apple-about'];
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -166,6 +168,7 @@
 	const shelf = new Shelf(`shelf:apple:${untrack(() => apple.about || apple.appAbout) || 'apple'}`);
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
+	pageArrangement('apple', bar, shelf, outline);
 	const hasProgram = $derived(!!angel || !!play || !!gameAbout);
 	const shelfPlaces = $derived([
 		...(angel ? [{ id: 'apple-angel', title: 'Screen angel: what the game wants', hint: 'What the game is asking for, the moves done for you, and its guide', group: 'program' }] : []),
@@ -177,6 +180,7 @@
 		{ id: 'apple-sound', title: 'Sound: the speaker and the cassette', hint: "The Apple's own sound, apart from the dance", group: 'machine' },
 		{ id: 'apple-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
 		...(apple.dance ? [{ id: 'apple-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
+		{ id: 'apple-tape', title: 'Record and replay', hint: 'Record what you do to the machine and this page, and play it back', group: 'machine' },
 		{ id: 'apple-snaps', title: 'Snapshots', hint: 'Save the Apple as it is now, and come back to it later', group: 'machine' },
 		{ id: 'apple-cpu', title: 'CPU: the 6502', hint: 'Running it, its registers and flags, the cycles it has run', group: 'inside' },
 		{ id: 'apple-mem', title: 'Memory', hint: 'Hex, the 6502 code disassembled, and the trace of instructions run', group: 'inside' },
@@ -197,7 +201,7 @@
 	let angelOpen = $state();
 	/** Pinned, the angel's switches keep it watching with its node closed or put away. */
 	const angelBehind = $derived(!!angel && (bar.has('angel-on') || bar.has('angel-hush')) && (!shelf.out('apple-angel') || angelOpen === false));
-	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-pies': piesNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-engelbart': engelbartNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
+	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-pies': piesNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-engelbart': engelbartNode, 'apple-korz': korzNode, 'apple-tape': tapeNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
 {#snippet prompts(compact = false)}
@@ -506,6 +510,25 @@
 
 {#snippet piesNode()}
 	<PieGuide machine="apple" move={moveNode} />
+{/snippet}
+
+{#snippet tapeNode()}
+	{@const reel = apple.korz?.tape}
+	<Outline
+		id="apple-tape"
+		icon="📼"
+		move={moveNode}
+		title="Record and replay"
+		hint="Record what you do to the machine and this page, and play it back"
+		summary={!reel ? 'not on microM8' : reel.mode === 'recording' ? 'recording' : reel.mode === 'playing' ? 'replaying' : ''}
+	>
+		{#if reel}
+			<TapePanel tape={reel} cartridge="apple2plus" entry={apple.appEntry} name="{apple.drives[0] ? labelOf(apple.drives[0]) : 'Apple ]['} recording" live={running} />
+			<p class="off">The keyboard, Reset, the panel's switches and the disks you put in are recorded. A reboot, or another emulator level, ends the recording and keeps it.</p>
+		{:else}
+			<p class="off">microM8 has no snapshots to record from. Pick a Korz level in the emulator menu.</p>
+		{/if}
+	</Outline>
 {/snippet}
 
 {#snippet snapsNode()}

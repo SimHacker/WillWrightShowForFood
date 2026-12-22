@@ -49,6 +49,9 @@
 	import { SparcInspect } from '../sparc-inspect.svelte.js';
 	import AboutPanel from '../AboutPanel.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
+	import TapePanel from '../TapePanel.svelte';
+	import { MachineTape } from '../machine-tape.svelte.js';
+	import { pageArrangement } from '../page-state.svelte.js';
 	import { cartridgeOf, openAsked, snapshotAsked } from '../snapshot-shelf.js';
 	import Pinnable from '../Pinnable.svelte';
 	import SunKeys, { STICKY } from './SunKeys.svelte';
@@ -626,7 +629,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.beside === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-engelbart', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-engelbart', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-tape', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
 
 	/**
 	 * SimCity for X11's page: its Tcl on the connection it dials to Titan's 7777 (simcitynet.tcl's
@@ -797,6 +800,7 @@
 		...(multi ? cards.map((_, slot) => ({ id: screenNode(slot), title: screenTitle(slot), hint: 'Where this screen is shown', group: 'screens', held: where[slot] === 'node' && !wins[slot] && !!nodeOpen[slot] })) : []),
 		{ id: 'sparc-run', title: 'Run', hint: 'How fast it runs, and Stop-A back to the PROM', group: 'machine' },
 		{ id: 'sparc-disk', title: 'The disk', hint: 'What has been read from the disk image, and the writes this browser keeps', group: 'machine' },
+		{ id: 'sparc-tape', title: 'Record and replay', hint: 'Record what you do to the machine and this page, and play it back', group: 'machine' },
 		{ id: 'sparc-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and load one back into it', group: 'machine' },
 		{ id: 'sparc-net', title: 'The network', hint: 'Everything on the network, live', group: 'network' },
 		{ id: 'sparc-serial', title: 'Serial port A', hint: 'A glass tty on ttya', group: 'network' },
@@ -814,6 +818,7 @@
 	});
 	const PREF_KEYS = [/^input-devices$/, /^shelf:sparc:/, /^toolbar-sparc$/, /^outline:sparc-/, /^sparc-outline-order$/, /^sparc-key-pace$/, /^sparc-escape-through$/, /^sparc-click-locks$/, /^sparc-option-meta$/];
 	const bar = toolbar('sparc');
+	pageArrangement('sparc', bar, shelf, outline);
 
 	/** @param {any} msg @param {Transferable[]} [transfer] */
 	const send = (msg, transfer = []) => (worker ? worker.postMessage(msg, transfer) : pending.push([msg, transfer]));
@@ -844,9 +849,10 @@
 	 * The machine as it is, for the snapshots shelf: the files of the worker's zip, SNAPSHOT.yml
 	 * and all, so a shelf's zip is a snapshot the catalog and sparc-prom.mjs --load take as it is,
 	 * and PICTURE.png, the screen shown, as sparc-snap.mjs puts it in a recipe's snapshot.
+	 * @param {string} [recording] the name of a recording that starts from it
 	 * @returns {Promise<{ cycles: number, files: [string, Uint8Array][] }>}
 	 */
-	function takeSnap() {
+	function takeSnap(recording) {
 		const id = ++snapSeq;
 		return new Promise((resolve, reject) => {
 			const timer = setTimeout(() => {
@@ -862,19 +868,33 @@
 					resolve({ cycles: msg.cycles, files: [...store.files] });
 				}, reject);
 			};
-			send({ type: 'snapshot', id });
+			send({ type: 'snapshot', id, recording });
 		});
 	}
 
-	/** @param {Map<string, Uint8Array>} files */
-	async function putSnap(files) {
+	/** Recording and playing back (machine-tape.svelte.js). @type {((stream: any) => void) | null} */
+	let tapeWait = null;
+	const tape = new MachineTape({
+		begin: (name) => takeSnap(name),
+		finish: () => new Promise((resolve) => ((tapeWait = resolve), send({ type: 'tape', op: 'finish' }))),
+		play: (files, recording) => putSnap(new Map(files), recording),
+		stop: () => send({ type: 'tape', op: 'stop' }),
+		note: (id, json) => send({ type: 'tape', op: 'note', id, json })
+	});
+
+	/** @param {Map<string, Uint8Array>} files @param {import('@wwsff/cabinet/stream').Stream} [recording] one to play from there */
+	async function putSnap(files, recording) {
 		if (!files.has('cpus/sparc/state.yml')) throw new Error('That snapshot has no SPARCstation in it.');
 		const store = new MemoryStore();
 		for (const [path, data] of files) store.put(path, data);
 		const bytes = await packZip(store);
 		tracking = false;
 		wantLock = false;
-		send({ type: 'restore', bytes });
+		if (!recording) {
+			tape.dropped();
+			tape.found(files);
+		}
+		send({ type: 'restore', bytes, recording });
 	}
 
 	/** The screen a button acts on: `slot`, or with none the last one used that is shown, or the mouse's. @param {number} [slot] */
@@ -1127,7 +1147,7 @@
 				leds = msg.leds ?? 0;
 				if (asked) {
 					asked = '';
-					openAsked(cartridgeOf(entry), putSnap);
+					openAsked(cartridgeOf(entry), (files) => putSnap(files));
 				}
 			}
 			else if (msg.type === 'tty') {
@@ -1142,6 +1162,11 @@
 			} else if (msg.type === 'callData') calls.get(msg.id)?.hear(msg.text);
 			else if (msg.type === 'callClosed') calls.get(msg.id)?.end(msg.why);
 			else if (msg.type === 'audio') play(msg.samples);
+			else if (msg.type === 'tape') tape.heard(msg);
+			else if (msg.type === 'taped') {
+				tapeWait?.(msg.stream);
+				tapeWait = null;
+			}
 			else if (msg.type === 'error') error = msg.message;
 			else if (msg.type === 'cursor') {
 				if (msg.lost) {
@@ -2379,9 +2404,14 @@
 				<Outline id="sparc-net" icon="🌐" menu={netMenu} move={moveNode} title="The network" hint="Everything on the network, live: this fleet's machines and switch, the other players and how WebRTC reaches them, every connection, the streams, and the configuration" summary={netRoom ? roomHost : netName} pin={{ bar, id: 'sparc-net' }}>
 					{@render netPanel()}
 				</Outline>
+			{:else if key === 'sparc-tape'}
+				<Outline id="sparc-tape" icon="📼" move={moveNode} detach title="Record and replay" hint="Record what you do to the machine and this page, and play it back" summary={tape.mode === 'recording' ? 'recording' : tape.mode === 'playing' ? 'replaying' : ''}>
+					<TapePanel {tape} cartridge={cartridgeOf(entry)} entry={entry.id} name="{entry.title || 'SPARCstation'} recording" live={!!stats} />
+					<p class="note">The keyboard, the mouse and both serial ports are recorded. What arrives over the network is not, so a replay of a game with other players will drift from what happened.</p>
+				</Outline>
 			{:else if key === 'sparc-snaps'}
 				<Outline id="sparc-snaps" icon="📸" move={moveNode} detach title="Snapshots" hint="Save the machine as it is, and load one back into it" summary="">
-					<SnapshotsPanel cartridge={cartridgeOf(entry)} label={entry.title || 'the SPARCstation'} suggest={entry.id} entry={entry.id} live={!!stats} take={takeSnap} put={putSnap} unit="cycles" />
+					<SnapshotsPanel cartridge={cartridgeOf(entry)} label={entry.title || 'the SPARCstation'} suggest={entry.id} entry={entry.id} live={!!stats} take={() => takeSnap()} put={(files) => putSnap(files)} unit="cycles" />
 					<p class="note">A snapshot is this SPARCstation, on the same disk.</p>
 				</Outline>
 			{:else if key === 'sparc-serial'}

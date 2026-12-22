@@ -271,6 +271,7 @@ export class Sun4c implements SparcBus {
 			scc.now = () => this.cpu.cycles;
 			scc.schedule = (t) => {
 				if (t < this.sccEvent) this.sccEvent = t;
+				this.cpu.stopBy(t);
 			};
 			scc.onIrq = () => this.updateIrq();
 		}
@@ -366,9 +367,11 @@ export class Sun4c implements SparcBus {
 		this.events.push({ t, fn, disk });
 		if (t < this.eventAt) this.eventAt = t;
 		if (disk && t < this.diskAt) this.diskAt = t;
+		this.cpu.stopBy(t);
 	}
 
 	private runEvents(now: number): void {
+		this.cpu.forgetIdle();
 		while (this.eventAt <= now) {
 			let k = 0;
 			for (let i = 1; i < this.events.length; i++) if (this.events[i]!.t < this.events[k]!.t) k = i;
@@ -495,6 +498,19 @@ export class Sun4c implements SparcBus {
 			if (k < n) n = k;
 		}
 		return n;
+	}
+
+	/**
+	 * Brings the counters up to the cycle the CPU is at, for a program reading or writing them
+	 * part way through a run, short of a limit, which `run` stops for.
+	 */
+	private catchUp(): void {
+		const now = this.cpu.cycles;
+		if (now < this.nextTick) return;
+		const n = Math.min(this.ticksUntilLimit() - 1, (((now - this.nextTick) / this.cyclesPerTick) | 0) + 1);
+		if (n <= 0) return;
+		this.advanceTicks(n);
+		this.nextTick += n * this.cyclesPerTick;
 	}
 
 	/** Advances both counters by n microseconds. A counter that reaches its limit interrupts. */
@@ -1064,6 +1080,7 @@ export class Sun4c implements SparcBus {
 				return this.bytes(mask, (lane) => this.nvramRead((pa & 0x7fc) | lane));
 			case 0x03: {
 				const t = (pa >>> 3) & 1;
+				this.catchUp();
 				if (pa & 4) {
 					const v = this.timerLimit[t]!;
 					this.timerCount[t]! &= 0x7fffffff;
@@ -1139,10 +1156,12 @@ export class Sun4c implements SparcBus {
 				return this.writeBytes(data, mask, (lane, b) => this.nvramWrite((pa & 0x7fc) | lane, b));
 			case 0x03: {
 				const t = (pa >>> 3) & 1;
+				this.catchUp();
 				if (pa & 4) {
 					this.timerLimit[t] = (this.timerLimit[t]! & ~mask) | (data & mask);
 					this.timerCount[t] = 1 << 10;
 				} else this.timerCount[t] = (this.timerCount[t]! & ~mask) | (data & mask);
+				this.cpu.stopBy(this.nextTick + (this.ticksUntilLimit() - 1) * this.cyclesPerTick);
 				this.updateIrq();
 				return;
 			}

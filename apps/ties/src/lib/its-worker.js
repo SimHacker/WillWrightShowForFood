@@ -50,6 +50,7 @@
 // back into the machine running, which must be the same system on the same packs, and answers
 // loaded ({ n }). Either answers snapError ({ n, message }) instead.
 import { ItsMachine, MemoryStore, Tops10Machine, MacLisp, Mdl, browseObjects, itsAcTable, itsJobAcs, itsJobCore, itsJobOnTty, itsJobTable, itsJobs, itsPageMaps, itsSymbols, keepTtyPresent, setSystemLog, tops10JobTable, tops10Jobs, unpackZip, zorkState } from '@wwsff/cabinet/ka10';
+import { Tape, sumOf } from '@wwsff/cabinet/stream';
 
 const BLOCK = 1024;
 const QUIET_MS = 3000;
@@ -238,9 +239,74 @@ class Typist {
 	}
 }
 
+/**
+ * What reaches the machine from outside goes through here, to be recorded and played back
+ * (machine-tape.svelte.js). Out: tape, a page event played back, or `ended` with whether the
+ * machine is as it was when the recording stopped, or `taken` when a person typed over it.
+ */
+const tape = new Tape({
+	now: () => m?.cpu.events.now ?? 0,
+	hz: () => tps,
+	devices: {
+		tty: {
+			dialect: 'ksr33',
+			kinds: {
+				text: (text) => {
+					m?.cty.type(String(text));
+					lastActive = performance.now();
+				}
+			}
+		},
+		sw: { dialect: 'ka10-switches', kinds: { set: (word) => setSwitches(Number(word)) } },
+		its: {
+			dialect: 'ka10-its',
+			kinds: {
+				line: (line, on) => plugIn(Number(line), !!on),
+				text: (line, text) => {
+					if (m instanceof ItsMachine) m.tk.type(Number(line), String(text));
+					lastActive = performance.now();
+				},
+				present: (tty) => m && keepTtyPresent(m.cpu, Number(tty)),
+				log: (tty) => m && setSystemLog(m.cpu, Number(tty))
+			}
+		}
+	},
+	page: (id, json) => post({ type: 'tape', op: 'page', id, json }),
+	ended: (s) => post({ type: 'tape', op: 'ended', same: s.sum === undefined ? null : s.sum === sum() })
+});
+
+/** The machine as it is, as a sum: SNAPSHOT.yml only names it. */
+function sum() {
+	const store = new MemoryStore();
+	m?.saveSnapshot(store, system);
+	return sumOf(store.files, (path) => path === 'SNAPSHOT.yml');
+}
+
+/** A person typed over a recording: the machine is theirs from here. */
+function takeOver() {
+	if (tape.mode !== 'playing') return;
+	tape.stop();
+	post({ type: 'tape', op: 'taken' });
+}
+
+/** @param {number} word */
+function setSwitches(word) {
+	switches = word;
+	if (m) m.cpu.SW = word;
+}
+
+/** Run for `n` of the machine's time, or to the next thing on the tape. @param {import('@wwsff/cabinet/ka10').Ka10} cpu @param {number} n */
+function run(cpu, n) {
+	const now = cpu.events.now;
+	const end = tape.until(now + n);
+	const why = end > now ? cpu.run(end - now) : 'budget';
+	tape.poll();
+	return why;
+}
+
 const operator = new Typist(
 	(keys) => {
-		m?.cty.type(keys);
+		tape.put('tty', 'text', keys);
 		if (out) post({ type: 'out', text: out });
 		out = '';
 		post({ type: 'keyed', keys });
@@ -253,13 +319,18 @@ const lines = new Map();
 /** @param {number} line @param {boolean} on @param {Step[]} steps */
 function plug(line, on, steps) {
 	if (!(m instanceof ItsMachine)) return;
-	const tk = m.tk;
-	tk.connect(line, on);
-	if (!on) return void lines.delete(line);
-	const typist = lines.get(line)?.typist ?? new Typist((keys) => tk.type(line, keys), (text) => post({ type: 'linePhase', line, text }));
-	typist.steps.push(...steps);
-	lines.set(line, { out: '', typist });
+	tape.put('its', 'line', line, on ? 1 : 0);
+	lines.get(line)?.typist.steps.push(...steps);
 	lastActive = performance.now();
+}
+
+/** @param {number} line @param {boolean} on */
+function plugIn(line, on) {
+	if (!(m instanceof ItsMachine)) return;
+	m.tk.connect(line, on);
+	if (!on) return void lines.delete(line);
+	const typist = lines.get(line)?.typist ?? new Typist((keys) => tape.put('its', 'text', line, keys), (text) => post({ type: 'linePhase', line, text }));
+	lines.set(line, { out: '', typist });
 }
 /** @type {{ wall: number, sim: number } | null} */
 let anchor = null;
@@ -418,7 +489,7 @@ function slice() {
 		if (fastNow) {
 			anchor = null;
 			while (performance.now() - t0 < SLICE_MS) {
-				if (halted(cpu.run(dancing ? 2_000 : 10_000))) break;
+				if (halted(run(cpu, dancing ? 2_000 : 10_000))) break;
 				if (dancing) samplePc();
 				script();
 			}
@@ -426,7 +497,7 @@ function slice() {
 			anchor ??= { wall: t0, sim: cpu.events.now };
 			const target = anchor.sim + ((t0 - anchor.wall) / 1000) * tps * rate;
 			while (cpu.events.now < target && performance.now() - t0 < SLICE_MS) {
-				if (halted(cpu.run(1_000))) break;
+				if (halted(run(cpu, 1_000))) break;
 				if (dancing) samplePc();
 				script();
 			}
@@ -435,10 +506,16 @@ function slice() {
 		stopped = true;
 		post({ type: 'error', message: e instanceof Error ? e.message : String(e) });
 	}
-	if (up && sysLogSet !== sysLog && setSystemLog(cpu, sysLog)) sysLogSet = sysLog;
-	if (up && !idleLogout && t0 - presentAt > 1000 && keepTtyPresent(cpu, 0)) {
+	// A recording being played has these in it, at the moments they were done.
+	const mine = up && tape.mode !== 'playing';
+	if (mine && sysLogSet !== sysLog && setSystemLog(cpu, sysLog)) {
+		sysLogSet = sysLog;
+		tape.log('its', 'log', sysLog);
+	}
+	if (mine && !idleLogout && t0 - presentAt > 1000 && keepTtyPresent(cpu, 0)) {
 		presentAt = t0;
-		for (const line of lines.keys()) keepTtyPresent(cpu, line + 1);
+		tape.log('its', 'present', 0);
+		for (const line of lines.keys()) if (keepTtyPresent(cpu, line + 1)) tape.log('its', 'present', line + 1);
 	}
 	if (up && !symbolsSent) {
 		const list = itsSymbols(cpu);
@@ -516,7 +593,7 @@ async function begin(start) {
 	// Core in shared memory when the page is cross-origin isolated, so the memory panel reads it
 	// without asking; otherwise it asks with peek, as before.
 	const shared = !!globalThis.crossOriginIsolated;
-	m = tops10 ? new Tops10Machine({ rung: 'halves', shared, print }) : new ItsMachine({ rung: 'halves', shared, print, lineOut });
+	m = tops10 ? new Tops10Machine({ rung: 'halves', shared, print }) : new ItsMachine({ rung: 'halves', shared, print, lineOut, now: () => new Date(tape.wall()) });
 	const core = m.cpu.sharedCore?.() ?? null;
 	if (core) {
 		m.cpu.publishLook?.();
@@ -577,9 +654,14 @@ async function begin(start) {
 	slice();
 }
 
-/** @param {number} n */
-function saveSnapshot(n) {
+/** @param {number} n @param {string} [recording] the name of a recording that starts here */
+function saveSnapshot(n, recording) {
 	if (!m || !ready) throw new Error('The machine is still starting.');
+	if (recording) {
+		if (operator.steps.length) throw new Error('The page is still typing; record when it is done.');
+		tape.record(recording, 'ka10');
+		tape.log('sw', 'set', switches);
+	}
 	const store = new MemoryStore();
 	m.saveSnapshot(store, system);
 	store.put(PAGE_FILE, JSON.stringify({ system, packs: packNames, up }));
@@ -587,14 +669,15 @@ function saveSnapshot(n) {
 	postMessage({ type: 'saved', n, cycles: m.cycles, files }, files.map(([, bytes]) => bytes.buffer));
 }
 
-/** @param {number} n @param {[string, Uint8Array][]} files */
-function loadSnapshot(n, files) {
+/** @param {number} n @param {[string, Uint8Array][]} files @param {import('@wwsff/cabinet/stream').Stream} [recording] one to play from there */
+function loadSnapshot(n, files, recording) {
 	if (!m || !ready) throw new Error('The machine is still starting.');
 	const store = new MemoryStore();
 	for (const [path, bytes] of files) store.put(path, bytes);
 	const page = store.has(PAGE_FILE) ? JSON.parse(store.text(PAGE_FILE)) : {};
 	if (page.system && page.system !== system) throw new Error(`This snapshot is of ${page.system}; this page is running ${system}.`);
 	if (Array.isArray(page.packs) && page.packs.join() !== packNames.join()) throw new Error(`This snapshot was taken on other packs: ${page.packs.join(', ')}.`);
+	tape.stop();
 	m.loadSnapshot(store);
 	m.cpu.SW = switches;
 	operator.drop();
@@ -617,6 +700,7 @@ function loadSnapshot(n, files) {
 	danceFrom(performance.now());
 	post({ type: 'phase', text: '' });
 	post({ type: 'loaded', n, cycles: m.cycles });
+	if (recording) tape.play(recording);
 	if (stopped) {
 		stopped = false;
 		slice();
@@ -631,9 +715,11 @@ onmessage = (e) => {
 			post({ type: 'error', message: err instanceof Error ? err.message : String(err) });
 		});
 	else if (msg.type === 'keys' && m) {
-		m.cty.type(msg.text);
-		lastActive = performance.now();
+		// The page's display answers for itself (`auto`); a recording has those answers in it.
+		if (!msg.auto) takeOver();
+		tape.put('tty', 'text', msg.text);
 	} else if (msg.type === 'steps' && m) {
+		takeOver();
 		operator.steps.push(...msg.steps);
 		lastActive = performance.now();
 	} else if (msg.type === 'speed') {
@@ -649,12 +735,20 @@ onmessage = (e) => {
 	} else if (msg.type === 'idle') {
 		idleLogout = !!msg.logout;
 	} else if (msg.type === 'switches') {
-		switches = Number(msg.word) || 0;
-		if (m) m.cpu.SW = switches;
+		takeOver();
+		tape.put('sw', 'set', Number(msg.word) || 0);
+	} else if (msg.type === 'tape') {
+		if (msg.op === 'note') tape.note(msg.id, msg.json);
+		else if (msg.op === 'stop') tape.stop();
+		else if (msg.op === 'finish') {
+			const stream = tape.finish();
+			if (stream) stream.sum = sum();
+			post({ type: 'saved', n: msg.n, stream });
+		}
 	} else if (msg.type === 'save' || msg.type === 'load') {
 		try {
-			if (msg.type === 'save') saveSnapshot(msg.n);
-			else loadSnapshot(msg.n, msg.files);
+			if (msg.type === 'save') saveSnapshot(msg.n, msg.recording);
+			else loadSnapshot(msg.n, msg.files, msg.recording);
 		} catch (err) {
 			post({ type: 'snapError', n: msg.n, message: err instanceof Error ? err.message : String(err) });
 		}
@@ -665,8 +759,8 @@ onmessage = (e) => {
 	} else if (msg.type === 'line') {
 		plug(Number(msg.line), !!msg.on, msg.steps ?? []);
 	} else if (msg.type === 'lineKeys') {
-		if (m instanceof ItsMachine) m.tk.type(Number(msg.line), String(msg.text));
-		lastActive = performance.now();
+		takeOver();
+		tape.put('its', 'text', Number(msg.line), String(msg.text));
 	} else if (msg.type === 'peek' && m) {
 		const cpu = m.cpu;
 		const user = !!msg.user;

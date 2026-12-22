@@ -16,6 +16,7 @@
 // terminal would. Either way the bell rings, and what
 // prints is announced to screen readers and, with Speak on, read aloud (tty-voice.svelte.js).
 
+import { MachineTape } from './machine-tape.svelte.js';
 import dskdmpUrl from '../../../../packages/cabinet/its/dskdmp.rim?url';
 import hhtestUrl from '../../../../packages/cabinet/its/hhtest.rim?url';
 import warm from '../../../../packages/cabinet/its/warm.json';
@@ -254,7 +255,7 @@ class Pdp10 {
 	#glass = new GlassScreen();
 	/** The glass screen's lines and cursor, as last printed. */
 	glass = $state.raw({ lines: /** @type {string[]} */ ([]), row: 0, col: 0 });
-	#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
+	#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys, auto: true }) });
 	/** The display's lines as runs of plain and inverse text, and the cursor. */
 	display = $state.raw(this.#shown());
 	/** What ITS thinks the console is, as far as this page has told it: null before it is up. @type {View | null} */
@@ -363,7 +364,7 @@ class Pdp10 {
 		if (steps.length) this.voice.boot();
 		this.#glass.clear();
 		this.glass = { lines: this.#glass.lines(), row: 0, col: 0 };
-		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
+		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys, auto: true }) });
 		this.display = this.#shown();
 		this.told = boot === 'its' ? null : this.view;
 		this.system = boot;
@@ -429,13 +430,23 @@ class Pdp10 {
 		});
 	}
 
+	/** Recording and playing back (machine-tape.svelte.js). */
+	tape = new MachineTape({
+		begin: (name) => this.snapshot(name),
+		finish: async () => (await this.#ask({ type: 'tape', op: 'finish' })).stream,
+		play: (files, recording) => this.restore(new Map(files), recording),
+		stop: () => this.#worker?.postMessage({ type: 'tape', op: 'stop' }),
+		note: (id, json) => this.#worker?.postMessage({ type: 'tape', op: 'note', id, json })
+	});
+
 	/**
 	 * The machine now, as a snapshot directory: the worker's files, and the console's paper and
 	 * what ITS was told it is, which only this page knows.
+	 * @param {string} [recording] the name of a recording that starts from it
 	 * @returns {Promise<{ cycles: number, files: [string, Uint8Array][] }>}
 	 */
-	async snapshot() {
-		const saved = await this.#ask({ type: 'save' });
+	async snapshot(recording) {
+		const saved = await this.#ask({ type: 'save', recording });
 		const shown = { lines: this.lines, told: this.told };
 		return { cycles: saved.cycles, files: [...saved.files, [CONSOLE_FILE, new TextEncoder().encode(JSON.stringify(shown))]] };
 	}
@@ -443,10 +454,14 @@ class Pdp10 {
 	/**
 	 * Put a snapshot back: the worker's files into the machine, the paper as it was, and the
 	 * glass screen as the paper's last lines. The display starts blank; ^L has ITS draw it again.
-	 * @param {Map<string, Uint8Array>} files
+	 * @param {Map<string, Uint8Array>} files @param {import('@wwsff/cabinet/stream').Stream} [recording] one to play from there
 	 */
-	async restore(files) {
-		await this.#ask({ type: 'load', files: [...files].filter(([path]) => path !== CONSOLE_FILE) });
+	async restore(files, recording) {
+		await this.#ask({ type: 'load', files: [...files].filter(([path]) => path !== CONSOLE_FILE), recording });
+		if (!recording) {
+			this.tape.dropped();
+			this.tape.found(files);
+		}
 		const saved = files.get(CONSOLE_FILE);
 		this.#showPaper(saved ? JSON.parse(new TextDecoder().decode(saved)) : {});
 		this.phase = '';
@@ -469,7 +484,7 @@ class Pdp10 {
 		this.#glass.clear();
 		this.#glass.feed(this.lines.join('\r\n'));
 		this.glass = { lines: this.#glass.lines(), row: this.#glass.row, col: this.#glass.col };
-		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys }) });
+		this.#display = new ItsDisplay({ ...DISPLAY, reply: (keys) => this.#worker?.postMessage({ type: 'keys', text: keys, auto: true }) });
 		this.display = this.#shown();
 		if (shown.told !== undefined) this.told = /** @type {View | null} */ (shown.told);
 	}
@@ -511,6 +526,7 @@ class Pdp10 {
 	}
 
 	stop() {
+		this.tape.dropped();
 		this.#worker?.terminate();
 		this.#worker = null;
 		this.#shared = null;
@@ -734,6 +750,7 @@ class Pdp10 {
 			if (t) t.phase = msg.text;
 		}
 		else if (msg.type === 'console') this.#showPaper(msg.shown);
+		else if (msg.type === 'tape') this.tape.heard(msg);
 		else if (msg.type === 'saved' || msg.type === 'loaded' || msg.type === 'snapError') {
 			const asked = this.#asked.get(msg.n);
 			this.#asked.delete(msg.n);

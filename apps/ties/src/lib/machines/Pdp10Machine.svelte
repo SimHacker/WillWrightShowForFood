@@ -41,6 +41,8 @@
 	import { STYLES } from '../bus-dance.svelte.js';
 	import EasterEggs from '../EasterEggs.svelte';
 	import SnapshotsPanel from '../SnapshotsPanel.svelte';
+	import TapePanel from '../TapePanel.svelte';
+	import { pageArrangement, pagePart } from '../page-state.svelte.js';
 	import { cartridgeOf, openAsked, snapshotAsked } from '../snapshot-shelf.js';
 	import KorzDump from '../KorzDump.svelte';
 	import { CODE_MONKEY_MS, eggs } from '../easter-eggs.svelte.js';
@@ -288,7 +290,7 @@
 	const keysetPort = { name: 'the console teletype', type: (text) => pdp10.type(text) };
 	/** The jobs panel on ITS, after the program there that shows the same. */
 	const PEEK = 'PEEK at ITS Jobs';
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork-map', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-engelbart', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork-map', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-engelbart', 'pdp10-korz', 'pdp10-tape', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 
 	/**
@@ -311,6 +313,7 @@
 		{ id: 'pdp10-run', title: 'Run: the KA10', hint: 'Starting again, how fast it runs, and what it has done', group: 'machine' },
 		{ id: 'pdp10-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'pdp10-disks', title: 'Disks: the four RP03 packs', hint: 'The packs it boots from', group: 'machine' },
+		{ id: 'pdp10-tape', title: 'Record and replay', hint: 'Record what you do to the machine and this page, and play it back', group: 'machine' },
 		{ id: 'pdp10-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and come back to it later', group: 'machine' },
 		...(pdp10.dance ? [{ id: 'pdp10-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
 		{ id: 'pdp10-mem', title: 'Memory', hint: "The KA10's memory and registers", group: 'inside' },
@@ -506,6 +509,9 @@
 	});
 
 	const bar = toolbar('pdp10');
+	pageArrangement('pdp10', bar, shelf, outline);
+	/** How the console is shown. */
+	$effect(() => pagePart('pdp10:views', () => ({ view: pdp10.view }), (v) => (pdp10.view = v.view)));
 	$effect(() => {
 		/** @type {Record<string, import('svelte').Snippet<[boolean]>>} */
 		const panels = { ddt: ddtPanel, macsyma: macsymaPanel, lisp: lispPanel, logo: logoPanel, zork: zorkPanel, adventure: adventurePanel, haunt: hauntPanel, mud: mudPanel, monitor: monitorPanel };
@@ -1151,6 +1157,12 @@
 	</Outline>
 {/snippet}
 
+{#snippet tapeNode()}
+	<Outline id="pdp10-tape" icon="📼" move={moveNode} title="Record and replay" hint="Record what you do to the machine and this page, and play it back" summary={pdp10.tape.mode === 'recording' ? 'recording' : pdp10.tape.mode === 'playing' ? 'replaying' : ''}>
+		<TapePanel tape={pdp10.tape} cartridge="pdp10-{snapOf}" entry={entry.id} name="{entry.title} recording" live={!!pdp10.stats} />
+	</Outline>
+{/snippet}
+
 {#snippet snapsNode()}
 	<Outline
 		id="pdp10-snaps"
@@ -1330,6 +1342,7 @@
 			{:else if key === 'pdp10-engelbart'}
 				<Outline id="pdp10-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 			{:else if key === 'pdp10-korz'}{@render korzNode()}
+			{:else if key === 'pdp10-tape'}{@render tapeNode()}
 			{:else if key === 'pdp10-snaps'}{@render snapsNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}
 			{:else if key === 'pdp10-about'}{@render aboutNode()}

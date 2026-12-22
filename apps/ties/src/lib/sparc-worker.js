@@ -57,12 +57,14 @@
 // null where nothing is mapped), mmu ({ ctx, context, contexts, runs }), symbols ({ values, names,
 // note }: a Uint32Array and the names joined by newlines, or no values and a note why) and sunos
 // ({ procs, stats }, null each before the kernel's tables are there), for the panels.
-import { Adapter, Bwtwo, Cgthree, GUEST_IP, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4cZip, run as rshRun, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
+import { Adapter, Bwtwo, Cgthree, GUEST_IP, SS1, SS2, ScsiDisk, SunKeyboard, SunMouse, Sun4c, aoutSymbolsRead, loadSun4cZip, reachableIn, saveSun4c, saveSun4cZip, run as rshRun, sunosProcs, sunosStats } from '@wwsff/cabinet/sparc';
 import { Ufs, partitionDevice, readLabel } from '@wwsff/sunos-ufs';
 import { TitanWeb, columns, frameBufferPicture, machinesReport, since, size, sunosReport } from '@wwsff/cabinet/titan';
 import { cacheName, chunkRecord, headerBytes, readCache } from './sparc-cache.js';
 import { HEADER, RECORD, overlayName, readOverlay, recordBytes } from './sparc-overlay.js';
 import { CursorWatch, Pointer } from './sparc-pointer.js';
+import { Tape, sumOf } from '@wwsff/cabinet/stream';
+import { MemoryStore, packZip } from '@wwsff/cabinet';
 
 const CHUNK = 65536;
 const SLICE_MS = 12;
@@ -669,8 +671,59 @@ function pumpAudio() {
 	}
 }
 
+/**
+ * What reaches the Sun from its keyboard, mouse and serial ports goes through here, to be recorded
+ * and played back (machine-tape.svelte.js), as the devices have it: the pointer's homing and
+ * pacing are done by then. The network is not on the tape: what other machines send is theirs.
+ */
+const tape = new Tape({
+	now: () => m?.cpu.cycles ?? 0,
+	hz: () => m?.model.clock ?? 1,
+	devices: {
+		keyboard: { dialect: 'sun-type5', kinds: { down: (code) => (touched(), kbd.keyDown(Number(code))), up: (code) => kbd.keyUp(Number(code)) } },
+		mouse: { dialect: 'sun-mouse', kinds: { move: (dx, dy) => (touched(), mouse.move(Number(dx), Number(dy))), button: (n, down) => mouse.button(Number(n), !!down) } },
+		ttya: { dialect: 'serial', kinds: { text: (c) => m?.scc1.a.receive(String(c).charCodeAt(0)) } },
+		ttyb: { dialect: 'serial', kinds: { text: (c) => m?.scc1.b.receive(String(c).charCodeAt(0)) } }
+	},
+	page: (id, json) => post({ type: 'tape', op: 'page', id, json }),
+	ended: (s) => {
+		// The Sun's pointer is wherever the recording left it: the next motion finds it again.
+		pointer.est = null;
+		post({ type: 'tape', op: 'ended', same: s.sum === undefined ? null : s.sum === sum() });
+	}
+});
+
+/** The machine as it is, as a sum: SNAPSHOT.yml only names it. */
+function sum() {
+	const store = new MemoryStore();
+	if (m) saveSun4c(store, m, 'sparc', diskShas);
+	return sumOf(store.files, (path) => path === 'SNAPSHOT.yml');
+}
+
+/** The mouse as the pointer moves it: through the tape. */
+const tapedMouse = {
+	/** @param {number} dx @param {number} dy */
+	move: (dx, dy) => void tape.put('mouse', 'move', dx, dy),
+	/** @param {number} n @param {boolean} down */
+	button: (n, down) => void tape.put('mouse', 'button', n, down ? 1 : 0),
+	get moving() {
+		return mouse.moving;
+	}
+};
+
+/** What a person does to the machine while a recording plays ends it: the machine is theirs from here. */
+const TAKES_OVER = new Set(['key', 'button', 'ttya', 'ttyb']);
+function takeOver() {
+	if (tape.mode !== 'playing') return;
+	tape.stop();
+	kbd.allUp();
+	for (let n = 0; n < 3; n++) mouse.button(n, false);
+	pointer.est = null;
+	post({ type: 'tape', op: 'taken' });
+}
+
 /** The page's pointer as the mouse, and the cursor OpenWindows draws on the cgthree (sparc-pointer.js). */
-const pointer = new Pointer(mouse, () => (m ? m.cpu.cycles / m.model.clock : 0));
+const pointer = new Pointer(tapedMouse, () => (m ? m.cpu.cycles / m.model.clock : 0));
 /**
  * The slots, from 0, that one window system runs on side by side, left to right (`start.desktop`):
  * the pointer's x runs across them. Empty for one screen.
@@ -803,6 +856,11 @@ function stats(now) {
 	statsWall = now;
 }
 
+/** Bytes into a serial port's receiver, as many as it has room for. @param {string} name @param {{ receive: (b: number) => boolean }} port @param {number[]} bytes */
+function feed(name, port, bytes) {
+	while (bytes.length && port.receive(/** @type {number} */ (bytes[0]))) tape.log(name, 'text', String.fromCharCode(/** @type {number} */ (bytes.shift())));
+}
+
 function loop() {
 	if (!m) return;
 	try {
@@ -817,10 +875,14 @@ function loop() {
 		m.idleHeld = false;
 		lastLoop = start;
 		while (performance.now() < until && m.cpu.cycles < limit && !m.cpu.errorMode && !m.idleHeld) {
-			m.run(Math.min(200_000, limit - m.cpu.cycles));
+			const from = m.cpu.cycles;
+			const to = tape.until(from + Math.min(200_000, limit - from));
+			if (to > from) m.run(to - from);
+			tape.poll();
+			if (tape.mode === 'playing') continue;
 			pumpPointer();
-			while (ttyaIn.length && m.scc1.a.receive(/** @type {number} */ (ttyaIn[0]))) ttyaIn.shift();
-			while (ttybIn.length && m.scc1.b.receive(/** @type {number} */ (ttybIn[0]))) ttybIn.shift();
+			feed('ttya', m.scc1.a, ttyaIn);
+			feed('ttyb', m.scc1.b, ttybIn);
 		}
 		// Behind by more than a second (a tab in the background): let the pace go rather than race.
 		if (rate !== Infinity && paced - m.cpu.cycles > m.model.clock) setRate(rate);
@@ -953,7 +1015,18 @@ onmessage = (e) => {
 		players = new Set(msg.players ?? [player]);
 		return;
 	}
+	if (tape.mode === 'playing' && (msg.type === 'mouse' || msg.type === 'moveTo' || msg.type === 'anchor')) return;
+	if (TAKES_OVER.has(msg.type) && (msg.type !== 'key' || msg.down)) takeOver();
 	switch (msg.type) {
+		case 'tape':
+			if (msg.op === 'note') tape.note(msg.id, msg.json);
+			else if (msg.op === 'stop') tape.stop();
+			else if (msg.op === 'finish') {
+				const stream = tape.finish();
+				if (stream) stream.sum = sum();
+				post({ type: 'taped', stream });
+			}
+			return;
 		case 'start':
 			boot(msg).catch((err) => post({ type: 'error', message: err instanceof Error ? err.message : String(err) }));
 			return;
@@ -967,8 +1040,7 @@ onmessage = (e) => {
 			const go = () => {
 				touched();
 				keyHeld(msg.code, msg.down);
-				if (msg.down) kbd.keyDown(msg.code);
-				else kbd.keyUp(msg.code);
+				tape.put('keyboard', msg.down ? 'down' : 'up', msg.code);
 			};
 			// A key pressed at the anchor waits for the pointer to get there (INPUT-PROFILES.md).
 			if (msg.after && (pointer.moving || pointer.homing || pointer.buttons.length || pointer.later.length)) pointer.later.push(go);
@@ -995,9 +1067,10 @@ onmessage = (e) => {
 			} else if (msg.op === 'go' && anchor) pointer.moveTo(anchor.x, anchor.y);
 			return;
 		case 'allUp':
+			for (const code of keysDown) tape.put('keyboard', 'up', code);
 			keysDown.clear();
 			heldNow();
-			kbd.allUp();
+			if (tape.mode !== 'playing') kbd.allUp();
 			return;
 		case 'mouse':
 			pointer.moveBy(msg.dx, msg.dy);
@@ -1098,6 +1171,11 @@ onmessage = (e) => {
 			return;
 		case 'snapshot':
 			if (!m) return;
+			if (msg.recording) {
+				// The clock is set as `restore` sets it, so both runs start from the same second.
+				tape.record(msg.recording, 'sun4c');
+				m.setTime(tape.wall() / 1000);
+			}
 			Promise.all([saveSun4cZip(m, 'sparc', diskShas), screenPicture().catch(() => null)]).then(([bytes, picture]) =>
 				post({ type: 'snapshot', id: msg.id, bytes, cycles: m.cpu.cycles, ...(picture ? { picture } : {}) })
 			);
@@ -1112,14 +1190,19 @@ onmessage = (e) => {
 			if (!m) return;
 			for (const d of disks) d.overlay?.stop();
 			kernelMatches = false;
+			tape.stop();
 			loadSun4cZip(m, msg.bytes).then(() => {
-				m.setTime(Date.now() / 1000);
+				m.setTime(Number(msg.recording?.from?.wall ?? Date.now()) / 1000);
 				m.scc1.txCycles = 40;
 				pointer.est = null;
 				for (const w of watches) w?.reset();
 				warmUps = WARM_UPS;
 				warmSide = 1;
 				for (const card of cards) card.dirty.fill(1);
+				keysDown.clear();
+				ttyaIn.length = ttybIn.length = 0;
+				if (rate !== Infinity) setRate(rate);
+				if (msg.recording) tape.play(msg.recording);
 			});
 			return;
 	}

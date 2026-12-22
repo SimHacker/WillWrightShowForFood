@@ -717,6 +717,10 @@ about 3 MB of written blocks; its zip, with the big files deflated, is under 1 M
 `ITS revived!` after a load, as it does whenever its clock jumps: the date it reads from the
 PD clock is the real one.
 
+**Record and replay** keeps a recording as one of these snapshots with a `RECORDING.json` in it
+([EVENT-STREAMS.md](EVENT-STREAMS.md#recording-on-the-apple-the-pdp-10-and-the-sparcstation)).
+During a replay the PD clock reads the time the recording was made, so ITS ends with the same core.
+
 ## Floating point is a dimension
 
 The KA10's floating point is integer work in the hardware: a sign, an 8-bit excess-128

@@ -260,6 +260,7 @@ export class Sparc {
 	private readonly heatKey = new Int32Array(BLOCKS).fill(-1);
 	private readonly blockHeat = new Uint32Array(BLOCKS);
 	private readonly blockIo = new Int32Array(3);
+	/** Where the run in hand ends. A device access that schedules something sooner brings it in (`stopBy`). */
 	private runLimit = 0;
 	private spinPc = 0;
 	private spinN = 0;
@@ -440,6 +441,11 @@ export class Sparc {
 		this.npc = (this.tbr + 4) | 0;
 	}
 
+	/** Ends the run in hand by cycle t: something is now due then that was not when it began. */
+	stopBy(t: number): void {
+		if (t < this.runLimit) this.runLimit = t;
+	}
+
 	/** Runs until the cycle count reaches limit, the CPU stops in error mode, or the board holds it idle. */
 	run(limit: number): void {
 		this.runLimit = limit;
@@ -497,6 +503,7 @@ export class Sparc {
 				fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
 				errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
 				spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
+				limit = this.runLimit;
 				heldTag = -1;
 				continue;
 			}
@@ -519,6 +526,7 @@ export class Sparc {
 					fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
 					errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
 					spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
+					limit = this.runLimit;
 					heldTag = -1;
 					continue;
 				}
@@ -883,6 +891,7 @@ export class Sparc {
 			fetchRam = this.fetchRam; dataRam = this.dataRam; fbVram = this.fbVram; fbDirty = this.fbDirty; fbStride = this.fbStride;
 			errorMode = this.errorMode; resetPending = this.resetPending; irl = this.irl; et = this.et; pil = this.pil;
 			spinPc = this.spinPc; idleKey = this.idleKey; annul = this.annul; rr = this.rr; rw = this.rw;
+			limit = this.runLimit;
 			heldTag = -1;
 		}
 		this.cycles = cycles; this.pc = pc; this.npc = npc; this.icc = icc;
@@ -912,6 +921,16 @@ export class Sparc {
 		this.blockFn[h] = null;
 	}
 
+	/** The cycles the idle loop's last lap took, and the count when it ended. */
+	private lap = 0;
+	private lapAt = 0;
+
+	/**
+	 * A backward branch taken. In an idle loop, jump ahead by whole laps, and only once two laps
+	 * running took the same time, with no trap or cache miss in them: so the machine is, to the
+	 * cycle, where running every lap would have it, however the caller divides up its runs. A
+	 * recording played back depends on that (stream/tape.ts).
+	 */
 	private idleSpin(branch: number, target: number): void {
 		if (this.annul) return;
 		const back = ((branch >>> 0) - (target >>> 0)) >>> 0;
@@ -928,6 +947,8 @@ export class Sparc {
 			this.spinN = 1;
 			this.pathN = 0;
 			this.idleKey = 0;
+			this.lap = 0;
+			this.lapAt = this.cycles;
 			return;
 		}
 		this.spinN++;
@@ -936,12 +957,17 @@ export class Sparc {
 			this.idleYes = this.pathIdle(branch);
 		}
 		this.pathN = 0;
-		if (this.idleYes && this.idleKey === branch && this.onIdle && this.et && !(this.irl && (this.irl === 15 || this.irl > this.pil))) {
+		const lap = this.cycles - this.lapAt;
+		const steady = lap === this.lap;
+		this.lap = lap;
+		this.lapAt = this.cycles;
+		if (steady && lap > 0 && this.idleYes && this.idleKey === branch && this.onIdle && this.et && !(this.irl && (this.irl === 15 || this.irl > this.pil))) {
 			const skip = this.onIdle(this.cycles);
 			const room = this.runLimit - this.cycles;
-			if (skip > 0 && room > 0) {
-				const n = skip < room ? skip : room;
+			const n = Math.floor((skip < room ? skip : room) / lap) * lap;
+			if (n > 0) {
 				this.cycles += n;
+				this.lapAt = this.cycles;
 				this.idleSkipped += n;
 			}
 		}
@@ -951,13 +977,37 @@ export class Sparc {
 	private pathIdle(branch: number): boolean {
 		const delay = this.wordAt((branch + 4) | 0);
 		if (delay === null || !this.idleOp(delay) || (delay >>> 30) === 3) return false;
+		if (this.pathN === 0 || this.pathN >= this.path.length) return false;
 		let hasLoad = false;
-		for (let i = 0; i < this.pathN; i++) {
-			const op = this.wordAt(this.path[i]!);
+		// Registers, a bit each: written so far in the lap, and read before the lap wrote them.
+		let written = 0;
+		let carried = 0;
+		for (let i = 0; i <= this.pathN; i++) {
+			const op = i < this.pathN ? this.wordAt(this.path[i]!) : delay;
 			if (op === null || !this.idleOp(op)) return false;
-			if ((op >>> 30) === 3) hasLoad = true;
+			const top = op >>> 30;
+			if (top === 0) {
+				if (((op >>> 22) & 7) === 4) written |= 1 << ((op >>> 25) & 31);
+				continue;
+			}
+			let reads = 1 << ((op >>> 14) & 31);
+			if (!(op & 0x2000)) reads |= 1 << (op & 31);
+			carried |= reads & ~written;
+			if (top === 3) {
+				hasLoad = true;
+				const rd = (op >>> 25) & 31;
+				written |= ((op >>> 19) & 63) === 3 ? 3 << (rd & 30) : 1 << rd;
+			}
 		}
-		return hasLoad && this.pathN > 0;
+		// A register one lap leaves for the next is a loop getting somewhere, such as down a list.
+		return hasLoad && (carried & written & ~1) === 0;
+	}
+
+	/** Something may have changed what the loop is polling, or where it goes: judge it again. */
+	forgetIdle(): void {
+		this.spinPc = 0;
+		this.idleKey = 0;
+		this.pathN = 0;
 	}
 
 	/** One instruction word, or null if the fetch faults. */
@@ -977,8 +1027,10 @@ export class Sparc {
 				const op2 = (op >>> 22) & 7;
 				return op2 === 4 || op2 === 2;
 			}
-			case 2:
-				return ((op >>> 25) & 31) === 0;
+			case 2: {
+				const op3 = (op >>> 19) & 63;
+				return ((op >>> 25) & 31) === 0 && op3 !== 0x3c && op3 !== 0x3d;
+			}
 			case 3: {
 				const op3 = (op >>> 19) & 63;
 				return op3 <= 3 || op3 === 0x09 || op3 === 0x0a;

@@ -77,6 +77,8 @@ events:
 | `sun-mouse` | `move dx dy`, `button n down` | `sunkbd.ts` |
 | `serial` | `text`, `break` | the recipes' `serial` |
 | `apple2-keyboard` | `key byte`, `text` | the Apple ][ pages |
+| `apple2-board` | `reset`, `flip bit`, `panel byte...`, `insert drive name file protect profile` | `korz-apple.svelte.js` |
+| `ka10-its` | `line line on`, `text line text`, `present tty`, `log tty` | `its-worker.js` |
 | `apple2-gameport` | `paddle n value`, `button n down` | planned ([DEVICES.md](DEVICES.md#built-and-planned)) |
 | `datahand` | `frame` as `hand21` | `hand.ts` |
 
@@ -133,21 +135,49 @@ that work now, and playing programs.
 
 ## The page in a recording
 
-A recording of the PDP-7 page keeps the page as well as the machine: which nodes are open and how
+A recording of a machine's page keeps the page as well as the machine: which nodes are open and how
 tall, what is out of Places, the outline's order, the toolbar, the music (style, tempo, tracks, on or
-off), the memory view, the speed, the screen's size and the tool. Each piece registers with
+off), and on the PDP-7 the memory view, the speed, the screen's size and the tool. Each piece registers with
 [`page-state.svelte.js`](../../apps/ties/src/lib/page-state.svelte.js) under an id. The whole page is
 in the recording at cycle 0, and each piece again when it changes, as `page id json`.
 
 Page events never reach the machine, so a replay computes the same with them or without. A player
 with no handler for them skips them. A replay shows the recorded page and saves none of it; at the
 end each piece goes back to what the viewer had, or to what the viewer changed it to meanwhile.
-**Replay page changes**, in the Play row, turns that off: the machine plays and the page is left
+**Replay page changes**, beside Replay, turns that off: the machine plays and the page is left
 alone. Turned off or on during a replay, it takes effect at once.
 
 Volume and mute are not recorded: how loud it is is the listener's. Scrolling, the 3D views' camera
-and which menu is open are not recorded yet. Only the PDP-7 page records today; the other machines'
-nodes and music register already, and need a recorder.
+and which menu is open are not recorded yet.
+
+## Recording on the Apple, the PDP-10 and the SPARCstation
+
+**Record and replay**, in Places under the machine, records on these three pages. Record takes a
+snapshot of the machine as it is, then logs what reaches its devices and what changes on the page,
+each at the machine's own count of time. Replay puts the snapshot back and does it all again, at
+any speed. A recording is that snapshot with one more file, `RECORDING.json`, a stream in the format
+above, so the snapshot shelf, the zip and its upload hold it unchanged.
+
+- [`Tape`](src/stream/tape.ts) sits in the machine's run loop. The loop asks `until(end)` how far it
+  may run before the next event and calls `poll()` when it gets there. Input is recorded where it
+  reaches the device, after any pacing or queueing, so a replay needs neither. It is
+  stamped when it began, since some take time themselves: a 6502's reset is 7 cycles.
+- [`MachineTape`](../../apps/ties/src/lib/machine-tape.svelte.js) and `TapePanel.svelte` are the
+  page's half, the same on all three.
+- A machine that reads the wall clock reads `wall()` instead: during a replay, the time it was when
+  the recording was made.
+- `sum` is a hash of the snapshot taken where the recording stops. A replay takes the same hash at
+  the same point, and the panel says whether the machine ended exactly as it did.
+- A key or a button from the person during a replay takes over: the replay stops, their page comes
+  back, and the machine is theirs from there.
+
+Not recorded: what arrives over the SPARCstation's network, what is on the PDP-10's display screen
+(a replay starts it blank, and `^L` has ITS draw it), Zork's map view and the object browser's open
+rows. A reboot ends a recording: the Apple keeps what it has, the other two lose it. microM8 has no
+snapshots, so it does not record.
+
+`apps/ties/scripts/apple-tape-check.mjs`, `pdp10-tape-check.mjs` and `sparc-tape-check.mjs` record,
+replay and check the end on each page.
 
 ## Programs: the same words, with control
 
