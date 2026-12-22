@@ -43,17 +43,17 @@
 	 * `ondismiss`: this node was opened for the moment (a property sheet); its ✕, and left on its
 	 * pie, take it away again.
 	 */
-	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
-	let { icon = '🥧', menu, id, title: heading, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, href = '', ondismiss, children } = $props();
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, name?: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
+	let { icon = '🥧', menu, id, title: heading, name, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, href = '', ondismiss, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
 	/** The node this one is in, for the page's index of places (places.svelte.js). */
 	const parent = /** @type {string | null} */ (getContext('outline-parent') ?? null);
 	setContext('outline-parent', untrack(() => id));
-	/** `shortName`, optional, is what menus and buttons call it. What the row is called: a top node by its name in place-names.js; one inside another by its own title, up to a colon. */
-	const title = $derived(parent === null ? placeName({ id, title: heading }) : heading.split(':')[0]);
-	$effect(() => register({ id, title: heading, shortName, hint, parent }));
+	/** `name`, optional, is what this page calls it, in place of its name in place-names.js. `shortName`, optional, is what menus and buttons call it. What the row is called: a top node by its name in place-names.js; one inside another by its own title, up to a colon. */
+	const title = $derived(parent === null ? placeName({ id, title: heading, name }) : heading.split(':')[0]);
+	$effect(() => register({ id, title: heading, name, shortName, hint, parent }));
 	/** The page's shelf, where a top node can be put away, to be brought back from Places (shelf.svelte.js). */
 	const shelf = /** @type {import('./shelf.svelte.js').Shelf | undefined} */ (getContext('shelf'));
 	const canPutAway = $derived(!!shelf && parent === null && shelf.has(id) && !shelf.place(id)?.held);

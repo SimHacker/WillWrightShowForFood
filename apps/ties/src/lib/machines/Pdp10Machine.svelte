@@ -312,7 +312,7 @@
 		...(pdp10.dance ? [{ id: 'pdp10-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
 		{ id: 'pdp10-mem', title: 'Memory', hint: "The KA10's memory and registers", group: 'inside' },
 		{ id: 'pdp10-jobs', title: 'Jobs', hint: 'What the system is running', group: 'inside' },
-		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-lisps', title: 'Lisps: globals and GC roots', hint: 'Every MacLisp and MDL running, its global variables, what its garbage collector starts from, and what is inside them', group: 'inside' }] : []),
+		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-lisps', title: 'Lisps: globals and GC roots', name: mine === 'zork' ? 'MDL Data' : undefined, hint: mine === 'zork' ? "Zork's own variables and objects, live: search for one, and open it to see what is inside" : 'Every MacLisp and MDL running, its global variables, what its garbage collector starts from, and what is inside them', group: mine === 'zork' ? 'program' : 'inside' }] : []),
 		{ id: 'pdp10-korz', title: 'Korz: the emulator, its rungs and the sea to come', hint: 'Which emulator runs it: live coding', group: 'inside' },
 		{ id: 'pdp10-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
 		{ id: 'pdp10-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
@@ -1311,7 +1311,7 @@
 			{:else if key === 'pdp10-jobs'}{@render jobsNode()}
 			{:else if key === 'pdp10-zork-map'}<ZorkMap move={moveNode} />
 			{:else if key === 'pdp10-zork'}<ZorkDashboard move={moveNode} />
-			{:else if key === 'pdp10-lisps'}<LispsPanel move={moveNode} />
+			{:else if key === 'pdp10-lisps'}<LispsPanel move={moveNode} name={mine === 'zork' ? 'MDL Data' : undefined} />
 			{:else if key === 'pdp10-duel'}<LispDuel move={moveNode} />
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}

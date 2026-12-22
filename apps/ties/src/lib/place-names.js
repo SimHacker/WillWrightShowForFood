@@ -58,16 +58,17 @@ const NAMES = {
 /** @param {string} id */
 const plain = (id) => NAMES[id.replace(/^(sparc|apple|pdp10|pdp7|sketchpad)-/, '')];
 
-/** A place's title: its name here, else its heading up to a colon ("Guide: Self" is Self). @param {{ id: string, title: string }} p */
+/** A place's title: the `name` this page gives it, its name here, else its heading up to a colon ("Guide: Self" is Self). @param {{ id: string, title: string, name?: string }} p */
 export function placeName(p) {
+	if (p.name) return p.name;
 	const known = plain(p.id)?.name;
 	if (known) return known;
 	const guide = /^Guide: (.*)$/.exec(p.title);
 	return guide ? guide[1] : p.title.split(':')[0];
 }
 
-/** What a pie, a button or a toolbar calls a place: its short name, or its name when it has none. @param {{ id: string, title: string, shortName?: string }} p */
-export const placeShortName = (p) => p.shortName ?? plain(p.id)?.shortName ?? placeName(p);
+/** What a pie, a button or a toolbar calls a place: its short name, or its name when it has none. @param {{ id: string, title: string, name?: string, shortName?: string }} p */
+export const placeShortName = (p) => p.shortName ?? p.name ?? plain(p.id)?.shortName ?? placeName(p);
 
 /** The menu's group for a place. @param {{ id: string, group: string }} p */
 export const placeGroup = (p) => plain(p.id)?.group ?? p.group;

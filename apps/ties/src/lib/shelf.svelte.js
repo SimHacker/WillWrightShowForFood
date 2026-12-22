@@ -13,7 +13,7 @@
 // the next step, as instances made from the place on the shelf.
 
 /**
- * @typedef {{ id: string, title: string, shortName?: string, hint?: string, group: string, essential?: boolean, held?: boolean }} ShelfPlace
+ * @typedef {{ id: string, title: string, name?: string, shortName?: string, hint?: string, group: string, essential?: boolean, held?: boolean }} ShelfPlace
  *   essential: out at the start whatever the stack says (this page's own guide);
  *   held: out now whatever anyone says (a node that has the screen in it).
  * @typedef {{ title: string, about?: string }} ShelfGroup

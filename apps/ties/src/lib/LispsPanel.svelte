@@ -9,8 +9,8 @@
 	import { BrowserStates } from './object-browser.svelte.js';
 	import { pdp10 } from './pdp10.svelte.js';
 
-	/** @type {{ move?: (id: string, to: string | number) => void }} */
-	let { move } = $props();
+	/** `name`: what this page calls it, MDL Data on Zork's. @type {{ move?: (id: string, to: string | number) => void, name?: string }} */
+	let { move, name: called } = $props();
 
 	const states = new BrowserStates();
 	/** The job picked; null follows the console. @type {number | null} */
@@ -40,11 +40,11 @@
 	}
 </script>
 
-<Outline id="pdp10-lisps" {move} title="Lisps: globals and GC roots" hint="Every MacLisp and MDL running on ITS: its global variables, what its garbage collector starts from, and what is inside them" {summary}>
+<Outline id="pdp10-lisps" name={called} {move} title="Lisps: globals and GC roots" hint="Every MacLisp and MDL running on ITS: its global variables, what its garbage collector starts from, and what is inside them" {summary}>
 	<div {@attach watched}>
 		{#if pdp10.worlds.length}
 			<label class="which">
-				Lisp
+				Program
 				<select value={chosen?.job ?? ''} onchange={(e) => (picked = Number(e.currentTarget.value))}>
 					{#each pdp10.worlds as w (w.job)}<option value={w.job}>{name(w)}: {w.language} on {where(w)}, {w.state === 'blocked' ? 'waiting' : w.state}</option>{/each}
 				</select>

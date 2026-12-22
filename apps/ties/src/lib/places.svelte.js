@@ -12,7 +12,7 @@ import { SvelteMap } from 'svelte/reactivity';
 import { reveal } from './outline-reveal.svelte.js';
 import { bringOut } from './shelf.svelte.js';
 
-/** @typedef {{ id: string, title: string, shortName?: string, hint: string, parent: string | null, seq: number, drawn: boolean }} Place */
+/** @typedef {{ id: string, title: string, name?: string, shortName?: string, hint: string, parent: string | null, seq: number, drawn: boolean }} Place */
 
 /** @type {SvelteMap<string, Place>} */
 export const places = new SvelteMap();
