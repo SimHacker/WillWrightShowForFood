@@ -128,7 +128,7 @@ test("Zork's state, and the troll beside his flag", () => {
 	const z = read(false, true);
 	assert.equal(z.here?.name, "The Troll Room");
 	assert.deepEqual(z.here?.objects, ["troll"]);
-	assert.deepEqual(z.here?.exits, [{ direction: "NORTH", to: "PASS1", flag: "TROLL-FLAG", open: false, refusal: "The troll fends you off with a menacing gesture." }]);
+	assert.deepEqual(z.here?.exits, [{ direction: "NORTH", to: "PASS1", flag: "TROLL-FLAG", door: null, open: false, refusal: "The troll fends you off with a menacing gesture." }]);
 	assert.deepEqual(z.actors[0]?.carrying, ["lamp"]);
 	assert.deepEqual(z.villains[0]?.carrying, ["bloody axe"]);
 	assert.equal(z.guards[0]?.agree, true);

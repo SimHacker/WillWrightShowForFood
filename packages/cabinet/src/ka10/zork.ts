@@ -6,9 +6,9 @@
  * TROLL-FLAG is true when the troll is out of the way. The room's exits ask the flag, not the
  * troll, so the two can disagree; `guards` reports both.
  */
-import { hasBit, type Mdl, type MdlValue, right, signed } from "./mdl.js";
+import { hasBit, left, type Mdl, type MdlValue, right, signed } from "./mdl.js";
 
-export type ZorkThing = { name: string; words: string[]; room: string | null; inside: string | null; contents: string[] };
+export type ZorkThing = { id: string; roomId: string; name: string; words: string[]; room: string | null; inside: string | null; contents: string[] };
 
 export type ZorkActor = { id: string; name: string; room: string | null; roomId: string; carrying: string[]; score: number; strength: number; winner: boolean };
 
@@ -18,6 +18,8 @@ export type ZorkExit = {
 	to: string | null;
 	/** The flag a conditional exit asks, and whether it lets you through now. */
 	flag: string | null;
+	/** The thing that is a door here. */
+	door: string | null;
 	open: boolean | null;
 	refusal: string | null;
 };
@@ -48,6 +50,9 @@ export type ZorkState = {
 	/** The rooms and things whose pages are in core. The rest are in the game, but not touched yet. */
 	rooms: { id: string; name: string; seen: boolean }[];
 	things: ZorkThing[];
+	/** Every flag an exit asks, and every door: true when it lets you by. */
+	flags: Record<string, boolean>;
+	doors: Record<string, boolean>;
 };
 
 const ROOM = { id: 0, name: 2, exits: 3, objects: 4, bits: 6 };
@@ -87,24 +92,7 @@ export function zorkState(mdl: Mdl): ZorkState | null {
 	const actors = cast.filter((a) => mdl.inCore(right(a.word)));
 	const robber = mdl.global("ROBBER-DEMON");
 
-	const exits: ZorkExit[] = [];
-	const ways = mdl.items(slot(here, ROOM.exits)) ?? [];
-	for (let i = 0; i + 1 < ways.length; i += 2) {
-		const way = ways[i + 1]!;
-		const e: ZorkExit = { direction: word(ways[i]!), to: null, flag: null, open: null, refusal: null };
-		if (way.type === "ROOM") Object.assign(e, { to: roomId(way), open: true });
-		else if (way.type === "CEXIT") {
-			const atom = slot(way, 0);
-			const v = mdl.valueOf(atom);
-			Object.assign(e, { to: roomId(slot(way, 1)), flag: mdl.atomName(atom.word), open: !!v && v.type !== "FALSE", refusal: text(slot(way, 2)) || null });
-		} else if (way.type === "DOOR") {
-			const a = slot(way, 1);
-			e.to = roomId(same(a, here) ? slot(way, 2) : a);
-			e.open = hasBit(slot(slot(way, 0), THING.flags).word, bit("OPENBIT"));
-			e.refusal = text(slot(way, 3)) || null;
-		} else Object.assign(e, { open: false, refusal: text(way) || null });
-		exits.push(e);
-	}
+	const exits = waysOut(mdl, here);
 
 	const villains = all.things
 		.filter((t) => hasBit(slot(t, THING.flags).word, bit("VILLAIN")) && prop(t, "OSTRENGTH"))
@@ -141,7 +129,15 @@ export function zorkState(mdl: Mdl): ZorkState | null {
 		guards.push({ flag: g.flag, villain: v.name, flagClear, villainClear, agree: flagClear === villainClear });
 	}
 
+	const flags: Record<string, boolean> = {}, doors: Record<string, boolean> = {};
+	for (const e of all.rooms.flatMap((r) => waysOut(mdl, r))) {
+		if (e.flag) flags[e.flag] = !!e.open;
+		else if (e.door) doors[e.door] = !!e.open;
+	}
+
 	return {
+		flags,
+		doors,
 		here: { id: roomId(here), name: roomName(here) ?? "", objects: names(slot(here, ROOM.objects)), exits },
 		moves: fix("MOVES"),
 		deaths: fix("DEATHS"),
@@ -172,7 +168,9 @@ export function zorkState(mdl: Mdl): ZorkState | null {
 			.map((t) => {
 				const can = slot(t, THING.inside);
 				return {
+					id: word(mdl.items(slot(t, THING.names))?.[0] ?? t),
 					name: thingName(t),
+					roomId: roomId(slot(t, THING.room)),
 					words: (mdl.items(slot(t, THING.names)) ?? []).map(word),
 					room: roomName(slot(t, THING.room)),
 					inside: can.type === thing ? thingName(can) || null : null,
@@ -182,6 +180,46 @@ export function zorkState(mdl: Mdl): ZorkState | null {
 			.filter((t) => t.name)
 			.sort((a, b) => (a.name < b.name ? -1 : 1)),
 	};
+}
+
+/** The ways out of a room, each with what it asks and whether it lets you by now. */
+function waysOut(mdl: Mdl, room: MdlValue): ZorkExit[] {
+	const slot = (v: MdlValue, i: number) => mdl.value(right(v.word) + 2 * i);
+	const text = (v: MdlValue) => (mdl.string(v) ?? "").replace(/\s+/g, " ").trim();
+	const roomId = (v: MdlValue) => (v.type === "ROOM" ? wordOf(slot(v, ROOM.id).word) : "");
+	const exits: ZorkExit[] = [];
+	const ways = mdl.items(slot(room, ROOM.exits)) ?? [];
+	for (let i = 0; i + 1 < ways.length; i += 2) {
+		const way = ways[i + 1]!;
+		// A list can run onto a page that is not in core.
+		if (!way.word) break;
+		const e: ZorkExit = { direction: wordOf(ways[i]!.word), to: null, flag: null, door: null, open: null, refusal: null };
+		if (way.type === "ROOM") Object.assign(e, { to: roomId(way), open: true });
+		else if (way.type === "CEXIT") {
+			const atom = slot(way, 0);
+			const v = mdl.valueOf(atom);
+			Object.assign(e, { to: roomId(slot(way, 1)), flag: mdl.atomName(atom.word), open: !!v && v.type !== "FALSE", refusal: text(slot(way, 2)) || null });
+		} else if (way.type === "DOOR") {
+			const a = slot(way, 1);
+			e.to = roomId(right(a.word) === right(room.word) ? slot(way, 2) : a);
+			e.door = wordOf(mdl.items(slot(slot(way, 0), THING.names))?.[0]?.word ?? 0) || null;
+			e.open = hasBit(slot(slot(way, 0), THING.flags).word, mdl.global("OPENBIT")?.word ?? 0);
+			e.refusal = text(slot(way, 3)) || null;
+		} else Object.assign(e, { open: false, refusal: text(way) || null });
+		exits.push(e);
+	}
+	return exits;
+}
+
+/** Every room in core with its exits, to compare with the source's (scripts/zork-rooms.mjs); `away` when some of them are not. */
+export function zorkRooms(mdl: Mdl): { id: string; away: boolean; exits: { way: string; to: string | undefined; flag: string | undefined }[] }[] {
+	return references(mdl, "OBJECT")
+		.rooms.map((r) => {
+			const list = mdl.value(right(r.word) + 2 * ROOM.exits);
+			const exits = waysOut(mdl, r).map((e) => ({ way: e.direction, to: e.to ?? undefined, flag: e.flag ?? undefined }));
+			return { id: wordOf(mdl.value(right(r.word)).word), away: exits.length * 2 !== (0o1000000 - left(list.word)) / 2, exits };
+		})
+		.filter((r) => r.id);
 }
 
 /** Up to five characters in one word: room IDs, and the words the parser knows. */

@@ -1045,6 +1045,8 @@ with a point is always decimal, and does. `(setq base 'roman)` prints twenty as 
 `zorkState` (`src/ka10/zork.ts`) knows the order of the slots in `LCF; DEFS`. The Zork Dashboard node
 shows the room and its exits, who is where with what, and every thing in the game that is in core.
 The thief on his rounds is in no room; his demon's record, `ROBBER-DEMON`, says where he is.
+**Zork's map** is a node beside it: the rooms from the source, drawn as you find them, with doors and
+flags as they are in memory ([ZORK-MAP.md](ZORK-MAP.md)).
 
 The troll and `TROLL-FLAG` are shown side by side. Three exits from the Troll Room ask the flag, not
 the troll. Only his death or being knocked out sets it (`LCF; ACT1`, `TROLL`), so if he goes any

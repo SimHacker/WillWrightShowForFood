@@ -1,0 +1,72 @@
+# What people add to Zork's map, by the game's own names. The rooms, exits and things are in
+# src/zork/dungeon.ts, out of the source; nothing here repeats them. packages/cabinet/ZORK-MAP.md
+#
+# places   where a room is drawn, [column, row], when the worked-out place (src/zork/layout.ts) is
+#          wrong. Half steps are fine. The map's "Copy the moves" button writes these lines.
+# regions  a name to show, and a colour, for each heading in the source.
+# flags    what it means when each flag is true, from the routine that sets it.
+# notes    shown with a room once it has been visited, so a note can say what is in the room, and
+#          should not give away what is somewhere else.
+
+places:
+  # The White House with its insides between its sides, as you would walk round it.
+  WHOUS: [3, 20]
+  NHOUS: [4.5, 18]
+  EHOUS: [6, 20]
+  SHOUS: [4.5, 21.2]
+  LROOM: [4, 20]
+  KITCH: [5, 20]
+  ATTIC: [5, 19]
+  FORE1: [3, 22.4]
+  FORE2: [4.5, 22.4]
+  FORE3: [7.2, 18]
+  TREE: [7.2, 17]
+  CLEAR: [7.2, 20]
+  FORE5: [7.2, 21.4]
+  FORE4: [7.2, 22.6]
+  CLTOP: [8.4, 22.6]
+
+regions:
+  HOUSE AND VICINITY: { name: The house, colour: "#d8c48a" }
+  FOREST: { name: Forest, colour: "#7fb069" }
+  CELLAR AND VICINITY: { name: Cellar, colour: "#b08968" }
+  MAZE: { name: Maze, colour: "#9a8fbf" }
+  CYCLOPS AND HIDEAWAY: { name: Cyclops, colour: "#c97b84" }
+  RESERVOIR AREA: { name: Reservoir, colour: "#5fa8d3" }
+  ECHO ROOM: { name: Mirrors and echoes, colour: "#8fc1b5" }
+  COAL MINE AREA: { name: Mine entrance, colour: "#8d99ae" }
+  COAL MINE: { name: Coal mine, colour: "#6c757d" }
+  DOME/TORCH AREA: { name: Round room and dome, colour: "#e09f3e" }
+  "FLOOD CONTROL DAM #3": { name: "Flood Control Dam #3", colour: "#48a9a6" }
+  RIVER AREA: { name: Frigid River, colour: "#4a90d9" }
+  VOLCANO AREA: { name: Volcano, colour: "#d1495b" }
+  ALICE IN WONDERLAND: { name: Tea party, colour: "#e07ab0" }
+  BANK OF ZORK: { name: Bank of Zork, colour: "#c9b037" }
+  CHINESE PUZZLE ROOMS: { name: Royal puzzle, colour: "#c1666b" }
+  PALANTIR ROOMS: { name: Slide and palantir, colour: "#a06cd5" }
+  END GAME: { name: End game, colour: "#adb5bd" }
+
+flags:
+  TROLL-FLAG: the troll is dead or out cold
+  MAGIC-FLAG: the cyclops has fled through the wall
+  CYCLOPS-FLAG: the cyclops is asleep, or gone
+  LIGHT-LOAD: you carry the lamp and at most one other thing
+  EMPTY-HANDED: you carry nothing
+  EGYPT-FLAG: you are not carrying the coffin
+  LOW-TIDE: the reservoir has been let out
+  DOME-FLAG: a rope hangs from the railing
+  GLACIER-FLAG: the glacier has melted
+  CAROUSEL-FLIP: the round room has stopped turning
+  LLD-FLAG: the spirits are gone
+  RIDDLE-FLAG: the riddle is answered
+  DEFLATE: you are not carrying the boat inflated
+  RAINBOW: the rainbow is solid
+  GNOME-DOOR: the volcano gnome has been paid
+  CPOUT: the gold card has been put in the slot
+  MIRROR-OPEN: the mirror's panel is open
+
+notes:
+  MTROL: The exits ask TROLL-FLAG, not the troll. The Dashboard shows the two side by side.
+  MAZE1: All the rooms here say the same thing. Drop something in each to tell them apart.
+  CAROU: While it turns, whichever way you go comes out somewhere at random.
+  FORE1: North and west lead back to this same forest.

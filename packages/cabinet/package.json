@@ -15,6 +15,7 @@
 		"./korz/inspect": "./dist/korz/inspect.js",
 		"./korz/dump": "./dist/korz/dump.js",
 		"./ka10": "./dist/ka10/index.js",
+		"./zork": "./dist/zork/index.js",
 		"./sparc": "./dist/sparc/index.js",
 		"./dance": "./dist/dance.js",
 		"./forth-dict": "./dist/forth-dict.js",
@@ -29,7 +30,7 @@
 	"scripts": {
 		"build": "tsc -p tsconfig.json && node scripts/build-svelte.mjs",
 		"bench:korz": "npm run build && node scripts/korz-bench.mjs",
-		"test": "tsc -p tsconfig.json && node scripts/build-svelte.mjs && node --test dist/*.test.js dist/apple2/*.test.js dist/c64/*.test.js dist/m6502/*.test.js dist/microm8/*.test.js dist/korz/*.test.js dist/korz/apple2/*.test.js dist/save/*.test.js dist/ka10/*.test.js dist/lisp/*.test.js dist/angel/*.test.js dist/sparc/*.test.js dist/net/*.test.js dist/titan/*.test.js dist/lines/*.test.js dist/stream/*.test.js dist/link/*.test.js dist/input/*.test.js"
+		"test": "tsc -p tsconfig.json && node scripts/build-svelte.mjs && node --test dist/*.test.js dist/apple2/*.test.js dist/c64/*.test.js dist/m6502/*.test.js dist/microm8/*.test.js dist/korz/*.test.js dist/korz/apple2/*.test.js dist/save/*.test.js dist/ka10/*.test.js dist/zork/*.test.js dist/lisp/*.test.js dist/angel/*.test.js dist/sparc/*.test.js dist/net/*.test.js dist/titan/*.test.js dist/lines/*.test.js dist/stream/*.test.js dist/link/*.test.js dist/input/*.test.js"
 	},
 	"dependencies": {
 		"@micropolis/city": "link:../../../MicropolisCore/packages/city",

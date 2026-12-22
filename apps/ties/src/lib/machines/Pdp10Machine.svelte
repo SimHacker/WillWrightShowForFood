@@ -47,6 +47,7 @@
 	import LispsPanel from '../LispsPanel.svelte';
 	import LispDuel from '../LispDuel.svelte';
 	import ZorkDashboard from '../ZorkDashboard.svelte';
+	import ZorkMap from '../ZorkMap.svelte';
 	import ZorkStart from '../ZorkStart.svelte';
 	import CastVoices from '../CastVoices.svelte';
 	import { Cast } from '../cast.svelte.js';
@@ -274,7 +275,7 @@
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork-map', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 
 	/**
@@ -288,6 +289,7 @@
 	const shelfPlaces = $derived([
 		{ id: 'pdp10-programs', title: system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type', hint: 'Programs to run, and what to type to them', group: 'program' },
 		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
+		...(mine === 'zork' ? [{ id: 'pdp10-zork-map', title: "Zork's map", hint: "The dungeon, drawn as you find it, from the game's source and its memory", group: 'program' }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork', title: 'Zork Dashboard', hint: "Where everyone is and what they carry, read out of Zork's memory. It gives the game away", group: 'program' }] : []),
 		...(mine === 'lisp' ? [{ id: 'pdp10-duel', title: 'Lisp duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: 'program' }] : []),
 		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
@@ -314,7 +316,7 @@
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
 
-	const PREF_KEYS = [/^shelf:pdp10/, /^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^easter-eggs$/];
+	const PREF_KEYS = [/^shelf:pdp10/, /^toolbar-pdp10$/, /^pdp10-/, /^outline:pdp10-/, /^dance-pdp10$/, /^cast-/, /^zork-map$/, /^easter-eggs$/];
 	const packNames = $derived(system === 'tops10' ? TOPS10_PACKS : ['rp03.2', 'rp03.3', 'rp03.0', 'rp03.1']);
 
 	/** The glass or display screen, when the console is one. @type {HTMLElement | undefined} */
@@ -1300,6 +1302,7 @@
 			{:else if key === 'pdp10-run'}{@render runNode()}
 			{:else if key === 'pdp10-mem'}{@render memNode()}
 			{:else if key === 'pdp10-jobs'}{@render jobsNode()}
+			{:else if key === 'pdp10-zork-map'}<ZorkMap move={moveNode} />
 			{:else if key === 'pdp10-zork'}<ZorkDashboard move={moveNode} />
 			{:else if key === 'pdp10-lisps'}<LispsPanel move={moveNode} />
 			{:else if key === 'pdp10-duel'}<LispDuel move={moveNode} />
