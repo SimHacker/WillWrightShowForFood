@@ -1351,8 +1351,11 @@
 	/* MUD's arrival card lies over the console. */
 	.console {
 		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.screens {
+		grid-area: 1 / 1;
 		display: flex;
 		gap: 0.4rem;
 	}

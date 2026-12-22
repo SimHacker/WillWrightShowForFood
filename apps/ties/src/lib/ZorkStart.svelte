@@ -48,9 +48,9 @@
 <style>
 	.start {
 		--cast-accent: #f5c66a;
-		position: absolute;
-		/* Over the console, short of its height grip. */
-		inset: 0 0 0.75rem;
+		/* In the console's own grid cell, over all of it, keys and all; the console grows to fit. */
+		position: relative;
+		grid-area: 1 / 1;
 		z-index: 2;
 		box-sizing: border-box;
 		overflow: auto;
