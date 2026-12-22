@@ -834,7 +834,8 @@
 	/**
 	 * Stacked, scroll the page so the pointer, at height `y` of screen `slot`, is in view: all of the
 	 * screen if it fits in the window, else the part around the pointer. `whole` brings all of it in
-	 * though the pointer's part shows already, as on arriving at a screen.
+	 * though the pointer's part shows already, as on arriving at a screen. Every call moves one goal,
+	 * which the page glides to, so a new one bends the glide and never cuts it off.
 	 * @param {number} slot @param {number} y @param {boolean} [whole]
 	 */
 	function follow(slot, y, whole = false) {
@@ -842,17 +843,39 @@
 		if (!box?.height || views[slot].doc !== document) return;
 		const margin = 12;
 		const high = innerHeight;
-		const at = box.top + (y / 900) * box.height;
+		const from = glide ? glide.to : scrollY;
+		// Where the screen will be when the page is there.
+		const top = box.top + scrollY - from;
+		const bottom = top + box.height;
+		const at = top + (y / 900) * box.height;
 		const near = Math.min(80, high / 4);
 		let by = 0;
-		if (whole && (box.top < 0 || box.bottom > high)) by = box.height + margin * 2 <= high ? (box.top < 0 ? box.top - margin : box.bottom - high + margin) : Math.max(box.top - margin, Math.min(box.bottom - high + margin, at - high / 2));
-		else if (at < near) by = Math.max(at - near, box.top - margin);
-		else if (at > high - near) by = Math.min(at - high + near, box.bottom - high + margin);
-		if (Math.abs(by) >= 1) scrollBy({ top: by, behavior: whole && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
-		if (whole) followRest = performance.now() + 500;
+		if (whole && (top < 0 || bottom > high)) by = box.height + margin * 2 <= high ? (top < 0 ? top - margin : bottom - high + margin) : Math.max(top - margin, Math.min(bottom - high + margin, at - high / 2));
+		else if (at < near) by = Math.min(0, Math.max(at - near, top - margin));
+		else if (at > high - near) by = Math.max(0, Math.min(at - high + near, bottom - high + margin));
+		if (Math.abs(by) < 1) return;
+		const to = Math.max(0, Math.min(document.documentElement.scrollHeight - high, from + by));
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo({ top: to, behavior: 'instant' });
+		if (glide) glide.to = to;
+		else {
+			glide = { to, y: scrollY, at: performance.now() };
+			requestAnimationFrame(gliding);
+		}
 	}
-	/** Until when the scroll to a screen is running, which following the pointer would cut short. */
-	let followRest = 0;
+	/** The page on its way to where `follow` wants it: `y` is where it is, to a fraction of a pixel. @type {{ to: number, y: number, at: number } | null} */
+	let glide = null;
+	function gliding() {
+		if (!glide) return;
+		// Scrolled by hand, or by something else: theirs.
+		if (Math.abs(scrollY - glide.y) > 3) return void (glide = null);
+		const now = performance.now();
+		glide.y += (glide.to - glide.y) * (1 - Math.exp(-(now - glide.at) / 90));
+		glide.at = now;
+		const done = Math.abs(glide.to - glide.y) < 0.6;
+		scrollTo({ top: done ? glide.to : glide.y, behavior: 'instant' });
+		if (done) glide = null;
+		else requestAnimationFrame(gliding);
+	}
 	/** The screens in the row, left to right: one at a time, every screen not in a window of its own (only the current one is drawn); else those placed above the toolbar. */
 	const rowSlots = $derived(one ? arrange.filter((slot) => !wins[slot]) : cards.map((_, slot) => slot).filter((slot) => where[slot] === 'stage' && !wins[slot]));
 	/**
@@ -883,8 +906,18 @@
 	 * @type {{ slot: number, x: number, y: number, dx: number, dy: number, lost: boolean } | null}
 	 */
 	let sunCursor = null;
-	/** The screen just crossed to: sightings of the cursor on any other are ignored until then. @type {{ slot: number, until: number } | null} */
+	/** The screen just crossed to: until the cursor is seen there, or then, sightings on any other are old news. A busy Sun can take seconds. @type {{ slot: number, until: number } | null} */
 	let crossing = null;
+	/**
+	 * The edge just come in over, and how hard the pointer has pushed back at it. Going straight back
+	 * takes BACK_OVER pixels of push, until the pointer has gone CLEAR_OF from the edge, so a wobble
+	 * there doesn't swing the page to and fro. @type {{ slot: number, to: number, x: number, push: number } | null}
+	 */
+	let cameOver = null;
+	const BACK_OVER = 90;
+	const CLEAR_OF = 40;
+	/** Sightings in a row on a screen the pointer isn't on, since `at`: one alone is a mistake. @type {{ slot: number, at: number } | null} */
+	let stray = null;
 	/** When the pointer came to rest against the edge it is at, or 0 away from the edges. */
 	let edgeSince = 0;
 	/** How long the Sun's cursor has to draw itself at the edge before a push there counts, in ms. */
@@ -1021,6 +1054,11 @@
 				tracking = true;
 				// Just after crossing, a last sighting from the screen left behind is old news.
 				if (crossing && msg.slot !== crossing.slot && performance.now() < crossing.until) return;
+				if (rowLocked() && rowAt && mouseOn(rowAt.slot) && msg.slot !== rowAt.slot) {
+					if (stray?.slot !== msg.slot) stray = { slot: msg.slot, at: performance.now() };
+					if (performance.now() - stray.at < 200) return;
+				}
+				stray = null;
 				crossing = null;
 				// The Sun's pointer crossed to another of its screens: show that one.
 				if (one && sunCursor && msg.slot !== sunCursor.slot && msg.slot !== shownSlot) showScreen(msg.slot);
@@ -1374,7 +1412,8 @@
 			}
 		}
 		rowAt = { slot, x: cx, y: cy };
-		if (stacked && dy && performance.now() > followRest) follow(slot, cy);
+		if (stacked && dy) follow(slot, cy);
+		if (cameOver && (cameOver.slot !== slot || Math.abs(cx - cameOver.x) > CLEAR_OF)) cameOver = null;
 		// A push counts only once the pointer is against an edge, its last pixel, and moving out past
 		// it; moving back in takes the push back, and leaving the edge ends it.
 		const now = performance.now();
@@ -1393,6 +1432,7 @@
 		if (at && (at.edge === 'left' || at.edge === 'right') && at.to === null) at = null; // no screen that way: the edge just stops it
 		if (at && at.to !== null && !one) {
 			// Side by side or stacked, the next screen is there already: go straight on.
+			if (cameOver?.slot === slot && cameOver.to === at.to && (cameOver.push += at.out) < BACK_OVER) return;
 			crossTo(at.to, at.edge === 'right' ? 0 : 1151, cy);
 			return;
 		}
@@ -1441,8 +1481,10 @@
 			if (rowAt && mouseOn(rowAt.slot)) send({ ...to, from: { x: leftOf(rowAt.slot) + Math.round(rowAt.x), y: Math.round(rowAt.y) } });
 			else send({ ...to, over: x > 576 ? 60 : -60 });
 			sunCursor = null;
-			crossing = { slot: next, until: performance.now() + 1000 };
+			crossing = { slot: next, until: performance.now() + 5000 };
 		}
+		cameOver = rowAt ? { slot: next, to: rowAt.slot, x, push: 0 } : null;
+		stray = null;
 		clearTimeout(pushTimer);
 		push = null;
 		edgeSince = 0;
