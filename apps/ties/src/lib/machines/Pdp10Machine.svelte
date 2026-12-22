@@ -292,7 +292,7 @@
 		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork-map', title: "Zork's map", hint: "The dungeon, drawn as you find it, from the game's source and its memory", group: 'program' }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork', title: 'Zork Dashboard', hint: "Where everyone is and what they carry, read out of Zork's memory. It gives the game away", group: 'program' }] : []),
-		...(mine === 'lisp' ? [{ id: 'pdp10-duel', title: 'Lisp duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: 'program' }] : []),
+		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-duel', title: 'Lisp duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: mine === 'lisp' ? 'program' : 'inside' }] : []),
 		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 		{ id: 'pdp10-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
@@ -914,7 +914,6 @@
 		move={moveNode}
 		title={system === 'tops10' ? 'TOPS-10 Programs: what to type' : 'ITS Commands and Programs: what to type'}
 		hint="{SYSTEM_NAMES[system]}'s programs and lines to type into them; a button types its line on the console"
-		summary={PROGRAMS.find((p) => p.id === mine)?.title}
 		opened={!tape}
 		bind:open={programsOpen}
 	>
@@ -1289,7 +1288,7 @@
 	<div class="outline" aria-label="The PDP-10's outline">
 		{#if shelf.has('pdp10-dance') && !shelf.out('pdp10-dance')}{@render danceNode(true)}{/if}
 		{#if shelf.has('pdp10-about') && !shelf.out('pdp10-about')}{@render aboutNode(true)}{/if}
-		{#each order.filter((k) => shelf.out(k)) as key (key)}
+		{#each order.filter((k) => shelf.has(k) && shelf.out(k)) as key (key)}
 			{#if key === 'pdp10-viewer'}<WebPanel id="pdp10-viewer" move={moveNode} />
 			{:else if key === 'pdp10-programs'}{@render programsNode()}
 			{:else if key === 'pdp10-game'}{@render gameNode()}

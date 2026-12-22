@@ -360,11 +360,6 @@
 				onclick={popOut}>⧉</button
 			>
 		{/if}
-		{#if ondismiss}
-			<button type="button" class="pin away" aria-label={`Dismiss ${title}`} title={`Dismiss ${title}`} onclick={ondismiss}>✕</button>
-		{:else if canPutAway}
-			<button type="button" class="pin away" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (🥧, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
-		{/if}
 		{#if actions}<span class="actions">{@render actions()}</span>{/if}
 		{#if typeof summary === 'string'}
 			{#if summary}<span class="summary" title={summary}>{summary}</span>{/if}
@@ -372,6 +367,11 @@
 			<span class="summary">{@render summary()}</span>
 		{/if}
 		{#if end}<span class="end">{@render end()}</span>{/if}
+		{#if ondismiss}
+			<button type="button" class="pin dismiss" aria-label={`Dismiss ${title}`} title={`Dismiss ${title}`} onclick={ondismiss}>✕</button>
+		{:else if canPutAway}
+			<button type="button" class="pin dismiss" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (🥧, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
+		{/if}
 	</div>
 	{#if outside}
 		<p class="away">
@@ -473,14 +473,16 @@
 	}
 	.heading {
 		display: inline-flex;
-		flex: none;
+		flex: 0 1 auto;
+		min-width: 0;
 		margin: 0;
 	}
 	.twisty {
 		display: inline-flex;
 		align-items: baseline;
 		gap: 0.3rem;
-		flex: none;
+		flex: 0 1 auto;
+		min-width: 0;
 		padding: 0.1rem 0.2rem 0.1rem 0;
 		border: none;
 		background: none;
@@ -507,6 +509,16 @@
 		line-height: 1;
 		opacity: 0.4;
 		cursor: pointer;
+	}
+	/* Always the last thing in the row, at its right end, so no status text reads as its label. */
+	.dismiss {
+		margin-left: auto;
+		min-width: 1.75rem;
+		min-height: 1.75rem;
+		font-size: 0.85rem;
+	}
+	.end + .dismiss {
+		margin-left: 0;
 	}
 	.pin:hover,
 	.pin:focus-visible {

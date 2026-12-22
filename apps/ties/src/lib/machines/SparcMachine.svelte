@@ -2139,7 +2139,7 @@
 			{:else}
 				{@const guide = guides.find((g) => g.id === key)}
 				{#if guide}
-					<Outline id={guide.id} move={moveNode} detach title={guide.title} hint={guide.hint} summary={guide.at === entry.guide ? 'this page' : ''} opened={guide.at === entry.guide}>
+					<Outline id={guide.id} move={moveNode} detach title={guide.title} hint={guide.hint} opened={guide.at === entry.guide}>
 						<GuideDoc at={guide.at} run={simcityPage ? runInGuide : undefined} />
 					</Outline>
 				{/if}
