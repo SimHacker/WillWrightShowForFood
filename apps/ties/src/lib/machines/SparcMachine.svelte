@@ -58,6 +58,7 @@
 	import { Shelf } from '../shelf.svelte.js';
 	import { stackFor, mapperFor, deviceLayers, myDevices, setMyDevices } from '../input-stack.js';
 	import GuideDoc from '../GuideDoc.svelte';
+	import { guidePage } from '../repo-docs.js';
 	import { toolbar } from '../toolbar.svelte.js';
 	import { playerName, roomName, startUplink } from '../room-uplink.js';
 	import NetworkPanel from '../NetworkPanel.svelte';
@@ -694,7 +695,7 @@
 	const shelfPlaces = $derived([
 		// This page's own guide starts out; with none (FrameMaker, Virtuoso, the browsers), the
 		// guide to the Machine Room itself does, so a new visitor's outline is never empty.
-		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide || (!guides.some((o) => o.at === entry.guide) && g.id === 'sparc-guide-room') })),
+		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide || (!!entry.guide && g.beside === entry.guide) || (!guides.some((o) => o.at === entry.guide) && g.id === 'sparc-guide-room') })),
 		...(simcityPage ? [{ id: 'sparc-simcity', title: "SimCity's console", hint: "SimCity's Tcl, on the connection it dials to Titan", group: 'program' }] : []),
 		{ id: 'sparc-keys', title: 'The Sun keyboard', hint: 'The keys a host keyboard lacks, and the whole keyboard', group: 'input' },
 		{ id: 'sparc-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'input' },
@@ -2263,7 +2264,7 @@
 			{:else}
 				{@const guide = guides.find((g) => g.id === key)}
 				{#if guide}
-					<Outline id={guide.id} move={moveNode} detach title={guide.title} hint={guide.hint} opened={guide.at === entry.guide}>
+					<Outline id={guide.id} move={moveNode} href={guidePage(guide.at)} title={guide.title} hint={guide.hint} opened={guide.at === entry.guide}>
 						<GuideDoc at={guide.at} run={simcityPage ? runInGuide : undefined} />
 					</Outline>
 				{/if}

@@ -21,7 +21,8 @@
 	 * the panel this node's content is offered to the toolbar as: its row gets the 📌 (or ⏏️).
 	 * `detach` gives the row a ⧉ that moves the content into a tab of its own (node-window.js)
 	 * and back; the row stays as its proxy. Only content that uses its own document, not the
-	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own").
+	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own"). `href` is for
+	 * content with a page of its own, a guide: the ⧉ is then a plain link to it, in a new tab.
 	 *
 	 * Everything the row's buttons and keys do is also on the row's pie, its view menu (WEBTOP.md,
 	 * "The row's pie"), as PSIBER's frames had: opened by pressing the row's handle, the `icon` at
@@ -42,8 +43,8 @@
 	 * `ondismiss`: this node was opened for the moment (a property sheet); its ✕, and left on its
 	 * pie, take it away again.
 	 */
-	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, ondismiss?: () => void, children: Snippet }} */
-	let { icon = '🥧', menu, id, title: heading, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, ondismiss, children } = $props();
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, href?: string, ondismiss?: () => void, children: Snippet }} */
+	let { icon = '🥧', menu, id, title: heading, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, href = '', ondismiss, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
@@ -142,7 +143,7 @@
 		return pie({ count: 8, center: { radius: 14, target: true }, labels: { radius: 64 }, label: `${title}: ${open ? 'close' : 'open'}` }, [
 					move ? { label: 'Move up', about: `Move ${title} up the outline`, action: 'up' } : undefined,
 					pin ? { label: pinned ? 'Unpin' : 'Pin', about: pinned ? `Take ${title} out of the toolbar` : `Put ${title} in the toolbar`, action: 'pin' } : undefined,
-					detach ? { label: away ? 'Show tab' : 'New tab', about: `${title} live in a browser tab of its own`, action: 'tab' } : undefined,
+					detach ? { label: away ? 'Show tab' : 'New tab', about: `${title} live in a browser tab of its own`, action: 'tab' } : href ? { label: 'New tab', about: `${title}, a page of its own`, action: 'tab' } : undefined,
 					published.length ? { label: 'Options', about: `What ${title} shows and offers`, submenu: framePie(published, title, '') } : undefined,
 					move ? { label: 'Move down', about: `Move ${title} down the outline`, action: 'down' } : undefined,
 					{ label: 'Go to', about: 'Any other part of this page', submenu: placesMenu(shelf) },
@@ -206,6 +207,7 @@
 
 	/** Into a tab of its own, or to it if it is there. */
 	function popOut() {
+		if (href) return void window.open(href, '_blank', 'noopener');
 		if (away) {
 			away.focus();
 			return;
@@ -354,7 +356,9 @@
 				onclick={() => pin.bar.toggle(pin.id)}>{pinned ? '⏏️' : '📌'}</button
 			>
 		{/if}
-		{#if detach}
+		{#if href}
+			<a class="pin page" {href} target="_blank" rel="noopener" aria-label={`Open ${title} in a new tab`} title={`${title} in a new tab`}>⧉</a>
+		{:else if detach}
 			<button
 				type="button"
 				class={['pin', 'detach', { outside }]}
@@ -526,6 +530,10 @@
 	/* Clear of the other buttons, however narrow the row. */
 	.head > :global(:has(+ .dismiss)) {
 		margin-right: 1.5rem;
+	}
+	a.pin {
+		color: inherit;
+		text-decoration: none;
 	}
 	.pin:hover,
 	.pin:focus-visible {

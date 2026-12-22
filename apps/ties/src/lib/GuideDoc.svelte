@@ -3,16 +3,20 @@
 	 * A guide: a markdown file in the repo, rendered; a link to it while it loads or if it can't.
 	 * With `run`, a fenced block in a language the page runs (```simcity) gets a Run button and
 	 * its answer, and each `${name=default}` in it is a field to change before running: how much
-	 * money, which scenario.
+	 * money, which scenario. Without `run`, those show their defaults. `html` is the guide already
+	 * rendered, for a page that is made ahead of time.
 	 */
 	import { loadRepoDoc, githubUrl } from './repo-docs.js';
 
-	/** @type {{ at: string, run?: (lang: string, code: string) => Promise<string> }} */
-	let { at, run } = $props();
+	/** @type {{ at: string, html?: string, run?: (lang: string, code: string) => Promise<string> }} */
+	let { at, html: ready, run } = $props();
 
 	/** Runnable blocks in the rendered guide, made with the DOM since the guide is HTML. @param {HTMLElement} node */
 	function runnable(node) {
-		if (!run) return;
+		if (!run) {
+			for (const code of node.querySelectorAll('pre > code.language-simcity')) code.textContent = (code.textContent ?? '').replace(/\$\{\w+=([^}]*)\}/g, '$1');
+			return;
+		}
 		const go = run;
 		for (const code of node.querySelectorAll('pre > code[class^="language-"]')) {
 			const lang = code.className.replace(/^language-/, '');
@@ -58,17 +62,25 @@
 	}
 </script>
 
+{#snippet doc(/** @type {string} */ html)}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	<div class="doc" {@attach runnable}>{@html html}</div>
+{/snippet}
+
 {#key at}
+	{#if ready}
+		{@render doc(ready)}
+	{:else}
 	{#await loadRepoDoc(at)}
 		<p class="wait">Loading the guide…</p>
 	{:then html}
 		{#if html}
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-			<div class="doc" {@attach runnable}>{@html html}</div>
+			{@render doc(html)}
 		{:else}
 			<p class="wait"><a href={githubUrl(at)} target="_blank" rel="noopener">{at}</a></p>
 		{/if}
 	{/await}
+	{/if}
 {/key}
 
 <style>

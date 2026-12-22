@@ -5,6 +5,7 @@
 	import { onMount, setContext } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
+	import { guidePage } from '$lib/repo-docs.js';
 	import MachineToolbar from '$lib/MachineToolbar.svelte';
 	import Outline from '$lib/Outline.svelte';
 	import { OutlineOrder } from '$lib/outline-order.svelte.js';
@@ -322,7 +323,7 @@
 	<PlacesPie {compact} {shelf} />
 {/snippet}
 {#snippet guideNode()}
-	<Outline id="sketchpad-guide" opened move={outline.move} detach title="Guide: Sketchpad" hint="What Sketchpad was, who made it and this one, and a first drawing to follow">
+	<Outline id="sketchpad-guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/sketchpad.md')} title="Guide: Sketchpad" hint="What Sketchpad was, who made it and this one, and a first drawing to follow">
 		<GuideDoc at="packages/cabinet/guides/sketchpad.md" />
 	</Outline>
 {/snippet}
@@ -346,7 +347,7 @@
 	</Outline>
 {/snippet}
 {#snippet roomGuideNode()}
-	<Outline id="sketchpad-guide-room" move={outline.move} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+	<Outline id="sketchpad-guide-room" move={outline.move} href={guidePage('packages/cabinet/guides/machine-room.md')} title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
 	</Outline>
 {/snippet}

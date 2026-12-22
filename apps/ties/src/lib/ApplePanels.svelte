@@ -18,6 +18,7 @@
 	import AppleMemory from './AppleMemory.svelte';
 	import DancePanel from './DancePanel.svelte';
 	import GuideDoc from './GuideDoc.svelte';
+	import { guidePage } from './repo-docs.js';
 	import PlacesPie from './PlacesPie.svelte';
 	import ShelfNote from './ShelfNote.svelte';
 	import { Shelf } from './shelf.svelte.js';
@@ -352,7 +353,7 @@
 {/snippet}
 
 {#snippet roomGuideNode()}
-	<Outline id="apple-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+	<Outline id="apple-guide-room" move={moveNode} href={guidePage('packages/cabinet/guides/machine-room.md')} title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
 	</Outline>
 {/snippet}

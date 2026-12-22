@@ -29,6 +29,22 @@ const loaders = import.meta.glob(
 const PREFIX = '../../../../';
 const byPath = new Map(Object.entries(loaders).map(([k, v]) => [k.slice(PREFIX.length), v]));
 
+/** The docs with pages of their own on this site, /guide/<file name>/ (routes/guide): the machines' guides, and what sits beside them. */
+const guides = new Map(
+	[...byPath.keys()]
+		.filter((p) => /^(packages\/cabinet\/guides|characters\/don-hopkins\/code\/pizzatool)\/[^/]+\.md$/.test(p) && !p.endsWith('/README.md'))
+		.map((p) => [p.slice(p.lastIndexOf('/') + 1, -3), p])
+);
+export const guideNames = () => [...guides.keys()];
+/** The file a guide's page shows. @param {string} name */
+export const guidePath = (name) => guides.get(name);
+/** A guide's own page, or '' if it has none. @param {string} path */
+export function guidePage(path) {
+	const at = normalize(path);
+	const name = at.slice(at.lastIndexOf('/') + 1).replace(/\.md$/, '');
+	return guides.get(name) === at ? `/guide/${name}/` : '';
+}
+
 export function hasRepoDoc(path) {
 	return byPath.has(normalize(path));
 }
@@ -61,7 +77,8 @@ function joinPath(base, rel) {
 const md = new MarkdownIt({ html: false, linkify: true, typographer: false });
 
 // Relative links in a repo doc point at its neighbours on disk. On this site they would
-// resolve against the article URL, so send them to GitHub, where the neighbours are. Every
+// resolve against the article URL, so send them to GitHub, where the neighbours are, or to a
+// neighbour's own page here if it has one. Every
 // link but an anchor opens a new tab: a doc sits beside a running machine, never in its place.
 function rewrite(attr, kind) {
 	return (tokens, idx, options, env, self) => {
@@ -70,7 +87,7 @@ function rewrite(attr, kind) {
 		if (value && !/^([a-z]+:|#|\/\/)/i.test(value)) {
 			const [file, hash] = value.split('#');
 			const target = file ? joinPath(env.path, file) : normalize(env.path);
-			token.attrSet(attr, githubUrl(target, kind) + (hash ? `#${hash}` : ''));
+			token.attrSet(attr, ((attr === 'href' && guidePage(target)) || githubUrl(target, kind)) + (hash ? `#${hash}` : ''));
 		}
 		if (attr === 'href' && !(token.attrGet('href') ?? '#').startsWith('#')) {
 			token.attrSet('target', '_blank');
@@ -100,4 +117,10 @@ export async function loadRepoDoc(path) {
 	if (!loader) return null;
 	const raw = await loader();
 	return md.render(stripFrontmatter(raw), { path: key });
+}
+
+/** A repo doc's first heading, without its marks. @param {string} path */
+export async function repoDocTitle(path) {
+	const raw = await byPath.get(normalize(path))?.();
+	return /^#\s+(.+)$/m.exec(stripFrontmatter(raw ?? ''))?.[1].replace(/[`*_]/g, '').trim() ?? '';
 }

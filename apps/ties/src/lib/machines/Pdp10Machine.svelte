@@ -12,6 +12,7 @@
 	import PlacesPie from '../PlacesPie.svelte';
 	import ShelfNote from '../ShelfNote.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
+	import { guidePage } from '../repo-docs.js';
 	import { Shelf } from '../shelf.svelte.js';
 	import { stackFor } from '../input-stack.js';
 	import { webPanel } from '../web-panel.svelte.js';
@@ -1322,7 +1323,7 @@
 			{:else if key === 'pdp10-about'}{@render aboutNode()}
 			{:else if key === 'pdp10-pies'}<PieGuide machine="pdp10" move={moveNode} />
 			{:else if key === 'pdp10-guide-room'}
-				<Outline id="pdp10-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+				<Outline id="pdp10-guide-room" move={moveNode} href={guidePage('packages/cabinet/guides/machine-room.md')} title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 					<GuideDoc at="packages/cabinet/guides/machine-room.md" />
 				</Outline>{/if}
 		{/each}

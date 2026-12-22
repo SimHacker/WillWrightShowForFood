@@ -8,6 +8,7 @@
 	import PlacesPie from './PlacesPie.svelte';
 	import ShelfNote from './ShelfNote.svelte';
 	import GuideDoc from './GuideDoc.svelte';
+	import { guidePage } from './repo-docs.js';
 	import { Shelf } from './shelf.svelte.js';
 	import { stackFor } from './input-stack.js';
 	import { webPanel } from './web-panel.svelte.js';
@@ -4447,7 +4448,7 @@
 		{/each}
 		{#if !embedded}<ShelfNote shelf={placesShelf} />{/if}
 		{#snippet roomGuideNode()}
-			<Outline id="pdp7-guide-room" move={moveNode} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+			<Outline id="pdp7-guide-room" move={moveNode} href={guidePage('packages/cabinet/guides/machine-room.md')} title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
 				<GuideDoc at="packages/cabinet/guides/machine-room.md" />
 			</Outline>
 		{/snippet}
