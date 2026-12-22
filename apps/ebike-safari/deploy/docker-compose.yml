@@ -150,6 +150,10 @@ services:
       PORT: 3001
       ROOMS_ORIGINS: https://hyperties.org
       ROOMS_TRUST_PROXY: '1'
+    # Joins, leaves, and what pages say went right or wrong (apps/rooms/log.mjs), 15 MB of it at most.
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: '3' }
     networks:
       - internal
 

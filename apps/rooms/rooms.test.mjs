@@ -106,3 +106,51 @@ test('attach: other sites\' pages are refused, and connections from one address 
 	http.close();
 	http.closeAllConnections?.();
 });
+
+test('log: the story of a game in a few lines, with no room name, address or text of anyone', () => {
+	let t = Date.UTC(2026, 11, 22);
+	/** @type {string[]} */
+	const lines = [];
+	const rooms = createRooms({ now: () => t, log: (l) => lines.push(l), notesEach: 6 });
+	const got = [];
+	const a = rooms.connection((m) => got.push(m), '203.0.113.7');
+	a.message({ type: 'join', room: 'magere-brug-k3x9', host: true, page: 'simcity-x11-play', build: '17' });
+	const tag = got[0].tag;
+	assert.match(tag, /^[0-9a-f]{6}$/, 'the page is told the tag its lines carry');
+	const b = rooms.connection(() => {}, '198.51.100.1');
+	b.message({ type: 'join', room: 'magere-brug-k3x9', page: 'x\nroom forged' });
+	a.message({ type: 'note', what: 'game', on: true, machine: 'm1' });
+	a.message({ type: 'note', what: 'channel', state: 'open', player: 1, path: 'host/srflx', ms: 12.4 });
+	a.message({ type: 'note', what: 'asked', player: 1 });
+	a.message({ type: 'note', what: 'waiting', player: 1, after: 90, channel: 'open', packets: 40, name: 'Alice' });
+	a.message({ type: 'note', what: 'added', player: '1\nforged', after: 95 });
+	a.message({ type: 'note', what: 'constructor' });
+	for (let i = 0; i < 50; i++) a.message({ type: 'note', what: 'asked', player: 2 });
+	t += 61_000;
+	b.close();
+	assert.deepEqual(lines.map((l) => l.replace(/^\S+ /, '').replaceAll(tag, 'TAG')), [
+		'room TAG player0 joined, host, 1 here, page simcity-x11-play, build 17',
+		'room TAG player1 joined, 2 here',
+		'room TAG player0 game on, machine m1',
+		'room TAG player0 channel open, to player1, path host/srflx, ms 12',
+		'room TAG player0 asked, for player1',
+		'room TAG player0 waiting, for player1, after 90 s, channel open, packets 40',
+		'room TAG player0 added, after 95 s',
+		'room TAG player1 left, after 61 s, 1 here'
+	]);
+	assert.doesNotMatch(lines.join('\n'), /magere|203\.0|198\.51|Alice|forged/);
+});
+
+test('log: past so many lines in a minute they are only counted', async () => {
+	const { createLog } = await import('./log.mjs');
+	let t = 0;
+	/** @type {string[]} */
+	const lines = [];
+	const log = createLog({ write: (l) => lines.push(l), perMinute: 3, now: () => t });
+	for (let i = 0; i < 10; i++) log.line(`line ${i}`);
+	assert.equal(lines.length, 3);
+	t += 60_000;
+	log.line('next');
+	assert.match(lines[3], /7 lines not written/);
+	assert.match(lines[4], /next$/);
+});

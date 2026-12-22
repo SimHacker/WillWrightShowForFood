@@ -40,10 +40,16 @@ export function attachRooms(http, o = {}) {
 			return;
 		}
 		const origin = req.headers.origin;
-		if (o.origins && origin && !o.origins.includes(origin)) return refuse(socket, 403, 'Forbidden');
+		if (o.origins && origin && !o.origins.includes(origin)) {
+			rooms.log('refused a connection: from another site\'s page');
+			return refuse(socket, 403, 'Forbidden');
+		}
 		const address = addressOf(req, !!o.trustProxy);
 		const n = open.get(address) ?? 0;
-		if (n >= perAddress) return refuse(socket, 429, 'Too Many Requests');
+		if (n >= perAddress) {
+			rooms.log(`refused a connection: ${n} open from its address already`);
+			return refuse(socket, 429, 'Too Many Requests');
+		}
 		open.set(address, n + 1);
 		wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, address));
 	});

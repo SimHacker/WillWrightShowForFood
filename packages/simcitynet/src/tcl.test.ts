@@ -102,6 +102,8 @@ test("traffic shows the interface's channel both ways; a terminal plugged into t
 	term.write("sim Version\n");
 	assert.equal(traffic, "> u 1 add 1 2\n< u 1 3\n< u. 1 ok\n");
 	assert.equal(seen, "2.17\n% ");
+	sc.tell("join player1:0");
+	assert.match(traffic, /> join player1:0\n$/);
 });
 
 test("no answer: eval fails after its time, and close fails the rest", async () => {

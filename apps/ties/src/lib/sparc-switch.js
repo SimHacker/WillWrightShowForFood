@@ -40,6 +40,14 @@ const watchers = new Set();
 /** @type {ReturnType<typeof setInterval> | 0} */
 let viewTimer = 0;
 
+/**
+ * The machines whose game has called in, the longest there first. The first is the one that adds
+ * the room's players to its game: with two games in a fleet, both asking would put two on every
+ * player's screen. Which machine it is (m0, m1) doesn't matter, so other SPARCstations may be open.
+ * @type {Map<MessagePort, string>}
+ */
+const games = new Map();
+
 /** @typedef {{ packets: number, bytes: number }} Tally */
 const tally = () => ({ packets: 0, bytes: 0 });
 /** @param {Tally} t @param {Uint8Array} pkt */
@@ -97,7 +105,7 @@ function observe(pkt) {
 }
 
 function state() {
-	return { net: 'members', members: net.members(), player: net.player, players: net.players(), room, names: { ...names, [net.player]: myName } };
+	return { net: 'members', members: net.members(), player: net.player, players: net.players(), room, names: { ...names, [net.player]: myName }, game: [...games.values()][0] ?? '' };
 }
 
 function view() {
@@ -178,6 +186,14 @@ globalThis.onconnect = (e) => {
 			if (m) count(m.out, pkt);
 			observe(pkt);
 			net.route(pkt);
+		} else if (d.net === 'game') {
+			if (!address || !!d.on === games.has(port)) return;
+			if (d.on) games.set(port, address.join('.'));
+			else games.delete(port);
+			broadcast();
+		} else if (d.net === 'note') {
+			// For the room server's log, which only the uplink's page can reach.
+			uplink?.postMessage(d);
 		} else if (d.net === 'adapter') {
 			const m = machines.get(port);
 			if (m) m.adapter = d.counts;
@@ -207,6 +223,7 @@ globalThis.onconnect = (e) => {
 	function leave() {
 		if (address) net.detachPort({ address, deliver: () => {} });
 		machines.delete(port);
+		games.delete(port);
 		ports.delete(port);
 		watch(port, false);
 		address = null;

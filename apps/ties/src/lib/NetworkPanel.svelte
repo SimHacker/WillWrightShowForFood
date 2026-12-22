@@ -16,7 +16,7 @@
 	 * @typedef {{ type: string, protocol: string, relay: string, network?: string } | null} End
 	 * @typedef {{ kind: string, says: string }} Where
 	 * @typedef {{ player: number, connection: string, ice: string, path: { local: End, remote: End, rtt: number | null } | null, where?: Where, channel: Record<string, any>, media: { kind: string, direction: string, mid: string | null }[] }} Peer
-	 * @typedef {{ page: string, server: string, socket: string, room: string, player: number, iceServers: string[], queued: number, error: string, peers: Peer[] }} Uplink
+	 * @typedef {{ page: string, server: string, socket: string, room: string, tag?: string, player: number, iceServers: string[], queued: number, error: string, peers: Peer[] }} Uplink
 	 * @typedef {{ at: number, fleet: string, room: string, player: number, players: number[], counts: Record<string, number>, machines: Machine[], trunks: Trunk[], flows: Flow[], uplink: Uplink | null }} View
 	 */
 
@@ -341,7 +341,7 @@
 				<dt>The room server</dt>
 				<dd>
 					<code>{v.uplink.server}</code>, {v.uplink.socket}: signaling only, the room's names and numbers and the WebRTC offers, answers and
-					candidates. No packets.
+					candidates. No packets.{#if v.uplink.tag} Its log calls this room <code>{v.uplink.tag}</code>.{/if}
 				</dd>
 				<dt>ICE servers</dt>
 				<dd>{#each v.uplink.iceServers as u, i (u)}{i ? ', ' : ''}<code>{u}</code>{:else}none{/each}</dd>

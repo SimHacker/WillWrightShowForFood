@@ -8,6 +8,7 @@
 // through Postgres (a rooms table, LISTEN/NOTIFY for signals); not needed for one VM.
 
 import { createHmac } from 'node:crypto';
+import { createLog, noteText, wordOf } from './log.mjs';
 
 const NAME = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
@@ -25,8 +26,10 @@ export function turnCredentials(turn, now) {
 /**
  * `turn` adds a TURN server to each welcome's ICE servers, with credentials of its own. A join
  * shows who is in a room, so joins are limited per address (`joinsPerMinute`), which keeps room
- * names from being guessed by trying them.
- * @param {{ maxPlayers?: number, maxRooms?: number, burst?: number, perSecond?: number, joinsPerMinute?: number, iceServers?: object[], turn?: { urls: string[], secret: string, ttl?: number }, now?: () => number }} [o]
+ * names from being guessed by trying them. `log` takes lines for the server's log (log.mjs):
+ * joins, leaves, refusals, and the few things pages say in a `note`, `notesEach` of them at most
+ * from one connection.
+ * @param {{ maxPlayers?: number, maxRooms?: number, burst?: number, perSecond?: number, joinsPerMinute?: number, iceServers?: object[], turn?: { urls: string[], secret: string, ttl?: number }, now?: () => number, log?: (line: string) => void, notesEach?: number }} [o]
  */
 export function createRooms(o = {}) {
 	const maxPlayers = o.maxPlayers ?? 256;
@@ -35,6 +38,8 @@ export function createRooms(o = {}) {
 	const perSecond = o.perSecond ?? 50;
 	const joinsPerMinute = o.joinsPerMinute ?? 30;
 	const now = o.now ?? Date.now;
+	const notesEach = o.notesEach ?? 100;
+	const log = createLog({ write: o.log ?? (() => {}), now });
 	const stun = o.iceServers ?? [{ urls: 'stun:stun.l.google.com:19302' }];
 	const iceServers = () => (o.turn ? [...stun, turnCredentials(o.turn, now())] : stun);
 	/** @type {Map<string, Map<number, { send(m: object): void }>>} */
@@ -68,10 +73,16 @@ export function createRooms(o = {}) {
 		let player = -1;
 		let tokens = burst;
 		let at = now();
+		let notes = 0;
+		let refusals = 0;
+		let joinedAt = 0;
+		const say = (/** @type {string} */ text) => log.line(room === null ? text : `room ${log.tagOf(room)} player${player} ${text}`);
 		const peer = { send };
 
 		function refuse(why) {
 			counts.refused++;
+			// The first few say what is wrong; a flood of them says nothing more.
+			if (++refusals <= 3) say(`refused: ${why}`);
 			send({ type: 'error', error: why });
 		}
 
@@ -81,6 +92,7 @@ export function createRooms(o = {}) {
 			members?.delete(player);
 			if (members && members.size === 0) rooms.delete(room);
 			else members?.forEach((p) => p.send({ type: 'left', player }));
+			say(`left, after ${Math.round((now() - joinedAt) / 1000)} s, ${members?.size ?? 0} here`);
 			room = null;
 			player = -1;
 		}
@@ -111,21 +123,31 @@ export function createRooms(o = {}) {
 				room = m.room;
 				player = n;
 				counts.joins++;
+				joinedAt = t;
 				members.forEach((p) => p.send({ type: 'joined', player }));
 				members.set(player, peer);
-				send({ type: 'welcome', room, player, players: [...members.keys()].sort((a, b) => a - b), iceServers: iceServers() });
+				send({ type: 'welcome', room, player, players: [...members.keys()].sort((a, b) => a - b), iceServers: iceServers(), tag: log.tagOf(room) });
+				const page = wordOf(m.page);
+				const build = wordOf(m.build);
+				say(`joined${m.host === true ? ', host' : ''}, ${members.size} here${page ? `, page ${page}` : ''}${build ? `, build ${build}` : ''}`);
 				return;
 			}
 			if (m.type === 'signal') {
 				if (room === null) return refuse('join a room first');
 				const to = rooms.get(room)?.get(m.to);
-				if (!to) return refuse(`no player ${m.to} in the room`);
+				if (!to) return refuse(Number.isInteger(m.to) ? `no player ${m.to} in the room` : 'no such player');
 				counts.signals++;
 				to.send({ type: 'signal', from: player, data: m.data });
 				return;
 			}
+			if (m.type === 'note') {
+				if (room === null || ++notes > notesEach) return;
+				const text = noteText(m);
+				if (text) say(text);
+				return;
+			}
 			if (m.type === 'leave') return leave();
-			refuse(`no such message: ${m.type}`);
+			refuse('no such message');
 		}
 
 		return { message, close: leave };
@@ -137,5 +159,5 @@ export function createRooms(o = {}) {
 		return { rooms: rooms.size, players, ...counts };
 	}
 
-	return { connection, stats };
+	return { connection, stats, log: log.line };
 }

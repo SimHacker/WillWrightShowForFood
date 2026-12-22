@@ -76,8 +76,9 @@ export function placeOf(me, p, mine, path) {
  * `fleet` names the switch, its build as well as its name: a tab left open from an older build has
  * a switch of its own, and an uplink keyed by the name alone would wait on its lock for good.
  * `relay` sends everything through the room server's TURN relay, so the other players never learn
- * this player's address (nor the relay theirs, beyond what TURN must).
- * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, host?: boolean, relay?: boolean, onstate?: (s: RoomState) => void }} o
+ * this player's address (nor the relay theirs, beyond what TURN must). `page` and `build` say in
+ * the room server's log which page this is.
+ * @param {{ room: string, port: MessagePort, fleet?: string, server?: string, name?: string, host?: boolean, relay?: boolean, page?: string, build?: string, onstate?: (s: RoomState) => void }} o
  * @returns {(() => void) & { rename: (name: string) => void }} stops it; `rename` tells the others a new name
  *
  * @typedef {{ room: string, player: number, players: { player: number, name: string, state: string }[], server: string, error: string }} RoomState
@@ -101,6 +102,8 @@ export function startUplink(o) {
 	/** @type {RTCIceServer[]} */
 	let iceServers = [];
 	let retry = 1000;
+	/** What the room server's log calls this room, whose name it never writes; '' from a server that takes no notes. */
+	let tag = '';
 
 	const show = () =>
 		o.onstate?.({ ...st, players: [...peers].map(([player, p]) => ({ player, name: p.about?.name ?? '', state: p.dc.readyState === 'open' ? 'open' : p.pc.connectionState })) });
@@ -151,8 +154,22 @@ export function startUplink(o) {
 		console.groupEnd();
 	}
 
+	/**
+	 * A line for the room server's log (apps/rooms/log.mjs lists what may be said), so a game that
+	 * won't start can be looked into from there. Notes, not chatter: once for each thing that happens.
+	 * @param {{ what: string, player?: number, [k: string]: unknown }} n
+	 */
+	function note(n) {
+		if (tag && ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ ...n, type: 'note' }));
+	}
+
 	o.port.onmessage = (e) => {
 		const d = e.data;
+		if (d.net === 'note') {
+			const { net: _, ...n } = d;
+			const about = n.what === 'waiting' ? peers.get(n.player) : null;
+			return note(about ? { ...n, channel: about.dc.readyState, packets: about.received } : n);
+		}
 		if (d.net === 'rename') {
 			const n = playerName(String(d.name ?? ''));
 			if (n === me.name) return;
@@ -195,6 +212,9 @@ export function startUplink(o) {
 		logPlayer(n, offer ? 'is in the room' : 'came into the room');
 		meReady.then(() => signal({ type: 'signal', to: n, data: { about: me } }));
 		dc.onopen = dc.onclose = () => (tell(), show(), logPlayer(n, `channel ${dc.readyState}`));
+		dc.addEventListener('open', () =>
+			peerReport(n).then(({ path }) => note({ what: 'channel', state: 'open', player: n, path: path ? `${path.local?.type}/${path.remote?.type}` : '', ms: path?.rtt == null ? undefined : path.rtt * 1000 })).catch(() => {})
+		);
 		pc.oniceconnectionstatechange = () => logPlayer(n, `ICE ${pc.iceConnectionState}`);
 		pc.sctp?.transport.iceTransport.addEventListener('selectedcandidatepairchange', () => logPlayer(n, 'took a new path'));
 		dc.onmessage = (e) => {
@@ -210,6 +230,7 @@ export function startUplink(o) {
 		pc.onconnectionstatechange = () => {
 			show();
 			logPlayer(n, `connection ${pc.connectionState}`);
+			if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') note({ what: 'channel', state: pc.connectionState, player: n });
 			if (pc.connectionState === 'failed') pc.restartIce();
 		};
 		if (offer)
@@ -319,6 +340,7 @@ export function startUplink(o) {
 				server,
 				socket: ws ? ['connecting', 'open', 'closing', 'closed'][ws.readyState] : 'none',
 				room: o.room,
+				tag,
 				player: st.player,
 				iceServers: iceServers.flatMap((i) => i.urls),
 				queued: QUEUED,
@@ -334,15 +356,16 @@ export function startUplink(o) {
 		ws.onopen = () => {
 			retry = 1000;
 			st.error = '';
-			ws?.send(JSON.stringify({ type: 'join', room: o.room, host: !!o.host }));
+			ws?.send(JSON.stringify({ type: 'join', room: o.room, host: !!o.host, page: o.page, build: o.build }));
 		};
 		ws.onmessage = (e) => {
 			const m = JSON.parse(String(e.data));
 			if (m.type === 'welcome') {
 				st.player = m.player;
+				tag = m.tag ?? '';
 				iceServers = m.iceServers ?? [];
 				if (o.relay && !iceServers.some((s) => s.username)) st.error = 'Relay only was asked for, and this room server has no TURN relay, so no player can be reached.';
-				console.info(`room ${o.room}: this tab is player${m.player}, with ${m.players.length - 1} other${m.players.length === 2 ? '' : 's'} there${m.players.length > 1 ? `: ${m.players.filter((/** @type {number} */ x) => x !== m.player).map((/** @type {number} */ x) => `player${x}`).join(', ')}` : ''}; room server ${server}`);
+				console.info(`room ${o.room}: this tab is player${m.player}, with ${m.players.length - 1} other${m.players.length === 2 ? '' : 's'} there${m.players.length > 1 ? `: ${m.players.filter((/** @type {number} */ x) => x !== m.player).map((/** @type {number} */ x) => `player${x}`).join(', ')}` : ''}; room server ${server}${tag ? `, whose log calls this room ${tag}` : ''}`);
 				for (const n of m.players) if (n !== m.player) peer(n, true);
 				tell();
 				show();

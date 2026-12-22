@@ -14,7 +14,7 @@ ENV PORT=3001
 COPY package.json ./
 RUN npm install --omit=dev --no-audit --no-fund
 
-COPY rooms.mjs attach.mjs server.mjs ./
+COPY log.mjs rooms.mjs attach.mjs server.mjs ./
 
 EXPOSE 3001
 

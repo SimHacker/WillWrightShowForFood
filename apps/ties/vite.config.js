@@ -65,7 +65,8 @@ function rooms() {
 		async configureServer(server) {
 			if (!server.httpServer) return;
 			const { attachRooms } = await import('../rooms/attach.mjs');
-			attachRooms(/** @type {import('node:http').Server} */ (server.httpServer));
+			const { createRooms } = await import('../rooms/rooms.mjs');
+			attachRooms(/** @type {import('node:http').Server} */ (server.httpServer), { rooms: createRooms({ log: (line) => console.log(line) }) });
 		}
 	};
 }

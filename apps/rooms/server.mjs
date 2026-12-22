@@ -9,6 +9,8 @@
 // TURN_URLS            coturn's addresses, comma-separated (turn:hyperties.org:3478?transport=udp)
 // TURN_SECRET          coturn's static-auth-secret; with TURN_URLS, each welcome gets credentials
 // TURN_TTL             how long those credentials last, in seconds (21600)
+//
+// What happens in the rooms goes to stdout, a line each (log.mjs): `docker logs deploy-rooms-1`.
 
 import { createServer } from 'node:http';
 import { attachRooms } from './attach.mjs';
@@ -19,6 +21,7 @@ const list = (/** @type {string | undefined} */ s) => (s ? s.split(',').map((x) 
 const port = Number(env.PORT ?? 3001);
 const turnUrls = list(env.TURN_URLS);
 const rooms = createRooms({
+	log: (line) => console.log(line),
 	iceServers: env.ICE_SERVERS ? JSON.parse(env.ICE_SERVERS) : undefined,
 	turn: turnUrls && env.TURN_SECRET ? { urls: turnUrls, secret: env.TURN_SECRET, ttl: env.TURN_TTL ? Number(env.TURN_TTL) : undefined } : undefined
 });

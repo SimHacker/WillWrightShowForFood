@@ -425,6 +425,8 @@
 			name: untrack(() => myName),
 			host: sessionStorage.getItem(`room-host:${roomAsked}`) === '1',
 			relay: params.get('relay') === '1',
+			page: entry.id,
+			build: version,
 			onstate: (s) => (roomState = s)
 		});
 		uplink = u;
@@ -451,32 +453,63 @@
 		untrack(() => {
 			if (entry.tags?.multiplayer?.includes('network') && entry.runs?.joiner) location.replace(`/machine/${entry.runs.joiner}/${location.hash}`);
 		});
+	/** The machine whose game adds the room's players, by its address: the first in this fleet whose game called in, from the switch. */
+	let netGame = $state('');
+	/** This machine's port on the switch. @type {MessagePort | null} */
+	let fleetPort = null;
+	/** Tells the switch whether this machine's game is there to add players to. */
+	const sayGame = () => {
+		if (multiplayer) fleetPort?.postMessage({ net: 'game', on: simcityHere() });
+	};
+	$effect(() => {
+		void simcityCalls;
+		if (netAddress) sayGame();
+	});
 	/**
-	 * The game's own machine, the first (m0) of the player who started the room, asks its SimCity to add each player who comes into the room:
+	 * The game's own machine asks its SimCity to add each player who comes into the room:
 	 * `join player1:0` on SimCity's line to Titan, which simcitynet.tcl reads (SCNJoins). Once each, again if they
 	 * leave and come back, and all again each time SimCity calls in. Before that, each player's name for its display, `name player1:0
 	 * Alice` (`:0` is this machine's own), sent again when it changes, for the Talk log and the
-	 * player list.
+	 * player list. With several machines in this browser, the switch says which one asks (`netGame`).
 	 */
-	const joinsSent = new Set();
 	const namesSent = new Map();
+	/** The players SimCity was asked to add, when, and whether it said it did. @type {Record<number, { at: number, in: boolean }>} */
+	let joins = $state({});
+	/** A player not in the game this long after SimCity was asked goes in the room server's log. */
+	const JOIN_SLOW = 90_000;
+	/** @param {string} what @param {number} player @param {number} [at] */
+	const noteJoin = (what, player, at) => fleetPort?.postMessage({ net: 'note', what, player, ...(at ? { after: (Date.now() - at) / 1000 } : {}) });
 	$effect(() => {
 		void simcityCalls;
-		if (!multiplayer || !netRoom || netName !== 'm0' || !simcityHere()) return;
-		const send = (/** @type {string} */ text) => simcities.line('x11').write(text);
-		for (const [display, p] of [[':0', netPlayer], ...netPlayers.map((p) => [`player${p}:0`, p])]) {
+		if (!multiplayer || !netRoom || !netAddress || netGame !== netAddress || !simcityHere()) return;
+		const here = netPlayers;
+		for (const [display, p] of [[':0', netPlayer], ...here.map((p) => [`player${p}:0`, p])]) {
 			const name = nameOf(/** @type {number} */ (p));
 			if (namesSent.get(display) === name) continue;
 			namesSent.set(display, name);
-			send(`name ${display} ${name}\n`);
+			simcity.tell(`name ${display} ${name}`);
 		}
-		for (const p of [...joinsSent]) if (!netPlayers.includes(p)) joinsSent.delete(p);
-		for (const p of netPlayers) {
-			if (joinsSent.has(p)) continue;
-			joinsSent.add(p);
-			send(`join player${p}:0\n`);
-		}
+		untrack(() => {
+			for (const p of Object.keys(joins).map(Number)) if (!here.includes(p)) delete joins[p];
+			for (const p of here) {
+				if (joins[p]) continue;
+				const at = Date.now();
+				joins[p] = { at, in: false };
+				simcity.tell(`join player${p}:0`);
+				noteJoin('asked', p);
+				setTimeout(() => {
+					if (joins[p]?.at === at && !joins[p].in) noteJoin('waiting', p, at);
+				}, JOIN_SLOW);
+			}
+		});
 	});
+	/** SimCity's message once it has a player's windows up: `Added a player on X11 Display "player1:0.0".` @param {string} text */
+	function heardAdded(text) {
+		const p = Number(/^Added a player on .*"player(\d+):0/.exec(text)?.[1] ?? -1);
+		if (!joins[p] || joins[p].in) return;
+		joins[p].in = true;
+		noteJoin('added', p, joins[p].at);
+	}
 	let copied = $state(false);
 	function copyRoomLink() {
 		navigator.clipboard?.writeText(roomLink).then(() => {
@@ -543,7 +576,7 @@
 	let simcityCalls = $state(0);
 	const simcityHere = () => simcities.list.some((c) => c.kind === 'x11');
 	simcities.onChange(() => {
-		joinsSent.clear();
+		joins = {};
 		namesSent.clear();
 		simcityCalls++;
 	});
@@ -604,7 +637,9 @@
 		const w = /** @type {any} */ (window);
 		w.simcity = city;
 		const off = city.events((kind, text) => {
-			if (kind === 'message') cityMessage = text;
+			if (kind !== 'message') return;
+			cityMessage = text;
+			heardAdded(text);
 		});
 		let asking = false;
 		const read = () => {
@@ -903,6 +938,7 @@
 		// other tabs. The dedicated worker's `net` messages are bridged to it, frames as transferred
 		// ArrayBuffers, so two SPARCstations reach each other without the page copying their traffic.
 		const swPort = switchPort();
+		fleetPort = swPort;
 		swPort.onmessage = (e) => {
 			const d = e.data;
 			if (d.net === 'joined') netAddress = d.address.join('.');
@@ -912,7 +948,9 @@
 				netPlayer = d.player ?? 0;
 				netPlayers = (d.players ?? []).filter((/** @type {number} */ p) => p !== netPlayer);
 				netNames = d.names ?? {};
+				netGame = d.game ?? '';
 			}
+			if (d.net === 'joined') sayGame();
 			if (d.net === 'joined' && !d.room && multiplayer && !roomAsked) startRoom();
 			w.postMessage(d, d.net === 'frame' ? [d.packet] : []);
 		};
@@ -1897,9 +1935,9 @@
 	{#if !netRoom}
 		Joining…
 	{:else}
-		{#each [...new Set([netPlayer, ...netPlayers])] as p, i (p)}{i ? ', ' : ''}{p === netPlayer ? 'you' : nameOf(p)} <span class="who">player{p}</span>{/each}{#if !netPlayers.length}; nobody else yet{/if}.
+		{#each [...new Set([netPlayer, ...netPlayers])] as p, i (p)}{i ? ', ' : ''}{p === netPlayer ? 'you' : nameOf(p)} <span class="who">player{p}</span>{#if joins[p] && netGame === netAddress}{joins[p].in ? ', in the game' : ', being added to the game'}{/if}{/each}{#if !netPlayers.length}; nobody else yet{/if}.
 		{#if guest && !netPlayers.includes(0)}{nameOf(0)}, who runs the game, is away.{/if}
-		{#if !guest && netName !== 'm0'}The SimCity on player{netPlayer}'s first machine adds the others.{/if}
+		{#if !guest && netGame && netGame !== netAddress}The SimCity in your other tab, <code>{fleetName(netGame)}</code>, has the others.{:else if !guest && !netGame && netPlayers.length}They join once SimCity is up here.{/if}
 	{/if}
 {/snippet}
 

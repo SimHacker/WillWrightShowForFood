@@ -887,8 +887,9 @@ the next number after one typed in. The count is kept in the tab. The invited pa
 browser doesn't take the host's name. The fleet's switch keeps a player's name and gives it to the
 tab holding the uplink, which sends it to the other players in the room's `about` message, again
 whenever it changes. The uplink gives the switch the names it hears with the room, so every
-tab of a fleet shows them. Only the host player's first machine, `m0`, sends `join`. A second
-machine of the same player would add every player again. The host's page sends `name :0 Don` and `name player1:0
+tab of a fleet shows them. One machine of the host player's sends `join`:
+the first whose game called in, which the switch names to every tab (`game`), whatever its number. A second
+game of the same player's would add every player again. The host's page sends `name :0 Don` and `name player1:0
 Alice` on ttyb before the joins. The ttyb shell leaves each in `/tmp/scn-name/`, and `SCNJoins`
 reads them in. SimCity's Talk line then says `Alice: hi`. Before, it showed the bare text, from
 anyone. An entry evaluated with Escape says `Alice evaluates: ...`, and the player list shows
@@ -959,6 +960,33 @@ they said, the connection, ICE, channel, route and round trip. Under it, collaps
 everything known: browser and device and whether they match this tab's, both public
 addresses, signaling and gathering states, the selected candidate pair, the channel's buffer,
 and the ICE servers in use.
+
+**What the room server's log says.** The room server is a container of its own, `deploy-rooms-1`,
+and writes a line to its log for each join, leave and refusal, and for the few things pages
+report: SimCity called in or went, a channel to a player opened (by what path) or failed, SimCity
+was asked to add a player, said it had, or had not after 90 seconds
+([`log.mjs`](../../apps/rooms/log.mjs)). A game that starts well is about ten lines. To read it:
+
+```bash
+source scripts/gcloud-account.sh
+gcloud compute ssh ebike-safari-1 --zone=europe-west4-a --project=ebike-safari \
+  --command='sudo docker logs --since 1h deploy-rooms-1'
+```
+
+A room's name lets anyone in, so the log has a tag in its place, six hex digits, which the network
+panel and the browser's console show too. No addresses, players' names or typed text are written.
+A page has 100 notes, everyone together 120 lines a minute, and Docker keeps 15 MB.
+
+Where a game that won't start stopped:
+
+| The last line | What to look at |
+| --- | --- |
+| no `game on` from player0 | SimCity never called Titan's 7777 |
+| `game on`, no `channel open` | WebRTC: look for `failed`, and the paths of others |
+| `channel open`, no `asked` | the page: `netGame` in `SparcMachine.svelte` |
+| `asked`, then `waiting` with few packets | the other player's machine isn't up |
+| `asked`, then `waiting` with many packets | their X server, or `SCNJoins` in `simcitynet.tcl` |
+| different `build` numbers | an old tab: reload it |
 
 ## Self with several people [proposed] (Don, 22 December 2026)
 

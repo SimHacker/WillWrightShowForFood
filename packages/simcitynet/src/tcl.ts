@@ -142,6 +142,12 @@ export class SimCityTcl {
 		});
 	}
 
+	/** Sends a line with no answer to it, `join player1:0`, shown in the traffic as a request is. */
+	tell(line: string): void {
+		this.trafficOut.hear(`> ${line}\n`);
+		this.send([line]);
+	}
+
 	/** Requests still waiting for an answer. */
 	get waiting(): number {
 		return this.pending.size;
