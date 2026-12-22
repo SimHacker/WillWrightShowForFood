@@ -798,19 +798,26 @@
 	li {
 		margin: 0.1rem 0;
 	}
+	/* The dot is drawn as wide as a folder's triangle and in the same column, so pages and folders of one level line up. */
 	li.leaf {
-		position: relative;
-		padding-left: 0.85rem;
+		--dot: 0.5em;
+		--before: 0.85rem;
+		padding-left: var(--before);
 	}
 	li.leaf::before {
-		content: '•';
-		position: absolute;
-		left: 0.1rem;
-		color: #4f9a50;
+		content: '';
+		display: inline-block;
+		box-sizing: border-box;
+		width: var(--dot);
+		height: var(--dot);
+		margin: 0 calc(var(--before) - var(--dot) - 0.06em) 0 calc(0.06em - var(--before));
+		border-radius: 50%;
+		background: #7fc080;
+		vertical-align: 0.12em;
 	}
 	/* A runnable entry's 🥾 or 📸 hangs between the bullet and the title, so a wrapped title lines up under its first word. */
 	li.leaf:has(> a > .start) {
-		padding-left: calc(0.85rem + 1.4em);
+		--before: calc(0.85rem + 1.4em);
 	}
 	.start {
 		display: inline-block;
@@ -835,7 +842,8 @@
 		padding-left: 0.2rem;
 	}
 	ul.saved li.leaf::before {
-		content: '◦';
+		border: 1.5px solid #7fc080;
+		background: none;
 	}
 	a.snap {
 		color: #e8d89f;
