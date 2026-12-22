@@ -33,7 +33,7 @@ save is tracked separately from the object definitions. See the
 [StoryMaker plan](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/family-album-as-storymaker.md),
 [object shops](object-shops.md) and the [GUID registry](guid-registry.md).
 
-Soul City rebuilds the Sims 1 content-creation tools as a web platform:
+Soul City rebuilds the Sims 1 content-creation tools as a web platform, for families like the one of [the grandmother who learned Photoshop to make Sims furniture for her grandchildren](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/soul-city.md#the-grandmother-who-made-furniture-for-the-sims):
 
 | Layer | Examples |
 |-------|----------|
