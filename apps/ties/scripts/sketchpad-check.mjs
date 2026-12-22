@@ -1,0 +1,65 @@
+// Headless check of Sketchpad with its live data (/machine/sketchpad/): lines drawn with the mouse
+// show up in the list and the map, a constraint shows and solves, a dragged point's numbers follow,
+// a number typed in moves the point, and a file saved and opened again gives the same drawing.
+//
+//   BASE=http://localhost:5173 SHOTS=/tmp node apps/ties/scripts/sketchpad-check.mjs
+import { homedir } from 'node:os';
+import { readFileSync } from 'node:fs';
+
+const { chromium } = await import(process.env.PLAYWRIGHT ?? `${homedir()}/.npm/_npx/6ddf87659f2ad8a4/node_modules/playwright-core/index.mjs`);
+const BASE = process.env.BASE ?? 'http://localhost:5173';
+const exe = process.env.CHROME ?? `${homedir()}/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+let bad = 0;
+const ok = (what, good) => (good || (bad += 1), console.log(`${good ? 'ok  ' : 'FAIL'} ${what}`));
+const b = await chromium.launch({ executablePath: exe, headless: true });
+const p = await (await b.newContext({ viewport: { width: 1300, height: 850 }, acceptDownloads: true })).newPage();
+p.on('pageerror', (e) => ok(`page error: ${e.message}`, false));
+await p.goto(`${BASE}/machine/sketchpad/`);
+await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
+const box = await p.locator('iframe').boundingBox();
+const at = (x, y) => [box.x + x, box.y + y];
+const count = (title) => p.locator('details', { hasText: title }).locator('li').count();
+await p.mouse.click(...at(80, 80));
+await p.keyboard.down('Meta');
+for (const [x, y] of [[250, 200], [520, 230], [500, 480], [250, 200]]) (await p.mouse.move(...at(x, y), { steps: 4 }), await p.waitForTimeout(80), await p.mouse.down(), await p.waitForTimeout(60), await p.mouse.up(), await p.waitForTimeout(80));
+await p.keyboard.up('Meta');
+await p.waitForTimeout(400);
+ok('three lines drawn are three lines listed', (await count('Lines')) === 3);
+ok('and share three points', (await count('Points')) === 3);
+await p.mouse.move(...at(385, 215), { steps: 3 });
+await p.keyboard.press('h');
+await p.waitForTimeout(400);
+ok('H on a line lists a constraint', (await count('Constraints')) === 1);
+const off = () => p.locator('details', { hasText: 'Constraints' }).locator('li').innerText();
+const was = await off();
+await p.keyboard.down('Space');
+await p.waitForTimeout(1500);
+await p.keyboard.up('Space');
+await p.waitForTimeout(300);
+ok(`solving satisfies it (${was} → ${await off()})`, !/off by 0$/.test(was) && /off by 0$/.test(await off()));
+const rows = () => p.locator('details', { hasText: 'Points' }).locator('li').allInnerTexts();
+const r0 = await rows();
+await p.mouse.move(...at(500, 480), { steps: 3 });
+await p.mouse.down();
+await p.mouse.move(...at(420, 560), { steps: 8 });
+await p.waitForTimeout(150);
+const mid = await rows();
+await p.mouse.up();
+ok('a point’s numbers follow while it is dragged', mid.join() !== r0.join());
+await p.locator('details', { hasText: 'Points' }).locator('li button').first().click();
+await p.locator('.picked input').first().fill('33');
+await p.locator('.picked input').first().press('Enter');
+await p.waitForTimeout(300);
+ok('a number typed in moves the point', (await rows())[0].includes('33.0,'));
+if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/sketchpad.png` });
+const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export' }).click()]);
+const file = await d.path();
+ok('the file has the drawing', JSON.parse(readFileSync(file, 'utf8')).drawings['1'].things.length === 3);
+await p.reload();
+await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
+await p.locator('.file input').setInputFiles({ name: 'sketchpad.json', mimeType: 'application/json', buffer: readFileSync(file) });
+await p.waitForTimeout(500);
+ok('and opens again, constraint and all', (await count('Lines')) === 3 && (await count('Constraints')) === 1);
+await b.close();
+console.log(bad ? `${bad} FAILED` : 'ALL OK');
+process.exit(bad ? 1 : 0);

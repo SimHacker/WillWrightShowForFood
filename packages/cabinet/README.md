@@ -19,6 +19,7 @@ Run it: [hyperties.org/machine/unix/](https://hyperties.org/machine/unix/),
 [turing](https://hyperties.org/machine/turing/). Design principles: [MANIFESTO.md](MANIFESTO.md).
 The historical and philosophical architecture: [ARCHITECTURE-AND-LINEAGE.md](ARCHITECTURE-AND-LINEAGE.md).
 Forth, the 340 and co-processors from a teaching angle, and where CAM-6 fits: [TEACHING.md](TEACHING.md).
+Sketchpad beside its live data, and the plan for its tour and room: [SKETCHPAD.md](SKETCHPAD.md).
 
 **Why it is part of the show.** Many of the people Will Wright Show For Food wants to interview
 wrote software that no longer runs. The Machine Room brings it back so the interview can happen
