@@ -993,13 +993,15 @@ Where a game that won't start stopped:
 Self 4.0 can already do what SimCity's `AddPlayer` does. One Self opens a window on each person's X
 display, all onto the same world, so two people work on the same objects at once. Its factory window
 has a button for it, with the display's name in a field beside it. This is what the 1995 source on
-the machine's own disk says; nothing has been run on two displays here yet.
+the machine's own disk says, and it works on two screens of one machine: the `self-4` recipe runs
+OpenWindows on both color screens and types `desktop w alsoOpenOnDisplay: 'tumtum:0.1'`. The same
+world opens on both, with a hand in each. Two machines are still to do.
 
 - The button runs `world alsoOpenOnDisplay: displayName`, in `/src/self-4.0/objects/ui2/factory.self`.
 - `addWindowOnDisplay:Bounds:`, in `worldMorph.self`, opens a window on that display, gives it a
   **hand** of its own in a random color, sends that window's mouse and keyboard to that hand, and
   puts edges of the same color round the window, so you can see who is where.
-- From Self's prompt it should be `desktop w alsoOpenOnDisplay: 'm1:0'`.
+- From Self's prompt, for another machine, it should be `desktop w alsoOpenOnDisplay: 'm1:0'`.
 
 The rest is what SimCity uses: the switch and rooms over WebRTC, the names `m1` and `player1`, and
 `xhost +` in `.xinitrc`. The steps:

@@ -1,16 +1,27 @@
 recipe: self-4
 about: >
-  Self 4.0 in a cmdtool under OpenWindows 3 with olwm, started on the display a while after the
-  window system.
+  Self 4.0 in a cmdtool under OpenWindows 3 with olwm, on both color screens. One X server has the
+  two cgthrees as screens 0 and 1; Self starts on the first, and is told to open its world on the
+  second as well.
 include: [lib.yml]
+machine: { desktop: [2, 3] }
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
 steps:
-  - later: { delay: 60, command: "cmdtool -Wp 0 450 -Ws 900 400 self" }
-  - openwin-olwm
+  - later: { delay: 90, command: "cmdtool -Wp 0 450 -Ws 900 400 self" }
+  - shell: openwin-olwm -dev /dev/cgthree0 -dev /dev/cgthree1
   - mark: openwin
   - wait: { see: see/welcome-to-self.png, screen: 2, within: 900 }
     note: the welcome world
   - wait: { stable: 3, screen: 2 }
   - mark: self
+  - click: { at: [60, 464], screen: 2 }
+    note: the cmdtool's title, to bring it to the front
+  - wait: 4
+  - click: { at: [500, 780], screen: 2 }
+  - wait: 2
+  - type: "desktop w alsoOpenOnDisplay: 'tumtum:0.1'\r"
+  - wait: 40
+  - wait: { stable: 3, screen: 3 }
+  - mark: both
   - shot: self
   - save: self-4

@@ -1026,8 +1026,11 @@ Built, in `apps/ties`:
   kernel's memory, and blocks written after it on an earlier visit disagree with that memory:
   SunOS 4.1.3 panicked with "free: freeing free frag" on the SimCity page when they were
   replayed. Loading a snapshot from the Snapshots node stops the boot log for the same reason.
-- **One screen at a time** (the default with more than one screen; the toolbar's screens
-  control switches it, and picks a screen): the row above the toolbar shows one screen, and the
+- **One screen at a time**, side by side, or one above the other: the toolbar's screens control
+  picks the layout, kept in the browser, and a screen. An entry starts with its `runs.layout`
+  (`one`, `beside` or `stacked`), else one at a time. Stacked, the screens are at full size and
+  the Sun's desktop still runs left to right: off a side edge the pointer goes on at the other
+  side of the next screen, and the page scrolls to it. One at a time, the row above the toolbar shows one screen, and the
   pointer locked to it going off its left or right edge brings in the screen on that side,
   arriving at the edge it came from; when the Sun's own cursor crosses to another of its screens
   (an X desktop over several), the page shows that one. Left to right is `runs.arrange`, else

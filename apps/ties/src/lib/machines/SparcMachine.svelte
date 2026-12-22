@@ -800,29 +800,59 @@
 	/**
 	 * One screen at a time (the default with more than one): the row shows only `current`, and the
 	 * pointer going off its left or right edge brings in the screen on that side, arriving at the
-	 * edge it came from, as the Sun's own pointer crosses its desktop. Off, the screens shown above
-	 * the toolbar sit side by side.
+	 * edge it came from, as the Sun's own pointer crosses its desktop. Or the screens shown above the
+	 * toolbar are all there, side by side, or stacked one above the other at full size. Stacked, the
+	 * Sun's desktop still runs left to right: off a side edge the pointer goes on at the other side
+	 * of the next screen, and the page scrolls to it. `runs.layout` is what an entry starts with.
 	 */
-	const ONE_KEY = 'sparc-one-screen';
-	let oneAtATime = $state(globalThis.localStorage?.getItem(ONE_KEY) !== 'off');
-	const one = $derived(multi && oneAtATime);
+	const LAYOUTS = /** @type {const} */ ({ one: 'One at a time', beside: 'Side by side', stacked: 'One above the other' });
+	/** @typedef {keyof typeof LAYOUTS} Layout */
+	const LAYOUT_KEY = 'sparc-screens';
+	/** What was chosen here, kept in the browser; until then, the entry's own. @type {Layout | null} */
+	let layoutPicked = $state(/** @type {Layout | null} */ (globalThis.localStorage?.getItem(LAYOUT_KEY) ?? null));
+	const layout = $derived(/** @type {Layout} */ ([layoutPicked, entry.runs?.layout].find((l) => l && l in LAYOUTS) ?? 'one'));
+	const one = $derived(multi && layout === 'one');
+	const stacked = $derived(multi && layout === 'stacked');
 	/** The screen shown, one at a time: the Sun mouse's to begin with. */
 	let current = $state(-1);
 	const shownSlot = $derived(current >= 0 ? current : mouseSlot);
-	/** @param {boolean} on */
-	function setOne(on) {
-		oneAtATime = on;
+	/** @param {Layout} to */
+	function setLayout(to) {
+		layoutPicked = to;
 		try {
-			globalThis.localStorage?.setItem(ONE_KEY, on ? 'on' : 'off');
+			globalThis.localStorage?.setItem(LAYOUT_KEY, to);
 		} catch {
 			/* kept for this visit */
 		}
 	}
-	/** Show screen `slot`, one at a time. @param {number} slot */
+	/** Show screen `slot`: one at a time, the one there is; stacked, scrolled to. @param {number} slot */
 	function showScreen(slot) {
 		current = slot;
 		active = slot;
+		if (stacked) follow(slot, 450, true);
 	}
+	/**
+	 * Stacked, scroll the page so the pointer, at height `y` of screen `slot`, is in view: all of the
+	 * screen if it fits in the window, else the part around the pointer. `whole` brings all of it in
+	 * though the pointer's part shows already, as on arriving at a screen.
+	 * @param {number} slot @param {number} y @param {boolean} [whole]
+	 */
+	function follow(slot, y, whole = false) {
+		const box = views[slot]?.canvas.getBoundingClientRect();
+		if (!box?.height || views[slot].doc !== document) return;
+		const margin = 12;
+		const high = innerHeight;
+		const at = box.top + (y / 900) * box.height;
+		const near = Math.min(80, high / 4);
+		let by = 0;
+		if (whole && (box.top < 0 || box.bottom > high)) by = box.height + margin * 2 <= high ? (box.top < 0 ? box.top - margin : box.bottom - high + margin) : Math.max(box.top - margin, Math.min(box.bottom - high + margin, at - high / 2));
+		else if (at < near) by = Math.max(at - near, box.top - margin);
+		else if (at > high - near) by = Math.min(at - high + near, box.bottom - high + margin);
+		if (Math.abs(by) >= 1) scrollBy({ top: by, behavior: whole && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+		if (whole) followRest = performance.now() + 500;
+	}
+	/** Until when the scroll to a screen is running, which following the pointer would cut short. */
+	let followRest = 0;
 	/** The screens in the row, left to right: one at a time, every screen not in a window of its own (only the current one is drawn); else those placed above the toolbar. */
 	const rowSlots = $derived(one ? arrange.filter((slot) => !wins[slot]) : cards.map((_, slot) => slot).filter((slot) => where[slot] === 'stage' && !wins[slot]));
 	/**
@@ -994,6 +1024,7 @@
 				crossing = null;
 				// The Sun's pointer crossed to another of its screens: show that one.
 				if (one && sunCursor && msg.slot !== sunCursor.slot && msg.slot !== shownSlot) showScreen(msg.slot);
+				else if (stacked && rowAt && rowAt.slot !== msg.slot && mouseOn(msg.slot)) follow(msg.slot, msg.y, true);
 				sunCursor = { slot: msg.slot, x: msg.x, y: msg.y, dx: 0, dy: 0, lost: false };
 				if (rowAt && mouseOn(rowAt.slot) && mouseOn(msg.slot)) {
 					sighted(msg);
@@ -1343,6 +1374,7 @@
 			}
 		}
 		rowAt = { slot, x: cx, y: cy };
+		if (stacked && dy && performance.now() > followRest) follow(slot, cy);
 		// A push counts only once the pointer is against an edge, its last pixel, and moving out past
 		// it; moving back in takes the push back, and leaving the edge ends it.
 		const now = performance.now();
@@ -1360,7 +1392,7 @@
 		else if (y >= 899 && dy > 0) at = { edge: 'bottom', out: dy, to: null };
 		if (at && (at.edge === 'left' || at.edge === 'right') && at.to === null) at = null; // no screen that way: the edge just stops it
 		if (at && at.to !== null && !one) {
-			// Side by side, the next screen is right there: go straight on.
+			// Side by side or stacked, the next screen is there already: go straight on.
 			crossTo(at.to, at.edge === 'right' ? 0 : 1151, cy);
 			return;
 		}
@@ -1418,6 +1450,7 @@
 		lockedSlot = next;
 		if (one) current = next;
 		rowAt = { slot: next, x, y };
+		if (stacked) follow(next, y, true);
 	}
 
 	/** Pushed out past the top or bottom: let go of the pointer, and ring where it comes back. */
@@ -1641,6 +1674,8 @@
 	let termA = $state();
 	/** @type {TextConsole | undefined} */
 	let termB = $state();
+	const layouts = /** @type {Layout[]} */ (Object.keys(LAYOUTS));
+	const LAYOUT_SAYS = 'One screen at a time, the next brought in at a side edge; or all of them, side by side or one above the other';
 	const screenMenu = () =>
 		/** @type {FrameItem[]} */ ([
 			{ label: locked ? 'Let the pointer go' : 'Lock the pointer', about: lockTitle, run: () => toggleLock() },
@@ -1650,10 +1685,10 @@
 				? [
 						{
 							label: 'Screens',
-							about: one ? 'One screen at a time: show another' : 'Side by side',
+							about: LAYOUTS[layout],
 							items: [
-								...arrange.map((slot) => ({ label: `${slot + 1} ${cards[slot]}${one && slot === shownSlot ? ' ✓' : ''}`, about: screenTitle(slot), disabled: !one, run: () => showScreen(slot) })),
-								{ label: one ? 'Side by side' : 'One at a time', about: 'One screen at a time, the next brought in at an edge; or side by side', run: () => setOne(!oneAtATime) }
+								...arrange.map((slot) => ({ label: `${slot + 1} ${cards[slot]}${one && slot === shownSlot ? ' ✓' : ''}`, about: screenTitle(slot), disabled: layout === 'beside', run: () => showScreen(slot) })),
+								...layouts.map((l) => ({ label: `${LAYOUTS[l]}${l === layout ? ' ✓' : ''}`, about: LAYOUT_SAYS, run: () => setLayout(l) }))
 							]
 						}
 					]
@@ -1723,15 +1758,15 @@
 				type="button"
 				class={{ on: one ? slot === shownSlot : where[slot] === 'stage' }}
 				aria-pressed={one ? slot === shownSlot : where[slot] === 'stage'}
-				title={`${screenTitle(slot)}${one ? ': show it' : ''}`}
-				disabled={!one}
+				title={`${screenTitle(slot)}${layout === 'beside' ? '' : ': show it'}`}
+				disabled={layout === 'beside' || (stacked && where[slot] !== 'stage')}
 				onmousedown={(e) => e.preventDefault()}
 				onclick={() => showScreen(slot)}>{slot + 1} {cards[slot] === 'bwtwo' ? '◐' : '🎨'}</button
 			>
 		{/each}
-		<label title="One screen at a time, the next brought in as the pointer goes off an edge; or side by side"
-			><input type="checkbox" checked={oneAtATime} onchange={(e) => setOne(e.currentTarget.checked)} /> one at a time</label
-		>
+		<select aria-label="How the screens are laid out" title={LAYOUT_SAYS} value={layout} onchange={(e) => setLayout(/** @type {Layout} */ (e.currentTarget.value))}>
+			{#each layouts as l (l)}<option value={l}>{LAYOUTS[l]}</option>{/each}
+		</select>
 	</span>
 {/snippet}
 
@@ -2100,8 +2135,8 @@
 	{:else if entry.intro}
 		<div class="together"><p class="note">{entry.intro}</p></div>
 	{/if}
-	<!-- The screens above the toolbar, side by side like the Sun's desktop: one target for pointer lock, so the pointer goes from screen to screen. -->
-	<div class="screens" role="presentation" bind:this={row} onmousedown={rowDown} onmouseup={(e) => rowLocked() && up(e)} onmousemove={rowMove} oncontextmenu={(e) => e.preventDefault()}>
+	<!-- The screens above the toolbar, side by side like the Sun's desktop, or stacked: one target for pointer lock, so the pointer goes from screen to screen. -->
+	<div class="screens" class:stacked role="presentation" bind:this={row} onmousedown={rowDown} onmouseup={(e) => rowLocked() && up(e)} onmousemove={rowMove} oncontextmenu={(e) => e.preventDefault()}>
 		{#each cards as _kind, slot (slot)}
 			{#if one ? slot === shownSlot : where[slot] === 'stage'}
 				{#if wins[slot]}
@@ -2289,6 +2324,13 @@
 	.screens > .stage {
 		flex: 1 1 0;
 		min-width: 0;
+	}
+	.screens.stacked {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.screens.stacked > .stage {
+		flex: none;
 	}
 	/* Pushing against an edge: a glow along it that grows with the push, and what more will do. */
 	.push {

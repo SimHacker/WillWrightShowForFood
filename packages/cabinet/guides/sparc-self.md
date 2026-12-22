@@ -4,7 +4,21 @@ For David Ungar, with appreciation and respect, Christmas 2026.
 
 Self is a programming language with objects and nothing else: no classes, no variables, no control structures. An object is a set of slots, and a slot holds an object. Sending a message to an object looks up a slot by name; if the object has no such slot, the lookup goes on through its parent slots. An object is made by copying another one, its prototype. David Ungar and Randall B. Smith designed it at Xerox PARC in 1986, and their paper "Self: The Power of Simplicity" (OOPSLA 1987) is still the best place to start.
 
-This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running: the "Welcome to Self 4.0" window on the color screen, and under it the `cmdtool` the VM talks through. Click the screen to lock the pointer to it; Escape lets go.
+This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running on both color screens, one above the other. The first has the "Welcome to Self 4.0" window and the `cmdtool` the VM talks through. Click a screen to lock the pointer to it; Escape lets go.
+
+## One world, two screens
+
+The two windows show the same world, so what you move in one moves in the other. Each window has a **hand** of its own, in its own color, which is how Self let several people work on the same objects at once: a window on each person's display, and a hand for each person.
+
+Go off the right side of the first screen and you come in on the left of the second, and the page scrolls to it. Go off its left side to come back. The menu beside the screens' numbers on the toolbar shows them side by side or one at a time instead.
+
+This is what opened the second window, typed at Self's prompt in the `cmdtool`:
+
+```
+desktop w alsoOpenOnDisplay: 'tumtum:0.1'
+```
+
+`tumtum` is this machine, and `0.1` is the second screen of its display. The "share screen with:" button in the welcome window does the same with the name you type beside it.
 
 ## Running it
 
@@ -12,7 +26,7 @@ This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with 
 Self's windows need olwm, Open Look's window manager: under the workstation's own, `owm.ps`, the desktop says it is running but no window appears. So start OpenWindows from the console with
 
 ```
-openwin-olwm -dev /dev/cgthree0
+openwin-olwm -dev /dev/cgthree0 -dev /dev/cgthree1
 ```
 
 and in a `cmdtool`, in the foreground (it reads the terminal, and csh stops it in the background):
