@@ -15,7 +15,8 @@
   copy smears it a little more. Don once left it running over Christmas, and came back to a pizza that
   had melted completely.
 
-The rest of this page is PizzaTool's own manual, as OpenWindows 3 installed it.
+The story of PizzaTool and its mail have tabs of their own beside this one. The rest of this page is
+PizzaTool's own manual, as OpenWindows 3 installed it.
 
 **PIZZATOOL(6)** · Games and Demos · 8 March 1991
 
@@ -77,8 +78,8 @@ Ordering food from a workstation was David LaValle's idea, at NeXT in 1989. Ben 
 first working one at Sun, for Tony & Alba's Pizza, and Don Hopkins wrote this one in
 PostScript with The NeWS Toolkit.
 
-- [The Story of Sun Microsystems PizzaTool](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797), by Don
-- [The whole program](https://www.donhopkins.com/home/archive/NeWS/pizzatool.txt), a shell script full of PostScript, the same one that's in the lower terminal
-- [This manual page's source](https://www.donhopkins.com/home/archive/NeWS/pizzatool.6.txt)
-- [Mail from its first days](https://www.donhopkins.com/home/archive/NeWS/pizzatool-mail.txt), October 1990, with an order and the fax server's receipt
+- [The Story of Sun Microsystems PizzaTool](../../../characters/don-hopkins/code/pizzatool/the-story-of-pizzatool.md), by Don
+- [The whole program](../../../characters/don-hopkins/code/pizzatool/pizzatool.txt), a shell script full of PostScript, the same one that's in the lower terminal
+- [This manual page's source](../../../characters/don-hopkins/code/pizzatool/pizzatool.6.txt)
+- [Its mail](../../../characters/don-hopkins/code/pizzatool/pizzatool-mail.md), October 1990 to August 1991: the first order, the fax server's receipt, and everybody who wanted a copy
 - [Who thought of it and who built what](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/1991-pizzatool-provenance-unix-today.md), the engineers' 1991 letter to UNIX Today

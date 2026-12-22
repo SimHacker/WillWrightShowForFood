@@ -12,6 +12,7 @@ const BRANCH = 'main';
 
 const loaders = import.meta.glob(
 	[
+		'../../../../characters/don-hopkins/code/pizzatool/*.md',
 		'../../../../characters/heinz-lemke/**/*.md',
 		'../../../../characters/lars-brinkhoff/**/*.md',
 		'../../../../characters/roy-eagleson/**/*.md',

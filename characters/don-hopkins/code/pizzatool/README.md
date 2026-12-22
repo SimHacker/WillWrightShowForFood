@@ -10,6 +10,8 @@ demo, unrestricted license.
 
 | File | What |
 |---|---|
+| [the-story-of-pizzatool.md](the-story-of-pizzatool.md) | Don's story of it, from his 2018 [Medium article](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797), pictures included |
+| [pizzatool-mail.md](pizzatool-mail.md) | The mail, October 1990 to August 1991, made readable from [pizzatool-mail.txt](pizzatool-mail.txt) |
 | [pizzatool.txt](pizzatool.txt) | The whole program — a `psh` shell script full of object-oriented PostScript |
 | [pizzatool.6.txt](pizzatool.6.txt) | The man page, section 6 (games), as any serious pizza-ordering tool deserves |
 
@@ -49,8 +51,10 @@ frame and a pizza menu editor for "authorized pizza parlor personell only", ship
 OpenWindows 3.0 demo in 1991 (the man page is dated 8 March 1991). Its BUGS section
 still reads: "There is presently no way to pay off your tab."
 
-Source: Don's mail of 23–24 October 1990 with Ben Stoltz and the replies; private copies, public
-summary. See also the show bit [gag-news-pizza-tool-fax](../../../../bits/gag-news-pizza-tool-fax/gag-news-pizza-tool-fax.yml).
+Source: [the mail](pizzatool-mail.md) of 23 and 24 October 1990. See also the show bit [gag-news-pizza-tool-fax](../../../../bits/gag-news-pizza-tool-fax/gag-news-pizza-tool-fax.yml).
+
+PizzaTool runs in the Machine Room, on an emulated SPARCstation:
+https://hyperties.org/machine/systems/news-workstation/pizzatool/
 
 ## To do: PizzaTool in the browser
 

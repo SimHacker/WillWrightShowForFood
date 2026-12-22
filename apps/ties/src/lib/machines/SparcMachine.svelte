@@ -516,6 +516,8 @@
 		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-workbench', title: 'Guide: NeWS Workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws'] },
 		{ id: 'sparc-guide-pizzatool', title: 'Guide: man pizzatool', at: 'packages/cabinet/guides/sparc-pizzatool.md', hint: 'PizzaTool\'s manual page, and where it came from', systems: [] },
+		{ id: 'sparc-guide-pizzatool-story', title: 'The story of PizzaTool', at: 'characters/don-hopkins/code/pizzatool/the-story-of-pizzatool.md', hint: 'How Don accidentally ordered his first pizza over the internet', systems: [], beside: 'packages/cabinet/guides/sparc-pizzatool.md' },
+		{ id: 'sparc-guide-pizzatool-mail', title: 'PizzaTool mail, 1990 and 1991', at: 'characters/don-hopkins/code/pizzatool/pizzatool-mail.md', hint: 'The first order, everybody who wanted a copy, and how it shipped', systems: [], beside: 'packages/cabinet/guides/sparc-pizzatool.md' },
 		{ id: 'sparc-guide-self', title: 'Guide: Self', at: 'packages/cabinet/guides/sparc-self.md', hint: 'Self 4.0, and compilers all the way down', systems: ['newsws'] },
 		{ id: 'sparc-guide-simcity-x11', title: 'Guide: SimCity', at: 'packages/cabinet/guides/multi-player-simcity.md', hint: 'Mouse, keys, and playing alone, at one computer, or across the network', systems: [] },
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },
@@ -525,7 +527,7 @@
 		{ id: 'sparc-guide-room', title: 'Guide: the Machine Room', at: 'packages/cabinet/guides/machine-room.md', hint: 'How these pages work: the outline, Places, the pies, the toolbar', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
-	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
+	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.beside === entry.guide || g.systems.includes(system)));
 	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-engelbart', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
 
 	/**
