@@ -415,7 +415,7 @@
 		<div class="row">
 			{#each ['reboot', 'reset', 'pause', 'step', 'speed', 'readout'] as id (id)}<Pinnable {bar} {id} />{/each}
 		</div>
-		<Outline id="apple-regs" title="Registers, flags, cycles" hint="The 6502's registers and flags, the cycles it has run, and how fast" opened pin={{ bar, id: 'cpu-regs' }}>
+		<Outline id="apple-regs" title="Registers" hint="The 6502's registers and flags, the cycles it has run, and how fast" opened pin={{ bar, id: 'cpu-regs' }}>
 			{@render regsPanel(false)}
 		</Outline>
 		{#if apple.panel?.length}
@@ -445,7 +445,7 @@
 {/snippet}
 
 {#snippet ioNode()}
-	<Outline id="apple-io" move={moveNode} title="I/O: video, annunciators, drives, game port" hint="The keyboard's Caps Lock, the joystick, the video soft switches, the annunciators, the drives and the game port" summary={ioSummary} pin={{ bar, id: 'io-lamps' }}>
+	<Outline id="apple-io" move={moveNode} title="Inputs and Outputs" hint="The keyboard's Caps Lock, the joystick, the video soft switches, the annunciators, the drives and the game port" summary={ioSummary} pin={{ bar, id: 'io-lamps' }}>
 		<div class="row">
 			<Pinnable {bar} id="caps" />
 			<Pinnable {bar} id="joystick" />
@@ -465,7 +465,7 @@
 				none={apple.id === 'microm8' ? 'microM8 is not built on Korz; pick a Korz level in the menu above.' : 'The switch-statement 6502 has no slots; pick a Korz level in the menu above.'}
 			/>
 		</Outline>
-		<Outline id="apple-korz-browser" title="Korz browser" hint="Browse the 6502's sea, its slots, the compiled blocks and the JavaScript the resolver and the compiler generated. Read-only." opened>
+		<Outline id="apple-korz-browser" title="Korz Browser" hint="Browse the 6502's sea, its slots, the compiled blocks and the JavaScript the resolver and the compiler generated. Read-only." opened>
 			<KorzBrowser
 				roots={() => apple.korzRoots()}
 				follow={() => apple.korzFollow()}

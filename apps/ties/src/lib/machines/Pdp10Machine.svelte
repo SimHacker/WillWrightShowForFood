@@ -292,7 +292,7 @@
 		...(gameAbout ? [{ id: 'pdp10-game', title: gameAbout.title, hint: 'Its history, where it came from, and songs about it', group: 'program' }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork-map', title: "Zork's map", hint: "The dungeon, drawn as you find it, from the game's source and its memory", group: 'program' }] : []),
 		...(mine === 'zork' ? [{ id: 'pdp10-zork', title: 'Zork Dashboard', hint: "Where everyone is and what they carry, read out of Zork's memory. It gives the game away", group: 'program' }] : []),
-		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-duel', title: 'Lisp duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: mine === 'lisp' ? 'program' : 'inside' }] : []),
+		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-duel', title: 'Lisp Duel', hint: 'Two Lisps on two terminals, casting changes of number base at each other', group: mine === 'lisp' ? 'program' : 'inside' }] : []),
 		{ id: 'pdp10-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 		{ id: 'pdp10-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
@@ -940,7 +940,7 @@
 	<Outline id="pdp10-run" icon="⚙️" menu={runMenu} move={moveNode} title="Run: the KA10" hint="Starting again, how fast it runs, and what it has done" summary={runSummary} pin={{ bar, id: 'pdp10-stats' }}>
 		<div class="row"><Pinnable {bar} id="restart" /><Pinnable {bar} id="speed" /><Pinnable {bar} id="copy-paper" /><Pinnable {bar} id="copy-screen" /><Pinnable {bar} id="readout" /></div>
 		{@render statsPanel()}
-		<Outline id="pdp10-switches-node" title="Data switches" hint="The console's 36 data switches: a program reads them with .RDSW, and the bus dance's music turns on them" summary={dataSwitchesSeedText(pdp10.switches)} pin={{ bar, id: 'pdp10-switches' }}>
+		<Outline id="pdp10-switches-node" title="Data Switches" hint="The console's 36 data switches: a program reads them with .RDSW, and the bus dance's music turns on them" summary={dataSwitchesSeedText(pdp10.switches)} pin={{ bar, id: 'pdp10-switches' }}>
 			{@render switchesPanel()}
 		</Outline>
 		<p class="note">

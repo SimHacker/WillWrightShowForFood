@@ -667,7 +667,7 @@
 
 	{#if sheet}
 		<div class="sheet" bind:this={sheetEl}>
-			<Outline id="tty-settings-{voiceKey || label}" icon="🎚️" title="{label}: settings" hint="How this terminal takes keys and prints" resize={false} bind:open={sheetOpen} ondismiss={dismissSheet}>
+			<Outline id="tty-settings-{voiceKey || label}" icon="🎚️" title="{label} Settings" hint="How this terminal takes keys and prints" resize={false} bind:open={sheetOpen} ondismiss={dismissSheet}>
 				<p class="row">
 					<label><input type="radio" name="mode-{label}" value="cooked" checked={!raw} onchange={() => setDisc({ mode: 'cooked' })} /> Line at a time</label>
 					<label><input type="radio" name="mode-{label}" value="raw" checked={raw} onchange={() => setDisc({ mode: 'raw' })} /> Each key</label>

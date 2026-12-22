@@ -272,7 +272,7 @@
 		</div>
 	</Outline>
 
-	<Outline id="{idBase}-io" title="Import and export" hint="The ring area in and out: files in several formats, the clipboard, and Titan" summary={note || `files, clipboard, Titan${titanFiles.length ? ` (${titanFiles.length} kept)` : ''}`} opened>
+	<Outline id="{idBase}-io" title="Import and Export" hint="The ring area in and out: files in several formats, the clipboard, and Titan" summary={note || `files, clipboard, Titan${titanFiles.length ? ` (${titanFiles.length} kept)` : ''}`} opened>
 		<div class="panel column">
 			<div class="bar" role="group" aria-label="Export to a file">
 				<span class="lead">Export</span>

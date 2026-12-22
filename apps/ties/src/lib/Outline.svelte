@@ -8,6 +8,7 @@
 	import { CENTER, fromList, pie } from '@micropolis/pie';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
+	import { placeName } from './place-names.js';
 	/**
 	 * One node of the machine pages' outline: a heading row that opens and closes the content
 	 * under it, and the content, which holds more nodes. The row shows a triangle, the title,
@@ -41,15 +42,17 @@
 	 * `ondismiss`: this node was opened for the moment (a property sheet); its ✕, and left on its
 	 * pie, take it away again.
 	 */
-	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, ondismiss?: () => void, children: Snippet }} */
-	let { icon = '🥧', menu, id, title, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, ondismiss, children } = $props();
+	/** @type {{ icon?: string, menu?: () => FrameItem[], id: string, title: string, shortName?: string, hint?: string, summary?: string | Snippet, actions?: Snippet, end?: Snippet, resize?: boolean, open?: boolean, opened?: boolean, move?: (id: string, to: string | number) => void, pin?: { bar: import('./toolbar.svelte.js').Toolbar, id: string }, detach?: boolean, ondismiss?: () => void, children: Snippet }} */
+	let { icon = '🥧', menu, id, title: heading, shortName, hint = '', summary, actions, end, resize = true, open = $bindable(), opened = false, move, pin, detach = false, ondismiss, children } = $props();
 	/** The row's heading level: under the page's h1, one deeper for each node it is in. */
 	const level = Math.min(6, (getContext('outline-level') ?? 1) + 1);
 	setContext('outline-level', level);
 	/** The node this one is in, for the page's index of places (places.svelte.js). */
 	const parent = /** @type {string | null} */ (getContext('outline-parent') ?? null);
 	setContext('outline-parent', untrack(() => id));
-	$effect(() => register({ id, title, hint, parent }));
+	/** `shortName`, optional, is what menus and buttons call it. What the row is called: a top node by its name in place-names.js; one inside another by its own title, up to a colon. */
+	const title = $derived(parent === null ? placeName({ id, title: heading }) : heading.split(':')[0]);
+	$effect(() => register({ id, title: heading, shortName, hint, parent }));
 	/** The page's shelf, where a top node can be put away, to be brought back from Places (shelf.svelte.js). */
 	const shelf = /** @type {import('./shelf.svelte.js').Shelf | undefined} */ (getContext('shelf'));
 	const canPutAway = $derived(!!shelf && parent === null && shelf.has(id) && !shelf.place(id)?.held);
@@ -519,6 +522,10 @@
 	}
 	.end + .dismiss {
 		margin-left: 0;
+	}
+	/* Clear of the other buttons, however narrow the row. */
+	.head > :global(:has(+ .dismiss)) {
+		margin-right: 1.5rem;
 	}
 	.pin:hover,
 	.pin:focus-visible {

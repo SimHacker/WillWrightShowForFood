@@ -6,7 +6,7 @@
 import { fromList, withMore } from '@micropolis/pie';
 import { goTo, inside } from './places.svelte.js';
 import { piePrefs, setPieLock } from './pie-prefs.svelte.js';
-import { placeName } from './place-names.js';
+import { placeName, placeShortName } from './place-names.js';
 
 /** @typedef {import('@micropolis/pie').Item} Item */
 /** @typedef {import('@micropolis/pie').Pie} Pie */
@@ -19,10 +19,10 @@ const make = (list, label) => fromList(list, { label, labels: { radius: 70 } });
 function menuFor(parent, title) {
 	/** @type {Item[]} */
 	const items = inside(parent).map((p) => ({
-		label: placeName(p),
+		label: placeShortName(p),
 		about: p.hint || undefined,
 		action: { goto: p.id },
-		submenu: inside(p.id).length ? menuFor(p.id, p.title) : undefined
+		submenu: inside(p.id).length ? menuFor(p.id, placeName(p)) : undefined
 	}));
 	if (parent) items.unshift({ label: 'Go there', about: `Go to ${title}`, action: { goto: parent } });
 	return make(withMore(items, 8, 'More', (rest) => make(rest, `More of ${title}`)), title);
@@ -32,10 +32,10 @@ function menuFor(parent, title) {
 function shelfItem(shelf, p) {
 	const out = shelf?.out(p.id) ?? true;
 	return {
-		label: placeName(p),
+		label: placeShortName(p),
 		about: p.hint,
 		action: { goto: p.id },
-		submenu: out && inside(p.id).length ? menuFor(p.id, p.title) : undefined
+		submenu: out && inside(p.id).length ? menuFor(p.id, placeName(p)) : undefined
 	};
 }
 

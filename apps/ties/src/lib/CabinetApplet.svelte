@@ -4390,7 +4390,7 @@
 				<Outline id="pdp7-slots" title="Slots" hint="Which slot decides the next instruction and display word, and what the emulator costs" bind:open={slotsOpen}>
 					{@render slotsBody()}
 				</Outline>
-				<Outline id="pdp7-korz" title="Korz browser" hint="Browse the seas, their slots, and the JavaScript the resolver and the compiler generated. Read-only." bind:open={korzOpen}>
+				<Outline id="pdp7-korz" title="Korz Browser" hint="Browse the seas, their slots, and the JavaScript the resolver and the compiler generated. Read-only." bind:open={korzOpen}>
 					{@render korzBody()}
 				</Outline>
 			</Outline>

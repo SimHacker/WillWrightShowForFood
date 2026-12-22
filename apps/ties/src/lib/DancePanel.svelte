@@ -434,7 +434,7 @@
 			</div>
 		{/if}
 		{#if seed || jiggle || twist}
-			<Outline id="{id}-dance-seed" title="Music seed" hint="The switches twist the music: their word is hashed, so every combination skews, phases and picks its own effects. All off is the plain dance." summary={[digits, twist ? dance.twist || 'all off, plain' : ''].filter(Boolean).join(' · ')} pin={{ bar, id: 'music-seed' }}>
+			<Outline id="{id}-dance-seed" title="Music Seed" hint="The switches twist the music: their word is hashed, so every combination skews, phases and picks its own effects. All off is the plain dance." summary={[digits, twist ? dance.twist || 'all off, plain' : ''].filter(Boolean).join(' · ')} pin={{ bar, id: 'music-seed' }}>
 				{@render seedPanel(false)}
 			</Outline>
 		{/if}

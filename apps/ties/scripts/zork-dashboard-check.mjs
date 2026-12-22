@@ -38,7 +38,7 @@ async function bringOut(title, group) {
 ok('Zork starts', await until(/West of House/));
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/zork-start.png` });
 await bringOut('Zork Dashboard', /program/i);
-await bringOut('Lisps:', /inside/i);
+await bringOut('Lisp Data', /inside/i);
 ok('the dashboard finds you at West of House', await until(/West of House\s*WHOUS/, '.zork'));
 await p.locator('.term .paper input').first().focus();
 const say = async (line, room) => {

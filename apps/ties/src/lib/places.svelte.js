@@ -12,7 +12,7 @@ import { SvelteMap } from 'svelte/reactivity';
 import { reveal } from './outline-reveal.svelte.js';
 import { bringOut } from './shelf.svelte.js';
 
-/** @typedef {{ id: string, title: string, hint: string, parent: string | null, seq: number, drawn: boolean }} Place */
+/** @typedef {{ id: string, title: string, shortName?: string, hint: string, parent: string | null, seq: number, drawn: boolean }} Place */
 
 /** @type {SvelteMap<string, Place>} */
 export const places = new SvelteMap();
@@ -21,14 +21,14 @@ let seq = 0;
 /**
  * A node is drawn, with its title and the node it is in. Returns what to call when it is no
  * longer drawn (it stays known).
- * @param {{ id: string, title: string, hint?: string, parent: string | null }} p
+ * @param {{ id: string, title: string, shortName?: string, hint?: string, parent: string | null }} p
  */
 export function register(p) {
 	// Untracked: called from a node's effect, which must depend only on the node's own id,
 	// title and hint, not on the index it writes, or every node would wake every other.
 	untrack(() => {
 		const known = places.get(p.id);
-		places.set(p.id, { id: p.id, title: p.title, hint: p.hint ?? '', parent: p.parent, seq: known?.seq ?? seq++, drawn: true });
+		places.set(p.id, { id: p.id, title: p.title, shortName: p.shortName, hint: p.hint ?? '', parent: p.parent, seq: known?.seq ?? seq++, drawn: true });
 	});
 	return () =>
 		untrack(() => {

@@ -464,7 +464,7 @@ export const PROGRAMS = [
 	},
 	{
 		id: 'monitor',
-		title: 'TOPS-10 Monitor',
+		title: 'Monitor',
 		system: 'tops10',
 		about:
 			"TOPS-10's command level, which DEC called the monitor. Its prompt is the dot, and what is typed at it are monitor commands, each cut to as few letters as make it unique: DIR is DIRECTORY, R runs a program from SYS:. MUD's files are in [100,100], where the page logs in; DEC's programs are in SYS:, which is [1,4]. Control-C stops a program and comes back to the dot.",

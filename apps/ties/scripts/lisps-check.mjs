@@ -34,8 +34,8 @@ async function bringOut(title, group) {
 	}
 	if ((await twisty.getAttribute('aria-expanded')) !== 'true') await twisty.click();
 }
-await bringOut('Lisps:', /inside/i);
-await bringOut('Lisp duel', /program/i);
+await bringOut('Lisp Data', /inside/i);
+await bringOut('Lisp Duel', /program/i);
 ok('the console’s MacLisp is found', await until(/GUEST LISP: MacLisp on the console/));
 ok('its bases are read', await until(/IBASE\s*10\.\s*BASE\s*10\./, '.objects'));
 await p.locator('.term .paper input').first().focus();

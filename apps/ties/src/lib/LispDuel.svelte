@@ -38,7 +38,7 @@
 	}
 </script>
 
-<Outline id="pdp10-duel" {move} title="Lisp duel" hint="Two Lisps on two terminals of one PDP-10, casting changes of number base at each other" {summary}>
+<Outline id="pdp10-duel" {move} title="Lisp Duel" hint="Two Lisps on two terminals of one PDP-10, casting changes of number base at each other" {summary}>
 	<div {@attach watched}>
 		<p class="note">
 			MacLisp reads numbers in the base <code>IBASE</code> and prints them in the base <code>BASE</code>, and any program can change either. A spell here is a line typed at the other Lisp's terminal, for it to

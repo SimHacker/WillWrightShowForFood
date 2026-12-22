@@ -253,7 +253,7 @@ function forthProgram({ id, label, kernelFile, extras = [], pixie: withRings = t
 		// PIXIE rings panel: RSPPIX's bounds and front door, as for SYMELEC (pixie.s).
 		// LOAD puts a ring file in RSPPIX's area: its free list, reserve and permanent names.
 		rings: withRings
-			? [{ id: 'forth', label: 'Forth PIXIE Rings', beg: 'RBEG', end: 'REND', roots: 'RSAVINS', names: true, implant: { free: 'RFREE', endres: 'RENDRES', bot: 'RBOT', top: 'RTOP' } }]
+			? [{ id: 'forth', label: 'Forth Rings', beg: 'RBEG', end: 'REND', roots: 'RSAVINS', names: true, implant: { free: 'RFREE', endres: 'RENDRES', bot: 'RBOT', top: 'RTOP' } }]
 			: [],
 		// 8K is all of core the PDP-7 addresses without the memory extension, which the cabinet lacks.
 		coreWords: 8192,
@@ -358,7 +358,7 @@ export const PROGRAMS = [
 		// permanent one; TEMPDF, the one the pen draws into) and RSPPIX's stacks (BOT to TOP,
 		// LPBEG, LKBEG to LKEND), not rings. FREE, ENDRES, BOT and TOP are the same cells Forth's
 		// RSPPIX keeps, so a ring file saved from either machine LOADs into the other.
-		rings: [{ id: 'picture', label: 'SYMELEC picture structure', beg: 'BEG', end: 'END', roots: 'SAVINS', names: true, implant: { free: 'FREE', endres: 'ENDRES', bot: 'BOT', top: 'TOP' } }],
+		rings: [{ id: 'picture', label: 'SYMELEC Picture', beg: 'BEG', end: 'END', roots: 'SAVINS', names: true, implant: { free: 'FREE', endres: 'ENDRES', bot: 'BOT', top: 'TOP' } }],
 		hint: symelecHint,
 		// The listing, its Cambridge source, the as7 translation and the scan map (each line's rectangles
 		// on the scanned pages), ~1 MB together; fetched only when a view needs them.
