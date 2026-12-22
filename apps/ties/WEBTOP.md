@@ -12,8 +12,8 @@ It is moollm's webtop ([designs/webtop/](https://github.com/SimHacker/moollm/tre
 growing out of a working page, and it keeps that design's words: frames and concerns, the view
 record, the warehouse, the dispenser, the reference and the object, the card and its rungs.
 Lineage: HyperLook's warehouses, NeWS and owm's tab windows and pie menus, PSIBER's spikes,
-Gwern Branwen's gwern.net (its popups and transclusions, and the whole idea of publishing your work
-as a site like that), Ted Nelson's transclusion and side-by-side documents,
+Gwern Branwen's gwern.net (its popups and transclusions, and the whole idea of publishing your
+life's work -- and other people's -- as a site like that), Ted Nelson's transclusion and side-by-side documents,
 Kando's menu editor, the bags of Ultima Online and Glitch.
 
 ## Principles, as the webtop designs state them
