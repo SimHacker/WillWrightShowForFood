@@ -74,6 +74,19 @@
 		return () => clearInterval(id);
 	});
 
+	/**
+	 * The program's page, given to the frame as its own document so that it takes this page's
+	 * isolation policy. Fetched by the frame itself, the two could differ, and the browser would
+	 * then keep this page from reading it.
+	 */
+	let program = $state('');
+	$effect(() => {
+		fetch('/sketchpad/index.html')
+			.then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${r.status}`))))
+			.then((t) => (program = t))
+			.catch((e) => (program = `<p>Sketchpad did not load: ${e.message}</p>`));
+	});
+
 	/** Keys go to the program while the pointer is over it. It keeps a press from giving its frame the keyboard. */
 	function giveKeys() {
 		if (!(document.activeElement instanceof HTMLInputElement && document.activeElement.type === 'number')) win()?.focus();
@@ -118,7 +131,7 @@
 		<span>by <a href="https://alexwarth.github.io/">Alex Warth</a>, after Ivan Sutherland, 1963 · <a href="https://github.com/alexwarth/sutherland">source</a> · <a href="https://github.com/alexwarth/sutherland#controls-for-desktop">controls</a> · <a href="/machine/">Machine Room</a></span>
 	</header>
 	<div class="screen">
-		<iframe bind:this={frame} src="/sketchpad/index.html" title="Sketchpad, by Alex Warth" onpointerenter={giveKeys} onload={giveKeys}></iframe>
+		<iframe bind:this={frame} srcdoc={program} title="Sketchpad, by Alex Warth" onpointerenter={giveKeys} onload={giveKeys}></iframe>
 		<svg class="over" aria-hidden="true">
 			{#each now?.nodes ?? [] as n (n.key)}
 				{#if n.kind === 'constraint' && near.has(n.key)}
