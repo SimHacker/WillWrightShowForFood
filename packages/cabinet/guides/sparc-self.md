@@ -30,7 +30,7 @@ Self 4.0 could do this in 1995. The page only types for you: when someone comes 
 desktop w alsoOpenOnDisplay: 'player1:0'
 ```
 
-on a prompt of its own, from the socket server Sun left in Self but switched off in the release, "Commented out for release: this is a security loophole!" Here the network is your room and nothing else. You can type the same line yourself, or put `player1:0` in the "share screen with:" field.
+by leaving it in a file that Self looks for once a second. You can type the same line yourself, or put `player1:0` in the "share screen with:" field.
 
 ## Running it
 

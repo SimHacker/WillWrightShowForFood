@@ -39,8 +39,7 @@
 // { type: 'flush' }, { type: 'snapshot', id }, { type: 'restore', bytes }, { type: 'inspect' },
 // { type: 'ttya', text } and { type: 'ttyb', text } (bytes for the serial ports' receivers),
 // { type: 'listen', port } (connections to that port of Titan's address, 192.168.60.1, go to the
-// page as calls), { type: 'dial', port } (one to that port of the guest, a call with `dialed`, or
-// dialFailed), { type: 'callWrite', id, text } and { type: 'callClose', id },
+// page as calls), { type: 'callWrite', id, text } and { type: 'callClose', id },
 // { type: 'quiet', on } (what the guest sends a player who left is acknowledged, not reset),
 // { type: 'rsh', id, command } (run on the guest as root, answered by rshDone { id, status, output }),
 // { type: 'peek', from, count, ctx, fetch } (words through the MMU, `ctx` null for the current
@@ -464,13 +463,13 @@ let lastCall = 0;
 function listenForPage(port) {
 	if (listening.has(port)) return;
 	listening.add(port);
-	net.tcp.listen(port, (c) => callForPage(c, port, false));
+	net.tcp.listen(port, (c) => callForPage(c, port));
 }
-/** Gives a connection to the page as a call. @param {import('@wwsff/cabinet/sparc').Conn} c @param {number} port @param {boolean} dialed */
-function callForPage(c, port, dialed) {
+/** Gives a connection to the page as a call. @param {import('@wwsff/cabinet/sparc').Conn} c @param {number} port */
+function callForPage(c, port) {
 	const id = ++lastCall;
 	calls.set(id, c);
-	post({ type: 'call', id, port, remote: c.remote, dialed });
+	post({ type: 'call', id, port, remote: c.remote });
 	c.read((text) => post({ type: 'callData', id, text }));
 	c.closed((why) => {
 		calls.delete(id);
@@ -1074,12 +1073,6 @@ onmessage = (e) => {
 			return;
 		case 'quiet':
 			net.quiet = !!msg.on;
-			return;
-		case 'dial':
-			net.tcp.connect(GUEST_IP.join('.'), Number(msg.port)).then(
-				(c) => callForPage(c, Number(msg.port), true),
-				(e) => post({ type: 'dialFailed', port: msg.port, why: String(e?.message ?? e) })
-			);
 			return;
 		case 'rsh':
 			rshRun(net.tcp, GUEST_IP.join('.'), String(msg.command)).then(

@@ -2,8 +2,8 @@ recipe: self-4
 about: >
   Self 4.0 in a cmdtool under OpenWindows 3 with olwm, on both color screens. One X server has the
   two cgthrees as screens 0 and 1; Self starts on the first, and is told to open its world on the
-  second as well. room.self then starts Self's socket server, the prompt the page adds a room's players
-  through (VIRTUAL-NETWORK.md, "Self with several people"), and the cmdtool closes to its icon.
+  second as well. room.self then starts Self looking in its mailbox, through which the page adds a
+  room's players (VIRTUAL-NETWORK.md, "Self with several people"), and the cmdtool closes to its icon.
 include: [lib.yml]
 machine: { desktop: [2, 3] }
 from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
@@ -28,10 +28,8 @@ steps:
   - wait: { console: "put /usr/local/self-4.0/room.self", port: titan, within: 60 }
   - type: "'/usr/local/self-4.0/room.self' _RunScript\r"
   - wait: 15
-  - event: [titan, connect, 1275]
-  - wait: { console: "connected 1275", port: titan, within: 60 }
-  - event: [titan, close]
-  - wait: 5
+  - event: [titan, rsh, "mkdir -p /tmp/self-room; chmod 777 /tmp/self-room; echo \"'mail works' printLine\" > /tmp/self-room/new; mv /tmp/self-room/new /tmp/self-room/in; while test -f /tmp/self-room/in; do sleep 1; done; echo HEARD | tr A-Z a-z"]
+  - wait: { console: "heard\nrsh status 0", port: titan, within: 120 }
   - type: "{Open}"
     note: L7, Open; the cmdtool has the keyboard, and closes to its icon
   - wait: 10

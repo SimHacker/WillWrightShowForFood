@@ -66,7 +66,7 @@
 	import { consolePorts } from '../console-ports.js';
 	import { endOf, Monitor, SimCityConsoleTty, SunSerialTty } from '@wwsff/cabinet/lines';
 	import { SimCityCity, SimCityPort } from '@wwsff/simcitynet';
-	import { SELF_PORT, SelfPort } from '../self-port.js';
+	import { SelfPort } from '../self-port.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -514,30 +514,35 @@
 		});
 	});
 	/**
-	 * Self's page does the same for its world, on Self's own prompt. SimCity waits for a player's X
-	 * server by itself; Self would stop for everyone while it tried, so the page has the guest ping
-	 * the machine and ask its display first. A player who leaves takes their window with them:
-	 * `dropDisplay:` is room.self's. Until Self has done it, the adapter acknowledges what it still
-	 * draws there (`quiet`), since a connection reset under Self can hang its whole world.
+	 * Self's page does the same for its world, through Self's mailbox. SimCity waits for a player's X
+	 * server by itself; Self would stop for everyone while it tried, so the guest first pings the
+	 * machine and looks for olwm on its display. (An X server resets when its only client leaves, so
+	 * one that answers before olwm is there can drop Self's connection.) A player who leaves takes
+	 * their window with them: `dropDisplay:` is room.self's. Until Self has done it, the adapter
+	 * acknowledges what it still draws there (`quiet`), since a connection reset under Self can hang
+	 * its whole world.
 	 */
-	/** @param {string} p */
+	/** @param {number} p */
 	const displayOf = (p) => `player${p}:0`;
+	/** How many connections the guest has to a player's X server. @param {number} p */
+	const linesTo = async (p) => Number((await onGuest(`netstat | grep -c 'player${p}\\.6000 .*ESTABLISHED'`)).output.trim()) || 0;
 	/** @param {number} p @param {number} at */
 	async function addToSelf(p, at) {
 		const still = () => joins[p]?.at === at && selfPort.here;
 		for (let i = 0; i < 60 && still(); i++) {
 			if (i) await new Promise((ok) => setTimeout(ok, 5000));
-			const up = await onGuest(`/usr/etc/ping player${p} 2 && /usr/openwin/bin/xprop -display ${displayOf(String(p))} -root InterpRegistry`);
+			const up = await onGuest(`/usr/etc/ping player${p} 2 && /usr/openwin/bin/xprop -display ${displayOf(p)} -root | grep _SUN_WM_PROTOCOLS`);
 			if (up.status !== 0 || !still()) continue;
-			await selfPort.eval(`desktop w dropDisplay: '${displayOf(String(p))}'`);
-			const said = await selfPort.eval(`desktop w alsoOpenOnDisplay: '${displayOf(String(p))}'`);
+			await selfPort.run(`desktop w dropDisplay: '${displayOf(p)}'`);
+			const before = await linesTo(p);
+			const ran = await selfPort.run(`desktop w alsoOpenOnDisplay: '${displayOf(p)}'`);
 			if (!still()) return;
-			if (/a worldMorph/.test(said)) {
+			if (ran && (await linesTo(p)) > before) {
 				joins[p].in = true;
 				noteJoin('added', p, at);
 				return;
 			}
-			console.warn(`Self did not open its world on ${displayOf(String(p))}:`, said);
+			console.warn(`Self did not open its world on ${displayOf(p)}: ${ran ? 'no connection to it' : 'no answer from Self'}`);
 		}
 	}
 	$effect(() => {
@@ -548,7 +553,7 @@
 			for (const p of Object.keys(joins).map(Number)) {
 				if (here.includes(p)) continue;
 				delete joins[p];
-				selfPort.eval(`desktop w dropDisplay: '${displayOf(String(p))}'`).catch(() => {});
+				selfPort.run(`desktop w dropDisplay: '${displayOf(p)}'`);
 			}
 			for (const p of here) {
 				if (joins[p]) continue;
@@ -640,25 +645,26 @@
 		namesSent.clear();
 		gameCalls++;
 	});
-	/** Self's page: its world is the game, and its prompt, on the connection the page makes to it, the way in. */
+	/** Self's page: its world is the game, and its mailbox, over a shell on the guest, the way in. */
 	const selfPage = $derived(!!entry.tags?.language?.includes('self') && multiplayer);
-	const selfPort = new SelfPort(() => {
-		joins = {};
-		gameCalls++;
-	});
+	const selfPort = new SelfPort((command) => onGuest(command));
 	const gameHere = () => (selfPage ? selfPort.here : simcityHere());
 	/** What the page calls the program and what its players share. */
 	const playing = $derived(entry.tags?.language?.includes('self') ? { app: 'Self', it: 'world', window: 'opens its window' } : { app: 'SimCity', it: 'game', window: 'opens its windows' });
-	/** Connects to Self's socket server once the machine runs, and again if it goes. */
+	/** Asks Self for a sign of life once the machine runs, until it gives one. */
 	const running = $derived(!!stats);
 	$effect(() => {
-		void gameCalls;
-		void dialFails;
-		if (!selfPage || !running || selfPort.here) return;
-		const id = setTimeout(() => send({ type: 'dial', port: SELF_PORT }), dialFails ? 10_000 : 500);
-		return () => clearTimeout(id);
+		if (!selfPage || !running) return;
+		let on = true;
+		(async () => {
+			while (on && !selfPort.here) {
+				selfPort.here = await selfPort.run('nil');
+				if (selfPort.here) gameCalls++;
+				else await new Promise((ok) => setTimeout(ok, 3000));
+			}
+		})();
+		return () => (on = false);
 	});
-	let dialFails = $state(0);
 	/** Commands run on the guest as root, by id. @type {Map<number, (r: { status: number, output: string }) => void>} */
 	const shells = new Map();
 	let lastShell = 0;
@@ -1130,9 +1136,7 @@
 			} else if (msg.type === 'ttyb') portB.hear(sevenBits(msg.text));
 			else if (msg.type === 'call') {
 				if (msg.port === 7777) simcities.take(callOf(msg.id, msg.remote));
-				else if (msg.dialed && msg.port === SELF_PORT) selfPort.take(callOf(msg.id, msg.remote));
-			} else if (msg.type === 'dialFailed') dialFails++;
-			else if (msg.type === 'rshDone') {
+			} else if (msg.type === 'rshDone') {
 				shells.get(msg.id)?.(msg);
 				shells.delete(msg.id);
 			} else if (msg.type === 'callData') calls.get(msg.id)?.hear(msg.text);

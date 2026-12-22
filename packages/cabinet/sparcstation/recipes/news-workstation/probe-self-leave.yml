@@ -9,25 +9,20 @@ machine: { desktop: [2, 3] }
 from: { snapshot: snaps/news-workstation/self-4.zip }
 peers:
   - player: 1
-    from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    from: { snapshot: snaps/news-workstation/simcitynet-x11-guest.zip }
     steps:
-      - openwin-olwm
       - wait: { see: see/welcome-to-self.png, screen: 2, within: 1500 }
         note: m0's world, on m1's screen
       - wait: { stable: 3, screen: 2, within: 300 }
       - mark: arrived
       - shot: arrived
 steps:
-  - event: [titan, connect, 1275]
-  - wait: { console: "connected 1275", port: titan, within: 120 }
-  - wait: 5
-  - serial: { text: "3 + 4\n", port: titan }
-  - wait: 10
-  - event: [titan, rsh, "until /usr/openwin/bin/xprop -display player1:0 -root InterpRegistry > /dev/null 2>&1; do sleep 5; done; echo X IS UP | tr A-Z a-z"]
+  # Until olwm is there: an X server resets when its only client leaves, and xprop would be that client.
+  - event: [titan, rsh, "until /usr/openwin/bin/xprop -display player1:0 -root 2>&1 | grep _SUN_WM_PROTOCOLS > /dev/null; do sleep 5; done; echo X IS UP | tr A-Z a-z"]
   - wait: { console: "x is up", port: titan, within: 900 }
-  - serial: { text: "desktop w alsoOpenOnDisplay: 'player1:0'\n", port: titan }
-  - wait: 120
-  - shot: { name: after, screen: 2 }
+  - event: [titan, rsh, "mkdir -p /tmp/self-room; chmod 777 /tmp/self-room; echo \"desktop w alsoOpenOnDisplay: 'player1:0'\" > /tmp/self-room/new; mv /tmp/self-room/new /tmp/self-room/in; while test -f /tmp/self-room/in; do sleep 1; done; echo ADDED | tr A-Z a-z"]
+  - wait: { console: "added\nrsh status 0", port: titan, within: 120 }
+  - wait: 90
   - event: [room, quiet]
   - event: [room, leave, 1]
   - wait: 5
@@ -36,11 +31,11 @@ steps:
   - point: { at: [300, 500], screen: 2 }
   - point: { at: [600, 600], screen: 2 }
   - wait: 20
-  - serial: { text: "desktop w dropDisplay: 'player1:0'\n", port: titan }
-  - wait: 20
-  - serial: { text: "desktop w winCanvases size\n", port: titan }
+  - event: [titan, rsh, "mkdir -p /tmp/self-room; chmod 777 /tmp/self-room; echo \"desktop w dropDisplay: 'player1:0'\" > /tmp/self-room/new; mv /tmp/self-room/new /tmp/self-room/in; while test -f /tmp/self-room/in; do sleep 1; done; echo DROPPED | tr A-Z a-z"]
+  - wait: { console: "dropped\nrsh status 0", port: titan, within: 120 }
   - wait: 20
   - point: { at: [700, 200], screen: 2 }
-  - serial: { text: "6 * 7\n", port: titan }
-  - wait: { console: "42", port: titan, within: 60 }
+  - wait: 20
+  - event: [titan, rsh, "mkdir -p /tmp/self-room; chmod 777 /tmp/self-room; echo \"(desktop w winCanvases size) printLine\" > /tmp/self-room/new; mv /tmp/self-room/new /tmp/self-room/in; while test -f /tmp/self-room/in; do sleep 1; done; echo COUNTED | tr A-Z a-z"]
+  - wait: { console: "counted\nrsh status 0", port: titan, within: 120 }
   - shot: { name: left, screen: 2 }

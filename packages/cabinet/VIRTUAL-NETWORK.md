@@ -997,13 +997,18 @@ alsoOpenOnDisplay: displayName`. `addWindowOnDisplay:Bounds:`, in `worldMorph.se
 window, gives it a **hand** of its own in a random color, sends that window's mouse and keyboard to
 that hand, and puts edges of the same color round the window.
 
-- **The way in.** Self has a socket server, port 1275, with a Self prompt for each connection; Sun
-  left it out of the 1995 startup as "a security loophole". The `self-4` snapshot has it running, from
-  [`room.self`](sparcstation/news-workstation/room.self). The page connects to it from Titan (the
-  worker's `dial`) and talks to it through [`self-port.js`](../../apps/ties/src/lib/self-port.js).
+- **The way in** is a mailbox. Once a second Self looks for the file `/tmp/self-room/in`, runs the Self
+  in it, and removes it, which is the answer. The `self-4` snapshot has it running, from
+  [`room.self`](sparcstation/news-workstation/room.self). The page writes the file over rsh, through
+  [`self-port.js`](../../apps/ties/src/lib/self-port.js). Self has a socket server too, on port 1275,
+  but it waits for SIGIO, and in a resumed snapshot it sometimes never heard a connection, while the
+  world and its timers ran on.
 - **Adding a player.** Self would stop for everyone while it waited for an X server that isn't there,
-  so the page first has the guest ping the player's machine and ask its display with `xprop`, over
-  rsh, every 5 seconds up to 60 times. Then it sends `desktop w alsoOpenOnDisplay: 'player1:0'`.
+  so the page first has the guest ping the player's machine and look for olwm on its display with
+  `xprop`, every 5 seconds up to 60 times. An X server that answers isn't enough: it resets when its
+  only client leaves, and with `xprop` as that client, Self once connected during the reset and hung.
+  Then it sends `desktop w alsoOpenOnDisplay: 'player1:0'`, and counts the guest's connections to the
+  player's port 6000 to see that it worked.
 - **When someone leaves,** a reset is the wrong answer for Self, though it is right for SimCity (below).
   Self's X I/O error handler throws away the process that was drawing, which is the one that runs the
   whole world, in the middle of a call; in 4 of 5 runs the VM then slept in `sigpause` for good, its
@@ -1012,8 +1017,8 @@ that hand, and puts edges of the same color round the window.
   dropDisplay: 'player1:0'`, which is `room.self`'s: it stops the world, forgets that display's window,
   buffer, hand and edges without a word to its X server, and starts the world again. 6 of 6 runs carried
   on, with Self told 25 seconds late and the pointer moving meanwhile.
-- **A display that won't open** makes Self ask: Try Again, Try Local Display, or Give Up. `self-port.js`
-  gives up, and the page tries again 5 seconds later.
+- **A display that won't open** makes Self ask in its cmdtool: Try Again, Try Local Display, or Give Up.
+  The mailbox waits until somebody answers, hence the checks before each player is added.
 - **The guest's page** is `self-4-guest` (`runs.joiner`), on the same snapshot as SimCity's guest.
 - **Tested** by `probe-self-two-machines.yml` and `probe-self-leave.yml`, and by two browser contexts on
   one computer, each with a page of its own: added about 9 seconds after both opened, dropped when the
