@@ -278,9 +278,9 @@ entries:
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/virtuoso.zip, input: [openwindows, tnt] }
     picture: /packs/sparc/snaps/news-workstation/virtuoso.png?14b46fd5
   - id: garnet
-    title: SPARCstation SunOS 4.1.4 Garnet 3.0
+    title: SPARCstation SunOS 4.1.4 Brad Myers' Garnet 3.0
     path: systems/news-workstation/garnet
-    name: "Garnet 3.0"
+    name: "Brad Myers' Garnet 3.0"
     also: [applications]
     description: "Garnet 3.0, Brad Myers's user interface toolkit from Carnegie Mellon (1987-1994), on CMU Common Lisp 18a under OpenWindows 3: constraints as formulas, interactors, gadgets, and the demos controller open with a button for each demo. Gilt, Lapidary and C32 are loaded too: type (gilt:do-go), (lapidary:do-go) or (c32:do-go) at the Lisp prompt."
     tags: { by: [brad-myers], system: sunos-4-1-4, window-system: x11, language: lisp, year: 1994 }
