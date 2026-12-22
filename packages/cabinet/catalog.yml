@@ -1,8 +1,8 @@
 # The Machine Room's part of the catalog tree (CARTRIDGES.md §7a): the folders everything else sits in.
 # Entries live beside what they describe: tapes/catalog.yml for the PDP-7 programs,
 # disks/apple2/APPS.yml for the Apple apps, its/catalog.yml for the PDP-10's. Paths are slugs; titles are declared here once.
-# The root is the welcome at /machine/. `featured` is curated, not everything: the few worth
-# trying first, by entry id, each a link straight to it.
+# The root is the welcome at /machine/. `featured` is curated, not everything: the ones
+# worth trying first, by entry id, in this order, each a picture that links straight to it.
 root:
   title: Machine Room
   description: >-
@@ -11,24 +11,37 @@ root:
     microM8's Apple ][, and a SPARCstation 2 running SunOS 4.1.4 with NeWS, X11 and SunView, and
     Solaris 2.1. Pick one from the tree, or start with these.
   featured:
-    - zork
-    - mud
+    - pizzatool
     - simcity-hyperlook
-    - simcitynet-x11
     - self-4
+    - garnet
+    - simcitynet-x11
+    - zork
     - news-workstation-snapshotted
-    - apple2:zork
-    - unix
-    - symelec
     - sketchpad
-    - duel
-    - forth
-    - macsyma
-    - ultimate-hand
+    - hyperlook
+    - psiber
+    - mud
+    - symelec
+    - nemacs
+    - cam
+    - sunview-sdi
     - apple2:little-computer-people
+    - unix
+    - forth
+    - goodnews
+    - framemaker
+    - mosaic
+    - macsyma
+    - maclisp
+    - adventure
+    - duel
+    - ultimate-hand
+    - apple2:zork
     - apple2:mind-mirror
     - apple2:wizardry
     - apple2:hopkins-forth
+    - openboot
 folders:
   - { path: games, title: Games, order: 1 }
   - { path: games/infocom, title: Infocom }

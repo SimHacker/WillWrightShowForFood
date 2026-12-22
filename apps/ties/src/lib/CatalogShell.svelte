@@ -1002,9 +1002,6 @@
 		font-weight: 600;
 		opacity: 0.75;
 	}
-	.featured li {
-		margin: 0.5rem 0;
-	}
 	li.root > a {
 		font-weight: 600;
 	}
@@ -1045,6 +1042,32 @@
 		height: 5.5rem;
 		object-fit: cover;
 		margin: 0.1rem 0.75rem 0.25rem 0;
+	}
+	/* The ones to start with: pictures in a grid, each over its name and the start of its note. */
+	.contents.featured {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+		gap: 1.1rem 1rem;
+		padding-bottom: 1rem;
+	}
+	.contents.featured li {
+		margin: 0;
+	}
+	.featured .picture.card {
+		display: block;
+		float: none;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		margin: 0 0 0.35rem;
+		cursor: pointer;
+	}
+	.featured .note {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		overflow: hidden;
 	}
 	.enlarged {
 		position: fixed;
