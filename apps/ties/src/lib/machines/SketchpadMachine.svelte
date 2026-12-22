@@ -1,8 +1,24 @@
 <script>
-	// Alex Warth's Sketchpad beside its own data structures, live: the program in a frame, what is
+	// The machine for the catalog's Sketchpad: Alex Warth's Sketchpad beside its own data structures, live: the program in a frame, what is
 	// in its memory as a list and as a map of what refers to what, and labels over the drawing.
 	// Pointing at anything in one lights it in the others (lib/sketchpad/read.js does the reading).
-	import { onMount } from 'svelte';
+	import { onMount, setContext } from 'svelte';
+	import AboutPanel from '$lib/AboutPanel.svelte';
+	import GuideDoc from '$lib/GuideDoc.svelte';
+	import MachineToolbar from '$lib/MachineToolbar.svelte';
+	import Outline from '$lib/Outline.svelte';
+	import { OutlineOrder } from '$lib/outline-order.svelte.js';
+	import PagePrefs from '$lib/PagePrefs.svelte';
+	import PieGuide from '$lib/PieGuide.svelte';
+	import PlacesPie from '$lib/PlacesPie.svelte';
+	import ShelfNote from '$lib/ShelfNote.svelte';
+	import VideoSeries from '$lib/VideoSeries.svelte';
+	import WebPanel from '$lib/WebPanel.svelte';
+	import { stackFor } from '$lib/input-stack.js';
+	import { Shelf } from '$lib/shelf.svelte.js';
+	import { toolbar } from '$lib/toolbar.svelte.js';
+	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { TOUR } from '$lib/sketchpad/videos.js';
 	import { exportState, importState, look, movePoint, openDrawing, pointAt } from '$lib/sketchpad/read.js';
 
 	/** @typedef {import('$lib/sketchpad/read.js').Node} Node */
@@ -111,25 +127,84 @@
 			trouble = err instanceof Error ? err.message : String(err);
 		}
 	}
+	/** The data beside the drawing, or the drawing with the whole width. */
+	let showData = $state(true);
+
+	const bar = toolbar('sketchpad');
+	const shelf = new Shelf('shelf:sketchpad');
+	setContext('shelf', shelf);
+	$effect(() => () => shelf.dispose());
+	const outline = new OutlineOrder('sketchpad-outline-order', ['sketchpad-viewer', 'sketchpad-guide', 'sketchpad-videos', 'sketchpad-guide-room', 'sketchpad-pies', 'sketchpad-prefs', 'sketchpad-about']);
+	const plan = stackFor('sketchpad-workstation', undefined, [], []).options.places;
+	$effect(() => {
+		shelf.places = [
+			{ id: 'sketchpad-guide', title: 'Guide: Sketchpad', hint: 'What Sketchpad was, who made it and this one, and a first drawing to follow', group: 'program' },
+			{ id: 'sketchpad-videos', title: 'Videos', hint: "Alex Warth's A Guided Tour of Sketchpad, every part of it", group: 'program' },
+			{ id: 'sketchpad-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
+			{ id: 'sketchpad-pies', title: 'Pie menus', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
+			{ id: 'sketchpad-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the drawing', group: 'page', held: !!webPanel.view },
+			{ id: 'sketchpad-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
+			{ id: 'sketchpad-about', title: 'About Machine Room', hint: 'What the Machine Room is, and the people and projects it stands on', group: 'page' }
+		];
+		shelf.plan = plan?.on ? /** @type {import('$lib/shelf.svelte.js').ShelfPlan} */ (plan.params) : {};
+	});
+	$effect(() => {
+		const off = [bar.offer('live-data', 'Live Data', dataButton, 'control', []), bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['sketchpad-prefs'])];
+		return () => off.forEach((f) => f());
+	});
+	const NODES = { 'sketchpad-viewer': viewerNode, 'sketchpad-guide': guideNode, 'sketchpad-videos': videosNode, 'sketchpad-guide-room': roomGuideNode, 'sketchpad-pies': piesNode, 'sketchpad-prefs': prefsNode, 'sketchpad-about': aboutNode };
+	/** What this page keeps in this browser. */
+	const PREF_KEYS = [/^shelf:sketchpad$/, /^toolbar-sketchpad$/, /^sketchpad-/, /^outline:sketchpad-/];
+
 	/** @param {string} key */
 	const pick = (key) => (picked = picked === key ? '' : key);
 </script>
-
-<svelte:head>
-	<title>Sketchpad, Live · Machine Room</title>
-	<meta name="description" content="Alex Warth's reimplementation of Ivan Sutherland's Sketchpad, beside its own data structures as you draw." />
-</svelte:head>
 
 {#snippet ref(/** @type {string} */ key)}
 	{@const n = nodes.get(key)}
 	{#if n}<button type="button" class="ref" onpointerenter={() => (pointed = key)} onpointerleave={() => (pointed = '')} onclick={() => (picked = key)}>{n.name}</button>{/if}
 {/snippet}
 
-<main>
-	<header>
-		<h1>Sketchpad</h1>
-		<span>by <a href="https://alexwarth.github.io/">Alex Warth</a>, after Ivan Sutherland, 1963 · <a href="https://github.com/alexwarth/sutherland">source</a> · <a href="https://github.com/alexwarth/sutherland#controls-for-desktop">controls</a> · <a href="/machine/">Machine Room</a></span>
-	</header>
+{#snippet dataButton()}
+	<button type="button" aria-pressed={showData} title="Show what is in Sketchpad's memory beside the drawing" onclick={() => (showData = !showData)}>Live Data</button>
+{/snippet}
+{#snippet placesButton(/** @type {boolean} */ compact)}
+	<PlacesPie {compact} {shelf} />
+{/snippet}
+{#snippet guideNode()}
+	<Outline id="sketchpad-guide" opened move={outline.move} detach title="Guide: Sketchpad" hint="What Sketchpad was, who made it and this one, and a first drawing to follow">
+		<GuideDoc at="packages/cabinet/guides/sketchpad.md" />
+	</Outline>
+{/snippet}
+{#snippet videosNode()}
+	<Outline id="sketchpad-videos" opened move={outline.move} title="Videos" hint="Alex Warth's A Guided Tour of Sketchpad, every part of it" summary="{TOUR.videos.length} parts">
+		<VideoSeries series={TOUR} />
+	</Outline>
+{/snippet}
+{#snippet roomGuideNode()}
+	<Outline id="sketchpad-guide-room" move={outline.move} detach title="Guide: the Machine Room" hint="How these pages work: the outline, Places, the pies, the toolbar">
+		<GuideDoc at="packages/cabinet/guides/machine-room.md" />
+	</Outline>
+{/snippet}
+{#snippet viewerNode()}
+	<WebPanel id="sketchpad-viewer" move={outline.move} />
+{/snippet}
+{#snippet piesNode()}
+	<PieGuide machine="sketchpad" move={outline.move} />
+{/snippet}
+{#snippet prefsNode()}
+	<Outline id="sketchpad-prefs" move={outline.move} title="Machine Room Preferences" hint="Back to how this page first came: the toolbar, or everything the page keeps in this browser">
+		<PagePrefs {bar} keys={PREF_KEYS} kept="your drawings, if you exported them" pies="sketchpad-pies" />
+	</Outline>
+{/snippet}
+{#snippet aboutNode(away = false)}
+	<AboutPanel {away} {bar} machine="sketchpad" move={outline.move} />
+{/snippet}
+
+<p class="by">
+	By <a href="https://alexwarth.github.io/">Alex Warth</a> at <a href="https://www.inkandswitch.com/project/sketchpad/">Ink &amp; Switch</a>, after Ivan Sutherland's Sketchpad of 1963 · <a href="https://github.com/alexwarth/sutherland">source</a>, MIT licence · <a href="https://github.com/alexwarth/sutherland#controls-for-desktop">controls</a>
+</p>
+<div class={['work', { wide: !showData }]}>
 	<div class="screen">
 		<iframe bind:this={frame} srcdoc={program} title="Sketchpad, by Alex Warth" onpointerenter={giveKeys} onload={giveKeys}></iframe>
 		<svg class="over" aria-hidden="true">
@@ -145,7 +220,7 @@
 			{/each}
 		</svg>
 	</div>
-	<section class="data" aria-label="Live data">
+	<section class="data" aria-label="Live data" hidden={!showData}>
 		<div class="bar">
 			{#each now?.drawings ?? [] as d (d.id)}
 				<button type="button" aria-pressed={d.id === now?.drawing} title="Drawing {d.id}: {d.count} things" onclick={() => openDrawing(win(), d.id)}>{d.id}{d.count ? '•' : ''}</button>
@@ -176,7 +251,7 @@
 			<p>Nothing drawn yet. Hold ⌘ (or the Windows key) and click in the drawing to draw lines. Then point at a line and press H to make it level or upright, and hold Space to solve.</p>
 		{:else}
 			<h2>Map</h2>
-			<svg class="map" viewBox="0 0 430 {map.height}" role="img" aria-label="What refers to what: things, their points, and constraints">
+			<svg class="map" viewBox="0 0 510 {map.height}" role="img" aria-label="What refers to what: things, their points, and constraints">
 				{#each map.links as l, i (i)}
 					{@const a = map.at.get(l.from)}
 					{@const b = map.at.get(l.to)}
@@ -195,7 +270,7 @@
 			</svg>
 			{#each groups as g (g.kind)}
 				<details open>
-					<summary>{g.title} <span class="count">{g.list.length}</span>{#if g.kind === 'constraint'} <span class="count">off by {now.error.toFixed(1)} in all</span>{/if}</summary>
+					<summary>{g.title} <span class="count">{g.list.length}</span>{#if g.kind === 'constraint'}&nbsp;<span class="count">off by {now.error.toFixed(1)} in all</span>{/if}</summary>
 					<ul>
 						{#each g.list as n (n.key)}
 							<li>
@@ -207,42 +282,50 @@
 			{/each}
 		{/if}
 	</section>
-</main>
+</div>
+<MachineToolbar {bar} label="Sketchpad's toolbar">
+	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
+</MachineToolbar>
+<PlacesPie button={false} side={true} {shelf} />
+<section class="panels" aria-label="Sketchpad's outline">
+	{#if shelf.has('sketchpad-about') && !shelf.out('sketchpad-about')}{@render aboutNode(true)}{/if}
+	{#each outline.order.filter((k) => shelf.out(k)) as key (key)}
+		{@render NODES[/** @type {keyof typeof NODES} */ (key)]?.()}
+	{/each}
+	<ShelfNote {shelf} />
+</section>
 
 <style>
-	main {
+	.work {
 		--instance: #d9f;
 		--line: #8cf;
 		--arc: #6db;
 		--point: #fd5;
 		--constraint: #f96;
 		display: grid;
-		grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(18rem, 27rem);
-		height: 100dvh;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(16rem, 24rem);
+		height: max(26rem, 72dvh);
 		background: #111;
 		color: #ddd;
 		font: 0.85rem system-ui, sans-serif;
 	}
-	header {
-		grid-column: 1 / -1;
+	.work.wide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.by {
+		margin: 0.2rem 0 0.4rem;
+		font-size: 0.85rem;
+	}
+	.panels {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0 0.7rem;
-		padding: 0.25rem 0.6rem;
+		flex-direction: column;
+		margin-top: 0.6rem;
 	}
-	h1 {
-		margin: 0;
-		font-size: 1.1rem;
-	}
-	h2,
+	.data h2,
 	summary {
 		margin: 0.4rem 0 0.2rem;
 		font-size: 0.9rem;
 		font-weight: bold;
-	}
-	a {
-		color: #9cf;
 	}
 	.screen {
 		position: relative;
@@ -279,7 +362,7 @@
 		align-items: center;
 		gap: 0.25rem;
 	}
-	button,
+	.work button,
 	.file {
 		padding: 0.15rem 0.45rem;
 		border: 1px solid #555;
@@ -291,6 +374,7 @@
 	}
 	button[aria-pressed='true'] {
 		border-color: #9cf;
+		background: light-dark(#cfe3ff, #234);
 	}
 	.file:focus-within {
 		outline: 2px solid #9cf;
@@ -389,8 +473,9 @@
 	.over text { fill: #ddd; }
 	.over text.constraint { fill: var(--constraint); }
 	@media (max-width: 700px) {
-		main {
-			grid-template: auto 55dvh minmax(0, 1fr) / minmax(0, 1fr);
+		.work {
+			height: auto;
+			grid-template: 60dvh minmax(0, 40dvh) / minmax(0, 1fr);
 		}
 		.data {
 			border-left: 0;

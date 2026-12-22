@@ -1,0 +1,18 @@
+# The page around Alex Warth's Sketchpad: what is out in its outline at the start, and how its
+# menu lists the rest (apps/ties/WEBTOP.md, "The shelf"). Sketchpad reads the keyboard and mouse itself.
+
+sketchpad-workstation:
+  kind: machine
+  name: Sketchpad
+  about: Alex Warth's Sketchpad in the browser, with its guide and his videos out at the start.
+  devices: {}
+  options:
+    places:
+      on: true
+      about: What is out in the outline at the start, and how the base menu lists the rest.
+      start: { program: true }
+      top: [program]
+      groups:
+        program: { title: Program, about: "The guide to Sketchpad and Alex's videos" }
+        guides: { title: Help }
+        page: { title: Settings, about: "Preferences, and what this page shows" }

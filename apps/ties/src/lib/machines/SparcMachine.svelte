@@ -37,6 +37,8 @@
 	import { openNodeWindow } from '../node-window.js';
 	import MachineToolbar from '../MachineToolbar.svelte';
 	import Outline from '../Outline.svelte';
+	import EngelbartPanel from '../EngelbartPanel.svelte';
+	import { strikes } from '@wwsff/cabinet/engelbart';
 	import { OutlineOrder } from '../outline-order.svelte.js';
 	import PagePrefs from '../PagePrefs.svelte';
 	import PieGuide from '../PieGuide.svelte';
@@ -523,7 +525,7 @@
 		{ id: 'sparc-guide-solaris', title: 'Guide: Solaris 2.1', at: 'packages/cabinet/guides/sparc-solaris.md', hint: 'Booting, logging in, and starting OpenWindows 3.1', systems: ['solaris21'] }
 	];
 	const guides = $derived(GUIDES.filter((g) => g.at === entry.guide || g.systems.includes(system)));
-	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
+	const ORDER = ['sparc-screen', 'sparc-screen-bwtwo', 'sparc-screen-cgthree', 'sparc-screen-cgthree-2', 'sparc-keys', 'sparc-engelbart', 'sparc-simcity', ...GUIDES.map((g) => g.id), 'sparc-pies', 'sparc-run', 'sparc-sunos', 'sparc-memory', 'sparc-map', 'sparc-disk', 'sparc-net', 'sparc-snaps', 'sparc-serial', 'sparc-serial-b', 'sparc-prefs', 'sparc-about'];
 
 	/**
 	 * SimCity for X11's page: its Tcl on the connection it dials to Titan's 7777 (simcitynet.tcl's
@@ -656,6 +658,7 @@
 		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide || (!guides.some((o) => o.at === entry.guide) && g.id === 'sparc-guide-room') })),
 		...(simcityPage ? [{ id: 'sparc-simcity', title: "SimCity's console", hint: "SimCity's Tcl, on the connection it dials to Titan", group: 'program' }] : []),
 		{ id: 'sparc-keys', title: 'The Sun keyboard', hint: 'The keys a host keyboard lacks, and the whole keyboard', group: 'input' },
+		{ id: 'sparc-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'input' },
 		{ id: 'sparc-screen', title: 'The screen', hint: 'The pointer, the keyboard, and the screen filling the window', group: 'screens' },
 		...(multi ? cards.map((_, slot) => ({ id: screenNode(slot), title: screenTitle(slot), hint: 'Where this screen is shown', group: 'screens', held: where[slot] === 'node' && !wins[slot] && !!nodeOpen[slot] })) : []),
 		{ id: 'sparc-run', title: 'Run', hint: 'How fast it runs, and Stop-A back to the PROM', group: 'machine' },
@@ -1154,6 +1157,17 @@
 		held = isDown ? held | bit : held & ~bit;
 		send({ type: 'button', n, down: isDown });
 	}
+
+	/** Engelbart's keyset strikes the Sun keyboard's keys, and his mouse is the Sun's. @type {import('@wwsff/cabinet/engelbart').Port} */
+	const keysetPort = {
+		name: 'the Sun keyboard and mouse',
+		type: (text) => {
+			for (const k of strikes(mapper.keyboard, text)) send({ type: 'key', ...k });
+		},
+		span: { x: 1152, y: 900 },
+		move: (dx, dy) => send({ type: 'mouse', dx, dy }),
+		button: (n, down) => press(n, down)
+	};
 
 	/** Buttons up, when the pointer leaves the screen or the screen loses the focus. */
 	function releasePointer() {
@@ -2080,6 +2094,8 @@
 						</p>
 					{/if}
 				</Outline>
+			{:else if key === 'sparc-engelbart'}
+				<Outline id="sparc-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 			{:else if key === 'sparc-keys'}
 				<Outline id="sparc-keys" icon="⌨️" move={moveNode} title="The Sun keyboard" hint="Stop, Again, Props, Copy, Paste, Help and the other keys a host keyboard lacks, and the whole Type 5" summary={latched.length ? 'keys held' : ''} pin={{ bar, id: 'sun-keyboard' }}>
 					<p class="row"><Pinnable {bar} id="sun-keys" /></p>

@@ -1,4 +1,4 @@
-// Headless check of Sketchpad with its live data (/machine/sketchpad/): lines drawn with the mouse
+// Headless check of Sketchpad with its live data (/machine/applications/sketchpad/): lines drawn with the mouse
 // show up in the list and the map, a constraint shows and solves, a dragged point's numbers follow,
 // a number typed in moves the point, and a file saved and opened again gives the same drawing.
 //
@@ -16,7 +16,8 @@ const p = await (await b.newContext({ viewport: { width: 1300, height: 850 }, ac
 p.on('pageerror', (e) => ok(`page error: ${e.message}`, false));
 await p.goto(`${BASE}/machine/sketchpad/`);
 await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
-const box = await p.locator('iframe').boundingBox();
+ok('the old address goes to the catalog\'s', p.url().includes('/machine/applications/sketchpad'));
+const box = await p.locator('.screen iframe').boundingBox();
 const at = (x, y) => [box.x + x, box.y + y];
 const count = (title) => p.locator('details', { hasText: title }).locator('li').count();
 await p.mouse.click(...at(80, 80));
@@ -60,6 +61,37 @@ await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
 await p.locator('.file input').setInputFiles({ name: 'sketchpad.json', mimeType: 'application/json', buffer: readFileSync(file) });
 await p.waitForTimeout(500);
 ok('and opens again, constraint and all', (await count('Lines')) === 3 && (await count('Constraints')) === 1);
+const panel = p.locator('.series');
+ok('the videos are all listed', (await panel.locator('li').count()) === 11);
+await panel.locator('li button').nth(4).click();
+ok('and the one picked is in the player', /RZbovHCTwMc.*list=PLMogI9O83LiI/.test((await panel.locator('iframe').getAttribute('src')) ?? ''));
+ok('the guide is there', await p.getByText('Your first drawing').first().waitFor({ timeout: 8000 }).then(() => true, () => false));
+if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/sketchpad-page.png`, fullPage: true });
+if (process.env.PICTURE) {
+	// The catalog's picture: a hexagon as a master, and a field of it.
+	await p.reload();
+	await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
+	await p.getByRole('button', { name: 'Live Data' }).click();
+	await p.waitForTimeout(500);
+	const s = await p.locator('.screen').boundingBox();
+	const [cx, cy, r] = [s.x + s.width / 2, s.y + s.height / 2, 90];
+	const corner = (i) => [cx + r * Math.cos((i * Math.PI) / 3), cy + r * Math.sin((i * Math.PI) / 3)];
+	await p.mouse.move(cx, cy);
+	await p.keyboard.down('Meta');
+	for (let i = 0; i <= 6; i++) (await p.mouse.move(...corner(i % 6), { steps: 4 }), await p.waitForTimeout(80), await p.mouse.down(), await p.waitForTimeout(60), await p.mouse.up());
+	await p.keyboard.up('Meta');
+	await p.keyboard.press('2');
+	const h = r / 2; // an instance comes in at half size
+	for (let q = -4; q <= 4; q++)
+		for (let k = -3; k <= 3; k++) {
+			await p.mouse.move(cx + q * h * 1.5, cy + (k + (q % 2 ? 0.5 : 0)) * h * Math.sqrt(3), { steps: 3 });
+			await p.keyboard.press('Shift+Digit1');
+			await p.waitForTimeout(50);
+		}
+	await p.mouse.move(s.x + 8, s.y + 8);
+	await p.waitForTimeout(4000);
+	await p.screenshot({ path: process.env.PICTURE, clip: { x: cx - 320, y: cy - 240, width: 640, height: 480 } });
+}
 await b.close();
 console.log(bad ? `${bad} FAILED` : 'ALL OK');
 process.exit(bad ? 1 : 0);

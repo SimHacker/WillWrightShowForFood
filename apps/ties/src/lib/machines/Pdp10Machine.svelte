@@ -26,6 +26,7 @@
 	import MachineToolbar from '../MachineToolbar.svelte';
 	import Pdp10Memory from '../Pdp10Memory.svelte';
 	import Outline from '../Outline.svelte';
+	import EngelbartPanel from '../EngelbartPanel.svelte';
 	import PagePrefs from '../PagePrefs.svelte';
 	import PieGuide from '../PieGuide.svelte';
 	import Pinnable from '../Pinnable.svelte';
@@ -276,7 +277,9 @@
 	const programs = $derived([...offered].sort((a, b) => Number(b.id === mine) - Number(a.id === mine)));
 	const its = catalog.entry('its');
 
-	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork-map', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
+	/** Engelbart's keyset types at the console teletype. ITS and TOPS-10 take rubout and control U. @type {import('@wwsff/cabinet/engelbart').Port} */
+	const keysetPort = { name: 'the console teletype', type: (text) => pdp10.type(text) };
+	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork-map', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-engelbart', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 
 	/**
@@ -297,6 +300,7 @@
 		{ id: 'pdp10-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
 		{ id: 'pdp10-run', title: 'Run: the KA10', hint: 'Starting again, how fast it runs, and what it has done', group: 'machine' },
+		{ id: 'pdp10-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'pdp10-disks', title: 'Disks: the four RP03 packs', hint: 'The packs it boots from', group: 'machine' },
 		{ id: 'pdp10-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and come back to it later', group: 'machine' },
 		...(pdp10.dance ? [{ id: 'pdp10-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
@@ -1302,6 +1306,8 @@
 			{:else if key === 'pdp10-duel'}<LispDuel move={moveNode} />
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}
+			{:else if key === 'pdp10-engelbart'}
+				<Outline id="pdp10-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 			{:else if key === 'pdp10-korz'}{@render korzNode()}
 			{:else if key === 'pdp10-snaps'}{@render snapsNode()}
 			{:else if key === 'pdp10-prefs'}{@render prefsNode()}

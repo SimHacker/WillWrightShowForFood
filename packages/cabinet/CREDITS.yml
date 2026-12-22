@@ -202,6 +202,17 @@ sections:
       - { id: datahand, name: DataHand, kind: project, url: "https://en.wikipedia.org/wiki/DataHand", for: "The keyboard the cabinet's DataHand device is drawn after" }
       - { id: mediapipe, name: MediaPipe Hands, kind: project, url: "https://www.npmjs.com/package/@mediapipe/tasks-vision", for: "The hand tracker behind Ultimate Hand" }
 
+  - id: sketchpad
+    title: Sketchpad
+    about: Ivan Sutherland's drawing program of 1963, and the one Alex Warth wrote so people can use it again.
+    entries:
+      - { id: ivan-sutherland, name: Ivan Sutherland, kind: person, url: "https://en.wikipedia.org/wiki/Ivan_Sutherland", for: "Sketchpad, his thesis at MIT" }
+      - { id: wesley-clark, name: Wesley Clark, kind: person, url: "https://en.wikipedia.org/wiki/Wesley_A._Clark", for: "The TX-2, the computer Sketchpad ran on" }
+      - { id: alex-warth, name: Alex Warth, kind: person, url: "https://alexwarth.github.io/", for: "The Sketchpad this page runs, and the videos that explain it" }
+      - { id: alex-sketchpad, name: Alex's Sketchpad source, kind: project, url: "https://github.com/alexwarth/sutherland", for: "The program, under the MIT licence, with code by Patrick Dubroy and Yoshiki Ohshima too" }
+      - { id: ink-and-switch, name: "Ink & Switch", kind: place, url: "https://www.inkandswitch.com/project/sketchpad/", for: "The lab where Alex wrote it. He thanks Alan Borning, Vanessa Freudenberg, Dan Ingalls, Ted Kaehler, Alan Kay and Yoshiki Ohshima" }
+      - { id: tx-2-project, name: The TX-2 project, kind: project, url: "https://github.com/TX-2/TX-2-simulator", for: "An emulator of the TX-2 in progress, and a transcription of Sutherland's own Sketchpad" }
+
   - id: pdp10
     title: PDP-10, ITS and TOPS-10
     about: The KA10, the Incompatible Timesharing System and DEC's TOPS-10 it runs, and MUD under TOPS-10.

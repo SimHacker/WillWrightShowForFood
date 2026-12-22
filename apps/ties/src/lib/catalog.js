@@ -56,12 +56,13 @@ export const catalog = build();
 
 /**
  * How a runnable entry starts, shown before its title wherever it is listed (CARTRIDGES.md):
- * resumed from a snapshot, or booted from power on. A container has none.
+ * resumed from a snapshot, or booted from power on. A container has none, nor a program with no
+ * machine under it (Sketchpad).
  * @param {import('@wwsff/catalog').Entry | undefined} entry
  * @returns {{ glyph: string, says: string } | null}
  */
 export function startOf(entry) {
-	if (!entry?.runs) return null;
+	if (!entry?.runs || entry.runs.machine === 'sketchpad') return null;
 	return entry.runs.snapshot ? { glyph: '📸', says: 'resumes a snapshot' } : { glyph: '🥾', says: 'boots from power on' };
 }
 

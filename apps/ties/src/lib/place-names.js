@@ -11,6 +11,8 @@ const NAMES = {
 	'guide-room': { name: 'How to Use' },
 	'guide-workbench': { name: 'NeWS Workstation', shortName: 'Workstation' },
 	'guide-hyperlook': { name: 'HyperLook and SimCity', shortName: 'HyperLook' },
+	guide: { name: 'Sketchpad Guide', shortName: 'Guide' },
+	videos: { name: 'Videos' },
 	pies: { name: 'Pie Menus' },
 	about: { name: 'About', group: 'guides' },
 	viewer: { name: 'Web Viewer', group: 'guides' },
@@ -49,11 +51,12 @@ const NAMES = {
 	angel: { name: 'Game Helper' },
 	zork: { name: 'Dashboard' },
 	'zork-map': { name: 'Map' },
-	duel: { name: 'Lisp Duel' }
+	duel: { name: 'Lisp Duel' },
+	engelbart: { name: 'Mouse and Keyset', shortName: 'Keyset' }
 };
 
 /** @param {string} id */
-const plain = (id) => NAMES[id.replace(/^(sparc|apple|pdp10|pdp7)-/, '')];
+const plain = (id) => NAMES[id.replace(/^(sparc|apple|pdp10|pdp7|sketchpad)-/, '')];
 
 /** A place's title: its name here, else its heading up to a colon ("Guide: Self" is Self). @param {{ id: string, title: string }} p */
 export function placeName(p) {

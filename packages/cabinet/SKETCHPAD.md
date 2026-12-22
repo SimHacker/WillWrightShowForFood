@@ -1,7 +1,7 @@
 # Sketchpad in Machine Room
 
 Status: Sketchpad runs beside its own live data at
-[`/machine/sketchpad/`](https://hyperties.org/machine/sketchpad/). The tour, the room and the TX-2 are plans.
+[`/machine/applications/sketchpad/`](https://hyperties.org/machine/applications/sketchpad/), in the catalog with its [guide](guides/sketchpad.md) and Alex's videos. The tour, the room and the TX-2 are plans.
 
 [Ivan Sutherland's Sketchpad](../../characters/ivan-sutherland/sketchpad-and-descendants.md) (1963)
 ran on the TX-2 at MIT's Lincoln Laboratory. The TX-2 is gone, and no running copy of the original

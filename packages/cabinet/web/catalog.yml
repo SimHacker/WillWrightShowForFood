@@ -1,0 +1,12 @@
+# Programs that run in the browser as they are, with no old machine under them, framed by the
+# Machine Room (CARTRIDGES.md §7a). `runs.machine` names the frame in apps/ties/src/lib/machines.js.
+# `was` keeps /machine/sketchpad/ working.
+entries:
+  - id: sketchpad
+    title: Sketchpad, by Alex Warth after Ivan Sutherland
+    path: applications/sketchpad
+    description: "Ivan Sutherland's drawing program of 1963, rebuilt by Alex Warth at Ink & Switch. Draw, say what must be true of the drawing, and it solves for it. Beside it are its own data structures, live, and Alex's videos explaining how it works."
+    picture: /pictures/shots/sketchpad.png
+    tags: { by: [alex-warth, ivan-sutherland], year: 2023 }
+    runs: { machine: sketchpad }
+    was: [sketchpad]

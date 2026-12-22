@@ -78,6 +78,7 @@
 	import { CHORD_KEYS_LIST, EMULATOR_KEYS_HELP, altKey, emulatorKey, nextTempo, prefixedKey } from './emulator-keys.js';
 	import DancePanel from './DancePanel.svelte';
 	import Outline from './Outline.svelte';
+	import EngelbartPanel from './EngelbartPanel.svelte';
 	import WebPanel from './WebPanel.svelte';
 	import AboutPanel from './AboutPanel.svelte';
 	import { pagePart, pageReplay, watchPage } from './page-state.svelte.js';
@@ -103,7 +104,7 @@
 	/** The 340's tube at its canvas's own 1024 by 1024, for Copy screen and Copy clip. */
 	const copyScreens = () => (canvasEl && displayOpen ? [canvasScreen(canvasEl)] : []);
 	/** The outline's top-level nodes, first to last; a person can drag them into another order, kept here. */
-	const ORDER = ['pdp7-viewer', 'pdp7-dance', 'pdp7-play', 'pdp7-prog', 'pdp7-tty', 'pdp7-guide-room', 'pdp7-regs', 'pdp7-mem', 'pdp7-rings', 'pdp7-debug', 'pdp7-snaps', 'pdp7-config', 'pdp7-about'];
+	const ORDER = ['pdp7-viewer', 'pdp7-dance', 'pdp7-play', 'pdp7-prog', 'pdp7-tty', 'pdp7-engelbart', 'pdp7-guide-room', 'pdp7-regs', 'pdp7-mem', 'pdp7-rings', 'pdp7-debug', 'pdp7-snaps', 'pdp7-config', 'pdp7-about'];
 	const outline = new OutlineOrder('pdp7-outline-order', ORDER);
 
 	/**
@@ -1273,6 +1274,7 @@
 		{ id: 'pdp7-play', title: 'Play', hint: "Demos, recording and replaying what you do, and the program's challenge", group: 'program' },
 		...(hasProgPanel ? [{ id: 'pdp7-prog', title: program.panel.label, hint: program.panel.title, group: 'program' }] : []),
 		{ id: 'pdp7-tty', title: 'Teletype', hint: 'What the program prints, and a keyboard', group: 'program' },
+		{ id: 'pdp7-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'pdp7-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 		{ id: 'pdp7-snaps', title: 'Snapshots', hint: 'Snapshots of this program: save, load, download, upload', group: 'machine' },
 		{ id: 'pdp7-config', title: 'Settings', hint: 'Settings for the teletype and more', group: 'machine' },
@@ -3150,6 +3152,26 @@
 		};
 	}
 
+	/** Engelbart's keyset types at the teletype, and his mouse holds the light pen: any button puts it on the glass. @type {import('@wwsff/cabinet/engelbart').Port} */
+	const keysetPort = {
+		name: 'the teletype and the light pen',
+		capitals: true,
+		type: (text) => scriptType(text),
+		span: { x: 1024, y: 1024 },
+		move: (dx, dy) => {
+			if (!pen) return;
+			rest = null;
+			const to = (/** @type {number} */ n) => Math.max(0, Math.min(1023, n));
+			pen.point(to(pen.x + dx), to(pen.y - dy));
+			recordPen();
+		},
+		button: (_n, down) => {
+			if (!pen) return;
+			pen.enabled = down;
+			recordPen();
+		}
+	};
+
 	function recordPen() {
 		recorder?.record(box.cycles, 'pen', pen.x, pen.y, pen.enabled ? 1 : 0, pen.aperture);
 	}
@@ -4360,6 +4382,9 @@
 				{@render ttyRow()}
 			</Outline>
 		{/snippet}
+		{#snippet engelbartNode()}
+			<Outline id="pdp7-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
+		{/snippet}
 		{#snippet regsNode()}
 			<Outline id="pdp7-regs" icon="🎛️" menu={regsMenu} move={moveNode} title="Front panel and registers" hint="The AC switches, the processor, the display and the device flags" bind:open={regsOpen} summary={halted ? 'Halted' : ''}>
 				{@render frontPanel()}
@@ -4417,7 +4442,7 @@
 		{#if !embedded && placesShelf.has('pdp7-dance') && !placesShelf.out('pdp7-dance')}{@render danceNode(true)}{/if}
 		{#if !embedded && placesShelf.has('pdp7-about') && !placesShelf.out('pdp7-about')}{@render aboutNode(true)}{/if}
 		{#each order.filter((k) => embedded || placesShelf.out(k)) as key (key)}
-			{@const NODES = { 'pdp7-guide-room': roomGuideNode, 'pdp7-viewer': viewerNode, 'pdp7-dance': danceNode, 'pdp7-play': playNode, 'pdp7-prog': progNode, 'pdp7-tty': ttyNode, 'pdp7-regs': regsNode, 'pdp7-mem': memNode, 'pdp7-rings': ringsNode, 'pdp7-debug': debugNode, 'pdp7-snaps': snapsNode, 'pdp7-config': configNode, 'pdp7-about': aboutNode }}
+			{@const NODES = { 'pdp7-guide-room': roomGuideNode, 'pdp7-viewer': viewerNode, 'pdp7-dance': danceNode, 'pdp7-play': playNode, 'pdp7-prog': progNode, 'pdp7-tty': ttyNode, 'pdp7-engelbart': engelbartNode, 'pdp7-regs': regsNode, 'pdp7-mem': memNode, 'pdp7-rings': ringsNode, 'pdp7-debug': debugNode, 'pdp7-snaps': snapsNode, 'pdp7-config': configNode, 'pdp7-about': aboutNode }}
 			{@render NODES[key]?.()}
 		{/each}
 		{#if !embedded}<ShelfNote shelf={placesShelf} />{/if}

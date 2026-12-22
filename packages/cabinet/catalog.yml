@@ -20,6 +20,7 @@ root:
     - apple2:zork
     - unix
     - symelec
+    - sketchpad
     - duel
     - forth
     - macsyma
@@ -66,6 +67,8 @@ folders:
   - { path: people/will-wright, title: "Will Wright", query: { tags: { by: will-wright } } }
   - { path: people/sun, title: "Sun Microsystems", query: { tags: { by: sun } } }
   - { path: people/heinz-lemke, title: "Heinz Lemke", query: { tags: { by: heinz-lemke } }, description: "PIXIE / SYMELEC, his circuit editor of 1972 for the PDP-7 and its 340 display." }
+  - { path: people/ivan-sutherland, title: "Ivan Sutherland", query: { tags: { by: ivan-sutherland } }, description: "Sketchpad, his 1963 thesis at MIT, on the TX-2." }
+  - { path: people/alex-warth, title: "Alex Warth", query: { tags: { by: alex-warth } }, description: "Sketchpad rebuilt to run in the browser and on an iPad, and his video tour of it." }
   - { path: people/mit, title: "MIT", query: { tags: { by: mit } } }
   - { path: people/mark-weiser, title: "Mark Weiser", query: { tags: { by: mark-weiser } }, description: "SDI, his missile defense game for SunView, with his pie menus." }
   - { path: people/richard-bartle, title: "Richard Bartle", query: { tags: { by: richard-bartle } }, description: "MUD, the first Multi-User Dungeon, written with Roy Trubshaw at Essex in 1978." }

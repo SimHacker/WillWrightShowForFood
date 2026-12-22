@@ -25,6 +25,7 @@
 	import { webPanel } from './web-panel.svelte.js';
 	import { setContext, untrack } from 'svelte';
 	import Outline from './Outline.svelte';
+	import EngelbartPanel from './EngelbartPanel.svelte';
 	import PagePrefs from './PagePrefs.svelte';
 	import AboutPanel from './AboutPanel.svelte';
 	import PieGuide from './PieGuide.svelte';
@@ -48,7 +49,22 @@
 	 * the game wants, the game, its disks and sound,
 	 * the dance, then what is under the lid. A person can drag them into another order, kept here.
 	 */
-	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-pies', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
+	/**
+	 * Engelbart's keyset types at the Apple's keyboard. His mouse is potentiometers, and so are the
+	 * Apple's paddles: PDL(0), PDL(1) and three buttons. Only microM8 has a game port.
+	 * @type {import('@wwsff/cabinet/engelbart').Port}
+	 */
+	const keysetPort = {
+		name: "the keyboard and the game port",
+		type: (text) => apple.type(text),
+		commands: { BC: '\b', BW: '', CD: '\x18' },
+		aim: (x, y) => {
+			apple.paddle(0, Math.round(x * 255));
+			apple.paddle(1, Math.round((1 - y) * 255));
+		},
+		button: (n, down) => apple.button('pad', n, down)
+	};
+	const ORDER = ['apple-viewer', 'apple-angel', 'apple-game', 'apple-play', 'apple-guide-room', 'apple-pies', 'apple-disks', 'apple-sound', 'apple-dance', 'apple-cpu', 'apple-mem', 'apple-io', 'apple-engelbart', 'apple-korz', 'apple-snaps', 'apple-prefs', 'apple-about'];
 	const outline = new OutlineOrder('apple-outline-order', ORDER);
 	const order = $derived(outline.order);
 	const moveNode = outline.move;
@@ -163,6 +179,7 @@
 		{ id: 'apple-snaps', title: 'Snapshots', hint: 'Save the Apple as it is now, and come back to it later', group: 'machine' },
 		{ id: 'apple-cpu', title: 'CPU: the 6502', hint: 'Running it, its registers and flags, the cycles it has run', group: 'inside' },
 		{ id: 'apple-mem', title: 'Memory', hint: 'Hex, the 6502 code disassembled, and the trace of instructions run', group: 'inside' },
+		{ id: 'apple-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'apple-io', title: 'I/O: video, annunciators, drives, game port', hint: 'The soft switches, the joystick and the game port', group: 'inside' },
 		{ id: 'apple-korz', title: 'Korz: the emulator and the 6502\'s sea', hint: 'Which emulator runs the Apple, its slots and the compiled code: live coding', group: 'inside' },
 		{ id: 'apple-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
@@ -179,7 +196,7 @@
 	let angelOpen = $state();
 	/** Pinned, the angel's switches keep it watching with its node closed or put away. */
 	const angelBehind = $derived(!!angel && (bar.has('angel-on') || bar.has('angel-hush')) && (!shelf.out('apple-angel') || angelOpen === false));
-	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-pies': piesNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
+	const NODES = $derived({ 'apple-guide-room': roomGuideNode, 'apple-pies': piesNode, 'apple-viewer': viewerNode, 'apple-angel': angelNode, 'apple-game': gameNode, 'apple-play': playNode, 'apple-disks': disksNode, 'apple-sound': soundNode, 'apple-dance': danceNode, 'apple-cpu': cpuNode, 'apple-mem': memNode, 'apple-io': ioNode, 'apple-engelbart': engelbartNode, 'apple-korz': korzNode, 'apple-snaps': snapsNode, 'apple-prefs': prefsNode, 'apple-about': aboutNode });
 </script>
 
 {#snippet prompts(compact = false)}
@@ -453,6 +470,10 @@
 		</div>
 		{@render ioPanel(false)}
 	</Outline>
+{/snippet}
+
+{#snippet engelbartNode()}
+	<Outline id="apple-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 {/snippet}
 
 {#snippet korzNode()}
