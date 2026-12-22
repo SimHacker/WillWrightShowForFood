@@ -394,7 +394,6 @@
 
 <div class="toolbar" bind:this={root} style:--lift={lift ? `${lift.width}px` : null}>
 	<div class="row" role="toolbar" aria-label={label}>
-		{#if lead}<span class="lead">{@render lead()}</span>{/if}
 		{#each /** @type {const} */ (['left', 'right']) as side (side)}
 			{@const list = side === 'left' ? left : right}
 			<span
@@ -403,6 +402,7 @@
 				role="group"
 				aria-label={side === 'left' ? 'Left end' : 'Right end'}
 			>
+				{#if lead && side === 'left'}<span class="lead">{@render lead()}</span>{/if}
 				{#each list as c, i (c.id)}{@render gap(side, i)}{@render slot(c, side)}{/each}
 				{@render gap(side, list.length)}
 				{#if side === 'left' && !controls.length}<span class="empty">Empty: a 📌 in the outline puts that here.</span>{/if}
@@ -450,18 +450,23 @@
 		flex-direction: column;
 		gap: 0.2rem;
 	}
+	/* The right end stays level with the first line when the left end wraps. */
 	.row {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: 0.6rem;
 		font: 0.85rem system-ui, sans-serif;
 	}
 	.end {
 		display: flex;
 		flex-wrap: wrap;
+		row-gap: 0.4rem;
 		align-items: center;
 		min-height: 1.6rem;
 		border-radius: 4px;
+	}
+	.row:has(.lead) > .end {
+		min-height: 2rem;
 	}
 	.end.right {
 		margin-left: auto;
@@ -636,9 +641,11 @@
 	.panel .body {
 		padding: 0.15rem 0.4rem 0.3rem;
 	}
+	/* In the left end's flow, so the lines under it start at the edge. */
 	.lead {
 		display: inline-flex;
 		align-items: center;
 		flex: none;
+		margin-right: 0.2rem;
 	}
 </style>

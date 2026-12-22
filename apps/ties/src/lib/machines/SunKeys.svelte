@@ -89,10 +89,14 @@
 {/if}
 
 <style>
+	/* Its keys flow one by one with what is around them, so they wrap about a floated mouse. */
 	.short {
-		display: inline-flex;
-		flex-wrap: wrap;
-		gap: 0.15rem;
+		display: contents;
+	}
+	.short .k {
+		margin: 0 0.3rem 0.3rem 0;
+		line-height: 1.2;
+		vertical-align: top;
 	}
 	.k {
 		position: relative;

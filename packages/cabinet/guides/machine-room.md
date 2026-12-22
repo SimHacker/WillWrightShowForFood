@@ -14,10 +14,10 @@ A machine page has many more parts than anyone wants at once: the drives, the ne
 
 🥧 Places lists every part of the page, out or put away. Open it any of four ways:
 
-- press 🥧 Places in the toolbar;
+- press the round 🥧 at the start of the toolbar (on the Apple, 🥧 Places);
 - press the right mouse button on the page's background (hold Shift for the browser's own menu);
 - press one of the mouse's side buttons, anywhere;
-- from the keyboard, Tab to 🥧 Places and press Enter.
+- from the keyboard, Tab to that 🥧 and press Enter.
 
 This page's guide and this program's own parts come first, then groups: guides, screens, the machine, the network, looking inside, this page. A part marked ＋ is put away: choosing it brings it out into the outline, opens it, and goes to it. A part that is already out is just gone to. Under "This page", "Everything out" brings the whole outline at once, and "Back to the start" puts it back as it began.
 
@@ -64,7 +64,7 @@ Press the right button on a control in the toolbar for its pie: left and right m
 - The Sun's keys. A Sun keyboard has keys yours lacks: Stop, Again, Props, Undo, Front, Copy, Open, Paste, Find, Cut and Help. They are a row of buttons in the toolbar, and the whole keyboard is in "The Sun keyboard", in Places.
 - Keys go where the pointer was. Help, Copy and the others act on what is under the Sun's pointer. Rest the pointer on something, move off the screen to the buttons, and press one: the Sun's pointer goes back to where it rested first. A ring marks the place.
 - On a Mac, Command-C, X, V and Z are the Sun's Copy, Cut, Paste and Undo, and Command-/ is Help. Option is the Sun's Meta key, for Emacs.
-- The mouse on the page, the little mouse beside the Sun's keys: drag its body to move the Sun's pointer without pressing anything; click one of its three buttons to click; press a button and move up to hold it down, down to let it go, right to double-click. With a button held, dragging the body drags on the Sun. From the keyboard, the arrow keys move it and Enter clicks.
+- The mouse on the page, the little mouse beside the Sun's keys: drag its body to move the Sun's pointer without pressing anything; click one of its three buttons to click; press a button and move down to click, up to double-click, left to hold it down, right to release it. With a button held, dragging the body drags on the Sun. From the keyboard, the arrow keys move it and Enter clicks.
 - Your pointing device. A Sun mouse has three buttons. If you have a trackpad or a two-button mouse, say so under "Preferences", in Places: on a Mac, Command-click is then the Sun's middle button.
 - The pointer. A click on the screen locks your pointer to it, as a real mouse would be, and Escape lets it go. Turn that off in the toolbar to have the Sun's pointer follow yours instead.
 

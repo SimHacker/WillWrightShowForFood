@@ -99,7 +99,6 @@
 	const aboutBar = toolbar('pdp7');
 	$effect(() => aboutBar.offer('tty-speak', 'Speak', ttySpeakChip, 'control', ['pdp7-tty']));
 	$effect(() => aboutBar.offer('copy-screen', 'Copy screen and Copy clip', copyButtons, 'control', []));
-	$effect(() => (embedded ? undefined : aboutBar.offer('places', 'Places, as pie menus', placesButton, 'control', [])));
 	/** The 340's tube at its canvas's own 1024 by 1024, for Copy screen and Copy clip. */
 	const copyScreens = () => (canvasEl && displayOpen ? [canvasScreen(canvasEl)] : []);
 	/** The outline's top-level nodes, first to last; a person can drag them into another order, kept here. */
@@ -3900,10 +3899,6 @@
 		</div>
 	</div>
 {/snippet}
-{#snippet placesButton(/** @type {boolean} */ compact)}
-	<PlacesPie {compact} shelf={placesShelf} />
-{/snippet}
-
 {#snippet copyButtons(compact = false)}
 	<ScreenCopy screens={copyScreens} {compact} />
 {/snippet}

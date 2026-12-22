@@ -250,7 +250,7 @@
 {#snippet jiggler(compact = false)}
 	<button
 		type="button"
-		class={['die', { chip }]}
+		class={{ chip }}
 		aria-label="Jiggle"
 		title="Jiggle: change the machine's switches at random, which twists the music. A program that reads them as controls feels it too."
 		onpointerdown={(e) => e.preventDefault()}
@@ -445,11 +445,6 @@
 	.speech {
 		display: inline-flex;
 		margin-right: 0.4rem;
-	}
-	.die {
-		background: #eee;
-		color: #000;
-		border: 1px solid #999;
 	}
 	.seed-edit {
 		display: inline-flex;

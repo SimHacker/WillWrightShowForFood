@@ -6,9 +6,8 @@
 	 *
 	 * Drag its body and the machine's pointer moves with no button down; the browser locks the
 	 * pointer to the body for that drag only. Each button has the same pie as a page key will
-	 * (INPUT-PROFILES.md, "Pies on keys and buttons"): a click (the centre) clicks; up presses the
-	 * button and holds it, down lets it go; right double-clicks, until repeat by pull-out distance
-	 * comes; left is left empty, its place kept. A held button stays down while the body is
+	 * (INPUT-PROFILES.md, "Pies on keys and buttons"): a click (the centre) clicks, and so does
+	 * down; up double-clicks; left presses the button and holds it, right lets it go. A held button stays down while the body is
 	 * dragged, which is a drag on the machine.
 	 *
 	 * From the keyboard: the body takes the arrow keys (eight pixels a press, one with Shift), and
@@ -42,15 +41,15 @@
 	let carry = { x: 0, y: 0 };
 
 	/**
-	 * A button's pie: four slices whose directions never change, whatever is in them. Up holds,
-	 * down lets go, right double-clicks; left is empty for now. @param {boolean} down
+	 * A button's pie: four slices whose directions never change. Down clicks, up
+	 * double-clicks, left holds, right lets go. @param {boolean} down
 	 */
 	const buttonPie = (down) =>
 		pie({ count: 4, center: { radius: 14, target: true }, labels: { radius: 46 }, label: down ? 'Held down' : undefined }, [
-			{ label: 'Hold down', action: 'hold', disabled: down },
-			{ label: 'Double click', action: 'double' },
-			{ label: 'Let go', action: 'release', disabled: !down },
-			undefined
+			{ label: 'Double', action: 'double' },
+			{ label: 'Release', action: 'release', disabled: !down },
+			{ label: 'Click', action: 'click' },
+			{ label: 'Hold', action: 'hold', disabled: down }
 		]);
 	/** The open button's pie, made once for as long as it is open and the button's state the same. */
 	const openPie = $derived(open ? buttonPie(held.includes(open.n)) : null);
@@ -86,6 +85,12 @@
 		}
 	}
 
+	/** A click or two from the pie: a button held down is let go first. @param {number} n */
+	function press(n, times = 1) {
+		hold(n, false);
+		click(n, times);
+	}
+
 	/** @param {number} n @param {boolean} down */
 	function hold(n, down) {
 		if (down === held.includes(n)) return;
@@ -113,7 +118,8 @@
 		}
 		if (item?.action === 'hold') hold(n, true);
 		else if (item?.action === 'release') hold(n, false);
-		else if (item?.action === 'double') click(n, 2);
+		else if (item?.action === 'click') press(n);
+		else if (item?.action === 'double') press(n, 2);
 	}
 
 	/** @param {PointerEvent} e */
@@ -158,7 +164,7 @@
 	}
 </script>
 
-<span class={['vmouse', { dragging }]} title="The Sun mouse: drag its body to move the Sun's pointer with no button down. Click a button to click; 🥧 press one and flick up to hold it down, down to let it go, right to double-click">
+<span class={['vmouse', { dragging }]} title="The Sun mouse: drag its body to move the Sun's pointer with no button down. Click a button to click; 🥧 press one and flick down to click, up to double-click, left to hold it down, right to release it">
 	<span class="buttons">
 		{#each buttons as b (b.id)}
 			<button
@@ -191,11 +197,13 @@
 {/if}
 
 <style>
+	/* What comes after it flows beside it, then under it. */
 	.vmouse {
-		display: inline-flex;
+		float: left;
+		margin: 0 0.3rem 0.15rem 0;
+		display: flex;
 		flex-direction: column;
 		width: 2.6rem;
-		vertical-align: middle;
 		user-select: none;
 		touch-action: none;
 	}

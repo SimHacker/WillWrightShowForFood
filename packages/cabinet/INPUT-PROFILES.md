@@ -196,8 +196,8 @@ the machine's devices, which can be upholstered with whatever makes them easy to
 - **The mouse** [built]: the Sun mouse drawn beside the Sun keys, its buttons from the device
   data. Drag its body and the Sun's pointer moves with no button down; the browser locks the
   pointer to the body for that drag only, and lets it go at the end. A button clicks on a click;
-  pressed and held, it opens its pie: up holds the button down, down lets it go, right
-  double-clicks, left is empty and keeps its place. A held button stays down while the body is
+  pressed and held, it opens its pie: down clicks, up double-clicks, left holds the
+  button down, right releases it. A held button stays down while the body is
   dragged, which is a drag on the Sun. The drag's end sets the anchor, so keys from the page go
   where the mouse left the pointer.
 - **From the keyboard** [built]: the body takes the arrow keys, eight pixels a press and one

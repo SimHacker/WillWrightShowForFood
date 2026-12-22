@@ -1,4 +1,4 @@
-# Multi Player SimCity: quick start
+# Multi Player SimCity
 
 SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX Software, 1994), Will Wright's
 SimCity with Don Hopkins's multi-player Tcl/Tk interface, rebuilt from source in 2026, running on

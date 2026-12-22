@@ -500,7 +500,6 @@
 		const briefs = { ddt: ddtBrief, macsyma: macsymaBrief, lisp: lispBrief, logo: logoBrief, zork: zorkBrief, adventure: adventureBrief, mud: mudBrief, monitor: monitorBrief };
 		const off = [
 			bar.offer('restart', 'Start again', restartButton, 'control', ['pdp10-run']),
-			bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['pdp10-prefs']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['pdp10-run']),
 			bar.offer('baud', "the console's baud rate", baudMenu, 'control', ['pdp10-console']),
 			bar.offer('tty-view', 'Paper, glass or display', viewSwitch, 'control', ['pdp10-console']),
@@ -661,10 +660,6 @@
 		return () => pdp10.stop();
 	});
 </script>
-
-{#snippet placesButton(/** @type {boolean} */ compact)}
-	<PlacesPie {compact} {shelf} />
-{/snippet}
 
 {#snippet restartButton(compact = false)}
 	<button aria-label="Start again" title="Start {pdp10.title || entry.title} again from the tape: everything ITS wrote is gone" onclick={restart}>{compact ? '⏻' : '⏻ Start again'}</button>
@@ -898,7 +893,7 @@
 {#snippet monitorBrief()}{@render programBrief(byId('monitor'))}{/snippet}
 {#snippet switchesBrief()}
 	<code title="The data switches in octal, bit 0 first">{dataSwitchesSeedText(pdp10.switches).slice(2)}</code>
-	<button class="die" aria-label="Jiggle" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
+	<button aria-label="Jiggle" title="Jiggle: set the data switches at random, which twists the music" onclick={jiggle}>🎲</button>
 {/snippet}
 {#snippet statsBrief()}
 	<span>{pdp10.phase || (pdp10.running ? 'Running' : pdp10.halt ? 'Halted' : 'Stopped')}</span>{@render readout()}
@@ -1657,11 +1652,6 @@
 	.rungs .running td:first-child,
 	.rungs .running td:last-child {
 		font-weight: bold;
-	}
-	.die {
-		background: #eee;
-		color: #000;
-		border: 1px solid #999;
 	}
 	/* Toolbar controls keep their size whatever they show, so nothing moves under the pointer. */
 	.readout {

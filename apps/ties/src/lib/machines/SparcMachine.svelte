@@ -513,7 +513,7 @@
 		{ id: 'sparc-guide-openboot', title: 'Guide: OpenBoot', at: 'packages/cabinet/guides/sparc-openboot.md', hint: 'The boot PROM and its Forth, where Stop-A goes', systems: ['sunos413', 'newsws', 'solaris21'] },
 		{ id: 'sparc-guide-workbench', title: 'Guide: NeWS Workstation', at: 'packages/cabinet/guides/sparc-workbench.md', hint: 'SunOS 4.1.4: what is on its two disks, and how to run it', systems: ['newsws'] },
 		{ id: 'sparc-guide-self', title: 'Guide: Self', at: 'packages/cabinet/guides/sparc-self.md', hint: 'Self 4.0, and compilers all the way down', systems: ['newsws'] },
-		{ id: 'sparc-guide-simcity-x11', title: 'Guide: Multi Player SimCity, quick start', at: 'packages/cabinet/guides/multi-player-simcity.md', hint: 'Mouse, keys, and playing alone, at one computer, or across the network', systems: [] },
+		{ id: 'sparc-guide-simcity-x11', title: 'Guide: SimCity', at: 'packages/cabinet/guides/multi-player-simcity.md', hint: 'Mouse, keys, and playing alone, at one computer, or across the network', systems: [] },
 		{ id: 'sparc-guide-sunos', title: 'Guide: SunOS 4.1.3', at: 'packages/cabinet/guides/sparc-sunos.md', hint: 'Booting, logging in, and starting OpenWindows', systems: ['sunos413'] },
 		{ id: 'sparc-guide-openwindows', title: 'Guide: OpenWindows 3', at: 'packages/cabinet/guides/sparc-openwindows.md', hint: 'The desktop, its tools, and the speaker', systems: ['sunos413'] },
 		{ id: 'sparc-guide-news', title: 'Guide: NeWS', at: 'packages/cabinet/guides/sparc-news.md', hint: 'The PostScript window system under OpenWindows', systems: ['sunos413'] },
@@ -1573,7 +1573,7 @@
 			...(multi ? [bar.offer('screens', 'The screens', screensControl, 'control', ['sparc-screen'])] : []),
 			bar.offer('lock-on-click', 'A click locks the pointer', lockClickBox, 'control', ['sparc-screen']),
 			bar.offer('escape-through', 'Escape goes to the Sun too', escBox, 'control', ['sparc-screen']),
-			bar.offer('sun-keys', 'the Sun keys', sunKeysRow, 'control', ['sparc-keys']),
+			bar.offer('sun-keys', 'the Sun keys', barSunKeys, 'control', ['sparc-keys']),
 			bar.offer('option-meta', 'Option is the Sun’s Meta', optMetaBox, 'control', ['sparc-keys']),
 			bar.offer('sun-keyboard', 'The Sun keyboard', sunBoard, 'panel', ['sparc-keys']),
 			bar.offer('screen-window', 'The screen in its own tab', barWindow, 'control', ['sparc-screen']),
@@ -1581,7 +1581,6 @@
 			bar.offer('stop-a', 'L1-A', stopButton, 'control', ['sparc-run']),
 			bar.offer('speed', 'Speed', speedMenu, 'control', ['sparc-run']),
 			bar.offer('key-pace', 'Keys at real speed', keyPaceBox, 'control', ['sparc-run']),
-			bar.offer('places', 'Places, as pie menus', placesButton, 'control', ['sparc-keys']),
 			bar.offer('readout', 'the speed readout', readout, 'control', ['sparc-run']),
 			bar.offer('sparc-stats', 'Running', statsPanel, 'panel', ['sparc-run'], statsBrief),
 			bar.offer('sparc-disk', 'The disk', diskPanel, 'panel', ['sparc-disk'], diskBrief),
@@ -1675,7 +1674,10 @@
 	<ScreenCopy screens={copyScreens} {compact} />
 {/snippet}
 
-{#snippet sunKeysRow(/** @type {boolean} */ compact)}
+<!-- L1-A pinned by itself is not in this row as well. -->
+{#snippet barSunKeys(/** @type {boolean} */ compact)}{@render sunKeysRow(compact, !bar.pinned.includes('stop-a'))}{/snippet}
+
+{#snippet sunKeysRow(/** @type {boolean} */ compact, stop = true)}
 	<span class="sunkeys">
 		<VirtualMouse
 			buttons={mouseButtons}
@@ -1684,16 +1686,12 @@
 			onrest={() => keysAtAnchor && send({ type: 'anchor', op: 'set' })}
 		/>
 		<SunKeys {compact} {latched} {leds} bar={keyBar} keyboard={mapper.keyboard.id} onkey={sunKey} />
-		{@render stopButton()}
+		{#if stop}{@render stopButton()}{/if}
 	</span>
 {/snippet}
 
 {#snippet sunBoard()}
 	<SunKeys full {latched} {leds} keyboard={mapper.keyboard.id} onkey={sunKey} />
-{/snippet}
-
-{#snippet placesButton(/** @type {boolean} */ compact)}
-	<PlacesPie {compact} {shelf} />
 {/snippet}
 
 {#snippet keyPaceBox()}
@@ -2374,11 +2372,19 @@
 		background: #9fe8a0;
 		color: #000;
 	}
+	/* The mouse floats: the keys start at its top, beside it, and run on in full lines under it. */
 	.sunkeys {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.3rem;
+		display: flow-root;
+		min-width: 0;
+		line-height: 1;
+	}
+	.sunkeys > button {
+		margin: 0 0.3rem 0.3rem 0;
+		padding: 0.1rem 0.35rem;
+		font: inherit;
+		font-size: 0.75rem;
+		line-height: 1.2;
+		vertical-align: top;
 	}
 	.keypace.held {
 		background: #f5c66a;
