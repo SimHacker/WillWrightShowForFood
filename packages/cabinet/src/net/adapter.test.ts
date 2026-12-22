@@ -494,4 +494,13 @@ test("a TCP segment for a player not in the room is reset, as a restarted machin
 	assert.equal(back.length, 2, "a reset is not answered");
 	send(2, 1, 0, new Uint8Array(0), [8, 8, 8, 8]);
 	assert.equal(back.length, 2, "nor is an address beyond the room");
+
+	a.quiet = true;
+	send(16 | 8, 6000, 7000, new Uint8Array(100));
+	const r3 = parseSegment(back[2]!.subarray(14));
+	assert.deepEqual([r3?.flags, r3?.seq, r3?.ack, r3?.window], [16, 7000, 6100, 8192], "quiet: data is acknowledged and thrown away");
+	send(16, 6100, 7000);
+	assert.equal(back.length, 3, "quiet: an ACK alone is not answered");
+	send(2, 1000, 0);
+	assert.equal(parseSegment(back[3]!.subarray(14))?.flags, 4 | 16, "quiet: a new connection is still refused");
 });

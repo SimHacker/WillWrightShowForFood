@@ -119,8 +119,11 @@ export interface RecipeHost {
 	titan?: TitanConsole;
 	/** The port the machine's SimCitys dial, Titan's 7777: the port `simcity`, what they say, and lines to SimCity for X11. */
 	simcities?: SimCityPort;
-	/** The room the machine's fleet is in: `event: [room, leave, P]` takes player P's trunks down, as closing their tab does. */
-	room?: { leave: (player: number) => void };
+	/**
+	 * The room the machine's fleet is in: `event: [room, leave, P]` takes player P's trunks down, as closing their tab does;
+	 * `event: [room, quiet]` has the adapter acknowledge what this machine sends a player who left (Adapter.quiet).
+	 */
+	room?: { leave: (player: number) => void; quiet: () => void };
 }
 
 /** Wakes at cycles, once each, so a machine idling does not run past them. */
@@ -295,7 +298,7 @@ export function sunAdapter(host: RecipeHost): MachineAdapter {
 			...(keys ? { kbd: { event: (kind, args) => (kind === "text" ? keys.type(String(args[0])) : (kind === "down" || kind === "up") && keys.key(Number(args[0]), kind === "down")) } } : {}),
 			...(host.titan ? { titan: { event: (kind: string, args: (string | number)[]) => host.titan!.event(kind, args) } } : {}),
 			...(host.simcities ? { simcity: simcityDevice(host.simcities) } : {}),
-			...(host.room ? { room: { event: (kind: string, args: (string | number)[]) => kind === "leave" && host.room!.leave(Number(args[0])) } } : {}),
+			...(host.room ? { room: { event: (kind: string, args: (string | number)[]) => (kind === "leave" ? host.room!.leave(Number(args[0])) : kind === "quiet" && host.room!.quiet()) } } : {}),
 			...(pointer ? { mouse: { event: (kind, args) => (kind === "move" ? pointer.move(Number(args[0]), Number(args[1]), 1) : kind === "button" && pointer.button(Number(args[0]), !!Number(args[1]))) } } : {}),
 		},
 		...(host.shot ? { shot: host.shot } : {}),

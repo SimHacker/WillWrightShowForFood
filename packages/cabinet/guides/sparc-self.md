@@ -4,7 +4,7 @@ For David Ungar, with appreciation and respect, Christmas 2026.
 
 Self is a programming language with objects and nothing else: no classes, no variables, no control structures. An object is a set of slots, and a slot holds an object. Sending a message to an object looks up a slot by name; if the object has no such slot, the lookup goes on through its parent slots. An object is made by copying another one, its prototype. David Ungar and Randall B. Smith designed it at Xerox PARC in 1986, and their paper "Self: The Power of Simplicity" (OOPSLA 1987) is still the best place to start.
 
-This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running on both color screens, one above the other. The first has the "Welcome to Self 4.0" window and the `cmdtool` the VM talks through. Click a screen to lock the pointer to it; Escape lets go.
+This machine runs Self 4.0, the 1995 release from Sun Labs, on SunOS 4.1.4 with OpenWindows, on an emulated SPARCstation 2 with 64 MB. The page opens with it running on both color screens, one above the other. The `self` icon at the bottom left of the first is the `cmdtool` the VM talks through, with Self's prompt in it: double-click it to open it. Click a screen to lock the pointer to it; Escape lets go.
 
 ## One world, two screens
 
@@ -19,6 +19,18 @@ desktop w alsoOpenOnDisplay: 'tumtum:0.1'
 ```
 
 `tumtum` is this machine, and `0.1` is the second screen of its display. The "share screen with:" button in the welcome window does the same with the name you type beside it.
+
+## One world, several people
+
+**Copy invite**, above the screen, gives you a link to send. Whoever opens it gets a SPARCstation of their own in their browser, and your Self opens a window onto your world on its screen, over X11, with a hand for them in a color of its own. You both work on the same objects. When they close their page, their window and their hand go, and your world carries on. **open it here** opens the invitation in another tab, to try it by yourself.
+
+Self 4.0 could do this in 1995. The page only types for you: when someone comes into the room it sends Self
+
+```
+desktop w alsoOpenOnDisplay: 'player1:0'
+```
+
+on a prompt of its own, from the socket server Sun left in Self but switched off in the release, "Commented out for release: this is a security loophole!" Here the network is your room and nothing else. You can type the same line yourself, or put `player1:0` in the "share screen with:" field.
 
 ## Running it
 

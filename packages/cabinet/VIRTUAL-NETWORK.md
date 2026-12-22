@@ -988,29 +988,36 @@ Where a game that won't start stopped:
 | `asked`, then `waiting` with many packets | their X server, or `SCNJoins` in `simcitynet.tcl` |
 | different `build` numbers | an old tab: reload it |
 
-## Self with several people [proposed] (Don, 22 December 2026)
+## Self with several people [built] (Don, 22 December 2026)
 
 Self 4.0 can already do what SimCity's `AddPlayer` does. One Self opens a window on each person's X
-display, all onto the same world, so two people work on the same objects at once. Its factory window
-has a button for it, with the display's name in a field beside it. This is what the 1995 source on
-the machine's own disk says, and it works on two screens of one machine: the `self-4` recipe runs
-OpenWindows on both color screens and types `desktop w alsoOpenOnDisplay: 'tumtum:0.1'`. The same
-world opens on both, with a hand in each. Two machines are still to do.
+display, all onto the same world, so several people work on the same objects at once. Its factory
+window has a button for it, with the display's name in a field beside it, which runs `world
+alsoOpenOnDisplay: displayName`. `addWindowOnDisplay:Bounds:`, in `worldMorph.self`, opens the
+window, gives it a **hand** of its own in a random color, sends that window's mouse and keyboard to
+that hand, and puts edges of the same color round the window.
 
-- The button runs `world alsoOpenOnDisplay: displayName`, in `/src/self-4.0/objects/ui2/factory.self`.
-- `addWindowOnDisplay:Bounds:`, in `worldMorph.self`, opens a window on that display, gives it a
-  **hand** of its own in a random color, sends that window's mouse and keyboard to that hand, and
-  puts edges of the same color round the window, so you can see who is where.
-- From Self's prompt, for another machine, it should be `desktop w alsoOpenOnDisplay: 'm1:0'`.
-
-The rest is what SimCity uses: the switch and rooms over WebRTC, the names `m1` and `player1`, and
-`xhost +` in `.xinitrc`. The steps:
-
-1. A recipe like `probe-simcitynet-addplayer.yml`: m1 starts OpenWindows, m0 resumes Self and opens
-   its world on `m1:0`, and each moves something the other sees.
-2. What happens when someone leaves. SimCity had to be taught to outlive a lost display; find out
-   whether Self does.
-3. An invite link, with the page doing the second step as it does for SimCity.
+- **The way in.** Self has a socket server, port 1275, with a Self prompt for each connection; Sun
+  left it out of the 1995 startup as "a security loophole". The `self-4` snapshot has it running, from
+  [`room.self`](sparcstation/news-workstation/room.self). The page connects to it from Titan (the
+  worker's `dial`) and talks to it through [`self-port.js`](../../apps/ties/src/lib/self-port.js).
+- **Adding a player.** Self would stop for everyone while it waited for an X server that isn't there,
+  so the page first has the guest ping the player's machine and ask its display with `xprop`, over
+  rsh, every 5 seconds up to 60 times. Then it sends `desktop w alsoOpenOnDisplay: 'player1:0'`.
+- **When someone leaves,** a reset is the wrong answer for Self, though it is right for SimCity (below).
+  Self's X I/O error handler throws away the process that was drawing, which is the one that runs the
+  whole world, in the middle of a call; in 4 of 5 runs the VM then slept in `sigpause` for good, its
+  prompts too, and no signal woke it. So on Self's page the adapter is `quiet`: it acknowledges what
+  Self still draws for a player who left, and throws it away. Meanwhile the page sends `desktop w
+  dropDisplay: 'player1:0'`, which is `room.self`'s: it stops the world, forgets that display's window,
+  buffer, hand and edges without a word to its X server, and starts the world again. 6 of 6 runs carried
+  on, with Self told 25 seconds late and the pointer moving meanwhile.
+- **A display that won't open** makes Self ask: Try Again, Try Local Display, or Give Up. `self-port.js`
+  gives up, and the page tries again 5 seconds later.
+- **The guest's page** is `self-4-guest` (`runs.joiner`), on the same snapshot as SimCity's guest.
+- **Tested** by `probe-self-two-machines.yml` and `probe-self-leave.yml`, and by two browser contexts on
+  one computer, each with a page of its own: added about 9 seconds after both opened, dropped when the
+  guest's page closed.
 
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 

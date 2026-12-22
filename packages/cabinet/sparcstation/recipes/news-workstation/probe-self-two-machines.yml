@@ -1,0 +1,36 @@
+recipe: probe-self-two-machines
+about: >
+  A test, saving no snapshot: Self 4.0 on one SPARCstation opening its world on another's display,
+  over the cabinet's switch (VIRTUAL-NETWORK.md, "Self with several people"). m1 starts OpenWindows
+  with olwm, whose .xinitrc lets the room onto its X server. On m0 Self's own socket server, one
+  Self prompt for each connection to port 1275, runs in the snapshot; Titan connects to it and asks
+  for the world on m1:0.
+include: [lib.yml]
+machine: { desktop: [2, 3] }
+from: { snapshot: snaps/news-workstation/self-4.zip }
+peers:
+  - from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    steps:
+      - openwin-olwm
+      - wait: { see: see/welcome-to-self.png, screen: 2, within: 1500 }
+        note: m0's world, on m1's screen
+      - wait: { stable: 3, screen: 2, within: 300 }
+      - mark: arrived
+      - shot: arrived
+steps:
+  - event: [titan, connect, 1275]
+  - wait: { console: "connected 1275", port: titan, within: 120 }
+  - wait: 5
+  - serial: { text: "desktop w alsoOpenOnDisplay: 'm1:1'\n", port: titan }
+    note: a display m1 doesn't have, so Self asks what to do
+  - wait: { console: "[Type the number of your selection]", port: titan, within: 120 }
+  - serial: { text: "3\n", port: titan }
+    note: Give Up
+  - wait: 10
+  - serial: { text: "3 + 4\n", port: titan }
+  - wait: 10
+  - event: [titan, rsh, "until /usr/openwin/bin/xprop -display m1:0 -root InterpRegistry > /dev/null 2>&1; do sleep 5; done; echo X IS UP | tr A-Z a-z"]
+  - wait: { console: "x is up", port: titan, within: 900 }
+  - serial: { text: "desktop w alsoOpenOnDisplay: 'm1:0'\n", port: titan }
+  - wait: 120
+  - shot: { name: after, screen: 2 }

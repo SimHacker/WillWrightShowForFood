@@ -1,0 +1,46 @@
+recipe: probe-self-leave
+about: >
+  A test, saving no snapshot: a player leaves Self's world, as when their tab closes, and it carries on
+  (VIRTUAL-NETWORK.md, "Self with several people"). The world opens on player1:0, in another browser of
+  the room. Then that player goes, the pointer moves in what is left, and after a while Titan tells
+  Self to drop the display. The adapter is quiet meanwhile: a reset instead hangs Self most times.
+include: [lib.yml]
+machine: { desktop: [2, 3] }
+from: { snapshot: snaps/news-workstation/self-4.zip }
+peers:
+  - player: 1
+    from: { snapshot: snaps/news-workstation/news-workstation-console.zip }
+    steps:
+      - openwin-olwm
+      - wait: { see: see/welcome-to-self.png, screen: 2, within: 1500 }
+        note: m0's world, on m1's screen
+      - wait: { stable: 3, screen: 2, within: 300 }
+      - mark: arrived
+      - shot: arrived
+steps:
+  - event: [titan, connect, 1275]
+  - wait: { console: "connected 1275", port: titan, within: 120 }
+  - wait: 5
+  - serial: { text: "3 + 4\n", port: titan }
+  - wait: 10
+  - event: [titan, rsh, "until /usr/openwin/bin/xprop -display player1:0 -root InterpRegistry > /dev/null 2>&1; do sleep 5; done; echo X IS UP | tr A-Z a-z"]
+  - wait: { console: "x is up", port: titan, within: 900 }
+  - serial: { text: "desktop w alsoOpenOnDisplay: 'player1:0'\n", port: titan }
+  - wait: 120
+  - shot: { name: after, screen: 2 }
+  - event: [room, quiet]
+  - event: [room, leave, 1]
+  - wait: 5
+  - point: { at: [400, 250], screen: 2 }
+  - point: { at: [700, 200], screen: 2 }
+  - point: { at: [300, 500], screen: 2 }
+  - point: { at: [600, 600], screen: 2 }
+  - wait: 20
+  - serial: { text: "desktop w dropDisplay: 'player1:0'\n", port: titan }
+  - wait: 20
+  - serial: { text: "desktop w winCanvases size\n", port: titan }
+  - wait: 20
+  - point: { at: [700, 200], screen: 2 }
+  - serial: { text: "6 * 7\n", port: titan }
+  - wait: { console: "42", port: titan, within: 60 }
+  - shot: { name: left, screen: 2 }

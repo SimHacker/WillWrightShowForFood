@@ -66,6 +66,7 @@
 	import { consolePorts } from '../console-ports.js';
 	import { endOf, Monitor, SimCityConsoleTty, SunSerialTty } from '@wwsff/cabinet/lines';
 	import { SimCityCity, SimCityPort } from '@wwsff/simcitynet';
+	import { SELF_PORT, SelfPort } from '../self-port.js';
 
 	/** @type {{ entry: import('@wwsff/catalog').Entry, values: Record<string, unknown> }} */
 	let { entry } = $props();
@@ -460,11 +461,19 @@
 	let fleetPort = null;
 	/** Tells the switch whether this machine's game is there to add players to. */
 	const sayGame = () => {
-		if (multiplayer) fleetPort?.postMessage({ net: 'game', on: simcityHere() });
+		if (multiplayer) fleetPort?.postMessage({ net: 'game', on: gameHere() });
 	};
 	$effect(() => {
-		void simcityCalls;
+		void gameCalls;
 		if (netAddress) sayGame();
+	});
+	/** Whether the room server's log has it that the game is up here. */
+	let gameNoted = false;
+	$effect(() => {
+		void gameCalls;
+		if (!multiplayer || !netRoom || !netAddress || gameHere() === gameNoted) return;
+		gameNoted = gameHere();
+		fleetPort?.postMessage({ net: 'note', what: 'game', on: gameNoted, machine: fleetName(netAddress) });
 	});
 	/**
 	 * The game's own machine asks its SimCity to add each player who comes into the room:
@@ -481,7 +490,7 @@
 	/** @param {string} what @param {number} player @param {number} [at] */
 	const noteJoin = (what, player, at) => fleetPort?.postMessage({ net: 'note', what, player, ...(at ? { after: (Date.now() - at) / 1000 } : {}) });
 	$effect(() => {
-		void simcityCalls;
+		void gameCalls;
 		if (!multiplayer || !netRoom || !netAddress || netGame !== netAddress || !simcityHere()) return;
 		const here = netPlayers;
 		for (const [display, p] of [[':0', netPlayer], ...here.map((p) => [`player${p}:0`, p])]) {
@@ -498,6 +507,55 @@
 				joins[p] = { at, in: false };
 				simcity.tell(`join player${p}:0`);
 				noteJoin('asked', p);
+				setTimeout(() => {
+					if (joins[p]?.at === at && !joins[p].in) noteJoin('waiting', p, at);
+				}, JOIN_SLOW);
+			}
+		});
+	});
+	/**
+	 * Self's page does the same for its world, on Self's own prompt. SimCity waits for a player's X
+	 * server by itself; Self would stop for everyone while it tried, so the page has the guest ping
+	 * the machine and ask its display first. A player who leaves takes their window with them:
+	 * `dropDisplay:` is room.self's. Until Self has done it, the adapter acknowledges what it still
+	 * draws there (`quiet`), since a connection reset under Self can hang its whole world.
+	 */
+	/** @param {string} p */
+	const displayOf = (p) => `player${p}:0`;
+	/** @param {number} p @param {number} at */
+	async function addToSelf(p, at) {
+		const still = () => joins[p]?.at === at && selfPort.here;
+		for (let i = 0; i < 60 && still(); i++) {
+			if (i) await new Promise((ok) => setTimeout(ok, 5000));
+			const up = await onGuest(`/usr/etc/ping player${p} 2 && /usr/openwin/bin/xprop -display ${displayOf(String(p))} -root InterpRegistry`);
+			if (up.status !== 0 || !still()) continue;
+			await selfPort.eval(`desktop w dropDisplay: '${displayOf(String(p))}'`);
+			const said = await selfPort.eval(`desktop w alsoOpenOnDisplay: '${displayOf(String(p))}'`);
+			if (!still()) return;
+			if (/a worldMorph/.test(said)) {
+				joins[p].in = true;
+				noteJoin('added', p, at);
+				return;
+			}
+			console.warn(`Self did not open its world on ${displayOf(String(p))}:`, said);
+		}
+	}
+	$effect(() => {
+		void gameCalls;
+		if (!selfPage || !netRoom || !netAddress || netGame !== netAddress || !selfPort.here) return;
+		const here = netPlayers;
+		untrack(() => {
+			for (const p of Object.keys(joins).map(Number)) {
+				if (here.includes(p)) continue;
+				delete joins[p];
+				selfPort.eval(`desktop w dropDisplay: '${displayOf(String(p))}'`).catch(() => {});
+			}
+			for (const p of here) {
+				if (joins[p]) continue;
+				const at = Date.now();
+				joins[p] = { at, in: false };
+				noteJoin('asked', p);
+				addToSelf(p, at).catch((e) => console.warn(`Adding player${p} to Self:`, e));
 				setTimeout(() => {
 					if (joins[p]?.at === at && !joins[p].in) noteJoin('waiting', p, at);
 				}, JOIN_SLOW);
@@ -574,13 +632,43 @@
 	const simcityPage = $derived(entry.guide === 'packages/cabinet/guides/multi-player-simcity.md' && !guest);
 	const simcities = new SimCityPort();
 	/** Counts SimCitys calling in and going, for what depends on one being there. */
-	let simcityCalls = $state(0);
+	let gameCalls = $state(0);
+	const talkLine = $derived(playing.app === 'SimCity' ? '. SimCity puts it before what you say on its Talk line' : '');
 	const simcityHere = () => simcities.list.some((c) => c.kind === 'x11');
 	simcities.onChange(() => {
 		joins = {};
 		namesSent.clear();
-		simcityCalls++;
+		gameCalls++;
 	});
+	/** Self's page: its world is the game, and its prompt, on the connection the page makes to it, the way in. */
+	const selfPage = $derived(!!entry.tags?.language?.includes('self') && multiplayer);
+	const selfPort = new SelfPort(() => {
+		joins = {};
+		gameCalls++;
+	});
+	const gameHere = () => (selfPage ? selfPort.here : simcityHere());
+	/** What the page calls the program and what its players share. */
+	const playing = $derived(entry.tags?.language?.includes('self') ? { app: 'Self', it: 'world', window: 'opens its window' } : { app: 'SimCity', it: 'game', window: 'opens its windows' });
+	/** Connects to Self's socket server once the machine runs, and again if it goes. */
+	const running = $derived(!!stats);
+	$effect(() => {
+		void gameCalls;
+		void dialFails;
+		if (!selfPage || !running || selfPort.here) return;
+		const id = setTimeout(() => send({ type: 'dial', port: SELF_PORT }), dialFails ? 10_000 : 500);
+		return () => clearTimeout(id);
+	});
+	let dialFails = $state(0);
+	/** Commands run on the guest as root, by id. @type {Map<number, (r: { status: number, output: string }) => void>} */
+	const shells = new Map();
+	let lastShell = 0;
+	/** @param {string} command @returns {Promise<{ status: number, output: string }>} */
+	const onGuest = (command) =>
+		new Promise((ok) => {
+			const id = ++lastShell;
+			shells.set(id, ok);
+			send({ type: 'rsh', id, command });
+		});
 	/** The worker's calls to the page, by id: each one's ends. @type {Map<number, { hear: (text: string) => void, end: (why?: string) => void }>} */
 	const calls = new Map();
 	/** A call from the worker as SimCityPort takes it. @param {number} id @param {string} remote @returns {import('@wwsff/simcitynet').Call} */
@@ -665,7 +753,7 @@
 	let simcityVersion = $state('');
 	/** Asks SimCity its version each time it calls in, then greets on its console. */
 	$effect(() => {
-		void simcityCalls;
+		void gameCalls;
 		if (!simcityPage || !simcityHere()) {
 			simcityVersion = '';
 			return;
@@ -1042,6 +1130,11 @@
 			} else if (msg.type === 'ttyb') portB.hear(sevenBits(msg.text));
 			else if (msg.type === 'call') {
 				if (msg.port === 7777) simcities.take(callOf(msg.id, msg.remote));
+				else if (msg.dialed && msg.port === SELF_PORT) selfPort.take(callOf(msg.id, msg.remote));
+			} else if (msg.type === 'dialFailed') dialFails++;
+			else if (msg.type === 'rshDone') {
+				shells.get(msg.id)?.(msg);
+				shells.delete(msg.id);
 			} else if (msg.type === 'callData') calls.get(msg.id)?.hear(msg.text);
 			else if (msg.type === 'callClosed') calls.get(msg.id)?.end(msg.why);
 			else if (msg.type === 'audio') play(msg.samples);
@@ -1104,6 +1197,7 @@
 		const kbLayout = untrack(() => mapper.keyboard['layout-code']);
 		if (typeof kbLayout === 'number') w.postMessage({ type: 'keyboard', layout: kbLayout });
 		w.postMessage({ type: 'listen', port: 7777 });
+		if (untrack(() => selfPage)) w.postMessage({ type: 'quiet', on: true });
 		for (const [msg, transfer] of pending) w.postMessage(msg, transfer);
 		pending = [];
 		const onHide = () => {
@@ -2006,16 +2100,16 @@
 {/snippet}
 
 {#snippet guideButton()}
-	{#if entry.guide}<button type="button" title="The guide, below the screen: mouse, keys, and playing together" onclick={showGuide}>How to play</button>{/if}
+	{#if entry.guide}<button type="button" title="The guide, below the screen: mouse, keys, and playing together" onclick={showGuide}>{playing.app === 'Self' ? 'Guide' : 'How to play'}</button>{/if}
 {/snippet}
 
 {#snippet roomLine()}
 	{#if !netRoom}
 		Joining…
 	{:else}
-		{#each [...new Set([netPlayer, ...netPlayers])] as p, i (p)}{i ? ', ' : ''}{p === netPlayer ? 'you' : nameOf(p)} <span class="who">player{p}</span>{#if joins[p] && netGame === netAddress}{joins[p].in ? ', in the game' : ', being added to the game'}{/if}{/each}{#if !netPlayers.length}; nobody else yet{/if}.
-		{#if guest && !netPlayers.includes(0)}{nameOf(0)}, who runs the game, is away.{/if}
-		{#if !guest && netGame && netGame !== netAddress}The SimCity in your other tab, <code>{fleetName(netGame)}</code>, has the others.{:else if !guest && !netGame && netPlayers.length}They join once SimCity is up here.{/if}
+		{#each [...new Set([netPlayer, ...netPlayers])] as p, i (p)}{i ? ', ' : ''}{p === netPlayer ? 'you' : nameOf(p)} <span class="who">player{p}</span>{#if joins[p] && netGame === netAddress}{joins[p].in ? `, in the ${playing.it}` : `, being added to the ${playing.it}`}{/if}{/each}{#if !netPlayers.length}; nobody else yet{/if}.
+		{#if guest && !netPlayers.includes(0)}{nameOf(0)}, who runs the {playing.it}, is away.{/if}
+		{#if !guest && netGame && netGame !== netAddress}The {playing.app} in your other tab, <code>{fleetName(netGame)}</code>, has the others.{:else if !guest && !netGame && netPlayers.length}They join once {playing.app} is up here.{/if}
 	{/if}
 {/snippet}
 
@@ -2024,24 +2118,24 @@
 	<div class="together">
 		{#if guest && !roomAsked}
 			<p class="note row">
-				<b>Joining a game:</b> open the invite link you were sent.
+				<b>Joining a {playing.it}:</b> open the invite link you were sent.
 				{#if hostPage}<a href={hostPage}>Start one yourself</a>{/if}
 				{@render guideButton()}
 			</p>
 		{:else if guest}
 			<p class="note row">
-				<b>{nameOf(0)}'s game:</b> {@render names()}
+				<b>{nameOf(0)}'s {playing.it}:</b> {@render names()}
 				{@render guideButton()}
 			</p>
-			<p class="note small">Their SimCity opens its windows here a minute or two after both machines are up. Playing: {@render roomLine()}</p>
+			<p class="note small">Their {playing.app} {playing.window} here {playing.app === 'Self' ? 'soon' : 'a minute or two'} after both machines are up. {playing.app === 'Self' ? 'In it' : 'Playing'}: {@render roomLine()}</p>
 		{:else}
 			<p class="note row">
-				<b>Multi player:</b> {@render names()}
+				<b>{playing.app === 'Self' ? 'One world, several people' : 'Multi player'}:</b> {@render names()}
 				{#if netRoom}{@render invite()}{/if}
 				{@render guideButton()}
 			</p>
 			<p class="note small">
-				{#if netRoom}Playing: {@render roomLine()}{:else}The invite comes once the machine is up.{/if}
+				{#if netRoom}{playing.app === 'Self' ? 'In it' : 'Playing'}: {@render roomLine()}{:else}The invite comes once the machine is up.{/if}
 			</p>
 		{/if}
 	</div>
@@ -2061,9 +2155,9 @@
 <!-- The names: an invited player sees who invited them and the name suggested for them; the player who starts the room names themselves and the next player invited. -->
 {#snippet names()}
 	{#if guest || joined}
-		{@render nameInput('player-name', `player${netPlayer}`, 'The name they suggested for you; change it if you like. The other players see it, and SimCity puts it before what you say on its Talk line', false)}
+		{@render nameInput('player-name', `player${netPlayer}`, 'The name they suggested for you; change it if you like. The other players see it' + talkLine, false)}
 	{:else}
-		{@render nameInput('player-name', `player${netPlayer}`, 'What the other players see, and what SimCity puts before what you say on its Talk line; kept in this browser', false)}
+		{@render nameInput('player-name', `player${netPlayer}`, 'What the other players see; kept in this browser' + talkLine, false)}
 		{#if netRoom}
 			{@render nameInput('their-name', 'Bar0', 'The name the invite suggests for the player you send it to; they can change it. Copying or opening the invite moves on to the next', true)}
 		{/if}

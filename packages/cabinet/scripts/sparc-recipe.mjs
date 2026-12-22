@@ -332,7 +332,7 @@ const playerFor = (pm, con, prefix, theOps, from) =>
 			shot: (name, screen, rect) => shotOf(pm, prefix, name, screen, rect),
 			save: (name) => saveOf(pm, prefix, name),
 			titan: pm.titan,
-			room: { leave: (p) => leaveRoom(p) },
+			room: { leave: (p) => leaveRoom(p), quiet: () => (pm.net.quiet = true) },
 			simcities: pm.simcities,
 			say: (text) => log(`${prefix}say: ${text}`),
 			log: (s) => log(`${prefix}${s}`),

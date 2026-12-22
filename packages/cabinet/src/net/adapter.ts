@@ -153,6 +153,13 @@ export class Adapter {
 	uplink: (packet: Uint8Array) => void = () => {};
 	/** Whether an address has a machine behind it: the switch's membership. The router, .1, is always reachable and not asked. */
 	reachable: (ip: Ip4) => boolean = () => false;
+	/**
+	 * What the guest sends a player who has left: false, a reset, which ends the connection now;
+	 * true, it is acknowledged and thrown away, so the guest's program neither waits nor gets an
+	 * error. For Self, whose whole world can hang when a display is lost under it: the page has it
+	 * drop the window first (VIRTUAL-NETWORK.md, "Self with several people").
+	 */
+	quiet = false;
 	/** This fleet's player number in its room, from the switch: it names the machine. */
 	player: () => number = () => 0;
 	/** Files the host serves by TFTP besides names, by the name asked for; null is not found. */
@@ -263,7 +270,8 @@ export class Adapter {
 	 * A TCP segment for a player's machine that is not in the room, their tab closed: a reset
 	 * back, as that machine would send after a restart, so the guest's connection ends now rather
 	 * than when its TCP gives up, minutes later. SimCity's X connection to a player who left is
-	 * the one that matters: it hangs the game until it ends.
+	 * the one that matters: it hangs the game until it ends. With `quiet`, only a SYN is reset, and
+	 * the rest is acknowledged.
 	 */
 	private reset(p: Uint8Array): void {
 		this.drop();
@@ -271,6 +279,8 @@ export class Adapter {
 		if (!s || s.flags & TCP_RST) return;
 		const acked = !!(s.flags & TCP_ACK);
 		const length = s.data.length + (s.flags & TCP_SYN ? 1 : 0) + (s.flags & TCP_FIN ? 1 : 0);
+		const hush = this.quiet && acked && !(s.flags & TCP_SYN);
+		if (hush && !length) return;
 		this.fromTitan(
 			buildSegment({
 				src: s.dst,
@@ -278,9 +288,9 @@ export class Adapter {
 				srcPort: s.dstPort,
 				dstPort: s.srcPort,
 				seq: acked ? s.ack : 0,
-				ack: acked ? 0 : (s.seq + length) >>> 0,
-				flags: acked ? TCP_RST : TCP_RST | TCP_ACK,
-				window: 0,
+				ack: acked && !hush ? 0 : (s.seq + length) >>> 0,
+				flags: hush ? TCP_ACK : acked ? TCP_RST : TCP_RST | TCP_ACK,
+				window: hush ? 8192 : 0,
 				data: new Uint8Array(0),
 			}),
 		);
