@@ -58,12 +58,20 @@ they do in Alex's Sketchpad; the menus are ours, and each choice runs one of his
 - **Up** selects a thing. Select several and a command on one of them acts on all of its kind.
 - **Down** deletes it, except for a point, which goes when its lines do.
 - **Left** shows its numbers and what refers to it.
-- **Members**, down and to the left on lines, arcs and instances. **Remember** makes what is selected
-  one thing: it becomes the master in an empty drawing, with an instance of it left in its place.
-  **Dismember**, the opposite, is Alex's own command. **Misremember** knocks a thing a little out of
-  place, and **Recollect** solves until its constraints are true again.
+- **Members**, down and to the left on lines, arcs and instances, has three pairs of opposites:
+  - **Remember** makes what is selected one thing: the master in an empty drawing you choose, with an
+    instance of it left in its place. **Dismember**, Alex's own command, takes an instance apart.
+  - **Copy To** puts a copy in another drawing, beside what is there. **Copy From** brings a whole
+    drawing here as plain lines and points.
+  - **Misremember** knocks a thing a little out of place. **Recollect** solves until its constraints
+    are true again.
 - The other directions add constraints: on a line, **Level**, **Equal** and **Fix Length**; on a
   point, **Fix Place** and **Weight**; on an instance, **Full Size**.
+
+Ted Nelson says the Macintosh changed cut and paste to mean "[hide and plug](https://web.archive.org/web/20061205020749/almaden.ibm.com/almaden/npuc97/1996/tnelson.htm)":
+you can't see what is on the clipboard, and anything you put there destroys what was there before.
+Here the other eight drawings are the clipboard. You can look at any of them, and Copy To adds. A
+copy forgets where it came from. An instance doesn't: change its master and it changes too.
 
 A right press on the background opens the drawing's own menu: solve, go to another drawing, insert
 one drawing in another, copy and paste. The rest of the page has pies as well: press 🥧 in the

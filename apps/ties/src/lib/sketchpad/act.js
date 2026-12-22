@@ -75,17 +75,18 @@ export const scale = (win, key, by) => aim(win, key) && win.app.scaleInstanceBy(
  * instance of it where they were. A point they share with something left behind, or that a
  * constraint from outside holds, becomes an attacher, so everything stays joined. What fixes a
  * point or hangs a weight on it stays outside, holding the instance.
- * @param {any} win @param {string[]} keys lines, arcs and instances @returns {string} what went wrong, or ''
+ * @param {any} win @param {string[]} keys lines, arcs and instances @param {string} id the empty drawing @returns {string} what went wrong, or ''
  */
-export function remember(win, keys) {
+export function remember(win, keys, id) {
 	const { app } = win;
 	const drawing = app.drawing();
 	const inside = new Set(keys.map(liveObject).filter(Boolean));
 	if (!inside.size) return 'There is nothing here to remember. Select some lines first.';
 	const all = Object.values(app.drawings);
 	const used = new Set(all.flatMap((d) => [...d.things].map((t) => t.master)));
-	const master = all.find((d) => d !== drawing && d.isEmpty() && !used.has(d));
-	if (!master) return 'All nine drawings are full, so there is nowhere to remember it. Empty one first.';
+	const master = app.drawings[id];
+	if (!master.isEmpty()) return `Drawing ${id} has something in it already. Copy To can add to it.`;
+	if (used.has(master)) return `Drawing ${id} is empty, but something is still an instance of it.`;
 	master.clear();
 
 	/** @param {(h: any) => void} fn @param {boolean} within */
@@ -128,6 +129,75 @@ export function remember(win, keys) {
 	const instance = drawing.addInstance(master, at, master.size, 0);
 	const ends = [...instance.attachers];
 	[...master.attachers].forEach((own, i) => drawing.replaceHandle(ends[i], outside.get(own)));
+	return '';
+}
+
+/**
+ * Copy things from one drawing to another, with the constraints that are wholly among them.
+ * @param {any[]} things @param {any} from @param {any} to @param {{ x: number, y: number }} by how far to move them
+ */
+function copyThings(things, from, to, by) {
+	const moved = (/** @type {any} */ p) => ({ x: p.x + by.x, y: p.y + by.y });
+	const points = new Map();
+	const copies = new Map();
+	const instances = things.filter((t) => 'master' in t);
+	for (const t of things.filter((t) => !('master' in t)).reverse()) {
+		const arc = 'c' in t;
+		const n = arc ? to.addArc(moved(t.a), moved(t.b), moved(t.c)) : to.addLine(moved(t.a), moved(t.b), t.isGuide);
+		for (const k of arc ? ['a', 'b', 'c'] : ['a', 'b']) points.set(t[k], n[k]);
+		copies.set(t, n);
+	}
+	for (const t of instances.reverse()) {
+		const n = to.addInstance(t.master, moved(t), t.size, t.angle);
+		copies.set(t, n);
+		const ends = [...n.attachers];
+		[...t.attachers].forEach((h, i) => {
+			if (points.has(h)) to.replaceHandle(ends[i], points.get(h));
+			else {
+				Object.assign(ends[i], moved(h));
+				points.set(h, ends[i]);
+			}
+		});
+	}
+	for (const c of [...from.constraints.constraints].reverse()) {
+		if (c.displayName === 'instance point') continue; // addInstance made these
+		let whole = true;
+		c.forEachHandle((/** @type {any} */ h) => (whole &&= points.has(h)));
+		c.forEachThing((/** @type {any} */ t) => (whole &&= copies.has(t) || points.has(t)));
+		if (whole) to.constraints.add(c.map(copies, points, moved));
+	}
+}
+
+/** Copy these things into another drawing, beside whatever is in it. @param {any} win @param {string[]} keys @param {string} id @returns {string} what went wrong, or '' */
+export function copyTo(win, keys, id) {
+	const drawing = win.app.drawing();
+	const target = win.app.drawings[id];
+	const chosen = new Set(keys.map(liveObject));
+	const things = [...drawing.things].filter((t) => chosen.has(t));
+	if (things.some((t) => t.master?.contains(target))) return `Drawing ${id} would be inside itself.`;
+	const scrap = new drawing.constructor();
+	copyThings(things, drawing, scrap, { x: 0, y: 0 });
+	scrap.center();
+	let by = { x: 0, y: 0 };
+	if (!target.isEmpty()) {
+		const [old, add] = [target.boundingBox(), scrap.boundingBox()];
+		const wide = add.bottomRight.x - add.topLeft.x;
+		by = { x: old.bottomRight.x + wide * 0.6 + 20, y: (old.topLeft.y + old.bottomRight.y) / 2 };
+	}
+	copyThings([...scrap.things], scrap, target, by);
+	target.center();
+	return '';
+}
+
+/** Copy all of another drawing into this one, as plain lines and points: an instance, dismembered at once. @param {any} win @param {string} id @param {Position | null} at on the frame's screen */
+export function copyFrom(win, id, at) {
+	const { app } = win;
+	const source = app.drawings[id];
+	if (source.contains(app.drawing())) return `Drawing ${id} has this one inside it.`;
+	app.pen.moveToScreenPos(at ?? { x: win.innerWidth / 2, y: win.innerHeight / 2 });
+	const { topLeft, bottomRight } = source.boundingBox();
+	const { x, y } = app.pen.pos;
+	copyThings([...source.things], source, app.drawing(), { x: x - (topLeft.x + bottomRight.x) / 2, y: y - (topLeft.y + bottomRight.y) / 2 });
 	return '';
 }
 

@@ -237,6 +237,32 @@ pen test, the Forth kernel, PDP-7 Unix. Where there is no scan, the paper is the
 assembler makes, set in a lineprinter face. Two programs side by side at the same scale compare
 their sizes directly.
 
+### Sutherland's Sketchpad
+
+The Computer History Museum has two listings of the 1963 source as scanned photocopies, 152 and 155
+pages on letter paper. At 11 inches a page each is about 42 metres unfolded, 12 storeys to PIXIE's
+10, and the two side by side make a pair of towers. (That is the photocopies' size; the size of the
+original paper isn't known here.)
+
+Jurij Smakov's [transcription](https://github.com/TX-2/Sketchpad) already marks where every scanned
+page begins, so what is missing is the rectangle for each line. `scanmap.py` can't find them as it is:
+it anchors on the address printed on each PIXIE line, and Sketchpad's code pages show source with no
+address column. It needs a second way in, matching the lines of a page in order to the rows of ink,
+with the labels and comments the OCR reads well as anchors. That is also the general case, for any
+listing without addresses.
+
+The printing is evenly pitched, so the page can be drawn again from the transcription as PIXIE's
+will be, with the places the transcriber marked as guesses shown as guesses. The TX-2's characters
+include some Unicode lacks, so it needs its own glyphs, traced from the scan. The same drawn page is
+the 2D view and the texture on the 3D paper.
+
+Each routine can then link to the same feature in [Alex Warth's Sketchpad](SKETCHPAD.md) running
+beside it: his constraints, instances and pen next to Sutherland's.
+
+The museum allows no commercial use of the scans without written permission, so until it says
+otherwise the pages here link to its files, and only the rectangles are published. L Peter Deutsch's
+PDP-1 Lisp ([TODO.md](TODO.md)) is the next one after it, when its scans are found.
+
 ## Code that is written while it runs
 
 The Type 340 runs display instructions from the same core as the PDP-7. The light buttons'

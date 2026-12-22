@@ -98,13 +98,20 @@ ok('down deletes a constraint', (await count('Constraints')) === 2);
 const inFrame = (fn, arg) => p.frames().find((f) => f !== p.mainFrame() && f.url().startsWith('about:srcdoc')).evaluate(fn, arg);
 const shape = () => inFrame(() => JSON.stringify([...app.drawing().things].filter((t) => t.a).map((t) => [t.a, t.b].map((h) => `${Math.round(h.x)},${Math.round(h.y)}`).sort().join(' ')).sort()));
 /** A thing's Members menu, from its row, then that way. */
-const memberPie = async (title, dx, dy, shot) => {
+const memberPie = async (title, dx, dy, shot, which) => {
 	const r = await p.getByRole('region', { name: title }).locator('li button').first().boundingBox();
 	const [x, y] = [r.x + 60, r.y + r.height / 2];
 	await pieUp(x, y, -45, 45);
 	await p.waitForTimeout(400);
 	if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${shot}.png` });
 	await p.mouse.move(x - 45 + dx, y + 45 + dy, { steps: 6 });
+	if (which) {
+		await p.mouse.down();
+		await p.mouse.up();
+		await p.waitForTimeout(500);
+		if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${shot}-which.png` });
+		await p.mouse.move(x - 45 + dx + which[0], y + 45 + dy + which[1], { steps: 6 });
+	}
 	await p.mouse.down();
 	await p.mouse.up();
 	await p.waitForTimeout(500); // the pie keeps a stray click from the page for 400 ms
@@ -113,30 +120,37 @@ const lineRows = p.getByRole('region', { name: 'Lines' }).locator('li button');
 for (let i = 0; i < 2; i++) if (!(await lineRows.nth(i).evaluate((e) => e.classList.contains('chosen')))) await lineRows.nth(i).click({ modifiers: ['Meta'] });
 if (await lineRows.nth(2).evaluate((e) => e.classList.contains('chosen'))) await lineRows.nth(2).click({ modifiers: ['Meta'] });
 const whole = await shape();
-await memberPie('Lines', 0, -60, 'pie-members');
+await memberPie('Lines', 0, -60, 'pie-members', [0, -60]); // in drawing 2
 ok('remember makes two lines an instance', (await count('Lines')) === 1 && (await count('Instances')) === 1);
 ok('joined to the third at both ends', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); return [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
-await memberPie('Instances', 0, -60, 'pie-members-instance');
+await memberPie('Instances', 0, -60, 'pie-members-instance', [45, -45]); // in drawing 3
 ok('an instance can be remembered too, and is still joined', await inFrame(() => { const [i, l] = ['master', 'isGuide'].map((k) => [...app.drawing().things].find((t) => k in t)); const inner = [...i.master.things][0]; return !!inner.master && [...i.master.constraints.constraints].length === 2 && [l.a, l.b].every((h) => [...i.attachers].includes(h)); }));
 await memberPie('Instances', 0, 60, 'pie-members-instance');
 await memberPie('Instances', 0, 60, 'pie-members-instance');
 ok('and dismember, twice, gives the same three lines back', (await count('Lines')) === 3 && (await count('Instances')) === 0 && (await shape()) === whole);
 const offBy = async () => Number((await p.getByRole('region', { name: 'Constraints' }).locator('.count').innerText()).match(/off by ([\d.]+)/)[1]);
-await memberPie('Lines', -60, 0, 'pie-members');
+await memberPie('Lines', -45, 45, 'pie-members');
 const astray = await offBy();
-await memberPie('Lines', 60, 0, 'pie-members');
+await memberPie('Lines', 45, -45, 'pie-members');
 await p.waitForTimeout(1500);
 ok(`misremember puts it out, and recollect puts it right (off by ${astray}, then ${await offBy()})`, astray > 1 && (await offBy()) < 0.5 && (await count('Lines')) === 3);
+const inFive = () => inFrame(() => [...app.drawings['5'].things].length);
+await memberPie('Lines', 60, 0, 'pie-copy', [45, 45]); // to drawing 5
+const first = await inFive();
+await memberPie('Lines', 60, 0, 'pie-copy', [45, 45]);
+ok(`copy to puts a line in another drawing, and the next beside it (${first}, ${await inFive()})`, first === 1 && (await inFive()) === 2 && (await count('Lines')) === 3);
+await memberPie('Lines', -60, 0, 'pie-copy-from', [45, 45]);
+ok('copy from brings them both here', (await count('Lines')) === 5 && (await count('Instances')) === 0);
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/sketchpad.png` });
-const saved = await count('Constraints');
+const [saved, lines] = [await count('Constraints'), await count('Lines')];
 const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export' }).click()]);
 const file = await d.path();
-ok('the file has the drawing', JSON.parse(readFileSync(file, 'utf8')).drawings['1'].things.length === 3);
+ok('the file has the drawing', JSON.parse(readFileSync(file, 'utf8')).drawings['1'].things.length === lines);
 await p.reload();
 await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
 await p.locator('.file input').setInputFiles({ name: 'sketchpad.json', mimeType: 'application/json', buffer: readFileSync(file) });
 await p.waitForTimeout(500);
-ok('and opens again, constraint and all', (await count('Lines')) === 3 && (await count('Constraints')) === saved);
+ok('and opens again, constraint and all', (await count('Lines')) === lines && (await count('Constraints')) === saved);
 const panel = p.locator('.series');
 ok('the videos are all listed', (await panel.locator('li').count()) === 11);
 await panel.locator('li button').nth(4).click();
