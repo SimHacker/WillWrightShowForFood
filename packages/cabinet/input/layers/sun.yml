@@ -76,7 +76,7 @@ sun-workstation:
         machine: { title: Computer, about: "Speed, disks and sound" }
         save: { title: Save, about: "Record and replay what you do, and save the computer as it is now" }
         network: { title: Network }
-        inside: { title: Debug, about: "The running kernel, memory and the MMU, for debugging" }
+        inside: { title: Advanced, about: "The running kernel and its processes, memory and the MMU" }
         page: { title: Settings, about: "Preferences, and what this page shows" }
 
 sun-workstation-type4:

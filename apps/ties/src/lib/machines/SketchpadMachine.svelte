@@ -160,6 +160,11 @@
 		for (const key of chosen) if (now && !nodes.has(String(key))) chosen.delete(key);
 	});
 
+	/** What Mister T or Mister NIL is saying, over the drawing and not in it. @type {{ text: string } | null} */
+	let popped = $state.raw(null);
+	/** @param {string} text */
+	const pop = (text) => void (popped = { text });
+
 	/** The pie menu that is up. @type {{ x: number, y: number, pie: import('@micropolis/pie').Pie, pressed: boolean, lock: boolean } | null} */
 	let menu = $state.raw(null);
 	/**
@@ -168,7 +173,7 @@
 	 */
 	function openPie(key, page, at, pressed, lock) {
 		if (!now) return;
-		const context = { act: (/** @type {string} */ name, /** @type {any[]} */ ...args) => port.command(name, ...args), now, settings: win()?.config() ?? settings, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why) };
+		const context = { act: (/** @type {string} */ name, /** @type {any[]} */ ...args) => port.command(name, ...args), now, settings: win()?.config() ?? settings, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why), pop };
 		pointed = key;
 		menu = { ...page, pie: key ? thingPie(key, context) : rootPie(context), pressed, lock };
 	}
@@ -397,6 +402,7 @@
 	<div class="screen" bind:clientWidth={room.w} bind:clientHeight={room.h}>
 		<div class="sheet" style={fit}>
 		<iframe bind:this={frame} srcdoc={program && `${program}<!-- ${loads} -->`} title="Sketchpad, by Alex Warth" class={{ under: menu }} onpointerenter={giveKeys} onload={listen}></iframe>
+		{#key popped}{#if popped}<p class="pop" role="status" onanimationend={() => (popped = null)}>{popped.text}</p>{/if}{/key}
 		<svg class="over" aria-hidden="true">
 			{#each now?.nodes ?? [] as n (n.key)}
 				{#if n.kind === 'constraint' && near.has(n.key)}
@@ -597,6 +603,31 @@
 		width: 100%;
 		height: 100%;
 		pointer-events: none;
+	}
+	.pop {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		margin: 0;
+		color: #fff;
+		font: 700 clamp(1.6rem, 6vw, 4rem) ui-monospace, monospace;
+		text-align: center;
+		text-shadow: 0 0 0.4em #8cf;
+		pointer-events: none;
+		animation: pop 2.6s ease-out forwards;
+	}
+	@keyframes pop {
+		0% { transform: scale(0.2) rotate(-6deg); opacity: 0; }
+		12% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+		20%, 75% { transform: none; opacity: 1; }
+		100% { opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		@keyframes pop {
+			0%, 75% { opacity: 1; }
+			100% { opacity: 0; }
+		}
 	}
 	.over text {
 		font: 12px ui-monospace, monospace;

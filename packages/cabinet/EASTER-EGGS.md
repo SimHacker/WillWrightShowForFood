@@ -23,6 +23,12 @@ a closed node has not drawn them. The labels say nothing of what sets them off.
 | Billion Cycle Monkey | Aldo Nova, "Monkey On Your Back" | the KA10 running 1,000,000,000 instructions after the boot's typing is done; in MUD, whose world runs on the machine's clock, counted no faster than a KA10's own pace, so at least about 37 minutes at any speed | `Pdp10Machine.svelte`, from the stats |
 | Code Monkey | Jonathan Coulton, "Code Monkey" | ten minutes in a program to program with: MIDAS, TECO, EMACS, LISP on ITS; MACRO, COMPIL, FORTRA, SOS on TOPS-10; on the Apple, ten minutes after pressing a start of an app that is a language (Forth, both Logos, Pascal) | `Pdp10Machine.svelte`, from the job tables; `AppleApp.svelte`, from `tags.language` in APPS.yml |
 
+**Mister T and Mister NIL** (Don, 22 December 2026) live in the pie menu of any constraint in
+Sketchpad, opposite each other, because a constraint is true or it isn't. T pops up "I PITY THE
+FOOL!", as in Alex Warth's video about [text](https://www.youtube.com/watch?v=KDmGsFM1jNc). NIL
+pops up "I FITTY THE POOL!". They speak over the drawing and change nothing in it. T and NIL were
+also two Lisps: Yale's T, and NIL, MIT's New Implementation of Lisp, which followed MacLisp.
+
 **The cycle monkey** counts instructions, since the simulator keeps no count of clock cycles,
 and counts from when the boot's typing is done, since Zoom flies the boot through a hundred
 million or so. Measured on the ITS page: Zoom runs about 12 million a second while the machine

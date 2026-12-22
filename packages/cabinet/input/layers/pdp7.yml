@@ -22,5 +22,5 @@ pdp7-workstation:
         machine: { title: Computer, about: "Speed, disks and sound" }
         save: { title: Save, about: "Record and replay what you do, and save the computer as it is now" }
         music: { title: Music, about: "The computer's work, heard as music" }
-        inside: { title: Debug, about: "The front panel, memory, PIXIE's rings and Korz: debugging and live coding" }
+        inside: { title: Advanced, about: "The front panel, memory, PIXIE's rings and Korz: debugging and live coding" }
         page: { title: Settings, about: "Preferences, and what this page shows" }

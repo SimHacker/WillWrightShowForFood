@@ -11,7 +11,7 @@ import { SHOWS } from './tools.js';
 /**
  * @typedef {{
  *   act: (name: string, ...args: any[]) => any, now: Look, settings: Record<string, any>, at: { x: number, y: number } | null, chosen: Set<string>,
- *   show: (key: string) => void, toggle: (key: string) => void, clear: () => void, trouble: (why: string) => void
+ *   show: (key: string) => void, toggle: (key: string) => void, clear: () => void, trouble: (why: string) => void, pop: (text: string) => void
  * }} Context
  */
 
@@ -104,7 +104,8 @@ export function thingPie(key, c) {
 		])
 	};
 
-	if (n.kind === 'constraint') return eight(n.name, [null, null, null, null, item('Delete', 'Take this constraint away', () => c.act('removeConstraint', key)), null, show, null]);
+	// A constraint is true or it isn't: T and NIL, opposite (EASTER-EGGS.md).
+	if (n.kind === 'constraint') return eight(n.name, [null, item('T', '???', () => c.pop('I PITY THE FOOL!')), null, null, item('Delete', 'Take this constraint away', () => c.act('removeConstraint', key)), item('NIL', '???', () => c.pop('I FITTY THE POOL!')), show, null]);
 	if (n.kind === 'point')
 		return eight(n.name, [select, item('Fix Place', `Keep ${them} where it is`, run('place')), item('Attacher', 'Let instances of this drawing be joined here, or stop', run('attacher')), item('Weight', `Hang a weight on ${them}`, run('weight')), null, null, show, constraints]);
 	if (n.kind === 'line') {

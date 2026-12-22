@@ -47,7 +47,7 @@ ok('a line under the outline says what is put away and where it went', (await no
 
 // By the pointer.
 const btn = page.locator('.toolbar button.handle[aria-label^="Menu"]').first();
-ok('the menu's pie is in the toolbar', (await btn.count()) === 1);
+ok("the menu's pie is in the toolbar", (await btn.count()) === 1);
 const b = await btn.boundingBox();
 const cx = b.x + b.width / 2;
 const cy = b.y + b.height / 2;
@@ -56,7 +56,7 @@ await page.mouse.down();
 await page.waitForTimeout(400);
 const labels = await page.locator('.pie .label').allTextContents();
 ok(`pressed and held, the places pie shows, at most eight (${labels.length})`, labels.length > 0 && labels.length <= 8);
-ok(`plain short names, and the groups are there (${labels.join(' | ')})`, labels.some((l) => l.startsWith('Keyboard')) && labels.some((l) => l.startsWith('Debug')) && !labels.some((l) => l.includes('＋') || l.length > 16));
+ok(`plain short names, and the groups are there (${labels.join(' | ')})`, labels.some((l) => l.startsWith('Keyboard')) && labels.some((l) => l.startsWith('Advanced')) && !labels.some((l) => l.includes('＋') || l.length > 16));
 const pick = page.locator('.pie .label', { hasText: 'Keyboard' });
 const name = 'The Sun keyboard';
 const pb = await pick.boundingBox();
@@ -109,13 +109,13 @@ ok('up and right together aim north-east', ne.length === 1 && ne[0] !== east[0])
 let found = false;
 for (let i = 0; i < 12 && !found; i++) {
 	await page.keyboard.press('Tab');
-	found = (await page.locator('.pie .label.current').allTextContents())[0]?.startsWith('Debug');
+	found = (await page.locator('.pie .label.current').allTextContents())[0]?.startsWith('Advanced');
 }
-ok('Tab steps round to Debug', found);
+ok('Tab steps round to Advanced', found);
 await page.keyboard.press('Enter');
 await page.waitForTimeout(300);
 const more = await page.locator('.pie .label').allTextContents();
-ok(`Enter opens it, with Back and its places put away (${more.join(' | ')})`, (await page.locator('.pie .title').textContent()) === 'Debug' && more.includes('Back') && more.includes('Memory') && more.length <= 8);
+ok(`Enter opens it, with Back and its places put away (${more.join(' | ')})`, (await page.locator('.pie .title').textContent()) === 'Advanced' && more.includes('Back') && more.includes('Memory') && more.length <= 8);
 await page.keyboard.press('Escape');
 await page.waitForTimeout(200);
 ok('Escape closes it all', (await page.locator('.pie').count()) === 0);
