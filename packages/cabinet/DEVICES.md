@@ -113,9 +113,30 @@ Engelbart devices out:
   Handedness picks the role, but the two hands are tracked by continuity, so crossing them
   doesn't swap them ([HAND-TRACKING.md](HAND-TRACKING.md#later-two-hands-two-arrangements)).
 
-Needed: two hands from the camera latched from one frame, the recognizers, the NLS chord
-tables, the wheel simulation, and the 3D models. None of it is built; one-hand tracking and the
-PDP-7 DataHand are.
+**Built**: the keyset with SRI's chord table, the mouse with its wheels, and 3D models of both, on
+the PDP-7, PDP-10, Apple ][ and Sun and on [a page of their own](https://hyperties.org/machine/engelbart/)
+(`src/engelbart`, `apps/ties/src/lib/EngelbartPanel.svelte`). They take the pointer and the host's
+keyboard. One-hand tracking and the DataHand are built too. **Not built**: anything that turns a
+tracked hand into chords or mouse motion, and two hands at once.
+
+In order:
+
+1. **An air keyset beside a real mouse.** It needs one hand, which the camera already tracks, and
+   the person's own mouse does the pointing. `flexes()` (`plugins/hand.ts`) gives each finger's bend; two
+   thresholds, one to press and a lower one to let go, make it a key for the `Chorder`. The chord
+   goes when the last finger comes up, as on the real keyset, so fingers needn't land together.
+   Practice mode measures the mistakes, finger by finger. The thumb is the one to watch: its bend
+   is the hardest to see from the front.
+2. **The air mouse.** The palm moves it, not the fingertips, which move when a button is pressed.
+   Index, middle and ring fingers are the buttons. Opening the hand flat lifts the mouse, so it can
+   be put back in reach; `WheelMouse.lifted` already stops the wheels. The position is smoothed
+   more when the hand is slow than when it is fast.
+3. **Both at once**, with `numHands: 2`, from one frame.
+4. **Any computer.** All of it speaks the `Port` interface (`src/engelbart/adapters.ts`), so a machine
+   that takes the models takes the hands. New machines need only a `Port`.
+
+A camera sees a finger bend but not a key's click or a desk's edge, so the models show each key go
+down and the chord so far, and a sound for each would help.
 
 ## How a device reaches a machine
 
@@ -176,8 +197,8 @@ page, the 340 and an invented heat map are the same kind of thing with different
    the DataHand, the Turing engine and the Ultimate Machine moved onto it, their tests unchanged.
 2. Recognizers in the toolkit: gestures (pinch, fist, point, open hand), swappable, then finger
    pie menus and wrist knobs, usable from any adaptor.
-3. The Engelbart mouse and chord keyset as generic devices, simulated first
-   ([ROADMAP §12](ROADMAP.md#12-the-engelbart-mouse-and-chorded-keyset)).
+3. The Engelbart mouse and chord keyset from bare hands
+   ([above](#the-design-goal-engelbarts-keyset-and-mouse-from-two-bare-hands)); the simulated pair is built.
 4. A second adaptor for each on the Apple ][: pointer as `PDL(0)`, `PDL(1)` and
    PB0–PB2, keyset chords as keys at `$C000` ([ROADMAP §13](ROADMAP.md#13-emulation-mash-ups)),
    through microM8's input calls ([MICROM8.md](MICROM8.md)).

@@ -22,7 +22,7 @@ to 25). Where a design already has a home it is linked, not repeated:
 | 9 | One transport, and a demo library | demos, sessions, the PC and macros share one set of controls | [§11](#11-one-transport-and-a-demo-library) |
 | 10 | Tags, focus, the first pie (Target/Pie/Slice/Item, NeWS 1.1 skin, callbacks, tiny-cursor, in HyperTIES) | [TAGS-AND-PIES §12](TAGS-AND-PIES.md#12-order-of-work) steps 2–7 | [§9](#9-the-first-pie-target-pie-slice-item-in-a-news-11-skin) |
 | 11 | Info goes upstairs: the definition window | PIXIE embedded in HyperTIES, the showcase | [§10](#10-info-goes-upstairs-the-definition-window) |
-| 12 | The Engelbart mouse and chorded keyset | simulated first; digital twins of Don's pair | [§12](#12-the-engelbart-mouse-and-chorded-keyset) |
+| 12 | The Engelbart mouse and chorded keyset | the simulated pair is built, on four machines; next from bare hands, then digital twins of Don's pair | [§12](#12-the-engelbart-mouse-and-chorded-keyset) |
 | 13 | Emulation mash-ups: virtual devices on machines they were never built for | the keyset and the glove, on the PDP-7 and the Apple ][ | [§13](#13-emulation-mash-ups) |
 | 14 | The big dive | TAGS-AND-PIES §12 steps 8–10, mostly MicropolisCore | — |
 | 15 | DUEL from tape to source, proven by round trip | a showpiece, not a blocker: DUEL already runs and explains its halt | [§15](#15-duel-from-tape-to-source) |
@@ -668,7 +668,9 @@ stepped and exported.
 
 ## 12. The Engelbart mouse and chorded keyset
 
-Don has an actual pair. Simulated in the bench first, then digital twins.
+Don has an actual pair. The simulated pair is **built**: [hyperties.org/machine/engelbart](https://hyperties.org/machine/engelbart/),
+and Keyset in the Places menu of the PDP-7, PDP-10, Apple ][ and Sun. The mouse's wheel size and
+turns are placeholders until the originals are measured. Bare hands come next, then digital twins.
 
 - **Simulated.** An on-screen three-button mouse and five-key chord keyset, driven by
   the real mouse and keyboard keys, or tapped. A chord is the five keys as a binary
