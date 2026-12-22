@@ -166,6 +166,16 @@ entries:
     tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/psiber.zip, input: [openwindows, tnt, psiber] }
     picture: /packs/sparc/snaps/news-workstation/psiber.png?ed747684
+  - id: pizzatool
+    title: SPARCstation SunOS 4.1.4 PizzaTool
+    path: systems/news-workstation/pizzatool
+    name: "PizzaTool"
+    also: [applications]
+    description: "PizzaTool, Don Hopkins's NeWS and TNT program for designing a pizza and ordering it by fax from Tony & Alba's, shipped with OpenWindows 3. The idea was David LaValle's, at NeXT in 1989, and Ben Stoltz built Sun's first one. Pick toppings and watch the price; the round pizza hangs in a hollow window. Spin it with the left button, and press the right button on it for a menu of styles. On the NeWS workstation, resumed with six toppings on. No fax machine is connected."
+    guide: packages/cabinet/guides/sparc-workbench.md
+    tags: { by: [don-hopkins, sun], system: sunos-4-1-4, window-system: news, year: 1991 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/pizzatool.zip, input: [openwindows, tnt] }
+    picture: /packs/sparc/snaps/news-workstation/pizzatool.png?10f111be
   - id: nemacs
     title: SPARCstation SunOS 4.1.4 NeMACS
     path: systems/news-workstation/nemacs
