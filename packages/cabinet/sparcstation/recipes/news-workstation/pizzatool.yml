@@ -1,52 +1,132 @@
 recipe: pizzatool
 about: >
   PizzaTool, Don's NeWS and TNT program that ordered pizza by fax, as OpenWindows 3 shipped it
-  (/usr/openwin/demo/pizzatool), on the color screen with six toppings picked, the round
-  preview open and man pizzatool in the terminal. Nothing is ordered. The catalog's pizzatool.
+  (/usr/openwin/demo/pizzatool), beside RasterRap (/usr/openwin/demo/rap), whose pictures can be
+  dragged onto the pizza. The terminals at the left page through man pizzatool and the program's
+  own source. It is saved with the pizza spinning
+  and the cheese and toppings just starting to land. Nothing is ordered. The catalog's pizzatool.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
 steps:
+  - drag: { from: [886, 93], to: [716, 236], button: left }
+    note: the small jet term, made as wide as the big one and 15 lines or so high, by its corner
+  - wait: 5
+  - drag: { from: [470, 16], to: [370, 252], button: left }
+    note: and moved down the left side, second in the column
+  - wait: 5
+  - shot: jet1
+  - drag: { from: [716, 598], to: [716, 330], button: left }
+    note: the big one, made the same height
+  - wait: 5
+  - drag: { from: [500, 112], to: [400, 16], button: left }
+    note: and moved to the top of the column
+  - wait: 5
+  - shot: jet2
+  - click: [400, 380]
+    note: into the lower one, so it takes the keys
+  - wait: 3
   - shell: "/usr/openwin/demo/pizzatool >& /tmp/pizzatool.out &"
-    note: the jet runs csh
   - wait: 60
-  - click: [640, 560]
-    note: into the big jet term, below PizzaTool's window, so it takes the keys
-  - shell: "stty rows 26; clear; man pizzatool"
-    note: its manual, 26 lines a page, so --More-- shows above the window put below it
-  - wait: 40
   - wait: { stable: 5, screen: 2, within: 300 }
-  - home
-  - home
   - click: [182, 54]
     note: Topping...
   - wait: 15
-  - drag: { from: [240, 34], to: [880, 34], button: left }
-    note: its panel, moved right by its title bar
+  - drag: { from: [240, 34], to: [880, 24], button: left }
+    note: its panel, moved to the top right
   - wait: 8
-  - click: [969, 239]
+  - click: [969, 229]
     note: Pepperoni
-  - click: [844, 371]
+  - click: [969, 254]
+    note: Salami
+  - click: [844, 361]
     note: Mushrooms
-  - click: [983, 371]
+  - click: [983, 361]
     note: Olives
-  - click: [705, 371]
-    note: Jalapenos
-  - click: [844, 346]
-    note: Bell peppers
-  - click: [983, 396]
+  - click: [983, 386]
     note: Pineapple
+  - click: [844, 336]
+    note: Bell peppers
+  - click: [705, 361]
+    note: Jalapenos
+  - click: [705, 386]
+    note: Onions
+  - click: [705, 437]
+    note: Tomatoes, the one to take off again
   - wait: 5
-  - shot: toppings
   - click: [270, 54]
     note: Preview...
   - wait: 30
-  - drag: { from: [146, 44], to: [677, 584], button: left }
-    note: the round pizza, moved onto the open desktop by its title bar
-  - wait: 20
-  - drag: { from: [225, 24], to: [225, 510], button: left }
-    note: the main window, moved down off the manual
+  - drag: { from: [225, 24], to: [837, 514], button: left }
+    note: the main window, moved to the bottom right
   - wait: 10
-  - wait: { stable: 3, screen: 2, within: 120 }
-  - mark: up
+  - drag: { from: [146, 44], to: [556, 580], button: left }
+    note: the round pizza, moved beside RasterRap
+  - wait: 60
+  - wait: { stable: 3, screen: 2, within: 200 }
+  - shot: done
+  - click: [400, 380]
+    note: back into the lower jet term
+  - wait: 3
+  - shell: "/usr/openwin/demo/rap >& /tmp/rap.out &"
+  - wait: 60
+  - wait: { stable: 5, screen: 2, within: 300 }
+  - shot: rapup
+  - drag: { from: [240, 64], to: [200, 494], button: left }
+    note: RasterRap, moved to the bottom left by its title bar
+  - wait: 10
+  - click: [500, 380]
+    note: into the lower jet term
+  - wait: 3
+  - shell: "stty rows 15; clear; more /usr/openwin/demo/pizzatool"
+    note: the program is a PostScript file, so this is the source that's running
+  - wait: 10
+  - click: [500, 120]
+    note: into the upper one
+  - wait: 3
+  - shell: "stty rows 15; clear; man pizzatool"
+  - wait: 40
+  - shot: text
+  - click: [380, 573]
+    note: the Mona Lisa, second in the palette of pictures
+  - wait: 3
+  - drag: { from: [380, 573], to: [222, 678], button: left }
+    note: dropped into the drawing canvas
+  - wait: 20
+  - shot: mona
+  - click: [50, 797]
+    note: Twist
+  - wait: 3
+  - drag: { from: [180, 570], to: [230, 600], button: left }
+  - wait: 5
+  - drag: { from: [270, 740], to: [200, 760], button: left }
+  - wait: 5
+  - shot: twisted
+  - click: [380, 531]
+    note: the mandrill, first in the palette
+  - wait: 3
+  - click: [50, 613]
+    note: Spray
+  - wait: 3
+  - drag: { from: [130, 540], to: [320, 560], button: left }
+  - wait: 10
+  - shot: sprayed
+  - click: [380, 573]
+    note: the Mona Lisa again, ready to drag onto the pizza
+  - wait: 10
+  - click: [705, 437]
+    note: Tomatoes off. The pizza is painted again from the crust, after a second's pause
+  - drag: { from: [604, 716], to: [604, 730], button: left }
+    note: a flick near its middle, let go while it moves, starts the motor (TrackStop)
+  - mark: spinning
   - shot: pizzatool
   - save: pizzatool
+  - wait: 2
+  - shot: after2
+  - wait: 4
+  - shot: after6
+  - wait: 20
+  - shot: after26
+  - drag: { from: [380, 573], to: [574, 716], button: left }
+    note: the test, after the save. The Mona Lisa onto the pizza
+  - wait: 4
+  - shot: monapizza

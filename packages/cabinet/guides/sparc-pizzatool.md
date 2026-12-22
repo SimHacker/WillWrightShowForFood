@@ -1,7 +1,21 @@
 # man pizzatool
 
-PizzaTool's own manual page, as OpenWindows 3 installed it. On the machine, `man pizzatool` in a
-terminal shows the same page: click the big jet term and press Space for the rest.
+## Play with your food
+
+- **Spin it.** Drag the pizza with the left button and let go while it's still moving. Click it to stop.
+- **Start it over.** Uncheck a topping, and the pizza is painted again from the crust up. Checking one
+  sprinkles it on top.
+- **Put a picture on it.** In RasterRap, click a picture at the right edge to choose it, then drag that
+  same picture onto the pizza.
+- **Vandalize the Mona Lisa.** Choose an effect at RasterRap's left edge, then drag in its big picture.
+  Some effects use the picture chosen at the right.
+- **Read the terminals.** The top one has the manual, the one below it the program's source. Click one
+  and press Space for the next page.
+- **Melt it.** Leave it spinning. Each turn copies the pizza onto itself at a slight angle, and every
+  copy smears it a little more. Don once left it running over Christmas, and came back to a pizza that
+  had melted completely.
+
+The rest of this page is PizzaTool's own manual, as OpenWindows 3 installed it.
 
 **PIZZATOOL(6)** · Games and Demos · 8 March 1991
 
@@ -64,7 +78,7 @@ first working one at Sun, for Tony & Alba's Pizza, and Don Hopkins wrote this on
 PostScript with The NeWS Toolkit.
 
 - [The Story of Sun Microsystems PizzaTool](https://donhopkins.medium.com/the-story-of-sun-microsystems-pizzatool-2a7992b4c797), by Don
-- [The whole program](https://www.donhopkins.com/home/archive/NeWS/pizzatool.txt), a shell script full of PostScript
+- [The whole program](https://www.donhopkins.com/home/archive/NeWS/pizzatool.txt), a shell script full of PostScript, the same one that's in the lower terminal
 - [This manual page's source](https://www.donhopkins.com/home/archive/NeWS/pizzatool.6.txt)
 - [Mail from its first days](https://www.donhopkins.com/home/archive/NeWS/pizzatool-mail.txt), October 1990, with an order and the fax server's receipt
 - [Who thought of it and who built what](https://github.com/SimHacker/WillWrightShowForFood/blob/main/characters/don-hopkins/sources/1991-pizzatool-provenance-unix-today.md), the engineers' 1991 letter to UNIX Today

@@ -33,7 +33,7 @@ Type these in the shell jet. Each one starts in the background with `&`.
 | `simcity &` | SimCity, HyperLook Edition 1.0 (DUX, 1992), with the patched `sim` that needs no key: the Welcome window and the scenario chooser |
 | `simcity-x11 &` | SimCity for X11 version 5.0: Multi Player SimCity for X11 (DUX, 1994), Tcl/Tk, built from source in 2026 and needing no key; its windows get tabs from `owm.ps` |
 | `hyperlook &` | the HyperLook 1.5 runtime by itself, with its licence and Info window |
-| `/usr/openwin/demo/pizzatool &` | PizzaTool (1991), Don's program for designing a pizza and ordering it by fax: Topping... picks what's on it, Preview... shows it round, in a hollow window. Drag the pizza to spin it. Saved running as a page of its own |
+| `/usr/openwin/demo/pizzatool &` | PizzaTool (1991), Don's program for designing a pizza and ordering it by fax: Topping... picks what's on it, Preview... shows it round, in a hollow window. Drag the pizza to spin it. Saved spinning, beside RasterRap, as a page of its own |
 | `emacs file` | NeMACS: UniPress Emacs 2.20 with Don's NeWS driver, `emacs.ps` |
 | `self` | Self 4.0 (Sun Labs, 1995), in the foreground in a `cmdtool`; its windows need olwm, see [Self](sparc-self.md) |
 | `gcc`, `g++`, `gmake` | gcc 2.7.2.3 with libg++ 2.7.2, and GNU make 3.79.1, built on this machine |
