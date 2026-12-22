@@ -18,16 +18,20 @@
 	import { Shelf } from '$lib/shelf.svelte.js';
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { SvelteSet } from 'svelte/reactivity';
+	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import { lockFor, piePrefs, pieProps } from '$lib/pie-prefs.svelte.js';
+	import { rootPie, thingPie } from '$lib/sketchpad/pies.js';
 	import { TOUR } from '$lib/sketchpad/videos.js';
-	import { exportState, importState, look, movePoint, openDrawing, pointAt } from '$lib/sketchpad/read.js';
+	import { exportState, importState, keyAt, look, movePoint, openDrawing, pointAt } from '$lib/sketchpad/read.js';
 
 	/** @typedef {import('$lib/sketchpad/read.js').Node} Node */
 
 	const GROUPS = /** @type {const} */ ([
-		['instance', 'Instances'],
 		['line', 'Lines'],
-		['arc', 'Arcs'],
 		['point', 'Points'],
+		['arc', 'Arcs'],
+		['instance', 'Instances'],
 		['constraint', 'Constraints']
 	]);
 	const ROW = 18;
@@ -55,7 +59,7 @@
 		const refs = (now?.nodes ?? []).filter((m) => m.points.includes(lit) || m.things.includes(lit)).map((m) => m.key);
 		return new Set([lit, ...n.points, ...n.things, ...refs]);
 	});
-	const groups = $derived(GROUPS.map(([kind, title]) => ({ kind, title, list: (now?.nodes ?? []).filter((n) => n.kind === kind) })).filter((g) => g.list.length));
+	const groups = $derived(GROUPS.map(([kind, title]) => ({ kind, title, list: (now?.nodes ?? []).filter((n) => n.kind === kind) })));
 	const pickedNode = $derived(nodes.get(picked));
 	const usedBy = $derived((now?.nodes ?? []).filter((m) => m.points.includes(picked) || m.things.includes(picked)));
 
@@ -127,6 +131,96 @@
 			trouble = err instanceof Error ? err.message : String(err);
 		}
 	}
+	/** What is selected, for a menu to act on together. */
+	const chosen = new SvelteSet();
+	/** @param {string} key */
+	const toggle = (key) => void (chosen.delete(key) || chosen.add(key));
+	$effect(() => {
+		for (const key of chosen) if (now && !nodes.has(String(key))) chosen.delete(key);
+	});
+
+	/** The pie menu that is up. @type {{ x: number, y: number, pie: import('@micropolis/pie').Pie, pressed: boolean, lock: boolean } | null} */
+	let menu = $state.raw(null);
+	/**
+	 * Open the pie for a thing, or for the background when `key` is ''.
+	 * @param {string} key @param {{ x: number, y: number }} page where, on this page @param {{ x: number, y: number } | null} at where in the drawing @param {boolean} pressed @param {boolean} lock
+	 */
+	function openPie(key, page, at, pressed, lock) {
+		if (!now) return;
+		const context = { win: win(), now, at, chosen, show: (/** @type {string} */ k) => (picked = k), toggle, clear: () => chosen.clear(), trouble: (/** @type {string} */ why) => (trouble = why) };
+		pointed = key;
+		menu = { ...page, pie: key ? thingPie(key, context) : rootPie(context), pressed, lock };
+	}
+	function closePie() {
+		menu = null;
+		pointed = '';
+	}
+	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	function chose(_id, item) {
+		closePie();
+		trouble = '';
+		if (typeof item?.action === 'function') item.action();
+	}
+	/** A right press in the data: the menu of what is under it. Shift leaves the browser's own. @param {MouseEvent} e */
+	function dataPress(e) {
+		if (e.button !== 2 || e.shiftKey || (e.target instanceof Element && e.target.closest('input'))) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const key = e.target instanceof Element ? (e.target.closest('[data-key]')?.getAttribute('data-key') ?? '') : '';
+		openPie(key, { x: e.clientX, y: e.clientY }, null, true, lockFor(e));
+	}
+	/** The Menu key, or Shift-F10, on a row. @param {KeyboardEvent} e @param {string} key */
+	function rowKey(e, key) {
+		if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
+		e.preventDefault();
+		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
+		openPie(key, { x: r.left + 40, y: r.top + r.height / 2 }, null, false, false);
+	}
+
+	/**
+	 * The right button in the drawing is ours and every other is the program's, which would drag with
+	 * any of them. While the button is down the browser gives the pointer to the frame, so the
+	 * menu, which is on this page, is told about it from here.
+	 */
+	function listen() {
+		giveKeys();
+		const w = win();
+		if (!w?.document) return;
+		let held = false;
+		/** @param {PointerEvent} e */
+		const onPage = (e) => {
+			const r = /** @type {HTMLIFrameElement} */ (frame).getBoundingClientRect();
+			return { x: r.left + e.clientX, y: r.top + e.clientY };
+		};
+		/** @param {Event} e */
+		const keep = (e) => (e.preventDefault(), e.stopImmediatePropagation());
+		w.addEventListener(
+			'pointerdown',
+			(/** @type {PointerEvent} */ e) => {
+				if (e.button !== 2 || e.shiftKey) return;
+				keep(e);
+				held = true;
+				const at = { x: e.clientX, y: e.clientY };
+				window.focus();
+				openPie(keyAt(w, at), onPage(e), at, true, false);
+			},
+			true
+		);
+		for (const type of ['pointermove', 'pointerup'])
+			w.addEventListener(
+				type,
+				(/** @type {PointerEvent} */ e) => {
+					if (!held) return;
+					keep(e);
+					if (type === 'pointerup') held = false;
+					const { x, y } = onPage(e);
+					window.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, button: e.button, buttons: e.buttons, pointerId: e.pointerId, pointerType: e.pointerType, movementX: e.movementX, movementY: e.movementY, bubbles: true }));
+				},
+				true
+			);
+		w.addEventListener('contextmenu', (/** @type {MouseEvent} */ e) => !e.shiftKey && keep(e), true);
+	}
+
 	/** The data beside the drawing, or the drawing with the whole width. */
 	let showData = $state(true);
 
@@ -162,7 +256,7 @@
 
 {#snippet ref(/** @type {string} */ key)}
 	{@const n = nodes.get(key)}
-	{#if n}<button type="button" class="ref" onpointerenter={() => (pointed = key)} onpointerleave={() => (pointed = '')} onclick={() => (picked = key)}>{n.name}</button>{/if}
+	{#if n}<button type="button" class="ref" data-key={key} onpointerenter={() => (pointed = key)} onpointerleave={() => (pointed = '')} onclick={() => (picked = key)}>{n.name}</button>{/if}
 {/snippet}
 
 {#snippet dataButton()}
@@ -206,7 +300,7 @@
 </p>
 <div class={['work', { wide: !showData }]}>
 	<div class="screen">
-		<iframe bind:this={frame} srcdoc={program} title="Sketchpad, by Alex Warth" onpointerenter={giveKeys} onload={giveKeys}></iframe>
+		<iframe bind:this={frame} srcdoc={program} title="Sketchpad, by Alex Warth" class={{ under: menu }} onpointerenter={giveKeys} onload={listen}></iframe>
 		<svg class="over" aria-hidden="true">
 			{#each now?.nodes ?? [] as n (n.key)}
 				{#if n.kind === 'constraint' && near.has(n.key)}
@@ -216,11 +310,14 @@
 					{/each}
 				{/if}
 				{#if near.has(n.key)}<circle cx={n.at.x} cy={n.at.y} r={n.key === lit ? 14 : 9} class={n.kind} />{/if}
+				{#if chosen.has(n.key)}<rect x={n.at.x - 7} y={n.at.y - 7} width="14" height="14" />{/if}
 				{#if near.has(n.key) || (labels && n.kind === 'point')}<text x={n.at.x + 11} y={n.at.y - 8} class={n.kind}>{n.kind === 'point' ? n.name.slice(6) : n.name}</text>{/if}
 			{/each}
 		</svg>
 	</div>
-	<section class="data" aria-label="Live data" hidden={!showData}>
+	<!-- Every part has a place of its own that nothing else moves: what changes scrolls inside it. -->
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+	<section class="data" aria-label="Live data" hidden={!showData} onmousedown={dataPress} oncontextmenu={(e) => !e.shiftKey && e.preventDefault()}>
 		<div class="bar">
 			{#each now?.drawings ?? [] as d (d.id)}
 				<button type="button" aria-pressed={d.id === now?.drawing} title="Drawing {d.id}: {d.count} things" onclick={() => openDrawing(win(), d.id)}>{d.id}{d.count ? '•' : ''}</button>
@@ -229,60 +326,76 @@
 			<button type="button" title="Save every drawing and its constraints to a file" onclick={save}>Export</button>
 			<label class="file" title="Open a file saved here">Import<input type="file" accept=".json,application/json" onchange={open} /></label>
 		</div>
-		{#if trouble}<p class="trouble">{trouble}</p>{/if}
-
-		{#if pickedNode}
-			<div class="picked">
+		<div class="mapbox">
+			{#if now?.nodes.length}
+				<svg class="map" viewBox="0 0 510 {map.height}" role="img" aria-label="What refers to what: things, their points, and constraints">
+					{#each map.links as l, i (i)}
+						{@const a = map.at.get(l.from)}
+						{@const b = map.at.get(l.to)}
+						{#if a && b}<line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class={{ lit: lit && (l.from === lit || l.to === lit) }} />{/if}
+					{/each}
+					{#each now.nodes as n (n.key)}
+						{@const p = map.at.get(n.key)}
+						{#if p}
+							<!-- The list below has the same nodes as buttons, for the keyboard. -->
+							<g data-key={n.key} class={[n.kind, { dim: lit && !near.has(n.key), fresh: changed.has(n.key), chosen: chosen.has(n.key) }]} role="presentation" onpointerenter={() => (pointed = n.key)} onpointerleave={() => (pointed = '')} onclick={() => pick(n.key)}>
+								<circle cx={p.x} cy={p.y} r={n.error === undefined ? 5 : 4 + Math.min(4, n.error)} />
+								<text x={p.x + (n.kind === 'constraint' ? 11 : n.kind === 'point' ? 9 : -9)} y={p.y + 4} text-anchor={n.kind === 'constraint' || n.kind === 'point' ? 'start' : 'end'}>{n.kind === 'point' ? n.name.slice(6) : n.name}</text>
+							</g>
+						{/if}
+					{/each}
+				</svg>
+			{/if}
+		</div>
+		<div class="lists">
+			{#each groups as g (g.kind)}
+				<section class={['list', g.kind]} aria-label={g.title}>
+					<h2>{g.title} <span class="count">{g.list.length}{#if g.kind === 'constraint' && now?.nodes.length}, off by {now.error.toFixed(1)} in all{/if}</span></h2>
+					<ul>
+						{#each g.list as n (n.key)}
+							<li>
+								<button
+									type="button"
+									data-key={n.key}
+									class={['row', { lit: near.has(n.key), picked: picked === n.key, fresh: changed.has(n.key), chosen: chosen.has(n.key) }]}
+									aria-pressed={picked === n.key}
+									aria-keyshortcuts="ContextMenu Shift+F10"
+									title="{n.name}: {n.text}"
+									onpointerenter={() => (pointed = n.key)}
+									onpointerleave={() => !menu && (pointed = '')}
+									onkeydown={(e) => rowKey(e, n.key)}
+									onclick={(e) => (e.metaKey || e.ctrlKey ? toggle(n.key) : pick(n.key))}><b class={n.kind}>{n.name}</b> {n.text}</button
+								>
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/each}
+		</div>
+		<div class="details" aria-live="polite">
+			{#if trouble}<p class="trouble">{trouble}</p>{/if}
+			{#if pickedNode}
 				<strong>{pickedNode.name}</strong> {pickedNode.text}
 				{#if pickedNode.kind === 'point'}
 					{@const p = pointAt(picked)}
 					<label>x <input type="number" step="1" value={p?.x.toFixed(1)} onchange={(e) => movePoint(picked, 'x', e.currentTarget.valueAsNumber)} /></label>
 					<label>y <input type="number" step="1" value={p?.y.toFixed(1)} onchange={(e) => movePoint(picked, 'y', e.currentTarget.valueAsNumber)} /></label>
 				{/if}
-				{#if pickedNode.master}{@const m = pickedNode.master}<button type="button" onclick={() => openDrawing(win(), m)}>Open its master</button>{/if}
 				{#if pickedNode.points.length || pickedNode.things.length}<div>Refers to {#each [...pickedNode.points, ...pickedNode.things] as k (k)}{@render ref(k)}{/each}</div>{/if}
 				{#if usedBy.length}<div>Used by {#each usedBy as n (n.key)}{@render ref(n.key)}{/each}</div>{/if}
-			</div>
-		{/if}
-
-		{#if !now}
-			<p>Starting…</p>
-		{:else if !now.nodes.length}
-			<p>Nothing drawn yet. Hold ⌘ (or the Windows key) and click in the drawing to draw lines. Then point at a line and press H to make it level or upright, and hold Space to solve.</p>
-		{:else}
-			<h2>Map</h2>
-			<svg class="map" viewBox="0 0 510 {map.height}" role="img" aria-label="What refers to what: things, their points, and constraints">
-				{#each map.links as l, i (i)}
-					{@const a = map.at.get(l.from)}
-					{@const b = map.at.get(l.to)}
-					{#if a && b}<line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class={{ lit: lit && (l.from === lit || l.to === lit) }} />{/if}
-				{/each}
-				{#each now.nodes as n (n.key)}
-					{@const p = map.at.get(n.key)}
-					{#if p}
-						<!-- The list below has the same nodes as buttons, for the keyboard. -->
-						<g class={[n.kind, { dim: lit && !near.has(n.key), fresh: changed.has(n.key) }]} role="presentation" onpointerenter={() => (pointed = n.key)} onpointerleave={() => (pointed = '')} onclick={() => pick(n.key)}>
-							<circle cx={p.x} cy={p.y} r={n.error === undefined ? 5 : 4 + Math.min(4, n.error)} />
-							<text x={p.x + (n.kind === 'constraint' ? 11 : n.kind === 'point' ? 9 : -9)} y={p.y + 4} text-anchor={n.kind === 'constraint' || n.kind === 'point' ? 'start' : 'end'}>{n.kind === 'point' ? n.name.slice(6) : n.name}</text>
-						</g>
-					{/if}
-				{/each}
-			</svg>
-			{#each groups as g (g.kind)}
-				<details open>
-					<summary>{g.title} <span class="count">{g.list.length}</span>{#if g.kind === 'constraint'}&nbsp;<span class="count">off by {now.error.toFixed(1)} in all</span>{/if}</summary>
-					<ul>
-						{#each g.list as n (n.key)}
-							<li>
-								<button type="button" class={['row', { lit: near.has(n.key), picked: picked === n.key, fresh: changed.has(n.key) }]} aria-pressed={picked === n.key} onpointerenter={() => (pointed = n.key)} onpointerleave={() => (pointed = '')} onclick={() => pick(n.key)}><b class={n.kind}>{n.name}</b> {n.text}</button>
-							</li>
-						{/each}
-					</ul>
-				</details>
-			{/each}
-		{/if}
+			{:else if !now}
+				Starting…
+			{:else if !now.nodes.length}
+				Nothing drawn yet. Hold ⌘ (or the Windows key) and click in the drawing to draw lines. Right press anything for its menu.
+			{:else}
+				Click anything above for its details. Right press it, or the drawing, for its menu.
+			{/if}
+		</div>
 	</section>
 </div>
+{#if menu}
+	<PieMenu {...pieProps()} pie={menu.pie} at={menu} pressed={menu.pressed} lock={menu.lock} policy={{ showDelay: piePrefs.delay }} onchoose={chose} oncancel={closePie} />
+{/if}
 <MachineToolbar {bar} label="Sketchpad's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
 </MachineToolbar>
@@ -321,11 +434,9 @@
 		flex-direction: column;
 		margin-top: 0.6rem;
 	}
-	.data h2,
-	summary {
-		margin: 0.4rem 0 0.2rem;
-		font-size: 0.9rem;
-		font-weight: bold;
+	.data h2 {
+		margin: 0.3rem 0 0.1rem;
+		font-size: 0.85rem;
 	}
 	.screen {
 		position: relative;
@@ -348,13 +459,60 @@
 	.over text {
 		font: 12px ui-monospace, monospace;
 	}
+	.over rect {
+		fill: none;
+		stroke: #fff;
+	}
+	.map .chosen circle {
+		stroke: #fff;
+	}
 	.over circle {
 		stroke-width: 2;
 	}
+	/* While a menu is up the page has the pointer, over the drawing too. */
+	iframe.under {
+		pointer-events: none;
+	}
 	.data {
-		overflow: auto;
+		display: grid;
+		grid-template-rows: auto 7rem minmax(0, 1fr) 7.5rem;
+		min-height: 0;
 		padding: 0.3rem 0.6rem;
 		border-left: 1px solid #333;
+	}
+	.data[hidden] {
+		display: none;
+	}
+	.mapbox,
+	.list ul,
+	.details {
+		overflow: auto;
+		scrollbar-gutter: stable;
+	}
+	.lists {
+		display: grid;
+		grid-template: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 3fr) / minmax(0, 1fr) minmax(0, 1fr);
+		gap: 0 0.5rem;
+		min-height: 0;
+	}
+	.list {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+	}
+	.list ul {
+		flex: 1;
+	}
+	.list.constraint {
+		grid-column: 1 / -1;
+	}
+	.details {
+		margin-top: 0.3rem;
+		padding: 0.3rem 0.4rem;
+		border-top: 1px solid #555;
+	}
+	.details p {
+		margin: 0;
 	}
 	.bar {
 		display: flex;
@@ -390,15 +548,6 @@
 		background: #000;
 		color: inherit;
 		border: 1px solid #555;
-	}
-	.picked {
-		position: sticky;
-		top: -0.3rem;
-		z-index: 1;
-		margin: 0.4rem 0;
-		padding: 0.4rem;
-		border: 1px solid #9cf;
-		background: #181c22;
 	}
 	.ref {
 		margin: 0.1rem;
@@ -437,11 +586,20 @@
 		width: 100%;
 		border-color: transparent;
 		background: none;
-		font: 0.8rem ui-monospace, monospace;
+		font: 0.75rem ui-monospace, monospace;
 		text-align: left;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 	.row.fresh {
 		background: #332a10;
+	}
+	.row.chosen {
+		box-shadow: inset 3px 0 #fff;
+	}
+	.row.picked {
+		border-color: #9cf;
 	}
 	.row.lit {
 		background: #234;
@@ -475,7 +633,7 @@
 	@media (max-width: 700px) {
 		.work {
 			height: auto;
-			grid-template: 60dvh minmax(0, 40dvh) / minmax(0, 1fr);
+			grid-template: 60dvh 34rem / minmax(0, 1fr);
 		}
 		.data {
 			border-left: 0;

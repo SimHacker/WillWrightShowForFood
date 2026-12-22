@@ -1,6 +1,7 @@
 // Headless check of Sketchpad with its live data (/machine/applications/sketchpad/): lines drawn with the mouse
 // show up in the list and the map, a constraint shows and solves, a dragged point's numbers follow,
-// a number typed in moves the point, and a file saved and opened again gives the same drawing.
+// a number typed in moves the point, nothing in the panel moves when things are picked, the pie
+// menus act on what was pressed in the list and in the drawing, and a file saved and opened again gives the same drawing.
 //
 //   BASE=http://localhost:5173 SHOTS=/tmp node apps/ties/scripts/sketchpad-check.mjs
 import { homedir } from 'node:os';
@@ -19,7 +20,7 @@ await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
 ok('the old address goes to the catalog\'s', p.url().includes('/machine/applications/sketchpad'));
 const box = await p.locator('.screen iframe').boundingBox();
 const at = (x, y) => [box.x + x, box.y + y];
-const count = (title) => p.locator('details', { hasText: title }).locator('li').count();
+const count = (title) => p.getByRole('region', { name: title }).locator('li').count();
 await p.mouse.click(...at(80, 80));
 await p.keyboard.down('Meta');
 for (const [x, y] of [[250, 200], [520, 230], [500, 480], [250, 200]]) (await p.mouse.move(...at(x, y), { steps: 4 }), await p.waitForTimeout(80), await p.mouse.down(), await p.waitForTimeout(60), await p.mouse.up(), await p.waitForTimeout(80));
@@ -31,14 +32,14 @@ await p.mouse.move(...at(385, 215), { steps: 3 });
 await p.keyboard.press('h');
 await p.waitForTimeout(400);
 ok('H on a line lists a constraint', (await count('Constraints')) === 1);
-const off = () => p.locator('details', { hasText: 'Constraints' }).locator('li').innerText();
+const off = () => p.getByRole('region', { name: 'Constraints' }).locator('li').innerText();
 const was = await off();
 await p.keyboard.down('Space');
 await p.waitForTimeout(1500);
 await p.keyboard.up('Space');
 await p.waitForTimeout(300);
 ok(`solving satisfies it (${was} → ${await off()})`, !/off by 0$/.test(was) && /off by 0$/.test(await off()));
-const rows = () => p.locator('details', { hasText: 'Points' }).locator('li').allInnerTexts();
+const rows = () => p.getByRole('region', { name: 'Points' }).locator('li').allInnerTexts();
 const r0 = await rows();
 await p.mouse.move(...at(500, 480), { steps: 3 });
 await p.mouse.down();
@@ -47,11 +48,52 @@ await p.waitForTimeout(150);
 const mid = await rows();
 await p.mouse.up();
 ok('a point’s numbers follow while it is dragged', mid.join() !== r0.join());
-await p.locator('details', { hasText: 'Points' }).locator('li button').first().click();
-await p.locator('.picked input').first().fill('33');
-await p.locator('.picked input').first().press('Enter');
+await p.getByRole('region', { name: 'Points' }).locator('li button').first().click();
+await p.locator('.details input').first().fill('33');
+await p.locator('.details input').first().press('Enter');
 await p.waitForTimeout(300);
 ok('a number typed in moves the point', (await rows())[0].includes('33.0,'));
+// Where every part of the panel is, whatever is picked.
+const places = () => p.evaluate(() => JSON.stringify([...document.querySelectorAll('.data .bar, .mapbox, .list, .details')].map((e) => Object.values(e.getBoundingClientRect().toJSON()))));
+const before = await places();
+const moved = [];
+for (const title of ['Lines', 'Points', 'Constraints']) {
+	await p.getByRole('region', { name: title }).locator('li button').first().click();
+	await p.waitForTimeout(150);
+	if ((await places()) !== before) moved.push(title);
+}
+ok(`nothing in the panel moves when things are picked ${moved}`, !moved.length);
+/** Right press at a place, move that way, let go. */
+const pieUp = async (x, y, dx, dy, shot) => {
+	await p.mouse.move(x, y);
+	await p.mouse.down({ button: 'right' });
+	await p.waitForTimeout(500);
+	if (shot && process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${shot}.png` });
+	await p.mouse.move(x + dx, y + dy, { steps: 6 });
+	await p.waitForTimeout(100);
+	await p.mouse.up({ button: 'right' });
+	await p.waitForTimeout(300);
+};
+const row = await p.getByRole('region', { name: 'Lines' }).locator('li button').first().boundingBox();
+await pieUp(row.x + 60, row.y + row.height / 2, 45, 45, 'pie-list');
+ok('a pie on a line in the list fixes its length', (await count('Constraints')) === 2);
+const [lx, ly] = await (async () => {
+	await p.locator('.data .row:has(b.line)').nth(1).hover();
+	await p.waitForTimeout(200);
+	const c = await p.locator('.over circle.line').first().boundingBox();
+	return [c.x + c.width / 2, c.y + c.height / 2];
+})();
+await pieUp(lx, ly, 45, 45, 'pie-drawing');
+ok('and on a line in the drawing', (await count('Constraints')) === 3);
+ok('with nothing dragged or drawn by it', (await count('Lines')) === 3 && (await count('Points')) === 3);
+await pieUp(lx, ly, 0, -60);
+ok('up selects', (await p.locator('.row.chosen').count()) === 1);
+await pieUp(...at(60, 520), 0, -60, 'pie-root');
+ok('the background has one too, and no menu is left up', (await p.locator('.row.chosen').count()) === 1 && (await count('Lines')) === 3);
+const con = await p.getByRole('region', { name: 'Constraints' }).locator('li button').first().boundingBox();
+await pieUp(con.x + 60, con.y + con.height / 2, 0, 60);
+await p.waitForTimeout(300);
+ok('down deletes a constraint', (await count('Constraints')) === 2);
 if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/sketchpad.png` });
 const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export' }).click()]);
 const file = await d.path();
@@ -60,7 +102,7 @@ await p.reload();
 await p.getByText('Nothing drawn yet').waitFor({ timeout: 20000 });
 await p.locator('.file input').setInputFiles({ name: 'sketchpad.json', mimeType: 'application/json', buffer: readFileSync(file) });
 await p.waitForTimeout(500);
-ok('and opens again, constraint and all', (await count('Lines')) === 3 && (await count('Constraints')) === 1);
+ok('and opens again, constraint and all', (await count('Lines')) === 3 && (await count('Constraints')) === 2);
 const panel = p.locator('.series');
 ok('the videos are all listed', (await panel.locator('li').count()) === 11);
 await panel.locator('li button').nth(4).click();

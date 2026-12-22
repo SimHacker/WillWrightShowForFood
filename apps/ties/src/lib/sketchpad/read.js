@@ -2,7 +2,7 @@
  * Alex Warth's Sketchpad, read while it runs. His program is unmodified in a frame of its own
  * (static/sketchpad); this walks its live objects from outside, through what it puts on its window
  * (`app`, `drawing`, `persistence`), and says what is there in plain data for the page to draw.
- * Reading changes nothing. `movePoint`, `openDrawing` and `importState` are the only writers.
+ * Reading changes nothing. `movePoint`, `openDrawing` and `importState` write, and so does act.js.
  *
  * His build shortens class names, so an object's kind is told by its shape: an instance has a
  * master, an arc has a centre `c`, a line says whether it is a guide, and the rest are points.
@@ -32,15 +32,17 @@ const kindOf = (t) => ('master' in t ? 'instance' : 'isGuide' in t ? 'line' : 'c
 const TITLE = { point: 'Point', line: 'Line', arc: 'Arc', instance: 'Instance', constraint: 'Constraint' };
 const round = (/** @type {number} */ n) => (Math.abs(n) < 0.05 ? '0' : n.toFixed(1));
 
-/** The live points by key, from the last look, for movePoint. @type {Map<string, any>} */
-let livePoints = new Map();
+/** The live objects by key, from the last look. @type {Map<string, any>} */
+let live = new Map();
+/** @param {string} key */
+export const liveObject = (key) => live.get(key);
 
 /**
  * Where the program puts a position on its screen. It keeps that function to itself, but gives it
  * to whatever a drawing draws: so a drawing of one thing that draws nothing and keeps the function.
  * @param {any} drawing @returns {(p: Position) => Position}
  */
-function toScreen(drawing) {
+export function toScreen(drawing) {
 	/** @type {any} */
 	let found = (/** @type {Position} */ p) => p;
 	const things = [{ render: (/** @type {any} */ transform) => (found = transform) }];
@@ -56,12 +58,13 @@ export function look(win) {
 	const screen = toScreen(drawing);
 	/** @type {Map<string, Node>} */
 	const nodes = new Map();
-	const points = new Map();
+	/** @type {Map<string, any>} */
+	const objects = new Map();
 
 	const point = (/** @type {any} */ h) => {
 		const key = `point ${numberOf('point', h)}`;
 		if (!nodes.has(key)) {
-			points.set(key, h);
+			objects.set(key, h);
 			nodes.set(key, { key, kind: 'point', name: `Point ${numberOf('point', h)}`, text: `${round(h.x)}, ${round(h.y)}`, points: [], things: [], at: screen(h) });
 		}
 		return key;
@@ -72,6 +75,7 @@ export function look(win) {
 		const n = numberOf(kind, t);
 		const key = `${kind} ${n}`;
 		if (nodes.has(key)) return key;
+		objects.set(key, t);
 		const to = kind === 'line' ? [t.a, t.b] : kind === 'arc' ? [t.a, t.b, t.c] : [...t.attachers];
 		const keys = to.map(point);
 		const master = kind === 'instance' ? String(app.drawingId(t.master) ?? '?') : undefined;
@@ -89,6 +93,7 @@ export function look(win) {
 	drawing.constraints.constraints.forEach((/** @type {any} */ c) => {
 		const n = numberOf('constraint', c);
 		const key = `constraint ${n}`;
+		objects.set(key, c);
 		/** @type {string[]} */ const ps = [];
 		/** @type {string[]} */ const ts = [];
 		c.forEachHandle((/** @type {any} */ h) => ps.push(point(h)));
@@ -99,7 +104,7 @@ export function look(win) {
 		const at = { x: on.reduce((s, p) => s + p.x, 0) / (on.length || 1), y: on.reduce((s, p) => s + p.y, 0) / (on.length || 1) };
 		nodes.set(key, { key, kind: 'constraint', name: c.displayName, text: `off by ${round(error)}`, points: ps, things: ts, at, error });
 	});
-	livePoints = points;
+	live = objects;
 	return {
 		drawing: String(app.drawingId(drawing) ?? '?'),
 		nodes: [...nodes.values()],
@@ -110,13 +115,23 @@ export function look(win) {
 
 /** Put a point somewhere else, in the drawing's own units. @param {string} key @param {'x' | 'y'} axis @param {number} value */
 export function movePoint(key, axis, value) {
-	const h = livePoints.get(key);
+	const h = live.get(key);
 	if (h && Number.isFinite(value)) h[axis] = value;
 }
 /** Where a point is now. @param {string} key @returns {Position | null} */
 export function pointAt(key) {
-	const h = livePoints.get(key);
+	const h = live.get(key);
 	return h ? { x: h.x, y: h.y } : null;
+}
+
+/**
+ * What the program finds at a place on its screen, by its own rule: a point before a line, the
+ * nearest first. @param {any} win @param {Position} at @returns {string} its key, or ''
+ */
+export function keyAt(win, at) {
+	win.app.pen.moveToScreenPos(at);
+	const found = win.app.handle() ?? win.app.thing();
+	return found ? `${kindOf(found)} ${numberOf(kindOf(found), found)}` : '';
 }
 
 /** @param {any} win @param {string} id */

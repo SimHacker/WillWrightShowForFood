@@ -50,8 +50,20 @@ every drawing to a file, and **Import** opens one. **Live Data** in the toolbar 
 
 ## Pie menus
 
-Sketchpad's own window has no pie menus. Everything around it does: press 🥧 in the toolbar, or
-the handle at the left of any row below, and move toward what you want.
+Press the **right** button on a point, a line, an arc or an instance, move toward what you want, and
+let go. It works on the thing in the drawing, in the map, and in the lists beside it, and the menu is
+the same in all three. In the lists, the Menu key opens it too. The left button and the keys do what
+they do in Alex's Sketchpad; the menus are ours, and each choice runs one of his commands.
+
+- **Up** selects a thing. Select several and a command on one of them acts on all of its kind.
+- **Down** deletes it, except for a point, which goes when its lines do.
+- **Left** shows its numbers and what refers to it.
+- The other directions add constraints: on a line, **Level**, **Equal** and **Fix Length**; on a
+  point, **Fix Place** and **Weight**; on an instance, **Full Size**.
+
+A right press on the background opens the drawing's own menu: solve, go to another drawing, insert
+one drawing in another, copy and paste. The rest of the page has pies as well: press 🥧 in the
+toolbar, or the handle at the left of any row below.
 
 ## The videos
 
