@@ -70,6 +70,67 @@ export const turn = (win, key, degrees) => aim(win, key) && win.app.rotateInstan
 /** @param {any} win @param {string} key @param {number} by */
 export const scale = (win, key, by) => aim(win, key) && win.app.scaleInstanceBy(by);
 
+/**
+ * The opposite of his dismember: these things become the master in an empty drawing, with an
+ * instance of it where they were. A point they share with something left behind, or that a
+ * constraint from outside holds, becomes an attacher, so everything stays joined. What fixes a
+ * point or hangs a weight on it stays outside, holding the instance.
+ * @param {any} win @param {string[]} keys lines, arcs and instances @returns {string} what went wrong, or ''
+ */
+export function embody(win, keys) {
+	const { app } = win;
+	const drawing = app.drawing();
+	const inside = new Set(keys.map(liveObject).filter(Boolean));
+	if (!inside.size) return 'There is nothing here to embody. Select some lines first.';
+	const all = Object.values(app.drawings);
+	const used = new Set(all.flatMap((d) => [...d.things].map((t) => t.master)));
+	const master = all.find((d) => d !== drawing && d.isEmpty() && !used.has(d));
+	if (!master) return 'Every drawing is somebody already. Empty one, and it can be the body.';
+	master.clear();
+
+	/** @param {(h: any) => void} fn @param {boolean} within */
+	const handles = (fn, within) => [...drawing.things].forEach((t) => inside.has(t) === within && t.forEachHandle(fn));
+	const ours = new Set();
+	const theirs = new Set(drawing.attachers);
+	handles((h) => ours.add(h), true);
+	handles((h) => theirs.add(h), false);
+	const joints = new Set([...ours].filter((h) => theirs.has(h)));
+	/** @type {any[]} */
+	const moving = [];
+	for (const c of [...drawing.constraints.constraints]) {
+		/** @type {any[]} */ const on = [];
+		let whole = true;
+		let names = false; // a thing, which it must stay with
+		// An instance's joint also names the point in its master, which is in neither.
+		c.forEachHandle((/** @type {any} */ h) => (ours.has(h) || theirs.has(h)) && on.push(h));
+		c.forEachThing((/** @type {any} */ t) => ((whole &&= inside.has(t) || ours.has(t)), (names ||= inside.has(t))));
+		const worldly = /^(fixed point|weight)$/.test(c.displayName);
+		if (whole && !worldly && on.every((h) => ours.has(h)) && (names || !on.length || !on.every((h) => theirs.has(h)))) moving.push(c);
+		else for (const h of on) if (ours.has(h)) joints.add(h);
+	}
+
+	drawing.things = drawing.things.filter((/** @type {any} */ t) => !inside.has(t));
+	for (const c of moving) drawing.constraints.remove(c);
+	/** The point left outside, by the one in the master. */
+	const outside = new Map();
+	for (const h of joints) {
+		const own = new h.constructor({ x: h.x, y: h.y });
+		outside.set(own, h);
+		for (const t of inside) t.replaceHandle(h, own);
+		for (const c of moving) c.replaceHandle(h, own);
+	}
+	for (const t of [...inside].reverse()) master.things.unshift(t);
+	for (const c of moving.reverse()) master.constraints.add(c);
+	const { topLeft, bottomRight } = master.boundingBox();
+	const at = { x: (topLeft.x + bottomRight.x) / 2, y: (topLeft.y + bottomRight.y) / 2 };
+	master.center();
+	for (const own of outside.keys()) app.addAttacher(master, own);
+	const instance = drawing.addInstance(master, at, master.size, 0);
+	const ends = [...instance.attachers];
+	[...master.attachers].forEach((own, i) => drawing.replaceHandle(ends[i], outside.get(own)));
+	return '';
+}
+
 /** @param {any} win @param {string} key */
 export const removeConstraint = (win, key) => win.app.drawing().constraints.remove(liveObject(key));
 

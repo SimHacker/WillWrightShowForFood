@@ -58,6 +58,9 @@ they do in Alex's Sketchpad; the menus are ours, and each choice runs one of his
 - **Up** selects a thing. Select several and a command on one of them acts on all of its kind.
 - **Down** deletes it, except for a point, which goes when its lines do.
 - **Left** shows its numbers and what refers to it.
+- **Body**, down and to the left on lines, arcs and instances: **Embody** groups what is selected. It
+  becomes the master in an empty drawing, with an instance of it left in its place. **Disembody** is
+  Alex's dismember, which takes an instance apart again.
 - The other directions add constraints: on a line, **Level**, **Equal** and **Fix Length**; on a
   point, **Fix Place** and **Weight**; on an instance, **Full Size**.
 
