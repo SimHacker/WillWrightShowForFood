@@ -8,6 +8,7 @@
 	 */
 	import { BOX, CELL, centre, curve, port } from '@wwsff/cabinet/zork';
 	import Outline from './Outline.svelte';
+	import HeightBar from './HeightBar.svelte';
 	import { pdp10 } from './pdp10.svelte.js';
 	import { FLAGS, NOTES, PASSAGES, REGIONS, ROOMS, THINGS, ZorkMapState, wayWord } from './zork-map.svelte.js';
 
@@ -110,6 +111,20 @@
 		picked = null;
 	});
 
+	/** The map's height as dragged, kept in this browser; null for its own. The top stays put. */
+	const HEIGHT = 'zork-map-height';
+	let height = $state(/** @type {number | null} */ (Number(globalThis.localStorage?.getItem(HEIGHT)) || null));
+	/** @type {HTMLElement | undefined} */
+	let frame = $state();
+	function keepHeight() {
+		try {
+			if (height) localStorage.setItem(HEIGHT, String(height));
+			else localStorage.removeItem(HEIGHT);
+		} catch {
+			/* Storage full or forbidden: it forgets. */
+		}
+	}
+
 	/** @type {SVGSVGElement | undefined} */
 	let svg = $state();
 	/** @type {{ id: string | null, x: number, y: number, moved: boolean } | null} */
@@ -208,7 +223,7 @@
 	}
 </script>
 
-<Outline id="pdp10-zork-map" {move} title="Zork's map" hint="The dungeon, drawn as you find it, from the game's source and its memory" {summary}>
+<Outline id="pdp10-zork-map" {move} title="Zork's map" hint="The dungeon, drawn as you find it, from the game's source and its memory" {summary} resize={false}>
 	<div class="zork-map" {@attach watched}>
 		<p class="bar">
 			<button type="button" onclick={() => zoom(0.8)} aria-label="Closer" title="Closer">+</button>
@@ -226,7 +241,7 @@
 		{#if !shown.length}
 			<p class="note">{pdp10.running ? 'The map starts when Zork is at its prompt.' : 'The KA10 is not running.'}</p>
 		{/if}
-		<div class="frame" hidden={!shown.length} bind:clientWidth={null, (w) => w && (size.w = w)} bind:clientHeight={null, (h) => h && (size.h = h)}>
+		<div class="frame" hidden={!shown.length} bind:this={frame} style:height={height ? `${height}px` : null} bind:clientWidth={null, (w) => w && (size.w = w)} bind:clientHeight={null, (h) => h && (size.h = h)}>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 			<svg
 				bind:this={svg}
@@ -264,6 +279,7 @@
 				{/each}
 			</svg>
 		</div>
+		{#if shown.length}<HeightBar title="the map" of={() => frame} bind:height least={120} onset={keepHeight} />{/if}
 		{#if about}
 			<section class="about" aria-label="About {about.name || about.id}">
 				<h4><span class="swatch" style:background={REGIONS[about.region]?.colour}></span>{about.name || about.id} <span class="note">{about.id} · {REGIONS[about.region]?.name}</span></h4>

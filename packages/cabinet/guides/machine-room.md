@@ -55,7 +55,7 @@ How pies look and behave is under "Machine Room Preferences", in Places: whether
 
 ## The toolbar
 
-A 📌 beside a control or a part in the outline puts a copy of it in the toolbar; ⏏️ takes it out. The original stays where it was in the outline, and both work. Drag a control by its ⠿ grip to move it.
+A 📌 beside a control or a part in the outline puts a copy of it in the toolbar, and lights up while it is there; press it again, or the ✕ on the copy, to take it out. The original stays where it was in the outline, and both work. Drag a control by its ⠿ grip to move it.
 
 Press the right button on a control in the toolbar for its pie: left and right move it along the row, down takes it out, up finds its home in the outline, and up and right sends it to the other end of the row.
 

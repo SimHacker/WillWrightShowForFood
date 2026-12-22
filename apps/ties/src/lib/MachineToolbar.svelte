@@ -13,7 +13,7 @@
 	 * where there is no hover), drawn on top of everything, the screen included, with a ring
 	 * that shows on light and dark alike. A handle is anchored to a point of the item: the ⠿
 	 * at top-left drags it to another place (or the arrow keys on it), and a click on it goes
-	 * to its home in the outline; the ⏏️ at top-right takes it out, far from the ⠿ so a drag
+	 * to its home in the outline; the ✕ at top-right takes it out, far from the ⠿ so a drag
 	 * does not become an eject. HANDLES lists them by anchor; more anchors (the other corners,
 	 * the edges' middles) and more handles come later, and a ring of them is a pie menu.
 	 * ⌘-click (Ctrl-click off a Mac) on the item itself also goes to its home, as an editor's
@@ -361,7 +361,7 @@
 				tabindex={way === 'row' ? -1 : 0}
 				aria-label="Take {c.label} out of the toolbar"
 				title="Take {c.label} out of the toolbar. The 📌 by it in the outline puts it back."
-				onclick={() => bar.unpin(c.id)}>⏏️</button
+				onclick={() => bar.unpin(c.id)}>✕</button
 			>
 		{/if}
 	{/each}

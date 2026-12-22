@@ -1,6 +1,6 @@
 # Zork's map, and what else to draw from it
 
-The map is on [Zork's page](https://hyperties.org/machine/games/zork/): bring out **Zork's map** from
+The map is on [Zork's page](https://hyperties.org/machine/games/zork/): bring out **Zork Map** from
 Places. It draws the rooms you have been in as you play, says where you are, and shows each door and
 flag as it is in Zork's memory now. In your own room, its ways are buttons that type the direction to
 Zork. What else reads Zork is in [PDP10.md](PDP10.md), "Lisp, MDL and Zork, read out of core".

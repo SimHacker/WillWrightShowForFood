@@ -47,6 +47,7 @@
 	import { ABOUT } from '../game-about.js';
 	import GameAbout from '../GameAbout.svelte';
 	import MudArrival from '../MudArrival.svelte';
+	import JobPie from '../JobPie.svelte';
 	import LispsPanel from '../LispsPanel.svelte';
 	import LispDuel from '../LispDuel.svelte';
 	import ZorkDashboard from '../ZorkDashboard.svelte';
@@ -285,6 +286,8 @@
 
 	/** Engelbart's keyset types at the console teletype. ITS and TOPS-10 take rubout and control U. @type {import('@wwsff/cabinet/engelbart').Port} */
 	const keysetPort = { name: 'the console teletype', type: (text) => pdp10.type(text) };
+	/** The jobs panel on ITS, after the program there that shows the same. */
+	const PEEK = 'PEEK at ITS Jobs';
 	const ORDER = ['pdp10-viewer', 'pdp10-programs', 'pdp10-game', 'pdp10-zork-map', 'pdp10-zork', 'pdp10-guide-room', 'pdp10-pies', 'pdp10-console', 'pdp10-run', 'pdp10-mem', 'pdp10-duel', 'pdp10-jobs', 'pdp10-lisps', 'pdp10-dance', 'pdp10-disks', 'pdp10-engelbart', 'pdp10-korz', 'pdp10-snaps', 'pdp10-prefs', 'pdp10-about'];
 	const outline = new OutlineOrder('pdp10-outline-order', ORDER);
 
@@ -311,7 +314,7 @@
 		{ id: 'pdp10-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and come back to it later', group: 'machine' },
 		...(pdp10.dance ? [{ id: 'pdp10-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
 		{ id: 'pdp10-mem', title: 'Memory', hint: "The KA10's memory and registers", group: 'inside' },
-		{ id: 'pdp10-jobs', title: 'Jobs', hint: 'What the system is running', group: 'inside' },
+		{ id: 'pdp10-jobs', title: 'Jobs', name: system === 'its' ? PEEK : undefined, shortName: system === 'its' ? 'PEEK' : undefined, hint: 'What the system is running, live', group: mine === 'zork' ? 'program' : 'inside' },
 		...(system === 'its' && entry.runs?.boot !== 'tape' ? [{ id: 'pdp10-lisps', title: 'Lisps: globals and GC roots', name: mine === 'zork' ? 'MDL Data' : undefined, hint: mine === 'zork' ? "Zork's own variables and objects, live: search for one, and open it to see what is inside" : 'Every MacLisp and MDL running, its global variables, what its garbage collector starts from, and what is inside them', group: mine === 'zork' ? 'program' : 'inside' }] : []),
 		{ id: 'pdp10-korz', title: 'Korz: the emulator, its rungs and the sea to come', hint: 'Which emulator runs it: live coding', group: 'inside' },
 		{ id: 'pdp10-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
@@ -533,6 +536,11 @@
 
 	const mb = (/** @type {number} */ n) => `${(n / 1e6).toFixed(1)} MB`;
 	const tty = (/** @type {number | null} */ n) => (n === null ? '' : `T${n.toString(8).padStart(2, '0')}`);
+	/** While the jobs table is up, which jobs have a Lisp or an MDL in them. */
+	function watchWorlds() {
+		pdp10.watch('jobs', { worlds: true });
+		return () => pdp10.watch('jobs', null);
+	}
 	/** Every job, tree by tree, each under its superior. */
 	const jobRows = $derived.by(() => {
 		const all = pdp10.jobs;
@@ -988,16 +996,19 @@
 			id="pdp10-jobs"
 			move={moveNode}
 			title="Jobs"
+			name={system === 'its' ? PEEK : undefined}
+			shortName={system === 'its' ? 'PEEK' : undefined}
 			hint={system === 'its'
 				? "ITS's jobs, read out of core every half second as PEEK reads them: each user's tree of jobs, the one its terminal is given to, and whether it runs, waits or is stopped"
 				: "TOPS-10's jobs, read out of core every half second through the tables GETTAB serves, as SYSTAT reads them: who is logged in, on which terminal, running what, in which state"}
 			summary={jobsSummary}
 		>
 			{#if system === 'its' && pdp10.jobs}
-				<table class="packs jobs">
-					<thead><tr><th>Job</th><th>User</th><th>Name</th><th>Terminal</th><th>State</th><th>PC</th></tr></thead>
+				<table class="packs jobs" {@attach watchWorlds}>
+					<thead><tr><th>Job</th><th>User</th><th>Name</th><th>Terminal</th><th>State</th><th>PC</th><th>Inside</th></tr></thead>
 					<tbody>
 						{#each jobRows as r (r.job.number)}
+							{@const world = pdp10.worlds.find((w) => w.job === r.job.number)}
 							<tr class:typed={r.typed}>
 								<td>{r.job.number.toString(8)}</td>
 								<td>{r.depth ? '' : r.job.uname}</td>
@@ -1005,11 +1016,12 @@
 								<td>{r.typed ? `${tty(r.tree.tty)}, typed to` : r.depth ? '' : r.tree.disowned ? 'disowned' : r.tree.tty === null ? '' : tty(r.tree.tty)}</td>
 								<td>{r.job.state === 'blocked' ? 'waiting' : r.job.state}</td>
 								<td>{r.job.pc.toString(8).padStart(6, '0')} {r.job.userMode ? 'job' : 'ITS'}</td>
+								<td>{#if world}<JobPie {world} zork={mine === 'zork' && world.jname === 'ZORK'} />{/if}</td>
 							</tr>
 						{/each}
 					</tbody>
 				</table>
-				<p class="note">Job numbers and PCs are octal, as ITS prints them. T00 is the console. A job waiting is in a system call, most often for a key.</p>
+				<p class="note">Job numbers and PCs are octal, as ITS prints them. T00 is the console. A job waiting is in a system call, most often for a key. One with a Lisp or an MDL inside has a 🥧, or a right press on its row, that opens its data.</p>
 			{:else if system === 'tops10' && pdp10.jobs10}
 				<table class="packs jobs">
 					<thead><tr><th>Job</th><th>Who</th><th>Program</th><th>Terminal</th><th>State</th></tr></thead>

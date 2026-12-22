@@ -1,3 +1,8 @@
+<script module>
+	/** The job picked, here or from its row in the jobs table (JobPie); null follows the console. @type {{ picked: number | null }} */
+	export const lisps = $state({ picked: null });
+</script>
+
 <script>
 	/**
 	 * Every Lisp running on ITS, MacLisp and MDL alike, and the objects of the one chosen: read out
@@ -13,11 +18,9 @@
 	let { move, name: called } = $props();
 
 	const states = new BrowserStates();
-	/** The job picked; null follows the console. @type {number | null} */
-	let picked = $state(null);
 	/** @param {import('./pdp10.svelte.js').ItsWorld} w */
 	const name = (w) => `${w.uname} ${w.jname}`;
-	const chosen = $derived(pdp10.worlds.find((w) => w.job === picked) ?? pdp10.worlds.find((w) => w.job === pdp10.browsed?.job) ?? null);
+	const chosen = $derived(pdp10.worlds.find((w) => w.job === lisps.picked) ?? pdp10.worlds.find((w) => w.job === pdp10.browsed?.job) ?? null);
 	const view = $derived(chosen && pdp10.browsed?.job === chosen.job ? pdp10.browsed.view : null);
 	const ui = $derived(chosen ? states.of(name(chosen)) : null);
 	const summary = $derived(chosen ? `${name(chosen)}, ${chosen.language}${pdp10.worlds.length > 1 ? `, one of ${pdp10.worlds.length}` : ''}` : '');
@@ -27,7 +30,7 @@
 	let watching = $state(false);
 	$effect(() => {
 		if (!watching) return;
-		const job = pdp10.worlds.some((w) => w.job === picked) ? picked : null;
+		const job = pdp10.worlds.some((w) => w.job === lisps.picked) ? lisps.picked : null;
 		pdp10.watch('lisps', { worlds: true, browse: { job, globals: ui?.globals ?? true, open: [...(ui?.open ?? [])] } });
 	});
 	/** Watch while the panel is open. */
@@ -40,12 +43,12 @@
 	}
 </script>
 
-<Outline id="pdp10-lisps" name={called} {move} title="Lisps: globals and GC roots" hint="Every MacLisp and MDL running on ITS: its global variables, what its garbage collector starts from, and what is inside them" {summary}>
+<Outline id="pdp10-lisps" name={chosen ? `${chosen.language === 'MDL' ? 'MDL' : 'Lisp'} Data` : called} {move} title="Lisps: globals and GC roots" hint="Every MacLisp and MDL running on ITS: its global variables, what its garbage collector starts from, and what is inside them" {summary}>
 	<div {@attach watched}>
 		{#if pdp10.worlds.length}
 			<label class="which">
 				Program
-				<select value={chosen?.job ?? ''} onchange={(e) => (picked = Number(e.currentTarget.value))}>
+				<select value={chosen?.job ?? ''} onchange={(e) => (lisps.picked = Number(e.currentTarget.value))}>
 					{#each pdp10.worlds as w (w.job)}<option value={w.job}>{name(w)}: {w.language} on {where(w)}, {w.state === 'blocked' ? 'waiting' : w.state}</option>{/each}
 				</select>
 			</label>

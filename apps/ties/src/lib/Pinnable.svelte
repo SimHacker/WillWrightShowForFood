@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * A control at its home in the outline, as its owner offered it to the toolbar, with the 📌
-	 * that puts a copy in the toolbar, last, or the ⏏️ that takes the copy out. Without a
+	 * that puts a copy in the toolbar, last, and takes it out again: lit while it is there. Without a
 	 * toolbar on the page (the PDP-7's, for now) the control is shown alone.
 	 */
 	/** @type {{ bar: import('./toolbar.svelte.js').Toolbar, id: string }} */
@@ -18,9 +18,10 @@
 			<button
 				type="button"
 				class={['pin', { pinned }]}
-				aria-label={pinned ? `Take ${control.label} out of the toolbar` : `Put ${control.label} in the toolbar`}
-				title={pinned ? `Take ${control.label} out of the toolbar` : `Put ${control.label} in the toolbar, at its end`}
-				onclick={() => bar.toggle(id)}>{pinned ? '⏏️' : '📌'}</button
+				aria-pressed={pinned}
+				aria-label={`${control.label} in the toolbar`}
+				title={pinned ? `${control.label} is in the toolbar. Click to take it out` : `Put ${control.label} in the toolbar, at its end`}
+				onclick={() => bar.toggle(id)}>📌</button
 			>
 		{/if}
 	</span>
@@ -47,7 +48,10 @@
 	.pin:focus-visible {
 		opacity: 1;
 	}
+	.pin[aria-pressed='false'] {
+		filter: grayscale(1);
+	}
 	.pin.pinned {
-		opacity: 0.6;
+		opacity: 1;
 	}
 </style>

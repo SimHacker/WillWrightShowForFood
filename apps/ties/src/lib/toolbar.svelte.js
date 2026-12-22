@@ -1,5 +1,5 @@
 // A machine page's toolbar under the screen, made by the person: anything in the outline
-// with a 📌 by it can be put in the toolbar, and ⏏️ takes it out again. The toolbar shows a
+// with a 📌 by it can be put in the toolbar, and the same 📌, lit, takes it out again. The toolbar shows a
 // copy; the original stays at home in the outline, and both work.
 //
 // Two kinds, so a person picks the grain: a control (a button, a slider, a menu) goes on the
@@ -190,7 +190,7 @@ export class Toolbar {
 	/**
 	 * Offer a control or panel to the toolbar and its home; returns the withdrawal, for an
 	 * $effect's cleanup.
-	 * @param {string} id @param {string} label what the 📌 and ⏏️ tooltips call it @param {Control} render
+	 * @param {string} id @param {string} label what the 📌 tooltips call it @param {Control} render
 	 * @param {Kind} [kind] a control goes on the row, a panel under it
 	 * @param {string[]} [home] the outline nodes it is under, from the top down, opened to find it
 	 * @param {Brief} [brief] a panel's line when it is closed in the toolbar

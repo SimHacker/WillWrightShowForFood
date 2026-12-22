@@ -36,7 +36,7 @@ async function bringOut(title, group) {
 	if ((await twisty.getAttribute('aria-expanded')) !== 'true') await twisty.click();
 }
 ok('Zork starts', await until(/West of House/));
-await bringOut("Zork's map", /program/i);
+await bringOut('Zork Map', /program/i);
 const drawn = () => p.locator('.zork-map .room').evaluateAll((all) => all.map((e) => e.getAttribute('data-room')).sort().join(' '));
 const at = (id) => p.waitForSelector(`.zork-map .room.here[data-room="${id}"]`, { state: 'attached', timeout: 30000 }).then(() => true, () => false);
 const gate = () => p.locator('.zork-map .gate.door:not(.shut)').count();

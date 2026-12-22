@@ -1,4 +1,5 @@
 <script>
+	import HeightBar from './HeightBar.svelte';
 	import { pagePart } from './page-state.svelte.js';
 	import { getAllContexts, getContext, setContext, untrack } from 'svelte';
 	import { openNodeWindow } from './node-window.js';
@@ -18,7 +19,7 @@
 	 * double click on the bar lets it take what it needs again. `opened` is how it starts the first time, before
 	 * the person has opened or closed it. `move` lets the person reorder nodes: drag the grip onto
 	 * another node's row to put this one there, or Alt+Up and Alt+Down on the title. `pin` names
-	 * the panel this node's content is offered to the toolbar as: its row gets the 📌 (or ⏏️).
+	 * the panel this node's content is offered to the toolbar as: its row gets the 📌, lit while it is there.
 	 * `detach` gives the row a ⧉ that moves the content into a tab of its own (node-window.js)
 	 * and back; the row stays as its proxy. Only content that uses its own document, not the
 	 * page's, can go (OUTLINE-AND-TOOLBAR.md, "A node in a window of its own"). `href` is for
@@ -252,35 +253,6 @@
 
 	/** @type {HTMLElement | null} */
 	let body = $state(null);
-
-	/** @param {PointerEvent} e */
-	function drag(e) {
-		if (!body) return;
-		e.preventDefault();
-		const bar = /** @type {HTMLElement} */ (e.currentTarget);
-		bar.setPointerCapture(e.pointerId);
-		const from = e.clientY;
-		const start = body.getBoundingClientRect().height;
-		/** @param {PointerEvent} m */
-		const follow = (m) => (height = Math.max(24, Math.round(start + m.clientY - from)));
-		const up = () => {
-			bar.removeEventListener('pointermove', follow);
-			bar.removeEventListener('pointerup', up);
-			bar.removeEventListener('pointercancel', up);
-			save();
-		};
-		bar.addEventListener('pointermove', follow);
-		bar.addEventListener('pointerup', up);
-		bar.addEventListener('pointercancel', up);
-	}
-
-	/** @param {KeyboardEvent} e */
-	function nudge(e) {
-		if (!body || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
-		e.preventDefault();
-		height = Math.max(24, Math.round(body.getBoundingClientRect().height + (e.key === 'ArrowDown' ? 16 : -16)));
-		save();
-	}
 </script>
 
 <section class="node" aria-label={title} data-home={pin?.id} data-outline={id}>
@@ -347,26 +319,6 @@
 				><span class="tri" aria-hidden="true">{open ? '▾' : '▸'}</span><span class="title">{title}</span></button
 			></span
 		>
-		{#if pin?.bar.live && pin.bar.controls.has(pin.id)}
-			<button
-				type="button"
-				class={['pin', { pinned }]}
-				aria-label={pinned ? `Take ${pinLabel} out of the toolbar` : `Put ${pinLabel} in the toolbar`}
-				title={pinned ? `Take ${pinLabel} out of the toolbar` : `Put ${pinLabel} in the toolbar, under the row of controls`}
-				onclick={() => pin.bar.toggle(pin.id)}>{pinned ? '⏏️' : '📌'}</button
-			>
-		{/if}
-		{#if href}
-			<a class="pin page" {href} target="_blank" rel="noopener" aria-label={`Open ${title} in a new tab`} title={`${title} in a new tab`}>⧉</a>
-		{:else if detach}
-			<button
-				type="button"
-				class={['pin', 'detach', { outside }]}
-				aria-label={away ? `Show the tab ${title} is in` : `Open ${title} in a tab of its own`}
-				title={away ? `Show the tab ${title} is in` : `${title} in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)`}
-				onclick={popOut}>⧉</button
-			>
-		{/if}
 		{#if actions}<span class="actions">{@render actions()}</span>{/if}
 		{#if typeof summary === 'string'}
 			{#if summary}<span class="summary" title={summary}>{summary}</span>{/if}
@@ -374,11 +326,35 @@
 			<span class="summary">{@render summary()}</span>
 		{/if}
 		{#if end}<span class="end">{@render end()}</span>{/if}
-		{#if ondismiss}
-			<button type="button" class="pin dismiss" aria-label={`Dismiss ${title}`} title={`Dismiss ${title}`} onclick={ondismiss}>✕</button>
-		{:else if canPutAway}
-			<button type="button" class="pin dismiss" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (🥧, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
-		{/if}
+		<!-- The same in every row, at its right end: in the toolbar or not, a tab of its own, away. -->
+		<span class="tools">
+			{#if pin?.bar.live && pin.bar.controls.has(pin.id)}
+				<button
+					type="button"
+					class={['pin', { pinned }]}
+					aria-pressed={pinned}
+					aria-label={`${pinLabel} in the toolbar`}
+					title={pinned ? `${pinLabel} is in the toolbar. Click to take it out` : `Put ${pinLabel} in the toolbar, under the row of controls`}
+					onclick={() => pin.bar.toggle(pin.id)}>📌</button
+				>
+			{/if}
+			{#if href}
+				<a class="pin page" {href} target="_blank" rel="noopener" aria-label={`Open ${title} in a new tab`} title={`${title} in a new tab`}>⧉</a>
+			{:else if detach}
+				<button
+					type="button"
+					class={['pin', 'detach', { outside }]}
+					aria-label={away ? `Show the tab ${title} is in` : `Open ${title} in a tab of its own`}
+					title={away ? `Show the tab ${title} is in` : `${title} in a tab of its own, in front, live. Drag the tab out of the window for a window of its own, or onto another monitor; Full screen there fills that screen. Back to the page, or closing the tab, brings it back. (A ⌘-click or ⇧-click opens the same tab: the browser cuts off a tab opened that way from this page.)`}
+					onclick={popOut}>⧉</button
+				>
+			{/if}
+			{#if ondismiss}
+				<button type="button" class="pin dismiss" aria-label={`Dismiss ${title}`} title={`Dismiss ${title}`} onclick={ondismiss}>✕</button>
+			{:else if canPutAway}
+				<button type="button" class="pin dismiss" aria-label={`Put ${title} away`} title={`Put ${title} away, off the outline. Places (🥧, or a right click on the page) brings it back`} onclick={() => shelf?.putAway(id)}>✕</button>
+			{/if}
+		</span>
 	</div>
 	{#if outside}
 		<p class="away">
@@ -390,19 +366,11 @@
 			<button type="button" onclick={bringBack}>Bring it back here</button>
 		</p>
 	{:else if open}
-		<div class="body" class:sized={height !== null} bind:this={body} style:height={height !== null ? `${height}px` : null}>
+		<div class="body" class:sized={resize && height !== null} bind:this={body} style:height={resize && height !== null ? `${height}px` : null}>
 			{@render children()}
 		</div>
 		{#if resize}
-			<button
-				type="button"
-				class="bar"
-				aria-label="Height of {title}: drag, or the arrow keys; double click to fit"
-				title="Drag to change the height; double click to fit"
-				onpointerdown={drag}
-				onkeydown={nudge}
-				ondblclick={() => ((height = null), save())}
-			></button>
+			<div class="bar"><HeightBar {title} of={() => body} bind:height onset={save} /></div>
 		{/if}
 	{/if}
 </section>
@@ -517,19 +485,24 @@
 		opacity: 0.4;
 		cursor: pointer;
 	}
-	/* Always the last thing in the row, at its right end, so no status text reads as its label. */
-	.dismiss {
+	/* Always at the row's right end, so no status text reads as their label. */
+	.tools {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
 		margin-left: auto;
+	}
+	.tools:empty {
+		display: none;
+	}
+	.end + .tools {
+		margin-left: 0;
+	}
+	.dismiss {
 		min-width: 1.75rem;
 		min-height: 1.75rem;
 		font-size: 0.85rem;
-	}
-	.end + .dismiss {
-		margin-left: 0;
-	}
-	/* Clear of the other buttons, however narrow the row. */
-	.head > :global(:has(+ .dismiss)) {
-		margin-right: 1.5rem;
 	}
 	a.pin {
 		color: inherit;
@@ -539,8 +512,12 @@
 	.pin:focus-visible {
 		opacity: 1;
 	}
+	/* The pin is a switch: gray while its copy is not in the toolbar, lit while it is. */
+	.pin[aria-pressed='false'] {
+		filter: grayscale(1);
+	}
 	.pin.pinned {
-		opacity: 0.6;
+		opacity: 1;
 	}
 	.actions {
 		display: inline-flex;
@@ -572,21 +549,7 @@
 	.body.sized {
 		overflow: auto;
 	}
-	/* 12px to grab, 4px to see: the line in the middle of a transparent band. */
 	.bar {
-		--line: color-mix(in srgb, currentColor 14%, transparent);
-		height: 12px;
-		display: block;
-		width: calc(100% - 0.35rem);
-		padding: 0;
-		border: none;
 		margin-left: 0.35rem;
-		cursor: ns-resize;
-		background: linear-gradient(transparent 4px, var(--line) 4px, var(--line) 8px, transparent 8px);
-		touch-action: none;
-	}
-	.bar:hover,
-	.bar:focus-visible {
-		--line: color-mix(in srgb, currentColor 40%, transparent);
 	}
 </style>

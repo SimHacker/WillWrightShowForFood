@@ -49,8 +49,8 @@ const NAMES = {
 	game: { name: 'History', group: 'guides' },
 	play: { name: 'Play' },
 	angel: { name: 'Game Helper' },
-	zork: { name: 'Dashboard' },
-	'zork-map': { name: 'Map' },
+	zork: { name: 'Zork Dashboard', shortName: 'Dashboard' },
+	'zork-map': { name: 'Zork Map', shortName: 'Map' },
 	duel: { name: 'Lisp Duel' },
 	engelbart: { name: 'Mouse and Keyset', shortName: 'Keyset' }
 };

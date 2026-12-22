@@ -8,7 +8,7 @@ another CPU behind the same interface) is organized by one simple idea:
    the same open or closed. Nothing is hidden for good; the outline is where things are found.
 2. **People harvest what they want from it.** Any control (a button, a slider, a menu) or
    panel (a group of controls, a view) with a 📌 by it can be put in the toolbar under the
-   screen. ⏏️ takes it out again. The toolbar shows a copy; the original stays home.
+   screen. The same 📌, lit while the copy is there, takes it out again. The toolbar shows a copy; the original stays home.
 3. **They organize the harvest for a task.** Controls line up on the toolbar's row, panels in
    a column under it, in the order they were put in, and dragged into another order after.
 4. **Then they share views, and move between them.** (To come; see below.)
@@ -68,7 +68,8 @@ right end (the speed readout) sits under the screen's corner.
   argument, `true` for the toolbar's compact look (an icon whose tooltip says what it does)
   and `false` for its home. `kind` is `'control'` (the row) or `'panel'` (the column).
 - Its home places it: `<Pinnable {bar} id=… />` for a control, `pin={{ bar, id }}` on an
-  `Outline` for a panel. The home has the 📌 or ⏏️, in the tab order.
+  `Outline` for a panel. The home has the 📌, a switch, in the tab order. On a row it is at the right end, before
+  ⧉ (a tab of its own) and ✕ (off the outline), in that order everywhere. ✕ always means "away from here".
 - State per machine in this browser (`toolbar-<machine>`): for each id, a bit (in the toolbar
   or not) and an index (its place). Putting one in gives it the place after the last, at the
   left end, always, wherever it was before: the 📌 has one target, and the right end holds
@@ -94,7 +95,7 @@ right end (the speed readout) sits under the screen's corner.
 - **Handles, anchored.** Each item's handles float just above it, touching its top edge, over
   everything (the screen too, so nothing clips them), with a ring of ink and then paper so they
   show on any background. The ⠿ hangs from the top-left (drag to move; click to go home), the
-  ⏏️ from the top-right (take it out), far apart so a drag does not become an eject; on a narrow
+  ✕ from the top-right (take it out), far apart so a drag does not take it out; on a narrow
   item they meet at its middle. Shown while the pointer is on the item, always where there is
   no hover (with room left above the row for them). Each has its own tooltip. On the row they
   skip the tab order; panels' handles are in it, and the arrow keys on a ⠿ move it.
@@ -223,7 +224,7 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
 ## To come
 
 - **The current target, and dragging the 📌.** Today there is one place that receives things,
-  the machine's toolbar, so it is the current target, and the 📌 and ⏏️ by a control or panel
+  the machine's toolbar, so it is the current target, and the 📌 by a control or panel
   in the outline know what they act on. A click on the 📌 is shorthand for dragging it to the
   end of the current target's layout that takes its kind. Next, the 📌 itself drags: it
   carries a new instance of the control from the warehouse to any place that can receive it,
@@ -233,13 +234,13 @@ catalog), paper on a light one (`/apple2/`). New panes use the same variables.
   target is the last one the person dragged something into or selected, so the click keeps
   following where they are working.
 - **A list of instances.** Today a control has at most one instance, in the one target, and
-  its home shows one ⏏️ for it. Later a control can have many, in many places, each with its
+  its home shows one lit 📌 for it. Later a control can have many, in many places, each with its
   own view state, and its home lists them: one entry per instance, its tooltip saying where it
   is. Taking one out is then one action among others on an instance (go there, show it, copy
   it, take it out), offered by its pie menu, not the button itself; the entry's icon is the
   instance's own emoji, the top of its MOOLLM semantic token pyramid (emoji, name, summary,
-  the whole), chosen by the person or by default. Built now: one instance, one target, one ⏏️.
-- **More anchors on the item**: today `top-left` (⠿) and `top-right` (⏏️). The other corners
+  the whole), chosen by the person or by default. Built now: one instance, one target, one 📌.
+- **More anchors on the item**: today `top-left` (⠿) and `top-right` (✕). The other corners
   and the edges' middles take more handles; layouts anchored at points of a container (its
   ends, its middle, its edges) take items, and a drag between any two is one move.
 - **Pie menus** layer onto this: the outline and the toolbar are the base they bring closer to

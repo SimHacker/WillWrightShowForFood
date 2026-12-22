@@ -29,6 +29,8 @@
 	});
 </script>
 
+{#snippet tri(/** @type {boolean} */ open)}<span class="tri" aria-hidden="true">{open ? '▾' : '▸'}</span>{/snippet}
+
 {#snippet rows(/** @type {Row[]} */ list, /** @type {string[]} */ path)}
 	{#each list as r (r.key)}
 		{@const at = [...path, r.key]}
@@ -36,7 +38,7 @@
 		{@const open = r.more && ui.open.includes(key)}
 		<li class:fresh={path.length === 1 && path[0] === 'globals' && changed.has(r.key)}>
 			{#if r.more}
-				<button type="button" class="twist" aria-expanded={open} onclick={() => ui.toggle(key)}>{open ? '▾' : '▸'} {r.label}</button>
+				<button type="button" class="twist" aria-expanded={open} onclick={() => ui.toggle(key)}>{@render tri(open)}{r.label}</button>
 			{:else}
 				<span class="flat">{r.label}</span>
 			{/if}
@@ -60,7 +62,7 @@
 		{#each view.facts as f (f.label)}<div><dt>{f.label}</dt><dd>{f.text}</dd></div>{/each}
 	</dl>
 
-	<h4><button type="button" class="twist" aria-expanded={ui.globals} onclick={() => (ui.globals = !ui.globals)}>{ui.globals ? '▾' : '▸'} Globals</button></h4>
+	<h4><button type="button" class="twist" aria-expanded={ui.globals} onclick={() => (ui.globals = !ui.globals)}>{@render tri(ui.globals)}Globals</button></h4>
 	{#if ui.globals}
 		<div class="bar">
 			<input type="search" bind:value={ui.find} placeholder={example} aria-label="Find a global by name" />
@@ -79,7 +81,7 @@
 			{@const key = JSON.stringify([r.id])}
 			{@const open = ui.open.includes(key)}
 			<li>
-				<button type="button" class="twist" aria-expanded={open} title={r.about} onclick={() => ui.toggle(key)}>{open ? '▾' : '▸'} {r.title}</button>
+				<button type="button" class="twist" aria-expanded={open} title={r.about} onclick={() => ui.toggle(key)}>{@render tri(open)}{r.title}</button>
 				<span class="type">{r.count}</span>
 				{#if open}
 					<p class="note">{r.about}.</p>
@@ -122,19 +124,31 @@
 	}
 	ul {
 		margin: 0;
-		padding-left: 1.2rem;
+		padding: 0;
 		list-style: none;
 	}
 	.list {
-		padding: 0;
 		font: 0.8rem ui-monospace, monospace;
 	}
 	.globals {
 		max-height: 24rem;
 		overflow: auto;
 	}
+	/* Every label starts at the same place, after a column the triangles hang in, whatever their
+	   glyph's width. What wraps, and what is inside, starts there too. */
+	.objects {
+		--tri: 1.3em;
+	}
 	li {
+		padding-left: var(--tri);
 		overflow-wrap: anywhere;
+	}
+	li > .twist {
+		margin-left: calc(-1 * var(--tri));
+	}
+	.tri {
+		display: inline-block;
+		width: var(--tri);
 	}
 	.fresh {
 		outline: 2px solid #d92;
@@ -149,7 +163,6 @@
 		outline: 2px solid currentColor;
 	}
 	.flat {
-		padding-left: 1.6ch;
 		font-weight: bold;
 	}
 	.type,
@@ -160,7 +173,7 @@
 		margin: 0 0.6ch;
 	}
 	p.note {
-		margin: 0.1rem 0 0.2rem 1.6ch;
+		margin: 0.1rem 0 0.2rem;
 		font-family: system-ui, sans-serif;
 	}
 </style>
