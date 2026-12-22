@@ -960,6 +960,28 @@ everything known: browser and device and whether they match this tab's, both pub
 addresses, signaling and gathering states, the selected candidate pair, the channel's buffer,
 and the ICE servers in use.
 
+## Self with several people [proposed] (Don, 22 December 2026)
+
+Self 4.0 can already do what SimCity's `AddPlayer` does. One Self opens a window on each person's X
+display, all onto the same world, so two people work on the same objects at once. Its factory window
+has a button for it, with the display's name in a field beside it. This is what the 1995 source on
+the machine's own disk says; nothing has been run on two displays here yet.
+
+- The button runs `world alsoOpenOnDisplay: displayName`, in `/src/self-4.0/objects/ui2/factory.self`.
+- `addWindowOnDisplay:Bounds:`, in `worldMorph.self`, opens a window on that display, gives it a
+  **hand** of its own in a random color, sends that window's mouse and keyboard to that hand, and
+  puts edges of the same color round the window, so you can see who is where.
+- From Self's prompt it should be `desktop w alsoOpenOnDisplay: 'm1:0'`.
+
+The rest is what SimCity uses: the switch and rooms over WebRTC, the names `m1` and `player1`, and
+`xhost +` in `.xinitrc`. The steps:
+
+1. A recipe like `probe-simcitynet-addplayer.yml`: m1 starts OpenWindows, m0 resumes Self and opens
+   its world on `m1:0`, and each moves something the other sees.
+2. What happens when someone leaves. SimCity had to be taught to outlive a lost display; find out
+   whether Self does.
+3. An invite link, with the page doing the second step as it does for SimCity.
+
 ## Inviting players: one click to invite, one link to join (Don, 12 December 2026)
 
 The guest's address never changes, so a link has nothing to set but the room: the room's server
