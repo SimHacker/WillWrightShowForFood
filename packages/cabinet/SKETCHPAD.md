@@ -24,6 +24,40 @@ A stop needs three things:
 - **A recording**: the pen, the buttons and the knobs, with times ([EVENT-STREAMS.md](EVENT-STREAMS.md)).
 - **The words**: narration tied to moments in the recording, each with its source.
 
+## In step with a video
+
+A plan. What works now is recording Sketchpad and replaying it exactly, from a snapshot
+([guide](guides/sketchpad.md#recording-and-snapshots)).
+
+A narrated video and the live program show the same moment. Skip in the video and the program goes
+there. Pick a snapshot and the video goes there. Pause, take the pen, and the video waits. The video
+can show the narrator, a diagram or the demonstration itself, since the live program is beside it.
+
+**Snapshots with the way there.** Each snapshot names its parent. It should also keep the events
+that lead from the parent to it. Then a tour is a path through the tree: load the first snapshot and
+play from each to the next. To skip to a moment, load the nearest snapshot before it and play the
+rest as fast as the computer can, without showing it. How far apart the snapshots are sets how long
+a skip takes. Playing from one snapshot to the next should end at exactly the next one, so each
+stretch checks itself. A person who takes the pen starts a branch, and the tour's own path is
+untouched.
+
+**One clock.** The video leads, because sound can't be stretched and the program can. A recording
+already notes, twice a second, how many milliseconds have gone by at which of the program's frames.
+A tour adds a list of pairs, a time in the video and a time in the recording, and what is between
+two pairs is spread evenly. If the video stops to load, the program waits.
+
+There are two ways to make one:
+
+- **From a video that exists**, such as Alex's *A Guided Tour of Sketchpad*: eleven parts, about 24
+  minutes. Someone does each demonstration again in Machine Room, then marks the moments that match.
+  Between the marks it is close, not exact.
+- **From a new take**: the narrator demonstrates in Machine Room while the camera and microphone
+  run. The page notes the video's time as it records, so the two match without marking. It can be
+  edited afterwards: a cut in the video is one more pair in the list, and a snapshot goes at the cut.
+
+It can be many short videos or one long one with chapters, each chapter a snapshot. None of this is
+about Sketchpad alone. Any machine here that records and replays exactly could have a tour like this.
+
 ## Worlds and snapshots
 
 Alex's Sketchpad keeps its edit history as a tree of Worlds. Changing the past sprouts a new branch,
@@ -113,7 +147,8 @@ should become one small interface, worked out on Sketchpad first.
 
 1. Add the tree of Worlds to the exported file, and show it.
 2. Open one in Machine Room from a snapshot link.
-3. Record and replay the pen, buttons and knobs.
-4. Make one stop of the tour, with pause, play and return.
-5. Let a second person hold the knobs from another device.
-6. Build the room, then the character, if Ivan Sutherland agrees.
+3. Record and replay the pen and the buttons (done), and the knobs.
+4. Keep in each snapshot the events that lead to it from its parent, and skip to any moment.
+5. Make one stop of the tour in step with one short video, with pause, play and return.
+6. Let a second person hold the knobs from another device.
+7. Build the room, then the character, if Ivan Sutherland agrees.
