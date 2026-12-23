@@ -105,7 +105,7 @@ export class Apple2e extends Apple2Plus {
 	override read(addr: number): number {
 		addr &= 0xffff;
 		if (addr >= 0xc000 && addr < 0xd000) return super.read(addr);
-		this.tick();
+		this.advance();
 		if (addr < 0xc000) return this.drive((this.auxAt(addr, false) ? this.aux : this.ram)[addr]!);
 		return this.drive((this.sw.altzp ? this.auxLanguage : this.language!).ramAt(addr) ?? this.rom[addr - 0xd000]!);
 	}
@@ -116,7 +116,7 @@ export class Apple2e extends Apple2Plus {
 			super.write(addr, value);
 			return;
 		}
-		this.tick();
+		this.advance();
 		this.floating = value & 0xff;
 		if (addr < 0xc000) (this.auxAt(addr, true) ? this.aux : this.ram)[addr] = this.floating;
 		else (this.sw.altzp ? this.auxLanguage : this.language!).store(addr, this.floating);

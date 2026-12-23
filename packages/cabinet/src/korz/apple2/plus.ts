@@ -239,9 +239,9 @@ export class Apple2Plus implements Bus {
 
 	read(addr: number): number {
 		addr &= 0xffff;
-		const scanned = this.tick();
+		if (addr >= 0xc000 && addr < 0xd000) return this.readIo(addr, this.tick());
+		this.advance();
 		if (addr < 0xc000) return this.drive(this.ram[addr] ?? 0);
-		if (addr < 0xd000) return this.readIo(addr, scanned);
 		const banked = this.language?.ramAt(addr);
 		if (banked !== undefined && banked !== null) return this.drive(banked);
 		return this.drive(this.rom[addr - 0xd000] ?? 0);
@@ -249,7 +249,7 @@ export class Apple2Plus implements Bus {
 
 	write(addr: number, value: number): void {
 		addr &= 0xffff;
-		this.tick();
+		this.advance();
 		this.floating = value & 0xff;
 		if (addr < 0xc000) this.ram[addr] = this.floating;
 		else if (addr < 0xd000) this.writeIo(addr);
@@ -299,7 +299,10 @@ export class Apple2Plus implements Bus {
 		return this.ram.subarray(base, base + 0x400);
 	}
 
-	/** One cycle. The scanner's byte is what an undriven read sees, from the mode before this access. */
+	/**
+	 * One cycle, and the scanner's byte: what an undriven read sees, from the mode before this access.
+	 * Only `$C0xx`–`$CFxx` can leave the bus undriven, so memory takes `advance` alone.
+	 */
 	protected tick(): number {
 		const addr = scanAddress(this.cycles, this.mode());
 		this.advance();
