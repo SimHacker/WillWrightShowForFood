@@ -112,13 +112,13 @@ disks:
     source: "disk images/operating systems/apple dos/3.3/apple dos 3.3 january 1983.dsk"
   - file: forth/forth.po
     bytes: 143360
-    sha1: 5f98080675a44ea7e7792651c5ee58f786fd0147
+    sha1: fb294bbbd8461f5e59d628a8e290b7aeca59df4e
     source: "Don Hopkins, characters/don-hopkins/artifacts/Apple2Forth/forth.dsk (ProDOS block order)"
     profile: apple2-plus-videx
     note: "Don's ProDOS Forth and H19 terminal (1986-88); boots into the terminal on the slot 4 serial card; button 1 with F enters Forth"
   - file: forth/forth-ok.po
     bytes: 143360
-    sha1: 1ba14b8502c9e5cb7f292c1a3ccba186f140fa59
+    sha1: b06bee0306c3b58e0750ee84b18de31254b63b13
     source: "forth/forth.po with `term` in block 4 of BLOCKS.4TH replaced by `zap-mbuff`, which empties the modem ring H19.SYSTEM was saved with a byte in"
     profile: apple2-plus-videx
     note: "boots to the Forth prompt; `term` starts the terminal"
@@ -647,5 +647,5 @@ disks:
     source: "disk images/collections/san inc cracks/choplifter_18k_file_dos_san_inc_crack/choplifter_18k_file_dos_san_inc_crack.dsk"
   - file: hard/library-1.hdv
     bytes: 3754496
-    sha1: c7894a63bbb208d54bfe5dbf245cc75687da0557
+    sha1: e5062afe9bd8abf35248b4bf7643c14f28f72e10
     source: "packages/cabinet/scripts/apple-hard-disk.mjs, from the disks above"
