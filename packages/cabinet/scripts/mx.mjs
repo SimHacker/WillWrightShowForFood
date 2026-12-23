@@ -43,6 +43,8 @@
 //   delete URL
 //   http METHOD URL [FILE|-] [-H 'Name: value']...
 //                                   any method, WebDAV's included; exit 1 for a status of 400 or more
+//   disk ls|cat|get|put|cp|rm|mv|mkdir|new|check IMAGE ...
+//                                   files on a disk image (src/tools/disk.ts); no machine needed
 //   raw JSON                        one request as JSON, every reply printed
 //
 // Streams (port, truss, tap, watch) end with ^C, after --count N items, or after --for S seconds.
@@ -53,8 +55,14 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { connect } from "node:net";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
+import { isToolGroup, toolCli } from "./tool-cli.mjs";
 
 const argv = process.argv.slice(2);
+if (isToolGroup(argv[0])) {
+	process.exitCode = await toolCli(argv);
+	await new Promise((done) => process.stdout.write("", done));
+	process.exit();
+}
 const flags = new Map();
 const words = [];
 /** --header, as often as given. */
