@@ -10,6 +10,7 @@
 		"./microm8": "./dist/microm8/microm8.js",
 		"./microm8/node": "./dist/microm8/node.js",
 		"./disk-catalog": "./dist/apple2/disk-catalog.js",
+		"./prodos": "./dist/apple2/prodos.js",
 		"./apple2/games": "./dist/apple2/games.js",
 		"./korz/apple2": "./dist/korz/apple2/index.js",
 		"./korz/inspect": "./dist/korz/inspect.js",

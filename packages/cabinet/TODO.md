@@ -77,16 +77,15 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
   ([microm8/STACK.md](microm8/STACK.md)):
   - **Character ROMs**, both sockets, as media. The burner reads a hires font off a floppy and
     writes the EEPROM.
-  - **Videx Videoterm**, slot 3. The 6845, 2K of screen RAM, and its own character ROM.
-  - **Saturn 128K**, slot 0. The language card, eight times. The Legend S'Card is the same kind of
-    card; its bank switches wait for the manual.
   - **Serial.** The 2651 card we already wrote for microM8, then the Super Serial Card's 6551.
-  - **A hard disk**, as a ProDOS block device. The blocks are the medium. The card is registers
-    or a firmware entry, not a //e part.
   - **Speech for the Mockingboard**, the SSI 263 or SC-01 some of them carried. The sound half is
     built ([mockingboard.ts](src/korz/apple2/mockingboard.ts)).
   - **Mouse**, slot 4 or another, with its interrupts, for pie menus on an Apple. The board has the
     IRQ line and timed events a card needs ([README](src/korz/apple2/README.md#the-mockingboard)).
+  - **Z80 SoftCard**, for CP/M on the Apple. Not started, and waiting for Don's word. The Z80 is a
+    Korz machine of its own, not part of the card, because a NorthStar Horizon wants the same one:
+    build the Z80 once, with its instruction tests, then the SoftCard's address map and its turns
+    on the Apple's bus, then the Horizon's disk controller and serial ports around it.
   - **ThunderClock**, date and time for ProDOS.
   - **The //e**: the Enhanced one is built ([iie.ts](src/korz/apple2/iie.ts)). Still to do: a mouse
     card, memory cards past 128K, and more of the 65C02 inlined by the compiler.

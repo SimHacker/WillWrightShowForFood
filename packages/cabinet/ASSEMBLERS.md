@@ -340,6 +340,36 @@ bumps the dictionary pointer by one first. With the headers as macros, the heade
 threading model, headers and metadata kept out of band, and documentation from the same source
 can each be changed and tried.
 
+#### Proposal: which syntax
+
+Not decided. One 6502 parser with two dialects, over a core shared by every machine:
+
+- **`ca65` syntax for new code.** Dot directives (`.byte`, `.word`, `.macro`, `.proc`, `.scope`,
+  `.struct`, `.if`), named segments, `@local` labels, and ordinary operator precedence. The dots are
+  MACRO-11's convention, so the PDP-7, the 6502 and the 340 can share one set of directives.
+- **Merlin as a dialect**, for the period's own sources and for what people paste in from microM8 and
+  Paleotronic's editor: `:local` and `]variable` labels, `MAC`/`<<<`, `DO`/`ELSE`/`FIN`, `LUP`,
+  `DFB`, `HEX`, `ASC`, and its strict left-to-right arithmetic. It parses to the same tree, so a
+  Merlin file can be printed back as `ca65`.
+- **ORCA/M later**, if there's a source that needs it.
+
+What the core has to gain first: macros, conditionals and relocations. It has none today.
+
+What the old assemblers lack:
+
+- **Facts about a label, as data**: `.meta` with YAML after it, kept in the symbol table and read by the
+  debugger, the memory map, the guides and an LLM.
+- **Contracts, checked**: which registers a routine takes, returns and spoils; a cycle budget; a loop
+  that must not cross a page. The assembler checks what it can and the emulator checks the rest as
+  it runs.
+- **Macros in TypeScript** beside textual ones, given parsed arguments and symbols, not text.
+- **Tests in the source**: `.test` sets registers and memory, runs the routine on Korz, and says what
+  should come back.
+- **Conditions on the target**, `.if target.cpu = 65c02`, in place of a preprocessor's `#ifdef`. One
+  that's false is still parsed, so a typo in it is still found.
+- **Live patching**: assemble the routine that changed and put it into the running Apple. If it
+  grew, it goes to free memory with a `JMP` left at the old place. The machine keeps its state.
+
 The disassembler, a decompiler for threaded Forth images (the Apple ][ Forth's `H19.SYSTEM`
 first), the metacompiler, the debugger's views and the 6502 front end then get the source map,
 symbols and listings without each building its own.

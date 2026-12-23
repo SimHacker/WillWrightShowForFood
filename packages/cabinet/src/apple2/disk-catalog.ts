@@ -22,6 +22,8 @@ export interface AppStart {
 	label: string;
 	/** Disk ids for drive 1 and drive 2. */
 	drives: string[];
+	/** The hard disk's disk id, an .hdv. The Apple boots from it before the drives. */
+	hard?: string;
 	/** Disks to use instead of the ones the actions name, after this start: { house: rob-house }. */
 	use?: Record<string, string>;
 	/** An action the screen angel makes by itself wherever its state offers it: a menu disk's game. */
@@ -103,6 +105,7 @@ export function appEntries(catalog: { apps?: AppleApp[] }, disks: { disks?: { fi
 		if (app.panel !== undefined && !/^[0-9a-f]{30}$/i.test(String(app.panel))) problems.push(`${app.id}: panel is not 30 hex digits, quoted`);
 		for (const s of app.starts ?? []) {
 			for (const id of s.drives) need(id, `start ${s.label}`);
+			if (s.hard) need(s.hard, `start ${s.label}`);
 			for (const [from, to] of Object.entries(s.use ?? {})) {
 				need(from, `start ${s.label}`);
 				need(to, `start ${s.label}`);

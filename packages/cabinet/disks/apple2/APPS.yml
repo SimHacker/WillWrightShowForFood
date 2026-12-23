@@ -289,6 +289,18 @@ apps:
     starts:
       - { label: "Boot", drives: [master] }
 
+  - id: hard-disk
+    title: "Apple ][ Hard Disk"
+    shot: { from: screen, steps: [{ run: 15 }] }
+    path: systems/hard-disk
+    description: "ProDOS on a 32-megabyte hard disk with a directory for each floppy here whose files DOS 3.3 or ProDOS can name. It's read from the server a piece at a time as the Apple asks, and what you write stays in this browser."
+    tags: { system: prodos }
+    disks:
+      library: { file: hard/library-1.hdv, label: "The Library" }
+    starts:
+      - { label: "Boot on a ][+", drives: [], hard: library, machine: apple2plus }
+      - { label: "Boot on a //e", drives: [], hard: library, machine: apple2e }
+
   - id: prodos
     title: "Apple ][ ProDOS 8"
     shot: { from: screen, steps: [{ run: 15 }] }

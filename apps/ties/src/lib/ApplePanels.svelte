@@ -151,7 +151,7 @@
 	const notRunning = 'not running yet';
 	const cpuSummary = $derived(running && s ? `PC $${hex(s.pc, 4)} · ${apple.mhz.toFixed(2)} MHz · ${engine}` : notRunning);
 	const ioSummary = $derived(
-		running && s ? [s.modes.join(' '), ...apple.drives.map((name, d) => `${d + 1}: ${name ? labelOf(name) : 'empty'}`)].join(' · ') : notRunning
+		running && s ? [s.modes.join(' '), ...apple.drives.flatMap((name, d) => (d < 2 ? `${d + 1}: ${name ? labelOf(name) : 'empty'}` : name ? `hard: ${labelOf(name)}` : []))].join(' · ') : notRunning
 	);
 	const soundSummary = $derived(
 		`${apple.sound ? 'speaker' : 'speaker muted'} ${Math.round(apple.speakerVolume * 100)}%${apple.hearTape ? ' · hearing the tape' : ''}`
@@ -176,7 +176,7 @@
 		...(play ? [{ id: 'apple-play', title: playTitle, hint: 'What the game is played with: its starts, its moves and its characters', group: 'program' }] : []),
 		{ id: 'apple-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 		{ id: 'apple-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
-		{ id: 'apple-disks', title: 'Disks: the two drives', hint: 'What is in each drive; put in another disk or a file, or save one', group: 'machine', essential: !hasProgram },
+		{ id: 'apple-disks', title: 'Disks: the two drives and the hard disk', hint: 'What is in each drive; put in another disk or a file, or save one', group: 'machine', essential: !hasProgram },
 		{ id: 'apple-sound', title: 'Sound: the speaker and the cassette', hint: "The Apple's own sound, apart from the dance", group: 'machine' },
 		{ id: 'apple-viewer', title: 'The viewer', hint: 'Pages opened from links, beside the machine', group: 'page', held: !!webPanel.view },
 		...(apple.dance ? [{ id: 'apple-dance', title: 'The bus dance', hint: "The machine's work as music", group: 'music' }] : []),
@@ -403,7 +403,7 @@
 {/snippet}
 
 {#snippet disksNode()}
-	<Outline id="apple-disks" move={moveNode} title="Disks: the two drives" hint="What is in each drive; put in another disk or a file, or save one as the Apple has written it" summary={disksSummary} opened={!play}>
+	<Outline id="apple-disks" move={moveNode} title="Disks: the two drives and the hard disk" hint="What is in each drive; put in another disk or a file, or save one as the Apple has written it" summary={disksSummary} opened={!play}>
 		{#if appDisks}{@render appDisks()}{/if}
 		{#if disks}{@render disks()}{/if}
 	</Outline>

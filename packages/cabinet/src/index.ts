@@ -10,7 +10,7 @@ export type { Bus as M6502Bus, M6502Flavor, M6502State } from "./m6502/m6502.js"
 export { Apple2Plus } from "./korz/apple2/plus.js";
 export type { Card, VideoEvent } from "./korz/apple2/plus.js";
 export { DiskII } from "./korz/apple2/disk2.js";
-export { LanguageCard } from "./korz/apple2/lang.js";
+export { LanguageCard, type RamCard } from "./korz/apple2/lang.js";
 export { picture, scanAddress, CYCLES_PER_FRAME, CYCLES_PER_LINE, FRAME_HEIGHT, FRAME_WIDTH } from "./korz/apple2/scan.js";
 export type { ScanMode } from "./korz/apple2/scan.js";
 export type { Pdp7Opts } from "./plugins/pdp7.js";

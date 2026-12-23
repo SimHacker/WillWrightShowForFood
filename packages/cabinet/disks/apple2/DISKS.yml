@@ -645,3 +645,7 @@ disks:
     bytes: 143360
     sha1: 1a861c50e8e6cbbf894829e166104019b9008a7d
     source: "disk images/collections/san inc cracks/choplifter_18k_file_dos_san_inc_crack/choplifter_18k_file_dos_san_inc_crack.dsk"
+  - file: hard/library-1.hdv
+    bytes: 3754496
+    sha1: c7894a63bbb208d54bfe5dbf245cc75687da0557
+    source: "packages/cabinet/scripts/apple-hard-disk.mjs, from the disks above"

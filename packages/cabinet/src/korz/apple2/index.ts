@@ -12,6 +12,8 @@ export { PASS_CYCLES } from "../compile65.js";
 export { M6502 } from "../../m6502/m6502.js";
 export { FRAME_HEIGHT, FRAME_WIDTH, HIRES_PALETTE, hiresLine } from "./scan.js";
 export { glyphsFromRom } from "./chargen.js";
+export { HardDisk, HardImage, MemoryBlocks, RangeBlocks, VOLUME_BLOCKS } from "./hard.js";
+export type { RamCard } from "./lang.js";
 export { Mockingboard } from "./mockingboard.js";
 export { VIDEX_COLUMNS, VIDEX_PICTURE_HEIGHT, VIDEX_PICTURE_WIDTH, Videx } from "./videx.js";
 export { Apple2e, IIE_ROM_BYTES } from "./iie.js";

@@ -29,7 +29,8 @@
 	import Pinnable from './Pinnable.svelte';
 	import { toolbar } from './toolbar.svelte.js';
 	import RateSlider from './RateSlider.svelte';
-	import { urlSeed } from './korz-apple.svelte.js';
+	import { isHard } from './apple-hard-disk.js';
+	import { HARD, urlSeed } from './korz-apple.svelte.js';
 	import { APPLE_HZ } from '@wwsff/cabinet/angel';
 	import { EMULATOR_KEYS_HELP, emulatorKey, nextTempo } from './emulator-keys.js';
 	import { collectionDisks } from './catalog.js';
@@ -222,6 +223,7 @@
 
 	/** @param {string} name @param {ArrayBuffer} data @param {string} [profile] */
 	async function insert(name, data, profile) {
+		if (drive === HARD && data.byteLength < 300_000 && !isHard(name)) drive = 0;
 		engaged = true;
 		canvas?.focus({ preventScroll: true });
 		await apple.insert(name, new Uint8Array(data), drive, profile);
@@ -234,6 +236,11 @@
 			globalThis.sessionStorage?.setItem(RELAUNCHED, disk.name);
 			location.assign(relaunch(disk));
 			return;
+		}
+		if (isHard(disk.name) && apple.canHard) {
+			engaged = true;
+			drive = HARD;
+			return apple.mountHard({ name: disk.name, url: await disk.url(), drive });
 		}
 		const running = apple.phase !== 'idle';
 		const response = await fetch(await disk.url());
@@ -395,12 +402,15 @@
 		insertFile(ev.dataTransfer?.files[0]);
 	}
 
-	function download() {
-		const data = apple.saved(drive);
+	/** @param {number} n bytes */
+	const size = (n) => (n >= 2 ** 30 ? `${+(n / 2 ** 30).toFixed(1)} GB` : n >= 2 ** 20 ? `${+(n / 2 ** 20).toFixed(1)} MB` : `${Math.ceil(n / 1024)}K`);
+
+	async function download() {
+		const data = drive === HARD ? await apple.savedHard() : apple.saved(drive);
 		if (!data) return;
 		const a = document.createElement('a');
 		a.href = URL.createObjectURL(new Blob([data]));
-		a.download = baseName(apple.drives[drive]);
+		a.download = drive === HARD ? `${baseName(apple.drives[drive]).replace(/\.\w+$/, '')}.hdv` : baseName(apple.drives[drive]);
 		a.click();
 		URL.revokeObjectURL(a.href);
 	}
@@ -519,10 +529,40 @@
 					onclick={() => (drive = d)}>Drive {d + 1}</button
 				>
 			{/each}
+			{#if apple.canHard}
+				<button class={{ on: drive === HARD }} aria-pressed={drive === HARD} title="The hard disk: {apple.drives[HARD] || 'none'}. Putting one in, or taking it out, turns the Apple off and on" onclick={() => (drive = HARD)}>Hard disk</button>
+			{/if}
 		</span>
 		<Pinnable {bar} id="insert-disk" />
 		<Pinnable {bar} id="insert-file" />
 		<Pinnable {bar} id="save-disk" />
+	</div>
+	{#if drive === HARD && apple.canHard}{@render hardDisk()}{/if}
+{/snippet}
+
+{#snippet hardDisk()}
+	{@const h = apple.hard}
+	<div class="drives-bar">
+		<select aria-label="Make a blank hard disk" title="A new hard disk of empty ProDOS volumes, 32 megabytes each at most, kept in this browser. Boot ProDOS from a floppy to use it: PR#6" bind:value={() => '', (v) => v && apple.mountHard({ name: `blank-${v}`, megabytes: +v, drive: HARD })}>
+			<option value="">Blank disk…</option>
+			{#each [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192] as mb (mb)}
+				<option value={mb}>{mb < 1024 ? `${mb} MB` : `${mb / 1024} GB`}{mb > 32 ? `, ${mb / 32} volumes` : ''}</option>
+			{/each}
+		</select>
+		{#if h}
+			<button onclick={() => apple.mountHard(null)} title="Unplug it; the Apple turns off and on. What was written stays in this browser">Take out</button>
+			<button onclick={() => apple.forgetHard()} disabled={!h.written} title="Drop everything written to it, here and in this browser, and boot it as it came">Forget changes</button>
+			{#if h.volumes > 2}
+				{#each [0, 1] as d (d)}
+					<label title="Which of the disk's volumes ProDOS sees as slot 7, drive {d + 1}"
+						>S7,D{d + 1}: volume <input type="number" min="1" max={h.volumes} value={h.picked[d] + 1} onchange={(ev) => apple.pickVolume(d, Math.min(h.volumes, Math.max(1, +ev.currentTarget.value)) - 1)} /></label
+					>
+				{/each}
+			{/if}
+			<span class="hard-note">
+				{size(h.blocks * 512)}{h.fetched ? `, ${size(h.fetched)} fetched` : ''}, {size(h.written * 512)} written, {h.kept ? 'kept in this browser' : 'kept only in snapshots'}
+			</span>
+		{/if}
 	</div>
 {/snippet}
 
@@ -623,7 +663,7 @@
 		aria-label="Save disk"
 		onclick={download}
 		disabled={!apple.drives[drive]}
-		title="Download the disk in drive {drive + 1} as the Apple has written it">{compact ? '📥' : 'Save disk'}</button
+		title="Download the {drive === HARD ? 'hard disk' : `disk in drive ${drive + 1}`} as the Apple has written it">{compact ? '📥' : 'Save disk'}</button
 	>
 {/snippet}
 
@@ -736,6 +776,12 @@
 		color: var(--term-ink);
 		font: 0.8rem/1.45 system-ui, sans-serif;
 		white-space: pre-line;
+	}
+	.hard-note {
+		opacity: 0.75;
+	}
+	.drives-bar input[type='number'] {
+		width: 4.5em;
 	}
 	.drives-bar {
 		display: flex;

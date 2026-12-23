@@ -44,6 +44,8 @@ export interface Bus {
 	 */
 	readonly compiled?: Uint8Array;
 	epoch?: number;
+	/** A page the compiler leaves alone, `$C7` for `$C700`–`$C7FF`: after each instruction there, `step` returns. 0 for none. */
+	single?: number;
 }
 
 /** NMOS 6502, the NES 2A03 (decimal off), or the WDC 65C02 in the enhanced //e. */

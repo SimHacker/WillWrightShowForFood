@@ -10,6 +10,7 @@
 
 import { APPLE_HZ } from '@wwsff/cabinet/angel';
 import { Tape, sumOf } from '@wwsff/cabinet/stream';
+import { hardFrom, hardRef, isHard, openHard } from './apple-hard-disk.js';
 import { hushWhenHidden } from './hidden-hush.js';
 import { MachineTape } from './machine-tape.svelte.js';
 import { startedAfresh } from './snapshot-parent.js';
@@ -21,9 +22,11 @@ import {
 	textOf,
 	COUT1,
 	DiskII,
+	HardDisk,
 	HIRES_PALETTE,
 	Korz6502,
 	PASS_CYCLES,
+	RangeBlocks,
 	M6502,
 	MemoryStore,
 	ScreenTalk,
@@ -196,11 +199,20 @@ async function romFile(url, bytes) {
 	return rom;
 }
 
-/** @typedef {{ name: string, bytes: Uint8Array, drive: number, protect?: boolean, profile?: string }} DiskIn */
-/** @typedef {{ board: Apple2Plus, cpu: M6502, disk: DiskII, videx: Videx | null, mockingboard: Mockingboard, inDrive: string[] }} Made */
+/** Drive 2 is the hard disk. One with a `url` is read from there as it's wanted; one with neither is made blank, of `megabytes`.
+ * @typedef {{ name: string, bytes?: Uint8Array, url?: string, megabytes?: number, drive: number, protect?: boolean, profile?: string }} DiskIn */
+/** The hard disk's number among the drives, and its expansion slot, the first the Apple tries to boot. */
+export const HARD = 2;
+const HARD_SLOT = 7;
+/** `?ram=`, in K: which RAM card a ][+ has. A megabyte is the biggest Legend made; 4 is as many as its switch can count. */
+/** @type {Record<string, import('@wwsff/cabinet/korz/apple2').RamCard>} */
+const RAM_CARDS = { 16: { select: 'apple', banks: 1 }, 128: { select: 'saturn', banks: 8 }, 1024: { select: 'legend', banks: 64 }, 4096: { select: 'legend', banks: 256 } };
+/** @typedef {{ board: Apple2Plus, cpu: M6502, disk: DiskII, videx: Videx | null, mockingboard: Mockingboard, hard: HardDisk | null, inDrive: string[] }} Made */
 
 /** What the page knows of a snapshot's disks and the cabinet doesn't: their names. */
 const PAGE_FILE = 'page/apple.json';
+/** A hard disk with no address, itself. */
+const HARD_FILE = 'page/hard-disk.bin';
 /** Where the disks put in during a recording are kept beside it, by number. */
 const INSERTED = 'inserted/';
 
@@ -213,7 +225,9 @@ class KorzApple {
 	phase = $state('idle');
 	error = $state('');
 	/** @type {string[]} */
-	drives = $state(['', '']);
+	drives = $state(['', '', '']);
+	/** The hard disk, as the page shows it. @type {{ name: string, blocks: number, volumes: number, picked: number[], fetched: number, written: number, kept: boolean, waiting: boolean } | null} */
+	hard = $state(null);
 	caps = $state(true);
 	sound = $state(true);
 	warp = $state(1);
@@ -250,6 +264,13 @@ class KorzApple {
 	/** The Mockingboard is in slot 4 of every board: music for the games that look for one. */
 	/** @type {import('@wwsff/cabinet/korz/apple2').Mockingboard | null} */
 	#mockingboard = null;
+	/** The hard disk, which outlives each board, and its writes' place in this browser. @type {import('@wwsff/cabinet/korz/apple2').HardImage | null} */
+	#hardImage = null;
+	/** @type {Awaited<ReturnType<typeof openHard>>['keeper']} */
+	#keeper = null;
+	/** @type {import('@wwsff/cabinet/korz/apple2').HardDisk | null} */
+	#hard = null;
+	#hardShownAt = 0;
 	#left = new Float32Array(44100);
 	#right = new Float32Array(44100);
 	#videxPixels = new Uint8ClampedArray(VIDEX_PICTURE_WIDTH * VIDEX_PICTURE_HEIGHT * 4);
@@ -427,6 +448,7 @@ class KorzApple {
 					},
 					flip: (bit) => (this.#board?.flip(Number(bit)), this.#readPanel()),
 					panel: (...bytes) => (this.#board?.panel.set(bytes.map(Number)), this.#readPanel()),
+					volume: (drive, volume) => this.#hard?.writeSwitch(4 + Number(drive), Number(volume)),
 					insert: (drive, name, file, protect, profile) => {
 						const bytes = this.#inserted.get(String(file));
 						if (bytes) this.#putIn({ name: String(name), bytes: bytes.slice(), drive: Number(drive), protect: !!Number(protect), profile: String(profile) });
@@ -515,12 +537,12 @@ class KorzApple {
 			for (const { addr, bytes } of urlPokes()) bytes.forEach((b, i) => board.poke(addr + i, b));
 		}
 		this.#seed = null;
-		if (!e) board.installLanguageCard();
+		if (!e) board.installLanguageCard(RAM_CARDS[urlParam('ram') ?? ''] ?? RAM_CARDS[1024]);
 		const disk = new DiskII(rom.slot);
 		const inDrive = ['', ''];
 		for (const image of this.#images) {
 			if (!image) continue;
-			disk.insert(/** @type {1 | 2} */ (image.drive + 1), image.bytes, image.name);
+			disk.insert(/** @type {1 | 2} */ (image.drive + 1), image.bytes ?? new Uint8Array(143360), image.name);
 			if (image.protect) disk.protect(/** @type {1 | 2} */ (image.drive + 1), true);
 			inDrive[image.drive] = image.name;
 		}
@@ -530,19 +552,23 @@ class KorzApple {
 		if (videx) board.plug(3, videx);
 		const mockingboard = new Mockingboard();
 		board.plug(4, mockingboard);
+		const hard = this.#hardImage ? new HardDisk(this.#hardImage, HARD_SLOT, board) : null;
+		if (hard) board.plug(HARD_SLOT, hard);
 		const cpu = this.rung === 'switch' ? new M6502(board, e ? 'wdc65c02' : 'nmos') : new Korz6502(board, { korz: this.rung, after: 64, flavor: e ? 'wdc65c02' : 'nmos' });
 		board.wire(cpu);
 		cpu.reset();
-		return { board, cpu, disk, videx, mockingboard, inDrive };
+		return { board, cpu, disk, videx, mockingboard, hard, inDrive };
 	}
 
 	/** Make it the page's Apple: its timing, picture, status and panel from where it is now. @param {Made} made */
-	#install({ board, cpu, disk, videx, mockingboard, inDrive }) {
+	#install({ board, cpu, disk, videx, mockingboard, hard, inDrive }) {
 		this.#board = board;
 		this.#cpu = cpu;
 		this.#disk = disk;
 		this.#videx = videx;
 		this.#mockingboard = mockingboard;
+		this.#hard = hard;
+		this.#showHard();
 		this.#inDrive = inDrive;
 		this.#mark = board.cycles;
 		this.#heard = board.cycles;
@@ -551,6 +577,61 @@ class KorzApple {
 		this.status = snapshot(cpu, board);
 		this.annunciators = board.annunciators;
 		this.#readPanel();
+	}
+
+	#showHard() {
+		this.#hardShownAt = performance.now();
+		const image = this.#hardImage;
+		if (!image) {
+			if (this.hard) this.hard = null;
+			return;
+		}
+		const now = { name: image.name, blocks: image.blocks, volumes: image.volumes, picked: [...(this.#hard?.picked ?? [0, 1])], fetched: image.from instanceof RangeBlocks ? image.from.fetched : 0, written: image.written.size, kept: !!this.#keeper, waiting: !!this.#hard?.waiting };
+		if (JSON.stringify(now) !== JSON.stringify(this.hard)) this.hard = now;
+	}
+
+	/** Put in the hard disk `entry` names, or take it out. The board is built again after. @param {DiskIn | null} entry */
+	async #mount(entry) {
+		await this.#keeper?.close();
+		this.#keeper = this.#hardImage = null;
+		if (!entry) return;
+		const { image, keeper } = await openHard(entry);
+		this.#hardImage = image;
+		this.#keeper = keeper;
+	}
+
+	/** Another hard disk, or none, and the power off and on: the Apple boots from it if it can. @param {DiskIn | null} entry */
+	async mountHard(entry) {
+		if (this.phase !== 'running') {
+			const entries = /** @type {DiskIn[]} */ (this.#images.filter((e) => e));
+			return this.boot(entry ? [...entries, { ...entry, drive: HARD }] : entries);
+		}
+		this.#newBoard();
+		await this.#mount(entry);
+		this.reboot();
+		this.drives = [this.drives[0], this.drives[1], entry?.name ?? ''];
+	}
+
+	/** Drop what's been written, here and in this browser, and boot the disk as it came. */
+	async forgetHard() {
+		const image = this.#hardImage;
+		if (!image) return;
+		await this.#keeper?.forget();
+		const { from, name } = image;
+		await this.mountHard(from instanceof RangeBlocks ? { name, url: from.url, drive: HARD } : from.blocks ? { name, bytes: /** @type {import('@wwsff/cabinet/korz/apple2').MemoryBlocks} */ (from).bytes, drive: HARD } : { name, megabytes: image.blocks / 2048, drive: HARD });
+	}
+
+	/** Show volume `volume` as the hard disk's drive 1 or 2 (0 or 1). ProDOS sees it at the next access. @param {number} drive @param {number} volume */
+	pickVolume(drive, volume) {
+		if (!this.#hard) return;
+		this.#mine();
+		this.#reel.put('board', 'volume', drive, volume);
+		this.#showHard();
+	}
+
+	/** The whole hard disk as a file, with what's been written. */
+	async savedHard() {
+		return (await this.#hardImage?.bytes()) ?? null;
 	}
 
 	/** Bring `panel` and the dance's twist up to date with the board's bits. */
@@ -638,7 +719,7 @@ class KorzApple {
 	#step(limit) {
 		const cpu = this.#cpu;
 		const board = this.#board;
-		if (!cpu || !board || board.cycles >= limit) return;
+		if (!cpu || !board || board.cycles >= limit || this.#hard?.waiting) return;
 		const playing = this.#reel.mode === 'playing';
 		if (playing) limit = this.#reel.until(limit);
 		const trace = this.#trace;
@@ -868,6 +949,7 @@ class KorzApple {
 		const budget = start + 12;
 		const dt = this.#last ? Math.min(50, start - this.#last) : 1000 / 60;
 		this.#last = start;
+		if (this.#hard && start - this.#hardShownAt > 400) this.#showHard();
 		if (this.paused) {
 			this.#traceOwed = 0;
 			this.#heard = board.cycles;
@@ -888,7 +970,7 @@ class KorzApple {
 		if (this.picturesPerSecond > 0) {
 			const span = APPLE_HZ / this.picturesPerSecond;
 			if (this.#mark <= board.cycles) this.#mark = board.cycles + span;
-			while (performance.now() < budget && board.cycles < this.#mark) this.#step(this.#mark);
+			while (performance.now() < budget && board.cycles < this.#mark && !this.#hard?.waiting) this.#step(this.#mark);
 			if (board.cycles >= this.#mark) {
 				this.#paint();
 				this.#mark += span;
@@ -897,7 +979,7 @@ class KorzApple {
 			return;
 		}
 		const end = board.cycles + Math.round((APPLE_HZ * Math.max(this.warp, 0) * dt) / 1000);
-		while (performance.now() < budget && board.cycles < end) this.#step(end);
+		while (performance.now() < budget && board.cycles < end && !this.#hard?.waiting) this.#step(end);
 		this.#paint();
 		this.#speak();
 	}
@@ -1028,12 +1110,14 @@ class KorzApple {
 			await this.#ensureRom();
 			if (entries.some((e) => e.profile?.includes('videx'))) this.#wantVidex = true;
 			this.#images = [null, null];
-			for (const e of entries) this.#images[e.drive] = e;
-			this.drives = [this.#images[0]?.name ?? '', this.#images[1]?.name ?? ''];
+			const hard = entries.find((e) => e.drive === HARD || isHard(e.name, e.bytes?.length)) ?? null;
+			for (const e of entries) if (e !== hard) this.#images[e.drive] = e;
+			await this.#mount(hard);
+			this.drives = [this.#images[0]?.name ?? '', this.#images[1]?.name ?? '', hard?.name ?? ''];
 			this.#build();
 			// No disk: run the monitor's opening delay here, so the first picture is the
 			// Applesoft banner rather than the power-on screen of inverse @.
-			if (!this.#images[0] && !this.#images[1] && this.#board) {
+			if (!this.#images[0] && !this.#images[1] && !this.#hardImage && this.#board) {
 				const deadline = performance.now() + 800;
 				const goal = this.#board.cycles + 200_000;
 				while (performance.now() < deadline && this.#board.cycles < goal) this.#step(goal);
@@ -1058,7 +1142,7 @@ class KorzApple {
 		this.#newBoard();
 		const files = this.#rom && this.phase === 'running' ? new Map(this.snapshot().files) : null;
 		this.rung = rung;
-		if (files) this.#load(files);
+		if (files) this.#load(files, true);
 	}
 
 	/**
@@ -1070,9 +1154,11 @@ class KorzApple {
 		const cpu = this.#cpu;
 		if (!board || !cpu || this.phase !== 'running') throw new Error('The Apple is not running.');
 		const store = new MemoryStore();
-		saveApple(store, { board, cpu, disk: this.#disk, videx: this.#videx, mockingboard: this.#mockingboard }, 'apple');
+		saveApple(store, { board, cpu, disk: this.#disk, videx: this.#videx, mockingboard: this.#mockingboard, hard: this.#hard }, 'apple');
 		const drives = this.#inDrive.map((name, i) => (name ? { name, profile: this.#images[i]?.name === name ? (this.#images[i]?.profile ?? '') : '' } : null));
-		store.put(PAGE_FILE, new TextEncoder().encode(JSON.stringify({ drives })));
+		const hard = this.#hardImage ? hardRef(this.#hardImage) : null;
+		if (hard?.bytes) store.put(HARD_FILE, hard.bytes);
+		store.put(PAGE_FILE, new TextEncoder().encode(JSON.stringify({ drives, ...(hard && { hard: hard.ref }) })));
 		return { cycles: board.cycles, files: [...store.files] };
 	}
 
@@ -1084,17 +1170,19 @@ class KorzApple {
 		this.tape.found(files);
 	}
 
-	/** @param {Map<string, Uint8Array>} files */
-	#load(files) {
+	/** @param {Map<string, Uint8Array>} files @param {boolean} [same] the Apple as it was a moment ago, so its hard disk stays the one in it */
+	#load(files, same = false) {
 		const store = new MemoryStore();
 		for (const [path, bytes] of files) store.put(path, bytes);
 		const page = files.get(PAGE_FILE);
-		/** @type {{ drives?: ({ name: string, profile: string } | null)[] }} */
+		/** @type {{ drives?: ({ name: string, profile: string } | null)[], hard?: { name: string, blocks: number, url?: string, size?: number } }} */
 		const told = page ? JSON.parse(new TextDecoder().decode(page)) : {};
 		const machine = this.machine;
 		this.machine = appleOf(store) ?? machine;
 		const wantVidex = this.#wantVidex;
 		const images = this.#images;
+		const hardImage = this.#hardImage;
+		if (!same) this.#hardImage = told.hard ? hardFrom(told.hard, files.get(HARD_FILE), hardImage) : null;
 		this.#wantVidex ||= store.has('devices/videx/state.yml');
 		this.#images = [null, null];
 		let made;
@@ -1105,7 +1193,12 @@ class KorzApple {
 			this.machine = machine;
 			this.#wantVidex = wantVidex;
 			this.#images = images;
+			this.#hardImage = hardImage;
 			throw e;
+		}
+		if (!same) {
+			this.#keeper?.close();
+			this.#keeper = null;
 		}
 		const shelf = made.disk.state().state.drives;
 		for (let i = 0; i < 2; i++) {
@@ -1119,7 +1212,7 @@ class KorzApple {
 		this.#screenTalk.clear();
 		this.#panelBefore = null;
 		this.#install(made);
-		this.drives = [...made.inDrive];
+		this.drives = [...made.inDrive, this.#hardImage?.name ?? ''];
 		this.error = '';
 		this.phase = 'running';
 	}
@@ -1133,6 +1226,7 @@ class KorzApple {
 	 */
 	async insert(name, bytes, drive = 0, profile = '', protect = false) {
 		const entry = { name, bytes, drive, protect, profile };
+		if (drive === HARD || isHard(name, bytes.length)) return this.mountHard({ name, bytes, drive: HARD });
 		if (this.phase !== 'running') {
 			if (profile.includes('videx')) this.#wantVidex = true;
 			const next = [...this.#images];
@@ -1157,7 +1251,7 @@ class KorzApple {
 			if (this.#board && !this.#videx && this.machine !== 'apple2e') this.#plugVidex(this.#board);
 		}
 		this.#images[drive] = entry;
-		this.#disk?.insert(/** @type {1 | 2} */ (drive + 1), bytes, name);
+		if (bytes) this.#disk?.insert(/** @type {1 | 2} */ (drive + 1), bytes, name);
 		this.#inDrive[drive] = name;
 		if (protect) this.#disk?.protect(/** @type {1 | 2} */ (drive + 1), true);
 		const names = [...this.drives];

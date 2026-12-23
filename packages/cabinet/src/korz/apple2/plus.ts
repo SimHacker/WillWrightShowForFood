@@ -1,5 +1,5 @@
 import type { Bus } from "../../m6502/m6502.js";
-import { LanguageCard } from "./lang.js";
+import { LanguageCard, type RamCard } from "./lang.js";
 import { scanAddress, type ScanMode } from "./scan.js";
 
 /**
@@ -44,6 +44,8 @@ export type Card = {
 	event?(cycles: number): void;
 	/** The slot's RESET line. */
 	reset?(): void;
+	/** The 6502 must stop after each instruction in this card's `$Cn00` page. See `Bus.single`; one card at a time. */
+	single?: boolean;
 };
 
 /** What the board pulls when a card asks for an interrupt: the 6502. */
@@ -95,6 +97,7 @@ export class Apple2Plus implements Bus {
 	/** See `Bus`: where the compiler took opcodes from, and a count of changes there. */
 	readonly compiled = new Uint8Array(0x10000);
 	epoch = 0;
+	single = 0;
 	/** Which memory answers, as `mapping` had it last. */
 	private mapped = 0;
 	/** Bit 7 set while a key is waiting. */
@@ -171,9 +174,9 @@ export class Apple2Plus implements Bus {
 		this.video.splice(0, this.video.length, { cycle: this.cycles, ...this.mode() });
 	}
 
-	/** The 16K RAM card in slot 0. Reads come from the motherboard ROM until a switch says otherwise. */
-	installLanguageCard(): LanguageCard {
-		return (this.language = new LanguageCard());
+	/** The RAM card in slot 0, Apple's 16K or a bigger one. Reads come from the motherboard ROM until a switch says otherwise. */
+	installLanguageCard(card?: RamCard): LanguageCard {
+		return (this.language = new LanguageCard(card));
 	}
 
 	/** Plug a cartridge into expansion slot `slot` (1–7), or pass null to pull it. */
@@ -181,7 +184,20 @@ export class Apple2Plus implements Bus {
 		if (slot < 1 || slot > 7) throw new Error(`expansion slot ${slot} is not 1–7`);
 		this.cards[slot] = card;
 		if (!card && this.expansion === slot) this.expansion = 0;
+		const alone = this.cards.findIndex((c) => c?.single);
+		this.single = alone > 0 ? 0xc0 | alone : 0;
 		this.settle();
+	}
+
+	/** What a card's DMA stores: `write`, taking no bus cycle and leaving the last byte driven alone. */
+	deposit(addr: number, value: number): void {
+		const { cycles, due, floating } = this;
+		if (addr >= 0xc000 && addr < 0xd000) return;
+		this.due = Infinity;
+		this.write(addr, value);
+		this.cycles = cycles;
+		this.due = due;
+		this.floating = floating;
 	}
 
 	/** Join the slots' IRQ line to the 6502. */
@@ -362,7 +378,7 @@ export class Apple2Plus implements Bus {
 	}
 
 	protected writeSwitch(a: number): void {
-		this.touch(a);
+		this.touch(a, this.floating);
 		if (a >= 0x41 && a <= 0x4f) this.panel[a - 0x41] = this.floating;
 		if (a < 0x80) return;
 		const slot = (a >> 4) & 7;
@@ -411,7 +427,7 @@ export class Apple2Plus implements Bus {
 	}
 
 	/** What an access does, whether or not the switch drives the bus. */
-	protected touch(a: number): void {
+	protected touch(a: number, written?: number): void {
 		if (a >= 0x10 && a < 0x20) this.key &= 0x7f;
 		else if (a >= 0x20 && a < 0x30) {
 			this.tape ^= 1;
@@ -433,7 +449,7 @@ export class Apple2Plus implements Bus {
 			this.annunciators = a & 1 ? this.annunciators | bit : this.annunciators & ~bit;
 		} else if (a >= 0x70 && a < 0x80) this.strobePaddles();
 		else if (a >= 0x80 && a <= 0x8f) {
-			this.language?.touch(a);
+			this.language?.touch(a, written);
 			this.remap();
 		}
 		this.noteVideo();
@@ -442,7 +458,7 @@ export class Apple2Plus implements Bus {
 	/** The banks a read below `$C000` or above `$CFFF` comes from, as a number. */
 	protected mapping(): number {
 		const card = this.language;
-		return card?.readRam ? (card.bank1Selected ? 2 : 1) : 0;
+		return card?.readRam ? (card.bank1Selected ? 2 : 1) | (card.bank << 8) : 0;
 	}
 
 	/** After a switch that may have changed the banks. */

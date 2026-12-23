@@ -220,8 +220,8 @@ export class Compiler65 {
 	step(until = Infinity): number {
 		const pc = this.cpu.pc & 0xffff;
 		let block = this.blocks[pc];
-		if (!block && this.seen[pc]! < this.after) {
-			this.seen[pc]! += 1;
+		if (!block && (this.seen[pc]! < this.after || (this.cpu.bus.single && pc >> 8 === this.cpu.bus.single))) {
+			if (this.seen[pc]! < this.after) this.seen[pc]! += 1;
 			this.cpu.one();
 			return this.cpu.lastRun;
 		}

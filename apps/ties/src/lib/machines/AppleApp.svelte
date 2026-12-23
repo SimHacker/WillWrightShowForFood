@@ -11,8 +11,9 @@
 	import ScreenAngel from './ScreenAngel.svelte';
 	import GuideDoc from '../GuideDoc.svelte';
 	import { apple } from '../apple.svelte.js';
+	import { isHard } from '../apple-hard-disk.js';
 	import { CODE_MONKEY_MS, eggs } from '../easter-eggs.svelte.js';
-	import { urlSeed } from '../korz-apple.svelte.js';
+	import { HARD, urlSeed } from '../korz-apple.svelte.js';
 	import { chargenUrl, diskUrl } from '../catalog.js';
 
 	/** @typedef {import('@wwsff/cabinet/disk-catalog').AppleApp} AppleApp */
@@ -102,7 +103,10 @@
 			const seed = urlSeed() ?? (app.panel ? panelSeedBytes(app.panel) : null);
 			if (seed) apple.seedPanel(seed);
 			apple.followPrompts = !seed;
+			/** @type {import('../korz-apple.svelte.js').DiskIn[]} */
 			const entries = files.map((name, d) => ({ name, bytes: images[d], drive: d, protect: locked(s.drives[d]), profile }));
+			const hard = s.hard ? app.disks[s.hard]?.file : undefined;
+			if (hard) entries.push({ name: hard, url: await diskUrl(hard), drive: HARD });
 			if (s.machine && apple.id !== 'microm8') apple.chooseMachine(s.machine);
 			await apple.boot(entries);
 			if (app.speed) apple.speed(app.speed);
@@ -112,6 +116,8 @@
 	/** @param {string} id @param {number} drive */
 	const insert = (id, drive) =>
 		doing(app.disks[id]?.label ?? id, async () => {
+			const file = app.disks[id]?.file ?? '';
+			if (drive === HARD) return apple.mountHard({ name: file, url: await diskUrl(file), drive });
 			await apple.insert(app.disks[id]?.file ?? id, await bytes(id), drive, profile, locked(id));
 		});
 
@@ -210,7 +216,7 @@
 		<div class="row">
 			<span class="head">Start</span>
 			{#each app.starts as s, i (s.label)}
-				<button onclick={() => start(i, true)} disabled={!!busy} title="Put {s.drives.map((id) => app.disks[id]?.label).join(' and ')} in the drives and boot"
+				<button onclick={() => start(i, true)} disabled={!!busy} title={s.hard ? `Boot from ${app.disks[s.hard]?.label}` : `Put ${s.drives.map((id) => app.disks[id]?.label).join(' and ')} in the drives and boot`}
 					>{s.label}</button
 				>
 			{/each}
@@ -234,13 +240,13 @@
 	<ul class="disks" style:--drives={drives.length} aria-label="{app.title}'s disks">
 		{#each Object.entries(app.disks) as [id, d] (id)}
 			<li>
-				{#each drives as drive (drive)}
+				{#each isHard(d.file) ? [HARD] : drives as drive (drive)}
 					<button
 						class={{ on: inDrive(id, drive) }}
 						aria-pressed={inDrive(id, drive)}
 						disabled={!!busy}
-						title="Put {d.label} in drive {drive + 1}"
-						onclick={() => insert(id, drive)}>Drive {drive + 1}</button
+						title={drive === HARD ? `Boot from ${d.label}` : `Put ${d.label} in drive ${drive + 1}`}
+						onclick={() => insert(id, drive)}>{drive === HARD ? 'Hard disk' : `Drive ${drive + 1}`}</button
 					>
 				{/each}
 				<span class="label" title={d.label}>{d.label}</span>

@@ -7,6 +7,7 @@ import { Apple2e, type Apple2eState } from "./iie.js";
 import type { DiskII, DiskIIState } from "./disk2.js";
 import type { Apple2Plus, Apple2PlusState } from "./plus.js";
 import type { Mockingboard, MockingboardState } from "./mockingboard.js";
+import { type HardDisk, type HardDiskState, packWritten, unpackWritten } from "./hard.js";
 import type { Videx } from "./videx.js";
 
 export type AppleSnapshot = {
@@ -18,7 +19,7 @@ export type AppleSnapshot = {
 };
 
 /** What an Apple shows a snapshot: the board, its 6502, and the cards it has. */
-export type AppleBox = { board: Apple2Plus; cpu: M6502; disk: DiskII | null; videx: Videx | null; mockingboard?: Mockingboard | null };
+export type AppleBox = { board: Apple2Plus; cpu: M6502; disk: DiskII | null; videx: Videx | null; mockingboard?: Mockingboard | null; hard?: HardDisk | null };
 
 const CPU = "cpus/6502/state.yml";
 const BOARD = "board/state.yml";
@@ -32,6 +33,8 @@ const DISK = "devices/disk2/state.yml";
 const VIDEX = "devices/videx/state.yml";
 const VIDEX_RAM = "devices/videx/ram.bin";
 const MOCKINGBOARD = "devices/mockingboard/state.yml";
+const HARD = "devices/hard/state.yml";
+const HARD_WRITTEN = "devices/hard/written.bin";
 const disk = (n: number): { dos: string; nibbles: string } => ({ dos: `devices/disk2/drive${n}.dsk`, nibbles: `devices/disk2/drive${n}.nib` });
 const loadedDrives = (s: DiskIIState): number[] => s.drives.flatMap((d, i) => (d.loaded ? [i + 1] : []));
 
@@ -70,6 +73,10 @@ export function saveApple(store: MemoryStore, box: AppleBox, id: string): void {
 		store.put(VIDEX_RAM, box.videx.ram);
 	}
 	if (box.mockingboard) store.put(MOCKINGBOARD, toYaml(box.mockingboard.state()));
+	if (box.hard) {
+		store.put(HARD, toYaml(box.hard.state()));
+		store.put(HARD_WRITTEN, packWritten(box.hard.image.written));
+	}
 }
 
 const need = (store: MemoryStore, path: string): Uint8Array => {
@@ -106,6 +113,8 @@ export function loadApple(store: MemoryStore, box: AppleBox): AppleSnapshot {
 	}
 	const videx = store.has(VIDEX) ? { state: parse(store.text(VIDEX)), ram: need(store, VIDEX_RAM) } : null;
 	if (videx && !box.videx) throw new Error("the snapshot has a Videx; this board doesn't");
+	const hard = store.has(HARD) ? { state: parse(store.text(HARD)) as HardDiskState, written: unpackWritten(need(store, HARD_WRITTEN)) } : null;
+	if (hard && !box.hard) throw new Error("the snapshot has a hard disk; this board doesn't");
 	const mockingboard = store.has(MOCKINGBOARD) ? (parse(store.text(MOCKINGBOARD)) as MockingboardState) : null;
 	if (mockingboard && !box.mockingboard) throw new Error("the snapshot has a Mockingboard; this board doesn't");
 
@@ -118,6 +127,7 @@ export function loadApple(store: MemoryStore, box: AppleBox): AppleSnapshot {
 	if (diskState) box.disk!.setState(diskState, images);
 	if (videx) box.videx!.setState(videx.state, videx.ram);
 	if (mockingboard) box.mockingboard!.setState(mockingboard);
+	if (hard) box.hard!.setState(hard.state, hard.written);
 	cpu.restore(cpuState);
 	board.settle();
 	if (cpu instanceof Korz6502) cpu.compiler?.flush();

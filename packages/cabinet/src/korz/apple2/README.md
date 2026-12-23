@@ -36,6 +36,33 @@ Apple held runs the ROM's self test.
 - **Snapshots** hold both banks and say `machine: apple2e`; loading one brings back the right Apple.
 - **Check a disk**: `node scripts/a2boot.mjs DISK --machine e`.
 
+## The RAM card
+
+A ][+ on the page has a one-megabyte Legend RAM card in slot 0 ([lang.ts](lang.ts)): 64 of Apple's
+16K language cards, one showing at a time. Its first bank is Apple's card, switch for switch.
+Picking a bank is where makers differed. Legend's is a number written to `$C084`; Saturn's is
+which of `$C084`–`$C087` and `$C08C`–`$C08F` is touched, 8 banks at most. `?ram=16`, `128`, `1024`
+or `4096` picks Apple's, a Saturn, the biggest Legend sold, or as many banks as Legend's switch can
+count. A snapshot keeps the banks with something in them.
+
+## The hard disk
+
+[hard.ts](hard.ts) is a card of our own for slot 7, with a ProDOS block driver in its ROM: any size
+to 8 gigabytes, no motor and no head. ProDOS allows 32 megabytes a volume and two drives a slot, so
+a bigger disk is cut into volumes, and `$C0F4` and `$C0F5` (or the page) say which two it sees.
+
+- **Paged by HTTP.** An image on the server is read 64K at a time as the Apple asks. While a piece is
+  on its way the 6502 is held, so no Apple time passes and a recording replays the same on any
+  network.
+- **Writes are an overlay.** The image never changes. Written blocks are kept in this browser
+  (`apps/ties/src/lib/apple-hard-disk.js`) and in snapshots.
+- **The library**, `hard/library-1.hdv`, is made by `scripts/apple-hard-disk.mjs` from every
+  cabinet floppy whose files DOS 3.3 or ProDOS can name. It boots ProDOS 1.1.1.
+
+The card says it has two drives even when the second is empty. ProDOS 1.1.1 crashes booting from a
+one-drive disk with a Disk II beside it: it moves the boot disk's two drives to the front of its
+device list, and when there's only one, a byte is left on the stack under a return address.
+
 ## The panel at $C041
 
 The Apple has no front panel, so the cabinet adds one that needs no slot: `$C041`–`$C04F`, fifteen bytes, 120 bits. Every bit is both a switch and a light. The program sets bits with `STA` or `POKE -16319,n` and reads them with `LDA` or `PEEK(-16319)`; the person flips one with a click in the CPU panel; either sees what the other did. On a ][ or ][+ nothing answers there but `$C040`, the game port's strobe, which stays the strobe, and an undriven read only returned the scanner's byte, so no program can have counted on these addresses. A //c has its mouse at `$C048` and a IIgs its interrupts and mouse at `$C041`–`$C047`, so this is the cabinet's ][+, not a standard.

@@ -78,6 +78,28 @@ class AppleEngine {
 	get drives() {
 		return this.active.drives;
 	}
+	/** The hard disk as the page shows it, or null: microM8 has none. */
+	get hard() {
+		return this.id === 'microm8' ? null : korzApple.hard;
+	}
+	get canHard() {
+		return this.id !== 'microm8';
+	}
+	/** @param {Parameters<typeof korzApple.mountHard>[0]} entry */
+	mountHard(entry) {
+		if (!this.canHard) throw new Error('microM8 has no hard disk; pick a Korz level in the emulator menu.');
+		return korzApple.mountHard(entry);
+	}
+	forgetHard() {
+		return korzApple.forgetHard();
+	}
+	/** @param {number} drive @param {number} volume */
+	pickVolume(drive, volume) {
+		korzApple.pickVolume(drive, volume);
+	}
+	savedHard() {
+		return korzApple.savedHard();
+	}
 	get mhz() {
 		return this.active.mhz;
 	}
@@ -329,14 +351,14 @@ class AppleEngine {
 	}
 
 	/**
-	 * @param {{ name: string, bytes: Uint8Array, drive: number, protect?: boolean }[]} entries
+	 * @param {import('./korz-apple.svelte.js').DiskIn[]} entries
 	 */
 	boot(entries) {
 		if (this.id === 'microm8') {
 			return (async () => {
 				for (let i = entries.length - 1; i >= 0; i--) {
 					const e = entries[i];
-					if (!e) continue;
+					if (!e?.bytes) continue;
 					await microM8.insert(e.name, e.bytes, e.drive, microM8.profile, !!e.protect);
 				}
 				microM8.reboot();
