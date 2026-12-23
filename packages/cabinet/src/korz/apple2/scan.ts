@@ -128,7 +128,7 @@ function hiresNow(line: number, mode: ScanMode): boolean {
 }
 
 /** The byte the beam reads at this visible column. `line` may run into the blanking lines. */
-function rowAddress(line: number, column: number, mode: ScanMode): number {
+export function rowAddress(line: number, column: number, mode: ScanMode): number {
 	if (hiresNow(line, mode)) {
 		const base = mode.page2 ? HIRES * 2 : HIRES;
 		return base + (line & 7) * 0x400 + ((line >> 3) & 7) * 0x80 + (line >> 6) * 0x28 + column;
@@ -140,9 +140,10 @@ function rowAddress(line: number, column: number, mode: ScanMode): number {
 
 /**
  * The RAM address fetched on `cycle`. Cycle 0 is the first blanking cycle of
- * line 0. An address during text or lores blanking is $1000 above its segment.
+ * line 0. An address during text or lores blanking is `textBlank` above its segment: $1000 on
+ * the ][+, nothing on the //e.
  */
-export function scanAddress(cycle: number, mode: ScanMode): number {
+export function scanAddress(cycle: number, mode: ScanMode, textBlank = 0x1000): number {
 	const c = cycle % CYCLES_PER_FRAME;
 	const line = (c / CYCLES_PER_LINE) | 0;
 	const h = c % CYCLES_PER_LINE;
@@ -150,7 +151,7 @@ export function scanAddress(cycle: number, mode: ScanMode): number {
 	const row = rowAddress(line, 0, mode);
 	const index = h === 0 ? 0 : h - 1;
 	let addr = (row & ~0x7f) + (((row & 0x7f) - 24 + index) & 0x7f);
-	if (!hiresNow(line, mode)) addr += 0x1000;
+	if (!hiresNow(line, mode)) addr += textBlank;
 	return addr;
 }
 
@@ -227,6 +228,14 @@ export function hiresLine(bytes: Uint8Array): Uint8Array {
 		wide[i * 2 + 2] = (word >> 14) & 0x7f;
 		wide[i * 2 + 3] = (word >> 21) & 0x7f;
 	}
+	return dotColors(wide);
+}
+
+/**
+ * The colors of a scan line's 560 dots, from eighty groups of seven, bit 0 at the left. This is
+ * double hi-res as it comes: the auxiliary byte, then the main one, for each of 40 columns.
+ */
+export function dotColors(wide: Uint8Array): Uint8Array {
 	const nibbles = new Uint8Array(140);
 	let window = 0;
 	let n = 0;

@@ -122,7 +122,7 @@ export class Apple2Plus implements Bus {
 	private cpu: Interruptible | null = null;
 	/** The first cycle any card asked for. One compare a cycle, so cards with nothing due cost no more. */
 	private due = Infinity;
-	private readonly cards: (Card | null)[] = [null, null, null, null, null, null, null, null];
+	protected readonly cards: (Card | null)[] = [null, null, null, null, null, null, null, null];
 
 	constructor(rom: Uint8Array) {
 		if (rom.length !== ROM_BYTES) throw new Error(`Apple ][+ ROM is ${rom.length} bytes; the board takes ${ROM_BYTES}`);
@@ -282,20 +282,24 @@ export class Apple2Plus implements Bus {
 	}
 
 	/** One cycle. The scanner's byte is what an undriven read sees, from the mode before this access. */
-	private tick(): number {
+	protected tick(): number {
 		const addr = scanAddress(this.cycles, this.mode());
-		this.cycles += 1;
-		if (this.cycles >= this.due) this.events();
+		this.advance();
 		return addr < this.ram.length ? this.ram[addr]! : 0;
 	}
 
-	private readIo(addr: number, scanned: number): number {
+	protected advance(): void {
+		this.cycles += 1;
+		if (this.cycles >= this.due) this.events();
+	}
+
+	protected readIo(addr: number, scanned: number): number {
 		const page = addr >> 8;
 		if (page === 0xc0) return this.readSwitch(addr & 0xff, scanned);
 		return this.readSlot(addr, scanned);
 	}
 
-	private writeIo(addr: number): void {
+	protected writeIo(addr: number): void {
 		const page = addr >> 8;
 		if (page === 0xc0) this.writeSwitch(addr & 0xff);
 		else if (addr === 0xcfff) this.expansion = 0;
@@ -304,7 +308,7 @@ export class Apple2Plus implements Bus {
 		} else this.writeSlot(addr);
 	}
 
-	private readSwitch(a: number, scanned: number): number {
+	protected readSwitch(a: number, scanned: number): number {
 		this.touch(a);
 		if (a < 0x20) return this.drive(this.key);
 		if (a >= 0x41 && a <= 0x4f) return this.drive(this.panel[a - 0x41]!);
@@ -318,7 +322,7 @@ export class Apple2Plus implements Bus {
 		return this.drive(scanned);
 	}
 
-	private writeSwitch(a: number): void {
+	protected writeSwitch(a: number): void {
 		this.touch(a);
 		if (a >= 0x41 && a <= 0x4f) this.panel[a - 0x41] = this.floating;
 		if (a < 0x80) return;
@@ -326,7 +330,7 @@ export class Apple2Plus implements Bus {
 		if (slot >= 1) this.cards[slot]?.writeSwitch?.(a & 0xf, this.floating, this.cycles);
 	}
 
-	private readSlot(addr: number, scanned: number): number {
+	protected readSlot(addr: number, scanned: number): number {
 		const page = addr >> 8;
 		if (page >= 0xc1 && page <= 0xc7) {
 			this.expansion = page & 7;
@@ -348,7 +352,7 @@ export class Apple2Plus implements Bus {
 		return this.expansionByte(addr - 0xc800, scanned);
 	}
 
-	private writeSlot(addr: number): void {
+	protected writeSlot(addr: number): void {
 		const page = addr >> 8;
 		if (page < 0xc1 || page > 0xc7) return;
 		this.expansion = page & 7;
@@ -358,7 +362,7 @@ export class Apple2Plus implements Bus {
 		this.settle();
 	}
 
-	private expansionByte(offset: number, scanned: number): number {
+	protected expansionByte(offset: number, scanned: number): number {
 		const card = this.expansion ? this.cards[this.expansion] : undefined;
 		const ram = card?.expansionRead?.(offset);
 		if (ram !== undefined && ram !== null) return this.drive(ram);
@@ -368,7 +372,7 @@ export class Apple2Plus implements Bus {
 	}
 
 	/** What an access does, whether or not the switch drives the bus. */
-	private touch(a: number): void {
+	protected touch(a: number): void {
 		if (a >= 0x10 && a < 0x20) this.key &= 0x7f;
 		else if (a >= 0x20 && a < 0x30) {
 			this.tape ^= 1;
@@ -392,13 +396,14 @@ export class Apple2Plus implements Bus {
 		this.noteVideo();
 	}
 
-	private noteVideo(): void {
+	protected noteVideo(): void {
 		const last = this.video[this.video.length - 1]!;
-		if (last.graphics === this.graphics && last.mixed === this.mixed && last.page2 === this.page2 && last.hires === this.hires) return;
-		this.video.push({ cycle: this.cycles - 1, graphics: this.graphics, mixed: this.mixed, page2: this.page2, hires: this.hires });
+		const now = this.mode();
+		if (last.graphics === now.graphics && last.mixed === now.mixed && last.page2 === now.page2 && last.hires === now.hires) return;
+		this.video.push({ cycle: this.cycles - 1, ...now });
 	}
 
-	private drive(value: number): number {
+	protected drive(value: number): number {
 		this.floating = value & 0xff;
 		return this.floating;
 	}
