@@ -1,6 +1,6 @@
 export { Apple2Plus, PANEL_BASE, PANEL_BYTES, parsePokes } from "./plus.js";
 export { APPLE2_SYMBOLS, apple2Name } from "./symbols.js";
-export { OPS65, before65, disassemble65, hex2, hex4 } from "../../m6502/disasm65.js";
+export { OPS65, OPS65C02, before65, disassemble65, hex2, hex4 } from "../../m6502/disasm65.js";
 export { Trace65 } from "../../m6502/trace65.js";
 export { DiskII } from "./disk2.js";
 export { type AppleBox, type AppleSnapshot, appleOf, loadApple, saveApple } from "./snapshot.js";

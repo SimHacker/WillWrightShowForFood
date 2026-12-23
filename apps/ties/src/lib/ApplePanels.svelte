@@ -54,7 +54,7 @@
 	 */
 	/**
 	 * Engelbart's keyset types at the Apple's keyboard. His mouse is potentiometers, and so are the
-	 * Apple's paddles: PDL(0), PDL(1) and three buttons. Only microM8 has a game port.
+	 * Apple's paddles: PDL(0), PDL(1) and three buttons.
 	 * @type {import('@wwsff/cabinet/engelbart').Port}
 	 */
 	const keysetPort = {

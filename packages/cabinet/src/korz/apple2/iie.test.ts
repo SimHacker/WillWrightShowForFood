@@ -9,6 +9,7 @@ import { loadApple, saveApple } from "./snapshot.js";
 import { DiskII } from "./disk2.js";
 import { paintIIe, textOf } from "./iie-video.js";
 import { Apple2e } from "./iie.js";
+import { Apple2Plus } from "./plus.js";
 import { HIRES_PALETTE } from "./scan.js";
 
 const ROMS = join(import.meta.dirname, "../../../roms/apple2");
@@ -100,6 +101,38 @@ test("the //e boots its own ROM, types lower case, and PR#3 gives 80 columns", (
 	const pixels = new Uint8ClampedArray(560 * 192 * 4);
 	paintIIe(board, rom("apple2e-chr.rom"), pixels, false);
 	assert.ok(pixels.some((v, i) => i % 4 === 0 && v === 255));
+});
+
+for (const which of ["apple2plus", "apple2e"] as const) {
+	test(`${which}: the ROM's PREAD gives where each paddle is turned, and the buttons read`, () => {
+		const board = which === "apple2e" ? new Apple2e(rom("apple2e-enhanced.rom")) : new Apple2Plus(rom("apple2plus.rom"));
+		const cpu = new Korz6502(board, { korz: "compile", flavor: which === "apple2e" ? "wdc65c02" : "nmos" });
+		for (const value of [0, 1, 40, 127, 200, 254, 255]) {
+			for (let n = 0; n < 4; n++) {
+				board.paddles.fill(77);
+				board.paddles[n] = value;
+				// LDX #n, JSR PREAD, and stay there.
+				board.ram.set([0xa2, n, 0x20, 0x1e, 0xfb, 0x4c, 0x05, 0x03], 0x300);
+				cpu.pc = 0x300;
+				for (const end = board.cycles + 6000; board.cycles < end; ) cpu.step();
+				assert.equal(cpu.y, value, `paddle ${n}`);
+			}
+		}
+		board.buttons = 0b101;
+		assert.deepEqual([1, 2, 3].map((n) => board.read(0xc060 + n) >> 7), [1, 0, 1]);
+	});
+}
+
+test("the //e says whether a key is still down, after the program has taken it", () => {
+	const board = new Apple2e(rom("apple2e-enhanced.rom"));
+	board.press(0x41);
+	board.keyDown = true;
+	assert.equal(board.read(0xc000), 0xc1);
+	assert.equal(board.read(0xc010), 0xc1);
+	assert.equal(board.read(0xc000), 0x41);
+	assert.equal(board.read(0xc010), 0xc1, "still held");
+	board.keyDown = false;
+	assert.equal(board.read(0xc010), 0x41, "let go");
 });
 
 test("the //e's self test passes", () => {

@@ -1,13 +1,13 @@
 /**
  * The 6502 disassembler: an opcode and its operand bytes as the assembler would write them,
  * `LDA $C000`, `STA ($28),Y`, `BNE $FD0E`, with an address named when `symbolic` knows it.
- * NMOS opcodes, the undocumented ones included under their usual names; `undocumented` says
- * which. The length of every opcode is checked against the Korz sea's (disasm65.test.ts).
+ * `OPS65` is the NMOS part, the undocumented opcodes included under their usual names;
+ * `undocumented` says which. `OPS65C02` is the 65C02. The length of every opcode is checked against the Korz sea's (disasm65.test.ts).
  */
 
-export type Mode65 = "imp" | "acc" | "imm" | "zp" | "zpx" | "zpy" | "izx" | "izy" | "abs" | "abx" | "aby" | "ind" | "rel";
+export type Mode65 = "imp" | "acc" | "imm" | "zp" | "zpx" | "zpy" | "izx" | "izy" | "abs" | "abx" | "aby" | "ind" | "rel" | "izp" | "iax" | "zpr";
 
-const SIZE: Record<Mode65, number> = { imp: 1, acc: 1, imm: 2, zp: 2, zpx: 2, zpy: 2, izx: 2, izy: 2, rel: 2, abs: 3, abx: 3, aby: 3, ind: 3 };
+const SIZE: Record<Mode65, number> = { imp: 1, acc: 1, imm: 2, zp: 2, zpx: 2, zpy: 2, izx: 2, izy: 2, rel: 2, abs: 3, abx: 3, aby: 3, ind: 3, izp: 2, iax: 3, zpr: 3 };
 
 // One row per high nibble, as the datasheet draws the matrix.
 const MATRIX = `
@@ -50,6 +50,26 @@ export const OPS65: readonly Op65[] = MATRIX.trim()
 		return { mnemonic, mode, bytes: SIZE[mode], undocumented: !DOCUMENTED.has(op) };
 	});
 
+/** The 65C02's opcodes where they are not the NMOS part's. Its NOPs keep the length they skip. */
+const CMOS = `
+04 TSB zp|0C TSB abs|12 ORA izp|14 TRB zp|1A INC acc|1C TRB abs|32 AND izp|34 BIT zpx|3A DEC acc|3C BIT abx
+44 NOP zp|52 EOR izp|54 NOP zpx|5A PHY imp|5C NOP abs|64 STZ zp|72 ADC izp|74 STZ zpx|7A PLY imp|7C JMP iax
+80 BRA rel|89 BIT imm|92 STA izp|9C STZ abs|9E STZ abx|B2 LDA izp|CB WAI imp|D2 CMP izp|D4 NOP zpx|DA PHX imp
+DB STP imp|DC NOP abs|F2 SBC izp|F4 NOP zpx|FA PLX imp|FC NOP abs
+02 NOP imm|22 NOP imm|42 NOP imm|62 NOP imm|82 NOP imm|C2 NOP imm|E2 NOP imm
+`;
+
+const op65 = (mnemonic: string, mode: Mode65): Op65 => ({ mnemonic, mode, bytes: SIZE[mode], undocumented: false });
+
+export const OPS65C02: readonly Op65[] = OPS65.map((nmos, op) => {
+	const bit = (op >> 4) & 7;
+	if ((op & 0x0f) === 0x07) return op65(`${op < 0x80 ? "RMB" : "SMB"}${bit}`, "zp");
+	if ((op & 0x0f) === 0x0f) return op65(`${op < 0x80 ? "BBR" : "BBS"}${bit}`, "zpr");
+	const own = new RegExp(`\\b${op.toString(16).toUpperCase().padStart(2, "0")} (\\w+) (\\w+)`).exec(CMOS);
+	if (own) return op65(own[1]!, own[2] as Mode65);
+	return (op & 3) === 3 ? op65("NOP", "imp") : nmos;
+});
+
 export type Line65 = {
 	readonly at: number;
 	/** The opcode and its operands, as many as the opcode takes. */
@@ -65,10 +85,10 @@ export const hex2 = (n: number) => (n & 0xff).toString(16).toUpperCase().padStar
 export const hex4 = (n: number) => (n & 0xffff).toString(16).toUpperCase().padStart(4, "0");
 
 /** The instruction at `at`. `peek` reads a byte with no side effects; `symbolic` names an address or returns "". */
-export function disassemble65(peek: (addr: number) => number, at: number, symbolic: (addr: number) => string = () => ""): Line65 {
+export function disassemble65(peek: (addr: number) => number, at: number, symbolic: (addr: number) => string = () => "", ops: readonly Op65[] = OPS65): Line65 {
 	at &= 0xffff;
 	const code = peek(at) & 0xff;
-	const op = OPS65[code]!;
+	const op = ops[code]!;
 	const bytes = [code];
 	for (let i = 1; i < op.bytes; i++) bytes.push(peek((at + i) & 0xffff) & 0xff);
 	const lo = bytes[1] ?? 0;
@@ -112,6 +132,16 @@ export function disassemble65(peek: (addr: number) => number, at: number, symbol
 		case "ind":
 			operand = `(${name((target = word), true)})`;
 			break;
+		case "izp":
+			operand = `(${name((target = lo), false)})`;
+			break;
+		case "iax":
+			operand = `(${name((target = word), true)},X)`;
+			break;
+		case "zpr":
+			target = (at + 3 + (((bytes[2] ?? 0) << 24) >> 24)) & 0xffff;
+			operand = `${name(lo, false)},${name(target, true)}`;
+			break;
 		case "rel":
 			operand = name((target = (at + 2 + ((lo << 24) >> 24)) & 0xffff), true);
 			break;
@@ -124,13 +154,13 @@ export function disassemble65(peek: (addr: number) => number, at: number, symbol
  * walks forward from up to 32 bytes back and keeps the first walk that lands on `at` exactly;
  * walks from different starts fall into step within a few instructions.
  */
-export function before65(peek: (addr: number) => number, at: number): number {
+export function before65(peek: (addr: number) => number, at: number, ops: readonly Op65[] = OPS65): number {
 	at &= 0xffff;
 	for (let back = 32; back >= 1; back--) {
 		let pc = (at - back) & 0xffff;
 		let last = -1;
 		for (let walked = 0; walked < back; ) {
-			const n = OPS65[peek(pc) & 0xff]!.bytes;
+			const n = ops[peek(pc) & 0xff]!.bytes;
 			last = pc;
 			pc = (pc + n) & 0xffff;
 			walked += n;

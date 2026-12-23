@@ -6,6 +6,15 @@ The switch chip is [src/m6502](../../m6502/m6502.ts). It is the NMOS 6502, with 
 
 Catalogs, WOZ, Wizardry, and Mind Mirror stay in [src/apple2](../../apple2/).
 
+## The game port
+
+Both Apples have one: paddles 0–3 at `$C064`–`$C067`, started by `$C070`, and pushbuttons 0–2 at
+`$C061`–`$C063`. A paddle's one-shot runs 11 cycles a count, the length of the Monitor's `PREAD` loop,
+so `PDL(n)` gives exactly where it is turned. On the page a gamepad's sticks are the four paddles,
+and the Joystick button puts paddles 0 and 1 under the pointer. Left and right Option are buttons 0
+and 1, which on the //e are the Open and Closed Apple keys. The //e also says at `$C010` whether a
+key is still held down. All of it is recorded and replayed, and saved in snapshots.
+
 ## The //e
 
 `Apple2e` ([iie.ts](iie.ts)) is the Enhanced //e with the extended 80-column card: 128K, a 65C02, its
@@ -17,7 +26,10 @@ On the page, choose it from the Apple menu beside the emulator, or add `?machine
 The Apple II page boots it from ProDOS 2.0.3 when its drives are empty. Reset with Closed
 Apple held runs the ROM's self test.
 
-- **The CPU**: [cmos65.ts](../../m6502/cmos65.ts) holds what the 65C02 does differently. It matches
+- **The CPU**: [cmos65.ts](../../m6502/cmos65.ts) holds what the 65C02 does differently. In the
+  Korz sea the chip is a coordinate, `chip`, and the 65C02's slots stand over the NMOS part's
+  ([m6502.ts](../m6502.ts), `CMOS`). `JMP ($10FF)` shows why: the NMOS part reads the high byte from
+  `$1000`, the 65C02 from `$1100` a cycle later, and there is a slot for each. It matches
   SingleStepTests' `wdc65c02` set, bus cycles included, for the 254 opcodes that set covers.
 - **The picture**: [iie-video.ts](iie-video.ts). Inverse letters are glyphs in Apple's character ROM
   (342-0265-A), with the lit line under the letter; the ][+ has it above.

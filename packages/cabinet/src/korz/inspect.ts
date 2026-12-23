@@ -35,7 +35,7 @@ const ENUMERATE = 4096;
 
 export type SeaNodeOpts<C> = {
 	/** A table entry's name, for "wins": an opcode, a device. Default is its coordinates. */
-	readonly pointName?: (c: C) => string;
+	readonly pointName?: (c: C) => string | null;
 	/** More nodes after the selectors. */
 	readonly extra?: () => KorzNode[];
 };
@@ -58,7 +58,7 @@ export function seaNode<C extends object>(id: string, label: string, sea: Sea<C>
 type Standing<C> = { wins: string[]; shadows: Set<Slot<C>>; shadowedBy: Set<Slot<C>> };
 
 /** Every point of the selector's table: which slot runs first, and what each slot stands over and under. */
-function standings<C extends object>(sea: Sea<C>, selector: string, pointName?: (c: C) => string): Map<Slot<C>, Standing<C>> | null {
+function standings<C extends object>(sea: Sea<C>, selector: string, pointName?: (c: C) => string | null): Map<Slot<C>, Standing<C>> | null {
 	const shape = sea.shape(selector);
 	if (!shape.table) return null;
 	const dims = shape.dims.map((name) => sea.dims.find((d) => d.name === name)!);
@@ -86,7 +86,9 @@ function standings<C extends object>(sea: Sea<C>, selector: string, pointName?: 
 		}
 		if (chain.length === 0) continue;
 		const top = chain[0]!;
-		get(top).wins.push(pointName ? pointName(c as C) : dims.map((d) => `${d.name}=${sea.coordName(c as C, sea.dims.indexOf(d))}`).join(" "));
+		const name = pointName?.(c as C);
+		if (name === null) continue;
+		get(top).wins.push(name ?? dims.map((d) => `${d.name}=${sea.coordName(c as C, sea.dims.indexOf(d))}`).join(" "));
 		for (const s of chain.slice(1)) {
 			get(top).shadows.add(s);
 			get(s).shadowedBy.add(top);
@@ -254,7 +256,7 @@ export function lister65(cpu: Korz6502): Lister65 {
 	const cache = new Map<number, ReturnType<typeof opcode65>>();
 	const info = (op: number) => {
 		let v = cache.get(op);
-		if (!v) cache.set(op, (v = opcode65(cpu.sea, op)));
+		if (!v) cache.set(op, (v = opcode65(cpu.sea, op, cpu.chip)));
 		return v;
 	};
 	return { name: (op) => info(op).name, bytes: (op) => info(op).bytes, peek: (a) => cpu.bus.peek?.(a & 0xffff) ?? 0 };
@@ -333,8 +335,8 @@ const whyText = (lines: WhyLine[]): string =>
 
 /** One opcode: its name, its fields, the slots that answer it, and why the others do not. */
 function opcode65Node(cpu: Korz6502, op: number, prefix = ""): KorzNode {
-	const o = opcode65(cpu.sea, op);
-	const f = fields(op);
+	const o = opcode65(cpu.sea, op, cpu.chip);
+	const f = fields(op, cpu.chip);
 	const c = { ...f, op, store: false, cpu } as K65;
 	const bin = op.toString(2).padStart(8, "0");
 	return {
@@ -362,13 +364,13 @@ export function cpu65Nodes(cpu: Korz6502): KorzNode[] {
 		{
 			id: "opcodes",
 			label: "Opcodes",
-			note: "the 256, named by the slots that answer them",
-			text: "Rows by high nibble, as the datasheet draws them. Each opcode is three coordinates: aaa (bits 7-5), bbb (bits 4-2), cc (bits 1-0). The name is the exec slot's, with the mode slot's for a column.",
+			note: `the ${cpu.chip ? "65C02" : "NMOS 6502"}'s 256, named by the slots that answer them`,
+			text: "Rows by high nibble, as the datasheet draws them. Each opcode is three coordinates: aaa (bits 7-5), bbb (bits 4-2), cc (bits 1-0). A fourth, chip, is the NMOS 6502 or the 65C02. The name is the exec slot's, with the mode slot's for a column.",
 			children: () =>
 				Array.from({ length: 16 }, (_, r) => ({
 					id: `row ${r}`,
 					label: `$${r.toString(16).toUpperCase()}x`,
-					note: Array.from({ length: 16 }, (_, k) => opcode65(cpu.sea, (r << 4) | k).name.split(" ")[0]).join(" "),
+					note: Array.from({ length: 16 }, (_, k) => opcode65(cpu.sea, (r << 4) | k, cpu.chip).name.split(" ")[0]).join(" "),
 					children: () => Array.from({ length: 16 }, (_, k) => opcode65Node(cpu, (r << 4) | k)),
 				})),
 		},
@@ -381,8 +383,10 @@ export function cpu65Nodes(cpu: Korz6502): KorzNode[] {
 export function sea65Node(cpu: Korz6502): KorzNode {
 	return seaNode("cpu", "6502 sea", cpu.sea, {
 		pointName: (c) => {
+			// The sea holds both chips; the tree shows what this machine's runs.
+			if (c.chip !== cpu.chip) return null;
 			const op = (c.aaa << 5) | (c.bbb << 2) | c.cc;
-			return `${hex2(op)} ${opcode65(cpu.sea, op).name}`;
+			return `${hex2(op)} ${opcode65(cpu.sea, op, cpu.chip).name}`;
 		},
 		extra: () => cpu65Nodes(cpu),
 	});
@@ -446,8 +450,8 @@ export function seaList<C extends object>(name: string, sea: Sea<C>): SeaList {
 export function slots65(cpu: Korz6502, seas?: readonly SeaList[]): SlotsView {
 	const pc = cpu.pc & 0xffff;
 	const op = cpu.bus.peek?.(pc) ?? 0;
-	const o = opcode65(cpu.sea, op);
-	const c = { ...fields(op), op, store: false } as unknown as K65;
+	const o = opcode65(cpu.sea, op, cpu.chip);
+	const c = { ...fields(op, cpu.chip), op, store: false } as unknown as K65;
 	const why = [whyAt(cpu.sea, "exec", c)];
 	if (o.mode) why.push(whyAt(cpu.sea, "mode", c));
 	return {

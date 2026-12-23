@@ -4,7 +4,7 @@
 	// the registers each found). A click on an operand or a byte goes there; the trail
 	// remembers where you came from. Reads are peeks, so no soft switch is touched.
 	import { untrack } from 'svelte';
-	import { APPLE2_SYMBOLS, apple2Name, before65, disassemble65, hex2, hex4 } from '@wwsff/cabinet/korz/apple2';
+	import { APPLE2_SYMBOLS, OPS65, OPS65C02, apple2Name, before65, disassemble65, hex2, hex4 } from '@wwsff/cabinet/korz/apple2';
 
 	/**
 	 * `at`, when it changes, shows that address as code: the Korz browser's "memory" button. `n`
@@ -45,12 +45,14 @@
 		return () => clearInterval(id);
 	});
 
+	const ops = $derived(korz.machine === 'apple2e' ? OPS65C02 : OPS65);
+
 	/** Instructions from `from`, `n` of them. @param {number} from @param {number} n */
 	function walk(from, n) {
 		const out = [];
 		let at = from & 0xffff;
 		for (let i = 0; i < n; i++) {
-			const l = disassemble65(peek, at, symbolic);
+			const l = disassemble65(peek, at, symbolic, ops);
 			out.push(l);
 			at = (at + l.bytes.length) & 0xffff;
 		}
@@ -59,7 +61,7 @@
 	/** `n` instructions back from `at`. @param {number} at @param {number} n */
 	function backFrom(at, n) {
 		let a = at;
-		for (let i = 0; i < n; i++) a = before65(peek, a);
+		for (let i = 0; i < n; i++) a = before65(peek, a, ops);
 		return a;
 	}
 
@@ -90,7 +92,7 @@
 	const traceRows = $derived.by(() => {
 		void tick;
 		if (view !== 'trace') return [];
-		return korz.trace.window(LINES, follow ? 0 : back).map((e) => ({ ...e, line: disassemble65((a) => e.bytes[(a - e.pc) & 0xffff] ?? 0, e.pc, symbolic) }));
+		return korz.trace.window(LINES, follow ? 0 : back).map((e) => ({ ...e, line: disassemble65((a) => e.bytes[(a - e.pc) & 0xffff] ?? 0, e.pc, symbolic, ops) }));
 	});
 	const traceNote = $derived.by(() => {
 		void tick;

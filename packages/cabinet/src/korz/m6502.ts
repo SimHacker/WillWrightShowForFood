@@ -1,5 +1,5 @@
 import { cpuInterrupt, cpuNext, cpuPoll, FLAGS, M6502, parts, type Bus, type M6502Flavor } from "../m6502/m6502.js";
-import { cmosPerform } from "../m6502/cmos65.js";
+import { absX, branchOnBit, decimalFixed, idle, jumpIndexedIndirect, jumpIndirect, modify, pulls, pushes, stp, testAnd, wai, zpInd } from "../m6502/cmos65.js";
 import { Compiler65 } from "./compile65.js";
 import { CpuHost, type Rung } from "./cpu.js";
 import type { Dim, Dispatchers, GuardSpec, Sea, SlotSpec } from "./korz.js";
@@ -21,6 +21,10 @@ import type { Dim, Dispatchers, GuardSpec, Sea, SlotSpec } from "./korz.js";
  * Every body is the switch's own cycles and ALU (`parts`), so the two can only differ in which
  * pieces they pick. The test runs every opcode against the switch, bus cycle for bus cycle.
  *
+ * A fourth coordinate, `chip`, says which 6502 it is. A slot that does not name one answers for
+ * both. The undocumented slots name the NMOS part, and `CMOS` holds the 65C02's own: the opcodes it
+ * added where those were, and the documented ones it changed, over the slots they replace.
+ *
  * `interpret` searches the sea. `resolve` is the table. `compile` is `compile65.ts`: a
  * straight-line block of hand-written templates. A block that starts on an opcode it does not
  * inline is one call to the switch, not to this sea; a dropped block's replacement step and a
@@ -29,7 +33,7 @@ import type { Dim, Dispatchers, GuardSpec, Sea, SlotSpec } from "./korz.js";
  * The slot functions are shared by every machine. They reach theirs as `c.cpu`.
  */
 
-export type K65 = { cpu: Korz6502; op: number; cc: number; aaa: number; bbb: number; store: boolean };
+export type K65 = { cpu: Korz6502; op: number; cc: number; aaa: number; bbb: number; chip: number; store: boolean };
 
 export type Korz6502Opts = { korz?: Rung | undefined; flavor?: M6502Flavor | undefined };
 
@@ -41,6 +45,8 @@ export type Spec65 = SlotSpec<K65> & {
 	readonly moded?: boolean;
 	/** One name per `aaa`, for a row: the branches, the flags. */
 	readonly names?: readonly string[];
+	/** The name from the fields, when `aaa` is not enough. */
+	readonly nameOf?: (f: { aaa: number; bbb: number }) => string;
 	/** Instruction bytes, opcode included, when the slot does not take them from `mode`. */
 	readonly bytes?: number;
 	/** Undocumented on the NMOS part. */
@@ -61,6 +67,7 @@ export const DIMS: readonly Dim[] = [
 	{ name: "cc", width: 2, names: GROUPS },
 	{ name: "aaa", width: 3 },
 	{ name: "bbb", width: 3 },
+	{ name: "chip", width: 1, names: ["nmos", "65c02"] },
 ];
 
 const ALL = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -100,7 +107,7 @@ const COMBINED = 3;
 const BRANCH_FLAG = [N, V, C, Z];
 const SET_FLAG = [C, I, V, D];
 
-export const EXEC: readonly Spec65[] = [
+const NMOS_EXEC: readonly Spec65[] = [
 	// cc=01, the accumulator group. Every column takes all eight modes.
 	column("ORA", ALU, 0, ALL, "A |= operand. N, Z.", (c) => ora(c.cpu, load(c))),
 	column("AND", ALU, 1, ALL, "A &= operand. N, Z.", (c) => and(c.cpu, load(c))),
@@ -260,6 +267,111 @@ export const EXEC: readonly Spec65[] = [
 	cell("USBC #imm", COMBINED, 7, 2, 2, "SBC #imm under another opcode.", (c) => sbc(c.cpu, next(c.cpu)), true),
 ];
 
+/** The bit `RMB`, `SMB`, `BBR` and `BBS` name: the high nibble's low three bits. */
+const bitOf = (f: { aaa: number; bbb: number }): number => ((f.aaa << 1) | (f.bbb >>> 2)) & 7;
+const CMOS65 = 1;
+
+const cmos = (by: string, cc: number, aaa: number | readonly number[], bbb: number | readonly number[], doc: string, run: (c: K65) => void, more: Pick<Spec65, "moded" | "bytes" | "nameOf">): Spec65 =>
+	exec(by, { chip: CMOS65, cc, aaa, bbb }, doc, run, more);
+
+const MODED = { moded: true };
+const DECIMAL = "operand + C, decimal when D is set. Decimal takes one more cycle, and N and Z are right.";
+/** The operand's address and value, and the address the extra decimal cycle reads: SingleStepTests records a fixed one for an immediate. */
+function decimal(c: K65, subtract: boolean): void {
+	c.store = false;
+	const at = c.cpu.go.mode(c);
+	decimalFixed(c.cpu, read(c.cpu, at), c.cc === ALU && c.bbb === 2 ? (subtract ? 0x00 : 0x7f) : at, subtract);
+}
+const testBits = (set: boolean) => (cpu: M6502, addr: number): void => testAnd(set)(cpu, addr);
+
+/** The 65C02's own slots. Each is more specific than the shared slot it stands over, by `chip`. */
+export const CMOS: readonly Spec65[] = [
+	cmos("ADC", ALU, 3, ALL, `A += ${DECIMAL}`, (c) => decimal(c, false), MODED),
+	cmos("SBC", ALU, 7, ALL, "A -= operand + !C, decimal when D is set. Decimal takes one more cycle, and N and Z are right.", (c) => decimal(c, true), MODED),
+	cmos("BIT #imm", ALU, 4, 2, "A & operand sets Z only: there is no memory byte for N and V to come from.", (c) => {
+		const v = next(c.cpu);
+		c.cpu.p = (c.cpu.p & ~Z) | ((v & c.cpu.a) === 0 ? Z : 0);
+	}, { bytes: 2 }),
+
+	// The accumulator group at (zp), in the column that jammed the NMOS part.
+	cmos("ORA", RMW, 0, 4, "A |= operand. N, Z.", (c) => ora(c.cpu, load(c)), MODED),
+	cmos("AND", RMW, 1, 4, "A &= operand. N, Z.", (c) => and(c.cpu, load(c)), MODED),
+	cmos("EOR", RMW, 2, 4, "A ^= operand. N, Z.", (c) => eor(c.cpu, load(c)), MODED),
+	cmos("ADC", RMW, 3, 4, `A += ${DECIMAL}`, (c) => decimal(c, false), MODED),
+	cmos("STA", RMW, 4, 4, "operand = A. No flags.", (c) => write(c.cpu, target(c), c.cpu.a), MODED),
+	cmos("LDA", RMW, 5, 4, "A = operand. N, Z.", (c) => lda(c.cpu, load(c)), MODED),
+	cmos("CMP", RMW, 6, 4, "A - operand, flags only. N, Z, C.", (c) => cmp(c.cpu, c.cpu.a, load(c)), MODED),
+	cmos("SBC", RMW, 7, 4, "A -= operand + !C, decimal when D is set. Decimal takes one more cycle, and N and Z are right.", (c) => decimal(c, true), MODED),
+
+	cmos("NOP #imm", RMW, [0, 1, 2, 3, 4, 6, 7], 0, "Reserved: reads its operand and does nothing.", (c) => void next(c.cpu), { bytes: 2 }),
+	cmos("INC A", RMW, 0, 6, "A += 1. N, Z.", (c) => {
+		implied(c.cpu);
+		c.cpu.a = (c.cpu.a + 1) & 0xff;
+		setNZ(c.cpu, c.cpu.a);
+	}, { bytes: 1 }),
+	cmos("DEC A", RMW, 1, 6, "A -= 1. N, Z.", (c) => {
+		implied(c.cpu);
+		c.cpu.a = (c.cpu.a - 1) & 0xff;
+		setNZ(c.cpu, c.cpu.a);
+	}, { bytes: 1 }),
+	cmos("PHY", RMW, 2, 6, "Pushes Y.", (c) => pushes("y")(c.cpu), { bytes: 1 }),
+	cmos("PLY", RMW, 3, 6, "Pulls Y. N, Z.", (c) => pulls("y")(c.cpu), { bytes: 1 }),
+	cmos("PHX", RMW, 6, 6, "Pushes X.", (c) => pushes("x")(c.cpu), { bytes: 1 }),
+	cmos("PLX", RMW, 7, 6, "Pulls X. N, Z.", (c) => pulls("x")(c.cpu), { bytes: 1 }),
+	cmos("ASL", RMW, 0, 7, "operand <<= 1. One cycle shorter than the NMOS part's when no page is crossed.", (c) => shift(c, asl), MODED),
+	cmos("ROL", RMW, 1, 7, "operand rotated left through C. One cycle shorter when no page is crossed.", (c) => shift(c, rol), MODED),
+	cmos("LSR", RMW, 2, 7, "operand >>= 1. One cycle shorter when no page is crossed.", (c) => shift(c, lsr), MODED),
+	cmos("ROR", RMW, 3, 7, "operand rotated right through C. One cycle shorter when no page is crossed.", (c) => shift(c, ror), MODED),
+	cmos("STZ abs,X", RMW, 4, 7, "operand = 0. No flags.", (c) => write(c.cpu, absX(c.cpu, true), 0), { bytes: 3 }),
+
+	cmos("BRK", CONTROL, 0, 0, "Pushes PC+2 and P with B set, sets I and clears D, jumps through $FFFE. The NMOS part leaves D alone.", (c) => {
+		brk(c.cpu);
+		c.cpu.p &= ~D;
+	}, { bytes: 1 }),
+	cmos("BRA", CONTROL, 4, 0, "Branches always.", (c) => branch(c.cpu, true), { bytes: 2 }),
+	cmos("TSB", CONTROL, 0, [1, 3], "Sets the operand's bits that are set in A. Z from A & the old operand.", (c) => testBits(true)(c.cpu, target(c)), MODED),
+	cmos("TRB zp", CONTROL, 0, 5, "Clears the operand's bits that are set in A. Z from A & the old operand.", (c) => testBits(false)(c.cpu, zp(c.cpu)), { bytes: 2 }),
+	cmos("TRB abs", CONTROL, 0, 7, "Clears the operand's bits that are set in A. Z from A & the old operand.", (c) => testBits(false)(c.cpu, absolute(c.cpu)), { bytes: 3 }),
+	cmos("BIT", CONTROL, 1, [5, 7], "A & operand sets Z; the operand's bits 7 and 6 become N and V. Indexed, which the NMOS part has not.", (c) => bit(c.cpu, load(c)), MODED),
+	cmos("NOP", CONTROL, 2, [1, 5], "Reserved: reads what its mode addresses.", (c) => void load(c), MODED),
+	cmos("NOP", CONTROL, [6, 7], 5, "Reserved: reads what its mode addresses.", (c) => void load(c), MODED),
+	cmos("NOP abs", CONTROL, [2, 6, 7], 7, "Reserved: takes an address and does not read it.", (c) => {
+		absolute(c.cpu);
+		idle(c.cpu);
+	}, { bytes: 3 }),
+	cmos("STZ", CONTROL, 3, [1, 5], "operand = 0. No flags.", (c) => write(c.cpu, target(c), 0), MODED),
+	cmos("STZ abs", CONTROL, 4, 7, "operand = 0. No flags.", (c) => write(c.cpu, absolute(c.cpu), 0), { bytes: 3 }),
+	cmos("JMP (ind)", CONTROL, 3, 3, "PC = the word at the operand. A pointer at $xxFF takes its high byte from the next page, which the NMOS part gets wrong, for one more cycle.", (c) => jumpIndirect(c.cpu), { bytes: 3 }),
+	cmos("JMP (abs,X)", CONTROL, 3, 7, "PC = the word at the operand plus X: a jump table in one instruction.", (c) => jumpIndexedIndirect(c.cpu), { bytes: 3 }),
+
+	// cc=11: the NMOS part's combined operations are gone. One bit of a zero-page byte, or nothing.
+	cmos("RMB", COMBINED, [0, 1, 2, 3], [1, 5], "Clears one bit of a zero-page byte; the opcode's bits 6-4 say which.", (c) => {
+		const mask = 1 << bitOf(c);
+		modify(c.cpu, zp(c.cpu), (v) => v & ~mask);
+	}, { bytes: 2, nameOf: (f) => `RMB${bitOf(f)} zp` }),
+	cmos("SMB", COMBINED, [4, 5, 6, 7], [1, 5], "Sets one bit of a zero-page byte; the opcode's bits 6-4 say which.", (c) => {
+		const mask = 1 << bitOf(c);
+		modify(c.cpu, zp(c.cpu), (v) => v | mask);
+	}, { bytes: 2, nameOf: (f) => `SMB${bitOf(f)} zp` }),
+	cmos("BBR", COMBINED, [0, 1, 2, 3], [3, 7], "Branches when one bit of a zero-page byte is clear.", (c) => branchOnBit(c.cpu, 1 << bitOf(c), false), { bytes: 3, nameOf: (f) => `BBR${bitOf(f)} zp,rel` }),
+	cmos("BBS", COMBINED, [4, 5, 6, 7], [3, 7], "Branches when one bit of a zero-page byte is set.", (c) => branchOnBit(c.cpu, 1 << bitOf(c), true), { bytes: 3, nameOf: (f) => `BBS${bitOf(f)} zp,rel` }),
+	cmos("NOP", COMBINED, ALL, [0, 2, 4, 6], "Reserved: one byte, one cycle, the fetch.", () => {}, { bytes: 1 }),
+	cmos("WAI", COMBINED, 6, 2, "Waits for an interrupt line. A masked IRQ goes on to the next instruction.", (c) => wai(c.cpu), { bytes: 1 }),
+	cmos("STP", COMBINED, 6, 6, "Stops until reset.", (c) => stp(c.cpu), { bytes: 1 }),
+];
+
+/** A shift at abs,X, which pays for a page cross only when there is one. */
+function shift(c: K65, f: (cpu: M6502, v: number) => number): void {
+	c.store = false;
+	modify(c.cpu, c.cpu.go.mode(c), (v) => f(c.cpu, v));
+}
+
+/**
+ * Every `exec` slot: the undocumented ones answer only for the NMOS part. The control group's NOP is
+ * under everything else in its group, and the 65C02 answers every opcode it would have had.
+ */
+export const EXEC: readonly Spec65[] = [...NMOS_EXEC.map((s) => (s.undocumented && Object.keys(s.guard ?? {}).length > 1 ? { ...s, guard: { chip: 0, ...s.guard } } : s)), ...CMOS];
+
 const mode = (by: string, guard: GuardSpec, bytes: number, doc: string, run: (c: K65) => number): Spec65 => ({ selector: "mode", by, guard, doc, run, bytes });
 const ODD = [ALU, COMBINED];
 const EVEN = [CONTROL, RMW];
@@ -273,11 +385,12 @@ export const MODE: readonly Spec65[] = [
 	mode("zp", { bbb: 1 }, 2, "A zero-page address.", (c) => zp(c.cpu)),
 	mode("abs", { bbb: 3 }, 3, "A 16-bit address, low byte first.", (c) => absolute(c.cpu)),
 	mode("(zp,X)", { cc: ODD, bbb: 0 }, 2, "A dummy read of the zero-page byte, then the pointer at zp+X, wrapping in page zero.", (c) => indirectX(c.cpu)),
-	mode("(zp),Y", { cc: ODD, bbb: 4 }, 2, "The pointer at zp, plus Y. The dummy read of the unfixed address on a page cross, or always for a store.", (c) => indirectY(c.cpu, c.store)),
+	mode("(zp),Y", { cc: ODD, bbb: 4 }, 2, "The pointer at zp, plus Y. A dummy read on a page cross, or always for a store: of the unfixed address, or on the 65C02 of the instruction's last byte.", (c) => indirectY(c.cpu, c.store)),
+	mode("(zp)", { chip: CMOS65, cc: RMW, bbb: 4 }, 2, "The pointer at zp, with no index.", (c) => zpInd(c.cpu)),
 	mode("zp,X", { bbb: 5 }, 2, "A dummy read of zp, then zp+X, wrapping in page zero.", (c) => zpXY(c.cpu, c.cpu.x)),
 	mode("zp,Y", { cc: [RMW, COMBINED], aaa: [4, 5], bbb: 5 }, 2, "zp+Y, for the X-register columns, which cannot index by X.", (c) => zpXY(c.cpu, c.cpu.y)),
-	mode("abs,Y", { cc: ODD, bbb: 6 }, 3, "abs+Y. The dummy read of the unfixed address on a page cross, or always for a store.", (c) => absoluteXY(c.cpu, c.cpu.y, c.store)),
-	mode("abs,X", { bbb: 7 }, 3, "abs+X. The dummy read of the unfixed address on a page cross, or always for a store.", (c) => absoluteXY(c.cpu, c.cpu.x, c.store)),
+	mode("abs,Y", { cc: ODD, bbb: 6 }, 3, "abs+Y. A dummy read on a page cross, or always for a store: of the unfixed address, or on the 65C02 of the instruction's last byte.", (c) => absoluteXY(c.cpu, c.cpu.y, c.store)),
+	mode("abs,X", { bbb: 7 }, 3, "abs+X. A dummy read on a page cross, or always for a store: of the unfixed address, or on the 65C02 of the instruction's last byte.", (c) => absoluteXY(c.cpu, c.cpu.x, c.store)),
 	mode("abs,Y", { cc: [RMW, COMBINED], aaa: [4, 5], bbb: 7 }, 3, "abs+Y, for the X-register columns.", (c) => absoluteXY(c.cpu, c.cpu.y, c.store)),
 ];
 
@@ -291,11 +404,11 @@ function imm(cpu: M6502): number {
 
 export const SLOTS: readonly Spec65[] = [...EXEC, ...MODE];
 
-const k65 = (cpu: Korz6502): K65 => ({ cpu, op: 0, cc: 0, aaa: 0, bbb: 0, store: false });
+const k65 = (cpu: Korz6502): K65 => ({ cpu, op: 0, cc: 0, aaa: 0, bbb: 0, chip: 0, store: false });
 
 /** An opcode as the sea's coordinates. */
-export function fields(op: number): { cc: number; aaa: number; bbb: number } {
-	return { cc: op & 3, aaa: op >>> 5, bbb: (op >>> 2) & 7 };
+export function fields(op: number, chip = 0): { cc: number; aaa: number; bbb: number; chip: number } {
+	return { cc: op & 3, aaa: op >>> 5, bbb: (op >>> 2) & 7, chip };
 }
 
 export type Opcode65 = {
@@ -313,15 +426,15 @@ export type Opcode65 = {
 
 const specOf = (list: readonly Spec65[], by: string, doc: string | undefined): Spec65 | undefined => list.find((s) => s.by === by && s.doc === doc);
 
-/** What the sea answers for an opcode, named after the slots that answer. Patches included. */
-export function opcode65(sea: Sea<K65>, op: number): Opcode65 {
-	const c = { ...fields(op), op, store: false } as K65;
+/** What the sea answers for an opcode on a chip (0 NMOS, 1 the 65C02), named after the slots that answer. Patches included. */
+export function opcode65(sea: Sea<K65>, op: number, chip = 0): Opcode65 {
+	const c = { ...fields(op, chip), op, store: false } as K65;
 	const top = sea.chain("exec", c)[0];
 	if (top === undefined) throw new Error(`6502 sea: no exec slot for $${op.toString(16)}`);
 	const spec = specOf(EXEC, top.by, top.doc);
 	const m = spec?.moded ? sea.chain("mode", c)[0] : undefined;
 	const mspec = m ? specOf(MODE, m.by, m.doc) : undefined;
-	const name = spec?.names ? spec.names[c.aaa]! : m ? `${top.by} ${m.by}` : top.by;
+	const name = spec?.nameOf ? spec.nameOf(c) : spec?.names ? spec.names[c.aaa]! : m ? `${top.by} ${m.by}` : top.by;
 	return {
 		op,
 		name,
@@ -367,6 +480,11 @@ export class Korz6502 extends M6502 {
 		super.reset();
 	}
 
+	/** The sea's `chip`: 0 the NMOS part, 1 the 65C02. */
+	get chip(): number {
+		return this.flavor === "wdc65c02" ? 1 : 0;
+	}
+
 	/** One instruction through the sea, or the interrupt the poll wins. */
 	one(): void {
 		const vector = cpuPoll(this);
@@ -381,8 +499,8 @@ export class Korz6502 extends M6502 {
 		ix.cc = op & 3;
 		ix.aaa = op >>> 5;
 		ix.bbb = (op >>> 2) & 7;
-		// The 65C02's own opcodes come before the sea, which describes the NMOS part.
-		if (this.flavor !== "wdc65c02" || !cmosPerform(this, op)) this.go.exec(ix);
+		ix.chip = this.flavor === "wdc65c02" ? 1 : 0;
+		this.go.exec(ix);
 		this.lastRun = 1;
 	}
 

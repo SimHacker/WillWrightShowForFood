@@ -26,7 +26,7 @@ function op(code: number, bytes: number, run: Run): void {
 }
 
 /** A second read of the operand byte, the 65C02's idle cycle. */
-function idle(cpu: M6502): void {
+export function idle(cpu: M6502): void {
 	read(cpu, cpu.lastByte);
 }
 
@@ -35,7 +35,7 @@ function zpX(cpu: M6502): number {
 }
 
 /** `abs,X`, with the idle cycle on a page cross, or always for a store. */
-function absX(cpu: M6502, always: boolean): number {
+export function absX(cpu: M6502, always: boolean): number {
 	const base = absolute(cpu);
 	const addr = (base + cpu.x) & 0xffff;
 	if (always || (addr ^ base) & 0xff00) idle(cpu);
@@ -43,17 +43,30 @@ function absX(cpu: M6502, always: boolean): number {
 }
 
 /** `(zp)`, the mode without an index. */
-function zpInd(cpu: M6502): number {
+export function zpInd(cpu: M6502): number {
 	const at = next(cpu);
 	const lo = read(cpu, at);
 	return (read(cpu, (at + 1) & 0xff) << 8) | lo;
 }
 
 /** Read, read again, write. */
-function modify(cpu: M6502, addr: number, f: (v: number) => number): void {
+export function modify(cpu: M6502, addr: number, f: (v: number) => number): void {
 	const v = read(cpu, addr);
 	read(cpu, addr);
 	write(cpu, addr, f(v) & 0xff);
+}
+
+/** `BBR` and `BBS`: branch when the zero-page byte's bit is as asked. */
+export function branchOnBit(cpu: M6502, mask: number, set: boolean): void {
+	const at = zp(cpu);
+	const v = read(cpu, at);
+	read(cpu, at);
+	const rel = next(cpu);
+	if (((v & mask) !== 0) !== set) return;
+	const target = (cpu.pc + (rel < 0x80 ? rel : rel - 256)) & 0xffff;
+	read(cpu, cpu.pc);
+	if ((target ^ cpu.pc) & 0xff00) read(cpu, cpu.pc);
+	cpu.pc = target;
 }
 
 for (let hi = 0; hi < 16; hi++) {
@@ -62,17 +75,7 @@ for (let hi = 0; hi < 16; hi++) {
 	op((hi << 4) | 0x0b, 1, () => {});
 	const mask = 1 << (hi & 7);
 	op((hi << 4) | 0x07, 2, (cpu) => modify(cpu, zp(cpu), hi < 8 ? (v) => v & ~mask : (v) => v | mask));
-	op((hi << 4) | 0x0f, 3, (cpu) => {
-		const at = zp(cpu);
-		const v = read(cpu, at);
-		read(cpu, at);
-		const rel = next(cpu);
-		if (((v & mask) !== 0) !== hi >= 8) return;
-		const target = (cpu.pc + (rel < 0x80 ? rel : rel - 256)) & 0xffff;
-		read(cpu, cpu.pc);
-		if ((target ^ cpu.pc) & 0xff00) read(cpu, cpu.pc);
-		cpu.pc = target;
-	});
+	op((hi << 4) | 0x0f, 3, (cpu) => branchOnBit(cpu, mask, hi >= 8));
 }
 for (const code of [0x02, 0x22, 0x42, 0x62, 0x82, 0xc2, 0xe2]) op(code, 2, (cpu) => void next(cpu));
 op(0x44, 2, (cpu) => void read(cpu, zp(cpu)));
@@ -85,7 +88,7 @@ for (const code of [0x5c, 0xdc, 0xfc]) {
 }
 
 /** Decimal arithmetic takes one more cycle, and N and Z are the result's. */
-function decimalFixed(cpu: M6502, value: number, at: number, subtract: boolean): void {
+export function decimalFixed(cpu: M6502, value: number, at: number, subtract: boolean): void {
 	if ((cpu.p & D) === 0) {
 		if (subtract) sbc(cpu, value);
 		else adc(cpu, value);
@@ -150,7 +153,7 @@ op(0x74, 2, (cpu) => write(cpu, zpX(cpu), 0));
 op(0x9c, 3, (cpu) => write(cpu, absolute(cpu), 0));
 op(0x9e, 3, (cpu) => write(cpu, absX(cpu, true), 0));
 
-const testAnd = (set: boolean): ((cpu: M6502, addr: number) => void) => (cpu, addr) =>
+export const testAnd = (set: boolean): ((cpu: M6502, addr: number) => void) => (cpu, addr) =>
 	modify(cpu, addr, (v) => {
 		cpu.p = (cpu.p & ~Z) | ((v & cpu.a) === 0 ? Z : 0);
 		return set ? v | cpu.a : v & ~cpu.a;
@@ -179,11 +182,11 @@ op(0x3a, 1, (cpu) => {
 	setNZ(cpu, cpu.a);
 });
 
-const pushes = (reg: "x" | "y"): Run => (cpu) => {
+export const pushes = (reg: "x" | "y"): Run => (cpu) => {
 	implied(cpu);
 	push(cpu, cpu[reg]);
 };
-const pulls = (reg: "x" | "y"): Run => (cpu) => {
+export const pulls = (reg: "x" | "y"): Run => (cpu) => {
 	implied(cpu);
 	read(cpu, 0x100 | cpu.s);
 	cpu[reg] = pull(cpu);
@@ -197,18 +200,20 @@ op(0x7a, 1, pulls("y"));
 op(0x80, 2, (cpu) => branch(cpu, true));
 
 /** The pointer's high byte comes from the next page now, at the cost of a cycle. */
-op(0x6c, 3, (cpu) => {
+export function jumpIndirect(cpu: M6502): void {
 	const ptr = absolute(cpu);
 	const lo = read(cpu, ptr);
 	read(cpu, (ptr + 1) & 0xffff);
 	cpu.pc = (read(cpu, (ptr + 1) & 0xffff) << 8) | lo;
-});
-op(0x7c, 3, (cpu) => {
+}
+export function jumpIndexedIndirect(cpu: M6502): void {
 	const ptr = (absolute(cpu) + cpu.x) & 0xffff;
 	read(cpu, (cpu.lastByte - 1) & 0xffff);
 	const lo = read(cpu, ptr);
 	cpu.pc = (read(cpu, (ptr + 1) & 0xffff) << 8) | lo;
-});
+}
+op(0x6c, 3, jumpIndirect);
+op(0x7c, 3, jumpIndexedIndirect);
 
 // The shifts at abs,X pay for the page cross only when there is one. INC and DEC always do.
 op(0x1e, 3, (cpu) => modify(cpu, absX(cpu, false), (v) => asl(cpu, v)));
@@ -222,18 +227,20 @@ op(0x00, 1, (cpu) => {
 });
 
 /** WAI: stopped until an interrupt line is down. A masked IRQ goes on to the next instruction. */
-op(0xcb, 1, (cpu) => {
+export function wai(cpu: M6502): void {
 	implied(cpu);
 	read(cpu, cpu.pc);
 	if (!cpu.irq && !cpu.nmi && !cpu.nmiPending) cpu.pc = (cpu.pc - 1) & 0xffff;
-});
+}
 /** STP: stopped until reset. */
-op(0xdb, 1, (cpu) => {
+export function stp(cpu: M6502): void {
 	implied(cpu);
 	read(cpu, cpu.pc);
 	cpu.pc = (cpu.pc - 1) & 0xffff;
 	cpu.jammed = true;
-});
+}
+op(0xcb, 1, wai);
+op(0xdb, 1, stp);
 
 /** Run `code` if the 65C02 does it its own way. False leaves it to the NMOS switch. */
 export function cmosPerform(cpu: M6502, code: number): boolean {

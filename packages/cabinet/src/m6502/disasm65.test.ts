@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Korz6502, opcode65 } from "../korz/m6502.js";
-import { OPS65, before65, disassemble65 } from "./disasm65.js";
+import { OPS65, OPS65C02, before65, disassemble65 } from "./disasm65.js";
 import { Trace65 } from "./trace65.js";
 
 const ram = (bytes: number[], at = 0x800) => {
@@ -19,6 +19,23 @@ test("6502 disassembler: every opcode's length and documentation agree with the 
 		assert.equal(mine.undocumented, sea.undocumented, `$${op.toString(16)} ${mine.mnemonic} vs ${sea.name}`);
 	}
 	assert.equal(OPS65.filter((o) => !o.undocumented).length, 151);
+});
+
+test("65C02 disassembler: every opcode's name and length agree with the Korz sea", () => {
+	const cpu = new Korz6502({ read: () => 0, write: () => {}, peek: () => 0 } as never, { flavor: "wdc65c02" });
+	for (let op = 0; op < 256; op++) {
+		const sea = opcode65(cpu.sea, op, 1);
+		const mine = OPS65C02[op]!;
+		assert.equal(`${mine.mnemonic} ${mine.bytes}`, `${sea.name.split(" ")[0]} ${sea.bytes}`, `$${op.toString(16)} ${sea.name}`);
+	}
+	const { peek } = ram([0xb2, 0x28, 0x7c, 0x00, 0x09, 0x3f, 0x10, 0xfb, 0x1a, 0x80, 0xfe]);
+	const lines: string[] = [];
+	for (let at = 0x800; at < 0x80b; ) {
+		const l = disassemble65(peek, at, undefined, OPS65C02);
+		lines.push(l.text);
+		at += l.bytes.length;
+	}
+	assert.deepEqual(lines, ["LDA ($28)", "JMP ($0900,X)", "BBR3 $10,$0803", "INC A", "BRA $0809"]);
 });
 
 test("6502 disassembler: operands as an assembler writes them, named when a symbol knows the address", () => {

@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { cmosBytes } from "../m6502/cmos65.js";
 import { test } from "node:test";
 import { M6502, type Bus } from "../m6502/m6502.js";
 import { Apple2Plus } from "./apple2/plus.js";
@@ -117,9 +116,9 @@ class Soup implements Bus {
 	}
 }
 
-const CONTROL_FLOW = new Set(["branch", "JMP abs", "JMP (ind)", "JSR abs", "RTS", "RTI", "BRK", "JAM"]);
+const CONTROL_FLOW = new Set(["branch", "JMP abs", "JMP (ind)", "JSR abs", "RTS", "RTI", "BRK", "JAM", "BRA", "BBR", "BBS", "JMP (abs,X)", "WAI", "STP"]);
 
-for (const rung of ["resolve", "interpret"] as const) {
+for (const rung of ["resolve", "interpret", "compile"] as const) {
 	test(`6502 ${rung}: every opcode, every flavor, bus cycle for bus cycle with the switch`, () => {
 		const trials = rung === "resolve" ? 40 : 4;
 		for (const flavor of ["nmos", "nes", "wdc65c02"] as const) {
@@ -133,7 +132,7 @@ for (const rung of ["resolve", "interpret"] as const) {
 				return rng >>> 16;
 			};
 			for (let op = 0; op < 256; op++) {
-				const info = opcode65(korz.sea, op);
+				const info = opcode65(korz.sea, op, korz.chip);
 				for (let t = 0; t < trials; t++) {
 					const at = rand() & 0xffff;
 					const code = [op, rand() & 0xff, rand() & 0xff];
@@ -148,12 +147,11 @@ for (const rung of ["resolve", "interpret"] as const) {
 						m.irqDelay = false;
 					}
 					korz.step();
-					sw.step();
+					for (let n = 0; n < korz.lastRun; n++) sw.step();
 					const where = `${flavor} $${op.toString(16)} (${info.name}) trial ${t}`;
 					assert.deepStrictEqual(kb.trace, sb.trace, `${where}: bus cycles`);
 					for (const r of ["pc", "a", "x", "y", "s", "p", "cycles", "jammed", "irqDelay"] as const) assert.equal(korz[r], sw[r], `${where}: ${r}`);
-					const cmos = flavor === "wdc65c02" && cmosBytes(op) !== undefined;
-					if (!cmos && !CONTROL_FLOW.has(info.exec)) assert.equal((korz.pc - at) & 0xffff, info.bytes, `${where}: bytes`);
+					if (korz.lastRun === 1 && !CONTROL_FLOW.has(info.exec)) assert.equal((korz.pc - at) & 0xffff, info.bytes, `${where}: bytes`);
 				}
 			}
 		}
@@ -173,6 +171,35 @@ test("6502 sea: opcodes are named after the slots that answer them", () => {
 	const undocumented = Array.from({ length: 256 }, (_, op) => opcode65(korz.sea, op)).filter((o) => o.undocumented).length;
 	assert.equal(undocumented, 256 - 151, "151 documented NMOS opcodes");
 });
+
+test("6502 sea: the 65C02's opcodes have their own names, and none is undocumented", () => {
+	const korz = new Korz6502(new Ram(), { flavor: "wdc65c02" });
+	const names: Record<number, string> = {
+		0xb2: "LDA (zp)", 0x72: "ADC (zp)", 0x6d: "ADC abs", 0x1a: "INC A", 0xda: "PHX", 0x80: "BRA", 0x64: "STZ zp", 0x74: "STZ zp,X", 0x9c: "STZ abs",
+		0x9e: "STZ abs,X", 0x04: "TSB zp", 0x1c: "TRB abs", 0x3c: "BIT abs,X", 0x89: "BIT #imm", 0x7c: "JMP (abs,X)", 0x17: "RMB1 zp", 0xf7: "SMB7 zp",
+		0x3f: "BBR3 zp,rel", 0x8f: "BBS0 zp,rel", 0xcb: "WAI", 0xdb: "STP", 0x03: "NOP", 0x1e: "ASL abs,X", 0xa9: "LDA #imm", 0x9a: "TXS", 0x02: "NOP #imm",
+	};
+	for (const [op, name] of Object.entries(names)) assert.equal(opcode65(korz.sea, Number(op), korz.chip).name, name, `$${Number(op).toString(16)}`);
+	assert.equal(Array.from({ length: 256 }, (_, op) => opcode65(korz.sea, op, 1)).filter((o) => o.undocumented).length, 0);
+});
+
+for (const rung of ["switch", "interpret", "resolve", "compile"] as const) {
+	test(`6502 ${rung}: JMP ($10FF) takes its high byte from $1000 on the NMOS part and from $1100 on the 65C02`, () => {
+		for (const [flavor, to, cycles] of [["nmos", 0x2034, 5], ["wdc65c02", 0x3034, 6]] as const) {
+			const ram = new Ram();
+			plant(ram.mem, 0x800, [0x6c, 0xff, 0x10]);
+			ram.mem[0x10ff] = 0x34;
+			ram.mem[0x1000] = 0x20;
+			ram.mem[0x1100] = 0x30;
+			const cpu = rung === "switch" ? new M6502(ram, flavor) : new Korz6502(ram, { korz: rung, flavor });
+			cpu.pc = 0x800;
+			cpu.cycles = 0;
+			cpu.step();
+			assert.equal(cpu.pc, to, flavor);
+			assert.equal(cpu.cycles, cycles, flavor);
+		}
+	});
+}
 
 test("6502 compile: a changed opcode drops the block", () => {
 	const { korz, sw } = pair({ korz: "compile" }, [0x4c, 0x00, 0x08]);

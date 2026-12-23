@@ -88,9 +88,8 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
   - **Mouse**, slot 4 or another, with its interrupts, for pie menus on an Apple. The board has the
     IRQ line and timed events a card needs ([README](src/korz/apple2/README.md#the-mockingboard)).
   - **ThunderClock**, date and time for ProDOS.
-  - **The //e**: the Enhanced one is built ([iie.ts](src/korz/apple2/iie.ts)). Still to do: paddles, a
-    joystick, memory cards past 128K, and the 65C02's opcodes as slots in the Korz sea, which
-    describes only the NMOS part.
+  - **The //e**: the Enhanced one is built ([iie.ts](src/korz/apple2/iie.ts)). Still to do: a mouse
+    card, memory cards past 128K, and more of the 65C02 inlined by the compiler.
   - **Accelerators**, a fetch in place of a routine, declining when the bytes have changed or a
     breakpoint sits inside ([microm8/STACK.md](microm8/STACK.md#accelerators-typescript-in-place-of-a-6502-routine)).
     `WAIT` at `$FCA8`, then `MOVE` at `$FE2C`, the memory blit. DOS 3.3 RWTS at `$BD00`: a read

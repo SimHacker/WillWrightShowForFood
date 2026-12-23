@@ -61,7 +61,14 @@ export type Apple2PlusState = ScanMode & {
 	cycles: number;
 	expansion: number;
 	panel: number[];
+	buttons?: number;
+	paddles?: number[];
+	paddleEnds?: number[];
 };
+
+/** One count of the Monitor's `PREAD` loop, and what its first look at the paddle allows for. */
+const PADDLE_CYCLES = 11;
+const PADDLE_LEAD = 5;
 
 const ROM_BYTES = 0x3000;
 /** The panel's first address and its length: `$C041`–`$C04F`, 120 bits. */
@@ -107,6 +114,12 @@ export class Apple2Plus implements Bus {
 	tapeIn: ((cycle: number) => number) | null = null;
 	/** Annunciators 0–3 in bits 0–3. */
 	annunciators = 0;
+	/** The game port's pushbuttons 0–2 in bits 0–2, read at `$C061`–`$C063`. The //e's Apple keys are 0 and 1. */
+	buttons = 0;
+	/** Where paddles 0–3 are turned, 0 to 255, what `PDL` gives. A stick at rest is in the middle. */
+	readonly paddles = [127, 127, 127, 127];
+	/** The cycle each paddle's one-shot goes low again. `$C070` starts those that have finished. */
+	private paddleEnds = [0, 0, 0, 0];
 	/** The panel's bytes, `$C041` first. Bit `n` is byte `n >> 3`, bit `n & 7`. */
 	readonly panel = new Uint8Array(PANEL_BYTES);
 	/** The last byte a device or a memory actually drove. */
@@ -132,7 +145,7 @@ export class Apple2Plus implements Bus {
 	/** The soft switches and the latches; `ram` is saved beside it. The cards save themselves. */
 	state(): Apple2PlusState {
 		const { key, graphics, mixed, page2, hires, speaker, speakerClicks, tape, annunciators, floating, cycles, expansion } = this;
-		return { key, graphics, mixed, page2, hires, speaker, speakerClicks, tape, annunciators, floating, cycles, expansion, panel: [...this.panel] };
+		return { key, graphics, mixed, page2, hires, speaker, speakerClicks, tape, annunciators, floating, cycles, expansion, panel: [...this.panel], buttons: this.buttons, paddles: [...this.paddles], paddleEnds: [...this.paddleEnds] };
 	}
 
 	/** Back to a saved moment: the speaker's and the tape's flips not yet taken are dropped, and the video log starts again there. */
@@ -142,6 +155,11 @@ export class Apple2Plus implements Bus {
 		({ key: this.key, graphics: this.graphics, mixed: this.mixed, page2: this.page2, hires: this.hires, speaker: this.speaker } = s);
 		({ speakerClicks: this.speakerClicks, tape: this.tape, annunciators: this.annunciators, floating: this.floating, cycles: this.cycles, expansion: this.expansion } = s);
 		this.panel.set(s.panel.slice(0, PANEL_BYTES));
+		this.buttons = s.buttons ?? 0;
+		for (let n = 0; n < 4; n++) {
+			this.paddles[n] = s.paddles?.[n] ?? 127;
+			this.paddleEnds[n] = s.paddleEnds?.[n] ?? 0;
+		}
 		this.speakerLog = [];
 		this.tapeLog = [];
 		this.video.splice(0, this.video.length, { cycle: this.cycles, ...this.mode() });
@@ -313,13 +331,23 @@ export class Apple2Plus implements Bus {
 		if (a < 0x20) return this.drive(this.key);
 		if (a >= 0x41 && a <= 0x4f) return this.drive(this.panel[a - 0x41]!);
 		if ((a === 0x60 || a === 0x68) && this.tapeIn) return this.drive((scanned & 0x7f) | (this.tapeIn(this.cycles) ? 0x80 : 0));
-		if (a >= 0x60 && a < 0x70) return this.drive(scanned & 0x7f);
+		if (a >= 0x60 && a < 0x70) return this.drive((scanned & 0x7f) | (this.gameport(a & 7) ? 0x80 : 0));
 		if (a >= 0x80) {
 			const slot = (a >> 4) & 7;
 			const driven = slot >= 1 ? this.cards[slot]?.readSwitch?.(a & 0xf, this.cycles) : null;
 			if (driven !== undefined && driven !== null) return this.drive(driven);
 		}
 		return this.drive(scanned);
+	}
+
+	/** Input 1–3 is a pushbutton; 4–7 a paddle's one-shot, high until its time is up. */
+	protected gameport(n: number): boolean {
+		return n >= 4 ? this.cycles < this.paddleEnds[n - 4]! : n > 0 && ((this.buttons >> (n - 1)) & 1) === 1;
+	}
+
+	/** Start the one-shots, each for as long as its paddle is turned. One still running goes on. */
+	private strobePaddles(): void {
+		for (let n = 0; n < 4; n++) if (this.cycles >= this.paddleEnds[n]!) this.paddleEnds[n] = this.cycles + this.paddles[n]! * PADDLE_CYCLES + PADDLE_LEAD;
 	}
 
 	protected writeSwitch(a: number): void {
@@ -392,7 +420,8 @@ export class Apple2Plus implements Bus {
 		else if (a >= 0x58 && a <= 0x5f) {
 			const bit = 1 << ((a - 0x58) >> 1);
 			this.annunciators = a & 1 ? this.annunciators | bit : this.annunciators & ~bit;
-		} else if (a >= 0x80 && a <= 0x8f) this.language?.touch(a);
+		} else if (a >= 0x70 && a < 0x80) this.strobePaddles();
+		else if (a >= 0x80 && a <= 0x8f) this.language?.touch(a);
 		this.noteVideo();
 	}
 

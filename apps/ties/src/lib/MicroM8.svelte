@@ -322,9 +322,11 @@
 	/** @param {KeyboardEvent} ev */
 	function onkeyup(ev) {
 		if (ev.key === 'Alt') apple.button('key', ev.location === 2 ? 1 : 0, false);
+		else apple.release(ev);
 	}
 
 	function onblur() {
+		apple.release();
 		for (const n of [0, 1, 2]) {
 			apple.button('key', n, false);
 			apple.button('mouse', n, false);

@@ -1,5 +1,6 @@
 // The Apple ][+ at every Korz rung, on the same work. Run `npm run build` first.
-//   node scripts/apple-bench.mjs [jmp|dos|basic] [--level switch|compile|resolve|interpret]
+//   node scripts/apple-bench.mjs [jmp|dos|basic] [--level switch|compile|resolve|interpret] [--machine e]
+// --machine e is the Enhanced //e, with its 65C02; without it, the ][+.
 // jmp:   DEX / JMP in RAM. The compiler's own loop.
 // dos:   DOS 3.3 January 1983, from reset to the ] prompt. The disk sequencer runs.
 // basic: that same boot, then Applesoft `10 GOTO 10`. The guest interpreter's loop.
@@ -13,9 +14,9 @@ import { fileURLToPath } from "node:url";
 import { M6502 } from "../dist/m6502/m6502.js";
 import { Korz6502 } from "../dist/korz/m6502.js";
 import { Apple2Plus } from "../dist/korz/apple2/plus.js";
+import { Apple2e } from "../dist/korz/apple2/iie.js";
 import { DiskII } from "../dist/korz/apple2/disk2.js";
 import { textRows } from "../dist/microm8/microm8.js";
-import { haveMicroM8, startMicroM8Node } from "../dist/microm8/node.js";
 
 const APPLE_HZ = 1_020_484;
 const BLOCK = 24 * 64;
@@ -27,8 +28,10 @@ const opt = (name) => {
 	const i = args.indexOf(name);
 	return i < 0 ? undefined : args[i + 1];
 };
-const named = args.filter((a, i) => !a.startsWith("--") && !["--level", "--rom", "--steps"].includes(args[i - 1] ?? ""));
+const named = args.filter((a, i) => !a.startsWith("--") && !["--level", "--rom", "--steps", "--machine"].includes(args[i - 1] ?? ""));
 const only = opt("--level");
+const iie = opt("--machine") === "e";
+const flavor = iie ? "wdc65c02" : "nmos";
 if (only && !["switch", "compile", "resolve", "interpret"].includes(only)) {
 	throw new Error(`--level switch, compile, resolve or interpret, not ${only}`);
 }
@@ -37,12 +40,12 @@ const screenOf = (board) => textRows(board.textPage()).join("\n");
 const atPrompt = (board) => /COPYRIGHT APPLE/.test(screenOf(board)) && /^\]/m.test(screenOf(board));
 
 function boot(rom, slotRom, image, rung) {
-	const board = new Apple2Plus(rom);
-	board.installLanguageCard();
+	const board = iie ? new Apple2e(rom) : new Apple2Plus(rom);
+	if (!iie) board.installLanguageCard();
 	const disk = new DiskII(slotRom);
 	disk.insert(1, image, "dos-3.3-january-1983.dsk");
 	board.plug(6, disk);
-	const cpu = rung === "switch" ? new M6502(board) : new Korz6502(board, { korz: rung });
+	const cpu = rung === "switch" ? new M6502(board, flavor) : new Korz6502(board, { korz: rung, flavor });
 	cpu.reset();
 	return { board, cpu };
 }
@@ -90,12 +93,12 @@ function bootLength(rom, slotRom, image) {
 }
 
 function jmpMachine(rung) {
-	const board = new Apple2Plus(new Uint8Array(0x3000));
+	const board = iie ? new Apple2e(new Uint8Array(0x4000)) : new Apple2Plus(new Uint8Array(0x3000));
 	board.ram[0x800] = 0xca;
 	board.ram[0x801] = 0x4c;
 	board.ram[0x802] = 0x00;
 	board.ram[0x803] = 0x08;
-	const cpu = rung === "switch" ? new M6502(board) : new Korz6502(board, { korz: rung });
+	const cpu = rung === "switch" ? new M6502(board, flavor) : new Korz6502(board, { korz: rung, flavor });
 	cpu.pc = 0x800;
 	return { board, cpu };
 }
@@ -176,22 +179,10 @@ async function parent() {
 	let romDir = "";
 	let bootSteps = 0;
 	if (want.some(needsRom)) {
-		if (!haveMicroM8()) throw new Error("microm8/dist is not built (node scripts/microm8-wasm.mjs)");
-		const m = await startMicroM8Node({ profile: "apple2-plus" });
-		const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-		try {
-			let up = false;
-			for (let t = 0; t < 100 && !up; t += 1) {
-				up = m.status().pureBoot && m.peek(0xfbb3, 1)[0] === 0xea;
-				if (!up) await sleep(100);
-			}
-			if (!up) throw new Error("microM8 did not reach the ][+ ROM");
-			romDir = mkdtempSync(join(tmpdir(), "apple-bench-"));
-			writeFileSync(join(romDir, "rom"), m.peek(0xd000, 0x3000));
-			writeFileSync(join(romDir, "slot"), m.peek(0xc600, 0x100));
-		} finally {
-			await m.stop();
-		}
+		const roms = (name) => readFileSync(new URL(`../roms/apple2/${name}`, import.meta.url));
+		romDir = mkdtempSync(join(tmpdir(), "apple-bench-"));
+		writeFileSync(join(romDir, "rom"), roms(iie ? "apple2e-enhanced.rom" : "apple2plus.rom"));
+		writeFileSync(join(romDir, "slot"), roms("diskii.rom"));
 		bootSteps = bootLength(readFileSync(join(romDir, "rom")), readFileSync(join(romDir, "slot")), new Uint8Array(readFileSync(DOS33)));
 	}
 	let commit = "unknown";
@@ -200,7 +191,7 @@ async function parent() {
 	} catch {
 		/* HEAD is still the label when the tree is dirty */
 	}
-	console.log(`Apple ][+, Node ${process.version}, ${cpus()[0]?.model ?? "unknown"}, ${commit}`);
+	console.log(`${iie ? "Apple //e" : "Apple ][+"}, Node ${process.version}, ${cpus()[0]?.model ?? "unknown"}, ${commit}`);
 	if (bootSteps) console.log(`DOS 3.3 reaches ] in ${bootSteps.toLocaleString()} instructions`);
 	console.log(`  ${"workload".padEnd(8)} ${"rung".padEnd(12)} ${"M cyc/s".padStart(8)} ${"× Apple".padStart(8)} ${"M inst/s".padStart(9)} ${"seconds".padStart(8)}`);
 	const script = fileURLToPath(import.meta.url);
@@ -208,7 +199,7 @@ async function parent() {
 		for (const name of want) {
 			for (const level of ["switch", "compile", "resolve", "interpret"]) {
 				if (only && level !== only) continue;
-				const pass = ["--child", "--level", level, "--steps", String(bootSteps), ...(romDir ? ["--rom", romDir] : []), name];
+				const pass = ["--child", "--level", level, "--steps", String(bootSteps), ...(romDir ? ["--rom", romDir] : []), ...(iie ? ["--machine", "e"] : []), name];
 				const r = spawnSync(process.execPath, [...process.execArgv, script, ...pass], { encoding: "utf8" });
 				if (r.status !== 0) {
 					console.error(r.stderr || r.stdout);

@@ -135,7 +135,7 @@ class AppleEngine {
 		return this.id === 'microm8' ? microM8.videxShowing : korzApple.videxShowing;
 	}
 	get gamepad() {
-		return this.id === 'microm8' ? microM8.gamepad : '';
+		return this.id === 'microm8' ? microM8.gamepad : korzApple.gamepad;
 	}
 	/** The microM8 profile, or '' on a Korz rung. A Korz machine is always the ][+. */
 	get profile() {
@@ -405,12 +405,18 @@ class AppleEngine {
 	 */
 	button(source, n, down) {
 		if (this.id === 'microm8') microM8.button(source, n, down);
-		else korzApple.button(n, down);
+		else korzApple.button(source, n, down);
 	}
 
 	/** @param {number} n @param {number} value */
 	paddle(n, value) {
 		if (this.id === 'microm8') microM8.paddle(n, value);
+		else korzApple.paddle(n, value);
+	}
+
+	/** A key let go, or every key when `ev` is left out. @param {KeyboardEvent} [ev] */
+	release(ev) {
+		if (this.id !== 'microm8') korzApple.release(ev);
 	}
 
 	/** @param {number} [drive] */

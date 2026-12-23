@@ -406,7 +406,15 @@ class KorzApple {
 			keyboard: { dialect: 'apple2-keyboard', kinds: {
 				key: (byte) => this.#key(Number(byte) & 0x7f),
 				buttons: (bits) => {
-					if (this.#board instanceof Apple2e) this.#board.buttons = Number(bits);
+					if (this.#board) this.#board.buttons = Number(bits);
+				},
+				held: (down) => {
+					if (this.#board instanceof Apple2e) this.#board.keyDown = !!down;
+				}
+			} },
+			gameport: { dialect: 'apple2-gameport', kinds: {
+				paddle: (n, value) => {
+					if (this.#board) this.#board.paddles[Number(n)] = Number(value);
 				}
 			} },
 			board: {
@@ -1180,14 +1188,80 @@ class KorzApple {
 		}
 	}
 
-	/** The //e's Open and Closed Apple, 0 and 1. @param {number} n @param {boolean} down */
-	button(n, down) {
+	/** Pushbuttons 0-2 as bits, as each source holds them; the Apple sees any source holding one. */
+	#held = { key: 0, mouse: 0, pad: 0 };
+
+	/**
+	 * A game port pushbutton. 0 and 1 are the //e's Open and Closed Apple keys too.
+	 * @param {'key' | 'mouse' | 'pad'} source @param {number} n @param {boolean} down
+	 */
+	button(source, n, down) {
+		const bit = 1 << n;
+		this.#held[source] = down ? this.#held[source] | bit : this.#held[source] & ~bit;
 		const board = this.#board;
-		if (!(board instanceof Apple2e) || this.locked) return;
-		const bits = down ? board.buttons | (1 << n) : board.buttons & ~(1 << n);
-		if (bits === board.buttons) return;
+		const bits = this.#held.key | this.#held.mouse | this.#held.pad;
+		if (!board || this.locked || bits === board.buttons) return;
 		this.#mine();
 		this.#reel.put('keyboard', 'buttons', bits);
+	}
+
+	/** Turn paddle `n`, 0-3, to `value`, 0 to 255: what PDL(n) gives. @param {number} n @param {number} value */
+	paddle(n, value) {
+		const board = this.#board;
+		const v = Math.min(255, Math.max(0, Math.round(value)));
+		if (!board || this.locked || board.paddles[n] === v) return;
+		this.#mine();
+		this.#reel.put('gameport', 'paddle', n, v);
+	}
+
+	/** @type {number[]} */
+	#padAxes = [];
+	/** The board the gamepad was last read for: a new one hears every axis again. @type {unknown} */
+	#padBoard = null;
+
+	/**
+	 * The first gamepad: left stick paddles 0 and 1, right stick 2 and 3, its first three buttons
+	 * pushbuttons 0-2. Only changes go to the Apple, so the mouse can drive between.
+	 */
+	#pollGamepad() {
+		const pad = navigator.getGamepads?.().find((p) => p?.connected);
+		const id = pad?.id ?? '';
+		if (id !== this.gamepad) this.gamepad = id;
+		if (this.#padBoard !== this.#board) {
+			this.#padBoard = this.#board;
+			this.#padAxes = [];
+		}
+		if (!pad) {
+			for (const n of [0, 1, 2]) if (this.#held.pad & (1 << n)) this.button('pad', n, false);
+			return;
+		}
+		pad.axes.slice(0, 4).forEach((a, n) => {
+			const v = Math.round(((a + 1) / 2) * 255);
+			if (v === this.#padAxes[n]) return;
+			this.#padAxes[n] = v;
+			this.paddle(n, v);
+		});
+		for (const n of [0, 1, 2]) {
+			const down = !!pad.buttons[n]?.pressed;
+			if (down !== ((this.#held.pad >> n) & 1) > 0) this.button('pad', n, down);
+		}
+	}
+
+	/** The keys down now, by their place on the keyboard: the //e tells a program whether there is one. @type {Set<string>} */
+	#down = new Set();
+
+	#holding() {
+		const board = this.#board;
+		const down = this.#down.size > 0;
+		if (board instanceof Apple2e && !this.locked && board.keyDown !== down) this.#reel.put('keyboard', 'held', down ? 1 : 0);
+	}
+
+	/** A key let go, or all of them when the page loses the keyboard. @param {KeyboardEvent} [ev] */
+	release(ev) {
+		// A Mac sends no keyup for a key let go while Command is down.
+		if (!ev || ev.key === 'Meta') this.#down.clear();
+		else this.#down.delete(ev.code);
+		this.#holding();
 	}
 
 	/** The other Apple, switched on afresh with the same disks. @param {'apple2plus' | 'apple2e'} machine */
@@ -1204,6 +1278,8 @@ class KorzApple {
 		if (code === null) return false;
 		this.#mine();
 		this.#reel.put('keyboard', 'key', code | 0x80);
+		this.#down.add(ev.code);
+		this.#holding();
 		return true;
 	}
 
@@ -1238,6 +1314,7 @@ class KorzApple {
 		const tick = (now) => {
 			raf = requestAnimationFrame(tick);
 			if (!this.#cpu || !this.#board) return;
+			this.#pollGamepad();
 			try {
 				this.#run(now);
 			} catch (e) {

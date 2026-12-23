@@ -37,7 +37,7 @@ const WRITES = ["store80", "ramrd", "ramwrt", "intcxrom", "altzp", "slotc3rom", 
 
 const off = (): IIeSwitches => ({ store80: false, ramrd: false, ramwrt: false, intcxrom: false, altzp: false, slotc3rom: false, col80: false, altchar: false, dhires: false, intc8rom: false });
 
-export type Apple2eState = Apple2PlusState & { switches: IIeSwitches; buttons: number };
+export type Apple2eState = Apple2PlusState & { switches: IIeSwitches; keyDown?: boolean };
 
 export class Apple2e extends Apple2Plus {
 	/** The auxiliary bank, `$0000`–`$BFFF`. */
@@ -47,9 +47,7 @@ export class Apple2e extends Apple2Plus {
 	/** The ROM at `$C000`–`$CFFF`; the first page is never seen. */
 	private readonly internal: Uint8Array;
 	sw: IIeSwitches = off();
-	/** Open Apple, Closed Apple and Shift, in bits 0–2: `$C061`–`$C063`. */
-	buttons = 0;
-	/** A key is held down, bit 7 of `$C010`. */
+	/** A key is held down now, bit 7 of `$C010`. Shift, Control and the Apple keys don't count. */
 	keyDown = false;
 
 	constructor(rom: Uint8Array) {
@@ -61,14 +59,14 @@ export class Apple2e extends Apple2Plus {
 	}
 
 	override state(): Apple2eState {
-		return { ...super.state(), switches: { ...this.sw }, buttons: this.buttons };
+		return { ...super.state(), switches: { ...this.sw }, keyDown: this.keyDown };
 	}
 
 	/** `ram` is the main 48K; the caller restores `aux` and the two 16K banks. */
 	override setState(s: Apple2eState, ram: Uint8Array): void {
 		super.setState(s, ram);
 		this.sw = { ...off(), ...s.switches };
-		this.buttons = s.buttons;
+		this.keyDown = s.keyDown ?? false;
 		this.video.splice(0, this.video.length, { cycle: this.cycles, ...this.mode() });
 	}
 
@@ -146,7 +144,6 @@ export class Apple2e extends Apple2Plus {
 			return this.drive(code | (this.keyDown ? 0x80 : 0));
 		}
 		if (a < 0x20) return this.drive((this.key & 0x7f) | (this.status(a) ? 0x80 : 0));
-		if (a >= 0x61 && a <= 0x63) return this.drive((scanned & 0x7f) | ((this.buttons >> (a - 0x61)) & 1 ? 0x80 : 0));
 		if (a === 0x7f) return this.drive((scanned & 0x7f) | (this.sw.dhires ? 0x80 : 0));
 		return super.readSwitch(a, scanned);
 	}
