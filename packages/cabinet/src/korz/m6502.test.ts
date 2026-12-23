@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { cmosBytes } from "../m6502/cmos65.js";
 import { test } from "node:test";
 import { M6502, type Bus } from "../m6502/m6502.js";
 import { Apple2Plus } from "./apple2/plus.js";
@@ -151,7 +152,8 @@ for (const rung of ["resolve", "interpret"] as const) {
 					const where = `${flavor} $${op.toString(16)} (${info.name}) trial ${t}`;
 					assert.deepStrictEqual(kb.trace, sb.trace, `${where}: bus cycles`);
 					for (const r of ["pc", "a", "x", "y", "s", "p", "cycles", "jammed", "irqDelay"] as const) assert.equal(korz[r], sw[r], `${where}: ${r}`);
-					if (!CONTROL_FLOW.has(info.exec)) assert.equal((korz.pc - at) & 0xffff, info.bytes, `${where}: bytes`);
+					const cmos = flavor === "wdc65c02" && cmosBytes(op) !== undefined;
+					if (!cmos && !CONTROL_FLOW.has(info.exec)) assert.equal((korz.pc - at) & 0xffff, info.bytes, `${where}: bytes`);
 				}
 			}
 		}

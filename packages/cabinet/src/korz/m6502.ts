@@ -1,4 +1,5 @@
 import { cpuInterrupt, cpuNext, cpuPoll, FLAGS, M6502, parts, type Bus, type M6502Flavor } from "../m6502/m6502.js";
+import { cmosPerform } from "../m6502/cmos65.js";
 import { Compiler65 } from "./compile65.js";
 import { CpuHost, type Rung } from "./cpu.js";
 import type { Dim, Dispatchers, GuardSpec, Sea, SlotSpec } from "./korz.js";
@@ -380,7 +381,8 @@ export class Korz6502 extends M6502 {
 		ix.cc = op & 3;
 		ix.aaa = op >>> 5;
 		ix.bbb = (op >>> 2) & 7;
-		this.go.exec(ix);
+		// The 65C02's own opcodes come before the sea, which describes the NMOS part.
+		if (this.flavor !== "wdc65c02" || !cmosPerform(this, op)) this.go.exec(ix);
 		this.lastRun = 1;
 	}
 

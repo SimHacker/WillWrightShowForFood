@@ -1,3 +1,5 @@
+import { cmosPerform } from "./cmos65.js";
+
 /**
  * A cycle-accurate 6502, as one switch. The same chip serves an Apple ][, a C64's 6510, and a
  * NES 2A03; the machine around it owns the bus. `src/korz/m6502.ts` is the sea over this same
@@ -223,6 +225,7 @@ export function cpuWrite(cpu: M6502, addr: number, value: number): void {
 
 /** The opcode byte has already been fetched. This is the switch the Korz slots and the compiler call. */
 export function cpuPerform(cpu: M6502, op: number): void {
+	if (cpu.flavor === "wdc65c02" && cmosPerform(cpu, op)) return;
 	switch (op & 0xf0) {
 		case 0x00: {
 			row0(cpu, op);
@@ -288,7 +291,7 @@ export function cpuPerform(cpu: M6502, op: number): void {
 	}
 }
 
-function read(cpu: M6502, addr: number): number {
+export function read(cpu: M6502, addr: number): number {
 	addr &= 0xffff;
 	let v = 0;
 	do {
@@ -298,52 +301,52 @@ function read(cpu: M6502, addr: number): number {
 	return v;
 }
 
-function write(cpu: M6502, addr: number, value: number): void {
+export function write(cpu: M6502, addr: number, value: number): void {
 	cpu.cycles += 1;
 	cpu.bus.write(addr & 0xffff, value & 0xff);
 }
 
 /** Fetch the byte at PC and advance. This is an operand or the opcode. */
-function next(cpu: M6502): number {
+export function next(cpu: M6502): number {
 	const pc = cpu.pc;
 	cpu.pc = (pc + 1) & 0xffff;
 	cpu.lastByte = pc;
 	return read(cpu, pc);
 }
 
-function setNZ(cpu: M6502, value: number): void {
+export function setNZ(cpu: M6502, value: number): void {
 	cpu.p = (cpu.p & ~(N | Z)) | (value & N) | (value === 0 ? Z : 0);
 }
 
-function push(cpu: M6502, value: number): void {
+export function push(cpu: M6502, value: number): void {
 	write(cpu, 0x100 | cpu.s, value);
 	cpu.s = (cpu.s - 1) & 0xff;
 }
 
-function pull(cpu: M6502): number {
+export function pull(cpu: M6502): number {
 	cpu.s = (cpu.s + 1) & 0xff;
 	return read(cpu, 0x100 | cpu.s);
 }
 
 /** Implied instructions re-read the next opcode and leave PC on it. */
-function implied(cpu: M6502): void {
+export function implied(cpu: M6502): void {
 	read(cpu, cpu.pc);
 }
 
 // --- addressing. Each function does the cycles that resolve the address, not the data cycle. ---
 
-function zp(cpu: M6502): number {
+export function zp(cpu: M6502): number {
 	return next(cpu);
 }
 
 /** Dummy read of the unindexed zero page, then the indexed address. */
-function zpXY(cpu: M6502, index: number): number {
+export function zpXY(cpu: M6502, index: number): number {
 	const base = next(cpu);
 	read(cpu, base);
 	return (base + index) & 0xff;
 }
 
-function absolute(cpu: M6502): number {
+export function absolute(cpu: M6502): number {
 	const lo = next(cpu);
 	const hi = next(cpu);
 	return (hi << 8) | lo;
@@ -354,13 +357,13 @@ function absolute(cpu: M6502): number {
  * address with the low byte added and the high byte not yet carried, then uses the fixed one.
  * A load pays that cycle only on a page cross.
  */
-function absoluteXY(cpu: M6502, index: number, store: boolean): number {
+export function absoluteXY(cpu: M6502, index: number, store: boolean): number {
 	const lo = next(cpu);
 	const hi = next(cpu);
 	return indexed(cpu, (hi << 8) | lo, index, store);
 }
 
-function indirectX(cpu: M6502): number {
+export function indirectX(cpu: M6502): number {
 	const base = next(cpu);
 	read(cpu, base);
 	const ptr = (base + cpu.x) & 0xff;
@@ -369,7 +372,7 @@ function indirectX(cpu: M6502): number {
 	return (hi << 8) | lo;
 }
 
-function indirectY(cpu: M6502, store: boolean): number {
+export function indirectY(cpu: M6502, store: boolean): number {
 	const zpAddr = next(cpu);
 	const lo = read(cpu, zpAddr);
 	const hi = read(cpu, (zpAddr + 1) & 0xff);
@@ -403,7 +406,7 @@ function decimal(cpu: M6502): boolean {
 	return cpu.flavor !== "nes" && (cpu.p & D) !== 0;
 }
 
-function adc(cpu: M6502, value: number): void {
+export function adc(cpu: M6502, value: number): void {
 	if (decimal(cpu)) {
 		const c = cpu.p & C;
 		let al = (cpu.a & 0x0f) + (value & 0x0f) + c;
@@ -429,7 +432,7 @@ function adc(cpu: M6502, value: number): void {
 	cpu.a = result;
 }
 
-function sbc(cpu: M6502, value: number): void {
+export function sbc(cpu: M6502, value: number): void {
 	if (decimal(cpu)) {
 		const borrow = cpu.p & C ? 0 : 1;
 		const diff = (cpu.a - value - borrow) & 0xffff;
@@ -456,34 +459,34 @@ function sbc(cpu: M6502, value: number): void {
 	cpu.a = result;
 }
 
-function cmp(cpu: M6502, reg: number, value: number): void {
+export function cmp(cpu: M6502, reg: number, value: number): void {
 	const diff = (reg - value) & 0xffff;
 	cpu.p = (cpu.p & ~(N | Z | C)) | (diff & N) | ((diff & 0xff) === 0 ? Z : 0) | ((diff & 0xff00) === 0 ? C : 0);
 }
 
-function bit(cpu: M6502, value: number): void {
+export function bit(cpu: M6502, value: number): void {
 	cpu.p = (cpu.p & ~(N | V | Z)) | (value & (N | V)) | ((cpu.a & value) === 0 ? Z : 0);
 }
 
-function asl(cpu: M6502, v: number): number {
+export function asl(cpu: M6502, v: number): number {
 	const n = (v << 1) & 0xff;
 	cpu.p = (cpu.p & ~(N | Z | C)) | (n & N) | (n === 0 ? Z : 0) | (v & 0x80 ? C : 0);
 	return n;
 }
 
-function lsr(cpu: M6502, v: number): number {
+export function lsr(cpu: M6502, v: number): number {
 	const n = v >>> 1;
 	cpu.p = (cpu.p & ~(N | Z | C)) | (n === 0 ? Z : 0) | (v & 1 ? C : 0);
 	return n;
 }
 
-function rol(cpu: M6502, v: number): number {
+export function rol(cpu: M6502, v: number): number {
 	const n = ((v << 1) | (cpu.p & C)) & 0xff;
 	cpu.p = (cpu.p & ~(N | Z | C)) | (n & N) | (n === 0 ? Z : 0) | (v & 0x80 ? C : 0);
 	return n;
 }
 
-function ror(cpu: M6502, v: number): number {
+export function ror(cpu: M6502, v: number): number {
 	const n = (v >>> 1) | ((cpu.p & C) << 7);
 	cpu.p = (cpu.p & ~(N | Z | C)) | (n & N) | (n === 0 ? Z : 0) | (v & 1 ? C : 0);
 	return n;
@@ -495,22 +498,22 @@ function rewrite(cpu: M6502, addr: number, v: number): void {
 	else write(cpu, addr, v);
 }
 
-function ora(cpu: M6502, value: number): void {
+export function ora(cpu: M6502, value: number): void {
 	cpu.a = (cpu.a | value) & 0xff;
 	setNZ(cpu, cpu.a);
 }
 
-function and(cpu: M6502, value: number): void {
+export function and(cpu: M6502, value: number): void {
 	cpu.a = cpu.a & value;
 	setNZ(cpu, cpu.a);
 }
 
-function eor(cpu: M6502, value: number): void {
+export function eor(cpu: M6502, value: number): void {
 	cpu.a = cpu.a ^ value;
 	setNZ(cpu, cpu.a);
 }
 
-function lda(cpu: M6502, value: number): void {
+export function lda(cpu: M6502, value: number): void {
 	cpu.a = value;
 	setNZ(cpu, value);
 }
@@ -618,7 +621,7 @@ function unstableStore(cpu: M6502, addr: number, value: number): void {
 
 // --- control flow ---
 
-function branch(cpu: M6502, take: boolean): void {
+export function branch(cpu: M6502, take: boolean): void {
 	const rel = next(cpu);
 	if (!take) return;
 	const target = (cpu.pc + (rel < 0x80 ? rel : rel - 256)) & 0xffff;
@@ -628,7 +631,7 @@ function branch(cpu: M6502, take: boolean): void {
 	cpu.pc = target;
 }
 
-function brk(cpu: M6502): void {
+export function brk(cpu: M6502): void {
 	read(cpu, cpu.pc);
 	cpu.pc = (cpu.pc + 1) & 0xffff;
 	push(cpu, cpu.pc >>> 8);
@@ -647,6 +650,7 @@ function interrupt(cpu: M6502, vector: number): void {
 	push(cpu, cpu.pc & 0xff);
 	push(cpu, (cpu.p & ~B) | U);
 	cpu.p |= I;
+	if (cpu.flavor === "wdc65c02") cpu.p &= ~D;
 	const lo = read(cpu, vector);
 	const hi = read(cpu, (vector + 1) & 0xffff);
 	cpu.pc = (hi << 8) | lo;

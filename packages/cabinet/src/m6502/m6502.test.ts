@@ -90,16 +90,21 @@ type Harte = {
 	cycles: [number, number, string][];
 };
 
-const CORPUS = process.env.M6502_TESTS;
+/** SingleStepTests/65x02: `M6502_TESTS` is its `6502/v1`, `W65C02_TESTS` its `wdc65c02/v1`, whole or with fewer cases a file. */
+const CORPORA = [
+	{ flavor: "nmos", path: process.env.M6502_TESTS, opcodes: 256 },
+	// It has no files for WAI and STP.
+	{ flavor: "wdc65c02", path: process.env.W65C02_TESTS, opcodes: 254 },
+] as const;
 
-test("m6502: every NMOS opcode matches SingleStepTests, bus cycles included", { skip: !CORPUS, timeout: 600_000 }, () => {
+for (const { flavor, path: CORPUS, opcodes } of CORPORA) test(`m6502: every ${flavor} opcode matches SingleStepTests, bus cycles included`, { skip: !CORPUS, timeout: 600_000 }, () => {
 	if (!CORPUS || !existsSync(CORPUS)) {
 		return;
 	}
 	const files = readdirSync(CORPUS).filter((name) => name.endsWith(".json")).sort();
-	assert.equal(files.length, 256, `${CORPUS} has ${files.length} opcode files`);
+	assert.equal(files.length, opcodes, `${CORPUS} has ${files.length} opcode files`);
 	const bus = new TraceBus();
-	const cpu = new M6502(bus);
+	const cpu = new M6502(bus, flavor);
 	let ran = 0;
 	for (const file of files) {
 		const cases = JSON.parse(readFileSync(`${CORPUS}/${file}`, "utf8")) as Harte[];
@@ -123,5 +128,56 @@ test("m6502: every NMOS opcode matches SingleStepTests, bus cycles included", { 
 			}
 		}
 	}
-	assert.equal(ran, 2_560_000);
+	assert.ok(ran >= opcodes);
+});
+
+/** A program at `$0400` on a 65C02, run for `steps` instructions. */
+function cmos(code: number[], steps: number, before: (cpu: M6502, bus: TraceBus) => void = () => {}): { cpu: M6502; bus: TraceBus } {
+	const bus = new TraceBus();
+	bus.mem.set(code, 0x400);
+	const cpu = new M6502(bus, "wdc65c02");
+	cpu.pc = 0x400;
+	cpu.s = 0xff;
+	before(cpu, bus);
+	for (let i = 0; i < steps; i++) cpu.step();
+	return { cpu, bus };
+}
+
+test("65C02: BRA, PHX and PLY, STZ, TSB and TRB, INC A, and LDA (zp)", () => {
+	// LDX #$5A, PHX, PLY, BRA +1, (skipped BRK), INC A, TSB $10, TRB $11, STZ $12, LDA ($20)
+	const { cpu, bus } = cmos([0xa2, 0x5a, 0xda, 0x7a, 0x80, 0x01, 0x00, 0x1a, 0x04, 0x10, 0x14, 0x11, 0x64, 0x12, 0xb2, 0x20], 9, (c, b) => {
+		c.a = 0x0f;
+		b.mem.set([0x01, 0xff, 0x77], 0x10);
+		b.mem.set([0x34, 0x12], 0x20);
+		b.mem[0x1234] = 0xc3;
+	});
+	assert.equal(cpu.y, 0x5a);
+	assert.deepEqual([...bus.mem.subarray(0x10, 0x13)], [0x11, 0xef, 0x00]);
+	assert.equal(cpu.a, 0xc3);
+	assert.equal(cpu.pc, 0x410);
+});
+
+test("65C02: JMP ($02FF) takes its high byte from the next page, and decimal ADC sets Z", () => {
+	const jump = cmos([0x6c, 0xff, 0x02], 1, (_c, b) => {
+		b.mem.set([0x00, 0x06], 0x2ff);
+		b.mem[0x200] = 0x99;
+	});
+	assert.equal(jump.cpu.pc, 0x600);
+	assert.equal(jump.cpu.cycles, 6);
+	const add = cmos([0x69, 0x01], 1, (c) => {
+		c.a = 0x99;
+		c.p = 0x08;
+	});
+	assert.equal(add.cpu.a, 0);
+	assert.equal(add.cpu.p & 0x03, 0x03);
+	assert.equal(add.cpu.cycles, 3);
+});
+
+test("65C02: WAI waits for an interrupt line", () => {
+	const { cpu } = cmos([0xcb, 0xea], 3);
+	assert.equal(cpu.pc, 0x400);
+	cpu.p |= 0x04;
+	cpu.irq = true;
+	cpu.step();
+	assert.equal(cpu.pc, 0x401);
 });
