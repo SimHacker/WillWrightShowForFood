@@ -2122,7 +2122,7 @@
 	async function speechReady() {
 		if (!globalThis.speechSynthesis) return null;
 		if (!speech) {
-			const { SpeechSystem } = await import('./speech.js');
+			const { SpeechSystem } = await import('@hyperties/ui/speech.js');
 			speech = new SpeechSystem();
 			await speech.ready;
 		}

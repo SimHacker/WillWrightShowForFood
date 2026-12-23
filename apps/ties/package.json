@@ -23,6 +23,7 @@
     "@mediapipe/tasks-vision": "1.1.0",
     "@micropolis/city": "link:../../../MicropolisCore/packages/city",
     "@hyperties/commands": "link:../../../MicropolisCore/packages/commands",
+    "@hyperties/ui": "link:../../../MicropolisCore/packages/ui",
     "@hyperties/pie": "link:../../../MicropolisCore/packages/pie",
     "@wwsff/cabinet": "workspace:*",
     "@wwsff/catalog": "workspace:*",

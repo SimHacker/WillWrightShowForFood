@@ -208,7 +208,7 @@ export class TtyVoice {
 		if (globalThis.navigator?.userActivation && !navigator.userActivation.hasBeenActive) return this.#later(text);
 		const cuts = this.#cuts;
 		if (!this.#speech) {
-			const { SpeechSystem } = await import('./speech.js');
+			const { SpeechSystem } = await import('@hyperties/ui/speech.js');
 			this.#speech ??= new SpeechSystem();
 			await this.#speech.ready;
 		}

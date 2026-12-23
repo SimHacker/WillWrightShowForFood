@@ -24,6 +24,9 @@ importers:
       '@hyperties/pie':
         specifier: link:../../../MicropolisCore/packages/pie
         version: link:../../../MicropolisCore/packages/pie
+      '@hyperties/ui':
+        specifier: link:../../../MicropolisCore/packages/ui
+        version: link:../../../MicropolisCore/packages/ui
       '@mediapipe/tasks-vision':
         specifier: 1.1.0
         version: 1.1.0
