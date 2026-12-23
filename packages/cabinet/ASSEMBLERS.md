@@ -340,39 +340,31 @@ bumps the dictionary pointer by one first. With the headers as macros, the heade
 threading model, headers and metadata kept out of band, and documentation from the same source
 can each be changed and tried.
 
-#### Proposal: which syntax
+#### Built: `ca65.ts`, `recover65.ts`, `fig65.ts` (23 December 2026)
 
-Not decided. One 6502 parser with two dialects, over a core shared by every machine:
+**The syntax is `ca65`'s**, cc65's assembler: `.byte`, `.word`, `.macro`, `.proc`, `.scope`, `.if`,
+`.repeat`, `@local` and unnamed labels, ordinary operator precedence. A source for ours is a source
+for theirs, and the tests' expected bytes are what `ca65` and `ld65` make of the same text.
+[`src/asm/ca65.ts`](src/asm/ca65.ts) returns the same result as the PDP-7 assembler (words, symbols,
+listing lines), so the source maps and symbol tables above it are shared. Each emitted line also
+knows the macro calls it came through, and the result lists every place that holds an address.
 
-- **`ca65` syntax for new code.** Dot directives (`.byte`, `.word`, `.macro`, `.proc`, `.scope`,
-  `.struct`, `.if`), named segments, `@local` labels, and ordinary operator precedence. The dots are
-  MACRO-11's convention, so the PDP-7, the 6502 and the 340 can share one set of directives.
-- **Merlin as a dialect**, for the period's own sources and for what people paste in from microM8 and
-  Paleotronic's editor: `:local` and `]variable` labels, `MAC`/`<<<`, `DO`/`ELSE`/`FIN`, `LUP`,
-  `DFB`, `HEX`, `ASC`, and its strict left-to-right arithmetic. It parses to the same tree, so a
-  Merlin file can be printed back as `ca65`.
-- **ORCA/M later**, if there's a source that needs it.
+**Documentation is in comments** that start with `;;` and go with the next label, `.proc` or
+`.macro`. After a `;; ---` line they are YAML: what a routine takes, returns and spoils. `ca65` sees
+only comments.
 
-What the core has to gain first: macros, conditionals and relocations. It has none today.
+**The disassembler** ([`src/asm/recover65.ts`](src/asm/recover65.ts)) follows code from its entry
+points, labels what it uses, writes the rest as data, and assembles its own output to compare before
+it returns. Names, comments and data ranges a person adds go in a YAML facts file.
+[`src/asm/fig65.ts`](src/asm/fig65.ts) reads a fig-FORTH dictionary into the same kind of facts.
+Its first job was Don's Forth: [H19.SYSTEM as source](../../characters/don-hopkins/artifacts/Apple2Forth/source/README.md).
 
-What the old assemblers lack:
+The command is [`scripts/asm65.mjs`](scripts/asm65.mjs): `asm`, `dis`, `check`.
 
-- **Facts about a label, as data**: `.meta` with YAML after it, kept in the symbol table and read by the
-  debugger, the memory map, the guides and an LLM.
-- **Contracts, checked**: which registers a routine takes, returns and spoils; a cycle budget; a loop
-  that must not cross a page. The assembler checks what it can and the emulator checks the rest as
-  it runs.
-- **Macros in TypeScript** beside textual ones, given parsed arguments and symbols, not text.
-- **Tests in the source**: `.test` sets registers and memory, runs the routine on Korz, and says what
-  should come back.
-- **Conditions on the target**, `.if target.cpu = 65c02`, in place of a preprocessor's `#ifdef`. One
-  that's false is still parsed, so a typo in it is still found.
-- **Live patching**: assemble the routine that changed and put it into the running Apple. If it
-  grew, it goes to free memory with a `JMP` left at the old place. The machine keeps its state.
-
-The disassembler, a decompiler for threaded Forth images (the Apple ][ Forth's `H19.SYSTEM`
-first), the metacompiler, the debugger's views and the 6502 front end then get the source map,
-symbols and listings without each building its own.
+Next: a watcher that marks each address run, read or written while the machine runs, for a better
+split of code and data; documentation pages from the `;;` comments; header macros for the Forth.
+Later: Merlin as a second dialect, contracts checked against the YAML, tests in the source, and
+patching a running Apple.
 
 ## Next
 
@@ -390,8 +382,7 @@ symbols and listings without each building its own.
    under SIMH as well as ours.
 5. **Listings in the page**: the LIVE CODING panel shows the build's listing and can save or
    print it.
-6. **A 6502** machine description and front end, for symbols and source maps in a JavaScript 6502
-   emulator.
+6. **A 6502** front end: [built](#built-ca65ts-recover65ts-fig65ts-23-december-2026).
 7. **Macros, and two destinations at once**: a word-definition macro that lays a Forth word's
    header and code in bank 0 and its name in bank 1 from one line, with the link computed. It needs
    macros (after MACRO-9's `.DEFIN`), a name-packing operator for the kernel's SIXBIT, and 15-bit

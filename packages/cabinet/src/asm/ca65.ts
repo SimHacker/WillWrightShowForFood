@@ -86,7 +86,7 @@ function table(ops: readonly Op65[], undocumented: boolean): Map<string, Map<Mod
 	const out = new Map<string, Map<Mode65, number>>();
 	for (const pass of undocumented ? [false, true] : [false])
 		ops.forEach((o, code) => {
-			if (o.undocumented !== pass) return;
+			if ((o.undocumented || (o.mnemonic === "NOP" && code !== 0xea)) !== pass) return;
 			const modes = out.get(o.mnemonic) ?? new Map<Mode65, number>();
 			if (!modes.has(o.mode)) modes.set(o.mode, code);
 			out.set(o.mnemonic, modes);
@@ -427,7 +427,7 @@ class Assembler {
 			if (t.t === "dir") {
 				if (t.s === ".not") return un(binary(3), (n) => +!n);
 				if (t.s === ".bitnot") return un(primary(), (n) => ~n);
-				const f = [".lobyte", ".hibyte", ".defined", ".def", ".blank"].includes(t.s) && is("(");
+				const f = [".lobyte", ".hibyte", ".loword", ".defined", ".def", ".blank"].includes(t.s) && is("(");
 				if (!f) throw new Error(`${t.s} is not a value`);
 				let end = ++i;
 				for (let depth = 1; depth && end < toks.length; end++) depth += toks[end]!.t !== "op" ? 0 : toks[end]!.s === "(" ? 1 : toks[end]!.s === ")" ? -1 : 0;
@@ -435,6 +435,7 @@ class Assembler {
 				i = end;
 				if (t.s === ".blank") return num(+!inside.length);
 				if (t.s.startsWith(".def")) return num(+this.defined(inside));
+				if (t.s === ".loword") return un(this.expr(inside), (n) => n & 0xffff);
 				return t.s === ".lobyte" ? un(this.expr(inside), (n) => n & 0xff, "lo") : un(this.expr(inside), (n) => (n >> 8) & 0xff, "hi");
 			}
 			if (t.t === "op") {
@@ -490,12 +491,12 @@ class Assembler {
 	}
 
 	private byte(v: Value): number {
-		if (this.pass === 2 && (v.v < -128 || v.v > 255)) throw new Error(`${v.v} doesn't fit in a byte`);
+		if (this.pass === 2 && (v.v < 0 || v.v > 255)) throw new Error(`${v.v} doesn't fit in a byte: use .lobyte()`);
 		return v.v & 0xff;
 	}
 
 	private word(v: Value): [number, number] {
-		if (this.pass === 2 && (v.v < -32768 || v.v > 0xffff)) throw new Error(`${v.v} doesn't fit in 16 bits`);
+		if (this.pass === 2 && (v.v < 0 || v.v > 0xffff)) throw new Error(`${v.v} doesn't fit in 16 bits: use .loword()`);
 		return [v.v & 0xff, (v.v >> 8) & 0xff];
 	}
 
@@ -532,7 +533,8 @@ class Assembler {
 			force = f.s.toLowerCase() === "a" ? 2 : 1;
 			parts = [parts[0]!.slice(2), ...parts.slice(1)];
 		}
-		const wrapped = parts[0]![0]?.t === "op" && parts[0]![0]!.s === "(" && this.closes(parts[0]!);
+		const wrapped = parts[0]![0]?.t === "op" && parts[0]![0]!.s === "(";
+		if (wrapped && !this.closes(parts[0]!)) throw new Error("a ( at the start means indirect: put something before it, like 0+(");
 		let zp: Mode65 | "" = "";
 		let abs: Mode65 | "" = "";
 		let at = parts[0]!;
@@ -648,7 +650,7 @@ class Assembler {
 			case ".exitmacro": case ".exitmac":
 				throw new Stop();
 			case ".setcpu": {
-				const cpu = toks[0]?.s.toUpperCase().replace("65SC02", "65C02") as keyof typeof TABLES;
+				const cpu = toks[0]?.s.toUpperCase().replace(/^(65SC02|W65C02)$/, "65C02") as keyof typeof TABLES;
 				if (!TABLES[cpu]) throw new Error(`no ${toks[0]?.s} here`);
 				this.cpu = cpu;
 				return;

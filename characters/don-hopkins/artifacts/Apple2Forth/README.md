@@ -13,6 +13,7 @@ the system does, and what is left to bring it back running in the cabinet's brow
 | File | What it is |
 |------|-----------|
 | [`forth.dsk`](forth.dsk) | 140K ProDOS volume `/H19` in ProDOS block order (a `.po` image). Boots. |
+| [`source/`](source/README.md) | `H19.SYSTEM` as assembler source, which builds the same bytes. |
 | [`f.dsk`](f.dsk) | The same volume in DOS 3.3 sector order; identical to `forth.dsk` once reordered. |
 | [`forth.disk.hex.Z`](forth.disk.hex.Z) | A compressed hex dump, in Apple Monitor format, of the same 140K volume: decoded, it is byte-identical to `forth.dsk`. |
 | [`junk.dsk`](junk.dsk) | DOS 3.3 disk with one two-sector `HELLO`. |

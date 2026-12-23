@@ -1,0 +1,20 @@
+# What we know about H19.SYSTEM that its bytes don't say. asm65.mjs dis reads this and writes h19.s.
+title: |-
+  H19.SYSTEM: Don Hopkins' ProDOS Forth with its H19 terminal, 1986-1989, from its bytes.
+  Made by packages/cabinet/scripts/asm65.mjs from h19.yml. Change the facts there and make it again
+  until the first edit to the code; from then on this file is the source.
+entries: [0x0800, 0x084C]
+labels:
+  IP: 0x0B
+  W: 0x0E
+  COLD_ENTRY: 0x0800
+  relocate: 0x084C
+  DOCOL: 0x0E37
+  DOCON: 0x0E74
+  DOVAR: 0x0E92
+  DOUSER: 0x0EAB
+comments:
+  0x0800: The file loads at $2000 and starts here, wherever it is.
+  0x084C: |-
+    Find out where we are running, and if it isn't $0800, copy the pages from $2000 down.
+    The rest, from $4000, is already in place. The serial ring is $2800-$3FFF, between the two.
