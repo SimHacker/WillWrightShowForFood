@@ -141,12 +141,15 @@ Don kept his last session on the VAX that way, and meant to save it. It is not o
   same disk with some bytes damaged. `junk.dsk` and `Untitled.vii` have no terminal traffic that
   we could find.
 
-What is left is about 200 characters of H19 output in each copy, at `$01FF`: a shell window in Emacs
-on `brillig.umd.edu`, 6 February, 2:08 in the morning.
+What is left in low memory is the moment of the attempt. The input buffer at `$0200` has `1e edit`
+(block 30 in hex, the block with the `plop`s) and a `flush`, and the first line of the Apple's
+40-column screen at `$0400` reads `plop plop plop plop plop plop 2drop`. Between them are about 200
+characters of H19 output: a shell window in Emacs on `brillig.umd.edu` at 2:08 in the morning,
+showing logins from the evening of 6 February, so probably the 7th. The year isn't there.
 
 `H19.SYSTEM` does hold the terminal's last screen, 24 lines of 80 at `$2000`-`$277F`: RMAIL on
-brillig, a message of 4 January 1989, with `[Forth]` and `save-system` typed over it. That is the
-moment the image was saved.
+brillig at 5:19 pm, a message of 4 January 1989, with `[Forth]` and `save-system` typed over it. That
+is the moment the image was saved, that day or later.
 
 ## TODO
 
