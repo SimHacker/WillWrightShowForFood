@@ -3,7 +3,8 @@
 #
 # disks: the app's floppies by a short id, each with a label that says what it is for.
 #   `file` is a DISKS.yml path.
-# starts: what goes in drive 1 and drive 2 to begin; the first is the default.
+# starts: what goes in drive 1 and drive 2 to begin; the first is the default. `machine: apple2e`
+#   on a start makes the Apple an Enhanced //e first; without it, the Apple stays as it is.
 # actions: the moves a player makes mid-program, offered as buttons. `insert` puts disks in
 #   drives, then `keys` are typed. `prompt` is the screen text that asks for the move, copied
 #   from the screen; a screen angel watching for it takes the same action the button does.
@@ -292,7 +293,7 @@ apps:
     title: "Apple ][ ProDOS 8"
     shot: { from: screen, steps: [{ run: 15 }] }
     path: systems/prodos-8
-    description: "Apple's ProDOS User's Disk (1.1.1, 1983), which boots on a ][+, and ProDOS 8 2.0.3 with BASIC.SYSTEM, which needs an enhanced //e: pick microM8 for it."
+    description: "Apple's ProDOS User's Disk (1.1.1, 1983), which boots on a ][+, and ProDOS 8 2.0.3 with BASIC.SYSTEM, which needs an Enhanced //e and starts one."
     picture: /pictures/shots/apple2-prodos.png?860c54d7
     tags: { publisher: apple, system: prodos }
     disks:
@@ -300,4 +301,4 @@ apps:
       system: { file: prodos/prodos-8-2.0.3.dsk, label: "ProDOS 8 2.0.3 (enhanced //e)" }
     starts:
       - { label: "Boot ProDOS 1.1.1", drives: [users] }
-      - { label: "Boot ProDOS 8 2.0.3", drives: [system] }
+      - { label: "Boot ProDOS 8 2.0.3 on a //e", drives: [system], machine: apple2e }

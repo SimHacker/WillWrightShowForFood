@@ -19,7 +19,7 @@
 	// Under the screen: a row of the commands used most, as icons whose tooltips say what they
 	// do, with the speed on the right; then the outline (ApplePanels), whose Disks node holds
 	// the drives' controls from here.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { showAll } from '@wwsff/catalog';
 	import { FRAME_HEIGHT, FRAME_WIDTH, VIDEX_HEIGHT, VIDEX_WIDTH } from '@wwsff/cabinet/microm8';
 	import { ENGINES, apple } from './apple.svelte.js';
@@ -40,7 +40,7 @@
 	/**
 	 * angel, play, playTitle and appDisks go to the outline under the screen (ApplePanels): the
 	 * screen angel first, then the app's own controls and its disks.
-	 * @type {{ disks?: Disk[], boot?: string, relaunch?: (disk: Disk) => string, begin?: () => unknown, beginLabel?: string, defaultCpu?: string, angel?: import('svelte').Snippet, play?: import('svelte').Snippet, playTitle?: string, appDisks?: import('svelte').Snippet, ownLabel?: string }}
+	 * @type {{ disks?: Disk[], boot?: string, firstDisks?: Record<string, string>, relaunch?: (disk: Disk) => string, begin?: () => unknown, beginLabel?: string, defaultCpu?: string, angel?: import('svelte').Snippet, play?: import('svelte').Snippet, playTitle?: string, appDisks?: import('svelte').Snippet, ownLabel?: string }}
 	 */
 	// Slowest first. 100 is MAX: as fast as this computer goes, a picture each game second.
 	// microM8's Go core starts at 1x; the slower notches are the Korz Apple's.
@@ -138,7 +138,8 @@
 		play = undefined,
 		playTitle = undefined,
 		appDisks = undefined,
-		ownLabel = 'Machine Room'
+		ownLabel = 'Machine Room',
+		firstDisks = {}
 	} = $props();
 
 	/** ?all: the menu lists the disks of apps that are not enabled yet. A ?disk= link boots any of them. */
@@ -263,6 +264,22 @@
 		// the Apple is off: wait for the click, so the module only loads when wanted.
 		if (asked === name || relaunched === name || apple.phase !== 'idle') load(disk, { reboot: true });
 		else pending = disk;
+	});
+
+	// The disk a machine starts with, by machine id, when its drives are empty and the address
+	// names no disk: on the first click while the Apple is off, or at once when a running one
+	// becomes that machine.
+	$effect(() => {
+		const first = apple.id === 'microm8' ? undefined : firstDisks[apple.machine];
+		untrack(() => {
+			if (boot || begin || new URLSearchParams(location.search).get('disk')) return;
+			if (pending && Object.values(firstDisks).includes(pending.name)) pending = undefined;
+			const disk = first ? diskNamed(first) : undefined;
+			if (!disk || apple.drives.some(Boolean)) return;
+			if (apple.phase === 'idle') return void (pending = disk);
+			drive = 0;
+			load(disk, { reboot: true });
+		});
 	});
 
 	/** @param {File | undefined | null} file */

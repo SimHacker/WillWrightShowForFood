@@ -103,6 +103,7 @@
 			if (seed) apple.seedPanel(seed);
 			apple.followPrompts = !seed;
 			const entries = files.map((name, d) => ({ name, bytes: images[d], drive: d, protect: locked(s.drives[d]), profile }));
+			if (s.machine && apple.id !== 'microm8') apple.chooseMachine(s.machine);
 			await apple.boot(entries);
 			if (app.speed) apple.speed(app.speed);
 		});

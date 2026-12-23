@@ -14,7 +14,7 @@ the Open and Closed Apple keys (left and right Option on the page). It extends t
 same cards plug in, except the Videx: slot 3's page is the //e's own 80-column firmware.
 
 On the page, choose it from the Apple menu beside the emulator, or add `?machine=e` to the address.
-With no disk it waits for one, as a real one does; Reset gives the BASIC prompt. Reset with Closed
+The Apple II page boots it from ProDOS 2.0.3 when its drives are empty. Reset with Closed
 Apple held runs the ROM's self test.
 
 - **The CPU**: [cmos65.ts](../../m6502/cmos65.ts) holds what the 65C02 does differently. It matches

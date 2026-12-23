@@ -26,6 +26,8 @@ export interface AppStart {
 	use?: Record<string, string>;
 	/** An action the screen angel makes by itself wherever its state offers it: a menu disk's game. */
 	pick?: string;
+	/** The Apple this start needs; without it, the Apple stays as it is. */
+	machine?: "apple2plus" | "apple2e";
 }
 
 export interface AppAction {
@@ -105,6 +107,7 @@ export function appEntries(catalog: { apps?: AppleApp[] }, disks: { disks?: { fi
 				need(from, `start ${s.label}`);
 				need(to, `start ${s.label}`);
 			}
+			if (s.machine && !["apple2plus", "apple2e"].includes(s.machine)) problems.push(`${app.id}: start ${s.label} names no Apple ${s.machine}`);
 			if (s.pick && !app.actions?.some((a) => a.label === s.pick)) problems.push(`${app.id}: start ${s.label} picks no action ${s.pick}`);
 		}
 		for (const a of app.actions ?? []) {
