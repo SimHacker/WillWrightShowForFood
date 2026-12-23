@@ -798,7 +798,7 @@ copied here. There are two ways in, and an entry says which (`runs.machine`).
   keys and settings apart from the page's, it always runs the program's latest deploy, and its
   site keeps its own settings. Every answer is copied across, and the page can read only what
   the program chooses to send.
-- **Mounted** [next for Micropolis]: the page loads the same deployed code from the program's
+- **Mounted** [built for Micropolis]: the page loads the same deployed code from the program's
   site (GitHub Pages sends `Access-Control-Allow-Origin: *`) and mounts it into a box on the
   page: `import('https://micropolisweb.com/embed/micropolis.js')`, then `mount(box)`, which
   returns the port itself. One source and one deploy serve both. The page then shares memory
@@ -808,7 +808,7 @@ copied here. There are two ways in, and an entry says which (`runs.machine`).
   page: styles must be scoped, window key listeners must yield to the page's, two Svelte
   runtimes run side by side, and the program's settings live under hyperties.org.
 
-Micropolis gets both, as two entries, so the trade-offs can be seen and measured: load time,
+Micropolis has both, as two entries (`applications/micropolis` and `applications/micropolis-mounted`, one adapter, `MicropolisMachine.svelte`), so the trade-offs can be seen and measured: load time,
 memory, input latency, snapshot time. Other programs suited to framing with a message bridge:
 Snap!, SqueakJS, Craig Latta's Caffeine, and Unity WebGL builds, which already talk to their
 page through `SendMessage` and `.jslib` plugins.

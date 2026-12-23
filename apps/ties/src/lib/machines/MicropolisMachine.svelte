@@ -1,9 +1,14 @@
 <script>
-	// The machine for the catalog's Micropolis: micropolisweb.com in a frame, with the Machine Room's
-	// shelf of snapshots bound to the game's own. The game is on another site, so this page talks to
-	// it by message: micropolisPort.ts in MicropolisCore answers take, put, ticks, restart, step and
-	// dispatch from hyperties.org and localhost, and says when it is ready.
-	import { onMount, setContext } from 'svelte';
+	// The machine for the catalog's Micropolis, two ways, the same game from the same deploy:
+	// - framed (runs.machine micropolis): micropolisweb.com in an iframe, reached by message:
+	//   micropolisPort.ts in MicropolisCore answers take, put, ticks, restart, step and dispatch from
+	//   hyperties.org and localhost, and says when it is ready;
+	// - mounted (runs.machine micropolis-mounted): the site's /embed/micropolis.js loaded into this
+	//   page and mounted in a box (MicropolisCore src/embed.ts), its port called directly, sharing
+	//   this page's memory with the engine.
+	// Either way the Machine Room's shelf of snapshots is bound to the game's own, and the game
+	// answers titan://micropolis/. CARTRIDGES.md §7b compares the two.
+	import { onMount, setContext, untrack } from 'svelte';
 	import AboutPanel from '$lib/AboutPanel.svelte';
 	import GuideDoc from '$lib/GuideDoc.svelte';
 	import { guidePage } from '$lib/repo-docs.js';
@@ -23,6 +28,11 @@
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { reply, serveTitan } from '$lib/titan-hosts.js';
 
+	/** @type {{ entry?: { runs?: { machine?: string } } }} */
+	let { entry } = $props();
+	/** Fixed for the page: going to another machine starts a new one. */
+	const mounted = untrack(() => entry?.runs?.machine) === 'micropolis-mounted';
+
 	/** Where the game is: micropolisweb.com, or another copy given as ?micropolis=URL (a local build). */
 	const GAME = (() => {
 		if (typeof location === 'undefined') return 'https://micropolisweb.com/';
@@ -37,6 +47,10 @@
 
 	/** @type {HTMLIFrameElement | null} */
 	let frame = $state(null);
+	/** Mounted: the box the game is in, and its port. @type {HTMLDivElement | null} */
+	let box = $state(null);
+	/** @type {any} */
+	let port = null;
 	let ready = $state(false);
 	let trouble = $state('');
 	let calls = 0;
@@ -45,6 +59,7 @@
 
 	/** Ask the game for something, and wait for its answer. @param {string} method @param {unknown[]} args */
 	function call(method, ...args) {
+		if (mounted) return callPort(method, args);
 		const win = frame?.contentWindow;
 		if (!win) return Promise.reject(new Error('Micropolis is not loaded yet.'));
 		const id = ++calls;
@@ -57,7 +72,37 @@
 		});
 	}
 
+	/** Mounted: the same calls, on the port itself. @param {string} method @param {unknown[]} args */
+	async function callPort(method, args) {
+		if (!port) throw new Error('Micropolis is not loaded yet.');
+		if (method === 'dispatch') return port.commands.dispatch(String(args[0]), { source: 'panel', .../** @type {object} */ (args[1] ?? {}) });
+		if (typeof port[method] !== 'function') throw new Error(`no such call: ${method}`);
+		return port[method](...args);
+	}
+
+	// Mounted: load the game's module from its site and mount it in the box.
 	onMount(() => {
+		if (!mounted || !box) return;
+		/** @type {{ unmount(): void } | null} */
+		let game = null;
+		let gone = false;
+		import(/* @vite-ignore */ new URL('embed/micropolis.js', GAME).href)
+			.then((/** @type {any} */ m) => m.mount(box))
+			.then((/** @type {any} */ g) => {
+				if (gone) return g.unmount();
+				game = g;
+				port = g.port;
+				ready = true;
+			})
+			.catch((/** @type {Error} */ e) => (trouble = `Micropolis did not load: ${e.message}`));
+		return () => {
+			gone = true;
+			game?.unmount();
+		};
+	});
+
+	onMount(() => {
+		if (mounted) return;
 		/** @param {MessageEvent} e */
 		const heard = (e) => {
 			if (e.origin !== ORIGIN || e.source !== frame?.contentWindow) return;
@@ -198,7 +243,11 @@
 	{#if trouble}<span class="trouble">{trouble}</span>{/if}
 </p>
 <div class="game">
-	<iframe bind:this={frame} src={GAME} title="Micropolis" allow="autoplay; fullscreen; pointer-lock" onload={loaded}></iframe>
+	{#if mounted}
+		<div class="box" bind:this={box}></div>
+	{:else}
+		<iframe bind:this={frame} src={GAME} title="Micropolis" allow="autoplay; fullscreen; pointer-lock" onload={loaded}></iframe>
+	{/if}
 </div>
 <MachineToolbar {bar} label="Micropolis's toolbar">
 	{#snippet lead()}<PlacesPie button={false} handle {shelf} />{/snippet}
@@ -224,6 +273,12 @@
 	.game {
 		height: max(30rem, 80dvh);
 		background: #000;
+	}
+	.box {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
 	}
 	iframe {
 		display: block;

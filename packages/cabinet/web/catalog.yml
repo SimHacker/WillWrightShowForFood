@@ -17,3 +17,10 @@ entries:
     picture: /pictures/shots/micropolis.jpg
     tags: { by: [will-wright, don-hopkins], year: 2026 }
     runs: { machine: micropolis }
+  - id: micropolis-mounted
+    title: Micropolis, Don Hopkins' Web Edition, mounted
+    path: applications/micropolis-mounted
+    description: "The same game, from the same deploy, run inside this page instead of a frame: micropolisweb.com's own code, loaded and mounted, sharing memory with the Machine Room. The way in for live views of the engine's maps and structures. Compare it with the framed one."
+    picture: /pictures/shots/micropolis.jpg
+    tags: { by: [will-wright, don-hopkins], year: 2026 }
+    runs: { machine: micropolis-mounted }
