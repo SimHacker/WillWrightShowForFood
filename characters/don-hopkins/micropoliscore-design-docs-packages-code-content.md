@@ -34,7 +34,7 @@ Soul City / MOOLLM federation vision. Live: [micropolisweb.com](https://micropol
 
 | Doc | Why read it |
 |-----|-------------|
-| [render-core-package.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/render-core-package.md) | `@micropolis/render-core` HolodeckStage |
+| [render-core-package.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/render-core-package.md) | `@hyperties/render-core` HolodeckStage |
 | [renderer-plugin-roadmap.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/renderer-plugin-roadmap.md) | Canvas / WebGL / WebGPU plugins |
 | [map-compositing-and-measurement.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/map-compositing-and-measurement.md) | Overlay planes, measure protocol, vote preview |
 | [wasm-bridge-and-testing-trajectory.md](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/wasm-bridge-and-testing-trajectory.md) | Embind, Vitest, reactive bridge |

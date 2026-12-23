@@ -185,7 +185,7 @@ simcity_lineage:
     web_stack:
       - WASM C++ engine + TypeScript/SvelteKit shell (HTML/CSS/DOM)
       - SVG / HTML Canvas 2D -- Porter/Duff stencil-paint; software path and DOM chrome
-      - WebGPU / WebGL holodeck -- GPU compositor nested with the 2D stack (@micropolis/render-core, tile-renderer plugins; WebGPU preferred)
+      - WebGPU / WebGL holodeck -- GPU compositor nested with the 2D stack (@hyperties/render-core, tile-renderer plugins; WebGPU preferred)
       - Live debugging and Repo Show integration
       - Multiplayer/federation experiments with moollm
     native_ui_forward: |

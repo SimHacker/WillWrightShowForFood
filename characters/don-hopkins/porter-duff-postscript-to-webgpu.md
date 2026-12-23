@@ -10,6 +10,6 @@ PostScript tiles (HyperLook/DUX — HyperCard-inspired integrated sim + UI + gra
 ```
 
 **Cairo** = same model as PostScript, better library. **SVG and Canvas** = web evolution. **WebGPU** =
-throughput for city tiles, agents, pie menus (`@micropolis/render-core` HolodeckStage).
+throughput for city tiles, agents, pie menus (`@hyperties/render-core` HolodeckStage).
 
 → [`career/lineage.yml`](career/lineage.yml) (`imaging_model_lineage`) · MicropolisCore [`platform-lineage-index.md`](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/platform-lineage-index.md)
