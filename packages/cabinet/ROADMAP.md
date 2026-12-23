@@ -936,6 +936,11 @@ a TypeScript engine, then a Korz interpreter, table and compiler. Open SimCity u
 asked of software, for instrumentation, modules and extension. Hook up Chaim Gingold's live
 diagrams, and design many more.
 
+**GOAL** (Don, 2026-12-23): reverse engineer the Micropolis simulator into Korz and let kids add
+slots and guards themselves: their own rules beside the original ones, the more specific guard
+winning, either switched off to compare (MicropolisCore
+`documentation/designs/micropolis-machine-room/IDEAS.md`, under Alan Kay).
+
 Nothing here is built yet. The plan treats the simulator as a processor. Its instruction set
 is the simulation's phases, and its memory is the city: the tile map, the overlay maps, the
 census, the budget and the random number state. The rungs follow [KORZ-CPU.md](KORZ-CPU.md#the-rungs).
