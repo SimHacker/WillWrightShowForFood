@@ -100,6 +100,19 @@ A Snap! project is saved in the Machine Room's snapshots like any machine's stat
 (`getProjectXML`, `loadProjectXML`), so a cartridge can ship a city, a Snap! script that plays
 with it, and the pictures of both (CARTRIDGES.md, `shot:`).
 
+**The Snap! Cloud bridge [built, opt-in].** For people who want their own cloud projects here,
+hyperties.org carries the connection (`/api/snapcloud/`, `lib/server/snapcloud.js`), with the
+person's informed consent (`lib/snap/SnapCloud.svelte`): the panel says plainly that their Snap!
+name, password and projects pass through hyperties.org's server, that the bridge keeps none of
+it but they cannot check that, that it is not Berkeley's or endorsed by them, what they get, and
+how to stay out of it. It is off until they tick that they understand and trust it, and it
+serves only people signed in to hyperties.org. It forwards Snap!'s cloud API (`api/v1/...`)
+and nothing else, passes Snap!'s cookies renamed and kept to its own path, and never sends
+hyperties.org's session upstream. Every visit first checks whether snap.berkeley.edu answers
+hyperties.org directly; the day it does, Snap! goes to it directly and the bridge is not used,
+with nothing to change here. Demos work without any of it: `static/snap-demos/` (City watcher
+reads `titan://micropolis/0/population` every second), opened from the Demos panel.
+
 **Not in Snap!'s cloud, but pointing to it.** A Snap! served from hyperties.org cannot log in to or
 save to snap.berkeley.edu: the cloud answers the browser's preflight but sends no
 `Access-Control-Allow-Origin` for another site (checked 23 December 2026). So the snapshot holds

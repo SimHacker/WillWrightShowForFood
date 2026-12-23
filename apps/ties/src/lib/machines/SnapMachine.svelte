@@ -25,6 +25,7 @@
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { fetchTitan, titanHosts } from '$lib/titan-hosts.js';
 	import { installTitan } from '$lib/snap/titan-xhr.js';
+	import SnapCloud from '$lib/snap/SnapCloud.svelte';
 	import { MICROPOLIS_SITE, mountMicropolis, portCall, serveMicropolis } from '$lib/micropolis/host.js';
 
 	/** @type {{ entry?: { runs?: { machine?: string, with?: string[] } } }} */
@@ -61,6 +62,24 @@
 	let trouble = $state('');
 	/** Snap! beside the city, or one of them the whole width. @type {'both' | 'snap' | 'city'} */
 	let wide = $state('both');
+	/** How Snap! reaches its cloud: not at all, directly, or through the bridge (SnapCloud.svelte). @type {'off' | 'direct' | 'bridge'} */
+	let cloud = $state('off');
+	/**
+	 * Through the bridge, Snap! is given its own page with its cloud setting pointed at the bridge
+	 * (snap-cloud-domain, read by its cloud.js); otherwise it is loaded as it is.
+	 */
+	let program = $state('');
+	$effect(() => {
+		if (cloud !== 'bridge') {
+			program = '';
+			return;
+		}
+		const at = `${location.origin}/api/snapcloud`;
+		fetch('/snap/snap.html')
+			.then((r) => r.text())
+			.then((t) => (program = t.replace('<head>', `<head><base href="/snap/"><meta name="snap-cloud-domain" location="${at}">`)))
+			.catch((e) => (trouble = `Snap! did not load: ${e.message}`));
+	});
 
 	/** Snap! has loaded: point its web blocks at the room's network. */
 	function snapLoaded() {
@@ -90,6 +109,25 @@
 		};
 	});
 
+	/**
+	 * Demos that work without logging in to anything: Snap! projects served from this site
+	 * (static/snap-demos/), opened into Snap! by its own API (src/api.js, loadProjectXML).
+	 */
+	const DEMOS = [{ file: 'city-watcher.xml', title: 'City watcher', hint: 'Says how many people live in the city, every second: the url block reading titan://micropolis/0/population', needs: 'micropolis' }];
+	let demoSaid = $state('');
+	/** @param {string} file @param {boolean} run */
+	async function openDemo(file, run) {
+		const ide = /** @type {any} */ (frame?.contentWindow)?.world?.children?.[0];
+		if (!ide?.loadProjectXML) {
+			demoSaid = 'Snap! is still loading.';
+			return;
+		}
+		const xml = await fetch(`/snap-demos/${file}`).then((x) => x.text());
+		ide.loadProjectXML(xml);
+		demoSaid = '';
+		if (run) setTimeout(() => ide.pressStart?.(), 600);
+	}
+
 	/** The room's other machines, each in a tab of its own. */
 	const MACHINES = [
 		{ path: 'machines/apple-ii', title: 'Apple II', hint: 'DOS 3.3, ProDOS, Apple Pascal, and the disks that boot themselves' },
@@ -103,11 +141,13 @@
 	const shelf = new Shelf(`shelf:${id}`);
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
-	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-viewer`, `${id}-guide`, `${id}-machines`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-viewer`, `${id}-guide`, `${id}-demos`, `${id}-cloud`, `${id}-machines`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
 	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
 			{ id: `${id}-guide`, name: 'Snap! Guide', title: 'Guide: Snap! in the Machine Room', hint: "What Snap! is, and how its blocks reach the room's machines", group: 'program' },
+			{ id: `${id}-demos`, name: 'Demos', title: 'Demos', hint: 'Snap! projects that use the room, ready to open, no login', group: 'program', essential: true },
+			{ id: `${id}-cloud`, name: 'Snap! Cloud', title: 'Your Snap! Cloud projects', hint: 'Log in to the Snap! Cloud from here: what it takes, and your choice', group: 'program' },
 			{ id: `${id}-machines`, name: 'Other Machines', title: 'The other machines', hint: 'The Apple II, the SPARCstation, the PDP-7 and the PDP-10, each in a tab of its own', group: 'machine' },
 			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 			{ id: `${id}-pies`, title: 'Pie menus', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
@@ -121,7 +161,7 @@
 		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`])];
 		return () => off.forEach((f) => f());
 	});
-	const NODES = { [`${id}-viewer`]: viewerNode, [`${id}-guide`]: guideNode, [`${id}-machines`]: machinesNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	const NODES = { [`${id}-viewer`]: viewerNode, [`${id}-guide`]: guideNode, [`${id}-demos`]: demosNode, [`${id}-cloud`]: cloudNode, [`${id}-machines`]: machinesNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
 	pageArrangement(id, bar, shelf, outline);
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
 </script>
@@ -132,6 +172,26 @@
 {#snippet guideNode()}
 	<Outline id="{id}-guide" opened move={outline.move} href={guidePage('packages/cabinet/guides/snap.md')} title="Guide: Snap! in the Machine Room" hint="What Snap! is, and how its blocks reach the room's machines">
 		<GuideDoc at="packages/cabinet/guides/snap.md" />
+	</Outline>
+{/snippet}
+{#snippet demosNode()}
+	<Outline id="{id}-demos" opened move={outline.move} title="Demos" hint="Snap! projects that use the room, ready to open, no login">
+		<ul class="machines">
+			{#each DEMOS as d (d.file)}
+				<li>
+					<b>{d.title}</b> <span>{d.hint}</span>
+					<button type="button" onclick={() => openDemo(d.file, false)}>Open</button>
+					<button type="button" onclick={() => openDemo(d.file, true)}>Open and run</button>
+					{#if d.needs === 'micropolis' && !withCity}<span class="small">(needs Micropolis beside it: <a href="/machine/applications/snap-micropolis/">Snap! and Micropolis</a>)</span>{/if}
+				</li>
+			{/each}
+		</ul>
+		{#if demoSaid}<p class="note">{demoSaid}</p>{/if}
+	</Outline>
+{/snippet}
+{#snippet cloudNode()}
+	<Outline id="{id}-cloud" move={outline.move} title="Your Snap! Cloud projects" hint="Log in to the Snap! Cloud from here: what it takes, and your choice" summary={cloud === 'direct' ? 'direct' : cloud === 'bridge' ? 'through hyperties.org' : 'off'}>
+		<SnapCloud bind:mode={cloud} />
 	</Outline>
 {/snippet}
 {#snippet machinesNode()}
@@ -178,7 +238,13 @@
 	</div>
 {/if}
 <div class={['work', { both: withCity && wide === 'both' }]}>
-	<iframe class:hidden={withCity && wide === 'city'} bind:this={frame} src="/snap/snap.html" title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
+	{#key program}
+		{#if program}
+			<iframe class:hidden={withCity && wide === 'city'} bind:this={frame} srcdoc={program} title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
+		{:else}
+			<iframe class:hidden={withCity && wide === 'city'} bind:this={frame} src="/snap/snap.html" title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
+		{/if}
+	{/key}
 	{#if withCity}<div class="box" class:hidden={wide === 'snap'} bind:this={box}></div>{/if}
 </div>
 <MachineToolbar {bar} label="Snap!'s toolbar">
