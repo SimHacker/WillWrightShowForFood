@@ -1,6 +1,6 @@
 import type { Picture } from "../angel/png.js";
 import type { Point, Rect } from "../angel/picture.js";
-import type { Bindings } from "./stream.js";
+import type { Bindings } from "@micropolis/stream";
 
 /**
  * What a program needs of a machine, whichever it is: a clock, screens to look at, ports to

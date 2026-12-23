@@ -1,10 +1,11 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { ExpectBuffer, Expecter, globToRegExp } from "./expect.js";
-import { Patchbay, check, textEvents, translation } from "./dialects.js";
+import "./machine-dialects.js";
+import { Patchbay, check, textEvents, translation } from "@micropolis/stream";
 import type { MachineAdapter } from "./machine.js";
 import { ProgramPlayer, afterMark, expandProgram, parseProgram } from "./program.js";
-import { Recorder, StreamPlayer, merge, rename, retime, sinkOf, streamScript, type Arg, type Stream } from "./stream.js";
+import { Recorder, StreamPlayer, merge, rename, retime, sinkOf, streamScript, type Arg, type Stream } from "@micropolis/stream";
 import { SessionRecorder, isSession, replaySession, sessionOfStream, streamOfSession, type Session } from "../session.js";
 
 test("expect: the first pattern in order wins, and the buffer is used up through the match", () => {

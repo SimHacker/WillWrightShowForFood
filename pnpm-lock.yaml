@@ -98,6 +98,9 @@ importers:
       '@micropolis/city':
         specifier: link:../../../MicropolisCore/packages/city
         version: link:../../../MicropolisCore/packages/city
+      '@micropolis/stream':
+        specifier: link:../../../MicropolisCore/packages/stream
+        version: link:../../../MicropolisCore/packages/stream
       '@wwsff/bridge':
         specifier: workspace:*
         version: link:../bridge

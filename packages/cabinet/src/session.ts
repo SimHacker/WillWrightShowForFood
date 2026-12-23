@@ -1,5 +1,5 @@
 import type { DemoScript } from "./symelec-demo.js";
-import { sinkOf, streamScript, type Arg, type Bindings, type Stream, type StreamEvent } from "./stream/stream.js";
+import { sinkOf, streamScript, type Arg, type Bindings, type Stream, type StreamEvent } from "@micropolis/stream";
 
 /**
  * A recorded session: everything that reached the machine from outside,

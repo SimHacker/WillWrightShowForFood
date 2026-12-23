@@ -88,8 +88,8 @@ export default {
 				fileURLToPath(new URL('../../packages/cabinet', import.meta.url)),
 				fileURLToPath(new URL('../../packages/pixie', import.meta.url)),
 				fileURLToPath(new URL('../../packages/simcitynet', import.meta.url)),
-				// @micropolis/city, linked from MicropolisCore beside this repository
-				fileURLToPath(new URL('../../../MicropolisCore/packages/city', import.meta.url)),
+				// @micropolis/* (city, pie, stream, commands), linked from MicropolisCore beside this repository
+				fileURLToPath(new URL('../../../MicropolisCore/packages', import.meta.url)),
 				fileURLToPath(new URL('../../repo-shows', import.meta.url))
 			]
 		},

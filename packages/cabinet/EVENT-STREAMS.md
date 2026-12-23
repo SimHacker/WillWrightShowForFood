@@ -158,7 +158,7 @@ each at the machine's own count of time. Replay puts the snapshot back and does 
 any speed. A recording is that snapshot with one more file, `RECORDING.json`, a stream in the format
 above, so the snapshot shelf, the zip and its upload hold it unchanged.
 
-- [`Tape`](src/stream/tape.ts) sits in the machine's run loop. The loop asks `until(end)` how far it
+- [`Tape`](https://github.com/SimHacker/MicropolisCore/blob/main/packages/stream/src/tape.ts) (in MicropolisCore's `@micropolis/stream`) sits in the machine's run loop. The loop asks `until(end)` how far it
   may run before the next event and calls `poll()` when it gets there. Input is recorded where it
   reaches the device, after any pacing or queueing, so a replay needs neither. It is
   stamped when it began, since some take time themselves: a 6502's reset is 7 cycles.
@@ -312,13 +312,17 @@ The layout:
 - `src/stream/expect.ts`: `ExpectBuffer` (exact text, glob or regular expression, first
   pattern in order wins, consumed through the match, captures as `${0}`..`${9}`, `sync` for a
   transcript) and `Expecter`, which uses promises, for a page. Written.
-- `src/stream/stream.ts`: `Stream`, `StreamEvent`, `Sink`, `Bindings`; `Recorder` (level kinds
+- `@micropolis/stream` in MicropolisCore (`packages/stream`), shared with Micropolis, holds the
+  stream itself; the Machine Room imports it.
+- Its `stream.ts`: `Stream`, `StreamEvent`, `Sink`, `Bindings`; `Recorder` (level kinds
   coalesce at one tick), `StreamPlayer` (poll by ticks, `stop`, `resume`), `streamScript` (the
   PDP-7 demo runner's generator form), and the transforms `retime`, `shift`, `select`, `rename`,
   `merge` and `mapEvents`. Written.
-- `src/stream/dialects.ts`: the dialect registry (kinds, arity, levels, `text` expansion), the
-  built-in dialects from the table above, named translators, and a `Patchbay` that connects a
-  source of one dialect to a device of another.
+- Its `dialects.ts`: the dialect registry (kinds, arity, levels, `text` expansion), the page's
+  and the browser's dialects (`page-state`, `web-pointer`, `web-keys`), named translators, and a
+  `Patchbay` that connects a source of one dialect to a device of another; its `tape.ts`, `Tape`.
+- `src/stream/machine-dialects.ts`: the machines' dialects from the table above, and the
+  translators between them, registered with that registry.
 - `src/stream/machine.ts`: `MachineAdapter`: a clock (`now()` in ticks, `hz`, `wake(t)`),
   screens (`picture()`, `stamp()`, width), ports by name (`text()`, `send()`), paced `KeyDriver`
   and `PointerDriver`, devices as sinks, and `shot`, `save`, `say` and `log`.
