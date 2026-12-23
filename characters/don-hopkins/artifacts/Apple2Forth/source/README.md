@@ -21,3 +21,6 @@ are written as the words they are made of.
 names, which moves their code fields to the start of a page: `DEX,` at `$5000`, `EPTR` at `$6E00`
 and `#SCREEN` at `$7B00`. On a 6502, `JMP (addr)` fails when `addr` is the last byte of a page. No code
 field in the file is there.
+
+The kernel, which came from a macro assembler, does it another way: a zero byte before the header. It
+needed that once, at `$1DF9`. Without it `MOD`'s code field would be at `$1DFF`.

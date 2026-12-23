@@ -28,7 +28,7 @@ itself as it arrived. (Don, December 2026.)
 
 So the source of the terminal was once text files on that VAX. The core came from an Apple ][
 assembler, he no longer remembers which, with a macro to define a word that kept its code field
-from straddling a page.
+from straddling a page. One place shows it at work: the zero byte at `$1DF9`, before `MOD`.
 
 ## The disk
 

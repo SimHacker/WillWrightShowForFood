@@ -50,6 +50,7 @@ A blank goes after a name when the code field would fall on a page's last byte, 
 
 1. Options for the build: headers apart from bodies, headerless words (begun), a ROMable split, other
    threading.
-2. Move the kernel, and find the addresses still written as numbers in it.
+2. Move the kernel, and find the addresses still written as numbers in it. The `C[ 00 ]` before `MOD`
+   is the original assembler's page pad: take it out then, and the metacompiler pads where it's needed.
 3. The same description of a Forth (header, threading, assembler) for Mitch's PDP-7 Forth.
 4. In the page: `see` on the running Apple, and new definitions put into its memory.
