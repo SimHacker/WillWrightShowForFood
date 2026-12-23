@@ -64,7 +64,7 @@ if (cmd === "asm") {
 		return piece;
 	});
 	const given = flags.facts ? parse(readFileSync(flags.facts, "utf8")) : {};
-	const forth = flags.forth ? figFacts(pieces) : { entries: [], labels: new Map(), data: [] };
+	const forth = flags.forth ? figFacts(pieces, undefined, new Map(Object.entries(given.labels ?? {}).map(([n, a]) => [a, n]))) : { entries: [], labels: new Map(), data: [] };
 	const r = recover65(
 		pieces,
 		{

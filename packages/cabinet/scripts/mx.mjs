@@ -45,6 +45,8 @@
 //                                   any method, WebDAV's included; exit 1 for a status of 400 or more
 //   disk ls|cat|get|put|cp|rm|mv|mkdir|new|check IMAGE ...
 //                                   files on a disk image (src/tools/disk.ts); no machine needed
+//   forth decompile|see|words|build ...
+//                                   Don's 6502 Forth as source, and built from it (FORTH65.md)
 //   raw JSON                        one request as JSON, every reply printed
 //
 // Streams (port, truss, tap, watch) end with ^C, after --count N items, or after --for S seconds.

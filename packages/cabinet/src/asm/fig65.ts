@@ -78,7 +78,7 @@ const quoted = (s: number[]): string => {
 };
 const hex = (n: number, w = 4): string => `$${n.toString(16).toUpperCase().padStart(w, "0")}`;
 
-export function figFacts(pieces: readonly Piece65[], words = figWords(pieces)): Required<Pick<Facts65, "entries" | "labels" | "data">> & { words: FigWord[]; unread: { word: string; at: number }[] } {
+export function figFacts(pieces: readonly Piece65[], words = figWords(pieces), names: ReadonlyMap<number, string> = new Map()): Required<Pick<Facts65, "entries" | "labels" | "data">> & { words: FigWord[]; unread: { word: string; at: number }[] } {
 	const mem = new Int16Array(0x10002).fill(-1);
 	for (const p of pieces) p.bytes.forEach((b, i) => (mem[p.addr + i] = b));
 	const word = (a: number): number => mem[a]! | (mem[a + 1]! << 8);
@@ -128,7 +128,7 @@ export function figFacts(pieces: readonly Piece65[], words = figWords(pieces)): 
 				// A word whose header was wiped or never made, known by its code field.
 				const to = word(at);
 				if (mem[to]! >= 0 && (word(to) === to + 2 || word(to) === colon)) {
-					if (!labels.has(to)) labels.set(to, `w_noname_${hex(to).slice(1)}`);
+					if (!labels.has(to)) labels.set(to, names.get(to) ?? `w_noname_${hex(to).slice(1)}`);
 					put(2, `.word ${labels.get(to)}`);
 					continue;
 				}

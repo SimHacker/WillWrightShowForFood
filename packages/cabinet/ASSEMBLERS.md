@@ -359,6 +359,8 @@ it returns. Names, comments and data ranges a person adds go in a YAML facts fil
 [`src/asm/fig65.ts`](src/asm/fig65.ts) reads a fig-FORTH dictionary into the same kind of facts.
 Its first job was Don's Forth: [H19.SYSTEM as source](../../characters/don-hopkins/artifacts/Apple2Forth/source/README.md).
 
+The Forth itself, with its own assembler, now builds from Forth source: [FORTH65.md](FORTH65.md).
+
 The command is [`scripts/asm65.mjs`](scripts/asm65.mjs): `asm`, `dis`, `check`.
 
 Next: a watcher that marks each address run, read or written while the machine runs, for a better

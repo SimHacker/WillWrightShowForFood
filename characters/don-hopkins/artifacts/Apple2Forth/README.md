@@ -13,7 +13,7 @@ the system does, and what is left to bring it back running in the cabinet's brow
 | File | What it is |
 |------|-----------|
 | [`forth.dsk`](forth.dsk) | 140K ProDOS volume `/H19` in ProDOS block order (a `.po` image). Boots. |
-| [`source/`](source/README.md) | `H19.SYSTEM` as assembler source, which builds the same bytes. |
+| [`source/`](source/README.md) | `H19.SYSTEM` as Forth source and as 6502 assembler source. Each builds the same bytes. |
 | [`a2.f`](a2.f) | Two words, `run` and `cli`, that call Rich Skrenta's `a2` emulator from a Unix Forth through its C entry points (`_run` between `_set_term` and `_restore_term`, and `_cli`). The `a2` source has a matching `main-f.c` whose `main_f` drops the emulator's own run loop. |
 | [`upload/`](upload/README.md) | May 1990: Forth that dumped ProDOS blocks over the serial line to Unix. |
 

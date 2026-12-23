@@ -24,7 +24,7 @@ export type Facts65 = {
 	/** Bytes after a JSR to this address that are the callee's, not code. ProDOS's `$BF00` takes 3. */
 	inline?: Map<number, number>;
 };
-export type Recovered65 = { source: string; exact: boolean; problems: string[]; result: Asm65Result; code: number; data: number; total: number };
+export type Recovered65 = { source: string; exact: boolean; problems: string[]; result: Asm65Result; code: number; data: number; total: number; /** By address: 1 an instruction starts, 2 the rest of one, 3 data a fact described. */ kind: Uint8Array; labels: Map<number, string> };
 
 const STOPS = new Set(["JMP", "RTS", "RTI", "BRK", "BRA", "STP"]);
 
@@ -191,7 +191,7 @@ export function recover65(pieces: readonly Piece65[], facts: Facts65 = {}, opts:
 			const w = result.words[i]!;
 			if ((w[0] !== a || w[1] !== b) && problems.length < 10) problems.push(`$${hex4(a)} is $${hex2(b)}, and came back $${hex2(w[1])} at $${hex4(w[0])}`);
 		});
-	return { source, exact: !problems.length, problems, result, code, data: want.length - code, total: want.length };
+	return { source, exact: !problems.length, problems, result, code, data: want.length - code, total: want.length, kind, labels };
 }
 
 /** The bytes in the order the source gives them, which is how `ld65` writes a flat file. */

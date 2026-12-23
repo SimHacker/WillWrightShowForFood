@@ -488,6 +488,9 @@ Front ends, each a thin layer over `MachineLink`:
 
 ### `mx`, the machine x-ray CLI
 
+Its tools that need no running machine, and the plan for one list behind the CLI, MCP and the page:
+[TOOLS.md](TOOLS.md).
+
 Don, 15 December 2026: "the cli that will let us auth and [connect] into any running emulator in
 any web browser or node server and do anything we want like reading and writing from serial
 ports, sending keystrokes and mouse clicks, taking screen snapshots, snapshotting the running

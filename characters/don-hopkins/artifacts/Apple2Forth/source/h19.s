@@ -1,6 +1,4 @@
-; H19.SYSTEM: Don Hopkins' ProDOS Forth with its H19 terminal, 1986-1989, from its bytes.
-; Made by packages/cabinet/scripts/asm65.mjs from h19.yml. Change the facts there and make it again
-; until the first edit to the code; from then on this file is the source.
+; H19.SYSTEM: Don Hopkins' ProDOS Forth and H19 terminal, 1986-1989, recovered from its bytes
 
 IP           = $0B
 W            = $0E
@@ -3669,23 +3667,24 @@ L4166:
 	sta $00,x
 	jmp L089B
 
-L416E:
+mli_params:
 	.byte $04                      ; .
 L416F:
 	.byte $02                      ; .
 L4170:
 	.byte $00,$40,$0B,$54,$00,$20,$00,$00 ; .@.T. ..
-	.byte $00,$00,$00,$00,$00,$00,$00,$00 ; ........
-	.byte $41,$52,$41,$CD,$54,$41  ; ARAMTA
-w_noname_4186:
+	.byte $00,$00,$00,$00,$00,$00  ; ......
+mli_params_end:
+	.byte $00,$00,$41,$52,$41,$CD,$54,$41 ; ..ARAMTA
+PARAM:
 	.byte $37,$0E,$81,$08,$6E,$41,$D7,$0C ; 7...nAW.
 	.byte $50,$0C                  ; P.
 n_PARAM_store:
 	.byte $86,"PARAM",'!'|$80
-	.word $417E
+	.word mli_params_end
 w_PARAM_store:
 	.word DOCOL
-	.word w_noname_4186
+	.word PARAM
 	.word w_store
 	.word w_EXIT
 n_PARAMC_store:
@@ -3693,7 +3692,7 @@ n_PARAMC_store:
 	.word n_PARAM_store
 w_PARAMC_store:
 	.word DOCOL
-	.word w_noname_4186
+	.word PARAM
 	.word w_C_store
 	.word w_EXIT
 n_PARAM_at:
@@ -3701,7 +3700,7 @@ n_PARAM_at:
 	.word n_PARAMC_store
 w_PARAM_at:
 	.word DOCOL
-	.word w_noname_4186
+	.word PARAM
 	.word w_at
 	.word w_EXIT
 n_PARAMC_at:
@@ -3709,7 +3708,7 @@ n_PARAMC_at:
 	.word n_PARAM_at
 w_PARAMC_at:
 	.word DOCOL
-	.word w_noname_4186
+	.word PARAM
 	.word w_C_at
 	.word w_EXIT
 n_LEVEL:
@@ -3917,6 +3916,7 @@ w_GET_TIME:
 	.word $BF92
 	.word w_at
 	.word w_EXIT
+bit_masks:
 	.byte $80,$40,$20,$10,$08,$04,$02,$01 ; .@ .....
 n_ALLOC_PAGE:
 	.byte $8A,"ALLOC-PAG",'E'|$80
@@ -4092,7 +4092,7 @@ L44CB:
 	cmp #$2F
 	bne L44CB
 	iny
-	sty L4592
+	sty boot_prefix
 	ldx #$00
 L44DB:
 	lda $0281,y
@@ -4107,10 +4107,10 @@ L44ED:
 	lda $0281,y
 	sta L4593,y
 	iny
-	cpy L4592
+	cpy boot_prefix
 	bne L44ED
 	lda #$01
-	sta L416E
+	sta mli_params
 	lda #$92
 	sta L416F
 	lda #$45
@@ -4162,7 +4162,7 @@ n_BOOT_PREFIX:
 	.word n_BLOCK_FILE_NAME
 w_BOOT_PREFIX:
 	.word DOVAR
-L4592:
+boot_prefix:
 	.byte $00                      ; .
 L4593:
 	.res 32, $20
@@ -10176,22 +10176,50 @@ n_MDATA_MASK:
 	.word n_MBUFF_OUT
 w_MDATA_MASK:
 	.word DOVAR
+L75D0:
 	.byte $7F,$00                  ; ..
 n_INTERRUPT:
 	.byte $89,"INTERRUP",'T'|$80
 	.word n_MDATA_MASK
 w_INTERRUPT:
 	.word DOVAR
-	.byte $D8,$AD,$FF,$CF,$AD,$00,$C4,$AD ; X-.O-.D-
-	.byte $01,$CE,$29,$02,$D0,$09,$AD,$FF ; .N).P.-.
-	.byte $CF,$AD,$00,$C3,$A5,$45,$40,$AD ; O-.C%E@-
-	.byte $30,$C0,$AD,$AF,$75,$8D,$0D,$76 ; 0@-/u..v
-	.byte $AD,$B0,$75,$8D,$0E,$76,$AD,$00 ; -0u..v-.
-	.byte $CE,$2D,$D0,$75,$8D,$8E,$2E,$EE ; N-Pu...n
-	.byte $AF,$75,$D0,$0F,$EE,$B0,$75,$AD ; /uP.n0u-
-	.byte $B0,$75,$C9,$40,$D0,$05,$A9,$28 ; 0uI@P.)(
-	.byte $8D,$B0,$75,$AD,$FF,$CF,$AD,$00 ; .0u-.O-.
-	.byte $C3,$A5,$45,$40          ; C%E@
+L75E0:
+	cld
+	lda $CFFF
+	lda $C400
+	lda $CE01
+	and #$02
+	bne L75F7
+	lda $CFFF
+	lda $C300
+	lda $45
+	rti
+
+L75F7:
+	lda $C030
+	lda L75AF
+	sta L760D
+	lda L75B0
+	sta L760E
+	lda $CE00
+	and L75D0
+L760D = * + 1
+L760E = * + 2
+	sta $2E8E
+	inc L75AF
+	bne L7623
+	inc L75B0
+	lda L75B0
+	cmp #$40
+	bne L7623
+	lda #$28
+	sta L75B0
+L7623:
+	lda $CFFF
+	lda $C300
+	lda $45
+	rti
+
 n_MODE_CODE:
 	.byte $89,"MODE-COD",'E'|$80
 	.word n_INTERRUPT
@@ -11680,7 +11708,9 @@ L8229:
 L8235:
 	jmp L089B
 
-	.byte $4C,$5B,$82              ; L[.
+L8238:
+	jmp L825B
+
 L823B:
 	sta L7BD4
 	sec

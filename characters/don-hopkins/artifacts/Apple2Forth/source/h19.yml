@@ -1,9 +1,16 @@
-# What we know about H19.SYSTEM that its bytes don't say. asm65.mjs dis reads this and writes h19.s.
-title: |-
-  H19.SYSTEM: Don Hopkins' ProDOS Forth with its H19 terminal, 1986-1989, from its bytes.
-  Made by packages/cabinet/scripts/asm65.mjs from h19.yml. Change the facts there and make it again
-  until the first edit to the code; from then on this file is the source.
-entries: [0x0800, 0x084C]
+# What we know about H19.SYSTEM that its bytes don't say. `mx forth decompile` reads this and writes
+# h19.f; asm65.mjs dis reads it and writes h19.s.
+title: "H19.SYSTEM: Don Hopkins' ProDOS Forth and H19 terminal, 1986-1989, recovered from its bytes"
+# The file's bytes go to these addresses, in order: where, and how many.
+at: [[0x0800, 0x2000], [0x4000]]
+# Machine code nothing else leads to: 75E0 is the modem's interrupt handler, 8238 a leftover JMP.
+entries: [0x0800, 0x084C, 0x44C6, 0x75E0, 0x8238]
+# Addresses in tables: where, and how many. 081C is the user area's first values, COLD's copy.
+tables: [[0x080C, 1], [0x081C, 18]]
+# LDA # of half an address: the operand's address, and the whole one.
+halves:
+  0x44FF: { lo: 0x4592 }
+  0x4504: { hi: 0x4592 }
 labels:
   IP: 0x0B
   W: 0x0E
@@ -13,6 +20,11 @@ labels:
   DOCON: 0x0E74
   DOVAR: 0x0E92
   DOUSER: 0x0EAB
+  bit_masks: 0x4365
+  mli_params: 0x416E
+  mli_params_end: 0x417E
+  PARAM: 0x4186   # its header lost two bytes to a stray 0 stored at 417E
+  boot_prefix: 0x4592
 comments:
   0x0800: The file loads at $2000 and starts here, wherever it is.
   0x084C: |-
