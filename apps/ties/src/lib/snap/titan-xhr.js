@@ -138,7 +138,9 @@ export function titanXhr(Base, fetchTitan) {
 		const open = xhr.open;
 		own(xhr, 'open', (/** @type {string} */ method, /** @type {string} */ url, /** @type {any[]} */ ...rest) => {
 			const to = titanTarget(String(url));
-			if (!to) return open.call(xhr, method, url, ...rest);
+			// In a srcdoc frame Snap!'s page is about:srcdoc, so its url block makes "example.com"
+			// into about://example.com: the web it meant is https.
+			if (!to) return open.call(xhr, method, String(url).replace(/^about:\/\//i, 'https://'), ...rest);
 			becomeTitan(xhr, method, to, fetchTitan);
 		});
 		return xhr;

@@ -36,6 +36,13 @@ test('any other URL is the browser’s own XHR', () => {
 	assert.equal(xhr.opened, 'GET https://snap.berkeley.edu');
 });
 
+test('a URL Snap! made about:// in a srcdoc frame goes out as https', () => {
+	const X = titanXhr(/** @type {any} */ (FakeXhr), async () => assert.fail('not Titan'));
+	const xhr = /** @type {any} */ (new X());
+	xhr.open('GET', 'about://snap.berkeley.edu/');
+	assert.equal(xhr.opened, 'GET https://snap.berkeley.edu/');
+});
+
 test('Snap!’s url block polls a titan:// answer to readyState 4', async () => {
 	/** @type {any[]} */
 	const asked = [];

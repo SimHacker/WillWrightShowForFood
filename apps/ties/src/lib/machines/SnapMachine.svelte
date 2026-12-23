@@ -151,19 +151,18 @@
 	/** How Snap! reaches its cloud: not at all, directly, or through the bridge (SnapCloud.svelte). @type {'off' | 'direct' | 'bridge'} */
 	let cloud = $state('off');
 	/**
-	 * Through the bridge, Snap! is given its own page with its cloud setting pointed at the bridge
-	 * (snap-cloud-domain, read by its cloud.js); otherwise it is loaded as it is.
+	 * Snap!'s page, given to its frame as the frame's own document (srcdoc), with a base so its
+	 * files are found under /snap/. A frame loaded by URL would be a separate agent to this page,
+	 * which machine pages isolate (the server's Document-Isolation-Policy), and the page could not
+	 * reach into it; a srcdoc frame is this page's own, as Sketchpad's is. Through the bridge, its
+	 * cloud setting (snap-cloud-domain, read by its cloud.js) points at the bridge.
 	 */
 	let program = $state('');
 	$effect(() => {
-		if (cloud !== 'bridge') {
-			program = '';
-			return;
-		}
-		const at = `${location.origin}/api/snapcloud`;
+		const head = cloud === 'bridge' ? `<head><base href="/snap/"><meta name="snap-cloud-domain" location="${location.origin}/api/snapcloud">` : '<head><base href="/snap/">';
 		fetch('/snap/snap.html')
 			.then((r) => r.text())
-			.then((t) => (program = t.replace('<head>', `<head><base href="/snap/"><meta name="snap-cloud-domain" location="${at}">`)))
+			.then((t) => (program = t.replace('<head>', head)))
 			.catch((e) => (trouble = `Snap! did not load: ${e.message}`));
 	});
 
@@ -340,7 +339,7 @@
 		{#if program}
 			<iframe class:hidden={withCity && wide === 'city'} bind:this={frame} srcdoc={program} title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
 		{:else}
-			<iframe class:hidden={withCity && wide === 'city'} bind:this={frame} src="/snap/snap.html" title="Snap!" allow="autoplay; fullscreen; microphone; camera" onload={snapLoaded}></iframe>
+			<p class="wait">Loading Snap!…</p>
 		{/if}
 	{/key}
 	{#if withCity}<div class="box" class:hidden={wide === 'snap'} bind:this={box}></div>{/if}
