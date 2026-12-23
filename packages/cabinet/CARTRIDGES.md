@@ -813,6 +813,12 @@ memory, input latency, snapshot time. Other programs suited to framing with a me
 Snap!, SqueakJS, Craig Latta's Caffeine, and Unity WebGL builds, which already talk to their
 page through `SendMessage` and `.jslib` plugins.
 
+Once programs answer by message, the room can wire them to each other as well as to itself:
+Snap! sending its turtle's strokes to the PDP-7's or PDP-10's 340 display to be drawn, or
+asking Micropolis for its population and drawing the graph, or a city's disaster ringing the
+PDP-10's console. The room is the switchboard: each program offers its calls and events, and a
+page connects one's events to another's calls.
+
 ## 8. Order of work
 
 0. **The catalog** ([§7a](#7a-the-catalog-one-browser-for-every-machine)): entries for every
