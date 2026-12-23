@@ -13,9 +13,9 @@
 	import { apple } from '../apple.svelte.js';
 	import { loadAngel } from '../angels.js';
 	import AdventurePad from './AdventurePad.svelte';
-	import VoicePicker from '../VoicePicker.svelte';
-	import VoiceTone from '../VoiceTone.svelte';
-	import { utterance } from '../voice.svelte.js';
+	import VoicePicker from '@hyperties/ui/VoicePicker.svelte';
+	import VoiceTone from '@hyperties/ui/VoiceTone.svelte';
+	import { utterance } from '@hyperties/ui/voice.svelte.js';
 	import { toolbar } from '../toolbar.svelte.js';
 	import Pinnable from '../Pinnable.svelte';
 

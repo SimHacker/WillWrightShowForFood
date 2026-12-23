@@ -91,9 +91,9 @@
 	import { forthCell } from '@wwsff/cabinet/forth-dict';
 	import KorzBrowser from './KorzBrowser.svelte';
 	import { block7Node, compiler7Node, dispatchNode, seaNode } from '@wwsff/cabinet/korz/inspect';
-	import VoicePicker from './VoicePicker.svelte';
-	import VoiceTone from './VoiceTone.svelte';
-	import { currentVoice } from './voice.svelte.js';
+	import VoicePicker from '@hyperties/ui/VoicePicker.svelte';
+	import VoiceTone from '@hyperties/ui/VoiceTone.svelte';
+	import { currentVoice } from '@hyperties/ui/voice.svelte.js';
 
 	// `onprogram`, when given, owns the program menu: a pick is passed to it (the catalog page
 	// navigates to that program's entry), and the applet switches when `spec.program` changes.

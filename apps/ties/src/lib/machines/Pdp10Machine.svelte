@@ -31,8 +31,8 @@
 	import PagePrefs from '../PagePrefs.svelte';
 	import PieGuide from '../PieGuide.svelte';
 	import Pinnable from '../Pinnable.svelte';
-	import VoicePicker from '../VoicePicker.svelte';
-	import VoiceTone from '../VoiceTone.svelte';
+	import VoicePicker from '@hyperties/ui/VoicePicker.svelte';
+	import VoiceTone from '@hyperties/ui/VoiceTone.svelte';
 	import { toolbar } from '../toolbar.svelte.js';
 	import { CATALOG_BASE, catalog } from '../catalog.js';
 	import { COMPASS, PROGRAMS, runLine } from '../its-programs.js';

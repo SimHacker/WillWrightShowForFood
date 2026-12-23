@@ -6,7 +6,7 @@
 	 * On MUD's arrival card, and in the PDP-10's Console node while MUD or Zork runs.
 	 */
 	import { onMount } from 'svelte';
-	import { TONE, startVoices, voice } from './voice.svelte.js';
+	import { TONE, startVoices, voice } from '@hyperties/ui/voice.svelte.js';
 
 	/** @type {{ cast: import('./cast.svelte.js').Cast, name?: string }} */
 	let { cast, name = '' } = $props();

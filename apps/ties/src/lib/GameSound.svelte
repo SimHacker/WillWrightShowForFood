@@ -7,8 +7,8 @@
 	 * voice for a game without a cast. Both are kept as the outline's Dance and Console nodes keep them.
 	 */
 	import CastVoices from './CastVoices.svelte';
-	import VoicePicker from './VoicePicker.svelte';
-	import VoiceTone from './VoiceTone.svelte';
+	import VoicePicker from '@hyperties/ui/VoicePicker.svelte';
+	import VoiceTone from '@hyperties/ui/VoiceTone.svelte';
 	import { STYLES } from './bus-dance.svelte.js';
 	import { TEMPOS } from './dance-player.js';
 

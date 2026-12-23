@@ -3,7 +3,7 @@
 // what anything driving the mix (a slider, the ECG, a program) calls.
 
 import { hushWhenHidden } from './hidden-hush.js';
-import { utterance } from './voice.svelte.js';
+import { utterance } from '@hyperties/ui/voice.svelte.js';
 
 /** @typedef {import('@wwsff/cabinet/dance').Note} Note */
 

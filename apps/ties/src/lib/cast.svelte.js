@@ -5,7 +5,7 @@
  * unhurried. Your default voice goes with the sex you give your persona. The volume is the
  * Machine Room's (voice.svelte.js).
  */
-import { startVoices, voice } from './voice.svelte.js';
+import { startVoices, voice } from '@hyperties/ui/voice.svelte.js';
 
 /** @typedef {{ name: string, rate: number, pitch: number }} Part */
 /** @typedef {'you' | 'narrator'} Role */

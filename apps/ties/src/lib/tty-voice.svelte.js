@@ -6,7 +6,7 @@
 // read when they press Return, then the machine's answer. While a page types a boot for the
 // person, only what prints after its last step is read.
 
-import { currentVoice, tone } from './voice.svelte.js';
+import { currentVoice, tone } from '@hyperties/ui/voice.svelte.js';
 
 /** How long the machine is quiet before what it printed is read. */
 const PAUSE_MS = 500;
