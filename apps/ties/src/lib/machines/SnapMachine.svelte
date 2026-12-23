@@ -31,9 +31,36 @@
 	/** @type {{ entry?: { runs?: { machine?: string, with?: string[] } } }} */
 	let { entry } = $props();
 
+	/** Snap!'s IDE in its frame, once it has loaded. @returns {any} */
+	const snapIde = () => /** @type {any} */ (frame?.contentWindow)?.world?.children?.[0] ?? null;
+
 	/**
-	 * What can be plugged into Snap!: each mounts itself in a box beside it and serves its titan://
-	 * host, and gives back the function that takes it out again.
+	 * Keep Snap! global variables set to these values, adding any the project lacks (a project
+	 * loaded later starts without them), and show them in its palette when they are new.
+	 * @param {Record<string, unknown>} values
+	 */
+	function setSnapVariables(values) {
+		const ide = snapIde();
+		const vars = ide?.stage?.globalVariables?.();
+		if (!vars) return;
+		const have = new Set(vars.names());
+		let added = false;
+		for (const [name, value] of Object.entries(values)) {
+			if (!have.has(name)) {
+				vars.addVar(name, value);
+				added = true;
+			} else vars.setVar(name, value);
+		}
+		if (added) {
+			ide.flushBlocksCache?.('variables');
+			ide.refreshPalette?.();
+		}
+	}
+
+	/**
+	 * What can be plugged into Snap!: each mounts itself in a box beside it, serves its titan://
+	 * host, tells Snap! what happens (broadcasts) and what it is (global variables), and gives
+	 * back the function that takes it out again.
 	 * @type {Record<string, { title: string, mount: (box: HTMLElement) => Promise<() => void> }>}
 	 */
 	const PLUGINS = {
@@ -41,8 +68,25 @@
 			title: 'Micropolis',
 			mount: async (box) => {
 				const g = await mountMicropolis(box);
-				const stop = serveMicropolis(portCall(g.port));
+				const call = portCall(g.port);
+				const stop = serveMicropolis(call);
+				// Each city message is a broadcast: its own words ("Fire reported!"), and
+				// "micropolis" with them as its data; the latest is in the variable city message.
+				const unhear = g.port.onMessage((/** @type {{ text: string }} */ m) => {
+					const ide = snapIde();
+					if (!ide?.broadcast) return;
+					setSnapVariables({ 'city message': m.text });
+					ide.broadcast(m.text);
+					ide.broadcast('micropolis', null, m.text);
+				});
+				// The city's numbers as global variables, once a second.
+				const tick = setInterval(async () => {
+					const st = await call('stats').catch(() => null);
+					if (st) setSnapVariables({ 'city population': st.population, 'city funds': st.funds, 'city year': st.year, 'city month': st.month, 'city name': st.name, 'city score': st.score });
+				}, 1000);
 				return () => {
+					clearInterval(tick);
+					unhear();
 					stop();
 					g.unmount();
 				};
@@ -113,7 +157,11 @@
 	 * Demos that work without logging in to anything: Snap! projects served from this site
 	 * (static/snap-demos/), opened into Snap! by its own API (src/api.js, loadProjectXML).
 	 */
-	const DEMOS = [{ file: 'city-watcher.xml', title: 'City watcher', hint: 'Says how many people live in the city, every second: the url block reading titan://micropolis/0/population', needs: 'micropolis' }];
+	const DEMOS = [
+		{ file: 'city-watcher.xml', title: 'City watcher', hint: 'Says how many people live in the city, every second: the url block reading titan://micropolis/0/population', needs: 'micropolis' },
+		{ file: 'fire-alarm.xml', title: 'Fire alarm', hint: 'Says every message the city sends, as it comes: a when I receive hat on the micropolis broadcast', needs: 'micropolis' },
+		{ file: 'population-plot.xml', title: 'Population plot', hint: 'Draws the population as it grows, with the pen, from the variable city population', needs: 'micropolis' }
+	];
 	let demoSaid = $state('');
 	/** @param {string} file @param {boolean} run */
 	async function openDemo(file, run) {

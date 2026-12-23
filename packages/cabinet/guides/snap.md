@@ -30,6 +30,24 @@ The **HTTP** library (File menu, Libraries) can also send commands, to run anyth
 menus can: a POST to `titan://micropolis/command/sim.speed.fast` speeds the city up, and
 `titan://micropolis/command/disaster.monster` sends the monster.
 
+## Hearing the city
+
+Snap! also hears the city without asking. Every message the city sends ("Fire reported!",
+"Population has reached 2,000") is a broadcast: a **when I receive** hat set to the message's own
+words runs when it comes, and one set to **micropolis** runs for every message, with its words in
+the variable **city message**. And these variables in Variables always hold the city now, updated
+every second: **city population**, **city funds**, **city year**, **city month**, **city name**,
+**city score**.
+
+## Demos
+
+Open them from **Demos**, no login needed:
+
+- **City watcher** says the population every second, with the url block.
+- **Fire alarm** says every message the city sends, as it comes. Try it, then send a disaster
+  from Micropolis's Disasters panel.
+- **Population plot** draws the population as it grows, with the pen.
+
 ## A first script
 
 1. Drag a **say** block into the scripting area.

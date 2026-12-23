@@ -51,7 +51,7 @@ namespace"). Each simulator or view adds routes as a plug-in; Snap!'s `url` bloc
 - **Streams.** A `titan://` WebSocket (the same hook, on `WebSocket`) for anything that flows:
   a console's characters, a city's messages as they happen, a screen as frames.
 
-### Hear everything: events as broadcasts
+### Hear everything: events as broadcasts [built for Micropolis]
 
 The page turns the room's events into Snap! broadcasts with `ide.broadcast`, so a hat block
 `when I receive [micropolis monster]` runs when the monster appears. Micropolis's messages
