@@ -24,6 +24,9 @@ importers:
       '@micropolis/city':
         specifier: link:../../../MicropolisCore/packages/city
         version: link:../../../MicropolisCore/packages/city
+      '@micropolis/commands':
+        specifier: link:../../../MicropolisCore/packages/commands
+        version: link:../../../MicropolisCore/packages/commands
       '@micropolis/pie':
         specifier: link:../../../MicropolisCore/packages/pie
         version: link:../../../MicropolisCore/packages/pie
@@ -98,6 +101,9 @@ importers:
       '@micropolis/city':
         specifier: link:../../../MicropolisCore/packages/city
         version: link:../../../MicropolisCore/packages/city
+      '@micropolis/commands':
+        specifier: link:../../../MicropolisCore/packages/commands
+        version: link:../../../MicropolisCore/packages/commands
       '@micropolis/stream':
         specifier: link:../../../MicropolisCore/packages/stream
         version: link:../../../MicropolisCore/packages/stream

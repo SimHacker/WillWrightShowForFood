@@ -5,16 +5,19 @@
  * runs in a shell, in a server and in a browser tab.
  */
 
-export interface Arg {
-	name: string;
-	about: string;
-	type?: "string" | "number" | "boolean";
-	/** The values it may have. */
-	oneOf?: readonly string[];
-	optional?: boolean;
-	/** A `--name` on the command line instead of a word in order. Booleans always are. */
-	flag?: boolean;
-}
+import {
+	checkArgs,
+	numberOf,
+	parseWords as parseArgWords,
+	schemaOf as schemaOfArgs,
+	usageOf as usageOfArgs,
+	type Arg,
+	type ArgValues,
+	type Command,
+	type CommandContext,
+} from "@micropolis/commands";
+
+export { numberOf, type Arg };
 
 /** Where a tool's files are: paths under Node, a drive's disk or an upload in a page. "-" is the pipe. */
 export interface ToolContext {
@@ -23,7 +26,7 @@ export interface ToolContext {
 	exists(ref: string): Promise<boolean>;
 }
 
-export type ToolValues = Record<string, string | number | boolean | undefined>;
+export type ToolValues = ArgValues;
 
 export interface Tool<R = unknown> {
 	/** Group and verb: `disk ls`. MCP's name for it is `disk_ls`. */
@@ -43,73 +46,41 @@ export function tool<R>(t: Tool<R>): Tool {
 	return t as unknown as Tool;
 }
 
-const isFlag = (a: Arg): boolean => a.flag === true || a.type === "boolean";
+// Arguments are described, checked and parsed by @micropolis/commands, the command bus Micropolis
+// and the Machine Room share; these take a tool where those take a name and its arguments.
 
 /** JSON Schema for the arguments, as MCP's `inputSchema` wants it. */
-export function schemaOf(t: Tool): Record<string, unknown> {
-	const properties: Record<string, unknown> = {};
-	for (const a of t.args) properties[a.name] = { type: a.type ?? "string", description: a.about, ...(a.oneOf ? { enum: [...a.oneOf] } : {}) };
-	return { type: "object", properties, required: t.args.filter((a) => !a.optional).map((a) => a.name), additionalProperties: false };
-}
+export const schemaOf = (t: Tool): Record<string, unknown> => schemaOfArgs(t.args);
 
-export function usageOf(t: Tool): string {
-	const word = (a: Arg): string => {
-		const v = a.oneOf ? a.oneOf.join("|") : a.name.toUpperCase();
-		const s = !isFlag(a) ? v : a.type === "boolean" ? `--${a.name}` : `--${a.name} ${v}`;
-		return a.optional ? `[${s}]` : s;
-	};
-	return [t.name, ...t.args.map(word)].join(" ");
-}
-
-/** A number as people write one here: 8192, 0x2000, $2000. */
-export function numberOf(s: string): number {
-	const n = s.startsWith("$") ? (/^\$[0-9a-f]+$/i.test(s) ? parseInt(s.slice(1), 16) : NaN) : s.trim() === "" ? NaN : Number(s);
-	if (!Number.isFinite(n)) throw new Error(`${s} is not a number`);
-	return n;
-}
+export const usageOf = (t: Tool): string => usageOfArgs(t.name, t.args);
 
 /** Checks values from any surface against the arguments, and turns number strings into numbers. */
-export function checkValues(t: Tool, given: Record<string, unknown>): ToolValues {
-	const out: ToolValues = {};
-	for (const k of Object.keys(given)) if (!t.args.some((a) => a.name === k)) throw new Error(`${t.name} has no ${k}`);
-	for (const a of t.args) {
-		const v = given[a.name];
-		if (v === undefined || v === null) {
-			if (!a.optional) throw new Error(`${a.name} is missing: ${usageOf(t)}`);
-			continue;
-		}
-		if (a.type === "boolean") {
-			if (typeof v !== "boolean") throw new Error(`${a.name} is true or false`);
-			out[a.name] = v;
-		} else if (a.type === "number") out[a.name] = typeof v === "number" ? v : numberOf(String(v));
-		else out[a.name] = String(v);
-		if (a.oneOf && !a.oneOf.includes(String(v))) throw new Error(`${a.name} is one of ${a.oneOf.join(", ")}`);
-	}
-	return out;
-}
+export const checkValues = (t: Tool, given: Record<string, unknown>): ToolValues => checkArgs(t.name, t.args, given);
 
 /** Command line words to values. `--` ends the flags. */
-export function parseWords(t: Tool, argv: string[]): ToolValues {
-	const given: Record<string, unknown> = {};
-	const inOrder = t.args.filter((a) => !isFlag(a));
-	let n = 0;
-	let flags = true;
-	for (let i = 0; i < argv.length; i++) {
-		const w = argv[i]!;
-		if (flags && w === "--") flags = false;
-		else if (flags && w.startsWith("--")) {
-			const a = t.args.find((x) => isFlag(x) && x.name === w.slice(2));
-			if (!a) throw new Error(`${t.name} has no ${w}: ${usageOf(t)}`);
-			if (a.type === "boolean") given[a.name] = true;
-			else if (i + 1 >= argv.length) throw new Error(`${w} needs a value`);
-			else given[a.name] = argv[++i];
-		} else {
-			const a = inOrder[n++];
-			if (!a) throw new Error(`too many words: ${usageOf(t)}`);
-			given[a.name] = w;
-		}
-	}
-	return checkValues(t, given);
+export const parseWords = (t: Tool, argv: string[]): ToolValues => parseArgWords(t.name, t.args, argv);
+
+/** A tool's command id: its words dotted, `disk ls` as `disk.ls`. */
+export const toolId = (t: Tool): string => t.name.replace(/ /g, ".");
+
+/**
+ * A tool as a command on a command bus: the same arguments, checked on dispatch; its spoken
+ * names as aliases; a tool that writes is `reversible`, one that reads is `safe`.
+ */
+export function commandOf(t: Tool, ctx: ToolContext): Command {
+	return {
+		id: toolId(t),
+		aliases: [t.name, ...(t.aliases ?? [])],
+		label: t.name,
+		description: t.about,
+		args: t.args,
+		policy: { risk: t.writes ? "reversible" : "safe" },
+		run: async (c: CommandContext) => {
+			const result = await t.run(ctx, (c.args ?? {}) as ToolValues);
+			const shown = t.text(result);
+			return { handled: true, data: result, ...(typeof shown === "string" ? { message: shown } : {}) };
+		},
+	};
 }
 
 /** The tool the first words name, and the words left for it. */
