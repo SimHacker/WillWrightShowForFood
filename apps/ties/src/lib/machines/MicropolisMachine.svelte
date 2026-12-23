@@ -130,8 +130,8 @@
 		const got = /** @type {{ cycles: number, files: [string, Uint8Array][] }} */ (await call('take'));
 		return got;
 	}
-	/** @param {[string, Uint8Array][]} files */
-	const put = (files) => call('put', files);
+	/** The shelf hands over a Map; the game takes pairs, framed or mounted. @param {Map<string, Uint8Array> | [string, Uint8Array][]} files */
+	const put = (files) => call('put', files instanceof Map ? [...files] : files);
 
 	const bar = toolbar('micropolis');
 	const shelf = new Shelf('shelf:micropolis');

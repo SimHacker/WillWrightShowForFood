@@ -26,10 +26,50 @@
 	import { fetchTitan, titanHosts } from '$lib/titan-hosts.js';
 	import { installTitan } from '$lib/snap/titan-xhr.js';
 	import SnapCloud from '$lib/snap/SnapCloud.svelte';
+	import SnapshotsPanel from '$lib/SnapshotsPanel.svelte';
 	import { MICROPOLIS_SITE, mountMicropolis, portCall, serveMicropolis } from '$lib/micropolis/host.js';
 
 	/** @type {{ entry?: { runs?: { machine?: string, with?: string[] } } }} */
 	let { entry } = $props();
+
+	/** The plugged-in city's port, while it is mounted. @type {any} */
+	let cityPort = null;
+
+	/*
+	 * A snapshot of the cartridge: the Snap! project as Snap! saves it, and with Micropolis plugged
+	 * in, the city too, its own snapshot under programs/micropolis/, so one snapshot brings back
+	 * the script and the city it was playing with.
+	 */
+	const SNAP_HEADER = 'format: snapshot\nversion: 1\nid: snap\nrequires:\n  program: snap\n';
+	const PROJECT = 'programs/snap/project.xml';
+	const CITY_HEADER = 'programs/micropolis/SNAPSHOT.yml';
+	const utf8 = new TextEncoder();
+	async function take() {
+		const ide = snapIde();
+		if (!ide?.getProjectXML) throw new Error('Snap! is still loading.');
+		/** @type {[string, Uint8Array][]} */
+		const files = [
+			['SNAPSHOT.yml', utf8.encode(SNAP_HEADER)],
+			[PROJECT, utf8.encode(ide.getProjectXML())]
+		];
+		if (cityPort) for (const [name, bytes] of cityPort.take().files) files.push([name === 'SNAPSHOT.yml' ? CITY_HEADER : name, bytes]);
+		return { cycles: 0, files };
+	}
+	/** @param {Map<string, Uint8Array>} files */
+	async function put(files) {
+		const ide = snapIde();
+		if (!ide?.loadProjectXML) throw new Error('Snap! is still loading.');
+		const project = files.get(PROJECT);
+		if (!project) throw new Error('This snapshot is not of Snap!.');
+		ide.loadProjectXML(new TextDecoder().decode(project));
+		const cityHead = files.get(CITY_HEADER);
+		if (cityHead && cityPort) {
+			/** @type {[string, Uint8Array][]} */
+			const city = [['SNAPSHOT.yml', cityHead]];
+			for (const [name, bytes] of files) if (name.startsWith('programs/micropolis/') && name !== CITY_HEADER) city.push([name, bytes]);
+			cityPort.put(city);
+		}
+	}
 
 	/** Snap!'s IDE in its frame, once it has loaded. @returns {any} */
 	const snapIde = () => /** @type {any} */ (frame?.contentWindow)?.world?.children?.[0] ?? null;
@@ -68,6 +108,7 @@
 			title: 'Micropolis',
 			mount: async (box) => {
 				const g = await mountMicropolis(box);
+				cityPort = g.port;
 				const call = portCall(g.port);
 				const stop = serveMicropolis(call);
 				// Each city message is a broadcast: its own words ("Fire reported!"), and
@@ -85,6 +126,7 @@
 					if (st) setSnapVariables({ 'city population': st.population, 'city funds': st.funds, 'city year': st.year, 'city month': st.month, 'city name': st.name, 'city score': st.score });
 				}, 1000);
 				return () => {
+					cityPort = null;
 					clearInterval(tick);
 					unhear();
 					stop();
@@ -189,12 +231,13 @@
 	const shelf = new Shelf(`shelf:${id}`);
 	setContext('shelf', shelf);
 	$effect(() => () => shelf.dispose());
-	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-viewer`, `${id}-guide`, `${id}-demos`, `${id}-cloud`, `${id}-machines`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
+	const outline = new OutlineOrder(`${id}-outline-order`, [`${id}-viewer`, `${id}-guide`, `${id}-demos`, `${id}-snaps`, `${id}-cloud`, `${id}-machines`, `${id}-guide-room`, `${id}-pies`, `${id}-prefs`, `${id}-about`]);
 	const plan = stackFor(`${id}-workstation`, undefined, [], []).options.places;
 	$effect(() => {
 		shelf.places = [
 			{ id: `${id}-guide`, name: 'Snap! Guide', title: 'Guide: Snap! in the Machine Room', hint: "What Snap! is, and how its blocks reach the room's machines", group: 'program' },
 			{ id: `${id}-demos`, name: 'Demos', title: 'Demos', hint: 'Snap! projects that use the room, ready to open, no login', group: 'program', essential: true },
+			{ id: `${id}-snaps`, title: 'Snapshots', hint: withCity ? 'Save the Snap! project and the city together, and come back to both' : 'Save the Snap! project in this browser, and come back to it', group: 'machine' },
 			{ id: `${id}-cloud`, name: 'Snap! Cloud', title: 'Your Snap! Cloud projects', hint: 'Log in to the Snap! Cloud from here: what it takes, and your choice', group: 'program' },
 			{ id: `${id}-machines`, name: 'Other Machines', title: 'The other machines', hint: 'The Apple II, the SPARCstation, the PDP-7 and the PDP-10, each in a tab of its own', group: 'machine' },
 			{ id: `${id}-guide-room`, title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
@@ -209,7 +252,7 @@
 		const off = [bar.offer('places', 'Places, as pie menus', placesButton, 'control', [`${id}-prefs`])];
 		return () => off.forEach((f) => f());
 	});
-	const NODES = { [`${id}-viewer`]: viewerNode, [`${id}-guide`]: guideNode, [`${id}-demos`]: demosNode, [`${id}-cloud`]: cloudNode, [`${id}-machines`]: machinesNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
+	const NODES = { [`${id}-viewer`]: viewerNode, [`${id}-guide`]: guideNode, [`${id}-demos`]: demosNode, [`${id}-snaps`]: snapsNode, [`${id}-cloud`]: cloudNode, [`${id}-machines`]: machinesNode, [`${id}-guide-room`]: roomGuideNode, [`${id}-pies`]: piesNode, [`${id}-prefs`]: prefsNode, [`${id}-about`]: aboutNode };
 	pageArrangement(id, bar, shelf, outline);
 	const PREF_KEYS = [new RegExp(`^shelf:${id}$`), new RegExp(`^toolbar-${id}$`), new RegExp(`^${id}-`), new RegExp(`^outline:${id}-`)];
 </script>
@@ -235,6 +278,12 @@
 			{/each}
 		</ul>
 		{#if demoSaid}<p class="note">{demoSaid}</p>{/if}
+	</Outline>
+{/snippet}
+{#snippet snapsNode()}
+	<Outline id="{id}-snaps" icon="📸" move={outline.move} detach title="Snapshots" hint={withCity ? 'Save the Snap! project and the city together, and come back to both' : 'Save the Snap! project in this browser, and come back to it'}>
+		<SnapshotsPanel cartridge="snap" label="Snap!" suggest={withCity ? 'Snap! and Micropolis' : 'Snap!'} entry={withCity ? 'snap-micropolis' : 'snap'} live={snapReady} {take} {put} />
+		<p class="note">{withCity ? 'A snapshot holds the Snap! project, as Snap! saves it, and the city beside it: its file, its screen and its view.' : 'A snapshot holds the Snap! project, as Snap! saves it.'}</p>
 	</Outline>
 {/snippet}
 {#snippet cloudNode()}
