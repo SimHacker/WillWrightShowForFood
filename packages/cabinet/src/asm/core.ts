@@ -24,6 +24,8 @@ export type AsmLine = {
 	word: number | null;
 	words: number[];
 	source: string;
+	/** The macro calls it came through, outermost first: each names the macro and the line that called it. */
+	via?: { macro: string; tape: string; line: number }[];
 	/** The line ends a tape segment (Cambridge PAUSE): the listing numbers the next line 1. */
 	endsSegment?: boolean;
 };

@@ -6,7 +6,7 @@ emulator built on it in its own RPN 6502 assembler. The terminal is how he reach
 and the ITS machines, MIT-MC above all, where he hung out all day and all night
 ([lineage](../../career/lineage.yml)). MC itself survives, at the
 [Interim Computer Museum](https://icm.museum/blog/?p=38). What survives is the bootable disk from May
-1990, its 48 blocks of source, a capture of the serial line, and the Forth that uploaded the
+1990, its 48 blocks of source, the terminal's last screen, and the Forth that uploaded the
 Apple's ROMs and disk blocks to Unix. This directory is the restoration: what each file is, what
 the system does, and what is left to bring it back running in the cabinet's browser Apple.
 
@@ -19,6 +19,19 @@ the system does, and what is left to bring it back running in the cabinet's brow
 | [`a2.f`](a2.f) | Two words, `run` and `cli`, that call Rich Skrenta's `a2` emulator from a Unix Forth through its C entry points (`_run` between `_set_term` and `_restore_term`, and `_cli`). The `a2` source has a matching `main-f.c` whose `main_f` drops the emulator's own run loop. |
 | [`Untitled.vii`](Untitled.vii) | A Virtual ][ (Mac emulator) session document, 2018. |
 | [`upload/`](upload/README.md) | May 1990: Forth that dumped ProDOS blocks over the serial line to Unix. |
+
+## How the source traveled
+
+First the code was in Forth blocks, edited with a block editor of Don's own, better than Forth's.
+Then he moved it to Unix. He uploaded it to the VAX, dialed in with the Apple, and edited it there
+in Emacs. To build, he assembled a Forth core on the Apple with just enough on top for a 40-column
+terminal emulator, called the VAX, logged in, and `cat`ted the source files down the line at 1200
+baud, in a mode that connected the serial card to Forth's input. The Forth compiled the rest of
+itself as it arrived. (Don, December 2026.)
+
+So the source of the terminal was once text files on that VAX. The core came from an Apple ][
+assembler, he no longer remembers which, with a macro to define a word that kept its code field
+from straddling a page.
 
 ## The disk
 
@@ -104,16 +117,36 @@ its command register (`$36`, `$37` while transmitting), then enables the card's 
 words run from `300-BAUD` (`$36`) to `38400-BAUD` (`$3F`); the system loads at 2400. Dialing is
 Hayes `AT` commands, typed at the terminal or sent by Forth words that build `ATZ` and `ATDT`
 strings a character at a time, with a delay between characters. `BRILLIG.UMD.EDU`, the UMD
-CS department's machine, is the host in the captured sessions.
+CS department's machine, is the host on the saved screen.
 
-## A recording of the serial line
+## The ring buffer, and the recording that isn't there
 
-Blocks 32 to 37 hold a capture of the terminal's serial input. Block 29 defines `gulp` (block to
-memory) and `plop` (memory to block, then `update`), `$400` bytes at a time. Block 30 saved the
-ring buffer at `$2800`-`$3FFF` into blocks `$20`-`$25` with six `plop`s and printed the
-`mbuff-in` and `mbuff-out` pointers. Block 31 is the replay: it sets `mbuff-in` to `$2CF2` and
-`mbuff-out` to `$2CF3` and `gulp`s the six blocks back, so the whole ring reads as unread input
-for the terminal to play again.
+Serial input goes into a ring at `$2800`-`$3FFF` (`MBUFF` to `MBUFF-BOTTOM`), in the hi-res page.
+The interrupt handler writes at `MBUFF-IN` and the terminal reads at `MBUFF-OUT`; when they are
+equal, everything has been read. The ring is never cleared, so it always holds the last 6,144
+characters that came down the line. `BUMP-MBUFF` (button 1 and comma) moves one pointer past the
+other, the whole ring counts as unread, and the terminal plays the session again. In order, the
+session starts at `MBUFF-IN`, runs to `$3FFF`, and goes on from `$2800`.
+
+Don kept his last session on the VAX that way, and meant to save it. It is not on these disks:
+
+- `H19.SYSTEM` leaves the ring out. The file is `$0800`-`$27FF`, then `$4000` up; the header links
+  after the gap are `$1800` higher than their place in the file.
+- Blocks 32 to 37 were to hold it. Block 30 saves the ring with six `plop`s, block 31 loads it back
+  with six `gulp`s and sets the pointers to `$2CF2` and `$2CF3`. But `plop` (block 29) is
+  `dup 2dup block 400 cmove`, with one `dup` too many, so it copies from the address equal to the
+  block number. The six blocks are six copies of low memory, from `$0020`, `$0021` and so on to
+  `$0025`. Without the first `dup` it works.
+- `forth.dsk`, `f.dsk` and `forth.po` have the same six blocks. `forth.disk.hex.Z` is a dump of the
+  same disk with some bytes damaged. `junk.dsk` and `Untitled.vii` have no terminal traffic that
+  we could find.
+
+What is left is about 200 characters of H19 output in each copy, at `$01FF`: a shell window in Emacs
+on `brillig.umd.edu`, 6 February, 2:08 in the morning.
+
+`H19.SYSTEM` does hold the terminal's last screen, 24 lines of 80 at `$2000`-`$277F`: RMAIL on
+brillig, a message of 4 January 1989, with `[Forth]` and `save-system` typed over it. That is the
+moment the image was saved.
 
 ## TODO
 
@@ -124,8 +157,7 @@ for the terminal to play again.
 - Watch the soft switch: the browser Apple now tracks the annunciators, so its AN0 lamp follows
   `VIDOFF` ($C058) and `VIDON` ($C059) as the Forth switches screens.
 - Decode `von` and `voff`.
-- Replay blocks 32 to 37 through the H19 emulator (`31 load`, then `term`) and record what the
-  screen shows.
+- Look for another disk or a backup with the ring saved whole.
 - Get the source back: [the plan below](#plan-getting-the-source-back).
 
 ## Plan: getting the source back
