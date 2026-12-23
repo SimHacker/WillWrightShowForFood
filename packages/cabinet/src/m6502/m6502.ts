@@ -36,6 +36,14 @@ export interface Bus {
 	write(addr: number, value: number): void;
 	/** The byte at `addr` without a bus cycle. The compiler reads opcodes through this. */
 	peek?(addr: number): number;
+	/**
+	 * For the compiler, from a bus that can promise it: a mark for each address an opcode was compiled
+	 * from, and a count that changes whenever `peek` may answer differently at a marked one, by a
+	 * write or a bank switch. `$C000`–`$CFFF` is outside the promise. Without these, a block looks at
+	 * its opcodes every time it runs.
+	 */
+	readonly compiled?: Uint8Array;
+	epoch?: number;
 }
 
 /** NMOS 6502, the NES 2A03 (decimal off), or the WDC 65C02 in the enhanced //e. */

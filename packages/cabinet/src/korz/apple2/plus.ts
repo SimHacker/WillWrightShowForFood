@@ -92,6 +92,11 @@ export function parsePokes(text: string): { addr: number; bytes: Uint8Array }[] 
 export class Apple2Plus implements Bus {
 	readonly ram = new Uint8Array(0xc000);
 	readonly rom: Uint8Array;
+	/** See `Bus`: where the compiler took opcodes from, and a count of changes there. */
+	readonly compiled = new Uint8Array(0x10000);
+	epoch = 0;
+	/** Which memory answers, as `mapping` had it last. */
+	private mapped = 0;
 	/** Bit 7 set while a key is waiting. */
 	key = 0;
 	graphics = false;
@@ -152,6 +157,7 @@ export class Apple2Plus implements Bus {
 	setState(s: Apple2PlusState, ram: Uint8Array): void {
 		if (ram.length !== this.ram.length) throw new Error(`the saved RAM is ${ram.length} bytes; the board has ${this.ram.length}`);
 		this.ram.set(ram);
+		this.epoch += 1;
 		({ key: this.key, graphics: this.graphics, mixed: this.mixed, page2: this.page2, hires: this.hires, speaker: this.speaker } = s);
 		({ speakerClicks: this.speakerClicks, tape: this.tape, annunciators: this.annunciators, floating: this.floating, cycles: this.cycles, expansion: this.expansion } = s);
 		this.panel.set(s.panel.slice(0, PANEL_BYTES));
@@ -251,6 +257,7 @@ export class Apple2Plus implements Bus {
 		addr &= 0xffff;
 		this.advance();
 		this.floating = value & 0xff;
+		if (this.compiled[addr]) this.epoch += 1;
 		if (addr < 0xc000) this.ram[addr] = this.floating;
 		else if (addr < 0xd000) this.writeIo(addr);
 		else this.language?.store(addr, this.floating);
@@ -262,6 +269,7 @@ export class Apple2Plus implements Bus {
 	 */
 	poke(addr: number, value: number): boolean {
 		addr &= 0xffff;
+		if (this.compiled[addr]) this.epoch += 1;
 		if (addr < 0xc000) this.ram[addr] = value & 0xff;
 		else if (addr >= PANEL_BASE && addr < PANEL_BASE + PANEL_BYTES) this.panel[addr - PANEL_BASE] = value & 0xff;
 		else return false;
@@ -424,8 +432,25 @@ export class Apple2Plus implements Bus {
 			const bit = 1 << ((a - 0x58) >> 1);
 			this.annunciators = a & 1 ? this.annunciators | bit : this.annunciators & ~bit;
 		} else if (a >= 0x70 && a < 0x80) this.strobePaddles();
-		else if (a >= 0x80 && a <= 0x8f) this.language?.touch(a);
+		else if (a >= 0x80 && a <= 0x8f) {
+			this.language?.touch(a);
+			this.remap();
+		}
 		this.noteVideo();
+	}
+
+	/** The banks a read below `$C000` or above `$CFFF` comes from, as a number. */
+	protected mapping(): number {
+		const card = this.language;
+		return card?.readRam ? (card.bank1Selected ? 2 : 1) : 0;
+	}
+
+	/** After a switch that may have changed the banks. */
+	protected remap(): void {
+		const now = this.mapping();
+		if (now === this.mapped) return;
+		this.mapped = now;
+		this.epoch += 1;
 	}
 
 	protected noteVideo(): void {

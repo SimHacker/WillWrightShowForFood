@@ -35,7 +35,7 @@ import type { Dim, Dispatchers, GuardSpec, Sea, SlotSpec } from "./korz.js";
 
 export type K65 = { cpu: Korz6502; op: number; cc: number; aaa: number; bbb: number; chip: number; store: boolean };
 
-export type Korz6502Opts = { korz?: Rung | undefined; flavor?: M6502Flavor | undefined };
+export type Korz6502Opts = { korz?: Rung | undefined; flavor?: M6502Flavor | undefined; /** With `compile`: compile an address after it has been run this many times. */ after?: number | undefined };
 
 type Sel65 = "exec" | "mode";
 
@@ -472,7 +472,7 @@ export class Korz6502 extends M6502 {
 		this.sea = host.sea;
 		this.ix = host.nest.ix;
 		this.go = host.go;
-		if (opts.korz === "compile") this.compiler = new Compiler65(this);
+		if (opts.korz === "compile") this.compiler = new Compiler65(this, opts.after);
 	}
 
 	override reset(): void {
@@ -504,9 +504,10 @@ export class Korz6502 extends M6502 {
 		this.lastRun = 1;
 	}
 
-	override step(): void {
+	/** With the compiler, a block; a loop in it stops repeating at cycle `until`. */
+	override step(until?: number): void {
 		if (this.compiler) {
-			this.lastRun = this.compiler.step();
+			this.lastRun = this.compiler.step(until);
 			return;
 		}
 		this.one();

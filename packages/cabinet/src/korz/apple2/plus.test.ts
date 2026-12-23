@@ -101,7 +101,8 @@ test("apple ][+: the panel's bits at $C041-$C04F are lights the program sets and
 		cpu.reset();
 		board.flip(PANEL_BYTES * 8 - 1);
 		for (let round = 0; round < 4; ) {
-			cpu.step();
+			if (cpu instanceof Korz6502) cpu.step(0);
+			else cpu.step();
 			if (cpu.pc === 0xf800) round += 1;
 		}
 		assert.equal(board.panel[0], 4, "four times round, four counts");

@@ -80,6 +80,13 @@ export class Apple2e extends Apple2Plus {
 		this.sw = off();
 		this.graphics = this.mixed = this.page2 = this.hires = false;
 		for (const bank of [this.language!, this.auxLanguage]) bank.setState({ bank1Selected: false, readRam: false, writing: true, prewrite: false }, bank.bytes());
+		this.remap();
+	}
+
+	protected override mapping(): number {
+		const sw = this.sw;
+		const shared = sw.store80 ? 1 + (this.page2 ? 2 : 0) + (this.hires ? 4 : 0) : 0;
+		return super.mapping() | (sw.altzp ? 4 : 0) | (sw.ramrd ? 8 : 0) | (shared << 4);
 	}
 
 	/** Page 2 is shown only while `80STORE` is off. */
@@ -118,6 +125,7 @@ export class Apple2e extends Apple2Plus {
 		}
 		this.advance();
 		this.floating = value & 0xff;
+		if (this.compiled[addr]) this.epoch += 1;
 		if (addr < 0xc000) (this.auxAt(addr, true) ? this.aux : this.ram)[addr] = this.floating;
 		else (this.sw.altzp ? this.auxLanguage : this.language!).store(addr, this.floating);
 	}
@@ -151,6 +159,7 @@ export class Apple2e extends Apple2Plus {
 	protected override writeSwitch(a: number): void {
 		if (a < 0x10) {
 			this.sw[WRITES[a >> 1]!] = (a & 1) !== 0;
+			this.remap();
 			this.noteVideo();
 			return;
 		}
@@ -185,6 +194,7 @@ export class Apple2e extends Apple2Plus {
 		else if (a === 0x5f) this.sw.dhires = false;
 		else if (a >= 0x80 && a <= 0x8f) this.auxLanguage.touch(a);
 		super.touch(a);
+		if (a >= 0x54 && a <= 0x57) this.remap();
 	}
 
 	protected override readSlot(addr: number, scanned: number): number {

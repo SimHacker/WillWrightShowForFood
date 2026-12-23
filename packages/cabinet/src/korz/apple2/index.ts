@@ -8,6 +8,7 @@ export { MemoryStore } from "../../save/store.js";
 export { COUT1, ScreenTalk, TALK_DEFAULTS, Talk, speakable, textRows } from "./talk.js";
 export type { Heard, TalkLimits } from "./talk.js";
 export { Korz6502 } from "../m6502.js";
+export { PASS_CYCLES } from "../compile65.js";
 export { M6502 } from "../../m6502/m6502.js";
 export { FRAME_HEIGHT, FRAME_WIDTH, HIRES_PALETTE, hiresLine } from "./scan.js";
 export { glyphsFromRom } from "./chargen.js";

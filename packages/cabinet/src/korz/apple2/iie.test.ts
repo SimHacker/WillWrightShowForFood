@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { PASS_CYCLES } from "../compile65.js";
 import { M6502 } from "../../m6502/m6502.js";
 import { Korz6502 } from "../m6502.js";
 import { MemoryStore } from "../../save/store.js";
@@ -202,5 +203,87 @@ test("double hi-res: Apple's four-byte patterns come out as solid colors", () =>
 		}
 		paintIIe(board, rom("apple2e-chr.rom"), pixels, false);
 		for (const x of [100, 101, 102, 103, 300]) assert.deepEqual([...pixels.subarray(x * 4, x * 4 + 3)], [...HIRES_PALETTE[color]!], `color ${color} at ${x}`);
+	}
+});
+
+/** The compiler and the switch side by side: every register after every block, and memory at the end. */
+function sideBySide(which: "apple2plus" | "apple2e", cycles: number, setUp: (board: Apple2Plus, cpu: M6502) => void): Apple2Plus {
+	const make = (compiled: boolean) => {
+		const board = which === "apple2e" ? new Apple2e(rom("apple2e-enhanced.rom")) : new Apple2Plus(rom("apple2plus.rom"));
+		if (which === "apple2plus") board.installLanguageCard();
+		const flavor = which === "apple2e" ? "wdc65c02" : "nmos";
+		const cpu = compiled ? new Korz6502(board, { korz: "compile", flavor }) : new M6502(board, flavor);
+		cpu.reset();
+		setUp(board, cpu);
+		return { board, cpu };
+	};
+	const a = make(true);
+	const b = make(false);
+	const korz = a.cpu as Korz6502;
+	while (a.board.cycles < cycles) {
+		const at = korz.pc;
+		korz.step();
+		for (let n = 0; n < korz.lastRun; n++) b.cpu.step();
+		for (const r of ["pc", "a", "x", "y", "s", "p", "cycles"] as const) if (korz[r] !== b.cpu[r]) assert.fail(`${r} is ${korz[r]}, not ${b.cpu[r]}, after the block at $${at.toString(16)}, cycle ${a.board.cycles}`);
+	}
+	assert.equal(a.board.cycles, b.board.cycles);
+	assert.deepEqual(a.board.ram, b.board.ram);
+	assert.deepEqual(a.board.state(), b.board.state());
+	if (a.board instanceof Apple2e) assert.deepEqual(a.board.aux, (b.board as Apple2e).aux);
+	return a.board;
+}
+
+for (const which of ["apple2plus", "apple2e"] as const) {
+	test(`${which}: DOS 3.3 boots the same on the compiler and the switch, block by block`, () => {
+		const image = new Uint8Array(readFileSync(join(ROMS, "../../disks/apple2/dos33/dos-3.3-january-1983.dsk")));
+		sideBySide(which, 14_000_000, (board) => {
+			const disk = new DiskII(rom("diskii.rom"));
+			disk.insert(1, image, "dos.dsk");
+			board.plug(6, disk);
+		});
+	});
+
+	test(`${which}: a store onto the next instruction, and a bank switched under the block, are seen at once`, () => {
+		sideBySide(which, 60_000, (board, cpu) => {
+			board.ram.set([
+				0xa9, 0xe8, 0x8d, 0x05, 0x08, // LDA #$E8, STA $0805: the next opcode becomes INX
+				0xea, 0xa9, 0xea, 0x8d, 0x05, 0x08, // and then NOP again
+				0x2c, 0x8b, 0xc0, 0x2c, 0x8b, 0xc0, // write the card's bank 1
+				0xa9, 0x60, 0x8d, 0x00, 0xd0, // RTS at $D000
+				0x20, 0x00, 0xd0, 0x4c, 0x00, 0x08,
+			], 0x800);
+			cpu.pc = 0x800;
+			cpu.s = 0xff;
+		});
+		// LDA $C08A from $D000 itself: the ROM comes back under the block that is running.
+		sideBySide(which, 60_000, (board, cpu) => {
+			board.read(0xc08b);
+			board.read(0xc08b);
+			[0xad, 0x8a, 0xc0, 0xe8, 0xc8, 0x4c, 0x00, 0xd0].forEach((v, i) => board.write(0xd000 + i, v));
+			cpu.pc = 0xd000;
+			cpu.s = 0xff;
+		});
+	});
+}
+
+test("the //e's bank switches are seen inside a block: RAMRD changes the code it is running from", () => {
+	sideBySide("apple2e", 60_000, (board, cpu) => {
+		const e = board as Apple2e;
+		// Main: STA $C003 (read aux), INX, JMP. Aux: the same place holds INY, STA $C002, JMP.
+		e.ram.set([0x8d, 0x03, 0xc0, 0xe8, 0xe8, 0xe8, 0xe8, 0x4c, 0x00, 0x08], 0x800);
+		e.aux.set([0x8d, 0x03, 0xc0, 0xc8, 0x8d, 0x02, 0xc0, 0x4c, 0x00, 0x08], 0x800);
+		cpu.pc = 0x800;
+	});
+});
+
+test("a compiled loop stops within a pass of the cycle it is given", () => {
+	const board = new Apple2Plus(rom("apple2plus.rom"));
+	const cpu = new Korz6502(board, { korz: "compile" });
+	board.ram.set([0xe8, 0x8d, 0x00, 0x03, 0x4c, 0x00, 0x08], 0x800);
+	cpu.pc = 0x800;
+	for (let until = cpu.cycles + 50; until < 3000; until += 50) {
+		while (cpu.cycles < until) cpu.step(until);
+		assert.ok(cpu.cycles - until <= PASS_CYCLES);
+		assert.ok(cpu.cycles - until < 10, "this loop's pass is 9 cycles");
 	}
 });

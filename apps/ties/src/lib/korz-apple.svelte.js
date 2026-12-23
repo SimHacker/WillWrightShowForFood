@@ -23,6 +23,7 @@ import {
 	DiskII,
 	HIRES_PALETTE,
 	Korz6502,
+	PASS_CYCLES,
 	M6502,
 	MemoryStore,
 	ScreenTalk,
@@ -529,7 +530,7 @@ class KorzApple {
 		if (videx) board.plug(3, videx);
 		const mockingboard = new Mockingboard();
 		board.plug(4, mockingboard);
-		const cpu = this.rung === 'switch' ? new M6502(board, e ? 'wdc65c02' : 'nmos') : new Korz6502(board, { korz: this.rung, flavor: e ? 'wdc65c02' : 'nmos' });
+		const cpu = this.rung === 'switch' ? new M6502(board, e ? 'wdc65c02' : 'nmos') : new Korz6502(board, { korz: this.rung, after: 64, flavor: e ? 'wdc65c02' : 'nmos' });
 		board.wire(cpu);
 		cpu.reset();
 		return { board, cpu, disk, videx, mockingboard, inDrive };
@@ -646,8 +647,9 @@ class KorzApple {
 			trace.record(pc, board.peek(pc), board.peek((pc + 1) & 0xffff), board.peek((pc + 2) & 0xffff), cpu.a, cpu.x, cpu.y, cpu.p, cpu.s);
 		}
 		const compiled = 'compiler' in cpu && !!cpu.compiler;
-		const alone = compiled && (trace || this.traceMs > 0 || limit - board.cycles <= 80);
+		const alone = compiled && (trace || this.traceMs > 0 || limit - board.cycles <= PASS_CYCLES);
 		if (alone) cpu.one();
+		else if (compiled) cpu.step(cpu.cycles + (limit - board.cycles) - PASS_CYCLES);
 		else cpu.step();
 		if (this.#reading === 'printed' && cpu.pc === COUT1) this.#talk.print(cpu.a, board.cycles, board.key >= 0x80);
 		// A lone instruction runs no block, so it counts where its PC lands.

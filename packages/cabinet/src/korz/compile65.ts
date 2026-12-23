@@ -1,3 +1,4 @@
+import { OPS65, OPS65C02 } from "../m6502/disasm65.js";
 import { cpuInterrupt, cpuPerform, type M6502 } from "../m6502/m6502.js";
 
 /**
@@ -5,12 +6,15 @@ import { cpuInterrupt, cpuPerform, type M6502 } from "../m6502/m6502.js";
  * a store, or an opcode this file does not inline. The generated function writes each bus cycle
  * out as a read or a write, so the scanner and the disk still see it, and V8 sees one function
  * rather than a call per operand. The opcode bytes are only peeked, to choose the block; the
- * guard reads them again and throws the block away when one has changed.
+ * guard reads them again and throws the block away when one has changed. A bus that counts the
+ * changes to compiled code (`epoch`) spares the guard until the count moves.
  *
  * What is inlined is the common straight-line set: loads, stores, the logic ops, compare,
- * transfers, increment and decrement, the flag ops, NOP, branches, and absolute JMP. A store
- * ends the block, so a write onto the next instruction is compiled after it lands. Everything
- * else is one call to the switch. A branch back to the block's own address repeats there, up
+ * transfers, increment and decrement, the flag ops, NOP, branches, and absolute JMP. Everything
+ * else is a call to the switch, and the block goes on after it unless it went somewhere else. After
+ * an access that moved the bus's count, by a write onto compiled code or a bank switch, the block
+ * stops there, so what runs next is what is there now. On a bus that does not count, a store ends
+ * the block, and so does an opcode that is not inlined. A branch back to the block's own address repeats there, up
  * to a bound, and then the call returns. The poll runs between instructions. A pin that wins
  * is taken there, and the instruction it beat is left for later.
  */
@@ -28,6 +32,12 @@ const readAt = (name: string, addr: string): string =>
 	`let ${name}=0;do{m.cycles++;${name}=m.bus.read(${addr})&255;}while(!m.ready);`;
 
 const TEMPLATES: (Tmpl | undefined)[] = [];
+/** The inlined stores. */
+const STORES = new Set<number>();
+/** What the switch runs that does not go on to the next instruction. */
+const LEAVES = new Set(["BRK", "JSR", "RTS", "RTI", "JMP", "JAM", "BRA", "BBR", "BBS", "WAI", "STP"]);
+/** Modes that touch nothing but the instruction itself. The implied ones can push. */
+const QUIET = new Set(["acc", "imm"]);
 
 function op(code: number, len: number, body: string, stop = false): void {
 	TEMPLATES[code] = { len, body, stop };
@@ -42,6 +52,7 @@ function load(code: number, len: number, reg: string, fetch: string): void {
 }
 
 function store(code: number, len: number, reg: string, fetch: string): void {
+	STORES.add(code);
 	op(code, len, `${fetch}m.cycles++;m.bus.write(a,m.${reg}&255);`, true);
 }
 
@@ -133,10 +144,12 @@ branch(0xf0, "(m.p&2)!==0");
 op(0x4c, 3, `${nextInto("op")}${nextInto("lo")}${nextInto("hi")}m.pc=(hi<<8)|lo;`, true);
 
 const MAX_INSNS = 24;
+/** No pass through a block takes longer, in cycles: 24 of the longest instruction, and an interrupt. */
+export const PASS_CYCLES = MAX_INSNS * 8 + 8;
 /** A branch back to the same address stays in this call, so the caller is not paid per iteration. */
 const STAY = 64;
 
-type Gen = (m: M6502, perform: typeof cpuPerform, interrupt: typeof cpuInterrupt) => number;
+type Gen = (m: M6502, perform: typeof cpuPerform, interrupt: typeof cpuInterrupt, until: number) => number;
 
 /** A machine the compiler can fall back into: one sea step. */
 export type Compilable = M6502 & { one(): void; lastRun: number };
@@ -146,7 +159,7 @@ function pollAt(at: number): string {
 	return `if(m.nmi&&!m.nmiPrev)m.nmiPending=true;m.nmiPrev=m.nmi;{const delayed=m.irqDelay,late=m.irqLate;m.irqDelay=false;m.irqLate=false;if(m.nmiPending){m.nmiPending=false;m.pc=${at};interrupt(m,0xfffa);return n+1;}if(!delayed&&m.irq&&(late||(m.p&4)===0)){m.pc=${at};interrupt(m,0xfffe);return n+1;}}`;
 }
 
-/** One opcode a block was compiled from. `inlined` is false for the switch call a block can start with. */
+/** One opcode a block was compiled from. `inlined` is false for a call to the switch. */
 export type BlockOp65 = { readonly at: number; readonly op: number; readonly inlined: boolean };
 
 /** A block as a browser sees it: where it starts, its opcodes, its source, and how much it has run. */
@@ -162,6 +175,12 @@ export type Block65 = {
 	readonly builtAt: number;
 };
 
+/** A block with its function, kept by entry address. */
+type Built = { readonly fn: Gen; readonly info: Block65 };
+
+/** Blocks kept before all are dropped and built again as they are run. */
+const MOST = 8192;
+
 /** A block thrown away because an opcode under it changed. */
 export type Dropped65 = { readonly entry: number; readonly size: number; readonly runs: number; readonly at: number; readonly was: number; readonly now: number; readonly cycles: number };
 
@@ -173,56 +192,55 @@ export class Compiler65 {
 	invalidated = 0;
 	/** The last few drops, newest last. */
 	readonly dropped: Dropped65[] = [];
-	private readonly blocks = new Map<number, Gen>();
-	private readonly sources = new Map<number, Block65>();
-	private hotPc = -1;
-	private hotFn: Gen | null = null;
-	private hotInfo: Block65 | null = null;
+	private blocks: (Built | undefined)[] = new Array<Built | undefined>(0x10000).fill(undefined);
+	private held = 0;
 
-	constructor(private readonly cpu: Compilable) {}
+	/** How often each address has been come to and not compiled. */
+	private readonly seen = new Uint8Array(0x10000);
+
+	/** `after`: an address runs one instruction at a time this many times before it is compiled, up to 255. */
+	constructor(private readonly cpu: Compilable, private readonly after = 0) {}
 
 	/** The blocks in use, by entry address. */
 	list(): Block65[] {
-		return [...this.sources.values()].sort((a, b) => a.entry - b.entry);
+		return this.blocks.flatMap((b) => (b ? [b.info] : []));
 	}
 
 	flush(): void {
-		this.blocks.clear();
-		this.sources.clear();
-		this.hotPc = -1;
-		this.hotFn = null;
-		this.hotInfo = null;
+		this.blocks.fill(undefined);
+		this.held = 0;
 	}
 
 	/**
 	 * One block. A branch back to its own address repeats inside the block, up to a bound,
 	 * so the caller is not paid per iteration. The count is switch steps. A changed opcode
-	 * drops the block and one sea step runs in its place.
+	 * drops the block and one sea step runs in its place. A loop stops repeating at cycle `until`; a
+	 * pass already begun goes to its end, at most `PASS_CYCLES`.
 	 */
-	step(): number {
+	step(until = Infinity): number {
 		const pc = this.cpu.pc & 0xffff;
-		const fn = this.block(pc);
-		if (!fn) {
+		let block = this.blocks[pc];
+		if (!block && this.seen[pc]! < this.after) {
+			this.seen[pc]! += 1;
 			this.cpu.one();
 			return this.cpu.lastRun;
 		}
-		const n = fn(this.cpu, cpuPerform, cpuInterrupt);
-		const info = this.hotInfo;
+		block ??= this.build(pc) ?? undefined;
+		if (!block) {
+			this.cpu.one();
+			return this.cpu.lastRun;
+		}
+		const n = block.fn(this.cpu, cpuPerform, cpuInterrupt, until);
 		if (n < 0) {
-			if (info) this.logDrop(info);
-			this.blocks.delete(pc);
-			this.sources.delete(pc);
+			this.logDrop(block.info);
+			this.blocks[pc] = undefined;
+			this.held -= 1;
 			this.invalidated += 1;
-			this.hotPc = -1;
-			this.hotFn = null;
-			this.hotInfo = null;
 			this.cpu.one();
 			return this.cpu.lastRun;
 		}
-		if (info) {
-			info.runs += 1;
-			info.retired += n;
-		}
+		block.info.runs += 1;
+		block.info.retired += n;
 		return n;
 	}
 
@@ -233,55 +251,45 @@ export class Compiler65 {
 		if (this.dropped.length > DROP_LOG) this.dropped.shift();
 	}
 
-	private block(pc: number): Gen | null {
-		if (pc === this.hotPc) return this.hotFn;
-		let fn = this.blocks.get(pc);
-		if (!fn) {
-			const peek = this.cpu.bus.peek?.bind(this.cpu.bus);
-			if (!peek) return null;
-			fn = this.compile(pc, peek);
-			this.blocks.set(pc, fn);
-			if (this.blocks.size > 1024) {
-				const oldest = this.blocks.keys().next().value;
-				if (oldest !== undefined) {
-					this.blocks.delete(oldest);
-					this.sources.delete(oldest);
-				}
-			}
-		}
-		this.hotPc = pc;
-		this.hotFn = fn;
-		this.hotInfo = this.sources.get(pc) ?? null;
-		return fn;
+	private build(pc: number): Built | null {
+		const peek = this.cpu.bus.peek?.bind(this.cpu.bus);
+		if (!peek) return null;
+		if (this.held >= MOST) this.flush();
+		this.held += 1;
+		return (this.blocks[pc] = this.compile(pc, peek));
 	}
 
-	private compile(entry: number, peek: (addr: number) => number): Gen {
+	private compile(entry: number, peek: (addr: number) => number): Built {
 		const guards: string[] = [];
 		const parts: string[] = [];
 		const ops: BlockOp65[] = [];
 		let at = entry & 0xffff;
+		const bus = this.cpu.bus;
+		const counted = (a: number): boolean => bus.compiled !== undefined && (a < 0xc000 || a >= 0xd000);
+		const promised = counted(at);
+		const table = this.cpu.flavor === "wdc65c02" ? OPS65C02 : OPS65;
 		for (let i = 0; i < MAX_INSNS; i++) {
+			if (counted(at) !== promised) break;
 			const opcode = peek(at) ?? 0;
-			guards.push(`m.bus.peek(${at})!==${opcode}`);
 			const tmpl = TEMPLATES[opcode];
-			const poll = pollAt(at);
-			if (!tmpl) {
-				if (i === 0) {
-					parts.push(`{${poll}${nextInto("op")}perform(m,op);n++;}`);
-					ops.push({ at, op: opcode, inlined: false });
-				}
-				break;
-			}
-			parts.push(`{${poll}${tmpl.body}n++;}`);
-			ops.push({ at, op: opcode, inlined: true });
-			at = (at + tmpl.len) & 0xffff;
-			if (tmpl.stop) break;
+			if (!tmpl && !promised && i > 0) break;
+			const info = table[opcode]!;
+			const stop = tmpl ? tmpl.stop && (!promised || !STORES.has(opcode)) : !promised || info.undocumented || LEAVES.has(info.mnemonic.slice(0, 3));
+			const moved = promised && !stop && !QUIET.has(info.mode) ? "if(m.bus.epoch!==seen)return n;" : "";
+			guards.push(`m.bus.peek(${at})!==${opcode}`);
+			parts.push(`{${pollAt(at)}${tmpl ? tmpl.body : `${nextInto("op")}perform(m,op);`}n++;${moved}}`);
+			ops.push({ at, op: opcode, inlined: tmpl !== undefined });
+			at = (at + info.bytes) & 0xffff;
+			if (stop) break;
 		}
+		if (promised) for (const o of ops) bus.compiled![o.at] = 1;
+		const same = `if(${guards.join("||")})return -1;`;
+		const check = promised ? `if(m.bus.epoch!==seen){${same}seen=m.bus.epoch;}` : same;
 		const hex = entry.toString(16).padStart(4, "0");
-		const source = `"use strict";let n=0;if(${guards.join("||")})return -1;const entry=m.pc;for(let spins=0;spins<${STAY};spins++){\n${parts.join("\n")}\nif(m.pc!==entry)return n;}\nreturn n;\n//# sourceURL=korz65/blk-${hex}.js`;
-		const fn = new Function("m", "perform", "interrupt", source) as Gen;
-		this.sources.set(entry, { entry, size: parts.length, source, ops, runs: 0, retired: 0, builtAt: this.cpu.cycles });
+		const source = `"use strict";let seen=${bus.epoch ?? 0};return function(m,perform,interrupt,until){let n=0;${check}const entry=m.pc;for(let spins=0;spins<${STAY};spins++){\n${parts.join("\n")}\nif(m.pc!==entry||m.cycles>=until)return n;}\nreturn n;\n};\n//# sourceURL=korz65/blk-${hex}.js`;
+		const fn = (new Function(source) as () => Gen)();
+		const info: Block65 = { entry, size: parts.length, source, ops, runs: 0, retired: 0, builtAt: this.cpu.cycles };
 		this.built += 1;
-		return fn;
+		return { fn, info };
 	}
 }
