@@ -1,0 +1,180 @@
+
+% "@(#)graphobj.ps 3.2 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	graphobj.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Defines the class GraphObject son of RootObject father
+%	of all other HyperNeWS objects.
+%
+%	Note that every object will have these instance variables.
+%	EG: Every object has a reference to its parent-stack (MyStack).
+%	The parent-stack of a stack is the stack self.
+
+%######################################################################
+
+/GraphObject /RootObject
+dictbegin
+
+(The matrix which defines the coordinate
+system in which the object is displayed.
+Before using, it is concatenated to
+the stack's matrix.)
+	/Matrix		[1 0 0 1 0 0] 	idef
+
+(The width of the object in its own
+coordinate system.)
+	/Width		0		idef
+
+(The height of the object in its own
+coordinate system.)
+	/Height		0		idef
+
+(A reference to the stack to which this
+object belongs. For stacks, this is identical
+to 'Self'.)
+	/MyStack	null		idef
+
+(The script of the object. A textual version
+of user-defined methods.)
+	/Script		EmptyScript	idef
+
+(The object dictionary.  Can be set by the user
+and is saved with all its values.)
+	/LocalDict	LocalDictDefaultSize dict idef
+
+dictend
+dictbegin
+
+%######################################################################
+%	Matrix operations
+
+/x {	% -- x
+	Matrix 4 get
+} def
+
+/y {	% -- x
+	Matrix 5 get
+} def
+
+/InitMatrix {	% --
+	Matrix SetMatrix 0 -1 translate
+} def
+
+%######################################################################
+%	Handle the canvas of the object
+
+/MyCanvas {	% -- canvas
+	MyStack /MyCanvas get
+} def
+
+/SetCanvas {	% --
+	currentcanvas MyCanvas ne {MyCanvas setcanvas} if InitMatrix
+} def
+
+%######################################################################
+%	The edit grid of the parent-stack
+
+/EditGrid {
+	MyStack /EditGrid get
+} cdef
+
+%######################################################################
+%	Handle the script of an object.
+%	SetScript is called from PutScript in script.ps
+
+(listofnames --
+Warn of redefinition of protected names.)
+
+/InvalidScriptNames {	% array --
+	[exch] /InvalidNames /ScriptInfo Send
+} mdef
+
+(text --
+Change the script of the object.)
+
+/SetScript {	% script --
+	NIL /OnClose Self Send
+
+	% cleanout the old stuff
+	ClassDict ObjectType get /Instance get
+	Self {pop 2 copy known {pop} {Self exch undef} ifelse} forall pop
+
+	% set and execute the new script
+	/Script 1 index store
+	ExecScript not {
+		NIL /ErrorInScript /ScriptInfo Send
+	} if
+	currentdict /Self currentdict put
+
+	% Check variables and methods
+	10 dict begin
+	/Meth ClassDict ObjectType get /Methods get def
+	/Inst ClassDict ObjectType get /Instance get def
+	[
+		Self /ProtectedDicts known {
+			Self /ProtectedDicts undef
+			/ProtectedDicts
+		} if
+		Self {
+			pop Inst 1 index known Meth 2 index known or {pop} {
+				ProtectedDicts {
+					% name dict --
+					1 index known {dup exit} if
+				} forall pop
+			} ifelse
+		} forall
+	] dup {Self exch undef} forall
+	end
+	dup length 0 gt {[exch] /InvalidScriptNames Self Send} {pop} ifelse
+
+	MyStack /Updated? true put
+	NIL /OnOpen Self Send
+} mdef
+
+(--
+Show the ScriptInfo stack for this object.)
+
+/ScriptInfo {	% --
+	NIL /Init /ScriptInfo Send
+} mdef
+
+%######################################################################
+%	Locking updates
+%	When updates are locked, the affected are of the stack is
+%	accumelated in the UpdateRect variable of the parent-stack.
+%	This is done in cooperation with the NeedsUpdate? and
+%	NeedsDraw? routines of the CardObject class.
+
+/UpdateLocked? {% -- flag
+	MyStack /UpdateLock get 0 gt
+} cdef
+
+/LockUpdate {	% --
+	MyStack /UpdateLock 2 copy get 1 add put
+} cdef
+
+/UnLockUpdate {	% --
+	MyStack /UpdateLock 2 copy get 1 sub 0 max put
+	UpdateLocked? not {
+		MyStack /UpdateRect known {
+			SetCanvas newpath initmatrix
+			MyStack /UpdateRect get aload pop rectpath ClipCanvas
+			/Draw MyStack QuickSend
+			SetCanvas initclip clippath ClipCanvas
+			MyStack /UpdateRect undef
+		} if
+	} if
+} cdef
+
+%######################################################################
+%	Ingore these for now. They'll be redefine later in super-classes.
+
+/OnStackSize 	nullproc cdef
+/OnOpen 	nullproc cdef
+/OnClose 	nullproc cdef
+
+dictend DefineClass
+

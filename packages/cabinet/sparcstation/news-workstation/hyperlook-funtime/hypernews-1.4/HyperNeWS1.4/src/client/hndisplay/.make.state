@@ -1,0 +1,4 @@
+.MAKE_VERSION:	VERSION-1.0
+.BUILT_LAST_MAKE_RUN:
+clean:
+	/bin/rm -f hndisplay *.aux *.dvi *.lof *.toc *.dvi-log *.log *.out *.o *.s core a.out lex.yy.c y.tab.c ,* .make.state

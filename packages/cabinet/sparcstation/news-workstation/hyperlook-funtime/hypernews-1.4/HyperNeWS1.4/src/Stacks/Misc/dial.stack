@@ -1,0 +1,112 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (dial) BO
+DS (Tue 5 Dec 1989 16:06) (Thu 20 Sep 1990 11:52) 607 149 false false false
+true true 400 300 (tim) null 5 10 BD
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL true 1 0.72 0.65 0.75 1 RE
+MX 0 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ]
+[ 8 8 ] [ 8 0 ] [ 0 0 ] ] PO
+MX 8 8 508 308 true BL true 1 0.89 0.76 1 1 RE
+MX 508 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 16 16 ] [ 16 0 ] [ 8 0 ]
+[ 8 8 ] [ 0 8 ] [ 0 16 ] ] PO
+MX 0 0 524 340 true BL false WH 1 RE
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ /Button (PreviousButton) BO
+425 20 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (PreviousButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [ [ 24 32 ] [ 24 24 ] [ 32
+24 ] [ 32 8 ] [ 24 8 ] [ 24 0 ] [ 0 16 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 24 32 ] [ 24 24 ] [ 32 24 ] [ 32 8 ] [ 24 8
+] [ 24 0 ] [ 0 16 ] ] PO
+] ME
+] ME
+ED
+0 SD
+DD
+DO
+/Action { 
+    NIL /GoPreviousCard ParentSend 
+} def
+$
+/Button (NextButton) BO
+470 20 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (NextButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [ [ 0 24 ] [ 8 24 ] [ 8 32
+] [ 32 16 ] [ 8 0 ] [ 8 8 ] [ 0 8 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 0 24 ] [ 8 24 ] [ 8 32 ] [ 32 16 ] [ 8 0 ] [
+8 8 ] [ 0 8 ] ] PO
+] ME
+] ME
+ED
+14 #g DO
+/Action { 
+    [MyStack /CurrentCard get IndexCard] /SetValue /xx Send
+    NIL /GoNextCard ParentSend 
+} def
+$
+] 14 #g DO
+$
+[ /Slider (thedial) BO
+10 15 305 300 /Courier 16 BL WH true false 83 (Dial) true true false true 0 100
+0 0 0 0.25 1 1 1 0.75 /Bar 100 SD
+(BossColor) [ 0.95 0.5 0.55 0 ] def
+(PointColor) [ 0 0 0 0 ] def
+DD
+DO
+(dial.script) IncludeScript
+$
+/Slider (#6) BO
+385 85 25 180 /Times-Roman 18 BL WH true false 83 () true true true true 0 100
+0.5 0.5 0.8 0.25 0.7 0.7 0.7 0.75 /Bar 14 #g DO
+/Action {
+    [Value] /UpdateValue /thedial Send
+} def
+$
+] 14 #g DO
+$
+/Card (#7) BO
+8 #g [ ] 14 #g DO
+$
+] [ /Button (#2) BO
+465 319 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (PushButton) 10 14
+/Drawing BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 8 8 8 true BL false WH 1 0 LI
+MX 0 4 12 12 true BL false WH 1 0 LI
+MX 4 0 12 12 true BL false WH 1 0 LI
+MX 8 0 8 8 true BL false WH 1 0 LI
+MX 4 4 8 8 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+14 #g DO
+/Action { 
+    NIL /CloseStack MyStack Send 
+} def
+$
+/EditText (Title) BO
+25 320 145 20 /Helvetica-BoldOblique 16 BL 1 0.72 0.65 0.5 true false [ (dial) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 4 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL 1 0.72 0.65 1 0 0 0 10 14 #g DO
+/OnOpen {  
+    MyStack /ObjectName get 32 string cvs SetValue
+} def
+$
+] { 0 0 moveto 0 341 lineto 525 341 lineto 525 0 lineto closepath }
+14 #g DO
+/SaveStack {
+    /SaveStack SuperDo
+    NIL /OnOpen /Title Send
+} def
+$
+HNEnd

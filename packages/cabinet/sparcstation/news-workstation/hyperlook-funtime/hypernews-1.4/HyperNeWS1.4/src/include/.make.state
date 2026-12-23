@@ -1,0 +1,11 @@
+.MAKE_VERSION:	VERSION-1.0
+install:.RECURSIVE images install Makefile ../../Makefile.param
+install:
+	install -d /usr/src/HyperNeWS1.4/include
+	install -m 444 hypernews.h /usr/src/HyperNeWS1.4/include
+	for i in images ; do  echo "Installing subdirectory $i";  (cd $i ; make install) ;  done
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE images clean Makefile ../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:
+	for i in images ; do  echo "Cleaning subdirectory $i";  (cd $i ; make clean) ;  done

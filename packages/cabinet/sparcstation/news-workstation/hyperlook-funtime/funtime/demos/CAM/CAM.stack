@@ -1,0 +1,1676 @@
+% demos/CAM/CAM.stack: the Cellular Automata Machine (Don Hopkins)
+%
+% Funtime source. Shipped plain in distribution/openlook-cdrom/CAM.tar.Z, CAM/CAM.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (CAM) (/JournalSend { % [args] /msg => -
+%  dup DEBUG
+  Target Send
+} def
+
+/InitUI {
+  [/Intro] /GotoCard MyStack Send
+  [-1] /SetValue /HeatSlider Send
+  [0] /SetValue /DelaySlider Send
+  [[0]] /Select /RuleList Send
+  /FutureModel shareddict /SharedModels get /CAMFuture get def
+  /PastModel shareddict /SharedModels get /CAMPast get def
+  FutureModel /filename get PastModel /filename get
+  \(rm -f "%" "%"\) sprintf 
+  runprogram
+  FutureModel /views get {
+    NIL /ConnectModel 3 -1 roll Send
+  } forall
+} def
+
+/LoadedRule { % filename => -
+  \(.rule\) search {
+    3 1 roll pop pop
+  } if
+  \(.info\) append
+  ExtendFileName
+  \(r\) {file} stopped { [[\(\)]] dup } {
+    /f exch def
+    [ [ f 1024 string readline pop 
+        { \( \) search { 3 1 roll pop } { exit } ifelse
+        } loop
+    ] ]
+    [ [ { f 1024 string readline not { exit } if
+        } loop
+    ] Text2Str ]
+    /f null def
+  } ifelse
+  /SetValue /RuleDescription Send
+  /SetValue /ConfigList Send
+} def
+
+/LoadConfig { % filename => -
+  ExtendFileName
+  { { run } stopped { beep } if
+  } fork /ProcessName \(CAM Config Loader\) put
+} def
+
+/ConfigFile null def
+
+/SaveConfig { % filename => -
+  \(w\) {file} stopped { beep } {
+    /ConfigFile exch def
+    SaveCanvas
+    ConfigFile flushfile
+    ConfigFile closefile
+    /ConfigFile null def
+  } ifelse
+} def
+
+/LoadCanvas {
+  [ currentfile readcanvas
+    {imagecanvas}
+  ] /PaintOnModel /CAMView Send
+} def
+
+/SaveCanvas {\000beep
+  [ { ConfigFile \(LoadCanvas\\n\) writestring
+      ConfigFile writecanvas beep }
+  ] /PaintOnModel /CAMView Send
+} def) BO
+        [ 1 0 0 1 0 0 ] 520 468 null null DG
+        /HelpText null def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /SelectColor 1 0 0 rgbcolor def
+            /ResizeColor 0 0 0 rgbcolor def
+            /CenterColor 0 0 0 rgbcolor def
+            /DragColor 1 0 0 rgbcolor def
+            /EditInvisible? true def
+            /EditorGrid 4 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO /Button (#IconifyButton) (/Action {	% --
+	NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {	% --
+	NeedsDraw? {
+		DrawingData null eq {/OnMouse super send} {
+			Path {
+				/Value 0 3 -1 roll 
+				{1 add} if store Draw
+			} TrackMouse {
+				/Value 0 store Draw
+				[Value] /Action Self Send
+			} if
+		} ifelse
+	} if
+} def) BO
+            [ 1 0 0 1 10 438 ] 20 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
+            /HelpText (This is the close button. Press this button to iconify the stack.) def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                336 472 ME ED def
+            /Alternating? true def
+        DO /Field (StackName) (/OnStack {	% --
+	MyStack /ObjectName get SetValue
+} def
+
+/OnOpen {	% --
+	OnStack
+} def) BO
+            [ 1 0 0 1 30 438 ] 55 25 0 #g null DG
+            /LucidaSans-BoldItalic 18 0 0.62 0.5 rgbcolor 1 1 1 rgbcolor true false (CAM) () DC
+            /HelpText (This is the title of the stack.) def
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Left def
+            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Button (#NextButton) (/Action {	% --
+	NIL /GoNextCard ParentSend 
+} def) BO
+            [ 1 0 0 1 118 438 ] 20 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (NextButton) DC
+            /HelpText
+                (This is a  button. It takes you to the next card of the stack. Use the left mouse button.ton.)
+                def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 16 18 false Bl false Wh 1 DR [ 0.5 0 0 0.5 0 0 32 36 false Bl
+                false Wh 1 DR [ MX 0 0 32 32 false Bl true 0.5 0.5 0.5 1 [ 0 8 8 8 8 0 32 16 8 32 8
+                24 0 24 ] PO MX 0 4 32 32 true Bl true 0.5 0.87 0.75 1 [ 0 8 8 8 8 0 32 16 8 32 8 24
+                0 24 ] PO ] ME ] 336 464 ME ED def
+        DO /Button (#27) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+            [ 1 0 0 1 148 440 ] 48 20 0 #g null DG
+            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Intro) DC
+            /HelpText (Press this to go to the introduction card.) def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 25 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (#37) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+            [ 1 0 0 1 204 440 ] 72 20 0 #g null DG
+            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Controls) DC
+            /HelpText (Press this to go to the simulation controls card.) def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 25 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (#25) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+            [ 1 0 0 1 284 440 ] 52 20 0 #g null DG
+            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Rules) DC
+            /HelpText (Press this to go to the cellular automata rules card.) def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 25 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (#5) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+            [ 1 0 0 1 344 440 ] 56 20 0 #g null DG
+            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Editor) DC
+            /HelpText (Press this to go to the cell editor controls card.) def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 25 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (#26) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+            [ 1 0 0 1 408 440 ] 56 20 0 #g null DG
+            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Views) DC
+            /HelpText (Press this to go to the 3x3 view card.) def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 25 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (#4) (/OnMouse {} def) BO
+            [ 1 0 0 1 12 302 ] 130 130 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 0 rgbcolor true false 0 (Button) DC
+            /GlueN false def
+            /GlueE false def
+            /GlueS false def
+            /GlueW false def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (PowerSwitch2) (/OnOpen {
+  /Value MyStack /PowerSwitch FindObject send
+  SetValue
+} def
+
+/Action {
+  1 eq { /Stop } { /Start } ifelse
+  NIL exch /DelaySlider Send
+} def) BO
+            [ 1 0 0 1 480 436 ] 40 31 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a knife switch. It turns the simulation on and off. ) def
+            /GlueN false def
+            /GlueE false def
+            /GlueS true def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 49.97 42.1249 false Bl false Wh 1 DR [ 0.19 0 0 0.19 0 0 263
+                221.71 false Bl false Wh 1 DR [ 1.01949e-16 1.665 1.665 -1.01949e-16 8.70999 0 40
+                104 false Bl false Wh 1 DR [ MX 32 8 8 96 false Bl false Wh 1 DR [ MX 0 0 8 72 true
+                Bl true 0.5 0.75 0.75 1 RE MX 0 64 8 32 true Bl true 1 0.87 0.5 1 4 RR ] ME MX 0 0
+                40 96 false Bl false Wh 1 DR [ MX 0 0 24 96 true Bl true 0.75 0.5 0.25 1 RE MX 24 8
+                16 8 true Bl true 0.5 0.75 0.75 1 RE MX 32 8 8 8 true Bl true Bl 1 OV MX 8 64 32 32
+                true Bl true 0.5 0.75 0.75 1 [ 0 32 0 0 8 0 32 0 32 8 8 8 8 32 ] PO MX 8 0 32 48
+                true Bl true 0.5 0.75 0.75 1 [ 0 48 0 0 8 0 8 40 32 40 32 48 8 48 ] PO ] ME ] ME MX
+                0 13.71 263 208 false Bl false Wh 1 DR [ MX 263 0 -95 13 true Bl true 0.5 0.75 0.75
+                1 RE MX 14 7 -14 201 true Bl true 0.5 0.75 0.75 1 RE ] ME 1.01949e-16 1.665 1.665
+                -1.01949e-16 0.0299988 14.28 8 8 true Bl true Bl 1 OV 1.01949e-16 1.665 1.665
+                -1.01949e-16 162.03 13.28 8 8 true Bl true Bl 1 OV ] ME 0.19 0 0 0.19 0 0 263 221.71
+                false Bl false Wh 1 DR [ -0.56943 1.5651 1.5651 0.56943 27.03 54.28 8 96 false Bl
+                false Wh 1 DR [ 45 #g 46 #g ] ME 1.01949e-16 1.665 1.665 -1.01949e-16 8.70999 0 24
+                96 true Bl true 0.75 0.5 0.25 1 RE 1.01949e-16 1.665 1.665 -1.01949e-16 22.03 39.96
+                16 8 true Bl true 0.5 0.75 0.75 1 RE 1.01949e-16 1.665 1.665 -1.01949e-16 22.03
+                53.28 8 8 true Bl true Bl 1 OV 1.01949e-16 1.665 1.665 -1.01949e-16 115.27 13.32 32
+                32 true Bl true 0.5 0.75 0.75 1 [ 0 32 0 0 8 0 32 0 32 8 8 8 8 32 ] PO 1.01949e-16
+                1.665 1.665 -1.01949e-16 8.70999 13.32 32 48 true Bl true 0.5 0.75 0.75 1 [ 0 48 0 0
+                8 0 8 40 32 40 32 48 8 48 ] PO MX 263 13.71 -95 13 true Bl true 0.5 0.75 0.75 1 RE
+                MX 14 20.71 -14 201 true Bl true 0.5 0.75 0.75 1 RE 1.01949e-16 1.665 1.665
+                -1.01949e-16 0.0299988 14.28 8 8 true Bl true Bl 1 OV 1.01949e-16 1.665 1.665
+                -1.01949e-16 162.03 13.28 8 8 true Bl true Bl 1 OV ] ME ] 309 414.29 ME ED def
+            /Alternating? true def
+        DO ] def
+        /CardList [ /Card (Intro) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ /CAMView (CAMView) () BO
+                    [ 1 0 0 1 13 303 ] 128 128 70 #g null DG
+                    /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                    /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                    /GlueN true def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW true def
+                DO /Button (#PreviousButton) (/Action {	% --
+	NIL /GoPreviousCard ParentSend 
+} def) BO
+                    [ 1 0 0 1 98 438 ] 20 20 70 #g null DG
+                    /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PreviousButton) DC
+                    /HelpText
+                        (This is a previous button. It takes you to the previous card of the stack. Use the left mouse button.)
+                        def
+                    /GlueN true def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW true def
+                    /Round 10 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Drawing def
+                    /DrawingData BD MX 0 0 16 18 false Bl false Wh 1 DR [ 0.5 0 0 0.5 0 0 32 36
+                        false Bl false Wh 1 DR [ MX 0 0 32 32 false Bl true 0.5 0.5 0.5 1 [ 0 16 24
+                        0 24 8 32 8 32 24 24 24 24 32 ] PO MX 0 4 32 32 true Bl true 0.5 0.87 0.75 1
+                        [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO ] ME ] 336 464 ME ED def
+                DO ] def
+            DO null DG
+            /HelpText (This is the introduction card.) def
+            /Objects [ /Button (#56) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+                [ 1 0 0 1 148 440 ] 48 20 69 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 1 0.75 rgbcolor true false 0 (Intro) DC
+                /HelpText (Press this to go to the introduction card.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#30) () BO
+                [ 1 0 0 1 156 404 ] 356 28 69 #g null DG
+                /LucidaSans 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (Cellular Automata Machine Simulator) () DC
+                /HelpText (This is the title!) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Center def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#29) () BO
+                [ 1 0 0 1 156 16 ] 356 280 69 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false [
+                    (This program simulates a CAM6. It has a 128x128 array of cells, )
+                    (whose values change each generation according to a rule. The rul)
+                    (e is applied uniformly to every cell, and it takes into account )
+                    (the values of the local neighboring cells. The edges wrap around) (.
+
+This program is continuously being developed and enhanced. It)
+                    ( is intended for recreational purposes only. Please mail your co)
+                    (mments and suggestions to "hopkins@turing.com" or "don@toad.com") (.
+
+See the book "Cellular Automata Machines" by Tofoli and Margo)
+                    (lis \(from MIT Press\), for more information about cellular automa)
+                    (ta and the CAM6.) ] MS () DC
+                /HelpText (This is a description of the program!) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 40 84 130 173 216 258 259 294 337 382 410 450 451 493 538 579 65536 ] def
+                /EditLines 17 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.95 0.95 0.95 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#53) (/Action {
+  /LavaLamp ShowStack
+} def) BO
+                [ 1 0 0 1 28 34 ] 44 90 69 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Press this picture to bring up the Lava Lamp simulator!) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 40 84 false Bl false Wh 1 DR [ 0.5 0 0 0.5 0 0 80 168 false
+                    Bl false Wh 2 DR [ MX 0 0 80 168 true 0.5 0.62 1 true 0.5 0.62 1 2 [ 0 0 80 0 64
+                    32 80 64 48 160 48 168 32 168 32 160 0 64 16 32 ] PO ] ME MX 0 16 40 64 true 1 1
+                    0 false Wh 1 DR [ MX -24 -16 128 128 false Bl false Wh 1 DR [ MX 0 0 128 128
+                    false Bl false Wh 1 null IM RC
+                %%raster CAM.stack.1.ras
+                IMG ] ME MX 0 0 40 64 true 1 1 0 false Wh 1 [ 24 64 16 64 0 16 8 0 32 0 40 16 ] PO ]
+                    ME ] 456 360 ME ED def
+            DO /Field (#54) () BO
+                [ 1 0 0 1 12 16 ] 84 20 69 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Lava Lamp) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#55) () BO
+                [ 1 0 0 1 156 296 ] 356 100 69 #g null DG
+                /LucidaSans-Italic 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (Copyright \2511992, by Don Hopkins. All rights reserved.
+
+This prog) (ram is provided for unrestricted use, provided that this copyrig)
+                    (ht message is preserved. There is no warranty, and no author or )
+                    (distributer accepts responsibility for any damage caused by this) ( program.) ]
+                    MS () DC
+                /HelpText (This is the copyright notice!
+Please read it carefully, there will be a quiz.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 54 55 111 165 212 65536 ] def
+                /EditLines 6 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.95 0.95 0.95 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO /Card (Controls) () BO
+            [ 1 0 0 1 0 0 ] 0 0 70 #g null DG
+            /HelpText (This is the simulation controls card.) def
+            /Objects [ /Button (#60) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+                [ 1 0 0 1 204 440 ] 72 20 91 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 1 0.75 rgbcolor true false 0 (Controls)
+                    DC
+                /HelpText (Press this to go to the simulation controls card.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Slider (DelaySlider) (/Delay 10 def
+
+/SetValue {
+  /SetValue super send
+  /Delay Value def
+  [[Value] /SetDelay] /JournalSend MyStack Send
+  [0] /SetValue [/PowerSwitch /PowerSwitch2] Send
+} def
+
+/Start {
+  Delay SetValue
+  [0] /SetValue [/PowerSwitch /PowerSwitch2] Send
+} def
+
+/Stop {
+  [[-1] /SetDelay] /JournalSend MyStack Send
+  [1] /SetValue [/PowerSwitch /PowerSwitch2] Send
+} def) BO
+                [ 1 0 0 1 172 260 ] 340 20 91 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 229 () DC
+                /HelpText
+                    (This slider controls the delay between updates of the simulation, in thousanths of a second. )
+                    def
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 500 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /Field (#45) () BO
+                [ 1 0 0 1 52 262 ] 48 22 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Delay:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Slider (HeatSlider) (/SetValue {
+  /SetValue super send
+  [[Value] /SetHeat] /JournalSend MyStack Send
+} def) BO
+                [ 1 0 0 1 172 220 ] 340 20 91 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false -1 () DC
+                /HelpText
+                    (This slider sets the heat change of the system. It's only applicable to the heat rules.)
+                    def
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue -32 def
+                /MaxValue 32 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /Button (#64) (/Action {
+  [0] /SetValue /HeatSlider Send
+} def) BO
+                [ 1 0 0 1 108 220 ] 56 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Reset) DC
+                /HelpText
+                    (This button resets the heat change of the system to 0. It's only applicable to the heat rules.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#65) () BO
+                [ 1 0 0 1 152 404 ] 360 28 91 #g null DG
+                /LucidaSans 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Simulation Controls) () DC
+                /HelpText (This is the card title.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Center def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#32) () BO
+                [ 1 0 0 1 44 222 ] 56 22 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Heat:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (PowerSwitch) (/Action {
+  1 eq { /Stop } { /Start } ifelse
+  NIL exch /DelaySlider Send
+} def) BO
+                [ 1 0 0 1 109 260 ] 64 42 91 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Button) DC
+                /HelpText [ (This is a knife switch. It turns the simulation on and off. If y)
+                    (ou set the delay with the slider, the simulation's automatically)
+                    ( turned back on.) ] MS def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 65.75 55.4275 false Bl false Wh 1 DR [ 0.25 0 0 0.25 0 0 263
+                    221.71 false Bl false Wh 1 DR [ 43 #g 53 #g 56 #g 57 #g ] ME 0.25 0 0 0.25 0 0
+                    263 221.71 false Bl false Wh 1 DR [ 59 #g 60 #g 61 #g 62 #g 63 #g 64 #g 65 #g 66
+                    #g 67 #g 68 #g ] ME ] 309 414.29 ME ED def
+                /Alternating? true def
+            DO /Button (SmallCheckBox) (/Action {
+  NIL exch 0 eq {/Show} {/Hide} ifelse /CAMView Send
+} def) BO
+                [ 1 0 0 1 172 304 ] 100 25 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Hide View)
+                    DC
+                /HelpText
+                    (Setting this check box hides the view to the left. This is useful if you only want the Lava Lamp to animate.)
+                    def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 10 def
+                /ButtonType /Check def
+                /DrawingData null def
+            DO ] def
+        DO /Card (Rules) () BO
+            [ 1 0 0 1 0 0 ] 0 0 70 #g null DG
+            /HelpText (This is the cellular automata rules card.) def
+            /Objects [ /Button (#61) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+                [ 1 0 0 1 284 440 ] 52 20 104 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 1 0.75 rgbcolor true false 0 (Rules) DC
+                /HelpText (Press this to go to the cellular automata rules card.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Text (RuleDescription) () BO
+                [ 1 0 0 1 152 168 ] 356 216 104 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (This is the 4 neighbor "Dithered Heat" rule with 256 states.
+
+Th) (e value of the cell is the sum of its four neighbors, plus the ")
+                    (Heat Change" constant \(that you can set in the "Cell Editor Cont)
+                    (rols" card\), plus the leftover heat from the last cell computed,)
+                    ( all divided by four, and the fractional leftover carried on to )
+                    (the next cell. The effect is a dithered appearance and a much mo)
+                    (re accurate heat diffusion pattern. When \(because of the heat ch)
+                    (ange constant\) the value is less than 0 or greater that 255, it )
+                    (wraps around and causes wild bubbling turbulance. This is consid) (ered a feature!
+) ] MS () DC
+                /HelpText (This is a description of the rule.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 53 61 62 118 175 233 286 346 396 446 504 550 592 65536 ] def
+                /EditLines 14 def
+                /Scroll? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.95 0.95 0.95 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /List (RuleList) (/Action {
+  [ exch [exch 0 get \(rules/%.rule\) sprintf] /LoadRule ]
+  /JournalSend MyStack Send
+} def) BO
+                [ 1 0 0 1 12 12 ] 128 260 104 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.9 0.9 0.9 rgbcolor true false [ (n-eco)
+                    (n-heat) (n-lheat) (n-dheat) (n-ldheat) (n-life) (n-brain) (n-anneal)
+                    (n-anneal4) (n-anneal8) (worms) (worms2) (worms3) (lichens) (traffic) (tron)
+                    (bball) (cball) (hglass) (gglass) (iglass) (jglass) (higlass) (x2) (banks)
+                    (frob) (greenberg) (critters) (logic) (parity) (rugs) (sim) (time-tunnel)
+                    (wavers) ] () DC
+                /HelpText [ (This scrolling list contains the names of cellular automata rule)
+                    (s. Press the left mouse button on one to select a rule. Use the )
+                    (arrow keys to move to the previous and next rule. Scroll the lis)
+                    (t by pressing the left mouse button on the scrollbar.) ] MS def
+                /FocusNr 1 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Selection [ 4 ] def
+                /Exclusive? true def
+                /Required? true def
+                /Boxed? true def
+                /Editable? true def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.95 0.95 0.95 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#66) () BO
+                [ 1 0 0 1 152 404 ] 360 28 104 #g null DG
+                /LucidaSans 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Cellular Automata Rules) ()
+                    DC
+                /HelpText (This is the card title.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Center def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /List (ConfigList) (/Action {
+  [ exch [exch 0 get \(configs/%.config\) sprintf] /LoadConfig ]
+  /JournalSend /CAMView Send
+} def) BO
+                [ 1 0 0 1 152 12 ] 356 136 104 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.9 0.9 0.9 rgbcolor true false [ (random)
+                    (lines) (colorlines) (circle) (square) (colorcircles) (colorsquares) ] () DC
+                /HelpText [ (This scrolling list contains the names of cell configurations th)
+                    (at work well with the current rule. Press the left mouse button )
+                    (on one to select a configuration. Use the arrow keys to move to )
+                    (the previous and next configuration. Scroll the list by pressing)
+                    ( the left mouse button on the scrollbar.) ] MS def
+                /FocusNr 2 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Selection [ 0 ] def
+                /Exclusive? true def
+                /Required? true def
+                /Boxed? true def
+                /Editable? true def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.95 0.95 0.95 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#8) () BO
+                [ 1 0 0 1 12 272 ] 64 20 104 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Rules:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#11) () BO
+                [ 1 0 0 1 152 384 ] 112 20 104 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Description:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#12) () BO
+                [ 1 0 0 1 152 144 ] 124 24 104 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Configurations:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO /Card (Editor) () BO
+            [ 1 0 0 1 0 0 ] 0 0 70 #g null DG
+            /HelpText (This is the cell editor controls card.) def
+            /Objects [ /Button (#62) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+                [ 1 0 0 1 344 440 ] 56 20 113 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 1 0.75 rgbcolor true false 0 (Editor) DC
+                /HelpText (Press this to go to the cell editor controls card.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#67) () BO
+                [ 1 0 0 1 152 404 ] 360 28 113 #g null DG
+                /LucidaSans 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Cell Editor Controls) () DC
+                /HelpText (This is the card title.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Center def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#39) () BO
+                [ 1 0 0 1 36 272 ] 64 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Button:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#41) () BO
+                [ 1 0 0 1 108 272 ] 60 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Pixel:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /PullDown (#18) (/Action {
+  cvi [exch] /SetValue /LeftPixel Send
+} def) BO
+                [ 1 0 0 1 36 244 ] 64 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (255) (0) (1) (2) (4)
+                    (8) (16) (32) (64) (128) ] (Left) DC
+                /HelpText [ (This pulldown sets the pixel value put down by pressing the left)
+                    ( button over the cells. You can set it to any value with the sli)
+                    (der to the right.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /ShadowSize 3 def
+                /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                /MenuFillColor 1 1 1 rgbcolor def
+                /SetLabel? false def
+                /MenuFontName /LucidaSans def
+                /MenuFontSize 14 def
+            DO /Slider (LeftPixel) () BO
+                [ 1 0 0 1 109 244 ] 256 20 113 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 7 () DC
+                /HelpText [ (This sliders sets the pixel value put down by pressing the left )
+                    (button over the cells. You can set it to common values with the )
+                    (pulldown to the left.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 255 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /PullDown (#19) (/Action {
+  cvi [exch] /SetValue /MiddlePixel Send
+} def) BO
+                [ 1 0 0 1 36 220 ] 64 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (255) (0) (1) (2) (4)
+                    (8) (16) (32) (64) (128) ] (Middle) DC
+                /HelpText [ (This pulldown sets the pixel value put down by pressing the midd)
+                    (le button over the cells. You can set it to any value with the s)
+                    (lider to the right.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /ShadowSize 3 def
+                /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                /MenuFillColor 1 1 1 rgbcolor def
+                /SetLabel? false def
+                /MenuFontName /LucidaSans def
+                /MenuFontSize 14 def
+            DO /Slider (MiddlePixel) () BO
+                [ 1 0 0 1 109 219 ] 256 20 113 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 255 () DC
+                /HelpText [ (This sliders sets the pixel value put down by pressing the middl)
+                    (e button over the cells. You can set it to common values with th)
+                    (e pulldown to the left.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 255 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /Field (#7) () BO
+                [ 1 0 0 1 36 179 ] 64 21 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Width:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Slider (LineWidth) () BO
+                [ 1 0 0 1 109 181 ] 255 20 113 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 5 () DC
+                /HelpText
+                    (This slider sets the width of the line drawn when you press the left or middle button over the cells. )
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 50 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /Field (#38) () BO
+                [ 1 0 0 1 36 144 ] 64 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Fill:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (RandomButton) (/Action {
+  [NIL /Randomize] /JournalSend MyStack Send
+} def) BO
+                [ 1 0 0 1 108 140 ] 64 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Random) DC
+                /HelpText (Pressing this button fills all the cells with random values.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (All0Button) (/Action {
+  [ [{0 setpixel clippath fill}] /PaintOnModel
+  ] /JournalSend /CAMView Send
+} def) BO
+                [ 1 0 0 1 180 140 ] 40 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (0) DC
+                /HelpText (Pressing this button fills all the cells with 0.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (All255Button) (/Action {
+  [ [{255 setpixel clippath fill}] /PaintOnModel
+  ] /JournalSend /CAMView Send
+} def) BO
+                [ 1 0 0 1 228 140 ] 40 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (255) DC
+                /HelpText (Pressing this button fills all the cells with 255.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#16) () BO
+                [ 1 0 0 1 44 102 ] 56 22 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Heat:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#33) (/Action {
+  [0] /SetValue /HeatSlider Send
+} def) BO
+                [ 1 0 0 1 108 100 ] 56 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Reset) DC
+                /HelpText
+                    (This button resets the heat change of the system to 0. It's only applicable to the heat rules.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Slider (#34) (/OnOpen {
+  /Value MyStack /HeatSlider FindObject send
+  /SetValue super send
+} def
+
+/SetValue {
+  /SetValue super send
+  [Value] /SetValue /HeatSlider Send
+} def) BO
+                [ 1 0 0 1 172 100 ] 296 16 113 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false -1 () DC
+                /HelpText
+                    (This slider sets the heat change of the system. It's only applicable to the heat rules.)
+                    def
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue -32 def
+                /MaxValue 32 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /Field (#2) () BO
+                [ 1 0 0 1 24 64 ] 76 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Clipboard:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#1) (/Action {
+  { NIL /CopyAsDrawing /CAMView Send
+  } fork /ProcessName \(Copy CAM as drawing\) put
+} def) BO
+                [ 1 0 0 1 108 60 ] 56 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Copy) DC
+                /HelpText
+                    (This button copies the cells to the clipboard. so you can paste the picture into a drawing tool!)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#3) (/Action {
+  { NIL /PasteDrawing /CAMView Send
+  } fork /ProcessName \(Paste CAM drawing\) put
+} def) BO
+                [ 1 0 0 1 172 60 ] 56 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Paste) DC
+                /HelpText
+                    (This button pastes the drawing from the Clipboard into the cells. It scales it so it just fits in the view. )
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#24) () BO
+                [ 1 0 0 1 8 24 ] 92 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Background:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#10) (/Action {
+  {
+  /X11 3 0 findpackage beginpackage
+    true setxrootpattern
+    false setxrootpattern
+  endpackage
+  UserProfile /UsePaintRoot? true put
+  [ { currentcanvas
+      gsave framebuffer setcanvas /size 1 index send grestore
+      shareddict begin
+        /TileH exch def /TileW exch def
+        /TileCanvas
+          TileW TileH 8 [TileW 0 0 TileH neg 0 TileH] null
+          framebuffer /Colormap get buildimage
+        def
+        TileCanvas setcanvas
+        imagecanvas
+      end
+    }
+  ] /PaintOnModel /CAMView Send
+  rootcanvases {
+    dup /Color get {
+      { /Paint [
+          shareddict begin
+            /gsave load
+            TileW TileH /scale load
+            TileCanvas
+            gsave self setcanvas /size self send grestore
+            /fbH exch def /fbW exch def
+            /tW fbW TileW div ceiling cvi def
+            /tH fbH TileH div ceiling cvi def
+            tH {
+              tW {
+                /dup load /imagecanvas load
+                1 0 /translate load
+              } repeat
+              tW neg 1 /translate load
+            } repeat
+            pop pop pop /pop load
+            /grestore load
+            currentdict /fbW undef currentdict /fbH undef
+          end
+        ] cvx installmethod
+      } 1 index send
+    } {
+      /Paint {
+        .5 setgray clippath fill
+      } /installmethod 3 index send
+    } ifelse
+    /damage exch send
+  } forall
+  pop
+  } fork /ProcessName \(Tile Background\) put
+} def) BO
+                [ 1 0 0 1 108 20 ] 56 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Tile) DC
+                /HelpText
+                    (This button tiles the root window background with the current set of cells.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#28) (/Action {
+  /X11 3 0 findpackage beginpackage
+    true setxrootpattern
+  endpackage
+  UserProfile /UsePaintRoot? false put
+  rootcanvases { 
+    /Paint /unpromote 2 index send
+    /damage exch send
+  } forall
+} def) BO
+                [ 1 0 0 1 172 20 ] 56 20 113 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Reset) DC
+                /HelpText (This button resets the root window background to the ugly X root weave.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO /Card (Views) () BO
+            [ 1 0 0 1 0 0 ] 0 0 70 #g null DG
+            /HelpText (This is the 3x3 view card.) def
+            /Objects [ /Button (#68) (/Action {
+  [Label cvn] /GotoCard MyStack Send
+} def) BO
+                [ 1 0 0 1 408 440 ] 56 20 137 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 1 0.75 rgbcolor true false 0 (Views) DC
+                /HelpText (Press this to go to the 3x3 view card.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#6) (/OnMouse {} def) BO
+                [ 1 0 0 1 12 46 ] 129 257 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 0 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#9) (/OnMouse {} def) BO
+                [ 1 0 0 1 141 46 ] 257 386 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0 0 0 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /CAMView (#15) () BO
+                [ 1 0 0 1 13 175 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#21) () BO
+                [ 1 0 0 1 13 47 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#13) () BO
+                [ 1 0 0 1 141 303 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#14) () BO
+                [ 1 0 0 1 141 175 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#22) () BO
+                [ 1 0 0 1 141 47 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#20) () BO
+                [ 1 0 0 1 269 303 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#17) () BO
+                [ 1 0 0 1 269 175 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /CAMView (#23) () BO
+                [ 1 0 0 1 269 47 ] 128 128 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+            DO /Field (#35) () BO
+                [ 1 0 0 1 44 14 ] 56 22 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Heat:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#36) (/Action {
+  [0] /SetValue /HeatSlider Send
+} def) BO
+                [ 1 0 0 1 108 12 ] 56 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Reset) DC
+                /HelpText
+                    (This button resets the heat change of the system to 0. It's only applicable to the heat rules.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Slider (#40) (/OnOpen {
+  /Value MyStack /HeatSlider FindObject send
+  /SetValue super send
+} def
+
+/SetValue {
+  /SetValue super send
+  [Value] /SetValue /HeatSlider Send
+} def) BO
+                [ 1 0 0 1 172 12 ] 296 16 137 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false -1 () DC
+                /HelpText
+                    (This slider sets the heat change of the system. It's only applicable to the heat rules.)
+                    def
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue -32 def
+                /MaxValue 32 def
+                /ValueColor 0 0.39 0.07 rgbcolor def
+            DO /Field (#42) () BO
+                [ 1 0 0 1 400 408 ] 32 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Fill:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#43) (/Action {
+  [NIL /Randomize] /JournalSend MyStack Send
+} def) BO
+                [ 1 0 0 1 448 404 ] 64 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Random) DC
+                /HelpText (Pressing this button fills all the cells with random values.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#44) (/Action {
+  [ [{0 setpixel clippath fill}] /PaintOnModel
+  ] /JournalSend /CAMView Send
+} def) BO
+                [ 1 0 0 1 424 380 ] 40 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (0) DC
+                /HelpText (Pressing this button fills all the cells with 0.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#46) (/Action {
+  [ [{255 setpixel clippath fill}] /PaintOnModel
+  ] /JournalSend /CAMView Send
+} def) BO
+                [ 1 0 0 1 472 380 ] 40 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (255) DC
+                /HelpText (Pressing this button fills all the cells with 255.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#47) () BO
+                [ 1 0 0 1 400 348 ] 76 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Clipboard:) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#48) (/Action {
+  { NIL /CopyAsDrawing /CAMView Send
+  } fork /ProcessName \(Copy CAM as drawing\) put
+} def) BO
+                [ 1 0 0 1 408 320 ] 48 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Copy) DC
+                /HelpText
+                    (This button copies the cells to the clipboard. so you can paste the picture into a drawing tool!)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#49) (/Action {
+  { NIL /PasteDrawing /CAMView Send
+  } fork /ProcessName \(Paste CAM drawing\) put
+} def) BO
+                [ 1 0 0 1 464 320 ] 48 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Paste) DC
+                /HelpText
+                    (This button pastes the drawing from the Clipboard into the cells. It scales it so it just fits in the view. )
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#57) () BO
+                [ 1 0 0 1 400 288 ] 92 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Background:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#58) (/Action {
+  {
+  /X11 3 0 findpackage beginpackage
+    true setxrootpattern
+    false setxrootpattern
+  endpackage
+  UserProfile /UsePaintRoot? true put
+  [ { currentcanvas
+      gsave framebuffer setcanvas /size 1 index send grestore
+      shareddict begin
+        /TileH exch def /TileW exch def
+        /TileCanvas
+          TileW TileH 8 [TileW 0 0 TileH neg 0 TileH] null
+          framebuffer /Colormap get buildimage
+        def
+        TileCanvas setcanvas
+        imagecanvas
+      end
+    }
+  ] /PaintOnModel /CAMView Send
+  rootcanvases {
+    dup /Color get {
+      { /Paint [
+          shareddict begin
+            /gsave load
+            TileW TileH /scale load
+            TileCanvas
+            gsave self setcanvas /size self send grestore
+            /fbH exch def /fbW exch def
+            /tW fbW TileW div ceiling cvi def
+            /tH fbH TileH div ceiling cvi def
+            tH {
+              tW {
+                /dup load /imagecanvas load
+                1 0 /translate load
+              } repeat
+              tW neg 1 /translate load
+            } repeat
+            pop pop pop /pop load
+            /grestore load
+            currentdict /fbW undef currentdict /fbH undef
+          end
+        ] cvx installmethod
+      } 1 index send
+    } {
+      /Paint {
+        .5 setgray clippath fill
+      } /installmethod 3 index send
+    } ifelse
+    /damage exch send
+  } forall
+  pop
+  } fork /ProcessName \(Tile Background\) put
+} def) BO
+                [ 1 0 0 1 408 260 ] 48 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Tile) DC
+                /HelpText
+                    (This button tiles the root window background with the current set of cells.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#59) (/Action {
+  /X11 3 0 findpackage beginpackage
+    true setxrootpattern
+  endpackage
+  UserProfile /UsePaintRoot? false put
+  rootcanvases { 
+    /Paint /unpromote 2 index send
+    /damage exch send
+  } forall
+} def) BO
+                [ 1 0 0 1 464 260 ] 48 20 137 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Reset) DC
+                /HelpText (This button resets the root window background to the ugly X root weave.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Tue 7 Jul 1992 1:45) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 519 466 false Bl false Wh 1 DR [ MX 0 0 519 466 true Bl true 0.87 0.87
+            0.87 1 RE ] 120 296 ME ED def
+        /StackPath { 0 0 moveto 0 467 lineto 520 467 lineto 520 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? true def
+        /ScreenX 622 def
+        /ScreenY 416 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

@@ -1,0 +1,139 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (DrawTextInfo) BO
+DS (?) (Thu 20 Sep 1990 10:08) 32 426 false true false false false 400 300 
+(arthur) /EditText (ValueField) BO
+165 30 445 215 /Courier 14 BL 0.88 0.88 0.88 1 true true [ () ] () /Left true 0 0
+0 0 0 12 [ [ 0 0 0 ] ] true false true true false 0.596 0.596 0.596 0.75 BL
+0.88 0.88 0.88 1 0 -11 0 10 32 SD
+DD
+DO
+
+/OnAscii {
+    dup 27 eq {
+        [false] /DrawPushButton /set Send
+        pop [0] /Action /set Send
+        [true] /DrawPushButton /set Send
+    } {/OnAscii SuperDo} ifelse
+} def
+$
+5 17 BD
+MX 0 0 636 348 false BL false WH 1 DR [
+MX 0 0 636 348 true BL true 1 0.8 0.7 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 12 true BL true WH 1 0 LI
+MX 60 96 0 252 true BL true WH 1 0 LI
+MX 60 348 576 0 true BL true WH 1 0 LI
+MX 636 348 0 -348 true BL true WH 1 0 LI
+MX 636 0 -576 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 82.53 298.6 191.6794 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (DrawingText Edit) ] TE
+MX 84.53 299.6 191.6794 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (DrawingText Edit) ] TE
+MX 150 292 459 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action { 
+    MyStack HideStack 
+} def
+$
+/Button (set) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Set) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action {
+    [/ValueField LookupObject /Value get] 
+    /SetText &DTextInf Send
+} def
+$
+/PullDown (FontNameField) BO
+165 255 190 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (Helvetica) 
+(Helvetica-Oblique) (Helvetica-Bold) (Helvetica-BoldOblique) (-) (Times-Roman)
+(Times-Bold) (Times-Italic) (Times-BoldItalic) (-) (Courier) (Courier-Bold) 
+(Courier-Oblique) (Courier-BoldOblique) (-) (Symbol) (Screen) ] (Times-Roman) 3
+0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action {
+    [exch cvn] /SetTextFont &DTextInf Send
+} def
+$
+/PullDown (FontSizeField) BO
+375 255 110 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (8 point) (10\
+ point) (12 point) (14 point) (16 point) (18 point) (24 point) (32 point) (48\
+ point) ] (14 point) 3 0.4 0.4 0.4 0 false 32 SD
+DD
+DO
+
+/Action {
+    dup SetValue
+    ( ) search { 
+        [exch cvi] /SetTextFontSize &DTextInf Send 
+    } if 
+} def
+$
+1 #g /EditText (#3) BO
+90 225 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Value:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/PullDown (AdjustField) BO
+505 255 105 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (Left) (Center)
+(Right) ] (Left) 3 0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action {
+    [exch cvn] /SetTextAdjust &DTextInf Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 97 lineto 60 97 lineto 60 349 lineto 60 349 lineto 637
+349 lineto 637 349 lineto 637 0 lineto 637 0 lineto 60 0 lineto 60 0 lineto 60
+24 lineto 60 24 lineto 0 24 lineto closepath }
+32 SD
+DD
+DO
+
+/Init {  % text fontname adjust fontsize --
+    /&DTextInf Sender gdef 
+    [exch 10 string cvs ( point) append]
+    /SetValue /FontSizeField Send 
+    [exch] /SetValue /AdjustField Send 
+    [exch] /SetValue /FontNameField Send 
+    [exch] /SetValue /ValueField Send 
+    Self ShowTempStack 
+} def
+$
+HNEnd

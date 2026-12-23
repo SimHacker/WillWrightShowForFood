@@ -1,0 +1,110 @@
+% HyperNeWS data file, (c)1989 Turing Institute
+% creator: arthur
+1.2 HNBegin
+/Stack(PrologHelp)BO
+DS (Thu 3 Aug 1989 13:27)(Thu 14 Sep 1989 12:55)262 265 false false false false (arthur)null 5 6 BD
+MX 0 0 808 488 false BL false WH 1 DR [
+MX 0 0 808 488 true BL true 1 0.89 0.76 1 1 RE
+MX 92 436 680 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.159 442 129.271 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [(Prolog Help)] TE
+MX 28 444 129.271 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(Prolog Help)] TE
+] ME
+ED
+[/Card(HomeCard)BO
+/BackGround(#0)BO
+[]DO
+$
+[/Button(#5)BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Manual)0 14 /Push null DO
+/Action {  
+    ClientStatus {
+        [] /GoHome ClientSend
+        NIL /GoNextCard ParentSend
+    } {
+        [(Sorry, but there is no prolog client to find the manual!)]
+        ShowError
+    } ifelse
+} def
+$
+/EditText(StaticText)BO
+90 125 645 295 /Times-Italic 18 BL 0.896 0.896 0.896 1 true false [(Introduction)()(This the Quintus Prolog Help stack. You must have Quintus Prolog for it to work properly.)()(To use this stack click on the 'Manual' button below. When you double click any where in the text where a word is surrounded by '{}' brackets you will skip to that page of the manual. You may also search the manual for a string using the 'Find...' menu option.)()()()(                                                                                                                 Arthur van Hoff)]()/Left false 0 0 0 0 0 14 [[0 12 0 ][0 0 1 ][0 80 2 ][80 9 2 ][0 0 3 ][0 86 4 ][86 90 4 ][176 84 4 ][0 0 5 ][0 0 6 ][0 0 7 ][0 128 8 ]]true false false false true 0.6 0.6 0.6 0.6 BL WH 0 0 0 10 DO
+$
+]DO
+$
+/Card(#4)BO
+7 #g [/EditText(contents)BO
+90 65 680 360 /Screen 14 BL 1 0.89 0.76 1 true false [(             Section 9-5: Improved Compiler/Interpreter Interface)()()(Like DEC-10 Prolog, Quintus Prolog provides both an interpreter and a)(compiler.  There are a number of important differences, however:)()(   - Compiled and interpreted code can be freely intermixed, with no need)(     for 'public' declarations.  The advantage of using the interpreter)(     is that there are more extensive debugging facilities for)(     interpreted code.  The advantage of using the compiler is that)(     compiled code is very fast and space-efficient in its execution.)()(   - consult/1 has been changed to behave like reconsult/1 in DEC-10)(     Prolog.  That is, the procedures defined in a consult/1 operation)(     replace \(rather than extend\) any previous definitions for those)(     procedures.  This makes consult/1 much more like compile/1 so that)(     alternating between consulting and compiling a piece of code is much)(     simpler.  It also means that spreading the definition of a procedure)(     across more than one file requires the use of the special multifile)(     facility.  A multifile declaration is a goal clause of the form)()(                 :- multifile PredName/PredArity)()(     A predicate must be declared multifile in the first file from which)(     it is consulted or compiled.  See the section on multifile)(     declarations in the Quintus Prolog Reference Manual for complete)(     details.  reconsult/1 is simply treated as a synonym of consult/1.)()(   - In DEC-10 Prolog you can use assertion and retraction predicates and)(     clause/1 on interpreted code but not on compiled code.  In Quintus)(     Prolog, you can use these predicates only on dynamic code.)(     Regardless of whether a procedure is compiled or consulted, it may)(     be declared to be dynamic by a declaration of the form )()(                 :- dynamic foo/1, baz/2.)()(     This declaration must appear in the same file as the procedure for)(     foo/1, and before the first clause for that procedure.  Note that)(     compiled dynamic predicates are actually implemented like)(     interpreted predicates; that is, their code is shown by)(     listing/[0,1] and in debugging, and also they are slow in comparison)(     with non-dynamic compiled code.)()(     A procedure which is only used by assertion and retraction)(     predicates and/or clause/1 does not need to be declared dynamic.)(     However, it is recommended that you declare the procedure dynamic if)(     it is to be called \(for example, ":- foo\(x\)."\), since if this)(     happens before foo/1 is known to be dynamic an "unknown procedure")(     trap may occur.  \(see the Quintus Prolog Reference Manual for)(     information on unknown/2\).)()]()/Left true 0 0 0 0 0 22 [[0 65 0 ][0 0 1 ][0 0 2 ][0 69 3 ][0 64 4 ][0 0 5 ][0 73 6 ][0 71 7 ][0 62 8 ][0 67 9 ][0 69 10 ][0 0 11 ][0 68 12 ][0 70 13 ][0 68 14 ][0 71 15 ][0 73 16 ][0 73 17 ][0 72 18 ][0 68 19 ][0 0 20 ][0 48 21 ][0 0 22 ][0 72 23 ][0 63 24 ][0 69 25 ][0 71 26 ][0 0 27 ][0 73 28 ][0 71 29 ][0 63 30 ][0 71 31 ][0 60 32 ][0 0 33 ][0 41 34 ][0 0 35 ][0 71 36 ][0 70 37 ][0 62 38 ][0 60 39 ][0 73 40 ][0 36 41 ][0 0 42 ][0 63 43 ][0 69 44 ][0 73 45 ][0 66 46 ][0 71 47 ][0 66 48 ][0 31 49 ][0 0 50 ]]true false false false false 0.6 0.6 0.6 0.6 BL WH 0 29 0 10 DO
+/WordSpace ( ) def
+$
+/EditText(title)BO
+175 445 465 30 /Times-Italic 18 BL 1 0.89 0.76 1 true false [(Quintus Prolog System-Dependent Features Manual)]()/Center false 0 0 0 0 0 1 [[0 47 0 ]]true false false false false 0.6 0.6 0.6 0.6 BL WH 0 0 0 10 DO
+$
+/EditText(section)BO
+290 30 210 25 /Times-Italic 18 BL 1 0.89 0.76 1 true false [(sysdep-9-5)]()/Center false 0 0 0 0 0 1 [[0 10 0 ]]true false false false false 0.6 0.6 0.6 0.6 BL WH 0 0 0 10 DO
+$
+/Button(PreviousButton)BO
+635 15 35 40 /Times-Roman 18 BL WH true false 0 (PreviousButton)10 14 /Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [[24 32] [24 24] [32 24] [32 8] [24 8] [24 0] [0 16]] PO
+MX 0 4 32 32 true BL true WH 1 [[24 32] [24 24] [32 24] [32 8] [24 8] [24 0] [0 16]] PO
+] ME
+] ME
+ED
+DO
+$
+/Button(NextButton)BO
+715 15 35 40 /Times-Roman 18 BL WH true false 0 (NextButton)10 14 /Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [[0 24] [8 24] [8 32] [32 16] [8 0] [8 8] [0 8]] PO
+MX 0 4 32 32 true BL true WH 1 [[0 24] [8 24] [8 32] [32 16] [8 0] [8 8] [0 8]] PO
+] ME
+] ME
+ED
+DO
+$
+/Button(#29)BO
+680 20 30 30 /Times-Roman 18 BL WH true false 0 (Button)10 14 /Drawing BD
+MX 0 0 24 24 false BL false WH 1 DR [
+0.6 0 0 0.6 0 0 40 40 false BL false WH 1 DR [
+MX 4 0 32 20 true BL true WH 1 RE
+MX 0 20 40 20 true BL true 0.742 0.742 0.742 0.742 1 [[0 0] [40 0] [28 20] [12 20]] PO
+MX 8 0 4 12 true BL true BL 1 RE
+MX 20 8 12 4 true BL true 0.613 0.613 0.613 0.613 1 RE
+] ME
+] ME
+ED
+DO
+/Action {
+    NIL /GoHome ClientSend
+} def
+$
+/EditText(lines)BO
+305 5 175 25 /Times-Roman 12 BL 1 0.89 0.76 1 true false [(51 lines)]()/Center false 0 0 0 0 0 1 [[0 8 0 ]]true false false false false 0.6 0.6 0.6 0.6 BL WH 0 0 0 10 DO
+$
+]DO
+$
+][/Button(ReadyButton)BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Ready)0 14 /Push null DO
+/Action {
+    MyStack HideStack
+} def
+$
+]{0 0 moveto 0 489 lineto 809 489 lineto 809 0 lineto closepath }
+DO
+/FindCard {
+    [exch] /Find ClientSend
+} def
+
+/OnOpen {
+    ClientStatus not {OnInit} if
+} def
+
+/OnInit {
+    {(prologhelp) forkunix} Stopped {
+        [(No prolog to help you out!)] ShowError
+    } if
+} def
+$
+HNEnd

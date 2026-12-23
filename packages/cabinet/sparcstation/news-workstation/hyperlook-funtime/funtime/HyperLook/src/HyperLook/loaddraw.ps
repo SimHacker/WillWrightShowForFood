@@ -1,0 +1,131 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/loaddraw.ps: reading drawings: lines, arcs, polygons, splines, rectangles, ovals, pies, text, images; RC reads a raster from the file
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/loaddraw.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /LoadDrawDict dictbegin
+    /LoadObject {
+        /Type exch def
+        /LineWidth exch def
+        3 index type /booleantype ne { pop } if
+        rgbcolor /FillColor exch def
+        /Fill? exch def
+        3 index type /booleantype ne { pop Type /Drawing eq { 4 -1 roll Fill? and 4 1 roll } if } if
+        rgbcolor /StrokeColor exch def
+        /Stroke? exch def
+        /h exch def
+        /w exch def
+        6 array astore /Matrix exch def
+        OL OC currentdict put
+        /OC OC 1 add store
+    dictend
+    } def
+    /#g { OL exch get } def
+    /RC { currentfile readcanvas OL OC 2 index put /OC OC 1 add store } def
+    /DR { dictbegin /Drawing LoadObject } def
+    /ME {
+        dup type /arraytype ne { 3 index /PaperY 3 -1 roll put 2 index /PaperX 3 -1 roll put } if
+        1 index exch /Members exch put
+    } def
+    /LI { dictbegin /Arrow exch def /DrawLine LoadObject } def
+    /AR { dictbegin /Arrow exch def /DrawArc LoadObject } def
+    /PO {
+        dictbegin
+            dup length 0 gt {
+                dup 0 get type /arraytype eq { [ exch arrayreverse { aload pop } forall ] } if
+            } if
+            /Points exch def
+            /DrawPoly LoadObject
+    } def
+    /SP {
+        dictbegin
+            dup length 0 gt {
+                dup 0 get type /arraytype eq { [ exch arrayreverse { aload pop } forall ] } if
+            } if
+            /Points exch def
+            /DrawSpline LoadObject
+    } def
+    /RE { dictbegin /DrawRect LoadObject } def
+    /RR { dictbegin /Corner exch def /DrawRRect LoadObject } def
+    /OV { dictbegin /DrawOval LoadObject } def
+    /PI { dictbegin /d2 exch def /d1 exch def /DrawPie LoadObject } def
+    /TE { dictbegin /Text exch def /Align exch def /FontName exch def /DrawText LoadObject } def
+    /IM {
+        dictbegin
+            dup type /stringtype eq {
+                dup LoadImage dup null eq {
+                    1 index (load drawing: cannot find image %
+) sprintf LogString
+                } if
+                exch pop
+            } if
+            /Image exch def
+            /DrawPict LoadObject
+    } def
+    /IMG { 1 index exch /Image exch put } def
+    /EPSS nullproc def
+    /EPS {
+        dictbegin
+            dictbegin
+                /Prolog null def
+                /Trailer null def
+                /Pages [ 3 -1 roll ] def
+                /BoundingBox exch def
+                pop /CreationDate exch def
+                /Title exch def
+                /Creator exch def
+                /DocumentFonts nullarray def
+            dictend
+            /EPSData exch def
+            /DrawEPS LoadObject
+    } def
+    /EPS2 {
+        dictbegin
+            dictbegin
+                /DocumentFonts exch def
+                /Trailer exch def
+                /Pages exch def
+                /Prolog exch def
+                /BoundingBox exch def
+                /CreationDate exch def
+                /Title exch def
+                /Creator exch def
+            dictend
+            /EPSData exch def
+            /DrawEPS LoadObject
+    } def
+    /BL { 0 0 0 0 } def
+    /WH { 1 1 1 1 } def
+    /MX { 1 0 0 1 } def
+    /Bl { 0 0 0 } def
+    /Wh { 1 1 1 } def
+    /EndDrawing { currentdict /OL undef currentdict /OC undef end } def
+    /EndDraw { end } def
+dictend
+def
+(--
+Begin loading a HyperLook drawing
+object, which follows on the
+input stream.)
+/BeginDrawing { //LoadDrawDict begin /OL 2000 array def /OC 0 def } doc def
+(--
+Push the LoadDrawDict onto the dictstack.)
+/BeginDraw { //LoadDrawDict begin } doc def
+currentdict /LoadDrawDict undef

@@ -1,0 +1,307 @@
+
+% "@(#)save.ps 3.3 8/13/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	save.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+%	Write a HyperNeWS stack to a file.
+%
+%	HNSave 		% file stack --
+%		Write a stack to a file. The file must be a writeable
+%		PostScript file object. The stack must be a valid
+%		HyperNeWS stack object.
+%
+
+%######################################################################
+% These tokens are used in the saved version of the stack.
+% HNBegin -- begin the stack
+% HNEnd -- end the stack
+% #g -- get object #
+% BO -- begin object
+% DO -- define object
+% SD -- begin dict
+% DD -- define dict
+% BL -- black
+% WH -- white
+% BD -- begin drawing
+% ED -- end drawing
+% DS -- define stack
+
+%######################################################################
+% This dictionary contains a routine for each type of object.
+% These routines define the way the particular object is saved.
+
+/HNSaveDict 100 dict begin
+
+%######################################################################
+% 	Simple PostScript object types
+
+/arraytype {	% file array --
+	2 copy xcheck ({) ([) ifelse WriteString
+        dup {2 index exch dup type cvx exec} forall
+        xcheck {(}) WriteStringLn} {(]) WriteString} ifelse
+} cdef
+/operatortype {	% file op --
+	32 string Cvs 1 1 index length 2 sub getinterval
+        WriteString
+} cdef
+/realtype 	{WriteObject} cdef
+/stringtype 	{WriteObject} cdef
+/integertype 	currentdict /realtype get def
+/nametype 	currentdict /realtype get def
+/booleantype 	currentdict /realtype get def
+/nulltype 	{pop null WriteObject} cdef
+/canvastype 	currentdict /nulltype get def
+/eventtype 	currentdict /nulltype get def
+/shapetype 	currentdict /nulltype get def
+/colortype 	currentdict /nulltype get def
+/graphicsstatetype currentdict /nulltype get def
+/packedarraytype currentdict /arraytype get def
+
+%######################################################################
+% 	Check for Black/White (They occur very often)
+
+/ColorType {	% file array --
+	0 1 index {add} forall
+	dup 0 eq {
+		pop pop (BL) WriteString 
+	} {
+		4 eq {pop (WH) WriteString} {
+			{2 copy realtype pop} forall pop
+		} ifelse
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Only save the 4th and 5th element (translation) of the Matrix
+
+/MatrixType {	% file matrix --
+	2 copy 4 get realtype 5 get realtype
+} cdef
+
+%######################################################################
+% 	Save dictionaries/drawings/objects.
+
+/dicttype {	% file dict --
+	HB 1 index known {
+		1 index exch HB exch get WriteObject
+		(#g) WriteString
+	} {
+		% define the object
+		HB 1 index OC put
+		/OC OC 1 add store
+
+		% save the object
+		dup IsDrawing? {
+			% HyperNeWS drawing
+			1 index (BD) WriteStringLn
+			SaveDrawDict begin
+				begin Type cvx exec end
+			end
+			(ED) WriteStringLn
+		} {
+			dup IsObject? {
+				% HyperNeWS object
+				begin
+				dup ObjectType WriteObject
+				dup ObjectName 128 string Cvs WriteObject
+				dup (BO) WriteStringLn
+				% save the object
+				dup ObjectType cvx exec
+				HNVersion 1.2 gt {
+					currentdict /LocalDict known {
+						SaveLocals
+						dup LocalDict dup type
+						cvx exec
+					} {
+						currentdict /LocalInstances known {
+							dup LocalInstances dup type
+							cvx exec
+						} {
+							dup (LD) WriteStringLn
+						} ifelse
+					} ifelse
+				} if
+				dup (DO) WriteStringLn
+				Script WriteScript
+				end
+			} {
+				% plain dictionary
+				2 copy maxlength WriteObject
+				1 index (SD) WriteStringLn
+				{
+					% file key value
+					exch 2 index exch dup type cvx exec
+					1 index exch dup type cvx exec
+					dup (def) WriteStringLn
+				} SortAll
+				(DD) WriteStringLn
+			} ifelse
+		} ifelse
+	} ifelse
+} cdef
+
+/SaveLocals { % --
+	currentdict /LocalInstances known {
+		LocalInstances {
+			pop dup currentdict exch known {
+				LocalDict exch dup load put
+			} { pop } ifelse
+		} SortAll
+	} if
+} def
+
+%######################################################################
+% 	Save HyperNeWS objects.
+
+/CardObject {	% file --
+	dup Matrix MatrixType
+	dup Width realtype
+	dup Height realtype
+	dup FontName nametype
+	dup FontSize realtype
+	dup Color ColorType
+	dup FillColor ColorType
+	dup Visible? booleantype
+	dup Focus? booleantype
+	dup Value dup type cvx exec
+	Label stringtype
+} cdef
+
+/Button {	% file --
+	dup CardObject
+	dup Round realtype
+	dup ButtonWidth realtype
+	dup ButtonType nametype
+	ButtonType /Drawing eq {
+		DrawingData dup type cvx exec
+	} {
+		null WriteObject
+	} ifelse
+} cdef
+
+/EditText {	% file --
+	dup CardObject
+	dup Adjust nametype
+	dup Scroll? booleantype
+	dup EditCurLn realtype
+	dup EditCurPos realtype
+	dup EditEndLn realtype
+	dup EditEndPos realtype
+	dup EditTopLn realtype
+	dup EditLines realtype
+	dup EditMap arraytype
+	dup Cursor? booleantype
+	dup EditOneLine? booleantype
+	dup Editable? booleantype
+	dup EditBox? booleantype
+	dup EditTrans? booleantype
+
+	dup ScrollColor ColorType
+	dup ScrollStroke ColorType
+	dup ScrollFill ColorType
+	dup ScrollStart realtype
+	dup ScrollEnd realtype
+	dup ScrollValue realtype
+	ScrollPage realtype
+} cdef
+
+/PullDown {	% file --
+	dup CardObject
+	dup ShadowSize realtype
+	dup ShadowColor ColorType
+	SetLabel? booleantype
+} cdef
+
+/Slider {	% file --
+	dup CardObject
+	dup Box? booleantype
+	dup ShowValue? booleantype
+	dup Vertical? booleantype
+	dup Editable? booleantype
+	dup MinValue realtype
+	dup MaxValue realtype
+	dup ValueColor ColorType
+	dup InActiveColor ColorType
+	SliderType nametype
+} cdef
+
+/ColorSelect {	% file --
+	CardObject
+} cdef
+
+/Canvas {	% file --
+	dup CardObject
+	dup Retained booleantype
+	dup SaveBehind booleantype
+	Cursor nametype
+} cdef
+
+/Card {		% file --
+	dup ObjectParent dicttype
+	Objects arraytype
+} cdef
+
+/BackGround {	% file --
+	Objects arraytype
+} cdef
+
+/Stack {	% file --
+	dup (DS) WriteString
+
+	dup Cdate stringtype
+	dup SystemDateTime stringtype
+	dup ScreenX realtype
+	dup ScreenY realtype
+	dup Editable? booleantype
+	dup SaveBehind booleantype
+	dup Retained booleantype
+	dup Drag booleantype
+	dup Resizable? booleantype
+	dup MinWidth realtype
+	dup MinHeight realtype
+	dup Creator stringtype
+	dup CurrentAscii dup type cvx exec
+	dup EditGrid realtype
+	dup ObjectNr realtype
+
+	dup StackShape dicttype
+	dup CardList arraytype
+	dup Objects arraytype
+	/StackPath load dup type cvx exec
+} cdef
+
+%######################################################################
+% 	Save the HyperNeWS  header.
+
+/HNSaveHeader {	% file --
+	dup (% HyperNeWS stack (c) 1990 Turing Institute) WriteStringLn
+	dup (% creator:) WriteString
+	(USER) getenv WriteStringLn
+} cdef
+
+% end of HNSaveDict
+currentdict end def
+
+%######################################################################
+% 	Save a HyperNeWS object.
+
+/HNSave {	% file object --
+	HNSaveDict begin
+		/WF 2 index def
+		/HB 2000 dict def
+		/OC 0 def
+		WriteInit
+		1 index HNSaveHeader
+		1 index HNVersion 32 string Cvs WriteString
+		1 index (HNBegin) WriteStringLn
+		1 index exch dup type cvx exec
+		dup (HNEnd) WriteStringLn
+		CloseFile
+		currentdict /WF undef
+		currentdict /HB undef
+		currentdict /OC undef
+	end
+} cdef

@@ -1,0 +1,437 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Peek) BO
+DS (Sun 12 Aug 1990 13:17) (Thu 20 Sep 1990 11:46) 224.0 226.0 false false
+false true false 400 300 (rudolf) null 5 29 BD
+MX 0 0 662 446 false BL false WH 1 DR [
+MX 0 0 662 446 true BL true 1 0.89 0.76 0.75 1 RE
+] ME
+ED
+[ /Card (DictCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (#23) BO
+30.0 365.0 90.0 30.0 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Dictionary:) ] () /Left false 0 0 0 0 0 1 [ [ 0 11 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (DictNameField) BO
+125.0 365.0 315.0 30.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false [ 
+(/NewObjects) ] () /Left false 0 0 0 0 0 1 [ [ 0 11 0 ] ] true false false false
+false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (DictKeyField) BO
+30.0 55.0 195.0 305.0 /Helvetica 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Left
+false 0 0 0 0 0 14 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 
+BL WH 0 373 0 10 32 SD
+DD
+DO
+/Action { % key --
+    dup () ne {
+        [exch] /DownDict MyStack Send
+    } {pop} ifelse
+} def
+
+/ActionLine { % line --
+    Value exch get Action
+} def
+$
+/EditText (DictValField) BO
+225.0 55.0 410.0 305.0 /Helvetica 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Left
+true 0 0 0 0 0 14 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL
+WH 0 -13 0 10 32 SD
+DD
+DO
+/SetTopLine { % line --
+    dup [exch] /SetTopLine /DictKeyField Send
+    /SetTopLine SuperDo
+} def
+
+/Action { % value --
+    % Send line number to other field
+    pop LastX LastY EditPos pop
+    [exch] /ActionLine /DictKeyField Send
+} def
+
+/ShowStuff { % [keys] [vals] --
+    SetValue
+    [-1 EditMap {2 get 2 copy ne {exch pop} if} forall]
+    9999 arraydelete
+    dup length 1 gt {arrayreverse} if
+     {1 index exch 1 add () arrayinsert} forall
+     [exch] /SetValue /DictKeyField Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (ExecArrayCard) BO
+4 #g [ /EditText (#19) BO
+30.0 365.0 140.0 30.0 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Executable Array:) ] () /Left false 0 0 0 0 0 1 [ [ 0 17 0 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (ExecArrayNameField) BO
+175.0 365.0 315.0 30.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false [ (/OnOpen)
+] () /Left false 0 0 0 0 0 1 [ [ 0 7 0 ] ] true false false false false 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (ExecArrayValField) BO
+30.0 55.0 605.0 305.0 /Helvetica 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Left
+true 0 0 0 0 0 14 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL
+WH 0 -13 0 10 32 SD
+DD
+DO
+$
+] 14 #g DO
+$
+/Card (LitArrayCard) BO
+4 #g [ /EditText (LitArrayKeyField) BO
+30.0 55.0 60.0 305.0 /Helvetica 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Left
+false 0 0 0 0 0 14 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 
+BL WH 0 373 0 10 32 SD
+DD
+DO
+/Action { % key --
+    dup () ne {
+        [exch] /DownArray MyStack Send
+    } {pop} ifelse
+} def
+
+/ActionLine { % line --
+    Value exch get Action
+} def
+$
+/EditText (LitArrayValField) BO
+90.0 55.0 545.0 305.0 /Helvetica 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Left
+true 0 0 0 0 0 14 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL
+WH 0 -13 0 10 32 SD
+DD
+DO
+/SetTopLine { % line --
+    dup [exch] /SetTopLine /LitArrayKeyField Send
+    /SetTopLine SuperDo
+} def
+
+/Action { % value --
+    % Send line number to other field
+    pop LastX LastY EditPos pop
+    [exch] /ActionLine /LitArrayKeyField Send
+} def
+
+/ShowStuff { % [keys] [vals] --
+    SetValue
+    [-1 EditMap {2 get 2 copy ne {exch pop} if} forall]
+    9999 arraydelete
+    dup length 1 gt {arrayreverse} if
+     {1 index exch 1 add () arrayinsert} forall
+     [exch] /SetValue /LitArrayKeyField Send
+} def
+$
+/EditText (#16) BO
+30.0 365.0 110.0 30.0 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Literal Array:) ] () /Left false 0 0 0 0 0 1 [ [ 0 14 0 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (LitArrayNameField) BO
+140.0 365.0 435.0 30.0 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false [ 
+(/CardList) ] () /Left false 0 0 0 0 0 1 [ [ 0 9 0 ] ] true false false false
+false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (HelpCard) BO
+4 #g [ /EditText (HelpField) BO
+15.0 15.0 630.0 350.0 /Helvetica-Oblique 18 BL 1 0.8 0.7 0.75 true false [ (The\
+ Peek stack lets you 'peek' at data structures within HyperNeWS.  When you\
+ first start, it will show you the HyperNeWS dictionary.  If you click on a key\
+ or value and its type is either dictionary, array, or packed array, the stack\
+ will peek into that data structure.) () (Clicking on the Up button will bring\
+ you back up to the previous structure you were looking at.  Clicking on the\
+ Top button will return you to the HyperNeWS dictionary.) () (If you click on a\
+ dictionary with an unprintable key \(such as a canvas\), you'll see a short\
+ message telling you that one or more keys were not printable.) () ] () /Left
+false 0 0 0 0 0 17 [ [ 0 74 0 ] [ 74 79 0 ] [ 153 82 0 ] [ 235 35 0 ] [ 0 0 1 ]
+[ 0 79 2 ] [ 79 78 2 ] [ 157 11 2 ] [ 0 0 3 ] [ 0 80 4 ] [ 80 73 4 ] [ 0 0 5 ]
+] true false false false false 0.596 0.596 0.596 0.75 BL WH 0 -3 0 10 32 SD
+DD
+DO
+$
+/Button (#29) BO
+535.0 15.0 100.0 25.0 /Times-Roman 18 BL WH true false 0 (Continue) 10 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    NIL /EndHelp MyStack Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /EditText (Title) BO
+40.0 415.0 145.0 20.0 /Helvetica-BoldOblique 16 BL 1 0.8 0.7 0.75 true false [ 
+(Peek) ] () /Left false 0 0 0 0 0 1 [ [ 0 4 0 ] ] true false false false false
+0.6 0.6 0.6 0.75 BL 1 0.72 0.65 1 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/Button (#13) BO
+535.0 15.0 100.0 25.0 /Times-Roman 18 BL WH true false 0 (Up) 10 14 /Push null 32
+SD
+DD
+DO
+/Action {
+    NIL /Up MyStack Send
+} def
+$
+/Button (#15) BO
+420.0 15.0 100.0 25.0 /Times-Roman 18 BL WH true false 0 (Top) 10 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /Top MyStack Send
+} def
+$
+/Button (IconifyButton) BO
+583.0 413.0 20.0 20.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false 0 () 10 14
+/Drawing BD
+MX 0 0 33.0 16.0 true BL false WH 1 DR [
+MX 0.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 17.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 1.0 5.0 4 2 true BL true WH 1 0 LI
+MX 11.0 9.0 4 2 true BL true WH 1 0 LI
+MX 11.0 7.0 4 -2 true BL true WH 1 0 LI
+MX 1.0 11.0 4 -2 true BL true WH 1 0 LI
+MX 2.0 8.0 3 0 true BL true WH 1 0 LI
+MX 11.0 8.0 3 0 true BL true WH 1 0 LI
+MX 8.0 5.0 0 -3 true BL true WH 1 0 LI
+MX 8.0 14.0 0 -3 true BL true WH 1 0 LI
+MX 11.0 15.0 -2 -4 true BL true WH 1 0 LI
+MX 7.0 5.0 -2 -4 true BL true WH 1 0 LI
+MX 9.0 5.0 2 -4 true BL true WH 1 0 LI
+MX 5.0 15.0 2 -4 true BL true WH 1 0 LI
+MX 7.0 9.0 2 -2 true BL true BL 1 OV
+MX 10.0 6.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 16.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 0.0 6 6 true BL false WH 1 0 LI
+MX 10.0 10.0 6 6 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null 30 5 Position
+} def
+$
+/EditText (MsgField) BO
+30.0 15.0 265.0 30.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false [ () ] () /Left
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true false false false false 0.6 0.6 0.6 0.75 
+BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#27) BO
+305.0 15.0 100.0 25.0 /Times-Roman 18 BL WH true false 0 (Help) 10 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /Help MyStack Send
+} def
+$
+] { 0 0 moveto 0 447 lineto 663 447 lineto 663 0 lineto closepath }
+32 SD
+DD
+DO
+/StrLen     45 def          % Max string length in val field
+/MaxLvl     16 def          % The number of levels
+/Lvl        0 def           % Current level in Structs
+/Structs    [MaxLvl null repeat] def
+/Names      [MaxLvl () repeat] def
+/OKTypes    [/dicttype /arraytype /packedarraytype] def
+/S80        {80 string} def
+/ErrMsg     () def
+/LastCard   null def        % Return to this card after help
+
+/OnInit { % --
+    Structs 0 HyperNeWS put
+    Names 0 (HyperNeWS) put
+    ShowStruct
+} def
+
+/SaveStack { % --
+    % Let's be space-efficient about this
+    [()] /SetValue
+    [/DictKeyField /DictValField /LitArrayKeyField
+    /LitArrayValField /ExecArrayValField] SendAll
+    /SaveStack SuperDo
+} def
+
+% --- Display Routines ---
+
+/ShowStruct { % --
+    /ErrMsg () store
+    Structs Lvl get Names Lvl get
+    1 index type S80 cvs 0 2 getinterval
+    (type) append cvx exec
+    [ErrMsg] /SetValue /MsgField Send
+} def
+
+/toString { % any -- string
+    dup type {
+        /stringtype {(\() exch append (\)) append}
+        /nametype {S80 cvs (/) exch append}
+        /Default {S80 cvs}
+    } case
+} def
+
+/artype { % array string --
+    1 index xcheck {
+        [exch] /SetValue /ExecArrayNameField Send
+        () exch {
+            dup xcheck {80 string cvs} {toString} ifelse
+            append (  ) append
+        } forall
+        [exch] /SetValue /ExecArrayValField Send
+        /ExecArrayCard GotoCard
+    } {
+        [exch] /SetValue /LitArrayNameField Send
+        dup length
+        [exch 1 sub 0 1 3 -1 roll {toString} for]
+        % [vals] [keys]
+        exch [exch {toString} forall]
+        [3 1 roll] /ShowStuff /LitArrayValField Send
+        /LitArrayCard GotoCard
+    } ifelse
+} def
+
+/patype { % packedarray string --
+    artype
+} def
+
+/ditype { % dict string --
+    [exch] /SetValue /DictNameField Send
+    3 dict begin
+        /U false def
+        /D exch def
+        [D {
+            pop dup type /nametype 
+            eq {S80 cvs} {pop /U true store} ifelse
+        } forall
+        ] {gt} quicksort /K exch def
+        [K {(/) exch append} forall]
+        [K {cvn D exch get toString} forall]
+        [3 1 roll] /ShowStuff /DictValField Send
+        U {/ErrMsg (Unprintable key\(s\) not shown) store} if
+    end
+    /DictCard GotoCard
+} def
+
+% --- Navigation Routines ---
+
+/Up { % --
+    Lvl 0 gt {
+        /Lvl Lvl 1 sub store
+        ShowStruct
+    } if
+} def
+
+/DownArray { % (index) --
+    dup cvi Structs Lvl get exch get dup type OKTypes Member {
+        /Lvl Lvl 1 add store
+        Structs Lvl 3 -1 roll put
+        Names Lvl 1 sub get ([) append
+        exch append (]) append
+        Names Lvl 3 -1 roll put
+        ShowStruct
+    } {pop pop} ifelse
+} def
+
+/DownDict { % (key) --
+    dup dup length 1 sub 1 exch getinterval cvn
+    Structs Lvl get exch get dup type OKTypes Member {
+        /Lvl Lvl 1 add store
+        Structs Lvl 3 -1 roll put
+        Names Lvl 3 -1 roll put
+        ShowStruct
+    } {pop pop} ifelse
+} def
+
+/Top { % --
+    Lvl 0 gt {
+        /Lvl 0 store
+        ShowStruct
+    } if
+} def
+
+% --- Minimal Help Facility ---
+
+/Help { % --
+    /LastCard CurrentCard store
+    /HelpCard GotoCard
+} def
+
+/EndHelp { % --
+    LastCard GotoCard
+} def
+$
+HNEnd

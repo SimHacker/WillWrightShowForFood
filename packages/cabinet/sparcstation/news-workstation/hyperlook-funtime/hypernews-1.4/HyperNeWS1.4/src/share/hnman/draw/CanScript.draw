@@ -1,0 +1,22 @@
+BeginDrawing
+MX 0 0 566.3914 1143.9999 false BL false WH 1 DR [
+MX 0.0 0.0 566.3914 1143.9999 true BL false WH 1 /Courier /Left [ (/Things     []\
+ def          % An array of things to display) (/Border     20 def          %\
+ Size of border) (/InColor    [0 1 0 0] def   % Color of internal area) () (%\
+ Clear the canvas and empty the /Things array) (/Clear {) (    /Things [] def)
+(    NIL /OnUpdate Self Send) (} def) () (% Draw the canvas) (/Draw {) (   \
+ NeedsDraw? {) (        DrawBack) (        DrawThings) (    } if) (} def) () (%\
+ Draw the background of the canvas) (/DrawBack {) (    gsave) (       \
+ SetCanvas) (        InColor SetColor) (        Border dup dup 2 mul) (       \
+ Width 1 index sub Height 3 -1 roll sub) (        rectpath fill) (    grestore)
+(} def) () (% Draw the things in the /Things array) (/DrawThings {) (    Things\
+ {aload pop DrawThing} forall) (} def) () (% Draw one of the things) 
+(/DrawThing { % x y --) (    gsave) (        SetCanvas) (        Color\
+ SetColor) (        % Choose one \(or more\) of these) (        10 0 360 arc\
+ fill) (        %25 10 rectpath fill) (        %moveto \(NeWS is gNaRLy\)\
+ cshow) (    grestore) (} def) () (% Respond to a PointButton click) (/OnLeft {\
+ % --) (    LastX LastY 2 copy DrawThing) (    [[4 2 roll]] Things exch append)
+(    /Things exch def) (} def) () (% Respond to an AdjustButton click) 
+(/OnMiddle { % --) (    NIL /StackOnMiddle MyStack Send) (} def) ] TE
+] ME
+EndDrawing

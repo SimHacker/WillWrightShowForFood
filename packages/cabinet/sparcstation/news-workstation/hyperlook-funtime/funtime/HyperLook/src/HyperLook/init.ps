@@ -1,0 +1,56 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/init.ps: process states and the shared dictionary, before anything else loads
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/init.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop version cvi 2 eq {
+    systemdict /shareddict known not { systemdict /shareddict { systemdict } put } if
+    {
+        shareddict /HLStatus /notloaded ?get {
+            /notloaded {
+                shareddict /HLStatus /loading put
+                (HLHOME) getenv (/src/HyperLook/hyperlook.ps) append run shareddict /HLStatus
+                    /loaded put
+                exit
+            } /loading { 0.01 sleep } /exiting { 0.01 sleep } /loaded {
+                shareddict /HyperLook get exit
+            } /Default { quit }
+        } case
+    } loop
+} {
+    /newcanvas where { pop } { /NeWS 3 0 findpackage beginpackage } ifelse
+    /ClassCanvas where { pop } { /TNTCore 3 0 findpackage beginpackage } ifelse
+    /ClassButtons where { pop } { /TNT 3 0 findpackage beginpackage } ifelse
+    {
+        shareddict /HLStatus /notloaded ?get {
+            /notloaded {
+                shareddict /HLStatus /loading put
+                (HLHOME) getenv (/src/HyperLook/hyperlook.ps) append run shareddict /HLStatus
+                    /loaded put
+                exit
+            } /loading { [ 0 100000 ] sleep } /exiting { [ 0 100000 ] sleep } /loaded {
+                shareddict /HyperLook get exit
+            } /Default { quit }
+        } case
+    } loop
+} ifelse
+currentdict end
+begin
+    begin

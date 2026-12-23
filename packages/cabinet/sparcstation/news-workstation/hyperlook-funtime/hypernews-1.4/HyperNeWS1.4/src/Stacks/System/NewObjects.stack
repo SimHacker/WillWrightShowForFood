@@ -1,0 +1,186 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (NewObjects) BO
+DS (?) (Thu 20 Sep 1990 12:16) 325 264 true false false false false 400 300 
+(arthur) null 5 10 BD
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 0.75 1 RE
+MX 92 380 544 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.159 386 125.6565 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(NewObjects) ] TE
+MX 28 388 125.6565 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(NewObjects) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ /Button (ReadyButton) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /EditText (#6) BO
+95 85 525 280 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Creating\
+ new objects.) () (The 'NewObjects' stack contains the template objects for\
+ HyperNeWS. At startup the 'New' menu is created using this stack. Each object\
+ on this stack, if it has a name, will be put into the 'New' menu.) (On\
+ selecting a name from this menu, a copy of the object will be made.) 
+(Aditionally a set of default objects is appended to the 'New' menu.) () (You\
+ are free to add or change the template objects on this stack.) (Note that the\
+ 'New' menu won't change until you restart HyperNeWS.) () (Please click on the\
+ 'View Objects' button below to view or edit the template objects.) ] () /Left
+false 0 0 0 0 0 13 [ [ 0 21 0 ] [ 0 0 1 ] [ 0 68 2 ] [ 68 70 2 ] [ 138 62 2 ] [
+0 70 3 ] [ 0 67 4 ] [ 0 0 5 ] [ 0 65 6 ] [ 0 66 7 ] [ 0 0 8 ] [ 0 68 9 ] [ 68
+17 9 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#8) BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (View Objects) 0 14
+/Push null 32 SD
+DD
+DO
+/Action { 
+    NIL /GoNextCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#7) BO
+7 #g [ /Button (#10) BO
+90 60 548 275 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 543 270 false BL false WH 1 DR [
+MX 0 0 543 270 true 0.95 0.62 0 1 false WH 1 RE
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (NextButton) BO
+590 285 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (NextButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 55 10 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.509 0.509 0.509 0.509 1 [ [ 0 24 ] [ 8 24 ] [ 8 32
+] [ 32 16 ] [ 8 0 ] [ 8 8 ] [ 0 8 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 0 24 ] [ 8 24 ] [ 8 32 ] [ 32 16 ] [ 8 0 ] [
+8 8 ] [ 0 8 ] ] PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    NIL /GoNextCard ParentSend 
+} def
+$
+/Button (PreviousButton) BO
+545 285 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (PreviousButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 15 10 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.509 0.509 0.509 0.509 1 [ [ 24 32 ] [ 24 24 ] [ 32
+24 ] [ 32 8 ] [ 24 8 ] [ 24 0 ] [ 0 16 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 24 32 ] [ 24 24 ] [ 32 24 ] [ 32 8 ] [ 24 8
+] [ 24 0 ] [ 0 16 ] ] PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    NIL /GoPreviousCard ParentSend 
+} def
+$
+/Button (CheckBox) BO
+240 290 100 25 /Times-Roman 18 BL WH true false 0 (CheckBox) 10 14 /Check null 32
+SD
+DD
+DO
+$
+/Button (PushButton) BO
+110 290 100 25 /Times-Roman 18 BL WH true false 0 (PushButton) 10 14 /Push null
+32 SD
+DD
+DO
+$
+/EditText (StaticText) BO
+110 240 400 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (The quick\
+ fox jumped over the lazy dog) ] () /Left false 0 0 0 0 0 1 [ [ 0 38 0 ] ] true
+false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (EditText) BO
+115 80 395 120 /Helvetica 18 BL 0.896 0.896 0.896 1 true false [ () ] () /Left
+true 0 0 0 0 0 5 [ [ 0 0 0 ] ] true false true true false 0.596 0.596 0.596
+0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/EditText (#5) BO
+115 210 395 25 /Helvetica 18 BL 0.896 0.896 0.896 1 true false [ () ] () /Left
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true true true true false 0.596 0.596 0.596
+0.75 BL WH 0 -4 -4 10 32 SD
+DD
+DO
+$
+/Slider (ValueSlider) BO
+550 80 25 180 /Times-Roman 18 BL WH true false 54 () true true true true 0 100
+0.5 0.5 0.8 0.25 0.7 0.7 0.7 0.75 /Bar 32 SD
+DD
+DO
+$
+/Slider (ScrollBar) BO
+595 80 20 180 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false 80 () true true
+true true 10 100 0.5 0.5 0.8 0.25 0.7 0.7 0.7 0.75 /Scroll 32 SD
+DD
+DO
+$
+/PullDown (FontSelector) BO
+355 290 140 25 /Times-Roman 18 BL WH true false [ (Helvetica) 
+(Helvetica-Oblique) (Helvetica-Bold) (Helvetica-BoldOblique) (-) (Times-Roman)
+(Times-Bold) (Times-Italic) (Times-BoldItalic) (-) (Courier) (Courier-Bold) 
+(Courier-Oblique) (Courier-BoldOblique) (-) (Symbol) (Screen) ] (Helvetica) 3
+0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+$
+/EditText (#9) BO
+95 335 535 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (\(Feel\
+ free to change or to add template objects below\)) ] () /Left false 0 0 0 0 0 1
+[ [ 0 54 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 
+SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 0 moveto 0 433 lineto 673 433 lineto 673 0 lineto closepath }
+32 SD
+DD
+DO
+/OnOpen {
+    % avoid problems with uninitialized menu
+    % DO NOT REMOVE
+    SwitchEditMode SwitchEditMode
+} def
+$
+HNEnd

@@ -1,0 +1,140 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityMenuButton.class: a button that pops up a pie or pull-down menu
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMenuButton.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SimCityPanel FindBaseClass [ ] classbegin
+    /Label (Menu) def
+    /FillColor 0.9e0 0.9e0 0.9e0 rgbcolor def
+    /Abbreviated? false def
+    /ItemList [ (Foo) (Bar) (Baz) ] def
+    /ChoiceMode /Command def
+    /Pinnable? false def
+    /MenuDefault 1 inst pers def
+    /InitPanel {
+        /Button /Grid MyPanel /new ClassMenuButtons send
+        def
+        /PaintItemDisplayItem {
+            3D? { FG } { PressedState /Pressed eq { 2DBG } { 2DFG } ifelse } ifelse
+            setcolor
+            TextFont setfont
+            /Centered eq { ItemX ItemWidth currentdict ItemInteriorSize pop sub 2 div add } {
+                ItemX EndCapWidth add
+            } ifelse
+            ItemHeight 2 index DisplayItemSize exch pop sub 2 div round ItemY add moveto
+            gsave
+            dup type /arraytype eq {
+                dup length 2 eq { dup 1 get type /colortype eq { 0 get } if } if
+            } if
+            dup DisplayItemPaint grestore
+            -1 1 rmoveto
+            1 1 0 setrgbcolor
+            DisplayItemPaint VisualState /Inactive eq {
+                BackgroundColor setcolor
+                ItemX EndCapWidth add ItemY 1 add ItemWidth EndCapWidth 2 mul sub ItemHeight 3 sub
+                    StippleRect
+            } if
+        } /installmethod Button send
+        self /settarget Button send
+        /ButtonNotify /setnotifier Button send
+        /Button Button [ /SouthWest { /SouthWest PARENT POSITION } ] /addclient MyPanel send
+        /Menu /Grid /framebufferof MyPanel send
+        /new ClassMenu send
+        def
+        /ButtonNotify /setnotifier Menu send
+        self /settarget Menu send
+    } def
+    /EnforceSize { pop pop /minsize MyPanel send } def
+    /Validate {
+        MyPanel pop gsave
+        Color FillColor Abbreviated? SetFont currentfont [ [ Label Menu ] ] {
+            Parent setcanvas
+            /invalidate self send
+            /setitemlist self send
+            /settextfont self send
+            0 exch /setabbreviated self send
+            /setcolors self send
+            /location self send
+            /preferredsize self send
+            /reshape self send
+        } Button send
+        Color FillColor SetFont currentfont Label Pinnable? Value dup type {
+            /integertype { ItemList length 1 sub min } /arraytype {
+                [ exch { dup ItemList length ge { pop } if } forall
+                ]
+            }
+        } case /Value 1 index def
+        ChoiceMode MenuDefault ItemList {
+            /setitemlist self send
+            /setdefault self send
+            /setchoicemode self send
+            /setvalue self send
+            /setpinnable self send
+            /setpinnedlabel self send
+            /settextfont self send
+            /setcolors self send
+            /paint self send
+        } Menu send
+        grestore
+        /Validate super send
+    } def
+    /O? false def
+    /OnClose {
+        O? { /O? false def /default Menu send /MenuDefault exch def /unpin Menu send } if
+        /OnClose super send
+    } def
+    /OnOpen {
+        /OnOpen super send
+        Damage /O? true def
+        self /settarget Menu send
+        MenuDefault /setdefault Menu send
+    } def
+    /SelectedValue {
+        {
+            /choicemode self send
+            /Command eq {
+                /value self send
+                dup null ne { dup type /arraytype eq { 0 get } if /item self send 0 get } if
+            } { [ /value self send { /item self send 0 get } forall ] } ifelse
+        } Menu send
+    } def
+    /GetVal {
+        {
+            /choicemode self send
+            {
+                /Command { /value self send dup null ne { 0 get } if } /Exclusive /ExclusiveVariation {
+                    /value self send
+                    dup length 0 eq { pop null } { 0 get } ifelse
+                } /NonExclusive { 0 /value self send { 1 exch bitshift or } forall }
+            } case /value self send
+        } Menu send
+        /Value exch def
+    } def
+    /SetVal {
+        ?Validate {
+            /choicemode self send
+            {
+                /Command { [ exch ] /setvalue self send } /Exclusive /ExclusiveVariation {
+                    dup null eq { nullarray } { [ exch ] } ifelse
+                    /setvalue self send
+                } /NonExclusive {
+                    [ exch 0 1 31 /itemcount self send
+                    min { 1 1 index bitshift 2 index and 0 ne { exch } { pop } ifelse } for
+                    pop ] /setvalue self send
+                }
+            } case /value self send
+        } Menu send
+        /Value exch def
+    } def
+    /ButtonNotify {
+        gsave
+        pop ChoiceMode /Command ne { pop } { [ exch ] /setvalue Menu send } ifelse
+        /MenuDefault /default Menu send
+        def
+        MyCanvas setcanvas
+        initgraphics GetVal [ exch ] /Action Self Send
+        grestore
+    } def
+    /Action { pop } def
+classend

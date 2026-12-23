@@ -1,0 +1,70 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityNotice.script: the notice window's script
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityNotice.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+/StackOnMiddle { StackOnLeft } def
+/InitGame { [ 30 ] /SetValue /RichterScaleSlider Send } def
+/ShowNotice { Show GotoCard [ 1 0 ] sleep Wiggle } def
+/Wiggle { { ToFront 10 { pause } repeat 2 { Bulge } repeat } fork /ProcessName (Wiggle) put } def
+/BulgeInset 5 def
+/Bulge {
+    gsave
+    10 dict begin
+        MyCanvas /Retained true put
+        /framebufferof MyCanvas send
+        setcanvas
+        /c currentcanvas /new ClassCanvas send
+        def
+        c /Transparent false put
+        BulgeInset neg /bbox MyCanvas send
+        insetrect /reshape c send
+        /totop c send
+        c /SaveBehind true put
+        c /Mapped true put
+        c setcanvas
+        /size c send
+        /size MyCanvas send
+        1 exch div exch 1 exch div exch scale
+        scale
+        MyCanvas imagecanvas
+        /unmap c send
+        MyCanvas /Retained false put
+        MyCanvas setcanvas
+        damagepath emptypath not clipcanvas newpath
+        clipcanvas { /damage MyCanvas send } if
+        grestore
+} def
+/ShowPicture {
+    {
+        10 { /PollutionAlert } 11 { /CrimeAlert } 12 { /TrafficWarning } 21 {
+            /MonsterAttack
+        } 43 { /MeltDown } 44 { /Riot } 35 { /TownNotice } 36 { /CityNotice } 37 {
+            /CapitalNotice
+        } 38 { /MetropolisNotice } 39 { /MetalopolisNotice } 100 { /WinnerNotice } 200 {
+            /ImpeachmentNotice
+        } /Default { null }
+    } case dup null eq { pop } { ShowNotice } ifelse
+} def
+/ShowZoneStatus {
+    [ exch ] /SetValue /ZoneStatusField Send
+    [ exch ] /SetValue /ZoneTypeField Send
+    /StatusNotice GotoCard
+} def
+/TARGET null def
+/ConfirmYes null def
+/AreYouSure? {
+    /TARGET Sender def
+    /TheLastCard CurrentCard def
+    /ConfirmYes exch def
+    /AreYouSureDialog GotoCard
+} def
+/Respond {
+    dup null eq { pop } {
+        dup type /nametype eq { NIL exch 3 -1 roll Send } { [ exch ] /DoIt 3 -1 roll Send } ifelse
+    } ifelse
+} def
+/Yes { TARGET /ConfirmYes load Respond } def
+/No { TARGET TheLastCard GotoCard } def

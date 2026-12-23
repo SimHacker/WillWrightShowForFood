@@ -1,0 +1,2595 @@
+BeginDrawing
+MX 0 0 808 488 false BL false WH 1 DR [
+MX 0 0 808 488 true BL false WH 1 DR [
+MX 0 0 808 488 true BL false WH 1 DR [
+MX 0 0 808 488 true BL true 1 0.89 0.76 1 1 RE
+MX 92 436 680 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.16 442 124.1506 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [(HyperDraw)] TE
+MX 28 444 124.1506 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(HyperDraw)] TE
+] ME
+MX 100 19 666 406 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 666 406][0 0 666 406] EPSS
+{gsave
+gsave
+-1 1 moveto
+0 406 rlineto
+666 0 rlineto
+0 -406 rlineto
+closepath
+stroke
+grestore
+grestore
+}
+ EPS
+MX 738 451 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+0 1 moveto
+0 19 rlineto
+19 0 rlineto
+0 -19 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 16 rlineto
+16 0 rlineto
+0 -16 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 8 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 4 ]
+concat
+0 0 moveto
+12 12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 4 0 ]
+concat
+0 0 moveto
+12 12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 8 0 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 4 4 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 20 15 61 416 true BL false WH 1 DR [
+MX 0 0 61 56 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 56][0 0 61 56] EPSS
+{gsave
+gsave
+0 1 moveto
+0 54 rlineto
+59 0 rlineto
+0 -54 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 48 ]
+concat
+0 0 moveto
+0 -48 rlineto
+56 0 rlineto
+0 48 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 48 ]
+concat
+0 0 moveto
+0 -48 lineto
+56 -48 lineto
+56 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 55 61 61 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 61][0 0 61 61] EPSS
+{gsave
+gsave
+0 1 moveto
+0 59 rlineto
+59 0 rlineto
+0 -59 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 56 ]
+concat
+0 0 moveto
+0 -56 rlineto
+56 0 rlineto
+0 56 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 56 ]
+concat
+0 0 moveto
+0 -56 lineto
+56 -56 lineto
+56 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 365 60 27.601 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 60 27.601][0 0 60 27.601] EPSS
+{gsave
+gsave
+0 1 moveto
+0 25.601 rlineto
+58 0 rlineto
+0 -25.601 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 21.601 rlineto
+54 0 rlineto
+0 -21.601 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 21.6 ]
+concat
+0 0 moveto
+0 -20 lineto
+54 -20 lineto
+54 0 lineto
+closepath
+gsave
+0.75 0.75 0.75 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 6 0 ]
+concat
+gsave
+0 0 0 setrgbcolor
+(Helvetica-Bold) cvn
+findfont
+[
+14.001 0 0 14.001 0 0 ]
+makefont
+setfont
+1 1 scale
+0 5.6003 moveto
+gsave
+(Select) show
+grestore
+0 5.6003 moveto
+0 -16.001 rmoveto
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 395 56 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 56 21][0 0 56 21] EPSS
+{gsave
+gsave
+0 0 moveto
+0 20 rlineto
+55 0 rlineto
+0 -20 rlineto
+closepath
+stroke
+gsave
+1 0 moveto
+0 19 rlineto
+54 0 rlineto
+0 -19 rlineto
+closepath
+gsave
+1 0.72 0.65 setrgbcolor
+fill
+grestore
+clip
+newpath
+0 0 0 setrgbcolor
+(Helvetica-Bold) cvn
+findfont
+[
+14 0 0 14 0 0 ]
+makefont
+setfont
+27.5 4.5 moveto
+-12.0399 0 rmoveto
+(File) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 100 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 90 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+2 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 80 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+3 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 70 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+4 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 60 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+8 setlinewidth
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 35 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 25 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+matrix
+currentmatrix
+0 rotate
+0 0 moveto
+0 0 12 -20 20 arc
+0 0 lineto
+setmatrix
+gsave
+fill
+grestore
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 15 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+matrix
+currentmatrix
+48 0 translate
+180 rotate
+0 0 moveto
+0 0 12 -20 20 arc
+0 0 lineto
+setmatrix
+gsave
+fill
+grestore
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 5 61 11 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 61 11][0 0 61 11] EPSS
+{gsave
+gsave
+0 1 moveto
+0 9 rlineto
+59 0 rlineto
+0 -9 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 rlineto
+56 0 rlineto
+0 -4 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 4 lineto
+56 4 lineto
+56 0 lineto
+closepath
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+48 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+matrix
+currentmatrix
+0 rotate
+0 0 moveto
+0 0 12 -20 20 arc
+0 0 lineto
+setmatrix
+matrix
+currentmatrix
+48 0 translate
+180 rotate
+0 0 moveto
+0 0 12 -20 20 arc
+0 0 lineto
+setmatrix
+gsave
+fill
+grestore
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 335 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+0 0 moveto
+16 -16 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 335 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+matrix
+currentmatrix
+16 -16 scale
+0 1 1 -90 0 arc
+setmatrix
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 305 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+0 0 moveto
+0 -16 lineto
+16 -16 lineto
+16 0 lineto
+closepath
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 305 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+matrix
+currentmatrix
+0 0 translate
+6 0 moveto
+16 0 16 -16 6 arcto
+pop
+pop
+pop
+pop
+16 -16 0 -16 6 arcto
+pop
+pop
+pop
+pop
+0 -16 0 0 6 arcto
+pop
+pop
+pop
+pop
+0 0 16 0 6 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 275 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+matrix
+currentmatrix
+16 -16 scale
+1 0.5 moveto
+0.5 0.5 translate
+0 0 0.5 0 360 arc
+setmatrix
+closepath
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 275 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+matrix
+currentmatrix
+16 -16 scale
+0.5 0.5 moveto
+0.5 0.5 0.5 45 315 arc
+closepath
+setmatrix
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 245 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+0 16 lineto
+16 16 lineto
+8 8 lineto
+8 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 245 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 6 3 ]
+concat
+0 0 moveto
+2 7 lineto
+4 9 lineto
+7 9 lineto
+10 10 lineto
+11 13 lineto
+12 19 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 215 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 3 4 ]
+concat
+0 0 moveto
+0 0 0 0 4.5 3 curveto
+9 6 9 6 10.5 9.5 curveto
+12 13 12 13 10.5 14 curveto
+9 15 9 15 7.5 14.5 curveto
+6 14 6 14 6 11 curveto
+6 8 6 8 8.5 6.5 curveto
+11 5 11 5 13 6.5 curveto
+15 8 15 8 16 12 curveto
+17 16 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 215 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 8 1.8 ]
+concat
+gsave
+0 0 0 setrgbcolor
+(Times-Roman) cvn
+findfont
+[
+12 0 0 12 0 0 ]
+makefont
+setfont
+1 1 scale
+0 5.2 moveto
+gsave
+(T) show
+grestore
+0 5.2 moveto
+0 -14 rmoveto
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 185 31 31 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 31 31][0 0 31 31] EPSS
+{gsave
+gsave
+0 1 moveto
+0 29 rlineto
+29 0 rlineto
+0 -29 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+matrix
+currentmatrix
+16 16 scale
+setmatrix
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 185 31 31 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 31 31][0 0 31 31] EPSS
+{gsave
+gsave
+0 1 moveto
+0 29 rlineto
+29 0 rlineto
+0 -29 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 3.8 ]
+concat
+gsave
+0 0 0 setrgbcolor
+(Times-Roman) cvn
+findfont
+[
+12 0 0 12 0 0 ]
+makefont
+setfont
+1.0001 1 scale
+0 5.2 moveto
+gsave
+(eps) show
+grestore
+0 5.2 moveto
+0 -14 rmoveto
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 150 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+0 0 moveto
+0 -16 lineto
+16 -16 lineto
+16 0 lineto
+closepath
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 8 ]
+concat
+0 0 moveto
+4 -4 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 20 ]
+concat
+0 0 moveto
+4 -4 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 12 20 ]
+concat
+0 0 moveto
+8 -8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 8 20 ]
+concat
+0 0 moveto
+12 -12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+0 0 moveto
+16 -16 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 16 ]
+concat
+0 0 moveto
+12 -12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 12 ]
+concat
+0 0 moveto
+8 -8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 150 31 31 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 31 31][0 0 31 31] EPSS
+{gsave
+gsave
+0 1 moveto
+0 29 rlineto
+29 0 rlineto
+0 -29 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+0 0 moveto
+0 -16 lineto
+16 -16 lineto
+16 0 lineto
+closepath
+gsave
+0 0 0 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 120 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 4 ]
+concat
+0 0 moveto
+0 4 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 12 ]
+concat
+0 0 moveto
+0 4 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 8 20 ]
+concat
+0 0 moveto
+-4 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 20 ]
+concat
+0 0 moveto
+-4 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 20 20 ]
+concat
+0 0 moveto
+0 -4 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 20 12 ]
+concat
+0 0 moveto
+0 -4 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 16 4 ]
+concat
+0 0 moveto
+4 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 8 4 ]
+concat
+0 0 moveto
+4 0 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 30 120 30 30 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 30 30][0 0 30 30] EPSS
+{gsave
+gsave
+0 1 moveto
+0 28 rlineto
+28 0 rlineto
+0 -28 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 24 rlineto
+24 0 rlineto
+0 -24 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 0 24 ]
+concat
+0 0 moveto
+0 -24 lineto
+24 -24 lineto
+24 0 lineto
+closepath
+gsave
+0.9 0.9 0.9 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[
+1 0 0 1 4 20 ]
+concat
+0 0 moveto
+0 -16 lineto
+16 -16 lineto
+16 0 lineto
+closepath
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 4 191 16 16 false BL false WH 1 (share/images/pete8.img) IM
+] ME
+MX 314 450.8 210 19.2 true BL false WH 1 /Screen /Left [(/users/newsdev/Draw/robot.draw)] TE
+] ME
+0.8803 0 0 0.797 142 34 652.0001 444.1602 true BL false WH 1 DR [
+0.669 0.743 -0.743 0.669 262.9824 396.6191 26.902 26.913 true BL true 0.959 0 0 1 1 RE
+-0.642 -0.766 0.766 -0.642 287.79 444.1602 76.125 242.0605 false BL false WH 1 DR [
+-1 0 0 1 76.125 0 75.873 242.0605 false BL false WH 1 DR [
+0.503 0 0 0.521 47.7344 216.2559 32 -87.998 true BL false WH 8 0 AR
+0.503 0 0 0.521 31.627 66.0293 64 192 true BL false WH 8 0 AR
+0.258 0 0 0.231 17.751 41.59 108 96 true BL true BL 1 RE
+0.258 0 0 0.231 22.915 36.9609 68 20 true BL true 0.383 0.383 0.383 0 1 RE
+0.258 0 0 0.231 20.849 26.769 84 48 true BL true 0.383 0.383 0.383 0 1 RE
+0.503 0 0 0.521 13.725 222.9004 108 -63.998 true BL false WH 8 0 AR
+0.499 0 0 0.507 47.95 14.25 40 184 false BL false WH 1 DR [
+MX 16 76 24 108 true BL false WH 4 0 AR
+MX 16 76 -16 -39.998 true BL false WH 4 0 AR
+MX 20 0 -20 40 true BL false WH 4 0 AR
+] ME
+0.503 0 0 0.521 53.99 3.818 24 32 true BL true 0.582 0.582 0.582 0.592 1 RE
+0.312 0.001 0.001 0.478 56 108.1426 60 184 false BL false WH 1 DR [
+MX 20 16 32 168 true BL true 0.762 0.762 0.762 0.792 1 RE
+MX 12 128 48 8 true BL true 0.542 0.542 0.542 0.5 1 RE
+MX 16 136 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+MX 48 136 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+-1 0 0 -1 60 76 48 8 false BL false WH 1 DR [
+MX 0 0 48 8 true BL true 0.542 0.542 0.542 0.5 1 RE
+MX 4 8 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+MX 36 8 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+] ME
+MX 12 156 48 16 true BL true 0.383 0.383 0.383 0 1 RE
+MX 12 28 48 16 true BL true 0.383 0.383 0.383 0 1 RE
+MX 0 148 8 32 true BL true 0.383 0.383 0.383 0 1 RE
+MX 4 160 16 8 true BL true 0.383 0.383 0.383 0 1 RE
+MX 0 20 8 32 true BL true 0.383 0.383 0.383 0 1 RE
+MX 4 32 16 8 true BL true 0.383 0.383 0.383 0 1 RE
+MX 16 0 40 32 true BL true 0.383 0.383 0.383 0 1 RE
+] ME
+-0.28 0 0 0.203 30.466 0 70.7246 271.4355 false BL false WH 1 DR [
+0.976 0.165 -0.165 0.976 54.7246 52 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+0.976 0.165 -0.165 0.976 34.7246 72 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+MX 22.724 4 4 68 true BL true 0.541 0.541 0.541 0.5 1 RE
+MX 26.724 0 44 88 true BL true 0.881 0.881 0.881 0.891 1 [[0 88] [0 0] [16 0] [44 60] [16 88]] PO
+MX 34.7246 76 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+MX 54.7246 56 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+] ME
+0.28 0 0 0.201 44.5605 0 70.7246 271.4355 false BL false WH 1 DR [
+0.976 0.165 -0.165 0.976 54.7246 52 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+0.976 0.165 -0.165 0.976 34.7246 72 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+MX 22.724 4 4 68 true BL true 0.541 0.541 0.541 0.5 1 RE
+MX 26.724 0 44 88 true BL true 0.881 0.881 0.881 0.891 1 [[0 88] [0 0] [16 0] [44 60] [16 88]] PO
+MX 34.7246 76 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+MX 54.7246 56 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+] ME
+0.503 0 0 0.521 17.751 56.3379 76 72 true BL true 0.5 0.5 0.5 0.391 1 OV
+0.42 0 0 0.416 0 87.6328 137.5605 371 false BL false WH 1 DR [
+MX -4.726 8 144 364 true BL true 0.75 0.75 0.75 0.691 1 [[48 0] [136 4] [144 332] [116 356] [76 364] [36 356] [0 336]] SP
+MX 47.2578 0 80 32 true BL true 0.5 0.5 0.5 0.391 1 RE
+] ME
+0.503 0 0 0.521 21.778 56.3379 60 16 true BL true 0.501 0.501 0.501 0.5 1 RE
+0.503 0 0 0.521 17.751 45.9043 80 20 true BL true 0.881 0.881 0.881 0.891 1 RE
+0.503 0 0 0.521 21.778 47.9902 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+0.503 0 0 0.521 25.804 47.9902 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+0.503 0 0 0.521 47.95 47.9902 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+0.503 0 0 0.521 51.9785 47.9902 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+0.251 0 0 0.257 21.778 70.5879 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+] ME
+0.258 0 0 0.231 38.1387 26.769 44.44 23.992 true WH false WH 1 /Helvetica-Bold /Left [(Nikon)] TE
+] ME
+0.503 0 0 0.521 186.2598 52.1602 249.8262 464.7949 false BL false WH 1 DR [
+MX 0 330.584 192 112 false BL false WH 1 DR [
+MX 128 112 -87.998 -87.998 true BL false WH 8 0 AR
+MX 120 112 -119.998 -111.998 true BL false WH 8 0 AR
+MX 120 112 72 -71.998 true BL false WH 8 0 AR
+] ME
+MX 98.6582 0 151.1641 464.7949 false BL false WH 1 DR [
+MX 94.8418 414.584 32 -87.998 true BL false WH 8 0 AR
+MX 62.8418 126.584 64 192 true BL false WH 8 0 AR
+MX 0 0 151.1641 464.7949 false BL false WH 1 DR [
+0.512 0 0 0.443 35.2715 51.3203 108 160 false BL false WH 1 DR [
+MX 0 64 108 96 true BL true BL 1 RE
+MX 20 44 68 20 true BL true 0.383 0.383 0.383 0 1 RE
+MX 12 0 84 48 true BL true 0.383 0.383 0.383 0 1 RE
+MX 32 0 44.44 23.992 true WH false WH 1 /Helvetica-Bold /Left [(Nikon)] TE
+] ME
+MX 27.269 427.3203 108 -63.998 true BL false WH 8 0 AR
+0.992 0 0 0.971 95.2715 27.319 40 184 false BL false WH 1 DR [
+MX 16 76 24 108 true BL false WH 4 0 AR
+MX 16 76 -16 -39.998 true BL false WH 4 0 AR
+MX 20 0 -20 40 true BL false WH 4 0 AR
+] ME
+MX 107.2715 7.319 24 32 true BL true 0.582 0.582 0.582 0.592 1 RE
+0.619 0.018 0.011 0.916 111.2715 207.3203 60 184 false BL false WH 1 DR [
+MX 20 16 32 168 true BL true 0.762 0.762 0.762 0.792 1 RE
+MX 12 128 48 8 true BL true 0.542 0.542 0.542 0.5 1 RE
+MX 16 136 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+MX 48 136 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+-1 0 0 -1 60 76 48 8 false BL false WH 1 DR [
+MX 0 0 48 8 true BL true 0.542 0.542 0.542 0.5 1 RE
+MX 4 8 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+MX 36 8 0 -8 true BL true 0.542 0.542 0.542 0.5 1 0 LI
+] ME
+MX 12 156 48 16 true BL true 0.383 0.383 0.383 0 1 RE
+MX 12 28 48 16 true BL true 0.383 0.383 0.383 0 1 RE
+MX 0 148 8 32 true BL true 0.383 0.383 0.383 0 1 RE
+MX 4 160 16 8 true BL true 0.383 0.383 0.383 0 1 RE
+MX 0 20 8 32 true BL true 0.383 0.383 0.383 0 1 RE
+MX 4 32 16 8 true BL true 0.383 0.383 0.383 0 1 RE
+MX 16 0 40 32 true BL true 0.383 0.383 0.383 0 1 RE
+] ME
+-0.557 0 0 0.39 60.5313 0 70.7246 271.4355 false BL false WH 1 DR [
+0.976 0.165 -0.165 0.976 54.7246 52 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+0.976 0.165 -0.165 0.976 34.7246 72 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+MX 22.724 4 4 68 true BL true 0.541 0.541 0.541 0.5 1 RE
+MX 26.724 0 44 88 true BL true 0.881 0.881 0.881 0.891 1 [[0 88] [0 0] [16 0] [44 60] [16 88]] PO
+MX 34.7246 76 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+MX 54.7246 56 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+] ME
+0.557 0 0 0.386 88.5313 0 70.7246 271.4355 false BL false WH 1 DR [
+0.976 0.165 -0.165 0.976 54.7246 52 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+0.976 0.165 -0.165 0.976 34.7246 72 12 200 true BL true 0.761 0.761 0.761 0.791 1 RE
+MX 22.724 4 4 68 true BL true 0.541 0.541 0.541 0.5 1 RE
+MX 26.724 0 44 88 true BL true 0.881 0.881 0.881 0.891 1 [[0 88] [0 0] [16 0] [44 60] [16 88]] PO
+MX 34.7246 76 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+MX 54.7246 56 8 8 true BL true 0.131 0.131 0.131 0 1 OV
+] ME
+MX 35.2715 108 76 72 true BL true 0.5 0.5 0.5 0.391 1 OV
+0.835 0 0 0.797 0 168 137.5605 371 false BL false WH 1 DR [
+MX -4.726 8 144 364 true BL true 0.75 0.75 0.75 0.691 1 [[48 0] [136 4] [144 332] [116 356] [76 364] [36 356] [0 336]] SP
+MX 47.2578 0 80 32 true BL true 0.5 0.5 0.5 0.391 1 RE
+] ME
+MX 43.2715 108 60 16 true BL true 0.501 0.501 0.501 0.5 1 RE
+MX 35.2715 88 80 20 true BL true 0.881 0.881 0.881 0.891 1 RE
+MX 43.2715 92 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+MX 51.2715 92 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+MX 95.2715 92 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+MX 103.2715 92 4 4 true BL true 0.171 0.171 0.171 0.982 1 OV
+0.5 0 0 0.492 43.2715 135.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.784 -0.611 0.611 0.784 11.269 415.3203 96 32.392 false BL false WH 1 DR [
+MX 0 0 96 24 true BL true WH 1 RE
+MX 8 0 81.8047 32.392 true BL false WH 8 /Courier-BoldOblique /Left [(Puma 1)] TE
+] ME
+] ME
+] ME
+] ME
+-0.503 0 0 0.521 626.0723 68.459 80 272 true BL false WH 8 0 AR
+-0.503 0 0 0.521 609.9668 43.42 40 320 true BL false WH 8 0 AR
+0.866 -0.5 0.5 0.866 348.043 256.2637 241.7324 108.5254 false BL false WH 1 DR [
+-0.503 0 0 0.521 121.1543 0 72 88 true BL false WH 8 0 AR
+-0.503 0 0 0.521 137.2598 8.345 96 104 true BL false WH 8 0 AR
+-0.503 0 0 0.521 137.2598 8.345 -119.998 48 true BL false WH 8 0 AR
+-0.389 0 0 0.399 199.4551 38.2949 512 176 true BL true 0.75 0.75 0.75 0.691 1 [[0 176] [192 176] [480 104] [504 80] [512 56] [512 40] [504 16] [480 0] [456 0] [184 0] [0 0] [0 0] [0 176]] SP
+-0.503 0 0 0.521 199.4551 100.8887 -83.998 -51.998 true BL true 0.75 0.75 0.75 0.691 1 RE
+-0.503 0 0 0.521 199.4551 73.7637 -83.998 -51.998 true BL true 0.75 0.75 0.75 0.691 1 RE
+-0.503 0 0 0.521 197.6582 33.3848 -16 136 true BL true WH 8 0 LI
+-0.503 0 0 0.521 193.63 33.3848 -32 136 true BL true WH 8 0 LI
+-0.503 0 0 0.521 121.1543 0 -143.998 64 true BL false WH 8 0 AR
+] ME
+0.503 0 0 0.521 21.928 68.459 80 272 true BL false WH 8 0 AR
+0.503 0 0 0.521 38.0352 43.42 40 320 true BL false WH 8 0 AR
+0.503 0 0 0.521 34.2266 160.2637 481.3027 208.4043 false BL false WH 1 DR [
+MX 239.5684 0 72 88 true BL false WH 8 0 AR
+MX 207.5684 16 96 104 true BL false WH 8 0 AR
+MX 207.5684 16 -119.998 48 true BL false WH 8 0 AR
+MX 0 73.4121 481.3027 134.9902 false BL false WH 1 DR [
+0.773 0 0 0.764 84 0 512 176 true BL true 0.75 0.75 0.75 0.691 1 [[0 176] [192 176] [480 104] [504 80] [512 56] [512 40] [504 16] [480 0] [456 0] [184 0] [0 0] [0 0] [0 176]] SP
+MX 84 120 -83.998 -51.998 true BL true 0.75 0.75 0.75 0.691 1 RE
+MX 84 68 -83.998 -51.998 true BL true 0.75 0.75 0.75 0.691 1 RE
+MX 284 7.321 96 32.392 false BL false WH 1 DR [
+MX 0 0 96 24 true BL true WH 1 RE
+MX 8 0 81.8047 32.392 true BL false WH 8 /Courier-BoldOblique /Left [(Puma 1)] TE
+] ME
+] ME
+MX 87.5684 64 -16 136 true BL true WH 8 0 LI
+MX 95.5684 64 -32 136 true BL true WH 8 0 LI
+MX 239.5684 0 -143.998 64 true BL false WH 8 0 AR
+] ME
+0.503 0 0 0.521 0 6.603 424 184 false BL false WH 1 DR [
+MX 120 80.8574 -39.998 0 true 0.173 0.173 0.173 0.984 true 0.173 0.173 0.173 0.984 8 0 LI
+MX 0 184 8 -95.998 true BL true 0.581 0.581 0.581 0.591 1 RE
+MX 32 16 72 112 true BL true 0.581 0.581 0.581 0.591 1 20 RR
+MX 0 0 424 96 true BL true 0.761 0.761 0.761 0.791 1 [[0 96] [0 0] [312 0] [424 0] [424 40] [64 40] [64 96]] PO
+MX 112 56 280 -16 true BL true 0.581 0.581 0.581 0.591 1 RE
+MX 176 56 168 48 true BL true 0.5 0.5 0.5 0.391 1 [[0 0] [16 48] [152 48] [168 0]] PO
+0.5 0 0 0.492 76 103.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.5 0 0 0.492 44 103.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+] ME
+0.503 0 0 0.521 96.6367 60.8535 128 384 false BL false WH 1 DR [
+1 0 0 1.369 8 0 120 216 false BL false WH 1 DR [
+MX 0 0 120 216 true BL true 0.5 0.5 0.5 0.391 1 [[0 0] [8 216] [104 216] [120 0]] PO
+] ME
+0 -1 1 0 56 135.3203 96 32.392 false BL false WH 1 DR [
+MX 0 0 96 24 true BL true WH 1 RE
+MX 8 0 81.8047 32.392 true BL false WH 8 /Courier-BoldOblique /Left [(Puma 1)] TE
+] ME
+MX 0 260 128 124 false BL false WH 1 DR [
+MX 12 0 104 36 true BL true 0.761 0.761 0.761 0.791 1 RE
+MX 0 4 128 120 true BL true 0.75 0.75 0.75 0.691 1 OV
+MX 16 20 96 88 true BL true 0.75 0.75 0.75 0.691 1 OV
+0.453 0.188 -0.188 0.453 40 35.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.453 0.188 -0.188 0.453 52 79.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.453 0.188 -0.188 0.453 92 55.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+] ME
+] ME
+MX 0.445 2 651.5551 -2 true BL true WH 2 0 LI
+-0.503 0 0 0.521 648 6.603 424 184 false BL false WH 1 DR [
+MX 120 80.8574 -39.998 0 true 0.173 0.173 0.173 0.984 true 0.173 0.173 0.173 0.984 8 0 LI
+MX 0 184 8 -95.998 true BL true 0.581 0.581 0.581 0.591 1 RE
+MX 32 16 72 112 true BL true 0.581 0.581 0.581 0.591 1 20 RR
+MX 0 0 424 96 true BL true 0.761 0.761 0.761 0.791 1 [[0 96] [0 0] [312 0] [424 0] [424 40] [64 40] [64 96]] PO
+MX 112 56 280 -16 true BL true 0.581 0.581 0.581 0.591 1 RE
+MX 176 56 168 48 true BL true 0.5 0.5 0.5 0.391 1 [[0 0] [16 48] [152 48] [168 0]] PO
+0.5 0 0 0.492 76 103.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.5 0 0 0.492 44 103.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+] ME
+-0.503 0 0 0.714 547.3359 60.8535 120 216 false BL false WH 1 DR [
+MX 0 0 120 216 true BL true 0.5 0.5 0.5 0.391 1 [[0 0] [8 216] [104 216] [120 0]] PO
+] ME
+-0.503 0 0 0.521 551.3633 196.4746 128 124 false BL false WH 1 DR [
+MX 12 0 104 36 true BL true 0.761 0.761 0.761 0.791 1 RE
+MX 0 4 128 120 true BL true 0.75 0.75 0.75 0.691 1 OV
+MX 16 20 96 88 true BL true 0.75 0.75 0.75 0.691 1 OV
+0.453 0.188 -0.188 0.453 40 35.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.453 0.188 -0.188 0.453 52 79.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+0.453 0.188 -0.188 0.453 92 55.3203 32 32 false BL false WH 1 DR [
+MX 0 0 32 32 true BL true 0.5 0.5 0.5 0.392 1 OV
+MX 0 12 32 8 true BL true 0.112 0.112 0.112 0 1 RE
+] ME
+] ME
+MX 263.4473 4 22 21 true BL true 0.5 0.699 0.169 1 1 RE
+MX 293.4473 5 36 20 true BL true 0.959 0.5 0.25 1 1 RE
+MX 319.4473 25 0 -20 true BL true 0.959 0.5 0.25 1 1 0 LI
+] ME
+] ME
+EndDrawing

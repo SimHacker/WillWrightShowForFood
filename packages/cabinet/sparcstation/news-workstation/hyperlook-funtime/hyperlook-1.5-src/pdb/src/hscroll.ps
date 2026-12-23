@@ -1,0 +1,208 @@
+%begin postscript section
+/HScrollBar dictbegin
+%end
+/HScrollX 0 def
+/HScrollY 0 def
+/HScrollW 100 def
+/HScrollValue 0 def
+/HScrollMax 100 def
+/HScrollPageSize 25 def
+/HScrollLineSize 1 def
+/ScrollColor 0.5 0.5 0.5 rgbcolor def
+/ScrollStroke 0 0 0 rgbcolor def
+/ScrollFill 0.95 0.95 0.95 rgbcolor def
+/ScrollPreview 2 def
+/HScrollPos -2 def
+/HScrollLeftArrowPath {
+  % --
+  4 9.5 moveto 6 6 rlineto 0 -3 rlineto 3 0 rlineto 0 -6 rlineto -3 0
+  rlineto 0 -3 rlineto -6 6 rlineto
+} def
+/HScrollRightArrowPath {
+  % --
+  HScrollW 5 sub 9.5 moveto -6 6 rlineto 0 -3 rlineto -3 0 rlineto 0 -6
+  rlineto 3 0 rlineto 0 -3 rlineto 6 6 rlineto
+} def
+/HScrollVal2Pos {
+  % float -- int
+  HScrollW 57 gt {
+    HScrollMax 0 gt
+  } {false} ifelse
+  {
+    0 HScrollMax 3 -1 roll min max HScrollW 55 sub mul HScrollMax div
+    20 add
+  } {
+    pop -1
+  } ifelse
+  cvi
+} def
+/HScrollPos2Val {
+  % float -- int
+  HScrollMax 0 HScrollMax HScrollW 5 -1 roll sub 35 sub HScrollMax
+  mul HScrollW 55 sub div round min max sub cvi
+} def
+/HScrollDraw {
+  % --
+  gsave
+  HScrollX HScrollY translate newpath HScrollW 38 gt {
+    HScrollW 57 gt {
+      HScrollMax 0 gt
+    } {false} ifelse
+    {
+      1 1 17 17 rectpath HScrollW 1 sub 1 -17 17 rectpath ScrollFill
+      SetColor fill 19 1 HScrollW 38 sub 17 rectpath ScrollColor
+    } {
+      0 1 HScrollW 1 sub 18 rectpath ScrollFill
+    } ifelse
+    SetColor fill 18 1 moveto 0 17 rlineto HScrollW 19 sub 1 moveto 0 17
+    rlineto HScrollLeftArrowPath HScrollRightArrowPath
+  } {
+    0 0 HScrollW 19 rectpath ScrollFill SetColor fill
+  } ifelse
+  0 1 HScrollW 1 sub 18 rectpath ScrollStroke SetColor stroke
+  HScrollW 57 gt {
+    HScrollMax 0 gt {
+      /HScrollPos HScrollValue HScrollVal2Pos promote
+      HScrollPos 1 sub 2 16 16 rectpath gsave
+      ScrollFill SetColor fill grestore
+      stroke
+    } {
+      /HScrollPos -1 promote
+    } ifelse
+  } {
+    /HScrollPos -1 promote
+  } ifelse
+  grestore
+} def
+/HScrollUpd {
+  % int --
+  dup 0 lt {
+    19 1 HScrollW 38 sub 17 rectpath ScrollFill SetColor fill
+  } {
+    HScrollPos 0 lt {
+      19 1 HScrollW 38 sub
+    } {
+      HScrollPos 1 sub 1 17
+    } ifelse
+    17 rectpath ScrollColor SetColor fill dup 1 sub 2 16 16 rectpath
+    gsave
+    ScrollFill SetColor fill grestore
+    ScrollStroke SetColor stroke
+  } ifelse
+  /HScrollPos exch promote
+} def
+/HScrollUpdate {
+  % --
+  HScrollValue HScrollVal2Pos dup HScrollPos ne {
+    gsave
+    initclip HScrollX HScrollY translate HScrollUpd grestore
+  } {pop} ifelse
+} def
+/HScrollDx null def
+/HScrollJump {
+  % int --
+  /HScrollValue HScrollValue 3 -1 roll add promote
+} def
+/HScrollLeft {
+  % int --
+  HScrollValue min cvi dup 0 ne {
+    gsave
+    neg HScrollJump grestore
+    HScrollValue HScrollVal2Pos dup HScrollPos ne {HScrollUpd} {
+    pop} ifelse
+  } {pop} ifelse
+} def
+/HScrollRight {
+  % int --
+  HScrollMax HScrollValue sub min cvi dup 0 ne {
+    gsave
+    HScrollJump grestore
+    HScrollValue HScrollVal2Pos dup HScrollPos ne {HScrollUpd} {
+    pop} ifelse
+  } {pop} ifelse
+} def
+/HScrollThumbTrack {
+  % --
+  trackx HScrollDx add HScrollPos2Val ScrollPreview 1 ge {
+    HScrollValue neg cvi add dup 0 ne {
+      gsave
+      HScrollJump grestore
+      HScrollValue HScrollVal2Pos dup HScrollPos ne {HScrollUpd}
+      {pop} ifelse
+    } {pop}
+  } {
+    HScrollVal2Pos dup HScrollPos ne {HScrollUpd} {pop}
+  } ifelse
+  ifelse
+} def
+/HScrollOnMouse {
+  % -- boolean
+  gsave
+  initclip HScrollX HScrollY translate LastX LastY 0 0 HScrollW 19
+  pointinrect? not {
+    grestore
+    false
+  } {
+    LastX 19 lt {
+      newpath HScrollLeftArrowPath ScrollStroke SetColor fill
+      gsave
+      ScrollThresh ScrollDelay [HScrollLineSize /HScrollLeft
+      cvx] track_timed pop grestore
+      newpath HScrollLeftArrowPath gsave
+      ScrollFill SetColor fill grestore
+      ScrollStroke SetColor stroke
+    } {
+      LastX HScrollW 19 sub gt {
+	newpath HScrollRightArrowPath ScrollStroke SetColor
+	fill gsave
+	ScrollThresh ScrollDelay [HScrollLineSize
+	/HScrollRight cvx] track_timed pop grestore
+	newpath HScrollRightArrowPath gsave
+	ScrollFill SetColor fill grestore
+	ScrollStroke SetColor stroke
+      } {
+	HScrollW 57 gt {
+	  HScrollMax 0 gt {
+	    LastX HScrollPos lt {
+	      ScrollPreview 2 ge {
+		0 HScrollPageSize 1 sub exch sub 1 add 0 max {
+		  1 HScrollLeft
+		} repeat
+	      } {
+		HScrollPageSize cvi HScrollLeft
+	      }
+	    } {
+	      LastX HScrollPos 16 add gt {
+		ScrollPreview 2 ge {
+		  0 HScrollPageSize 1 sub exch sub 1 add 0 max {
+		    1 HScrollRight
+		  } repeat
+		} {
+		  HScrollPageSize cvi HScrollRight
+		} ifelse
+	      } {
+		/HScrollDx HScrollPos LastX sub promote
+		/HScrollThumbTrack track pop ScrollPreview 1 lt {
+		  HScrollPos HScrollPos2Val HScrollValue sub
+		  cvi dup 0 ne {
+		    gsave
+		    HScrollJump grestore
+		    HScrollValue HScrollVal2Pos dup HScrollPos
+		    ne {HScrollUpd} {pop} ifelse
+		  } {pop} ifelse
+		} if
+	      }
+	    } ifelse
+	    ifelse
+	  } if
+	} if
+      } ifelse
+    } ifelse
+    grestore
+    true
+  } ifelse
+} def
+%begin postscript section
+dictend def
+%end
+

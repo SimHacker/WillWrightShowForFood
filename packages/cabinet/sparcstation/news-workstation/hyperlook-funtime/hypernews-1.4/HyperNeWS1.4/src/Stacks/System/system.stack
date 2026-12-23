@@ -1,0 +1,303 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (system) BO
+DS (?) (Wed 19 Sep 1990 20:24) 0 0 false false false false false 400 300 
+(Turing Institute) null 5 45 BD
+MX 0 0 0 0 false BL false WH 1 DR [
+MX 0 0 0 0 false BL false WH 1 RE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#13) BO
+[ ] 32 SD
+DD
+DO
+$
+[ ] 32 SD
+DD
+DO
+$
+/Card (SystemCard) BO
+/BackGround (#0) BO
+[ /Button (#9) BO
+25 175 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (Open Stack) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action { 
+    NIL /Init /OpenStack Send 
+} def
+$
+/Button (#8) BO
+25 140 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (Create New Stack) 0
+14 /Push null 32 SD
+DD
+DO
+/Action { 
+    NewStack
+} def
+$
+/Button (#7) BO
+25 105 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (Exit HyperNeWS) 0 14
+/Push null 32 SD
+DD
+DO
+/Action { 
+    NIL /Init /ExitHyperNeWS Send 
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /Button (#41) BO
+25 210 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (HyperDraw & Pallet) 0
+14 /Push null 32 SD
+DD
+DO
+/Action { 
+    /ColorPallet ShowStack
+    /HyperDraw ShowStack
+} def
+$
+/Button (#42) BO
+25 285 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (System Info) 0 14
+/Push null 32 SD
+DD
+DO
+/Action { 
+    /SystemInfo ShowStack
+} def
+$
+/Button (#43) BO
+25 245 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (Applications) 0 14
+/Push null 32 SD
+DD
+DO
+/Action { 
+    /Applications ShowStack
+} def
+$
+/Button (#44) BO
+25 325 130 25 /Helvetica 14 BL 1 0.72 0.65 1 true false 0 (Terminal) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action { 
+    /Terminal NewStackCopy {ShowStack} {(!!) DEBUG} ifelse
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /Button (#38) BO
+0 0 178 906 /Times-Roman 18 BL WH true false 0 (PushButton) 10 14 /Drawing BD
+MX 0 0 176 904 false BL false WH 1 DR [
+MX 0 0 176 904 true BL true 0.51 0.61 0.78 0.25 1 RE
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (#1) BO
+23 11 134 68.8359 /Times-Roman 18 BL WH true false 0 (Button) 10 14 /Drawing BD
+MX 0 0 132 66.8359 false BL false WH 1 DR [
+MX 0 0 132 66.8359 false BL false WH 1 DR [
+MX 13.751 0 109.944 47 false BL false WH 1 DR [
+1.035 0 0 1.026 26.941 0 80.2058 45.795 true 0.76 0.76 0.76 0 false WH 1
+/Helvetica-Bold /Left [ (uring) ] TE
+0.823 0 0 0.81 0 10.21 43.998 38 false BL false WH 1 DR [
+0.201 0 0 0.243 0 32.159 96 24 true 1 0.4 0 0 true 1 0.4 0 0 1 RE
+0.201 0 0 0.243 24.738 32.159 96 24 true 0.41 0.51 0.88 0 true 0.41 0.51 0.88 0
+1 RE
+0 0.201 -0.243 0 24.738 9.771 96 24 true 0.76 0.76 0.76 0 true 0.76 0.76 0.76 0
+1 RE
+0.201 0 0 0.243 13.743 0 82.295 24 true 0.95 0.9 0.52 0 true 0.95 0.9 0.52 0 1
+RE
+] ME
+] ME
+MX 0 62.17 132 4.666 false BL false WH 1 DR [
+MX 61 0.666 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 80 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 120 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 100 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 40 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 0 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 20 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (PushButton) BO
+25 785 358.944 90 /Times-Roman 18 BL WH true false 0 (PushButton) 10 14 /Drawing
+BD
+MX 0 0 356.944 88 false BL false WH 1 DR [
+MX 0 0 356.944 88 false BL false WH 1 DR [
+MX 67 16 184 72 true BL true 0.52 0.47 0.68 1 1 RE
+MX 153.0616 0 203.8828 67.8828 false BL false WH 1 DR [
+0.707 0.707 -0.707 0.707 101.944 0 48 48 false BL false WH 1 DR [
+MX 0 48 24 -24 true 0.95 0.9 0.52 0 false WH 4 0 AR
+-1 0 0 -1 48 0 24 -24 true 0.95 0.9 0.52 0 false WH 4 0 AR
+] ME
+0.707 0.707 -0.707 0.707 169.944 0 48 48 false BL false WH 1 DR [
+54 #g 55 #g ] ME
+0.707 0.707 -0.707 0.707 33.944 0 48 48 false BL false WH 1 DR [
+54 #g 55 #g ] ME
+] ME
+MX 77 46.6 166 38.8 false BL false WH 1 DR [
+MX 2 0 164 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left [ 
+(HyperNeWS) ] TE
+MX 0 2 164 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ (HyperNeWS)
+] TE
+] ME
+MX 0 36.3359 132 4.667 false BL false WH 1 DR [
+MX 61 0.667 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 80 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 120 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 100 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 40 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 0 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 20 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] null 32 SD
+DD
+DO
+/CreateStackCanvas { % --
+    % take over the control of the framebuffer
+    {
+	currentprocess /ProcessName (Framebuffer init) put
+        newprocessgroup
+        /MyCanvas framebuffer store 
+
+	% just needed for the CanvasMenu
+	CanvasDict framebuffer 10 dict put
+
+	% start event handlers
+	0.02 blockinputqueue
+	{
+		currentprocess /ProcessName (HN Event Handler) put
+		newprocessgroup
+		createevent begin
+			/Canvas framebuffer def
+			/Name [PointButton AdjustButton MenuButton] def
+			/Action [/DownTransition /UpTransition] def
+			/Exclusivity true def
+			/Priority 1000 def
+		currentdict end expressinterest
+		%framebuffer addkbdinterests pop
+		unblockinputqueue
+		{
+			awaitevent /LastEvent exch store
+			framebuffer setcanvas
+			InitMatrix
+			LastEvent /Name get 
+			dup PointButton eq {
+				pop LastEvent /Action get /DownTransition eq 
+					{StackOnLeft} if
+			} {
+			dup AdjustButton eq {
+				pop LastEvent /Action get /DownTransition eq 
+					{StackOnMiddle} if
+			} {
+			dup MenuButton eq {
+				% Pass event to olwm when in browse mode
+				pop EditMode? {
+					LastEvent /Action get /DownTransition eq
+						{StackOnRight} if
+				} {LastEvent redistributeevent} ifelse
+			} {
+			dup type /integertype eq {
+				LastEvent /ClientData 3 -1 roll put
+				StackOnAscii
+			} {pop} ifelse} ifelse} ifelse} ifelse
+		} loop
+	} fork /SystemEventMgr exch def
+    } fork waitprocess pop
+} def
+
+/DrawStackShape {   % --
+    % draw the background
+    gsave clippath RootColor SetColor fill grestore
+    StackShape DrawDrawing 
+} def
+
+/DestroyStackCanvas { 
+        /basic framebuffer SetCursor 
+        {
+	    currentprocess /ProcessName (Destroy system canvas) put
+            newprocessgroup
+	    SystemEventMgr killprocessgroup
+	    /SystemEventMgr null store
+            countdictstack 1 sub {end} repeat
+	    framebuffer setcanvas initclip PaintRoot
+        } fork pop
+} def
+
+/OnAscii { % --
+    % pass ascii characters on to the temporary stacks (if any)
+    &TempStack null ne { 
+        &TempStack /CurrentAscii get null ne { 
+            [ exch ] /OnAscii &TempStack /CurrentAscii get Send 
+        } if 
+    } if 
+} def
+
+/InitStackCanvas {
+    % initialize things, show the system stack anyway
+    /Width ScreenWidth store 
+    /Height ScreenHeight store 
+    /Showing? true store 
+    CurrentCard /Showing? true put 
+    CurrentBack /Showing? true put 
+    Draw 
+} def
+
+/GetMenu { 
+    dup 1 eq { 
+	% Set to null when we pass MenuButton event to olwm
+        pop null
+    } { 
+        2 eq { 
+            Editable? MenuTwo MenuFour ifelse 
+        } MenuThree ifelse 
+    } ifelse 
+} def
+
+/OnInit {   % --
+    % startup the hypernews server
+    {(hnserver) forkunix} Stopped {
+        [(Failed to start the HyperNeWS server!)] ShowError
+    } if
+    % Load these guys into StackDict for faster terminals & icons
+    /Terminal FindStack pop
+    /UntitledIcon FindStack pop
+} def
+
+% Ignore these messages
+
+/ReshapeStackCanvas nullproc def
+/Show nullproc def
+/Hide nullproc def
+/ToBack nullproc def
+/ToFront nullproc def
+/Move nullproc def
+/Reshape nullproc def
+/OnMoveObj nullproc def
+/OnSizeObj nullproc def
+/Redisplay nullproc def
+$
+HNEnd

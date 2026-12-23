@@ -1,0 +1,79 @@
+%	GLOBAL PARAMETERS
+title = "The pole+cart project (file exam.3.data)"
+height = 250
+width  =		450
+
+
+%	X AXIS PARAMETERS
+xaxis
+label =	"The speed of the cart in m/s."
+from	=	-1
+to	=	1.1
+ticks	=	.1
+numbers	=	.5
+lines	=	.25
+
+% 	Y AXIS PARAMETERS
+yaxis
+label="The impact of the pole."
+from	=	0
+to	=	110
+ticks	=	5
+numbers	=	20
+lines	=	25
+
+%
+%	start of first data set
+%
+%	line,thinline,bars,dots,smalldots,cross,blocks
+%
+data line cross
+-0.9 10
+-0.8 15
+-0.75 25
+-0.70 50 "local max"
+-0.6 25
+-0.5 20
+-0.4 50
+-0.3 75
+-0.2 80
+-0.1 80
+0.0 85	"maximum=85"
+0.1 80
+0.2 70
+0.3 70
+0.4 75	"(75)"
+0.5 60
+0.6 50
+0.7 55
+0.8 45
+0.9 55
+
+%
+%	second data set
+%
+data 
+color= .3
+thinline blocks
+-0.9 20
+-0.8 25
+-0.75 35
+-0.70 60
+-0.6 15
+-0.5 10
+-0.4 60
+-0.3 95
+-0.2 60
+-0.1 60
+0.0 65
+0.1 60
+0.2 80
+0.3 90
+0.4 95
+0.5 50
+0.6 30
+0.7 15
+0.8 15
+0.9 05
+
+

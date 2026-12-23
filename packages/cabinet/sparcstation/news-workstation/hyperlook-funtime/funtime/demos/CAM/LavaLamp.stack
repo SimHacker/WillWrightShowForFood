@@ -1,0 +1,147 @@
+% demos/CAM/LavaLamp.stack: the Lava Lamp
+%
+% Funtime source. Shipped plain in distribution/openlook-cdrom/CAM.tar.Z, CAM/LavaLamp.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (LavaLamp) () BO
+        [ 1 0 0 1 0 0 ] 81 170 null null DG
+        /HelpText null def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /CAMView (CAMView) (/Timer null def
+/Speed 0 def
+
+/ScrollPixels 4 def
+
+/Bubble {
+  [ ScrollPixels
+    { 
+      clippath beep
+      0 exch matrix currentmatrix 3 get abs div
+      copyarea
+    } ] PaintOnModel
+} def
+
+/Draw {Bubble} def
+
+/Tick {
+    Bubble
+} def
+
+/SetSpeed { % speed --
+    dup /Speed exch def
+    10 dict begin
+    Timer null ne {Timer StopTimer} if
+    1 150 div exch div {Tick} exch V2? not {dup 60 mul cvi exch 60000 mul cvi 1000 mul timeval storetimeval} if StartTimer
+    /Timer exch store
+    end
+} def
+
+/OnOpen {
+    /OnOpen super send
+    Speed SetSpeed
+} def
+
+/OnOpen {
+  /OnOpen super send
+} def
+
+/OnClose {
+    Timer null ne {
+        Timer StopTimer
+        /Timer null store
+    } if
+    /OnClose super send
+} def) BO
+                [ 1 0 0 1 -22 32 ] 128 128 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (This is a view of the cellular automata.
+Press the left or middle buttons to edit the cells.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+            DO /Button (#52) (/Action {	% --
+	NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {	% --
+	NeedsDraw? {
+		DrawingData null eq {/OnMouse super send} {
+			Path {
+				/Value 0 3 -1 roll 
+				{1 add} if store Draw
+			} TrackMouse {
+				/Value 0 store Draw
+				[Value] /Action Self Send
+			} if
+		} ifelse
+	} if
+} def) BO
+                [ 1 0 0 1 31 8 ] 20 20 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.5 0.62 1 rgbcolor true false 0 () DC
+                /HelpText (This is the close button. Press this button to iconify the stack.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
+                    1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
+                    4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
+                    8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
+                    true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
+                    true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
+                    0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
+                    14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
+                    -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
+                    Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
+                    1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
+                    MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
+                /Alternating? true def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Sun 26 Jul 1992 6:12) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 80 168 false Bl false Wh 2 DR [ MX 0 0 80 168 false Bl false Wh 2 DR [
+            MX 0 0 80 168 true 0.5 0.62 1 true 0.5 0.62 1 2 [ 0 0 80 0 64 32 80 64 48 160 48 168 32
+            168 32 160 0 64 16 32 ] PO ] ME ] 456 360 ME ED def
+        /StackPath {
+            16 33 moveto
+            0 65 lineto
+            32 161 lineto
+            32 169 lineto
+            49 169 lineto
+            49 161 lineto
+            81 65 lineto
+            65 33 lineto
+            81 0 lineto
+            0 0 lineto
+            closepath
+        } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 62 def
+        /ScreenY 308 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

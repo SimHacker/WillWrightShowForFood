@@ -1,0 +1,87 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCitySettings.class: a group of settings
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySettings.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SimCityPanel FindBaseClass [ ] classbegin
+    /FillColor 0.9e0 0.9e0 0.9e0 rgbcolor def
+    /ChoiceMode /Exclusive def
+    /ItemList [ (Foo) (Bar) (Baz) ] def
+    /Value [ 0 ] def
+    /LayoutParameters [ false { List length } 1 ] def
+    /Justification /Left def
+    /InitPanel {
+        /Settings /Grid MyPanel /new ClassSettings send
+        def
+        self /settarget Settings send
+        /SettingsNotify /setnotifier Settings send
+        /Settings Settings [ /SouthWest { /SouthWest PARENT POSITION 1 sub } ] /addclient MyPanel send
+    } def
+    /EnforceSize { pop pop /minsize MyPanel send 2 2 xysub } def
+    /Validate {
+        MyPanel pop gsave
+        ItemList length 0 eq { /ItemList [ (Void) ] def } if
+        /Value [ Value { dup ItemList length ge { pop } if } forall
+        ] def
+        ChoiceMode /NonExclusive ne {
+            Value length 1 gt { /Value Value 0 1 getinterval def } {
+                ChoiceMode /Exclusive eq { /Value [ 0 ] def } if
+            } ifelse
+        } if
+        Color FillColor SetFont currentfont Value LayoutParameters Justification ChoiceMode ItemList {
+            Parent setcanvas
+            /invalidate self send
+            /setitemlist self send
+            /setchoicemode self send
+            /setjustification self send
+            /setlayoutparameters self send
+            /setvalue self send
+            /settextfont self send
+            /setcolors self send
+            /location self send
+            /preferredsize self send
+            /reshape self send
+        } Settings send
+        grestore
+        /Validate super send
+        x y Width Height Reshape
+    } def
+    /SelectedItems { { [ /value self send { /item self send } forall ] } Settings send } def
+    /GetVal {
+        {
+            /choicemode self send
+            {
+                /Exclusive /ExclusiveVariation {
+                    /value self send
+                    dup length 0 eq { pop null } { 0 get } ifelse
+                } /NonExclusive { 0 /value self send { 1 exch bitshift or } forall }
+            } case /value self send
+        } Settings send
+        /Value exch def
+    } def
+    /SetVal {
+        ?Validate {
+            /choicemode self send
+            {
+                /Exclusive /ExclusiveVariation {
+                    dup null eq { nullarray } { [ exch ] } ifelse
+                    /setvalue self send
+                } /NonExclusive {
+                    [ exch 0 1 31 /itemcount self send
+                    min { 1 1 index bitshift 2 index and 0 ne { exch } { pop } ifelse } for
+                    pop ] /setvalue self send
+                }
+            } case /value self send
+        } Settings send
+        /Value exch def
+    } def
+    /SetValue { ?Validate /Value 1 index def /setvalue Settings send } def
+    /SettingsNotify {
+        gsave
+        MyCanvas setcanvas
+        initgraphics pop pop GetVal [ exch ] /Action Self Send
+        grestore
+    } def
+    /Action { pop } def
+classend

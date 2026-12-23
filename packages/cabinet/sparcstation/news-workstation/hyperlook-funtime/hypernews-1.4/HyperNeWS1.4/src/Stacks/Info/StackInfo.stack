@@ -1,0 +1,268 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (StackInfo) BO
+DS (?) (Thu 20 Sep 1990 10:13) 32 458 false true false false false 400 300 
+(arthur) null 5 20 BD
+MX 0 0 664 316 true BL false WH 1 DR [
+MX 0 0 664 316 true BL true 1 0.8 0.7 0.75 1 [ [ 60 316 ] [ 664 316 ] [ 664 0 ]
+[ 60 0 ] [ 60 24 ] [ 0 24 ] [ 0 48 ] [ 60 48 ] [ 60 60 ] [ 0 60 ] [ 0 84 ] [ 60
+84 ] ] PO
+MX 77.53 268.6 160.7216 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (S t a c k  I n f o) ] TE
+MX 79.53 269.6 160.7216 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (S t a c k  I n f o) ] TE
+MX 145 262 485 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action { 
+    MyStack HideStack 
+} def
+$
+/Button (#39) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Script) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    NIL /ScriptInfo &StackInf Send 
+} def
+$
+/EditText (ObjectField) BO
+310 270 295 30 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ 
+(Stack\(Fade2Black\)) ] () /Center false 0 0 0 0 0 1 [ [ 0 17 0 ] ] false false
+false false false 0.596 0.596 0.596 0.75 BL 1 0.89 0.76 1 0 -4 0 10 32 SD
+DD
+DO
+$
+/Button (DragField) BO
+365 120 120 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 false false 0 (Fixed\
+ position) 10 14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    0 eq 
+    &StackInf /Drag 3 -1 roll put 
+    &StackInf /Updated? true put 
+} def
+$
+/Button (SaveBehindField) BO
+365 70 115 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 false false 0 (SaveBehind)
+10 14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq 
+    &StackInf /SaveBehind 2 index put 
+    &StackInf /MyCanvas get /SaveBehind 3 -1 roll put 
+    &StackInf /Updated? true put 
+} def
+$
+/Button (RetainedField) BO
+365 95 95 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 false false 0 (Retained) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq 
+    &StackInf /Retained 2 index put 
+    &StackInf /MyCanvas get /Retained 3 -1 roll put 
+    &StackInf /Updated? true put 
+} def
+$
+/EditText (InfoField) BO
+190 40 150 130 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(backgrounds) (cards) () (stack objects) (background objects) (card objects) ]
+() /Left false 0 0 0 0 0 6 [ [ 0 11 0 ] [ 0 5 1 ] [ 0 0 2 ] [ 0 13 3 ] [ 0 18 4
+] [ 0 12 5 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 
+SD
+DD
+DO
+$
+/EditText (CountField) BO
+150 35 35 135 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false [ (1) (1) () (2) 
+(0) (6) ] () /Right false 0 0 0 0 0 6 [ [ 0 1 0 ] [ 0 1 1 ] [ 0 0 2 ] [ 0 1 3 ]
+[ 0 1 4 ] [ 0 1 5 ] ] true false false false false 0.6 0.6 0.6 0.75 BL 1 0.89
+0.76 1 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (#7) BO
+75 130 75 120 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Creator:) 
+(File:) (Client:) () (Objects:) ] () /Right false 0 0 0 0 0 5 [ [ 0 8 0 ] [ 0 5
+1 ] [ 0 7 2 ] [ 0 0 3 ] [ 0 8 4 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (CreatorFileField) BO
+160 180 470 70 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ (rudolf) 
+(/users/newsdev/Stacks/Fade2Black.stack) ([?]) ] () /Left false 0 0 0 0 0 3 [ [
+0 6 0 ] [ 0 38 1 ] [ 0 3 2 ] ] true false false false false 0.6 0.6 0.6 0.75 BL
+1 0.89 0.76 1 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (EditableField) BO
+365 145 120 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Editable) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action {
+    1 eq
+    LockUpdate
+    dup [] exch /Show /Hide ifelse
+    [/RetainedField /SaveBehindField /DragField 
+    /EditGridField /EditGridLabel] SendAll
+    UnLockUpdate
+    &StackInf /Editable? 3 -1 roll put
+    [] /SwitchEditMode &StackInf Send
+    [] /SwitchEditMode &StackInf Send
+    &StackInf /Updated? true put 
+} def
+$
+/PullDown (EditGridField) BO
+410 40 60 20 /Helvetica-Bold 14 BL 1 0.8 0.7 1 false false [ (None) (-) (5) (10)
+(15) (20) ] (5) 3 0.6 0.6 0.6 0 true 32 SD
+DD
+DO
+
+/Action {   % MenuItemString --
+    dup (None) eq {pop 1} {Cvi} ifelse
+    &StackInf /EditGrid 3 -1 roll put 
+    &StackInf /Updated? true put 
+} def
+$
+/EditText (EditGridLabel) BO
+365 35 45 25 /Helvetica-Bold 14 BL 0.896 0.896 0.896 0.5 false false [ (Grid:) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (ResizableField) BO
+515 148 95 20 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Resizable) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action {
+    1 eq
+    LockUpdate
+    dup [] exch /Show /Hide ifelse
+    [/MinWidthField /MinHeightField /MinText /XText] SendAll
+    UnLockUpdate
+    &StackInf /Resizable? 3 -1 roll put
+    &StackInf /Updated? true put 
+} def
+$
+/EditText (MinWidthField) BO
+520 100 40 25 /Times-Roman 18 BL 0.896 0.896 0.896 1 false false [ (400) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 3 0 ] ] true true true true false 0.596 0.596
+0.596 0.75 BL WH 0 -4 -4 10 32 SD
+DD
+DO
+
+/Action { 
+    cvi &StackInf /MinWidth 3 -1 roll put
+} def
+$
+/EditText (MinHeightField) BO
+575 100 40 25 /Times-Roman 18 BL 0.896 0.896 0.896 1 false false [ (300) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 3 0 ] ] true true true true false 0.596 0.596
+0.596 0.75 BL WH 0 -4 -4 10 32 SD
+DD
+DO
+
+/Action { 
+    cvi &StackInf /MinHeight 3 -1 roll put
+} def
+$
+/EditText (XText) BO
+560 100 15 25 /Helvetica-Bold 14 BL 0.896 0.896 0.896 0.5 false false [ (x) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (MinText) BO
+515 127 105 20 /Helvetica-Bold 14 BL 0.896 0.896 0.896 0.5 false false [ 
+(Minimum size:) ] () /Left false 0 0 0 0 0 1 [ [ 0 13 0 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 60 317 moveto 665 317 lineto 665 0 lineto 60 0 lineto 60 24 lineto 0 24
+lineto 0 49 lineto 60 49 lineto 60 60 lineto 0 60 lineto 0 85 lineto 60 85 
+lineto 60 317 lineto closepath }
+32 SD
+DD
+DO
+
+/Init { 
+    /&StackInf Sender gdef
+    LockUpdate
+    [] &StackInf /Editable? get /Show /Hide ifelse
+    [/RetainedField /SaveBehindField /DragField 
+     /EditGridField /EditGridLabel]
+    SendAll
+
+    [] &StackInf /Resizable? get /Show /Hide ifelse
+    [/MinWidthField /MinHeightField /XText /MinText]
+    SendAll
+
+    [&StackInf Object2Str] /SetValue /ObjectField Send
+
+    [[
+        &StackInf /Creator 
+        get &StackInf StackLoadFileName
+        &StackInf /ObjectParent get Client2Str
+    ]] /SetValue /CreatorFileField Send 
+
+    [[ 
+        &StackInf StackCountBackGrounds 10 string cvs 
+        &StackInf StackCountCards 10 string cvs 
+        () 
+        &StackInf CountObjects 10 string cvs
+        &StackInf StackCountBackObjects 10 string cvs 
+        &StackInf StackCountCardObjects 10 string cvs
+    ]] /SetValue /CountField Send
+
+    [&StackInf /Drag get not] /SetValue /DragField Send 
+    [&StackInf /Retained get] /SetValue /RetainedField Send
+    [&StackInf /SaveBehind get] /SetValue /SaveBehindField Send
+    [&StackInf /Editable? get] /SetValue /EditableField Send
+    [&StackInf /EditGrid get 5 Idiv 5 mul
+        dup 1 le {pop (None)} {10 string Cvs} ifelse
+    ] /SetValue /EditGridField Send
+    [&StackInf /Resizable? get] /SetValue /ResizableField Send
+    [&StackInf /MinWidth get 5 string cvs]
+        /SetValue /MinWidthField Send
+    [&StackInf /MinHeight get 5 string cvs]
+        /SetValue /MinHeightField Send
+    UnLockUpdate 
+    MyStack ShowTempStack 
+} def
+$
+HNEnd

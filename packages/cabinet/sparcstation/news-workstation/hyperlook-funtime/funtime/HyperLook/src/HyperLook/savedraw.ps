@@ -1,0 +1,167 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/savedraw.ps: writing drawings, the other half of loaddraw.ps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/savedraw.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /STR 128 string def
+/SaveDrawDict dictbegin
+    WriteDict { def } forall
+    /Save? {
+        OL 1 index known { 2 copy OL exch get writeobject pop ( #g) writestring false } {
+            OL 1 index OC put
+            /OC OC 1 add store
+            pop pop true
+        } ifelse
+    } def
+    /SaveColor {
+        colorrgb 3 copy add add dup 3 eq { pop pop pop pop (Wh) writestring } {
+            0 eq { pop pop pop (Bl) writestring } {
+                3 index 4 -1 roll 100 mul round 100 div realtype 2 index 32 write 2 index 3 -1 roll
+                    100 mul round 100 div realtype 1 index 32 write 100 mul round 100 div realtype
+            } ifelse
+        } ifelse
+    } def
+    /SaveMx {
+        dup 0 get 1 eq 1 index 1 get 0 eq and 1 index 2 get 0 eq and 1 index 3 get 1 eq and {
+            1 index (MX ) writestring
+        } {
+            2 copy 0 get dup type cvx exec
+            1 index 32 write 2 copy 1 get dup type cvx exec
+            1 index 32 write 2 copy 2 get dup type cvx exec
+            1 index 32 write 2 copy 3 get dup type cvx exec
+            1 index 32 write
+        } ifelse
+        2 copy 4 get dup type cvx exec
+        1 index 32 write 5 get dup type cvx exec
+    } def
+    /DefaultParameters {
+        dup Matrix SaveMx dup 32 write dup w dup type cvx exec
+        dup 32 write dup h dup type cvx exec
+        dup 32 write Stroke? {
+            dup true writeobject dup 32 write dup StrokeColor SaveColor dup 32 write
+        } { dup (false Bl ) writestring } ifelse
+        Fill? { dup true writeobject dup 32 write dup FillColor SaveColor dup 32 write } {
+            dup (false Wh ) writestring
+        } ifelse
+        currentdict /LineWidth known { LineWidth dup type cvx exec } { 1 writeobject } ifelse
+    } def
+    /Drawing {
+        dup DefaultParameters dup ( DR [
+) writestring Members {
+            2 copy Save? { 2 copy begin Type cvx exec end } if
+            pop dup (
+) writestring
+        } forall
+        dup (]) writestring currentdict /PaperX known {
+            dup PaperX dup type cvx exec
+            dup 32 write dup PaperY dup type cvx exec
+            dup 32 write
+        } if
+        (ME) writestring
+    } def
+    /DrawLine { dup DefaultParameters dup 32 write dup Arrow writeobject ( LI) writestring } def
+    /DrawArc { dup DefaultParameters dup 32 write dup Arrow writeobject ( AR) writestring } def
+    /DrawPoly {
+        dup DefaultParameters dup 32 write dup Points dup type cvx exec
+        ( PO) writestring
+    } def
+    /DrawSpline {
+        dup DefaultParameters dup 32 write dup Points dup type cvx exec
+        ( SP) writestring
+    } def
+    /DrawRect { dup DefaultParameters ( RE) writestring } def
+    /DrawRRect {
+        dup DefaultParameters dup 32 write dup Corner dup type cvx exec
+        ( RR) writestring
+    } def
+    /DrawOval { dup DefaultParameters ( OV) writestring } def
+    /DrawPie {
+        dup DefaultParameters dup 32 write dup d1 dup type cvx exec
+        dup 32 write dup d2 dup type cvx exec
+        ( PI) writestring
+    } def
+    /DrawText {
+        dup DefaultParameters dup 32 write dup FontName writeobject dup 32 write dup Align writeobject dup (
+[) writestring Text {
+            2 copy writeobject pop dup (
+) writestring
+        } forall
+        (] TE) writestring
+    } def
+    /DrawPict {
+        dup DefaultParameters dup ( null IM ) writestring dup Image Save? {
+            dup (RC
+) writestring gsave
+            Image setcanvas
+            dup writecanvas grestore
+        } if
+        ( IMG) writestring
+    } def
+    /EPScode {
+        dup type /stringtype eq { WriteText } {
+            dup type /arraytype eq 1 index xcheck not and {
+                1 index ([) writestring { 2 copy WriteText pop } forall
+                (]) writestring
+            } { dup type cvx exec } ifelse
+        } ifelse
+    } def
+    /DrawEPS {
+        dup DefaultParameters dup 32 write EPSData begin
+            dup Creator writeobject dup 32 write dup Title writeobject dup 32 write dup CreationDate writeobject dup 32 write dup BoundingBox writeobject dup ( EPSS ) writestring dup /Prolog load EPScode dup ([) writestring Pages {
+                2 copy EPScode pop dup 32 write
+            } forall
+            dup (]) writestring dup /Trailer load EPScode dup DocumentFonts arraytype end
+            ( EPS2) writestring
+    } def
+    /stringtype //WriteString def
+dictend
+def
+(file object --
+Write a drawing object to a
+HyperLook object file.)
+/WriteDrawObj { //SaveDrawDict begin begin Type cvx exec end end } doc def
+(object file --
+Write a drawing object to an
+opened file.)
+/WriteDraw {
+    exch //SaveDrawDict begin
+        /OL growabledict def
+        /OC 0 def
+        1 index (% HyperLook drawing \(c\)1992 Turing Institute
+) writestring 1 index (% Creator: ) writestring 1 index (USER) getenv writestring 1 index (
+) writestring 1 index (BeginDrawing
+) writestring 2 copy Save? {
+            begin
+                dup Type cvx exec
+            end
+        } if
+        dup (
+EndDrawing
+) writestring dup { flushfile } stopped { pop } if
+        closefile currentdict /OC undef
+        currentdict /OL undef
+    end
+} doc def
+(drawobject filename --
+Write a drawing object to the
+named file.)
+/WriteDrawing { exch (w) file WriteDraw } doc def
+currentdict /SaveDrawDict undef
+currentdict /STR undef

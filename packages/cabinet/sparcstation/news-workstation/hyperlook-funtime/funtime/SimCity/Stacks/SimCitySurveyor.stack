@@ -1,0 +1,758 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCitySurveyor.stack: the surveyor: a view of part of the city
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySurveyor.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5e0 HLBEGIN
+    /Stack (SimCitySurveyor) (\(SimCitySurveyor.script\) IncludeScript) BO
+        [ 1 0 0 1 0 0 ] 481 245 null null DG
+        /Objects [ /Button (#6) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    Width 13 Size
+    28 null 28 0 Position
+} def) BO
+            [ 1 0 0 1 28 232 ] 425 13 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 1360 10 false Bl false Wh 1 DR [ 2.65625e0 0 0 1 0 0 512 10 false
+                Bl false Wh 1 DR [ MX 0 10 512 -6 false Bl true 0.81e0 0.81e0 0.81e0 1 RE MX 512 0
+                -512 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI MX 0 10 512 0 true Bl false Wh 1 0
+                LI MX 0 4 512 0 true Bl false Wh 1 0 LI MX 0 3 512 0 true Wh false Wh 1 0 LI ] ME ]
+                ME ED def
+            /Alternating? false def
+        DO /Button (#48) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    0 null null 0 Position
+} def) BO
+            [ 1 0 0 1 0 215 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ MX 0 0 28 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 0 0 6 0 6 22 28 22 28 28 0
+                28 ] PO MX 0 28 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI MX 10 8 10 10 false Bl
+                false Wh 1 DR [ 1.25e0 0 0 1.25e0 0 10 8 -8 true 0.37e0 0.37e0 0.37e0 true 0.68e0
+                0.68e0 0.68e0 1 135 315 PI 1.25e0 0 0 1.25e0 0 10 8 -8 true Bl true 0.37e0 0.37e0
+                0.37e0 1 315 135 PI 1.25e0 0 0 1.25e0 7.5e0 8.75e0 -5 -5 true 0.31e0 0.31e0 0.31e0
+                true 0.31e0 0.31e0 0.31e0 1 0 LI 1.25e0 0 0 1.25e0 8.75e0 7.5e0 -5 -5 true 0.75e0
+                0.75e0 0.75e0 true 0.75e0 0.75e0 0.75e0 1 0 LI ] ME MX 26 18 2 0 true 0.37e0 0.37e0
+                0.37e0 false Wh 1 0 LI MX 10 0 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI -1
+                3.67382e-16 -3.67382e-16 -1 10 2 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR
+                MX 7 0 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO MX 6 0 22 22 true Bl false Wh
+                1 [ 22 22 0 22 0 0 ] PO MX 0 0 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ]
+                ME ED def
+            /Alternating? false def
+        DO /Button (#38) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    null null -1 0 Position
+} def) BO
+            [ 1 0 0 1 452 215 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 6 false Bl true 0.81e0 0.81e0 0.81e0 1
+                [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
+                0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
+                6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
+                false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
+                18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
+                -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
+                21 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO -1.83691e-16 -1 1 -1.83691e-16 0
+                22 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO -1.83691e-16 -1 1 -1.83691e-16 0
+                28 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#9) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    null 27 -1 28 Position
+} def) BO
+            [ 1 0 0 1 470 27 ] 12 190 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 10.92e0 1361.92e0 false Bl false Wh 1 DR [ MX 0 0 10.92e0
+                1361.92e0 false Bl false Wh 1 DR [ MX 0 1361.92e0 0 -4 false Bl true 0.56e0 0.56e0
+                0.56e0 1 0 LI 3.06152e-16 1 -1 3.06152e-16 10.92e0 0 1361.92e0 10 false Bl false Wh
+                1 DR [ -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0 512 -6 false Bl true 0.56e0
+                0.56e0 0.56e0 1 RE -2.66e0 3.25745e-16 -1.22461e-16 -1 4.3869e-05 10 -512 0 true
+                0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0
+                512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 6 512 0
+                true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 7 512 0 true
+                Wh false Wh 1 0 LI ] ME ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#71) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    0 0 null null Position
+} def) BO
+            [ 1 0 0 1 0 0 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
+                0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
+                -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
+                2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 1.25e0 0 0 1.25e0 0 10 8 -8 true
+                0.37e0 0.37e0 0.37e0 true 0.68e0 0.68e0 0.68e0 1 135 315 PI 1.25e0 0 0 1.25e0 0 10 8
+                -8 true Bl true 0.37e0 0.37e0 0.37e0 1 315 135 PI 1.25e0 0 0 1.25e0 7.5e0 8.75e0 -5
+                -5 true 0.31e0 0.31e0 0.31e0 true 0.31e0 0.31e0 0.31e0 1 0 LI 1.25e0 0 0 1.25e0
+                8.75e0 7.5e0 -5 -5 true 0.75e0 0.75e0 0.75e0 true 0.75e0 0.75e0 0.75e0 1 0 LI ] ME
+                6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
+                6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
+                -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
+                AR 6.12303e-17 1 -1 6.12303e-17 28 7 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO
+                6.12303e-17 1 -1 6.12303e-17 28 6 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO
+                6.12303e-17 1 -1 6.12303e-17 28 0 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ]
+                ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#46) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    null 0 -1 null Position
+} def) BO
+            [ 1 0 0 1 452 0 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
+                [ 0 0 6 0 6 22 28 22 28 28 0 28 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 0 6 -6 true
+                Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16 2.44921e-16 1 8 10 10 10 false Bl
+                false Wh 1 DR [ 1.25e0 0 0 1.25e0 0 10 8 -8 true 0.37e0 0.37e0 0.37e0 true 0.68e0
+                0.68e0 0.68e0 1 135 315 PI 1.25e0 0 0 1.25e0 0 10 8 -8 true Bl true 0.37e0 0.37e0
+                0.37e0 1 315 135 PI 1.25e0 0 0 1.25e0 7.5e0 8.75e0 -5 -5 true 0.31e0 0.31e0 0.31e0
+                true 0.31e0 0.31e0 0.31e0 1 0 LI 1.25e0 0 0 1.25e0 8.75e0 7.5e0 -5 -5 true 0.75e0
+                0.75e0 0.75e0 true 0.75e0 0.75e0 0.75e0 1 0 LI ] ME -1 1.22461e-16 -1.22461e-16 -1 2
+                10 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 18
+                28 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI 1 -4.89843e-16 4.89843e-16 1 18 26
+                -16 -16 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 AR -1 1.22461e-16 -1.22461e-16 -1 21
+                28 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO -1 1.22461e-16 -1.22461e-16 -1 22
+                28 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO -1 1.22461e-16 -1.22461e-16 -1 28
+                28 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#32) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    Width 13 Size
+    28 -1 28 null Position
+} def) BO
+            [ 1 0 0 1 28 -1 ] 425 13 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 1361.92e0 10 false Bl false Wh 1 DR [ MX 0 0 1361.92e0 10 false
+                Bl false Wh 1 DR [ -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0 512 -6 false Bl
+                true 0.56e0 0.56e0 0.56e0 1 RE -2.66e0 3.25745e-16 -1.22461e-16 -1 4.3869e-05 10
+                -512 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1
+                1361.92e0 0 512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1
+                1361.92e0 6 512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1
+                1361.92e0 7 512 0 true Wh false Wh 1 0 LI ] ME ] ME ED def
+            /Alternating? false def
+        DO /Text (ViewTitle) (\(SimCityTitle.script\) IncludeScript) BO
+            [ 1 0 0 1 50 207 ] 369 25 0 #g null DG
+            /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false (Explosion detected !) ()
+                DC
+            /HelpText (This is the window title. 
+Clicking on it brings the window to the top.) def
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW true def
+            /lnmap [ 0 65536 ] def
+            /EditLines 1 def
+            /Scroll? false def
+            /Cursor? true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /EditAutoIndent? true def
+            /Adjust /Center def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /SimCityMenuButton (#7) (\(SimCityWMMenu.script\) IncludeScript) BO
+            [ 1 0 0 1 30 217 ] 16 16 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 5 ] null DC
+            /HelpText [ (This is a stack window menu.
+Pressing the right mouse button pop) (s up a menu of stack management commands.
+
+SimCity:
+	Display fas) (cinating and vital information
+	about SimCity, DUX, and Maxis.
+H) (yperLook:
+	Display witty and profound details about
+	HyperLook, ) (the user interface system from
+	The Turing Institute that suppor) (ts SimCity.
+Close:
+	Close this stack to an icon.
+Back:
+	Bury thi) (s stack underneath other windows.
+Refresh:
+	Redisplay the graphi) (cs in this stack.
+Hide:
+	Make this stack go away.
+Quit:
+	Termina) (te SimCity.
+
+Clicking the left button selects the menu's default) (, which is the one with the ring around it.
+You can change the m) (enu default when the menu's
+popped up, by pressing the control k) (ey.) ] MS def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Cursor /ptr def
+            /MenuDefault 5 def
+        DO /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+        DO ] def
+        /CardList [ /Card (FullCard) (/HelpText
+\(This is a SimCity surveyor view.\)
+def
+
+/OnOpen {
+  MyStack /AutoView /FullView put
+} def) BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /HelpText (This is a SimCity surveyor view.) def
+            /Objects [ /Button (#8) (/Action {
+  [/ThirdCard] /GotoCard MyStack Send
+} def
+
+/OnMouse {	% --
+  NeedsDraw? {
+    DrawingData null eq {/OnMouse SuperDo} {
+      Path {
+        /Value 0 3 -1 roll 
+        {1 add} if store Draw
+      } TrackMouse {
+        [Value] /Action Self Send
+        /Value 0 store Draw
+      } if
+    } ifelse
+  } if
+} def) BO
+                [ 1 0 0 1 419 215 ] 35 16 92 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (Button) DC
+                /HelpText (Clicking this button shows three views.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 32 10 false Bl false Wh 1 DR [ MX 0 0 32 10 false Bl false Wh
+                    1 DR [ -1.83691e-16 -1 1 -1.83691e-16 0 10 10 32 false Bl true 0.24e0 0.24e0
+                    0.24e0 1 [ -5.87811e-15 32 0 0 10 0 9 1 1 1 1 31 ] PO MX 1 9 30 -8 false Bl true
+                    0 0.37e0 0.49e0 1 RE 3.06152e-16 1 -1 3.06152e-16 32 0 10 32 false Bl true
+                    0.94e0 0.94e0 0.94e0 1 [ -9.79685e-15 32 0 0 10 0 9 1 1 1 1 31 ] PO ] ME MX 0 0
+                    32 10 false Bl false Wh 1 DR [ -1.83691e-16 -1 1 -1.83691e-16 0 10 10 10 false
+                    Bl true 0.24e0 0.24e0 0.24e0 1 [ 0 10 0 0 10 0 9 1 1 1 1 9 ] PO 3.06152e-16 1 -1
+                    3.06152e-16 10 0 10 10 false Bl true 0.94e0 0.94e0 0.94e0 1 [ 0 10 0 0 10 0 9 1
+                    1 1 1 9 ] PO MX 1 9 8 -8 false Bl true 0 0.37e0 0.49e0 1 RE -1.83691e-16 -1 1
+                    -1.83691e-16 11 10 10 10 false Bl true 0.24e0 0.24e0 0.24e0 1 [ 0 10 0 0 10 0 9
+                    1 1 1 1 9 ] PO 3.06152e-16 1 -1 3.06152e-16 21 0 10 10 false Bl true 0.94e0
+                    0.94e0 0.94e0 1 [ 0 10 0 0 10 0 9 1 1 1 1 9 ] PO MX 12 9 8 -8 false Bl true 0
+                    0.37e0 0.49e0 1 RE -1.83691e-16 -1 1 -1.83691e-16 22 10 10 10 false Bl true
+                    0.24e0 0.24e0 0.24e0 1 [ 0 10 0 0 10 0 9 1 1 1 1 9 ] PO 3.06152e-16 1 -1
+                    3.06152e-16 32 0 10 10 false Bl true 0.94e0 0.94e0 0.94e0 1 [ 0 10 0 0 10 0 9 1
+                    1 1 1 9 ] PO MX 23 9 8 -8 false Bl true 0 0.37e0 0.49e0 1 RE ] ME ] 177 485 ME
+                    ED def
+                /Alternating? true def
+            DO /Button (BeveledEdge) (\(SimCityBeveledEdge.script\) IncludeScript) BO
+                [ 1 0 0 1 60 20 ] 389 185 92 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
+                /HelpText (This is an artifical beveled edge.
+Don't be fooled, it's only an illusion.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /SimCityEditorView (FullView) (/OnMouse {
+  LastEvent /Name get PointButton eq {
+    NIL /AutoGotoClick MyStack Send
+  } {
+    /OnMouse super send
+  } ifelse
+} def
+
+/HelpText
+\(This is a scrolling SimCity surveyor view.
+Click the left button to scroll the main editor view to this view's center.
+Press and drag the middle button to scroll this view.
+If you're moving the mouse when you release the button, the view will keep scrolling and bouncing off the edges.
+To stop the scrolling, click the middle button.\)
+def) BO
+                [ 1 0 0 1 65 25 ] 379 175 92 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
+                /HelpText [ (This is a scrolling SimCity surveyor view.
+Click the left button) ( to scroll the main editor view to this view's center.
+Press and) ( drag the middle button to scroll this view.
+) ] MS def
+                /GlueN true def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+            DO /Button (#18) (/ZoomDelay [0 100000] def
+
+/OnMouse {
+  gsave
+    { { Value 1 eq { ZoomOut } {
+          Value 2 eq { ZoomIn } if
+        } ifelse
+      } fork dup /Priority 2 put /ProcessName \(Zoomer\) put
+      pause
+    } ZoomDelay StartTimer
+    SetCanvas
+    LastX LastY {
+      exch pop
+      40 le {
+        Value 1 ne { 1 SetValue } if
+      } {
+        Value 2 ne { 2 SetValue } if
+      } ifelse
+    } GetAnimated waitprocess pop
+    0 SetValue
+    StopTimer
+  grestore
+} def
+
+/ZoomIn { % - => -
+  [1.1] /ChangeMagnification /FullView Send
+  NIL /ClipChanged /FullView Send
+  gsave newpath NIL /Draw /FullView Send grestore
+} def
+
+/ZoomOut { % - => -
+  [.9] /ChangeMagnification /FullView Send
+  NIL /ClipChanged /FullView Send
+  gsave newpath NIL /Draw /FullView Send grestore
+} def) BO
+                [ 1 0 0 1 13 104 ] 42 83 92 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (Button)
+                    DC
+                /HelpText [ (Rock this switch up and down to zoom the view in and out. Press )
+                    (and hold the mouse button over the top or bottom half of this ro)
+                    (cker, and the view will grow or shrink around its center. The ma)
+                    (ximum magnification is 800%, and the minimum is 10%. The "Reset")
+                    ( button resets the magnification to 100%, which is the usual 1:1)
+                    ( scale. The animation is much faster at 100% magnification.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 40 80 false Bl false Wh 1 DR [ MX 0 0 40 80 false Bl false Wh
+                    1 DR [ MX 0 0 40 40 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 38 38 2 38 6 6 0 0 0
+                    40 40 40 ] PO -1 1.22461e-16 -1.22461e-16 -1 40 80 40 40 false Bl true 0.35e0
+                    0.35e0 0.35e0 1 [ 38 38 2 38 6 6 0 0 0 40 40 40 ] PO MX 0 40 40 40 false Bl true
+                    0.87e0 0.87e0 0.87e0 1 [ 34 34 6 34 2 2 0 0 0 40 40 40 ] PO MX 0 80 40 -40 true
+                    Bl false Wh 1 RE MX 0 80 6 -6 true Bl false Wh 1 0 LI MX 38 42 2 -2 true Bl
+                    false Wh 1 0 LI MX 2 42 -2 -2 true Bl false Wh 1 0 LI MX 40 80 -6 -6 true Bl
+                    false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 40 40 40 40 false Bl true 0.35e0
+                    0.35e0 0.35e0 1 [ 34 34 6 34 2 2 0 0 0 40 40 40 ] PO MX 0 40 40 -40 true Bl
+                    false Wh 1 RE MX 0 40 2 -2 true Bl false Wh 1 0 LI MX 34 6 6 -6 true Bl false Wh
+                    1 0 LI MX 6 6 -6 -6 true Bl false Wh 1 0 LI MX 40 40 -2 -2 true Bl false Wh 1 0
+                    LI MX 2 6 36 32 true Bl true 0.5e0 0.5e0 0.75e0 1 [ 0 32 4 0 32 0 36 32 ] PO 1 0
+                    0 -1 2 74 36 32 true Bl true 0.5e0 0.5e0 0.75e0 1 [ 0 32 4 0 32 0 36 32 ] PO MX
+                    12 51 16 -3 false Bl true Bl 2 RE MX 18 44 4 -1 false Bl true Bl 2 RE MX 9 36 22
+                    -4 false Bl true Bl 2 RE MX 15 47 10 -2 false Bl true Bl 2 RE MX 12 31 16 -3
+                    false Bl true Bl 2 RE MX 15 27 10 -2 false Bl true Bl 2 RE MX 9 56 22 -4 false
+                    Bl true Bl 2 RE MX 18 24 4 -1 false Bl true Bl 2 RE MX 15 56 10.2699e0 16.8e0
+                    true Bl false Wh 1 /LucidaSans /Left [ (IN) ] TE MX 9 5.60001e0 21.0298e0 16.8e0
+                    true Bl false Wh 1 /LucidaSans /Left [ (OUT) ] TE ] ME MX 0 0 40 80 false Bl
+                    false Wh 1 DR [ -1 1.22461e-16 -1.22461e-16 -1 40 40 40 40 false Bl true 0.35e0
+                    0.35e0 0.35e0 1 [ 38 38 2 38 2 2 0 0 0 40 40 40 ] PO MX 0 0 40 40 false Bl true
+                    0.87e0 0.87e0 0.87e0 1 [ 38 38 2 38 2 2 0 0 0 40 40 40 ] PO -1 1.22461e-16
+                    -1.22461e-16 -1 40 80 40 40 false Bl true 0.35e0 0.35e0 0.35e0 1 [ 38 38 2 38 10
+                    10 0 0 0 40 40 40 ] PO MX 0 40 40 40 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 30
+                    30 10 30 2 2 0 0 0 40 40 40 ] PO MX 0 80 40 -40 true Bl false Wh 1 RE MX 0 80 10
+                    -10 true Bl false Wh 1 0 LI MX 38 42 2 -2 true Bl false Wh 1 0 LI MX 2 42 -2 -2
+                    true Bl false Wh 1 0 LI MX 40 80 -10 -10 true Bl false Wh 1 0 LI MX 0 40 2 -2
+                    true Bl false Wh 1 0 LI MX 38 2 2 -2 true Bl false Wh 1 0 LI MX 40 40 -2 -2 true
+                    Bl false Wh 1 0 LI MX 2 2 36 36 true Bl true 1 0 1 1 [ 0 36 0 0 36 0 36 36 ] PO
+                    1 0 0 -1 2 70 36 28 true Bl true 0.5e0 0.5e0 0.75e0 1 [ 0 28 8 0 28 0 36 28 ] PO
+                    MX 2 2 -2 -2 true Bl false Wh 1 0 LI MX 0 40 40 -40 true Bl false Wh 1 RE MX 9
+                    36 22 -4 false Bl true Bl 2 RE MX 12 31 16 -3 false Bl true Bl 2 RE MX 15 27 10
+                    -2 false Bl true Bl 2 RE MX 18 24 4 -1 false Bl true Bl 2 RE MX 4 0.799988e0
+                    33.2216e0 21.6e0 true Bl false Wh 1 /LucidaSans-Bold /Left [ (OUT) ] TE MX 18 44
+                    4 -1 false Bl true Bl 2 RE MX 15 47 10 -2 false Bl true Bl 2 RE MX 12 51 16 -3
+                    false Bl true Bl 2 RE MX 9 56 22 -4 false Bl true Bl 2 RE MX 15 54.4e0 10.7439e0
+                    14.4e0 true Bl false Wh 1 /LucidaSans /Left [ (I N) ] TE ] ME MX 0 0 40 80 false
+                    Bl false Wh 1 DR [ MX 0 0 40 40 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 38 38 2
+                    38 10 10 0 0 0 40 40 40 ] PO -1 1.22461e-16 -1.22461e-16 -1 40 80 40 40 false Bl
+                    true 0.35e0 0.35e0 0.35e0 1 [ 38 38 2 38 2 2 0 0 0 40 40 40 ] PO MX 0 40 40 40
+                    false Bl true 0.87e0 0.87e0 0.87e0 1 [ 38 38 2 38 2 2 0 0 0 40 40 40 ] PO MX 0
+                    80 40 -40 true Bl false Wh 1 RE MX 0 80 2 -2 true Bl false Wh 1 0 LI MX 38 42 2
+                    -2 true Bl false Wh 1 0 LI MX 2 42 -2 -2 true Bl false Wh 1 0 LI MX 40 80 -2 -2
+                    true Bl false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 40 40 40 40 false Bl true
+                    0.35e0 0.35e0 0.35e0 1 [ 30 30 10 30 2 2 0 0 0 40 40 40 ] PO MX 0 40 40 -40 true
+                    Bl false Wh 1 RE MX 0 40 2 -2 true Bl false Wh 1 0 LI MX 30 10 10 -10 true Bl
+                    false Wh 1 0 LI MX 10 10 -10 -10 true Bl false Wh 1 0 LI MX 40 40 -2 -2 true Bl
+                    false Wh 1 0 LI MX 2 10 36 28 true Bl true 0.5e0 0.5e0 0.75e0 1 [ 0 28 8 0 28 0
+                    36 28 ] PO 1 0 0 -1 2 78 36 36 true Bl true 1 0 1 1 [ 0 36 0 0 36 0 36 36 ] PO
+                    MX 18 44 4 -1 false Bl true Bl 2 RE MX 15 47 10 -2 false Bl true Bl 2 RE MX 12
+                    51 16 -3 false Bl true Bl 2 RE MX 9 56 22 -4 false Bl true Bl 2 RE MX 12 56.2e0
+                    16.0157e0 21.6e0 true Bl false Wh 1 /LucidaSans-Bold /Left [ (IN) ] TE MX 9 36
+                    22 -4 false Bl true Bl 2 RE MX 12 31 16 -3 false Bl true Bl 2 RE MX 15 27 10 -2
+                    false Bl true Bl 2 RE MX 18 24 4 -1 false Bl true Bl 2 RE MX 12 9 16.8239e0
+                    14.4e0 true Bl false Wh 1 /LucidaSans /Left [ (OUT) ] TE ] ME ] 391 445 ME ED
+                    def
+                /Alternating? true def
+            DO /Button (#20) (/OnMouse {	% --
+  NeedsDraw? {
+    DrawingData null eq {/OnMouse SuperDo} {
+      Path {
+        /Value 0 3 -1 roll 
+        {1 add} if store Draw
+      } TrackMouse {
+        [Value] /Action Self Send
+        /Value 0 store Draw
+      } if
+    } ifelse
+  } if
+} def
+
+/Action {
+  [1] /SetMagnification /FullView Send
+  NIL /ClipChanged /FullView Send
+  gsave newpath NIL /Draw /FullView Send grestore
+} def) BO
+                [ 1 0 0 1 13 75 ] 42 27 92 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (Button)
+                    DC
+                /HelpText
+                    (Pressing this button resets the view magnification to 100%. The animation is much faster at normal 1:1 magnification.)
+                    def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 40 24 false Bl false Wh 1 DR [ MX 0 0 40 24 false Bl false Wh
+                    1 DR [ MX 0 0 40 24 false Bl false Wh 1 DR [ MX 4 4 32 16 false Bl true 0.5e0
+                    0.5e0 0.75e0 1 RE -1 1.22461e-16 -1.22461e-16 -1 40 24 40 24 false Bl true
+                    0.35e0 0.35e0 0.35e0 1 [ 36 20 4 20 4 4 -1.95938e-15 0 0 24 40 24 ] PO MX 0 0 40
+                    24 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 36 20 4 20 4 4 0 0 0 24 40 24 ] PO MX
+                    0 24 40 -24 true Bl false Wh 1 RE MX 4 20 32 -16 true Bl false Wh 1 RE MX 0 24 4
+                    -4 true Bl false Wh 1 0 LI MX 36 4 4 -4 true Bl false Wh 1 0 LI MX 4 4 -4 -4
+                    true Bl false Wh 1 0 LI MX 40 24 -4 -4 true Bl false Wh 1 0 LI ] ME MX 9 4
+                    23.1117e0 14.4e0 true Bl false Wh 1 /LucidaSans /Left [ (RESET) ] TE ] ME MX 0 0
+                    40 24 false Bl false Wh 1 DR [ MX 0 0 40 24 false Bl false Wh 1 DR [ MX 4 4 32
+                    16 false Bl true 1 0 1 1 RE -1 1.22461e-16 -1.22461e-16 -1 40 24 40 24 false Bl
+                    true 0.87e0 0.87e0 0.87e0 1 [ 36 20 4 20 4 4 -1.95938e-15 0 0 24 40 24 ] PO MX 0
+                    0 40 24 false Bl true 0.35e0 0.35e0 0.35e0 1 [ 36 20 4 20 4 4 0 0 0 24 40 24 ]
+                    PO MX 0 24 40 -24 true Bl false Wh 1 RE MX 4 20 32 -16 true Bl false Wh 1 RE MX
+                    0 24 4 -4 true Bl false Wh 1 0 LI MX 36 4 4 -4 true Bl false Wh 1 0 LI MX 4 4 -4
+                    -4 true Bl false Wh 1 0 LI MX 40 24 -4 -4 true Bl false Wh 1 0 LI ] ME MX 9 4
+                    23.1117e0 14.4e0 true Bl false Wh 1 /LucidaSans /Left [ (RESET) ] TE ] ME ] 313
+                    453 ME ED def
+                /Alternating? true def
+            DO /Field (#21) () BO
+                [ 1 0 0 1 11 186 ] 44 21 92 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Zoom) () DC
+                /HelpText [ (Rock this switch up and down to zoom the view in and out. Press )
+                    (and hold the mouse button over the top or bottom half of this ro)
+                    (cker, and the view will grow or shrink around its center. The ma)
+                    (ximum magnification is 800%, and the minimum is 10%. The "Reset")
+                    ( button resets the magnification to 100%, which is the usual 1:1)
+                    ( scale. The animation is much faster at 100% magnification.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#33) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    0 27 null 28 Position
+} def) BO
+                [ 1 0 0 1 0 27 ] 12 190 92 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl
+                    false Wh 1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI
+                    1.62873e-16 2.66e0 -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 4 #g 5 #g
+                    6 #g 7 #g 8 #g ] ME ] ME ] 352 -200 ME ED def
+            DO ] def
+        DO /Card (ThirdCard) (/HelpText
+\(This is a SimCity surveyor view.\)
+def
+
+/OnOpen {
+  MyStack /AutoView /ThirdView2 put
+} def) BO
+            [ 1 0 0 1 0 0 ] 0 0 93 #g null DG
+            /HelpText (This is a SimCity surveyor view.) def
+            /Objects [ /Button (#5) (/Action {
+  [/FullCard] /GotoCard MyStack Send
+} def
+
+/OnMouse {	% --
+	NeedsDraw? {
+		DrawingData null eq {/OnMouse SuperDo} {
+			Path {
+				/Value 0 3 -1 roll 
+				{1 add} if store Draw
+			} TrackMouse {
+				[Value] /Action Self Send
+				/Value 0 store Draw
+			} if
+		} ifelse
+	} if
+} def) BO
+                [ 1 0 0 1 419 215 ] 35 16 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (Button) DC
+                /HelpText (Clicking this button shows one view.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 32 10 false Bl false Wh 1 DR [ MX 0 0 32 10 false Bl false Wh
+                    1 DR [ 101 #g 102 #g 103 #g 104 #g 105 #g 106 #g 107 #g 108 #g 109 #g ] ME MX 0
+                    0 32 10 false Bl false Wh 1 DR [ 97 #g 98 #g 99 #g ] ME ] 193 501 ME ED def
+                /Alternating? true def
+            DO /Button (#) (\(SimCityBeveledEdge.script\) IncludeScript
+
+% 10 10 5 [ ] 5 10 5 [ ] 5 10 5 [ ] 5 10 10
+% 25 [] 20 [] 20 [] 25
+% 90
+
+/OnStackSize {
+  20 same
+  /Width MyStack send
+  90 sub 3 div 2 mul 60 add
+  same Position
+} def) BO
+                [ 1 0 0 1 20 35 ] 140.333e0 166 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
+                /HelpText (This is an artifical beveled edge.
+Don't be fooled, it's only an illusion.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /SimCityEditorView (ThirdView1) (/OnMouse {
+  LastEvent /Name get PointButton eq {
+    NIL /AutoGotoClick MyStack Send
+  } {
+    /OnMouse SuperDo
+  } ifelse
+} def
+
+% 10 10 5 [ ] 5 10 5 [ ] 5 10 5 [ ] 5 10 10
+% 25 [] 20 [] 20 [] 25
+% 90
+
+/OnStackSize {
+  25 same
+  /Width MyStack send
+  90 sub 3 div 2 mul 65 add
+  same Position
+} def) BO
+                [ 1 0 0 1 25 40 ] 130.333e0 156 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
+                /HelpText [ (This is a scrolling SimCity surveyor view.
+Click the left button) ( to scroll the main editor view to this view's center.
+Press and) ( drag the middle button to scroll this view.
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+            DO /Button (#37) (\(SimCityBeveledEdge.script\) IncludeScript
+
+% 10 10 5 [ ] 5 10 5 [ ] 5 10 5 [ ] 5 10 10
+% 25 [] 20 [] 20 [] 25
+% 90
+
+/OnStackSize {
+  /Width MyStack send
+  90 sub 3 div
+  dup 40 add
+  same
+ \0003 -1 roll 40 add
+  same Position
+} def) BO
+                [ 1 0 0 1 170.333e0 35 ] 140.333e0 166 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
+                /HelpText (This is an artifical beveled edge.
+Don't be fooled, it's only an illusion.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /SimCityEditorView (ThirdView2) (/OnMouse {
+  LastEvent /Name get PointButton eq {
+    NIL /AutoGotoClick MyStack Send
+  } {
+    /OnMouse SuperDo
+  } ifelse
+} def
+
+% 10 10 5 [ ] 5 10 5 [ ] 5 10 5 [ ] 5 10 10
+% 25 [] 20 [] 20 [] 25
+% 90
+
+/OnStackSize {
+  /Width MyStack send
+  90 sub 3 div
+  dup 45 add
+  same
+ \0003 -1 roll 45 add
+  same Position
+} def) BO
+                [ 1 0 0 1 175.333e0 40 ] 130.333e0 156 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
+                /HelpText [ (This is a scrolling SimCity surveyor view.
+Click the left button) ( to scroll the main editor view to this view's center.
+Press and) ( drag the middle button to scroll this view.
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+            DO /Button (#40) (\(SimCityBeveledEdge.script\) IncludeScript
+
+% 10 10 5 [ ] 5 10 5 [ ] 5 10 5 [ ] 5 10 10
+% 25 [] 20 [] 20 [] 25
+% 90
+
+/OnStackSize {
+  /Width MyStack send
+  90 sub 3 div 2 mul 60 add
+  same 20 same Position
+} def) BO
+                [ 1 0 0 1 320.667e0 35 ] 140.333e0 166 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
+                /HelpText (This is an artifical beveled edge.
+Don't be fooled, it's only an illusion.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /SimCityEditorView (ThirdView3) (/OnMouse {
+  LastEvent /Name get PointButton eq {
+    NIL /AutoGotoClick MyStack Send
+  } {
+    /OnMouse SuperDo
+  } ifelse
+} def
+
+% 10 10 5 [ ] 5 10 5 [ ] 5 10 5 [ ] 5 10 10
+% 25 [] 20 [] 20 [] 25
+% 90
+
+/OnStackSize {
+  /Width MyStack send
+  90 sub 3 div 2 mul 65 add
+  same 25 same Position
+} def) BO
+                [ 1 0 0 1 325.667e0 40 ] 130.333e0 156 227 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
+                /HelpText [ (This is a scrolling SimCity surveyor view.
+Click the left button) ( to scroll the main editor view to this view's center.
+Press and) ( drag the middle button to scroll this view.
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Sat 4 Jan 1992 13:03) def
+        /TrashDelay -1 def
+        /StackShape BD MX 0 0 480 243 false Bl false Wh 1 DR [ MX 0 0 480 243 true Bl true 0.5e0
+            0.5e0 0.5e0 1 RE ] ME ED def
+        /StackPath { 0 0 moveto 0 244 lineto 481 244 lineto 481 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? true def
+        /ScreenX 4 def
+        /ScreenY 375 def
+        /MinWidth 150 def
+        /MinHeight 100 def
+    DO HLEND

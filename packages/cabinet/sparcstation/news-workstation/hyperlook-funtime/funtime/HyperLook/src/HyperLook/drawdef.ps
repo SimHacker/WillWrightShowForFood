@@ -1,0 +1,345 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/drawdef.ps: the drawing objects' paths and how they draw
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/drawdef.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /DrawLine dictbegin
+    /GetFillColor { false } def
+    /ConnectPath { 0 0 3 -1 roll { lineto } { moveto } ifelse w h lineto true } def
+    /Path { 0 0 moveto w h lineto } def
+    /Draw {
+        Stroke? {
+            gsave
+            StrokeColor SetColor newpath
+            matrix currentmatrix LineWidth setlinewidth
+            Arrow 1 and 0 ne {
+                h 0 ne w 0 ne or { h w atan rotate } if
+                gsave
+                newpath
+                0 0 moveto
+                0 0 10 LineWidth 3 mul add -20 20 arc
+                pathbbox pop pop pop pop fill
+                grestore
+                10 LineWidth 2 mul add 0 moveto
+                setmatrix
+                matrix currentmatrix
+            } { 0 0 moveto } ifelse
+            Arrow 2 and 0 ne {
+                w h translate
+                h 0 ne w 0 ne or { h w atan 180 add rotate } if
+                gsave
+                newpath
+                0 0 moveto
+                0 0 10 LineWidth 3 mul add -20 20 arc
+                pathbbox pop pop pop pop fill
+                grestore
+                10 LineWidth 2 mul add 0 lineto
+            } { w h lineto } ifelse
+            setmatrix
+            stroke
+            grestore
+        } if
+    } def
+dictend
+def
+/DrawPoly dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath {
+        Fill? { DefaultConnectPath } {
+            Points aload length 3 1 roll 2 index 2 add -1 roll { lineto } { moveto } ifelse
+            2 idiv 1 sub { lineto } repeat
+            true
+        } ifelse
+    } def
+    /Path {
+        Points length 0 gt {
+            Points aload length 3 1 roll moveto
+            2 idiv 1 sub { lineto } repeat
+            Fill? { closepath } if
+        } if
+    } def
+    /Draw { Path DrawDefault } def
+dictend
+def
+/DrawSpline dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath {
+        Fill? { DefaultConnectPath } {
+            Points aload length 3 1 roll 2 copy 4 index 4 add -1 roll { lineto } { moveto } ifelse
+            4 index 4 index InBetweenPoint lineto
+            4 sub 2 idiv { 2 copy 2 copy 7 index 7 index InBetweenPoint curveto } repeat
+            lineto
+            true
+        } ifelse
+    } def
+    /Path {
+        Points length 2 gt {
+            Points aload length Fill? {
+                3 copy 3 add 2 roll Points 0 get Points 1 get 4 index 4 index InBetweenPoint moveto
+            } { 3 1 roll 2 copy moveto 4 index 4 index InBetweenPoint lineto 4 sub } ifelse
+            2 idiv { 2 copy 2 copy 7 index 7 index InBetweenPoint curveto } repeat
+            Fill? { closepath pop pop } { lineto } ifelse
+        } if
+    } def
+    /Draw { Path DrawDefault } def
+dictend
+def
+/DrawRect dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath { DefaultConnectPath } def
+    /Path { DefaultPath } def
+    /Draw { DefaultPath DrawDefault } def
+dictend
+def
+/DrawRRect dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath { DefaultConnectPath } def
+    /Path { Corner 0 0 w h rrectpath } def
+    /Draw { Path DrawDefault } def
+dictend
+def
+/DrawPie dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath { DefaultConnectPath } def
+    /Path {
+        d1 d2 ne {
+            matrix currentmatrix w h scale
+            0.5 0.5 moveto
+            0.5 0.5 0.5 d1 d2 arc
+            closepath
+            setmatrix
+        } { 0 0 w h ovalpath } ifelse
+    } def
+    /Draw { Path DrawDefault } def
+    /WidePath { Path } def
+dictend
+def
+/DrawArc dictbegin
+    /GetFillColor { false } def
+    /ConnectPath { 0 0 3 -1 roll { lineto } { moveto } ifelse Path true } def
+    /Path { matrix currentmatrix w h scale 0 1 1 -90 0 arc setmatrix } def
+    /Draw {
+        Stroke? {
+            gsave
+            StrokeColor SetColor newpath
+            matrix currentmatrix Arrow 1 and 0 ne {
+                0 0 moveto
+                0 0 10 LineWidth 3 mul add dup LineWidth sub w 0 gt { 4 1 roll -20 20 arc } {
+                    neg 4 1 roll -200 -160 arc
+                } ifelse
+                closepath
+                0
+            } { 0 0 } ifelse
+            Arrow 2 and 0 ne {
+                w h moveto
+                w h 10 LineWidth 3 mul add LineWidth sub h 1 index h 0 gt {
+                    sub 4 1 roll -110 -70 arc
+                } { add 4 1 roll 70 110 arc } ifelse
+                closepath
+                w exch
+            } { w h } ifelse
+            Arrow 0 ne { pathbbox pop pop pop pop fill } if
+            3 index 3 index xysub 4 2 roll translate
+            scale
+            0 1 1 -90 0 arc
+            setmatrix
+            LineWidth setlinewidth
+            stroke
+            grestore
+        } if
+    } def
+dictend
+def
+/DrawOval dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath { DefaultConnectPath } def
+    /Path {
+        matrix currentmatrix w h scale
+        1 0.5 moveto
+        0.5 0.5 translate
+        0 0 0.5 0 360 arc
+        setmatrix
+        closepath
+    } def
+    /Draw { Path DrawDefault } def
+dictend
+def
+/DrawText dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /Path { DefaultPath } def
+    /SetFont {
+        FontName //FontDirectory 1 index known not { pop /Times-Roman } if
+        findfont h abs Text length 0.2 add div 4 sub round cvi scalefont dup /Encoding get StandardEncoding eq {
+            /ISOLatin1Encoding encodefont
+        } if
+        setfont
+        w 0 Text { stringwidth pop abs max } forall
+        6 max dup /ObjectTmp1 exch store
+        div h 0 le { -1 } { 1 } ifelse
+        scale
+        0 h abs dup Text length 0.2 add div 2 sub sub moveto
+    } def
+    /Draw {
+        NeedsDraw? {
+            gsave
+            Fill? { gsave FillColor SetColor 0 0 w h rectpath fill grestore } if
+            StrokeColor SetColor SetFont Text {
+                currentpoint 3 -1 roll Align dup /Center eq {
+                    pop ObjectTmp1 1 index stringwidth pop sub 2 div 0 rmoveto
+                } { /Right eq { ObjectTmp1 1 index stringwidth pop sub 0 rmoveto } if } ifelse
+                show
+                moveto
+                0 h abs Text length 0.2 add div 2 sub neg rmoveto
+            } forall
+            grestore
+        } if
+    } def
+    /ConnectPath { DefaultConnectPath } def
+dictend
+def
+/DrawPict dictbegin
+    /GetFillColor { false } def
+    /ConnectPath { DefaultConnectPath } def
+    /Path { DefaultPath } def
+    /Draw {
+        NeedsDraw? {
+            matrix currentmatrix w h scale
+            Image null ne { Image imagecanvas } if
+            setmatrix
+        } if
+    } def
+dictend
+def
+/DrawEPS dictbegin
+    /GetFillColor { Fill? dup { FillColor exch } if } def
+    /ConnectPath { DefaultConnectPath } def
+    /Path { DefaultPath } def
+    /Draw {
+        NeedsDraw? {
+            Fill? {
+                /FillColor where pop /CV known not {
+                    w h 8 [ 1 0 0 1 0 0 ] null V2? not { SystemCM } if
+                    buildimage /FillColor where pop /CV 2 index put
+                    gsave
+                    setcanvas
+                    clippath
+                    FillColor SetColor fill
+                    w h EPSData EPSDraw grestore
+                } if
+                gsave
+                CV ImageDims w 3 -1 roll div h 3 -1 roll div scale
+                CV imagecanvas
+                grestore
+                Stroke? { DefaultPath DefaultStroke } if
+            } { DefaultPath DrawDefault w h EPSData EPSDraw } ifelse
+        } if
+    } def
+dictend
+def
+/Drawing 100 dict begin
+    /DefaultGetFillColor { Fill? dup { FillColor exch } if } def
+    /GetFillColor {
+        Fill? { FillColor true } {
+            false Members { /GetFillColor ObjectSend { exch not exit } if } forall
+        } ifelse
+    } def
+    /DefaultConnectPath { { closepath } if Path closepath false } def
+    /ConnectPath {
+        { closepath } if
+        /FillColor where {
+            dup /CompiledPath known { /CompiledPath get exec false } {
+                pop false Members { /ConnectPath ObjectSend } forall
+            } ifelse
+        } { false Members { /ConnectPath ObjectSend } forall } ifelse
+        { closepath } if
+        false
+    } def
+    /DefaultPath { 0 0 moveto 0 h lineto w h lineto w 0 lineto closepath } def
+    /Path //DefaultPath def
+    /Draw {
+        NeedsDraw? {
+            Fill? {
+                newpath
+                /FillColor where {
+                    dup /CompiledPath known { /CompiledPath get exec } {
+                        false Members { /ConnectPath ObjectSend } forall
+                        { closepath } if
+                        gsave
+                        /CompiledPath compilepath put
+                        grestore
+                    } ifelse
+                } { false Members { /ConnectPath ObjectSend } forall { closepath } if } ifelse
+                gsave
+                FillColor SetColor eofill
+                grestore
+                DefaultStroke
+            } {
+                Stroke? {
+                    Members length 2 ge {
+                        gsave
+                        newpath
+                        false Members dup length 1 sub get /ConnectPath ObjectSend { closepath } if
+                        eoclip
+                        Members 0 1 index length 1 sub getinterval {
+                            newpath
+                            /Draw ObjectSend
+                        } forall
+                        grestore
+                    } if
+                } { Members { newpath /Draw ObjectSend } forall } ifelse
+            } ifelse
+        } if
+    } def
+    /DefaultStroke {
+        Stroke? { gsave LineWidth setlinewidth StrokeColor SetColor stroke grestore } if
+    } def
+    /DrawDefault { Fill? { gsave FillColor SetColor fill grestore } if DefaultStroke } def
+    /NeedsDraw? {
+        gsave
+        clippath
+        EmptyPath { false } {
+            0 0 w h rect2points points2rect clippath
+            pathbbox points2rect rectsoverlap
+        } ifelse
+        grestore
+    } def
+dictend
+def
+(drawing method --
+Sends a message \(the name method\) to a 
+drawing object.)
+/ObjectSend {
+    exch begin
+        matrix currentmatrix count 1 roll Matrix concat
+        Type cvx exec
+        begin
+            cvx exec
+        end
+        count -1 roll setmatrix
+    end
+} doc def
+(drawing --
+Draw a drawing object.)
+/DrawObject { /Draw ObjectSend } doc def
+(drawing --
+Draw a drawing object, preserving
+the graphics state and catching 
+errors.)
+/DrawDrawing { gsave { newpath DrawObject } stopped pop grestore } doc def

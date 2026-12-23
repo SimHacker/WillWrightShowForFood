@@ -1,0 +1,20 @@
+
+DEVHOME=/usr/ui/work/dev
+HLHOME=/usr/ui/work/HyperLook
+PDBHOME=/usr/ui/work/dev/pdb
+
+include $(DEVHOME)/Makefile.param
+
+PDB=$(PDBHOME)/bin/pdb
+PDBFLAGS=-I$(PDBHOME)/include
+
+# pdb dependencies
+.SUFFIXES: .pdb .psh .ps .class
+.pdb.psh:
+	$(PDB) $(PDBFLAGS) $< -o $@
+.pdb.ps:
+	$(PDB) $(PDBFLAGS) $< -o $@
+.pdb.class:
+	$(PDB) $(PDBFLAGS) $< -o $@
+
+

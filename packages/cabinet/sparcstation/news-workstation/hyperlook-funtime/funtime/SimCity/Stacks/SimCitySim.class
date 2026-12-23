@@ -1,0 +1,20 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCitySim.class: the object that stands for sim, the simulator client
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySim.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+ClassObject [ ] classbegin
+    /destroy {
+        Editors { /destroy exch send } forall
+        Maps { /destroy exch send } forall
+        /destroy super send
+    } def
+    /Editors nullarray def
+    /addeditor {
+        /Editors [ 2 index ] Editors append def
+        /Sim self soften /promote 4 -1 roll send
+    } def
+    /Maps nullarray def
+    /addmap { /Maps [ 2 index ] Maps append def /Sim self soften /promote 4 -1 roll send } def
+classend

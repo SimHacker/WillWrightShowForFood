@@ -1,0 +1,25 @@
+BeginDrawing
+MX 0 0 487.998 396 false BL false WH 1 DR [
+.965927 .25882 -.25882 .965927 309.499 287 68 23.9999 true BL false WH 1 /Times-Roman /Center [(.................)] TE
+MX 366.998 308.0243 13 3 true 0.03 0.03 0.03 0 true WH 1 2 LI
+MX 263.998 300 84 44 true BL false WH 1 0 AR
+MX 251.998 88 144 224 true BL true WH 1 [[0 224] [0 64] [144 0] [144 184]] PO
+0.963 -0.256 0.256 0.963 351.998 260 35.5509 23.997 true BL false WH 1 /Times-Roman /Left [(Stack)] TE
+MX 199.998 260 72 20 true BL true WH 1 2 LI
+MX 195.998 48 152 240 true BL true WH 1 [[0 240] [0 80] [152 0] [152 192]] PO
+0.949 -0.306 0.306 0.949 259.998 244 81.7578 23.997 true BL false WH 1 /Times-Roman /Left [(BackGround)] TE
+MX 143.998 244 72 20 true BL true WH 1 2 LI
+MX 131.998 0 152 264 true BL true WH 1 [[0 264] [0 96] [152 0] [152 200]] PO
+0.911 -0.404 0.404 0.911 243.998 188 31.102 23.997 true BL false WH 1 /Times-Roman /Left [(Card)] TE
+MX 91.998 224 56 16 true BL true WH 1 2 LI
+MX 83.998 156 56 80 true BL true WH 1 [[0 80] [0 32] [56 0] [56 56]] PO
+0.931 -0.356 0.356 0.931 87.998 204 42.6544 23.997 true BL false WH 1 /Times-Roman /Left [(Object)] TE
+MX 267.998 296 -267.998 -39.998 true BL false WH 1 0 AR
+MX 87.998 220 -87.998 40 true BL false WH 1 1 AR
+MX 295.998 380 52 -35.998 true BL false WH 1 0 AR
+MX 187.998 364 108 32 true BL true WH 1 13 RR
+MX 379.998 296 108 40 true BL true WH 1 11 RR
+MX 407.998 304 44.4435 23.997 true BL false WH 1 /Helvetica-BoldOblique /Left [(Client)] TE
+MX 219.998 368 46.2167 23.997 true BL false WH 1 /Helvetica-BoldOblique /Left [(NeWS)] TE
+] ME
+EndDrawing

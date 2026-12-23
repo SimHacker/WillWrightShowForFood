@@ -1,0 +1,196 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/Slider.class: sliders, as bars and as scroll bars
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/Slider.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /CardObject FindBaseClass [ ] classbegin
+    /Matrix [ 1 0 0 1 100 80 ] def
+    /Width 130 def
+    /Height 20 def
+    /Visible? true def
+    (The type of the slider: /Bar, or /ScrollBar.) /SliderType /ScrollBar doc inst pers def
+    (True if there is a box around the slider.) /Box? true doc inst pers def
+    (True if the value of the slider is shown.) /ShowValue? true doc inst pers def
+    (True if the slider's height is greater
+than its width.)
+    /Vertical? false doc inst pers def
+    (True if the slider can be changed by the user.) /Editable? true doc inst pers def
+    (The minimum value of the slider.) /MinValue 10 doc inst pers def
+    (The maximum value of the slider.) /MaxValue 100 doc inst pers def
+    (The value of the slider.) /Value 80 doc def
+    (The color of the slider's value part.) /ValueColor 0.5 0.5 0.8 rgbcolor doc inst pers def
+    (True if the slider's value has been changed.) /Changed? false doc def
+    /ClassDocumentation (This is the slider class.
+It supports two types: /Bar and /ScrollBar.) def
+    /ClassHelpText {
+        SliderType /Bar eq {
+            (This is a value slider.) Editable? {
+                ( It lets you select a value from a range of values.) append
+            } if
+        } { (This is a scrollbar.) } ifelse
+        Value MaxValue MinValue ( It ranges currently from % to %. The current value is %) sprintf
+            append
+    } def
+    HScrollBar { def } forall
+    VScrollBar { def } forall
+    /HScrollX 0 def
+    /HScrollY 0 def
+    /HScrollW { Width } def
+    /HScrollValue { Value MinValue sub } def
+    /HScrollMax { MaxValue MinValue sub } def
+    /HScrollPageSize { MaxValue MinValue sub 10 div cvi 2 max } def
+    /HScrollJump { /Value exch Value add store } def
+    /VScrollX 0 def
+    /VScrollY 0 def
+    /VScrollH { Height } def
+    /VScrollValue //HScrollValue def
+    /VScrollMax //HScrollMax def
+    /VScrollPageSize //HScrollPageSize def
+    /VScrollJump //HScrollJump def
+    /ScrollColor { ValueColor } def
+    /ScrollStroke { Color } def
+    /ScrollFill { FillColor } def
+    /ScrollPreview 0 def
+    (-- boolean
+Returns true when the slider is active.)
+    /Active? { MinValue MaxValue lt Value MinValue ge and Value MaxValue le and } doc def
+    (-- relative-value
+Returns the relative value position
+\(relative number between 0 and 1\).)
+    /RelValue { Value MinValue sub MaxValue MinValue sub div } doc def
+    (-- pos
+Returns the absolute value position.)
+    /ValuePos {
+        Vertical? { RelValue Height 2 sub mul 1 add cvi } {
+            RelValue Width 2 sub mul 1 add cvi
+        } ifelse
+    } doc def
+    /DrawActiveBar {
+        gsave
+        0 0 Width Height rectpath clip
+        newpath
+        Box? { Color SetColor 0 1 Width 1 sub Height 1 sub rectpath stroke } if
+        Vertical? {
+            1 1 Width 2 sub ValuePos 1 sub rectpath ValueColor SetColor fill
+            1 ValuePos Width 2 sub Height ValuePos sub 1 sub rectpath
+        } {
+            1 1 ValuePos 1 sub Height 2 sub rectpath ValueColor SetColor fill
+            ValuePos 1 Width ValuePos sub 1 sub Height 2 sub rectpath
+        } ifelse
+        FillColor SetColor fill
+        ShowValue? {
+            SetFont Vertical? {
+                Width 2 div ValuePos moveto
+                Value ConvertValue MaxValue MinValue sub 2 div MinValue add Value lt {
+                    0 currentfont fontheight neg rmoveto
+                    FillColor SetColor cshow
+                } { 0 2 rmoveto ValueColor SetColor cshow } ifelse
+            } {
+                ValuePos Height 2 div FontSize 2 div sub currentfont fontdescent 2 div add moveto
+                Value ConvertValue MaxValue MinValue sub 2 div MinValue add Value lt {
+                    -1 0 rmoveto
+                    FillColor SetColor rshow
+                } { 1 0 rmoveto ValueColor SetColor show } ifelse
+            } ifelse
+        } if
+        grestore
+    } def
+    /DrawInActiveBar {
+        gsave
+        Box? { 0 1 Width 1 sub Height 1 sub rectpath Color SetColor stroke } if
+        1 1 Width 2 sub Height 2 sub rectpath FillColor SetColor fill
+        grestore
+    } def
+    /STR 64 string def
+    (value -- string
+Convert the integer value to
+a string for display.)
+    /ConvertValue { //STR cvs } doc def
+    currentdict /STR undef
+    (--
+Draw the slider.)
+    /Draw {
+        NeedsDraw? {
+            gsave
+            newpath
+            SliderType /Bar eq { Active? { DrawActiveBar } { DrawInActiveBar } ifelse } {
+                Vertical? { VScrollDraw } { HScrollDraw } ifelse
+            } ifelse
+            grestore
+        } if
+    } doc def
+    /OnMouseBar {
+        LastX LastY {
+            Vertical? { exch pop Height } { pop Width } ifelse
+            exch MaxValue MinValue sub mul exch div MinValue add SetValue
+        } GetAnimated waitprocess pop
+    } def
+    (--
+Called when the user clicks the left mouse
+button in this slider. Track the slider.)
+    /OnMouse {
+        Editable? Active? and {
+            SetCanvas gsave
+            initgraphics InitMatrix Value SliderType /Bar eq { OnMouseBar } {
+                Vertical? { VScrollOnMouse } { HScrollOnMouse } ifelse
+                pop
+            } ifelse
+            SetCanvas initgraphics InitMatrix Value ne {
+                /Changed? true promote [ Value ] /Action Self Send
+            } if
+            grestore
+        } if
+    } doc def
+    (value --
+Change the value of the slider. The
+value must lie between the minvalue
+and maxvalue of the slider. See
+'SetRange'.)
+    /SetValue {
+        gsave
+        /Changed? unpromote round cvi MaxValue min MinValue max dup Value ne {
+            /Value exch store
+            SliderType /ScrollBar ne { Draw } {
+                NeedsDraw? { Vertical? { VScrollUpdate } { HScrollUpdate } ifelse } if
+            } ifelse
+        } { pop } ifelse
+        grestore
+    } doc def
+    (minvalue value maxvalue --
+Change the range of the slider. The
+minvalue must be less or equal to the
+maxvalue. The value must lie between
+the min and max values.)
+    /SetRange {
+        /Changed? unpromote 10 dict begin
+            /Max exch round cvi def
+            exch /Min exch round cvi Max min def
+            /Val exch round cvi Min max Max min def
+            MaxValue Max ne MinValue Min ne or Value Val ne or {
+                /MinValue Min store
+                /Value Val store
+                /MaxValue Max store
+                SliderType /ScrollBar ne { Draw } {
+                    NeedsDraw? { Vertical? { VScrollUpdate } { HScrollUpdate } ifelse } if
+                } ifelse
+            } if
+        end
+    } doc def
+classend

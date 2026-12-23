@@ -1,0 +1,1016 @@
+#include <hyperlook/Field.h>
+#include "util.h"
+
+#define ChangedQ	`Changed?`
+#define EditableQ	`Editable?`
+#define EditBoxQ	`EditBox?`
+#define ValidQ		`Valid?`
+#define EditTransQ	`EditTrans?`
+#define NumberQ		`Number?`
+
+#define MAR1	4
+#define MAR2	17
+
+#define LEFT	(showStart > 0)
+#define RIGHT	(showEnd < length(Value))
+#define LMAR	(LEFT ? MAR2 : MAR1)
+#define RMAR	(RIGHT ? MAR2 : MAR1)
+
+static class Field : CardObject {
+
+/*********************************************************************
+ * Variables
+ */
+
+char *ClassDocumentation = "This is a text field.";
+
+DOCUMENT(EditableQ,"True if the text is editable.");
+boolean EditableQ = true;	PERSIST(EditableQ);
+
+DOCUMENT(EditTransQ,"True if the text is transparent.");
+boolean EditTransQ = false;	PERSIST(EditTransQ);
+
+DOCUMENT(EditTransQ,"True if a box is drawn around the text.");
+boolean EditBoxQ = false;	PERSIST(EditBoxQ);
+
+DOCUMENT(ChangedQ,"True if the text has been changed since\nthe last SetValue.");
+boolean ChangedQ = false;
+
+DOCUMENT(NumberQ,"True if the text may only contain numbers.");
+boolean NumberQ = false;	PERSIST(NumberQ);
+
+boolean ValidQ = false;
+boolean	VisibleQ = true;
+
+DOCUMENT(Value,"The string that is being edited.");
+char *Value = "";
+
+DOCUMENT(MaxLength,"The maximum length of the Value.");
+int MaxLength = 0;		PERSIST(MaxLength);
+
+int showStart = 0;
+int showEnd = -1;
+int selStart = 0;
+int selEnd = -1;
+int FocusNr = 100;
+
+DOCUMENT(Adjust,"How the text is adjusted\n(/Left, /Center, /Right).");
+/* Left, Center, Right */
+name Adjust = /Left;		PERSIST(Adjust);
+
+float	Width = 100;
+float	Height = 30;
+float	*Matrix = [1,0,0,1,20,80];
+
+DOCUMENT(ScrollColor,"The stroke color of the scroll buttons.");
+colortype ScrollColor = rgbcolor(0.6,0.6,0.6);	PERSIST(ScrollColor);
+
+DOCUMENT(ScrollFill,"The fill color of the scroll buttons.");
+colortype ScrollFill = rgbcolor(1,1,1);		PERSIST(ScrollFill);
+
+DOCUMENT(SelectionColor,"The color of the text selection.");
+colortype SelectionColor = rgbcolor(0,0,0);	PERSIST(SelectionColor);
+
+DOCUMENT(WordSp,"A string containing the characters\nthat seperate words.");
+extern char *WordSp;
+extern "PostScript" {
+/WordSp 256 string def
+(/ \t\n(){}[]:;.,!?\"'\001\002\003\004\005\006\007) {WordSp exch 1 put} forall
+};
+
+char *ClassHelpText()
+{
+	char *s;
+
+	if (!EditableQ)
+		s = "This is a static text field.";
+	else if (NumberQ)
+		s = "This is a numeric text field.";
+	else
+		s = "This is an editable text field.";
+	if (MaxLength)
+		s = append(s,sprintf("\nIt can hold a maximum of % characters.",
+			[MaxLength]));
+	return append(s,"\nType return to activate the field");
+}
+
+/*********************************************************************
+ * Validation
+ */
+
+void FitValue()
+{
+	showStart = max(0,min(showStart,length(Value)));
+	showEnd = max(0,min(showEnd,length(Value)));
+
+	if (EditTransQ || (strwidth(Value) <= (Width - (MAR1 + MAR1)))) {
+		showStart = 0;
+		showEnd = length(Value);
+		return;
+	}
+
+	while ((showStart > 0) && (showEnd == length(Value)) &&
+		strwidth(getinterval(Value,showStart-1,
+			(showEnd - showStart)+1)) <
+			Width - (MAR2 + MAR1))
+		showStart--;
+
+	while ((showEnd > showStart) &&
+		strwidth(getinterval(Value,showStart,showEnd - showStart)) >
+			Width - (LMAR + RMAR))
+		showEnd--;
+
+	while ((showEnd < length(Value)) &&
+		(strwidth(getinterval(Value,showStart,
+			(showEnd-showStart)+1)) < 
+				Width - (LMAR +
+				((showEnd < (length(Value)-1)) ? MAR2 : MAR1))))
+		showEnd++;
+}
+
+DOCUMENT(validate,"--\nFormat and validate the text.");
+void validate()
+{
+	if (!ValidQ) {
+		if (showEnd < 0)
+			showStart = showEnd = EditTransQ ? 0 : length(Value);
+		if (selEnd < 0)
+			selStart = selEnd = EditTransQ ? 0 : length(Value);
+		gsave(); SetFont(); FitValue(); grestore();
+		ValidQ = true;
+	}
+}
+
+DOCUMENT(invalidate,"--\nInvalidate the text.");
+void invalidate()
+{
+	ValidQ = false;
+}
+
+void OnSize()
+{
+	invalidate();
+}
+
+/*********************************************************************
+ * Drawing
+ */
+
+void initdraw()
+{
+	validate();
+	SetFont();
+	newpath();
+	rectpath(1,1,Width-2,Height-2);
+	clip();
+	newpath();
+}
+
+void LeftArrowPath(int base)
+{
+	moveto(4,base + 6);
+	rlineto(6,6);
+	rlineto(0,-3);
+	rlineto(3,0);
+	rlineto(0,-6);
+	rlineto(-3,0);
+	rlineto(0,-3);
+	rlineto(-6,6);
+}
+
+void RightArrowPath(int base)
+{
+	moveto(Width-5,base + 6);
+	rlineto(-6,6);
+	rlineto(0,-3);
+	rlineto(-3,0);
+	rlineto(0,-6);
+	rlineto(3,0);
+	rlineto(0,-3);
+	rlineto(6,6);
+}
+
+void DrawInterior(int base)
+{
+	float x1, x2;
+
+	if (EditableQ) {
+		x1 = LMAR - 1;
+		x2 = RMAR - 1;
+		rectpath(1,base,Width-2,(Height-1)-base);
+		rectpath(1,1,Width-2,base-2);
+		fill(FillColor);
+		moveto(1,base);rlineto(x1-1,0);
+		moveto(Width-2,base);rlineto(-(x2-1),0);
+		stroke();
+		moveto(x1,base);
+		rlineto(Width-(x1+x2+2),0);
+		stroke(ScrollColor);
+	} else {
+		rectpath(1,1,Width-2,Height-2);
+		fill(FillColor);
+	}
+
+	if (LEFT || RIGHT) {
+		SetColor(ScrollColor);
+		if (LEFT) LeftArrowPath(base);
+		if (RIGHT) RightArrowPath(base);
+		gsave(); fill(ScrollFill); grestore();
+		stroke();
+	}
+}
+
+void DrawSelection(int f, int t)
+{
+	char *str;
+	float x1, x2;
+
+	if (!(FocusQ && EditableQ))
+		return;
+
+	gsave();
+	setxorop(FillColor,SelectionColor);
+
+	str = getinterval(Value,showStart,showEnd - showStart);
+	switch (Adjust) {
+	case /Right:
+		x1 = Width - (RMAR + strwidth(str) + 1);
+		break;
+	case /Center:
+		x1 = (Width - strwidth(str)) /2;
+		break;
+	default:
+		x1 = LMAR;
+	}
+	if (f == t) {
+		if ((f >= showStart) && (f <= showEnd)) {
+			moveto(x1 + strwidth(getinterval(Value,
+				showStart,f - showStart)),Height-4);
+			rlineto(0,-(FontSize+2));
+			stroke();
+		}
+	} else {
+		f = max(showStart,f);
+		if (t > showEnd)
+			x2 = Width - RMAR;
+		else 
+			x2 = x1 + strwidth(getinterval(Value,
+				showStart,max(0,t - showStart)));
+		x1 += strwidth(getinterval(Value,
+			showStart,max(0,f - showStart)));
+		rectpath(x1,(Height-4)-(FontSize+2),x2-x1,FontSize+2);
+		fill();
+	}
+	grestore();
+}
+
+void DoSelect(int f, int t)
+{
+	int n;
+
+	if (f > t) {
+		n = t;
+		t = f;
+		f = n;
+	}
+
+	f = max(0,min(length(Value),f));
+	t = max(f,min(length(Value),t));
+
+	/*
+	DEBUG(sprintf("select % t %",[f,t]));
+	DEBUG(sprintf("selection was % t %",[selStart,selEnd]));
+	*/
+
+	if (f == t) {
+		DrawSelection(selStart,selEnd);
+		selStart = selEnd = f;
+		DrawSelection(selStart,selStart);
+	} else {
+		if (selStart == selEnd)
+			DrawSelection(selStart,selEnd);
+		if (f < selStart) {
+			DrawSelection(f,selStart);
+			selStart = f;
+		}
+		if (f > selStart) {
+			DrawSelection(selStart,f);
+			selStart = f;
+		}
+		if (t < selEnd) {
+			DrawSelection(t,selEnd);
+			selEnd = t;
+		}
+		if (t > selEnd) {
+			DrawSelection(selEnd,t);
+			selEnd = t;
+		}
+	}
+	/*
+	DEBUG(sprintf("selection is % to %",[selStart,selEnd]));
+	*/
+}
+
+void DrawCursor()
+{
+	float x1, x2;
+
+	if (NeedsDrawQ()) {
+		gsave(); initdraw();
+		x1 = LMAR;
+		x2 = Width - RMAR;
+		rectpath(x1,1,x2-x1,Height-2); clip(); newpath();
+		DrawSelection(selStart,selEnd);
+		grestore();
+	}
+}
+
+void DrawValue(int base)
+{
+	char *str = getinterval(Value,showStart,showEnd - showStart);
+
+	SetColor(Color); 
+
+	switch (Adjust) {
+	case /Center:
+		moveto(Width/2,base);
+		cshow(str);
+		break;
+	case /Right:
+		moveto(Width - (RMAR+1),base);
+		rshow(str);
+		break;
+	default:
+		moveto(LMAR,base);
+		show(str);
+	}
+}
+
+void Draw()
+{
+	float x1, x2;
+	int base;
+
+	validate();
+
+	if (NeedsDrawQ()) {
+		gsave(); newpath();
+		if (EditBoxQ) {
+			rectpath(0,1,Width-1,Height-1);
+			stroke(Color);
+		}
+		initdraw();
+		base = ((Height-4)-(FontSize+2)) + fontdescent(currentfont);
+		if (!EditTransQ) 
+			DrawInterior(base-2);
+		x1 = LMAR;
+		x2 = Width - RMAR;
+
+		rectpath(x1,1,x2-x1,Height-2); clip(); newpath();
+		DrawValue(base);
+		DrawSelection(selStart,selEnd);
+		grestore();
+	}
+}
+
+void reDraw(char *val, int updFrom, int selPt)
+{
+	boolean l, r;
+	int f, base;
+	float x1, x2;
+
+	gsave(); SetFont();
+	f = showStart;
+	l = LEFT;
+	r = RIGHT;
+
+	ChangedQ = true;
+	Value = copy(val,string(length(val)));
+	selStart = selEnd = max(0,min(length(Value),selPt));
+
+	/* add to the right */
+	FitValue();
+	if (selStart < showStart) {
+		showStart = selStart - 4;
+		FitValue();
+	} 
+	while (selStart > showEnd) {
+		showStart++;
+		FitValue();
+	}
+	grestore();
+
+	if (NeedsDrawQ()) {
+		gsave(); initdraw();
+		base = ((Height-4)-(FontSize+2)) + fontdescent(currentfont);
+
+		x1 = (LEFT == l) ? LMAR : 1;
+		x2 = Width - ((RIGHT == r) ? RMAR : 1);
+		rectpath(x1,1,x2-x1,Height-2); clip(); newpath();
+
+		if ((LEFT == l) && (Adjust == /Left) && 
+		    (f == showStart) && (updFrom >= f))
+			x1 += strwidth(getinterval(Value,f,updFrom-f));
+		rectpath(x1,1,x2-x1,Height-2); clip(); newpath();
+
+		if (!EditTransQ)
+			DrawInterior(base-2);
+
+		DrawValue(base);
+		DrawSelection(selStart,selEnd);
+		grestore();
+	}
+}
+
+void scrollDraw(int dir)
+{
+	boolean l, r;
+	int base;
+	float x1, x2;
+
+	gsave(); SetFont();
+	l = LEFT;
+	r = RIGHT;
+
+	/* add to the right */
+	showStart += dir;
+	FitValue();
+	grestore();
+
+	if (NeedsDrawQ()) {
+		gsave(); initdraw();
+		base = ((Height-4)-(FontSize+2)) + fontdescent(currentfont);
+
+		x1 = (LEFT == l) ? LMAR : 1;
+		x2 = Width - ((RIGHT == r) ? RMAR : 1);
+		rectpath(x1,1,x2-x1,Height-2); clip(); newpath();
+
+		if (!EditTransQ)
+			DrawInterior(base-2);
+
+		DrawValue(base);
+		DrawSelection(selStart,selEnd);
+		grestore();
+	}
+}
+
+/*********************************************************************
+ * Selection
+ */
+
+DOCUMENT(Selection,"-- str\nThe currently selected text.");
+char *Selection()
+{
+	validate();
+	return getinterval(Value,selStart,selEnd - selStart);
+}
+
+int spaceBegin(int off)
+{
+	while ((--off >= 0) && (WordSp[Value[off]]))
+		if (Value[off] == '\n')
+			return off+1;
+	return max(off,0);
+}
+
+int spaceEnd(int off)
+{
+	for (; (off < length(Value)) && (WordSp[Value[off]]) &&
+		(Value[off] != '\n') ; off++);
+	return off;
+}
+
+int wordBegin(int off)
+{
+	while (--off >= 0)
+		if (WordSp[Value[off]])
+			return off+1;
+	return max(off,0);
+}
+
+int wordEnd(int off)
+{
+	for (; off < length(Value) ; off++)
+		if (WordSp[Value[off]])
+			break;
+	return off;
+}
+
+void SelectText(int f, int t)
+{
+	f = max(0,min(length(Value),f));
+	t = max(0,min(length(Value),max(f,t)));
+	validate();
+	if (NeedsDrawQ()) {
+		gsave(); SetFont();
+		if ((t < showStart) || (t > showEnd)) {
+			selStart = f;
+			selEnd = t;
+			showEnd = t + 2;
+			showStart = t - 2;
+			invalidate();
+			Draw();
+		} else
+			DoSelect(f,t);
+		grestore();
+	} else {
+		selStart = f;
+		selEnd = t;
+	}
+}
+
+DOCUMENT(SelectAll,"-- \nSelect all text.");
+void SelectAll()
+{
+	SelectText(0,length(Value));
+}
+
+DOCUMENT(SelectUp,"-- \nGo to the beginning of the text.");
+void SelectUp()
+{
+	SelectText(0,0);
+}
+
+DOCUMENT(SelectDown,"-- \nGo to the end of the text.");
+void SelectDown()
+{
+	SelectText(length(Value),length(Value));
+}
+
+DOCUMENT(SelectLeft,"-- \nMove the cursor left.");
+void SelectLeft()
+{
+	SelectText(selStart-1,selStart-1);
+}
+
+DOCUMENT(SelectRight,"-- \nMove the cursor right.");
+void SelectRight()
+{
+	SelectText(selEnd+1,selEnd+1);
+}
+
+DOCUMENT(SelectLine,"n -- \nSelect a line of text.");
+void SelectLine(int)
+{
+	SelectAll();
+}
+
+/*********************************************************************
+ * edit routines
+ */
+
+DOCUMENT(Copy,"-- \nCopy the current selection to\nthe clipboard.");
+void Copy()
+{
+	Send PutText(Str2Text(Selection())) to /Clipboard;
+}
+
+DOCUMENT(Clear,"-- \nClear the current selection.");
+void Clear()
+{
+	if (EditableQ  && (selStart < selEnd))
+		reDraw(append(head(Value,selStart),
+			tail(Value,selEnd)),selStart,selStart);
+}
+
+DOCUMENT(Cut,"-- \nCut the current selection to\nthe clipboard.");
+void Cut()
+{
+	if (EditableQ) {
+		Copy(); 
+		Clear();
+	}
+}
+
+DOCUMENT(Paste,"-- \nPaste text from the clipboard.");
+void Paste()
+{
+	if (EditableQ)
+		Send Get(/Text) to /Clipboard;
+	else
+		Send Paste to MyStack->CurrentCard();
+}
+
+#define isdigit(c)	(((c) >= '0') && ((c) <= '9'))
+
+boolean isNumber(char *str)
+{
+	int i = 0;
+
+	if ((i < length(str)) && (str[i] == '-')) i++;
+	while ((i < length(str)) && isdigit(str[i])) i++;
+	if ((i < length(str)) && (str[i] == '.')) i++;
+	while ((i < length(str)) && isdigit(str[i])) i++;
+	return i == length(str);
+}
+
+DOCUMENT(EditInsertString,"str -- \nInsert a string.");
+void EditInsertString(char *str)
+{
+	int f, sel;
+
+	if (!EditableQ)
+		return;
+	Clear();
+	validate();
+	f = selStart;
+	sel = f + length(str);
+	str = append(head(Value,selStart),append(str,tail(Value,selEnd)));
+	if (MaxLength && (length(str) > MaxLength))
+		str = head(str,MaxLength);
+	if ((!NumberQ) || isNumber(str))
+		reDraw(str,f,sel);
+}
+
+void ClipboardTextData(char **txt)
+{
+	char *s;
+
+	s = Text2Str(txt);
+	if (length(s) && (s[length(s)-1] == '\n'))
+		s = shorter(s,1);
+	EditInsertString(s);
+}
+
+/*********************************************************************
+ * Typing
+ */
+
+void OnAsciiUp(int ch)
+{
+}
+
+void OnAscii(int ch)
+{
+	int i;
+	char *str;
+
+	if (!EditableQ) return;
+
+	switch (ch) {
+	case ctrl('A'):	
+	case ctrl('S'): 
+		SelectText(0,0); break;
+	case ctrl('B'):	
+		SelectLeft(); break;
+	case ctrl('C'):	
+		if (selStart == selEnd) {
+			selStart = 0;
+			selEnd = length(Value);
+		}
+		Clear(); break;
+	case ctrl('D'):
+		if (selStart == selEnd) {
+			if (selEnd >= length(Value))
+				return;
+			selEnd = selStart+1;
+		}
+		Clear(); break;
+	case ctrl('E'):
+	case ctrl('Z'):
+		i = length(Value); SelectText(i,i); break;
+	case ctrl('F'):	
+		SelectRight(); break;
+	case ctrl('G'):
+		i = spaceEnd(wordEnd(spaceEnd(selStart)));
+		SelectText(i,i); break;
+	case ctrl('K'):	
+		if (selStart == selEnd)
+			selEnd = length(Value);
+		Clear(); break;
+	case ctrl('L'): 
+		Draw(); break;
+	case ctrl('N'): 
+	case ctrl('O'):	
+	case ctrl('P'): 
+	case ctrl('Q'): 
+	case ctrl('V'): 
+		beep(); break;
+	case ctrl('U'): 
+		if (selStart == selEnd)
+			selStart = 0;
+		Clear(); break;
+	case ctrl('R'):
+		i = wordBegin(spaceBegin(selStart)); 
+		SelectText(i,i); break;
+	case ctrl('T'):
+		FocusForward(); break;
+	case ctrl('W'):
+		if (selStart == selEnd)
+			selStart = wordBegin(spaceBegin(selStart));
+		Clear(); break;
+	case 8:
+	case 127:
+		if (selStart == selEnd) {
+			if (selStart > 0) {
+				reDraw(append(head(Value,selStart-1),
+					tail(Value,selEnd)),
+						selStart-1,selStart-1);
+			} else
+				beep();
+		} else
+			Clear();
+		break;
+	case 27:
+	case '\n':
+	case '\r':
+		Send Action(Value) to Self; break;
+	case '\t':
+		FocusForward(); break;
+	default:
+		validate();
+		Clear();
+
+		if ((MaxLength == 0) || (length(Value) < MaxLength)) {
+			str = append(head(Value,selStart),
+				append(cvis(ch),tail(Value,selEnd)));
+			if ((!NumberQ) || isNumber(str))
+				reDraw(str,selStart,selStart+1);
+			else
+				beep();
+		} else
+			beep();
+		break;
+	}
+}
+
+int FocusRank()
+{
+	return EditableQ ? FocusNr : -1;
+}
+
+void AcceptFocus()
+{
+	if (!FocusQ) {
+		FocusQ = true;
+		if (NeedsDrawQ()) {
+			gsave();
+			DrawCursor();
+			grestore();
+		}
+		Send AcceptAscii to MyStack;
+	}
+}
+
+void RejectAscii()
+{
+	if (FocusQ) {
+		if (NeedsDrawQ()) {
+			gsave();
+			DrawCursor();
+			grestore();
+		}
+		unpromote(/FocusQ);
+		Send RejectAscii to MyStack;
+	}
+}
+
+void ExecWordAction(char *word)
+{
+        if (modifierdown(LastEvent,/Shift))
+                Send ShiftWordAction(word) to Self;
+        else if (modifierdown(LastEvent,/Meta))
+                Send MetaWordAction(word) to Self;
+        else if (modifierdown(LastEvent,/Control))
+                Send ControlWordAction(word) to Self;
+        else
+                Send WordAction(word) to Self;
+}
+
+/*********************************************************************
+ * Tracking
+ */
+
+int selBegin;
+
+int xy2off(float px, float py)
+{
+	char *str;
+	float w;
+	int i;
+
+	if (py < 0)
+		return length(Value);
+	if (py > Height)
+		return 0;
+
+	str = getinterval(Value,showStart,showEnd-showStart);
+
+	switch (Adjust) {
+	case /Right:
+		px -= Width - (RMAR + strwidth(str) + 1);
+		break;
+	case /Center:
+		px -= (Width - strwidth(str))/2;
+		break;
+	default:
+		px -= LMAR;
+	}
+
+	if (px <= 0)
+		return showStart;
+	if (px >= strwidth(str))
+		return showEnd;
+	
+	for (i = showStart ; i < showEnd ; i++) {
+		w = chwidth(Value[i]);
+		if (px < (w/2)) break;
+		px -= w;
+	}
+	return i;
+}
+
+void TrackMouse()
+{
+	int f, t;
+
+	if (track_is_timed) {
+		if (LEFT && (trackx < 0))
+			scrollDraw(-1);
+		else if (RIGHT && (trackx > Width))
+			scrollDraw(1);
+	} 
+	if (mouselevel >= 3)
+		DoSelect(0,length(Value));
+	else {
+		t = xy2off(trackx,tracky);
+		if (selBegin <= t)
+			f = selBegin;
+		else {
+			f = t;
+			t = selBegin;
+		}
+		if (mouselevel == 2) {
+			f = wordBegin(f);
+			t = wordEnd(t);
+		}
+		DoSelect(f,t);
+	}
+}
+
+void OnMouse()
+{
+	int base, f;
+
+	if (EditTransQ)
+		Send OnMouse to ObjectParent;
+
+	if (NeedsDrawQ()) {
+		if (LEFT && (LastX < MAR2)) {
+			gsave(); initdraw();
+			base = ((Height-4)-(FontSize+2)) +
+				fontdescent(currentfont);
+			LeftArrowPath(base-2); gsave(); fill(0); grestore();
+			track_timed(ScrollThresh,ScrollDelay,
+				[-1,cvx(/scrollDraw)]);
+			if (LEFT) {
+				gsave(); fill(ScrollFill); grestore();
+				stroke(ScrollColor);
+			}
+			grestore();
+		} else if (RIGHT && (LastX > (Width - MAR2))) {
+			gsave(); initdraw();
+			base = ((Height-4)-(FontSize+2)) +
+				fontdescent(currentfont);
+			RightArrowPath(base-2); gsave(); fill(0); grestore();
+			track_timed(ScrollThresh,ScrollDelay,
+				[1,cvx(/scrollDraw)]);
+			if (RIGHT) {
+				gsave(); fill(ScrollFill); grestore();
+				stroke(ScrollColor);
+			}
+			grestore();
+		} else if (EditableQ) {
+			gsave(); initdraw();
+			if (!FocusQ) {
+				gsave(); initclip();
+				Send AcceptAscii to MyStack;
+				grestore();
+				promote(/FocusQ,true);
+				selStart = selEnd = selBegin = 
+					xy2off(LastX,LastY);
+				DrawCursor();
+			} else if (modifierdown(LastEvent,/Shift)) {
+				f = xy2off(LastX,LastY);
+				if (selEnd < f)	
+					selBegin = selStart;
+				else if (selStart > f)	
+					selBegin = selEnd;
+				else if (abs(selStart-f) > abs(selEnd-f))
+					selBegin = selStart;
+				else
+					selBegin = selEnd;
+			} else 
+				selBegin = xy2off(LastX,LastY);
+
+			track_time(ScrollThresh,ScrollDelay,
+				/TrackMouse);
+			grestore();
+			if ((mouselevel == 2) && (selStart < selEnd))
+				ExecWordAction(Selection());
+		} else
+			Send OnMouse to ObjectParent;
+	}
+}
+
+/*********************************************************************
+ * Change parameters
+ */
+
+DOCUMENT(SetValue,"text -- \nSet the value of the field.");
+void SetValue(any txt)
+{
+	char *v;
+
+	unpromote(/ChangedQ);
+
+	switch (type(txt)) {
+	case /nametype:
+		v = (char *)cvs(txt,string(256));
+		break;
+	case /arraytype:
+		v = Text2Str((char **)txt);
+		break;
+	case /stringtype:
+		v = (char *)txt;
+		break;
+	case /realtype:
+		v = cvs((float)txt,string(32));
+		break;
+	case /integertype:
+		v = cvs((float)txt,string(32));
+		break;
+	default:
+		v = "";
+		break;
+	}
+	if (v == Value)
+		return;
+
+	gsave(); initclip();
+	if (MaxLength && (length(v) > MaxLength))
+		v = head(v,MaxLength);
+	Value = copy(v,string(length(v)));
+	showEnd = selEnd = -1;
+	invalidate();
+	if (ShowingQ) if (EditTransQ) Damage(); else Draw();
+	grestore();
+}
+
+DOCUMENT(SetAdjust,"name -- \nSet the field adjust\n(/Left, /Center, /Right).");
+void SetAdjust(name nm)
+{
+	if (Adjust == nm)
+		return;
+	Adjust = nm;
+	if (ShowingQ) if (EditTransQ) Damage(); else Draw();
+}
+
+DOCUMENT(SetBoxed,"bool -- \nMake the field boxed or not.");
+void SetBoxed(boolean f)
+{
+	if (EditBoxQ == f)
+		return;
+
+	EditBoxQ = !EditBoxQ;
+	if (ShowingQ) Damage();
+}
+
+DOCUMENT(SetEditable,"bool -- \nMake the field editable or not.");
+void SetEditable(boolean f)
+{
+	if (EditableQ == f)
+		return;
+	if (EditableQ) {
+		RejectAscii();
+		showEnd = selEnd = -1;
+		invalidate();
+	} else if (EditTransQ)
+		EditTransQ = false;
+	EditableQ = f;
+	if (ShowingQ) if (EditTransQ) Damage(); else Draw();
+}
+
+DOCUMENT(SetTransparent,"bool -- \nMake the field transparent or not.");
+void SetTransparent(boolean f)
+{
+	if (EditTransQ == f)
+		return;
+	if (EditableQ) {
+		RejectAscii();
+		EditableQ = false;
+	} 
+	showEnd = selEnd = -1;
+	invalidate();
+	EditTransQ = !EditTransQ;
+	Damage();
+}
+
+void FontChange()
+{
+	invalidate();
+	if (ShowingQ) if (EditTransQ) Damage(); else Draw();
+}
+
+/* end of class Field */
+};

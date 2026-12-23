@@ -1,0 +1,231 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/SaveStack.stack: save a stack under a name
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/SaveStack.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (SaveStack) (/TARGET null def
+
+/Init {	% --
+	/TARGET Sender def 
+	TARGET StackSaveFileName
+	BaseName \(.stack\) search {3 1 roll pop pop} if
+	TARGET /Untitled? get {pop \(\)} if
+	[\(\)] /SetValue /status Send
+	[exch] /SetValue /StackName Send
+	[exch ExtendFileName] /SetValue /dir Send
+	[0] /SelectLine /StackName Send 
+	Self /Quick ShowModalStack 
+} def
+
+/SaveStackNow { % --
+	/StackName LookupObject /Value get
+	dup \(\) ne {
+		/dir LookupObject /Value get \(%/%.stack\) sprintf
+
+		[\(saving..\)] /SetValue /status Send
+		/hourg MyCanvas SetCursor
+		/SaveStackToFile TARGET send {
+			[\(saved...\)] /SetValue /status Send
+			MyStack HideStack
+		} {
+			[SaveError] /SetValue /status Send beep
+		} ifelse
+		/hand2 MyCanvas SetCursor
+	} {
+		[\(Enter stack name..\)] /SetValue /status Send beep
+	} ifelse
+} def
+
+/OnClose {	% --
+	/TARGET null def
+} def) BO
+        [ 1 0 0 1 0 0 ] 417 158 null null DG
+        /HelpText (This stack lets you save stacks under a new name.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (Cancel) (/Action {	% --
+	MyStack HideStack 
+} def) BO
+                [ 1 0 0 1 235 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+                /HelpText (Dismiss this dialog.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (Save) (/Action { % --
+	NIL /SaveStackNow ParentSend
+} def) BO
+                [ 1 0 0 1 321 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Save) DC
+                /HelpText (Press this button to save the stack.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#3) () BO
+                [ 1 0 0 1 5 95 ] 60 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Name:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (StackName) (/OnAscii {	% ch --
+	[\(\)] /SetValue /Message Send
+	\(/ .	\(\)#/\) 1 index arraycontains? not {
+		/OnAscii super send
+	} {pop beep} ifelse
+} def
+
+/Action {	% --
+	Value \(\) eq {/Cancel} {/Save} ifelse
+	NIL /Press 3 -1 roll Send
+}  def
+ ) BO
+                [ 1 0 0 1 70 95 ] 325 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true (SaveStack) () DC
+                /HelpText (This is the name of the stack \(without the .stack extention\).) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 22 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#1) () BO
+                [ 1 0 0 1 10 65 ] 60 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Dir:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (dir) () BO
+                [ 1 0 0 1 100 65 ] 295 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                    (/users/arthur/stacks) () DC
+                /HelpText (This is the directory in which the stack is saved.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /PullDown (dirs) (/Action {	% dir --
+	[exch] /SetValue /dir Send
+} def
+
+/OnOpen {	% --
+	UserResources ApplicationResources append SetMenu
+	LastDir Value 1 index arraycontains? not {
+		pop \(HOME\) getenv \(/stacks\) append
+	} if
+} def) BO
+                [ 1 0 0 1 75 65 ] 20 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [
+                    (/tmp_mnt/users/arthur/stacks) (/users/arthur/stacks) ] (?) DC
+                /HelpText
+                    (This is the list of user resource directories in which you can save files.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /ShadowSize 3 def
+                /ShadowColor 0.4 0.4 0.4 rgbcolor def
+                /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                /SetLabel? false def
+                /MenuFontName /LucidaSans def
+                /MenuFontSize 14 def
+            DO /Field (status) () BO
+                [ 1 0 0 1 70 35 ] 325 25 2 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (saving..)
+                    () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Fri 17 Jan 1992 18:35) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 416 156 false Bl false Wh 1 DR [ MX 0 0 416 156 true Bl true 1 0.75
+            0.5 1 RE MX 10 126 77.4709 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
+            (Save Stack) ] TE MX 8 124 396 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 128 77.4709
+            26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Save Stack) ] TE ] 72 452 ME ED
+            def
+        /StackPath { 0 0 moveto 0 157 lineto 417 157 lineto 417 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 21 def
+        /ScreenY 711 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

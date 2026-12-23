@@ -1,0 +1,3 @@
+install: .RECURSIVE intf install Makefile ../../Makefile.param
+clean: .RECURSIVE intf clean Makefile ../../Makefile.param
+all: .RECURSIVE intf all Makefile ../../Makefile.param

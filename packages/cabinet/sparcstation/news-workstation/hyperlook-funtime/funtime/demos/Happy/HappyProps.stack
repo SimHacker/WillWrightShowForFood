@@ -1,0 +1,279 @@
+% demos/Happy/HappyProps.stack: a 1.5 property stack, Don's: each component answers ResetValue, CurrentValue, Check and Apply, and the stack sends Apply, Done and Reset to ObjectProps
+%
+% Funtime source. Shipped plain in distribution/openlook-cdrom/Happy.tar.Z, HappyProps.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (HappyProps) (/Apply {NIL /Apply /ObjectProps Send} def
+/Done {NIL /Done /ObjectProps Send} def
+/Reset {NIL /Reset /ObjectProps Send} def
+
+/IconifyStack nullproc def
+/OnOpen {NIL /Place /ObjectProps Send} def
+/Move {Height 2 add add [3 1 roll] /Move /ObjectProps Send} def
+/ToBack {NIL /ToBack /ObjectProps Send} def
+/ToFront {NIL /ToFront /ObjectProps Send} def) BO
+        [ 1 0 0 1 0 0 ] 553 122 null null DG
+        /HelpText (This stack lets you edit the properties of a happy face object.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (#1) (/Action {	% --
+	NIL /Reset /ObjectProps Send
+} def) BO
+                [ 1 0 0 1 300 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+                /HelpText (Reset the properties to what they were before you made any changes.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#2) (/Action {	% --
+	NIL /Apply /ObjectProps Send
+} def) BO
+                [ 1 0 0 1 380 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+                /HelpText (Apply the properties to the object.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#3) (/Action {	% --
+	NIL /Done /ObjectProps Send
+} def) BO
+                [ 1 0 0 1 460 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+                /HelpText (Dismiss the properties window.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#4) (/Action {	% --
+	NIL /ScriptInfo /TARGET /ObjectProps FindStack send Send
+} def) BO
+                [ 1 0 0 1 15 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Script) DC
+                /HelpText (Edit the script.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#6) (/Action {	% --
+	NIL /HelpInfo /TARGET /ObjectProps FindStack send Send
+} def) BO
+                [ 1 0 0 1 100 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Help) DC
+                /HelpText (Edit the help text.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (#8) () BO
+                [ 1 0 0 1 315 70 ] 60 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Happy) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#9) () BO
+                [ 1 0 0 1 105 70 ] 40 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Sad) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#10) () BO
+                [ 1 0 0 1 205 70 ] 65 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Neutral) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Slider (Mood) (/ResetValue { % object -- component-value
+  /Value get 10 mul
+} def
+
+/CurrentValue { % -- object-value
+  Value 10 div
+} def
+
+/Check { % object -- valid?
+  pop true
+} def
+
+/Apply { % object --
+  /Value CurrentValue put
+} def
+
+% Change the smile of the preview happy face.
+/Action { % value --
+  [exch 10 div] /SetValue /Face Send
+} def
+
+% The slider's range is -10 to 10, but the happy value range
+% is -1 to 1, so we override /ConvertValue so the slider
+% value displayed to the user is in the appropriate form.
+/ConvertValue { % number -- string
+  10 div
+  dup dup cvi eq {cvi} if
+  \(%\) sprintf
+} def) BO
+                [ 1 0 0 1 105 45 ] 270 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 5 () DC
+                /HelpText
+                    (This slider adjusts the mouth of the face from a frown \(to the left\) to a smile \(to the right\).)
+                    def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue -10 def
+                /MaxValue 10 def
+                /ValueColor 0.5 0.5 0.8 rgbcolor def
+            DO /ColorSelect (EyeColor) (/ResetValue { % object -- component-value
+  /EyeColor get
+} def
+
+/CurrentValue { % -- object-value
+  Value
+} def
+
+/Check { % object -- valid?
+  pop true
+} def
+
+/Apply { % object --
+  /EyeColor CurrentValue put
+} def
+
+/Action { % value --
+  MyStack /Face FindObject /EyeColor 3 -1 roll put
+  gsave
+    NIL /Draw /Face Send
+  grestore
+} def) BO
+                [ 1 0 0 1 420 45 ] 115 30 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.5 0.62 1 rgbcolor
+                    (Eye Color:) DC
+                /HelpText (This is the color of the face's eyes.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+            DO /Happy (Face) (% This happy face takes on the Color, FillColor, EyeColor, and Value
+% of the happy face being edited. The slider changes its Value to
+% show what the smile will look like when applied. 
+
+/ResetValue { % object -- component-value
+  dup /Color get /Color exch def
+  dup /FillColor get /FillColor exch def
+  dup /EyeColor get /EyeColor exch def
+  /Value get
+} def
+
+/CurrentValue { % -- object-value
+  Value
+} def
+
+/Check { % object -- valid?
+  pop true
+} def
+
+% Don't do anything, since the slider and color selectors take 
+% care of changing the values of the happy face we're editing.
+% In other words, this happy face is just for looks.
+/Apply { % object --
+  pop
+} def) BO
+                [ 1 0 0 1 15 42 ] 75 70 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 0 rgbcolor true false 0.5 () DC
+                /HelpText (This is a preview of how the face will look when you press "Apply".) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /EyeColor 0.5 0.62 1 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Thu 16 Jan 1992 13:43) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 552 120 false Bl false Wh 1 DR [ MX 0 0 552 120 true Bl true 1 0.87
+            0.75 1 RE ] 112 224 ME ED def
+        /StackPath { 0 0 moveto 0 121 lineto 553 121 lineto 553 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 11 def
+        /ScreenY 600 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

@@ -1,0 +1,44 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityTextField.class: SimCity's text field
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityTextField.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SimCityPanel FindBaseClass [ ] classbegin
+    /FillColor 0.9e0 0.9e0 0.9e0 rgbcolor def
+    /Value () def
+    /PanelClass /SimTNTTextField def
+    /NewArgs { } def
+    /Validate {
+        /Valid? true def
+        SetFont currentfont Value Cursor Color FillColor {
+            /invalidate self send
+            /setcolors self send
+            /setcursor self send
+            /setvalue self send
+            /settextfont self send
+        } MyPanel send
+        x y Width Height Reshape
+    } def
+    /EnforceSize { /minsize MyPanel send 3 -1 roll pop 3 1 roll max exch } def
+    /InitPanel {
+        self /settarget MyPanel send
+        /TextFieldNotify /setnotifier MyPanel send
+        /insertcharacter {
+            /insertcharacter super send
+            /value self send
+            /TextFieldPreview /ExecuteNotifier self send
+        } /installmethod MyPanel send
+    } def
+    /TextFieldNotify {
+        gsave
+        MyCanvas setcanvas
+        initgraphics pop /Value 1 index def
+        [ exch ] /Action Self Send
+        grestore
+    } def
+    /TextFieldPreview { gsave MyCanvas setcanvas initgraphics pop /Value exch def grestore } def
+    /Val { /value MyPanel send } def
+    /SetValue { /Value 1 index def /setvalue MyPanel send } def
+    /Action { pop } def
+classend

@@ -1,0 +1,259 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/Button.class: buttons: push, with one or more drawings, check boxes
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/Button.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /CardObject FindBaseClass [ ] classbegin
+    /Matrix [ 1 0 0 1 100 50 ] def
+    /Width 100 def
+    /Height 25 def
+    /Visible? true def
+    (Rounding of push buttons.) /Round 10 doc inst pers def
+    (Size of the checkbox button.) /ButtonWidth 14 doc inst pers def
+    (State of the button.) /Value 0 doc def
+    /Label (Button) def
+    (The type of button: /Push, /Drawing,
+/Check, or /Transparent.)
+    /ButtonType /Push doc inst pers def
+    (The drawing shown by the button when
+it is a drawing button.)
+    /DrawingData null doc inst pers def
+    /Alternating? false pers def
+    (True if the button's value has been changed.) /Changed? false doc def
+    /ClassDocumentation (This is the button class, implementing
+push buttons, buttons with single and
+multiple drawings, check boxes, and
+transparent buttons.) def
+    /ClassHelpText {
+        ButtonType /Drawing eq {
+            Alternating? {
+                (This is an alternating drawing button. Use the left mouse button to flip between states.)
+            } { (This is a drawing button. Use the left mouse button.) } ifelse
+        } {
+            ButtonType /Check eq {
+                (This is a check box. Use the left mouse button to turn it on or off.)
+            } {
+                ButtonType /Transparent eq {
+                    (This is a transparent button. Use the left mouse button.)
+                } { (This is a button. Press it with the left mouse button.) } ifelse
+            } ifelse
+        } ifelse
+    } def
+    (--
+Set the path to the shape of the button.)
+    /Path {
+        InitMatrix newpath
+        ButtonType /Push eq {
+            Round Height Width min 2 div min 0 1 Width 1 sub Height 1 sub rrectpath
+        } { 0 1 Width 1 sub Height 1 sub rectpath } ifelse
+    } doc def
+    (value --
+Draw the hilite of the button. This applies
+only to check boxes.)
+    /DrawHilite {
+        NeedsDraw? {
+            0 ne newpath
+            2 Height ButtonWidth sub 2 div 2 copy ButtonWidth dup rectpath gsave
+            FillColor SetColor fill
+            grestore
+            Color SetColor stroke
+            3 -1 roll {
+                2 1 index ButtonWidth add moveto
+                ButtonWidth dup neg rlineto
+                stroke
+                moveto
+                ButtonWidth dup rlineto
+                stroke
+            } { pop pop } ifelse
+        } { pop } ifelse
+    } doc def
+    (boolean --
+Draws a push button. It the boolean argument is 
+false the button is drawn inverted.)
+    /DrawPushButton {
+        gsave
+        dup { FillColor } { Color } ifelse
+        SetColor Path gsave
+        fill
+        grestore
+        { Color } { FillColor } ifelse
+        SetColor gsave
+        stroke
+        grestore
+        Clip SetFont Width 2 div Height 2 div FontSize 2 div sub currentfont fontdescent add moveto
+        Label cshow grestore
+    } doc def
+    (--
+Draw the button.)
+    /Draw {
+        NeedsDraw? {
+            gsave
+            ButtonType /Push eq { true DrawPushButton } {
+                ButtonType /Check eq {
+                    Path Clip SetFont Value DrawHilite ButtonWidth 7 add Height ButtonWidth sub 2
+                        div moveto
+                    Label show
+                } {
+                    ButtonType /Drawing eq {
+                        DrawingData null ne {
+                            Path Clip 0 2 translate
+                            Alternating? {
+                                clippath
+                                FillColor SetColor fill
+                                DrawingData /Members get DrawingData /Members [ 3 index dup length 1
+                                    sub Value min get ] put
+                                DrawingData DrawDrawing DrawingData /Members 3 -1 roll put
+                            } { DrawingData DrawDrawing } ifelse
+                        } if
+                    } { } ifelse
+                } ifelse
+            } ifelse
+            grestore
+        } if
+    } doc def
+    (proc -- bool
+Track the mouse after pressing over a button.
+Executes proc when the mouse enters or leaves
+the current path \(the shape of the button\),
+with a boolean on the stack, true if inside.
+Returns true if the button released inside,
+or false if outside.)
+    /TrackMouse {
+        4 dict begin
+            gsave
+            true 1 index cvx exec
+            grestore
+            /TP exch def
+            /IP true def
+            currentcursorlocation {
+                gsave
+                pointinpath IP ne { /IP IP not store gsave IP /TP load cvx exec grestore } if
+                grestore
+            } GetAnimated waitprocess pop IP end
+    } doc def
+    (--
+Called when the user clicks the left mouse
+button in this button. An 'Action' message
+is send to the button if the mouse button
+is released inside the button path.)
+    /OnMouse {
+        SetCanvas ButtonType /Push eq {
+            Path { not DrawPushButton } TrackMouse {
+                true DrawPushButton gsave
+                newpath
+                [ 0 ] /Action Self Send
+                grestore
+            } if
+        } {
+            ButtonType /Check eq {
+                newpath
+                Path { { Value 1 min 1 add 2 mod } { Value } ifelse DrawHilite } TrackMouse dup {
+                    Value 1 min 1 add 2 mod
+                } { Value } ifelse
+                /Value 1 index store
+                DrawHilite {
+                    /Changed? true promote gsave
+                    newpath
+                    [ Value ] /Action Self Send
+                    grestore
+                } if
+            } {
+                ButtonType /Drawing eq {
+                    DrawingData null ne {
+                        Path { } TrackMouse {
+                            Alternating? {
+                                Value 1 add DrawingData /Members get length mod dup Value ne {
+                                    /Value exch store
+                                    Draw
+                                } { pop } ifelse
+                                /Changed? true promote
+                            } if
+                            gsave
+                            newpath
+                            [ Value ] /Action Self Send
+                            grestore
+                        } if
+                    } { gsave newpath [ Value ] /Action Self Send grestore } ifelse
+                } {
+                    ButtonType /Transparent eq {
+                        Path { } TrackMouse { gsave newpath [ 0 ] /Action Self Send grestore } if
+                    } { } ifelse
+                } ifelse
+            } ifelse
+        } ifelse
+    } doc def
+    (--
+Press the button and execute the action.)
+    /Press {
+        ButtonType /Push eq {
+            NeedsDraw? { false DrawPushButton } if
+            [ 0 ] /Action Self Send
+            NeedsDraw? { true DrawPushButton } if
+        } {
+            Value 1 add ButtonType /Check eq { 2 mod } if
+            SetValue /Changed? true promote [ Value ] /Action Self Send
+        } ifelse
+    } doc def
+    (nr/boolean --
+Change the value of the button. This does
+not apply to push-buttons. A boolean value
+is translated into 0 or 1.)
+    /SetValue {
+        gsave
+        /Changed? unpromote dup type /booleantype eq { { 1 } { 0 } ifelse } if
+        dup Value eq { pop } {
+            ButtonType dup /Push eq { pop pop } {
+                dup /Check eq { pop /Value 1 index store DrawHilite } {
+                    /Drawing eq { /Value exch store Draw } { pop } ifelse
+                } ifelse
+            } ifelse
+        } ifelse
+        grestore
+    } doc def
+    (-- width height
+Returns the buttons preferred size.
+See also: BestSize.)
+    /GetBestSize {
+        gsave
+        SetFont ButtonType /Drawing eq {
+            DrawingData null ne { DrawingData begin w h end } { Width Height } ifelse
+            4 4 xyadd
+        } {
+            ButtonType /Push eq {
+                Label stringwidth pop 20 add 5 div cvi 5 mul FontSize 10 add 5 div cvi 5 mul
+            } {
+                ButtonType /Check eq {
+                    Label stringwidth pop 10 add ButtonSize add 5 div cvi 5 mul FontSize 10 add 5
+                        div cvi 5 mul
+                } { Width Height } ifelse
+            } ifelse
+        } ifelse
+        grestore
+    } doc def
+    (--
+Change the size of the button to fit the
+drawing. This only applies to drawing-type
+buttons. See also: GetBestSize.)
+    /BestSize { GetBestSize Size } doc def
+    (drawing --
+Set the drawing of the Button. It also
+changes the ButtonType to Drawing.)
+    /SetDrawing { CopyDrawing /ButtonType /Drawing store /DrawingData exch store Damage } doc def
+classend

@@ -1,0 +1,242 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (PostScriptError) BO
+DS (?) (Thu 20 Sep 1990 12:18) 32 466 false true false false true 400 300 
+(arthur) null 5 19 BD
+MX 0 0 708 308.4 false BL false WH 1 DR [
+MX 0 0 708 308 true BL true 1.0001 0.6924 0.5574 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 224 true BL true WH 1 0 LI
+MX 60 308 648 0 true BL true WH 1 0 LI
+MX 708 308 0 -308 true BL true WH 1 0 LI
+MX 708 0 -648 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 83.53 270.6 271.8676 36.8 true 1 0.89 0.76 1 false WH 1 /Times-Italic /Left [
+(P o s t S c r i p t  E r r o r) ] TE
+MX 85.53 271.6 271.8676 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (P o s t S c r i p t  E r r o r) ] TE
+MX 151 264 532 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ /EditText (ErrorField) BO
+380 270 300 30 /Times-Italic 18 BL 1 0.68 0.45 0.75 true false [ 
+(GoPreviousCard) ] () /Center false 0 0 0 0 0 1 [ [ 0 14 0 ] ] false false false
+false false 0.596 0.596 0.596 0.75 BL 1 0.68 0.45 1 0 -4 0 10 LD
+DO
+$
+/EditText (WhereField) BO
+160 225 245 30 /Times-Italic 18 BL 1 0.68 0.45 0.75 true false [ (array[0]) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 8 0 ] ] false false false false false 0.596 0.596
+0.596 0.75 BL 1 0.68 0.45 1 0 -4 0 10 LD
+DO
+$
+/EditText (EditText) BO
+80 230 70 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Where:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 LD
+DO
+$
+/Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null LD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+] LD
+DO
+$
+[ /EditText (#3) BO
+75 200 70 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Sender:) ] 
+() /Right false 0 0 0 0 0 1 [ [ 0 7 0 ] ] false false false false true 0.596
+0.596 0.596 0.75 BL WH 0 -4 0 10 LD
+DO
+$
+/EditText (#4) BO
+60 170 85 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Receiver:) ]
+() /Right false 0 0 0 0 0 1 [ [ 0 9 0 ] ] false false false false true 0.596
+0.596 0.596 0.75 BL WH 0 -4 0 10 LD
+DO
+$
+/EditText (#5) BO
+60 140 85 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Message:) ]
+() /Right false 0 0 0 0 0 1 [ [ 0 8 0 ] ] false false false false true 0.596
+0.596 0.596 0.75 BL WH 0 -4 0 10 LD
+DO
+$
+/EditText (ReceiverField) BO
+160 165 305 30 /Times-Italic 18 BL 1 0.68 0.45 0.75 true false [ 
+(Untitled-#1:Button\(PreviousButton\)) ] () /Left false 0 0 0 0 0 1 [ [ 0 34 0 ]
+] false false false false false 0.596 0.596 0.596 0.75 BL 1 0.68 0.45 1 0 -4 0
+10 LD
+DO
+$
+/EditText (SenderField) BO
+160 195 305 30 /Times-Italic 18 BL 1 0.68 0.45 0.75 true false [ 
+(Untitled-#1:Button\(PreviousButton\)) ] () /Left false 0 0 0 0 0 1 [ [ 0 34 0 ]
+] false false false false false 0.596 0.596 0.596 0.75 BL 1 0.68 0.45 1 0 -4 0
+10 LD
+DO
+$
+/EditText (MessageField) BO
+160 135 305 30 /Times-Italic 18 BL 1 0.68 0.45 0.75 true false [ (Action\(0\)) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 9 0 ] ] false false false false false 0.596
+0.596 0.596 0.75 BL 1 0.68 0.45 1 0 -4 0 10 LD
+DO
+$
+/EditText (#13) BO
+400 230 70 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Stack:) ] 
+() /Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596
+0.596 0.596 0.75 BL WH 0 -4 0 10 LD
+DO
+$
+/Button (ReportField) BO
+475 20 130 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 1 (Report\
+ Errors) 10 14 /Check null LD
+DO
+/Action { 
+    1 eq /ReportErrors? exch store 
+} def
+
+/OnOpen { 
+    [ReportErrors?] /SetValue Self Send 
+} def
+$
+/EditText (StackField) BO
+475 50 210 200 /Courier 14 BL 0.88 0.88 0.88 1 true false [ (0) ] () /Left true 0
+0 0 0 0 12 [ [ 0 1 0 ] ] true false false true false 0.596 0.596 0.596 0.75 BL
+0.88 0.88 0.88 1 0 -11 0 10 LD
+DO
+$
+/Button (#39) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Trace) 0 14 /Push null 
+LD
+DO
+/Action {
+    NIL /GoNextCard ParentSend
+} def
+$
+] LD
+DO
+$
+/Card (#16) BO
+19 #g [ /Button (#17) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Context) 0 14 /Push null
+LD
+DO
+/Action {
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (ExecField) BO
+160 25 525 195 /Courier 12 BL 0.88 0.88 0.88 1 true false [ (Sorry... no stack\
+ trace!) (This would otherwise crash xnews...) ] () /Left true 0 0 0 0 0 13 [ [
+0 24 0 ] [ 0 35 1 ] ] true false false true false 0.596 0.596 0.596 0.75 BL
+0.88 0.88 0.88 1 0 -11 0 10 LD
+DO
+$
+/EditText (#19) BO
+80 200 70 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Trace:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 LD
+DO
+$
+] LD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 309 lineto 60 309 lineto 709 309 lineto 709 309 lineto
+709 0 lineto 709 0 lineto 60 0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0
+24 lineto closepath }
+LD
+DO
+/ExecStackStr { % exec-array index -- str
+        % take some of the beginning if it is too long...
+        dup 7 gt {
+                exch 1 index 7 sub 1000 GetInterval exch pop 7
+                ({..)
+        } { ({) } ifelse
+        % take some of the end if it is too long...
+        % exec-array index begin-str
+        2 index length 12 gt {
+                3 -1 roll 0 12 getinterval 3 1 roll
+                ( ..})
+        } {( })} ifelse
+        % exec-array index begin-str end-str
+        4 1 roll
+        3 -1 roll {
+                % end-str index str object
+                dup isarray? {
+                        xcheck {({..})} {([..])} ifelse
+                } {
+                        Any2Str
+                } ifelse
+                exch ( ) append
+                % end-str index object-str str
+                3 -1 roll 1 sub dup 0 eq {    
+                        3 1 roll (\1\2) append
+                        exch append (\1\1) append                                                 ColorDisplay? not {(*) append}
+
+
+ if
+                } {                              
+                        3 1 roll
+                        exch append
+                } ifelse           
+        } forall        
+        % end-str index str
+        exch pop exch append
+} def                       
+                
+/ExecStackTrace {       % execstack -- text
+        {
+        dup length 0 gt {                  
+                [ exch
+                dup length 2 sub -2 0 {
+                        % stack index  
+                        2 copy get   
+                        2 index 3 -1 roll 1 add get
+                        ExecStackStr               
+                        exch
+                } for   
+                pop ]   
+        } {pop [()]} ifelse
+        } pop pop 
+        [(Sorry... no stack trace!)
+        (This would otherwise crash xnews...)]
+} def                   
+
+/Init { 
+    begin 
+        [/Error load] /SetValue /ErrorField Send
+        [/Where load 32 string cvs] /SetValue /WhereField Send
+        [Sender Object2Str]  /SetValue /SenderField Send
+        [Receiver Object2Str] /SetValue /ReceiverField Send
+        [SendMeth SendArgs Message2Str] /SetValue /MessageField Send
+        [[OperandStack length 1 sub -1 0 { 
+            OperandStack exch get Any2Str 
+        } for ]] /SetValue /StackField Send
+        ExecutionStack length 0 gt {
+            [ExecutionStack ExecStackTrace]
+        } {[()]} ifelse
+        /SetValue /ExecField Send
+    end 
+    MyStack ShowTempStack 
+} def
+
+/OnOpen {
+    SysBeep
+} def
+$
+HNEnd

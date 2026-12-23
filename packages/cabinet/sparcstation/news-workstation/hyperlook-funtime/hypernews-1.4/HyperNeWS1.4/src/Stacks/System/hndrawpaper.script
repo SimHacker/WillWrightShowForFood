@@ -1,0 +1,1345 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% "@(#)hndrawpaper.script 3.5 7/24/90 Arthur van Hoff (Turing Institute)";
+% This file contains the code for general operations. And user
+% interaction.
+
+
+%----------------------------------
+% Variables & Constants
+
+/DrawUpdated?	false def
+/DrawFileName	() def
+
+/PaperColor		[.95 .95 .95 1] def
+/PaperBorderColor	[.5 .5 .5 0] def
+/PaperOutsideColor	[.8 .8 .8 .8] def
+/GridColor		[.85 .85 .85 .75] def
+
+/PaperWidth	1200 def
+/PaperHeight	1500 def
+
+/GridLines?	true def
+/MinGridLine	8 def
+/GridLine	8 def
+/Grid		8 def
+/GridMenu	null def
+/ViewMenu	null def
+/RotGrid	5 def
+
+/ScrollSpeed	0.25 def
+
+/CurrentFont		/Times-Roman def
+/CurrentFontSize	14 def
+/CurrentAdjust		/Left def
+/CurrentFill		true def
+/CurrentStroke		true def
+/CurrentLineWidth	1 def
+/CurrentArrow		0 def
+/CurrentFillColor	PalletColor CopyObject def
+/CurrentStrokeColor	PalletStrokeColor CopyObject def
+/CurrentMode		/Select def
+
+/PaperMx	[1 0 0 1 0 1] def
+
+/Objects	[] def
+/Marked		[] def
+/UndoObjects	null def
+/UndoMarked	null def
+
+/PalletProc	null def
+
+/Color?		ColorDisplay? def
+
+/DupX		0 def
+/DupY		0 def
+
+%----------------------------------
+% debugging
+
+/DP {	% x y --
+	[2 index 2 index] (pt %,%) exch sprintf DEBUG
+} def
+
+/DR {	% x y w h --
+	4 copy [ 5 1 roll] (rect %,%,%,%) exch sprintf DEBUG
+} def
+
+%----------------------------------
+% Setting the operations
+
+/UseColor {	% boolean --
+	ColorDisplay? and dup Color? ne {
+		/Color? exch store
+		1 Color? /markitem /unmarkitem ifelse ViewMenu send
+		UpdateAll
+	} if
+} def
+
+/FlipColor {	% --
+	Color? not UseColor
+} def
+
+%----------------------------------
+% Matrix operations
+
+/InitPaper {	% --
+	% Set the CTM to the paper matrix.
+	initmatrix PaperMx concat
+} def
+
+/ResetPaper {		% --
+	% initialize the PaperMx and grid
+	/PaperMx [1 0 0 1 0 1] store
+	CenterOfPaper ScreenDims 2 div exch 2 div exch SubPoints SetBottomLeft
+	SetGridLines
+} def
+
+/SnapToGrid {	% x y -- x' y'
+	% round a point to paper coordinates
+	transform matrix defaultmatrix itransform PaperMx itransform
+	Grid div round Grid mul exch
+	Grid div round Grid mul exch
+	PaperMx transform matrix defaultmatrix transform itransform
+} def
+
+/Normalize {	% mx -- 
+	% round the values in the matrix slightly
+	dup 4 2 copy get 100 mul round 100 div put
+	dup 5 2 copy get 100 mul round 100 div put
+	dup 1 get 0 eq 1 index 2 get 0 eq and {
+		dup 0 2 copy get 100 mul round 100 div put
+		dup 3 2 copy get 100 mul round 100 div put
+	} if pop
+} def
+
+%----------------------------------
+% Drawing the background
+
+/DrawGrid {	% --
+	% draw the grid (if needed)
+	GridLines? {
+		gsave
+		GridColor SetColor 
+		0 0 PaperWidth PaperHeight rectpath clip
+		clippath PathBBox 3 -1 roll
+		GridLine Idiv GridLine mul exch
+		GridLine Idiv 1 add GridLine mul 
+		GridLine exch {0 exch moveto PaperWidth 0 rlineto} for
+		stroke
+		GridLine Idiv GridLine mul exch
+		GridLine Idiv GridLine mul exch
+		GridLine exch {0 moveto 0 PaperHeight rlineto} for
+		stroke
+		grestore
+	} if
+} def
+
+/DrawPaper {	% --
+	% draw the paper and grid
+	gsave 
+		InitPaper clippath 
+		PaperOutsideColor SetColor
+		BottomLeftScreen ScreenDims AddPoints
+		2 copy PaperWidth -10 Points2Rect rectpath fill
+		-10 PaperHeight Points2Rect rectpath fill
+		0 0 PaperWidth PaperHeight rectpath 
+		gsave PaperColor SetColor fill grestore
+		DrawGrid 
+		PaperBorderColor SetColor stroke
+	grestore
+} def
+
+%----------------------------------
+% Drawing marker points
+
+/MarkPointPath {	% px py --
+	% set the current path to the path of marker(px,py)
+	matrix currentmatrix 3 1 roll
+	PaperMx transform initmatrix
+	3 sub exch 2 sub exch 5 5 rectpath fill
+	setmatrix
+} def
+
+/DrawMarkPoints {	% obj --
+	% draw all the marker points of an object
+	gsave 0 setgray 5 setrasteropcode newpath
+	/MarkerPoints EditSend {aload pop MarkPointPath} forall fill
+	grestore
+} def
+
+/DrawAllMarkers {		% --
+	% draw all the marker points
+	Marked {DrawMarkPoints} forall
+} def
+
+%----------------------------------
+% Updating
+
+/Connect false def
+
+/DrawObjects {	% --
+	% draw all the objects
+	Objects {newpath /Draw DrawSend} forall
+} def
+
+/Update {	% --
+	% update everything inside the clip
+	gsave SetCanvas InitPaper
+	DrawPaper DrawObjects DrawAllMarkers
+	grestore
+} def
+
+/UpdateAll {	% --
+	% update everything
+	gsave SetCanvas InitPaper initclip Update grestore
+} def
+
+%----------------------------------
+% Updating marked objects
+
+/MarkedRect0 {	% list -- rect
+	% Get the rectangle which encloses all marked objects
+	% Make sure that the lines fit inside it
+	gsave newpath {/BoundPath EditSend} forall
+	PathBBox Points2Rect grestore
+} def
+
+/MarkedRect {	% -- rect
+	% Get the rectangle which encloses all marked objects and markers
+	Marked MarkedRect0 
+	-5 -5 PaperMx idtransform pop -5 min 5 1 roll insetrect
+} def
+
+/UpdateAllMarked {	% --
+	% redraw all the marked objects
+	gsave SetCanvas InitPaper 
+	MarkedRect rectpath clip Update grestore
+} def
+
+/UpdateAllMarkedRect {	% rect --
+	% redraw all marked objects and all objects in rect
+	gsave SetCanvas InitPaper 
+	rectpath MarkedRect rectpath clip Update grestore
+} def
+
+%----------------------------------
+% Handle selections
+
+/DoSelect {		% list xor --
+	% Select the objects in list 
+	{
+		[exch Marked {
+			2 copy exch Member {DrawMarkPoints} {exch} ifelse
+		} forall {
+			dup Marked Member not {dup DrawMarkPoints} {pop} ifelse
+		} forall] 
+	} {
+		Marked {
+			2 copy exch Member not {DrawMarkPoints} {pop} ifelse
+		} forall dup {
+			dup Marked Member not {DrawMarkPoints} {pop} ifelse
+		} forall
+	} ifelse
+	/Marked exch store
+	/DupX 0 store /DupY 0 store
+} def
+
+/SelectFromRect {	% rect --
+	% Select all objects in the rectangle
+	[5 1 roll Objects {
+		newpath dup /Path DrawSend closepath PathBBox Points2Rect
+		8 index 8 index 8 index 8 index RectInRect {
+			5 1 roll
+		} {pop} ifelse
+	} forall pop pop pop pop] Shift? DoSelect
+} def
+
+/SelectFromPoint {	% px py --
+	% Select all objects at px py
+	Objects FindPointObjects dup length 0 gt {
+		0 1 index {Marked Member {exit} if 1 add} forall
+		1 sub dup 0 lt {pop dup length 1 sub} if
+		get [exch]
+	} if 
+	Shift? DoSelect
+} def
+
+/SelectAllObjects {	% --
+	% Select all objects
+	gsave SetCanvas InitPaper Objects false DoSelect grestore
+} def
+
+%----------------------------------
+% Handle undo
+
+/SaveUndo {	% --
+	% Save Objects/Marked
+	/DrawUpdated? true store
+	[Objects {CopyDrawing} forall] 
+	/UndoObjects exch store
+	[Marked {0 Objects {2 index eq {exit} if 1 add} forall exch pop} forall]
+	/UndoMarked exch store
+} def
+
+/NoUndo {
+	% No undo possible
+	/UndoObjects null store
+} def
+
+%----------------------------------
+% Animation
+
+/ShowAtCursor {	% string --
+	% Show string at the current cursorlocation in a readable font
+	gsave initmatrix currentcursorlocation moveto 5 15 rmoveto
+	/Courier findfont 14 scalefont setfont show grestore
+} def
+
+/AnimateProc 	nullproc def
+/AnimateSnap 	nullproc def
+/AnimateX	0 def
+/AnimateY	0 def
+/AnX		0 def
+/AnY		0 def
+
+/Animate {	% x y proc snap -- x y
+	% Animate is an extension of GetAnimated
+	InteractionLock {
+		/AnimateSnap exch cvx store
+		/AnimateProc exch cvx store
+		/AnimateY exch store
+		/AnimateX exch store
+		/AnX	-10000 store
+		/Any	-10000 store
+		gsave newpath matrix currentmatrix 
+		currentcanvas createoverlay setcanvas setmatrix
+		currentcursorlocation {
+			AnimateSnap 2 copy AnY ne exch AnX ne or {
+				/AnX 2 index store
+				/AnY 1 index store
+				gsave AnimateProc grestore
+			} {pop pop} ifelse
+		} GetAnimated waitprocess pop erasepage
+		AnX AnY grestore
+	} monitor
+} def
+
+%----------------------------------
+% Order
+
+/ToFront {
+	Objects length Marked length ne {
+		gsave SetCanvas InitPaper SaveUndo
+		[Objects {dup Marked Member {pop} if} forall]
+		[Objects {dup Marked Member not {pop} if} forall] append
+		/Objects exch store
+		UpdateAllMarked
+		grestore
+	} if
+} def
+
+/ToBack {
+	Objects length Marked length ne {
+		gsave SetCanvas InitPaper SaveUndo
+		[Objects {dup Marked Member {pop} if} forall]
+		Marked dup length array copy exch append
+		/Objects exch store
+		UpdateAllMarked
+		grestore
+	} if
+} def
+
+%----------------------------------
+% Points
+
+/CenterOfPaper {	% -- px py
+	PaperWidth 2 div PaperHeight 2 div
+} def
+
+/CenterOfScreen {	% -- px py
+	BottomLeftScreen ScreenDims 2 div exch 2 div exch AddPoints
+} def
+
+/ScreenDims {		% -- pw ph
+	Width Height PaperMx idtransform
+} def
+
+/BottomLeftScreen {	% -- px py
+	PaperMx dup 4 get neg exch 5 get neg PaperMx idtransform 
+} def
+
+/VisualCenter {		% -- px py
+	% The point that the user sees as the center of the drawing
+	Marked length 0 gt {
+		MarkedRect 2 div exch 2 div exch AddPoints
+	} {
+		Objects length 0 gt {
+			gsave newpath
+			Objects {/Path DrawSend} forall PathBBox grestore
+			Points2Rect 2 div exch 2 div exch AddPoints
+		} {CenterOfScreen} ifelse
+	} ifelse
+	PaperWidth 10 add PaperHeight 10 add
+	ScreenDims 2 div exch 2 div exch SubPoints
+	3 -1 roll min 3 1 roll min exch
+} def
+
+%----------------------------------
+% Translation and scrolling
+
+/SetBottomLeft {	% px py --
+	% Set the bottom left corner of the screen (no update)
+	% Make sure some of the paper is visible.
+	PaperWidth 10 add PaperHeight 10 add ScreenDims SubPoints
+	3 -1 roll min 3 1 roll min exch round exch round exch
+	PaperMx dtransform 
+	PaperMx 5 3 -1 roll neg 1 min put
+	PaperMx 4 3 -1 roll neg 0 min put
+} def
+
+/SetCenter {	% px py --
+	% Set the new center of the screen (no update)
+	ScreenDims exch 2 div exch 2 div SubPoints SetBottomLeft
+} def
+
+/SetScale {	% h v --
+	% change the scale of the paper
+	gsave SetCanvas InitPaper 
+	Objects length 0 eq {VisualCenter 4 2 roll} if
+	PaperMx 3 3 -1 roll put PaperMx 0 3 -1 roll put
+	SetGridLines
+	Objects length 0 gt {VisualCenter} if SetCenter UpdateAll
+	grestore
+} def
+
+/ZoomIn {	% --
+	% Enlarge the view
+	PaperMx 0 get 2 mul dup 8 gt {pop} {dup SetScale} ifelse
+} def
+
+/ZoomOut {	% --
+	% Reduce the view
+	PaperMx 0 get 2 div dup .125 lt {pop} {dup SetScale} ifelse
+} def
+
+/Scroll {	% dx dy --
+	% Scroll the bottom left corner of thepaper dx dy (and update)
+	gsave SetCanvas InitPaper
+	BottomLeftScreen 2 copy 6 -2 roll AddPoints SetBottomLeft
+	BottomLeftScreen SubPoints
+	1 index 0 ne 1 index 0 ne or {
+		2 copy exch neg exch neg
+		clippath PathBBox Points2Rect 6 -2 roll OffsetRect rectpath
+		copyarea
+	} {pop pop} ifelse
+	grestore
+} def
+
+/ScrollUp {	% --
+	ScreenDims exch pop ScrollSpeed mul 0 exch Scroll
+} def
+
+/ScrollDown {	% --
+	ScreenDims exch pop ScrollSpeed mul neg 0 exch Scroll
+} def
+
+/ScrollLeft {	% --
+	ScreenDims pop ScrollSpeed mul neg 0 Scroll
+} def
+
+/ScrollRight {	% --
+	ScreenDims pop ScrollSpeed mul 0 Scroll
+} def
+
+%----------------------------------
+% Changing the grid
+
+/SetGridLines {	% --
+	% select an appropriate gridline distance
+	Grid {
+		dup dup PaperMx dtransform pop MinGridLine ge {
+			/GridLine exch store exit
+		} if 2 mul
+	} loop
+} def
+
+/SetGrid {	% grid --
+	% change the grid
+	gsave SetCanvas InitPaper
+	Grid {1 {3} 2 {4} 4 {5} 8 {6} 16 {7} 32 {8}} case 
+	/unmarkitem GridMenu send
+	1 max dup Grid ne {
+		/Grid exch store
+		SetGridLines
+		GridLines? {UpdateAll} if
+	} {pop} ifelse
+	Grid {1 {3} 2 {4} 4 {5} 8 {6} 16 {7} 32 {8}} case 
+	/markitem GridMenu send
+	grestore
+} def
+
+/FlipGridLines {	% --
+	% flip the grid lines on or off
+	gsave SetCanvas InitPaper
+	/GridLines? GridLines? not store UpdateAll
+	1 GridLines? /markitem /unmarkitem ifelse GridMenu send
+	grestore
+} def
+
+%----------------------------------
+% Finding objects
+
+/SmallDist? {		% w h -- bool
+	% return true if (w*w)+(h*h) is small in real coordinates
+	dtransform dup mul exch dup mul add 16 le
+} def
+
+/FindPointObjects {	% px py -- list
+	% return the list of objects at point px py
+	gsave
+	[4 1 roll {
+		newpath 3 copy /WidePath EditSend 
+		pointinpath {3 1 roll} {pop} ifelse
+	} forall pop pop]
+	grestore
+} def
+
+/InMarkerPoint0? {	% px py obj -- nr? bool
+	% check if px py is a marker point for obj
+	false 4 1 roll 0 exch /MarkerPoints EditSend {
+		aload pop 4 index 4 index SubPoints SmallDist? {
+			4 -1 roll pop true 4 1 roll exit
+		} if 1 add
+	} forall 3 index {4 1 roll} {pop} ifelse pop pop
+} def
+
+/InMarkerPoint? {	% px py -- obj? nr? bool
+	% find the marker point at position px py
+	false 3 1 roll Marked {
+		3 copy InMarkerPoint0? {
+			% bool px py obj nr
+			5 2 roll 3 -1 roll pop true 3 1 roll exit
+		} if pop
+	} forall pop pop
+} def
+
+/InMarked? {		% px py -- bool
+	% true if the first object at px py is marked
+	Objects FindPointObjects false exch {Marked Member {pop true exit} if} forall
+} def
+
+%----------------------------------
+% Editing marked objects
+
+/EditMarker {		% obj nr --
+	% edit marker nr of obj
+	SaveUndo Cursor /xhair ChangeCursor 3 1 roll
+	Marked length 1 eq {
+		MarkedRect 6 -2 roll
+		1 index DrawMarkPoints
+		1 index /MarkerEdit EditSend {
+			pop UpdateAllMarkedRect
+		} {DrawMarkPoints pop pop pop pop} ifelse
+	} {pop pop} ifelse
+	ChangeCursor
+} def
+
+/DragMarked {	% px py --
+	% drag the marked objects (starting from px py)
+	Marked length 0 gt {
+		DrawAllMarkers {
+			erasepage
+			translate Marked {/Path DrawSend stroke} forall
+		} {AnimateX AnimateY SubPoints SnapToGrid} Animate 
+		2 copy 0 ne exch 0 ne or {
+			/DupX 2 index DupX add store
+			/DupY 1 index DupY add store
+			SaveUndo MarkedRect 6 -2 roll
+			Marked {3 copy /Translate EditSend pop} forall 
+			pop pop UpdateAllMarkedRect
+		} {pop pop DrawAllMarkers} ifelse
+	} {pop pop} ifelse
+} def
+
+/Ang	0 def
+
+/Atan {	% dx dy -- ang
+	% fail safe atan
+	2 copy 0 eq exch 0 eq and {pop pop 0} {atan} ifelse
+} def
+
+/PtToAng {	% x y -- ang
+	% convert a delta vector into an angle
+	AnimateX AnimateY SubPoints 2 copy SmallDist? {pop pop 0} {
+		Atan 450 exch sub RotGrid div round RotGrid mul 360 Mod
+	} ifelse
+} def
+
+/RotateMarked {	% obj nr --
+	% Rotate the marked objects around marker nr of obj
+	Cursor /xhair ChangeCursor 3 1 roll
+	exch /MarkerPoints EditSend exch get aload pop
+	/Ang -10000 store DrawAllMarkers
+	{
+		PtToAng dup Ang ne {
+			erasepage /Ang 1 index store
+			dup dup 180 gt {360 sub} if 
+			10 string cvs ShowAtCursor
+			matrix rotate dup 4 AnimateX put dup 5 AnimateY put
+			gsave 
+				dup concat 0 0 moveto 1000 0 rlineto stroke
+				AnimateX neg AnimateY neg 3 -1 roll transform
+			grestore
+			translate Ang rotate
+			Marked {/Path DrawSend } forall stroke
+		} {pop} ifelse
+	} {} Animate PtToAng /Ang 1 index store
+	0 ne {
+		SaveUndo MarkedRect Marked {
+			begin 
+			AnimateX AnimateY Matrix itransform 
+			Ang matrix rotate Matrix exch 1 index concatmatrix pop
+			Matrix transform AnimateX AnimateY SubPoints 
+			Matrix aload pop 8 -2 roll SubPoints Matrix astore pop
+			end 
+		} forall UpdateAllMarkedRect
+	} {DrawAllMarkers} ifelse
+	ChangeCursor
+} def
+
+%----------------------------------
+% Grouping
+
+/GroupObjects {		% --
+	% Group all marked objects. Never group a single group again.
+	% The new group will be in front of everything else and it
+	% will be marked
+	Marked length 1 ge {
+		Marked 0 get /Type get /Drawing eq Marked length 1 eq and not {
+			gsave SetCanvas InitPaper SaveUndo DrawAllMarkers
+			[Objects {dup Marked Member {pop} if} forall
+			gsave matrix currentmatrix newpath Marked {
+				begin Matrix concat 0 0 w h rectpath
+				end dup setmatrix 
+			} forall pop
+			PathBBox Points2Rect grestore
+			3 index neg 3 index neg Marked {
+				3 copy /Translate EditSend pop
+			} forall pop pop
+			/Drawing BasicObject begin
+				/Members Marked def
+				/h exch def
+				/w exch def
+				/Matrix [1 0 0 1 8 -2 roll] def
+				/Fill? false def
+			currentdict] [currentdict] end
+			/Marked exch store
+			/Objects exch store
+			UpdateAllMarked
+			grestore
+		} if
+	} if
+} def
+
+/Groupies null def
+
+/UnGroupObjects {
+	% Ungroup all marked objects. Effort is needed to maintain
+	% the correct front to back ordering
+	[Marked {dup /Type get /Drawing ne {pop} if} forall]
+	dup length 0 gt { 
+		gsave SetCanvas InitPaper SaveUndo DrawAllMarkers
+		/Groupies exch store
+		[Marked {dup Groupies Member {pop} if} forall]
+		/Marked exch store
+		[Objects {
+			dup Groupies Member {
+				dup /Members get {
+					CopyDrawing [1 index] Marked append 
+					/Marked exch store
+					1 index /Matrix get
+					1 index /Matrix get
+					exch 1 index concatmatrix Normalize exch
+				} forall pop
+			} if 
+		} forall] /Objects exch store
+		UpdateAllMarked
+		/Groupies null store
+		grestore
+	} {pop} ifelse
+} def
+
+%----------------------------------
+% Attributes
+
+/SetAtt {	% Att val --
+	% Change attribute Att to val for every marked object (and update)
+	Marked length 0 ge {
+		gsave SetCanvas InitPaper SaveUndo
+		Marked {2 index 2 index CopyObject put} forall pop pop
+		UpdateAllMarked grestore
+	} if
+} def
+
+/SetFill {	% boolean --
+	/CurrentFill 1 index store /Fill? exch SetAtt
+} def
+
+/SetStroke {	% boolean --
+	/CurrentStroke 1 index store /Stroke? exch SetAtt
+} def
+
+/SetWidth {	% nr --
+	1 max 8 min /CurrentLineWidth 1 index store /LineWidth exch SetAtt
+} def
+
+/SetFillColor {	% col --
+	/CurrentFillColor 1 index CopyObject store /FillColor exch SetAtt
+} def
+
+/SetStrokeColor {	% col --
+	/CurrentStrokeColor 1 index CopyObject store /StrokeColor exch SetAtt
+} def
+
+/SetArrow {	% nr --
+	dup /None eq {pop 0} if
+	dup /Left eq {pop 1} if
+	dup /Right eq {pop 2} if
+	dup /Double eq {pop 3} if
+	/CurrentArrow 1 index store
+	/Arrow exch SetAtt
+} def
+
+/SetTextAdjust {	% /Left|/Right|/Center --
+	/CurrentAdjust 1 index store /Align exch SetAtt
+} def
+
+/SetTextFont {	% fontname --
+	% Change the font of every marked text object (and resize)
+	/CurrentFont 1 index store
+	Marked length 0 ge {
+		gsave SetCanvas InitPaper SaveUndo MarkedRect 5 -1 roll
+		Marked {
+			dup /Type get /DrawText eq {
+				dup /FontName 3 index put
+				dup /Text get exch /SetText EditSend
+			} if
+		} forall pop
+		UpdateAllMarkedRect grestore
+	} {pop} ifelse
+} def
+
+/SetTextFontSize {	% fontsize --
+	% Change the fontsize of every marked text object (and resize)
+	/CurrentFontSize 1 index store
+	Marked length 0 ge {
+		gsave SetCanvas InitPaper SaveUndo MarkedRect 5 -1 roll
+		Marked {1 index exch /SetFontSize EditSend} forall pop
+		UpdateAllMarkedRect
+		grestore
+	} {pop} ifelse
+} def
+
+/SetText {		% text --
+	% Change the text of every marked text object (and resize)
+	Marked length 0 ge {
+		gsave SetCanvas InitPaper SaveUndo MarkedRect 5 -1 roll
+		Marked {1 index CopyObject exch /SetText EditSend} forall pop
+		UpdateAllMarkedRect
+		grestore
+	} {pop} ifelse
+} def
+
+%----------------------------------
+% Special Operations
+
+/FlipPolySpline {	% --
+	% Make every marked poly a spline and visa versa.
+	Marked length 0 gt {
+		gsave SetCanvas InitPaper SaveUndo
+		Marked {
+			dup /Type get dup /DrawPoly eq {pop /DrawSpline} {
+				dup /DrawSpline eq {pop /DrawPoly} if
+			} ifelse /Type exch put
+		} forall
+		UpdateAllMarked grestore
+	} if
+} def
+
+/Solid1	null def
+
+/FindSolidConnection {	% obj -- 'obj
+	/EndPoint EditSend 0
+	{
+		dup Solid1 length ge {pop pop pop 0 exit} if 
+		Solid1 1 index get /StartPoint EditSend 
+		4 index 4 index SubPoints 
+		dup mul exch dup mul add 16 lt {3 1 roll pop pop exit} if
+		Solid1 1 index get /EndPoint EditSend 
+		4 index 4 index SubPoints 
+		dup mul exch dup mul add 16 lt {
+			3 1 roll pop pop Solid1 1 index get /Flip EditSend exit
+		} if
+		1 add
+	} loop 
+	Solid1 1 index get exch
+	Solid1 0 2 index GetInterval
+	Solid1 3 -1 roll 1 add 1000 GetInterval append
+	/Solid1 exch store
+} def
+
+/ArrangeForSolid {	% list -- 'list
+	% Arrange the list of objects so that they form a connected path
+	/Solid1 1 index 1 1000 GetInterval store
+	[exch 0 get {
+		Solid1 length 0 eq {exit} if
+		dup FindSolidConnection
+	} loop] 
+	/Solid1 null store
+} def
+
+/SolidGroup {	% --
+	% Group all marked objects into a solid group.
+	% Never group a single group again.
+	Marked length 1 ge {
+		Marked 0 get /Type get /Drawing eq Marked length 1 eq and not {
+			gsave SetCanvas InitPaper SaveUndo DrawAllMarkers
+			[Objects {dup Marked Member {pop} if} forall
+			gsave matrix currentmatrix newpath Marked {
+				begin Matrix concat 0 0 w h rectpath
+				end dup setmatrix 
+			} forall pop
+			PathBBox Points2Rect grestore
+			3 index neg 3 index neg Marked {
+				3 copy /Translate EditSend pop
+			} forall pop pop
+			/Drawing BasicObject begin
+				/Members Marked ArrangeForSolid def
+				/h exch def
+				/w exch def
+				/Matrix [1 0 0 1 8 -2 roll] def
+				/Fill? true def
+			currentdict] [currentdict] end
+			/Marked exch store
+			/Objects exch store
+			UpdateAllMarked
+			grestore
+		} if
+	} if
+} def
+
+
+/CenterOnDrawing {
+	% Bring the current drawing to the center of the screen
+	Objects length 0 gt {
+		gsave SetCanvas InitPaper 
+		CenterOfScreen VisualCenter SetCenter 
+		CenterOfScreen 3 -1 roll ne 3 1 roll ne or {UpdateAll} if
+		grestore
+	} if
+} def
+
+%----------------------------------
+% Edit Operations
+
+/EditClear {	% --
+	% Delete all marked objects
+	Marked length 0 gt {
+		gsave SetCanvas InitPaper SaveUndo MarkedRect
+		[Objects {dup Marked Member {pop} if} forall]
+		/Objects exch store
+		/Marked [] store
+		rectpath clip Update grestore
+	} if
+} def
+
+/EditCut {	% --
+	EditCopy EditClear
+} def
+
+/EditCopy {	% --
+	% copy all marked objects to the clipboard
+	Marked length 0 gt {
+		gsave SetCanvas InitPaper
+		[Marked {CopyDrawing} forall]
+		/Drawing BasicObject begin
+		/Members exch def
+		/Fill? false def
+		matrix currentmatrix newpath Members {
+			begin Matrix concat 0 0 w h rectpath
+			end dup setmatrix
+		} forall pop PathBBox Points2Rect
+		/h exch def /w exch def neg exch neg exch
+		Members {3 copy /Translate EditSend pop} forall pop pop
+		currentdict end 
+		[exch] /PutDrawing /Clipboard Send
+		grestore
+	} if
+} def
+
+/EditPaste {	% --
+	% Get a drawing from the clipboard
+	[[/Drawing /HNObject]] /Get /Clipboard Send
+} def
+
+/ClipboardDrawingData { % drawing --
+	CopyDrawing PasteObject
+} def
+
+/ClipboardHNObjectData { % HNObject --
+	dup /DrawingData known {
+		/DrawingData get dup null ne {
+			CopyDrawing PasteObject
+		} {pop} ifelse
+	} if
+} def
+
+/PasteObject { % obj --
+	gsave SetCanvas InitPaper SaveUndo DrawAllMarkers
+	[1 index] Objects exch append /Objects exch store
+	[1 index] /Marked exch store
+	CenterOfScreen MarkedRect 4 2 roll pop pop 
+	2 div exch 2 div exch
+	SubPoints 0 max exch 0 max exch
+	SnapToGrid 3 -1 roll /Translate EditSend
+	DrawAllMarkers UnGroupObjects grestore
+} def
+
+/EditDuplicate {
+	% Duplicate and offset all marked objects
+	% Make sure that the duplicate object is at least partially on the paper
+	Marked length 0 gt {
+		DupX 0 eq DupY 0 eq and {
+			/DupX Grid 16 max store
+			/DupY Grid 16 max neg store
+		} {
+			gsave newpath Marked {/Path DrawSend} forall
+			PathBBox Points2Rect pop pop grestore
+			2 copy DupX DupY AddPoints
+			0 0 PaperWidth PaperHeight 6 -2 roll EnsurePointInRect
+			4 2 roll SubPoints /DupY exch store /DupX exch store
+		} ifelse
+		gsave SetCanvas InitPaper SaveUndo DrawAllMarkers
+		/Groupies [] store
+		[Objects {
+			dup Marked Member {
+				dup CopyDrawing 
+				DupX DupY 2 index /Translate EditSend
+				[1 index] Groupies append /Groupies exch store
+			} if
+		} forall] /Objects exch store 
+		/Marked Groupies store
+		/Groupies null store
+		UpdateAllMarked grestore
+	} if
+} def
+
+/EditUndo {	% --
+	% Set Objects/Marked to the last undo state and update
+	UndoObjects null ne {
+		gsave SetCanvas InitPaper
+		UndoMarked UndoObjects SaveUndo
+		/Marked Objects store MarkedRect 6 -2 roll
+		/Objects exch store
+		/Marked Objects store MarkedRect 5 -1 roll
+		[exch {Objects exch get} forall] /Marked exch store
+		rectpath rectpath clip Update
+		grestore
+	} if
+} def
+
+%----------------------------------
+% Creating new objects
+
+/BasicObject {	% type	-- obj
+	% create a template object of type type
+	25 dict begin
+		/Type 		exch def
+		/Matrix 	[1 0 0 1 0 0] def
+		/w		0 def
+		/h		0 def
+		/Fill?		CurrentFill def
+		/FillColor	CurrentFillColor CopyObject def
+		/Stroke?	CurrentStroke def
+		/StrokeColor	CurrentStrokeColor CopyObject def
+		/LineWidth	CurrentLineWidth def
+	currentdict end
+} def
+
+/CreateObject {	% obj --
+	% Add obj to the drawing by editing marker 1
+	gsave SetCanvas InitPaper SaveUndo DrawAllMarkers 
+	LastXY SnapToGrid 2 index /Translate EditSend
+	1 1 index /MarkerEdit EditSend {
+		gsave newpath dup /Draw DrawSend grestore
+		[1 index] /Objects exch Objects exch append store
+		[exch] /Marked exch store
+	} {pop} ifelse
+	DrawAllMarkers /Select SetMode
+	grestore
+} def
+
+%----------------------------------
+% Modes of the left mouse button
+
+/SetMode {	% mode --
+	% Change the current mode (and cursor if needed)
+	ModesDict 1 index known {
+		CurrentMode 1 index ne {
+			[CurrentMode 2 index] exch
+			/CurrentMode exch store
+			/DrawMode ParentSend
+			/DupX 0 store /DupY 0 store
+		} {pop} ifelse
+	} {pop} ifelse
+	CurrentMode /Select eq /ptr /xhair ifelse ChangeCursor
+} def
+
+%----------------------------------
+% Methos for the modes
+
+/ModesDict 20 dict begin
+
+/Select {	% --
+	% clicked in Select mode
+	LastEvent DoubleClick? Marked length 1 eq and {
+		Marked 0 get /Info EditSend
+	} {
+		LastXY RubberRect 2 copy SmallDist? {
+			pop pop SelectFromPoint
+		} {SelectFromRect} ifelse
+	} ifelse
+} def
+
+/AddRect {	% --
+	/DrawRect BasicObject CreateObject
+} def
+
+/AddRRect {	% --
+	/DrawRRect BasicObject dup /Corner 32 put CreateObject
+} def
+
+/AddLine {	% --
+	/DrawLine BasicObject dup /Arrow CurrentArrow put CreateObject
+} def
+
+/AddArc {	% --
+	/DrawArc BasicObject dup /Arrow CurrentArrow put CreateObject
+} def
+
+/AddOval {	% --
+	/DrawOval BasicObject CreateObject
+} def
+
+/AddPie {	% --
+	/DrawPie BasicObject dup /d1 45 put dup /d2 315 put CreateObject
+} def
+
+/AddPoly {	% --
+	/DrawPoly BasicObject dup /Points [[0 0]] put CreateObject
+} def
+
+/AddSpline {	% --
+	/DrawSpline BasicObject dup /Points [[0 0]] put CreateObject
+} def
+
+/AddText {	% --
+	% add a text object and get info on it
+	gsave SetCanvas InitPaper SaveUndo
+	/DrawText BasicObject
+	dup /Text	[()] put
+	dup /FontName	CurrentFont put
+	dup /Align	CurrentAdjust put
+	dup /w		6 put
+	dup /h		CurrentFontSize 4 add 1.2 mul put
+	dup /Fill?	false put
+	dup /Stroke?	true put
+	DrawAllMarkers
+	LastXY SnapToGrid 2 index /h get sub 2 index /Translate EditSend
+	gsave newpath dup /Draw DrawSend grestore
+	[1 index] /Objects exch Objects exch append store
+	[1 index] /Marked exch store
+	DrawAllMarkers
+	/Select SetMode
+	/Info EditSend
+	grestore
+} def
+
+/FreeList null def
+
+/AddFreeForm {	% --
+	gsave SetCanvas InitPaper SaveUndo
+	DrawAllMarkers
+	/FreeList nullarray def
+	LastXY 2 copy {
+		4 copy moveto lineto stroke
+		FreeList length 2 le {
+			[[3 index 3 index]] FreeList append 
+		} {
+			2 copy
+			FreeList 1 get aload pop SubPoints Atan
+			FreeList 0 get aload pop 
+			FreeList 1 get aload pop SubPoints Atan eq {
+				[2 index 2 index] FreeList exch 0 exch put
+				FreeList
+			} {[[3 index 3 index]] FreeList append} ifelse
+		} ifelse
+		/FreeList exch store
+	} {SnapToGrid} Animate pop pop pop pop 
+	/DrawPoly BasicObject begin
+	/Points FreeList store 
+	/Fill? false store
+	gsave newpath
+	Points 0 get aload pop moveto Points {aload pop lineto} forall
+	PathBBox Points2Rect
+	grestore
+	2 copy 0 ne exch 0 ne or {
+		/h exch store
+		/w exch store
+		Points {
+			aload 3 1 roll 4 index 4 index 
+			SubPoints 3 -1 roll astore pop
+		} forall
+		currentdict /Translate EditSend
+		currentdict end
+		gsave newpath dup /Draw DrawSend grestore
+		[1 index] /Objects exch Objects exch append store
+		[exch] /Marked exch store
+	} {pop pop end} ifelse
+	DrawAllMarkers
+	/FreeList null store
+	/Select SetMode
+	grestore
+} def
+
+currentdict end def
+
+/OpenPict {	% filename --
+	% read a picture from filename and add it to the drawing
+	/hourg ChangeCursor
+	gsave SetCanvas InitPaper SaveUndo
+	DrawAllMarkers
+	/DrawPict BasicObject begin
+	/PictFile 1 index def
+	/Fill? false def
+	/Stroke? false def
+	LoadImage dup ImageWidth /w exch def 
+	ImageHeight /h exch def
+	CenterOfScreen w 2 div h 2 div SubPoints 0 max exch 0 max exch
+	SnapToGrid currentdict /Translate EditSend
+	/Objects Objects [currentdict] append store
+	/Marked [currentdict] store
+	end UpdateAllMarked
+	grestore /Select SetMode
+} def
+
+/OpenEPS {	% filename --
+	% read an EPS file from filename and add it to the drawing
+	/hourg ChangeCursor
+	(r) file ReadEPSFile {
+		gsave SetCanvas InitPaper SaveUndo
+		DrawAllMarkers
+		/DrawEPS BasicObject begin
+		/Fill? false def
+		/Stroke? false def
+		/EPSData 1 index def
+		/BoundingBox get aload pop Points2Rect 4 2 roll pop pop
+		/h exch def /w exch def
+		CenterOfScreen w 2 div h 2 div SubPoints 0 max exch 0 max exch
+		SnapToGrid currentdict /Translate EditSend
+		/Objects Objects [currentdict] append store
+		/Marked [currentdict] store
+		end UpdateAllMarked
+		grestore
+	} {
+		[(Error in Encapsulated PostScript)] ShowError
+	} ifelse
+	/Select SetMode
+} def
+
+%----------------------------------
+% File handling
+
+/NewDraw {	% --
+	% initialize everyting
+	gsave SetCanvas ResetPaper InitPaper
+	/Marked [] store
+	/Objects [] store
+	NoUndo
+	UpdateAll
+	/DrawUpdated? false store
+	/DrawFileName () store
+	/Select SetMode
+	/DupX 0 def /DupY 0 def
+	grestore
+} def
+
+/OpenDraw {	% filename --
+	% load a drawing from a file
+	/hourg ChangeCursor
+	dup {run} Stopped {
+		pop [(Cannot read drawing)] ShowError
+	} {
+		gsave SetCanvas InitPaper NewDraw 
+		exch /DrawFileName exch store
+		dup /Members get /Objects exch store
+		begin CenterOfScreen w 2 div h 2 div SubPoints 
+		0 max exch 0 max exch SnapToGrid end
+		Objects {3 copy /Translate EditSend pop} forall
+		UpdateAll 
+		grestore
+	} ifelse /Select SetMode
+} def
+
+/SaveAsDraw {	% filename --
+	% save a drawing in a file
+	/hourg ChangeCursor
+	dup {(w) file} Stopped {
+		pop pop [(Error while saving drawing)] ShowError
+	} {
+		exch 
+		/DrawFileName exch store
+		gsave SetCanvas InitPaper 
+		/Drawing BasicObject begin
+		/Fill? false def
+		/Stroke? false def
+		/Members [Objects {CopyDrawing} forall] def
+		gsave matrix currentmatrix newpath Members {
+			begin Matrix concat 0 0 w h rectpath
+			end dup setmatrix
+		} forall pop PathBBox Points2Rect grestore
+		/h exch def /w exch def neg exch neg exch
+		Members {3 copy /Translate EditSend pop} forall pop pop
+		currentdict end exch WriteDraw
+		grestore
+		/DrawUpdated? false store
+	} ifelse /Select SetMode
+} def
+
+/RevertDraw {	% --
+	% revert to the previous saved version
+	DrawFileName () ne {DrawFileName OpenDraw} if
+} def
+
+%----------------------------------
+% Event handling
+
+/LastXY {	% -- x y
+	% get the position of the last click
+	LastEvent /XLocation get LastEvent /YLocation get 
+} def
+
+/OnLeft {	% --
+	% Use the proper routine from ModesDict according to CurrentMode
+	gsave SetCanvas InitPaper
+	/Shift? LastEvent /KeyState get ShiftDown? store
+	ModesDict begin CurrentMode cvx exec end
+	grestore
+} def
+
+/OnMiddle {	% --
+	% clicked in Select mode
+	gsave SetCanvas InitPaper 
+	/Shift? LastEvent /KeyState get ShiftDown? store
+	LastXY InMarkerPoint? {
+		Shift? {RotateMarked} {EditMarker} ifelse
+	} {
+		LastXY InMarked? {LastXY DragMarked} if
+	} ifelse
+	grestore
+} def
+
+/OnRight {	% --
+	/Show MyCanvas CanvasInfo /CanvasMenu get send
+} def
+
+/Draw {		% --
+	gsave MyStack /MyCanvas get setcanvas
+	InitMatrix -1 1 Width 1 add Height 1 add rectpath stroke 
+	grestore
+} def
+
+/OnUpdate {	% --
+	gsave SetCanvas InitPaper 
+	clipcanvaspath clip Update 
+	grestore
+} def
+
+/OnOpen {	% --
+	% needs to be defined here to avoid script error
+	/SetColor {	% color --
+		Color? {aload pop pop setrgbcolor} {3 get setgray} ifelse
+	} def
+	PalletProc null ne {PalletProc killprocessgroup} if
+	/PalletProc {
+		true 0 1 3 {
+			PalletColor 1 index get 
+			CurrentFillColor 3 -1 roll get eq and
+		} for not {PalletColor SetFillColor} if
+		true 0 1 3 {
+			PalletStrokeColor 1 index get 
+			CurrentStrokeColor 3 -1 roll get eq and
+		} for not {PalletStrokeColor SetStrokeColor} if
+	} ListenToPallet store
+	/OnOpen SuperDo
+	MyCanvas CanvasInfo begin
+	/GridMenu [
+		(Grid Lines)	MenuActive MenuMarked or 	{FlipGridLines}
+		MenuLine
+		(Grid 1)	MenuActive	{1 SetGrid}
+		(Grid 2)	MenuActive	{2 SetGrid}
+		(Grid 4)	MenuActive	{4 SetGrid}
+		(Grid 8)	MenuActive MenuMarked or	{8 SetGrid}
+		(Grid 16)	MenuActive	{16 SetGrid}
+		(Grid 32)	MenuActive	{32 SetGrid}
+	] /new GNMenu send store
+	/ViewMenu [
+		(Color)		MenuActive Color? {MenuMarked or} if 	{FlipColor}
+		MenuLine
+		(Center) 	(M) MenuKey 	{CenterOnDrawing}
+		MenuLine
+		(Zoom Normal)	(N) MenuKey	{1 1 SetScale}
+		(Zoom In)	(I) MenuKey	{ZoomIn}
+		(Zoom Out)	(O) MenuKey	{ZoomOut}
+		MenuLine
+		(Move Left)	/FunctionR10 MenuKey	{ScrollLeft}
+		(Move Right)	/FunctionR12 MenuKey	{ScrollRight}
+		(Move Up)	/FunctionR8 MenuKey	{ScrollUp}
+		(Move Down)	/FunctionR14 MenuKey	{ScrollDown}
+	] /new GNMenu send store
+	/CanvasMenu [
+		(Edit)	MenuActive [
+			(Select All)	(A) MenuKey	{SelectAllObjects}
+			MenuLine
+			(Undo)		(Z) MenuKey {EditUndo}
+			MenuLine
+			(Cut)		(X) MenuKey {EditCut}
+			(Copy)		(C) MenuKey {EditCopy}
+			(Paste)		(V) MenuKey {EditPaste}
+			(Clear)		MenuActive {EditClear}
+			MenuLine
+			(Duplicate)	(D) MenuKey {EditDuplicate}
+		] /new GNMenu send
+		(Arrange) MenuActive [
+			(To Front)	(F) MenuKey	{ToFront}
+			(To Back)	(B) MenuKey	{ToBack}
+			MenuLine
+			(Group)		(G) MenuKey	{GroupObjects}
+			(Ungroup)	(U) MenuKey	{UnGroupObjects}
+		] /new GNMenu send
+		(View) MenuActive ViewMenu
+		(Grid) MenuActive GridMenu
+		(Special) MenuActive [
+			(Flip Poly and Spline) MenuActive {FlipPolySpline}
+			(Create Solid Group) MenuActive {SolidGroup}
+		] /new GNMenu send
+	] /new GNMenu send def
+	end
+} def
+
+/OnAscii {	% ascii --
+	% Clear when delete or backspace is typed
+	dup 127 eq exch 8 eq or {EditClear} if
+} def
+ResetPaper
+

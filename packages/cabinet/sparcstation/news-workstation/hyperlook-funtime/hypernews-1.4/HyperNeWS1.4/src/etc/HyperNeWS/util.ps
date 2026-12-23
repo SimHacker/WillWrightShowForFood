@@ -1,0 +1,407 @@
+
+% "@(#)util.ps 3.2 5/18/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	util.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Utility routines for HyperNeWS.
+%
+
+%######################################################################
+%	Extensions and fixes of HyperNeWS
+%
+
+% define a normal PostScript routine
+/cdef {def} def
+
+% define a global variable
+/gdef {		% variable value --
+	HyperNeWS 3 1 roll put
+} cdef
+
+%######################################################################
+% 	Temporary Stopped
+
+/Stopped {stopped} cdef
+
+%######################################################################
+% 	Improved version of 'DrawObject'.
+
+/DrawDrawing {	% drawing --
+	{gsave newpath DrawObject grestore} Stopped pop
+} cdef
+
+
+%######################################################################
+% Alternative to 'paintroot'
+%
+
+systemdict /OldPaintRoot /PaintRoot load put
+systemdict /PaintRoot {	% --
+	systemdict /HyperNeWS get /HNStarting? get {OldPaintRoot} {
+		{
+			currentprocess /ProcessName (HNPaintRoot) put
+			countdictstack 1 sub {end} repeat
+			HyperNeWS begin
+			/Draw /system FindStack QuickSend
+		} fork waitprocess pop
+	} ifelse
+} put
+
+%######################################################################
+% Beep, (use the hnserver).
+%
+
+/SysBeep {	% --
+	[80] /SysBeep /system Send
+} def
+
+%######################################################################
+% Closing files...
+%
+
+/CloseFile {
+	dup type /filetype eq {closefile} {pop} ifelse
+} cdef
+
+%######################################################################
+% Accessing event variables.
+%
+
+/LastX {	% -- x
+	LastEvent /XLocation get
+} cdef
+
+/LastY {	% -- y
+	LastEvent /YLocation get
+} cdef
+
+%######################################################################
+% A quick way of saying 'nullarray'.
+%
+
+/NIL nullarray def
+
+%######################################################################
+% Acessing the system/date and time. This only works when the
+% hypernews server (hnserver) is started bu the system stack.
+
+/SystemTime {	% -- str
+	&SysDate 5 get 10 ge {
+		(%:%) &SysDate 4 2 getinterval sprintf
+	} {
+		(%:0%) &SysDate 4 2 getinterval sprintf
+	} ifelse
+} def
+
+/SystemDate {	% -- str
+	(% % % %) &SysDate 0 4 getinterval sprintf
+} def
+
+/SystemDateTime {
+	(% %) [SystemDate SystemTime] sprintf
+} def
+
+%######################################################################
+% All rotuines with 'stopped' in them have to be redefined
+
+/FileExists {	% filename -- boolean
+	{(r) file CloseFile} Stopped {pop pop false} {true} ifelse
+} cdef
+
+%######################################################################
+% 	Checks on dictionary types, and clients.
+
+/IsDrawing? {   % dict -- flag
+	dup type /dicttype eq {
+		dup /Type known {
+			/Type get /Drawing eq
+		} {pop false} ifelse
+	} {pop false} ifelse
+} cdef
+
+/IsObject? {	% any -- flag
+	dup type /dicttype eq {
+		/ObjectType known
+	} {pop false} ifelse
+} cdef
+
+/IsCardObject? {        % any -- flag
+        dup IsObject? {
+                /ObjectType get 
+                dup /Stack ne 1 index /Card ne and exch /BackGround ne and
+        } {pop false} ifelse
+} cdef
+
+/IsClient? {    % any --
+	ClientDict exch known
+} cdef
+
+%######################################################################
+% Converting things to strings.
+
+/Any2Str {      % any -- str
+        dup IsObject? {Object2Str} {
+                dup type dup /nametype eq {
+                        pop dup 100 string Cvs
+                        exch xcheck not {(/) exch append} if
+                } {     
+                dup /stringtype eq {
+                        pop litstring
+                } {     
+                /operatortype eq {
+                        100 string Cvs 1 1 index length 2 sub getinterval
+                } {     
+                        100 string Cvs
+                } ifelse} ifelse} ifelse
+        } ifelse        
+} cdef          
+
+/Client2Str {   % Object/file -- Str
+        dup IsObject? {/MyStack get /ObjectParent get} if
+        ClientDict 1 index known {
+                ClientDict 1 index get
+                (client(%,%,%))
+                [4 2 roll aload pop 3 -1 roll Status (ok) (dead) ifelse] sprintf
+        } {pop ([?])} ifelse
+} cdef
+
+/Object2Str {	% object -- string
+	dup null ne {
+		dup type /filetype eq {Client2Str} {
+			begin
+			ObjectType /Stack eq {
+				(%(%)) [ObjectType ObjectName] sprintf
+			} {
+				(%:%(%)) [
+					MyStack dup null ne {
+						/ObjectName get 
+					} {pop (null)} ifelse
+					ObjectType ObjectName
+				] sprintf
+			} ifelse
+			end
+		} ifelse
+	} {
+		pop ([?])
+	} ifelse
+} cdef
+
+/Message2Str {	% method arglist -- string
+	exch 32 string Cvs (\() append
+	1 index 0 1 index length 1 sub GetInterval 
+		{Any2Str append (,) append} forall
+	exch dup length 0 gt {
+		dup length 1 sub get Any2Str append
+	} {pop} ifelse
+	(\)) append
+} cdef
+
+%######################################################################
+% Converting Text. Text is defined as an array of strings. Each string
+% represents a line. Newline charactes are omitted.
+
+/Text2Str {	% text -- str
+	nullstring exch {append (\n) append} forall
+} cdef
+
+/Str2Text {	% str -- Text
+	[exch {(\n) search {exch pop exch} {exit} ifelse} loop]
+} cdef
+
+%######################################################################
+% 	Logging messages
+
+/UpdateMeth	10 dict begin
+		/OnOpen		0 def
+		/OnClose	0 def
+		/Draw 		0 def
+		/WidePath	0 def
+currentdict end def
+
+
+/LogString {	% string --
+	Log? {
+		LogFile exch writestring 
+		LogFile (\n) writestring
+		LogFile flushfile
+	} {pop} ifelse
+} cdef
+
+/LogContext {	% --
+	UpdateMeth SendMeth known not LogUpdates? or {
+		Target Receiver eq {
+			(from % to % --> )
+			[Sender Object2Str Receiver Object2Str]
+		} {
+			(from % via % to % --> )
+			[Sender Object2Str Target 
+			 Object2Str Receiver Object2Str]
+		} ifelse
+		sprintf
+		SendMeth SendArgs Message2Str append 
+		LogString
+	} if
+} cdef
+
+(Starting HyperNeWS) LogString
+
+%######################################################################
+% 	Prepare an object for copying to the clipboard.
+
+/DetachObject {		% obj -- 'obj
+	dup maxlength dict begin
+		/ObjectParent null def
+		/MyStack null def
+		/ObjectClass null def
+		/Self null def
+		dup /ObjectType get ClassDict exch get /Instance get {
+			pop currentdict 1 index known {pop} {
+				2 copy known {
+					2 copy get dup 
+					IsDrawing? {CopyDrawing} {
+						dup type /canvastype eq {
+							pop null
+						} {CopyCompleteObject} ifelse
+
+					} ifelse
+					def
+				} {pop} ifelse
+			} ifelse
+		} forall pop
+	currentdict end
+} cdef
+
+/DetachCard {	% card -- 'card
+	dup /Objects get exch
+	dup /Objects null put
+	dup DetachObject 
+	% objects object newobject
+	dup /Objects [5 index {DetachObject} forall] put
+	3 1 roll /Objects 3 -1 roll put
+} cdef
+
+%######################################################################
+% 	Recreate an object from a clipboard version.
+
+/AttachObj {	% parent obj -- obj
+	begin
+		/ObjectParent exch def
+		/Self currentdict def
+		/MyStack ObjectParent /MyStack get def
+		/ObjectClass ClassDict ObjectType get /Methods get def
+		currentdict GetScript ExecScript pop
+		[currentdict] /NameObject ObjectParent /MyStack get Send
+	currentdict end
+} cdef
+
+/AttachObject {		% parent obj -- 'obj
+	DetachObject AttachObj
+} cdef
+
+/AttachCard {	% parent card -- 'card
+	DetachCard exch 1 index AttachObj 
+	begin
+		/Objects [Objects {Self exch AttachObj} forall] def
+	currentdict end
+} cdef
+
+%######################################################################
+% 	Generating drawings
+
+/NewGroup {	% -- empty-group
+	20 dict begin
+		/Type		/Drawing	def
+		/w 		Width 		def
+		/h 		Height 		def
+		/Matrix		[1 0 0 1 Matrix 4 get Matrix 5 get] def
+		/Fill? 		false 		def
+		/Stroke?	false 		def
+		/FillColor	FillColor	def
+		/StrokeColor	Color 		def
+		/LineWidth	1 		def
+	currentdict end
+} cdef
+
+%######################################################################
+% 	Creating LocalDict if necessary
+
+% This procedure should be used in object scripts
+% where the object uses LocalDict.  Its purpose is to
+% ensure that a local dictionary is created if necessary.
+% This ensures compatibility with old versions of HyperNeWS,
+% where LocalDict did not exist.
+% NOTE:  LocalDict has a fixed size (in globals.ps), and
+% should only be used to save a few essential parameters.
+
+/InitLocalDict { % --
+	currentdict /LocalDict known not {
+		/LocalDict LocalDictDefaultSize dict begin
+		currendict end def
+	} if
+} cdef
+
+%######################################################################
+% 	Control stack & drawing line lengths when writing to a file
+
+/&LL	80 def		% Line length
+/&Col	1 def		% Current virtual column
+
+% Add whitespace: a space if there is room, else a newline
+/AddWS { % file objlen --
+	&Col add &LL ge {
+		10 write
+		/&Col 1 store
+	} {
+		&Col 1 gt {
+			32 write
+			/&Col &Col 1 add store
+		} {pop} ifelse
+	} ifelse
+} def
+		
+/WriteObject { % file obj --
+	dup type /stringtype eq {
+		litstring WriteString
+	} {
+		2 copy 40 string cvs length exch 1 index AddWS
+		/&Col &Col 3 -1 roll add store
+		writeobject
+	} ifelse
+} def
+
+/WriteString { % file str --
+	1 index 1 AddWS
+	{
+		dup length &Col add &LL le {exit} if
+		false &LL &Col sub -1 0 {
+			2 index 1 index get 32 eq {
+				exch pop true exit
+			} {pop} ifelse
+		} for			% file str index? bool
+		{
+			3 copy 0 exch getinterval
+			(\\\n) append writestring
+			1 index length 1 index sub getinterval
+		} {
+			1 index 10 write
+		} ifelse
+		/&Col 1 store
+	} loop
+	/&Col &Col 2 index length add store
+	writestring
+} def
+
+/WriteStringLn { % file str --
+	1 index exch WriteString
+	10 write
+	/&Col 1 store
+} def
+
+% Reset the column indicator before writing a stack or
+% drawing to a new file
+/WriteInit { % --
+	/&Col 1 store
+} def

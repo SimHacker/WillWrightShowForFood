@@ -1,0 +1,106 @@
+BeginDrawing
+MX 0 0 126 143 false BL false WH 1 DR [
+MX 17 117 86 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 86 26][0 0 86 26]{gsave
+gsave
+0 0 0 setrgbcolor
+0 0 moveto
+0 25 rlineto
+60 0 rlineto
+0 -25 rlineto
+closepath
+clip
+newpath
+(Helvetica-Bold) cvn
+findfont
+[14 0 0 14 0 0 ]
+makefont
+setfont
+0 8.4999 moveto
+(Color:) show
+grestore
+gsave
+60 0 moveto
+0 25 rlineto
+25 0 rlineto
+0 -25 rlineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+grestore
+grestore
+}
+ EPS
+MX 0 55.5 126 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 126 31][0 0 126 31]{gsave
+gsave
+0 0 0 setrgbcolor
+0 0 moveto
+0 30 rlineto
+95 0 rlineto
+0 -30 rlineto
+closepath
+clip
+newpath
+(Times-BoldItalic) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 9.9998 moveto
+(Fill Color) show
+grestore
+gsave
+95 0 moveto
+0 30 rlineto
+30 0 rlineto
+0 -30 rlineto
+closepath
+gsave
+0.8 0.8 0.8 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+grestore
+grestore
+}
+ EPS
+MX 26.5 0 81 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 81 26][0 0 81 26]{gsave
+gsave
+0 0 0 setrgbcolor
+0 0 moveto
+0 25 rlineto
+55 0 rlineto
+0 -25 rlineto
+closepath
+clip
+newpath
+(Helvetica) cvn
+findfont
+[14 0 0 14 0 0 ]
+makefont
+setfont
+0 8.4999 moveto
+(Stroke:) show
+grestore
+gsave
+55 0 moveto
+0 25 rlineto
+25 0 rlineto
+0 -25 rlineto
+closepath
+gsave
+0 0 0 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+grestore
+grestore
+}
+ EPS
+] ME
+EndDrawing

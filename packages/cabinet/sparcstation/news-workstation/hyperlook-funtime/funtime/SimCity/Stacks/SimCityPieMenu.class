@@ -1,0 +1,97 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityPieMenu.class: SimCity's pie menus as HyperLook objects
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPieMenu.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(pie.ps) IncludeScript /SimCityPanel FindBaseClass [ ] classbegin
+    /Reshape {
+        ?Validate /Height exch store
+        /Width exch store
+        Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
+        NIL /OnSize Self Send
+    } def
+    /Show { [ ] /OnOpen Self Send /Visible? true store } def
+    /Hide {
+        MyPanel null ne {
+            /unmap MyPanel send
+            DeActivate /Visible? false store
+            [ ] /OnClose Self Send
+        } if
+    } def
+    /OnOpen { ?Validate Activate /map MyPanel send } def
+    /OnClose { Visible? { /unmap MyPanel send DeActivate } if Invalidate } def
+    /Draw {
+        Iconized? { OffScreen? not { OffScreen } if } { OffScreen? { OnScreen } if } ifelse
+    } def
+    /OnStackIconify { Showing? { OffScreen } if } def
+    /OnStackDeIconify { Showing? { OnScreen } if } def
+    /OffScreen? false def
+    /OffScreen { /OffScreen? true def MyPanel /Mapped false put } def
+    /OnScreen { /OffScreen? false def MyPanel /Mapped true put } def
+    /PanelClass /SimTNTPieCanvas def
+    /NewArgs { } def
+    /Validate { /Valid? true def Cursor { /setcursor self send } MyPanel send } def
+    /LI { dup (PICT.%.img) sprintf LoadImage dup null eq { pop } { exch pop [ exch ] } ifelse } def
+    /InitPanel {
+        /Pie /framebufferof MyPanel send
+        /new ClassPreviewPieMenu send
+        dup /Spiffy? true put
+        def
+        0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors Pie send
+        self /settarget Pie send
+        [ [ (\(Zone\)) /framebufferof MyPanel send
+        /new ClassPreviewPieMenu send
+        dup /Spiffy? true put
+        0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors 3 index send
+        [ [ (Res) LI { 6 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Ind) LI {
+            8 /MenuSetWand /sendtarget 3 index send
+            pop pop
+        } ] [ (Com) LI { 7 /MenuSetWand /sendtarget 3 index send pop pop } ] ] /setitemlist 2 index send
+        /PieMotion {
+            CurrentValue exch /PieMotion super send
+            CurrentValue ne {
+                CurrentValue dup null eq { 99 } { 200 add } ifelse
+                [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
+            } if
+        } /installmethod 3 index send
+        ] [ (Road) LI { 2 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Rail) LI {
+            4 /MenuSetWand /sendtarget 3 index send
+            pop pop
+        } ] [ (Query) LI { 0 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (\(Build\)) /framebufferof MyPanel send
+        /new ClassPreviewPieMenu send
+        dup /Spiffy? true put
+        0 0 0 rgbcolor 0.75e0 0.75e0 0.75e0 rgbcolor /setcolors 3 index send
+        0 /setinitialangle 2 index send
+        [ [ (Power) LI { 12 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Airport) LI {
+            14 /MenuSetWand /sendtarget 3 index send
+            pop pop
+        } ] [ (Seaport) LI { 13 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Stadium) LI {
+            11 /MenuSetWand /sendtarget 3 index send
+            pop pop
+        } ] [ (Police) LI { 9 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Fire) LI {
+            10 /MenuSetWand /sendtarget 3 index send
+            pop pop
+        } ] ] /setitemlist 2 index send
+        /PieMotion {
+            CurrentValue exch /PieMotion super send
+            CurrentValue ne {
+                CurrentValue dup null eq { 99 } { 300 add } ifelse
+                [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
+            } if
+        } /installmethod 3 index send
+        ] [ (Park) LI { 5 /MenuSetWand /sendtarget 3 index send pop pop } ] [ (Wire) LI {
+            3 /MenuSetWand /sendtarget 3 index send
+            pop pop
+        } ] [ (Dozer) LI { 1 /MenuSetWand /sendtarget 3 index send pop pop } ] ] /setitemlist Pie send
+        /PieMotion {
+            CurrentValue exch /PieMotion super send
+            CurrentValue ne {
+                CurrentValue dup null eq { 99 } { 100 add } ifelse
+                [ exch ] /MakeSound /SimCity /Send shareddict /HyperLook get send
+            } if
+        } /installmethod Pie send
+        Pie /setpiemenu MyPanel send
+    } def
+    /MenuSetWand { [ exch ] /DoSetWandState MyStack Send } def
+classend

@@ -1,0 +1,107 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/colormenu.ps: the colour pop-up menu
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/colormenu.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /ColorMenuDict dictbegin
+    ColorDisplay? { /ROWS 4 def /COLS 16 def } { /ROWS 1 def /COLS 16 def } ifelse
+    /CV null def
+    /COL null def
+    /FIRST false def
+    /W 16 def
+    /NR ROWS COLS mul def
+    /WIDTH W COLS mul def
+    /HEIGHT W ROWS mul def
+    /CellXY { dup //COLS mod //W mul exch //COLS idiv //ROWS 1 sub exch sub //W mul } def
+    /DrawCell {
+        dup 0 eq {
+            CellXY 2 copy //W 1 sub dup rectpath clip
+            newpath
+            //W neg 0 xyadd moveto
+            //W 2 div cvi { //W dup rlineto 4 //W sub //W neg rmoveto } repeat
+            0 setgray
+            stroke
+            initclip
+        } { dup CellXY //W 1 sub dup rectpath AllColors exch 1 sub get SetColor fill } ifelse
+    } def
+    /DrawSel {
+        dup 0 ge {
+            dup CellXY 1 0 xysub //W dup rectpath SEL eq { 0 } { 1 } ifelse
+            setgray
+            stroke
+        } { pop } ifelse
+    } def
+    /ColorMenu {
+        currentcursorlocation 5 2 roll gsave
+        /COL exch store
+        /FIRST true store
+        COL null eq { 0 } { AllColors COL arrayindex not { -1 } { 1 add } ifelse } ifelse
+        /SEL exch def
+        transform initmatrix itransform currentcanvas hlframebuffer setcanvas
+        getcanvaslocation xyadd 2 -2 xyadd /CV hlframebuffer SystemCM dup null ne {
+            V2? { dup /Visual get exch } if
+        } { pop } ifelse
+        /new ClassCanvas send
+        dup /Transparent false put
+        store
+        //HEIGHT sub //WIDTH //HEIGHT 0 0 ScreenWidth ScreenHeight 8 4 roll EnsureRectInRect pop pop
+            translate
+        -2 -2 //WIDTH 3 add //HEIGHT 3 add rectpath CV reshapecanvas
+        /hand2 CV SetCursor CV /SaveBehind true put
+        CV /Mapped true put
+        CV /Colormap get dup /Installed get { pop } { installcolormap } ifelse
+        CV setcanvas
+        -2 -1 //WIDTH 2 add //HEIGHT 2 add rectpath gsave
+        1 setgray
+        fill
+        grestore
+        0 setgray
+        stroke
+        0 1 //NR 1 sub { DrawCell } for
+        SEL 0 ge { SEL dup CellXY 2 2 xyadd setcursorlocation DrawSel } {
+            /FIRST false store
+        } ifelse
+        {
+            CV /Colormap get dup /Installed get { pop } { installcolormap } ifelse
+            trackx tracky -2 -2 //WIDTH 4 add //HEIGHT 4 add pointinrect? {
+                tracky //W div cvi //ROWS 1 sub exch sub //COLS mul trackx //W div cvi add
+            } { -1 } ifelse
+            dup SEL ne FIRST not and { SEL /SEL 2 index store DrawSel DrawSel } { pop } ifelse
+            /FIRST false store
+        } track pop CV /Mapped false put
+        /CV null store
+        grestore
+        SEL 0 ge { setcursorlocation SEL 0 ne { AllColors SEL 1 sub get } { null } ifelse } {
+            pop pop COL
+        } ifelse
+    } def
+    [ /W /COLS /ROWS /WIDTH /HEIGHT /NR /DRAWSEL ] { currentdict exch undef } forall
+dictend
+def
+(x y color|null -- color|null
+Pops up a color pallet menu at
+\(x, y\) on the screen, moving the
+cursor over the current color,
+if the one supplied as an argument
+is in the pallet. Allows you to
+select a color, or cancel the menu,
+and returns the color or null.)
+/ColorMenu { //ColorMenuDict begin ColorMenu end } doc def
+currentdict /ColorMenuDict undef

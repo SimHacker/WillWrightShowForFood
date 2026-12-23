@@ -1,0 +1,117 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/save15.ps: writing a 1.5 stack file: HLSave and the object writers, the other half of load15.ps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/save15.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /STR 128 string def
+/SAVEDICT dictbegin
+    WriteDict { def } forall
+    /stringtype //WriteString def
+    /dicttype {
+        OL 1 index known { 1 index exch OL exch get writeobject ( #g) writestring } {
+            OL 1 index OC put
+            /OC OC 1 add store
+            dup IsDrawing? { drawingtype } {
+                dup IsObject? { objecttype } {
+                    2 copy maxlength writeobject 1 index ( Bd
+) writestring {
+                        exch 2 index exch dup type cvx exec
+                        1 index 32 write 1 index exch dup type cvx exec
+                        dup ( def
+) writestring
+                    } SortAll (Ed) writestring
+                } ifelse
+            } ifelse
+        } ifelse
+    } def
+    /drawingtype { 1 index (BD
+) writestring 2 copy WriteDrawObj pop ( ED) writestring } def
+    /GRAPHVARS [ /Matrix /Width /Height /ObjectParent /LocalDict ] def
+    /GRAPHDICT dictbegin
+        GRAPHVARS { dup def } forall
+    dictend
+    def
+    /graphobject {
+        //GRAPHVARS {
+            1 index exch null ?get 2 index exch dup type cvx exec
+            1 index 32 write
+        } forall
+        pop (DG
+) writestring
+    } def
+    /CARDVARS [ /FontName /FontSize /Color /FillColor /Visible? /Focus? /Value /Label ] def
+    /CARDDICT dictbegin
+        GRAPHVARS { dup def } forall
+        CARDVARS { dup def } forall
+    dictend
+    def
+    /cardobject {
+        //CARDVARS { 1 index exch null ?get 2 index exch dup type cvx exec 1 index 32 write } forall
+        pop (DC
+) writestring
+    } def
+    /objecttype {
+        2 copy /ObjectType get writeobject 2 copy /ObjectName get //STR cvs writeobject 2 copy /Script //nullstring ?get WriteScript 1 index (BO
+) writestring dup /LocalInstances known {
+            dup /LocalDict known {
+                dup /LocalInstances get {
+                    pop 2 copy known { 1 index /LocalDict get 1 index 3 index 3 index get put } if
+                    pop
+                } forall
+            } if
+        } if
+        2 copy graphobject dup IsCardObject? { 2 copy cardobject //CARDDICT } { //GRAPHDICT } ifelse
+        3 1 roll /persistent 1 index send
+        {
+            3 index 1 index known not {
+                2 copy known {
+                    3 copy exch pop dup type cvx exec
+                    2 index 32 write 3 copy get dup type cvx exec
+                    2 index ( def
+) writestring
+                } if
+            } if
+            pop
+        } forall
+        pop (DO) writestring pop
+    } def
+    currentdict /GRAPHVARS undef
+    currentdict /GRAPHDICT undef
+    currentdict /CARDVARS undef
+    currentdict /CARDDICT undef
+dictend
+def
+(file object --
+Write a HyperLook object out
+to a file.)
+/HLSave {
+    //SAVEDICT begin
+        /OL growabledict def
+        /OC 0 def
+        1 index (% HyperLook stack \(c\)1992 Turing Institute
+) writestring 1 index (% Creator: ) writestring 1 index (USER) getenv writestring 1 index (
+) writestring 1 index HLVersion //STR cvs writestring 1 index ( HLBEGIN
+) writestring 2 copy dup type cvx exec
+        1 index ( HLEND
+) writestring pop pop currentdict /OL undef
+    end
+} doc def
+currentdict /STR undef
+currentdict /SAVEDICT undef

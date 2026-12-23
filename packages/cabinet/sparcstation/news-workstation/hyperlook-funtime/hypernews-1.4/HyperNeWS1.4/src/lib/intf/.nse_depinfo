@@ -1,0 +1,5 @@
+main.o-CPP: -I/usr/local/quintus/newsdev/openwin2/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include
+io.o-CPP: -I/usr/local/quintus/newsdev/openwin2/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include
+intf.o-CPP: -I/usr/local/quintus/newsdev/openwin2/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include
+util.o-CPP: -I/usr/local/quintus/newsdev/openwin2/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include
+qlalloc.o-CPP: -I/usr/local/quintus/newsdev/openwin2/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include

@@ -1,0 +1,299 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityEditorView.class: the city editor view: a shared canvas sim draws the city into, and the tools
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditorView.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SharedView FindBaseClass dictbegin
+    /ViewClip [ -10 -10 0 0 ] readonly def
+    /ViewRect [ -10 -10 0 0 ] readonly def
+dictend
+classbegin
+    /MyView /SimCityEditor def
+    /Model null def
+    /Pad 1 def
+    /Mag 1 def
+    /Rot 0 def
+    /CX0 0 def
+    /CY0 0 def
+    /CX1 120 def
+    /CY1 100 def
+    /PanDX 0 def
+    /PanDY 0 def
+    /PanAhead 5 def
+    /LastPanX 0 def
+    /LastPanY 0 def
+    /DynaPanning? false def
+    /PanSpeedThreshold 3 def
+    /SkidSpeed 500 def
+    /MaxPanSpeed 1100 def
+    /Quaking? false def
+    /QuakeScale 16 def
+    /ToolX 0 def
+    /ToolY 0 def
+    /ToolW 0 def
+    /ToolH 0 def
+    /ToolXOffset 0 def
+    /ToolYOffset 0 def
+    /ToolMsg null def
+    /WandState 0 def
+    /Constrained? false def
+    /KeyConstrained? false def
+    /AutoDX 0 def
+    /AutoDY 0 def
+    /AutoPad 16 def
+    /AutoScrollSpeed [ 0 250000 ] def
+    /ConnectModel {
+        shareddict /SharedModels get MyView null ?get /Model exch promote /PanX promoted? not {
+            /PanX Width 2 div def
+            /PanY Height 2 div def
+        } if
+        /PanDX 0 def
+        /PanDY 0 def
+        /CX0 -1000 def
+        /CY0 -1000 def
+        /CX1 1000 def
+        /CY1 1000 def
+        SmallPad ClipChanged
+    } def
+    /destroy { /Sim unpromote /destroy super send } def
+    /MapModel {
+        shareddict /SharedModels get /SimCityMap null ?get dup null ne {
+            /MapModel 1 index promote
+        } if
+    } def
+    /ChangeMagnification { Mag mul 0.01e0 max 10 min SetMagnification } def
+    /SetMagnification { /Mag exch def } def
+    /SetRotation { /Rot exch def } def
+    /OnOpen { /OnOpen super send ConnectModel } def
+    /OnClose { /OnClose super send ClipChanged } def
+    /OnSize { ClipChanged } def
+    /ViewTransform {
+        Width 2 div Height 2 div translate
+        Mag dup scale
+        Rot rotate
+        PanX neg PanY neg translate
+    } def
+    /TileTransform { ViewTransform 16 16 scale 0 100 translate 1 -1 scale } def
+    /Draw {
+        newpath
+        NeedsDraw? Opened and {
+            Model null eq { 0 0 Width Height rectpath FillColor setcolor fill } { PaintView } ifelse
+        } if
+    } def
+    /UpdateModel { pop pop pop pop Opened { PaintView } if } def
+    /PaintView {
+        Model dup null eq { pop } {
+            DynaPan gsave
+            SetCanvas 0 0 Width Height rectpath clip
+            newpath
+            ViewTransform Quaking? {
+                2 { random 0.5e0 sub 2 mul QuakeScale mul } repeat
+                translate
+            } if
+            begin
+                canvas width height end
+                scale
+                dup null eq { pop clippath FillColor setcolor fill } {
+                    imagecanvas
+                    clippath
+                    0 1 1 -1 1 1 idtransform xyadd rectpath 0 setgray
+                    eofill
+                    ToolW 0 ne {
+                        InitMatrix TileTransform currentcursorlocation cvi exch cvi exch 2 copy
+                            /ToolY exch def
+                        /ToolX exch def
+                        ToolXOffset ToolYOffset xyadd ToolW ToolH rectpath 1 setgray
+                        0 setlinewidth
+                        stroke
+                    } if
+                } ifelse
+                pause grestore
+        } ifelse
+    } def
+    /ClipChanged {
+        gsave
+        SetCanvas newpath
+        0 0 Width Height rectpath TileTransform [ pathbbox points2rect ] /ViewRect exch def
+        0 100 translate
+        1 -1 scale
+        pathbbox newpath
+        DynaPanning? {
+            PanDX 0 ne {
+                PanDX 0 gt { 4 -1 roll PanAhead sub 4 1 roll } { exch PanAhead add exch } ifelse
+            } if
+            PanDY 0 ne { PanDY 0 gt { 3 -1 roll PanAhead sub 3 1 roll } { PanAhead add } ifelse } if
+        } if
+        exch Pad add ceiling exch Pad add ceiling 4 2 roll exch Pad sub floor exch Pad sub floor 4 2 roll false 1 index CY1 eq {
+            2 index CX1 eq { pop 3 index 3 index CY0 eq exch CX0 eq and } if
+        } if
+        { pop pop pop pop } {
+            4 copy /CY1 exch def
+            /CX1 exch def
+            /CY0 exch def
+            /CX0 exch def
+            points2rect 100 4 -1 roll sub 1 index sub 3 1 roll 4 array astore /ViewClip exch def
+            Model dup null eq { pop } {
+                newpath
+                /views get { /ViewClip get aload pop rectpath } forall
+                currentpath setpath [ nullproc dup dup {
+                    pop pop 4 2 roll pop pop points2rect 4 array astore
+                } pathforall newpath
+                ] /ClipToRects MyStack Send
+                MapModel dup null eq { pop } { /views get { /PaintView exch send } forall } ifelse
+            } ifelse
+        } ifelse
+        grestore
+    } def
+    /LastPanTime { currenttime /LastPanTime 1 index promote } def
+    /DynaPan {
+        DynaPanning? {
+            currenttime dup LastPanTime timeval subtimeval exch /LastPanTime exch def
+            aload pop 1e+06 div add dup PanDX mul exch PanDY mul RPanTo
+        } if
+    } def
+    /BigPad { /Pad 5 def } def
+    /SmallPad { /Pad 1 def } def
+    /Boing { PanDX 0 ne PanDY 0 ne or DynaPanning? and { [ 20 ] /MakeSound /SimCity Send } if } def
+    /Skid { [ 21 ] /MakeSound /SimCity Send } def
+    /PanTo {
+        1 index 0 lt { /PanDX PanDX abs def exch pop 0 exch Boing } if
+        dup 0 lt { /PanDY PanDY abs def pop 0 Boing } if
+        1 index Model /width get gt {
+            /PanDX PanDX abs neg def
+            exch pop Model /width get exch Boing
+        } if
+        dup Model /height get gt { /PanDY PanDY abs neg def pop Model /height get Boing } if
+        /PanY exch def
+        /PanX exch def
+        ClipChanged
+    } def
+    /RPanTo { PanX PanY xyadd PanTo } def
+    /SetPanSpeed {
+        2 copy 0 eq exch 0 eq and {
+            PanDX dup mul PanDY dup mul add sqrt SkidSpeed ge { Skid } if
+            /DynaPanning? false def
+        } { /DynaPanning? true def } ifelse
+        /PanDY exch def
+        /PanDX exch def
+    } def
+    /PanPush { /PanDY exch PanDY add def /PanDX exch PanDX add def } def
+    /PanStop { 0 0 SetPanSpeed } def
+    /SetQuaking { /Quaking? exch def } def
+    /SetQuakeScale { /QuakeScale exch def } def
+    /OnMouse { LastEvent /Name get PointButton eq { MouseTool } { MouseDrag } ifelse } def
+    /MouseDrag { gsave SetCanvas ViewTransform DoDrag grestore } def
+    /DoInertia? false def
+    /DoDragInertia { /DoInertia? true def MyDoDrag } def
+    /DoDrag { /DoInertia? false def MyDoDrag } def
+    /MyDoDrag {
+        PanStop BigPad DoInertia? not { nullprocess } {
+            {
+                currentprocess /ProcessName (Mouse Velocity Watcher) put
+                PanX PanY {
+                    [ 0 100000 ] sleep PanX PanY 2 copy 6 -2 roll xysub /PanDY exch MaxPanSpeed min
+                        store
+                    /PanDX exch MaxPanSpeed min store
+                } loop
+            } fork
+        } ifelse
+        currentcursorlocation PanX PanY xyadd {
+            DragX DragY 4 2 roll xysub PanTo PaintView
+        } GetAnimated waitprocess pop killprocess
+        SmallPad ClipChanged DoInertia? {
+            PanDX dup mul PanDY dup mul add sqrt PanSpeedThreshold lt { PanStop } {
+                /DynaPanning? true def
+            } ifelse
+        } { PanStop } ifelse
+    } def
+    /SizeTool { /ToolH exch def /ToolW exch def /ToolYOffset exch def /ToolXOffset exch def } def
+    /ToolSize { ToolXOffset ToolYOffset ToolW ToolH } def
+    /MoveTool { /ToolY exch def /ToolX exch def } def
+    /ToolLocation { ToolX ToolY } def
+    /SetConstrained { /Constrained? exch def } def
+    /JustSetWandStateToo {
+        /WandState 1 index def
+        {
+            0 1 2 3 4 5 { 0 0 1 1 SizeTool } 6 7 8 9 10 16 { -1 -1 3 3 SizeTool } 11 12 13 15 {
+                -1 -1 4 4 SizeTool
+            } 14 { -1 -1 6 6 SizeTool } /Default { 0 0 0 0 SizeTool }
+        } case
+    } def
+    /MouseTool {
+        PanStop WandState 1 eq { NIL /StartBulldozer MyStack Send } if
+        /KeyConstrained? false def
+        /Axis null def
+        /AutoDX 0 def
+        /AutoDY 0 def
+        gsave
+        SetCanvas {
+            currentprocess /ProcessName (Auto Scroll Watcher) put
+            {
+                AutoScrollSpeed sleep AutoDX 0 ne AutoDY 0 ne or {
+                    createevent dup begin
+                        /Name /MouseDragged def
+                        currentcursorlocation /YLocation exch def
+                        /XLocation exch def
+                    end
+                    sendevent
+                    AutoDX AutoDY RPanTo
+                } if
+            } loop
+        } fork TileTransform currentcursorlocation cvi exch cvi exch 2 copy 2 array astore /ToolMoveTo MyStack Send
+        {
+            pop pop SetCanvas trackx AutoPad lt {
+                /AutoDX trackx AutoPad dup add sub def
+                track_event /XLocation AutoPad put
+            } {
+                trackx Width AutoPad sub ge {
+                    /AutoDX trackx Width AutoPad dup add sub sub def
+                    track_event /XLocation Width AutoPad sub 1 sub put
+                } { /AutoDX 0 def } ifelse
+            } ifelse
+            tracky AutoPad lt {
+                /AutoDY tracky AutoPad dup add sub def
+                track_event /YLocation AutoPad put
+            } {
+                tracky Height AutoPad sub ge {
+                    /AutoDY tracky Height AutoPad dup add sub sub def
+                    track_event /YLocation Height AutoPad sub 1 sub put
+                } { /AutoDY 0 def } ifelse
+            } ifelse
+            TileTransform trackx cvi tracky cvi track_event /Control /modifierdown? ClassKeyboard
+                send
+            exch pop {
+                KeyConstrained? Constrained? xor not {
+                    2 copy /ConstrainY exch def
+                    /ConstrainX exch def
+                    /KeyConstrained? true def
+                } if
+            } {
+                KeyConstrained? Constrained? xor {
+                    /KeyConstrained? false def
+                    /Axis null def
+                    2 copy /DragY0 exch def
+                    /DragX0 exch def
+                } if
+            } ifelse
+            KeyConstrained? Constrained? xor {
+                Axis null eq {
+                    2 copy ConstrainX ConstrainY xysub abs exch abs 2 copy eq { pop pop } {
+                        lt { /x } { /y } ifelse
+                        /Axis exch def
+                    } ifelse
+                } if
+                Axis dup null eq { pop pop pop ConstrainX ConstrainY } {
+                    /x eq { pop ConstrainY } { exch pop ConstrainX exch } ifelse
+                } ifelse
+            } if
+            2 copy DragY0 eq exch DragX0 eq and { pop pop } {
+                2 copy 2 array astore /ToolDragTo MyStack Send
+                /DragY0 exch def
+                /DragX0 exch def
+            } ifelse
+        } GetAnimated waitprocess pop killprocess
+        NIL /ToolStop MyStack Send
+        grestore
+        WandState 1 eq { NIL /StopBulldozer MyStack Send } if
+    } def
+classend

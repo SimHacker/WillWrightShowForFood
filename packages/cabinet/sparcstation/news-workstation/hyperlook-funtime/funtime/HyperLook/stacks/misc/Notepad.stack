@@ -1,0 +1,297 @@
+% HyperLook/stacks/misc/Notepad.stack: a notepad
+%
+% Funtime source. Shipped plain in runtime/HyperLook1.5-runtime/stacks/misc/Notepad.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+    /Stack (Notepad) () BO
+        [ 1 0 0 1 0 0 ] 297 378 null null DG
+        /HelpText (This is the notepad stack. It lets you keep notes on a stack.) def
+        /Objects [ /Field (CardNr) (/OnCard {IndexCard 1 add SetValue} def) BO
+            [ 1 0 0 1 235 15 ] 35 30 0 #g null DG
+            /Courier-Bold 32 0.5 0.5 0.75 rgbcolor 1 1 1 rgbcolor true false (1) () DC
+            /HelpText (This is the number of the current card.) def
+            /FocusNr 100 def
+            /GlueN false def
+            /GlueE false def
+            /GlueS false def
+            /GlueW false def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Center def
+            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO /Button (NextButton) (/Action {	% --
+	NIL /GoNextCard ParentSend 
+} def) BO
+            [ 1 0 0 1 75 10 ] 35 40 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (NextButton) DC
+            /HelpText
+                (This is a next button. It takes you to the next card of the stack. Use the left mouse button.)
+                def
+            /GlueN false def
+            /GlueE false def
+            /GlueS true def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 32 36 false Bl false Wh 1 DR [ MX 0 0 32 32 false Bl true 0.5 0.5
+                0.5 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO MX 0 4 32 32 true Bl true 0.94 0.94
+                0.94 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO ] 336 464 ME ED def
+        DO /Button (PreviousButton) (/Action {	% --
+	NIL /GoPreviousCard ParentSend 
+} def) BO
+            [ 1 0 0 1 35 10 ] 35 40 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PreviousButton) DC
+            /HelpText
+                (This is a previous button. It takes you to the previous card of the stack. Use the left mouse button.)
+                def
+            /GlueN false def
+            /GlueE false def
+            /GlueS true def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 34 36 false Bl false Wh 1 DR [ MX 2 0 32 32 false Bl true 0.5 0.5
+                0.5 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO MX 0 4 32 32 true Bl true 0.94
+                0.94 0.94 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO ] 336 464 ME ED def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (#2) () BO
+                [ 1 0 0 1 55 120 ] 185 80 11 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This is the logo of the Turing Institute.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 185 72.7869 false Bl false Wh 1 DR [ 1.51639 0 0 1.51639 0 0
+                    122 48 false Bl false Wh 1 DR [ MX 0 48 122 -48 false Bl false Wh 9 RE 0.35 0 0
+                    0.35 3 45 331.429 -120.188 true 0.55 0.55 0.55 true 0.94 0.94 0.94 9 120 RR MX
+                    51 40 12 -12 false Bl true 0.55 0.55 0.55 9 OV MX 29 31 20 8 false Bl true 0.55
+                    0.55 0.55 9 [ 20 4 20 0 16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8 ] PO MX 51 3
+                    48 42 false Bl true 0.55 0.55 0.55 9 [ 16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42
+                    ] PO MX 79 45 42 -42 false Bl true 0.55 0.55 0.55 9 OV ] ME ] 399 563 ME ED def
+            DO ] def
+        DO /Card (#9) (/Clear {	% --
+	[\(\)] /SetValue Objects Send
+} def) BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#1) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ /Button (#6) (/Action {
+	NIL /CopyCard MyStack Send
+	NIL /PasteObj MyStack Send
+	NIL /Clear /CurrentCard MyStack send Send
+	MyStack /Updated? true put
+} def) BO
+                    [ 1 0 0 1 225 225 ] 60 20 23 #g null DG
+                    /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (new) DC
+                    /HelpText (Add a new card to the stack.) def
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 0 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO /Button (#17) (/Action {
+	NIL /Clear /CurrentCard MyStack send Send
+	MyStack /Updated? true put
+} def) BO
+                    [ 1 0 0 1 225 195 ] 60 20 23 #g null DG
+                    /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (clear) DC
+                    /HelpText (Clear the text on the current card.) def
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 0 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO /Button (#10) (/Action {
+	MyStack StackCountCards 2 gt {
+		NIL /DeleteCard MyStack Send
+		MyStack /Updated? true put
+	} {beep} ifelse
+} def) BO
+                    [ 1 0 0 1 225 165 ] 60 20 23 #g null DG
+                    /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (delete) DC
+                    /HelpText (Delete the current card.) def
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 0 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO /Button (#11) (/Action {	% --
+	[/ObjectName MyStack send
+	\(HOME\) getenv \(%/stacks/%.stack\) sprintf]
+	/SaveStack MyStack Send
+} def) BO
+                    [ 1 0 0 1 225 135 ] 60 20 23 #g null DG
+                    /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (save)
+                        DC
+                    /HelpText (Save changes.) def
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 0 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO /Button (#15) (/Action {	% --
+	MyStack HideStack
+} def) BO
+                    [ 1 0 0 1 225 105 ] 60 20 23 #g null DG
+                    /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Done) DC
+                    /HelpText (Dismiss this stack.) def
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 0 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO ] def
+            DO null DG
+            /Objects [ /Text (#12) () BO
+                [ 1 0 0 1 20 60 ] 195 190 22 #g null DG
+                /Helvetica 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Enter your notes here) () DC
+                /lnmap [ 0 65536 ] def
+                /EditLines 9 def
+                /Scroll? false def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? false def
+                /Adjust /Left def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Mon 25 Nov 1991 15:15) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 296 376 false Bl false Wh 1 DR [ MX 0 0 296 376 true Bl true 0.87 0.87
+            0.87 1 DR [ MX 40 376 16 -16 true Bl true Wh 1 0 AR MX 56 360 0 -40 true Bl true Wh 1 0
+            LI MX 56 320 40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 96 320 -40 0 true Bl true Wh 1 0 LI 0
+            -1 -1 0 96 360 -16 -16 true Bl true Wh 1 0 AR MX 112 376 16 -16 true Bl true Wh 1 0 AR
+            MX 128 360 0 -40 true Bl true Wh 1 0 LI MX 128 320 40 0 true Bl true Wh 1 0 LI 0 -1 -1 0
+            168 320 -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 168 360 -16 -16 true Bl true Wh 1 0 AR MX
+            184 376 16 -16 true Bl true Wh 1 0 AR MX 200 360 0 -40 true Bl true Wh 1 0 LI MX 200 320
+            40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 240 320 -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 240
+            360 -16 -16 true Bl true Wh 1 0 AR MX 256 376 16 -16 true Bl true Wh 1 0 AR MX 272 360 0
+            -40 true Bl true Wh 1 0 LI MX 272 320 24 0 true Bl true Wh 1 0 LI MX 296 320 0 -320 true
+            Bl true Wh 1 0 LI 0 -1 -1 0 296 0 0 244 true Bl true Wh 1 0 LI MX 0 0 52 60 true Bl
+            false Wh 1 [ 0 60 16 44 24 42 24 36 20 32 20 20 24 18 28 14 36 14 36 10 40 8 40 4 44 4
+            52 0 50 0 ] PO 0 -1 -1 0 0 60 -260 0 true Bl true Wh 1 0 LI MX 0 320 24 0 true Bl true
+            Wh 1 0 LI 0 -1 -1 0 24 320 -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 24 360 -16 -16 true Bl
+            true Wh 1 0 AR ] ME MX 18 254 44 122 false Bl false Wh 1 DR [ MX 0 44 44 -44 false Bl
+            true 0.55 0.55 0.55 1 OV MX 6 10 32 112 false Bl false Wh 1 DR [ MX 0 112 32 -112 true
+            Bl true 0.5 0.62 1 1 32 RR MX 12 104 16 -56 false Bl true 0.75 0.87 1 2 32 RR ] ME ] ME
+            MX 90 254 44 122 false Bl false Wh 1 DR [ 58 #g 59 #g ] ME MX 162 254 44 122 false Bl
+            false Wh 1 DR [ 58 #g 59 #g ] ME MX 234 254 44 122 false Bl false Wh 1 DR [ 58 #g 59 #g
+            ] ME ] 192 344 ME ED def
+        /StackPath {
+            40 377 moveto
+            48.8366 377 56 369.837 56 361 curveto
+            57 361 lineto
+            57 321 lineto
+            57 321 lineto
+            96 321 lineto
+            96 321 lineto
+            96 361 lineto
+            96 361 lineto
+            96 369.837 103.163 377 112 377 curveto
+            112 377 lineto
+            120.837 377 128 369.837 128 361 curveto
+            129 361 lineto
+            129 321 lineto
+            129 321 lineto
+            168 321 lineto
+            168 321 lineto
+            168 361 lineto
+            168 361 lineto
+            168 369.837 175.163 377 184 377 curveto
+            184 377 lineto
+            192.837 377 200 369.837 200 361 curveto
+            201 361 lineto
+            201 321 lineto
+            201 321 lineto
+            240 321 lineto
+            240 321 lineto
+            240 361 lineto
+            240 361 lineto
+            240 369.837 247.163 377 256 377 curveto
+            256 377 lineto
+            264.837 377 272 369.837 272 361 curveto
+            273 361 lineto
+            273 321 lineto
+            273 321 lineto
+            297 321 lineto
+            297 321 lineto
+            297 0 lineto
+            297 0 lineto
+            52 0 lineto
+            50 0 lineto
+            52 0 lineto
+            44 4 lineto
+            40 4 lineto
+            40 8 lineto
+            36 10 lineto
+            36 14 lineto
+            28 14 lineto
+            24 18 lineto
+            20 20 lineto
+            20 33 lineto
+            24 37 lineto
+            24 42 lineto
+            16 44 lineto
+            0 61 lineto
+            0 61 lineto
+            0 321 lineto
+            0 321 lineto
+            24 321 lineto
+            24 321 lineto
+            24 361 lineto
+            24 361 lineto
+            24 369.837 31.1634 377 40 377 curveto
+            closepath
+        } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 817 def
+        /ScreenY 421 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

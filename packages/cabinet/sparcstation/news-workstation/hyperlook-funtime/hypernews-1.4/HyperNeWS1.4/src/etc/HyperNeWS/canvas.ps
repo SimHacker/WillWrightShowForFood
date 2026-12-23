@@ -1,0 +1,262 @@
+
+% "@(#)canvas.ps 3.2 9/1/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	canvas.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define the class Canvas, son of CardObject, childless.
+%	This defines an object uses a canvas as its drawing
+%	surface. No interaction is defined. It is intended for
+%	clients which require an unrestricted drawing surface.
+%
+% Bugs:
+%	The idea of a canvas does not fit into the HyperNeWS
+%	model. It violates most rules that other objects use
+%	for user interaction.
+
+/Canvas /CardObject
+dictbegin
+	/Matrix		[1 0 0 1 200 40] def
+	/Width		100 def
+	/Height		100 def
+	/Visible?	true def
+
+(The actual NeWS canvas.)
+	/MyCanvas	null idef
+
+(True if the canvas is to be retained.)
+	/Retained	false idef
+
+(True if the canvas is to be in SaveBehind mode.)
+	/SaveBehind	false idef
+
+(The cursor of the canvas: /ptr, /hand1,
+/hand2, /hourg, or /xhair.)
+	/Cursor		/ptr idef
+dictend
+dictbegin
+
+%######################################################################
+% Most operations which work for other objects have to be redefined.
+
+/WidePath nullproc def
+
+/NeedsUpdate? false def
+
+/SetCanvas{	% --
+	currentcanvas MyCanvas ne {MyCanvas setcanvas} if
+} cdef
+
+/NeedsDraw? {	% -- boolean
+	Visible? MyCanvas null ne and dup {SetCanvas} if
+} cdef
+
+/Reshape {	% x y w h --
+	/Height exch store
+	/Width exch store
+	Matrix aload pop pop pop 6 -2 roll matrix astore
+	/Matrix exch store
+	gsave
+	ParentCanvas setcanvas
+	x y translate
+	0 0 Width Height rectpath
+	MyCanvas ReshapeCanvas
+	MyStack /Updated? true put
+	/OnSize Self QuickSend
+	grestore
+} cdef
+
+/Show {		% --
+	MyCanvas null ne {
+		MyCanvas MapCanvas
+		/Visible? true store
+	} if
+} cdef
+
+/Hide { 	%--
+	MyCanvas null ne {
+		MyCanvas UnMapCanvas
+		/Visible? false store
+	} if
+} cdef
+
+(--
+Ignored.)
+/ToFront nullproc mdef
+
+(--
+Ignored.)
+/ToBack nullproc mdef
+
+/OnSizeObject { % --
+        ParentCanvas setcanvas initgraphics Matrix SetMatrix
+        0 Height RubberObjectRect
+        4 2 roll x y AddPoints
+        exch EditGrid div round EditGrid mul
+        exch EditGrid div round EditGrid mul
+        4 2 roll
+        exch EditGrid div round EditGrid mul
+        exch EditGrid div round EditGrid mul
+        Reshape
+} cdef
+
+/OnMoveObject { % --
+        ParentCanvas setcanvas initgraphics Matrix SetMatrix
+        0 0 Width Height DragObjectRect pop pop
+        exch EditGrid div round EditGrid mul
+        exch EditGrid div round EditGrid mul
+        x y AddPoints
+        Width Height
+        exch EditGrid div round EditGrid mul
+        exch EditGrid div round EditGrid mul
+        Reshape
+} cdef
+
+/OnMenu {	% args message --
+	2 array astore /OnMenu MyStack Send
+} cdef
+
+/OnFocusMenu {	% args message --
+	2 array astore /OnFocusMenu MyStack Send
+} cdef
+
+/OnStackMenu {	% args message --
+	MyStack Send
+} cdef
+
+%######################################################################
+% Additional routines.
+
+/EditMode? {	% -- boolean
+	MyStack /EditMode? get
+} cdef
+
+/ParentCanvas {	% -- canvas
+	MyStack /MyCanvas get
+} cdef
+
+/ChangeCursor {	% cursor --
+	dup Cursor ne {
+		/Cursor exch store
+		MyCanvas null ne {
+			Cursor MyCanvas SetCursor
+		} if
+	} {pop} ifelse
+} cdef
+
+%######################################################################
+% Drawing the canvas.
+
+/Update {	% --
+	/Draw Self QuickSend
+} cdef
+
+(--
+A dummy routine that is usually over-ridden
+by the canvas object.)
+
+/Draw {		% --
+} mdef 
+
+(--
+Redraw the background and send 'Draw'
+to the canvas.  This message is generated
+by the system when the canvas has been
+damaged.)
+
+/OnUpdate {	% --
+	gsave
+		SetCanvas
+		FillColor SetColor clippath fill
+		Color SetColor
+		0 1 Width 1 sub Height 1 sub rectpath stroke
+		1 1 Width 2 sub Height 2 sub rectpath Clip
+		Update
+	grestore
+} mdef
+
+%######################################################################
+% Creating and deleting the canvas.
+
+(--
+This method creates the canvas. It is called
+when the canvas is first shown.)
+
+/OnOpen {	% --
+	MyCanvas null eq {
+		/MyCanvas ParentCanvas NewCanvas store
+		Cursor MyCanvas SetCursor
+		MyCanvas /Retained Retained put
+		MyCanvas /SaveBehind SaveBehind put
+		MyCanvas CanvasInfo begin
+		/CanvasName (Canvas Object) def
+		/OnUpdate {NIL /OnUpdate Self Send} def
+		/OnLeft {
+			EditMode? {
+				ParentCanvas setcanvas
+				/StackOnLeft MyStack QuickSend
+			} {
+				NIL /OnLeft Self Send
+			} ifelse
+		} def
+		/OnMiddle {
+			EditMode? {
+				ParentCanvas setcanvas
+				/StackOnMiddle MyStack QuickSend
+			} {
+				NIL /OnMiddle Self Send
+			} ifelse
+		} def
+		/OnRight {
+			EditMode? {
+				ParentCanvas setcanvas
+				/StackOnRight MyStack QuickSend
+			} {
+				NIL /OnRight Self Send
+			} ifelse
+		} def
+		/OnEnter {EditMode? not {NIL /OnEnter Self Send} if} def
+		/OnExit {EditMode? not {NIL /OnExit Self Send} if} def
+		/OnAscii {
+			EditMode? not {
+				[LastEvent /ClientData get] /OnAscii Self Send
+			} if
+		} def
+		end
+		MyStack /Updated? 2 copy get
+		x y Width Height Reshape
+		put
+	} if
+	Visible? {MyCanvas MapCanvas} if
+} mdef
+
+(--
+Hide the canvas.)
+
+/OnClose {	% --
+	Visible? {MyCanvas UnMapCanvas} if
+} mdef
+
+%
+% Destroy the canvas.
+%
+
+/destroy {	% --
+	MyCanvas null ne {MyCanvas DestroyCanvas} if
+	/MyCanvas null put
+} cdef
+
+%######################################################################
+% Get Info.
+
+(--
+Show info on the canvas.)
+
+/Info {	% --
+	NIL /Init /CanvasInfo Send
+} mdef
+
+dictend DefineClass
+

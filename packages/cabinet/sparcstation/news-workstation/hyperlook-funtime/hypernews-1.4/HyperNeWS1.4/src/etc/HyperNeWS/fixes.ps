@@ -1,0 +1,147 @@
+
+% "@(#)fixes.ps 3.4 9/1/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	fixes.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Fixes for some buggy operators
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% xnews changes
+
+% preload kbdcompat.ps to fix some bug
+{
+	currentprocess /ProcessName (kbdcompat load) put
+	[{currentcanvas addkbdinterests pop} stopped pop] pop
+} fork waitprocess pop
+
+% define clearsendcontexts if not alread defined
+systemdict /clearsendcontexts known not {
+	systemdict /clearsendcontexts nullproc put
+} if
+
+% Compatibility...
+/SetLineWidth /setlinewidth load def
+
+% redefine emptypath (it does not consider 0 0 0 0 recpath to be empty)
+/EmptyPath {
+	gsave
+		PathBBox 3 -1 roll eq 3 1 roll eq and
+	grestore
+} def
+
+% redefine clipcanvas (it does work for 0 0 0 0 rectpaths)
+/ClipCanvas {
+	EmptyPath {newpath 0 0 -1 -1 rectpath} if
+	clipcanvas
+} def
+
+% redefine clipcanvas (it does work for an empty path
+/Clip {clip newpath} def
+
+% close the current file so that psh programs kill
+% the psh process and keep running under the server.
+
+/ExitPsh {	% --
+	currentfile closefile
+} def
+
+%
+% default matrix independed setmatrix (use with care)
+%
+
+/SetMatrix {	% matrix --
+	matrix defaultmatrix setmatrix concat
+} def
+
+% pathbbox gives an error on empty paths
+
+/PathBBox {	% -- box
+	gsave emptypath grestore {0 0 0 0} {pathbbox} ifelse newpath
+} def
+
+%
+% THIS IS WRONG. (I don't know how to get it correct
+% without crashing xnews).
+%
+
+/ImageWidth {	% canvas -- width
+	/RowBytes get
+} def
+
+/ImageHeight {	% canvas -- height
+	/RowBytes get
+} def
+
+/Cvn { % name/string -- name
+	dup type /stringtype eq {cvn} if
+} def
+
+/Cvs {	% any string -- substring
+	exch 1000 string cvs 2 copy length exch length gt {
+		0 2 index length getinterval
+	} if
+	exch cvs
+} def
+
+% cvi does not work for negative integers
+
+/Cvi {	% any -- integer
+	dup type /stringtype eq {
+		dup 0 get 45 eq {
+			dup length 1 sub 1 exch getinterval cvi neg
+		} {cvi} ifelse
+	} {cvi} ifelse
+} def
+
+/Mod { % num num  -- int
+	cvi exch cvi exch mod
+} def
+
+/Idiv { % num num -- int
+	cvi exch cvi exch idiv
+} def
+
+
+% in NeWS1.1 (and higher) status actually checks its type.
+
+/Status {	% any -- boolean
+	dup type /filetype eq {status} {pop false} ifelse
+} def
+
+%
+% fix closepath ("newpath closepath" adds a line to the currentpath).
+%
+
+/ClosePath {	% --
+	5 dict begin /Stopped? true def
+	{currentpoint} stopped not {pop pop closepath} if
+	end
+} def
+
+%
+% repair rrectpath (goes wrong when using a negative witdht/height
+%
+
+/rrectpath { % r x y w h --
+	matrix currentmatrix 6 1 roll
+	4 2 roll translate
+	10 dict begin
+		/h 1 index def
+		/w 2 index def
+		abs exch abs min 2 div min
+		/r exch def
+		mark
+		r w 0 lt {neg} if 0 moveto
+		w 0 w h r arcto
+		w h 0 h r arcto
+		0 h 0 0 r arcto
+		0 0 w 0 r arcto
+		closepath
+		cleartomark
+	end
+	setmatrix
+} def
+

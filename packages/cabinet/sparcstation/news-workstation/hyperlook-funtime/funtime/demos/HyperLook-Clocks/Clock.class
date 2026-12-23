@@ -1,0 +1,117 @@
+/CardObject FindBaseClass [] classbegin
+  /Matrix [1 0 0 1 100 50] def
+  /Width 100 def
+  /Height 100 def
+  /Visible? true def
+  /Timer null def
+  /Min 0 def
+  /Hour 0 def
+  /FaceDrawing null pers def
+  /HourHandDrawing null pers def
+  /MinuteHandDrawing null pers def
+
+  /HelpText {
+    SystemTm SystemDate
+    (This is a clock.\n\
+Press the "Props" key to edit its properties.\n\
+The date is %,\n\
+and the time is %.) sprintf
+  } def
+
+  /Path {     % --
+    FaceDrawing dup null eq {
+      pop
+      % define a circular path
+      0 0 Width Height ovalpath
+    } {
+      matrix currentmatrix
+      Width FaceDrawing /w get div Height FaceDrawing /h get div scale
+      Drawing begin
+	newpath
+	FaceDrawing /Members get 0 get
+	false exch /ConnectPath ObjectSend
+	{closepath} if
+      end
+      setmatrix
+    } ifelse
+  } def
+
+  /StrokeWidth {  % -- strokewidth
+      Width Height max 15 div
+  } def
+
+  /ArmLen {   % -- len
+      Width Height min .4 mul
+  } def
+
+  /Draw {
+    NeedsDraw? {
+      gsave
+	Path clip
+	/Min &SysDate 5 get def
+	/Hour &SysDate 4 get def
+	FaceDrawing dup null eq { pop
+	  StrokeWidth dup
+	  Width StrokeWidth 2 mul sub
+	  Height StrokeWidth 2 mul sub ovalpath
+	  gsave FillColor SetColor fill grestore
+	  Path Color SetColor eofill
+	} {
+	  gsave
+	    dup begin w h end
+	    Width 2 div Height 2 div translate
+	    Width 2 index 1 max div Height 2 index 1 max div scale
+	    -2 div exch -2 div exch translate
+	    DrawDrawing
+	  grestore
+	} ifelse
+	Width 2 div Height 2 div translate
+	StrokeWidth setlinewidth
+	gsave
+	  0 0 moveto
+	  Min 60 div -360 mul 90 add rotate
+	  MinuteHandDrawing dup null eq { pop 0 ArmLen lineto stroke } {
+	    ArmLen 1 index /w get div dup scale
+	    MinuteHandDrawing dup /h get -2 div 0 exch translate
+	    DrawDrawing
+	  } ifelse
+	grestore
+	gsave
+	  0 0 moveto
+	  Hour Min 60 div add
+	  12 div -360 mul 90 add rotate
+	  HourHandDrawing dup null eq { pop 0 ArmLen .8 mul lineto stroke } {
+	    ArmLen .8 mul 1 index /w get div dup scale
+	    dup /h get -2 div 0 exch translate
+	    DrawDrawing
+	  } ifelse
+	grestore
+      grestore
+    } if
+  } def
+
+  /Tick {
+      % set the new time (if needed)
+      Min &SysDate 5 get ne
+      Hour &SysDate 4 get ne or {Draw} if
+  } def
+
+  /OnOpen {   % --
+      % start a timer for every 20 sec
+      /Timer {Tick} V2? {0.33} {[20 0]} ifelse StartTimer def
+  } def
+
+  /OnClose {
+      % stop the timer
+      Timer null ne {Timer StopTimer /Timer null def} if
+  } def
+
+  /OnMouse {
+    NIL /OnMouse ParentSend
+  } def
+
+  /OnProps {
+    [self] /Init /ClockEditor Send
+  } def
+
+classend

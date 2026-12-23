@@ -1,0 +1,53 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (UntitledIcon) BO
+DS (Sat 24 Mar 1990 15:17) (Thu 20 Sep 1990 12:23) 228 716 false false false
+true false 400 300 (rudolf) null 5 8 BD
+MX 0 0 64 64 true BL false WH 1 DR [
+MX 0 64 64 -64 true BL true 1 0.8 0.7 0.75 1 RE
+MX 8 58 36 -22 true BL true 0.95 0.72 0.7 1 1 RE
+MX 12 54 36 -22 true BL true 0.95 0.72 0.7 1 1 RE
+MX 16 50 36 -22 true BL true 0.95 0.72 0.7 1 1 RE
+MX 20 46 36 -22 true BL true 0.95 0.72 0.7 1 1 RE
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (IconText) BO
+0 2 65 20 /Helvetica-BoldOblique 10 BL 0.896 0.896 0.896 0.5 true false [ 
+(Untitled) ] () /Center false 0 0 0 0 0 1 [ [ 0 8 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/Action {
+    NIL /OnMouse MyStack Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 65 moveto 0 0 lineto 65 0 lineto 65 65 lineto closepath closepath }
+32 SD
+DD
+DO
+/OnMouse {
+    ObjectName 40 string cvs (Icon) search {
+        FindStack dup null ne {
+            NIL /Show 3 -1 roll Send
+            Hide
+        } {
+            [(The stack for this icon could not be found)]
+                ShowError
+        } ifelse
+    } {
+        [('Icon' is not a part of this stacks name)] ShowError
+    } ifelse
+} def
+$
+HNEnd

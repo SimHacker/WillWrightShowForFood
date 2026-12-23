@@ -1,0 +1,50 @@
+
+% "@(#)init.ps 3.3 7/9/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	init.ps			(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Load HyperNeWS files.  The files are only loaded when they
+%	haven't been loaded by another program.
+%
+%	HyperNeWS programs should load this file as follows:
+%		(HNHOME) getenv (/etc/HyperNeWS/init.ps) append run
+
+% Has HyperNeWS been loaded or is it loading?
+InteractionLock {
+	systemdict /HyperNeWS known {false} {
+		systemdict /HyperNeWS 1000 dict put true
+		HyperNeWS /HNStarting? true put
+	} ifelse
+} monitor
+
+% Begin the HyperNeWS dictionary
+HyperNeWS begin
+
+% Load HyperNeWS if necessary
+{
+	/HNLoadDirs [
+		(HOME) getenv (/HyperNeWS) append
+		(OPENWINHOME) getenv (/HyperNeWS) append
+		(HNHOME) getenv (/etc/HyperNeWS) append
+	] def
+
+	/HNLoadFile {	% filename --
+		HNLoadDirs filepathrun pop pop
+	} def
+
+	% Load all the source files
+	(hnstartup.ps) HNLoadFile
+
+	% Show the system stack
+	/system ShowStack
+	/HNStarting? false def
+} if
+
+% Wait until HyperNeWS is properly loaded
+{HNStarting? not {exit} if pause} loop
+
+% Create the client userdict
+200 dict begin clear

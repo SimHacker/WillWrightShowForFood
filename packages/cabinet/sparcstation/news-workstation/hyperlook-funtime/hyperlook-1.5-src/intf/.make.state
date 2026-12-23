@@ -1,0 +1,32 @@
+.MAKE_VERSION:	VERSION-1.0
+.BUILT_LAST_MAKE_RUN:
+io.o:	/usr/include/stdio.h /usr/include/sys/time.h /usr/include/time.h /usr/include/sys/stdtypes.h /usr/include/errno.h /usr/include/sys/errno.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h hlps.h /usr/xnews/include/NeWS/psmacros.h /usr/xnews/include/portable/portable.h /usr/xnews/include/portable/c_varieties.h /usr/xnews/include/NeWS/psio.h token.h /usr/ui/work/HyperLook/include/hyperlook.h /usr/xnews/include/wire/wire.h /usr/xnews/include/wire/wire_types.h
+.BUILT_LAST_MAKE_RUN:
+io.o:	
+	/bin/cc  -O -I/usr/xnews/include/NeWS  -I/usr/xnews/include/wire  -I/usr/xnews/include -I/usr/ui/work/HyperLook/include -c io.c
+install:
+	# Run ranlib right before installing or else the linker barfs
+	/usr/bin/ranlib libhl.a ; install libhl.a /usr/ui/work/HyperLook/lib
+clean:
+	/bin/rm -f libhl.a hlps.h *.o *.s core a.out lex.yy.c y.tab.c ,* *~
+.BUILT_LAST_MAKE_RUN:
+libhl.a:
+	# This is necessary to append the cps and wire archives together,
+	# then append the HyperLook libraries on the end.
+	# Are we living twenty years in the past yet? Copyleft 1972 FSF
+	/bin/cp /usr/xnews/lib/libcps.a libhl.a
+	/bin/rm -f -r tmp ; /usr/bin/mkdir tmp ; chdir tmp ; \
+		/usr/bin/ar x /usr/xnews/lib/libwire.a ; \
+		/usr/bin/ar q ../libhl.a *.o
+	/bin/rm -f -r tmp
+	/usr/bin/ar q libhl.a main.o io.o intf.o util.o
+.BUILT_LAST_MAKE_RUN:
+util.o:	/usr/include/stdio.h /usr/include/varargs.h hlps.h /usr/xnews/include/NeWS/psmacros.h /usr/xnews/include/portable/portable.h /usr/xnews/include/portable/c_varieties.h /usr/xnews/include/NeWS/psio.h /usr/ui/work/HyperLook/include/hyperlook.h /usr/xnews/include/wire/wire.h /usr/include/sys/types.h /usr/include/sys/stdtypes.h /usr/include/sys/sysmacros.h /usr/include/sys/time.h /usr/include/time.h /usr/xnews/include/wire/wire_types.h 
+	/bin/cc  -O -I/usr/xnews/include/NeWS  -I/usr/xnews/include/wire  -I/usr/xnews/include -I/usr/ui/work/HyperLook/include -c util.c
+.BUILT_LAST_MAKE_RUN:
+intf.o:	/usr/include/stdio.h /usr/include/varargs.h /usr/include/sys/time.h /usr/include/time.h /usr/include/sys/stdtypes.h hlps.h /usr/xnews/include/NeWS/psmacros.h /usr/xnews/include/portable/portable.h /usr/xnews/include/portable/c_varieties.h /usr/xnews/include/NeWS/psio.h token.h /usr/ui/work/HyperLook/include/hyperlook.h /usr/xnews/include/wire/wire.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h /usr/xnews/include/wire/wire_types.h 
+	/bin/cc  -O -I/usr/xnews/include/NeWS  -I/usr/xnews/include/wire  -I/usr/xnews/include -I/usr/ui/work/HyperLook/include -c intf.c
+hlps.h:
+	/usr/xnews/bin/cps < hlps.cps > hlps.h
+main.o:	/usr/include/stdio.h /usr/include/sys/time.h /usr/include/time.h /usr/include/sys/stdtypes.h hlps.h /usr/xnews/include/NeWS/psmacros.h /usr/xnews/include/portable/portable.h /usr/xnews/include/portable/c_varieties.h /usr/xnews/include/NeWS/psio.h token.h /usr/ui/work/HyperLook/include/hyperlook.h /usr/xnews/include/wire/wire.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h /usr/xnews/include/wire/wire_types.h 
+	/bin/cc  -O -I/usr/xnews/include/NeWS  -I/usr/xnews/include/wire  -I/usr/xnews/include -I/usr/ui/work/HyperLook/include -c main.c

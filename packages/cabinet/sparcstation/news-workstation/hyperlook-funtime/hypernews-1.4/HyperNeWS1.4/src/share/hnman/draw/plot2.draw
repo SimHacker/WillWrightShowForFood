@@ -1,0 +1,181 @@
+BeginDrawing
+MX 0 0 488.5 315 false BL false WH 1 DR [
+MX 92.071 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 145.643 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 199.214 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 252.786 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 306.357 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 359.929 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 413.5 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 467.071 35 0 250 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 38.5 35 450 0 true BL false WH 1 0 LI
+MX 59.929 35 0 -2 true BL false WH 1 0 LI
+MX 81.357 35 0 -2 true BL false WH 1 0 LI
+MX 102.786 35 0 -2 true BL false WH 1 0 LI
+MX 124.214 35 0 -2 true BL false WH 1 0 LI
+MX 145.643 35 0 -2 true BL false WH 1 0 LI
+MX 167.071 35 0 -2 true BL false WH 1 0 LI
+MX 188.5 35 0 -2 true BL false WH 1 0 LI
+MX 209.929 35 0 -2 true BL false WH 1 0 LI
+MX 231.357 35 0 -2 true BL false WH 1 0 LI
+MX 252.786 35 0 -2 true BL false WH 1 0 LI
+MX 274.214 35 0 -2 true BL false WH 1 0 LI
+MX 295.643 35 0 -2 true BL false WH 1 0 LI
+MX 317.071 35 0 -2 true BL false WH 1 0 LI
+MX 338.5 35 0 -2 true BL false WH 1 0 LI
+MX 359.929 35 0 -2 true BL false WH 1 0 LI
+MX 381.357 35 0 -2 true BL false WH 1 0 LI
+MX 402.786 35 0 -2 true BL false WH 1 0 LI
+MX 424.214 35 0 -2 true BL false WH 1 0 LI
+MX 445.643 35 0 -2 true BL false WH 1 0 LI
+MX 467.071 35 0 -2 true BL false WH 1 0 LI
+MX 38.5 35 0 -4 true BL false WH 1 0 LI
+MX 33.5 15 10 16 true BL false WH 1 /Helvetica /Left [(-1)] TE
+MX 145.643 35 0 -4 true BL false WH 1 0 LI
+MX 137.143 15 17 16 true BL false WH 1 /Helvetica /Left [(-0.5)] TE
+MX 252.786 35 0 -4 true BL false WH 1 0 LI
+MX 249.536 15 6.5 16 true BL false WH 1 /Helvetica /Left [(0)] TE
+MX 359.929 35 0 -4 true BL false WH 1 0 LI
+MX 353.179 15 13.5 16 true BL false WH 1 /Helvetica /Left [(0.5)] TE
+MX 467.071 35 0 -4 true BL false WH 1 0 LI
+MX 463.821 15 6.5 16 true BL false WH 1 /Helvetica /Left [(1)] TE
+MX 323.5 0 145 15 true BL false WH 1 /Courier-Oblique /Left [(The speed of the cart in m/s.)] TE
+MX 38.5 91.818 450 0 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 38.5 148.636 450 0 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 38.5 205.455 450 0 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 38.5 262.273 450 0 true 0.8 0.8 0.8 0.8 false WH 0.5 0 LI
+MX 38.5 35 0 250 true BL false WH 1 0 LI
+MX 38.5 46.364 -2 0 true BL false WH 1 0 LI
+MX 38.5 57.727 -2 0 true BL false WH 1 0 LI
+MX 38.5 69.091 -2 0 true BL false WH 1 0 LI
+MX 38.5 91.818 -2 0 true BL false WH 1 0 LI
+MX 38.5 103.182 -2 0 true BL false WH 1 0 LI
+MX 38.5 114.545 -2 0 true BL false WH 1 0 LI
+MX 38.5 137.273 -2 0 true BL false WH 1 0 LI
+MX 38.5 148.636 -2 0 true BL false WH 1 0 LI
+MX 38.5 160 -2 0 true BL false WH 1 0 LI
+MX 38.5 182.727 -2 0 true BL false WH 1 0 LI
+MX 38.5 194.091 -2 0 true BL false WH 1 0 LI
+MX 38.5 205.455 -2 0 true BL false WH 1 0 LI
+MX 38.5 228.182 -2 0 true BL false WH 1 0 LI
+MX 38.5 239.545 -2 0 true BL false WH 1 0 LI
+MX 38.5 250.909 -2 0 true BL false WH 1 0 LI
+MX 38.5 273.636 -2 0 true BL false WH 1 0 LI
+MX 38.5 285 -2 0 true BL false WH 1 0 LI
+MX 38.5 35 -4 0 true BL false WH 1 0 LI
+MX 20 28 6.5 16 true BL false WH 1 /Helvetica /Left [(0)] TE
+MX 38.5 80.455 -4 0 true BL false WH 1 0 LI
+MX 20 73.455 10 16 true BL false WH 1 /Helvetica /Left [(20)] TE
+MX 38.5 125.909 -4 0 true BL false WH 1 0 LI
+MX 20 118.909 10 16 true BL false WH 1 /Helvetica /Left [(40)] TE
+MX 38.5 171.364 -4 0 true BL false WH 1 0 LI
+MX 20 164.364 10 16 true BL false WH 1 /Helvetica /Left [(60)] TE
+MX 38.5 216.818 -4 0 true BL false WH 1 0 LI
+MX 20 209.818 10 16 true BL false WH 1 /Helvetica /Left [(80)] TE
+MX 38.5 262.273 -4 0 true BL false WH 1 0 LI
+MX 20 255.273 13.5 16 true BL false WH 1 /Helvetica /Left [(100)] TE
+0 1 -1 0 15 150 115 15 true BL false WH 1 /Courier-Oblique /Left [(The impact of the pole.)] TE
+MX 143.5 285 240 30 true BL false WH 1 /Courier-Bold /Left [(The pole+cart project \(file exam.3.data\))] TE
+MX 59.929 57.727 21.429 11.364 true BL false WH 1 0 LI
+MX 81.357 69.091 10.714 22.727 true BL false WH 1 0 LI
+MX 92.071 91.818 10.714 56.818 true BL false WH 1 0 LI
+MX 102.786 148.636 21.429 -56.818 true BL false WH 1 0 LI
+MX 124.214 91.818 21.429 -11.364 true BL false WH 1 0 LI
+MX 145.643 80.455 21.429 68.182 true BL false WH 1 0 LI
+MX 167.071 148.636 21.429 56.818 true BL false WH 1 0 LI
+MX 188.5 205.455 21.429 11.364 true BL false WH 1 0 LI
+MX 209.929 216.818 21.429 0 true BL false WH 1 0 LI
+MX 231.357 216.818 21.429 11.364 true BL false WH 1 0 LI
+MX 252.786 228.182 21.429 -11.364 true BL false WH 1 0 LI
+MX 274.214 216.818 21.429 -22.727 true BL false WH 1 0 LI
+MX 295.643 194.091 21.429 0 true BL false WH 1 0 LI
+MX 317.071 194.091 21.429 11.364 true BL false WH 1 0 LI
+MX 338.5 205.455 21.429 -34.091 true BL false WH 1 0 LI
+MX 359.929 171.364 21.429 -22.727 true BL false WH 1 0 LI
+MX 381.357 148.636 21.429 11.364 true BL false WH 1 0 LI
+MX 402.786 160 21.429 -22.727 true BL false WH 1 0 LI
+MX 424.214 137.273 21.429 22.727 true BL false WH 1 0 LI
+MX 57.929 57.727 4 0 true BL false WH 0.3 0 LI
+MX 59.929 55.727 0 4 true BL false WH 0.3 0 LI
+MX 79.357 69.091 4 0 true BL false WH 0.3 0 LI
+MX 81.357 67.091 0 4 true BL false WH 0.3 0 LI
+MX 90.071 91.818 4 0 true BL false WH 0.3 0 LI
+MX 92.071 89.818 0 4 true BL false WH 0.3 0 LI
+MX 100.786 148.636 4 0 true BL false WH 0.3 0 LI
+MX 102.786 146.636 0 4 true BL false WH 0.3 0 LI
+MX 122.214 91.818 4 0 true BL false WH 0.3 0 LI
+MX 124.214 89.818 0 4 true BL false WH 0.3 0 LI
+MX 143.643 80.455 4 0 true BL false WH 0.3 0 LI
+MX 145.643 78.455 0 4 true BL false WH 0.3 0 LI
+MX 165.071 148.636 4 0 true BL false WH 0.3 0 LI
+MX 167.071 146.636 0 4 true BL false WH 0.3 0 LI
+MX 186.5 205.455 4 0 true BL false WH 0.3 0 LI
+MX 188.5 203.455 0 4 true BL false WH 0.3 0 LI
+MX 207.929 216.818 4 0 true BL false WH 0.3 0 LI
+MX 209.929 214.818 0 4 true BL false WH 0.3 0 LI
+MX 229.357 216.818 4 0 true BL false WH 0.3 0 LI
+MX 231.357 214.818 0 4 true BL false WH 0.3 0 LI
+MX 250.786 228.182 4 0 true BL false WH 0.3 0 LI
+MX 252.786 226.182 0 4 true BL false WH 0.3 0 LI
+MX 272.214 216.818 4 0 true BL false WH 0.3 0 LI
+MX 274.214 214.818 0 4 true BL false WH 0.3 0 LI
+MX 293.643 194.091 4 0 true BL false WH 0.3 0 LI
+MX 295.643 192.091 0 4 true BL false WH 0.3 0 LI
+MX 315.071 194.091 4 0 true BL false WH 0.3 0 LI
+MX 317.071 192.091 0 4 true BL false WH 0.3 0 LI
+MX 336.5 205.455 4 0 true BL false WH 0.3 0 LI
+MX 338.5 203.455 0 4 true BL false WH 0.3 0 LI
+MX 357.929 171.364 4 0 true BL false WH 0.3 0 LI
+MX 359.929 169.364 0 4 true BL false WH 0.3 0 LI
+MX 379.357 148.636 4 0 true BL false WH 0.3 0 LI
+MX 381.357 146.636 0 4 true BL false WH 0.3 0 LI
+MX 400.786 160 4 0 true BL false WH 0.3 0 LI
+MX 402.786 158 0 4 true BL false WH 0.3 0 LI
+MX 422.214 137.273 4 0 true BL false WH 0.3 0 LI
+MX 424.214 135.273 0 4 true BL false WH 0.3 0 LI
+MX 443.643 160 4 0 true BL false WH 0.3 0 LI
+MX 445.643 158 0 4 true BL false WH 0.3 0 LI
+MX 102.786 148.636 54 15 true BL false WH 1 /Courier /Left [(local max)] TE
+MX 252.786 228.182 60 15 true BL false WH 1 /Courier /Left [(maximum=85)] TE
+MX 338.5 205.455 24 15 true BL false WH 1 /Courier /Left [(\(75\))] TE
+MX 59.929 80.455 21.429 11.364 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 81.357 91.818 10.714 22.727 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 92.071 114.545 10.714 56.818 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 102.786 171.364 21.429 -102.273 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 124.214 69.091 21.429 -11.364 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 145.643 57.727 21.429 113.636 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 167.071 171.364 21.429 79.545 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 188.5 250.909 21.429 -79.545 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 209.929 171.364 21.429 0 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 231.357 171.364 21.429 11.364 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 252.786 182.727 21.429 -11.364 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 274.214 171.364 21.429 45.455 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 295.643 216.818 21.429 22.727 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 317.071 239.545 21.429 11.364 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 338.5 250.909 21.429 -102.273 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 359.929 148.636 21.429 -45.455 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 381.357 103.182 21.429 -34.091 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 402.786 69.091 21.429 0 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 424.214 69.091 21.429 -22.727 true 0.3 0.3 0.3 0.3 false WH 0.3 0 LI
+MX 57.929 78.455 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 79.357 89.818 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 90.071 112.545 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 100.786 169.364 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 122.214 67.091 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 143.643 55.727 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 165.071 169.364 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 186.5 248.909 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 207.929 169.364 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 229.357 169.364 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 250.786 180.727 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 272.214 169.364 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 293.643 214.818 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 315.071 237.545 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 336.5 248.909 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 357.929 146.636 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 379.357 101.182 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 400.786 67.091 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 422.214 67.091 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+MX 443.643 44.364 4 4 false BL true 0.3 0.3 0.3 0.3 0.3 RE
+] ME
+EndDrawing

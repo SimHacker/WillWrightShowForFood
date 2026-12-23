@@ -1,0 +1,116 @@
+% HyperNeWS stack file (c)1990 Turing Institute 
+% creator: newsdev 
+1.4 HNBegin 
+/Stack (Creeper) BO 
+DS (Thu 9 Aug 1990 18:02) (Thu 9 Aug 1990 18:05) 10.0 401.0 true false false 
+true false 400 300 (newsdev) null 5 6 BD 
+MX 0 0 524 340 false BL false WH 1 DR [ 
+MX 0 0 524 340 false BL true 1 0.72 0.65 0.6 1 RE 
+MX 0 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ] 
+[ 8 8 ] [ 8 0 ] [ 0 0 ] ] PO 
+MX 8 8 508 308 true BL true 1 0.89 0.76 1 1 RE 
+MX 508 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 16 16 ] [ 16 0 ] [ 8 0 ] 
+[ 8 8 ] [ 0 8 ] [ 0 16 ] ] PO 
+MX 0 0 524 340 true BL false WH 1 RE 
+] ME 
+ED 
+[ /Card (#5) BO 
+/BackGround (#0) BO 
+[ /Button (PreviousButton) BO 
+430 15 35 40 /Times-Roman 18 BL WH true false 0 (PreviousButton) 10 14 /Drawing 
+BD 
+MX 0 0 32 36 false BL false WH 1 DR [ 
+MX 0 0 32 36 false BL false WH 1 DR [ 
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [ [ 24 32 ] [ 24 24 ] [ 32 
+24 ] [ 32 8 ] [ 24 8 ] [ 24 0 ] [ 0 16 ] ] PO 
+MX 0 4 32 32 true BL true WH 1 [ [ 24 32 ] [ 24 24 ] [ 32 24 ] [ 32 8 ] [ 24 8 
+] [ 24 0 ] [ 0 16 ] ] PO 
+] ME 
+] ME 
+ED 
+32 SD 
+DD 
+DO 
+/Action { 
+    NIL /GoPreviousCard ParentSend 
+} def
+$
+/Button (NextButton) BO 
+470 15 35 40 /Times-Roman 18 BL WH true false 0 (NextButton) 10 14 /Drawing BD 
+MX 0 0 32 36 false BL false WH 1 DR [ 
+MX 0 0 32 36 false BL false WH 1 DR [ 
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [ [ 0 24 ] [ 8 24 ] [ 8 32 
+] [ 32 16 ] [ 8 0 ] [ 8 8 ] [ 0 8 ] ] PO 
+MX 0 4 32 32 true BL true WH 1 [ [ 0 24 ] [ 8 24 ] [ 8 32 ] [ 32 16 ] [ 8 0 ] [ 
+8 8 ] [ 0 8 ] ] PO 
+] ME 
+] ME 
+ED 
+32 SD 
+DD 
+DO 
+/Action { 
+    NIL /GoNextCard ParentSend 
+} def
+$
+] 32 SD 
+DD 
+DO 
+$
+[ /PullDown (#6) BO 
+55.0 240.0 140.0 25.0 /Times-Roman 18 BL WH true false [ (0) (20) (40) (60) ] 
+(pulldown) 3 0.6 0.6 0.6 0.6 true 32 SD 
+DD 
+DO 
+/Action {
+    [exch cvi dup 2 mul exch] /MoveIt ParentSend
+} def
+$
+] 32 SD 
+DD 
+DO 
+$
+] [ /Button (#2) BO 
+465 319 20 20 /Times-Roman 18 BL WH true false 0 (PushButton) 10 14 /Drawing BD 
+MX 0 0 16 16 false BL false WH 1 DR [ 
+MX 0 0 16 16 false BL false WH 1 DR [ 
+MX 0 8 8 8 true BL false WH 1 0 LI 
+MX 0 4 12 12 true BL false WH 1 0 LI 
+MX 4 0 12 12 true BL false WH 1 0 LI 
+MX 8 0 8 8 true BL false WH 1 0 LI 
+MX 4 4 8 8 true BL false WH 1 0 LI 
+] ME 
+] ME 
+ED 
+32 SD 
+DD 
+DO 
+/Action { 
+    NIL /CloseStack MyStack Send 
+} def
+$
+/EditText (Title) BO 
+25 320 145 20 /Helvetica-BoldOblique 16 BL 1 0.72 0.65 1 true false [ 
+(Untitled-#1) ] () /Left false 0 0 0 0 0 1 [ [ 0 11 0 ] ] true false false false 
+false 0.6 0.6 0.6 0.6 BL 1 0.72 0.65 1 0 0 0 10 32 SD 
+DD 
+DO 
+/OnOpen {  
+    MyStack /ObjectName get 32 string cvs SetValue
+} def
+
+/OnMouse {
+    % pass this on
+    NIL /ToFront MyStack Send
+} def
+$
+] { 0 0 moveto 0 341 lineto 525 341 lineto 525 0 lineto closepath } 
+32 SD 
+DD 
+DO 
+/SaveStack {
+    /SaveStack SuperDo
+    NIL /OnOpen /Title Send
+} def
+$
+HNEnd 

@@ -1,0 +1,118 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/globals.ps: global settings: HLHome, scroll and multi-click timing, the frame buffer, colour display, RunTime? (true: the editor is left out)
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/globals.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /V2? version cvi 2 eq def
+/HLVersion 1.5 def
+/HLComment (Free at Last 10 July 1992) def
+/HLDistribution (Turing Network Release) def
+(True if this version of HyperLook is runtime only) /RunTime? true doc def
+/TIemail (hyperlook@turing.com) def
+/HLphone (+44 41 552 8858) def
+/TIphone (+44 41 552 6400) def
+/TIfax (+44 41 552 2985) def
+/TIaddress (The Turing Institute Limited
+36 North Hanover Street,
+Glasgow G1 2AD, Scotland) def
+(-- string
+Returns the name of the HyperLook
+home directory.)
+/HLHome { (HLHOME) getenv } doc def
+/TheDrawing null def
+(The file for logging messages.) /LogFile console doc def
+(The file for logging debugging.) /DebugFile console doc def
+(A flag that enables message
+logging when true.)
+/Log? false doc def
+(A flag that's true when an error
+is happening.)
+/InError? false doc def
+(A flag that enables error 
+reporting when true.)
+/ReportErrors? true doc def
+/ScriptError nullstring def
+/LoadError nullstring def
+/SaveError nullstring def
+/Introduced? false def
+(A dictionary containing all the
+loaded stacks, by name.)
+/StackDict growabledict doc def
+(A dictionary containing all the
+loaded but trashed stacks, by 
+name.)
+/TrashDict growabledict doc def
+/ModalDict growabledict def
+/TrashProc null def
+/SoundTypes growabledict def
+(A dictionary of user parameters,
+saved across sessions.)
+/UserParam growabledict doc def
+(A string, containing the command to 
+queue a file to the printer.)
+/PrinterCmd (PRINTER) (lw) ?getenv (lpr -P%) sprintf doc def
+(An array containing the names of
+recently visited directories.)
+/RecentDirs [ (HOME) getenv HLHome ] doc def
+(A string containing the name of
+the last visited directory.)
+/LastDir (HOME) getenv doc def
+/ScrollDelayMS 100 def
+/ScrollThreshMS 300 def
+V2? { /ScrollDelay { ScrollDelayMS } def /ScrollThresh { ScrollThreshMS } def } {
+    /ScrollDelay { 0 ScrollDelayMS 1000 mul timeval storetimeval } def
+    /ScrollThresh { 0 ScrollThreshMS 1000 mul timeval storetimeval } def
+} ifelse
+/MultiClickThresh { //UserProfile /MultiClickThresh get } def
+(-- canvas
+Returns the official HyperLook
+framebuffer.)
+/hlframebuffer { shareddict /hlframebuffer { framebuffer } ?get } doc def
+(-- bool
+True if the screen is 
+color or gray scale.)
+/ColorDisplay? { hlframebuffer /Color get } doc def
+(An array of strings, the
+names of fonts, used by
+system menus.)
+/FontList [ (Times-Roman) (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman)
+    (Charter) (GillSans) (Lucida) (LucidaSans) (LucidaSansTypewriter) (NewCenturySchlbk) (Palatino)
+    (Rockwell) (Screen) (ZapfDingbats) ] doc def
+(An array of names of system
+parameters saved on exit.)
+/Param [ /ReportErrors? /PrinterCmd /ScrollDelayMS /ScrollThreshMS /UserColors /UserParam
+    /SoundTypes /RecentDirs /UserResources /FontList ] doc def
+gsave
+hlframebuffer setcanvas
+clippath
+pathbbox (The width of the screen.) exch /ScreenHeight exch doc def
+(The height of the screen.) exch /ScreenWidth exch doc def
+pop pop grestore
+(The name /same has the value
+/same, and is used as a magic 
+word by CardObject's Position.)
+/same /same doc def
+(NIL is the equivalent of [],
+used to Send with no arguments.)
+/NIL nullarray doc def
+(name value --
+Globally define \(in the HyperLook 
+dictionary\) name to be value.)
+/gdef { HyperLook 3 1 roll put } doc def

@@ -1,0 +1,40 @@
+% simcity-demo.ps: SimCity, HyperLook Edition, played from a psh through its own interface, after
+% drive.ps. From the scenario chooser: Dullsville, a road pie with a coal plant at its hub, drawn
+% with the tool pie and the road tool, then four disasters from the Disasters menu. The message
+% field above the editor's view says what each part is doing.
+
+(Choosing Dullsville) =
+/SimCityMap /DullsvilleScenario objcenter PointButton click
+{ /Showing? /SimCityEditor FindStack send
+  /SimCityMap FindStack /CurrentCard get /ObjectName get /CityMap eq and { exit } if
+  [0 100000] sleep } loop
+[1 0] sleep [1] /SetSpeed /SimCityEditor PostSend
+(Dullsville loaded; speed slow) say
+
+(FUND: the $10,000 cheat) say
+[70 85 78 68] keys
+
+(To open ground, map tile 28,85) say
+NIL /PanStop /SimCityEditor PostSend [456 232] /PanTo /SimCityEditor PostSend [1 0] sleep
+
+(Tool pie: Build, Power. A coal plant) say
+[-90 0] pie 28 85 place [1 0] sleep
+
+(Tool pie: Road. The rim, eight edges) say
+[45] pie
+[[23 74] [34 74] [40 80] [40 91] [34 97] [23 97] [17 91] [17 80] [23 74]]
+dup 0 get aload pop 3 -1 roll 1 1 index length 1 sub getinterval {
+    aload pop 4 copy line 4 2 roll pop pop
+} forall pop pop
+
+(Four slices out from the hub) say
+[[31 83 37 77] [26 83 20 77] [26 88 20 94] [31 88 37 94]] { aload pop line } forall
+[2 0] sleep
+
+[[(Disasters: earthquake) 6] [(Disasters: monster) 1] [(Disasters: tornado) 5]
+ [(Disasters: flood) 3]] {
+    aload pop exch say /SimCityEditor /DisastersMenu 3 -1 roll menuitem [6 0] sleep
+} forall
+
+(Done: a road pie and four disasters) =
+end

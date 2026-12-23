@@ -1,0 +1,330 @@
+% demos/HyperLook-Clocks/ClockEditor.stack: a 1.5 property stack: edits a clock, a generic card object, with its own drawing tool
+%
+% Funtime source. Shipped plain in distribution/openlook-cdrom/HyperLook-Clocks.tar.Z, ClockEditor.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (ClockEditor) (/TARGET null def
+/SENDER null def
+
+/Props {	% --
+	[ObjectDict {
+		exch dup length string cvs 0 get 35 eq {pop} if 
+	} forall]
+} def
+
+/Changed? {	% -- boolean
+	TARGET null ne Showing? and {
+		false Props {
+			/Changed? exch send {not exit} if
+		} forall
+	} {false} ifelse
+} def
+
+/AskUser {	% proc --
+	Changed? {
+		[TARGET Object2Str
+		\(Throw away changes to the Properties of %\) sprintf
+		3 -1 roll null] /InitResponse /Confirm Send
+	} {cvx exec} ifelse
+} def
+
+/ReallyReset {	% --
+	TARGET null ne {
+		Props {
+			[TARGET {ResetValue SetValue}]
+			/DoIt 3 -1 roll Send
+		} forall
+	} if
+} def
+
+
+/Init {		% stack --
+	/SENDER Sender def
+	{
+		/TARGET SENDER def
+		ReallyReset
+		Self /Properties ShowModalStack
+	} AskUser
+} def
+
+/Done {	% --
+	{Self HideStack} AskUser
+} def
+
+/Reset { % --
+	{ReallyReset Self /Property ShowModalStack} AskUser
+} def
+
+/Check {	% -- boolean
+	true Props {TARGET /Check 3 -1 roll send not {not exit} if} forall
+} def
+
+/Apply { % --
+	Check {
+		NIL /HideHilite  /MyStack TARGET send Send
+		NIL /RejectAscii TARGET Send
+		TARGET /Visible? get {
+			NIL /OnClose TARGET Send
+		} if
+		NIL /Damage TARGET Send
+		Props {TARGET /Apply 3 -1 roll send} forall
+		TARGET /Visible? get TARGET /Visible? false put
+		NIL /OnSize TARGET Send
+		TARGET /Visible? 3 -1 roll put
+		TARGET /Visible? get {
+			NIL /OnOpen TARGET Send
+		} if
+		NIL /Damage TARGET Send
+		NIL /ShowHilite /MyStack TARGET send
+		dup /Updated? true put
+		Send
+		ReallyReset
+	} if
+} def
+
+/ReplaceModal {	% stack type --
+	pop /SENDER exch def {
+		SENDER Self HideStack
+		/Properties ShowModalStack
+	} AskUser
+} def
+
+/CheckDelete {	% --
+	Sender Self ne TARGET null ne and {
+		/MyStack TARGET send Sender eq Sender TARGET eq or {
+			Self HideStack
+		} if
+	} if
+} def
+
+/OnClose {	% --
+	/TARGET null def
+	/SENDER null def
+} def) BO
+        [ 1 0 0 1 0 0 ] 553 702 null null DG
+        /HelpText (This stack lets you edit the properties of a generic card object.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Field (#9) () BO
+                [ 1 0 0 1 10 650 ] 100 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Face:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /DrawTool (Face) (/ResetValue {/FaceDrawing exch send} def
+/CurrentValue {GetValue} def
+/Check {pop true} def
+/Apply {/FaceDrawing CurrentValue put} def) BO
+                [ 1 0 0 1 10 430 ] 525 220 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true null () DC
+                /HelpText (This drawing tool lets you enter graphics for the button.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /PaperMx [ 1 0 0 1 20.5 -292 ] def
+                /PaperColor 1 1 1 rgbcolor def
+                /PaperOutsideColor 0.8 0.8 0.8 rgbcolor def
+                /MarkerColor 0 0 0 rgbcolor def
+                /GridColor 0.95 0.95 0.95 rgbcolor def
+                /ActiveColor 0.8 0.8 0.8 rgbcolor def
+                /Grid 4 def
+                /GridLine 8 def
+                /GridLines? true def
+                /Editable? true def
+                /Objects [ BD MX 152 448 112 -112 true 1 0 0 true 0.5 0.5 0.75 5 32 RR ED BD MX 144
+                    328 128 128 false Bl false Wh 1 DR [ MX 0 128 128 -128 false Bl false Wh 1 OV MX
+                    24 104 80 -80 false Bl true 1 1 0 1 24 RR MX 72 96 16 -24 false Bl true 1 0 0 1
+                    OV MX 40 96 16 -24 false Bl true 1 0 0 1 OV MX 40 56 48 -24 false Bl true Bl 1
+                    320 220 PI MX 32 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 40 112 8 -8 true
+                    1 0 0 true 0 0.75 0.5 2 0 LI MX 48 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX
+                    56 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 64 112 8 -8 true 1 0 0 true 0
+                    0.75 0.5 2 0 LI MX 72 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 80 112 8 -8
+                    true 1 0 0 true 0 0.75 0.5 2 0 LI MX 40 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0
+                    LI MX 48 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 56 24 8 -8 true 1 0 0 true
+                    0 0.75 0.5 2 0 LI MX 64 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 72 24 8 -8
+                    true 1 0 0 true 0 0.75 0.5 2 0 LI MX 80 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0
+                    LI MX 88 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 96 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 88 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 80 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 72 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 64 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 56 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 112 48 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 88 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 80 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 72 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 64 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 56 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 48 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI -1.83691e-16 -1 1
+                    -1.83691e-16 24 40 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 44 88 8 -8 false Bl
+                    true 0 0 1 1 OV MX 76 88 8 -8 false Bl true 0 0 1 1 OV ] ME ED ] def
+            DO /Field (#10) () BO
+                [ 1 0 0 1 10 405 ] 100 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Hour Hand:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /DrawTool (HourHand) (/ResetValue {/HourHandDrawing exch send} def
+/CurrentValue {GetValue} def
+/Check {pop true} def
+/Apply {/HourHandDrawing CurrentValue put} def) BO
+                [ 1 0 0 1 10 235 ] 530 170 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false null () DC
+                /HelpText (This drawing tool lets you enter graphics for the button.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /PaperMx [ 4 0 0 4 -1357 -1677 ] def
+                /PaperColor 1 1 1 rgbcolor def
+                /PaperOutsideColor 0.8 0.8 0.8 rgbcolor def
+                /MarkerColor 0 0 0 rgbcolor def
+                /GridColor 0.95 0.95 0.95 rgbcolor def
+                /ActiveColor 0.8 0.8 0.8 rgbcolor def
+                /Grid 1 def
+                /GridLine 2 def
+                /GridLines? true def
+                /Editable? true def
+                /Objects [ BD MX 380 428 34 20 true 0 0 1 true 0 1 0 2 [ 6 16 8 16 8 18 10 20 12 20
+                    12 18 14 16 18 16 20 18 20 20 22 20 24 18 24 14 26 16 34 16 34 12 30 8 24 8 24 0
+                    18 0 18 4 20 6 18 8 8 8 4 4 4 6 2 8 2 10 0 12 4 12 4 14 6 14 ] PO ED ] def
+            DO /Field (#12) () BO
+                [ 1 0 0 1 10 210 ] 115 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Minute Hand:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /DrawTool (MinuteHand) (/ResetValue {/MinuteHandDrawing exch send} def
+/CurrentValue {GetValue} def
+/Check {pop true} def
+/Apply {/MinuteHandDrawing CurrentValue put} def) BO
+                [ 1 0 0 1 10 40 ] 530 170 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false null () DC
+                /HelpText (This drawing tool lets you enter graphics for the button.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /PaperMx [ 1 0 0 1 -275 -487 ] def
+                /PaperColor 1 1 1 rgbcolor def
+                /PaperOutsideColor 0.8 0.8 0.8 rgbcolor def
+                /MarkerColor 0 0 0 rgbcolor def
+                /GridColor 0.95 0.95 0.95 rgbcolor def
+                /ActiveColor 0.8 0.8 0.8 rgbcolor def
+                /Grid 1 def
+                /GridLine 8 def
+                /GridLines? true def
+                /Editable? true def
+                /Objects [ BD MX 388 520 236 84 true 0.75 0 1 true 0.94 0.94 0.94 9 [ 0 48 88 84 132
+                    48 172 80 196 36 236 56 188 0 164 40 116 8 84 52 0 20 ] PO ED ] def
+            DO /Button (#1) (/Action {	% --
+	NIL /Reset MyStack Send
+} def) BO
+                [ 1 0 0 1 300 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+                /HelpText (Reset the properties to what they were before you made any changes.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#2) (/Action {	% --
+	NIL /Apply MyStack Send
+} def) BO
+                [ 1 0 0 1 380 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+                /HelpText (Apply the properties to the object.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#3) (/Action {	% --
+	NIL /Done MyStack Send
+} def) BO
+                [ 1 0 0 1 460 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+                /HelpText (Dismiss the properties window.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Thu 16 Jan 1992 13:43) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 552 700 false Bl false Wh 1 DR [ MX 0 0 552 700 true Bl true 1 0.87
+            0.75 1 RE MX 6 671 92.501 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
+            (Clock Editor) ] TE MX 8 672.2 92.501 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left
+            [ (Clock Editor) ] TE MX 8 672 536 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI ] 64 -40 ME
+            ED def
+        /StackPath { 0 0 moveto 0 701 lineto 553 701 lineto 553 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 11 def
+        /ScreenY 20 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

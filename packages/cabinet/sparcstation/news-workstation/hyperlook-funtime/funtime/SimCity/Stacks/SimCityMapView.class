@@ -1,0 +1,69 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityMapView.class: the map view, a shared canvas
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMapView.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SharedView FindBaseClass [ ] classbegin
+    /MyView /SimCityMap def
+    /Model null def
+    /ConnectModel { shareddict /SharedModels get MyView null ?get /Model exch def } def
+    /destroy { /Sim unpromote /destroy super send } def
+    /EditorModel {
+        shareddict /SharedModels get /SimCityEditor null ?get dup null ne {
+            /EditorModel 1 index promote
+        } if
+    } def
+    /OnOpen { /OnOpen super send ConnectModel } def
+    /Draw {
+        NeedsDraw? {
+            Model null eq { 0 0 Width Height rectpath FillColor setcolor fill } { PaintView } ifelse
+        } if
+    } def
+    /UpdateModel { pop pop pop pop Opened { PaintView } if } def
+    /PaintView {
+        Model dup null eq { pop } {
+            gsave
+            SetCanvas 0 0 Width Height rectpath clip
+            newpath
+            begin
+                canvas width height end
+                scale
+                dup null eq { pop clippath FillColor setcolor fill } {
+                    imagecanvas
+                    TileTransform 0 setlinewidth
+                    1 1 0 setrgbcolor
+                    EditorModel dup null eq { pop } {
+                        /views get { /ViewRect { [ 0 0 0 0 ] } ?get aload pop rectpath } forall
+                        stroke
+                    } ifelse
+                } ifelse
+                grestore
+        } ifelse
+    } def
+    /ViewTransform { InitMatrix } def
+    /TileTransform { ViewTransform 3 3 scale 0 100 translate 1 -1 scale } def
+    /DoInertia? false def
+    /OnMouse { /DoInertia? LastEvent /Name get PointButton eq def MouseDrag } def
+    /FreezeAll {
+        EditorModel dup null eq { pop } { /views get { /PanStop exch send } forall } ifelse
+    } def
+    /MouseDrag {
+        EditorModel dup null eq { pop } {
+            gsave
+            SetCanvas TileTransform true LastEvent begin
+                XLocation YLocation end
+                4 -1 roll /views get {
+                    2 index 2 index /ViewRect 3 index send
+                    aload pop pointinrect? {
+                        ViewTransform -3 16 div dup scale
+                        DoInertia? { /DoDragInertia } { /DoDrag } ifelse
+                        exch send
+                        3 -1 roll pop false 3 1 roll exit
+                    } { pop } ifelse
+                } forall
+                pop pop { FreezeAll } if
+                grestore
+        } ifelse
+    } def
+classend

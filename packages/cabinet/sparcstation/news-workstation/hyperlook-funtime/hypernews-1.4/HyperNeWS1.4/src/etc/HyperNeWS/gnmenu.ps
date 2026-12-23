@@ -1,0 +1,837 @@
+
+% "@(#)gnmenu.ps 3.3 5/18/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	gnmenu.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define pop-up menus.
+
+/MenuFunctionNames dictbegin
+	/FunctionL1	1	def
+	/FunctionL2	2	def
+	/FunctionL3	3	def
+	/FunctionL4	4	def
+	/FunctionL5	5	def
+	/FunctionL6	6	def
+	/FunctionL7	7	def
+	/FunctionL8	8	def
+	/FunctionL9	9	def
+	/FunctionL10	10	def
+	/FunctionF1	11	def
+	/FunctionF2	12	def
+	/FunctionF3	13	def
+	/FunctionF4	14	def
+	/FunctionF5	15	def
+	/FunctionF6	16	def
+	/FunctionF7	17	def
+	/FunctionF8	18	def
+	/FunctionF9	19	def
+	/FunctionF10	20	def
+	/FunctionR1	21	def
+	/FunctionR2	22	def
+	/FunctionR3	23	def
+	/FunctionR4	24	def
+	/FunctionR5	25	def
+	/FunctionR6	26	def
+	/FunctionR7	27	def
+	/FunctionR8	28	def
+	/FunctionR9	29	def
+	/FunctionR10	30	def
+	/FunctionR11	31	def
+	/FunctionR12	32	def
+	/FunctionR13	33	def
+	/FunctionR14	34	def
+	/FunctionR15	35	def
+dictend def
+
+/MenuInActive	0	def
+/MenuActive	1	def
+/MenuMarked	2	def
+/MenuKeyFlag	4	def
+/MenuMask	16#3FFF	def
+/MenuLineStr	(-)	def
+/MenuLine	{MenuLineStr MenuInActive nullproc} def
+
+/MenuKey { % str -- int
+	dup type /stringtype ne {
+		MenuFunctionNames 1 index known {
+			MenuFunctionNames exch get
+			128 mul MenuKeyFlag or
+		} {
+			pop 0
+		} ifelse
+	} {
+		dup length 1 eq {
+			0 get dup 97 ge 1 index 122 le and {32 sub} if
+			128 mul MenuKeyFlag or
+		} {
+			pop 0
+		} ifelse
+	} ifelse
+	MenuActive or
+} def
+
+
+/GNMenu Object
+dictbegin
+	/MenuDict		null def
+	/MenuWidth		0 def
+	/MenuHeight		0 def
+	/MenuNrItems		0 def
+	/MenuItemWidth		0 def
+	
+	/MenuCanvas		null def
+
+	/MenuValue		0 def
+	/MenuLastValue		0 def
+	/MenuInterests		null def
+	/MenuPullPoint		0 def
+	/MenuFillColor		[1 1 1 1] def
+	/MenuShadowColor	[0.4 0.4 0.4 .4] def
+dictend
+classbegin
+	/MenuFont		/Times-Roman findfont 14 scalefont def
+	/MenuInActiveFont	/Times-Italic findfont 14 scalefont def
+	/MenuItemHeight 	MenuFont fontheight  3 add def
+	/MenuLeftMargin		10 def
+	/MenuRightMargin	10 def
+	/MenuTopMargin		5 def
+	/MenuBottomMargin	5 def
+	/MenuBorderColor	[0 0 0 0] def
+	/MenuTextColor		[0 0 0 0] def
+	/MenuShadowWidth	3 def
+	/MenuDictSize		3 def
+	/MenuMarkMargin		4 def
+	/MenuPullMargin		15 def
+	/MenuPullMax		100 def
+	/MenuPullMin		25 def
+	/MenuMaxY		0 def
+	/MenuMaxX		0 def
+	/MenuIndex		0 def
+	/MenuStack		[] def
+
+	/MenuItemString	{
+		MenuDict exch 1 sub MenuDictSize mul cvi get
+	} def
+
+	/MenuItemFlags	{
+		MenuDict exch 1 sub MenuDictSize mul 1 add cvi get
+	} def
+
+	/MenuItemAction	{
+		MenuDict exch 1 sub MenuDictSize mul 2 add cvi get
+	} def
+
+	/MenuItemKey {
+		MenuItemFlags 128 Idiv 
+	} def
+
+	/MenuItemPull? {
+		MenuItemAction isarray? not
+	} def
+
+	/MenuItemActive? {
+		MenuItemFlags MenuActive and 0 ne
+	} def
+
+	/MenuItemMarked? {
+		MenuItemFlags MenuMarked and 0 ne
+	} def
+
+	/MenuKey? {
+		MenuItemFlags MenuKeyFlag and 0 ne
+	} def
+
+	/MenuKeyString { % key - str
+		dup 35 le {
+			dup 10 le {
+				(L%)
+			} {
+				dup 20 le {
+					10 sub (F%)
+				} {
+					20 sub (R%)
+				} ifelse
+			} ifelse
+			exch 1 array astore sprintf
+		} {
+			(# ) dup 3 -1 roll 1 exch put
+		} ifelse
+	} def
+
+	/layout {
+		MenuFont setfont
+		/MenuNrItems MenuDict length MenuDictSize Idiv store
+		/MenuHeight MenuNrItems MenuItemHeight mul 
+			MenuTopMargin add MenuBottomMargin add store
+		/MenuItemWidth 0 store
+		1 1 MenuNrItems { 
+			dup MenuKey? {
+				dup MenuKeyString 
+				stringwidth pop 10 add
+			} {0} ifelse
+			1 index MenuItemPull? {10 add} if
+			exch MenuItemString 
+			stringwidth pop add
+			MenuItemWidth max 
+			/MenuItemWidth exch store
+		} for
+		/MenuWidth 
+			MenuItemWidth 
+			MenuLeftMargin add 
+			MenuRightMargin add floor store
+		/MenuPullPoint
+			MenuWidth MenuPullMin sub MenuPullMax min store
+	} def
+
+	/new {
+		/new super send begin
+			/SetCursor where {pop} {HyperNeWS begin} ifelse
+			CopyObject /MenuDict exch def
+			layout
+			currentdict
+		end
+	} def
+
+	/TopMenu	{	% -- menu
+		% return the topmost menu
+		MenuStack 0 get
+	} def
+
+	/TopCanvas {	% -- canvas
+		% return the topmost canvas
+		MenuStack 0 get /MenuCanvas get
+	} def
+
+	/PushMenu {	% x y menu --
+		% Push the menu on the menu stack
+		[exch] MenuStack append /MenuStack exch store
+		/popup TopMenu send
+	} def
+
+	/PopMenu {	% --
+		/popdown TopMenu send
+		MenuStack 1 1000 GetInterval /MenuStack exch store
+	} def
+
+	/WhichMenu {	% canvas -- menu
+		MenuStack {
+			dup /MenuCanvas get 2 index eq {exch pop exit} if pop
+		} forall
+	} def
+
+	/HandleDrag {	% event --
+		TopCanvas setcanvas
+		dup /XLocation get dup 0 ge {
+			1 index /YLocation get dup
+			TopMenu /MenuHeight get le {
+				/MenuSelectItem TopMenu send {PushMenu} if
+			} {
+				pop pop pop
+				MenuStack length 1 gt {
+					PopMenu
+				} {
+					-1 -1 /MenuSelectItem TopMenu send pop
+				} ifelse
+			} ifelse
+		} {
+			pop pop
+			MenuStack length 1 gt {
+				PopMenu
+			} {
+				-1 -1 /MenuSelectItem TopMenu send pop
+			} ifelse
+		} ifelse
+	} def
+
+	/HandleUp {
+		TopMenu /MenuValue get 0 ne {
+			/MenuSelect TopMenu send
+		} {nullproc} ifelse
+		{MenuStack length 0 eq {exit} if PopMenu} loop
+		pause pause
+		{
+			currentprocess /ProcessName
+			(Execute Menu Item) put
+			clearsendcontexts cvx exec
+		} fork pop pop
+	} def
+
+	/MenuEventManager {	% x y --
+		/MenuStack [] store
+		createevent dup begin
+			/Name [/MouseDragged] def
+			/Canvas null def
+			/Exclusivity true def
+		end expressinterest
+		createevent dup begin
+			/Name [PointButton MenuButton AdjustButton] def
+			/Action [UpTransition DownTransition] def
+			/Canvas null def
+			/Exclusivity true def
+		end expressinterest
+		framebuffer setcanvas
+		currentdict PushMenu
+		{
+			clear awaitevent 
+			dup /Name get
+			dup /Damaged eq {
+				pop /Canvas get WhichMenu 
+				/repaint exch send
+			} {
+			dup /MouseDragged eq {
+				pop HandleDrag
+			} {
+				pop /Action get UpTransition eq 
+					{HandleUp exit} if
+			} ifelse} ifelse
+		} loop
+	} def
+
+	/showxy {	% x y --
+		InteractionLock {
+			{
+				currentprocess /ProcessName 
+				(MenuEventManager) put
+				MenuEventManager
+			} fork waitprocess pop
+		} monitor
+		pop pop
+	} def
+
+	/showat {	% event/x y --
+		% interface to the NeWS menus
+		% only used from rootmenu
+		dup type /eventtype eq {pop} {pop pop} ifelse
+		Show
+	} def
+
+	/Show {
+		framebuffer setcanvas
+		currentcursorlocation showxy
+	} def
+
+	/shownow {	% x y --
+		%
+		% 	Make sure we stay on the screen
+		%
+		/SetCursor where {pop} {HyperNeWS begin} ifelse
+		floor exch floor exch
+		gsave framebuffer setcanvas clippath pathbbox
+			/MenuMaxY exch store
+			/MenuMaxX exch MenuWidth sub store pop pop
+		grestore
+		MenuMaxY min MenuHeight max exch MenuMaxX min 0 max exch
+
+		MenuHeight sub
+
+		/MenuCanvas framebuffer newcanvas store 
+		/hand1 MenuCanvas SetCursor
+
+		/MenuLastValue 0 store
+		/MenuValue 0 store
+
+		gsave
+			framebuffer setcanvas translate
+			0 MenuShadowWidth neg
+			MenuWidth MenuShadowWidth add
+			MenuHeight MenuShadowWidth add rectpath
+			MenuCanvas ReshapeCanvas
+		grestore
+		MenuCanvas /Retained false put
+		MenuCanvas /SaveBehind true put
+
+		MenuCanvas CanvasToTop
+		MenuCanvas /Mapped true put
+	} def
+
+	/popup {	% x y --
+		shownow
+		createevent dup begin
+			/Name [/Damaged] def
+			/Canvas MenuCanvas def
+		end dup expressinterest
+		/MenuInterests exch store
+	} def
+
+	/popdown {
+		% pop a menu of the stack
+		TopCanvas /Mapped false put
+		MenuInterests revokeinterest
+		/MenuInterests null store
+	} def
+
+	/DrawMenuItem {
+		dup MenuItemString MenuLineStr eq {
+			pop
+			MenuBorderColor SetColor
+			0 MenuFont fontascent 2 div rmoveto
+			MenuWidth 1 sub 0 rlineto stroke
+		} {
+			dup MenuItemActive?
+				{MenuFont}{MenuInActiveFont} ifelse
+			setfont
+			MenuTextColor SetColor
+			dup MenuItemMarked? {
+				gsave
+				MenuMarkMargin 0 rmoveto
+				<B7> show
+				grestore
+			} if
+			dup MenuItemPull? {
+				gsave
+				MenuWidth MenuPullMargin sub 0 rmoveto
+				<BB> show
+				grestore
+			} {
+				dup MenuKey? {
+					gsave
+					MenuWidth 5 sub 0 rmoveto
+					dup MenuItemKey MenuKeyString rshow 
+					grestore
+				} if
+			} ifelse
+			MenuLeftMargin 0 rmoveto
+			MenuItemString show
+		} ifelse
+	} def
+
+	/InvertItem {
+		MenuValue 0 ne {
+		MenuValue MenuItemActive? {
+			gsave
+				MenuCanvas setcanvas
+				2 
+				MenuHeight MenuTopMargin sub 
+				MenuValue MenuItemHeight mul sub 1 sub
+				MenuWidth 4 sub MenuItemHeight rectpath
+				5 setrasteropcode fill
+			grestore
+		} if } if
+	} def
+
+	/repaint {
+		/SetCursor where {pop} {HyperNeWS begin} ifelse
+		gsave
+			MenuCanvas setcanvas
+			MenuFillColor SetColor
+			0 0 MenuWidth MenuHeight rectpath fill
+			MenuBorderColor SetColor
+			0 1 MenuWidth 1 sub MenuHeight 1 sub rectpath stroke
+			% draw the shadow
+			MenuShadowColor SetColor 
+			MenuShadowWidth dup neg
+			1000 MenuShadowWidth rectpath fill
+			MenuWidth MenuShadowWidth neg 
+			dup neg MenuHeight rectpath fill
+
+			1 1 MenuNrItems {
+				dup MenuItemHeight mul 
+				MenuHeight exch sub MenuFont fontdescent add
+				MenuTopMargin sub 0 exch moveto DrawMenuItem
+			} for
+		grestore
+	} def
+
+	/currentkey {
+		MenuLastValue 0 ne {
+			MenuLastValue MenuItemString
+		} {
+			null
+		} ifelse
+	} def
+
+	/MenuKeySelect { % key - bool
+		false
+		1 1 MenuNrItems {
+			dup MenuKey? {
+				dup MenuItemKey 3 index eq {
+					/MenuValue exch store
+					MenuSelect
+					{
+						currentprocess /ProcessName
+						(Execute Menu Item) put
+						clearsendcontexts cvx exec
+					} fork pop pop
+					true exit
+				} if
+			} if
+			dup MenuItemPull? 1 index MenuItemActive? and {
+				2 index exch MenuItemAction 
+				/MenuKeySelect exch send
+				{pop true exit} if
+			} {pop} ifelse
+		} for
+		exch pop
+	} def
+
+	/MenuKeyEvent { % event - bool
+		begin
+		Action /DownTransition eq {
+			MenuFunctionNames ClientData known {
+				MenuFunctionNames ClientData get
+				MenuKeySelect
+			} {
+				ClientData type /integertype eq
+				currentdict MetaKeyEvent? and {
+					ClientData dup 97 ge
+					1 index 122 le and 
+					{32 sub} if
+					MenuKeySelect
+				} {false} ifelse
+			} ifelse
+		} {false} ifelse
+		end
+	} def
+
+	/MenuSelect {	% -- proc
+		/SetCursor where {pop} {HyperNeWS begin} ifelse
+		MenuValue 1 max 
+		dup MenuItemPull? {
+			/MenuSelect exch MenuItemAction send
+		} {
+			dup MenuItemActive? {
+				dup /MenuLastValue exch store
+				MenuItemAction
+			} {pop nullproc} ifelse
+		} ifelse
+	} def
+
+	/SelectItem {	% n --
+		dup MenuValue ne {
+			InvertItem
+			/MenuValue exch store
+			InvertItem
+		} {pop} ifelse
+	} def
+
+	/MenuSelectItem {	% x y -- x? y? PullMenu? flag
+		/SetCursor where {pop} {HyperNeWS begin} ifelse
+		exch dup 0 le {
+			pop pop 0
+		} {
+			dup MenuWidth ge {
+				pop pop 0
+			} {
+				exch
+				MenuBottomMargin sub MenuItemHeight div floor
+				MenuNrItems exch sub dup 0 le {
+					pop pop 0
+				} {
+					dup MenuNrItems gt {
+						pop pop 0
+					} if
+				} ifelse
+			} ifelse
+		} ifelse
+		SelectItem
+		MenuValue 0 ne {
+			MenuValue MenuItemActive? 
+			MenuValue MenuItemPull? and {
+				MenuPullPoint ge {
+					framebuffer setcanvas
+					MenuCanvas getcanvaslocation
+					exch MenuPullPoint add exch
+					MenuNrItems MenuValue sub 2 add
+					MenuItemHeight mul add 3 sub
+					MenuValue MenuItemAction true
+				} {false} ifelse
+			} {false} ifelse
+		} {false} ifelse
+	} def
+
+	/destroy {
+	} def
+
+	/deleteitem {
+		1 sub MenuDictSize mul /MenuIndex exch store
+		/MenuDict MenuDict MenuIndex arraydelete store
+		/MenuDict MenuDict MenuIndex arraydelete store
+		/MenuDict MenuDict MenuIndex arraydelete store
+		layout
+	} def
+
+	/markitem { % index -
+		dup MenuItemFlags MenuMarked or exch
+		MenuDict exch 1 sub MenuDictSize mul 1 add
+		3 -1 roll put
+	} def
+
+	/unmarkitem { % index -
+		dup MenuItemFlags MenuMask MenuMarked sub and exch
+		MenuDict exch 1 sub MenuDictSize mul 1 add
+		3 -1 roll put
+	} def
+
+	/unmarkall {
+		1 1 MenuNrItems {unmarkitem} for
+	} def
+
+	/activeitem { % index -
+		dup MenuItemFlags MenuActive or exch
+		MenuDict exch 1 sub MenuDictSize mul 1 add
+		3 -1 roll put
+	} def
+
+	/inactiveitem { % index -
+		dup MenuItemFlags MenuMask MenuActive sub and exch
+		MenuDict exch 1 sub MenuDictSize mul 1 add
+		3 -1 roll put
+	} def
+
+	/inactiveall {
+		1 1 MenuNrItems {
+			dup MenuItemString MenuLineStr ne {
+				inactiveitem
+			} {pop} ifelse
+		} for
+	} def
+
+	/activeall {
+		1 1 MenuNrItems {
+			dup MenuItemString MenuLineStr ne {
+				activeitem
+			} {pop} ifelse
+		} for
+	} def
+
+
+	/insertitem {
+		%	index string flags action
+		4 -1 roll 1 sub MenuDictSize mul /MenuIndex exch store
+		MenuDict MenuIndex 3 -1 roll arrayinsert
+		MenuIndex 3 -1 roll arrayinsert
+		MenuIndex 3 -1 roll arrayinsert /MenuDict exch store
+		layout
+	} def
+
+	/changeitem {
+		%	index string flags action
+		4 -1 roll 1 sub MenuDictSize mul /MenuIndex exch store
+		MenuDict MenuIndex 2 add 3 -1 roll put
+		MenuDict MenuIndex 1 add 3 -1 roll put
+		MenuDict MenuIndex 3 -1 roll put
+		layout
+	} def
+	
+	/BindMenu {	% object --
+		1 1 MenuNrItems {
+			dup MenuItemPull? {pop} {
+				dup MenuItemAction 2 index exch BindProc
+				MenuDict 3 -1 roll 1 sub MenuDictSize mul 2 add
+				3 -1 roll put
+			} ifelse
+		} for
+		pop
+	} def
+
+	/GetMenuBar {	% defaulttitle -- menubarlist
+		5 dict begin
+			/Tit exch def
+			/Tmp [] def
+			[
+			1 1 MenuNrItems {
+				dup MenuItemPull? {
+					dup MenuItemString exch MenuItemAction
+				} {
+					dup MenuItemString MenuLineStr ne {
+						[ exch 
+							dup MenuItemString exch
+							dup MenuItemFlags exch
+							MenuItemAction 
+						] Tmp exch append
+						/Tmp exch store
+					} {pop} ifelse
+				} ifelse
+			} for
+			]
+			Tmp length 0 gt {
+				[ Tit Tmp /new GNMenu send] exch append
+			} if
+		end
+	} def
+classend def
+
+/MenuBar Object dictbegin
+
+/MenuBarX	0 def
+/MenuBarY	880 def
+/MenuBarWidth	1152 def
+/MenuBarHeight	20 def
+/MenuBarExtra	20 def
+
+/MenuBarParentCanvas null def
+/MenuBarCanvas null def
+/MenuBarFillColor	[1 1 1 1] def
+/MenuBarColor		[0 0 0 0] def
+/MenuBarFont		/Times-Roman findfont 14 scalefont def
+
+/MenuBarList	[] def
+/MenuBarInverted? false def
+
+dictend
+classbegin
+
+/new {	%	list parent	-- object
+	/new super send begin
+		/MenuBarParentCanvas exch store
+		MenuBarParentCanvas NewCanvas /MenuBarCanvas exch store
+		/MenuBarList exch store
+
+		MenuBarCanvas CanvasInfo begin
+			/OnUpdate 	/repaint def
+			/OnLeft 	/ClickMenuBar def
+			/OnRight 	/ClickMenuBar def
+			/OnMiddle 	/ClickMenuBar def
+		end
+		/hand2 MenuBarCanvas SetCursor
+		currentdict
+	end
+} def
+
+/reshape {	% x y w h --
+	MenuBarParentCanvas setcanvas
+	/MenuBarHeight exch store
+	/MenuBarWidth exch store
+	/MenuBarY exch store
+	/MenuBarX exch store
+
+	MenuBarX MenuBarY translate
+	0 0 MenuBarWidth MenuBarHeight rectpath
+	MenuBarCanvas ReshapeCanvas
+} def
+
+/destroy {
+	MenuBarCanvas DestroyCanvas
+} def
+
+/Show {
+	MenuBarCanvas MapCanvas
+} def
+
+/Hide {
+	MenuBarCanvas UnMapCanvas
+} def
+
+/repaint {
+	gsave
+		/MenuBarInverted? false store
+		MenuBarCanvas setcanvas
+		MenuBarFillColor SetColor
+		0 0 MenuBarWidth MenuBarHeight rectpath fill
+		MenuBarColor SetColor
+		0 1 MenuBarWidth 1 sub MenuBarHeight 1 sub rectpath stroke
+		MenuBarFont setfont
+		MenuBarExtra 10 add 5 moveto
+		MenuBarList {
+			dup type /stringtype eq {
+				show
+				20 0 rmoveto
+			} {pop} ifelse
+		} forall
+	grestore
+} def
+
+/MenuBarPos {	% n -- x1 w
+	0 1 index 0 1 3 -1 roll 1 sub {
+		MenuBarList exch get dup type /stringtype eq {
+			stringwidth pop add 20 add
+		} {pop} ifelse
+	} for
+	% n x1 <--
+	MenuBarExtra add
+	exch MenuBarList exch get stringwidth pop 20 add 
+} def
+
+/ClickMenuBar {	% --
+	MenuBarFont setfont
+	0 LastEvent /XLocation get MenuBarExtra sub
+	MenuBarList {
+		dup type /stringtype eq {
+			stringwidth pop sub 20 sub
+		} {pop} ifelse
+		dup 0 le {exit} if
+		exch 1 add exch
+	} forall
+	0 le {
+		dup MenuBarPos 
+		MenuBarCanvas setcanvas
+		2 copy 1 exch 19 rectpath 5 setrasteropcode fill 
+		/MenuBarInverted? true store
+		% nr x1 x2
+		2 index 1 add MenuBarList exch get dup type /dicttype eq {
+			% nr x1 x2 menu
+			framebuffer setcanvas
+			MenuBarCanvas getcanvaslocation
+			% nr x1 x2 menu x y
+			exch 4 index add exch 1 add 3 -1 roll 
+			/showxy exch send
+			MenuBarCanvas setcanvas
+		} {
+			0 1 40 {pop pause} for
+		} ifelse
+		% erase the hilited item
+		MenuBarInverted? {
+			1 exch 20 rectpath 5 setrasteropcode fill pop
+		} if
+	} {pop} ifelse
+} def
+
+/AddMenu {	% menu title --
+	false 0 1 MenuBarList length 1 sub {
+		% menu title bool index
+		MenuBarList 1 index get 3 index eq {
+			MenuBarList exch 1 add 5 -1 roll put
+			pop pop true exit
+		} {pop} ifelse
+	} for
+	not {
+		exch [ 3 1 roll ] MenuBarList exch append
+		/MenuBarList exch store
+		repaint
+	} if
+} def
+
+classend def
+
+/ConvertLiteMenu {	% litemenu -- GNMenu
+	[ 
+		exch /MenuItems get {
+			dup /Key get (=>) search {3 1 roll pop pop} if
+			exch MenuActive exch
+			dup /Menu get type /dicttype eq {
+				/Menu get ConvertMenu
+			} {
+				/Action get
+			} ifelse
+		} forall
+	] /new GNMenu send
+} def
+
+/ConvertLookMenu { % lookmenu -- GNMenu
+        10 dict begin
+        /I 0 def
+        [
+                exch /Items get {
+                        dup /Key get /Thing get exch
+                        dup /Enabled? get MenuActive MenuInActive ifelse exch
+                        dup /SubList get dup null ne {
+                                exch pop ConvertMenu
+                        } {
+                                pop /Action get dup null eq {
+                                        pop nullproc
+                                } {
+                                        [exch I exch aload pop] cvx
+                                } ifelse
+                        } ifelse
+                        /I I 1 add store
+                } forall
+        ] /new GNMenu send
+        end
+} def
+
+/ConvertMenu {	% menu -- GNMenu
+	dup /MenuItems known {ConvertLiteMenu} {ConvertLookMenu} ifelse
+} def

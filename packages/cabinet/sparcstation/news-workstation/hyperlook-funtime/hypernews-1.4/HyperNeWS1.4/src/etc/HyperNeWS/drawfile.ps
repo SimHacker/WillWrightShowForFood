@@ -1,0 +1,318 @@
+
+% "@(#)drawfile.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% FILE:	drawfile.ps by Arthur van Hoff, (c)1989 Turing Institute
+% Saving/Loading drawings.
+%
+%	These routines allow drawings to be saved to and loaded
+%	from files. Duplicate objects are saved only once.
+%	The file format used is upward compatible with the old file format.
+%
+
+/SaveDrawDict 100 dict dup begin
+/Save? {		% -- flag
+	HB currentdict known {
+		WF HB currentdict get WriteObject
+		WF (#g) WriteString false
+	} {
+		HB currentdict OC put
+		/OC OC 1 add store true
+	} ifelse
+} def
+/SaveNumber {	% number
+	WF exch WriteObject
+} def
+/SaveColor {	% color
+	0 1 index {add} forall
+	dup 4 eq {
+		WF (WH) WriteString
+		pop pop
+	} {
+		0 eq {
+			WF (BL) WriteString
+			pop
+		} {
+			{SaveNumber} forall
+		} ifelse
+	} ifelse
+} def
+/SaveMx {	% matrix
+	dup 0 get 1 eq 
+	1 index 1 get 0 eq and
+	1 index 2 get 0 eq and 
+	1 index 3 get 1 eq and {
+		WF (MX) WriteString
+		dup 4 get SaveNumber
+		5 get SaveNumber
+	} {
+		{SaveNumber} forall
+	} ifelse
+} def
+/Parameters {	% list
+	{cvx exec dup type cvx exec} forall
+} def
+/DefaultParameters {
+	% Matrix
+	Matrix SaveMx
+	% w h
+	w SaveNumber h SaveNumber
+	% Stroke
+	Stroke? {
+		WF true WriteObject 
+		StrokeColor SaveColor
+	} {
+		WF dup false WriteObject (BL) WriteString
+	} ifelse
+	% Fill
+	Fill? {
+		WF true WriteObject 
+		FillColor SaveColor
+	} {
+		WF dup false WriteObject (WH) WriteString
+	} ifelse
+	% LineWidth
+	currentdict /LineWidth known {
+		LineWidth SaveNumber
+	} {
+		WF (1) WriteString
+	} ifelse
+} def
+/Drawing {
+	DefaultParameters
+	WF (DR [) WriteStringLn
+	Members {begin Save? {Type cvx exec} if end} forall 
+	WF (] ME) WriteStringLn
+} def
+/DrawLine {
+	DefaultParameters [/Arrow] Parameters
+	WF (LI) WriteStringLn
+} def
+/DrawArc {
+	DefaultParameters [/Arrow] Parameters
+	WF (AR) WriteStringLn
+} def
+/DrawPoly {
+	DefaultParameters [/Points] Parameters
+	WF (PO) WriteStringLn
+} def
+/DrawSpline {
+	DefaultParameters [/Points] Parameters
+	WF (SP) WriteStringLn
+} def
+/DrawRect {
+	DefaultParameters 
+	WF (RE) WriteStringLn
+} def
+/DrawRRect {
+	DefaultParameters [/Corner] Parameters
+	WF (RR) WriteStringLn
+} def
+/DrawOval {
+	DefaultParameters 
+	WF (OV) WriteStringLn
+} def
+/DrawPie {
+	DefaultParameters [/d1 /d2] Parameters
+	WF (PI) WriteStringLn
+} def
+/DrawText {
+	DefaultParameters [/FontName /Align /Text] Parameters
+	WF (TE) WriteStringLn
+} def
+/DrawPict {
+	DefaultParameters 
+	PictFile RetractFileName
+	WF exch WriteObject
+	WF (IM) WriteStringLn
+} def
+/DrawEPS {
+	DefaultParameters
+	EPSData begin
+	WF Creator WriteObject
+	WF Title WriteObject
+	WF CreationDate WriteObject
+	WF TemplateBox WriteObject
+	WF BoundingBox WriteObject
+	WF (EPSS) WriteStringLn
+	/Program load dup type cvx exec
+	%WF /Program load dup type cvx exec
+	end
+	WF (EPS) WriteStringLn
+} def
+
+% The following definitions are used when an EPS program is saved.
+/nulltype {WF null WriteObject} def
+/marktype {WF ([) WriteString} def
+/booleantype {WF exch WriteObject} def
+/dicttype {
+	dup maxlength WF exch WriteObject
+	WF (dict begin) WriteStringLn
+	{
+		exch dup type cvx exec
+		dup type cvx exec
+		WF (def) WriteStringLn
+	} SortAll
+	WF (currentdict end) WriteStringLn
+} def
+/arraytype {
+	WF 1 index xcheck ({) ([) ifelse WriteString
+	dup {dup type cvx exec} forall
+	WF exch
+	xcheck {(}) WriteStringLn} {(]) WriteString} ifelse
+} def                                                     
+/operatortype {
+	100 string Cvs 1 1 index length 2 sub getinterval
+	WF exch WriteString
+} def
+/packedarraytype /arraytype load def
+/nametype /booleantype load def
+/integertype /booleantype load def
+/realtype /booleantype load def
+/stringtype /booleantype load def
+/savetype /nulltype load def
+/filetype /nulltype load def
+/fonttype /nulltype load def
+/canvastype /nulltype load def
+/colormapentrytype /nulltype load def
+/colormaptype /nulltype load def
+/colortype /nulltype load def
+/cursortype /nulltype load def
+/environmenttype /nulltype load def
+/eventtype /nulltype load def
+/graphicsstatetype /nulltype load def
+/monitortype /nulltype load def
+/pathtype /nulltype load def
+/processtype /nulltype load def
+/visualtype /nulltype load def
+
+% end of SaveDrawDict
+end def
+
+/LoadDrawDict 100 dict dup begin
+/LoadObject {	% Matrix w h stroke? strokecolor fill? fillcolor linewidth type -- obj
+	/Type exch def
+	/LineWidth exch def
+	4 array astore /FillColor exch def
+	/Fill? exch def
+	4 array astore /StrokeColor exch def
+	/Stroke? exch def
+	/h exch def
+	/w exch def
+	6 array astore /Matrix exch def
+	OL OC currentdict put
+	/OC OC 1 add store
+	currentdict end
+} def
+/#g {	% index -- object
+	OL exch get
+} def
+/DR {	% param.. Members -- obj
+	25 dict begin 
+	/Drawing LoadObject
+} def
+/ME {	% obj Members -- obj
+	1 index exch /Members exch put
+} def
+/LI {	% param.. Arrow -- obj
+	25 dict begin
+	/Arrow exch def
+	/DrawLine LoadObject
+} def
+/AR {	% param.. Arrow -- obj
+	25 dict begin
+	/Arrow exch def
+	/DrawArc LoadObject
+} def
+/PO {	% param.. Points -- obj
+	25 dict begin
+	/Points exch def
+	/DrawPoly LoadObject
+} def
+/SP {	% param.. Points -- obj
+	25 dict begin
+	/Points exch def
+	/DrawSpline LoadObject
+} def
+/RE {	% param.. -- obj
+	25 dict begin
+	/DrawRect LoadObject
+} def
+/RR {	% param.. Corner -- obj
+	25 dict begin
+	/Corner exch def
+	/DrawRRect LoadObject
+} def
+/OV {	% param.. -- obj
+	25 dict begin
+	/DrawOval LoadObject
+} def
+/PI {	% param.. d1 d2 -- obj
+	25 dict begin
+	/d2 exch def
+	/d1 exch def
+	/DrawPie LoadObject
+} def
+/TE {	% param.. FontName Align Text -- obj
+	25 dict begin
+	/Text exch def
+	/Align exch def
+	/FontName exch def
+	/DrawText LoadObject
+} def
+/IM {	% param.. PictFile --
+	25 dict begin
+	/PictFile exch def
+	/DrawPict LoadObject
+} def
+/EPSS {	% param... -- param... boolean
+	currentautobind false setautobind
+} def
+/EPS {	% param.. Creator Title CreationDate TemplateBox BoundingBox boolean Program --
+	25 dict begin
+		25 dict begin
+		/Program exch def
+		dup type /booleantype eq {setautobind} if
+		/BoundingBox exch def
+		/TemplateBox exch def
+		/CreationDate exch def
+		/Title exch def
+		/Creator exch def
+		currentdict end /EPSData exch def
+	/DrawEPS LoadObject
+} def
+/BL {0 0 0 0} def
+/WH {1 1 1 1} def
+/MX {1 0 0 1} def
+end def
+
+/WriteDraw {	% object file
+	SaveDrawDict begin 
+		/HB 2000 dict def
+		/OC 0 def
+		/WF exch def
+		WriteInit
+		WF (BeginDrawing) WriteStringLn
+		begin Save? {Type cvx exec} if end
+		WF (EndDrawing) WriteStringLn
+		WF CloseFile
+		currentdict /OC undef
+		currentdict /HB undef
+		currentdict /WF undef
+	end
+} def
+
+/WriteDrawing {	% filename drawobject --
+	exch (w) file WriteDraw
+} def
+
+/BeginDrawing { % --
+	LoadDrawDict begin 
+	/OL 2000 array def
+	/OC 0 def
+} def
+
+/EndDrawing { % --
+	currentdict /OL undef
+	currentdict /OC undef
+	end
+} def

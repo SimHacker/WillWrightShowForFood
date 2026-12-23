@@ -1,0 +1,209 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/vscroll.ps: vertical scroll bar procedures, shared by List, Text and DrawTool (from vscroll.pdb)
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/vscroll.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /VScrollBar dictbegin
+    /VScrollX 0 def
+    /VScrollY 0 def
+    /VScrollH 100 def
+    /VScrollValue 0 def
+    /VScrollMax 100 def
+    /VScrollPageSize 25 def
+    /VScrollLineSize 1 def
+    /ScrollColor 0.5 0.5 0.5 rgbcolor def
+    /ScrollStroke 0 0 0 rgbcolor def
+    /ScrollFill 0.95 0.95 0.95 rgbcolor def
+    /ScrollPreview 2 def
+    /VScrollPos -2 def
+    /VScrollDownArrowPath {
+        9.5 5 moveto
+        6 6 rlineto
+        -3 0 rlineto
+        0 3 rlineto
+        -6 0 rlineto
+        0 -3 rlineto
+        -3 0 rlineto
+        6 -6 rlineto
+    } def
+    /VScrollUpArrowPath {
+        9.5 VScrollH 4 sub moveto
+        6 -6 rlineto
+        -3 0 rlineto
+        0 -3 rlineto
+        -6 0 rlineto
+        0 3 rlineto
+        -3 0 rlineto
+        6 6 rlineto
+    } def
+    /VScrollVal2Pos {
+        VScrollH 57 gt { VScrollMax 0 gt } { false } ifelse
+        {
+            VScrollMax 0 VScrollMax 4 -1 roll min max sub VScrollH 55 sub mul VScrollMax div 20 add
+        } { pop -1 } ifelse
+        cvi
+    } def
+    /VScrollPos2Val {
+        0 VScrollMax VScrollH 4 -1 roll sub 35 sub VScrollMax mul VScrollH 55 sub div round min max
+            cvi
+    } def
+    /VScrollDraw {
+        gsave
+        initclip
+        newpath
+        VScrollX VScrollY translate
+        VScrollH 38 gt {
+            VScrollH 57 gt { VScrollMax 0 gt } { false } ifelse
+            {
+                1 1 17 17 rectpath 1 VScrollH 1 sub 17 -17 rectpath ScrollFill SetColor fill
+                1 19 17 VScrollH 38 sub rectpath ScrollColor
+            } { 0 1 18 VScrollH 1 sub rectpath ScrollFill } ifelse
+            SetColor fill
+            1 19 moveto
+            17 0 rlineto
+            1 VScrollH 18 sub moveto
+            17 0 rlineto
+            VScrollDownArrowPath VScrollUpArrowPath
+        } { 0 0 19 VScrollH rectpath ScrollFill SetColor fill } ifelse
+        0 1 18 VScrollH 1 sub rectpath ScrollStroke SetColor stroke
+        VScrollH 57 gt {
+            VScrollMax 0 gt {
+                /VScrollPos VScrollValue VScrollVal2Pos promote 1 VScrollPos 16 16 rectpath gsave
+                ScrollFill SetColor fill
+                grestore
+                stroke
+            } { /VScrollPos -1 promote } ifelse
+        } { /VScrollPos -1 promote } ifelse
+        grestore
+    } def
+    /VScrollUpd {
+        dup 0 lt { 1 19 17 VScrollH 38 sub rectpath ScrollFill SetColor fill } {
+            VScrollPos 0 lt { 1 19 17 VScrollH 38 sub } { 1 VScrollPos 1 sub 17 17 } ifelse
+            rectpath ScrollColor SetColor fill
+            1 1 index 16 16 rectpath gsave
+            ScrollFill SetColor fill
+            grestore
+            ScrollStroke SetColor stroke
+        } ifelse
+        /VScrollPos exch promote
+    } def
+    /VScrollUpdate {
+        VScrollValue VScrollVal2Pos dup VScrollPos ne {
+            gsave
+            initclip
+            newpath
+            VScrollX VScrollY translate
+            VScrollUpd grestore
+        } { pop } ifelse
+    } def
+    /HScrollDy null def
+    /VScrollJump { /VScrollValue VScrollValue 3 -1 roll add promote } def
+    /VScrollUp {
+        VScrollValue min cvi dup 0 ne {
+            gsave
+            neg VScrollJump grestore
+            VScrollValue VScrollVal2Pos dup VScrollPos ne { VScrollUpd } { pop } ifelse
+        } { pop } ifelse
+    } def
+    /VScrollDown {
+        VScrollMax VScrollValue sub min cvi dup 0 ne {
+            gsave
+            VScrollJump grestore
+            VScrollValue VScrollVal2Pos dup VScrollPos ne { VScrollUpd } { pop } ifelse
+        } { pop } ifelse
+    } def
+    /VScrollThumbTrack {
+        tracky HScrollDy add VScrollPos2Val ScrollPreview 1 ge {
+            VScrollValue neg cvi add dup 0 ne {
+                gsave
+                VScrollJump grestore
+                VScrollValue VScrollVal2Pos dup VScrollPos ne { VScrollUpd } { pop } ifelse
+            } { pop }
+        } { VScrollVal2Pos dup VScrollPos ne { VScrollUpd } { pop } } ifelse
+        ifelse
+    } def
+    /VScrollOnMouse {
+        gsave
+        initclip
+        newpath
+        VScrollX VScrollY translate
+        LastX LastY 0 0 19 VScrollH pointinrect? not { grestore false } {
+            LastY 19 lt {
+                newpath
+                VScrollDownArrowPath ScrollStroke SetColor fill
+                gsave
+                ScrollThresh ScrollDelay [ VScrollLineSize /VScrollDown cvx ] track_timed pop
+                    grestore
+                newpath
+                VScrollDownArrowPath gsave
+                ScrollFill SetColor fill
+                grestore
+                ScrollStroke SetColor stroke
+            } {
+                LastY VScrollH 19 sub gt {
+                    newpath
+                    VScrollUpArrowPath ScrollStroke SetColor fill
+                    gsave
+                    ScrollThresh ScrollDelay [ VScrollLineSize /VScrollUp cvx ] track_timed pop
+                        grestore
+                    newpath
+                    VScrollUpArrowPath gsave
+                    ScrollFill SetColor fill
+                    grestore
+                    ScrollStroke SetColor stroke
+                } {
+                    VScrollH 57 gt {
+                        VScrollMax 0 gt {
+                            LastY VScrollPos lt {
+                                ScrollPreview 2 ge {
+                                    0 VScrollPageSize 1 sub exch sub 1 add 0 max {
+                                        1 VScrollDown
+                                    } repeat
+                                } { VScrollPageSize cvi VScrollDown }
+                            } {
+                                LastY VScrollPos 16 add gt {
+                                    ScrollPreview 2 ge {
+                                        0 VScrollPageSize 1 sub exch sub 1 add 0 max {
+                                            1 VScrollUp
+                                        } repeat
+                                    } { VScrollPageSize cvi VScrollUp } ifelse
+                                } {
+                                    /HScrollDy VScrollPos LastY sub promote /VScrollThumbTrack track pop ScrollPreview 1 lt {
+                                        VScrollPos VScrollPos2Val VScrollValue sub cvi dup 0 ne {
+                                            gsave
+                                            VScrollJump grestore
+                                            VScrollValue VScrollVal2Pos dup VScrollPos ne {
+                                                VScrollUpd
+                                            } { pop } ifelse
+                                        } { pop } ifelse
+                                    } if
+                                }
+                            } ifelse
+                            ifelse
+                        } if
+                    } if
+                } ifelse
+            } ifelse
+            grestore
+            true
+        } ifelse
+    } def
+dictend
+def

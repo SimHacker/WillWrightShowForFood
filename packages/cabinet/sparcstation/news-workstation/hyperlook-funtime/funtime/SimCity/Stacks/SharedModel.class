@@ -1,0 +1,112 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SharedModel.class: a model shared between the client and the server through a shared file canvas
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedModel.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+ClassCanvas [ /Width /Height /Depth /Lock /Waiting /Grabbed? ] classbegin
+    /NewObject {
+        shareddict /SharedModels known not { shareddict /SharedModels growabledict put } if
+        growabledict begin
+            /D exch def
+            /H exch def
+            /W exch def
+            /FN exch def
+            /T exch def
+            shareddict /SharedModels get T known {
+                shareddict /SharedModels get T get dup /filename known 1 index /width known and 1 index /height known and 1 index /depth known and 1 index /canvas known and {
+                    begin
+                        FN filename eq W width eq and H height eq and D depth eq and canvas type
+                            /canvastype eq and end
+                } { pop false } ifelse
+            } { false } ifelse
+            { shareddict /SharedModels get T get /canvas get } {
+                W H D [ W 0 0 H neg 0 H ] null framebuffer /Visual get /Depth get D eq {
+                    framebuffer /new ClassCanvas send
+                    /Colormap get
+                } if
+                buildimage
+            } ifelse
+            T FN W H D 6 -1 roll end
+            /NewMagic self send
+    } def
+    /NewInit {
+        /Depth exch def
+        /Height exch def
+        /Width exch def
+        /SharedFileName exch def
+        /Title exch def
+        { /SharedFile SharedFileName def } stopped { pop pop } if
+        shareddict /SharedModels get dup Title known not { dup Title growabledict put } if
+        Title get begin
+            /title Title def
+            /filename SharedFileName def
+            /client currentprocess def
+            /canvas self def
+            currentdict /views known not { /views nullarray def } {
+                /views [ views { dup length 0 eq { pop } if } forall
+                ] def
+            } ifelse
+            /width Width def
+            /height Height def
+            /depth Depth def
+        end
+        /Grabbed? false def
+        /NewInit super send
+        /Lock createmonitor def
+        /Waiting growabledict def
+    } def
+    /Grabbed? false def
+    /grab {
+        Grabbed? {
+            100 {
+                Lock {
+                    Grabbed? {
+                        Waiting currentprocess dup put
+                        { currentprocess suspendprocess }
+                    } { /Grabbed? true def Waiting currentprocess undef { exit } } ifelse
+                } monitor exec
+            } repeat
+        } { /Grabbed? true def } ifelse
+    } def
+    /ungrab {
+        Waiting length 0 eq { /Grabbed? unpromote } { Lock { /Grabbed? unpromote } monitor } ifelse
+    } def
+    /kick {
+        100 {
+            Waiting length 0 eq { exit } if
+            Waiting { continueprocess pop } forall
+            pause pause
+        } repeat
+    } def
+    /getimage { gsave self setcanvas currentfile writecanvas grestore } def
+    /putimage {
+        gsave
+        self setcanvas
+        1 Width div 1 Height div scale
+        4 2 roll translate
+        scale
+        currentfile readcanvas imagecanvas
+        grestore
+    } def
+    /reset {
+        100 {
+            Waiting length 0 eq { exit } if
+            /Grabbed? unpromote /kick self send
+            [ Waiting { pop } forall
+            ] { Waiting exch undef } forall
+            10 { pause } repeat
+        } repeat
+        /Grabbed? unpromote
+    } def
+    /destroy { /SharedFile () def /destroy super send } def
+    /mymodel { shareddict /SharedModels get Title get } def
+    /update {
+        1 index 0 eq { exch pop Width exch } if
+        dup 0 eq { pop Height } if
+        /mymodel self send
+        begin
+            views { 5 copy /UpdateModel exch send pop } forall
+            pop pop pop pop end
+    } def
+classend

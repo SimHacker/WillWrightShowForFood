@@ -1,0 +1,520 @@
+
+% "@(#)stackio.ps 3.6 8/29/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	stackio.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	I/O operations utilities for stacks.
+%	Lookup and naming of objects and stacks.
+%	Other data management routines.
+%
+% Stack naming:
+%	All stacks are stored in the StackDict dictionary when loaded.
+%	Each stack must have a unique name. Stacks are loaded on request
+%	by the routine FindStack. To find a stack, the StackLoadList
+%	(a list of directories) is used to determine a stack filename.
+%	When a stack is saved it will usually be saved in the same file.
+%	The only exception being stacks loaded from the $HNHOME directories.
+%	These are saved in a default user directory.
+%
+% Object naming:
+%	Each stack has a dictionary of objects with names. Each object must have
+%	a unique name (unique for the stack itself).
+%
+
+%######################################################################
+%	Variables
+
+/StackDict      200 dict def
+/StackIOmon     createmonitor def
+/&TempStack     null def
+
+/StackLoadListFile (HOME) getenv (/Stacks/.stackdirs) append def
+
+%######################################################################
+%	The list of directories from which stacks may be loaded
+%	The environment variable HNPATH may contain a set of
+%	directory names separated by colons.
+%	EG:	~/Stacks/Test:/home/arthur/PrologStacks:
+
+/StackLoadList [
+        % make a list of user path names
+        [{(HNPATH) getenv} stopped {pop} {
+                {
+                        (--> ) 1 index append =
+                        dup length 0 eq {pop exit} if
+                        (:) search {exch pop} {nullstring exch} ifelse
+                        ExtendFileName
+                        dup FileExists {(/) append exch} {pop} ifelse
+                } loop
+        } ifelse]
+        % reverse the order
+        dup length 1 sub -1 0 {1 index exch get exch} for pop
+        HNHome (/Stacks/System/) append
+        HNHome (/Stacks/Info/) append
+        HNHome (/Stacks/Misc/) append
+] def   
+
+%######################################################################
+%	Add stuff from ~/Stacks/.stackdirs into the StackLoadList
+
+% read the file (if any)
+[
+	{StackLoadListFile (r) file} stopped not {
+		cvx exec
+	} {pop pop} ifelse
+]
+
+% make sure ~/Stacks is in there somewhere
+HOME (/Stacks/) append dup
+FileExists 1 index 3 index Member not and {
+	0 exch arrayinsert
+} {pop} ifelse
+
+% check if the dirs are ok
+[ exch {
+	ExtendFileName {dup (r) file pop} stopped not {
+		dup StackLoadList Member {pop} if
+	} {pop pop pop} ifelse
+} forall ] StackLoadList append 
+/StackLoadList exch store
+
+
+%######################################################################
+% 	Save the current StackLoadList into a file.
+
+/SaveStackLoadList {	% --
+	{StackLoadListFile (w) file} Stopped not {
+		StackLoadList {
+			HNHome anchorsearch {pop pop} {
+				1 index (\() writestring
+				2 copy writestring
+				pop dup (\)\n) writestring
+			} ifelse
+		} forall
+		closefile
+	} {pop pop} ifelse
+} cdef
+
+%######################################################################
+% 	Determine the file from which a stack has been or 
+%	would be loaded.
+
+/StackLoadFileName {	% stack/stackname -- filename
+	dup type /dicttype eq {
+		dup /LoadFileName get dup null ne {exch pop} {
+			pop /ObjectName get
+		} ifelse
+	} if
+	dup type /nametype eq {
+		32 string Cvs (.stack) append
+		false StackLoadList {
+			2 index append dup FileExists {
+				exch pop exch pop true exit
+			} {pop} ifelse
+		} forall
+		not {StackLoadList 0 get exch append} if
+	} if
+} cdef
+
+%######################################################################
+%	Read a stack from a file given a filename.
+
+/LoadStackFromFile {	% filename -- stack? flag
+	{dup (r) file} Stopped not {
+		{
+			currentprocess /ProcessName (LoadStackFromFile) put
+			{cvx exec} Stopped {true} if
+		} fork waitprocess 
+		dup IsObject? {
+			exch pop
+			dup /Updated? false put
+			% remember the filename
+			dup /LoadFileName 3 index put
+			exch BaseName exch pop (.) search {
+				exch pop exch pop
+			} if
+			1 index exch Cvn /ObjectName exch put
+			true
+		} {pop pop pop false} ifelse
+	} {pop pop pop false} ifelse
+} cdef
+
+%######################################################################
+%	Find a Stack. Either from the StackDict or from a file.
+
+/FindStack {	% stack/stackname -- stack/null
+	dup IsObject? not {
+		dup null ne {
+			StackIOmon {
+				Cvn StackDict 1 index known {
+					StackDict exch get
+				} {
+					dup StackLoadFileName
+					dup FileExists {
+						LoadStackFromFile {
+							/InitStack 1 index QuickSend
+							NIL /OnInit 2 index Send
+							dup /Untitled? false put
+							exch 1 index 
+							StackDict begin def end
+						} {pop null} ifelse
+					} {pop pop null} ifelse
+				} ifelse
+			} monitor
+		} if
+	} {
+		dup /ObjectType get /Stack ne {pop null} if
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Find an object on a stack.
+
+/FindObject {	% stack/stackname objectname -- object/null
+	exch dup IsObject? not {FindStack} if
+	dup null eq {pop pop null} {
+		/ObjectDict get exch 
+		2 copy known {get} {pop pop null} ifelse
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Find an object. Either on the current stack or in the StackDict.
+
+/LookupObject {	% Name -- Object
+	MyStack dup null ne {
+		1 index FindObject dup null eq {pop FindStack} {exch pop} ifelse
+	} {pop FindStack} ifelse
+} cdef
+
+%######################################################################
+% 	Attempt to rename an object. A system name is assigned to the
+%	object if the new name is invalid, so watch it!
+
+/ReNameObject {	% newname object --
+	dup IsObject? {
+		dup /ObjectType get /Stack ne {
+			% undefine the old name
+			dup /MyStack get /ObjectDict get 
+			1 index /ObjectName get undef
+			% give it a new name
+			dup /ObjectName 4 -1 roll Cvn put
+			% make sure it is defined and allowed
+			dup [exch] exch /MyStack get dup /Updated? true put
+			/NameObject exch Send
+		} {pop pop} ifelse
+	} {pop pop} ifelse
+} cdef
+
+%######################################################################
+% 	Determine the file into which a stack should be saved.
+%	Never save into the $HNHOME directories.
+
+/StackSaveFileName {	% stack/stackname -- filename
+	dup type /dicttype eq {/ObjectName get} if
+	% try not to overwrite system stacks
+	dup StackLoadFileName HNHome anchorsearch {
+		pop pop
+		% find another name
+		100 string Cvs (.stack) append
+		(HOME) getenv (/Stacks/) append dup FileExists {
+			exch append
+		} {
+			pop (HOME) getenv (/) append exch append
+		} ifelse
+	} {
+		dup {(w) file pop} Stopped {
+			pop pop pop
+			100 string Cvs (.stack) append
+			(HOME) getenv (/Stacks/) append dup FileExists {
+				exch append
+			} {
+				pop (HOME) getenv (/) append exch append
+			} ifelse
+		} {exch pop} ifelse
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Save a stack in a file.  This does *not* check for an $HNHOME
+%	directory.  /StackSaveFileName should be called to do that.
+
+/SaveStackInFile {	% stack filename -- bool
+	dup {(w) file} Stopped not {
+		% stack filename file
+		2 index HNSave
+		% stack filename
+		1 index exch /LoadFileName exch put
+		/Updated? false put true
+	} {pop pop pop pop false} ifelse
+} cdef
+
+%######################################################################
+% 	Create an untitled copy of a stack. The stack is given the
+%	same stackname but with '-#number' appended to it.
+
+/NewStackCopy {	% name -- newstack? bool
+	StackIOmon {
+		dup 32 string Cvs exch
+		StackLoadFileName LoadStackFromFile {
+			dup /Untitled? true put
+			dup /LoadFileName null put
+			dup /Creator (USER) getenv put
+			dup /Cdate SystemDateTime put
+			% decide on a proper name
+			exch 1 {
+				% stack name nr
+				2 copy 10 string Cvs (-#) exch append append cvn
+				StackDict 1 index known
+				1 index StackLoadFileName FileExists or {
+					pop 1 add
+				} {
+					exch pop exch pop exit
+				} ifelse
+			} loop
+			exch dup /ObjectName 4 -1 roll put
+			StackDict 1 index /ObjectName get 2 index put
+			/InitStack 1 index QuickSend
+			NIL /OnInit 2 index Send
+			true
+		} {pop false} ifelse
+	} monitor
+} cdef
+
+%######################################################################
+% 	Create a copy of the stack called 'Untitled'.
+
+/NewStack {	% --
+	/Untitled NewStackCopy {ShowStack} {
+		[(Stack 'Untitled' not found!)] ShowError
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Show a stack.
+
+/ShowStack {	% stack/stackname --
+	FindStack dup null ne {
+		currentfile Status {/Connect 1 index QuickSend} if
+		/Show exch QuickSend
+	} {pop} ifelse
+} cdef
+
+%######################################################################
+% 	Show a temporary stack. Other temporary stacks will be hidden.
+
+/ShowTempStack {	% stack/stackname
+	FindStack &TempStack 1 index ne {
+		&TempStack null ne {/Hide &TempStack QuickSend} if 
+		/&TempStack 1 index store
+		% allow the old one to go away
+		pause pause pause
+		ShowStack
+	} {
+		pop /ToFront &TempStack QuickSend
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Hide a stack.
+
+/HideStack {	% stack/stackname -- 
+	FindStack
+	dup &TempStack eq {/&TempStack null store} if
+	dup null ne {/Hide exch QuickSend} {pop} ifelse
+} cdef
+
+%######################################################################
+%	Load a script from a file
+
+/IncludeScript {	% filename --
+	StackLoadList (r) filepathopen {
+		exch pop cvx exec
+	} {pop stop} ifelse
+} def
+
+%######################################################################
+% 	Show an error message
+
+/ShowError {	% text --
+	[exch] /Init /ErrorMessage Send
+} cdef
+
+%######################################################################
+% 	Provide a clean exit from HyperNeWS
+
+/ExitHyperNeWS {	% --
+	{
+		currentprocess /ProcessName (ExitHyperNeWS) put
+		newprocessgroup
+		InteractionLock {
+			% don't report errors
+			/InError? true store
+
+			% delete script file
+			(/bin/rm -f ) ScriptTempFile append forkunix
+
+			% erase temp stack
+			/&TempStack null store
+
+			% save current StackLoadList
+			SaveStackLoadList
+
+			% restore the old PaintRoot
+			(Restoring paint root) LogString
+			systemdict /PaintRoot /OldPaintRoot load put
+
+			% report no more errors
+			/HNRunning false store
+			/Stopped? false store
+
+			% no more log messages
+			/Log? false store
+
+			% close everything
+			%StackDict {HideStack pop} forall
+			%StackDict {Destroy pop} forall
+			StackDict {
+				exch /system ne {
+					/MyCanvas get UnMapCanvas
+				} if
+			} forall
+			StackDict {Destroy pop} forall
+
+			% kill all client programs
+			KillClients
+
+			% close the log file
+			LogFile null ne {LogFile CloseFile} if
+
+			% cleanup stuff
+			/ProtectedDicts nullarray store
+			DestroyClasses
+
+			% cleanup the screen
+			systemdict /HyperNeWS undef
+			cleanup
+		} monitor
+	} fork pop
+} cdef
+
+%######################################################################
+% 	Count stuff (mainly used by the Stack/Card/BackGround Info stacks.
+
+% The number of background in a stack
+/StackCountBackGrounds {	% stack -- nr
+	0 exch /ObjectDict get {
+		exch pop /ObjectType get /BackGround eq {1 add} if
+	} forall
+} cdef
+
+% The number of bacground objects in a stack
+/StackCountBackObjects {	% stack -- nr
+	0 exch /ObjectDict get {
+		exch pop dup /ObjectType get /BackGround eq {
+			CountObjects add
+		} {pop} ifelse
+	} forall
+} cdef
+
+% The number of card objects in a stack
+/StackCountCardObjects {	% stack -- nr
+	0 exch /CardList get {
+		CountObjects add
+	} forall
+} cdef
+
+% The number of cards in a stack
+/StackCountCards {	% stack -- nr
+	/CardList get length
+} cdef
+
+% The number of objects on a stack/background/card
+/CountObjects {	% stack/back/card -- nr
+	/Objects get length
+} cdef
+
+% The number of objects on a stack
+/StackCountObjects {	% stack -- nr
+	/ObjectDict get length
+} cdef
+
+% The number of cards using a background
+/BackCountCards {	% back -- nr
+	dup 0 exch /MyStack get /CardList get {
+		/ObjectParent get 2 index eq {1 add} if
+	} forall exch pop
+} cdef
+
+%######################################################################
+% 	Given a card find the card number on its stack.
+%	The HomeCard is card number 0.
+
+/IndexCard {    % Object -- index
+	5 dict begin
+		/LookCard 1 index def
+		0 exch /MyStack get /CardList get
+			{LookCard eq {exit} if 1 add} forall
+		LookCard /MyStack get /CardList get length 1 index le {pop 0} if
+	end
+} cdef
+
+%######################################################################
+% 	Change a parameter of an object and send an update message.
+%	Used by almost all Info Stacks.
+
+/SetParam {	% value param obj --
+	dup 3 -1 roll 4 -1 roll put
+	/Update 1 index QuickSend
+	/MyStack get /Updated? true put
+} cdef
+
+%######################################################################
+% 	Change a parameter of an object and send an update message.
+%	Used by almost all Info Stacks.
+
+/SetLocalParam { % value param obj --
+	dup /LocalDict known {
+		dup /LocalDict get 3 -1 roll 4 -1 roll put
+		/Update 1 index QuickSend
+		/MyStack get /Updated? true put
+	} {
+		pop pop pop
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Get a local parameter of an object.
+%	Used by almost all Info Stacks.
+
+/GetLocalParam { % object param -- value
+	exch dup IsObject? {
+		begin
+			currentdict /LocalDict known {
+				LocalDict 1 index known {
+					LocalDict exch get
+				} {
+					currentdict exch get
+				} ifelse
+			} {
+				currentdict exch get
+			} ifelse
+		end
+	} {
+		pop pop
+	} ifelse
+} def
+%######################################################################
+% 	Change a parameter of an object and send an update message.
+%	Also resize the object.
+%	Used by EditTextInfo stack.
+
+/SetParamAndSize {	% value param obj --
+	dup 3 -1 roll 4 -1 roll put
+	/OnSize 1 index QuickSend
+	/Update 1 index QuickSend
+	/MyStack get /Updated? true put
+} cdef

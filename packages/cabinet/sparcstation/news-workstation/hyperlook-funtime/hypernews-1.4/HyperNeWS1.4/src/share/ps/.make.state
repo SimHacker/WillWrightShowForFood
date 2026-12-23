@@ -1,0 +1,5 @@
+.MAKE_VERSION:	VERSION-1.0
+.BUILT_LAST_MAKE_RUN:
+install:
+	mkdir /usr/newsdev/HyperNeWS1.4/rel/share/ps
+	install -m 444 *.ps /usr/newsdev/HyperNeWS1.4/rel/share/ps

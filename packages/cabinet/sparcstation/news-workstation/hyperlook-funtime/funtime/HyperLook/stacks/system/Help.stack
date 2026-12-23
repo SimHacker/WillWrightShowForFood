@@ -1,0 +1,210 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/Help.stack: help text for an object, from its HelpText
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Help.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (Help) (/Init {	% text|string --
+	[exch] /SetValue /HelpText Send
+	MyStack /Help ShowModalStack
+	NIL /Grab /Pict Send
+} def
+
+/OnOpen {} def) BO
+        [ 1 0 0 1 0 0 ] 599 346 null null DG
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /SelectColor 1 0 0 rgbcolor def
+            /ResizeColor 0 0 0 rgbcolor def
+            /CenterColor 0 0 0 rgbcolor def
+            /DragColor 1 0 0 rgbcolor def
+            /EditInvisible? true def
+            /EditorGrid 1 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (HomeCard) (/HelpText
+\(This is the help stack.\)
+def) BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /HelpText (This is the help stack.) def
+            /Objects [ /Button (#2) (/Action {	% --
+	MyStack HideStack 
+} def
+
+/HelpText
+\(Press this button to dismiss the help window.\)
+def) BO
+                [ 1 0 0 1 512 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+                /HelpText (Press this button to dismiss the help window.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Text (HelpText) (/HelpText
+\(This is where you read the help text, like you're doing right now.\)
+def) BO
+                [ 1 0 0 1 143 39 ] 435 255 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (This is the logo of the Turing Institute.
+
+--
+This is a drawing button. Use the left mouse button.
+) () DC
+                /HelpText (This is where you read the help text, like you're doing right now.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 42 43 46 99 65536 ] def
+                /EditLines 15 def
+                /Scroll? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? false def
+                /Adjust /Left def
+                /ScrollColor 0.81 0.81 0.81 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#3) (/Action {	% --
+	/HyperLookInfo ShowStack
+} def
+
+/HelpText
+\(Press this button for HyperLook info.\)
+def) BO
+                [ 1 0 0 1 427 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Info) DC
+                /HelpText (Press this button for HyperLook info.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (Pict) (/CV null def
+
+/Grab {	% --
+	hlframebuffer setcanvas LastX LastY
+	Width 2 div Height 2 div xysub Width Height
+	GrabScreen /CV exch def
+	gsave
+	NeedsDraw? {
+		0 0 Width Height ovalpath extenddamage
+	} if
+	grestore
+} def
+
+/Draw {	% --
+	NeedsDraw? {
+		gsave
+		0 0 Width Height ovalpath
+		gsave
+		CV null eq {FillColor SetColor fill} {
+			clip CV imagecanvas
+		} ifelse
+		grestore
+		Color SetColor stroke
+		Width 2 div Height 2 div dup 5 sub
+		100 190 arc FillColor SetColor stroke
+		grestore
+	} if
+} def
+
+/OnMouse {beep} def) BO
+                [ 1 0 0 1 47 211 ] 69 69 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This the help magnifying class.
+It is shows the mouse location when you ask for help.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (?) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 598 344 false Bl false Wh 1 DR [ MX 0 0 598 344 true Bl false Wh 1 [
+            30 344 598 344 598 0 30 0 30 182 11 163 0 174 30 204 ] PO MX 30 0 568 344 false Bl true
+            1 0.87 0.75 1 RE MX 196 312 394 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 318 0 280 172
+            false Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 410 0 188 112 false Bl true 1
+            0.5 0.5 1 [ 0 0 188 0 188 112 ] PO MX 30 0 568 344 true Bl false Wh 1 RE MX 0.31 161.1
+            136.808 136.33 false Bl false Wh 1 DR [ 0.7071 -0.7071 0.7071 0.7071 83.0686 132.09 76
+            -76 false Bl true 0.6 0.6 0.6 1 OV 0.7071 -0.7071 0.7071 0.7071 51.9486 55.72 12 -2
+            false Bl true 0.6 0.6 0.6 1 RE 0.7071 -0.7071 0.7071 0.7071 51.9486 52.89 8 -8 false Bl
+            true 0.6 0.6 0.6 1 RE 0.7071 -0.7071 0.7071 0.7071 44.8786 48.65 12 -6 false Bl true 0.6
+            0.6 0.6 1 RE 0.7071 -0.7071 0.7071 0.7071 39.2286 45.82 15.33 -49.47 false Bl true 0.6
+            0.6 0.6 1 RE 0.7071 -0.7071 0.7071 0.7071 81.6486 136.33 76 -76 true Bl true 0.5 0.62 1
+            1 OV 0.7071 -0.7071 0.7071 0.7071 50.5386 59.97 12 -2 true Bl true 0.5 0.62 1 1 RE
+            0.7071 -0.7071 0.7071 0.7071 50.5386 57.14 8 -8 true Bl true 0.5 0.62 1 1 RE 0.7071
+            -0.7071 0.7071 0.7071 53.3686 54.31 4 -8 true Bl true 0.75 0.75 1 1 RE 0.7071 -0.7071
+            0.7071 0.7071 43.4686 52.89 12 -6 true Bl true 0.5 0.62 1 1 RE 0.7071 -0.7071 0.7071
+            0.7071 47.7086 48.65 6 -6 true Bl true 0.75 0.75 1 1 RE 0.7071 -0.7071 0.7071 0.7071
+            37.8086 50.07 15.33 -53.47 true Bl true 1 0.75 0.5 1 RE 0.7071 -0.7071 0.7071 0.7071
+            37.8086 47.2401 2 -24 false Bl true 1 0.87 0.5 1 RE 0.7071 -0.7071 0.7071 0.7071 42.0486
+            45.82 0 -53.47 true Bl true 1 0.87 0.5 1 0 LI ] ME MX 35 301 160 42 false Bl false Wh 1
+            (dug) (HyperLook capture) (Thu 4 Jun 1992) [ 0 0 160 42 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 40 rlineto 158 0 rlineto 0 -40 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore 0 0 moveto 0 37 lineto 155 37 lineto 155 0 lineto closepath gsave newpath 0 0 moveto 0 37 rlineto 155 0 rlineto 0 -37 rlineto closepath clip newpath %newpath 1 setgray 0 0 155 37 rectpath fill
+
+systemdict /shareddict known {
+	1 0 0 .5 .62 1 .75 .75 .75 .75 .75 .75
+} {
+	.2 .2 .2 .3 .3 .3 .7 .7 .7 .7 .7 .7
+} ifelse
+/LucidaSans-BoldItalic findfont 24 scalefont setfont
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	48 0 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+	setrgbcolor 2 15 moveto \(HyperLook\) show
+} dup 8 1 roll exec -2 1 translate exec
+
+
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 ] 98 464 ME ED def
+        /StackPath {
+            30 205 moveto
+            0 175 lineto
+            12 163 lineto
+            30 182 lineto
+            30 0 lineto
+            599 0 lineto
+            599 345 lineto
+            30 345 lineto
+            closepath
+        } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 427 def
+        /ScreenY 548 def
+        /MinWidth 300 def
+        /MinHeight 200 def
+    DO HLEND

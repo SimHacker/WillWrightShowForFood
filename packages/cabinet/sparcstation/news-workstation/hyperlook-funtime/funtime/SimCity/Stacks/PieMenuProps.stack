@@ -1,0 +1,330 @@
+% SimCity/Stacks/PieMenuProps.stack: the pie menu editor, PieMenu's property sheet
+%
+% Funtime source, restored 2026-12-12; not in what shipped. CardObject's Info finds it by
+% PieMenu's class name. The controller is ClockEditor.stack's, with Try added: it applies the
+% sheet to the preview, a PieMenu of its own, so the menu can be tried before Apply. The
+% components answer ResetValue, CurrentValue, Check and Apply. Authoring only: the runtime
+% build leaves it out.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (PieMenuProps) (/TARGET null def
+/SENDER null def
+
+/Props {	% --
+	[ObjectDict {
+		exch dup length string cvs 0 get 35 eq {pop} if 
+	} forall]
+} def
+
+/Changed? {	% -- boolean
+	TARGET null ne Showing? and {
+		false Props {
+			/Changed? exch send {not exit} if
+		} forall
+	} {false} ifelse
+} def
+
+/AskUser {	% proc --
+	Changed? {
+		[TARGET Object2Str
+		\(Throw away changes to the Properties of %\) sprintf
+		3 -1 roll null] /InitResponse /Confirm Send
+	} {cvx exec} ifelse
+} def
+
+/ReallyReset {	% --
+	TARGET null ne {
+		Props {
+			[TARGET {ResetValue SetValue}]
+			/DoIt 3 -1 roll Send
+		} forall
+		Try
+	} if
+} def
+
+/Init {		% stack --
+	/SENDER Sender def
+	{
+		/TARGET SENDER def
+		ReallyReset
+		Self /Properties ShowModalStack
+	} AskUser
+} def
+
+/Done {	% --
+	{Self HideStack} AskUser
+} def
+
+/Reset { % --
+	{ReallyReset Self /Property ShowModalStack} AskUser
+} def
+
+/Check {	% -- boolean
+	true Props {TARGET /Check 3 -1 roll send not {not exit} if} forall
+} def
+
+/Try {	% --
+	Self /#Preview FindObject /PREVIEW exch def
+	true Props {PREVIEW /Check 3 -1 roll send not {not exit} if} forall {
+		Props {PREVIEW /Apply 3 -1 roll send} forall
+		/Invalidate PREVIEW send
+		Showing? {
+			NIL /OnClose PREVIEW Send
+			NIL /OnOpen PREVIEW Send
+		} if
+	} if
+} def
+
+/Apply { % --
+	Check {
+		NIL /HideHilite  /MyStack TARGET send Send
+		NIL /RejectAscii TARGET Send
+		TARGET /Visible? get {
+			NIL /OnClose TARGET Send
+		} if
+		NIL /Damage TARGET Send
+		Props {TARGET /Apply 3 -1 roll send} forall
+		TARGET /Visible? get TARGET /Visible? false put
+		NIL /OnSize TARGET Send
+		TARGET /Visible? 3 -1 roll put
+		TARGET /Visible? get {
+			NIL /OnOpen TARGET Send
+		} if
+		NIL /Damage TARGET Send
+		NIL /ShowHilite /MyStack TARGET send
+		dup /Updated? true put
+		Send
+		ReallyReset
+	} if
+} def
+
+/ReplaceModal {	% stack type --
+	pop /SENDER exch def {
+		SENDER Self HideStack
+		/Properties ShowModalStack
+	} AskUser
+} def
+
+/CheckDelete {	% --
+	Sender Self ne TARGET null ne and {
+		/MyStack TARGET send Sender eq Sender TARGET eq or {
+			Self HideStack
+		} if
+	} if
+} def
+
+/OnClose {	% --
+	/TARGET null def
+	/SENDER null def
+} def) BO
+        [ 1 0 0 1 0 0 ] 553 482 null null DG
+        /HelpText (This stack lets you edit a pie menu: its items, as an outline, and how it looks.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Field (#9) () BO
+                [ 1 0 0 1 10 420 ] 100 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Items:) () DC
+                /FocusNr 100 def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+            DO /Text (Items) (/ResetValue {/ItemOutline exch send} def
+/CurrentValue {Value} def
+/Check {CurrentValue exch /OutlineOK? exch send} def
+/Apply {CurrentValue exch /SetItemOutline exch send} def) BO
+                [ 1 0 0 1 10 130 ] 330 290 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
+                /HelpText (The menu's items, one to a line:
+
+Dozer = 1
+\(Zone\)
+    Res = 6
+    Ind = 8
+\(Build\) @ 0
+    Power = 12
+
+Indent under an item to make it a submenu. "= value" is what the
+item sends Action: a number, /name, \(string\) or true; without it,
+the label. "@ angle" is a submenu's first direction, in degrees.) def
+                /FocusNr 100 def
+                /EditLines 5 def
+                /Scroll? true def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#10) () BO
+                [ 1 0 0 1 350 420 ] 190 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Try it, right button:) () DC
+                /FocusNr 100 def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+            DO /PieMenu (#Preview) (/Action {	% value --
+	Value2Str [exch] /SetValue MyStack /#Chosen FindObject Send
+} def) BO
+                [ 1 0 0 1 350 165 ] 190 255 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false null () DC
+                /HelpText (Press the right button here to try the menu. Try puts the changes in it first.) def
+                /Cursor /ptr def
+            DO /Field (#Chosen) () BO
+                [ 1 0 0 1 350 135 ] 190 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+                /HelpText (What the last item you chose would send.) def
+                /FocusNr 100 def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+            DO /Field (#11) () BO
+                [ 1 0 0 1 10 95 ] 105 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (First angle:) () DC
+                /FocusNr 100 def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+            DO /Field (Angle) (/ResetValue {/InitialAngle get 10 string cvs} def
+/CurrentValue {Value cvi} def
+/Check {pop Value length 0 gt} def
+/Apply {/InitialAngle CurrentValue put} def) BO
+                [ 1 0 0 1 115 95 ] 50 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (90) () DC
+                /HelpText (The direction of the first item, in degrees: 90 is up, 0 is right.) def
+                /FocusNr 100 def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /Number? true def
+                /MaxLength 4 def
+                /Adjust /Left def
+            DO /Field (#12) () BO
+                [ 1 0 0 1 180 95 ] 70 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Images:) () DC
+                /FocusNr 100 def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+            DO /Field (Images) (/ResetValue {/ImageFormat get dup null eq {pop \(\)} if} def
+/CurrentValue {Value length 0 eq {null} {Value} ifelse} def
+/Check {pop true} def
+/Apply {/ImageFormat CurrentValue put} def) BO
+                [ 1 0 0 1 250 95 ] 120 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+                /HelpText (Image files for the labels: % is the label. SimCity's are PICT.%.img. Empty for text only.) def
+                /FocusNr 100 def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+            DO /Button (Spiffy) (/ResetValue {/Spiffy? get {1} {0} ifelse} def
+/CurrentValue {Value 1 eq} def
+/Check {pop true} def
+/Apply {/Spiffy? CurrentValue put} def) BO
+                [ 1 0 0 1 385 95 ] 155 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 1 (3D look) DC
+                /HelpText (Draw the menu with a 3D look.) def
+                /Round 10 def
+                /ButtonWidth 15 def
+                /ButtonType /Check def
+                /DrawingData null def
+            DO /ColorSelect (Fill) (/ResetValue {/PieFillColor get} def
+/CurrentValue {Value} def
+/Check {pop true} def
+/Apply {/PieFillColor CurrentValue put} def) BO
+                [ 1 0 0 1 10 55 ] 155 30 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0.75 0.75 0.75 rgbcolor
+                    (Pie Color:) DC
+                /HelpText (The colour the pie is filled with.) def
+            DO /Button (#1) (/Action {	% --
+	NIL /Try MyStack Send
+} def) BO
+                [ 1 0 0 1 220 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Try) DC
+                /HelpText (Put the changes in the preview, without applying them to the menu.) def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#2) (/Action {	% --
+	NIL /Reset MyStack Send
+} def) BO
+                [ 1 0 0 1 300 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+                /HelpText (Reset the properties to what they were before you made any changes.) def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#3) (/Action {	% --
+	NIL /Apply MyStack Send
+} def) BO
+                [ 1 0 0 1 380 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+                /HelpText (Apply the properties to the menu.) def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#4) (/Action {	% --
+	NIL /Done MyStack Send
+} def) BO
+                [ 1 0 0 1 460 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+                /HelpText (Dismiss the properties window.) def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Sat 12 Dec 2026 00:30) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 552 480 false Bl false Wh 1 DR [ MX 0 0 552 480 true Bl true 1 0.87
+            0.75 1 RE MX 6 451 140 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
+            (Pie Menu Editor) ] TE MX 8 452.2 140 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left
+            [ (Pie Menu Editor) ] TE MX 8 452 536 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI ] 64 -40 ME
+            ED def
+        /StackPath { 0 0 moveto 0 481 lineto 553 481 lineto 553 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 11 def
+        /ScreenY 20 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

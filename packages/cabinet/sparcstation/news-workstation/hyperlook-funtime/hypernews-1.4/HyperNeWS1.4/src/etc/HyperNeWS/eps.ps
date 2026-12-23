@@ -1,0 +1,181 @@
+
+% "@(#)eps.ps 3.3 5/18/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	eps.ps			(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Routines to handle Encapsulated PostScript files.
+
+/EPS 20 dict begin
+
+/where {	% token -- dict? bool
+	where {dup systemdict eq {pop false} {true} ifelse} {false} ifelse
+} def
+
+/EPSMon createmonitor def
+
+/EPSTempFile 
+	(/tmp/eps.) 
+	{(NEWSSERVER) getenv} stopped {pop (;unkown)} if
+	(;) search {pop pop} if append
+	(.) append
+	(USER) getenv append def
+
+/EPSHeaderDict 10 dict begin
+
+/Creator {	% str --
+	/Creator exch def
+} def
+/Title {	% str --
+	/Title exch def
+} def
+/CreationDate {  % str --
+	/CreationDate exch def
+} def
+/TemplateBox {  % str --
+	/TemplateBox exch EPSBox def
+} def
+/BoundingBox {  % str --
+	/BoundingBox exch EPSBox def
+} def
+/EndComments {  % file str --
+	pop pop
+	currentdict /BoundingBox known not {
+		currentdict /TemplateBox known {
+			/BoundingBox TemplateBox def
+			currentdict end true
+		} {false} ifelse
+	} {
+		currentdict /TemplateBox known not {
+			/TemplateBox BoundingBox def
+		} if
+		currentdict end true
+	} ifelse
+	exit
+} def
+
+% end of EPSHeaderDict
+currentdict end def
+
+/EPSBox {	% str -- [x1 y1 x2 y2]
+	[exch cvx exec]
+} def
+
+/ReadEPSHeader {	% file -- EPSdict? boolean
+	20 dict begin
+	/Creator (HyperNeWS) def
+	/Title (EPS drawing) def
+	/CreationDate () def
+	/Program {} def
+	{
+		dup 100 string readline not {pop end false exit} if
+		(%%) search {
+			pop pop
+			(:) search {
+				exch pop
+			} {() exch} ifelse
+			cvn EPSHeaderDict 1 index known {
+				EPSHeaderDict exch get cvx exec
+			} {pop pop} ifelse
+		} {pop} ifelse
+	} loop 
+} def
+
+% end of EPS dict
+currentdict end def
+
+% this dictionary is pushed on the stack when an EPS drawing is drawn
+% it is used to overwrite existing PostScript primitives.
+/EPSDrawDict 30 dict begin
+/setlinewidth /SetLineWidth load def
+/initmatrix {
+	#Matriks# systemdict /setmatrix get cvx exec
+} def
+/initgraphics {
+	systemdict /initgraphics get cvx exec 
+	#Matriks# systemdict /setmatrix get cvx exec
+} def
+currentdict end def
+
+%
+% try to read an Encapsulated PostScript file into a dictionary.
+%
+
+/ReadEPSFile {	% file -- EPSdict? boolean
+	EPS begin
+	EPSMon {
+	dup ReadEPSHeader {
+		begin
+		% copy the file to a temporary file
+		EPSTempFile (w) file 
+		dup ({\n) writestring exch
+		{
+			dup 32000 string readstring exch
+			% ofile ifile str
+			3 index exch writestring
+			not {exit} if
+		} loop
+		closefile
+		dup (}\n) writestring
+		closefile
+
+		% execute the temporary file
+		currentautobind false setautobind
+		EPSTempFile (r) file cvx exec
+		/Program exch def
+		setautobind
+		currentdict end true
+	} {pop false} ifelse
+	} monitor
+	end
+} def
+
+%
+% draw an EPS dictionary (drawing)
+%
+
+/EPSDraw {	% w h EPSdict --
+	EPS begin
+	EPSMon {
+		gsave
+		% scale and translate properly
+		dup /BoundingBox get aload pop Points2Rect
+		6 -1 roll exch div exch
+		6 -1 roll exch div exch scale
+		neg exch neg exch translate
+
+		% save the currentmatrix
+		matrix currentmatrix /#Matriks# exch def
+		EPSDrawDict begin
+
+		% initialize the graphics
+		% initgraphics 
+		systemdict begin
+			newpath
+			1 setlinewidth 0 setlinecap
+			0 setlinejoin [] 0 setdash
+			0 setgray 10 setmiterlimit
+		end
+		#Matriks# setmatrix 
+		newpath
+
+		% SUN have a lot to answer for...
+		gsave newpath clippath grestore
+		% execute the program
+		/Program get 
+		{
+			currentprocess /ProcessName (EPS exec) put
+			false setautobind
+			1000 dict begin cvx
+			{exec} stopped pop
+			end
+		} fork waitprocess pop pop
+
+		% restore everything
+		end 
+		grestore
+	} monitor
+	end
+} def

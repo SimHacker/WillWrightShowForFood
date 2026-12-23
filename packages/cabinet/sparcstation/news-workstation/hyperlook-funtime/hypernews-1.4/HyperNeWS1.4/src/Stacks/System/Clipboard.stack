@@ -1,0 +1,365 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Clipboard) BO
+DS (Fri 4 May 1990 11:54) (Thu 20 Sep 1990 12:05) 33.0 590.0 false false false
+true true 300 200 (newsdev) null 5 8 BD
+MX 0 0 299 199 false BL false WH 1 DR [
+MX 0 0 299 199 true BL true 1 0.89 0.76 0.75 1 RE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (SizeButton) BO
+0 183.0 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 () 10 14 /Drawing BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ] [ 8 8 ]
+[ 8 0 ] [ 0 0 ] ] PO
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    NIL /OnSizeObj MyStack Send
+} def
+
+/OnStackSize {
+     same null null same Position
+} def
+$
+/Canvas (CCanvas) BO
+8 8 284.0 163.0 /Courier 14 BL 0.9 0.9 0.9 1 true false null () false false /ptr
+32 SD
+DD
+DO
+%##########
+% Globals
+
+/NumCards   16 def      % Number of 'cards' in clipboard
+/CurCard    0 def       % Current 'card'
+/CardData   [NumCards {null} repeat] def
+/CFont      /Courier findfont 12 scalefont def
+% If the clipboard is zapped/iconified, it should remain on the
+% same card when reopened, unlike most stacks which go home.
+% /PrevCard allows this in a less-than-elegant fashion.
+/PrevCard   CurCard def
+
+%##########
+% Canvas routines
+
+/SetClipboard { % data drawproc type --
+    3 dict begin
+        /Type exch def
+        /DrawProc exch def
+        /Data exch def
+        currentdict
+    end
+    CardData CurCard 3 -1 roll put
+    Draw
+} def
+
+/Draw { % --
+    NeedsDraw? {
+        gsave
+        SetCanvas
+        FillColor SetColor 0 0 Width Height rectpath fill
+        Color SetColor
+        0 1 Width 1 sub Height 1 sub 4 copy
+        rectpath stroke rectpath clip
+        CFont setfont
+        Height CFont fontheight sub 8 sub
+        CFont fontdescent add           % y coord of text
+        dup Width 65 sub exch moveto
+        (Card: ) CurCard 3 string cvs append show
+        8 exch moveto
+        CardData CurCard get dup null eq {
+            pop (Clipboard empty...) show
+        } {
+            begin
+                (Type: ) Type 20 string cvs append show
+                DrawProc nullproc ne {
+                    newpath
+                    8 Height CFont fontheight sub 10 sub moveto
+                    Data DrawProc cvx exec
+                } if
+            end
+        } ifelse
+        grestore
+    } if
+} def
+
+/OnStackSize {
+    same same same same Position
+} def
+
+/OnMiddle {
+    NIL /StackOnMiddle MyStack Send
+} def
+
+/OnOpen {
+    /OnOpen SuperDo
+    PrevCard GoCard
+} def
+
+%##########
+% Simulate multiple cards
+
+/GoHome { % --
+    % Save CurCard so /Show doesn't automatically go home
+    /PrevCard CurCard def
+    CurCard 0 ne {
+        /CurCard 0 store
+        Draw
+    } if
+} def
+
+/GoNext { % --
+    /CurCard CurCard 1 add NumCards mod store
+    Draw
+} def
+
+/GoPrev { % --
+    /CurCard CurCard 1 sub dup 0 lt {
+        pop NumCards 1 sub
+    } if
+    store Draw
+} def
+
+/GoLast { % --
+    CurCard NumCards 1 sub ne {
+        /CurCard NumCards 1 sub store Draw
+    } if
+} def
+
+/GoCard { % num --
+    dup CurCard ne {
+        dup 0 ge 1 index NumCards 1 sub le and {
+            /CurCard exch store Draw
+        } if
+    } {pop} ifelse
+} def
+$
+/Button (#7) BO
+283.0 183.0 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 () 10 14 /Drawing BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16 0 ] [ 8 0 ]
+[ 8 8 ] [ 0 8 ] ] PO
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    NIL /OnSizeObj MyStack Send
+} def
+
+/OnStackSize {
+     null null same same Position
+} def
+$
+/Button (IconifyButton) BO
+251.0 178.0 20.0 20.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false 0 () 10 14
+/Drawing BD
+MX 0 0 33.0 16.0 true BL false WH 1 DR [
+MX 0.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 17.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 1.0 5.0 4 2 true BL true WH 1 0 LI
+MX 11.0 9.0 4 2 true BL true WH 1 0 LI
+MX 11.0 7.0 4 -2 true BL true WH 1 0 LI
+MX 1.0 11.0 4 -2 true BL true WH 1 0 LI
+MX 2.0 8.0 3 0 true BL true WH 1 0 LI
+MX 11.0 8.0 3 0 true BL true WH 1 0 LI
+MX 8.0 5.0 0 -3 true BL true WH 1 0 LI
+MX 8.0 14.0 0 -3 true BL true WH 1 0 LI
+MX 11.0 15.0 -2 -4 true BL true WH 1 0 LI
+MX 7.0 5.0 -2 -4 true BL true WH 1 0 LI
+MX 9.0 5.0 2 -4 true BL true WH 1 0 LI
+MX 5.0 15.0 2 -4 true BL true WH 1 0 LI
+MX 7.0 9.0 2 -2 true BL true BL 1 OV
+MX 10.0 6.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 16.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 0.0 6 6 true BL false WH 1 0 LI
+MX 10.0 10.0 6 6 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null same same Position
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /EditText (StaticText) BO
+30 174.0 90 25 /Helvetica-BoldOblique 16 BL 1 0.72 0.65 0.5 true false [ 
+(Clipboard) ] () /Left false 0 0 0 0 0 1 [ [ 0 9 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL 1 0.72 0.65 1 0 0 0 10 32 SD
+DD
+DO
+/OnStackSize {
+    same null null same Position
+} def
+
+/Action {
+    NIL /ToFront MyStack Send
+} def
+$
+] { 0 0 moveto 0 200 lineto 300 200 lineto 300 0 lineto closepath }
+32 SD
+DD
+DO
+%##########
+% Internal drawing routines for common types
+
+/TextDrawProc { % text --
+    {
+        0 currentfont fontheight 1 add neg rmoveto
+        gsave show grestore
+    } forall
+} def
+
+/ImageDrawProc { % image --
+    Width 16 sub Height 12 sub Height currentpoint exch pop sub sub
+    % pict width height
+    0 1 index 5 add neg rmoveto
+    currentpoint translate scale imagecanvas
+} def
+
+/DrawingDrawProc { % drawing --
+    gsave
+        dup /h get 5 add 0 exch
+        currentpoint 4 2 roll SubPoints translate
+        DrawDrawing
+    grestore
+} def
+
+/HNObjectDrawProc { % object --
+    10 dict begin
+        /Stopped? true def
+        0 -20 rmoveto
+        gsave
+            (Object type: ) show
+            dup /ObjectType get 30 string Cvs show
+        grestore
+        dup /DrawingData known {
+            /DrawingData get dup null ne {
+                % do this to avoid an error-message
+                dup /Stopped? true put
+                gsave
+                    dup /h get 15 add 0 exch
+                    currentpoint
+                    4 2 roll SubPoints translate
+                    DrawDrawing
+                grestore
+            } {pop} ifelse
+        } {pop} ifelse
+    end
+} def
+
+%##########
+% Miscellaneous internal routines
+
+/Type2Msg { % type -- message
+    40 string cvs (Clipboard) exch append (Data)
+    append cvn
+} def
+
+%##########
+% Methods used by other stacks to access clipboard
+
+/PutText { % text --
+    [exch /TextDrawProc load cvlit /Text]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutImage { % image --
+    [exch /ImageDrawProc load cvlit /Image]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutDrawing { % drawing --
+    [exch /DrawingDrawProc load cvlit /Drawing]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutHNObject { % object --
+    [exch /HNObjectDrawProc load cvlit /HNObject]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutAny { % data drawproc type --
+    exch cvlit exch
+    [4 1 roll] /SetClipboard /CCanvas Send
+} def
+
+/Get { % type --
+    % 'type' can be a single type or /Any, or an array of types
+    ObjectDict /CCanvas get dup /CardData get
+    exch /CurCard get
+    % type array index
+    get dup null ne {
+        begin
+            dup type /nametype eq {
+                dup /Any eq 1 index Type eq or
+                    {true} {pop false}
+                ifelse
+            } {
+                Type exch Member {Type true} {false} ifelse
+            } ifelse
+            % type? bool
+            {[Data] exch Type2Msg Sender Send}
+            {NIL /ClipboardWrongType Sender Send} ifelse
+        end
+    } {
+        pop NIL /ClipboardEmpty Sender Send
+    } ifelse
+} def
+
+%##########
+% Methods that are typically stack commands but that are
+% changed here to simulate changing cards
+
+/GoHomeCard { % --
+    NIL /GoHome /CCanvas Send
+} def
+
+/GoNextCard { % --
+    NIL /GoNext /CCanvas Send
+} def
+
+/GoPreviousCard { % --
+    NIL /GoPrev /CCanvas Send
+} def
+
+/GoLastCard { % --
+    NIL /GoLast /CCanvas Send
+} def
+
+/GotoCard { % num --
+    [exch] /GoCard /CCanvas Send
+} def
+$
+HNEnd

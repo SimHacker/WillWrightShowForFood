@@ -1,0 +1,142 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityGraphPlot.script: the script that plots the graphs
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityGraphPlot.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/OnMouse nullproc def
+/Range 10 def
+/Year 1900 def
+/Month 0 def
+/Res true def
+/Com true def
+/Ind true def
+/Money true def
+/Crime true def
+/Pollution true def
+/ClearData {
+    /ResData 120 string def
+    /ComData 120 string def
+    /IndData 120 string def
+    /MoneyData 120 string def
+    /CrimeData 120 string def
+    /PollutionData 120 string def
+} def
+ClearData /ResColor 0 0.9e0 0 rgbcolor def
+/ComColor 0 0 1 rgbcolor def
+/IndColor 1 1 0 rgbcolor def
+/MoneyColor 0 1 1 rgbcolor def
+/CrimeColor 1 0 0 rgbcolor def
+/PollutionColor 0.6e0 0.5e0 0.3e0 rgbcolor def
+/Buffer null def
+/Border 5 def
+/InitGraph {
+    [ 1 ] /SetValue /Year10 Send
+    [ 0 ] /SetValue /Year120 Send
+    [ 1 ] /SetValue [ /Money /Crime /Pollution ] Send
+    [ 1 ] /SetValue [ /Res /Com /Ind ] Send
+    [ /Res /Com /Ind ] { true def } forall
+    [ /Money /Crime /Pollution ] { true def } forall
+    /Range 10 def
+    /Year 1900 def
+    /Month 0 def
+    ClearData
+} def
+/OnSize { /OnSize SuperDo /Buffer null def } def
+/MakeBuffer {
+    /Buffer Width Height 8 [ 1 0 0 -1 0 Height ] null framebuffer /Colormap get buildimage def
+} def
+/GraphMe { def Draw } def
+/SetGraph {
+    aload pop /PollutionData exch def
+    /CrimeData exch def
+    /MoneyData exch def
+    /IndData exch def
+    /ComData exch def
+    /ResData exch def
+    /Month exch cvi 12 mod def
+    /Year exch def
+    /Range exch def
+    Draw
+} def
+/TextMatrix matrix def
+/Draw {
+    NeedsDraw? {
+        Buffer null eq { MakeBuffer } if
+        gsave
+        Buffer setcanvas
+        SetFont /TextMatrix matrix currentmatrix def
+        clippath
+        FillColor setcolor
+        fill
+        0 1 Width 1 sub Height 1 sub rectpath Color setcolor
+        stroke
+        gsave
+        Border dup translate
+        Width Border dup add sub 120 div Height Border dup add sub 256 div scale
+        0 setlinewidth
+        Res { ResData ResColor DrawGraph } if
+        Com { ComData ComColor DrawGraph } if
+        Ind { IndData IndColor DrawGraph } if
+        Money { MoneyData MoneyColor DrawGraph } if
+        Crime { CrimeData CrimeColor DrawGraph } if
+        Pollution { PollutionData PollutionColor DrawGraph } if
+        DrawAbsica grestore
+        grestore
+        gsave
+        initclip
+        SetCanvas Buffer imagecanvas
+        grestore
+    } if
+} def
+/DrawGraph {
+    gsave
+    1 setlinejoin
+    1 setlinecap
+    3 setlinewidth
+    setcolor
+    0 1 index 0 get moveto
+    1 119 getinterval { 1 0 translate 0 exch lineto } forall
+    initmatrix stroke
+    grestore
+} def
+/DrawAbsica {
+    gsave
+    0 setgray
+    120 0 translate
+    120 Range div 256 scale
+    0 setlinewidth
+    0 0 moveto
+    Range neg 0 lineto
+    stroke
+    0 1 moveto
+    Range neg 1 lineto
+    stroke
+    Month -12 div 0 translate
+    Range 10 eq {
+        Year 10 { 0 0 moveto 0 1 lineto stroke dup LabelYear 1 sub -1 0 translate } repeat
+        LabelYear
+    } {
+        Year 120 {
+            dup 10 mod 0 eq { 0 0 moveto 0 1 lineto stroke dup LabelYear } {
+                0 0 moveto
+                0 1 index 5 mod 0 eq { 0.04e0 } { 0.02e0 } ifelse
+                lineto
+                stroke
+            } ifelse
+            1 sub -1 0 translate
+        } repeat
+        dup 10 mod dup -1 mul 0 translate
+        sub LabelYear
+    } ifelse
+    grestore
+} def
+/LabelYear {
+    gsave
+    0 1 moveto
+    TextMatrix setmatrix
+    -90 rotate
+    3 3 rmoveto
+    cvi 8 string cvs show
+    grestore
+} def

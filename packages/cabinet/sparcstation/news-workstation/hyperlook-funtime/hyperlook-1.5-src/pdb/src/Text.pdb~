@@ -1,0 +1,1735 @@
+#include <hyperlook/Text.h>
+#include "util.h"
+
+#define EOT		65536
+#define EditMar		4
+
+#define ChangedQ	`Changed?`
+#define CursorQ		`Cursor?`
+#define ScrollQ		`Scroll?`
+#define EditableQ	`Editable?`
+#define EditTransQ	`EditTrans?`
+#define EditBoxQ	`EditBox?`
+#define EditAutoIndentQ	`EditAutoIndent?`
+
+/********************************************************************
+ * Value	-- string, the text with newlines
+ * lnmap	-- array of offsets into /Value, formatted text
+ * EditTopLn	-- first line visible
+ * EditBotLn	-- last line visible
+ * EditLines	-- number of lines visible
+ */
+
+/********************************************************************
+ * defines
+ */
+
+#define lncount		(length(lnmap)-1)
+#define lnstart(n)	(lnmap[n])
+#define lnend(n)	(lnstart(n+1))
+#define lnlen(n)	(lnend(n) - lnstart(n))
+#define lnstr(n)	(interval(Value,lnstart(n),lnlen(n)))
+
+#define lnheight	(FontSize+2)
+#define lnposy(n) 	((Height - EditMar) - ((((n)-EditTopLn)+1) * lnheight))
+#define lnposx(n) 	(EditMar)
+
+#define nltail()	(length(Value) && (Value[length(Value)-1] == '\n'))
+
+#define scrollsize	19
+
+#define CursorVisQ	(ShowingQ && CursorQ && FocusQ)
+
+static class Text : CardObject {
+
+/********************************************************************
+ * Variables
+ */
+
+char *ClassDocumentation = "This is the text editor class.";
+
+DOCUMENT(Value,"The text, a string seperated by newlines.");
+char 	*Value		= "";
+
+DOCUMENT(lnmap,"An array of offsets into the text\ndefining the lines of the screen.");
+int 	*lnmap 		= [];		PERSIST(lnmap);
+
+DOCUMENT(EditTopLn,"The top line on the screen.");
+int	EditTopLn	= 0;
+
+DOCUMENT(EditLines,"The number of lines in the text.");
+int	EditLines	= 1;		PERSIST(EditLines);
+
+int 	selStart	= 0;		/* selection */
+int 	selEnd		= 0;
+int	FocusNr		= 100;
+extern int	EditBotLn;
+
+DOCUMENT(ChangedQ,"True if the text has been changed\nsince the last SetValue.");
+boolean	ChangedQ 	= false;
+
+DOCUMENT(ScrollQ,"True if the text is scrollable.");
+boolean	ScrollQ 	= true;		PERSIST(ScrollQ);
+
+boolean	CursorQ 	= true;		PERSIST(CursorQ);
+
+DOCUMENT(EditableQ,"True if the text is editable.");
+boolean	EditableQ	= true;		PERSIST(EditableQ);
+
+DOCUMENT(EditTransQ,"True if the text is transparent.");
+boolean EditTransQ	= false;	PERSIST(EditTransQ);
+
+DOCUMENT(EditBoxQ,"True if the text has a bounding box.");
+boolean	EditBoxQ	= true;		PERSIST(EditBoxQ);
+
+DOCUMENT(EditAutoIndentQ,"True if auto indentation is active.");
+boolean	EditAutoIndentQ = true;		PERSIST(EditAutoIndentQ);
+
+boolean	VisibleQ 	= true;
+
+DOCUMENT(Adjust,"The way the text is formatted\n(/None, /Wrap, /Left, /Center, /Right).");
+name	Adjust		= /Left;	PERSIST(Adjust);
+
+DOCUMENT(tabWidth,"The width of a tab.");
+int	tabWidth	= 40;		PERSIST(tabWidth);
+
+DOCUMENT(ScrollColor,"The stroke color of the scroll buttons.");
+colortype ScrollColor = rgbcolor(0.6,0.6,0.6);	PERSIST(ScrollColor);
+
+DOCUMENT(ScrollFill,"The fill color of the scroll buttons.");
+colortype ScrollFill = rgbcolor(1,1,1);		PERSIST(ScrollFill);
+
+DOCUMENT(SelectionColor,"The color of the selected text.");
+colortype SelectionColor= rgbcolor(0,0,0);	PERSIST(SelectionColor);
+
+int	txtWidth	= Width - EditMar*2;
+int	txtHeight	= Height - EditMar*2;
+float	Width = 120;
+float	Height = 80;
+float	*Matrix = [1,0,0,1,30,40];
+
+DOCUMENT(WordSp,"A string containing the characters that\nseperate words.");
+extern char	*WordSp;
+extern "PostScript" {
+/WordSp 256 string def
+(/ \t\n(){}[]:;.,!?\"'\001\002\003\004\005\006\007) {WordSp exch 1 put} forall
+};
+
+char *ClassHelpText()
+{
+	char *s;
+
+	if (!EditableQ)
+		s = "This is static text.";
+	else 
+		s = "This is editable text. Use the cursor keys to move around. The left mouse button can be used to select text.";
+	if (ScrollQ)
+		s = append(s,"\nThe text can be scrolled.");
+	switch (Adjust) {
+	case /Left:
+		s = append(s,"\nThe text is left adjusted."); break;
+	case /Right:
+		s = append(s,"\nThe text is right adjusted."); break;
+	case /Center:
+		s = append(s,"\nThe text is centered."); break;
+	case /Wrap:
+		s = append(s,"\nThe text wraps at character boundaries."); break;
+	}
+	if (EditLines == 1)
+
+		return append(s,sprintf("\nThere is 1 line of text."));
+	else
+		return append(s,sprintf("\nThere are % lines of text.",[EditLines]));
+}
+
+/********************************************************************
+ * forward declarations
+ */
+
+extern void formatinvalidate();
+extern boolean formatok();
+extern boolean formatinvalid();
+extern void txtformat();
+
+/********************************************************************
+ * Scrollbar definitions
+ */
+
+#include "vscroll.h"
+
+extern "PostScript" {
+/VScrollX {Width 19 sub} def
+/VScrollH {Height} def
+/VScrollValue {EditTopLn} def
+/VScrollMax {lnmap length 1 sub EditLines sub 0 max} def
+/VScrollPageSize {EditLines 3 sub 1 max} def
+/VScrollJump {EditTopLn add SetTopLine} def
+/ScrollStroke {Color} def
+};
+
+/********************************************************************
+ * tabwidth
+	tabWidth div dup floor sub neg 1 add tabWidth mul
+ */
+
+float tabwidth(float pos)
+{
+	return (1 - frac(pos/max(1,tabWidth))) * max(1,tabWidth);
+}
+
+/********************************************************************
+ * text processing functions
+ */
+
+extern int txtlength(char *);
+extern int txtoffset(char *,int);
+extern void txtshow(char *);
+extern float txtwidth(char *, float);
+extern char *txttrim(char *);
+
+extern "PostScript" {
+/txtlength { % text -- n
+	0 exch {
+		(\n) search {pop pop exch 1 add exch} {
+			length 0 ne {1 add} if exit
+		} ifelse
+	} loop
+} def
+/txtoffset {	% text ln -- offset
+	0 exch {
+		% text offset
+		exch (\n) search {
+			exch pop length 1 add 3 -1 roll add 
+		} {
+			dup length 3 -1 roll add exit
+		} ifelse
+	} repeat exch pop
+} def
+/txtshow {	% str --
+	matrix currentmatrix exch currentpoint translate
+	{
+		(\t) search {
+			show pop currentpoint pop 
+			tabWidth 1 max div floor 1 add 
+			tabWidth 1 max mul 0 moveto
+		} {show exit} ifelse
+	} loop
+	setmatrix
+} def
+/txtwidth {	% str pos --
+	{
+		exch (\t) search {
+			exch pop stringwidth pop 3 -1 roll add 
+			dup tabwidth add
+		} {
+			stringwidth pop add exit
+		} ifelse
+	} loop 
+} def
+/txttrim {	% str --
+	{dup length dup 0 le {pop exit} if
+	 1 sub 2 copy get 32 ne {pop exit} if
+	 0 exch getinterval} loop
+} def
+};
+
+int strxoff(char *str, float xp)
+{
+	int off, c;
+	float w;
+
+	forall(off ; c ; str) {
+		w = chwidth(c);
+		if (xp < w/2) break;
+		xp -= w;
+	}
+	return off;
+}
+
+int txtxoff(char *str, float xp)
+{
+	int off, c;
+	float pos = 0, w;
+
+	forall(off ; c ; str) {
+		w = (c == '\t') ? tabwidth(pos) : chwidth(c);
+		if ((pos + w/2) >= xp) break;
+		pos += w;
+	}
+	return off;
+}
+
+/********************************************************************
+ * Position
+ */
+
+int x2off(int n, float xp)
+{
+	char *s;
+
+	xp -= lnposx(n);
+	if (xp > txtWidth)
+		return min(length(Value),lnend(n));
+
+	s = lnstr(n);
+	if (length(s) && (s[length(s)-1] == '\n'))
+		s = shorter(s,1);
+
+	switch(Adjust) {
+	case /Center:
+		xp -= (txtWidth - strwidth(txttrim(s)))/2;
+		break;
+	case /Right:
+		xp -= txtWidth - strwidth(txttrim(s));
+		break;
+	}
+
+	n = min(length(Value),lnstart(n));
+	if ((xp < -25) && (n > 0) && (Value[n-1] == '\n'))
+		return n - 1;
+	if (xp < 0)
+		return n;
+
+	if ((Adjust == /Center) || (Adjust == /Right))
+		n += strxoff(s,xp);
+	else 
+		n += txtxoff(s,xp);
+
+	return min(length(Value),n);
+}
+
+int xy2off(float xp, float yp)
+{
+	int n = EditTopLn + ((Height - EditMar) - yp)/lnheight;
+
+	if (n >= EditBotLn)
+		return min(length(Value),lnend(EditBotLn-1));
+	if (n < EditTopLn)
+		return lnstart(EditTopLn);
+
+	return x2off(n,xp);
+}
+
+float off2x(int n, int off)
+{
+	int pos = lnposx(n);
+	char *s, *s0;
+
+	if (off < lnstart(n))
+		return pos;
+	if (off >= lnend(n))
+		return pos + txtWidth;
+
+	s = lnstr(n);
+	s0 = head(s,off - lnstart(n));
+
+	switch (Adjust) {
+	case /Center:
+		return pos + ((txtWidth - strwidth(txttrim(s)))/2) + strwidth(s0);
+	case /Right:
+		return pos + (txtWidth - strwidth(txttrim(s))) + strwidth(s0);
+	default:
+		return pos + txtwidth(s0,0);
+	}
+}
+
+/********************************************************************
+ * Drawing
+ */
+
+void initdraw()
+{
+	float y1, y2;
+	if (!formatok()) txtformat();
+	newpath();
+
+	y2 = EditMar + txtHeight;
+	y1 = max(1, y2 - EditLines * lnheight);
+	rectpath(EditMar,y1,txtWidth,y2-y1);
+	clip(); newpath();
+	setfont(scalefont(findfont(FontName),FontSize));
+	SetColor(Color);
+}
+
+void drawlnsel(int n, int f, int t)
+{
+	if ((f < lnend(n)) && (t >= lnstart(n))) {
+		setxorop(FillColor,SelectionColor);
+		if (f == t) {
+			moveto(off2x(n,f),lnposy(n)+1);
+			if (Adjust == /Right) rmoveto(-1,0);
+			rlineto(0,lnheight-1);
+			stroke();
+		} else {
+			f = off2x(n,f);
+			t = off2x(n,t);
+			rectpath(f,lnposy(n),t-f,lnheight);
+			fill();
+		}
+		SetColor(Color);
+		setrasteropcode(12);
+	}
+}
+
+void drawsel(int f, int t)
+{
+	int i;
+
+	for (i = EditTopLn ; i < EditBotLn ; i++)
+		drawlnsel(i,f,t);
+}
+
+void DrawCursor()
+{
+	if (CursorVisQ) 
+		drawsel(selStart,selEnd);
+}
+
+void drawln(int n)
+{
+	char *s;
+	
+	if ((n < 0) || (n >= lncount))
+		return;
+
+	s = lnstr(n);
+
+	moveto(lnposx(n),lnposy(n) + fontdescent(currentfont));
+	switch (Adjust) {
+	case /Center:
+		s = txttrim(s);
+		rmoveto((txtWidth-stringwidth(s).w)/2,0);
+		show(s);
+		break;
+	case /Right:
+		s = txttrim(s);
+		rmoveto(txtWidth - stringwidth(s).w,0);
+		show(s);
+		break;
+	default:
+		txtshow(s);
+	}
+	if (CursorVisQ)
+		drawlnsel(n,selStart,selEnd);
+}
+
+void redrawln(int n)
+{
+	if ((n >= EditTopLn) && (n < EditTopLn + EditLines)) {
+		/*DEBUG(sprintf("redraw %",[n]));*/
+		rectpath(lnposx(n),lnposy(n),txtWidth,lnheight);
+		fill(FillColor);
+		SetColor(Color);
+		drawln(n);
+	}
+}
+
+void redrawlnpart(int n, int f)
+{
+
+	if ((n >= EditTopLn) && (n < EditTopLn + EditLines)) {
+		/*DEBUG(sprintf("redraw %",[n]));*/
+		gsave();
+		rectpath(off2x(n,f)-2,lnposy(n),txtWidth,lnheight);
+		clip();
+		fill(FillColor);
+		SetColor(Color);
+		drawln(n);
+		grestore();
+	}
+}
+
+void Draw()
+{
+	int i;
+
+	if (!NeedsDrawQ()) return;
+	txtformat();
+	gsave(); newpath();
+	if ((!EditTransQ) || EditableQ) {
+		rectpath(0,0,ScrollQ ? (Width - scrollsize) : Width,Height);
+		fill(FillColor);
+	}
+	if (EditBoxQ) {
+		rectpath(0,1,Width-1,Height-1);
+		stroke(Color);
+	}
+	if (ScrollQ)
+		VScrollDraw();
+	initdraw();
+	for (i = EditTopLn ; i < EditBotLn ; i++)
+		drawln(i);
+	grestore();
+}
+
+void reDraw()
+{
+	int i;
+
+	if (!NeedsDrawQ()) return;
+	gsave(); newpath();
+	if ((!EditTransQ) || EditableQ) {
+		rectpath(1,1,Width - (ScrollQ ? (scrollsize+2) : 2),Height-2);
+		fill(FillColor);
+	}
+	if (ScrollQ) VScrollUpdate();
+
+	initdraw();
+	for (i = EditTopLn ; i < EditBotLn ; i++)
+		drawln(i);
+	grestore();
+}
+
+void ShowCursor()
+{
+	if (!CursorQ) {
+		CursorQ = true;
+		DrawCursor();
+	}
+}
+
+void HideCursor()
+{
+	if (CursorQ) {
+		DrawCursor();
+		CursorQ = false;
+	} 
+}
+
+/********************************************************************
+ * Line break algorithms 
+ *
+ * breakln0	-- break at the first \n
+ * breakln1	-- fit characters
+ * breakln2	-- fit words ignoring tabs
+ * breakln3	-- fit words
+ */
+
+/* txtbrk, take a word delimited by \t or \n
+ * of a string.
+ * txtbrksp, take a word delimeted by \t, \n or " "
+ * of a string.
+ */
+
+extern char *txtbrk(char *);
+extern char *txtbrksp(char *);
+extern "PostScript" {
+/TXTBRK dictbegin
+(\n) 0 get (\n) def
+(\t) 0 get (\t) def
+dictend def
+/txtbrk {	% 	str -- word
+	dup length 0 ne {
+		//TXTBRK 1 index 0 get 2 copy known {
+			get exch pop
+		} {
+			pop pop
+			(\t) search {exch pop exch pop} if
+			(\n) search {exch pop exch pop} if
+		} ifelse
+	} if
+} def
+
+/TXTBRK dictbegin
+(\n) 0 get (\n) def
+(\t) 0 get (\t) def
+( ) 0 get ( ) def
+dictend def
+/txtbrksp {	% 	str -- word
+	dup length 0 ne {
+		//TXTBRK 1 index 0 get 2 copy known {
+			get exch pop
+		} {
+			pop pop
+			( ) search {exch pop exch pop} if
+			(\t) search {exch pop exch pop} if
+			(\n) search {exch pop exch pop} if
+		} ifelse
+	} if
+} def
+currentdict /TXTBRK undef
+};
+
+/* breakstr, a binary break down a string to find the
+ * number of characters which fit in a space.
+ * Actually it returns the number of characters that
+ * need to be chopped off to make the string 'w' pixels
+ * shorter.
+ */
+
+int breakstr(char *str, float w)
+{
+	int n;
+	char *s;
+	float sw;
+
+	if ((n = length(str)) <= 1)
+		return (w > 0) ? n : 0;
+
+	n = n/2;
+	s = getinterval(str,n,length(str) - n);
+	sw = stringwidth(s).w;
+
+	if (w < sw)
+		return breakstr(s,w);
+	else
+		return length(s) + breakstr(getinterval(str,0,n),w - sw);
+}
+
+
+extern int breakln0(int);
+extern "PostScript" {
+/breakln0 {	% off -- 
+  	Value 2 copy length min 1 index length 1 index sub getinterval
+	(\n) search {
+		% off post match pre
+		length 1 add 4 1 roll pop pop pop
+	} {pop EOT exch sub} ifelse
+} def
+};
+
+int breakln1(int off)
+{
+	char *w, *s = tail(Value,off);
+	int n = 0;
+	float pos = 0;
+	int l;
+
+	while (1) {
+		switch (w = txtbrk(s)) {
+		case "\n":
+			return n+1;
+		case "\t":
+			if ((pos += tabwidth(pos)) > txtWidth)
+				return max(1,n);
+			n++;
+			break;
+		case "":
+			return EOT - off;
+		default:
+			pos += stringwidth(w).w;
+			n += length(w);
+			if (pos > txtWidth)
+				return n - breakstr(w,pos - txtWidth);
+		}
+		l = length(w);
+		s = getinterval(s,l,length(s)-l);
+	}
+}
+
+int breakln2(int off)
+{
+	char *w, *s = tail(Value,off);
+	int n = 0;
+	float pos = 0;
+	int l;
+
+	while (1) {
+		switch (w = txtbrksp(s)) {
+		case "\n":
+			return n+1;
+		case "\t":
+			break;
+		case " ":
+			pos += stringwidth(w).w;
+			break;
+		case "":
+			return EOT - off;
+		default:
+			pos += stringwidth(w).w;
+			if (n && (pos > txtWidth))
+				return n;
+		}
+		l = length(w);
+		n += l;
+		s = getinterval(s,l,length(s)-l);
+	}
+}
+
+int breakln3(int off)
+{
+	char *w, *s = tail(Value,off);
+	int n = 0;
+	float pos = 0;
+	int l;
+
+	while (1) {
+		switch (w = txtbrksp(s)) {
+		case "\n":
+			return n+1;
+		case "\t":
+			pos += tabwidth(pos);
+			break;
+		case " ":
+			pos += stringwidth(w).w;
+			break;
+		case "":
+			return EOT - off;
+		default:
+			pos += stringwidth(w).w;
+			if (n && (pos > txtWidth))
+				return n;
+		}
+		l = length(w);
+		n += l;
+		s = getinterval(s,l,length(s)-l);
+	}
+}
+
+int breakln(int off)
+{
+	if (off >= length(Value))
+		return EOT - off;
+
+	switch (Adjust) {
+	case /Wrap:	return breakln1(off);
+	case /Left:	return breakln3(off);
+	case /Center:	return breakln2(off);
+	case /Right:	return breakln2(off);
+	default:	return breakln0(off);
+	}
+}
+
+/********************************************************************
+ * Formatting the text
+ */
+
+extern "PostScript" {
+/EditBotLn {lnmap length 1 sub EditTopLn EditLines add min} def
+/txtHeight {Height EditMar 2 mul sub} def
+/txtWidth {Width EditMar 2 mul sub Scroll? {scrollsize sub} if} def
+/lnmap {txtformat lnmap} def
+};
+
+DOCUMENT(formatinvalidated,"--\nInvalidate the text formatting.");
+void formatinvalidate()
+{
+	/*undef(/lnmap);*/
+	def(/lnmap,cvx([cvx(/txtformat),cvx(/lnmap)]));
+}
+
+DOCUMENT(formatok,"-- flag\nCheck if the text is formatted.");
+boolean formatok()
+{
+	return !xcheck(load(/lnmap));
+}
+
+boolean formatinvalid()
+{
+	if (ShowingQ) {
+		if (xcheck(load(/lnmap)))
+			return true;
+		if (!NeedsDrawQ()) {
+			formatinvalidate();
+			return true;
+		}
+		return false;
+	} else {
+		formatinvalidate();
+		return true;
+	}
+}
+
+/*
+operator int *currenttime();
+operator int *timeval();
+operator int *subtimeval(int *, int *, int*);
+operator void prt(any) = "==";
+*/
+
+DOCUMENT(txtformat,"--\nFormat the text.");
+void txtformat()
+{
+	/*int *t = currenttime();*/
+	fonttype f = currentfont();
+	int off;
+
+	/* format the lot */
+	setfont(scalefont(findfont(FontName),FontSize));
+
+	/* set parameters */
+	txtWidth = max(0,Width - (EditMar*2 + (ScrollQ ? scrollsize : 0)));
+	txtHeight = max(0,Height - EditMar*2);
+	EditLines = max(1,txtHeight / lnheight);
+
+	/* create a line map */
+	lnmap = [off = 0];
+	while (off <= length(Value))
+		lnmap = (int *)append(lnmap,[off += breakln(off)]);
+
+	EditTopLn = max(0,min(lncount - EditLines,EditTopLn));
+	EditBotLn = min(lncount,EditTopLn+EditLines);
+
+	setfont(f);
+	/*
+	printf("time = % %\n",subtimeval(currenttime(),t,timeval()));
+	prt(lnmap);
+	*/
+}
+
+void txtreformat(int off)
+{
+	int i, prev;
+
+	for (i = 0 ; i < lncount-1 ; i++)
+		if (off <= lnend(i)) break;
+
+	if ((off < length(Value)) && (off == lnend(i))) 
+		i = min(lncount-1,i+1);
+	
+	if (i > 0) {
+		off = lnstart(i-1);
+		off += breakln(off);
+		if (lnstart(i) != off) {
+			lnmap[i] = off;
+			redrawln(i-1);
+		}
+	} else
+		off = lnstart(i);
+
+	prev = lnmap[i+1];
+	lnmap[i+1] = off += breakln(off);
+	redrawln(i);
+
+	for (i++ ; (off < EOT) && (i < lncount) ; i++) {
+		if ((prev == off) && (off < length(Value))) return;
+		prev = lnmap[i+1];
+		lnmap[i+1] = off += breakln(off);
+		redrawln(i);
+	}
+
+	if (off == EOT) {
+		lnmap = (int *)getinterval(lnmap,0,i+1);
+		EditBotLn = min(lncount,EditTopLn+EditLines);
+		for (; i < EditTopLn + EditLines ; i++) redrawln(i);
+		if (EditTopLn >= lncount)
+			EditTopLn = EditBotLn = lncount;
+	} else {
+		while (off <= length(Value))
+			lnmap = (int *)append(lnmap,[off += breakln(off)]);
+		EditBotLn = min(lncount,EditTopLn+EditLines);
+		for (; i < EditBotLn ; i++) redrawln(i);
+	} 
+}
+
+/********************************************************************
+ * Scrolling
+ */
+
+DOCUMENT(SetTopLine,"n --\nScroll the text to the new top line.");
+void SetTopLine(int n)
+{
+	n = max(0,min(lncount-EditLines,n));
+
+	if (n == EditTopLn)
+		return;
+
+	if (formatinvalid()) {
+		EditTopLn = n;
+		return;
+	}
+
+	gsave();
+	initdraw();
+	if (n > EditTopLn) {
+		/* scroll down */
+		if ((n -= EditTopLn) < EditLines)  {
+			rectpath(lnposx(EditTopLn + EditLines - 1),
+				 lnposy(EditTopLn + EditLines - 1),
+				txtWidth,((EditLines - n)*lnheight));
+			copyarea(0,n*lnheight);
+		}
+		EditTopLn += n;
+		EditBotLn = min(lncount,EditTopLn+EditLines);
+		for (; n > 0 ; n--)
+			redrawln(EditTopLn + EditLines - n);
+	} else {
+		/* scroll up */
+		if ((n = EditTopLn - n) < EditLines) {
+			rectpath(lnposx(EditTopLn + EditLines - (n+1)),
+				 lnposy(EditTopLn + EditLines - (n+1)),
+				txtWidth,((EditLines - n)*lnheight));
+			copyarea(0,-n*lnheight);
+		}
+		EditTopLn -= n;
+		EditBotLn = min(lncount,EditTopLn+EditLines);
+
+		for (; n > 0 ; n--)
+			redrawln(EditTopLn + n - 1);
+	}
+	if (ScrollQ) VScrollUpdate();
+	grestore();
+}
+
+DOCUMENT(FocusOffset,"off --\nFocus the text on a character.");
+void FocusOffset(int off)
+{
+	int i;
+
+	if ((off < lnstart(EditTopLn)) || (off >= lnend(EditBotLn-1)) ||
+	    (EditTopLn > (lncount - EditLines))) {
+		for (i = 0 ; i < lncount-1 ; i++)
+			if (lnend(i) > off)
+				break;
+		SetTopLine(i - (int)(EditLines/3));
+	}
+}
+
+DOCUMENT(FocusCursor,"--\nFocus the text on the cursor.");
+void FocusCursor()
+{
+	if (NeedsDrawQ()) {
+		gsave();
+		initdraw();
+		FocusOffset(selStart);
+		grestore();
+	}
+}
+
+/********************************************************************
+ * Selection
+ */
+
+char *selectedText(int f, int t)
+{
+	char *s = interval(Value,f,t-f);
+	return (char *)copy(s,string(length(s)));
+}
+
+DOCUMENT(Selection,"-- string\nThe currently selected text.");
+char *Selection()
+{
+	return selectedText(selStart,selEnd);
+}
+
+DOCUMENT(SelectedLine,"-- string\nThe currently selected line of text.");
+char *SelectedLine()
+{
+	char *s = Selection();
+	int off = max(0,txtoffset(s,1)-1);
+	if ((off < length(s)) && (s[off] == '\n'))
+		s = head(s,off);
+	return s;
+}
+
+int spaceBegin(int off)
+{
+	while ((--off >= 0) && (WordSp[Value[off]]))
+		if (Value[off] == '\n')
+			return off+1;
+	return max(off,0);
+}
+
+int spaceEnd(int off)
+{
+	for (; (off < length(Value)) && (WordSp[Value[off]]) &&
+		(Value[off] != '\n') ; off++);
+	return off;
+}
+
+int wordBegin(int off)
+{
+	while (--off >= 0)
+		if (WordSp[Value[off]])
+			return off+1;
+	return max(off,0);
+}
+
+int wordEnd(int off)
+{
+	for (; off < length(Value) ; off++)
+		if (WordSp[Value[off]])
+			break;
+	return off;
+}
+
+int lineBegin(int off)
+{
+	while (--off >= 0)
+		if (Value[off] == '\n')
+			return off + 1;
+	return max(off,0);
+}
+
+int lineEnd(int off)
+{
+	for (; off < length(Value) ; off++)
+		if (Value[off] == '\n')
+			return off;
+	return off;
+}
+
+int lineNext(int off)
+{
+	return ((off = lineEnd(off)) < length(Value)) ? off + 1 : off;
+}
+
+void selText(int f, int t, int level)
+{
+	int xp;
+
+	if (f > t) {
+		xp = f; 
+		f = t;
+		t = xp;
+	}
+
+	f = max(0,min(length(Value),f));
+	t = max(0,min(length(Value),t));
+	switch(level) {
+	case 2:
+		f = wordBegin(f);
+		t = wordEnd(t);
+		break;
+	case 3:
+		f = lineBegin(f);
+		t = lineNext(t);
+		break;
+	case 4:
+		f = 0;
+		t = length(Value);
+		break;
+	}
+	if ((selStart == f) && (selEnd == t))
+		return;
+	if (selStart == selEnd) {
+		DrawCursor();
+		if (f < t)
+			drawsel(f,t);
+	} else {
+		if (f > selStart)
+			drawsel(selStart,f);
+		if (f < selStart)
+			drawsel(f,selStart);
+		if (t > selEnd)
+			drawsel(selEnd,t);
+		if (t < selEnd)
+			drawsel(t,selEnd);
+	}
+	selStart = f;
+	selEnd = t;
+	if (selStart == selEnd)
+		DrawCursor();
+}
+
+DOCUMENT(SelectText,"from to --\nSelect a portion of the text.");
+void SelectText(int f, int t)
+{
+	f = max(0,min(length(Value),f));
+	t = max(f,min(length(Value),t));
+	if ((f == selStart) && (t == selEnd))
+		return;
+	if (CursorVisQ && NeedsDrawQ()) {
+		gsave(); initdraw();
+		selText(f,t,0);
+		grestore();
+	} else {
+		selStart = f;
+		selEnd = t;
+	}
+}
+
+DOCUMENT(SelectLine,"n --\nSelect a line of the text.");
+void SelectLine(int n)
+{
+	int f, t;
+
+	f = txtoffset(Value,n);
+	t = txtoffset(Value,n+1);
+	SelectText(f,t);
+	FocusCursor();
+}
+
+DOCUMENT(SelectAll,"--\nSelect all of the text.");
+void SelectAll()
+{
+	SelectText(0,length(Value));
+}
+
+void selectUp(int m)
+{
+	int n;
+
+	gsave();
+	initdraw();
+	for (n = 0 ; n < lncount-1 ; n++)
+		if (lnend(n) > selStart) break;
+	n = x2off(max(0,n-m),off2x(n,selStart));
+	grestore();
+
+	SelectText(n,n);
+	FocusCursor();
+}
+
+DOCUMENT(SelectUp,"--\nMove the cursor up a line.");
+void SelectUp()
+{
+	selectUp(1);
+}
+
+void selectDown(int m)
+{
+	int n;
+
+	gsave();
+	initdraw();
+	for (n = 0 ; n < lncount-1 ; n++)
+		if (lnend(n) > selEnd) break;
+	n = x2off(min(lncount-1,n+m),off2x(n,selEnd));
+	grestore();
+
+	SelectText(n,n);
+	FocusCursor();
+}
+
+DOCUMENT(SelectDown,"--\nMove the cursor down a line.");
+void SelectDown()
+{
+	selectDown(1);
+}
+
+DOCUMENT(SelectRight,"--\nMove the cursor right.");
+void SelectRight()
+{
+	SelectText(selEnd+1,selEnd+1);
+	FocusCursor();
+}
+
+DOCUMENT(SelectLeft,"--\nMove the cursor left.");
+void SelectLeft()
+{
+	SelectText(selStart-1,selStart-1);
+	FocusCursor();
+}
+
+void ExecWordAction(char *word)
+{
+	if (modifierdown(LastEvent,/Shift))
+		Send ShiftWordAction(word) to Self;
+	else if (modifierdown(LastEvent,/Meta))
+		Send MetaWordAction(word) to Self;
+	else if (modifierdown(LastEvent,/Control))
+		Send ControlWordAction(word) to Self;
+	else 
+		Send WordAction(word) to Self;
+}
+
+/********************************************************************
+ * Mouse tracking
+ */
+
+int selBegin;
+
+void SelectTrack()
+{
+	int off;
+
+	if (((!EditTransQ) || EditableQ) && track_is_timed) {
+		if (tracky < 0) {
+			if (ScrollQ)
+				VScrollDown(1);
+			else
+				SetTopLine(EditTopLn+1);
+		} else if (tracky > Height) {
+			if (ScrollQ)
+				VScrollUp(1);
+			else
+				SetTopLine(EditTopLn-1);
+		}
+	} 
+	off = xy2off(trackx,tracky);
+	selText(selBegin,off,mouselevel);
+}
+
+void OnMouse()
+{
+	int f, t;
+
+	if (!NeedsDrawQ()) return;
+	gsave(); 
+	initdraw();
+	if (!(ScrollQ && VScrollOnMouse())) {
+		if (EditableQ) {
+			if (!FocusQ) {
+				FocusQ = true;
+				gsave(); initclip();
+				Send AcceptAscii to MyStack;
+				grestore();
+				selStart = selEnd = selBegin = 
+					xy2off(LastX,LastY);
+				DrawCursor();
+			} else if (modifierdown(LastEvent,/Shift)) {
+				f = xy2off(LastX,LastY);
+				if (selEnd < f)	
+					selBegin = selStart;
+				else if (selStart > f)	
+					selBegin = selEnd;
+				else if (abs(selStart-f) > abs(selEnd-f))
+					selBegin = selStart;
+				else
+					selBegin = selEnd;
+			} else
+				selBegin = xy2off(LastX,LastY);
+			track_time(ScrollThresh,ScrollDelay,/SelectTrack);
+			if ((mouselevel == 2) && (selStart < selEnd))
+				ExecWordAction(Selection());
+		} else {
+			if (mouselevel == 2) {
+				f = wordBegin(xy2off(LastX,LastY));
+				t = wordEnd(f);
+				if (f < t)
+					ExecWordAction(selectedText(f,t));
+				else
+					Send OnMouse to ObjectParent;
+			} else
+				Send OnMouse to ObjectParent;
+		}
+	}
+	/*DEBUG(sprintf("selected % -- %",[selStart,selEnd]));*/
+	grestore();
+}
+
+/********************************************************************
+ * Clipboard operations
+ */
+
+DOCUMENT(Clear,"--\nClear the current selection.");
+void Clear()
+{
+	int i, n, m, off;
+
+	if (!EditableQ) return;
+
+	if (selStart >= selEnd) {
+		FocusCursor();
+		return;
+	}
+
+	ChangedQ = true;
+	if (formatinvalid()) {
+		putinterval(Value,selStart,tail(Value,selEnd));
+		Value = shorter(Value,selEnd - selStart);
+		selEnd = selStart;
+		return;
+	}
+
+	gsave();
+	initdraw();
+	putinterval(Value,selStart,tail(Value,selEnd));
+	Value = shorter(Value,selEnd - selStart);
+
+	for (i = 0 ; i < lncount ; i++)
+		if (lnend(i) > selStart) break;
+	for (n = i++ ; i < lncount ; i++) {
+		if (lnmap[i] >= selEnd) break;
+		lnmap[i] = selStart;
+	}
+	for (m = i-1 ; i < lncount ; i++)
+		lnmap[i] -= selEnd - selStart;
+	selEnd = selStart;
+
+	if ((n == m) && 
+	    ((lnstart(n) == 0) || (Value[lnstart(n)-1] == '\n')) &&
+	    (((lnend(n) == selStart+1) && (Value[selStart] == '\n')) ||
+	      (selStart >= length(Value))) &&
+	    (Adjust != /Center) && (Adjust != /Right)) {
+		off = lnstart(n);
+		off += breakln(off);
+		if (off == lnend(n))
+			redrawlnpart(n,selStart);
+		else
+			txtreformat(selStart);
+	} else
+		txtreformat(selStart);
+
+	if (ScrollQ) VScrollUpdate();
+	grestore();
+	FocusCursor();
+}
+
+boolean InsertOptimized(char *str)
+{
+	int n, i, off;
+	char *v;
+
+	if ((length(str) > 1) || (Adjust == /Center) || (Adjust == /Right))
+		return false;
+	if (str == "\n")
+		return false;
+	if ((selStart < length(Value)) && (Value[selStart] != '\n'))
+		return false;
+
+	v = string(length(Value) + 1);
+	putinterval(v,0,head(Value,selStart));
+	putinterval(v,selStart,str);
+	putinterval(v,selStart + 1,tail(Value,selStart));
+	Value = v;
+
+	for (i = 0 ; i < lncount ; i++)
+		if (lnend(i) > selStart) break;
+	if (lnmap[n = i] <= selStart) i++;
+	for (; i < lncount ; i++) lnmap[i]++;
+	selEnd = ++selStart;
+
+	off = lnstart(n);
+	off += breakln(off);
+	if (off == lnend(n)) {
+		if ((n >= EditTopLn) && (n < EditBotLn)) {
+			drawlnsel(n,selStart-1,selStart-1);
+			moveto(off2x(n,selStart-1),
+				lnposy(n) + fontdescent(currentfont));
+			show(str);
+			drawlnsel(n,selStart,selStart);
+		}
+	} else
+		txtreformat(selStart - 1);
+
+	return true;
+}
+
+DOCUMENT(Insert,"str --\nInsert a string in the text.");
+void Insert(char *str)
+{
+	char *v;
+	int i;
+
+	if (selStart < selEnd) 
+		Clear();
+
+	if (!length(str)) {
+		FocusCursor();
+		return;
+	}
+
+	ChangedQ = true;
+	if (formatinvalid()) {
+		v = string(length(Value) + length(str));
+		putinterval(v,0,head(Value,selStart));
+		putinterval(v,selStart,str);
+		putinterval(v,selStart + length(str),tail(Value,selStart));
+		Value = v;
+		selStart = selStart + length(str);
+		selEnd = selStart;
+		return;
+	}
+	gsave();
+	initdraw();
+	if (!InsertOptimized(str)) {
+		v = string(length(Value) + length(str));
+		putinterval(v,0,head(Value,selStart));
+		putinterval(v,selStart,str);
+		putinterval(v,selStart + length(str),tail(Value,selStart));
+
+		Value = v;
+
+		for (i = 0 ; i <= lncount ; i++) {
+			if (lnmap[i] == EOT) break;
+			if (lnmap[i] > selStart)
+				lnmap[i] += length(str);
+		}
+
+		selEnd = selStart += length(str);
+		txtreformat(selStart - length(str));
+	}
+
+	if (ScrollQ) VScrollUpdate();
+	grestore();
+	FocusCursor();
+}
+
+void Copy()
+{
+	Send PutText(Str2Text(Selection())) to /Clipboard;
+}
+
+void Cut()
+{
+	if (EditableQ) {
+		Copy();
+		Clear();
+	}
+}
+
+DOCUMENT(Paste,"--\nPaste text from the clipboard into the text.");
+void Paste()
+{
+	if (EditableQ)
+		Send Get(/Text) to /Clipboard;
+	else
+		Send Paste to MyStack->CurrentCard();
+}
+
+void ClipboardTextData(char **txt)
+{
+	Insert(Text2Str(txt));
+}
+
+/********************************************************************
+ * Auto indentation
+ */
+
+char *EditAutoIndentStr()
+{
+	int f, t;
+
+	if ((selStart != selEnd) || (selStart == 0) ||
+	    (Adjust == /Center) || (Adjust == /Right) ||
+	    (Value[selStart-1] != '\n'))
+		return "";
+	
+	f = t = txtoffset(Value,txtlength(head(Value,selStart))-1);
+	while ((Value[t] == ' ') || (Value[t] == '\t')) t++;
+	return interval(Value,f,t-f);
+}
+
+DOCUMENT(EditAutoIndent,"--\nIndent the cursor according to\nthe previous line.");
+void EditAutoIndent()
+{
+	Insert(EditAutoIndentStr());
+}
+
+/********************************************************************
+ * Typing
+ */
+
+void OnAsciiUp(int ch)
+{
+}
+
+void OnAscii(int c)
+{
+	char *s;
+	int i;
+
+	if (!EditableQ)
+		return;
+
+	switch (c) {
+	case ctrl('A'):	
+		i = lineBegin(selStart);
+		SelectText(i,i); FocusCursor(); break;
+	case ctrl('B'):	
+		SelectLeft(); break;
+	case ctrl('C'):	
+		if (selStart == selEnd) {
+			selStart = lineBegin(selStart);
+			selEnd = lineNext(selEnd);
+			if (selStart && (selStart == length(Value)))
+				selStart--;
+		}
+		Clear(); break;
+	case ctrl('D'):
+		if (selStart == selEnd) {
+			if (selEnd >= length(Value))
+				return;
+			selEnd = selStart+1;
+		}
+		Clear(); break;
+	case ctrl('E'):
+		i = lineEnd(selEnd);
+		SelectText(i,i); FocusCursor(); break;
+	case ctrl('F'):	
+		SelectRight(); break;
+	case ctrl('G'):
+		i = spaceEnd(wordEnd(spaceEnd(selStart)));
+		SelectText(i,i); FocusCursor(); break;
+	case ctrl('K'):	
+		if (selStart == selEnd)
+			selEnd = lineEnd(selEnd);
+		Clear(); break;
+	case ctrl('L'): 
+		Draw(); break;
+	case ctrl('N'): 
+		SelectDown(); break;
+	case ctrl('O'):	
+		Insert("\n"); SelectLeft(); break;
+	case ctrl('P'): 
+		SelectUp(); break;
+	case ctrl('Q'): 
+		selectUp(VScrollPageSize); break;
+	case ctrl('U'): 
+		if (selStart == selEnd)
+			selStart = lineBegin(selStart);
+		Clear(); break;
+	case ctrl('R'):
+		i = wordBegin(spaceBegin(selStart)); 
+		SelectText(i,i); FocusCursor(); break;
+	case ctrl('S'): 
+		SelectText(0,0); FocusCursor(); break;
+	case ctrl('T'):
+		FocusForward(); break;
+	case ctrl('V'): 
+		selectDown(VScrollPageSize); break;
+	case ctrl('W'):
+		if (selStart == selEnd)
+			selStart = wordBegin(spaceBegin(selStart));
+		Clear(); break;
+	case ctrl('Z'):
+		i = length(Value); 
+		SelectText(i,i); FocusCursor();
+		break;
+
+	case 27:
+		Send Action(copy(Value,string(length(Value)))) to Self;
+		break;
+	case 8:
+	case 127:
+		if (selStart == selEnd) {
+			if (selStart <= 0)
+				return;
+			selEnd = selStart;
+			selStart = selStart-1;
+		}
+		Clear();
+		break;
+	case '\r':
+	case '\n':
+		Insert("\n");
+		if (EditAutoIndentQ) 
+			EditAutoIndent();
+		break;
+	case '\t':
+		if (EditAutoIndentQ) {
+			if (length(s = EditAutoIndentStr())) {
+				i = selEnd;
+				while ((i < length(Value)) &&
+					((Value[i] == ' ') || 
+					 (Value[i] == '\t'))) i++;
+				SelectText(selStart,i);
+				Insert(s);
+			} else
+				Insert("\t");
+		} else
+			Insert("\t");
+		break;
+	case ' ':
+		Insert(" ");
+		break;
+	default:
+		Insert(cvis(c));
+		break;
+	}
+}
+
+/********************************************************************
+ * etc
+ */
+
+void OnSize()
+{
+	formatinvalidate();
+}
+
+int FocusRank()
+{
+	return EditableQ ? FocusNr : -1;
+}
+
+void AcceptFocus()
+{
+	if (!FocusQ) {
+		FocusQ = true;
+		gsave(); initclip();
+		Send AcceptAscii to MyStack;
+		grestore();
+		if (NeedsDrawQ()) {
+			gsave(); initdraw();
+			DrawCursor();
+			grestore();
+		}
+	}
+}
+
+void RejectAscii()
+{
+	if (FocusQ) {
+		gsave();
+		if (NeedsDrawQ()) {
+			gsave(); initdraw();
+			DrawCursor();
+			grestore();
+		}
+		FocusQ = false;
+		Send RejectAscii to MyStack;
+		grestore();
+	} 
+}
+
+/********************************************************************
+ * Setting parameters
+ */
+
+DOCUMENT(DefaultTabWidth,"-- width\nCompute the width of a tab.");
+float DefaultTabWidth()
+{
+	float w;
+
+	gsave(); 
+	setfont(scalefont(findfont(FontName),FontSize));
+	w = strwidth("        ");
+	grestore();
+
+	return w;
+}
+
+DOCUMENT(SetValue,"string --\nSet the value of the text.");
+void SetValue(any txt)
+{
+	char *v;
+
+	unpromote(/ChangedQ);
+
+	switch (type(txt)) {
+	case /nametype:
+		v = (char *)cvs(txt,string(256));
+		break;
+	case /arraytype:
+		v = Text2Str((char **)txt);
+		break;
+	case /stringtype:
+		v = (char *)txt;
+		break;
+	default:
+		v = "";
+		break;
+	}
+	if (v == Value)
+		return;
+
+	gsave();
+	Value = copy(v,string(length(v)));
+	EditTopLn = 0;
+	selEnd = selStart = 0;
+	formatinvalidate();
+	if (ShowingQ) {
+		txtformat();
+		if (EditTransQ) 
+			Damage(); 
+		else 
+			reDraw();
+	}
+	grestore();
+}
+
+DOCUMENT(SetScroll,"bool --\nMake the text scrollable or not.");
+void SetScroll(boolean flag)
+{
+	if (ScrollQ != flag) {
+		ScrollQ = flag;
+		if (!flag)
+			EditTopLn = 0;
+		else
+			EditTransQ = false;
+		formatinvalidate();
+		if (ShowingQ) {
+			txtformat();
+			if (EditTransQ) Update(); else Draw();
+		}
+	}
+}
+
+DOCUMENT(SetAdjust,"name --\nChange the adjustment of the text,\n/None, /Wrap, /Left, /Center, /Right.");
+void SetAdjust(name nm)
+{
+	if (Adjust == nm)
+		return;
+	Adjust = nm;
+	if (!formatinvalid()) {
+		formatinvalidate(); 
+		if (ShowingQ) {
+			txtformat();
+			if (EditTransQ) Update(); else reDraw();
+		}
+	}
+}
+
+void FontChange()
+{
+	if (!formatinvalid()) {
+		formatinvalidate();
+		tabWidth = DefaultTabWidth();
+		if (ShowingQ) {
+			txtformat();
+			if (EditTransQ) Update(); else reDraw();
+		}
+	}
+}
+
+DOCUMENT(SetTabWidth,"float --\nSet the width of a tab.");
+void SetTabWidth(float w)
+{
+	if (tabWidth == w)
+		return;
+	tabWidth = w;
+	if (!formatinvalid()) {
+		formatinvalidate();
+		if (ShowingQ) {
+			txtformat();
+			if (EditTransQ) Update(); else reDraw();
+		}
+	}
+}
+
+DOCUMENT(SetEditable,"bool --\nMake the text editable or not.");
+void SetEditable(boolean f)
+{
+	if (EditableQ == f)
+		return;
+	if (EditableQ) {
+		RejectAscii();
+		EditableQ = false;
+		if (NeedsDrawQ() && CursorQ) {
+			gsave(); initdraw();
+			DrawCursor();
+			grestore();
+		}
+	} else if (EditTransQ) {
+		EditableQ = true;
+		EditTransQ = false;
+		Draw();
+	} else
+		EditableQ = true;
+}
+
+DOCUMENT(SetTransparent,"bool --\nMake the text transparent or not.");
+void SetTransparent(boolean f)
+{
+	if (EditTransQ == f)
+		return;
+	if (EditableQ) {
+		RejectAscii();
+		EditableQ = false;
+	}
+	if (ScrollQ) {
+		EditTopLn = 0;
+		ScrollQ = false;
+		formatinvalidate();
+	}
+	EditTransQ = !EditTransQ;
+	if (ShowingQ) {
+		txtformat();
+		Damage();
+	}
+}
+
+DOCUMENT(SetBoxed,"bool --\nMake the text boxed or not.");
+void SetBoxed(boolean f)
+{
+	if (EditBoxQ == f)
+		return;
+
+	EditBoxQ = !EditBoxQ;
+	if (ShowingQ) {
+		txtformat();
+		if (EditTransQ) Damage(); else Draw();
+	}
+}
+
+DOCUMENT(SetAutoIndent,"bool --\nMake the text autoindented or not.");
+void SetAutoIndent(boolean f)
+{
+	EditAutoIndentQ = f;
+}
+
+/* end of class Text */
+};

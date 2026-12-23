@@ -1,0 +1,280 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (PullDownInfo) BO
+DS (?) (Thu 20 Sep 1990 10:10) 32 418 false true false false false 400 300 
+(arthur) /EditText (ValueField) BO
+155 15 215 155 /Courier 14 BL 0.88 0.88 0.88 1 true true [ (one) (two) (-) 
+(three) ] () /Left true 3 5 3 5 0 9 [ [ 0 3 0 ] [ 0 3 1 ] [ 0 1 2 ] [ 0 5 3 ] ]
+true false true true false 0.596 0.596 0.596 0.75 BL 0.88 0.88 0.88 1 0 -5 0 10
+32 SD
+DD
+DO
+
+/OnAscii {  % ascii
+    dup 27 eq {
+        [false] /DrawPushButton /set Send
+        [0] /Action /set Send
+        [true] /DrawPushButton /set Send
+    } {/OnAscii SuperDo} ifelse
+} def
+$
+5 7 BD
+MX 0 0 672 356 false BL false WH 1 DR [
+MX 0 0 672 356 true BL true 1 0.89 0.76 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 12 true BL true WH 1 0 LI
+MX 60 96 -60 0 true BL true WH 1 0 LI
+MX 0 96 0 24 true BL true WH 1 0 LI
+MX 0 120 60 0 true BL true WH 1 0 LI
+MX 60 120 0 236 true BL true WH 1 0 LI
+MX 60 356 612 0 true BL true WH 1 0 LI
+MX 672 356 0 -356 true BL true WH 1 0 LI
+MX 672 0 -612 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 77.53 308.6 231.123 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (P u l l D o w n  I n f o) ] TE
+MX 79.53 309.6 231.123 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [
+(P u l l D o w n  I n f o) ] TE
+MX 145 302 492 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action { 
+    MyStack HideStack 
+} def
+$
+/EditText (ObjectField) BO
+325 310 310 30 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ 
+(Untitled-#1:PullDown\(#6\)) ] () /Center false 0 0 0 0 0 1 [ [ 0 24 0 ] ] false
+false false false false 0.596 0.596 0.596 0.75 BL 1 0.89 0.76 1 0 -4 0 10 32 SD
+DD
+DO
+$
+/EditText (EditText) BO
+75 255 70 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Name:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/EditText (ObjectNameField) BO
+155 255 480 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true false [ (#6) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 2 0 ] ] true true true true false 0.596 0.596
+0.596 0.75 BL WH 0 -4 -4 10 32 SD
+DD
+DO
+
+/OnAscii {
+    dup ( .\t()#) Member not {
+        /OnAscii SuperDo
+    } {pop} ifelse
+} def
+
+/Action { 
+    cvn &PdInf ReNameObject 
+    [&PdInf /ObjectName get] /SetValue Self Send 
+    [0] /SelectLine Self Send 
+    [&PdInf Object2Str] /SetValue /ObjectField Send 
+} def
+$
+/EditText (#3) BO
+80 220 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Label:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/EditText (LabelField) BO
+155 215 480 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true false [ (one hundred)
+] () /Left false 0 11 0 11 0 1 [ [ 0 11 0 ] ] true true true true false 0.596
+0.596 0.596 0.75 BL WH 0 -4 -4 10 32 SD
+DD
+DO
+
+/Action { 
+    /Label &PdInf SetParam 
+} def
+$
+/EditText (#23) BO
+85 180 60 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Font:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/PullDown (FontNameField) BO
+155 180 335 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (Helvetica) 
+(Helvetica-Oblique) (Helvetica-Bold) (Helvetica-BoldOblique) (-) (Times-Roman)
+(Times-Bold) (Times-Italic) (Times-BoldItalic) (-) (Courier) (Courier-Bold) 
+(Courier-Oblique) (Courier-BoldOblique) (-) (Symbol) (Screen) ] (Times-Roman) 3
+0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action { 
+    cvn /FontName &PdInf SetParam 
+} def
+$
+/PullDown (FontSizeField) BO
+500 180 135 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (8 point) (10\
+ point) (12 point) (14 point) (16 point) (18 point) (24 point) (32 point) (48\
+ point) ] (18 point) 3 0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action { 
+    ( ) search { 
+        cvi /FontSize &PdInf SetParam 
+    } if 
+} def
+$
+/ColorSelect (ColorField) BO
+455 15 80 25 /Times-Roman 18 BL WH true false [ 0 0 0 0 ] (Stroke:) 32 SD
+DD
+DO
+
+/Action { 
+    /Color &PdInf SetParam 
+} def
+$
+/ColorSelect (FillColorField) BO
+385 15 60 25 /Times-Roman 18 BL WH true false [ 1 1 1 1 ] (Fill:) 32 SD
+DD
+DO
+
+/Action { 
+    /FillColor &PdInf SetParam 
+} def
+$
+/Slider (ShadowSizeField) BO
+500 145 135 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false 3 () true true
+false true 0 10 0.5 0.5 0.5 0.25 0.7 0.7 0.7 0.75 /Bar 32 SD
+DD
+DO
+
+/Action { 
+    /ShadowSize &PdInf SetParam 
+} def
+$
+/EditText (#4) BO
+360 145 125 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Shadow\
+ size:) ] () /Right false 0 0 0 0 0 1 [ [ 0 12 0 ] ] false false false false
+true 0.596 0.596 0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/ColorSelect (ShadowColorField) BO
+545 15 90 25 /Times-Roman 18 BL WH true false [ 0.6 0.6 0.6 0.6 ] (Shadow:) 32 
+SD
+DD
+DO
+
+/Action { 
+    /ShadowColor &PdInf SetParam 
+} def
+$
+/EditText (#6) BO
+80 145 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Menu:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+1 #g /Button (#39) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Script) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    [ ] /ScriptInfo &PdInf Send 
+} def
+$
+/Button (SetLabelField) BO
+500 95 135 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Set label) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq &PdInf 
+    /SetLabel? 3 -1 roll put 
+    &PdInf /MyStack get /Updated? true put 
+} def
+$
+/Button (set) BO
+1 97 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Set menu) 0 14 /Push
+null 32 SD
+DD
+DO
+
+/Action { 
+    /ValueField LookupObject /Value get
+    [exch {dup () eq {pop} if} forall] 
+    dup [exch] /SetValue /ValueField Send
+    &PdInf /Value 3 -1 roll put
+    &PdInf /MyStack get /Updated? true put 
+} def
+$
+/Button (#7) BO
+385 50 255 5 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 256 0 false BL false WH 1 DR [
+MX 0 0 256 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 96 lineto 60 96 lineto 0 96 lineto 0 96 lineto 0 121 
+lineto 0 121 lineto 60 121 lineto 60 121 lineto 60 357 lineto 60 357 lineto 673
+357 lineto 673 357 lineto 673 0 lineto 673 0 lineto 60 0 lineto 60 0 lineto 60
+24 lineto 60 24 lineto 0 24 lineto closepath }
+32 SD
+DD
+DO
+
+/Init { 
+    /&PdInf Sender gdef 
+    [&PdInf /ObjectName get] /SetValue /ObjectNameField Send 
+    [&PdInf Object2Str] /SetValue /ObjectField Send 
+    [&PdInf /FontName get] /SetValue /FontNameField Send 
+    [&PdInf /FontSize get 10 string cvs ( point) append]
+    /SetValue /FontSizeField Send 
+    [&PdInf /Label get] /SetValue /LabelField Send 
+    [&PdInf /Color get] /SetValue /ColorField Send
+    [&PdInf /FillColor get] /SetValue /FillColorField Send
+    [&PdInf /ShadowColor get] /SetValue /ShadowColorField Send 
+    [&PdInf /Value get] /SetValue /ValueField Send 
+    [&PdInf /ShadowSize get] /SetValue /ShadowSizeField Send 
+    [&PdInf /SetLabel? get] /SetValue /SetLabelField Send 
+    Self ShowTempStack 
+} def
+$
+HNEnd

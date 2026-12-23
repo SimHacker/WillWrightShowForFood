@@ -1,0 +1,3609 @@
+BeginDrawing
+MX 0 0 512 160 false BL false WH 1 DR [
+MX 0 0 512 160 true BL false WH 1 DR [
+MX 0 0 512 160 true BL false WH 1 DR [
+MX 0 0 512 160 true BL true 1 0.89 0.76 1 1 RE
+MX 96 112 392 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.16 114 129.1406 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [(Color Pallet)] TE
+MX 28 116 129.1406 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(Color Pallet)] TE
+] ME
+MX 40 9 46 46 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 46 46][0 0 46 46] EPSS
+{gsave
+gsave
+gsave
+0 0 0 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+44 0 44 44 0 arcto
+pop
+pop
+pop
+pop
+44 44 0 44 0 arcto
+pop
+pop
+pop
+pop
+0 44 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 44 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+22.5 17.4998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 40 59 46 46 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 46 46][0 0 46 46] EPSS
+{gsave
+gsave
+gsave
+1 1 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+44 0 44 44 0 arcto
+pop
+pop
+pop
+pop
+44 44 0 44 0 arcto
+pop
+pop
+pop
+pop
+0 44 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 44 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+22.5 17.4998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 470 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0 0 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 445 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.06 0.06 0.06 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 420 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.12 0.12 0.12 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 395 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.18 0.18 0.18 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 370 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.25 0.25 0.25 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 345 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.31 0.31 0.31 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 295 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.43 0.43 0.43 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 270 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.5 0.5 0.5 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 320 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.37 0.37 0.37 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 245 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.56 0.56 0.56 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 195 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.68 0.68 0.68 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 220 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.62 0.62 0.62 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 170 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.75 0.75 0.75 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 120 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.87 0.87 0.87 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 145 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.81 0.81 0.81 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 470 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.95 0.72 0.7 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 445 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.65 0.89 0.86 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 420 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.95 0.9 0.52 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 395 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.9 0.9 0.9 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 370 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.5 0.9 0.8 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 345 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.72 0.73 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 320 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 0.84 0.59 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 295 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.48 0.5 0 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 270 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.57 0.25 0.01 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 245 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.52 0 0.01 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 220 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.58 0 0.58 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 195 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.42 0 0.56 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 170 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0.2 0.71 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 145 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0.42 0.46 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 120 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.03 0.57 0.43 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 95 9 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 1 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 95 34 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0.49 0 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 470 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.95 0.5 0.55 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 445 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.51 0.61 0.88 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 420 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.85 0.75 0.18 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 395 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.8 0.8 0.8 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 370 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.3 0.7 0.6 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 345 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.93 0.75 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 320 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.94 1 0.78 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 295 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.69 0.72 0 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 270 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.64 0.28 0.01 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 245 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.74 0.73 0.27 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 220 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.69 0 0.7 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 195 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.53 0 0.7 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 170 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0 0.75 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 145 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0.67 0.73 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 120 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.04 0.74 0.56 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 95 59 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.01 0.74 0.01 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 470 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.95 0.5 0.55 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 445 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.52 0.47 0.68 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 420 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 0.68 0.45 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 395 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 0.89 0.76 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 370 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 0.72 0.65 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 345 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 0.8 0.7 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 320 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.68 1 0.64 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 295 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.96 1 0 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 270 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+1 0.44 0.02 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 245 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.59 0 0.51 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 220 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.99 0 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 195 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.66 0 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 170 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0 0 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 145 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.01 0.92 1 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 120 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.06 0.99 0.75 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 95 84 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+gsave
+0.01 1 0.01 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+19 0 19 19 0 arcto
+pop
+pop
+pop
+pop
+19 19 0 19 0 arcto
+pop
+pop
+pop
+pop
+0 19 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 19 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+10 4.9998 moveto
+0 0 rmoveto
+() show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 463 126 21 21 false BL false WH 1 (rudolf)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+0 1 moveto
+0 19 rlineto
+19 0 rlineto
+0 -19 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 16 rlineto
+16 0 rlineto
+0 -16 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 8 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 4 ]
+concat
+0 0 moveto
+12 12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 4 0 ]
+concat
+0 0 moveto
+12 12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 8 0 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 4 4 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+] ME
+] ME
+EndDrawing

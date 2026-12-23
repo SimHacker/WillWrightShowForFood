@@ -1,0 +1,56 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/menu.ps: the stack menus: Look, Edit (Cut, Copy, Paste, Select, and Edit Mode unless RunTime?), the icon menu, and AddToEditorNewMenu, the editor's New menu
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/menu.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /GotoSubMenu [ (Home) (H) MenuKey { NIL /GoHomeCard OnSelectMenu } (Next) (N) MenuKey {
+    NIL /GoNextCard OnSelectMenu
+} (Previous) (P) MenuKey { NIL /GoPreviousCard OnSelectMenu } MenuLine (Refresh) MenuActive {
+    NIL /Redisplay OnStackMenu
+} (Front/Back) MenuActive { NIL /ToFrontBack OnStackMenu } (Close) MenuActive {
+    NIL /IconifyStack OnSelectMenu
+} MenuLine (Zap) MenuActive { NIL /CloseStack OnSelectMenu } ] /new HLMenu send
+def
+/EditSubMenu [ (Cut) (X) MenuKey { NIL /Cut OnFocusMenu } (Copy) (C) MenuKey {
+    NIL /Copy OnFocusMenu
+} (Paste) (V) MenuKey { NIL /Paste OnFocusMenu } (Clear) MenuActive {
+    NIL /Clear OnFocusMenu
+} (Copy Stack as Drawing) MenuActive { NIL /CopyAsDrawing OnStackMenu } MenuLine (Select All) (A) MenuKey {
+    NIL /SelectAll OnFocusMenu
+} (Select Up) /FunctionR8 MenuKey { NIL /SelectUp OnFocusMenu } (Select Down) /FunctionR14 MenuKey {
+    NIL /SelectDown OnFocusMenu
+} (Select Left) /FunctionR10 MenuKey { NIL /SelectLeft OnFocusMenu } (Select Right) /FunctionR12 MenuKey {
+    NIL /SelectRight OnFocusMenu
+} RunTime? not { MenuLine (Edit Mode) (E) MenuKey { NIL /StartEditMode OnSelectMenu } } if
+] /new HLMenu send
+def
+/BrowseMenu [ (Look) MenuActive GotoSubMenu (Edit) MenuActive EditSubMenu ] /new HLMenu send
+def
+/IconMenu [ (Open) MenuActive { NIL /DeIconifyStack OnSelectMenu } MenuLine (Refresh) MenuActive {
+    NIL /Redisplay OnStackMenu
+} (Front/Back) MenuActive { NIL /ToFrontBack OnStackMenu } MenuLine (Zap) MenuActive {
+    NIL /CloseStack OnSelectMenu
+} ] /new HLMenu send
+def
+(name menu --
+Add a named menu to the editor
+"New" menu. See the Warehouse
+"Install" button.)
+/AddToEditorNewMenu { /destroy exch send pop } doc def

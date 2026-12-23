@@ -1,0 +1,30 @@
+psh << 
+% "@(#)hypernews 1.1 7/16/89 Arthur van Hoff (Turing Institute)";
+% Start HyperNeWS
+% Make sure /UsePaintRoot is set to true in .startup.ps
+
+systemdict /UserProfile known {
+	systemdict /UserProfile get /UsePaintRoot? get 
+} {false} ifelse
+{
+	clear
+	true setpacking
+	(HNHOME) getenv (/etc/HyperNeWS/init.ps) append run
+	/Introduction FindStack ShowStack
+	ExitPsh
+} {
+	(/dev/console) (w) file
+	dup
+	(**** Invalid UserProfile ****\n)
+	writestring
+	dup
+	(Please install the correct .startup.ps and restart NeWS\n)
+	writestring
+	dup
+	(or set the UsePaintRoot? variable in UserProfile to true.\n)
+	writestring
+	dup
+	(A sample .startup.ps can be found in $HNHOME/etc/HyperNeWS/startup.ps\n)
+	writestring
+	flushfile
+} ifelse

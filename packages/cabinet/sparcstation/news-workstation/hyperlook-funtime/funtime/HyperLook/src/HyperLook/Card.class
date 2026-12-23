@@ -1,0 +1,78 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/Card.class: cards; Info opens CardProps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/Card.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /BackGround FindBaseClass [ ] classbegin
+    /ClassDocumentation (This is the card class.) def
+    /ClassHelpText {
+        /ClassHelpText MyStack send
+        MyStack StackCountCards Self IndexCard 1 add (This is card % of %.
+
+%) sprintf
+    } def
+    /clone {
+        Objects /Objects //nullarray def
+        /clone super send
+        /Objects 3 -1 roll def
+        dup /Objects [ Objects { /clone exch send } forall
+        ] put
+    } def
+    (--
+Copy this card to the clipboard.)
+    /CopyCard { [ clone ] /PutHLObject /Clipboard Send } doc def
+    (--
+Create a new background for this card.)
+    /NewBack {
+        ObjectParent /Showing? false put
+        [ null ] /SelectObject MyStack Send
+        NIL /destroyobj ObjectParent Send
+        /ObjectParent /BackGround New store
+        ObjectParent /ObjectParent MyStack put
+        ObjectParent /MyStack MyStack put
+        [ ObjectParent ] /NewObjName MyStack Send
+        MyStack /CurrentBack ObjectParent put
+        ObjectParent /Showing? true put
+        NIL /Draw MyStack Send
+    } doc def
+    (--
+Destroy this card, its background
+and the objects on it.)
+    /destroyobj {
+        //StackDict /CardProps known { NIL /CheckDelete /CardProps Send } if
+        //StackDict /ScriptProps known { NIL /CheckDelete /ScriptProps Send } if
+        Objects { /destroyobj exch send } forall
+        MyStack /ObjectDict get ObjectName undef
+        /destroyobj ObjectParent send
+        /destroy self send
+    } doc def
+    (--
+Show information about this card.)
+    /Info { NIL /Init PropStack Send } doc def
+    (--
+Show information about this card. See /Info.)
+    /CardInfo { NIL /Info Self Send } doc def
+    (-- stack|null
+The property stack of the card.)
+    /PropStack { /CardProps FindStack } doc def
+    (--
+Show information on this card's background.)
+    /BackInfo { NIL /BackInfo ParentSend } doc def
+classend

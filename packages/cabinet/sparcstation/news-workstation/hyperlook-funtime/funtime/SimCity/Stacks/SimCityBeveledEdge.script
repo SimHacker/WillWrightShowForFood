@@ -1,0 +1,40 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityBeveledEdge.script: a bevelled window edge
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityBeveledEdge.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/OnMouse { } def
+/Edge 5 def
+/Draw {
+    NeedsDraw? {
+        gsave
+        0 Height moveto
+        Width Height lineto
+        Edge neg dup rlineto
+        Edge Height Edge sub lineto
+        Edge dup lineto
+        0 0 lineto
+        closepath
+        0.4e0 setgray
+        fill
+        Width 0 moveto
+        0 0 lineto
+        Edge dup rlineto
+        Width Edge sub Edge lineto
+        Width Edge sub Height Edge sub lineto
+        Width Height lineto
+        closepath
+        0.8e0 setgray
+        fill
+        0 setgray
+        0 Height moveto
+        Edge dup neg rlineto
+        Width 0 moveto
+        Edge dup neg exch rlineto
+        Edge 0 0 Width Height 4 copy rectpath 1 1 xyadd -1 0 translate
+        insetrect rectpath 1 setlinewidth
+        stroke
+        grestore
+    } if
+} def

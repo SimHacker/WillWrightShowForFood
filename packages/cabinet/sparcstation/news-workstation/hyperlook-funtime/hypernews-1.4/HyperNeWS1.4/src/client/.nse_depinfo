@@ -1,0 +1,1 @@
+clean: .RECURSIVE hndisplay clean Makefile ../../Makefile.param .RECURSIVE hnterm clean Makefile ../../Makefile.param

@@ -1,0 +1,20 @@
+.MAKE_VERSION:	VERSION-1.0
+install:.RECURSIVE drawps install Makefile ../../Makefile.param
+install:.RECURSIVE plot2 install Makefile ../../Makefile.param
+install:
+	for i in drawps plot2 ; do  echo "Installing subdirectory $i";  (cd $i ; make install) ;  done
+	if [ "/usr/local/lib/fonts/gf/gf300" != "" ]; then \
+		echo "Installing subdirectory dvi2ps" ; \
+		cd dvi2ps ; make install ; \
+	fi
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE drawps clean Makefile ../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE plot2 clean Makefile ../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:
+	for i in drawps plot2 ; do  echo "Cleaning subdirectory $i";  (cd $i ; make clean) ;  done
+	if [ "/usr/local/lib/fonts/gf/gf300" != "" ]; then \
+		echo "Cleaning subdirectory dvi2ps" ; \
+		cd dvi2ps ; make clean ; \
+	fi

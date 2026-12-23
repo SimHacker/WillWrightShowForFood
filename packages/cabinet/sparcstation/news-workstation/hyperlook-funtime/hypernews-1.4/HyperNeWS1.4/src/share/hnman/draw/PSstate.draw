@@ -1,0 +1,70 @@
+BeginDrawing
+MX 0 0 578.1505 396.0 false BL false WH 1 DR [
+MX 124.840 256.000 88 140 true BL true 0.63 0.73 0.95 1 1 RE
+MX 140.840 300.000 57.7599 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Graphics) (state) ] TE
+MX 484.840 256.000 88 140 true BL true WH 1 RE
+MX 496.840 348.000 61.3436 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Operand) (stack) ] TE
+MX 484.840 256.000 88 56 true BL true 0.95 0.9 0.52 1 1 RE
+MX 244.840 256.000 88 140 true BL true WH 1 RE
+MX 244.840 256.000 88 56 true BL true 0.63 0.73 0.95 1 1 RE
+MX 252.840 348.000 68.4475 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Execution) (stack) ] TE
+MX 244.840 0.00000 88 140 true BL true WH 1 RE
+MX 364.840 0.00000 92 140 true BL true WH 1 RE
+MX 484.840 0.00000 88 140 true BL true WH 1 RE
+MX 124.840 0.00000 88 140 true BL true 0.63 0.73 0.95 1 1 RE
+MX 140.840 44.0000 57.7599 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Graphics) (state) ] TE
+MX 500.840 96.0000 61.3436 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Operand) (stack) ] TE
+MX 244.840 0.00000 88 56 true BL true 0.63 0.73 0.95 1 1 RE
+MX 252.840 92.0000 68.4475 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Execution) (stack) ] TE
+MX 484.840 0.00000 88 24 true BL true 1 0.68 0.45 1 1 RE
+MX 508.840 4.00000 29.328 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(args) ] TE
+MX 364.840 0.00000 92 56 true BL true 0.63 0.73 0.95 1 1 RE
+MX 388.840 8.00000 46.2075 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(system) ] TE
+MX 365.840 28.0000 87.1056 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(HyperNeWS) ] TE
+MX 364.840 56.0000 92 24 true BL true 1 0.68 0.45 1 1 RE
+MX 376.840 56.0000 69.3105 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(newobject) ] TE
+MX 376.840 96.0000 72.8794 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Dictionary) (stack) ] TE
+MX 364.840 256.000 92 140 true BL true WH 1 RE
+MX 364.840 256.000 92 56 true BL true 0.63 0.73 0.95 1 1 RE
+MX 388.840 264.000 46.2075 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(system) ] TE
+MX 366.840 284.000 87.1056 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(HyperNeWS) ] TE
+MX 364.840 312.000 92 24 true BL true 0.95 0.9 0.52 1 1 RE
+MX 392.840 312.000 41.7596 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(object) ] TE
+MX 376.840 352.000 72.8794 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(Dictionary) (stack) ] TE
+MX 256.840 188.000 67.5371 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(preserved) ] TE
+MX 488.840 172.000 89.3105 43.9999 true BL false WH 1 /Times-Bold /Center [ 
+(message args) (are stacked) ] TE
+MX 368.840 164.000 90.6389 63.9999 true BL false WH 1 /Times-Bold /Center [ 
+(dictionary) (of new object) (is stacked) ] TE
+MX 132.840 188.000 67.5371 23.9999 true BL false WH 1 /Times-Bold /Center [ 
+(preserved) ] TE
+MX 168.840 188.000 0 -48 true BL true 0.95 0.5 0.55 0 1 2 LI
+MX 168.840 256.000 0 -48 true BL true 0.95 0.5 0.55 0 1 0 LI
+MX 292.840 188.000 0 -48 true BL true 0.95 0.5 0.55 0 1 2 LI
+MX 292.840 256.000 0 -48 true BL true 0.95 0.5 0.55 0 1 0 LI
+MX 412.840 256.000 0 -32 true BL true 0.95 0.5 0.55 0 1 0 LI
+MX 528.840 256.000 0 -44 true BL true 0.95 0.5 0.55 0 1 0 LI
+MX 412.840 168.000 0 -28 true BL true 0.95 0.5 0.55 0 1 2 LI
+MX 528.840 176.000 0 -36 true BL true 0.95 0.5 0.55 0 1 2 LI
+MX 0.0 298.0 79.4291 35.9999 true BL false WH 1 /Times-Roman /Center [ (Sender:) 
+] TE
+MX 1.0 36.0 99.6301 35.9999 true BL false WH 1 /Times-Roman /Center [ 
+(Receiver:) ] TE
+] ME
+EndDrawing

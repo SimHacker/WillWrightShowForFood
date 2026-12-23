@@ -1,0 +1,3 @@
+io.o-CPP: -I/usr/xnews/include/NeWS -I/usr/xnews/include/wire -I/usr/xnews/include -I/usr/ui/work/HyperLook/include
+intf.o-CPP: -I/usr/xnews/include/NeWS -I/usr/xnews/include/wire -I/usr/xnews/include -I/usr/ui/work/HyperLook/include
+util.o-CPP: -I/usr/xnews/include/NeWS -I/usr/xnews/include/wire -I/usr/xnews/include -I/usr/ui/work/HyperLook/include

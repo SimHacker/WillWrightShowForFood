@@ -1,0 +1,17 @@
+
+% "@(#)user.ps 3.5 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	user.ps			(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+%	HyperNeWS startup file.  By putting this file in your home
+%	directory before starting NeWS, HyperNeWS will automatically
+%	start.
+
+{
+	currentprocess /ProcessName (HN startup) put
+	newprocessgroup
+	(hypernews) forkunix
+} fork waitprocess pop

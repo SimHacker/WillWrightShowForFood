@@ -1,0 +1,169 @@
+
+% "@(#)paintroot.ps 3.4 8/22/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	paintroot.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Show the HyperNeWS startup message
+
+framebuffer setcanvas
+25 dict 
+begin
+    ColorDisplay? {
+	/sd 2 def
+	/normal .55 .5 .8 hsbcolor def
+	/bright .9 .9 .9 rgbcolor def
+	/text .55 .47 .8 hsbcolor def
+	/dim .55 .5 .4 hsbcolor def
+    }{
+	/sd 3 def
+	/normal .5 dup dup rgbcolor def
+	/bright 1 dup dup rgbcolor def
+	/text normal def
+	/dim 0 dup dup rgbcolor def
+    } ifelse
+
+    /size 64 def
+    /space 25 def
+    /banner (HyperNeWS) def
+    /versionstring (Version 1.4) def
+    /turingstring (Copyright (c) 1990 The Turing Institute) def
+
+    /textfont /Helvetica-BoldOblique findfont size scalefont def
+    /tmfont /Helvetica-BoldOblique findfont size 2 div scalefont def
+
+    /embossrect { % x1 y1 x2 y2 r => -
+	5 dict 
+	begin
+	    /r exch def
+	    /y2 exch def
+	    /x2 exch def
+	    /y1 exch def
+	    /x1 exch def
+	    gsave
+		x1 sd add y1 sd sub x2 sd add y2 sd sub r rrect
+		dim setcolor stroke
+		x1 1 sub y1 1 add x2 1 sub y2 1 add r rrect
+		bright setcolor stroke
+	    grestore
+	    ColorDisplay? {
+		x1 y1 x2 y2 r rrect stroke
+	    } if
+	end
+    } def
+
+    /emboss { % s => -
+	1 dict 
+	begin
+	    /s exch def
+	    gsave
+		sd sd neg rmoveto
+		dim setcolor
+		s show
+	    grestore
+
+	    ColorDisplay? {
+		gsave
+	    } if
+	    -1 1 rmoveto
+	    bright setcolor
+	    s show
+	    ColorDisplay? {
+		grestore
+		s show
+	    } if
+	end
+    } def
+
+    /rrect { % x1 y1 x2 y2 r => -
+	5 dict 
+	begin
+	    /r exch def
+	    /y2 exch def
+	    /x2 exch def
+	    /y1 exch def
+	    /x1 exch def
+	    x1 y1 r add moveto
+	    x1 y2 x2 y2 r arcto pop pop pop pop
+	    x2 y2 x2 y1 r arcto pop pop pop pop
+	    x2 y1 x1 y1 r arcto pop pop pop pop
+	    x1 y1 x1 y2 r arcto pop pop pop pop
+	end
+    } def
+
+    gsave
+	framebuffer setcanvas
+
+	clippath pathbbox
+	/rootheight exch def
+	/rootwidth exch def
+	pop pop
+
+	/top rootheight .77 mul cvi def
+
+	2 setlinejoin
+	0 setlinecap
+	space 1 add setlinewidth
+
+	/width1
+	    textfont setfont banner stringwidth pop
+	def
+	gsave tmfont setfont
+	/width2 versionstring stringwidth pop def
+	/width3 turingstring stringwidth pop def
+	grestore
+
+	/height size 5.2 mul space 4 mul add def
+
+	/leftright
+	    rootwidth 680 add 2 div
+	def
+
+	normal setcolor
+	newpath % clippath fill
+
+	leftright top height sub
+	rootwidth leftright sub top
+	size 2 div 
+	gsave 5 copy rrect fill grestore
+	text setcolor
+	embossrect
+
+	text setcolor
+	rootwidth width1 sub 2 div
+	top space sub size sub moveto
+	banner emboss
+
+	tmfont setfont
+	rootwidth width2 sub 2 div
+	top space sub size sub size sub moveto 
+	versionstring emboss
+
+	rootwidth width3 sub 2 div
+	top space 2 mul sub size 2.2 mul sub moveto 
+	turingstring emboss
+
+	rootwidth 2 div
+	top space 2 mul sub size 2.6 mul sub moveto 
+
+	/Helvetica-BoldOblique findfont 14 scalefont setfont
+
+	0 setgray
+	[
+	(By Arthur van Hoff, The Turing Institute)
+	(This software is the copyright of the Turing Institute. It may be freely used and modified for)
+	(research and development purposes. We require a brief acknowledgement in any research)
+	(paper or other publication where this software has made a significant contribution. If you)
+	(wish to use it for commercial gain, contact the Turing Institute for conditions of use.)
+	()
+	(The General Manager, The Turing Institute, George House,)
+	(36 North Hanover Street, Glasgow G1 2AD, United Kingdom)
+	(E-mail: newsdev@turing.ac.uk)
+	] {
+		0 -18 rmoveto 
+		gsave cshow grestore
+	} forall
+    grestore
+end

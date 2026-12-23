@@ -1,0 +1,320 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (EditTextInfo) BO
+DS (?) (Thu 20 Sep 1990 10:09) 32 426 false true false false false 400 300 
+(arthur) /EditText (ValueField) BO
+165 70 325 125 /Courier 14 BL 0.88 0.88 0.88 1 true true [ () ] () /Left true 0 0
+0 0 0 7 [ [ 0 0 0 ] ] true false true true false 0.596 0.596 0.596 0.75 BL 0.88
+0.88 0.88 1 0 -6 0 10 32 SD
+DD
+DO
+
+/OnAscii { % ascii --
+    dup 27 eq {
+        [false] /DrawPushButton /set Send
+        [0] /Action /set Send
+        [true] /DrawPushButton /set Send
+    } {/OnAscii SuperDo} ifelse
+} def
+$
+5 17 BD
+MX 0 0 636 348 false BL false WH 1 DR [
+MX 0 0 636 348 true BL true 1 0.89 0.76 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 12 true BL true WH 1 0 LI
+MX 60 96 -60 0 true BL true WH 1 0 LI
+MX 0 96 0 24 true BL true WH 1 0 LI
+MX 0 120 60 0 true BL true WH 1 0 LI
+MX 60 120 0 228 true BL true WH 1 0 LI
+MX 60 348 576 0 true BL true WH 1 0 LI
+MX 636 348 0 -348 true BL true WH 1 0 LI
+MX 636 0 -576 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 82.53 298.6 213.3359 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (E d i t T e x t  I n f o) ] TE
+MX 84.53 299.6 213.3359 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (E d i t T e x t  I n f o) ] TE
+MX 150 292 459 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (set) BO
+1 97 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Set value) 0 14 /Push
+null 32 SD
+DD
+DO
+
+/Action { 
+    /ValueField LookupObject 
+    /Value get [exch] /SetValue &TextInf Send 
+    &TextInf /EditTrans? get { 
+        /Update &TextInf QuickSend 
+    } if
+    &TextInf /MyStack get /Updated? true put
+} def
+$
+/Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action { 
+    MyStack HideStack 
+} def
+$
+/Button (#39) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Script) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    [ ] /ScriptInfo &TextInf Send 
+} 
+def
+$
+/EditText (EditText) BO
+80 245 70 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Name:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/EditText (ObjectNameField) BO
+165 240 445 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true false [ (filename) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 8 0 ] ] true true true true false 0.596 0.596
+0.596 0.75 BL WH 0 -4 -4 10 32 SD
+DD
+DO
+
+/OnAscii {
+    dup ( .\t()#) Member not {
+        /OnAscii SuperDo
+    } {pop} ifelse
+} def
+
+/Action { 
+    cvn &TextInf ReNameObject 
+    [&TextInf /ObjectName get] /SetValue Self Send 
+    [0] /SelectLine Self Send 
+    [&TextInf Object2Str] /SetValue /ObjectField Send 
+} def
+$
+/EditText (#23) BO
+85 205 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Font:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/Button (EditTransField) BO
+505 120 105 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Transparent)
+10 14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq dup { 
+        NIL /RejectAscii &TextInf Send 
+        [0] /SetTopLine &TextInf Send 
+        &TextInf /Scroll? false put
+        [false] /SetValue /ScrollField Send 
+        &TextInf /Editable? false put 
+        [false] /SetValue /EditableField Send 
+    } if 
+    /EditTrans? &TextInf SetParamAndSize 
+} def
+$
+/Button (EditableField) BO
+505 170 80 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Editable) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    NIL /RejectAscii &TextInf Send 
+    1 eq dup { 
+        &TextInf /EditTrans? false put 
+        [false] /SetValue /EditTransField Send 
+    } if 
+    /Editable? &TextInf SetParam 
+} def
+$
+/Button (EditOneLineField) BO
+505 70 80 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (One line) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq dup { 
+        [0] /SetTopLine &TextInf Send 
+        [0] /SelectLine &TextInf Send 
+    } if 
+    /EditOneLine? &TextInf SetParam 
+} def
+$
+/Button (EditBoxField) BO
+505 95 70 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Boxed) 10 14
+/Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq /EditBox? &TextInf SetParam 
+} def
+$
+/PullDown (FontNameField) BO
+165 205 190 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (Helvetica) 
+(Helvetica-Oblique) (Helvetica-Bold) (Helvetica-BoldOblique) (-) (Times-Roman)
+(Times-Bold) (Times-Italic) (Times-BoldItalic) (-) (Courier) (Courier-Bold) 
+(Courier-Oblique) (Courier-BoldOblique) (-) (Symbol) (Screen) ] (Courier) 3 0.4
+0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action { 
+    cvn /FontName &TextInf SetParamAndSize 
+} def
+$
+/PullDown (FontSizeField) BO
+375 205 110 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (8 point) (10\
+ point) (12 point) (14 point) (16 point) (18 point) (24 point) (32 point) (48\
+ point) ] (12 point) 3 0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action { 
+    ( ) search { 
+        cvi /FontSize &TextInf SetParamAndSize 
+    } if 
+} def
+$
+/Button (ScrollField) BO
+505 145 85 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 0 (Scrollbar) 10
+14 /Check null 32 SD
+DD
+DO
+
+/Action { 
+    1 eq dup { 
+        &TextInf /EditTrans? false put 
+        [false] /SetValue /EditTransField Send 
+    } { 
+        [0] /SetTopLine &TextInf Send 
+    } ifelse 
+    [exch] /SetScroll &TextInf Send 
+} def
+$
+1 #g /EditText (#3) BO
+85 170 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Value:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/ColorSelect (ColorField) BO
+165 25 90 25 /Times-Roman 18 BL WH true false [ 0 0 0 0 ] (Stroke:) 32 SD
+DD
+DO
+
+/Action { 
+    /Color &TextInf SetParam 
+} def
+$
+/ColorSelect (FillColorField) BO
+280 25 70 25 /Times-Roman 18 BL WH true false [ 1 0.89 0.76 1 ] (Fill:) 32 SD
+DD
+DO
+
+/Action { 
+    /FillColor &TextInf SetParam 
+} def
+$
+/PullDown (AdjustField) BO
+505 205 105 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (Left) (Center)
+(Right) ] (Center) 3 0.4 0.4 0.4 0 true 32 SD
+DD
+DO
+
+/Action { 
+    cvn /Adjust &TextInf SetParam 
+} def
+$
+/EditText (ObjectField) BO
+315 300 295 30 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ 
+(HyperDraw:EditText\(filename\)) ] () /Center false 0 0 0 0 0 1 [ [ 0 28 0 ] ]
+false false false false false 0.596 0.596 0.596 0.75 BL 1 0.89 0.76 1 0 -4 0 10
+32 SD
+DD
+DO
+$
+/ColorSelect (ScrollFill) BO
+375 25 105 25 /Times-Roman 18 BL WH true false [ 1 1 1 1 ] (ScrollFill:) 32 SD
+DD
+DO
+
+/Action { 
+    /ScrollFill &TextInf SetParam 
+} def
+$
+/ColorSelect (ScrollCol) BO
+500 25 105 25 /Times-Roman 18 BL WH true false [ 0.6 0.6 0.6 0.6 ] (ScrollCol:)
+32 SD
+DD
+DO
+
+/Action { 
+    /ScrollColor &TextInf SetParam 
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 96 lineto 60 96 lineto 0 96 lineto 0 96 lineto 0 121 
+lineto 0 121 lineto 60 121 lineto 60 121 lineto 60 349 lineto 60 349 lineto 637
+349 lineto 637 349 lineto 637 0 lineto 637 0 lineto 60 0 lineto 60 0 lineto 60
+24 lineto 60 24 lineto 0 24 lineto closepath }
+32 SD
+DD
+DO
+
+/Init { 
+    /&TextInf Sender gdef 
+    [&TextInf /ObjectName get] /SetValue /ObjectNameField Send 
+    [&TextInf Object2Str] /SetValue /ObjectField Send 
+    [&TextInf /FontName get] /SetValue /FontNameField Send 
+    [&TextInf /FontSize get 10 string cvs ( point) append]
+    /SetValue /FontSizeField Send 
+    [&TextInf /Value get] /SetValue /ValueField Send 
+    [&TextInf /Editable? get] /SetValue /EditableField Send 
+    [&TextInf /EditTrans? get] /SetValue /EditTransField Send 
+    [&TextInf /EditBox? get] /SetValue /EditBoxField Send 
+    [&TextInf /Scroll? get] /SetValue /ScrollField Send 
+    [&TextInf /EditOneLine? get] /SetValue /EditOneLineField Send 
+    [&TextInf /Color get] /SetValue /ColorField Send 
+    [&TextInf /FillColor get] /SetValue /FillColorField Send
+    [&TextInf /Adjust get] /SetValue /AdjustField Send 
+    [&TextInf /ScrollColor get] /SetValue /ScrollCol Send 
+    [&TextInf /ScrollFill get] /SetValue /ScrollFill Send 
+    Self ShowTempStack 
+} def
+$
+HNEnd

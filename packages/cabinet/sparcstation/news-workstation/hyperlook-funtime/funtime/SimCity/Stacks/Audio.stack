@@ -1,0 +1,564 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/Audio.stack: the sound stack: plays SimCity's sounds through the audiomixer sound server
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/Audio.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5e0 HLBEGIN
+    /Stack (Audio) (/SoundNotFound { % str => -
+  \(Sound "%" not found!\) sprintf [exch] /Init /Message Send
+} def) BO
+        [ 1 0 0 1 0 0 ] 516 460 null null DG
+        /Objects [
+            %%authoring: the stack editor; the runtime build leaves it out
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+            %%end authoring
+            /Field (StackName) (/OnStack {	% --
+	MyStack /ObjectName get SetValue
+} def
+
+/OnOpen {	% --
+	OnStack
+} def) BO
+            [ 1 0 0 1 5 425 ] 170 30 0 #g null DG
+            /LucidaSans-BoldItalic 18 0 0.62e0 0.5e0 rgbcolor 1 1 1 rgbcolor true false (Audio) ()
+                DC
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Left def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Button (#IconifyButton) (/Action {	% --
+	NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {	% --
+	NeedsDraw? {
+		DrawingData null eq {/OnMouse SuperDo} {
+			Path {
+				/Value 0 3 -1 roll 
+				{1 add} if store Draw
+			} TrackMouse {
+				/Value 0 store Draw
+				[Value] /Action Self Send
+			} if
+		} ifelse
+	} if
+} def) BO
+            [ 1 0 0 1 483 430 ] 20 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 0.87e0 0.87e0 0.87e0 rgbcolor true false 0 () DC
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW false def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                336 472 ME ED def
+            /Alternating? true def
+        DO /Button (Play) (/Action {
+  [] /PlayIt /SoundName Send
+} def) BO
+            [ 1 0 0 1 15 385 ] 85 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false 0 (Play) DC
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (Stop) (/Action {
+  [] /StopIt /SoundName Send
+} def) BO
+            [ 1 0 0 1 110 385 ] 85 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false 0 (Stop) DC
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (ShutUp) (/Action {
+  [\(AudioTool\)] /ShutUp /Audio Send
+} def) BO
+            [ 1 0 0 1 205 385 ] 85 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false 0 (Shut Up)
+                DC
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (Open) (/Action {
+  [\(Play Audio File\) null [\(.au\)] /PlayAudioFile null]
+  /InitResponse /OpenFile Send
+} def
+
+/PlayAudioFile { % name => -
+  [exch] /PlayThis /SoundName Send
+} def) BO
+            [ 1 0 0 1 300 385 ] 85 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false 0 (Open) DC
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Field (#10) () BO
+            [ 1 0 0 1 5 342 ] 135 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Sound Repeat:) () DC
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Right def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Slider (SoundRepeat) () BO
+            [ 1 0 0 1 140 342 ] 357 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 1 () DC
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW true def
+            /SliderType /Bar def
+            /Box? true def
+            /ShowValue? true def
+            /Vertical? false def
+            /Editable? true def
+            /MinValue 1 def
+            /MaxValue 100 def
+            /ValueColor 0.5e0 0.5e0 0.8e0 rgbcolor def
+        DO /Field (#15) () BO
+            [ 1 0 0 1 5 312 ] 135 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Sound Volume:) () DC
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Right def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Slider (SoundVolume) () BO
+            [ 1 0 0 1 140 312 ] 357 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 100 () DC
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW true def
+            /SliderType /Bar def
+            /Box? true def
+            /ShowValue? true def
+            /Vertical? false def
+            /Editable? true def
+            /MinValue 1 def
+            /MaxValue 200 def
+            /ValueColor 0.5e0 0.5e0 0.8e0 rgbcolor def
+        DO /Field (#13) () BO
+            [ 1 0 0 1 5 282 ] 135 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Sound Speed:) () DC
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Right def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Slider (SoundSpeed) () BO
+            [ 1 0 0 1 140 282 ] 357 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 100 () DC
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW true def
+            /SliderType /Bar def
+            /Box? true def
+            /ShowValue? true def
+            /Vertical? false def
+            /Editable? true def
+            /MinValue 1 def
+            /MaxValue 400 def
+            /ValueColor 0.5e0 0.5e0 0.8e0 rgbcolor def
+        DO /Field (#26) () BO
+            [ 1 0 0 1 5 247 ] 135 25 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (File Name:) () DC
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Right def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Field (SoundName) (/PlayThis { % name => -
+  SetValue PlayIt
+} def
+
+/PlayIt { % - => -
+  [ [Value]
+    MyStack /SoundRepeat FindObject /Value get
+    MyStack /SoundVolume FindObject /Value get 100 div
+    MyStack /SoundSpeed FindObject /Value get 100 div
+    false
+    \(Audio\)
+  ] /PlaySound /Audio Send
+  [Value] /RememberSound /SoundMemory Send
+} def
+
+/RepeatIt { % times => -
+  [[Value] 3 -1 roll false \(Audio\)] /PlaySound /Audio Send
+} def
+
+/StopIt { % - => -
+  [Value \(AudioTool\)] /StopSound /Audio Send
+} def
+
+/Action { % name => -
+  pop PlayIt
+} def
+
+/OnAscii {
+  dup {
+    13 {
+      [] /Press /Play Send
+    }
+    27 {
+      [] /Press /ShutUp Send
+    }
+    /Default {
+      /OnAscii SuperDo
+    }
+  } case
+} def) BO
+            [ 1 0 0 1 140 247 ] 357 25 0 #g null DG
+            /LucidaSans 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (/g/hopkins/sounds/yeah.au) ()
+                DC
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW true def
+            /Editable? true def
+            /EditTrans? false def
+            /EditBox? true def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Left def
+            /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /List (SoundMemory) (/RememberSound { % name => -
+  Value 1 index arraycontains? { pop } {
+    Value exch [ exch ] append
+    {gt} quicksort
+    SetValue
+  } ifelse
+} def
+
+/Action { % name => -
+  [exch] /SetValue /SoundName Send
+} def
+
+/Action2 { % name => -
+  [] /Press /Play Send
+} def
+
+/OnAscii {
+  dup {
+    13 {
+      [] /Press /Play Send
+    }
+    27 {
+      [] /Press /ShutUp Send
+    }
+    /Default {
+      /OnAscii SuperDo
+    }
+  } case
+} def) BO
+            [ 1 0 0 1 15 135 ] 485 105 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.9e0 0.9e0 0.9e0 rgbcolor true false [
+                (/g/hopkins/sounds/bowling.au) (/g/hopkins/sounds/canthear.au)
+                (/g/hopkins/sounds/excellent.au) (/g/hopkins/sounds/explosion.au)
+                (/g/hopkins/sounds/flush.au) (/g/hopkins/sounds/funny.au)
+                (/g/hopkins/sounds/ignition.au) (/g/hopkins/sounds/looney.au)
+                (/g/hopkins/sounds/phfoot.au) (/g/hopkins/sounds/rediculous.au)
+                (/g/hopkins/sounds/resign.au) (/g/hopkins/sounds/shooting.au)
+                (/g/hopkins/sounds/skid.au) (/g/hopkins/sounds/stretch.au)
+                (/g/hopkins/sounds/yeah.au) (/g/hopkins/sounds/yell.au)
+                (/usr/demo/SOUND/sounds/bark.au) (/usr/demo/SOUND/sounds/bong.au)
+                (/usr/demo/SOUND/sounds/bubbles.au) (/usr/demo/SOUND/sounds/chirp.au)
+                (/usr/demo/SOUND/sounds/clink.au) (/usr/demo/SOUND/sounds/computer.au)
+                (/usr/demo/SOUND/sounds/cowbell.au) (/usr/demo/SOUND/sounds/crash.au)
+                (/usr/demo/SOUND/sounds/cuckoo.au) (/usr/demo/SOUND/sounds/doorbell.au)
+                (/usr/demo/SOUND/sounds/drip.au) (/usr/demo/SOUND/sounds/flush.au)
+                (/usr/demo/SOUND/sounds/gong.au) (/usr/demo/SOUND/sounds/laugh.au)
+                (/usr/demo/SOUND/sounds/laughter.au) (/usr/demo/SOUND/sounds/ring.au)
+                (/usr/demo/SOUND/sounds/rooster.au) (/usr/demo/SOUND/sounds/splat.au)
+                (/usr/demo/SOUND/sounds/train.au) (/usr/demo/SOUND/sounds/whistle.au) ] () DC
+            /FocusNr -1 def
+            /GlueN true def
+            /GlueE true def
+            /GlueS true def
+            /GlueW true def
+            /Selection [ 14 ] def
+            /Exclusive? true def
+            /Required? true def
+            /Boxed? true def
+            /Editable? true def
+            /ScrollColor 0.5e0 0.5e0 0.5e0 rgbcolor def
+            /ScrollFill 0.95e0 0.95e0 0.95e0 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (#8) (/OnMouse {	% --
+	NIL /OnSizeObj MyStack
+} def) BO
+                [ 1 0 0 1 0 0 ] 20 20 41 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                    0.75e0 0.5e0 1 [ 16 0 16 8 8 8 8 16 0 16 0 0 ] PO ] 344 472 ME ED def
+            DO /Button (#6) (/OnMouse {	% --
+	NIL /OnSizeObj MyStack Send
+} def) BO
+                [ 1 0 0 1 499 0 ] 20 20 41 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                    0.75e0 0.5e0 1 [ 0 8 8 8 8 16 16 16 16 0 16 0 0 0 ] PO ] 344 472 ME ED def
+            DO /Field (#12) () BO
+                [ 1 0 0 1 5 105 ] 135 25 41 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Play Gain:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#11) () BO
+                [ 1 0 0 1 5 75 ] 135 25 41 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Record Gain:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#14) () BO
+                [ 1 0 0 1 5 45 ] 135 25 41 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Monitor Gain:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#18) () BO
+                [ 1 0 0 1 5 10 ] 135 25 41 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Output:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Slider (PlayGain) (/SetValue {
+  dup /SetValue SuperDo
+  [exch] /SetPlayGain /Audio Send
+} def) BO
+                [ 1 0 0 1 145 105 ] 352 20 41 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 59 () DC
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 100 def
+                /ValueColor 0.5e0 0.5e0 0.8e0 rgbcolor def
+            DO /Slider (RecordGain) (/SetValue {
+  dup /SetValue SuperDo
+  [exch] /SetRecordGain /Audio Send
+} def) BO
+                [ 1 0 0 1 145 75 ] 352 20 41 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 33 () DC
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 100 def
+                /ValueColor 0.5e0 0.5e0 0.8e0 rgbcolor def
+            DO /Slider (MonitorGain) (/SetValue {
+  dup /SetValue SuperDo
+  [exch] /SetMonitorGain /Audio Send
+} def) BO
+                [ 1 0 0 1 145 45 ] 352 20 41 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+                /GlueN false def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /SliderType /Bar def
+                /Box? true def
+                /ShowValue? true def
+                /Vertical? false def
+                /Editable? true def
+                /MinValue 0 def
+                /MaxValue 100 def
+                /ValueColor 0.5e0 0.5e0 0.8e0 rgbcolor def
+            DO /PullDown (#19) (/Action {
+  [exch \(Speaker\) eq { 0 } { 1 } ifelse] /SetOutputPort /Audio Send
+} def) BO
+                [ 1 0 0 1 145 10 ] 100 25 41 #g null DG
+                /LucidaSans 16 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (Speaker) (Jack) ]
+                    (Speaker) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS true def
+                /GlueW true def
+                /ShadowSize 3 def
+                /ShadowColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /MenuFillColor 1 1 1 rgbcolor def
+                /SetLabel? true def
+                /MenuFontName /LucidaSans def
+                /MenuFontSize 16 def
+            DO ] def
+        DO ] def
+        /Creator (marcel) def
+        /Cdate (Sun 29 Mar 1992 18:23) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 515 458 false Bl false Wh 1 DR [ MX 0 0 515 458 true Bl true 0.87e0
+            0.87e0 0.87e0 1 RE ] 120 296 ME ED def
+        /StackPath { 0 0 moveto 0 459 lineto 516 459 lineto 516 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? true def
+        /ScreenX 630 def
+        /ScreenY 435 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

@@ -1,0 +1,92 @@
+BeginDrawing
+MX 0 0 384 256 false BL false WH 1 DR [
+MX 187 53 181 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 181 31][0 0 181 31]{gsave
+gsave
+newpath
+gsave
+0 0 moveto
+0 30 rlineto
+180 0 rlineto
+0 -30 rlineto
+closepath
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+clip
+newpath
+1 0 moveto
+0 29 rlineto
+98.4536 0 rlineto
+0 -29 rlineto
+closepath
+0.5 0.5 0.8 setrgbcolor
+fill
+98.4536 0 moveto
+0 29 rlineto
+82.5464 0 rlineto
+0 -29 rlineto
+closepath
+1 1 1 setrgbcolor
+fill
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+98.4536 7.9999 moveto
+-1 0 rmoveto
+1 1 1 setrgbcolor
+-18 0 rmoveto
+(59) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 66 17 31 231 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 31 231][0 0 31 231]{gsave
+gsave
+newpath
+gsave
+0 0 moveto
+0 230 rlineto
+30 0 rlineto
+0 -230 rlineto
+closepath
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+clip
+newpath
+1 0 moveto
+0 63.6096 rlineto
+29 0 rlineto
+0 -63.6096 rlineto
+closepath
+0.5 0.5 0.8 setrgbcolor
+fill
+1 63.6096 moveto
+0 165.3904 rlineto
+29 0 rlineto
+0 -165.3904 rlineto
+closepath
+1 1 1 setrgbcolor
+fill
+grestore
+grestore
+grestore
+}
+ EPS
+MX 144 144 224 0 true BL true WH 1 0 LI
+-1 0 0 -1 144 156 16 24 true BL true 0.17 0.17 0.17 0.09 1 [[0 24] [0 24] [0 0] [16 12]] PO
+MX 368 132 16 24 true BL true 0.17 0.17 0.17 0.09 1 [[0 24] [0 24] [0 0] [16 12]] PO
+MX 176 132 24 24 true BL true 0.17 0.17 0.17 0.09 1 OV
+MX 0 0 24 256 false BL false WH 1 DR [
+0 1 -1 0 12 16 224 0 true BL true WH 1 0 LI
+0 -1 1 0 0 16 16 24 true BL true WH 1 [[0 24] [0 24] [0 0] [16 12]] PO
+0 1 -1 0 24 240 16 24 true BL true WH 1 [[0 24] [0 24] [0 0] [16 12]] PO
+0 1 -1 0 24 16 24 24 true BL true WH 1 OV
+] ME
+] ME
+EndDrawing

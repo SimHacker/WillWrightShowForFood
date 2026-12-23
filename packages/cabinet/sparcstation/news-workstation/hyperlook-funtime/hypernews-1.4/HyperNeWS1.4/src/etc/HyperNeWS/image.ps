@@ -1,0 +1,90 @@
+
+% "@(#)image.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% FILE:	image.ps by Arthur van Hoff, (c)1989 Turing Institute
+% Handling image-files.
+%
+%	Read an image. The image can be either in raster file format, hips
+%	format (raster file format is quicker to read) or icon file format.
+%	When the extension is '.img' the file should be raster format.
+%	When the extension is '.icon' the file shoudl be in icon format.
+%	Other files are assumed to be hips files.
+%	Images which have been loaded using LoadImage will be kept in
+%	memory until CleanUpImageDict is called.
+
+/ImageDict	512 dict def
+/ImageMaxIdle	10 def
+
+/ReadIconImage {	% filename -- canvas
+	10 dict begin
+		(r) file /F exch def
+		F read pop /W exch def
+		F read pop /H exch def
+		F read pop /D exch def
+		/str W H mul D 8 div mul string def
+		F str readstring pop /str exch store
+		W H D [W 0 0 H 0 D] {str} buildimage
+		F closefile
+	end
+} def
+
+/ReadHipsImage {	% filename -- cv
+	10 dict begin
+	/S	256 string def
+	(r) file /F exch def
+	F S readline pop pop
+	F S readline pop pop
+	F S readline pop pop
+	F S readline pop pop
+	F S readline pop cvi /H exch def
+	F S readline pop cvi /W exch def
+	F S readline pop cvi /D exch def
+	F S readline pop pop
+	F S readline pop pop
+	{
+		F 100 string readline pop (.) eq {exit} if
+	} loop
+	/S W H mul 8 D div mul round cvi 16384 min string def
+	W H D [W 0 0 H neg 0 H] {F S readstring pop} buildimage
+	F closefile
+	end
+} def
+
+/LoadImage {	% imagefilename -- canvas
+	ExtendFileName
+	ImageDict 1 index known {
+		ImageDict 1 index get aload pop pop
+	} {
+		dup dup FileExtension dup (.icon) eq {
+			pop ReadIconImage
+		} {
+			(.img) eq {readcanvas} {ReadHipsImage} ifelse
+		} ifelse
+	} ifelse
+	% file canvas
+	exch 1 index currenttime 2 array astore
+	% canvas file array
+	ImageDict begin def end
+} def
+
+/CleanUpImageDict {	% --
+	ImageDict {
+		aload pop
+		currenttime exch sub ImageMaxIdle gt {
+			pop ImageDict exch 
+			undef CleanUpImageDict exit
+		} if
+		pop pop pause
+	} forall
+} def
+
+/FlushImages {	% --
+	{
+		ImageDict length 0 eq {exit} if
+		ImageDict {pop ImageDict exch undef} forall
+	} loop
+} def
+
+/UpdateImage {	% filename --
+	ExtendFileName cvn ImageDict exch undef
+} def

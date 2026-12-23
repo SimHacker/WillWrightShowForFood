@@ -1,0 +1,27 @@
+ClassObject [/Past /Future]
+classbegin
+  /NewInit { % past future => -
+      /setfuture self send
+      /setpast self send
+      /NewInit super send
+  } def
+
+  /past { % - => past
+      Past
+  } def
+
+  /setpast { % past => -
+      /Past exch def
+      /CAM self soften /promote Past send
+  } def
+
+  /future { % - => future
+      Future
+  } def
+
+  /setfuture { % future => -
+      /Future exch def
+      /CAM self soften /promote Future send
+  } def
+
+classend

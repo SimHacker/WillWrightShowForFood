@@ -1,0 +1,1970 @@
+
+% "@(#)edittext.ps 3.6 7/10/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	edittext.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define the class EditText, son of CardObject, childless.
+%	The value of an edittext object is an array of strings.
+%	Each string is one line of text. On the screen (due to
+%	insufficient width of the object) lines may be broken
+%	(without breaking words). To do this the 'EditMap' variable
+%	is an array with a length equal to the number of actual lines
+%	of text on the screen. Each entry in this array is a triplet
+%	(an array of length 3) describing which portion of the text
+%	is visible on a particular screen line.
+%	The triplet in the EditMap array is defined as follows:
+%		[begin-offset length text-line-nr]
+%
+%	For example if EditMap entry number 3 is: [10 5 2] this means
+%	that on screen line 3, 5 characters starting at position 10
+%	of text line 2 are visible.
+%	A brave attempt is made to keep the 'EditMap' array up2date with
+%	the text Value at all times.
+%
+
+%######################################################################
+% The EditText monitor is used in situations where two mouse clicks
+% follow too quickly and start overlapping.
+
+/EditTextMon	createmonitor	def
+
+/EditText /CardObject
+dictbegin
+	/Matrix		[1 0 0 1 50 30] def
+	/Width		150 def
+	/Height		100 def
+	/Visible?	true def
+
+	/Color		[0 0 0 0] def
+	/FillColor	[.9 .9 .9 1] def
+	/FontName	/Helvetica def
+	/FontSize	18 def
+
+(Adjustment of the text: /Left, /Right, or /Center.)
+	/Adjust		/Left idef
+
+	/Focus?		false def
+
+(True if the text has a scrollbar.)
+	/Scroll?	false idef
+
+(The screen line on which the current
+selection starts.)
+	/EditCurLn	0 idef
+
+(The postition in the screen line of
+the start of the current selection.)
+	/EditCurPos	0 idef
+
+(The screen line on which the current
+selection ends.)
+	/EditEndLn	0 idef
+
+(The postition in the screen line of
+the end of the current selection.)
+	/EditEndPos	0 idef
+
+(Number of the top line in the text.)
+	/EditTopLn	0 idef
+
+(The number of lines of text when
+the text is shown.)
+	/EditLines	0 idef
+
+(The actual text.)
+	/Value 		[()] idef
+
+(A map into the text which describes for
+each screen line the start offset in the
+text line, the length of the screen line,
+and the text line number (in that order).)
+	/EditMap 	[[0 0 0]] idef
+
+(True if the cursor is visible.)
+	/Cursor?	true idef
+
+(True if typing a return character causes
+the 'Action' message to be sent.)
+	/EditOneLine?	false idef
+
+(True if the user is allowed to edit the
+text.)
+	/Editable?	true idef
+
+(True if there is a box around the text.)
+	/EditBox?	true idef
+
+(True if the text is transparent.)
+	/EditTrans?	false idef
+
+(The color of the scroll bar.)
+	/ScrollColor	[.6 .6 .6 .6] idef
+
+(The stroke color of the scroll bar.)
+	/ScrollStroke	[0 0 0 0] idef
+
+(The fill color of the scroll bar.)
+	/ScrollFill	[1 1 1 1] idef
+
+(The start value of the scroll bar.)
+	/ScrollStart	0 idef
+
+(The end value of the scroll bar.)
+	/ScrollEnd	0 idef
+
+(The value of the scroll bar.)
+	/ScrollValue	0 idef
+
+(The length of scrolled text page.)
+	/ScrollPage	10 idef	
+dictend 
+dictbegin
+
+%######################################################################
+%	The class variables
+%
+
+/EditMar	4 def
+/EditMar2	8 def
+
+/ScrollSize	20 def
+/WordSpace	( (){}[].,!?"'\1\2\3\4\5\6\7)  def
+
+%######################################################################
+%	line/word breaking
+%
+
+/WordBreak {	% str n -- bool
+	dup stringwidth pop dup BreakW le {
+		/BreakW exch BreakW exch sub store
+		length /BreakL exch BreakL add store true
+	} {
+		pop pop false
+	} ifelse
+} cdef
+
+/LineBreak {	% line maxwidth -- post pre
+	2 copy exch stringwidth pop ge {
+		pop () exch
+	} {
+		5 dict begin
+		/BreakL 0 def
+		/BreakW exch def
+		/BreakStr 1 index def
+		{
+			( ) search {
+				/BreakL BreakL 1 add store
+				exch pop
+				BreakL 1 eq {
+					dup WordBreak not {
+						length 1 add exch pop exit
+					} {pop} ifelse
+				} {
+					WordBreak not {
+						pop BreakL 1 sub exit
+					} if
+				} ifelse
+				/BreakW BreakW ( ) stringwidth pop sub store
+			} {
+				BreakL 0 eq {length} {
+					WordBreak pop
+					BreakL
+				} ifelse
+				exit
+			} ifelse
+		} loop
+		% breaklength
+		BreakStr 1 index 10000 GetInterval exch
+		BreakStr exch 0 exch getinterval
+		end
+	} ifelse
+} cdef
+
+%######################################################################
+%	Private methods
+%
+
+%
+% Returns true if the cursor is visible.
+%
+
+/CursorVis? {	% -- bool
+	Showing? {
+		Cursor? Focus? EditOneLine? Editable? not and or and
+	} false ifelse
+} cdef
+
+%
+% The actual width of the text, minus the scrollbar.
+%
+
+/TextW	{	% -- width
+	Scroll? {Width 19 sub} {Width} ifelse
+} cdef
+
+%
+% Calculate the number of visible text lines.
+%
+
+/SetEditLines {	% --
+	/EditLines Height EditMar2 sub FontSize 2 add Idiv 1 max store
+} cdef
+
+%
+% Reset the value of the scrollbar.
+%
+
+/ResetScrollBar {	% --
+	Scroll? {
+		0 EditTopLn EditMap length EditLines sub SetScrollRange
+	} if
+} cdef
+
+%
+% Clip the visible area of text.
+%
+
+/TextClip {	% --
+	EditMar EditLines FontSize 2 add mul dup EditMar add 
+	Height exch sub exch
+	TextW EditMar sub exch rectpath Clip
+} cdef
+
+%
+% Compute the complete edittext map.
+%
+
+/ComputeEditMap { % --
+	5 dict begin
+	[
+		/I 0 def
+		Value {
+			/B 0 def
+			{
+				TextW EditMar2 sub LineBreak length 
+				/L exch def
+				[B L I] exch
+				dup () eq {
+					pop exit
+				} if
+				/B B L add def
+			} loop
+			/I I 1 add def
+		} forall
+	] /EditMap exch store
+	end
+} cdef
+
+%
+% Return the vertical position of line n.
+%
+
+/TextLineV {	% n -- v
+	Height EditMar sub exch 1 add EditTopLn sub FontSize 2 add mul sub 
+} cdef
+
+%
+% Get text line n
+%
+
+/GetTextLine {	% n -- str
+	EditMap exch get
+	aload pop Value exch get
+	3 1 roll getinterval 
+} cdef
+
+%
+% Get the horizontal adjustment, acording to the 'Adjust' variable.
+%
+
+/TextLineAdjust {	% str -- horz-adjust
+	Adjust /Left eq {pop 0} {
+		stringwidth pop 
+		TextW EditMar 2 mul sub exch sub
+		Adjust /Center eq {2 div} if
+	} ifelse
+} cdef
+
+%
+% Get the horizontal position of a character on a line.
+%
+
+/TextCharPos {	% ln chpos -- h
+	exch GetTextLine 
+	dup TextLineAdjust exch
+	% chpos adjust exch
+	0 4 -1 roll GetInterval 
+	% adjust str
+	stringwidth pop
+	EditMar add add floor
+} cdef
+
+%
+% Draw a text line.
+%
+
+/ModeDict 20 dict begin
+1 {SetFont Color SetColor} def
+2 {[.95 .5 .55 0] SetColor} def
+3 {[.51 .51 .78 0] SetColor} def
+4 {[.5 .69 .16 0] SetColor} def
+currentdict end def
+
+/ChangeMode {	% modenr --
+	ModeDict 1 index known {
+		ModeDict exch get cvx exec
+	} {pop} ifelse
+} def
+
+/ShowString {	% string --
+	Editable? {show} {
+		gsave
+		{
+			(\1) search {
+				show pop dup 0 get ChangeMode
+				1 1000 GetInterval
+			} {show exit} ifelse
+		} loop
+		grestore
+	} ifelse
+} def
+
+/DrawTextLine {	% n --
+	Showing? {
+		EditTrans? not Editable? or Scroll? or {
+			gsave newpath
+			FillColor SetColor
+			1 1 index TextLineV
+			TextW 3 sub FontSize 2 add rectpath fill
+			grestore
+		} if
+		Color SetColor
+		EditMap length 1 index gt {
+			EditMar 1 index TextLineV 
+			currentfont fontdescent add moveto
+			dup GetTextLine 
+			dup TextLineAdjust 0 rmoveto
+			ShowString
+		} if
+		CursorVis? {
+			dup EditCurLn ge 1 index EditEndLn le and {
+				gsave
+				EditOneLine? Editable? not and {
+					dup EditCurLn eq {
+						EditCurLn 0 -1 InvertLine
+					} if
+				} {
+					Selection? {
+						dup dup EditCurLn eq 
+							{EditCurPos} {-1} ifelse
+						1 index EditEndLn eq 
+							{EditEndPos} {-1} ifelse
+						InvertLine
+					} {
+						currentrasteropcode
+						5 setrasteropcode
+						EditCurLn EditCurPos TextCharPos
+						EditCurLn TextLineV 1 add moveto 
+						0 FontSize rlineto stroke
+						setrasteropcode
+					} ifelse
+				} ifelse
+				grestore
+			} if
+		} if
+	} if
+	pop
+} cdef
+
+%######################################################################
+% Handle inverted text.
+%
+% Invert part of a line.
+%
+
+/InvertLine {	% Ln From To --
+	gsave currentrasteropcode 4 1 roll
+	newpath
+	5 setrasteropcode
+	1 index 0 lt {
+		EditMar 
+	} {
+		2 index 2 index TextCharPos
+	} ifelse
+	3 index TextLineV
+	2 index 0 lt
+	3 index 0 eq not EditOneLine? Editable? not and and or {
+		TextW EditMar sub
+	} {
+		4 index 3 index TextCharPos 
+	} ifelse
+	2 index sub FontSize 2 add rectpath fill
+	pop pop pop 
+	setrasteropcode grestore
+} cdef
+
+%
+% Invert more than one line.
+%
+
+/InvertRange {	% FromLn FromPos ToLn ToPos --
+	3 index 2 index eq {
+		exch pop InvertLine
+	} {
+		4 2 roll 2 copy -1 InvertLine pop
+		1 add 1 3 index 1 sub {
+			-1 -1 InvertLine
+		} for
+		-1 exch InvertLine
+	} ifelse
+} cdef
+
+%
+% Returns true if the selection is not empty.
+%
+
+/Selection? {	% -- bool
+	EditCurPos EditEndPos eq
+	EditCurLn EditEndLn eq and not
+} cdef
+
+%######################################################################
+% Cursor handling.
+%
+% Draw the cursor.
+%
+
+/DrawCursor {
+	CursorVis? {
+		gsave
+			EditOneLine? Editable? not and {
+				EditCurLn 0 -1 InvertLine
+			} {
+				Selection? {
+					EditCurLn EditCurPos EditEndLn EditEndPos
+					InvertRange
+				} {
+					newpath
+					currentrasteropcode
+					5 setrasteropcode
+					EditCurLn EditCurPos TextCharPos
+					EditCurLn TextLineV 1 add moveto 
+					0 FontSize rlineto 
+					stroke
+					setrasteropcode
+				} ifelse
+			} ifelse
+		grestore
+	} if
+} cdef
+
+%
+% Show the cursor.
+%
+
+/ShowCursor {
+	/Cursor? true store DrawCursor
+} cdef
+
+%
+% Hide the cursor.
+%
+
+/HideCursor {
+	DrawCursor /Cursor? false store 
+} cdef
+
+%######################################################################
+% Scrolling.
+
+%
+% Scroll down some lines.
+%
+
+/EditScrollDown { % ln --
+	dup 1 sub TextLineV FontSize 3 add 1 index lt Showing? and {
+		%gsave initclip newpath
+		gsave TextClip
+		TextW 1 sub exch
+		EditMar FontSize 3 add 
+		Points2Rect rectpath 
+		0 FontSize 2 add neg copyarea
+		grestore
+		DrawTextLine
+	} {pop pop} ifelse
+} cdef
+
+%
+% Scroll up some lines.
+%
+
+/EditScrollUp { % ln --
+	TextLineV dup 1 gt Showing? and {
+		gsave TextClip
+		TextW 1 sub exch 1 1 
+		Points2Rect rectpath 
+		0 FontSize 2 add copyarea
+		grestore
+		EditLines EditTopLn add
+		dup DrawTextLine 1 sub DrawTextLine
+	} {pop pop} ifelse
+} cdef
+
+%######################################################################
+% Editing operations on the text.
+
+%
+% Adjust the editmap after some characters have been inserted.
+%
+
+/InsertAdjustMap {	% index --
+	6 dict begin
+	/I exch store
+	% adjust the length of the inserted line
+	EditMap I get dup 1 get Len add 1 exch put
+	% adjust the beginnings of the following lines
+	I 1 add 
+	/I EditMap I get 2 get store
+	1 EditMap length 1 sub {
+		EditMap 1 index get 2 get I eq {
+			EditMap exch get dup 0 get Len add 0 exch put
+		} {
+			pop exit
+		} ifelse
+	} for
+	end
+} cdef
+
+%
+% Insert a character in the text.
+%
+
+/InsertInText {	% ch pos index --
+	3 dict begin
+	/I exch store
+	/B exch store
+	1 string dup 0 4 -1 roll put
+	% str
+	Value I get 0 B getinterval exch append
+	Value I get B 10000 GetInterval append
+	Value I 3 -1 roll put
+	end
+} cdef
+
+%
+% Extend a line.
+%
+
+/ExtendLine {	% index --
+	5 dict begin
+		/In exch def
+		EditMap 0 In 1 add getinterval
+		[[
+			EditMap In get aload pop
+			3 1 roll add
+			% compute the correct resulting length
+			1 index Value exch get length
+			1 index sub
+			3 -1 roll
+		]] append
+		EditMap In 1 add 10000 GetInterval append
+		/EditMap exch store
+		In 1 add EditScrollDown
+		ResetScrollBar
+	end
+} cdef
+
+%
+% Insert a line.
+%
+
+/InsertLine { % index --
+	5 dict begin
+		/In exch def
+		EditMap 0 In getinterval
+		[[
+			0 
+			EditMap In 1 sub get 2 get 1 add
+			Value 1 index get length exch
+		]] append
+		EditMap In 10000 GetInterval append
+		In EditScrollDown 
+		/EditMap exch store 
+		ResetScrollBar
+		In DrawTextLine
+	end
+} cdef
+
+%
+% Join two lines.
+%
+
+/RetractLine {	% index --
+	2 dict begin
+		/In exch def
+		EditMap 0 In getinterval
+		EditMap In 1 add 10000 GetInterval append
+		/EditMap exch store
+		In EditScrollUp 
+		ResetScrollBar
+	end
+} cdef
+
+%
+% Adjust a line.
+%
+
+/AdjustLine {	% dist -- nextdist
+	2 dict begin /Dist1 exch def
+	% shift the line to the correct position
+	EditMap I get dup 0 get Dist1 add 0 exch put
+	EditMap I get dup 1 get Dist1 sub 1 exch put
+	% check if the line has become obsolete
+	Value EditMap I get 2 get get length dup 0 ne exch
+	EditMap I get 0 get le and {
+		% delete the line
+		I RetractLine 0
+	} {
+		% check what should be on the line
+		Value EditMap I get 2 get get
+		EditMap I get 0 get 10000 GetInterval
+		TextW EditMar2 sub LineBreak exch pop 
+		length
+		EditMap I get 1 get sub /Dist2 exch def
+
+		% update the length
+		EditMap I get dup 1 get Dist2 add 1 exch put
+
+		% check for redraw
+		Dist1 0 ne Dist2 0 ne or {
+			I DrawTextLine
+		} if
+		Dist2
+	} ifelse
+	end
+} cdef
+
+%
+% Propagate a change in the text downwards.
+%
+
+/PropChange {	% index --
+	6 dict begin
+	/I exch store
+	/L EditMap I get 2 get store
+	I 0 gt {
+		EditMap I 1 sub get 2 get L eq {
+			% check previous line also
+			/I I 1 sub store
+			0 AdjustLine
+			/I I 1 add store
+		} 0 ifelse
+	} 0 ifelse
+	I EditMap length lt {
+		{
+			AdjustLine
+			dup 0 eq {pop exit} if
+			/I I 1 add store
+			I EditMap length ge {
+				I 1 sub ExtendLine pop exit
+			} {
+				EditMap I get 2 get L ne {
+					I 1 sub ExtendLine pop exit
+				} if
+			} ifelse
+		} loop
+	} {pop} ifelse
+	end
+} cdef
+
+%
+% Adjust the cursor position after a change in the text.
+%
+
+/AdjustCursor {	% ln pos --
+	4 dict begin
+		/OldPos exch def
+		/OldLn exch def
+		EditMap length EditCurLn le {
+			/EditCurLn EditCurLn 1 sub store
+		} if
+		EditMap EditCurLn get 2 get OldLn gt {
+			/EditCurLn EditCurLn 1 sub store
+		} if
+		EditMap EditCurLn get 0 get OldPos gt {
+			/EditCurLn EditCurLn 1 sub store
+		} if
+		EditMap EditCurLn get dup 0 get exch 1 get add OldPos lt {
+			/EditCurLn EditCurLn 1 add store
+		} if
+		OldPos EditMap EditCurLn get 0 get sub /EditCurPos exch store
+	end
+} cdef
+
+%
+% Insert a character at the cursor location.
+%
+
+/EditInsertChar { % ch --
+	6 dict begin
+	/Len 1 def
+	EditMap EditCurLn get 0 get EditCurPos add
+	EditMap EditCurLn get 2 get InsertInText
+	EditCurLn InsertAdjustMap
+	HideCursor
+	EditCurLn DrawTextLine
+	/OldLn EditMap EditCurLn get 2 get store
+	/OldPos EditMap EditCurLn get 0 get EditCurPos 1 add add store
+	EditCurLn PropChange
+	OldLn OldPos AdjustCursor
+	/EditEndPos EditCurPos store
+	/EditEndLn EditCurLn store
+	ShowCursor
+	end
+} cdef
+
+%
+% Insert a tab character at the cursor location.
+% Actually some spaces are inserted.
+%
+
+/EditInsertTab { % --
+	(          ) 0 4 EditCurPos 4 mod sub getinterval
+	EditInsertString
+} cdef
+
+%
+% Insert a newlines at the cursor location.
+%
+
+/EditNewLine {
+	% insert a newline at the current cursor position
+	EditOneLine? {
+		gsave initclip
+		[Value EditCurLn get] /Action Self Send
+		grestore
+		SetCanvas
+	} {
+		4 dict begin 
+		HideCursor
+		% remember where we are
+		/OldPos EditMap EditCurLn get 0 get EditCurPos add def
+		/OldLn EditMap EditCurLn get 2 get def
+
+		Value 0 OldLn getinterval
+		[
+			Value OldLn get 0 OldPos getinterval
+			Value OldLn get OldPos 10000 GetInterval
+		] append
+		Value OldLn 1 add 10000 GetInterval append
+		/Value exch store
+
+		% set line length of old line
+		EditMap EditCurLn get 1 EditCurPos put
+		EditCurLn DrawTextLine
+
+		/EditCurLn EditCurLn 1 add store
+		/EditCurPos 0 store
+		% increment following line numbers
+		EditCurLn 1 EditMap length 1 sub
+		{
+			EditMap exch get dup 2 get 1 add 2 exch put
+		} for
+
+		EditCurLn EditMap length ge {
+			EditCurLn InsertLine
+		} {
+			EditMap EditCurLn get 2 get OldLn 1 add ne {
+				EditCurLn InsertLine
+			} {
+				% set new length
+				EditMap EditCurLn get 
+				dup 0 get OldPos sub 1 index 1 get add
+				/Extra exch def
+				dup 1 Extra put 0 0 put
+				/I EditCurLn 1 add store
+				% change beginnings
+				{
+					EditMap length I le {exit} if
+					EditMap I get 2 get OldLn 1 add ne {
+						exit
+					} if
+					EditMap I get dup 0 get
+					OldPos sub 0 exch put 
+					/I I 1 add store
+				} loop
+				EditCurLn DrawTextLine
+				EditCurLn PropChange
+			} ifelse
+		} ifelse
+		/EditEndPos EditCurPos store
+		/EditEndLn EditCurLn store
+		ShowCursor
+		end
+	} ifelse
+} cdef
+
+%
+% Delete a character at the cursor location.
+%
+
+/EditBackSp {
+	6 dict begin
+	EditCurPos 0 eq EditCurLn 0 eq and not {
+		HideCursor
+		4 dict begin
+		EditCurPos 0 eq EditMap EditCurLn get 0 get 0 eq and {
+			/NewLn	EditMap EditCurLn 1 sub get 2 get def
+			/NewPos EditMap EditCurLn 1 sub get 
+				dup 0 get exch 1 get add def
+
+			% join the two lines together
+			Value NewLn 2 copy get
+			Value NewLn 1 add get append put
+
+			% delete the old one
+			/Value Value 0 NewLn 1 add getinterval
+			Value NewLn 2 add 10000 GetInterval append 
+			store
+
+			EditCurLn 1 EditMap length 1 sub {
+				EditMap exch get dup 2 get NewLn 1 add eq {
+					dup 0 2 copy get NewPos add put
+				} if
+				2 2 copy get 1 sub put
+			} for
+			/EditCurLn EditCurLn 1 sub store
+			/EditCurPos EditMap EditCurLn get 1 get store
+			EditMap EditCurLn 1 add get 1 get 0 eq {
+				% an empty line is joined
+				% just scroll a little
+				/EditMap 
+				   EditMap 0 EditCurLn 1 add getinterval
+				   EditMap EditCurLn 2 add 10000 GetInterval append 
+				store
+				EditCurLn 1 add EditScrollUp ResetScrollBar
+			} {
+				EditCurLn PropChange
+			} ifelse
+			NewLn NewPos AdjustCursor
+		} {
+			EditCurPos 0 eq {
+				/EditCurLn EditCurLn 1 sub store
+				/EditCurPos EditMap EditCurLn get 1 get store
+			} if
+			/OldPos EditMap EditCurLn get 0 get EditCurPos add def
+			/OldLn	EditMap EditCurLn get 2 get def
+
+			% delete the actual character
+			Value OldLn 2 copy get dup 0 OldPos 1 sub getinterval
+			exch OldPos 10000 GetInterval append put
+
+			% adjust the length of the current line
+			EditMap EditCurLn get dup 1 get 1 sub 1 exch put
+
+			% adjust the beginning of following lines
+			/I EditCurLn 1 add store
+			{
+				I EditMap length ge {exit} if
+				EditMap I get 2 get OldLn ne {exit} if
+				EditMap I get dup 0 get 1 sub 0 exch put
+				/I I 1 add store
+			} loop
+			EditCurLn DrawTextLine
+			EditCurLn PropChange
+			/EditCurPos EditCurPos 1 sub store
+			OldLn OldPos 1 sub AdjustCursor
+		} ifelse
+		end
+		/EditEndPos EditCurPos store
+		/EditEndLn EditCurLn store
+		ShowCursor
+	} if
+	end
+} cdef
+
+%
+% Given an x,y location, compute the position in the EditMap.
+%
+
+/EditPos {	% x y -- Line pos
+	Height EditMar sub exch sub
+	FontSize 2 add Idiv EditTopLn add
+	0 max dup EditMap length ge {
+		pop pop EditMap length 1 sub
+		EditMap 1 index get 1 get
+	} {
+		% h line
+		exch 1 index exch EditMar sub exch
+		GetTextLine
+		dup TextLineAdjust
+		3 -1 roll exch sub exch
+		0 1 2 index length {
+			% h str index
+			2 copy 0 exch getinterval stringwidth pop
+			% h str index width
+			3 index ge {
+				1 sub 0 max exch pop exch pop exit
+			} {pop} ifelse
+		} for
+		dup type /stringtype eq {length exch pop} if
+	} ifelse
+} cdef
+
+%
+% Compare a range of text.
+%
+
+/GtRange {	% FromLn FromPos ToLn ToPos -- range bool
+	3 index 2 index eq {
+		2 index 1 index gt
+	} {
+		3 index 2 index gt	
+	} ifelse
+} cdef
+
+%
+% Normalize a range in the text.
+%
+
+/NormalRange {	% range -- 'range
+	GtRange {4 2 roll} if
+} cdef
+
+%
+% Extend a range in the text.
+%
+
+/ExtendRange {	% NewLn NewPos --
+	2 copy EndLn EndPos NormalRange InvertRange
+	/EndPos exch store
+	/EndLn exch store
+} cdef
+
+%
+% Clear part of the line.
+%
+
+/ClearLinePart {
+	HideCursor
+	4 dict begin
+	/Len EditEndPos EditCurPos sub def
+	/Pos EditMap EditCurLn get 0 get EditCurPos add def
+
+	% delete the actual characters
+	Value EditMap EditCurLn get 2 get dup /Ln exch def
+	2 copy get dup 
+	0 Pos getinterval exch
+	Pos Len add 10000 GetInterval append put
+
+	EditMap EditCurLn get dup 1 get Len sub 1 exch put
+
+	% change line beginnings
+	/I EditCurLn 1 add store
+	{
+		I EditMap length ge {exit} if
+		EditMap I get 2 get Ln ne {exit} if
+		EditMap I get dup 0 get Len sub 0 exch put
+		/I I 1 add store
+	} loop
+	EditCurLn DrawTextLine
+	EditCurLn PropChange
+	Ln Pos AdjustCursor
+	/EditEndLn EditCurLn store
+	/EditEndPos EditCurPos store
+	ShowCursor
+	end
+} cdef
+
+%
+% Clear a lot of text.
+%
+
+/ClearLots {
+	DrawCursor
+	6 dict begin
+		/StartLn EditMap EditCurLn get 2 get def
+		/StartPos EditMap EditCurLn get 0 get EditCurPos add def
+		/EndLn EditMap EditEndLn get 2 get def
+		/EndPos EditMap EditEndLn get 0 get EditEndPos add def
+		StartLn EndLn eq {
+			Value StartLn 2 copy get dup
+			0 StartPos getinterval exch
+			EndPos 10000 GetInterval append put
+		} {
+			Value StartLn 2 copy get
+			0 StartPos getinterval
+			Value EndLn get EndPos 10000 GetInterval append put
+			Value 0 StartLn 1 add getinterval
+			Value EndLn 1 add 10000 GetInterval append
+			/Value exch store
+		} ifelse
+		ComputeEditMap
+		StartLn StartPos AdjustCursor
+		/EditEndLn EditCurLn store
+		/EditEndPos EditCurPos store
+		ResetScrollBar
+	end
+	Draw
+} cdef
+
+% 
+% Change the top of the text.
+%
+
+/SetTopLine {	% topln --
+	EditMap length EditLines sub min 0 max dup EditTopLn ne {
+		gsave SetCanvas
+		TextClip SetFont
+		5 dict begin
+		/NewTop exch def
+		NewTop EditTopLn sub abs EditLines ge {
+			/EditTopLn NewTop store Draw
+		} {
+			NewTop EditTopLn lt {
+				% scroll down
+				{
+					EditTopLn NewTop eq {exit} if
+					/EditTopLn EditTopLn 1 sub store
+					EditTopLn EditScrollDown
+				} loop
+			} {
+				% scroll up
+				{
+					EditTopLn NewTop eq {exit} if
+					/EditTopLn EditTopLn 1 add store
+					EditTopLn EditScrollUp
+				} loop
+			} ifelse
+		} ifelse
+		end
+		grestore
+	} if
+} cdef
+
+%######################################################################
+% Mouse interaction.
+
+%
+% A double click on a word at location x,y. The word will be selected.
+%
+
+/WordClick {	% x y --
+	10 dict begin
+	EditPos exch /MapLn 1 index def
+	EditMap exch get /Map 1 index def
+	dup 0 get 3 -1 roll add exch 2 get 
+	/Ln exch def
+	/TheLn Value Ln get def
+	/Off exch Map 0 get Map 1 get add 1 sub min def
+	Off 0 ge {
+
+		% scan back
+		Off {
+			TheLn 1 index get WordSpace Member {1 add exit} if
+			dup 0 eq {exit} if
+			1 sub
+		} loop /StartOff exch def
+		% scan forward
+		Off {
+			dup TheLn length ge {exit} if
+			TheLn 1 index get WordSpace Member {exit} if
+			1 add
+		} loop /EndOff exch def
+		StartOff EndOff gt {
+			StartOff
+			/StartOff EndOff store
+			/EndOff exch store
+		} if
+		StartOff EndOff ne {
+			Editable? {
+				EditTextMon {
+					% set selection
+					gsave SetCanvas TextClip SetFont
+					HideCursor
+					/EditCurPos StartOff Map 0 get sub store
+					/EditCurLn MapLn store
+					/EditEndPos EndOff Map 0 get sub store
+					/EditEndLn MapLn store
+					ShowCursor
+					grestore
+				} monitor
+			} if
+			[TheLn StartOff EndOff 1 index sub GetInterval]
+			/WordAction Self Send
+		} if
+	} if
+	end
+} cdef
+
+%
+% Select a bit of the text interactivelly.
+%
+
+/SelectClick {	% x y --
+	Editable? {
+		EditTextMon {
+			6 dict begin
+			TextClip
+			DrawCursor
+			2 copy EditPos 
+			/StartPos exch def
+			/StartLn exch def
+			/EndPos StartPos store
+			/EndLn StartLn store
+			StartLn StartPos EndLn EndPos 
+			NormalRange InvertRange
+			{EditPos ExtendRange} GetAnimated 
+			waitprocess pop
+			StartLn StartPos EndLn EndPos 
+			NormalRange
+			/EditEndPos exch store
+			/EditEndLn exch store
+			/EditCurPos exch store
+			/EditCurLn exch store
+			Selection? not {DrawCursor} if
+			end
+		} monitor
+	} {pop pop} ifelse
+} cdef
+
+%
+% A normal click.
+%
+
+/EditClick { 	% x y --
+	0 0 TextW Height 5 index 5 index PointInRect {
+		SetFont
+		Editable? {
+			LastEvent DoubleClick? {WordClick} {SelectClick} ifelse
+		} {
+			EditOneLine? {
+				EditPos pop EditMap exch get 2 get dup 
+				SelectLine
+				LastEvent DoubleClick? {
+					gsave initclip
+					Value exch get [
+						exch dup length string copy
+					] /Action Self Send
+					grestore SetCanvas
+				} {pop} ifelse
+			} {
+				LastEvent DoubleClick? {WordClick} {
+					gsave initclip
+					[3 1 roll EditPos pop
+					EditMap exch get 2 get
+					Value exch get
+					dup length string copy
+					] 
+					/Action Self Send
+					grestore SetCanvas
+				} ifelse
+			} ifelse
+		} ifelse
+	} {pop pop} ifelse
+} cdef
+
+%######################################################################
+% Handling the events.
+
+%
+% We no longer hold the focus.
+%
+
+/RejectAscii {	% --
+	Focus? {
+		Showing? EditOneLine? not Editable? or and {
+			gsave SetCanvas
+			SetFont TextClip DrawCursor
+			grestore
+		} if
+		/Focus? false store
+		/RejectAscii MyStack QuickSend
+	} if
+} cdef
+
+%
+% Get the focus for ourselfs.
+%
+
+/AcceptFocus {
+	Focus? not {
+		/AcceptAscii MyStack QuickSend
+		/Focus? true store
+		EditOneLine? not Editable? or {
+			gsave SetCanvas
+			SetFont TextClip DrawCursor
+			grestore
+		} if
+	} if
+} cdef
+
+%
+% Called when the size of the object changes.
+%
+
+/OnSize {	% --
+	gsave SetCanvas SetFont
+	SetEditLines
+	Value 
+	/Value [()] store
+	newpath Path Clip
+	SetValue 
+	grestore
+} cdef
+
+%
+% What to do when we are created.
+%
+
+/new {
+	/Value [()] store
+	/EditMap [[0 0 0]] store
+	SetEditLines
+} cdef
+
+%
+% A character was typed.
+%
+
+/OnAscii {	% ch --
+	Editable? {
+		gsave SetCanvas
+		SetFont
+		TextClip
+		dup 127 eq 1 index 8 eq or {
+			pop Selection? {Clear} {EditBackSp} ifelse
+		} {
+			dup 13 eq 1 index 10 eq or {
+				Selection? EditOneLine? not and {Clear} if
+				pop EditNewLine
+			} {
+				Selection? {Clear} if
+				dup 9 eq {
+					pop EditInsertTab
+				} {
+					dup 32 ge {
+						EditInsertChar
+					} {pop} ifelse
+				} ifelse
+			} ifelse
+		} ifelse
+		FocusCursor
+		grestore
+	} {pop} ifelse
+} cdef
+
+%
+% The user clicked somewhere in the object. Check wether it
+% was in the scrollbar.
+%
+
+/OnMouse {	% --
+	gsave SetCanvas
+	Editable? EditOneLine? or {AcceptFocus} if
+	LastX LastY Scroll? {
+		1 index Width ScrollSize sub ge {
+			pop pop ScrollOnMouse
+		} {EditClick} ifelse
+	} {EditClick} ifelse
+	grestore
+} cdef
+
+%######################################################################
+% Handling the scrollbar
+
+%
+% Change the range of the scrollbar.
+%
+
+/SetScrollRange {	% from val to --
+	SetCanvas gsave initclip newpath
+	Width ScrollSize sub 0 translate
+	Active? 4 1 roll
+	/ScrollEnd exch store
+	/ScrollValue exch store
+	/ScrollStart exch store
+	Showing? {
+		Active? ne {
+			DrawScroll
+		} {
+			Active? {
+				1 ScrollSize ScrollSize 2 sub 
+				Height ScrollSize 2 mul sub rectpath
+				ScrollColor SetColor fill
+				ThumbPath
+				gsave ScrollFill SetColor fill grestore
+				ScrollStroke SetColor stroke
+			} if
+		} ifelse
+	} {pop} ifelse
+	grestore
+} cdef
+
+%
+% Scroll text.
+%
+
+/ScrollAction {	% value --
+	/ScrollValue exch store
+	ScrollStart ScrollValue ScrollEnd SetScrollRange
+	[ScrollValue] /SetTopLine Self Send
+} cdef
+
+%
+% Actions depending on where was clicked.
+%
+
+/InUpButton {	% --
+	ScrollValue ScrollStart gt {
+		ScrollValue 1 sub ScrollAction
+	} if
+} cdef
+
+/InDownButton {	% --
+	ScrollValue ScrollEnd lt {
+		ScrollValue 1 add ScrollAction
+	} if
+} cdef
+
+/InPageUp {	% --
+	ScrollValue ScrollStart gt {
+		ScrollValue ScrollPage sub ScrollStart max ScrollAction
+	} if
+} cdef
+
+/InPageDown {	% --
+	ScrollValue ScrollEnd lt {
+		ScrollValue ScrollPage add ScrollEnd min ScrollAction
+	} if
+} cdef
+
+/InThumb {	% --
+	ThumbPath PathBBox points2rect
+	1 ScrollSize dup 3 sub
+	Height ScrollSize 2 mul sub
+	DragRectInRect pop pop
+	ScrollValue 3 1 roll
+	exch pop Height ScrollSize 2 mul sub exch
+	sub floor ScrollEnd ScrollStart sub mul
+	Height ScrollSize 3 mul sub Idiv
+	ScrollStart add ScrollStart max ScrollEnd min
+	ScrollAction
+} cdef
+
+%
+% The user clicked in the scrollbar.
+%
+
+/ScrollOnMouse {	% --
+	SetCanvas gsave Width ScrollSize sub 0 translate
+	0 0 ScrollSize Height
+	LastX LastY PointInRect {
+		LastEvent /YLocation get
+		dup ScrollSize le {
+			pop InDownButton
+		} {
+		dup Height ScrollSize sub ge {
+			pop InUpButton
+		} {
+		Active? {
+			ThumbPath PathBBox
+			4 index lt {
+				pop pop pop pop InPageUp
+			} {
+			pop 2 index gt {
+				pop pop InPageDown
+			} {
+				pop pop InThumb
+			} ifelse} ifelse} {pop} ifelse
+		} ifelse} ifelse
+	} if
+	grestore
+} cdef
+
+%
+% Returns true if the scrollbar is active.
+%
+
+/Active? {	% -- bool
+	Height ScrollSize 3 mul gt ScrollStart ScrollEnd lt and
+} cdef
+
+%
+% Drawing the scrollbar.
+%
+
+/DownArrowPath {	% --
+        newpath
+        ScrollSize 2 Idiv dup ScrollSize 6 Idiv moveto
+        ScrollSize 9 Idiv sub
+        dup dup rlineto
+        dup 2 Idiv dup neg 0 rlineto
+        0 exch rlineto
+        dup dup 2 Idiv sub neg 2 mul 0 rlineto
+        2 Idiv neg dup 0 exch rlineto 0 rlineto
+        closepath
+} cdef
+
+/UpArrowPath {		% --
+	matrix currentmatrix
+	0 Height translate 1 -1 scale DownArrowPath
+	setmatrix
+} cdef
+
+/ThumbPath {	% --
+	ScrollEnd ScrollStart le {
+		0 0 0 0 rectpath
+	} {
+		Height ScrollSize 3 mul sub 3 add dup
+		ScrollValue ScrollEnd min ScrollStart sub 0 max mul
+		ScrollEnd ScrollStart sub Idiv sub ScrollSize add
+		1 exch ScrollSize 3 sub dup rectpath
+	} ifelse
+} cdef
+
+/DrawScroll {	% --
+	NeedsDraw? Scroll? and {
+		gsave
+		Width ScrollSize sub 0 translate
+		0 1 ScrollSize 1 sub Height 1 sub rectpath
+		gsave
+			Active? {ScrollColor} {ScrollFill} ifelse
+			SetColor fill
+		grestore
+		ScrollStroke SetColor stroke
+		Height ScrollSize 2 mul gt {
+			0 1 ScrollSize 1 sub dup rectpath
+			gsave ScrollFill SetColor fill grestore
+			ScrollStroke SetColor stroke
+			DownArrowPath stroke
+
+			0 Height ScrollSize sub 1 add
+			ScrollSize 1 sub dup rectpath
+			gsave ScrollFill SetColor fill grestore
+			ScrollStroke SetColor stroke
+			UpArrowPath stroke
+		} if
+		Active? {
+			ThumbPath
+			gsave ScrollFill SetColor fill grestore
+			ScrollStroke SetColor stroke
+		} if
+		grestore
+	} if
+} cdef
+
+%######################################################################
+% Draw the text.
+
+/Draw {
+	NeedsDraw? {
+		gsave SetCanvas SetFont newpath Path Clip
+		EditTrans? not Editable? or {
+			FillColor SetColor 0 0 Width Height rectpath fill
+		} if
+		Scroll? {
+			DrawScroll
+			0 0 Width ScrollSize sub Height rectpath Clip
+		} if
+		Color SetColor
+		EditBox? {0 1 Width 1 sub Height 1 sub rectpath stroke} if
+		TextClip
+		EditTopLn 1 EditLines 1 sub EditTopLn add
+		EditMap length 1 sub min
+		{DrawTextLine} for
+		grestore
+	} if
+} cdef
+
+%######################################################################
+% Methods.
+
+(boolean --
+Change the scrollbar of the text. If the
+argument is true a scrollbar will be added
+to the text. It will be removed if the
+argument is false.)
+
+/SetScroll {	% bool --
+	Scroll? ne {
+		gsave SetCanvas SetFont TextClip
+		DrawCursor
+		/Scroll? Scroll? not store
+		ComputeEditMap
+		initclip 
+		Draw
+		ResetScrollBar
+		grestore
+	} if
+} mdef
+
+(string --
+Insert a string in the text at the
+current cursor position.)
+
+/EditInsertString {	% str --
+	gsave SetCanvas SetFont
+	mark exch
+	Selection? {Clear} if
+	6 dict begin
+	/Str	exch def
+	/Len	Str length def
+	/Pos EditMap EditCurLn get 0 get EditCurPos add def
+
+	Value EditMap EditCurLn get 2 get 2 copy get dup
+	0 Pos getinterval Str append exch Pos 10000 GetInterval append put
+
+	EditCurLn InsertAdjustMap
+	HideCursor
+	EditCurLn DrawTextLine
+	/OldLn EditMap EditCurLn get 2 get store
+	/OldPos EditMap EditCurLn get 0 get EditCurPos Len add add store
+	EditCurLn PropChange
+	OldLn OldPos AdjustCursor
+	/EditEndPos EditCurPos store
+	/EditEndLn EditCurLn store
+	ShowCursor
+	end
+	FocusCursor
+	cleartomark
+	grestore
+} mdef
+
+(linenumber --
+Set the top line of the text. The first
+line of text is line number 0.)
+
+/SetEditTop {	% topln --
+	SetTopLine ResetScrollBar
+} mdef
+
+%
+% Select a line.
+%
+
+(linenumber --
+Select a line of text.)
+
+/SelectLine {	% line --
+	gsave SetCanvas TextClip
+	0 max Value length 1 sub min
+	6 dict begin
+	HideCursor
+	/Ln exch def
+	0 1 10000 {EditMap 1 index get 2 get Ln eq {exit} if pop} for
+	/Start 1 index def
+	{
+		dup 1 add EditMap length ge {
+			EditMap 1 index get 1 get exit
+		} if
+		1 add EditMap 1 index get 2 get Ln ne {0 exit} if
+	} loop
+	/EditEndPos exch store
+	/EditEndLn exch store
+	/EditCurPos 0 store
+	/EditCurLn Start store
+	ShowCursor
+	FocusCursor
+	end
+	grestore
+} mdef
+
+%
+% Select all text
+%
+
+(--
+Select all of the text.)
+
+/SelectAll {	% --
+	Editable? EditOneLine? EditMap length 1 eq and or {
+		0 SetEditTop
+		gsave SetCanvas TextClip SetFont
+		HideCursor
+		/EditEndPos EditMap dup length 1 sub get 1 get store
+		/EditEndLn EditMap length 1 sub store
+		/EditCurPos 0 store
+		/EditCurLn 0 store
+		ShowCursor
+		grestore
+	} if
+} mdef
+
+(--
+Move the cursor up in the text.)
+
+/SelectUp {	% --
+	Editable? EditOneLine? or {
+		EditOneLine? {
+			gsave SetCanvas TextClip SetFont
+			EditMap EditCurLn get 2 get 1 sub SelectLine
+			grestore
+		} {
+			gsave SetCanvas TextClip SetFont
+			HideCursor
+			EditEndLn 1 sub 0 max 
+			/EditEndLn 1 index store
+			/EditCurLn exch store
+			EditMap EditCurLn get 1 get EditEndPos min
+			/EditEndPos 1 index store
+			/EditCurPos exch store
+			ShowCursor
+			FocusCursor
+			grestore
+		} ifelse
+	} if
+} mdef
+
+(--
+Move the cursor down in the text.)
+
+/SelectDown {	% --
+	Editable? EditOneLine? or {
+		EditOneLine? {
+			gsave SetCanvas TextClip SetFont
+			EditMap EditCurLn get 2 get 1 add SelectLine
+			grestore
+		} {
+			gsave SetCanvas TextClip SetFont
+			HideCursor
+			EditCurLn 1 add EditMap length 1 sub min
+			/EditEndLn 1 index store
+			/EditCurLn exch store
+			EditMap EditCurLn get 1 get EditCurPos min
+			/EditEndPos 1 index store
+			/EditCurPos exch store
+			ShowCursor
+			FocusCursor
+			grestore
+		} ifelse
+	} if
+} mdef
+
+(--
+Move the cursor left in the text.)
+
+/SelectLeft {	% --
+	Editable? {
+		gsave SetCanvas TextClip SetFont
+		HideCursor
+		/EditEndLn EditCurLn store
+		EditCurPos 1 sub 0 max
+		/EditEndPos 1 index store
+		/EditCurPos exch store
+		ShowCursor
+		grestore
+	} if
+} mdef
+
+(--
+Move the cursor right in the text.)
+
+/SelectRight {	% --
+	Editable? {
+		gsave SetCanvas TextClip SetFont
+		HideCursor
+		/EditCurLn EditEndLn store
+		EditMap EditCurLn get 1 get EditEndPos 1 add min
+		/EditEndPos 1 index store
+		/EditCurPos exch store
+		ShowCursor
+		grestore
+	} if
+} mdef
+
+
+(--
+Scroll the text (if needed) so that the
+cursor becomes visible.)
+
+/FocusCursor {	% --
+	EditCurLn EditTopLn lt {
+		% cursor above
+		EditCurLn EditLines .3 mul floor sub SetEditTop
+	} {
+		EditCurLn EditTopLn EditLines add ge {
+			% cursor below
+			EditCurLn EditLines .7 mul floor sub SetEditTop
+		} {
+			EditTopLn 0 gt {
+				EditMap length EditTopLn EditLines add 1 sub le {
+					EditMap length EditLines sub SetEditTop
+				} if
+			} if
+		} ifelse
+	} ifelse
+} mdef
+
+(--
+Copy the currently selected text onto the
+clipboard.)
+
+/Copy {	% --
+	[
+	Selection? {
+		6 dict begin
+		/StartLn EditMap EditCurLn get 2 get def
+		/StartPos EditMap EditCurLn get 0 get EditCurPos add def
+		/EndLn EditMap EditEndLn get 2 get def
+		/EndPos EditMap EditEndLn get 0 get EditEndPos add def
+		StartLn EndLn lt {
+			Value StartLn get StartPos 10000 GetInterval
+			StartLn 1 add 1 EndLn 1 sub {
+				Value exch get 0 10000 GetInterval
+			} for
+			Value EndLn get 0 EndPos getinterval
+		} {
+			Value StartLn get StartPos
+			EndPos StartPos sub getinterval
+		} ifelse
+		end
+	} if
+	] [exch] /PutText /Clipboard Send
+} mdef
+
+(text/name/string --
+Set the value of the text if the argument
+is text. It must be an array of strings
+(remember to use enough brackets).)
+
+/SetValue {	% text/name/string --
+	dup type /nametype eq {100 string Cvs} if
+	dup type /stringtype eq {Str2Text} if
+
+	% make a copy
+	[exch {dup length string copy} forall]
+
+	% check if they are the same
+	dup length Value length eq {
+		false exch
+		0 1 Value length 1 sub {
+			% txt index
+			2 copy get 
+			% txt 
+			exch Value exch get 
+			ne {
+				exch not exch exit
+			} if
+		} for exch
+	} true ifelse
+	{
+		gsave SetCanvas SetFont initclip newpath
+		/EditCurLn 0 store
+		/EditCurPos 0 store
+		/EditEndLn 0 store
+		/EditEndPos 0 store
+		/EditTopLn 0 store
+		/Value exch store
+		ComputeEditMap
+		ResetScrollBar
+		NeedsDraw? {Draw} if
+		grestore
+	} {pop} ifelse
+} mdef
+
+(--
+Sort the text lines in ascending order.)
+
+/SortValue {	% --
+	Value Sort SetValue
+} mdef
+
+(--
+Paste text from the clipboard into the
+object. If no text is found on the
+clipboard the message is passed on to
+the currentcard.)
+
+/Paste {
+	Editable? {
+		[/Text] /Get /Clipboard Send
+	} {
+		NIL /Paste MyStack /CurrentCard get Send
+	} ifelse
+} mdef
+
+/ClipboardTextData { % text --
+	gsave SetCanvas SetFont
+	TextClip
+	Selection? {Clear} if
+	dup length 1 gt {
+		5 dict begin
+		/Val exch [exch
+			{dup length string copy} forall
+		] def
+		/Ln EditMap EditCurLn get 2 get def
+		/Pos EditMap EditCurLn get 0 get EditCurPos add def
+		/Str1 Value Ln get 0 Pos getinterval def
+		/Str2 Value Ln get Pos 10000 GetInterval def
+
+		% do the first bit
+		Value Ln Str1 Val 0 get append put
+
+		% do the last bit
+		Val dup length 1 sub 2 copy get Str2 append put
+
+		% merge the two
+		Value 0 Ln 1 add getinterval Val 
+		1 10000 GetInterval append
+		Value Ln 1 add 10000 GetInterval append
+		/Value exch store
+		ComputeEditMap
+		ResetScrollBar
+		Draw
+		end
+	} {
+		dup length 0 gt {
+			0 get EditInsertString
+		} {pop} ifelse
+	} ifelse
+	FocusCursor
+	grestore
+} def
+
+/ClipboardWrongType { % --
+	NIL /Paste MyStack /CurrentCard get Send
+} def
+
+(--
+Cut text. Equivalent to 'Copy' followed
+by 'Clear'.)
+
+/Cut {
+	Editable? {
+		Copy Clear
+	} if
+} mdef
+
+(--
+Clear the currently selected text.)
+
+/Clear {
+	Editable? {
+		gsave SetCanvas SetFont
+		Selection? {
+			SetFont
+			TextClip
+			EditCurLn 0 eq EditCurPos 0 eq and
+			EditEndLn EditMap length 1 sub eq
+			EditMap EditEndLn get 1 get EditEndPos eq and and {
+				[()] SetValue
+			} {
+				EditCurLn EditEndLn eq {
+					ClearLinePart
+				} {
+					ClearLots
+				} ifelse
+			} ifelse
+		} if
+		FocusCursor
+		grestore
+	} if
+} mdef
+
+(string --
+Append a line to the end of the text.)
+
+/WriteLn {	% string --
+	gsave SetCanvas SetFont TextClip HideCursor
+	/EditEndPos EditMap dup length 1 sub get 1 get store
+	/EditEndLn EditMap length 1 sub store
+	/EditCurPos EditEndPos store
+	/EditCurLn EditEndLn store
+	ShowCursor
+	EditInsertString 
+	/EditOneLine? EditOneLine? /EditOneLine? false store EditNewLine store
+	grestore
+} mdef
+
+(string --
+Append a string to the end of the text.)
+
+/Write {	% string --
+	gsave SetCanvas SetFont TextClip HideCursor
+	/EditEndPos EditMap dup length 1 sub get 1 get store
+	/EditEndLn EditMap length 1 sub store
+	/EditCurPos EditEndPos store
+	/EditCurLn EditEndLn store
+	ShowCursor
+	{
+		dup length 0 eq {pop exit} if
+		<0A> search {
+			dup length 0 gt {EditInsertString} {pop} ifelse
+			pop 
+			/EditOneLine? EditOneLine? /EditOneLine? false store 
+			EditNewLine store
+		} {
+			EditInsertString exit
+		} ifelse
+	} loop
+	grestore
+} mdef
+
+%######################################################################
+% Get info
+
+(--
+Show info on the text.)
+
+/Info {	% --
+	NIL /Init /EditTextInfo Send
+} mdef
+
+%######################################################################
+% Generate a drawing.
+
+%
+% Make a drawing of the scrollbar.
+%
+
+/ScrollDrawing {	% -- objects...
+	gsave SetCanvas
+	Width ScrollSize sub 0 ScrollSize Height NewRect
+	dup /StrokeColor ScrollStroke put
+	Active? {
+		dup /FillColor ScrollColor put
+	} {
+		dup /FillColor ScrollFill put
+	} ifelse
+	Width ScrollSize sub 0 ScrollSize dup NewRect
+	dup /StrokeColor ScrollStroke put
+	dup /FillColor ScrollFill put
+	Width ScrollSize sub Height ScrollSize sub ScrollSize dup NewRect
+	dup /StrokeColor ScrollStroke put
+	dup /FillColor ScrollFill put
+	Height ScrollSize 2 mul gt {
+		% up&down arrows
+		Width ScrollSize sub Height ScrollSize sub ScrollSize dup 
+		NewPoly dup /Points [
+			newpath UpArrowPath
+			[{Height ScrollSize sub sub 2 array astore}
+					dup nullproc nullproc]
+			pathforallvec   
+		] put                   
+		dup /StrokeColor ScrollStroke put
+		dup /FillColor ScrollFill put
+		Width ScrollSize sub 0 ScrollSize dup NewPoly dup /Points [
+			newpath DownArrowPath
+			[{2 array astore} dup nullproc nullproc]
+			pathforallvec
+		] put   
+		dup /StrokeColor ScrollStroke put
+		dup /FillColor ScrollFill put
+	} if            
+		
+	Active? {
+		newpath ThumbPath PathBBox Points2Rect 
+		4 -1 roll Width add 4 1 roll
+		exch 1 add exch NewRect
+		dup /StrokeColor ScrollStroke put
+		dup /FillColor ScrollFill put
+	} if    
+	grestore
+} cdef
+
+dictend DefineClass
+

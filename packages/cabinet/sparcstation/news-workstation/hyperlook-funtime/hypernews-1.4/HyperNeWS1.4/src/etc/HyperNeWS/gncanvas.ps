@@ -1,0 +1,343 @@
+
+% "@(#)canvas.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% FILE:	canvas.ps by Arthur van Hoff, (c)1989 Turing Institute
+% Define canvases.
+%
+%	Each canvas has the following eventhandlers associated with it...
+%		CanvasMenu	% Menu shown when right button clicked
+%		OnUpdate	% Update procedure
+%		OnAscii		% Ascii	procedure
+%		OnLeft		% left mouse button
+%		OnMiddle	% middle mouse button
+%		OnRight		% right mouse button
+%
+%		CanvasEventMgr	% EventMgr
+%		CanvasEvent	% last event
+%
+%	Destroy (unmap canvas and kill eventmanager)
+%
+
+%
+%	This is the dict which contains all canvases
+%
+
+/CanvasDict	1000 dict def
+/LastEvent	null def
+/InputBlocked?	false def
+
+%
+%	setup repeating key events
+%
+
+/CanvasInfo	{	% canvas -- info
+	CanvasDict exch get
+} def
+
+/CVget	{	% info attr -- val
+	2 copy known {get} {pop pop null} ifelse
+} def
+
+/CleanUpCanvasDict {
+	CanvasDict {
+		% canvas canvasinfo
+		/CanvasEventMgr CVget dup null ne {
+			/State get 20 string Cvs 
+			dup (dead) eq exch (zombie) eq or {
+				DestroyCanvas 
+				CleanUpCanvasDict exit
+			} if
+		} {pop} ifelse
+		pop pause
+	} forall
+} def
+
+/MetaKeyEvent? { % event -- bool
+	/KeyState get false MetaKeys {
+		2 index Member {pop true exit} if
+	} forall exch pop
+} def
+
+/DistributeMenuEvent { % event Canvas --
+	{
+		dup null eq {pop pop exit} if
+		dup ValidCanvas? {
+			dup CanvasInfo /CanvasMenu CVget dup null ne {
+				2 index exch
+				/MenuKeyEvent exch send {pop pop exit} if
+			} {pop} ifelse
+		} if
+		/Parent get
+	} loop
+} def
+
+/ExecFlag	0 def
+
+/ExecCanvasProc { % name --
+	LastCanvasInfo exch CVget dup null ne {
+		LastCanvasInfo /CanvasEvent LastEvent put
+		LastCanvas setcanvas cvx exec
+		%LastEvent LastCanvasInfo {
+			%/LastCanvasInfo exch store
+			%LastCanvasInfo /CanvasEvent 3 -1 roll put
+			%LastCanvas setcanvas cvx exec
+		%} fork pop pop pop pop
+	} {pop} ifelse
+} def
+
+/ExecDamageProc { % name --
+	LastCanvasInfo /OnUpdate CVget null ne {
+		LastEvent LastCanvasInfo {
+			currentprocess /ProcessName (ExecDamageProc) put
+			/LastCanvasInfo exch store
+			LastCanvasInfo /CanvasEvent 3 -1 roll put
+			LastCanvas setcanvas 
+			gsave damagepath ClipCanvas grestore
+			LastCanvas LastCanvasInfo /OnUpdate get cvx exec 
+			setcanvas
+			% perhaps we should save the clipcanvaspath
+			% (see above) and restore it here.
+			gsave newpath clipcanvas grestore
+		} fork pop pop pop
+	} {pop} ifelse
+} def
+
+/CanvasEventDict 
+dictbegin
+	/Damaged	{
+		ExecDamageProc
+	} def
+	PointButton	{
+		LastEvent /Action get DownTransition eq 
+			{/OnLeft} {/OnLeftUp} ifelse
+		ExecCanvasProc
+	} def
+	AdjustButton	{
+		LastEvent /Action get DownTransition eq 
+			{/OnMiddle} {/OnMiddleUp} ifelse
+		ExecCanvasProc
+	} def
+	MenuButton	{
+		LastEvent /Action get DownTransition eq {
+			LastCanvasInfo /CanvasMenu CVget dup null ne 
+			LastCanvasInfo /OnRight CVget null eq and {
+				{
+					currentprocess /ProcessName (MenuButton) put
+					/Show exch send
+				} fork pop pop
+			} {pop /OnRight ExecCanvasProc} ifelse
+		} {/OnRightUp ExecCanvasProc} ifelse
+	} def
+	/MouseDragged 	{
+		/OnDrag	ExecCanvasProc
+	} def
+	/TransferSelection {
+		% pass this event on to the framebuffer otherwise
+		% NDE windows cannot be moved over GN windows.
+		LastEvent /Canvas framebuffer put
+		LastEvent redistributeevent
+	} def
+	/EnterEvent {
+		/OnEnter ExecCanvasProc
+	} def
+	/ExitEvent 	{
+		/OnExit	ExecCanvasProc
+	} def
+	/MenuKey {
+		LastEvent LastCanvas DistributeMenuEvent
+	} def
+dictend def
+
+/HandleCanvasEvent { % Event --
+	LastCanvasInfo exch /CanvasEvent exch put
+	LastEvent /Name get 
+	CanvasEventDict 1 index known {
+		CanvasEventDict exch get exec
+	} {
+		LastEvent /ClientData 2 index put
+		type /integertype eq {
+			LastEvent MetaKeyEvent? {
+				LastEvent LastCanvas DistributeMenuEvent
+			} {
+				% keep the character in the ClientData field
+				/OnAscii ExecCanvasProc
+			} ifelse
+		} {
+			LastEvent LastCanvas DistributeMenuEvent
+		} ifelse
+	} ifelse
+} def
+
+/ExpressInterest {	%	Canvas Name Action cond --
+	{
+		createevent begin
+			/Action exch def
+			/Name exch def
+			dup 
+			/Canvas exch def
+			/Exclusivity exch null eq def
+			currentdict
+		end expressinterest
+	} {pop pop pop} ifelse
+} def
+
+/MainCanvasEventMgr { % Canvas --
+	10 dict begin
+	/LastCanvas exch def clear
+	/LastCanvasInfo LastCanvas CanvasInfo def
+
+	LastCanvas 
+
+	% Setup interests
+	% canvas
+
+	createevent dup begin
+		/Canvas LastCanvas def
+		/Name [/TransferSelection /EnterEvent /ExitEvent] def
+	end expressinterest
+	dup /Damaged null 
+		LastCanvasInfo /OnUpdate CVget null ne ExpressInterest
+	dup /MouseDragged null 
+		LastCanvasInfo /OnDrag CVget null ne ExpressInterest
+	dup PointButton DownTransition 
+		LastCanvasInfo /OnLeft CVget null ne ExpressInterest
+	dup AdjustButton DownTransition 
+		LastCanvasInfo /OnMiddle CVget null ne ExpressInterest
+	dup MenuButton DownTransition 
+		LastCanvasInfo /OnRight CVget null ne 
+		LastCanvasInfo /CanvasMenu CVget null ne or ExpressInterest
+	dup PointButton UpTransition 
+		LastCanvasInfo /OnLeftUp CVget null ne ExpressInterest
+	dup AdjustButton UpTransition 
+		LastCanvasInfo /OnMiddleUp CVget null ne ExpressInterest
+	dup MenuButton UpTransition 
+		LastCanvasInfo /OnRightUp CVget null ne ExpressInterest
+	
+	% always listen for menu/function keys
+	dup addkbdinterests pop
+	dup addfunctionnamesinterest pop
+
+	pop 
+
+	unblockinputqueue
+	/InputBlocked? false store
+
+	% Main Event loop
+	{
+		% This is where the event arrrives
+		grestoreall clear awaitevent 
+		/LastEvent 1 index store 
+		HandleCanvasEvent
+	} loop
+	end
+} def
+
+/StartCanvasEventMgr { % Canvas --
+	dup CanvasInfo /CanvasEventMgr CVget null eq { 
+		{InputBlocked? not {exit} if pause} loop
+		/InputBlocked? true store
+		0.02 blockinputqueue
+		{
+			newprocessgroup
+			dup CanvasInfo /CanvasName CVget dup null eq {
+				pop (CanvasEventMgr)
+			} if
+			currentprocess /ProcessName 3 -1 roll put
+			MainCanvasEventMgr
+		} fork exch 
+		CanvasInfo begin /CanvasEventMgr exch def end
+	} {pop} ifelse
+} def
+
+/StopCanvasEventMgr {	% Canvas --
+	CanvasInfo dup /CanvasEventMgr CVget null ne {
+		{InputBlocked? not {exit} if pause} loop
+		dup /CanvasEventMgr CVget killprocessgroup
+	} if
+	/CanvasEventMgr null put
+} def
+
+/RestartCanvasEventMgr { % Canvas --
+	dup StopCanvasEventMgr 
+	dup /Mapped get {StartCanvasEventMgr} {pop} ifelse
+} def
+
+/DestroyCanvas { % Canvas --
+	{
+		newprocessgroup
+		currentprocess /ProcessName (DestroyCanvas) put
+		dup /KbdCompat undef
+		dup /Mapped false put
+		dup ValidCanvas? {
+			dup CanvasInfo /CanvasMenu CVget dup null ne {
+				{
+					currentprocess /ProcessName (destroy) put
+					/destroy exch send
+				} fork pop pop
+				dup CanvasInfo /CanvasMenu null put
+			} {pop} ifelse
+			dup StopCanvasEventMgr
+			dup CanvasDict exch undef
+		} if
+		/TopChild get {
+			dup null eq {pop exit} if
+			dup DestroyCanvas
+			/CanvasBelow get
+		} loop
+	} fork waitprocess pop pop
+} def
+
+/ValidCanvas? { % Canvas -- bool
+	CanvasDict exch known
+} def
+
+/MapCanvas {	% Canvas --
+	dup ValidCanvas? {
+		dup StartCanvasEventMgr
+	} if
+	/Mapped true put
+	{InputBlocked? not {exit} if pause} loop
+} def
+
+/UnMapCanvas {	% Canvas --
+	/Mapped false put pause
+} def
+
+/NewCanvas {	% parent -- canvas
+	CanvasDict maxlength CanvasDict length sub 100 lt {
+		console (NeWS: WARNING LESS THAN 100 CANVASES AVAILABLE) []
+		fprintf
+	} if
+	newcanvas 20 dict begin
+		/Canvas			1 index def
+		/GrabAllInput		false def
+		currentdict
+	end 
+	CanvasDict begin 1 index exch def end
+	dup /Transparent false put
+	dup /Retained false put
+	/basic 1 index SetCursor
+	pause
+} def
+
+/ReshapeCanvas systemdict /reshapecanvas get def
+
+/MoveCanvas systemdict /movecanvas get def
+
+/CanvasToTop systemdict /canvastotop get def
+
+/CanvasToBottom systemdict /canvastobottom get def
+
+ColorDisplay? {
+	/SetColor {aload pop pop setrgbcolor} def
+} {
+	/SetColor {3 get setgray} def
+} ifelse
+
+/SaveBehindCanvas {	% canvas --
+	/SaveBehind true put
+} def
+
+/UpdateBox {	% -- bbox
+	gsave clipcanvaspath PathBBox grestore
+} def

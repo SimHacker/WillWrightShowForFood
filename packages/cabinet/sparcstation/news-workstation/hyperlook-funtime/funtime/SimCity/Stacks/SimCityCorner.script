@@ -1,0 +1,12 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityCorner.script: a window corner: drag it to resize the window
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityCorner.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/OnMouse {
+    NIL /ToFront MyStack Send
+    MyStack /Resizable? get { NIL /OnSizeObj MyStack Send } {
+        NIL /MoveStackCanvas MyStack Send
+    } ifelse
+} def

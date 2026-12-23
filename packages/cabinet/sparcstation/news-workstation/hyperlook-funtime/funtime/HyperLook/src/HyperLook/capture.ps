@@ -1,0 +1,252 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/capture.ps: capturing what a canvas draws as PostScript, for Copy Stack as Drawing and printing
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/capture.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /STR 128 string def
+/CAPMON createmonitor def
+/CaptureDict dictbegin
+    /$FILE null def
+    /$PROC null def
+    /$BEGINBUF {
+        /$PROC {
+            (%socketl2312) (r) file acceptconnection [ exch {
+                dup 65500 string readstring { exch } { dup length string copy exch pop exit } ifelse
+            } loop
+            ]
+        } fork store
+        pause pause { /$FILE (%socketc2312) (w) file store } stopped { pop pop killprocess } if
+    } def
+    /$CODE { $FILE exch writestring } def
+    /$FONTS nullarray def
+    /$NUM { dup dup cvi eq { cvi } if $FILE exch writeobject ( ) $CODE } def
+    /$NUM2 { 1 index $NUM dup $NUM } def
+    /$NUM3 { 2 index $NUM 1 index $NUM dup $NUM } def
+    /$NUM5 { 4 index $NUM 3 index $NUM $NUM3 } def
+    /$NUM6 { 5 index $NUM $NUM5 } def
+    /$COL3 {
+        3 -1 roll 100 mul round 100 div $NUM exch 100 mul round 100 div $NUM 100 mul round 100 div
+            $NUM
+    } def
+    /$STR { litstring $CODE } def
+    /$BOOL { { (true ) } { (false ) } ifelse $CODE } def
+    /$MX { ([) $CODE //$NUM forall (]) $CODE } def
+    version cvi 3 lt { /$FMX nullproc def } {
+        /$FMX { aload pop 4 { 6 -1 roll 1000 mul } repeat 6 -2 roll matrix astore } def
+    } ifelse
+    /$FNT {
+        $FONTS 1 index arraycontains? not {
+            $FONTS [ 3 -1 roll ] append /$FONTS exch store
+        } { pop } ifelse
+    } def
+    /$FONT {
+        (/) $CODE dup /FontName get dup $FNT //STR cvs $CODE ( findfont ) $CODE dup /Encoding get //EncodingDirectory /ISOLatin1Encoding get eq {
+            (EF ) $CODE
+        } if
+        /FontMatrix get $FMX dup 0 get 1 index 3 get eq 1 index 1 get 0 eq and 1 index 2 get 0 eq and 1 index 4 get 0 eq and 1 index 5 get 0 eq and {
+            0 get $NUM (scalefont ) $CODE
+        } { $MX (makefont ) $CODE } ifelse
+    } def
+    V2? {
+        /$EXEC {
+            currentprocess /BindOverride false put
+            /load HyperLook send
+            exec
+            currentprocess /BindOverride true put
+        } def
+    } { /$EXEC { /load HyperLook send exec } def } ifelse
+    /$OP { dup //STR cvs $CODE ( ) $CODE $EXEC } def
+    /$OPNL { dup //STR cvs $CODE (
+) $CODE $EXEC } def
+    /$ARRAY { ([) $CODE //$NUM forall (]) $CODE } def
+    /$RENDER { currentrasteropcode 12 eq { $CODE } { pop } ifelse } def
+    /$EPS {
+        { dup type /stringtype eq { $CODE } { { $CODE ( ) $CODE } forall } ifelse } forall
+        (
+)
+        $CODE
+    } def
+    /eofill { (eofill
+) $RENDER /newpath $EXEC } def
+    /fill { (fill
+) $RENDER /newpath $EXEC } def
+    /stroke { (stroke
+) $RENDER /newpath $EXEC } def
+    /show { dup $STR (show
+) $RENDER stringwidth pop 0 /rmoveto $EXEC } def
+    /erasepage { (erasepage
+) $RENDER } def
+    /image { pop pop pop pop pop } def
+    /imagemask { pop pop pop pop pop pop } def
+    /imagemaskcanvas { pop pop } def
+    /$CVCODE { (%) anchorsearch { pop pop } { $CODE (
+) $CODE } ifelse } def
+    /imagecanvas {
+        currentprocess /BindOverride false put
+        gsave
+        dup setcanvas
+        newpath
+        clippath
+        pathbbox 4 2 roll xysub grestore
+        2 index ImageDims 4 -1 roll 3 -1 roll div 3 1 roll div exch (% % scale ) sprintf $CODE gsave
+        setcanvas
+        (ras2ps) ExtendFileName (% -x0 -y0 -n 2> /dev/null) sprintf pipe dup writecanvas dup flushfile closefile {
+            dup //STR readline exch (%) anchorsearch { pop pop } { $CODE (
+) $CODE } ifelse
+            not { exit } if
+        } loop
+        pop grestore
+        currentprocess /BindOverride true put
+    } def
+    /copyarea { pop pop } def
+    /widthshow {
+        { dup cvis show 4 copy eq { rmoveto } { pop pop } ifelse pop } forall
+        pop pop pop
+    } def
+    /ashow { { cvis show 2 copy rmoveto } forall pop pop } def
+    /awidthshow {
+        { dup cvis show 3 index eq { 4 index 4 index rmoveto } if 2 copy rmoveto } forall
+        pop pop pop pop pop
+    } def
+    /&kshc 1 string def
+    /&kshp { 0 exec } def
+    /kshow {
+        exch //&kshp exch 0 exch put
+        -1 exch {
+            //&kshc 0 2 index put
+            1 index 0 ge //&kshp { pop pop } ifelse
+            //&kshc show
+            //&kshc 0 get
+        } forall
+        pop
+    } def
+    currentdict /&kshc undef
+    currentdict /&kshp undef
+    /gsave { /gsave $OPNL } def
+    /grestore { /grestore $OPNL } def
+    /grestoreall { grestoreall $OPNL } def
+    /initclip { /initclip $EXEC } def
+    /clip { /clip $OPNL } def
+    /eoclip { /eoclip $OPNL } def
+    /flattenpath { /flattenpath $OP } def
+    /reversepath { /reversepath $OP } def
+    /strokepath { /strokepath $OP } def
+    /clippath { /clippath $OP } def
+    /newpath { /newpath $OPNL } def
+    /closepath { /closepath $OP } def
+    /charpath { 1 index $STR dup $BOOL /charpath $OP } def
+    /rmoveto { 2 copy 0 ne exch 0 ne or { $NUM2 /rmoveto $OPNL } { pop pop } ifelse } def
+    /moveto { $NUM2 /moveto $OPNL } def
+    /rlineto { 2 copy 0 ne exch 0 ne or { $NUM2 /rlineto $OPNL } { pop pop } ifelse } def
+    /lineto {
+        currentpoint 2 index ne exch 3 index ne or { $NUM2 /lineto $OPNL } { pop pop } ifelse
+    } def
+    /arc { 2 index 0 ne { $NUM5 /arc $OPNL } { pop pop pop pop pop } ifelse } def
+    /arcn { 2 index 0 ne { $NUM5 /arcn $OPNL } { pop pop pop pop pop } ifelse } def
+    /arcto {
+        dup 0 ne { $NUM5 /arcto $OPNL (pop pop pop pop ) $CODE } {
+            pop 3 index 3 index lineto
+            lineto
+            2 copy
+        } ifelse
+    } def
+    /curveto { $NUM6 /curveto $OPNL } def
+    /rcurveto { $NUM6 /rcurveto $OPNL } def
+    /translate {
+        dup isarray? { /translate $EXEC } {
+            2 copy 0 ne exch 0 ne or { $NUM2 /translate $OPNL } { pop pop } ifelse
+        } ifelse
+    } def
+    /scale {
+        dup isarray? { /scale $EXEC } {
+            2 copy 1 ne exch 1 ne or { $NUM2 /scale $OPNL } { pop pop } ifelse
+        } ifelse
+    } def
+    /rotate {
+        dup isarray? { /rotate $EXEC } { dup 0 ne { dup $NUM /rotate $OPNL } { pop } ifelse } ifelse
+    } def
+    /concat {
+        dup aload pop pop pop 1 eq exch 0 eq and exch 0 eq and exch 1 eq and {
+            dup 4 get exch 5 get translate
+        } { dup $MX /concat $OPNL } ifelse
+    } def
+    /initmatrix { /initmatrix $EXEC (MX setmatrix
+) $CODE } def
+    /currentmatrix { (matrix currentmatrix
+) $CODE /currentmatrix $EXEC } def
+    /setmatrix { /setmatrix $OPNL } def
+    /initgraphics { /initgrahics $EXEC (MX setmatrix 0 setgray 1 setlinewidth ) $CODE } def
+    /sethsbcolor { $NUM3 /sethsbcolor $OP } def
+    /setrgbcolor {
+        3 copy eq exch 2 index eq and { pop pop setgray } { $COL3 (SC ) $CODE } ifelse
+    } def
+    /setcolor { /setcolor $EXEC currentrgbcolor $COL3 (SC ) $CODE } def
+    /setgray { dup $NUM /setgray $OP } def
+    /setlinewidth { dup $NUM /setlinewidth $OP } def
+    /setlinecap { dup $NUM /setlinecap $OP } def
+    /setlinejoin { dup $NUM /setlinejoin $OP } def
+    /setflat { dup $NUM /setflat $OP } def
+    /setdash { 1 index $ARRAY dup $NUM /setdash $OP } def
+    /setmiterlimit { dup $NUM /setmiterlimit $OP } def
+    /setfont { dup $FONT /setfont $OPNL } def
+    /setscreen { pop pop pop } def
+    /settransfer { pop } def
+    /Send {
+        currentprocess /BindOverride false put
+        HyperLook /Send get exec
+        currentprocess /BindOverride true put
+    } def
+    /InitMatrix {
+        (MX setmatrix ) $CODE currentprocess /BindOverride false put
+        Matrix SetMatrix 0 -1 /translate $EXEC currentprocess /BindOverride true put
+    } def
+dictend
+def
+/TM null def
+(code -- codestring fontsarray
+Capture the graphics rendered by the code as a 
+PostScript program, and a list of fonts used.)
+/Capture {
+    //CAPMON {
+        {
+            currentdict //CaptureDict begin
+                begin
+                    $BEGINBUF /$FONTS //nullarray store
+                    (10 dict begin /MX matrix currentmatrix def
+)
+                    $CODE currentprocess /ErrorDetailLevel 2 put
+                    currentprocess /BindOverride true put
+                    currentprocess /Capturing? true put
+                    {
+                        exec
+                        (MX setmatrix end
+)
+                        $CODE $FILE dup flushfile closefile [ $PROC waitprocess $FONTS ]
+                    } stopped { [ //nullstring //nullarray ] } if
+                    /$FONTS //nullarray store
+                    /$PROC null store
+                    $FILE status { $FILE closefile } if
+                    /$FILE null store
+        } fork waitprocess exch pop aload pop
+    } monitor
+} doc def
+currentdict /STR undef
+currentdict /CAPMON undef
+currentdict /CaptureDict undef

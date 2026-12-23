@@ -1,0 +1,146 @@
+
+% "@(#)card.ps 3.4 7/10/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	card.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Defines the class Card, son of BackGround and childless.
+%
+%	The property to objects is inherted from the class BackGround.
+%
+
+/Card /BackGround
+dictbegin
+	/Objects	NIL	def	% same as for Background
+dictend
+dictbegin
+
+%######################################################################
+%	Attempt to paste an object onto this card.
+%	One can either paste a complete object to the card or just
+%	a drawing. In that case a default button is created to hold
+%	the drawing.
+
+(--
+Paste the clipboard contents onto this
+card if it is a card object.)
+
+/PasteObj {	% --
+	[[/Drawing /HNObject]] /Get /Clipboard Send
+} mdef
+
+/ClipboardHNObjectData { % HNObject --
+	dup /ObjectType get /Card eq {
+		NIL /PasteObj ObjectParent Send
+	} {
+		% paste an object
+		Self exch AttachObject
+
+		% make sure it is in the visible area
+		/OnStackSize 1 index QuickSend
+
+		% put it in the picture
+		Objects [2 index] append /Objects exch store
+		/Update 1 index QuickSend
+		NIL /OnOpen 2 index Send
+		[exch] /SelectObject MyStack Send
+		MyStack /Updated? true put
+	} ifelse
+} def
+
+/ClipboardDrawingData { % drawing --
+	% paste a drawing (create a button)
+	/Button New begin
+	/DrawingData exch CopyDrawing def
+	/ButtonType /Drawing def
+	currentdict end dup NewObject
+	[null] /SelectObject MyStack Send
+	/BestSize 1 index QuickSend
+	[exch] /SelectObject MyStack Send
+} def
+
+/ClipboardWrongType { % --
+	% pass the message on
+	NIL /PasteObj ObjectParent Send
+} def
+
+%######################################################################
+%	Create a copy of this card (without background) and put
+%	it on the clipboard. Most of the work is done by DetachCard
+%	from util.ps.
+
+(--
+Copy this card to the clipboard.)
+
+/CopyCard {	% --
+	[Self DetachCard] /PutHNObject /Clipboard Send
+} mdef
+
+%######################################################################
+%	Create a new background for this card.
+
+(--
+Create a new background for this card.)
+
+/NewBack {	% --
+	% destroy the old one
+	ObjectParent /Showing? false put
+	[null] /SelectObject MyStack Send
+	/destroy ObjectParent QuickSend
+
+	% create a new one
+	/ObjectParent /BackGround New store
+
+	% set it up right
+	ObjectParent /ObjectParent MyStack put
+	ObjectParent /MyStack MyStack put
+	[ObjectParent] /NewObjName MyStack Send
+
+	% make it the current background
+	MyStack /CurrentBack ObjectParent put
+	ObjectParent /Showing? true put
+
+	% update
+	/Draw MyStack QuickSend
+	MyStack /Updated? true put
+} mdef
+
+%######################################################################
+%	Destroy this card, its background and the objects on it.
+
+/destroy {	% --
+	MyStack /Updated? true put
+	Objects {
+		dup MyStack /ObjectDict get 
+		1 index /ObjectName get undef
+		Destroy
+	} forall
+	MyStack /ObjectDict get ObjectName undef
+	ObjectParent BackCountCards 0 eq {ObjectParent Destroy} if
+} cdef
+
+%######################################################################
+%	Get Info on this card.
+
+(--
+Show information about this card.)
+
+/CardInfo {	% --
+	NIL /Init /CardInfo Send
+} mdef
+
+%######################################################################
+%	Pass the background info on the actual background.
+%	This is neccesary since this class has inherited the
+%	same method from the class BackGround.
+
+(--
+Passed on to its parent (a background).)
+
+/BackInfo {
+	NIL /BackInfo ParentSend
+} mdef
+
+dictend DefineClass

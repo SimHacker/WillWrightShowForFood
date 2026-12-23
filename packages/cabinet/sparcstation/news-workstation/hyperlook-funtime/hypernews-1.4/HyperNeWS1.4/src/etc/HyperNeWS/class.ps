@@ -1,0 +1,397 @@
+
+% "@(#)class.ps 3.5 10/4/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	class.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	An extended and (hopefully) improved classing mechanism for 
+%	HyperNeWS.
+%
+% bugs:
+%	There is no SuperSend primitive. The SuperDo primitive is
+%	a hacked version of it, beware!
+%
+
+%######################################################################
+% Every class instance has the following default class variables:
+%	ClassName	-- name of the class (name)
+%	SuperClassName	-- name of it's super class (name)
+%	Instance	-- The default instance of the class (dict)
+%	Methods		-- The class methods and class variables (dict)
+%	Class		-- a reference to the class itself (dict)
+%	Documentation	-- documentation for methods.
+
+%######################################################################
+% Every object instance has the following default instance variables:
+%	ObjectType	-- class of the object (name)
+%	ObjectName	-- symbolic name of the object (name)
+%	ObjectClass	-- reference to the class of the object (dict)
+%	Self		-- reference to itself (dict)
+%	ObjectParent	-- reference to it's parent (dict/file)
+
+%######################################################################
+% 	Variables
+
+% Holds all the class instances
+/ClassDict      100 dict        def
+
+% The OperandStack variable defines the context of an object.
+% OperandStack = [.... target args meth receiver sender dictstack]
+/OperandStack [null nullarray /unkown null null nullarray] def
+
+% A reference to an instance itself
+/Self         null def
+
+% The remaining context variables
+/Sender 	{OperandStack dup length 2 sub get} cdef
+/Receiver 	{OperandStack dup length 3 sub get} cdef
+/SendMeth 	{OperandStack dup length 4 sub get} cdef
+/SendArgs 	{OperandStack dup length 5 sub get} cdef
+/Target 	{OperandStack dup length 6 sub get} cdef
+
+%######################################################################
+% 	Define a root object
+
+ClassDict begin
+10 dict begin
+	/SuperClassName		null		def
+	/ClassName		/RootObject 	def
+	/Class			currentdict	def
+	/Methods		300 dict	def
+	/Instance		300 dict	def
+	/Documentation		40 dict begin
+		/new		(--\nCreate an object.) def
+		/destroy	(--\nDestroy the object.) def
+		/ObjectClass	(The class dictionary of the object's class.) def
+		/ObjectName	(The name of the object.) def
+		/ObjectParent	(The parent of the object.) def
+		/ObjectType	(The type of the object (class name).) def
+		/Self		(The object itself.) def
+	currentdict end def
+	Instance begin
+		/ObjectType	/RootObject	def
+		/ObjectName	null		def
+		/ObjectClass	Class		def
+		/Self		null		def
+		/ObjectParent	null		def
+	end
+	Methods begin
+		/new		nullproc	def
+		/destroy	nullproc	def
+	end
+currentdict end 
+/RootObject exch def
+end
+
+%######################################################################
+% 	Defining classes
+
+/DefineClass {	% ClassName SuperClass InstanceVars Methods --
+	4 2 roll 10 dict begin
+	/SuperClassName exch def
+	/ClassName 	exch def
+	/Class		currentdict def
+
+	% derive methods from the superclass
+	ClassDict SuperClassName get /Methods get
+	dup maxlength dict begin 
+		{def} forall 
+		{def} forall 
+	currentdict end
+	/Methods exch def
+
+	% add new documentation (if any)
+	Methods /Documentation known {
+		/Documentation Methods /Documentation get def
+		Methods /Documentation undef
+	} {
+		/Documentation 100 dict def
+	} ifelse
+
+	% derive an instance from the superclass
+	ClassDict SuperClassName get /Instance get
+	dup maxlength dict begin 
+		{def} forall 
+		{def} forall
+		/ObjectType 	ClassName def
+		/ObjectClass	Methods def
+	currentdict end
+	/Instance exch def
+
+	% add new documentation (if any) to existing Documentation dict
+	Instance /Documentation known {
+		Documentation begin
+			Instance /Documentation get {def} forall
+		end
+		Instance /Documentation undef
+	} if
+
+	ClassDict ClassName Class put end
+} def
+
+
+%######################################################################
+% 	Documentation and Information.
+%	Each class has a dictionary with documentation associated to
+%	it. Each documented method is defined in this dictionary, its
+%	value is a string. The first line (upto the firt newline
+%	character is used to document the arguments of the method.
+
+%
+% define methods with documentation
+%
+
+/mdef {		% documentation-string name value
+	currentdict /Documentation known not {/Documentation 100 dict def} if
+	Documentation 2 index 5 -1 roll put cdef
+} cdef
+
+%
+% define instances with documentation
+%
+
+/idef {		% documentation-string name value
+	currentdict /Documentation known not {/Documentation 100 dict def} if
+	Documentation 2 index 5 -1 roll put cdef
+} cdef
+
+%
+% Find the class in which a method originates.
+%
+
+/SourceClass {	% classname method -- classname
+	ClassDict 3 -1 roll get begin
+		ClassName /RootObject eq {pop /RootObject} {
+			ClassDict SuperClassName get 
+			/Methods get 1 index known {
+				ClassDict SuperClassName get 
+				/Methods get 1 index get
+				Methods 2 index get eq {
+					SuperClassName exch SourceClass
+				} {pop ClassName} ifelse
+			} {pop ClassName} ifelse
+		} ifelse
+	end
+} cdef
+
+%
+% Check if a method is documented
+%
+
+/IsDocumented? {	% classname method -- boolean
+	ClassDict 3 -1 roll get begin
+		Instance 1 index known {pop false } {
+			Documentation 1 index known {pop true} {
+				SuperClassName null ne {
+					SuperClassName exch IsDocumented?
+				} {pop false} ifelse
+			} ifelse
+		} ifelse
+	end
+} cdef
+
+%
+% Get method documentation
+%
+
+/GetDocumentation {	% classname method -- args? text?
+	ClassDict 3 -1 roll get begin
+		Documentation 1 index known {
+			Documentation exch get Str2Text
+			dup length 0 gt {
+				dup 0 get dup (--) search {
+					pop pop pop exch 1 1000 GetInterval
+				} {pop pop (--) exch} ifelse
+			} {(--) exch} ifelse
+		} {
+			SuperClassName null ne {
+				SuperClassName exch GetDocumentation
+			} {(? -- ?) [(**Not documented**)]} ifelse
+		} ifelse
+	end
+} cdef
+
+%
+% Get instance documentation
+%
+
+/GetInstDoc {	% classname instancevar -- text?
+	ClassDict 3 -1 roll get begin
+		Documentation 1 index known {
+			Documentation exch get Str2Text
+		} {
+			SuperClassName null ne {
+				SuperClassName exch GetInstDoc
+			} {[(**Not documented**)]} ifelse
+		} ifelse
+	end
+} cdef
+
+%######################################################################
+%	Creating and destroying objects
+
+/New {	% ClassName -- instance
+	ClassDict exch get begin
+	Instance dup maxlength dict begin 
+		{CopyObject def} forall 
+		/Self currentdict def
+	currentdict end end
+	/new 1 index QuickSend
+} cdef
+
+/DerefObject { % object --
+	dup /Self null put /ObjectParent null put
+} cdef
+
+/Destroy {	% object --
+	/destroy 1 index QuickSend
+	DerefObject
+} cdef
+
+%######################################################################
+%	Handling context changes
+
+/BeginContext {	% target arguments message object --
+	% remember the sender
+	Self
+
+	% get current dictionaries
+	currentprocess /DictionaryStack get 
+	1 countdictstack 1 sub 0 max getinterval
+
+	% pop those dictionaries
+	[
+	countdictstack 1 sub {end} repeat
+	] pop
+
+	% create context dictonary
+	%%GoodNeWS begin
+	HyperNeWS begin
+	5 dict begin
+
+	% clear operand stack and create a new context
+	currentprocess /OperandStack get
+	/OperandStack exch def clear
+
+	% set the new dictionary context
+	Receiver dup /ObjectClass get begin begin
+} cdef
+
+/EndContext {	% 
+	% restore the operand stack
+	clear OperandStack aload pop
+
+	% restore dictionaries
+	countdictstack 1 sub {end} repeat 
+	{begin} forall
+
+	% pop the rest of the old context
+	pop pop pop pop pop
+} cdef
+
+/FindContext {	% args message target -- target args message receiver flag
+	dup type /dicttype ne {
+		dup type /filetype ne {LookupObject} if
+	} if
+	dup 4 1 roll {
+		dup type /dicttype ne {false exit} if
+		2 copy /ObjectClass get exch known
+		1 index 3 index known or {true exit} if
+		/ObjectParent get
+	} loop
+} def
+
+%######################################################################
+%	Sending messages
+
+%
+% Send a message to an object. If the object has no way of handling the
+% message it is passed on the the parent of the object. etc.
+%
+
+/Send {		% arguments message object --
+	FindContext {
+		BeginContext 
+		Log? {LogContext} if
+		{
+			SendArgs aload pop
+			SendMeth cvx exec 
+		} Stopped pop
+		EndContext 
+	} {
+		% target args meth receiver
+		5 dict begin
+		Self nullarray 6 array astore /OperandStack exch def
+		Log? {LogContext} if
+		Receiver dup Status {clientmessage} {pop} ifelse
+		end
+	} ifelse
+} def
+
+%
+% Send a message to a list of objects.
+%
+
+/SendAll {	% args message objectlist --
+	{3 copy Send pop} forall pop pop
+} def
+
+%
+% Send a message with no arguments to a known object. If the object
+% can't handle the message an error will occur. This routine should
+% be used carefully.
+%
+
+/QuickSend {	% message object --
+	dup NIL 4 2 roll 
+	BeginContext
+	Log? {LogContext} if
+	{SendMeth cvx exec} stopped pop
+	EndContext
+} def
+
+%
+% Send a message to the parent of the current object.
+%
+
+/ParentSend {	% arguments message object --
+	ObjectParent Send
+} cdef
+
+%
+% Send a message to the client of the current object.
+%
+
+/ClientSend {	% args message --
+	Self 3 1 roll MyStack /ObjectParent get
+	% target args meth receiver
+	5 dict begin
+	Self nullarray 6 array astore /OperandStack exch def
+	Log? {LogContext} if
+	Receiver dup Status {clientmessage} {pop} ifelse
+	end
+} cdef
+
+%
+% Execute the indicated class-method. This is usefull when
+% the method has also been defined in the instance of the object.
+%
+
+/SuperDo {	% message
+	ObjectClass 1 index known {
+		ObjectClass exch get exec
+	} {pop} ifelse
+} cdef
+
+
+%
+% DestroyClasses removes all references to previously defined classes.
+% This needs to be done since they contain cyclic references.
+%
+
+/DestroyClasses {
+	ClassDict {/Class null put} forall
+	/ClassDict null store
+} def

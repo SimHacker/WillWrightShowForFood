@@ -1,0 +1,483 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/stackio.ps: stacks in and out: finding stack files on the path, loading, saving, the stack dictionary, the trash and the garbage man who zaps old stacks
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/stackio.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /StackIOmon createmonitor def
+/TrashChanged { //StackDict /StackMgr known { NIL /TrashChange /StackMgr FindStack Send } if } def
+/StackDictChanged {
+    //StackDict /StackMgr known { NIL /StackDictChange /StackMgr FindStack Send } if
+} def
+/ClientDictChanged {
+    //StackDict /ClientMgr known { NIL /ClientDictChange /ClientMgr FindStack Send } if
+} def
+V2? {
+    {
+        newprocessgroup currentprocess /ProcessName SystemTime (The % garbage man) sprintf put
+        currentprocess /Stdin null put
+        currentprocess /Stderr console put
+        currentprocess /Stdout console put
+        1 sleep {
+            //StackIOmon {
+                false //TrashDict {
+                    dup /TrashTime get dup null ne {
+                        currenttime lt {
+                            dup /ObjectName get (zapping stack %) sprintf ShowStatus
+                            Destroy //TrashDict exch undef
+                            pop true
+                        } { pop pop } ifelse
+                    } { pop pop pop } ifelse
+                    pause
+                } forall
+                { TrashChanged } if
+            } monitor 0.5 sleep
+        } loop
+    } fork /TrashProc exch def
+    pause
+} {
+    {
+        newprocessgroup currentprocess /ProcessName SystemTime (The % garbage man) sprintf put
+        currentprocess /Stdin null put
+        currentprocess /Stderr console put
+        currentprocess /Stdout console put
+        [ 60 0 ] sleep {
+            //StackIOmon {
+                false //TrashDict {
+                    dup /TrashTime get dup null ne {
+                        currenttime cmptimeval 0 lt {
+                            dup /ObjectName get (zapping stack %) sprintf ShowStatus
+                            Destroy //TrashDict exch undef
+                            pop true
+                        } { pop pop } ifelse
+                    } { pop pop pop } ifelse
+                    pause
+                } forall
+                { TrashChanged } if
+            } monitor [ 30 0 ] sleep
+        } loop
+    } fork /TrashProc exch def
+    pause
+} ifelse
+/DICT dictbegin
+    /dicttype {
+        dup /LoadFileName get dup null eq { pop /ObjectName get StackLoadFileName } {
+            exch pop
+        } ifelse
+    } def
+    /nametype {
+        (%.stack) sprintf dup ExtendFileName dup NeWSFileReadable { exch pop } {
+            pop (HOME) getenv (%/stacks/%) sprintf
+        } ifelse
+    } def
+    /stringtype {
+        ExtendFileName dup NeWSFileReadable { exch pop } {
+            BaseName exch pop (.stack) search { pop pop } if
+            cvn StackLoadFileName
+        } ifelse
+    } def
+dictend
+def
+(stack|stackname|filename -- filename
+Given a stack, a stack name, or a file
+name, return the complete file name the
+stack would be loaded from.)
+/StackLoadFileName { //DICT 1 index type get exec } doc def
+currentdict /DICT undef
+/DICT dictbegin
+    /dicttype {
+        dup /LoadFileName get dup null eq { pop /ObjectName get } { exch pop } ifelse
+        StackSaveFileName
+    } def
+    /nametype { (HOME) getenv (%/stacks/%.stack) sprintf } def
+    /stringtype {
+        BaseName (.stack) search { 3 1 roll pop pop } if
+        cvn exch HLHome anchorsearch { pop pop StackSaveFileName } { (%/%.stack) sprintf } ifelse
+    } def
+dictend
+def
+(stack|stackname|filename -- filename
+Given a stack, a stack name, or a file
+name, return the complete file name the
+stack would be saved to.)
+/StackSaveFileName { //DICT 1 index type get exec } doc def
+currentdict /DICT undef
+(filename -- false | stack true
+Try to load a stack from a file. 
+Returns false if not successful, 
+or otherwise the stack and true.)
+/LoadStackFromFile {
+    { dup (r) file } stopped not {
+        1 index BaseName pop AddResourceDir /LoadError //nullstring store
+        {
+            currentprocess /ErrorDetailLevel 2 put
+            currentprocess /ProcessName (LoadStackFromFile) put
+            { cvx exec } stopped {
+                LoadError length 0 eq { /LoadError (Error in file) store } if
+                $error null ne {
+                    (****LOAD ERROR****
+)
+                    LogString
+                    $error /message (unkown error) ?get LogString
+                } if
+                true
+            } if
+        } fork waitprocess dup IsObject? {
+            exch pop dup /Updated? false put
+            dup /LoadFileName 3 index put
+            exch BaseName exch pop (.) search { exch pop exch pop } if
+            1 index exch cvn /ObjectName exch put
+            true
+        } { pop pop pop false } ifelse
+    } { /LoadError (not found) store pop pop pop false } ifelse
+} doc def
+/FindStackNameCashed {
+    dup type /stringtype eq { cvn } if
+    //StackDict 1 index known { //StackDict exch get } {
+        //TrashDict 1 index known {
+            //TrashDict 1 index get //StackDict 2 index 2 index put
+            //TrashDict 3 -1 roll undef
+            dup /TrashTime undef
+            NIL /OnInit 2 index Send
+            StackDictChanged TrashChanged
+        } { pop null } ifelse
+    } ifelse
+} def
+/FindStackFile {
+    //StackIOmon {
+        dup type /nametype eq { dup length string cvs } if
+        false //StackDict {
+            exch pop dup /LoadFileName get 3 index eq { exch not exit } { pop } ifelse
+        } forall
+        { exch pop } {
+            gsave
+            dup BaseName exch pop exch 1 index (loading stack from %) sprintf ShowStatus
+            LoadStackFromFile {
+                //StackDict 1 index /ObjectName get known { Destroy null } {
+                    //TrashDict 1 index /ObjectName get known {
+                        //TrashDict 1 index /ObjectName get 2 copy get 3 1 roll undef
+                        Destroy TrashChanged
+                    } if
+                    //StackDict 1 index dup /ObjectName get exch put
+                    dup /Untitled? false put
+                    NIL /InitStack 2 index Send
+                    NIL /OnInit 2 index Send
+                    StackDictChanged
+                } ifelse
+            } { null } ifelse
+            exch 1 index null eq { (% not loaded) sprintf } {
+                pop dup /ObjectName get (stack % loaded) sprintf
+            } ifelse
+            ShowStatus
+            grestore
+        } ifelse
+    } monitor
+} def
+/FindStackName {
+    dup FindStackNameCashed dup null ne { exch pop } { pop StackLoadFileName FindStackFile } ifelse
+} def
+/FSDICT dictbegin
+    /stringtype { dup (/) anchorsearch { pop pop FindStackFile } { pop FindStackName } ifelse } def
+    /nametype //FindStackName def
+    /dicttype { dup IsObject? not { pop null } if } def
+dictend
+def
+(stack|name|file -- stack|null
+Try to find a stack, given the 
+stack itself, its name, or its
+file name. Returns the stack, 
+or null if it couldn't be found.)
+/FindStack {
+    currentprocess /ProcessName get (Exec Script) ne /invalidaccess assert //FSDICT 1 index type 2 copy known {
+        get exec
+    } { pop pop pop null } ifelse
+} doc def
+currentdict /FSDICT undef
+(stack|stackname objectname -- object|null
+Try to find an object on a stack,
+given the stack or its name, and 
+the object name. Returns the object,
+or null if not found.)
+/FindObject {
+    exch FindStack dup null eq { pop pop null } {
+        /ObjectDict get exch 2 copy known { get } { pop pop null } ifelse
+    } ifelse
+} doc def
+(name -- object
+Find an object, either an object on
+the current stack, or else a named
+stack.)
+/LookupObject {
+    dup type /nametype eq {
+        MyStack dup null ne {
+            1 index FindObject dup null eq { pop FindStack } { exch pop } ifelse
+        } { pop FindStack } ifelse
+    } { pop null } ifelse
+} doc def
+(newname object --
+Attempt to rename an object. 
+A system name is assigned to the
+object if the new name is invalid,
+so watch it!)
+/ReNameObject {
+    dup IsObject? {
+        dup /ObjectType get /Stack ne {
+            dup /MyStack get /ObjectDict get 1 index /ObjectName get undef
+            dup /ObjectName 4 -1 roll dup type /stringtype eq { cvn } if
+            put
+            dup [ exch ] exch /MyStack get /NameObject exch Send
+        } { pop pop } ifelse
+    } { pop pop } ifelse
+} doc def
+(stack filename -- bool
+Save a stack in a file. Returns true
+if successful, or false if not.
+This does *not* check for an $HLHOME
+directory. /StackSaveFileName should 
+be called to do that.)
+/SaveStackInFile {
+    1 index /ObjectName get (saving stack %) sprintf ShowStatus
+    dup { (w) file } stopped not {
+        /SaveError //nullstring store
+        {
+            dup 3 index { HLSave } stopped {
+                (Error while saving) LogString
+                /SaveError exch store
+            } {
+                status not { (I/O error while saving) LogString /SaveError exch store } if
+            } ifelse
+        } fork waitprocess pop pop SaveError length 0 eq {
+            1 index /ObjectName get (stack % saved) sprintf ShowStatus
+            1 index exch /LoadFileName exch put
+            /Updated? false put
+            true
+        } { pop false } ifelse
+    } {
+        pop pop pop (cannot create file) sprintf dup LogString
+        /SaveError exch store
+        /ObjectName get (saving stack % failed) sprintf ShowStatus
+        false
+    } ifelse
+} doc def
+(name -- false | newstack true
+Create an untitled copy of a stack. 
+The stack is given the same stackname
+but with '-#number' appended to it.)
+/NewStackCopy {
+    //StackIOmon {
+        dup (new stack %) sprintf ShowStatus
+        dup dup length string cvs exch StackLoadFileName LoadStackFromFile {
+            dup /Untitled? true put
+            dup /LoadFileName null put
+            dup /Creator (USER) getenv put
+            dup /Cdate SystemDateTime put
+            exch 1 {
+                2 copy exch (%-#%) sprintf cvn //StackDict 1 index known 1 index StackLoadFileName FileExists or {
+                    pop 1 add
+                } { exch pop exch pop exit } ifelse
+            } loop
+            exch dup /ObjectName 4 -1 roll put
+            //StackDict 1 index /ObjectName get 2 index put
+            StackDictChanged NIL /InitStack 2 index Send
+            NIL /OnInit 2 index Send
+            dup /ObjectName get (new stack % created) sprintf ShowStatus
+            true
+        } { (new stack failed) ShowStatus pop false } ifelse
+    } monitor
+} doc def
+(--
+Create a copy of the stack called 'Untitled'.)
+/NewStack {
+    /Untitled NewStackCopy { ShowStack } { [ (Stack 'Untitled' not found!) ] ShowError } ifelse
+} doc def
+(stack|stackname --
+Show a stack, opening it up on the screen.)
+/ShowStack { FindStack dup null ne { //NIL /Show 3 -1 roll Send } { pop } ifelse } doc def
+(stack|stackname --
+Connect to a stack and show it on the
+screen. Used by clients.)
+/ConnectShowStack {
+    FindStack dup null ne {
+        currentfile status { NIL /Connect 2 index Send } if
+        NIL /Show 3 -1 roll Send
+    } { pop } ifelse
+} doc def
+(stack|name modaltype --
+Show a modal stack of a particular
+type on the screen, taking down any
+other modal stack of that type.)
+/ShowModalStack {
+    exch FindStack dup null ne {
+        //ModalDict { 2 index eq { //ModalDict exch undef } { pop } ifelse } forall
+        //ModalDict 2 index known {
+            //ModalDict 2 index get 2 copy ne {
+                [ 4 -2 roll exch ] /ReplaceModal 3 -1 roll Send
+            } { ShowStack pop } ifelse
+        } { //ModalDict 3 -1 roll 2 index put ShowStack } ifelse
+    } { pop pop } ifelse
+} doc def
+/ShowTempStack { /Temp ShowModalStack } def
+(stack|stackname --
+Hide a stack, taking it off 
+the screen.)
+/HideStack {
+    FindStack dup null ne {
+        //ModalDict { 2 index eq { //ModalDict exch undef } { pop } ifelse } forall
+        dup /Updated? get { //NIL /Hide 3 -1 roll Send } { ZapStack } ifelse
+    } { pop } ifelse
+} doc def
+(stack|stackname --
+Move a stack to the trash.)
+/TrashStack {
+    FindStack dup null ne {
+        //ModalDict { 2 index eq { //ModalDict exch undef } { pop } ifelse } forall
+        dup DisconnectStack //StackDict 1 index /ObjectName get undef
+        dup /Updated? false put
+        //TrashDict 1 index /ObjectName get 2 index put
+        dup /TrashDelay get dup 0 gt {
+            1 max V2? { currenttime add } {
+                60 mul cvi 0 timeval storetimeval currenttime timeval addtimeval
+            } ifelse
+        } { pop null } ifelse
+        /TrashTime exch put
+        TrashChanged StackDictChanged
+    } { pop } ifelse
+} doc def
+(stack|stackname --
+Zap a stack to the trash.)
+/ZapStack {
+    FindStack dup null ne { dup /Updated? false put NIL /Hide 2 index Send TrashStack } {
+        pop
+    } ifelse
+} doc def
+(filename --
+Load a script from a file.
+The filename is looked up in 
+the HyperLook resource path.)
+/IncludeScript { ResourceDirs (r) filepathopen { exch pop cvx exec } { pop stop } ifelse } doc def
+(text --
+Show an error message.)
+/ShowError { [ exch ] /Init /Message Send } doc def
+(text --
+Show a message.)
+/ShowMessage { [ exch ] /Init /Message Send } doc def
+(text --
+Ask the user to confirm yes or no.
+Sends a /ConfirmYes or /ConfirmNo
+message back to the sender.)
+/Confirm { [ exch ] /Init /Confirm Send } doc def
+(string --
+Show a string in the status display.)
+/ShowStatus {
+    //StackDict /SystemStatus known { [ exch ] /Init //StackDict /SystemStatus get Send } {
+        pop
+    } ifelse
+} doc def
+(stack -- nr
+Count the number of background in 
+a stack.)
+/StackCountBackGrounds {
+    0 exch /ObjectDict get { exch pop /ObjectType get /BackGround eq { 1 add } if } forall
+} doc def
+(stack -- nr
+Count the number of background objects
+in a stack.)
+/StackCountBackObjects {
+    0 exch /ObjectDict get {
+        exch pop dup /ObjectType get /BackGround eq { CountObjects add } { pop } ifelse
+    } forall
+} doc def
+(stack -- nr
+Count the number of card objects 
+in a stack.)
+/StackCountCardObjects { 0 exch /CardList get { CountObjects add } forall } doc def
+(stack -- nr
+Count the number of cards in 
+a stack.)
+/StackCountCards { /CardList get length } doc def
+(stack|background|card -- nr
+Count the number of objects on 
+a stack|background|card.)
+/CountObjects { /Objects get length } doc def
+(stack -- nr
+Count the number of objects on 
+a stack.)
+/StackCountObjects { /ObjectDict get length } doc def
+(back -- nr
+Count the number of cards using 
+a background.)
+/BackCountCards {
+    dup 0 exch /MyStack get /CardList get {
+        /ObjectParent 2 copy known { get 2 index eq { 1 add } if } { pop pop } ifelse
+    } forall
+    exch pop
+} doc def
+(object -- index
+Given a card, find the card number 
+on its stack.)
+/IndexCard {
+    5 dict begin
+        /LookCard 1 index def
+        0 exch /MyStack get /CardList get { LookCard eq { exit } if 1 add } forall
+        LookCard /MyStack get /CardList get length 1 index le { pop 0 } if
+    end
+} doc def
+(obj param -- value|null
+Get a parameter of an object,
+or null if not defined.)
+/GetParam { { dup where { exch get } { pop null } ifelse } 3 -1 roll send } doc def
+(obj param value --
+Change a parameter of an object.)
+/PutParam { /promote 4 -1 roll send } doc def
+(value param obj --
+Change a parameter of an object 
+and send an update message.)
+/SetParam { dup 3 -1 roll 4 -1 roll put NIL /Damage 3 -1 roll Send } doc def
+(value param obj --
+Change a local parameter of an
+object and send an update 
+message.)
+/SetLocalParam {
+    dup /LocalDict known {
+        dup /LocalDict get 3 -1 roll 4 -1 roll put
+        NIL /Damage 3 -1 roll Send
+    } { pop pop pop } ifelse
+} doc def
+(object param -- value|null
+Get a local parameter of an 
+object, or null if not defined.)
+/GetLocalParam {
+    exch dup IsObject? {
+        begin
+            currentdict /LocalDict known {
+                LocalDict 1 index known { LocalDict exch get } { currentdict exch get } ifelse
+            } { currentdict exch get } ifelse
+        end
+    } { pop pop null } ifelse
+} doc def
+(value param obj --
+Change a parameter of an object 
+and send an update message.
+Also resize the object.)
+/SetParamAndSize {
+    dup 3 -1 roll 4 -1 roll put
+    NIL /OnSize 2 index Send
+    NIL /Damage 3 -1 roll Send
+} doc def
+currentdict /StackIOmon undef

@@ -1,0 +1,954 @@
+% Copyright (c) 1989, Sun Microsystems, Inc.  RESTRICTED RIGHTS LEGEND:
+% Use, duplication, or disclosure by the Government is subject to
+% restrictions as set forth in subparagraph (c)(1)(ii) of the Rights in
+% Technical Data and Computer Software clause at DFARS 52.227-7013 and
+% in similar clauses in the FAR and NASA FAR Supplement.
+%
+%     @(#) OLUI.ps 23.4 90/06/19
+
+%   OLUI.ps: OPEN LOOK mouse & keyboard user interface
+%
+%   As with UI.ps, this file has three main divisions, essentially
+%   1 each for mouse & keyboard, plus a global class that spans those two.
+
+% This class holds the definitions of OPEN LOOK's function keys,
+% along with a number of utility methods.
+%
+/ClassOLUI ClassUI []
+classbegin
+
+% Class Variables:
+
+    % A counter of active function keys: while > 0, focus changes
+    % are inhibited and the current Rank is SecondarySelection.
+    %
+    /FunctionsActive	0	def
+
+% Methods:
+    /InstallUI { % - => -
+	/InstallUI super send
+	/classinit ClassOLSelectable send
+	/classinit self send
+	/classinit ClassFunctionKey send
+    } def
+
+% Because classinit is so big, we're resetting the indenting.
+%
+/classinit { %  -- =>  --
+
+UserProfile /OLFunctions? false ?get {
+    %	OL doesn't specify Again; guess:
+    %	drop an Again event off the cursor.
+
+    /AgainKey /Cursor /ViewAgain /newdefault ClassFunctionKey send def
+
+    /deactivate { %  event  =>  --
+	dup null /Again SendToCursor
+	/deactivate super send
+    } /installmethod AgainKey send
+
+
+    % Copy key: copy primary selection to clipboard.
+
+    /CopyKey /Selection /ViewPut /newdefault ClassFunctionKey send def
+
+    /deactivate { %  event  =>  --
+	/TerminateSelection self send
+	FunctionsActive 1 eq {
+	    false ShelveSelection	%  ev; shelve it, don't delete it
+	} if				%  ev
+	/deactivate super send
+    } /installmethod CopyKey send
+
+    %	Cut key: Either delete the primary selection (stashing it
+    %	on the clipboard) or move the secondary selection to the
+    %	focus, if one was made.
+
+    /CutKey /Selection /ViewDelete /newdefault ClassFunctionKey send def
+
+    /activate { % event => -
+	SecondarySelection setcurrentrank
+	true /inhibitfocus ClassFocus send
+	/activate super send
+    } /installmethod CutKey send
+
+    /deactivate { %  event  =>  --
+	/TerminateSelection self send
+	FunctionsActive 1 eq {
+	    /secondarymade? self send {
+		dup true GetSecondary	%  ev; Quick Move
+	    } {
+		true ShelveSelection	%  ev; shelve it & delete it
+	    } ifelse
+	    /PrimarySelection setcurrentrank
+	    false /inhibitfocus ClassFocus send
+	} if
+	/deactivate super send
+    } /installmethod CutKey send
+
+
+    %	OL doesn't specify Find; guess: send a Find event to focus.
+
+    /FindKey /Focus /ViewFind /newdefault ClassFunctionKey send def
+
+    /deactivate { %  event  =>  --
+	/TerminateSelection self send
+	dup null /Find SendToFocus	%  REMIND: should put target in Action?
+	/deactivate super send
+    } /installmethod FindKey send
+
+
+%    %	OL doesn't specify Front; guess drop an event off cursor.
+%
+%    /FrontKey /Cursor /ViewFront /newdefault ClassFunctionKey send def
+%
+%    /deactivate { %  event  =>  --
+%	dup /Shift /modifierdown? ClassUI send {
+%	    /ToBack
+%	} {
+%	    /ToFront
+%	} ifelse
+%	/WindowMgrDoIt SendToCursor
+%	/deactivate super send
+%    } /installmethod FrontKey send
+%
+%    %	HelpKey gets sent to cursor.
+%
+%    /HelpKey /Cursor /HELPKey /newdefault ClassFunctionKey send def
+%    /activate { %  event  =>  --
+%	dup null /HelpKey SendToCursor
+%	/activate super send
+%    } /installmethod HelpKey send
+%
+%
+%    %	OL doesn't specify Open; guess:
+%    %	send an event to window under cursor.
+%
+%    /OpenKey /Cursor /ViewOpen /newdefault ClassFunctionKey send def
+%
+%    /deactivate { %  event  =>  --
+%	dup /FlipIconic /WindowMgrDoIt SendToCursor
+%	/deactivate super send
+%    } /installmethod OpenKey send
+
+    %	Paste key:
+    %	Insert either the secondary selection (if one was made)
+    %	or the contents of the clipboard.
+
+    /PasteKey /Focus /ViewGet /newdefault ClassFunctionKey send def
+
+    /activate { % event => -
+	SecondarySelection setcurrentrank
+	true /inhibitfocus ClassFocus send
+	/activate super send
+    } /installmethod PasteKey send
+
+    /deactivate { %  event  =>  --
+	/TerminateSelection self send
+	FunctionsActive 1 eq {
+	    dup /secondarymade? self send {	%  ev ev
+		false GetSecondary		%  ev; Quick Paste
+	    } {
+		GetClipboard			%  ev; standard Paste
+	    } ifelse
+	    /PrimarySelection setcurrentrank
+	    false /inhibitfocus ClassFocus send
+	} if
+	/deactivate super send
+    } /installmethod PasteKey send
+
+
+    %	Send a ShowProps message to the selection.
+
+    /PropsKey /Selection /ViewProps /newdefault ClassFunctionKey send def
+
+    /deactivate { %  event  =>  --
+	/TerminateSelection self send
+	[ /ShowProperties null SendToPrimary
+	/deactivate super send
+    } /installmethod PropsKey send
+
+
+    %	OL doesn't specify Stop very clearly; guess:
+    %	clear all OLUI's state -- secondary selection,
+    %	inhibited & pending focus, any down function keys;
+    %	then pass the event on for any other interested
+    %	parties (e.g. ClassRepeat). 
+
+    /StopKey null /ViewStop /newdefault ClassFunctionKey send def
+
+    /deactivate { %  event  =>  --
+	/activeselectable? ClassSelectable send {
+	    /cancel exch send
+	} if
+	/resetinput ClassUI send
+	dup redistributeevent
+	/deactivate super send				%  --
+    } /installmethod StopKey send
+
+
+    %	OL doesn't specify Undo very clearly; guess:
+    %	send an event to the focus.
+
+    /UndoKey /Focus /ViewUndo /newdefault ClassFunctionKey send def
+
+    /deactivate { %  event  =>  --
+	dup null /Undo SendToFocus
+	/deactivate super send
+    }  /installmethod UndoKey send
+} if % UserProfile /OLFunctions? false ?get
+
+    %	Add a few default values to UserProfile if they're not there
+    %	already.  Don't use ?def since we might be autoloading in the
+    %	context of /defaultclass ClassSelectable send, in which case
+    %	we'd be fooled by ClassSelectable's methods.
+
+    UserProfile /DragThresh		5		?put
+    UserProfile /MultiClickThresh	390 minim mul	?put
+
+    %	Adjust for the existence of Meta keys
+    %	unless the user explicitly declined them
+    UserProfile /MetaKeys?
+    2 copy known { get } { pop pop true } ifelse
+    {	[/LeftMeta /RightMeta] {
+	    /keyforsymbol ClassKeyboard send
+	    dup null ne {
+		/removefunctionkey ClassKeyboard send
+	    } {
+		pop
+	    } ifelse
+	} forall
+%	The following three lines are wrong; they are replaced by
+%	"} if" to avoid an error at startup when MetaKeys? is set
+%	to false. -- Arthur van Hoff, Wim Janssen
+%   } {
+%	pop pop
+%   } ifelse
+    } if
+} def	%  end of /classinit
+
+% Utilities:
+
+    % Utility to clobber a semantic interpretation into the
+    % Name and Action fields of an event and redistribute it.
+    %
+    /ReSendEvent { %  event Action Name =>  -
+	2 index begin
+	    /Name exch def
+	    /Action exch def
+	end redistributeevent
+    } def
+
+    % Set up an event to be redistributed to the canvas under the cursor.
+    %	
+    /SendToCursor { %  event Action Name => -
+	2 index /Canvas null put
+	ReSendEvent
+    } def
+
+    % Set up an event to be redistributed to the Focus.
+    %
+    /SendToFocus { %  event action name => -
+	2 index /Canvas currentinputfocus	% ev act nm ev /C foc
+	dup null ne {
+	    dup type /canvastype ne {
+		pop null
+	    } if put				% ev act nm
+	    ReSendEvent
+	} {
+	    pop pop pop pop exch pop		% act
+	    dup null ne {
+		/transferfinished self send
+	    } {
+		pop
+	    } ifelse
+	} ifelse
+    } def
+
+    % Initiate a transfer of selection data from the ClipBoard
+    % to the InputFocus; event is used to carry the request.
+    %
+    /GetClipboard { %  event => -
+	ClipBoard getselection			%  ev sel
+	dup null ne {
+	    false exch BuildSelectionTransfer	%  ev dict
+	    /TransferSelection SendToFocus	%
+	} {
+	    pop pop
+	} ifelse
+    } def
+
+    % Initiate a transfer of selection data from the Secondary selection
+    % to the InputFocus; event is used to carry the request.
+    %
+    /GetSecondary { % event delete-src? => -
+	SecondarySelection getselection		%  ev d-s sel
+	dup null ne {
+	    true /inhibitfocus ClassFocus send
+	    BuildSelectionTransfer		%  ev dict
+	    /TransferSelection SendToFocus	%
+	} {
+	    pop pop pop
+	} ifelse
+    } def
+
+    % Initiates a transfer of contents from the Primary selection
+    % to the ClipBoard; argument indicates whether source should
+    % be deleted after transfer is complete.
+    %
+    /ShelveSelection { %  delete-src? => -
+	PrimarySelection getselection		%  d-s? sel
+	dup null ne {
+	    ClipBoard /checkpoint 2 index send	%  d-s? sel ckptsel
+	    /setselection exch send		%  d-s? sel
+	    % Construct reqdict so we can use /transferfinished
+	    BuildSelectionTransfer		%  reqdict
+	    /transferfinished self send		% 
+	} {
+	    pop pop
+	} ifelse
+    } def
+
+    % Utility to construct a request and send it to the Primary
+    % selection.  Elements of the request are AV pairs (e.g.
+    % ContentsAscii: null); a mark delimits the pairs.
+    %
+    /SendToPrimary { %  [ obj obj... => -
+	    PrimarySelection getselection
+	    dup null ne {
+		counttomark 1 add 1 roll
+		SendToSelection
+	    } {
+		cleartomark beep
+	    } ifelse
+    } def
+
+    % Utility to construct a request and send it to an indicated
+    % selection; args after the first are same as for SendToPrimary.
+    %
+    /SendToSelection { %  selection [ obj obj... => -
+	dictbegin				%  sel [ obj obj ...
+	    counttomark 2 idiv { def } repeat	%  sel [
+	    pop					%  sel
+	dictend					%  sel rdict
+	/request 3 -1 roll send pop
+    } def
+
+    %	Make sure a selection that was in the process of being
+    %	made is not left in limbo.
+    /TerminateSelection { % event => event
+	/activeselectable? ClassSelectable send {
+	    1 index /NotifyOut 3 -1 roll send
+	} if
+    } def
+
+    % Handle the cleanup after a /TransferSelection operation.  Deselect
+    % the source if it was Secondary; delete it if move vs copy.
+    %
+    /transferfinished { % tdict => -
+    	% get name on stack before sticking new dict in the way
+    	SecondarySelection exch			% /SSname tdict
+    	begin
+    	    DeleteSource? {
+    	    	dictbegin /DeleteContents true def dictend
+    	    	/request Source send pop
+    	    } if				% /SSname
+    	    /Rank Source send eq {
+    	    	/destroy Source send
+    	    } if
+    	end					% -
+    	false /inhibitfocus ClassFocus send
+    } def
+
+    % Utility to construct a selection-transfer-dict (as used in
+    % the Action of GetClipboard, e.g.).  Source is a selection instance;
+    % delete-src? is a bool indicating whether the source should be
+    % deleted after the transfer is complete, as in a Quick-Cut-and-Paste.
+    %
+    /BuildSelectionTransfer { %  delete-src? source  =>  dict
+	dictbegin
+	    /Source exch def
+	    /DeleteSource? exch def
+	    /Destination /InputFocus def	% (backward compatibility)
+	dictend					%  dict
+    } def
+
+    /ResetInput { % --  =>  --
+	currentrank PrimarySelection ne {
+	    currentrank clearselection
+	    PrimarySelection /setcurrentrank self send
+	    SecondarySelection clearselection
+	} if
+	{    nullevent Callbacks {			%  ev kcode fkey
+	        dup StopKey ne {
+		    2 index /cancel 2 index send
+	        } if
+	        pop pop					%  ev
+	    } forall pop				%  --
+	    /FunctionsActive 0 store
+	} /defaultclass ClassFunctionKey send send
+
+	/ResetInput super send
+    } def
+
+classend def
+
+%   ClassOLSelectable derives from the general ClassSelectable,
+%   which in turn is a form of NotifyInterest.  It establishes an
+%   interest in the mouse events which indicate a selection is to
+%   be made, adjusted, or dragged.  Subclasses are responsible for
+%   implementing a number of methods which provide the application-
+%   specific semantics (e.g. resolving a point to a character).
+%   The canvas may itself be selected (e.g. a frame or icon), or it
+%   may contain some other objects which can be selected (e.g. text
+%   or graphics).  Note that the desktop falls into the 2nd category
+%   -- it contains icons which can be selected, but the desktop itself
+%   is not selected.
+%
+/ClassOLSelectable [ClassSelectable ClassOLUI] [] 
+classbegin
+
+% Class Variables:
+
+    %	2 utilities defined out of order so they can be used for initialization
+
+    /PointButton { UserProfile /ViewPoint get } def
+
+    /AdjustButton { UserProfile /ViewAdjust get } def
+
+    /AdjustClickNumber		0	def	%  for multi-clicking Adjust;
+						%  reset Level if 2
+
+    %	Have to know which keys indicate secondary selections
+    %	 so we can handle cases where X grabbed them.
+    /CutKeyCode
+	UserProfile /ViewDelete get
+	/keyforsymbol ClassKeyboard send
+					def
+    /PasteKeyCode
+	UserProfile /ViewGet get
+	/keyforsymbol ClassKeyboard send
+					def
+
+    %	A dict to be used in the Name of a NotifyInterest
+    /NotifyContents	growabledict	def
+
+    %	A dict to be used in the Action of a NotifyInterest
+    /NotifySelf		growabledict	def
+
+% Methods:
+
+    /classinit {
+	NotifyContents begin
+	    PointButton	/ContentsPoint	def
+	    AdjustButton /ContentsAdjust def
+	end
+
+	NotifySelf begin
+	    PointButton	/SelfPoint	def
+	    AdjustButton /SelfAdjust	def
+	end
+    } def
+
+    % Override
+    %
+    /newinit { % client canvas type  =>  -
+	/newinit super send			%  -
+	/selectabletype self send {
+	    /Graphics
+	    /Text {
+		/Name NotifyContents def
+		ContSelectPriority		%  pri
+	    }
+	    /Canvas {
+		/Name NotifySelf def
+		/crossing self Canvas		%  /c Nint cv
+		/SubTreeActionDict ClassNotifyInterest send
+		/CrossingName self send		%  /c Nint cv act nm
+		/new ClassDependentInterest send %  CRint
+		/Exclusivity true put		%  -
+		AtomSelectPriority		%  pri; fake out focus manager
+	    }
+	} case					%  pri
+	/Priority exch def			%  -
+    } def
+
+    /NotifyOut {
+	/NotifyOutProc self send
+    } def
+
+% Internal Utilities:
+
+%   Mouse handlers: selection-making interface
+
+    %	Handle Point & Adjust events on a canvas which selects
+    %	its contents, rather than itself (e.g. a text split)
+
+    %	Point button: Down within the multi-click timeout changes the
+    %	selection level, and makes a new selection of that level at
+    %	the current point; thereafter, dragging adjusts the selection
+    %	at that level.  After the multi-click timeout, a *click*
+    %	always starts a new selection.  Down-and-drag outside a
+    %	selection starts a new selection at level 0; then increases
+    %	the level to 1 on the adjustments, to include objects wiped over.
+    %	Down-and-drag inside a selection (more than DragThreshold)
+    %	leaves it selected and initiates a drag-transfer.
+    %
+    /ContentsPoint { %  event => -
+	/NotifyOutName PointButton store		%  ev
+	true /inhibitfocus ClassFocus send
+	MyHolder? {
+	    CurrentSelection				%  ev sel
+	    1 index PointButton MultiClick? {
+		dup begin
+		    /Level Level dup 0 eq {
+			pop 2
+		    } {
+			1 add
+		    } ifelse def
+		    /Pin /FarEnd def
+		    /Preview? true def
+		    /Changed {/Level /Pin /Preview?} cvlit def
+		end
+		SetAdjustState
+		/adjustto self send			%
+	    } {		%  late: new select or drag	%  ev sel
+		2 copy /inselection? self send {
+		    pop PointButton NoteCoords		%
+		    currentrank /PrimarySelection eq {
+			/DecideDrag /CommitDecision SetState
+		    } {
+			SetAdjustState		% secondary shouldn't drag
+		    } ifelse
+		} {	%  outside my current sel;	%  ev sel
+		    pop StartSelection			%
+		} ifelse
+	    } ifelse
+	} {	% no selection, or other holder		%  ev
+	    StartSelection
+	} ifelse
+    } def
+
+    %	Adjust button:  Clicking or wiping Adjust when no current
+    %	selection can be extended to the cursor location starts a
+    %	new selection, just like the same action on the Point button.
+    %	When there is a selection which can be adjusted to the cursor
+    %	location, Adjust outside the selection pulls the nearest
+    %	boundary out to the cursor location; inside the selection,
+    %	the tail is supposed to be pulled in.
+    %	Clicking adjust once, or pressing & wiping, adjust at the
+    %	current level.  If the current level is greater than 1,
+    %	a 2nd click on Adjust (within the MultiClick timeout) resets
+    %	the level to 1; subsequent multiclicks grow the level by 1.
+    %	(Multi-clicking on Adjust is not defined in OL.)
+    %
+    /ContentsAdjust { % event => -
+	/NotifyOutName AdjustButton store
+	true /inhibitfocus ClassFocus send
+	MyHolder? {
+	    CurrentSelection
+	    1 index AdjustButton MultiClick? {		%  ev CS
+		/AdjustClickNumber
+		  1 AdjustClickNumber add store
+		begin					%  ev
+		    AdjustClickNumber 1 eq
+		    Level 1 ne and {
+			/Level 1 def
+		    } {
+			/Level Level 1 add def
+		    } ifelse
+		    /Pin /FarEnd def
+		    /Preview? true def
+		    /Changed {/Level /Location /Pin /Preview?} cvlit def
+		end					%  ev
+	    } {		%  not multi-click;		%  ev CS
+		/AdjustClickNumber 0 store
+		begin
+		    /Pin /FarEnd def
+		    /Preview? true def
+		    /Changed {/Level /Location /Pin /Preview?} cvlit def
+		end					%  ev
+	    } ifelse
+	    SetAdjustState
+	    CurrentDescriptor /adjustto self send
+	} {	% Adjust to new holder; same as Point	%  ev
+	    StartSelection				%
+	} ifelse
+    } def
+
+    %    Handle Point & Adjust events on a canvas which selects itself,
+    %    rather than its contents (e.g. a frame).
+
+    %	Point, clicked on an icon or a window, selects it and brings it
+    %	to the front.
+    %	Down-and-drag on an unselected window (farther than DragThreshold)
+    %	should not affect its selection or focus status or front-back level;
+    %	instead the window is dragged to the new cursor location.
+    %	Down-and-drag on a selected window drags that and all other selected
+    %	windows as a group.
+    %	Double-clicking on an icon opens it, and on an open window, zooms
+    %	it to full-screen height.  Further clicks should be ignored, or
+    %	allowed to land where they will.
+    %
+    /SelfPoint { % event => -
+	/NotifyOutName PointButton store		%  ev
+	/HandleCrossing nullnotify store
+	true /inhibitfocus ClassFocus send
+	MyHolder? {
+	    CurrentSelection 2 copy			%  ev sel ev sel
+	      /inselection? self send {			%  ev sel
+		1 index PointButton MultiClick? { %  open/zoom/restore
+		    dup begin
+			/Level Level 1 add def
+			/Preview? false def
+			/Hilited? true def
+			/Changed {/Level /Preview?} cvlit def
+		    end					%  ev sel
+		    /Consume /CommitNothing SetState
+		    /adjustto self send			%
+		    false				%  f
+		} {
+		    true				%  ev sel t
+		} ifelse				%  f | ev sel t
+	    } { %  not in selection
+		pop dup NewSelection true		%  ev sel t
+	    } ifelse					%  f | ev sel t
+	} { %  not my holder				%  ev
+	    dup NewSelection true			%  f | ev sel t
+	} ifelse
+	{   %  multiclick doesn't come in here
+	    dup null eq { %  client refused selection	%  ev null
+		pop pop ClearState
+	    } {	% new or existing selection; maybe drag	%  ev sel
+		begin					%  ev
+		    /Level 1 def
+		    /Preview? true def
+		    /Hilited? true def
+		    /DeleteSource? true def
+		    /Changed {
+			/DeleteSource? /Hilited? /Level /Preview?
+		    } cvlit def
+		end
+		PointButton NoteCoords			%
+		/DecideDrag /CommitSelectRaise SetState
+	    } ifelse
+	} if
+    } def
+
+    %	Adjust, clicked on an icon or window, toggles its selected state.
+    %	Down-and-drag toggles on the down, toggles back if the drag exits
+    %	the window, and continues toggling on each crossing into or out
+    %	of the window.
+    %
+    /SelfAdjust { % event => -
+	/NotifyOutName AdjustButton store		%  ev
+	/HandleCrossing /FlipSelected load store
+	/Consume /CommitAdjust SetState
+	true /inhibitfocus ClassFocus send
+	MyHolder? {
+	    CurrentSelection 2 copy			%  ev sel ev sel
+	    /inselection? self send not			%  ev sel bool
+	    1 index begin
+		/Level 1 def
+		/Preview? true def
+		/Hilited? exch def			%  ev sel
+		/Changed {/Level /Preview?} cvlit def
+	    end
+	    /adjustto self send				%
+	}{
+	    dup NewSelection dup null ne {
+		dup begin				%  ev sel
+		    /Level 1 def
+		    /Preview? true def
+		    /Hilited? true def
+		    /Changed {/Level /Preview?} cvlit def
+		end					%  ev sel
+		/selectat self send
+	    } {	% client refused selection
+		pop pop ClearState
+	    } ifelse
+	} ifelse
+    } def
+
+    /SetAdjustState {
+	/TrackWipe /CommitAdjust SetState
+    } def
+
+
+    %	If an X client got the down on Cut or Paste, our state machine
+    %	is going to be screwed up.  So look in the event that starts a
+    %	selection, and adjust accordingly.
+    /ValidateRank { % event => -
+	dup /KeyState get					% ev
+	dup PasteKeyCode arraycontains? {1} {0} ifelse		% ev i
+	exch CutKeyCode arraycontains? {2} {0} ifelse add	% ev i'
+	currentrank /PrimarySelection ne {4} {0} ifelse add	% ev i"
+	{   1					%  missed a down on Paste,
+	    3	{/activate PasteKey send}	%  or Cut & Paste both
+	    2	{/activate CutKey send}		%  missed a down on Cut
+	    4	{				%  missed an up
+		    dup
+		    /cancel CutKey send
+		    /cancel PasteKey send
+		}
+	    0					%  current state is valid
+	    5
+	    6
+	    7	{pop}
+	} case
+    } def
+
+    % Utility function to set the state machine for making a new
+    % contents selection.  It allows for the client to declare
+    % it can't make a selection there (by returning null from
+    % NewSelection), in which case the world simply resets.
+    %
+    /StartSelection { % event => -
+	dup ValidateRank
+	currentrank clearselection
+	dup NewSelection dup null ne {			%  ev sel
+	    /Default					%  ev sel style
+	    /selectabletype self send /Text eq { 
+		currentrank /SecondarySelection eq {
+		    pop /active? PasteKey send {	%  ev sel
+			/Underscore false		%  ev sel style p-d?
+		    } {
+			/StrikeThrough true
+		    } ifelse				%  ev sel style p-d?
+		} {
+		    true
+		} ifelse				%  ev sel style p-d?
+	    } {	%  not Text
+		false
+	    } ifelse					%  ev sel style p-d?
+	    2 index begin
+		/Level 0 def
+		/Pin /AtPoint def
+		/PendingDelete? exch def		%  ev sel style
+		/Preview? true def
+		/Style exch def				%  ev sel
+		/Changed {
+		    /Level /Pin /PendingDelete? /Preview? /Style
+		} cvlit def
+	    end
+	    SetAdjustState
+    	    /selectat self send
+	} {						%  ev null
+	    pop pop ClearState
+	} ifelse
+    } def
+
+    % Finish an Adjust/Drag/Select sequence (typically, because
+    % a mouse button just went up).  Order is important here:
+    % first /NotifyOut super send (so no motion gets delivered while
+    % client is conversing over wire); then deselect any old selection
+    % that needs it; then do the final /selectat or /adjustto; then
+    % /setselection if appropriate; then RemoveCurrentDescriptor.
+    % It's safe to do a TransferSelection after that because RCD
+    % doesn't clobber any fields -- it just removes the selection
+    % from the Descriptors dict.
+
+    % CommitAny is the common terminus of all commit actions except
+    % CommitNothing.
+    %
+    /CommitAny { % triggering-event method-name => -
+	1 index dup /Name get NoteCoords	%  ev meth
+	CurrentDescriptor			%  ev meth sel
+	dup /Preview? false put
+	exch self send				%
+	ClearState
+    } def
+
+    % Finish a Drag sequence.
+    %
+    /CommitDrag { % triggering-event => -
+	dup /NotifyOut super send		%  ev
+	CurrentDescriptor 1 index		%  ev sel ev
+	/dragto CommitAny			%  ev sel
+	dup /DeleteSource? get exch		%  ev ds? sel
+	BuildSelectionTransfer			%  ev dict
+	/TransferSelection SendToCursor
+	PreventMultiClick
+    } def
+
+    % Common code for finishing a Select or Adjust sequence.
+    %
+    /CommitNonDrag { % triggering-event method-name => -
+	CurrentDescriptor dup 4 1 roll		%  sel ev meth sel
+	/Changed {/Preview?} cvlit put		%  sel ev meth
+	2 copy CommitAny pop			%  sel ev
+	1 index /NearEnd			%  sel ev sel /NE
+	  /attachinsertionpoint self send	%  sel
+	dup /Changed nullarray put		%  sel
+	/setselection exch send
+    } def
+
+    % Finish an Adjust sequence.
+    %
+    /CommitAdjust { % triggering-event => -
+	dup /NotifyOut super send		%  ev
+	/adjustto CommitNonDrag
+    } def
+
+    % Finish a Select sequence.
+    %
+    /CommitSelect { % triggering-event => -
+	dup /NotifyOut super send		%  ev
+	/selectat CommitNonDrag
+    } def
+
+    % Ditto, but also raise to front -- only used from SelfPoint.
+    %
+    /CommitSelectRaise { % triggering-event => -
+	dup /NotifyOut super send		%  ev
+	CurrentRank clearselection
+	dup NewSelection dup null ne {		%  ev sel
+	    exch /selectat CommitNonDrag	%  sel
+	    [ /ToTop null SendToSelection	%  ev
+	    Canvas isfocusclient?
+	    /currentmode ClassFocus send
+	    /ClickFocus eq and {
+		Canvas setinputfocus
+	    } if
+	} {	%  client declined to select    % ev null
+	    pop pop ClearState
+	} ifelse
+    } def
+
+    % Button-up without moving far enough to indicate a Drag
+    % implies new level-1 selection, committed now.
+    %
+    /CommitDecision { % triggering-event => -
+	dup /NotifyOut super send		%  ev
+	dup NewSelection null ne {		%  ev sel
+	    CurrentRank clearselection
+	    /selectat CommitNonDrag
+	} {
+	    pop ClearState
+	} ifelse
+    } def
+
+    % Stop, but don't do anything.
+    %
+    /CommitNothing { % triggering-event => -
+	/NotifyOut super send
+	ClearState
+    } def
+
+    % Consume is the null event handler.
+    %
+    /Consume nullnotify def	 % event => -
+
+    % Check whether cursor has moved more than drag-threshold from start;
+    % if so, it's a Drag
+    %
+    /DecideDrag { % motion-event => -
+	dup FBEventCoords LastXYCoords		%  ev eX eY sX sY
+	3 -1 roll sub abs DragThresh ge		%  ev eX sX bY
+	3 1 roll sub abs DragThresh ge or {	%  ev; it's a drag
+	    /TrackDrag /CommitDrag SetState
+	    dup LastXYCoords FBStoreCoords	%  ev
+	    /Control /modifierdown?
+	      ClassUI send not			% ev bool
+	    CurrentDescriptor dup begin exch	%  ev sel bool
+		/Preview? true def
+		/DeleteSource? exch def
+	    end /dragat self send		%
+	} {
+	    pop
+	} ifelse
+    } def
+
+    % store (framebuffer-relative) coordinates into an event
+    % 
+    /FBStoreCoords { % event newX newY  =>  --
+	gsave framebuffer setcanvas
+	3 -1 roll begin
+	    /YLocation exch def
+	    /XLocation exch def
+	end grestore
+    } def
+
+    % Reverse a window/icon's current selected status,
+    % because the Adjust button crossed in/out of its canvas
+    %
+    /FlipSelected { % event  =>  --
+	CurrentDescriptor			%  ev sel
+	dup /Hilited? known {
+	    dup /Hilited? 2 copy get not put	%  ev sel
+	    dup /Changed {/Hilited?} cvlit put 
+	    /adjustto self send
+	} {
+	    pop pop
+	} ifelse 
+    } def
+
+    % Tell client to drag some more
+    %
+    /TrackDrag { % event  =>  --
+	CurrentDescriptor /dragto self send
+    } def
+
+    % Tell client to adjust some more
+    %
+    /TrackWipe { % event  =>  --
+	CurrentDescriptor dup begin
+	    Level 0 eq {
+		/Level 1 def
+		/Changed {/Level /Location} cvlit def
+	    } {
+		/Changed {/Location} cvlit def
+	    } ifelse
+	end /adjustto self send
+    } def
+
+classend def
+
+
+% OPEN LOOK function keys
+%
+%	These are all actually instantiated above, in ClassOLUI.
+%
+/ClassOLFunctionKey [ ClassFunctionKey ClassOLUI ] []
+classbegin
+    
+% Methods:
+     
+     %	Get a function-keys state back to up, without
+     %	triggering any processing.  This is done in a filthy
+     %	fashion because I can't see how to do it cleanly.
+     %	The point is to avoid the actions, which are in the
+     %	instance's /deactivate method, while doing all the
+     %	state-maintenance, which is in the various class methods;
+     %	all this has to happen in the context of the instance.
+     %	The alternative is to install
+     %		/cancel {/deactivate super send}
+     %						in every instance.
+     %
+    /cancel { % event => -
+	/active? self send {
+	    {/deactivate load} class send exec	% fake out method compiler
+	} {
+	    pop
+	} ifelse
+    } def
+
+    %	Account for a function key going down
+    %
+    /activate { % - => -
+	/FunctionsActive FunctionsActive 1 add store
+	/activate super send
+    } def
+ 
+    %	Account for a function key going up
+    %
+    /deactivate { % - => -
+	/FunctionsActive FunctionsActive 1 sub store
+	FunctionsActive 0 lt {
+	    /FunctionsActive 0 store
+	} if
+	/deactivate  super send
+    } def
+
+classend def
+

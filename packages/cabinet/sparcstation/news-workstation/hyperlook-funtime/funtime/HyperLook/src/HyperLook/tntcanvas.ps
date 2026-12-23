@@ -1,0 +1,257 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/tntcanvas.ps: HyperLook canvases on TNT: ClassHLCanvas, its event manager, focus and track interests (the TNT tracking service)
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/tntcanvas.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop (The last event processed by HyperLook.) /LastEvent null doc def
+/ClassHLCanvas ClassTrackingCanvas [ /HLCanvas ] classbegin
+    /Transparent false def
+    /Retained false def
+    /Frontable? true def
+    /Openable? true def
+    /Helpable? true def
+    /Keyable? true def
+    /ClassDocumentation (This is a canvas that handles HyperLook callbacks.) def
+    /Target null def
+    /CanvasMenu null def
+    /OnUpdate null def
+    /OnAscii null def
+    /OnAsciiUp null def
+    /OnLeft null def
+    /OnMiddle null def
+    /OnRight null def
+    /OnEnter null def
+    /OnExit null def
+    /OnMeta null def
+    /OnHelp null def
+    /OnAgain null def
+    /OnProps null def
+    /OnUndo null def
+    /OnFront null def
+    /OnCopy null def
+    /OnOpen null def
+    /OnPaste null def
+    /OnFind null def
+    /OnCut null def
+    ClassUI /$selectionpaste known not {
+        ClassUI /$selectionpaste ClassUI /selectionpaste get put
+    } if
+    ClassUI /$selectioncopy known not { ClassUI /$selectioncopy ClassUI /selectioncopy get put } if
+    ClassUI /$selectioncut known not { ClassUI /$selectioncut ClassUI /selectioncut get put } if
+    ClassUI /$selectionprops known not {
+        ClassUI /$selectionprops ClassUI /selectionprops get put
+    } if
+    /HLKey {
+        /currentfocus ClassFocus send
+        dup type /canvastype eq { /HLCanvas known } { pop false } ifelse
+        { exch pop 1 index /Canvas /currentfocus ClassFocus send put SendCanvasHandler } {
+            pop cvx exec
+        } ifelse
+    } /installmethod ClassUI send
+    /selectionpaste { /$selectionpaste /HandlePaste /HLKey self send } /installmethod ClassUI send
+    /selectioncopy { /$selectioncopy /HandleCopy /HLKey self send } /installmethod ClassUI send
+    /selectioncut { /$selectioncut /HandleCut /HLKey self send } /installmethod ClassUI send
+    /selectionprops { /$selectionprops /HandleProps /HLKey self send } /installmethod ClassUI send
+    /SendToX? {
+        /currentfocus ClassFocus send
+        dup type /canvastype eq { /HLCanvas known } { pop false } ifelse
+        { false } { /SendToX? super send } ifelse
+    } 2 copy /installmethod CopyKey send
+    /installmethod PropsKey send
+    /HandleHelp { /OnHelp sendtarget } def
+    /HandleAgain { /OnAgain sendtarget } def
+    /HandleProps { /OnProps sendtarget } def
+    /HandleUndo { /OnUndo sendtarget } def
+    /HandleFront { /OnFront sendtarget } def
+    /HandleCopy { /OnCopy sendtarget } def
+    /HandleOpen { /OnOpen sendtarget } def
+    /HandlePaste { /OnPaste sendtarget } def
+    /HandleFind { /OnFind sendtarget } def
+    /HandleCut { /OnCut sendtarget } def
+    /KeyStart {
+        /OnEnter sendtarget [ V2? not { /ComposedChar } if
+        /MetaKey /StandardKey V2? not { /StandardKeyUp } if
+        /FunctionKey ] true
+    } def
+    /KeyStop { /OnExit sendtarget } def
+    /StandardKey { dup /ClientData 1 index /Name get put /OnAscii sendtarget } def
+    /StandardKeyUp { dup /ClientData 1 index /Name get put /OnAsciiUp sendtarget } def
+    /FunctionKey {
+        dup /Name get dup /FunctionLeft eq exch /FunctionRight eq or { pop } {
+            dup /ClientData 1 index /Name get put
+            /OnMeta sendtarget
+        } ifelse
+    } def
+    /MetaKey //FunctionKey def
+    shareddict /TrackRightService known not {
+        shareddict /TrackRightService growabledict /Default [ MenuButton ] /new ClassTrackInterest
+            send
+        put
+        shareddict /TrackRightService get /addclient GlobalEventMgr send
+    } if
+    /HyperLookTrackRight? true def
+    /activate {
+        self /addnoticer ClassFocus send
+        self /addforwarder ClassFocus send
+        /activate super send
+        HyperLookTrackRight? { self /addclient shareddict /TrackRightService get send } if
+    } def
+    /deactivate {
+        self /removenoticer ClassFocus send
+        self /removeforwarder ClassFocus send
+        HyperLookTrackRight? { self /removeclient shareddict /TrackRightService get send } if
+        /deactivate super send
+    } def
+    /settrackable {
+        EventMgr null ne HyperLookTrackRight? and {
+            self 1 index { /addclient } { /removeclient } ifelse
+            shareddict /TrackRightService get send
+        } if
+        /settrackable super send
+    } def
+    /HandleFocusNotice { pop } def
+    /mouseevent {
+        currentprocess /track_evt 2 copy known { get } { pop pop createevent } ifelse
+    } def
+    /onadjust { mouseevent /OnMiddle sendtarget } def
+    /onpoint { mouseevent /OnLeft sendtarget } def
+    /onmenu {
+        /OnRight load null ne { mouseevent /OnRight sendtarget } {
+            /CanvasMenu load null ne {
+                mouseevent [ Target /Show /CanvasMenu load /send cvx ] cvx Target sendit
+            } if
+        } ifelse
+    } def
+    /Paint { createevent /OnUpdate sendtarget } def
+    /CanvasPaint { /Paint super send } def
+    /sendtarget { load Target sendit } def
+    /sendit {
+        /LastEvent 4 -1 roll store
+        exch dup null ne {
+            gsave
+            self setcanvas
+            dup type /nametype eq { //nullarray exch 3 -1 roll Send } {
+                [ exch ] /DoIt 3 -1 roll Send
+            } ifelse
+            grestore
+        } { pop pop } ifelse
+    } def
+    /path { pop pop pop pop } def
+    /Obscured? {
+        gsave
+        self setcanvas
+        newpath
+        initclip
+        clippath
+        pathbbox points2rect 4 2 roll pop pop dtransform Parent setcanvas
+        idtransform self getcanvaslocation 4 2 roll rectpath canvasesunderpath dup length 1 gt {
+            1 get dup length 1 gt { dup length 2 sub get self ne } { pop false } ifelse
+        } { pop false } ifelse
+        grestore
+    } def
+classend
+def
+(canvas -- bool
+Returns true if given a valid
+HyperLook canvas.)
+/ValidCanvas? { dup type /canvastype eq { /HLCanvas known } { pop false } ifelse } doc def
+(canvas --
+Destroy a HyperLook canvas.)
+/DestroyCanvas {
+    {
+        {
+            newprocessgroup currentprocess /ProcessName (DestroyCanvas) put
+            /unmap 1 index send
+            /deactivate 1 index send
+            dup ValidCanvas? {
+                dup /CanvasMenu known {
+                    {
+                        currentprocess /ProcessName (destroy TNT canvas) put
+                        dup /CanvasMenu get dup null ne { /destroy exch send } { pop } ifelse
+                        /CanvasMenu undef
+                    } fork pop
+                } if
+                dup /Target undef
+            } if
+            /TopChild get { dup null eq { pop exit } if dup DestroyCanvas /CanvasBelow get } loop
+        } ClassHLCanvas send
+    } fork waitprocess pop pop
+} doc def
+(canvas --
+Map a HyperLook canvas onto 
+the screen, activating it.)
+/MapCanvas {
+    dup /Target Self soften put
+    /new ClassEventMgr send
+    true /setrobust 2 index send
+    dup /ProcessName SystemTime (HyperLook Event manager %) sprintf put
+    dup /Stderr console put
+    dup /Stdout console put
+    /activate 2 index send
+    gsave
+    dup setcanvas
+    damagepath clipcanvas newpath
+    clipcanvas dup /Mapped get { /damage 1 index send } if
+    grestore
+    /map exch send
+} doc def
+(canvas --
+Unmap a HyperLook canvas from
+the screen, deactivating it.)
+/UnMapCanvas { /unmap 1 index send /deactivate exch send pause } doc def
+(parent [cm [vis]] -- canvas
+Make a new HyperLook canvas,
+given its parent, and optional
+colormap \(with visual in V2\).)
+/NewCanvas { /new ClassHLCanvas send /basic 1 index SetCursor pause } doc def
+(canvas --
+Reshape a HyperLook canvas to
+the current path.)
+/ReshapeCanvas { dup null eq { pop } { 0 0 0 0 /reshape 6 -1 roll send } ifelse } doc def
+(x y --
+Move a HyperLook canvas to the
+given position in its parent's
+coordinate system.)
+/MoveCanvas { gsave currentcanvas dup /Parent get setcanvas /move exch send grestore } doc def
+/DragProc null def
+/DragBound [ ] def
+/DragData [ ] def
+/DragX 0 def
+/DragY 0 def
+(x y proc -- process
+Track mouse input providing animated
+feedback. Takes an initial \(x,y\)
+location, and a proc that takes
+the current x y location on the
+stack, and draws the animation.
+DragX0 and DragY0 are the original
+location, and DragX and DragY are
+initialized to the same.)
+/GetAnimated {
+    /DragProc exch store
+    /DragY exch store
+    /DragX exch store
+    /DragY0 DragY store
+    /DragX0 DragX store
+    { trackx tracky /DragProc load exec } track pop {
+        currentprocess /ProcessName (GetAnimated) put
+        [ trackx tracky ]
+    } fork
+} doc def

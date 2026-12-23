@@ -1,0 +1,75 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/ColorSelect.class: the colour selector, from the ColorPallet stack
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/ColorSelect.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /CardObject FindBaseClass [ ] classbegin
+    /Matrix [ 1 0 0 1 100 50 ] def
+    /Width 100 def
+    /Height 20 def
+    /Visible? true def
+    (The currently selected color.) /Value 1 0.7 0.7 rgbcolor doc def
+    /Label (Color:) def
+    (True if the color selector's value has 
+been changed.)
+    /Changed? false doc def
+    /ClassDocumentation (This is the color selector class.) def
+    /ClassHelpText (This is a color selector.
+It lets you select a color from the color pallet.
+Open the ColorPallet stack to change the colors.) def
+    (--
+Draw the value \(the selected color\).)
+    /DrawValue {
+        NeedsDraw? {
+            gsave
+            Width Height sub 1 Height 1 sub dup rectpath gsave
+            Value SetColor fill
+            grestore
+            Color SetColor stroke
+            grestore
+        } if
+    } doc def
+    (--
+Draw the color selector.)
+    /Draw {
+        NeedsDraw? {
+            gsave
+            Color SetColor 0 0 Width Height sub Height rectpath Clip SetFont 0 Height 2 div FontSize
+                2 div sub currentfont fontdescent add moveto
+            Label show
+            grestore
+            DrawValue
+        } if
+    } doc def
+    (--
+Called when the user clicks the left mouse
+button in the color selector. Pops up a nice
+color menu.)
+    /OnMouse {
+        NeedsDraw? {
+            Width Height sub 0 Value ColorMenu dup null ne {
+                SetValue /Changed? true promote [ Value ] /Action Self Send
+            } { pop } ifelse
+        } if
+    } doc def
+    (color --
+Change the value to a color.)
+    /SetValue { /Changed? unpromote /Value exch store DrawValue } doc def
+classend

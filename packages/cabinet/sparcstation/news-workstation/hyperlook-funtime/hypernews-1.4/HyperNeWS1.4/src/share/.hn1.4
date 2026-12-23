@@ -1,0 +1,39 @@
+#!/bin/csh -f
+# Sample script for running HyperNeWS1.4 under OpenWindows2.0
+
+# Things included by Config -- SEDFLAG
+# End of things included by Config
+
+# Where should OpenWindows & HyperNeWS look for stuff?
+setenv LD_LIBRARY_PATH	$HNHOME/lib:/usr/lib
+setenv FONTPATH		$HNHOME/lib/fonts
+
+# Set your path to include OpenWindows and HyperNeWS binaries
+set path = ($OPENWINHOME/bin $HNHOME/bin $path)
+
+# Using old versions could prove harmful to HyperNeWS' health
+foreach i (~/.user.ps ~/user.ps ~/.startup.ps ~/startup.ps)
+	if (-e $i) then
+		/bin/mv $i $i.bak
+	endif
+end
+
+# Now link to the *new & improved* ones
+ln -s $HNHOME/etc/HyperNeWS/startup.ps ~/.startup.ps
+ln -s $HNHOME/etc/HyperNeWS/user.ps ~/.user.ps
+
+# Some other aesthetically pleasing things
+#   Don't bring up the file manager, console, and wastebasket
+if (! -e ~/.openwin-init) then
+	ln -s $HNHOME/share/openwin-init ~/.openwin-init
+endif
+#   Set follow-mouse instead of click-to-type, and set the
+#   background to a color not unlike the system stack color
+if (! -e ~/.Xdefaults) then
+	ln -s $HNHOME/share/Xdefaults ~/.Xdefaults
+endif
+
+# Start OpenWindows and redirect error messages
+openwin -cubesize large -dev /dev/fb staticvis >&! /tmp/HN.error
+
+exit

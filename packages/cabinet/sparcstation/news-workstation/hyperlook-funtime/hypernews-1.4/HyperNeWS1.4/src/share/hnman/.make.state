@@ -1,0 +1,13 @@
+.MAKE_VERSION:	VERSION-1.0
+install:.RECURSIVE draw install Makefile ../../../Makefile.param
+install:.RECURSIVE src install Makefile ../../../Makefile.param
+install:
+	mkdir /usr/newsdev/HyperNeWS1.4/rel/share/hnman
+	for i in draw src ; do  echo "Installing subdirectory $i"; (cd $i ; make install) ;  done
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE draw clean Makefile ../../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE src clean Makefile ../../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:
+	for i in draw src ; do  echo "Cleaning subdirectory $i"; (cd $i ; make clean) ;  done

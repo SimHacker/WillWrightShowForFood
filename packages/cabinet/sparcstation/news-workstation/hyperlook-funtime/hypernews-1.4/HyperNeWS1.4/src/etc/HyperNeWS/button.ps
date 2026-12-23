@@ -1,0 +1,293 @@
+
+% "@(#)button.ps 3.4 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	button.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define class Button, son of CardObject and childless.
+%	Note that a button has a button type. Instead I could have
+%	used a seperate class for each button type. The current 
+%	approach however, is somewhat simpler.
+%
+ 
+%######################################################################
+% The Button monitor is used in situations where two mouse clicks
+% follow too quickly and start overlapping.
+
+/ButtonMon createmonitor def
+
+/Button /CardObject
+dictbegin
+	/Matrix		[1 0 0 1 100 50] def
+	/Width		100 def
+	/Height		25 def
+	/Visible?	true def
+
+(Rounding of pushbuttons.)
+	/Round		10 idef
+
+(Size of the checkbox button.)
+	/ButtonWidth	14 idef
+
+(State of the button.)
+	/Value		0 idef
+	/Label		(Button) def
+
+(The type of button: /Push, /Drawing,
+/Check, or /Transparent.)
+	/ButtonType	/Push idef
+
+(The drawing shown by the button when
+it is a drawing button.)
+	/DrawingData	null idef
+dictend
+dictbegin
+
+/FillDrawing? true def
+
+%######################################################################
+% Drawing the button
+
+(--
+Set the current path to the path of the button)
+
+/Path {		% --
+	InitMatrix
+        ButtonType /Push eq {
+                Round Height Width min 2 div min
+		0 1 Width 1 sub Height 1 sub rrectpath
+        } {
+                0 1 Width 1 sub Height 1 sub rectpath
+        } ifelse
+} mdef
+
+(value --
+Draw the hilite of the button. This applies
+only to check boxes.)
+
+/DrawHilite {   % val --
+	NeedsDraw? {
+		0 ne newpath
+		2 Height ButtonWidth sub 2 div 2 copy
+		ButtonWidth dup rectpath
+		gsave FillColor SetColor fill grestore
+		Color SetColor stroke
+		3 -1 roll {
+			2 1 index ButtonWidth add moveto
+			ButtonWidth dup neg rlineto stroke
+			moveto ButtonWidth dup rlineto stroke
+		} {pop pop} ifelse
+	} {pop} ifelse
+} mdef
+
+(boolean --
+Draws a push button. It the boolean argument is false
+the button is drawn inverted.)
+
+/DrawPushButton {	% boolean --
+	gsave
+	dup FillColor Color ifelse SetColor 
+	Path
+	gsave fill grestore
+	Color FillColor ifelse SetColor 
+	gsave stroke grestore Clip
+	SetFont
+	Width 2 div Height 2 div
+	FontSize 2 div sub 
+	currentfont fontdescent add moveto
+	Label cshow
+	grestore
+} mdef
+
+(--
+Draw the button.)
+
+/Draw {	% --
+	NeedsDraw? {
+		gsave
+		ButtonType /Push eq {
+			true DrawPushButton
+		} {
+		ButtonType /Check eq {
+			Path Clip SetFont
+			Value DrawHilite
+			ButtonWidth 7 add Height 
+			ButtonWidth sub 2 div moveto
+			Label show
+		} {     
+		ButtonType /Drawing eq {
+			DrawingData null ne {
+				% erase if there is more than one drawing.
+				Path Clip DrawingData /Members get
+				dup length 1 gt FillDrawing? and {
+					clippath FillColor SetColor fill
+				} if
+				dup length 1 sub Value min get
+				dup begin matrix currentmatrix
+					Matrix concat 0 0 w h rectpath
+					setmatrix PathBBox pop pop
+				end neg exch neg exch
+				2 add translate
+				Drawing begin DrawDrawing end
+			} if
+		} {     
+		} ifelse} ifelse} ifelse
+		grestore
+	} if
+} mdef
+
+%######################################################################
+% Interaction.
+
+/TrackMouse {   % proc -- bool
+        4 dict begin
+                gsave true 1 index cvx exec grestore
+                /TP exch def
+                /IP true def
+                currentcursorlocation {
+                        gsave pointinpath IP ne {
+                                /IP IP not store
+                                gsave IP /TP load cvx exec grestore
+                        } if    
+                        grestore
+                } GetAnimated waitprocess pop IP
+        end             
+} cdef           
+
+(--
+Called when the user clicks the left mouse
+button in this button. An 'Action' message
+is send to the button when the mouse click
+is successful.)
+
+/OnMouse {	% --
+	ButtonMon {
+	SetCanvas 
+        ButtonType /Push eq {
+                Path {not DrawPushButton} TrackMouse {
+			true DrawPushButton
+			gsave newpath
+                        [0] /Action Self Send
+			grestore
+                } if
+        } {
+        ButtonType /Check eq {
+                newpath Path {
+                        {Value 1 min 1 add 2 mod} {Value} ifelse DrawHilite
+                } TrackMouse
+                dup {Value 1 min 1 add 2 mod} {Value} ifelse
+                /Value 1 index store DrawHilite
+                {gsave newpath [Value] /Action Self Send grestore} if
+        } {     
+        ButtonType /Drawing eq {
+		DrawingData null ne {
+			Path {} TrackMouse {
+				Value 1 add DrawingData /Members get length mod
+				dup Value ne {                                 
+					/Value exch store Draw                 
+				} {pop} ifelse                
+				gsave newpath
+				[Value] /Action Self Send     
+				grestore
+			} if                             
+		} {
+			gsave newpath
+			[Value] /Action Self Send     
+			grestore
+		} ifelse
+        } {                                      
+        ButtonType /Transparent eq {
+                Path {} TrackMouse {
+			gsave newpath
+                        [0] /Action Self Send
+			grestore
+                } if                         
+        } {                                  
+        } ifelse} ifelse} ifelse} ifelse
+	} monitor
+} mdef
+
+%######################################################################
+% Changing the button value
+
+(nr/boolean --
+Change the value of the button. This does
+not apply to push-buttons. A boolean value
+is translated into 0 or 1.)
+
+/SetValue {	% nr/boolean --
+	dup type /booleantype eq {1 0 ifelse} if
+	dup Value eq {pop} {
+		ButtonType dup /Push eq {
+			pop pop
+		} {
+		dup /Check eq {
+			pop /Value 1 index store DrawHilite
+		} {
+		/Drawing eq {
+			/Value exch store Draw
+		} {pop} ifelse } ifelse} ifelse
+	} ifelse
+} mdef
+
+%######################################################################
+% Put a drawing in the button.
+
+(--
+Change the size of the button to fit the
+drawing. This only applies to drawing-type
+buttons.)
+
+/BestSize {	% --
+	gsave SetCanvas newpath
+	DrawingData null ne {
+		0 0 DrawingData /Members get {
+			newpath
+			begin Matrix SetMatrix 0 0 w h rectpath end
+			InitMatrix PathBBox 
+			Points2Rect 4 2 roll pop pop
+			exch 4 -1 roll max 3 1 roll max
+		} forall
+	} {Width Height} ifelse
+	grestore
+	5 5 AddPoints Size
+} mdef
+
+(--
+Paste the clipboard contents into the button
+if it is a drawing.  If the clipboard does not
+contain a drawing, the message is passed on
+to the current card of the stack.)
+
+/PasteObj {	% --
+	[/Drawing] /Get /Clipboard Send
+} mdef
+
+/ClipboardDrawingData { % drawing --
+	[null] /SelectObject MyStack Send
+	MyStack /Updated? true put
+	CopyDrawing
+	/ButtonType /Drawing store
+	/DrawingData exch store
+	BestSize
+	[Self] /SelectObject MyStack Send
+} def
+
+/ClipboardWrongType { % --
+	[] /PasteObj MyStack /CurrentCard get Send
+} def
+
+%######################################################################
+% Get info.
+
+(--
+Show info on the button.)
+
+/Info {		% --
+	[] /Init /ButtonInfo Send
+} mdef
+
+dictend DefineClass
+

@@ -1,0 +1,11 @@
+hnterm.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+child.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+history.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+screen.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+display.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+signal.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+utmp.o-CPP: -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -I/usr/local/quintus/newsdev/openwin2/include
+hnterm-LD: /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/lib/intf/libhn.a
+hnterm-COMP: /usr/lib/crt0.o
+/usr/newsdev/HyperNeWS1.4/dev/lib/libhn.a: .RECURSIVE ../../lib/intf /usr/newsdev/HyperNeWS1.4/dev/lib/libhn.a Makefile ../../Makefile.param
+../../lib/intf/libhn.a: .RECURSIVE ../../lib/intf libhn.a Makefile ../../Makefile.param

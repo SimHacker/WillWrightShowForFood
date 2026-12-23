@@ -1,0 +1,33 @@
+BeginDrawing
+MX 0 0 244.4475 300 false BL false WH 1 DR [
+MX 0 128 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 10.5 1 98.7922 27.9999 true BL false WH 1 /Times-Roman /Left [(BackGround)] TE
+] ME
+MX 0 64 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 38.5 1 37.5834 27.9999 true BL false WH 1 /Times-Roman /Left [(Card)] TE
+] ME
+MX 0 0 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 18.5 1 89.1252 27.9999 true BL false WH 1 /Times-Roman /Left [(CardObject)] TE
+] ME
+MX 0 192 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 34.5 1 42.9581 27.9999 true BL false WH 1 /Times-Roman /Left [(Stack)] TE
+] ME
+MX 0 268 116 32 true BL true WH 1 RE
+MX 34.5 269 47.2696 27.9999 true BL false WH 1 /Times-Roman /Left [(Client)] TE
+MX 56 192 0 -32 true BL true 0.88 0.88 0.88 0.89 1 1 LI
+MX 56 128 0 -32 true BL true 0.88 0.88 0.88 0.89 1 1 LI
+MX 116 80 32 -28 true BL false WH 1 1 AR
+MX 116 144 68 -60 true BL false WH 1 1 AR
+MX 116 208 88 -96 true BL false WH 1 1 AR
+MX 116 20 32 32 true BL false WH 1 0 AR
+MX 116 12 68 72 true BL false WH 1 0 AR
+MX 116 4 88 108 true BL false WH 1 0 AR
+MX 192 0 52.4475 63.9999 true BL false WH 1 /Times-Roman /Left [(possible) (parent) (links)] TE
+0 -1 1 0 50 260 36 23.9999 true BL false WH 1 /Times-Roman /Left [(.........)] TE
+MX 56 256 0 12 true BL true WH 1 2 LI
+] ME
+EndDrawing

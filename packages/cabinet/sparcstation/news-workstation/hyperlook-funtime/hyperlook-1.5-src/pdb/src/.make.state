@@ -1,0 +1,29 @@
+.MAKE_VERSION:	VERSION-1.0
+vscroll.ps:	/usr/ui/work/dev/pdb/include/hyperlook.h /usr/ui/work/dev/pdb/include/pdb/news.h /usr/ui/work/dev/pdb/include/pdb/graphics.h /usr/ui/work/dev/pdb/include/pdb/postscript.h /usr/ui/work/dev/pdb/include/pdb/stdpdb.h /usr/ui/work/dev/pdb/include/pdb/tnt/ClassObject.h /usr/ui/work/dev/pdb/include/pdb/ambiguous.h util.h vscroll.h 
+	/usr/ui/work/dev/pdb/bin/pdb -I/usr/ui/work/dev/pdb/include vscroll.pdb -o vscroll.ps
+../hscroll.ps:	/usr/ui/PdB/include/pdb/news.h /usr/ui/PdB/include/pdb/graphics.h /usr/ui/PdB/include/pdb/postscript.h /usr/ui/PdB/include/pdb/stdpdb.h util.h hscroll.h 
+	/usr/ui/PdB/bin/pdb hscroll.pdb -o - | sed -e "s/\<store\>/promote/g" > ../hscroll.ps
+../List.class:	/usr/ui/PdB/include/pdb/news.h /usr/ui/PdB/include/pdb/graphics.h /usr/ui/PdB/include/pdb/postscript.h /usr/ui/PdB/include/pdb/stdpdb.h util.h component.h vscroll.h 
+	/usr/ui/PdB/bin/pdb list.pdb -o - | sed -e "s/\<store\>/promote/g" > ../List.class
+.BUILT_LAST_MAKE_RUN:
+install:
+	install -m 0664 vscroll.ps hscroll.ps List.class Text.class Field.class /usr/ui/work/HyperLook/src/HyperLook
+clean:
+	/bin/rm -f vscroll.ps hscroll.ps List.class Text.class Field.class *.o *.s core a.out lex.yy.c y.tab.c ,* *~
+../Text.class:	/usr/ui/PdB/include/pdb/news.h /usr/ui/PdB/include/pdb/graphics.h /usr/ui/PdB/include/pdb/postscript.h /usr/ui/PdB/include/pdb/stdpdb.h util.h component.h vscroll.h 
+	/usr/ui/PdB/bin/pdb text.pdb -o - | sed -e "s/\<store\>/promote/g" > ../Text.class
+hscroll.ps:	/usr/ui/work/dev/pdb/include/hyperlook.h /usr/ui/work/dev/pdb/include/pdb/news.h /usr/ui/work/dev/pdb/include/pdb/graphics.h /usr/ui/work/dev/pdb/include/pdb/postscript.h /usr/ui/work/dev/pdb/include/pdb/stdpdb.h /usr/ui/work/dev/pdb/include/pdb/tnt/ClassObject.h /usr/ui/work/dev/pdb/include/pdb/ambiguous.h util.h hscroll.h 
+	/usr/ui/work/dev/pdb/bin/pdb -I/usr/ui/work/dev/pdb/include hscroll.pdb -o hscroll.ps
+../vscroll.ps:	/usr/ui/PdB/include/pdb/news.h /usr/ui/PdB/include/pdb/graphics.h /usr/ui/PdB/include/pdb/postscript.h /usr/ui/PdB/include/pdb/stdpdb.h util.h vscroll.h 
+	/usr/ui/PdB/bin/pdb vscroll.pdb -o - | sed -e "s/\<store\>/promote/g" > ../vscroll.ps
+List.class:	/usr/ui/work/dev/pdb/include/hyperlook/List.h /usr/ui/work/dev/pdb/include/hyperlook/CardObject.h /usr/ui/work/dev/pdb/include/hyperlook.h /usr/ui/work/dev/pdb/include/pdb/news.h /usr/ui/work/dev/pdb/include/pdb/graphics.h /usr/ui/work/dev/pdb/include/pdb/postscript.h /usr/ui/work/dev/pdb/include/pdb/stdpdb.h /usr/ui/work/dev/pdb/include/pdb/tnt/ClassObject.h /usr/ui/work/dev/pdb/include/pdb/ambiguous.h util.h vscroll.h 
+	/usr/ui/work/dev/pdb/bin/pdb -I/usr/ui/work/dev/pdb/include List.pdb -o List.class
+go:
+	/usr/ui/work/dev/bin/reclass Text
+.BUILT_LAST_MAKE_RUN:
+Text.class:	/usr/ui/work/dev/pdb/include/hyperlook/Text.h /usr/ui/work/dev/pdb/include/hyperlook/CardObject.h /usr/ui/work/dev/pdb/include/hyperlook.h /usr/ui/work/dev/pdb/include/pdb/news.h /usr/ui/work/dev/pdb/include/pdb/graphics.h /usr/ui/work/dev/pdb/include/pdb/postscript.h /usr/ui/work/dev/pdb/include/pdb/stdpdb.h /usr/ui/work/dev/pdb/include/pdb/tnt/ClassObject.h /usr/ui/work/dev/pdb/include/pdb/ambiguous.h util.h vscroll.h 
+	/usr/ui/work/dev/pdb/bin/pdb -I/usr/ui/work/dev/pdb/include Text.pdb -o Text.class
+Field.class:	/usr/ui/work/dev/pdb/include/hyperlook/Field.h /usr/ui/work/dev/pdb/include/hyperlook/CardObject.h /usr/ui/work/dev/pdb/include/hyperlook.h /usr/ui/work/dev/pdb/include/pdb/news.h /usr/ui/work/dev/pdb/include/pdb/graphics.h /usr/ui/work/dev/pdb/include/pdb/postscript.h /usr/ui/work/dev/pdb/include/pdb/stdpdb.h /usr/ui/work/dev/pdb/include/pdb/tnt/ClassObject.h /usr/ui/work/dev/pdb/include/pdb/ambiguous.h util.h 
+	/usr/ui/work/dev/pdb/bin/pdb -I/usr/ui/work/dev/pdb/include Field.pdb -o Field.class
+../Field.class:	/usr/ui/PdB/include/pdb/news.h /usr/ui/PdB/include/pdb/graphics.h /usr/ui/PdB/include/pdb/postscript.h /usr/ui/PdB/include/pdb/stdpdb.h util.h component.h 
+	/usr/ui/PdB/bin/pdb field.pdb -o - | sed -e "s/\<store\>/promote/g" > ../Field.class

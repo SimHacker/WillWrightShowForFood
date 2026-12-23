@@ -1,0 +1,255 @@
+#include <hyperlook.h>
+#include "util.h"
+
+#define _vscrollbar_
+#include "vscroll.h"
+
+extern "PostScript" {/VScrollBar dictbegin};
+
+#define SIZE	19
+
+#define ACTIVE	((VScrollH > (SIZE*3)) && (VScrollMax > 0))
+
+/* these can be redefined to change behaviour */
+float VScrollX = 0;
+float VScrollY = 0;
+float VScrollH = 100;
+float VScrollValue = 0;
+float VScrollMax = 100;
+float VScrollPageSize = 25;
+float VScrollLineSize = 1;
+
+/* These aplly to both Vertical and Horizontal scrollbars */
+colortype ScrollColor = rgbcolor(0.5,0.5,0.5);
+colortype ScrollStroke = rgbcolor(0, 0, 0);
+colortype ScrollFill = rgbcolor(0.95,0.95,0.95);
+int ScrollPreview = 2;
+
+/********************************************************************
+ * Scroll bar
+ */
+
+int VScrollPos = -2;
+
+void VScrollDownArrowPath()
+{
+	moveto(SIZE/2,5);
+	rlineto(6,6);
+	rlineto(-3,0);
+	rlineto(0,3);
+	rlineto(-6,0);
+	rlineto(0,-3);
+	rlineto(-3,0);
+	rlineto(6,-6);
+}
+
+void VScrollUpArrowPath()
+{
+	moveto(SIZE/2,VScrollH-4);
+	rlineto(6,-6);
+	rlineto(-3,0);
+	rlineto(0,-3);
+	rlineto(-6,0);
+	rlineto(0,3);
+	rlineto(-3,0);
+	rlineto(6,6);
+}
+
+int VScrollVal2Pos(float val)
+{
+	return ACTIVE ? 
+		(SIZE + 1 + (((VScrollMax - max(0,min(VScrollMax,val))) * 
+			(VScrollH - ((SIZE*3)-2))) /
+		 	  VScrollMax)) : -1;
+}
+
+int VScrollPos2Val(float pos)
+{
+	return max(0,min(VScrollMax,
+		round((((VScrollH - (SIZE-1)) - (pos + (SIZE-2))) *
+		      VScrollMax) / (VScrollH - ((SIZE *3)-2)))));
+}
+
+void VScrollDraw()
+{
+	gsave(); initclip(); newpath();
+	translate(VScrollX,VScrollY);
+
+	if (VScrollH > (SIZE * 2)) {
+		if (ACTIVE) {
+			rectpath(1,1,SIZE-2,SIZE-2);
+			rectpath(1,VScrollH-1,SIZE-2,2-SIZE);
+			fill(ScrollFill); 
+			rectpath(1,SIZE,SIZE-2,VScrollH-(SIZE*2));
+			fill(ScrollColor);
+		} else {
+			rectpath(0,1,SIZE-1,VScrollH-1);
+			fill(ScrollFill); 
+		}
+
+		moveto(1,SIZE);
+		rlineto(SIZE-2,0);
+		moveto(1,VScrollH-(SIZE-1));
+		rlineto(SIZE-2,0);
+		VScrollDownArrowPath(); 
+		VScrollUpArrowPath();
+	} else {
+		rectpath(0,0,SIZE,VScrollH);
+		fill(ScrollFill);
+	}
+	rectpath(0,1,SIZE-1,VScrollH-1);
+	stroke(ScrollStroke);
+
+	if (ACTIVE) {
+		promote(/VScrollPos,VScrollVal2Pos(VScrollValue));
+		rectpath(1,VScrollPos,SIZE-3,SIZE-3);
+		gsave(); fill(ScrollFill); grestore();
+		stroke();
+	} else
+		promote(/VScrollPos,-1);
+
+	grestore();
+}
+
+void VScrollUpd(int p)
+{
+	if (p < 0) {
+		rectpath(1,SIZE,SIZE-2,VScrollH-(SIZE*2));
+		fill(ScrollFill);
+	} else {
+		if (VScrollPos < 0)
+			rectpath(1,SIZE,SIZE-2,VScrollH-(SIZE*2));
+		else
+			rectpath(1,VScrollPos-1,SIZE-2,SIZE-2);
+		fill(ScrollColor);
+		rectpath(1,p,SIZE-3,SIZE-3);
+		gsave(); fill(ScrollFill); grestore();
+		stroke(ScrollStroke);
+	}
+	promote(/VScrollPos,p);
+}
+
+void VScrollUpdate()
+{
+
+	int p = VScrollVal2Pos(VScrollValue);
+
+	if (p != VScrollPos) {
+		gsave(); initclip(); newpath();
+		translate(VScrollX,VScrollY);
+		VScrollUpd(p);
+		grestore();
+	}
+}
+
+/********************************************************************
+ * Scrollbar tracking
+ */
+
+float HScrollDy;
+
+void VScrollJump(int dist)
+{
+	promote(/VScrollValue,VScrollValue + dist);
+}
+
+void VScrollUp(int n)
+{
+	if (n = min(n,VScrollValue)) {
+		gsave(); VScrollJump(-n); grestore();
+		if ((n = VScrollVal2Pos(VScrollValue)) != VScrollPos)
+			VScrollUpd(n);
+	}
+}
+
+void VScrollDown(int n)
+{
+	if (n = min(n,VScrollMax - VScrollValue)) {
+		gsave(); VScrollJump(n); grestore();
+		if ((n = VScrollVal2Pos(VScrollValue)) != VScrollPos)
+			VScrollUpd(n);
+	}
+}
+
+void VScrollThumbTrack()
+{
+	int n = VScrollPos2Val(tracky + HScrollDy);
+	if (ScrollPreview >= 1) {
+		if (n -= VScrollValue) {
+			gsave(); VScrollJump(n); grestore();
+			if ((n = VScrollVal2Pos(VScrollValue)) != VScrollPos)
+				VScrollUpd(n);
+		}
+	} else if ((n = VScrollVal2Pos(n)) != VScrollPos)
+		VScrollUpd(n);
+}
+
+boolean VScrollOnMouse()
+{
+	int i;
+
+	gsave(); initclip(); newpath();
+	translate(VScrollX,VScrollY);
+	if (!pointinrect(LastX,LastY,0,0,SIZE,VScrollH)) {
+		grestore();
+		return false;
+	}
+
+	if (LastY < SIZE) {
+		/* down */
+		newpath(); VScrollDownArrowPath();
+		fill(ScrollStroke);
+		gsave();
+		track_timed(ScrollThresh,ScrollDelay,
+			[VScrollLineSize,cvx(/VScrollDown)]);
+		grestore();
+		newpath(); VScrollDownArrowPath();
+		gsave(); fill(ScrollFill); grestore(); 
+		stroke(ScrollStroke);
+	} else if (LastY > (VScrollH - SIZE)) {
+		/* up */
+		newpath(); VScrollUpArrowPath();
+		fill(ScrollStroke);
+		gsave();
+		track_timed(ScrollThresh,ScrollDelay,
+			[VScrollLineSize,cvx(/VScrollUp)]);
+		grestore();
+		newpath(); VScrollUpArrowPath();
+		gsave(); fill(ScrollFill); grestore(); 
+		stroke(ScrollStroke);
+	} else if (ACTIVE) {
+		if (LastY < VScrollPos) {
+			/* page down */
+			if (ScrollPreview >= 2) {
+				for (i = 0 ; i < VScrollPageSize ; i++)
+					VScrollDown(1);
+			} else
+				VScrollDown(VScrollPageSize);
+		} else if (LastY > (VScrollPos + (SIZE-3))) {
+			/* page up */
+			if (ScrollPreview >= 2) {
+				for (i = 0 ; i < VScrollPageSize ; i++)
+					VScrollUp(1);
+			} else
+				VScrollUp(VScrollPageSize);
+		} else {
+			/* thumb */
+			promote(/HScrollDy,VScrollPos - LastY);
+			track(/VScrollThumbTrack);
+			if (ScrollPreview < 1) {
+				i = VScrollPos2Val(VScrollPos) - VScrollValue;
+				if (i) {
+					gsave(); VScrollJump(i); grestore();
+					i = VScrollVal2Pos(VScrollValue);
+					if (i != VScrollPos)
+						VScrollUpd(i);
+				}
+			}
+		}
+	}
+	grestore();
+	return true;
+}
+
+/* end of VScrollBar dictionary */
+extern "PostScript" {dictend def};

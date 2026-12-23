@@ -1,0 +1,130 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/GraphObject.class: graphical objects: a matrix, a canvas, a script, help; ScriptInfo and HelpInfo open ScriptProps and HelpProps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/GraphObject.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /RootObject FindBaseClass [ ] classbegin
+    (The matrix which defines the coordinate
+system in which the object is displayed.)
+    /Matrix [ 1 0 0 1 0 0 ] doc inst pers def
+    (The width of the object in its own
+coordinate system.)
+    /Width 0 doc inst pers def
+    (The height of the object in its own
+coordinate system.)
+    /Height 0 doc inst pers def
+    (A reference to the stack to which this
+object belongs. For stacks, this is identical
+to 'Self'.)
+    /MyStack null doc inst def
+    /ClassDocumentation (This is the graphical object class.) def
+    (The default help text for this object.) /ClassHelpText (This is a graphical object.) doc def
+    (Help text describing the object.) /HelpText null doc pers def
+    (-- str|null
+Return some help text fordescribing the object.
+Redefine this in your script if you want to
+provide help for an object.)
+    /GetHelpText {
+        HelpText dup null ne { (
+
+--
+) append ClassHelpText append (
+) append } if
+    } doc def
+    (--
+Show the help text properties for this object.)
+    /HelpInfo { NIL /Init /HelpProps Send } doc def
+    (-- x
+The x coordinate of the object, on the stack.)
+    /x { Matrix 4 get } doc def
+    (-- x
+The y coordinate of the object, on the stack.)
+    /y { Matrix 5 get } doc def
+    (--
+Set the current transformation matrix to
+the object's coordinate system.)
+    /InitMatrix { Matrix SetMatrix 0 -1 translate } doc def
+    (-- canvas
+Return the canvas on which the object draws.)
+    /MyCanvas { MyStack /MyCanvas get } doc def
+    (--
+Set the current canvas to the object's canvas,
+and initialize the coordinate system.)
+    /SetCanvas { currentcanvas MyCanvas ne { MyCanvas setcanvas } if InitMatrix } doc def
+    (string -- boolean
+Change the script of the object. Returns 
+true if successful.)
+    /SetScript {
+        dup length string copy { (
+) anchorsearch { pop } { exit } ifelse } loop
+        Script /Script 3 -1 roll promote /ScriptError //nullstring store
+        ReInit ScriptError //nullstring eq dup {
+            Self /ProtectedDicts known { Self /ProtectedDicts undef ( ProtectedDicts) } {
+                //nullstring
+            } ifelse
+            Self {
+                pop ProtectedDicts {
+                    1 index known {
+                        true /superclasses self send
+                        2 1 index length 2 sub getinterval { 2 index known { not exit } if } forall
+                        { exch 1 index ( %) sprintf append exch exit } if
+                    } if
+                } forall
+                pop
+            } forall
+            dup length 0 gt {
+                (Invalid names in script: ) exch append /ScriptError exch def
+                not
+            } { pop } ifelse
+        } if
+        dup not {
+            /Script 3 -1 roll promote ScriptError /ScriptError //nullstring store
+            ReInit /ScriptError exch store
+        } { exch pop } ifelse
+    } doc def
+    (--
+Show the script for this object.)
+    /ScriptInfo { NIL /Init /ScriptProps Send } doc def
+    /NewGroup {
+        dictbegin
+            /Type /Drawing def
+            /w Width def
+            /h Height def
+            /Matrix [ 1 0 0 1 Matrix 4 get Matrix 5 get ] def
+            /Fill? false def
+            /Stroke? false def
+            /FillColor FillColor def
+            /StrokeColor Color def
+            /LineWidth 1 def
+        dictend
+    } def
+    (--
+Called on a mouse double click.)
+    /OnMouse2 { NIL /OnMouse Self Send } doc def
+    (--
+Called on stack size change.)
+    /OnStackSize nullproc doc def
+    (--
+Called on stack iconification.)
+    /OnStackIconify nullproc doc def
+    (--
+Called on stack deiconification.)
+    /OnStackDeIconify nullproc doc def
+classend

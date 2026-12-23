@@ -1,0 +1,153 @@
+
+% "@(#)pulldown.ps 3.4 7/10/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	pulldown.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define class PullDown, son of CardObject, childless.
+%
+
+/PullDown /CardObject
+dictbegin
+	/Matrix		[1 0 0 1 100 50] def
+	/Width		140 def
+	/Height		25 def
+	/Visible?	true def
+
+	/FontName	/Times-Roman def
+	/FontSize	18 def
+
+(The size of the shadow.)
+	/ShadowSize	3 idef
+
+(The color of the shadow.)
+	/ShadowColor	[.6 .6 .6 .6] idef
+
+(True if the label is to be changed
+when the user makes a selection.)
+	/SetLabel?	true idef
+
+(A list of menu items. A single '-'
+will appear as a horizontal line.)
+	/Value		[(one) (two) (-) (three)] idef
+
+	/Label		(pulldown) def
+dictend
+dictbegin
+
+%######################################################################
+% Drawing the object.
+
+(--
+Draw the label of the object. Usually
+called after a 'SetValue'.)
+
+/DrawValue {	% --
+	NeedsDraw? {
+		gsave
+		1 ShadowSize 
+		Width 1 sub ShadowSize sub Height 1 sub ShadowSize sub 
+		rectpath gsave FillColor SetColor fill grestore
+		Clip Color SetColor
+		SetFont
+		Width ShadowSize sub 2 div Height ShadowSize add 2 div
+		FontSize 2 div sub 
+		currentfont fontdescent 2 div add moveto
+		Label cshow
+		grestore
+	} if
+} mdef
+
+(--
+Draw the object.)
+
+/Draw {
+	NeedsDraw? {
+		gsave
+		ShadowSize 0 gt {
+			ShadowSize 0 Width ShadowSize sub Height ShadowSize sub
+			rectpath ShadowColor SetColor fill
+		} if
+		0 ShadowSize Width ShadowSize sub Height ShadowSize sub
+		rectpath stroke DrawValue
+		grestore
+	} if
+} mdef
+
+%######################################################################
+% Interaction.
+
+%
+% A menu item is selected.
+%
+
+/DoSelect {	% string --
+	SetCanvas initgraphics
+	SetLabel? {/Label 1 index store} if
+	[exch] /Action Self Send
+} cdef
+
+%
+% Create a menu.
+%
+
+/MakeMenu {     % -- menu
+        [Value {
+                dup (-) eq {pop MenuLine} {
+                        MenuActive [2 index /DoSelect cvx] cvx
+                } ifelse
+        } forall] /new GNMenu send
+} cdef
+
+%
+% Handle mouse click.
+%
+
+/OnMouse {	% --
+	SetCanvas initgraphics
+	MakeMenu 
+	framebuffer setcanvas MyCanvas getcanvaslocation
+	Matrix 4 get Matrix 5 get AddPoints ShadowSize add
+	/showxy 4 -1 roll send
+	SetCanvas initgraphics Draw
+} cdef
+
+%######################################################################
+% Set the value of the object.
+
+(name/string/text --
+If the argument is a name or a string the
+label of the object is changed (only if
+the string occurs in the menu). If the
+argument is text, the menu is changed.)
+
+/SetValue {	% name/string/text --
+	dup type /nametype eq {100 string Cvs} if
+	dup type /stringtype eq {
+		dup Value Member SetLabel? not or {
+			dup Label ne {
+				/Label exch store
+				DrawValue
+			} {pop} ifelse
+		} {pop} ifelse
+	} {
+		% Remove blank lines
+		[exch {dup () eq {pop} if} forall]
+		/Value exch store
+	} ifelse
+} mdef
+
+%######################################################################
+% Get Info.
+
+(--
+Show info on the object.)
+
+/Info {
+	NIL /Init /PullDownInfo Send
+} mdef
+
+dictend DefineClass
+

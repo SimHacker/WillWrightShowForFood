@@ -1,0 +1,14 @@
+#include <tnt/ClassObject.h>
+
+extern class Foo : ClassObject {
+    Foo *NewObject (char *);
+};
+
+extern class Bar : Foo {
+    Bar *NewObject (int);
+};
+
+void test()
+{
+    Bar *b = new Bar(5, "hi");
+}

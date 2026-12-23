@@ -1,0 +1,16 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimTNTPanel.class: a TNT panel wrapped as a HyperLook object
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTPanel.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+ClassPanel [ ] classbegin
+    /FocusNoticeable? false def
+    /FocusForwardable? false def
+    /Numb? {
+        /Control /modifierdown? ClassKeyboard send
+        { pop true } { pop /Iconized? Parent /Target get send } ifelse
+    } def
+    /TrackStart { dup Numb? { pop false } { /TrackStart super send } ifelse } def
+    /MenuStart { dup Numb? { false } { /MenuStart super send } ifelse } def
+classend

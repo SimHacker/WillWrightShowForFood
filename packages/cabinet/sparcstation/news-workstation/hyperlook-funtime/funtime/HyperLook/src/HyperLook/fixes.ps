@@ -1,0 +1,84 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/fixes.ps: fixes and compatibility for OpenWindows 2 and 3: paths, clipping, matrices, the system date, method compilation
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/fixes.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop [ ClassUI ClassCanvas ClassTrackInterest ClassFocus KeyService TrackService ] pop /EmptyPath {
+    emptypath { true } { pathbbox 3 -1 roll eq 3 1 roll eq and } ifelse
+} def
+/PathBBox { emptypath { 0 0 0 0 } { pathbbox } ifelse newpath } def
+/ClipCanvas { EmptyPath { newpath -10000 -10000 -1 -1 rectpath } if clipcanvas } def
+/Cvr { cvr 10 string cvs cvr } def
+/Clip { clip newpath } def
+/SetMatrix { initmatrix concat } def
+V2? { /ExitPsh { 0.001 sleep newprocessgroup currentfile closefile } def } {
+    /ExitPsh { [ 0 10000 ] sleep newprocessgroup currentfile closefile } def
+} ifelse
+/rrectpath {
+    matrix currentmatrix 6 1 roll 4 2 roll translate
+    10 dict begin
+        /h 1 index def
+        /w 2 index def
+        abs exch abs min 2 div min /r exch def
+        mark r w 0 lt { neg } if
+        0 moveto
+        w 0 w h r arcto w h 0 h r arcto 0 h 0 0 r arcto 0 0 w 0 r arcto closepath
+        cleartomark
+    end
+    setmatrix
+} def
+/HNBegin { (Invalid stack version %) sprintf /LoadError exch store stop } def
+/HNBEGIN { HLBEGIN } def
+/HNEND {
+    dup /ObjectDict get /#StackEditor known not {
+        /StackEditor FindBaseClass dup null ne {
+            /new exch send
+            dup /ObjectName /#StackEditor put
+            [ exch ] /InsertNewObject 2 index Send
+        } { pop } ifelse
+    } if
+HLEND
+} def
+/SuperDo { { load } /class self send send exec } def
+/&SysDate { SysDate } def
+V2? not {
+    /SystemClass where not {
+        /ClassUtilsDict /classbegin load { dup type /dicttype eq { exit } { pop } ifelse } forall
+        def
+        /methodcompileall { ClassUtilsDict begin methodcompileall end } def
+    } { /methodcompileall { /compileclass SystemClass send } def } ifelse
+} if
+/setitemlist {
+    /invalidate self send
+    /ItemListValid? unpromote Placement dup /Absolute eq exch /Calculated eq or {
+        dup length 2 idiv dup array /ItemList exch promote 1 sub 0 1 3 2 roll {
+            2 copy 2 mul 2 getinterval aload pop exch /NewItem self send
+            dup 3 -1 roll /SetLayoutData self send
+            ItemList 3 1 roll put
+        } for
+        pop
+    } {
+        dup length dup array /ItemList exch promote 1 sub 0 1 3 2 roll {
+            2 copy get /NewItem self send
+            ItemList 3 1 roll put
+        } for
+        pop
+    } ifelse
+} /installmethod ClassItemGroup send

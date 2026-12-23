@@ -1,0 +1,447 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% "@(#)hndrawobj.script 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+% This file contains specialized code for each object type.
+% The routines below may be activated using EditSend (see bottom of
+% this file). The standard behaviours of the objects (as defined
+% by GoodNeWS) can still be accessed using DrawSend.
+
+%----------------------------------
+% The EditClasses dict contains code
+% for each object plus code which
+% applies to all objects.
+
+/EditClasses 100 dict begin
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Default behaviours.
+
+/Info nullproc def
+/SetText systemdict /pop get def
+/SetFontSize systemdict /pop get def
+
+%----------------------------------
+% Matrix operations
+
+/PaperPt {	% ox oy -- px py
+	% translate a point in object coordinates to paper coordinates
+	Matrix transform
+} def
+
+/Translate {	% dx dy --
+	% move the object a distance dx,dy (paper coordinates)
+	Matrix aload pop 8 -2 roll AddPoints Matrix astore pop
+} def
+
+/Size {		% w h -- bool
+	% change the size of an object
+	2 copy h ne exch w ne or {
+		/h exch store /w exch store true
+	} {pop pop false} ifelse
+} def
+
+/Move {		% px py -- bool
+	% move the object to point px,py (paper coordinates)
+	2 copy Matrix 5 get ne exch Matrix 4 get ne or {
+		Matrix 5 3 -1 roll put Matrix 4 3 -1 roll put true
+	} {pop pop false} ifelse
+} def
+
+%----------------------------------
+% Flip object
+
+/Flip {		% --
+	[0 -1 -1 0 w h] Matrix dup concatmatrix pop
+	w h /w exch store /h exch store
+} def
+
+%----------------------------------
+% Start/End points
+
+/StartPoint {	% -- px py
+	0 0 PaperPt
+} def
+
+/EndPoint {	% -- px py
+	0 0 PaperPt
+} def
+
+%----------------------------------
+% Editing markers
+
+/MarkerEditNr null def
+
+/MarkerEditPath {	% pt1 pt2 --
+	% set the path to the objects path when stretched to fit pt1,pt2
+	Points2Rect rectpath
+} def
+
+/MarkerEdit {	% nr -- bool
+	% edit marked nr return true if the object has changed
+	/MarkerEditNr 1 index store
+	{{w h}{0 0}{0 h}{w 0}} 1 index get exec {
+		erasepage AnimateX AnimateY MarkerEditPath stroke
+		(%,%) [AnimateX AnimateY AnX AnY SubPoints abs exch abs exch]
+		sprintf ShowAtCursor
+	} {SnapToGrid} Animate {
+		{2 copy w h 4 2 roll SubPoints}
+		{0 0 4 2 roll}
+		{0 3 1 roll exch h 2 index sub}
+		{0 exch w 3 index sub exch}
+	} 4 -1 roll get exec
+	Size 3 1 roll PaperPt Move or
+} def
+
+/MarkerPoints {	%  -- list
+	% These are the defined marker points (each corner)
+	[[0 0 PaperPt]
+		w 0 ne h 0 ne or {[w h PaperPt]} if
+		w 0 ne h 0 ne and {[w 0 PaperPt][0 h PaperPt]} if
+	]
+} def
+
+/WidePath {	% --
+	% The path of the object (made big enough to click in)
+	Path
+} def
+
+/BoundPath {	% --
+	LineWidth 2 div 1 max round dup
+	h 0 ge {neg} if exch w 0 ge {neg} if exch
+	w h 3 index neg dup add 3 index neg dup add AddPoints rectpath
+} def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Rectangles
+
+/DrawRect 20 dict begin
+currentdict end def	% DrawRect
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Rounded corner rectangles
+
+/DrawRRect 20 dict begin
+
+/CornerPt {	% -- cx cy
+	% The position of the point which stretches the roundness of the rect
+	Corner w abs h abs min 2 div min dup 
+	h 0 lt {neg} if exch
+	w 0 lt {neg} if exch
+} def
+
+/MarkerPoints {	% -- list
+	% marker points
+	EditClasses /MarkerPoints get exec
+	[w 0 ne h 0 ne Corner 0 ne and and {[CornerPt PaperPt]} if] append
+} def
+
+/MarkerEditPath {	% pt1 pt2 --
+	% rounded corner path
+	Points2Rect Corner 5 1 roll rrectpath
+} def
+
+/MarkerEdit {	% nr -- bool
+	% Edit marker 4 to stretch the roundness of the rect
+	dup 4 eq 1 index 0 eq Corner 0 eq and or {
+		pop Corner 0 0 {
+			AnimateX AnimateY SubPoints 
+			h 0 lt {neg} if 0 max exch w 0 lt {neg} if 0 max max
+			w abs h abs 2 div min min Grid div round Grid mul
+			dup Corner ne {
+				/Corner 1 index store
+				Path erasepage 
+				Corner w 0 lt {neg} if Corner h 0 lt {neg} if
+				0 1 index moveto 2 copy lineto pop 0 lineto
+				stroke dup 10 string Cvs ShowAtCursor
+			} if
+		} {} Animate pop pop Corner ne
+	} {EditClasses /MarkerEdit get exec} ifelse
+} def
+
+currentdict end def	% DrawRect
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ovals
+
+/DrawOval 20 dict begin
+
+/MarkerEditPath {	% --
+	% set the path to be oval
+	Points2Rect ovalpath
+} def
+
+currentdict end def	% DrawOval
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Lines
+
+/DrawLine 20 dict begin
+
+/BoundPath {	% --
+	LineWidth Arrow 0 eq {2 div 1 max} {8 max} ifelse round dup
+	h 0 ge {neg} if exch w 0 ge {neg} if exch
+	w h 3 index neg dup add 3 index neg dup add AddPoints rectpath
+} def
+
+/EndPoint {	% -- px py
+	w h PaperPt
+} def
+
+/MarkerPoints {	%  -- list
+	% There are only to marker points to a line
+	[[0 0 PaperPt] w 0 ne h 0 ne or {[w h PaperPt]} if]
+} def
+
+/MarkerEditPath {	% --
+	% set the path to a line
+	moveto lineto
+} def
+
+/WidePath {	% --
+	% set the path to a small rect enclosing the line (in device coords)
+	0 0 transform w h transform matrix setmatrix 2 copy translate SubPoints
+	2 copy exch Atan 90 add rotate
+	-4 0 moveto 8 0 rlineto -90 rotate
+	dup mul exch dup mul add sqrt 0 rlineto -90 rotate 
+	8 0 rlineto closepath
+} def
+
+currentdict end def	% DrawRect
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Arcs
+
+/DrawArc 20 dict begin
+
+/EndPoint {	% --	px py
+	w h PaperPt
+} def
+
+/MarkerPoints {	%  -- list
+	% An arc has only two markers
+	[[0 0 PaperPt] w 0 ne h 0 ne or {[w h PaperPt]} if]
+} def
+
+/MarkerEditPath {	% --
+	% arc (flip the direction of the are depending on the marker)
+	MarkerEditNr 0 ne {4 2 roll} if
+	3 index 3 index SubPoints 4 2 roll translate scale
+	0 1 1 -90 0 arc
+} def
+
+/WidePath {	% --
+	% set the path to an arc rect enclosing the line (in device coords)
+	currentlinewidth 
+	9 12 idtransform dup mul exch dup mul add sqrt
+	setlinewidth Path strokepath setlinewidth
+} def
+
+currentdict end def	% DrawRect
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Pies
+
+/DrawPie 20 dict begin
+
+/MarkerEditPath {	% --
+	% set the path to an oval
+	Points2Rect ovalpath
+} def
+
+/MarkerPoints {	%  -- list
+	% There are two extra marker points to stretch d1 and d2
+	EditClasses /MarkerPoints get exec
+	[w 0 ne h 0 ne and {
+		[gsave w h scale .5 .5 translate d1 rotate 
+		.5 0 transform grestore itransform PaperPt]
+		d1 d2 ne {
+			[gsave w h scale .5 .5 translate d2 rotate 
+			.5 0 transform grestore itransform PaperPt]
+		} if
+	} if] append
+} def
+
+/MarkerAng null def
+
+/MarkerEdit {	% nr -- bool
+	% Edit marker 4 and 5 (resp. d1 and d2)
+	dup 4 ge {
+		4 eq /d1 /d2 ifelse dup cvx exec exch /MarkerAng exch store
+		gsave w h scale .5 .5 {
+			PtToAng dup MarkerAng cvx exec ne {
+				MarkerAng 1 index store erasepage
+				.5 .5 moveto .5 .5 .5 d1 d2 arc closepath stroke
+				10 string Cvs ShowAtCursor
+			} {pop} ifelse
+		} {} Animate pop pop
+		grestore MarkerAng cvx exec ne
+	} {EditClasses /MarkerEdit get exec} ifelse
+} def
+
+currentdict end def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Polygons
+
+/DrawPoly 20 dict begin
+
+/Flip {		% --
+	/Points Points dup length array copy arrayreverse store
+} def
+
+/StartPoint {	% --  x y
+	Points length 0 gt {
+		Points 0 get aload pop
+	} {0 0} ifelse PaperPt
+} def
+
+/EndPoint {	% --  x y
+	Points length 0 gt {
+		Points dup length 1 sub get aload pop
+	} {0 0} ifelse PaperPt
+} def
+
+/LeftPoint {	% -- px py
+	% The point left to the marker being edited
+	MarkerEditNr 1 sub dup 0 lt {
+		Fill? {pop Points length 1 sub} {1 add} ifelse
+	} if Points exch get aload pop
+} def
+
+/MiddlePoint {	% -- px py
+	% The point being edited
+	MarkerEditNr Points exch get aload pop
+} def
+
+/RightPoint {	% nr -- px py
+	% The point right to the marker being edited
+	MarkerEditNr 1 add dup Points length ge {
+		Fill? {pop Points length 2 eq 1 0 ifelse} {1 sub} ifelse 
+	} if Points exch get aload pop
+} def
+
+/MarkerPoints {	% -- list
+	% A poly has one extra marker point (which adds a point to the poly)
+	[Points {[exch aload pop PaperPt]} forall
+	 [Points dup length 1 sub get aload pop
+	  Points 0 get aload pop InBetweenPoint PaperPt]]
+} def
+
+/MarkerEdit {	% nr -- bool
+	% Edit a marker (add a point if needed)
+	dup Points length ge {
+		[[Points dup length 1 sub get aload pop 
+		  Points 0 get aload pop InBetweenPoint SnapToGrid]]
+		Points exch append 
+	} {Points CopyObject} ifelse
+	/Points exch store
+	/MarkerEditNr exch store
+	MiddlePoint {
+		Points MarkerEditNr get astore pop
+		LeftPoint moveto MiddlePoint lineto RightPoint lineto
+		erasepage stroke
+		(%,%) [MiddlePoint] sprintf ShowAtCursor
+	} {SnapToGrid} Animate pop pop
+	Path PathBBox Points2Rect 
+	/h exch store /w exch store
+	Points {
+		aload 3 1 roll 4 index 4 index SubPoints 3 -1 roll astore pop
+	} forall PaperPt Move pop 
+	Points length 2 gt w 0 ne h 0 ne or or
+} def
+
+currentdict end def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Splines (same behaviour as polygons)
+
+/DrawSpline 20 dict begin
+DrawPoly {def} forall
+currentdict end def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Text
+
+/DrawText 20 dict begin
+
+/FontHeight {	% -- ht
+	% Derive the fontht from the dimensions of the text
+	h abs Text length 0.2 add div 4 sub
+} def
+
+/Info	{	% --
+	% Show the DrawTextInfo dialog
+	[Text CopyObject FontName Align FontHeight round] 
+	/Init /DrawTextInfo Send
+} def
+
+/SetText {	% text --
+	% Change the text (and adjust the dimensions of the object)
+	FontName {findfont} Stopped {pop /Times-Roman findfont} if 
+	FontHeight scalefont setfont
+	dup 0 exch {stringwidth pop abs max} forall 6 max w 0 lt {neg} if
+	1 index length 0.2 add FontHeight 4 add mul h 0 lt {neg} if
+	0 h 2 index sub PaperPt Move pop
+	/h exch store /w exch store /Text exch store
+} def
+
+/SetFontSize {	% size --
+	% Change the fontsize of the object by adjusting the dimensions
+	FontName {findfont} Stopped {pop /Times-Roman findfont} if 
+	1 index scalefont setfont
+	0 Text {stringwidth pop abs max} forall 6 max w 0 lt {neg} if
+	Text length 0.2 add 3 -1 roll 4 add mul h 0 lt {neg} if
+	0 h 2 index sub PaperPt Move pop
+	/h exch store /w exch store
+} def
+currentdict end def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Pictures 
+
+/DrawPict 20 dict begin
+currentdict end def
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Drawings (groups)
+
+/Drawing 20 dict begin
+
+/MarkerEdit {	% nr -- bool
+	% Scale the group after editing the marker
+	w h 3 -1 roll EditClasses /MarkerEdit get exec {
+		2 copy h exch div exch w exch div exch 
+		gsave Matrix setmatrix scale Matrix currentmatrix pop grestore
+		/h exch store
+		/w exch store true
+	} {pop pop false} ifelse
+} def
+
+currentdict end def	% Drawing
+
+currentdict end def	% EditClasses
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Sending messages
+
+/DrawSend {	% obj meth --
+	% Use the GoodNeWS method meth on obj
+	{Drawing begin ObjectSend end} Stopped pop
+} def
+
+/EditSend {	% obj meth --
+	% Use the Edit method meth (from EditClasses) on obj
+	Drawing begin
+		exch begin
+			/#SaveMatrix matrix currentmatrix def
+			Matrix concat
+			Type cvx exec begin
+				EditClasses begin
+					Type cvx exec begin
+						cvx exec 
+					end 
+				end
+			end
+			#SaveMatrix setmatrix
+		end
+	end
+} def

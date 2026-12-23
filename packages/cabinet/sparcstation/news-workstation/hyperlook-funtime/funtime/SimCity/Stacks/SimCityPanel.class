@@ -1,0 +1,115 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityPanel.class: a panel holding SimCity's controls
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPanel.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimTNTFixes.script) IncludeScript /CardObject FindBaseClass [ ] classbegin
+    /Matrix [ 1 0 0 1 200 40 ] def
+    /Width 5 def
+    /Height 5 def
+    /Visible? true def
+    /Valid? false def
+    /Cursor /ptr inst pers def
+    /NeedsUpdate? true def
+    /Reshape {
+        Damage ?Validate EnforceSize /Height exch store
+        /Width exch store
+        Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
+        Damage NIL /OnSize Self Send
+    } def
+    /OnSize {
+        gsave
+        StackCanvas setcanvas
+        x y 1 sub translate
+        0 0 Width Height /reshape MyPanel send
+        grestore
+    } def
+    /EnforceSize { /minsize MyPanel send xymax } def
+    /Show { [ ] /OnOpen Self Send /Visible? true store } def
+    /Hide {
+        MyPanel null ne {
+            Damage /unmap MyPanel send
+            DeActivate /Visible? false store
+            [ ] /OnClose Self Send
+        } if
+    } def
+    /OnOpen { ?Validate Activate /map MyPanel send } def
+    /OnClose { Visible? { Damage /unmap MyPanel send DeActivate } if Invalidate } def
+    /Activate {
+        /eventmgr StackCanvas send
+        dup null eq {
+            pop /new ClassEventMgr send
+            true /setrobust 2 index send
+            dup /ProcessName SystemTime (HyperLook Event manager %) sprintf put
+            dup /Stderr console put
+            dup /Stdout console put
+        } if
+        /activate MyPanel send
+    } def
+    /DeActivate { /deactivate MyPanel send } def
+    /ToFront { /MyPanel promoted? { /totop MyPanel send Damage } if /ToFront super send } def
+    /ToBack { /MyPanel promoted? { /tobottom MyPanel send Damage } if /ToBack super send } def
+    /Iconized? { MyStack /Iconized? get } def
+    /StackCanvas { MyStack /MyCanvas get } def
+    /Update {
+        NeedsUpdate? {
+            SetCanvas newpath
+            WidePath ClipCanvas NIL /Draw MyStack Send
+            SetCanvas initclip
+            clippath
+            ClipCanvas
+        } if
+    } def
+    /Draw {
+        NeedsDraw? {
+            Iconized? { OffScreen? not { OffScreen } if MyPanel imagecanvas } {
+                OffScreen? { OnScreen } if
+                /paint MyPanel send
+            } ifelse
+        } if
+    } def
+    /OnUpdate { Update } def
+    /OnStackIconify { Showing? { OffScreen } if } def
+    /OnStackDeIconify { Showing? { OnScreen } if } def
+    /OffScreen? false def
+    /OffScreen {
+        /OffScreen? true def
+        MyPanel /Mapped false put
+        MyPanel /Transparent false put
+        MyPanel /Retained true put
+        /paint MyPanel send
+    } def
+    /OnScreen {
+        /OffScreen? false def
+        MyPanel /Retained false put
+        MyPanel /Transparent true put
+        MyPanel /Mapped true put
+    } def
+    /NewPanel { /new FindPanelClass send } def
+    /PanelClass /SimTNTPanel def
+    /FindPanelClass { PanelClass FindBaseClass } def
+    /NewArgs { /Calculated } def
+    /ColorMap { dup /Colormap get } def
+    /?Validate { Valid? not { Validate } if } def
+    /Invalidate { /Valid? false def } def
+    /ValidatePanel {
+        /Valid? true def
+        Cursor Color FillColor {
+            /invalidate self send
+            /setcolors self send
+            /setcursor self send
+        } MyPanel send
+    } def
+    /Validate { /ValidatePanel self send } def
+    /Invalidate { /Valid? false def } def
+    /MyPanel {
+        /MyPanel NewArgs StackCanvas ColorMap NewPanel promote InitPanel x y Width Height Reshape
+            MyPanel
+    } def
+    /InitPanel {
+        /Label (TNT Panel) MyPanel /new ClassLabel send
+        [ /Center { /Center PARENT POSITION } ] /addclient MyPanel send
+    } def
+    /destroy { /MyPanel promoted? { DeActivate /destroy MyPanel send } if /destroy super send } def
+classend

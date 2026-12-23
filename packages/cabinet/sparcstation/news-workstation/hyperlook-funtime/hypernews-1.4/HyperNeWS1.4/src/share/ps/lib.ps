@@ -1,0 +1,165 @@
+% "@(#)lib.ps 3.2 5/17/90 Arthur van Hoff (Turing Institute)";
+
+currentdict /systemdict currentdict put
+systemdict /{	/mark cvx put
+systemdict /[	/mark cvx put
+systemdict /]	
+	/counttomark cvx 
+	/array cvx 
+	/astore cvx 
+	/exch cvx
+	/pop cvx 
+	5 array astore cvx put
+
+systemdict /}	/] cvx /cvx cvx 2 array astore cvx put
+
+systemdict /def {currentdict 2 index 2 index put pop pop} put
+
+/dup  	{0 index} def
+/false true true nand def
+/not	{dup nand} def
+/and	{nand not} def
+/or	{not exch not nand} def
+/ne	{eq not} def
+/le	{1 index 1 index eq 3 1 roll lt or} def
+/gt	{le not} def
+/ge	{lt not} def
+/if	{{} ifelse} def
+/neg	{0 exch sub} def
+/add	{neg sub} def
+/abs	{dup 0 lt {neg} if} def
+/loop	{0 exch 0 exch 1 exch for} def
+/repeat {1 1 4 2 roll for} def
+/cleartomark {array pop} def
+/executeonly {} def
+/idiv	{div floor} def
+/truncate {floor} def
+/round	{.5 add floor} def
+/ceiling {dup dup floor sub 0 ne {floor 1 add} if} def
+/mod	{exch 1 index div dup floor sub mul round} def
+/min	{1 index 1 index gt {exch} if pop} def
+/max	{1 index 1 index lt {exch} if pop} def
+/log	{ln 10 ln div} def
+/known	{exch begin where {currentdict eq} {false} if end} def
+/store	{1 index where {3 1 roll put} {def} ifelse} def
+/load	{dup where pop exch get} def
+/maxlength	10000 def
+/#seed#	123421 def
+/random {/#seed# #seed# 43215 mul 87931 mod def #seed# 87931 div} def
+/roll {	
+	dup 0 lt {neg exch 1 index sub} {exch 1 index sub exch} ifelse
+	2 dict begin
+		/top exch def
+		/bottom exch def
+		top array astore /top exch def
+		bottom array astore /bottom exch def
+		top aload pop bottom aload pop
+	end
+} def
+
+/LoadDrawDict 100 dict dup begin
+/LoadObject {	% Matrix w h stroke? strokecolor fill? fillcolor linewidth type -- obj
+	/Type exch def
+	/LineWidth exch def
+	4 array astore /FillColor exch def
+	/Fill? exch def
+	4 array astore /StrokeColor exch def
+	/Stroke? exch def
+	/h exch def
+	/w exch def
+	6 array astore /Matrix exch def
+	ObjectList ObjectCount currentdict put
+	/ObjectCount ObjectCount 1 add store
+	currentdict end
+} def
+/#g {	% index -- object
+	ObjectList exch get
+} def
+/MX {1 0 0 1} def
+/DR {	% param.. Members -- obj
+	25 dict begin 
+	/Drawing LoadObject
+} def
+/ME {	% obj Members -- obj
+	1 index exch /Members exch put
+} def
+/LI {	% param.. Arrow -- obj
+	25 dict begin
+	/Arrow exch def
+	/DrawLine LoadObject
+} def
+/AR {	% param.. Arrow -- obj
+	25 dict begin
+	/Arrow exch def
+	/DrawArc LoadObject
+} def
+/PO {	% param.. Points -- obj
+	25 dict begin
+	/Points exch def
+	/DrawPoly LoadObject
+} def
+/SP {	% param.. Points -- obj
+	25 dict begin
+	/Points exch def
+	/DrawSpline LoadObject
+} def
+/RE {	% param.. -- obj
+	25 dict begin
+	/DrawRect LoadObject
+} def
+/RR {	% param.. Corner -- obj
+	25 dict begin
+	/Corner exch def
+	/DrawRRect LoadObject
+} def
+/OV {	% param.. -- obj
+	25 dict begin
+	/DrawOval LoadObject
+} def
+/PI {	% param.. d1 d2 -- obj
+	25 dict begin
+	/d2 exch def
+	/d1 exch def
+	/DrawPie LoadObject
+} def
+/TE {	% param.. FontName Align Text -- obj
+	25 dict begin
+	/Text exch def
+	/Align exch def
+	/FontName exch def
+	/DrawText LoadObject
+} def
+/IM {	% param.. PictFile --
+	25 dict begin
+	/PictFile exch def
+	/DrawPict LoadObject
+} def
+/EPSS {} def
+/EPS {	% param.. Creator Title CreationDate TemplateBox BoundingBox Program --
+	% note that this definition is different from the HyperNeWS one
+	25 dict begin
+	/Program exch def
+	/BoundingBox exch def
+	/TemplateBox exch def
+	/CreationDate exch def
+	/Title exch def
+	/Creator exch def
+	/DrawEPS LoadObject
+} def
+/BL {0 0 0 0} def
+/WH {1 1 1 1} def
+end def
+
+/BeginDrawing { % --
+	LoadDrawDict begin 
+	/ObjectList 2000 array def
+	/ObjectCount 0 def
+} def
+
+/EndDrawing { % --
+	end
+} def
+
+/userdict	1000 dict def
+userdict begin
+

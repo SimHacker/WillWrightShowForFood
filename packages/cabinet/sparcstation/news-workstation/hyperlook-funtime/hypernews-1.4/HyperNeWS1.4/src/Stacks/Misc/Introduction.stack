@@ -1,0 +1,238 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Introduction) BO
+DS (Tue 1 Aug 1989 14:00) (Thu 20 Sep 1990 11:42) 325 264 false false false
+false false 400 300 (arthur) null 5 23 BD
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 0.75 1 RE
+MX 92 380 544 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.159 386 129.998 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(Introduction) ] TE
+MX 28 388 129.998 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(Introduction) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (StaticText) BO
+90 105 530 255 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Welcome\
+ to HyperNeWS 1.4) () (This software is the copyright of the Turing Institute.\
+ It may be freely used and modified for research and development purposes. We\
+ require a brief acknowledgement in any research paper or other publication\
+ where this software has made a significant contribution. If you wish to use it\
+ for commercial gain you must contact the Turing Institute for conditions of\
+ use.) () ] () /Left false 0 0 0 0 0 12 [ [ 0 24 0 ] [ 0 0 1 ] [ 0 73 2 ] [ 73
+68 2 ] [ 141 67 2 ] [ 208 72 2 ] [ 280 69 2 ] [ 349 18 2 ] [ 0 0 3 ] ] true
+false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (#3) BO
+410.0 10.0 195.0 140.0 /Times-Roman 14 BL 0.896 0.896 0.896 0.5 true false [ 
+(The Turing Institute) (George House) (36 North Hanover Street) (Glasgow G1\
+ 2AD) (United Kingdom) (Tel: +44 41 552 6400) (Fax: +44 41 552 2985) (E-mail:\
+ newsdev@turing.ac.uk) ] () /Left false 0 0 0 0 0 8 [ [ 0 20 0 ] [ 0 12 1 ] [ 0
+23 2 ] [ 0 14 3 ] [ 0 14 4 ] [ 0 20 5 ] [ 0 20 6 ] [ 0 28 7 ] ] true false
+false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#5) BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Intro) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    NIL /GoNextCard ParentSend
+} def
+$
+/Button (ReadyButton) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action {
+    MyStack HideStack  
+} def
+$
+/EditText (#19) BO
+410.0 145.0 225.0 30.0 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(The General Manager) ] () /Left false 0 0 0 0 0 1 [ [ 0 19 0 ] ] true false
+false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#22) BO
+26 95 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Manuals) 0 14 /Push
+null 32 SD
+DD
+DO
+
+/Action { 
+    MyStack HideStack
+    /Hyperman ShowStack
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#4) BO
+7 #g [ /EditText (#7) BO
+90 180 500 180 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Introducing HyperNeWS.) () (HyperNeWS is an interactive user interface\
+ development tool.) (It allows the use, development and programming of user\
+ interfaces under the NeWS windowing environment. HyperNeWS is based on the\
+ PostScript model. It is possible however, to hook client programs written in\
+ other languages to HyperNeWS.) () ] () /Left false 0 0 0 0 0 8 [ [ 0 22 0 ] [ 0
+0 1 ] [ 0 60 2 ] [ 0 66 3 ] [ 66 60 3 ] [ 126 61 3 ] [ 187 49 3 ] [ 0 0 4 ] ]
+true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#11) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (More) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#20) BO
+290 80 105 90 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Version:)
+(Author:) (Design:) (Date:) ] () /Right false 0 0 0 0 0 4 [ [ 0 8 0 ] [ 0 7 1 ]
+[ 0 7 2 ] [ 0 5 3 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0
+10 32 SD
+DD
+DO
+$
+/EditText (#21) BO
+415 75 195 95 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (1.4) 
+(Arthur A. van Hoff) (Frank E. Bollen) (August 1990) ] () /Left false 0 0 0 0 0
+4 [ [ 0 3 0 ] [ 0 18 1 ] [ 0 15 2 ] [ 0 11 3 ] ] true false false false true
+0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#9) BO
+7 #g [ /EditText (#10) BO
+90 70 525 300 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (HyperNeWS\
+ 1.0 was developed in 1988 at the Turing Insitute for in-house use. Since then,\
+ many projects have successfully used HyperNeWS for their user interface.) () 
+(Since version 1.0, many bugs were fixed, new features were added, and we\
+ gained much experience with HyperNeWS. The result was HyperNeWS version 1.1.)
+() (In June 1989 we decided that HyperNeWS should be put into the public\
+ domain. The first released version was 1.3.) () (HyperNeWS1.4 contains a merge\
+ with GoodNeWS, and more bug fixes.) ] () /Left false 0 0 0 0 0 14 [ [ 0 63 0 ]
+[ 63 63 0 ] [ 126 35 0 ] [ 0 0 1 ] [ 0 70 2 ] [ 70 57 2 ] [ 127 22 2 ] [ 0 0 3
+] [ 0 69 4 ] [ 69 43 4 ] [ 0 0 5 ] [ 0 64 6 ] ] true false false false true 0.6
+0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#12) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (More) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    NIL /GoNextCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#13) BO
+7 #g [ /EditText (#14) BO
+90 135 475 225 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (If you\
+ are a first time user, you should read the 'BrowsingHelp' stack and the\
+ HyperNeWS manual carefully. Also, if you don't have a color monitor I would\
+ strongly recommend getting one.) () (I hope you will enjoy HyperNeWS. If you\
+ have any comments, bugs, remarks or financial aid please contact me at\
+ arthur@turing.ac.uk.) ] () /Left false 0 0 0 0 0 10 [ [ 0 65 0 ] [ 65 61 0 ] [
+126 60 0 ] [ 0 0 1 ] [ 0 59 2 ] [ 59 52 2 ] [ 111 20 2 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#15) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action {
+    MyStack HideStack
+} def
+$
+/Button (#16) BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Browsing Help) 0 14
+/Push null 32 SD
+DD
+DO
+
+/Action {
+    MyStack HideStack
+    /BrowsingHelp ShowStack
+} def
+$
+/Button (#17) BO
+26 95 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Turing Info) 0 14 /Push
+null 32 SD
+DD
+DO
+
+/Action {
+    MyStack HideStack
+    /TuringInfo ShowStack
+} def
+$
+/EditText (#18) BO
+400 95 240 90 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Yours\
+ sincerely,) () () (Arthur A. van Hoff) ] () /Left false 0 0 0 0 0 4 [ [ 0 16 0
+] [ 0 0 1 ] [ 0 0 2 ] [ 0 18 3 ] ] true false false false true 0.6 0.6 0.6 0.75
+BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#23) BO
+26 130 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Manuals) 0 14 /Push
+null 32 SD
+DD
+DO
+
+/Action {
+    MyStack HideStack
+    /Hyperman ShowStack
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 0 moveto 0 433 lineto 673 433 lineto 673 0 lineto closepath }
+32 SD
+DD
+DO
+
+/OnClose {
+    [/SystemCard] /GotoCard /system Send
+    [] /Show /Console Send
+} def
+$
+HNEnd

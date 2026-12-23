@@ -1,0 +1,34 @@
+
+% "@(#)globals.ps 3.5 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	globals.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Global variables used by HyperNeWS.
+
+/HNVersion	1.4 def
+/HNHome		(HNHOME) getenv def
+
+/RootColor [.31 .51 .81 .5] def
+
+/MenuOne        null def
+/MenuTwo        null def
+/MenuThree      null def
+
+/TheDrawing     null def
+/LocalDictDefaultSize 32 def
+
+/LogFile null def
+/Log?           false def
+/LogUpdates?    false def
+
+/ReportErrors?	true def
+
+/HNRunning true def
+
+/&SysDate [(?) 0 (?) 0 0 0] def
+
+% Keyword used by /Position for repositioning card objects
+/same		/same def

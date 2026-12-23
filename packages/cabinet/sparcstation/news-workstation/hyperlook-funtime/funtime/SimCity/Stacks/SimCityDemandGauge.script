@@ -1,0 +1,33 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityDemandGauge.script: the residential, commercial and industrial demand gauge
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityDemandGauge.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/DrawBar {
+    gsave
+    3 index 0 lt { aload pop translate pop 1 -1 scale } { pop aload pop translate } ifelse
+    setcolor
+    abs 0 0 6 3 index rectpath fill
+    1 1 1 setrgbcolor
+    0 exch 6 15 2 index sub rectpath 0 -11 6 -15 rectpath fill
+    grestore
+} def
+/RValue 0 def
+/CValue 0 def
+/IValue 0 def
+/DrawBars {
+    RValue 100 div 15 min 0 0.9e0 0 rgbcolor [ 8 29 ] [ 8 18 ] DrawBar CValue 100 div 15 min 0 0 1
+        rgbcolor [ 17 29 ] [ 17 18 ] DrawBar IValue 100 div 15 min 1 1 0 rgbcolor [ 26 29 ] [ 26 18
+        ] DrawBar
+} def
+/Draw {
+    NeedsDraw? { gsave Path Clip 0 2 translate DrawingData DrawDrawing grestore DrawBars } if
+} def
+/SetDemand {
+    /IValue exch def
+    /CValue exch def
+    /RValue exch def
+    gsave
+    SetCanvas DrawBars grestore
+} def

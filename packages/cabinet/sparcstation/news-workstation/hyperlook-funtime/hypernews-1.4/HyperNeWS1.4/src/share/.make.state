@@ -1,0 +1,6 @@
+.MAKE_VERSION:	VERSION-1.0
+.BUILT_LAST_MAKE_RUN:
+install:
+	/bin/rm -fr /usr/src/HyperNeWS1.4/share
+	/bin/cp -r -p /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/share /usr/src/HyperNeWS1.4/share
+	/bin/rm -f /usr/src/HyperNeWS1.4/share/Makefile

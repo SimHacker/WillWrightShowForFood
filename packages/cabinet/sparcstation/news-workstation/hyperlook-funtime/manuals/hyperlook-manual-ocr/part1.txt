@@ -1,0 +1,1622 @@
+
+
+Hyperlook
+
+Copyright notice
+©1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+Copyright in the whole and every part of this manual belongs to The
+Turing Institute Limited (“The Institute”). No part of this manual may be
+copied transmitted or reproduced in any material form (including photo-
+copying or storing it in any medium or by electronic means and whether
+or not transiently or incidentally to some other use of this manual) with-
+out the written permission of The Institute.
+
+This manual was written using the NeWS version of FrameMaker 2.1.1.
+
+The following are trademark or registered trademarks of their respective
+enmpanies or organizations:
+
+HyperLook, HyperLook logo / The Turing Institute Limited
+Turing Institute Logo / The Turing Institute Limited
+
+Sun Microsystems, NeWS / Sun Mircosytems Incorporated
+OpenWindows, SunOS, Solaris / Sun Microsystems Incorporated
+Adobe, PostScript / Adobe Systems Incorporated.
+OPENLOOK, UNIX / UNIX system Laboratories Incorporated
+FrameMaker / Frame Technology Corporation
+
+SmaliTalk / Xerox Corporation
+
+Helvetica, Times / Linotype Corporation
+
+ITC Zapf Dingbats / International Typeface Corporation
+Lucida / Bigelow and Holmes
+
+Puma / Staubli Unimation A.G.
+
+The Turing Institute Limited ™
+George House _ se
+
+North Hanover Street
+Glasgow G1 2AD, Scotland
+Tel: +44 41 552 6400
+Fax: +44 41 552 2985
+
+
+Acknowledgements
+
+I would like to thank Don Hopkins for his hard work and late hours, Dug
+Scoular for his support, Tim Niblett for his expert advice, Rafael Bracho
+for his extremely useful feedback and Marleen for being so patient. I
+would also like to thank Jim Rudolf, Suhayya Abu-Hakima, and Danny
+Pearce for their work on earlier systems.
+
+Many thanks to the hundreds of users who have provided the feedback
+which has been essential to the success of HyperLook.
+
+Have fun,
+Arthur van Hoff
+
+Arthur, Dug and Don.
+
+
+Hypertook
+
+
+
+
+HyperLook Table of contents
+
+Chapter 1
+
+Chapter 2
+
+Introduction
+
+Open windows with HyperLook.................. 1-2
+
+Introducing HyperLook...................... 1-3
+StacksandCards.... 2... ee ee ee 1-3
+Desktop Management... .........0.0 00000004 1-3
+Graphics Editing ..... 2... 2.2... 2.02.22. eee 1-4
+Rapid Application Development. ................ 1-5
+Interactive Design. ©. 2 1. ee 1-5
+Design by Example ..............02.22.0200, 1-6
+Providing Help... 2... 2 ee ee ee 1-7
+Extensibility. ©... 2. ee 1-7
+Customizing Components. ................-4. 1-8
+Object Oriented... 2... .. ee eee ee ee 1-9
+Interfacing to Other Languages ................. 1-9
+Platforms .. 2... 1-10
+
+Background ................ 00000000008 1-11
+HyperLook ... 2... 2... ee ee ee ee 1-11
+The Turing Institute... 2... ee ee 1-11
+
+Reading this Manual....................... 1-13
+The Mouse .... 2... 2... eee ee 1-13
+
+Getting Started
+
+Starting HyperLook...................-.004. 2-3
+HyperLook Basics .............. 0.00050 eee 2-5
+The SystemStatus Stack ...............-..004. 2-6
+Exiting HyperLook...............-. 0.000004 2-6
+Trouble Shooting ............ 2... 2... -22..02.0.2. 2-8
+Starting OpenWindows ..................0.. 2-8
+Running HyperLook.............-0 5-5 0000. 2-8
+Using HyperLook Every Day.................... 2-9
+Using the FileManager.............-.-....... 2-9
+Setting Up Your Environment. ................ 2-10
+HyperLook on Color Screens ...............-.. 2-11
+HyperLook and Multiple Screens ............... 2-12
+
+
+Chapter 3
+
+Using HyperLook
+
+UsingHelp................ 0.000000 0000.4 3-3
+Use ofthe Mouse.......................0.0. 3-4
+Using Menus.......................0.000.4 3-5
+Pop UpMenus.-................. 000000035 3-5
+Pull Right Menus... 2.2... 2. ee en 3-5
+Menu Key Accelerators ................020084 3-6
+Using Stacks... 2-2... 2... ee ee 3-7
+The Home Cards... 1... ee 3-7
+Moving Between Cards ofa Stack. ............... 3-8
+Every Window isa Stack ...................0. 3-8
+Ope: Stacks... 2... ee ee 3-8
+The Stack Menu. .............2. 002.000 0004 3-9
+Moving Stacks... 2... 2. eee ee ee 3-9
+Bringing Stacks tothe Front ................. 3-10
+Iconifying Stacks .... 2... ee ee ee 3-11
+Resizing Stacks... ..............0...0000. 3-11
+Redrawing Stacks... .................04. 3-12
+Zapping Stacks... ................2..-004 3-12
+Using HyperLook Components ................. 3-13
+Using Buttons... .................2..... 3-13
+Using Checkboxes. ....................00. 3-13
+Using Scrollbars.. 2... .. 2... ee ee 3-14
+Editing Text... 2... ee ee ee 3-14
+Scrolling Lists... 2... 2. ee ee en 3-16
+Pulldown Buttons. .....................0. 3-17
+Color Selectors .................0..000.4 3-17
+The Clipboard .....................0000. 3-18
+The Color Pallet... 2... 2.2.2... ........000004 3-20
+The Stack Manager ....................... 3-22
+The Resource Manager...................... 3-23
+User Resources... 2... 2... ee ee ee 3-23
+Adding Resource Directories... 2... ............ 3-24
+Removing Resource Directories ................ 3-24
+Application and System Resources .............. 3-24
+Locating a Resource... 2... 2... eee ee 3-25
+
+3
+
+
+HyperLook Table of contents
+
+Chapter 4
+
+Handling Files... 2... 2... 2. ee ee en 3-27
+Changing Directories .............-.--+-.224. 3-27
+Opening Files... 2.2.2... 0.0.0.2. .202.2.0002.040. 3-28
+Saving Files... 2... 2.2... 2. eee en 3-29
+Selecting Directories... 2... 2... eee ee ee ee 3-30
+Short Cuts... 2... eee 3-30
+
+The System Properties... ...........2..2..004 3-31
+Changing the System Fonts................-. 3-31
+Specifyinga Printer... ............55-2004 3-32
+Scrolling Parameters .........--.-2.-2.2. 05505004 3-32
+Logging Messages... . 2 2 2 1 ee ee ee ee 3-33
+Report Errors... 2... ee 3-33
+
+The OpenWindows Function Keys................ 3-35
+
+The Stack Menu...............-....-2-2-24. 3-36
+
+Graphics Editing
+
+Getting Started ...........2...2....-00000. 4-4
+The Tool Pallet .. 2... 2. 2. ee 4-5
+Loading Drawings... . 2... 2. ee ee ee ee 4-6
+Saving Drawings .... 2... 2 ee ee ee 4-6
+Printing Drawings... . 2... 2 ee ee ee 4-7
+Zooming. . 6 ee 4-8
+Moving Around... . 1... ee 4-8
+Selecting Objects ©. 6 1 2 ee 4-9
+
+Editing Objects ©... 2 4-11
+Creating Objects 2... ee 4-11
+Creating Multiple Objects... 2... 2 eee eee 4-12
+Moving Objects... 2. 2. ee ee 4-13
+Changing the Size of Objects .. 2... .......005. 4-13
+Rotating Objects... 0 2. 4-14
+Constrained Editing... 2...) ee ee ee 4-15
+Usingthe Grid ...... 2... 2... 2. eee eee 4-15
+Aligning Objects... 6... ee ee 4-16
+Selecting the Filland Line Color. ............... 4-17
+Selecting the Line Width... ................. 4-18
+Selecting Arrowheads... .. 1... 2... 2. ee ee eee 4-19
+Front to Back Order... 2... 2 2 ee ee es 4-20
+Grouping... 2... ee 4-20
+
+
+Chapter 5
+
+Using the Clipboard... 2.2.2... ee 4-22
+
+Copying and Pasting Objects ............-..0-.4. 4-22
+Duplicating Objects... 2... ee ee 4-22
+Deleting Objects. ©. 2 6 6 6 es 4-23
+Undo .. 2... 2 ee 4-23
+Special Objects... 2 2 1 ee 4-24
+Text Objects. 2. 4-24
+Pie Objects 2... ee 4-25
+Rounded Corner Rectangles... .......-----55- 4-26
+Polygon and Spline Objects... . 2... 2... ee ee eee 4-26
+Image Objects. . 2 2 1 / es 4-29
+Encapsulated PostScript Objects ..........-.-.4. 4-30
+Solid Objects 2... 4-31
+Clipped Objects. 2 6 6. ee 4-32
+The Graphics EditorMenus................... 4-34
+
+Editing Stacks
+
+Designing Your Own Stack ........-....-2-4-. 5-2
+Edit Mode. 2... oe 5-3
+The Stack Menu in Edit Mode... .........2-22-4- 5-4
+Editing and Saving Stacks..............-..--45 5-5
+Creating a New Stack... 2... 2... ee eee ee ee 5-5
+Saving Stacks. © 2. 1. 5-6
+Reverting Stacks . 2 2. 1. 1 ee 5-6
+Throw Away Changes? ..........----2220055 5-7
+Printing Cards... 1... 1 ee 5-7
+Stack Properties. © 6 6. ee 5-8
+Stack Properties Explained ..... 2... 2... ee eee 5-9
+Designing the Shape ofa Stack... . 2... .-...000.- 5-10
+Creating New Objects .............-.-----04. 5-12
+Using the Object Warehouse ..........--.-24- 5-13
+Editing Objects ... 2... 2... ee ee ee 5-15
+Selecting Objects... 2. 2. ee 5-15
+Moving Objects... 2 2 1 5-16
+Sizing Objects... 2... 2 2 2 eee 5-17
+Constrained Editing... 2... 2... ee ee 5-17
+Aligning Objects... 6. 2. eee 5-18
+Front to Back Order... 2.2... ee ee ee 5-18
+
+5
+
+
+HyperLook Table of contents
+
+Chapter 6
+
+Using the Clipboard ....................0.0. 5-20
+Copying and Pasting Objects ................. 5-20
+Duplicating Objects... 2... ee 5-21
+Deleting Objects... 2... 2.2... . 0.202.202.0000. 5-21
+Copying and Pasting Object Properties ............ 5-22
+Pasting Textand Graphics .................. 5-22
+Copyas Drawing .............-22.02.20005 5-23
+
+Cards and BackGrounds..................... 5-24
+Adding and Deleting Cards ...............00. 5-25
+Card Properties. 2... 2. 5-25
+Card Properties Explained... .............004. 5-26
+Copying Cards tothe Clipboard. ............... 5-26
+Using BackGrounds. ...... 2... 2.2.00 0 55524 ae 5-26
+BackGround Properties... . 2... .- eee eee ee ee 5-27
+
+Defining Help ....... 2... 2... eee ee ee 5-29
+Editing Help Text... . 2... 2. ..-.-0 0.0052 000. 5-30
+Looking forHelp. .. 2... 2. ee ee ee ee 5-30
+
+Black and White Stacks..................... 5-32
+
+Customizing Your Editing Environment ............ 5-33
+Stack Editor Properties... ........---.-.-005. 5-33
+Stack Editor Properties Explained. .............. 5-33
+Creating Your Own Untitled Stack... .........2.2.. 5-34
+Creating Your Own Object Warehouse. ............ 5-34
+
+Edit Mode Menus ...................-2505. 5-36
+
+Object Properties
+
+Generic Properties... ...........0...0.00 220004 6-3
+Editing Properties... 2 2. 6 6-4
+Object Name Property... 2... 2... 2 eee ee ee 6-4
+Layer Property. ©. 1 1. 6-5
+Glue Property. 2 6 0. ee 6-5
+Position and Size Properties... 2...) ee ee es 6-6
+Visible Property. 2... 2 6 2 ee ee 6-6
+Font Property... 2 2 2 2 6-7
+Color Properties. . 2. 2 ee 6-7
+
+
+Chapter 7
+
+Button Properties... ...................04. 6-8
+Push Buttons... .... 0.2.2... ...0.0.00.000004 6-9
+Transparent Buttons ...................00. 6-9
+Checkboxes... 2... 2. ee 6-10
+Drawing Buttons ....................... 6-10
+Alternating Drawing Buttons ................. 6-10
+
+Field Properties ...................00..000. 6-12
+Field Properties Explained. ....... ee ee ee 6-12
+Numeric Fields... 2... 2... ee ee 6-13
+Controlling the Input Focus. ................. 6-13
+
+Text Properties ..................0. 00004 6-15
+Text Properties Explained. ....... rn 6-15
+
+List Properties... ..............0..0..0004 6-18
+List Properties Explained ................... 6-19
+
+PullDown Properties. ....................0. 6-20
+PullDown Properties Explained ................ 6-21
+Pull Right Menus in PullDown Objects ............ 6-21
+
+Slider Properties... ..................000.4 6-23
+Slider Properties Explained... 2... ............ 6-23
+
+ColorSelect Properties... ................... 6-25
+ColorSelect Properties Explained ............2... 6-25
+
+DrawTool Properties....................00. 6-26
+DrawTool Properties Explained ............2.2... 6-27
+
+Scripting
+
+Editmmg Scripts... 2.0... 2... ee ee 7-3
+An Example ofa Script... ...............004 7-4
+
+The PostScript Language ..................... 7-5
+Postfix Notation... ................2..000., 7-5
+Stack Operations ....................0200.. 7-5
+Notation... 2... ee 7-6
+More Information on PostScript. ................ 7-7
+
+Classes... .. 2... 7-8
+Super Classes and Sub Classes... ...........00. 7-9
+
+The Documentation Browser .................. 7-10
+Using the Documentation Browser .............. 7-10
+Printing Class Documentation. .............2... 7-11
+
+7
+
+
+HyperLook Table of contents
+
+Chapter 8
+
+Messages... 2. 2 2 2. 7-12
+Messages and Methods. ...........-......-. 7-12
+The Message Hierarchy... ..............00.4 7-13
+Finding Out About Messages ................. 7-15
+
+Writing Scripts... . 2... 2... ee ee ee 7-16
+The Action Method .. 2... 2. ee 7-16
+Manipulating Stacks .. 2... 1. ee ee 7-18
+Sending Messages... . 2... 2.2... .2.00-00 000004 7-19
+Addressing Objects... 2... 20... 0.000 0000 00.4 7-20
+Linking Buttons toCards..................0. 7-21
+The SetValue Method. .................0.. 7-22
+Getting the Value ofan Object... .. 2... 20.20.0000. 7-24
+The OnHelp Method. ..................204 7-24
+The Show and Hide Methods ................. 7-25
+The OnOpen and OnClose Methods. ............. 7-25
+Defining YourOwn Methods. ................. 7-26
+Using IncludeScript. .. 2... 2... . ee eee ee 7-26
+
+Scripting Examples ....................00. 7-28
+Fahrenheit and Celsius. ................... 7-28
+Listing Mail Messages... .. 2... ...-2.-02200004 7-30
+Animated Slider. 2... 2 7-31
+
+Dealing with Errors ..............-...-.2004 7-33
+Syntax Errors... 2... 7-34
+Invalid Names... 2 2. 1. ee ee 7-34
+Execution Errors .... 2... 2... eee ee ee 7-34
+
+Unix Scripting Utilities ...........2......2.0.2., 7-35
+The HyperLook PostScript Shel. . 2... 2... eee, 7-35
+Sending Messages from the Shell... ............ 7-35
+
+Client Programming
+
+The HyperLook Client Interface.................. 8-2
+High Level Message Passing. .................. 8-2
+Client Interface Overview................-...-. 8-4
+Initializing the Client Interface ................. 8-4
+Connecting to Stacks... 6. es 8-5
+Receiving Messages from HyperLook .............. 8-5
+Sending Messages to HyperLook................. 8-6
+PostScript Data StructuresinC.............0044 8-7
+
+
+Appendix A
+
+Appendix B
+
+Appendix C
+
+The Hamburger Client... ..........-....05055 8-8
+
+Creating the Hamburger Stack ................. 8-8
+The Hamburger Code... .. 2... ee eee ee ee 8-9
+The Hamburger Code Explained... 2... ......... 8-10
+HyperLook Include File... 2.2... 2. 2 eee ee 8-10
+Debugging... 2... 8-11
+Initialization. ... 2... 2... 2. ee 8-11
+Registration. ©. 2 2. 8-12
+Notification... 2... 8-12
+Message Handlers. ............ 00000022 e 8-13
+Cleanup. . 2... ee 8-14
+Compiling the Hamburger... ..............00.4 8-14
+
+The UserName Client ...............-..-..0. 8-15
+The UserName Code... 2... 2.2.2.2... 0005202004 8-16
+The UserName Code Explained ................ 8-17
+Message Handler Arguments ..............005 8-18
+Compiling the UserName client... ............. 8-18
+
+Glossary
+
+Methods
+
+HyperLook Methods and Variables .............2... B-2
+
+Stack Methods......... 0... 0.02 2 eee eee ee es B-3
+
+Card Object Methods and Variables................ B-4
+Button Methods. ..... 2... 2... eee ee ee B-4
+Field Methods. . . 2... 1 2. we ee ee B-5
+Text Methods... .. 2... 2.2.22. eee es B-5
+List Methods ... 2... 2. ee B-5
+PullDown Methods ...................005. B-5
+Slider Methods ... 2. 2 2. ee ee B-5
+DrawTool Methods .............050-555 555565 B-5
+ColorSelect Methods... ..........-0.2. 0.5522 005 B-6
+
+Unix commands
+
+drawps(1) 2... C-2
+drawps
+
+9
+
+
+HyperLook Table of contents
+
+Appendix D
+
+10
+
+exithyperlooK(1)...............
+
+exithyperlook
+
+hipath().. 2... ee
+
+hipath
+
+hipsh(1)...............000.
+
+hipsh
+
+hisend{1)...................
+
+hlsend
+
+hyperdraw{l) ................
+
+hyperdraw
+
+hyperlook(1).................
+
+hyperlook
+install_hyperlook
+
+showstack{1) ................
+
+showstack
+hidestack
+
+Library functions
+
+hLalloc(3)...............204.
+
+hLalloc
+hl_destroy
+hli_use
+hi_free
+hl_constant
+
+hi_new_null
+hl_new_boolean
+hil_new_number
+hi_new_string
+hl_new_string_body
+hi_new_name
+hl_new_array
+hl_new_array_body
+
+hl_exists(3) .................
+
+hl_exists
+
+
+Is Index
+
+hl_flush(3).........0.0020200202.
+
+hi_flush
+hl_flush_input
+
+hi_get(3). 0. ..0.0.202.202......008.
+
+hl_get
+hl_put
+
+hl_listen(3) ................
+
+hl_listen
+hl_register
+hl_register_any
+hl_register_quit
+hl_register_timeout
+hl_register_ioerror
+
+hi_path(3).................
+
+hl_path
+
+hl_print(3)..............0..
+
+hl_print
+
+hl_ps(3) ... 2... 2.2.0.0... 2.008.
+
+hi_ps
+
+hl_send(3).................
+
+hl_send
+hl_sendO
+
+hl show(3).................
+
+hl_show
+hi_hide
+
+hl_connect
+
+hl_verbose
+
+libhl.a(3). 2.2.2... 2.
+
+libhl.a
+
+11
+
+
+HyperLook table of contents
+
+12
+
+
+
+
+HyperLook Introduction
+
+Open windows with HyperLook
+
+Welcome to the exciting world of HyperLook™ user interface design!.
+HyperLook is a powerful, easy to use development tool, and it’s fun, too!
+
+Figure 1
+
+HyperLook is fun
+to use!
+
+1. HyperLook is a trademark of The Turing Institute Limited.
+
+
+introducing HyperLaok
+
+Introducing HyperLook
+
+Figure 2
+
+Stacks can have
+multiple cards.
+You can get to
+them using the
+arrow buttons.
+
+This chapter gives you a whistle-stop tour of HyperLook. From it you'll
+get an idea of the things you can do with HyperLook and you'll be intro-
+duced to some of the terminology of the HyperLook world.
+
+Don't worry if you don’t understand every new term, they're all explained
+later. Now read on and find out what HyperLook can do...
+
+Stacks and Cards
+
+HyperLook uses the names stacks and cards instead of windows and
+window layouts. This widely used terminology was chosen to emphasize
+the fact that HyperLook stacks (windows) can have more than one card
+(layout).
+
+One card per window? Or all cards in one stack!
+
+Each window layout is called a card, and may contain graphics and user
+interface components such as buttons, text and sliders. You can flip
+between cards like turning pages in a book.
+
+Desktop Management
+
+HyperLook is an easy to use environment. Any user of OpenWindows will
+find that it is easy to learn how to use HyperLook.
+
+You are free to configure your working environment, and you can modify
+and extend the user interface.
+
+1-3
+
+
+HyperLook Introduction
+
+HyperLook provides a comprehensive set of desktop tools including a
+clipboard, color pallet, notepad and many others.
+
+Figure 3
+
+The HyperLook
+Notepad stack.
+
+Graphics Editing
+
+A powerful graphics editor comes with HyperLook. It lets you create
+sophisticated diagrams, graphics and other artwork, and it’s simple to
+use.
+
+Figure 4
+
+An example of a
+drawing created
+with the
+HyperLook graph-
+ics editor.
+
+1-4
+
+
+Figure 5
+
+HyperLook can
+have any look and
+feel.
+
+introducing HyperLaok
+
+Graphics created with HyperLook can be incorporated into other envi-
+ronments and used with other tools. For example, most of the artwork
+and diagrams in this manual were created using the PostScript® graph-
+ics editor and were then imported into FrameMaker™!. PostScript
+graphics can be imported into many desktop publishing tools.
+
+Rapid Application Development
+
+HyperLook simplifies the task of building user interfaces. You can proto-
+type user interfaces quickly by direct manipula without restriction
+of the creative process.
+
+HyperLook is not restricted to a single look and feel. You can create a new
+look and feel for your application, or adapt an existing look and feel.
+
+Interactive Design
+
+The interface designer can do much of the interface development by
+direct manipulation: by drawing, dragging and sizing objects with the
+mouse, without writing a line of code.
+
+1. PostScript is a registered trademark of Adobe Systems Incorporated, FrameMaker is a trademark of Frame
+Technology Corporation.
+
+Cz»
+
+
+Hyperkook
+
+Figure 6
+
+Design your inter-
+face by direct
+manipulation.
+Pick up a button,
+move it, and go!
+
+Figure 7
+
+Pasting a clock
+into your applica-
+tion.
+
+1-6
+
+introduction
+
+One of the most time consuming aspects of creating interactive applica-
+tions is the design of the interface. Even non-programmers can design
+applications using.direct manipulation in HyperLook.
+
+You can even modify the interface while the application is alive and run-
+ning! Changes are instantaneous, no compilation is needed!
+
+The editor can be removed from your application to stop users of your
+application from accidentally modifying the user interface. In this way
+you can deliver runtime systems to your customers.
+
+Design by Example
+
+Not only can you design your own user interface, but you can also use
+components designed by others. By copying and pasting components,
+you can insert them into your application, complete with their function-
+ality.
+
+Name: Scoular
+Address: Canada Court
+
+CB
+
+
+Figure 8
+The HyperLook
+Help stack.
+
+introducing HyperLook
+
+HyperLook provides example interfaces and components which you can
+plug right into your application.
+
+Providing Help
+
+Not only does HyperLook provide an on-line help system which helps you
+to navigate through the system, it also lets you define your own help for
+the users of your application. No programming is required!.
+
+This the Turing Institute
+if you click on It, the Introduction ‘Stack js shown!
+
+This Is a drawing button. Use the ieft mouse button,
+
+Help can be provided as text but you can also design your own help
+stack. It can use graphics and all the other functionality provided by the
+HyperLook system. .
+
+Extensibility
+
+A comprehensive set of user interface components like buttons, scroll-
+bars and pull-down menus is provided. This set can be extended and
+tailored to the needs of any application.
+
+HyperLook is not limited to the components it provides. You can modify
+existing components or add completely new ones. You can draw new
+components, customize existing ones, or create entirely new objects with
+their own interactive behaviour.
+
+
+Hypertook,
+
+Figure 9
+
+Designing a knife
+switch by drawing
+the on and off
+positions.
+
+Figure 10
+
+Every component
+can have a Script.
+
+1-8
+
+introduction
+
+It is possible to design and implement a corporate style, or to design a
+new set of components for your environment. For example, you could
+make a set of components for use in a process control environment. Once
+tested they can be used to build industrial process control applications.
+
+i ii
+
+Customizing Components
+
+Components can be customized using the PostScript programming lan-
+guage. Each component of the user interface can have a Script associated
+with it.
+
+Name: Scoular
+Address: Canada Court
+
+Scripting (programming user interface components) lets you to change
+the component's look and feel.
+
+There is a C-like scripting language available for HyperLook, called PdB.
+PdB is the ideal scripting language if you are already familiar with C. You
+can write new component classes in PdB too!
+
+
+Figure 11
+
+Functionality is
+Inherited using
+classes.
+
+Figure 12
+
+Linking a data-
+base client to
+HyperLook.
+
+introducing HyperLook
+
+Object Oriented
+
+HyperLook is completely object oriented. All components are imple-
+mented as classes which are defined using a classing mechanism similar
+to that of SmallTalk™!,
+
+RootObject
+GraphObject
+BackGround CardObject
+Stack Card Button Slider
+
+An easy to understand message passing mechanism is used for commu-
+nicating between objects and communicating with client programs.
+
+It is possible to add your own classes to the system. The classing mech-
+anism provides multiple inheritance, persistent variables, dynamic
+loading, and other features useful for the creation of dynamic object ori-
+ented user interfaces.
+
+Interfacing to Other Languages
+
+HyperLook allows any UNIX® process to access it through an easy to use
+C programming interface”. Interfaces to other languages such as C++,
+Prolog, Lisp and Perl are available.
+
+—> client. <+—> data
+
+1. SmallTalk is a trademark of Xerox Corporation.
+2. UNIX is a registered trademark of Unix system Laboratories Incorporated.
+
+CE
+
+1-9
+
+
+HyperLook Introduction
+
+Any program that can link in a small C library is able to use the
+HyperLook interface. The C programming interface lets you create inter-
+faces to complex applications such as database managers, expert
+systems, games, etc.
+
+Platforms
+
+HyperLook uses the OpenWindows™ system and runs on SunOS™ and
+Solaris® platforms! . It integrates into the existing Sun desktop. It makes
+use of the Sun desktop tools such as the file manager and the mail tool.
+
+HyperLook provides complete access to the powerful PostScript capabil-
+ities of the OpenWindows environment.
+
+1.
+
+rated.
+
+1-10
+
+OpenWindows, SunOS and Solaris are trademarks or registered trademarks of Sun Mircosystems Incorpo-
+
+
+Background
+
+Figure 13
+
+Alan M. Turing,
+1912-1954
+
+Background
+
+HyperLook
+
+The development of HyperLook began in October 1987 at The Turing
+Institute, and the initial system was completed in April 1988.
+
+The programming and detailed design of HyperLook was done by Arthur
+van Hoff of The Turing Institute.
+
+After 5 years of development and testing, worldwide distribution and 300
+sites using the system, HyperLook was released as a commercial product
+in June 1992.
+
+The Turing Institute
+
+The Turing Institute is an independent company specializing in the
+research, development and commercial exploitation of the latest
+advances in computer software. The company was formed in 1983 in
+honor of Alan Turing, whose pioneering work helped provide a formal
+basis for present day computing and artificial intelligence.
+
+The Institute’s activities are sharply focused on solutions which allow
+computers to interact with both humans and their environments. Such
+a strategy has led to a number of important developments and products
+in areas as diverse as user-interfaces, document image processing, deci-
+sion support, fault diagnosis, machine learning, advanced robotics,
+computer vision and intelligent documentation.
+
+1-11
+
+
+HyperLook introduction
+
+Should you require any further information about the Turing Institute or
+about any of its technologies or products, please contact:
+
+The Turing Institute Limited! T™
+George House -
+
+North Hanover Street
+Glasgow G1 2AD, Scotland
+Tel: +44 41 552 6400
+Fax: +44 41 552 2985
+
+1, The Turing Institute logo is a trademark of The Turing Institute Limited.
+
+Liz CRB
+
+
+Reading this Manual
+
+Reading this Manual
+
+This manual provides a complete overview of the HyperLook system.
+Using HyperLook
+
+Getting Started explains how to start HyperLook and how to set
+up your environment.
+
+Using HyperLook explains how to use HyperLook stacks and
+components. It explains how to use the tools which are provided
+by HyperLook.
+
+Graphics Editing explains how to use the HyperLook graphics
+editor.
+
+Editing HyperLook stacks
+
+Editing Stacks explains how you create your own stacks and
+cards and how you edit components.
+
+Object Properties explains the properties of the HyperLook
+objects.
+
+Programming HyperLook
+
+Scripting explains how to write scripts for objects.
+
+Client Programming explains how to communicate with
+HyperLook from UNIX programs.
+
+The Mouse
+
+Where this manual says click the mouse or press the mouse you should
+use the left mouse button. HyperLook uses the left mouse button most
+of the time, that is why the mouse button specification is usually omit-
+ted.
+
+If you are meant to use the middle or right mouse button, it will be spec-
+
+ified explicitly.
+
+1-13
+
+
+HyperLook inivoduction
+
+er
+
+
+
+
+Hyperlogk Getting started
+
+Figure 14
+
+The introduction
+stack. It is shown
+when you start
+HyperLook.
+
+2-2
+
+This chapter explains how to start HyperLook and how to exit it. Once
+you know how to start HyperLook, you can move on to the next chapter,
+which explains how to use the HyperLook user interface.
+
+
+
+Starting Hyperlook
+
+Starting HyperLook
+
+Before using HyperLook, it must be installed on your computer. Refer to
+the Installation Guide which you received with HyperLook for installation
+instructions!.
+
+Once HyperLook is installed, you must make sure that you have access
+to the directory where it lives. This directory is called the HyperLook
+home directory.
+
+HyperLook is usually installed in the directory /usr/src/hyperlook. If
+this directory does not exist on your system, ask your system adminis-
+trator if who will tell you where HyperLook is installed.
+
+You start HyperLook with the hyperlook command. Assuming that
+HyperLook is installed in /usr/src/hyperlook, you can start
+HyperLook by typing the following command in the UNIX shell:
+
+/usr/src/hyperlook/bin/hyperlook
+
+Below is an example of the HyperLook startup procedure. The things that
+you type are in bold, what the computer types is in italics.
+
+Where is OpenWindows installed?
+
+Enter OPENWINHOME: /usr/src/openwin3
+Where is HyperLook installed?
+
+Enter HLHOME [/usr/src/hyperlook] :<Return>
+Starting OpenWindows version 3.0
+
+Using OPENWINOPTIONS = -cubesize large
+
+Using OPENWINHOME = /usr/src/openwin3
+Using HLHOME = /usr/src/hyperlook
+
+If you have not started OpenWindows, HyperLook will ask you where
+OpenWindows is installed, so it can start the window system for you. If
+you don’t know where it’s installed, refer to your system administrator.
+
+1. You can find more information on how to install HyperLook in the INSTALL file in the HyperLook home direc-
+tory.
+
+ee 2-3
+
+
+Hyperkook Getting Started
+
+If all goes well, the Introduction Stack will appear in the center of your
+screen after 30 seconds or so. Figure 14 on page 2-2 shows a picture of
+this stack.
+
+If you don’t succeed in starting HyperLook you should read “Trouble
+Shooting” on page 2-8.
+
+Read “Using HyperLook Every Day” on page 2-9 if you want to install
+HyperLook more permanently.
+
+Now that you have loaded the Introduction stack, click the mouse button
+(the left one) on the Done button, this will remove the Introduction stack,
+and show the system stack and the SystemStatus stack.
+
+Press the Request button if you want to request more information by
+electronic mail. Press Info for more information on HyperLook.
+
+
+HyperLook Basics 7
+
+HyperLook Basics
+
+The system stack contains buttons which give you access to functions
+that you will use frequently.
+
+Figure 15
+
+The HyperLook
+system stack.
+
+The buttons on the system stack provide the following functions:
+
+* Tools Access frequently used tools (see Chapter3, “Using
+HyperLook”).
+
+¢ Draw Open a HyperLook graphics editor (see Chapter 4, “Graphics
+Editing”).
+
+° Open Open or create a stack (see “Opening Stacks” on page 3-8).
+
+° Exit Exit the HyperLook system (see “Exiting HyperLook” on
+page 2-6).
+
+Cc» 2-5
+
+
+HyperLook Getting Started
+
+Figure 16
+
+The
+SystemStatus
+stack.
+
+Figure 17
+
+Do you want to
+
+save changes
+before exiting?
+
+The SystemStatus Stack
+
+ase G
+
+as ee
+
+f Loading stack Buttonideas.
+
+ee
+
+The SystemStatus stack displays messages describing what HyperLook
+is doing. Keep an eye on this stack when you are learning to use
+HyperLook. It shows you when the system is loading stacks, when a load-
+ing error occurs, and other useful information.
+
+The top right hand corner shows the memory used by OpenWindows
+since HyperLook was started. The amount includes the memory used by
+other applications during this time. It is not accurate in determining how
+much memory is used by HyperLook alone!
+
+The eraser button to the left of the message can be clicked to erase the
+message. It also updates the memory count.
+
+Exiting HyperLook
+
+After using HyperLook you can exit by pressing the Exit button in the
+system stack. This will show the ExitHyperLook stack. If you have been
+editing stacks, you will be asked whether you want to save the stacks
+that you have changed before exiting.
+
+You can save a stack by pressing the Yes button, discard changes to the
+stack by pressing the No button, or decide not exit at all by pressing the
+Cancel button.
+
+
+HyperLook Basics —
+
+Once you are sure you want to exit HyperLook, press the Yes button. You
+can still decide not to exit HyperLook by pressing the No button.
+Figure 18
+
+Really exit
+HyperLook?
+
+
+
+HyperLook Getting Started
+
+Trouble Shooting
+
+If you don’t manage to start HyperLook the first time: don’t panic. There
+are several easy checks which will usually locate the problem.
+
+Starting OpenWindows
+
+1. Make sure you are using the correct version of OpenWindows. Refer
+to the installation instructions to find out which versions of
+OpenWindows are supported.
+
+2. Conflicting initialization files in your home directory (some programs
+create these files without asking you), in particular files called
+-user.ps, .startup.ps and .init.ps 1, may set your environment
+up incorrectly. Try removing these files and then start HyperLook as
+described in “Running HyperLook” on page 2-8.
+
+If you are using a version of OpenWindows that is supported by
+
+HyperLook and the above does not work then you should try to start
+
+OpenWindows from scratch. Refer to the OpenWindows installation
+
+guide if you have any problems doing so.
+
+You may want to remove .xinitrc from your home directory if you are
+running a new version of OpenWindows for the first time. OpenWindows
+requires certain initializations which are not standard for X window sys-
+tems.
+
+Running HyperLook
+
+Once OpenWindows has started, open a console window and try running
+HyperLook from that window as described in “Starting HyperLook” on
+page 2-3. Pay attention to error messages appearing in the console win-
+dow.
+
+If the HyperLook introduction stack does not appear, ask your system
+administrator to make sure that HyperLook is installed correctly.
+
+1. To list files all files in your home directory use: Is -a ~
+
+2-8
+
+
+_ Using HyperLook Every Day J
+
+Using HyperLook Every Day
+
+Figure 19
+The HyperLook
+
+icon and a stack
+icon.
+
+Figure 20
+
+The HyperLook
+object class icon
+and the script
+icon.
+
+If you are using HyperLook a lot (and why shouldn't you?) you may want
+to take a few more steps so that it’s really easy to start and stop
+HyperLook at any time.
+
+Using the File Manager
+
+The Sun desktop environment provides a file manager tool which pro-
+vides an iconic representation of your file system. The Sun
+documentation tells you how to use the file manager. You can use the file
+manager to start HyperLook and to open stacks and drawings.
+
+Before you can use the file manager with HyperLook you need to install
+the HyperLook icons. To install them execute the following command:
+
+/usr/src/hyperlook/bin/install_hyperlook
+
+Once you have done this you must exit the file manager and restart it. It
+will now recognize HyperLook files.
+
+hyperlook Introduction.stack
+
+You can start HyperLook by double clicking the HyperLook icon, or you
+can open a stack by double clicking a stack icon.
+
+The class icon represents a HyperLook user interface object, it contains
+code for the object. It cannot be opened by itself. A script contains code
+for a particular user interface object. It can be opened for editing.
+
+Card.class DocBrowser.script
+
+2-9
+
+
+Hypertook
+
+Figure 21.
+
+The HyperDraw
+icon and a draw-
+
+ing icon.
+
+Figure 22
+
+Using the mail tool
+to mail a drawing
+to another user.
+
+2-10
+
+Getting Started
+
+Double clicking the hyperdraw icon starts the graphics editor. A drawing
+can be opened by double clicking a drawing icon (see Chapter 4, “Graph-
+ics Editing”).
+
+hyperdraw example.draw
+
+If you use the Sun desktop mail tool, you can drag stacks and drawings
+into the mail tools attachments window when composing a message to
+another user. This lets you to easily mail stacks and drawings to other
+users.
+
+H Hello Fredrick,
+
+Have you seen our new logo yet? Double click on the
+drawing icon below and you will see the new design.
+Let me know what you think.
+
+Have fun,
+
+Setting Up Your Environment
+
+You may want to install HyperLook into your environment permanently.
+This involves changing your .login file and setting some environment
+variables.
+
+You don’t need to set your environment up to run HyperLook. HyperLook
+can set your environment up for you.
+
+
+Using HyperLook Every Day
+
+If you want to set up your environment, then you must edit your .login
+file to include the following lines:
+
+# This is where OpenWindows lives
+setenv OPENWINHOME /usr/openwin
+
+# This is where HyperLook lives
+setenv HLHOME /usr/src/hyperlook
+
+# Make HyperLook executables accessable
+set path=($HLHOME/bin $path)
+
+Note that the above is only an example and that the directories may not
+be the same on your system.
+
+Once you have changed your . login file, log out and log in again. You
+can then start HyperLook either from your login shell or from a window
+by typing hyperlook.
+
+When starting HyperLook from your login shell it will start OpenWindows
+for you. You can specify parameters to be passed to OpenWindows. This
+is necessary if you want to run OpenWindows on multiple screens, or if
+you want to run OpenWindows with the -nosunview or -includedemos
+option.
+
+You can specify options in the OPENWINOPTIONS variable. Add the follow-
+ing to your . login file:
+
+setenv OPENWINOPTIONS "-nosunview -includedemos"
+
+Refer to the OpenWindows documentation for other options that you can
+specify when starting OpenWindows.
+
+HyperLook on Color Screens
+
+To display colors correctly, HyperLook needs to run in an environment
+with a large color cube size. The color cube size is selected by the
+OpenWindows -cubesize large option. It is set as follows:
+
+setenv OPENWINOPTIONS "-cubesize large"
+
+
+HyperLook Getting Started
+
+2-12
+
+HyperLook works fine if this option is not set but you may find that some
+of the colors are not correct. HyperLook supports both dynamic and
+static visual modes.
+
+HyperLook and Multiple Screens
+
+HyperLook uses the DISPLAY environment variable to connect to the
+OpenWindows server. This variable is automatically set when you
+startup OpenWindows.
+
+After connecting to the server HyperLook determines whether the server
+has a color screen. If it has, then this screen will be used.
+
+See the OpenWindows documentation how the DISPLAY environment
+variable can be used to run HyperLook remotely.
+
+
+
+
+HyperLook Using HyperLook’
+
+3-2
+
+This chapter describes how to use the HyperLook user interface.
+HyperLook has its own user interface style, but it is just like any other
+application running on the OpenWindows desktop. That means that you
+can cut and paste from HyperLook to other desktop applications. The
+mouse is used is the same way, too!
+
+This chapter explains how HyperLook is used in browse mode. This is the
+mode in which you normally use the system. The other mode is called
+edit mode. It is explained in Chapter 5, “Editing Stacks”.
+
+The best way to read this chapter is to get HyperLook started (see
+Chapter 2, “Getting Started”) and try things out as you go through.
+
+
+Using Help
+
+Figure 23
+
+Getting help on
+the Open button of
+the system stack.
+
+Using Help c
+
+HyperLook has a built in help system which lets you get help about the
+user interface. To get help on something, move the mouse over the object
+and press the Help key on the keyboard).
+
+Most components of the HyperLook user interface provide a short expla-
+nation of their functionality this way.
+
+‘This button lets you open Hypertook stacks.
+it also lets you create new stacks.
+
+This is a button. Press It with the left mouse button.
+
+Remember to use Help if you get stuck. It provides useful information on
+most of the HyperLook components.
+
+1. On most keyboards the Help key is on the bottom left.
+
+Cz
+
+3-3
+
+
+HyperLook Using Hyperlook
+
+Use of the Mouse
+
+The left mouse button or select button is used in most cases. It is used
+to activate buttons, sliders, to select from pull down menus, to make
+selections etc.
+
+Unless otherwise specified, a “mouse click” or “press the mouse” refers to
+the left mouse button. A click refers to pressing and releasing the button
+without moving. A drag refers to pressing and holding down the button
+while moving the mouse.
+
+The middle mouse button or adjust button, is not used very often. It is
+for to extending (adjusting) selections.
+
+The right mouse button or menu button, is used to show pop-up menus
+(see “Using Menus” on page 3-5).
+
+To double click the mouse click the left mouse button twice in the same
+position.
+
+You sometimes need to use the mouse while holding down a key on the
+keyboard. First hold down the key and then, while holding the key down,
+use the mouse.
+
+
+
+Using Menus
+
+Figure 24
+
+The stack menu.
+
+Figure 25
+
+Selecting a sub
+menu.
+
+\
+Using Menus |
+
+Pop Up Menus
+
+Holding down the right mouse button in any stack will pop up a menu.
+To select a menu item move the mouse over the desired item, while hold-
+ing down the right mouse button.
+
+As you move over items, they highlight to indicate which one will be exe-
+cuted when the mouse button is released. Releasing the mouse over a
+selected item executes the item and the menu disappears.
+
+If you don’t want to select any item, move the mouse off the left edge of
+the menu until no item is selected and release the mouse button.
+
+The HyperLook stack menu is explained in “The Stack Menu” on
+page 3-36.
+
+Pull Right Menus
+
+Some menu items have a “>>” sign on the right as in Figure 24. This
+means that they have a pull right sub menu. To show it, move the mouse
+over the “>>” sign.
+
+3-5
+
+
+Hyperkook
+
+Figure 26
+
+Menu key acceler-
+ators.
+
+Using HyperLook
+
+You can hide a pull right menu by moving the mouse over its left edge
+until it disappears.
+
+Menu Key Accelerators
+
+Frequently used menu items have menu key accelerators, sometimes
+called keyboard accelerators. This lets you execute a menu item from the
+keyboard without showing the menu.
+
+These menu items are displayed with a diamond and a letter. They are
+executed by holding down the meta key! and, while it is held down, typ-
+ing the appropriate letter.
+
+Some menu items can be executed by typing a function key”. The func-
+tion key name is displayed after the menu item.
+
+See “The System Properties” on page 3-31 on the use of the
+OpenWindows function keys®.
+
+1, The meta key on the Sun keyboard has a diamond shape on it.
+2. Function keys are labelled F1 through F12 and R1 through R15.
+3. The OpenWindows function keys are labelled Stop, Again, Props, etc.
+
+36
+
+
+Using Stacks
+
+Using Stacks
+
+Figure 27
+
+The 3 cards of a
+Robot informa-
+tion system.
+
+A HyperLook window is called a stack (see also “Stacks and Cards” on
+page 1-3). The reason for this is that each stack may contain several
+cards just like a stack of cards. A card represents a layout of the stack.
+
+Let's look at an example. A help system may provide help on several top-
+ics.This could be solved by designing a stack which contains a card for
+each topic, When help on a topic is needed the appropriate card of the
+help stack is shown.
+
+The robot hand |
+
+Each card can hold objects such as buttons but it can also hold graphics.
+You can change cards like turning pages of a book.
+
+The Home Card
+
+The first card of a stack is called the home card. When a stack is dis-
+played for the first time, the home card is usually visible. The home card
+is often used as an index to the other cards in the stack.
+
+Pressing the Home key on the keyboard takes you to the home card. The
+End key takes you to the last card of the stack.
+
+
+HyperLook Using HyperLook
+
+Figure 28
+
+The OpenStack
+dialog.
+
+3-8
+
+Moving Between Cards of a Stack
+
+Each stack can have more than one card. You can move to the next card
+of a stack by pressing the PgDn key on the keyboard. Pressing the PgUp
+key takes you to the previous card.
+
+Going to the previous card from the home card takes you to the last card
+of the stack. The same is true in reverse, the next card after the last card
+in the stack is the home card.
+
+Every Window is a Stack
+
+While you learn to use HyperLook you will notice that all the HyperLook
+windows which are provided are stacks! The HyperLook system stacks
+were created in exactly the same manner as you create stacks.
+
+While maneuvering through the HyperLook system remember that you
+can apply what you learn from the manual to any of the system stacks.
+
+Opening Stacks
+
+To open a stack press the Open button in the system stack. This will
+show the OpenStack dialog.
+
+PE “Ly Le ame
+
+menu
+
+aE
+
+To open a stack, move the mouse over the OpenStack dialog and type the
+name of the stack and hit return. When the stack is loaded the dialog will
+disappear and the stack is shown. Try opening a stack called Notepad.
+
+If the stack is not found, the message in the OpenStack dialog will say
+so. Refer to “The Resource Manager” on page 3-23 on how to open stacks
+from other Unix directories.
+
+

@@ -1,0 +1,428 @@
+% HyperLook/stacks/misc/UserRequest.stack: a form to send Turing a request
+%
+% Funtime source. Shipped plain in runtime/HyperLook1.5-runtime/stacks/misc/UserRequest.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+    /Stack (UserRequest) () BO
+        [ 1 0 0 1 0 0 ] 553 366 null null DG
+        /HelpText [ (This is the User Request stack.
+Fill in the form if you want to ) (be notified by email
+about new HyperLook releases and stackware
+) (becoming available.) ] MS def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (main) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ /Button (IconifyButton) (/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {
+    SetCanvas
+    DrawingData null eq {/OnMouse super send} {
+	Path {
+	    /Value 0 3 -1 roll {1 add} if store Draw
+	} TrackMouse {
+	    /Value 0 store Draw
+	    [Value] /Action Self Send
+	} if
+    } ifelse
+} def) BO
+                    [ 1 0 0 1 503 341 ] 20 20 3 #g null DG
+                    /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 10 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Drawing def
+                    /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl
+                        false Wh 1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false
+                        Wh 1 0 LI MX 4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh
+                        1 0 LI MX 0 8 8 8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false
+                        Wh 1 DR [ MX 1 5 4 2 true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0
+                        LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI
+                        MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5
+                        0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2
+                        -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9 5 2 -4
+                        true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                        Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl
+                        false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl
+                        false Wh 1 0 LI ] ME ] 336 472 ME ED def
+                    /Alternating? true def
+                DO /Button (#Done) (/Action {MyStack HideStack} def) BO
+                    [ 1 0 0 1 375 10 ] 75 20 3 #g null DG
+                    /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+                    /GlueN false def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW false def
+                    /Round 0 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO ] def
+            DO null DG
+            /Objects [ /Text (#3) () BO
+                [ 1 0 0 1 15 65 ] 355 255 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false [ (This stack is designed to let you get more out of HyperLook.
+
+It) ( lets you request the latest information on HyperLook products. ) (You will also receive advance notification of new releases.
+
+Pre) (ss the Request button below and fill in the form.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap { txtformat lnmap } def
+                /EditLines 15 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /tabWidth 28 def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#6) (/OnOpen {	% --
+	TIemail SetValue
+} def) BO
+                [ 1 0 0 1 15 20 ] 285 30 2 #g null DG
+                /LucidaSans-BoldItalic 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (hyperlook@turing.ac.uk) () DC
+                /HelpText (A request will be mailed to this address.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap { txtformat lnmap } def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /tabWidth 32 def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#1) (/Action { 
+    [/register] /GotoCard ParentSend 
+} def) BO
+                [ 1 0 0 1 460 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Request) DC
+                /HelpText (Press this button to fill in the request.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO /Card (register) () BO
+            [ 1 0 0 1 0 0 ] 0 0 3 #g null DG
+            /Objects [ /Text (#18) () BO
+                [ 1 0 0 1 5 -5 ] 215 45 34 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (N.B. Please fill out the form. Any field can be left blank if you like...) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 35 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /tabWidth 36 def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#11) () BO
+                [ 1 0 0 1 45 290 ] 95 25 34 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Name:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#13) () BO
+                [ 1 0 0 1 45 265 ] 95 25 34 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Address:) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#14) () BO
+                [ 1 0 0 1 45 140 ] 95 25 34 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (Phone:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#15) () BO
+                [ 1 0 0 1 330 140 ] 65 25 34 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (E-mail:) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#16) () BO
+                [ 1 0 0 1 -5 110 ] 145 25 34 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
+                    (Area of Interest:) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Right def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (Name) (/OnOpen {\(USER\) getenv SetValue} def) BO
+                [ 1 0 0 1 140 290 ] 240 25 34 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true null (arthur) () DC
+                /HelpText (Fill in your first and last name here.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (Address) () BO
+                [ 1 0 0 1 140 175 ] 240 110 34 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true () () DC
+                /HelpText
+                    (Fill in your full postal address here. Don't forget the postal code and country.)
+                    def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 65536 ] def
+                /EditLines 7 def
+                /Scroll? true def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /tabWidth 28 def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (Telephone) () BO
+                [ 1 0 0 1 140 140 ] 200 25 34 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+                /HelpText (Fill in your phone number here.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (Email) () BO
+                [ 1 0 0 1 395 140 ] 140 25 34 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+                /HelpText (Fill in your email address here.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (Interest) () BO
+                [ 1 0 0 1 140 60 ] 395 70 34 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+                /HelpText (Fill in your areas of interest. For example:
+- Robotics
+- GIS systems
+- OpenLook user interfaces
+- etc.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 65536 ] def
+                /EditLines 4 def
+                /Scroll? true def
+                /Cursor? true def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /tabWidth 28 def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#10) (/getValue {	% name -- str
+	MyStack exch FindObject /Value get
+} def
+
+/Action {
+	MyStack HideStack
+	TIemail	\(mail -s "HyperLook Information Request" %\) sprintf
+	pipe exch pop
+	dup HLVersion \(HyperLook version %.\\n\) fprintf
+    	dup
+    	\(If this mail bounces please fix the address manually.\\n\)
+	fprintf
+    	dup
+    	TIemail \(The original address was: %\\n\\n\) fprintf
+    	dup
+    	TIaddress \(If all else fails use snail mail:\\n%\\n\\n\) fprintf
+    	dup
+    	\(Thank you for your request\\n\\n--Start of Form --\\n\)
+	fprintf
+	dup /Name getValue \(--Name\\n%\\n\) fprintf
+	dup /Email getValue \(--Email\\n%\\n\) fprintf
+	dup /Telephone getValue \(--Tel\\n%\\n\) fprintf
+	dup /Address getValue \(--Address\\n%\\n\) fprintf
+	dup /Interest getValue \(--Interest\\n%\\n\) fprintf
+	dup HLVersion \(--Version\\n%\\n\) fprintf
+	dup HLDistribution \(--Distribution\\n%\\n\) fprintf
+	dup HLComment \(--Comment\\n%\\n\) fprintf
+	dup SerialNr \(--SerialNr\\n%\\n\) fprintf
+	dup CustomerName \(--CustomerName\\n%\\n\) fprintf
+	dup RunTime? \(--RunTime\\n%\\n\) fprintf
+	dup \(-- End of Form --\\n\\n\) fprintf
+	closefile
+	[\(Mail sent to \) TIemail append
+	\(Thanks for your request.\)] ShowMessage
+} def) BO
+                [ 1 0 0 1 460 10 ] 75 20 34 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Send) DC
+                /HelpText [ (Press this button when you filled in the appropriate fields in t)
+                    (he form. Mail will be send to The Turing Institute requesting mo)
+                    (re information.) ] MS def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (dug) def
+        /Cdate (Mon 23 Dec 1991 16:48) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 552 364 false Bl false Wh 4 DR [ MX 0 0 552 364 true Bl true 1 0.87
+            0.75 1 RE MX 8 332 532 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI MX 272 0 280 172 false
+            Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 364 0 188 112 false Bl true 1 0.5 0.5
+            1 [ 0 0 188 0 188 112 ] PO MX 9 331.800 147.4906 26.3992 true 1 0.75 0.75 false Wh 1
+            /Times-Italic /Left [ (Request Information) ] TE MX 10 333.800 147.4906 26.3992 true 1 0
+            0 false Wh 1 /Times-Italic /Left [ (Request Information) ] TE MX 392 176 143 138 false
+            Bl false Wh 1 null IM RC
+        %%raster UserRequest.stack.1.ras
+        IMG MX 392 314 142 -138 true 0.65 0.65 0.65 false Wh 4 RE ] 40 480 ME ED def
+        /StackPath { 0 0 moveto 0 365 lineto 553 365 lineto 553 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 503 def
+        /ScreenY 439 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

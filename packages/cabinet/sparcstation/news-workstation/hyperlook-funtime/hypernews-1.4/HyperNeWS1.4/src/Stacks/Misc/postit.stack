@@ -1,0 +1,322 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (postit) BO
+DS (Wed 4 Apr 1990 17:56) (Thu 20 Sep 1990 11:55) 37.0 505.0 false false false
+true true 400 300 (rudolf) null 1 41 BD
+MX 0 0 251 219 true BL false WH 1 DR [
+MX 0 0 251 219 true BL false WH 1 DR [
+MX 11 208 240 -208 true BL true 0.94 1 0.78 1 1 RE
+MX 8 211 240 -208 true BL true 0.94 1 0.78 1 1 RE
+MX 4 215 240 -208 true BL true 0.94 1 0.78 1 1 RE
+MX 0 219 240 -208 true BL true 0.94 1 0.78 1 1 RE
+] ME
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ /Button (#9) BO
+135 14 25 25 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 20 19.9999 true BL false WH 1 DR [
+0.625 0 0 0.5555 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [ [ 0 24 ] [ 8 24 ] [ 8 32
+] [ 32 16 ] [ 8 0 ] [ 8 8 ] [ 0 8 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 0 24 ] [ 8 24 ] [ 8 32 ] [ 32 16 ] [ 8 0 ] [
+8 8 ] [ 0 8 ] ] PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /GoNextCard MyStack Send
+} def
+$
+/Button (#10) BO
+104 14 25 25 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 20 19.9999 true BL false WH 1 DR [
+0.625 0 0 0.5555 0 0 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.511 0.511 0.511 0.511 1 [ [ 24 32 ] [ 24 24 ] [ 32
+24 ] [ 32 8 ] [ 24 8 ] [ 24 0 ] [ 0 16 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 24 32 ] [ 24 24 ] [ 32 24 ] [ 32 8 ] [ 24 8
+] [ 24 0 ] [ 0 16 ] ] PO
+] ME
+] ME
+ED
+14 #g DO
+/Action {
+    NIL /GoPreviousCard MyStack Send
+} def
+$
+/Button (SaveButton) BO
+9 17 50 15 /Helvetica-Bold 12 BL 1 0.72 0.65 1 true false 0 (Save) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    MyStack /Updated? true put
+    NIL /Save MyStack Send
+} def
+$
+/EditText (#6) BO
+23 188 62 26 /Helvetica-BoldOblique 16 BL 0.94 1 0.78 1 true false [ (post-it) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 7 0 ] ] true false false false false 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 14 #g DO
+/Action {
+    NIL /ToFront MyStack Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /EditText (#7) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ (Todo list:) () (Fix\
+ the back door) (Grocery shopping) (Take Spot to the vet) (Wash clothes) ] ()
+/Left true 5 12 5 12 0 8 [ [ 0 10 0 ] [ 0 0 1 ] [ 0 17 2 ] [ 0 16 3 ] [ 0 20 4 ]
+[ 0 12 5 ] ] true false true true false 0.8 0.8 0.8 0.75 BL 0.94 1 0.78 1 0 -2
+0 10 14 #g DO
+$
+/EditText (#14) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (1) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+/Button (IconifyButton) BO
+189.0 191.0 21.0 21.0 /Times-Roman 18 BL 1 0.8 0.7 1.0 true false 0 () 10 14
+/Drawing BD
+MX 0 0 33.0 16.0 true BL false WH 1 DR [
+MX 0.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 17.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 1.0 5.0 4 2 true BL true WH 1 0 LI
+MX 11.0 9.0 4 2 true BL true WH 1 0 LI
+MX 11.0 7.0 4 -2 true BL true WH 1 0 LI
+MX 1.0 11.0 4 -2 true BL true WH 1 0 LI
+MX 2.0 8.0 3 0 true BL true WH 1 0 LI
+MX 11.0 8.0 3 0 true BL true WH 1 0 LI
+MX 8.0 5.0 0 -3 true BL true WH 1 0 LI
+MX 8.0 14.0 0 -3 true BL true WH 1 0 LI
+MX 11.0 15.0 -2 -4 true BL true WH 1 0 LI
+MX 7.0 5.0 -2 -4 true BL true WH 1 0 LI
+MX 9.0 5.0 2 -4 true BL true WH 1 0 LI
+MX 5.0 15.0 2 -4 true BL true WH 1 0 LI
+MX 7.0 9.0 2 -2 true BL true BL 1 OV
+MX 10.0 6.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 16.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 0.0 6 6 true BL false WH 1 0 LI
+MX 10.0 10.0 6 6 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null same same Position
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#15) BO
+8 #g [ /EditText (#16) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ (Grocery list:) () 
+(tomatoes) (milk) (butter) (steaks) (rice) ] () /Left true 3 4 3 4 0 8 [ [ 0 13
+0 ] [ 0 0 1 ] [ 0 8 2 ] [ 0 4 3 ] [ 0 6 4 ] [ 0 6 5 ] [ 0 4 6 ] ] true false
+true true false 0.8 0.8 0.8 0.75 BL 0.94 1 0.78 1 0 -1 0 10 32 SD
+DD
+DO
+$
+/EditText (#17) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (2) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#18) BO
+8 #g [ /EditText (#19) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#20) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (3) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#21) BO
+8 #g [ /EditText (#22) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#23) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (4) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#24) BO
+8 #g [ /EditText (#25) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#26) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (5) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#27) BO
+8 #g [ /EditText (#28) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#29) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (6) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#30) BO
+8 #g [ /EditText (#31) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#32) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (7) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#33) BO
+8 #g [ /EditText (#34) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#35) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (8) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#36) BO
+8 #g [ /EditText (#37) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#38) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (9) ] () /Left false 0
+0 0 0 0 1 [ [ 0 1 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#39) BO
+8 #g [ /EditText (#40) BO
+5 35 230 150 /Times-Bold 14 BL 0.94 1 0.78 1 true false [ () () ] () /Left true 1
+0 1 0 0 8 [ [ 0 0 0 ] [ 0 0 1 ] ] true false true true false 0.8 0.8 0.8 0.75 
+BL 0.94 1 0.78 1 0 -6 0 10 32 SD
+DD
+DO
+$
+/EditText (#41) BO
+215 15 20 20 /Helvetica 12 BL 0.9 0.9 0.9 0.5 true false [ (10) ] () /Left false
+0 0 0 0 0 1 [ [ 0 2 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0
+0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 11 209 moveto 11 0 lineto 252 0 lineto 252 209 lineto closepath 
+closepath 8 212 moveto 8 3 lineto 248 4 lineto 249 212 lineto closepath 
+closepath 4 216 moveto 4 7 lineto 244 8 lineto 245 216 lineto closepath 
+closepath 0 220 moveto 0 11 lineto 240 12 lineto 241 220 lineto closepath 
+closepath }
+32 SD
+DD
+DO
+$
+HNEnd

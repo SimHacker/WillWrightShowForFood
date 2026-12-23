@@ -1,0 +1,78 @@
+
+% "@(#)copy.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+% FILE:	copy.ps by Arthur van Hoff, (c)1989 Turing Institute
+% Copying PostScript objects. It also copies cyclic data structures.
+%
+
+/CopyDict 50 dict begin
+	/CopyObject 	{dup dup type cvx exec exch xcheck {cvx} if} def
+	/arraytype 	{[exch {CopyObject} forall]} def
+	/packedarraytype{dup {CopyObject exch} forall length packedarray} def
+	/stringtype 	{dup length string copy} def
+	/dicttype 	nullproc def
+	/integertype 	nullproc def
+	/realtype 	nullproc def
+	/nulltype 	nullproc def
+	/nametype 	nullproc def
+	/operatortype 	nullproc def
+	/booleantype 	nullproc def
+	/canvastype 	nullproc def
+	/eventtype 	nullproc def
+	/shapetype 	nullproc def
+	/colortype 	nullproc def
+	/graphicsstatetype nullproc def
+	/fonttype 	nullproc def
+	/colormapentrytype nullproc def
+	/colormaptype	nullproc def
+	/cursortype	nullproc def
+	/environmenttype nullproc def
+	/monitortype	nullproc def
+	/pathtype	nullproc def
+	/processtype	nullproc def
+	/visualtype	nullproc def
+	/filetype	nullproc def
+currentdict end def
+
+/CopyCompleteDict 50 dict begin
+	CopyDict {def} forall
+	/dicttype {	% dict -- 'dict
+		DupDict 1 index known {DupDict exch get} {
+			dup maxlength dict DupDict begin 2 copy def end
+			exch 1 index begin 
+				{CopyObject exch CopyObject exch def} forall
+			end
+		} ifelse
+	} def
+currentdict end def
+
+%
+% CopyObject creates a 'hard' copy of a PostScript object,
+% it does NOT copy dictionaries
+%
+
+/CopyObject {	% Object -- Object'
+	CopyDict begin CopyObject end
+} def
+
+%
+% CopyCompleteObject creates a 'hard' copy of a PostScript object,
+%
+
+/CopyCompleteObject {
+	CopyCompleteDict begin 
+		/DupDict 2000 dict def 
+		CopyObject 
+		/DupDict null store
+	end
+} def
+
+%
+% copy drawing creates a one level deep copy of a drawing object
+%
+
+/CopyDrawing {	% Object -- Object'
+	dup maxlength dict exch 1 index begin {def} forall 
+	/Matrix Matrix matrix copy def end
+} def
+

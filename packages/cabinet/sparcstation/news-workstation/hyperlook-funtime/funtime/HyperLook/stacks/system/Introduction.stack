@@ -1,0 +1,333 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/Introduction.stack: the introduction: version, customer and serial number, the COPYING file
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Introduction.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (Introduction) (/OnClose {	% --
+	Introduced? not {
+		\(HOME\) getenv \(/stacks/.hyperlook-init\) append 
+		dup NeWSFileReadable {
+			\(sh \) exch append
+		} {
+			pop \(sh \) HLHome
+			\(/lib/hyperlook-init\) append append
+		} ifelse runprogram
+		/Introduced? true store
+	} if
+} def) BO
+        [ 1 0 0 1 0 0 ] 677 430 null null DG
+        /HelpText (This is the HyperLook introduction stack.
+Press the 'Done' button when you have read the
+copyright notice.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /SelectColor 1 0 0 rgbcolor def
+            /ResizeColor 0 0 0 rgbcolor def
+            /CenterColor 0 0 0 rgbcolor def
+            /DragColor 1 0 0 rgbcolor def
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO /Button (#1) (/Action {	% --
+	/Introduction ShowStack
+} def) BO
+            [ 1 0 0 1 550 370 ] 110 45 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This the Turing Institute Logo.) def
+            /GlueN false def
+            /GlueE false def
+            /GlueS false def
+            /GlueW false def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 102.552 41.1364 false Bl false Wh 1 DR [ 0.79507 0 0 0.79507 0 0
+                122 48 false Bl false Wh 1 DR [ MX 0 48 122 -48 false Bl false Wh 9 RE 0.35 0 0 0.35
+                3 45 331.429 -120.188 true 0.55 0.55 0.55 true 0.94 0.94 0.94 9 120 RR MX 51 40 12
+                -12 false Bl true 0.55 0.55 0.55 9 OV MX 29 31 20 8 false Bl true 0.55 0.55 0.55 9 [
+                20 4 20 0 16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8 ] PO MX 51 3 48 42 false Bl
+                true 0.55 0.55 0.55 9 [ 16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42 ] PO MX 79 45 42
+                -42 false Bl true 0.55 0.55 0.55 9 OV ] ME MX 91 27.1639 11.5519 13.9724 true Bl
+                false Wh 1 /Helvetica /Left [ (TM) ] TE ] 419 572.836 ME ED def
+        DO ] def
+        /CardList [ /Card (HomeCard) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Text (#6) () BO
+                [ 1 0 0 1 15 345 ] 395 20 12 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 1 0.87 1 rgbcolor true false
+                    (\(C\) 1987 to 1992. The Turing Institute Limited. ALL RIGHTS RESERVED.) () DC
+                /HelpText (This is the copyright notice.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.25 0.37 0.5 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (StaticText) (/OnOpen {	% --
+	HLHome \(%/COPYING\) sprintf \(r\) file
+	dup 128 string readline pop pop
+	dup 128 string readline pop pop
+	\(\) exch {
+		dup 512 string readline not {pop pop exit} if
+		dup \(\) eq {\(\\n\)}{\( \)} ifelse append
+		3 -1 roll exch append exch
+	} loop SetValue
+} def) BO
+                [ 1 0 0 1 15 175 ] 645 170 12 #g null DG
+                /LucidaSans 10 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                    (Copyright in the whole and every part of HyperLook belongs to Th)
+                    (e Turing Institute Limited \("Turing"\) and may not be used, sold,)
+                    ( licensed, transferred, copied or reproduced in whole or in part)
+                    ( in any manner or form or in or on any media to any person other)
+                    ( than in accordance with the terms of Turing's agreement or othe) (rwise without the prior written consent of Turing. 
+
+TNT 2.0 for) ( OpenWindows 2.0 
+Copyright \(c\) 1991 Sun Microsystems Incorporat) (ed ) ] MS () DC
+                /HelpText (This is the copyright notice.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 129 257 372 373 402 65536 ] def
+                /EditLines 13 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.65 0.65 0.65 rgbcolor def
+                /ScrollFill 0.87 0.87 0.87 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#3) (/OnOpen {	% --
+	\(%\\nTel: %\\nFax: %\\nE-mail: %\\n\\nFor HyperLook information\\nphone \(24 hrs\): %\) [
+		TIaddress TIphone TIfax TIemail HLphone
+	] sprintf SetValue
+} def) BO
+                [ 1 0 0 1 15 45 ] 195 120 12 #g null DG
+                /LucidaSans 10 0 0 0 rgbcolor 1 0.87 1 rgbcolor true false [ (The Turing Institute Limited
+36 North Hanover Street,
+Glasgow G1) ( 2AD, Scotland
+Tel: +44 41 552 6400
+Fax: +44 41 552 2985
+E-mail:) ( hyperlook@turing.com
+
+For HyperLook information
+phone \(24 hrs\):) ( +44 41 552 8858) ] MS () DC
+                /HelpText (This the adress of the Turing Institute.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 29 54 79 100 121 150 151 177 65536 ] def
+                /EditLines 9 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.25 0.37 0.5 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#7) (/OnOpen {	% --
+	RunTime? {\(runtime\)} {//nullstring} ifelse
+	HLVersion \(HyperLook version % %\\n\) sprintf
+	HLDistribution \(%\\n\) sprintf append
+	RunTime? not { 
+		CustomerName //nullstring ne {
+			CustomerName \(Customer: %\\n\) sprintf append
+		} if
+		SerialNr //nullstring ne {
+			SerialNr \(Serial Nr: %\\n\) sprintf append
+		} if
+	} if
+	SetValue
+} def) BO
+                [ 1 0 0 1 220 80 ] 440 85 12 #g null DG
+                /LucidaSans 10 0 0 0 rgbcolor 1 0.87 1 rgbcolor true false (HyperLook version 1.5 
+Development version only
+) () DC
+                /HelpText (This shows version information.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 23 48 65536 ] def
+                /EditLines 6 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.25 0.37 0.5 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#Done) (/Action {MyStack HideStack} def) BO
+                [ 1 0 0 1 580 20 ] 75 20 12 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Done) DC
+                /HelpText (This is the 'Done' button. Press this button to dissmiss the window.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#2) (/Action {	% --
+	/HyperLookInfo ShowStack
+} def) BO
+                [ 1 0 0 1 495 20 ] 75 20 12 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Info) DC
+                /HelpText (This takes you to the HyperLookInfo stack for more information.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#8) (/Action {	% --
+	/UserRequest ShowStack
+} def) BO
+                [ 1 0 0 1 410 20 ] 75 20 12 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Request) DC
+                /HelpText
+                    (This takes you to the UserRequest stack. It lets you request more information on HyperLook by email.)
+                    def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#4) (/Action {	% --
+	/HyperLookInfo ShowStack
+} def) BO
+                [ 1 0 0 1 19 370 ] 159 41 12 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This the HyperLook logo.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 160 42 false Bl false Wh 1 DR [ MX 0 0 160 42 false Bl false
+                    Wh 1 DR [ MX 0 0 160 42 false Bl false Wh 1 (dug) (HyperLook capture)
+                    (Thu 4 Jun 1992) [ 0 0 160 42 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 40 rlineto 158 0 rlineto 0 -40 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore 0 0 moveto 0 37 lineto 155 37 lineto 155 0 lineto closepath gsave newpath 0 0 moveto 0 37 rlineto 155 0 rlineto 0 -37 rlineto closepath clip newpath %newpath 1 setgray 0 0 155 37 rectpath fill
+
+systemdict /shareddict known {
+	1 0 0 .5 .62 1 .75 .75 .75 .75 .75 .75
+} {
+	.2 .2 .2 .3 .3 .3 .7 .7 .7 .7 .7 .7
+} ifelse
+/LucidaSans-BoldItalic findfont 24 scalefont setfont
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	48 0 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+	setrgbcolor 2 15 moveto \(HyperLook\) show
+} dup 8 1 roll exec -2 1 translate exec
+
+
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 MX 145 25 11.5519 13.9724 true Bl false Wh 1 /Helvetica /Left [ (TM) ] TE ] ME ]
+                    187 619 ME ED def
+            DO /Text (#12) () BO
+                [ 1 0 0 1 407 43 ] 255 40 12 #g null DG
+                /LucidaSans-BoldItalic 12 1 0 0 rgbcolor 1 0.87 1 rgbcolor true false
+                    (Move the cursor over something and press the Help key on the keyboard.) () DC
+                /HelpText [ (Well done! You have managed to get help. Now you know how to get)
+                    ( help on anything, by moving the mouse over it and pressing the )
+                    (Help key on the keyboard.) ] MS def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 35 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.25 0.37 0.5 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#5) () BO
+                [ 1 0 0 1 15 10 ] 290 35 12 #g null DG
+                /LucidaSans 10 0 0 0 rgbcolor 1 0.87 1 rgbcolor true false
+                    (HyperLook, the HyperLook logo, and the Turing Institute logo are  trademarks of the Turing Institute Limited.)
+                    () DC
+                /HelpText (This shows trademark information.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 56 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.25 0.37 0.5 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Tue 1 Aug 1989 14:00) def
+        /TrashDelay 1 def
+        /StackShape BD MX 0 0 676 428 false Bl false Wh 1 DR [ MX 0 0 676 428 true Bl true 0.87 0.87
+            0.87 1 RE ] 16 200 ME ED def
+        /StackPath { 0 0 moveto 0 429 lineto 677 429 lineto 677 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 241 def
+        /ScreenY 298 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

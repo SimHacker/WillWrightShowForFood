@@ -1,0 +1,94 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/color.ps: colours: the system, graphics and user colour arrays, colour maps, matching visuals
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/color.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop (An array of all the HyperLook system 
+colors. Contains white, black, 13 grays, 
+and 16 system colors.) /SysColors [ 1 1 1 rgbcolor 0 0 0 rgbcolor 0.12 0.12 0.12 rgbcolor 0.24 0.24
+    0.24 rgbcolor 0.35 0.35 0.35 rgbcolor 0.45 0.45 0.45 rgbcolor 0.5 0.5 0.5 rgbcolor 0.55 0.55
+    0.55 rgbcolor 0.6 0.6 0.6 rgbcolor 0.65 0.65 0.65 rgbcolor 0.69 0.69 0.69 rgbcolor 0.75 0.75
+    0.75 rgbcolor 0.81 0.81 0.81 rgbcolor 0.87 0.87 0.87 rgbcolor 0.94 0.94 0.94 rgbcolor 1 0 0
+    rgbcolor 1 0.5 0.55 rgbcolor 1 0.75 0.75 rgbcolor 1 0.87 0.75 rgbcolor 1 1 0.75 rgbcolor 1 1 0
+    rgbcolor 1 0.87 0.5 rgbcolor 1 0.75 0.5 rgbcolor 0 1 0 rgbcolor 0.5 0.87 0.75 rgbcolor 0 0.75
+    0.5 rgbcolor 1 0 1 rgbcolor 0.75 0 1 rgbcolor 0 0 1 rgbcolor 0.5 0.62 1 rgbcolor 0.5 0.5 0.75
+    rgbcolor ] doc def
+(An array of the HyperLook user 
+colors. Contains 32 colors.)
+/UserColors [ 1 0.37 0 rgbcolor 0.74 0.24 0 rgbcolor 0.49 0.24 0 rgbcolor 0.49 0 0 rgbcolor 1 0.74 1
+    rgbcolor 1 0.74 0 rgbcolor 0.74 1 0.74 rgbcolor 0 1 0.74 rgbcolor 0 1 1 rgbcolor 0.24 0.74 0.49
+    rgbcolor 0 0.62 0.49 rgbcolor 0 0.62 0 rgbcolor 0 0.62 0.74 rgbcolor 0 0.49 0 rgbcolor 0.49 0.49
+    0 rgbcolor 0.74 0.74 0 rgbcolor 0.74 0.87 1 rgbcolor 0.74 0.74 1 rgbcolor 0.74 0 0.74 rgbcolor
+    0.49 0 0.74 rgbcolor 0.49 0 0.49 rgbcolor 0 0 0.74 rgbcolor 0.24 0 0.49 rgbcolor 0 0.37 0.49
+    rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5
+    0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor 0.5 0.5 0.5 rgbcolor ] doc def
+(An array of the HyperLook gray
+colors. Contains 13 colors.)
+/SystemGrays SysColors 2 13 getinterval doc def
+(An array of the HyperLook system
+colors. Contains 16 colors.)
+/SystemColors SysColors 15 16 getinterval doc def
+(-- [color ...]
+Returns an array of all the HyperNeWS
+system and user colors. Contains 63 colors.)
+/AllColors { SysColors UserColors append } doc def
+V2? {
+    /indexcolor nullproc def
+    /installcolormap { /Installed true put } def
+    /alloccolor { dup 3 1 roll createcolorsegment 2 copy def exch pop /Slot get } def
+    /matchvisual {
+        exch pop null exch 3 -1 roll {
+            2 copy /Class get eq { exch 3 -1 roll pop exit } if
+            pop
+        } forall
+        pop
+    } def
+    /PseudoColor 3 def
+} { /PseudoColor dup def } ifelse
+/CMAP growabledict def
+(The politically correct colormap.) /SystemCM hlframebuffer /new ClassCanvas send
+/Colormap get doc def
+hlframebuffer /VisualList get 8 PseudoColor matchvisual null ne {
+    [ { SystemColors { //CMAP exch SystemCM 1 index alloccolor indexcolor put } forall } stopped ] pop
+} if
+SystemCM null ne { SystemCM /Installed get not { SystemCM installcolormap } if } if
+(index color --
+Change the color of a user color.
+The index can range from 31 to 62)
+/ChangeColor { UserColors 3 -1 roll 31 sub 0 max 31 min 3 -1 roll put } doc def
+/CTYPES dictbegin
+    /colortype V2? not {
+        { //CMAP exch 2 copy known { get } { exch pop } ifelse setcolor }
+    } { { setcolor } } ifelse
+    def
+    /arraytype ColorDisplay? { { aload pop pop rgbcolor SetColor } } { { 3 get setgray } } ifelse
+    def
+    /integertype /setgray load def
+    /realtype /setgray load def
+    /nametype { ColorDict exch { 0 0 0 rgbcolor } ?get SetColor } def
+dictend
+def
+(array|colortype|number|name --
+Polymorphic function that sets the 
+current color to the given color
+representation.)
+/SetColor { //CTYPES 1 index type get exec } def
+currentdict /CMAP undef
+currentdict /CTYPES undef

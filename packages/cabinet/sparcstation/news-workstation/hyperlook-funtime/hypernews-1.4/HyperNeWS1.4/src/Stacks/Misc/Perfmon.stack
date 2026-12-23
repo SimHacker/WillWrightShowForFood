@@ -1,0 +1,98 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Perfmon) BO
+DS (Wed 21 Mar 1990 17:30) (Thu 20 Sep 1990 13:30) 941 754 false false false
+true false 400 300 (rudolf) null 5 8 BD
+MX 0 0 192 136 true BL false WH 1 DR [
+MX 0 136 192 -136 true BL true 1 0.72 0.65 0.75 1 RE
+MX 4 116 184 -112 true BL true 1 0.8 0.7 1 1 RE
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (Title) BO
+12.0 118.0 99.0 19.0 /Helvetica-BoldOblique 14 BL 1 0.72 0.65 0.75 true false [ 
+() ] () /Left false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true false false false false 0.6
+0.6 0.6 0.75 BL 1 0.72 0.65 1 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/Button (#2) BO
+163.0 119.0 17.0 17.0 /Times-Roman 18 BL 1 0.72 0.65 0.75 true false 0 
+(PushButton) 10 14 /Drawing BD
+MX 0 0 36.0597 40.0 true BL false WH 1 DR [
+MX 0.0 0.0 12.0 12.0 true BL false WH 1 DR [
+0.75 0.0 0.0 0.75 3.0 3.0 8 8 true BL false WH 1 0 LI
+0.75 0.0 0.0 0.75 6.0 0.0 8 8 true BL false WH 1 0 LI
+0.75 0.0 0.0 0.75 3.0 0.0 12 12 true BL false WH 1 0 LI
+0.75 0.0 0.0 0.75 0.0 3.0 12 12 true BL false WH 1 0 LI
+0.75 0.0 0.0 0.75 0.0 6.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 18.0 24.0401 18.0597 15.9599 true BL false WH 1 DR [
+0.86 0.0 0.0 0.76 0.0 15.9599 21 -21 false BL false WH 1 RE
+0.86 0.0 0.0 0.76 0.0 1.4799 16 16 true BL false WH 1 DR [
+MX 10 10 6 6 true BL false WH 1 0 LI
+MX 0 0 6 6 true BL false WH 1 0 LI
+MX 0 16 6 -6 true BL false WH 1 0 LI
+MX 10 6 6 -6 true BL false WH 1 0 LI
+MX 7 9 2 -2 true BL true BL 1 OV
+MX 5 15 2 -4 true BL true WH 1 0 LI
+MX 9 5 2 -4 true BL true WH 1 0 LI
+MX 7 5 -2 -4 true BL true WH 1 0 LI
+MX 11 15 -2 -4 true BL true WH 1 0 LI
+MX 8 14 0 -3 true BL true WH 1 0 LI
+MX 8 5 0 -3 true BL true WH 1 0 LI
+MX 11 8 3 0 true BL true WH 1 0 LI
+MX 2 8 3 0 true BL true WH 1 0 LI
+MX 1 11 4 -2 true BL true WH 1 0 LI
+MX 11 7 4 -2 true BL true WH 1 0 LI
+MX 11 9 4 2 true BL true WH 1 0 LI
+MX 1 5 4 2 true BL true WH 1 0 LI
+] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    NIL /IconifyStack MyStack Send 
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+$
+/Canvas (PerfButton) BO
+5 5 180 110 /Times-Roman 18 BL 1 0.8 0.7 1 true false null () true false /ptr 32
+SD
+DD
+DO
+(perfmon.script) IncludeScript
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 137 moveto 0 0 lineto 193 0 lineto 193 137 lineto closepath closepath
+}
+32 SD
+DD
+DO
+/OnInit {
+    ClientStatus not {
+        {(perfmon) runprogram} Stopped {
+            [(Could not start performance monitor)] ShowError
+        } if
+    } if
+} def
+$
+HNEnd

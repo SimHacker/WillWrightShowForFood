@@ -1,0 +1,27 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityScenario.script: the scenario chooser
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityScenario.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/Obnoxious? true def
+/ObnoxiousProcess null def
+/OnOpen { Obnoxious? { MakeAnnoyingSounds } if } def
+/OnClose { ShutUpDammit } def
+/MakeAnnoyingSounds { ShutUpDammit /ObnoxiousProcess { MakeObnoxiousNoises } fork def } def
+/ShutUpDammit { ObnoxiousProcess dup null eq { pop } { killprocess } ifelse } def
+/LastSound 0 def
+/Sounds [ 2 9 3 4 8 9 20 ] def
+/SleepInterval 2 def
+/SleepMin 1 def
+/RandomSound {
+    Sounds dup length random mul cvi get dup LastSound eq { pop RandomSound } if
+    /LastSound 1 index def
+} def
+/MakeObnoxiousNoises {
+    100 {
+        ClientStatus not { exit } if
+        [ RandomSound ] /MakeSound /SimCity Send
+        random SleepInterval mul SleepMin add timeval storetimeval sleep
+    } repeat
+} def

@@ -1,0 +1,96 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SharedView.class: a view of a shared model
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SharedView.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/CardObject FindBaseClass { } classbegin
+    /MyView /SharedMemory def
+    /Visible? true def
+    /Opened false def
+    /Width 256 def
+    /Height 256 def
+    /PanX 0 def
+    /PanY 0 def
+    /Mag 1 def
+    /ViewTransform { PanX neg PanY neg translate Mag Mag scale } def
+    /PaintView {
+        shareddict /SharedModels get MyView get dup /canvas get 1 index /width get 3 -1 roll /height get 4 index 0 eq {
+            5 -1 roll pop 1 index 5 1 roll
+        } if
+        3 index 0 eq { 4 -1 roll pop dup 4 1 roll } if
+        gsave
+        SetCanvas 0 0 Width Height rectpath clip
+        newpath
+        ViewTransform 7 3 roll rectpath clip
+        newpath
+        scale
+        dup null ne { imagecanvas } { pop clippath FillColor setcolor fill } ifelse
+        grestore
+    } def
+    /UpdateModel { Opened { PaintView } { pop pop pop pop } ifelse } def
+    /Draw { NeedsDraw? { 0 0 0 0 UpdateModel } if } def
+    /GenDraw {
+        25 dict 25 dict shareddict /SharedModels get MyView get dup null eq { beep } if
+        dup /width get 1 index /height get gsave
+        Width Height 8 [ Width 0 0 Height neg 0 Height ] null 7 index /canvas get /Colormap get
+            buildimage dup setcanvas
+        clippath
+        0 SetColor fill
+        1 Width div 1 Height div scale
+        ViewTransform 3 1 roll scale
+        exch /canvas get imagecanvas
+        grestore
+        2 index /Type /DrawPict put
+        2 index /Matrix [ 1 0 0 1 0 0 ] put
+        2 index /Fill? false put
+        2 index /FillColor 0 0 0 rgbcolor put
+        2 index /Stroke? false put
+        2 index /StrokeColor 0 0 0 rgbcolor put
+        2 index /LineWidth 1 put
+        2 index /Image 3 -1 roll put
+        1 index /w Width put
+        1 index /h Height put
+        dup /Type /Drawing put
+        dup /Matrix [ 1 0 0 1 0 0 ] put
+        dup /Fill? false put
+        dup /FillColor 0 0 0 rgbcolor put
+        dup /Stroke? false put
+        dup /StrokeColor 0 0 0 rgbcolor put
+        dup /LineWidth 1 put
+        dup /Members [ 5 -1 roll ] put
+        dup /w Width put
+        dup /h Height put
+        /TheDrawing exch promote
+    } def
+    /OnMouse { CopyAsDrawing } def
+    /AddView {
+        shareddict /SharedModels known not {
+            shareddict /SharedModels growabledict dup 4 1 roll put
+        } { shareddict /SharedModels get } ifelse
+        dup MyView known not {
+            MyView growabledict dup 4 1 roll put
+            dup /title MyView put
+            dup /filename null put
+            dup /client null put
+            dup /canvas null put
+            dup /views [ Self ] put
+            dup /width 1 put
+            dup /height 1 put
+            /depth 0 put
+        } {
+            MyView get dup /views get Self arraycontains? not {
+                dup /views 3 -1 roll /views get [ Self ] append put
+            } { pop } ifelse
+        } ifelse
+    } def
+    /RemoveView {
+        shareddict /SharedModels get MyView get dup /views get Self arrayindex not { -1 } if
+        dup 0 ge {
+            1 index /views 4 -1 roll /views get 4 -1 roll exch dup length array copy exch
+                arraydelete put
+        } { pop pop } ifelse
+    } def
+    /OnOpen { /Opened true promote AddView } def
+    /OnClose { /Opened false promote RemoveView } def
+classend

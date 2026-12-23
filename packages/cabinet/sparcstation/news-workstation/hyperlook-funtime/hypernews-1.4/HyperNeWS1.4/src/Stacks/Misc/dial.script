@@ -1,0 +1,326 @@
+% File:		dial.script
+% Author:	Tim
+% Date:		December 1989
+% Purpose:	Script for a dial object
+
+% Make sure LocalDict is created if necessary
+currentdict /LocalDict known not{
+	/LocalDict 100 dict begin currentdict end def
+} { 
+	currentdict /LocalDict get nulldict eq {
+		/LocalDict 100 dict begin currentdict end def
+	} if
+} ifelse
+
+
+%#####################
+% Interface variables:
+%#####################
+
+%
+% Variables for determining the size of the dial
+%
+
+/Bottom? true def	% MinValue on Bottom
+/Xtra 180 def		% Shift in degrees of value round the dial
+/Offset 30 def		% Offset to values in degrees
+/Divisions 10 def	% Number of divisions on the dial
+/DialFraction 4 def	% Inverse proportion of the radius
+/PointerFraction 3 def	% Inverse proportion of the radius
+/Blunt 6 def		% Inverse proportion of the radius
+/MarkFraction 10 def	% Inverse proportion of the radius
+
+/Label (Dial) def	% A label for the dial
+
+%
+% The default colours used are
+%	Border	-- /Color
+%	Text	-- /ValueColor
+%	Fill	-- /FillColor
+%
+
+% Additional colors added for the dial:
+/BossColor { % -- color
+	LocalDict /BossColor get
+} def
+/PointColor { % -- color
+	LocalDict /PointColor get
+} def
+
+%#####################
+% END Interface variables
+%#####################
+
+%#####################
+% Interface methods:
+%#####################
+
+%
+% Only these methods should be called externally
+% 
+%   UpdateValue:	value --
+%	Update an object, avoids flicker
+%   Draw:		--
+%	Replace the Draw procedure
+%
+
+% The basic draw procedure
+% Replaces the slider procedure
+/Draw { % --
+    NeedsDraw? { % NeedsDraw sets the canvas if necessary
+	gsave	
+		% Initialise necessary graphics state
+		newpath 0 0 Width Height rectpath Clip
+		% Draw the dial
+		DrawMain
+	grestore
+    } if
+} def
+
+% Interaction on dragging/pointing events.
+% Replaces the slider procedure
+/OnMouseBar { % --
+    Editable? {
+	SetCanvas newpath 0 0 Width Height rectpath Clip
+
+	% Draw the pointer and the boss (w/o text)
+	PointColor SetColor Value ShowVal ValuePath fill
+	BossColor SetColor Center Radius DialFraction div 0 360 arc eofill
+
+	/&LastVal Value store
+	currentcanvas dup createoverlay 
+	matrix currentmatrix exch setcanvas setmatrix
+	LastX LastY {
+		erasepage
+		ValueFromXY 
+		dup /Value exch store
+		gsave
+			newpath ValuePath stroke
+		grestore
+		FontName findfont FontSize scalefont setfont
+		ShowValue? {
+			Center moveto
+			0 currentfont fontdescent neg rmoveto
+			Value round 20 string cvs cshow
+		} if
+	} GetAnimated waitprocess pop
+	erasepage
+	matrix currentmatrix exch setcanvas setmatrix
+	&LastVal DrawUpdate
+    } if
+} cdef
+
+% Update just the value bits
+/UpdateValue { % value --
+	SetCanvas newpath 0 0 Width Height rectpath Clip
+	Value exch /Value exch store
+	[exch] /DrawUpdate Self Send
+} def
+
+%#####################
+% END Interface methods:
+%#####################
+
+%#####################
+% Interface to the DialInfo stack
+%#####################
+
+(--
+Show info on the dial.)
+/Info { % --
+	NIL /Init /DialInfo Send
+} mdef
+
+%#####################
+% END Interface to DialInfo stack
+%#####################
+% Working variables
+/&Theta 0 def
+/&Max 0 def
+/&LastVal 0 def
+
+% Offset calculations
+/StartAngle { % -- angle
+	Offset Xtra add 360 Mod
+} def
+
+/StopAngle { % -- angle
+	360 Offset sub Xtra add 360 Mod
+} def
+
+% Convert an angle to the display angle
+/ConvertAngle { % angle -- angle'
+	StartAngle StopAngle lt { % Crosses the origin
+		dup dup StopAngle gt exch 360 le and {
+			pop StopAngle
+		} {
+			dup dup StartAngle lt exch 0 ge and {
+				pop StartAngle
+			} if
+		} ifelse
+	} {
+		dup dup StartAngle lt exch StopAngle gt and {
+			dup StartAngle sub exch StopAngle exch sub gt {
+				StartAngle
+			} { StopAngle } ifelse
+		} if
+	} ifelse
+} def
+
+% Calculate the dial's value from an x-y coordinate
+/ValueFromXY { % x y -- value
+	Height 2 div sub exch Width 2 div sub exch atan 
+	ConvertAngle 360 add StartAngle sub 360 Mod
+	360 Offset dup add sub div MaxValue MinValue sub mul 
+	MinValue add 
+} def
+
+% Center of the dial
+/Center { % -- x y
+	Width 2 div Height 2 div
+} def
+
+% Find the radius of the circle that fits the slider dimensions
+/Radius { % -- radius
+	Width Height min 2 div 1 sub
+} def
+
+/DialRadius { % -- 'radius of the boss'
+	Radius DialFraction div
+} def
+
+/PointerBase { % -- 'width of the pointer base'
+	DialRadius PointerFraction div
+} def
+
+/PointerHead { % -- 'width of the pointer head'
+	DialRadius Blunt div
+} def
+
+% The value to display
+/ShowVal { % value -- value'
+	MaxValue min MinValue max % Do NOT round -- display errors ensue
+} def
+
+% A 'true' stringwidth -- X/NeWS ignores the height
+/Stringwidth { % string -- width height
+	stringwidth pop currentfont fontheight
+} def
+
+% The path of the little pointer, DON'T use gsave/grestore
+% This procedure adds to the current path
+/ValuePath { % value --
+	% Find the value's path, assume we start at the origin
+	Center translate 
+	360 Offset dup add sub mul MaxValue div StartAngle add neg 
+	/&Theta exch store
+	&Theta rotate
+	DialRadius dup mul PointerBase dup mul sub sqrt
+	PointerBase neg exch 2 copy moveto PointerBase 2 mul 0 rlineto
+	PointerHead Radius 0.9 mul lineto PointerHead 2 mul neg 0 rlineto
+	lineto closepath
+
+	% Reset the translation and rotation
+	&Theta neg rotate Center neg exch neg exch translate 
+} def
+
+% Main drawing routine, assumes standard matrix, no currentpoint
+/DrawMain { % --
+		% Draw line around circle (using eofill)
+		Center Radius 0 360 arc Center Radius 3 sub 0 360 arcn 
+		Color SetColor eofill
+
+		% Fill the circle with FillColor
+		Center Radius 2 sub 0 360 arc 
+		Center Radius DialFraction div 0 360 arcn 
+		FillColor SetColor eofill
+
+		% Draw the digits
+		gsave
+		Center translate
+		FontName findfont FontSize scalefont setfont
+
+		% Find the maximum pullback
+		0 0 1 Divisions {
+			MaxValue MinValue sub exch mul Divisions div round
+			10 string cvs
+			stringwidth dup mul exch dup mul sqrt 0.5 mul
+			2 copy gt {
+				pop
+			} { exch pop } ifelse
+		} for
+		/&Max exch store
+		ValueColor SetColor  
+		0 1 Divisions {
+			dup
+			360 Offset 2 mul sub Divisions div mul StartAngle add
+			/&Theta exch store 
+			Radius &Theta sin mul Radius &Theta cos mul moveto
+			MaxValue MinValue sub exch mul Divisions div round
+			10 string cvs
+			dup Stringwidth 2 div neg exch 2 div neg exch rmoveto
+			&Max dup
+			&Theta cos mul neg exch &Theta sin mul neg exch
+			rmoveto 
+			gsave
+				show
+			grestore
+			Radius &Theta sin mul Radius &Theta cos mul moveto
+			&Max 2 mul dup
+			&Theta cos mul neg exch &Theta sin mul neg exch
+			rmoveto
+			&Max dup
+			&Theta cos mul neg exch &Theta sin mul neg exch
+			rlineto stroke
+		} for
+		grestore
+
+		% Label
+		ValueColor SetColor
+		FontName findfont FontSize scalefont setfont
+		Center moveto 0 Radius 3 div rmoveto
+		0 currentfont fontdescent neg rmoveto
+		Label cshow
+
+		% Draw the value
+		PointColor SetColor newpath
+		Value ShowVal ValuePath fill
+
+		% Draw the boss
+		BossColor SetColor 
+		Center Radius DialFraction div 0 360 arc 
+		eofill
+
+		% Text in the boss if ShowValue? set
+		ShowValue? {
+		    gsave
+			Center moveto FillColor SetColor
+			FontName findfont FontSize scalefont setfont
+			0 currentfont fontdescent neg rmoveto
+			Value ShowVal round 20 string cvs cshow
+		    grestore
+		} if
+} def
+
+/DrawUpdate { % previous --
+    dup Value ne {
+	gsave
+		0 0 moveto newpath PointColor SetColor
+		ValuePath Clip Draw
+	grestore
+	gsave
+		0 0 moveto newpath PointColor SetColor
+		Value ValuePath Clip Draw
+	grestore
+	BossColor SetColor
+	Center Radius DialFraction div 0 360 arc eofill
+	ShowValue? {
+		Center moveto FillColor SetColor
+		FontName findfont FontSize scalefont setfont
+		0 currentfont fontdescent neg rmoveto
+		Value ShowVal round 20 string cvs cshow
+	} if
+    } { pop } ifelse
+} def
+
+

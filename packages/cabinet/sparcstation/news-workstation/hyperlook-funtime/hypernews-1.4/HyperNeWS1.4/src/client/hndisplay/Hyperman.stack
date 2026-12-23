@@ -1,0 +1,522 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Hyperman) BO
+DS (Thu 3 Aug 1989 13:27) (Thu 20 Sep 1990 11:30) 262 266 false false false
+false false 400 300 (arthur) null 5 27 BD
+MX 0 0 808 488 true BL false WH 1 DR [
+MX 0 0 808 488 true BL true 1 0.89 0.76 0.75 1 RE
+MX 92 436 680 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.16 442 109.694 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(Hyperman) ] TE
+MX 28 444 109.694 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(Hyperman) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ /EditText (StaticText) BO
+90 125 645 295 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Introduction) () (This is the \204HyperNeWS manual stack. ) () (Click on the\
+ 'User Guide' button below to access general information about HyperNeWS. \
+ Click on the 'Ref Manual' button for more advanced topics and reference\
+ material.  In both cases, double-clicking on section and figure numbers \(the\
+ parts in red\) takes you to that part of the manual.) () () (                 \
+                                                                               \
+                 Tim Niblett) (                                                \
+                                                                 Danny Pearce)
+(                                                                              \
+                                   Arthur van Hoff) (                          \
+                                                                               \
+        Jim Rudolf) ] () /Left false 0 0 0 0 0 14 [ [ 0 12 0 ] [ 0 0 1 ] [ 0 37
+2 ] [ 0 0 3 ] [ 0 75 4 ] [ 75 84 4 ] [ 159 86 4 ] [ 245 42 4 ] [ 0 0 5 ] [ 0 0
+6 ] [ 0 124 7 ] [ 0 125 8 ] [ 0 128 9 ] [ 0 123 10 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+[ /Button (#10) BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Ref Manual) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {  
+    NIL /StartRefManual ParentSend
+} def
+$
+/Button (#27) BO
+26 95 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (User Guide) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {  
+    NIL /StartUserGuide ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+/OnOpen {
+    NIL /StopClient ParentSend
+} def
+$
+/Card (EditCard) BO
+/BackGround (#9) BO
+[ /EditText (title) BO
+420 440 355 35 /Times-Italic 18 0.95 0.5 0.6 0 1 0.89 0.76 0.75 true false [ 
+(HyperNeWS1.3 User Guide\n) ] () /Right false 0 0 0 0 0 1 [ [ 0 24 0 ] ] true
+false false false false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+[ /EditText (contents) BO
+90 70 680 340 /Screen 14 BL 1 0.89 0.76 1 true false [ ] () /Left true 0 0 0 0 0
+20 [ ] true false false false false 0.81 0.81 0.81 0.75 BL 1 0.89 0.76 1 0 -20
+0 10 32 SD
+DD
+DO
+/WordSpace (\001\002\003) def
+
+/SetValue { % array --
+    % take empty lines of the beginning
+    {
+        dup length 0 eq {exit} if
+        dup 0 get length 0 ne {exit} if
+        1 10000 GetInterval
+    } loop
+    /SetValue SuperDo
+} def
+
+/BFont /Screen-Bold findfont 12 scalefont def
+
+/ModeDict 10 dict begin
+1 {SetFont Color SetColor} def
+ColorDisplay? {
+    2 {[.95 .5 .55 0.75] SetColor} def
+    3 {[.51 .51 .78 0] SetColor} def
+    4 {BFont setfont} def
+} {
+    2 {BFont setfont} def
+} ifelse
+currentdict end def
+
+$
+/EditText (section) BO
+90 410 640 25 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false [ (HyperNeWS1.3\
+ User Guide\n) ] () /Center false 0 0 0 0 0 1 [ [ 0 24 0 ] ] true false false
+false false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+
+/BFont /Times-Bold findfont 18 scalefont def
+
+/ModeDict 10 dict begin
+1 {SetFont Color SetColor} def
+ColorDisplay? {
+    2 {[.95 .5 .55 0] SetColor} def
+    3 {[.51 .51 .78 0] SetColor} def
+    4 {BFont setfont} def
+} {
+    2 {BFont setfont} def
+} ifelse
+currentdict end def
+
+$
+/EditText (lines) BO
+700 410 75 20 /Times-Roman 12 BL 1 0.89 0.76 0.75 true false [ (12 lines) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 8 0 ] ] true false false false false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (PreviousButton) BO
+285 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (previous) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    NIL /GoPrevSection ClientSend
+} def
+$
+/Button (NextButton) BO
+385 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (next) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /GoNextSection ClientSend
+} def
+$
+/Button (UpButton) BO
+485 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (up) 0 14 /Push null 32
+SD
+DD
+DO
+/Action {
+    NIL /GoUpSection ClientSend
+} def
+$
+/Button (LastButton) BO
+585 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (recent) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /GoLastSection ClientSend
+} def
+$
+/Button (TopButton) BO
+185 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (top) 0 14 /Push null 32
+SD
+DD
+DO
+/Action {
+    NIL /GoHome ClientSend
+} def
+$
+/Button (#20) BO
+685 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (index) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    [/IndexCard] /GotoCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+/OnOpen {
+    ClientStatus not {
+        NIL /GoHomeCard ParentSend
+        [('hndisplay' client not started)] ShowError
+    } if
+    /hand2 MyCanvas SetCursor
+} def
+
+/GoNextCard {
+    [0] /Action /NextButton Send
+} def
+
+/GoPreviousCard {
+    [0] /Action /PreviousButton Send
+} def
+
+/GoHomeCard {
+    [0] /Action /TopButton Send
+} def
+
+/FindString {
+    [(Sorry, but this doesn't work yet)] ShowError
+} def
+$
+/Card (IndexCard) BO
+17 #g [ /EditText (index) BO
+95 60 675 350 /Screen 14 BL 1 0.89 0.76 1 true false [ ] () /Left true 0 0 0 0 0
+21 [ ] true false false false false 0.8 0.8 0.8 0.75 BL 1 0.89 0.76 1 0 -21 0
+10 32 SD
+DD
+DO
+/WordSpace (\001\002\003) def
+
+/WordAction {
+    [()] /SetValue /contents Send
+    [()] /SetValue /section Send
+    [exch] /WordAction ParentSend
+    [/EditCard] /GotoCard ParentSend
+} def
+
+/SetValue { % array --
+    % take empty lines of the beginning
+    {
+        dup length 0 eq {exit} if
+        dup 0 get length 0 ne {exit} if
+        1 10000 GetInterval
+    } loop
+    /SetValue SuperDo
+} def
+
+/Font /Screen findfont 14 scalefont def
+/BFont /Screen-Bold findfont 12 scalefont def
+
+/ModeDict 10 dict begin
+1 {SetFont Color SetColor} def
+ColorDisplay? {
+    2 {[.95 .5 .55 0] SetColor} def
+    3 {[.51 .51 .78 0] SetColor} def
+    4 {BFont setfont} def
+} {
+    2 {BFont setfont} def
+} ifelse
+currentdict end def
+
+$
+/EditText (#21) BO
+90 410 640 25 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false [ (Index) ] ()
+/Center false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#22) BO
+685 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (manual) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    [/EditCard] /GotoCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+/OnOpen {
+    ClientStatus not {
+        NIL /GoHomeCard ParentSend
+        [('hndisplay' client not started)] ShowError
+    } if
+    /hand2 MyCanvas SetCursor
+} def
+
+/GoNextCard {
+} def
+
+/GoPreviousCard {
+} def
+
+/GoHomeCard {
+} def
+
+/FindString {
+    [(Sorry, but this doesn't work yet)] ShowError
+} def
+$
+/Card (FigureCard) BO
+17 #g [ /Button (figure) BO
+95 85 675 345 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false 0 (Figure) 0 14
+/Drawing null 32 SD
+DD
+DO
+/ClearDrawing {
+    /DrawingData null store
+    [()] /SetValue /caption Send
+} def
+
+/TranslateDrawing { % h v --
+    /w 2 index w add def
+    /h 1 index h add def
+    Members 0 get begin
+        Matrix 4 3 index Matrix 4 get add put
+        Matrix 5 2 index Matrix 5 get add put
+    end pop pop
+} def
+
+/ScaleDrawing {    % scale --
+    w 1 index mul /w exch def
+    h 1 index mul /h exch def
+    Members 0 get begin
+            Matrix 0 get 1 index mul Matrix 0 3 -1 roll put
+            Matrix 3 get 1 index mul Matrix 3 3 -1 roll put
+    end pop
+} def
+
+/CenterDrawing {    % draw -- centereddraw
+    begin
+        Width 2 sub  w gt {
+            Width 2 sub w sub 2 div 0 TranslateDrawing
+        } if
+        Height 2 sub h gt {
+            0 Height 2 sub h sub 2 div TranslateDrawing
+        } if
+    currentdict end
+} def
+
+/FitDrawing {   % draw - fittingdraw
+    begin
+        Width 2 sub w lt {
+           Width 2 sub w div ScaleDrawing
+        } if
+        Height 2 sub h lt {
+            Height 2 sub h div ScaleDrawing
+        } if
+    currentdict end
+} def
+
+/GroupDrawing {    % draw -- groupeddrawing
+    50 dict begin
+    /Type /Drawing def
+    /dr exch def
+    /Members [dr] def
+    /Matrix [1 0 0 1 0 0] def
+    /Stroke? false def
+    /Fill? false def
+    /w dr /w get def
+    /h dr /h get def
+    /LineWidth 1 def
+    /FillColor [1 1 1 1] def
+    currentdict /dr undef
+    currentdict
+    end
+} def
+
+/LoadDrawingFromFile { % (filename) --
+    (HNHOME) getenv (/share/hnman/draw/) append exch append
+    dup FileExists {
+        /hourg MyCanvas SetCursor
+        (r) file cvx exec
+        GroupDrawing FitDrawing CenterDrawing
+        GroupDrawing
+        /DrawingData exch def
+        /hand2 MyCanvas SetCursor
+        NIL /Update Self Send
+    } {
+        [exch (Drawing file not found: ) exch append] ShowError
+    } ifelse
+} def
+
+$
+/EditText (caption) BO
+100 55 670 25 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ () ] () /Center
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true false false false false 0.6 0.6 0.6 0.75 
+BL WH 0 0 0 10 32 SD
+DD
+DO
+
+/BFont /Times-BoldItalic findfont 18 scalefont def
+
+/ModeDict 10 dict begin
+1 {SetFont Color SetColor} def
+ColorDisplay? {
+    2 {[.95 .5 .55 0] SetColor} def
+    3 {[.51 .51 .78 0] SetColor} def
+    4 {BFont setfont} def
+} {
+    2 {BFont setfont} def
+} ifelse
+currentdict end def
+
+$
+/Button (#25) BO
+685 25 90 25 /Helvetica 18 BL 1 0.69 0.55 1 true false 0 (manual) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    [/EditCard] /GotoCard ParentSend
+    NIL /ClearDrawing /figure Send
+} def
+$
+] 32 SD
+DD
+DO
+/OnOpen {
+    ClientStatus not {
+        NIL /GoHomeCard ParentSend
+        [('hndisplay' client not started)] ShowError
+    } if
+    /hand2 MyCanvas SetCursor
+} def
+
+/OnClose {
+    NIL /ClearDrawing /figure Send
+} def
+
+/GoNextCard {
+} def
+
+/GoPreviousCard {
+} def
+
+/GoHomeCard {
+} def
+
+/FindString {
+    [(Sorry, but this doesn't work yet)] ShowError
+} def
+$
+] [ /Button (ReadyButton) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    MyStack HideStack
+} def
+$
+] { 0 0 moveto 0 489 lineto 809 489 lineto 809 0 lineto closepath closepath }
+32 SD
+DD
+DO
+
+/CloseStack {
+    /hyperfig HideStack
+} def
+
+/StopClient {   % --
+    ClientStatus {
+        NIL /Quit ClientSend
+    } if
+} def
+
+/StartClient {  % file -- status
+    StopClient
+    (HNHOME) getenv (/share/hnman/src/) append exch append
+    (hndisplay ) exch append
+    {forkunix} Stopped {pop false} {
+        % wait 20 seconds
+        /hourg MyCanvas SetCursor
+        currenttime
+        {
+            pause currenttime 1 index sub 0.33 gt
+            ClientStatus or {pop exit} if
+        } loop
+        NIL /GoHome ClientSend
+        ClientStatus
+    } ifelse
+} def
+
+/StartUserGuide {
+    (user.hn) StartClient not {
+        /hand2 MyCanvas SetCursor
+        [(Cannot start 'hndisplay' client)] ShowError
+    } if
+} def
+
+/StartRefManual {
+    (refman.hn) StartClient not {
+        /hand2 MyCanvas SetCursor
+        [(Cannot start 'hndisplay' client)] ShowError
+    } if
+} def
+
+/OnOpen {
+    StopClient
+} def
+
+/OnClose {
+    StopClient
+} def
+
+/SetupDrawing {   % caption drawing --
+    [/FigureCard] /GotoCard Self Send
+    [exch] /LoadDrawingFromFile /figure Send
+    [exch] /SetValue /caption Send
+} def
+
+/SetIndex { % text-contents
+    /hyperindex FindStack dup ShowStack
+    NIL /Hi 3 -1 roll Send
+    [ exch ] /SetValue
+    /hyperindex FindStack
+    /index FindObject Send
+} def
+$
+HNEnd

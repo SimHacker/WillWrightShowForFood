@@ -1,0 +1,689 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/Field.class: one-line text fields
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/Field.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /CardObject FindBaseClass nulldict classbegin
+    /ClassDocumentation (This is a text field.) def
+    /Editable? ("True if the text is editable.") documentq /Editable? true def
+    /Editable? persist /EditTrans? ("True if the text is transparent.") documentq /EditTrans? false
+        def
+    /EditTrans? persist /EditTrans? ("True if a box is drawn around the text.") documentq /EditBox?
+        false def
+    /EditBox? persist /Changed? ("True if the text has been changed since
+the last SetValue.") documentq /Changed? false def
+    /Number? ("True if the text may only contain numbers.") documentq /Number? false def
+    /Number? persist /Valid? false def
+    /Visible? true def
+    /Value ("The string that is being edited.") documentq /Value //nullstring def
+    /MaxLength ("The maximum length of the Value.") documentq /MaxLength 0 def
+    /MaxLength persist /showStart 0 def
+    /showEnd -1 def
+    /selStart 0 def
+    /selEnd -1 def
+    /FocusNr 100 def
+    /Adjust ("How the text is adjusted
+\(/Left, /Center, /Right\).") documentq /Adjust /Left def
+    /Adjust persist /Width 100 def
+    /Height 30 def
+    /Matrix [ 1 0 0 1 20 80 ] def
+    /ScrollColor ("The stroke color of the scroll buttons.") documentq /ScrollColor 0.6 0.6 0.6
+        rgbcolor def
+    /ScrollColor persist /ScrollFill ("The fill color of the scroll buttons.") documentq /ScrollFill
+        1 1 1 rgbcolor def
+    /ScrollFill persist /SelectionColor ("The color of the text selection.") documentq
+        /SelectionColor 0 0 0 rgbcolor def
+    /SelectionColor persist /WordSp ("A string containing the characters
+that seperate words.") documentq /WordSp 256 string def
+    (/ 	
+\(\){}[]:;.,!?\\"'\001\002\003\004\005\006\007)
+    { WordSp exch 1 put } forall
+    /ClassHelpText {
+        Editable? not { (This is a static text field.) } {
+            Number? { (This is a numeric text field.) } { (This is an editable text field.) } ifelse
+        } ifelse
+        MaxLength 0 ne { (
+It can hold a maximum of % characters.) [ MaxLength ] sprintf append } if
+        (
+Type return to activate the field)
+        append
+    } def
+    /FitValue {
+        /showStart 0 showStart Value length min max promote /showEnd 0 showEnd Value length min max promote EditTrans? {
+            true
+        } { Value stringwidth pop Width 8 sub le } ifelse
+        { /showStart 0 promote /showEnd Value length promote } {
+            {
+                showStart 0 gt {
+                    showEnd Value length eq {
+                        Value showStart 1 sub showEnd showStart sub 1 add getinterval stringwidth
+                            pop Width 21 sub lt
+                    } { false } ifelse
+                } { false } ifelse
+                not { exit } if
+                /showStart showStart 1 sub promote
+            } loop
+            {
+                showEnd showStart gt {
+                    Value showStart showEnd showStart sub getinterval stringwidth pop Width showStart 0 gt {
+                        17
+                    } { 4 } ifelse
+                    sub showEnd Value length lt { 17 } { 4 } ifelse
+                    sub gt
+                } { false } ifelse
+                not { exit } if
+                /showEnd showEnd 1 sub promote
+            } loop
+            {
+                showEnd Value length lt {
+                    Value showStart showEnd showStart sub 1 add getinterval stringwidth pop Width showStart 0 gt {
+                        17
+                    } { 4 } ifelse
+                    sub showEnd Value length 1 sub lt { 17 } { 4 } ifelse
+                    sub lt
+                } { false } ifelse
+                not { exit } if
+                /showEnd showEnd 1 add promote
+            } loop
+        } ifelse
+    } def
+    /validate ("--
+Format and validate the text.") documentq /validate {
+        Valid? not {
+            showEnd 0 lt {
+                /showStart EditTrans? { 0 } { Value length } ifelse
+                /showEnd 1 index promote promote
+            } if
+            selEnd 0 lt {
+                /selStart EditTrans? { 0 } { Value length } ifelse
+                /selEnd 1 index promote promote
+            } if
+            gsave
+            SetFont FitValue grestore
+            /Valid? true promote
+        } if
+    } def
+    /invalidate ("--
+Invalidate the text.") documentq /invalidate { /Valid? false promote } def
+    /OnSize { invalidate } def
+    /initdraw { validate SetFont newpath 1 1 Width 2 sub Height 2 sub rectpath clip newpath } def
+    /LeftArrowPath {
+        4 exch 6 add moveto
+        6 6 rlineto
+        0 -3 rlineto
+        3 0 rlineto
+        0 -6 rlineto
+        -3 0 rlineto
+        0 -3 rlineto
+        -6 6 rlineto
+    } def
+    /RightArrowPath {
+        Width 5 sub exch 6 add moveto
+        -6 6 rlineto
+        0 -3 rlineto
+        -3 0 rlineto
+        0 -6 rlineto
+        3 0 rlineto
+        0 -3 rlineto
+        6 6 rlineto
+    } def
+    /DrawInterior {
+        Editable? {
+            showStart 0 gt { 17 } { 4 } ifelse
+            1 sub showEnd Value length lt { 17 } { 4 } ifelse
+            1 sub 1 3 index Width 2 sub Height 6 index sub 1 sub rectpath 1 1 Width 2 sub 5 index 2
+                sub rectpath FillColor SetColor fill
+            1 3 index moveto
+            1 index 1 sub 0 rlineto
+            Width 2 sub 3 index moveto
+            dup neg 1 add 0 rlineto
+            stroke
+            1 index 3 index moveto
+            Width 3 -1 roll sub exch sub 2 sub 0 rlineto
+            ScrollColor SetColor stroke
+        } { 1 1 Width 2 sub Height 2 sub rectpath FillColor SetColor fill } ifelse
+        showStart 0 gt { true } { showEnd Value length lt } ifelse
+        {
+            ScrollColor SetColor showStart 0 gt { dup LeftArrowPath } if
+            showEnd Value length lt { RightArrowPath } { pop } ifelse
+            gsave
+            ScrollFill SetColor fill
+            grestore
+            stroke
+        } { pop } ifelse
+    } def
+    /DrawSelection$s1 3 dict dup begin
+        /$dEfAUlT { pop showStart 0 gt { 17 } { 4 } ifelse } def
+        /Center { Width exch stringwidth pop sub 2 div } def
+        /Right {
+            Width showEnd Value length lt { 17 } { 4 } ifelse
+            sub exch stringwidth pop sub 1 sub
+        } def
+    end
+    def
+    /DrawSelection {
+        Focus? { Editable? } { false } ifelse
+        not { pop pop } {
+            gsave
+            FillColor SelectionColor setxorop Value showStart showEnd showStart sub getinterval //DrawSelection$s1 Adjust 2 copy known not {
+                pop /$dEfAUlT
+            } if
+            get exec
+            2 index 2 index eq {
+                exch pop 1 index showStart ge {
+                    1 index showEnd le {
+                        Value showStart 4 -1 roll showStart sub getinterval stringwidth pop add
+                            Height 4 sub moveto
+                        0 FontSize neg 2 sub rlineto
+                        stroke
+                    } { pop pop } ifelse
+                } { pop pop } ifelse
+            } {
+                showStart 4 -1 roll max 3 1 roll 1 index showEnd gt {
+                    exch pop Width showEnd Value length lt { 17 } { 4 } ifelse
+                    sub
+                } {
+                    dup Value showStart 0 6 -1 roll showStart sub max getinterval stringwidth pop
+                        add
+                } ifelse
+                exch Value showStart 0 6 -1 roll showStart sub max getinterval stringwidth pop add
+                    exch 1 index Height FontSize sub 6 sub 3 -1 roll 4 -1 roll sub FontSize 2 add
+                    rectpath fill
+            } ifelse
+            grestore
+        } ifelse
+    } def
+    /DoSelect {
+        2 copy gt { exch } if
+        0 Value length 4 -1 roll min max exch 1 index Value length 3 -1 roll min max 2 copy eq {
+            pop selStart selEnd DrawSelection /selStart exch /selEnd 1 index promote promote
+                selStart selStart DrawSelection
+        } {
+            selStart selEnd eq { selStart selEnd DrawSelection } if
+            1 index selStart lt { 1 index selStart DrawSelection /selStart 2 index promote } if
+            1 index selStart gt {
+                selStart 2 index DrawSelection /selStart 3 -1 roll promote
+            } { exch pop } ifelse
+            dup selEnd lt { dup selEnd DrawSelection /selEnd 1 index promote } if
+            dup selEnd gt { selEnd 1 index DrawSelection /selEnd exch promote } { pop } ifelse
+        } ifelse
+    } def
+    /DrawCursor {
+        NeedsDraw? {
+            gsave
+            initdraw showStart 0 gt { 17 } { 4 } ifelse
+            Width showEnd Value length lt { 17 } { 4 } ifelse
+            sub 1 index 1 3 -1 roll 4 -1 roll sub Height 2 sub rectpath clip
+            newpath
+            selStart selEnd DrawSelection grestore
+        } if
+    } def
+    /DrawValue$s2 3 dict dup begin
+        /$dEfAUlT { showStart 0 gt { 17 } { 4 } ifelse 3 -1 roll moveto show } def
+        /Right {
+            Width showEnd Value length lt { 17 } { 4 } ifelse
+            sub 1 sub 3 -1 roll moveto
+            rshow
+        } def
+        /Center { Width 2 div 3 -1 roll moveto cshow } def
+    end
+    def
+    /DrawValue {
+        Value showStart showEnd showStart sub getinterval Color SetColor //DrawValue$s2 Adjust 2 copy known not {
+            pop /$dEfAUlT
+        } if
+        get exec
+    } def
+    /Draw {
+        validate NeedsDraw? {
+            gsave
+            newpath
+            EditBox? { 0 1 Width 1 sub Height 1 sub rectpath Color SetColor stroke } if
+            initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi EditTrans? not {
+                dup 2 sub DrawInterior
+            } if
+            showStart 0 gt { 17 } { 4 } ifelse
+            exch Width showEnd Value length lt { 17 } { 4 } ifelse
+            sub exch 2 index 1 4 -1 roll 5 -1 roll sub Height 2 sub rectpath clip
+            newpath
+            DrawValue selStart selEnd DrawSelection grestore
+        } if
+    } def
+    /reDraw {
+        gsave
+        SetFont showStart showStart 0 gt exch showEnd Value length lt exch /Changed? true promote /Value 7 -1 roll dup length string copy promote /selStart 0 Value length 7 -1 roll min max /selEnd 1 index promote promote FitValue selStart showStart lt {
+            /showStart selStart 4 sub promote FitValue
+        } if
+        { selStart showEnd le { exit } if /showStart showStart 1 add promote FitValue } loop
+        grestore
+        NeedsDraw? {
+            gsave
+            initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi showStart 0 gt 4 index eq {
+                showStart 0 gt { 17 } { 4 } ifelse
+            } { 1 } ifelse
+            Width showEnd Value length lt 6 -1 roll eq {
+                showEnd Value length lt { 17 } { 4 } ifelse
+            } { 1 } ifelse
+            sub 1 index 1 2 index 4 index sub Height 2 sub rectpath clip
+            newpath
+            showStart 0 gt 6 -1 roll eq {
+                Adjust /Left eq {
+                    3 index showStart eq {
+                        4 index 4 index ge {
+                            exch Value 4 index 7 -2 roll sub getinterval stringwidth pop add exch
+                        } { 4 -1 roll pop 4 -1 roll pop } ifelse
+                    } { 4 -1 roll pop 4 -1 roll pop } ifelse
+                } { 4 -1 roll pop 4 -1 roll pop } ifelse
+            } { 4 -1 roll pop 4 -1 roll pop } ifelse
+            1 index 1 3 -1 roll 4 -1 roll sub Height 2 sub rectpath clip
+            newpath
+            EditTrans? not { dup 2 sub DrawInterior } if
+            DrawValue selStart selEnd DrawSelection grestore
+        } { pop pop pop pop } ifelse
+    } def
+    /scrollDraw {
+        gsave
+        SetFont showStart 0 gt showEnd Value length lt /showStart showStart 5 -1 roll add promote
+            FitValue grestore
+        NeedsDraw? {
+            gsave
+            initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi showStart 0 gt 4 -1 roll eq {
+                showStart 0 gt { 17 } { 4 } ifelse
+            } { 1 } ifelse
+            Width showEnd Value length lt 5 -1 roll eq {
+                showEnd Value length lt { 17 } { 4 } ifelse
+            } { 1 } ifelse
+            sub 1 index 1 3 -1 roll 4 -1 roll sub Height 2 sub rectpath clip
+            newpath
+            EditTrans? not { dup 2 sub DrawInterior } if
+            DrawValue selStart selEnd DrawSelection grestore
+        } { pop pop } ifelse
+    } def
+    /Selection ("-- str
+The currently selected text.") documentq /Selection {
+        validate Value selStart selEnd selStart sub getinterval
+    } def
+    /spaceBegin {
+        {
+            1 sub dup 0 ge { WordSp Value 2 index get get 0 ne } { false } ifelse
+            not { 0 max exit } if
+            Value 1 index get 10 eq { 1 add exit } if
+        } loop
+    } def
+    /spaceEnd {
+        {
+            dup Value length ge { exit } if
+            WordSp Value 2 index get get 0 eq { exit } if
+            Value 1 index get 10 eq { exit } if
+            1 add
+        } loop
+    } def
+    /wordBegin {
+        {
+            1 sub dup 0 lt { 0 max exit } if
+            WordSp Value 2 index get get 0 ne { 1 add exit } if
+        } loop
+    } def
+    /wordEnd {
+        { dup Value length ge { exit } if WordSp Value 2 index get get 0 ne { exit } if 1 add } loop
+    } def
+    /SelectText {
+        0 Value length 4 -1 roll min max exch 0 Value length 3 index 4 -1 roll max min max validate NeedsDraw? {
+            gsave
+            SetFont dup showStart lt { true } { dup showEnd gt } ifelse
+            {
+                /selStart 3 -1 roll promote /selEnd 1 index promote /showEnd 1 index 2 add promote
+                    /showStart exch 2 sub promote invalidate Draw
+            } { DoSelect } ifelse
+            grestore
+        } { /selStart 3 -1 roll promote /selEnd exch promote } ifelse
+    } def
+    /SelectAll ("-- 
+Select all text.") documentq /SelectAll { 0 Value length SelectText } def
+    /SelectUp ("-- 
+Go to the beginning of the text.") documentq /SelectUp { 0 0 SelectText } def
+    /SelectDown ("-- 
+Go to the end of the text.") documentq /SelectDown {
+        Value length Value length SelectText
+    } def
+    /SelectLeft ("-- 
+Move the cursor left.") documentq /SelectLeft {
+        selStart 1 sub selStart 1 sub SelectText
+    } def
+    /SelectRight ("-- 
+Move the cursor right.") documentq /SelectRight {
+        selEnd 1 add selEnd 1 add SelectText
+    } def
+    /SelectLine ("n -- 
+Select a line of text.") documentq /SelectLine { pop SelectAll } def
+    /Copy ("-- 
+Copy the current selection to
+the clipboard.") documentq /Copy {
+        [ Selection Str2Text ] /PutText /Clipboard Send
+    } def
+    /Clear ("-- 
+Clear the current selection.") documentq /Clear {
+        Editable? {
+            selStart selEnd lt {
+                Value selStart 1 index length min 0 exch getinterval Value selEnd 1 index length min
+                    1 index length 1 index sub getinterval append selStart selStart reDraw
+            } if
+        } if
+    } def
+    /Cut ("-- 
+Cut the current selection to
+the clipboard.") documentq /Cut {
+        Editable? { Copy Clear } if
+    } def
+    /Paste ("-- 
+Paste text from the clipboard.") documentq /Paste {
+        Editable? { [ /Text ] /Get /Clipboard } {
+            //nullarray /Paste /CurrentCard MyStack send
+        } ifelse
+        Send
+    } def
+    /isNumber {
+        0 0 2 index length lt { 2 copy get 45 eq { 1 add } if } if
+        {
+            2 copy exch length lt {
+                2 copy get 48 ge { 2 copy get 57 le } { false } ifelse
+            } { false } ifelse
+            not { exit } if
+            1 add
+        } loop
+        2 copy exch length lt { 2 copy get 46 eq { 1 add } if } if
+        {
+            2 copy exch length lt {
+                2 copy get 48 ge { 2 copy get 57 le } { false } ifelse
+            } { false } ifelse
+            not { exit } if
+            1 add
+        } loop
+        exch length eq
+    } def
+    /EditInsertString ("str -- 
+Insert a string.") documentq /EditInsertString {
+        Editable? not { pop } {
+            Clear validate selStart 2 copy exch length add Value selStart 1 index length min 0 exch getinterval 4 -1 roll Value selEnd 1 index length min 1 index length 1 index sub getinterval append append 3 1 roll MaxLength 0 ne {
+                MaxLength 3 index length lt {
+                    3 -1 roll MaxLength 1 index length min 0 exch getinterval 3 1 roll
+                } if
+            } if
+            Number? not { reDraw } { 2 index isNumber { reDraw } { pop pop pop } ifelse } ifelse
+        } ifelse
+    } def
+    /ClipboardTextData {
+        Text2Str dup length 0 ne {
+            dup dup length 1 sub get 10 eq { 0 1 2 index length exch sub 0 max getinterval } if
+        } if
+        EditInsertString
+    } def
+    /OnAsciiUp { pop } def
+    /OnAscii$s3 27 dict dup begin
+        /$dEfAUlT {
+            validate Clear MaxLength 0 eq { true } { MaxLength Value length gt } ifelse
+            {
+                Value selStart 1 index length min 0 exch getinterval exch cvis Value selEnd 1 index length min 1 index length 1 index sub getinterval append append Number? not {
+                    true
+                } { dup isNumber } ifelse
+                { selStart selStart 1 add reDraw } { pop beep } ifelse
+            } { pop beep } ifelse
+            true
+        } def
+        9 { pop FocusForward true } def
+        13 { pop [ Value ] /Action Self Send true } def
+        10 currentdict 13 get def
+        27 currentdict 13 get def
+        127 {
+            pop selStart selEnd eq {
+                selStart 0 gt {
+                    Value selStart 1 sub 1 index length min 0 exch getinterval Value selEnd 1 index
+                        length min 1 index length 1 index sub getinterval append selStart 1 sub
+                        selStart 1 sub reDraw
+                } { beep } ifelse
+            } { Clear } ifelse
+            true
+        } def
+        8 currentdict 127 get def
+        23 {
+            pop selStart selEnd eq { /selStart selStart spaceBegin wordBegin promote } if
+            Clear true
+        } def
+        20 { pop FocusForward true } def
+        18 { pop selStart spaceBegin wordBegin dup SelectText true } def
+        21 { pop selStart selEnd eq { /selStart 0 promote } if Clear true } def
+        22 { pop beep true } def
+        17 currentdict 22 get def
+        16 currentdict 22 get def
+        15 currentdict 22 get def
+        14 currentdict 22 get def
+        12 { pop Draw true } def
+        11 { pop selStart selEnd eq { /selEnd Value length promote } if Clear true } def
+        7 { pop selStart spaceEnd wordEnd spaceEnd dup SelectText true } def
+        6 { pop SelectRight true } def
+        26 { pop Value length dup SelectText true } def
+        5 currentdict 26 get def
+        4 {
+            pop selStart selEnd eq {
+                selEnd Value length ge { false } { /selEnd selStart 1 add promote true } ifelse
+            } { true } ifelse
+            { Clear true } { false } ifelse
+        } def
+        3 {
+            pop selStart selEnd eq { /selStart 0 promote /selEnd Value length promote } if
+            Clear true
+        } def
+        2 { pop SelectLeft true } def
+        19 { pop 0 0 SelectText true } def
+        1 currentdict 19 get def
+    end
+    def
+    /OnAscii {
+        Editable? { //OnAscii$s3 1 index 2 copy known not { pop /$dEfAUlT } if get exec } if
+        pop
+    } def
+    /FocusRank { Editable? { FocusNr } { -1 } ifelse } def
+    /AcceptFocus {
+        Focus? not {
+            /Focus? true promote NeedsDraw? { gsave DrawCursor grestore } if
+            //nullarray /AcceptAscii MyStack Send
+        } if
+    } def
+    /RejectAscii {
+        Focus? {
+            NeedsDraw? { gsave DrawCursor grestore } if
+            /Focus? unpromote //nullarray /RejectAscii MyStack Send
+        } if
+    } def
+    /ExecWordAction {
+        LastEvent /Shift /modifierdown? ClassKeyboard send
+        exch pop { [ exch ] /ShiftWordAction } {
+            LastEvent /Meta /modifierdown? ClassKeyboard send
+            exch pop { [ exch ] /MetaWordAction } {
+                LastEvent /Control /modifierdown? ClassKeyboard send
+                exch pop { [ exch ] /ControlWordAction } { [ exch ] /WordAction } ifelse
+            } ifelse
+        } ifelse
+        Self Send
+    } def
+    /selBegin null def
+    /xy2off$s4 3 dict dup begin
+        /$dEfAUlT { exch showStart 0 gt { 17 } { 4 } ifelse sub exch } def
+        /Center { exch Width neg 2 index stringwidth pop add 2 div add exch } def
+        /Right {
+            exch Width neg showEnd Value length lt { 17 } { 4 } ifelse
+            add 2 index stringwidth pop add 1 add add exch
+        } def
+    end
+    def
+    /xy2off {
+        dup 0 lt { pop pop Value length } {
+            Height gt { pop 0 } {
+                Value showStart showEnd showStart sub getinterval //xy2off$s4 Adjust 2 copy known not {
+                    pop /$dEfAUlT
+                } if
+                get exec
+                1 index 0 le { pop pop showStart } {
+                    1 index exch stringwidth pop ge { pop showEnd } {
+                        showStart {
+                            dup showEnd ge { exch pop exit } if
+                            Value 1 index get ( ) dup 0 4 -1 roll put
+                            stringwidth pop exch 2 index 2 index 2 div lt {
+                                exch pop exch pop exit
+                            } if
+                            3 1 roll sub exch 1 add
+                        } loop
+                    } ifelse
+                } ifelse
+            } ifelse
+        } ifelse
+    } def
+    /TrackMouse {
+        track_is_timed {
+            showStart 0 gt { trackx 0 lt } { false } ifelse
+            { -1 scrollDraw } {
+                showEnd Value length lt { trackx Width gt { 1 scrollDraw } if } if
+            } ifelse
+        } if
+        mouselevel 3 ge { 0 Value length } {
+            trackx tracky xy2off selBegin 1 index le { selBegin exch } { selBegin } ifelse
+            mouselevel 2 eq { exch wordBegin exch wordEnd } if
+        } ifelse
+        DoSelect
+    } def
+    /OnMouse {
+        EditTrans? { //nullarray /OnMouse ObjectParent Send } if
+        NeedsDraw? {
+            showStart 0 gt { LastX 17 lt } { false } ifelse
+            {
+                gsave
+                initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi 2 sub
+                    LeftArrowPath gsave
+                0 SetColor fill
+                grestore
+                ScrollThresh ScrollDelay [ -1 /scrollDraw cvx ] track_timed pop showStart 0 gt {
+                    gsave
+                    ScrollFill SetColor fill
+                    grestore
+                    ScrollColor SetColor stroke
+                } if
+                grestore
+            } {
+                showEnd Value length lt { LastX Width 17 sub gt } { false } ifelse
+                {
+                    gsave
+                    initdraw Height FontSize sub currentfont fontdescent add 6 sub cvi 2 sub
+                        RightArrowPath gsave
+                    0 SetColor fill
+                    grestore
+                    ScrollThresh ScrollDelay [ 1 /scrollDraw cvx ] track_timed pop showEnd Value length lt {
+                        gsave
+                        ScrollFill SetColor fill
+                        grestore
+                        ScrollColor SetColor stroke
+                    } if
+                    grestore
+                } {
+                    Editable? {
+                        gsave
+                        initdraw Focus? not {
+                            gsave
+                            initclip
+                            //nullarray /AcceptAscii MyStack Send
+                            grestore
+                            /Focus? true promote /selStart LastX LastY xy2off /selBegin 1 index
+                                promote /selEnd 1 index promote promote DrawCursor
+                        } {
+                            LastEvent /Shift /modifierdown? ClassKeyboard send
+                            exch pop {
+                                LastX LastY xy2off selEnd 1 index lt {
+                                    pop /selBegin selStart
+                                } {
+                                    selStart 1 index gt { pop /selBegin selEnd } {
+                                        selStart 1 index sub abs selEnd 3 -1 roll sub abs gt {
+                                            /selBegin selStart
+                                        } { /selBegin selEnd } ifelse
+                                    } ifelse
+                                } ifelse
+                            } { /selBegin LastX LastY xy2off } ifelse
+                            promote
+                        } ifelse
+                        ScrollThresh ScrollDelay /TrackMouse track_time pop grestore
+                        mouselevel 2 eq { selStart selEnd lt { Selection ExecWordAction } if } if
+                    } { //nullarray /OnMouse ObjectParent Send } ifelse
+                } ifelse
+            } ifelse
+        } if
+    } def
+    /SetValue ("text -- 
+Set the value of the field.") documentq /SetValue$s5 6 dict dup begin
+        /$dEfAUlT { pop //nullstring } def
+        /integertype { 32 string cvs } def
+        /realtype { 32 string cvs } def
+        /stringtype nullproc def
+        /arraytype { Text2Str } def
+        /nametype { 256 string cvs } def
+    end
+    def
+    /SetValue {
+        /Changed? unpromote //SetValue$s5 1 index type 2 copy known not { pop /$dEfAUlT } if
+        get exec
+        dup Value eq { pop } {
+            gsave
+            initclip
+            MaxLength 0 ne {
+                MaxLength 1 index length lt { MaxLength 1 index length min 0 exch getinterval } if
+            } if
+            /Value exch dup length string copy promote /showEnd -1 /selEnd -1 promote promote invalidate Showing? {
+                EditTrans? { Damage } { Draw } ifelse
+            } if
+            grestore
+        } ifelse
+    } def
+    /SetAdjust ("name -- 
+Set the field adjust
+\(/Left, /Center, /Right\).") documentq /SetAdjust {
+        Adjust 1 index eq { pop } {
+            /Adjust exch promote Showing? { EditTrans? { Damage } { Draw } ifelse } if
+        } ifelse
+    } def
+    /SetBoxed ("bool -- 
+Make the field boxed or not.") documentq /SetBoxed {
+        EditBox? ne { /EditBox? EditBox? not promote Showing? { Damage } if } if
+    } def
+    /SetEditable ("bool -- 
+Make the field editable or not.") documentq /SetEditable {
+        Editable? 1 index eq { pop } {
+            Editable? { RejectAscii /showEnd -1 /selEnd -1 promote promote invalidate } {
+                EditTrans? { /EditTrans? false promote } if
+            } ifelse
+            /Editable? exch promote Showing? { EditTrans? { Damage } { Draw } ifelse } if
+        } ifelse
+    } def
+    /SetTransparent ("bool -- 
+Make the field transparent or not.") documentq /SetTransparent {
+        EditTrans? ne {
+            Editable? { RejectAscii /Editable? false promote } if
+            /showEnd -1 /selEnd -1 promote promote invalidate /EditTrans? EditTrans? not promote
+                Damage
+        } if
+    } def
+    /FontChange { invalidate Showing? { EditTrans? { Damage } { Draw } ifelse } if } def
+classend

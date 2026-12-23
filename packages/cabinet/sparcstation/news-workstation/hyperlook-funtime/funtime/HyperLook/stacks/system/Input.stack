@@ -1,0 +1,146 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/Input.stack: a dialog that asks for a line of text
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Input.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (Input) (/TARGET null def
+/InputApply null def
+/InputCancel null def
+
+/InitResponse {	% text value applyreponse cancelresponse --
+	/TARGET Sender def
+	/InputCancel exch def
+	/InputApply exch def
+	[exch] /SetValue /Value Send
+	[exch] /SetValue /Text Send
+	Self /Quick ShowModalStack
+} def
+
+/Init {	% str  --
+	//nullstring /InputApply /InputCancel InitResponse
+} def
+
+/Respond {	% target thing|null --
+	dup null eq {pop} {
+		dup type /nametype eq {
+			NIL exch 3 -1 roll Send
+		} {
+			[exch] /DoIt 3 -1 roll Send
+		} ifelse
+	} ifelse
+} def
+
+/Cancel {	% --
+	TARGET Self HideStack pause
+	InputCancel Respond
+} def
+
+/Apply {	% --
+	/Value LookupObject /Value get dup length 0 ne {
+		TARGET Self HideStack pause
+		InputApply Respond
+	} {Cancel} ifelse
+} def
+
+/OnClose {	% --
+	/TARGET null def
+} def) BO
+        [ 1 0 0 1 0 0 ] 357 130 null null DG
+        /HelpText (This stack is used to ask you for an input string.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Field (Value) (/Action {	% --
+    NIL /Press /Apply Send
+} def) BO
+                [ 1 0 0 1 30 35 ] 305 30 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true () () DC
+                /HelpText (Enter your input string here and hit return or press 'Apply'.) def
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? true def
+                /EditTrans? false def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (Apply) (/Action {	% --
+	NIL /Apply ParentSend
+} def) BO
+                [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Apply) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (Cancel) (/Action {	% --
+	NIL /Cancel ParentSend
+} def) BO
+                [ 1 0 0 1 179 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Field (Text) () BO
+                [ 1 0 0 1 30 60 ] 300 30 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (asdasdasd) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (newsdev) def
+        /Cdate (Wed 6 Jun 1990 8:56) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 356 128 false Bl false Wh 1 DR [ MX 0 0 356 128 true Bl true 1 0.75
+            0.5 1 RE MX 10 98 37.9979 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
+            (Input) ] TE MX 8 96 336 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 100 37.9979
+            26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Input) ] TE ] 72 480 ME ED def
+        /StackPath { 0 0 moveto 0 129 lineto 357 129 lineto 357 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 21 def
+        /ScreenY 739 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

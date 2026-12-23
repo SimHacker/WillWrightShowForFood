@@ -1,0 +1,126 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/hyperlook.ps: loads the system: the HyperLook class every object inherits from, documentation strings (doc), finding and loading source files
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/hyperlook.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop shareddict /hlframebuffer framebuffer rootcanvases {
+    dup /Color get { exch pop exit } if
+    pop
+} forall
+?put shareddict /VMStatus vmstatus pop exch pop put
+shareddict /HyperLook ClassObject [ ] classbegin
+    /LoadDocumentation? shareddict /LoadDocumentation? { true } ?get def
+    /Documentation growabledict def
+    /document {
+        LoadDocumentation? {
+            currentdict /Documentation known not { /Documentation growabledict def } if
+            Documentation 3 1 roll put
+        } { pop pop } ifelse
+    } def
+    /documentq { 1 1 index length 2 sub getinterval document } def
+    /doc { 1 index 4 -1 roll document } def
+    /Documentation (A dictionary containing class documentation.
+Each key is a name in the class. Its
+value is a string describing the name.) document /LoadDocumentation? (Flag that if false, causes documentation
+strings to be thrown away instead of
+loaded. Set this name to false in
+shareddict to prevent documentation
+from being loading next time HyperLook
+starts up.) document /document (key str --
+Add documentation to the current class or 
+instance. Example:
+  /fib \(n -- f
+  Compute the nth fibbonacci number\) document
+See also: /doc.) document /documentq (key "str" --
+Add pdb documentation, stripping double quotes.) document /doc (str name val -- name val
+Add documentation when defining a routine or
+method. Example:
+  \(n -- f
+  Compute the nth fibbonacci number\)
+  /fib { % n -- f
+    ....
+  } doc def
+See also: /document.) document (The HyperLook dictionary, containing
+code and data implementing the HyperLook 
+environment. It is also a class, the root
+of all HyperLook classes. This means
+that all HyperLook instances can directly 
+inherit the HyperLook functionality.) /HyperLook currentdict doc def
+    (The stack containing the current object.) /MyStack null doc def
+    (The parent of the object.) /ObjectParent null doc def
+    (The current object) /Self null doc def
+    (--
+Returns a string, describing the type
+and name of the object.)
+    /ObjectString (class\(HyperLook\)) doc def
+    (A string briefly describing the class.) /ClassDocumentation (This is the HyperLook class, which contains
+all the functionality inherited by the other
+HyperLook objects.) doc def
+classend
+put
+shareddict /HyperLook get begin
+    /HLLoadDirs [ (HOME) getenv (/HyperLook) append (HLHOME) getenv (/src/HyperLook) append ] def
+    /HLFindFile {
+        //HLLoadDirs (r) filepathopen not {
+            console (HyperLook: directory %/src/HyperLook
+) [ (HLHOME) getenv ] fprintf console (HyperLook: can't load source file %
+) [ 4 -1 roll ] fprintf console flushfile shareddict /HyperLook undef
+            shareddict /HLStatus undef
+            beep beep false /undefinedfilename assert
+        } if
+    } def
+    /HLLoadFile { HLFindFile exch pop cvx exec } def
+    /HLAutoLoadFile { HLFindFile closefile autoload } def
+    /Capture (capture.ps) HLAutoLoadFile /ColorMenu (colormenu.ps) HLAutoLoadFile /EPSReadFile
+        (eps.ps) HLAutoLoadFile /EPSDrawCode (eps.ps) HLAutoLoadFile /EPSDrawPage (eps.ps)
+        HLAutoLoadFile /EPSDraw (eps.ps) HLAutoLoadFile /HLSave (save15.ps) HLAutoLoadFile
+        /WriteDrawObj (savedraw.ps) HLAutoLoadFile /WriteDraw (savedraw.ps) HLAutoLoadFile
+        /WriteDrawing (savedraw.ps) HLAutoLoadFile /HScrollBar (hscroll.ps) HLAutoLoadFile
+        /VScrollBar (vscroll.ps) HLAutoLoadFile (globals.ps) HLLoadFile (fixes.ps) HLLoadFile
+        (util.ps) HLLoadFile (color.ps) HLLoadFile (load15.ps) HLLoadFile (track.ps) HLLoadFile
+        (tntcanvas.ps) HLLoadFile (tntmenu.ps) HLLoadFile (loaddraw.ps) HLLoadFile (drawdef.ps)
+        HLLoadFile (class.ps) HLLoadFile (client.ps) HLLoadFile (stackio.ps) HLLoadFile (Use this to see how much HyperLook has 
+grown since startup.) /VMStatus shareddict /VMStatus get doc def
+    /ProtectedDicts [ systemdict HyperLook V2? not {
+        /NeWS 3 0 findpackage /TNTCore 3 0 findpackage /TNT 3 0 findpackage
+    } if
+    ] def
+    HLHome (/src/HyperLook) append AddResourceDir HLHome (/bin) append AddResourceDir [ HLHome (find %/stacks/* \\\( -type d -o -type l \\\)  ! -name mono -print) sprintf pipe pop {
+        dup 100 string readline { exch } { pop pop exit } ifelse
+    } loop
+    ] arrayreverse { AddResourceDir } forall
+    /SystemResources UserResources SystemResources append store
+    /UserResources nullarray store
+    LoadParam LoadDocumentation? not { Documentation cleanoutdict } if
+    UserResources /UserResources nullarray store
+    arrayreverse { AddResourceDir } forall
+    (~/stacks) NeWSFileReadable {
+        [ (HOME) getenv (find %/stacks \\\( -type d -o -type l \\\) -print) sprintf pipe pop {
+            dup 100 string readline { exch } { pop pop exit } ifelse
+        } loop
+        ] arrayreverse { AddResourceDir } forall
+    } if
+    /RecentDirs [ RecentDirs { dup DirExists not { pop } if } forall
+    ] def
+    (menu.ps) HLLoadFile currentdict /HLLoadDirs undef
+    currentdict /HLFindFile undef
+    currentdict /HLLoadFile undef
+    currentdict /HLAutoLoadFile undef
+    currentdict end

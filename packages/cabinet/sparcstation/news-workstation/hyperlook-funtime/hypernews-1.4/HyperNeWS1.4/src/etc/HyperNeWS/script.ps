@@ -1,0 +1,103 @@
+
+% "@(#)script.ps 3.3 8/22/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	script.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	This program creates PostScript from text. And provides
+%	ways of reading the text from a file.
+%	A Script is an array of strings.
+%
+
+%######################################################################
+% 	Variables
+
+/EmptyScript [()] def
+
+/ScriptLine	128 string def
+
+%######################################################################
+% 	Read a script from a file (until a '$' is read).
+
+/ReadScript {	% file -- script
+	[ exch {
+		dup ScriptLine readline {
+			dup ($) eq {pop pop exit} if
+			dup length string copy exch
+		} {pop pop exit} ifelse
+	} loop]
+	dup length 0 eq {pop EmptyScript} if
+} cdef
+
+%######################################################################
+% 	Write a script to a file (ending it with a '$').
+
+/WriteScript {	% file script --
+	dup length 1 eq {
+		dup 0 get length 0 eq {pop NIL} if
+	} if
+	{2 copy writestring pop dup 10 write} forall
+	($\n) writestring
+} cdef
+
+%######################################################################
+% 	Execute a script.
+
+/ScriptTempFile 
+	(/tmp/script.) 
+	(NEWSSERVER) getenv (;) search {pop pop} if append
+	(.) append
+	(USER) getenv append def
+
+%/T 0 def
+
+/ExecScript { % script -- boolean
+	dup length 0 eq 1 index EmptyScript eq or {pop true} {
+		%/T currenttime store 
+		false {
+		{
+			{{cvx exec} forall} Stopped not
+			{(}) cvx exec} Stopped not {pop false} if
+		} fork waitprocess exch pop
+		} {
+		{
+			currentprocess /ProcessName (ExecScript) put
+			() exch {append (\n) append} forall
+			{cvx exec} Stopped not
+		} fork waitprocess exch pop
+		} ifelse
+		%currenttime T sub 65536 mul DEBUG
+	} ifelse
+	InstallLocals
+} def
+
+% Add LocalInstances if they exist
+/InstallLocals { % --
+	currentdict /LocalInstances known {
+		LocalInstances {def} forall
+	} if
+} def
+
+%######################################################################
+% 	Copying a script.
+
+/CopyScript {	% script -- 'script
+	dup EmptyScript ne {
+		[exch {dup length string copy} forall]
+	} if
+} cdef
+
+%######################################################################
+% 	Get and Put a Script from and into objects.
+
+/GetScript {	% object -- script
+	dup IsObject? {
+		dup /Script known {/Script get CopyScript} {EmptyScript} ifelse
+	} {EmptyScript} ifelse
+} cdef
+
+/PutScript {	% object script --
+	[exch CopyScript] /SetScript 3 -1 roll Send
+} cdef

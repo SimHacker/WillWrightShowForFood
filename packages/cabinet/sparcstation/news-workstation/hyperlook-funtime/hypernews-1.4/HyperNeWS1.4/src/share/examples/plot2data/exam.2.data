@@ -1,0 +1,66 @@
+
+%
+%	Example input file fro 'plot2'
+%
+%	lines starting with '%' are comments
+%
+
+%
+%	GLOBAL HEADER
+%	optional specification of title, width, height.
+
+
+%
+%	AXIS
+%	specification of: from, to.
+%	optional:
+%		ticks	(intervals)
+%		lines	(ruler line intervals)
+%		numbers	(number intervals)
+%		label	(string)
+
+xaxis
+from	=	-1
+to	=	1.1
+ticks	=	.25
+lines	=	0.1
+label	=	"x-axis"
+
+yaxis
+from	=	0
+to	=	110
+ticks	=	5
+lines	=	5
+numbers =	20
+label	=	"y-axis"
+
+%
+%	DATA SET
+%	(many of these may follow)
+%	types are: line, thinline,bars,dots,smalldots,cross,blocks
+%	cominations of types are allowed
+%	color can be specified by : color= val	(0..1)
+%	data can be sorted using: sort
+%	individual data points can be marked
+
+data sort bars dots
+-0.9 10
+-0.8 15
+-0.3 75
+-0.2 80
+-0.1 80
+0.4 75	
+0.5 60
+0.6 50
+0.7 55
+-0.70 50 
+-0.6 25
+0.0 85		"marked point"
+0.1 80
+0.2 70
+0.3 70
+-0.5 20
+-0.4 50
+0.8 45
+0.9 55
+

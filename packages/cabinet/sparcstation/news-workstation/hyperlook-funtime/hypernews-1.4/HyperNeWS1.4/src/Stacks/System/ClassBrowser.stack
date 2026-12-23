@@ -1,0 +1,432 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (ClassBrowser) BO
+DS (Sun 30 Jul 1989 17:36) (Thu 20 Sep 1990 12:04) 325 264 false false false
+false false 400 300 (arthur) null 5 49 BD
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 0.75 1 RE
+MX 92 380 544 0 true 0.95 0.5 0.55 0 true 1 0.89 0.76 1 1 0 LI
+MX 26.159 386 152.4128 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(Class Browser) ] TE
+MX 28 388 152.4128 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(Class Browser) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] LD
+DO
+$
+[ /EditText (StaticText) BO
+95 115 525 250 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (This\
+ stack allows you to view the HyperNeWS object types with their instance\
+ variables and methods. You will find this stack useful when you are writing\
+ your own scripts.) () (Please click on the more button below to select a\
+ class.) () ] () /Left false 0 0 0 0 0 12 [ [ 0 68 0 ] [ 68 69 0 ] [ 137 33 0 ]
+[ 0 0 1 ] [ 0 56 2 ] [ 0 0 3 ] ] true false false false true 0.6 0.6 0.6 0.75 
+BL WH 0 0 0 10 LD
+DO
+$
+/Button (#47) BO
+25 60 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (More) 0 14 /Push null 
+LD
+DO
+/Action {
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#49) BO
+275 385 330 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Introduction) ] () /Center false 0 0 0 0 0 1 [ [ 0 12 0 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+/Card (IndexCard) BO
+7 #g [ /Button (#31) BO
+335 155 260 150 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 256 144 false BL false WH 1 DR [
+MX 0 0 256 144 false BL false WH 1 DR [
+MX 160 144 0 -32 true 0.95 0.5 0.6 1 true 0.95 0.5 0.6 1 1 0 LI
+MX 160 88 -96 -32 true 0.95 0.5 0.6 1 true 0.95 0.5 0.6 1 1 0 LI
+MX 160 88 96 -32 true 0.95 0.5 0.6 1 true 0.95 0.5 0.6 1 1 0 LI
+MX 256 32 0 -32 true 0.95 0.5 0.6 1 true 0.95 0.5 0.6 1 1 0 LI
+MX 72 32 48 -32 true 0.95 0.5 0.6 1 true 0.95 0.5 0.6 1 1 0 LI
+MX 64 32 -64 -32 true 0.95 0.5 0.6 1 true 0.95 0.5 0.6 1 1 0 LI
+] ME
+] ME
+ED
+LD
+DO
+$
+/EditText (#22) BO
+440 295 110 30 /Times-Roman 18 BL 1 1 0.96 1 true false [ (RootObject) ] ()
+/Center false 0 0 0 0 0 1 [ [ 0 10 0 ] ] true false false true false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#23) BO
+440 240 110 30 /Times-Roman 18 BL 1 1 0.96 1 true false [ (GraphObject) ] ()
+/Center false 0 0 0 0 0 1 [ [ 0 11 0 ] ] true false false true false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#25) BO
+350 185 110 30 /Times-Roman 18 BL 0.9 0.9 0.9 0.9 true false [ (BackGround) ] ()
+/Center false 0 0 0 0 0 1 [ [ 0 10 0 ] ] true false false true false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#24) BO
+535 185 110 30 /Times-Roman 18 BL 1 1 0.96 1 true false [ (CardObject) ] ()
+/Center false 0 0 0 0 0 1 [ [ 0 10 0 ] ] true false false true false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#27) BO
+265 130 110 30 /Times-Roman 18 BL 0.9 0.9 0.9 0.9 true false [ (Card) ] () /Center
+false 0 0 0 0 0 1 [ [ 0 4 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL
+WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#26) BO
+395 130 110 30 /Times-Roman 18 BL 0.9 0.9 0.9 0.9 true false [ (Stack) ] () /Center
+false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL
+WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#5) BO
+535 30 110 130 /Times-Roman 18 BL 0.9 0.9 0.9 0.9 true false [ (Button) (EditText)
+(Slider) (PullDown) (ColorSelect) (Canvas) ] () /Center false 0 0 0 0 0 6 [ [ 0
+6 0 ] [ 0 8 1 ] [ 0 6 2 ] [ 0 8 3 ] [ 0 11 4 ] [ 0 6 5 ] ] true false false
+true false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+/Action {   % string --
+    cvn [exch] /SetClass ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#46) BO
+95 235 270 130 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (To view\
+ the instance variables and methods of a class click on one of the class names\
+ shown here:) ] () /Left false 0 0 0 0 0 6 [ [ 0 35 0 ] [ 35 35 0 ] [ 70 27 0 ]
+] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (#48) BO
+270 385 330 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Class\
+ index) ] () /Center false 0 0 0 0 0 1 [ [ 0 11 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+/Card (ClassIndex) BO
+/BackGround (#12) BO
+[ /Button (#9) BO
+25 60 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Index) 0 14 /Push null
+LD
+DO
+/Action {
+   [/IndexCard] /GotoCard ParentSend
+} def
+$
+/EditText (ClassName) BO
+225 385 175 30 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ (Stack) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false false 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+[ /EditText (#8) BO
+185 260 195 25 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Instance\
+ variables) ] () /Center false 0 0 0 0 0 1 [ [ 0 18 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (Instances) BO
+185 45 215 210 /Times-Roman 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Center true
+0 0 0 0 0 10 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL WH 0
+-9 0 10 LD
+DO
+/Action {
+    cvn [exch] /SetInstance ParentSend
+    NIL /GoLastCard ParentSend
+} def
+$
+/EditText (Methods) BO
+435 45 215 210 /Times-Roman 18 BL 0.9 0.9 0.9 1 true false [ () ] () /Center true
+0 0 0 0 0 10 [ [ 0 0 0 ] ] true false false true false 0.6 0.6 0.6 0.75 BL WH 0
+-9 0 10 LD
+DO
+/Action {
+    cvn [exch] /SetMethod ParentSend
+    NIL /GoNextCard ParentSend
+} def
+$
+/EditText (#30) BO
+435 260 195 25 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Methods)
+] () /Center false 0 0 0 0 0 1 [ [ 0 7 0 ] ] true false false false true 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (#44) BO
+85 300 560 65 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (For more\
+ information, please select either an instance variable or a method from the\
+ lists below.) (Use the index button below to return to the class index card.)
+] () /Left false 0 0 0 0 0 2 [ [ 0 76 0 ] [ 76 21 0 ] [ 0 61 1 ] ] true false
+false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+/Card (#13) BO
+31 #g [ /EditText (#14) BO
+20 220 180 120 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Originating Class:) () (Arguments:) () (Comment:) ] () /Right false 0 0 0 0 0 5
+[ [ 0 18 0 ] [ 0 0 1 ] [ 0 10 2 ] [ 0 0 3 ] [ 0 8 4 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (Method) BO
+415 385 195 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Update) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 6 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (Arguments) BO
+205 270 440 25 /Courier 14 BL 0.896 0.896 0.896 0.5 true false [ (--) ] () /Left
+false 0 0 0 0 0 1 [ [ 0 2 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL
+WH 0 0 0 10 LD
+DO
+$
+/EditText (Comment) BO
+205 45 440 210 /Courier 14 BL 0.896 0.896 0.896 0.5 true false [ (Update the\
+ object. Make sure that all ) (objects below and above are updated as ) (well.)
+] () /Left false 0 0 0 0 0 12 [ [ 0 38 0 ] [ 0 39 1 ] [ 0 5 2 ] ] true false
+false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/Button (Backup) BO
+25 95 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Backup) 0 14 /Push null
+LD
+DO
+/Action {
+    [/ClassIndex] /GotoCard ParentSend
+} def
+$
+/EditText (Originating) BO
+205 315 195 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(CardObject) ] () /Left false 0 0 0 0 0 1 [ [ 0 10 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (#42) BO
+400 385 30 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (: /) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 3 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+/Card (#33) BO
+31 #g [ /EditText (#34) BO
+35 155 165 185 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Originating class:) () (Type:) () (Default:) () (Comment:) ] () /Right false 0
+0 0 0 0 8 [ [ 0 18 0 ] [ 0 0 1 ] [ 0 5 2 ] [ 0 0 3 ] [ 0 8 4 ] [ 0 0 5 ] [ 0 8
+6 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (Variable) BO
+410 385 195 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Color) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+$
+/Button (InstBackup) BO
+25 95 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Backup) 0 14 /Push null
+LD
+DO
+/Action {
+    [/ClassIndex] /GotoCard ParentSend
+} def
+$
+/EditText (InstComment) BO
+205 30 450 185 /Courier 14 BL 0.896 0.896 0.896 0.5 true false [ (The\
+ line/stroke/text color of the object.) ] () /Left false 0 0 0 0 0 11 [ [ 0 41 0
+] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (InstDefault) BO
+210 230 430 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ ([0 0 0 0])
+] () /Left false 0 0 0 0 0 1 [ [ 0 9 0 ] ] true false false false true 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (InstType) BO
+205 275 195 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (array) ] 
+() /Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (InstOriginating) BO
+205 315 405 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(CardObject) ] () /Left false 0 0 0 0 0 1 [ [ 0 10 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 LD
+DO
+$
+/EditText (#43) BO
+395 385 30 30 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (: /) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 3 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+] [ /Button (#6) BO
+25 25 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Done) 0 14 /Push null 
+LD
+DO
+/Action {
+    MyStack HideStack
+} def
+$
+] { 0 0 moveto 0 433 lineto 673 433 lineto 673 0 lineto closepath closepath }
+LD
+DO
+
+/FindEachMethod { % method -- args comment
+    /ClassName LookupObject /Value get 0 get cvn 
+    ClassDict exch get begin
+        ClassName exch GetDocumentation
+    end
+} def
+
+/FindEachInstance { % instvar -- comment editable default type
+    SetInstance 
+    /InstComment LookupObject /Value get
+    /InstEditable LookupObject /Value get 0 get
+    /InstDefault LookupObject /Value get 0 get
+    /InstType LookupObject /Value get 0 get
+} def
+
+/SetMethod {    % method --
+    /ClassName LookupObject /Value get 0 get cvn
+    ClassDict exch get begin
+        ClassName 1 index 2 copy SourceClass 
+        [exch] /SetValue /Originating Send GetDocumentation
+        [exch] /SetValue /Comment Send
+        [exch] /SetValue /Arguments Send
+        [exch] /SetValue /Method Send
+    end
+} def
+
+/SetInstance {    % instancevar --
+    /ClassName LookupObject /Value get 0 get cvn
+    ClassDict exch get begin
+        ClassName 1 index dup [exch] /SetValue /Variable Send
+        dup Instance exch get dup type StripType
+        [exch] /SetValue /InstType Send AnyToStr
+        [exch] /SetValue /InstDefault Send
+        2 copy InstClass [exch] /SetValue /InstOriginating Send
+        GetInstDoc
+        [exch] /SetValue /InstComment Send
+    end
+} def
+
+/SetClass {  % classname --
+    [1 index] /SetValue /ClassName Send
+    ClassDict exch get begin
+        [Instance {
+            pop 32 string cvs
+        } forall] Sort [exch] /SetValue /Instances Send
+        [Methods {
+            pop ClassName 1 index IsDocumented?
+                {32 string cvs}{pop} ifelse
+        } forall] Sort [exch] /SetValue /Methods Send
+    end
+} def
+
+/StripType { % pstype -- type
+    20 string cvs (type) search {3 1 roll pop pop} if
+} def
+
+/IsLower? { % letter -- bool
+    dup 97 ge exch 122 le exch and
+} def
+
+/ToUpper {  % char -- char
+    dup IsLower? { 32 sub} if
+} def
+
+/LowerToUpper { % lowercase -- uppercase
+    dup length 1 sub 0 1 3 -1 roll {
+        dup 2 index exch get ToUpper
+        2 index 3 1 roll put
+    } for
+} def
+
+/AnyToStr { % value -- string
+    dup type /arraytype eq { 
+        ([) exch {AnyToStr append ( ) append} forall dup 
+        length dup 1 gt {1 sub 0 exch getinterval}{pop} ifelse  
+        (]) append
+    } { Any2Str} ifelse
+} def
+
+%
+% Find the class in which an instance originates.
+%
+ 
+/InstClass {  % classname instancevar -- classname
+        ClassDict 3 -1 roll get begin
+                ClassName /RootObject eq {pop /RootObject} {
+                        ClassDict SuperClassName get
+                        /Instance get 1 index known {
+                                ClassDict SuperClassName get
+                                /Instance get 1 index get
+                                Instance 2 index get eq {
+                                        SuperClassName exch 
+                                        SourceClass
+                                } {pop ClassName} ifelse
+                        } {pop ClassName} ifelse
+                } ifelse
+        end
+} cdef  
+
+$
+HNEnd

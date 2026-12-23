@@ -1,0 +1,231 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Terminal) BO
+DS (Fri 20 Apr 1990 10:20) (Thu 20 Sep 1990 11:49) 430 14 false false false
+true true 400 120 (newsdev) null 5 8 BD
+MX 0 0 709 438 false BL false WH 1 DR [
+MX 0 0 709 438 true BL true 1 0.89 0.76 0.75 1 RE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (SizeButton) BO
+0 422.0 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 () 10 14 /Drawing BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ] [ 8 8 ]
+[ 8 0 ] [ 0 0 ] ] PO
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    /OnSizeObj MyStack QuickSend
+} def
+
+/OnStackSize {
+     same null null same Position
+} def
+$
+/Canvas (DataCanvas) BO
+10.0 10.0 670.0 400.0 /Screen 14 BL WH true false null () false false /ptr 32 SD
+DD
+DO
+/OnOpen {
+	% avoid looping when logging is on
+	/Log? false def
+	/OnOpen SuperDo
+} def
+
+/OnStackSize {
+    same same same same Position
+    [Width Height] /NewSize ClientSend
+} def
+
+/OnAscii {
+    printclient
+} def
+
+/OnUpdate {
+    [clipcanvaspath pathbbox Points2Rect]
+    /OnUpdate SuperDo
+    /OnUpdate ClientSend
+} def
+
+/TermFont { % fontname --
+    dup FontName ne {
+        /FontName exch store
+        NIL /NewFont ClientSend
+    } {pop} ifelse
+} def
+
+/TermFSize { % fontsize --
+    dup FontSize ne {
+        /FontSize exch store
+        NIL /NewFont ClientSend
+    } {pop} ifelse
+} def
+
+/OnEnter nullproc def
+/OnExit nullproc def
+
+/OnLeft {      % --
+    InteractionLock {
+        LastEvent /XLocation get
+        LastEvent /YLocation get
+        2 copy [3 1 roll]
+        LastEvent DoubleClick? /MouseDouble /MouseDown ifelse
+        ClientSend
+        {
+            [3 1 roll] /MouseDrag ClientSend
+        } GetAnimated waitprocess aload pop
+        [3 1 roll] /MouseUp ClientSend
+    } monitor
+} def
+$
+/Slider (DataSlider) BO
+685.0 8 15 402.0 /Times-Roman 18 BL 1 0.68 0.45 1 true false 0 () false false
+true true 0 0 0.95 0.62 0 0.25 1 0.89 0.76 0.75 /Bar 32 SD
+DD
+DO
+/OnStackSize {
+    null same same same Position
+} def
+
+/OnOpen {
+    % avoid looping when logging is on this terminal
+    /Log? false def
+} def
+$
+/Button (#7) BO
+693.0 422.0 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 () 10 14 /Drawing BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16 0 ] [ 8 0 ]
+[ 8 8 ] [ 0 8 ] ] PO
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    /OnSizeObj MyStack QuickSend
+} def
+
+/OnStackSize {
+     null null same same Position
+} def
+$
+/Button (IconifyButton) BO
+649.0 415.0 20.0 20.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false 0 () 10 14
+/Drawing BD
+MX 0 0 33.0 16.0 true BL false WH 1 DR [
+MX 0.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 17.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 1.0 5.0 4 2 true BL true WH 1 0 LI
+MX 11.0 9.0 4 2 true BL true WH 1 0 LI
+MX 11.0 7.0 4 -2 true BL true WH 1 0 LI
+MX 1.0 11.0 4 -2 true BL true WH 1 0 LI
+MX 2.0 8.0 3 0 true BL true WH 1 0 LI
+MX 11.0 8.0 3 0 true BL true WH 1 0 LI
+MX 8.0 5.0 0 -3 true BL true WH 1 0 LI
+MX 8.0 14.0 0 -3 true BL true WH 1 0 LI
+MX 11.0 15.0 -2 -4 true BL true WH 1 0 LI
+MX 7.0 5.0 -2 -4 true BL true WH 1 0 LI
+MX 9.0 5.0 2 -4 true BL true WH 1 0 LI
+MX 5.0 15.0 2 -4 true BL true WH 1 0 LI
+MX 7.0 9.0 2 -2 true BL true BL 1 OV
+MX 10.0 6.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 16.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 0.0 6 6 true BL false WH 1 0 LI
+MX 10.0 10.0 6 6 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null same same Position
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /EditText (StaticText) BO
+30 415.0 110 25 /Helvetica-BoldOblique 16 BL 1 0.72 0.65 0.5 true false [ 
+(Terminal) ] () /Left false 0 0 0 0 0 1 [ [ 0 8 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL 1 0.72 0.65 1 0 0 0 10 32 SD
+DD
+DO
+/OnOpen {  
+    MyStack /ObjectName get 32 string cvs SetValue
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+] { 0 0 moveto 0 439 lineto 710 439 lineto 710 0 lineto closepath }
+32 SD
+DD
+DO
+/OnOpen {
+    ClientStatus not {
+        {
+            (hnterm ) MyStack /ObjectName get 100 string cvs append
+            forkunix
+        } Stopped {
+            [(Could not start terminal emulator)] ShowError
+        } if
+    } if
+} def
+
+%########################################################
+% copy/paste routines for hnterm & clipboard
+
+/CopyToClip {
+    [exch] /PutText /Clipboard Send
+} def
+
+/TermPaste {
+    [/Text] /Get /Clipboard Send
+} def
+
+/ClipboardTextData {
+    dup length 0 gt {
+        {currentprocess /ProcessName (paste) put
+        dup 0 1 index length 1 sub
+        GetInterval
+        {{printclient} forall
+            (\n) 0 get printclient pause
+        } forall
+        dup length 1 sub get
+        {printclient} forall
+    } fork pop pop} {pop} ifelse
+} def
+$
+HNEnd

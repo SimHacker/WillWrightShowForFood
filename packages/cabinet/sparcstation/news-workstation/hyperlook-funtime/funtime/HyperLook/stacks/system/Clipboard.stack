@@ -1,0 +1,463 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/Clipboard.stack: the clipboard, showing what was cut or copied
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Clipboard.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (Clipboard) (%##########
+% Internal drawing routines for common types
+
+/DataTime V2? {0} {[0 0]} ifelse def
+
+/TextDrawProc { % text --
+	{
+		0 currentfont fontheight 1 add neg rmoveto
+		gsave show grestore
+	} forall
+} def
+
+/ImageDrawProc { % image --
+	Width 16 sub Height 12 sub Height currentpoint
+	exch pop sub sub
+	% pict width height
+	0 1 index 5 add neg rmoveto
+	currentpoint translate scale imagecanvas
+} def
+
+/DrawingDrawProc { % drawing --
+	gsave
+	dup /h get 5 add 0 exch
+	currentpoint 4 2 roll xysub translate
+	DrawDrawing
+	grestore
+} def
+
+/HLObjectDrawProc { % object --
+    10 dict begin
+		0 -20 rmoveto
+	gsave
+	    \(Object type: \) show
+	    dup /ObjectType get dup length string cvs show
+	grestore
+	dup /DrawingData known {
+	    /DrawingData get dup null ne {
+		% do this to avoid an error-message
+		dup
+		gsave
+		    dup /h get 15 add 0 exch
+		    currentpoint
+		    4 2 roll xysub translate
+		    DrawDrawing
+		grestore
+	    } {pop} ifelse
+	} {pop} ifelse
+    end
+} def
+
+/HLObjectGroupDrawProc { % [object ...] --
+    10 dict begin
+        0 -20 rmoveto
+        gsave
+            dup length \(% grouped object types: [ \) sprintf show
+            dup {
+                /ObjectType get \(% \) sprintf show
+            } forall
+            \(]\) show
+        grestore
+    end
+} def
+
+/HLObjectPropsDrawProc { % dict --
+    10 dict begin
+        0 -20 rmoveto
+        gsave
+            dup length \(% object properties: [ \) sprintf show
+            dup {
+                pop \(% \) sprintf show
+            } forall
+            \(]\) show
+        grestore
+    end
+} def
+
+%##########
+% Miscellaneous internal routines
+
+/Type2Msg { % type -- message
+    40 string cvs \(Clipboard\) exch append \(Data\)
+    append cvn
+} def
+
+%##########
+% Methods used by other stacks to access clipboard
+
+/PutText { % text --
+    CheckShelfData
+    dup Text2Str /new ClassStringSelection send
+    dup /Rank /ShelfSelection put
+    dup /Time currenttime put
+    /setselection exch send
+    [exch /TextDrawProc load cvlit /Text]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutImage { % image --
+    CheckShelfData
+    [exch /ImageDrawProc load cvlit /Image]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutDrawing { % drawing --
+    CheckShelfData
+    [exch /DrawingDrawProc load cvlit /Drawing]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutHLObject { % object --
+    CheckShelfData
+    [exch /HLObjectDrawProc load cvlit /HLObject]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutAny { % data drawproc type --
+    CheckShelfData
+    exch cvlit exch
+    [4 1 roll] /SetClipboard /CCanvas Send
+} def
+
+/PutHLObjectGroup { % [object ...] --
+    CheckShelfData
+    [exch /HLObjectGroupDrawProc load cvlit /HLObjectGroup]
+    /SetClipboard /CCanvas Send
+} def
+
+/PutHLObjectProps { % props --
+    CheckShelfData
+    [exch /HLObjectPropsDrawProc load cvlit /HLObjectProps]
+    /SetClipboard /CCanvas Send
+} def
+
+/CheckShelfData {	% --
+    { /ShelfSelection getselection } fork
+    dup /ProcessName \(Clipboard getselection\) put
+    waitprocess
+    dup type /dicttype eq {
+	dup /Time known {
+	    dup /Time get
+	    dup V2? not { aload pop add } if 0 eq {
+		pop currenttime
+		2 copy /Time exch put
+	    } if
+	    DataTime V2? {gt} {cmptimeval 0 gt} ifelse {
+		{   /ContentsAscii /query 2 index send {
+			Str2Text
+		        [exch /TextDrawProc load cvlit /Text]
+		        /SetClipboard /CCanvas Send
+		    } if
+		} fork
+		dup /ProcessName
+		\(Clipboard query selection ContentsAscii\) put
+		waitprocess pop
+	    } if
+	    /DataTime currenttime def
+	} if
+    } if
+    pop
+} def
+
+/MatchType {	% typename -- boolean
+    dup Type eq {true} {pop false} ifelse
+} def
+
+/Get { % type --
+    CheckShelfData
+    % 'type' can be a single type or /Any, or an array of types
+    ObjectDict /CCanvas get dup /CardData get
+    exch /CurCard get
+    % type array index
+    get dup null ne {
+	begin
+	    dup type /nametype eq {
+		dup /Any eq {pop true} {MatchType} ifelse
+	    } {
+		false exch {MatchType {exch not exit} if} forall
+	    } ifelse
+	    % type? bool
+	    {[Data] exch Type2Msg Sender Send}
+	    {NIL /ClipboardWrongType Sender Send} ifelse
+	end
+    } {
+	pop NIL /ClipboardEmpty Sender Send
+    } ifelse
+} def
+
+%##########
+% Methods that are typically stack commands but that are
+% changed here to simulate changing cards
+
+/GoHomeCard { % --
+    NIL /GoHome /CCanvas Send
+} def
+
+/GoNextCard { % --
+    NIL /GoNext /CCanvas Send
+} def
+
+/GoPreviousCard { % --
+    NIL /GoPrev /CCanvas Send
+} def
+
+/GoLastCard { % --
+    NIL /GoLast /CCanvas Send
+} def
+
+/GotoCard { % num --
+    [exch] /GoCard /CCanvas Send
+} def
+
+/Timer null def
+
+/OnOpen {
+    Timer null eq {
+    	CheckShelfData
+	{CheckShelfData} V2? {2 60 div} {[2 0]} ifelse StartTimer
+	/Timer exch def
+    } if
+} def
+
+/OnClose {
+    Timer null ne {
+	Timer StopTimer
+	/Timer null store
+    } if
+} def) BO
+        [ 1 0 0 1 0 0 ] 336 96 null null DG
+        /HelpText [ (This is the HyperLook clipboard. Use the PgUp and PgDn keys to f)
+            (lip between pages. Once you have located the correct page, you c)
+            (an paste the data from that page into the application.) ] MS def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (HomeCard) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (CCanvas) (%##########
+% Globals
+
+/NumCards   16 def      % Number of 'cards' in clipboard
+/CurCard    0 def       % Current 'card'
+/CardData   NumCards array def
+/CFont      /Courier findfont 12 scalefont def
+% If the clipboard is zapped/iconified, it should remain on the
+% same card when reopened, unlike most stacks which go home.
+% /PrevCard allows this in a less-than-elegant fashion.
+/PrevCard   CurCard def
+/TheCard -1 def
+
+/SetClipboard { % data drawproc type --
+    TheCard 1 add CardData length mod
+    /TheCard 1 index def
+    /CurCard exch def
+    3 dict begin
+        /Type exch def
+        /DrawProc exch def
+        /Data exch def
+        currentdict
+    end
+    CardData CurCard 3 -1 roll put
+    MyStack /DataTime currenttime put
+    Draw
+} def
+
+/Draw { % --
+    NeedsDraw? {
+        gsave
+        SetCanvas
+        FillColor SetColor 0 0 Width Height rectpath fill
+        Color SetColor
+        0 1 Width 1 sub Height 1 sub 4 copy
+        rectpath stroke rectpath clip
+        CFont setfont
+        Height CFont fontheight sub 8 sub
+        CFont fontdescent add           % y coord of text
+        dup Width 65 sub exch moveto
+        \(Page: \) CurCard 1 add 3 string cvs append show
+        8 exch moveto
+        CardData CurCard get dup null eq {
+            pop \(Clipboard empty...\) show
+        } {
+            begin
+                \(Type: \) Type 20 string cvs append show
+                DrawProc nullproc ne {
+                    newpath
+                    8 Height CFont fontheight sub 10 sub moveto
+                    Data DrawProc cvx exec
+                } if
+            end
+        } ifelse
+        grestore
+    } if
+} def
+
+/OnMiddle {
+    NIL /StackOnMiddle MyStack Send
+} def
+
+%##########
+% Simulate multiple cards
+
+/GoHome { % --
+    % Save CurCard so /Show doesn't automatically go home
+    /PrevCard CurCard def
+    CurCard 0 ne {
+        /CurCard 0 store
+        Draw
+    } if
+} def
+
+/GoNext { % --
+    /CurCard CurCard 1 add NumCards mod store
+    Draw
+} def
+
+/GoPrev { % --
+    /CurCard CurCard 1 sub dup 0 lt {
+        pop NumCards 1 sub
+    } if
+    store Draw
+} def
+
+/GoLast { % --
+    CurCard NumCards 1 sub ne {
+        /CurCard NumCards 1 sub store Draw
+    } if
+} def
+
+/GoCard { % num --
+    dup CurCard ne {
+        dup 0 ge 1 index NumCards 1 sub le and {
+            /CurCard exch store Draw
+        } if
+    } {pop} ifelse
+} def
+
+/OnMouse {	% --
+	beep
+} def) BO
+                [ 1 0 0 1 13 15 ] 310 52 2 #g null DG
+                /Courier 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Button) DC
+                /GlueN true def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (IconifyButton) (/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {
+    SetCanvas
+    DrawingData null eq {/OnMouse SuperDo} {
+        Path {
+	           /Value 0 3 -1 roll {1 add} if store Draw
+	       } TrackMouse {
+	       /Value 0 store Draw
+	       [Value] /Action Self Send
+        } if
+    } ifelse
+} def) BO
+                [ 1 0 0 1 291 71 ] 20 20 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+                /HelpText (This is the close button. Press this button to iconify the stack.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
+                    1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
+                    4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
+                    8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
+                    true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
+                    true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
+                    0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
+                    14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
+                    -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
+                    Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
+                    1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
+                    MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
+                /Alternating? true def
+            DO /Button (LeftResizeButton) (/OnMouse {	% --
+	NIL /OnSizeObj MyStack Send
+} def) BO
+                [ 1 0 0 1 0 78 ] 20 20 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+                /HelpText (This is a resize corner.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                    0.75 0.5 1 [ 0 0 8 0 8 8 16 8 16 16 0 16 ] PO ] 344 472 ME ED def
+            DO /Button (RightResizeButton) (/OnMouse {	% --
+	NIL /OnSizeObj MyStack Send
+} def) BO
+                [ 1 0 0 1 319 78 ] 20 20 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+                /HelpText (This is a resize corner.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                    0.75 0.5 1 [ 0 8 8 8 8 0 16 0 16 16 0 16 ] PO ] 344 472 ME ED def
+            DO /Button (TitleButton) (/OnMouse {NIL /OnMouse ParentSend} def) BO
+                [ 1 0 0 1 25 66 ] 95 25 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 76.0157 27.5994 false Bl false Wh 1 DR [ MX 0 0 74.0157
+                    26.3995 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [ (Clipboard) ] TE MX 2
+                    1.2 74.0157 26.3994 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Clipboard) ]
+                    TE ] 118 591 ME ED def
+            DO ] def
+        DO ] def
+        /Creator (newsdev) def
+        /Cdate (Fri 4 May 1990 11:54) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 335 94 false Bl false Wh 1 DR [ MX 0 0 335 94 true Bl true 1 0.87 0.75
+            1 RE ] ME ED def
+        /StackPath { 0 0 moveto 0 95 lineto 336 95 lineto 336 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? true def
+        /ScreenX 220 def
+        /ScreenY 32 def
+        /MinWidth 300 def
+        /MinHeight 50 def
+    DO HLEND

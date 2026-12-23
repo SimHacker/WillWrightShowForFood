@@ -1,0 +1,17 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityEvaluation.script: the evaluation window's script
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEvaluation.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+/StackOnMiddle { StackOnLeft } def
+/SetEvaluation {
+    [ exch ] /SetValue /EvaluationTitle Send
+    [ exch ] /SetValue /GoodJobPercents Send
+    [ exch ] /SetValue /Statistics Send
+    [ exch ] /SetValue /WorstProblemPercents Send
+    [ exch ] /SetValue /WorstProblemNames Send
+    [ exch ] /SetValue /CurrentScore Send
+    [ exch ] /SetValue /AnnualChange Send
+} def

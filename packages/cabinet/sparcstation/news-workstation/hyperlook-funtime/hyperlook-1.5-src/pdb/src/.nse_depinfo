@@ -1,0 +1,10 @@
+../vscroll.ps-CPP: -I/usr/ui/PdB/include/pdb
+../hscroll.ps-CPP: -I/usr/ui/PdB/include/pdb
+../List.class-CPP: -I/usr/ui/PdB/include/pdb
+../Text.class-CPP: -I/usr/ui/PdB/include/pdb
+../Field.class-CPP: -I/usr/ui/PdB/include/pdb
+List.class-CPP: -I/usr/ui/work/dev/pdb/include/pdb -I/usr/ui/work/dev/pdb/include
+Text.class-CPP: -I/usr/ui/work/dev/pdb/include/pdb -I/usr/ui/work/dev/pdb/include
+Field.class-CPP: -I/usr/ui/work/dev/pdb/include/pdb -I/usr/ui/work/dev/pdb/include
+hscroll.ps-CPP: -I/usr/ui/work/dev/pdb/include/pdb -I/usr/ui/work/dev/pdb/include
+vscroll.ps-CPP: -I/usr/ui/work/dev/pdb/include/pdb -I/usr/ui/work/dev/pdb/include

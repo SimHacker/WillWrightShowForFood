@@ -1,0 +1,602 @@
+>From arthur@turing.ac.uk Sun Jun 16 23:52:22 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: RE: Some comments on PDB
+To: Ian@turing.ac.uk, Rafael Bracho <rxb@Sun.COM>
+Date: Mon, 17 Jun 91 8:43:15 BST
+Cc: Tim Niblett <tim@turing.ac.uk>, Jim Rudolf <rudolf@turing.ac.uk>,
+        Cathy Waite <cathy@turing.ac.uk>
+
+
+Hi Ian an Rafael,
+
+Thanks for the mail. Again it took over 4 days to get here, so I'm
+sorry for the late response. By the way in my previous message I got
+some number wrong, this is what I said:
+
+  You cannot do this because it is never possible to return 
+  varying numbers of results from a routine. This would be the
+  case if you return all_colors (3 values) or slider_paint_state (4 values).
+  A solution is to always return 4 values (slider_paint_state).
+
+It should have been 7 and 8 values. I didn't think and assumed that
+all_colors contains 3 values (red,green,blue), sorry.
+
+Here are the answers to your questions. I suggest that you make
+the changes in your version of pdb and keep me up2date if you
+fix any new bug so that we can stay in sync.
+
+> 
+> Before I say anything else, I'd like to congratulate you: it really is a
+> wonderful piece of software.
+
+Thanx,
+
+> 
+> I noticed a few things that Rafael may have already passed on:
+> 
+> - no Reshape? Pinned? Footer? variables in Class*Window
+> 	(no big deal, I simply added them myself)
+
+They are not in the header files since you should not access these
+variables directly. Instead use the /setattribute and /attribute
+methods which are defined in ClassWindow. 
+You can argue that subclassers may want to use them....?
+
+> 
+> - Some missing resources:
+>         #include <news.h>
+>         #include <tnt2.0.h>
+> 
+>         void main()
+>         {
+>                 extern dicttype ColorDict;
+>                 any key = ColorDict->Blue;
+>                 Print(key);
+>         }
+> 
+>         complains "cannot find resource #16" 
+
+I suppose that you have figured out that the error numbers correspond
+with lines in the resource file lib/pdb.rsrc. This is done so that it
+is easy to correct spelling mistakes in error messages. Also you can
+easilly translate the error message to another language (french) without
+having to recompile the compiler.
+line 305 of pdb-comp/op/new.c:
+                        report(HERE,16,s->id.nm,e2->u_name);
+it should be:
+                        report(HERE,160,s->id.nm,e2->u_name);
+
+++++++++++++++++++++ Done.  -RXB 17/May/91 ++++++++++++++++++++++++
+
+> 
+> - pdb-comp crashes on 64x64 icons:
+>
+
+This is a rather nasty change that needs to be made. The maximum length
+of an array is currently 512. A 64*64 array requires 4096 elements. pdb
+crashes because there is no array boundary check (my fault, sorry). The
+'exprl' array in pdb-comp/input/parse.y must changed so that it is 
+dynamically enlarged when it becomes too small.
+
+The declaration of exprl must be changed,
+line 99 of pdb-comp/input/parse.y:
+static expr *exprl[MAXARG];
+
+it becomes:
+static expr **exprl = 0; static int maxexprl = 0;
+
+The rule to add an element to exprl must be changed:
+line 696 of pdb-comp/input/parse.y:
+                expr            {exprl[exprv + exprc++] = $1.e;}
+it becomes:
+		expr		{
+                        if ((exprv + exprc) >= maxexprl) {
+                                int newmaxexprl = max(MAXARG,maxexprl<<1);
+                                expr **newexprl = NEW(expr *,newmaxexprl);
+                                if (exprl) {
+                                        copybytes(newexprl,exprl,
+                                                maxexprl * sizeof(expr *));
+                                        DELETE(exprl);
+                                }
+                                maxexprl = newmaxexprl;
+                                exprl = newexprl;
+                        }        
+                        exprl[exprv + exprc++] = $1.e;
+		}
+
+
+++++++++++++++++++++ Done.  -RXB 17/May/91 ++++++++++++++++++++++++
+
+> 
+> - It would be nice if pdb automatically checked for it's extension just like cc
+> 	ie pdb fred instead of pdb fred.pdb
+
+I am not sure if you want to do this since the C compiler does
+not allow this either. Anyway here you go:
+line 68-76 of pdb/pdb:
+                if [ ! -f $1 ] ; then
+                        echo `basename $0`: invalid argument: $1
+                        exit 1
+                fi
+                if [ -n "$infile" ] ; then
+                        echo `basename $0`: multiple input files: $infile, $1
+                        exit 1
+                fi
+                infile=$1
+change these into:
+                if [ -n "$infile" ] ; then
+                        echo `basename $0`: multiple input files: $infile, $1
+                        exit 1
+                fi
+                if [ -f $1 ] ; then
+                        infile=$1
+                elif [ -f $1.CPS ] ; then
+                        infile=$1.CPS
+                elif [ -f $1.pdb ] ; then
+                        infile=$1.pdb
+                else
+                        echo `basename $0`: invalid argument: $1
+                        exit 1
+                fi
+
+++++++++++++++++++++ NOT Done.  -RXB 17/May/91 ++++++++++++++++++++++++
+
+> 
+> - It would be nice if the stack frame was larger (maybe 128)
+> 	t_ui.pdb: in function t_proc
+>         t_ui.pdb:552: local stack frame (66) is too large (max = 64)
+> 
+
+line 12 of pdb-comp/incl/frame.h:
+#define FRAMESIZE	64
+can be changed to a higer value (it must be a power of 2):
+#define FRAMESIZE	128
+
+++++++++++++++++++++ Done.  -RXB 17/May/91 ++++++++++++++++++++++++
+
+I am not sure if this is the right solution. It seems very unlikely
+that anyone would want to use a stack frame as big as that. Perhaps
+you are using very big value structs which use up all of the stack
+frame.
+
+Have fun,
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+
+>From arthur@turing.ac.uk Tue Jul 16 03:05:02 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: super send bug in PdB
+To: Don Hopkins <don.hopkins@Sun.COM>
+Date: Tue, 16 Jul 91 11:37:11 BST
+Cc: Tim Niblett <tim@turing.ac.uk>, Rafael Bracho <rafael.bracho@Sun.COM>,
+        Jim Rudolf <rudolf@turing.ac.uk>, Cathy Waite <cathy@turing.ac.uk>
+
+
+Hi Don,
+
+> Hi Arthur -- I have a bug for you! When you see my bug, you'll figure
+> out what I'm up to! The PostScript optimizer factors out "send"'s from
+> the end of ifelse's, which confuses the method compiler when one of
+> them was a "super send":
+> 
+> input:
+> 
+>   % Reshape the pizza canvas, just moving if the size doesn't change.
+>   %
+>   /reshape { % x y w h => -
+>     2 copy /size self send 3 -1 roll eq 3 1 roll eq and { % ifelse:
+>       pop pop /move self send
+>     } { % else:
+>       /reshape super send
+>     } ifelse
+>   } def
+> 
+> output:
+> 
+> % Reshape the pizza canvas, just moving if the size doesn't change.
+> %
+> /reshape {
+> 	% x y w h => -
+> 	2 copy /size self send
+> 	3 -1 roll eq 3 1 roll eq and {
+> 		% ifelse:
+> 		pop pop /move self
+> 	} {
+> 		% else:
+> 		/reshape super
+> 	} ifelse
+> 	send
+> } def
+> 
+To fix the bug we need to disable this type of optimization. This can be
+done by changing the condition of the if-statement at line 406 of
+the file pdb-opt/op.c. The original statement is:
+		/** .. {..0 x} {..1 x} ifelse --> .. {..0} {..1} ifelse x */
+		if (is(ps,p_proc) && is(ps->next,p_proc) && 
+				ps_cmp(ps->u.proc,ps->next->u.proc)) {
+			......
+
+It should be:
+
+		/** .. {..0 x} {..1 x} ifelse --> .. {..0} {..1} ifelse x */
+		/** .. {..0 send} {..1 send} ifelse --> .. {..0 send} {..1 send} ifelse */
+		if (is(ps,p_proc) && is(ps->next,p_proc) && 
+			(!(is(ps->u.proc,p_xname) && 
+			  (ps->u.proc->u.nm == s2nm("send")))) &&
+				ps_cmp(ps->u.proc,ps->next->u.proc)) {
+			......
+
+This will fix your problem.
+
+++++++++++++++++++++ Done.  -RXB 16/Jul/91 ++++++++++++++++++++++++
+
+> 
+> I am learning pdb by conveting PizzaTool! So far I've just written the
+> class .h files, and first off I'm just trying to get it to run as a
+> big extern "PostScript" { ... };, which is cruel, but seems to have
+> tickled a bug in the optimizer. 
+> 
+> The stuff you all are doing is amazingly excellent! 
+> I want a Persistant PdB PizzaTool!!
+> 
+
+Thanks,
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+>From arthur@turing.ac.uk Thu Jul 25 05:27:22 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: RE: PDB bug ?
+To: Cathy Waite <cathy@turing.ac.uk>
+Date: Thu, 25 Jul 91 13:48:32 BST
+Cc: Rafael Bracho <rafael.bracho@Sun.COM>, Tim Niblett <tim@turing.ac.uk>,
+        Jim Rudolf <rudolf@turing.ac.uk>
+
+
+Hi Cathy,
+
+Here is the fix for your PDB bug.
+
+> 
+> I know you are not working on PdB at the moment, but I have encountered a
+> small problem using PDB2, when trying to compile the following code :
+> 
+> int width_with_tabs()
+> {
+> 	int width = 4;
+> 	width += width;
+> 	return(width);
+> }
+> 
+> 
+> /* Compiled with PDB2  */
+> 
+> /width_with_tabs {
+> 	% -- int
+> 	4 8
+> } def
+> 
+> 
+> /* Compliled with the old PdB ... and optimised */
+> 
+> /width_with_tabs {
+> 	% -- int
+> 	8
+> } def
+> 
+> The following also complies incorrectly.
+> 
+> int width_with_tabs()
+> {
+> 	int width = 4;
+> 	width = width + width;
+> 	return(width);
+> }
+> 
+
+The problem is the data flow when generating code for the += operator.
+Note that 'width = witdh + <expr>' is automatically converted into
+'width += <expr>' and therefore it causes the same bug.
+The fix is in the file "pdb-comp/op/code.c" near line 215. The
+'store_local' branch of switch in gencode_pre_op() must be replaced:
+
+	switch (op1(e)->u_id->storage) {
+	case store_local:
+		frame_get(op1(e)->u_id,op2(e)->input,d,e->input);
+		if (v) {
+			frame f = frame_sub(op1(e)->u_id,out);
+			expr_code(op2(e),1,d+1,f);
+			oprintf("%s ",plus);
+			if (in(out,op1(e)->u_id->offset)) {
+				oprintf("dup ");
+				frame_put(op1(e)->u_id,out,d+2,f);
+			}
+		} else {
+			if (in(out,op1(e)->u_id->offset)) {
+				frame f = frame_sub(op1(e)->u_id,out);
+				expr_code(op2(e),1,d+1,f);
+				oprintf("%s ",plus);
+				frame_put(op1(e)->u_id,out,d+1,f);
+			} else {
+				oprintf("pop ");
+				expr_code(op2(e),0,d,out);
+			}
+		}
+		return;
+	case store_static:
+
+++++++++++++++++++++ Done.  -RXB 18/Oct/91 ++++++++++++++++++++++++
+
+This should fix the bug.
+
+Have fun,
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+>From arthur@turing.ac.uk Thu Jul 25 07:54:39 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: Re: Re: pdb
+To: Stephane.Payrard@Sun.COM
+Date: Thu, 25 Jul 91 16:28:53 BST
+Cc: Tim Niblett <tim@turing.ac.uk>, Jim Rudolf <rudolf@turing.ac.uk>,
+        Cathy Waite <cathy@turing.ac.uk>,
+        Rafael Bracho <rafael.bracho@Sun.COM>
+
+
+Hi Stephan,
+
+You are right! I am sorry for misunderstanding the first time but
+the readline operator is different form most other PS operators!
+I will change the definition of readline in the header files to
+the one you proposed:
+
+operator char           *readline(filetype,char *) =                           
+		"readline not 1 index  () eq and { pop null } if";
+
+Thanx,
+
+PS: readstring and readhexstring must be fixed to!
+
+++++++++++++++++++++ Done.  -RXB 18/Oct/91 ++++++++++++++++++++++++
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+>From arthur@turing.ac.uk Wed Jul 31 11:26:12 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: re: pdb-wrap up
+To: stephane.payrard@Sun.COM
+Date: Tue, 30 Jul 91 7:59:32 BST
+Cc: Rafael Bracho <rafael.bracho@Sun.COM>, Tim Niblett <tim@turing.ac.uk>,
+        Jim Rudolf <rudolf@turing.ac.uk>, Cathy Waite <cathy@turing.ac.uk>
+
+
+Hi Stephane,
+
+> 
+> adding the flag -B in the wrap-up allows to
+> have comments ala C++:
+> 
+> 	-B | -I* | -D*)
+> 		cppflags="$cppflags $1"
+> 		;;
+
+Consider it done.
+
+++++++++++++++++++++ Done.  -RXB 18/Oct/91 ++++++++++++++++++++++++
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+>From arthur@turing.ac.uk Mon Oct 14 03:46:43 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: RE: the pdb compiler reject \b
+To: Stephane.Payrard@Sun.COM
+Date: Mon, 14 Oct 91 11:33:14 BST
+Cc: tim@turing.ac.uk (Tim Niblett), rafael.bracho@Sun.COM (Rafael Bracho),
+        rudolf@turing.ac.uk (Jim Rudolf), cathy@turing.ac.uk (Cathy Waite)
+
+Hi Stephane,
+
+> 
+> This sequence is defined p 23 of the red book.
+> This should be fixed by adding the line:
+> 
+> <P>'\\b'	{token.u.intval = '\b'; return INTEGER;}
+> 
+> where the other escape sequences are defined.
+> 
+>     stef
+> 
+
+I hope you have also added the escape character to strings by adding
+the line to the same file:
+
+<S>\\b          add_str('\b');
+
++++++++++++++++ This was in pdb-comp/input/scan.l +++++++++++++++++
+++++++++++++++++++++ Done.  -RXB 18/Oct/91 ++++++++++++++++++++++++
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+>From arthur@turing.ac.uk Mon Oct 14 05:26:59 1991
+From: Arthur van Hoff <arthur@turing.ac.uk>
+Subject: RE: the string "\\" triggers somme bug
+To: Stephane.Payrard@Sun.COM
+Date: Mon, 14 Oct 91 11:47:30 BST
+Cc: rafael.bracho@Sun.COM (Rafael Bracho), tim@turing.ac.uk (Tim Niblett),
+        rudolf@turing.ac.uk (Jim Rudolf), cathy@turing.ac.uk (Cathy Waite)
+
+Hi Stephane,
+
+> 
+> compile the following code and see the .psh file generated.
+> The print("\\") is not generated and everything after is missing.
+> 
+> 
+> #include <postscript.h>
+> 
+> void main()
+> {
+>      print("\\");
+>      
+> }
+> 
+> 
+> extern "PostScript" {
+>      main
+> };
+> 
+
+Add the line:
+
+		case '\\':      output_data("\\\\",2); break;
+
+to outputstring() in pdb-comp/func/output.c. This will fix the problem. 
+You can also add the line (if you want):
+
+                case '\b':      output_data("\\b",2); break;
+
+to the same function.
+
++++++++++++ The name of the function was output_string ++++++++++++
+++++++++++++++++++++ Done.  -RXB 18/Oct/91 ++++++++++++++++++++++++
+
+Have fun,
+
+-- 
+
+	Arthur van Hoff 		     arthur@turing.ac.uk
+
+	The Turing Institute
+	36 North Hannover street, Glasgow G1 2AD, +44 41 5526400
+	Beltstraat 94a, 7512 AB Enschede, Holland, +31 53 324366
+
+==================================== 
+
+Hi Rafael,
+
+Here is a list of the changes needed in order to change the
+way static class variables are accessed. Most of the changes
+are simple deletions. Variables with storage class store_static
+are now handled in the same way as global varialbes. I hope
+that this is what you wanted. 
+
+
+---------------------------------------------------------------
+FILE: expr/new.c, line: 109, in expr_id:
+The following lines are deleted:
+
+        if (id->storage == store_static) {
+                return expr_ptr(
+                        expr_id(find_static_class(ctx->self,
+                                id->id.nm)->classvar),
+                        expr_name(id->id.nm));
+        }
+
+---------------------------------------------------------------
+FILE: expr/code.c, line: 221, in expr_code:
+Take out the 'break' after the store_static case:
+
+                case store_static:
+                case store_class:
+                case store_global:
+                        if (v)
+                                oprintf("%X ",e->u_id->id.nm);
+                        break;
+		}
+
+---------------------------------------------------------------
+FILE: op/new.c, line 317, in creator(ptr):
+The following if statement branch is deleted:
+
+                else if (((e1->flags != e_id) || (e1->u_id != c->classvar)) &&
+                         (id->storage == store_static)) {
+                        e1 = expr_to_void(e1);
+                        e2 = expr_ptr(expr_id(
+                                find_static_class(c,e2->u_name)->classvar),e2);
+                        return e1 ? expr_comma(e1,e2) : e2;
+                } else {
+
+Leaving:
+	
+		else if (!(id = find_class_member(c,e2->u_name)))
+                        report(HERE,315,c->id.nm,e2->u_name);
+                else {
+                        create_op2(id->id.type);
+                }
+
+---------------------------------------------------------------
+FILE: op/code.c, line 180, in gencode(assign):
+Take out the body of the store_static case:
+
+	case store_static:
+        case store_class:
+        case store_global:
+                if (v) {
+                        expr_code(op2(e),1,d,out);
+
+---------------------------------------------------------------
+FILE: op/code.c, line 235, in gencode_pre_op:
+Take out the body of the store_static case:
+
+        case store_static:
+        case store_global:
+        case store_class:
+                if (v) {
+                        /* id expr op /id 1 index store */
+                        oprintf("%X ",op1(e)->u_id->id.nm);
+
+---------------------------------------------------------------
+FILE: op/code.c, line 307, in gencode_post_op:
+Take out the body of the store_static case:
+
+        case store_static:
+        case store_global:
+        case store_class:
+                if (v) {
+                        /* id dup /id exch 1 sub|add store */
+                        oprintf("%X dup %L exch 1 %s ",
+
+---------------------------------------------------------------

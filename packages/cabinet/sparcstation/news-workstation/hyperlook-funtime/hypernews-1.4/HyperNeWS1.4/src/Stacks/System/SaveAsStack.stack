@@ -1,0 +1,94 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (SaveAsStack) BO
+DS (?) (Thu 20 Sep 1990 12:18) 32 602 false true false false false 400 300 
+(arthur) /EditText (StackNameField) BO
+150 70 225 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true true [ () ] () /Left
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true true true true false 0.6 0.6 0.6 0.75 BL 
+WH 0 0 0 10 32 SD
+DD
+DO
+/OnAscii {
+    dup ( .\t()#) Member not {
+        /OnAscii SuperDo
+    } {pop} ifelse
+} def
+
+/Action { 
+    dup () ne { 
+        /hourg MyCanvas SetCursor
+        [exch] /SaveStack &SaveAs Send
+        MyStack HideStack
+        /hand2 MyCanvas SetCursor 
+    } { 
+        [0] /Action /Cancel Send pop 
+    } ifelse  
+} def
+
+/OnOpen { 
+    () SetValue AcceptFocus 
+} def
+$
+5 1 BD
+MX 0 0 408 172 false BL false WH 1 DR [
+MX 0 0 408 172 true BL true 1 0.68 0.45 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 124 true BL true WH 1 0 LI
+MX 60 172 348 0 true BL true WH 1 0 LI
+MX 408 172 0 -172 true BL true WH 1 0 LI
+MX 408 0 -348 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 147 118 228 0 true 0.95 0.5 0.55 0 true 1 0.72 0.65 1 1 0 LI
+MX 81.1603 124 137.9044 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(SaveAs Stack) ] TE
+MX 83 126 137.9044 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(SaveAs Stack) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (Cancel) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Cancel) 0 14 /Push null
+32 SD
+DD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+1 #g /EditText (#43) BO
+55 75 90 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Name:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/Action { } def
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 173 
+lineto 60 173 lineto 409 173 lineto 409 173 lineto 409 0 lineto 409 0 lineto 60
+0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0 24 lineto closepath }
+32 SD
+DD
+DO
+/Init { 
+    /&SaveAs Sender gdef 
+    [   &SaveAs /Untitled? get 
+        [()] {&SaveAs /ObjectName get} ifelse
+    ] /SetValue /StackNameField Send 
+    [0] /SelectLine /StackNameField Send 
+    Self ShowTempStack 
+} def
+$
+HNEnd

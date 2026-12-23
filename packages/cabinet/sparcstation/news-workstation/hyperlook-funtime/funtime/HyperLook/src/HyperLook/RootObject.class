@@ -1,0 +1,140 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/RootObject.class: the root of HyperLook objects: persistent and instance variables (pers, inst), init, clone, destroy, Self, DoIt
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/RootObject.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop HyperLook [ ] classbegin
+    /ClassDocumentation (This is the RootObject class,
+that supports HyperLook objects.) def
+    (An array of persistent variable names.) /persistent nullarray doc def
+    (A dictionary of persistent variable names.) /persistentdict dictbegin
+        /ObjectName dup def
+        /ObjectType dup def
+        /ParentDictArray dup def
+        /Script dup def
+        /MyStack dup def
+    dictend
+    doc def
+    (name|list --
+Cause the named variable or list of variable
+names to be persistent, so the value is saved
+with the object. See also: pers.)
+    /persist {
+        dup isarray? { { persist } forall } {
+            persistentdict 1 index known { } {
+                currentdict /persistentdict known not {
+                    /persistentdict persistentdict growabledict copy def
+                } if
+                persistentdict 1 index dup put
+                persistent [ 3 -1 roll ] append /persistent exch def
+            } ifelse
+        } ifelse
+    } doc def
+    (name val -- name val
+Declare the name as a persistent variable. 
+See also: persist.)
+    /pers { 1 index persist } doc def
+    /Instance nullarray def
+    (name|list --
+Cause the named variable or list of variable
+names to be stored in the instance instead of
+the class, so each object gets its own private
+copy. See also: inst.)
+    /instance {
+        dup isarray? { { instance } forall } {
+            Instance 1 index arraycontains? { } {
+                Instance [ 3 -1 roll ] append /Instance exch def
+            } ifelse
+        } ifelse
+    } doc def
+    (name val -- name val
+Declare the name as an instance variable.
+See also: instance.)
+    /inst { 1 index instance } doc def
+    /cleanoutclass {
+        ClassName (destroy class %) sprintf ShowStatus
+        //ClassDict ClassName known {
+            //ClassDict ClassName get self eq { //ClassDict ClassName undef } if
+        } if
+        self cleanoutdict
+    } def
+    (The name of the object.) /ObjectName null inst doc def
+    (The parent of the object.) /ObjectParent null inst pers doc def
+    (The script of the object. A textual version
+of user-defined methods.)
+    /Script nullstring doc inst def
+    (The foreign language version of the object's
+script. If not null it should be compiled to
+produce the PostScript script.)
+    /ForeignScript null doc pers def
+    /LocalDict nulldict pers def
+    /LocalInstances nulldict def
+    (--
+Reinitialize an instance by cleaning it out,
+executing the script, and installing persistent, 
+instance, and local variables.)
+    /ReInit {
+        ObjectType FindBaseClass dup null ne {
+            ParentDictArray /ParentDictArray 3 -1 roll def
+            pop
+        } { pop } ifelse
+        currentdict growabledict copy [ currentdict {
+            pop //persistentdict 1 index known { pop } if
+        } forall
+        ] { currentdict exch undef } forall
+        Script length 0 gt {
+            {
+                currentprocess /ProcessName (Exec Script) put
+                currentprocess /ErrorDetailLevel 2 put
+                { Script cvx exec currentdict methodcompileall } stopped {
+                    $error null ne { $error /message (unkown error) ?get } { (unkown error) } ifelse
+                    /ScriptError exch store
+                } if
+            } fork waitprocess pop
+        } if
+        persistentdict { pop 2 copy known { 2 copy get def } { pop } ifelse } forall
+        pop Instance { currentdict 1 index known { pop } { dup load def } ifelse } forall
+        LocalInstances { LocalDict 2 index known { pop LocalDict 1 index get } if promote } forall
+    } doc def
+    /NewInit { /NewInit super send /ObjectType ClassName promote /ReInit self send } def
+    (-- clone
+Make a copy of the object.)
+    /clone {
+        currentdict dictbegin
+            persistent { 2 copy known { dup load def } { pop } ifelse } forall
+            pop currentdict /ObjectParent undef
+            currentdict { dup IsDrawing? { CopyDrawing } { CopyCompleteObject } ifelse def } forall
+            /Script Script dup length string copy def
+            /ObjectType ObjectType def
+            /ObjectName ObjectName def
+            /ParentDictArray ParentDictArray def
+        dictend
+    } doc def
+    (--
+Murder the object.)
+    /destroy { self cleanoutdict } doc def
+    /obsolete nullproc def
+    /Self { self } def
+    (... args proc --
+Execute the procedure in the context
+of the object.)
+    /DoIt { cvx exec } doc def
+    /ObjectString { (%\(%\)) [ ObjectType ObjectName ] sprintf } def
+classend

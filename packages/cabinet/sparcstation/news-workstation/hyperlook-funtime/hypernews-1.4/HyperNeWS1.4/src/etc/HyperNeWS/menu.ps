@@ -1,0 +1,179 @@
+
+% "@(#)menu.ps 3.2 5/28/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	menu.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define the HyperNeWS menus.
+%	There are four main menus used in HyperNeWS:
+%		MenuOne:	browse mode
+%		MenuTwo:	edit mode (NO object selected)
+%		MenuThree:	edit mode (object is selected)
+%		MenuFour:	edit mode (stack is NOT editable)
+%	The menus are define as GoodNeWS menus, they share some
+%	sub menus. The menus are used globally. You may redefine
+%	these menus by putting a file called 'HyperInit.ps' in
+%	the directory '~/Stacks/'. In this file you may overwrite
+%	any of the four menus mentioned above. You may also use the
+%	sub menus mentioned below.
+%
+%	The action of a menu-item must contain a valid GoodNeWS/PostScript
+%	command or a HyperNeWS command. For example you may define the
+%	following menu item to show your own stack:
+%		....
+%		(Show my stack) MenuActive {/MyStack ShowStack}
+%		....
+%	Usually the commands 'OnMenu' and 'OnFocusMenu' are used
+%	to send messages to the appropriate objects.
+%	The 'OnMenu' command send the message to the currently selected
+%	objects or if no object is selected it will be send to
+%	the current card.
+%	A sample definition of your menu in ~/Stacks/HyperInit.ps might be:
+%		/MenuOne [
+%			(#)	MenuActive	GotoSubMenu
+%			(Edit)	MenuActive	EditSubMenu1
+%			MenuLine
+%			(scrabble) MenuActive {(scrabble) forkunix}
+%			(console) MenuActive {/Console ShowStack}
+%			etc ....
+%		] /new GNMenu send def
+%	
+%
+
+/GotoSubMenu [
+	(Home)		(H) MenuKey	{NIL /GoHomeCard OnMenu}
+	(Next)		(N) MenuKey	{NIL /GoNextCard OnMenu}
+	(Previous)	(P) MenuKey	{NIL /GoPreviousCard OnMenu}
+	MenuLine
+	(Find...)	(/) MenuKey	{NIL /FindString OnMenu}
+	MenuLine
+	(Top)		/FunctionF3 MenuKey {NIL /ToFront OnStackMenu}
+	(Bottom)	/FunctionF4 MenuKey {NIL /ToBack OnStackMenu}
+	(Redisplay)	/FunctionL11 MenuKey {NIL /Redisplay OnStackMenu}
+	MenuLine
+	(Zap)		/FunctionL12 MenuKey {NIL /CloseStack OnMenu}
+] /new GNMenu send def
+
+/EditSubMenu1 [
+	(Cut)		(X) MenuKey	{NIL /Cut OnFocusMenu}
+	(Copy)		(C) MenuKey	{NIL /Copy OnFocusMenu}
+	(Paste)		(V) MenuKey	{NIL /Paste OnFocusMenu}
+	(Clear)		MenuActive	{NIL /Clear OnFocusMenu}
+	(Copy As Drawing)MenuActive	{NIL /CopyDraw OnStackMenu}
+	MenuLine
+	(Select All)	(A) MenuKey	{NIL /SelectAll OnFocusMenu}
+	(Up)	/FunctionR8 MenuKey	{NIL /SelectUp OnFocusMenu}
+	(Down)	/FunctionR14 MenuKey	{NIL /SelectDown OnFocusMenu}
+	(Left)	/FunctionR10 MenuKey	{NIL /SelectLeft OnFocusMenu}
+	(Right)	/FunctionR12 MenuKey	{NIL /SelectRight OnFocusMenu}
+	MenuLine
+	(Edit Mode)	(E) MenuKey	{NIL /StartEditMode OnMenu}
+] /new GNMenu send def
+
+/EditSubMenu2 [
+	(Cut)		(X) MenuKey	{NIL /CutObj OnMenu}
+	(Copy)		(C) MenuKey	{NIL /CopyObj OnMenu}
+	(Paste)		(V) MenuKey	{NIL /PasteObj OnMenu}
+	(Clear)		MenuActive	{NIL /ClearObj OnMenu}
+	(Copy as Drawing)MenuActive	{NIL /CopyDraw OnMenu}
+	MenuLine
+	(Browse Mode)	(E) MenuKey	{NIL /StopEditMode OnMenu}
+] /new GNMenu send def
+
+/StackSubMenu [
+	(Save)		(W) MenuKey	{NIL /Save OnMenu}
+	(Save As...)	MenuActive	{NIL /SaveAs OnMenu}
+	MenuLine
+	(Revert...)	MenuActive	{NIL /Revert OnMenu}
+	MenuLine
+	(Stack Info)	(T) MenuKey	{NIL /StackInfo	OnMenu}
+	(Copy Shape)	MenuActive	{NIL /CopyShape OnMenu}
+	(Paste Shape)	MenuActive	{NIL /PasteShape OnMenu}
+] /new GNMenu send def
+
+/CardSubMenu [
+	(Card Info)	(R) MenuKey	{NIL /CardInfo OnMenu}
+	(New Card)	MenuActive	{NIL /NewCard OnMenu}
+	(Copy Card)	MenuActive	{NIL /CopyCard OnMenu}
+	(Delete Card)	MenuActive	{NIL /DeleteCard OnMenu}
+	MenuLine
+	(Background Info)(U) MenuKey	{NIL /BackInfo OnMenu}
+	(New Background) MenuActive	{NIL /NewBack OnMenu}
+] /new GNMenu send def
+
+/ObjectSubMenu [
+	(Info)		(I) MenuKey	{NIL /Info OnMenu}
+	(Script)	(S) MenuKey	{NIL /ScriptInfo OnMenu}
+	MenuLine
+	(To Card)	MenuActive	{NIL /ToCard OnMenu}
+	(To Background)	MenuActive	{NIL /ToBackGround OnMenu}
+	(To Stack)	MenuActive	{NIL /ToStack OnMenu}
+	MenuLine
+	(To Front)	(F) MenuKey	{NIL /ToFront OnMenu}
+	(To Back)	(B) MenuKey	{NIL /ToBack OnMenu}
+	MenuLine
+	(Hide)		MenuActive	{NIL /Hide OnMenu}
+	(Show)		MenuActive	{NIL /Show OnMenu}
+] /new GNMenu send def
+
+/NewSubMenu [
+	/NewObjects FindStack dup null ne {
+		/ObjectDict get {
+			IsCardObject? {
+				dup 1 string Cvs (#) ne {
+					dup 32 string Cvs exch
+					MenuActive exch
+					[[3 -1 roll] /NewObj /OnMenu cvx] cvx
+				} {pop} ifelse
+			} {pop} ifelse
+		} forall
+	} {pop} ifelse
+	MenuLine
+	(Default Button)	MenuActive {[/Button] /NewDefaultObj OnMenu}
+	(Default EditText)	MenuActive {[/EditText] /NewDefaultObj OnMenu}
+	(Default PullDown)	MenuActive {[/PullDown] /NewDefaultObj OnMenu}
+	(Default ColorSelect)	MenuActive {[/ColorSelect] /NewDefaultObj OnMenu}
+	(Default Slider)	MenuActive {[/Slider] /NewDefaultObj OnMenu}
+	(Default Canvas)	MenuActive {[/Canvas] /NewDefaultObj OnMenu}
+] /new GNMenu send def
+
+/MenuOne [
+	(#)	MenuActive	GotoSubMenu
+	(Edit)	MenuActive	EditSubMenu1
+] /new GNMenu send def
+
+/MenuTwo [
+	(#)	MenuActive	GotoSubMenu
+	(Edit)	MenuActive	EditSubMenu2
+	(Stack)	MenuActive	StackSubMenu
+	(Card)	MenuActive	CardSubMenu
+	(New)	MenuActive	NewSubMenu
+] /new GNMenu send def
+
+/MenuThree [
+	(#)	MenuActive	GotoSubMenu
+	(Edit)	MenuActive	EditSubMenu2
+	(Stack)	MenuActive	StackSubMenu
+	(Card)	MenuActive	CardSubMenu
+	(New)	MenuActive	NewSubMenu
+	(Object)MenuActive	ObjectSubMenu
+] /new GNMenu send def
+
+/MenuFour [
+	(#) MenuActive GotoSubMenu
+	(Edit)	MenuActive	[
+		(Copy As Drawing)MenuActive	{NIL /CopyDraw OnStackMenu}
+		MenuLine
+		(Browse Mode)	(E) MenuKey	{NIL /StopEditMode OnMenu}
+	] /new GNMenu send 
+	(Stack) MenuActive	[
+		(Save)		(W) MenuKey	{NIL /Save OnMenu}
+		(Save As...)	MenuActive	{NIL /SaveAs OnMenu}
+		MenuLine
+		(Stack Info)	(T) MenuKey	{NIL /StackInfo	OnMenu}
+		(Copy Shape)	MenuActive	{NIL /CopyShape OnMenu}
+	] /new GNMenu send
+] /new GNMenu send def
+

@@ -1,0 +1,95 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (NoteDialog) BO
+DS (Wed 6 Jun 1990 8:56) (Thu 20 Sep 1990 11:44) 25 550 false true false false
+false 400 300 (newsdev) null 1 10 BD
+MX 0 0 481 188 true BL false WH 1 DR [
+MX 0 0 481 188 true BL true 1 0.68 0.45 0.75 1 [ [ 65 188 ] [ 481 188 ] [ 481 0
+] [ 65 0 ] [ 65 26 ] [ 0 26 ] [ 0 50 ] [ 65 50 ] [ 65 66 ] [ 65 85 ] [ 65 107 ]
+[ 65 143 ] [ 65 168 ] ] PO
+MX 123 134 336 0 true 0.95 0.5 0.55 0 true 1 0.72 0.65 1 1 0 LI
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (TheTitleBack) BO
+81 139 334 39 /Times-Italic 26 0.95 0.72 0.7 0 0.9 0.9 0.9 0.5 true false [ 
+(Note) ] () /Left false 0 0 0 0 0 1 [ [ 0 4 0 ] ] true false false false true
+0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (TheTitleFront) BO
+83 143 325 35 /Times-Italic 26 0.95 0.5 0.55 0 0.9 0.9 0.9 0.5 true false [ 
+(Note) ] () /Left false 0 0 0 0 0 1 [ [ 0 4 0 ] ] true false false false true
+0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/Button (TheButton) BO
+0 27 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Continue) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    NIL /ActionButton MyStack Send
+} def
+$
+/EditText (TheMessage) BO
+142 26 298 90 /Times-Roman 18 BL 0.9 0.9 0.9 0.5 true false [ () ] () /Center
+false 0 0 0 0 0 4 [ [ 0 0 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL
+WH 0 0 0 10 10 #g DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 65 189 moveto 482 189 lineto 482 0 lineto 65 0 lineto 65 26 lineto 0 26
+lineto 0 51 lineto 65 51 lineto 65 67 lineto 65 86 lineto 65 108 lineto 65 144
+lineto 65 169 lineto 65 189 lineto closepath closepath }
+32 SD
+DD
+DO
+/Init { % str | dict --
+    /Message    nullstring def
+    /Title      (Note) def
+    /Button     (Continue) def
+    /Reply      /NoteReply def
+    /Sender     HyperNeWS /Sender get exec def
+    /ScreenX    25 def
+    /ScreenY    550 def
+    /Beep       false def
+
+    dup type /stringtype eq {
+        /Message exch def
+    } {
+        {def} forall
+    } ifelse
+    [[Message]] /SetValue /TheMessage Send
+    [[Title]] /SetValue /TheTitleFront Send
+    [[Title]] /SetValue /TheTitleBack Send
+    Self /TheButton FindObject /Label Button put
+    Beep {SysBeep} if
+    ScreenX ScreenY Move Show
+} def
+
+/ActionButton {
+    NIL Reply Sender Send
+    Hide
+} def
+$
+HNEnd

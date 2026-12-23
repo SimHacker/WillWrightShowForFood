@@ -1,0 +1,62 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (ErrorMessage) BO
+DS (?) (Thu 20 Sep 1990 12:12) 33 602 false true false false true 400 300 
+(arthur) null 5 1 BD
+MX 0 0 488 172 false BL false WH 1 DR [
+MX 0 0 488 172 true BL true 1 0.68 0.45 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 124 true BL true WH 1 0 LI
+MX 60 172 428 0 true BL true WH 1 0 LI
+MX 488 172 0 -172 true BL true WH 1 0 LI
+MX 488 0 -428 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 81.159 124 156.7 36 true 1 0.89 0.76 1 false WH 1 /Times-Italic /Left [ (Error\
+ Message) ] TE
+MX 83 126 156.7 36 true 1 0.5 0.56 1 false WH 1 /Times-Italic /Left [ (Error\
+ Message) ] TE
+MX 147 118 312 0 true 0.95 0.5 0.55 0 true 0.457 0.625 1 1 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] LD
+DO
+$
+[ /Button (Continue) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Continue) 0 14 /Push
+null LD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+/EditText (MessageField) BO
+150 25 310 80 /Times-Roman 18 BL 1 0.68 0.45 0.5 true false [ (oSelect a color\
+ from the pallet to change the fill color!) ] () /Center false 0 0 0 0 0 3 [ [ 0
+42 0 ] [ 42 15 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL 1 0.68
+0.45 1 0 0 0 10 LD
+DO
+$
+] LD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 173 
+lineto 60 173 lineto 489 173 lineto 489 173 lineto 489 0 lineto 489 0 lineto 60
+0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0 24 lineto closepath }
+LD
+DO
+/Init { 
+    [exch] /SetValue /MessageField Send
+    MyStack ShowTempStack 
+} def
+
+/OnOpen {
+    SysBeep
+} def
+$
+HNEnd

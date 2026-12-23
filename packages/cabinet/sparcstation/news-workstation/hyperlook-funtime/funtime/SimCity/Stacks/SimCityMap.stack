@@ -1,0 +1,1668 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityMap.stack: the map window: the overall map, its legend and pallet
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMap.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5e0 HLBEGIN
+    /Stack (SimCityMap) (\(SimCityMap.script\) IncludeScript) BO
+        [ 1 0 0 1 0 0 ] 450 375 null null DG
+        /Objects [
+            %%authoring: the stack editor; the runtime build leaves it out
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+            %%end authoring
+            /SimCityMenuButton (#7) (\(SimCityWMMenu.script\) IncludeScript) BO
+            [ 1 0 0 1 30 345 ] 16 16 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 0 ] null DC
+            /HelpText [ (This is a stack window menu.
+Pressing the right mouse button pop) (s up a menu of stack management commands.
+
+SimCity:
+	Display fas) (cinating and vital information
+	about SimCity, DUX, and Maxis.
+H) (yperLook:
+	Display witty and profound details about
+	HyperLook, ) (the user interface system from
+	The Turing Institute that suppor) (ts SimCity.
+Close:
+	Close this stack to an icon.
+Back:
+	Bury thi) (s stack underneath other windows.
+Refresh:
+	Redisplay the graphi) (cs in this stack.
+Hide:
+	Make this stack go away.
+Quit:
+	Termina) (te SimCity.
+
+Clicking the left button selects the menu's default) (, which is the one with the ring around it.
+You can change the m) (enu default when the menu's
+popped up, by pressing the control k) (ey.) ] MS def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Cursor /ptr def
+            /MenuDefault 2 def
+        DO /Button (#48) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    0 null null 0 Position
+} def) BO
+            [ 1 0 0 1 0 345 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ MX 0 0 28 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 0 0 6 0 6 22 28 22 28 28 0
+                28 ] PO MX 0 28 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI MX 10 8 10 10 false Bl
+                false Wh 1 DR [ 1.25e0 0 0 1.25e0 0 10 8 -8 true 0.37e0 0.37e0 0.37e0 true 0.68e0
+                0.68e0 0.68e0 1 135 315 PI 1.25e0 0 0 1.25e0 0 10 8 -8 true Bl true 0.37e0 0.37e0
+                0.37e0 1 315 135 PI 1.25e0 0 0 1.25e0 7.5e0 8.75e0 -5 -5 true 0.31e0 0.31e0 0.31e0
+                true 0.31e0 0.31e0 0.31e0 1 0 LI 1.25e0 0 0 1.25e0 8.75e0 7.5e0 -5 -5 true 0.75e0
+                0.75e0 0.75e0 true 0.75e0 0.75e0 0.75e0 1 0 LI ] ME MX 26 18 2 0 true 0.37e0 0.37e0
+                0.37e0 false Wh 1 0 LI MX 10 0 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI -1
+                3.67382e-16 -3.67382e-16 -1 10 2 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR
+                MX 7 0 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO MX 6 0 22 22 true Bl false Wh
+                1 [ 22 22 0 22 0 0 ] PO MX 0 0 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ]
+                ME ED def
+            /Alternating? false def
+        DO /Button (#6) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    Width 13 Size
+    28 null 28 0 Position
+} def) BO
+            [ 1 0 0 1 28 362 ] 394 13 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 1360 10 false Bl false Wh 1 DR [ 2.65625e0 0 0 1 0 0 512 10 false
+                Bl false Wh 1 DR [ MX 0 10 512 -6 false Bl true 0.81e0 0.81e0 0.81e0 1 RE MX 512 0
+                -512 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI MX 0 10 512 0 true Bl false Wh 1 0
+                LI MX 0 4 512 0 true Bl false Wh 1 0 LI MX 0 3 512 0 true Wh false Wh 1 0 LI ] ME ]
+                ME ED def
+            /Alternating? false def
+        DO /Button (#38) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    null null -1 0 Position
+} def) BO
+            [ 1 0 0 1 421 345 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 6 false Bl true 0.81e0 0.81e0 0.81e0 1
+                [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
+                0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
+                6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
+                false Bl false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
+                18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
+                -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
+                21 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO -1.83691e-16 -1 1 -1.83691e-16 0
+                22 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO -1.83691e-16 -1 1 -1.83691e-16 0
+                28 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#33) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    0 27 null 28 Position
+} def) BO
+            [ 1 0 0 1 0 27 ] 12 320 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
+                1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
+                -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 21 #g 22 #g 23 #g 24 #g 25 #g ]
+                ME ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#9) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    null 27 -1 28 Position
+} def) BO
+            [ 1 0 0 1 439 27 ] 12 320 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 10.92e0 1361.92e0 false Bl false Wh 1 DR [ MX 0 0 10.92e0
+                1361.92e0 false Bl false Wh 1 DR [ MX 0 1361.92e0 0 -4 false Bl true 0.56e0 0.56e0
+                0.56e0 1 0 LI 3.06152e-16 1 -1 3.06152e-16 10.92e0 0 1361.92e0 10 false Bl false Wh
+                1 DR [ -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0 512 -6 false Bl true 0.56e0
+                0.56e0 0.56e0 1 RE -2.66e0 3.25745e-16 -1.22461e-16 -1 4.3869e-05 10 -512 0 true
+                0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0
+                512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 6 512 0
+                true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 7 512 0 true
+                Wh false Wh 1 0 LI ] ME ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#26) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    0 0 null null Position
+} def) BO
+            [ 1 0 0 1 0 0 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
+                0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
+                -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
+                2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME
+                6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
+                6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
+                -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
+                AR 6.12303e-17 1 -1 6.12303e-17 28 7 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO
+                6.12303e-17 1 -1 6.12303e-17 28 6 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO
+                6.12303e-17 1 -1 6.12303e-17 28 0 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ]
+                ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#47) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    Width 13 Size
+    28 -1 28 null Position
+} def) BO
+            [ 1 0 0 1 28 -1 ] 394 13 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 1361.92e0 10 false Bl false Wh 1 DR [ MX 0 0 1361.92e0 10 false
+                Bl false Wh 1 DR [ 49 #g 50 #g 51 #g 52 #g 53 #g ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#46) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    null 0 -1 null Position
+} def) BO
+            [ 1 0 0 1 421 0 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
+                [ 0 0 6 0 6 22 28 22 28 28 0 28 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 0 6 -6 true
+                Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16 2.44921e-16 1 8 10 10 10 false Bl
+                false Wh 1 DR [ 8 #g 9 #g 10 #g 11 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 2 10 2 0
+                true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 18 28 0 2
+                true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI 1 -4.89843e-16 4.89843e-16 1 18 26 -16 -16
+                true 0.75e0 0.75e0 0.75e0 false Wh 1 0 AR -1 1.22461e-16 -1.22461e-16 -1 21 28 21 21
+                true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO -1 1.22461e-16 -1.22461e-16 -1 22 28 22 22
+                true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28
+                true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ] ME ED def
+            /Alternating? false def
+        DO ] def
+        /CardList [ /Card (SelectScenario) (/Obnoxious? true def
+
+/ObnoxiousProcess null def
+
+/OnOpen {
+  [Obnoxious? {0}{1} ifelse] /SetValue /SoundCover Send
+%  StartNoises
+} def
+
+/OnClose {
+  StopNoises
+} def
+
+/StartNoises { 
+  StopNoises
+  Obnoxious? {
+    /ObnoxiousProcess {
+      MakeObnoxiousNoises
+    } fork def
+  } if
+} def
+
+/StopNoises { 
+  ObnoxiousProcess dup null eq { pop } { killprocess } ifelse
+} def
+
+/LastSound 0 def
+/Sounds [2 9 3 4 8 9 20] def
+/SleepInterval 2 def
+/SleepMin 1 def
+
+/RandomSound {
+  Sounds dup length random mul cvi get
+  dup LastSound eq { pop RandomSound } if
+  /LastSound 1 index def
+} def
+
+/MakeObnoxiousNoises {
+  100 { ClientStatus not { exit } if
+    [RandomSound] /MakeSound /SimCity Send
+    random SleepInterval mul SleepMin add timeval storetimeval sleep
+  } repeat
+} def) BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (BG1) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /HelpText (This is the SimCity scenario selection scene.) def
+            /Objects [ /Button (#158) (/OnMouse {
+  [] /OnMouse MyStack /CurrentCard get Send
+} def) BO
+                [ 1 0 0 1 80 285 ] 296 79 82 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
+                /HelpText (This is SimCity in the Official Font.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 300 71.88e0 false Bl false Wh 1 DR [ MX 0 0 300 71.88e0 false
+                    Bl false Wh 1 DR [ 1.7e0 0 0 1.52e0 139.79e0 5 25 44 true 0 0.42e0 0.46e0 true 0
+                    0 0.75e0 1 [ 25 30 25 40 21 44 5 44 0 39 0 5 5 0 21 0 25 4 25 14 16 14 16 8 8 8
+                    8 36 16 36 16 30 ] PO 1.7e0 0 0 1.52e0 189.15e0 5 7 33 true 0 0.42e0 0.46e0 true
+                    0 0 0.75e0 1 [ 7 33 7 0 0 0 0 33 ] PO 1.7e0 0 0 1.52e0 207.88e0 5 24 33 true 0
+                    0.42e0 0.46e0 true 0 0 0.75e0 1 [ 0 27 8 27 8 0 16 0 16 27 24 27 24 33 0 33 ] PO
+                    1.7e0 0 0 1.52e0 255.55e0 5 22 33 true 0 0.42e0 0.46e0 true 0 0 0.75e0 1 [ 0 33
+                    7 11 7 0 15 0 15 11 22 33 15 33 11 21 7 33 0 33 ] PO 1.7e0 0 0 1.52e0 78.5e0 5
+                    29 33 true 0 0.42e0 0.46e0 true 0 0 0.75e0 1 [ 8 33 14 14 15 14 21 33 29 33 29 0
+                    21 0 21 16 16 0 13 0 8 16 8 0 0 0 0 33 ] PO 1.7e0 0 0 1.52e0 58.07e0 5 7 33 true
+                    0 0.42e0 0.46e0 true 0 0 0.75e0 1 [ 7 33 7 0 0 0 0 33 ] PO 1.7e0 0 0 1.52e0 7 5
+                    25 44 true 0 0.42e0 0.46e0 true 0 0 0.75e0 1 [ 16 30 16 36 8 36 8 26 19 26 25 20
+                    25 7 19 0 4 0 0 4 0 14 9 14 9 8 16 8 16 18 5 18 0 23 0 39 5 44 21 44 25 40 25 30
+                    ] PO MX 0 0 300 0 false Bl true 1 0 0 1 0 LI ] ME ] 208 440 ME ED def
+            DO /Text (#159) (/OnMouse {
+  [] /OnMouse MyStack /CurrentCard get Send
+} def) BO
+                [ 1 0 0 1 81 254 ] 295 35 82 #g null DG
+                /LucidaSans-BoldItalic 22 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false
+                    (HyperLook Edition) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#18) (/OnMouse {
+  [] /OnMouse MyStack /CurrentCard get Send
+} def) BO
+                [ 1 0 0 1 80 255 ] 295 35 82 #g null DG
+                /LucidaSans-BoldItalic 22 0.96e0 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
+                    false (HyperLook Edition) () DC
+                /HelpText [ (HyperLook is the user interface development system that SimCity )
+                    (is implemented in. Press the "Info" button on this window to fin)
+                    (d out about HyperLook.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#178) () BO
+                [ 1 0 0 1 143 197 ] 165 65 82 #g null DG
+                /LucidaSans-Bold 24 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Select a
+Scenario) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 9 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#19) () BO
+                [ 1 0 0 1 142 200 ] 163 63 82 #g null DG
+                /LucidaSans-Bold 24 1 1 1 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Select a
+Scenario) () DC
+                /HelpText (Each of the eight scenarios is actually a game in itself, with an unlimited number of ways to win -- or lose.
+) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 9 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (SoundCover) (/SetValue {
+  /SetValue super send
+  NIL Value 0 eq { /StartNoises 5 } { /StopNoises 23 } ifelse
+  [exch] /MakeSound /SimCity Send
+  ParentSend
+} def
+
+/Action {
+  Value SetValue
+} def) BO
+                [ 1 0 0 1 400 320 ] 25 30 82 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 (PushButton)
+                    DC
+                /HelpText (Clicking on this sound vent shuts off those obnoxious noises!) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 25 25 false Bl false Wh 1 DR [ 1.0057e0 0 0 1.0059e0 0 0
+                    24.8584e0 24.8535e0 false Bl false Wh 1 DR [ MX 0 10 14.8584e0 14.8535e0 false
+                    Bl false Wh 1 DR [ -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 2.8342e0
+                    0.00424194e0 4 -17 false Bl true Bl 1 32 RR -0.707107e0 0.707107e0 -0.707107e0
+                    -0.707107e0 13.4442e0 13.4342e0 -2 2 true 0.87e0 0.87e0 0.87e0 true Wh 1 0 AR
+                    -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 13.4442e0 10.6142e0 0 13 true
+                    0.87e0 0.87e0 0.87e0 true Wh 1 0 LI 0.707107e0 -0.707107e0 0.707107e0 0.707107e0
+                    1.41422e0 1.41422e0 -2 2 true 0.35e0 0.35e0 0.35e0 true Wh 1 0 AR -0.707107e0
+                    0.707107e0 -0.707107e0 -0.707107e0 1.41422e0 4.24423e0 0 -13 true 0.35e0 0.35e0
+                    0.35e0 true Wh 1 0 LI -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 13.4442e0
+                    13.4342e0 2 2 true 0.35e0 0.35e0 0.35e0 true Wh 1 0 AR 0.707107e0 -0.707107e0
+                    0.707107e0 0.707107e0 1.41422e0 1.41422e0 2 2 true 0.87e0 0.87e0 0.87e0 true Wh
+                    1 0 AR ] ME MX 5 5 14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 103 #g 104 #g
+                    105 #g 106 #g 107 #g 108 #g 109 #g ] ME MX 10 0 14.8584e0 14.8535e0 false Bl
+                    false Wh 1 DR [ 103 #g 104 #g 105 #g 106 #g 107 #g 108 #g 109 #g ] ME ] ME
+                    1.0057e0 0 0 1.0059e0 0 0 24.8584e0 24.8535e0 false Bl false Wh 1 DR [ -1
+                    1.22461e-16 -1.22461e-16 -1 14.8584e0 24.8535e0 14.8584e0 14.8535e0 false Bl
+                    false Wh 1 DR [ -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 2.8342e0
+                    0.00424194e0 4 -17 false Bl true 0.5e0 0.5e0 0.5e0 1 32 RR -0.707107e0
+                    0.707107e0 -0.707107e0 -0.707107e0 13.4442e0 13.4342e0 -2 2 true 0.87e0 0.87e0
+                    0.87e0 true Wh 1 0 AR -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 13.4442e0
+                    10.6142e0 0 13 true 0.87e0 0.87e0 0.87e0 true Wh 1 0 LI 0.707107e0 -0.707107e0
+                    0.707107e0 0.707107e0 1.41422e0 1.41422e0 -2 2 true 0.35e0 0.35e0 0.35e0 true Wh
+                    1 0 AR -0.707107e0 0.707107e0 -0.707107e0 -0.707107e0 1.41422e0 4.24423e0 0 -13
+                    true 0.35e0 0.35e0 0.35e0 true Wh 1 0 LI -0.707107e0 0.707107e0 -0.707107e0
+                    -0.707107e0 13.4442e0 13.4342e0 2 2 true 0.35e0 0.35e0 0.35e0 true Wh 1 0 AR
+                    0.707107e0 -0.707107e0 0.707107e0 0.707107e0 1.41422e0 1.41422e0 2 2 true 0.87e0
+                    0.87e0 0.87e0 true Wh 1 0 AR ] ME -1 1.22461e-16 -1.22461e-16 -1 19.8584e0
+                    19.8535e0 14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 114 #g 115 #g 116 #g 117
+                    #g 118 #g 119 #g 120 #g ] ME -1 1.22461e-16 -1.22461e-16 -1 24.8584e0 14.8535e0
+                    14.8584e0 14.8535e0 false Bl false Wh 1 DR [ 114 #g 115 #g 116 #g 117 #g 118 #g
+                    119 #g 120 #g ] ME ] ME ] 279 455 ME ED def
+                /Alternating? true def
+            DO /Button (StartCity) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  NIL /DoStartNewCity /SimCity Send
+} def) BO
+                [ 1 0 0 1 30 220 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText (This button lets you create a new city by generating random terrain.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 67 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 DR [ MX 0 0 58 48 false Bl true 0 0 1 1
+                    RE MX 11 2 36.5117e0 44 true 1 0.9e0 0 false Wh 1 /LucidaSans-Bold /Center [
+                    (New) (City) ] TE ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ -1 1.22461e-16
+                    -1.22461e-16 -1 66 56 66 56 false Bl true 0.35e0 0.35e0 0.35e0 1 [ 62 52 4 52 4
+                    4 0 0 0 56 66 56 ] PO MX 0 0 66 56 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 62 52
+                    4 52 4 4 0 0 0 56 66 56 ] PO MX 0 56 66 -56 true Bl false Wh 1 RE MX 4 52 58 -48
+                    true Bl false Wh 1 RE MX 0 56 4 -4 true Bl false Wh 1 0 LI MX 62 4 4 -4 true Bl
+                    false Wh 1 0 LI MX 4 4 -4 -4 true Bl false Wh 1 0 LI MX 66 56 -4 -4 true Bl
+                    false Wh 1 0 LI ] ME ] ME MX 1 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48
+                    false Bl false Wh 1 DR [ MX 0 0 58 48 false Bl true 0.01e0 0.92e0 1 1 RE MX 12 1
+                    36.5117e0 44 true Bl false Wh 1 /LucidaSans-Bold /Center [ (New) (City) ] TE MX
+                    11 2 36.5117e0 44 true 0.96e0 1 0 false Wh 1 /LucidaSans-Bold /Center [ (New)
+                    (City) ] TE ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ -1 1.22461e-16
+                    -1.22461e-16 -1 66 56 66 56 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 62 52 4 52 4
+                    4 0 0 0 56 66 56 ] PO 1 -2.44922e-16 2.44922e-16 1 0 0 66 56 false Bl true
+                    0.35e0 0.35e0 0.35e0 1 [ 62 52 4 52 4 4 0 0 0 56 66 56 ] PO MX 0 56 66 -56 true
+                    Bl false Wh 1 RE MX 4 52 58 -48 true Bl false Wh 1 RE MX 0 56 4 -4 true Bl false
+                    Wh 1 0 LI MX 62 4 4 -4 true Bl false Wh 1 0 LI MX 4 4 -4 -4 true Bl false Wh 1 0
+                    LI MX 66 56 -4 -4 true Bl false Wh 1 0 LI ] ME ] ME ] 429 448 ME ED def
+                /Alternating? true def
+            DO /Button (LoadCity) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  NIL /DoLoadCity /SimCity Send
+} def) BO
+                [ 1 0 0 1 355 220 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText (This button lets you load a city from disk.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 DR [ MX 0 0 58 48 false Bl true 0 0 1 1
+                    RE MX 8 2 41.8235e0 44 true 1 0.9e0 0 false Wh 1 /LucidaSans-Bold /Center [
+                    (Load) (City) ] TE ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ -1 1.22461e-16
+                    -1.22461e-16 -1 66 56 66 56 false Bl true 0.35e0 0.35e0 0.35e0 1 [ 62 52 4 52 4
+                    4 0 0 0 56 66 56 ] PO MX 0 0 66 56 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 62 52
+                    4 52 4 4 0 0 0 56 66 56 ] PO MX 0 56 66 -56 true Bl false Wh 1 RE MX 4 52 58 -48
+                    true Bl false Wh 1 RE MX 0 56 4 -4 true Bl false Wh 1 0 LI MX 62 4 4 -4 true Bl
+                    false Wh 1 0 LI MX 4 4 -4 -4 true Bl false Wh 1 0 LI MX 66 56 -4 -4 true Bl
+                    false Wh 1 0 LI ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48
+                    false Bl false Wh 1 DR [ MX 0 0 58 48 false Bl true 0.01e0 0.92e0 1 1 RE MX 9 1
+                    41.8235e0 44 true Bl false Wh 1 /LucidaSans-Bold /Center [ (Load) (City) ] TE MX
+                    8 2 41.8235e0 44 true 1 0.9e0 0 false Wh 1 /LucidaSans-Bold /Center [ (Load)
+                    (City) ] TE ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ -1 1.22461e-16
+                    -1.22461e-16 -1 66 56 66 56 false Bl true 0.87e0 0.87e0 0.87e0 1 [ 62 52 4 52 4
+                    4 0 0 0 56 66 56 ] PO 1 -2.44922e-16 2.44922e-16 1 0 0 66 56 false Bl true
+                    0.35e0 0.35e0 0.35e0 1 [ 62 52 4 52 4 4 0 0 0 56 66 56 ] PO MX 0 56 66 -56 true
+                    Bl false Wh 1 RE MX 4 52 58 -48 true Bl false Wh 1 RE MX 0 56 4 -4 true Bl false
+                    Wh 1 0 LI MX 62 4 4 -4 true Bl false Wh 1 0 LI MX 4 4 -4 -4 true Bl false Wh 1 0
+                    LI MX 66 56 -4 -4 true Bl false Wh 1 0 LI ] ME ] ME ] 388 448 ME ED def
+                /Alternating? true def
+            DO /Button (DullsvilleScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 30 145 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Dullsville" scenario.
+
+Dullsville) (, USA 1900 -- Boredom
+
+Things haven't changed much around here i)
+                    (n the last hundred years or so and the residents are beginning t)
+                    (o get bored. They think Dullsville could be the next great city )
+                    (with the right leader. It is your job to attract new growth and )
+                    (development, turning Dullsville into a Metropolis by the 21st ce) (ntury.
+
+Difficulty:		Easy
+Time Limit:	30 years
+Win Condition:	Me) (tropolis) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.1.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.2.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 352 448 ME ED def
+                /Alternating? true def
+            DO /Button (SanFranciscoScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 140 145 ] 70 60 82 #g null DG
+                /LucidaSans 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "San Francisco" scenario.
+
+San Fra) (ncisco, CA 1906 -- 8.0 Earthquake
+
+Damage from the earthquake wa) (s minor compared to that of the ensuing fires, which took days t)
+                    (o control. 1500 people died. Controlling the fires should be you)
+                    (r initial concern here. Afterwards, clearing the remaining rubbl) (e will allow the city to start rebuilding.
+
+Difficulty:		Very di) (fficult
+Time Limit:	5 years
+Win Condition:	Metropolis
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.3.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.4.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 320 448 ME ED def
+                /Alternating? true def
+            DO /Button (HamburgScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 250 145 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Hamburg" scenario.
+
+Hamburg, Germ) (any 1944 -- Fire
+
+Allied fire-bombing of German cities in WWII c)
+                    (aused tremendous damage and loss of life.  People living in the )
+                    (inner cities were at greatest risk. You must control the firesto) (rms during the bombing and then rebuild the city after the war.
+) (
+Difficulty:		Very difficult
+Time Limit:	5 years
+Win Condition:	) (Metropolis
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.5.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.6.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 320 448 ME ED def
+                /Alternating? true def
+            DO /Button (BernScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 355 145 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Bern" scenario.
+
+Bern, Switzerlan) (d 1965 -- Traffic
+
+The roads here are becoming more congested ev)
+                    (ery day, and the residents are upset.  They demand that you do s)
+                    (omething about it. Some have suggested a mass transit system as )
+                    (the answer, but this would require major rezoning in the downtow) (n area.
+
+Difficulty:		Easy
+Time Limit:	10 years
+Win Condition:	L) (ow Average Traffic Density) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.7.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.8.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 272 416 ME ED def
+                /Alternating? true def
+            DO /Button (TokyoScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 30 50 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Tokyo" scenario.
+
+Tokyo, Japan 19) (57 -- Monster Attack
+
+A large reptilian creature has been spotte)
+                    (d heading for Tokyo bay.  It seems to be attracted to the heavy )
+                    (levels of industrial pollution there. Try to control the fires, ) (then rebuild the industrial center.
+
+Difficulty:		Moderately dif) (ficult
+Time Limit:	5 years
+Win Condition:	City Score above 500
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.9.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.10.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 366 446 ME ED def
+                /Alternating? true def
+            DO /Button (RioScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 140 50 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Rio de Janeiro" scenario.
+
+Rio de) ( Janeiro, Brazil 2047 -- Flood
+
+In the mid-21st century, the gre) (enhouse effect raised global temperatures 6 degrees F.  Polar ic)
+                    (ecaps melted and raised sea levels worldwide. Coastal areas were)
+                    ( devastated by flood and erosion. Unfortunately, some of the lar) (gest cities in the world are located on the coast.
+
+Difficulty:	) (	Moderately difficult
+Time Limit:	10 years
+Win Condition:	City S) (core above 500) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.11.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.12.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 286 420 ME ED def
+                /Alternating? true def
+            DO /Button (BostonScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 250 50 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Boston" scenario.
+
+Boston, MA 201) (0 -- Nuclear Meltdown
+
+A major meltdown is about to occur at one)
+                    ( of the new downtown nuclear reactors.  The area in the vicinity)
+                    ( of the reactor will be severly contaminated by radiation, forci) (ng you to restructure the city around it.
+
+Difficulty:		Very dif) (ficult
+Time Limit:	5 years
+Win Condition:	City Score above 500) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.13.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.14.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 250 446 ME ED def
+                /Alternating? true def
+            DO /Button (DetroitScenario) (/OnMouse {
+  1 SetValue
+  SetCanvas Path
+  { {1} {0} ifelse SetValue } TrackMouse
+  0 SetValue
+  { [0] /Action Self Send
+  } if
+} def
+
+/Action {
+  ObjectName \(%\) sprintf \(Scenario\) search {
+    [exch] /StartScenario /SimCity Send
+    pop pop
+  } { pop } ifelse
+} def) BO
+                [ 1 0 0 1 355 50 ] 70 60 82 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0
+                    (Button) DC
+                /HelpText [ (This button lets you play the "Detroit" scenario.
+
+Detroit, MI 1) (927 -- Crime
+
+By 1970, competition from overseas and other econo)
+                    (mic factors pushed the once "automobile capital of the world" in)
+                    (to recession.  Plummeting land values and unemployment then incr)
+                    (eased crime in the inner-city to chronic levels. You have just b)
+                    (een elected after promising to reduce crime and rebuild the indu) (strial base of the city.
+
+Difficulty:		Moderately difficult
+Time) ( Limit:	10 years
+Win Condition:	Low Average Crime Density) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 66 56 false Bl false Wh 1 DR [ MX 0 0 66 56 false Bl false Wh
+                    1 DR [ MX 4 4 58 48 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.15.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 159 #g 160 #g 161 #g 162 #g 163 #g 164 #g
+                    165 #g 166 #g ] ME ] ME MX 0 0 66 56 false Bl false Wh 1 DR [ MX 4 4 58 48 false
+                    Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.16.ras
+                IMG MX 0 0 66 56 false Bl false Wh 1 DR [ 173 #g 174 #g 175 #g 176 #g 177 #g 178 #g
+                    179 #g 180 #g ] ME ] ME ] 275 422 ME ED def
+                /Alternating? true def
+            DO /Text (#15) () BO
+                [ 1 0 0 1 11 114 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Dullsville  1900
+Boredom) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 17 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#3) () BO
+                [ 1 0 0 1 10 115 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Dullsville  1900
+Boredom) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 17 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#16) () BO
+                [ 1 0 0 1 113 115 ] 120 34 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (San Francisco  1906
+Earthquake) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 20 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#4) () BO
+                [ 1 0 0 1 112 116 ] 120 34 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (San Francisco  1906
+Earthquake) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 20 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#17) () BO
+                [ 1 0 0 1 231 114 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Hamburg  1944
+Bombing) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 14 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#5) () BO
+                [ 1 0 0 1 230 115 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Hamburg  1944
+Bombing) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 14 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#20) () BO
+                [ 1 0 0 1 336 114 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Bern  1965
+Traffic) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 11 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#8) () BO
+                [ 1 0 0 1 335 115 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Bern  1965
+Traffic) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 11 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#24) () BO
+                [ 1 0 0 1 11 19 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Tokyo  1957
+Monster Attack) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 12 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#10) () BO
+                [ 1 0 0 1 10 20 ] 105 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Tokyo  1957
+Monster Attack) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 12 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#23) () BO
+                [ 1 0 0 1 116 19 ] 120 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Rio de Janeiro  2047
+Coastal Flooding) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 21 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#11) () BO
+                [ 1 0 0 1 115 20 ] 120 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Rio de Janeiro  2047
+Coastal Flooding) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 21 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#22) () BO
+                [ 1 0 0 1 231 19 ] 110 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Boston  2010
+Nuclear Meltdown) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 13 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#12) () BO
+                [ 1 0 0 1 230 20 ] 110 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Boston  2010
+Nuclear Meltdown) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 13 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#21) () BO
+                [ 1 0 0 1 341 19 ] 95 35 82 #g null DG
+                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Detroit  1972
+Crime) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 14 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#13) () BO
+                [ 1 0 0 1 340 20 ] 95 35 82 #g null DG
+                /LucidaSans-Bold 10 1 1 0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true false (Detroit  1972
+Crime) () DC
+                /HelpText (This label goes with the picture above.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 14 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#14) (/Action {
+  [13] /MakeSound /SimCity Send
+  [/Welcome] /GotoCard /SimCityNotice Send
+} def) BO
+                [ 1 0 0 1 20 292 ] 62 47 82 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This is the DUX logo.
+Quack! Quack!) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 58.38e0 33.74e0 false Bl false Wh 1 DR [ 0.14e0 0 0 0.14e0 0
+                    0 417 241 false Bl false Wh 1 DR [ MX 0 6 89 117 false Bl true 0.84e0 0.61e0
+                    0.14e0 1 [ 64 117 65 106 59 102 49 97 43 94 40 91 38 84 38 70 37 59 34 48 29 41
+                    23 35 16 26 9 18 4 12 0 5 4 0 9 5 19 5 23 11 32 11 38 24 45 29 47 42 50 54 51 65
+                    55 79 64 86 75 90 85 89 89 88 83 99 72 112 ] PO MX 370 157 47 25 false Bl true
+                    0.84e0 0.78e0 0.1e0 1 [ 8 24 12 22 18 21 25 20 33 19 41 17 46 14 47 11 47 7 45 5
+                    40 3 31 2 25 1 18 0 11 0 3 0 0 25 ] PO MX 272 101 110 94 false Bl true 0.76e0
+                    0.46e0 0.42e0 1 [ 101 53 93 51 86 49 79 45 72 42 64 37 56 33 48 28 38 22 33 18
+                    28 15 25 11 20 7 16 3 11 0 12.5e0 16 13 24 11 33 9 39 5 49 0 61 7 59 13 59 20 61
+                    26 63 31 68 36 74 41 80 49 88 57 92 68 94 80 93 88 90 95 85.5e0 101 82 104.5e0
+                    78.5e0 107 76 109 73 110 69 110 65 108 60 104 55 102 54 ] PO MX 280 117 97 59
+                    false Bl true 1 0.75e0 0.5e0 1 [ 56 59 51 56 47 54 44 51 41 47 37 44 32 42 27 38
+                    23 35 19 33 15 30 10 30 6 31 0 31 2 27 3 23 4 18 6 12 8 6 9 3 9 0 18 6 26 12 33
+                    17 40 21 50 27 58 31 64 36 70 37 77 39 86 41 91 45 95 48 97 51 96 54 91 55 87 56
+                    81 55 79 54 77 50 73 48 69 47 66 49 62 50 60 52 58 55 58 58 ] PO MX 5 71 285 170
+                    false Bl true 0.76e0 0.46e0 0.42e0 1 [ 280 32 273 26 265 19 259 16 253 12 246 9
+                    235 4 228 2 215 1 195 0 175 0 154 1 134 3 118 4 106 6 93 14 81 23 72 32 64 42 56
+                    52 47 61 36 73 35 81 31 89 21 98 17 108 8 119 6 130 0 149 17 138 17 146 17 152
+                    17 168 20 170 30 161 35 160 38 165 44 153 50 146 55 141 62 135 76 126 92 124 104
+                    124 119 126 137 127 153 128 163 127 172 123 183 117 195 111 206 113 216 112 229
+                    112 241 109 250 104 257 97 264 93 271 88 274 82 277 75 280 66 282 59 285 49 284
+                    42 ] PO MX 269 109 12 36 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 10 29 11 25 11
+                    21 12 13 12 5 11 0 6 0 4 5 2 14 1 22 0 29 1 34 2 36 5 36 8 35 9 33 ] PO MX 58 78
+                    206 114 false Bl true 0.87e0 0.4e0 0.06e0 1 [ 199 18 191 9 174 3 146 0 110 0 84
+                    1 63 5 47 9 30 26 13 44 1 62 0 72 0 84 11 99 26 108 44 112 59 113 78 114 106 111
+                    124 104 136 96 142 94 152 94 167 98 179 96 190 91 200 82 206 76 206 70 202 64
+                    201 54 200 36 200 26 199 20 ] PO MX 233 91 14 13 false Bl true 0.45e0 0.34e0
+                    0.15e0 1 [ 4 0 10 4 14 8 13 12 9 13 4 8 0 4 0 1 ] PO MX 214 86 15 12 false Bl
+                    true 0.45e0 0.34e0 0.15e0 1 [ 10 12 8 11 5 8 2 6 0 4 1 1 4 0 8 2 12 5 15 7 15 10
+                    12 12 ] PO MX 196 78 17 9 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 15 9 12 8 9 6 6
+                    3 0 0 5 0 10 0 14 0 16 3 17 7 17 9 ] PO MX 220 80 17 9 false Bl true 0.45e0
+                    0.34e0 0.15e0 1 [ 0 0 7 4 10 7 14 9 17 8 16 6 15 3 14 1 ] PO MX 16 105 212 125
+                    false Bl true 0.74e0 0.58e0 0.42e0 1 [ 184 48 190 46 196 44 198 43.5e0 200 43
+                    203 41 206 39 207.5e0 36.5e0 209 34 210.5e0 31.5e0 212 29 212 27.5e0 212 26
+                    211.5e0 24.5e0 211 23 209 21 207 19 205 17.5e0 203 16 200.5e0 13.5e0 198 11 195
+                    8.5e0 192 6 189 4.5e0 186 3 181 3.5e0 176 4 170.5e0 3 165 2 159 1.5e0 153 1 146
+                    1.5e0 139 2 134 2 129 2 124.5e0 1 120 0 112.5e0 0 105 0 103 2.5e0 101 5 99 5 97
+                    5 93 5.5e0 89 6 87 7.5e0 85 9 82 11 79 13 76.5e0 14.5e0 74 16 71.5e0 18.5e0 69
+                    21 65.5e0 24 62 27 59 30.5e0 56 34 53 36.5e0 50 39 46 42 42 45 40 46.5e0 38 48
+                    34.5e0 50.5e0 31 53 26.5e0 55 22 57 19 60 16 63 12 67.5e0 10 72 8 76 5 80 4 84 3
+                    86 2 88 2 90 2 94 0 99 2.5e0 99.5e0 7 98 11 99 13 103 11.5e0 107.5e0 10 112 10
+                    116.5e0 10 121 10 123 12 125 15 124 19 123 22.5e0 121.5e0 26 120 29.5e0 116 33
+                    112 40 105 47 98 56 92 65 86 73 86.5e0 81 87 90.5e0 87.5e0 100 88 113.5e0 88.5e0
+                    127 89 140 87 153 85 162 81 171 77 177 74 183 71 185.5e0 69 188 67 186.5e0
+                    64.5e0 185 62 184.5e0 58 184 54 ] PO MX 28 210 8 14 false Bl true 0.45e0 0.34e0
+                    0.15e0 1 [ 6 13 5 14 2 14 1 13 0 9 1 5 3 2 6 0 8 3 8 7 7 10 ] PO MX 31 161 48 20
+                    false Bl true 0.45e0 0.34e0 0.15e0 1 [ 46 9 42 9 37 11 27 13 20 13 15 15 9 19 4
+                    20 0 19 0 15 4 11 10 7 14 5 18 1 24 1 31 0 38 1 43 1 46 3 48 6 ] PO MX 63 148 24
+                    8 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 23 6 20 7 15 7 9 7 2 8 0 6 5 3 12 1 21
+                    0 24 3 ] PO MX 82 134 26 8 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 18 7 10 8 5 8
+                    0 8 3 2 8 0 15 0 21 1 26 3 24 6 ] PO MX 102 120 19 9 false Bl true 0.45e0 0.34e0
+                    0.15e0 1 [ 14 8 13 8 8 8 3 7 0 5 0 3 2 1 5 0 11 1 15 4 19 6 19 9 ] PO MX 124 112
+                    17 11 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 13 11 10 9 6 8 3 6 0 2 1 0 6 0 11 2
+                    14 4 17 7 16 11 ] PO MX 194 115 14 14 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 6
+                    11 4 9 1 7 0 4 1 1 6 0 10 3 13 6 14 10 14 13 10 14 8 13 ] PO MX 183 133 15 9
+                    false Bl true 0.45e0 0.34e0 0.15e0 1 [ 10 8 7 7 3 6 0 4 2 1 9 0 13 2 15 6 13 9 ]
+                    PO MX 202 135 11 8 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 2 8 7 7 11 4 11 2 10 0
+                    5 0 1 0 0 4 1 7 ] PO MX 130 149 55 13 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 55
+                    6 52 4 47 5 40 5 29 1 19 0 10 0 2 1 0 3 2 7 9 10 17 11 25 13 33 13 41 13 50 13
+                    54 11 ] PO MX 123 164 67 11 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 63 7 56 10 48
+                    10 39 10 27 11 15 10 6 9 0 4 0 0 12 0 21 2 30 2 39 3 48 4 56 3 56 3 62 3 67 4 ]
+                    PO MX 132 179 47 11 false Bl true 0.45e0 0.34e0 0.15e0 1 [ 0 6 2 9 9 10 18 10 25
+                    11 32 11 39 9 44 7 47 5 47 2 39 1 30 0 22 0 13 1 7 2 1 3 ] PO MX 81 179 22 11
+                    false Bl true 0.45e0 0.34e0 0.15e0 1 [ 20 9 15 10 10 11 5 11 1 9 0 7 2 3 7 1 13
+                    0 19 1 22 3 22 8 ] PO MX 87 0 91 89 false Bl true 0.84e0 0.61e0 0.14e0 1 [ 10 89
+                    11 81 9 76 5 70 1 68 0 64 3 61 9 54 17 46 29 32 36 21 43 14 54 9 69 6 77 3 86 0
+                    87 6 91 9 88 13 87 18 84 20 84 25 77 27 67 27 54 27 44 33 36 39 29 49 23 56 19
+                    63 24 69 30 72 33 75 39 78 27 80 16 86 13 87 ] PO 1.4375e0 0 0 1.375e0 339.625e0
+                    168.125e0 12 8 false Bl false Wh 1 DR [ MX 0 8 11 -8 true 0.76e0 0.46e0 0.42e0
+                    true Wh 1 OV MX 4 8 8 -8 false Bl true 0 0.75e0 0.5e0 1 OV ] ME ] ME ] 137.67e0
+                    198.02e0 ME ED def
+            DO /Button (#25) (/Action {
+  [14] /MakeSound /SimCity Send
+  NIL /DoGetKey /SimCity Send
+} def) BO
+                [ 1 0 0 1 375 295 ] 55 25 82 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to get a key to SimCity!) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 52.72e0 21.7026e0 false Bl false Wh 1 DR [ -0.396034e0
+                    4.84985e-17 -4.84985e-17 -0.396034e0 52.72e0 21.7026e0 133.12e0 54.8e0 false Bl
+                    false Wh 1 DR [ 0.520004e0 0 0 0.399994e0 0.519989e0 28.4e0 156 0 true 0.96e0 1
+                    0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0 80.08e0 30 0 -4 true 0.96e0 1 0
+                    false Wh 1 0 LI 0.520004e0 0 0 0.399994e0 77.48e0 30 0 -4 true 0.96e0 1 0 false
+                    Wh 1 0 LI 0.520004e0 0 0 0.399994e0 74.88e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 72.28e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 69.68e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 67.08e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 64.48e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 61.88e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 59.28e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 56.68e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 54.08e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 51.48e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 48.88e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 46.28e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 43.68e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 41.08e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 38.48e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 35.88e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 33.28e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 30.68e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 28.08e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 25.48e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 22.88e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 20.28e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 17.68e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 15.08e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 12.48e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 9.88e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 7.28e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 4.67999e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 2.07999e0 30 0 -4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 4.67999e0 32 148 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 7.79999e0 34.8e0 -15 -16 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 7.79999e0 34.8e0 13 0 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 14.56e0 34.8e0 5 6 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 17.16e0 37.2e0 13 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 23.92e0 37.2e0 3 4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 25.48e0 38.8e0 4 -7 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 27.56e0 36 14 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 34.84e0 36 7 9 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 38.48e0 39.6e0 2 -3 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 39.52e0 38.4e0 17 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 48.36e0 38.4e0 2 3 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 49.4e0 39.6e0 8 -9 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 53.56e0 36 16 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 61.88e0 36 7 10 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 65.52e0 40 3 -5 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 67.08e0 38 10 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 72.28e0 38 2 4 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 73.32e0 39.6e0 14 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 0 28.4e0 0 -8 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 0 25.2e0 18 -18 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 0 28.8e0 18 -18 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 8.84003e0 18 136 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 9.35999e0 21.6e0 140 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 82.16e0 21.6e0 0 -15 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 131.56e0 20.8e0 -20 -24 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 131.56e0 37.6e0 0 -42 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 131.56e0 37.6e0 -20 24 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 82.16e0 15.6e0 33 -19 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 99.32e0 8 4 -8 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 101.4e0 4.79999e0 5 -3 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 104 3.59998e0 12 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 110.24e0 3.59998e0 9 9 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 114.92e0 7.20001e0 2 -3 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 0.399994e0 115.96e0 6 7 0 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 119.6e0 6 3 3 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 0.399994e0 121.16e0 7.20001e0 0 10 true 0.96e0 1 0 false Wh 1 0
+                    LI 0.520004e0 0 0 -0.4e0 82.16e0 42.8e0 33 -19 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 -0.4e0 99.32e0 50.4e0 4 -8 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 -0.4e0 101.4e0 53.6e0 5 -3 true 0.96e0 1 0 false Wh 1 0 LI
+                    0.520004e0 0 0 -0.4e0 104 54.8e0 12 0 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 -0.4e0 110.24e0 54.8e0 9 9 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    -0.4e0 114.92e0 51.2e0 2 -3 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    -0.4e0 115.96e0 52.4e0 7 0 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 -0.4e0
+                    119.6e0 52.4e0 3 3 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 -0.4e0
+                    121.16e0 51.2e0 0 10 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    82.16e0 42.8e0 -3 -8 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    79.56e0 18 0 -10 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    79.56e0 14 36 -21 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    98.28e0 5.59998e0 0 -8 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    98.28e0 2.40002e0 8 -6 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    102.44e0 0 15 0 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    110.24e0 0 9 9 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0 0.399994e0
+                    114.92e0 3.59998e0 2 -3 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 115.96e0 2.40002e0 7 0 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 119.6e0 2.40002e0 5 6 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 122.2e0 9.59998e0 0 -12 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0
+                    0 0.399994e0 133.12e0 19.6e0 -21 -25 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 133.12e0 37.2e0 0 -44 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 131.56e0 37.6e0 3 -1 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0
+                    0 0.399994e0 120.12e0 42.4e0 0 -67 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0
+                    0 0.399994e0 128.96e0 23.2e0 -17 -19 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 128.96e0 35.2e0 0 -30 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 120.12e0 42.4e0 17 -18 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 121.16e0 37.6e0 10 -10 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 126.36e0 33.6e0 0 -29 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0
+                    0 0 0.399994e0 126.36e0 22 -10 -11 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0
+                    0 0.399994e0 121.16e0 37.6e0 0 -50 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0
+                    0 0.399994e0 89.44e0 43.6e0 0 -74 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 92.04e0 45.2e0 0 -80 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 111.8e0 45.2e0 0 -4 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 111.8e0 38 0 -4 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 111.8e0 30.8e0 0 -4 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 111.8e0 23.6e0 0 -4 true 0.96e0 1 0 false Wh 1 0 LI 0.520004e0 0 0
+                    0.399994e0 111.8e0 16 0 -4 true 0.96e0 1 0 false Wh 1 0 LI ] ME ] 321.28e0
+                    461.7e0 ME ED def
+            DO ] def
+        DO /Card (GenerateDialog) (/HelpText
+\(This is the SimCity terrain generator.\)
+def) BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (MapBackground) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ /Button (#37) (\(SimCityBeveledEdge.script\) IncludeScript) BO
+                    [ 1 0 0 1 45 17 ] 370 310 420 #g null DG
+                    /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PushButton) DC
+                    /HelpText (This is an artifical beveled edge.
+Don't be fooled, it's only an illusion.) def
+                    /GlueN true def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW true def
+                    /Round 25 def
+                    /ButtonWidth 14 def
+                    /ButtonType /Push def
+                    /DrawingData null def
+                DO /SimCityMapView (MapView) () BO
+                    [ 1 0 0 1 50 22 ] 360 300 420 #g null DG
+                    /Times-Roman 18 0 0 0 rgbcolor 0.49e0 0.24e0 0 rgbcolor true false null () DC
+                    /HelpText [ (This is the SimCity map view.
+It shows an overall view of the wh) (ole city.
+The yellow rectangle\(s\) represent the location of the ) (close up view\(s\).
+You can press the left or middle button down i)
+                        (nside a yellow rectangle, and drag it around to scroll the corre)
+                        (sponding view. If you use the left button, and release it while )
+                        (moving, the view will keep scrolling and bouncing around. Click ) (on the map to stop the views bouncing. 
+) ] MS def
+                    /GlueN true def
+                    /GlueE false def
+                    /GlueS false def
+                    /GlueW true def
+                DO ] def
+            DO null DG
+            /HelpText (This is the SimCity terrain generator.) def
+            /Objects [ /SimCityPushButton (#1) (/ItemList [[[\(Generate New Terrain\) 0 1]]] def
+
+/Action {
+  [] /GenerateNewCity /SimCity Send
+} def) BO
+                [ 1 0 0 1 50 335 ] 191 20 419 #g null DG
+                /LucidaSans 16 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText (Create a new map.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+            DO /SimCityPushButton (#2) (/ItemList [[[\(    Use This Map    \) 0 1]]] def
+
+/Action { 
+    [/Welcome] /GotoCard /SimCityNotice Send
+    [/CityMap] /GotoCard MyStack Send
+    [/SimCityNotice /CityNameField FindObject /Value exch send]
+    /SetCityName ClientSend
+    [/SimCityNotice /GameLevelSettings FindObject /GetVal exch send]
+    /SetGameLevel ClientSend
+    [3] /SetSpeed ClientSend
+    /SimCityEditor FindStack ShowStack
+} def) BO
+                [ 1 0 0 1 245 335 ] 163 20 419 #g null DG
+                /LucidaSans 16 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText (Start playing the game with this map.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+            DO ] def
+        DO /Card (CityMap) (/HelpText
+\(This is the SimCity map.\)
+def) BO
+            [ 1 0 0 1 0 0 ] 0 0 420 #g null DG
+            /HelpText (This is the SimCity map.) def
+            /Objects [ /Text (MapTitle) (\(SimCityTitle.script\) IncludeScript) BO
+                [ 1 0 0 1 45 330 ] 375 30 425 #g null DG
+                /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false
+                    (City Map: Comprehensive) () DC
+                /HelpText (This is the window title. 
+Clicking on it brings the window to the top.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (MapLegend) (/OnMouse {
+  NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 15 30 ] 25 100 425 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 2
+                    (Button) DC
+                /HelpText (This is the map legend.
+It shows the correspondence between map overlay colors, and map graph values.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 24 104 false Bl false Wh 1 DR [ MX 0 0 24 104 false Bl false
+                    Wh 1 DR [ MX 0 104 24 -104 false Bl true 0.5e0 0.5e0 0.5e0 1 RE MX 3 84.2e0
+                    17.3358e0 14.4e0 true Bl false Wh 1 /Helvetica /Left [ (MAX) ] TE MX 4 84 16 -16
+                    true Bl true 0.86e0 0.03e0 0.03e0 1 RE MX 4 68 16 -16 true Bl true 1 0.39e0
+                    0.02e0 1 RE MX 4 52 16 -16 true Bl true 0.98e0 0.95e0 0.2e0 1 RE MX 4 36 16 -16
+                    true Bl true 0.75e0 0.75e0 0.75e0 1 RE MX 4 5.20001e0 16.8878e0 14.4e0 true Bl
+                    false Wh 1 /Helvetica /Left [ (MI N) ] TE ] ME MX 0 0 24 104 false Bl false Wh 1
+                    DR [ MX 0 104 24 -104 false Bl true 0.5e0 0.5e0 0.5e0 1 RE MX 4 84 16 -16 true
+                    Bl true 0.12e0 0.72e0 0.08e0 1 RE MX 4 68 16 -16 true Bl true 0 0.39e0 0.07e0 1
+                    RE MX 6 86 12 12 false Bl true Bl 1 [ 0 7 0 5 5 5 5 0 7 0 7 5 12 5 12 7 7 7 7 12
+                    5 12 5 7 ] PO MX 6 12 12 -2 false Bl true Bl 1 RE MX 4 52 16 -16 true Bl true 1
+                    0.39e0 0.02e0 1 RE MX 20 54 -16 -4 false Bl true Bl 1 RE MX 4 36 16 -16 true Bl
+                    true 0.98e0 0.95e0 0.2e0 1 RE ] ME MX 0 0 24 104 false Bl false Wh 1 RE ] 340
+                    412 ME ED def
+                /Alternating? true def
+            DO /Button (MapPallet) (\(SimCityMapPallet.script\) IncludeScript) BO
+                [ 1 0 0 1 16 133 ] 24 197 425 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText [ (This is the SimCity map pallet.
+It lets you select the map type ) (to view, by clicking on the corresponding icon.
+
+City Scene:
+	Co) (mprehensive / Residential / 
+	Industrial / Commercial.
+Power:
+	P) (ower Grid.
+Road & Track:
+	Transportation.
+People:
+	Population De) (nsity / Rate of Growth.
+Car:
+	Traffic Density.
+Smoke Stack:
+	Pol) (lution Density.
+Gun & Knife:
+	Crime Rate.
+$ Bag: Land Value
+	Bui) (lding: Fire Radius / Police Radius.
+
+Press and hold the mouse bu) (tton down over the City Scene, People, or Building icons, to sel)
+                    (ect between different views.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 21 195 false Bl false Wh 1 DR [ MX 0 0 21 195 false Bl false
+                    Wh 1 null IM RC
+                %%raster SimCityMap.stack.17.ras
+                IMG MX 0 0 21 195 false Bl false Wh 1 null IM RC
+                %%raster SimCityMap.stack.18.ras
+                IMG ] 280 384 ME ED def
+                /Alternating? true def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Sat 4 Jan 1992 13:03) def
+        /TrashDelay -1 def
+        /StackShape BD MX 0 0 449 373 false Bl false Wh 1 DR [ MX 0 0 449 373 true Bl true 0.5e0
+            0.5e0 0.5e0 1 RE ] ME ED def
+        /StackPath { 0 0 moveto 0 374 lineto 450 374 lineto 450 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 35 def
+        /ScreenY 3 def
+        /MinWidth 450 def
+        /MinHeight 375 def
+    DO HLEND

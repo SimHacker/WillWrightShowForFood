@@ -1,0 +1,128 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/Confirm.stack: a yes or no dialog
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/Confirm.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (Confirm) (/TARGET null def
+/ConfirmNo null def
+/ConfirmYes null def
+
+/InitResponse {	% Text|String yesResponse noResponse --
+	/TARGET Sender def
+	/ConfirmNo exch def
+	/ConfirmYes exch def
+	[exch] /SetValue /Message Send
+	Self /Quick ShowModalStack
+} def
+
+/Init {	% Text|String --
+	/ConfirmYes /ConfirmNo InitResponse
+} def
+
+/Respond {	% target thing|null --
+	dup null eq {pop} {
+		dup type /nametype eq {
+			NIL exch 3 -1 roll Send
+		} {
+			[exch] /DoIt 3 -1 roll Send
+		} ifelse
+	} ifelse
+} def
+
+/Yes {	% --
+	TARGET Self HideStack pause
+	/ConfirmYes load Respond
+} def
+
+/No {	% --
+	TARGET Self HideStack pause 
+	/ConfirmNo load Respond
+} def
+
+/OnClose {	% --
+	/TARGET null def
+} def) BO
+        [ 1 0 0 1 0 0 ] 353 134 null null DG
+        /HelpText
+            (This stack is used to ask you questions. Read the question carefully and press the 'Yes' or 'No' button.)
+            def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (HomeCard) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Text (Message) () BO
+                [ 1 0 0 1 15 35 ] 325 60 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                    (Throw away changes to the help text of Button\(IconifyButton\)) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 39 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.81 0.81 0.81 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#1) (/Action {	% --
+	NIL /No ParentSend
+} def) BO
+                [ 1 0 0 1 181 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#2) (/Action {	% --
+	NIL /Yes ParentSend
+} def) BO
+                [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Thu 3 Aug 1989 11:40) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 352 132 false Bl false Wh 1 DR [ MX 0 0 352 132 true Bl true 1 0.75
+            0.5 1 RE MX 10 102 60.0114 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
+            (Confirm) ] TE MX 8 100 336 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 104 60.0114
+            26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Confirm) ] TE ] 72 476 ME ED def
+        /StackPath { 0 0 moveto 0 133 lineto 353 133 lineto 353 0 lineto closepath } def
+        /SaveBehind true def
+        /Retained false def
+        /Drag false def
+        /Resizable? false def
+        /ScreenX 21 def
+        /ScreenY 735 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

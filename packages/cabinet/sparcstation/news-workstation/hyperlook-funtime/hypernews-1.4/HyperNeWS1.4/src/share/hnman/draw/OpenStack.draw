@@ -1,0 +1,55 @@
+BeginDrawing
+MX 0 0 408.0 172.0 false BL false WH 1 DR [
+MX 0.00000 0.00000 408 172 false BL false WH 1 DR [
+MX 0 0 408 172 true BL true 1 0.68 0.45 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 124 true BL true WH 1 0 LI
+MX 60 172 348 0 true BL true WH 1 0 LI
+MX 408 172 0 -172 true BL true WH 1 0 LI
+MX 408 0 -348 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 147 118 228 0 true 0.95 0.5 0.55 1 true 1 0.72 0.65 1 1 0 LI
+MX 81.159 124 119.13 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ (Open\
+ Stack) ] TE
+MX 83 126 119.13 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ (Open\
+ Stack) ] TE
+] ME
+MX 150.000 69.0000 1 31 false BL false WH 1 (newsdev) (HyperNeWS drawing) (--)
+[0 0 1 31] [0 0 1 31] EPSS
+{ }
+EPS
+MX 1.00000 24.0000 131 26 false BL false WH 1 (newsdev) (HyperNeWS drawing) 
+(--) [0 0 131 26] [0 0 131 26] EPSS
+{ gsave gsave gsave 1 0.72 0.65 setrgbcolor matrix currentmatrix 0 1 translate
+0 0 moveto 129 0 129 24 0 arcto pop pop pop pop 129 24 0 24 0 arcto pop pop pop
+pop 0 24 0 0 0 arcto pop pop pop pop 0 0 129 0 0 arcto pop pop pop pop
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke grestore
+clip newpath (Helvetica) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ] makefont
+setfont 65.0 7.4998 moveto -28.0077 0.0 rmoveto (Cancel) show grestore grestore
+grestore }
+EPS
+MX 150.000 69.0000 226 31 false BL false WH 1 (newsdev) (HyperNeWS drawing) 
+(--) [0 0 226 31] [0 0 226 31] EPSS
+{ gsave gsave (Times-Roman) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ] makefont
+setfont newpath 0 0 moveto 0 30 rlineto 225 0 rlineto 0 -30 rlineto closepath
+clip newpath 0.896 0.896 0.896 setrgbcolor 0 0 moveto 0 30 rlineto 225 0
+rlineto 0 -30 rlineto closepath fill 0 0 0 setrgbcolor 0 1 moveto 0 29 rlineto
+224 0 rlineto 0 -29 rlineto closepath stroke 4 6 moveto 0 20 rlineto 221 0
+rlineto 0 -20 rlineto closepath clip newpath gsave newpath 0.896 0.896 0.896
+setrgbcolor 1 6 moveto 0 20 rlineto 222 0 rlineto 0 -20 rlineto closepath fill
+grestore 0 0 0 setrgbcolor 4 9.9998 moveto 0 0 rmoveto () show grestore
+grestore }
+EPS
+MX 70.0000 74.0000 76 26 false BL false WH 1 (newsdev) (HyperNeWS drawing) (--)
+[0 0 76 26] [0 0 76 26] EPSS
+{ gsave gsave (Times-Roman) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ] makefont
+setfont newpath 0 0 moveto 0 25 rlineto 75 0 rlineto 0 -25 rlineto closepath
+clip newpath 0 0 0 setrgbcolor 4 1 moveto 0 20 rlineto 71 0 rlineto 0 -20
+rlineto closepath clip newpath 0 0 0 setrgbcolor 4 4.9998 moveto 19.0128 0
+rmoveto gsave (Name:) show grestore grestore grestore }
+EPS
+] ME
+EndDrawing

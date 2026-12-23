@@ -1,0 +1,63 @@
+
+% "@(#)hnstartup.ps 3.2 5/18/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	startup.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Load all the HyperNeWS source files.
+%	Also load the user's ~/Stack/HyperInit.ps if it exists.
+
+% Load HyperNeWS files
+(paintroot.ps)  	HNLoadFile
+(globals.ps) 		HNLoadFile
+(fixes.ps)      	HNLoadFile
+(extensions.ps) 	HNLoadFile
+% Show busy cursor now that we know how
+/hourg framebuffer SetCursor
+(file.ps)       	HNLoadFile
+(image.ps)      	HNLoadFile
+(copy.ps)       	HNLoadFile
+(gncanvas.ps)   	HNLoadFile
+(gnmenu.ps)     	HNLoadFile
+(eps.ps)        	HNLoadFile
+(drawdef.ps)    	HNLoadFile
+(drawfile.ps)   	HNLoadFile
+
+(util.ps) 		HNLoadFile
+(script.ps) 		HNLoadFile
+(bounding.ps) 		HNLoadFile
+(draw.ps) 		HNLoadFile
+
+(class.ps) 		HNLoadFile
+(client.ps) 		HNLoadFile
+
+(graphobj.ps) 		HNLoadFile
+(cardobj.ps) 		HNLoadFile
+
+(button.ps) 		HNLoadFile
+(edittext.ps) 		HNLoadFile
+(pulldown.ps) 		HNLoadFile
+(colorselect.ps) 	HNLoadFile
+(slider.ps) 		HNLoadFile
+(canvas.ps) 		HNLoadFile
+(background.ps) 	HNLoadFile
+(card.ps) 		HNLoadFile
+(stack.ps) 		HNLoadFile
+
+(save.ps) 		HNLoadFile
+(load.ps) 		HNLoadFile
+(stackio.ps) 		HNLoadFile
+(error.ps) 		HNLoadFile
+
+/ProtectedDicts [
+	systemdict HyperNeWS HNSaveDict HNLdDict
+] def
+
+% After this, stacks may be loaded....
+
+(menu.ps) 		HNLoadFile
+
+(~/Stacks/HyperInit.ps) ExtendFileName
+dup FileExists {Run} {pop} ifelse

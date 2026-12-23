@@ -1,0 +1,191 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/client.ps: C clients: connecting, TellClient, disconnecting, errors; the PostScript side of the C interface hlps.cps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/client.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop (A dictionary of HyperLook clients.
+The keys are files, whose values are
+arrays containing a program name, a
+process id, and a tag.) /ClientDict growabledict doc def
+/STR 128 string def
+/PrintDict dictbegin
+    /ClientIOMon createmonitor def
+    /ObjectTypeNr dictbegin
+        /Stack 1 def
+        /BackGround 2 def
+        /Card 3 def
+        /Button 4 def
+        /EditText 5 def
+        /Slider 6 def
+        /PullDown 7 def
+        /ColorSelect 8 def
+        /Canvas 9 def
+        /Dynamic 10 def
+    dictend
+    def
+    /nulltype { pop 0 exch typedprint } def
+    /anytype { dup type dup where { exch get } { pop //nulltype } ifelse exec } def
+    /realtype { 6 2 index typedprint exch typedprint } def
+    /nametype { 3 2 index typedprint //STR cvs exch typedprint } def
+    /booleantype { { 1 } { 2 } ifelse exch typedprint } def
+    /stringtype { 4 2 index typedprint dup length 2 index typedprint exch typedprint } def
+    /integertype { 5 2 index typedprint exch typedprint } def
+    /arraytype {
+        dup xcheck { nulltype } {
+            9 2 index typedprint dup length 2 index typedprint {
+                2 copy dup type cvx exec
+                pop
+            } forall
+            pop
+        } ifelse
+    } def
+    /packedarraytype //arraytype def
+    /dicttype {
+        dup IsObject? {
+            dup /ObjectType get /Stack eq {
+                7 2 index typedprint /ObjectName get //STR cvs exch typedprint
+            } {
+                8 2 index typedprint dup /MyStack get /ObjectName get //STR cvs 2 index typedprint //ObjectTypeNr 1 index /ObjectType get 2 copy known {
+                    get 2 index typedprint
+                } {
+                    pop /Dynamic get 2 index typedprint dup /ObjectType get //STR cvs 2 index
+                        typedprint
+                } ifelse
+                /ObjectName get //STR cvs exch typedprint
+            } ifelse
+        } { nulltype } ifelse
+    } def
+    currentdict /ObjectTypeNr undef
+dictend
+def
+/TellClient {
+    1 index status {
+        //PrintDict begin
+            ClientIOMon {
+                ClientDict 2 index get 2 get 2 index tagprint exec
+                { flushfile } stopped { pop } if
+            } monitor end
+    } { pop pop } ifelse
+} def
+(A dictionary of HyperLook client utilities.) /ClientUtil dictbegin
+    /ConnectClient {
+        3 -1 roll BaseName exch pop 3 1 roll 3 array astore //ClientDict exch currentfile exch put
+        CleanupClients
+    } def
+    /DisconnectClient {
+        //StackDict {
+            exch pop /ObjectParent 2 copy get currentfile eq {
+                NIL /Disconnected 3 index Send
+                null put
+            } { pop pop } ifelse
+        } forall
+        //ClientDict currentfile undef
+        CleanupClients
+    } def
+    /PrintClient {
+        currentfile dup { 12 1 index typedprint } TellClient {
+            2 copy exch dup type cvx exec
+        } TellClient pop
+    } def
+    /clienterror {
+        2 array astore currentfile {
+            10 1 index typedprint (cpserror) 1 index typedprint dup 2 index arraytype dup null
+                nulltype
+        } TellClient pop
+    } def
+dictend
+doc def
+(-- client|null
+Returns the client of the current object,
+a file or null.)
+/MyClient {
+    MyStack dup null ne { /ObjectParent get dup null ne { dup status not { pop null } if } if } if
+} doc def
+(-- boolean
+Check if a client is still alive.)
+/ClientStatus { MyClient null ne } doc def
+(stack --
+Disconnect a stack from its client.)
+/DisconnectStack {
+    FindStack dup null eq { pop } {
+        dup /ObjectParent get type /filetype eq {
+            dup /ObjectParent get status { NIL /Disconnected 2 index Send } if
+        } if
+        /ObjectParent null put
+    } ifelse
+} doc def
+/JustKillClient { dup { 11 1 index typedprint } TellClient //ClientDict exch undef } def
+(client --
+Kills the given HyperLook client, 
+which is a file object.)
+/KillClient { dup null eq { pop } { JustKillClient ClientDictChanged } ifelse } doc def
+(--
+Called by ExitHyperLook to kill all clients.)
+/KillClients { [ //ClientDict { pop } forall ] { JustKillClient } forall ClientDictChanged } doc def
+(--
+Clear dead clients from the client dict.)
+/CleanupClients {
+    [ //ClientDict { pop } forall
+    ] { dup status { pop } { JustKillClient } ifelse } forall
+    ClientDictChanged
+} doc def
+(any --
+Send any PostScript object to the 
+client of the current object.)
+/printclient { MyClient { 2 copy exch dup type cvx exec } TellClient pop } doc def
+/clientmessage {
+    dup IsClient? {
+        {
+            10 1 index typedprint SendMeth //STR cvs 1 index typedprint dup SendArgs arraytype dup Target dup IsObject? not {
+                pop Sender
+            } if
+            dicttype
+        } TellClient
+    } { pop } ifelse
+} def
+/StartClientMonitor createmonitor def
+(programname -- flag
+Try to start a HyperLook client program, 
+which will connect to this stack.
+Waits a while for the client to start up.
+Returns true if it succeeds, or false
+if the client won't run or never shows up.)
+/StartClient {
+    //StartClientMonitor {
+        ClientStatus { pop true } {
+            /hourg MyCanvas SetCursor dup { runprogram } stopped {
+                pop [ (Cannot execute:) 3 -1 roll ] ShowError false
+            } {
+                currenttime {
+                    pause pause ClientStatus { pop true exit } if
+                    currenttime 1 index V2? { sub 1 ge } {
+                        timeval subtimeval aload pop pop 60 ge
+                    } ifelse
+                    { pop false exit } if
+                } loop
+                { pop true } { [ (Cannot start: ) 3 -1 roll ] ShowError false } ifelse
+            } ifelse
+            /hand2 MyCanvas SetCursor
+        } ifelse
+    } monitor
+} doc def
+currentdict /StartClientMonitor undef
+currentdict /PrintDict undef
+currentdict /STR undef

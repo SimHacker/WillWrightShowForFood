@@ -1,0 +1,133 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% "@(#)perfmon.script 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+% This file contains code specific to the canvas object of the
+% performance monitor.  It is loaded by perfmon.stack.
+
+/UW	85 def
+/UF	/Times-Roman findfont 10 scalefont def
+/UH	12 def
+/UC	5 def
+/UV	0 def
+/Dist	1 def
+
+/Res	50 def
+
+/Load	-1 def
+/Nice	-1 def
+/User	-1 def
+/Sys	-1 def
+
+/Users	[] def
+
+/AddStats { % load sys user nice --
+	Load -1 eq {
+		4 copy /Nice exch store /User exch store
+		/Sys exch store /Load exch store
+	} if
+		gsave
+	SetCanvas
+	UF setfont
+	% don't bother with stats
+	%FillColor SetColor
+	% print Kb used
+	%Width UW sub UC add
+	%Height UH sub 2 copy
+	%exch 5 sub exch 3 sub 1000 1000 rectpath fill
+	%0 setgray
+	%moveto vmstatus floor 10 string Cvs show (+) show
+	%floor 10 string Cvs show (+) show 
+	%floor 10 string Cvs show
+
+	FillColor SetColor
+	2 Height 100 div scale
+	Width UW sub 2 Idiv /Res exch store
+
+	% move everything left
+	0 0 Res 1 add 100 rectpath Dist neg 0 copyarea
+	Res 1 sub 0 20 6 rectpath fill
+
+	% draw sys usage
+	newpath
+	Res 1 sub 0 moveto Dist neg 0 rlineto
+	0 Nice Sys add User add rlineto 
+	2 index Sys sub Dist exch rlineto closepath
+	[.5 .69 16 .8] SetColor fill
+
+	% draw user usage
+	Res 1 sub 0 moveto Dist neg 0 rlineto
+	0 Nice User add rlineto 
+	1 index User sub Dist exch rlineto closepath
+	[1 .6 .6 .5] SetColor fill
+
+	% draw nice usage
+	Res 1 sub 0 moveto Dist neg 0 rlineto
+	0 Nice rlineto 
+	dup Nice sub Dist exch rlineto closepath
+	[0 1 0 .5] SetColor fill
+
+	% draw load average line
+	0 setgray
+	Res 2 sub Load moveto
+	Res 1 sub 4 index lineto
+	stroke
+	grestore
+	/Nice exch store
+	/User exch store
+	/Sys exch store
+	/Load exch store
+} def
+
+/ClearUsers { % --
+	/Users [] store
+	gsave
+		SetCanvas
+		FillColor SetColor
+		Width UW sub 0 1000 
+		Height UH sub rectpath fill
+		/UV Height UH 2 mul sub store
+	grestore
+} def
+
+/AddUser { % name host --
+	dup () ne {
+		( \050) exch append (\051) append append
+	} {pop} ifelse
+	Users 100 3 -1 roll arrayinsert /Users exch store
+} def
+
+/ShowUsers { % --
+	gsave
+		SetCanvas
+		0 setgray
+		UF setfont
+		2 dict begin
+			/x Width UW sub UC add def
+			/y Height UH sub def
+			%/y UV def
+			x y moveto
+			Users {show /y y UH sub store x y moveto} forall
+		end
+	grestore
+} def
+
+% Draw the users and load statistics
+/Draw { % --
+	NeedsDraw? {
+		gsave
+		SetCanvas FillColor SetColor 0 0 Width Height rectpath fill
+		grestore
+		Load -1 ne {
+			ShowUsers
+			Load Sys User Nice AddStats
+		} if
+	} if
+} def
+
+/OnMiddle {
+	NIL /StackOnMiddle MyStack Send
+} def
+
+% Provide our own update routine
+/OnUpdate {
+	Draw
+} def

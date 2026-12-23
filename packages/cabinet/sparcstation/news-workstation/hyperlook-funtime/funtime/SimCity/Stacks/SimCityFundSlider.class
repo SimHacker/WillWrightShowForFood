@@ -1,0 +1,97 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityFundSlider.class: the budget's fund slider
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityFundSlider.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SimCityPanel FindBaseClass [ ] classbegin
+    /Max 20 pers inst def
+    /Value 0 def
+    /InitPanel {
+        /NumField MyPanel /new ClassNumericField send
+        def
+        0 0 /setrange NumField send
+        1 /setdelta NumField send
+        0 /setvalue NumField send
+        /ScrollDelay [ 0 10000 ] /promote NumField send
+        /Helvetica-Bold findfont 14 scalefont /settextfont NumField send
+        2 /setminimumvisible NumField send
+        self /settarget NumField send
+        /NumFieldNotify /setnotifier NumField send
+        /NumField NumField [ /SouthWest { /SouthWest PARENT POSITION } ] /addclient MyPanel send
+        /Slider MyPanel /new ClassHSlider send
+        def
+        self /settarget Slider send
+        0 100 /setrange Slider send
+        0 /setvalue Slider send
+        10 /setdelta Slider send
+        true /setendboxes Slider send
+        0 /settickmarks Slider send
+        /SliderDelay [ 0 300000 ] /promote NumField send
+        /SliderNotify /setnotifier Slider send
+        /SliderPreview /setpreviewer Slider send
+        /Slider Slider [ /SouthWest { /SouthEast /NumField POSITION 4 2 xyadd } ] /addclient MyPanel send
+    } def
+    /NumFieldNotify { pop /Value exch def SetSlider Value DoAction } def
+    /SliderNotify {
+        pop { 100 div /range self send exch pop mul round cvi dup /setvalue self send } NumField send
+        DoAction
+    } def
+    /SliderPreview {
+        pop { 100 div /range self send exch pop mul round cvi dup /setvalue self send } NumField send
+        DoPreview
+    } def
+    /DoAction {
+        gsave
+        MyCanvas setcanvas
+        initgraphics /Value 1 index def
+        [ exch ] /Action Self Send
+        grestore
+    } def
+    /DoPreview {
+        gsave
+        MyCanvas setcanvas
+        initgraphics /Value 1 index def
+        [ exch ] /Preview Self Send
+        grestore
+    } def
+    /GetValue { ?Validate /value NumField send } def
+    /SetValue {
+        ?Validate cvr dup dup cvi eq { cvi } if
+        /Value exch def
+        Value /setvalue NumField send
+        SetSlider
+    } def
+    /SetMax {
+        ?Validate Value Max ge { dup } { Value } ifelse
+        exch /Max exch def
+        0 Max /setrange NumField send
+        dup SetValue NumField NumFieldNotify
+    } def
+    /SetSlider {
+        Max 0 eq { 0 } { Value Max div 100 mul round cvi } ifelse
+        /setvalue Slider send
+    } def
+    /EnforceSize { pop pop /minsize MyPanel send } def
+    /Validate {
+        MyPanel pop gsave
+        {
+            Parent setcanvas
+            /invalidate self send
+            /location self send
+            /preferredsize self send
+            /reshape self send
+        } Slider send
+        {
+            /invalidate self send
+            /location self send
+            /preferredsize self send
+            /reshape self send
+        } NumField send
+        grestore
+        /Validate super send
+        Value SetValue Max SetMax
+    } def
+    /Action { pop } def
+    /Preview { pop } def
+classend

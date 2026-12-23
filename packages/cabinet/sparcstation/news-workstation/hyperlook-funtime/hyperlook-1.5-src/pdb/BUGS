@@ -1,0 +1,89 @@
+
+*************
+Make this work:
+
+void foo()
+{
+  int            p[16];
+}
+*************
+Pointers to functions.
+*************
+In the following procedure, "res" shows up as possibly uninitialized.
+If you change 'any ares' to any res' you get multiple-definition
+errors for res; it looks like forall isn't doing binding contours right.
+
+typedef any *glob;
+typedef dicttype multiglob;
+
+glob scalemultiglob(multiglob a, int resolution)
+{
+  float factor;
+ 
+  if (known(a, resolution)) return (glob) get(a, resolution); 
+  forall (factor; ; [2, 3, 4, 1.0/2.0, 1.0/3.0, 1.0/4.0, 2.0/3.0, 3.0/2.0]) {
+    int res;
+    res = cvi(factor * resolution);
+    if (known(a, res)) return rescaleglob((glob)get(a, res), 1.0/factor);
+  }
+  /* Try scaling biggest one */
+  {
+    any ares;
+    int max_res = 0;
+    forall(ares; ; a) max_res = max(max_res, (int) res);
+    if (max_res != 0) return rescaleglob((glob)get(a, max_res), res/resolution);
+  }
+  return null;
+}
+
+*************
+typedef struct bit_vec_strc
+{
+    int len;    /* The length of the vector in bits */
+    char  *bv;  /* The packed bit vector itself     */
+}
+bit_vec;
+ 
+typedef struct code_struct {
+  int vector_count;
+  int width;
+  float low;
+  float high;
+  float step;
+  bit_vec *vector;
+} code_t;
+ 
+ 
+somethin like
+ 
+        code -> vector = (struct bit_vec_strc *) (array(2));
+ 
+gives atree.pdb:793: implicit cast of any * to struct bit_vec_strc *
+
+*************
+Here's another minor annoyance; the time spent chasing it down is the real
+killer.  Once you know typedef is broken it's 'easy' to get around with
+#define.
+ 
+I get the following puzzling errors trying to compile the file:
+% pdb -share recur.pdb -o recur.ps
+recur.pdb: in function copy_list
+recur.pdb:21: implicit argument cast of struct cons * to struct cons *
+(explicit cast needed)
+recur.pdb:21: implicit cast of struct cons * to struct cons * (explicit cast
+needed)
+recur.pdb: in function cons
+recur.pdb:30: implicit cast of struct cons * to struct cons * (explicit cast
+needed)
+recur.pdb:31: implicit cast of struct cons * to struct cons * (explicit cast
+needed)
+*************
+iterator fooforall(int i, any *elt, any **foo, any procedure) =
+"fooforallcount";
+iterator fooforall(any *elt, any **foo, any procedure) = "fooforall";
+ 
+declaring it iterator makes it accept the C syntax
+   fooforall(i; elt; foo) { proc; }
+
+*************
+

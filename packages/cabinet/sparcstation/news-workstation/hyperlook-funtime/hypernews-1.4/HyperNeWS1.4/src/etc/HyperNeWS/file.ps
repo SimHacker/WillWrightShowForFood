@@ -1,0 +1,651 @@
+
+% "@(#)file.ps 3.3 6/1/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	file.ps			(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	File I/O routines.
+
+/OpenWidth	450 def
+/OpenHeight	105 def
+
+/OpenFont	/Helvetica-Bold findfont 14 scalefont def
+/OpenFileFont	/Courier findfont 16 scalefont def
+
+/OpenBorderColor	[1 0.5 0.5 0] def
+/OpenFillColor		[1 1 1 1] def
+/OpenColor		[0 0 0 0] def
+
+/OpenCanvas	null def
+/OpenMess	() def
+/OpenMode	(r) def
+/OpenExtList	[] def
+/OpenFileName	(HOME) getenv def
+/OpenErrorStr	() def
+/OpenError	false def
+/OpenResult	false def
+/OpenConfirmWrite false def
+
+/OpenFileDict	50 dict dup begin 
+			/LastDir (HOME) getenv (/) append def 
+		end def
+/OpenExtIndex	-1 def
+
+/OpenUpdateFile {
+	gsave
+		OpenFileFont setfont
+		11 OpenHeight 60 sub OpenWidth 21 sub 23 rectpath Clip
+		OpenFillColor SetColor
+		clippath fill
+		OpenColor SetColor
+		14 OpenHeight 54 sub moveto
+		OpenFileName show
+		1 -3 rmoveto 0 18 rlineto stroke
+	grestore
+} def
+
+/OpenOkButtonPath {
+	8 OpenWidth 160 sub 10 70 25 rrectpath
+} def
+
+/OpenCancelButtonPath {
+	8 OpenWidth 80 sub 10 70 25 rrectpath
+} def
+
+/OpenUpdateMess {
+	gsave
+		OpenFillColor SetColor
+		10 OpenHeight 34 sub OpenWidth 15 sub 29 rectpath fill
+		OpenColor SetColor
+		OpenFont setfont
+		10 OpenHeight 28 sub moveto
+		OpenError {OpenErrorStr} {OpenMess} ifelse
+		show
+	grestore
+} def
+
+/OpenUpdate {
+	OpenFillColor SetColor clippath fill
+	OpenBorderColor SetColor
+	5 0 0 OpenWidth OpenHeight rectframe eofill
+	OpenColor SetColor
+	10 OpenHeight 60 sub OpenWidth 20 sub 24 rectpath stroke
+	OpenFont setfont
+	OpenUpdateMess
+	OpenUpdateFile
+
+	OpenCancelButtonPath stroke
+	OpenWidth 45 sub 16 moveto (Cancel) cshow
+	OpenOkButtonPath stroke
+	8 OpenWidth 158 sub 10 66 25 rrectpath stroke
+	OpenWidth 125 sub 16 moveto (Ok) cshow
+	
+} def
+
+/OpenClick {
+	OpenCanvas setcanvas
+	LastEvent /XLocation get
+	LastEvent /YLocation get
+	OpenOkButtonPath 2 copy pointinpath {
+		OpenCanvas createoverlay setcanvas OpenOkButtonPath
+		{
+			erasepage
+			pointinpath {
+				gsave fill grestore
+			} if
+		} GetAnimated waitprocess 
+		erasepage
+		aload pop pointinpath {
+			OpenCanvas setcanvas
+			OpenConfirmWrite {
+				/OpenResult true store
+				OpenCanvas DestroyCanvas
+			} {
+				OpenCheckAccess {
+					/OpenResult true store
+					OpenCanvas DestroyCanvas
+				} if
+			} ifelse
+		} if
+	} {
+	OpenCancelButtonPath 2 copy pointinpath {
+		OpenCanvas createoverlay setcanvas OpenCancelButtonPath
+		{
+			erasepage
+			pointinpath {
+				gsave fill grestore
+			} if
+		} GetAnimated waitprocess
+		erasepage
+		aload pop pointinpath {
+			OpenCanvas setcanvas
+			OpenConfirmWrite {
+				/OpenConfirmWrite false store 
+				/OpenError false store 
+				OpenUpdateMess
+			} {
+				/OpenResult false store
+				OpenCanvas DestroyCanvas
+			} ifelse
+		} if
+	} {pop pop} ifelse} ifelse
+} def
+
+/ReadBytes {	% file n -- array
+	[ 3 1 roll 0 1 3 -1 roll 1 sub {pop dup read pop exch} for pop]
+} def
+
+systemdict /ReadDirList known {
+	/ListDirectory {	% file -- list
+		1000 string ReadDirList [ exch {
+			( ) search {exch pop exch} {exit} ifelse
+		} loop]
+	} def
+} {
+	/ListDirectory [] def
+} ifelse
+
+/BaseName {	%	pathname -- dirname filename
+	false 1 index length {
+		1 sub dup 0 lt {pop exit} if
+		% path false index
+		2 index 1 index get 47 eq {
+			exch pop true exit
+		} if
+	} loop
+	{
+		% path index <--
+		dup 0 gt {2 copy 0 exch 1 add getinterval} {(/)} ifelse
+		3 1 roll
+		% dir path index 
+		1 add 100 GetInterval
+	} {() exch} ifelse
+} def
+
+/FileExtension {	%	filename -- extension
+	false 1 index length {
+		1 sub dup 0 lt {pop exch pop exit} if
+		2 index 1 index get 47 eq {
+			pop pop pop false exit
+		} if
+		2 index 1 index get 46 eq {
+			exch pop true exit
+		} if
+	} loop
+	{100 GetInterval} {()} ifelse
+} def
+
+
+/ReadDirectory {	% filename -- list? flag
+	BaseName 
+	pop dup () ne
+	{
+		dup IsDirectory? {
+			{(r) file} stopped {pop pop false} {
+				dup ListDirectory exch closefile true} ifelse
+		} {pop false} ifelse
+	} {pop false} ifelse
+} def
+
+/IsDirectory? {	% filename -- flag
+	{(r) file} stopped
+		{pop pop false} {closefile true} ifelse
+} def
+
+/ExtendName {	% listoffiles filename -- extendedname count
+	exch [ exch 2 index exch {
+		% filename dirfilename <--
+		1 index anchorsearch {
+			pop exch 
+		} {pop} ifelse
+	} forall pop]
+	% filename listofextensions
+	dup length 1 eq {
+		0 get append 1
+	} {
+		dup length 0 ne {
+			% more than one possible extensions
+			% check if all first chars are the same
+			dup 0 get 0 1 GetInterval dup () ne {
+				% filename listofext firstchar
+				true 2 index {
+					2 index anchorsearch {
+						pop pop
+					} {pop pop false exit} ifelse
+				} forall
+				{
+					% all first chars are the same
+					% filename listofext firstchar
+					ExtendName 3 1 roll append exch
+				} {pop length} ifelse
+			} {pop length} ifelse
+		} {pop 0} ifelse
+	} ifelse
+} def
+
+/OpenBeep {
+	gsave
+		11 OpenHeight 60 sub OpenWidth 21 sub 23 rectpath Clip
+		0 0 0 rgbcolor setcolor clippath fill
+		0 1 50 {pop pause} for
+		OpenUpdateFile
+	grestore
+} def
+
+/StripDir {	%	path -- path'
+	{
+		dup length 0 gt {
+			dup dup length 1 sub get 47 eq {
+				% strip / of the pathname
+				dup dup length 1 sub 0 exch getinterval
+			} {exit} ifelse
+		} {exit} ifelse
+	} loop
+	dup length 1 gt {
+		dup dup length 2 sub 2 getinterval (/.) eq {
+			% strip '/.' of the path name
+			dup length 2 sub 0 exch getinterval
+		} {
+			dup length 2 gt {
+				dup dup length 3 sub 3 getinterval (/..) eq {
+					% strip '/..' of the path name
+					dup dup length 3 sub 0 exch getinterval
+					BaseName pop dup () ne {
+						dup dup length 1 sub 0 exch 
+						getinterval
+					} {pop ()} ifelse
+				} if
+			} if
+		} ifelse
+	} if
+} def
+
+/CheckExtension {	% -- flag
+	OpenExtList length 0 eq
+	OpenFileName FileExtension OpenExtList Member or
+} def
+
+/ExtensionError {	% --
+	/OpenError true store
+	(Invalid extension \(e.g.) 
+	OpenExtList {exch ( ) append exch append} forall
+	(\):) append
+	/OpenErrorStr exch store
+	OpenUpdateMess OpenBeep false
+} def
+
+/OpenCheckAccess {	% -- flag
+	OpenFileName length 0 eq {
+		/OpenError true store
+		/OpenErrorStr (File name missing:) store
+		OpenUpdateMess OpenBeep false
+	} {
+	OpenMode {
+		(d) {
+			CheckExtension not {ExtensionError} {
+			OpenFileName StripDir dup () eq {(/) append} if
+			/OpenFileName exch store
+			OpenUpdateFile OpenFileName IsDirectory? not {
+				/OpenError true store
+				/OpenErrorStr (No such directory:) store
+				OpenUpdateMess OpenBeep false
+			} {true} ifelse} ifelse
+		}
+		(w) {
+			CheckExtension not {ExtensionError} {
+			{OpenFileName (r) file} stopped {
+				pop pop 
+				{OpenFileName (w) file} stopped {
+					pop pop
+					/OpenError true store
+					/OpenErrorStr (Cannot create:) store
+					OpenUpdateMess OpenBeep false
+				} {closefile true} ifelse
+			} {
+				closefile 
+				OpenConfirmWrite {
+					% try to create
+					/OpenConfirmWrite false store
+					{OpenFileName (w) file} stopped {
+						pop pop
+						/OpenError true store
+						/OpenErrorStr (Cannot create:) store
+						OpenUpdateMess OpenBeep false
+					} {
+						closefile true
+					} ifelse
+				} {
+					/OpenConfirmWrite true store
+					/OpenError true store
+					/OpenErrorStr 
+						(File exists, please confirm:) store
+					OpenUpdateMess OpenBeep false
+				} ifelse
+			} ifelse} ifelse
+		}
+		(a) {
+			CheckExtension not {ExtensionError} {
+			{OpenFileName (r) file} stopped {
+				pop pop 
+				{OpenFileName (w) file} stopped {
+					pop pop
+					/OpenError true store
+					/OpenErrorStr (Cannot create:) store
+					OpenUpdateMess OpenBeep false
+				} {closefile true} ifelse
+			} {
+				closefile
+				{OpenFileName (a) file} stopped {
+					pop pop
+					/OpenError true store
+					/OpenErrorStr (Permission denied:) store
+					OpenUpdateMess OpenBeep false
+				} {closefile true} ifelse}ifelse
+			} ifelse
+		}
+		(r) {
+			{OpenFileName (r) file} stopped {
+				pop pop
+				false OpenExtList {
+					{OpenFileName 1 index append (r) file}
+					stopped {pop pop pop} {
+						closefile
+						OpenFileName exch append
+						/OpenFileName exch store
+						OpenUpdateFile pop true
+					} ifelse
+				} forall
+				{true} {
+					/OpenError true store
+					/OpenErrorStr 
+					(No such file or directory:) store
+					OpenUpdateMess OpenBeep false
+				} ifelse
+			} {
+				closefile
+				CheckExtension not 
+				{ExtensionError false} {true} ifelse
+			} ifelse
+		}
+	} case} ifelse
+} def
+
+/OpenAscii {
+	OpenError {
+		/OpenError false store OpenUpdateMess
+	} if
+	LastEvent /ClientData get dup {
+		27 {	% esc
+			/OpenConfirmWrite false store 
+			pop
+			OpenFileName ReadDirectory {
+				OpenFileName BaseName 
+				% listoffiles dir file
+				3 -1 roll exch ExtendName 
+				% dir fileext count
+				3 1 roll append
+				/OpenFileName exch store
+				OpenUpdateFile
+				dup 1 ne {
+					dup 0 eq {
+						pop (No such file or directory:)
+					} {
+						(% more file\(s\)) exch
+						1 array astore sprintf
+					} ifelse
+					/OpenError true store
+					/OpenErrorStr exch store
+					OpenUpdateMess OpenBeep
+				} {pop} ifelse
+			} {
+				/OpenError true store
+				/OpenErrorStr
+				(No such file or directory:) store
+				OpenUpdateMess OpenBeep
+			} ifelse
+		} 
+		8 127	{	% del
+			/OpenConfirmWrite false store 
+			pop OpenFileName length 0 gt {
+				OpenFileName 0 OpenFileName length 1 sub
+				getinterval /OpenFileName exch store
+				OpenUpdateFile
+			} if
+		}
+		13 {		% ret 
+			pop
+			OpenCheckAccess {
+				/OpenResult true store
+				OpenCanvas DestroyCanvas
+			} if
+		}
+		126 {		% tilde
+			/OpenConfirmWrite false store 
+			pop
+			OpenFileName length 0 eq {
+				(HOME) getenv (/) append
+				/OpenFileName exch store
+				OpenUpdateFile
+			} {OpenBeep} ifelse
+		}
+		47 {		% /
+			/OpenConfirmWrite false store 
+			pop OpenFileName length 0 eq {
+				/OpenFileName (/) store
+				OpenUpdateFile
+			} {
+				OpenFileName StripDir IsDirectory? {
+					OpenFileName StripDir (/) append
+					/OpenFileName exch store
+					OpenUpdateFile
+				} {
+					/OpenError true store
+					/OpenErrorStr
+					(No such file or directory:) store
+					OpenUpdateMess OpenBeep
+				} ifelse
+			} ifelse
+		}
+		9 {	% tab
+			pop /OpenConfirmWrite false store 
+			{
+				/OpenExtIndex OpenExtIndex 1 add store
+				OpenExtList length OpenExtIndex le {
+					/OpenExtIndex -1 store
+					OpenFileDict /LastDir get
+					/OpenFileName exch store
+					OpenUpdateFile exit
+				} {
+					OpenFileDict OpenExtList 
+					OpenExtIndex get known {
+						OpenExtList OpenExtIndex get
+						OpenFileDict exch get
+						/OpenFileName exch store
+						OpenUpdateFile exit
+					} if
+				} ifelse
+			} loop
+		} 
+		/Default {
+			/OpenConfirmWrite false store 
+			dup 32 gt {
+				1 string dup 0 4 -1 roll put
+				OpenFileName length 0 eq {
+					(HOME) getenv (/) append
+				} {OpenFileName} ifelse
+				exch append /OpenFileName exch store
+				OpenUpdateFile
+			} {pop OpenBeep} ifelse
+		}
+	} case
+} def
+
+/OpenFile {	% message extensionlist (rwad) -- filename? flag
+	InteractionLock {
+	/OpenMode exch store
+	/OpenExtList exch store
+	dup () eq {
+		pop OpenMode {
+			(w) {(Write to file:)}
+			(r) {(Read from file:)}
+			(a) {(Read/Write file:)}
+			(d) {(Open directory:)}
+		} case
+	} if
+	/OpenMess exch store
+
+	/OpenFileName OpenFileDict /LastDir get store
+	/OpenExtIndex -1 store
+
+	/OpenConfirmWrite false store
+	/OpenCanvas framebuffer NewCanvas store
+	OpenCanvas /SaveBehind true put
+	framebuffer setcanvas
+	350 600 translate
+	0 0 OpenWidth OpenHeight rectpath OpenCanvas ReshapeCanvas
+	OpenCanvas CanvasInfo begin
+		/OnUpdate 	/OpenUpdate	def
+		/OnLeft		/OpenClick	def
+		/OnMiddle	/OpenClick	def
+		/OnRight	/OpenClick	def
+		/OnAscii	/OpenAscii	def
+		/GrabAllInput	true	def
+	end
+	OpenCanvas MapCanvas pause pause
+	OpenCanvas setcanvas OpenUpdate
+	OpenCanvas CanvasInfo /CanvasEventMgr get waitprocess pop
+	OpenResult {
+		OpenFileDict begin
+			OpenFileName FileExtension
+			OpenFileName BaseName pop def
+			/LastDir OpenFileName BaseName pop def
+		end
+		OpenFileName true
+	} {false} ifelse
+	0 1 10 {pop pause} for
+	} monitor
+} def
+
+/ExtensionDict 20 dict dup begin
+	(.draw)		[(/) (/draw/)] def
+	(.hips)		[(/) (/img/) (/hips/)] def
+	(.icon)		[(/) (/icon/) (/img/) (/hips/)] def
+	(.img)		[(/) (/img/)] def
+	(.ps)		[(/) (/ps/)] def
+	()		[(/) (/bin/)] def
+end def
+
+/FileExists {	% filename	-- flag
+	{(r) file closefile} stopped {pop pop false} {true} ifelse
+} def
+
+/TryExtension {	% filename -- filename? flag
+	% try $HOME/NeWS/file
+	(HOME) getenv (/NeWS/) append 1 index append FileExists {
+		(HOME) getenv (/NeWS/) append exch append true
+	} {
+		% try $HNHOME/file
+		HNHome 1 index append FileExists {
+			HNHome exch append true
+		} {
+			% try $OPENWINHOME/file
+			(OPENWINHOME) getenv 1 index append FileExists {
+				(OPENWINHOME) getenv exch append true
+			} {
+				% try $HOME/file
+				(HOME) getenv 1 index append FileExists {
+					(HOME) getenv exch append true
+				} {pop false} ifelse
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+
+/ExtendFileName {	% filename -- filename'
+	dup 0 get 47 ne {
+		dup 0 get 126 ne {
+			dup FileExtension ExtensionDict 1 index known {
+				ExtensionDict exch get
+			} {pop [(/)]} ifelse
+			% filename dir-list
+			{
+				2 copy exch append TryExtension {
+					exch pop exch pop exit
+				} if pop
+			} forall
+		} {
+			% ~/......
+			(HOME) getenv exch 1 1000 GetInterval append
+		} ifelse
+	} if
+	% strip '//'
+	{
+		(//) search {
+			exch pop (/) append exch append
+		} {exit} ifelse
+	} loop
+
+	% strip '/dir/../'
+	{
+		(/../) search {
+			exch pop 
+			% post pre <--
+			BaseName pop exch append
+			dup 0 get 47 ne {(/) exch append} if
+		} {exit} ifelse
+	} loop
+
+	% strip '/./'
+	{
+		(/./) search {
+			exch pop (/) append exch append
+		} {exit} ifelse
+	} loop
+} def
+
+%
+%	retract a file name in a reasonable way
+%
+
+/RetractFileName {	% file -- 'file
+	HNHome anchorsearch {
+		pop (/) anchorsearch {pop} if
+	} {
+		(OPENWINHOME) getenv anchorsearch {
+			pop (/) anchorsearch {pop} if
+		} {
+			(HOME) getenv anchorsearch {
+				pop (/) anchorsearch {pop} if
+				(~/) exch append
+			} if
+		} ifelse
+	} ifelse
+} def
+
+%
+%	utillities to load files
+
+/LoadFile {	% filename -- flag
+	ExtendFileName {(r) file} stopped not 
+		{cvx exec true} {pop pop false} ifelse
+} def
+
+/EnsureLoaded { % filename --
+	ExtendFileName
+	dup where {exch get {} monitor} {
+		dup FileExists {
+			dup (r) file createmonitor 2 index 1 index def {
+				{
+					currentprocess /ProcessName 
+						(EnsureLoaded) put
+					cvx exec
+				} fork waitprocess pop pop pop
+			} monitor
+		} {
+			console (NeWS: file not found:) writestring
+			(\n) append console exch writestring
+		} ifelse
+	} ifelse
+} def

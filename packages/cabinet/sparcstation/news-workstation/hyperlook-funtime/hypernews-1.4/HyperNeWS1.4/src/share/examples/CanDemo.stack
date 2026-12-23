@@ -1,0 +1,176 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (CanDemo) BO
+DS (Wed 5 Sep 1990 14:34) (Wed 5 Sep 1990 15:33) 226.0 284.0 true false false
+true false 400 300 (newsdev) null 5 7 BD
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL true 1 0.72 0.65 0.6 1 RE
+MX 0 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ]
+[ 8 8 ] [ 8 0 ] [ 0 0 ] ] PO
+MX 8 8 508 308 true BL true 1 0.89 0.76 1 1 RE
+MX 508 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 16 16 ] [ 16 0 ] [ 8 0 ]
+[ 8 8 ] [ 0 8 ] [ 0 16 ] ] PO
+MX 0 0 524 340 true BL false WH 1 RE
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (IconifyButton) BO
+465.0 317.0 20.0 20.0 /Times-Roman 18 BL 1 0.72 0.65 1 true false 0 () 10 14
+/Drawing BD
+MX 0 0 47 22 false BL false WH 1 DR [
+MX 0 1 21 21 false BL false WH 1 (russell) (HyperNeWS drawing) (--) [0 0 21 21]
+[0 0 21 21] EPSS
+{ gsave gsave 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip
+newpath matrix currentmatrix [ 1 0 0 1 0 0 ] concat 0 0 moveto 0 16 rlineto 16
+0 rlineto 0 -16 rlineto closepath setmatrix newpath 0 2 translate gsave newpath
+matrix currentmatrix [ 1 0 0 1 0 0 ] concat newpath matrix currentmatrix [ 1 0
+0 1 0 8 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0 setrgbcolor stroke newpath
+grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 0 4 ] concat 0 0
+moveto 12 12 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix
+newpath matrix currentmatrix [ 1 0 0 1 4 0 ] concat 0 0 moveto 12 12 lineto
+gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix [ 1 0 0 1 8 0 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1
+0 0 1 4 4 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0 setrgbcolor stroke newpath
+grestore setmatrix setmatrix grestore grestore grestore }
+EPS
+MX 26 0 21 21 false BL false WH 1 DR [
+MX 0 2 16 16 true BL false WH 1 DR [
+MX 10 10 6 6 true BL false WH 1 0 LI
+MX 0 0 6 6 true BL false WH 1 0 LI
+MX 0 16 6 -6 true BL false WH 1 0 LI
+MX 10 6 6 -6 true BL false WH 1 0 LI
+MX 7 9 2 -2 true BL true BL 1 OV
+MX 5 15 2 -4 true BL true WH 1 0 LI
+MX 9 5 2 -4 true BL true WH 1 0 LI
+MX 7 5 -2 -4 true BL true WH 1 0 LI
+MX 11 15 -2 -4 true BL true WH 1 0 LI
+MX 8 14 0 -3 true BL true WH 1 0 LI
+MX 8 5 0 -3 true BL true WH 1 0 LI
+MX 11 8 3 0 true BL true WH 1 0 LI
+MX 2 8 3 0 true BL true WH 1 0 LI
+MX 1 11 4 -2 true BL true WH 1 0 LI
+MX 11 7 4 -2 true BL true WH 1 0 LI
+MX 11 9 4 2 true BL true WH 1 0 LI
+MX 1 5 4 2 true BL true WH 1 0 LI
+] ME
+MX 0 21 21 -21 false BL false WH 1 RE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null 30 5 Position
+} def
+$
+/Canvas (MyCanvas) BO
+35.0 45.0 350.0 240.0 /Times-Roman 18 BL WH true false null () false false /ptr
+32 SD
+DD
+DO
+/Things     [] def          % An array of things to display
+/Border     20 def          % Size of border
+/InColor    [0 1 0 0] def   % Color of internal area
+
+% Clear the canvas and empty the /Things array
+/Clear {
+    /Things [] def
+    Draw
+} def
+
+% Draw the canvas
+/Draw {
+    NeedsDraw? {
+        DrawBack
+        DrawThings
+    } if
+} def
+
+% Draw the background of the canvas
+/DrawBack {
+    gsave
+        SetCanvas
+        InColor SetColor
+        Border dup dup 2 mul
+        Width 1 index sub Height 3 -1 roll sub
+        rectpath fill
+    grestore
+} def
+
+% Draw the things in the /Things array
+/DrawThings {
+    gsave
+        SetCanvas
+        Color SetColor
+        Things {aload pop DrawThing} forall
+    grestore
+} def
+
+% Draw one of the things
+/DrawThing { % x y --
+    % Choose one (or more) of these
+    10 0 360 arc fill
+    %25 10 rectpath fill
+    %moveto (NeWS is gNaRLy) cshow
+} def
+
+% Respond to a PointButton click
+/OnLeft { % --
+    LastX LastY 2 copy DrawThing
+    [[4 2 roll]] Things exch append
+    /Things exch def
+} def
+
+% Respond to an AdjustButton click
+/OnMiddle { % --
+    NIL /StackOnMiddle MyStack Send
+} def
+$
+/Button (ClearButton) BO
+405.0 20.0 100.0 25.0 /Times-Roman 18 BL WH true false 0 (Clear) 10 14 /Push null
+35 #g DO
+/Action {
+    NIL /Clear /MyCanvas Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /EditText (Title) BO
+25 320 145 20 /Helvetica-BoldOblique 16 BL 1 0.72 0.65 1 true false [ 
+(CanDemo) ] () /Left false 0 0 0 0 0 1 [ [ 0 7 0 ] ] true false false false
+false 0.6 0.6 0.6 0.6 BL 1 0.72 0.65 1 0 0 0 10 32 SD
+DD
+DO
+/OnOpen {  
+    MyStack /ObjectName get 32 string cvs SetValue
+} def
+
+/OnMouse {
+    % pass this on
+    NIL /ToFront MyStack Send
+} def
+$
+] { 0 0 moveto 0 341 lineto 525 341 lineto 525 0 lineto closepath }
+32 SD
+DD
+DO
+$
+HNEnd

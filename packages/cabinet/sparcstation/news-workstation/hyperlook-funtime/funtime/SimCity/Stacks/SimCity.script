@@ -1,0 +1,413 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCity.script: SimCity's main script: starting sim and audiomixer, shared canvases, the messages from sim
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCity.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+/StackOnMiddle { StackOnLeft } def
+/ShowNotice { Show GotoCard [ 1 0 ] sleep Wiggle } def
+/Wiggle { { ToFront 10 { pause } repeat 2 { Bulge } repeat } fork /ProcessName (Wiggle) put } def
+/BulgeInset 10 def
+/Bulge {
+    gsave
+    10 dict begin
+        MyCanvas /Retained true put
+        /framebufferof MyCanvas send
+        setcanvas
+        /c currentcanvas /new ClassCanvas send
+        def
+        c /Transparent false put
+        BulgeInset neg /bbox MyCanvas send
+        insetrect /reshape c send
+        /totop c send
+        c /SaveBehind true put
+        c /Mapped true put
+        c setcanvas
+        /size c send
+        /size MyCanvas send
+        1 exch div exch 1 exch div exch scale
+        scale
+        MyCanvas imagecanvas
+        /unmap c send
+        MyCanvas /Retained false put
+        MyCanvas setcanvas
+        damagepath emptypath not clipcanvas newpath
+        clipcanvas { /damage MyCanvas send } if
+        grestore
+} def
+/HomeDir shareddict /SimCityHomeDir null ?get def
+/ResourceDir shareddict /SimCityResourceDir null ?get def
+/StackDir shareddict /SimCityStackDir null ?get def
+/KeyDir shareddict /SimCityKeyDir null ?get def
+/StartGame {
+    /KeyDir exch def
+    /StackDir exch def
+    /ResourceDir exch def
+    /HomeDir exch def
+    shareddict /SimCityHomeDir HomeDir put
+    shareddict /SimCityResourceDir ResourceDir put
+    shareddict /SimCityStackDir StackDir put
+    shareddict /SimCityKeyDir KeyDir put
+    NIL /Show Self Send
+    NIL /Hide {
+        [ /Value /SimCity /StackNames FindObject send
+        { cvn dup /SimCity eq { pop } if } forall
+        ] Send
+    } fork /ProcessName (SimCity Stack Loader) put
+    [ 3 0 ] sleep NIL /GameStarted ClientSend
+} def
+/ReallyStartGame {
+    Hide NIL /Show [ /SimCityNotice /SimCityMap ] Send
+    [ /Welcome ] /ShowNotice /SimCityNotice Send
+    NewGame
+} def
+/NewGame {
+    [ /SimCityNotice /SimCityEditor /SimCityMap ] { NIL /InitGame 3 -1 roll Send } forall
+} def
+/StartLoad {
+    NIL /Hide [ /SimCity /SimCitySurveyor /SimCityBudget /SimCityEvaluation /SimCityGraph ] Send
+    NIL /Show /SimCityNotice Send
+    [ /Welcome ] /GotoCard /SimCityNotice Send
+    NIL /Show /SimCityMap Send
+    [ /CityMap ] /GotoCard /SimCityMap Send
+    NIL /Show /SimCityEditor Send
+    NIL /InitGame ClientSend [ 3 ] /SetSpeed ClientSend NewGame
+} def
+/StartScenario {
+    dup type /stringtype ne {
+        { (Dullsville) (SanFrancisco) (Hamburg) (Bern) (Tokyo) (Detroit) (Boston) (Rio) } exch 1 sub get
+    } if
+    NIL /Hide [ /SimCity /SimCitySurveyor /SimCityBudget /SimCityEvaluation /SimCityGraph ] Send
+    NIL /Show /SimCityNotice Send
+    [ /Welcome ] /GotoCard /SimCityNotice Send
+    NIL /Show /SimCityMap Send
+    [ /CityMap ] /GotoCard /SimCityMap Send
+    NIL /Show /SimCityEditor Send
+    [ exch (%Intro) sprintf ] /GotoCard /SimCityNotice Send
+    [ 0 ] /SetHeatFlow ClientSend [ 3 ] /SetSpeed ClientSend NewGame
+} def
+/DoStartNewCity {
+    NIL /Hide [ /SimCity /SimCityEditor /SimCitySurveyor /SimCityBudget /SimCityEvaluation
+        /SimCityGraph ] Send
+    NIL /GenerateNewCity ClientSend NIL /Show /SimCityNotice Send
+    [ /NewCityDialog ] /GotoCard /SimCityNotice Send
+    [ (NowHere) ] /SetValue /SimCityNotice /CityNameField FindObject Send
+    [ [ 0 ] ] /SetValue /SimCityNotice /GameLevelSettings FindObject Send
+    [ 0 250000 ] sleep NIL /Show /SimCityMap Send
+    [ /GenerateDialog ] /GotoCard /SimCityMap Send
+    [ 0 250000 ] sleep [ 0 ] /SetHeatFlow ClientSend [ 0 ] /SetSpeed ClientSend NewGame
+} def
+/DoPlayNewCity {
+    NIL /Hide [ /SimCity /SimCityEditor /SimCitySurveyor /SimCityBudget /SimCityEvaluation
+        /SimCityGraph ] Send
+    NIL /GenerateNewCity ClientSend NIL /Show /SimCityNotice Send
+    [ /Welcome ] /GotoCard /SimCityNotice Send
+    [ 0 250000 ] sleep NIL /Show /SimCityMap Send
+    [ /CityMap ] /GotoCard /SimCityMap Send
+    NIL /Show /SimCityEditor Send
+    [ 0 ] /SetHeatFlow ClientSend [ 3 ] /SetSpeed ClientSend NewGame
+} def
+/DoLoseGame {
+    NIL /InitGame ClientSend NIL /Hide [ /SimCityEditor /SimCitySurveyor /SimCityBudget
+        /SimCityEvaluation /SimCityGraph ] Send
+    NIL /Show /SimCityMap Send
+    [ /SelectScenario ] /GotoCard /SimCityMap Send
+} def
+/DoLoadScenario {
+    NIL /InitGame ClientSend NIL /Hide [ /SimCityEditor /SimCitySurveyor /SimCityBudget
+        /SimCityEvaluation /SimCityGraph ] Send
+    NIL /Show /SimCityMap Send
+    [ /SelectScenario ] /GotoCard /SimCityMap Send
+    [ /Welcome ] /GotoCard /SimCityNotice Send
+} def
+/DidLoadScenario {
+    NIL /Show /SimCityMap Send
+    [ /CityMap ] /GotoCard /SimCityMap Send
+    NIL /Show /SimCityEditor Send
+} def
+/LastMapCard null def
+/DoLoadCity {
+    /LastMapCard /SimCityMap FindStack /CurrentCard get /ObjectName get def
+    [ /Welcome ] /GotoCard /SimCityNotice Send
+    [ (Load City) HomeDir (/Cities/) append [ (.city) ] /HeyLoadCity /CancelLoadCity ] /InitResponse
+        /OpenFile Send
+} def
+/HeyLoadCity { [ exch ] /LoadCity ClientSend } def
+/CancelLoadCity { [ LastMapCard ] /GotoCard /SimCityMap Send } def
+/DidLoadCity {
+    NIL /Show /SimCityMap Send
+    [ /CityMap ] /GotoCard /SimCityMap Send
+    NIL /Show /SimCityEditor Send
+    [ (Successfully loaded city!) ] /SetValue /MessageField Send
+} def
+/DidntLoadCity { CancelLoadCity [ exch ] /Init /Message Send } def
+/DoSaveCity { NIL /CheckLicense ClientSend NIL /SaveCity ClientSend } def
+/DoSaveCityAs {
+    [ (Save City) null [ (.city) ] /HeySaveCityAs null ] /InitResponse /SaveFile Send
+} def
+/HeySaveCityAs { NIL /CheckLicense ClientSend [ exch ] /SaveCityAs ClientSend } def
+/DidSaveCity {
+    [ (Successfully saved city!) ] /SetValue /SimCityEditor /MessageField FindObject Send
+} def
+/DidntSaveCity { [ exch ] /Init /Message Send } def
+/DoGetKey { /SimCityNotice ShowStack [ /GetKeyDialog ] /ShowNotice /SimCityNotice Send } def
+/DoQuitSimCity { [ /QuitDialog ] /ShowNotice /SimCityNotice Send } def
+/UserSoundOn true def
+/InitializeSound {
+    /UserSoundOn true def
+    StackDict /Audio known { /Audio FindStack /ClientStatus exch send not } { true } ifelse
+    { ResourceDir (%/audiomixer) sprintf { runprogram } stopped { pop } if } if
+} def
+/ShutDownSound { false SetUserSound } def
+/SetUserSound { /UserSoundOn exch def } def
+/Volume 1e0 def
+/MakeSound {
+    UserSoundOn {
+        ResourceDir (%/WAVE.%.au) sprintf [ exch ] [ exch 1 Volume false (SimCity) ] /PlaySound
+            /Audio Send
+    } { pop } ifelse
+} def
+/StartSound {
+    UserSoundOn {
+        ResourceDir (%/WAVE.%.au) sprintf [ exch ] [ exch 1000 Volume false (SimCity) ] /PlaySound
+            /Audio Send
+    } { pop } ifelse
+} def
+/StopSound {
+    UserSoundOn { ResourceDir (%/WAVE.%.au) sprintf [ exch ] /StopSound /Audio Send } { pop } ifelse
+} def
+/SoundOff { NIL /ShutUp /Audio Send } def
+/EnsureEditor { /Showing? /SimCityEditor FindStack send not { exit } if } def
+/YoMama {
+    [ 0 7 -1 roll ] sleep [ 5 -1 roll ResourceDir (%/WAVE.%.au) sprintf [ exch ] 5 -3 roll false
+        (SimCity) ] /PlaySound /Audio Send
+} def
+/UckfayEthayOlicepay {
+    {
+        {
+            EnsureEditor 100000 16 5 0.9e0 0.8e0 YoMama 100000 16 5 0.9e0 0.6e0 YoMama 100000 16 5
+                0.9e0 1e0 YoMama 100000 16 5 0.9e0 1.2e0 YoMama [ 5 0 ] sleep /S random 0.8e0 mul
+                0.6e0 add def
+            0 12 1 1e0 S YoMama 10000 12 1 0.4e0 S YoMama 100000 12 1 0.3e0 S YoMama 100000 12 1
+                0.2e0 S YoMama 300000 12 1 0.1e0 S YoMama 300000 12 1 0.1e0 S YoMama 300000 12 1
+                0.1e0 S YoMama 300000 12 1 0.1e0 S YoMama [ 15 0 ] sleep EnsureEditor NIL
+                /MakeTornado ClientSend [ 5 0 ] sleep EnsureEditor NIL /MakeMonster ClientSend [ 4 0
+                ] sleep [ 4 ] /SetHeatFlow ClientSend [ 6 0 ] sleep EnsureEditor [ 0 ] /SetHeatFlow
+                ClientSend [ 5 0 ] sleep EnsureEditor NIL /MakeEarthquake ClientSend exit
+        } loop
+    } fork /ProcessName (SimCity Foobar) put
+    {
+        {
+            EnsureEditor [ /DemoDone ] /ShowNotice /SimCityNotice Send
+            6 { [ 10 0 ] sleep EnsureEditor } repeat
+            NIL /InitGame ClientSend EnsureEditor NIL /Hide [ /SimCityEditor /SimCitySurveyor
+                /SimCityBudget /SimCityEvaluation /SimCityGraph ] Send
+            NIL /Show /SimCityMap Send
+            [ /SelectScenario ] /GotoCard /SimCityMap Send
+            /SimCityNotice ShowStack
+            [ /GetKeyDialog ] /GotoCard /SimCityNotice Send
+            exit
+        } loop
+    } fork /ProcessName (SimCity Mumble) put
+} def
+/PrintSize /Large def
+/PrintDest /Printer def
+/PrintColor false def
+/PrinterCommand PrinterCmd def
+/PrintLargeMap { /Printer /Large DoPrintMap } def
+/PrintSmallMap { /Printer /Small DoPrintMap } def
+/HyperDrawLargeMap { /HyperDraw /Large DoPrintMap } def
+/HyperDrawSmallMap { /HyperDraw /Small DoPrintMap } def
+/HyperDrawCityView {
+    /SimCityEditor /EditorView FindObject NIL /GenDraw 2 index Send
+    [ exch /TheDrawing get ] /d exch def
+    /HyperDraw NewStackCopy {
+        dup /tool FindObject d exch /PasteObject exch Send
+        ShowStack
+    } { pop beep } ifelse
+} def
+/DoPrintMap {
+    /PrintSize exch def
+    /PrintDest exch def
+    /Value /SimCityNotice /PrintColor FindObject send
+    0 get 0 ne /PrintColor exch def
+    /Value /SimCityNotice /PrinterCommand FindObject send
+    /PrinterCommand exch def
+    NIL /GenerateCityImage ClientSend
+} def
+/GeneratedCityImage {
+    100 dict begin
+        gsave
+        /CityScore exch def
+        /CityClass exch def
+        /CityPop exch def
+        /CityDate exch def
+        /CityTitle exch def
+        /pageW 640 def
+        /pageH 432 def
+        PrintSize /Small eq { GenerateSmallMap } { GenerateLargeMap } ifelse
+        grestore
+    end
+    NIL /ResumeSim ClientSend
+} def
+/GenerateSmallMap {
+    shareddict /SharedModels get /SimCityMap get begin
+        canvas width height end
+        /mapH exch def
+        /mapW exch def
+        /mapCan exch def
+        PrintDest { /Printer { GenerateSmallMapPrinter } /HyperDraw { GenerateMapHyperDraw } } case
+} def
+/GenerateSmallMapPrinter {
+    /Fluff 2 def
+    /FW pageW Fluff mul def
+    /FH pageH Fluff mul def
+    /tempCan FW FH 8 [ FW 0 0 FH neg 0 FH ] null PrintColor { mapCan /Colormap get } if
+    buildimage def
+    /FileName (/tmp/#SimCity-Map.can) def
+    [ (Printing page 1 of 1 ...) ] /SetValue /SimCityNotice /PrintStatus FindObject Send
+    gsave
+    tempCan setcanvas
+    erasepage 1 FW div 1 FH div scale
+    /Mag 2 def
+    /MW mapW Mag mul def
+    /MH mapH Mag mul def
+    /gap FH MH sub 2 div def
+    FW MW sub gap sub gap translate
+    Mag dup scale
+    gsave
+    mapW mapH scale
+    PrintColor not { { sqrt } settransfer } if
+    mapCan imagecanvas
+    grestore
+    90 rotate
+    0.165e0 0.165e0 scale
+    DrawHeader0 pageW 0 translate
+    DrawHeader1 DrawHeader1.5 pageW 0 translate
+    DrawHeader2 newpath
+    FileName writecanvas FileName PrinterCommand 1 index 1.25e0 Fluff div PrintColor {
+        (-C)
+    } { () } ifelse
+    (ras2ps % -x7.875 -y0.277778 -X% -Y% -r90 "%" | % ; rm "%") sprintf runprogram [ 5 0 ] sleep
+        grestore
+    [ () ] /SetValue /SimCityNotice /PrintStatus FindObject Send
+} def
+/GenerateLargeMap {
+    shareddict /SharedModels get /SimCityEditor get begin
+        canvas width height end
+        /mapH exch def
+        /mapW exch def
+        /mapCan exch def
+        PrintDest { /Printer { GenerateLargeMapPrinter } /HyperDraw { GenerateMapHyperDraw } } case
+} def
+/GenerateLargeMapPrinter {
+    /tempCan pageW pageH 8 [ pageW 0 0 pageH neg 0 pageH ] null PrintColor {
+        mapCan /Colormap get
+    } if
+    buildimage def
+    0 1 3 {
+        /pageRow exch def
+        0 1 2 {
+            /pageCol exch def
+            gsave
+            /FileNumber pageRow 3 mul pageCol add 1 add def
+            /FileName FileNumber (/tmp/#SimCity-Map%.can) sprintf def
+            [ FileNumber (Printing page % of 12 ...) sprintf ] /SetValue /SimCityNotice /PrintStatus
+                FindObject Send
+            tempCan setcanvas
+            erasepage pageCol neg pageRow neg translate
+            mapW pageW div mapH pageH div scale
+            PrintColor not { { sqrt } settransfer } if
+            mapCan imagecanvas
+            tempCan setcanvas
+            1 pageW div 1 pageH div scale
+            pageRow 3 eq { { DrawHeader0 DrawHeader1 DrawHeader2 } pageCol get exec } if
+            newpath
+            FileName writecanvas FileName PrinterCommand 1 index PrintColor { (-C) } { () } ifelse
+            (ras2ps % -x7.875 -y0.277778 -X1.25 -Y1.25 -r90 % | % ; rm %) sprintf runprogram [ 5 0 ]
+                sleep grestore
+        } for
+    } for
+    [ () ] /SetValue /SimCityNotice /PrintStatus FindObject Send
+} def
+/GenerateMapHyperDraw {
+    /tempCan mapW mapH 8 [ mapW 0 0 mapH neg 0 mapH ] null PrintColor { mapCan /Colormap get } if
+    buildimage def
+    gsave
+    tempCan setcanvas
+    PrintColor not { { sqrt } settransfer } if
+    mapCan imagecanvas
+    grestore
+    dictbegin
+        /Type /Drawing def
+        /Matrix matrix def
+        /Fill? false def
+        /FillColor 0 0 0 rgbcolor def
+        /Stroke? false def
+        /StrokeColor 0 0 0 rgbcolor def
+        /LineWidth 1 def
+        /Members [ dictbegin
+            /Type /DrawPict def
+            /Matrix matrix def
+            /Fill? false def
+            /FillColor 0 0 0 rgbcolor def
+            /Stroke? false def
+            /StrokeColor 0 0 0 rgbcolor def
+            /LineWidth 1 def
+            /Image tempCan def
+            /w mapW def
+            /h mapH def
+        dictend
+        ] def
+        /w mapW def
+        /h mapH def
+    dictend
+    [ exch ] /d exch def
+    /HyperDraw NewStackCopy {
+        dup /tool FindObject d exch /PasteObject exch Send
+        ShowStack
+    } { pop beep } ifelse
+} def
+/DrawHeader0 {
+    0 setgray
+    /LucidaSans-Italic findfont 32 scalefont setfont
+    50 400 moveto
+    (SimCity, The City Simulator) show
+    /LucidaSans-Bold findfont 32 scalefont setfont
+    150 360 moveto
+    CityDate (Date: %) sprintf show
+    150 320 moveto
+    CityPop (Population: %) sprintf show
+} def
+/DrawHeader1 {
+    0 setgray
+    /LucidaSans-Bold findfont 45 scalefont setfont
+    320 350 moveto
+    CityTitle ("%") sprintf cshow
+} def
+/DrawHeader1.5 {
+    0 setgray
+    /LucidaSans-Bold findfont 45 scalefont setfont
+    320 300 moveto
+    /Value /SimCityMap /MapTitle FindObject send
+    cshow
+} def
+/DrawHeader2 {
+    0 setgray
+    /LucidaSans-Italic findfont 32 scalefont setfont
+    50 400 moveto
+    (By Maxis and DUX Software) show
+    /LucidaSans-Bold findfont 32 scalefont setfont
+    150 360 moveto
+    CityClass (Class: %) sprintf show
+    150 320 moveto
+    CityScore (Score: %) sprintf show
+} def
+/DoPrintCity { /SimCityNotice ShowStack [ /PrintDialog ] /GotoCard /SimCityNotice Send } def
+/StartElmd {
+    {
+        KeyDir ResourceDir (%/SimCity_elmd -e % -l /tmp/SimCity.log -m 10k) sprintf runprogram [ 1 0
+            ] sleep NIL /CheckLicense ClientSend
+    } fork /ProcessName (SimCity StartElmd) put
+} def

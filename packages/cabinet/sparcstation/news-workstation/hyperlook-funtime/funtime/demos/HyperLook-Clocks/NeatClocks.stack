@@ -1,0 +1,354 @@
+% demos/HyperLook-Clocks/NeatClocks.stack: a stack of clocks
+%
+% Funtime source. Shipped plain in distribution/openlook-cdrom/HyperLook-Clocks.tar.Z, NeatClocks.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (NeatClocks) () BO
+        [ 1 0 0 1 0 0 ] 473 330 null null DG
+        /HelpText null def
+        /Objects [ /Field (StackName) (/OnStack {	% --
+	MyStack /ObjectName get SetValue
+} def
+
+/OnOpen {	% --
+	OnStack
+} def) BO
+            [ 1 0 0 1 5 295 ] 140 30 0 #g null DG
+            /LucidaSans-BoldItalic 18 0 0.62 0.5 rgbcolor 1 1 1 rgbcolor true false (NeatClocks) ()
+                DC
+            /HelpText (This is the title of the stack.) def
+            /FocusNr 100 def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Editable? false def
+            /EditTrans? true def
+            /EditBox? false def
+            /Number? false def
+            /MaxLength 0 def
+            /Adjust /Left def
+            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+            /ScrollFill 1 1 1 rgbcolor def
+            /SelectionColor 0 0 0 rgbcolor def
+        DO /Button (#IconifyButton) (/Action {	% --
+	NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {	% --
+	NeedsDraw? {
+		DrawingData null eq {/OnMouse super send} {
+			Path {
+				/Value 0 3 -1 roll 
+				{1 add} if store Draw
+			} TrackMouse {
+				/Value 0 store Draw
+				[Value] /Action Self Send
+			} if
+		} ifelse
+	} if
+} def) BO
+            [ 1 0 0 1 440 300 ] 20 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
+            /HelpText (This is the close button. Press this button to iconify the stack.) def
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW false def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                336 472 ME ED def
+            /Alternating? true def
+        DO /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Clock (Freaky) () BO
+                [ 1 0 0 1 15 180 ] 80 80 29 #g null DG
+                /LucidaSans-Bold 14 0 0 1 rgbcolor 0 0 0 rgbcolor true false null () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /FaceDrawing BD MX 0 0 128 128 false Bl false Wh 5 DR [ MX 8 120 112 -112 true 1 0 0
+                    true 0.5 0.5 0.75 5 32 RR MX 0 0 128 128 false Bl false Wh 1 DR [ MX 0 128 128
+                    -128 false Bl false Wh 1 OV MX 24 104 80 -80 false Bl true 1 1 0 1 24 RR MX 72
+                    96 16 -24 false Bl true 1 0 0 1 OV MX 40 96 16 -24 false Bl true 1 0 0 1 OV MX
+                    40 56 48 -24 false Bl true Bl 1 320 220 PI MX 32 112 8 -8 true 1 0 0 true 0 0.75
+                    0.5 2 0 LI MX 40 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 48 112 8 -8 true
+                    1 0 0 true 0 0.75 0.5 2 0 LI MX 56 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX
+                    64 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 72 112 8 -8 true 1 0 0 true 0
+                    0.75 0.5 2 0 LI MX 80 112 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 40 24 8 -8
+                    true 1 0 0 true 0 0.75 0.5 2 0 LI MX 48 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0
+                    LI MX 56 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 64 24 8 -8 true 1 0 0 true
+                    0 0.75 0.5 2 0 LI MX 72 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX 80 24 8 -8
+                    true 1 0 0 true 0 0.75 0.5 2 0 LI MX 88 24 8 -8 true 1 0 0 true 0 0.75 0.5 2 0
+                    LI -1.83691e-16 -1 1 -1.83691e-16 112 96 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 112 88 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 112 80 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 112 72 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 112 64 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 112 56 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 112 48 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 88 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 80 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 72 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 64 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 56 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 48 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI
+                    -1.83691e-16 -1 1 -1.83691e-16 24 40 8 -8 true 1 0 0 true 0 0.75 0.5 2 0 LI MX
+                    44 88 8 -8 false Bl true 0 0 1 1 OV MX 76 88 8 -8 false Bl true 0 0 1 1 OV ] ME
+                    ] 144 328 ME ED def
+                /HourHandDrawing BD MX 0 0 34 20 false Bl false Wh 2 DR [ MX 0 0 34 20 true 0 0 1
+                    true 0 1 0 2 [ 6 16 8 16 8 18 10 20 12 20 12 18 14 16 18 16 20 18 20 20 22 20 24
+                    18 24 14 26 16 34 16 34 12 30 8 24 8 24 0 18 0 18 4 20 6 18 8 8 8 4 4 4 6 2 8 2
+                    10 0 12 4 12 4 14 6 14 ] PO ] 380 428 ME ED def
+                /MinuteHandDrawing BD MX 0 0 236 84 false Bl false Wh 9 DR [ MX 0 0 236 84 true 0.75
+                    0 1 true 0.94 0.94 0.94 9 [ 0 48 88 84 132 48 172 80 196 36 236 56 188 0 164 40
+                    116 8 84 52 0 20 ] PO ] 388 520 ME ED def
+            DO /Clock (Artsy) () BO
+                [ 1 0 0 1 15 95 ] 80 80 29 #g null DG
+                /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.55 0.55 0.55 rgbcolor true false null
+                    () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /FaceDrawing BD MX 0 0 200 200 false Bl false Wh 2 DR [ MX 0 0 200 200 true Bl true
+                    0.5 0.87 0.75 5 [ 100 200 80 184 48 188 48 156 12 152 20 120 0 100 24 80 12 48
+                    44 40 56 8 84 20 100 0 124 24 152 12 152 44 188 48 180 76 200 100 176 120 188
+                    156 156 160 148 188 116 180 ] PO ] 236 304 ME ED def
+                /HourHandDrawing BD MX 0 0 22 13 false Bl false Wh 2 DR [ MX 0 13 22 -13 true Bl
+                    true 0.75 0 1 2 OV ] 399 413 ME ED def
+                /MinuteHandDrawing BD MX 0 0 128 48 false Bl false Wh 2 DR [ MX 0 0 128 48 false Bl
+                    true Bl 9 [ 40 24 0 0 128 24 0 48 ] PO ] 536 576 ME ED def
+            DO /Clock (Roman) () BO
+                [ 1 0 0 1 15 10 ] 80 80 29 #g null DG
+                /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.55 0.55 0.55 rgbcolor true false null
+                    () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /FaceDrawing BD MX 0 0 200 200 false Bl false Wh 9 DR [ MX 0 200 200 -200 false Bl
+                    true 1 1 0.75 7 OV MX 84 164 35.9993 33.6 true Bl false Wh 5 /Times-Bold /Left [
+                    (XII) ] TE MX 140 152 9.33582 33.6 true Bl false Wh 5 /Times-Bold /Left [ (I) ]
+                    TE MX 160 120 18.6716 33.6 true Bl false Wh 5 /Times-Bold /Left [ (II) ] TE MX
+                    164 84 28.0074 33.6 true Bl false Wh 5 /Times-Bold /Left [ (III) ] TE MX 156 48
+                    26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (IV) ] TE MX 136 16 17.3276
+                    33.6 true Bl false Wh 5 /Times-Bold /Left [ (V) ] TE MX 88 0 26.6635 33.6 true
+                    Bl false Wh 5 /Times-Bold /Left [ (VI) ] TE MX 40 16 35.9993 33.6 true Bl false
+                    Wh 5 /Times-Bold /Left [ (VII) ] TE MX 16 48 45.3351 33.6 true Bl false Wh 5
+                    /Times-Bold /Left [ (VIII) ] TE MX 8 84 26.6635 33.6 true Bl false Wh 5
+                    /Times-Bold /Left [ (IX) ] TE MX 20 120 17.3276 33.6 true Bl false Wh 5
+                    /Times-Bold /Left [ (X) ] TE MX 44 152 26.6635 33.6 true Bl false Wh 5
+                    /Times-Bold /Left [ (XI) ] TE ] 236 304 ME ED def
+                /HourHandDrawing BD MX 0 0 192 156 false Bl false Wh 9 DR [ MX 0 0 192 156 false Bl
+                    false Wh 1 DR [ 3.43 0 0 3.46 18 22 40.2332 32 true Bl false Wh 9 [ 32 32
+                    40.2332 15.6069 32 0 0 8 0 24 32 32 40.2332 15.6069 ] PO 3.43 0 0 3.46 18 22
+                    40.2332 32 true Wh false Wh 1 [ 32 32 40.2332 15.6069 32 0 0 8 0 24 32 32
+                    40.2332 15.6069 ] PO MX 0 0 192 156 false Bl false Wh 1 DR [ MX 0 156 192 -156
+                    false Bl false Wh 1 RE ] ME ] ME ] 252 440 ME ED def
+                /MinuteHandDrawing BD MX 0 0 320 164 false Bl false Wh 9 DR [ MX 0 0 320 164 false
+                    Bl false Wh 9 DR [ MX 0 100 244 -36 false Bl true Bl 9 RE MX 212 0 108 164 false
+                    Bl true Bl 9 [ 20 84 0 0 108 84 0 164 ] PO ] ME ] 204 500 ME ED def
+            DO /Clock (AlanTuring) () BO
+                [ 1 0 0 1 125 10 ] 170 235 29 #g null DG
+                /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.6 0.6 0.6 rgbcolor true false null ()
+                    DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /FaceDrawing BD MX 0 0 262.25 334 false Bl false Wh 1 DR [ 1 -1.22461e-16
+                    1.22461e-16 1 0 0 262.25 334 true 1 1 0 false Wh 1 DR [ MX -130 -150.625 512 512
+                    false Bl false Wh 1 null IM RC
+                %%raster NeatClocks.stack.1.ras
+                IMG MX 0 0 262.25 334 true 1 1 0 false Wh 1 [ 142 2.5 155 7 177.5 16.5 196.5 35.5
+                    212.75 65.125 213.75 91.125 221.75 89.625 228.25 91.625 234.25 99.625 250.25
+                    124.125 260.25 139.125 262.25 150.625 262.25 163.625 259.25 171.625 252.75
+                    176.125 244.75 178.625 230.75 173.625 233.625 181.375 237.125 198.375 242.875
+                    219.125 244.375 231.125 241.125 247.375 229.5 274 212.5 304 195.5 315.5 171 328
+                    149 333 125.5 334 99.5 331 74 323 53.5 311.5 35.5 296.5 19 277 0 245.5 1 232.5
+                    13.5 212 15.5 194.5 18.5 181.5 10.5 179 5.5 172 2.5 156.5 7.5 143 11.5 131.5
+                    18.5 116.5 28 97 32.5 87 34.5 71.5 40 54 48.5 39 54.5 30 63.5 21 83 8 104.5 1
+                    122.5 0 142 3 ] SP ] ME ] 202.5 248.62 ME ED def
+                /HourHandDrawing BD MX 0 0 122 48 false Bl false Wh 1 DR [ MX 0 0 122 48 false Bl
+                    false Wh 9 DR [ MX 0 48 122 -48 false Bl false Wh 9 RE 0.35 0 0 0.35 3 45
+                    331.429 -120.188 true 0.75 0 1 true 0.94 0.94 0.94 9 120 RR MX 51 40 12 -12
+                    false Bl true 0.75 0 1 9 OV MX 29 31 20 8 false Bl true 0.75 0 1 9 [ 20 4 20 0
+                    16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8 ] PO MX 51 3 48 42 false Bl true
+                    0.75 0 1 9 [ 16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42 ] PO MX 79 45 42 -42
+                    false Bl true 0.75 0 1 9 OV ] ME ] 399 563 ME ED def
+                /MinuteHandDrawing BD MX 0 0 110 16 false Bl false Wh 1 DR [ 1 0 0 2 0 16 110 -8
+                    true Bl true Wh 1 RE 1 0 0 2 2 12 4 -4 false Bl true Bl 1 OV 1 0 0 2 14 12 4 -4
+                    false Bl true Bl 1 OV 1 0 0 2 26 12 4 -4 false Bl true Bl 1 OV 1 0 0 2 38 12 4
+                    -4 false Bl true Bl 1 OV 1 0 0 2 50 12 4 -4 false Bl true Bl 1 OV 1 0 0 2 62 12
+                    4 -4 false Bl true Bl 1 OV 1 0 0 2 74 12 4 -4 false Bl true Bl 1 OV 1 0 0 2 86
+                    12 4 -4 false Bl true Bl 1 OV 1 0 0 2 98 12 4 -4 false Bl true Bl 1 OV 1 0 0 2
+                    10 12 0 -4 true Bl true Bl 1 0 LI 1 0 0 2 22 12 0 -4 true Bl true Bl 1 0 LI 1 0
+                    0 2 34 12 0 -4 true Bl true Bl 1 0 LI 1 0 0 2 46 12 0 -4 true Bl true Bl 1 0 LI
+                    1 0 0 2 58 12 0 -4 true Bl true Bl 1 0 LI 1 0 0 2 70 12 0 -4 true Bl true Bl 1 0
+                    LI 1 0 0 2 82 12 0 -4 true Bl true Bl 1 0 LI 1 0 0 2 94 12 0 -4 true Bl true Bl
+                    1 0 LI 1 0 0 2 106 12 0 -4 true Bl true Bl 1 0 LI ] 286 465 ME ED def
+            DO /Clock (Happy) () BO
+                [ 1 0 0 1 315 165 ] 80 80 29 #g null DG
+                /LucidaSans-Bold 14 0 0 1 rgbcolor 0 0 0 rgbcolor true false null () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /FaceDrawing BD MX 0 0 120 120 false Bl false Wh 3 DR [ MX 0 120 120 -120 true Bl
+                    true 1 1 0 3 OV 1 0 0 -1 60 24 48 -24 true Bl true 1 1 0 3 0 AR 1 0 0 -1 60 24
+                    -48 -24 true Bl true 1 1 0 3 0 AR MX 28 100 20 -20 true Bl true 0 1 0 3 OV MX 68
+                    100 20 -20 true Bl true 0 1 0 3 OV ] 124 336 ME ED def
+                /HourHandDrawing BD MX 0 0 48.96 32.64 false Bl false Wh 1 DR [ 0.18 0 0 -0.17 0
+                    32.64 272 192 false Bl false Wh 1 DR [ MX 0 8 40 104 true Bl true Bl 1 RE MX 40
+                    0 232 192 true Bl true 1 0.75 0.75 1 DR [ MX 88 128 128 0 true Bl true Wh 1 1 LI
+                    MX 216 128 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 232 112 -16 16 true Bl false
+                    Wh 1 1 AR MX 216 96 -63.998 0 true Bl true Wh 1 1 LI MX 152 96 16 -16 true Bl
+                    false Wh 1 1 AR 0 1 -1 0 168 80 -16 16 true Bl false Wh 1 1 AR MX 152 64 -12 0
+                    true Bl true 1 0.5 0.5 1 1 LI MX 144 64 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0
+                    160 48 -16 16 true Bl false Wh 1 1 AR MX 144 32 -12 0 true Bl true 1 0.5 0.5 1 1
+                    LI MX 132 32 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 148 16 -16 16 true Bl false
+                    Wh 1 1 AR MX 132 0 -75.998 0 true Bl true Wh 1 1 LI MX 72 0 -71.998 16 true Bl
+                    false Wh 1 1 AR MX 0 16 0 88 true Bl false Wh 1 1 LI MX 0 104 24 16 true Bl
+                    false Wh 1 1 LI MX 24 120 88 72 true Bl false Wh 1 [ 88 72 80 72 56 40 32 24 0 0
+                    ] SP MX 112 192 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 128 176 -47.998 40 true
+                    Bl false Wh 1 1 AR ] ME MX 239.998 99.998 31.997 23.997 true Bl true 1 0.5 0.5 1
+                    DR [ 0.569 0 0 0.597 22.855 23.997 16 -24 true Bl false Wh 1 1 AR 0 0.569 -0.597
+                    0 31.997 9.597 -16 16 true Bl false Wh 1 1 AR 0.569 0 0 0.597 22.855 0 -39.998
+                    16 true Bl false Wh 1 1 AR 0 0.569 -0.597 0 0 9.597 24 -39.998 true Bl false Wh
+                    1 1 AR ] ME MX 180 64 -32 0 true Bl true 1 0.75 0.75 1 0 LI MX 192 96 -43.998 0
+                    true Bl true 1 0.75 0.75 1 0 LI MX 172 32 -24 0 true Bl true 1 0.75 0.75 1 0 LI
+                    ] ME ] 276 466 ME ED def
+                /MinuteHandDrawing BD MX 0 0 94.96 32.64 false Bl false Wh 1 DR [ MX 0 0 94.96 32.64
+                    false Bl false Wh 1 DR [ 0.18 0 0 0.17 0 1.35999 295.556 103.765 true Bl true Bl
+                    1 RE 0.18 0 0 0.17 53.2 0 232 192 true Bl true 1 0.75 0.75 1 DR [ 151 #g 152 #g
+                    153 #g 154 #g 155 #g 156 #g 157 #g 158 #g 159 #g 160 #g 161 #g 162 #g 163 #g 164
+                    #g 165 #g 166 #g 167 #g 168 #g 169 #g ] ME 0.18 0 0 0.17 89.2 17 31.997 23.997
+                    true Bl true 1 0.5 0.5 1 DR [ 171 #g 172 #g 173 #g 174 #g ] ME 0.18 0 0 0.17
+                    78.4 10.88 -32 0 true Bl true 1 0.75 0.75 1 0 LI 0.18 0 0 0.17 80.56 16.32
+                    -43.998 0 true Bl true 1 0.75 0.75 1 0 LI 0.18 0 0 0.17 76.96 5.44 -24 0 true Bl
+                    true 1 0.75 0.75 1 0 LI ] ME ] 282 464 ME ED def
+            DO /Clock (Boring) () BO
+                [ 1 0 0 1 315 80 ] 80 80 29 #g null DG
+                /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.55 0.55 0.55 rgbcolor true false null
+                    () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /FaceDrawing BD MX 0 0 120 120 false Bl false Wh 5 DR [ MX 0 120 120 -120 true Bl
+                    true Wh 5 RE ] 212 356 ME ED def
+                /HourHandDrawing BD MX 0 0 85 24 false Bl false Wh 2 DR [ MX 0 24 85 -24 true Bl
+                    true 0.65 0.65 0.65 2 RE ] 309 430 ME ED def
+                /MinuteHandDrawing BD MX 0 0 150 24 false Bl false Wh 2 DR [ MX 0 24 150 -24 true Bl
+                    true 0.65 0.65 0.65 2 RE ] 244 430 ME ED def
+            DO /Button (#1) (/Action {	% --
+	[] MyStack /CardList get {
+		[exch /Objects get {
+			/ObjectName get dup length string cvs dup
+			0 1 getinterval \(#\) eq {pop} if
+		} forall] {gt} quicksort append
+	} forall
+	[exch {
+		MenuActive [[MyStack /ObjectName get 4 index cvn]
+			/NewTemplateObj /OnEditorMenu cvx
+		] cvx
+	} forall] /new HLMenu send
+	MyStack /ObjectName get \(%\) sprintf
+	exch AddToEditorNewMenu
+} def) BO
+                [ 1 0 0 1 305 10 ] 75 20 29 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Install) DC
+                /HelpText [ (When you press this button the Objects of this stack will be add)
+                    (ed to the 'New' menu. This will allow you to copy the template o)
+                    (bjects of this stack into your own stack.) ] MS def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (#2) (/Action {	% --
+	MyStack HideStack
+} def) BO
+                [ 1 0 0 1 390 10 ] 75 20 29 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Done) DC
+                /HelpText (Dismiss this stack.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Text (#9) () BO
+                [ 1 0 0 1 140 260 ] 290 60 29 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (These are customizable clocks.
+Point the mouse at a clock and press the "Props" key to edit it.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 31 68 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? false def
+                /Adjust /Left def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.95 0.95 0.95 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO /Card (#10) () BO
+            [ 1 0 0 1 0 0 ] 0 0 30 #g null DG
+            /Objects [ ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Fri 29 May 1992 7:52) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 472 328 false Bl false Wh 1 DR [ MX 0 0 472 328 true Bl true 0.87 0.87
+            0.87 1 RE MX 268 0 204 116 false Bl true 0.81 0.81 0.81 1 [ 0 0 204 0 204 116 ] PO ] 120
+            296 ME ED def
+        /StackPath { 0 0 moveto 0 329 lineto 473 329 lineto 473 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 557 def
+        /ScreenY 567 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

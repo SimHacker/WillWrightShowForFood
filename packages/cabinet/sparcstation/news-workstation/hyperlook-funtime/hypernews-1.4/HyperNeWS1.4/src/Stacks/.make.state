@@ -1,0 +1,8 @@
+.MAKE_VERSION:	VERSION-1.0
+.BUILT_LAST_MAKE_RUN:
+install:
+	/bin/rm -fr /usr/src/HyperNeWS1.4/Stacks
+	/bin/cp -r -p /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/Stacks /usr/src/HyperNeWS1.4/Stacks
+	/bin/rm -f /usr/src/HyperNeWS1.4/Stacks/Makefile
+clean:
+	/bin/rm -f *.aux *.dvi *.lof *.toc *.dvi-log *.log *.out *.o *.s core a.out lex.yy.c y.tab.c ,* .make.state

@@ -1,0 +1,989 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (HyperDraw) BO
+DS (Thu 15 Feb 1990 16:48) (Thu 20 Sep 1990 12:14) 387 179 false false false
+true true 600 500 (newsdev) null 5 76 BD
+MX 0 0 599 498 true BL false WH 1 DR [
+MX 0.0 0.0 599 498 true BL true 1 0.89 0.76 0.75 1 RE
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Button (#73) BO
+20.0 24.0 60.0 55.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 48 true BL false WH 1 DR [
+MX 0 48 56 -48 true BL true 0.9 0.9 0.9 1 1 RE
+] ME
+ED
+32 SD
+DD
+DO
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#72) BO
+20.0 79.0 60.0 60.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 56 true BL false WH 1 DR [
+MX 0 56 56 -56 true BL true 0.9 0.9 0.9 1 1 RE
+] ME
+ED
+9 #g DO
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (Open) BO
+105 0 65 20 /Helvetica-Bold 14 BL 1 0.72 0.65 1 false false 0 (Open) 0 14 /Push
+null 32 SD
+DD
+DO
+
+/ConfirmYes {
+       [(draw) /OpenDraw] /Init /OpenFile Send
+} def
+
+/Action { 
+    /paper LookupObject /DrawUpdated? get not {
+        ConfirmYes
+    } {
+        [[(Are you sure you want to erase the current drawing?)]]
+        /Init /Confirm Send
+    } ifelse
+} def
+
+/OpenDraw {
+    [1 index] /OpenDraw /paper Send
+    [exch] /SetValue /filename Send
+} def
+$
+/Button (New) BO
+180 0 65 20 /Helvetica-Bold 14 BL 1 0.72 0.65 1 false false 0 (New) 0 14 /Push
+null 32 SD
+DD
+DO
+/ConfirmYes { 
+    NIL /NewDraw /paper Send
+    [(Untitled)] /SetValue /filename Send
+} def
+
+/Action {
+    /paper LookupObject /DrawUpdated? get not {
+        ConfirmYes
+    } {
+        [[(Are you sure you want to erase the current drawing?)]]
+        /Init /Confirm Send
+    } ifelse
+} def
+$
+/EditText (filename) BO
+190.0 455.0 280.0 20.0 /Screen 12 BL 1 0.89 0.76 0.75 true false [ (Untitled) ]
+() /Center false 0 0 0 0 0 1 [ [ 0 8 0 ] ] true false false false false 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+
+/OnStackSize {
+    same null same same Position
+} def
+$
+/Button (Save) BO
+255 0 65 20 /Helvetica-Bold 14 BL 1 0.72 0.65 1 false false 0 (Save) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action { 
+    /paper LookupObject /DrawFileName get dup  () eq {
+        pop NIL /Action /SaveAs Send
+    } {
+        [exch] /SaveAsDraw /paper Send
+        [/paper LookupObject /DrawFileName get] 
+        /SetValue /filename Send
+    } ifelse
+} def
+$
+/Button (SaveAs) BO
+330 0 65 20 /Helvetica-Bold 14 BL 1 0.72 0.65 1 false false 0 (SaveAs) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    [/paper LookupObject /DrawFileName get (.draw) /SaveDraw]
+    /Init /SaveFile Send
+} def
+
+/SaveDraw {
+    [exch] /SaveAsDraw /paper Send
+    [/paper LookupObject /DrawFileName get] 
+    /SetValue /filename Send
+} def
+$
+/Button (Revert) BO
+405 0 65 20 /Helvetica-Bold 14 BL 1 0.72 0.65 1 false false 0 (Revert) 0 14 /Push
+null 32 SD
+DD
+DO
+/ConfirmYes { 
+    NIL /RevertDraw /paper Send
+    [/paper LookupObject /DrawFileName get] /SetValue /filename Send
+} def
+
+/Action {
+    (HERE) DEBUG
+    /paper LookupObject /DrawFileName get () ne {
+        /paper LookupObject /DrawUpdated? get {
+            [[(Are you sure you want to throw away all changes?)]]
+            /Init /Confirm Send
+        } if
+    } if
+} def
+$
+/Button (Select) BO
+20.0 384.0 60.0 25.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 1 
+(Select) 0 14 /Drawing BD
+MX 0 0 118 21.601 true BL false WH 1 DR [
+MX 0 0 54 21.601 true BL false WH 1 DR [
+MX 0 21.6 54 -20 true BL true 0.9 0.9 0.9 1 1 RE
+MX 6 0 41.217 21.601 true BL false WH 1 /Helvetica-Bold /Left [ (Select) ] TE
+] ME
+MX 64 0 54 21.601 true BL false WH 1 DR [
+MX 0 21.6 54 -20 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 6 0 41.217 21.601 true BL false WH 1 /Helvetica-Bold /Left [ (Select) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/Select] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/PullDown (#71) BO
+20.0 414.0 55.0 20.0 /Helvetica-Bold 14 BL 1 0.72 0.65 1 true false [ (New) 
+(Open) (-) (Save) (SaveAs) (-) (Revert) ] (File) 3 0.6 0.6 0.6 0 false 9 #g DO
+/Action {
+    [] /Action 3 -1 roll cvn Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#67) BO
+20.0 124.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 0 0 56 4 false BL false WH 1 RE
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % --
+    [1] /SetWidth /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#66) BO
+20.0 114.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 1 RE
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 2 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % --
+    [2] /SetWidth /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#68) BO
+20.0 104.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 3 RE
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 3 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % --
+    [3] /SetWidth /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#69) BO
+20.0 94.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 1 RE
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 4 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % --
+    [4] /SetWidth /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#70) BO
+20.0 84.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 3 DR [
+MX 0 0 56 4 false BL false WH 8 RE
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 8 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % --
+    [8] /SetWidth /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#64) BO
+20.0 59.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 0 0 56 4 false BL false WH 1 DR [
+38 #g 39 #g ] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % string --
+    [/None] /SetArrow /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#65) BO
+20.0 49.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 1 1 LI
+MX 0 0 56 4 false BL false WH 1 RE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % string --
+    [/Left] /SetArrow /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#63) BO
+20.0 39.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 1 2 LI
+MX 0 0 56 4 false BL false WH 1 RE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {   % string --
+    [/Right] /SetArrow /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#62) BO
+20.0 29.0 60.0 10.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 0 0 56 4 false BL false WH 1 DR [
+MX 0 0 56 4 false BL false WH 1 RE
+MX 4 4 48 0 true BL true 1 0.89 0.76 1 1 3 LI
+] ME
+] ME
+ED
+9 #g DO
+/Action {   % string --
+    [/Double] /SetArrow /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddLine) BO
+20.0 354.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Line)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL true 0.75 0.75 0.75 0.75 1 0 LI
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 20 16 -16 true BL true 0.75 0.75 0.75 0.75 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddLine] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddArc) BO
+50.0 354.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Arc) 0
+14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL true 0.75 0.75 0.75 0.75 1 0 AR
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 20 16 -16 true BL true 0.75 0.75 0.75 0.75 1 0 AR
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddArc] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddRect) BO
+20.0 324.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Rect)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL false WH 1 RE
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 20 16 -16 true BL false WH 1 RE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddRect] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddRRect) BO
+50.0 324.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (RRect)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL false WH 1 6 RR
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 20 16 -16 true BL false WH 1 6 RR
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddRRect] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddOval) BO
+20.0 294.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Oval)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL false WH 1 OV
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 20 16 -16 true BL false WH 1 OV
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddOval] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddPie) BO
+50.0 294.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Pie) 0
+14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL false WH 1 45 315 PI
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 20 16 -16 true BL false WH 1 45 315 PI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddPie] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddPoly) BO
+20.0 264.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Poly)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 4 16 16 true BL false WH 1 [ [ 0 0 ] [ 0 16 ] [ 16 16 ] [ 8 8 ] [ 8 0 ] ]
+PO
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 4 4 16 16 true BL false WH 1 [ [ 0 0 ] [ 0 16 ] [ 16 16 ] [ 8 8 ] [ 8 0 ] ]
+PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddPoly] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddSpline) BO
+50.0 264.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 
+(Spline) 0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 6 3 12 19 true BL false WH 1 [ [ 0 0 ] [ 2 7 ] [ 4 9 ] [ 7 9 ] [ 10 10 ] [
+11 13 ] [ 12 19 ] ] PO
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 6 3 12 19 true BL false WH 1 [ [ 0 0 ] [ 2 7 ] [ 4 9 ] [ 7 9 ] [ 10 10 ] [
+11 13 ] [ 12 19 ] ] PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddSpline] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddFreeForm) BO
+20.0 234.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Free)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 3 4 17 16 true BL false WH 1 [ [ 0 0 ] [ 9 6 ] [ 12 13 ] [ 9 15 ] [ 6 14 ] [
+6 8 ] [ 11 5 ] [ 15 8 ] [ 17 16 ] ] SP
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 3 4 17 16 true BL false WH 1 [ [ 0 0 ] [ 9 6 ] [ 12 13 ] [ 9 15 ] [ 6 14 ] [
+6 8 ] [ 11 5 ] [ 15 8 ] [ 17 16 ] ] SP
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddFreeForm] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddText) BO
+50.0 234.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Text)
+0 14 /Drawing BD
+MX 0 0 56 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 8 1.8 7.3202 19.2 true BL false WH 1 /Times-Roman /Left [ (T) ] TE
+] ME
+MX 32 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.75 0.75 0.75 0.75 1 RE
+MX 8 1.8 7.3202 19.2 true BL false WH 1 /Times-Roman /Left [ (T) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [/AddText] /SetMode /paper Send 
+} def
+
+/OnMouse {
+    Value 0 eq {/OnMouse SuperDo} if
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddPict) BO
+20.0 204.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Pict)
+0 14 /Drawing BD
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 4 16 16 false BL false WH 1 (share/images/pete8.img) IM
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [(hips|icon|img)  /OpenPict] /Init /OpenFile Send 
+} def
+
+/OpenPict {
+    [exch] /OpenPict /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (AddEPS) BO
+50.0 204.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (EPS) 0
+14 /Drawing BD
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 3.8 15.9862 19.2 true BL false WH 1 /Times-Roman /Left [ (eps) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [(ps|eps)  /OpenEPS] /Init /OpenFile Send 
+} def
+
+/OpenEPS {
+    [exch] /OpenEPS /paper Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#60) BO
+20.0 174.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Solid)
+0 14 /Drawing BD
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL false WH 1 RE
+MX 4 8 4 -4 true BL false WH 1 0 LI
+MX 16 20 4 -4 true BL false WH 1 0 LI
+MX 12 20 8 -8 true BL false WH 1 0 LI
+MX 8 20 12 -12 true BL false WH 1 0 LI
+MX 4 20 16 -16 true BL false WH 1 0 LI
+MX 4 16 12 -12 true BL false WH 1 0 LI
+MX 4 12 8 -8 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Value 0 def
+
+/Action { 
+    [false] /SetFill /paper Send 
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#37) BO
+50.0 174.0 30.0 30.0 /Helvetica-Bold 14 BL 1 0.89 0.76 0.75 true false 0 (Solid)
+0 14 /Drawing BD
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL true BL 1 RE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Value 0 def
+
+/Action { 
+    [true] /SetFill /paper Send 
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#61) BO
+20.0 144.0 30.0 30.0 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false 0 (Button)
+10 14 /Drawing BD
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 4 0 4 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 4 12 0 4 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 8 20 -4 0 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 16 20 -4 0 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 20 20 0 -4 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 20 12 0 -4 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 16 4 4 0 true BL true 0.03 0.57 0.43 1 1 0 LI
+MX 8 4 4 0 true BL true 0.03 0.57 0.43 1 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    [false] /SetStroke /paper Send 
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#59) BO
+50.0 144.0 30.0 30.0 /Times-Roman 18 BL 1 0.89 0.76 0.75 true false 0 (Button)
+10 14 /Drawing BD
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 0 24 24 true BL false WH 1 DR [
+MX 0 24 24 -24 true BL true 0.9 0.9 0.9 1 1 RE
+MX 4 20 16 -16 true BL false WH 1 RE
+] ME
+] ME
+ED
+9 #g DO
+/Action { 
+    [true] /SetStroke /paper Send 
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (#75) BO
+95.0 438.0 465.0 5.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 1116 0 true 0.95 0.5 0.55 0.48 false WH 1 DR [
+MX 0 0 1116 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+] ME
+ED
+32 SD
+DD
+DO
+/OnStackSize {
+    same null same same Position
+} def
+$
+/Button (RightResizeButton) BO
+583.0 482.0 18.0 19.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 () 10 14
+/Drawing BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16 0 ] [ 8 0 ]
+[ 8 8 ] [ 0 8 ] ] PO
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    /OnSizeObj MyStack QuickSend
+} def
+
+/OnStackSize {
+     null null same same Position
+} def
+$
+/Button (LeftResizeButton) BO
+0.0 482.0 20.0 20.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 () 10 14 /Drawing
+BD
+MX 0 0 16 16 false BL false WH 1 DR [
+MX 0 0 16 16 true BL true 1 0.68 0.45 1 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ] [ 8 8 ]
+[ 8 0 ] [ 0 0 ] ] PO
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    /OnSizeObj MyStack QuickSend
+} def
+
+/OnStackSize {
+     same null null same Position
+} def
+$
+/Button (TitleButton) BO
+25.0 446.0 130.0 45.0 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 125.9943 38.0 true BL false WH 1 DR [
+MX 0.0 0.0 125.9943 38.0 true BL false WH 1 DR [
+MX 0.0 0.0 124.1543 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(HyperDraw) ] TE
+MX 1.84 2.0 124.1543 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(HyperDraw) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+
+/OnStackSize {
+    same null null same Position
+} def
+$
+/Button (IconifyButton) BO
+517.0 459.0 20.0 20.0 /Times-Roman 18 BL 1 0.8 0.7 0.75 true false 0 () 10 14
+/Drawing BD
+MX 0 0 33.0 16.0 true BL false WH 1 DR [
+MX 0.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 17.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 1.0 5.0 4 2 true BL true WH 1 0 LI
+MX 11.0 9.0 4 2 true BL true WH 1 0 LI
+MX 11.0 7.0 4 -2 true BL true WH 1 0 LI
+MX 1.0 11.0 4 -2 true BL true WH 1 0 LI
+MX 2.0 8.0 3 0 true BL true WH 1 0 LI
+MX 11.0 8.0 3 0 true BL true WH 1 0 LI
+MX 8.0 5.0 0 -3 true BL true WH 1 0 LI
+MX 8.0 14.0 0 -3 true BL true WH 1 0 LI
+MX 11.0 15.0 -2 -4 true BL true WH 1 0 LI
+MX 7.0 5.0 -2 -4 true BL true WH 1 0 LI
+MX 9.0 5.0 2 -4 true BL true WH 1 0 LI
+MX 5.0 15.0 2 -4 true BL true WH 1 0 LI
+MX 7.0 9.0 2 -2 true BL true BL 1 OV
+MX 10.0 6.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 16.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 0.0 6 6 true BL false WH 1 0 LI
+MX 10.0 10.0 6 6 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null same same Position
+} def
+$
+/Canvas (paper) BO
+95.0 20.0 460.0 404.0 /Times-Roman 18 BL 0.9 0.9 0.9 1 true false null () false
+false /ptr 32 SD
+DD
+DO
+/OnStackSize {
+    same same same same Position
+} def
+
+(hndrawpaper.script) IncludeScript
+(hndrawobj.script) IncludeScript
+$
+] 32 SD
+DD
+DO
+/DrawMode {
+    exch LookupObject dup null ne {
+        [0] /SetValue 3 -1 roll Send
+    } {pop} ifelse
+    LookupObject dup null ne {
+        [1] /SetValue 3 -1 roll Send
+    } {pop} ifelse
+} def
+$
+] [ ] { 0 0 moveto 0 499 lineto 600 499 lineto 600 0 lineto closepath }
+32 SD
+DD
+DO
+% Patch to outline canvas properly after canvas updating
+% behavior was fixed in 1.4
+/Draw {
+    /Draw SuperDo
+    gsave
+        SetCanvas
+	[0 0 0 0] SetColor
+        Self /paper FindObject
+        dup /Matrix get dup 4 get cvi 1 sub
+        exch 5 get cvi 1 add
+        3 -1 roll dup /Width get cvi 1 add
+        exch /Height get cvi 1 add
+        % x y w h
+        rectpath stroke
+    grestore
+} def
+$
+HNEnd

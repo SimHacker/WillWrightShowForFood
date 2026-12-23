@@ -1,0 +1,398 @@
+
+% "@(#)slider.ps 3.3 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	bouding.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define class Slider, son of CardObject, childless.
+%	There are several types of sliders:
+%		/Bar, /Scroll
+%
+%	I'm sorry for the bad code. But this is mainly due
+%	to the problems you have when drawing vertical and
+%	horizontal sliders with the same code. Just rotating
+%	won't help since the lines are drawn differently then.
+%
+
+/Slider /CardObject
+dictbegin
+	/Matrix		[1 0 0 1 100 80] def
+	/Width		130 def
+	/Height		20 def
+	/Visible?	true def
+
+(The type of the slider: /Scroll or
+/Bar.)
+	/SliderType	/Scroll idef
+
+	/FontName	/Times-Roman def
+	/FontSize	18 def
+
+(True if there is a box around the
+slider.)
+	/Box?		true idef
+
+(True if the value of the slider is
+shown.)
+	/ShowValue?	true idef
+
+(True if the slider's height is greater
+than its width.)
+	/Vertical?	false idef
+
+(True if the slider can be changed by
+the user.)
+	/Editable?	true idef
+
+(The minimum value of the slider.)
+	/MinValue	10 idef
+
+(The maximum value of the slider.)
+	/MaxValue	100 idef
+
+(The value of the slider.)
+	/Value		80 idef
+
+(The color of the sliders value part.)
+	/ValueColor	[.5 .5 .8 0] idef
+
+(The fill color when the slider is inactive.)
+	/InActiveColor	[.7 .7 .7 .7] idef
+dictend
+dictbegin
+
+%######################################################################
+% General things.
+
+%
+% returns true when the slider is active
+%
+
+/Active? {	% -- boolean
+	MinValue MaxValue lt 
+	Value MinValue ge and 
+	Value MaxValue le and
+} cdef
+
+%
+% returns the relative value position (relative number between 0 and 1).
+%
+
+/RelValue {	% -- relative-value
+	Value MinValue sub MaxValue MinValue sub div 
+} cdef
+
+%
+% returns the absolute value position
+%
+
+/ValuePos {	% -- pos
+	Vertical? {
+		RelValue Height 1 sub mul
+	} {
+		RelValue Width 1 sub mul 1 add
+	} ifelse
+} cdef
+
+%######################################################################
+% Draw the slider
+
+%
+% Drawing the Bar slider
+%
+
+/DrawActiveBar {
+	gsave 0 0 Width Height rectpath
+	Box? {gsave Color SetColor stroke grestore} if
+	Clip
+
+	% draw the slider
+	Vertical? {
+		1 0 Width 1 sub ValuePos rectpath
+		ValueColor SetColor fill
+		1 ValuePos Width 1 sub Height 
+		ValuePos sub 1 sub rectpath
+	} {
+		1 0 ValuePos Height 1 sub rectpath
+		ValueColor SetColor fill
+		ValuePos 0 Width ValuePos 1 sub sub 
+		Height 1 sub rectpath
+	} ifelse
+	FillColor SetColor fill
+
+	% draw the slider value
+	ShowValue? {
+		SetFont
+		Vertical? {
+			Width 2 div ValuePos moveto
+			Value ConvertValue 
+			MaxValue MinValue sub 2 div MinValue add 
+			Value lt {
+				0 currentfont fontheight neg 
+				rmoveto
+				FillColor SetColor cshow
+			} {
+				0 2 rmoveto
+				ValueColor SetColor cshow
+			} ifelse
+		} {
+			ValuePos Height 2 div FontSize 2 div sub
+			currentfont fontdescent 2 div add moveto
+
+			Value ConvertValue 
+			MaxValue MinValue sub 2 div MinValue add 
+			Value lt {
+				-1 0 rmoveto 
+				FillColor SetColor rshow
+			} {
+				1 0 rmoveto 
+				ValueColor SetColor show
+			} ifelse
+		} ifelse
+	} if
+	grestore
+} cdef
+
+/DrawInActiveBar {
+	gsave 0 0 Width Height rectpath
+	Box? {gsave Color SetColor stroke grestore} if
+	1 0 Width 1 sub Height 1 sub rectpath
+	InActiveColor SetColor fill
+	grestore
+} cdef
+
+%
+% Drawing the GoodNeWS scrollbar
+%
+
+/DrawInActiveScroll {
+	Vertical? not {
+		0 Height translate
+		-90 rotate
+		Width Height /Width exch def /Height exch def
+	} if
+	FillColor SetColor -1 -1 Width 2 add Height 2 add rectpath fill
+	Color SetColor
+
+	%
+	% Draw down arrow
+	%
+
+	Width 2 div 0 moveto
+	Width 2 div dup rlineto
+	Width neg 0 rlineto
+	closepath
+	gsave Active? ValueColor InActiveColor ifelse SetColor fill grestore
+	stroke
+
+	%
+	% Draw up arrow
+	%
+
+	Width 2 div Height moveto
+	Width 2 div neg dup rlineto
+	Width 0 rlineto
+	closepath
+	gsave Active? ValueColor InActiveColor ifelse SetColor fill grestore
+	stroke
+
+	%
+	% Draw the line
+	%
+	Width 2 div dup moveto
+	0 Height Width sub rlineto Color SetColor stroke
+} cdef
+
+/DrawValueScroll {	% --
+	0 RelValue Height Width 2 mul sub 2 sub mul Width 2 div add
+	Vertical? {2 add} if
+	Width dup ovalpath
+	gsave ValueColor SetColor fill grestore
+	Color SetColor stroke
+} cdef
+
+/EraseValueScroll {	% --
+	-1 RelValue Height Width 2 mul sub 2 sub mul Width 2 div add 1 sub
+	Vertical? {2 add} if
+	Width 2 add dup rectpath FillColor SetColor fill
+	Width 2 div dup moveto
+	0 Height Width sub rlineto Color SetColor stroke
+} cdef
+
+/DrawActiveScroll {
+	DrawInActiveScroll
+	DrawValueScroll
+} cdef
+
+%
+% Optional value conversion
+%
+
+(value -- string
+Convert the integer value to
+a string for display.)
+
+/ConvertValue {	% val -- string
+	32 string Cvs
+} mdef
+
+%
+% Drawing the slider.
+%
+
+(--
+Draw the slider.)
+
+/Draw {	% --
+	NeedsDraw? {
+		gsave newpath
+		SliderType /Bar eq {
+			Active? {DrawActiveBar} {DrawInActiveBar} ifelse
+		} {
+		SliderType /Scroll eq {
+			10 dict begin
+			Active? {DrawActiveScroll} {DrawInActiveScroll} ifelse
+			end
+		} {
+		} ifelse} ifelse
+		grestore
+	} if
+} mdef
+
+%######################################################################
+% Interaction
+
+%
+% Bar slider interaction
+%
+
+/OnMouseBar {	% --
+	LastX LastY {
+		Vertical? {
+			exch pop Height
+		} {
+			pop Width
+		} ifelse
+		exch MaxValue MinValue sub mul exch div MinValue add
+		SetValue
+	} GetAnimated waitprocess pop
+} cdef
+
+%
+% Scroll slider interaction
+%
+
+/OnMouseScroll {
+	10 dict begin
+	Vertical? not {
+		0 Height translate
+		-90 rotate
+		Width Height /Width exch def /Height exch def
+	} if
+	LastY Width 2 div le {
+		EraseValueScroll
+		/Value Value 1 sub MinValue max store
+		DrawValueScroll
+	} {
+	LastY Height Width 2 div sub ge {
+		EraseValueScroll
+		/Value Value 1 add MaxValue min store
+		DrawValueScroll
+	} {
+		LastX LastY {
+			exch pop
+			Width sub
+			Height Width 2 mul sub div MaxValue MinValue sub mul
+			MinValue add round MinValue max MaxValue min
+			dup Value ne {
+				EraseValueScroll
+				/Value exch store
+				DrawValueScroll
+			} {pop} ifelse
+		} GetAnimated waitprocess pop
+	} ifelse} ifelse
+	end
+} cdef
+
+%
+% Slider interaction
+%
+
+/OnMouse {	% --
+	Editable? Active? and {
+		SetCanvas gsave initgraphics InitMatrix
+		Value
+		SliderType /Bar eq {OnMouseBar} {
+		SliderType /Scroll eq {OnMouseScroll} {
+		} ifelse} ifelse
+		SetCanvas initgraphics InitMatrix
+		Value ne {
+			[Value] /Action Self Send
+		} if
+		grestore
+	} if
+} cdef
+
+%######################################################################
+% Change the value of the slider
+
+(value --
+Change the value of the slider. The
+value must lie between the minvalue
+and maxvalue of the slider. See
+'SetRange'.)
+
+/SetValue {	% val --
+	round cvi MaxValue min MinValue max dup Value ne {
+		/Value exch store 
+		Draw
+	} {pop} ifelse
+} mdef
+
+(minvalue value maxvalue --
+Change the range of the slider. The
+minvalue must be less or equal to the
+maxvalue. The value must lie between
+the min and max values.)
+
+/SetRange {	% min value max --
+	10 dict begin
+	/Max exch round cvi def
+	exch
+	/Min exch round cvi Max min def
+	/Val exch round cvi Min max Max min def
+	MaxValue Max ne MinValue Min ne or Value Val ne or {
+		/MinValue Min store
+		/Value Val store
+		/MaxValue Max store
+		Draw
+	} if
+	end
+} mdef
+
+%######################################################################
+% Called when the size of the slider changes.
+
+(--
+Called when the size of the slider changes.
+The slider will become 'vertical' when the
+height exceeds the width.)
+
+/OnSize {	% --
+	/Vertical? Width Height lt store
+} mdef
+
+%######################################################################
+% Info
+
+(--
+Show info on the slider.)
+
+/Info {		% --
+	NIL /Init /SliderInfo Send
+} mdef
+
+dictend DefineClass
+

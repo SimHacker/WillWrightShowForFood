@@ -1,0 +1,226 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/StackMgr.stack: the stack manager: open stacks, the trash, zapping
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/StackMgr.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (StackMgr) (/TrashChange {NIL /OnOpen /Trash Send} def
+/StackDictChange {NIL /OnOpen /Stacks Send} def) BO
+        [ 1 0 0 1 0 0 ] 501 334 null null DG
+        /HelpText (This stack shows the stacks which are loaded into the system.) def
+        /Objects [ /Button (#IconifyButton) (/Action {	% --
+	NIL /IconifyStack MyStack Send
+} def
+
+/OnMouse {	% --
+	NeedsDraw? {
+		DrawingData null eq {/OnMouse super send} {
+			Path {
+				/Value 0 3 -1 roll 
+				{1 add} if store Draw
+			} TrackMouse {
+				/Value 0 store Draw
+				[Value] /Action Self Send
+			} if
+		} ifelse
+	} if
+} def) BO
+            [ 1 0 0 1 460 310 ] 20 20 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+            /HelpText (This is the close button. Press this button to iconify the stack.) def
+            /GlueN true def
+            /GlueE true def
+            /GlueS false def
+            /GlueW false def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                336 472 ME ED def
+            /Alternating? true def
+        DO /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (#1) (/Action {	% --
+	MyStack HideStack
+} def) BO
+                [ 1 0 0 1 405 10 ] 75 20 28 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+                /HelpText (Hit this button to dismiss the stack manager.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /List (Stacks) (/OnOpen {	% --
+	[StackDict {pop dup length string cvs} forall]
+	{gt} quicksort SetValue
+} def) BO
+                [ 1 0 0 1 30 45 ] 200 225 28 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [ (Clipboard)
+                    (ColorPallet) (HyperDraw-#1) (SaveStack) (StackFrameProps) (StackMgr)
+                    (StackProps) (SystemStatus) (Untitled) (abc) (system) ] () DC
+                /HelpText (This is the list of active stacks.) def
+                /FocusNr -1 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Selection [ ] def
+                /Exclusive? false def
+                /Required? false def
+                /Boxed? true def
+                /Editable? false def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /List (Trash) (version cvi 2 gt {
+/cmptm {cmptimeval} def
+/tm2min {currenttime timeval subtimeval aload pop
+	pop 6 div cvi 10 div} def
+} {
+/cmptm {sub} def
+/tm2min {currenttime sub 10 mul cvi 10 div} def
+} ifelse
+
+/OnOpen {	% --
+	[TrashDict {
+		exch pop dup /TrashTime get null eq {pop} if
+	} forall]
+	{/TrashTime get exch /TrashTime get exch cmptm 0 gt}
+	quicksort
+	[exch {
+		dup /ObjectName get 
+		exch /TrashTime get tm2min 0 max
+		\(% min -- %\) sprintf
+	} forall]
+	[TrashDict {
+		exch pop dup /TrashTime get null ne {pop} {
+			/ObjectName get \(never -- %\) sprintf
+		} ifelse
+	} forall	] append SetValue
+} def
+
+/ZapSelected {	% --
+	Selected {
+		\(-- \) search {pop pop} if cvn
+		dup \(zapping stack %\) sprintf ShowStatus
+		TrashDict 1 index null ?get
+		TrashDict 3 -1 roll undef
+		dup null ne {Destroy} {pop} ifelse
+	} forall TrashChanged
+} def) BO
+                [ 1 0 0 1 240 45 ] 245 225 28 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (8.5 min -- Help) (8.7 min -- Confirm) (25.9 min -- ScriptProps)
+                    (28.4 min -- OpenStack) ] () DC
+                /HelpText
+                    (This is the list of stacks in the trash. The times indicate the remaining time before they are zapped from memory.)
+                    def
+                /FocusNr -1 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Selection [ ] def
+                /Exclusive? false def
+                /Required? false def
+                /Boxed? true def
+                /Editable? true def
+                /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#4) () BO
+                [ 1 0 0 1 30 270 ] 130 25 28 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Loaded) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#6) () BO
+                [ 1 0 0 1 240 270 ] 130 25 28 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Trash) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#7) (/Action {	% --
+	NIL /ZapSelected /Trash Send
+} def) BO
+                [ 1 0 0 1 325 10 ] 75 20 28 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Really Zap) DC
+                /HelpText (Hit this button to zap the selected stacks from the Trash.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Fri 31 Jan 1992 13:56) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 500 332 false Bl false Wh 1 DR [ MX 0 0 500 332 false Bl true 1 0.87
+            0.75 1 RE MX 6 303 109.475 26.3982 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
+            (Stack Manager) ] TE MX 8 304.2 109.475 26.3973 true 1 0 0 false Wh 1 (Times-Italic)
+            /Left [ (Stack Manager) ] TE MX 8 304 480 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI MX
+            220 0 280 172 false Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 312 0 188 112
+            false Bl true 1 0.5 0.5 1 [ 0 0 188 0 188 112 ] PO MX 0 0 500 332 true Bl false Wh 1 RE
+            ] 112 288 ME ED def
+        /StackPath { 0 0 moveto 0 333 lineto 501 333 lineto 501 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 302 def
+        /ScreenY 263 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

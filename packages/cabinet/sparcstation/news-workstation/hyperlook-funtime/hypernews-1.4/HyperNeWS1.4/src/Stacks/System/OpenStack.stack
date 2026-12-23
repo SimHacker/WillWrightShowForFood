@@ -1,0 +1,113 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (OpenStack) BO
+DS (?) (Thu 20 Sep 1990 12:17) 32 602 false true false false true 400 300 
+(arthur) /EditText (StackNameField) BO
+150 70 225 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true true [ () ] () /Left
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true true true true false 0.6 0.6 0.6 0.75 BL 
+WH 0 0 0 10 LD
+DO
+/OnAscii {
+    dup ( .\t()#) Member not {
+        /OnAscii SuperDo
+    } {pop} ifelse
+} def
+
+/Action { 
+    dup () ne { 
+        /hourg MyCanvas SetCursor
+        cvn FindStack dup null ne { 
+            [0] /Action /Cancel Send
+            ShowStack 
+        } { 
+            [0] /SelectLine Self Send
+            SysBeep
+        } ifelse 
+        /hand2 MyCanvas SetCursor 
+    } { 
+        [0] /Action /Cancel Send pop 
+    } ifelse 
+}  def
+    
+/OnOpen { 
+    () SetValue AcceptFocus 
+} def
+$
+5 2 BD
+MX 0 0 408 172 false BL false WH 1 DR [
+MX 0 0 408 172 true BL true 1 0.68 0.45 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 124 true BL true WH 1 0 LI
+MX 60 172 348 0 true BL true WH 1 0 LI
+MX 408 172 0 -172 true BL true WH 1 0 LI
+MX 408 0 -348 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 147 118 228 0 true 0.95 0.5 0.55 1 true 1 0.72 0.65 1 1 0 LI
+MX 81.159 124 119.13 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ (Open\
+ Stack) ] TE
+MX 83 126 119.13 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ (Open\
+ Stack) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] LD
+DO
+$
+[ /PullDown (StackList) BO
+150 70 0 30 /Times-Roman 18 BL WH true false [ (Applications) (ClassBrowser) 
+(Clipboard) (ColorPallet) (Confirm) (Console) (EditTextInfo) (ErrorMessage) 
+(ExitHyperNeWS) (Fade2Black) (FindString) (HyperDraw) (Introduction) 
+(NewObjects) (OpenFile) (OpenStack) (ScriptInfo) (StackInfo) (SystemInfo) 
+(Terminal) (Terminal-#1) (UntitledIcon) (system) ] (pulldown) 3 0.4 0.4 0.4 0
+false LD
+DO
+/OnOpen {
+    [
+        StackDict {
+            /Updated? get exch
+            32 string cvs exch {( (*)) append} if
+        } forall
+    ] Sort SetValue
+} def
+
+/Action {   % string --
+    ( (*)) search {exch pop exch pop} if
+    [1 index] /SetValue /StackNameField Send
+    [exch] /Action /StackNameField Send
+} def
+$
+/Button (Cancel) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Cancel) 0 14 /Push null
+LD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+1 #g /EditText (#43) BO
+70 75 75 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Name:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 LD
+DO
+/Action {
+    NIL /OnMouse /StackList Send
+} def
+$
+] LD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 173 
+lineto 60 173 lineto 409 173 lineto 409 173 lineto 409 0 lineto 409 0 lineto 60
+0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0 24 lineto closepath }
+LD
+DO
+/Init { 
+    NIL /OnOpen /StackNameField Send Self ShowTempStack 
+} def
+$
+HNEnd

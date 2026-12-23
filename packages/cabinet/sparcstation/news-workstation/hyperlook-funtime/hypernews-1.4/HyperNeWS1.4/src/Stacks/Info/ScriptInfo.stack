@@ -1,0 +1,177 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (ScriptInfo) BO
+DS (?) (Thu 20 Sep 1990 10:11) 32 390 false true false false false 400 300 
+(arthur) /EditText (ScriptField) BO
+150 25 515 285 /Screen 12 BL 0.88 0.88 0.88 1 true true [ () ] () /Left true 0 0
+0 0 0 19 [ [ 0 0 0 ] ] true false true true false 0.596 0.596 0.596 0.75 BL
+0.88 0.88 0.88 1 0 -18 0 10 32 SD
+DD
+DO
+
+/OnAscii {
+    dup 27 eq {
+        [false] /DrawPushButton /set Send
+        pop [0] /Action /set Send
+        [true] /DrawPushButton /set Send
+    } {/OnAscii SuperDo} ifelse
+} def
+$
+5 9 BD
+MX 0 0 700 384 false BL false WH 1 DR [
+MX 0 0 700 384 true BL true 1 0.89 0.76 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 300 true BL true WH 1 0 LI
+MX 60 384 640 0 true BL true WH 1 0 LI
+MX 700 384 0 -384 true BL true WH 1 0 LI
+MX 700 0 -640 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 77.53 336.6 173.3359 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (S c r i p t  I n f o) ] TE
+MX 79.53 337.6 173.3359 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (S c r i p t  I n f o) ] TE
+MX 145 330 520 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ /Button (done) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action { 
+    MyStack HideStack 
+} def
+$
+/EditText (ObjectField) BO
+280 340 385 25 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ 
+(Fade2Black:EditText\(InputText\)) ] () /Center false 0 0 0 0 0 1 [ [ 0 30 0 ] ]
+false false false false false 0.596 0.596 0.596 0.75 BL 1 0.89 0.76 1 0 -4 0 10
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+[ 1 #g /EditText (EditText) BO
+70 290 70 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Action:) ] 
+() /Right false 0 0 0 0 0 1 [ [ 0 7 0 ] ] false false false false true 0.596
+0.596 0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/Button (set) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Set) 0 14 /Push null 32
+SD
+DD
+DO
+
+/Action { 
+    &ScriptInf /ScriptField LookupObject /Value get PutScript
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#3) BO
+21 #g [ /Button (#4) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Script) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    NIL /GoHomeCard ParentSend
+} def
+$
+/EditText (#5) BO
+140 200 540 120 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Error in\
+ Script, the following names are used by the system and are not allowed in a\
+ Script.) (Make sure that all these protected names are deleted from your\
+ script before saving the stack otherwise you might not be able to reload it!)
+] () /Left false 0 0 0 0 0 5 [ [ 0 72 0 ] [ 72 20 0 ] [ 0 70 1 ] [ 70 69 1 ] ]
+false false false false true 0.596 0.596 0.596 0.75 BL WH 0 -4 0 10 32 SD
+DD
+DO
+$
+/EditText (InvalidNames) BO
+325 40 310 180 /Screen 14 BL 0.896 0.896 0.896 1 true false [ (add) ] () /Left
+true 0 0 0 0 0 10 [ [ 0 3 0 ] ] false false false true false 0.596 0.596 0.596
+0.75 BL WH 0 -9 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (ErrorCard) BO
+21 #g [ /Button (#8) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Script) 0 14 /Push null
+32 SD
+DD
+DO
+
+/Action { 
+    NIL /GoHomeCard ParentSend
+} def
+$
+/EditText (#9) BO
+140 200 540 120 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (An error\
+ occurred while loading the script. The script is not loaded!) () (Please fix\
+ the error before saving your stack.) ] () /Left false 0 0 0 0 0 5 [ [ 0 69 0 ]
+[ 0 0 1 ] [ 0 46 2 ] ] false false false false true 0.596 0.596 0.596 0.75 BL 
+WH 0 -4 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 385 lineto 60 385 lineto 701 385 lineto 701 385 lineto
+701 0 lineto 701 0 lineto 60 0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0
+24 lineto closepath }
+32 SD
+DD
+DO
+
+/Init { 
+    % define the object
+    /&ScriptInf Sender gdef 
+
+    % set the object name
+    [&ScriptInf Object2Str] /SetValue /ObjectField Send 
+
+    % Set the script
+    [&ScriptInf GetScript] /SetValue /ScriptField Send 
+    Self ShowTempStack 
+} def
+
+/InvalidNames {     % listofnames --
+    Init 
+    [exch {100 string Cvs} forall] [exch]
+    /SetValue /InvalidNames Send
+    [1] /GotoCard Self Send
+} def
+
+/ErrorInScript {
+    [/ErrorCard] /GotoCard Self Send
+} def
+$
+HNEnd

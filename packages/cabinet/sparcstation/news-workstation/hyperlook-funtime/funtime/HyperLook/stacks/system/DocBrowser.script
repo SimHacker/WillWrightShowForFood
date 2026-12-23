@@ -1,0 +1,163 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/DocBrowser.script: the DocBrowser's script
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/DocBrowser.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/MyPrinterCmd { PrinterCmd } def
+/CurrentClass /HyperLook def
+/OnOpen { CurrentClass GotoClass pop } def
+/DocumentClassMethod {
+    MyStack ShowStack
+    [ 1 ] /SetValue /Inherited Send
+    exch GotoClass pop [ exch dup length string cvs ] /MaybeDocument [ /CurrentVariableNames
+        /CurrentMethodNames ] Send
+} def
+/QuickFindClass {
+    shareddict begin
+        ClassDict begin
+            dup where { exch get dup isclass? not { pop null } if } { pop null } ifelse
+        end
+    end
+} def
+/FindClass { dup QuickFindClass dup null eq { pop FindBaseClass } { exch pop } ifelse } def
+/UniqueSort { { gt } quicksort pause [ exch { 2 copy eq { pop } if } forall ] pause } def
+/DocClasses {
+    [ [ 3 -1 roll MyStack /Inherited FindObject /Value get 0 ne {
+        dup /ParentDictArray get aload length 1 add -1 roll
+    } if
+    ] arrayreverse { dup /Documentation known not { pop } if } forall
+    ] pause
+} def
+/GotoClass {
+    true exch dup type /stringtype eq { cvn } if
+    FindClass dup null eq { beep pop CurrentClass FindClass exch pop false exch } if
+    dup /ClassName get /CurrentClass 1 index def
+    (%) sprintf [ exch ] /SetValue /CurrentClassName Send
+    [ [ 2 index /ParentDictArray get arrayreverse { /ClassName get (%) sprintf } forall
+    ] ] /SetValue /CurrentSuperClassNames Send
+    pause [ [ 2 index /SubClasses get {
+        dup /ClassName known {
+            /ClassName get shareddict begin
+                ClassDict begin
+                    dup where end
+                end
+                { pop (%) sprintf } { pop } ifelse
+        } { pop } ifelse
+    } forall
+    ] UniqueSort ] /SetValue /CurrentSubClassNames Send
+    dup DocClasses [ [ 2 index {
+        /c exch def
+        c /Documentation get {
+            (
+)
+            search { 3 1 roll pop pop } if
+            (--) search { pop pop pop (%) sprintf } { pop pop } ifelse
+        } forall
+    } forall
+    ] UniqueSort ] /SetValue /CurrentMethodNames Send
+    pause [ [ 2 index {
+        /c exch def
+        c /Documentation get {
+            (
+)
+            search { 3 1 roll pop pop } if
+            (--) search { pop pop pop pop } { pop (%) sprintf } ifelse
+        } forall
+    } forall
+    ] UniqueSort ] /SetValue /CurrentVariableNames Send
+    pop pop [ /c CurrentClass QuickFindClass def
+    DocumentClassString CurrentClass (======== Documentation for % ========
+%) sprintf ] /SetValue /CurrentDocText Send
+} def
+/IndentStr { [ exch Str2Text { (	%) sprintf } forall ] Text2Str } def
+/DocumentMethod { DocumentMethodString [ exch ] /SetValue /CurrentDocText Send } def
+/DocumentMethodString {
+    dup type /stringtype eq { cvn } if
+    CurrentClass FindClass DocClasses nullstring exch {
+        /c exch def
+        c /Documentation get dup 3 index known {
+            2 index get IndentStr c /ClassName get 3 index exch (==== /% /% ====
+%
+
+%) sprintf
+        } { pop } ifelse
+    } forall
+    exch pop pause
+} def
+/DocumentVariable { DocumentVariableString [ exch ] /SetValue /CurrentDocText Send } def
+/DocumentVariableString {
+    dup type /stringtype eq { cvn } if
+    CurrentClass FindClass DocClasses nullstring exch {
+        /c exch def
+        c /Documentation get dup 3 index known {
+            2 index get 2 index { load } c send
+            dup type /stringtype eq { dup length 30 gt { length (string\(%\)) sprintf } if } if
+            (Value: %
+%)
+            sprintf IndentStr c /ClassName get 3 index exch () c /persistentdict {
+                nulldict
+            } ?get 3 index known { (persistent ) append } if
+            c /Instance { nullarray } ?get 3 index arraycontains? { (instance ) append } if
+            3 1 roll (==== /% /% %====
+%
+
+%) sprintf
+        } { pop } ifelse
+    } forall
+    exch pop pause
+} def
+/DocumentClassString {
+    { /ClassDocumentation where { pop ClassDocumentation (
+
+) append } { (
+
+) } ifelse } c send
+    c /ParentDictArray get dup type /arraytype eq {
+        dup length 0 eq { pop null } { dup length 1 sub get } ifelse
+    } if
+    dup null eq { pop (\(none\)) } { /classname exch send } ifelse
+    (SuperClass: %
+)
+    sprintf append (SubClasses:) [ /SubClasses c send
+    { dup length 0 eq { pop } { /classname exch send (%) sprintf } ifelse } forall
+    ] UniqueSort { exch (% %) sprintf } forall
+    append
+} def
+/CurrentSubClasses { [ CurrentClass FindClass CurrentSubClasses2 ] } def
+/CurrentSubClasses2 { begin ClassName (%) sprintf SubClasses end { CurrentSubClasses2 } forall } def
+/PrintAll { MyPrinterCmd pipe exch pop /f exch def PrintAllSub f closefile /f null def } def
+/PrintAllSub {
+    [ 0 ] /SetValue /Inherited Send
+    /OldClass CurrentClass def
+    f (
+) writestring f flushfile CurrentSubClasses UniqueSort {
+        dup QuickFindClass null eq { pop } {
+            GotoClass { PrintClassSub [ 0 250000 ] sleep } if
+            f (\014
+) writestring f flushfile
+        } ifelse
+    } forall
+    OldClass GotoClass pop
+} def
+/PrintClass { MyPrinterCmd pipe exch pop /f exch def PrintClassSub f closefile /f null def } def
+/PrintClassSub {
+    /c CurrentClass FindClass def
+    CurrentClass (======== Documentation for % ========
+) sprintf f exch writestring DocumentClassString f exch writestring f (
+
+) writestring f (
+====== Variables ======
+
+) writestring MyStack /CurrentVariableNames FindObject /Value get {
+        DocumentVariableString f exch writestring pause
+    } forall
+    f (
+====== Methods ======
+
+) writestring MyStack /CurrentMethodNames FindObject /Value get {
+        DocumentMethodString f exch writestring pause
+    } forall
+    /c null def
+    f flushfile
+} def

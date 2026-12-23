@@ -1,0 +1,185 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (Movie) BO
+DS (Wed 26 Jul 1989 18:54) (Thu 20 Sep 1990 11:43) 313.0 372.0 false false
+false true false 400 300 (arthur) null 5 9 BD
+MX 0 0 444 288 true BL false WH 1 DR [
+MX 0 0 444 288 false BL true 1 0.72 0.65 0.75 1 RE
+MX 8 8 428 180 true BL true 1 0.89 0.76 1 1 RE
+MX 0 0 444 288 true BL false WH 1 RE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /Slider (SpeedSlider) BO
+90 135 130 25 /Times-Roman 18 BL 1 0.69 0.71 1 true false 9 () true false false
+true 1 40 0.95 0.5 0.55 0.25 0.7 0.7 0.7 0.75 /Bar 32 SD
+DD
+DO
+/Action {
+    [exch] /SetSpeed /MovieField Send
+} def
+$
+/EditText (#5) BO
+25 130 60 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Speed) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#6) BO
+90 75 130 25 /Times-Roman 18 BL 1 0.69 0.71 1 true false 0 (Start) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    NIL /OnOpen /MovieField Send
+} def
+$
+/Button (#7) BO
+90 35 130 25 /Times-Roman 18 BL 1 0.69 0.71 1 true false 0 (Stop) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /OnClose /MovieField Send
+} def
+$
+/EditText (#8) BO
+30 200 385 55 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (An example\
+ of an animated image.) (Starring Dr. Pete Mowforth of the Turing Institute.) ]
+() /Center false 0 0 0 0 0 2 [ [ 0 32 0 ] [ 0 51 1 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/Action {
+    NIL /ToFront MyStack Send
+} def
+$
+/Button (MovieField) BO
+280 35 130 130 /Times-Roman 18 BL 1 1 1 0.75 true false 6 (Button) 10 14 /Drawing
+null 32 SD
+DD
+DO
+/ImgDir (HNHOME) getenv (/share/images/) append def
+/Timer null def
+/Value 0 def
+/Speed 10 def
+
+/Images [
+    1 1 16 {
+        [ImgDir 3 -1 roll] (%pete%.img) exch sprintf LoadImage
+        pause
+    } for
+] def
+
+/DrawImage {
+    gsave
+        SetCanvas
+        128 128 scale
+        Images Value get imagecanvas
+        pause
+    grestore
+} def
+
+/Draw {DrawImage} def
+
+/Tick {
+    Value 1 add 16 mod /Value exch store
+    DrawImage
+} def
+
+/SetSpeed { % speed --
+    dup /Speed exch def
+    10 dict begin
+    /Stopped? true def  % avoid error in awaitevent
+    Timer null ne {Timer StopTimer} if
+    1 150 div exch div {Tick} exch StartTimer
+    /Timer exch store
+    end
+} def
+
+/OnOpen {
+    Speed SetSpeed
+    [Speed] /SetValue /SpeedSlider Send
+} def
+
+/OnClose {
+    Timer null ne {
+        Timer StopTimer
+        /Timer null store
+    } if
+} def
+$
+/Button (IconifyButton) BO
+390.0 255.0 20.0 20.0 /Times-Roman 18 BL 1 0.72 0.65 0.75 true false 0 () 10 14
+/Drawing BD
+MX 0 0 33.0 16.0 true BL false WH 1 DR [
+MX 0.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 4.0 4.0 8 8 true BL false WH 1 0 LI
+MX 8.0 0.0 8 8 true BL false WH 1 0 LI
+MX 4.0 0.0 12 12 true BL false WH 1 0 LI
+MX 0.0 4.0 12 12 true BL false WH 1 0 LI
+MX 0.0 8.0 8 8 true BL false WH 1 0 LI
+] ME
+MX 17.0 0.0 16.0 16.0 true BL false WH 1 DR [
+MX 1.0 5.0 4 2 true BL true WH 1 0 LI
+MX 11.0 9.0 4 2 true BL true WH 1 0 LI
+MX 11.0 7.0 4 -2 true BL true WH 1 0 LI
+MX 1.0 11.0 4 -2 true BL true WH 1 0 LI
+MX 2.0 8.0 3 0 true BL true WH 1 0 LI
+MX 11.0 8.0 3 0 true BL true WH 1 0 LI
+MX 8.0 5.0 0 -3 true BL true WH 1 0 LI
+MX 8.0 14.0 0 -3 true BL true WH 1 0 LI
+MX 11.0 15.0 -2 -4 true BL true WH 1 0 LI
+MX 7.0 5.0 -2 -4 true BL true WH 1 0 LI
+MX 9.0 5.0 2 -4 true BL true WH 1 0 LI
+MX 5.0 15.0 2 -4 true BL true WH 1 0 LI
+MX 7.0 9.0 2 -2 true BL true BL 1 OV
+MX 10.0 6.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 16.0 6 -6 true BL false WH 1 0 LI
+MX 0.0 0.0 6 6 true BL false WH 1 0 LI
+MX 10.0 10.0 6 6 true BL false WH 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /IconifyStack MyStack Send
+} def
+
+/OnOpen {
+    0 SetValue
+} def
+
+/OnStackSize {
+    null null 30 5 Position
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /EditText (StaticText) BO
+20 255 65 25 /Helvetica-BoldOblique 16 BL 1 0.72 0.65 0.5 true false [ (Movie) ]
+() /Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL 1 0.72 0.65 1 0 0 0 10 32 SD
+DD
+DO
+/Action {
+    NIL /ToFront MyStack Send
+} def
+$
+] { 0 0 moveto 0 289 lineto 445 289 lineto 445 0 lineto closepath closepath }
+32 SD
+DD
+DO
+$
+HNEnd

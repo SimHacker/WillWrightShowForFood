@@ -1,0 +1,1019 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityBudget.stack: the budget window: taxes, the funds for roads, police and fire
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityBudget.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5e0 HLBEGIN
+    /Stack (SimCityBudget) (\(SimCityBudget.script\) IncludeScript) BO
+        [ 1 0 0 1 0 0 ] 482 313 null null DG
+        /Objects [
+            %%authoring: the stack editor; the runtime build leaves it out
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+            %%end authoring
+            /Button (#6) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    Width 13 Size
+    28 null 28 0 Position
+} def) BO
+            [ 1 0 0 1 28 300 ] 426 13 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 1360 10 false Bl false Wh 1 DR [ 2.65625e0 0 0 1 0 0 512 10 false
+                Bl false Wh 1 DR [ MX 0 10 512 -6 false Bl true 0.81e0 0.81e0 0.81e0 1 RE MX 512 0
+                -512 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI MX 0 10 512 0 true Bl false Wh 1 0
+                LI MX 0 4 512 0 true Bl false Wh 1 0 LI MX 0 3 512 0 true Wh false Wh 1 0 LI ] ME ]
+                ME ED def
+            /Alternating? false def
+        DO /Button (#48) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    0 null null 0 Position
+} def) BO
+            [ 1 0 0 1 0 283 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ MX 0 0 28 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 0 0 6 0 6 22 28 22 28 28 0
+                28 ] PO MX 0 28 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI MX 10 8 10 10 false Bl
+                false Wh 1 DR [ 1.25e0 0 0 1.25e0 0 10 8 -8 true 0.37e0 0.37e0 0.37e0 true 0.68e0
+                0.68e0 0.68e0 1 135 315 PI 1.25e0 0 0 1.25e0 0 10 8 -8 true Bl true 0.37e0 0.37e0
+                0.37e0 1 315 135 PI 1.25e0 0 0 1.25e0 7.5e0 8.75e0 -5 -5 true 0.31e0 0.31e0 0.31e0
+                true 0.31e0 0.31e0 0.31e0 1 0 LI 1.25e0 0 0 1.25e0 8.75e0 7.5e0 -5 -5 true 0.75e0
+                0.75e0 0.75e0 true 0.75e0 0.75e0 0.75e0 1 0 LI ] ME MX 26 18 2 0 true 0.37e0 0.37e0
+                0.37e0 false Wh 1 0 LI MX 10 0 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI -1
+                3.67382e-16 -3.67382e-16 -1 10 2 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR
+                MX 7 0 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO MX 6 0 22 22 true Bl false Wh
+                1 [ 22 22 0 22 0 0 ] PO MX 0 0 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ]
+                ME ED def
+            /Alternating? false def
+        DO /Button (#38) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    null null -1 0 Position
+} def) BO
+            [ 1 0 0 1 453 283 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 6 false Bl true 0.81e0 0.81e0 0.81e0 1
+                [ 28 6 28 0 0 0 6 6 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 28 6 28 false Bl true
+                0.56e0 0.56e0 0.56e0 1 [ 6 28 6 6 0 0 0 28 ] PO -1.83691e-16 -1 1 -1.83691e-16 28 28
+                6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -4.89843e-16 4.89843e-16 1 8 8 10 10
+                false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME -1.83691e-16 -1 1 -1.83691e-16
+                18 2 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1.83691e-16 -1 1 -1.83691e-16 0
+                18 0 2 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI 5.51073e-16 1 -1 5.51073e-16 2 18
+                -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 AR -1.83691e-16 -1 1 -1.83691e-16 0
+                21 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO -1.83691e-16 -1 1 -1.83691e-16 0
+                22 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO -1.83691e-16 -1 1 -1.83691e-16 0
+                28 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#33) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    0 27 null 28 Position
+} def) BO
+            [ 1 0 0 1 0 27 ] 12 258 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
+                1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
+                -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 4 #g 5 #g 6 #g 7 #g 8 #g ] ME ]
+                ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#9) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    12 Height Size
+    null 27 -1 28 Position
+} def) BO
+            [ 1 0 0 1 471 27 ] 12 258 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 10.92e0 1361.92e0 false Bl false Wh 1 DR [ MX 0 0 10.92e0
+                1361.92e0 false Bl false Wh 1 DR [ MX 0 1361.92e0 0 -4 false Bl true 0.56e0 0.56e0
+                0.56e0 1 0 LI 3.06152e-16 1 -1 3.06152e-16 10.92e0 0 1361.92e0 10 false Bl false Wh
+                1 DR [ -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0 512 -6 false Bl true 0.56e0
+                0.56e0 0.56e0 1 RE -2.66e0 3.25745e-16 -1.22461e-16 -1 4.3869e-05 10 -512 0 true
+                0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0
+                512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 6 512 0
+                true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 7 512 0 true
+                Wh false Wh 1 0 LI ] ME ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#71) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    0 0 null null Position
+} def) BO
+            [ 1 0 0 1 0 0 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
+                0 6 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 6 28 6 6 0 0 0 28 ] PO 6.12303e-17 1
+                -1 6.12303e-17 0 0 6 -6 true Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16
+                2.44921e-16 1 10 10 10 10 false Bl false Wh 1 DR [ 15 #g 16 #g 17 #g 18 #g ] ME
+                6.12303e-17 1 -1 6.12303e-17 10 26 2 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI
+                6.12303e-17 1 -1 6.12303e-17 28 10 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI
+                -4.28612e-16 -1 1 -4.28612e-16 26 10 -16 -16 true 0.37e0 0.37e0 0.37e0 false Wh 1 0
+                AR 6.12303e-17 1 -1 6.12303e-17 28 7 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO
+                6.12303e-17 1 -1 6.12303e-17 28 6 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO
+                6.12303e-17 1 -1 6.12303e-17 28 0 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ]
+                ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#46) (\(SimCityCorner.script\) IncludeScript
+
+/OnStackSize {
+    30 30 Size
+    null 0 -1 null Position
+} def) BO
+            [ 1 0 0 1 453 0 ] 30 30 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window corner.
+Clicking on it brings the window to the top and lets you resize the corner.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
+                DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
+                [ 0 0 6 0 6 22 28 22 28 28 0 28 ] PO -1 1.22461e-16 -1.22461e-16 -1 28 0 6 -6 true
+                Bl true 0.43e0 0.43e0 0.43e0 1 0 LI 1 -2.44921e-16 2.44921e-16 1 8 10 10 10 false Bl
+                false Wh 1 DR [ 1.25e0 0 0 1.25e0 0 10 8 -8 true 0.37e0 0.37e0 0.37e0 true 0.68e0
+                0.68e0 0.68e0 1 135 315 PI 1.25e0 0 0 1.25e0 0 10 8 -8 true Bl true 0.37e0 0.37e0
+                0.37e0 1 315 135 PI 1.25e0 0 0 1.25e0 7.5e0 8.75e0 -5 -5 true 0.31e0 0.31e0 0.31e0
+                true 0.31e0 0.31e0 0.31e0 1 0 LI 1.25e0 0 0 1.25e0 8.75e0 7.5e0 -5 -5 true 0.75e0
+                0.75e0 0.75e0 true 0.75e0 0.75e0 0.75e0 1 0 LI ] ME -1 1.22461e-16 -1.22461e-16 -1 2
+                10 2 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -1 1.22461e-16 -1.22461e-16 -1 18
+                28 0 2 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI 1 -4.89843e-16 4.89843e-16 1 18 26
+                -16 -16 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 AR -1 1.22461e-16 -1.22461e-16 -1 21
+                28 21 21 true Wh false Wh 1 [ 21 21 0 21 0 0 ] PO -1 1.22461e-16 -1.22461e-16 -1 22
+                28 22 22 true Bl false Wh 1 [ 22 22 0 22 0 0 ] PO -1 1.22461e-16 -1.22461e-16 -1 28
+                28 28 28 true Bl false Wh 1 [ 28 28 0 28 0 0 ] PO ] ME ] ME ED def
+            /Alternating? false def
+        DO /Button (#32) (\(SimCityEdge.script\) IncludeScript
+
+/OnStackSize {
+    Width 13 Size
+    28 -1 28 null Position
+} def) BO
+            [ 1 0 0 1 28 -1 ] 426 13 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+            /HelpText (This is a window edge.
+Clicking on it brings the window to the top and lets you drag it around.) def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 1361.92e0 10 false Bl false Wh 1 DR [ MX 0 0 1361.92e0 10 false
+                Bl false Wh 1 DR [ -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0 512 -6 false Bl
+                true 0.56e0 0.56e0 0.56e0 1 RE -2.66e0 3.25745e-16 -1.22461e-16 -1 4.3869e-05 10
+                -512 0 true 0.75e0 0.75e0 0.75e0 false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1
+                1361.92e0 0 512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1
+                1361.92e0 6 512 0 true Bl false Wh 1 0 LI -2.66e0 3.25745e-16 -1.22461e-16 -1
+                1361.92e0 7 512 0 true Wh false Wh 1 0 LI ] ME ] ME ED def
+            /Alternating? false def
+        DO /SimCityMenuButton (#7) (\(SimCityWMMenu.script\) IncludeScript) BO
+            [ 1 0 0 1 30 284 ] 16 16 0 #g null DG
+            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false [ 5 ] null DC
+            /HelpText [ (This is a stack window menu.
+Pressing the right mouse button pop) (s up a menu of stack management commands.
+
+SimCity:
+	Display fas) (cinating and vital information
+	about SimCity, DUX, and Maxis.
+H) (yperLook:
+	Display witty and profound details about
+	HyperLook, ) (the user interface system from
+	The Turing Institute that suppor) (ts SimCity.
+Close:
+	Close this stack to an icon.
+Back:
+	Bury thi) (s stack underneath other windows.
+Refresh:
+	Redisplay the graphi) (cs in this stack.
+Hide:
+	Make this stack go away.
+Quit:
+	Termina) (te SimCity.
+
+Clicking the left button selects the menu's default) (, which is the one with the ring around it.
+You can change the m) (enu default when the menu's
+popped up, by pressing the control k) (ey.) ] MS def
+            /GlueN true def
+            /GlueE false def
+            /GlueS false def
+            /GlueW true def
+            /Cursor /ptr def
+            /MenuDefault 2 def
+        DO ] def
+        /CardList [ /Card (#5) (/HelpText
+\(This is the SimCity Budget Window.\)
+def) BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#2) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /HelpText (This is the SimCity Budget Window.) def
+            /Objects [ /Text (#16) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 14 252 ] 122 20 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Tax Rate Percent:) ()
+                    DC
+                /HelpText
+                    (The controls to the left set the tax rate. Press help over them for more information.)
+                    def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (BudgetTitle) (\(SimCityTitle.script\) IncludeScript) BO
+                [ 1 0 0 1 49 270 ] 376 31 91 #g null DG
+                /LucidaSans-Bold 18 1 1 1 rgbcolor 0 0 0 rgbcolor true false (Fiscal Budget) () DC
+                /HelpText (This is the window title. 
+Clicking on it brings the window to the top.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#63) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 226 227 ] 30 23 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (0%) () DC
+                /HelpText (0% is the minimum value of the slider.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#64) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 331 230 ] 35 20 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (20%) () DC
+                /HelpText (20% is the maximum value of the slider.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#18) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 21 219 ] 115 23 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Taxes Collected:) ()
+                    DC
+                /HelpText (The taxes collected last year.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (TaxesCollected) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 136 220 ] 85 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
+                    DC
+                /HelpText (The taxes collected last year.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap { txtformat lnmap } def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#20) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 136 178 ] 85 40 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Amount
+Requested) () DC
+                /HelpText
+                    (The three fields below show how much money is requested for each funding catagory.)
+                    def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 7 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#21) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 225 177 ] 85 40 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Amount
+Allocated) () DC
+                /HelpText [ (The three numeric fields below control how much money you alloca)
+                    (te for each funding catagory. It can't be more than the amount r) (equested.) ]
+                    MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 7 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#55) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 325 178 ] 30 19 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (0%) () DC
+                /HelpText (0% is the minimum value of the sliders.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#56) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 420 179 ] 45 20 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (100%) () DC
+                /HelpText (100% is the maximum value of the sliders.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#24) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 26 157 ] 110 20 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Fire Fund:) () DC
+                /HelpText [ (The funds allocated to fire departments.
+Each fire station costs) ( $100 per year.
+Allocating less than the requested amount will d) (ecrease the effective coverage of the fire station.
+) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (FireFundRequested) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 136 158 ] 85 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
+                    DC
+                /HelpText [ (The funds allocated to fire departments.
+Each fire station costs) ( $100 per year.
+Allocating less than the requested amount will d)
+                    (ecrease the effective coverage of the fire station.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap { txtformat lnmap } def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#66) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 225 160 ] 15 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false ($) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#26) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 26 127 ] 110 20 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Police Fund:) () DC
+                /HelpText [ (The funds allocated to police departments.
+Each police station c) (osts $100 per year.
+Allocating less than the requested amount wi)
+                    (ll decrease the effective coverage of the police station.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (PoliceFundRequested) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 136 128 ] 85 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
+                    DC
+                /HelpText [ (The funds allocated to police departments.
+Each police station c) (osts $100 per year.
+Allocating less than the requested amount wi)
+                    (ll decrease the effective coverage of the police station.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap { txtformat lnmap } def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#68) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 225 130 ] 15 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false ($) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#25) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 26 97 ] 110 20 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Trans. Fund:) () DC
+                /HelpText [ (The funds allocated to transportation system upkeep.
+Funding sli) (ghtly below 100% will cause slow, minor deterioration of the tra)
+                    (nsit system -- an occasional pothole or bad track section. Fundi)
+                    (ng between 90 and 75% will cause noticable damage -- many sectio)
+                    (ns of road and rail will be unusable. Funding below 75% will cau)
+                    (se rapid deterioation of your transit system.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (TransFundRequested) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 136 98 ] 85 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false ($0) ()
+                    DC
+                /HelpText [ (The funds allocated to transportation system upkeep.
+Funding sli) (ghtly below 100% will cause slow, minor deterioration of the tra)
+                    (nsit system -- an occasional pothole or bad track section. Fundi)
+                    (ng between 90 and 75% will cause noticable damage -- many sectio)
+                    (ns of road and rail will be unusable. Funding below 75% will cau)
+                    (se rapid deterioation of your transit system.) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap { txtformat lnmap } def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#67) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 225 100 ] 15 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false ($) () DC
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#27) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 21 22 ] 115 65 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Cash Flow:
+Previous Funds:
+
+Current Funds:) () DC
+                /HelpText [ (Cash Flow = Taxes Collected - Total Allocated Funds.
+It will be ) (a negative number if your yearly maintenance costs are greater t) (han your yearly tax intake.
+) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 11 27 28 65536 ] def
+                /EditLines 4 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (Funds) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 136 22 ] 85 66 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.81e0 0.81e0 0.81e0 rgbcolor true false (\001\003+$0\001\001
+$0
+
+$0) () DC
+                /HelpText [ (Cash Flow = Taxes Collected - Total Allocated Funds.
+It will be ) (a negative number if your yearly maintenance costs are greater t) (han your yearly tax intake.
+) ] MS def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap { txtformat lnmap } def
+                /EditLines 4 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? true def
+                /EditAutoIndent? true def
+                /Adjust /Right def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (HourGlass) (/SandProc null def
+
+/OnOpen {
+  StartSand
+} def
+
+/OnClose {
+  StopSand
+} def
+
+/StopSand {
+  SandProc null ne { SandProc killprocess } if
+} def
+
+/StartSand {
+  StopSand pause pause
+  0 SetValue
+  /SandProc { DoSand } fork def
+} def
+
+/SandSleep [3 0] def
+
+/DoSand {
+  0 1 7 {
+    SetValue
+    SandSleep sleep
+  } for
+  { pause pause SandDone } fork pop
+  /SandProc null def
+} def
+
+/SandDone {
+  Hide
+  NIL /Action /GoWithTheseFigures Send
+} def
+
+/Action {
+  StopSand Hide
+} def) BO
+                [ 1 0 0 1 407 220 ] 30 45 91 #g null DG
+                /Times-Roman 18 0.5e0 0.5e0 0.5e0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 2
+                    (Button) DC
+                /HelpText [ (This is an hour glass.
+When you bring up the budget window, or i)
+                    (t pops up itself, the sand start falling. When all the sand has )
+                    (passed through the hour glass, the budget window automatically g)
+                    (oes away and the simulator goes on with the current budget figur) (es.
+If you click on the hour glass, it will stop and go away, so) ( the budget window will stay up.
+) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 25 44 false Bl false Wh 1 DR [ MX 0 0 25 44 false Bl false Wh
+                    1 DR [ 0.96e0 0 0 1.05e0 1 2 23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [ 0
+                    38.0952e0 23.9583e0 38.0952e0 13.5417e0 19.0476e0 23.9583e0 -2.90644e-05
+                    -8.9407e-06 -2.12193e-05 10.4167e0 19.0476e0 ] PO 1 -2.44921e-16 2.44921e-16 1 3
+                    23 17 16 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 8 1.71445e-15 9 0 17 16 0
+                    16 ] PO MX 0 4 25 -4 false Bl true 0.49e0 0 0 1 RE MX 0 44 25 -4 false Bl true
+                    0.49e0 0 0 1 RE ] ME MX 0 0 25 44 false Bl false Wh 1 DR [ 0.96e0 0 0 1.05e0 1 2
+                    23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [ 0 38.0952e0 23.9583e0 38.0952e0
+                    13.5417e0 19.0476e0 23.9583e0 -2.90644e-05 -8.9407e-06 -2.12193e-05 10.4167e0
+                    19.0476e0 ] PO 1 -2.44921e-16 2.44921e-16 1 4 23 15 14 true 1 1 0.75e0 true
+                    0.35e0 0.35e0 0.35e0 1 [ 7 1.71445e-15 8 0 15 14 0 14 ] PO MX 0 44 25 -4 false
+                    Bl true 0.49e0 0 0 1 RE -1 1.22461e-16 -1.22461e-16 -1 21 6 19 2 true 1 1 0.75e0
+                    true 0.35e0 0.35e0 0.35e0 1 [ 1 0 18 0 19 2 0 2 ] PO MX 0 4 25 -4 false Bl true
+                    0.49e0 0 0 1 RE ] ME MX 0 0 25 44 false Bl false Wh 1 DR [ 0.96e0 0 0 1.05e0 1 2
+                    23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [ 0 38.0952e0 23.9583e0 38.0952e0
+                    13.5417e0 19.0476e0 23.9583e0 -2.90644e-05 -8.9407e-06 -2.12193e-05 10.4167e0
+                    19.0476e0 ] PO 1 -2.44921e-16 2.44921e-16 1 5 23 13 12 true 1 1 0.75e0 true
+                    0.35e0 0.35e0 0.35e0 1 [ 6 1.71445e-15 7 0 13 12 0 12 ] PO MX 0 44 25 -4 false
+                    Bl true 0.49e0 0 0 1 RE -1 1.22461e-16 -1.22461e-16 -1 21 8 19 4 true 1 1 0.75e0
+                    true 0.35e0 0.35e0 0.35e0 1 [ 2 2.44921e-16 17 0 19 4 0 4 ] PO MX 0 4 25 -4
+                    false Bl true 0.49e0 0 0 1 RE ] ME MX 0 0 25 44 false Bl false Wh 1 DR [ 0.96e0
+                    0 0 1.05e0 1 2 23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [ 0 38.0952e0
+                    23.9583e0 38.0952e0 13.5417e0 19.0476e0 23.9583e0 -2.90644e-05 -8.9407e-06
+                    -2.12193e-05 10.4167e0 19.0476e0 ] PO 1 -2.44921e-16 2.44921e-16 1 6 23 11 10
+                    true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 5 1.71445e-15 6 0 11 10 0 10 ] PO
+                    MX 0 44 25 -4 false Bl true 0.49e0 0 0 1 RE -1 1.22461e-16 -1.22461e-16 -1 21 10
+                    19 6 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 3 3.67382e-16 16 0 19 6 0 6 ]
+                    PO MX 0 4 25 -4 false Bl true 0.49e0 0 0 1 RE ] ME MX 0 0 25 44 false Bl false
+                    Wh 1 DR [ 0.96e0 0 0 1.05e0 1 2 23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [
+                    0 38.0952e0 23.9583e0 38.0952e0 13.5417e0 19.0476e0 23.9583e0 -2.90644e-05
+                    -8.9407e-06 -2.12193e-05 10.4167e0 19.0476e0 ] PO 1 -2.44921e-16 2.44921e-16 1 7
+                    23 10 8 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 4 1.71445e-15 5 0 10 8 0 8
+                    ] PO MX 0 44 25 -4 false Bl true 0.49e0 0 0 1 RE -1 1.22461e-16 -1.22461e-16 -1
+                    21 12 19 8 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 4 4.89843e-16 15 0 19 8
+                    0 8 ] PO MX 0 4 25 -4 false Bl true 0.49e0 0 0 1 RE ] ME MX 0 0 25 44 false Bl
+                    false Wh 1 DR [ 0.96e0 0 0 1.05e0 1 2 23.9583e0 38.0952e0 false Bl true 1 1
+                    0.75e0 1 [ 0 38.0952e0 23.9583e0 38.0952e0 13.5417e0 19.0476e0 23.9583e0
+                    -2.90644e-05 -8.9407e-06 -2.12193e-05 10.4167e0 19.0476e0 ] PO 1 -2.44921e-16
+                    2.44921e-16 1 9 23 5 4 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 2
+                    1.71445e-15 3 0 5 4 0 4 ] PO MX 0 44 25 -4 false Bl true 0.49e0 0 0 1 RE -1
+                    1.22461e-16 -1.22461e-16 -1 21 14 19 10 true 1 1 0.75e0 true 0.35e0 0.35e0
+                    0.35e0 1 [ 5 6.12303e-16 14 0 19 10 0 10 ] PO MX 0 4 25 -4 false Bl true 0.49e0
+                    0 0 1 RE ] ME MX 0 0 25 44 false Bl false Wh 1 DR [ 0.96e0 0 0 1.05e0 1 2
+                    23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [ 0 38.0952e0 23.9583e0 38.0952e0
+                    13.5417e0 19.0476e0 23.9583e0 -2.90644e-05 -8.9407e-06 -2.12193e-05 10.4167e0
+                    19.0476e0 ] PO MX 0 44 25 -4 false Bl true 0.49e0 0 0 1 RE 1 -2.44921e-16
+                    2.44921e-16 1 10 23 3 2 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 1
+                    1.71445e-15 2 0 3 2 0 2 ] PO -1 1.22461e-16 -1.22461e-16 -1 21 16 19 12 true 1 1
+                    0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 7 8.57224e-16 13 0 19 12 0 12 ] PO MX 0 4
+                    25 -4 false Bl true 0.49e0 0 0 1 RE ] ME MX 0 0 25 44 false Bl false Wh 1 DR [
+                    0.96e0 0 0 1.05e0 1 2 23.9583e0 38.0952e0 false Bl true 1 1 0.75e0 1 [ 0
+                    38.0952e0 23.9583e0 38.0952e0 13.5417e0 19.0476e0 23.9583e0 -2.90644e-05
+                    -8.9407e-06 -2.12193e-05 10.4167e0 19.0476e0 ] PO -1 1.22461e-16 -1.22461e-16 -1
+                    21 18 19 14 true 1 1 0.75e0 true 0.35e0 0.35e0 0.35e0 1 [ 7 8.57224e-16 12
+                    1.34707e-15 19 14 0 14 ] PO MX 0 4 25 -4 false Bl true 0.49e0 0 0 1 RE MX 0 44
+                    25 -4 false Bl true 0.49e0 0 0 1 RE ] ME ] 268 386 ME ED def
+                /Alternating? true def
+            DO /SimCityFundSlider (TaxRateSlider) (/Preview {
+  [exch] /SetTaxRate MyStack Send
+} def
+
+/Action {
+  [exch] /SetTaxRate MyStack Send
+} def) BO
+                [ 1 0 0 1 138 249 ] 221 20 91 #g null DG
+                /Helvetica-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText [ (This is the tax rate selector. It has both a slider and a numeri)
+                    (c field, that each control the tax rate. You can type a number i)
+                    (nto the numeric field, press the up and down buttons to raise an)
+                    (d lower it 1%, press the slider end boxes to set it to the minim)
+                    (um 0% or maximum 20%, slide the slider puck around to set it to )
+                    (any tax rate in that range, or click to the left or right of the) ( puck to change the tax rate by 2%.
+
+The optimum tax rate for fa) (st growth is between 5% and 7%. To slow city growth without actu)
+                    (ally shrinking, set the tax rate to 8% or 9%.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+                /Max 20 def
+            DO /SimCityFundSlider (FireFund) (/Action {
+  [exch] /SetFireFund MyStack Send
+} def) BO
+                [ 1 0 0 1 239 158 ] 221 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText [ (The funds allocated to fire departments.
+Each fire station costs) ( $100 per year.
+Allocating less than the requested amount will d) (ecrease the effective coverage of the fire station.
+
+See the "Ta) (x Rate Percent" slider help text to learn how to use this contro) (l.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+                /Max 0 def
+            DO /SimCityFundSlider (PoliceFund) (/Action {
+  [exch] /SetPoliceFund MyStack Send
+} def) BO
+                [ 1 0 0 1 239 128 ] 221 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText [ (The funds allocated to police departments.
+Each police station c) (osts $100 per year.
+Allocating less than the requested amount wi) (ll decrease the effective coverage of the police station.
+
+See t) (he "Tax Rate Percent" slider help text to learn how to use this ) (control.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+                /Max 0 def
+            DO /SimCityFundSlider (TransFund) (/Action {
+  [exch] /SetTransFund MyStack Send
+} def) BO
+                [ 1 0 0 1 239 98 ] 221 20 91 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText [ (The funds allocated to transportation system upkeep.
+Funding sli) (ghtly below 100% will cause slow, minor deterioration of the tra)
+                    (nsit system -- an occasional pothole or bad track section. Fundi)
+                    (ng between 90 and 75% will cause noticable damage -- many sectio)
+                    (ns of road and rail will be unusable. Funding below 75% will cau) (se rapid deterioation of your transit system.
+
+See the "Tax Rate) ( Percent" slider help text to learn how to use this control.) ] MS def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+                /Max 0 def
+            DO /SimCityPushButton (GoWithTheseFigures) (/ItemList [[[\(Go With These Figures\) 0 1]]] def
+
+/Action {
+  NIL /GoWithTheseFigures MyStack Send
+  NIL /ResumeSim MyStack Send
+  NIL /Hide MyStack Send
+} def) BO
+                [ 1 0 0 1 250 44 ] 190 20 91 #g null DG
+                /LucidaSans-Bold 14 1 1 0 rgbcolor 0.5e0 0.5e0 0.5e0 rgbcolor true false 0 () DC
+                /HelpText (Set the budget parameters and continue the simulation.) def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /Cursor /ptr def
+            DO /Text (#22) (/OnMouse {
+    NIL /ToFront MyStack Send
+} def) BO
+                [ 1 0 0 1 360 178 ] 60 39 91 #g null DG
+                /LucidaSans-Bold 12 1 1 1 rgbcolor 1 1 1 rgbcolor true false (Funding
+Level) () DC
+                /HelpText (The sliders below set the funding level as a percentage.) def
+                /FocusNr 100 def
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+                /lnmap [ 0 8 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Cursor? true def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Center def
+                /ScrollColor 0.6e0 0.6e0 0.6e0 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Sat 4 Jan 1992 13:03) def
+        /TrashDelay -1 def
+        /StackShape BD MX 0 0 481 311 false Bl false Wh 1 DR [ MX 0 0 481 311 true Bl true 0.5e0
+            0.5e0 0.5e0 1 RE ] ME ED def
+        /StackPath { 0 0 moveto 0 312 lineto 482 312 lineto 482 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 3 def
+        /ScreenY 585 def
+        /MinWidth 410 def
+        /MinHeight 300 def
+    DO HLEND

@@ -1,0 +1,14 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimTNTVScrollbar.class: a TNT vertical scroll bar wrapped as a HyperLook object
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTVScrollbar.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+ClassVScrollbar [ ] classbegin
+    /Numb? {
+        /Control /modifierdown? ClassKeyboard send
+        { pop true } { pop /Iconized? Parent /Parent get /Target get send } ifelse
+    } def
+    /TrackStart { dup Numb? { pop false } { /TrackStart super send } ifelse } def
+    /MenuStart { dup Numb? { false } { /MenuStart super send } ifelse } def
+classend

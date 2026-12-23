@@ -1,0 +1,232 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (DialInfo) BO
+DS (?) (Thu 20 Sep 1990 10:57) 32 458 false true false false true 400 300 
+(arthur) /EditText (ObjectNameField) BO
+155 210 410 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true true [ (thedial) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 7 0 ] ] true true true true false 0.596 0.596
+0.596 0.75 BL WH 0 -4 -4 10 0 SD
+DD
+DO
+/OnAscii {
+    dup ( .\t()#) Member not {
+        /OnAscii SuperDo
+    } {pop} ifelse
+} def
+
+/Action { 
+    cvn &SldInf ReNameObject
+    [&SldInf /ObjectName get] /SetValue Self Send 
+    [0] /SelectLine Self Send 
+    [&SldInf Object2Str] /SetValue /ObjectField Send 
+} def
+$
+5 18 BD
+MX 0 0 596 316 false BL false WH 1 DR [
+MX 0 0 596 316 true BL true 1 0.89 0.76 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 232 true BL true WH 1 0 LI
+MX 60 316 536 0 true BL true WH 1 0 LI
+MX 596 316 0 -316 true BL true WH 1 0 LI
+MX 596 0 -536 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 77.53 268.6 136.9355 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (D i a l I n f o) ] TE
+MX 79.53 269.6 136.9355 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (D i a l I n f o) ] TE
+MX 145 262 420 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 2 #g DO
+$
+[ /Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null 2
+#g DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+/Button (#39) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Script) 0 14 /Push null
+2 #g DO
+/Action { 
+    [ ] /ScriptInfo &SldInf Send 
+} def
+$
+/EditText (ObjectField) BO
+270 270 295 30 /Times-Italic 18 BL 1 0.89 0.76 0.75 true false [ 
+(newslide:Slider\(thedial\)) ] () /Center false 0 0 0 0 0 1 [ [ 0 24 0 ] ] false
+false false false false 0.596 0.596 0.596 0.75 BL 1 0.89 0.76 1 0 -4 0 10 2 #g
+DO
+$
+/EditText (EditText) BO
+75 210 70 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Name:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 2 #g DO
+$
+1 #g /EditText (#23) BO
+85 175 60 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Font:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 5 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 2 #g DO
+$
+/PullDown (FontNameField) BO
+155 175 255 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (Helvetica) 
+(Helvetica-Oblique) (Helvetica-Bold) (Helvetica-BoldOblique) (-) (Times-Roman)
+(Times-Bold) (Times-Italic) (Times-BoldItalic) (-) (Courier) (Courier-Bold) 
+(Courier-Oblique) (Courier-BoldOblique) (-) (Symbol) ] (Courier) 3 0.4 0.4 0.4
+0 true 2 #g DO
+/Action { 
+    cvn /FontName &SldInf SetParam 
+} def
+$
+/PullDown (FontSizeField) BO
+430 175 135 25 /Times-Roman 18 BL 0.89 0.89 0.89 1 true false [ (8 point) (10\
+ point) (12 point) (14 point) (16 point) (18 point) (24 point) (32 point) (48\
+ point) ] (14 point) 3 0.4 0.4 0.4 0 true 2 #g DO
+/Action { 
+    ( ) search { 
+        cvi /FontSize &SldInf SetParam 
+    } if 
+} def
+$
+/Button (ShowValueField) BO
+325 10 115 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 1 (Show value)
+10 14 /Check null 2 #g DO
+/Action { 
+    1 eq /ShowValue? &SldInf SetParam 
+} def
+$
+/Button (EditableField) BO
+465 10 115 25 /Helvetica-Bold 14 BL 0.88 0.88 0.88 1 true false 1 (Editable) 10
+14 /Check null 2 #g DO
+/Action { 
+    1 eq /Editable? &SldInf SetParam 
+} def
+$
+/ColorSelect (ColorField) BO
+170 130 85 25 /Times-Roman 18 BL WH true false [ 0 0 0 0 ] (Border:) 2 #g DO
+/Action { 
+    /Color &SldInf SetParam 
+} def
+$
+/ColorSelect (FillColorField) BO
+190 95 65 25 /Times-Roman 18 BL WH true false [ 1 1 1 1 ] (Fill:) 2 #g DO
+/Action { 
+    /FillColor &SldInf SetParam 
+} def
+$
+/ColorSelect (ValueColorField) BO
+175 60 80 25 /Times-Roman 18 BL WH true false [ 0 0 0 0 ] (Text:) 2 #g DO
+/Action { 
+    /ValueColor &SldInf SetParam 
+} def
+$
+/EditText (MinValueField) BO
+500 130 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 1 true false [ (0) ] () /Left
+false 0 0 0 0 0 1 [ [ 0 1 0 ] ] true true true true false 0.596 0.596 0.596
+0.75 BL WH 0 -4 -4 10 2 #g DO
+/Action { 
+    cvi [exch &SldInf /Value get &SldInf /MaxValue get]
+    /SetSliderRange MyStack Send 
+} def
+$
+/EditText (ValueField) BO
+500 95 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 1 true false [ (24.3) ] ()
+/Left false 0 0 0 0 0 1 [ [ 0 4 0 ] ] true true true true false 0.596 0.596
+0.596 0.75 BL WH 0 -4 -4 10 2 #g DO
+/Action { 
+    cvi [exch &SldInf /MinValue get exch &SldInf /MaxValue get] 
+    /SetSliderRange MyStack Send 
+} def
+$
+/EditText (MaxValueField) BO
+500 60 65 25 /Times-Roman 18 BL 0.896 0.896 0.896 1 true false [ (100) ] () /Left
+false 0 0 0 0 0 1 [ [ 0 3 0 ] ] true true true true false 0.596 0.596 0.596
+0.75 BL WH 0 -4 -4 10 2 #g DO
+/Action { 
+    cvi [exch &SldInf /MinValue get exch &SldInf /Value get exch] 
+    /SetSliderRange MyStack Send 
+} def
+$
+/EditText (#13) BO
+420 125 65 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Min:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 4 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 2 #g DO
+$
+/EditText (#14) BO
+420 90 65 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Value:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 2 #g DO
+$
+/EditText (#15) BO
+430 55 55 30 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Max:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 4 0 ] ] false false false false true 0.596 0.596
+0.596 0.75 BL WH 0 -4 0 10 2 #g DO
+$
+/ColorSelect (BossField) BO
+315 130 95 25 /Times-Roman 18 BL WH true false [ 0 0 0 0 ] (Boss:) 2 #g DO
+/Action { 
+    /BossColor &SldInf SetLocalParam 
+} def
+$
+/ColorSelect (PointField) BO
+315 95 95 25 /Times-Roman 18 BL WH true false [ 0 0 0 0 ] (Pointer:) 2 #g DO
+/Action { 
+    /PointColor &SldInf SetLocalParam 
+} def
+$
+] 2 #g DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 317 lineto 60 317 lineto 597 317 lineto 597 317 lineto
+597 0 lineto 597 0 lineto 60 0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0
+24 lineto closepath }
+2 #g DO
+/Init { 
+    /&SldInf Sender gdef
+    [&SldInf /ObjectName get] /SetValue /ObjectNameField Send
+    [&SldInf Object2Str] /SetValue /ObjectField Send
+    [&SldInf /FontName get] /SetValue /FontNameField Send
+    [&SldInf /FontSize get 10 string Cvs ( point) append]
+    /SetValue /FontSizeField Send
+    [&SldInf /Vertical? get] /SetValue /VerticalField Send 
+    [&SldInf /Box? get] /SetValue /BoxField Send
+    [&SldInf /ShowValue? get] /SetValue /ShowValueField Send
+    [&SldInf /Editable? get ] /SetValue /EditableField Send
+    [ &SldInf /MinValue get 4 string Cvs]
+    /SetValue /MinValueField Send
+    [&SldInf /Value get 4 string Cvs]
+    /SetValue /ValueField Send
+    [&SldInf /MaxValue get 4 string Cvs]
+    /SetValue /MaxValueField Send
+    [&SldInf /Color get] /SetValue /ColorField Send
+    [&SldInf /BossColor GetLocalParam] /SetValue /BossField Send
+    [&SldInf /PointColor GetLocalParam] /SetValue /PointField Send
+    [&SldInf /FillColor get] /SetValue /FillColorField Send
+    [&SldInf /ValueColor get] /SetValue /ValueColorField Send
+    [&SldInf /InActiveColor get] /SetValue /InActiveColorField Send
+    [&SldInf /SliderType get /Scroll eq]
+    /SetValue /SliderTypeField Send
+    Self ShowTempStack 
+} def
+
+/SetSliderRange { % min val max --
+    [4 1 roll] /SetRange &SldInf Send 
+    [&SldInf /MinValue get 4 string Cvs] /SetValue /MinValueField Send 
+    [&SldInf /Value get 4 string Cvs] /SetValue /ValueField Send 
+    [&SldInf /MaxValue get 4 string Cvs] /SetValue /MaxValueField Send
+    &SldInf /MyStack get /Updated? true put
+} def
+$
+HNEnd

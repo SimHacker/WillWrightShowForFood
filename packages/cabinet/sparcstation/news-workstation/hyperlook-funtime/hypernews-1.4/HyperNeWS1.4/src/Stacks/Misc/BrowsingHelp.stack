@@ -1,0 +1,371 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (BrowsingHelp) BO
+DS (Tue 1 Aug 1989 19:33) (Thu 20 Sep 1990 10:53) 325 265 false false false
+false false 400 300 (arthur) null 5 23 BD
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 0.75 1 RE
+MX 92 380 544 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.159 386 156.7288 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(Browsing Help) ] TE
+MX 28 388 156.7288 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(Browsing Help) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (StaticText) BO
+90 75 540 290 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Introduction.) () (HyperNeWS windows are called 'stacks'. Each of these stacks\
+ may contain several layouts called 'cards'. The user is able to flip through\
+ these cards using either the buttons on the card or by using the menu \(more\
+ about menus later\).) () (You can skip to the next card of this stack by\
+ clicking the left button of the mouse on the arrow button below.) ] () /Left
+false 0 0 0 0 0 14 [ [ 0 13 0 ] [ 0 0 1 ] [ 0 64 2 ] [ 64 73 2 ] [ 137 70 2 ] [
+207 25 2 ] [ 0 0 3 ] [ 0 79 4 ] [ 79 32 4 ] ] true false false false true 0.6
+0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (NextButton) BO
+595 15 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (NextButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 55 10 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.509 0.509 0.509 0.509 1 [ [ 0 24 ] [ 8 24 ] [ 8 32
+] [ 32 16 ] [ 8 0 ] [ 8 8 ] [ 0 8 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 0 24 ] [ 8 24 ] [ 8 32 ] [ 32 16 ] [ 8 0 ] [
+8 8 ] [ 0 8 ] ] PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    NIL /GoNextCard ParentSend 
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#3) BO
+/BackGround (#5) BO
+[ /Button (#6) BO
+595 15 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (NextButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+13 #g ] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    NIL /GoNextCard ParentSend 
+} def
+$
+/Button (#32) BO
+560 25 30 30 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 24 24 false BL false WH 1 DR [
+0.6 0 0 0.6 0 0 40 40 false BL false WH 1 DR [
+MX 4 0 32 20 true BL true 1 0.68 0.45 1 1 RE
+MX 0 20 40 20 true BL true 1 0.5 0.56 1 1 [ [ 0 0 ] [ 40 0 ] [ 28 20 ] [ 12 20
+] ] PO
+MX 8 0 4 12 true BL true 0.39 0.59 0.13 0 1 RE
+MX 20 8 12 4 true BL true 0.58 0.58 0.58 0.59 1 RE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action {
+    NIL /GoHomeCard ParentSend
+} def
+$
+/Button (PreviousButton) BO
+515 15 35 40 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (PreviousButton) 10 14
+/Drawing BD
+MX 0 0 32 36 false BL false WH 1 DR [
+MX 15 10 32 36 false BL false WH 1 DR [
+MX 0 0 32 32 false BL true 0.509 0.509 0.509 0.509 1 [ [ 24 32 ] [ 24 24 ] [ 32
+24 ] [ 32 8 ] [ 24 8 ] [ 24 0 ] [ 0 16 ] ] PO
+MX 0 4 32 32 true BL true WH 1 [ [ 24 32 ] [ 24 24 ] [ 32 24 ] [ 32 8 ] [ 24 8
+] [ 24 0 ] [ 0 16 ] ] PO
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+/Action { 
+    NIL /GoPreviousCard ParentSend 
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /EditText (#7) BO
+90 110 545 255 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Moving\
+ around.) () (The button        takes you to the next card of the stack while\
+ the       button takes you back to the previous card.) () (The first card is\
+ called the 'home' card of the stack.  The       button takes you to the home\
+ card.) () (You will notice that stacks are cyclic, which means that the last\
+ card of a stack is followed by the first or home card.) ] () /Left false 0 0 0
+0 0 12 [ [ 0 14 0 ] [ 0 0 1 ] [ 0 81 2 ] [ 81 36 2 ] [ 0 0 3 ] [ 0 79 4 ] [ 79
+21 4 ] [ 0 0 5 ] [ 0 76 6 ] [ 76 44 6 ] ] true false false false true 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#8) BO
+555 300 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 16 16 false BL false WH 1 DR [
+0.5 0 0 0.4443 0 0 32 36 false BL false WH 1 DR [
+34 #g 35 #g ] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (#9) BO
+180 300 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 16 16 false BL false WH 1 DR [
+0.5 0 0 0.4443 0 0 32 36 false BL false WH 1 DR [
+14 #g 15 #g ] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (#10) BO
+510 245 20 20 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 16 16 false BL false WH 1 DR [
+0.4 0 0 0.4 0 0 40 40 false BL false WH 1 DR [
+26 #g 27 #g 28 #g 29 #g ] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#11) BO
+19 #g [ /EditText (#12) BO
+90 75 540 290 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (The system\
+ stack.) () (At startup the screen is taken over by the system stack. At the\
+ left hand side of the screen you will see the system buttons, the Turing\
+ Institute logo, and the HyperNeWS logo.) () (The system stack will always\
+ remain visible and the functions provided by the buttons on the system stack\
+ will therefore always be available.) ] () /Left false 0 0 0 0 0 14 [ [ 0 17 0 ]
+[ 0 0 1 ] [ 0 74 2 ] [ 74 73 2 ] [ 147 29 2 ] [ 0 0 3 ] [ 0 71 4 ] [ 71 70 4 ]
+] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#13) BO
+19 #g [ /EditText (#14) BO
+90 85 510 280 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Clicking\
+ on objects.) () (The left mouse button is used to click on things and to\
+ select things. You use it to activate a button or to select text.) () 
+(Clicking in a stack where there are no objects causes the stack to come to the\
+ front.) ] () /Left false 0 0 0 0 0 13 [ [ 0 20 0 ] [ 0 0 1 ] [ 0 71 2 ] [ 71 50
+2 ] [ 0 0 3 ] [ 0 67 4 ] [ 67 18 4 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#46) BO
+100 65 55 145 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 51.807 138 false BL false WH 1 DR [
+MX 0 0 51.807 138 false BL false WH 1 DR [
+MX 11.805 66 40 72 false BL false WH 1 DR [
+MX 0 0 28 40 true BL true 0.758 0.758 0.758 0.788 1 6 RR
+MX 4 16 4 20 true BL true BL 1 1.5 RR
+MX 12 16 4 20 true BL true WH 1 1.5 RR
+MX 20 16 4 20 true BL true WH 1 1.5 RR
+MX 8 40 12 4 true BL true 0.878 0.878 0.878 0.888 1 RE
+MX 28 56 -14 -12 true BL false WH 1 0 AR
+MX 28 56 12 16 true BL false WH 1 0 AR
+] ME
+0 0.262 -0.247 0 47.807 0 272 192 false BL false WH 1 DR [
+MX 0 8 40 104 true BL true BL 1 RE
+MX 40 0 232 192 true BL true 1 0.697 0.647 1 1 DR [
+MX 88 128 128 0 true BL true WH 1 1 LI
+MX 216 128 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 232 112 -16 16 true BL false WH 1 1 AR
+MX 216 96 -63.998 0 true BL true WH 1 1 LI
+MX 152 96 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 168 80 -16 16 true BL false WH 1 1 AR
+MX 152 64 -12 0 true BL true 0.947 0.5 0.597 1 1 1 LI
+MX 144 64 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 160 48 -16 16 true BL false WH 1 1 AR
+MX 144 32 -12 0 true BL true 0.947 0.5 0.597 1 1 1 LI
+MX 132 32 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 148 16 -16 16 true BL false WH 1 1 AR
+MX 132 0 -75.998 0 true BL true WH 1 1 LI
+MX 72 0 -71.998 16 true BL false WH 1 1 AR
+MX 0 16 0 88 true BL false WH 1 1 LI
+MX 0 104 24 16 true BL false WH 1 1 LI
+MX 24 120 88 72 true BL false WH 1 [ [ 0 0 ] [ 32 24 ] [ 56 40 ] [ 80 72 ] [ 88
+72 ] ] SP
+MX 112 192 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 128 176 -47.998 40 true BL false WH 1 1 AR
+] ME
+MX 239.998 99.998 31.997 23.997 true BL true 0.947 0.5 0.597 1 1 DR [
+0.569 0 0 0.597 22.855 23.997 16 -24 true BL false WH 1 1 AR
+0 0.569 -0.597 0 31.997 9.597 -16 16 true BL false WH 1 1 AR
+0.569 0 0 0.597 22.855 0 -39.998 16 true BL false WH 1 1 AR
+0 0.569 -0.597 0 0 9.597 24 -39.998 true BL false WH 1 1 AR
+] ME
+MX 180 64 -32 0 true BL true 1 0.697 0.647 1 1 0 LI
+MX 192 96 -43.998 0 true BL true 1 0.697 0.647 1 1 0 LI
+MX 172 32 -24 0 true BL true 1 0.697 0.647 1 1 0 LI
+] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#15) BO
+19 #g [ /EditText (#16) BO
+90 80 520 285 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Moving\
+ things around.) () (The middle mouse button is used to move stacks \(and\
+ objects as you will see later\) around. Note that some stacks have a fixed\
+ position on the screen. You won't be able to move them at all. Double-clicking\
+ the middle mouse button in a stack will also bring the stack to the front.) ]
+() /Left false 0 0 0 0 0 13 [ [ 0 21 0 ] [ 0 0 1 ] [ 0 67 2 ] [ 67 71 2 ] [ 138
+71 2 ] [ 209 70 2 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0
+10 32 SD
+DD
+DO
+$
+/Button (#47) BO
+95 70 55 145 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 47.807 138 false BL false WH 1 DR [
+MX 0 0 47.807 138 false BL false WH 1 DR [
+MX 3.805 66 28 40 true BL true 0.758 0.758 0.758 0.788 1 6 RR
+MX 15.805 82 4 20 true BL true BL 1 1.5 RR
+MX 7.805 82 4 20 true BL true WH 1 1.5 RR
+MX 23.805 82 4 20 true BL true WH 1 1.5 RR
+MX 11.805 106 12 4 true BL true 0.878 0.878 0.878 0.888 1 RE
+MX 31.805 122 -14 -12 true BL false WH 1 0 AR
+MX 31.805 122 12 16 true BL false WH 1 0 AR
+0 0.262 -0.247 0 47.807 0 272 192 false BL false WH 1 DR [
+72 #g 73 #g 93 #g 98 #g 99 #g 100 #g ] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#17) BO
+19 #g [ /EditText (#18) BO
+90 105 525 260 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Showing\
+ the menu.) () (The right mouse button allows you to make menu selections from\
+ the HyperNeWS menu. Moving the mouse over items which have a >> sign on the\
+ right, will pop up a sub-menu.) ] () /Left false 0 0 0 0 0 12 [ [ 0 17 0 ] [ 0
+0 1 ] [ 0 67 2 ] [ 67 65 2 ] [ 132 37 2 ] ] true false false false true 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#19) BO
+95 70 57 143 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 52 138 false BL false WH 1 DR [
+MX 0 0 52 138 false BL false WH 1 DR [
+MX 0 66 28 40 true BL true 0.758 0.758 0.758 0.788 1 6 RR
+MX 20 82 4 20 true BL true BL 1 1.5 RR
+MX 4 82 4 20 true BL true WH 1 1.5 RR
+MX 12 82 4 20 true BL true WH 1 1.5 RR
+MX 8 106 12 4 true BL true 0.878 0.878 0.878 0.888 1 RE
+MX 28 122 -14 -12 true BL false WH 1 0 AR
+MX 28 122 12 16 true BL false WH 1 0 AR
+0 0.262 -0.247 0 52 0 272 192 false BL false WH 1 DR [
+72 #g 73 #g 93 #g 98 #g 99 #g 100 #g ] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#21) BO
+19 #g [ /EditText (#22) BO
+90 105 540 260 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (More\
+ information.) () (The Hyperman stack provides detailed online information on\
+ HyperNeWS. This stack can be opened from the applications stack \(or by\
+ clicking the Manuals button below\).) () (The Hyperman stack is actually a\
+ hypertext version of the hardcopy manuals.) ] () /Left false 0 0 0 0 0 12 [ [ 0
+17 0 ] [ 0 0 1 ] [ 0 59 2 ] [ 59 71 2 ] [ 130 35 2 ] [ 0 0 3 ] [ 0 67 4 ] [ 67
+8 4 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#23) BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Manuals) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    MyStack HideStack
+    /hyperman ShowStack
+} def
+$
+] 32 SD
+DD
+DO
+$
+] [ /Button (ReadyButton) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    MyStack HideStack
+} def
+$
+] { 0 0 moveto 0 433 lineto 673 433 lineto 673 0 lineto closepath }
+32 SD
+DD
+DO
+$
+HNEnd

@@ -1,0 +1,34 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityMarble.script: the marble
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMarble.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/MarbleFile (/tmp/HablienJewell.img.Z) def
+shareddict /Marble known not {
+    { MarbleFile LoadImage } stopped { pop pop } {
+        dup null eq { pop } { shareddict /Marble 3 -1 roll put } ifelse
+    } ifelse
+} if
+/DrawStackShape {
+    gsave
+    initmatrix 0 1 translate
+    StackShape DrawDrawing Iconized? {
+        initmatrix newpath
+        0 setgray
+        clippath
+        PathBBox points2rect 4 2 roll 0.5e0 add exch 0.5e0 add exch moveto
+        1 sub exch 1 sub exch rect stroke
+    } if
+    DrawMarble grestore
+} def
+/DrawMarble {
+    shareddict /Marble known {
+        gsave
+        clippath
+        PathBBox points2rect 4 2 roll translate
+        scale
+        shareddict /Marble get imagecanvas
+        grestore
+    } if
+} def

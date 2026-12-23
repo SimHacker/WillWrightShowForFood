@@ -1,0 +1,42 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityPushButton.class: SimCity's push button
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPushButton.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/SimCityPanel FindBaseClass [ ] classbegin
+    /ItemList [ (Push) ] def
+    /InitPanel {
+        /Buttons /Grid MyPanel /new ClassButtons send
+        def
+        self /settarget Buttons send
+        /ButtonsNotify /setnotifier Buttons send
+        /Buttons Buttons [ /SouthWest { /SouthWest PARENT POSITION } ] /addclient MyPanel send
+    } def
+    /EnforceSize { pop pop /minsize MyPanel send } def
+    /Validate {
+        MyPanel pop gsave
+        Color FillColor SetFont currentfont ItemList {
+            Parent setcanvas
+            /invalidate self send
+            /setitemlist self send
+            /settextfont self send
+            /setcolors self send
+            /location self send
+            /preferredsize self send
+            /reshape self send
+        } Buttons send
+        grestore
+        /Validate super send
+        x y Width Height Reshape
+    } def
+    /SelectedButton { Value dup null ne { /item Buttons send } if } def
+    /ButtonsNotify {
+        gsave
+        MyCanvas setcanvas
+        initgraphics pop /Value 1 index def
+        [ exch ] /Action Self Send
+        grestore
+    } def
+    /Action { pop } def
+classend

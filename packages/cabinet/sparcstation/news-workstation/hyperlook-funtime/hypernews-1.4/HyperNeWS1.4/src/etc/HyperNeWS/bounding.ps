@@ -1,0 +1,62 @@
+
+% "@(#)bounding.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	bouding.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	This awfull little program attempts to compute the
+% 	enclosing path for any path. The enclosing path
+% 	is defined as the path that includes the whole original path
+% 	when stroked with linewidth 1.
+%
+%	boundingpath	% -- executable-array
+%
+%	This routine computes the bounding path for the currentpath.
+%	It returns an executable array which when executed produces
+%	the bounding path of the currentpath.
+%
+% bugs:
+%	It only works well for straightforward paths.
+%	Curves might not work properly in all cases, also
+%	rotated paths cause minor problems.
+%
+
+/boundingdict 30 dict begin
+
+0010 {exch 1 add exch 0 add} def
+1011 {exch 1 add exch 0 add} def
+1010 {exch 1 add exch 0 add} def
+1000 {exch 1 add exch 1 sub} def
+1110 {exch 1 add exch 1 sub} def
+0100 {exch 0 add exch 1 sub} def
+1101 {exch 0 add exch 1 sub} def
+1100 {exch 0 add exch 1 sub} def
+
+/boundingpoint {	 % x y -- 'x 'y
+	2 copy gsave -1 add exch 1 add exch pointinpath grestore 3 1 roll
+	2 copy gsave -1 add exch -1 add exch pointinpath grestore 3 1 roll
+	2 copy gsave 1 add exch 1 add exch pointinpath grestore 3 1 roll
+	2 copy gsave 1 add exch -1 add exch pointinpath grestore 3 1 roll
+	6 2 roll 0 4 {10 mul exch {1 add} if} repeat 
+	currentdict 1 index known {
+		currentdict exch get exec 
+	} {pop} ifelse
+	cvi exch cvi exch
+} cdef
+
+currentdict end def
+
+/boundingpath {	% -- executable array
+	% you need this for some reason in xnews-beta2
+	0 0 pointinpath pop
+	boundingdict begin
+	[
+		{boundingpoint /moveto load}
+		{boundingpoint /lineto load}
+		{/curveto load}
+		{/closepath load}
+	pathforall] cvx newpath 
+	end
+} cdef

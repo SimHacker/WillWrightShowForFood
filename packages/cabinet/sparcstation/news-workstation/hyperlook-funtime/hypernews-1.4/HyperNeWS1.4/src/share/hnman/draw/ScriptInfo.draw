@@ -1,0 +1,109 @@
+BeginDrawing
+MX 0 0 700.0 384.0 false BL false WH 1 DR [
+MX 0.0 0.0 700 384 false BL false WH 1 DR [
+MX 0 0 700 384 true BL true 1 0.89 0.76 1 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 300 true BL true WH 1 0 LI
+MX 60 384 640 0 true BL true WH 1 0 LI
+MX 700 384 0 -384 true BL true WH 1 0 LI
+MX 700 0 -640 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 77.53 336.6 173.3359 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left
+[ (S c r i p t  I n f o) ] TE
+MX 79.53 337.6 173.3359 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left
+[ (S c r i p t  I n f o) ] TE
+MX 145 330 520 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+MX 1.0 24.0 131 26 false BL false WH 1 (danny) (HyperNeWS drawing) (--)
+[0 0 131 26] [0 0 131 26] EPSS
+{ gsave gsave gsave 1 0.72 0.65 setrgbcolor matrix currentmatrix 0 1 translate
+0 0 moveto 129 0 129 24 0 arcto pop pop pop pop 129 24 0 24 0 arcto pop pop pop
+pop 0 24 0 0 0 arcto pop pop pop pop 0 0 129 0 0 arcto pop pop pop pop 
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke grestore
+clip newpath (Helvetica) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 65
+7.4998 moveto -21.5099 0 rmoveto (Done) show grestore grestore grestore }
+EPS
+MX 150.0 24.0 516 286 false BL false WH 1 (danny) (HyperNeWS drawing) (--)
+[0 0 516 286] [0 0 516 286] EPSS
+{ gsave gsave (Screen) cvn findfont mark 12 0 0 12 0 0 ] makefont setfont 1 1 1
+setrgbcolor 0 0 moveto 0 285 rlineto 515 0 rlineto 0 -285 rlineto closepath 
+fill gsave 495 0 translate 0 1 moveto 0 284 rlineto 19 0 rlineto 0 -284 rlineto
+closepath gsave 0.88 0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor 
+stroke 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath gsave 0.88
+0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke newpath 10 3 
+moveto 8 8 rlineto -4 0 rlineto 0 4 rlineto -8 0 rlineto 0 -4 rlineto -4 0 
+rlineto closepath stroke 0 266 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto 
+closepath gsave 0.88 0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor 
+stroke matrix currentmatrix 0 285 translate 1 -1 scale newpath 10 3 moveto 8 8
+rlineto -4 0 rlineto 0 4 rlineto -8 0 rlineto 0 -4 rlineto -4 0 rlineto 
+closepath setmatrix stroke grestore 0 0 moveto 0 285 rlineto 495 0 rlineto 0
+-285 rlineto closepath clip newpath 0 0 0 setrgbcolor 0 1 moveto 0 284 rlineto
+514 0 rlineto 0 -284 rlineto closepath stroke 4 15 moveto 0 266 rlineto 492 0 
+rlineto 0 -266 rlineto closepath clip newpath gsave newpath 1 1 1 setrgbcolor 1
+267 moveto 0 14 rlineto 493 0 rlineto 0 -14 rlineto closepath fill grestore 0 0
+0 setrgbcolor 4 270 moveto 0 0 rmoveto (/Action {) show gsave newpath 1 1 1 
+setrgbcolor 1 253 moveto 0 14 rlineto 493 0 rlineto 0 -14 rlineto closepath 
+fill grestore 0 0 0 setrgbcolor 4 256 moveto 0 0 rmoveto (    console \(hello\
+ world\) writestring) show gsave newpath 1 1 1 setrgbcolor 1 239 moveto 0 14 
+rlineto 493 0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4
+242 moveto 0 0 rmoveto (    console flushfile) show gsave newpath 1 1 1 
+setrgbcolor 1 225 moveto 0 14 rlineto 493 0 rlineto 0 -14 rlineto closepath 
+fill grestore 0 0 0 setrgbcolor 4 228 moveto 0 0 rmoveto (    69 SetSlider) 
+show gsave newpath 1 1 1 setrgbcolor 1 211 moveto 0 14 rlineto 493 0 rlineto 0
+-14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 214 moveto 0 0 rmoveto
+(} def) show gsave newpath 1 1 1 setrgbcolor 1 197 moveto 0 14 rlineto 493 0 
+rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 200 moveto 0
+0 rmoveto () show gsave newpath 1 1 1 setrgbcolor 1 183 moveto 0 14 rlineto 493
+0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 186 moveto
+0 0 rmoveto (/NextCard {) show gsave newpath 1 1 1 setrgbcolor 1 169 moveto 0
+14 rlineto 493 0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 
+setrgbcolor 4 172 moveto 0 0 rmoveto (    NIL /GoNextCard ParentSend) show 
+gsave newpath 1 1 1 setrgbcolor 1 155 moveto 0 14 rlineto 493 0 rlineto 0 -14 
+rlineto closepath fill grestore 0 0 0 setrgbcolor 4 158 moveto 0 0 rmoveto (}\
+ def) show gsave newpath 1 1 1 setrgbcolor 1 141 moveto 0 14 rlineto 493 0 
+rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 144 moveto 0
+0 rmoveto () show gsave newpath 1 1 1 setrgbcolor 1 127 moveto 0 14 rlineto 493
+0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 130 moveto
+0 0 rmoveto (/PrevCard {) show gsave newpath 1 1 1 setrgbcolor 1 113 moveto 0
+14 rlineto 493 0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 
+setrgbcolor 4 116 moveto 0 0 rmoveto (    NIL /GoPreviousCard MyStack Send) 
+show gsave newpath 1 1 1 setrgbcolor 1 99 moveto 0 14 rlineto 493 0 rlineto 0
+-14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 102 moveto 0 0 rmoveto
+(} def) show gsave newpath 1 1 1 setrgbcolor 1 85 moveto 0 14 rlineto 493 0 
+rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 88 moveto 0 0
+rmoveto () show gsave newpath 1 1 1 setrgbcolor 1 71 moveto 0 14 rlineto 493 0
+rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 74 moveto 0 0
+rmoveto (/SetSlider {) show gsave newpath 1 1 1 setrgbcolor 1 57 moveto 0 14 
+rlineto 493 0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4
+60 moveto 0 0 rmoveto (    [exch] /SetValue /ExampleObjects FindStack /#10\
+ FindObject Send) show gsave newpath 1 1 1 setrgbcolor 1 43 moveto 0 14 rlineto
+493 0 rlineto 0 -14 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 46 
+moveto 0 0 rmoveto (} def) show grestore grestore }
+EPS
+MX 70.0 289.0 71 26 false BL false WH 1 (danny) (HyperNeWS drawing) (--)
+[0 0 71 26] [0 0 71 26] EPSS
+{ gsave gsave (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont
+0 0 0 setrgbcolor 4 1 moveto 0 20 rlineto 66 0 rlineto 0 -20 rlineto closepath
+clip newpath 0 0 0 setrgbcolor 4 4.9998 moveto 8.0005 0 rmoveto gsave (Action:)
+show grestore grestore grestore }
+EPS
+MX 1.0 60.0 131 26 false BL false WH 1 (danny) (HyperNeWS drawing) (--)
+[0 0 131 26] [0 0 131 26] EPSS
+{ gsave gsave gsave 1 0.72 0.65 setrgbcolor matrix currentmatrix 0 1 translate
+0 0 moveto 129 0 129 24 0 arcto pop pop pop pop 129 24 0 24 0 arcto pop pop pop
+pop 0 24 0 0 0 arcto pop pop pop pop 0 0 129 0 0 arcto pop pop pop pop 
+closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke grestore
+clip newpath (Helvetica) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 65
+7.4998 moveto -13.5089 0 rmoveto (Set) show grestore grestore grestore }
+EPS
+MX 336.0 340.0 264 24 true BL false WH 1 /Times-Italic /Left [ 
+(ExampleObjects:Button\(pushbutton\)) ] TE
+] ME
+EndDrawing

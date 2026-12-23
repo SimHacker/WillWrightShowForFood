@@ -1,0 +1,1 @@
+all: .RECURSIVE src all Makefile ../Makefile.param /usr/ui/work/HyperLook/src/Makefile.param

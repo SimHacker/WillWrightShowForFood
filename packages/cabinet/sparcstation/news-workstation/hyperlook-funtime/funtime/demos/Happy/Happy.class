@@ -1,0 +1,178 @@
+% This is a HyperLook plug-in class, defining a happy face object. 
+%
+% This differs from a regular NeWS class definition in that you don't
+% put the class name on the top of the stack (it's derived from the
+% file name), and you don't do a "def" after the "classend". Loading
+% this file should just leave the class on the top of the stack.
+% HyperLook shared classes are stored in ClassDict, keyed by their
+% name. "/<ClassName> FindBaseClass" takes the name of a shared class
+% and looks it up in ClassDict, and if it's not found, it tries to
+% load it from "<ClassName>.class" in the HyperLook resource
+% directories.
+%
+
+% Our super class is /CardObject.
+/CardObject FindBaseClass
+
+% No instance variables. (We just promote class variables instead.)
+[] 
+
+% Beginning of class definition.
+classbegin
+
+  % The following definitions override inherited class variables.
+
+  % The ClassDocumentation briefly describes the class, and is used by
+  % the DocBrowser stack.
+  /ClassDocumentation
+(This is the happy face class, implementing an 
+anthropomorphic circle with an adjustable smile.)
+  def
+
+  % This is the help text that will be displayed if the object doesn't
+  % have its own help text. We're overriding a class variable with a 
+  % method that tailors the help text to the object.
+  /ClassHelpText { % - => string
+    Value 0 eq { (neutral) } {
+      Value 0 gt { (happy) } { (sad) } ifelse
+    } ifelse
+    (This is a % face.) sprintf
+  } def
+
+  % The object should be visible by default.
+  % Override CardObject's default of false.
+  /Visible? true def
+
+  % Define the initial size.
+  /Width 100 def
+  /Height 100 def
+
+  % Define the initial position (the last two numbers in the matrix).
+  /Matrix [1 0 0 1 50 50] def
+
+  % Nice standard bright yellow happy face, by default.
+  /FillColor 1 1 0 rgbcolor def
+
+  % The following are class variables.
+  % The way to document a variable or method is to put a documentation
+  % string before the name, and "doc" before the "def".
+
+(The vertical position of the eyes, as a fraction
+of the height from the bottom.)
+  /EyeVertical .7 doc def
+
+(The horizontal position of the eyes, as a fraction
+of the Width from the edge.)
+  /EyeHorizontal .35 doc def
+
+(The eye radius, in the unit coordinate system 
+scaled by Width and Height.)
+  /EyeRadius .1 doc def
+
+(The vertical position of the mouth, as a fraction
+of the Height from the bottom.)
+  /MouthVertical .35 doc def
+
+(The width of the mouth, as a fraction
+of the Width of the face.)
+  /MouthRadius .25 doc def
+
+(True if the smile value has been changed.)
+  /Changed? false doc def
+
+  % The following overrides the /Value persistent instance variable,
+  % giving it a default value and some documentation.
+
+(The smile value, ranging from -1 to 1:
+positive is happy, negative is sad, 
+zero is neutral.)
+  /Value 1 doc def
+
+  % The following are persistant instance variables.
+  % The way to make a persistant variable is to put "inst pers" before
+  % the "def". The "doc", "pers" and "inst" keywords may be in any order, 
+  % after the value and before the "def". 
+
+(The color of the eyes.)
+  /EyeColor 0 0 1 rgbcolor pers inst doc def
+
+  % The following are method definitions.
+  % The way to document a method is to put the stack inputs and outputs
+  % on the first line of the documentation string (first listing inputs, 
+  % then a double dash, then outputs), then a brief description of the
+  % method on the following lines. Don't forget the "doc" before the "def".
+
+(number --
+Set the mood and redraw the face, if visible.
+The number should range from -1 to 1.
+If the number is positive, the face is happy.
+If it's negative, the face is sad.
+If it's 0, the face is neutral.)
+  /SetValue { % number --
+    /Value exch def
+    gsave Draw grestore
+  } doc def
+
+(--
+Draw the happy face.)
+  /Draw {
+    % It is important to call "NeedsDraw?" in the "Draw" method.
+    % It decided if the object is visible, and sets up the graphics
+    % state, if it is. 
+    NeedsDraw? {
+      gsave
+        Width Height scale
+
+	% Draw the round head.
+	.5 .5 .5 0 360 arc
+	clip
+	gsave
+	  FillColor setcolor fill
+	grestore
+	.1 setlinewidth
+	Color setcolor stroke
+
+	% Draw the eyes.
+	.05 setlinewidth
+	EyeHorizontal EyeVertical EyeRadius 0 360 arc
+	gsave
+	  EyeColor setcolor fill
+	grestore
+	stroke
+	1 EyeHorizontal sub EyeVertical EyeRadius 0 360 arc
+	gsave
+	  EyeColor setcolor fill
+	grestore
+	stroke
+
+	% Draw the mouth.
+	.1 setlinewidth
+	.5 MouthVertical translate
+	Value 0 eq {
+	  % Neutral expression
+	  MouthRadius neg 0 moveto
+	  MouthRadius 0 lineto
+	} {
+	  % Frown or smile
+	  matrix currentmatrix
+	  1 Value scale
+	  0 MouthRadius dup .5 mul exch 180 360 arc
+	  setmatrix
+	} ifelse
+	1 setlinecap
+	stroke
+
+      grestore
+    } if
+  } doc def
+
+(--
+Respond to a mouse click by copying a drawing 
+of the happy face onto the clipboard!)
+  /OnMouse { % --
+    CopyAsDrawing
+  } doc def
+
+% End of class definition. Don't do a "def" after "classend"! 
+% Just leave the class on the the stack. 
+classend

@@ -1,0 +1,254 @@
+% SimCity/Stacks/PieMenu.class: TNT pie menus as a HyperLook object, its menu kept as properties
+%
+% Funtime source, restored 2026-12-12; not in what shipped. SimCityPieMenu.class, which did ship,
+% is this with SimCity's tool menu written into its code. Here the menu is data, saved with the
+% stack, so PieMenuProps.stack can edit it. Like the other TNT proxies it is a SimCityPanel: the
+% panel is a SimTNTPieCanvas (TNT's ClassPieMenuCanvas, from pie.ps), which pops the menu up on
+% the right button.
+%
+% The menu, ItemList, is an array of items. An item is
+%   (label)                      chosen, sends Action the label
+%   [ (label) value ]            chosen, sends Action the value (a number, name, string, boolean)
+%   [ (label) [ items ] ]        a submenu
+%   [ (label) [ items ] angle ]  a submenu whose first item is at angle degrees
+% When ImageFormat is not null, each label is first tried as an image file: (Res) with
+% (PICT.%.img) loads PICT.Res.img, as SimCity's menu does. A label it can't load stays text.
+%
+% Scripts define
+%   /Action  { % value -- }             an item was chosen
+%   /Preview { % path index|null -- }   the mouse moved to another item (null: the centre), in
+%                                       the submenu at path, an array of indices from the top;
+%                                       SimCity's menu plays a sound for each
+%
+% ItemOutline and SetItemOutline turn the menu into indented text and back, for the editor:
+%   Dozer = 1
+%   (Zone)
+%       Res = 6
+%   (Build) @ 0
+%       Power = 12
+% One item to a line; indent under an item to make it a submenu; "= value" gives the value
+% (PostScript: 1, /name, (string), true), and "@ angle" a submenu's initial angle.
+
+(pie.ps) IncludeScript /SimCityPanel FindBaseClass [ ] classbegin
+    /ClassDocumentation (A TNT pie menu, popped up with the right button.
+Its items are in ItemList.) def
+    (The menu: an array of (label), [(label) value],
+[(label) [items]] or [(label) [items] angle].)
+    /ItemList [ [ (One) 1 ] [ (Two) 2 ] [ (More) [ [ (Three) 3 ] [ (Four) 4 ] ] ] [ (Five) 5 ] ]
+        doc inst pers def
+    (The direction of the first item, in degrees: 90 is up.)
+    /InitialAngle 90 doc inst pers def
+    (A sprintf format turning a label into an image file name,
+or null for text labels only. SimCity's is (PICT.%.img).)
+    /ImageFormat null doc inst pers def
+    (True for the menu's 3D look.) /Spiffy? true doc inst pers def
+    (The colour the pie is filled with.)
+    /PieFillColor 0.75 0.75 0.75 rgbcolor doc inst pers def
+
+    /PanelClass /SimTNTPieCanvas def
+    /NewArgs { } def
+    /InitPanel { } def
+
+    % From SimCityPieMenu: the pie canvas has no size of its own, and goes offscreen when
+    % the stack is iconized.
+    /Reshape {
+        ?Validate /Height exch store
+        /Width exch store
+        Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
+        NIL /OnSize Self Send
+    } def
+    /Show { [ ] /OnOpen Self Send /Visible? true store } def
+    /Hide {
+        MyPanel null ne {
+            /unmap MyPanel send
+            DeActivate /Visible? false store
+            [ ] /OnClose Self Send
+        } if
+    } def
+    /OnOpen { ?Validate Activate /map MyPanel send } def
+    /OnClose { Visible? { /unmap MyPanel send DeActivate } if Invalidate } def
+    /Draw {
+        Iconized? { OffScreen? not { OffScreen } if } { OffScreen? { OnScreen } if } ifelse
+    } def
+    /OnStackIconify { Showing? { OffScreen } if } def
+    /OnStackDeIconify { Showing? { OnScreen } if } def
+    /OffScreen? false def
+    /OffScreen { /OffScreen? true def MyPanel /Mapped false put } def
+    /OnScreen { /OffScreen? false def MyPanel /Mapped true put } def
+
+    % The menu is built again from ItemList whenever the object is validated: after it is
+    % loaded, and after the property sheet applies a change (it sends OnClose, which
+    % invalidates, then OnOpen).
+    /Validate {
+        /Valid? true def
+        Cursor { /setcursor self send } MyPanel send
+        /Pie ItemList [ ] InitialAngle MakePie def
+        self /settarget Pie send
+        Pie /setpiemenu MyPanel send
+    } def
+
+    (label -- displayitem
+The label, or the image ImageFormat names, if it loads.)
+    /DisplayItem {
+        ImageFormat null eq not {
+            dup ImageFormat sprintf LoadImage dup null eq { pop } { exch pop [ exch ] } ifelse
+        } if
+    } doc def
+
+    (items path angle -- pie
+A TNT pie menu, and its submenus, from items.)
+    /MakePie {
+        8 dict begin
+            /Angle exch def
+            /Path exch def
+            /Items exch def
+            /P /framebufferof MyPanel send /new ClassPreviewPieMenu send def
+            P /Spiffy? Spiffy? put
+            P /MenuPath Path put
+            Color PieFillColor /setcolors P send
+            Angle /setinitialangle P send
+            [
+                0 1 Items length 1 sub {
+                    /I exch def
+                    Items I get dup type /stringtype eq { [ exch dup ] } if    % [label value...]
+                    dup 0 get DisplayItem exch                                 % di item
+                    dup length 1 gt { dup 1 get } { dup 0 get } ifelse         % di item value
+                    dup isarray? {
+                        % A submenu: its items, its path, its angle (else the top's).
+                        exch dup length 2 gt { 2 get } { pop InitialAngle } ifelse
+                        Path [ I ] append exch MakePie
+                    } {
+                        % A leaf: notify the target, this object, with the value, the
+                        % way SimCityPieMenu's items do.
+                        exch pop
+                        [ exch /PieAction /sendtarget 3 /index cvx /send cvx /pop cvx /pop cvx ] cvx
+                    } ifelse
+                    2 array astore                                             % [di notify|submenu]
+                } for
+            ] /setitemlist P send
+            /PieMotion {
+                CurrentValue exch /PieMotion super send
+                CurrentValue ne { MenuPath CurrentValue /PiePreview /sendtarget self send } if
+            } /installmethod P send
+            P
+        end
+    } doc def
+
+    % Called by the pie, through its target, in the menu's process.
+    /PieAction {
+        gsave
+        MyCanvas setcanvas
+        initgraphics [ exch ] /Action Self Send
+        grestore
+    } def
+    /PiePreview { [ 3 1 roll ] /Preview Self Send } def
+
+    (value --
+Sent when an item is chosen.) /Action { pop } doc def
+    (path index|null --
+Sent when the mouse moves to another item.) /Preview { pop pop } doc def
+
+    % The menu as an outline of text, and back.
+
+    (value -- string
+A value as PostScript text: 1, /name, (string), true.)
+    /Value2Str {
+        dup type {
+            /nametype { 100 string cvs (/) exch append }
+            /stringtype { litstring }
+            /Default { 100 string cvs }
+        } case
+    } doc def
+
+    (-- string
+ItemList as an indented outline.) /ItemOutline {
+        [ ItemList () OutlineLines ] Text2Str
+    } doc def
+
+    (items indent -- line ...) /OutlineLines {
+        4 dict begin
+            /Ind exch def
+            {
+                dup type /stringtype eq { [ exch dup ] } if
+                /It exch def
+                Ind It 0 get append                                    % line
+                It length 1 gt { It 1 get isarray? } { false } ifelse {
+                    It length 2 gt { ( @ ) append It 2 get Value2Str append } if
+                    It 1 get Ind (    ) append OutlineLines             % line sublines...
+                } {
+                    % "= value", unless the value is the label itself
+                    It length 1 gt {
+                        It 1 get It 0 get eq not { ( = ) append It 1 get Value2Str append } if
+                    } if
+                } ifelse
+            } forall
+        end
+    } doc def
+
+    (string --
+Set ItemList from an outline, and build the menu again.)
+    /SetItemOutline {
+        OutlineItems /ItemList exch store Invalidate
+        /MyPanel promoted? { Showing? { Validate } if } if
+    } doc def
+
+    (string -- bool
+True if the outline can be read.)
+    /OutlineOK? { { OutlineItems } stopped { pop false } { pop true } ifelse } doc def
+
+    (string -- items) /OutlineItems {
+        10 dict begin
+            [ exch Str2Text { dup Trim length 0 eq { pop } if } forall ] /Lines exch def
+            /LineNr 0 def
+            Lines length 0 eq { [ ] } { Lines 0 get Indent ReadLevel } ifelse
+        end
+    } doc def
+
+    (line -- n
+The line's indent: a space counts 1, a tab 4.) /Indent {
+        0 exch {
+            dup 32 eq { pop 1 add } { 9 eq { 4 add } { exit } ifelse } ifelse
+        } forall
+    } doc def
+
+    (string -- string) /Trim {
+        { dup length 0 eq { exit } if dup 0 get dup 32 eq exch 9 eq or not { exit } if
+          dup length 1 sub 1 exch getinterval } loop
+        { dup length 0 eq { exit } if dup dup length 1 sub get dup 32 eq exch 9 eq or not { exit } if
+          dup length 1 sub 0 exch getinterval } loop
+    } doc def
+
+    (indent -- items
+The items at this indent, from LineNr on, with their submenus.)
+    /ReadLevel {
+        6 dict begin
+            /Level exch def
+            [
+            {
+                LineNr Lines length ge { exit } if
+                Lines LineNr get Indent Level lt { exit } if
+                Lines LineNr get Trim
+                /LineNr LineNr 1 add store
+                % label [@ angle] [= value]
+                /Val null def /HasVal? false def /Angle null def
+                ( = ) search {                                         % post match pre
+                    3 1 roll pop Trim token { exch pop } { () } ifelse
+                    dup type /nametype eq { cvlit } if
+                    /Val exch def /HasVal? true def
+                } if
+                ( @ ) search {
+                    3 1 roll pop Trim cvr dup dup cvi eq { cvi } if /Angle exch def
+                } if
+                Trim /Lbl exch def
+                % a submenu if the next line is indented further
+                LineNr Lines length lt { Lines LineNr get Indent Level gt } { false } ifelse {
+                    Lbl Lines LineNr get Indent ReadLevel
+                    Angle null eq { 2 array astore } { Angle 3 array astore } ifelse
+                } {
+                    HasVal? { Lbl Val 2 array astore } { Lbl } ifelse
+                } ifelse
+            } loop
+            ]
+        end
+    } doc def
+classend

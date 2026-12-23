@@ -1,0 +1,295 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/track.ps: mouse tracking on TNT's tracking service: ClassTrackingCanvas, track_event, trackx, trackdx, multi-click, timed tracking
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/track.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop shareddict /track_first_event null put
+shareddict /track_event null put
+(-- event
+The last event tracked.)
+/track_event { shareddict /track_event get } doc def
+(-- event
+The first event tracked.)
+/track_first_event { shareddict /track_first_event get } doc def
+(event --
+Remember this event as the
+first one tracked.)
+/track_start_event { shareddict /track_first_event 3 -1 roll put } doc def
+(-- x
+The x location of the last
+event tracked.)
+/trackx { track_event /XLocation get } doc def
+(-- y
+The y location of the last
+event tracked.)
+/tracky { track_event /YLocation get } doc def
+(-- dx
+The x distance from the last
+event tracked to the first 
+event tracked.)
+/trackdx { trackx track_first_event /XLocation get sub } doc def
+(-- dy
+The y distance from the last
+event tracked to the first 
+event tracked.)
+/trackdy { tracky track_first_event /YLocation get sub } doc def
+(-- bool
+Returns true if this tracking
+interaction has a timeout.)
+/track_is_timed { track_event /istimed 2 copy known { get } { pop pop false } ifelse } doc def
+/$track_proc nullproc def
+/$track_time null def
+/$track_delay V2? { 0 } { [ 0 0 ] } ifelse
+def
+/ClassTrackingCanvas [ ClassCanvas HyperLook ] [ ] classbegin
+    /Trackable? true def
+    /track_time V2? { 0 } { [ 0 0 ] } ifelse
+    def
+    /track_lev 0 def
+    /ClassDocumentation (This is a canvas that handles HyperLook tracking.) def
+    /TrackMon null def
+    /NewInit { /NewInit super send /TrackMon createmonitor promote } def
+    /onpoint nullproc def
+    /onadjust nullproc def
+    /onmenu nullproc def
+    /track_send {
+        1 index begin
+            /ClientData exch def
+            /Canvas self def
+            /Name /tRackEvent def
+        end
+        sendevent
+    } def
+    /HyperLookTrack? true def
+    V2? {
+        /TrackStart {
+            HyperLookTrack? {
+                .01 blockinputqueue dup /TimeStampMS get track_time sub MultiClickThresh le {
+                    track_lev
+                } { 0 } ifelse
+                1 add /track_lev exch promote /track_time 1 index /TimeStampMS get promote {
+                    newprocessgroup currentprocess /ProcessName (HyperLook tracker) put
+                    currentprocess /track_evt 3 -1 roll put
+                    clear createevent dup begin
+                        /Name /tRackEvent def
+                    end
+                    expressinterest
+                    unblockinputqueue TrackMon {
+                        self setcanvas
+                        currentprocess /track_state null put
+                        currentprocess /track_evt get shareddict /track_first_event 2 index put
+                        /Name get dup AdjustButton eq { pop onadjust } {
+                            MenuButton eq { onmenu } { onpoint } ifelse
+                        } ifelse
+                    } monitor currentprocess /track_evt undef
+                    shareddict /track_first_event null put
+                    shareddict /track_event null put
+                } fork soften /tracker exch promote pop /Default true
+            } { /TrackStart super send } ifelse
+        } def
+    } {
+        /TrackStart {
+            HyperLookTrack? {
+                [ 0 10000 ] blockinputqueue /Canceled? unpromote dup /TimeStamp get track_time timeval subtimeval MultiClickThresh cmptimeval 0 le {
+                    track_lev
+                } { 0 } ifelse
+                1 add /track_lev exch promote /track_time 1 index /TimeStamp get promote {
+                    newprocessgroup currentprocess /ProcessName (HyperLook tracker) put
+                    currentprocess /track_evt 3 -1 roll put
+                    clear createevent dup begin
+                        /Name /tRackEvent def
+                    end
+                    expressinterest
+                    unblockinputqueue TrackMon {
+                        self setcanvas
+                        currentprocess /track_state null put
+                        currentprocess /track_evt get shareddict /track_first_event 2 index put
+                        /Name get dup AdjustButton eq { pop onadjust } {
+                            MenuButton eq { onmenu } { onpoint } ifelse
+                        } ifelse
+                    } monitor currentprocess /track_evt undef
+                    shareddict /track_first_event null put
+                    shareddict /track_event null put
+                } fork soften /tracker exch promote pop /Default true
+            } { /TrackStart super send } ifelse
+        } def
+    } ifelse
+    /TrackStop {
+        HyperLookTrack? {
+            { currentprocess /track_mvd known { /mouse_up } { /mouse_click } ifelse exit } track_send /tracker unpromote
+        } { /TrackStop super send } ifelse
+    } def
+    /Canceled? false def
+    /TrackCancel {
+        HyperLookTrack? {
+            /Canceled? true promote pop createevent { /mouse_cancel exit } track_send /tracker unpromote
+        } { /TrackCancel super send } ifelse
+    } def
+    V2? {
+        /maxmotiondelay 500 def
+        /TrackMotion {
+            HyperLookTrack? {
+                dup /TimeStampMS get currenttimems exch sub maxmotiondelay le {
+                    { currentprocess /track_mvd true put $track_proc } track_send
+                } { pop } ifelse
+            } { /TrackMotion super send } ifelse
+        } def
+    } {
+        /maxmotiondelay [ 0 500000 ] def
+        /TrackMotion {
+            HyperLookTrack? {
+                dup /TimeStamp get currenttime exch timeval subtimeval maxmotiondelay cmptimeval 0 le {
+                    { currentprocess /track_mvd true put $track_proc } track_send
+                } { pop } ifelse
+            } { /TrackMotion super send } ifelse
+        } def
+    } ifelse
+classend
+def
+(-- event
+Returns the last track event
+handled by this process.)
+/mouseevent {
+    currentprocess /track_evt 2 copy known { get } { pop pop createevent } ifelse
+} doc def
+(-- multi-click-level
+Return the number of
+consecutive multi clicks.)
+/mouselevel {
+    mouseevent /Canvas get dup null ne {
+        /track_lev 2 copy known { get } { pop pop 0 } ifelse
+    } { pop 0 } ifelse
+} doc def
+(-- boolean
+Returns true if the current
+process is tracking.)
+/trackable { currentprocess dup /track_evt known exch /track_state known and } doc def
+(-- status
+Returns the tracking state of
+the current process, either
+/mouse_drag, /mouse_drag, or
+/mouse_cancel.)
+/track_state {
+    trackable {
+        currentprocess /track_state get null eq {
+            currentprocess /track_state undef
+            /$track_proc { currentprocess /track_state track_event put /mouse_drag exit } store
+            { awaitevent shareddict /track_event 2 index put /ClientData get exec } loop
+        } { /mouse_drag } ifelse
+    } { /mouse_cancel } ifelse
+} doc def
+(proc -- status
+Track mouse motion, given a
+proc to execute every time
+the mouse moves, returns the
+resulting tracking status.
+See track_state.)
+/track {
+    trackable {
+        dup type /nametype eq { load } if
+        cvx /$track_proc exch cvx store
+        shareddict /track_event currentprocess /track_evt get put
+        mark $track_proc cleartomark
+        currentprocess /track_state get dup null ne {
+            shareddict /track_event 3 -1 roll put
+            mark $track_proc cleartomark
+        } { pop } ifelse
+        currentprocess /track_state undef
+        { awaitevent shareddict /track_event 2 index put /ClientData get exec } loop
+    } { pop /mouse_cancel } ifelse
+} doc def
+V2? {
+    /track_time_select {
+        $track_time null eq { track_event /istimed false put /$track_time 0 store } if
+        track_event /TimeStampMS get $track_time ge {
+            /$track_time currenttimems $track_delay add cvi store
+            createevent dup /TimeStampMS $track_time put
+            begin
+                /Name /tRackEvent def
+                /ClientData { currentprocess /track_mvd true put [ $track_proc cleartomark } def
+                /istimed true def
+                currentdict end
+                sendevent
+        } if
+        exec
+    } def
+} {
+    /track_time_select {
+        $track_time null eq { track_event /istimed false put /$track_time [ 0 0 ] store } if
+        track_event /TimeStamp get $track_time cmptimeval 0 ge {
+            /$track_time currenttime $track_delay timeval addtimeval store
+            createevent dup /TimeStamp $track_time put
+            begin
+                /Name /tRackEvent def
+                /ClientData { currentprocess /track_mvd true put [ $track_proc cleartomark } def
+                /istimed true def
+                currentdict end
+                sendevent
+        } if
+        exec
+    } def
+} ifelse
+/track_time {
+    trackable {
+        dup type /nametype eq { load } if
+        cvx /$track_proc [ 3 -1 roll //track_time_select /exec load ] cvx store
+        /$track_delay 3 -1 roll store
+        /$track_time null store
+        shareddict /track_event currentprocess /track_evt get put
+        [ $track_proc cleartomark
+        /$track_delay exch store
+        currentprocess /track_state undef
+        {
+            awaitevent shareddict /track_event 2 index put
+            dup /istimed known {
+                dup begin
+                    currentcursorlocation /YLocation exch def
+                    /XLocation exch def
+                end
+            } if
+            /ClientData get exec
+        } loop
+    } { pop pop pop /mouse_cancel } ifelse
+} def
+currentdict /track_time_select undef
+/track_timed {
+    trackable {
+        dup type /nametype eq { load } if
+        cvx [ /track_event cvx /istimed /known cvx 5 -1 roll /if load ] cvx track_time
+    } { pop pop pop /mouse_cancel } ifelse
+} def
+/track_once {
+    trackable {
+        dup type /nametype eq { load } if
+        cvx shareddict /track_event mouseevent put
+        cvx exec
+        currentprocess /track_evt undef
+        currentprocess /track_state undef
+        /mouse_up
+    } { pop /mouse_cancel } ifelse
+} def
+/track_overlay {
+    dup type /nametype eq { load } if
+    cvx [ /erasepage load 3 -1 roll /exec load ] cvx matrix currentmatrix currentcanvas dup
+        createoverlay setcanvas
+    1 index setmatrix
+    3 -1 roll track 3 1 roll erasepage setcanvas
+    setmatrix
+} def

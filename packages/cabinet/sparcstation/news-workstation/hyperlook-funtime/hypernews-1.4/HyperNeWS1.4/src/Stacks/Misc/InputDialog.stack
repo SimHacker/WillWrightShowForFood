@@ -1,0 +1,128 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (InputDialog) BO
+DS (Wed 6 Jun 1990 8:56) (Thu 20 Sep 1990 11:39) 47.0 542.0 false true false
+false false 400 300 (newsdev) /EditText (TheInput) BO
+149 24 285 32 /Times-Roman 18 BL 0.896 0.896 0.896 1 true true [ () ] () /Left
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true true true true false 0.6 0.6 0.6 0.75 BL 
+WH 0 0 0 10 32 SD
+DD
+DO
+/OnOpen {
+    0 SelectLine
+} def
+
+/Action {
+    [exch] /ActionInput MyStack Send
+} def
+$
+1 11 BD
+MX 0 0 481 188 true BL false WH 1 DR [
+MX 0 0 481 188 true BL true 1 0.68 0.45 0.75 1 [ [ 65 188 ] [ 481 188 ] [ 481 0
+] [ 65 0 ] [ 65 26 ] [ 0 26 ] [ 0 50 ] [ 65 50 ] [ 65 66 ] [ 65 85 ] [ 65 107 ]
+[ 65 143 ] [ 65 168 ] ] PO
+MX 123 134 336 0 true 0.95 0.5 0.55 0 true 1 0.72 0.65 1 1 0 LI
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (TheTitleBack) BO
+81 139 334 39 /Times-Italic 26 0.95 0.72 0.7 0 0.9 0.9 0.9 0.5 true false [ 
+(Input) ] () /Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true
+0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/EditText (TheTitleFront) BO
+83 143 325 35 /Times-Italic 26 0.95 0.5 0.55 0 0.9 0.9 0.9 0.5 true false [ 
+(Input) ] () /Left false 0 0 0 0 0 1 [ [ 0 5 0 ] ] true false false false true
+0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+/Button (TheButton) BO
+0 27 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Cancel) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /ActionButton MyStack Send
+} def
+$
+/EditText (TheMessage) BO
+142 51 309 73 /Times-Roman 18 BL 0.9 0.9 0.9 0.5 true false [ () ] () /Center
+false 0 0 0 0 0 3 [ [ 0 0 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL
+WH 0 0 0 10 12 #g DO
+/OnMouse {
+    NIL /ToFront MyStack Send
+} def
+$
+1 #g ] 32 SD
+DD
+DO
+$
+] [ ] { 65 189 moveto 482 189 lineto 482 0 lineto 65 0 lineto 65 26 lineto 0 26
+lineto 0 51 lineto 65 51 lineto 65 67 lineto 65 86 lineto 65 108 lineto 65 144
+lineto 65 169 lineto 65 189 lineto closepath closepath }
+32 SD
+DD
+DO
+/Init { % str | dict --
+    /Message        nullstring def
+    /Title          (Input) def
+    /Button         (Cancel) def
+    /DefaultInput   nullstring def
+    /Reply          /InputReply def % or [/CR /Button]
+    /Sender         HyperNeWS /Sender get exec def
+    /ScreenX        25 def
+    /ScreenY        550 def
+    /Beep           false def
+
+    dup type /stringtype eq {
+        /Message exch def
+    } {
+        {def} forall
+    } ifelse
+    [[Message]] /SetValue /TheMessage Send
+    [[Title]] /SetValue /TheTitleFront Send
+    [[Title]] /SetValue /TheTitleBack Send
+    [[DefaultInput]] /SetValue /TheInput Send
+    Self /TheButton FindObject /Label Button put
+    Beep {SysBeep} if
+    ScreenX ScreenY Move Show
+} def
+
+/ActionButton {
+    Reply type /arraytype eq {
+        [()] Reply 1 get Sender Send
+    } {
+        [()] Reply Sender Send
+    } ifelse
+    Hide
+} def
+
+/ActionInput { % input --
+    Reply type /arraytype eq {
+        dup () eq {
+            [exch] Reply 1 get Sender Send
+        } {
+            [exch] Reply 0 get Sender Send
+        } ifelse
+    } {
+        [exch] Reply Sender Send
+    } ifelse
+    Hide
+} def
+$
+HNEnd

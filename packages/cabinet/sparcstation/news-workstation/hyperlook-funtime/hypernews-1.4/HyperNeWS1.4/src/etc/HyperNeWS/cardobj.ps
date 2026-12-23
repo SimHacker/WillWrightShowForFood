@@ -1,0 +1,580 @@
+
+% "@(#)cardobj.ps 3.5 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%#####################################################################
+% file: 	cardobj.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Defines the class CardObject son of GraphObject father
+%	of all objects which may reside on stacks/card/backgrounds.
+%
+
+/CardObject /GraphObject
+dictbegin
+
+(The name of the font which is used
+to display text inside the object.)
+	/FontName	/Times-Roman	idef
+
+(The size of the font (in points) which
+is used to display text inside the object.)
+	/FontSize	18		idef
+
+(The line/stroke/text color of the object.)
+	/Color		[0 0 0 0] 	idef
+
+(The color used to fill the object.)
+	/FillColor	[1 1 1 1] 	idef
+
+(A flag which indicates whether the object
+is visible or not.)
+	/Visible?	false		idef
+
+(A flag which is true if the object currently
+holds the focus for characters typed in the
+stack.)
+	/Focus?		false		idef
+
+
+(The value of the object. Its meaning depends
+on the type of the object.)
+	/Value		null		idef
+
+(The label of the object (if any).)
+	/Label		()		idef
+dictend
+dictbegin
+
+%######################################################################
+%	Handling updates and drawing
+
+%
+% Returns true if the object is visible and its parent is showing.
+%
+
+/Showing? {	% -- flag
+	Visible? ObjectParent /Showing? get and
+} cdef
+
+%
+% Returns true if the object needs an update. That is when it is
+% showing, updates are not locked and it lies inside the clippath.
+%
+
+/NeedsUpdate? {	% -- flag
+	UpdateLocked? {
+		MyStack /UpdateRect
+		x 1 sub y 1 sub Width 2 add Height 2 add
+		MyStack /UpdateRect known {
+			MyStack /UpdateRect get aload pop UnionRect
+		} if
+		4 array astore put false
+	} {
+		SetCanvas
+		gsave 
+			clippath PathBBox Points2Rect 
+			0 0 Width Height rectsoverlap 
+		grestore
+	} ifelse
+} cdef
+
+%
+% Equivalent to NeedsUpdate? But won't add to the update rectangle
+% when the object is not showing.
+%
+
+/NeedsDraw? {	% -- flag
+	Showing? {NeedsUpdate?} {false} ifelse
+} cdef
+
+%
+% Update an object. Make sure that objects below and above it are
+% also updated, by faking an update of the entire stack.
+%
+
+(--
+Update the object. Make sure that all 
+objects below and above are updated as 
+well.)
+
+/Update {	% --
+	NeedsUpdate? {
+		SetCanvas newpath 
+		WidePath ClipCanvas
+		/Draw MyStack QuickSend
+		SetCanvas initclip clippath ClipCanvas
+	} if
+} mdef
+
+%######################################################################
+%	Show/Hide an object. Update when needed.
+
+(--
+Show the object.)
+
+/Show {		% --
+	Visible? not {
+		/Visible? true store 
+		Showing? {Update} if
+	} if
+} mdef
+
+(--
+Hide the object.)
+
+/Hide {		% --
+	Visible? {
+		Focus? {NIL /RejectAscii Self Send} if
+		Showing?
+		/Visible? false store 
+		SetCanvas
+		{Update} if
+	} if
+} mdef
+
+%######################################################################
+%	Move an object to the front or the back. Since this information
+%	is located in the parent of the object the message is passed on.
+
+(--
+Send the object to the front.)
+
+/ToFront {	% --
+	/ToFront ObjectParent QuickSend
+} mdef
+
+(--
+Send the object to the back.)
+
+/ToBack {	% --
+	/ToBack ObjectParent QuickSend
+} mdef
+
+%######################################################################
+%	Move an object between stack/card/background. Since this information
+%	is located in the parent of the object the message is passed on.
+
+(--
+Send the object to the stack.)
+
+/ToStack {	% --
+	ObjectParent /ObjectType get /Stack ne {
+		/ClearObj ObjectParent QuickSend
+		/PutObj MyStack QuickSend
+	} if
+} mdef
+
+(--
+Send the object to the background.)
+
+/ToBackGround {	% --
+	ObjectParent /ObjectType get /BackGround ne {
+		/ClearObj ObjectParent QuickSend
+		/PutObj MyStack /CurrentBack get QuickSend
+	} if
+} mdef
+
+(--
+Send the object to the card.)
+
+/ToCard {	% --
+	ObjectParent /ObjectType get /Card ne {
+		/ClearObj ObjectParent QuickSend
+		/PutObj MyStack /CurrentCard get QuickSend
+	} if
+} mdef
+
+%######################################################################
+%	Reshape an object (change its location, width and height). 
+%	The stack is updated when needed.
+
+(x y width height --
+Change the size and location of the object.)
+
+/Reshape {	% x y w h --
+	% check if needed
+	4 copy 
+	Height ne 4 1 roll
+	Width ne 4 1 roll
+	y ne 4 1 roll x ne or or or {
+		% prepare update
+		Showing? {
+			SetCanvas newpath WidePath
+		} if
+
+		% set the new variables
+		/Height exch store
+		/Width exch store
+		Matrix aload pop pop pop
+		6 -2 roll matrix astore
+		/Matrix exch store
+
+		% add the new location to the update
+		Showing? {
+			WidePath PathBBox Points2Rect
+		} if
+
+		% Notify the object
+		Visible? /Visible? false store
+		/OnSize Self QuickSend
+		/Visible? exch store
+
+		% do the update
+		Showing? {
+			SetCanvas newpath rectpath ClipCanvas
+			/Draw MyStack QuickSend
+			SetCanvas initclip clippath ClipCanvas
+		} if
+
+		MyStack /Updated? true put
+	} {pop pop pop pop} ifelse
+} mdef
+
+%
+% change the position of an object
+%
+
+( x y --
+Change the position of the object.)
+
+/Move {		% x y --
+	Width Height Reshape
+} mdef
+
+%
+% change the size of an object
+%
+
+( width height --
+Change the size of the object.)
+
+/Size {		% w h --
+	x y 4 -2 roll Reshape
+} mdef
+
+%######################################################################
+% Postion an object. This method can be used after the object receives
+% an OnStackSize message, telling it that its stack has changed size.
+% It takes 4 distances from the edges of the stack. These can be null
+% if the distance is not important, or same to keep it the same as it
+% currently is.  To keep an object in the top left corner you could
+% write:
+%	0 null null 0 Position
+
+(fromleft frombottom fromright fromtop --
+Change the position and size of the object relative
+to the edges of the stack. 'null' means not relevant,
+and 'same' means keep the same distance as before.)
+
+/Position {	% fromleft frombottom fromright fromtop --
+	10 dict begin
+		/ft exch def
+		/fr exch def
+		/fb exch def
+		/fl exch def
+		/cw MyStack /Width get def
+		/ch MyStack /Height get def
+		ft same eq {/ft &OldStackHeight y Height add sub store} if
+		fr same eq {/fr &OldStackWidth x Width add sub store} if
+		fb same eq {/fb y store} if
+		fl same eq {/fl x store} if
+		fl null ne fr null ne or {
+			fl null eq {
+				cw fr sub Width sub Width
+			} {
+				fl fr null eq {Width} {cw fr sub fl sub} ifelse
+			} ifelse
+		} {x Width} ifelse 
+		ft null ne fb null ne or {
+			fb null eq {
+				ch ft sub Height sub Height
+			} {
+				fb ft null eq {Height} {ch ft sub fb sub} ifelse
+			} ifelse
+		} {y Height} ifelse
+		3 -1 roll exch 
+		/Height exch 1 max store
+		/Width exch 1 max store
+		Matrix aload pop pop pop 6 -2 roll matrix astore
+		/Matrix exch store
+		ObjectType /Canvas eq {
+			x y Width Height Reshape
+		} {
+			/OnSize Self QuickSend
+		} ifelse
+	end
+} mdef
+
+%######################################################################
+%	The stack size has changes. Keep the object in the visible area.
+%	No need to update (will follow).
+
+(--
+Called when the stack size changes. 
+Usually calls the routine 'Position'
+to relocate the object.)
+
+/OnStackSize {	% --
+        0 0 MyStack /Width get MyStack /Height get
+	x y Width Height EnsureRectInRect
+	pop pop
+	Matrix 5 3 -1 roll put
+	Matrix 4 3 -1 roll put
+} mdef
+
+%######################################################################
+%	Path operations.
+
+%
+% Usual path
+%
+
+/Path {		% --
+	InitMatrix 0 0 Width Height rectpath
+} cdef
+
+%
+% Wide path (used for updates)
+%
+
+/WidePath {	% --
+	InitMatrix -1 -1 Width 2 add Height 2 add rectpath
+} cdef
+
+%######################################################################
+%	Set the font of the object
+
+/SetFont {	% --
+	FontName findfont FontSize scalefont setfont
+} cdef
+
+%######################################################################
+%	default draw routine.
+
+(--
+Draw the object.)
+
+/Draw 	{	% --
+	NeedsDraw? {
+		0 0 Width Height rectpath Color SetColor stroke
+	} if
+} mdef
+
+%######################################################################
+%	What to do when you are massacre an object.
+
+/destroy {	% --
+	Focus? {
+		/Focus? false store
+		/RejectAscii MyStack QuickSend
+	} if
+	Hide
+} cdef
+
+%######################################################################
+%	A rubber rectangle which sticks to the edit grid of the stack.
+
+/RubberObjectRect {	% cornerpoint -- 'rect
+	InteractionLock {
+		10 dict begin
+
+		% temporary variables
+		gsave newpath initclip clippath PathBBox Points2Rect
+		4 array astore /DragBounds exch def
+		grestore
+		/Align MyStack /EditGrid get def
+
+		% create overlay
+		currentcanvas dup createoverlay
+
+		% keep original matrix
+		matrix currentmatrix exch setcanvas setmatrix 3 1 roll
+
+		2 copy {
+			erasepage
+			gsave
+			Align div round Align mul exch
+			Align div round Align mul exch
+			DragBounds aload pop 6 -2 roll EnsurePointInRect
+			DragX DragY Points2Rect rectpath stroke
+			grestore
+		} GetAnimated waitprocess aload pop
+		erasepage
+
+		% get the final rectangle
+		Align div round Align mul exch
+		Align div round Align mul exch
+		DragBounds aload pop 6 -2 roll EnsurePointInRect
+		Points2Rect 
+
+		% restore matrix and canvas
+		5 -1 roll matrix currentmatrix exch setcanvas setmatrix
+	} monitor
+} cdef
+
+%######################################################################
+%	Dragging a rectangle and stick to the edit grid of the stack.
+
+/DragObjectRect {	% rect -- 'rect
+	InteractionLock {
+		10 dict begin
+
+		% temporary variables
+		gsave newpath initclip clippath PathBBox Points2Rect
+		4 array astore /DragBounds exch def
+		grestore
+		/Align MyStack /EditGrid get def
+
+		% create overlay
+		currentcanvas dup createoverlay
+
+		% keep original matrix
+		matrix currentmatrix exch setcanvas setmatrix 5 1 roll
+
+		% keep the rectangle (offset a little)
+		currentcursorlocation neg exch neg exch OffsetRect
+		4 array astore /DragData exch def
+
+		currentcursorlocation {
+			erasepage
+			gsave
+			DragData aload pop 6 -2 roll OffsetRect 
+			4 2 roll 
+			Align div round Align mul exch
+			Align div round Align mul exch
+			4 2 roll 
+			DragBounds aload pop 8 4 roll EnsureRectInRect
+			rectpath stroke
+			grestore
+		} GetAnimated waitprocess aload pop
+		erasepage
+		% get the final rectangle
+		DragData aload pop 6 -2 roll OffsetRect
+		4 2 roll 
+		Align div round Align mul exch
+		Align div round Align mul exch
+		4 2 roll 
+		DragBounds aload pop 8 4 roll EnsureRectInRect
+
+		% restore matrix and canvas
+		5 -1 roll matrix currentmatrix exch setcanvas setmatrix
+		end
+	} monitor
+} cdef
+
+%######################################################################
+% 	This methods is called when you click the size-box of an
+%	object (when you are in editmode).
+
+/OnSizeObject {	% --
+	SetCanvas initgraphics InitMatrix
+	0 Height RubberObjectRect
+	4 2 roll x y AddPoints
+	exch EditGrid div round EditGrid mul
+	exch EditGrid div round EditGrid mul
+	4 2 roll
+	exch EditGrid div round EditGrid mul
+	exch EditGrid div round EditGrid mul
+	Reshape
+} cdef
+
+%######################################################################
+% 	This methods is called when you move an
+%	object (when you are in editmode).
+
+/OnMoveObject {	% --
+	SetCanvas initgraphics InitMatrix
+	0 0 Width Height DragObjectRect pop pop
+	exch EditGrid div round EditGrid mul
+	exch EditGrid div round EditGrid mul
+	x y AddPoints
+	Width Height
+	exch EditGrid div round EditGrid mul
+	exch EditGrid div round EditGrid mul
+	Reshape
+} cdef
+
+%######################################################################
+% 	Clear an object (delete it). This handle by the object-parent
+%	since the relavent information is kept there
+
+(--
+Delete the object.)
+
+/ClearObj {	% --
+	[null] /SelectObject MyStack Send
+	MyStack /Updated? true put
+	Hide
+	NIL /OnClose Self Send
+	/ClearObj ObjectParent QuickSend
+	MyStack /ObjectDict get ObjectName undef
+	Self Destroy
+} mdef
+
+%######################################################################
+% 	Copy an object to the clipboard.
+
+(--
+Copy the object to the clipboard.)
+
+/CopyObj {   % --
+	Focus? {NIL /RejectAscii Self Send} if
+	[Self DetachObject] /PutHNObject /Clipboard Send
+} mdef                                                    
+
+%######################################################################
+% 	Copy an object as a drawing to the clipboard.
+(--
+Generate a drawing of the object and
+put it in the global variable 'TheDrawing'.)
+
+/GenDraw {	% --
+	Width 1 add Height 1 add /Draw MakeDraw 
+	% translate
+	dup /Matrix get dup 4 Matrix 4 get put 5 Matrix 5 get 1 sub put
+	/TheDrawing exch store
+} mdef
+
+(--
+Copy an object as a drawing to the clipboard.)
+
+/CopyDraw {	% --
+	GenDraw 
+	TheDrawing /Matrix get dup 4 0 put 5 0 put
+	NewGroup 
+	dup /Members [TheDrawing] put
+	dup /Matrix get dup 4 0 put 5 0 put
+	% do this to avoid an error message
+	dup /Stopped? true put
+	[exch] /PutDrawing /Clipboard Send
+} mdef
+
+%######################################################################
+% 	Cut an object. (Copy and Clear)
+
+(--
+Cut an object. Equivalent to CopyObj
+followed by ClearObj.)
+
+/CutObj {	% --
+	CopyObj ClearObj
+} mdef
+
+%######################################################################
+% Ignore these for now (they'll be defined in a super-class later).
+
+/OnMouse	nullproc	def
+/OnSize		nullproc	def
+
+%######################################################################
+% Pass to card
+
+(--
+Passed to the current card.)
+
+/CardInfo { % --
+	NIL /CardInfo MyStack /CurrentCard get Send
+} mdef
+
+dictend DefineClass

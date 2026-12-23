@@ -1,0 +1,22 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimTNTTextField.class: a TNT text field wrapped as a HyperLook object
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimTNTTextField.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+ClassTextField [ ] classbegin
+    /Numb? {
+        /Control /modifierdown? ClassKeyboard send
+        { pop true } { pop /Iconized? Parent /Target get send } ifelse
+    } def
+    /TrackStart { dup Numb? { pop false } { /TrackStart super send } ifelse } def
+    /SelectionStart {
+        1 index Numb? {
+            pop false /inhibitfocus ClassFocus send
+            dup /Canvas Parent put
+            dup sendevent
+            false
+        } { /SelectionStart super send } ifelse
+    } def
+    /KeyStart { nullevent Numb? { pop false } { /KeyStart super send } ifelse } def
+classend

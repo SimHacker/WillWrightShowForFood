@@ -1,0 +1,15 @@
+BeginDrawing
+MX 0 0 193 172 false BL false WH 1 DR [
+MX 8 24 100 140 true BL true 0.5 0.5 0.5 0.29 1 RE
+MX 0 32 100 140 true BL true WH 1 RE
+MX 8 36 82.0481 123.9999 true BL false WH 1 /Times-Roman /Left [(#              >>) (Edit         >>) (Stack       >>) (Card        >>) (New        >>) (Object     >>)] TE
+MX 0 120 100 20 true BL true 0.17 0.17 0.17 0.09 1 RE
+MX 53 0 140 156 false BL false WH 1 DR [
+MX 8 0 132 148 true 0.17 0.17 0.17 0.09 true 0.5 0.5 0.5 0.29 1 RE
+MX 0 8 132 148 true 0.17 0.17 0.17 0.09 true WH 1 RE
+MX 12 4 111.9829 143.9999 true 0.17 0.17 0.17 0.09 false WH 1 /Times-Roman /Left [(Cut                 #X) (Copy              #C) (Paste              #V) (Clear) (Copy as Drawing) () (Browse mode #E)] TE
+MX 0 48 132 0 true 0.17 0.17 0.17 0.09 true WH 1 0 LI
+] ME
+MX 7 118 84.7198 23.9999 true WH false WH 1 /Times-Roman /Left [(Edit          >>)] TE
+] ME
+EndDrawing

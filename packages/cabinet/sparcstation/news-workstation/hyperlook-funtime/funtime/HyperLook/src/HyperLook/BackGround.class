@@ -1,0 +1,152 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/BackGround.class: backgrounds; Info opens BackGroundProps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/BackGround.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /GraphObject FindBaseClass [ ] classbegin
+    (A list of objects. The front-most object
+appears last in the list.)
+    /Objects NIL doc inst pers def
+    (A flag indicating whether the background is
+currently visible on the stack.)
+    /Showing? false doc inst def
+    /ClassDocumentation (This is the background class.) def
+    /ClassHelpText (This is a stack background.) def
+    /Show nullproc def
+    (--
+Hide the background. Ignored.)
+    /Hide nullproc doc def
+    (--
+Called when the background is opened.)
+    /OnOpen nullproc doc def
+    (--
+Called when the backgroun is closed.)
+    /OnClose nullproc doc def
+    (string -- boolean
+Change the script of the background, sending
+an /OnClose message to all contained objects
+beforehand, and an /OnOpen message afterwards.
+Returns true if successful.)
+    /SetScript {
+        Showing? { NIL /OnClose Self Send } if
+        /SetScript super send
+        Showing? { NIL /OnOpen Self Send } if
+    } doc def
+    (--
+Draw all the objects contained in
+the background.)
+    /Draw { [ Objects ] /DrawAll Self Send } doc def
+    /DrawAll {
+        dup IsObject? { dup /ObjectType get /Canvas ne { /Draw exch send } { pop } ifelse } {
+            { DrawAll } forall
+        } ifelse
+    } def
+    (--
+Put a path around all the objects 
+contained in the background, slightly
+larger than their bounding boxes.)
+    /WidePath { [ Objects ] /WidePathAll Self Send } doc def
+    /WidePathAll { dup IsObject? { /WidePath exch send } { { WidePathAll } forall } ifelse } def
+    (--
+Clear an object from the background.
+The object that sent the message is removed.)
+    /ClearObj {
+        [ Objects { dup Sender eq { pop } if } forall
+        ] /Objects exch store
+        Sender /ObjectParent null put
+    } doc def
+    (--
+Put an object on the background.
+The object that sent the message is added.)
+    /PutObj {
+        Objects [ Sender ] append /Objects exch store
+        Sender /ObjectParent Self put
+        NIL /Damage Sender Send
+    } doc def
+    (--
+Destroy the background, only when there are
+no more cards using it.)
+    /destroyobj {
+        Self BackCountCards 1 eq {
+            Objects { /destroyobj exch send } forall
+            MyStack /ObjectDict get ObjectName undef
+            /destroy self send
+        } if
+    } doc def
+    /ObjectToFront {
+        [ Objects { Sender 1 index eq { pop } if } forall
+        Sender ] /Objects exch store
+        NIL /Update Sender Send
+    } def
+    /ObjectToBack {
+        [ Sender Objects { Sender 1 index eq { pop } if } forall
+        ] /Objects exch store
+        NIL /Update Sender Send
+    } def
+    (object --
+Paste a given object into the 
+background.)
+    /PasteObject {
+        dup /ObjectParent Self put
+        dup /MyStack MyStack put
+        dup /NameObject MyStack send
+        /ReInit 1 index send
+        /&OldStackWidth MyStack /Width get gdef /&OldStackHeight MyStack /Height get gdef NIL
+            /OnStackSize 2 index Send
+        dup /Visible? get exch dup /Visible? false put
+        0 0 { Width Height } MyStack send
+        { x y Width Height } 5 index send
+        EnsureRectInRect pop pop [ 3 1 roll ] /Move 2 index Send
+        dup /Visible? 4 -1 roll put
+        Objects [ 2 index ] append /Objects exch store
+        dup /Visible? get { NIL /OnOpen 2 index Send } if
+        NIL /Update 2 index Send
+        [ exch ] /SelectObject MyStack Send
+    } doc def
+    (obj --
+Insert a new object onto the background.)
+    /InsertNewObject {
+        dup /ObjectParent Self put
+        dup /MyStack MyStack put
+        dup /NameObject MyStack send
+        /ReInit 1 index send
+        Objects [ 2 index ] append /Objects exch store
+        dup begin
+            0 0 MyStack /Width get MyStack /Height get Matrix 4 get Matrix 5 get Width Height
+                EnsureRectInRect pop pop Matrix 5 3 -1 roll put
+            Matrix 4 3 -1 roll put
+        end
+        dup /Visible? get { NIL /OnOpen 2 index Send NIL /Damage 2 index Send } if
+    } doc def
+    (--
+Show information about this background.)
+    /Info { NIL /Init PropStack Send } doc def
+    (--
+Show information about this background. See /Info.)
+    /BackInfo { NIL /Info Self Send } doc def
+    (-- stack|null
+The property stack of the background.)
+    /PropStack { /BackGroundProps FindStack } doc def
+    (--
+Handle the Help key.)
+    /OnHelp {
+        GetHelpText dup null eq { pop NIL /OnHelp ParentSend } { [ exch ] /Init /Help Send } ifelse
+    } doc def
+classend

@@ -1,0 +1,91 @@
+% drive.ps: HyperLook driven as a person drives it, from a psh (MACHINE-ROOM.md, "A port into
+% SimCity's client"). Each event goes where a person's would: the real pointer is moved there
+% first with setcursorlocation, so code that reads currentcursorlocation (SimCity's tools, the
+% pie tracker) sees the same point, and the event is sent with no canvas, so the input queue
+% hands it to whatever is under the pointer. Events carry the current time: the tracker
+% (track.ps TrackMotion) drops motion more than half a second old. A point is a canvas and x y in its default
+% coordinates (y up): transform gives a canvas's own coordinates, not the screen's, so warping
+% and sending are done with that canvas current. Needs the NeWS package and HyperLook begun, and
+% PostSend. Its words go in a dictionary of its own.
+
+40 dict begin
+
+% canvas x y name action -- : an event at x y on canvas, the pointer there first
+/inject {
+    /act exch def /nm exch def /ey exch def /ex exch def
+    gsave setcanvas
+    ex ey setcursorlocation
+    createevent begin /Name nm def /Action act def /XLocation ex def /YLocation ey def
+    /TimeStamp currenttime def currentdict end sendevent
+    grestore [0 150000] sleep
+} def
+/down { /DownTransition inject } def            % canvas x y button --
+/up { /UpTransition inject } def                % canvas x y button --
+/drag { /MouseDragged null inject } def         % canvas x y --
+/click { 4 copy down up } def                  % canvas x y button --
+
+% x y -- canvas x' y' : a point in the current user space, as its canvas and default coordinates
+/here { transform currentcanvas dup setcanvas 3 1 roll itransform } def
+
+% stack object -- canvas x y : the middle of an object
+/objcenter {
+    FindObject /obj exch def
+    gsave
+    NIL /SetCanvas obj Send NIL /Path obj Send pathbbox
+    3 -1 roll add 2 div 3 1 roll add 2 div exch here
+    grestore
+} def
+
+% x y -- canvas x' y' : the middle of map tile x y, through the editor view's own TileTransform
+/tile {
+    .5 add /ty exch def .5 add /tx exch def
+    /SimCityEditor /EditorView FindObject /tv exch def
+    gsave
+    NIL /SetCanvas tv Send NIL /TileTransform tv Send
+    tx ty here
+    grestore
+} def
+
+% [angle ...] -- : a choice through the editor's tool pie, marked ahead from the middle of the
+% view. Angles in degrees, 0 east, counterclockwise. A submenu opens where the button comes up;
+% each later angle is a click away from there.
+/pie {
+    /angles exch def
+    /SimCityEditor /PieMenuTarget objcenter /py exch def /px exch def /pc exch def
+    pc px py MenuButton down
+    0 1 angles length 1 sub {
+        /i exch def
+        /a angles i get def
+        /qx px a cos 60 mul add def /qy py a sin 60 mul add def
+        pc px qx add 2 div py qy add 2 div drag
+        pc qx qy drag
+        i 0 eq { pc qx qy MenuButton up } { pc qx qy MenuButton click } ifelse
+        /px qx def /py qy def
+        i angles length 1 sub lt { [2 500000] sleep } if
+    } for
+    [0 500000] sleep
+} def
+
+% stack menubutton n -- : item n (1 the first) of a menu, popped by the menu button on its title
+/menuitem {
+    /n exch def objcenter /my exch def /mx exch def /mc exch def
+    mc mx my MenuButton down [1 0] sleep
+    mc mx 5 add my 46 sub n 1 sub 20 mul sub 3 copy drag MenuButton up
+} def
+
+% x0 y0 x1 y1 -- : the current tool from one tile to another, one press and one release
+/line {
+    tile /fy1 exch def /fx1 exch def /fc1 exch def
+    tile /fy0 exch def /fx0 exch def /fc0 exch def
+    fc0 fx0 fy0 PointButton down fc1 fx1 fy1 drag fc1 fx1 fy1 PointButton up [0 500000] sleep
+} def
+/place { 2 copy line } def                       % x y -- : the current tool on one tile
+
+% string -- : a line in the editor's message field, above the view
+/say { [exch] /SetValue /SimCityEditor /MessageField FindObject PostSend [0 300000] sleep } def
+
+% [code ...] -- : keys to sim, as the editor passes them on
+/keys {
+    { dup [exch] /KeyDown /SimCityEditor PostSend [0 100000] sleep
+      [exch] /KeyUp /SimCityEditor PostSend [0 100000] sleep } forall
+} def

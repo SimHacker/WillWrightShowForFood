@@ -1,0 +1,186 @@
+
+% "@(#)background.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	background.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Defines the class BackGround, son of GraphObject,
+%	father of all Cards and Stacks.
+%
+%	Note that cards and stacks inherit all the abilities
+%	to hold objects from this class.
+%
+
+/BackGround /GraphObject
+dictbegin
+(A list of objects. The front-most object
+appears last in the list.)
+	/Objects	NIL	idef
+
+(A flag indicating whether it is currently
+visible on the stack.)
+	/Showing?	false	idef
+dictend
+dictbegin
+
+%######################################################################
+% 	Ignore these.
+
+(Ignored.)
+/Show 		nullproc mdef
+(Ignored.)
+/Hide 		nullproc mdef
+
+%######################################################################
+% 	Draw all children
+
+(--
+Draw all the objects it contains.)
+
+/Draw {		% --
+	Objects	{
+		dup /ObjectType get /Canvas ne {
+			/Draw exch QuickSend
+		} {pop} ifelse
+	} forall
+} mdef
+
+%######################################################################
+% 	WidePath is used for updateing (see stack.ps)
+
+/WidePath {		% --
+	Objects	{
+		/WidePath exch QuickSend
+	} forall
+} cdef
+
+%######################################################################
+% 	Clear an object of this background
+%	See also ClearObj, ToStack, ToBackGround and ToCard in cardobj.ps
+
+/ClearObj {	% --
+	[Objects {dup Sender eq {pop} if} forall]
+	/Objects exch store
+	Sender /ObjectParent null put
+	MyStack /Updated? true put
+} cdef
+
+%######################################################################
+% 	Put an object on this background
+%	See also ToStack, ToBackGround and ToCard in cardobj.ps
+
+/PutObj {	% --
+	Objects [Sender] append /Objects exch store
+	Sender /ObjectParent Self put
+	MyStack /Updated? true put
+	/Update Sender QuickSend
+} cdef
+
+%######################################################################
+% 	Destroy this BackGround (only when there are no more
+%	cards using it).
+
+/destroy {	% --
+	Self BackCountCards 0 eq {
+		Objects {
+			dup MyStack /ObjectDict get 
+			1 index /ObjectName get undef
+			Destroy
+		} forall
+		MyStack /ObjectDict get ObjectName undef
+		MyStack /Updated? true put
+	} if
+} cdef
+
+%######################################################################
+% 	Move an object on this card to the front.
+%	See also ToFront in cardobj.ps
+
+/ToFront {	% --
+	[Objects {Sender 1 index eq {pop} if} forall Sender]
+	/Objects exch store
+	/Update Sender QuickSend
+	MyStack /Updated? true put
+} cdef
+
+%######################################################################
+% 	Move an object on this card to the back.
+%	See also ToBack in cardobj.ps
+
+/ToBack {	% --
+	[Sender Objects {Sender 1 index eq {pop} if} forall]
+	/Objects exch store
+	/Update Sender QuickSend
+	MyStack /Updated? true put
+} cdef
+
+%######################################################################
+% 	Add an new object to this background.
+%	See NewDefaultObj and NewObj below.
+
+/NewObject {	% obj --
+	Self exch AttachObj
+	Objects [2 index] append /Objects exch store
+
+	% make sure it is in the visible area
+	dup begin
+		0 0 MyStack /Width get MyStack /Height get
+		Matrix 4 get Matrix 5 get Width Height
+		EnsureRectInRect pop pop
+		Matrix 5 3 -1 roll put
+		Matrix 4 3 -1 roll put
+	end
+
+	/Update 1 index QuickSend
+	NIL /OnOpen 2 index Send
+	[exch] /SelectObject MyStack Send
+	MyStack /Updated? true put
+} cdef
+
+%######################################################################
+% 	Add an new default object to this background.
+
+/NewDefaultObj {% name --
+	ClassDict 1 index known {
+		New NewObject
+	} {pop} ifelse
+} cdef
+
+%######################################################################
+% 	Add an new object to this background.
+%	The object is take from the stack named NewObjects.
+
+(typename --
+Create a new object. The typename 
+should either be a class-name
+or the name of an object on the
+'NewObjects' stack.)
+
+/NewObj {	% name --
+	% get it from the NewObjects stack
+	/NewObjects FindStack dup null ne {
+		/ObjectDict get dup 2 index known {
+			1 index get dup null ne {
+				exch pop 
+				DetachObject 
+				NewObject true
+			} {pop false} ifelse
+		} {pop false} ifelse
+	} {pop false} ifelse
+	% if it was not found, try the default
+	not {NewDefaultObj} if
+} mdef
+
+%######################################################################
+% 	Get info on this background.
+
+(--
+Show information on this object.)
+
+/BackInfo {	% --
+	NIL /Init /BackGroundInfo Send
+} mdef
+
+dictend DefineClass

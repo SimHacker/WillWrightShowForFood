@@ -1,0 +1,21 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityWMMenu.script: the window menu
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityWMMenu.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/Title () def
+/Label null def
+/Pinnable? false def
+/Abbreviated? true def
+/Default 3 def
+/ItemList [ (SimCity) (HyperLook) (Close) (Back) (Refresh) (Hide) (Quit) ] def
+/Action {
+    {
+        { [ /SimCityIntro ] /ShowNotice /SimCity Send } { /Introduction ShowStack } {
+            NIL /IconifyStack MyStack Send
+        } { NIL /ToBack MyStack Send } { NIL /Draw MyStack Send } {
+            NIL /Hide MyStack Send
+        } { NIL /DoQuitSimCity /SimCity Send }
+    } exch get exec
+} def

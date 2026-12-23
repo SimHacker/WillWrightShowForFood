@@ -1,0 +1,440 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/CardObject.class: objects on cards and backgrounds: show, hide, move, size, glue, focus, layers, cut and paste; Info and PropStack find the class's <Class>Props stack and hand the object to ObjectProps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/CardObject.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /GraphObject FindBaseClass [ ] classbegin
+    (The name of the font which is used
+to display text inside the object.)
+    /FontName /LucidaSans-Bold doc inst pers def
+    (The size of the font \(in points\) which
+is used to display text inside the object.)
+    /FontSize 14 doc inst pers def
+    (The line/stroke/text color of the object.) /Color 0 0 0 rgbcolor doc inst pers def
+    (The color used to fill the object.) /FillColor 1 1 1 rgbcolor doc inst pers def
+    (A flag which indicates whether the object
+is visible or not.)
+    /Visible? false doc inst pers def
+    (A flag which is true if the object currently
+holds the focus for characters typed in the
+stack.)
+    /Focus? false doc inst def
+    (Focus rank number. To allow tabbing through
+multiple fields and text items. -1 means that the
+object is not interested in the focus. 100 is the
+default for objects that are interested.)
+    /FocusNr -1 doc pers def
+    (The value of the object. The value depends
+on the type of the object.)
+    /Value null doc inst pers def
+    (The label of the object \(if any\).) /Label nullstring doc inst pers def
+    (A flag which, if true, makes the top edge of 
+the object stick to the top edge of the stack.)
+    /GlueN false doc pers def
+    (A flag which, if true, makes the right edge of 
+the object stick to the right edge of the stack.)
+    /GlueE false doc pers def
+    (A flag which, if true, makes the bottom edge of 
+the object stick to the bottom edge of the stack.)
+    /GlueS false doc pers def
+    (A flag which, if true, makes the left edge of 
+the object stick to the left edge of the stack.)
+    /GlueW false doc pers def
+    /ClassDocumentation (This is the card object class.) def
+    /ClassHelpText (This is a card object.) def
+    (-- flag
+Returns true if the object is visible and its
+parent is showing.)
+    /Showing? { Visible? { ObjectParent /Showing? get } { false } ifelse } doc def
+    (--
+Called when the object is opened.)
+    /OnOpen nullproc doc def
+    (--
+Called when the object is closed.)
+    /OnClose nullproc doc def
+    (-- flag
+Returns true if the object needs to draw, 
+and if so, sets the canvas and initializes
+the coordinate system.)
+    /NeedsDraw? {
+        Showing? {
+            SetCanvas gsave
+            clippath
+            PathBBox points2rect 0 0 Width Height rectsoverlap grestore
+        } { false } ifelse
+    } doc def
+    (--
+Update the object. Make sure that all 
+objects below and above are updated as 
+well.)
+    /Update {
+        NeedsDraw? {
+            SetCanvas newpath
+            WidePath ClipCanvas NIL /Draw MyStack Send
+            SetCanvas initclip
+            clippath
+            ClipCanvas
+        } if
+    } doc def
+    (--
+Repaint an object making sure that all of it
+is repainted properly.)
+    /Damage { Showing? { gsave SetCanvas newpath WidePath extenddamageall grestore } if } doc def
+    (--
+Show the object.)
+    /Show { Visible? not { [ ] /OnOpen Self Send /Visible? true store Damage } if } doc def
+    (--
+Hide the object.)
+    /Hide {
+        Visible? {
+            Damage Focus? { NIL /RejectAscii Self Send } if
+            /Visible? false store
+            [ ] /OnClose Self Send
+        } if
+    } doc def
+    (--
+Send the object to the front of the pile.)
+    /ToFront { NIL /ObjectToFront ObjectParent Send } doc def
+    (--
+Send the object to the back of the pile.)
+    /ToBack { NIL /ObjectToBack ObjectParent Send } doc def
+    (--
+Send the object to the stack.)
+    /ToStack {
+        ObjectParent /ObjectType get /Stack ne {
+            NIL /ClearObj ObjectParent Send
+            NIL /PutObj MyStack Send
+        } if
+    } doc def
+    (--
+Send the object to the background.)
+    /ToBackGround {
+        ObjectParent /ObjectType get /BackGround ne {
+            NIL /ClearObj ObjectParent Send
+            NIL /PutObj MyStack /CurrentBack get Send
+        } if
+    } doc def
+    (--
+Send the object to the card.)
+    /ToCard {
+        ObjectParent /ObjectType get /Card ne {
+            NIL /ClearObj ObjectParent Send
+            NIL /PutObj MyStack /CurrentCard get Send
+        } if
+    } doc def
+    (x y width height --
+Change the size and location of the object.)
+    /Reshape {
+        4 copy Height ne 4 1 roll Width ne 4 1 roll y ne 4 1 roll x ne or or or {
+            Damage Width Height 6 2 roll /Height exch store
+            /Width exch store
+            Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
+            Damage Height ne exch Width ne or {
+                Visible? /Visible? false store
+                NIL /OnSize Self Send
+                /Visible? exch store
+            } if
+        } { pop pop pop pop } ifelse
+    } doc def
+    (x y --
+Change the position of the object.)
+    /Move { Width Height Reshape } doc def
+    (width height --
+Change the size of the object.)
+    /Size { x y 4 -2 roll Reshape } doc def
+    /Position {
+        10 dict begin
+            /ft exch def
+            /fr exch def
+            /fb exch def
+            /fl exch def
+            /cw MyStack /Width get def
+            /ch MyStack /Height get def
+            ft same eq { /ft &OldStackHeight y Height add sub store } if
+            fr same eq { /fr &OldStackWidth x Width add sub store } if
+            fb same eq { /fb y store } if
+            fl same eq { /fl x store } if
+            fl null ne fr null ne or {
+                fl null eq { cw fr sub Width sub Width } {
+                    fl fr null eq { Width } { cw fr sub fl sub } ifelse
+                } ifelse
+            } { x Width } ifelse
+            ft null ne fb null ne or {
+                fb null eq { ch ft sub Height sub Height } {
+                    fb ft null eq { Height } { ch ft sub fb sub } ifelse
+                } ifelse
+            } { y Height } ifelse
+            3 -1 roll exch /Height exch 1 max store
+            /Width exch 1 max store
+            Matrix aload pop pop pop 6 -2 roll matrix astore /Matrix exch store
+            ObjectType /Canvas eq { x y Width Height Reshape } { NIL /OnSize Self Send } ifelse
+        end
+    } def
+    (--
+Called on stack size change. Positions
+the object as specified by the glue.
+See also: GlueN, GlueS, GlueE, GlueW,
+and Position.)
+    /OnStackSize {
+        GlueW { /same } { null } ifelse
+        GlueS { /same } { null } ifelse
+        GlueE { /same } { null } ifelse
+        GlueN { /same } { null } ifelse
+        Position
+    } doc def
+    (--
+Sets the current path to the shape of 
+the object.)
+    /Path { InitMatrix 0 0 Width Height rectpath } doc def
+    (--
+Sets the path to a rectangle a little bigger 
+than the object. Useful for causing repainting.)
+    /WidePath { InitMatrix -1 -3 Width 4 add Height 4 add rectpath } doc def
+    (--
+Set the current font to the object's 
+FontName at FontSize.)
+    V2? { /SetFont { FontName findfont FontSize round cvi scalefont setfont } doc def } {
+        /SetFont {
+            FontName findfont FontSize round cvi scalefont dup /Encoding get StandardEncoding eq {
+                /ISOLatin1Encoding encodefont
+            } if
+            setfont
+        } doc def
+    } ifelse
+    (--
+Draw the object.)
+    /Draw { NeedsDraw? { 0 0 Width Height rectpath Color SetColor stroke } if } doc def
+    (--
+Destroy this object, taking down any info
+stacks editing it, and generally cleaning up.)
+    /destroyobj {
+        //StackDict /ObjectProps known { NIL /CheckDelete /ObjectProps Send } if
+        //StackDict /ScriptProps known { NIL /CheckDelete /ScriptProps Send } if
+        Focus? { /Focus? false promote NIL /RejectAscii MyStack Send } if
+        Hide MyStack /ObjectDict get ObjectName undef
+        /destroy self send
+    } doc def
+    (--
+Delete the object.)
+    /ClearObj {
+        [ Self ] /DeSelectObject MyStack Send
+        Hide NIL /ClearObj ObjectParent Send
+        MyStack /ObjectDict get ObjectName undef
+        Self Destroy
+    } doc def
+    (string -- boolean
+Change the script of the object, calling
+/OnClose beforehand, and /OnOpen afterwards,
+and taking care of the focus. Returns true
+if successful.)
+    /SetScript {
+        Focus? dup { NIL /RejectAscii Self Send } if
+        Showing? { NIL /OnClose Self Send } if
+        exch /SetScript super send
+        Showing? { NIL /OnOpen Self Send NIL /Damage Self Send } if
+        exch { NIL /AcceptFocus Self Send } if
+    } doc def
+    (--
+Copy the object to the clipboard.)
+    /CopyObj {
+        Focus? { NIL /RejectAscii Self Send } if
+        [ /clone self send
+        ] /PutHLObject /Clipboard Send
+    } doc def
+    (dx dy --
+Duplicate the object, offsetting the new 
+one by \(dx,dy\).)
+    /DupObj {
+        [ /clone self send
+        dup /Matrix get dup 4 2 copy get 8 -1 roll add put
+        5 2 copy get 6 -1 roll sub put
+        ] /PasteObject ParentSend
+    } doc def
+    (dx --
+Nudge the object left a bit.)
+    /NudgeLeft { x exch sub y Move } doc def
+    (dx --
+Nudge the object right a bit.)
+    /NudgeRight { x exch add y Move } doc def
+    (dy --
+Nudge the object up a bit.)
+    /NudgeUp { x exch y exch add Move } doc def
+    (dy --
+Nudge the object down a bit.)
+    /NudgeDown { x exch y exch sub Move } doc def
+    (width height proc|name -- EPSDrawing
+Generate an Encapsulated PostScript
+drawing of the results of executing
+the given procedure or name.)
+    /MakeDraw {
+        cvx Capture dictbegin
+            /DocumentFonts exch def
+            /Prolog null def
+            /Pages [ 3 -1 roll ] def
+            /Trailer null def
+            /Creator (USER) getenv def
+            /CreationDate SystemDate def
+            /Title (HyperLook capture) def
+            /BoundingBox [ 0 0 5 index 5 index ] def
+        dictend
+        dictbegin
+            /EPSData exch def
+            /Type /DrawEPS def
+            /w 2 index def
+            /h 1 index def
+            /Stroke? false def
+            /Fill? false def
+            /StrokeColor 0 0 0 rgbcolor def
+            /FillColor 1 1 1 rgbcolor def
+            /Matrix [ 1 0 0 1 0 0 ] def
+            /LineWidth 1 def
+        dictend
+        dictbegin
+            /Members [ 3 -1 roll ] def
+            /Type /Drawing def
+            /h exch def
+            /w exch def
+            /Stroke? false def
+            /Fill? false def
+            /StrokeColor 0 0 0 rgbcolor def
+            /FillColor 1 1 1 rgbcolor def
+            /Matrix [ 1 0 0 1 0 0 ] def
+            /LineWidth 1 def
+        dictend
+    } doc def
+    (--
+Generate a drawing of the object and
+put it in the global variable 'TheDrawing'.)
+    /GenDraw {
+        Width 1 add Height 1 add /Draw MakeDraw dup /Matrix get dup 4 Matrix 4 get put
+        5 Matrix 5 get 1 sub put
+        /TheDrawing exch store
+    } doc def
+    (--
+Copy an object as a drawing to the clipboard,
+giving some feedback.)
+    /CopyAsDrawing {
+        (Creating drawing) ShowStatus
+        CopyDraw (Copy as Drawing ready) ShowStatus
+    } doc def
+    /CopyDraw {
+        GenDraw TheDrawing /Matrix get dup 4 0 put
+        5 0 put
+        NewGroup dup /Members [ TheDrawing ] put
+        dup /Matrix get dup 4 0 put
+        5 0 put
+        [ exch ] /PutDrawing /Clipboard Send
+    } def
+    (filename --
+Generate a drawing of the object, and save
+it to the file.)
+    /SaveAsDrawing {
+        /WaitCursor MyStack send
+        { (w) file } stopped {
+            pop (Cannot write to file ) exch append [ exch ] /Init /NoteDialog Send
+        } {
+            GenDraw TheDrawing /Matrix get dup 4 0 put
+            5 0 put
+            NewGroup dup /Members [ TheDrawing ] put
+            dup /Matrix get dup 4 0 put
+            5 0 put
+            exch WriteDraw
+        } ifelse
+        /NormalCursor MyStack send
+    } doc def
+    (--
+Cut an object. Equivalent to CopyObj
+followed by ClearObj.)
+    /CutObj { CopyObj ClearObj } doc def
+    (--
+Called on a mouse click.)
+    /OnMouse nullproc doc def
+    (--
+Called when the object is resized.)
+    /OnSize nullproc doc def
+    (val --
+Set the value of the object.)
+    /SetValue { dup Value ne { /Value exch promote OnSize Damage } { pop } ifelse } doc def
+    (--
+Called when the font is changed.
+Adjust and repaint the object.)
+    /FontChange { OnSize Damage } doc def
+    (fontname --
+Set the name of the font used
+by the object.)
+    /SetFontName { dup FontName ne { /FontName exch promote FontChange } { pop } ifelse } doc def
+    (size --
+Set the size of the font used
+by the object.)
+    /SetFontSize {
+        cvi dup FontSize ne { /FontSize exch promote FontChange } { pop } ifelse
+    } doc def
+    (name size --
+Set the name and the size of the
+font used by the object.)
+    /SetFontParam {
+        cvi dup FontSize ne 1 index FontName ne or {
+            /FontSize exch promote /FontName exch promote FontChange
+        } { pop } ifelse
+    } doc def
+    (-- nr
+Return the focus rank number, which 
+determines focus ordering.)
+    /FocusRank { FocusNr } doc def
+    (--
+Forward the focus to the next
+object in the focus order, the
+one with the next higher rank.)
+    /FocusForward { //NIL /FocusForward MyStack Send } doc def
+    (--
+Take the input focus.)
+    /AcceptFocus {
+        FocusRank -1 ne Focus? not and { /Focus? true promote NIL /AcceptAscii MyStack Send } if
+    } doc def
+    (--
+Lose the input focus.)
+    /RejectAscii { Focus? { /Focus? false promote NIL /RejectAscii MyStack Send } if } doc def
+    (--
+Show the information on this object.)
+    /Info {
+        null /superclasses self send
+        arrayreverse {
+            /classname exch send
+            (%Props) sprintf cvn FindStack dup null ne { exch pop exit } { pop } ifelse
+        } forall
+        [ exch ] /Init /ObjectProps Send
+    } doc def
+    (-- stack|null
+The property stack of the object.)
+    /PropStack {
+        null /superclasses self send
+        arrayreverse {
+            /classname exch send
+            (%Props) sprintf cvn FindStack dup null ne { exch pop exit } { pop } ifelse
+        } forall
+    } doc def
+    (--
+Handle the Help key.)
+    /OnHelp {
+        GetHelpText dup null eq { pop NIL /OnHelp /CurrentCard MyStack send Send } {
+            [ exch ] /Init /Help Send
+        } ifelse
+    } doc def
+classend

@@ -1,0 +1,1504 @@
+
+% "@(#)stack.ps 3.9 7/10/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	stack.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define the class Stack, son of Background and childless.
+%	This class defines all the editing operations, window management,
+%	and overall control. It is complicated since it defines the
+%	world of HyperNeWS.
+%
+
+/Stack /BackGround
+dictbegin
+(The canvas of the stack window. This canvas
+is created as soon as the stack is loaded.)
+	/MyCanvas	null		idef
+
+(The ordered list of cards in the stack. The first
+element of the list is the home card of the
+stack.)
+	/CardList	NIL		idef
+
+(The dictionary which relates object names to
+actual objects. Every object of the stack must 
+be defined in this dictionary under its current 
+name.)
+	/ObjectDict	null 		idef
+
+(A drawing which describes the shape and
+background of the stack.)
+	/StackShape	null		idef
+
+(An executable array which, when executed,
+sets the current path to the shape of the
+stack. It is derived from the stack shape.)
+	/StackPath	null		idef
+
+(The current X position of the stack on the
+screen.)
+	/ScreenX	100		idef
+
+(The current Y position of the stack on the
+screen.)
+	/ScreenY	100		idef
+
+(True if the stack's canvas is in SaveBehind
+mode.)
+	/SaveBehind	false		idef
+
+(True if the stack's canvas is in Retained
+mode.)
+	/Retained	false		idef
+
+(True if the user is allowed to drag the stack.)
+	/Drag		false		idef
+
+(The login name of the stack's creator.)
+	/Creator	(USER) getenv	idef
+
+(The creation date of the stack.)
+	/Cdate		(?)		idef
+
+(The modification date of the stack.)
+	/Mdate		(?)		idef
+
+(The object which currently holds the focus
+for characters typed in the stack.)
+	/CurrentAscii	null		idef
+
+(True if the stack is editable.)
+	/Editable?	true		idef
+
+(True if the stack is visible.)
+	/Showing?	false		idef
+
+(True if the stack has been updated.)
+	/Updated?	false		idef
+
+(True if the stack is untitled.)
+	/Untitled?	true		idef
+
+(The current background of the stack.)
+	/CurrentBack	null		idef
+
+(The current card of the stack.)
+	/CurrentCard	null		idef
+
+(The currently selected object of the stack
+(if any).)
+	/CurrentObj	null		idef
+
+(True if the stack is in edit mode.)
+	/EditMode?	false		idef
+
+(The size of the stacks edit grid.)
+	/EditGrid	5		idef
+
+(The last used object number for objects
+with no name.)
+	/ObjectNr	0		idef
+
+(True if updates are currently locked.)
+	/UpdateLock	0		idef
+
+(The file from which the stack was loaded.)
+	/LoadFileName	null		idef
+
+(True if the stack can be resized.)
+	/Resizable?     true            idef
+
+(If 'Resizable?' is true, then the minimum
+allowed width for the stack.)
+	/MinWidth       400             idef
+
+(If 'Resizable?' is true, then the minimum
+allowed height for the stack.)
+	/MinHeight      300             idef
+
+dictend
+dictbegin
+
+%######################################################################
+% 	Creating and destroying stacks.
+%######################################################################
+
+%----------------------------------------------------------------------
+% Hide the stack and destroy the canvas.
+% This only happens when Revert is called or on exit from
+% HyperNeWS.
+
+/destroy {	% --
+	Hide
+	DestroyStackCanvas
+	% attempt to remove all cyclic references
+	ObjectDict {dup /MyStack null put DerefObject pop} forall
+	/CurrentObject null store
+	/CurrentBack null store
+	/CurrentCard null store
+	/MyStack null store
+} cdef
+
+%----------------------------------------------------------------------
+% Destroy the canvas.  The system stack overwrites this since
+% it uses the framebuffer as a canvas.
+
+/DestroyStackCanvas {
+	MyCanvas DestroyCanvas
+} cdef
+
+%----------------------------------------------------------------------
+% Avoid sharing the ObjectDict
+
+/new {		% --
+	/ObjectDict 1000 dict store
+} cdef
+
+%----------------------------------------------------------------------
+% InitStack is called when a new stack is created or loaded. It is used
+% to allocated and initialize the stack canvas.
+
+/InitStack {	% stack --
+	CreateStackCanvas
+
+	/hand2 MyCanvas SetCursor
+
+	MyCanvas /SaveBehind SaveBehind put
+	MyCanvas /Retained Retained put
+	/CurrentCard CardList 0 get store
+	/CurrentBack CurrentCard /ObjectParent get store
+	InitStackCanvas
+} cdef
+
+%----------------------------------------------------------------------
+% Allocate a new canvas.
+
+/CreateStackCanvas {
+	/MyCanvas framebuffer NewCanvas store
+	MyCanvas CanvasInfo begin
+		/CanvasName (Stack ) ObjectName 100 string cvs append def
+		/OnLeft {StackOnLeft} def
+		/OnMiddle {StackOnMiddle} def
+		/OnRight {StackOnRight} def
+		/OnUpdate {StackOnUpdate} def
+		/OnAscii {StackOnAscii} def
+		/OnEnter {StackOnEnter} def
+		/OnExit {StackOnExit} def
+		/CanvasMenu 1 GetMenu def
+	end
+
+	ReshapeStackCanvas
+} cdef
+
+%----------------------------------------------------------------------
+% InitStackCanvas is overwritten in the system stack.
+
+/InitStackCanvas nullproc cdef
+
+%----------------------------------------------------------------------
+% Reshape the canvas of this stack. Called from CreateStackCanvas and
+% PasteShape. The shape of the canvas is taken from the instance variable
+% StackPath (an executable array). If this variable is null the shape
+% is computed given the StackShape (a HyperNeWS drawing). The StackPath
+% is then computed from scratch using 'boudingpath' from bouding.ps.
+% An OnStackSize message is sent to all objects on the stack when
+% the size of the stack has actually changed.
+
+/ReshapeStackCanvas {	% --
+	% reshape the canvas, the shape of the canvas is defined
+	% by the StackShape attribute.
+
+	% create a new canvas
+	framebuffer setcanvas
+	ScreenX ScreenY translate
+
+	/StackPath load null eq {
+		% we need to compute a new stack path
+		Drawing begin
+			% compute the connected-path
+			newpath
+			StackShape /Members get 0 get
+			/Connect 1 index /Type get /Drawing eq store
+			{dup /Path ObjectSend} Stopped pop pop
+			/Connect false store
+			closepath
+			0 -1 translate
+			boundingpath /StackPath exch store
+			0 1 translate
+		end
+		true
+	} {false} ifelse
+
+	% prepare the canvas for display
+	StackPath
+	MyCanvas reshapecanvas
+
+	SetCanvas initclip clippath PathBBox
+	/Height exch store
+	/Width exch store
+	LockUpdate
+	pop pop
+	{
+		% the shape has actually changed, notify objects
+		ObjectDict {/OnStackSize exch QuickSend pop} forall
+		% notify the client
+		[ScreenX ScreenY Width Height] /Reshape ClientSend
+		Self /UpdateRect undef
+		/UpdateLock 0 store
+	} {
+		UnLockUpdate
+	} ifelse
+} cdef
+
+%----------------------------------------------------------------------
+% Copy the shape of the window to the clipboard
+
+(--
+Copy the shape of this stack to the clipboard.)
+
+/CopyShape {	% --
+	StackShape CopyCompleteObject 
+	% do this to avoid an error message
+	dup /Stopped? true put
+	[exch] /PutDrawing /Clipboard Send
+} mdef
+
+%----------------------------------------------------------------------
+% Take the new shape of the window of the clipboard.
+
+(--
+Paste the clipboard contents into the stack
+shape if it is a drawing.)
+
+/PasteShape {	% --
+	[/Drawing] /Get /Clipboard Send
+} mdef
+
+/ClipboardDrawingData { % drawing --
+	CopyCompleteObject 
+	/StackShape exch store
+	/Updated? true store
+
+	% forget the old stackpath
+	/StackPath null store
+	ReshapeStackCanvas
+	% Stack background dimensions must be positive
+	StackShape /Members get 0 get begin
+		h 0 lt {
+			/h h neg def
+			Matrix dup 5 get h sub 5 exch put
+		} if
+		w 0 lt {
+			/w w neg def
+			Matrix dup 4 get w sub 4 exch put
+		} if
+	end
+} def
+
+%######################################################################
+% 	Window management
+%######################################################################
+
+%----------------------------------------------------------------------
+% Move the window to the back.
+
+(--
+Send the stack to the background.)
+
+/ToBack {	% --
+	MyCanvas canvastobottom
+} mdef
+
+%----------------------------------------------------------------------
+% Move the window to the front.
+
+(--
+Send the stack to the foreground.)
+
+/ToFront {	% --
+	MyCanvas canvastotop
+} mdef
+
+(--
+Send the stack to the foreground.
+See also 'ToFront'.)
+/OnMouse {ToFront} mdef
+
+%----------------------------------------------------------------------
+% Move the window to a new position
+
+(x y --
+Move the stack to a new location.)
+
+/Move {	% x y --
+	/ScreenY exch cvi store
+	/ScreenX exch cvi store
+	MyCanvas setcanvas ScreenX ScreenY MoveCanvas
+} mdef
+
+%----------------------------------------------------------------------
+% Resize the window.
+
+(x y width height --
+Change the size and location of the stack.)
+
+/Reshape { % x y width height --
+	StackShape /Members get 0 get begin
+		Height div h mul /h exch round cvi store
+		Width div w mul /w exch round cvi store
+	end
+	/ScreenY exch cvi store
+	/ScreenX exch cvi store
+	/StackPath null store
+	ReshapeStackCanvas
+} mdef
+
+(width height --
+Change the size of the stack.)
+
+/Size {		% width height
+	ScreenX ScreenY 4 2 roll Reshape
+} mdef
+
+%----------------------------------------------------------------------
+% Redraw the entire window.
+
+(--
+Redisplay the entire stack.)
+
+/Redisplay {	% --
+	MyCanvas /Mapped false put
+	pause
+	MyCanvas /Mapped true put
+} mdef
+
+%----------------------------------------------------------------------
+% Drag the window
+
+(--
+Interactively move the stack window.)
+
+/OnMoveObj {	% --
+	Drag {
+		MyCanvas setcanvas
+		MoveStackCanvas
+		framebuffer setcanvas
+		MyCanvas getcanvaslocation
+		/ScreenY exch store
+		/ScreenX exch store
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% Interactively resize the window if allowed.  The user will size a
+% rectangle by its nearest corner.
+
+(--
+Interactively resize the stack window
+if 'Resizable?' is true.  The user will
+resize the stack by its nearest corner.)
+
+/OnSizeObj {	% --
+	Resizable? {
+		/&OldStackWidth Width gdef		% used by /Position
+		/&OldStackHeight Height gdef
+		SetCanvas
+		10 dict begin
+			% find stationary corner
+			Width 2 div LastX lt {
+				0 /max ScreenX MinWidth add
+			} {
+				Width /min ScreenX Width add MinWidth sub
+			} ifelse
+			/Cx exch def /Mx exch load def
+			Height 2 div LastY lt {
+				0 /max ScreenY MinHeight add
+			} {
+				Height /min ScreenY Height add MinHeight sub
+			}ifelse
+			/Cy exch def /My exch load def
+			MyCanvas /Parent get setcanvas 
+			MyCanvas getcanvaslocation AddPoints
+			% x0 y0
+			InteractionLock {
+				currentcanvas dup createoverlay setcanvas
+				3 1 roll
+				% can x y
+				2 copy {
+					erasepage
+					Cy My exch Cx Mx exch
+					DragX DragY Points2Rect rectpath stroke
+				} GetAnimated waitprocess aload pop
+				erasepage
+				Cy My exch Cx Mx exch
+				Points2Rect 5 -1 roll setcanvas
+			} monitor
+		end
+		Updated? 5 1 roll	% bool x y w h
+		Reshape
+		/Updated? exch store	% Resize shouldn't set /Updated?
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% MoveStackCanvas is the equivalent of InteractiveMove.
+% If the Stack has a StackShape defined (always the case) it will be
+% used to drag the canvas.
+
+/MoveStackCanvas {	% --
+	StackShape null eq {DragFrameCanvas} {
+		10 dict begin
+		currentcursorlocation neg exch neg exch
+		2 array astore /Offset exch def
+
+		% create overlay
+		matrix currentmatrix
+		currentcanvas dup /Parent get createoverlay setcanvas
+		initclip
+		gsave initclip newpath clippath PathBBox 
+		Points2Rect grestore
+		4 array astore /DragBound exch def
+		currentcursorlocation {
+			erasepage
+			gsave Offset aload pop AddPoints
+			DragInside? {
+				% ensure that we stay inside the screen
+				Width Height DragBound aload pop
+				8 4 roll EnsureRectInRect pop pop
+			} if
+			translate StackPath stroke
+			grestore
+		} GetAnimated waitprocess aload pop 
+		erasepage
+		Offset aload pop AddPoints
+		DragInside? {
+			Width Height DragBound aload pop
+			8 4 roll EnsureRectInRect pop pop 
+		} if
+
+		% correct a little (I don't remember why)
+		StackShape /Members get 0 get /Type get 
+		/DrawRect eq
+		0 3 ifelse sub
+
+		4 2 roll
+		setcanvas setmatrix MoveCanvas
+		end
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Event handling
+%######################################################################
+
+%----------------------------------------------------------------------
+% The mouse has entered the stack.
+% Decide what to do.
+
+/StackOnEnter {	% --
+	InError? EditMode? or not {
+		NIL /OnMouseEnter CurrentCard Send
+	} if
+} def
+
+%----------------------------------------------------------------------
+% The mouse has left the stack.
+% Decide what to do.
+
+/StackOnExit {	% --
+	InError? EditMode? or not {
+		NIL /OnMouseExit CurrentCard Send
+	} if
+} def
+
+(--
+The mouse has entered the stack.)
+
+/OnMouseEnter nullproc mdef
+
+(--
+The mouse has exited the stack.)
+
+/OnMouseExit nullproc mdef
+
+%----------------------------------------------------------------------
+% The user clicked the left mouse button in the canvas.
+% Decide what to do.
+
+/StackOnLeft {		% --
+	LastEvent /KeyState get ControlDown? {
+		SwitchEditMode
+	} {
+		FindClickObjects
+		EditMode? {
+			% an edit click
+			Editable? {
+				SelectSelect SelectObject
+			} if
+		} {
+			% a normal click, send an OnMouse message
+			% to the topmost visible object
+			true exch {
+				dup /Visible? get {
+					/OnMouse exch QuickSend pop false exit
+				} {pop} ifelse
+			} forall
+			{NIL /OnMouse CurrentCard Send} if
+		} ifelse
+	} ifelse
+} cdef
+
+%----------------------------------------------------------------------
+% The user clicked the middle mouse button in the canvas.
+% Decide what to do.
+
+/StackOnMiddle {	% --
+	LastEvent DoubleClick? {ToFront} if
+	EditMode? {
+		Editable? {
+			% make sure something is selected
+			CurrentObj null eq {
+				FindClickObjects SelectSelect SelectObject
+			} {
+				CurrentObj InObject? not {
+					FindClickObjects 
+					SelectSelect SelectObject
+				} if
+			} ifelse
+			% move or resize the selected object
+			CurrentObj null ne {
+				CurrentObj InObject? {
+					CurrentObj null SelectObject
+					dup InSizeObject? 
+					/OnSizeObject /OnMoveObject ifelse
+					1 index QuickSend
+					SelectObject
+					/Updated? true store
+				} if
+			} if
+		} if
+	} {
+		OnMoveObj
+	} ifelse
+} cdef
+
+%----------------------------------------------------------------------
+% The user clicked the right mouse button in the canvas.
+% Show a menu.
+
+/StackOnRight {		% --
+	/Show MyCanvas CanvasInfo /CanvasMenu get send
+} cdef
+
+%----------------------------------------------------------------------
+% The stack needs an update.
+
+/StackOnUpdate {	% --
+	Showing? {Draw} if
+} cdef
+
+%----------------------------------------------------------------------
+% A character was typed in the canvas. 
+% Decide who gets it.
+
+/StackOnAscii {		% --
+	EditMode? not {
+		[LastEvent /ClientData get] /OnAscii 
+		CurrentAscii null ne CurrentAscii CurrentCard ifelse
+		Send
+	} if
+} cdef
+
+%----------------------------------------------------------------------
+% Check if the last click occurred inside the sizebox of this object.
+ 
+/InSizeObject? {        % object -- flag
+        begin
+                Matrix SetMatrix
+                Width 10 sub -2 12 12
+                LastX LastY PointInRect
+        end
+} cdef
+
+%----------------------------------------------------------------------
+% Check if the last click occurred inside this object.
+
+/InObject? {    % object -- flag
+        begin                   
+                Matrix SetMatrix
+                0 0 Width Height
+                LastX LastY PointInRect
+        end                            
+} cdef                                 
+
+%----------------------------------------------------------------------
+% Find the list of objects in which was clicked.
+
+/FindClickObjects {     % -- list-of-objects
+        [
+                CurrentCard /Objects get
+                dup length 1 sub -1 0 {
+                        1 index exch get
+                        dup InObject? not {pop} {exch} ifelse
+                } for pop                                    
+                CurrentBack /Objects get                     
+                dup length 1 sub -1 0 { 
+                        1 index exch get
+                        dup InObject? not {pop} {exch} ifelse
+                } for pop                                    
+                Objects                                      
+                dup length 1 sub -1 0 {
+                        1 index exch get
+                        dup InObject? not {pop} {exch} ifelse
+                } for pop               
+        ]                
+} cdef                   
+
+%----------------------------------------------------------------------
+% Select an object to select from a list of objects.
+
+/SelectSelect {         % array -- obj
+        dup length 0 eq {pop null} {
+                CurrentObj null eq {0 get} {
+                        0 1 index {CurrentObj eq {exit} if 1 add} forall
+                        1 add 1 index length 1 index le {pop 0} if
+                        get
+                } ifelse
+        } ifelse
+} cdef
+
+
+%######################################################################
+% 	Saving and reverting.
+%######################################################################
+
+%----------------------------------------------------------------------
+% Save the stack and give it a new name.
+% Nothing will happen if the name is invalid.
+
+(name --
+Give the stack a new name and save it.
+Nothing happens when the name is invalid.)
+
+/SaveStack {	% newname --
+	Cvn dup ObjectName ne {
+		% try to rename the stack
+		StackDict 1 index known {
+			StackDict 1 index get Self eq 
+		} {
+			dup StackLoadFileName FileExists not
+		} ifelse
+		{
+			% undefine the old name
+			StackDict ObjectName undef
+
+			% rename the stack
+			StackDict 1 index Self put
+			/ObjectName exch store
+			/Untitled? false store
+			true
+		} {false} ifelse
+	} {pop true} ifelse
+	{
+		% save the stack
+		/hourg MyCanvas SetCursor
+		Self dup StackSaveFileName SaveStackInFile not {
+			[(Failed to save stack!) Self StackSaveFileName ]
+			ShowError
+		} if
+		EditMode? /xhair /hand2 ifelse MyCanvas SetCursor
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% Save the stack using its old name.
+
+(--
+Save the stack using its current name.)
+
+/Save {		% --
+	Updated? {
+		Untitled? {SaveAs} {
+			[ObjectName] /SaveStack Self Send
+		} ifelse
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% Save the stack, ask the user for a name.
+
+(--
+Ask the user for a new name for the stack
+and save it.)
+
+/SaveAs {	% --
+	NIL /Init /SaveAsStack Send
+} mdef
+
+%----------------------------------------------------------------------
+% Revert to the last version saved.
+
+(--
+Revert the stack to the last version saved.)
+
+/Revert {	%--
+	Updated? Untitled? not and {
+		% undefine this stack
+		StackDict ObjectName undef
+		% get a new copy
+		ObjectName FindStack dup null ne {
+			% hide the orginal show the new one
+			Hide 
+			ShowStack
+		} {
+			% redefine the original stack
+			StackDict ObjectName Self put
+		} ifelse
+	} {
+		Untitled? {
+			[(That stack has not been saved yet!)] ShowError
+		} if
+	} ifelse
+} mdef
+
+%######################################################################
+% 	Drawing things
+%######################################################################
+
+%----------------------------------------------------------------------
+% Draw a rectangle around the selected object (if any).
+
+/DrawSelect {		% --
+	CurrentObj null ne {
+		SetCanvas gsave newpath
+		CurrentObj begin
+			Matrix SetMatrix
+			-1 -1 Width 2 add Height 2 add rectpath
+			0 setgray 5 setrasteropcode stroke
+			%Width 8 sub 0 8 8 rectpath fill
+			Width 8 sub -4 12 2 rectpath fill
+			Width 2 add -2 2 10 rectpath fill
+		end
+		grestore
+	} if
+} cdef
+
+%----------------------------------------------------------------------
+% Draw the stack shape. This is overwritten by the system stack.
+
+/DrawStackShape {
+	gsave initmatrix 0 1 translate
+	StackShape DrawDrawing
+	grestore
+} cdef
+
+%----------------------------------------------------------------------
+% Draw the stack.
+
+(--
+Draw the stack and its contents.)
+
+/Draw {
+	Showing? {
+		SetCanvas 
+		initclip newpath 
+		% should clip here but that doesn't work for canvases
+		DrawStackShape
+		clipcanvaspath Clip
+		Objects	{
+			dup /ObjectType get /Canvas ne {
+				/Draw exch QuickSend
+			} {pop} ifelse
+		} forall
+		/Draw CurrentBack QuickSend
+		/Draw CurrentCard QuickSend
+		DrawSelect
+		initclip
+	} if
+} mdef
+
+%######################################################################
+% 	Showing and Hiding.
+%######################################################################
+
+%----------------------------------------------------------------------
+% Show the stack. If it becomes visible all appearing objects will get
+% an OnOpen message.
+
+(--
+Show the stack.)
+
+/Show {		% --
+	Showing? {
+		MyCanvas canvastotop
+	} {
+		StopEditMode
+		GoHomeCard
+
+		/OnOpen Self QuickSend
+		Objects {/OnOpen exch QuickSend} forall
+		/OnOpen CurrentBack QuickSend
+		CurrentBack /Objects get {/OnOpen exch QuickSend} forall
+		/OnOpen CurrentCard QuickSend
+		CurrentCard /Objects get {/OnOpen exch QuickSend} forall
+
+		/Showing? true store
+		CurrentCard /Showing? true put
+		CurrentBack /Showing? true put
+		MyCanvas canvastotop
+		MyCanvas MapCanvas
+		% If an icon exists, hide it
+		ObjectName 40 string cvs (Icon) append FindStack
+		dup null ne {
+			NIL /Hide 3 -1 roll Send
+		} {pop} ifelse
+	} ifelse
+} mdef
+
+%----------------------------------------------------------------------
+% Hide the stack. If it becomes invisible all disappearing objects will get
+% an OnClose message.
+
+(--
+Hide the stack.)
+
+/Hide {		% --
+	Showing? {
+		StopEditMode
+		/Showing? false store
+		CurrentCard /Showing? false put
+		CurrentBack /Showing? false put
+		MyCanvas /Mapped false put
+		CurrentCard /Objects get {/OnClose exch QuickSend} forall
+		/OnClose CurrentBack QuickSend
+		CurrentBack /Objects get {/OnClose exch QuickSend} forall
+		/OnClose CurrentCard QuickSend
+		Objects {/OnClose exch QuickSend} forall
+		/OnClose Self QuickSend
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% Iconify the stack.  This hides the stack and either finds an existing
+% icon or it creates a default one and attempts to place it somewhere.
+
+/IconXNext	200 def
+/IconSpace	20 def
+/IconY		20 def
+
+(--
+Iconify the stack.  Use an icon stack if it can
+be found.  Otherwise create a default icon.)
+ 
+/IconifyStack {	% --
+	ObjectName GetIconStack {
+		{
+			% Position the new icon
+			[IconXNext IconY] /Move 2 index Send
+			/IconXNext IconXNext 2 index /Width get add
+			IconSpace add store
+		} if
+		NIL /Show 3 -1 roll Send
+	} if
+	Hide
+} mdef
+
+%----------------------------------------------------------------------
+% If an icon stack exists, return it.  Else create one and tell the
+% caller to place it somewhere nice.
+
+/GetIconStack { % name -- stack? movebool? bool
+	40 string cvs dup (Icon) append cvn dup
+	FindStack dup null eq {
+		% str name null
+		pop /UntitledIcon NewStackCopy not {
+			pop pop [(Stack 'UntitledIcon' not found)]
+			ShowError false
+		} {
+			% Customize stack to be an icon - str name stack
+			dup /ObjectName get StackDict exch undef
+			StackDict 2 index 2 index put
+			dup /ObjectName 4 -1 roll put
+			exch [exch] /SetValue 2 index
+			/IconText FindObject Send
+			dup /Untitled? false put
+			true true
+		} ifelse
+	} {
+		% str name stack
+		3 1 roll pop pop
+		false true
+	} ifelse
+} def
+
+%----------------------------------------------------------------------
+% Hide the stack and ask the user if he wants to throw away all changes
+% if the stack has been updated. Note that the changes won't be lost
+% if you call Hide, since the stack can be made visible using Show again.
+
+(--
+Hide the stack. If the stack has been 
+updated the user will be asked for 
+confirmation.)
+
+/CloseStack {	% --
+	Updated? {NIL /Init /ThrowAwayChanges Send} {Hide} ifelse
+} mdef
+
+%----------------------------------------------------------------------
+% Connect a client to this stack. Send a Connected message to the
+% new Client. Clients are automatically connected to a stack when
+% they call ShowStack.
+
+(--
+Connect a client to the stack. This should only
+be sent from a client to a stack.)
+
+/Connect {	% --
+	currentfile Status ObjectParent currentfile ne and {
+		ObjectParent Status {NIL /Disconnected Self Send} if
+		/ObjectParent currentfile store
+		NIL /Connected Self Send
+	} if
+} mdef
+
+%######################################################################
+% 	Moving around.
+%######################################################################
+
+%----------------------------------------------------------------------
+% Goto a card. You can use a cardname, card number or card object.
+% An attempt will be made to update as little as possible.
+% Objects which dsiappear will get an OnClose message. Objects which
+% appear will get an OnOpen message.
+
+(card/cardname/cardnumber --
+Go to the indicated card.)
+
+/GotoCard {	% Card/Name/Index --
+	gsave newpath
+	dup type /integertype eq {
+		CardList dup length 1 sub 3 -1 roll min get
+	} {
+		dup type /dicttype ne {
+			Self exch FindObject
+		} if
+	} ifelse
+	dup null ne 1 index CurrentCard ne and {
+		null SelectObject
+		CurrentAscii null ne {
+			NIL /RejectAscii CurrentAscii Send
+		} if
+		5 dict begin
+		/NewCard exch def
+		/NewBack NewCard /ObjectParent get def
+		CurrentCard null ne {
+			% hide the old stuff
+			CurrentCard /Showing? false put
+			CurrentCard /Objects get 
+				{/OnClose exch QuickSend} forall
+			/OnClose CurrentCard QuickSend
+			NewBack CurrentBack ne {
+				CurrentBack /Showing? false put
+				CurrentBack /Objects get 
+					{/OnClose exch QuickSend} forall
+				/OnClose CurrentBack QuickSend
+			} if
+
+			% remove old stuff from screen
+			Showing? {
+				SetCanvas initclip newpath
+				NewBack CurrentBack ne {
+					/WidePath CurrentBack QuickSend
+				} if
+				/WidePath CurrentCard QuickSend 
+				InitMatrix PathBBox Points2Rect 
+				SetCanvas gsave rectpath 
+				gsave ClipCanvas 
+				grestore Clip
+				DrawStackShape
+				grestore
+			} if
+		} if
+
+		% set new current variables
+		/OldBack CurrentBack def
+		/CurrentCard NewCard store
+		CurrentBack NewBack ne {
+			/CurrentBack NewBack store
+			/OnOpen CurrentBack QuickSend
+			CurrentBack /Objects get {/OnOpen exch QuickSend} forall
+		} if
+		/OnOpen CurrentCard QuickSend
+		CurrentCard /Objects get {/OnOpen exch QuickSend} forall
+
+		% show new things
+		Showing? {
+			CurrentCard /Showing? true put
+			CurrentBack /Showing? true put
+			SetCanvas clipcanvaspath Clip
+			Objects	{
+				dup /ObjectType get /Canvas ne {
+					/Draw exch QuickSend
+				} {pop} ifelse
+			} forall
+			OldBack CurrentBack ne {
+				newpath clipcanvas initclip
+			} if
+			/Draw CurrentBack QuickSend
+			newpath clipcanvas initclip
+			/Draw CurrentCard QuickSend
+		} if
+		end
+	} {pop} ifelse
+	grestore
+} mdef
+
+%----------------------------------------------------------------------
+% Goto the home card of this stack
+
+(--
+Go to the home (first) card of the stack.)
+
+/GoHomeCard {	% --
+	0 GotoCard
+} mdef
+
+%----------------------------------------------------------------------
+% Goto the last card of this stack
+
+(--
+Go to the last card of the stack.)
+
+/GoLastCard {	% --
+	CardList length 1 sub GotoCard
+} mdef
+
+%----------------------------------------------------------------------
+% Goto the next card of this stack
+
+(--
+Go to the next card of the stack.)
+
+/GoNextCard {	% --
+	CurrentCard IndexCard 1 add CardList length mod GotoCard
+} mdef
+
+%----------------------------------------------------------------------
+% Goto the previous card of this stack
+
+(--
+Go to the previous card of this stack.)
+
+/GoPreviousCard {	% --
+	CurrentCard IndexCard 1 sub dup 0 lt {
+		pop CardList length 1 sub
+	} if
+	GotoCard
+} mdef
+
+/FindInCard {	% card string -- boolean
+	false 3 1 roll exch /Objects get {
+		begin
+		% false string
+		ObjectType /EditText eq {
+			Value {
+				% false string textline
+				1 index search {
+					pop pop pop exch pop true exch exit
+				} {pop} ifelse
+			} forall
+		} if
+		1 index {exit} if
+		end
+	} forall pop
+} def
+
+(string --
+Find the next card containing a text item
+containing the search string.)
+
+/FindCard {	% string --
+	false CurrentCard IndexCard 1 add 1 CardList length 1 sub {
+		% string false index
+		CardList exch get dup 3 index FindInCard {
+			exch pop true exit
+		} {pop} ifelse
+	} for
+	dup not {
+		0 1 CurrentCard IndexCard 1 sub {
+			% string false index
+			CardList exch get dup 3 index FindInCard {
+				exch pop true exit
+			} {pop} ifelse
+		} for
+	} if
+	{GotoCard} {
+		[exch] /NotFound Sender Send
+	} ifelse
+} mdef
+
+(--
+Show the FindString stack to ask the
+user for a string to find.)
+
+/FindString {	% --
+	NIL /Init /FindString Send
+} mdef
+
+%######################################################################
+% 	Creating and deleting cards
+%######################################################################
+
+%----------------------------------------------------------------------
+% Create a new card. Put is just after the currentcard into the card list.
+
+(--
+Insert a new card just after the current card,
+and make it the current card.)
+
+/NewCard {	% --
+	% prepare a new card
+	/Card New
+	dup /ObjectParent CurrentCard /ObjectParent get put
+	dup /MyStack Self put
+	dup NewObjName
+	dup CurrentCard GetScript PutScript
+
+	% add it to the list
+	CardList 0 CurrentCard IndexCard 1 add GetInterval
+	exch [exch] append
+	CardList CurrentCard IndexCard 1 add 1000 GetInterval append
+	/CardList exch store
+	/Updated? true store
+
+	% goto it
+	GoNextCard
+} mdef
+
+%----------------------------------------------------------------------
+% Delete a card. You cannot delete ALL cards of a stack.
+
+(--
+Delete the current card. You can't delete
+all cards in a stack.)
+
+/DeleteCard {	% --
+	CardList length 1 gt {
+		/Updated? true store
+		% create a new cardlist
+		[CardList {dup CurrentCard eq {pop} if} forall]
+		% go to the next card
+		CurrentCard
+		GoNextCard
+		exch /CardList exch store
+		Destroy
+	} {
+		[(You cannot delete all cards of a stack!)] ShowError
+	} ifelse
+} mdef
+
+%----------------------------------------------------------------------
+% Get a new card from the clipboard. Insert it just after the current card.
+
+(--
+Paste the clipboard contents into the
+stack if it is a card.)
+
+/PasteObj {	% --
+	[/HNObject] /Get /Clipboard Send
+} mdef
+
+/ClipboardHNObjectData { % HNObject --
+	dup /ObjectType get /Card eq {
+		/Updated? true store
+		CurrentBack exch AttachCard
+	
+		% put the objects of the card in the picture
+		dup /Objects get {/OnStackSize exch QuickSend} forall
+		/OnStackSize 1 index QuickSend
+		
+		% fix the list of cards
+		CardList 0 CurrentCard IndexCard 1 add GetInterval
+		exch [exch] append
+		CardList CurrentCard IndexCard 1 add 1000 GetInterval append
+		/CardList exch store
+		% go to it
+		GoNextCard
+	} {pop} ifelse
+} def
+
+
+%######################################################################
+% 	Editing
+%######################################################################
+
+%----------------------------------------------------------------------
+% Put the stack into editmode.
+
+(--
+Start edit mode.)
+
+/StartEditMode {	% --
+	EditMode? not {
+		/EditMode? true store
+		MyCanvas CanvasInfo /CanvasMenu 2 GetMenu put
+		/xhair MyCanvas SetCursor
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% Put the stack into browse mode.
+
+(--
+End edit mode and continue in browsing mode.)
+
+/StopEditMode {		% --
+	EditMode? {
+		null SelectObject
+		MyCanvas CanvasInfo /CanvasMenu 1 GetMenu put
+		/EditMode? false store
+		/hand2 MyCanvas SetCursor
+	} if
+} mdef
+
+%----------------------------------------------------------------------
+% Switch between editmode and browsemode.
+
+(--
+Switch between edit mode and browsing mode.)
+
+/SwitchEditMode {	% --
+	EditMode? {StopEditMode} {StartEditMode} ifelse
+} mdef
+
+%----------------------------------------------------------------------
+% Select an object.
+
+(object --
+Select an object.)
+
+/SelectObject {		% obj --
+	EditMode? {
+		CurrentObj 1 index ne {
+			% erase the previous object
+			DrawSelect
+			% setup the new one
+			Editable? {
+				/CurrentObj exch store
+				DrawSelect
+				MyCanvas CanvasInfo /CanvasMenu 
+				CurrentObj null ne 3 2 ifelse GetMenu
+				put
+			} {pop /CurrentObj null store} ifelse
+		} {pop} ifelse
+	} {pop} ifelse
+} mdef
+
+%######################################################################
+% 	Focus handling
+%######################################################################
+
+%----------------------------------------------------------------------
+% Disable the current focus (if any).
+
+/RejectAscii {	% --
+	CurrentAscii Sender eq {
+		/CurrentAscii null store
+	} if
+} cdef
+
+%----------------------------------------------------------------------
+% The sender of this message wants the focus.
+
+/AcceptAscii {	% --
+	CurrentAscii null ne {
+		CurrentAscii Sender ne {
+			NIL /RejectAscii CurrentAscii Send
+		} if
+	} if
+	/CurrentAscii Sender store
+} cdef
+
+%######################################################################
+% 	Menu handling
+%######################################################################
+
+%----------------------------------------------------------------------
+% Send a message to the stack.
+
+/OnStackMenu {		% args menuchoice
+	MyStack Send
+} cdef
+
+%----------------------------------------------------------------------
+% Send a message to the current focus.
+
+/OnFocusMenu {		% args menuchoice --
+	SetCanvas initgraphics
+	EditMode? {OnMenu} {
+		CurrentAscii null ne {
+			CurrentAscii Send
+		} {OnMenu} ifelse
+	} ifelse
+} cdef
+
+%----------------------------------------------------------------------
+% Send a message to the selected object or to the current card.
+
+/OnMenu {		% args menuchoice --
+	SetCanvas initgraphics
+	EditMode? {
+		CurrentObj null ne {
+			CurrentObj Send
+		} {
+			CurrentCard Send
+		} ifelse
+	} {
+		CurrentCard Send
+	} ifelse
+} cdef
+
+%----------------------------------------------------------------------
+% Get the active menu. There are 4 situations which may occur:
+%	1)	browse mode
+%	2)	editmenu, no object selected
+%	3)	editmenu, an object selected
+%	4)	editmenu, stack is not editable
+
+/GetMenu {	% nr --
+	dup 1 eq {
+		pop MenuOne
+	} {
+		2 eq {
+			Editable? MenuTwo MenuFour ifelse
+		} MenuThree ifelse
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Naming objects.
+%######################################################################
+
+%----------------------------------------------------------------------
+% Find a new objectname for an object.
+
+/NewObjName {	% obj --
+	ObjectNr {
+		1 add
+		dup 10 string Cvs (#) exch append
+		ObjectDict exch known not {exit} if
+	} loop
+	/ObjectNr exch store
+	dup /ObjectName (#) ObjectNr 10 string Cvs append cvn put
+	[1 index] /NameChange ClientSend
+	ObjectDict exch dup /ObjectName get exch put
+} cdef
+
+%----------------------------------------------------------------------
+% Define an object under its name. If the name is in use another
+% name will be chosen.
+
+/NameObject {	% obj --
+	dup /ObjectName get
+
+	% check if it has a name
+	dup null eq 1 index () cvn eq or {
+		% give it a new name
+		pop NewObjName
+	} {
+		% check if the new name is valid
+		ObjectDict 1 index known {
+			ObjectDict exch get 1 index ne { 
+				NewObjName
+			} {
+				[exch] /NameChange ClientSend
+			} ifelse
+		} {
+			exch
+			[1 index] /NameChange ClientSend
+			ObjectDict 3 1 roll put
+		} ifelse
+	} ifelse
+} cdef
+
+%######################################################################
+% 	Drawings
+%######################################################################
+
+%----------------------------------------------------------------------
+% Create a drawing of the stack and put it on the clipboard.
+
+(--
+Create a drawing of the stack and put it
+on the clipboard.)
+
+/CopyDraw {	% --
+	gsave
+	10 dict begin
+	/Width 0 def
+	/Height 0 def
+	/Matrix [1 0 0 1 0 0] def
+	/FillColor PalletColor def
+	/Color PalletStrokeColor def
+	NewGroup begin /Members [
+		StackShape CopyCompleteObject Objects 
+		{
+			dup /Visible? get {
+				/GenDraw exch QuickSend TheDrawing
+			} {pop} ifelse
+		} forall
+		CurrentBack /Objects get
+		{
+			dup /Visible? get {
+				/GenDraw exch QuickSend TheDrawing
+			} {pop} ifelse
+		} forall
+		CurrentCard /Objects get
+		{
+			dup /Visible? get {
+				/GenDraw exch QuickSend TheDrawing
+			} {pop} ifelse
+		} forall
+	] def
+	Drawing begin
+	newpath Members {/Path ObjectSend} forall PathBBox Points2Rect
+	end
+	currentdict /h 3 -1 roll put
+	currentdict /w 3 -1 roll put pop pop
+	currentdict end
+	grestore
+	% do this to avoid an error message
+	dup /Stopped true put
+	[exch] /PutDrawing /Clipboard Send
+} mdef
+
+%######################################################################
+% 	Other stuff
+%######################################################################
+
+%----------------------------------------------------------------------
+% Get info on this stack.
+
+(--
+Get information on this stack.)
+
+/StackInfo {
+	NIL /Init /StackInfo Send
+} mdef
+
+%----------------------------------------------------------------------
+% Show an error. The error message will be send to the object causing
+% the error by the error handler from error.ps. The message will eventually
+% end up here.
+
+/Error {	% dict --
+	ReportErrors? {
+		[exch] /Init /PostScriptError Send
+	} {pop} ifelse
+} cdef
+
+dictend DefineClass

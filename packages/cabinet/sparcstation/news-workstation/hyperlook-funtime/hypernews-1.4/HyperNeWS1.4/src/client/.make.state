@@ -1,0 +1,52 @@
+.MAKE_VERSION:	VERSION-1.0
+dirlist.o:	/usr/include/stdio.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h /usr/include/dirent.h /usr/include/sys/dirent.h /usr/include/sys/stat.h /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h 
+	/bin/cc   -I/usr/local/quintus/newsdev/openwin/sun3/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -c dirlist.c
+dirlist.c:
+	sccs get -s dirlist.c -Gdirlist.c
+perfmon:	/usr/lib/crt0.o /usr/lib/Fcrt1.o 
+	/bin/cc    -sun3 -o perfmon perfmon.o -L/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/lib/intf -lhn -lrpcsvc
+install:.RECURSIVE hndisplay install Makefile ../../Makefile.param
+install:.RECURSIVE hnterm install Makefile ../../Makefile.param
+install:
+	for i in hndisplay hnterm ; do  echo "Installing subdirectory $i";  (cd $i ; make install) ;  done
+	install hnserver /usr/src/HyperNeWS1.4/bin/sun3
+	install dirlist /usr/src/HyperNeWS1.4/bin/sun3
+	install perfmon /usr/src/HyperNeWS1.4/bin/sun3
+	install -m 444 *.stack /usr/src/HyperNeWS1.4/Stacks/Misc
+	install -m 444 *.script /usr/src/HyperNeWS1.4/Stacks/Misc
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE hndisplay clean Makefile ../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE hnterm clean Makefile ../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:
+	for i in hndisplay hnterm ; do  echo "Cleaning subdirectory $i";  (cd $i ; make clean) ;  done
+	/bin/rm -f hnserver dirlist perfmon hnserver.h *.aux *.dvi *.lof *.toc *.dvi-log *.log *.out *.o *.s core a.out lex.yy.c y.tab.c ,* .make.state
+hnserver.o:	/usr/include/stdio.h /usr/include/sys/file.h /usr/include/sys/fcntlcom.h /usr/include/sys/types.h /usr/include/sys/sysmacros.h /usr/include/sys/time.h /usr/include/time.h /usr/include/sys/timeb.h /usr/include/sys/ioctl.h /usr/include/sys/ttychars.h /usr/include/sys/ttydev.h /usr/include/sys/ttold.h /usr/include/sys/ioccom.h /usr/include/sys/ttycom.h /usr/include/sys/filio.h /usr/include/sys/sockio.h /usr/include/sundev/kbio.h /usr/include/sundev/kbd.h
+hnserver.o:	/usr/local/quintus/newsdev/openwin/sun3/include/NeWS/psmacros.h /usr/local/quintus/newsdev/openwin/sun3/include/NeWS/psio.h /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h 
+	/bin/cc   -I/usr/local/quintus/newsdev/openwin/sun3/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -c hnserver.c
+hnserver.h:
+	/usr/local/quintus/newsdev/openwin/sun3/bin/cps < hnserver.cps > hnserver.h
+hnserver.c:
+	sccs get -s hnserver.c -Ghnserver.c
+dirlist:	/usr/lib/crt0.o /usr/lib/Fcrt1.o 
+	/bin/cc    -sun3 -o dirlist dirlist.o -L/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/lib/intf -lhn
+/usr/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h:
+	sccs get -s /usr/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h -G/usr/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h
+/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h:
+	sccs get -s /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h -G/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h
+hnserver:	/usr/lib/crt0.o /usr/lib/Fcrt1.o 
+	/bin/cc    -sun3 -o hnserver hnserver.o -L/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/lib/intf -lhn
+all:.RECURSIVE hndisplay all Makefile ../../Makefile.param
+all:.RECURSIVE hnterm all Makefile ../../Makefile.param
+all:
+	for i in hndisplay hnterm ; do  echo "Making subdirectory $i";  (cd $i ; make all) ;  done
+hnserver.cps:
+	sccs get -s hnserver.cps -Ghnserver.cps
+../lib/intf/libhn.a:.RECURSIVE ../lib/intf libhn.a Makefile ../../Makefile.param
+../lib/intf/libhn.a:
+	cd ../lib/intf ; make libhn.a
+perfmon.o:	/usr/include/stdio.h /usr/include/utmp.h /usr/include/rpcsvc/rstat.h /usr/include/sys/dk.h /usr/include/sys/time.h /usr/include/time.h /usr/include/rpcsvc/rusers.h /usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include/hypernews.h 
+	/bin/cc   -I/usr/local/quintus/newsdev/openwin/sun3/include -I/usr/local/quintus/newsdev/HyperNeWS1.4/dev/src/include -c perfmon.c
+perfmon.c:
+	sccs get -s perfmon.c -Gperfmon.c

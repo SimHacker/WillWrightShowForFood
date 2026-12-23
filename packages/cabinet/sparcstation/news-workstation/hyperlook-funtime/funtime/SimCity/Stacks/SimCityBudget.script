@@ -1,0 +1,22 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityBudget.script: the budget window's script
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityBudget.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+/StackOnMiddle { StackOnLeft } def
+/SetBudget {
+    /SetValue /TaxRateSlider Send
+    /SetValue /TaxesCollected Send
+    [ exch ] /SetValue /Funds Send
+} def
+/SetMaxFunds {
+    /SetMax /FireFund Send
+    /SetValue /FireFundRequested Send
+    /SetMax /PoliceFund Send
+    /SetValue /PoliceFundRequested Send
+    /SetMax /TransFund Send
+    /SetValue /TransFundRequested Send
+} def
+/StartWaiting { NIL /Show /HourGlass Send } def

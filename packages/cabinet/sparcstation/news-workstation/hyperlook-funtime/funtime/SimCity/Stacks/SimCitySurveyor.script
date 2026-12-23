@@ -1,0 +1,27 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCitySurveyor.script: the surveyor's script
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCitySurveyor.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+/StackOnMiddle { StackOnLeft } def
+/OnOpen { NIL /ConnectModel [ /FullView /ThirdView1 /ThirdView2 /ThirdView3 ] Send } def
+/AutoView /FullView def
+/AutoGotoMessage () def
+/AutoGotoX 0 def
+/AutoGotoY 0 def
+/AutoGoto {
+    /AutoGotoMessage exch def
+    /AutoGotoY exch 1 add 100 exch sub 16 mul def
+    /AutoGotoX exch 1 add 16 mul def
+    {
+        [ AutoGotoMessage ] /SetValue /ViewTitle Send
+        NIL /PanStop AutoView Send
+        Show [ AutoGotoX AutoGotoY ] /PanTo AutoView Send
+    } fork /ProcessName (SimCity AutoGoto) put
+} def
+/AutoGotoClick {
+    [ { PanX PanY } Sender send
+    ] /PanTo /SimCityEditor /EditorView FindObject Send
+} def

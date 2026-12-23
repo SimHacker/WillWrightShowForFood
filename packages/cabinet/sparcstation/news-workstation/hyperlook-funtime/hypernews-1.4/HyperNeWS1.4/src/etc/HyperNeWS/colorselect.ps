@@ -1,0 +1,121 @@
+
+% "@(#)colorselect.ps 3.2 9/21/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	colorselect.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Define class ColorSelect, son of CardObject, childless.
+%
+
+%######################################################################
+% The menu.
+%
+
+/ColorSelectMenu [
+	(From pallet)	MenuActive {
+		PalletColor SetValue [Value] /Action Self Send
+	}
+	MenuLine
+	(White)		MenuActive 
+			{[1 1 1 1] SetValue [Value] /Action Self Send}
+	(.9 gray)	MenuActive 
+			{[.9 .9 .9 .9] SetValue [Value] /Action Self Send}
+	(.8 gray)	MenuActive 
+			{[.8 .8 .8 .8] SetValue [Value] /Action Self Send}
+	(.7 gray)	MenuActive 
+			{[.7 .7 .7 .7] SetValue [Value] /Action Self Send}
+	(.6 gray)	MenuActive 
+			{[.6 .6 .6 .6] SetValue [Value] /Action Self Send}
+	(.5 gray)	MenuActive 
+			{[.5 .5 .5 .5] SetValue [Value] /Action Self Send}
+	(.3 gray)	MenuActive 
+			{[.3 .3 .3 .3] SetValue [Value] /Action Self Send}
+	(Black)		MenuActive 
+			{[0 0 0 0] SetValue [Value] /Action Self Send}
+] /new GNMenu send def
+
+/ColorSelect /CardObject
+dictbegin
+	/Matrix		[1 0 0 1 100 50] def
+	/Width		100 def
+	/Height		20 def
+	/Visible?	true def
+
+	/FontName	/Helvetica def
+	/FontSize	14 def
+
+(The currently selected color.)
+	/Value		[1 .7 .7 .5] idef
+
+	/Label		(Color:) def
+dictend
+dictbegin
+
+%######################################################################
+% Drawing the object.
+
+(--
+Draw the value (the selected color).)
+
+/DrawValue {	% --
+	NeedsDraw? {
+		gsave
+		Width Height sub 0 Height Height rectpath
+		gsave Value SetColor fill grestore
+		Color SetColor stroke
+		grestore
+	} if
+} mdef
+
+(--
+Draw the object.)
+
+/Draw {	% --
+	NeedsDraw? {
+		gsave
+		Color SetColor
+		0 0 Width Height sub Height rectpath Clip
+		SetFont
+		0 Height 2 div FontSize 2 div sub 
+		currentfont fontdescent add moveto
+		Label show
+		grestore
+		DrawValue
+	} if
+} mdef
+
+%######################################################################
+% Interaction.
+
+/OnMouse {	% --
+	SetCanvas 
+	framebuffer setcanvas MyCanvas getcanvaslocation
+	Matrix 4 get Width Height sub add Matrix 5 get AddPoints 
+	/showxy ColorSelectMenu send
+} cdef
+
+%######################################################################
+% Change the value.
+
+(color --
+Change the value. A color is a 4-element array
+defining the red, green, blue and gray
+component of a color.)
+
+/SetValue {	% color --
+	/Value exch store DrawValue
+} mdef
+
+%######################################################################
+% Get info.
+
+(--
+Show info on the object.)
+
+/Info {		% --
+	NIL /Init /ColorSelectInfo Send
+} mdef
+
+dictend DefineClass

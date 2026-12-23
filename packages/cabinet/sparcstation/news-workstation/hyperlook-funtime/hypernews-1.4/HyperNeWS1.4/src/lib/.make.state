@@ -1,0 +1,38 @@
+.MAKE_VERSION:	VERSION-1.0
+install:.RECURSIVE intf install Makefile ../../Makefile.param
+install:
+	install -d /usr/src/HyperNeWS1.4/lib/sun3
+	for i in intf ; do  echo "Installing subdirectory $i";  (cd $i ; make install) ;  done
+	if [ "" != "" ]; then \
+		echo "Installing subdirectory prolog" ; \
+		cd prolog ; make install ; \
+	fi
+	if [ "" != "" ]; then \
+		echo "Installing subdirectory sunlisp" ; \
+		cd sunlisp ; make install ; \
+	fi
+.BUILT_LAST_MAKE_RUN:
+clean:.RECURSIVE intf clean Makefile ../../Makefile.param
+.BUILT_LAST_MAKE_RUN:
+clean:
+	/bin/rm -f *.aux *.dvi *.lof *.toc *.dvi-log *.log *.out *.o *.s core a.out lex.yy.c y.tab.c ,* .make.state
+	for i in intf ; do  echo "Cleaning subdirectory $i";  (cd $i ; make clean) ;  done
+	if [ "" != "" ]; then \
+		echo "Cleaning subdirectory prolog" ; \
+		cd prolog ; make clean ; \
+	fi
+	if [ "" != "" ]; then \
+		echo "Cleaning subdirectory sunlisp" ; \
+		cd sunlisp ; make clean ; \
+	fi
+all:.RECURSIVE intf all Makefile ../../Makefile.param
+all:
+	for i in intf ; do  echo "Making subdirectory $i"; (cd $i ; make all) ;  done
+	if [ "" != "" ]; then \
+		echo "Making subdirectory prolog" ; \
+		cd prolog ; make all ; \
+	fi
+	if [ "" != "" ]; then \
+		echo "Making subdirectory sunlisp" ; \
+		cd sunlisp ; make all ; \
+	fi

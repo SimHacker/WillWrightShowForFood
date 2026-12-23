@@ -1,0 +1,617 @@
+/CardObject FindBaseClass nulldict classbegin
+/ClassDocumentation (This is the scrolling list class.) def
+%begin postscript section
+/Lines ("The number of visible lines.") documentq
+%end
+%begin postscript section
+/LineHeight ("The Height of the lines.") documentq
+%end
+%begin postscript section
+/Top ("The number of the top item.") documentq
+%end
+/Top 0 def
+%begin postscript section
+/Value ("A list of strings, the items of the list.")
+documentq
+%end
+/Value [(one) (two) (three)] def
+%begin postscript section
+/Selection
+("A sorted list of numbers,\nthe items which are selected.")
+documentq
+%end
+/Selection [0] def
+%begin postscript section
+/Selection persist
+%end
+%begin postscript section
+/Selection instance
+%end
+%begin postscript section
+/Changed?
+("True if the selection has changed\nsince the last SetValue.\
+") documentq
+%end
+/Changed? true def
+%begin postscript section
+/Exclusive?
+("True if at most one item can\nbe selected at any time.")
+documentq
+%end
+/Exclusive? true def
+%begin postscript section
+/Exclusive? persist
+%end
+%begin postscript section
+/Required?
+("True if at least one item must\nbe selected at any time.")
+documentq
+%end
+/Required? true def
+%begin postscript section
+/Required? persist
+%end
+%begin postscript section
+/Boxed? ("True if a box should be drawn\naround the list.")
+documentq
+%end
+/Boxed? true def
+%begin postscript section
+/Boxed? persist
+%end
+%begin postscript section
+/Editable? ("True if the selection can\nbe changed.")
+documentq
+%end
+/Editable? true def
+%begin postscript section
+/Editable? persist
+%end
+/Focus? false def
+/Visible? true def
+/Color 0 0 0 rgbcolor def
+/FillColor 0.9 0.9 0.9 rgbcolor def
+%begin postscript section
+/ScrollColor ("The stroke color of the scrollbar.") documentq
+%end
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+%begin postscript section
+/ScrollColor persist
+%end
+%begin postscript section
+/ScrollFill ("The fill color of the scrollbar.") documentq
+%end
+/ScrollFill 1 1 1 rgbcolor def
+%begin postscript section
+/ScrollFill persist
+%end
+%begin postscript section
+/SelectionColor ("The color of the selected items.")
+documentq
+%end
+/SelectionColor 0 0 0 rgbcolor def
+%begin postscript section
+/SelectionColor persist
+%end
+/Width 120 def
+/Height 150 def
+/Matrix [1 0 0 1 50 40] def
+/ClassHelpText {
+  % -- string
+  Editable? not {(This is a scrolling list.)} {
+    Exclusive? {(This is an exclusive scrolling list.)} {
+    (This is a non-exclusive scrolling list.)} ifelse
+  } ifelse
+  Selection length 1 eq {
+    (\n 1 item out % is currently selected.) [
+  } {
+    (\n% items out % are currently selected.) [Selection
+    length
+  } ifelse
+  Value length] sprintf append
+} def
+%begin postscript section
+VScrollBar {def} forall
+%end
+%begin postscript section
+/VScrollX {
+  Width 19 sub
+} def
+/VScrollY 0 def
+/VScrollH {Height} def
+/VScrollValue {Top} def
+/VScrollMax {
+  Value length Lines sub
+} def
+/VScrollPageSize {
+  Lines 1 sub 1 max
+} def
+/ScrollStroke {Color} def
+/VScrollJump {
+  Top add SetTopLine
+} def
+%end
+%begin postscript section
+/DrawLine ("str --\nDraw a single item at the\ncurrentpoint.")
+documentq
+%end
+/DrawLine {
+  % string --
+  show
+} def
+/DrawLn {
+  % int --
+  dup Top ge {
+    dup Top Lines add lt {
+      Height 1 index Top sub 1 add LineHeight neg mul add 4 sub cvi 4
+      1 index Width 27 sub LineHeight rectpath 1 index Value length
+      lt {
+	Selection 2 index arraycontains? {
+	  SelectionColor SetColor fill FillColor
+	} {
+	  FillColor SetColor fill Color
+	} ifelse
+	SetColor 8 exch currentfont fontdescent add 2 add moveto
+	Value exch get DrawLine
+      } {
+	pop pop FillColor SetColor fill
+      } ifelse
+    } {pop} ifelse
+  } {pop} ifelse
+} def
+/reDraw {
+  % --
+  4 4 Width 27 sub Height 8 sub rectpath clip newpath 0 1 Lines 1 sub {
+    Top add DrawLn
+  } for
+} def
+/Draw {
+  % --
+  NeedsDraw? {
+    gsave
+    SetFont 0 0 Width 19 sub Height rectpath FillColor SetColor fill
+    Boxed? {
+      0 1 Width 19 sub Height 1 sub rectpath Color SetColor stroke
+    } if
+    VScrollDraw reDraw grestore
+  } if
+} def
+/SetTopLine {
+  % int --
+  0 Value length Lines sub 3 -1 roll min max dup Top ne {
+    NeedsDraw? {
+      gsave
+      SetFont Lines 1 index Top sub abs le {
+	/Top exch promote
+	reDraw
+      } {
+	dup Top lt {
+	  4 4 Width 27 sub Height 8 sub rectpath clip newpath 4 Height
+	  2 index Lines add Top sub LineHeight neg mul add 4 sub Width
+	  27 sub Lines Top sub 4 index add LineHeight mul rectpath 0
+	  1 index Top sub LineHeight mul copyarea Top 1 index sub
+	  /Top 3 -1 roll promote
+	  0 1 3 -1 roll 1 sub {
+	    Top add DrawLn
+	  }
+	} {
+	  4 4 Width 27 sub Height 8 sub rectpath clip 0 1 index Top sub
+	  LineHeight mul copyarea Lines 1 index sub Top add /Top
+	  3 -1 roll promote
+	  1 Lines 1 sub {
+	    Top add DrawLn
+	  }
+	} ifelse
+	for
+      } ifelse
+      grestore
+      VScrollUpdate
+    } {
+      /Top exch promote
+    } ifelse
+  } {pop} ifelse
+} def
+/Focus {
+  % --
+  Selection length 0 ne {
+    Selection 0 get dup Top lt {true} {
+      dup Top Lines add ge
+    } ifelse
+    {
+      Lines neg 3 div add cvi SetTopLine
+    } {pop} ifelse
+  } if
+} def
+%begin postscript section
+/Selected
+("-- selected\nReturn an array with\nthe selected items.")
+documentq
+%end
+/Selected {
+  % -- string *
+  //nullarray Selection {
+    exch [Value 4 -1 roll get] append
+  } forall
+} def
+/Flip {
+  % any --
+  dup type /stringtype eq {
+    Value exch arrayindex not {-1} if
+  } if
+  dup 0 ge {
+    dup Value length lt {
+      Selection 1 index arrayindex not {-1} if
+      dup 0 ge {
+	Selection dup length array copy exch arraydelete Required?
+	not {
+	  /Selection exch promote
+	  NeedsDraw? {
+	    gsave
+	    SetFont DrawLn grestore
+	  } {pop}
+	} {
+	  dup length 0 ne {
+	    /Selection exch promote
+	    NeedsDraw? {
+	      gsave
+	      SetFont DrawLn grestore
+	    } {pop} ifelse
+	  } {
+	    pop pop
+	  }
+	} ifelse
+      } {
+	pop Selection Exclusive? {
+	  /Selection [3 index]
+	} {
+	  /Selection Selection [4 index] append {gt} quicksort
+	} ifelse
+	promote
+	NeedsDraw? {
+	  gsave
+	  SetFont Exclusive? {
+	    {DrawLn} forall
+	  } {pop} ifelse
+	  DrawLn grestore
+	} {
+	  pop pop
+	}
+      } ifelse
+      ifelse
+    } {pop} ifelse
+  } {pop} ifelse
+} def
+%begin postscript section
+/Select
+("selection --\nSet the selection, to either a list of\nnumbe\
+rs or a list of strings.") documentq
+%end
+/Select {
+  % any --
+  Selection 1 index type /arraytype ne {
+    [3 -1 roll]
+  } {exch} ifelse
+  /Selection //nullarray promote
+  {
+    dup type /stringtype eq {
+      Value exch arrayindex not {-1} if
+      dup 0 ge {
+	/Selection Selection [4 -1 roll] append promote
+      } {pop}
+    } {
+      dup type /integertype eq {
+	/Selection Selection [0 Value length 1 sub 6 -1 roll min max
+	] append promote
+      } {pop}
+    } ifelse
+    ifelse
+  } forall
+  /Selection Selection {gt} quicksort promote
+  Required? {
+    Selection length 0 eq {
+      /Selection [0] promote
+    } if
+  } if
+  Exclusive? {
+    Selection length 1 gt {
+      /Selection [Selection 0 get] promote
+    } if
+  } if
+  NeedsDraw? {
+    gsave
+    SetFont 4 4 Width 27 sub Height 8 sub rectpath clip newpath 0 1 Lines
+    1 sub {
+      Selection Top 2 index add arraycontains? 2 index Top 3 index
+      add arraycontains? ne {
+	Top add DrawLn
+      } {pop} ifelse
+    } for
+    pop grestore
+  } {pop} ifelse
+} def
+%begin postscript section
+/SetValueSelection
+("items selection--\nSet the value and the selection,\nthe it\
+ems is a list of strings, the selection\nis either a list of \
+numbers or a list of strings.") documentq
+%end
+/SetValueSelection {
+  % any any --
+  /Changed? unpromote dup type /arraytype ne {
+    [exch]
+  } if
+  1 index type /arraytype eq {
+    /Value 3 -1 roll
+  } {
+    /Value 3 -1 roll Str2Text
+  } ifelse
+  promote
+  /Selection //nullarray promote
+  {
+    dup type /stringtype eq {
+      Value exch arrayindex not {-1} if
+      dup 0 ge {
+	/Selection Selection [4 -1 roll] append promote
+      } {pop}
+    } {
+      dup type /integertype eq {
+	/Selection Selection [0 Value length 1 sub 6 -1 roll min max
+	] append promote
+      } {pop}
+    } ifelse
+    ifelse
+  } forall
+  /Selection Selection {gt} quicksort promote
+  layout Selection length 0 ne {
+    Lines Selection 0 get le {
+      /Top Selection 0 get Lines neg 3 div add cvi
+    } {
+      /Top 0
+    } ifelse
+  } {
+    /Top 0
+  } ifelse
+  promote
+  NeedsDraw? {
+    gsave
+    SetFont reDraw VScrollUpdate grestore
+  } if
+} def
+%begin postscript section
+/SetValue
+("items --\nSet the value to a list of strings,\n clearing th\
+e selection.") documentq
+%end
+/SetValue {
+  % any --
+  //nullarray SetValueSelection
+} def
+%begin postscript section
+/SelectUp ("--\nSelect the item above.") documentq
+%end
+/SelectUp {
+  % --
+  Editable? {
+    Exclusive? {
+      Selection length 0 ne {
+	Selection 0 get 0 gt {
+	  /Changed? true promote
+	  [Selection 0 get 1 sub] Select [Selected] /Action Self
+	  Send
+	} if
+	Focus
+      } {
+	Top 1 sub SetTopLine
+      } ifelse
+    } {
+      Top 1 sub SetTopLine
+    } ifelse
+  } {
+    Top 1 sub SetTopLine
+  } ifelse
+} def
+%begin postscript section
+/SelectDown ("--\nSelect the item below.") documentq
+%end
+/SelectDown {
+  % --
+  Editable? {
+    Exclusive? {
+      Selection length 0 ne {
+	Selection 0 get Value length 1 sub lt {
+	  /Changed? true promote
+	  [Selection 0 get 1 add] Select [Selected] /Action Self
+	  Send
+	} if
+	Focus
+      } {
+	Top 1 add SetTopLine
+      } ifelse
+    } {
+      Top 1 add SetTopLine
+    } ifelse
+  } {
+    Top 1 add SetTopLine
+  } ifelse
+} def
+/FocusRank {
+  % -- int
+  Editable? {FocusNr} {-1} ifelse
+} def
+/OnAsciiUp {
+  % int --
+  pop
+} def
+/OnAscii$s1 9 dict dup begin
+/$dEfAUlT {
+  -1 Selection length 0 ne {
+    Selection 0 get 1 add
+  } {0} ifelse
+  1 Value length 1 sub {
+    exch Value 2 index get length 0 ne {
+      Value 2 index get 0 get 3 index eq {
+	pop exit
+      } if
+    } if
+    exch pop
+  } for
+  dup -1 eq {
+    0 1 Value length 1 sub {
+      exch Value 2 index get length 0 ne {
+	Value 2 index get 0 get 3 index eq {
+	  pop exit
+	} if
+      } if
+      exch pop
+    } for
+  } if
+  dup -1 eq {
+    0 1 Value length 1 sub {
+      exch Value 2 index get length 0 ne {
+	2 index Value 3 index get 0 get lt {
+	  pop exit
+	} if
+      } if
+      exch pop
+    } for
+  } if
+  exch pop dup -1 ne {
+    [exch] Select Focus /Changed? true promote
+    [Selected] /Action Self Send
+  } {pop} ifelse
+} def
+20 {
+  pop FocusForward
+} def
+9 currentdict 20 get def
+14 {
+  pop SelectDown
+} def
+16 {
+  pop SelectUp
+} def
+26 {
+  pop [0 Value length 1 sub max] Select
+} def
+1 {
+  pop [0] Select
+} def
+10 {
+  pop Selection length 0 ne {
+    /Changed? true promote
+    [Selected] /Action2 Self Send
+  } if
+} def
+13 currentdict 10 get def
+end def
+/OnAscii {
+  % int --
+  //OnAscii$s1 1 index 2 copy known not {
+    pop /$dEfAUlT
+  } if
+  get exec
+} def
+/PrevLn null def
+/TrackMouse {
+  % --
+  track_is_timed {
+    tracky Height 4 add gt {
+      Top 1 sub SetTopLine
+    } {
+      tracky -4 lt {
+	Top 1 add SetTopLine
+      } if
+    } ifelse
+  } if
+  Value length 1 sub Top 0 Lines 1 sub Height tracky sub 4 sub LineHeight
+  div min max add min cvi PrevLn 1 index ne {
+    PrevLn -1 ne {
+      PrevLn Flip
+    } if
+    dup Flip /PrevLn exch promote
+  } {pop} ifelse
+} def
+/OnMouse {
+  % --
+  NeedsDraw? {
+    VScrollOnMouse not {
+      Editable? {
+	Focus? not {
+	  /Focus? true promote
+	  gsave
+	  //nullarray /AcceptAscii MyStack Send
+	  grestore
+	} if
+	gsave
+	SetFont 4 4 Width 27 sub Height 8 sub rectpath clip newpath
+	/PrevLn -1 promote
+	ScrollThresh ScrollDelay /TrackMouse track_time pop
+	grestore
+	/Changed? true promote
+	mouselevel 2 ge {
+	  [Selected] /Action2
+	} {
+	  [Selected] /Action
+	} ifelse
+	Self Send
+      } if
+    } if
+  } if
+} def
+%begin postscript section
+/layout ("--\nValidate the list.") documentq
+%end
+/layout {
+  % --
+  gsave
+  SetFont Required? {
+    Value length 0 eq {
+      /Value [//nullstring] promote
+    } if
+  } if
+  {
+    Selection length 0 ne {
+      Selection Selection length 1 sub get Value length gt
+    } {false} ifelse
+    not {exit} if
+    /Selection Selection 0 Selection length 1 sub getinterval
+    promote
+  } loop
+  Required? {
+    Selection length 0 eq {
+      /Selection [0] promote
+    } if
+  } if
+  Exclusive? {
+    Selection length 1 gt {
+      /Selection [Selection 0 get] promote
+    } if
+  } if
+  /LineHeight currentfont fontheight 4 add cvi promote
+  /Lines Height 8 sub LineHeight div cvi promote
+  /Top 0 Selection length Lines sub Top min max promote
+  grestore
+} def
+%begin postscript section
+/invalidate ("--\nInvalidate the list.") documentq
+%end
+%begin postscript section
+/invalidate {
+  /Lines {
+    layout Lines
+  } def
+  /LineHeight {
+    layout LineHeight
+  } def
+} def
+invalidate
+%end
+/OnSize {
+  % --
+  invalidate
+} def
+/OnOpen {
+  % --
+  OnSize
+} def
+classend

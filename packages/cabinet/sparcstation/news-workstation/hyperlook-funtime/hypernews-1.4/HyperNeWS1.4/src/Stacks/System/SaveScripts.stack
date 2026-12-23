@@ -1,0 +1,206 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (SaveScripts) BO
+DS (?) (Thu 20 Sep 1990 12:19) 32 602 false true false true false 400 300 
+(arthur) /EditText (StackNameField) BO
+150 70 225 30 /Times-Roman 18 BL 0.896 0.896 0.896 1 true true [ () ] () /Left
+false 0 0 0 0 0 1 [ [ 0 0 0 ] ] true true true true false 0.6 0.6 0.6 0.75 BL 
+WH 0 0 0 10 32 SD
+DD
+DO
+/OnAscii {
+    dup ( .\t()#) Member not {
+        /OnAscii SuperDo
+    } {pop} ifelse
+} def
+
+/Action { 
+    dup () ne { 
+        /hourg MyCanvas SetCursor
+        dup cvn FindStack dup null ne {
+            HOME (/Stacks) append dup FileExists not {
+                pop HOME
+            } if
+            (/) append 3 -1 roll append (.scripts) append
+            2 copy SaveScripts {
+                exch pop [exch] /SetValue /FileName Send
+                NIL /GoNextCard ParentSend
+            } {
+                pop pop [0] /SelectLine Self Send
+                SysBeep
+            } ifelse
+        } { 
+            pop pop [0] /SelectLine Self Send
+            SysBeep
+        } ifelse 
+        /hand2 MyCanvas SetCursor 
+    } { 
+        pop [0] /Action /Cancel Send
+    } ifelse 
+}  def
+    
+/OnOpen { 
+    () SetValue AcceptFocus 
+} def
+
+/SaveObject {   % object --
+    begin
+    WF
+(*****************************************************************\n) 
+    writestring
+    WF (Object:       ) writestring
+    WF currentdict Object2Str writestring
+    WF (\n) writestring
+    WF (Parent:       ) writestring
+    WF ObjectParent Object2Str writestring
+    WF (\n) writestring
+    WF (Script:       ) writestring
+    currentdict GetScript dup EmptyScript eq {
+            pop WF ((no script)\n) writestring
+    } {
+            WF (\n\n\n) writestring
+        {
+            WF exch writestring WF (\n) writestring
+        } forall
+    } ifelse
+    WF (\n\n) writestring
+    end
+} def
+
+/SaveScripts {  % stack filename -- flag
+    {(w) file} Stopped {pop pop pop false} {
+        /WF exch def
+        WF (********** ) writestring
+        WF (HyperNeWS Script listing.\n) writestring
+        WF (file:      ) writestring
+        WF 1 index StackLoadFileName writestring
+        WF (\n) writestring
+        WF (author:    ) writestring
+        WF 1 index /Creator get 100 string Cvs writestring
+        WF (\n) writestring
+        WF (created:   ) writestring
+        WF 1 index /Cdate get 100 string Cvs writestring
+        WF (\n) writestring
+        WF (modified:  ) writestring
+        WF 1 index /Mdate get 100 string Cvs writestring
+        WF (\n) writestring
+        WF (\n\n) writestring
+        dup SaveObject
+        dup /Objects get {SaveObject} forall
+        dup /CardList get {
+            dup SaveObject
+            /Objects get {SaveObject} forall
+        } forall
+        /ObjectDict get {
+            exch pop dup /ObjectType get /BackGround eq {
+                dup SaveObject
+                /Objects get {SaveObject} forall
+            } {pop} ifelse
+        } forall
+        WF closefile true
+    } ifelse
+} def
+$
+5 4 BD
+MX 0 0 408 172 false BL false WH 1 DR [
+MX 0 0 408 172 true BL true 1 0.68 0.45 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 124 true BL true WH 1 0 LI
+MX 60 172 348 0 true BL true WH 1 0 LI
+MX 408 172 0 -172 true BL true WH 1 0 LI
+MX 408 0 -348 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 147 118 228 0 true 0.95 0.5 0.55 1 true 1 0.72 0.65 1 1 0 LI
+MX 81.1603 124 127.6854 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(Save Scripts) ] TE
+MX 83 126 127.6854 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ (Save\
+ Scripts) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ /Button (Cancel) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Cancel) 0 14 /Push null
+32 SD
+DD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /PullDown (StackList) BO
+150 70 0 30 /Times-Roman 18 BL WH true false [ (Applications) (ClassBrowser) 
+(Clipboard) (ColorPallet) (Confirm) (Console) (EditTextInfo) (ErrorMessage) 
+(ExitHyperNeWS) (Fade2Black) (FindString) (HyperDraw) (Introduction) 
+(NewObjects) (OpenFile) (OpenStack) (PostScriptError) (SaveAsStack) (SaveFile)
+(SaveScripts) (ScriptInfo) (StackInfo) (SystemInfo) (Terminal) (Terminal-#1) 
+(UntitledIcon) (system) ] (pulldown) 3 0.4 0.4 0.4 0 false 32 SD
+DD
+DO
+/OnOpen {
+    [
+        StackDict {
+            /Updated? get exch
+            32 string cvs exch {( (*)) append} if
+        } forall
+    ] Sort SetValue
+} def
+
+/Action {   % string --
+    ( (*)) search {exch pop exch pop} if
+    [1 index] /SetValue /StackNameField Send
+    [exch] /Action /StackNameField Send
+} def
+$
+1 #g /EditText (#43) BO
+70 75 75 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Stack:) ] ()
+/Right false 0 0 0 0 0 1 [ [ 0 6 0 ] ] true false false false true 0.6 0.6 0.6
+0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/Action {
+    NIL /OnMouse /StackList Send
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (#3) BO
+17 #g [ /EditText (FileName) BO
+145 30 255 55 /Times-Roman 14 BL 0.896 0.896 0.896 0.5 true false [ 
+(/users/newsdev/Stacks/SaveScripts.scripts) ] () /Left false 0 0 0 0 0 2 [ [ 0
+41 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (#4) BO
+145 85 220 25 /Times-Roman 18 BL 0.896 0.896 0.896 0.5 true false [ (Scripts\
+ saved in:) ] () /Left false 0 0 0 0 0 1 [ [ 0 17 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 173 
+lineto 60 173 lineto 409 173 lineto 409 173 lineto 409 0 lineto 409 0 lineto 60
+0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0 24 lineto closepath }
+32 SD
+DD
+DO
+/Init { 
+    NIL /OnOpen /StackNameField Send Self ShowTempStack 
+} def
+$
+HNEnd

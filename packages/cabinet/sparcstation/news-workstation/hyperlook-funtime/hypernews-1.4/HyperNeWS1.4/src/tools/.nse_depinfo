@@ -1,0 +1,2 @@
+install: .RECURSIVE drawps install Makefile ../../Makefile.param .RECURSIVE plot2 install Makefile ../../Makefile.param
+clean: .RECURSIVE drawps clean Makefile ../../Makefile.param .RECURSIVE plot2 clean Makefile ../../Makefile.param .RECURSIVE dvi2ps clean Makefile ../../Makefile.param

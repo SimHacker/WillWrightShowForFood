@@ -1,0 +1,549 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TNT Patches
+
+% Get rid of gratuitous pauses (which really slow things down and cause
+% race conditions), and "self send"'s, since method compiler
+% isn't applied to this dictionary.
+
+    ClassLayout /LayoutByPlacement get begin
+
+	/Absolute {
+	    List {
+		dup LayoutData			% e x y
+		aload pop 3 -1 roll Move	% x y e
+	    } forall
+	    pause
+	} def
+
+	/Calculated {
+	    10 dict begin
+	    List {
+		/PREVIOUS CURRENT def
+		/CURRENT 1 index def
+		LayoutData
+
+		aload length 0 eq {
+		    layoutparameters aload pop
+		} if
+
+		exec					% compass-point x y
+		CURRENT 4 -1 roll 			% x y cur compass-point
+		ResolveOffset			% x y x' y'
+		xysub					% x y
+		CURRENT Move				%
+	    } forall
+	    pause
+	    end
+	 } def
+
+	/Grid {
+	    10 dict begin
+	    mark
+	    CellSize 
+	    /CellHeight exch VerticalGap add def
+	    /CellWidth exch HorizontalGap add def
+	    0 size exch pop
+	    CellHeight sub VerticalGap add
+	    2 copy
+	    0 3 1 roll List {
+		3 1 roll 2 copy
+		/Y exch def
+		/X exch def
+		3 -1 roll Move
+		1 add LayoutByRow? {
+		    dup Columns eq {
+			pop 0 2 index Y CellHeight sub
+		    }{
+			X CellWidth add Y
+		    } ifelse
+		}{
+		    dup Rows eq {
+			pop 0
+			X CellWidth add
+			2 index
+		    }{
+			X Y CellHeight sub
+		    } ifelse
+		} ifelse
+	    } forall
+	    pause
+	    end cleartomark
+	} def
+
+	/Spaced {
+	    List dup length 0 eq { pop } {	% l
+		10 dict begin
+		size				% l dw dh
+		CellSize exch pop dup		% l dw dh rh rh
+		VerticalGap add			% l dw dh rh rh'
+		/RowHeight exch def		% l dw dh rh
+		sub /Y exch def			% l dw
+		/Width exch def			% l
+
+		% The 1st element in moved into position prior to
+		% entering the "forall" loop.  If the width returned
+		% by /CellSize is less than the drawable width, the
+		% 1st element would be moved down an extra row.
+
+		dup 0 get 			% l i#0
+		dup Size pop 			% l i#0 iw
+		HorizontalGap add /X exch def	% l i#0
+		0 Y 3 -1 roll Move		% l -
+
+		dup length dup 1 gt {		% l l#
+		    1 sub 1 exch getinterval {	% l'
+			dup Size pop dup X add	% i iw x'
+			dup Width le {		% i iw x'
+			    X Y 5 -1 roll Move	% iw x'
+			    HorizontalGap add	% iw x'
+			    /X exch def 	% iw
+			    pop			% -
+		       }{
+			    pop			% i iw
+			    HorizontalGap add	% i x'
+			    /X exch def		% i
+			    0 			% i x
+			    Y RowHeight sub	% i x y'
+			    /Y 1 index def	% i x y'
+			    3 -1 roll Move	% -
+		       } ifelse
+		    } forall
+		} {
+		    pop pop			% -
+		} ifelse
+		end
+		pause
+	    } ifelse
+	} def
+
+    end % ClassLayout /LayoutByPlacement
+
+% Get rid of gratuitous pauses (which really slow things down and cause
+% race conditions), and "self send"'s, since method compiler
+% isn't applied to this dictionary.
+
+    ClassLayout /MinsizeByPlacement get begin
+
+	/Absolute {
+	    0 0 List {
+		dup LayoutData
+		aload pop 3 -1 roll Size	% x y w h
+		3 -1 roll add 3 1 roll add
+		4 -1 roll max 3 1 roll max
+	    } forall
+	    pause
+	} def
+
+	/Calculated {
+	    /InMinsize? true promote
+
+	    10 dict begin
+		List
+
+		/RootCorners 1 index length dict def
+		/Locations 1 index length dict def
+		{
+		    /PREVIOUS CURRENT def
+		    /CURRENT 1 index def
+		    LayoutData
+
+		    aload length 0 eq {
+			layoutparameters aload pop
+		    } if
+
+		    % Execute the client's positioning code, and remember
+		    % which corner of the bag this client gets attached to.
+		    % The default corner is /SouthWest because of NeWS's 
+		    % coordinates.
+		    /CurrentCorner null def
+		    exec
+
+		    CurrentCorner null eq {
+			/CurrentCorner /SouthWest def
+		    } if
+
+		    RootCorners CURRENT CurrentCorner put
+
+		    % Calculate where the client's origin should go and
+		    % store this in Locations.
+		    %
+		    CURRENT 4 -1 roll ResolveOffset xysub
+		    2 copy Locations CURRENT [ 5 -2 roll]  put
+		    2 copy CURRENT Size xyadd
+
+		    % Before adding the client's bounding box into the
+		    % cumulative bbox we consider the centering problem.
+		    % Clients added to the /East or /West side have a copy of
+		    % their box, reflected about the x-axis added to the
+		    % bounding box. /North and /South clients have a copy
+		    % reflected about the y-axis, and /Center clients have a
+		    % copy reflected about both axes. Trust me, it works.
+		    %
+		    CurrentCorner {
+			/East /West {
+			    4 copy neg 3 1 roll exch neg
+			    BBoxUnion
+			} /North /South {
+			    4 copy exch neg 4 1 roll 3 -1 roll neg exch
+			    BBoxUnion
+			} /Center {
+			    4 copy neg exch neg exch 4 2 roll neg exch neg exch
+			    BBoxUnion
+			}
+		    } case
+		    BBoxUnion
+		} forall
+
+		BBox aload pop 3 -1 roll sub 3 1 roll exch sub exch
+	    end
+	    /InMinsize? unpromote
+
+	} def
+
+	/Grid {
+	    CellSize
+	    Rows dup 1 sub VerticalGap mul 3 1 roll mul add exch
+	    Columns dup 1 sub HorizontalGap mul 3 1 roll  mul add
+	    exch
+	} def 
+
+	/Spaced {
+	    CellSize
+	} def
+
+    end % ClassLayout /MinsizeByPlacement
+
+% Get rid of gratuitous pauses (which really slow things down and cause
+% race conditions).
+
+    /preferredsize {
+	Placement /Spaced eq {
+	    List dup length 1 sub HorizontalGap mul exch {
+		Size pop add				% w
+	    } forall
+	    pause
+	    ceiling
+	    CellSize exch pop ceiling			% w h
+	}{
+	    /preferredsize super send
+	} ifelse
+    } /installmethod ClassLayout send
+
+% Get rid of gratuitous pauses (which really slow things down and cause
+% race conditions).
+
+    /setitemlist { % [<item> ...]
+		   % [<item> <layout> ...]
+	/invalidate self send
+	/ItemListValid? unpromote
+	Placement dup /Absolute eq exch /Calculated eq or {
+	    dup length 2 idiv dup
+	    array /ItemList exch promote
+	    1 sub 0 1 3 2 roll {
+		2 copy 2 mul
+		2 getinterval aload pop
+		exch /NewItem self send
+		dup 3 -1 roll /SetLayoutData self send
+		ItemList 3 1 roll put
+	    } for
+	    pop
+	}{
+	    dup length dup array /ItemList exch promote
+	   1 sub 0 1 3 2 roll {
+		2 copy get
+		/NewItem self send
+		ItemList 3 1 roll put
+	    } for
+	    pop
+	} ifelse
+	pause
+    } /installmethod ClassItemGroup send
+
+% Get rid of gratuitous pauses (which really slow things down and cause
+% race conditions).
+
+    /itemlist {
+	/itemcount self send dup array
+	0 1 4 -1 roll 1 sub {
+	    2 copy /item self send
+	    exch 4 1 roll put
+	} for
+	pause
+    } /installmethod ClassItemGroup send
+
+% Get rid of gratuitous pauses (which really slow things down and cause
+% race conditions).
+
+    /CellSize { % - => <cell width> <cell height>
+	0 0
+	/clientlist self send {
+	    /size exch send
+	    4 -1 roll max 3 1 roll max
+	} forall
+	pause
+	exch
+    } /installmethod ClassPanel send
+
+% Cloning menu should copy color and 3D attributes as well. (Parent scoping
+% does not handle the case of menu clones.) Copy 3D *before* copying
+% color, so the appropriate colors are set.
+
+V2? {
+    /Clone { % - => menu
+	/placement self send
+	/framebufferof self send
+	/new /class self send send
+
+	false /setpinnable 2 index send
+	null /setlabel 2 index send
+	dup /SaveBehind false put
+
+	/properties self send dup nulldict eq {	pop }{	% menu' props
+	    /Properties exch /promote 3 index send
+	} ifelse
+
+	ChoiceMode /Command ne {
+	    ChoiceMode /setchoicemode 2 index send
+	    Justification /setjustification 2 index send
+	} if
+
+	/layoutparameters self send dup null eq { pop } {
+	    /setlayoutparameters 2 index send
+	} ifelse
+
+	/textfont 1 index send /textfont self send ne {
+	    /textfont self send /settextfont 2 index send
+	} if
+
+	/3D? self send /set3D 2 index send
+
+	/colors 1 index send /colors self send
+	3 -1 roll ne 3 1 roll ne or {
+	    /allcolors self send /setallcolors 8 index send
+	} if
+
+	/itemlist+layout self send /setitemlist 2 index send
+	/notifier self send /setnotifier 2 index send
+	/default self send /setdefault 2 index send
+	/value self send /setvalue 2 index send
+	/helpable? self send /sethelpable 2 index send
+	0 1 /itemcount self send 1 sub {
+	    dup /visualstate self send			% menu' index state
+	    dup /Active eq { pop pop } {
+		/setvisualstate 3 index send		% menu'
+	    } ifelse
+	} for
+	self /setinvoker 2 index send
+	0 0 0 0 /setinsets 5 index send
+    } /installmethod ClassMenu send
+} {
+    /Clone { % - => menu
+	/placement self send
+	Parent
+	/new /class self send send
+
+	/label self send /setlabel 2 index send
+	/pinnedlabel self send /setpinnedlabel 2 index send
+
+	/properties self send dup nulldict eq {	pop }{	% menu' props
+	    /Properties exch /promote 3 index send
+	} ifelse
+
+	ChoiceMode /Command ne {
+	    ChoiceMode /setchoicemode 2 index send
+	    Justification /setjustification 2 index send
+	} if
+
+	/layoutparameters self send dup null eq { pop } {
+	    /setlayoutparameters 2 index send
+	} ifelse
+
+	/textfont 1 index send /textfont self send ne {
+	    /textfont self send /settextfont 2 index send
+	} if
+
+	/3D? self send /set3D 2 index send
+
+	/colors 1 index send /colors self send
+	3 -1 roll ne 3 1 roll ne or {
+	    /allcolors self send /setallcolors 8 index send
+	} if
+
+	/itemlist+layout self send /setitemlist 2 index send
+	/notifier self send /setnotifier 2 index send
+	/pinnable? self send /setpinnable 2 index send
+	/default self send /setdefault 2 index send
+	/value self send /setvalue 2 index send
+	/helpable? self send /sethelpable 2 index send
+	0 1 /itemcount self send 1 sub {
+	    dup /visualstate self send			% menu' index state
+	    dup /Active eq { pop pop } {
+		/setvisualstate 3 index send		% menu'
+	    } ifelse
+	} for
+	self /setinvoker 2 index send
+    } /installmethod ClassMenu send
+} ifelse
+
+% Send /set3D to all menu clients, since we need to propagate it to
+% pinned menu and it's not inherited through parent scoping.
+
+    /set3D { % bool => -
+	dup /set3D super send
+	/set3D 2 SendClients
+    } /installmethod ClassMenu send
+
+% Stipple over the entire setting. Implement /Busy visual state while
+% we're at it.
+
+    /PaintItem { % item => -
+	begin
+	    TextFont setfont
+	    ItemX ItemY .5 -.5 xyadd
+	    ItemWidth ItemHeight
+	    3D? {
+		1 1 xysub
+		PaintChosen? Paint3DBox
+	    } {
+		PaintChosen? Paint2DBox
+	    } ifelse
+	    ItemX ItemY moveto
+	    /DisplayItem load
+	    Justification /Centered eq {
+		dup DisplayItemSize
+		    ItemHeight sub -.5 mul exch
+		    ItemWidth sub -.5 mul exch rmoveto
+	    } {
+		ItemHOrigin ItemVOrigin rmoveto
+	    } ifelse
+	    ForegroundColor setcolor
+	    DisplayItemPaint
+
+	    VisualState /Active ne {
+		ItemX ItemY 1 sub ItemWidth ItemHeight 1 1 xyadd
+		VisualState /Inactive eq {
+		    BackgroundColor setcolor
+		    StippleRect
+		} {
+		    Gray12Stipple 5 1 roll
+		    {rectpath} /StipplePath self send
+		} ifelse
+	    } if
+	end
+    } /installmethod ClassSettings send
+
+% Stipple over the entire menu setting. 
+
+    /PaintItem { % item => -
+	begin
+	    TextFont setfont
+	    ItemX ItemY .5 -.5 xyadd
+	    ItemWidth ItemHeight
+	    3D? {
+		1 1 xysub
+		PaintChosen? Paint3DBox
+	    } {
+		PaintChosen? Paint2DBox
+	    } ifelse
+	    ItemX ItemY moveto
+	    /DisplayItem load
+	    Justification /Centered eq {
+		dup DisplayItemSize
+		    ItemHeight sub -.5 mul exch
+		    ItemWidth sub -.5 mul exch rmoveto
+	    } {
+		ItemHOrigin ItemVOrigin rmoveto
+	    } ifelse
+	    ForegroundColor setcolor
+	    DisplayItemPaint
+
+	    PaintedDefault dup null eq { pop } {
+		ItemList exch get currentdict eq {
+		    ItemX ItemY 2.5 1.5 xyadd
+		    ItemWidth ItemHeight
+		    3D? { 5 5 } { 4 4 } ifelse xysub
+		    rectpath ForegroundColor setcolor stroke
+		} if
+	    } ifelse
+
+	    VisualState /Active ne {
+		ItemX ItemY 1 sub ItemWidth ItemHeight 1 1 xyadd
+		VisualState /Inactive eq {
+		    BackgroundColor setcolor
+		    StippleRect
+		} {
+		    Gray12Stipple 5 1 roll
+		    {rectpath} /StipplePath self send
+		} ifelse
+	    } if
+	end
+    }  /installmethod ClassSettingsMenu send
+
+% Implement /Inactive and /Busy visual state.
+
+    /PaintItem { % item => -
+	begin
+	    ItemX CheckTailX add ItemY CheckTailY add
+	    5 5 rectpath 
+	    3D? {
+		BG setcolor fill
+		ItemX CheckBoxX add ItemY CheckBoxY add
+		CheckBoxSize dup
+		Depressed?
+		Paint3DBox
+		FG setcolor
+		PaintChosen? {
+		    GraphicFont setfont
+		    ItemX CheckX add ItemY CheckY add moveto
+		    (\165) show
+		} if
+	    } {
+		2DBG setcolor fill
+		GraphicFont setfont
+		ItemX CheckX add ItemY CheckY add
+		2DFG setcolor 2 copy moveto (\167) show % CHECKED_BOX_OUTLINE
+		PaintChosen? {
+		    2 copy moveto (\165) show % CHECK_MARK
+		    2DBG setcolor moveto (\166) show % CHECKED_BOX_FILL
+		} {
+		    2DBG setcolor moveto (\164) show % UNCHECKED_BOX_FILL
+		} ifelse
+		2DFG setcolor
+	    } ifelse
+
+	    TextFont setfont
+	    ItemX ItemHOrigin add ItemY ItemVOrigin add moveto
+	    /DisplayItem load DisplayItemPaint
+
+	    VisualState /Active ne {
+		ItemX ItemY 1 sub ItemWidth ItemHeight 1 1 xyadd
+		VisualState /Inactive eq {
+		    BackgroundColor setcolor
+		    StippleRect
+		} {
+		    Gray12Stipple 5 1 roll
+		    {rectpath} /StipplePath self send
+		} ifelse
+	    } if
+	end
+    } /installmethod ClassCheckBoxes send
+
+% Fix FBFindMenu to reset graphics state before making menu, and force
+% validation in this state.
+
+V2? not {
+    /FBFindMenu { % proc dict => menu
+	/framebufferof self send		% proc dict fb
+	2 copy known {
+	    get exch pop			% menu
+	} {					% proc dict fb
+	    gsave
+		dup setcanvas
+		3 -1 roll cvx exec			% dict fb menu
+		dup 4 1 roll put			% menu
+		/?validate 1 index send
+	    grestore
+	} ifelse
+    } /installmethod ClassDrawable send
+} if
+

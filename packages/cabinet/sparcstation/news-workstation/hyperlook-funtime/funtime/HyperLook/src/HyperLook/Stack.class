@@ -1,0 +1,384 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/Stack.class: stacks: the canvas, its shape, colours, iconizing, cut, copy, paste, undo; tells the editor StackReshaped; Info opens StackProps
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/Stack.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /StackFrame FindBaseClass [ ] classbegin
+    (A drawing which describes the shape and
+background of the stack.)
+    /StackShape null doc inst pers def
+    (An executable array which, when executed,
+sets the current path to the shape of the
+stack. It is derived from the stack shape.)
+    /StackPath null doc inst pers def
+    (True if the stack's canvas is in SaveBehind
+mode.)
+    /SaveBehind false doc inst pers def
+    (True if the stack's canvas is in Retained
+mode.)
+    /Retained false doc inst pers def
+    (True if the user is allowed to drag the stack.) /Drag false doc inst pers def
+    (True if the stack can be resized.) /Resizable? true doc inst pers def
+    (The current X position of the stack on the
+screen.)
+    /ScreenX 100 doc inst pers def
+    (The current Y position of the stack on the
+screen.)
+    /ScreenY 100 doc inst pers def
+    (If 'Resizable?' is true, then the minimum
+allowed width for the stack.)
+    /MinWidth 400 doc inst pers def
+    (If 'Resizable?' is true, then the minimum
+allowed height for the stack.)
+    /MinHeight 300 doc inst pers def
+    (True if the stack is iconized.) /Iconized? false doc inst def
+    (The X position of the stack's icon on the
+screen. It is -1 when it is not yet
+initialized.)
+    /IconX -1 doc inst def
+    (The Y position of the stack's icon on the 
+screen. It is -1 when it is not yet
+initialized.)
+    /IconY -1 doc inst def
+    /IconScale 0 inst def
+    /ClassDocumentation (This is the stack class.) def
+    /ClassHelpText {
+        Iconized? {
+            ObjectName (This is the icon of the stack called %. Double click to open the stack.)
+                sprintf
+        } {
+            ObjectName (This is the stack called %.) sprintf Drag not {
+                (
+It can not be moved.)
+                append
+            } { (
+Use the left mouse button to move it.) append } ifelse
+            Resizable? not { (
+It can not be resized.) append } if
+        } ifelse
+    } def
+    /destroy { MyCanvas /destroy super send dup null ne { DestroyCanvas } { pop } ifelse } def
+    (--
+Create and initialize the stack canvas.)
+    /InitStack {
+        /MyCanvas hlframebuffer StackColorMap dup null ne {
+            V2? { dup /Visual get exch } if
+        } { pop } ifelse
+        NewCanvas promote MyCanvas begin
+            /CanvasName (Stack ) ObjectName 100 string cvs append def
+            /OnLeft /StackOnLeft def
+            /OnMiddle /StackOnMiddle def
+            /OnRight /StackOnRight def
+            /OnUpdate /StackOnUpdate def
+            /OnMeta /StackOnMeta def
+            /OnAscii /StackOnAscii def
+            /OnAsciiUp /StackOnAsciiUp def
+            /OnEnter /StackOnEnter def
+            /OnExit /StackOnExit def
+            /OnAgain /Redisplay def
+            /OnProps /StackOnProps def
+            /OnUndo { LastEvent /ClientData 90 put StackOnMeta } def
+            /OnFront /ToFrontBack def
+            /OnCopy { LastEvent /ClientData 67 put StackOnMeta } def
+            /OnOpen /FlipIconifyStack def
+            /OnPaste { LastEvent /ClientData 86 put StackOnMeta } def
+            /OnFind /StackOnFind def
+            /OnCut { LastEvent /ClientData 88 put StackOnMeta } def
+            /OnHelp /StackOnHelp def
+        end
+        ReshapeStackCanvas /CurrentCard CardList 0 get store
+        /CurrentBack CurrentCard /ObjectParent get store
+        InitStackCanvas SelectCursor
+    } doc def
+    (-- colormap
+Returns the colormap to use in
+creating the stack canvas.)
+    /StackColorMap { SystemCM } doc def
+    (-- bool
+Returns true if the stack is in 
+the iconic state.)
+    /IsIconized? { Iconized? } doc def
+    (--
+A hook called after the stack canvas is created.)
+    /InitStackCanvas {
+        MyCanvas /SaveBehind SaveBehind put
+        MyCanvas /Retained Retained Iconized? or put
+    } doc def
+    /StackCanvasPath {
+        /StackPath load null eq {
+            Drawing begin
+                newpath
+                StackShape /Members get 0 get false exch /ConnectPath ObjectSend { closepath } if
+                0 -1 translate
+                boundingpath /StackPath exch store
+                0 1 translate
+            end
+        } if
+        StackPath
+    } def
+    (--
+Reshape the canvas of this stack.)
+    /ReshapeStackCanvas {
+        /&OldStackWidth Width gdef /&OldStackHeight Height gdef hlframebuffer setcanvas
+        Iconized? { IconX IconY } { ScreenX ScreenY } ifelse
+        translate
+        /StackPath load null eq {
+            Drawing begin
+                newpath
+                StackShape /Members get 0 get false exch /ConnectPath ObjectSend { closepath } if
+                0 -1 translate
+                boundingpath /StackPath exch store
+                0 1 translate
+            end
+            true
+        } { false } ifelse
+        Iconized? { IconScale dup scale } if
+        StackPath MyCanvas reshapecanvas
+        SetCanvas initclip
+        clippath
+        PathBBox /Height exch store
+        /Width exch store
+        Iconized? { true } { Retained } ifelse
+        currentcanvas /Retained 3 -1 roll put
+        pop pop {
+            ObjectDict { NIL /OnStackSize 3 -1 roll Send pop } forall
+            [ ScreenX ScreenY Width Height ] /Reshape ClientSend
+        } if
+        StackEditor dup null eq { pop } { NIL exch /StackReshaped exch Send } ifelse
+    } doc def
+    (drawing --
+Change the shape of the stack)
+    /SetShape {
+        CopyCompleteObject /StackShape exch store
+        /StackPath null store
+        ReshapeStackCanvas StackShape /Members get 0 get begin
+            h 0 lt { /h h neg def Matrix dup 5 get h sub 5 exch put } if
+            w 0 lt { /w w neg def Matrix dup 4 get w sub 4 exch put } if
+        end
+    } doc def
+    /StackColor {
+        1 1 1 rgbcolor StackShape null ne { StackShape /GetFillColor ObjectSend { exch pop } if } if
+    } def
+    (--
+Draw the stack shape.)
+    /DrawStackBackground {
+        gsave
+        initmatrix 0 1 translate
+        StackShape DrawDrawing Iconized? {
+            initmatrix newpath
+            0 0 0 rgbcolor 1 /StrokeCanvas MyCanvas send
+        } if
+        grestore
+    } doc def
+    /DrawSelect { IsIconized? not { /DrawSelect super send } if } def
+    (--
+Send the stack to the bottom of the pile.)
+    /ToBack { MyCanvas null ne { MyCanvas canvastobottom } if } doc def
+    (--
+Send the stack to the top of the pile.)
+    /ToFront { MyCanvas null ne { MyCanvas canvastotop } if } doc def
+    (--
+Send the stack to the top or bottom
+of the pile.)
+    /ToFrontBack {
+        MyCanvas null ne { /Obscured? MyCanvas send { ToFront } { ToBack } ifelse } if
+    } doc def
+    (x y --
+Move the stack to a new location.)
+    /Move {
+        cvi exch cvi exch Iconized? { /IconX /IconY } { /ScreenX /ScreenY } ifelse
+        1 index load 4 index ne 1 index load 4 index ne or {
+            2 index promote 2 index promote MyCanvas setcanvas
+            MoveCanvas
+        } { pop pop pop pop } ifelse
+    } doc def
+    (x y width height --
+Change the size and location of the stack.)
+    /Reshape {
+        Iconized? { pop pop pop pop } {
+            /&OldStackWidth Width gdef /&OldStackHeight Height gdef StackShape /Members get 0 get
+                begin
+                Height div h mul /h exch round cvi store
+                Width div w mul /w exch round cvi store
+                StackShape dup /h h put
+                /w w put
+            end
+            /ScreenY exch cvi store
+            /ScreenX exch cvi store
+            /StackPath null store
+            ReshapeStackCanvas
+        } ifelse
+    } doc def
+    (width height --
+Change the size of the stack.)
+    /Size { ScreenX ScreenY 4 2 roll Reshape } doc def
+    (--
+Send the stack to the top of the pile, or move
+the stack. See also: ToFront, OnMoveObj.)
+    /OnMouse { track_state /mouse_drag eq { OnMoveObj } { ToFront } ifelse } doc def
+    (--
+Redisplay the entire stack.)
+    /Redisplay { gsave MyCanvas setcanvas clippath extenddamageall grestore } doc def
+    (--
+Called when the cursor enters the stack.)
+    /StackOnEnter {
+        MyCanvas null ne {
+            MyCanvas /Colormap get dup /Installed get { pop } { installcolormap } ifelse
+        } if
+        Iconized? not { NIL /OnMouseEnter CurrentCard Send } if
+    } doc def
+    (--
+Called when the cursor exits the stack.)
+    /StackOnExit { Iconized? not { NIL /OnMouseExit CurrentCard Send } if } doc def
+    /ShowNow { MyCanvas canvastotop MyCanvas MapCanvas } def
+    /Show { Showing? Iconized? and { DeIconifyStack } { /Show super send } ifelse } def
+    /HideNow { MyCanvas UnMapCanvas } def
+    /StackOnLeft {
+        Iconized? {
+            mouselevel 2 ge { DeIconifyStack } {
+                track_state /mouse_drag eq { OnMoveObj } { ToFront } ifelse
+            } ifelse
+        } { /StackOnLeft super send } ifelse
+    } def
+    /StackOnMiddle {
+        Iconized? { LastEvent mouselevel 2 ge { DeIconifyStack } { ToFront } ifelse } {
+            /StackOnMiddle super send
+        } ifelse
+    } def
+    /StackOnRight { Iconized? { Self /Show IconMenu send } { /StackOnRight super send } ifelse } def
+    /StackOnMeta {
+        Iconized? { Self LastEvent /ClientData get /MetaKey IconMenu send pop } {
+            /StackOnMeta super send
+        } ifelse
+    } def
+    /StackOnAscii { Iconized? not { /StackOnAscii super send } if } def
+    /StackOnAsciiUp { Iconized? not { /StackOnAsciiUp super send } if } def
+    /FindTargetObject { Iconized? { Self } { /FindTargetObject super send } ifelse } def
+    (--
+Interactively move the stack window, if possible.
+Otherwise, bring it to the front.)
+    /OnMoveObj {
+        Iconized? Drag or {
+            MyCanvas setcanvas
+            10 dict begin
+                LastX LastY neg exch neg exch 2 array astore /Offset exch def
+                matrix currentmatrix currentcanvas dup /Parent get createoverlay setcanvas
+                1 index setmatrix
+                0 -1 translate
+                initclip
+                gsave
+                newpath
+                clippath
+                PathBBox points2rect grestore
+                4 array astore /DragBound exch def
+                LastX LastY {
+                    erasepage gsave
+                    Offset aload pop xyadd translate
+                    StackCanvasPath stroke
+                    grestore
+                } GetAnimated waitprocess aload pop erasepage Offset aload pop xyadd 4 2 roll setcanvas
+                setmatrix
+                Height sub Iconized? { IconScale mul exch IconScale mul exch } {
+                    gsave
+                    newpath
+                    Drawing begin
+                        StackShape /Members get 0 get /Path ObjectSend pathbbox xymin pop 0 xysub
+                            end
+                        grestore
+                } ifelse
+                ScreenHeight add end
+                [ 3 1 roll ] /Move Self Send
+        } { ToFront } ifelse
+    } doc def
+    /MoveStackCanvas { OnMoveObj } def
+    (--
+Interactively resize the stack window
+if 'Resizable?' is true.  The user will
+resize the stack by its nearest corner.)
+    /OnSizeObj {
+        Iconized? not {
+            Resizable? {
+                SetCanvas 10 dict begin
+                    Width 2 div LastX lt { 0 /max ScreenX MinWidth add } {
+                        Width /min ScreenX Width add MinWidth sub
+                    } ifelse
+                    /Cx exch def
+                    /Mx exch load def
+                    Height 2 div LastY lt { 0 /max ScreenY MinHeight add } {
+                        Height /min ScreenY Height add MinHeight sub
+                    } ifelse
+                    /Cy exch def
+                    /My exch load def
+                    MyCanvas /Parent get setcanvas
+                    MyCanvas getcanvaslocation xyadd currentcanvas dup createoverlay setcanvas
+                    3 1 roll 2 copy {
+                        erasepage Cy My exch Cx Mx exch DragX DragY points2rect rectpath stroke
+                    } GetAnimated waitprocess aload pop erasepage Cy My exch Cx Mx exch points2rect 5 -1 roll setcanvas
+                end
+                Reshape
+            } { [ (This stack is not resizable!) ] ShowError } ifelse
+        } if
+    } doc def
+    (--
+Iconify the stack if it's an icon, or
+DeIconify it if not.)
+    /FlipIconifyStack { IsIconized? { DeIconifyStack } { IconifyStack } ifelse } doc def
+    (--
+Iconify the stack.)
+    /IconifyStack {
+        Iconized? not {
+            /Iconized? true def
+            IconScale 0 eq {
+                Height 0 eq { 0.25 } { 64 Height div } ifelse
+                0.25 min 20 mul floor 20 div 0.05 max /IconScale exch def
+            } if
+            IconX -1 eq IconY -1 eq and {
+                Width IconScale mul Height IconScale mul IconPosition /IconY exch store
+                /IconX exch store
+            } if
+            SelectCursor ReshapeStackCanvas ObjectDict {
+                NIL /OnStackIconify 3 -1 roll Send
+                pop
+            } forall
+            Showing? not { ShowNow } if
+        } if
+    } doc def
+    (--
+DeIconify the stack.)
+    /DeIconifyStack {
+        Iconized? {
+            /Iconized? false store
+            SelectCursor ReshapeStackCanvas MyCanvas canvastotop ObjectDict {
+                NIL /OnStackDeIconify 3 -1 roll Send
+                pop
+            } forall
+        } { Show } ifelse
+    } doc def
+    /SelectCursor { Iconized? { /ptr MyCanvas SetCursor } { /SelectCursor super send } ifelse } def
+    /GenDrawBackground {
+        StackShape CopyDrawing dup /Members 2 copy get [ exch { CopyDrawing } forall
+        ] put
+        dup /Matrix 2 copy get matrix copy put
+        dup /Matrix get 5 2 copy get 1 add put
+    } def
+    (-- stack|null
+The property stack of the stack.)
+    /PropStack { /StackProps FindStack } doc def
+classend

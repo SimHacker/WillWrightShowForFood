@@ -1,0 +1,114 @@
+% demos/HyperLook-Clocks/RoundClock.stack: a round clock
+%
+% Funtime source. Shipped plain in distribution/openlook-cdrom/HyperLook-Clocks.tar.Z, RoundClock.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: hopkins
+1.5 HLBEGIN
+    /Stack (RoundClock) () BO
+        [ 1 0 0 1 0 0 ] 115 114 null null DG
+        /HelpText null def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /SelectColor 1 0 0 rgbcolor def
+            /ResizeColor 0 0 0 rgbcolor def
+            /CenterColor 0 0 0 rgbcolor def
+            /DragColor 1 0 0 rgbcolor def
+            /EditInvisible? true def
+            /EditorGrid 1 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (ResizeCircle) (/OnMouse {	% --
+	gsave
+		SetCanvas
+		Width Height scale
+		LastX .5 sub dup mul
+		LastY .5 sub dup mul
+		add sqrt
+	grestore
+	.4 ge {
+		NIL /OnSizeObj MyStack Send
+	} {
+		NIL /OnMouse ParentSend
+	} ifelse
+} def) BO
+                [ 1 0 0 1 0 0 ] 114 112 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+                /HelpText (This is the resize button.) def
+                /GlueN true def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Transparent def
+                /DrawingData null def
+            DO /Clock (Roman) (/OnMouse {
+  NIL /OnMouse
+  MyStack /ResizeCircle FindObject
+  dup null eq { pop MyStack } if
+  Send
+} def) BO
+                [ 1 0 0 1 8 9 ] 98 96 2 #g null DG
+                /LucidaSans-Bold 14 0.55 0.55 0.55 rgbcolor 0.55 0.55 0.55 rgbcolor true false null
+                    () DC
+                /GlueN true def
+                /GlueE true def
+                /GlueS true def
+                /GlueW true def
+                /FaceDrawing BD MX 0 0 200 200 false Bl false Wh 9 DR [ MX 0 0 200 200 false Bl
+                    false Wh 5 DR [ MX 0 200 200 -200 false Bl true 1 1 0.75 5 OV MX 84 164 35.9993
+                    33.6 true Bl false Wh 5 /Times-Bold /Left [ (XII) ] TE MX 140 152 9.33582 33.6
+                    true Bl false Wh 5 /Times-Bold /Left [ (I) ] TE MX 160 120 18.6716 33.6 true Bl
+                    false Wh 5 /Times-Bold /Left [ (II) ] TE MX 164 84 28.0074 33.6 true Bl false Wh
+                    5 /Times-Bold /Left [ (III) ] TE MX 156 48 26.6635 33.6 true Bl false Wh 5
+                    /Times-Bold /Left [ (IV) ] TE MX 136 16 17.3276 33.6 true Bl false Wh 5
+                    /Times-Bold /Left [ (V) ] TE MX 88 0 26.6635 33.6 true Bl false Wh 5 /Times-Bold
+                    /Left [ (VI) ] TE MX 40 16 35.9993 33.6 true Bl false Wh 5 /Times-Bold /Left [
+                    (VII) ] TE MX 16 48 45.3351 33.6 true Bl false Wh 5 /Times-Bold /Left [ (VIII) ]
+                    TE MX 8 84 26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (IX) ] TE MX 20
+                    120 17.3276 33.6 true Bl false Wh 5 /Times-Bold /Left [ (X) ] TE MX 44 152
+                    26.6635 33.6 true Bl false Wh 5 /Times-Bold /Left [ (XI) ] TE ] ME ] 236 304 ME
+                    ED def
+                /HourHandDrawing BD MX 0 0 192 156 false Bl false Wh 9 DR [ MX 0 0 192 156 false Bl
+                    false Wh 1 DR [ 3.43 0 0 3.46 18 22 40.2332 32 true Bl false Wh 9 [ 32 32
+                    40.2332 15.6069 32 0 0 8 0 24 32 32 40.2332 15.6069 ] PO 3.43 0 0 3.46 18 22
+                    40.2332 32 true Wh false Wh 1 [ 32 32 40.2332 15.6069 32 0 0 8 0 24 32 32
+                    40.2332 15.6069 ] PO MX 0 0 192 156 false Bl false Wh 1 DR [ MX 0 156 192 -156
+                    false Bl false Wh 1 RE ] ME ] ME ] 376 420 ME ED def
+                /MinuteHandDrawing BD MX 0 0 320 164 false Bl false Wh 9 DR [ MX 0 0 320 164 false
+                    Bl false Wh 9 DR [ MX 0 100 244 -36 false Bl true Bl 9 RE MX 212 0 108 164 false
+                    Bl true Bl 9 [ 20 84 0 0 108 84 0 164 ] PO ] ME ] 344 516 ME ED def
+            DO ] def
+        DO ] def
+        /Creator (hopkins) def
+        /Cdate (Tue 14 Jul 1992 20:16) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 113 112 false Bl false Wh 1 DR [ MX 0 0 113 112 true Bl true Bl 1 OV ]
+            144 352 ME ED def
+        /StackPath {
+            114 57 moveto
+            114 57 lineto
+            113 87.928 87.7041 113 56.5 113 curveto
+            25.2959 113 0 87.928 0 57 curveto
+            0 26.072 25.2959 1 56.5 1 curveto
+            87.7041 1 113 26.072 113 57 curveto
+            closepath
+        } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? true def
+        /ScreenX 1033 def
+        /ScreenY 783 def
+        /MinWidth 48 def
+        /MinHeight 48 def
+    DO HLEND

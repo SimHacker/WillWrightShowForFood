@@ -1,0 +1,75 @@
+
+
+
+/breakstr {
+  % string float -- int
+	1 index 1 index = =
+  1 index length dup 1 le {
+    3 -1 roll pop exch 0 le {
+      pop 0
+    } if
+  } {
+    2 div cvi 2 index 1 index 4 index length 3 index sub getinterval
+    dup stringwidth pop 3 index 1 index lt {
+      pop exch pop 3 -1 roll pop exch breakstr
+    } {
+      exch pop 1 index 5 -1 roll 0 5 -1 roll getinterval 4 -2 roll
+      sub breakstr add
+    } ifelse
+  } ifelse
+} def
+/breakstr {
+	1 index =
+  % string float -- int
+  1 index length dup 1 le {
+    3 -1 roll pop exch 0 le {
+      pop 0
+    } if
+  } {
+    2 div cvi 2 index 1 index 4 index length 3 index sub getinterval
+    dup stringwidth pop 3 index 1 index lt {
+      pop exch pop 3 -1 roll pop exch breakstr
+    } {
+      exch length 5 -1 roll 0 5 -1 roll getinterval 4 -2 roll sub
+      breakstr add
+    } ifelse
+  } ifelse
+} def
+/TXTBRK dictbegin
+(\n) 0 get (\n) def
+(\t) 0 get (\t) def
+dictend def
+/txtbrk {	% 	str -- word
+	dup length 0 ne {
+		//TXTBRK 1 index 0 get 2 copy known {get} {
+			pop pop
+			(\t) search {exch pop exch pop} if
+			(\n) search {exch pop exch pop} if
+		} ifelse
+	} if
+} def
+
+/TXTBRK dictbegin
+(\n) 0 get (\n) def
+(\t) 0 get (\t) def
+( ) 0 get ( ) def
+dictend def
+/txtbrksp {	% 	str -- word
+	dup length 0 ne {
+		//TXTBRK 1 index 0 get 2 copy known {get} {
+			pop pop
+			( ) search {exch pop exch pop} if
+			(\t) search {exch pop exch pop} if
+			(\n) search {exch pop exch pop} if
+		} ifelse
+	} if
+} def
+currentdict /TXTBRK undef
+
+
+/Times-Roman findfont 18 scalefont setfont
+(Arthur van Hoff is een enorme dikke lul) 
+dup dup stringwidth pop =
+200 breakstr dup =
+1 index length 1 index sub exch getinterval dup =
+stringwidth pop =

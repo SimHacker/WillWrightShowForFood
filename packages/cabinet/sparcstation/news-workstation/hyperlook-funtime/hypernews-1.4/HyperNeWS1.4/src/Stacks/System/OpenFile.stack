@@ -1,0 +1,211 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (OpenFile) BO
+DS (Mon 19 Feb 1990 12:33) (Thu 20 Sep 1990 12:17) 33 426 false true false
+false false 400 300 (newsdev) /EditText (files) BO
+205 25 355 255 /Courier 14 BL 0.896 0.896 0.896 1 true true [ () ] () /Left true
+0 0 0 0 0 15 [ [ 0 0 0 ] ] true true false true false 0.596 0.596 0.596 0.75 BL
+WH 0 -14 0 10 32 SD
+DD
+DO
+/Action {
+    dup dup length 1 sub 1 GetInterval (/) eq {
+        0 1 index length 1 sub GetInterval
+        [exch] /Cd ParentSend
+    } {[exch] /DoOpen ParentSend} ifelse
+} def
+
+/OnAscii {  % char
+    dup 13 eq {
+        Value EditMap EditCurLn get 2 get get Action
+    } {
+        0 Value {
+            dup length 0 eq {pop exit} if
+            0 get 2 index ge {exit} if
+            1 add
+        } forall SelectLine
+    } ifelse
+} def
+$
+5 10 BD
+MX 0 0 588 348 false BL false WH 1 DR [
+MX 0 0 588 348 true BL true 1 0.68 0.45 0.75 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 264 true BL true WH 1 0 LI
+MX 60 348 528 0 true BL true WH 1 0 LI
+MX 588 348 0 -348 true BL true WH 1 0 LI
+MX 588 0 -528 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 150 292 408 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+MX 84.1608 298 104.5725 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(Open File) ] TE
+MX 86 300 104.5725 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ (Open\
+ File) ] TE
+] ME
+ED
+[ /Card (#5) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ 1 #g /EditText (directory) BO
+205 305 355 20 /Courier 12 BL 1 0.68 0.45 0.75 true false [ (/users/newsdev) ] 
+() /Left false 0 0 0 0 0 1 [ [ 0 14 0 ] ] true false false false false 0.6 0.6
+0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnMouse {
+    NIL /OnMouse /recent Send
+} def
+
+/SetValue {     % dirname --
+    /&Dir 1 index gdef /SetValue SuperDo
+} def
+$
+/EditText (message) BO
+75 235 115 45 /Courier 14 BL 1 0.68 0.45 0.75 true false [ () ] () /Center false
+0 0 0 0 0 2 [ [ 0 0 0 ] ] true false false false false 0.6 0.6 0.6 0.75 BL WH 0
+0 0 10 32 SD
+DD
+DO
+$
+/PullDown (recent) BO
+210 305 0 25 /Times-Roman 18 BL WH true false [ (/) (/users) (-) 
+(/usr/newsdev/HyperNeWS1.4/rel) ] (recent) 3 0.6 0.6 0.6 0 false 32 SD
+DD
+DO
+/TheDir     HOME def    % Current dir
+/LastDir    () def      % Where were we last?
+
+/AddDir { % dir -- 
+    /TheDir exch store
+    LastDir () ne LastDir &Dirs Member not and {
+        /&Dirs &Dirs [LastDir] append gdef
+    } if
+    TheDir MakeList [(-)] append
+    &Dirs append SetValue
+    /LastDir TheDir store
+} def
+
+/MakeList { % path -- arrayofsubpaths
+    dup length 1 gt {
+        [ () 3 -1 roll (/) search pop pop
+        {
+            search not {exit} if
+                3 index (/) append exch append
+                3 1 roll
+        } loop
+        pop] dup 0 (/) put
+    } {pop [()]} ifelse
+} def   
+
+/Action {  
+    [exch] /Cd ParentSend
+} def
+
+/OnOpen {
+    HyperNeWS /&Dirs known not {
+        /&Dirs [(HNHOME) getenv] gdef
+    } if
+    TheDir MakeList [(-)] append &Dirs append
+    SetValue
+} def
+$
+/Button (#40) BO
+1 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Cancel) 0 14 /Push null
+32 SD
+DD
+DO
+/Action { 
+    MyStack HideStack 
+} def
+$
+/Button (#39) BO
+1 61 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (up) 0 14 /Push null 32 
+SD
+DD
+DO
+/Action {
+    [(..)] /Cd ParentSend
+} def
+
+$
+] 32 SD
+DD
+DO
+$
+] [ ] { 0 24 moveto 0 49 lineto 0 49 lineto 60 49 lineto 60 49 lineto 60 60 
+lineto 60 60 lineto 0 60 lineto 0 60 lineto 0 85 lineto 0 85 lineto 60 85 
+lineto 60 85 lineto 60 349 lineto 60 349 lineto 589 349 lineto 589 349 lineto
+589 0 lineto 589 0 lineto 60 0 lineto 60 0 lineto 60 24 lineto 60 24 lineto 0
+24 lineto closepath }
+32 SD
+DD
+DO
+/Init {     % pat sendback --
+    /&File Sender gdef
+    /&FileBack exch gdef
+    /&FileExt exch gdef
+    HyperNeWS /&Dir known {&Dir} {HOME} ifelse
+    OnOpen
+    currenttime {
+        ClientStatus {pop exit} if
+        currenttime 1 index sub .5 ge {pop exit} if
+        pause
+    } loop
+    ClientStatus not {[(Failed to start client)] ShowError} if
+    [&FileExt] /SetPattern ClientSend
+    Cd MyStack ShowTempStack
+} def
+
+/DoOpen {   % file
+    /directory LookupObject /Value get 0 get (/) append exch append
+    Self HideStack
+    [exch] &FileBack &File Send
+} def
+
+/Cd {   % pathname --
+    dup 0 1 GetInterval (/) ne {
+        /directory LookupObject /Value get 0 get 
+        (/) append exch append
+    } if
+    dup (/..) ne {
+        /hourg MyCanvas SetCursor
+        [exch] /ListDir ClientSend
+        [(reading.. )] /SetValue /message Send
+        [()] /SetValue /files Send
+    } {pop} ifelse
+} def
+
+/SetDirList {   % dirname listoffile --
+    /hand2 MyCanvas SetCursor
+    [()] /SetValue /message Send
+    [exch Sort] /SetValue /files Send
+    [1 index] /SetValue /directory Send
+    [exch] /AddDir /recent Send
+} def
+
+/DirError {
+    [exch] /SetValue /message Send
+} def
+
+/OnOpen {
+    ClientStatus not {
+        (dirlist )
+        ObjectName 100 string Cvs append
+        forkunix
+        [()] /SetValue /files Send
+    } if
+} def
+
+$
+HNEnd

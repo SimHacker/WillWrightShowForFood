@@ -1,0 +1,233 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/class.ps: the class system on NeWS classes: FindBaseClass, New, Destroy, and Send, which delivers a message to an object by name with Sender, Target and the arguments
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/class.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop (The dictionary that contains all
+the HyperLook classes.) /ClassDict growabledict doc def
+(BaseClassName -- BaseClass|null
+Given the name of a class, try to load it, and 
+return the class, or null if it was not found.)
+/FindBaseClass {
+    //ClassDict 1 index known { //ClassDict exch get harden } {
+        dup (loading class %) sprintf ShowStatus
+        dup (%.class) sprintf ResourceDirs (r) filepathopen {
+            {
+                exch (loading class from %) sprintf currentprocess /ProcessName 3 -1 roll put
+                count 2 roll count 2 sub { pop } repeat
+                { cvx exec } stopped { clear null } if
+                count 2 ne {
+                    (Stuff left on stack after ) currentprocess /ProcessName get append beep pstack
+                        ShowStatus
+                } if
+            } fork exch pop waitprocess dup null ne {
+                2 index (class % loaded) sprintf ShowStatus
+                //ClassDict 4 -1 roll 2 index put
+                dup /ClassFileName 4 -1 roll put
+            } { 2 index (loading class % failed) sprintf ShowStatus pop pop pop null } ifelse
+        } { pop (class % not found) sprintf ShowStatus null } ifelse
+    } ifelse
+} doc def
+(ClassName -- instance
+Create a new instance of a class.)
+/New { FindBaseClass dup null ne { /new exch send } if } doc def
+(obj --
+Destroy an instance of a class.)
+/Destroy { /destroyobj exch send } doc def
+/deliverself {
+    currentprocess /ErrorDetailLevel 2 put
+    Log? { Self LogContext } if
+    { cvx exec } stopped {
+        gsave
+        initgraphics { currentprocess /$error get ErrorHandler } stopped pop grestore
+    } if
+} def
+/deliverparent {
+    ObjectParent dup IsObject? { /deliver exch send } {
+        Log? { dup LogContext } if
+        dup type /filetype eq { dup status { clientmessage } { pop } ifelse } { pop } ifelse
+    } ifelse
+} def
+/deliver { dup where { pop deliverself } { deliverparent } ifelse } def
+/CTX [ null nullarray /unknown null null nullarray ] def
+/currentctx { currentprocess /ctx //CTX ?get } def
+(-- obj
+The object who sent the current message.)
+/Sender { currentctx dup length 2 sub get } doc def
+(-- obj
+The object to which the current message was
+originally send.)
+/Target { currentctx dup length 3 sub get } doc def
+(-- name
+The current message.)
+/SendMeth { currentctx dup length 4 sub get } doc def
+(-- array
+The arguments to the current message.)
+/SendArgs { currentctx dup length 5 sub get } doc def
+/SENDDICT dictbegin
+    /dicttype {
+        Self currentctx currentprocess /OperandStack get currentprocess /ctx 3 -1 roll put
+        clear SendArgs aload pop SendMeth /deliver Target send
+        clear currentctx aload pop currentprocess /ctx 3 -1 roll put
+        pop pop pop pop
+    } def
+    /canvastype //dicttype def
+    /eventtype //dicttype def
+    /processtype //dicttype def
+    /nametype { LookupObject Send } def
+    /nulltype { pop pop pop } def
+    /arraytype { { 3 copy Send pop } forall pop pop } def
+    /packedarraytype //arraytype def
+    /filetype {
+        Self currentctx currentprocess /OperandStack get currentprocess /ctx 3 -1 roll put
+        clear Log? { Target LogContext } if
+        Target dup status { clientmessage } { pop } ifelse
+        clear currentctx aload pop currentprocess /ctx 3 -1 roll put
+        pop pop pop pop
+    } def
+dictend
+def
+([args] /Message object|name|file|array|null --
+Send a message to an object. The arguments are
+packaged in the array, which can be NIL for no
+arguments. The message is a name. The target can
+be any of several types: an actual reference to
+an object, the name of an object in the current
+stack, or the name of a stack, a file connected
+to a client, an array of any of the above \(the
+message is sent to each with the same
+arguments\), or null \(the message is ignored\).)
+/Send {
+    count 3 ge /stackunderflow assert 2 index type /arraytype eq /typecheck assert 1 index type
+        /nametype eq /typecheck assert //SENDDICT 1 index type get exec
+} doc def
+([args] /Message --
+Send a message to the parent of the 
+current object. See also: Send.)
+/ParentSend { ObjectParent Send } doc def
+([args] /Message --
+Send a message to the client connected
+to the current stack.)
+/ClientSend { MyClient Send } doc def
+(stack|null -- [canvas eventmgr]|null
+A showing stack's canvas and the event
+manager its events run in.)
+/StackManager {
+    dup null ne { /MyCanvas get } if
+    dup null ne { dup /EventMgr get dup null eq { pop pop null } { 2 array astore } ifelse } if
+} doc def
+(stack -- [canvas eventmgr]|null
+Where to run a message to a stack as its
+own events would run: its event manager,
+else a showing stack's of the same client
+\(an event manager keeps the userdict of
+the process that made it, and the toolkit
+needs the client's\), else the system
+stack's.)
+/PostManager {
+    dup StackManager dup null ne { exch pop } {
+        pop /ObjectParent get null StackDict {
+            exch pop 1 index null eq {
+                dup /ObjectParent get 3 index eq { StackManager exch pop } { pop } ifelse
+            } { pop } ifelse
+        } forall
+        exch pop dup null eq { pop /system FindStack StackManager } if
+    } ifelse
+} doc def
+([args] /Message object|name|array --
+Send a message as an event would arrive:
+run by the event manager of the target's
+stack, after the events queued before it.
+Returns at once. Send runs the method in
+the caller's process, which from a psh
+lacks the toolkit: showing a hidden stack
+fails there, with ClassEventMgr undefined.
+From a psh, a script or another client,
+use this. A stack that is not showing has
+no event manager; PostManager says where
+its messages run. A file or null gets
+Send.)
+/PostSend {
+    count 3 ge /stackunderflow assert 2 index type /arraytype eq /typecheck assert 1 index type
+        /nametype eq /typecheck assert
+    dup type /nametype eq { LookupObject } if
+    dup type /arraytype eq { { 3 copy PostSend pop } forall pop pop } {
+        dup IsObject? {
+            dup dup /ObjectType get /Stack ne { /MyStack get } if PostManager
+            dup null eq { pop Send } {
+                aload pop 5 1 roll 4 1 roll
+                [ /gsave cvx 6 -1 roll /setcanvas cvx 7 -3 roll /Send shareddict /HyperLook get
+                    /send cvx /grestore cvx ] cvx
+                /callmanager 3 -1 roll send
+            } ifelse
+        } { Send } ifelse
+    } ifelse
+} doc def
+currentdict /CTX undef
+currentdict /SENDDICT undef
+(errordict --
+This is the error handler. It is called when 
+something or everything goes wrong. It will
+not report errors when the process is in a
+stopped environment or when it was an error
+caused by an error.)
+/ErrorHandler {
+    dup null ne {
+        dup /newerror get InError? not and {
+            /InError? true store
+            100 { pause } repeat
+            dup /newerror false put
+            dictbegin
+                /$Trace 1 index /message (none
+) ?get def
+                /$Sender Sender def
+                /$Target Target def
+                /$Receiver Self def
+                /$SendMeth SendMeth def
+                /$SendArgs SendArgs def
+                Log? {
+                    (HYPERLOOK ERROR*************) LogString
+                    $Sender Object2Str (Sender: %) sprintf LogString
+                    $Target Object2Str (Target: %) sprintf LogString
+                    $Receiver Object2Str (Receiver: %) sprintf LogString
+                    $SendMeth $SendArgs Message2Str (Message: %) sprintf LogString
+                    $Trace LogString
+                } if
+            dictend
+            [ exch ] Self null eq { /Init /PostScriptError Send } { /Error Self Send } ifelse
+            /InError? false store
+        } { pop } ifelse
+    } { pop } ifelse
+} doc def
+(string --
+Log a string to the log file.)
+/LogString {
+    Log? { LogFile exch writestring LogFile (
+) writestring LogFile flushfile } { pop } ifelse
+} doc def
+(receiver --
+Log a message trace to the log file.)
+/LogContext {
+    dup Target eq { (from % to % --> ) [ Sender Object2Str 4 -1 roll Object2Str ] } {
+        (from % via % to % --> ) [ Sender Object2Str Target Object2Str 5 -1 roll Object2Str ]
+    } ifelse
+    sprintf SendMeth SendArgs Message2Str append LogString
+} doc def
+Log? { (Starting HyperLook) LogString } if

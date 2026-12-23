@@ -1,0 +1,291 @@
+
+% "@(#)load.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	load.ps			(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Load a HyperNeWS stack from a file.
+%
+
+%######################################################################
+% This dictionary define a loading routine for each special token
+% found in the input file. (see also the file save.ps)
+
+/HNLdDict 100 dict begin
+
+%######################################################################
+%	Simple tokens and variables
+
+% The version we are loading
+/LoadVersion 0 def
+
+/#Stack null def
+/#g {OL exch get} cdef
+/BD {LoadDrawDict begin} cdef
+/ED {end} cdef
+/WH {1 1 1 1} cdef
+/BL {0 0 0 0} cdef
+
+%######################################################################
+%	Define the stack
+
+/DS {
+	/#Stack currentdict store
+	/ObjectDict 1003 dict def
+} cdef
+
+%######################################################################
+%	Create a dictionary
+
+/SD {	% maxlength --
+	dict begin
+	OL OC currentdict put
+	/OC OC 1 add store
+} cdef
+
+/DD {	% -- dict
+	currentdict end
+} cdef
+
+%######################################################################
+%	Begin object
+
+/BO {	% type name --
+	cvn ClassDict 2 index get dup /Instance get maxlength dict begin
+	/ObjectClass exch /Methods get def
+	/ObjectName exch def
+	/ObjectType exch def
+	/Self currentdict def
+
+	OL OC currentdict put
+	/OC OC 1 add store
+	mark
+} cdef
+
+%######################################################################
+%	Load LocalDict
+
+/LD { % --
+	LocalDictDefaultSize dict
+} def
+
+%######################################################################
+%	Define object
+
+/DO {	% args... -- object
+	%ObjectType cvx exec
+	ObjectType cvx HNLoadExec
+	currentfile ReadScript 
+	/Script 1 index def 
+	ExecScript LoadLocals pop
+	dup type /marktype ne {
+		(HyperNeWS load error: ) ObjectType 10 string Cvs append
+		console exch writestring
+		console (\n) writestring
+		console flushfile
+		currentprocess killprocessgroup
+		stop
+	} if
+	cleartomark
+	currentdict end
+} cdef
+
+% Load vars from LocalDict/LocalInstances
+/LoadLocals { % --
+	currentdict /LocalInstances known {
+		LocalInstances {
+			LocalDict 2 index known {
+				pop dup LocalDict exch get def
+			} {
+				def
+			} ifelse
+		} forall
+	} if
+} def
+
+%######################################################################
+%	Colors and Matrices
+
+/ColorType {	% r g b g -- color
+	4 array astore
+} cdef
+
+/MatrixType {	% x y -- matrix
+	1 0 0 1 6 -2 roll 6 array astore
+} cdef
+
+%######################################################################
+%	HyperNeWS objects
+
+/CardObject {	% args... --
+	#Stack /ObjectDict get ObjectName currentdict put
+	/MyStack #Stack def
+
+	%dup null ne {/Action exch def} {pop} ifelse
+	/Label exch def
+	/Value exch def
+	/Focus? exch def
+	/Visible? exch def
+	ColorType /FillColor exch def
+	ColorType /Color exch def
+	/FontSize exch def
+	/FontName exch def
+	/Height exch def
+	/Width exch def
+	MatrixType /Matrix exch def
+} cdef
+
+/Button {	% args... --
+	/DrawingData exch def
+	/ButtonType exch def
+	/ButtonWidth exch def
+	/Round exch def
+	CardObject
+} cdef
+
+/EditText {	% args... --
+	/Adjust /Center def
+	/ScrollPage exch def
+	/ScrollValue exch def
+	/ScrollEnd exch def
+	/ScrollStart exch def
+	ColorType /ScrollFill exch def
+	ColorType /ScrollStroke exch def
+	ColorType /ScrollColor exch def
+	/EditTrans? exch def
+	/EditBox? exch def
+	/Editable? exch def
+	/EditOneLine? exch def
+	/Cursor? exch def
+	/EditMap exch def
+	/EditLines exch def
+	/EditTopLn exch def
+	/EditEndPos exch def
+	/EditEndLn exch def
+	/EditCurPos exch def
+	/EditCurLn exch def
+	/Scroll? exch def
+	/Adjust exch def
+	CardObject
+} cdef
+
+/PullDown {	% args... --
+	/SetLabel? exch def
+	ColorType /ShadowColor exch def
+	/ShadowSize exch def
+	CardObject
+} cdef
+
+/Slider {	% args... --
+	/SliderType exch def
+	ColorType /InActiveColor exch def
+	ColorType /ValueColor exch def
+	/MaxValue exch def
+	/MinValue exch def
+	/Editable? exch def
+	/Vertical? exch def
+	/ShowValue? exch def
+	/Box? exch def
+	CardObject
+} cdef
+
+/ColorSelect {	% args... --
+	CardObject
+} cdef
+
+/Canvas {	% args... --
+	/MyCanvas null def
+	/Cursor exch def
+	/SaveBehind exch def
+	/Retained exch def
+	CardObject
+} cdef
+
+/Card {		% args... --
+	#Stack /ObjectDict get ObjectName currentdict put
+	/MyStack #Stack def
+	dup {/ObjectParent currentdict put} forall
+	/Objects exch def
+	/ObjectParent exch def
+	/Showing? false def
+} cdef
+
+/BackGround {	% args... --
+	#Stack /ObjectDict get ObjectName currentdict put
+	/MyStack #Stack def
+	/ObjectParent #Stack def
+	dup {/ObjectParent currentdict put} forall
+	/Objects exch def
+	/Showing? false def
+} cdef
+
+/Stack {	% args... --
+	/UpdateLock 0 def
+	/ObjectParent null def
+	/StackPath exch def
+	dup {/ObjectParent currentdict put} forall
+	/Objects exch def
+	/CardList exch def
+	/StackShape exch def
+	/ObjectNr exch def
+	/EditGrid exch def
+	/CurrentAscii exch def
+	/Creator exch def
+	% Add 3 values for pre-1.4 resizable stacks
+	LoadVersion 1.3 le {true 400 300} if
+	/MinHeight exch def
+	/MinWidth exch def
+	/Resizable? exch def
+	/Drag exch def
+	/Retained exch def
+	/SaveBehind exch def
+	/Editable? exch def
+	/ScreenY exch def
+	/ScreenX exch def
+	/Mdate exch def
+	/Cdate exch def
+	/Width	0 def
+	/Height 0 def
+	/Matrix [1 0 0 1 0 0] def
+
+	/MyStack Self def
+	/MyCanvas null def
+	/Showing? false def
+	/Untitled? false def
+	/CurrentBack null def
+	/CurrentCard null def
+	/CurrentObj null def
+	/EditMode? false def
+	/LoadFileName null def
+} cdef
+
+%######################################################################
+% 	The end of the file
+
+/HNEnd {	% object -- object
+	end 
+} cdef
+
+% Make sure the ClientData instance variable is read first
+/HNLoadExec { % ...args clientdict proc -- ...
+	LoadVersion 1.2 gt {
+		exch /LocalDict exch def
+	} if
+	exec
+} def
+
+% end of HNLdDict
+currentdict end def
+
+%######################################################################
+% 	The start of the file
+
+/HNBegin {	% versionnr --
+	HNLdDict begin
+	/LoadVersion exch store
+	/OL 2000 array def
+	/OC 0 def
+} cdef
+

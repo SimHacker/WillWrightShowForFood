@@ -1,0 +1,62 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityMapPallet.script: the map's pallet of overlays
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityMapPallet.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityPallet.script) IncludeScript /ZoneType 0 def
+/PopNRate 0 def
+/PoliceRadius 0 def
+/InitGame { 0 DoZoneType 0 DoPopNRate 0 DoPoliceRadius 0 JustSetMapState 0 Action } def
+/Action { UpdateMapTitle [ exch ] /SetMapState MyStack Send } def
+/JustSetMapState { cvi SetValue UpdateMapTitle } def
+/UpdateMapTitle {
+    Value {
+        0 {
+            {
+                (City Map: Comprehensive) (City Map: Residential) (City Map: Commercial)
+                    (City Map: Industrial)
+            } ZoneType get
+        } 1 { (City Map: Power Grid) } 2 { (City Map: Transportation) } 3 {
+            { (City Map: Population Density) (City Map: Rate of Growth) } PopNRate get
+        } 4 { (City Map: Traffic Density) } 5 { (City Map: Pollution Density) } 6 {
+            (City Map: Crime Rate)
+        } 7 { (City Map: Land Value) } 8 {
+            { (City Map: Fire Radius) (City Map: Police Radius) } PoliceRadius get
+        } /Default { (City Map) }
+    } case [ exch ] /SetValue /MapTitle Send
+    Value 2 le { [ 2 ] } { Value 3 eq PopNRate 1 eq and { [ 1 ] } { [ 0 ] } ifelse } ifelse
+    /SetValue /MapLegend Send
+} def
+/Rects [ [ 0 177 21 19 ] [ 0 155 21 19 ] [ 0 133 21 19 ] [ 0 111 21 19 ] [ 0 89 21 19 ] [ 0 66 21 20
+    ] [ 0 45 21 19 ] [ 0 22 21 20 ] [ 0 1 21 19 ] ] def
+/Menus [ [ (All Zones) MenuActive MenuMarked or { 0 DoZoneType } (Residential Zones) MenuActive {
+    1 DoZoneType
+} (Commercial Zones) MenuActive { 2 DoZoneType } (Industrial Zones) MenuActive {
+    3 DoZoneType
+} ] /new HLMenu send
+null null [ (Population Density) MenuActive MenuMarked or { 0 DoPopNRate } (Rate of Growth) MenuActive {
+    1 DoPopNRate
+} ] /new HLMenu send
+null null null null [ (Fire Radius) MenuActive MenuMarked or { 0 DoPoliceRadius } (Police Radius) MenuActive {
+    1 DoPoliceRadius
+} ] /new HLMenu send
+] def
+/DoZoneType {
+    dup 1 add { unmarkall markitem } Menus 0 get send
+    /ZoneType 1 index def
+    [ exch ] /SetZoneType MyStack Send
+    UpdateMapTitle
+} def
+/DoPopNRate {
+    dup 1 add { unmarkall markitem } Menus 3 get send
+    /PopNRate 1 index def
+    [ exch ] /SetPopNRate MyStack Send
+    UpdateMapTitle
+} def
+/DoPoliceRadius {
+    dup 1 add { unmarkall markitem } Menus 8 get send
+    /PoliceRadius 1 index def
+    [ exch ] /SetPoliceRadius MyStack Send
+    UpdateMapTitle
+} def

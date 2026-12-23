@@ -1,0 +1,257 @@
+#include <hyperlook.h>
+#include "util.h"
+
+extern "PostScript" {/HScrollBar dictbegin};
+
+#define _hscrollbar_
+#include "hscroll.h"
+
+#define SIZE	19
+
+#define ACTIVE	((HScrollW > (SIZE*3)) && (HScrollMax > 0))
+
+/* these can be redefined to change behaviour */
+float HScrollX = 0;
+float HScrollY = 0;
+float HScrollW = 100;
+float HScrollValue = 0;
+float HScrollMax = 100;
+float HScrollPageSize = 25;
+float HScrollLineSize = 1;
+
+/* These aplly to both Vertical and Horizontal scrollbars */
+colortype ScrollColor = rgbcolor(0.5,0.5,0.5);
+colortype ScrollStroke = rgbcolor(0,0,0);
+colortype ScrollFill = rgbcolor(0.95,0.95,0.95);
+int ScrollPreview = 2;
+
+/********************************************************************
+ * Scroll bar
+ */
+
+int HScrollPos = -2;
+
+void HScrollLeftArrowPath()
+{
+	moveto(4,SIZE/2);
+	rlineto(6,6);
+	rlineto(0,-3);
+	rlineto(3,0);
+	rlineto(0,-6);
+	rlineto(-3,0);
+	rlineto(0,-3);
+	rlineto(-6,6);
+}
+
+void HScrollRightArrowPath()
+{
+	moveto(HScrollW-5,SIZE/2);
+	rlineto(-6,6);
+	rlineto(0,-3);
+	rlineto(-3,0);
+	rlineto(0,-6);
+	rlineto(3,0);
+	rlineto(0,-3);
+	rlineto(6,6);
+}
+
+int HScrollVal2Pos(float val)
+{
+	return ACTIVE ? 
+		(SIZE + 1 + ((max(0,min(HScrollMax,val)) * 
+			(HScrollW - ((SIZE*3)-2))) /
+		 	  HScrollMax)) : -1;
+}
+
+int HScrollPos2Val(float pos)
+{
+	return HScrollMax - max(0,min(HScrollMax,
+		round((((HScrollW - (SIZE-1)) - (pos + (SIZE-2))) * 
+		      HScrollMax) / (HScrollW - ((SIZE *3)-2)))));
+}
+
+void HScrollDraw()
+{
+	gsave();
+	translate(HScrollX,HScrollY);
+	newpath();
+
+	if (HScrollW > (SIZE * 2)) {
+		if (ACTIVE) {
+			rectpath(1,1,SIZE-2,SIZE-2);
+			rectpath(HScrollW-1,1,2-SIZE,SIZE-2);
+			fill(ScrollFill); 
+			rectpath(SIZE,1,HScrollW-(SIZE*2),SIZE-2);
+			fill(ScrollColor);
+		} else {
+			rectpath(0,1,HScrollW-1,SIZE-1);
+			fill(ScrollFill); 
+		}
+
+		moveto(SIZE-1,1);
+		rlineto(0,SIZE-2);
+		moveto(HScrollW-SIZE,1);
+		rlineto(0,SIZE-2);
+		HScrollLeftArrowPath(); 
+		HScrollRightArrowPath();
+	} else {
+		rectpath(0,0,HScrollW,SIZE);
+		fill(ScrollFill);
+	}
+	rectpath(0,1,HScrollW-1,SIZE-1);
+	stroke(ScrollStroke);
+
+	if (ACTIVE) {
+		promote(/HScrollPos,HScrollVal2Pos(HScrollValue));
+		rectpath(HScrollPos-1,2,SIZE-3,SIZE-3);
+		gsave(); fill(ScrollFill); grestore();
+		stroke();
+	} else
+		promote(/HScrollPos,-1);
+
+	grestore();
+}
+
+void HScrollUpd(int p)
+{
+	if (p < 0) {
+		rectpath(SIZE,1,HScrollW-(SIZE*2),SIZE-2);
+		fill(ScrollFill);
+	} else {
+		if (HScrollPos < 0)
+			rectpath(SIZE,1,HScrollW-(SIZE*2),SIZE-2);
+		else
+			rectpath(HScrollPos-1,1,SIZE-2,SIZE-2);
+		fill(ScrollColor);
+		rectpath(p-1,2,SIZE-3,SIZE-3);
+		gsave(); fill(ScrollFill); grestore();
+		stroke(ScrollStroke);
+	}
+	promote(/HScrollPos,p);
+}
+
+void HScrollUpdate()
+{
+
+	int p = HScrollVal2Pos(HScrollValue);
+
+	if (p != HScrollPos) {
+		gsave(); 
+		initclip();
+		translate(HScrollX,HScrollY);
+		HScrollUpd(p);
+		grestore();
+	}
+}
+
+/********************************************************************
+ * Scrollbar tracking
+ */
+
+float HScrollDx;
+
+void HScrollJump(int dist)
+{
+	promote(/HScrollValue,HScrollValue + dist);
+}
+
+void HScrollLeft(int n)
+{
+	if (n = min(n,HScrollValue)) {
+		gsave(); HScrollJump(-n); grestore();
+		if ((n = HScrollVal2Pos(HScrollValue)) != HScrollPos)
+			HScrollUpd(n);
+	}
+}
+
+void HScrollRight(int n)
+{
+	if (n = min(n,HScrollMax - HScrollValue)) {
+		gsave(); HScrollJump(n); grestore();
+		if ((n = HScrollVal2Pos(HScrollValue)) != HScrollPos)
+			HScrollUpd(n);
+	}
+}
+
+void HScrollThumbTrack()
+{
+	int n = HScrollPos2Val(trackx + HScrollDx);
+	if (ScrollPreview >= 1) {
+		if (n -= HScrollValue) {
+			gsave(); HScrollJump(n); grestore();
+			if ((n = HScrollVal2Pos(HScrollValue)) != HScrollPos)
+				HScrollUpd(n);
+		}
+	} else if ((n = HScrollVal2Pos(n)) != HScrollPos)
+		HScrollUpd(n);
+}
+
+boolean HScrollOnMouse()
+{
+	int i;
+
+	gsave(); initclip();
+	translate(HScrollX,HScrollY);
+	if (!pointinrect(LastX,LastY,0,0,HScrollW,SIZE)) {
+		grestore();
+		return false;
+	}
+
+	if (LastX < SIZE) {
+		/* left */
+		newpath(); HScrollLeftArrowPath();
+		fill(ScrollStroke);
+		gsave();
+		track_timed(ScrollThresh,ScrollDelay,
+			[HScrollLineSize,cvx(/HScrollLeft)]);
+		grestore();
+		newpath(); HScrollLeftArrowPath();
+		gsave(); fill(ScrollFill); grestore(); 
+		stroke(ScrollStroke);
+	} else if (LastX > (HScrollW - SIZE)) {
+		/* right */
+		newpath(); HScrollRightArrowPath();
+		fill(ScrollStroke);
+		gsave();
+		track_timed(ScrollThresh,ScrollDelay,
+			[HScrollLineSize,cvx(/HScrollRight)]);
+		grestore();
+		newpath(); HScrollRightArrowPath();
+		gsave(); fill(ScrollFill); grestore(); 
+		stroke(ScrollStroke);
+	} else if (ACTIVE) {
+		if (LastX < HScrollPos) {
+			/* page down */
+			if (ScrollPreview >= 2) {
+				for (i = 0 ; i < HScrollPageSize ; i++)
+					HScrollLeft(1);
+			} else
+				HScrollLeft(HScrollPageSize);
+		} else if (LastX > (HScrollPos + (SIZE-3))) {
+			/* page up */
+			if (ScrollPreview >= 2) {
+				for (i = 0 ; i < HScrollPageSize ; i++)
+					HScrollRight(1);
+			} else
+				HScrollRight(HScrollPageSize);
+		} else {
+			/* thumb */
+			promote(/HScrollDx,HScrollPos - LastX);
+			track(/HScrollThumbTrack);
+			if (ScrollPreview < 1) {
+				i = HScrollPos2Val(HScrollPos) - HScrollValue;
+				if (i) {
+					gsave(); HScrollJump(i); grestore();
+					i = HScrollVal2Pos(HScrollValue);
+					if (i != HScrollPos)
+						HScrollUpd(i);
+				}
+			}
+		}
+	}
+	grestore();
+	return true;
+}
+
+/* end of HScrollBar dictionary */
+extern "PostScript" {dictend def};

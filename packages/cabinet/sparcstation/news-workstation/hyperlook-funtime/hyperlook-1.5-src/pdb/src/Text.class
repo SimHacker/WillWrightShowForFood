@@ -1,0 +1,1851 @@
+/CardObject FindBaseClass nulldict classbegin
+/ClassDocumentation (This is the text editor class.) def
+%begin postscript section
+/Value ("The text, a string seperated by newlines.")
+documentq
+%end
+/Value //nullstring def
+%begin postscript section
+/lnmap
+("An array of offsets into the text\ndefining the lines of th\
+e screen.") documentq
+%end
+/lnmap //nullarray def
+%begin postscript section
+/lnmap persist
+%end
+%begin postscript section
+/EditTopLn ("The top line on the screen.") documentq
+%end
+/EditTopLn 0 def
+%begin postscript section
+/EditLines ("The number of lines in the text.") documentq
+%end
+/EditLines 1 def
+%begin postscript section
+/EditLines persist
+%end
+/selStart 0 def
+/selEnd 0 def
+/FocusNr 100 def
+%begin postscript section
+/Changed?
+("True if the text has been changed\nsince the last SetValue.\
+") documentq
+%end
+/Changed? false def
+%begin postscript section
+/Scroll? ("True if the text is scrollable.") documentq
+%end
+/Scroll? true def
+%begin postscript section
+/Scroll? persist
+%end
+/Cursor? true def
+%begin postscript section
+/Cursor? persist
+%end
+%begin postscript section
+/Editable? ("True if the text is editable.") documentq
+%end
+/Editable? true def
+%begin postscript section
+/Editable? persist
+%end
+%begin postscript section
+/EditTrans? ("True if the text is transparent.") documentq
+%end
+/EditTrans? false def
+%begin postscript section
+/EditTrans? persist
+%end
+%begin postscript section
+/EditBox? ("True if the text has a bounding box.") documentq
+%end
+/EditBox? true def
+%begin postscript section
+/EditBox? persist
+%end
+%begin postscript section
+/EditAutoIndent? ("True if auto indentation is active.")
+documentq
+%end
+/EditAutoIndent? true def
+%begin postscript section
+/EditAutoIndent? persist
+%end
+/Visible? true def
+%begin postscript section
+/Adjust
+("The way the text is formatted\n\(/None, /Wrap, /Left, /Cent\
+er, /Right\).") documentq
+%end
+/Adjust /Left def
+%begin postscript section
+/Adjust persist
+%end
+%begin postscript section
+/tabWidth ("The width of a tab.") documentq
+%end
+/tabWidth 40 def
+%begin postscript section
+/tabWidth persist
+%end
+%begin postscript section
+/ScrollColor ("The stroke color of the scroll buttons.")
+documentq
+%end
+/ScrollColor 0.6 0.6 0.6 rgbcolor def
+%begin postscript section
+/ScrollColor persist
+%end
+%begin postscript section
+/ScrollFill ("The fill color of the scroll buttons.")
+documentq
+%end
+/ScrollFill 1 1 1 rgbcolor def
+%begin postscript section
+/ScrollFill persist
+%end
+%begin postscript section
+/SelectionColor ("The color of the selected text.") documentq
+%end
+/SelectionColor 0 0 0 rgbcolor def
+%begin postscript section
+/SelectionColor persist
+%end
+/txtWidth Width 8 sub cvi def
+/txtHeight Height 8 sub cvi def
+/Width 120 def
+/Height 80 def
+/Matrix [1 0 0 1 30 40] def
+%begin postscript section
+/WordSp
+("A string containing the characters that\nseperate words.")
+documentq
+%end
+%begin postscript section
+/WordSp 256 string def
+(/ \t\n\(\){}[]:;.,!?\\"'\001\002\003\004\005\006\007) {
+  WordSp exch 1 put
+} forall
+%end
+/ClassHelpText$s1 4 dict dup begin
+/Wrap {
+  (\nThe text wraps at character boundaries.) append
+} def
+/Center {
+  (\nThe text is centered.) append
+} def
+/Right {
+  (\nThe text is right adjusted.) append
+} def
+/Left {
+  (\nThe text is left adjusted.) append
+} def
+end def
+/ClassHelpText {
+  % -- string
+  Editable? not {(This is static text.)} {
+  (This is editable text. Use the cursor keys to move around.\
+ The left mouse button can be used to select text.)} ifelse
+  Scroll? {
+    (\nThe text can be scrolled.) append
+  } if
+  //ClassHelpText$s1 Adjust 2 copy known {
+    get exec
+  } {
+    pop pop
+  } ifelse
+  EditLines 1 eq {(\nThere is 1 line of text.)} {
+    (\nThere are % lines of text.) [EditLines]
+  } ifelse
+  sprintf append
+} def
+%begin postscript section
+VScrollBar {def} forall
+%end
+%begin postscript section
+/VScrollX {
+  Width 19 sub
+} def
+/VScrollH {Height} def
+/VScrollValue {EditTopLn} def
+/VScrollMax {
+  lnmap length 1 sub EditLines sub 0 max
+} def
+/VScrollPageSize {
+  EditLines 3 sub 1 max
+} def
+/VScrollJump {
+  EditTopLn add SetTopLine
+} def
+/ScrollStroke {Color} def
+%end
+/tabwidth {
+  % float -- float
+  1 tabWidth max div dup floor sub neg 1 add 1 tabWidth max mul
+} def
+%begin postscript section
+/txtlength {
+  % text -- n
+  0 exch {
+    (\n) search not {
+      length 0 ne {
+	1 add
+      } if
+      exit
+    } if
+    pop pop exch 1 add exch
+  } loop
+} def
+/txtoffset {
+  % text ln -- offset
+  0 exch {
+    % text offset
+    exch (\n) search not {
+      dup length 3 -1 roll add exit
+    } if
+    exch pop length 1 add 3 -1 roll add
+  } repeat
+  exch pop
+} def
+/txtshow {
+  % str --
+  matrix currentmatrix exch currentpoint translate {
+    (\t) search not {
+      show exit
+    } if
+    show pop currentpoint pop tabWidth 1 max div floor 1 add tabWidth 1
+    max mul 0 moveto
+  } loop
+  setmatrix
+} def
+/txtwidth {
+  % str pos --
+  {
+    exch (\t) search not {
+      stringwidth pop add exit
+    } if
+    exch pop stringwidth pop 3 -1 roll add dup tabwidth add
+  } loop
+} def
+/txttrim {
+  % str --
+  {
+    dup length dup 0 le {
+      pop exit
+    } if
+    1 sub 2 copy get 32 ne {
+      pop exit
+    } if
+    0 exch getinterval
+  } loop
+} def
+%end
+/strxoff {
+  % string float -- int
+  0 3 -1 roll {
+    ( ) dup 0 4 -1 roll put
+    stringwidth pop 2 index 1 index 2 div lt {
+      pop exit
+    } if
+    3 -1 roll exch sub exch 1 add
+  } forall
+  exch pop
+} def
+/txtxoff {
+  % string float -- int
+  0 0 4 -1 roll {
+    exch 1 index 9 eq {
+      exch pop dup tabwidth
+    } {
+      exch ( ) dup 0 4 -1 roll put
+      stringwidth pop
+    } ifelse
+    3 index 2 index 2 index 2 div add le {
+      pop exit
+    } if
+    add exch 1 add exch
+  } forall
+  pop exch pop
+} def
+/x2off$s2 2 dict dup begin
+/Right {
+  exch txtWidth neg 2 index txttrim stringwidth pop add add exch
+} def
+/Center {
+  exch txtWidth neg 2 index txttrim stringwidth pop add 2 div add exch
+} def
+end def
+/x2off {
+  % int float -- int
+  4 sub dup txtWidth gt {
+    pop Value length lnmap 3 -1 roll 1 add get min
+  } {
+    Value lnmap 3 index get lnmap 4 index 1 add get lnmap 5 index get
+    sub exch 2 index length min dup 3 index length exch sub 3 -1 roll
+    min getinterval dup length 0 ne {
+      dup dup length 1 sub get 10 eq {
+	0 1 2 index length exch sub 0 max getinterval
+      } if
+    } if
+    //x2off$s2 Adjust 2 copy known {
+      get exec
+    } {
+      pop pop
+    } ifelse
+    Value length lnmap 5 -1 roll get min 3 1 roll 1 index -25 lt {
+      2 index 0 gt {
+	Value 3 index 1 sub get 10 eq {
+	  pop pop 1 sub false
+	} {true} ifelse
+      } {true} ifelse
+    } {true} ifelse
+    {
+      1 index 0 lt {
+	pop pop
+      } {
+	Adjust /Center eq {
+	  3 -1 roll exch 3 -1 roll strxoff
+	} {
+	  Adjust /Right eq {
+	    3 -1 roll exch 3 -1 roll strxoff
+	  } {
+	    3 -1 roll exch 3 -1 roll txtxoff
+	  } ifelse
+	} ifelse
+	add Value length min
+      } ifelse
+    } if
+  } ifelse
+} def
+/xy2off {
+  % float float -- int
+  EditTopLn Height 3 -1 roll sub 4 sub FontSize 2 add div add cvi dup
+  EditBotLn ge {
+    pop pop Value length lnmap EditBotLn get min
+  } {
+    dup EditTopLn lt {
+      pop pop lnmap EditTopLn get
+    } {
+      exch x2off
+    } ifelse
+  } ifelse
+} def
+/off2x$s3 3 dict dup begin
+/$dEfAUlT {
+  exch pop 0 txtwidth add
+} def
+/Right {
+  3 -1 roll txtWidth add 3 -1 roll txttrim stringwidth pop sub exch
+  stringwidth pop add
+} def
+/Center {
+  3 -1 roll txtWidth 4 -1 roll txttrim stringwidth pop sub 2 div add
+  exch stringwidth pop add
+} def
+end def
+/off2x {
+  % int int -- float
+  4 1 index lnmap 4 index get lt {
+    exch pop exch pop
+  } {
+    1 index lnmap 4 index 1 add get ge {
+      exch pop exch pop txtWidth add
+    } {
+      Value lnmap 4 index get lnmap 5 index 1 add get lnmap 6 index
+      get sub exch 2 index length min dup 3 index length exch sub
+      3 -1 roll min getinterval dup 4 -1 roll lnmap 6 -1 roll get
+      sub 1 index length min 0 exch getinterval //off2x$s3 Adjust
+      2 copy known not {
+	pop /$dEfAUlT
+      } if
+      get exec
+    } ifelse
+  } ifelse
+} def
+/initdraw {
+  % --
+  formatok not {txtformat} if
+  newpath txtHeight 4 add 1 1 index EditLines FontSize neg 2 sub mul
+  add max exch 4 2 index txtWidth 4 -1 roll 5 -1 roll sub rectpath
+  clip newpath SetFont Color SetColor
+} def
+/drawlnsel {
+  % int int int --
+  1 index lnmap 4 index 1 add get lt {
+    dup lnmap 4 index get ge {
+      FillColor SelectionColor setxorop 2 copy eq {
+	pop 1 index exch off2x Height 3 -1 roll EditTopLn sub 1 add
+	FontSize neg 2 sub mul add 3 sub moveto Adjust /Right eq {
+	  -1 0 rmoveto
+	} if
+	0 FontSize 1 add rlineto stroke
+      } {
+	2 index 3 -1 roll off2x cvi exch 2 index exch off2x cvi
+	1 index Height 5 -1 roll EditTopLn sub 1 add FontSize neg 2
+	sub mul add 4 sub 3 -1 roll 4 -1 roll sub FontSize 2 add
+	rectpath fill
+      } ifelse
+      Color SetColor 12 setrasteropcode
+    } {
+      pop pop pop
+    } ifelse
+  } {
+    pop pop pop
+  } ifelse
+} def
+/drawsel {
+  % int int --
+  EditTopLn 1 EditBotLn 1 sub {
+    2 index 2 index drawlnsel
+  } for
+  pop pop
+} def
+/DrawCursor {
+  % --
+  Showing? {
+    Cursor? {
+      Focus? {
+	selStart selEnd drawsel
+      } if
+    } if
+  } if
+} def
+/drawln$s4 3 dict dup begin
+/$dEfAUlT {txtshow} def
+/Right {
+  txttrim txtWidth 1 index stringwidth pop sub 0 rmoveto show
+} def
+/Center {
+  txttrim txtWidth 1 index stringwidth pop sub 2 div 0 rmoveto show
+} def
+end def
+/drawln {
+  % int --
+  dup 0 lt {pop} {
+    dup lnmap length 1 sub ge {pop} {
+      Value lnmap 2 index get lnmap 3 index 1 add get lnmap 4 index
+      get sub exch 2 index length min dup 3 index length exch sub
+      3 -1 roll min getinterval 4 Height 3 index EditTopLn sub 1 add
+      FontSize neg 2 sub mul add currentfont fontdescent add 4 sub
+      moveto //drawln$s4 Adjust 2 copy known not {
+	pop /$dEfAUlT
+      } if
+      get exec
+      Showing? {
+	Cursor? {
+	  Focus? {
+	    selStart selEnd drawlnsel
+	  } {pop} ifelse
+	} {pop} ifelse
+      } {pop} ifelse
+    } ifelse
+  } ifelse
+} def
+/redrawln {
+  % int --
+  dup EditTopLn ge {
+    dup EditTopLn EditLines add lt {
+      4 Height 2 index EditTopLn sub 1 add FontSize neg 2 sub mul add 4
+      sub txtWidth FontSize 2 add rectpath FillColor SetColor fill
+      Color SetColor drawln
+    } {pop} ifelse
+  } {pop} ifelse
+} def
+/redrawlnpart {
+  % int int --
+  1 index EditTopLn ge {
+    1 index EditTopLn EditLines add lt {
+      gsave
+      1 index exch off2x 2 sub Height 2 index EditTopLn sub 1 add
+      FontSize neg 2 sub mul add 4 sub txtWidth FontSize 2 add rectpath
+      clip FillColor SetColor fill Color SetColor drawln grestore
+    } {
+      pop pop
+    } ifelse
+  } {
+    pop pop
+  } ifelse
+} def
+/Draw {
+  % --
+  NeedsDraw? {
+    txtformat gsave
+    newpath EditTrans? not {true} {Editable?} ifelse
+    {
+      0 0 Scroll? {
+	Width 19 sub
+      } {Width} ifelse
+      Height rectpath FillColor SetColor fill
+    } if
+    EditBox? {
+      0 1 Width 1 sub Height 1 sub rectpath Color SetColor stroke
+    } if
+    Scroll? {VScrollDraw} if
+    initdraw EditTopLn 1 EditBotLn 1 sub {drawln} for
+    grestore
+  } if
+} def
+/reDraw {
+  % --
+  NeedsDraw? {
+    gsave
+    newpath EditTrans? not {true} {Editable?} ifelse
+    {
+      1 1 Width Scroll? {21} {2} ifelse
+      sub Height 2 sub rectpath FillColor SetColor fill
+    } if
+    Scroll? {VScrollUpdate} if
+    initdraw EditTopLn 1 EditBotLn 1 sub {drawln} for
+    grestore
+  } if
+} def
+/ShowCursor {
+  % --
+  Cursor? not {
+    /Cursor? true promote
+    DrawCursor
+  } if
+} def
+/HideCursor {
+  % --
+  Cursor? {
+    DrawCursor /Cursor? false promote
+  } if
+} def
+%begin postscript section
+/TXTBRK dictbegin (\n) 0 get (\n) def
+(\t) 0 get (\t) def
+dictend def
+/txtbrk {
+  % 	str -- word
+  dup length 0 ne {
+    //TXTBRK 1 index 0 get 2 copy known {
+      get exch pop
+    } {
+      pop pop (\t) search {
+	exch pop exch pop
+      } if
+      (\n) search {
+	exch pop exch pop
+      } if
+    } ifelse
+  } if
+} def
+/TXTBRK dictbegin (\n) 0 get (\n) def
+(\t) 0 get (\t) def
+( ) 0 get ( ) def
+dictend def
+/txtbrksp {
+  % 	str -- word
+  dup length 0 ne {
+    //TXTBRK 1 index 0 get 2 copy known {
+      get exch pop
+    } {
+      pop pop ( ) search {
+	exch pop exch pop
+      } if
+      (\t) search {
+	exch pop exch pop
+      } if
+      (\n) search {
+	exch pop exch pop
+      } if
+    } ifelse
+  } if
+} def
+currentdict /TXTBRK undef
+%end
+/breakstr {
+  % string float -- int
+  1 index length dup 1 le {
+    3 -1 roll pop exch 0 le {
+      pop 0
+    } if
+  } {
+    2 div cvi 2 index 1 index 4 index length 3 index sub getinterval
+    dup stringwidth pop 3 index 1 index lt {
+      pop exch pop 3 -1 roll pop exch breakstr
+    } {
+      exch length 5 -1 roll 0 5 -1 roll getinterval 4 -2 roll sub
+      breakstr add
+    } ifelse
+  } ifelse
+} def
+%begin postscript section
+/breakln0 {
+  % off -- 
+  Value 2 copy length min 1 index length 1 index sub getinterval (\n)
+  search {
+    % off post match pre
+    length 1 add 4 1 roll pop pop pop
+  } {
+    pop 65536 exch sub
+  } ifelse
+} def
+%end
+/breakln1$s5 4 dict dup begin
+/$dEfAUlT {
+  3 index stringwidth pop add exch 3 index length add exch dup
+  txtWidth gt {
+    3 -1 roll pop 4 -1 roll pop exch 3 1 roll txtWidth sub breakstr
+    sub exit
+  } if
+} def
+//nullstring {
+  pop pop pop pop neg 65536 add exit
+} def
+(\t) {
+  txtWidth exch dup tabwidth add dup 3 1 roll lt {
+    pop exch pop exch pop exch pop 1 max exit
+  } if
+  exch 1 add exch
+} def
+(\n) {
+  pop exch pop exch pop exch pop 1 add exit
+} def
+end def
+/breakln1 {
+  % int -- int
+  Value 2 copy length min 1 index length 1 index sub getinterval 0 0 {
+    //breakln1$s5 3 index txtbrk dup 6 1 roll 2 copy known not {
+      pop /$dEfAUlT
+    } if
+    get exec
+    4 -1 roll length 3 index 1 index 6 -1 roll length 4 -1 roll
+    sub getinterval 3 1 roll
+  } loop
+} def
+/breakln2$s6 5 dict dup begin
+/$dEfAUlT {
+  3 index stringwidth pop add 1 index 0 ne {
+    dup txtWidth gt {
+      pop exch pop exch pop exch pop exit
+    } if
+  } if
+} def
+//nullstring {
+  pop pop pop pop neg 65536 add exit
+} def
+( ) {
+  3 index stringwidth pop add
+} def
+(\t) nullproc def
+(\n) {
+  pop exch pop exch pop exch pop 1 add exit
+} def
+end def
+/breakln2 {
+  % int -- int
+  Value 2 copy length min 1 index length 1 index sub getinterval 0 0 {
+    //breakln2$s6 3 index txtbrksp dup 6 1 roll 2 copy known not {
+      pop /$dEfAUlT
+    } if
+    get exec
+    4 -1 roll length 3 -1 roll 1 index add 3 1 roll 3 index
+    1 index 6 -1 roll length 4 -1 roll sub getinterval 3 1 roll
+  } loop
+} def
+/breakln3$s7 5 dict dup begin
+/$dEfAUlT {
+  3 index stringwidth pop add 1 index 0 ne {
+    dup txtWidth gt {
+      pop exch pop exch pop exch pop exit
+    } if
+  } if
+} def
+//nullstring {
+  pop pop pop pop neg 65536 add exit
+} def
+( ) {
+  3 index stringwidth pop add
+} def
+(\t) {
+  dup tabwidth add
+} def
+(\n) {
+  pop exch pop exch pop exch pop 1 add exit
+} def
+end def
+/breakln3 {
+  % int -- int
+  Value 2 copy length min 1 index length 1 index sub getinterval 0 0 {
+    //breakln3$s7 3 index txtbrksp dup 6 1 roll 2 copy known not {
+      pop /$dEfAUlT
+    } if
+    get exec
+    4 -1 roll length 3 -1 roll 1 index add 3 1 roll 3 index
+    1 index 6 -1 roll length 4 -1 roll sub getinterval 3 1 roll
+  } loop
+} def
+/breakln$s8 5 dict dup begin
+/$dEfAUlT {breakln0} def
+/Right {breakln2} def
+/Center {breakln2} def
+/Left {breakln3} def
+/Wrap {breakln1} def
+end def
+/breakln {
+  % int -- int
+  dup Value length ge {
+    neg 65536 add
+  } {
+    //breakln$s8 Adjust 2 copy known not {
+      pop /$dEfAUlT
+    } if
+    get exec
+  } ifelse
+} def
+%begin postscript section
+/EditBotLn {
+  lnmap length 1 sub EditTopLn EditLines add min
+} def
+/txtHeight {
+  Height 8 sub
+} def
+/txtWidth {
+  Width 8 sub Scroll? {
+    19 sub
+  } if
+} def
+/lnmap {
+  txtformat lnmap
+} def
+%end
+%begin postscript section
+/formatinvalidated ("--\nInvalidate the text formatting.")
+documentq
+%end
+/formatinvalidate {
+  % --
+  /lnmap [/txtformat cvx /lnmap cvx] cvx def
+} def
+%begin postscript section
+/formatok ("-- flag\nCheck if the text is formatted.")
+documentq
+%end
+/formatok {
+  % -- boolean
+  /lnmap load xcheck not
+} def
+/formatinvalid {
+  % -- boolean
+  Showing? {
+    /lnmap load xcheck {true} {
+      NeedsDraw? not {
+	formatinvalidate true
+      } {false} ifelse
+    } ifelse
+  } {
+    formatinvalidate true
+  } ifelse
+} def
+%begin postscript section
+/txtformat ("--\nFormat the text.") documentq
+%end
+/txtformat {
+  % --
+  currentfont SetFont /txtWidth 0 Width Scroll? {19} {0} ifelse
+  sub 8 sub max cvi promote
+  /txtHeight 0 Height 8 sub max cvi promote
+  /EditLines 1 txtHeight FontSize 2 add div max cvi promote
+  0 /lnmap [0] promote
+  {
+    dup Value length gt {
+      pop exit
+    } if
+    /lnmap lnmap [4 -1 roll dup breakln add dup 5 1 roll] append
+    promote
+  } loop
+  /EditTopLn 0 lnmap length EditLines sub 1 sub EditTopLn min max
+  promote
+  /EditBotLn lnmap length 1 sub EditTopLn EditLines add min promote
+  setfont
+} def
+/txtreformat {
+  % int --
+  0 {
+    dup lnmap length 2 sub ge {exit} if
+    1 index lnmap 2 index 1 add get le {exit} if
+    1 add
+  } loop
+  1 index Value length lt {
+    exch lnmap 2 index 1 add get eq {
+      lnmap length 2 sub exch 1 add min
+    } if
+  } {
+    exch pop
+  } ifelse
+  dup 0 gt {
+    lnmap 1 index 1 sub get dup breakln add exch lnmap 1 index get
+    2 index ne {
+      lnmap 1 index 3 index put
+      dup 1 sub redrawln
+    } if
+  } {
+    lnmap 1 index get exch
+  } ifelse
+  lnmap 1 index 1 add get lnmap 2 index 1 add 5 -1 roll dup breakln add
+  dup 6 1 roll put
+  1 index redrawln exch 1 add exch {
+    2 index 65536 ge {
+      pop true exit
+    } if
+    1 index lnmap length 1 sub ge {
+      pop true exit
+    } if
+    2 index eq {
+      1 index Value length lt {
+	pop pop false exit
+      } if
+    } if
+    lnmap 1 index 1 add get lnmap 2 index 1 add 5 -1 roll dup breakln
+    add dup 6 1 roll put
+    1 index redrawln exch 1 add exch
+  } loop
+  {
+    1 index 65536 eq {
+      exch pop /lnmap lnmap 0 3 index 1 add getinterval promote
+      /EditBotLn lnmap length 1 sub EditTopLn EditLines add min
+      promote
+      1 EditTopLn EditLines add 1 sub {redrawln} for
+      EditTopLn lnmap length 1 sub ge {
+	/EditTopLn lnmap length 1 sub /EditBotLn 1 index promote
+	promote
+      } if
+    } {
+      {
+	1 index Value length gt {
+	  exch pop exit
+	} if
+	/lnmap lnmap [5 -1 roll dup breakln add dup 6 1 roll]
+	append promote
+      } loop
+      /EditBotLn lnmap length 1 sub EditTopLn EditLines add min
+      promote
+      1 EditBotLn 1 sub {redrawln} for
+    } ifelse
+  } if
+} def
+%begin postscript section
+/SetTopLine ("n --\nScroll the text to the new top line.")
+documentq
+%end
+/SetTopLine {
+  % int --
+  0 lnmap length EditLines sub 1 sub 3 -1 roll min max dup EditTopLn eq
+  {pop} {
+    formatinvalid {
+      /EditTopLn exch promote
+    } {
+      gsave
+      initdraw dup EditTopLn gt {
+	EditLines exch EditTopLn sub dup 3 1 roll gt {
+	  4 Height EditTopLn EditLines add EditTopLn sub FontSize
+	  neg 2 sub mul add 4 sub txtWidth EditLines 4 index sub
+	  FontSize 2 add mul rectpath 0 1 index FontSize 2 add mul
+	  copyarea
+	} if
+	/EditTopLn EditTopLn 2 index add promote
+	/EditBotLn lnmap length 1 sub EditTopLn EditLines add min
+	promote
+	-1 1 {
+	  EditTopLn EditLines add exch sub redrawln
+	}
+      } {
+	EditLines EditTopLn 3 -1 roll sub dup 3 1 roll gt {
+	  4 Height EditTopLn EditLines add 3 index sub EditTopLn
+	  sub FontSize neg 2 sub mul add 4 sub txtWidth EditLines
+	  4 index sub FontSize 2 add mul rectpath 0 1 index neg
+	  FontSize 2 add mul copyarea
+	} if
+	/EditTopLn EditTopLn 2 index sub promote
+	/EditBotLn lnmap length 1 sub EditTopLn EditLines add min
+	promote
+	-1 1 {
+	  EditTopLn add 1 sub redrawln
+	}
+      } ifelse
+      for
+      Scroll? {VScrollUpdate} if
+      grestore
+    } ifelse
+  } ifelse
+} def
+%begin postscript section
+/FocusOffset ("off --\nFocus the text on a character.")
+documentq
+%end
+/FocusOffset {
+  % int --
+  dup lnmap EditTopLn get lt {true} {
+    dup lnmap EditBotLn get ge {true} {
+      EditTopLn lnmap length EditLines sub 1 sub gt
+    } ifelse
+  } ifelse
+  {
+    0 {
+      dup lnmap length 2 sub ge {
+	exch pop exit
+      } if
+      1 index lnmap 2 index 1 add get lt {
+	exch pop exit
+      } if
+      1 add
+    } loop
+    EditLines 3 div cvi sub SetTopLine
+  } {pop} ifelse
+} def
+%begin postscript section
+/FocusCursor ("--\nFocus the text on the cursor.") documentq
+%end
+/FocusCursor {
+  % --
+  NeedsDraw? {
+    gsave
+    initdraw selStart FocusOffset grestore
+  } if
+} def
+/selectedText {
+  % int int -- string
+  Value 2 index 3 -1 roll 4 -1 roll sub exch 2 index length min dup
+  3 index length exch sub 3 -1 roll min getinterval dup length
+  string copy
+} def
+%begin postscript section
+/Selection ("-- string\nThe currently selected text.")
+documentq
+%end
+/Selection {
+  % -- string
+  selStart selEnd selectedText
+} def
+%begin postscript section
+/SelectedLine
+("-- string\nThe currently selected line of text.")
+documentq
+%end
+/SelectedLine {
+  % -- string
+  Selection 0 1 index 1 txtoffset 1 sub max 2 copy exch length lt {
+    2 copy get 10 eq {
+      1 index length min 0 exch getinterval
+    } {pop} ifelse
+  } {pop} ifelse
+} def
+/spaceBegin {
+  % int -- int
+  {
+    1 sub dup 0 ge {
+      WordSp Value 2 index get get 0 ne
+    } {false} ifelse
+    not {
+      0 max exit
+    } if
+    Value 1 index get 10 eq {
+      1 add exit
+    } if
+  } loop
+} def
+/spaceEnd {
+  % int -- int
+  {
+    dup Value length ge {exit} if
+    WordSp Value 2 index get get 0 eq {exit} if
+    Value 1 index get 10 eq {exit} if
+    1 add
+  } loop
+} def
+/wordBegin {
+  % int -- int
+  {
+    1 sub dup 0 lt {
+      0 max exit
+    } if
+    WordSp Value 2 index get get 0 ne {
+      1 add exit
+    } if
+  } loop
+} def
+/wordEnd {
+  % int -- int
+  {
+    dup Value length ge {exit} if
+    WordSp Value 2 index get get 0 ne {exit} if
+    1 add
+  } loop
+} def
+/lineBegin {
+  % int -- int
+  {
+    1 sub dup 0 lt {
+      0 max exit
+    } if
+    Value 1 index get 10 eq {
+      1 add exit
+    } if
+  } loop
+} def
+/lineEnd {
+  % int -- int
+  {
+    dup Value length ge {exit} if
+    Value 1 index get 10 eq {exit} if
+    1 add
+  } loop
+} def
+/lineNext {
+  % int -- int
+  lineEnd dup Value length lt {
+    1 add
+  } if
+} def
+/selText$s9 3 dict dup begin
+4 {
+  pop pop 0 Value length
+} def
+3 {
+  exch lineBegin exch lineNext
+} def
+2 {
+  exch wordBegin exch wordEnd
+} def
+end def
+/selText {
+  % int int int --
+  2 index 2 index gt {
+    3 -1 roll exch
+  } if
+  0 Value length 5 -1 roll min max 3 1 roll 0 Value length 4 -1 roll
+  min max exch //selText$s9 exch 2 copy known {
+    get exec
+  } {
+    pop pop
+  } ifelse
+  selStart 2 index eq {
+    selEnd 1 index eq {
+      pop pop false
+    } {true} ifelse
+  } {true} ifelse
+  {
+    selStart selEnd eq {
+      DrawCursor 2 copy lt {
+	2 copy drawsel
+      }
+    } {
+      1 index selStart gt {
+	selStart 2 index drawsel
+      } if
+      1 index selStart lt {
+	1 index selStart drawsel
+      } if
+      dup selEnd gt {
+	selEnd 1 index drawsel
+      } if
+      dup selEnd lt {
+	dup selEnd drawsel
+      }
+    } ifelse
+    if
+    /selStart 3 -1 roll promote
+    /selEnd exch promote
+    selStart selEnd eq {DrawCursor} if
+  } if
+} def
+%begin postscript section
+/SelectText ("from to --\nSelect a portion of the text.")
+documentq
+%end
+/SelectText {
+  % int int --
+  0 Value length 4 -1 roll min max exch 1 index Value length
+  3 -1 roll min max 1 index selStart eq {
+    dup selEnd eq {
+      pop pop false
+    } {true} ifelse
+  } {true} ifelse
+  {
+    Showing? {
+      Cursor? {
+	Focus? {NeedsDraw?} {false} ifelse
+      } {false} ifelse
+    } {false} ifelse
+    {
+      gsave
+      initdraw 0 selText grestore
+    } {
+      /selStart 3 -1 roll promote
+      /selEnd exch promote
+    } ifelse
+  } if
+} def
+%begin postscript section
+/SelectLine ("n --\nSelect a line of the text.") documentq
+%end
+/SelectLine {
+  % int --
+  Value 1 index txtoffset Value 3 -1 roll 1 add txtoffset
+  SelectText FocusCursor
+} def
+%begin postscript section
+/SelectAll ("--\nSelect all of the text.") documentq
+%end
+/SelectAll {
+  % --
+  0 Value length SelectText
+} def
+/selectUp {
+  % int --
+  gsave
+  initdraw 0 {
+    dup lnmap length 2 sub ge {exit} if
+    selStart lnmap 2 index 1 add get lt {exit} if
+    1 add
+  } loop
+  0 1 index 4 -1 roll sub max exch selStart off2x x2off grestore
+  dup SelectText FocusCursor
+} def
+%begin postscript section
+/SelectUp ("--\nMove the cursor up a line.") documentq
+%end
+/SelectUp {
+  % --
+  1 selectUp
+} def
+/selectDown {
+  % int --
+  gsave
+  initdraw 0 {
+    dup lnmap length 2 sub ge {exit} if
+    selEnd lnmap 2 index 1 add get lt {exit} if
+    1 add
+  } loop
+  lnmap length 2 sub 1 index 4 -1 roll add min exch selEnd off2x x2off
+  grestore
+  dup SelectText FocusCursor
+} def
+%begin postscript section
+/SelectDown ("--\nMove the cursor down a line.") documentq
+%end
+/SelectDown {
+  % --
+  1 selectDown
+} def
+%begin postscript section
+/SelectRight ("--\nMove the cursor right.") documentq
+%end
+/SelectRight {
+  % --
+  selEnd 1 add selEnd 1 add SelectText FocusCursor
+} def
+%begin postscript section
+/SelectLeft ("--\nMove the cursor left.") documentq
+%end
+/SelectLeft {
+  % --
+  selStart 1 sub selStart 1 sub SelectText FocusCursor
+} def
+/ExecWordAction {
+  % string --
+  LastEvent /Shift /modifierdown? ClassKeyboard send
+  exch pop {
+    [exch] /ShiftWordAction
+  } {
+    LastEvent /Meta /modifierdown? ClassKeyboard send
+    exch pop {
+      [exch] /MetaWordAction
+    } {
+      LastEvent /Control /modifierdown? ClassKeyboard send
+      exch pop {
+	[exch] /ControlWordAction
+      } {
+	[exch] /WordAction
+      } ifelse
+    } ifelse
+  } ifelse
+  Self Send
+} def
+/selBegin null def
+/SelectTrack {
+  % --
+  EditTrans? not {true} {Editable?} ifelse
+  {
+    track_is_timed {
+      tracky 0 lt {
+	Scroll? {
+	  1 VScrollDown
+	} {
+	  EditTopLn 1 add SetTopLine
+	} ifelse
+      } {
+	tracky Height gt {
+	  Scroll? {
+	    1 VScrollUp
+	  } {
+	    EditTopLn 1 sub SetTopLine
+	  } ifelse
+	} if
+      } ifelse
+    } if
+  } if
+  trackx tracky xy2off selBegin exch mouselevel selText
+} def
+/OnMouse {
+  % --
+  NeedsDraw? {
+    gsave
+    initdraw Scroll? {VScrollOnMouse} {false} ifelse
+    not {
+      Editable? {
+	Focus? not {
+	  /Focus? true promote
+	  gsave
+	  initclip //nullarray /AcceptAscii MyStack Send
+	  grestore
+	  /selStart LastX LastY xy2off /selBegin 1 index promote
+	  /selEnd 1 index promote
+	  promote
+	  DrawCursor
+	} {
+	  LastEvent /Shift /modifierdown? ClassKeyboard send
+	  exch pop {
+	    LastX LastY xy2off selEnd 1 index lt {
+	      pop /selBegin selStart
+	    } {
+	      selStart 1 index gt {
+		pop /selBegin selEnd
+	      } {
+		selStart 1 index sub abs selEnd 3 -1 roll sub abs
+		gt {
+		  /selBegin selStart
+		} {
+		  /selBegin selEnd
+		} ifelse
+	      } ifelse
+	    } ifelse
+	  } {
+	    /selBegin LastX LastY xy2off
+	  } ifelse
+	  promote
+	} ifelse
+	ScrollThresh ScrollDelay /SelectTrack track_time pop
+	mouselevel 2 eq {
+	  selStart selEnd lt {
+	    Selection ExecWordAction
+	  } if
+	} if
+      } {
+	mouselevel 2 eq {
+	  LastX LastY xy2off wordBegin dup wordEnd 2 copy lt {
+	    selectedText ExecWordAction
+	  } {
+	    pop pop //nullarray /OnMouse ObjectParent Send
+	  } ifelse
+	} {
+	  //nullarray /OnMouse ObjectParent Send
+	} ifelse
+      } ifelse
+    } if
+    grestore
+  } if
+} def
+%begin postscript section
+/Clear ("--\nClear the current selection.") documentq
+%end
+/Clear {
+  % --
+  Editable? {
+    selStart selEnd ge {FocusCursor} {
+      /Changed? true promote
+      formatinvalid {
+	Value selStart Value selEnd 1 index length min 1 index
+	length 1 index sub getinterval putinterval /Value Value
+	selEnd selStart sub 0 exch 2 index length exch sub 0 max
+	getinterval promote
+	/selEnd selStart promote
+      } {
+	gsave
+	initdraw Value selStart Value selEnd 1 index length min
+	1 index length 1 index sub getinterval putinterval /Value
+	Value selEnd selStart sub 0 exch 2 index length exch sub 0 max
+	getinterval promote
+	0 {
+	  dup lnmap length 1 sub ge {exit} if
+	  selStart lnmap 2 index 1 add get lt {exit} if
+	  1 add
+	} loop
+	dup 1 add exch {
+	  1 index lnmap length 1 sub ge {exit} if
+	  selEnd lnmap 3 index get le {exit} if
+	  lnmap 2 index selStart put
+	  exch 1 add exch
+	} loop
+	1 index 1 sub 3 -1 roll 1 lnmap length 2 sub {
+	  3 1 roll lnmap 4 -1 roll 2 copy get selEnd neg selStart
+	  add add put
+	} for
+	/selEnd selStart promote
+	1 index eq {
+	  lnmap 1 index get 0 eq {true} {
+	    Value lnmap 2 index get 1 sub get 10 eq
+	  } ifelse
+	  {
+	    lnmap 1 index 1 add get selStart 1 add eq {
+	      Value selStart get 10 eq
+	    } {false} ifelse
+	    {true} {
+	      selStart Value length ge
+	    } ifelse
+	    {
+	      Adjust /Center ne {
+		Adjust /Right ne {
+		  lnmap 1 index get dup breakln add lnmap 2 index 1
+		  add get eq {
+		    selStart redrawlnpart
+		  } {
+		    pop selStart txtreformat
+		  } ifelse
+		} {
+		  pop selStart txtreformat
+		} ifelse
+	      } {
+		pop selStart txtreformat
+	      } ifelse
+	    } {
+	      pop selStart txtreformat
+	    } ifelse
+	  } {
+	    pop selStart txtreformat
+	  } ifelse
+	} {
+	  pop selStart txtreformat
+	} ifelse
+	Scroll? {VScrollUpdate} if
+	grestore
+	FocusCursor
+      } ifelse
+    } ifelse
+  } if
+} def
+/InsertOptimized {
+  % string -- boolean
+  dup length 1 gt {
+    pop false
+  } {
+    Adjust /Center eq {
+      pop false
+    } {
+      Adjust /Right eq {
+	pop false
+      } {
+	dup (\n) eq {
+	  pop false
+	} {
+	  selStart Value length lt {
+	    Value selStart get 10 ne {
+	      pop false false
+	    } {true} ifelse
+	  } {true} ifelse
+	  {
+	    Value length 1 add string dup 0 Value selStart 1 index
+	    length min 0 exch getinterval putinterval dup selStart
+	    3 index putinterval dup selStart 1 add Value selStart
+	    1 index length min 1 index length 1 index sub
+	    getinterval putinterval /Value exch promote
+	    0 {
+	      dup lnmap length 1 sub ge {exit} if
+	      selStart lnmap 2 index 1 add get lt {exit} if
+	      1 add
+	    } loop
+	    selStart lnmap 2 index dup 5 1 roll get ge {
+	      1 add
+	    } if
+	    1 lnmap length 2 sub {
+	      lnmap exch 2 copy get 1 add put
+	    } for
+	    /selEnd selStart 1 add /selStart 1 index promote
+	    promote
+	    lnmap 1 index get dup breakln add lnmap 2 index 1 add get
+	    eq {
+	      dup EditTopLn ge {
+		dup EditBotLn lt {
+		  dup selStart 1 sub selStart 1 sub drawlnsel dup
+		  selStart 1 sub off2x Height 2 index EditTopLn
+		  sub 1 add FontSize neg 2 sub mul add currentfont
+		  fontdescent add 4 sub moveto exch show selStart
+		  selStart drawlnsel
+		} {
+		  pop pop
+		} ifelse
+	      } {
+		pop pop
+	      } ifelse
+	    } {
+	      pop pop selStart 1 sub txtreformat
+	    } ifelse
+	    true
+	  } if
+	} ifelse
+      } ifelse
+    } ifelse
+  } ifelse
+} def
+%begin postscript section
+/Insert ("str --\nInsert a string in the text.") documentq
+%end
+/Insert {
+  % string --
+  selStart selEnd lt {Clear} if
+  dup length 0 eq {
+    pop FocusCursor
+  } {
+    /Changed? true promote
+    formatinvalid {
+      Value length 1 index length add string dup 0 Value selStart
+      1 index length min 0 exch getinterval putinterval dup
+      selStart 3 index putinterval dup selStart 3 index length add
+      Value selStart 1 index length min 1 index length 1 index sub
+      getinterval putinterval /Value exch promote
+      /selStart selStart 3 -1 roll length add promote
+      /selEnd selStart promote
+    } {
+      gsave
+      initdraw dup InsertOptimized not {
+	Value length 1 index length add string dup 0 Value selStart
+	1 index length min 0 exch getinterval putinterval dup
+	selStart 3 index putinterval dup selStart 3 index length
+	add Value selStart 1 index length min 1 index length
+	1 index sub getinterval putinterval /Value exch promote
+	0 1 lnmap length 1 sub {
+	  lnmap 1 index get 65536 eq {
+	    pop exit
+	  } if
+	  selStart lnmap 2 index get lt {
+	    lnmap exch 2 copy get 3 index length add put
+	  } {pop} ifelse
+	} for
+	/selEnd selStart 2 index length add /selStart 1 index
+	promote
+	promote
+	selStart exch length sub txtreformat
+      } {pop} ifelse
+      Scroll? {VScrollUpdate} if
+      grestore
+      FocusCursor
+    } ifelse
+  } ifelse
+} def
+/Copy {
+  % --
+  [Selection Str2Text] /PutText /Clipboard Send
+} def
+/Cut {
+  % --
+  Editable? {
+    Copy Clear
+  } if
+} def
+%begin postscript section
+/Paste ("--\nPaste text from the clipboard into the text.")
+documentq
+%end
+/Paste {
+  % --
+  Editable? {
+    [/Text] /Get /Clipboard
+  } {
+    //nullarray /Paste /CurrentCard MyStack send
+  } ifelse
+  Send
+} def
+/ClipboardTextData {
+  % string * --
+  Text2Str Insert
+} def
+/EditAutoIndentStr {
+  % -- string
+  selStart selEnd ne {//nullstring} {
+    selStart 0 eq {//nullstring} {
+      Adjust /Center eq {//nullstring} {
+	Adjust /Right eq {//nullstring} {
+	  Value selStart 1 sub get 10 ne {//nullstring} {
+	    Value Value selStart 1 index length min 0 exch
+	    getinterval txtlength 1 sub txtoffset dup {
+	      Value 1 index get 32 eq {true} {
+		Value 1 index get 9 eq
+	      } ifelse
+	      not {exit} if
+	      1 add
+	    } loop
+	    Value 2 index 3 -1 roll 4 -1 roll sub exch 2 index
+	    length min dup 3 index length exch sub 3 -1 roll min
+	    getinterval
+	  } ifelse
+	} ifelse
+      } ifelse
+    } ifelse
+  } ifelse
+} def
+%begin postscript section
+/EditAutoIndent
+("--\nIndent the cursor according to\nthe previous line.")
+documentq
+%end
+/EditAutoIndent {
+  % --
+  EditAutoIndentStr Insert
+} def
+/OnAsciiUp {
+  % int --
+  pop
+} def
+/OnAscii$s10 28 dict dup begin
+/$dEfAUlT {
+  cvis Insert true
+} def
+32 {
+  pop ( ) Insert true
+} def
+9 {
+  pop EditAutoIndent? {
+    EditAutoIndentStr dup length 0 ne {
+      selEnd {
+	dup Value length lt {
+	  Value 1 index get 32 eq {true} {
+	    Value 1 index get 9 eq
+	  } ifelse
+	} {false} ifelse
+	not {exit} if
+	1 add
+      } loop
+      selStart exch SelectText
+    } {
+      pop (\t)
+    } ifelse
+  } {(\t)} ifelse
+  Insert true
+} def
+10 {
+  pop (\n) Insert EditAutoIndent? {EditAutoIndent} if
+  true
+} def
+13 currentdict 10 get def
+127 {
+  pop selStart selEnd eq {
+    selStart 0 le {false} {
+      /selEnd selStart promote
+      /selStart selStart 1 sub promote
+      true
+    } ifelse
+  } {true} ifelse
+  {
+    Clear true
+  } {false} ifelse
+} def
+8 currentdict 127 get def
+27 {
+  pop [Value Value length string copy] /Action Self Send
+  true
+} def
+26 {
+  pop Value length dup SelectText FocusCursor true
+} def
+23 {
+  pop selStart selEnd eq {
+    /selStart selStart spaceBegin wordBegin promote
+  } if
+  Clear true
+} def
+22 {
+  pop VScrollPageSize cvi selectDown true
+} def
+20 {
+  pop FocusForward true
+} def
+19 {
+  pop 0 0 SelectText FocusCursor true
+} def
+18 {
+  pop selStart spaceBegin wordBegin dup SelectText FocusCursor
+  true
+} def
+21 {
+  pop selStart selEnd eq {
+    /selStart selStart lineBegin promote
+  } if
+  Clear true
+} def
+17 {
+  pop VScrollPageSize cvi selectUp true
+} def
+16 {
+  pop SelectUp true
+} def
+15 {
+  pop (\n) Insert SelectLeft true
+} def
+14 {
+  pop SelectDown true
+} def
+12 {
+  pop Draw true
+} def
+11 {
+  pop selStart selEnd eq {
+    /selEnd selEnd lineEnd promote
+  } if
+  Clear true
+} def
+7 {
+  pop selStart spaceEnd wordEnd spaceEnd dup SelectText
+  FocusCursor true
+} def
+6 {
+  pop SelectRight true
+} def
+5 {
+  pop selEnd lineEnd dup SelectText FocusCursor true
+} def
+4 {
+  pop selStart selEnd eq {
+    selEnd Value length ge {false} {
+      /selEnd selStart 1 add promote
+      true
+    } ifelse
+  } {true} ifelse
+  {
+    Clear true
+  } {false} ifelse
+} def
+3 {
+  pop selStart selEnd eq {
+    /selStart selStart lineBegin promote
+    /selEnd selEnd lineNext promote
+    selStart 0 ne {
+      selStart Value length eq {
+	/selStart selStart 1 sub promote
+      } if
+    } if
+  } if
+  Clear true
+} def
+2 {
+  pop SelectLeft true
+} def
+1 {
+  pop selStart lineBegin dup SelectText FocusCursor true
+} def
+end def
+/OnAscii {
+  % int --
+  Editable? {
+    //OnAscii$s10 1 index 2 copy known not {
+      pop /$dEfAUlT
+    } if
+    get exec
+  } if
+  pop
+} def
+/OnSize {
+  % --
+  formatinvalidate
+} def
+/FocusRank {
+  % -- int
+  Editable? {FocusNr} {-1} ifelse
+} def
+/AcceptFocus {
+  % --
+  Focus? not {
+    /Focus? true promote
+    gsave
+    initclip //nullarray /AcceptAscii MyStack Send
+    grestore
+    NeedsDraw? {
+      gsave
+      initdraw DrawCursor grestore
+    } if
+  } if
+} def
+/RejectAscii {
+  % --
+  Focus? {
+    gsave
+    NeedsDraw? {
+      gsave
+      initdraw DrawCursor grestore
+    } if
+    /Focus? false promote
+    //nullarray /RejectAscii MyStack Send
+    grestore
+  } if
+} def
+%begin postscript section
+/DefaultTabWidth ("-- width\nCompute the width of a tab.")
+documentq
+%end
+/DefaultTabWidth {
+  % -- float
+  gsave
+  SetFont (        ) stringwidth pop grestore
+} def
+%begin postscript section
+/SetValue ("string --\nSet the value of the text.") documentq
+%end
+/SetValue$s11 4 dict dup begin
+/$dEfAUlT {
+  pop //nullstring
+} def
+/stringtype nullproc def
+/arraytype {Text2Str} def
+/nametype {
+  256 string cvs
+} def
+end def
+/SetValue {
+  % any --
+  /Changed? unpromote //SetValue$s11 1 index type 2 copy known not
+  {
+    pop /$dEfAUlT
+  } if
+  get exec
+  dup Value eq {pop} {
+    gsave
+    /Value exch dup length string copy promote
+    /EditTopLn 0 promote
+    /selEnd 0 /selStart 0 promote
+    promote
+    formatinvalidate Showing? {
+      txtformat EditTrans? {Damage} {reDraw} ifelse
+    } if
+    grestore
+  } ifelse
+} def
+%begin postscript section
+/SetScroll ("bool --\nMake the text scrollable or not.")
+documentq
+%end
+/SetScroll {
+  % boolean --
+  Scroll? 1 index ne {
+    /Scroll? 1 index promote
+    not {
+      /EditTopLn 0
+    } {
+      /EditTrans? false
+    } ifelse
+    promote
+    formatinvalidate Showing? {
+      txtformat EditTrans? {Update} {Draw} ifelse
+    } if
+  } {pop} ifelse
+} def
+%begin postscript section
+/SetAdjust
+("name --\nChange the adjustment of the text,\n/None, /Wrap, \
+/Left, /Center, /Right.") documentq
+%end
+/SetAdjust {
+  % name --
+  Adjust 1 index eq {pop} {
+    /Adjust exch promote
+    formatinvalid not {
+      formatinvalidate Showing? {
+	txtformat EditTrans? {Update} {reDraw} ifelse
+      } if
+    } if
+  } ifelse
+} def
+/FontChange {
+  % --
+  formatinvalid not {
+    formatinvalidate /tabWidth DefaultTabWidth cvi promote
+    Showing? {
+      txtformat EditTrans? {Update} {reDraw} ifelse
+    } if
+  } if
+} def
+%begin postscript section
+/SetTabWidth ("float --\nSet the width of a tab.") documentq
+%end
+/SetTabWidth {
+  % float --
+  tabWidth 1 index eq {pop} {
+    /tabWidth exch cvi promote
+    formatinvalid not {
+      formatinvalidate Showing? {
+	txtformat EditTrans? {Update} {reDraw} ifelse
+      } if
+    } if
+  } ifelse
+} def
+%begin postscript section
+/SetEditable ("bool --\nMake the text editable or not.")
+documentq
+%end
+/SetEditable {
+  % boolean --
+  Editable? ne {
+    Editable? {
+      RejectAscii /Editable? false promote
+      NeedsDraw? {
+	Cursor? {
+	  gsave
+	  initdraw DrawCursor grestore
+	} if
+      } if
+    } {
+      EditTrans? {
+	/Editable? true promote
+	/EditTrans? false promote
+	Draw
+      } {
+	/Editable? true promote
+      } ifelse
+    } ifelse
+  } if
+} def
+%begin postscript section
+/SetTransparent ("bool --\nMake the text transparent or not.")
+documentq
+%end
+/SetTransparent {
+  % boolean --
+  EditTrans? ne {
+    Editable? {
+      RejectAscii /Editable? false promote
+    } if
+    Scroll? {
+      /EditTopLn 0 promote
+      /Scroll? false promote
+      formatinvalidate
+    } if
+    /EditTrans? EditTrans? not promote
+    Showing? {
+      txtformat Damage
+    } if
+  } if
+} def
+%begin postscript section
+/SetBoxed ("bool --\nMake the text boxed or not.") documentq
+%end
+/SetBoxed {
+  % boolean --
+  EditBox? ne {
+    /EditBox? EditBox? not promote
+    Showing? {
+      txtformat EditTrans? {Damage} {Draw} ifelse
+    } if
+  } if
+} def
+%begin postscript section
+/SetAutoIndent ("bool --\nMake the text autoindented or not.")
+documentq
+%end
+/SetAutoIndent {
+  % boolean --
+  /EditAutoIndent? exch promote
+} def
+classend

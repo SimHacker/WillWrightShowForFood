@@ -1,0 +1,2303 @@
+% HyperLook/stacks/misc/HyperLookInfo.stack: HyperLook product information
+%
+% Funtime source. Shipped plain in runtime/HyperLook1.5-runtime/stacks/misc/HyperLookInfo.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+% HyperLook stack (c)1992 Turing Institute
+% Creator: arthur
+1.5 HLBEGIN
+    /Stack (HyperLookInfo) () BO
+        [ 1 0 0 1 0 0 ] 545 594 null null DG
+        /HelpText (This stack provides information on the HyperLook system.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /SelectColor 1 0 0 rgbcolor def
+            /ResizeColor 0 0 0 rgbcolor def
+            /CenterColor 0 0 0 rgbcolor def
+            /DragColor 1 0 0 rgbcolor def
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO /Button (#60) (/Action {	% --
+	MyStack HideStack
+} def) BO
+            [ 1 0 0 1 450 15 ] 75 20 0 #g null DG
+            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+            /HelpText (Press this button when you are finished. The stack is dismissed.) def
+            /GlueN false def
+            /GlueE false def
+            /GlueS false def
+            /GlueW false def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO /Button (#NextButton) (/Action {	% --
+	NIL /GoNextCard ParentSend 
+} def) BO
+            [ 1 0 0 1 75 15 ] 35 40 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (NextButton) DC
+            /HelpText (This is a next button. It takes you to the next card of this stack.) def
+            /GlueN false def
+            /GlueE false def
+            /GlueS true def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 32 36 false Bl false Wh 1 DR [ MX 0 0 32 32 false Bl true 0.5 0.5
+                0.5 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO MX 0 4 32 32 true Bl true 0.94 0.94
+                0.94 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO ] 336 464 ME ED def
+        DO /Button (#PreviousButton) (/Action {	% --
+	NIL /GoPreviousCard ParentSend 
+} def) BO
+            [ 1 0 0 1 30 15 ] 35 40 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PreviousButton#) DC
+            /HelpText (This is a previous button. It takes you to the previous card of this stack.)
+                def
+            /GlueN false def
+            /GlueE false def
+            /GlueS true def
+            /GlueW true def
+            /Round 10 def
+            /ButtonWidth 14 def
+            /ButtonType /Drawing def
+            /DrawingData BD MX 0 0 34 36 false Bl false Wh 1 DR [ MX 2 0 32 32 false Bl true 0.5 0.5
+                0.5 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO MX 0 4 32 32 true Bl true 0.94
+                0.94 0.94 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO ] 336 464 ME ED def
+        DO /Button (#48) (/Action {	% --
+	/TuringInfo ShowStack
+} def) BO
+            [ 1 0 0 1 365 15 ] 75 20 0 #g null DG
+            /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Turing) DC
+            /HelpText (Show more information on the Turing Institute.) def
+            /GlueN false def
+            /GlueE false def
+            /GlueS false def
+            /GlueW false def
+            /Round 0 def
+            /ButtonWidth 14 def
+            /ButtonType /Push def
+            /DrawingData null def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Text (#6) () BO
+                [ 1 0 0 1 60 340 ] 430 150 12 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (Welcome to the exciting world of HyperLook user interface design)
+                    (. HyperLook is a powerful, easy to use user interface developmen) (t tool, and it's fun too!!
+
+By combining powerful PostScript gra)
+                    (phics and interactive design HyperLook makes it possible to deve)
+                    (lop advanced user interfaces in a UNIX environment.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 48 103 155 156 202 252 295 65536 ] def
+                /EditLines 8 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#19) () BO
+                [ 1 0 0 1 60 490 ] 415 35 12 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (Open windows with HyperLook!) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#49) () BO
+                [ 1 0 0 1 35 55 ] 102.415 120.946 12 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Don't click here! Click on the arrow to which I am pointing, silly!) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 98.4154 116.946 false Bl false Wh 1 DR [ MX 0 0 98.4154
+                    116.946 false Bl false Wh 1 DR [ 0.0466 -0.1739 0.1642 0.044 14.9868 47.2917 272
+                    192 false Bl false Wh 1 DR [ MX 0 8 40 104 true Bl true Bl 1 RE MX 40 0 232 192
+                    true Bl true 1 0.75 0.75 1 DR [ MX 88 128 128 0 true Bl true Wh 1 1 LI MX 216
+                    128 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 232 112 -16 16 true Bl false Wh 1 1
+                    AR MX 216 96 -63.998 0 true Bl true Wh 1 1 LI MX 152 96 16 -16 true Bl false Wh
+                    1 1 AR 0 1 -1 0 168 80 -16 16 true Bl false Wh 1 1 AR MX 152 64 -12 0 true Bl
+                    true 1 0.5 0.5 1 1 LI MX 144 64 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 160 48
+                    -16 16 true Bl false Wh 1 1 AR MX 144 32 -12 0 true Bl true 1 0.5 0.5 1 1 LI MX
+                    132 32 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 148 16 -16 16 true Bl false Wh 1
+                    1 AR MX 132 0 -75.998 0 true Bl true Wh 1 1 LI MX 72 0 -71.998 16 true Bl false
+                    Wh 1 1 AR MX 0 16 0 88 true Bl false Wh 1 1 LI MX 0 104 24 16 true Bl false Wh 1
+                    1 LI MX 24 120 88 72 true Bl false Wh 1 [ 88 72 80 72 56 40 32 24 0 0 ] SP MX
+                    112 192 16 -16 true Bl false Wh 1 1 AR 0 1 -1 0 128 176 -47.998 40 true Bl false
+                    Wh 1 1 AR ] ME MX 239.998 99.998 31.997 23.997 true Bl true 1 0.5 0.5 1 DR [
+                    0.569 0 0 0.597 22.855 23.997 16 -24 true Bl false Wh 1 1 AR 0 0.569 -0.597 0
+                    31.997 9.597 -16 16 true Bl false Wh 1 1 AR 0.569 0 0 0.597 22.855 0 -39.998 16
+                    true Bl false Wh 1 1 AR 0 0.569 -0.597 0 0 9.597 24 -39.998 true Bl false Wh 1 1
+                    AR ] ME MX 180 64 -32 0 true Bl true 1 0.75 0.75 1 0 LI MX 192 96 -43.998 0 true
+                    Bl true 1 0.75 0.75 1 0 LI MX 172 32 -24 0 true Bl true 1 0.75 0.75 1 0 LI ] ME
+                    0.9659 0.2588 -0.2588 0.9659 12.5269 47.1817 88.9184 48.4 true Bl false Wh 1
+                    /LucidaSans /Left [ (Click Here) (To Go On!) ] TE ] ME ] 344.723 441.978 ME ED
+                    def
+            DO /Text (#46) () BO
+                [ 1 0 0 1 200 245 ] 105 45 12 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (A HyperLook Phone stack) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 12 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#1) () BO
+                [ 1 0 0 1 255 70 ] 143.927 271.913 12 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 139.927 267.913 false Bl false Wh 1 DR [ 0.482963 -0.12941
+                    0.12941 0.482963 0 19.6703 152 514 false Bl false Wh 1 DR [ MX 0 0 152 512 false
+                    Bl false Wh 1 DR [ MX 0 0 152 512 true Bl true 0.75 0.75 0.75 1 [ 96 448 104 448
+                    104 512 120 512 120 448 128 448 128 432 144 432 152 424 152 344 144 336 144 96
+                    152 88 152 8 144 0 8 0 0 8 0 88 8 96 8 336 0 344 0 424 8 432 96 432 ] PO MX 96
+                    432 32 80 false Bl false Wh 1 DR [ MX 0 0 32 16 false Bl true 0.43 0.43 0.43 1
+                    RE MX 8 16 16 64 false Bl true 0.56 0.56 0.56 1 RE ] ME MX 8 336 136 88 false Bl
+                    false Wh 1 DR [ MX 8 80 120 -72 false Bl true 0.62 0.62 0.62 1 24 RR MX 16 0 -16
+                    16 true Bl false Wh 1 0 AR MX 120 0 16 16 true Bl false Wh 1 0 AR MX 16 88 -16
+                    -16 true Bl false Wh 1 0 AR MX 120 88 16 -16 true Bl false Wh 1 0 AR MX 40 32 56
+                    24 false Bl false Wh 1 DR [ MX 0 24 8 -24 false Bl true 0.37 0.37 0.37 1 RE MX
+                    16 24 8 -24 false Bl true 0.37 0.37 0.37 1 RE MX 32 24 8 -24 false Bl true 0.37
+                    0.37 0.37 1 RE MX 48 24 8 -24 false Bl true 0.37 0.37 0.37 1 RE ] ME ] ME MX 8 8
+                    136 88 false Bl false Wh 1 DR [ MX 8 80 120 -72 false Bl true 0.62 0.62 0.62 1
+                    24 RR MX 48 48 40 -8 false Bl true 0.37 0.37 0.37 1 RE MX 120 88 16 -16 true Bl
+                    false Wh 1 0 AR MX 16 88 -16 -16 true Bl false Wh 1 0 AR MX 16 0 -16 16 true Bl
+                    false Wh 1 0 AR MX 120 0 16 16 true Bl false Wh 1 0 AR ] ME ] ME MX 25 223 31 31
+                    false Bl false Wh 1 DR [ MX 0 0 31 31 false Bl false Wh 1 (arthur)
+                    (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(1\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 60 223 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(2\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 97 223 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(3\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 25 188 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(4\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 60 188 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(5\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 97 188 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(6\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 25 153 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(7\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 60 153 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(8\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 97 153 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(9\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 60 118 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(0\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 25 118 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -3.50093 0 rmoveto \(*\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 97 118 31 31 false Bl false Wh 1 DR [ MX 0 0 31 31 false
+                    Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 31 31 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave gsave 0.9 0.9 0.9 SC MX setmatrix matrix currentmatrix 0 1 translate 0 0 moveto 29 0 lineto 29 29 lineto 0 29 lineto 0 0 lineto 29 0 lineto closepath setmatrix gsave fill
+grestore 0 0 0 SC gsave stroke
+grestore clip newpath /Helvetica-Bold findfont 18.0 scalefont setfont 15 10.9999 moveto -5.004 0 rmoveto \(#\)show
+grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica-Bold ] EPS2 ] ME MX 28 298 116 36 false Bl false Wh 1 DR [ MX 0 0 116 36
+                    false Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 116 36 ]
+                    EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 34 rlineto 114 0 rlineto 0 -34 rlineto closepath clip newpath 0 2 translate clippath 0.75 0.75 0.75 SC fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 28 translate matrix currentmatrix 14 0 moveto 52 0 52 -28 14 arcto pop pop pop pop 52 -28 0 -28 14 arcto pop pop pop pop 0 -28 0 0 14 arcto pop pop pop pop 0 0 52 0 14 arcto pop pop pop pop closepath setmatrix gsave 0.87 0.87 0.87 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix newpath matrix currentmatrix 8 2.4 translate gsave clippath clippath grestore gsave 0 0 0 SC /Helvetica findfont 12 scalefont setfont 1.16667 1 scale 0 5.2 moveto \(TALK\)show
+0 5.2 moveto 0 -14 rmoveto grestore setmatrix newpath matrix currentmatrix 92 24 translate matrix currentmatrix 20 -20 scale 1 0.5 moveto 0.5 0.5 translate 0 0 0.5 0 360 arc setmatrix closepath gsave 0 0 0 SC fill
+grestore gsave 1 setlinewidth 0 0 0 SC stroke
+grestore setmatrix setmatrix setmatrix grestore grestore MX setmatrix end
+) ] ] null [ /Helvetica ] EPS2 ] ME MX 25 273 101 21 false Bl false Wh 1 DR [ MX 0 0 101 21 false Bl
+                    false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 101 21 ] EPSS
+                    null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore /Courier-Bold findfont 14 scalefont setfont /Courier findfont 12 scalefont setfont gsave newpath 0 0 moveto 0 20 rlineto 100 0 rlineto 0 -20 rlineto closepath 0.75 0.75 0.75 SC fill
+newpath 4 1 moveto 0 15 rlineto 92 0 rlineto 0 -15 rlineto closepath clip newpath /Courier-Bold findfont 14 scalefont setfont 0 0 0 SC 4 3.99988 moveto matrix currentmatrix 4 3.99988 translate \(\)show
+setmatrix grestore MX setmatrix end
+) ] ] null [ /Courier-Bold /Courier ] EPS2 ] ME MX 25 258 101 11 false Bl false Wh 1 DR [ MX 0 0 101
+                    11 false Bl false Wh 1 (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 101
+                    11 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave newpath gsave 0 0 moveto 0 10 rlineto 100 0 rlineto 0 -10 rlineto closepath gsave 0 0 0 SC stroke
+grestore clip newpath 1 0 moveto 0 9 rlineto 57.43 0 rlineto 0 -9 rlineto closepath 0.7 0.7 0.7 SC fill
+57.43 0 moveto 0 9 rlineto 43.57 0 rlineto 0 -9 rlineto closepath 0.8 0.8 0.8 SC fill
+grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 ] ME MX 105 493 21 21 false Bl false Wh 1 DR [ MX 0 0 21 21 false Bl false Wh 1
+                    (arthur) (HyperLook capture) (Wed 3 Jun 1992) [ 0 0 21 21 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate clippath 0.5 0.5 0.5 SC fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 4 4 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 8 0 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 4 0 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 4 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 8 translate gsave 0 0 0 SC newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 ] ME ] ME ] 282.59 225 ME ED def
+            DO ] def
+        DO /Card (#7) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#32) () BO
+                [ 1 0 0 1 60 490 ] 230 35 109 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Stacks and Cards) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#43) () BO
+                [ 1 0 0 1 60 400 ] 435 90 109 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (HyperLook uses the words stacks and cards instead of window and )
+                    (window layouts. This widely used terminology was chosen to empha)
+                    (size the fact that HyperLook stacks \(windows\) can have more than)
+                    ( one card \(layout\).) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 53 97 147 197 65536 ] def
+                /EditLines 5 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#44) () BO
+                [ 1 0 0 1 60 80 ] 430 75 109 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (Each window layout is called a card, and may contain graphics an)
+                    (d user interface components such as buttons, text and sliders. Y)
+                    (ou can flip between cards like turning pages in a book.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 53 100 154 65536 ] def
+                /EditLines 4 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#79) () BO
+                [ 1 0 0 1 70 200 ] 432 164 109 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 391.12 146.88 false Bl false Wh 5 DR [ 0.91 0 0 0.91 192 64
+                    45.011 0.670314 true 1 0 0 false Wh 5 2 LI 0.46 0 0 0.46 29.12 0 328 256 true Bl
+                    true 0.87 0.87 0.87 1 RE 0.46 0 0 0.46 86.16 0 204 116 true Bl true 0.81 0.81
+                    0.81 1 [ 0 0 204 0 204 116 ] PO 0.46 0 0 0.46 36.48 114.08 264 -24 true 0.12
+                    0.12 0.12 true 0.75 0.75 0.75 1 RE 0.46 0 0 0.46 165.28 103.96 21 21 false Bl
+                    false Wh 1 (marcel) (HyperLook capture) (Thu 7 May 1992) [ 0 0 21 21 ] EPSS null
+                    [ [ (initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate clippath 0.870588 0.870588 0.870588 setrgbcolor fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 4 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 8 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 4 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 8 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix grestore grestore ) ] ] null [ ] EPS2 0.46 0 0 0.46 134.68
+                    2.72998 85.7992 33.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Card 3) ] TE
+                    0.46 0 0 0.46 14.56 14.56 328 256 true Bl true 0.87 0.87 0.87 1 RE 0.46 0 0 0.46
+                    71.6 14.56 204 116 false Bl true 0.81 0.81 0.81 1 [ 0 0 204 0 204 116 ] PO 0.46
+                    0 0 0.46 21.92 128.64 264 -24 true 0.12 0.12 0.12 true 0.75 0.75 0.75 1 RE 0.46
+                    0 0 0.46 150.72 118.52 21 21 false Bl false Wh 1 (marcel) (HyperLook capture)
+                    (Thu 7 May 1992) [ 0 0 21 21 ] EPSS null [ [ (initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate clippath 0.870588 0.870588 0.870588 setrgbcolor fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 4 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 8 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 4 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 8 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix grestore grestore ) ] ] null [ ] EPS2 0.46 0 0 0.46 120.12
+                    17.29 85.7992 33.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Card 2) ] TE
+                    0.46 0 0 0.46 0 29.12 328 256 true Bl true 0.87 0.87 0.87 1 RE 0.46 0 0 0.46
+                    57.04 29.12 204 116 false Bl true 0.81 0.81 0.81 1 [ 0 0 204 0 204 116 ] PO 0.46
+                    0 0 0.46 7.36 143.2 264 -24 true 0.12 0.12 0.12 true 0.75 0.75 0.75 1 RE 0.46 0
+                    0 0.46 136.16 133.08 21 21 false Bl false Wh 1 (marcel) (HyperLook capture)
+                    (Thu 7 May 1992) [ 0 0 21 21 ] EPSS null [ [ (initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate clippath 0.870588 0.870588 0.870588 setrgbcolor fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 4 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 8 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 4 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 8 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix grestore grestore ) ] ] null [ ] EPS2 0.46 0 0 0.46 105.56
+                    31.85 85.7992 33.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Card 1) ] TE MX
+                    240.24 20.93 150.88 118.67 false Bl false Wh 1 DR [ 0.46 0 0 0.46 0 0.910034 328
+                    256 false Bl false Wh 1 DR [ MX 0 0 328 256 true Bl true 0.87 0.87 0.87 1 RE MX
+                    124 0 204 116 false Bl true 0.81 0.81 0.81 1 [ 0 0 204 0 204 116 ] PO MX 16 248
+                    264 -24 true 0.12 0.12 0.12 true 0.75 0.75 0.75 1 RE ] 120 296 ME 0.46 0 0 0.46
+                    136.16 104.87 21 21 false Bl false Wh 1 DR [ MX 0 0 21 21 false Bl false Wh 1
+                    (marcel) (HyperLook capture) (Thu 7 May 1992) [ 0 0 21 21 ] EPSS null [ [ (initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath 0 2 translate clippath 0.870588 0.870588 0.870588 setrgbcolor fill
+gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 4 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 8 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 4 0 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 4 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 12 12 lineto setmatrix stroke
+grestore setmatrix newpath matrix currentmatrix 0 8 translate gsave 0 0 0 setrgbcolor newpath matrix currentmatrix 1 setlinewidth 0 0 moveto 8 8 lineto setmatrix stroke
+grestore setmatrix setmatrix setmatrix grestore grestore ) ] ] null [ ] EPS2 ] ME 0.91 0 0 0.91 7.28
+                    0 36 41 false Bl false Wh 1 (marcel) (HyperLook capture) (Thu 7 May 1992) [ 0 0
+                    36 41 ] EPSS null [ [ (initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto 0 39 rlineto 34 0 rlineto 0 -39 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 24 32 moveto 24 24 lineto 32 24 lineto 32 8 lineto 24 8 lineto 24 0 lineto 0 16 lineto closepath gsave 0.501961 0.501961 0.501961 setrgbcolor fill
+grestore setmatrix newpath matrix currentmatrix 0 4 translate 24 32 moveto 24 24 lineto 32 24 lineto 32 8 lineto 24 8 lineto 24 0 lineto 0 16 lineto closepath gsave 0.501961 0.870588 0.74902 setrgbcolor fill
+grestore gsave 1 setlinewidth 0 0 0 setrgbcolor stroke
+grestore setmatrix setmatrix grestore grestore ) ] ] null [ ] EPS2 0.91 0 0 0.91 43.68 0 36 41 false
+                    Bl false Wh 1 (marcel) (HyperLook capture) (Thu 7 May 1992) [ 0 0 36 41 ] EPSS
+                    null [ [ (initmatrix gsave clippath newpath grestore gsave initmatrix 0 1 moveto 0 39 rlineto 34 0 rlineto 0 -39 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix 0 24 moveto 8 24 lineto 8 32 lineto 32 16 lineto 8 0 lineto 8 8 lineto 0 8 lineto closepath gsave 0.501961 0.501961 0.501961 setrgbcolor fill
+grestore setmatrix newpath matrix currentmatrix 0 4 translate 0 24 moveto 8 24 lineto 8 32 lineto 32 16 lineto 8 0 lineto 8 8 lineto 0 8 lineto closepath gsave 0.501961 0.870588 0.74902 setrgbcolor fill
+grestore gsave 1 setlinewidth 0 0 0 setrgbcolor stroke
+grestore setmatrix setmatrix grestore grestore ) ] ] null [ ] EPS2 0.46 0 0 0.46 105.56 3.64001
+                    85.7992 33.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Card 1) ] TE ] ME ] 32
+                    800 ME ED def
+            DO ] def
+        DO /Card (#2) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Text (#3) () BO
+                [ 1 0 0 1 55 315 ] 440 175 141 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (Any user of OpenWindows will find that it is easy to learn how t) (o use HyperLook.
+
+You have the freedom to configure your working)
+                    ( environment, and you are able to modify and extend the interfac) (e.
+
+HyperLook provides a comprehensive set of desktop tools like)
+                    ( a clipboard, color pallet, notepad and other stacks.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 53 81 82 129 184 195 196 246 302 65536 ] def
+                /EditLines 10 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#11) () BO
+                [ 1 0 0 1 55 490 ] 230 35 141 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Desktop Management) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#85) () BO
+                [ 1 0 0 1 155 55 ] 212 267 141 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 200 254.054 false Bl false Wh 1 DR [ 0.675676 0 0 0.675676 0
+                    0 296 376 false Bl false Wh 1 DR [ MX 0 0 296 376 false Bl false Wh 1 DR [ MX 0
+                    0 296 376 true Bl true 0.87 0.87 0.87 1 DR [ MX 40 376 16 -16 true Bl true Wh 1
+                    0 AR MX 56 360 0 -40 true Bl true Wh 1 0 LI MX 56 320 40 0 true Bl true Wh 1 0
+                    LI 0 -1 -1 0 96 320 -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 96 360 -16 -16 true
+                    Bl true Wh 1 0 AR MX 112 376 16 -16 true Bl true Wh 1 0 AR MX 128 360 0 -40 true
+                    Bl true Wh 1 0 LI MX 128 320 40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 168 320 -40 0
+                    true Bl true Wh 1 0 LI 0 -1 -1 0 168 360 -16 -16 true Bl true Wh 1 0 AR MX 184
+                    376 16 -16 true Bl true Wh 1 0 AR MX 200 360 0 -40 true Bl true Wh 1 0 LI MX 200
+                    320 40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 240 320 -40 0 true Bl true Wh 1 0 LI 0
+                    -1 -1 0 240 360 -16 -16 true Bl true Wh 1 0 AR MX 256 376 16 -16 true Bl true Wh
+                    1 0 AR MX 272 360 0 -40 true Bl true Wh 1 0 LI MX 272 320 24 0 true Bl true Wh 1
+                    0 LI MX 296 320 0 -320 true Bl true Wh 1 0 LI 0 -1 -1 0 296 0 0 244 true Bl true
+                    Wh 1 0 LI MX 0 0 52 60 true Bl false Wh 1 [ 0 60 16 44 24 42 24 36 20 32 20 20
+                    24 18 28 14 36 14 36 10 40 8 40 4 44 4 52 0 50 0 ] PO 0 -1 -1 0 0 60 -260 0 true
+                    Bl true Wh 1 0 LI MX 0 320 24 0 true Bl true Wh 1 0 LI 0 -1 -1 0 24 320 -40 0
+                    true Bl true Wh 1 0 LI 0 -1 -1 0 24 360 -16 -16 true Bl true Wh 1 0 AR ] ME MX
+                    18 254 44 122 false Bl false Wh 1 DR [ MX 0 44 44 -44 false Bl true 0.55 0.55
+                    0.55 1 OV MX 6 10 32 112 false Bl false Wh 1 DR [ MX 0 112 32 -112 true Bl true
+                    0.5 0.62 1 1 32 RR MX 12 104 16 -56 false Bl true 0.75 0.87 1 2 32 RR ] ME ] ME
+                    MX 90 254 44 122 false Bl false Wh 1 DR [ 175 #g 176 #g ] ME MX 162 254 44 122
+                    false Bl false Wh 1 DR [ 175 #g 176 #g ] ME MX 234 254 44 122 false Bl false Wh
+                    1 DR [ 175 #g 176 #g ] ME ] 192 344 ME MX 235 13 36 31 false Bl false Wh 1 DR [
+                    MX 0 0 36 31 false Bl false Wh 1 (arthur) (HyperLook capture) (Wed 8 Jul 1992) [
+                    0 0 36 31 ] EPSS null [ [ (10 dict begin /MX matrix currentmatrix def
+MX setmatrix gsave
+clippath newpath
+grestore
+gsave
+newpath
+/Courier-Bold findfont EF 32 scalefont setfont
+newpath
+1 1 moveto
+0 28 rlineto
+33 0 rlineto
+0 -28 rlineto
+closepath clip
+newpath
+4 1 moveto
+0 28 rlineto
+27 0 rlineto
+0 -28 rlineto
+closepath clip
+newpath
+0.5 0.5 0.75 SC 17.5 2 moveto
+-9.59985 0 rmoveto
+\(1\)show
+grestore
+MX setmatrix end
+) ] ] null [ /Courier-Bold ] EPS2 ] ME MX 75 8 36 41 false Bl false Wh 1 DR [ MX 0 0 36 41 false Bl
+                    false Wh 1 (arthur) (HyperLook capture) (Wed 8 Jul 1992) [ 0 0 36 41 ] EPSS null
+                    [ [ (10 dict begin /MX matrix currentmatrix def
+MX setmatrix gsave
+clippath newpath
+grestore
+gsave
+MX setmatrix newpath
+0 1 moveto
+0 39 rlineto
+34 0 rlineto
+0 -39 rlineto
+closepath clip
+newpath
+0 2 translate
+gsave
+newpath
+matrix currentmatrix
+gsave
+clippath clippath grestore
+newpath
+matrix currentmatrix
+0 24 moveto
+8 24 lineto
+8 32 lineto
+32 16 lineto
+8 0 lineto
+8 8 lineto
+0 8 lineto
+closepath gsave
+0.5 0.5 0.5 SC fill
+grestore
+setmatrix
+newpath
+matrix currentmatrix
+0 4 translate
+0 24 moveto
+8 24 lineto
+8 32 lineto
+32 16 lineto
+8 0 lineto
+8 8 lineto
+0 8 lineto
+closepath gsave
+0.94 0.94 0.94 SC fill
+grestore
+gsave
+1 setlinewidth 0 0 0 SC stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+MX setmatrix end
+) ] ] null [ ] EPS2 ] ME MX 35 8 36 41 false Bl false Wh 1 DR [ MX 0 0 36 41 false Bl false Wh 1
+                    (arthur) (HyperLook capture) (Wed 8 Jul 1992) [ 0 0 36 41 ] EPSS null [ [ (10 dict begin /MX matrix currentmatrix def
+MX setmatrix gsave
+clippath newpath
+grestore
+gsave
+MX setmatrix newpath
+0 1 moveto
+0 39 rlineto
+34 0 rlineto
+0 -39 rlineto
+closepath clip
+newpath
+0 2 translate
+gsave
+newpath
+matrix currentmatrix
+gsave
+clippath clippath grestore
+newpath
+matrix currentmatrix
+2 0 translate
+24 32 moveto
+24 24 lineto
+32 24 lineto
+32 8 lineto
+24 8 lineto
+24 0 lineto
+0 16 lineto
+closepath gsave
+0.5 0.5 0.5 SC fill
+grestore
+setmatrix
+newpath
+matrix currentmatrix
+0 4 translate
+24 32 moveto
+24 24 lineto
+32 24 lineto
+32 8 lineto
+24 8 lineto
+24 0 lineto
+0 16 lineto
+closepath gsave
+0.94 0.94 0.94 SC fill
+grestore
+gsave
+1 setlinewidth 0 0 0 SC stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+MX setmatrix end
+) ] ] null [ ] EPS2 ] ME MX 55 118 186 81 false Bl false Wh 1 DR [ MX 0 0 186 81 false Bl false Wh 1
+                    (arthur) (HyperLook capture) (Wed 8 Jul 1992) [ 0 0 186 81 ] EPSS null [ [ (10 dict begin /MX matrix currentmatrix def
+MX setmatrix gsave
+clippath newpath
+grestore
+gsave
+MX setmatrix newpath
+0 1 moveto
+0 79 rlineto
+184 0 rlineto
+0 -79 rlineto
+closepath clip
+newpath
+0 2 translate
+gsave
+newpath
+matrix currentmatrix
+gsave
+clippath clippath grestore
+newpath
+matrix currentmatrix
+[1.51639 0 0 1.51639 0 0 ]concat
+gsave
+clippath clippath grestore
+newpath
+matrix currentmatrix
+0 48 translate
+0 0 moveto
+0 -48 lineto
+122 -48 lineto
+122 0 lineto
+closepath setmatrix
+newpath
+matrix currentmatrix
+[0.35 0 0 0.35 3 45 ]concat
+matrix currentmatrix
+60.094 0 moveto
+331.429 0 331.429 -120.188 60.094 arcto
+pop pop pop pop 331.429 -120.188 0 -120.188 60.094 arcto
+pop pop pop pop 0 -120.188 0 0 60.094 arcto
+pop pop pop pop 0 0 331.429 0 60.094 arcto
+pop pop pop pop closepath setmatrix
+gsave
+0.94 0.94 0.94 SC fill
+grestore
+gsave
+9 setlinewidth 0.55 0.55 0.55 SC stroke
+grestore
+setmatrix
+newpath
+matrix currentmatrix
+51 40 translate
+matrix currentmatrix
+12 -12 scale
+1 0.5 moveto
+0.5 0.5 translate
+0 0 0.5 0 360 arc
+setmatrix
+closepath gsave
+0.55 0.55 0.55 SC fill
+grestore
+setmatrix
+newpath
+matrix currentmatrix
+29 31 translate
+16 8 moveto
+12 4 lineto
+8 8 lineto
+4 4 lineto
+0 8 lineto
+0 4 lineto
+4 0 lineto
+8 4 lineto
+12 0 lineto
+16 4 lineto
+20 0 lineto
+20 4 lineto
+closepath gsave
+0.55 0.55 0.55 SC fill
+grestore
+setmatrix
+newpath
+matrix currentmatrix
+51 3 translate
+48 42 moveto
+48 0 lineto
+0 0 lineto
+0 5 lineto
+12 5 lineto
+12 20 lineto
+16 20 lineto
+16 42 lineto
+closepath gsave
+0.55 0.55 0.55 SC fill
+grestore
+setmatrix
+newpath
+matrix currentmatrix
+79 45 translate
+matrix currentmatrix
+42 -42 scale
+1 0.5 moveto
+0.5 0.5 translate
+0 0 0.5 0 360 arc
+setmatrix
+closepath gsave
+0.55 0.55 0.55 SC fill
+grestore
+setmatrix
+setmatrix
+setmatrix
+grestore
+grestore
+MX setmatrix end
+) ] ] null [ ] EPS2 ] ME ] ME ] 208 329 ME ED def
+            DO /Text (#86) () BO
+                [ 1 0 0 1 55 235 ] 105 45 141 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (The HyperLook NotePad stack) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 14 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO /Card (#9) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Text (#10) () BO
+                [ 1 0 0 1 60 425 ] 435 60 191 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (A powerful graphics editor comes with HyperLook. It lets you to create sophisticated diagrams, graphics and other artwork.)
+                    () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 52 104 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Field (#4) () BO
+                [ 1 0 0 1 55 490 ] 175 35 191 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Graphics Editing) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#82) () BO
+                [ 1 0 0 1 65 150 ] 275 240 191 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 263.992 224.87 false Bl false Wh 1 DR [ 0.4318 0 0 0.4318 0 0
+                    611.408 520.8 false Bl false Wh 1 DR [ MX 43.57 118.58 80 272 true Bl false Wh 8
+                    0 AR MX 75.57 70.58 40 320 true Bl false Wh 8 0 AR MX 370.07 402.58 192 112
+                    false Bl false Wh 1 DR [ MX 128 112 -87.999 -87.999 true Bl false Wh 8 0 AR MX
+                    120 112 -119.999 -111.999 true Bl false Wh 8 0 AR MX 120 112 72 -71.999 true Bl
+                    false Wh 8 0 AR ] ME MX 0 184 8 -95.999 true Bl true 0.6 0.6 0.6 1 RE MX 32 16
+                    72 112 true Bl true 0.6 0.6 0.6 1 20 RR MX 0 0 424 96 true Bl true 0.75 0.75
+                    0.75 1 [ 64 96 64 40 424 40 424 0 312 0 0 0 0 96 ] PO MX 112 56 280 -16 true Bl
+                    true 0.6 0.6 0.6 1 RE MX 176 56 168 48 true Bl true 0.5 0.5 0.5 1 [ 168 0 152 48
+                    16 48 0 0 ] PO 0.5 0 0 0.49 76 103.32 32 32 false Bl false Wh 1 DR [ MX 0 0 32
+                    32 true Bl true 0.5 0.5 0.5 1 OV MX 0 12 32 8 true Bl true 0.12 0.12 0.12 1 RE ]
+                    ME 0.5 0 0 0.49 44 103.32 32 32 false Bl false Wh 1 DR [ MX 0 0 32 32 true Bl
+                    true 0.5 0.5 0.5 1 OV MX 0 12 32 8 true Bl true 0.12 0.12 0.12 1 RE ] ME MX
+                    460.73 56 150.678 464.8 false Bl false Wh 1 DR [ MX 94.84 414.58 32 -87.999 true
+                    Bl false Wh 8 0 AR MX 62.84 126.58 64 192 true Bl false Wh 8 0 AR 0.51 0 0 0.44
+                    35.27 51.32 108 160 false Bl false Wh 1 DR [ MX 0 64 108 96 true Bl true Bl 1 RE
+                    MX 20 44 68 20 true Bl true 0.4 0.4 0.4 1 RE MX 12 0 84 48 true Bl true 0.4 0.4
+                    0.4 1 RE MX 32 0 44.441 21.5999 true Wh false Wh 1 /Helvetica-Bold /Left [
+                    (Nikon) ] TE ] ME MX 27.27 427.32 108 -63.999 true Bl false Wh 8 0 AR 0.99 0 0
+                    0.97 95.27 27.32 40 184 false Bl false Wh 1 DR [ MX 16 76 24 108 true Bl false
+                    Wh 4 0 AR MX 16 76 -16 -39.999 true Bl false Wh 4 0 AR MX 20 0 -20 40 true Bl
+                    false Wh 4 0 AR ] ME MX 107.27 7.32 24 32 true Bl true 0.6 0.6 0.6 1 RE 0.62
+                    0.019 0.012 0.917 111.27 207.32 60 184 false Bl false Wh 1 DR [ MX 20 16 32 168
+                    true Bl true 0.75 0.75 0.75 1 RE MX 12 128 48 8 true Bl true 0.55 0.55 0.55 1 RE
+                    MX 16 136 0 -8 true Bl true 0.55 0.55 0.55 1 0 LI MX 48 136 0 -8 true Bl true
+                    0.55 0.55 0.55 1 0 LI -1 0 0 -1 60 76 48 8 false Bl false Wh 1 DR [ MX 0 0 48 8
+                    true Bl true 0.55 0.55 0.55 1 RE MX 4 8 0 -8 true Bl true 0.55 0.55 0.55 1 0 LI
+                    MX 36 8 0 -8 true Bl true 0.55 0.55 0.55 1 0 LI ] ME MX 12 156 48 16 true Bl
+                    true 0.4 0.4 0.4 1 RE MX 12 28 48 16 true Bl true 0.4 0.4 0.4 1 RE MX 0 148 8 32
+                    true Bl true 0.4 0.4 0.4 1 RE MX 4 160 16 8 true Bl true 0.4 0.4 0.4 1 RE MX 0
+                    20 8 32 true Bl true 0.4 0.4 0.4 1 RE MX 4 32 16 8 true Bl true 0.4 0.4 0.4 1 RE
+                    MX 16 0 40 32 true Bl true 0.4 0.4 0.4 1 RE ] ME -0.56 0 0 0.39 60.53 0 70.725
+                    271.433 false Bl false Wh 1 DR [ 0.977 0.166 -0.166 0.977 54.725 52 12 200 true
+                    Bl true 0.75 0.75 0.75 1 RE 0.977 0.166 -0.166 0.977 34.725 72 12 200 true Bl
+                    true 0.75 0.75 0.75 1 RE MX 22.725 4 4 68 true Bl true 0.55 0.55 0.55 1 RE MX
+                    26.725 0 44 88 true Bl true 0.87 0.87 0.87 1 [ 16 88 44 60 16 0 0 0 0 88 ] PO MX
+                    34.725 76 8 8 true Bl true 0.12 0.12 0.12 1 OV MX 54.725 56 8 8 true Bl true
+                    0.12 0.12 0.12 1 OV ] ME 0.56 0 0 0.39 88.53 0 70.725 271.433 false Bl false Wh
+                    1 DR [ 0.977 0.166 -0.166 0.977 54.725 52 12 200 true Bl true 0.75 0.75 0.75 1
+                    RE 0.977 0.166 -0.166 0.977 34.725 72 12 200 true Bl true 0.75 0.75 0.75 1 RE MX
+                    22.725 4 4 68 true Bl true 0.55 0.55 0.55 1 RE MX 26.725 0 44 88 true Bl true
+                    0.87 0.87 0.87 1 [ 16 88 44 60 16 0 0 0 0 88 ] PO MX 34.725 76 8 8 true Bl true
+                    0.12 0.12 0.12 1 OV MX 54.725 56 8 8 true Bl true 0.12 0.12 0.12 1 OV ] ME MX
+                    35.27 108 76 72 true Bl true 0.5 0.5 0.5 1 OV 0.84 0 0 0.8 0 168 137.559 371
+                    false Bl false Wh 1 DR [ MX -4.727 8 144 364 true Bl true 0.75 0.75 0.75 1 [ 0
+                    336 36 356 76 364 116 356 144 332 136 4 48 0 ] SP MX 47.258 0 80 32 true Bl true
+                    0.5 0.5 0.5 1 RE ] ME MX 43.27 108 60 16 true Bl true 0.5 0.5 0.5 1 RE MX 35.27
+                    88 80 20 true Bl true 0.87 0.87 0.87 1 RE MX 43.27 92 4 4 true Bl true 0.18 0.18
+                    0.18 1 OV MX 51.27 92 4 4 true Bl true 0.18 0.18 0.18 1 OV MX 95.27 92 4 4 true
+                    Bl true 0.18 0.18 0.18 1 OV MX 103.27 92 4 4 true Bl true 0.18 0.18 0.18 1 OV
+                    0.5 0 0 0.49 43.27 135.32 32 32 false Bl false Wh 1 DR [ MX 0 0 32 32 true Bl
+                    true 0.5 0.5 0.5 1 OV MX 0 12 32 8 true Bl true 0.12 0.12 0.12 1 RE ] ME ] ME MX
+                    307.57 294.58 72 88 true Bl false Wh 8 0 AR MX 275.57 310.58 96 104 true Bl
+                    false Wh 8 0 AR MX 275.57 310.58 -119.999 48 true Bl false Wh 8 0 AR MX 307.57
+                    294.58 -143.999 64 true Bl false Wh 8 0 AR 1 0 0 1.37 200 104 120 216.058 true
+                    Bl true 0.5 0.5 0.5 1 [ 120 0 104 216.058 8 216 0 0 ] PO 0.77 0 0 0.76 152 360
+                    512 186.513 true Bl true 0.75 0.75 0.75 1 [ 0 186.513 0 10.5131 0 10.5131
+                    197.403 10.5263 457.143 -7.62939e-06 488.312 10.5263 504 26.5131 512 50.5131 512
+                    66.5131 504 90.5131 480 114.513 192 186.513 0 186.513 ] SP MX 152 487.99 -83.999
+                    -51.999 true Bl true 0.75 0.75 0.75 1 RE MX 152 435.99 -83.999 -51.999 true Bl
+                    true 0.75 0.75 0.75 1 RE MX 192 364 128 124 false Bl false Wh 1 DR [ MX 12 0 104
+                    36 true Bl true 0.75 0.75 0.75 1 RE MX 0 4 128 120 true Bl true 0.75 0.75 0.75 1
+                    OV MX 16 20 96 88 true Bl true 0.75 0.75 0.75 1 OV 0.454 0.189 -0.189 0.454 40
+                    35.32 32 32 false Bl false Wh 1 DR [ MX 0 0 32 32 true Bl true 0.5 0.5 0.5 1 OV
+                    MX 0 12 32 8 true Bl true 0.12 0.12 0.12 1 RE ] ME 0.454 0.189 -0.189 0.454 52
+                    79.32 32 32 false Bl false Wh 1 DR [ MX 0 0 32 32 true Bl true 0.5 0.5 0.5 1 OV
+                    MX 0 12 32 8 true Bl true 0.12 0.12 0.12 1 RE ] ME 0.454 0.189 -0.189 0.454 92
+                    55.32 32 32 false Bl false Wh 1 DR [ MX 0 0 32 32 true Bl true 0.5 0.5 0.5 1 OV
+                    MX 0 12 32 8 true Bl true 0.12 0.12 0.12 1 RE ] ME ] ME MX 155.57 358.58 -16 136
+                    true Bl true Wh 8 0 LI MX 163.57 358.58 -32 136 true Bl true Wh 8 0 LI ] ME ] 48
+                    243.527 ME ED def
+            DO /Text (#83) () BO
+                [ 1 0 0 1 60 90 ] 290 40 191 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (An example of a drawing created with the HyperLook graphics editor.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 41 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO /Card (#12) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#13) () BO
+                [ 1 0 0 1 55 490 ] 370 35 295 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (Rapid Application Development) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#14) () BO
+                [ 1 0 0 1 55 340 ] 470 145 295 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (HyperLook greatly simplifies the task of building user interface)
+                    (s. It lets you prototype user interfaces quickly by direct manip) (ulation, without restricting you in the creative process.
+
+Hyper) (Look is not restricted to a single look and feel. You can create)
+                    ( a new look and feel for your application, or adapt an existing )
+                    (look and feel.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 55 116 177 186 187 246 302 65536 ] def
+                /EditLines 8 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#88) () BO
+                [ 1 0 0 1 55 85 ] 240 25 295 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (HyperLook can have any look and feel.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#84) () BO
+                [ 1 0 0 1 60 115 ] 284 180 295 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 280 176 false Bl false Wh 1 DR [ MX 0 0 280 176 false Bl
+                    false Wh 1 DR [ MX 0 176 280 -176 true Bl true 0.81 0.81 0.81 1 RE 0.6875 0 0
+                    0.8 24 16 128 40 false Bl false Wh 5 DR [ MX 0 40 128 -40 true 0.87 0.87 0.87
+                    true 0.75 0.75 0.75 5 32 RR MX 0 0 128 40 true Bl false Wh 5 DR [ MX 0 40 128
+                    -40 true 0.55 0.55 0.55 true 0.75 0.75 0.75 5 32 RR MX -36 -32 200 112 true Bl
+                    true 0.75 0.75 0.75 5 [ 52 52 140 52 200 112 176 4 0 0 ] PO ] ME ] ME 0.69 0 0
+                    0.8 168 16 128 40 false Bl false Wh 5 DR [ 304 #g 305 #g ] ME MX 49 22 40.0118
+                    21.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Open) ] TE MX 192 21 37.1136
+                    21.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Look) ] TE MX 24 100 119.684
+                    21.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (My own design,) ] TE MX 24 78
+                    84.7408 21.6 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Pretty huh!) ] TE MX
+                    10 145.2 76.4992 26.4 true Bl false Wh 1 /LucidaSans-Bold /Left [ (Window) ] TE
+                    MX 4 146 272 0 true Bl false Wh 1 0 LI ] ME ] 96 32 ME ED def
+            DO ] def
+        DO /Card (#15) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#16) () BO
+                [ 1 0 0 1 55 490 ] 190 35 315 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Interactive Design) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#17) () BO
+                [ 1 0 0 1 55 335 ] 455 160 315 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (The interface designer can do much of the interface development )
+                    (by drawing, dragging and sizing objects with the mouse, without ) (programming a single line of code.
+
+One of the most time consumi) (ng aspects of creating interactive applications is the design of)
+                    ( the interface. Even non-programmers can design applications usi)
+                    (ng direct manipulation in HyperLook.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 52 104 157 163 164 215 272 323 65536 ] def
+                /EditLines 9 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#18) () BO
+                [ 1 0 0 1 55 60 ] 430 40 315 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (You can even modify the interface while the application is alive and running!)
+                    () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 44 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#71) () BO
+                [ 1 0 0 1 365 230 ] 125 85 315 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Design your interface by direct manipulation and go!) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 12 32 49 65536 ] def
+                /EditLines 5 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#75) () BO
+                [ 1 0 0 1 60 120 ] 300 200 315 #g null DG
+                /Times-Italic 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 297.92 195.36 false Bl false Wh 1 DR [ 0.76 0 0 0.74 0 195.36
+                    392 -264 true Bl true 0.87 0.87 0.87 1 RE MX 24 157.2 189.261 19.2 true Bl false
+                    Wh 1 /LucidaSans /Left [ (Enter your personal details here:) ] TE MX 200.64
+                    5.92001 69.92 22.2 false Bl false Wh 1 DR [ 0.76 0 0 0.74 0 22.2 92 -30 true Bl
+                    true 0.75 0.75 0.75 1 RE 0.76 0 0 0.74 17.76 1.47998 45.0354 26.4 true Bl false
+                    Wh 1 /LucidaSans /Left [ (Enter) ] TE ] ME MX 23 38 267 111 false Bl false Wh 1
+                    DR [ MX 0 110 264 -109 true Bl true 0.94 0.94 0.94 1 RE MX 246 0 21 111 false Bl
+                    false Wh 1 DR [ MX 0 0 21 111 false Bl false Wh 1 (hopkins) (HyperLook capture)
+                    (Sat 23 May 1992) [ 0 0 21.0 111.0 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave newpath gsave newpath 1 1 moveto 0 17 rlineto 17 0 rlineto 0 -17 rlineto closepath 1 109 moveto 0 -17 rlineto 17 0 rlineto 0 17 rlineto closepath 1 1 1 SC fill
+1 19 moveto 0 72 rlineto 17 0 rlineto 0 -72 rlineto closepath 0.5 0.5 0.8 SC fill
+1 19 moveto 17 0 rlineto 1 92 moveto 17 0 rlineto 9.5 5 moveto 6 6 rlineto -3 0 rlineto 0 3 rlineto -6 0 rlineto 0 -3 rlineto -3 0 rlineto 6 -6 rlineto 9.5 106 moveto 6 -6 rlineto -3 0 rlineto 0 -3 rlineto -6 0 rlineto 0 3 rlineto -3 0 rlineto 6 6 rlineto 0 1 moveto 0 109 rlineto 18 0 rlineto 0 -109 rlineto closepath 0 0 0 SC stroke
+1 32 moveto 0 16 rlineto 16 0 rlineto 0 -16 rlineto closepath gsave 1 1 1 SC fill
+grestore stroke
+grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 ] ME ] ME MX 26 54.8 161.656 93.6 true Bl false Wh 1 /LucidaSans /Left [
+                    (Don Hopkins) (Chocolate Chip Cookies) (Exotic PEZ Dispensers) (Artichokes)
+                    (Huge Bean Bag Chairs) ] TE ] 72 260 ME ED def
+            DO ] def
+        DO /Card (#20) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Button (#64) () BO
+                [ 1 0 0 1 60 160 ] 300 200 332 #g null DG
+                /Times-Italic 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 297.92 195.36 false Bl false Wh 1 DR [ 0.76 0 0 0.74 0 195.36
+                    392 -264 true Bl true 0.87 0.87 0.87 1 RE MX 24 157.2 189.261 19.2 true Bl false
+                    Wh 1 /LucidaSans /Left [ (Enter your personal details here:) ] TE MX 200.64
+                    5.92001 69.92 22.2 false Bl false Wh 1 DR [ 325 #g 326 #g ] ME MX 23 38 267 111
+                    false Bl false Wh 1 DR [ 328 #g 329 #g ] ME MX 26 54.8 161.656 93.6 true Bl
+                    false Wh 1 /LucidaSans /Left [ (Don Hopkins) (Chocolate Chip Cookies)
+                    (Exotic PEZ Dispensers) (Artichokes) (Huge Bean Bag Chairs) ] TE ] 72 260 ME ED
+                    def
+            DO /Field (#21) () BO
+                [ 1 0 0 1 55 490 ] 200 35 332 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Design by Example) ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#22) () BO
+                [ 1 0 0 1 55 385 ] 455 105 332 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (Not only can you design your own user interface, but can also us)
+                    (e components designed by others. By copying and pasting componen)
+                    (ts, you can insert components from other applications into your )
+                    (own application, complete with their functionality.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 57 112 163 218 65536 ] def
+                /EditLines 6 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#23) () BO
+                [ 1 0 0 1 55 70 ] 450 60 332 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (HyperLook provides example interfaces and components which you can plug right into your application.)
+                    () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 53 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#73) () BO
+                [ 1 0 0 1 365 290 ] 75 65 332 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Pasting a clock into your application.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 10 21 26 65536 ] def
+                /EditLines 4 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (RoundClock) (/Timer null def
+/Min 0 def
+/Hour 0 def
+
+/Path {     % --
+    % define a circular path
+    0 0 Width Height ovalpath
+} def
+
+/StrokeWidth {  % -- strokewidth
+    Width Height max 15 div
+} def
+
+/ArmLen {   % -- len
+    Width Height min .4 mul
+} def
+
+/Draw {
+    NeedsDraw? {
+        gsave
+        /Min &SysDate 5 get store
+        /Hour &SysDate 4 get store
+        StrokeWidth dup
+        Width StrokeWidth 2 mul sub
+        Height StrokeWidth 2 mul sub ovalpath
+        gsave FillColor SetColor fill grestore
+        Path Color SetColor eofill
+        Width 2 div Height 2 div translate
+        StrokeWidth setlinewidth
+        gsave
+            0 0 moveto
+            Min 60 div -360 mul rotate
+            0 ArmLen lineto stroke
+        grestore
+        gsave
+            0 0 moveto
+            Hour Min 60 div add
+            12 div -360 mul rotate
+            0 ArmLen .8 mul lineto stroke
+        grestore
+        grestore
+    } if
+} def
+
+/Tick {
+    % set the new time \(if needed\)
+    Min &SysDate 5 get ne
+    Hour &SysDate 4 get ne or {Draw} if
+} def
+
+/OnOpen {   % --
+    % start a timer for every 20 sec
+    %{Tick} V2? {0.33} {[20 0]} ifelse StartTimer
+    Draw
+} def
+
+/OnClose {
+    % stop the timer
+    %Timer null ne {Timer StopTimer} if
+} def
+
+/OnMouse {} def) BO
+                [ 1 0 0 1 160 185 ] 80 80 332 #g null DG
+                /Times-Roman 18 1 0.5 0.5 rgbcolor 1 0.75 0.75 rgbcolor true false 0 () DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 25 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO ] def
+        DO /Card (#24) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#25) () BO
+                [ 1 0 0 1 55 490 ] 140 35 345 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Extendability) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#26) () BO
+                [ 1 0 0 1 55 350 ] 465 140 345 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (A comprehensive set of user interface components like buttons, s)
+                    (crollbars and pull-down menus is provided. This set can be exten) (ded and tailored to the needs of any applications.
+
+HyperLook is) ( not limited to the components it provides. You can modify exist)
+                    (ing components or add completely new ones.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 54 112 165 179 180 236 289 65536 ] def
+                /EditLines 8 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#94) () BO
+                [ 1 0 0 1 310 180 ] 110 40 345 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (New components can be designed.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 15 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#87) () BO
+                [ 1 0 0 1 240 175 ] 75 110 345 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 1 (Button) DC
+                /HelpText (This is a knife switch.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 72.3536 104 false Bl false Wh 1 DR [ MX 0 0 40 104 false Bl
+                    false Wh 1 DR [ MX 32 8 8 96 false Bl false Wh 1 DR [ MX 0 0 8 72 true Bl true
+                    0.5 0.75 0.75 1 RE MX 0 64 8 32 true Bl true 1 0.87 0.5 1 4 RR ] ME MX 0 0 40 96
+                    false Bl false Wh 1 DR [ MX 0 0 24 96 true Bl true 0.75 0.5 0.25 1 RE MX 24 8 16
+                    8 true Bl true 0.5 0.75 0.75 1 RE MX 32 8 8 8 true Bl true Bl 1 OV MX 8 64 32 32
+                    true Bl true 0.5 0.75 0.75 1 [ 0 32 0 0 8 0 32 0 32 8 8 8 8 32 ] PO MX 8 0 32 48
+                    true Bl true 0.5 0.75 0.75 1 [ 0 48 0 0 8 0 8 40 32 40 32 48 8 48 ] PO ] ME ] ME
+                    MX 0 0 72.3536 98.213 false Bl false Wh 1 DR [ 0.94 -0.342 0.342 0.94 32 8 8 96
+                    false Bl false Wh 1 DR [ 353 #g 354 #g ] ME MX 0 0 40 96 false Bl false Wh 1 DR
+                    [ 356 #g 357 #g 358 #g 359 #g 360 #g ] ME ] ME ] 316 428 ME ED def
+                /Alternating? true def
+            DO /Button (#50) () BO
+                [ 1 0 0 1 315 240 ] 155 75 345 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Don't click here you silly! Click where I am pointing!) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 146.878 75.5963 false Bl false Wh 1 DR [ MX 0 0 146.878
+                    75.5963 false Bl false Wh 1 DR [ 0.9659 0.2588 -0.2588 0.9659 60.9896 5.8318
+                    88.9183 48.4 true Bl false Wh 1 /LucidaSans /Left [ (Click Here) (To Try it!) ]
+                    TE -0.1739 -0.0466 -0.044 0.1642 55.7396 12.6718 272 192 false Bl false Wh 1 DR
+                    [ 20 #g 21 #g 41 #g 46 #g 47 #g 48 #g ] ME ] ME ] 296.26 483.328 ME ED def
+            DO ] def
+        DO /Card (#27) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#28) () BO
+                [ 1 0 0 1 55 495 ] 260 30 369 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (Customizing Components) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#29) () BO
+                [ 1 0 0 1 55 425 ] 435 65 369 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (Components can be customized using the PostScript programming la)
+                    (nguage. Each component of the user interface can have a Script a)
+                    (ssociated with it.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 50 99 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#30) () BO
+                [ 1 0 0 1 45 90 ] 415 65 369 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Scripting \(programming user interface components\) lets you change the component's look and feel.)
+                    () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 50 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#101) () BO
+                [ 1 0 0 1 315 200 ] 135 40 369 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Every component can have  a Script.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 20 65536 ] def
+                /EditLines 2 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#8) () BO
+                [ 1 0 0 1 75 200 ] 320 225 369 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 288.798 216.06 false Bl false Wh 1 DR [ 0.8022 0 0 0.78 0 0
+                    360 277 false Bl false Wh 1 DR [ MX 0 0 269 185 false Bl false Wh 2 DR [ MX 0 0
+                    250 160 false Bl false Wh 1 DR [ MX 0 160 250 -160 true 0.12 0.12 0.12 true 0.87
+                    0.87 0.87 1 RE MX 67 83 107.924 21.6 true 0.12 0.12 0.12 false Wh 1
+                    /LucidaSans-Bold /Left [ (Name: Scoular) ] TE MX 12 153 226 -19 true 0.75 0.75
+                    0.75 true 0.75 0.75 0.75 1 RE MX 130 10 107 34 false Bl false Wh 1 DR [ MX 107
+                    34 -107 -34 true 0.12 0.12 0.12 true 0.75 0.75 0.75 1 32 RR MX 29 5 50.0495 21.6
+                    true 0.12 0.12 0.12 false Wh 1 /LucidaSans-Bold /Left [ (Search) ] TE ] ME ] ME
+                    MX 171 110 57 75 true 0.12 0.12 0.12 true 1 0.75 0.75 2 2 LI MX 238 46 31 48
+                    true 0.12 0.12 0.12 true 1 0.75 0.75 2 2 LI ] ME 0.875 0 0 0.7534 230 167 112
+                    146 false Bl false Wh 2 DR [ 0.7 0 0 0.7019 0 0 160 208 false Bl false Wh 3 DR [
+                    MX 0 0 160 208 true Bl true 0.87 0.87 0.87 1 DR [ MX 16 208 16 -32 true Bl false
+                    Wh 1 0 AR MX 32 176 0 -144 true Bl false Wh 1 0 LI 0 -1 -1 0 32 32 32 32 true Bl
+                    false Wh 1 0 AR 0 -1 -1 0 0 0 0 -128 true Bl false Wh 1 0 LI MX 128 0 32 32 true
+                    Bl false Wh 1 0 AR 0 -1 -1 0 160 32 -144 0 true Bl false Wh 1 0 LI 0 -1 -1 0 160
+                    176 -32 16 true Bl false Wh 1 0 AR 0 -1 -1 0 144 208 0 128 true Bl false Wh 1 0
+                    LI ] ME MX 0 176 32 32 true Bl true 0.75 0.75 0.75 1 DR [ MX 16 32 -16 -32 true
+                    Bl false Wh 1 0 AR MX 0 0 32 0 true Bl false Wh 1 0 LI 0 -1 -1 0 32 0 -32 16
+                    true Bl true 0.87 0.87 0.87 1 0 AR ] ME ] ME MX 38 120 58 0 true 0.12 0.12 0.12
+                    true 1 0.75 0.75 2 0 LI MX 38 88 58 0 true 0.12 0.12 0.12 true 1 0.75 0.75 2 0
+                    LI MX 38 98 58 0 true 0.12 0.12 0.12 true 1 0.75 0.75 2 0 LI MX 38 110 58 0 true
+                    0.12 0.12 0.12 true 1 0.75 0.75 2 0 LI MX 38 76 58 0 true 0.12 0.12 0.12 true 1
+                    0.75 0.75 2 0 LI ] ME 0.875 0 0 0.7534 262 71 112 146 false Bl false Wh 2 DR [
+                    388 #g 402 #g 403 #g 404 #g 405 #g 406 #g ] ME ] ME ] 216 664 ME ED def
+            DO ] def
+        DO /Card (#31) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#33) () BO
+                [ 1 0 0 1 55 495 ] 260 30 408 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Object Oriented) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#34) () BO
+                [ 1 0 0 1 55 395 ] 455 95 408 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (HyperLook is completely object oriented. All components are impl)
+                    (emented as classes which are defined using a Postscript classing)
+                    ( mechanism very similar to that of SmallTalk.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 56 109 163 65536 ] def
+                /EditLines 5 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#35) () BO
+                [ 1 0 0 1 55 110 ] 475 60 408 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (An easy to understand message passing mechanism is used for comm)
+                    (unicating between objects and communicating with client programs) (.) ] MS ()
+                    DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 56 113 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#47) () BO
+                [ 1 0 0 1 60 180 ] 310 20 408 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Functionality is Inherited using classes.) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#90) () BO
+                [ 1 0 0 1 60 200 ] 331 206 408 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 327 202 false Bl false Wh 8 DR [ MX 113 167 84.461 21.6 true
+                    0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (RootObject) ] TE MX 111 100 94.9751
+                    21.6 true 0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (GraphObject) ] TE MX 156
+                    166 0 -48 true 1 0 0 false Wh 2 2 LI MX 159 102 -88 -32 true 1 0 0 false Wh 2 2
+                    LI MX 159 102 87 -29 true 1 0 0 false Wh 2 2 LI MX 33 54 90.6772 21.6 true 0 0 1
+                    false Wh 8 /LucidaSans-Bold /Left [ (Background) ] TE MX 201 54 84.8113 21.6
+                    true 0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (CardObject) ] TE MX 14 12
+                    40.3895 21.6 true 0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (Stack) ] TE MX 105
+                    12 35.6298 21.6 true 0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (Card) ] TE MX
+                    185 12 50.4272 21.6 true 0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (Button) ] TE
+                    MX 268 12 43.7637 21.6 true 0 0 1 false Wh 8 /LucidaSans-Bold /Left [ (Slider) ]
+                    TE MX 33 29 89 30 false Bl false Wh 2 DR [ MX 44 30 -44 -29 true 1 0 0 false Wh
+                    2 2 LI MX 44 30 45 -30 true 1 0 0 false Wh 2 2 LI ] ME MX 198 29 89 30 false Bl
+                    false Wh 2 DR [ 427 #g 428 #g ] ME MX 0 202 327 -202 true Bl false Wh 1 RE ] 159
+                    726 ME ED def
+            DO ] def
+        DO /Card (#36) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#37) () BO
+                [ 1 0 0 1 55 490 ] 305 35 431 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (Interfaces to other Languages) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#38) () BO
+                [ 1 0 0 1 55 415 ] 440 75 431 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (HyperLook allows any UNIX process to access its functionality th)
+                    (rough an easy to use C programming interface. Interfaces to othe)
+                    (r languages such as C++, Prolog, Lisp and Perl are available.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 48 99 153 65536 ] def
+                /EditLines 4 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#39) () BO
+                [ 1 0 0 1 55 115 ] 440 95 431 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (Any program that can link in a small C library is able to use th)
+                    (e HyperLook interface. The C programming interface lets you crea)
+                    (te interfaces to complex applications such as database managers,)
+                    ( expert systems, games etc.) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 58 105 153 200 65536 ] def
+                /EditLines 5 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#106) () BO
+                [ 1 0 0 1 55 240 ] 245 25 431 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Linking a database client to HyperLook) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 65536 ] def
+                /EditLines 1 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#77) () BO
+                [ 1 0 0 1 60 270 ] 420 105 431 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 391.994 93.2827 false Bl false Wh 1 DR [ 0.7686 0 0 0.7463 0
+                    0 510 125 false Bl false Wh 1 DR [ MX 361 59 62 0 true Bl false Wh 3 3 LI MX 187
+                    57 62 0 true 0.12 0.12 0.12 false Wh 3 3 LI MX 0 0 183 125 false Bl false Wh 1
+                    DR [ MX 0 125 183 -125 true 0.12 0.12 0.12 true 0.87 0.87 0.87 1 RE MX 33 56
+                    107.924 21.6 true 0.12 0.12 0.12 false Wh 1 /LucidaSans-Bold /Left [
+                    (Name: Scoular) ] TE MX 5 119 172 -15 true 0.75 0.75 0.75 true 0.75 0.75 0.75 1
+                    RE MX 80.58 9 91.42 27 false Bl false Wh 1 DR [ 1.06 0 0 1.06 91.42 27 -86.2453
+                    -25.4717 true 0.12 0.12 0.12 true 0.75 0.75 0.75 1 32 RR 1.06 0 0 1.06 20.05
+                    2.29 50.0495 21.6 true 0.12 0.12 0.12 false Wh 1 /LucidaSans-Bold /Left [
+                    (Search) ] TE ] ME ] ME MX 251 23 107 70 false Bl false Wh 1 DR [ MX 0 70 107
+                    -70 true Bl true 0.87 0.87 0.87 1 RE MX 25 31 44.6735 21.6 true Bl false Wh 1
+                    /LucidaSans-Bold /Left [ (Client) ] TE MX 18 12 65.1975 21.6 true Bl false Wh 1
+                    /LucidaSans-Bold /Left [ (Program) ] TE ] ME MX 423 33 87 59 false Bl false Wh 1
+                    DR [ MX 0 59 87 -59 true Bl true 0.87 0.87 0.87 1 RE MX 8 18 70.7829 21.6 true
+                    Bl false Wh 1 /LucidaSans-Bold /Left [ (Database) ] TE ] ME ] ME ] -16 621 ME ED
+                    def
+            DO ] def
+        DO /Card (#40) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#41) () BO
+                [ 1 0 0 1 55 490 ] 305 35 455 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (HyperLook) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#42) () BO
+                [ 1 0 0 1 55 255 ] 450 235 455 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                    (HyperLook was originally code named "HyperNeWS". Its development)
+                    ( began in October 1987 at The Turing Institute, and the initial ) (system was completed in April 1988.
+
+The programming and detaile) (d design of HyperLook was done by Arthur van Hoff of The Turing ) (Institute.
+
+After 5 years of development, world-wide distributio)
+                    (n and 300 sites using the system, HyperLook 1.5 is now released ) (as a commercial product.
+
+Have fun,) ] MS () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 53 101 158 164 165 218 267 268 322 375 409 410 65536 ] def
+                /EditLines 14 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#58) () BO
+                [ 1 0 0 1 285 90 ] 196 147 455 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (From left to right: Arthur van Hoff, Dug Scoular and Don Hopkins.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 195 143 false Bl false Wh 4 DR [ MX 6 4 189 139 false Bl
+                    false Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.1.ras
+                IMG MX 166 12 -32 8 false Bl false Wh 1 RE MX 6 4 188 138 true 0.5 0.62 1 false Wh 4
+                    RE MX 0 0 8 0 false Bl false Wh 4 RE ] 210 396 ME ED def
+            DO /Text (#81) () BO
+                [ 1 0 0 1 55 160 ] 200 70 455 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false (Arthur van Hoff
+Dug Scoular
+Don Hopkins) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 16 28 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#59) () BO
+                [ 1 0 0 1 295 100 ] 65 130 455 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Mijn naam is Arthur van Hoff, Groetjes uit Nederland.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Transparent def
+                /DrawingData null def
+            DO /Button (#61) () BO
+                [ 1 0 0 1 425 100 ] 55 130 455 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Yo, I'm Don Hopkins, HyperCyberSpaceCadet!) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Transparent def
+                /DrawingData null def
+            DO /Button (#62) () BO
+                [ 1 0 0 1 365 100 ] 50 130 455 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Hoots mon! I'm Dug Scoular.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Transparent def
+                /DrawingData null def
+            DO ] def
+        DO /Card (#45) () BO
+            [ 1 0 0 1 0 0 ] 0 0 13 #g null DG
+            /Objects [ /Field (#111) () BO
+                [ 1 0 0 1 55 490 ] 305 35 469 #g null DG
+                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                    (Hands-On Demonstration) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Text (#112) () BO
+                [ 1 0 0 1 55 420 ] 450 70 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                    (Here are some buttons you can press to bring up interesting HyperLook stacks.)
+                    () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /lnmap [ 0 48 65536 ] def
+                /EditLines 3 def
+                /Scroll? false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /EditAutoIndent? true def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#132) (/Action {
+  HLHome dup
+  \(%/bin/hyperdraw %/draw/puma1.draw\) sprintf runprogram
+} def) BO
+                [ 1 0 0 1 65 355 ] 83 73 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to start the HyperLook graphics editor.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 79 69 false Bl false Wh 1 DR [ MX 0 0 79 69 false Bl false Wh
+                    1 null IM RC
+                %%raster HyperLookInfo.stack.2.ras
+                IMG ] 112 632 ME ED def
+            DO /Field (#51) () BO
+                [ 1 0 0 1 60 325 ] 95 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (HyperDraw) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#131) (/Action {/ColorPallet ShowStack} def) BO
+                [ 1 0 0 1 160 355 ] 121 36 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the HyperLook color pallet.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 117 32 false Bl false Wh 1 DR [ MX 0 0 117 32 false Bl false
+                    Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.3.ras
+                IMG ] 200 688 ME ED def
+            DO /Field (#52) () BO
+                [ 1 0 0 1 170 325 ] 95 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (ColorPallet) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#130) (/Action {/Clipboard ShowStack} def) BO
+                [ 1 0 0 1 300 355 ] 102 47 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the Clipboard.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 98 43 false Bl false Wh 1 DR [ MX 0 0 98 43 false Bl false Wh
+                    1 null IM RC
+                %%raster HyperLookInfo.stack.4.ras
+                IMG ] 272 632 ME ED def
+            DO /Field (#53) () BO
+                [ 1 0 0 1 300 325 ] 85 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Clipboard) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#65) (/Action {/Notepad ShowStack} def) BO
+                [ 1 0 0 1 415 355 ] 79 99 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the Notepad stack.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 74 94 false Bl false Wh 1 DR [ 0.25 0 0 0.25 0 0 296 376
+                    false Bl false Wh 1 DR [ MX 0 0 296 376 true Bl true 0.87 0.87 0.87 1 DR [ MX 40
+                    376 16 -16 true Bl true Wh 1 0 AR MX 56 360 0 -40 true Bl true Wh 1 0 LI MX 56
+                    320 40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 96 320 -40 0 true Bl true Wh 1 0 LI 0
+                    -1 -1 0 96 360 -16 -16 true Bl true Wh 1 0 AR MX 112 376 16 -16 true Bl true Wh
+                    1 0 AR MX 128 360 0 -40 true Bl true Wh 1 0 LI MX 128 320 40 0 true Bl true Wh 1
+                    0 LI 0 -1 -1 0 168 320 -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 168 360 -16 -16
+                    true Bl true Wh 1 0 AR MX 184 376 16 -16 true Bl true Wh 1 0 AR MX 200 360 0 -40
+                    true Bl true Wh 1 0 LI MX 200 320 40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 240 320
+                    -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 240 360 -16 -16 true Bl true Wh 1 0 AR MX
+                    256 376 16 -16 true Bl true Wh 1 0 AR MX 272 360 0 -40 true Bl true Wh 1 0 LI MX
+                    272 320 24 0 true Bl true Wh 1 0 LI MX 296 320 0 -320 true Bl true Wh 1 0 LI 0
+                    -1 -1 0 296 0 0 244 true Bl true Wh 1 0 LI MX 0 0 52 60 true Bl false Wh 1 [ 0
+                    60 16 44 24 42 24 36 20 32 20 20 24 18 28 14 36 14 36 10 40 8 40 4 44 4 52 0 50
+                    0 ] PO 0 -1 -1 0 0 60 -260 0 true Bl true Wh 1 0 LI MX 0 320 24 0 true Bl true
+                    Wh 1 0 LI 0 -1 -1 0 24 320 -40 0 true Bl true Wh 1 0 LI 0 -1 -1 0 24 360 -16 -16
+                    true Bl true Wh 1 0 AR ] ME MX 18 254 44 122 false Bl false Wh 1 DR [ MX 0 44 44
+                    -44 false Bl true 0.55 0.55 0.55 1 OV MX 6 10 32 112 false Bl false Wh 1 DR [ MX
+                    0 112 32 -112 true Bl true 0.5 0.62 1 1 32 RR MX 12 104 16 -56 false Bl true
+                    0.75 0.87 1 2 32 RR ] ME ] ME MX 90 254 44 122 false Bl false Wh 1 DR [ 517 #g
+                    518 #g ] ME MX 162 254 44 122 false Bl false Wh 1 DR [ 517 #g 518 #g ] ME MX 234
+                    254 44 122 false Bl false Wh 1 DR [ 517 #g 518 #g ] ME ] 192 344 ME ] 416 585 ME
+                    ED def
+            DO /Field (#54) () BO
+                [ 1 0 0 1 415 325 ] 75 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Notepad) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#128) (/Action {/Warehouse ShowStack} def) BO
+                [ 1 0 0 1 60 230 ] 130 88 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the HyperLook object warehouse.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 126 84 false Bl false Wh 1 DR [ MX 0 0 126 84 false Bl false
+                    Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.5.ras
+                IMG ] 128 464 ME ED def
+            DO /Field (#55) () BO
+                [ 1 0 0 1 75 200 ] 95 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Warehouse) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#127) (/Action {/ButtonIdeas ShowStack} def) BO
+                [ 1 0 0 1 225 230 ] 130 88 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the ButtonIdeas stack.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 126 84 false Bl false Wh 1 DR [ MX 0 0 126 84 false Bl false
+                    Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.6.ras
+                IMG ] 264 456 ME ED def
+            DO /Field (#56) () BO
+                [ 1 0 0 1 235 200 ] 100 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (ButtonIdeas) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#126) (/Action {/Clocks ShowStack} def) BO
+                [ 1 0 0 1 385 230 ] 118 84 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the Clocks stack.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 114 80 false Bl false Wh 1 DR [ MX 0 0 114 80 false Bl false
+                    Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.7.ras
+                IMG ] 328 576 ME ED def
+            DO /Field (#57) () BO
+                [ 1 0 0 1 410 200 ] 60 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Clocks) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#123) (/Action {/system ShowStack} def) BO
+                [ 1 0 0 1 70 100 ] 47 69 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the system stack.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 43 65 false Bl false Wh 1 DR [ MX 0 0 43 65 false Bl false Wh
+                    1 null IM RC
+                %%raster HyperLookInfo.stack.8.ras
+                IMG ] 259 310 ME ED def
+            DO /Field (#69) () BO
+                [ 1 0 0 1 60 70 ] 65 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (system) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#124) (/Action {/DocBrowser ShowStack} def) BO
+                [ 1 0 0 1 190 100 ] 108 85 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to show the class documentation browser.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 104 81 false Bl false Wh 1 DR [ MX 0 0 104 81 false Bl false
+                    Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.9.ras
+                IMG ] 256 352 ME ED def
+            DO /Field (#70) () BO
+                [ 1 0 0 1 190 70 ] 100 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (DocBrowser) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO /Button (#125) (/Action {/StackMgr ShowStack} def) BO
+                [ 1 0 0 1 380 100 ] 130 88 469 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (Click here to see the stack manager.) def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 126 84 false Bl false Wh 1 DR [ MX 0 0 126 84 false Bl false
+                    Wh 1 null IM RC
+                %%raster HyperLookInfo.stack.10.ras
+                IMG ] 376 352 ME ED def
+            DO /Field (#72) () BO
+                [ 1 0 0 1 405 70 ] 80 30 469 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (StackMgr) () DC
+                /FocusNr 100 def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO ] def
+        DO ] def
+        /Creator (marcel) def
+        /Cdate (Tue 5 May 1992 15:20) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 544 592 false Bl false Wh 1 DR [ MX 0 0 544 592 false Bl true 1 0.87
+            0.75 1 RE MX 168 556 364 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI MX 264 0 280 172 false
+            Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 356 0 188 112 false Bl true 1 0.5 0.5
+            1 [ 0 0 188 0 188 112 ] PO MX 0 0 544 592 true Bl false Wh 1 RE MX 12 538 160 42 false
+            Bl false Wh 1 (dug) (HyperLook capture) (Thu 4 Jun 1992) [ 0 0 160 42 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 40 rlineto 158 0 rlineto 0 -40 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore 0 0 moveto 0 37 lineto 155 37 lineto 155 0 lineto closepath gsave newpath 0 0 moveto 0 37 rlineto 155 0 rlineto 0 -37 rlineto closepath clip newpath %newpath 1 setgray 0 0 155 37 rectpath fill
+
+systemdict /shareddict known {
+	1 0 0 .5 .62 1 .75 .75 .75 .75 .75 .75
+} {
+	.2 .2 .2 .3 .3 .3 .7 .7 .7 .7 .7 .7
+} ifelse
+/LucidaSans-BoldItalic findfont 24 scalefont setfont
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	48 0 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+	setrgbcolor 2 15 moveto \(HyperLook\) show
+} dup 8 1 roll exec -2 1 translate exec
+
+
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 ] 112 400 ME ED def
+        /StackPath { 0 0 moveto 0 593 lineto 545 593 lineto 545 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 192 def
+        /ScreenY 163 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

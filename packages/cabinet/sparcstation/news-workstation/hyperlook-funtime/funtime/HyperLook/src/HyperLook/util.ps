@@ -1,0 +1,965 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/util.ps: utilities: strings, files and directories through the shell, timers, debugging, image conversion
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/util.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /STR 128 string def
+(any --
+Write a debug message to the DebugFile.)
+/DEBUG { DebugFile (DEBUG:	%
+) [ 4 -1 roll ] fprintf DebugFile flushfile } doc def
+(-- x
+Return the x coordinate of the 
+last event.)
+/LastX { LastEvent /XLocation get } doc def
+(-- y
+Return the y coordinate of the 
+last event.)
+/LastY { LastEvent /YLocation get } doc def
+/&StartupSysDate null def
+/&StartupSysTime null def
+/&InitSysDate {
+    (date +'%a%d%h%y%H%M') pipe pop 32 string readline {
+        [ exch dup 0 3 getinterval exch dup 3 2 getinterval cvi exch dup 5 3 getinterval exch dup 8
+            2 getinterval cvi 1900 add exch dup 10 2 getinterval cvi exch dup 12 2 getinterval cvi
+            exch pop 0 ] /&StartupSysDate exch store
+        /&StartupSysTime currenttime store
+    } { pop } ifelse
+} def
+(-- [day date month year hours min sec]
+Returns the system date as an array 
+containing the date and time. 
+The day and month are strings, 
+and the others are numbers.)
+/SysDate {
+    &StartupSysDate null eq { &InitSysDate } if
+    &StartupSysDate dup length array copy dup dup 5 get exch 4 get 60 mul add currenttime &StartupSysTime V2? {
+        sub
+    } { timeval subtimeval aload pop pop 60 div } ifelse
+    add 2 copy cvi 60 idiv 4 exch put
+    2 copy cvi 60 mod 5 exch put
+    2 copy dup cvi sub 60 mul cvi 6 exch put
+    pop dup 4 get 24 gt { pop &InitSysDate SysDate } if
+} doc def
+(-- str
+Returns the system time as a string
+in the format "hours:minutes:sec".)
+/SystemTm {
+    SysDate dup 4 get 2 string cvs (:) append 1 index 5 get 2 string cvs dup length 1 eq {
+        (0) exch append
+    } if
+    append (:) append exch 6 get 2 string cvs dup length 1 eq { (0) exch append } if
+    append
+} doc def
+(-- str
+Returns the system time as a string
+in the format "hours:minutes".)
+/SystemTime {
+    SysDate dup 4 get 2 string cvs (:) append exch 5 get 2 string cvs dup length 1 eq {
+        (0) exch append
+    } if
+    append
+} doc def
+(-- str
+Returns the system date as a string
+in the format "day date month year".)
+/SystemDate { (% % % %) SysDate 0 4 getinterval sprintf } doc def
+(-- str
+Returns the system date and time
+as a string in the format
+"day date month year hours:minutes".)
+/SystemDateTime { (% %) [ SystemDate SystemTime ] sprintf } doc def
+(any -- flag
+Given any type, returns true if
+it's a HyperLook drawing.)
+/IsDrawing? {
+    dup type /dicttype eq { dup /Type known exch /Matrix known and } { pop false } ifelse
+} doc def
+(any -- flag
+Given any type, returns true if
+it's a HyperLook object.)
+/IsObject? { dup type /dicttype eq { /ObjectType known } { pop false } ifelse } doc def
+(any -- flag
+Given any type, returns true if
+it's a HyperLook card object.)
+/IsCardObject? {
+    dup IsObject? {
+        /class exch send
+        /CardObject FindBaseClass 2 copy eq { pop pop true } {
+            exch /ParentDictArray get exch arraycontains?
+        } ifelse
+    } { pop false } ifelse
+} doc def
+(any -- flag
+Given any type, returns true if
+it's a HyperLook client \(a file\).)
+/IsClient? { dup type /filetype eq { ClientDict exch known } { pop false } ifelse } doc def
+/NOSTR ([?]) def
+/ANYDICT dictbegin
+    /dicttype { dup IsObject? { Object2Str } { //STR cvs } ifelse } def
+    /stringtype { dup length 32 le { litstring } { length (string\(%\)) sprintf } ifelse } def
+    /operatortype { //STR cvs 1 1 index length 2 sub getinterval } def
+dictend
+def
+/OBJDICT dictbegin
+    /dicttype { /ObjectString exch send } def
+    /nulltype { pop //NOSTR } def
+    /filetype { Client2Str } def
+dictend
+def
+(any -- str
+Given any object, return an interesting
+string describing it.)
+/Any2Str {
+    //ANYDICT 1 index type 2 copy known { get exec } { pop pop //STR cvs } ifelse
+    dup length string copy
+} doc def
+(object|file -- str
+Given a HyperLook object or client,
+returns a string describing the
+client.)
+/Client2Str {
+    dup IsObject? { /MyStack get /ObjectParent get } if
+    dup IsClient? {
+        ClientDict 1 index get (client\(%,%,%\)) [ 4 2 roll aload pop pop 3 -1 roll status {
+            (ok)
+        } { (dead) } ifelse
+        ] sprintf
+    } { pop //NOSTR } ifelse
+} doc def
+(object -- string
+Given a HyperLook object, returns
+a string describing it.)
+/Object2Str {
+    //OBJDICT 1 index type 2 copy known { get exec } { pop pop pop //NOSTR } ifelse
+} doc def
+(message arglist -- string
+Given a method name and an
+argument list array, return
+a string describing the 
+HyperLook message.)
+/Message2Str {
+    false 3 -1 roll //STR cvs (\() append 3 -1 roll {
+        3 -1 roll { exch (,) append exch } if
+        Any2Str append true exch
+    } forall
+    exch pop (\)) append
+} doc def
+currentdict /NOSTR undef
+currentdict /ANYDICT undef
+currentdict /OBJDICT undef
+([str ...] -- str
+Given an array of strings, each a
+line of text, returns a single string
+with newlines.)
+/Text2Str {
+    dup length dup 0 gt {
+        1 sub 1 index { length add } forall
+        string 0 3 -1 roll {
+            1 index 0 gt { 3 copy pop 1 sub 10 put } if
+            3 copy putinterval length add 1 add
+        } forall
+        pop
+    } { pop pop //nullstring } ifelse
+} doc def
+(str -- [str ...]
+Given a single string with newlines, 
+returns an array of strings, each a
+line of text without a newline.)
+/Str2Text { [ exch { (
+) search { exch pop exch } { exit } ifelse } loop ] } doc def
+(Next icon x location.) /IconXNext 200 doc def
+(Next icon y location.) /IconYNext 2 doc def
+(Icon horizontal spacing.) /IconSpaceH 5 doc def
+(Icon vertical spacing.) /IconSpaceV 75 doc def
+(w h -- x y
+Given an icon's size, return the position
+for the next icon.)
+/IconPosition {
+    pop dup IconXNext add ScreenWidth ge {
+        /IconXNext //IconXNext store
+        /IconYNext IconYNext IconSpaceV add store
+    } if
+    IconXNext IconYNext /IconXNext 4 -1 roll IconXNext add IconSpaceH add store
+} doc def
+/WriteDict dictbegin
+    /integertype /writeobject load def
+    /nulltype /writeobject load def
+    /nametype /writeobject load def
+    /booleantype /writeobject load def
+    /marktype { pop ([) writestring } def
+    /realtype { dup dup cvi eq { cvi } if writeobject } def
+    /stringtype /writeobject load def
+    [ /canvastype /eventtype /shapetype /graphicsstatetype /fonttype /colormapentrytype /colormaptype /cursortype /environmenttype /monitortype /pathtype /processtype /visualtype /filetype ] {
+        { pop null writeobject } def
+    } forall
+    /operatortype { //STR cvs 1 1 index length 2 sub getinterval writestring } def
+    /arraytype {
+        2 copy xcheck { ({) } { ([) } ifelse
+        writestring 2 copy false exch {
+            exch { 1 index 32 write } if
+            2 copy dup type cvx exec
+            pop true
+        } forall
+        pop pop xcheck { (}) } { (]) } ifelse
+        writestring
+    } def
+    /packedarraytype //arraytype def
+    /colortype {
+        colorrgb 3 index 4 -1 roll 100 mul round 100 div realtype 2 index 32 write 2 index 3 -1 roll
+            100 mul round 100 div realtype 1 index 32 write 1 index exch 100 mul round 100 div
+            realtype ( rgbcolor) writestring
+    } def
+    /dicttype {
+        2 copy maxlength writeobject 1 index ( dict begin
+) writestring {
+            exch 2 index exch dup type cvx exec
+            1 index 32 write 1 index exch dup type cvx exec
+            dup ( def
+) writestring
+        } SortAll (currentdict end) writestring
+    } def
+dictend
+def
+(file obj --
+Write an object to a file, so 
+it can be read back in again.)
+/writeobj { //WriteDict begin dup type cvx exec end } doc def
+/LEN 64 def
+/MAX LEN 2 mul def
+/MS {
+    dup length 1 sub 2 copy get length exch //LEN mul add string 0 3 -1 roll {
+        3 copy putinterval length add
+    } forall
+    pop
+} def
+(file string --
+Write a string to a file, 
+breaking it up if it's too long.)
+/WriteString {
+    dup length //MAX gt {
+        1 index ([) writestring 0 //LEN 2 index length //LEN sub {
+            3 copy //LEN getinterval writeobject pop 1 index (
+) writestring
+        } for
+        dup length //LEN mod dup 0 gt {
+            1 index length 1 index sub exch getinterval 1 index exch writeobject
+        } { pop pop } ifelse
+        (]MS) writestring
+    } { writeobject } ifelse
+} doc def
+currentdict /LEN undef
+currentdict /MAX undef
+(file script --
+Write a script to a file.)
+/WriteText {
+    dup length 0 gt {
+        currentprocess /Stdout 2 copy get 5 1 roll 4 -1 roll put
+        (\() print
+        {
+            (\\) search exch {
+                (\() search exch {
+                    (\)) search exch { (
+) search exch print { print } { exit } ifelse } loop
+                    { (\\\)) print pop } { exit } ifelse
+                } loop
+                { (\\\() print pop } { exit } ifelse
+            } loop
+            { (\\\\) print pop } { exit } ifelse
+        } loop
+        (\)) print
+        currentprocess /Stdout 3 -1 roll put
+    } { pop (\(\)) writestring } ifelse
+} doc def
+(file script --
+Write a script to a file, after
+stripping leading and trailing 
+blank lines.)
+/WriteScript {
+    {
+        dup length 0 eq { exit } if
+        dup 0 get 10 eq { 1 1 index length 1 sub getinterval } { exit } ifelse
+    } loop
+    {
+        dup length 0 eq { exit } if
+        dup dup length 1 sub get 10 eq { 0 1 index length 1 sub getinterval } { exit } ifelse
+    } loop
+    WriteText
+} doc def
+(list cmp --
+Bubble sort. Slower than quicksort
+but it treats duplicate values
+better because it does not change
+their order. It reverses the sorting
+direction to improve performance.)
+/bubblesort {
+    false {
+        not dup { true 0 1 5 index length 2 sub } { true 3 index length 2 sub -1 0 } ifelse
+        {
+            4 index 1 index get 5 index 2 index 1 add get 2 copy 7 index exec
+            {
+                6 index 3 index 3 -1 roll put
+                5 index 3 -1 roll 1 add 3 -1 roll put
+                false and
+            } { pop pop pop } ifelse
+        } for
+        { exit } if
+    } loop
+    pop pop
+} doc def
+(dict proc --
+Similar to 'forall' except it
+only works on dicts, and it ensures
+consistent order of processing based
+on alphanumeric sorting of keys.)
+/SortAll {
+    exch begin
+        [ currentdict { pop dup length string cvs } forall
+        ] { gt } quicksort [ exch { dup cvx load [ 3 1 roll ] } forall
+        ] end
+        exch { aload pop } exch append cvx forall
+} doc def
+(bgcolor fgcolor --
+Set XOR raster opcode, do it so
+that on a background color bg
+the xor operation produces the 
+fg color.)
+/setxorop {
+    SetColor currentpixel exch SetColor currentpixel xor setpixel 6 setrasteropcode
+} doc def
+/STYLES dictbegin
+    /Plain [ /Roman /Light /Book /Bright ] def
+    /Italic [ /Italic /Oblique /LightItalic /BookOblique /BrightItalic ] def
+    /Bold [ /Bold /Demi /Black /BrightDemiBold ] def
+    /BoldItalic [ /BoldItalic /BoldOblique /DemiItalic /DemiOblique /BrightDemiBoldItalic ] Bold
+        append Italic append def
+dictend
+def
+(family style -- fontname
+Given a font family \(/Times, etc\),
+and a style \(/Plain, /Italic, 
+/Bold, /BoldItalic\), return the 
+full name of the font.)
+/Family2Font {
+    //STYLES exch get {
+        1 index (%-%) sprintf //FontDirectory 1 index known { cvn exch pop exit } { pop } ifelse
+    } forall
+} doc def
+(fontname -- family
+Given a font name, return its
+unembellished family name.)
+/Font2Family { dup length string cvs (-) search { 3 1 roll pop pop } if cvn } doc def
+(fontname -- style
+Given a font name, return its
+style \(/Plain, /Italic, /Bold,
+/BoldItalic\).)
+/Font2Style {
+    dup length string cvs (-) search {
+        pop pop cvn /Plain //STYLES {
+            3 index arraycontains? { exch pop exit } { pop } ifelse
+        } forall
+        exch pop
+    } { pop /Plain } ifelse
+} doc def
+currentdict /STYLES undef
+/TimerDict growabledict def
+(proc delay -- timer
+Start a timer process, that
+executes the procedure every time
+interval specified by delay.)
+V2? {
+    /StartTimer {
+        {
+            currentprocess /ProcessName SystemTime (Timer %) sprintf put
+            currentprocess /TimerDelay 3 -1 roll put
+            currentprocess /TimerProc 3 -1 roll put
+            currentprocess /TimerTm currenttime put
+            //TimerDict currentprocess true put
+            {
+                {
+                    currentprocess /TimerTm 2 copy get currentprocess /TimerDelay get add dup 4 1
+                        roll put
+                    currenttime sub sleep currentprocess /TimerProc get cvx exec
+                    clear
+                } loop
+            } stopped pop
+        } fork 3 1 roll pop pop
+    } doc def
+} {
+    /StartTimer {
+        {
+            currentprocess /ProcessName SystemTime (Timer %) sprintf put
+            currentprocess /TimerDelay 3 -1 roll put
+            currentprocess /TimerProc 3 -1 roll put
+            currentprocess /TimerTm currenttime put
+            //TimerDict currentprocess true put
+            {
+                {
+                    currentprocess /TimerTm 2 copy get currentprocess /TimerDelay get timeval
+                        addtimeval dup 4 1 roll put
+                    currenttime timeval subtimeval sleep currentprocess /TimerProc get cvx exec
+                    clear
+                } loop
+            } stopped pop
+        } fork 3 1 roll pop pop
+    } doc def
+} ifelse
+(timer --
+Kill a timer process that was
+started with StartTimer.)
+/StopTimer {
+    dup type /processtype eq {
+        dup /TimerDelay known {
+            //TimerDict 1 index undef
+            dup { killprocess } stopped { pop } if
+            dup /TimerDelay undef
+            dup /TimerProc undef
+            /TimerTm undef
+        } { pop } ifelse
+    } { pop } ifelse
+} doc def
+(x0 y0 w0 h0 x1 y1 w1 h1 -- x y w h
+Given two rectangles, returns the
+smallest rectangle that encloses both
+rectangles.)
+/UnionRect { rect2points 8 4 roll rect2points 6 -2 roll xymax 6 2 roll xymin points2rect } doc def
+(x0 y0 x1 y1 -- x y
+Returns the point geometrically 
+in-between the two given points.)
+/InBetweenPoint { xyadd 2 div exch 2 div exch } doc def
+(x0 y0 w0 h0 x y -- x' y'
+Ensures the point x y is inside of
+the rectangle, by moving it to the
+closest edge if not.)
+/EnsurePointInRect { 6 2 roll rect2points 6 -2 roll xymin xymax } doc def
+(bx by bw bh x y w h -- x' y' w' h'
+Ensure the rectangle x y w h is
+completely contained within the
+bounding rectangle bx by bw bh,
+by moving its edges appropriatly.)
+/EnsureRectInRect {
+    8 4 roll rect2points 7 index 4 index lt {
+        8 4 roll 7 index 4 index sub 0 6 -2 roll xyadd 4 2 roll 8 4 roll
+    } {
+        7 index 6 index add 2 index gt {
+            8 4 roll 5 index 4 index 3 index add sub 0 6 -2 roll xyadd 4 2 roll 8 4 roll
+        } if
+    } ifelse
+    6 index 3 index lt {
+        8 4 roll 6 index 3 index sub 0 exch 6 -2 roll xyadd 4 2 roll 8 4 roll
+    } {
+        6 index 5 index add 1 index gt {
+            8 4 roll 4 index 3 index 2 index add sub 0 exch 6 -2 roll xyadd 4 2 roll 8 4 roll
+        } if
+    } ifelse
+    pop pop pop pop
+} doc def
+/hyperlookcursordict dictbegin
+    /hand1 0 def
+    /hand1_m 1 def
+    /hand2 2 def
+    /hand2_m 3 def
+    /hourg 4 def
+    /hourg_m 5 def
+    /ptr 6 def
+    /ptr_m 7 def
+    /xhair 8 def
+    /xhair_m 9 def
+dictend
+def
+{ HLHome (/lib/fonts/HyperLookCursor.ff) append findfilefont 12 scalefont } stopped {
+    console (Error: Cannot find HyperLook cursor font
+) writestring console flushfile pop null
+} if
+/hyperlookcursorfont exch def
+(shape canvas --
+Set the canvas's cursor to the named
+HyperLook cursor, one of:
+/hand1 /hand2 /hourg /pty /xhair.)
+/SetCursor {
+    exch dup length string cvs dup (_m) append exch //hyperlookcursordict 1 index known {
+        //hyperlookcursordict exch get exch //hyperlookcursordict exch get //hyperlookcursorfont
+            newcursor /Cursor exch put
+    } { pop pop pop } ifelse
+} doc def
+hyperlookcursorfont null eq { /SetCursor { pop pop } def } if
+currentdict /hyperlookcursordict undef
+currentdict /hyperlookcursorfont undef
+/DupDict growabledict def
+/CopyDict dictbegin
+    /CopyObject { dup type cvx exec } def
+    /arraytype { [ 1 index { CopyObject } forall ] exch xcheck { cvx } if } def
+    /packedarraytype {
+        [ 1 index { CopyObject } forall
+        counttomark packedarray exch pop exch xcheck { cvx } if
+    } def
+    /stringtype { dup length string copy } def
+    [ /dicttype /integertype /realtype /nulltype /nametype /operatortype /booleantype /canvastype /eventtype /shapetype /colortype /graphicsstatetype /fonttype /colormapentrytype /colormaptype /cursortype /environmenttype /monitortype /pathtype /processtype /visualtype /filetype ] {
+        nullproc def
+    } forall
+dictend
+def
+/CopyCompleteDict dictbegin
+    /dicttype {
+        //DupDict 1 index known { //DupDict exch get } {
+            dup maxlength dict //DupDict begin
+                2 copy def
+            end
+            exch 1 index begin
+                { CopyObject exch CopyObject exch def } forall
+            end
+        } ifelse
+    } def
+dictend
+def
+(obj -- obj'
+Creates a 'hard' copy of a PostScript
+object, it does NOT copy dictionaries.)
+/CopyObject { //CopyDict begin CopyObject end } doc def
+(obj -- obj'
+Creates a 'hard' copy of a PostScript
+object.)
+/CopyCompleteObject {
+    //CopyDict begin
+        //CopyCompleteDict begin
+            CopyObject //DupDict cleanoutdict end
+        end
+} doc def
+(drawing -- drawing'
+Creates a one level deep copy of a 
+drawing object.)
+/CopyDrawing { dup maxlength dict copy dup /Matrix 2 copy get matrix copy put } doc def
+currentdict /DupDict undef
+currentdict /CopyDict undef
+currentdict /CopyCompleteDict undef
+/CmpDict dictbegin
+    /arraytype {
+        2 copy length exch length eq {
+            true 0 1 3 index length 1 sub {
+                3 index 1 index get 3 index 3 -1 roll get CmpObjects not { not exit } if
+            } for
+            3 1 roll pop pop
+        } { pop pop false } ifelse
+    } def
+    /packedarraytype //arraytype def
+    /dicttype {
+        2 copy length exch length eq {
+            true exch {
+                3 index 2 index known {
+                    3 index 3 -1 roll get CmpObjects not { not exit } if
+                } { pop pop not exit } ifelse
+            } forall
+            exch pop
+        } { pop pop false } ifelse
+    } def
+    [ /stringtype /integertype /realtype /nulltype /nametype /operatortype /booleantype /canvastype /eventtype /shapetype /colortype /graphicsstatetype /fonttype /colormapentrytype /colormaptype /cursortype /environmenttype /monitortype /pathtype /processtype /visualtype /filetype ] {
+        { pop pop false } def
+    } forall
+dictend
+def
+(x y -- flag
+Compare two objects. Recursivelly compare
+objects and check if they are equal.)
+/CmpObjects {
+    2 copy eq { pop pop true } {
+        2 copy type exch type eq { //CmpDict 1 index type get exec } { pop pop false } ifelse
+    } ifelse
+} doc def
+currentdict /CmpDict undef
+(array|string from -- tail
+Returns the end of an array or
+string, starting at index "from".)
+/tailinterval { 1 index length min 2 copy exch length exch sub getinterval } doc def
+(array|string start len -- subinterval
+Returns the subinterval of an
+array or string, forcing start
+and len to be in range.)
+/GetInterval {
+    2 index length dup 4 -1 roll min 0 max dup 4 1 roll sub min 0 max getinterval
+} doc def
+/LastResourceDir null def
+(A list of system resource
+directory names.)
+/SystemResources nullarray doc def
+(A list of application resource
+directory names.)
+/ApplicationResources nullarray doc def
+(A list of user resource
+directory names.)
+/UserResources nullarray doc def
+(-- [dir ...]
+Return the list of user, 
+application, and system
+resource directory names.)
+/ResourceDirs { UserResources ApplicationResources append SystemResources append } doc def
+/ResourceDirDict growabledict def
+/ResourceDirsChanged {
+    //StackDict /ResourceMgr known { NIL /ResourceDirsChange /ResourceMgr FindStack Send } if
+} def
+(directory --
+Given a directory name as a string,
+adds it to the user resource directory 
+list.)
+/AddResourceDir {
+    ExtendFileName //ResourceDirDict 1 index known { pop } {
+        /LastResourceDir 1 index store
+        //ResourceDirDict 1 index null put
+        [ 1 index ] UserResources append /UserResources exch store
+        dup (/HyperInit.ps) append dup NeWSFileReadable {
+            { { run } stopped pop } HyperLook send
+        } { pop } ifelse
+        ColorDisplay? not {
+            dup (/mono) append dup DirExists {
+                //ResourceDirDict 1 index null put
+                [ exch ] UserResources append /UserResources exch store
+            } { pop } ifelse
+        } if
+        pop ResourceDirsChanged
+    } ifelse
+} doc def
+(directory --
+Given a directory name as a string,
+removes it from the user resource 
+directory list.)
+/RemoveResourceDir {
+    ExtendFileName UserResources 1 index arrayindex {
+        UserResources exch arraydelete ColorDisplay? not {
+            1 index (/mono) append 2 copy arrayindex {
+                //ResourceDirDict 3 -1 roll undef
+                arraydelete
+            } { pop } ifelse
+        } if
+        /UserResources exch store
+        //ResourceDirDict 1 index undef
+        ResourceDirsChanged
+    } if
+    pop
+} doc def
+(directory --
+Given a directory name as a string,
+adds it to the application resource 
+directory list.)
+/AddApplicationResourceDir {
+    ExtendFileName ApplicationResources 1 index arraycontains? { pop } {
+        /LastResourceDir 1 index store
+        //ResourceDirDict 1 index null put
+        [ 1 index ] ApplicationResources append /ApplicationResources exch store
+        dup (/HyperInit.ps) append dup NeWSFileReadable {
+            { { run } stopped pop } HyperLook send
+        } { pop } ifelse
+        ColorDisplay? not {
+            dup (/mono) append dup DirExists {
+                //ResourceDirDict 1 index null put
+                [ exch ] ApplicationResources append /ApplicationResources exch store
+            } { pop } ifelse
+        } if
+        pop ResourceDirsChanged
+    } ifelse
+} doc def
+(directory --
+Given a directory name as a string,
+removes it from the application 
+resource directory list.)
+/RemoveApplicationResourceDir {
+    ExtendFileName ApplicationResources 1 index arrayindex {
+        ApplicationResources exch arraydelete ColorDisplay? not {
+            1 index (/mono) append 2 copy arrayindex {
+                //ResourceDirDict 3 -1 roll undef
+                arraydelete
+            } { pop } ifelse
+        } if
+        /ApplicationResources exch store
+        //ResourceDirDict 1 index undef
+        ResourceDirsChanged
+    } if
+    pop
+} doc def
+currentdict /ResourceDirDict undef
+/HLHOME HLHome (/) append def
+/OWHOME (OPENWINHOME) getenv (/) append def
+/HOME (HOME) getenv (/) append def
+(pathname -- dirname filename
+Given the path name of a file, returns
+the directory name, and the file name
+in that directory)
+/BaseName {
+    (/) anchorsearch not { //nullstring } if
+    exch {
+        (/) search { exch append 3 -1 roll exch append exch } {
+            1 index length 1 gt {
+                1 index dup length 1 sub get 47 eq {
+                    exch 0 1 index length 1 sub getinterval exch
+                } if
+            } if
+            exit
+            exit
+        } ifelse
+    } loop
+} doc def
+(filename -- extension
+Given a file name, return its extension
+after the last period.)
+/FileExtension {
+    { (/) search { pop pop } { exit } ifelse } loop
+    (.) search { pop pop { (.) search { pop pop } { exit } ifelse } loop (.) exch append } {
+        pop //nullstring
+    } ifelse
+} doc def
+(filename -- flag
+Given a file name, returns true if
+the file is readable.)
+/NeWSFileReadable {
+    dup () eq { pop false } {
+        { (r) file closefile } stopped { pop pop false } { true } ifelse
+    } ifelse
+} doc def
+(dirname -- flag
+Given a directory name, returns true
+if it exists, or false otherwise.)
+/DirExists {
+    dup //nullstring ne {
+        (test -d '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
+    } { pop false } ifelse
+} doc def
+(dirname -- flag
+Given a directory name, returns true
+if it is writeable, or false otherwise.)
+/DirWritable {
+    dup //nullstring ne {
+        dup (test -d '%' -a -w '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
+    } { pop false } ifelse
+} doc def
+(dirname -- flag
+Given a directory name, returns true
+if it is readable, or false otherwise.)
+/DirReadable {
+    dup //nullstring ne {
+        dup (test -d '%' -a -r '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
+    } { pop false } ifelse
+} doc def
+(filename -- flag
+Given a file name, returns true if
+it exists, or false otherwise.)
+/FileExists { (test -f '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq } doc def
+(filename -- flag
+Given a file name, returns true if
+it is readable, or false otherwise.)
+/FileReadable {
+    dup (test -f '%' -a -r '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
+} doc def
+(filename -- flag
+Given a file name, returns true if
+it is executable, or false otherwise.)
+/FileExecutable {
+    dup (test -f '%' -a -x '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
+} doc def
+(filename -- flag
+Given a file name, returns true if
+it is writeable, or false otherwise.)
+/FileWritable {
+    dup (test -f '%' -a -w '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
+} doc def
+(filename -- flag
+Given a file name, returns true if it
+could be created, or false otherwise.)
+/FileCreatable { dup FileExists { FileWritable } { BaseName pop DirWritable } ifelse } doc def
+([name ...] filename -- null|filename'
+Given a list of file names, and a
+partial file name, extend it as much
+as possible to the best matching file
+name in the list, or return null if
+none match.)
+/ExtendFileFromList {
+    null 3 -1 roll {
+        2 index anchorsearch {
+            pop 1 index null eq { exch pop } {
+                2 copy 2 copy length exch length min 0 0 1 4 -1 roll 1 sub {
+                    3 index 1 index get 3 index 3 -1 roll get ne { exit } if
+                    1 add
+                } for
+                3 1 roll pop pop exch pop 0 exch getinterval
+            } ifelse
+        } { pop } ifelse
+    } forall
+    exch pop
+} doc def
+(filename -- filename'
+Given a filename, extend it to a 
+full path name by expanding ~user
+and $ENV expressions, and searching
+the resource directories for the
+file.)
+/ExtendFileName {
+    dup (/) anchorsearch { pop pop } {
+        (~/) anchorsearch { pop exch pop (HOME) getenv (/) append exch append } {
+            (~) anchorsearch {
+                pop pop dup (/bin/csh -c "echo %" 2> /dev/null) sprintf pipe pop 512 string readline pop dup length 0 gt {
+                    exch
+                } if
+                pop
+            } {
+                ($) anchorsearch {
+                    pop (/) search { exch pop } { nullstring exch } ifelse
+                    dup (HLHOME) eq { pop //HLHOME exch append exch } {
+                        { getenv } stopped { pop } { (/) append exch append exch } ifelse
+                    } ifelse
+                    pop
+                } { pop dup length 0 gt { ResourceDirs (r) filepathopen { pop } if } if } ifelse
+            } ifelse
+        } ifelse
+    } ifelse
+    (/tmp_mnt/) anchorsearch { pop (/) exch append } if
+    { (//) search { exch pop (/) append exch append } { exit } ifelse } loop
+    { (/./) search { exch pop (/) append exch append } { exit } ifelse } loop
+    {
+        dup length 2 lt { exit } if
+        dup dup length 1 sub get 47 ne { exit } if
+        0 1 index length 1 sub getinterval
+    } loop
+} doc def
+(file -- file'
+Given a full path name, retract
+any known directory names.)
+/RetractFileName {
+    //HLHOME anchorsearch { pop } {
+        //OWHOME anchorsearch { pop ($OPENWINHOME/) exch append } {
+            //HOME anchorsearch { pop (~/) exch append } if
+        } ifelse
+    } ifelse
+} doc def
+currentdict /HLHOME undef
+currentdict /HOME undef
+currentdict /OWHOME undef
+(imagefilename -- canvas|null
+Read an image. Images are cashed in 
+the ImageDict. The image is read using
+'readcanvas'. If this fails, a conversion
+is attempted. For example: if you try to
+load a file in HIPS format and the file has
+a '.hips' extention it will execute 
+"hips2img" to convert the hips image to
+a raster format.)
+/LoadImage {
+    ExtendFileName dup FileReadable {
+        { readcanvas } stopped {
+            dup FileExtension (.) anchorsearch { pop } if
+            (%2img) sprintf ExtendFileName dup FileExecutable {
+                (% %) sprintf { pipe } stopped { pop null } {
+                    pop { readcanvas } stopped { pop null } if
+                } ifelse
+            } { pop pop null } ifelse
+        } if
+    } { pop null } ifelse
+} doc def
+( canvas -- width height
+Return the size of a canvas in
+pixels.)
+/ImageDims {
+    //STR cvs (,) search pop pop pop (,) search 4 2 roll pop pop pop (x) search pop exch pop cvi
+        exch cvi
+} doc def
+(canvas -- width
+Return the width of a canvas
+in pixels.)
+/ImageWidth { ImageDims pop } doc def
+(canvas -- height
+Return the height of a canvas
+in pixels.)
+/ImageHeight { ImageDims exch pop } doc def
+(-- str
+Return a string that is the command
+that reads a drawing and prints it.)
+/PrintCmd { (% | %) [ (drawps) ExtendFileName PrinterCmd ] sprintf } doc def
+(-- filename
+Returns the name of the file from which
+to load the HyperLook user parameters.)
+/ParamFile { (HOME) getenv (/stacks/.hyperlook) append } doc def
+(--
+Load the HyperLook user parameters.)
+/LoadParam { { { HyperLook begin ParamFile run end } stopped } fork waitprocess pop } def
+(--
+Save the HyperLook user parameters.)
+/SaveParam {
+    ParamFile dup FileCreatable {
+        dup (w) file Param {
+            2 copy writeobj 1 index (	) writestring 1 index HyperLook 3 -1 roll get writeobj dup ( def
+) writestring
+        } forall
+        closefile
+    } { pop } ifelse
+} def
+/BOUNDDICT 30 dict begin
+    10 { exch 1 add exch 0 add } def
+    1011 { exch 1 add exch 0 add } def
+    1010 { exch 1 add exch 0 add } def
+    1000 { exch 1 add exch 1 sub } def
+    1110 { exch 1 add exch 1 sub } def
+    100 { exch 0 add exch 1 sub } def
+    1101 { exch 0 add exch 1 sub } def
+    1100 { exch 0 add exch 1 sub } def
+    /boundingpoint {
+        2 copy -1 add exch 1 add exch pointinpath 3 1 roll 2 copy -1 add exch -1 add exch pointinpath 3 1 roll 2 copy 1 add exch 1 add exch pointinpath 3 1 roll 2 copy 1 add exch -1 add exch pointinpath 3 1 roll 6 2 roll 0 4 {
+            10 mul exch { 1 add } if
+        } repeat
+        currentdict 1 index known { currentdict exch get exec } { pop } ifelse
+        cvi exch cvi exch
+    } def
+    currentdict end
+    def
+    (-- executable-array
+This awful little program attempts 
+to compute the enclosing path for any
+path.)
+    /boundingpath {
+        //BOUNDDICT begin
+            mark { boundingpoint /moveto load } { boundingpoint /lineto load } {
+                /curveto load
+            } { /closepath load } { pathforall } stopped {
+                pathbbox points2rect newpath
+                rectpath compilepath
+            } { counttomark packedarray exch pop cvx newpath } ifelse
+        end
+    } doc def
+    (-- executable-array
+Returns the current path as
+a procedure that reproduces
+the same path.)
+    /compilepath {
+        //nullarray { /moveto load 3 array astore append } {
+            /lineto load 3 array astore append
+        } { /curveto load 7 array astore append } { /closepath load 1 array astore append } {
+            pathforall
+        } stopped { pathbbox points2rect newpath rectpath compilepath } { cvx newpath } ifelse
+    } doc def
+    currentdict /BOUNDDICT undef
+    /GrabScreen {
+        0 0 ScreenWidth ScreenHeight 8 4 roll EnsureRectInRect gsave
+        hlframebuffer setcanvas
+        4 2 roll translate
+        0 0 3 index 3 index rectpath hlframebuffer V2? not { SystemCM } if
+        newcanvas dup reshapecanvas
+        dup /Transparent false put
+        dup /SaveBehind true put
+        dup canvastotop dup /Mapped true put
+        dup /Retained true put
+        dup /Mapped false put
+        grestore
+    } def
+    currentdict /STR undef

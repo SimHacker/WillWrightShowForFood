@@ -1,0 +1,66 @@
+BeginDrawing
+MX 0 0 524.0 340.0 false BL false WH 1 DR [
+MX 0.00000 0.00000 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL true 1 0.72 0.65 0.6 1 RE
+MX 0 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 0 16 ] [ 16 16 ] [ 16 8 ]
+[ 8 8 ] [ 8 0 ] [ 0 0 ] ] PO
+MX 8 8 508 308 true BL true 1 0.89 0.76 1 1 RE
+MX 508 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [ [ 16 16 ] [ 16 0 ] [ 8 0 ]
+[ 8 8 ] [ 0 8 ] [ 0 16 ] ] PO
+MX 0 0 524 340 true BL false WH 1 RE
+] ME
+MX 25.0000 319.000 146 21 false BL false WH 1 (newsdev) (HyperNeWS drawing) 
+(--) [0 0 146 21] [0 0 146 21] EPSS
+{ gsave gsave (Helvetica-BoldOblique) cvn findfont [ 16.0 0.0 0.0 16.0 0.0 0.0
+] makefont setfont newpath 0 0 moveto 0 20 rlineto 145 0 rlineto 0 -20 rlineto
+closepath clip newpath 1 0.72 0.65 setrgbcolor 0 0 moveto 0 20 rlineto 145 0
+rlineto 0 -20 rlineto closepath fill 0 0 0 setrgbcolor 4 -2 moveto 0 18 rlineto
+141 0 rlineto 0 -18 rlineto closepath clip newpath gsave newpath 1 0.72 0.65
+setrgbcolor 1 -2 moveto 0 18 rlineto 142 0 rlineto 0 -18 rlineto closepath fill
+grestore 0 0 0 setrgbcolor 4 2.0 moveto 0 0 rmoveto gsave (CanDemo) show
+grestore grestore grestore }
+EPS
+MX 469.000 319.000 21.0 21.0 false BL false WH 1 (newsdev) (HyperNeWS drawing)
+(--) [0 0 21.0 21.0] [0 0 21.0 21.0] EPSS
+{ gsave gsave 0 1 moveto 0 19.0 rlineto 19.0 0 rlineto 0 -19.0 rlineto
+closepath clip newpath clippath 1 0.72 0.65 setrgbcolor fill matrix
+currentmatrix [ 1 0 0 1 0.0 0.0 ] concat 0 0 moveto 0 16.0 rlineto 16.0 0
+rlineto 0 -16.0 rlineto closepath setmatrix newpath 0.0 2.0 translate gsave
+newpath matrix currentmatrix [ 1 0 0 1 0.0 0.0 ] concat newpath matrix
+currentmatrix [ 1 0 0 1 4.0 4.0 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0
+setrgbcolor stroke newpath grestore setmatrix newpath matrix currentmatrix [ 1
+0 0 1 8.0 0.0 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0 setrgbcolor stroke
+newpath grestore setmatrix newpath matrix currentmatrix [ 1 0 0 1 4.0 0.0 ]
+concat 0 0 moveto 12 12 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore
+setmatrix newpath matrix currentmatrix [ 1 0 0 1 0.0 4.0 ] concat 0 0 moveto 12
+12 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath
+matrix currentmatrix [ 1 0 0 1 0.0 8.0 ] concat 0 0 moveto 8 8 lineto gsave 0 0
+0 setrgbcolor stroke newpath grestore setmatrix setmatrix grestore grestore
+grestore }
+EPS
+MX 405.000 19.0000 101.0 26.0 false BL false WH 1 (newsdev) (HyperNeWS drawing)
+(--) [0 0 101.0 26.0] [0 0 101.0 26.0] EPSS
+{ gsave gsave gsave 1 1 1 setrgbcolor matrix currentmatrix 0 1 translate 10 0
+moveto 99.0 0 99.0 24.0 10 arcto pop pop pop pop 99.0 24.0 0 24.0 10 arcto pop
+pop pop pop 0 24.0 0 0 10 arcto pop pop pop pop 0 0 99.0 0 10 arcto pop pop pop
+pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke
+grestore clip newpath (Times-Roman) cvn findfont [ 18.0 0.0 0.0 18.0 0.0 0.0 ]
+makefont setfont 50.0 7.4998 moveto -19.4936 0.0 rmoveto (Clear) show grestore
+grestore grestore }
+EPS
+MX 34.0 284.0 354.0 -238.0 true BL true WH 1 RE
+MX 35.0000 44.0000 351.0 241.0 false BL false WH 1 (newsdev) (HyperNeWS\
+ drawing) (--) [0 0 351.0 241.0] [0 0 351.0 241.0] EPSS
+{ gsave gsave 0 1 0 setrgbcolor 20 20 moveto 0 200.0 rlineto 310.0 0 rlineto 0
+-200.0 rlineto closepath fill grestore gsave 0 0 0 setrgbcolor 44.0 196.0 10 0
+360 arc fill grestore gsave 0 0 0 setrgbcolor 82.0 96.0 10 0 360 arc fill
+grestore gsave 0 0 0 setrgbcolor 136.0 156.0 10 0 360 arc fill grestore gsave 0
+0 0 setrgbcolor 210.0 192.0 10 0 360 arc fill grestore gsave 0 0 0 setrgbcolor
+291.0 149.0 10 0 360 arc fill grestore gsave 0 0 0 setrgbcolor 276.0 54.0 10 0
+360 arc fill grestore gsave 0 0 0 setrgbcolor 196.0 38.0 10 0 360 arc fill
+grestore gsave 0 0 0 setrgbcolor 184.0 100.0 10 0 360 arc fill grestore gsave 0
+0 0 setrgbcolor 236.0 140.0 10 0 360 arc fill grestore gsave 0 0 0 setrgbcolor
+96.0 58.0 10 0 360 arc fill grestore grestore }
+EPS
+] ME
+EndDrawing

@@ -1,0 +1,429 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (TuringInfo) BO
+DS (Tue 1 Aug 1989 17:17) (Thu 20 Sep 1990 11:50) 325 264 false false false
+false true 400 300 (arthur) null 1 49 BD
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 0.75 1 RE
+MX 25 340.5 136 74 false BL true 0.71 0.61 0.68 1 1 RE
+1.035 0 0 1.026 61.9729 358.5 80.2053 45.7949 true 0.76 0.76 0.76 0 false WH 1
+/Helvetica-Bold /Left [ (uring) ] TE
+0.1654 0 0 0.197 35.03 394.76 96 24 true 1 0.5 0.56 0 true 1 0.5 0.56 0 1 RE
+0.1654 0 0 0.197 55.3898 394.76 96 24 true 0.6 0.66 1 0 true 0.6 0.66 1 0 1 RE
+0 0.1654 -0.197 0 55.3898 376.6249 96 24 true 0.76 0.76 0.76 0 true 0.76 0.76
+0.76 0 1 RE
+0.1654 0 0 0.197 46.3408 368.719 82.2949 24 true 0.95 0.9 0.52 0 true 0.95 0.9
+0.52 0 1 RE
+MX 72 352.5 556 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ /Button (#7) BO
+26 60 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (More) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /GoNextCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /EditText (#3) BO
+81 290 469 32 /Times-BoldItalic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Helping Industry Today with the  Technology of Tomorrow.) ] () /Left false 0 0
+0 0 0 1 [ [ 0 56 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0
+10 32 SD
+DD
+DO
+$
+/EditText (#4) BO
+79 106 522 167 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (The\
+ Turing Institute offers integrated research and teaching programs in advanced\
+ intelligent technologies - in particular, logic programming, computer vision,\
+ robotics and expert sytems. ) () (Its role is to explore and make accessible\
+ new problem solving capabilities and tools and to assist with their\
+ assimilation by industry.) ] () /Left false 0 0 0 0 0 7 [ [ 0 70 0 ] [ 70 60 0
+] [ 130 58 0 ] [ 0 0 1 ] [ 0 63 2 ] [ 63 73 2 ] ] true false false false true
+0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (#36) BO
+431 18 198 111 /Times-Roman 14 BL 0.896 0.896 0.896 0.5 true false [ (The Turing\
+ Institute) (George House) (36 North Hanover Street) (Glasgow G1 2AD) (United\
+ Kingdom) (E-mail: newsdev@turing.ac.uk) ] () /Left false 0 0 0 0 0 6 [ [ 0 20 0
+] [ 0 12 1 ] [ 0 23 2 ] [ 0 14 3 ] [ 0 14 4 ] [ 0 28 5 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#8) BO
+11 #g [ /Button (#42) BO
+70 113 561 5 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 556 0 false BL false WH 1 DR [
+MX 0 0 556 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (#9) BO
+412 181 209 201 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 204 196 false BL false WH 1 DR [
+MX 0 0 204 196 false BL false WH 1 DR [
+MX 2 0 196 196 false BL false WH 4 (share/images/turing.img) IM
+MX 0 172 52 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 144 172 60 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/EditText (StaticText) BO
+80 73 314 209 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (The Turing\
+ Institute was established in 1983 as a not-for-profit company named in the\
+ honor of the late Alan Turing, the distinguished British mathematician and\
+ logician, whose work has had a lasting influence on the foundations of modern\
+ computing.) ] () /Left false 0 0 0 0 0 10 [ [ 0 40 0 ] [ 40 39 0 ] [ 79 42 0 ]
+[ 121 40 0 ] [ 161 39 0 ] [ 200 39 0 ] [ 239 10 0 ] ] true false false false
+true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#38) BO
+416 35 193 49 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 188 44 false BL false WH 1 DR [
+MX 0 0 188 44 false BL false WH 1 DR [
+MX 0 0 44 44 false BL false WH 4 (share/images/turing.img) IM
+MX 48 0 44 44 false BL false WH 4 (share/images/turing.img) IM
+MX 96 0 44 44 false BL false WH 4 (share/images/turing.img) IM
+MX 144 0 44 44 false BL false WH 4 (share/images/turing.img) IM
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#11) BO
+11 #g [ /Button (#43) BO
+70 113 561 5 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 556 0 false BL false WH 1 DR [
+25 #g ] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (#12) BO
+382 184 249 197 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 244 192 false BL false WH 1 DR [
+MX 0 0 244 192 false BL false WH 1 DR [
+MX 9.5 0 216 192 false BL false WH 4 (share/images/dm.img) IM
+MX 0 168.5 68 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 192 168.5 52 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/EditText (#13) BO
+89 172 228 74 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Professor\
+ Donald Michie, ) (Chief Scientist and founder of the Turing Institute.) ] ()
+/Left false 0 0 0 0 0 3 [ [ 0 25 0 ] [ 0 31 1 ] [ 31 21 1 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#39) BO
+391 33 225 49 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 220 44 false BL false WH 1 DR [
+MX 0 0 220 44 false BL false WH 1 DR [
+MX 0 0 52 44 false BL false WH 4 (share/images/dm.img) IM
+MX 56 0 52 44 false BL false WH 4 (share/images/dm.img) IM
+MX 112 0 52 44 false BL false WH 4 (share/images/dm.img) IM
+MX 168 0 52 44 false BL false WH 4 (share/images/dm.img) IM
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#45) BO
+11 #g [ /Button (#46) BO
+365 170 249 213 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14
+/Drawing BD
+MX 0 0 244 208 false BL false WH 1 DR [
+MX 0 0 244 208 false BL false WH 1 DR [
+MX 21 0 208 208 true BL true WH 1 (share/images/arthur.img) IM
+MX 0 182.5 52 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 168 182.5 76 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/Button (#47) BO
+70 113 561 5 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing 
+BD
+MX 0 0 556 0 false BL false WH 1 DR [
+25 #g ] ME
+ED
+32 SD
+DD
+DO
+$
+/EditText (#48) BO
+89 146 280 110 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Arthur A.\
+ van Hoff) (PhD student at the Turing Institute and author of HyperNeWS.) ] ()
+/Left false 0 0 0 0 0 5 [ [ 0 18 0 ] [ 0 36 1 ] [ 36 24 1 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#49) BO
+378 27 225 57 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 220 52 false BL false WH 1 DR [
+MX 0 0 220 52 false BL false WH 1 DR [
+MX 0 0 52 52 true BL true WH 1 (share/images/arthur.img) IM
+MX 56 0 52 52 true BL true WH 1 (share/images/arthur.img) IM
+MX 112 0 52 52 true BL true WH 1 (share/images/arthur.img) IM
+MX 168 0 52 52 true BL true WH 1 (share/images/arthur.img) IM
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#20) BO
+11 #g [ /Button (#21) BO
+310 355 170 55 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 166.3031 48.592 false BL false WH 1 DR [
+MX 0 0 166.3031 48.592 false BL false WH 1 DR [
+MX 46.304 0 119.998 34.8 true 0.76 0.76 0.76 0 false WH 1 /Courier-Bold /Left [ 
+(RESEARCH) ] TE
+0.633 0 0 0.554 0 6.591 67.9553 75.8186 false BL false WH 1 DR [
+0.492 -0.087 0.087 0.492 4 64 96 24 false BL true 0.95 0 0 0 1 RE
+-0.044 -0.498 0.498 -0.044 56 72 96 24 false BL true 0.6 0.6 0.95 1 1 RE
+0.087 0.492 -0.492 0.087 12 12 96 24 false BL true 0.76 0.76 0.76 0.79 1 RE
+0.5 0 0 0.5 0 0 96 24 false BL true 0.95 0.9 0.52 1 1 RE
+] ME
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/EditText (#22) BO
+70 85 560 250 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Research\
+ at the Turing Institute is concentrated in the overlapping areas of expert\
+ systems, machine learning, computer vision, and advanced robotics.) () (The\
+ Institute is involved in a wide range of research and development contracts.\
+ Clients currently include an oil company, a large international financial\
+ institution, the US Army, the European Space Agency, and several major\
+ engineering and manufacturing groups.) () (The Turing Institute is also\
+ involved in a number of contracts associated with Phase II of ESPRIT.) ] ()
+/Left false 0 0 0 0 0 12 [ [ 0 77 0 ] [ 77 73 0 ] [ 0 0 1 ] [ 0 70 2 ] [ 70 75 2
+] [ 145 75 2 ] [ 220 43 2 ] [ 0 0 3 ] [ 0 74 4 ] [ 74 24 4 ] ] true false false
+false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#23) BO
+11 #g [ /Button (#24) BO
+315 355 175 60 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 171.5781 55.7639 false BL false WH 1 DR [
+MX 0 0 171.5781 55.7639 false BL false WH 1 DR [
+0.563 0 0 0.4922 0 7.765 92.4258 97.47 false BL false WH 1 DR [
+0 0.5 -0.5 0 12 0 96 24 false BL true 0.95 0 0 0 1 RE
+0.129 0.483 -0.483 0.129 80 48 96 24 false BL true 0.6 0.6 0.95 1 1 RE
+0.5 0 0 0.5 16 36 96 24 false BL true 0.76 0.76 0.76 0.79 1 RE
+0 -0.5 0.5 0 68 48 96 24 false BL true 0.95 0.9 0.52 1 1 RE
+] ME
+MX 51.5803 0 119.998 34.8 true 0.76 0.76 0.76 0 false WH 1 /Courier-Bold /Left [
+(TRAINING) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+/EditText (#25) BO
+70 130 560 205 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (A wide\
+ selection of short 2 and 3 day courses covering all aspects of AI and expert\
+ systems is offered at the Turing Institute. The Institute is one of 2 official\
+ journeyman centers in the UK.) () (A particular strength of the Institute is\
+ provision of training and consultancy on the use of expert system shells and\
+ their suitability for particular applications.) ] () /Left false 0 0 0 0 0 9 [
+[ 0 77 0 ] [ 77 77 0 ] [ 154 38 0 ] [ 0 0 1 ] [ 0 80 2 ] [ 80 72 2 ] [ 152 13 2
+] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#26) BO
+11 #g [ /EditText (#27) BO
+75 105 555 230 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (The\
+ Turing Institute Affiliate Schemes are designed to suit individual\
+ organizational requirements, ranging from Library Affilliateship, providing\
+ access to the comprehensive AI Library and Information Services, to the Full\
+ Affiliate Scheme, which covers all of the facilities provided by the\
+ Institute.) ] () /Left false 0 0 0 0 0 11 [ [ 0 71 0 ] [ 71 76 0 ] [ 147 72 0 ]
+[ 219 74 0 ] [ 293 10 0 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH
+0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#28) BO
+320 355 300 55 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 294.17 50.5 false BL false WH 1 DR [
+MX 0 0 294.17 50.5 false BL false WH 1 DR [
+0.604 0 0 0.512 0 7.5 48 84 false BL false WH 1 DR [
+0.5 0 0 0.5 0 0 96 24 false BL true 0.95 0 0 0 1 RE
+0.5 0 0 0.5 0 24 96 24 false BL true 0.6 0.6 0.95 1 1 RE
+0 0.5 -0.5 0 48 36 96 24 false BL true 0.76 0.76 0.76 0.79 1 RE
+0.5 0 0 0.5 0 12 96 24 false BL true 0.95 0.9 0.52 1 1 RE
+] ME
+MX 39.1719 0 254.998 34.8 true 0.76 0.76 0.76 0 false WH 1 /Courier-Bold /Left [
+(AFFILIATE SCHEMES) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#29) BO
+11 #g [ /EditText (#30) BO
+75 85 555 255 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (The Turing\
+ Institute has developed the worlds largest library dedicated to AI and related\
+ subjects.) () (Services and facilities include:) (- An online database\
+ containing abstracts of over 8,000 research reports,) (   16,000 journal\
+ articles, 16,000 conference papers, and 8,000 textbooks) (   and collected\
+ works.) (- Access to major online hosts.) (- A weekly accessions list showing\
+ a selection of new acquisitions.) ] () /Left false 0 0 0 0 0 12 [ [ 0 75 0 ] [
+75 24 0 ] [ 0 0 1 ] [ 0 32 2 ] [ 0 73 3 ] [ 0 73 4 ] [ 0 23 5 ] [ 0 31 6 ] [ 0
+67 7 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#31) BO
+315 355 170 50 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 167.217 42.8264 false BL false WH 1 DR [
+MX 0 0 167.217 42.8264 false BL false WH 1 DR [
+0.766 0 0 0.75 0 5.823 64 49.3577 false BL false WH 1 DR [
+0 0.5 -0.5 0 12 0 96 24 false BL true 0.95 0 0 0 1 RE
+0.087 0.492 -0.492 0.087 28 0 96 24 false BL true 0.6 0.6 0.95 1 1 RE
+0 0.5 -0.5 0 64 0 96 24 false BL true 0.76 0.76 0.76 0.79 1 RE
+0 0.5 -0.5 0 48 0 96 24 false BL true 0.95 0.9 0.52 1 1 RE
+] ME
+MX 62.2179 0 104.9988 34.8 true 0.76 0.76 0.76 0 false WH 1 /Courier-Bold /Left [
+(LIBRARY) ] TE
+] ME
+] ME
+ED
+32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+/Card (#32) BO
+11 #g [ /Button (#33) BO
+460 70 170 265 /Times-Roman 18 BL 1 1 1 0.75 true false 0 (Button) 10 14 /Drawing
+BD
+MX 0 0 165.1992 261.76 false BL false WH 1 DR [
+0.7372 0 0 0.731 0 0 224 358 true BL true WH 1 (share/images/Eye.hips) IM
+] ME
+ED
+32 SD
+DD
+DO
+$
+/EditText (#34) BO
+75 100 375 235 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (HIPS is a\
+ set of image processing modules which together provide a powerful suite of\
+ tools for those interested in research, system development and teaching.) () 
+(HIPS integrates with HyperNeWS via the drawing tool and 'drawps'.) () (For\
+ details contact Douglas Scoular.) (E-Mail dug@turing.ac.uk) ] () /Left false 0
+0 0 0 0 11 [ [ 0 48 0 ] [ 48 53 0 ] [ 101 47 0 ] [ 148 9 0 ] [ 0 0 1 ] [ 0 47 2
+] [ 47 18 2 ] [ 0 0 3 ] [ 0 36 4 ] [ 0 23 5 ] ] true false false false true 0.6
+0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ /Button (ReadyButton) BO
+26 25 130 25 /Helvetica 18 BL 1 0.72 0.65 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    MyStack HideStack
+} def
+$
+] { 0 0 moveto 0 433 lineto 673 433 lineto 673 0 lineto closepath }
+32 SD
+DD
+DO
+$
+HNEnd

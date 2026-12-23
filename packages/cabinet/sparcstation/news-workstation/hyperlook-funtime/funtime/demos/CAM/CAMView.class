@@ -1,0 +1,111 @@
+/SharedView FindBaseClass [] classbegin
+  /Width 128 def
+  /Height 128 def
+
+  /MyView /CAMFuture def
+
+  /ConnectModel {
+    /ModelCanvas unpromote
+%    /ConnectModel super send
+  } def
+
+  /OnOpen {
+    /ModelCanvas unpromote
+    /OnOpen super send
+  } def
+
+  /ModelCanvas {
+    shareddict /SharedModels {nulldict} ?get
+    MyView {null} ?get
+    dup null ne {
+      dup /canvas {null} ?get
+      dup null ne { self /ModelCanvas 2 index put } if
+    } if
+  } def
+
+  /Updates 0 def
+
+  /UpdateModel {
+    /Updates Updates 1 add def
+    Opened {PaintView} {
+      pop pop pop pop
+    } ifelse
+  } def
+
+  /Button null def
+
+  /X0 0 def /Y0 0 def
+
+  /OnAdjust { OnMouse } def
+
+  /OnMouse {
+    gsave
+      SetCanvas
+      Width Height scale
+      LastEvent begin XLocation YLocation Name end
+      /Button exch def /Y0 exch def /X0 exch def
+      /Pixel
+        /CAM
+	Button PointButton eq { /LeftPixel } { /MiddlePixel } ifelse
+	FindObject
+	/Value get
+      def
+      DoMouse
+    grestore
+  } def
+
+  /DoMouse { % x y => -
+    X0 Y0 { pop pop
+      gsave
+	currentcursorlocation /DragY exch def /DragX exch def
+	[ [ /CAM /LineWidth FindObject /Value get
+	    X0 Y0 DragX DragY
+	    Pixel
+	    { setpixel
+	      1 setlinecap
+	      moveto lineto
+	      matrix setmatrix setlinewidth
+	      stroke
+	    }
+	  ] /PaintOnModel
+	] /JournalSend Self Send
+	/X0 DragX def /Y0 DragY def
+      grestore
+    } GetAnimated waitprocess pop
+  } def
+
+  /PaintOnModel { % ... {proc} => -
+    ModelCanvas null ne {
+      gsave
+	ModelCanvas setcanvas
+	/grab ModelCanvas send
+	exec
+	ModelCanvas /ungrab 1 index send
+	/kick 1 index send
+	0 0 0 0 /update ModelCanvas send
+      grestore
+    } if
+  } def
+
+  /PasteDrawing { % - => -
+    [/Drawing] /Get /Clipboard Send
+  } def
+
+  /ClipboardDrawingData { % drawing --
+    { { 10 {pause} repeat
+	dup begin 1 w div 1 h div scale end
+        { 0 0 moveto DrawDrawing } fork
+	dup /ProcessName (CAN Drawing Paste Drawer) put
+	waitprocess pop pop
+      } PaintOnModel
+    } fork /ProcessName (CAM Drawing Paste Handler) put
+    pop
+  } def
+
+  /GenDraw {
+    { 10 {pause} repeat
+      /GenDraw super send
+    } PaintOnModel
+  } def
+
+classend

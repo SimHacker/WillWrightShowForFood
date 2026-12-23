@@ -1,0 +1,2 @@
+install: .RECURSIVE images install Makefile ../../Makefile.param
+clean: .RECURSIVE images clean Makefile ../../Makefile.param

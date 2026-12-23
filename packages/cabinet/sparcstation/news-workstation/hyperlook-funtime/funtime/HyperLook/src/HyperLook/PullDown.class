@@ -1,0 +1,190 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/PullDown.class: pull-down menus
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/PullDown.class;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /CardObject FindBaseClass [ ] classbegin
+    /Matrix [ 1 0 0 1 100 50 ] def
+    /Width 140 def
+    /Height 25 def
+    /Visible? true def
+    (The size of the shadow.) /ShadowSize 3 doc inst pers def
+    (The color of the shadow.) /ShadowColor 0.6 0.6 0.6 rgbcolor doc inst pers def
+    (The color of the menu.) /MenuFillColor 1 1 1 rgbcolor doc pers def
+    (True if the label is to be changed
+when the user makes a selection.)
+    /SetLabel? true doc inst pers def
+    (A list of menu items. A single '-'
+will appear as a horizontal line.)
+    /Value [ (one) (two) (three) (-) (four) (	five) (	six) (seven) ] doc def
+    /Label (pulldown) def
+    (True if the pulldown's value has been changed.) /Changed? false doc def
+    (The name of the font which is used
+to display text in the menu.)
+    /MenuFontName /LucidaSans pers doc def
+    (The size of the font \(in points\) which
+is used to display text in the menu.)
+    /MenuFontSize 14 doc pers def
+    /ClassDocumentation (This is the pulldown menu class.) def
+    /ClassHelpText (This is a pulldown menu. Hold down the mouse to see the menu.) def
+    (--
+Draw the label of the object. Usually
+called after a 'SetValue'.)
+    /DrawValue {
+        NeedsDraw? {
+            gsave
+            1 ShadowSize Width 1 sub ShadowSize sub Height 1 sub ShadowSize sub rectpath gsave
+            FillColor SetColor fill
+            grestore
+            Clip Color SetColor SetFont Width ShadowSize sub 2 div Height ShadowSize add 2 div
+                FontSize 2 div sub currentfont fontdescent 2 div add moveto
+            Label cshow grestore
+        } if
+    } doc def
+    (--
+Draw the object.)
+    /Draw {
+        NeedsDraw? {
+            gsave
+            ShadowSize 0 gt {
+                ShadowSize 0 Width ShadowSize sub ShadowSize 1 sub rectpath Width ShadowSize sub 1
+                    add 0 ShadowSize 1 sub Height ShadowSize sub rectpath ShadowColor SetColor fill
+            } if
+            0 ShadowSize Width ShadowSize sub Height ShadowSize sub rectpath Color SetColor stroke
+            DrawValue grestore
+        } if
+    } doc def
+    /MenuItemString {
+        dup Value length lt {
+            Value exch get {
+                dup length 0 eq { exit } if
+                dup 0 get dup 32 ne exch 9 ne and { exit } if
+                1 1 index length 1 sub getinterval
+            } loop
+        } { pop () } ifelse
+    } def
+    /MenuItemIndent {
+        dup Value length lt {
+            Value exch get 0 {
+                exch 2 copy length ge { pop exit } if
+                2 copy exch get dup 32 ne exch 9 ne and { pop exit } if
+                exch 1 add
+            } loop
+        } { pop -1 } ifelse
+    } def
+    (menulist -- menu
+Creates a real live menu from the
+list of strings. Indented items
+are magically put into submenus at
+the appropriate depths.)
+    /CreateMenu {
+        /new HLMenu send
+        dup /MenuFontName MenuFontName Font2Family /Bold Family2Font put
+        dup /MenuFontSize MenuFontSize put
+        dup /MenuColor Color put
+        dup /MenuFillColor MenuFillColor put
+        dup /MenuShadowColor ShadowColor put
+        dup /MenuShadowWidth ShadowSize 1 sub 0 max put
+    } doc def
+    (-- menu
+Makes a nested set of menus from the 
+pulldown's list of strings.)
+    /MakeMenu {
+        [ I Value length lt {
+            10 dict begin
+                /INDENT I MenuItemIndent def
+                {
+                    I MenuItemString dup (-) eq { pop MenuLine } {
+                        MenuActive [ S 3 index append /DoSelect cvx ] cvx
+                    } ifelse
+                    /I I 1 add store
+                    I Value length ge { exit } if
+                    I MenuItemIndent INDENT gt {
+                        pop S 2 index append (:) append /S exch def
+                        MakeMenu currentdict /S undef
+                    } if
+                    I Value length ge { exit } if
+                    I MenuItemIndent INDENT lt { exit } if
+                } loop
+            end
+        } if
+        ] CreateMenu
+    } doc def
+    (-- menu
+Returns the pulldown menu.)
+    /TheMenu {
+        0 Value { length add } forall
+        0 eq { [ (no choices) MenuInActive { } ] CreateMenu } {
+            10 dict begin
+                /S nullstring def
+                /I 0 def
+                MakeMenu end
+                dup /MenuMinWidth Width ShadowSize sub 1 add 50 max 200 min put
+        } ifelse
+        Self /TheMenu 2 index put
+    } doc def
+    (string --
+Called when a menu item is selected.)
+    /DoSelect {
+        SetCanvas initgraphics SetLabel? {
+            dup { (:) search { pop pop } { exit } ifelse } loop
+            /Label exch store
+            DrawValue
+        } if
+        /Changed? true promote [ exch ] /Action Self Send
+    } doc def
+    (--
+Called when the user clicks the left mouse
+button in this pulldown. Pop up a menu.)
+    /OnMouse {
+        SetCanvas initgraphics Self TheMenu hlframebuffer setcanvas
+        MyCanvas getcanvaslocation Matrix 4 get Matrix 5 get xyadd ShadowSize add 1 sub /showxy 4 -1
+            roll send
+        SetCanvas initgraphics pause
+    } doc def
+    (--
+Called when the pulldown is resized.
+Throw away the menu.)
+    /OnSize { Self /TheMenu undef } doc def
+    (text --
+Set the menu of the object.)
+    /SetMenu {
+        dup type /stringtype eq { Str2Text } if
+        [ exch { dup () eq { pop } if } forall
+        ] dup length 0 eq { pop [ () ] } if
+        dup length Value length eq {
+            true 0 1 3 index length 1 sub {
+                2 index 1 index get Value 3 -1 roll get ne { not exit } if
+            } for
+        } { false } ifelse
+        not { /Value exch store Self /TheMenu undef } { pop } ifelse
+    } doc def
+    (name/string/list --
+If the argument is a name or a string the
+label of the object is changed. If the
+argument is a list of strings, then
+the menu is changed.)
+    /SetValue {
+        /Changed? unpromote dup type /nametype eq { dup length string cvs } if
+        dup type /stringtype eq {
+            dup Label ne { /Label exch store DrawValue } { pop } ifelse
+        } { SetMenu } ifelse
+    } doc def
+classend

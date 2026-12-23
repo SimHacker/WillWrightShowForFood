@@ -1,0 +1,16 @@
+BeginDrawing
+MX 0 0 209 207 false BL false WH 1 DR [
+MX 8 45 100 140 true BL true 0.5 0.5 0.5 0.29 1 RE
+MX 0 53 100 140 true BL true WH 1 RE
+MX 8 57 82.0481 123.9999 true BL false WH 1 /Times-Roman /Left [(#              >>) (Edit         >>) (Stack       >>) (Card        >>) (New        >>) (Object     >>)] TE
+MX 0 87 100 20 true BL true 0.17 0.17 0.17 0.09 1 RE
+MX 6 86 84.2552 23.9999 true WH false WH 1 /Times-Roman /Left [(New         >>)] TE
+MX 57 0 152 207 false BL false WH 1 DR [
+MX 9 0 143 198 true 0.05 0.05 0.05 0 true 0.5 0.5 0.5 0.29 1 RE
+MX 0 9 143 198 true 0.05 0.05 0.05 0 true WH 1 RE
+MX 21 138 59.5515 63.9999 true 0.05 0.05 0.05 0 false WH 1 /Times-Italic /Left [(Template) (object) (names ...)] TE
+MX 9 9 127.5344 123.9999 true 0.05 0.05 0.05 0 false WH 1 /Times-Roman /Left [(Default Button) (Default Text) (Default PullDown) (Default ColorSelect) (Default Slider) (Default Canvas)] TE
+MX 1 141 142 0 true 0.05 0.05 0.05 0 true WH 1 0 LI
+] ME
+] ME
+EndDrawing

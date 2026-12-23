@@ -1,0 +1,119 @@
+
+% "%Z%%M% %I% %G% Arthur van Hoff (Turing Institute)";
+
+
+% file: 	error.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Handle errors which occur during the execution of PostScript code.
+%	An error message is send to the current context (HyperNeWS object
+%	or client). Also a message is send to the PostScriptError stack.
+%
+
+%######################################################################
+% 	The list of all significant errors.
+
+version (1.0) eq {
+/ErrorList [
+ 	/dictfull       
+ 	/dictstackoverflow      
+ 	/dictstackunderflow
+ 	/execstackoverflow  
+ 	/interrupt              
+ 	/invalidaccess
+ 	/invalidexit        
+ 	/invalidfileaccess      
+ 	/invalidfont
+ 	/invalidrestore     
+ 	/ioerror                
+ 	/limitcheck
+ 	/nocurrentpoint     
+ 	/rangecheck             
+ 	/stackoverflow
+ 	/stackunderflow     
+ 	/syntaxerror            
+ 	/typecheck
+ 	/undefined          
+ 	/undefinedfilename      
+ 	/undefinedresult
+ 	/unimplemented      
+ 	/unmatchedmark          
+ 	/unregistered   
+] def
+} {
+/ErrorList [errordict {pop} forall] def
+} ifelse
+
+%######################################################################
+% 	Variables
+
+/InError? false def
+
+%######################################################################
+% 	Redefine the 'stopped' primitive. This way the error handler
+%	can tell whether the error occured in a stopped environment.
+%	If that is the case the error will not be reported but instead
+%	'stop' is called. Remeber to use 'Stopped' instead of 'stopped'
+%	everywhere (expect in class.ps).
+
+/Stopped? {	% -- boolean
+	currentprocess /StopDepth 0 ?get 0 gt
+} cdef
+
+/Stopped {	% any -- bool
+	currentprocess /StopDepth 2 copy 0 ?get 1 add put
+	stopped
+	currentprocess /StopDepth 2 copy get 1 sub put
+} cdef
+
+%######################################################################
+% 	This is the error handler. It is called when something or
+%	everything goes wrong. It will not report errors when
+%	we are in a stopped environment or when it was an error
+%	caused by an error.
+
+/ErrorHandler {	% offending-operator error-name --
+	Stopped? InError? or {pop pop} {
+		/InError? true store
+		currentprocess /ExecutionStack get 
+		{
+			newprocessgroup
+			currentprocess /ProcessName (ErrorHandler) put
+			% Create an error message
+			20 dict begin
+			/ExecutionStack exch 
+				0 1 index length 6 sub GetInterval def
+			/Error exch def
+			/Where exch def
+			/Receiver Receiver def
+			/Sender Sender def
+			/SendMeth SendMeth def
+			/SendArgs SendArgs def
+			currentprocess /OperandStack get 
+			/OperandStack exch def
+			currentdict end
+			% notify the reciever
+			Receiver null ne {
+				[exch] /Error Receiver Send
+			} {pop} ifelse
+		} fork waitprocess pop pop
+		/InError? false store
+	} ifelse
+	% exit this context
+	stop
+} cdef
+
+%######################################################################
+% 	Setup the error dictionary.
+
+version (1.0) eq {
+/errordict 100 dict dup begin
+	ErrorList {[1 index] {ErrorHandler} append cvx def} forall
+end def
+} {
+currentprocess /errordict 100 dict dup begin
+	ErrorList {[1 index] {ErrorHandler} append cvx def} forall
+end put
+} ifelse
+

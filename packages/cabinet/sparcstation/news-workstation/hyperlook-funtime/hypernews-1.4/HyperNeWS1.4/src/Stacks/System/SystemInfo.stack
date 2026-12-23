@@ -1,0 +1,378 @@
+% HyperNeWS stack (c) 1990 Turing Institute
+% creator: newsdev
+1.4 HNBegin
+/Stack (SystemInfo) BO
+DS (Wed 26 Jul 1989 16:47) (Thu 20 Sep 1990 12:21) 325 264 false true false
+false false 400 300 (arthur) null 5 38 BD
+MX 0 0 672 432 false BL false WH 1 DR [
+MX 0 0 672 432 true BL true 1 0.89 0.76 0.75 1 RE
+MX 92 380 544 0 true 0.95 0.5 0.55 0 true 0.95 0.5 0.55 0 1 0 LI
+MX 26.159 386 202.9309 36 true 1 0.69 0.71 1 false WH 1 /Times-Italic /Left [ 
+(System Information) ] TE
+MX 28 388 202.9309 36 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [ 
+(System Information) ] TE
+] ME
+ED
+[ /Card (HomeCard) BO
+/BackGround (#0) BO
+[ ] 32 SD
+DD
+DO
+$
+[ /EditText (StaticText) BO
+90 195 535 170 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ 
+(Introduction.) () (This stack allows you to change HyperNeWS system\
+ parameters. These have default values when HyperNeWS is started.) () (Click on\
+ one of the buttons below to change the indicated parameter.) ] () /Left false 0
+0 0 0 0 8 [ [ 0 13 0 ] [ 0 0 1 ] [ 0 67 2 ] [ 67 46 2 ] [ 0 0 3 ] [ 0 68 4 ] ]
+true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (PushButton) BO
+380 140 140 25 /Helvetica 18 BL 1 0.68 0.45 1 true false 0 (Color) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    [/ColourCard] /GotoCard ParentSend
+} def
+$
+/Button (#7) BO
+380 105 140 25 /Helvetica 18 BL 1 0.68 0.45 1 true false 0 (Search Path) 0 14
+/Push null 32 SD
+DD
+DO
+/Action {
+    [/PathCard] /GotoCard ParentSend
+} def
+$
+/Button (#14) BO
+380 70 140 25 /Helvetica 18 BL 1 0.68 0.45 1 true false 0 (Logging) 0 14 /Push
+null 32 SD
+DD
+DO
+/Action {
+    [/LogCard] /GotoCard ParentSend
+} def
+$
+/Button (#34) BO
+205 140 140 25 /Helvetica 18 BL 1 0.68 0.45 1 true false 0 (Stack Info) 0 14
+/Push null 32 SD
+DD
+DO
+/Action {
+    [/StackCard] /GotoCard ParentSend
+} def
+$
+/Button (#38) BO
+205 105 140 25 /Helvetica 18 BL 1 0.68 0.45 1 true false 0 (Client Info) 0 14
+/Push null 32 SD
+DD
+DO
+/Action {
+    [/ClientCard] /GotoCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (ColourCard) BO
+/BackGround (#16) BO
+[ /Button (#6) BO
+25 60 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Index) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    NIL /GoHomeCard ParentSend
+} def
+$
+] 32 SD
+DD
+DO
+$
+[ /EditText (#11) BO
+95 80 535 285 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Color.) ()
+(Use the ColorSelect item below to select a background for your screen.) () ()
+() () (The black & white check box can be used to test the system in black &\
+ white mode \(this only makes sense on a color screen\).) ] () /Left false 0 0 0
+0 0 13 [ [ 0 6 0 ] [ 0 0 1 ] [ 0 70 2 ] [ 0 0 3 ] [ 0 0 4 ] [ 0 0 5 ] [ 0 0 6 ]
+[ 0 70 7 ] [ 70 53 7 ] ] true false false false true 0.6 0.6 0.6 0.75 BL WH 0 0
+0 10 32 SD
+DD
+DO
+$
+/Button (CheckBox) BO
+315 120 150 25 /Times-Roman 18 BL WH true false 1 (  Black & White) 10 14 /Check
+null 32 SD
+DD
+DO
+/Action {
+    % redefine the routine 'SetColor' (it is used everywhere)
+    0 eq {
+        {aload pop pop setrgbcolor}
+    } {
+        {3 get setgray}
+    } ifelse
+    HyperNeWS /SetColor 3 -1 roll put
+    % redraw everything!
+    StackDict { 
+        /Draw exch QuickSend pop 
+    } forall 
+} def
+
+/OnOpen {
+	% Do we currently think we're color or mono?
+	HyperNeWS /SetColor get length 3 eq 1 0 ifelse SetValue
+} def
+$
+/ColorSelect (#12) BO
+305 260 170 20 /Times-Roman 18 BL WH true false [ 0.31 0.51 0.81 0.5 ] 
+(Background Color:) 32 SD
+DD
+DO
+/Action {
+    /RootColor exch store
+    NIL /Draw /system Send
+} def
+
+/OnOpen {
+    RootColor SetValue
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (PathCard) BO
+23 #g [ /EditText (#19) BO
+90 255 540 105 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Search\
+ path.) () (The following directories are searched when opening HyperNeWS\
+ stacks. Feel free to add your own.) ] () /Left false 0 0 0 0 0 4 [ [ 0 12 0 ] [
+0 0 1 ] [ 0 70 2 ] [ 70 26 2 ] ] true false false false true 0.6 0.6 0.6 0.75 
+BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (PathField) BO
+200 60 425 190 /Courier 12 BL 0.896 0.896 0.896 1 true false [ 
+(/users/newsdev/Stacks/) (/usr/newsdev/HyperNeWS1.4/rel/Stacks/System/) 
+(/usr/newsdev/HyperNeWS1.4/rel/Stacks/Info/) 
+(/usr/newsdev/HyperNeWS1.4/rel/Stacks/Misc/) ] () /Left true 0 0 0 0 0 13 [ [ 0
+22 0 ] [ 0 44 1 ] [ 0 42 2 ] [ 0 42 3 ] ] true false true true false 0.596
+0.596 0.596 0.75 BL WH 0 -9 0 10 32 SD
+DD
+DO
+/OnOpen {
+    StackLoadList CopyCompleteObject SetValue
+} def
+$
+/Button (#21) BO
+25 95 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Change) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    % filter correct ones.
+    [/PathField LookupObject /Value get {
+        (/) append
+        ExtendFileName dup FileExists not {pop} {
+            HNHome anchorsearch {pop pop} if
+        } ifelse
+    } forall]
+    % append system ones.
+    [StackLoadList {
+        dup HNHome anchorsearch pop pop pop
+    } forall] append
+    [1 index] /SetValue /PathField Send
+    /StackLoadList exch store
+    SaveStackLoadList
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (LogCard) BO
+23 #g [ /EditText (#24) BO
+90 95 525 280 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Logging.)
+() (You may switch HyperNeWS logging on or off with the check box below.) () ()
+(Here you can select whether you want update messages \(/OnOpen, /OnClose,\
+ /Draw, /WidePath\) to be logged as well.) () () () (If you type a file or\
+ terminal name here, it will be used as a log file.  If it is left empty, log\
+ information goes to the Console.) ] () /Left false 0 0 0 0 0 13 [ [ 0 8 0 ] [ 0
+0 1 ] [ 0 62 2 ] [ 62 6 2 ] [ 0 0 3 ] [ 0 0 4 ] [ 0 63 5 ] [ 63 49 5 ] [ 0 0 6
+] [ 0 0 7 ] [ 0 0 8 ] [ 0 77 9 ] [ 77 54 9 ] ] true false false false true 0.6
+0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/Button (#26) BO
+280 275 100 25 /Times-Roman 18 BL WH true false 0 (Logging) 10 14 /Check null 32
+SD
+DD
+DO
+/Action { 
+    0 ne /Log? exch store    
+    LogFile Status not {
+        {(/dev/console) (w) file} Stopped not {
+            /LogFile exch store
+        } {pop pop} ifelse
+    } if
+} def
+
+/OnOpen {
+    Log? SetValue
+} def
+$
+/Button (#27) BO
+280 170 190 25 /Times-Roman 18 BL WH true false 0 (Log update messages) 10 14
+/Check null 32 SD
+DD
+DO
+/Action { 
+    0 ne /LogUpdates? exch store  
+} def
+
+/OnOpen {
+    LogUpdates? SetValue
+} def
+$
+/EditText (EditText) BO
+285 60 275 25 /Courier 14 BL 0.896 0.896 0.896 1 true false [ () ] () /Left false
+0 0 0 0 0 1 [ [ 0 0 0 ] ] true true true true false 0.596 0.596 0.596 0.75 BL 
+WH 0 -4 -4 10 32 SD
+DD
+DO
+/Action {
+    ExtendFileName [1 index] SetValue
+    {(w) file} Stopped {
+        pop [(That is not a valid file name!)] ShowError
+    } {
+        LogFile CloseFile
+        /LogFile exch store
+    } ifelse
+    0 SelectLine
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (ClientCard) BO
+23 #g [ /EditText (#32) BO
+90 340 545 25 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Client\
+ information.) () ] () /Left false 0 0 0 0 0 1 [ [ 0 19 0 ] [ 0 0 1 ] ] true
+false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+/EditText (#33) BO
+115 85 515 245 /Courier 12 BL 1 0.89 0.76 0.75 true false [ 
+(client\(hnserver,6949,ok\) is connected to Stack\(system\).) 
+(client\(hnterm,6950,ok\) is connected to Stack\(Console\).) 
+(client\(hnterm,6957,ok\) is connected to Stack\(Terminal-#1\).) 
+(client\(dirlist,6983,ok\) is connected to Stack\(OpenFile\).) 
+(client\(dirlist,6984,ok\) is connected to Stack\(SaveFile\).) ] () /Left false
+0 0 0 0 0 16 [ [ 0 55 0 ] [ 0 54 1 ] [ 0 58 2 ] [ 0 56 3 ] [ 0 56 4 ] ] true
+false false false false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnOpen {
+    [  
+        ClientDict {
+            pop ()
+            StackDict {
+                exch pop dup /ObjectParent get
+                3 index eq {
+                    1 index length 0 gt {
+                        exch (, ) append exch
+                    } if
+                    Object2Str append
+                } {pop} ifelse
+            } forall
+            exch Client2Str
+            1 index length 0 eq {
+                exch pop ( not connected to any stack.) append
+            } {
+                ( is connected to ) append
+                exch append (.) append
+            } ifelse
+        } forall
+    ] SetValue
+} def
+$
+] 32 SD
+DD
+DO
+$
+/Card (StackCard) BO
+23 #g [ /EditText (#36) BO
+115 100 515 230 /Courier 12 BL 1 0.89 0.76 0.75 true false [ (27 stacks are\
+ loaded.) (5 stack\(s\) are connected to clients.) () (Stack\(SystemInfo\)\
+ needs saving.) (Stack\(Terminal-#1\) is untitled.) ] () /Left false 0 0 0 0 0
+15 [ [ 0 21 0 ] [ 0 36 1 ] [ 0 0 2 ] [ 0 31 3 ] [ 0 31 4 ] ] true false false
+false false 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+/OnOpen {
+    [
+        (% stacks are loaded.) [StackDict length] sprintf
+        0 StackDict
+            {exch pop /ObjectParent get Status {1 add} if} forall
+        dup 0 eq {
+            (no stacks are connect to clients.)
+        } {
+            10 string cvs 
+            ( stack(s) are connected to clients.) append
+        } ifelse
+        ()
+        StackDict {
+            exch pop
+            begin
+                Updated? Untitled? or {
+                    Self Object2Str
+                    Updated? {
+                        ( needs saving) append
+                        Untitled? {
+                            ( and is untitled.) append
+                        } {
+                            (.) append
+                        } ifelse
+                    } {
+                        ( is untitled.) append
+                    } ifelse
+                } if
+            end
+        } forall
+    ] SetValue
+} def
+$
+/EditText (#37) BO
+90 340 545 25 /Times-Italic 18 BL 0.896 0.896 0.896 0.5 true false [ (Stack\
+ information.) () ] () /Left false 0 0 0 0 0 1 [ [ 0 18 0 ] [ 0 0 1 ] ] true
+false false false true 0.6 0.6 0.6 0.75 BL WH 0 0 0 10 32 SD
+DD
+DO
+$
+] 32 SD
+DD
+DO
+$
+] [ /Button (#13) BO
+25 25 140 25 /Helvetica 18 BL 1 0.69 0.71 1 true false 0 (Done) 0 14 /Push null
+32 SD
+DD
+DO
+/Action {
+    MyStack HideStack
+} def
+$
+] { 0 0 moveto 0 433 lineto 673 433 lineto 673 0 lineto closepath }
+32 SD
+DD
+DO
+$
+HNEnd

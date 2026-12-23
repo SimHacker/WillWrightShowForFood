@@ -1,0 +1,87 @@
+%%hlps-encoding turing
+% SimCity/Stacks/SimCityEditor.script: the editor window's script
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityEditor.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def
+/StackOnMiddle { StackOnLeft } def
+/OnOpen { NIL /ConnectModel /EditorView Send } def
+/InitGame {
+    NIL /InitGame /EditorPallet Send
+    1 JustSetWandState [ 30 ] /SetVal /OptionsMenu Send
+    [ 5 ] /SetVal /PriorityMenu Send
+    [ 25 ] /SetDelay ClientSend [ 1 ] /SetMagnification /EditorView Send
+    [ () ] /SetValue /MessageField Send
+} def
+/KeysDown growabledict def
+/OnAscii {
+    KeysDown 1 index known { pop } { KeysDown 1 index true put [ exch ] /KeyDown ClientSend } ifelse
+} def
+/OnAsciiUp {
+    KeysDown 1 index known not { pop } { KeysDown 1 index undef [ exch ] /KeyUp ClientSend } ifelse
+} def
+/PanStep 16 3 mul def
+/SendMotionEvent {
+    createevent dup begin
+        /Name /MouseDragged def
+        currentcursorlocation /YLocation exch def
+        /XLocation exch def
+    end
+    sendevent
+} def
+/SelectUp { [ 0 PanStep neg ] /RPanTo Self Send SendMotionEvent } def
+/SelectDown { [ 0 PanStep ] /RPanTo Self Send SendMotionEvent } def
+/SelectLeft { [ PanStep 0 ] /RPanTo Self Send SendMotionEvent } def
+/SelectRight { [ PanStep neg 0 ] /RPanTo Self Send SendMotionEvent } def
+/RPanTo { 2 array astore /RPanTo /EditorView Send } def
+/PanTo { 2 array astore /PanTo /EditorView Send } def
+/PanStop { NIL /PanStop /EditorView Send } def
+/Quaker null def
+/DoEarthQuake {
+    StopQuaking /Quaker {
+        currentprocess /ProcessName (Earth Quake Waiter) put
+        framebuffer setcanvas
+        [ true ] /SetQuaking /EditorView Send
+        {
+            currentprocess /ProcessName (Earth Quaker) put
+            MyStack /EditorView FindObject 100 { NIL /Paint 2 index Send pause pause pause } repeat
+        } fork [ 5 0 ] sleep killprocess
+        StopQuaking
+    } fork def
+} def
+/StopQuaking {
+    Quaker dup null eq { pop } {
+        [ false ] /SetQuaking /EditorView Send
+        NIL /Paint /EditorView Send
+        killprocess
+    } ifelse
+    /Quaker null def
+} def
+/WandDict dictbegin
+    /Query 0 def
+    /Doze 1 def
+    /Road 2 def
+    /Wire 3 def
+    /Rail 4 def
+    /Park 5 def
+    /Residential 6 def
+    /Commercial 7 def
+    /Industrial 8 def
+    /Police 9 def
+    /Fire 10 def
+    /Stadium 11 def
+    /Power 12 def
+    /Seaport 13 def
+    /Airport 14 def
+dictend
+def
+/DoSetWandState {
+    WandDict 1 index known { WandDict exch get } if
+    cvi dup JustSetWandState [ exch ] /SetWandState MyStack Send
+} def
+/JustSetWandState {
+    [ exch cvi ] dup /SetValue /EditorPallet Send
+    /JustSetWandStateToo /EditorView Send
+} def
+/SetMessage { [ exch ] /SetValue /MessageField Send } def

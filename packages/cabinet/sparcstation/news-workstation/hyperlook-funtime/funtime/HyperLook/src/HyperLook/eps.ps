@@ -1,0 +1,239 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/eps.ps: Encapsulated PostScript in drawings: reading the DSC comments, buffering the code
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/eps.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /STR 512 string def
+/EPSComs dictbegin
+    /BoundingBox { /BoundingBox [ ARGS cvx exec ] def } def
+    /Title { /Title ARGS def } def
+    /Creator { /Creator ARGS def } def
+    /CreationDate { /CreationDate ARGS def } def
+    /DocumentFonts {
+        /DocumentFonts DocumentFonts [ ARGS {
+            ( ) search { exch pop } { //nullstring exch } ifelse
+            dup length 0 gt { cvn exch } { pop } ifelse
+            dup length 0 eq { pop exit } if
+        } loop
+        ] append def
+    } def
+    /PageFonts /DocumentFonts load def
+    /EndComments { $GETBUF pop } def
+    /BeginSetup //EndComments def
+    /EndProlog { /Prolog $GETBUF def } def
+    /EndSetup { $GETBUF Prolog null ne { Prolog exch append } if /Prolog exch def } def
+    /Page {
+        Prolog null eq //EndProlog {
+            PAGE? { Pages [ $GETBUF ] append /Pages exch def } //EndComments ifelse
+        } ifelse
+        /PAGE? true store
+    } def
+    /Trailer {
+        Prolog null eq //EndProlog { /PAGE? true store //Page exec } ifelse
+        /TRAIL? true store
+    } def
+dictend
+def
+/EPSLoadDict dictbegin
+    /$PROC null def
+    /$FILE null def
+    /$BEGINBUF {
+        /$PROC {
+            clear (%socketl3313) (r) file acceptconnection {
+                [ exch {
+                    dup 65500 string readstring { exch } {
+                        dup length string copy exch pop exit
+                    } ifelse
+                } loop
+                ]
+            } stopped { //nullarray } if
+        } fork store
+        pause pause { /$FILE (%socketc3313) (w) file store } stopped { pop pop killprocess } if
+    } def
+    /$ENDBUF { $FILE flushfile $FILE closefile $PROC waitprocess } def
+    /$GETBUF { $ENDBUF $BEGINBUF } def
+    /DataLine { $FILE exch writestring $FILE (
+) writestring } def
+    /CommentLine {
+        (+) anchorsearch { pop ARGS ( ) append exch append /ARGS exch store } {
+            ExecComment (:) search { exch pop } {
+                ( ) search { exch pop } { //nullstring exch } ifelse
+            } ifelse
+            /COM exch cvn store
+            /ARGS exch dup length string copy store
+        } ifelse
+    } def
+    /ExecComment {
+        COM null ne {
+            ARGS (\(atend\)) search { pop pop pop } {
+                pop //EPSComs COM known { //EPSComs COM get exec } if
+            } ifelse
+            /COM null store
+            /ARGS //nullstring store
+        } if
+    } def
+dictend
+def
+(file -- false | EPSDict? true
+Read an Encapsulated PostScript file,
+and returns false if not successful,
+or an EPS dictionary and true if
+successful.)
+/EPSReadFile {
+    //EPSLoadDict begin
+        /COM null def
+        /ARGS nullstring def
+        /TRAIL? false def
+        /PAGE? false def
+        dictbegin
+            /BoundingBox [ 0 0 600 840 ] def
+            /DocumentFonts //nullarray def
+            /Prolog null def
+            /Pages //nullarray def
+            /Trailer null def
+            /Creator (USER) getenv def
+            /CreationDate //nullstring def
+            /Title (HyperLook EPSF file) def
+            $BEGINBUF dup //STR readline pop (%!PS) anchorsearch {
+                pop pop {
+                    dup //STR readline not { ExecComment pop true exit } if
+                    (%) anchorsearch {
+                        anchorsearch { pop CommentLine } {
+                            (!) anchorsearch { pop CommentLine } {
+                                (%) exch append ExecComment DataLine
+                            } ifelse
+                        } ifelse
+                    } { ExecComment DataLine } ifelse
+                } loop
+            } { pop false } ifelse
+            exch closefile {
+                TRAIL? { /Trailer $ENDBUF def } { /Pages Pages [ $ENDBUF ] append def } ifelse
+            dictend
+            true
+            } { end $ENDBUF pop false } ifelse
+        end
+} doc def
+/EPSDrawDict dictbegin
+    V2? {
+        /$EXEC {
+            currentprocess /BindOverride false put
+            systemdict exch get exec
+            currentprocess /BindOverride true put
+        } def
+        /userdict { 100 array dictstack 2 get } def
+    } { /$EXEC { systemdict exch get exec } def } ifelse
+    /initgraphics { currentprocess /InitState get setstate } def
+    /initmatrix {
+        gsave
+        currentprocess /InitState get setstate matrix currentmatrix grestore
+        setmatrix
+    } def
+    /initclip {
+        currentpath /initclip $EXEC gsave
+        currentprocess /InitState get setstate newpath
+        clippath
+        currentpath grestore
+        setpath clip
+        newpath
+        setpath
+    } def
+    /grestoreall currentdict /initgraphics get def
+    /erasepage nullproc def
+    /showpage nullproc def
+    /SC { rgbcolor /SetColor //shareddict /HyperLook get send } def
+    /EF { /ISOLatin1Encoding encodefont } def
+dictend
+def
+/EPSMon createmonitor def
+/EPSDrawCode {
+    //EPSMon {
+        dup type /stringtype eq { [ exch ] } if
+        {
+            {
+                clear newpath
+                clippath
+                currentpath matrix currentmatrix initgraphics setmatrix
+                setpath clip
+                newpath
+                currentprocess /ErrorDetailLevel 2 put
+                currentprocess /InitState currentstate put
+                (%socketl2311) (r) file acceptconnection V2? {
+                    currentprocess /BindOverride true put
+                    clearsendcontexts
+                } {
+                    currentprocess /OverrideDict //EPSDrawDict put
+                    clearsendcontexts countpackagestack { endpackage } repeat
+                } ifelse
+                countdictstack 1 sub { end } repeat
+                //EPSDrawDict begin
+                    12345 dict begin
+                        cvx exec
+            } stopped pop
+        } fork pause pause { (%socketc2311) (w) file } stopped { pop pop killprocess pop } {
+            3 -1 roll {
+                dup type /stringtype eq { 2 copy writestring pop } {
+                    { 2 copy writeobj pop dup 32 write } forall
+                } ifelse
+            } forall
+            dup flushfile closefile waitprocess pop
+        } ifelse
+    } monitor
+} def
+(w h EPSdict pagenr --
+Draw a page of Encapsulated PostScript,
+given a size, an EPS dict, and a page
+number.)
+/EPSDrawPage {
+    gsave
+    newpath
+    0 0 5 index 5 index rectpath clip
+    newpath
+    exch begin
+        /Prolog load dup null eq { pop //nullarray } { dup isarray? not { [ exch ] } if } ifelse
+        [ (
+) ] append exch Pages dup length dup 0 gt {
+            1 sub 3 -1 roll min 0 max get dup isarray? { dup xcheck { [ exch ] } if } {
+                [ exch ]
+            } ifelse
+        } { pop pop pop //nullarray } ifelse
+        [ (
+) ] append append /Trailer load dup null eq { pop //nullarray } {
+            dup isarray? not { [ exch ] } if
+        } ifelse
+        append BoundingBox aload pop points2rect 6 -1 roll exch div exch 6 -1 roll exch div exch
+            scale
+        neg exch neg exch translate
+        currentprocess /Capturing? false ?get { DocumentFonts { $FNT } forall $EPS } {
+            EPSDrawCode
+        } ifelse
+    end
+    grestore
+} doc def
+(w h EPSdict --
+Draw the first page of an Encapsulated
+PostScript file, given a size and an 
+EPS dict.)
+/EPSDraw { 0 EPSDrawPage } doc def
+currentdict /EPSDrawDict undef
+currentdict /EPSMon undef
+currentdict /STR undef
+currentdict /EPSComs undef
+currentdict /EPSLoadDict undef
+currentdict /EPSDrawDict undef

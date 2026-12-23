@@ -1,0 +1,87 @@
+% "@(#)errlib.ps 3.1 3/19/90 Arthur van Hoff (Turing Institute)";
+% error handler for the Apple LaserWriter.
+
+/@errstring {	% any -- str
+	dup type dup /dicttype eq {
+		pop (dict[) show 
+		dup length 100 string cvs show (/) show
+		maxlength 100 string cvs show (]) show
+	} {
+	dup /arraytype eq {
+		pop dup xcheck {(array{)} {(array[)} ifelse show
+		dup length 100 string cvs show
+		xcheck {(})} {(])} ifelse show
+	} {
+	/nametype eq {
+		dup xcheck not {(/) show} if
+		100 string cvs show
+	} {
+		100 string cvs show
+	} ifelse } ifelse} ifelse
+} def
+
+/@printerr {	% any str --
+	gsave show grestore 
+	gsave 100 0 rmoveto @errstring grestore 0 -13 rmoveto
+} def
+
+/@inerr 0 def
+
+/@errhandler {	% offending-operator error-name --
+	@inerr 0 eq {
+		/@inerr @inerr 1 add store
+		systemdict /initgraphics get exec
+		/Times-Roman findfont 12 scalefont setfont
+		100 600 moveto
+		(error:) @printerr
+		(executing:) @printerr
+		{
+			count 0 eq {exit} if
+			() @printerr
+		} loop
+		/@inerr @inerr 1 sub store
+		systemdict /showpage get exec quit
+	} {stop} ifelse
+} def
+
+/stopped {
+	/@inerr @inerr 1 add store 
+	stopped 
+	/@inerr @inerr 1 sub store 
+} bind def
+
+errordict begin
+[
+        /dictfull
+	/dictstackoverflow
+	/dictstackunderflow
+	/execstackoverflow
+	/invalidaccess
+	/invalidexit
+	/invalidfileaccess
+	/invalidfont
+        /invalidrestore
+	/interrupt
+        /ioerror
+        /limitcheck
+        /nocurrentpoint
+        /rangecheck
+        /stackoverflow
+        /stackunderflow
+        /syntaxerror
+	/timeout
+        /typecheck
+        /undefined
+        /undefinedfilename
+        /undefinedresult
+	/unregistered
+        /unmatchedmark
+	/handleerror
+	/VMerror
+]
+{[1 index /@errhandler cvx] cvx def} forall
+/stackoverflow {
+	exch dup length 20 sub 20 getinterval aload pop
+	21 -1 roll /stackoverflow @errhandler
+} def
+end 

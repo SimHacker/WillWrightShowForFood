@@ -1,0 +1,84 @@
+%%hlps-encoding turing
+% HyperLook/src/HyperLook/load15.ps: reading a 1.5 stack file: HLBEGIN, BO (begin object), DO (define object), DG, DC, HLEND
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/src/HyperLook/load15.ps;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+(
+\(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
+
+	Copyright in the whole and every part of this source file belongs to
+	The Turing Institute Limited \("The Institute"\) and may not be used,
+	sold, licensed, transferred, copied or reproduced in whole or in
+	part in any manner or form or in or on any media to any person
+	other than in accordance with the terms of The Institute's agreement
+	or otherwise without the prior written consent of The Institute.  All
+	information contained in this source file is confidential information
+	belonging to The Institute and as such may not be disclosed other
+	than in accordance with the terms of The Institute's agreement, or
+	otherwise, without the prior written consent of The Institute.  As
+	confidential information this source file must be kept fully and
+	effectively secure at all times.
+)
+pop /LOADDICT dictbegin
+    /OL null def
+    /OC 0 def
+    /LoadVersion 1.5 def
+    /#Stack null def
+    /BO {
+        dictbegin
+            OL OC currentdict put
+            /OC OC 1 add store
+            #Stack null eq { /#Stack currentdict store /ObjectDict growabledict def } {
+                #Stack /ObjectDict get 2 index currentdict put
+            } ifelse
+    } def
+    /DO {
+        /Script exch def
+        /ObjectName exch cvn def
+        /ObjectType exch def
+        ObjectType /EditText eq {
+            currentdict /EditOneLine? false ?get {
+                currentdict /Editable? true ?get {
+                    /Value Value Text2Str def
+                    /ObjectType /Field def
+                } { /Value Value def /ObjectType /List def } ifelse
+            } { /Value Value Text2Str def /ObjectType /Text def } ifelse
+        } if
+        ObjectType FindBaseClass dup null eq {
+            pop ObjectType (Cannot load class %) sprintf dup LogString
+            /LoadError exch store
+            stop
+        } if
+        /ParentDictArray exch def
+        /MyStack #Stack soften def
+    dictend
+    /ScriptError //nullstring store
+    /ReInit 1 index send
+    ScriptError //nullstring ne {
+        dup begin
+            ObjectName ObjectType end
+            (Error in Script % %) sprintf dup LogString
+            /LoadError exch store
+    } if
+    } def
+    /GRAPHVARS [ /LocalDict /ObjectParent /Height /Width /Matrix ] def
+    /DG { //GRAPHVARS { 1 index null ne { exch def } { pop pop } ifelse } forall } def
+    /CARDVARS [ /Label /Value /Focus? /Visible? /FillColor /Color /FontSize /FontName ] def
+    /DC { //CARDVARS { 1 index null ne { exch def } { pop pop } ifelse } forall } def
+    currentdict /GRAPHVARS undef
+    currentdict /CARDVARS undef
+    /#g { OL exch get } def
+    /Bd { dict OL OC 2 index put /OC OC 1 add store begin } def
+    /Ed { currentdict end } def
+    /BD { BeginDraw } def
+    /ED { EndDraw } def
+    /Wh 1 1 1 rgbcolor def
+    /Bl 0 0 0 rgbcolor def
+    /HLEND { /#Stack null store /OL null store end } def
+dictend
+def
+(versionnr --
+Begin loading a HyperLook object,
+which follows on the input stream.)
+/HLBEGIN { //LOADDICT begin /LoadVersion exch store /OC 0 store /OL growabledict store } doc def

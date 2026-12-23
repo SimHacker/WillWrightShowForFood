@@ -1,0 +1,176 @@
+%%hlps-encoding turing
+% HyperLook/stacks/system/system.stack: the system stack HyperLook opens first
+%
+% Funtime source. Shipped as NeWS tokens in runtime/HyperLook1.5-runtime/stacks/system/system.stack;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+1.5 HLBEGIN
+    /Stack (system) (/OnOpen {	% --
+	HyperLook /Introduced? true put
+} def) BO
+        [ 1 0 0 1 0 0 ] 169 258 null null DG
+        /HelpText (This the HyperLook system stack.
+It provides access to the main functions
+of HyperLook.) def
+        /Objects [ /StackEditor (#StackEditor) () BO
+            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+            /EditInvisible? true def
+            /EditorGrid 5 def
+            /EditBorder 10 def
+            /PasteTo /Card def
+        DO ] def
+        /CardList [ /Card (#5) () BO
+            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
+                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+                /Objects [ ] def
+            DO null DG
+            /Objects [ /Button (#4) (/OnMouse {	% --
+	NIL /OnMouse ParentSend
+} def) BO
+                [ 1 0 0 1 9 205 ] 159 41 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This the HyperLook logo.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 160 42 false Bl false Wh 1 DR [ MX 0 0 160 42 false Bl false
+                    Wh 1 (dug) (HyperLook capture) (Thu 4 Jun 1992) [ 0 0 160 42 ] EPSS null [ [ (10 dict begin /SC where {pop} {/SC {setrgbcolor} def} ifelse
+/MX matrix currentmatrix def
+MX setmatrix gsave clippath newpath grestore gsave MX setmatrix 0 1 moveto 0 40 rlineto 158 0 rlineto 0 -40 rlineto closepath clip newpath 0 2 translate gsave newpath matrix currentmatrix gsave clippath clippath grestore newpath matrix currentmatrix gsave clippath clippath grestore 0 0 moveto 0 37 lineto 155 37 lineto 155 0 lineto closepath gsave newpath 0 0 moveto 0 37 rlineto 155 0 rlineto 0 -37 rlineto closepath clip newpath %newpath 1 setgray 0 0 155 37 rectpath fill
+
+systemdict /shareddict known {
+	1 0 0 .5 .62 1 .75 .75 .75 .75 .75 .75
+} {
+	.2 .2 .2 .3 .3 .3 .7 .7 .7 .7 .7 .7
+} ifelse
+/LucidaSans-BoldItalic findfont 24 scalefont setfont
+4 setlinewidth
+{
+	setrgbcolor matrix currentmatrix newpath 
+	48 0 translate 28 rotate 16 8 scale
+	0 0 1 90 0 arcn
+	2 0 1 180 270 arc
+	2 -2 1 90 0 arcn
+	4 -2 1 180 270 arc
+	4 -4 1 90 0 arcn
+	6 -4 1 180 270 arc
+	setmatrix stroke
+	setrgbcolor 2 15 moveto \(HyperLook\) show
+} dup 8 1 roll exec -2 1 translate exec
+
+
+grestore setmatrix setmatrix grestore grestore MX setmatrix end
+) ] ] null [ ] EPS2 ] 205 637 ME ED def
+            DO /Button (Exit) (/Action {	% --
+	NIL /Init /ExitHyperLook Send
+} def) BO
+                [ 1 0 0 1 20 80 ] 130 20 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Exit) DC
+                /HelpText (This button lets you exit HyperLook.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (Open) (/Action {	% --
+	NIL /Init /OpenStack Send
+} def) BO
+                [ 1 0 0 1 20 110 ] 130 20 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Open) DC
+                /HelpText (This button lets you open HyperLook stacks.
+It also lets you create new stacks.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /Button (Draw) (/Action {	% --
+    /HyperDraw NewStackCopy {ShowStack} if
+} def) BO
+                [ 1 0 0 1 20 140 ] 130 20 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Draw) DC
+                /HelpText (This button creates another drawing tool.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO /PullDown (Tools) (/Action {
+	dup FindStack dup null ne {
+		exch \(SystemProps\) eq {
+			NIL /Init 3 -1 roll Send
+		} {ShowStack} ifelse
+	} {
+		pop [\(Cannot find stack\) 3 -1 roll] ShowMessage
+	} ifelse
+} def) BO
+                [ 1 0 0 1 20 170 ] 130 25 2 #g null DG
+                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false [ (Clipboard)
+                    (ColorPallet) (PrinterQueue) (SystemStatus) (SystemProps) (ResourceMgr)
+                    (StackMgr) (DocBrowser) ] (Tools) DC
+                /HelpText (This  is the Tools pulldown menu.
+It lets you start some of the desktop tools
+which are part of HyperLook.) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /ShadowSize 3 def
+                /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                /SetLabel? false def
+                /MenuFontName /LucidaSans def
+                /MenuFontSize 14 def
+            DO /Button (#1) (/Action {	% --
+	/Introduction ShowStack
+} def) BO
+                [ 1 0 0 1 24 15 ] 125 55 2 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+                /HelpText (This the Turing Institute Logo.
+If you click on it, the Introduction stack is shown!) def
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+                /DrawingData BD MX 0 0 122 48 false Bl false Wh 1 DR [ MX 0 0 122 48 false Bl false
+                    Wh 1 DR [ MX 0 48 122 -48 false Bl false Wh 9 RE 0.35 0 0 0.35 3 45 331.429
+                    -120.188 true 0.55 0.55 0.55 true 0.94 0.94 0.94 9 120 RR MX 51 40 12 -12 false
+                    Bl true 0.55 0.55 0.55 9 OV MX 29 31 20 8 false Bl true 0.55 0.55 0.55 9 [ 20 4
+                    20 0 16 4 12 0 8 4 4 0 0 4 0 8 4 4 8 8 12 4 16 8 ] PO MX 51 3 48 42 false Bl
+                    true 0.55 0.55 0.55 9 [ 16 42 16 20 12 20 12 5 0 5 0 0 48 0 48 42 ] PO MX 79 45
+                    42 -42 false Bl true 0.55 0.55 0.55 9 OV ] ME ] 399 563 ME ED def
+            DO ] def
+        DO ] def
+        /Creator (arthur) def
+        /Cdate (Wed 15 Jan 1992 10:36) def
+        /TrashDelay 10 def
+        /StackShape BD MX 0 0 168 256 false Bl false Wh 1 DR [ MX 0 0 168 256 false Bl true 0.87
+            0.87 0.87 1 RE MX 80 0 88 176 false Bl true 0.81 0.81 0.81 1 [ 0 0 88 0 88 176 ] PO MX 0
+            0 168 256 true Bl false Wh 1 RE ] 168 408 ME ED def
+        /StackPath { 0 0 moveto 0 257 lineto 169 257 lineto 169 0 lineto closepath } def
+        /SaveBehind false def
+        /Retained false def
+        /Drag true def
+        /Resizable? false def
+        /ScreenX 14 def
+        /ScreenY 13 def
+        /MinWidth 400 def
+        /MinHeight 300 def
+    DO HLEND

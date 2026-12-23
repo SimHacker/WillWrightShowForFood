@@ -1,0 +1,56 @@
+%%hlps-encoding every-number
+% SimCity/Stacks/SimCityPallet.script: a tool pallet
+%
+% Funtime source. Shipped as NeWS tokens in distribution/openlook-cdrom/SimCity.tar.Z, SimCity/Stacks/SimCityPallet.script;
+% decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+
+/Rects [ ] def
+/Menus [ ] def
+/Draw {
+    NeedsDraw? {
+        DrawingData null ne {
+            gsave
+            Path Clip DrawingData /Members get gsave
+            dup 0 get ClipNormal DrawMember grestore
+            gsave
+            1 get ClipSelected DrawMember grestore
+            grestore
+        } if
+    } if
+} def
+/DrawMember {
+    dup begin
+        matrix currentmatrix Matrix concat
+        0 0 w h rectpath setmatrix
+        PathBBox pop pop end
+        neg exch neg exch 1 add translate
+        Drawing begin
+            DrawDrawing end
+} def
+/ClipNormal { newpath Rects { aload pop rectpath } forall clip newpath } def
+/ClipSelected { Rects Value get aload pop newpath rectpath clip newpath } def
+/SelectedRect {
+    10 dict begin
+        /y exch def
+        /x exch def
+        /r null def
+        0 1 Rects length 1 sub {
+            /i exch def
+            x y Rects i get aload pop pointinrect? { /r i def exit } if
+        } for
+        r end
+} def
+/OnMouse {
+    gsave
+    SetCanvas /OldValue Value def
+    LastX LastY SelectedRect dup null eq { pop OldValue } if
+    SetValue Value Action Menus Value get dup null eq { pop } {
+        gsave
+        Self exch SetCanvas initgraphics framebuffer setcanvas
+        MyCanvas getcanvaslocation Matrix 4 get Matrix 5 get xyadd Rects Value get aload pop xyadd
+            xyadd 1 sub /showxy 4 -1 roll send
+        grestore
+    } ifelse
+    currentdict /OldValue undef
+    grestore
+} def

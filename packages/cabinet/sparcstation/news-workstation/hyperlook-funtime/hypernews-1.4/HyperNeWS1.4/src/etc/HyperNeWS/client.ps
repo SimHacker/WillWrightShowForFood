@@ -1,0 +1,278 @@
+
+% "@(#)client.ps 3.2 4/26/90 Arthur van Hoff (Turing Institute)";
+
+%######################################################################
+% file: 	client.ps		(c)1989 Turing Institute
+% author: 	Arthur van Hoff
+%
+% Description:
+% 	Handle communication with clients. A client is registered at
+%	the startup of the client in the dictionary ClientDict.
+%	A client is merely a file to which messages are written.
+%	The name of a client is known from the ClientDict.
+%	Some routines are provided for standard communication with
+%	clients.
+%
+% Bugs:
+%	Some clients seem to remain in the clientdict even when
+%	they have died.
+%
+
+%######################################################################
+%	Variables
+
+/ClientDict 100 dict def
+
+%######################################################################
+%	Clear dead clients from the client dict.
+
+/CleanupClients {	% --
+	ClientDict {
+		pop dup Status not {
+			ClientDict exch undef
+		} {pop} ifelse
+	} forall
+} cdef
+
+%######################################################################
+%	Register a client. Called by the client when 'hn_start()' is
+%	executed.
+
+/ConnectClient {	% programname pid --
+	exch BaseName exch pop exch
+	2 array astore ClientDict exch currentfile exch put
+	CleanupClients
+} cdef
+
+%######################################################################
+%	Disconntect a client. Called by the client when 'hn_stop()' is 
+%	executed.
+
+/DisconnectClient {	% --
+	ClientDict currentfile undef
+	CleanupClients
+} cdef
+
+%######################################################################
+%	This routine is called when an error occurs when the client
+%	is executing PostScript code (cps code).
+%	An error message is send to the client.
+
+/clienterror { 	% where error --
+	2 array astore
+	PrintDict begin
+	currentfile 
+	dup Status {
+		ClientIOMon {
+			dup 10 TagPrint
+			dup (cpserror) StrPrint
+			dup 3 -1 roll arraytype
+			dup null nulltype
+			flushfile
+		} monitor
+	} {pop pop} ifelse
+	end
+} cdef
+
+%######################################################################
+%	Send any PostScript object to the client of the current object.
+
+/printclient { 	% any --
+	PrintDict begin
+	MyStack /ObjectParent get 
+	dup Status {
+		ClientIOMon {
+			dup 3 -1 roll dup type cvx exec 
+			flushfile
+		} monitor
+	} {pop pop} ifelse
+	end
+} cdef
+
+%######################################################################
+%	Used by clients to get results from PostScript.
+%	A 'sync' message is send first so that communication will
+%	not be disturbed.
+
+/PrintClient {	% any --
+	PrintDict begin
+	currentfile 
+	dup Status {
+		ClientIOMon {
+			dup 12 TagPrint
+			dup 3 -1 roll dup type cvx exec
+			flushfile
+		} monitor
+	} {pop pop} ifelse
+	end
+} cdef
+
+%######################################################################
+%	Called by ExitHyperNeWS to kill all clients.
+
+/KillClients {
+	PrintDict begin
+	ClientIOMon {
+		ClientDict {
+			pop dup Status {
+				dup 11 TagPrint flushfile
+			} {pop} ifelse
+		} forall
+		/ClientDict 100 dict store
+	} monitor
+	end
+} cdef
+
+%######################################################################
+%	Send a message to a client (see also the file class.ps).
+
+/clientmessage { % File --
+	dup IsClient? {
+		PrintDict begin
+		dup Status {
+			ClientIOMon {
+				dup 10 TagPrint
+				dup SendMeth 32 string Cvs StrPrint
+				dup SendArgs arraytype
+				dup Target dup IsObject? not {pop Sender} if
+				dicttype
+				flushfile
+			} monitor
+		} {pop} ifelse
+		end
+	} {pop} ifelse
+} cdef
+
+%######################################################################
+%	Check if a client is still alive.
+
+/ClientStatus {		% -- boolean
+	MyStack /ObjectParent get Status
+} cdef
+
+%######################################################################
+%	The following stuff is all used by the above routines.
+%	It implements a way writin an encoded (non-cyclic) PostScript
+%	data structure to the client. It is done by first sending
+%	a tag-character to the client followed by the appropriate
+%	(encoded) PostScript data. Note that dictionaries and other
+%	more obscure data types are not send to the client, instead
+%	'null' is send.
+%
+%	This stuff is interpreted by the routine 'hn_read'.
+% 	These are the tag-characters used. They are send with bit 8 set.
+%
+%	0	:	null
+%	1	:	true
+%	2	:	false
+%	3	:	name
+%	4	:	string
+%	5	:	integer
+%	6	:	float
+%	7	:	stack object
+%	8	:	object
+%	9	:	array
+%	10	:	message
+%	11	:	abort
+%	12	:	sync
+
+%######################################################################
+% start the client print dictionary
+
+/PrintDict 100 dict begin
+
+/ClientIOMon 	createmonitor def
+
+%######################################################################
+% A list of object types. This list should be exactly the same as the
+% one in the file 'hypernews.h'.
+
+/ObjectTypeNr	20 dict begin
+	/Stack		1 	def
+	/BackGround	2 	def
+	/Card		3 	def
+	/Button		4 	def
+	/EditText	5 	def
+	/Slider		6 	def
+	/PullDown	7 	def
+	/ColorSelect	8 	def
+	/Canvas		9 	def
+currentdict end def
+
+%######################################################################
+% 	Send a tag-byte, seen the list above.
+
+/TagPrint {	% nr --
+	128 or write
+} cdef
+
+%######################################################################
+% 	Send a string (maxlength = 255) send length byte first.
+
+/StrPrint {	% file string --
+	dup length dup 255 gt {pop 0 255 getinterval 255} if
+	2 index exch write writestring
+} cdef
+
+%######################################################################
+% 	Simple PostScript types.
+
+/nulltype       {pop 0 TagPrint} cdef
+/operatortype 	currentdict /nulltype get def
+/canvastype     currentdict /nulltype get def
+/eventtype      currentdict /nulltype get def
+/shapetype      currentdict /nulltype get def
+/colortype      currentdict /nulltype get def
+/graphicsstatetype currentdict /nulltype get def
+
+/realtype       {	% file real --
+	1 index 6 TagPrint 32 string Cvs StrPrint
+} cdef
+
+/integertype    {	% file integer --
+	1 index 5 TagPrint 
+	dup 0 lt {16#7FFF and 128} {0} ifelse
+	1 index 16#7F00 and 256 Idiv add
+	2 index exch write 
+	16#00FF and write
+} cdef
+
+/stringtype     {	% file string --
+	1 index 4 TagPrint StrPrint
+} cdef
+
+/nametype       {	% file name --
+	1 index 3 TagPrint 32 string Cvs StrPrint
+} cdef
+
+/booleantype    {	% file boolean --
+	1 2 ifelse TagPrint
+} cdef
+
+/arraytype {    % file array --
+	dup xcheck {nulltype} {
+		1 index 9 TagPrint
+		2 copy length 256 Idiv write
+		2 copy length 256 mod write
+		{2 copy dup type cvx exec pop} forall pop
+	} ifelse
+} cdef
+
+/packedarraytype currentdict /arraytype get def
+
+/dicttype {	% file dict --
+	dup IsObject? {
+		dup /ObjectType get /Stack eq {
+			1 index 7 TagPrint /ObjectName get 32 string Cvs StrPrint
+		} {
+			1 index 8 TagPrint 
+			2 copy /MyStack get /ObjectName get 32 string Cvs StrPrint
+			2 copy /ObjectType get ObjectTypeNr exch get write
+			/ObjectName get 32 string Cvs StrPrint
+		} ifelse
+	} {nulltype} ifelse
+} cdef
+
+%######################################################################
+% end of the client print dict
+currentdict end def

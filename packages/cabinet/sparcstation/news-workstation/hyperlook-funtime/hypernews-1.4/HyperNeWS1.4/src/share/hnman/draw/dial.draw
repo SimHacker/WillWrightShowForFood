@@ -1,0 +1,479 @@
+BeginDrawing
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL true 1 0.72 0.65 0.6 1 RE
+MX 0 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+MX 8 8 508 308 true BL true 1 0.89 0.76 1 1 RE
+MX 508 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [[16 16] [16 0] [8 0] [8 8] [0 8] [0 16]] PO
+MX 0 0 524 340 true BL false WH 1 RE
+] ME
+MX 465 318 21 21 false BL false WH 1 (tim)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21] EPSS
+{gsave
+gsave
+0 1 moveto
+0 19 rlineto
+19 0 rlineto
+0 -19 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 16 rlineto
+16 0 rlineto
+0 -16 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 8 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 4 ]
+concat
+0 0 moveto
+12 12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 4 0 ]
+concat
+0 0 moveto
+12 12 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 8 0 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 4 4 ]
+concat
+0 0 moveto
+8 8 lineto
+gsave
+0 0 0 setrgbcolor
+stroke
+newpath
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 25 319 146 21 false BL false WH 1 (tim)(HyperNeWS drawing)(--)[0 0 146 21][0 0 146 21] EPSS
+{gsave
+gsave
+(Helvetica-BoldOblique) cvn
+findfont
+[16 0 0 16 0 0 ]
+makefont
+setfont
+newpath
+0 0 moveto
+0 20 rlineto
+145 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 -2 moveto
+0 18 rlineto
+141 0 rlineto
+0 -18 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 1.5469 moveto
+0 0 rmoveto
+gsave
+(newslide) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 425 19 36 41 false BL false WH 1 (tim)(HyperNeWS drawing)(--)[0 0 36 41][0 0 36 41] EPSS
+{gsave
+gsave
+0 1 moveto
+0 39 rlineto
+34 0 rlineto
+0 -39 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 36 rlineto
+32 0 rlineto
+0 -36 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+24 32 moveto
+24 24 lineto
+32 24 lineto
+32 8 lineto
+24 8 lineto
+24 0 lineto
+0 16 lineto
+24 32 lineto
+closepath
+gsave
+0.511 0.511 0.511 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 4 ]
+concat
+24 32 moveto
+24 24 lineto
+32 24 lineto
+32 8 lineto
+24 8 lineto
+24 0 lineto
+0 16 lineto
+24 32 lineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 470 19 36 41 false BL false WH 1 (tim)(HyperNeWS drawing)(--)[0 0 36 41][0 0 36 41] EPSS
+{gsave
+gsave
+0 1 moveto
+0 39 rlineto
+34 0 rlineto
+0 -39 rlineto
+closepath
+clip
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+0 0 moveto
+0 36 rlineto
+32 0 rlineto
+0 -36 rlineto
+closepath
+setmatrix
+newpath
+0 2 translate
+gsave
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 0 ]
+concat
+0 24 moveto
+8 24 lineto
+8 32 lineto
+32 16 lineto
+8 0 lineto
+8 8 lineto
+0 8 lineto
+0 24 lineto
+closepath
+gsave
+0.511 0.511 0.511 setrgbcolor
+fill
+grestore
+setmatrix
+newpath
+matrix
+currentmatrix
+[1 0 0 1 0 4 ]
+concat
+0 24 moveto
+8 24 lineto
+8 32 lineto
+32 16 lineto
+8 0 lineto
+8 8 lineto
+0 8 lineto
+0 24 lineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+gsave
+0 0 0 setrgbcolor
+stroke
+grestore
+setmatrix
+setmatrix
+grestore
+grestore
+grestore
+}
+ EPS
+MX 10 14 306 301 false BL false WH 1 (tim)(HyperNeWS drawing)(--)[0 0 306 301][0 0 306 301] EPSS
+{gsave
+gsave
+newpath
+0 0 moveto
+0 300 rlineto
+305 0 rlineto
+0 -300 rlineto
+closepath
+clip
+newpath
+152.5 150 149 0 360 arc
+152.5 150 146 0 360 arcn
+0 0 0 setrgbcolor
+eofill
+152.5 150 147 0 360 arc
+152.5 150 37.25 0 360 arcn
+1 1 1 setrgbcolor
+eofill
+gsave
+152.5 150 translate
+(Courier) cvn
+findfont
+[16 0 0 16 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+-74.5 -129.0381 moveto
+-4.7999 -8.4609 rmoveto
+7.1999 12.4706 rmoveto
+gsave
+(0) show
+grestore
+-74.5 -129.0381 moveto
+14.3998 24.9412 rmoveto
+7.1999 12.4706 rlineto
+stroke
+-129.0381 -74.5 moveto
+-9.5999 -8.4609 rmoveto
+12.4706 7.1999 rmoveto
+gsave
+(10) show
+grestore
+-129.0381 -74.5 moveto
+24.9412 14.3998 rmoveto
+12.4706 7.1999 rlineto
+stroke
+-149 0 moveto
+-9.5999 -8.4609 rmoveto
+14.3998 0 rmoveto
+gsave
+(20) show
+grestore
+-149 0 moveto
+28.7996 0 rmoveto
+14.3998 0 rlineto
+stroke
+-129.0381 74.5 moveto
+-9.5999 -8.4609 rmoveto
+12.4706 -7.1999 rmoveto
+gsave
+(30) show
+grestore
+-129.0381 74.5 moveto
+24.9412 -14.3998 rmoveto
+12.4706 -7.1999 rlineto
+stroke
+-74.5 129.0381 moveto
+-9.5999 -8.4609 rmoveto
+7.1999 -12.4706 rmoveto
+gsave
+(40) show
+grestore
+-74.5 129.0381 moveto
+14.3998 -24.9412 rmoveto
+7.1999 -12.4706 rlineto
+stroke
+0 149 moveto
+-9.5999 -8.4609 rmoveto
+0 -14.3998 rmoveto
+gsave
+(50) show
+grestore
+0 149 moveto
+0 -28.7996 rmoveto
+0 -14.3998 rlineto
+stroke
+74.5 129.0381 moveto
+-9.5999 -8.4609 rmoveto
+-7.1999 -12.4706 rmoveto
+gsave
+(60) show
+grestore
+74.5 129.0381 moveto
+-14.3998 -24.9412 rmoveto
+-7.1999 -12.4706 rlineto
+stroke
+129.0381 74.5 moveto
+-9.5999 -8.4609 rmoveto
+-12.4706 -7.1999 rmoveto
+gsave
+(70) show
+grestore
+129.0381 74.5 moveto
+-24.9412 -14.3998 rmoveto
+-12.4706 -7.1999 rlineto
+stroke
+149 0 moveto
+-9.5999 -8.4609 rmoveto
+-14.3998 0 rmoveto
+gsave
+(80) show
+grestore
+149 0 moveto
+-28.7996 0 rmoveto
+-14.3998 0 rlineto
+stroke
+129.0381 -74.5 moveto
+-9.5999 -8.4609 rmoveto
+-12.4706 7.1999 rmoveto
+gsave
+(90) show
+grestore
+129.0381 -74.5 moveto
+-24.9412 14.3998 rmoveto
+-12.4706 7.1999 rlineto
+stroke
+74.5 -129.0381 moveto
+-14.3998 -8.4609 rmoveto
+-7.1999 12.4706 rmoveto
+gsave
+(100) show
+grestore
+74.5 -129.0381 moveto
+-14.3998 24.9412 rmoveto
+-7.1999 12.4706 rlineto
+stroke
+grestore
+0 0 0 setrgbcolor
+(Courier) cvn
+findfont
+[16 0 0 16 0 0 ]
+makefont
+setfont
+152.5 150 moveto
+0 49.6667 rmoveto
+0 -4.3438 rmoveto
+-19.1997 0 rmoveto
+(Dial) show
+0 0 0 setrgbcolor
+newpath
+152.5 150 translate
+-282.9996 rotate
+-12.4167 35.1233 moveto
+24.8333 0 rlineto
+6.2083 134.0991 lineto
+-12.4167 0 rlineto
+-12.4167 35.1233 lineto
+closepath
+282.9996 rotate
+-152.5 -150 translate
+fill
+0.95 0.5 0.55 setrgbcolor
+152.5 150 37.25 0 360 arc
+eofill
+gsave
+152.5 150 moveto
+1 1 1 setrgbcolor
+(Courier) cvn
+findfont
+[16 0 0 16 0 0 ]
+makefont
+setfont
+0 -4.3437 rmoveto
+-9.5999 0 rmoveto
+(24) show
+grestore
+grestore
+grestore
+}
+ EPS
+] ME
+] ME
+EndDrawing
