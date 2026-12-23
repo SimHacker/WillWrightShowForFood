@@ -10,3 +10,10 @@ entries:
     tags: { by: [alex-warth, ivan-sutherland], year: 2023 }
     runs: { machine: sketchpad }
     was: [sketchpad]
+  - id: micropolis
+    title: Micropolis, Don Hopkins' Web Edition
+    path: applications/micropolis
+    description: "SimCity's own simulator, the GPL Micropolis engine, in the browser with a new interface of pie menus, panels and speech. It is micropolisweb.com, framed here, so its snapshots go on this page's shelf beside the other machines'."
+    picture: /pictures/shots/micropolis.jpg
+    tags: { by: [will-wright, don-hopkins], year: 2026 }
+    runs: { machine: micropolis }

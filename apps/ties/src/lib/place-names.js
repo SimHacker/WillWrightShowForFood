@@ -56,7 +56,7 @@ const NAMES = {
 };
 
 /** @param {string} id */
-const plain = (id) => NAMES[id.replace(/^(sparc|apple|pdp10|pdp7|sketchpad)-/, '')];
+const plain = (id) => NAMES[id.replace(/^(sparc|apple|pdp10|pdp7|sketchpad|micropolis)-/, '')];
 
 /** A place's title: the `name` this page gives it, its name here, else its heading up to a colon ("Guide: Self" is Self). @param {{ id: string, title: string, name?: string }} p */
 export function placeName(p) {

@@ -783,6 +783,36 @@ entries and the Apple page's disk menu leave it out unless the URL has `?all`. T
 prompt it names; writing edited characters back to a disk; the capability registry and panels
 chosen by it, URL write-back for inputs, save as entry, then the steps below.
 
+## 7b. Programs from other sites: framed, or mounted
+
+A program that already runs in the browser on its own site can be an entry without being
+copied here. There are two ways in, and an entry says which (`runs.machine`).
+
+- **Framed** [built for Micropolis]: the machine page puts the program's own site in an iframe
+  and talks to it by message. The program answers a small set of calls from the origins it
+  allows: `take` and `put` for snapshots, and whatever else it offers (Micropolis: `ticks`,
+  `restart`, `step`, `dispatch` a command), each `{ <name>: 'call', id, method, args }`
+  answered by `{ <name>: 'reply', id, ok, result | error }`, and it says `ready` to its parent.
+  The page's shelf, snapshots and outline work as for any machine
+  (`apps/ties/src/lib/machines/MicropolisMachine.svelte`). The frame keeps the program's styles,
+  keys and settings apart from the page's, it always runs the program's latest deploy, and its
+  site keeps its own settings. Every answer is copied across, and the page can read only what
+  the program chooses to send.
+- **Mounted** [next for Micropolis]: the page loads the same deployed code from the program's
+  site (GitHub Pages sends `Access-Control-Allow-Origin: *`) and mounts it into a box on the
+  page: `import('https://micropolisweb.com/embed/micropolis.js')`, then `mount(box)`, which
+  returns the port itself. One source and one deploy serve both. The page then shares memory
+  with the program: the engine's heap and maps as typed arrays, its functions to call, its
+  command bus to subscribe to, with nothing copied. That is what live views of the engine's
+  structs and maps need, and links from a panel to the code behind it. The cost is sharing a
+  page: styles must be scoped, window key listeners must yield to the page's, two Svelte
+  runtimes run side by side, and the program's settings live under hyperties.org.
+
+Micropolis gets both, as two entries, so the trade-offs can be seen and measured: load time,
+memory, input latency, snapshot time. Other programs suited to framing with a message bridge:
+Snap!, SqueakJS, Craig Latta's Caffeine, and Unity WebGL builds, which already talk to their
+page through `SendMessage` and `.jslib` plugins.
+
 ## 8. Order of work
 
 0. **The catalog** ([§7a](#7a-the-catalog-one-browser-for-every-machine)): entries for every

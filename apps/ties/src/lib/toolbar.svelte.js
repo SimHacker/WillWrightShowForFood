@@ -33,7 +33,8 @@ const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>}
 	pdp10: { left: ['restart', 'speed', 'tty-view', 'baud', 'altmode', 'ctrl-z', 'ctrl-g', 'copy-paper', 'copy-screen', 'dance-play', 'jiggle'], right: ['readout'] },
 	pdp7: { left: ['copy-screen', 'dance-play', 'jiggle'], right: [] },
 	sparc: { left: ['pointer-lock', 'lock-on-click', 'fullscreen', 'screens', 'copy-screen', 'speed', 'sun-keys'], right: ['readout'] },
-	sketchpad: { left: ['live-data'], right: [] }
+	sketchpad: { left: ['live-data'], right: [] },
+	micropolis: { left: ['places'], right: [] }
 });
 
 export class Toolbar {
