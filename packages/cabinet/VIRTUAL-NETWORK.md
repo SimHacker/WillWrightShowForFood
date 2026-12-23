@@ -400,6 +400,37 @@ For the hook to reach Snap!'s window, Snap! is served from hyperties.org, its re
 with its source linked (AGPL), and framed as Sketchpad is. The machine page then makes each
 request with the machine link's `http` request, or with `httpFetch` on the room's stack.
 
+### One namespace: titan:// for every machine [page hosts built, guests proposed] (Don, 23 December 2026)
+
+Don: running machines register with Titan's URL handlers to publish static content and services
+to anyone by a `titan:` URL, so Micropolis has a direct interface, and servers or user
+interfaces on the Sun (HyperLook) can orchestrate Snap!, SqueakJS, the Apple II, ITS, TOPS-10,
+the PDP-7's Forth and Micropolis; then MCP and agents join in.
+
+- **Hosts on the page [built].** Anything running on a machine page answers `titan://NAME/...`
+  under a name of its own (`apps/ties/src/lib/titan-hosts.js`: `serveTitan(name, handler)`,
+  `fetchTitan(req, network)`). A name the page does not serve goes on to the network, Titan and
+  the guests. The page's handle is `window.titan` (`fetch`, `hosts`, `get`), for the console, the
+  CLI's `tab:` link and agents.
+- **Micropolis [built].** Its cabinet serves `titan://micropolis/` through the port's message
+  bridge: `/ticks`, `/city.cty` (SimCity's own file), `/city.mop`, `/city.yml` (the screen, the
+  view, the recent messages), and `POST /command/ID` to run any command on its bus.
+- **Snap! [hook built].** Its web blocks reach every host the same way (above).
+- **Guests [proposed].** A program on a guest registers a name and a port with Titan over the
+  machine link's JSON lines (`register NAME PORT`), and `titan://NAME/` is HTTP to that port
+  through Titan's TCP: a Tcl server in SimCity for X11, a PostScript server in NeWS, a CGI on the
+  Sun's own httpd. Titan's web lists every registered name. A HyperLook stack on the Sun then
+  drives the others with the same URLs, as a guest's browser already reaches `http://titan/`.
+- **The other machines [proposed].** Each answers by its own carrier behind the same names: the
+  PDP-10s by Chaosnet or their consoles, the PDP-7's Forth by the Titan device, the Apple II by
+  its cards, SqueakJS and Caffeine by message bridges as Micropolis has.
+- **One namespace [proposed].** `titan://` takes the place of `machine://` in LINES.md
+  ("Generated content has a URL"): a machine's screens, transcripts and maps are paths on its
+  host, `titan://player1/screen/1.png`, so one scheme names everything the room can reach.
+- **MCP [proposed].** One server whose resources are `titan://` URLs, listed from the hosts and
+  read through `fetchTitan`, and whose tools are each host's services (Micropolis's commands,
+  a guest's `tcl` and `shell`), so an agent works the room the way a page or a Snap! script does.
+
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 
 A player can run several machines: a SPARCstation for SimCity, another for NeWS, ITS on a

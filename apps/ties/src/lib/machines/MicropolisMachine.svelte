@@ -21,6 +21,7 @@
 	import { Shelf } from '$lib/shelf.svelte.js';
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
+	import { reply, serveTitan } from '$lib/titan-hosts.js';
 
 	/** Where the game is: micropolisweb.com, or another copy given as ?micropolis=URL (a local build). */
 	const GAME = (() => {
@@ -85,6 +86,43 @@
 		}
 		trouble = ready ? '' : 'Micropolis did not answer. The game still plays; its snapshots cannot be saved here.';
 	}
+
+	/** The city file: the first part of the engine's save is SimCity's own .cty. */
+	const CTY_BYTES = 27120;
+	/** Micropolis on the room's network, `titan://micropolis/`, answered through its port. */
+	$effect(() => {
+		if (!ready) return;
+		return serveTitan(
+			'micropolis',
+			async (req) => {
+				const path = req.path.split('?')[0];
+				if (req.method === 'POST' && path.startsWith('/command/')) {
+					const id = decodeURIComponent(path.slice('/command/'.length));
+					const context = req.body?.length ? JSON.parse(new TextDecoder().decode(req.body)) : {};
+					return reply(200, JSON.stringify(await call('dispatch', id, context)), 'application/json');
+				}
+				if (req.method !== 'GET') return reply(405, 'GET, or POST to /command/ID\n');
+				if (path === '/') return reply(200, ROUTES);
+				if (path === '/ticks') return reply(200, `${await call('ticks')}\n`);
+				const { files } = await take();
+				const file = (/** @type {string} */ end) => files.find(([n]) => n.endsWith(end))?.[1];
+				if (path === '/city.cty') return reply(200, /** @type {Uint8Array} */ (file('city.mop')).slice(0, CTY_BYTES), 'application/octet-stream');
+				if (path === '/city.mop') return reply(200, /** @type {Uint8Array} */ (file('city.mop')), 'application/octet-stream');
+				if (path === '/city.yml') return reply(200, /** @type {Uint8Array} */ (file('city.yml')), 'text/yaml; charset=utf-8');
+				return reply(404, `No ${path} here.\n${ROUTES}`);
+			},
+			"SimCity's simulator, the city on this page"
+		);
+	});
+	const ROUTES = [
+		'Micropolis, on this page:',
+		'  GET  /ticks         the simulator clock',
+		"  GET  /city.cty      the city, as SimCity's own file",
+		'  GET  /city.mop      the city with each tile’s tile set',
+		'  GET  /city.yml      the screen, the view and the recent messages',
+		'  POST /command/ID    run a command (JSON body: its context, such as {"args":{}})',
+		''
+	].join('\n');
 
 	async function take() {
 		const got = /** @type {{ cycles: number, files: [string, Uint8Array][] }} */ (await call('take'));
