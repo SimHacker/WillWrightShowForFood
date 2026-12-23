@@ -15,7 +15,7 @@
  * A role limits what a client may ask. A local socket is the owner's; a room gives a client the
  * role its token names. The red team tests that limit (VIRTUAL-NETWORK.md).
  */
-import type { Setting, SimCity } from "@micropolis/city";
+import { cityOps, type SimCity } from "@micropolis/city";
 import { ExpectBuffer, patternOf, type Matched, type Pattern } from "../stream/expect.js";
 
 export type Role = "viewer" | "player" | "owner";
@@ -355,62 +355,19 @@ export class LinkHost {
 				if (typeof c.tcl !== "function") throw new Error(`${m.name}'s SimCity (${c.implementation}) has no Tcl`);
 				return { machine: m.name, result: await c.tcl(str(q.code, "code")) };
 			}
-			case "city": {
-				const m = this.machine(q.machine);
-				return { machine: m.name, city: await this.city(m).state() };
-			}
-			case "city.tiles": {
-				const m = this.machine(q.machine);
-				const n = (v: unknown, what: string, d: number) => (v == null ? d : num(v, what));
-				const t = await this.city(m).tiles(n(q.x, "x", 0), n(q.y, "y", 0), n(q.w, "w", 120), n(q.h, "h", 100));
-				const rows: string[] = [];
-				for (let j = 0; j < t.h; j++) rows.push([...t.tiles.subarray(j * t.w, (j + 1) * t.w)].map((v) => v.toString(16).padStart(4, "0")).join(""));
-				return { machine: m.name, x: t.x, y: t.y, w: t.w, h: t.h, rows };
-			}
-			case "city.tile":
-			case "city.tile.set": {
-				const m = this.machine(q.machine);
-				const value = q.op === "city.tile.set" ? num(q.value, "value") : undefined;
-				return { machine: m.name, tile: await this.city(m).tile(num(q.x, "x"), num(q.y, "y"), value) };
-			}
-			case "city.set": {
-				const m = this.machine(q.machine);
-				const v = q.value;
-				if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") throw new Error("value is missing");
-				return { machine: m.name, now: await this.city(m).set(str(q.what, "what") as Setting, v) };
-			}
-			case "city.say": {
-				const m = this.machine(q.machine);
-				const c = this.city(m);
-				if (!c.say) throw new Error(`${m.name}'s SimCity (${c.implementation}) cannot say`);
-				await c.say(str(q.text, "text"), typeof q.from === "string" ? q.from : undefined);
-				return { machine: m.name };
-			}
-			case "city.save": {
-				const m = this.machine(q.machine);
-				const bytes = await this.city(m).save();
-				let s = "";
-				for (const b of bytes) s += String.fromCharCode(b);
-				return { machine: m.name, size: bytes.length, base64: btoa(s) };
-			}
-			case "city.load": {
-				const m = this.machine(q.machine);
-				const s = atob(str(q.base64, "base64"));
-				const bytes = Uint8Array.from(s, (c) => c.charCodeAt(0));
-				return { machine: m.name, name: await this.city(m).load(bytes, typeof q.name === "string" ? q.name : undefined) };
-			}
-			case "city.events": {
-				const m = this.machine(q.machine);
-				const c = this.city(m);
-				if (!c.events) throw new Error(`${m.name}'s SimCity (${c.implementation}) tells no events`);
-				s.hold(
-					q.id,
-					c.events((kind, text) => s.reply({ id: q.id, more: { kind, text } })),
-				);
-				return undefined;
-			}
-			default:
+			default: {
+				// The shared API's city ops, one implementation with @micropolis/city's serveCity.
+				if (String(q.op).startsWith("city")) {
+					const m = this.machine(q.machine);
+					const op = cityOps(this.city(m), (r) => s.reply(r as Reply), (id, stop) => s.hold(id as number | string, stop))[String(q.op)];
+					if (op) {
+						const r = await op(q);
+						return r && { machine: m.name, ...r };
+					}
+				}
 				throw new Error(`no op ${q.op}`);
+			}
+
 		}
 	}
 
