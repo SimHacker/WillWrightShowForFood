@@ -377,6 +377,29 @@ they are reached.
   NFS as AppleShare volumes. Titan between an emulated Mac and the Suns can do the same, AppleTalk
   on one side and NFS on the other.
 
+### Snap! on Titan's web [hook built, Snap's page next] (Don, 23 December 2026)
+
+Snap!'s web blocks reach the room's machines with a URL prefix, `titan://`, in place of
+`http://`: `titan://titan/machines` is Titan's own web, `titan://tumtum/` the guest's web
+server through Titan's TCP, the names `mx get` uses, `titan://HOST:PORT/PATH` any other port.
+The `//` is needed: Snap!'s `url` block puts the page's protocol in front of a URL that lacks one
+near its start, which would make `titan:/machines` into `https://titan:/machines`.
+
+Every Snap! block that reads the web goes through `XMLHttpRequest` the same way, opened, sent,
+then polled until `readyState` is 4: `url` (`Process.prototype.reportURL`, threads.js) and the
+HTTP library's request and binary-data blocks (`xhr_request`, `xhr_binary`, extensions.js). So
+the hook is one constructor in Snap!'s window (`apps/ties/src/lib/snap/titan-xhr.js`,
+`installTitan`): the browser's own XHR for every URL but `titan://`, which it answers through
+the room's network. The library's costume and sound blocks load through an image or an audio
+element; `installTitan` wraps those two primitives so a `titan://` URL is fetched first and
+loaded as a blob: URL, which brings a machine's screen in as a costume
+(`titan://titan/machines/NAME/screens/0.png`). Snap!'s code is unchanged. Tests run the hook
+alone and Snap!'s own `reportURL` against it.
+
+For the hook to reach Snap!'s window, Snap! is served from hyperties.org, its release unchanged
+with its source linked (AGPL), and framed as Sketchpad is. The machine page then makes each
+request with the machine link's `http` request, or with `httpFetch` on the room's stack.
+
 ## Fleets, and the switch in the browser (Don, 12 December 2026)
 
 A player can run several machines: a SPARCstation for SimCity, another for NeWS, ITS on a
