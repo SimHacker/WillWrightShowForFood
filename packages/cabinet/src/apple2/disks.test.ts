@@ -12,6 +12,8 @@ import { blocksFor, packDate, ProDOSVolume, unpackDate } from "./prodos.js";
 const FORTH = new URL("../../../../characters/don-hopkins/artifacts/Apple2Forth/", import.meta.url);
 const DISKS = new URL("../../disks/apple2/", import.meta.url);
 const file = (base: URL, name: string) => new Uint8Array(readFileSync(new URL(name, base)));
+/** Don's Forth disk in DOS sector order. */
+const FORTH_DOS = dosOrder(file(FORTH, "forth.dsk"));
 
 // CiderPress II's cp2, when CP2 names it, reads every image these tests write.
 const CP2 = process.env.CP2;
@@ -22,13 +24,13 @@ const bytes = (n: number, seed: number) => Uint8Array.from({ length: n }, (_, i)
 
 test("openImage: order and file system of Don's Forth disk both ways, a DOS 3.3 disk, a Pascal disk", () => {
 	const po = openImage(file(FORTH, "forth.dsk"), "forth.dsk");
-	const dsk = openImage(file(FORTH, "f.dsk"), "f.dsk");
+	const dsk = openImage(FORTH_DOS, "f.dsk");
 	assert.deepEqual([po.order, po.fs], ["prodos", "prodos"]);
 	assert.deepEqual([dsk.order, dsk.fs], ["dos", "prodos"]);
 	assert.deepEqual(po.blocks, dsk.blocks);
-	assert.deepEqual(openImage(file(FORTH, "junk.dsk")).fs, "dos33");
+	assert.deepEqual(openImage(Dos33Volume.format().save()).fs, "dos33");
 	assert.deepEqual(openImage(file(DISKS, "pascal/apple-pascal-disk-0.dsk")).fs, "pascal");
-	const img = file(FORTH, "f.dsk");
+	const img = FORTH_DOS;
 	assert.deepEqual(dosOrder(blockOrder(img)), img);
 });
 
@@ -48,9 +50,9 @@ test("ProDOS: reads /H19, Don's Forth disk, the way CiderPress II catalogs it", 
 	assert.deepEqual(v.check(), []);
 	assert.match(v.text("BLOCKS.4TH"), /^Huh \? +Zoom!/);
 	assert.deepEqual(v.image(), file(FORTH, "forth.dsk"));
-	const dos = ProDOSVolume.fromImage(file(FORTH, "f.dsk"), "f.dsk");
+	const dos = ProDOSVolume.fromImage(FORTH_DOS, "f.dsk");
 	assert.equal(dos.order, "dos");
-	assert.deepEqual(dos.image(), file(FORTH, "f.dsk"));
+	assert.deepEqual(dos.image(), FORTH_DOS);
 	assert.deepEqual(dos.read("H19.SYSTEM"), v.read("H19.SYSTEM"));
 });
 
@@ -113,7 +115,7 @@ test("ProDOS: dates, full disks and a full volume directory refuse cleanly", () 
 });
 
 test("ProDOS: a file added to Don's Forth disk, in its own sector order", () => {
-	const v = ProDOSVolume.fromImage(file(FORTH, "f.dsk"), "f.dsk");
+	const v = ProDOSVolume.fromImage(FORTH_DOS, "f.dsk");
 	v.writeText("NOTES", "Ok\n");
 	assert.deepEqual(v.check(), []);
 	const back = ProDOSVolume.fromImage(v.image(), "f.dsk");
@@ -158,11 +160,12 @@ test("DOS 3.3: format, every file type, a file longer than one track/sector list
 	assert.throws(() => v.writeText("A,B", ""), /no commas/);
 });
 
-test("DOS 3.3: junk.dsk's HELLO, and an image read in ProDOS order goes back out that way", () => {
-	const v = new Dos33Volume(file(FORTH, "junk.dsk"));
+test("DOS 3.3: an empty HELLO, and an image read in ProDOS order goes back out that way", () => {
+	const v = Dos33Volume.format();
+	v.write("HELLO", "A", Uint8Array.of(0, 0, 10));
 	assert.deepEqual(v.file("HELLO"), { type: "A", length: 3, bytes: Uint8Array.of(0, 0, 10) });
 	assert.deepEqual(v.check(), []);
-	const po = blockOrder(file(FORTH, "junk.dsk"));
+	const po = blockOrder(v.save());
 	const w = Dos33Volume.fromImage(po, "junk.po");
 	assert.equal(w.order, "prodos");
 	w.writeText("NEW", "X\n");
@@ -232,7 +235,7 @@ test("CiderPress II reads every image written here", { skip: skipCp2 }, () => {
 	pd.remove("DIR/F3");
 	writeFileSync(join(dir, "p.po"), pd.image());
 	assert.match(cp2("test", join(dir, "p.po")), /no failures/);
-	const forth = ProDOSVolume.fromImage(file(FORTH, "f.dsk"), "f.dsk");
+	const forth = ProDOSVolume.fromImage(FORTH_DOS, "f.dsk");
 	forth.writeText("NOTES", "Ok\n");
 	writeFileSync(join(dir, "forth.do"), forth.image());
 	assert.match(cp2("test", join(dir, "forth.do")), /Tested 4 files; no failures/);

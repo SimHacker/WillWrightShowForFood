@@ -14,11 +14,7 @@ the system does, and what is left to bring it back running in the cabinet's brow
 |------|-----------|
 | [`forth.dsk`](forth.dsk) | 140K ProDOS volume `/H19` in ProDOS block order (a `.po` image). Boots. |
 | [`source/`](source/README.md) | `H19.SYSTEM` as assembler source, which builds the same bytes. |
-| [`f.dsk`](f.dsk) | The same volume in DOS 3.3 sector order; identical to `forth.dsk` once reordered. |
-| [`forth.disk.hex.Z`](forth.disk.hex.Z) | A compressed hex dump, in Apple Monitor format, of the same 140K volume: decoded, it is byte-identical to `forth.dsk`. |
-| [`junk.dsk`](junk.dsk) | DOS 3.3 disk with one two-sector `HELLO`. |
 | [`a2.f`](a2.f) | Two words, `run` and `cli`, that call Rich Skrenta's `a2` emulator from a Unix Forth through its C entry points (`_run` between `_set_term` and `_restore_term`, and `_cli`). The `a2` source has a matching `main-f.c` whose `main_f` drops the emulator's own run loop. |
-| [`Untitled.vii`](Untitled.vii) | A Virtual ][ (Mac emulator) session document, 2018. |
 | [`upload/`](upload/README.md) | May 1990: Forth that dumped ProDOS blocks over the serial line to Unix. |
 
 ## How the source traveled
@@ -138,9 +134,8 @@ Don kept his last session on the VAX that way, and meant to save it. It is not o
   `dup 2dup block 400 cmove`, with one `dup` too many, so it copies from the address equal to the
   block number. The six blocks are six copies of low memory, from `$0020`, `$0021` and so on to
   `$0025`. Without the first `dup` it works.
-- `forth.dsk`, `f.dsk` and `forth.po` have the same six blocks. `forth.disk.hex.Z` is a dump of the
-  same disk with some bytes damaged. `junk.dsk` and `Untitled.vii` have no terminal traffic that
-  we could find.
+- `forth.dsk` and `forth.po` have the same six blocks. So did a second copy and a hex dump of the
+  same disk.
 
 What is left in low memory is the moment of the attempt. The input buffer at `$0200` has `1e edit`
 (block 30 in hex, the block with the `plop`s) and a `flush`, and the first line of the Apple's

@@ -16,5 +16,5 @@ on the Unix side.
 The original directory also had `term`, a symlink to `/u/forth/pforth/term`, which no longer
 resolves.
 
-The disks this Forth ran from are one level up: [`../forth.dsk`](../forth.dsk) and
-[`../f.dsk`](../f.dsk) (ProDOS volume `/H19`, May 30, 1990).
+The disk this Forth ran from is one level up: [`../forth.dsk`](../forth.dsk) (ProDOS volume `/H19`,
+May 30, 1990).
