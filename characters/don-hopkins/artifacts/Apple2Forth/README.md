@@ -149,7 +149,34 @@ showing logins from the evening of 6 February, so probably the 7th. The year isn
 
 `H19.SYSTEM` does hold the terminal's last screen, 24 lines of 80 at `$2000`-`$277F`: RMAIL on
 brillig at 5:19 pm, a message of 4 January 1989, with `[Forth]` and `save-system` typed over it. That
-is the moment the image was saved, that day or later.
+is the moment the image was saved, that day or later. The mail is blanked out here:
+
+```text
+░░░░░ ░░░░ ░ ░░░ ░░ ░░░░░░░░ ░░░
+[Forth]░░░░░░░░░░░░░░░░░░░ ░░░░░░░ ░░ ░░░░░░░
+save-system ░░░░░░░░░░░
+░░░░░░░░ ░░░  ░░░░░░░ ░░░░░░░ ░░░░ ░░░░░ ░░░░░░░░░░░░░░░░░
+░░░ ░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░
+
+        ░░░░░ ░░░░ ░ ░░░ ░░ ░░░░░░░░ ░░░
+        ░░░░░ ░░░ ░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░
+        ░░░ ░░░░░░░░░░░░░░░░░░░░
+        ░░░ ░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░
+
+        ░ ░░░░░░░░░░ ░░ ░░░░░░░░░░ ░░ ░░░░░░░░ ░░░░░░░ ░░░░░░░ ░
+
+        ░░░░ ░░ ░░ ░░░░░ ░░░░░ ░░ ░ ░░░ ░░░ ░░░░░░░░░ ░░░ ░░░░░░░░ ░░ ░░ ░░░
+        ░░░ ░░░░░░░░░ ░░ ░░░ ░░░░░░░░░
+
+   ░░░░░ ░░░ ░░░░░░░ ░░░ ░░░ ░░░░░░░░░ ░░ ░░░░ ░░ ░░░ ░░░░░░░░░  ░░ ░░░ ░░░░
+░░ ░░░░░░░ ░░░░░░░ ░░░ ░░░░░ ░░░░░ ░░ ░░░░░░ ░░░ ░░░░░ ░░░ ░░░  ░ ░░░░░ ░░
+░░░░ ░░░ ░░░░ ░░░░░░ ░░░░░░░
+
+        ░░ ░░░ ░░░ ░░░░░░░ ░░░░░░░░░░░░ ░░░ ░░░░░░░░░░░░░
+
+brillig.umd.edu:RMAIL  Top  208/208 [235 Lines],unseen  5:19pm 0.76[3]
+Wrote /u/don/rmail/RMAIL
+```
 
 ## TODO
 
