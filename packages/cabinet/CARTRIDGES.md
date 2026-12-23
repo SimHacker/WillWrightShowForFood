@@ -631,6 +631,10 @@ folders:
       cycles of the 340's strokes make its picture, each stroke once at its brightest, since a
       frame arrives in pieces. A Forth program that draws a frame every 600,000 cycles, such as
       the Data Hand, needs that many; more lays two frames over each other.
+    - `shots:` (planned): several moments instead of one, each a `shot` whose steps go on from
+      the one before, so a catalog card can step through them: Zork from the mailbox to the
+      house, DUEL's ships closing, a city before and after its monster. Each is made the way
+      one `shot` is, so the whole series can be made again.
 
     `scripts/catalog-pictures.mjs [id...]` replays each entry's `shot` headless (ITS from its
     snapshot; TOPS-10 booted from its packs and logged in as the page does it, for the monitor
