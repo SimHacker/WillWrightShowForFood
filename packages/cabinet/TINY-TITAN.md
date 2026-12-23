@@ -377,9 +377,13 @@ small enough to read in one sitting and complete enough to use everywhere
 - **Policy** travels with the command, `reversible` or `destructive`, so an LLM proposes and a
   person approves, wherever it was sent from.
 
-The shape follows the command bus in the MicropolisCore repo, but the names are ours. That
-simulator's name is used under a limited permission, and none of our classes, ids or wire
-formats carry it.
+Built, 23 December 2026, as two packages shared with Micropolis, in MicropolisCore (MIT):
+`@micropolis/commands` (commands with ids, typed arguments, policy and approval, proposals,
+preview, undo, aliases, an MCP surface) and `@micropolis/stream` (the event stream, dialects and
+tape, moved there from `src/stream`). A command is recorded on a machine's tape as
+`[t, "command", "do", id, args, source, actor]` and replayed by dispatching it again. The ids and
+wire formats carry no product name; the packages' npm scope does, until the free packages move to
+a monorepo of their own (MicropolisCore `documentation/designs/micropolis-machine-room/EVENTS.md`).
 
 ### Messages as well as drawings
 
@@ -634,6 +638,27 @@ in the outline, as one of the many editors of
 [ROADMAP §18](ROADMAP.md#18-neopsiber-the-outline-grows-into-psiber). A node dragged out of the
 outline becomes a file in any of the formats in the table above, SVG, Logo, YAML or PXID, or goes
 to another machine over the link.
+
+### Titan as the gateway between every network
+
+Don, 23 December 2026. Titan is on every network at once, and is the gateway and interface
+processor between them: machines reach it by serial line (the Apple ]['s serial card, a
+SPARCstation's ttyb) or by TCP on the virtual networks, and the hyperties.org server proxies it to
+authenticated connections on the real Internet.
+
+- **An HTTP server for every era.** Titan runs a real web server (SvelteKit in a configuration
+  that serves old HTML to old browsers), reads each request's headers to decide which HTML to
+  write and which image formats to send, and so is browsable by people from any machine's
+  browser, as well as callable by programs.
+- **Services registered by machines.** An emulator, or a simulation like Micropolis, registers
+  handlers to expose its API: plain HTTP endpoints, the machine link's JSON lines, MCP. Its
+  commands (`@micropolis/commands`) are what it registers, so `tool.apply` or `disk.ls` on one
+  machine is a call another machine can make.
+- **Published down to the oldest machines.** The same services reach a SPARCstation over TCP, or
+  an Apple ][ over a hard-wired serial line in a protocol simple enough for AppleSoft or Forth.
+- **A converter, like C-3PO.** Between protocols, languages and formats: PIXIE rings served in their
+  wire format and read off over HTTP on another network; rings to JSON, YAML and XML and back;
+  one dialect of events to another (the patchbay).
 
 ### The hub for every emulator
 
