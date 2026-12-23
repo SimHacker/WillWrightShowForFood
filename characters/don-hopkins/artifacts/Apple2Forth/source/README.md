@@ -7,9 +7,9 @@ comments, entry points.
 
     cd packages/cabinet && npm run build
     S=../../characters/don-hopkins/artifacts/Apple2Forth
-    node scripts/a2disk.mjs get $S/forth.dsk H19.SYSTEM /tmp/H19 --raw
-    node scripts/asm65.mjs dis /tmp/H19 --at 0x800:0x2000,0x4000 --forth --facts $S/source/h19.yml -o $S/source/h19.s
-    node scripts/asm65.mjs check $S/source/h19.s /tmp/H19
+    node scripts/a2disk.mjs get $S/forth.dsk H19.SYSTEM /tmp/H19.SYSTEM --raw
+    node scripts/asm65.mjs dis /tmp/H19.SYSTEM --at 0x800:0x2000,0x4000 --forth --facts $S/source/h19.yml -o $S/source/h19.s
+    node scripts/asm65.mjs check $S/source/h19.s /tmp/H19.SYSTEM
 
 The dictionary has 848 words, 470 of them colon definitions, written as the words they are made of.
 `n_NAME` is a word's header and `w_NAME` its code field. Three words have a blank added to their
