@@ -83,6 +83,9 @@ pnpm --filter "ties^..." run build
 # waits for that workflow instead of shipping the previous module.
 node "$REPO/packages/cabinet/scripts/microm8-wasm.mjs" --fetch --wait "${MICROM8_WAIT:-900}"
 
+# Snap! is not in git either: a pinned release, checked by its SHA-256 (packages/cabinet/snap/SNAP.yml).
+node "$REPO/packages/cabinet/scripts/snap-fetch.mjs"
+
 SVELTE_ADAPTER="$MODE" pnpm build
 
 rm -rf "$STAGE"

@@ -17,7 +17,9 @@ export const MACHINES = {
 	micropolis: { name: 'micropolis', title: 'Micropolis page', fresh: false, adapter: () => import('./machines/MicropolisMachine.svelte') },
 	// Mounted, the game's own code runs in this page and stays once loaded: going to another
 	// machine reloads the page.
-	'micropolis-mounted': { name: 'micropolis-mounted', title: 'Micropolis, mounted', fresh: true, adapter: () => import('./machines/MicropolisMachine.svelte') }
+	'micropolis-mounted': { name: 'micropolis-mounted', title: 'Micropolis, mounted', fresh: true, adapter: () => import('./machines/MicropolisMachine.svelte') },
+	// The base Snap! cartridge; what is plugged into it (runs.with) mounts in the page, so it is fresh.
+	snap: { name: 'snap', title: 'Snap!', fresh: true, adapter: () => import('./machines/SnapMachine.svelte') }
 };
 
 /** @param {string | undefined} name */

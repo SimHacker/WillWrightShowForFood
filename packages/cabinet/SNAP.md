@@ -85,11 +85,28 @@ Snap! publishes too: a Snap! project registers a name and answers `titan://NAME/
 block (`when titan asks [path]`), so a script can be a service another machine's program calls:
 a dice server, a chat bot, a referee for a game across two machines.
 
+### The base cartridge and its plug-ins [built]
+
+`applications/snap` is the base: Snap! alone, with `titan://` on. A cartridge plugs things into it
+with `runs.with` (`applications/snap-micropolis` is `runs: { machine: snap, with: [micropolis] }`):
+each plug-in mounts beside Snap! in the page and registers on `titan://` under its own name, so
+Snap! talks to all of them the same way. Hosts are numbered from 0 (`titan://micropolis/0/`,
+`titan://micropolis/1/`, ...), so many of one kind can run at once; the bare name is the first.
+The plug-ins are a table in `SnapMachine.svelte` (`PLUGINS`); Micropolis is the first.
+
 ### Projects as cartridges
 
 A Snap! project is saved in the Machine Room's snapshots like any machine's state
 (`getProjectXML`, `loadProjectXML`), so a cartridge can ship a city, a Snap! script that plays
 with it, and the pictures of both (CARTRIDGES.md, `shot:`).
+
+**Not in Snap!'s cloud, but pointing to it.** A Snap! served from hyperties.org cannot log in to or
+save to snap.berkeley.edu: the cloud answers the browser's preflight but sends no
+`Access-Control-Allow-Origin` for another site (checked 23 December 2026). So the snapshot holds
+the project's XML itself, which works offline and is versioned with the cartridge; and it can
+keep a pointer to the same project published on snap.berkeley.edu (`snap: { user, project }`),
+for credit, for a link that opens it there, and to fetch a newer version through the room's
+proxy when asked.
 
 ### Agents
 

@@ -24,3 +24,17 @@ entries:
     picture: /pictures/shots/micropolis.jpg
     tags: { by: [will-wright, don-hopkins], year: 2026 }
     runs: { machine: micropolis-mounted }
+  - id: snap
+    title: Snap!, by Jens Mönig and Brian Harvey
+    path: applications/snap
+    description: "Berkeley's block programming language, as it is released, with one addition: its web blocks reach the Machine Room's machines by titan:// URLs. The base cartridge: other things plug into it (runs.with), each on titan:// under its own name."
+    picture: /pictures/shots/snap.png
+    tags: { by: [jens-moenig, brian-harvey], year: 2026 }
+    runs: { machine: snap }
+  - id: snap-micropolis
+    title: Snap! and Micropolis, side by side
+    path: applications/snap-micropolis
+    description: "Snap! beside SimCity's simulator, in one page. A Snap! script reads the city (titan://micropolis/population) and runs its commands, and the room's other machines open from here."
+    picture: /pictures/shots/snap-micropolis.jpg
+    tags: { by: [jens-moenig, brian-harvey, will-wright, don-hopkins], year: 2026 }
+    runs: { machine: snap, with: [micropolis] }

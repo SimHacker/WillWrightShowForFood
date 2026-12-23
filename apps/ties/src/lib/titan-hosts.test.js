@@ -8,12 +8,29 @@ const text = (/** @type {{ body: Uint8Array }} */ r) => new TextDecoder().decode
 
 test('a host on the page answers its name, and stops when told', async () => {
 	const stop = serveTitan('Micropolis', (r) => reply(200, `tick 42 at ${r.path}`), 'SimCity’s simulator');
-	assert.deepEqual(titanHosts(), [{ name: 'micropolis', about: 'SimCity’s simulator' }]);
+	assert.deepEqual(titanHosts(), [{ name: 'micropolis', instance: 0, about: 'SimCity’s simulator' }]);
 	assert.equal(text(await fetchTitan(req('micropolis', '/ticks'))), 'tick 42 at /ticks');
 	stop();
 	assert.deepEqual(titanHosts(), []);
 	const missing = await fetchTitan(req('micropolis'));
 	assert.equal(missing.status, 502);
+});
+
+test('many of one kind: numbered from 0, the bare name the lowest, the root a list', async () => {
+	const a = serveTitan('city', (r) => reply(200, `a ${r.instance} ${r.path}`), 'first');
+	const b = serveTitan('city', (r) => reply(200, `b ${r.instance} ${r.path}`), 'second');
+	assert.equal(a.instance, 0);
+	assert.equal(b.instance, 1);
+	assert.equal(text(await fetchTitan(req('city', '/1/population'))), 'b 1 /population');
+	assert.equal(text(await fetchTitan(req('city', '/0/population'))), 'a 0 /population');
+	assert.equal(text(await fetchTitan(req('city', '/population'))), 'a 0 /population');
+	assert.match(text(await fetchTitan(req('city', '/'))), /2 of them/);
+	assert.equal((await fetchTitan(req('city', '/7/x'))).status, 404);
+	a();
+	const c = serveTitan('city', () => reply(200, 'c'));
+	assert.equal(c.instance, 0);
+	b();
+	c();
 });
 
 test('a name the page does not serve goes to the network', async () => {

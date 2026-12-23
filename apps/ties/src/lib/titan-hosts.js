@@ -4,6 +4,10 @@
  * Micropolis answers `titan://micropolis/...` through its port; Snap!'s web blocks, the CLI and
  * the guests' own programs can then ask it as they ask Titan.
  *
+ * Many of one kind can run at once: each registers under the next free number, from 0, and is
+ * `titan://NAME/N/...`; `titan://NAME/...` with no number is the lowest-numbered one, and
+ * `titan://NAME/` lists them all when there is more than one.
+ *
  * A host's handler takes the request `{ host, port, method, path, headers, body }` and returns
  * `{ status, reason?, headers?, body }`, the body a Uint8Array or a string. A name the page does
  * not serve goes to `network`, which reaches Titan and the guests; with none, it is a 502.
@@ -14,25 +18,34 @@
 /** @typedef {{ status: number, reason?: string, headers?: Record<string, string>, body: Uint8Array | string }} HostReply */
 /** @typedef {(req: TitanRequest) => HostReply | Promise<HostReply>} HostHandler */
 
-/** @type {Map<string, { handler: HostHandler, about: string }>} */
+/** By name, then by number. @type {Map<string, Map<number, { handler: HostHandler, about: string }>>} */
 const hosts = new Map();
 const utf8 = new TextEncoder();
 
 /**
- * Answer `titan://HOST/...` on this page. Returns the function that stops it.
+ * Answer `titan://HOST/N/...` on this page, under the next free number N from 0. Returns the
+ * function that stops it, with the number it got as `instance`.
  * @param {string} host @param {HostHandler} handler @param {string} [about] a line saying what it is
+ * @returns {(() => void) & { instance: number }}
  */
 export function serveTitan(host, handler, about = '') {
 	const name = host.toLowerCase();
+	const all = hosts.get(name) ?? new Map();
+	hosts.set(name, all);
+	let instance = 0;
+	while (all.has(instance)) instance += 1;
 	const entry = { handler, about };
-	hosts.set(name, entry);
-	return () => {
-		if (hosts.get(name) === entry) hosts.delete(name);
+	all.set(instance, entry);
+	const stop = () => {
+		if (all.get(instance) !== entry) return;
+		all.delete(instance);
+		if (!all.size) hosts.delete(name);
 	};
+	return Object.assign(stop, { instance });
 }
 
-/** The names this page answers, with what each is. */
-export const titanHosts = () => [...hosts].map(([name, h]) => ({ name, about: h.about }));
+/** The hosts this page answers, each name and number, with what each is. */
+export const titanHosts = () => [...hosts].flatMap(([name, all]) => [...all].map(([instance, h]) => ({ name, instance, about: h.about })));
 
 /** A reply, its body as bytes. @param {number} status @param {Uint8Array | string} body @param {string} [type] @returns {TitanReply} */
 export function reply(status, body, type = 'text/plain; charset=utf-8') {
@@ -46,13 +59,24 @@ const REASONS = /** @type {Record<number, string>} */ ({ 200: 'OK', 400: 'Bad Re
  * @returns {Promise<TitanReply>}
  */
 export async function fetchTitan(req, network) {
-	const h = hosts.get(req.host.toLowerCase());
-	if (!h) {
+	const all = hosts.get(req.host.toLowerCase());
+	if (!all) {
 		if (network) return network(req);
-		return reply(502, `No machine called ${req.host} is on this page's network. These are: ${titanHosts().map((x) => x.name).join(', ') || 'none'}.\n`);
+		const here = titanHosts().map((x) => `${x.name}/${x.instance}`);
+		return reply(502, `No machine called ${req.host} is on this page's network. These are: ${here.join(', ') || 'none'}.\n`);
 	}
+	// titan://NAME/N/... is instance N; with no number, the lowest-numbered one.
+	const numbered = /^\/(\d+)(\/.*)?$/.exec(req.path);
+	const numbers = [...all.keys()].sort((a, b) => a - b);
+	if (!numbered && req.path === '/' && numbers.length > 1) {
+		return reply(200, `${req.host}, ${numbers.length} of them:\n${numbers.map((n) => `  titan://${req.host}/${n}/  ${all.get(n)?.about ?? ''}`).join('\n')}\n`);
+	}
+	const instance = numbered ? Number(numbered[1]) : numbers[0];
+	const h = all.get(/** @type {number} */ (instance));
+	if (!h) return reply(404, `No ${req.host}/${instance} here: there are ${numbers.map((n) => `${req.host}/${n}`).join(', ')}.\n`);
+	const path = numbered ? numbered[2] || '/' : req.path;
 	try {
-		const r = await h.handler(req);
+		const r = await h.handler({ ...req, path, instance });
 		return { status: r.status, reason: r.reason ?? REASONS[r.status] ?? '', headers: r.headers ?? {}, body: typeof r.body === 'string' ? utf8.encode(r.body) : r.body };
 	} catch (e) {
 		return reply(500, `${req.host}: ${e instanceof Error ? e.message : String(e)}\n`);

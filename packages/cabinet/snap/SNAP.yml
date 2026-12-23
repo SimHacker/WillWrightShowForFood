@@ -1,0 +1,13 @@
+# Snap! as the Machine Room serves it, at /snap/ (apps/ties/static/snap/, gitignored). A release
+# of Jens Mönig and Brian Harvey's Snap!, unchanged, fetched by scripts/snap-fetch.mjs and checked
+# against its SHA-256. The Machine Room installs its hooks in Snap!'s window from outside
+# (apps/ties/src/lib/snap/titan-xhr.js); nothing in these files is edited. Licence: AGPL-3.0,
+# source at the repository below, this release by its tag.
+version: v12.4.6
+source: https://github.com/jmoenig/Snap
+archive: https://codeload.github.com/jmoenig/Snap/tar.gz/refs/tags/v12.4.6
+sha256: a1487c1c8688a18e00519be640dc44f9a88ce16636eb9bcba1392984030ac66d
+# The archive's top folder, and what of it Snap! runs from. Left out: its docs and utilities, and
+# sw.js, its service worker, which would otherwise take over caching for all of hyperties.org.
+folder: Snap-12.4.6
+keep: [snap.html, index.html, manifest.json, LICENSE, README.md, src, libraries, Costumes, Sounds, Backgrounds, Examples, help, locale, img]

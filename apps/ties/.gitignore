@@ -8,3 +8,4 @@ __pycache__/
 .env
 .env.*
 static/microm8/
+static/snap/

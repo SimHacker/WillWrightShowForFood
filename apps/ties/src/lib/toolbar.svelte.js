@@ -35,7 +35,8 @@ const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>}
 	sparc: { left: ['pointer-lock', 'lock-on-click', 'fullscreen', 'screens', 'copy-screen', 'speed', 'sun-keys'], right: ['readout'] },
 	sketchpad: { left: ['live-data'], right: [] },
 	micropolis: { left: ['places'], right: [] },
-	'micropolis-mounted': { left: ['places'], right: [] }
+	'micropolis-mounted': { left: ['places'], right: [] },
+	snap: { left: ['places'], right: [] }
 });
 
 export class Toolbar {
