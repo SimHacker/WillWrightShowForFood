@@ -9,7 +9,7 @@
  * by default, and also switched from Places on any page. Touch and pens never lock, and a pie
  * whose lock is refused works as without one.
  */
-import { COLOR_PROFILES } from '@micropolis/pie';
+import { COLOR_PROFILES } from '@hyperties/pie';
 
 const LOCK_KEY = 'pie-pointer-lock';
 const KEY = 'pie-prefs';
@@ -32,7 +32,7 @@ export const PIE_DEFAULTS = Object.freeze({
 	marks: 'emoji',
 	/** Each slice's label and list justified by its direction so they grow away from the centre, rather than hanging from the label's line. */
 	away: false,
-	/** The colour profile: a name in @micropolis/pie's COLOR_PROFILES. */
+	/** The colour profile: a name in @hyperties/pie's COLOR_PROFILES. */
 	colors: 'noir'
 });
 

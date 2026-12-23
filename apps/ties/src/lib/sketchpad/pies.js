@@ -3,10 +3,10 @@
  * drawing, the map or a list), and one for the background. A direction means the same thing in all
  * of them: up selects, down deletes, left shows. Only data and what each choice runs are here.
  */
-import { pie } from '@micropolis/pie';
+import { pie } from '@hyperties/pie';
 import { SHOWS } from './tools.js';
 
-/** @typedef {import('@micropolis/pie').Item} Item */
+/** @typedef {import('@hyperties/pie').Item} Item */
 /** @typedef {import('./read.js').Look} Look */
 /**
  * @typedef {{

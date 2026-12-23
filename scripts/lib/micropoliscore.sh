@@ -1,5 +1,5 @@
 # MicropolisCore beside this repository, as on a laptop (~/GroundUp/git/): packages here link to
-# its packages (@micropolis/city, @micropolis/pie, @micropolis/stream, @micropolis/commands), so a build needs it checked out and those packages built.
+# its packages (@micropolis/city, @hyperties/pie, @hyperties/stream, @hyperties/commands), so a build needs it checked out and those packages built.
 # Sourced by scripts/deploy-all.sh and apps' build-app.sh.
 
 MICROPOLISCORE="${MICROPOLISCORE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/MicropolisCore}"
@@ -32,5 +32,5 @@ micropoliscore_build() {
 		echo "MicropolisCore is not at $MICROPOLISCORE: clone it there, or set MICROPOLISCORE" >&2
 		return 1
 	fi
-	(cd "$MICROPOLISCORE" && pnpm install --filter @micropolis/city --filter @micropolis/pie --filter @micropolis/stream --filter @micropolis/commands && pnpm --filter @micropolis/city --filter @micropolis/pie --filter @micropolis/stream --filter @micropolis/commands run build)
+	(cd "$MICROPOLISCORE" && pnpm install --filter @micropolis/city --filter @hyperties/pie --filter @hyperties/stream --filter @hyperties/commands && pnpm --filter @micropolis/city --filter @hyperties/pie --filter @hyperties/stream --filter @hyperties/commands run build)
 }

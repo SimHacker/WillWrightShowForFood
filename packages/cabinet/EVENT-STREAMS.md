@@ -158,7 +158,7 @@ each at the machine's own count of time. Replay puts the snapshot back and does 
 any speed. A recording is that snapshot with one more file, `RECORDING.json`, a stream in the format
 above, so the snapshot shelf, the zip and its upload hold it unchanged.
 
-- [`Tape`](https://github.com/SimHacker/MicropolisCore/blob/main/packages/stream/src/tape.ts) (in MicropolisCore's `@micropolis/stream`) sits in the machine's run loop. The loop asks `until(end)` how far it
+- [`Tape`](https://github.com/SimHacker/MicropolisCore/blob/main/packages/stream/src/tape.ts) (in MicropolisCore's `@hyperties/stream`) sits in the machine's run loop. The loop asks `until(end)` how far it
   may run before the next event and calls `poll()` when it gets there. Input is recorded where it
   reaches the device, after any pacing or queueing, so a replay needs neither. It is
   stamped when it began, since some take time themselves: a 6502's reset is 7 cycles.
@@ -312,7 +312,7 @@ The layout:
 - `src/stream/expect.ts`: `ExpectBuffer` (exact text, glob or regular expression, first
   pattern in order wins, consumed through the match, captures as `${0}`..`${9}`, `sync` for a
   transcript) and `Expecter`, which uses promises, for a page. Written.
-- `@micropolis/stream` in MicropolisCore (`packages/stream`), shared with Micropolis, holds the
+- `@hyperties/stream` in MicropolisCore (`packages/stream`), shared with Micropolis, holds the
   stream itself; the Machine Room imports it.
 - Its `stream.ts`: `Stream`, `StreamEvent`, `Sink`, `Bindings`; `Recorder` (level kinds
   coalesce at one tick), `StreamPlayer` (poll by ticks, `stop`, `resume`), `streamScript` (the

@@ -22,8 +22,8 @@
   "dependencies": {
     "@mediapipe/tasks-vision": "1.1.0",
     "@micropolis/city": "link:../../../MicropolisCore/packages/city",
-    "@micropolis/commands": "link:../../../MicropolisCore/packages/commands",
-    "@micropolis/pie": "link:../../../MicropolisCore/packages/pie",
+    "@hyperties/commands": "link:../../../MicropolisCore/packages/commands",
+    "@hyperties/pie": "link:../../../MicropolisCore/packages/pie",
     "@wwsff/cabinet": "workspace:*",
     "@wwsff/catalog": "workspace:*",
     "@wwsff/ecg": "workspace:*",

@@ -1,8 +1,8 @@
 /**
  * The Machine Room's machines' dialects and the translators between them (EVENT-STREAMS.md),
- * registered with @micropolis/stream's registry, which keeps the general ones.
+ * registered with @hyperties/stream's registry, which keeps the general ones.
  */
-import { asciiKeys, defineDialect, defineTranslator, textEvents, type Arg, type Made } from "@micropolis/stream";
+import { asciiKeys, defineDialect, defineTranslator, textEvents, type Arg, type Made } from "@hyperties/stream";
 
 defineDialect({
 	name: "type340-pen",

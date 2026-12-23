@@ -23,7 +23,7 @@
 	import { toolbar } from '$lib/toolbar.svelte.js';
 	import { webPanel } from '$lib/web-panel.svelte.js';
 	import { SvelteSet } from 'svelte/reactivity';
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { lockFor, piePrefs, pieProps } from '$lib/pie-prefs.svelte.js';
 	import { rootPie, thingPie } from '$lib/sketchpad/pies.js';
 	import { META, SHOWS, TOOLS, toolOf } from '$lib/sketchpad/tools.js';
@@ -166,7 +166,7 @@
 	/** @param {string} text */
 	const pop = (text) => void (popped = { text });
 
-	/** The pie menu that is up. @type {{ x: number, y: number, pie: import('@micropolis/pie').Pie, pressed: boolean, lock: boolean } | null} */
+	/** The pie menu that is up. @type {{ x: number, y: number, pie: import('@hyperties/pie').Pie, pressed: boolean, lock: boolean } | null} */
 	let menu = $state.raw(null);
 	/**
 	 * Open the pie for a thing, or for the background when `key` is ''.
@@ -182,7 +182,7 @@
 		menu = null;
 		pointed = '';
 	}
-	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
 	function chose(_id, item) {
 		closePie();
 		trouble = '';

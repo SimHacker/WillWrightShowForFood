@@ -3,13 +3,13 @@
  * background press (PlacesPie.svelte) and the Places submenu on every frame's view menu
  * (Outline.svelte). See PlacesPie.svelte for what is listed and how.
  */
-import { fromList, withMore } from '@micropolis/pie';
+import { fromList, withMore } from '@hyperties/pie';
 import { goTo, inside } from './places.svelte.js';
 import { piePrefs, setPieLock } from './pie-prefs.svelte.js';
 import { placeName, placeShortName } from './place-names.js';
 
-/** @typedef {import('@micropolis/pie').Item} Item */
-/** @typedef {import('@micropolis/pie').Pie} Pie */
+/** @typedef {import('@hyperties/pie').Item} Item */
+/** @typedef {import('@hyperties/pie').Pie} Pie */
 /** @typedef {import('./shelf.svelte.js').Shelf} Shelf */
 
 /** @param {Item[]} list @param {string} label */

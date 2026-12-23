@@ -29,8 +29,8 @@
 	import { createBeeper } from './beeper.js';
 	import { TtyVoice } from './tty-voice.svelte.js';
 	import { Cast } from './cast.svelte.js';
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
-	import { fromList } from '@micropolis/pie';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { fromList } from '@hyperties/pie';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 	import Outline from './Outline.svelte';
 
@@ -530,7 +530,7 @@
 		const r = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect();
 		pieAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, pressed: press, lock: press && lockFor(/** @type {PointerEvent} */ (e)), items: menu() };
 	}
-	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
 	function pieChose(_id, item) {
 		const f = pieAt?.items[Number(item?.action)];
 		pieAt = null;

@@ -1,9 +1,9 @@
 <script>
 	import { untrack } from 'svelte';
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pieAllowed } from './places-menu.js';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
-	import { pie } from '@micropolis/pie';
+	import { pie } from '@hyperties/pie';
 	/**
 	 * The person's toolbar under a machine's screen (see toolbar.svelte.js): the controls they
 	 * pinned on a row, in their order, at its left end or its right (the speed readout); then
@@ -305,7 +305,7 @@
 		return pie({ count: 8, center: { radius: 12 }, labels: { radius: 60 }, label: slotPieAt.label }, items);
 	}
 
-	/** @param {string} _choice @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _choice @param {import('@hyperties/pie').Item | undefined} item */
 	function slotChose(_choice, item) {
 		const at = slotPieAt;
 		slotPieAt = null;

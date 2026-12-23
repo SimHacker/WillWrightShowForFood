@@ -117,7 +117,7 @@ stack can name.
   (the Sun keys as before), `sparc-input-check.mjs` (chords, the anchor, the mouse on the page
   and its pies, the trackpad layer) and `places-pie-check.mjs` (the places pie by pointer and by
   keyboard, the mouse on the page by keyboard).
-- **Pie menus**: MicropolisCore's `@micropolis/pie`, in layers (shape, layouts, contents, a
+- **Pie menus**: MicropolisCore's `@hyperties/pie`, in layers (shape, layouts, contents, a
   DOM-free tracker, a Svelte component), with its design and where it is going in its
   [README](https://github.com/SimHacker/MicropolisCore/blob/main/packages/pie/README.md).
 

@@ -18,7 +18,7 @@
 	 * the menus grow as the outline is explored.
 	 */
 	import { untrack } from 'svelte';
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 
@@ -71,7 +71,7 @@
 		at = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 	}
 
-	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
 	function chose(_id, item) {
 		at = null;
 		choosePlace(shelf, item);

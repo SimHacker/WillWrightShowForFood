@@ -2,7 +2,7 @@ import { parse } from "yaml";
 import { findPicture, mismatch, rectHash, type Point, type Rect } from "../angel/picture.js";
 import { ExpectBuffer, fillMatch, patternOf, type Matched, type Pattern } from "./expect.js";
 import type { MachineAdapter, Screen } from "./machine.js";
-import type { Arg } from "@micropolis/stream";
+import type { Arg } from "@hyperties/stream";
 
 /**
  * Programs (EVENT-STREAMS.md, sparcstation/RECIPES.md): YAML steps of inputs, waits and control

@@ -4,7 +4,7 @@
 	 * machine page. They are kept in this browser and shared by every page (pie-prefs.svelte.js);
 	 * a change shows on the next pie opened. Right-click anywhere on the page to try one.
 	 */
-	import { COLOR_PROFILES } from '@micropolis/pie';
+	import { COLOR_PROFILES } from '@hyperties/pie';
 	import { goTo } from './places.svelte.js';
 	import { PIE_DEFAULTS, PIE_MARKS, piePrefs, resetPiePrefs, setPieLock, setPiePref } from './pie-prefs.svelte.js';
 

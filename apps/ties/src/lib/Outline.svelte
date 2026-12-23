@@ -5,8 +5,8 @@
 	import { openNodeWindow } from './node-window.js';
 	import { reveal } from './outline-reveal.svelte.js';
 	import { register } from './places.svelte.js';
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
-	import { CENTER, fromList, pie } from '@micropolis/pie';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { CENTER, fromList, pie } from '@hyperties/pie';
 	import { choosePlace, pieAllowed, placesMenu } from './places-menu.js';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 	import { placeName } from './place-names.js';
@@ -153,7 +153,7 @@
 				]);
 	}
 
-	/** @param {string} choice @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} choice @param {import('@hyperties/pie').Item | undefined} item */
 	function rowChose(choice, item) {
 		// The content's commands are read while the pie is open; take this one before closing it.
 		const items = frameItems;

@@ -20,7 +20,7 @@
  * A panel that would rather have browser-style history back and forward says
  * !OptionHistoryBack and !OptionHistoryForward instead, and nothing else changes.
  */
-import { CommandBus } from '@micropolis/commands';
+import { CommandBus } from '@hyperties/commands';
 import { articleList, homeOf, reserved } from './corpus.js';
 import { ROOT } from './href.js';
 
@@ -157,7 +157,7 @@ const verbs = {
 
 /**
  * The verbs as commands on the command bus Micropolis and the Machine Room share
- * (@micropolis/commands): generic ids where the verb is generic (`page.next`, `history.return`),
+ * (@hyperties/commands): generic ids where the verb is generic (`page.next`, `history.return`),
  * `hyperties.*` where it is HyperTIES's own, the storyboard name as an alias, so every control
  * panel article works unchanged and a pie, a key, `mx` or an agent can turn a page too
  * (MicropolisCore documentation/designs/micropolis-machine-room/NAVIGATION.md).

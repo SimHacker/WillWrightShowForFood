@@ -14,9 +14,9 @@
 	 * a button takes Enter or Space to click (or to let go, when held), H to hold it down, L to
 	 * let it go and D to double-click.
 	 */
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
 	import { pieProps, piePrefs } from '../pie-prefs.svelte.js';
-	import { CENTER, pie } from '@micropolis/pie';
+	import { CENTER, pie } from '@hyperties/pie';
 
 	/**
 	 * @type {{
@@ -106,7 +106,7 @@
 		open = { n, at: { x: r.left + r.width / 2, y: r.top + r.height / 2 } };
 	}
 
-	/** @param {string} id @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} id @param {import('@hyperties/pie').Item | undefined} item */
 	function chose(id, item) {
 		const n = open?.n;
 		open = null;

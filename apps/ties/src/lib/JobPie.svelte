@@ -4,8 +4,8 @@
 	 * browser of globals (LispsPanel), and for Zork's own job the map and the dashboard. Press the
 	 * handle, or press right anywhere on the row.
 	 */
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
-	import { pie } from '@micropolis/pie';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { pie } from '@hyperties/pie';
 	import { lisps } from './LispsPanel.svelte';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 	import { pieAllowed } from './places-menu.js';
@@ -27,7 +27,7 @@
 		])
 	);
 
-	/** @param {string} _choice @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _choice @param {import('@hyperties/pie').Item | undefined} item */
 	function chose(_choice, item) {
 		at = null;
 		if (item?.action === 'data') {

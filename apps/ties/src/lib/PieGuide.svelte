@@ -2,11 +2,11 @@
 	/**
 	 * Pie menus: how to use them, menus to try, and where the code, notes, papers and videos are.
 	 * A node in the guides group of every machine page, reached from Places and from the "Try
-	 * them" button in Machine Room Preferences. The demos are made of data only (@micropolis/pie's
+	 * them" button in Machine Room Preferences. The demos are made of data only (@hyperties/pie's
 	 * items, layouts, kinds and colour profiles), drawn by the same PieMenu as every other pie.
 	 */
-	import PieMenu from '@micropolis/pie/PieMenu.svelte';
-	import { COLOR_PROFILES, dropdown, pie } from '@micropolis/pie';
+	import PieMenu from '@hyperties/pie/PieMenu.svelte';
+	import { COLOR_PROFILES, dropdown, pie } from '@hyperties/pie';
 	import Outline from './Outline.svelte';
 	import { lockFor, pieProps, piePrefs } from './pie-prefs.svelte.js';
 
@@ -123,7 +123,7 @@
 		open = { x: r.left + r.width / 2, y: name === 'pulldown' ? r.bottom : r.top + r.height / 2, pressed: false, lock: false, name };
 	}
 
-	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
 	function chose(_id, item) {
 		open = null;
 		if (!item) return (said = 'Nothing chosen.');
@@ -132,7 +132,7 @@
 		else if (item.label === 'Snap') snap = !snap;
 		said = `Chosen: ${(item.label ?? '').replace(/\n/g, ' ')}.`;
 	}
-	/** @param {string} _id @param {import('@micropolis/pie').Item | undefined} item */
+	/** @param {string} _id @param {import('@hyperties/pie').Item | undefined} item */
 	function read(_id, item) {
 		said = `Read aloud: ${item?.label ?? ''}${item?.about ? `. ${item.about}` : ''}`;
 	}
@@ -180,7 +180,7 @@
 		<h4>For developers, and the curious</h4>
 		<ul>
 			<li>
-				<a href={core('packages/pie', true)} target="_blank" rel="noopener">@micropolis/pie</a>, the library these menus are made with (MIT licence): its
+				<a href={core('packages/pie', true)} target="_blank" rel="noopener">@hyperties/pie</a>, the library these menus are made with (MIT licence): its
 				<a href={core('packages/pie/README.md')} target="_blank" rel="noopener">README</a> describes its layers, what is built, and what is planned.
 			</li>
 			<li>

@@ -18,18 +18,18 @@ importers:
 
   apps/ties:
     dependencies:
+      '@hyperties/commands':
+        specifier: link:../../../MicropolisCore/packages/commands
+        version: link:../../../MicropolisCore/packages/commands
+      '@hyperties/pie':
+        specifier: link:../../../MicropolisCore/packages/pie
+        version: link:../../../MicropolisCore/packages/pie
       '@mediapipe/tasks-vision':
         specifier: 1.1.0
         version: 1.1.0
       '@micropolis/city':
         specifier: link:../../../MicropolisCore/packages/city
         version: link:../../../MicropolisCore/packages/city
-      '@micropolis/commands':
-        specifier: link:../../../MicropolisCore/packages/commands
-        version: link:../../../MicropolisCore/packages/commands
-      '@micropolis/pie':
-        specifier: link:../../../MicropolisCore/packages/pie
-        version: link:../../../MicropolisCore/packages/pie
       '@wwsff/cabinet':
         specifier: workspace:*
         version: link:../../packages/cabinet
@@ -98,15 +98,15 @@ importers:
 
   packages/cabinet:
     dependencies:
+      '@hyperties/commands':
+        specifier: link:../../../MicropolisCore/packages/commands
+        version: link:../../../MicropolisCore/packages/commands
+      '@hyperties/stream':
+        specifier: link:../../../MicropolisCore/packages/stream
+        version: link:../../../MicropolisCore/packages/stream
       '@micropolis/city':
         specifier: link:../../../MicropolisCore/packages/city
         version: link:../../../MicropolisCore/packages/city
-      '@micropolis/commands':
-        specifier: link:../../../MicropolisCore/packages/commands
-        version: link:../../../MicropolisCore/packages/commands
-      '@micropolis/stream':
-        specifier: link:../../../MicropolisCore/packages/stream
-        version: link:../../../MicropolisCore/packages/stream
       '@wwsff/bridge':
         specifier: workspace:*
         version: link:../bridge

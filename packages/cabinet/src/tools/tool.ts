@@ -15,7 +15,7 @@ import {
 	type ArgValues,
 	type Command,
 	type CommandContext,
-} from "@micropolis/commands";
+} from "@hyperties/commands";
 
 export { numberOf, type Arg };
 
@@ -46,7 +46,7 @@ export function tool<R>(t: Tool<R>): Tool {
 	return t as unknown as Tool;
 }
 
-// Arguments are described, checked and parsed by @micropolis/commands, the command bus Micropolis
+// Arguments are described, checked and parsed by @hyperties/commands, the command bus Micropolis
 // and the Machine Room share; these take a tool where those take a name and its arguments.
 
 /** JSON Schema for the arguments, as MCP's `inputSchema` wants it. */

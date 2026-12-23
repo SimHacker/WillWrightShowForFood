@@ -378,12 +378,13 @@ small enough to read in one sitting and complete enough to use everywhere
   person approves, wherever it was sent from.
 
 Built, 23 December 2026, as two packages shared with Micropolis, in MicropolisCore (MIT):
-`@micropolis/commands` (commands with ids, typed arguments, policy and approval, proposals,
-preview, undo, aliases, an MCP surface) and `@micropolis/stream` (the event stream, dialects and
+`@hyperties/commands` (commands with ids, typed arguments, policy and approval, proposals,
+preview, undo, aliases, an MCP surface) and `@hyperties/stream` (the event stream, dialects and
 tape, moved there from `src/stream`). A command is recorded on a machine's tape as
-`[t, "command", "do", id, args, source, actor]` and replayed by dispatching it again. The ids and
-wire formats carry no product name; the packages' npm scope does, until the free packages move to
-a monorepo of their own (MicropolisCore `documentation/designs/micropolis-machine-room/EVENTS.md`).
+`[t, "command", "do", id, args, source, actor]` and replayed by dispatching it again. Neither the
+ids, the wire formats nor the packages carry the simulator's name: the reusable packages are
+`@hyperties/*`, living in MicropolisCore until they move to a public HyperTIES repository of their
+own (MicropolisCore `documentation/designs/micropolis-machine-room/EVENTS.md`).
 
 ### Messages as well as drawings
 
@@ -652,7 +653,7 @@ authenticated connections on the real Internet.
   browser, as well as callable by programs.
 - **Services registered by machines.** An emulator, or a simulation like Micropolis, registers
   handlers to expose its API: plain HTTP endpoints, the machine link's JSON lines, MCP. Its
-  commands (`@micropolis/commands`) are what it registers, so `tool.apply` or `disk.ls` on one
+  commands (`@hyperties/commands`) are what it registers, so `tool.apply` or `disk.ls` on one
   machine is a call another machine can make.
 - **Published down to the oldest machines.** The same services reach a SPARCstation over TCP, or
   an Apple ][ over a hard-wired serial line in a protocol simple enough for AppleSoft or Forth.
