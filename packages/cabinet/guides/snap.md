@@ -26,9 +26,11 @@ With Micropolis beside Snap!, try these in the url block:
 The `0` is which city: when several run at once they are numbered from 0, and without a number
 it is the first, so `titan://micropolis/population` works too.
 
-The **HTTP** library (File menu, Libraries) can also send commands, to run anything the city's
-menus can: a POST to `titan://micropolis/command/sim.speed.fast` speeds the city up, and
-`titan://micropolis/command/disaster.monster` sends the monster.
+The url block can also run anything the city's menus can, with `do`:
+`titan://micropolis/0/do/sim.speed.fast` speeds the city up,
+`titan://micropolis/0/do/disaster.monster` sends the monster, and
+`titan://micropolis/0/do/tool.apply?tool=road&x=60&y=50` builds a road at a tile. What comes back is
+the city's answer ("done", or why not, such as "Can't build here").
 
 ## Hearing the city
 
@@ -47,6 +49,7 @@ Open them from **Demos**, no login needed:
 - **Fire alarm** says every message the city sends, as it comes. Try it, then send a disaster
   from Micropolis's Disasters panel.
 - **Population plot** draws the population as it grows, with the pen.
+- **Road turtle** wanders, and the city builds road wherever it goes.
 
 ## A first script
 

@@ -56,6 +56,7 @@ export const ROUTES = [
 	'  GET  /city.mop      the city with each tile’s tile set',
 	'  GET  /city.yml      the screen, the view and the recent messages',
 	'  POST /command/ID    run a command (JSON body: its context, such as {"args":{}})',
+	'  GET  /do/ID?a=1&b=x run a command from a plain url block: its args from the query',
 	''
 ].join('\n');
 
@@ -74,6 +75,16 @@ export function serveMicropolis(call) {
 				const id = decodeURIComponent(path.slice('/command/'.length));
 				const context = req.body?.length ? JSON.parse(new TextDecoder().decode(req.body)) : {};
 				return reply(200, JSON.stringify(await call('dispatch', id, context)), 'application/json');
+			}
+			// The url block can only GET: /do/ID runs a command with its args from the query, numbers
+			// as numbers. Only this page reaches titan://, so a GET that acts harms no one.
+			if (req.method === 'GET' && path.startsWith('/do/')) {
+				const id = decodeURIComponent(path.slice('/do/'.length));
+				/** @type {Record<string, unknown>} */
+				const args = {};
+				for (const [k, v] of new URLSearchParams(req.path.split('?')[1] ?? '')) args[k] = v !== '' && !Number.isNaN(Number(v)) ? Number(v) : v === 'true' ? true : v === 'false' ? false : v;
+				const out = await call('dispatch', id, { args });
+				return reply(out?.handled === false ? 400 : 200, `${out?.message ?? (out?.handled === false ? 'not done' : 'done')}\n`);
 			}
 			if (req.method !== 'GET') return reply(405, 'GET, or POST to /command/ID\n');
 			if (path === '/') return reply(200, ROUTES);

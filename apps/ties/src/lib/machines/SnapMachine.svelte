@@ -202,7 +202,8 @@
 	const DEMOS = [
 		{ file: 'city-watcher.xml', title: 'City watcher', hint: 'Says how many people live in the city, every second: the url block reading titan://micropolis/0/population', needs: 'micropolis' },
 		{ file: 'fire-alarm.xml', title: 'Fire alarm', hint: 'Says every message the city sends, as it comes: a when I receive hat on the micropolis broadcast', needs: 'micropolis' },
-		{ file: 'population-plot.xml', title: 'Population plot', hint: 'Draws the population as it grows, with the pen, from the variable city population', needs: 'micropolis' }
+		{ file: 'population-plot.xml', title: 'Population plot', hint: 'Draws the population as it grows, with the pen, from the variable city population', needs: 'micropolis' },
+		{ file: 'road-turtle.xml', title: 'Road turtle', hint: 'The turtle wanders and Micropolis builds road wherever it goes: the url block running titan://micropolis/0/do/tool.apply', needs: 'micropolis' }
 	];
 	let demoSaid = $state('');
 	/** @param {string} file @param {boolean} run */
