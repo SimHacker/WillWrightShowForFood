@@ -20,7 +20,7 @@ function glyphOf(code: number, altchar: boolean, flash: boolean): number {
 const wide = new Uint8Array(80);
 const forty = new Uint8Array(VISIBLE_COLUMNS);
 
-export function paintIIe(board: Apple2e, chars: Uint8Array, into: Uint8ClampedArray, flash: boolean, on: Rgb = [255, 255, 255], black: Rgb = [0, 0, 0], palette: readonly Rgb[] = HIRES_PALETTE): void {
+export function paintIIe(board: Apple2e, chars: Uint8Array, into: Uint8ClampedArray, flash: boolean, on: Rgb = [255, 255, 255], black: Rgb = [0, 0, 0], palette: readonly Rgb[] = HIRES_PALETTE, lores: readonly Rgb[] = palette): void {
 	const mode = board.mode();
 	const { col80, altchar, dhires } = board.sw;
 	const double = col80 && dhires;
@@ -42,7 +42,11 @@ export function paintIIe(board: Apple2e, chars: Uint8Array, into: Uint8ClampedAr
 				wide[col * 2 + 1] = ram[addr]! & 0x7f;
 			}
 			const colors = double ? dotColors(wide) : hiresLine(forty);
-			for (let x = 0; x < FRAME_WIDTH; x++) dot(row + x * 4, palette[colors[x]!] ?? black);
+			for (let x = 0; x < FRAME_WIDTH; x++) {
+				const color = colors[x]!;
+				// The double modes start seven dots earlier than single hi-res, a step round the color wheel.
+				dot(row + x * 4, palette[double ? ((color << 1) | (color >> 3)) & 0xf : color] ?? black);
+			}
 			continue;
 		}
 		const eighty = text ? col80 : double;
@@ -60,7 +64,7 @@ export function paintIIe(board: Apple2e, chars: Uint8Array, into: Uint8ClampedAr
 				let color = y & 4 ? byte >> 4 : byte & 0xf;
 				// An auxiliary column starts a dot clock earlier in the color cycle.
 				if (fromAux) color = ((color << 1) | (color >> 3)) & 0xf;
-				for (let d = 0; d < 7 * stretch; d++) dot(x0 + d * 4, palette[color] ?? black);
+				for (let d = 0; d < 7 * stretch; d++) dot(x0 + d * 4, lores[color] ?? black);
 			}
 		}
 	}

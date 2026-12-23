@@ -70,7 +70,7 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
   left ([reference/apple2/videx/SPEC.md](reference/apple2/videx/SPEC.md)). A font burned for one
   socket does not drop into the other; the medium names the socket and the geometry. The source
   the burner reads is a hires character-generator font on a virtual floppy, the same industry of
-  fonts people already have on disk. The //e 80-column card is later.
+  fonts people already have on disk.
 
 - **][+ devices and accelerators still to build.** The motherboard, the language card, and the Disk II
   sector path are already in. The rest, in order of priority
@@ -88,11 +88,9 @@ Done: **the Apple ][ in the cabinet**, microM8 compiled to WebAssembly and runni
   - **Mouse**, slot 4 or another, with its interrupts, for pie menus on an Apple. The board has the
     IRQ line and timed events a card needs ([README](src/korz/apple2/README.md#the-mockingboard)).
   - **ThunderClock**, date and time for ProDOS.
-  - **The //e**, a board beside the ][+: 64K of auxiliary RAM and the switches that map it
-    (80STORE, RAMRD, RAMWRT, ALTZP, INTCXROM, SLOTC3ROM) with their status reads at `$C011`-`$C01F`;
-    80-column text, double lo-res and double hi-res from both banks at once; its own 16K ROM and
-    character ROM; lower case and the two Apple keys. The unenhanced one runs the 6502 we have. The
-    enhanced one wants the 65C02's new instructions, which `wdc65c02` in m6502.ts does not have yet.
+  - **The //e**: the Enhanced one is built ([iie.ts](src/korz/apple2/iie.ts)). Still to do: paddles, a
+    joystick, memory cards past 128K, and the 65C02's opcodes as slots in the Korz sea, which
+    describes only the NMOS part.
   - **Accelerators**, a fetch in place of a routine, declining when the bytes have changed or a
     breakpoint sits inside ([microm8/STACK.md](microm8/STACK.md#accelerators-typescript-in-place-of-a-6502-routine)).
     `WAIT` at `$FCA8`, then `MOVE` at `$FE2C`, the memory blit. DOS 3.3 RWTS at `$BD00`: a read

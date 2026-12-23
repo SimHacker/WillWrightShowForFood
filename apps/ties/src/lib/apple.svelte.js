@@ -14,6 +14,12 @@ export const ENGINES = [
 	{ id: 'microm8', label: 'microM8', title: 'The Go Apple, compiled to WebAssembly. The oracle.' }
 ];
 
+/** The Apples the Korz engines run; microM8 has its own //e. */
+export const MACHINES = [
+	{ id: 'apple2plus', label: 'Apple ][+', title: '64K with the language card, a 6502, and a Videx for 80 columns' },
+	{ id: 'apple2e', label: 'Apple //e', title: 'The Enhanced //e: 128K, a 65C02, lower case, its own 80 columns and double hi-res. Option is an Apple key.' }
+];
+
 const KORZ = new Set(['compile', 'switch', 'resolve', 'interpret']);
 
 const VOLUME_KEY = 'apple-speaker-volume';
@@ -243,6 +249,10 @@ class AppleEngine {
 		this.#fallback = ENGINES.some((e) => e.id === fallback) ? fallback : 'compile';
 		const want = new URL(globalThis.location.href).searchParams.get('cpu');
 		this.id = ENGINES.some((e) => e.id === want) ? /** @type {typeof this.id} */ (want) : this.#fallback;
+		if (new URL(globalThis.location.href).searchParams.get('machine') === 'e') {
+			korzApple.machine = 'apple2e';
+			this.caps = false;
+		}
 		if (KORZ.has(this.id)) korzApple.rung = /** @type {'compile' | 'switch' | 'resolve' | 'interpret'} */ (this.id);
 	}
 
@@ -259,6 +269,21 @@ class AppleEngine {
 		history.replaceState(history.state, '', url);
 		this.id = id;
 		korzApple.use(/** @type {'compile' | 'switch' | 'resolve' | 'interpret'} */ (id));
+	}
+
+	get machine() {
+		return korzApple.machine;
+	}
+	/** Another Apple, with the same disks, from a cold start. @param {string} id */
+	chooseMachine(id) {
+		if (id === this.machine || !MACHINES.some((m) => m.id === id)) return;
+		const url = new URL(location.href);
+		if (id === 'apple2e') url.searchParams.set('machine', 'e');
+		else url.searchParams.delete('machine');
+		history.replaceState(history.state, '', url);
+		korzApple.become(/** @type {'apple2plus' | 'apple2e'} */ (id));
+		// The //e types lower case; the ][+ has none.
+		this.caps = id !== 'apple2e';
 	}
 
 	seconds() {
@@ -380,6 +405,7 @@ class AppleEngine {
 	 */
 	button(source, n, down) {
 		if (this.id === 'microm8') microM8.button(source, n, down);
+		else korzApple.button(n, down);
 	}
 
 	/** @param {number} n @param {number} value */

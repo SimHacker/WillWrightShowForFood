@@ -5,6 +5,7 @@
 //   node scripts/a2boot.mjs DISK [--cycles 60e6] [--keys 'text\r'] [--then 30e6] [--drive2 DISK]
 //   node scripts/a2boot.mjs DISK --m8 e|PROFILE [--seconds 30] [--keys 'text\r'] [--drive2 DISK]
 //
+// --machine e boots our Enhanced //e instead of the ][+.
 // --keys are typed after --cycles, one every 300,000 cycles, then the Apple runs --then more.
 // A | in --keys waits --gap cycles (20e6), for a disk to load between answers.
 // --talk cout also prints what went through COUT1, split into what was said and what was
@@ -15,6 +16,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Korz6502 } from "../dist/korz/m6502.js";
 import { Apple2Plus } from "../dist/korz/apple2/plus.js";
+import { Apple2e } from "../dist/korz/apple2/iie.js";
+import { textOf } from "../dist/korz/apple2/iie-video.js";
 import { DiskII } from "../dist/korz/apple2/disk2.js";
 import { COUT1, ScreenTalk, Talk, speakable, textRows } from "../dist/korz/apple2/talk.js";
 import { startMicroM8Node } from "../dist/microm8/node.js";
@@ -57,13 +60,14 @@ if (flags.has("m8")) {
 }
 
 const rom = (name) => new Uint8Array(readFileSync(join(import.meta.dirname, "../roms/apple2", name)));
-const board = new Apple2Plus(rom("apple2plus.rom"));
-board.installLanguageCard();
+const e = flags.get("machine") === "e";
+const board = e ? new Apple2e(rom("apple2e-enhanced.rom")) : new Apple2Plus(rom("apple2plus.rom"));
+if (!e) board.installLanguageCard();
 const drives = new DiskII(rom("diskii.rom"));
 drives.insert(1, new Uint8Array(readFileSync(disk)), disk);
 if (flags.has("drive2")) drives.insert(2, new Uint8Array(readFileSync(flags.get("drive2"))), flags.get("drive2"));
 board.plug(6, drives);
-const cpu = new Korz6502(board, { korz: "compile" });
+const cpu = new Korz6502(board, { korz: "compile", flavor: e ? "wdc65c02" : "nmos" });
 cpu.reset();
 const screen = flags.get("talk") === "screen";
 const talk = !flags.has("talk") ? null : screen ? new ScreenTalk() : new Talk();
@@ -82,7 +86,7 @@ const run = (n) => {
 		if (!screen && cpu.pc === COUT1) talk.print(cpu.a, board.cycles, board.key >= 0x80);
 		if (board.cycles - look >= 100_000) {
 			look = board.cycles;
-			if (screen) talk.look(textRows((a) => board.peek(a)), board.cycles);
+			if (screen) talk.look(e ? textOf(board) : textRows((a) => board.peek(a)), board.cycles);
 			listen();
 		}
 	}
@@ -120,9 +124,9 @@ for (let y = 0; y < 24; y++) {
 console.log(
 	`graphics=${v.graphics} hires=${v.hires} mixed=${v.mixed} page2=${v.page2}; hi-res lit ${lit(0x2000)} / ${lit(0x4000)}; pc $${cpu.pc.toString(16)}`
 );
-console.log(rows.filter((r) => r.trim()).join("\n"));
+console.log((e ? textOf(board) : rows).filter((r) => r.trim()).join("\n"));
 if (talk) {
-	if (screen) talk.look(textRows((a) => board.peek(a)), board.cycles);
+	if (screen) talk.look(e ? textOf(board) : textRows((a) => board.peek(a)), board.cycles);
 	const h = talk.take(board.cycles + 1e9);
 	const said = [...heard.said, ...h.said];
 	const typed = [...heard.typed, ...h.typed];

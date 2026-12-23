@@ -3,7 +3,7 @@ export { APPLE2_SYMBOLS, apple2Name } from "./symbols.js";
 export { OPS65, before65, disassemble65, hex2, hex4 } from "../../m6502/disasm65.js";
 export { Trace65 } from "../../m6502/trace65.js";
 export { DiskII } from "./disk2.js";
-export { type AppleBox, type AppleSnapshot, loadApple, saveApple } from "./snapshot.js";
+export { type AppleBox, type AppleSnapshot, appleOf, loadApple, saveApple } from "./snapshot.js";
 export { MemoryStore } from "../../save/store.js";
 export { COUT1, ScreenTalk, TALK_DEFAULTS, Talk, speakable, textRows } from "./talk.js";
 export type { Heard, TalkLimits } from "./talk.js";

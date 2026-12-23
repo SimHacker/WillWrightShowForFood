@@ -4,9 +4,12 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { M6502 } from "../../m6502/m6502.js";
 import { Korz6502 } from "../m6502.js";
+import { MemoryStore } from "../../save/store.js";
+import { loadApple, saveApple } from "./snapshot.js";
 import { DiskII } from "./disk2.js";
 import { paintIIe, textOf } from "./iie-video.js";
 import { Apple2e } from "./iie.js";
+import { HIRES_PALETTE } from "./scan.js";
 
 const ROMS = join(import.meta.dirname, "../../../roms/apple2");
 const rom = (name: string): Uint8Array => new Uint8Array(readFileSync(join(ROMS, name)));
@@ -132,4 +135,39 @@ test("the //e's inverse and flashing characters are their normal ones with every
 	const A = cell(0xc1);
 	assert.ok(A.slice(0, 7).includes(1), "a //e letter starts on the cell's top row");
 	assert.ok(!A.slice(49).includes(1), "and leaves the bottom row clear");
+});
+
+test("a //e comes back from a snapshot with both banks and its switches, and goes on the same", () => {
+	const a = boot("compile");
+	a.run(1_000_000);
+	a.board.reset();
+	a.cpu.reset();
+	a.run(1_000_000);
+	a.type("PR#3\r10 PRINT 42\r");
+	const store = new MemoryStore();
+	const box = (m: typeof a) => ({ board: m.board, cpu: m.cpu, disk: null, videx: null });
+	saveApple(store, box(a), "test");
+	const b = boot("compile");
+	loadApple(store, box(b));
+	for (const m of [a, b]) m.type("RUN\r");
+	assert.deepEqual(textOf(b.board), textOf(a.board));
+	assert.ok(textOf(b.board).includes("42"));
+	assert.deepEqual([b.board.cycles, b.cpu.pc], [a.board.cycles, a.cpu.pc]);
+});
+
+test("double hi-res: Apple's four-byte patterns come out as solid colors", () => {
+	const board = new Apple2e(rom("apple2e-enhanced.rom"));
+	board.write(0xc00d, 0);
+	for (const a of [0xc050, 0xc052, 0xc057, 0xc05e]) board.read(a);
+	const pixels = new Uint8ClampedArray(560 * 192 * 4);
+	// Auxiliary, main, auxiliary, main, by lo-res color number.
+	const patterns: [number, number[]][] = [[0, [0, 0, 0, 0]], [1, [0x08, 0x11, 0x22, 0x44]], [2, [0x11, 0x22, 0x44, 0x08]], [3, [0x19, 0x33, 0x66, 0x4c]], [4, [0x22, 0x44, 0x08, 0x11]], [6, [0x33, 0x66, 0x4c, 0x19]], [8, [0x44, 0x08, 0x11, 0x22]], [9, [0x4c, 0x19, 0x33, 0x66]], [12, [0x66, 0x4c, 0x19, 0x33]], [15, [0x7f, 0x7f, 0x7f, 0x7f]]];
+	for (const [color, [a0, m0, a1, m1]] of patterns) {
+		for (let c = 0; c < 40; c++) {
+			board.aux[0x2000 + c] = (c & 1 ? a1 : a0)!;
+			board.ram[0x2000 + c] = (c & 1 ? m1 : m0)!;
+		}
+		paintIIe(board, rom("apple2e-chr.rom"), pixels, false);
+		for (const x of [100, 101, 102, 103, 300]) assert.deepEqual([...pixels.subarray(x * 4, x * 4 + 3)], [...HIRES_PALETTE[color]!], `color ${color} at ${x}`);
+	}
 });

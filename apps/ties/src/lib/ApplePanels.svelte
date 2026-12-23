@@ -6,7 +6,7 @@
 	import { OutlineOrder } from './outline-order.svelte.js';
 	import { APPLE_HZ } from '@wwsff/cabinet/angel';
 	import { panelSeedBytes, panelSeedText } from '@wwsff/cabinet/dance';
-	import { ENGINES, apple } from './apple.svelte.js';
+	import { ENGINES, MACHINES, apple } from './apple.svelte.js';
 	import { grue } from './grue.svelte.js';
 	import EasterEggs from './EasterEggs.svelte';
 	import { eggs } from './easter-eggs.svelte.js';
@@ -245,6 +245,16 @@
 {/snippet}
 
 {#snippet engineMenu(compact = false)}
+	{#if apple.id !== 'microm8'}
+		<label title={MACHINES.find((m) => m.id === apple.machine)?.title}>
+			{compact ? '' : 'Apple'}
+			<select aria-label="Which Apple" value={apple.machine} onchange={(e) => apple.chooseMachine(e.currentTarget.value)}>
+				{#each MACHINES as m (m.id)}
+					<option value={m.id} title={m.title}>{m.label}</option>
+				{/each}
+			</select>
+		</label>
+	{/if}
 	<label title={ENGINES.find((e) => e.id === apple.id)?.title}>
 		{compact ? '' : 'Emulator'}
 		<select aria-label="Emulator" value={apple.id} onchange={(e) => apple.choose(e.currentTarget.value)}>

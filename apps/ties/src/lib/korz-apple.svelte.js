@@ -15,6 +15,10 @@ import { MachineTape } from './machine-tape.svelte.js';
 import { startedAfresh } from './snapshot-parent.js';
 import {
 	Apple2Plus,
+	Apple2e,
+	appleOf,
+	paintIIe,
+	textOf,
 	COUT1,
 	DiskII,
 	HIRES_PALETTE,
@@ -43,6 +47,8 @@ const CALLS = new Map(APPLE2_CALLS.map((c) => [c.addr, c]));
 import { BusDance, speedLoad } from './bus-dance.svelte.js';
 import { block65Node, compiler65Node, dispatchNode, lister65, sea65Node, slots65 } from '@wwsff/cabinet/korz/inspect';
 import { FRAME_BYTES, FRAME_HEIGHT, FRAME_WIDTH, appleKey } from '@wwsff/cabinet/microm8';
+import eRomUrl from '../../../../packages/cabinet/roms/apple2/apple2e-enhanced.rom?url';
+import eCharsUrl from '../../../../packages/cabinet/roms/apple2/apple2e-chr.rom?url';
 import plusRomUrl from '../../../../packages/cabinet/roms/apple2/apple2plus.rom?url';
 import diskRomUrl from '../../../../packages/cabinet/roms/apple2/diskii.rom?url';
 import chargenRomUrl from '../../../../packages/cabinet/roms/apple2/chargen.rom?url';
@@ -200,6 +206,8 @@ const INSERTED = 'inserted/';
 class KorzApple {
 	/** @type {'compile' | 'switch' | 'resolve' | 'interpret'} */
 	rung = 'compile';
+	/** Which Apple the next board is. @type {'apple2plus' | 'apple2e'} */
+	machine = $state('apple2plus');
 	/** @type {'idle' | 'loading' | 'running' | 'error'} */
 	phase = $state('idle');
 	error = $state('');
@@ -232,7 +240,7 @@ class KorzApple {
 	#cpu = null;
 	/** @type {import('@wwsff/cabinet/korz/apple2').DiskII | null} */
 	#disk = null;
-	/** @type {{ rom: Uint8Array, slot: Uint8Array, chargen: Uint8Array, videxFirmware: Uint8Array, videxChars: Uint8Array } | null} */
+	/** @type {{ rom: Uint8Array, slot: Uint8Array, chargen: Uint8Array, videxFirmware: Uint8Array, videxChars: Uint8Array, eRom: Uint8Array, eChars: Uint8Array } | null} */
 	#rom = null;
 	/** The Videx sits in slot 3 of every board, so PR#3 gives 80 columns. */
 	#wantVidex = true;
@@ -302,7 +310,7 @@ class KorzApple {
 		if (this.#reading === 'off' || !board) return;
 		if (this.#reading === 'screen') {
 			const m = board.mode();
-			const rows = textRows((a) => board.peek(a), m.page2 ? 0x800 : 0x400);
+			const rows = this.#rows(board, m.page2);
 			this.#screenTalk.look(m.graphics ? rows.map((r, i) => (m.mixed && i >= 20 ? r : '')) : rows, board.cycles);
 		}
 		const h = this.#reading === 'screen' ? this.#screenTalk.take(board.cycles) : this.#talk.take(board.cycles);
@@ -313,12 +321,17 @@ class KorzApple {
 		return { width: FRAME_WIDTH, height: FRAME_HEIGHT, data: this.#pixels };
 	}
 
+	/** The text rows on show; 80 characters each when the //e shows 80 columns. @param {import('@wwsff/cabinet/korz/apple2').Apple2Plus} board @param {boolean} page2 */
+	#rows(board, page2) {
+		return board instanceof Apple2e ? textOf(board) : textRows((a) => board.peek(a), page2 ? 0x800 : 0x400);
+	}
+
 	/** The 24 text rows on show, trimmed; in graphics, only a mixed screen's last four. @returns {string[]} */
 	text() {
 		const board = this.#board;
 		if (!board) return [];
 		const m = board.mode();
-		const rows = textRows((a) => board.peek(a), m.page2 ? 0x800 : 0x400);
+		const rows = this.#rows(board, m.page2);
 		return m.graphics ? rows.map((r, i) => (m.mixed && i >= 20 ? r : '')) : rows;
 	}
 
@@ -360,14 +373,16 @@ class KorzApple {
 
 	async #ensureRom() {
 		if (this.#rom) return;
-		const [rom, slot, chargen, videxFirmware, videxChars] = await Promise.all([
+		const [rom, slot, chargen, videxFirmware, videxChars, eRom, eChars] = await Promise.all([
 			romFile(plusRomUrl, 0x3000),
 			romFile(diskRomUrl, 0x100),
 			romFile(chargenRomUrl, 64 * 8),
 			romFile(videxFirmwareUrl, 0x400),
-			romFile(videxCharsUrl, 0x800)
+			romFile(videxCharsUrl, 0x800),
+			romFile(eRomUrl, 0x4000),
+			romFile(eCharsUrl, 0x1000)
 		]);
-		this.#rom = { rom, slot, chargen: glyphsFromRom(chargen), videxFirmware, videxChars };
+		this.#rom = { rom, slot, chargen: glyphsFromRom(chargen), videxFirmware, videxChars, eRom, eChars };
 	}
 
 	/**
@@ -388,7 +403,12 @@ class KorzApple {
 		now: () => this.#board?.cycles ?? 0,
 		hz: () => APPLE_HZ,
 		devices: {
-			keyboard: { dialect: 'apple2-keyboard', kinds: { key: (byte) => this.#key(Number(byte) & 0x7f) } },
+			keyboard: { dialect: 'apple2-keyboard', kinds: {
+				key: (byte) => this.#key(Number(byte) & 0x7f),
+				buttons: (bits) => {
+					if (this.#board instanceof Apple2e) this.#board.buttons = Number(bits);
+				}
+			} },
 			board: {
 				dialect: 'apple2-board',
 				kinds: {
@@ -416,7 +436,7 @@ class KorzApple {
 		begin: async (name) => {
 			const { files } = this.snapshot();
 			this.#inserted = new Map();
-			this.#reel.record(name, 'apple2plus');
+			this.#reel.record(name, this.machine);
 			return { files };
 		},
 		finish: async () => {
@@ -476,7 +496,8 @@ class KorzApple {
 	#make() {
 		const rom = this.#rom;
 		if (!rom) throw new Error('The Apple has no ROMs yet.');
-		const board = new Apple2Plus(rom.rom);
+		const e = this.machine === 'apple2e';
+		const board = e ? new Apple2e(rom.eRom) : new Apple2Plus(rom.rom);
 		// Switches stay where they were flipped, as on a front panel: a reboot leaves them.
 		if (this.#board) board.panel.set(this.#board.panel);
 		else {
@@ -485,7 +506,7 @@ class KorzApple {
 			for (const { addr, bytes } of urlPokes()) bytes.forEach((b, i) => board.poke(addr + i, b));
 		}
 		this.#seed = null;
-		board.installLanguageCard();
+		if (!e) board.installLanguageCard();
 		const disk = new DiskII(rom.slot);
 		const inDrive = ['', ''];
 		for (const image of this.#images) {
@@ -495,11 +516,12 @@ class KorzApple {
 			inDrive[image.drive] = image.name;
 		}
 		board.plug(6, disk);
-		const videx = this.#wantVidex ? new Videx(rom.videxFirmware, rom.videxChars) : null;
+		// The //e has its own 80 columns, and their firmware is where slot 3's would be.
+		const videx = this.#wantVidex && !e ? new Videx(rom.videxFirmware, rom.videxChars) : null;
 		if (videx) board.plug(3, videx);
 		const mockingboard = new Mockingboard();
 		board.plug(4, mockingboard);
-		const cpu = this.rung === 'switch' ? new M6502(board) : new Korz6502(board, { korz: this.rung });
+		const cpu = this.rung === 'switch' ? new M6502(board, e ? 'wdc65c02' : 'nmos') : new Korz6502(board, { korz: this.rung, flavor: e ? 'wdc65c02' : 'nmos' });
 		board.wire(cpu);
 		cpu.reset();
 		return { board, cpu, disk, videx, mockingboard, inDrive };
@@ -564,7 +586,8 @@ class KorzApple {
 		const face = this.#chargen ?? this.#rom?.chargen;
 		if (!board || !face) return;
 		const flash = ((Date.now() / 500) | 0) % 2 === 0;
-		paint(board.ram, board.mode(), face, this.#pixels, flash);
+		if (board instanceof Apple2e) paintIIe(board, this.#rom.eChars, this.#pixels, flash, WHITE, BLACK, HIRES_PALETTE, LORES);
+		else paint(board.ram, board.mode(), face, this.#pixels, flash);
 		const showing = !!this.#videx && Videx.showing(board.annunciators, board.graphics);
 		if (showing) this.#videx?.paint(this.#videxPixels, this.#fields++, WHITE, BLACK);
 		if (this.videxShowing !== showing) this.videxShowing = showing;
@@ -1058,6 +1081,8 @@ class KorzApple {
 		const page = files.get(PAGE_FILE);
 		/** @type {{ drives?: ({ name: string, profile: string } | null)[] }} */
 		const told = page ? JSON.parse(new TextDecoder().decode(page)) : {};
+		const machine = this.machine;
+		this.machine = appleOf(store) ?? machine;
 		const wantVidex = this.#wantVidex;
 		const images = this.#images;
 		this.#wantVidex ||= store.has('devices/videx/state.yml');
@@ -1067,6 +1092,7 @@ class KorzApple {
 			made = this.#make();
 			loadApple(store, made);
 		} catch (e) {
+			this.machine = machine;
 			this.#wantVidex = wantVidex;
 			this.#images = images;
 			throw e;
@@ -1118,7 +1144,7 @@ class KorzApple {
 		const { name, bytes, drive, protect, profile } = entry;
 		if (profile?.includes('videx')) {
 			this.#wantVidex = true;
-			if (this.#board && !this.#videx) this.#plugVidex(this.#board);
+			if (this.#board && !this.#videx && this.machine !== 'apple2e') this.#plugVidex(this.#board);
 		}
 		this.#images[drive] = entry;
 		this.#disk?.insert(/** @type {1 | 2} */ (drive + 1), bytes, name);
@@ -1152,6 +1178,23 @@ class KorzApple {
 			const c = ch.charCodeAt(0);
 			if (c < 128) this.#keys.push(c);
 		}
+	}
+
+	/** The //e's Open and Closed Apple, 0 and 1. @param {number} n @param {boolean} down */
+	button(n, down) {
+		const board = this.#board;
+		if (!(board instanceof Apple2e) || this.locked) return;
+		const bits = down ? board.buttons | (1 << n) : board.buttons & ~(1 << n);
+		if (bits === board.buttons) return;
+		this.#mine();
+		this.#reel.put('keyboard', 'buttons', bits);
+	}
+
+	/** The other Apple, switched on afresh with the same disks. @param {'apple2plus' | 'apple2e'} machine */
+	become(machine) {
+		if (machine === this.machine) return;
+		this.machine = machine;
+		if (this.phase === 'running') this.reboot();
 	}
 
 	/** @param {KeyboardEvent} ev */

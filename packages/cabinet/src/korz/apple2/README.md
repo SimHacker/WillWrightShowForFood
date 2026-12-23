@@ -6,6 +6,24 @@ The switch chip is [src/m6502](../../m6502/m6502.ts). It is the NMOS 6502, with 
 
 Catalogs, WOZ, Wizardry, and Mind Mirror stay in [src/apple2](../../apple2/).
 
+## The //e
+
+`Apple2e` ([iie.ts](iie.ts)) is the Enhanced //e with the extended 80-column card: 128K, a 65C02, its
+own 16K ROM, 40 and 80 columns with lower case and MouseText, double lo-res and double hi-res, and
+the Open and Closed Apple keys (left and right Option on the page). It extends the ][+ board, so the
+same cards plug in, except the Videx: slot 3's page is the //e's own 80-column firmware.
+
+On the page, choose it from the Apple menu beside the emulator, or add `?machine=e` to the address.
+With no disk it waits for one, as a real one does; Reset gives the BASIC prompt. Reset with Closed
+Apple held runs the ROM's self test.
+
+- **The CPU**: [cmos65.ts](../../m6502/cmos65.ts) holds what the 65C02 does differently. It matches
+  SingleStepTests' `wdc65c02` set, bus cycles included, for the 254 opcodes that set covers.
+- **The picture**: [iie-video.ts](iie-video.ts). Inverse letters are glyphs in Apple's character ROM
+  (342-0265-A), with the lit line under the letter; the ][+ has it above.
+- **Snapshots** hold both banks and say `machine: apple2e`; loading one brings back the right Apple.
+- **Check a disk**: `node scripts/a2boot.mjs DISK --machine e`.
+
 ## The panel at $C041
 
 The Apple has no front panel, so the cabinet adds one that needs no slot: `$C041`–`$C04F`, fifteen bytes, 120 bits. Every bit is both a switch and a light. The program sets bits with `STA` or `POKE -16319,n` and reads them with `LDA` or `PEEK(-16319)`; the person flips one with a click in the CPU panel; either sees what the other did. On a ][ or ][+ nothing answers there but `$C040`, the game port's strobe, which stays the strobe, and an undriven read only returned the scanner's byte, so no program can have counted on these addresses. A //c has its mouse at `$C048` and a IIgs its interrupts and mouse at `$C041`–`$C047`, so this is the cabinet's ][+, not a standard.
