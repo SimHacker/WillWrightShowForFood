@@ -198,6 +198,12 @@ nemacs() {
 	for d in . D.uns D.demo; do
 		cp "$NEMACS/ps/$d"/*.ps "$L/ps/"
 	done
+	# The color pie quantizes hue, saturation and brightness with cvfixed, "16384 mul floor cvi
+	# -14 bitshift", which kept 14 bits of fraction of NeWS 1.1's 16.16 fixed-point numbers. On
+	# OpenWindows 3 cvi makes an integer and the shift leaves 0 or 1, so every color chosen was
+	# black or white. "16384 mul floor 16384 div" keeps the 14 bits.
+	sed -i '' -e 's|16384 mul floor cvi -14 bitshift|16384 mul floor 16384 div|' "$L/ps/colorpie.ps"
+	grep -q '16384 mul floor 16384 div' "$L/ps/colorpie.ps"
 	for f in "$NEMACS"/databases/*.dat "$NEMACS"/databases/*.dir "$NEMACS"/databases/*.pag \
 		"$NEMACS"/databases/emacs.startup "$NEMACS"/databases/emacs.news "$NEMACS"/databases/emacs.tutorial; do
 		cp "$f" "$L/databases/"

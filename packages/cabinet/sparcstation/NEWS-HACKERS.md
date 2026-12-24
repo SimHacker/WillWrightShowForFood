@@ -408,6 +408,13 @@ What it took:
   printed `24.0`, and Emacs had no font `Times-Roman.24.0`. The package's `sprintf` prints a
   whole real as an integer, as NeWS 1.1's fixed-point numbers printed, and fills the first `%`
   from the argument nearest the format, as NeWS 1.1's `util.ps` did.
+- **Colors.** A color chosen from the Color pie came out black or white. The pie quantizes
+  hue, saturation and brightness with `cvfixed`, `16384 mul floor cvi -14 bitshift`, which kept
+  14 bits of fraction of a NeWS 1.1 16.16 fixed-point number; on OpenWindows 3 it leaves 0 or 1.
+  `build.sh nemacs` makes it `16384 mul floor 16384 div`. Then the frame sends Emacs its color
+  scheme with `colortorgb`, which OpenWindows 3 lacks, and `5 string cvs` of each component, a
+  `rangecheck` for `0.734375`. The package defines `colortorgb` and `colortohsb`, and its `cvs`
+  of a real writes as many digits as fit, as NeWS 1.1's short numbers did.
 - **The tab had no window.** A menu found its window by the frame's rectangle, and a tabbed
   window's tab lies past `FrameWidth`. It now walks up from the canvas of the event it shows at
   to the frame canvas, then asks `canvasesunderpoint`, then the old rectangles.

@@ -249,6 +249,19 @@ currentshared true setshared
 	[ exch { LiteWhole } forall ]
 	//sprintf exec
     } def
+    % NeWS 1.1's fixed-point numbers printed short, so "5 string cvs" held any fraction; an
+    % OpenWindows 3 real prints "0.734375", and cvs into five characters was a rangecheck
+    % (NeMACS's colortostring, sending Emacs a color scheme). A real gets as many digits as fit.
+    /cvs { % any string => substring
+	1 index type /realtype eq {
+	    exch 40 string //cvs exec				% string full
+	    1 index length 1 index length lt { 0 2 index length getinterval } if
+	    exch copy
+	} { //cvs exec } ifelse
+    } def
+    % NeWS 1.1's colortorgb and colortohsb, which OpenWindows 3 lacks.
+    /colortorgb where { pop } { /colortorgb { gsave setcolor currentrgbcolor grestore } def } ifelse
+    /colortohsb where { pop } { /colortohsb { gsave setcolor currenthsbcolor grestore } def } ifelse
     % NeWS 1.1 programs ask for fonts OpenWindows 3 does not have (NeMACS's font menus ask for
     % Boston and Cyrillic), and OpenWindows 3's findfont stops them with invalidfont: NeMACS's
     % menu file stopped there, and every menu after it was undefined. A PostScript printer gives
