@@ -266,6 +266,7 @@
 	{#if practice}<p>Play <b>{goal}</b>. Right {score.hits}, wrong {score.misses}.</p>{/if}
 	{#if !port?.type && typed}<pre>{typed}</pre>{/if}
 	<p class="note">
+		<a href="https://en.wikipedia.org/wiki/Douglas_Engelbart" target="_blank" rel="noreferrer">Douglas Engelbart</a> and Bill English built the mouse and the chord keyset at SRI, and Engelbart showed them in <a href="https://en.wikipedia.org/wiki/The_Mother_of_All_Demos" target="_blank" rel="noreferrer">the Mother of All Demos</a> in 1968.
 		{port ? `Plugged into ${port.name}.` : ''} Left hand: A S D F Space. Mouse buttons: J K L. Drag the mouse; Shift-drag turns it. Hold K for capitals, J for figures.
 		<a href="https://www.righto.com/2025/03/mother-of-all-demos-usb-keyset-interface.html" target="_blank" rel="noreferrer">SRI's card</a>
 	</p>

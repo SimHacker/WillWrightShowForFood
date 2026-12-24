@@ -311,7 +311,7 @@
 		{ id: 'pdp10-pies', title: 'Pie menus: how to use them, and menus to try', hint: 'How pie menus work, menus to try, and the code, notes, papers and videos behind them', group: 'guides' },
 		{ id: 'pdp10-console', title: 'Console', hint: 'The console teletype, its paper and its keys', group: 'machine' },
 		{ id: 'pdp10-run', title: 'Run: the KA10', hint: 'Starting again, how fast it runs, and what it has done', group: 'machine' },
-		{ id: 'pdp10-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
+		{ id: 'pdp10-engelbart', title: 'Engelbart Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'pdp10-disks', title: 'Disks: the four RP03 packs', hint: 'The packs it boots from', group: 'machine' },
 		{ id: 'pdp10-tape', title: 'Record and replay', hint: 'Record what you do to the machine and this page, and play it back', group: 'machine' },
 		{ id: 'pdp10-snaps', title: 'Snapshots', hint: 'Save the machine as it is, and come back to it later', group: 'machine' },
@@ -1340,7 +1340,7 @@
 			{:else if key === 'pdp10-dance'}{@render danceNode()}
 			{:else if key === 'pdp10-disks'}{@render disksNode()}
 			{:else if key === 'pdp10-engelbart'}
-				<Outline id="pdp10-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
+				<Outline id="pdp10-engelbart" icon="🖱️" move={moveNode} title="Engelbart Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 			{:else if key === 'pdp10-korz'}{@render korzNode()}
 			{:else if key === 'pdp10-tape'}{@render tapeNode()}
 			{:else if key === 'pdp10-snaps'}{@render snapsNode()}

@@ -1275,7 +1275,7 @@
 		{ id: 'pdp7-play', title: 'Play', hint: "Demos, recording and replaying what you do, and the program's challenge", group: 'program' },
 		...(hasProgPanel ? [{ id: 'pdp7-prog', title: program.panel.label, hint: program.panel.title, group: 'program' }] : []),
 		{ id: 'pdp7-tty', title: 'Teletype', hint: 'What the program prints, and a keyboard', group: 'program' },
-		{ id: 'pdp7-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
+		{ id: 'pdp7-engelbart', title: 'Engelbart Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'pdp7-guide-room', title: 'Guide: the Machine Room', hint: 'How these pages work: the outline, Places, the pies, the toolbar', group: 'guides' },
 		{ id: 'pdp7-snaps', title: 'Snapshots', hint: 'Snapshots of this program: save, load, download, upload', group: 'machine' },
 		{ id: 'pdp7-config', title: 'Settings', hint: 'Settings for the teletype and more', group: 'machine' },
@@ -4382,7 +4382,7 @@
 			</Outline>
 		{/snippet}
 		{#snippet engelbartNode()}
-			<Outline id="pdp7-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
+			<Outline id="pdp7-engelbart" icon="🖱️" move={moveNode} title="Engelbart Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 		{/snippet}
 		{#snippet regsNode()}
 			<Outline id="pdp7-regs" icon="🎛️" menu={regsMenu} move={moveNode} title="Front panel and registers" hint="The AC switches, the processor, the display and the device flags" bind:open={regsOpen} summary={halted ? 'Halted' : ''}>

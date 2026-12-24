@@ -184,7 +184,7 @@
 		{ id: 'apple-snaps', title: 'Snapshots', hint: 'Save the Apple as it is now, and come back to it later', group: 'machine' },
 		{ id: 'apple-cpu', title: 'CPU: the 6502', hint: 'Running it, its registers and flags, the cycles it has run', group: 'inside' },
 		{ id: 'apple-mem', title: 'Memory', hint: 'Hex, the 6502 code disassembled, and the trace of instructions run', group: 'inside' },
-		{ id: 'apple-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
+		{ id: 'apple-engelbart', title: 'Engelbart Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'machine' },
 		{ id: 'apple-io', title: 'I/O: video, annunciators, drives, game port', hint: 'The soft switches, the joystick and the game port', group: 'inside' },
 		{ id: 'apple-korz', title: 'Korz: the emulator and the 6502\'s sea', hint: 'Which emulator runs the Apple, its slots and the compiled code: live coding', group: 'inside' },
 		{ id: 'apple-prefs', title: 'Machine Room Preferences', hint: 'Back to how this page first came', group: 'page' },
@@ -488,7 +488,7 @@
 {/snippet}
 
 {#snippet engelbartNode()}
-	<Outline id="apple-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
+	<Outline id="apple-engelbart" icon="🖱️" move={moveNode} title="Engelbart Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 {/snippet}
 
 {#snippet korzNode()}

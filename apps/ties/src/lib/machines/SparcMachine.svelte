@@ -795,7 +795,7 @@
 		...guides.map((g) => ({ id: g.id, title: g.title, hint: g.hint, group: 'guides', essential: g.at === entry.guide || (!!entry.guide && g.beside === entry.guide) || (!guides.some((o) => o.at === entry.guide) && g.id === 'sparc-guide-room') })),
 		...(simcityPage ? [{ id: 'sparc-simcity', title: "SimCity's console", hint: "SimCity's Tcl, on the connection it dials to Titan", group: 'program' }] : []),
 		{ id: 'sparc-keys', title: 'The Sun keyboard', hint: 'The keys a host keyboard lacks, and the whole keyboard', group: 'input' },
-		{ id: 'sparc-engelbart', title: 'Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'input' },
+		{ id: 'sparc-engelbart', title: 'Engelbart Mouse and Keyset', hint: "Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine", group: 'input' },
 		{ id: 'sparc-screen', title: 'The screen', hint: 'The pointer, the keyboard, and the screen filling the window', group: 'screens' },
 		...(multi ? cards.map((_, slot) => ({ id: screenNode(slot), title: screenTitle(slot), hint: 'Where this screen is shown', group: 'screens', held: where[slot] === 'node' && !wins[slot] && !!nodeOpen[slot] })) : []),
 		{ id: 'sparc-run', title: 'Run', hint: 'How fast it runs, and Stop-A back to the PROM', group: 'machine' },
@@ -2338,7 +2338,7 @@
 					{/if}
 				</Outline>
 			{:else if key === 'sparc-engelbart'}
-				<Outline id="sparc-engelbart" icon="🖱️" move={moveNode} title="Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
+				<Outline id="sparc-engelbart" icon="🖱️" move={moveNode} title="Engelbart Mouse and Keyset" hint="Engelbart's mouse and five-key chord keyset, in 3D and working, plugged into this machine"><EngelbartPanel port={keysetPort} /></Outline>
 			{:else if key === 'sparc-keys'}
 				<Outline id="sparc-keys" icon="⌨️" move={moveNode} title="The Sun keyboard" hint="Stop, Again, Props, Copy, Paste, Help and the other keys a host keyboard lacks, and the whole Type 5" summary={latched.length ? 'keys held' : ''} pin={{ bar, id: 'sun-keyboard' }}>
 					<p class="row"><Pinnable {bar} id="sun-keys" /></p>

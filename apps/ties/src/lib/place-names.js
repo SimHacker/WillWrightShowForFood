@@ -52,7 +52,7 @@ const NAMES = {
 	zork: { name: 'Zork Dashboard', shortName: 'Dashboard' },
 	'zork-map': { name: 'Zork Map', shortName: 'Map' },
 	duel: { name: 'Lisp Duel' },
-	engelbart: { name: 'Mouse and Keyset', shortName: 'Keyset' }
+	engelbart: { name: 'Engelbart Mouse and Keyset', shortName: 'Keyset' }
 };
 
 /** @param {string} id */
