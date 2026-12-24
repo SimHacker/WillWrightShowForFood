@@ -77,6 +77,9 @@ export default {
 	plugins: [sveltekit(), itsPacks(), rooms()],
 	// The PDP-10's worker imports the KA10, so it is a module.
 	worker: { format: 'es' },
+	// The server build (adapter-node) carries the workspace and MicropolisCore packages inside
+	// it, so its image installs only packages from npm (deploy/Dockerfile).
+	ssr: { noExternal: [/^@wwsff\//, /^@hyperties\//, /^@micropolis\//] },
 	server: {
 		// The corpus lives beside the app rather than in static/, so that the same files
 		// are imported by the build and inlined into the offline bundle. Dev has to be

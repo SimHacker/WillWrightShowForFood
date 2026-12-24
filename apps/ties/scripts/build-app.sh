@@ -119,8 +119,18 @@ record_staged "$APP" "$ID"
 
 if [[ "$MODE" == "node" ]]; then
 	# Same id on the image and the file tree. Built on linux — do not ship a Mac image.
+	# The image runs this build: its context is the server build and the npm packages it leaves
+	# external (workspace and linked packages are bundled in, vite.config.js ssr.noExternal).
 	echo "Building image wwsff/hyperties:$ID"
-	docker build -t "wwsff/hyperties:$ID" -t wwsff/hyperties:latest -f "$APP_DIR/deploy/Dockerfile" "$APP_DIR"
+	IMAGE_CTX="$(mktemp -d)"
+	trap 'rm -rf "$IMAGE_CTX"' EXIT
+	cp -a build "$IMAGE_CTX/build"
+	node -e '
+		const p = require("./package.json");
+		const deps = Object.fromEntries(Object.entries(p.dependencies ?? {}).filter(([, v]) => !/^(link|workspace|file):/.test(v)));
+		process.stdout.write(JSON.stringify({ name: p.name, version: p.version, type: p.type, dependencies: deps }, null, 2));
+	' >"$IMAGE_CTX/runtime.package.json"
+	docker build -t "wwsff/hyperties:$ID" -t wwsff/hyperties:latest -f "$APP_DIR/deploy/Dockerfile" "$IMAGE_CTX"
 fi
 
 echo "Staged: $STAGE"

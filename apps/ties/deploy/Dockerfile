@@ -1,23 +1,13 @@
 # syntax=docker/dockerfile:1
-# Build context: apps/ties/
+# Build context: the image directory build-app.sh --mode node prepares, holding the server
+# build it made on this machine (build/) and runtime.package.json, the npm packages the build
+# leaves external. Workspace and MicropolisCore packages are bundled into build/ (vite.config.js
+# ssr.noExternal), so nothing here needs the monorepo.
 #
-# The image is the interpreter (auth, /proxy, /view). Articles stay files
+# The image is the interpreter (auth, /proxy, /view, /api). Articles stay files
 # at /data/releases/hyperties/current. Same commit id tags both.
 
-FROM node:22-bookworm-slim AS build
-
-RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
-
-WORKDIR /app
-
-COPY package.json ./
-RUN pnpm install --no-frozen-lockfile
-
-COPY . .
-ENV SVELTE_ADAPTER=node
-RUN pnpm build
-
-FROM node:22-bookworm-slim AS run
+FROM node:22-bookworm-slim
 
 WORKDIR /app
 
@@ -25,9 +15,10 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-COPY --from=build /app/build ./build
-COPY --from=build /app/package.json ./
-COPY --from=build /app/node_modules ./node_modules
+COPY runtime.package.json ./package.json
+RUN npm install --omit=dev --no-audit --no-fund
+
+COPY build ./build
 
 EXPOSE 3000
 
