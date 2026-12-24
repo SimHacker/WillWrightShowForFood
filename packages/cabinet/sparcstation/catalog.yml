@@ -73,7 +73,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-login.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?b504c5dc
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-login.png?13533825
   - id: news-workstation-console
     title: SPARCstation SunOS 4.1.4 NeWS Workstation Console
     path: systems/news-workstation/console
@@ -84,7 +84,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [sun, don-hopkins], system: sunos-4-1-4, window-system: [news, x11], year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/news-workstation-console.zip }
-    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?8d2eb3ed
+    picture: /packs/sparc/snaps/news-workstation/news-workstation-console.png?de999616
   - id: simcitynet-x11
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11
     path: systems/news-workstation/simcity-x11/play
@@ -96,7 +96,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcitynet-x11.zip, joiner: systems/news-workstation/simcity-x11/join, input: [simcity-x11] }
-    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?98a0e67a
+    picture: /packs/sparc/snaps/news-workstation/simcitynet-x11.png?47eeca0a
   - id: simcity-x11-two
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11 on Two Screens
     path: systems/news-workstation/simcity-x11/two-screens
@@ -108,7 +108,7 @@ entries:
     guide: packages/cabinet/guides/multi-player-simcity.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: x11, year: 1994, multiplayer: network }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [2, 3], desktop: [2, 3], snapshot: snaps/news-workstation/simcity-x11-two.zip, joiner: systems/news-workstation/simcity-x11/join, input: [simcity-x11] }
-    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?f89deb29
+    picture: /packs/sparc/snaps/news-workstation/simcity-x11-two.png?8c8dbfd2
   - id: simcitynet-x11-guest
     title: SPARCstation SunOS 4.1.4 Multi Player SimCity for X11, Joining a Game
     path: systems/news-workstation/simcity-x11/join
@@ -132,7 +132,7 @@ entries:
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook.zip, input: [simcity-hyperlook] }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?1409a567
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook.png?a9b3a91f
   - id: simcity-hyperlook-detroit
     title: SPARCstation SunOS 4.1.4 SimCity, HyperLook Edition, Detroit 1972
     path: systems/news-workstation/simcity-hyperlook/detroit
@@ -143,7 +143,7 @@ entries:
     guide: packages/cabinet/guides/sparc-hyperlook.md
     tags: { by: [don-hopkins, will-wright], publisher: dux-software, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/simcity-hyperlook-detroit.zip, input: [simcity-hyperlook] }
-    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?d4ed008b
+    picture: /packs/sparc/snaps/news-workstation/simcity-hyperlook-detroit.png?d0b378ee
   - id: sunview-sdi
     title: SPARCstation SunOS 4.1.4 Mark Weiser's SDI
     path: systems/news-workstation/sdi
@@ -154,7 +154,7 @@ entries:
     guide: packages/cabinet/guides/sparc-sunos.md
     tags: { by: mark-weiser, system: sunos-4-1-4, window-system: sunview, year: 1988 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [bwtwo], desktop: bwtwo, snapshot: snaps/news-workstation/sunview-sdi.zip, input: [sunview] }
-    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?0ddf3880
+    picture: /packs/sparc/snaps/news-workstation/sunview-sdi.png?04cadbc4
   - id: psiber
     title: SPARCstation SunOS 4.1.4 PSIBER
     path: systems/news-workstation/psiber
@@ -165,7 +165,7 @@ entries:
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { language: postscript, by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1990 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/psiber.zip, input: [openwindows, tnt, psiber] }
-    picture: /packs/sparc/snaps/news-workstation/psiber.png?ed747684
+    picture: /packs/sparc/snaps/news-workstation/psiber.png?ad479aac
   - id: pizzatool
     title: SPARCstation SunOS 4.1.4 PizzaTool
     path: systems/news-workstation/pizzatool
@@ -175,18 +175,28 @@ entries:
     guide: packages/cabinet/guides/sparc-pizzatool.md
     tags: { by: [don-hopkins, sun], system: sunos-4-1-4, window-system: news, year: 1991 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/pizzatool.zip, input: [openwindows, tnt] }
-    picture: /packs/sparc/snaps/news-workstation/pizzatool.png?5556d591
+    picture: /packs/sparc/snaps/news-workstation/pizzatool.png?54b4b353
   - id: nemacs
     title: SPARCstation SunOS 4.1.4 NeMACS
     path: systems/news-workstation/nemacs
     name: "NeMACS"
     also: [applications]
     was: [applications/nemacs]
-    description: "NeMACS, UniPress Emacs 2.20 with its NeWS interface, in its own NeWS windows, as the root pie's NeMACS starts it: the driver begins the Lite 3 0 package and emacs.ps makes the frames. On the NeWS workstation, resumed with README.txt open in a frame on the color screen under OpenWindows 3."
+    description: "NeMACS, UniPress Emacs 2.20 with its NeWS interface, in its own NeWS windows, as NeMACS in the root pie's Emacs pie starts it: the driver begins the Lite 3 0 package and emacs.ps makes the frames. Drag a frame by its tab or edge with the left or middle button; the right button is its pie menu. On the NeWS workstation, resumed under OpenWindows 3 with Don's letter of August 1988 to James Gosling and the NeWS team about text selection in NeMACS open in a frame, and beside it in pageview Gosling's paper A Redisplay Algorithm, the redisplay UniPress Emacs kept from his Emacs."
     guide: packages/cabinet/guides/sparc-workbench.md
     tags: { by: [unipress, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1989 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/nemacs.zip, input: [openwindows, tnt, nemacs] }
-    picture: /packs/sparc/snaps/news-workstation/nemacs.png?ef343690
+    picture: /packs/sparc/snaps/news-workstation/nemacs.png?99b5991c
+  - id: emacs18
+    title: SPARCstation SunOS 4.1.4 GNU Emacs 18
+    path: systems/news-workstation/emacs18
+    name: "GNU Emacs 18"
+    also: [applications]
+    description: "GNU Emacs 18.57 with Don Hopkins's TNT interface of 1991 (after Chris Maio's): Emacs drawing its own window through The NeWS Toolkit, its PostScript half tnt.ps loaded into the server, built on the machine against OpenWindows 3's libraries. Drag out a selection with the left button and hold the pointer below the window: it scrolls on a timer. On the NeWS workstation, resumed under OpenWindows 3 visiting RMS came to town, as GNU Emacs 18 in the root pie's Emacs pie starts it."
+    guide: packages/cabinet/guides/sparc-workbench.md
+    tags: { by: [gnu, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1991 }
+    runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/emacs18.zip, input: [openwindows, tnt] }
+    picture: /packs/sparc/snaps/news-workstation/emacs18.png?3170c0ca
   - id: news11
     title: SPARCstation SunOS 4.1.4 NeWS Workstation NeWS 1.1
     path: systems/news-workstation/news11/desktop
@@ -295,7 +305,7 @@ entries:
     description: "Garnet 3.0, Brad Myers's user interface toolkit from Carnegie Mellon (1987-1994), on CMU Common Lisp 18a under OpenWindows 3: constraints as formulas, interactors, gadgets, and the demos controller open with a button for each demo. Gilt, Lapidary and C32 are loaded too: type (gilt:do-go), (lapidary:do-go) or (c32:do-go) at the Lisp prompt."
     tags: { by: [brad-myers], system: sunos-4-1-4, window-system: x11, language: lisp, year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/garnet.zip, input: [openwindows, tnt] }
-    picture: /packs/sparc/snaps/news-workstation/garnet.png?5814edde
+    picture: /packs/sparc/snaps/news-workstation/garnet.png?3a5ff0b0
   - id: netscape-1
     title: SPARCstation SunOS 4.1.4 Netscape 1.0
     path: systems/news-workstation/netscape-1
@@ -306,7 +316,7 @@ entries:
     description: "Netscape Navigator 1.0 (Netscape Communications, December 1994), the first Netscape, a Motif program for X11. On the NeWS workstation, resumed with Netscape running under OpenWindows 3 on its color screen."
     tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1994 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-1.zip, input: [openwindows] }
-    picture: /packs/sparc/snaps/news-workstation/netscape-1.png?08e5f00a
+    picture: /packs/sparc/snaps/news-workstation/netscape-1.png?cddc22df
   - id: netscape-4-61
     title: SPARCstation SunOS 4.1.4 Netscape Navigator 4.61
     path: systems/news-workstation/netscape-4-61
@@ -317,7 +327,7 @@ entries:
     description: "Netscape Navigator 4.61 (Netscape Communications, 1999), the last Navigator for SunOS 4. On the NeWS workstation, resumed with Navigator running under OpenWindows 3 on its color screen."
     tags: { by: netscape, system: sunos-4-1-4, window-system: x11, year: 1999 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/netscape-4-61.zip, input: [openwindows] }
-    picture: /packs/sparc/snaps/news-workstation/netscape-4-61.png?db7d1edf
+    picture: /packs/sparc/snaps/news-workstation/netscape-4-61.png?a6833438
   - id: mosaic
     title: SPARCstation SunOS 4.1.4 NCSA Mosaic 2.7b4
     path: systems/news-workstation/mosaic
@@ -339,7 +349,7 @@ entries:
     description: "HyperLook 1.5 (The Turing Institute, July 1992), Arthur van Hoff's HyperCard for NeWS: stacks of PostScript, at its own window (Tools, Draw, Open, Exit) and its status window. On the NeWS workstation, resumed with HyperLook running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: [arthur-van-hoff, don-hopkins], system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/hyperlook.zip, input: [hyperlook] }
-    picture: /packs/sparc/snaps/news-workstation/hyperlook.png?097bbb38
+    picture: /packs/sparc/snaps/news-workstation/hyperlook.png?a1b686ae
   - id: cam
     title: SPARCstation SunOS 4.1.4 Cellular Automata Machine
     path: systems/news-workstation/cam
@@ -350,7 +360,7 @@ entries:
     description: "Don Hopkins's Cellular Automata Machine for HyperLook (1992), with its Lava Lamp. On the NeWS workstation, resumed with it running under OpenWindows 3 and the Open Window Manager on its color screen."
     tags: { by: don-hopkins, system: sunos-4-1-4, window-system: news, year: 1992 }
     runs: { system: newsws, screens: [bwtwo, cgthree, cgthree], show: [cgthree], desktop: cgthree, snapshot: snaps/news-workstation/cam.zip, input: [hyperlook] }
-    picture: /packs/sparc/snaps/news-workstation/cam.png?0f5582cb
+    picture: /packs/sparc/snaps/news-workstation/cam.png?f3c42212
   - id: solaris-2-1-booted
     title: SPARCstation Solaris 2.1
     path: systems/solaris-2-1-booted

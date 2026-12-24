@@ -1,15 +1,20 @@
 recipe: nemacs
 about: >
-  NeMACS on OpenWindows 3 in its own NeWS windows, as the root pie's NeMACS starts it
-  (news-workstation/bin/nemacs): the driver begins the Lite 3 0 package, emacs.ps makes the
-  frames, and NeWS.ml opens README.txt in one. The catalog's nemacs.
+  NeMACS on OpenWindows 3 in its own NeWS windows, as NeMACS in the root pie's Emacs pie starts
+  it (news-workstation/bin/nemacs): the driver begins the Lite 3 0 package, emacs.ps makes the
+  frames, and NeWS.ml opens Don's 1988 letter to James Gosling and the NeWS team about text
+  selection in NeMACS. Beside it, pageview shows Gosling's "A Redisplay Algorithm", the
+  redisplay UniPress Emacs kept. The catalog's nemacs.
 include: [lib.yml]
 from: { snapshot: snaps/news-workstation/news-workstation-snapshotted.zip }
 steps:
-  - shell: "(cd; nemacs README.txt) >& /tmp/nemacs.out &"
+  - shell: "pageview -Wp 425 130 -Ws 627 770 ~/emacs/gosling-redisplay.ps >& /tmp/pageview.out &"
+    note: the paper's first page, its title clear of the NeMACS frame that comes up over its left edge
+  - wait: 60
+  - shell: "(cd; nemacs emacs/to.jag.txt) >& /tmp/nemacs.out &"
     note: the jet runs csh
   - wait: 150
-    note: 'the package loads, then emacs.ps; "Frame 0: main" and "Frame 1: README.txt" map'
+    note: 'the package loads, then emacs.ps; "Frame 0: main" and "Frame 1: to.jag.txt" map'
   - wait: { stable: 3, screen: 2, within: 120 }
   - mark: nemacs
   - shot: nemacs

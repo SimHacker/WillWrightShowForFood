@@ -233,6 +233,29 @@ currentshared true setshared
     	2 copy type /integertype eq exch type /integertype eq and
     	{ //mod } { 2 copy div cvi mul sub } ifelse
     } def								% num num => num, the sign of the first
+    % A whole number printed as one: NeMACS's font menus label a size "point round (% point)
+    % sprintf" and send Emacs "Family.Point" from that label. OpenWindows 3's round gives a real,
+    % printed "24.0", and Emacs took no font named "Times-Roman.24.0".
+    % sprintf takes its arguments in an array above the format, or loose under it, one for each
+    % % in the format ("point round (% point) sprintf"), the first % from the one nearest the
+    % format, as NeWS 1.1's util.ps did; either way they go to it in an array, in that order.
+    /LiteWhole { dup type /realtype eq { dup dup cvi eq { cvi } if } if } def	% num => num
+    /sprintf { % (format) [args] => string, or args (format) => string
+	dup type /stringtype eq {
+	    0 1 index { 37 eq { 1 add } if } forall		% args format n
+	    exch 1 index 2 add 1 roll array astore		% format [aN .. a1]
+	    [ exch dup length 1 sub -1 0 { 1 index exch get exch } for pop ]	% format [a1 .. aN]
+	} if
+	[ exch { LiteWhole } forall ]
+	//sprintf exec
+    } def
+    % NeWS 1.1 programs ask for fonts OpenWindows 3 does not have (NeMACS's font menus ask for
+    % Boston and Cyrillic), and OpenWindows 3's findfont stops them with invalidfont: NeMACS's
+    % menu file stopped there, and every menu after it was undefined. A PostScript printer gives
+    % Courier for a font it lacks; so does this.
+    /findfont { % name => font
+	dup { //findfont exec } stopped { pop pop /Courier //findfont exec } { exch pop } ifelse
+    } def
     % And the bitwise operators took them too (NeMACS's encode16: "dup 255 and exch -8
     % bitshift" on a frame's size).
     /and { dup type /booleantype eq { //and } { cvi exch cvi exch //and } ifelse } def
@@ -626,6 +649,14 @@ currentshared true setshared
 	/HandleColormap { % event => -
 	    /Canvas get /Colormap get dup /Installed get { pop } { { installcolormap } stopped pop } ifelse
 	} /installmethod LiteWindow send
+    } LiteTry
+    % The left button on a lite frame or its tab brought the window to the top and did nothing
+    % more; only the middle button moved it. On the rest of the desktop, owm's and TNT's tabbed
+    % windows, the left button drags a window by its frame or tab. Here it brings the window to
+    % the top and then follows the pointer until the button goes up, so a click without moving
+    % still only brings it to the top.
+    (left drag) {
+	/clicktotop { CreateEaterInterests totop slide } /installmethod LiteWindow send
     } LiteTry
     % Lite paints in a forked process, where an error would end the paint without a word.
     (paint errors) {

@@ -296,7 +296,7 @@ next `build.sh news11`.
 
 ### NeMACS on OpenWindows 3 (14 December 2026)
 
-`nemacs README.txt`, or the root pie's NeMACS, runs Emacs as a NeWS client of OpenWindows 3. The
+`nemacs README.txt`, or NeMACS in the root pie's Emacs pie, runs Emacs as a NeWS client of OpenWindows 3. The
 driver begins the package, `emacs.ps` makes its frames, and `NeWS.ml` opens the file in "Frame
 1: README.txt" beside "Frame 0: main". A click in the text moves point there, and typing goes
 into the buffer, its mode line marked modified
@@ -395,6 +395,19 @@ What it took:
   manager, so one failing item (Close sent to a null `ThisWindow`) ended the frame with it, and
   later presses fell through to owm's root menu. Lite's `fork` runs the procedure under `stopped`
   and logs the error.
+- **The left button drags.** NeWS 1.1's and OpenWindows 2's lite frames bring a window to the
+  top on a left click and move it only with the middle button. On this desktop owm's and TNT's
+  tabbed windows drag with the left button, so the package's `clicktotop` brings the window to
+  the top and then slides it until the button goes up; a click without moving only raises it.
+- **Fonts it doesn't have.** NeMACS's font menus ask for Boston and Cyrillic, and OpenWindows
+  3's `findfont` stops with `invalidfont`, so `menu-defs.ps` stopped at its More menu and every
+  menu after it (Helvetica, Courier, Other, Color) was undefined. The package's `findfont`
+  gives Courier for a font the server lacks, as a PostScript printer does.
+- **Whole numbers.** The font menus label a size `point round (% point) sprintf` and send Emacs
+  `set-frame-font` with `Family.Point` from the label. OpenWindows 3's `round` gives a real,
+  printed `24.0`, and Emacs had no font `Times-Roman.24.0`. The package's `sprintf` prints a
+  whole real as an integer, as NeWS 1.1's fixed-point numbers printed, and fills the first `%`
+  from the argument nearest the format, as NeWS 1.1's `util.ps` did.
 - **The tab had no window.** A menu found its window by the frame's rectangle, and a tabbed
   window's tab lies past `FrameWidth`. It now walks up from the canvas of the event it shows at
   to the frame canvas, then asks `canvasesunderpoint`, then the old rectangles.
@@ -405,6 +418,27 @@ left up in click mode keeps its exclusive right-button interests while owm's roo
 over it. The first move outline after a while flashed a screen from minutes before, and
 `interactivemove`'s outline is drawn under TNT windows with its horizontal lines running to the
 screen's edge.
+
+### GNU Emacs 18 on TNT
+
+GNU Emacs 18.57.98 with Don's TNT interface (May 1991, after Chris Maio's) is a TNT client, not
+a lite one, so it needs no package. `tnt.c` talks to the server through OpenWindows 3's `libcps`
+and `libwire`, and `tnt.ps`, loaded into the server, draws Emacs's own window and tracks the
+mouse with TNT's `ClassTrack`. A selection dragged past the window's edge keeps scrolling on
+TNT's track timer (`/TrackTimer`, `track:selection-timer`, and `tnt-auto-scroll` in
+`tnt-win.el`). NeMACS scrolls only when the mouse moves.
+[build.sh](news-workstation/build.sh) `emacs18` puts the source
+([PieMenus/Emacs/emacs-18.57-tnt](https://github.com/SimHacker/PieMenus/tree/main/Emacs/emacs-18.57-tnt))
+in `/usr/emacs` without its 1991 objects and executables, and
+[make-emacs18.sh](news-workstation/make-emacs18.sh) builds it there on the machine with Sun's
+`cc`, in about 370 emulated seconds; `emacs18` runs it, and the root pie's Emacs pie has it
+beside NeMACS ([emacs18.yml](recipes/news-workstation/emacs18.yml)).
+
+The NeMACS snapshot shows NeMACS with Don's letter of 17 August 1988 to James Gosling and the
+NeWS team about text selection in NeMACS, and beside it in `pageview` Gosling's "A Redisplay
+Algorithm", the redisplay UniPress Emacs kept from his Emacs and rms rewrote for GNU Emacs. The
+paper is a scan; [scan2ps.py](news-workstation/scan2ps.py) makes it PostScript Level 1 that
+`pageview` shows, one `imagemask` a page.
 
 ## psh, then and now
 

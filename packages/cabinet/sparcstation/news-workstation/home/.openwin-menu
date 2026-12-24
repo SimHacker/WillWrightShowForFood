@@ -66,7 +66,10 @@
 
 "Self"		exec /usr/openwin/demo/jet -r 24 -c 80 /usr/local/bin/self
 
-"NeMACS"	exec /usr/local/bin/nemacs ~/README.txt
+"Emacs" MENU
+	"NeMACS"	DEFAULT	exec /usr/local/bin/nemacs ~/README.txt
+	"GNU Emacs 18"		exec /usr/local/bin/emacs18 ~/README.txt
+"Emacs" END
 
 "Workspace" MENU
 	"Rooms" MENU

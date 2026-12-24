@@ -1,0 +1,8 @@
+#!/bin/sh
+# GNU Emacs 18.57.98 with Don's TNT interface (1991), built on this machine by make-emacs18.sh:
+# Emacs draws its own window through The NeWS Toolkit, its PostScript half /usr/emacs/src/tnt.ps,
+# on the server NEWSSERVER names. It takes the TNT window only with DISPLAY set; without one it
+# runs in the terminal it was started from.
+OPENWINHOME=${OPENWINHOME-/usr/openwin}; export OPENWINHOME
+DISPLAY=${DISPLAY-unix:0}; export DISPLAY
+exec /usr/emacs/src/xemacs "$@"

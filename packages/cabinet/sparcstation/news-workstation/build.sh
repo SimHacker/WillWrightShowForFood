@@ -235,6 +235,16 @@ nemacs() {
 		$U put "$SYS" "$NEMACS/src/D.term/$f" /usr/local/src/nemacs/$f --gid 10 --mode 644
 	done
 	$U put "$SYS" "$HERE/make-nemacs.sh" /usr/local/src/nemacs/make-nemacs.sh --gid 10 --mode 755
+	# James Gosling's "A Redisplay Algorithm", the redisplay of his Emacs, which UniPress Emacs
+	# kept (rms rewrote it for GNU Emacs): its scan as PostScript Level 1 (scan2ps.py) in don's
+	# ~/emacs, for pageview beside NeMACS.
+	python3 -I "$HERE/scan2ps.py" "$G/PieMenus/Emacs/site-archive/p123-gosling.pdf" "$T/gosling-redisplay.ps" "A Redisplay Algorithm, James Gosling"
+	$U mkdir "$SYS" /home/don/emacs 2>/dev/null || true
+	$U chown "$SYS" 100:10 /home/don/emacs
+	$U put "$SYS" "$T/gosling-redisplay.ps" /home/don/emacs/gosling-redisplay.ps --uid 100 --gid 10 --mode 644
+	# And Don's letter of 17 August 1988 to James Gosling, David Rosenthal, Owen Densmore and
+	# jfarrell at Sun about text selection in NeMACS, which NeMACS opens beside the paper.
+	$U put "$SYS" "$G/PieMenus/Emacs/site-archive/to.jag.txt" /home/don/emacs/to.jag.txt --uid 100 --gid 10 --mode 644
 	$U check "$SYS"
 }
 
@@ -775,7 +785,34 @@ lisp() {
 	$U check "$SYS"
 }
 
+# GNU Emacs 18.57.98 with Don's TNT interface (PieMenus/Emacs/emacs-18.57-tnt), in /usr/emacs
+# as its paths.h wants, without the 1991 objects, executables, DOC files and editor backups, so
+# make-emacs18.sh builds all of it on the machine against OpenWindows 3's libcps and libwire:
+# machine.sh 'sh /usr/emacs/make-emacs18.sh'. bin/emacs18 runs it. Running this
+# again puts the tree back unbuilt, so make-emacs18.sh runs again after it.
+emacs18() {
+	local E=$G/PieMenus/Emacs/emacs-18.57-tnt
+	pack "$E" "$T/emacs18.tar" --exclude '*.o' --exclude '*~' --exclude '*.BAK' --exclude '#*#' \
+		--exclude 'DOC-*' --exclude ./etc/DOC --exclude ./src/xmakefile --exclude ./src/tnt_cps.h \
+		--exclude './src/emacs-18.*' --exclude ./src/temacs --exclude ./src/xemacs \
+		--exclude ./etc/ctags --exclude ./etc/etags --exclude ./etc/make-docfile --exclude ./etc/cvtmail \
+		--exclude ./etc/yow --exclude ./etc/sorted-doc --exclude ./etc/movemail --exclude ./etc/wakeup \
+		--exclude ./etc/server --exclude ./etc/emacsclient --exclude ./etc/env --exclude ./etc/test-distrib \
+		--exclude ./etc/digest-doc --exclude ./etc/fakemail
+	$U rm "$SYS" /usr/emacs 2>/dev/null || true
+	install_tar "$SYS" "$T/emacs18.tar" /usr/emacs 0 10
+	$U mkdir "$SYS" /usr/emacs/lock --mode 777 2>/dev/null || true
+	$U put "$SYS" "$HERE/make-emacs18.sh" /usr/emacs/make-emacs18.sh --gid 10 --mode 755
+	$U rm "$SYS" /usr/local/bin/emacs18 2>/dev/null || true
+	$U put "$SYS" "$HERE/bin/emacs18" /usr/local/bin/emacs18 --gid 10 --mode 755
+	# "RMS came to town", in don's ~/emacs.
+	$U mkdir "$SYS" /home/don/emacs 2>/dev/null || true
+	$U chown "$SYS" 100:10 /home/don/emacs
+	$U put "$SYS" "$G/PieMenus/Emacs/site-archive/rms-came-to-town.txt" /home/don/emacs/rms-came-to-town.txt --uid 100 --gid 10 --mode 644
+	$U check "$SYS"
+}
+
 case ${1:-} in
-system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds | lisp) "$@" ;;
-*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds|lisp" >&2; exit 2 ;;
+system | source | finish | tools | home | apps | news11 | goodnews | nemacs | sounddev | simcity5 | lite | mail | apache | www | sdi | hyperlook | muds | lisp | emacs18) "$@" ;;
+*) echo "usage: $0 system|source|finish|tools|home|apps|news11|goodnews|nemacs|sounddev|simcity5|lite|mail|apache|www|sdi|hyperlook|muds|lisp|emacs18" >&2; exit 2 ;;
 esac
