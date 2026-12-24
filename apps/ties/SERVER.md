@@ -3,17 +3,16 @@
 Caddy still serves `current` off a symlink. The container is the lid:
 `/proxy`, `/view`, `/api/auth`. If it dies, the encyclopedia still reads.
 
-A new image, from the laptop, is two deploys of the same commit:
+A new image, from the laptop, is two deploys of the same commit, image first:
 
 ```
-bash scripts/deploy-remote.sh hyperties                                  # 1. files
 gcloud compute ssh ebike-safari-1 --zone=europe-west4-a --project=ebike-safari \
-  --command="sudo SVELTE_ADAPTER=node bash /opt/WillWrightShowForFood/scripts/server-deploy.sh hyperties"  # 2. image
-bash scripts/deploy-remote.sh hyperties                                  # 3. files again
+  --command="sudo SVELTE_ADAPTER=node bash /opt/WillWrightShowForFood/scripts/server-deploy.sh hyperties"  # 1. image
+bash scripts/deploy-remote.sh hyperties                                  # 2. files
 ```
 
-Step 2 builds `wwsff/hyperties:<id>` and recreates the container from it, but leaves `current`
-pointing at a node release, which Caddy cannot serve as files: the site 404s until step 3. Step 3
+Step 1 builds `wwsff/hyperties:<id>` and recreates the container from it, but leaves `current`
+pointing at a node release, which Caddy cannot serve as files: the site 404s until step 2. Step 2
 restages the files under the same id, and since that image now exists it recreates the container
 from it again. Plain `deploy-remote.sh hyperties` alone keeps whatever image matches its id, or
 leaves the container as it was.
