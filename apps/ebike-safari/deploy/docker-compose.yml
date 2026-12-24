@@ -226,8 +226,30 @@ services:
         condition: service_started
       hyperties:
         condition: service_started
+    # Caddy's own messages (certificates, errors). Requests go to the access logs instead.
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '5' }
     networks:
       - internal
+
+  goaccess:
+    # The report behind https://hyperties.org/admin/logs/: GoAccess over every site's access logs
+    # (apps/ties/deploy/access-log.caddy), rebuilt every ten minutes by apps/ties/deploy/goaccess.sh.
+    # Caddy serves the HTML it writes; this container needs no network at all.
+    image: allinurl/goaccess:1.9.4
+    restart: unless-stopped
+    user: '0:0'
+    network_mode: none
+    entrypoint: ['sh', '/deploy/goaccess.sh']
+    volumes:
+      - ../../ties/deploy:/deploy:ro
+      - ${DATA_ROOT:-/data}/caddy/logs:/logs:ro
+      - ${DATA_ROOT:-/data}/caddy/goaccess:/report
+      - ${DATA_ROOT:-/data}/caddy/geo:/geo:ro
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: '3' }
 
 networks:
   internal:

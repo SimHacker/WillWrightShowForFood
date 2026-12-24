@@ -8,6 +8,8 @@
 
 hyperties.org {
 	encode zstd gzip
+	import access-log.caddy hyperties.org
+	import admin-logs.caddy
 
 	# The machine pages were at /cabinet/ until 2026-11-27. Same path under /machine/, query kept.
 	@cabinet path_regexp cabinet ^/cabinet(/.*)?$
@@ -68,5 +70,6 @@ hyperties.org {
 }
 
 hyperties.net, hyperties.link, www.hyperties.org, www.hyperties.net, www.hyperties.link {
+	import access-log.caddy hyperties-redirects
 	redir https://hyperties.org{uri} permanent
 }

@@ -29,6 +29,8 @@
 # challenge takes down every name on it. Isolating hyperties.org means the address people
 # actually cite cannot be broken by a problem with .net or .link.
 hyperties.org {
+	import access-log.caddy hyperties.org
+	import admin-logs.caddy
 	root * /data/releases/hyperties/current
 	encode zstd gzip
 
@@ -61,5 +63,6 @@ hyperties.org {
 # if one of them fails to validate the others stop redirecting, but the canonical name
 # keeps serving, and a broken redirect is a smaller outage than a broken site.
 hyperties.net, hyperties.link, www.hyperties.org, www.hyperties.net, www.hyperties.link {
+	import access-log.caddy hyperties-redirects
 	redir https://hyperties.org{uri} permanent
 }

@@ -12,10 +12,12 @@
 }
 
 {$DOMAIN} {
+	import ties/access-log.caddy ebike-safari
 	reverse_proxy viewer:3000
 }
 
 www.{$DOMAIN} {
+	import ties/access-log.caddy ebike-safari-www
 	redir https://{$DOMAIN}{uri} permanent
 }
 

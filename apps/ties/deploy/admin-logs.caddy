@@ -1,0 +1,16 @@
+# The GoAccess report of every site's access logs, at /admin/logs/, behind a password.
+#
+# The login is a bcrypt hash in /data/caddy/secrets/admin-auth.caddy, on the server only:
+#   basic_auth {
+#       admin <hash from `caddy hash-password`>
+#   }
+redir /admin/logs /admin/logs/ 308
+
+handle /admin/logs/* {
+	import /data/caddy/secrets/admin-auth.caddy
+	header Cache-Control "no-store"
+	header X-Robots-Tag "noindex"
+	uri strip_prefix /admin/logs
+	root * /data/caddy/goaccess
+	file_server
+}

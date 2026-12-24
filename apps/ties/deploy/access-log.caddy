@@ -1,0 +1,13 @@
+# Access log for one site: `import access-log.caddy <name>` inside the site block.
+#
+# Every request, as JSON, one file per site in /data/caddy/logs. Rolled at 100 MB, gzipped,
+# and kept for a year. GoAccess reads them all (goaccess.sh) for /admin/logs/.
+log {
+	output file /data/caddy/logs/{args[0]}.log {
+		mode 0640
+		roll_size 100MiB
+		roll_keep 100000
+		roll_keep_for 365d
+	}
+	format json
+}
