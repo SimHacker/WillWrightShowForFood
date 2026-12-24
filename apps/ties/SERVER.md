@@ -3,10 +3,24 @@
 Caddy still serves `current` off a symlink. The container is the lid:
 `/proxy`, `/view`, `/api/auth`. If it dies, the encyclopedia still reads.
 
+A new image, from the laptop, is two deploys of the same commit:
+
 ```
-bash scripts/build-app.sh --mode node
-bash scripts/deploy-app.sh
+bash scripts/deploy-remote.sh hyperties                                  # 1. files
+gcloud compute ssh ebike-safari-1 --zone=europe-west4-a --project=ebike-safari \
+  --command="sudo SVELTE_ADAPTER=node bash /opt/WillWrightShowForFood/scripts/server-deploy.sh hyperties"  # 2. image
+bash scripts/deploy-remote.sh hyperties                                  # 3. files again
 ```
+
+Step 2 builds `wwsff/hyperties:<id>` and recreates the container from it, but leaves `current`
+pointing at a node release, which Caddy cannot serve as files: the site 404s until step 3. Step 3
+restages the files under the same id, and since that image now exists it recreates the container
+from it again. Plain `deploy-remote.sh hyperties` alone keeps whatever image matches its id, or
+leaves the container as it was.
+
+The image runs the server build `build-app.sh --mode node` makes on the VM. Workspace and
+MicropolisCore packages are bundled into it (`vite.config.js` `ssr.noExternal`), and the image
+installs only the npm packages the build leaves external (`deploy/Dockerfile`).
 
 Same commit id tags `/data/releases/hyperties/releases/<id>` and
 `wwsff/hyperties:<id>`. Build the image on linux.
