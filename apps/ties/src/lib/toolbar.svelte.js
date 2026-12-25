@@ -36,7 +36,8 @@ const DEFAULTS = /** @type {Record<string, { left: string[], right: string[] }>}
 	sketchpad: { left: ['live-data'], right: [] },
 	micropolis: { left: ['places'], right: [] },
 	'micropolis-mounted': { left: ['places'], right: [] },
-	snap: { left: ['places'], right: [] }
+	snap: { left: ['places'], right: [] },
+	vitamoo: { left: ['places'], right: [] }
 });
 
 export class Toolbar {

@@ -18,6 +18,8 @@ export const MACHINES = {
 	// Mounted, the game's own code runs in this page and stays once loaded: going to another
 	// machine reloads the page.
 	'micropolis-mounted': { name: 'micropolis-mounted', title: 'Micropolis, mounted', fresh: true, adapter: () => import('./machines/MicropolisMachine.svelte') },
+	// The Sims' characters dancing: micropolisweb.com/vitamoo/ framed, reached through its port.
+	vitamoo: { name: 'vitamoo', title: 'VitaMoo page', fresh: false, adapter: () => import('./machines/VitaMooMachine.svelte') },
 	// The base Snap! cartridge; what is plugged into it (runs.with) mounts in the page, so it is fresh.
 	snap: { name: 'snap', title: 'Snap!', fresh: true, adapter: () => import('./machines/SnapMachine.svelte') }
 };

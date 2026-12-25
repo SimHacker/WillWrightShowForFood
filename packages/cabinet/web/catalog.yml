@@ -24,6 +24,13 @@ entries:
     picture: /pictures/shots/micropolis.jpg
     tags: { by: [will-wright, don-hopkins], year: 2026 }
     runs: { machine: micropolis-mounted }
+  - id: vitamoo
+    title: VitaMoo, The Sims' characters dancing
+    path: applications/vitamoo
+    description: "The Sims' characters, skeletons and animations, played by VitaMoo in the browser: crowds of up to a thousand dancers in formations whose parameters bounce by themselves as Dave Tristram's Electropaint sliders did, sequences of dances, trails, scramble suits, pie menus on everything, and performances recorded and played back. It is micropolisweb.com/vitamoo/, framed, with its snapshots on this page's shelf; its Screens node puts the stage full screen on another display, in step with this one."
+    picture: /pictures/shots/vitamoo.jpg
+    tags: { by: [don-hopkins, will-wright, dave-tristram], year: 2026 }
+    runs: { machine: vitamoo }
   - id: snap
     title: Snap!, by Jens Mönig and Brian Harvey
     path: applications/snap
