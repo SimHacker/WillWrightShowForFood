@@ -20,7 +20,7 @@ Hightower behaved like a jerk. What saddens me most, though, is Rozz leaving jus
 - They chase bugs without getting tired.
 - They write measurements and use them to tune code over and over.
 
-For example, this week Claude and I took a VitaMoo scene with 256 animated characters from 48 to 120 frames a second. We checked every step of the optimization against the original code ([the change](https://github.com/SimHacker/MicropolisCore/commit/44ed5b3)). For one person without a staff, that last stretch can take years by hand. The same tools also help with promoting a game, answering players, and turning their feedback into improvements.
+For example, this week Claude and I took a scene with 256 animated Sims in [VitaMoo](https://vitamoo.space/), our open-source Sims character renderer for the browser, from 48 to 120 frames a second. We checked every step of the optimization against the original code ([the change](https://github.com/SimHacker/MicropolisCore/commit/44ed5b3)). For one person without a staff, that last stretch can take years by hand. The same tools also help with promoting a game, answering players, and turning their feedback into improvements.
 
 Whether to use any of this is Rozz's choice, and SPGP shows what he can do by hand. Either way I hope he keeps making games, and I would gladly help him, or anyone, learn these tools.
 
