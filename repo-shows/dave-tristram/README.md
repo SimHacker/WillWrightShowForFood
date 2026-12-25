@@ -28,3 +28,7 @@ Automata Machines*, the same ground Don's **CAM6** stands on.
 Guest: [`characters/dave-tristram/`](../../characters/dave-tristram/README.md). Consent **not yet asked**.
 
 — Don Hopkins *(User Interface Flower Child)*
+
+## The code to read on the show
+
+[Panel Library and Electropaint](../../characters/dave-tristram/sources/panel-library-electropaint/README.md): Dave's source, with where to look first (`animateslider` in `ep.c`, the multislider, the script recorder). VitaMoo's production numbers use the same moving sliders for crowds of dancing Sims ([design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/vitamoo-production-numbers.md)).
