@@ -72,7 +72,7 @@ SPARCstation, sharing one core in the browser and on Node.
 - [`about-host.md`](about-host.md): the career on one screen.
 - [`hire-me.md`](hire-me.md): available for hire, 2026; references Will Wright and Henry Minsky.
 - [`machine-room.md`](machine-room.md): the open stack. moollm, the machine room, PIXIE, Micropolis, Soul City, Screen Angel.
-- [`spgp-clone-copying-credit-and-learning.md`](spgp-clone-copying-credit-and-learning.md): on the ChatGPT clone of SPGP (December 2026): copying versus influence, credit, good points from the discussion, and learning to code with AI.
+- [Copying, credit, and learning to make things](https://github.com/SimHacker/moollm/blob/main/designs/COPYING-CREDIT-AND-LEARNING.md) (in moollm): on the ChatGPT clone of SPGP (December 2026): copying versus influence, credit, good points from the discussion, and learning to code with AI.
 - [`seeing-the-source.md`](seeing-the-source.md): why the code is open, old, and educational, the city as a coprocessor, and [ECG](https://hyperties.org/read/ecg/toward-a-blend-you-can-push/) as a seed.
 - [`leela.md`](leela.md): the day job, and the AI Lab years it continues.
 - [`media.md`](media.md): photos and screenshots, from the Queen's Day Lisp shirt to Micropolis demos.
