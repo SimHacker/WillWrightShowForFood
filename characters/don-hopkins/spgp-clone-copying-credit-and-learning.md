@@ -15,7 +15,7 @@ These notes respond to [Gizmodo's article](https://gizmodo.com/insufferably-smug
 
 **I feel for Rozz, and I hope he keeps making games.** Nobody should get messages like the ones he got. People in the Facebook thread called for violence against Hightower, and that is the same kind of cruelty from the other direction. I also think this is the worst time in history to give up making games and software, because the tools have never been better. I have programmed for over forty years, shipping games long before AI could help. Now I get far more done, and enjoy it more, than ever before. I would not go back, for the same reason that before AI I would not have traded my modern tools for the ones I had on my Apple ][.
 
-**Hightower used AI in the worst possible way.** He made one request from a few seconds of someone else's video, never ran the result, and used it to humiliate a person. Everyone in the thread can agree he behaved badly, me included. That is not what using AI well looks like (more on that below).
+**Hightower used AI in the worst possible way.** He made one request from a few seconds of someone else's video, never ran the result, and used it to humiliate a person. Everyone in the thread can agree he behaved badly, me included. Using AI well takes much more work, described below.
 
 **Rozz, please don't give up.** What saddens me most is Rozz leaving just as he is close to succeeding. Version 1.0 is a month away and players like the game. The people who told him to kill himself wanted him gone, and leaving gives them that.
 
@@ -28,7 +28,7 @@ AI tools are tenacious too. That makes them a good match for the last stretch of
 
 For example, this week Claude and I took a scene with 256 animated Sims in [VitaMoo](https://vitamoo.space/), our open-source Sims character renderer for the browser, from 48 to 120 frames a second. We checked every step of the optimization against the original code ([the change](https://github.com/SimHacker/MicropolisCore/commit/44ed5b3)). For one person without a staff, that last stretch can take years by hand. The same tools also help with promoting a game, answering players, and turning their feedback into improvements.
 
-Used that way, AI would amplify Rozz's talent, not replace it. Whether to try it is his choice, and SPGP shows what he can do by hand. Either way I hope he stays in games, and I would gladly help him, or anyone, learn these tools.
+Used that way, AI would amplify Rozz's talent. Whether to try it is his choice, and SPGP shows what he can do by hand. Either way I hope he stays in games, and I would gladly help him, or anyone, learn these tools.
 
 **How I use AI, and why it gets much better results than a one-shot clone.** You can get a rough copy of a game from a few seconds of video, as Hightower did. It will have broken physics and one track, and nobody will have played it. I don't use AI to make artwork. I use it to write up and refine designs I have written over decades, to write new designs, and to write code, giving it those designs and the code I wrote before AI as context. Then I read the code, test it, play it, measure it, fix it, and repeat, every day. That sustained work is what makes the results good, and it's the part Hightower skipped.
 
