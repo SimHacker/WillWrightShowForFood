@@ -43,6 +43,11 @@ hyperties.org {
 	#
 	# Both matchers are explicit: an unmatched `header` would apply to the immutable paths
 	# too, leaving two Cache-Control values set by the same handler.
+	# Music any page may play through Web Audio (the Infinite Jukebox decodes a piece to cut it
+	# at its beats), which needs CORS: the files are public and read-only.
+	@music path /packs/music/*
+	header @music Access-Control-Allow-Origin "*"
+
 	@immutable path /_app/immutable/*
 	@documents not path /_app/immutable/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
