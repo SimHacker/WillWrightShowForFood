@@ -30,6 +30,8 @@ export const ROUTES = [
 	'VitaMoo, on this page (titan://vitamoo/):',
 	'  GET  /state         the production now, as JSON: people, formation and its parameters, choreography, trails',
 	'  GET  /commands      every command, as JSON: id, label, group',
+	'  GET  /values        every value by its path (formation.spacing, show.speed, camera.rotY, music.energy, …) with its range',
+	'  GET  /value/PATH    one value, as text; set one with /do/vitamoo.setValue?path=formation.spacing&v=1.2',
 	'  GET  /show.json     a snapshot of the whole show',
 	'  POST /command/ID    run a command (JSON body: its context, such as {"args":{"a":[40]}})',
 	'  GET  /do/ID?x=1&y=2 run a command from a plain url block: the query values, in order, are its arguments',
@@ -63,6 +65,8 @@ export function serveVitamoo(call) {
 			if (path === '/') return reply(200, ROUTES);
 			if (path === '/state') return reply(200, JSON.stringify(await call('state')), 'application/json');
 			if (path === '/commands') return reply(200, JSON.stringify(await call('commands')), 'application/json');
+			if (path === '/values') return reply(200, JSON.stringify(await call('values')), 'application/json');
+			if (path.startsWith('/value/')) return reply(200, `${await call('get', decodeURIComponent(path.slice('/value/'.length)))}\n`);
 			if (path === '/show.json') {
 				const { files } = await call('take');
 				return reply(200, files[0][1], 'application/json');
