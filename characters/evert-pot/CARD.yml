@@ -1,0 +1,58 @@
+# CARD — evert-pot (public portrayal)
+# NOT the person. Schema: ../../schemas/guest-skills-card.yml
+
+room:
+  id: evert-pot
+  name: "Evert Pot"
+  type: [invitation, guest, portrayal]
+
+meta:
+  schema: ../../schemas/guest-skills-card.yml
+  governed_by: ../../schemas/portrayal-standards.md
+
+card:
+  name: "Evert Pot"
+  title: "Put every city on one Earth"
+  rarity: uncommon
+  signifier: "🌍"
+  flavor: "A city builder the size of the planet, built on Micropolis."
+
+abilities:
+  - id: SHARE-THE-WORLD
+    name: "Share the world"
+    type: activated
+    mana: "{2}"
+    conditions:
+      - topic_matches_public_work: true
+    advertisement:
+      method: shareTheWorld
+      signature: "shareTheWorld(players) → one Earth, a plot each, neighbours who see each other grow"
+      score_when:
+        - trigger: audience_learns_without_lecture
+          weight: 0.85
+    effect: "Walk GlobalCity on air: the world map, claiming a plot, a neighbour's city growing next door."
+    verifiable: "https://github.com/evert/globalcity"
+    combos_with: []
+  - id: REAL-WEATHER
+    name: "Real weather"
+    type: triggered
+    mana: "{1}"
+    conditions:
+      - topic_matches_public_work: true
+    advertisement:
+      method: realWeather
+      signature: "realWeather(city) → the disasters its place on Earth really has"
+      score_when:
+        - trigger: audience_learns_without_lecture
+          weight: 0.8
+    effect: "Show how GlobalCity picks disasters from plate boundaries, climate and storm regions."
+    verifiable: "GlobalCity README, disasters section"
+    combos_with: []
+
+invoke_rules:
+  consent: not_asked
+  simulation: false
+
+see_also:
+  - { path: CHARACTER.yml, why: "Bio and invitation status" }
+  - { path: invitation.md, why: "Draft invitation" }

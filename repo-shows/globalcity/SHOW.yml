@@ -1,0 +1,31 @@
+# SHOW — Evert Pot — GlobalCity: every city on one Earth
+# Planted seed. Inherits from the SHOW skill (/skills/repo-show).
+
+show:
+  id: globalcity
+  title: "A Repo Show with Evert Pot: GlobalCity, every city on one Earth"
+  type: solo
+  host: Don Hopkins
+  guests: ["Evert Pot"]
+  character: characters/evert-pot/
+  topic: "GlobalCity, a massively multiplayer Micropolis on a map of the whole Earth, built with Claude from MicropolisCore; set beside SimCityNet's one shared city; plug-in buildings, real-world disasters, and kids programming the city in Snap!."
+  status: seed
+  consent: not_asked
+
+why_him:
+  globalcity: "Built a massively multiplayer Micropolis on one tile map of the Earth from real geographic data, 2026, GPL."
+  from_micropoliscore: "Started from MicropolisCore, the codebase meant for people to build on."
+  with_claude: "GlobalCity's contributors are Evert and Claude: a case study in building on a large codebase with an AI."
+  web_standards: "Twenty years of open-source HTTP and web-standards work (sabre/dav, Curveball, Ketting)."
+
+dream-segments:
+  - "The tour: the world map, claiming a plot, a neighbour growing next door, a real-world disaster."
+  - "Two multiplayers: SimCityNet's vote on the nuclear plant beside GlobalCity's world of neighbours; design a classroom city inside a world of cities."
+  - "Built with Claude: how he worked on a big codebase, what he pointed it at."
+  - "One building, two games: agree a plug-in building manifest on air and build it in both."
+  - "Kids and creatures: a Snap! PacMan loose in GlobalCity's world."
+
+format:
+  live: false
+  audience_qa: true
+  note: "Remote (Toronto). Warm contact; consent not yet asked."

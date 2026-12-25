@@ -1,0 +1,75 @@
+# Evert Pot — invitation portrayal. NOT Evert Pot.
+# Standards: ../../schemas/portrayal-standards.md
+
+id: evert-pot
+name: "Evert Pot"
+type: person
+layer: invitation
+signifier: "🌍"
+status: living
+real_being: true
+field: "Software engineer; author of GlobalCity, a massively multiplayer Micropolis on a map of the whole Earth; open-source HTTP and web-standards tools (sabre/dav, Curveball, Ketting)"
+home: characters/evert-pot/
+
+representation:
+  governed_by: ../../schemas/portrayal-standards.md
+  public_figure: true
+  consent:
+    state: not_asked
+  authored_by: don-hopkins
+  note: |
+    Warm contact: he wrote to Don about GlobalCity in December 2026. Evert may shape, delay,
+    reduce, or delete any of this portrayal at any time.
+  subject_rights: correction_edit_or_deletion_anytime
+
+invitation:
+  status: draft
+  document: invitation.md
+  show_seed: repo-shows/globalcity/
+
+bio:
+  summary: |
+    A software engineer from the Netherlands, living in Toronto, who has written about open
+    source and web standards on his blog since 2006 and works at vlt.sh. He wrote sabre/dav (a
+    CalDAV, CardDAV and WebDAV framework for PHP), the Curveball framework for Node.js, the
+    Ketting HATEOAS client and the a12n-server identity server; his projects have been downloaded
+    over a hundred million times. In 2026 he built GlobalCity, a massively multiplayer browser
+    Micropolis on one tile map of the Earth, starting from MicropolisCore.
+
+work:
+  globalcity:
+    url: https://globalcity.evertpot.com/
+    source: https://github.com/evert/globalcity
+    license: GPL-3.0-or-later
+    started: 2026-10
+    what: |
+      One shared world, a 16384 by 8192 tile map of the Earth built from real coastlines, climate,
+      tree cover, sea ice and elevation. Players claim 64 by 64 tile plots and build; neighbours
+      watch each other's cities grow live. Disasters strike only where they happen on Earth. A Node
+      server simulates every active city each game month and streams tile changes over WebSockets.
+      Designs in its docs/ for a goods market, rockets, the Moon, a Mars colony and rover, Venus,
+      and solar storms.
+  open_source:
+    - { name: sabre/dav, url: https://github.com/sabre-io/dav, what: "CalDAV, CardDAV and WebDAV framework for PHP" }
+    - { name: Curveball, url: https://github.com/curveball/core, what: "TypeScript framework for Node.js with modern HTTP features" }
+    - { name: Ketting, url: https://github.com/badgateway/ketting, what: "HATEOAS client for JavaScript" }
+    - { name: a12n-server, url: https://github.com/curveball/a12n-server, what: "Lightweight OAuth2 and identity server" }
+    - { name: structured-headers, url: https://github.com/evert/structured-headers, what: "Parser for HTTP structured headers" }
+
+sources:
+  wikipedia: null
+  web:
+    - { url: https://evertpot.com/, says: "Software engineer from the Netherlands, living in Toronto; works at vlt.sh; open source and web standards since 2006" }
+    - { url: https://github.com/evert, says: "Profile, projects, organisations" }
+    - { url: https://github.com/evert/globalcity, says: "GlobalCity README, ATTRIBUTION, docs" }
+  papers: []
+  blogs: [https://evertpot.com/]
+
+shows:
+  - repo-shows/globalcity/
+
+see_also:
+  - { path: CARD.yml, why: "Universal CARD" }
+  - { path: ideas.md, why: "Conversation hooks" }
+  - { path: invitation.md, why: "Draft invitation" }
+  - { path: ../../repo-shows/globalcity/, why: "Proposed show" }

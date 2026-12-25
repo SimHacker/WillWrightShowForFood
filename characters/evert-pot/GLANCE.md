@@ -1,0 +1,1 @@
+🌍 **Evert Pot**: a software engineer from the Netherlands, living in Toronto, author of sabre/dav, Curveball and Ketting, who built [GlobalCity](https://globalcity.evertpot.com/): a massively multiplayer Micropolis on one map of the whole Earth, started from MicropolisCore.
