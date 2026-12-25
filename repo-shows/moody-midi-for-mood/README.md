@@ -16,6 +16,8 @@ The moody track: a parameter track of time-varying emotional meaning that rides 
 
 ## Related
 
+- [Machine Listening](../machine-listening/README.md): meaning heard, not authored. Essentia's analysis of Jerry Martin's *Be Tonal*, checked in, played by the Jukebox and danced to by VitaMoo
+
 - [simradio-moody-1999-maxis-email.md](../../characters/don-hopkins/simradio-moody-1999-maxis-email.md)
 - [moody-design-doc-review.md](../../characters/don-hopkins/moody-design-doc-review.md)
 - [simradio-radio-on-internet.md](../../characters/don-hopkins/simradio-radio-on-internet.md)

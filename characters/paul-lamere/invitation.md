@@ -64,3 +64,5 @@ on-brand possible outcome.
 
 *P.S. The repo is in quiet mode while invitations go out — please
 don't share links publicly just yet.*
+
+P.S. Since I wrote this, Echo Nest-style tracks have come true here, without The Echo Nest: Essentia's analysis of Jerry Martin's album *Be Tonal* (beats, bars, energy, sections, danceability), checked in beside the music and danced to by crowds of Sims in VitaMoo. It has its own episode now, [Machine Listening](../../repo-shows/machine-listening/README.md), and I would love you on it.

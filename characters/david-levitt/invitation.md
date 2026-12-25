@@ -37,3 +37,5 @@ Dear David,
 — Don Hopkins *(User Interface Flower Child)*
 
 *P.S. The repo is in quiet mode while invitations go out — please don't share links publicly just yet.*
+
+P.S. There is now a [Machine Listening](../../repo-shows/machine-listening/README.md) episode: Essentia analysing Jerry Martin's album into beats, bars and energy, and Sims dancing to it. Your computer jazz with Marvin is the question it ends on: can a music engine listen to a record and play along like a sideman?
