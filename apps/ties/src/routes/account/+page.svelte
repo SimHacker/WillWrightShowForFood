@@ -54,13 +54,13 @@
 
 <main class="account-page">
 	<h1>Your account</h1>
-	<nav><a href="/">hyperties.org</a> <a href="/machine/">Machine Room</a> {#if user?.role === 'admin'}<a href="/admin/">Admin</a>{/if}</nav>
+	<nav><a href="/">hyperties.org</a> <a href="/machine/">Machine Room</a> {#if user?.roles?.includes('admin')}<a href="/admin/">Admin</a>{/if}</nav>
 	{#if !loaded}
 		<p>…</p>
 	{:else if !user}
 		<p>You are not signed in. <a href="/login/?next=/account/">Sign in</a></p>
 	{:else}
-		<p>Signed in as <b>{user.username}</b>{user.role === 'admin' ? ', an admin' : ''}. <button type="button" onclick={signOut}>Sign out</button></p>
+		<p>Signed in as <b>{user.username}</b>{user.roles?.length ? ` (${user.roles.join(', ')})` : ''}. <button type="button" onclick={signOut}>Sign out</button></p>
 
 		<h2>Your name</h2>
 		<form onsubmit={saveName}>

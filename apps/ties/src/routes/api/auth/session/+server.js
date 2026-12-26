@@ -8,7 +8,7 @@ export async function GET({ locals }) {
 	const meta = locals.user ? await getUserMetadata(locals.user.id).catch(() => ({})) : {};
 	return json({
 		user: locals.user
-			? { id: locals.user.id, username: locals.user.username, displayName: locals.user.displayName, role: locals.user.role, snap: meta.snap?.username ?? null }
+			? { id: locals.user.id, username: locals.user.username, displayName: locals.user.displayName, roles: locals.user.roles ?? [], snap: meta.snap?.username ?? null }
 			: null,
 		authAvailable: dbConfigured()
 	});

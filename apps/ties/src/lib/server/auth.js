@@ -18,7 +18,7 @@ export async function verifyLogin(username, password) {
 	if (!sql) return null;
 
 	const rows = await sql`
-		SELECT id, username, display_name, role, password_hash
+		SELECT id, username, display_name, roles, password_hash
 		FROM users
 		WHERE username = ${username.trim().toLowerCase()}
 		LIMIT 1
@@ -33,7 +33,7 @@ export async function verifyLogin(username, password) {
 		id: row.id,
 		username: row.username,
 		displayName: row.display_name,
-		role: row.role
+		roles: row.roles ?? []
 	};
 }
 
@@ -68,7 +68,7 @@ export async function getSessionUser(token) {
 	if (!sql) return null;
 
 	const rows = await sql`
-		SELECT u.id, u.username, u.display_name, u.role, s.expires_at
+		SELECT u.id, u.username, u.display_name, u.roles, s.expires_at
 		FROM sessions s
 		JOIN users u ON u.id = s.user_id
 		WHERE s.token_hash = ${hashToken(token)}
@@ -87,7 +87,7 @@ export async function getSessionUser(token) {
 		id: row.id,
 		username: row.username,
 		displayName: row.display_name,
-		role: row.role
+		roles: row.roles ?? []
 	};
 }
 
@@ -129,7 +129,11 @@ export async function setUserMetadataKey(userId, key, value) {
 	else await sql`UPDATE users SET metadata = jsonb_set(metadata, ${[key]}, ${sql.json(value)}, true) WHERE id = ${userId}`;
 }
 
-export const ROLES = ['user', 'admin'];
+/** The roles the code acts on, with what each allows, for the Admin page to offer. Any other name is kept and shown, and does nothing until code reads it. */
+export const ROLES = { admin: 'Lists, makes, changes and deletes accounts (the Admin page)' };
+/** A role name: lower case, digits and dashes, starting with a letter, up to 32. */
+export const validRole = (r) => typeof r === 'string' && /^[a-z][a-z0-9-]{0,31}$/.test(r);
+export const isAdmin = (user) => !!user?.roles?.includes('admin');
 const BCRYPT_ROUNDS = 12;
 export const hashPassword = (password) => bcrypt.hash(password, BCRYPT_ROUNDS);
 
@@ -142,25 +146,25 @@ export const validPassword = (p) => typeof p === 'string' && p.length >= 8 && p.
 export async function listUsers() {
 	const sql = getDb();
 	if (!sql) return [];
-	const rows = await sql`SELECT id, username, display_name, role, created_at, metadata FROM users ORDER BY username`;
-	return rows.map((r) => ({ id: r.id, username: r.username, displayName: r.display_name, role: r.role, createdAt: r.created_at, snap: r.metadata?.snap?.username ?? null }));
+	const rows = await sql`SELECT id, username, display_name, roles, created_at, metadata FROM users ORDER BY username`;
+	return rows.map((r) => ({ id: r.id, username: r.username, displayName: r.display_name, roles: r.roles ?? [], createdAt: r.created_at, snap: r.metadata?.snap?.username ?? null }));
 }
 
-export async function createUser({ username, displayName, password, role = 'user' }) {
+export async function createUser({ username, displayName, password, roles = [] }) {
 	const sql = getDb();
 	const hash = await hashPassword(password);
 	const rows = await sql`
-		INSERT INTO users (username, display_name, password_hash, role)
-		VALUES (${username}, ${displayName}, ${hash}, ${role})
+		INSERT INTO users (username, display_name, password_hash, roles)
+		VALUES (${username}, ${displayName}, ${hash}, ${roles})
 		RETURNING id`;
 	return rows[0].id;
 }
 
-/** Changes a user's display name, role or password; each only when given. `keepToken`: the session making the change, which a new password leaves signed in. */
-export async function updateUser(id, { displayName, role, password }, keepToken = null) {
+/** Changes a user's display name, roles or password; each only when given. `keepToken`: the session making the change, which a new password leaves signed in. */
+export async function updateUser(id, { displayName, roles, password }, keepToken = null) {
 	const sql = getDb();
 	if (displayName !== undefined) await sql`UPDATE users SET display_name = ${displayName} WHERE id = ${id}`;
-	if (role !== undefined) await sql`UPDATE users SET role = ${role} WHERE id = ${id}`;
+	if (roles !== undefined) await sql`UPDATE users SET roles = ${roles} WHERE id = ${id}`;
 	if (password !== undefined) {
 		await sql`UPDATE users SET password_hash = ${await hashPassword(password)} WHERE id = ${id}`;
 		// A new password ends that user's other sessions.
