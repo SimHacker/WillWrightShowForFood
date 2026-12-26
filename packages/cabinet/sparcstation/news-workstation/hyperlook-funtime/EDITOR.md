@@ -510,6 +510,45 @@ Funtime source in `funtime/editor/`:
 - Against the manual's screenshots (`manuals/HyperLookScreenShots.pdf`), and against HyperNeWS
   1.4's editor running on the emulated SPARCstation.
 
+## 7a. The make-over: pie menus, pulled out, previewed live [proposed] (Don, 26 December 2026)
+
+"Who needs keyboard shortcuts when you have pie menus everywhere." The rebuilt editor (section 7)
+gets pies as an option, on by default once they work, beside the double buffering:
+
+- **Every edit mode menu as a pie**: the stack menu's Look, Edit, Stack, Card, New and Object
+  and its submenus, built from the same item lists as the linear menus (`menu.ps`), so either can
+  be chosen in the editor's own sheet (`PieMenus?`). The Meta accelerators stay for people who use
+  them.
+- **Directions mean what they say.** Nudge up, down, left and right on the four sides, where the
+  right keypad's R8 to R14 did it; previous and next card left and right, home up and last down,
+  where R7, R9, R13 and R15 did; to front and to back up and down; align left, right, top and
+  bottom on their sides. Nothing to remember and no keypad needed.
+- **Pull-out slices.** How far the pointer goes out along a slice is a value. Font size, line
+  width, grid spacing, the nudge distance, the gap when spacing objects evenly; a color slice
+  takes hue by angle and lightness by distance, as `ColorPieMenu` did. Don's NeWS pies did all of
+  these: `PieSliderMenu` in
+  [fontmenu.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/fontmenu.ps) picks a value
+  from the distance in steps (`ArgDivisions`), `PulloutPieMenu` in
+  [countmenu.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/countmenu.ps) puts more
+  items further out along a slice, and
+  [colorpie.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/colorpie.ps) chooses a
+  color by direction and distance.
+- **The result live, on the stack, while tracking.** Pulling out the font size resizes the
+  selected text as the pointer moves, drawn through the double buffered path (`BeginBuffered`
+  and `EndBuffered`, section 7), so what is seen is the real object, not a sample in the menu.
+  Letting go keeps it as one change that Undo takes back; going back to the center, or Stop,
+  puts the objects back as they were. The preview goes through the same `Set...` messages and
+  `ResetValue` that the property sheets use (section 4, the two halves), so any property a sheet
+  can edit can be a pull-out, and a sheet's field can open its pull-out pie in place.
+- **Mouse ahead.** A quick flick in a direction chooses without waiting for the pie to draw, as
+  Don's pies and PSIBER's did, so a person who knows the way never sees the menu.
+- **The page's pies** ([INPUT.md](INPUT.md)) offer the same commands from beside the Sun's
+  screen, sent to where its pointer rests; the editor's own pies are drawn by NeWS, on the stack.
+
+Order: after the plain editor works and double buffering is in (section 7), the linear menus as
+pies first, then directional commands, then pull-outs with live preview, one property at a time,
+font size first.
+
 ## 8. The manual
 
 The manual's six scans are read to text in [manuals/hyperlook-manual-ocr/](manuals/hyperlook-manual-ocr/)

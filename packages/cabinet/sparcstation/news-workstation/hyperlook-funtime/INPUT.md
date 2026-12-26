@@ -40,7 +40,9 @@ Meta-S (solid group), Meta-I, Meta-O and Meta-N (zoom), Meta-M (center), Meta-T 
 
 **The right keypad**: R8, R10, R12 and R14 (the arrows) move the selection, and in edit mode
 nudge objects. R7 goes to the home card, R9 to the previous card, R15 to the next and R13 to the
-last (`StackFrame.class`).
+last (`StackFrame.class`). The editor's make-over puts these on pies, by direction, with pull-out slices
+that preview their result on the stack ([EDITOR.md](EDITOR.md), section 7a), so the keypad
+becomes one way among several.
 
 **Control in text fields**, Emacs-like (`Field.class`). ^A or ^S goes to the start, ^E or ^Z to
 the end, ^B and ^F left and right, and ^R and ^G back and on a word. ^D deletes right, ^H and DEL
