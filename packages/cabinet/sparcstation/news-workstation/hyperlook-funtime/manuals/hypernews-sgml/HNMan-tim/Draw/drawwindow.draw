@@ -1,0 +1,97 @@
+BeginDrawing
+MX 0 0 744 632 false BL false WH 1 DR [
+MX 0 0 744 632 true BL true 0.871 0.871 0.871 0.871 1 RE
+MX 17 40 700 564 true BL true WH 1 RE
+MX 16 40 48 564 true BL true WH 1 RE
+MX 16 460 48 144 false BL false WH 1 DR [
+MX 0 120 24 24 true BL true WH 1 RE
+MX 24 120 24 24 true BL true WH 1 RE
+MX 0 96 24 24 true BL true WH 1 RE
+MX 24 96 24 24 true BL true WH 1 RE
+MX 0 72 24 24 true BL true WH 1 RE
+MX 24 72 24 24 true BL true WH 1 RE
+MX 0 48 24 24 true BL true WH 1 RE
+MX 24 48 24 24 true BL true WH 1 RE
+MX 4 140 16 -16 true BL true WH 1 0 LI
+MX 4 140 0 -8 true BL true WH 1 0 LI
+MX 4 140 8 0 true BL true WH 1 0 LI
+MX 12 140 -8 -8 true BL true WH 1 0 LI
+MX 29 120 11.551 23.999 true BL false WH 1 /Times-Roman /Left [(A)] TE
+MX 4 100 16 16 true BL true WH 1 0 LI
+MX 28 116 16 -16 true BL false WH 1 0 AR
+MX 4 76 16 16 true BL true WH 1 RE
+MX 28 76 16 16 true BL true WH 1 4 RR
+MX 4 52 16 16 true BL true WH 1 OV
+MX 28 52 16 16 true BL true WH 1 90 40 PI
+MX 0 24 24 24 true BL true WH 1 RE
+MX 24 24 24 24 true BL true WH 1 RE
+MX 4 28 16 16 true BL true WH 1 [[0 16] [0 0] [8 0] [8 8] [16 16]] PO
+MX 28 28 16 16 true BL false WH 1 [[0 0] [0 8] [4 12] [8 8] [12 4] [16 8] [16 16]] SP
+MX 0 0 24 24 true BL true 0.419 0.419 0.419 0.419 1 RE
+MX 24 0 24 24 true BL true WH 1 RE
+] ME
+MX 16 320 48 60 false BL false WH 1 DR [
+MX 0 60 48 0 true BL true WH 1 0 LI
+MX 8 36 32 0 true BL true WH 1 1 LI
+MX 8 24 32 0 true BL true WH 1 2 LI
+MX 8 12 32 0 true BL true WH 1 3 LI
+MX 0 0 48 0 true BL true WH 1 0 LI
+MX 4 44 40 8 true BL true BL 1 RE
+MX 8 48 32 0 true WH true WH 1 0 LI
+] ME
+MX 16 396 48 48 false BL false WH 1 DR [
+MX 0 24 24 24 true BL true BL 1 RE
+MX 24 24 24 24 true BL true WH 1 RE
+MX 0 0 24 24 true BL true BL 1 RE
+MX 24 0 24 24 true BL true BL 1 RE
+MX 4 28 16 16 true BL true WH 1 OV
+MX 4 4 16 16 true WH true BL 1 OV
+MX 24 48 0 -48 true WH true WH 1 0 LI
+MX 48 24 -48 0 true WH true WH 1 0 LI
+] ME
+MX 16 236 48 60 false BL false WH 1 DR [
+MX 0 60 48 0 true BL true WH 1 0 LI
+MX 8 36 32 0 true BL true WH 2 0 LI
+MX 8 24 32 0 true BL true WH 4 0 LI
+MX 8 12 32 0 true BL true WH 8 0 LI
+MX 0 0 48 0 true BL true WH 1 0 LI
+MX 4 44 40 8 true BL true BL 1 RE
+MX 8 48 32 0 true WH true WH 1 0 LI
+] ME
+MX 24 172 30.223 43.999 true BL false WH 8 /Times-Roman /Left [(grid:) (8)] TE
+MX 16 220 48 0 true BL true WH 1 0 LI
+MX 16 172 48 0 true BL true WH 1 0 LI
+MX 16 128 48 0 true BL true WH 1 0 LI
+MX 24 128 27.551 43.999 true BL false WH 8 /Times-Roman /Left [(ang:) (10)] TE
+MX 16 84 48 0 true BL true WH 1 0 LI
+MX 24 84 36.431 43.999 true BL false WH 8 /Times-Roman /Left [(scale:) (1)] TE
+MX 258 278 203 173 true BL true WH 1 160 100 PI
+MX 331 200 202 152 true BL true WH 1 RE
+MX 328 347 7 8 true BL true BL 1 RE
+MX 529 347 7 8 true BL true BL 1 RE
+MX 529 196 7 8 true BL true BL 1 RE
+MX 328 196 7 8 true BL true BL 1 RE
+MX 24 608 145.791 24 true BL false WH 1 /Helvetica-BoldOblique /Left [(NeWS drawing tool)] TE
+MX 0 616 16 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+0 1 -1 0 16 0 16 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+0 -1 1 0 728 632 16 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+-1 0 0 -1 744 16 16 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+MX 16 16 704 16 false BL false WH 1 DR [
+MX 0 8 696 0 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+MX 0 0 8 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 8] [8 16] [8 0]] PO
+-1 0 0 -1 704 16 8 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 8] [8 16] [8 0]] PO
+MX 168 0 16 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 OV
+] ME
+0 1 -1 0 728 40 560 0 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+0 1 -1 0 736 40 8 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 8] [8 16] [8 0]] PO
+0 -1 1 0 720 604 8 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 [[0 8] [8 16] [8 0]] PO
+0 1 -1 0 736 208 16 16 true BL true 0.6774 0.6774 0.6774 0.6774 1 OV
+MX 680 608 16 16 false BL false WH 1 DR [
+MX 0 4 12 12 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+MX 4 0 12 12 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+MX 4 4 8 8 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+MX 0 8 8 8 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+MX 8 0 8 8 true BL true 0.6774 0.6774 0.6774 0.6774 1 0 LI
+] ME
+] ME
+EndDrawing

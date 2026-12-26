@@ -1,0 +1,410 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd"
+[ 
+  <!ENTITY LaTeX "LaTeX" --  -->
+  <!ENTITY TeX "TeX" --  -->
+  <!ENTITY lt "<" -- To avoid stago -->
+  <!ENTITY amp "&" -- To avoid entities -->
+  <!ENTITY version "1.3" -- To be updated frequently -->
+]>
+
+<SUBSEC ID="sec:pref-intro" STATUS="HIDDEN"><TI>Introduction</TI>
+<P>In this preface to the HyperNeWS User's Guide we shall explain the
+reasons for our development of HyperNeWS, provide a brief overview of
+the system and the rationale for the design choices made, and disclose
+something of our future plans.  The preface provides a technical overview
+of the system and does <EM>not</EM>  provide a beginners guide.  Skip to the next
+chapter if you  want to use HyperNeWS, which is of course the main point
+and our goal in distributing it. </P>
+<P>We started development of HyperNeWS in October 1987.  The Turing
+Institute had a requirement for a user interface development tool, as a
+vehicle for the implementation of knowledge-based systems.  We had
+previously  developed a system called <EM>PanelTools</EM> which was
+SunView-based and had a Prolog programming interface.  We found this
+system rather limited for a variety of reasons, and were looking to develop
+something more powerful.</P>
+<P>Two developments at around this time fired us with the enthusiasm to
+develop HyperNeWS.  The first was Sun's NeWS windowing system,
+which offered a giant leap forward over SunView or the then-emerging
+X-windows, and the second was Apple's HyperCard, which provided an
+interface tool which could be used without programming.</P>
+<P>There seemed an opportunity to combine the NeWS system, and the idea
+of open access computing to provide a genuinely useful tool, with greater
+flexibility than HyperCard.  We believe that HyperNeWS is such a tool. 
+The programming and detailed design of HyperNeWS was done by
+Arthur van Hoff of the Turing Institute, and the initial version (1.0) was
+completed in April 1988.  With the introduction of X/NeWS,  the removal of
+many bugs from NeWS and the experience gained with version 1.0, a
+rewrite and simplification was done in June 1989.  The current version
+(1.3) is virtually the same as that version, with minor revisions to conform
+to the merged X/NeWS server.</P></SUBSEC>
+<SUBSEC ID="sec:hn-goals" STATUS="SHOWN"><TI>The goals of HyperNeWS</TI>
+<P>Our goals in developing HyperNeWS were:
+<ENUM><ITEM ID="a">To develop a stand-alone interface system.</ITEM>
+<ITEM ID="a">To provide a system  which can be programmed by direct manipulation.</ITEM>
+<ITEM ID="b">To provide high-level interfaces to a variety of languages.</ITEM>
+<ITEM ID="c">To provide for transfer of interfaces, and interface components,
+between
+different applications and users in a transparent fashion.</ITEM>
+<ITEM ID="d">To provide extensibility, without sacrificing portability and reusability.</ITEM>
+<ITEM ID="d">To provide full on-line documentation of HyperNeWS in HyperNeWS.</ITEM></ENUM></P>
+<P>Let us try to explain the rationale behind these goals.
+<DESC><DLABEL>Stand-alone system</DLABEL>
+<ITEM >Interface toolkits, such as SunView, TNT or Xtk, provide a set of language
+calls.  They do not provide a stand-alone environment in which significant
+work can be done without programming. HyperCard does provide such
+an environment, although it is difficult to interface to external languages,
+such as C, because of limitations in the Macintosh operating system.  A
+stand-alone environment is essential if the system is to have a gradual
+``learning curve'' for new users.  Furthermore, many straightforward
+applications, such as simple help systems should not require
+programming in the traditional sense.   Another advantage of a
+stand-alone system which has its own programming language and
+communication mechanism is that it allows different processes, perhaps
+written in different languages to communicate, with no overhead on the
+application side.</ITEM>
+<DLABEL>Direct manipulation programming.</DLABEL>
+<ITEM >A large amount of the work in designing user interfaces can be done by
+direct manipulation --- dragging, drawing and sizing objects with the
+mouse and keyboard.  This is very much preferable to written
+specification, as has to be done inside SunView, TNT or Xtk.  To be
+effective at such manipulation the whole design of the interface tool must
+be directed towards this end.  We had had previous experience at grafting
+a direct-manipulation interface onto SunView with limited success. </ITEM>
+<DLABEL>High-level interfaces</DLABEL>
+<ITEM >Under a Unix system it is inevitable that users will require interfaces
+to
+high-level languages, such as Lisp, Prolog, or C and its variants.  Our
+goal was to provide an abstract interface to these languages, which did
+not need to specify details about object placement, low-level event
+handling, but instead focused on the functional characteristics of
+interfaces.  For example help information about an application should be
+programmable in the interface, and different types of objects should be
+capable of fulfilling the same interface functions at different times, without
+having to rewrite the client software.</ITEM>
+<DLABEL>Component reusability</DLABEL>
+<ITEM >HyperNeWS is object-oriented, but is a hybrid system in the sense that
+the basic object types are created with a classing mechanism similar to
+that of Smalltalk or C++, but user-defined types are created from object
+templates or prototypes.  The use of prototypes has major advantages. 
+Firstly, it is usually the case that a large variety of small variants to
+standard objects are required.  The standard classing mechanism will
+then produce a large class hierarchy.  If I want to send someone an object
+I have created I have to send the whole class hierarchy.  This is usually
+not possible.  Prototypes can be seen as a standard object, with a very
+small amount of additional or changed behaviour -- the grain-size is more
+appropriate.  Secondly, prototypes as deformations of a fixed class
+hierarchy support the notion of object persistence.  A persistent object is
+one which exists beyond its incarnation in a single process.  The most
+common example in everyday life is the data maintained in databases. 
+Persistent objects in HyperNeWS are stored in Ascii files.  It would be
+extremely cumbersome if every object had to be stored together with its
+complete class hierarchy.  Persistence is the mechanism which allows
+users to share HyperNeWS objects.</ITEM>
+<DLABEL>Extensibility</DLABEL>
+<ITEM >We have talked about the extensibility of HyperNeWS provided by
+prototypes and persistence.  Another aspect of extensibility is the capacity
+to integrate with existing applications.  This is done in HyperNeWS via a
+special object type --- the canvas.  Alien applications, obeying their own
+rules of input, with interfaces to any external process can co-exist with
+HyperNeWS interfaces.  A simple discipline allows programmers to
+interface to HyperNeWS services.  Examples of canvas objects, in the
+HyperNeWS terminals and the HyperDraw stack are provided with the
+system.</ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:hn-imp" STATUS="SHOWN"><TI>Implementation in PostScript</TI>
+<SSUBSEC ID="sec:imp-int" STATUS="HIDDEN"><TI>Introduction</TI>
+<P>The implementation of HyperNeWS has been performed almost entirely
+by Arthur van Hoff at the Turing Institute.  Work started in October 1987,
+and the first implementation was completed in April 1988.  We gained
+extensive experience of the system during the next year, and in the light of
+this experience a substantial rewrite of the system was performed in
+July--August 1989.   In this section we shall discuss the broad principles
+of the implementation, and the major design decisions that were taken. 
+We shall then relate these to the major design goals discussed above.</P></SSUBSEC>
+<SSUBSEC ID="sec:imp-ps" STATUS="HIDDEN"><TI>To PostScript or not?</TI>
+<P>The first decision that we took was to implement HyperNeWS entirely in
+PostScript inside the NeWS server.  In some ways this was an absurd
+decision.  Sun, whose engineers designed NeWS try to persuade you to
+do as little as possible in PostScript.  There are several official reasons
+why one should believe this:
+<ENUM><ITEM >PostScript is an interpreted language, and is rather slow. C is
+much faster
+for most operations.</ITEM>
+<ITEM >PostScript is not very memory efficient.  Large applications can use
+a lot
+of space.</ITEM>
+<ITEM >For complicated applications, where an external client will do most of
+the
+calculation, if a lot of work is done in PostScript it will be necessary to
+maintain two copies of critical data structures.  This will complicate the
+programming.</ITEM></ENUM>
+There is also an unofficial  reason.  The NeWS implementation is full of
+bugs.  The C compiler is much more reliable --- use it!</P>
+<P>If we break these reasons down they say that PostScript is too slow and
+requires too much memory to do the job effectively.  This is an empirical
+question, and we have found that it is neither too slow, nor too wasteful of
+memory.  This is of course something that can only be found out by trial
+and error.</P>
+<P>There are some very compelling reasons for sticking to PostScript.  The
+main one is that  once you start using C, it will become necessary for
+users to learn about your data structures and to modify your code.  This
+would greatly reduce the appeal of the system.  Furthermore, to create the
+same functionality, a little analysis shows that it would be necessary to
+recode a substantial part of the PostScript interpreter --- not a pleasant
+undertaking.  </P>
+<P>The fact remains that using PostScript has limited our ambitions to some
+extent, particularly in the realm of text-handling. </P></SSUBSEC>
+<SSUBSEC ID="sec:ds-ps" STATUS="SHOWN"><TI>Data structures in PostScript</TI>
+<P>PostScript has a reputation as a low-level language, akin to infix
+assembly code.  Nothing could be further from the truth.  PostScript is a
+modern language, which shares much more with Lisp than it does with
+assembler.  We suspect that its reputation is based on the syntax of the
+language, rather than its semantics.</P>
+<P>The most important feature of the language from our viewpoint is that it
+can read its own code.  This is critical for our ability to save objects
+(persistence again), and to write simple PostScript interpreters for subsets
+of the language.  It is, for example, possible to write very good error
+handlers, which are essential in an interactive programming environment.</P>
+<P>The two main data structures are the list, and the dictionary.  Dictionaries
+are a form of hash table, and can be used to implement a classing and
+message-passing mechanism very compactly.  Inside HyperNeWS the
+main body of the message-passing code requires only 300 lines of code. 
+The whole of the core system contains 7 thousand lines of code.</P></SSUBSEC>
+<SSUBSEC ID="sec:script" STATUS="SHOWN"><TI>The scripting language</TI>
+<P>HyperNeWS is a stand-alone system.  It requires a ``scripting language''
+in which to specify object behaviours, and prototypes.  We debated about
+how best to implement a scripting language.  There is a considerable
+attraction in a simple language, such as HyperTalk, which can be learned
+by users with little effort.  The disadvantages of this approach when
+working within NeWS seem to outweigh the advantages. The semantics,
+as opposed to the syntax, of PostScript are well suited to HyperNeWS,
+particularly with relation to graphics for which PostScript is designed.  Any
+scripting language would be syntactic sugar for PostScript, and the
+overheads of translation between the two languages do not seem to be
+justifiable.  Furthermore, at some stage more advanced users will need to
+learn PostScript to interface other programs to HyperNeWS; it seems
+better to let one language suffice for all purposes.</P>
+<P>The main issues that arise in using PostScript as a scripting language
+are:
+<ITEMIZE><ITEM >How to deal with errors.  Users create and  execute scripts.
+ It is necessary
+that errors be caught, and explained to users.</ITEM>
+<ITEM >How can scripts be stored?  The original version of HyperNeWS stored
+scripts as PostScript code, translated into text for editing by users.  From
+Version 1.3 scripts are stored as text.  This allows for comments to be
+included, and for long scripts to be stored in external files if desired. </ITEM></ITEMIZE></P>
+<P></P></SSUBSEC></SUBSEC>
+<SUBSEC ID="sec:hn-struct" STATUS="SHOWN"><TI>The structure of HyperNeWS</TI>
+<SSUBSEC ID="sec:hn-struct-intro" STATUS="HIDDEN"><TI>Introduction</TI>
+<P>HyperNeWS is an object-oriented system.  Instantiated objects form a
+hierarchy at run-time, as shown in <REF ID="fig:obj-hierarchy" TYPE="FIGURE">.
+<FIGURE ID="fig:obj-hierarchy">
+<DRAWING FILE="ObjectHierarchy.draw" HEIGHT="300pt" WIDTH="244pt" SCALE="0.6">
+<CAPTION>The run-time object hierarchy in HyperNeWS. </CAPTION></FIGURE>
+Objects communicate by sending messages.  We shall describe the
+storage of objects, the handling of events within HyperNeWS and the
+message-passing mechanism.</P></SSUBSEC>
+<SSUBSEC ID="sec:obj-man" STATUS="SHOWN"><TI>The class hierarchy</TI>
+<P>HyperNeWS objects are represented as PostScript dictionaries.  The
+class hierarchy is also stored as a set of dictionaries, as shown in 
+<REF ID="fig:class-hierarchy" TYPE="FIGURE">.
+<FIGURE ID="fig:class-hierarchy">
+<DRAWING FILE="ClassHierarchy.draw" HEIGHT="342pt" WIDTH="395pt" SCALE="0.6">
+<CAPTION>The HyperNeWS class hierarchy</CAPTION></FIGURE>
+Each class contains a set of instance variables, and a set of methods.  In
+general it is expected that instance variables will be parameters, in the
+form of numbers, arrays, strings etc, while methods will be procedures
+(executable arrays).  This distinction is not however enforced.  An object
+in a given class inherits the instance variables of that method, and of all
+the superclasses of the given class.  A subclass method or instance
+variable over-rides the same method or variable defined in a superclass. 
+The difference between instance variables, and class methods is that
+each object has its own copy of instance variables, while methods are
+shared between all objects.  This means that the user should not
+overwrite methods for a particular object, as this will change the
+behaviour of the entire HyperNeWS system.  If a method is required to be
+overwritten for a particular object, it can be included as an instance
+variable.</P>
+<P>The inheritance mechanism of HyperNeWS is tree-structured -- multiple
+inheritance is not supported.  It is unnecessary, because of the user's
+ability to create prototype objects, which we now describe.</P></SSUBSEC>
+<SSUBSEC ID="sec:obj-hire" STATUS="SHOWN"><TI>The object hierarchy</TI>
+<P>The class hierarchy in HyperNeWS is static.  The object hierarchy is
+orthogonal, and determines the default manner in which messages are
+passed between objects.  The possible parent-child relationships that can
+exist are shown in <REF ID="fig:obj-hierarchy" TYPE="FIGURE">.  Notice that
+a
+concrete object hierarchy is strict; each object can only have one parent at
+run-time.  The object hierarchy has two effects:
+<ENUM><ITEM >It determines the passing of messages between objects (see
+<REF ID="sec:mess" TYPE="SECTION">).</ITEM>
+<ITEM >It determines the order of display of objects.  Objects are displayed
+in the
+following order -- objects displayed later overlay those displayed earlier --
+objects with the stack as parent, objects with a background as parent, and
+finally objects with a card as parent.  The display order of objects at any
+level can be varied, as each object stores its children on a list.</ITEM></ENUM></P>
+<P>A major difference between HyperNeWS, and the various toolkits
+provided by Sun for X/NeWS is that objects do not in general have their
+own canvases.  Each stack has a canvas, and the objects below the stack
+in the object hierarchy share this canvas.  This approach has advantages,
+and disadvantages.  It is worth discussing these, as Sun took the opposite
+route in their designs.</P>
+<P>The advantages in objects <EM>not</EM>  having their own canvases are:
+<ENUM><ITEM >Objects can be transparent without the problems  caused by the
+lack of
+update events for transparent canvases.</ITEM>
+<ITEM >Non-transparent objects have a size and path which is not strictly
+determined by the dimensions of a canvas.  This eliminates problems of
+stroking lines around objects.</ITEM>
+<ITEM >As each object doesn't need to have a canvas, there is no need for an
+event handler for each object.  This makes objects simpler, and easier to
+modify and program.</ITEM>
+<ITEM >It is hard to make canvas-based objects persistent.  For example the
+shape of a canvas is difficult to translate into Ascii, and the event handlers
+associated with canvases would have to be saved somehow, since they
+must be started when the object is loaded.</ITEM></ENUM>
+The disadvantages are:
+<ENUM><ITEM >Individual objects cannot receive events directly.  The events
+have to be
+passed to the target object by an ancestor (the stack) which owns the
+canvas and receives the events.</ITEM>
+<ITEM >Existing programs may need canvases, and therefore cannot run inside
+a
+canvasless object.  This problem has been solved by providing the
+system with a canvas object for this purpose.</ITEM>
+<ITEM >Objects with canvases can receive more events than those provided by
+HyperNeWS.  For example individual objects (except for canvas objects)
+cannot receive Enter and Exit events.</ITEM></ENUM>
+Overall we feel very strongly that the approach we have taken is correct,
+although it is possible that changes to the architecture of NeWS could tip
+the balance back the other way.</P></SSUBSEC>
+<SSUBSEC ID="sec:mess" STATUS="SHOWN"><TI>Message handling</TI>
+<P>Message handling in HyperNeWS has been designed  to fulfill the
+requirements of a user interface design tool, and has been designed for
+freedom from error.  We considered it essential that, since the user will
+create messages, it should not be possible for the system to get into a
+irrecoverable situation from the passing of messages.  The message
+system has not been designed to guarantee the delivery or execution of
+messages.</P>
+<P>The syntax of message passing is as follows:
+<VERBATIM>[args] /Message Object Send</VERBATIM>
+Notice that the arguments to the message are enclosed in an array.  If the
+object the message is sent to cannot handle the message (it is not defined
+in its dictionary), the message is passed on to the parent of that object.  If
+the stack (the end of the line) cannot handle the message it is passed to
+the stack's client, if any (see  <REF ID="sec:clients" TYPE="SECTION">).</P>
+<P>When a message is sent to another object, and the message passing
+mechanism is implemented in PostScript, it is not simple to do this in a
+error-free manner.  A PostScript process has a graphics state, an
+execution stack, a dictionary stack, and an operand stack.  When a
+message is sent in HyperNeWS, all execution occurs within the same
+process.  The operand  and dictionary stacks are saved,  to ensure that  if
+an error occurs execution can continue.  The execution stack is not saved
+-- since this will not get clobbered by an error.  The graphics state is not
+saved or altered in any way. </P>
+<P>This approach has the  consequence that it is not possible for the sender
+of a message to know whether it has been delivered correctly,  or to know
+what the results of the computation engendered by the message were.  It
+is possible to get information from the graphics state.  This is used in the
+system to concatenate paths.  The drawback of not saving the graphics
+state is that objects cannot rely on any particular state when executing.</P></SSUBSEC>
+<SSUBSEC ID="sec:sync" STATUS="SHOWN"><TI>Input handling and synchronisation</TI>
+<P>NeWS is a multi-processing system.  This is a potential cause of
+confusion to users, who will generally not want to be involved with the
+complexities that ensue.  To overcome this potential problem,
+HyperNeWS has been designed to look as if there is only one thread of
+control.  To understand how this works we shall have to explain a little of
+the input management in HyperNeWS.  Each canvas (i.e. stack) has an
+event manager process, which sits in a tight loop waiting for input events,
+usually mouse, keyboard or damage events.  When an event is received
+this process handles the event, which in HyperNeWS will usually involve
+one or more messages being sent.  The process does not execute any
+<VERB>pause</VERB> statements, so it cannot lose control.  This means that at any one
+time there is at most one ``HyperNeWS process'' running, and it is this
+which allows the user to assume operation under a single process. </P></SSUBSEC>
+<SSUBSEC ID="sec:clients" STATUS="SHOWN"><TI>Interfacing clients to HyperNeWS</TI>
+<P>Simple applications can be run entirely within HyperNeWS, but more
+complicated ones should be programmed in a more appropriate
+language than PostScript.  This can be done via the C interface to
+HyperNeWS.  The interface provides a data structure in C for HyperNeWS
+messages and objects, and for both synchronous and asynchronous
+communication between stacks and their clients.</P>
+<P>The C interface is also used to build higher-level interfaces to the AI
+languages, Prolog and Lisp.  In some ways interpreted languages like
+these are easier to use for developing interfaces, as ideas can be tested
+out interactively.  At the Turing Institute we have built very large interfaces
+to Prolog-based AI programs.  Applications, such as the HyperNeWS
+manuals also use a C server, in the interests of minimising data storage
+on the PostScript side.</P></SSUBSEC>
+<SSUBSEC ID="sec:io" STATUS="SHOWN"><TI>Import and export</TI>
+<P>An advantage of using PostScript, as NeWS does, is that it offers the
+opportunity to import and export complex graphics.  HyperNeWS supports
+the import and export of PostScript in the following ways:
+<ITEMIZE><ITEM >PostScript graphics, in the form of EPSF (Encapsulated PostScript)
+files,
+can be imported into HyperNeWS to form the drawn component of objects
+such as buttons.  This lets the user draw complex and precise objects
+using a specialised drawing tool, and then use them inside HyperNeWS. 
+Import  and export of EPSF is important if HyperNeWS is to be used as
+part of a wider environment, as many packages can now export in this
+format.  We have found, that although PostScript is a de-facto standard it
+can still be difficult to port PostScript files to NeWS.   For example, we
+discovered that Aldus Corporation's version of EPSF uses the <VERB>setcolor</VERB>
+primitive that exists  on the system running the PostScript in preference to 
+their own definition -- presumably because they assumed that no one else
+uses it.  In cases like this the ability to define new procedures provided by
+PostScript is working against its portability.</ITEM>
+<ITEM >All the visible HyperNeWS objects have a <VERB>Draw</VERB> method, which
+is used to
+draw objects on the screen.  HyperNeWS contains a specialised
+PostScript interpreter, written in PostScript, which can take arbitrary code
+and extract an EPSF description of the drawing operations executed
+when the code is run.  The specialised interpreter acts as a form of partial
+evaluator of the code modulo the drawing instructions.  This is an
+extremely useful facility as it means that a device and resolution
+independent snapshot can be taken of any object or group of objects.  It is
+of course necessary to use only the pure PostScript subset of the NeWS
+rendering operations to get a portable drawing of the object.   This facility
+is of enormous benefit, as it provides a completely general facility for the
+extraction of high-quality graphics from the screen.  The current
+implementation is slow since it is an interpreter running in an interpreter. 
+It is of sufficient benefit for us to suggest that it should be included as a
+core component of NeWS.</ITEM></ITEMIZE></P></SSUBSEC></SUBSEC>
+<SUBSEC ID="sec:future" STATUS="SHOWN"><TI>The future of HyperNeWS</TI>
+<P>HyperNeWS has been released onto the major networks and is available
+from a variety of FTP sites.  The copyright of the software belongs to the
+Turing Institute, and it may be used freely for academic, research and
+personal endeavors.  If anyone wishes to use the software for commercial
+gain, licences are available from the Turing Institute.  For those people
+wishing an update service, maintenance, and hard-copy manuals, the
+Institute sells individual licences on a per-site basis.</P>
+<P>HyperNeWS is supported by the Turing Institute, and a variety of
+improvements to the basic system are planned.  Perhaps the most
+significant of these will be the addition of a scripting language, with a
+conventional syntax, which will form a syntactic sugar for PostScript. 
+There are two advantages to such a language.
+<ENUM><ITEM >Many casual users of HyperNeWS, who wish to write simple interfaces
+to
+connect to client programs will not wish to learn the syntax and structure
+of PostScript, which can present a steep learning curve.</ITEM>
+<ITEM >Because HyperNeWS is free-form, and imposes few restrictions on users,
+it is useful to have a filter which will impose a consistent  programming
+methodology, and which will catch many errors in people's code. 
+Debugging will also be much easier, as PostScript debugging can be
+tortuous.</ITEM></ENUM>
+The structure of the scripting language interface is such that it will be
+possible for third parties to offer their own scripting-language interface.</P>
+<P>It is also planned to improve the hypertext capabilities of the system by
+providing text items with multiple fonts, programmable display actions and
+the ability to link between documents.  These facilities require an external
+server, as it is not possible to provide much more than the existing text
+manipulation facilities from PostScript.</P>
+<P>All future extensions to the system are planned to be upwardly compatible
+so that users' investment in the devlopment of HyperNeWS interfaces will
+not be lost.  We hope that with this demonstration of the possibilities of
+NeWS more people will be encouraged to experiment with what we
+believe to be  the best windowing software available under X/NeWS.  
+With direct manipulation, there should be no need for users to be
+restricted for any longer to windowing ``toolkits''.  Our thanks go to those
+at Sun who had the vision and perseverance to bring NeWS to us. </P></SUBSEC>
+  

@@ -1,0 +1,11 @@
+BeginDrawing
+MX 0 0 496 328 false BL false WH 1 DR [
+MX 0 0 496 328 true BL true WH 1 RE
+MX 16 56 256 256 true BL true WH 1 (img/arthur.img) IM
+MX 16 16 211.966 23.999 true BL false WH 1 /Times-Roman /Left [(Arthur van Hoff, Turing Institute)] TE
+MX 304 264 173.986 47.999 true BL false WH 1 /Times-BoldItalic /Left [(GoodNeWS)] TE
+0.939 0.342 -0.342 0.939 333.624 128.546 138.743 80.445 true BL false WH 1 /Courier-Bold /Left [(Version 1.2) (April 1989) (Turing Institute)] TE
+MX 368 48 88 88 true BL true WH 1 45 320 PI
+MX 368 48 88 88 true BL true WH 1 320 40 PI
+] ME
+EndDrawing

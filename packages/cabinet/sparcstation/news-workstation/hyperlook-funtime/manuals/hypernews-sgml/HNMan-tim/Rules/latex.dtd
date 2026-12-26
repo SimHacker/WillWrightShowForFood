@@ -1,0 +1,280 @@
+<!--	Article.rules
+	-//SGML Article//EN
+
+	-->
+
+<!-- Copyright The Turing Institute 1989 -->
+<!-- sccsid = "@(#)latex.dtd 1.2 12/15/89 Tim Niblett (The Turing Institute)" -->
+
+<!-- entity definitions						-->
+<!ENTITY %	p.em	"it|bf|rm|em|sl|sf|sc|tt"		-- hi -->
+<!ENTITY %	p.l	"itemize|enum|desc|funcs|vars"		-- -->
+<!ENTITY %	p.vb	"verb|verbatim"				-- -->
+<!ENTITY %	p.r	"cite|hncite|ref|idx|glo|pageref"	-- -->
+<!ENTITY %	p.q	"quote|quotn"				-- -->
+<!ENTITY %	p.eq	"ineq|dispeq"				-- -->
+<!ENTITY %	p.tbl	"figure|table|ttable|fn"		-- -->
+
+<!ENTITY %	p.txt	"%p.em;|%p.eq;|%p.q;|%p.vb;|#PCDATA"	-- -->
+<!ENTITY %	p.any	"%p.txt;|%p.l;|%p.r;|%p.tbl;"		-- -->
+
+<!-- bibliographic info						-->
+<!-- all from the LaTeX manual, with att names reduced for RCS	-->
+<!ENTITY %	b.bib	"artic|book|booklet|conf|
+			 inbook|incoll|inproc|
+			 manual|msc|misc|phd|
+			 proc|techrep|unpub"	-- -->
+			 
+<!-- toplevel definition					-->
+<!ELEMENT	article	(head,body,tail?)			-- article -->
+<!ELEMENT	head	(title,author+,date,abstract?)		-- -->
+<!ELEMENT	body	(section+)				-- -->
+<!ELEMENT	tail	(bib?,section*)				-- -->
+<!ELEMENT	title	(%p.txt;)+				-- title -->
+<!ELEMENT	author	(%p.txt;)+				-- author -->
+<!ELEMENT	date	(#PCDATA)				-- date -->
+<!ELEMENT	abstract	(p)*				-- abstract -->
+<!ELEMENT	bib	(bibitem+)				-- biblio -->
+
+<!-- section definitions					-->
+<!ELEMENT	section	- O	(ti,((p*)|(subsec*)))			-- header level 0 -->
+<!ELEMENT	subsec	- O	(ti,((p*)|(ssubsec*)))			-- header level 1 -->
+<!ELEMENT	ssubsec	- O	(ti,((p*)|(para*)))			-- header level 2 -->
+<!ELEMENT	para	- O	(ti,(p)*)				-- para -->
+<!ATTLIST	(section|subsec|ssubsec|para) 
+			id CDATA #REQUIRED	
+			Status	(Shown | Hidden) 'Shown'	-- -->
+
+<!ELEMENT	ti	(%p.txt;)+				-- -->
+
+<!-- paragraph definition					-->
+<!ELEMENT	p	- O	(%p.any;)+				-- paragraph -->
+
+<!-- emphasis definition					-->
+<!ELEMENT	(it|bf|rm|em|sl|sf|sc|tt) (%p.any)* 		-- emphasis -->
+
+<!-- verbatim environments					-->
+<!ELEMENT	verb		(#PCDATA)			-- -->
+<!ELEMENT	verbatim		(#PCDATA)		-- -->
+
+<!-- quotation environments					-->
+<!ELEMENT	(quote|quotn)		(%p.txt;)*		-- -->
+
+<!-- inline and display equations				-->
+<!ELEMENT	ineq	(#PCDATA)				-- -->
+<!ELEMENT	dispeq	(#PCDATA)				-- -->
+<!ATTLIST	dispeq id CDATA #REQUIRED			-- -->
+
+<!-- list definition						-->
+<!ELEMENT	itemize	(item)+				-- itemized list -->
+<!ELEMENT	enum	(item)+				-- enumerated list -->
+<!ELEMENT	desc	(dlabel,item)+			-- description list -->
+<!ELEMENT	item	- O	(%p.any;)*			-- list item -->
+<!ELEMENT	dlabel	(%p.any;)				-- description header -->
+<!ATTLIST	item	id	CDATA #IMPLIED			-- -->
+
+<!-- function list declaration					-->
+<!ELEMENT	funcs	((psfun+)|(cfun+)|(plfun+))		-- -->
+<!ELEMENT	psfun	(intro?,args,args,dcr,errs?,see?)	-- -->
+<!ELEMENT	plfun	(intro?,args,dcr,errs?,see?)	-- -->
+<!ELEMENT	cfun	(intro?,return,args,dcr,errs?,see?)	-- -->
+
+<!ELEMENT	(return|args|intro)	(#PCDATA)		-- -->
+<!ELEMENT	(dcr|errs)	
+			(p*)					-- -->
+<!ELEMENT	see	(ref)*					-- -->
+<!ATTLIST	psfun	
+			id CDATA	#REQUIRED
+			class CDATA	#IMPLIED		-- -->
+<!ATTLIST	cfun	
+			id CDATA	#REQUIRED		-- -->
+<!ATTLIST	plfun	id CDATA	#REQUIRED
+			functor CDATA	#REQUIRED
+			arity CDATA	#REQUIRED		-- -->
+	
+<!-- Variable list declaration					-->
+<!ELEMENT	vars	(hnvar+|cvar+)				-- -->
+<!ELEMENT	hnvar	(default,dcr)				-- -->
+<!ELEMENT	cvar	(p*)					-- -->
+<!ELEMENT	default	(#PCDATA)				-- -->
+<!ATTLIST	cvar	id CDATA       #REQUIRED               -- -->
+<!ATTLIST	hnvar	id CDATA       #REQUIRED               
+		type (boolean|string|array|integer|null|
+                             float|dict|name) #REQUIRED        
+		class	CDATA	#IMPLIED			-- -->
+
+<!-- figure and table definition				-->
+<!ELEMENT	figure	(drawing?,caption?,#PCDATA)		-- figure -->
+<!ELEMENT	table	(caption?,#PCDATA)			-- figure -->
+<!ELEMENT	caption	(%p.txt;)+		-- -->
+<!ATTLIST	(figure|table) id CDATA #REQUIRED		-- -->
+
+<!ELEMENT	drawing	EMPTY					-- -->
+<!ATTLIST	drawing
+			file   CDATA #REQUIRED
+			height CDATA #REQUIRED
+			width  CDATA #REQUIRED
+			scale  CDATA #REQUIRED
+					-- -->
+
+<!-- Text tables: simple tables for text output			-->
+<!ELEMENT	ttable	(caption?, tabcont)			-- ttable -->
+<!ELEMENT	tabcont	(headrow, (row)+)			-- ttable content -->
+<!ELEMENT	headrow	(rowel)+				-- ttable header row -->
+<!ELEMENT	row	(rowel+|hline)				-- ttable row -->
+<!ELEMENT	rowel	(#PCDATA)				-- ttable rowel-->
+<!ELEMENT	hline	EMPTY					-- -->
+<!ATTLIST	rowel	ncols	CDATA	#IMPLIED
+			format	CDATA	#IMPLIED		-- -->
+<!ATTLIST	ttable	ncols	CDATA	#REQUIRED
+			id CDATA #REQUIRED			-- ttable no. cols-->
+
+<!-- footnote definition					-->
+<!ELEMENT	fn	(%p.txt;)* -(fn)			-- footnote -->
+
+
+<!-- reference definition					-->
+<!ELEMENT	(ref|pageref)	EMPTY				-- reference -->
+<!ATTLIST	(ref|pageref)	id CDATA #REQUIRED
+			type (section|figure|table|eq|enum|func|psfunc
+				|cfunc|plfunc) 
+					#REQUIRED 		-- -->
+<!ELEMENT	cite	(#PCDATA)				-- -->
+<!ELEMENT	hncite	(#PCDATA)				-- -->
+<!ATTLIST	hncite	stack	CDATA	#REQUIRED
+			message	CDATA	#IMPLIED		-- -->
+
+<!-- glossary definition					-->
+<!ELEMENT	(glo)	(glos, (%p.txt;)+)			-- -->
+<!ELEMENT	(glos)	(#PCDATA)				-- -->
+
+<!-- index definition						-->
+<!ELEMENT	(idx)	EMPTY					-- -->
+<!ATTLIST	(idx)	index	CDATA	#REQUIRED
+			sub	CDATA	#IMPLIED
+			subsub	CDATA	#IMPLIED
+			alias	CDATA	#IMPLIED
+			see	CDATA	#IMPLIED		-- -->
+
+<!-- bibliographic items					-->
+<!-- These are taken from the LateX manual			-->
+<!ELEMENT	(bibitem)	
+			(%b.bib;)				-- -->
+<!ELEMENT	(%b.bib)	(#PCDATA)				-- -->
+
+<!ATTLIST	artic
+			author		CDATA	#REQUIRED
+			title		CDATA	#REQUIRED
+			journal	CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			volume		CDATA	#IMPLIED
+			number		CDATA	#IMPLIED
+			pages		CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	book
+			title		CDATA	#REQUIRED
+			author		CDATA	#IMPLIED
+			editor		CDATA	#IMPLIED
+			publish	CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			volume		CDATA	#IMPLIED
+			series		CDATA	#IMPLIED
+			address	CDATA	#IMPLIED
+			edition	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	booklet
+			author		CDATA	#IMPLIED
+			title		CDATA	#REQUIRED
+			howpub		CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	inbook
+			title		CDATA	#REQUIRED
+			author		CDATA	#IMPLIED
+			editor		CDATA	#IMPLIED
+			publish	CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			chapter	CDATA	#IMPLIED
+			pages		CDATA	#IMPLIED
+			volume		CDATA	#IMPLIED
+			series		CDATA	#IMPLIED	
+			address	CDATA	#IMPLIED
+			edition	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	incoll
+			author		CDATA	#REQUIRED
+			title		CDATA	#REQUIRED
+			booktit	CDATA	#REQUIRED
+			publish	CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			editor		CDATA	#IMPLIED
+			chapter	CDATA	#IMPLIED
+			pages		CDATA	#IMPLIED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	inproc
+			author		CDATA	#REQUIRED
+			title		CDATA	#REQUIRED
+			booktit	CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			editor		CDATA	#REQUIRED
+			chapter	CDATA	#IMPLIED
+			pages		CDATA	#IMPLIED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	manual
+			author		CDATA	#IMPLIED
+			title		CDATA	#REQUIRED
+			year		CDATA	#IMPLIED
+			organ		CDATA	#IMPLIED
+			edition	CDATA	#IMPLIED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	(msc|phd)
+			author		CDATA	#REQUIRED
+			title		CDATA	#REQUIRED
+			school		CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	misc
+			author		CDATA	#IMPLIED
+			title		CDATA	#IMPLIED
+			howpub		CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			year		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	proc
+			title		CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			editor		CDATA	#IMPLIED
+			publish	CDATA	#IMPLIED
+			organ		CDATA	#IMPLIED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	techrep
+			author		CDATA	#REQUIRED
+			title		CDATA	#REQUIRED
+			instit		CDATA	#REQUIRED
+			year		CDATA	#REQUIRED
+			type		CDATA	#IMPLIED
+			number		CDATA	#IMPLIED
+			address	CDATA	#IMPLIED
+			month		CDATA	#IMPLIED
+			note		CDATA	#IMPLIED	-- -->
+<!ATTLIST	unpub
+			author		CDATA	#REQUIRED
+			title		CDATA	#REQUIRED
+			note		CDATA	#REQUIRED
+			month		CDATA	#IMPLIED
+			year		CDATA	#REQUIRED	-- -->

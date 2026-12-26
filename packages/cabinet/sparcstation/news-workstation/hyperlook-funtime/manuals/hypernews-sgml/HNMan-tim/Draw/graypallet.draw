@@ -1,0 +1,60 @@
+BeginDrawing
+MX 0 0 864 207.5 false BL false WH 1 DR [
+MX 0 123.5 864 84 true BL true 0.9354 0.9354 0.9354 0.9354 1 RE
+MX 671 140 100 24 true BL true 0.805 0.805 0.805 0.805 4 RE
+MX 783 144 57.809 20.398 true BL false WH 4 /Helvetica /Left [(gray: 0.80)] TE
+MX 179 52 -32 80 true 0.031 0.031 0.031 0.031 false WH 1 2 AR
+MX 183 36 338.812 23.998 true 0.031 0.031 0.031 0.031 false WH 1 /Helvetica /Left [(The outlined box indicates the current fill colour.)] TE
+MX 695 88 28 40 true 0.031 0.031 0.031 0.031 false WH 1 2 AR
+MX 467 64 240.093 43.998 true 0.031 0.031 0.031 0.031 false WH 1 /Helvetica /Left [(The currently selected fill and) (stroke colours are displayed here.)] TE
+MX 175 16 -108 116 true BL false WH 1 2 AR
+MX 183 0 576.395 23.999 true BL false WH 1 /Helvetica /Left [(Select a fill colour using the left button and select a stroke colour using the middle button.)] TE
+MX 23 140 632 28 false BL false WH 1 DR [
+MX 0 0 12 28 true BL true WH 1 RE
+MX 20 0 12 28 true BL true 0.966 0.966 0.966 0.966 1 RE
+MX 40 0 12 28 true BL true 0.934 0.934 0.934 0.934 1 RE
+MX 60 0 12 28 true BL true 0.902 0.902 0.902 0.902 1 RE
+MX 80 0 12 28 true BL true 0.869 0.869 0.869 0.869 1 RE
+MX 100 0 12 28 true BL true 0.837 0.837 0.837 0.837 1 RE
+MX 120 0 12 28 true BL true 0.805 0.805 0.805 0.805 1 RE
+MX 140 0 12 28 true BL true 0.773 0.773 0.773 0.773 1 RE
+MX 160 0 12 28 true BL true 0.74 0.74 0.74 0.74 1 RE
+MX 180 0 12 28 true BL true 0.708 0.708 0.708 0.708 1 RE
+MX 200 0 12 28 true BL true 0.676 0.676 0.676 0.676 1 RE
+MX 220 0 12 28 true BL true 0.644 0.644 0.644 0.644 1 RE
+MX 240 0 12 28 true BL true 0.611 0.611 0.611 0.611 1 RE
+MX 260 0 12 28 true BL true 0.579 0.579 0.579 0.579 1 RE
+MX 280 0 12 28 true BL true 0.547 0.547 0.547 0.547 1 RE
+MX 300 0 12 28 true BL true 0.515 0.515 0.515 0.515 1 RE
+MX 320 0 12 28 true BL true 0.482 0.482 0.482 0.482 1 RE
+MX 340 0 12 28 true BL true 0.45 0.45 0.45 0.45 1 RE
+MX 360 0 12 28 true BL true 0.418 0.418 0.418 0.418 1 RE
+MX 380 0 12 28 true BL true 0.386 0.386 0.386 0.386 1 RE
+MX 400 0 12 28 true BL true 0.353 0.353 0.353 0.353 1 RE
+MX 420 0 12 28 true BL true 0.321 0.321 0.321 0.321 1 RE
+MX 440 0 12 28 true BL true 0.289 0.289 0.289 0.289 1 RE
+MX 460 0 12 28 true BL true 0.257 0.257 0.257 0.257 1 RE
+MX 480 0 12 28 true BL true 0.224 0.224 0.224 0.224 1 RE
+MX 500 0 12 28 true BL true 0.192 0.192 0.192 0.192 1 RE
+MX 520 0 12 28 true BL true 0.16 0.16 0.16 0.16 1 RE
+MX 540 0 12 28 true BL true 0.128 0.128 0.128 0.128 1 RE
+MX 560 0 12 28 true BL true 0.095 0.095 0.095 0.095 1 RE
+MX 580 0 12 28 true BL true 0.063 0.063 0.063 0.063 1 RE
+MX 600 0 12 28 true BL true 0.031 0.031 0.031 0.031 1 RE
+MX 620 0 12 28 true BL true BL 1 RE
+MX 120 0 12 28 true BL true 0.805 0.805 0.805 0.805 4 RE
+] ME
+MX 31 180.499 82.704 24 true BL false WH 2 /Helvetica-BoldOblique /Left [(Gray pallet)] TE
+MX 805 182 16 16 false BL false WH 1 DR [
+MX 0 4 12 12 true BL true 0.6773 0.6773 0.6773 0.6773 1 0 LI
+MX 4 0 12 12 true BL true 0.6773 0.6773 0.6773 0.6773 1 0 LI
+MX 4 4 8 8 true BL true 0.6773 0.6773 0.6773 0.6773 1 0 LI
+MX 0 8 8 8 true BL true 0.6773 0.6773 0.6773 0.6773 1 0 LI
+MX 8 0 8 8 true BL true 0.6773 0.6773 0.6773 0.6773 1 0 LI
+] ME
+MX 0 191.5 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+0 1 -1 0 16 123.5 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+-1 0 0 -1 864 139.5 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+0 -1 1 0 848 207.5 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+] ME
+EndDrawing

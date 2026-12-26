@@ -1,0 +1,99 @@
+BeginDrawing
+MX 0 0 387 154.5 false BL false WH 1 DR [
+MX 0 97.5 156 36 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 156 36][0 0 156 36]{gsave
+gsave
+5 0 moveto
+0 30 rlineto
+150 0 rlineto
+0 -30 rlineto
+closepath
+0.6 0.6 0.6 setrgbcolor
+fill
+0 5 moveto
+0 30 rlineto
+150 0 rlineto
+0 -30 rlineto
+closepath
+stroke
+gsave
+1 5 moveto
+0 29 rlineto
+149 0 rlineto
+0 -29 rlineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+clip
+newpath
+0 0 0 setrgbcolor
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+75 12.9999 moveto
+-44.7117 0 rmoveto
+(one hundred) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 181 128.5 206 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 206 26][0 0 206 26]{gsave
+gsave
+0 0 moveto
+0 25 rlineto
+205 0 rlineto
+0 -25 rlineto
+closepath
+stroke
+gsave
+1 0 moveto
+0 24 rlineto
+204 0 rlineto
+0 -24 rlineto
+closepath
+gsave
+0.89 0.89 0.89 setrgbcolor
+fill
+grestore
+clip
+newpath
+0 0 0 setrgbcolor
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+102.5 5.4999 moveto
+-51.4343 0 rmoveto
+(Times-Roman) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 180.5 0 115 131 false BL false WH 1 DR [
+MX 6 0 109 125 true 0.08 0.08 0.08 0 true 0.54 0.54 0.54 0.5 1 RE
+MX 0 6 109 125 true 0.08 0.08 0.08 0 true WH 1 RE
+MX 6 4 91.4387 123.9999 true 0.08 0.08 0.08 0 false WH 1 /Times-Roman /Left [(Helvetica) (Times-Roman) (Courier) () (Symbol) (Screen)] TE
+MX 1 61 108 0 true 0.08 0.08 0.08 0 true WH 1 0 LI
+MX 2 87 106 21 true BL true 0.11 0.11 0.11 0 1 RE
+MX 7 86 91.4387 23.9999 true WH false WH 1 /Times-Roman /Left [(Times-Roman)] TE
+] ME
+MX 0.5 18 112 84.9999 false BL false WH 1 DR [
+MX 0 0 112 84 false BL false WH 1 DR [
+MX 4 0 108 80 true BL true 0.54 0.54 0.54 0.5 1 RE
+MX 0 4 108 80 true BL true WH 1 RE
+MX 12 0 85.7273 83.9999 true BL false WH 1 /Times-Roman /Left [(one hundred) (two thousand) () (three million)] TE
+MX 0 36 108 0 true BL true 0.54 0.54 0.54 0.5 1 0 LI
+] ME
+MX 1 61 106 23.9999 false BL false WH 1 DR [
+MX 0 1 106 21 true BL true 0.11 0.11 0.11 0 1 RE
+MX 15 0 79.4875 23.9999 true WH false WH 1 /Times-Roman /Left [(one hundred)] TE
+] ME
+] ME
+] ME
+EndDrawing

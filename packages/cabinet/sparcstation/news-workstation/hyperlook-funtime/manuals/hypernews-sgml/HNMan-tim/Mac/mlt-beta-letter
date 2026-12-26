@@ -1,0 +1,103 @@
+% Licence in~danny/TeX/HyperNeWS1.3/Licence
+
+\documentstyle[12pt]{tiletter}
+\begin{document}
+
+\def\body#1#2{
+\begin{letter}{
+#2
+}
+\opening{Dear #1}
+
+Enclosed is a copy of GoodNeWS1.3 and HyperNeWS1.3. They run
+under both OpenWindows 1.0 and beta2.
+The beta2 version of OpenWindows on Sun3 machines is {\em slow}.
+As a result, both GoodNeWS and HyperNeWS are slow.
+
+Please observe the licensing conditions.
+
+You will find a tape, the user manuals for GoodNeWS and HyperNeWS,
+the licencing terms,
+and some installation instructions.  Please let us know by telephone
+or E-mail if you have problems with the installation.
+Even if you do not intend to use the software please
+install it, so that at a later stage you will be in a position to
+receive upgrades etc.
+
+Your comments, critical and otherwise, are welcomed,
+as are bug reports.
+We would prefer bug reports to made by E-mail.  Please
+mail them to:
+\begin{center}
+\sf dug@uk.ac.turing
+\end{center}
+We will need enough information to locate the bug in our
+version of HyperNeWS, so please send as much relevant information
+as possible, including the stack where appropriate.
+If there is a lot of code it would be helpful if you could
+find a small portion that duplicates the error.
+You should include the machine-type and configuration,
+as well as the version of OpenWindows that you are using.
+If you find a fix for the bug that's great, please send
+it to us with the report!
+
+We shall do our best to acknowledge all bug-reports,
+and shall also distribute fixes to all partners as quickly
+as possible.
+
+We hope that you will find HyperNeWS bug free.  We are committed
+to making the system more robust, and increasing its functionality.
+In the light of your comments we anticipate a further release
+in 2--3 months.  This should include a Lisp interface, as well
+as a draft of the spreadsheet tool.
+
+\begin{center}
+\large\bf Course on HyperNeWS
+\end{center}
+
+We have been investigating, with Vassilis, the possibility
+of a HyperNeWS course.  It has to be in holiday time, so that
+he can get access to machines.
+The next opportunity is the {\bf 9--13th April 1990}.
+There will be space for one attendee from each partner.
+We will be in touch to make further arrangements, and to provide
+details of the course, in the next few weeks.
+I am afraid that, if we are to hold the course
+it will have to be in this period.
+
+\begin{center}
+\large \bf Known bugs in OpenWindows beta2
+\end{center}
+
+\begin{enumerate}
+\item
+The {\em setlinewidth} operator crashes the system if the linewidth
+is set to anything but 1.  As a result we have disabled the
+operator for other settings.  You won't get thick lines in the
+drawing tool, or in HyperNeWS stacks.
+\item
+HIPS images are not displayed properly in the drawing tool.
+To view the images correctly, select {\em redisplay} from the 
+window menu.
+
+\closing{Best wishes for the New Year}
+\end{letter}
+}
+
+\signature{Tim Niblett}
+\body{Laura}{
+    Laura Appleton
+}
+\body{Johan}{
+Johan Stevenson
+}
+\body{Owen}{
+Owen Densmore
+}
+\body{Sue}{
+Su Abu Hakima
+}
+\body{Hugh}{
+Hugh Daniel
+}
+\end{document}

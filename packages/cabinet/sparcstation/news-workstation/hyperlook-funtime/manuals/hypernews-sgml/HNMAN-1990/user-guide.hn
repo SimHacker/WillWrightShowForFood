@@ -1,0 +1,3462 @@
+#!wit-document 0.0  Copyright 1990, The Turing Institute
+<1=Helvetica 14 0x000000>
+<2=Helvetica 28 0x000000b>
+<3=Helvetica 24 0x000000b>
+<4=Helvetica 18 0x000000b>
+<5=Helvetica 14 0x000000b>
+<6=Helvetica 14 i>
+<7=Helvetica 14 i>
+<8=Helvetica 14 b>
+<9=Helvetica 14 b>
+<10=Helvetica 14 b>
+<11=Helvetica 14 b>
+<12=Helvetica 14 b>
+<13=Courier 14 >
+<14=Courier 14 0x00FF00>
+<15=Courier 14 >
+<16=ZapfDingbats 18 0x202020italic>
+<17=Courier 12 0x202020italic>
+<1><ARTICLE Tf>
+<HEAD Tf>
+<2><TITLE Tc b=20 t=20>
+HyperNeWS<&version=1.3>
+<&version>
+ User Manual</>
+<AUTHOR Tc t=5 b=5>
+The Turing Institute</>
+<DATE Tc t=5 b=5>
+March 1989</>
+<ABSTRACT T>
+<P Tf t=3 b=3>
+GoodNeWS was written by Arthur A. van Hoff. The manual was written from the contributions of Arthur van Hoff, Suhayya Abu-Hakima and Tim Niblett. Special thanks to Douglas Scoular for help with distribution of GoodNeWS. We would also like to thank all the users of the system, who have been providing feedback.</>
+<P Tf t=3 b=3>
+HyperNeWS was written by Arthur A. van Hoff. The graphical design was masterminded by Frank Bollen. The manual was written from the contributions of Danny Pearce, Arthur van Hoff, Suhayya Abu-Hakima, Sunil Sharma and Tim Niblett. Special thanks to Douglas Scoular for help with distribution of HyperNeWS.</>
+</>
+</>
+<BODY T>
+<SECTION T f=15 ID="sec:preface" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Preface</>
+</>
+<SECTION T f=15 ID="sec:intro" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Introduction</>
+<SUBSEC T ID="subsec:overview" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+HyperNeWS is a powerful tool for designing user interfaces, developed at the <GLO iT>
+<GLOS iT>
+Turing Institute</>
+ A not-for profit company, whose goals include research and training in Artificial Intelligence and related subjects. The Institute is entirely self-funded. </>
+. It runs within the <HNCITE iT STACK="GNMan">
+GoodNeWS</>
+ environment on Sun workstations, using the <GLO iT>
+<GLOS iT>
+X/News</>
+ NeWS is SUN's Network Extensible Windowing System. It is a Postscript-based windowing system that has been merged with the industry standard X-windows system developed at MIT.</>
+ server.</>
+<P Tf t=3 b=3>
+HyperNeWS provides a complete object-oriented programming environment written in <GLO iT>
+<GLOS iT>
+Postscript</>
+ Adobe's page description language. Used as the basis of the NeWS system. It is somewhat like a combination of Lisp and Forth, with a host of built in graphics routines.</>
+. All HyperNeWS objects are programmable, which makes HyperNeWS useful as a stand-alone programming environment. Each separate window, can also communicate with an external client. This allows HyperNeWS to be integrated with existing applications.</>
+<P Tf t=3 b=3>
+In HyperNeWS, windows are referred to as <7><IT iT>
+stacks</>
+ and consist of one or more <7><IT iT>
+cards</>
+. Objects such as buttons, sliders, text etc. may be attached to individual cards, shared between cards (by having the same <7><IT iT>
+background</>
+), or may be attached to the stack itself, appearing on all cards. Every entity in HyperNeWS is represented as an object. Messages can be passed between objects, as well as between objects and a client program. Message responses are a set of methods defined in HyperNeWS using a <7><IT iT>
+Script</>
+ and written in Postscript. The user is free to define scripts for any objects in the system. System methods applicable to specific object types are described in detail in <REF eT ID="sec:systemscripts" TYPE="SECTION">
+ .</>
+</>
+<SUBSEC T ID="subsec:contents" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Contents of the User Guide</>
+<P Tf t=3 b=3>
+Here is a brief outline of what is in the document: <DESC T>
+<12><DLABEL T>
+<REF eT ID="sec:start" TYPE="SECTION">
+</>
+<ITEM T>
+Getting started; the system stack.</>
+<12><DLABEL T>
+<REF eT ID="sec:carryon" TYPE="SECTION">
+</>
+<ITEM T>
+The structure of stacks, backgrounds and cards.</>
+<12><DLABEL T>
+<REF eT ID="sec:design" TYPE="SECTION">
+</>
+<ITEM T>
+How to design and edit stacks.</>
+<12><DLABEL T>
+<REF eT ID="sec:hierarchy" TYPE="SECTION">
+</>
+<ITEM T>
+The HyperNeWS object and class hierarchy.</>
+<12><DLABEL T>
+<REF eT ID="sec:messagepassing" TYPE="SECTION">
+</>
+<ITEM T>
+Details of message passing.</>
+<12><DLABEL T>
+<REF eT ID="sec:methods" TYPE="SECTION">
+</>
+<ITEM T>
+How to write your own scripts.</>
+<12><DLABEL T>
+<REF eT ID="sec:make-object" TYPE="SECTION">
+</>
+<ITEM T>
+How to create a new object.</>
+<12><DLABEL T>
+<REF eT ID="sec:systemscripts" TYPE="SECTION">
+</>
+<ITEM T>
+The HyperNeWS system methods and instance variables.</>
+<12><DLABEL T>
+<REF eT ID="sec:language" TYPE="SECTION">
+</>
+<ITEM T>
+How to interface HyperNeWS with external client programs.</>
+<12><DLABEL T>
+<REF eT ID="sec:hn-c-intf" TYPE="SECTION">
+</>
+<ITEM T>
+The C interface</>
+<12><DLABEL T>
+<REF eT ID="sec:lisp-intf" TYPE="SECTION">
+</>
+<ITEM T>
+The Sun CommonLisp interface</>
+<12><DLABEL T>
+<REF eT ID="sec:prolog" TYPE="SECTION">
+</>
+<ITEM T>
+The Prolog interface</>
+</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:start" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Getting started</>
+<SUBSEC T ID="subsec:loadhn" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Loading HyperNeWS</>
+<P Tf t=3 b=3>
+HyperNeWS is a Postscript program that runs within the GoodNeWS <CITE iT>
+goodnews</>
+ environment. From GoodNeWS you must ensure that a console window is open before starting HyperNeWS. One will automatically appear when GoodNeWS is loaded, however you may start one by selecting <6><EM iT>
+Console Window</>
+ from the root menu's <8><BF iT>
+Terminal</>
+ option. This will prevent any system or error messages from overwriting the background. Start HyperNeWS by either: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Typing <8><BF iT>
+hypernews</>
+ in response to the console prompt, or</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Selecting <8><BF iT>
+HyperNeWS</>
+ from within the Root Menu's <8><BF iT>
+Tools</>
+ option.</>
+</>
+HyperNeWS will now load all the necessary utilities and bring up the HyperNeWS <7><IT iT>
+system</>
+ stack. The system stack takes over the whole screen and acts as a background for all NeWS applications. On initialisation the system stack displays the HyperNeWS logo (see <REF eT ID="fig:logo" TYPE="FIGURE">
+) in the top left-hand corner of the screen, and opens the <7><IT iT>
+Introduction</>
+ stack. <FIGURE T b=20 t=20 ID="fig:logo">
+<DRAWING eT FILE="logo.draw" HEIGHT="88pt" WIDTH="356pt" SCALE="0.5">
+<CAPTION T>
+The HyperNeWS logo</>
+</>
+</>
+<P Tf t=3 b=3>
+From the Introduction stack, selecting the <7><IT iT>
+Intro</>
+ button gives an introduction to HyperNeWS, followed by details on the Turing Institute and a Browsing Help facility (see also <REF eT ID="sec:carryon" TYPE="SECTION">
+ ). The other button on the Introduction stack labeled <7><IT iT>
+Done</>
+ closes the stack, and causes a set of system function buttons to appear, see <REF eT ID="fig:functions" TYPE="FIGURE">
+. These system functions are described in <REF eT ID="subsec:sysfunctions" TYPE="SECTION">
+ . <FIGURE T b=20 t=20 ID="fig:functions">
+<DRAWING eT FILE="functions.draw" HEIGHT="288pt" WIDTH="176pt" SCALE="0.5">
+<CAPTION T>
+System functions</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:ownstacks" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Creating your own stacks</>
+<P Tf t=3 b=3>
+If you intend to create your own stacks, you should create a subdirectory called <7><IT iT>
+Stacks</>
+ in your home directory. HyperNeWS will save new stacks in this directory. If you do not create a <7><IT iT>
+Stacks</>
+ directory, new stacks will be saved in your home directory. Additional search paths for opening stacks can be added by selecting the <7><IT iT>
+Search Path</>
+ option from within the <7><IT iT>
+SystemInfo</>
+ stack (See <REF eT ID="ssubsec:sysinfo" TYPE="SECTION">
+ ). Feel free to tailor any of the system stacks to your own requirements. Saving them will not overwrite them, but rather will create an edited copy in your own Stacks directory. Your copy will have an identical name to the original, but will reside in your own directory. The next time you start HyperNeWS, your version will be loaded in preference to the system version, provided your Stacks directory is named before all system directories in the HyperNeWS search path.</>
+<P Tf t=3 b=3>
+If you wish to return to the system version at some time in the future, simply open the stack and save it under a different name, or use the unix <8><BF iT>
+mv</>
+ command to give the file a new name. When a stack is opened, its name is always derived from the file name (without the .stack suffix).</>
+</>
+<SUBSEC T ID="subsec:sysfunctions" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+System functions</>
+<SSUBSEC T ID="ssubsec:sysfuncsintro" STATUS="HIDDEN">
+<5><TI Tl b=20 t=20>
+Introduction</>
+<P Tf t=3 b=3>
+On the left hand side of the system stack, a column of function buttons are situated (see <REF eT ID="fig:functions" TYPE="FIGURE">
+ ). They are selected by clicking the left mouse button over a desired function. The function of each of the buttons is described below.</>
+</>
+<SSUBSEC T ID="ssubsec:sysinfo" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+System Info</>
+<P Tf t=3 b=3>
+This function allows you to browse and edit HyperNeWS system parameters which have default values when HyperNeWS is started. Once the system information stack is open, the following options may be selected; after which selecting <7><IT iT>
+Index</>
+ returns to the System Info stack, and <7><IT iT>
+Done</>
+ closes the stack. <DESC T>
+<12><DLABEL T>
+Stack Info</>
+<ITEM T>
+For information only. Displays the status of all currently loaded stacks. A stack remains <7><IT iT>
+loaded</>
+ in memory for the duration of the HyperNeWS session, even after it has been closed. If it is re-opened during the session, the memory copy will be loaded rather than the saved disk copy.</>
+<12><DLABEL T>
+Client Info</>
+<ITEM T>
+For information only. Displays the status of all clients which are connected to stacks (see <REF eT ID="sec:language" TYPE="SECTION">
+ ).</>
+<12><DLABEL T>
+Color</>
+<ITEM T>
+Allows the background color to be changed using the <8><BF iT>
+Color pallet</>
+ tool, which can be started from within the root menu's <8><BF iT>
+Tools</>
+ option. A facility is also provided to view the HyperNeWS environment in black & white. This is useful when developing applications on a color workstation which are to be targeted on a grey level or monochrome screen.</>
+<12><DLABEL T>
+Search Path</>
+<ITEM T>
+Lists the directories which HyperNeWS searches (top to bottom) when opening stacks. It is initially set up to hold your own Stacks directory, followed by the system directories (see <REF eT ID="fig:paths" TYPE="FIGURE">
+ ). Additional paths may be added by editing the box holding the existing paths, then selecting the <7><IT iT>
+Change</>
+ button to update. </>
+<12><DLABEL T>
+Logging</>
+<ITEM T>
+Message logging may be enabled or disabled. Initially logging is turned off. Logging output may be directed to a file or terminal by entering the name of the device in the box provided. For example, entering <15><VERB iT>
+/dev/console</>
+ causes logging messages to be directed to your console. </>
+</>
+<FIGURE T b=20 t=20 ID="fig:paths">
+<DRAWING eT FILE="paths.draw" HEIGHT="432pt" WIDTH="672pt" SCALE="0.5">
+<CAPTION T>
+A typical user's search path</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:applications" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Applications</>
+<P Tf t=3 b=3>
+This stack demonstrates a number of different applications running within HyperNeWS stacks. Selecting any of the applications causes the application to start and its associated stack to open. Any object shown in these stacks can be <7><IT iT>
+Copied</>
+ and <7><IT iT>
+Pasted</>
+ to one of your own stacks (as can any HyperNeWS objects). When an application is started, the Applications stack closes. The following applications are currently available: <DESC T>
+<12><DLABEL T>
+Console</>
+<ITEM T>
+Opens a new console window object within a HyperNeWS stack.</>
+<12><DLABEL T>
+Terminal</>
+<ITEM T>
+Opens a new terminal window object within a HyperNeWS stack.</>
+<12><DLABEL T>
+Movie</>
+<ITEM T>
+Demonstrates how a movie can be interfaced within a HyperNeWS stack.</>
+<12><DLABEL T>
+Clocks</>
+<ITEM T>
+Some examples of different digital and analogue clocks. The clocks are updated every 20 seconds.</>
+<12><DLABEL T>
+Class Browser</>
+<ITEM T>
+This stack allows you to browse the HyperNeWS classes of objects, their methods and instance variables. The methods and instance variables are documented in <REF eT ID="sec:systemscripts" TYPE="SECTION">
+ .</>
+<12><DLABEL T>
+Prolog Help</>
+<ITEM T>
+A hypertext version of the Quintus Prolog Manual. You must have Quintus Prolog installed on your system for this application to run.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:openstack" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Open Stack</>
+<P Tf t=3 b=3>
+Used to select a HyperNeWS stack for opening (see <REF eT ID="fig:openstack" TYPE="FIGURE">
+ ). Directories are searched in the order specified in the <7><IT iT>
+SystemInfo</>
+ Search Path. See <REF eT ID="ssubsec:sysinfo" TYPE="SECTION">
+ and <REF eT ID="fig:paths" TYPE="FIGURE">
+ . Enter the name of the required stack (without the <8><BF iT>
+.stack</>
+ suffix). <FIGURE T b=20 t=20 ID="fig:openstack">
+<DRAWING eT FILE="OpenStack.draw" HEIGHT="172pt" WIDTH="408pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+OpenStack</>
+ stack.</>
+</>
+</>
+<P Tf t=3 b=3>
+Pressing the left mouse button with the (hand) cursor over the label <8><BF iT>
+Name:</>
+ allows a stack to be selected from a menu of currently loaded stacks. Stacks indicated by (*) are unsaved.</>
+</>
+<SSUBSEC T ID="ssubsec:newstack" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Create New Stack</>
+<P Tf t=3 b=3>
+Opens a new untitled stack, with default <7><IT iT>
+PreviousButton</>
+ and <7><IT iT>
+NextButton</>
+ buttons (see <REF eT ID="fig:newstack" TYPE="FIGURE">
+ ). This stack is a copy of the system stack <7><IT iT>
+Untitled</>
+ , which is used as a template for newly created stacks. <FIGURE T b=20 t=20 ID="fig:newstack">
+<DRAWING eT FILE="NewStack.draw" HEIGHT="340pt" WIDTH="524pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+Untitled</>
+ stack, used as a template for newly created stacks.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:exit" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Exit HyperNeWS</>
+<P Tf t=3 b=3>
+Exits from HyperNeWS back to the GoodNeWS environment, closing all open stacks. Confirmation is first required, and a warning is given if there are any currently unsaved stacks.</>
+<P Tf t=3 b=3>
+Either use the Stack Info button on the System Info stack to find out which stacks are currently unsaved (see <REF eT ID="ssubsec:sysinfo" TYPE="SECTION">
+), or use the Open Stack dialog menu (see <REF eT ID="ssubsec:openstack" TYPE="SECTION">
+ ).</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:carryon" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Carrying On</>
+<SUBSEC T ID="subsec:carryintro" STATUS="HIDDEN">
+<4><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+Now that you know how to start HyperNeWS, we will discuss the structure of stacks, backgrounds and cards, and how you can move around within them.</>
+</>
+<SUBSEC T ID="subsec:stacksetc" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Stacks, Cards and Backgrounds</>
+<P Tf t=3 b=3>
+In HyperNeWS each window is called a <7><IT iT>
+stack</>
+. A stack has a unique name, which is also used as the filename to save the stack. When a stack is opened it is shown in its own stack window. You can never open the same stack twice. If you try to open a stack which is already open, the stack will not be opened again but instead will be placed in front of all other windows. Although a stack window can have any shape or size, it is usually not possible to resize a stack in the same way as a normal GoodNeWS window.</>
+<P Tf t=3 b=3>
+Each stack consists of one or more <7><IT iT>
+cards.</>
+ Each card has the same shape as the stack, but defines a different layout of objects. You can flip through the cards of a stack like paging through a book. The first card of a stack is called the <7><IT iT>
+home card</>
+. The home card is shown when a stack is opened for the first time.</>
+<P Tf t=3 b=3>
+You may sometimes want a number of cards to share the same basic layout. You can do this by using <7><IT iT>
+backgrounds</>
+. A background can be shared between many cards. Objects which are on a background will appear on all the cards that share that background.</>
+<P Tf t=3 b=3>
+A stack can be in one of two modes: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Browse mode</>
+ - The stack's structure cannot be changed in this mode. A limited menu is available through which a particular card may be chosen, the stack may be copied to the clipboard as a drawing, the stack may be closed, or edit mode may be entered. In this mode the cursor is shaped like a hand.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Edit mode</>
+ - This mode allows stacks to be edited. It offers full menu selection; in addition to browse mode facilities objects may be selected and edited. Stack, card and background information is also available, and the stack's behaviour may be changed by defining a collection of methods within a <7><IT iT>
+script.</>
+ In this mode the cursor is shaped like a cross hair.</>
+</>
+To toggle between browse and edit modes either select the required option from the <8><BF iT>
+Edit</>
+ menu (see <REF eT ID="fig:editmenu" TYPE="FIGURE">
+), or click the left mouse button while holding down the <7><IT iT>
+Control</>
+ key as shown in <REF eT ID="fig:controlkey" TYPE="FIGURE">
+. <FIGURE T b=20 t=20 ID="fig:controlkey">
+<DRAWING eT FILE="LeftClickControlKey.draw" HEIGHT="272pt" WIDTH="600pt" SCALE="0.5">
+<CAPTION T>
+Clicking the left mouse button while holding down the Control key.</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:infostacks" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Information stacks</>
+<P Tf t=3 b=3>
+Information on any stack, card or background can be found by selecting one of the following menu options with the stack in <7><IT iT>
+edit mode</>
+ (see <REF eT ID="sec:design" TYPE="SECTION">
+ ). <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Stack Info</>
+ - Found within the <8><BF iT>
+Stack</>
+ menu (see <REF eT ID="fig:stackmenu" TYPE="FIGURE">
+ ). Opens the <7><IT iT>
+StackInfo</>
+ stack to display details of the current stack (see <REF eT ID="fig:stackinfo" TYPE="FIGURE">
+ ). Facilities available include setting up <7><IT iT>
+scripts</>
+ for the stack, and setting the values of the following checkboxes: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Editable</>
+ - Setting to true enables the remaining checkboxes. All system stacks have this value initially set to false.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Fixed Position</>
+ - Setting to true disables the stack from being moved with the middle mouse button.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Retained</>
+ - When this option is selected the content of the stack is retained to avoid any lengthy updates.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+SaveBehind</>
+ - When selected the screen behind the stack is saved in memory. Useful for example, when a stack is opened for a short space of time only.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Grid</>
+ - If set, objects are alligned to a grid size of 5 pixels.</>
+</>
+</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Card Info</>
+ - Found within the <8><BF iT>
+Card</>
+ menu (see <REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ). Opens the <7><IT iT>
+CardInfo</>
+ stack showing details of the currently visible card (see <REF eT ID="fig:cardinfo" TYPE="FIGURE">
+ ). This stack allows a card's name to be changed, and scripts to be defined.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+BackGround Info</>
+ - Found within the <8><BF iT>
+Card</>
+ menu (see <REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ). Opens the <7><IT iT>
+BackGroundInfo</>
+ stack showing details of the background the currently visible card is attached to (see <REF eT ID="fig:backgroundinfo" TYPE="FIGURE">
+ ). This stack allows a background's name to be changed, and scripts to be defined.</>
+</>
+<FIGURE T b=20 t=20 ID="fig:stackinfo">
+<DRAWING eT FILE="StackInfo.draw" HEIGHT="316pt" WIDTH="596pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+StackInfo</>
+ stack showing details of the <7><IT iT>
+hyperfig</>
+ stack.</>
+</>
+<FIGURE T b=20 t=20 ID="fig:cardinfo">
+<DRAWING eT FILE="CardInfo.draw" HEIGHT="216pt" WIDTH="636pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+CardInfo</>
+ stack showing details of card 0 of the <7><IT iT>
+hyperfig</>
+ stack.</>
+</>
+<FIGURE T b=20 t=20 ID="fig:backgroundinfo">
+<DRAWING eT FILE="BackGroundInfo.draw" HEIGHT="216pt" WIDTH="636pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+BackGroundInfo</>
+ stack. </>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:carrymouse" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Using the mouse</>
+<P Tf t=3 b=3>
+HyperNeWS has been designed for use with a three-button mouse. Here are some of the ways that the mouse can be used: <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Moving a stack</>
+. You can move a stack window on the screen by clicking and dragging the middle button of the mouse.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Bring a stack to front</>
+. You can bring a stack to front by either double clicking the middle button in the stack window, or by clicking the left button in the window where there are no card objects.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Using the menu</>
+. You can display and make selections from the menu by clicking the right button in the stack window. This will pop up a pull right menu. Items followed by three dots (...) indicate making this selection will require further input. Note that the system stack uses the GoodNeWS menu while in browse mode and the normal stack menu while in edit mode. This means that all the GoodNeWS tools are available within the HyperNeWS environment.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Selecting an object</>
+. While in edit mode an object may be selected for editing by clicking the left mouse button over the object. An object can be moved around a stack by clicking and dragging the middle mouse button over the selected object. </>
+</>
+</>
+<P Tf t=3 b=3>
+A number of the menu selections have a quick keyboard equivalent. These are shown on the menu, to the right of the selection. The following special keys are used by HyperNeWS: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Command Keys</>
+ - These keys are indicated as a '<#>' followed by a character. To enter a command key, press the given character while holding down the special <7><IT iT>
+HyperNeWS Command key</>
+. This key is labeled <8><BF iT>
+Alt</>
+ or <8><BF iT>
+Left</>
+ and found to the left of the spacebar.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1><8><BF iT>
+Function Keys</>
+ - Displayed as 'F' followed by a numeral. These exist as physical keys on the keyboard.</>
+</>
+As an example of short command keys see selection on the '<#>' menu (<REF eT ID="fig:hashmenu" TYPE="FIGURE">
+ ).</>
+</>
+<SUBSEC T ID="subsec:moving" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Moving Around</>
+<SSUBSEC T ID="ssubsec:cardtocard" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+From card to card</>
+<P Tf t=3 b=3>
+You can move from one card to another using the <8><BF iT>
+<#></>
+ menu options (see <REF eT ID="fig:hashmenu" TYPE="FIGURE">
+ ). <FIGURE T b=20 t=20 ID="fig:hashmenu">
+<DRAWING eT FILE="HashMenu.draw" HEIGHT="228pt" WIDTH="187pt" SCALE="0.5">
+<CAPTION T>
+The '<#>' menu for moving around</>
+</>
+Go to the next card of the stack by selecting <8><BF iT>
+Next</>
+ from the menu, the previous card with <8><BF iT>
+Previous,</>
+ or the Home card with <8><BF iT>
+Home</>
+.</>
+<P Tf t=3 b=3>
+Some stacks have buttons allocated which allow you to flip through cards. An example of such a stack is the <7><IT iT>
+Untitled</>
+ stack, used as the template for new stacks (see <REF eT ID="fig:newstack" TYPE="FIGURE">
+ ).</>
+<P Tf t=3 b=3>
+The <8><BF iT>
+Find...</>
+ menu selection will search the stack from the current card looking for a specified text string. If found, the card that the text occurred on is displayed as the current card.</>
+</>
+<SSUBSEC T ID="ssubsec:backs" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Backgrounds & cards</>
+<P Tf t=3 b=3>
+Although a number of cards may share the same background, and a card may be given a new background; there is no explicit command to change a card's background to that of another. Instead, the card can be copied to the clipboard, then pasted to a different background. The original can then be deleted.</>
+<P Tf t=3 b=3>
+When a new card is created using the <8><BF iT>
+New</>
+ option from the <8><BF iT>
+Card</>
+ menu (see <REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ), it is added to the stack after the current visible card. This means that no new card can ever be added before the Home card of the stack. </>
+<P Tf t=3 b=3>
+Objects, once selected, may be assigned to a card, background or stack using one of the following options from the <8><BF iT>
+Object</>
+ menu selection (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ): <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+To Stack</>
+ - The object is assigned to the stack and will appear on all cards.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+To BackGround</>
+ - The object is assigned to this card's background, and appears on all cards that share the background. If the stack has only one background, the object will be present on all cards.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+To Card</>
+ - The object is specific to this card, and will not appear on any other.</>
+</>
+<FIGURE T b=20 t=20 ID="fig:objectmenu">
+<DRAWING eT FILE="ObjectMenu.draw" HEIGHT="252pt" WIDTH="208pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+Object</>
+ menu</>
+</>
+The <8><BF iT>
+Object</>
+ menu selection only becomes visible when an object is selected with the left mouse button, and the stack is in edit mode.</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:design" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Designing it Yourself</>
+<SUBSEC T ID="subsec:designintro" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+In this chapter we will discuss how to design and edit stacks. First you need to know how to enter edit mode. You can put a stack in edit mode by clicking the left mouse button while holding down the control key. You can leave edit mode by repeating this action. Alternatively, edit mode can be entered/exited via the <8><BF iT>
+Browse mode/Edit mode</>
+ selection from the <8><BF iT>
+Edit</>
+ menu (see <REF eT ID="fig:editmenu" TYPE="FIGURE">
+ ).</>
+<P Tf t=3 b=3>
+Objects must first be selected before they can be edited. To select an object, with the stack in edit mode, position the cursor over the object and press the left mouse button. A selected object is displayed in an enclosing rectangle with a size box at the bottom right corner. You are able to move the object by holding and dragging the middle mouse button. You can resize the item by clicking and dragging the middle mouse button in the size box.</>
+<P Tf t=3 b=3>
+HyperNeWS allows items to overlap. However, we would advise against using overlapping items since this can cause problems when the objects are used. This happens for example if one of the items is editable text.</>
+</>
+<SUBSEC T ID="subsec:edit" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Editing Objects</>
+<P Tf t=3 b=3>
+The <8><BF iT>
+Edit</>
+ menu contains five items: <8><BF iT>
+Cut, Copy, Paste, Clear</>
+ and <8><BF iT>
+Copy as Drawing</>
+ (see <REF eT ID="fig:editmenu" TYPE="FIGURE">
+ ). <FIGURE T b=20 t=20 ID="fig:editmenu">
+<DRAWING eT FILE="EditMenu.draw" HEIGHT="172pt" WIDTH="193pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+Edit</>
+ menu</>
+</>
+<7><IT iT>
+Copy</>
+ and <7><IT iT>
+Paste</>
+ are used to copy and paste text with the stack in browse mode. In edit mode however, copy and paste apply to complete HyperNeWS objects. Copying an object causes it to appear on the clipboard. This allows you to <7><IT iT>
+steal</>
+ an object from another stack, by simply copying it to the clipboard and then pasting it into your stack. </>
+<P Tf t=3 b=3>
+The <7><IT iT>
+Cut</>
+ and <7><IT iT>
+Clear</>
+ options allow you to remove objects from a stack. Clear deletes an object, while Cut deletes an object but also copies it to the clipboard. </>
+<P Tf t=3 b=3>
+<7><IT iT>
+Copy as Drawing</>
+ can be used to copy either a complete stack or a single object to the clipboard as a drawing in an Encapsulated PostScript (<GLO iT>
+<GLOS iT>
+EPS</>
+Encapsulated PostScript is a format for enclosing complete PostScript images within another environment. This feature enables Postscript images created elsewhere to be imported and used within HyperNeWS. The GoodNeWS drawing tool, for efficiency, saves drawings using its own representation rather than in pure PostScript. To convert a drawing file to PostScript the utility <8><BF iT>
+drawps</>
+ must be run. </>
+ ) format. Once on the clipboard, the drawing can be pasted into the GoodNeWS Drawing Tool. The drawing tool can be run within HyperNeWS by selecting <8><BF iT>
+Drawing Tool</>
+ from the <8><BF iT>
+Tools</>
+ option in the GoodNeWS root menu. EPS objects exist as basic objects and cannot be edited once loaded into the drawing tool.</>
+</>
+<SUBSEC T ID="subsec:newitems" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Creating new objects</>
+<P Tf t=3 b=3>
+You can create new objects using the <8><BF iT>
+New</>
+ menu (see <REF eT ID="fig:newmenu" TYPE="FIGURE">
+ ) which contains a list of available template objects and default object types. The newly added object will appear at some default location on your stack. For details of defining your own templates see <REF eT ID="subsec:template" TYPE="SECTION">
+ . Six default object types exist; <7><IT iT>
+EditText, Button, Slider, PullDown, ColorSelect</>
+ and <7><IT iT>
+Canvas</>
+. Each of these object types has its own particular set of attributes which are described below. <FIGURE T b=20 t=20 ID="fig:newmenu">
+<DRAWING eT FILE="NewMenu.draw" HEIGHT="207pt" WIDTH="209pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+New</>
+ menu</>
+</>
+</>
+<P Tf t=3 b=3>
+Each new object that is created is automatically given a name by the system. Object names must be unique within a stack, and are named using a '<#>' followed by a number. To rename an object, or change any of its other attributes, select the <8><BF iT>
+Info</>
+ choice from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ).</>
+</>
+<SUBSEC T ID="subsec:objtypes" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Default Object Types</>
+<SSUBSEC T ID="ssubsec:objoverview" STATUS="HIDDEN">
+<5><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+All HyperNeWS objects share certain common features. The way they are selected, moved and exist in the hierarchy of cards, backgrounds and stacks is identical regardless of object type. Objects are addressed using a two part name: <14><VERBATIM T>
+Stack:Object</>
+ This means that each object must have a unique name within a stack. Two different objects may not have the same name even if they exist on different cards or backgrounds.</>
+<P Tf t=3 b=3>
+All objects may contain PostScript methods which define their behaviour. An object's methods are defined collectively as a <7><IT iT>
+script</>
+ . For details of writing scripts see <REF eT ID="sec:methods" TYPE="SECTION">
+ . To edit an objects script, select the <8><BF iT>
+Script</>
+ option from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ), or alternatively select the <7><IT iT>
+Script</>
+ button from the object's information stack.</>
+<P Tf t=3 b=3>
+Each object type has a different set of attributes which are relevant to that type. However, they all require a unique name identifier, font name and font size. These fields are common across all object types and can be edited from the fields shown below: <DESC T>
+<12><DLABEL T>
+Name</>
+<ITEM T>
+Define a new name for the object. Click the left mouse button in the name field then type the name followed by the return key. Names must be unique and may not contain the following set of characters " .\t()<#>". If the name entered is not unique, a system name will be supplied.</>
+<12><DLABEL T>
+Font</>
+<ITEM T>
+A new font for the object is specified by selecting the font name and type size from two pulldown menus. One menu is labeled with the font style name, the other with the font size. Together they define a font for the text. Click the left mouse button over the box label, drag down and release over the required selection. </>
+</>
+</>
+<P Tf t=3 b=3>
+Each object type has its own editing (Info) stack which is used to change an object's attributes. An edit stack is named by concatenating the object type name with <7><IT iT>
+Info</>
+. For example, the edit stack for <7><IT iT>
+Button</>
+ objects is named <7><IT iT>
+ButtonInfo.</>
+ Each default object, its behaviour and edit stack is described below.</>
+</>
+<SSUBSEC T ID="ssubsec:edittext" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+EditText</>
+<P Tf t=3 b=3>
+EditText objects (see <REF eT ID="fig:edittext" TYPE="FIGURE">
+ ) allow text to be presented in a number of different formats; it may be boxed, editable, scrollable etc. On a stack, only one EditText object is active (in focus) at any one time. Ascii input, with the cursor anywhere on the stack, is directed to the EditText object currently in focus. To change the focus from one EditText object to another, simply click the left mouse button in the desired object. A thin vertical line in reverse video shows which EditText object is in focus. <FIGURE T b=20 t=20 ID="fig:edittext">
+<DRAWING eT FILE="EditText.draw" HEIGHT="172pt" WIDTH="489pt" SCALE="0.5">
+<CAPTION T>
+An example EditText object</>
+</>
+</>
+<P Tf t=3 b=3>
+If the text is scrollable, a scrollbar allows scrolling line at a time, by clicking the left mouse button on the <7><IT iT>
+up arrow</>
+ or <7><IT iT>
+down arrow.</>
+ More than one line can be scrolled by either dragging the scroll position box using the left mouse button, or clicking the mouse in the scrollbar area. If the EditText object is not scrollable, some of the text may not appear if the box is not sufficiently large enough to cover the text. If this occurs then resize the object.</>
+<P Tf t=3 b=3>
+Once a default EditText object has been created from the <8><BF iT>
+New</>
+ menu (see <REF eT ID="fig:newmenu" TYPE="FIGURE">
+ ), it can be modified by entering its details on the <7><IT iT>
+EditTextInfo</>
+ stack (see <REF eT ID="fig:edittextinfo" TYPE="FIGURE">
+ ). To open this stack, select the <8><BF iT>
+Info</>
+ option from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ). <FIGURE T b=20 t=20 ID="fig:edittextinfo">
+<DRAWING eT FILE="EditTextInfo.draw" HEIGHT="348pt" WIDTH="638pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+EditTextInfo</>
+ stack</>
+</>
+</>
+<P Tf t=3 b=3>
+The following specific attributes of the object may be set from this stack: <DESC T>
+<12><DLABEL T>
+Justification</>
+<ITEM T>
+A pulldown menu to select text justification. Initially set and displayed with the label <8><BF iT>
+Left</>
+.</>
+<12><DLABEL T>
+Value</>
+<ITEM T>
+The contents of the text field. Edit this field to show the required text then select the <7><IT iT>
+Set Value</>
+ button to change its value. When entering text, lines are terminated with the return key to force carriage returns in the actual text field. Ignore how the text is formatted in the value field.</>
+<12><DLABEL T>
+Stroke & Fill</>
+<ITEM T>
+Sets text and background color for the text box using a <7><IT iT>
+ColorSelect</>
+ box. The pulldown menu allows a choice of colors including the current pallet color.</>
+<12><DLABEL T>
+Editable</>
+<ITEM T>
+Selects the text to be user editable, otherwise it is read-only. Left click to toggle.</>
+<12><DLABEL T>
+Scrollbar</>
+<ITEM T>
+Makes the text scrollable by adding a scrollbar at the right hand side. Left click to toggle.</>
+<12><DLABEL T>
+Transparent</>
+<ITEM T>
+Results in the text appearing with a transparent background. Resets the Editable, Boxed and Scrollbar checkboxes. Left click to toggle.</>
+<12><DLABEL T>
+Boxed</>
+<ITEM T>
+Causes an enclosing box to be drawn round the text. Left click to toggle.</>
+<12><DLABEL T>
+One line</>
+<ITEM T>
+If set, only a single line of the text box is returned as the message argument when selected by the user. Otherwise the whole text field is returned. </>
+</>
+Details on exactly what is returned by an EditText object under all circumstances can be found in <REF eT ID="table:edittextmess" TYPE="TABLE">
+ in <REF eT ID="ssubsec:objectsends" TYPE="SECTION">
+ .</>
+</>
+<SSUBSEC T ID="ssubsec:button" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Button</>
+<P Tf t=3 b=3>
+Button objects are used to create a button type input selection mechanism. Clicking on a button with the left mouse button causes its current value to be returned. Buttons can take one of four different types: <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Push</>
+ - Pushbuttons have a single state (always 0), and hence can only return a unary message indicating selection.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Check</>
+ - Checkboxes have a binary state (1 or 0), indicated by the presence or absence of a cross in their box.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Transparent</>
+ - Transparent buttons are similar to pushbuttons in that they have a single state (always 0). However they have no visible form on the stack. They can be used to detect user input from a given stack area without the need for a visible form. Note that a transparent button is not the same as an invisible (hidden) button object from which user input is disabled.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1><8><BF iT>
+Drawing</>
+ - Drawing buttons are created using the GoodNeWS drawing tool and pasted onto the stack (see <REF eT ID="subsec:designbuttons" TYPE="SECTION">
+).</>
+</>
+<FIGURE T b=20 t=20 ID="fig:buttons">
+<DRAWING eT FILE="Buttons.draw" HEIGHT="142pt" WIDTH="124pt" SCALE="0.5">
+<CAPTION T>
+Examples of drawing, push, checkbox and transparent button types</>
+</>
+An example of each of the button types is shown in <REF eT ID="fig:buttons" TYPE="FIGURE">
+ The left and right arrows are drawing type buttons. They exist as the template objects <7><IT iT>
+NextButton</>
+ and <7><IT iT>
+PreviousButton</>
+ (see <REF eT ID="ssubsec:objtemplate" TYPE="SECTION">
+ ). Their behaviour has been set up to move to the next or previous card of the stack when they are selected. A transparent button is shown although you can't see it!</>
+<P Tf t=3 b=3>
+Once a default Button object has been created from the <8><BF iT>
+New</>
+ menu, it can be modified by entering its details on the <7><IT iT>
+ButtonInfo</>
+ stack (see <REF eT ID="fig:buttoninfo" TYPE="FIGURE">
+ ). To open this stack, select the <8><BF iT>
+Info</>
+ option from the <8><BF iT>
+Object</>
+ menu. <FIGURE T b=20 t=20 ID="fig:buttoninfo">
+<DRAWING eT FILE="ButtonInfo.draw" HEIGHT="316pt" WIDTH="596pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+ButtonInfo</>
+ stack</>
+</>
+</>
+<P Tf t=3 b=3>
+The following specific attributes of the object may be set from this stack: <DESC T>
+<12><DLABEL T>
+Label</>
+<ITEM T>
+Set the label for the button, ie. the text that appears on the screen. This field only applies to Check and Pushbutton types. </>
+<12><DLABEL T>
+Type</>
+<ITEM T>
+A pull down menu to change the type of the button. Default is Push.</>
+<12><DLABEL T>
+Rounding</>
+<ITEM T>
+Specifies how <7><IT iT>
+rounded</>
+ the corners of the button are to be. Setting to zero gives a rectangular box, while setting to the maximum rounding yields a circular button.</>
+<12><DLABEL T>
+Checkbox</>
+<ITEM T>
+Used to set the size of the checkbox's box. </>
+<12><DLABEL T>
+Stroke & Fill</>
+<ITEM T>
+Defines the text and background color for the button label using a <7><IT iT>
+ColorSelect</>
+ box. This pulldown menu allows a choice of colors including the current pallet color.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:slider" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Slider</>
+<P Tf t=3 b=3>
+Slider objects are used to select an integer value from a sliding scale. The number must lie between a minimum and maximum value. They can appear in two different basic forms: <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>A long rectangle showing the proportional value.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>In a scrollbar form, with a movable ball which can be dragged along the length of the object.</>
+</>
+Examples of sliders are shown in <REF eT ID="fig:sliders" TYPE="FIGURE">
+ . <FIGURE T b=20 t=20 ID="fig:sliders">
+<DRAWING eT FILE="Sliders.draw" HEIGHT="256pt" WIDTH="384pt" SCALE="0.5">
+<CAPTION T>
+Example slider objects</>
+</>
+Once a default slider has been created from the <8><BF iT>
+New</>
+ menu, it can be modified by entering its details on the <7><IT iT>
+SliderInfo</>
+ stack (see <REF eT ID="fig:sliderinfo" TYPE="FIGURE">
+ ). To open this stack, select the <8><BF iT>
+Info</>
+ option from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+). <FIGURE T b=20 t=20 ID="fig:sliderinfo">
+<DRAWING eT FILE="SliderInfo.draw" HEIGHT="316pt" WIDTH="596pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+SliderInfo</>
+ stack</>
+</>
+</>
+<P Tf t=3 b=3>
+The following specific attributes of the object may be set from this stack: <DESC T>
+<12><DLABEL T>
+Stroke, Fill, Value & Inactive</>
+<ITEM T>
+Defines the text, background, active & inactive colors for the slider using <7><IT iT>
+ColorSelect</>
+ boxes. The pulldown menus allow a choice of colors including the current pallet color.</>
+<12><DLABEL T>
+Min</>
+<ITEM T>
+The minimum allowable integer object value.</>
+<12><DLABEL T>
+Value</>
+<ITEM T>
+The current object value. This must be an integer and lie between the minimum and maximum.</>
+<12><DLABEL T>
+Max</>
+<ITEM T>
+The maximum allowable integer value.</>
+<12><DLABEL T>
+Vertical</>
+<ITEM T>
+If selected, the slider is oriented vertically rather than horizontally. Left click to toggle.</>
+<12><DLABEL T>
+Boxed</>
+<ITEM T>
+An enclosing box is drawn round the slider. Left click to toggle.</>
+<12><DLABEL T>
+Show value</>
+<ITEM T>
+Displays the current value on the slider. If reset, slider input is blind, ie. the actual value is not displayed.</>
+<12><DLABEL T>
+Editable</>
+<ITEM T>
+Defines whether the slider can be activated through user input on screen. If set it allows user selection of a new slider value by clicking the left mouse button at the desired point in the scale. Click and drag the left mouse button to view exact values. Editable would need to be disabled when using the slider purely as an output display. Left click to toggle.</>
+<12><DLABEL T>
+Scrollbar</>
+<ITEM T>
+The slider takes on the representation of a window scrollbar. Left click to toggle.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:pulldown" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+PullDown</>
+<P Tf t=3 b=3>
+Pulldown objects are used to define your own pull down menus. They consist of a boxed label which when left clicked will display the menu selections enclosed in a shadowed box. Some examples of pulldown menus are shown in <REF eT ID="fig:pulldowns" TYPE="FIGURE">
+ . <FIGURE T b=20 t=20 ID="fig:pulldowns">
+<DRAWING eT FILE="PullDowns.draw" HEIGHT="154pt" WIDTH="387pt" SCALE="0.5">
+<CAPTION T>
+Examples of pulldown menus</>
+</>
+Drag the mouse down over the required selection. Once a default PullDown object has been created from the <8><BF iT>
+New</>
+ menu, it can be modified by entering its details on the <7><IT iT>
+PullDownInfo</>
+ stack (see <REF eT ID="fig:pulldowninfo" TYPE="FIGURE">
+ ). To open this stack, select the <8><BF iT>
+Info</>
+ option from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+). <FIGURE T b=20 t=20 ID="fig:pulldowninfo">
+<DRAWING eT FILE="PullDownInfo.draw" HEIGHT="356pt" WIDTH="672pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+PullDownInfo</>
+ stack</>
+</>
+</>
+<P Tf t=3 b=3>
+The following attributes of the object may be set from this stack: <DESC T>
+<12><DLABEL T>
+Label</>
+<ITEM T>
+Defines the visible text displayed as a label for the menu. The text can either be fixed, or dynamically updated with the value of the selection.</>
+<12><DLABEL T>
+Menu</>
+<ITEM T>
+The menu edittext box allows the menu selections to be defined. Use a separate line for each selection. Horizontal menu lines can be generated by entering a '-' on a new line. To update the menu click the <8><BF iT>
+Set menu</>
+ button. Don't leave an empty line at the end of the EditText box, otherwise it will appear on the menu.</>
+<12><DLABEL T>
+Fill, Stroke & Shadow</>
+<ITEM T>
+Used to set the background, text and shadow menu colors using ColorSelect boxes. </>
+<12><DLABEL T>
+Shadow size</>
+<ITEM T>
+Used to select a shadow size for the label box. Setting to 0 causes no shadow.</>
+<12><DLABEL T>
+Set label</>
+<ITEM T>
+If set, the menu label is updated to show the value of the selection. Left click to toggle.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:colorselect" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+ColorSelect</>
+<P Tf t=3 b=3>
+ColorSelect objects are used to return a color. It's current color setting is displayed in a box along with a text label. Left click over the object to display a menu. The default menu allows a choice of grey scale colors from white through to black or selection of the current color from the color pallet. An example of a ColorSelect object is shown in <REF eT ID="fig:colorselects" TYPE="FIGURE">
+ . <FIGURE T b=20 t=20 ID="fig:colorselects">
+<DRAWING eT FILE="ColorSelect.draw" HEIGHT="143pt" WIDTH="126pt" SCALE="0.8">
+<CAPTION T>
+An examples of a ColorSelect object</>
+</>
+Once a default ColorSelect object has been created from the <8><BF iT>
+New</>
+ menu, it can be modified by entering its details on the <7><IT iT>
+ColorSelectInfo</>
+ stack (see <REF eT ID="fig:colorselectinfo" TYPE="FIGURE">
+ ). To open this stack, select the <8><BF iT>
+Info</>
+ option from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+). <FIGURE T b=20 t=20 ID="fig:colorselectinfo">
+<DRAWING eT FILE="ColorSelectInfo.draw" HEIGHT="284pt" WIDTH="676pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+ColorSelectInfo</>
+ stack</>
+</>
+</>
+<P Tf t=3 b=3>
+The following attributes of the object may be set from this stack: <DESC T>
+<12><DLABEL T>
+Label</>
+<ITEM T>
+Defines the visible text displayed as a label for the color box.</>
+<12><DLABEL T>
+Stroke</>
+<ITEM T>
+Uses a colorselect box to define the text color for the label.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:canvas" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Canvas</>
+<P Tf t=3 b=3>
+Canvases are used to define an area of the stack which can be used by application programs for their own use. An example use of a canvas is the HyperNeWS Graph Editor shown in <REF eT ID="fig:grapheditor" TYPE="FIGURE">
+. <FIGURE T b=20 t=20 ID="fig:grapheditor">
+<DRAWING eT FILE="GraphEditor.draw" HEIGHT="331pt" WIDTH="552pt" SCALE="0.5">
+<CAPTION T>
+A canvas used in the GraphEditor tool</>
+</>
+Canvases send messages when the cursor enters or leaves the canvas area. Clicking the left mouse button returns a coordinate location within the canvas. Once a default Canvas object has been created using the <8><BF iT>
+New</>
+ menu, it can be modified by entering its details on the <7><IT iT>
+CanvasInfo</>
+ stack (see <REF eT ID="fig:canvasinfo" TYPE="FIGURE">
+ ). To open this stack, select the <8><BF iT>
+Info</>
+ option from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ). <FIGURE T b=20 t=20 ID="fig:canvasinfo">
+<DRAWING eT FILE="CanvasInfo.draw" HEIGHT="316pt" WIDTH="596pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+CanvasInfo</>
+ stack</>
+</>
+</>
+<P Tf t=3 b=3>
+The following specific attributes of the object may be set from this stack: <DESC T>
+<12><DLABEL T>
+Cursor</>
+<ITEM T>
+A pulldown menu used to define the shape of the cursor when it enters the canvas. The default is <7><IT iT>
+xhair</>
+.</>
+<12><DLABEL T>
+Retained</>
+<ITEM T>
+When selected the contents of the object are retained to avoid lengthy updates.</>
+<12><DLABEL T>
+SaveBehind</>
+<ITEM T>
+When selected the screen area behind the object is saved in memory for fast updating.</>
+<12><DLABEL T>
+Stroke & Fill</>
+<ITEM T>
+Defines the text and background color for the canvas using a <7><IT iT>
+ColorSelect</>
+ box. This pulldown menu allows a choice of colors including the current pallet color.</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:visibleobj" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Visible and Invisible items</>
+<P Tf t=3 b=3>
+Items can be visible or invisible. Invisible items do not respond to any user action, however an object can always be selected when the stack is in edit mode even if it is invisible. An item can be made invisible by selecting <8><BF iT>
+Hide</>
+ from the <8><BF iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ). It can be made visible again by selecting <8><BF iT>
+Show</>
+.</>
+</>
+<SUBSEC T ID="subsec:editcards" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Editing Cards</>
+<P Tf t=3 b=3>
+So far we've discussed how you can create and change an item on a single card. You can add more cards using the <8><BF iT>
+New Card</>
+ option from the <8><BF iT>
+Card</>
+ menu (see <REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ). The new card will be added just after the current card. Note that this makes it impossible to add a card before the home card. <FIGURE T b=20 t=20 ID="fig:cardmenu">
+<DRAWING eT FILE="CardMenu.draw" HEIGHT="169pt" WIDTH="212pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+Card</>
+ menu</>
+</>
+</>
+<P Tf t=3 b=3>
+The new card inherits its background from the previously visible card. There is no explicit option which allows you to change the order of the cards once they are created. This means that the order of the cards in the stack is fixed, unless you cut and paste a card to a new position in the stack.</>
+<P Tf t=3 b=3>
+The current card can be deleted by selecting <8><BF iT>
+Delete</>
+ from the <8><BF iT>
+Card</>
+ menu (see <REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ). You can never delete the home card of a stack. This means that the stack will always be at least one card long.</>
+<P Tf t=3 b=3>
+Selecting <8><BF iT>
+Card Info</>
+ from the <8><BF iT>
+Card</>
+ menu will show details of the card on the <7><IT iT>
+CardInfo</>
+ stack (see <REF eT ID="fig:cardinfo" TYPE="FIGURE">
+ ). This stack allows the card's name to be changed and scripts to be defined.</>
+</>
+<SUBSEC T ID="subsec:editbackgrounds" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Editing BackGrounds</>
+<P Tf t=3 b=3>
+To create a new background select the <8><BF iT>
+New BackGround</>
+ option from the <8><BF iT>
+Card</>
+ menu (see <REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ). The current card will get a new background, and any card created after this card will share the same background. </>
+<P Tf t=3 b=3>
+The <8><BF iT>
+BackGround Info</>
+ option from the <8><BF iT>
+Card</>
+ menu will show details of the background on the <7><IT iT>
+BackGroundInfo</>
+ stack (see <REF eT ID="fig:backgroundinfo" TYPE="FIGURE">
+ ). This stack allows a background's name to be changed and scripts to be defined for the background.</>
+</>
+<SUBSEC T ID="subsec:editstacks" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Editing Stacks</>
+<SSUBSEC T ID="ssubsec:savingstacks" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Saving and loading stacks</>
+<P Tf t=3 b=3>
+New stacks are created using the <7><IT iT>
+Create New Stack</>
+ system function (see <REF eT ID="fig:functions" TYPE="FIGURE">
+ ). Unlike cards and backgrounds, it is not possible to change the name of a stack using the <7><IT iT>
+StackInfo</>
+ stack. Stack names are linked to the filename, and are generated automatically. The only way to change the name of a stack is to use the <8><BF iT>
+Save</>
+ or <8><BF iT>
+Save as</>
+ option from the <8><BF iT>
+Stack</>
+ menu (see <REF eT ID="fig:stackmenu" TYPE="FIGURE">
+). You will be asked to specify a stack name if the stack is new (untitled) or when you select the <8><BF iT>
+Save as</>
+ option. <FIGURE T b=20 t=20 ID="fig:stackmenu">
+<DRAWING eT FILE="StackMenu.draw" HEIGHT="175pt" WIDTH="177pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+Stack</>
+ menu</>
+</>
+</>
+<P Tf t=3 b=3>
+To close a stack select <8><BF iT>
+Zap</>
+ from the <8><BF iT>
+<#></>
+ menu (see <REF eT ID="fig:hashmenu" TYPE="FIGURE">
+ ). If any changes have been made to the stack HyperNeWS will ask: <QUOTE T>
+Do you wish to throw away changes to this stack?</>
+If you do not wish to throw away the changes then save the stack. Note that throwing away changes will not cause the memory copy to be changed; the stack will no longer be marked as updated and will not be flagged when exiting HyperNeWS (see <REF eT ID="ssubsec:exit" TYPE="SECTION">
+). The next time the stack is opened it will appear exactly as it was before it was closed.</>
+<P Tf t=3 b=3>
+Using the <8><BF iT>
+Revert</>
+ option allows the stack to be reverted to the current saved file state. This means any current changes made to the stack will be lost. </>
+<P Tf t=3 b=3>
+Don't be afraid to change and save any of the HyperNeWS system stacks. The stacks will be saved in your <8><BF iT>
+Stacks</>
+ directory after you have changed them, and they won't overwrite the existing HyperNeWS stacks. The originals will always be available in the HyperNeWS directory.</>
+</>
+<SSUBSEC T ID="ssubsec:designstack" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Designing a stack</>
+<P Tf t=3 b=3>
+You can easily design your own stack window shape using the GoodNeWS drawing tool. You need to make a stack shape drawing which will form the basic window for the stack. The drawing can include any of the drawing tool features including images and EPS.</>
+<P Tf t=3 b=3>
+Once you have created the stack shape drawing, copy it to the clipboard and use <8><BF iT>
+Paste Shape</>
+ from the <8><BF iT>
+Stack</>
+ menu (see <REF eT ID="fig:stackmenu" TYPE="FIGURE">
+ ) to set the stack window shape. You can also steal a window shape from an existing stack. You can do this using <8><BF iT>
+Copy Shape</>
+ from the <8><BF iT>
+Stack</>
+ menu of the desired stack to copy its shape to the clipboard, then use <8><BF iT>
+Paste Shape</>
+ to change your own stack window. Alternatively to tailor an existing window, you can steal a stack window shape, paste it into the drawing tool, modify it, and then copy it back to your window.</>
+</>
+</>
+<SUBSEC T ID="subsec:designbuttons" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Designing Buttons</>
+<P Tf t=3 b=3>
+It is possible to use a drawing as the button image. Creating your own buttons is easy: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Create a drawing using the GoodNeWS drawing tool.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Combine the whole drawing into a single group.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Copy the drawing to the clipboard.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Select the button which you want to paste the drawing into. A new button is created if no button is selected.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>Paste the drawing into your stack using the <8><BF iT>
+Paste</>
+ option from the <8><BF iT>
+Edit</>
+ menu (see <REF eT ID="fig:editmenu" TYPE="FIGURE">
+ ). The stack of course must be in edit mode.</>
+</>
+</>
+<P Tf t=3 b=3>
+You can specify a sequence of drawings for the button to cycle through each time the button is pressed (see <REF eT ID="fig:buttonimages" TYPE="FIGURE">
+). <FIGURE T b=20 t=20 ID="fig:buttonimages">
+<DRAWING eT FILE="ButtonImages.draw" HEIGHT="182pt" WIDTH="416pt" SCALE="0.5">
+<CAPTION T>
+A sequence of button images</>
+</>
+The different button images can also be selected either through a script or program interface (see <REF eT ID="sec:methods" TYPE="SECTION">
+ and <REF eT ID="sec:language" TYPE="SECTION">
+ ). If the drawing consists of more than one group object, only one of the group objects is shown at once. Every time the user clicks the button the next group object in the sequence is drawn on top of the previous one. Open the <7><IT iT>
+BrowsingHelp</>
+ stack for examples of buttons created from a number of grouped drawings. You can try copying these buttons into the drawing tool to see how they were built.</>
+</>
+<SUBSEC T ID="subsec:template" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Using Template Objects</>
+<SSUBSEC T ID="ssubsec:objtemplate" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Object templates</>
+<P Tf t=3 b=3>
+HyperNeWS uses the stack <7><IT iT>
+NewObjects</>
+ as a template for new objects. The stack (see <REF eT ID="fig:newobjects" TYPE="FIGURE">
+ ) contains all the objects which appear in the <8><BF iT>
+New</>
+ menu (see <REF eT ID="fig:newmenu" TYPE="FIGURE">
+). You can add your own object templates to this stack and assign a relevant name to them. Since the menu is constructed at initialisation time, they will appear named on the <8><BF iT>
+New</>
+ menu the next time HyperNeWS is restarted. <FIGURE T b=20 t=20 ID="fig:newobjects">
+<DRAWING eT FILE="NewObjects.draw" HEIGHT="432pt" WIDTH="672pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+NewObjects</>
+ stack</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:stacktemplate" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Stack templates</>
+<P Tf t=3 b=3>
+The stack called <7><IT iT>
+Untitled</>
+ serves as a template for newly created stacks (see <REF eT ID="fig:newstack" TYPE="FIGURE">
+ ). A copy of this stack is created when you select the <7><IT iT>
+Create New Stack</>
+ system function. You can edit and tailor this stack into your own format, so that each newly created stack will be in your own preferred style.</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:hierarchy" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Class and object hierarchy</>
+<SUBSEC T ID="subsec:objhierarchy" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+The object hierarchy</>
+<P Tf t=3 b=3>
+Up to this point we have discussed a number of HyperNeWS objects namely stacks, backgrounds, cards, and the six default object types; buttons, sliders, edittext, pulldown, colorselect and canvases. All of the above make up the HyperNeWS object hierarchy. This hierarchy is a fixed structure and is shown in the figure below: <FIGURE T b=20 t=20 ID="fig:objects">
+<DRAWING eT FILE="ObjectHierarchy.draw" HEIGHT="300pt" WIDTH="244pt" SCALE="0.6">
+<CAPTION T>
+The HyperNeWS object hierarchy</>
+</>
+The six default object types are referred to as <8><BF iT>
+card objects.</>
+ All objects have their own unique edit stack, as described in <REF eT ID="sec:design" TYPE="SECTION">
+ . Card objects have a card as a parent, which in turn has a background as a parent. Each background has the stack itself as a parent. This parent hierarchy is an integral part of the message passing strategy; when an object receives a message if it cannot handle it, the message is sent on to the object's parent. For details of HyperNeWS message passing see <REF eT ID="sec:messagepassing" TYPE="SECTION">
+ . Card objects by default have the card as their immediate parent. This may be changed however by attaching the object either to its background, or to the stack itself. This can be achieved through selecting the <8><BF iT>
+To Background</>
+ or <8><BF iT>
+To Stack</>
+ option from the selected object's <7><IT iT>
+Object</>
+ menu (see <REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ). When a card object is attached to its background then the background becomes its immediate parent, while attaching it to the stack makes the stack its immediate parent.</>
+</>
+<SUBSEC T ID="subsec:classhierarchy" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+The class hierarchy</>
+<P Tf t=3 b=3>
+ The class hierarchy is more complex than the object hierarchy as shown in the figure below. Classes shown in gray represent the class of actual objects, showing where they they reside in the hierarchy. <FIGURE T b=20 t=20 ID="fig:classes">
+<DRAWING eT FILE="ClassHierarchy.draw" HEIGHT="342pt" WIDTH="395pt" SCALE="0.6">
+<CAPTION T>
+The HyperNeWS class hierarchy</>
+</>
+All objects belong at some position in the class hierarchy. An object's position defines which set of methods and instance variables are accessible. Each of the classes methods and variables are available to its children.</>
+<P Tf t=3 b=3>
+All objects share a common <7><IT iT>
+RootObject</>
+ and <7><IT iT>
+GraphObject</>
+ class. The <7><IT iT>
+CardObject</>
+ class defines common operations for the six card objects types. The remaining object types -- stacks, backgrounds and cards are all basically holders for card objects. Logically, the hierarchy should contain a class <7><IT iT>
+ObjectHolder</>
+, say, the parent of stacks, backgrounds and cards (see <REF eT ID="fig:logicalclasses" TYPE="FIGURE">
+ ). <FIGURE T b=20 t=20 ID="fig:logicalclasses">
+<DRAWING eT FILE="LogicalHierarchy.draw" HEIGHT="105pt" WIDTH="381pt" SCALE="0.6">
+<CAPTION T>
+The ``logical'' class hierarchy</>
+</>
+However, this class encapsulates all of what a background is, and would result in an empty background class. Therefore this class is not included and the hierarchy exists as shown in <REF eT ID="fig:classes" TYPE="FIGURE">
+ .</>
+<P Tf t=3 b=3>
+The function of each class is described below: <DESC T>
+<12><DLABEL T>
+RootObject</>
+<ITEM T>
+Holds the basic object structure and includes routines for creating and destroying an object, and for passing messages through the class hierarchy.</>
+<12><DLABEL T>
+GraphObject</>
+<ITEM T>
+Holds an objects graphical information and script handling, which is common to all objects.</>
+<12><DLABEL T>
+BackGround</>
+<ITEM T>
+Defines routines and variables for holding, cutting and pasting objects which are common to backgrounds, stacks and cards.</>
+<12><DLABEL T>
+Stack</>
+<ITEM T>
+Defines all editing operations, window management, and overall control. All events from NeWS are handled at the stack class level.</>
+<12><DLABEL T>
+Card</>
+<ITEM T>
+Routines and variables specific to card objects.</>
+<12><DLABEL T>
+CardObject</>
+<ITEM T>
+Routines and variables common to all six basic object types. </>
+<12><DLABEL T>
+Button, EditText, Slider, PullDown, ColorSelect & Canvas</>
+<ITEM T>
+Define operations specific to a particular card object type.</>
+</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:messagepassing" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Message passing</>
+<SUBSEC T ID="subsec:mpintro" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+HyperNeWS uses the object-oriented paradigm of objects, classes and message passing. Messages may be passed between any HyperNeWS objects. If the receiving object cannot handle the message, it is sent on to its parent. The parent then either handles it or passes it up the hierarchy. If at the stack level the message cannot be handled, it is sent on to a client program (if one exists) connected to the stack. Otherwise no action occurs. <REF eT ID="sec:language" TYPE="SECTION">
+ discusses how to connect HyperNeWS with client programs. To see what messages are being passed in the system, turn message logging on (see <REF eT ID="ssubsec:sysinfo" TYPE="SECTION">
+ ). <REF eT ID="fig:messagepassing" TYPE="FIGURE">
+ shows how events are passed through the HyperNeWS object hierarchy. <FIGURE T b=20 t=20 ID="fig:messagepassing">
+<DRAWING eT FILE="events.draw" HEIGHT="396pt" WIDTH="487pt" SCALE="0.5">
+<CAPTION T>
+The way events are passed through the object hierarchy</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:psstate" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+The PostScript environment</>
+<P Tf t=3 b=3>
+NeWS is a multi-processing system, which makes it both very powerful and potentially difficult to use. The core HyperNeWS system tries to make life as simple as possible for the programmer by ensuring that only one thread of control is active at any one time. This means that the system does not use the <15><VERB iT>
+pause</>
+ primitive, and that whenever a process is forked for animated interaction, the calling process waits for it.</>
+<P Tf t=3 b=3>
+When the system is inactive and waiting for input each canvas has an event-manager process waiting for input. If clients are attached each client has a PostScript process listening on its input stream. When an event arrives, the relevant canvas or client forks a process to handle it. This process runs without pauses. It can take action on any stack.</>
+<P Tf t=3 b=3>
+Passing a message from one object to another and the subsequent return of control has the following effect on the PostScript environment of the active process: <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>The <7><IT iT>
+graphics state</>
+ is unchanged</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>The <7><IT iT>
+execution stack</>
+ is preserved</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>The <7><IT iT>
+dictionary stack</>
+ maintains the system, GoodNeWS and HyperNeWS dictionaries. The current object's dictionary is popped and the dictionary of the object receiving the message is stacked in it's place.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>The <7><IT iT>
+operand stack</>
+ is cleared and the message arguments are stacked for the receiving object. This means that any data on the operand stack before a message is sent is not accessible to the receiving object.</>
+</>
+<REF eT ID="fig:psstate" TYPE="FIGURE">
+ illustrates the changes that take place in the PostScript environment when a message is sent. <FIGURE T b=20 t=20 ID="fig:psstate">
+<DRAWING eT FILE="PSstate.draw" HEIGHT="396pt" WIDTH="578pt" SCALE="0.5">
+<CAPTION T>
+The PostScript state during message passing</>
+</>
+On return, the sender's object dictionary is reinstated and the operand stack is returned to it's previous state, prior to the call. Note therefore, that sending a message to an object CANNOT be used as function call to return values. Message passing is not reliable in that it is not possible to find out whether or not a message was handled.</>
+</>
+<SUBSEC T ID="subsec:newsevents" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Events from NeWS</>
+<SSUBSEC T ID="ssubsec:newsevntover" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+Events from NeWS are all handled at the stack level. On receiving mouse or keyboard input the stack decides what action to take. <REF eT ID="table:newsevents" TYPE="TABLE">
+ illustrates stack level decisions and actions performed. <TTABLE T b=20 t=20 NCOLS="|c|c|c|c|" ID="table:newsevents">
+<CAPTION T>
+Stack level handling of NeWS events</>
+<TABCONT T>
+<HEADROW T>
+<ROWEL iT>
+NeWS event</>
+ <ROWEL iT>
+Location</>
+ <ROWEL iT>
+Situation</>
+ <ROWEL iT>
+Action</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Left click</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Control key held down</>
+ <ROWEL iT>
+Toggle edit mode</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Left click</>
+ <ROWEL iT>
+Card object</>
+ <ROWEL iT>
+Edit mode</>
+ <ROWEL iT>
+Select object</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Left click</>
+ <ROWEL iT>
+Card object</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+/OnMouse to object</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Left click</>
+ <ROWEL iT>
+Stack</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+/OnMouse to card</>
+ </>
+<13><ROW T>
+<HLINE eT>
+</>
+<13><ROW T>
+<ROWEL iT>
+Middle click</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+--</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Middle click</>
+ <ROWEL iT>
+Card object</>
+ <ROWEL iT>
+Edit mode</>
+ <ROWEL iT>
+Select object</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Middle drag</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+Stack moved</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Middle drag</>
+ <ROWEL iT>
+Card object</>
+ <ROWEL iT>
+Edit mode</>
+ <ROWEL iT>
+Object moved</>
+ </>
+<13><ROW T>
+<HLINE eT>
+</>
+<13><ROW T>
+<ROWEL iT>
+Right click</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+Short menu</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Right click</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Edit mode</>
+ <ROWEL iT>
+Long menu</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Right click</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Edit + Obj selected</>
+ <ROWEL iT>
+Object long menu</>
+ </>
+<13><ROW T>
+<HLINE eT>
+</>
+<13><ROW T>
+<ROWEL iT>
+Ascii char</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+/OnAscii(char) to focus</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Ascii char</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+Edit mode</>
+ <ROWEL iT>
+--</>
+ </>
+<13><ROW T>
+<HLINE eT>
+</>
+<13><ROW T>
+<ROWEL iT>
+Enter</>
+ <ROWEL iT>
+Card</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+/OnMouseEnter to card</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Exit</>
+ <ROWEL iT>
+Card</>
+ <ROWEL iT>
+Browse mode</>
+ <ROWEL iT>
+/OnMouseExit to card</>
+ </>
+</>
+</>
+</>
+<P Tf t=3 b=3>
+From <REF eT ID="table:newsevents" TYPE="TABLE">
+ it is worth noting the following points: <ITEMIZE T>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>Clicking the left mouse button over a card object (in browse mode) sends that object an <8><BF iT>
+OnMouse</>
+ message. The following section describes what action is taken by each basic object type on receipt of the <8><BF iT>
+OnMouse</>
+ message.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>Only one EditText object is in focus at any given time. Ascii input (via the <8><BF iT>
+OnAscii</>
+ message) is directed to the currently active EditText object (if one exists and is editable), otherwise the input is sent to the card.</>
+<ITEM T>
+<16><MARK display="4" eT>
+<1>Canvas objects are an exception in that they do not receive an <8><BF iT>
+OnMouse</>
+ message. In browse mode, moving the cursor into and out from the canvas generates the messages <8><BF iT>
+OnEnter</>
+ and <8><BF iT>
+OnExit</>
+. When inside the canvas, clicking one of the mouse buttons sends a <8><BF iT>
+OnLeft, OnMiddle</>
+ or <8><BF iT>
+OnRight</>
+ message to the canvas object.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:objectsends" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Message to a card object</>
+<P Tf t=3 b=3>
+This section describes what messages and arguments are sent to the card object by itself, when it receives an <8><BF iT>
+OnMouse</>
+ message. <DESC T>
+<12><DLABEL T>
+Push, Transparent buttons</>
+<ITEM T>
+Sends itself the <8><BF iT>
+Action</>
+ message with value <8><BF iT>
+0</>
+.</>
+<12><DLABEL T>
+Checkbox</>
+<ITEM T>
+Sends itself the <8><BF iT>
+Action</>
+ message with an argument toggling between <8><BF iT>
+1</>
+ and <8><BF iT>
+0</>
+ indicating the presence or absence of a check in the box.</>
+<12><DLABEL T>
+DrawingButton</>
+<ITEM T>
+Value rotates in sequence from 0 through N-1, where N is the number of drawings representing the button. A button with four positions would return 0, 1, 2, 3, 0, 1, ... on respective clicks. The value is sent as the argument of the <8><BF iT>
+Action</>
+ message.</>
+<12><DLABEL T>
+Slider</>
+<ITEM T>
+If <7><IT iT>
+editable</>
+ is set, then the new value of the slider is returned as the argument to the <8><BF iT>
+Action</>
+ message.</>
+<12><DLABEL T>
+PullDown</>
+<ITEM T>
+Sends itself the menu selection as a string argument to the <8><BF iT>
+Action</>
+ message.</>
+<12><DLABEL T>
+ColorSelect</>
+<ITEM T>
+Colours are represented as an array of four values (red, green, blue and a grayscale), each ranging from 0 to 1. A colour is returned as a four element array argument to the <8><BF iT>
+Action</>
+ message.</>
+<12><DLABEL T>
+Canvas</>
+<ITEM T>
+Canvas objects do not receive the <8><BF iT>
+OnMouse</>
+ message, however they generate a number of different messages each without arguments. Moving the cursor into a canvas causes the <8><BF iT>
+OnEnter</>
+ message, moving out sends <8><BF iT>
+OnExit</>
+. While inside a canvas, clicking left, middle or right mouse buttons sends the messages <8><BF iT>
+OnLeft, OnMiddle</>
+ or <8><BF iT>
+OnRight</>
+ to be sent.</>
+<12><DLABEL T>
+EditText</>
+<ITEM T>
+EditText objects can be set up to return a single word (in the <8><BF iT>
+WordAction</>
+ message) or a whole line of text (in the <8><BF iT>
+Action</>
+ message). What is returned is a function of whether the text is <7><IT iT>
+editable, one line</>
+ and whether a <7><IT iT>
+single</>
+ or <7><IT iT>
+double</>
+ click is performed. <REF eT ID="table:edittextmess" TYPE="TABLE">
+illustrates exactly what is returned.</>
+</>
+<TTABLE T b=20 t=20 NCOLS="|c|c|c|c|" ID="table:edittextmess">
+<CAPTION T>
+EditText messages</>
+<TABCONT T>
+<HEADROW T>
+<ROWEL iT>
+Editable</>
+ <ROWEL iT>
+One line</>
+ <ROWEL iT>
+Click</>
+ <ROWEL iT>
+Result</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+yes</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+single</>
+ <ROWEL iT>
+--</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+yes</>
+ <ROWEL iT>
+--</>
+ <ROWEL iT>
+double</>
+ <ROWEL iT>
+WordAction(word)</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+no</>
+ <ROWEL iT>
+yes</>
+ <ROWEL iT>
+single</>
+ <ROWEL iT>
+--</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+no</>
+ <ROWEL iT>
+yes</>
+ <ROWEL iT>
+double</>
+ <ROWEL iT>
+Action(line)</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+no</>
+ <ROWEL iT>
+no</>
+ <ROWEL iT>
+single</>
+ <ROWEL iT>
+Action(line)</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+no</>
+ <ROWEL iT>
+no</>
+ <ROWEL iT>
+double</>
+ <ROWEL iT>
+Action(line) + WordAction(word)</>
+ </>
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:changebehaviour" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Changing default object behaviour</>
+<P Tf t=3 b=3>
+The default behaviour of any HyperNeWS object may be redefined by the user. This can be performed by writing your own methods to handle messages that are sent to an object. Making use of the object hierarchy, by defining your own response to a message you can intercept its default behaviour. This is done by defining a PostScript executable procedure (or method) for a particular message. See <REF eT ID="sec:methods" TYPE="SECTION">
+ for further details on writing methods within an object's <7><IT iT>
+script</>
+.</>
+<P Tf t=3 b=3>
+Common messages sent to objects, which may be redefined include: <DESC T>
+<12><DLABEL T>
+Action</>
+<ITEM T>
+Sent to all card objects except canvases, when the object receives an <8><BF iT>
+OnMouse</>
+ message as the result of left mouse click. It returns the object's current value.</>
+<12><DLABEL T>
+WordAction</>
+<ITEM T>
+Sent to EditText objects as the result of a double click. It returns the actual word selected from the text, making it useful for <7><IT iT>
+hypertext</>
+ functions.</>
+<12><DLABEL T>
+OnMouse</>
+<ITEM T>
+Sent to card objects (not canvases) as the result of a left mouse click. Redefining this method will override the default behaviour described in <REF eT ID="ssubsec:objectsends" TYPE="SECTION">
+ .</>
+<12><DLABEL T>
+OnAscii</>
+<ITEM T>
+Sent to either the currently focused EditText object, or to the current card when keyboard input is typed. One message is sent for each character, with the character code as its argument.</>
+<12><DLABEL T>
+OnEnter, OnExit, OnLeft, OnMiddle, OnRight</>
+<ITEM T>
+Specific to canvas objects. None of the messages have any arguments.</>
+<12><DLABEL T>
+OnInit</>
+<ITEM T>
+Sent to a stack when it is first loaded into memory.</>
+<12><DLABEL T>
+OnOpen</>
+<ITEM T>
+Sent to a stack when it is opened, then sent on to the visible card, its background and all the objects on the card. When moving from one card to another, the new card and all objects on it receive the <8><BF iT>
+OnOpen</>
+ message. It is sent to an object whenever it becomes visible.</>
+<12><DLABEL T>
+OnClose</>
+<ITEM T>
+The complement of the <8><BF iT>
+OnOpen</>
+ message, it is sent to an object before it disappears. When moving from one card to another, all objects on the old card, then the card itself receive the message. When closing a stack the card objects, card, background and finally the stack itself receive the <8><BF iT>
+OnClose</>
+ message.</>
+</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:methods" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Writing HyperNeWS methods</>
+<SUBSEC T ID="subsec:methodsover" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+Methods have to be written in PostScript. For those not familiar with the language it is suggested you take a look at the two Adobe Systems Incorporated textbooks; ``PostScript Tutorial and Cookbook'' <CITE iT>
+pscookbook</>
+and the ``PostScript Language Reference Manual.'' <CITE iT>
+psrefman</>
+ before continuing with this section.</>
+<P Tf t=3 b=3>
+A number of system methods are defined. These include functions for addressing objects, sending messages, creating new objects and setting object instance variables. See <REF eT ID="subsec:sysobjmethods" TYPE="SECTION">
+ for a description of the applicable methods and <REF eT ID="subsec:sysobjinstances" TYPE="SECTION">
+ for a description of relevant instance variables. Both the system methods and the instance variables are organised by class type, with parent methods and variables inherited by the class below.</>
+</>
+<SUBSEC T ID="subsec:scripts" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Scripts</>
+<P Tf t=3 b=3>
+Methods are defined collectively for an object using a Script. They are defined for card objects, cards, backgrounds and stacks alike all of which use the same <7><IT iT>
+ScriptInfo</>
+ stack (see <REF eT ID="fig:scriptinfo" TYPE="FIGURE">
+). <FIGURE T b=20 t=20 ID="fig:scriptinfo">
+<DRAWING eT FILE="ScriptInfo.draw" HEIGHT="384pt" WIDTH="700pt" SCALE="0.5">
+<CAPTION T>
+The <7><IT iT>
+ScriptInfo</>
+ stack</>
+</>
+The figure shows a script containing four definitions; <7><IT iT>
+Action, NextCard, PrevCard</>
+ and <7><IT iT>
+SetSlider</>
+ for the <7><IT iT>
+pushbutton</>
+ object on the <7><IT iT>
+ExampleObjects</>
+ stack. When the button is pressed, the resulting <8><BF iT>
+Action</>
+ message is handled by the object, causing the text message (hello world) to be printed on the console before setting the slider object (<#>10) to the value 69.</>
+<P Tf t=3 b=3>
+The procedure for opening the ScriptInfo stack for each basic object type is as follows: <DESC T>
+<12><DLABEL T>
+Stack</>
+<ITEM T>
+Open the <7><IT iT>
+StackInfo</>
+ stack, via the Stack menu (<REF eT ID="fig:stackmenu" TYPE="FIGURE">
+ ), and select the <7><IT iT>
+Script</>
+ button.</>
+<12><DLABEL T>
+BackGround</>
+<ITEM T>
+Open the <7><IT iT>
+BackGroundInfo</>
+ stack, via the Card menu (<REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ), and select the <7><IT iT>
+Script</>
+ button.</>
+<12><DLABEL T>
+Card</>
+<ITEM T>
+Open the <7><IT iT>
+CardInfo</>
+ stack, via the Card menu (<REF eT ID="fig:cardmenu" TYPE="FIGURE">
+ ), and select the <7><IT iT>
+Script</>
+ button.</>
+<12><DLABEL T>
+Card object</>
+<ITEM T>
+Either open the object's <7><IT iT>
+Info</>
+ stack, via the Object menu (<REF eT ID="fig:objectmenu" TYPE="FIGURE">
+ ), and select the <7><IT iT>
+Script</>
+ button, or you can select <8><BF iT>
+Script</>
+ directly from the Object menu.</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:syntex" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Syntax</>
+<P Tf t=3 b=3>
+Methods are represented in terms of PostScript procedure definitions. Each procedure must have a unique key, enclosed by curly brackets '{}' and defined using the <8><BF iT>
+def</>
+ operator as shown below: <14><VERBATIM T>
+/Keyname  {
+      ... postscript code ...
+} def</>
+The postscript code is executed when the object receives a message whose name matches the procedure's name. Scripts are a mechanism for defining dictionary key/value pairs for an object. All PostScript constructs must be defined using the <8><BF iT>
+def</>
+ operator.</>
+<P Tf t=3 b=3>
+Each method must have a unique name within the object. Objects are implemented using PostScript dictionaries, holding scripts as key/value entries. When an object receives a message, the object's dictionary will be held as the current dictionary on the dictionary stack. This means that one method can reference another definition by its key name as illustrated in <REF eT ID="fig:scriptinfo" TYPE="FIGURE">
+ . Here the <8><BF iT>
+Action</>
+ method calls <8><BF iT>
+SetSlider</>
+ by referencing it by name. You cannot define a method with the same name as an existing GoodNeWS or HyperNeWS <7><IT iT>
+system method.</>
+ If you attempt to do this, you will be informed which methods are illegally named and be forced to change them.</>
+</>
+<SUBSEC T ID="subsec:script-exs" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Some example scripts</>
+<P Tf t=3 b=3>
+In many cases it is not necessary to write your own scripts. If you are using a HyperNeWS stack as a panel with mouse sensitive objects on it, then the default <15><VERB iT>
+/Action</>
+ message received by the object provides enough information for the client to act on. Consider a slider (named <15><VERB iT>
+slide</>
+) that has its value set by the user to 35. The default message which the slider sends itself is <15><VERB iT>
+35 Action</>
+. Since no object has an <15><VERB iT>
+/Action</>
+ method built-in this message will trickle up to the client, which will be told that the message was sent by the slider. If we wish to give this message another name (<15><VERB iT>
+ValueChanged</>
+), this can be done by the following script in the slider object. <14><VERBATIM T>
+/Action { % integer --
+    [exch] /ValueChanged Self Send
+} def</>
+Notice that we send the message back to the slider. This is the best thing to do in general, as it allows us to take advantage of the object hierarchy. Every object above the slider, including the slider itself, will now have an opportunity to intercept this message, and either act on it or change it before it reaches the client.</>
+<P Tf t=3 b=3>
+This example was somewhat contrived. There are occasions when actions can be handled more conveniently inside HyperNeWS, than from the client. Let us assume that we have a stack with several cards each of which contains a set of objects for providing the client with parameters. There is no need for the client to know that there is more than one card. A button on the first card, with a label saying ``remote'' for instance can move us to a card where all the ``remote'' parameters are organised. Let us assume that we have named this card <15><VERB iT>
+remote<_>card</>
+. The button script could then be <14><VERBATIM T>
+/Action { % number --
+    [/remote<_>card] GotoCard ParentSend
+} def</>
+Notice that in this case we don't send the message to the button itself, since <15><VERB iT>
+GotoCard</>
+ is a system message that you shouldn't override. In fact we could (if we know the inside of HyperNeWS well) send the message directly to the stack, which handles this message: <14><VERBATIM T>
+/Action { % number --
+    [/remote<_>card] /GotoCard MyStack Send</>
+</>
+<P Tf t=3 b=3>
+Finally, a word of warning about writing scripts when clients are around. In the previous example you might be tempted to also send a message to the client asking it to set up appropriate values for the objects on the remote card. The script might be something like: <14><VERBATIM T>
+/Action { % integer --
+    NIL /SetUpRemote ClientSend
+    [/remote<_>card] /GotoCard ParentSend</>
+This is a big mistake! The problem is that the client is a separate process, so that you have no way of knowing whether you will go to the card first, set the values first or do both together. With two processes going on simultaneously HyperNeWS can end up in a peculiar state. In a case like this you should get the client to first set the values and then move to the card. </>
+</>
+</>
+<SECTION T f=15 ID="sec:systemscripts" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+System methods and instance variables</>
+<SUBSEC T ID="subsec:addressing" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Addressing Objects</>
+<P Tf t=3 b=3>
+<FUNCS T>
+<PSFUN T ID="FindStack" CLASS="Addressing">
+<ARGS iT>
+stackname</>
+<ARGS iT>
+stack/null</>
+<DCR iT>
+<P Tf t=3 b=3>
+It takes a stackname and finds the corresponding stack. If the stack cannot be found, it returns null. The stack is automatically loaded if it is not in memory already.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+null returned if the stack cannot be found.</>
+</>
+<SEE T>
+<REF eT ID="MyStack" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="FindObject" CLASS="Addressing">
+<ARGS iT>
+stack/stackname objectname</>
+<ARGS iT>
+object/null</>
+<DCR iT>
+<P Tf t=3 b=3>
+Finds an object within the address space of a stack. This routine is used to find cards and all object types on a stack. It takes the stack or stackname and the name of the object as arguments, and returns the object or null.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+null returned if the object cannot be found</>
+</>
+<SEE T>
+<REF eT ID="Self" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="MyStack" CLASS="Addressing">
+<ARGS iT>
+--</>
+<ARGS iT>
+stack</>
+<DCR iT>
+<P Tf t=3 b=3>
+Returns the current stack object without needing to explicitly know its name.</>
+</>
+<SEE T>
+<REF eT ID="FindStack" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="Self" CLASS="Addressing">
+<ARGS iT>
+--</>
+<ARGS iT>
+object</>
+<DCR iT>
+<P Tf t=3 b=3>
+Returns the current object, without needing to explicitly know its name.</>
+</>
+<SEE T>
+<REF eT ID="FindObject" TYPE="FUNC">
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:sendingmess" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Sending Messages</>
+<P Tf t=3 b=3>
+<FUNCS T>
+<PSFUN T ID="Send" CLASS="MessagePassing">
+<ARGS iT>
+[arglist] messagename object</>
+<ARGS iT>
+--</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the message <7><IT iT>
+messagename</>
+ to the <7><IT iT>
+object</>
+. A message name must be a PostScript name beginning with a '/'. The arguments must be enclosed in an array, and appear on the stack when executing the object's method. If no arguments are required use an empty array (defined as <8><BF iT>
+NIL</>
+ ). Use the object addressing methods (see <REF eT ID="subsec:addressing" TYPE="SECTION">
+ ) to locate an object.</>
+</>
+<ERRS T>
+</>
+<SEE T>
+<REF eT ID="ParentSend" TYPE="FUNC">
+<REF eT ID="ClientSend" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="ParentSend" CLASS="MessagePassing">
+<ARGS iT>
+[arglist] messagename</>
+<ARGS iT>
+--</>
+<DCR iT>
+<P Tf t=3 b=3>
+Equivalent to <REF eT ID="Send" TYPE="FUNC">
+ except that <7><IT iT>
+messagename</>
+ is sent to the parent of the object. A message name must be a PostScript name beginning with a '/'. The arguments must be enclosed in an array, and appear on the stack when executing the object's method. If no arguments are required use an empty array (defined as <8><BF iT>
+NIL</>
+ ).</>
+</>
+<SEE T>
+<REF eT ID="Send" TYPE="FUNC">
+<REF eT ID="ClientSend" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="ClientSend" CLASS="MessagePassing">
+<ARGS iT>
+[arglist] messagename</>
+<ARGS iT>
+--</>
+<DCR iT>
+<P Tf t=3 b=3>
+Send the message <7><IT iT>
+messagename</>
+ directly to the connected client. A message name must be PostScript name beginning with a '/'. If no client is connected then no action occurs. The arguments must be enclosed in an array. If no arguments are required use an empty array (defined as <8><BF iT>
+NIL</>
+ ). See the relevant client programming section for details on the format of the received message and arguments.</>
+</>
+<ERRS T>
+</>
+<SEE T>
+<REF eT ID="Send" TYPE="FUNC">
+<REF eT ID="ParentSend" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="SendAll" CLASS="MessagePassing">
+<ARGS iT>
+[arglist] messagename [objectlist]</>
+<ARGS iT>
+--</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the message <7><IT iT>
+messagename</>
+ to each object in turn. The message name must be a PostScript name beginning with a '/'. The arguments and objects must both be enclosed in an array. If no arguments are required use an empty array (defined as <8><BF iT>
+NIL</>
+ ). Use the object addressing methods (see <REF eT ID="subsec:addressing" TYPE="SECTION">
+ ) to locate an object.</>
+</>
+<SEE T>
+<REF eT ID="Send" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="QuickSend" CLASS="MessagePassing">
+<ARGS iT>
+messagename object</>
+<ARGS iT>
+--</>
+<DCR iT>
+<P Tf t=3 b=3>
+This routine is for system use only. It sends the message <7><IT iT>
+messagename</>
+ to the object without any arguments. You must be sure the object can handle the message, otherwise an error will occur. Message names must be PostScript nametypes beginning with a '/'. Use the object addressing methods (see <REF eT ID="subsec:addressing" TYPE="SECTION">
+ ) to first locate an object.</>
+</>
+<SEE T>
+<REF eT ID="Send" TYPE="FUNC">
+</>
+</>
+<PSFUN T ID="SuperDo" CLASS="MessagePassing">
+<ARGS iT>
+messagename</>
+<ARGS iT>
+--</>
+<DCR iT>
+<P Tf t=3 b=3>
+Execute the indicated class method. This is useful when the method has also been defined in the instance of the object. Note this is not a SuperSend!</>
+</>
+</>
+</>
+</>
+</>
+</>
+<SECTION T f=15 ID="sec:language" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+Interfacing HyperNeWS to Client Programs</>
+<SUBSEC T ID="subsec:langoverview" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Overview</>
+<P Tf t=3 b=3>
+The client interface with HyperNeWS is implemented using Unix sockets. This low-level interface is implemented in 'C', so any language that has a standard 'C' interface can be linked in to the low level routines. The client program sends short PostScript programs over this socket to the server where they are executed. The client may in fact be running on a separate machine as sockets work across a network.</>
+<P Tf t=3 b=3>
+Communication must be established at two levels: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>A client program must establish low level communication with HyperNeWS over a socket. This enables messages to be sent and received. However, this level is too general and access must be constrained.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>The client once connected at a low level, must establish communication with each required stack. </>
+</>
+</>
+<P Tf t=3 b=3>
+The sending and receiving of messages to and from HyperNeWS requires some knowledge of PostScript. A set of higher level routines have been implemented to make this communication simpler. These routines are available in the languages 'C' and Quintus Prolog. These routines form a basic set of common functions for program communication. However, if some desired functionality is not available, you are free to augment the basic set by adding your own routines.</>
+</>
+</>
+<SECTION T f=15 ID="sec:prolog" STATUS="SHOWN">
+<3><TI Tl b=20 t=20>
+The Prolog Interface</>
+<SUBSEC T ID="subsec:prologintro" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Introduction</>
+<P Tf t=3 b=3>
+This section describes the interface between Quintus Prolog and HyperNeWS. Predicates exist to send PostScript code to HyperNeWS and interpret messages received. An event loop and message handler are provided to allow the programmer a template for interpreting messages. A simple example program is given in <REF eT ID="subsec:exprog" TYPE="SECTION">
+ . This interface is based on the C-interface described in <REF eT ID="sec:hn-c-intf" TYPE="SECTION">
+ .</>
+</>
+<SUBSEC T ID="subsec:startprolog" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Getting Prolog started</>
+<P Tf t=3 b=3>
+The necessary interface routines are loaded into Prolog as follows: <14><VERBATIM T>
+:- ensure<_>loaded('<>$HNHOME>/intf/prolog/interface.pl').</>
+where <7><IT iT>
+$HNHOME</>
+ is the environment variable for the HyperNeWS home directory on your system. It should be expanded to an absolute path name for use with the <8><BF iT>
+ensure<_>loaded</>
+ predicate. These routines already exist in a compiled form as a saved Prolog state, which can be started with the command: <14><VERBATIM T>
+hnprolog</>
+The following routines are used to start, stop and run the HyperNeWS interface: <FUNCS T>
+<PLFUN T ID="hn_start/0" FUNCTOR="hn_start" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+This command starts the HyperNeWS interface. If HyperNeWS is already running, Prolog connects to it. Otherwise it will start HyperNeWS. Do not attempt to make a saved state of your Prolog program after having called this routine. This routine gives the client program the default name <8><BF iT>
+prolog</>
+.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the communication cannot be made successfully with HyperNeWS.</>
+</>
+<SEE T>
+<REF eT ID="hn_start/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_start/1" FUNCTOR="hn_start" ARITY="1">
+<ARGS iT>
+(+Name)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Performs the same function as <REF eT ID="hn_start/0" TYPE="FUNC">
+ except that the name of the client program is supplied as the atom <7><IT iT>
+Name</>
+.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the communication cannot be made successfully with HyperNeWS.</>
+</>
+<SEE T>
+<REF eT ID="hn_start/0" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_stop/0" FUNCTOR="hn_stop" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+This routine disconnects Prolog from HyperNeWS. However, it does not kill HyperNeWS. It is safe to make a saved state of your Prolog program after calling this routine.</>
+</>
+</>
+<PLFUN T ID="hn_run/0" FUNCTOR="hn_run" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+This routine receives messages from HyperNeWS within an event loop. It calls the routine <REF eT ID="hn_read/1" TYPE="FUNC">
+ to wait for user input then <REF eT ID="hn_message/3" TYPE="FUNC">
+ to process the message received.</>
+</>
+<SEE T>
+<REF eT ID="hn_run/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_run/1" FUNCTOR="hn_run" ARITY="1">
+<ARGS iT>
+(+TimeOut)</>
+<DCR iT>
+<P Tf t=3 b=3>
+This routine receives messages from HyperNeWS within an event loop. It calls the routine <REF eT ID="hn_read/2" TYPE="FUNC">
+ supplying an integer timeout value (in micro seconds). If no user input has occured within the specified period, the atom <8><BF iT>
+timeout</>
+ is returned. Otherwise a message from a HyperNeWS object will be present. It then calls <REF eT ID="hn_message/3" TYPE="FUNC">
+ to process the message received.</>
+</>
+<SEE T>
+<REF eT ID="hn_run/0" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_message/3" FUNCTOR="hn_message" ARITY="3">
+<ARGS iT>
+(+Object, +Message, +Args)</>
+<DCR iT>
+<P Tf t=3 b=3>
+You should supply clauses for this routine if you use the standard control loop <REF eT ID="hn_run/0" TYPE="FUNC">
+ . It is called by the control loop after data has been read from HyperNeWS. The arguments (see <REF eT ID="subsec:responding" TYPE="SECTION">
+ ) are returned from HyperNeWS through <REF eT ID="hn_read/1" TYPE="FUNC">
+ . Your clauses should allow messages to be handled by matching on object, message name or argument values.</>
+</>
+<SEE T>
+<REF eT ID="hn_run/0" TYPE="FUNC">
+<REF eT ID="hn_run/1" TYPE="FUNC">
+</>
+</>
+</>
+</>
+<P Tf t=3 b=3>
+After establishing low-level communication using <REF eT ID="hn_start/0" TYPE="FUNC">
+ or <REF eT ID="hn_start/1" TYPE="FUNC">
+ the program must be connected to a HyperNeWS stack before any communication can occur. This can be performed explicitly through the <REF eT ID="hn_connect/1" TYPE="FUNC">
+ predicate, or implicitly when a stack is opened using the <REF eT ID="hn_show/1" TYPE="FUNC">
+ predicate. This allows communication to occur regardless of whether a stack is visible or not.</>
+</>
+<SUBSEC T ID="subsec:typeconversion" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Data type conversion</>
+<P Tf t=3 b=3>
+To allow effective communication between a Prolog client and the PostScript HyperNeWS program, data must be converted into a suitable representation on each side. <REF eT ID="table:typeconversion" TYPE="TABLE">
+shows how data types are equated between the two processes. <TTABLE T b=20 t=20 NCOLS="|c|c|c|" ID="table:typeconversion">
+<CAPTION T>
+Prolog data type conversion</>
+<TABCONT T>
+<HEADROW T>
+<ROWEL iT>
+HyperNeWS type</>
+ <ROWEL iT NCOLS="2" FORMAT="|c|">
+Prolog equivalent</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+booleantype</>
+ <ROWEL iT>
+atom</>
+ <ROWEL iT>
+true/false</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+nulltype</>
+ <ROWEL iT>
+atom</>
+ <ROWEL iT>
+null</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+integertype</>
+ <ROWEL iT>
+integer</>
+ <ROWEL iT>
+value</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+floattype</>
+ <ROWEL iT>
+float</>
+ <ROWEL iT>
+value</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+nametype</>
+ <ROWEL iT>
+atom</>
+ <ROWEL iT>
+name</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+stringtype</>
+ <ROWEL iT>
+term</>
+ <ROWEL iT>
+string('Text')</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+arraytype</>
+ <ROWEL iT>
+list</>
+ <ROWEL iT>
+[...]</>
+ </>
+<13><ROW T>
+<HLINE eT>
+</>
+<13><ROW T>
+<ROWEL iT>
+message</>
+ <ROWEL iT>
+term</>
+ <ROWEL iT>
+message(Object,Message,Args)</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Object (dicttype)</>
+ <ROWEL iT>
+term</>
+ <ROWEL iT>
+stack('StackName')</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Object (dicttype)</>
+ <ROWEL iT>
+term</>
+ <ROWEL iT>
+'StackName':<>objtype>('ObjName')</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Message (nametype)</>
+ <ROWEL iT>
+atom</>
+ <ROWEL iT>
+messagename</>
+ </>
+<13><ROW T>
+<ROWEL iT>
+Args (arraytype)</>
+ <ROWEL iT>
+list</>
+ <ROWEL iT>
+[ args ]</>
+ </>
+</>
+</>
+Note that the functor name <>objtype> can take one of the following atomic forms: background, card, button, edittext, slider, pulldown, colorselect or canvas.</>
+</>
+<SUBSEC T ID="subsec:responding" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Responding to messages</>
+<SSUBSEC T ID="ssubsec:message3" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+HyperNeWS data format</>
+<P Tf t=3 b=3>
+The predicates <REF eT ID="hn_run/0" TYPE="FUNC">
+ and <REF eT ID="hn_run/1" TYPE="FUNC">
+ are two examples of control loops both of which call <REF eT ID="hn_read/1" TYPE="FUNC">
+ to wait indefinitely for an event, before returning the data from HyperNeWS. Data is returned in the form of a prolog term (message/3) with three arguments as shown: <14><VERBATIM T>
+message(Object,Message,Args)</>
+The user defined predicate <REF eT ID="hn_message/3" TYPE="FUNC">
+ is then called (if it exists) to process the arguments of the term. If you use one of these control loops, you must supply clauses for <REF eT ID="hn_message/3" TYPE="FUNC">
+ that allow matching of the HyperNeWS messages with appropriate actions. The format of the three arguments is given below: <DESC T>
+<12><DLABEL T>
+Object</>
+<ITEM T>
+Can take two different forms; if the message has come directly from a stack, then the object will be <15><VERB iT>
+stack(StackName)</>
+ where <7><IT iT>
+StackName</>
+ is the name of the HyperNeWS stack. Otherwise the object has a two part name: <15><VERB iT>
+StackName:hntype(Object)</>
+ where <7><IT iT>
+Object</>
+ is the name of a HyperNeWS object, and <7><IT iT>
+hntype</>
+ may be one of the following atoms: <8><BF iT>
+background, card, edittext, button, slider, pulldown, colorselect</>
+ or <8><BF iT>
+canvas</>
+.</>
+<12><DLABEL T>
+Message</>
+<ITEM T>
+The name of the message, which must be an atom.</>
+<12><DLABEL T>
+Args</>
+<ITEM T>
+Message arguments are returned as elements in a Prolog list. See <REF eT ID="subsec:typeconversion" TYPE="SECTION">
+ for details of how HyperNeWS data objects are represented in Prolog.</>
+</>
+</>
+</>
+<SSUBSEC T ID="ssubsec:dataexamples" STATUS="SHOWN">
+<5><TI Tl b=20 t=20>
+Examples</>
+<P Tf t=3 b=3>
+This section illustrates some examples of HyperNeWS messages, and what the corresponding Prolog format of the message would look like: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>The stack <15><VERB iT>
+Ex</>
+ issues the following message directly to the client: <14><VERBATIM T>
+[(hi there client) 2 3] /Foo ClientSend</>
+The resulting Prolog data would take the form: <14><VERBATIM T>
+message(stack('Ex'),'Foo',[string('hi there client'),2,3])</>
+</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>The push button <15><VERB iT>
+push1</>
+ within the stack <15><VERB iT>
+New</>
+ is clicked, causing an <8><BF iT>
+Action</>
+ message to be routed through the HyperNeWS hierarchy and on to the client. Prolog would see this data in the form: <14><VERBATIM T>
+message('New':button(push1),'Action',[0])</>
+</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>From the same stack, double clicking on the word "Danny" in the EditText object <15><VERB iT>
+p25</>
+ sends a /WordAction message. This would be seen from Prolog as: <14><VERBATIM T>
+message('New':edittext(p25),'WordAction',[string('Danny')])</>
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:control" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Control Routines</>
+<P Tf t=3 b=3>
+The following routines are used for general control: <FUNCS T>
+<PLFUN T ID="hn_flush_input/0" FUNCTOR="hn_flush_input" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+Flush pending input from HyperNeWS.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the connection between Prolog and HyperNeWS is broken.</>
+</>
+<SEE T>
+<REF eT ID="hn_flush/0" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_flush/0" FUNCTOR="hn_flush" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+Flush pending output to HyperNeWS.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the connection between Prolog and HyperNeWS is broken.</>
+</>
+<SEE T>
+<REF eT ID="hn_flush_input/0" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_ok/0" FUNCTOR="hn_ok" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+Checks the status of the connection between Prolog and HyperNeWS. It returns <8><BF iT>
+true</>
+ if HyperNeWS is still running and the connection is good.</>
+</>
+</>
+<PLFUN T ID="hn_verbose/1" FUNCTOR="hn_verbose" ARITY="1">
+<ARGS iT>
+(+Flag)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Turns on or off verbose message information. Call with the argument <8><BF iT>
+on</>
+ to turn on, or <8><BF iT>
+off</>
+ to turn off. Verbose is initially turned off.</>
+</>
+</>
+<PLFUN T ID="hn_clear/0" FUNCTOR="hn_clear" ARITY="0">
+<ARGS iT>
+</>
+<DCR iT>
+<P Tf t=3 b=3>
+The prolog routines use a stack structure to communicate their arguments and results from and to HyperNeWS. This predicate clears the communication stack. </>
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:highlevelIO" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+High level I/O</>
+<P Tf t=3 b=3>
+The following routines define the high-level I/O facilities available from Prolog. <FUNCS T>
+<PLFUN T ID="hn_read/1" FUNCTOR="hn_read" ARITY="1">
+<ARGS iT>
+(-Data)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Reads data from HyperNeWS. If no data is present, the routine waits until input is available. Data is returned as the Prolog term <15><VERB iT>
+message(Object,Message,Args)</>
+. <7><IT iT>
+Object, Message</>
+ and <7><IT iT>
+Args</>
+ are defined in <REF eT ID="subsec:responding" TYPE="SECTION">
+ </>
+</>
+<SEE T>
+<REF eT ID="hn_read/2" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_read/2" FUNCTOR="hn_read" ARITY="2">
+<ARGS iT>
+(-Data,+Delay)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Reads data from HyperNeWS. If no data is present, the routine waits for <7><IT iT>
+Delay</>
+ micro seconds. If no input is received within this time period, the atom <8><BF iT>
+timeout</>
+ is returned. Otherwise data is returned as the Prolog term <15><VERB iT>
+message(Object,Message,Args)</>
+. <7><IT iT>
+Object, Message</>
+ and <7><IT iT>
+Args</>
+ are defined in <REF eT ID="subsec:responding" TYPE="SECTION">
+ .</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the argument <7><IT iT>
+Delay</>
+ is not an integer.</>
+</>
+<SEE T>
+<REF eT ID="hn_read/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_send/3" FUNCTOR="hn_send" ARITY="3">
+<ARGS iT>
+(+Object,+Message,+Args)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the message <7><IT iT>
+Message</>
+ to the HyperNeWS object <7><IT iT>
+Object</>
+ with the list of arguments given in <7><IT iT>
+Args</>
+. Details of the format of the arguments are given in <REF eT ID="subsec:responding" TYPE="SECTION">
+ .</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Arguments must be correctly typed otherwise the predicate fails.</>
+</>
+<SEE T>
+<REF eT ID="hn_read/1" TYPE="FUNC">
+<REF eT ID="hn_read/2" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_ps/1" FUNCTOR="hn_ps" ARITY="1">
+<ARGS iT>
+(+PostScript)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the given PostScript code to the NeWS server.</>
+</>
+</>
+<PLFUN T ID="hn_write/1" FUNCTOR="hn_write" ARITY="1">
+<ARGS iT>
+(+Data)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Determines the type of the data, before writing it to HyperNeWS in a suitable format. See <REF eT ID="subsec:typeconversion" TYPE="SECTION">
+ for details of data type conversion between Prolog and HyperNeWS.</>
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:prologedit" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Editing objects</>
+<P Tf t=3 b=3>
+The routines <REF eT ID="hn_get/3" TYPE="FUNC">
+ and <REF eT ID="hn_put/3" TYPE="FUNC">
+ allow object instance variables to be set and retrieved from HyperNeWS. See <REF eT ID="subsec:sysobjinstances" TYPE="SECTION">
+ for a complete list of available object variables organised by object class. The list details for each variable its name, type and default value. Note that using the class hierarchy (shown in <REF eT ID="fig:classes" TYPE="FIGURE">
+ ), an object inherits the instance variables from its parent classes. <FUNCS T>
+<PLFUN T ID="hn_get/3" FUNCTOR="hn_get" ARITY="3">
+<ARGS iT>
+(+Object,+Var,-Value)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Returns in <15><VERB iT>
+Value,</>
+ the current value of the instance variable <15><VERB iT>
+Var</>
+ from the HyperNeWS object <15><VERB iT>
+Object</>
+ . See <REF eT ID="subsec:sysobjinstances" TYPE="SECTION">
+ for details of which variables are appropriate for each object class.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist, or the variable is not an instance variable within the object's class.</>
+</>
+<SEE T>
+<REF eT ID="hn_put/3" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_put/3" FUNCTOR="hn_put" ARITY="3">
+<ARGS iT>
+(+Object,+Var,+Value)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sets the instance variable <15><VERB iT>
+Var</>
+ within the HyperNeWS object <15><VERB iT>
+Object</>
+ to <15><VERB iT>
+Value</>
+. The instance variable must be capable of being set. See <REF eT ID="subsec:sysobjinstances" TYPE="SECTION">
+ for details of which variables are appropriate for each object class.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist, if the variable is not an instance variable within the object's class or if the value given is not of the correct type.</>
+</>
+<SEE T>
+<REF eT ID="hn_get/3" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_set_text/2" FUNCTOR="hn_set_text" ARITY="2">
+<ARGS iT>
+(+Stack:edittext(Object),+Text)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sets the edittext object on the given stack to the value of the text by sending a <8><BF iT>
+Setvalue</>
+ message. The <15><VERB iT>
+Text</>
+ argument should take one of the following forms: <ENUM T>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>An <15><VERB iT>
+atom</>
+. Useful for setting the object to a single line of text.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>A list of <15><VERB iT>
+string(TextLine)</>
+ terms. Each <15><VERB iT>
+TextLine</>
+ argument holds a single line of text as an atom.</>
+<ITEM T>
+<16><MARK display="H" eT>
+<1>The term <15><VERB iT>
+text(TextList)</>
+. where <15><VERB iT>
+TextList</>
+ is a list of atoms, one per line of text.</>
+</>
+</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist, or if the text is not in the format described above.</>
+</>
+<SEE T>
+<REF eT ID="hn_get_text/2" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_get_text/2" FUNCTOR="hn_get_text" ARITY="2">
+<ARGS iT>
+(+Stack:edittext(Object),-Text)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Returns the current value of the edittext object on the given stack. <15><VERB iT>
+Text</>
+ is returned as a list of <15><VERB iT>
+string(TextLine)</>
+ terms.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_set_text/2" TYPE="FUNC">
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:genprolog" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+General operations on objects</>
+<P Tf t=3 b=3>
+<FUNCS T>
+<PLFUN T ID="hn_show/1" FUNCTOR="hn_show" ARITY="1">
+<ARGS iT>
+(+Object)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Show the given object. If the object is a stack, the client is first connected. No action is taken if the object is already visible.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the given object does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_hide/1" TYPE="FUNC">
+<REF eT ID="hn_connect/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_hide/1" FUNCTOR="hn_hide" ARITY="1">
+<ARGS iT>
+(+Object)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Hide the given object. Connection is not broken if the object is a stack. No action is taken if the object is already hidden.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_show/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_connect/1" FUNCTOR="hn_connect" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Connect the client program to the given stack.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_show/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_exists/1" FUNCTOR="hn_exists" ARITY="1">
+<ARGS iT>
+(+Object)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Returns true if the given object exists.</>
+</>
+</>
+<PLFUN T ID="hn_update/1" FUNCTOR="hn_update" ARITY="1">
+<ARGS iT>
+(+Object)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Updates the object (the object will be redrawn).</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist.</>
+</>
+</>
+<PLFUN T ID="hn_lock_update/1" FUNCTOR="hn_lock_update" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Lock all updates for the given stack. Updates will be performed when the stack is unlocked. No action is taken if the stack is already locked.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_unlock_update/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_unlock_update/1" FUNCTOR="hn_unlock_update" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Unlock all updates for the given stack. Any changes to the stack since it was locked will be performed. No action is taken if the stack is already unlocked.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_lock_update/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_stack_copy/2" FUNCTOR="hn_stack_copy" ARITY="2">
+<ARGS iT>
+(+stack(Stack),-stack(NewStack)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Create a new copy of the given stack, returning its (unique) name as the <15><VERB iT>
+NewStack</>
+ argument.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+</>
+<PLFUN T ID="hn_save/1" FUNCTOR="hn_save" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Save the stack using its current name.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+</>
+<PLFUN T ID="hn_save_as/2" FUNCTOR="hn_save_as" ARITY="2">
+<ARGS iT>
+(+stack(Stack),Name)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Give the stack a new name and save it.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist, or if the name is not atomic.</>
+</>
+</>
+<PLFUN T ID="hn_rename/3" FUNCTOR="hn_rename" ARITY="3">
+<ARGS iT>
+(+Stack:Object,+Name,-Stack:NewObject)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Rename the object to the atom <15><VERB iT>
+NewStack</>
+. Stacks cannot be renamed using this predicate. To rename a stack use the <REF eT ID="hn_save/1" TYPE="FUNC">
+ or <REF eT ID="hn_save_as/2" TYPE="FUNC">
+ routine.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack or object does not exist, or if the name is not atomic.</>
+</>
+</>
+<PLFUN T ID="hn_new_object/2" FUNCTOR="hn_new_object" ARITY="2">
+<ARGS iT>
+(+stack(Stack),+Name)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Add a new object to the stack taken from the template <7><IT iT>
+NewObjects</>
+ stack. The supplied name must be the name of an existing object on that stack. This routine calls <REF eT ID="hn_menu/3" TYPE="FUNC">
+ to select the object from the <8><BF iT>
+New</>
+ menu (see <REF eT ID="fig:newmenu" TYPE="FIGURE">
+ ).</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist, or if the name is not atomic.</>
+</>
+</>
+<PLFUN T ID="hn_start_edit/1" FUNCTOR="hn_start_edit" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Puts the stack into edit mode.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_stop_edit/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_stop_edit/1" FUNCTOR="hn_stop_edit" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Puts the stack into browse mode.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_start_edit/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_select/1" FUNCTOR="hn_select" ARITY="1">
+<ARGS iT>
+(+Stack:CardObject)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Selects the given card object.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist, or if the object is not a card object.</>
+</>
+<SEE T>
+<REF eT ID="hn_start_edit/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_show_error/1" FUNCTOR="hn_show_error" ARITY="1">
+<ARGS iT>
+(+Text)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Shows the error stack with text taken from the argument.</>
+</>
+</>
+<PLFUN T ID="hn_confirm/2" FUNCTOR="hn_confirm" ARITY="2">
+<ARGS iT>
+(+Text,-Answer)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Opens the <7><IT iT>
+Confirm</>
+ stack, displaying the text message. It waits for user input before returning the answer <15><VERB iT>
+yes</>
+ or <15><VERB iT>
+no</>
+.</>
+</>
+</>
+<PLFUN T ID="hn_set_drawing/2" FUNCTOR="hn_set_drawing" ARITY="2">
+<ARGS iT>
+(+Stack:button(Name),+File)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Copies a drawing from the file into the button.</>
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:cardroutines" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Card routines</>
+<P Tf t=3 b=3>
+<FUNCS T>
+<PLFUN T ID="hn_home_card/1" FUNCTOR="hn_home_card" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Goto the home card of the given stack</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_next_card/1" TYPE="FUNC">
+<REF eT ID="hn_previous_card/1" TYPE="FUNC">
+<REF eT ID="hn_last_card/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_next_card/1" FUNCTOR="hn_next_card" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Goto the next card of the given stack</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_home_card/1" TYPE="FUNC">
+<REF eT ID="hn_previous_card/1" TYPE="FUNC">
+<REF eT ID="hn_last_card/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_previous_card/1" FUNCTOR="hn_previous_card" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Goto the previous card of the given stack</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_home_card/1" TYPE="FUNC">
+<REF eT ID="hn_next_card/1" TYPE="FUNC">
+<REF eT ID="hn_last_card/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_last_card/1" FUNCTOR="hn_last_card" ARITY="1">
+<ARGS iT>
+(+stack(Stack))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Goto the last card of the given stack</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_home_card/1" TYPE="FUNC">
+<REF eT ID="hn_next_card/1" TYPE="FUNC">
+<REF eT ID="hn_previous_card/1" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_goto_card/1" FUNCTOR="hn_goto_card" ARITY="1">
+<ARGS iT>
+(+Stack:card(CardName))</>
+<DCR iT>
+<P Tf t=3 b=3>
+Goto the named card on the given stack</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack or card does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_goto_card/2" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_goto_card/2" FUNCTOR="hn_goto_card" ARITY="2">
+<ARGS iT>
+(+Stack,+Card)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Goto the named card on the given stack. The argument <15><VERB iT>
+Card</>
+ may either be an integer card number, or atomic card name.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack or card does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_goto_card/1" TYPE="FUNC">
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:prologmove" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Resize and move operations</>
+<P Tf t=3 b=3>
+<FUNCS T>
+<PLFUN T ID="hn_move/2" FUNCTOR="hn_move" ARITY="2">
+<ARGS iT>
+(+Object,+[X,Y])</>
+<DCR iT>
+<P Tf t=3 b=3>
+Move the object to coordinate location <15><VERB iT>
+[X,Y]</>
+. Coordinates are given in screen pixels. If the object is a stack, the coordinates are screen based. Card object coordinates are relative to their stack position. Card and background objects cannot be moved.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_size/2" TYPE="FUNC">
+<REF eT ID="hn_reshape/2" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_size/2" FUNCTOR="hn_size" ARITY="2">
+<ARGS iT>
+(+Object,+[W,H])</>
+<DCR iT>
+<P Tf t=3 b=3>
+Resize the object to new width <15><VERB iT>
+W</>
+ and height <15><VERB iT>
+H</>
+. Sizes are given in screen pixels.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_move/2" TYPE="FUNC">
+<REF eT ID="hn_reshape/2" TYPE="FUNC">
+</>
+</>
+<PLFUN T ID="hn_reshape/2" FUNCTOR="hn_reshape" ARITY="2">
+<ARGS iT>
+(+Object,+[X,Y,W,H])</>
+<DCR iT>
+<P Tf t=3 b=3>
+Resize the object to new width <15><VERB iT>
+W</>
+ and height <15><VERB iT>
+H</>
+ and also move the object to position <15><VERB iT>
+[X,Y]</>
+. Sizes are given in screen pixels.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the object does not exist.</>
+</>
+<SEE T>
+<REF eT ID="hn_move/2" TYPE="FUNC">
+<REF eT ID="hn_size/2" TYPE="FUNC">
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:prologmenu" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+Menu-based operations</>
+<P Tf t=3 b=3>
+These routines send messages to objects as if they had come from a HyperNeWS menu selection. They are useful as you do not need to know the name of an object before sending a message. <FUNCS T>
+<PLFUN T ID="hn_menu/3" FUNCTOR="hn_menu" ARITY="3">
+<ARGS iT>
+(+stack(Stack),+Message,+Args)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the message to the selected object or to the current card.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+</>
+<PLFUN T ID="hn_focus_menu/3" FUNCTOR="hn_focus_menu" ARITY="3">
+<ARGS iT>
+(+stack(Stack),+Message,+Args)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the message to the current focus.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+</>
+<PLFUN T ID="hn_stack_menu/3" FUNCTOR="hn_stack_menu" ARITY="3">
+<ARGS iT>
+(+stack(Stack),+Message,+Args)</>
+<DCR iT>
+<P Tf t=3 b=3>
+Sends the message to the stack.</>
+</>
+<ERRS T>
+<P Tf t=3 b=3>
+Fails if the stack does not exist.</>
+</>
+</>
+</>
+</>
+</>
+<SUBSEC T ID="subsec:exprog" STATUS="SHOWN">
+<4><TI Tl b=20 t=20>
+An example program</>
+<P Tf t=3 b=3>
+This program starts communication with HyperNeWS, opens the ExampleObjects stack, then waits for a message, and displays the name of the object, message and arguments. Although simple, it follows a basic structure that is a useful template for most applications; that of recognising messages from HyperNeWS and taking some action. <14><VERBATIM T>
+go :-
+      hn<_>start,
+      hn<_>show(stack('ExampleObjects')),
+      hn<_>run.
+
+hn<_>message(stack(Stack),Message,Args) :-
+      write('Stack: '),
+      write(Stack),nl,
+      write('Message: '),
+      write(Message),nl,
+      write('Args: '),
+      write(Args),nl,nl.
+
+hn<_>message(Stack:Object,Message,Args) :-
+      write('Stack: '),
+      write(Stack),
+      write(' Object: '),
+      write(Object),nl,
+      write('Message: '),
+      write(Message),nl,
+      write('Args: '),
+      write(Args),nl,nl.
+
+% catch anything else
+hn<_>message(<_>,<_>,<_>).</>
+</>
+<P Tf t=3 b=3>
+Example output from running the program, clicking on various HyperNeWS objects, looks like this: <14><VERBATIM T>
+yes
+| ?- go.
+Stack: ExampleObjects
+Message: Connected
+Args: []
+
+Stack: ExampleObjects Object: button(pushbutton)
+Message: Action
+Args: [0]
+
+Stack: ExampleObjects Object: button(Checkbox)
+Message: Action
+Args: [1]
+
+Stack: ExampleObjects Object: edittext(textbox)
+Message: WordAction
+Args: [string(scrollable)]
+
+Stack: ExampleObjects Object: slider(<#>10)
+Message: Action
+Args: [36]
+
+Stack: ExampleObjects Object: colorselect(<#>9)
+Message: Action
+Args: [[0.54,0.54,0.54,0.54]]
+
+Stack: ExampleObjects Object: canvas(<#>11)
+Message: OnEnter
+Args: []
+</>
+</>
+</>
+</>
+</>
+</>

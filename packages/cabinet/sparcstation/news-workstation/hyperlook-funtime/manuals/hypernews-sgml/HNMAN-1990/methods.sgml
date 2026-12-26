@@ -1,0 +1,1750 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd"
+[ 
+  <!ENTITY LaTeX "LaTeX" --  -->
+  <!ENTITY TeX "TeX" --  -->
+  <!ENTITY lt "<" -- To avoid stago -->
+  <!ENTITY amp "&" -- To avoid entities -->
+  <!ENTITY version "1.3" -- To be updated frequently -->
+]>
+<SUBSEC ID = "subsec:sysobjmethods" STATUS = "SHOWN">
+<TI>Methods by Object Type</TI>
+<SSUBSEC ID = "ssubsec:RootObjectMethod" STATUS = "SHOWN">
+<TI>RootObject Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "destroy" CLASS = "RootObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Destroy the object 
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "new" CLASS = "RootObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Create a the object
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:GraphObjectMethod" STATUS = "SHOWN">
+<TI>GraphObject Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "InvalidScriptNames" CLASS = "GraphObject">
+<ARGS>listofnames </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Warn for redefinition of protected names.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ScriptInfo" CLASS = "GraphObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show the ScriptInfo stack for this object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetScript" CLASS = "GraphObject">
+<ARGS>text </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the script of the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:BackGroundMethod" STATUS = "SHOWN">
+<TI>BackGround Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "BackInfo" CLASS = "BackGround">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show information on this object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Draw" CLASS = "BackGround">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw all the objects it contains.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Hide" CLASS = "BackGround">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Ignored.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "NewObj" CLASS = "BackGround">
+<ARGS>typename </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Create a new object. The typename 
+should either be a class-name
+or the name of an object on the
+'NewObjects' stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Show" CLASS = "BackGround">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Ignored.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:StackMethod" STATUS = "SHOWN">
+<TI>Stack Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "CloseStack" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Hide the stack. If the stack has been 
+updated the user will be asked for 
+confirmation.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Connect" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Connect a client to the stack. This makes only 
+sense when it is send from a client.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CopyDraw" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Create a drawing of the stack and put it
+on the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CopyShape" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Copy the shape of this stack to the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "DeleteCard" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Delete the current card. You can't delete
+all cards!
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Draw" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the stack and its contents.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "FindCard" CLASS = "Stack">
+<ARGS>string </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Find the next card containing a text item
+containing the search string.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "FindString" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show the FindString stack to ask the
+user for a string to find.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "GoHomeCard" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Go to the home (first) card of the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "GoLastCard" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Go to the last card of the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "GoNextCard" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Go to the next card of the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "GoPreviousCard" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Go to the previous card of this stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "GotoCard" CLASS = "Stack">
+<ARGS>card/cardname/cardnumber </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Go to the indicated card.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Hide" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Hide the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Move" CLASS = "Stack">
+<ARGS>x y </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Move the stack to a new location.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "NewCard" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Insert a new card just after the current card.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnMouse" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Sends the stack to the foreground.
+See also 'ToFront'.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnMouseEnter" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>The mouse has entered the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnMouseExit" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>The mouse has left the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnMoveObj" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Interactivally move the stack window.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnSizeObj" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Interactivallty resize the stack window.
+The user will size a rectangle by its
+nearest corner.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "PasteObj" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Paste a card into the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "PasteShape" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Get the new shape for this stack of the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Redisplay" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Redisplay the entire stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Reshape" CLASS = "Stack">
+<ARGS>x y width height </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the size and location of the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Revert" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Revert the stack to the last version saved.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Save" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Save the stack using its current name.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SaveAs" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Ask the user for a new name for the stack
+and save it.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SaveStack" CLASS = "Stack">
+<ARGS>name </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Give the stack a new name and save it.
+Nothing happends when the name is invalid.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectObject" CLASS = "Stack">
+<ARGS>object </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Select an object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Show" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Size" CLASS = "Stack">
+<ARGS>width height </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the size of the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "StackInfo" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Get information on this stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "StartEditMode" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Start edit mode.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "StopEditMode" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>End editmode and continue in browsing mode.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SwitchEditMode" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Switch between edit mode and browsing mode.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToBack" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the stack to the background.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToFront" CLASS = "Stack">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the stack to the foreground.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:CardMethod" STATUS = "SHOWN">
+<TI>Card Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "BackInfo" CLASS = "Card">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Passed on to its parent (a background).
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CardInfo" CLASS = "Card">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show information about this card.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CopyCard" CLASS = "Card">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Copy this card to the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "NewBack" CLASS = "Card">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Create a new background for this card.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "PasteObj" CLASS = "Card">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Paste an object onto this card. The
+object is taken from the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:CardObjectMethod" STATUS = "SHOWN">
+<TI>CardObject Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "CardInfo" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Passed to the current card.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ClearObj" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Delete the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CopyDraw" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Copy an object as a drawing to the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CopyObj" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Copy the object to the clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "CutObj" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Cut an object. Equivalent to CopyObj
+followed by ClearObj.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Draw" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the object. Use 'Update' if 
+there are objects above this object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "GenDraw" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Generate a drawing of the object and
+put it in the global variable /TheDrawing.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Hide" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Hide the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Move" CLASS = "CardObject">
+<ARGS> x y </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the position of the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnStackSize" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Called when the stack size changes. 
+Usually calls the methods 'Position'
+to relocate the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Position" CLASS = "CardObject">
+<ARGS> fromleft frombottom fromright fromtop </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the position and size of the 
+object relative to the edges of the 
+stack. Usually called from the method 
+'OnStackSize' as a response on a change 
+of the stack size.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Reshape" CLASS = "CardObject">
+<ARGS>x y width height </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the size and location of the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Show" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Size" CLASS = "CardObject">
+<ARGS> width height </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the size of the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToBack" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the object to the back.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToBackGround" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the object to the background.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToCard" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the object to the card.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToFront" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the object to the front.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "ToStack" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Send the object to the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Update" CLASS = "CardObject">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Update the object. Make sure that all 
+objects below and above are update as 
+well.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:ButtonMethod" STATUS = "SHOWN">
+<TI>Button Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "BestSize" CLASS = "Button">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the size of the button to fit the
+drawing. This only applies to drawing-type
+buttons.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Draw" CLASS = "Button">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the button.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "DrawHilite" CLASS = "Button">
+<ARGS>value </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the hilite of the button. This applies
+only to check boxes.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "DrawPushButton" CLASS = "Button">
+<ARGS>boolean </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draws a push buttton. It the boolean argument is false
+the button is drawn inverted.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Info" CLASS = "Button">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show info on the button.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnMouse" CLASS = "Button">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Called when the user clicks the left mouse
+button in this button. An 'Action' message
+is send to the button when the mouse click
+is successful.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "PasteObj" CLASS = "Button">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Paste a drawing from the clipboard into
+the button. If there is no drawing on the
+clipboard the message is passed on the
+the currrent card of the stack.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Path" CLASS = "Button">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Set the current path to the path of the button
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetValue" CLASS = "Button">
+<ARGS>nr/boolean </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the value of the button. This does
+not apply to push-buttons. A boolean value
+is translated into 0 and 1.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:EditTextMethod" STATUS = "SHOWN">
+<TI>EditText Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "Clear" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Clear the currently selected text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Copy" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Copy the currently selected text onto the
+clipboard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Cut" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Cut text. Equivalent to 'Copy' followed
+by 'Clear'.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "EditInsertString" CLASS = "EditText">
+<ARGS>string </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Insert a string in the text at the
+current cursor position.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "FocusCursor" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Scroll the text (if needed) so that the
+cursor becomes visible.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Info" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show info on the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Paste" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Paste text from the clipboard into the
+object. If no text is found on the
+clipboard the message is passed on to
+the currentcard.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectAll" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Select all of the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectDown" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Move the cursor down in the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectLeft" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Move the cursor left in the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectLine" CLASS = "EditText">
+<ARGS>linenumber </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Select a line of text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectRight" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Move the cursor right in the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SelectUp" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Move the cursor up in the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetEditTop" CLASS = "EditText">
+<ARGS>linenumber </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Set the top line of the text. The first
+line of the text has number 0.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetScroll" CLASS = "EditText">
+<ARGS>boolean </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the scrollbar of the text. If the
+argument is true a scrollbar will be added
+to the text. It will be removed if the
+argument is false.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetValue" CLASS = "EditText">
+<ARGS>text/name/string </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Set the value of the text. if the argument
+is text. It must be an array of strings
+(remember to use enought brackets).
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SortValue" CLASS = "EditText">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Sort the text lines in ascending order.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Write" CLASS = "EditText">
+<ARGS>string </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Append a string to the end of the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "WriteLn" CLASS = "EditText">
+<ARGS>string </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Append a line to the end of the text.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:SliderMethod" STATUS = "SHOWN">
+<TI>Slider Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "ConvertValue" CLASS = "Slider">
+<ARGS>value </ARGS>
+<ARGS> string</ARGS>
+<DCR><P>Convert the integer value to
+a string for display
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Draw" CLASS = "Slider">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the slider.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Info" CLASS = "Slider">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show info on the slider.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnSize" CLASS = "Slider">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Called when the size of the slider changes.
+The slider will become 'vertical' when the
+height exceeds the width.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetRange" CLASS = "Slider">
+<ARGS>minvalue value maxvalue </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the range of the slider. The
+minvalue must be less or equal to the
+maxvalue. The value must lie between
+the min and max values.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetValue" CLASS = "Slider">
+<ARGS>value </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the value of the slider. The
+value must lie between the minvalue
+and maxvalue of the slider. See
+'SetRange'.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:PullDownMethod" STATUS = "SHOWN">
+<TI>PullDown Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "Draw" CLASS = "PullDown">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "DrawValue" CLASS = "PullDown">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the label of the object. Usually
+called after a 'SetValue'.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Info" CLASS = "PullDown">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show info on the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetValue" CLASS = "PullDown">
+<ARGS>name/string/text </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>If the argument is a name or a string the
+label of the object is changed (only if
+the string occurs in the menu). If the
+argument is text, the menu is changed.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:ColorSelectMethod" STATUS = "SHOWN">
+<TI>ColorSelect Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "Draw" CLASS = "ColorSelect">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "DrawValue" CLASS = "ColorSelect">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Draw the value (the selected color).
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Info" CLASS = "ColorSelect">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show info on the object.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "SetValue" CLASS = "ColorSelect">
+<ARGS>color </ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Change the value. A color is a 4-ary array
+defining the red, green, blue and gray
+component of a color.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:CanvasMethod" STATUS = "SHOWN">
+<TI>Canvas Methods</TI>
+<P><FUNCS>
+<PSFUN ID = "Draw" CLASS = "Canvas">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Does nothing. Updates are handled
+by 'OnUpdate'.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "Info" CLASS = "Canvas">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Show info on the canvas.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnClose" CLASS = "Canvas">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Hide the canvas.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnOpen" CLASS = "Canvas">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>This method creates the canvas. It is called
+when the canvas is first shown.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+<PSFUN ID = "OnUpdate" CLASS = "Canvas">
+<ARGS>--</ARGS>
+<ARGS>--</ARGS>
+<DCR><P>Update (draw) the canvas.
+</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+
+</FUNCS></P></SSUBSEC>
+</SUBSEC>
+<SUBSEC ID = "subsec:sysobjinstances" STATUS = "SHOWN">
+<TI>Instance Variables by Object Type</TI>
+<SSUBSEC ID = "ssubsec:RootObjectInstance" STATUS = "SHOWN">
+<TI>RootObject Instances</TI>
+<P><VARS>
+<HNVAR ID = "ObjectClass" TYPE = "DICT" CLASS = "RootObject">
+<DEFAULT>dictionary[6/10]</DEFAULT>
+<DCR><P>The class dictionary of the object's class
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ObjectName" TYPE = "NULL" CLASS = "RootObject">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The name of the object
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ObjectParent" TYPE = "NULL" CLASS = "RootObject">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The parent of the object
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ObjectType" TYPE = "NAME" CLASS = "RootObject">
+<DEFAULT>/RootObject</DEFAULT>
+<DCR><P>The type of the object (class name)
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Self" TYPE = "NULL" CLASS = "RootObject">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The object itself
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:GraphObjectInstance" STATUS = "SHOWN">
+<TI>GraphObject Instances</TI>
+<P><VARS>
+<HNVAR ID = "Height" TYPE = "INTEGER" CLASS = "GraphObject">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The height of the object in its own
+coordinate system.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "LocalDict" TYPE = "DICT" CLASS = "GraphObject">
+<DEFAULT>dictionary[0/32]</DEFAULT>
+<DCR><P>The Client dictionary.  Can be set by the user
+and is saved with all objects.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Matrix" TYPE = "ARRAY" CLASS = "GraphObject">
+<DEFAULT>[1 0 0 1 0 0]</DEFAULT>
+<DCR><P>The matrix which defines the coordinate
+system in which the object is displayed.
+Before using it is concatenated to
+the stack's Matrix.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "MyStack" TYPE = "NULL" CLASS = "GraphObject">
+<DEFAULT>null</DEFAULT>
+<DCR><P>A reference to the stack to which this
+object belongs. For stacks this is identical
+to Self.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Script" TYPE = "ARRAY" CLASS = "GraphObject">
+<DEFAULT>[()]</DEFAULT>
+<DCR><P>The script of the object. A textual version
+of user defined methods.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Width" TYPE = "INTEGER" CLASS = "GraphObject">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The width of the object in its own
+coordinate system.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:BackGroundInstance" STATUS = "SHOWN">
+<TI>BackGround Instances</TI>
+<P><VARS>
+<HNVAR ID = "Objects" TYPE = "ARRAY" CLASS = "BackGround">
+<DEFAULT>[]</DEFAULT>
+<DCR><P>A list of objects. The front most object
+appears last in the list.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Showing?" TYPE = "BOOLEAN" CLASS = "BackGround">
+<DEFAULT>false</DEFAULT>
+<DCR><P>A flag indicating whether it is currently
+visible on the stack.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:StackInstance" STATUS = "SHOWN">
+<TI>Stack Instances</TI>
+<P><VARS>
+<HNVAR ID = "CardList" TYPE = "ARRAY" CLASS = "Stack">
+<DEFAULT>[]</DEFAULT>
+<DCR><P>The ordered list of cards in the stack. The first
+element of the list is stack home card of the
+stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Cdate" TYPE = "STRING" CLASS = "Stack">
+<DEFAULT>(?)</DEFAULT>
+<DCR><P>The creation date of the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Creator" TYPE = "STRING" CLASS = "Stack">
+<DEFAULT>(newsdev)</DEFAULT>
+<DCR><P>The login name of the original creator of the
+stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "CurrentAscii" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The object which currently holds the focus
+for characters typed in the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "CurrentBack" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The current background of the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "CurrentCard" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The current card of the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "CurrentObj" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The currently selected object of the stack
+(if any).
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Drag" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the user is allowed to drag the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditGrid" TYPE = "INTEGER" CLASS = "Stack">
+<DEFAULT>5</DEFAULT>
+<DCR><P>The size of the stacks editgrid.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditMode?" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the stack is in edit mode.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Editable?" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the stack is editable.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "LoadFileName" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The file from which the stack was loaded.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Mdate" TYPE = "STRING" CLASS = "Stack">
+<DEFAULT>(?)</DEFAULT>
+<DCR><P>The modification date of the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "MyCanvas" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The canvas of the stack window. This canvas
+is created as soon as the stack is loaded.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ObjectDict" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The dictionary which relates object names to
+actual objects. Every object of the stack must 
+be defined in this dictionary under its current 
+name.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ObjectNr" TYPE = "INTEGER" CLASS = "Stack">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The last used object number for objects
+with no name.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Retained" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the stack's canvas is in Retained
+mode.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "SaveBehind" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the stack's canvas is in SaveBehind
+mode.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScreenX" TYPE = "INTEGER" CLASS = "Stack">
+<DEFAULT>100</DEFAULT>
+<DCR><P>The current X postion of the stack on the
+screen.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScreenY" TYPE = "INTEGER" CLASS = "Stack">
+<DEFAULT>100</DEFAULT>
+<DCR><P>The current Y postion of the stack on the
+screen.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Showing?" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the stack is visible.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "StackPath" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>An executable array which, when executed,
+sets the current path to the shape of the
+stack. It is derived from the stack shape.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "StackShape" TYPE = "NULL" CLASS = "Stack">
+<DEFAULT>null</DEFAULT>
+<DCR><P>A drawing which describes the shape and
+background of the stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Untitled?" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the stack is untitled.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "UpdateLock" TYPE = "INTEGER" CLASS = "Stack">
+<DEFAULT>0</DEFAULT>
+<DCR><P>True if the updates are currently locked.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Updated?" TYPE = "BOOLEAN" CLASS = "Stack">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the stack has been updated.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:CardInstance" STATUS = "SHOWN">
+<TI>Card Instances</TI>
+<P>Error</P>
+</SSUBSEC>
+<SSUBSEC ID = "ssubsec:CardObjectInstance" STATUS = "SHOWN">
+<TI>CardObject Instances</TI>
+<P><VARS>
+<HNVAR ID = "Color" TYPE = "ARRAY" CLASS = "CardObject">
+<DEFAULT>[0 0 0 0]</DEFAULT>
+<DCR><P>The line/stroke/text color of the object.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "FillColor" TYPE = "ARRAY" CLASS = "CardObject">
+<DEFAULT>[1 1 1 1]</DEFAULT>
+<DCR><P>The color used to fill the object.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Focus?" TYPE = "BOOLEAN" CLASS = "CardObject">
+<DEFAULT>false</DEFAULT>
+<DCR><P>A flag which is true if the object currently
+holds the focus for characters typed in the
+stack.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "FontName" TYPE = "NAME" CLASS = "CardObject">
+<DEFAULT>/Times-Roman</DEFAULT>
+<DCR><P>The name of the font which is used
+to display text inside the object.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "FontSize" TYPE = "INTEGER" CLASS = "CardObject">
+<DEFAULT>18</DEFAULT>
+<DCR><P>The size of the font (in points) which
+is used to display text inside the object.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Label" TYPE = "STRING" CLASS = "CardObject">
+<DEFAULT>()</DEFAULT>
+<DCR><P>The label of the object (if any).
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Value" TYPE = "NULL" CLASS = "CardObject">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The value of the object. Its meaning depends
+on the type of the object.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Visible?" TYPE = "BOOLEAN" CLASS = "CardObject">
+<DEFAULT>false</DEFAULT>
+<DCR><P>A flag which indicates whether the object
+is visible or not.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:ButtonInstance" STATUS = "SHOWN">
+<TI>Button Instances</TI>
+<P><VARS>
+<HNVAR ID = "ButtonType" TYPE = "NAME" CLASS = "Button">
+<DEFAULT>/Push</DEFAULT>
+<DCR><P>The type of button: /Push, /Drawing,
+/Check, /Transparent.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ButtonWidth" TYPE = "INTEGER" CLASS = "Button">
+<DEFAULT>14</DEFAULT>
+<DCR><P>Size of the checkbox button.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "DrawingData" TYPE = "NULL" CLASS = "Button">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The drawing shown by the button when
+it is a /Drawing button.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Round" TYPE = "INTEGER" CLASS = "Button">
+<DEFAULT>10</DEFAULT>
+<DCR><P>Rounding of pushbuttons.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Value" TYPE = "INTEGER" CLASS = "Button">
+<DEFAULT>0</DEFAULT>
+<DCR><P>State of the button.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:EditTextInstance" STATUS = "SHOWN">
+<TI>EditText Instances</TI>
+<P><VARS>
+<HNVAR ID = "Adjust" TYPE = "NAME" CLASS = "EditText">
+<DEFAULT>/Left</DEFAULT>
+<DCR><P>Adjustment of the text: /Left, /Right, /Center.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Cursor?" TYPE = "BOOLEAN" CLASS = "EditText">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the cursor is visible.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditBox?" TYPE = "BOOLEAN" CLASS = "EditText">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if there is a box around the text.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditCurLn" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The screen line on which the current
+selection starts.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditCurPos" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The postition in the screen line of
+the start of the current selection.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditEndLn" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The screen line on which the current
+selection ends.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditEndPos" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The postition in the screen line of
+the end of the current selection.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditLines" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The number of lines of text when
+the text is shown.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditMap" TYPE = "ARRAY" CLASS = "EditText">
+<DEFAULT>[[0 0 0]]</DEFAULT>
+<DCR><P>A map into the text which describes for
+each screen line the start offset in the
+text line, the length of the screen line,
+and the text line number (in that order).
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditOneLine?" TYPE = "BOOLEAN" CLASS = "EditText">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if typing a return character causes
+the Action to be executed.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditTopLn" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>Number of the top line in the text.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "EditTrans?" TYPE = "BOOLEAN" CLASS = "EditText">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the text is transparent.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Editable?" TYPE = "BOOLEAN" CLASS = "EditText">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the user is allowed to edit the
+text.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Scroll?" TYPE = "BOOLEAN" CLASS = "EditText">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the text has a scrollbar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollColor" TYPE = "ARRAY" CLASS = "EditText">
+<DEFAULT>[0.6 0.6 0.6 0.6]</DEFAULT>
+<DCR><P>The color of the scroll bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollEnd" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The end value of the scroll bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollFill" TYPE = "ARRAY" CLASS = "EditText">
+<DEFAULT>[1 1 1 1]</DEFAULT>
+<DCR><P>The fill color of the scroll bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollPage" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>10</DEFAULT>
+<DCR><P>The length of scrolled text page.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollStart" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The start value of the scroll bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollStroke" TYPE = "ARRAY" CLASS = "EditText">
+<DEFAULT>[0 0 0 0]</DEFAULT>
+<DCR><P>The stroke color of the scroll bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ScrollValue" TYPE = "INTEGER" CLASS = "EditText">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The value of the scroll bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Value" TYPE = "ARRAY" CLASS = "EditText">
+<DEFAULT>[()]</DEFAULT>
+<DCR><P>The actual text.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:SliderInstance" STATUS = "SHOWN">
+<TI>Slider Instances</TI>
+<P><VARS>
+<HNVAR ID = "Box?" TYPE = "BOOLEAN" CLASS = "Slider">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if there is a box around the
+slider.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Editable?" TYPE = "BOOLEAN" CLASS = "Slider">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the slider can be changed by
+the user.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "InActiveColor" TYPE = "ARRAY" CLASS = "Slider">
+<DEFAULT>[0.7 0.7 0.7 0.7]</DEFAULT>
+<DCR><P>The fill color when the slider is inactive.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "MaxValue" TYPE = "INTEGER" CLASS = "Slider">
+<DEFAULT>100</DEFAULT>
+<DCR><P>The maximum value of the slider.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "MinValue" TYPE = "INTEGER" CLASS = "Slider">
+<DEFAULT>10</DEFAULT>
+<DCR><P>The minimum value of the slider.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ShowValue?" TYPE = "BOOLEAN" CLASS = "Slider">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the value of the slider is
+shown.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "SliderType" TYPE = "NAME" CLASS = "Slider">
+<DEFAULT>/Scroll</DEFAULT>
+<DCR><P>The type of the slider: /Scroll or
+/Bar.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Value" TYPE = "INTEGER" CLASS = "Slider">
+<DEFAULT>80</DEFAULT>
+<DCR><P>The value of the slider.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ValueColor" TYPE = "ARRAY" CLASS = "Slider">
+<DEFAULT>[0.5 0.5 0.8 0]</DEFAULT>
+<DCR><P>The color of the sliders value part.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Vertical?" TYPE = "BOOLEAN" CLASS = "Slider">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the slider runs vertical.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:PullDownInstance" STATUS = "SHOWN">
+<TI>PullDown Instances</TI>
+<P><VARS>
+<HNVAR ID = "SetLabel?" TYPE = "BOOLEAN" CLASS = "PullDown">
+<DEFAULT>true</DEFAULT>
+<DCR><P>True if the label is to be changed
+when the user makes a selection.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ShadowColor" TYPE = "ARRAY" CLASS = "PullDown">
+<DEFAULT>[0.6 0.6 0.6 0.6]</DEFAULT>
+<DCR><P>The color of the shadow.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "ShadowSize" TYPE = "INTEGER" CLASS = "PullDown">
+<DEFAULT>0</DEFAULT>
+<DCR><P>The size of the shadow.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Value" TYPE = "ARRAY" CLASS = "PullDown">
+<DEFAULT>[(one hundred) (two thousand) (-) (three million)]</DEFAULT>
+<DCR><P>A list of menu items. A single '-'
+will appear as a horizontal line.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:ColorSelectInstance" STATUS = "SHOWN">
+<TI>ColorSelect Instances</TI>
+<P><VARS>
+<HNVAR ID = "Value" TYPE = "ARRAY" CLASS = "ColorSelect">
+<DEFAULT>[1 0.7 0.7 0.5]</DEFAULT>
+<DCR><P>The currently selected color.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+<SSUBSEC ID = "ssubsec:CanvasInstance" STATUS = "SHOWN">
+<TI>Canvas Instances</TI>
+<P><VARS>
+<HNVAR ID = "Cursor" TYPE = "NAME" CLASS = "Canvas">
+<DEFAULT>/ptr</DEFAULT>
+<DCR><P>The cursor of the canvas: /ptr, /hand1,
+/hand2, /hourg, /xhair.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "MyCanvas" TYPE = "NULL" CLASS = "Canvas">
+<DEFAULT>null</DEFAULT>
+<DCR><P>The actual canvas.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "Retained" TYPE = "BOOLEAN" CLASS = "Canvas">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the canvas is to be Retained.
+</P></DCR>
+</HNVAR>
+
+<HNVAR ID = "SaveBehind" TYPE = "BOOLEAN" CLASS = "Canvas">
+<DEFAULT>false</DEFAULT>
+<DCR><P>True if the canvas is to be in SaveBehind mode.
+</P></DCR>
+</HNVAR>
+
+</VARS></P></SSUBSEC>
+</SUBSEC>

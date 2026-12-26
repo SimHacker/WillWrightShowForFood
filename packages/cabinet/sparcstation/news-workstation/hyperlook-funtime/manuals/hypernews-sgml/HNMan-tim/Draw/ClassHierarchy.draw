@@ -1,0 +1,36 @@
+BeginDrawing
+MX 0 0 395 342.6669 false BL false WH 1 DR [
+MX 218.7238 252.6669 -88 -40 true BL true WH 1 0 LI
+.707108 -.707108 .707108 .707108 130.724 188.667 80 0 true BL true WH 1 0 LI
+-.707108 -.707108 .707108 -.707108 130.724 188.667 80 0 true BL true WH 1 0 LI
+MX 338.7238 188.6669 0 -48 true BL true WH 1 0 LI
+MX 250.7238 252.6669 88 -40 true BL true WH 1 0 LI
+MX 234.7238 316.6669 0 -40 true BL true WH 1 0 LI
+MX 81 182.6669 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 10.5 1 98.7925 27.9999 true BL false WH 1 /Times-Roman /Left [(BackGround)] TE
+] ME
+MX 0 113.6669 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 38.5 1 37.5836 27.9999 true BL false WH 1 /Times-Roman /Left [(Card)] TE
+] ME
+MX 131 113.6669 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 34.5 1 42.9583 27.9999 true BL false WH 1 /Times-Roman /Left [(Stack)] TE
+] ME
+MX 179 249.6669 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true WH 1 RE
+MX 8.5 1 99.8551 27.9999 true BL false WH 1 /Times-Roman /Left [(GraphObject)] TE
+] ME
+MX 179 310.6669 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true WH 1 RE
+MX 15.5 1 89.145 27.9999 true BL false WH 1 /Times-Roman /Left [(RootObject)] TE
+] ME
+MX 279 6.66687 116 139 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 295.5 0 91.2908 144.6666 true BL false WH 1 /Times-Roman /Center [(Button) (EditText) (Slider) (PullDown) (ColorSelect) (Canvas)] TE
+MX 279 183.6669 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true WH 1 RE
+MX 18.5 1 89.1252 27.9999 true BL false WH 1 /Times-Roman /Left [(CardObject)] TE
+] ME
+] ME
+EndDrawing

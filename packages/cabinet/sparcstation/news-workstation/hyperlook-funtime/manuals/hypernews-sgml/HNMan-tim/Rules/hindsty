@@ -1,0 +1,16 @@
+% @(#)hindsty 1.1 12/13/89 Tim Niblett (Copyright the Turing Institute 1989)
+
+% Hypertext index style for HyperNeWS manuals
+
+preamble	""
+postamble	"\n{}\n"
+setpage_prefix	""
+setpage_suffix	""
+group_skip	"\n\n"
+item_0		"\n"
+item_1		"\n    "
+item_2		"\n        "
+item_x1		"\n    "
+item_12		"\n    "
+item_x2		"\n    "
+line_max	36

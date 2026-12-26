@@ -1,0 +1,16 @@
+BeginDrawing
+MX 0 0 320 128 false BL false WH 1 DR [
+MX 0 0 320 128 false BL false WH 1 DR [
+MX 0 0 320 128 true BL true 0.95 0 0 0 1 20 RR
+MX 16 16 288 96 true BL true WH 1 RE
+MX 201 25 99 33 true BL true WH 1 8 RR
+MX 207 26 88 32 true BL true WH 1 8 RR
+MX 236 28 25.9915 26.3999 true BL false WH 1 /Times-Roman /Left [(OK)] TE
+MX 24 32 72 64 true BL true WH 1 RE
+MX 32.5 38 52 52 true BL true WH 1 [[0 36] [0 16] [16 0] [36 0] [52 16] [52 36] [36 52] [16 52]] PO
+.916656 0 0 .916656 35.3331 40.3331 52 52 true BL true BL 1 [[0 36] [0 16] [16 0] [36 0] [52 16] [52 36] [36 52] [16 52]] PO
+MX 39 52 39.1035 23.9999 true WH false WH 1 /Helvetica /Left [(STOP)] TE
+MX 103 72 61.2312 23.9999 true BL false WH 1 /Times-Roman /Left [(Warning!)] TE
+] ME
+] ME
+EndDrawing

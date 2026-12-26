@@ -1,0 +1,620 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd" 
+[ 
+  <!ENTITY version "1.3" -- Update frequently -->
+  <!ENTITY foo PUBLIC "foo.sq" "foo.sq" SUBDOC>
+]>
+<ARTICLE><HEAD><TITLE>GoodNeWS&version; Programmer's Guide</TITLE>
+<AUTHOR>The Turing Institute</AUTHOR>
+<DATE>September 1989</DATE>
+<ABSTRACT><P>The Programmer's guide to GoodNeWS&version;.  It describes the
+NeWS
+interface available in GoodNeWS and how to use it.</P></ABSTRACT></HEAD>
+<BODY><SECTION ID="sec:intro" STATUS="SHOWN"
+><TI>Introduction</TI>
+<P>This manual introduces the GoodNeWS programming environment,
+explaining how GoodNeWS operates on  top of the NeWS side of
+X-NeWS, how to build applications in the GoodNeWS environment, and
+presenting some example applications.</P></SECTION>
+<SECTION ID="sec:structure" STATUS="SHOWN"
+><TI>The structure of GoodNeWS</TI>
+<SUBSEC ID="sec:struc-intro" STATUS="HIDDEN"
+><TI>Starting up GoodNeWS</TI>
+<P>GoodNeWS starts up after the loading of your usual NeWS/X
+environment.  This is normally done by running the file <VERB>~/.user.ps</VERB>.  A
+default file of this name is provided on the GoodNeWS distribution tape.
+After checking that the <VERB>GoodNeWS</VERB> dictionary  is not loaded in the
+<VERB>systemdict</VERB>  it does the following:
+<ITEMIZE><ITEM >Loads <VERB>$(GNHOME)/init.ps</VERB>.  This file creates the
+<VERB>GoodNeWS</VERB>
+dictionary, prints out the Turing copyright notice , and loads (via run) all
+the files in <VERB>$(GNHOME)/sys</VERB>.</ITEM>
+<ITEM >Creates the GoodNeWS root menu.  If you wish to modify any menus
+the modification should be done in this file.  Notice that the at this stage
+the original <VERB>rootmenu</VERB> is converted to a GoodNeWS menu, and given the
+heading <VERB>NeWS</VERB> in the GoodNeWS root menu.  If you make changes,  and
+still wnat access to your standard menus don't replace this!</ITEM>
+<ITEM >Overwrites the default <VERB>rootmenu</VERB> with the GoodNeWS root menu.</ITEM></ITEMIZE></P></SUBSEC>
+<SUBSEC ID="sec:struc-dep" STATUS="HIDDEN"
+><TI>Dependencies on Lite/TNT</TI>
+<P>We have striven to minimise the dependence of GoodNeWS on other
+NeWS software.  This was originally because of the inadequacy of the
+Lite toolkit, and still has some advantages, while TNT is under
+development and changes from release to release.  The dependencies
+we are currently  aware of are:
+<ITEMIZE><ITEM >The <VERB>user.ps</VERB> file refers  to the default <VERB>rootmenu</VERB>.
+ The procedure
+<VERB>ConverMenu</VERB> which is used in this file is defined in <VERB>menu.ps</VERB>.  There are
+different versions of this procedure depending on whether you are
+running under Lite (NeWS1.X) or  OpenLook (X/NeWS).</ITEM>
+<ITEM >The functions <VERB>adasciiinterest</VERB>, <VERB>addfunctionnamesinterest</VERB>,
+and
+<VERB>addkbdinterests</VERB> are used in <VERB>canvas.ps</VERB> to allow access to keyboard
+events.</ITEM>
+<ITEM >Some simple properties of SUN's classing mechanism are used
+throughout.  Nothing beyond the facilities available in NeWS release 1.0
+is used.</ITEM></ITEMIZE></P></SUBSEC>
+<SUBSEC ID="sec:struc-overall" STATUS="SHOWN"
+><TI>Organisation of system files</TI>
+<P>The files which constitute the GoodNeWS system, can be found in the
+directory <VERB>$(GNHOME)/sys</VERB>.  The files and their functions are as follows:
+<DESC><DLABEL>canvas.ps</DLABEL>
+<ITEM >This file sets up canvas and event handling for GoodNeWS.  All the
+active GoodNeWS canvases (apart from overlays etc), are stored in
+dictionary, and a uniform event and menu handling system imposed. 
+More details can be found in <REF ID="sec:canvas-event" TYPE="SECTION"></ITEM></DESC>
+<DESC><DLABEL>clipboard.ps</DLABEL>
+<ITEM >This file defines the GoodNeWS clipboard, which is used for copying
+and pasting between and within applications.  All clipboard data is
+currently in PostScript form, and can be Text, Drawing, Color,
+HyperNeWS object or Image at present. <REF ID="sec:clipboard" TYPE="SECTION">
+provides more details</ITEM></DESC>
+<DESC><DLABEL>confirm.ps</DLABEL>
+<ITEM >This file defines the confirm and warning popups of GoodNeWS. 
+There are two functions of interest:
+<FUNCS><PSFUN ID="warning"
+><INTRO>Display warning popup</INTRO>
+<ARGS>string</ARGS>
+<ARGS></ARGS>
+<DCR><P>A warning is issued to the user in a popup window.  The string argument
+is the message which appears in the popup. An example is shown in
+<REF ID="fig:warning" TYPE="FIGURE">
+<FIGURE ID="fig:warning"
+>
+<CAPTION>An example of the warning popup.</CAPTION></FIGURE></P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="confirm"
+><INTRO>Display confirm popup</INTRO>
+<ARGS>string</ARGS>
+<ARGS>bool</ARGS>
+<DCR><P>A confirm message is displayed in a popup window.  The string argument
+is the text of the confirm, the boolean return indicates whether the user 
+accepts or refuses the action.  An example is shown in <REF ID="fig:confirm"
+TYPE="FIGURE">
+<FIGURE ID="fig:confirm"
+><CAPTION>An example of the confirm popup.</CAPTION></FIGURE></P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS>
+<REF ID="sec:clipboard" TYPE="SECTION"> provides more details</ITEM>
+<DLABEL>copy.ps</DLABEL>
+<ITEM >GoodNeWS requires the copying of (arbitrary) PostScript objects.  This
+file provides those facilities.  The functions provided are:
+<FUNCS><PSFUN ID="CopyObject"
+><INTRO>Copy excluding dictionaries</INTRO>
+<ARGS>Object</ARGS>
+<ARGS>Object'</ARGS>
+<DCR><P>A copy is made of a PostScript object.  Only pointers to dictionaries
+are
+copied, which means that additional links are created.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="CopyCompleteObject"
+><INTRO>Copy including dictionaries</INTRO>
+<ARGS>Object</ARGS>
+<ARGS>Object'</ARGS>
+<DCR><P>A comple copy of an object is taken, including dictionaries, so that
+the
+final objects do not share any pointers.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="CopyDrawing"
+><INTRO>One level copy of drawing</INTRO>
+<ARGS>Object</ARGS>
+<ARGS>Object'</ARGS>
+<DCR><P>A copy is made of a Drawing.  Only the top-level dictionary is copied,
+which means that only pointers to sub-drawings are copied.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS></ITEM>
+<DLABEL>drawdef.ps, drawfile.ps, eps.ps</DLABEL>
+<ITEM >The most important feature of the GoodNeWS environment is its ability
+to handle drawings.  The user will normally manipulate these through the
+drawing tool provided by GoodNeWS, but on occasion it is important to be
+able to manipulate drawings directly. The types of drawing object which
+are supported are:
+<ITEMIZE><ITEM >Text items</ITEM>
+<ITEM >Encapsulated PostScript (EPS) objects</ITEM>
+<ITEM >Drawings, ot groups of drawing obejcts.</ITEM>
+<ITEM >Lines</ITEM>
+<ITEM >Polygons.</ITEM>
+<ITEM >Splines.</ITEM>
+<ITEM >Rectangles.</ITEM>
+<ITEM >Rounded corner rectangles.</ITEM>
+<ITEM >Pies.</ITEM>
+<ITEM >Arcs.</ITEM>
+<ITEM >Ovals.</ITEM></ITEMIZE>
+More information on drawings, their saving and manipulation can be
+found in <REF ID="sec:drawings" TYPE="SECTION"></ITEM>
+<DLABEL>extensions.ps</DLABEL>
+<ITEM >This file contains some extensions to the standard NeWS routines. 
+The procedures which are likely to be of use are:
+<FUNCS><PSFUN ID="DEBUG"
+><INTRO>Debug printout of object</INTRO>
+<ARGS>objects</ARGS>
+<ARGS></ARGS>
+<DCR><P>Prints out an arbitrary PostScript object on the console (<VERB>/dev/console</VERB>).
+
+This function is used for debugging -- to check what you have on  the
+stack at any point.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="GetAnimated"
+><INTRO>Drag interactively  inside current canvas</INTRO>
+<ARGS>x y proc</ARGS>
+<ARGS>process</ARGS>
+<DCR><P>Given a starting coordinate pair, and a drawing procedure interactively
+performs this procedure while <VERB>/MouseDragged</VERB> events occur.  As soon as
+an up transition occurs on the mouse the process stops.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS></ITEM>
+<DLABEL>file.ps</DLABEL>
+<ITEM >This file performs simple file I/O for GoodNeWS.  It should be noted
+that
+file handling in NeWS is made difficult by the fact that the server doesn't
+know where you are in the directory hierarchy --- it is sitting in its own
+process.  This can make for a rather tedious spelling out of file names. 
+Anyway, the main procedures you will want to use are:
+<FUNCS><PSFUN ID="OpenFile"
+><INTRO>Popup to get file name</INTRO>
+<ARGS>message extensionlist (rwad)</ARGS>
+<ARGS>filename? flag</ARGS>
+<DCR><P>Given a message string (possibly empty), a list of strings indicating
+desired extensions, and the mode of opening (read, write, append or
+directory) this procedure will pop up a window requesting a file name, and
+will return the name of the file selected and a boolean indicating whether
+it can be opened in the requested mode.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="FileExists"
+><INTRO>Does the file exist?</INTRO>
+<ARGS>filename</ARGS>
+<ARGS>flag</ARGS>
+<DCR><P>Returns true if the named file can be opened for reading, otherwise
+false.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="LoadFile"
+><INTRO>Load a file</INTRO>
+<ARGS>filename</ARGS>
+<ARGS>flag</ARGS>
+<DCR><P>Returns true if the named file was executed, otherwise false.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="EnsureLoaded"
+><INTRO>Load a file</INTRO>
+<ARGS>filename</ARGS>
+<ARGS></ARGS>
+<DCR><P>Loads the file if not already loaded.  If the file doesn't exist an
+error
+message is returned on the console.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS></ITEM>
+<DLABEL>focus.ps</DLABEL>
+<ITEM >This file performs focus handling for the canvas event manager.  It is
+not relevant to everyday GoodNeWS programming.</ITEM>
+<DLABEL>image.ps</DLABEL>
+<ITEM >This file contains image loading routines.  The function concern is:
+<FUNCS><PSFUN ID="LoadImage"
+><INTRO>Load image into canvas</INTRO>
+<ARGS>imagefilename</ARGS>
+<ARGS>canvas</ARGS>
+<DCR><P>Given the name of a file containing an image it is loaded into a canvas
+for
+later display.  If the file has a <VERB>.icon</VERB> extension an icon image is loaded.  If
+it has a <VERB>.hips</VERB> extension a HIPS image is loaded. Otherwise, if it has a
+<VERB>.img</VERB> extension a SUN raster image file is loaded.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS></ITEM>
+<DLABEL>menu.ps</DLABEL>
+<ITEM >This file contains the  code for creation, editing and display of menus.
+
+Users are encouraged to associate menus only with canvases in
+windows.  The use of menus in this context, and the programming
+interface is described in <REF ID="sec:windows" TYPE="SECTION"></ITEM>
+<DLABEL>win.ps</DLABEL>
+<ITEM >Most users of GoodNeWS will be primarily interested in the window
+handing capabilities, which provide a convenient way to create and
+manipulate windows, menus and scrollbars.  The routines in this file are
+the most likely to be of use to GoodNeWS programmers and are
+discussed in detail in <REF ID="sec:windows" TYPE="SECTION"></ITEM></DESC></P></SUBSEC></SECTION>
+<SECTION ID="sec:canvas-event" STATUS="SHOWN"
+><TI>Canvas and Event handling</TI>
+<SUBSEC ID="sec:canvas-intro" STATUS="HIDDEN"
+><TI>Introduction</TI>
+<P>GoodNeWS provides a uniform mechanism for handling events and
+canvases.  To provide this mechanism each canvas has a dictionary
+associated with it which contains a private set of handlers and variables. 
+This dictionary is called <VERB>CanvasInfo</VERB>.  The set of active canvases in
+stored in a dictionary, called <VERB>CanvasDict</VERB>, which has canvases as its
+keys, and <VERB>CanvasInfo</VERB> dictionaries as its values. All the active canvases
+are  in <VERB>CanvasDict</VERB>. The most important of the variables and handlers 
+are:
+<DESC><DLABEL>CanvasMenu</DLABEL>
+<ITEM >The menu associated with the canvas.  This menu shows when the
+right mouse button is clicked within the canvas.  If the menu is null then
+the parent menu is invoked.</ITEM>
+<DLABEL>OnUpdate</DLABEL>
+<ITEM >This procedure is called to repair damage to the canvas</ITEM>
+<DLABEL>OnAscii</DLABEL>
+<ITEM >This procedure is called when an ascii event occurs in a canvas, i.e.
+a
+key is depressed or released.</ITEM>
+<DLABEL>OnLeft</DLABEL>
+<ITEM >The procedure called when the left mouse button is pressed.</ITEM>
+<DLABEL>OnMiddle</DLABEL>
+<ITEM >The procedure called when the left mouse button is pressed.</ITEM>
+<DLABEL>OnRight</DLABEL>
+<ITEM >The procedure called when the right mouse button is pressed.  By
+default, if this is not set the CanvasMenu will be called up.</ITEM>
+<DLABEL>CanvasEvent</DLABEL>
+<ITEM >This is the last event which occurred in the canvas.  It is kept up to
+date
+by the GoodNeWs system. It can be accessed as follows
+<VERBATIM>canvas CanvasInfo /CanvasEvent get</VERBATIM>
+where <VERB>canvas</VERB> is a GoodNeWS canvas.</ITEM></DESC>
+If you wish to set any of a canvases handlers; let us say to associate the
+procedure <VERB>foo</VERB> with the <VERB>/OnLeft</VERB> handler the following code should be
+used
+<VERBATIM>canvas CanvasInfo
+	begin
+		...
+		/OnLeft /foo def
+	end</VERBATIM>
+</P></SUBSEC></SECTION>
+<SECTION ID="sec:clipboard" STATUS="SHOWN"
+><TI>The GoodNeWS clipboard</TI>
+<SUBSEC ID="sec:clip:intro" STATUS="SHOWN"
+><TI>Introduction</TI>
+<P>The clipboard is similar to the Macintosh clipboard.  PostScript objects
+in
+various formats can be copied into it, and pasted into other applications. 
+The object types that are supported are:
+<ITEMIZE><ITEM >Text</ITEM>
+<ITEM >Images</ITEM>
+<ITEM >Colors</ITEM>
+<ITEM >GoodNeWS drawings</ITEM></ITEMIZE></P></SUBSEC>
+<SUBSEC ID="sec:clip-funcs" STATUS="SHOWN"
+><TI>Clipboard functions</TI>
+<P>If one wishes to transfer data to the clipboard, let us say a drawing, then
+the following call would be made, assuming that the data is the variable
+<VERB>/Data</VERB>
+:<VERBATIM>Data /ClipDisplayDrawing /Drawing MakeClipData DataToClip</VERBATIM>
+We shall explain the meaning of these functions in more detail.  The
+structure of data on the clipboard is represented by a dictonary with three
+keys: 
+<DESC><DLABEL><VERB>/Type</VERB></DLABEL>
+<ITEM >Can be one of <VERB>/Text</VERB>, <VERB>/Drawing</VERB>, <VERB>/Pict</VERB>
+or <VERB>/Color</VERB>,.</ITEM>
+<DLABEL><VERB>/DisplayMethod</VERB></DLABEL>
+<ITEM >Can be one of <VERB>/ClipDisplayText</VERB>, <VERB>/ClipDisplayPict</VERB>,
+<VERB>/ClipDisplayColor</VERB> or <VERB>/ClipDisplayDrawing</VERB>.</ITEM>
+<DLABEL><VERB>/Data</VERB></DLABEL>
+<ITEM >This must be data of the appropriate type.</ITEM></DESC>
+The functions to be used with the clipboard are:
+<FUNCS><PSFUN ID="DataToClip"
+><INTRO>Setup clipboard data</INTRO>
+<ARGS>clipdata</ARGS>
+<ARGS></ARGS>
+<DCR><P>Replaces the contents of the clipboard with <VERB>clipdata</VERB>. 
+If thge clipboard is
+being shown the window is updated. </P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="DataFromClip"
+><INTRO>Get clip data</INTRO>
+<ARGS></ARGS>
+<ARGS>data</ARGS>
+<DCR><P>Retrieves the current data from the clipboard.  This is in the dictionary
+form
+described above.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="MakeClipData"
+><INTRO>Create clip data</INTRO>
+<ARGS>data proc type</ARGS>
+<ARGS>clipdata</ARGS>
+<DCR><P>Creates clipboard data with type <VERB>type</VERB>, display method <VERB>proc</VERB>
+and contents
+<VERB>data</VERB>.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN>
+<PSFUN ID="GetClipData"
+><INTRO>Get typed clip data</INTRO>
+<ARGS>type</ARGS>
+<ARGS>data? flag</ARGS>
+<DCR><P>If the current clip data has type <VERB>type</VERB> then the data is
+returned and <VERB>flag</VERB>
+has value true.  Otherwise no data is returned and <VERB>flag</VERB> is false.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS></P></SUBSEC></SECTION>
+<SECTION ID="sec:drawings" STATUS="SHOWN"
+><TI>Drawings</TI>
+<SUBSEC ID="sec:drawing-intro" STATUS="HIDDEN"
+><TI>Introduction</TI>
+<P>The most important feature of the GoodNeWS environment  is the drawing
+tool, which is also used extensively by HyperNeWS.  We shall look at the
+structure of drawings.  Typically, when programming in GoodNeWS or
+HyperNeWS, it is important to know how to construct  and display
+drawings.</P>
+<P>Drawings are hierarchical, and are constructed of the following
+components:
+<ITEMIZE><ITEM >Lines</ITEM>
+<ITEM >Polygons</ITEM>
+<ITEM >Splines</ITEM>
+<ITEM >Rectangles</ITEM>
+<ITEM >Rounded corner rectangles</ITEM>
+<ITEM >Pies</ITEM>
+<ITEM >Arcs</ITEM>
+<ITEM >Ovals</ITEM>
+<ITEM >Text</ITEM>
+<ITEM >Pictures (images)</ITEM>
+<ITEM >PostScript (encapsulated)</ITEM>
+<ITEM >Groups (drawings)</ITEM></ITEMIZE></P></SUBSEC>
+<SUBSEC ID="sec:drawing-struct" STATUS="HIDDEN"
+><TI>The structure of Drawings</TI>
+<P>All drawings are dictionaries.   These dictionaries contain keys which
+determine the type, parameters and subobjects of the drawing (for type
+<VERB>/Drawing</VERB>).  The parameters are:
+<DESC><DLABEL>Type</DLABEL>
+<ITEM >The type of the object.  One of the types given in <REF ID="sec:drawing-info"
+TYPE="SECTION">.</ITEM>
+<DLABEL>LIneWidth</DLABEL>
+<ITEM >The width of lines within the object.</ITEM>
+<DLABEL>FillColor</DLABEL>
+<ITEM >The colour to be used for filling objects. A GoodNeWS colour.</ITEM>
+<DLABEL>Fill?</DLABEL>
+<ITEM >A boolean indicating whether the object should be filled.</ITEM>
+<DLABEL>StrokeColor</DLABEL>
+<ITEM >The colour to be used when stroking the object. A GoodNeWS colour.</ITEM>
+<DLABEL>Stroke</DLABEL>
+<ITEM >A boolean indicating whether the obejct should be stroked.</ITEM>
+<DLABEL>w</DLABEL>
+<ITEM >The width (in the current co-ordinate) system of the object.</ITEM>
+<DLABEL>h</DLABEL>
+<ITEM >The height (in the current co-ordinate system of the object.</ITEM>
+<DLABEL>Matrix</DLABEL>
+<ITEM >The matrix (with respect to the current coordinate system) which should
+be applied before drawing the object.</ITEM>
+<DLABEL>Members</DLABEL>
+<ITEM >This key only occurs in objects of type <VERB>/Drawing</VERB>.  It is
+a list, containing
+drawing objects.</ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:drawing-funcs" STATUS="SHOWN"
+><TI>Operations on drawings</TI>
+<P>No special actions are required to read a drawing from a file, since the
+draw format creates a drawing object automatically.  The following code
+loads a drawing in file <VERB>file</VERB> leaving the drawing on the stack
+<VERBATIM>file EnsureLoaded</VERBATIM>
+.  It is just as easy to store in a drawing in a file using the <VERB>WriteDrawing</VERB>
+function.
+<FUNCS><PSFUN ID="WriteDrawing"
+><INTRO>Write drawing to file</INTRO>
+<ARGS>filename drawobject</ARGS>
+<ARGS></ARGS>
+<DCR><P>The drawing object <VERB>drawobject</VERB> is written to the named file.
+ No error
+catching is performed.</P></DCR>
+<ERRS></ERRS>
+<SEE></SEE></PSFUN></FUNCS></P>
+<P>It is  possible to create drawings, so that the content of windows can be
+saved in device-independent form by applications.  This is not necessary
+in HyperNeWS, where drawing procedures can be compiled directly into
+an EPSF-like format. </P></SUBSEC></SECTION>
+<SECTION ID="sec:windows" STATUS="SHOWN"
+><TI>Window handling</TI>
+<SUBSEC ID="sec:win-intro" STATUS="HIDDEN"
+><TI>Introduction</TI>
+<P>The most common use of the  GoodNeWS environment is to create
+windows and scrollbars.  This portion of the GoodNeWS environment
+uses the classing mechanism of NeWS1.0, which is upwardly compatible
+with X/NeWS1.0.  </P>
+<P>The GoodNeWS window class provides windows with the following
+features:
+<ITEMIZE><ITEM >A base window, with various parameters, such as colors, borders,
+titles
+etc.</ITEM>
+<ITEM >A client canvas inside the window, which can be used for graphics, or
+tet display.</ITEM>
+<ITEM >Optional scrollbars, both vertical and horizontal.</ITEM></ITEMIZE></P>
+<P>In <REF ID="sec:win-param" TYPE="SECTION"> the parameters which can be set
+for
+windows and scrollbars are described.  In <REF ID="sec:win-proc" TYPE="SECTION">
+the functions available are described, and a simple example which
+creates a window is given in <REF ID="sec:win-examp" TYPE="SECTION">.</P></SUBSEC>
+<SUBSEC ID="sec:win-param" STATUS="SHOWN"
+><TI>Window and Scrollbar parameters</TI>
+<P>Parameters for  windows and scrollbars can be active or passive, fixed or
+changeable by the user.  If a parameter is passive it is stored as a key in
+the object's dictionary, otherwise it is implemented as a procedure.  The
+difference is in the programming.  An active parameter <VERB>Parameter</VERB> for
+<VERB>object</VERB> is changed like this:
+<VERBATIM>object /Parameter send</VERBATIM>
+while a passive parameter is set like this:
+<VERBATIM>object /Parameter value put</VERBATIM>
+In the first case the parameter has no value, in the second it does.  Fixed
+parameters are those which the user should not change, they are
+maintained by the system and peculiar results will occur if a change is
+attempted.  Changeable parameters can be changed by the user.  The
+default type for parameters is passive and changeable.  We indicate other
+situations in the text.</P>
+<P>Here are the parameters for windows:
+<DESC><DLABEL>Pink</DLABEL>
+<ITEM >An active parameter.  Sets the window, sliders and other components
+to a pink color.</ITEM>
+<DLABEL>Blue</DLABEL>
+<ITEM >An active parameter.  Sets the window, sliders and other components
+to a blue color.</ITEM>
+<DLABEL>Green</DLABEL>
+<ITEM >An active parameter.  Sets the window, sliders and other components
+to a green color.</ITEM>
+<DLABEL>Yellow</DLABEL>
+<ITEM >An active parameter.  Sets the window, sliders and other components
+to a yellow color.</ITEM>
+<DLABEL>Gray</DLABEL>
+<ITEM >An active parameter.  Sets the window, sliders and other components
+to a gray color.</ITEM>
+<DLABEL>ClientWidth</DLABEL>
+<ITEM >The width of the client canvas</ITEM>
+<DLABEL>ClientHeight</DLABEL>
+<ITEM >The height of the client canvas</ITEM>
+<DLABEL>FrameLabel</DLABEL>
+<ITEM >A settable string-valued attribute. The window's label.  The default
+is
+<QUOTE>untitled</QUOTE></ITEM>
+<DLABEL>ResizeBox?</DLABEL>
+<ITEM >A settable  boolean attribute. The default is <EM>false</EM></ITEM>
+<DLABEL>CloseBox?</DLABEL>
+<ITEM >A settable  boolean attribute. The default is <EM>false</EM></ITEM>
+<DLABEL>ScrollV</DLABEL>
+<ITEM >The vertical scrollbar.  Has value null if no scrollbar is present,
+otherwise the object itself.</ITEM>
+<DLABEL>ScrollH</DLABEL>
+<ITEM >The horizontal scrollbar.  Has value null if no scrollbar is present,
+otherwise the object itself.</ITEM>
+<DLABEL>ClientCanvas</DLABEL>
+<ITEM >The client canvas of the window.  Is created by default.  This canvas
+forms the drawing area under the user's control.</ITEM></DESC></P>
+<P>And here are the parameters for scrollbars.
+<DESC><DLABEL>ScrollStart</DLABEL>
+<ITEM >A settable numeric attribute.  It indicates the minimum value of the
+scrollbar.  This is an application-specific value, and is not the position on
+the screen.</ITEM>
+<DLABEL>ScrollEnd</DLABEL>
+<ITEM >A settable numeric attribute.  It indicates the maximum value of the
+scrollbar.  This is an application-specific value, and is not the position on
+the screen.</ITEM>
+<DLABEL>ScrollValue</DLABEL>
+<ITEM >A settable numeric attribute.  It indicates the current  value of the
+scrollbar.  This is an application-spscific value, and is not the position on
+the screen.</ITEM>
+<DLABEL>ScrollClient</DLABEL>
+<ITEM >A settable procedure-valued attribute. The procedure used when the
+user updates the scrollbar. The default is the null procedure.</ITEM>
+<DLABEL>ScrollPageSize</DLABEL>
+<ITEM >A settable numeric attribute.The size, in screen coordinates,  of the
+step taken when advancing by pages.</ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:win-proc" STATUS="SHOWN"
+><TI>Window and scrollbar procedures</TI></SUBSEC>
+<SUBSEC ID="sec:win-examp" STATUS="SHOWN"
+><TI>An example window</TI>
+<SSUBSEC ID="Introduction" STATUS="HIDDEN"
+><TI>Introduction</TI>
+<P>We show how to create a GoodNeWS window and set up canvases to
+allow scrolling with the scrollbars, and scaling of the canvas drawing.  The
+majority of this code is re-usable, and it can be used to form the basis of
+PostScript-only applications under GoodNeWS.</P>
+<P>In <REF ID="sec:ex-win" TYPE="SECTION"> we see how to create a window.
+<REF ID="sec:ex-scroll" TYPE="SECTION"> shows how to add scrollbars, and their
+action values. In <REF ID="sec:ex-graph" TYPE="SECTION"> we see how to relate
+the coordinate systems of the window and client canvas, and finally
+<REF ID="sec:ex-code" TYPE="SECTION"> contains the whole code for the
+example.</P></SSUBSEC>
+<SSUBSEC ID="sec:ex-win" STATUS="SHOWN"
+><TI>Creating the window</TI>
+<P>The first thing to do is to ensure that the GoodNeWS environment is
+available.  The <VERB>GoodNeWS</VERB> dictionary is stored in <VERB>systemdict</VERB> and if
+already loaded is pushed onto the dictionary stack directly.  Otherwise it is
+created by loading <VERB>init.ps</VERB>.
+<VERBATIM>(GNHOME) getenv (/init.ps) append run
+GoodNeWS begin</VERBATIM></P>
+<P>Next we create a window and set its major parameters.
+<VERBATIM>/Win new GNWindow send
+/Yellow Win send	% Make the window yellow
+{ /FrameLabel (Test) def
+  /CloseBox? true def
+  /PaintClient {Draw} def
+  /ResizeBox? true def
+} Win send</VERBATIM>
+We shall define the <VERB>Draw</VERB> procedure a little later.  It is used to refresh the
+client canvas.</P>
+<P>Finally, we give the client canvas a name (<VERB>Cv</VERB>), and associate
+a menu with
+it.  The menu procedures will be described later in <REF ID="sec:ex-scroll"
+TYPE="SECTION"> and <REF ID="sec:ex-graph" TYPE="SECTION">
+.<VERBATIM>Cv Win /ClientCanvas get def
+/MyMenu [
+      (Shrink) MenuActive {Cv setcanvas 
+                              /Scale Scale 2 mul def 
+                              Draw}
+      (Enlarge) MenuActive {Cv setcanvas 
+                              /Scale Scale 2 div def 
+                              Draw}
+] /new GNMenu send def
+
+Cv CanvasInfo begin
+        /CanvasMenu MyMenu def
+end</VERBATIM></P></SSUBSEC>
+<SSUBSEC ID="sec:ex-graph" STATUS="SHOWN"
+><TI>Drawing in the window</TI>
+<P>Let's look at the coordinate system.  We provide three variables, <VERB>Hoff</VERB>,
+<VERB>Voff</VERB> and <VERB>Scale</VERB>, which determine the mapping between the drawing and
+the window co-ordinates.  The first two indicate the horizontal and vertical
+offset, while the last represents the degree of enlargement.  The mapping
+is then performed by the following matrix and its inverse.
+<VERBATIM>/Scale 1 def
+/Hoff 0 def
+/Voff 0 def
+/Mx {[Scale 0 0 Scale Hoff Voff]} def
+/IMx {Mx matrix invertmatrix} def</VERBATIM>
+We also define the maximum size of the drawing surface, approximately
+one A4 page.
+<VERBATIM>/Inches {72 mul} def
+/PageX 8.5 Inches def
+/PageY 11 Inches def</VERBATIM></P>
+<P>Now we can define the <VERB>Draw</VERB> procedure.  This draws a box in the
+window
+<VERBATIM>/Draw {
+    UpdateScrolls
+    Cv setcanvas
+    IMx concat
+    0.9 setgray clippath fill
+    0 setgray newpath
+    50 50 moveto 300 0 rlineto
+    0 300 rlineto 
+    -300 0 rlineto closepath stroke
+} def</VERBATIM>
+The function <VERB>UpdateScrolls</VERB> is shown in <REF ID="sec:ex-scroll"
+TYPE="SECTION"></P></SSUBSEC>
+<SSUBSEC ID="sec:ex-scroll" STATUS="SHOWN"
+><TI>Creating the scrollbars</TI>
+<P>The first thing to do is to create the scrollbars and give them names.
+<VERBATIM>true true /setscroll Win send
+/HorizSc Win ScrollH get def
+/VertSc Win /ScrollV get def</VERBATIM>
+Next we set up the scrollbar handlers.  These procedures will be used to
+repaint <VERB>Cv</VERB> after the user has adjusted the scrollbar.
+<VERBATIM>/HorizSc /ScrollClient {/Hoff DoScroll} put
+/VerSc /ScrollClient {/Voff DoScroll} put
+
+/DoScroll {
+    ScrollValue exch store
+    { Draw
+    } fork waitprocess pop
+} def</VERBATIM></P>
+<P>Finally, the procedure for updating scrollbars.
+<VERBATIM>/UpdateScrolls {
+    0 Hoff PageX /SetRange HorizSc send
+    0 PageY Voff sub PageY /SetRange VertSc send
+} def</VERBATIM></P></SSUBSEC>
+<SSUBSEC ID="sec:ex-code" STATUS="SHOWN"
+><TI>The complete code</TI></SSUBSEC></SUBSEC></SECTION></BODY></ARTICLE>
+

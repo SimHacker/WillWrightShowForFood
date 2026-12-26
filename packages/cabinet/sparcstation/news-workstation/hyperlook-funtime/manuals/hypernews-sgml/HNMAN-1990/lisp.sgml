@@ -1,0 +1,566 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd"
+[ 
+  <!ENTITY LaTeX "LaTeX" --  -->
+  <!ENTITY TeX "TeX" --  -->
+  <!ENTITY lt "<" -- To avoid stago -->
+  <!ENTITY amp "&" -- To avoid entities -->
+  <!ENTITY version "1.3" -- To be updated frequently -->
+]>
+<SECTION ID="sec:lisp-intf" STATUS="SHOWN"
+><TI>The Lisp Interface.</TI>
+<SUBSEC ID="sec:lisp-intro" STATUS="SHOWN"
+><TI>Introduction</TI>
+<P>HyperNeWS provides a number of object types, such as buttons, sliders,
+menus etc. These can be used to design an interface to a program written
+in C, Prolog or Common Lisp. The program is referred to as a ``client'' of
+the HyperNeWS server. All interface objects used by a client exist on a
+``stack'' to which the client must ``connect'' before it can access the
+objects.</P>
+<P>All objects communicate with each other and the client using messages.
+The client can read or set the value associated with a particular object at
+any time by sending an appropriate message to the object. The client can
+also be put into ``listen'' mode where it waits until a message arrives from
+one of the interface objects.</P>
+<P>The client must specify the messages it is interested in. An event loop and
+message handler are provided to give the programmer a template for
+interpreting messages. Below, details of the Lisp interface to HyperNeWS
+are given.</P>
+<P>There are four stages in using a HyperNeWS stack from Lisp:
+<ENUM><ITEM > Declaration of the interface objects.</ITEM>
+<ITEM > Registration of functions, if any,  to be called in response to messages
+arriving from the interface.</ITEM>
+<ITEM > Starting HyperNews and Connecting to a Stack.</ITEM>
+<ITEM > Sending and Receiving messages. </ITEM></ENUM></P></SUBSEC>
+<SUBSEC ID="sec:lisp-dec" STATUS="SHOWN"
+><TI>Declaring an Object.</TI>
+<P>The following types of objects are defined for use in an interface.
+<ITEMIZE><ITEM > stack</ITEM>
+<ITEM > background </ITEM>
+<ITEM > card </ITEM>
+<ITEM > button </ITEM>
+<ITEM > slider </ITEM>
+<ITEM > edittext </ITEM>
+<ITEM > pulldown </ITEM>
+<ITEM > colorselect </ITEM>
+<ITEM > canvas </ITEM></ITEMIZE>
+More than one of each object type may be used in a stack, provided they
+all have separate names. Furthermore, each object used must be
+declared in the client. This is done using the function
+<VERB>hnl_interface_object</VERB> 
+described below. The value returned by this function serves as a
+reference to the object, and must be retained as the value of a local
+variable. So for example, if the program is to connect to a stack called
+``lisptest'', a local variable, say ``mystack'', may be used as follows:
+<VERBATIM>(setq mystack (hnl_interface_object NIL 'stack "lisptest"))
+</VERBATIM>
+</P>
+<P>The first argument to <VERB>hnl_interface_object</VERB> is the name of the
+stack on
+which the object exists; this is not applicable to the parent stack itself,
+hence the NIL as first argument when declaring a stack. Each interface
+object on the stack is declared in a similar fashion. For example, to use a
+button named ``button1'' in the interface, this may be declared (using a
+local variable, say ``mybutton'') as:
+<VERBATIM>(setq mybutton (hnl_interface_object mystack 'button "button1"))
+</VERBATIM>
+</P>
+<P><FUNCS><LFUN ID="hnl_interface_object"
+><INTRO>Define a HyperNeWS object to Lisp </INTRO>
+<RETURN> </RETURN>
+<ARGS>Stack-Object Type Name </ARGS>
+<DCR><P> Declare a new interface object to be used by the client. The value
+returned must be used in all future references to the object, for example in
+all functions requiring an Object as an argument.</P>
+<P><VERB>Stack-Object</VERB> is of type <VERB>Object</VERB>. It should be <VERB>NIL</VERB> 
+when declaring a
+stack.  Otherwise it should be a value obtained from a previous call to
+<VERB>hnl_interface_object</VERB> defining the parent stack.</P>
+<P><VERB>Type</VERB> is of type <VERB>Symbol</VERB>, and is one of: ``stack'',
+``background'', ``card'', ``button'',
+``slider'', ``edittext'', ``pulldown'', ``colorselect'', or ``canvas''.</P>
+<P><VERB>Name</VERB> is of type <VERB>String</VERB> and is the name of the object
+as specified on the
+HyperNeWS stack.</P>
+<P><BF>Syntax Examples:</BF>
+<VERBATIM>(setq mystack (hnl_interface_object NIL 
+        'stack "lisptest"))
+(setq mybutton (hnl_interface_object mystack 
+        'button "button1"))
+</VERBATIM></P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:lisp-reg" STATUS="SHOWN"
+><TI>Registering Message handlers.</TI>
+<P>It is possible to have the client program operate in a ``listen'' mode,
+essentially executing an infinite ``wait for message - process message''
+loop. If this is to be used, it is neccesary to specify the function to be called
+for each kind of message the client is interested in.  Each such function is
+referred to as a ``handler'', and is registered using the function
+<VERB>hnl_set_handler</VERB>. For instance, given the button ``mybutton'' declared
+above, we might want the function ``button-handler'' to be called each
+time the button is pressed.</P>
+<P>The function <VERB>hnl_set_handler</VERB> would be used to register this as
+follows:
+<VERBATIM>(hnl_set_handler mybutton "Action" 'button-handler)
+</VERBATIM>
+This specifies that the function ``button-handler'' is to be called each time
+a message named ``Action'' is received from the object declared as
+``mybutton''. The entire message is passed on to the function as its
+argument. The function ``button-handler'' would be defined elsewhere as
+a normal lisp function with one argument, for example, as:
+<VERBATIM>(defun button-handler (msg &amp;aux sender msg-name value)
+   (setq sender (first msg)
+         msg-name (second msg)
+         value (third msg))
+   (format t "~%Button-handler: Button ~A pressed, value = ~S~%" 
+           (hnl_object_name sender) value))
+</VERBATIM>
+After all handlers are set, it is necessary to call <VERB>hnl_run</VERB> to set the client in
+``wait'' mode. The Lisp interface calls the specified function each time a
+corresponding message type arrives. Messages which do not match any
+registered handler are ignored.
+<FUNCS><LFUN ID="hnl_set_handler"
+><INTRO>Declare a handler function </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object Message-Name Function </ARGS>
+<DCR><P>Register an ``interest'' of the client, and specify the name of the
+function to
+be called when a message matching this arrives. All registrations of
+handlers should follow a call to <VERB>hnl_clear_interests</VERB>. The <VERB>Object</VERB> 
+variable is of type <VERB>Object</VERB> and is the sender of the message; a value
+obtained from a call to  <VERB>hnl_interface_object</VERB>. <VERB>Message-Name</VERB> is of type
+<VERB>String</VERB> and is the name of the message received. The <VERB>Function</VERB> 
+variable is the name of the function to be called when the message
+arrives, and is of type <VERB>Symbol</VERB>.</P></DCR></LFUN>
+<LFUN ID="hnl_clear_interests"
+><INTRO>Clear all registered interests </INTRO>
+<RETURN> </RETURN>
+<ARGS> </ARGS>
+<DCR><P>All registered interests (i.e., message templates) and associated
+templates are stored in the variable <VERB>*hnl_interests*</VERB>. This
+function sets the variable to <VERB>NIL</VERB>.</P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:lisp-conn" STATUS="SHOWN"
+><TI>Starting Hypernews and Connecting to a Stack.</TI>
+<P>The client program must ensure that the HyperNeWS server is running,
+and inform it that a new client is starting.  This is done using the function
+<VERB>hnl_start</VERB>.</P>
+<P>The client program must establish a connection with the appropriate
+stack, i.e, the one containing all the required interface objects.  This done
+by a call to <VERB>hnl_connect</VERB>. Finally, to ensure that the stack is displayed, the
+client may execute <VERB>hnl_show</VERB>.</P>
+<P><FUNCS><LFUN ID="hnl_start"
+><INTRO>Connect to HyperNeWS </INTRO>
+<RETURN> </RETURN>
+<ARGS>&amp;optional Client-Name </ARGS>
+<DCR><P>The <VERB>Client-Name</VERB> is a string, which defaults to ``lisp''.
+</P></DCR></LFUN>
+<LFUN ID="hnl_connect"><INTRO>Connect to a stack </INTRO>
+<RETURN> </RETURN>
+<ARGS>Stack </ARGS>
+<DCR><P>The <VERB>Stack</VERB> is a string or object to which we want to connect.
+If the stack
+has already been declared as an object this object can be given instead
+of the name of the string. which defaults to ``lisp''. </P></DCR></LFUN>
+<LFUN ID="hnl_show"
+><INTRO>Show an object. </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>The <VERB>Object</VERB> is an object returned by <VERB>hnl_interface_object</VERB>.
+ It will be
+shown. </P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:lisp-send" STATUS="SHOWN"
+><TI>Sending and Receiving messages: </TI>
+<P>Functions for sending and receiving general messages are:
+<VERBATIM>hnl_read
+hnl_send
+</VERBATIM>
+Since setting and getting <EM>values</EM>  of objects is the most common
+operation, two general functions to do this are available. These are:
+<VERBATIM>hnl_get_value
+hnl_set_value
+</VERBATIM>
+The following functions are provided for reading and setting parameter (or
+``instance variable'') values of HyperNeWS objects. See section 9.4 for a
+complete list of available object variables organised by object class.
+<VERBATIM>hnl_get
+hnl_put
+</VERBATIM>
+The use of <VERB>hnl_get</VERB> and <VERB>hnl_put</VERB> should, however, be avoided. </P>
+<P>A call to the function <VERB>hnl_run</VERB> puts 
+the client in an infinite loop, waiting
+for messages from the interface. This is essentially repeated calls to
+hnl_read; additionally, as messages arrive, appropriate functions are
+called to handle them. A call to ``abort'' from one of the handlers
+terminates the client program. Finally, the function <VERB>hnl_ps</VERB> can be used to
+send postscript code to be executed by the NeWS server.
+<FUNCS>
+<LFUN ID="hnl_read">
+<INTRO>Read data from HyperNeWS. </INTRO>
+<RETURN> </RETURN>
+<ARGS>&amp;optional Timeout </ARGS>
+<DCR><P>Read data from HyperNeWS.  If no data is present, wait for <VERB>Timeout</VERB> 
+milliseconds. If no input is received within this time period, the string
+``timeout'' is returned. <VERB>Timeout</VERB> is an integer variable.  If it omitted it is set
+to infinity.</P>
+</DCR></LFUN>
+<LFUN ID="hnl_send">
+<INTRO>Send a message. </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object Message Args </ARGS>
+<DCR><P>Send a message to an object with a list of arguments. <VERB>Object</VERB> 
+is of type
+Object, as obtained from <VERB>hnl_interface_object</VERB>. <VERB>Message</VERB> is
+a string, and the name of the message to be sent. <VERB>Args</VERB> is a list of
+arguments.</P>
+<P><BF>Syntax Examples:</BF>
+<VERBATIM>(hnl_send myslider "SetValue" '(23))
+(hnl_send myslider "HalveValue" NIL)
+</VERBATIM></P>
+</DCR></LFUN>
+<LFUN ID="hnl_get_value">
+<INTRO>Get an object's value </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object </ARGS>
+<DCR><P>Returns the value of the specified object. For sliders, buttons and
+check
+boxes this is a single integer value. For edittext objects, the returned value
+is a list of strings, successive strings giving the text on each line of the
+object. For menu objects, the returned value is a list of all the items (as
+strings) in the menu. For ColorSelect objects, the value returned is a list of
+values, representing the red, green, blue and gray values of the colour
+respectively. <VERB>Object</VERB> is of type Object, and is a value obtained from
+<VERB>hnl_interface_object</VERB>.</P>
+<P><BF>Syntax Examples:</BF>
+<VERBATIM>(setq slider-value (hnl_get_value myslider))
+(setq first-line (car (hnl_get_value mytext)))
+(setq button-state (hnl_get_value mybutton))
+</VERBATIM></P>
+</DCR></LFUN>
+<LFUN ID="hnl_set_value">
+<INTRO>Set an object's value </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object Value </ARGS>
+<DCR><P>Set a new value for a particular object. <VERB>Object</VERB> is of type
+Object, and is a
+value obtained from <VERB>hnl_interface_object</VERB>.</P>
+<P><BF>Syntax Examples:</BF>
+<VERBATIM>(hnl_set_value myslider 34)
+(hnl_set_value mytext '("line1" "line2" "line3"))
+(hnl_set_value mytext "only on one line")
+(hnl_set_value mybutton 1)
+</VERBATIM></P>
+</DCR></LFUN>
+<LFUN ID="hnl_get">
+<INTRO>Get an object's parameter </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object Var </ARGS>
+<DCR><P>Return the current value of the instance variable Var. <VERB>Object</VERB> 
+is of type
+Object, as obtained from <VERB>hnl_interface_object</VERB>. <VERB>Var</VERB> is a
+string, and the name of the instance variable.</P>
+</DCR></LFUN>
+<LFUN ID="hnl_put">
+<INTRO>Set an object's parameter </INTRO>
+<RETURN> </RETURN>
+<ARGS>Object Var Value </ARGS>
+<DCR><P>Set the instance variable Var within the HyperNeWS object Object to
+Value. The instance variable must be capable of being set.</P>
+<P><BF>Syntax Examples:</BF>
+<VERBATIM>(hnl_put myslider "Value" 23)
+(hnl_put mytext "Value" '("line1" "line2"))
+</VERBATIM></P>
+</DCR></LFUN>
+<LFUN ID="hnl_run">
+<INTRO>Start event loop. </INTRO>
+<RETURN> </RETURN>
+<ARGS>&amp;optional Timeout </ARGS>
+<DCR><P>Enter an infinite event loop. This should only be called if message
+handlers have been registered in the client. Receive messages within the
+event loop and call an appropriate handler, if registered. If no timeout is
+specified, the system waits till user input occurs at the interface. If
+specified, the string ``timeout'' is returned if no user input occurs within the
+specified period. The <VERB>Timeout</VERB> variable is the waiting period in
+milliseconds.</P>
+</DCR></LFUN>
+<LFUN ID="hnl_ps">
+<INTRO>Send PostScript to HyperNeWS </INTRO>
+<RETURN> </RETURN>
+<ARGS>string </ARGS>
+<DCR><P>Send a string of PostSCript code to HyperNeWS.  This should be used
+only rarely.</P>
+</DCR></LFUN>
+</FUNCS></P>
+</SUBSEC>
+<SUBSEC ID="sec:xxx" STATUS="SHOWN"
+><TI>Something</TI>
+<P><FUNCS><LFUN ID="hnl_object_type"
+><INTRO>Return type of object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Returns the type of an object as a string.  The value returned will
+be one of
+``stack'' ``background'' ``card'', ``button'', ``slider'', ``pulldown'',
+``edittext'', etc.</P></DCR></LFUN>
+<LFUN ID="hnl_object_name"
+><INTRO>Return an object's name</INTRO>
+<RETURN></RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Return the name of an object (as defined on the HyperNeWS stack), as
+a
+string.</P></DCR></LFUN>
+<LFUN ID="hnl_object_stack"
+><INTRO>Return object's stack object</INTRO>
+<RETURN>Object</RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Return the stack object which is the parent of the object.  To find
+the name
+of the stack, one must use <VERB>hnl_object_name</VERB>.</P></DCR></LFUN>
+<LFUN ID="hnl_object_parts"
+><INTRO>Return object's parts</INTRO>
+<RETURN>List</RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Returns three values: the stack name, type and object name of the
+argument. All three values returned are strings.</P></DCR></LFUN>
+<LFUN ID="hnl_message"
+><INTRO>Return object's parts</INTRO>
+<RETURN>List</RETURN>
+<ARGS>Message</ARGS>
+<DCR><P>Returns three values: the Sending-Object of the message (i.e., the object
+which sent the message), the Name of the message, and the Arguments
+accompanying the message.</P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:control" STATUS="SHOWN"
+><TI>General control routines</TI>
+<P><FUNCS><LFUN ID="hnl_flush_input"
+><INTRO>Flush pending input from HyperNeWS</INTRO>
+<RETURN></RETURN>
+<ARGS></ARGS>
+<DCR><P>Flush pending input from HyperNeWS.</P></DCR></LFUN>
+<LFUN ID="hnl_flush"
+><INTRO>Flush pending input to HyperNeWS</INTRO>
+<RETURN></RETURN>
+<ARGS></ARGS>
+<DCR><P>Flush pending input to HyperNeWS.</P></DCR></LFUN>
+<LFUN ID="hnl_ok"
+><INTRO>Check status</INTRO>
+<RETURN></RETURN>
+<ARGS></ARGS>
+<DCR><P>Checks the status of the connection between Lisp and HyperNeWS.  It
+returns T if HyperNeWS is still running and the connection is good.</P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:genop" STATUS="SHOWN"
+><TI>General operations on objects</TI>
+<P><FUNCS><LFUN ID="hnl_hide"
+><INTRO>Hide the object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Hide the given object. No action is taken if the object is already hidden.</P></DCR></LFUN>
+<LFUN ID="hnl_exists"
+><INTRO>Check objects existence</INTRO>
+<RETURN></RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Returns T if the given object exists.</P></DCR></LFUN>
+<LFUN ID="hnl_update"
+><INTRO>Redraw object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Update the object --- the object will be redrawn.</P></DCR></LFUN>
+<LFUN ID="hnl_lock_update"
+><INTRO>Lock updates</INTRO>
+<RETURN></RETURN>
+<ARGS>StackObject</ARGS>
+<DCR><P>Lock all updates for the given stack. Updates will be performed when
+the
+stack is unlocked.  No action is taken if the stack is already locked. </P></DCR></LFUN>
+<LFUN ID="hnl_unlock_update"
+><INTRO>Unlock updates</INTRO>
+<RETURN></RETURN>
+<ARGS>StackObject</ARGS>
+<DCR><P>Unlock all updates for the given stack. Any changes to the stack since
+it
+was locked will be performed. No action is taken if the stack is already
+unlocked. </P></DCR></LFUN>
+<LFUN ID="hnl_stack_copy"
+><INTRO>Unlock updates</INTRO>
+<RETURN>Object</RETURN>
+<ARGS>OldStack</ARGS>
+<DCR><P>Create a new copy of the given stack, returning its (unique) name. The
+value returned is a reference to the new stack; this value must be used in
+all future references to the object.</P></DCR></LFUN>
+<LFUN ID="hnl_save"
+><INTRO>Save a stack</INTRO>
+<RETURN></RETURN>
+<ARGS>Stack</ARGS>
+<DCR><P>Save the stack using its current name. </P></DCR></LFUN>
+<LFUN ID="hnl_save_as"
+><INTRO>Save a stack with a name</INTRO>
+<RETURN></RETURN>
+<ARGS>Stack String</ARGS>
+<DCR><P>Save the stack using the string provided as its name.</P></DCR></LFUN>
+<LFUN ID="hnl_rename"
+><INTRO>Rename an object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object String</ARGS>
+<DCR><P>Rename the object to String. Stacks cannot be renamed using this
+function. To rename a stack use <VERB>hnl_save</VERB> or <VERB>hnl_save_as</VERB>. The value
+returned by <VERB>hnl_rename</VERB> should be used in all future references to the
+stack.</P></DCR></LFUN>
+<LFUN ID="hnl_new_object"
+><INTRO>Create a new object on a stack.</INTRO>
+<RETURN></RETURN>
+<ARGS>Stack String</ARGS>
+<DCR><P>Add a new object to the stack. The supplied name must  not be the name
+of an existing object on that stack. This function calls <VERB>hnl_menu</VERB> to select
+the object from a menu.</P></DCR></LFUN>
+<LFUN ID="hnl_start_edit"
+><INTRO>Move stack to edit mode.</INTRO>
+<RETURN></RETURN>
+<ARGS>Stack</ARGS>
+<DCR><P>Put a stack into edit mode.</P></DCR></LFUN>
+<LFUN ID="hnl_stop_edit"
+><INTRO>Move stack to edit mode.</INTRO>
+<RETURN></RETURN>
+<ARGS>Stack</ARGS>
+<DCR><P>Put a stack out of edit mode.</P></DCR></LFUN>
+<LFUN ID="hnl_select"
+><INTRO>Select a card object.</INTRO>
+<RETURN></RETURN>
+<ARGS>Object</ARGS>
+<DCR><P>Select the given card object.</P></DCR></LFUN>
+<LFUN ID="hnl_show_error"
+><INTRO>Show error message</INTRO>
+<RETURN></RETURN>
+<ARGS>ListofStrings</ARGS>
+<DCR><P>Shows the error stack with text taken from the argument Message. The
+message should be a list of strings do be displayed on successive lines of
+the error stack. If only one  line is to be displayed, the Message may be a
+simple string of text.</P></DCR></LFUN>
+<LFUN ID="hnl_confirm"
+><INTRO>Confirm message string</INTRO>
+<RETURN></RETURN>
+<ARGS>ListofStrings</ARGS>
+<DCR><P>Open the <bf>Confirm</bf>  stack, displaying the text message.  It waits
+for user input before returning the value T if the user answers ``yes'' and 
+NIL if the user answers ``no''.</P></DCR></LFUN>
+<LFUN ID="hnl_set_drawing"
+><INTRO>Copy drawing into button.</INTRO>
+<RETURN></RETURN>
+<ARGS>Object FileName</ARGS>
+<DCR><P>Copy a drawing from the file into the button. The button now takes the
+shape of the drawing, created using the drawing tool, and saved in the
+file.</P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:card-routines" STATUS="SHOWN"
+><TI>Card routines</TI>
+<P><FUNCS><LFUN ID="hnl_home_card"
+><INTRO>Display the stack's home card</INTRO>
+<RETURN></RETURN>
+<ARGS>StackObject</ARGS>
+<DCR><P>Go to the home card of the given stack.</P></DCR></LFUN>
+<LFUN ID="hnl_next_card"
+><INTRO>Display the stack's next card</INTRO>
+<RETURN></RETURN>
+<ARGS>StackObject</ARGS>
+<DCR><P>Go to the next card of the given stack.</P></DCR></LFUN>
+<LFUN ID="hnl_previous_card"
+><INTRO>Display the stack's previous card</INTRO>
+<RETURN></RETURN>
+<ARGS>StackObject</ARGS>
+<DCR><P>Go to the previous card of the given stack.</P></DCR></LFUN>
+<LFUN ID="hnl_last_card"
+><INTRO>Display the stack's last card</INTRO>
+<RETURN></RETURN>
+<ARGS>StackObject</ARGS>
+<DCR><P>Go to the last card of the given stack.</P></DCR></LFUN>
+<LFUN ID="hnl_goto_card"
+><INTRO>Go to named card</INTRO>
+<RETURN></RETURN>
+<ARGS>Object &amp;optional Id</ARGS>
+<DCR><P>Go to the named card of the given stack.  <VERB>Object</VERB> is either
+a card, in which
+case the second argument is ignored, or the stack on which the desired
+card lives.  In the latter case, the second argument  is used to identify the
+card.  This is either the name of the card, or its index on the stack.</P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:resize-routines" STATUS="SHOWN"
+><TI>Resize and Move operations</TI>
+<P><FUNCS><LFUN ID="hnl_move"
+><INTRO>Move an object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object XY-list</ARGS>
+<DCR><P>Move the object to the coordinate location specified. Coordinates are
+given in screen pixels. If the object is a stack, the coordinates are screen
+based. Card object coordinates are relative to their stack position. Card
+and background objects cannot be moved.</P></DCR></LFUN>
+<LFUN ID="hnl_size"
+><INTRO>Size an object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object XY-list</ARGS>
+<DCR><P>Resize the object to the new width and height specified (in pixels).</P></DCR></LFUN>
+<LFUN ID="hnl_reshape"
+><INTRO>Reshape an object</INTRO>
+<RETURN></RETURN>
+<ARGS>Object XYWH-list</ARGS>
+<DCR><P>Move an object to a new location and resize the object to the new width
+and height specified (in pixels).</P></DCR></LFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:lisp-example" STATUS="SHOWN"
+><TI>A Simple example</TI>
+<P>The following piece of code is a simple program illustrating the use of the
+various kinds of objects. A number of message handlers are specified; 
+these are called when matching messages arrive.
+<VERBATIM>(defun run-test (&amp;aux mystack mymenu mytext)
+  (hnl_clear_interests)
+  (setq mystack (hnl_interface_object nil 'stack "lisptest"))
+  (setq mymenu (hnl_interface_object mystack 'pulldown "m1"))
+  (setq mytext (hnl_interface_object mystack 'edittext "t1"))
+  (setq myslider (hnl_interface_object mystack 'slider "s1"))
+  (setq mybutton (hnl_interface_object mystack 'button "b1"))
+  (setq mystop (hnl_interface_object mystack 'button "StopButton"))
+  (setq mycolor (hnl_interface_object mystack 'colorselect "cs1"))
+  (setq mycheck (hnl_interface_object mystack 'button "cb1"))
+
+
+  (hnl_set_handler mymenu "Action" 'my-menu-handler)
+  (hnl_set_handler mytext "WordAction" 'my-text-handler)
+  (hnl_set_handler myslider "Action" 'my-slider-handler)
+  (hnl_set_handler mybutton "Action" 'my-button-handler)
+  (hnl_set_handler mycolor "Action" 'my-color-handler)
+  (hnl_set_handler mycheck "Action" 'my-check-handler)
+  (hnl_set_handler mystop NIL 'my-abort)
+  (hnl_set_handler nil nil 'print-message)
+
+  (hnl_start)
+  (hnl_connect mystack)
+  (hnl_show mystack)
+  (hnl_run)
+  )
+
+(defun my-menu-handler (selection)
+  (format t "~%Menu-handler: received selection ~S~%" 
+          (third selection)))
+
+(defun my-text-handler (selection)
+  (format t "~%Text-handler: Double Click on ~S~%" 
+          (third selection)))
+
+(defun my-slider-handler (value)
+  (format t "~%Slider-handler: Got new value - ~S~%"
+          (third value)))
+
+(defun my-button-handler (value)
+  (format t "~%Button-handler: Button pressed, value = ~S~%"
+          (third value)))
+
+(defun my-color-handler (value)
+  (format t "~%Colour-handler: New Colour = ~S~%"
+          (third value)))
+
+(defun my-check-handler (value)
+  (format t "~%Check-box-handler: Box is now ~A~%"
+          (if (= (third value) 0) "NOT CHECKED!" "CHECKED!")))
+
+(defun my-abort (x)
+  (abort))
+
+(defun print-message (msg &amp;aux stack type name sender mess-name args)
+  (multiple-value-setq (sender mess-name args)
+                       (hnl_message msg))
+  (multiple-value-setq (stack type name)
+                       (hnl_object_parts sender))
+  (format t "~%Received Message: ~A:~A:~A ~S ~S~%" 
+                          stack type name mess-name args))</VERBATIM></P></SUBSEC></SECTION>
+

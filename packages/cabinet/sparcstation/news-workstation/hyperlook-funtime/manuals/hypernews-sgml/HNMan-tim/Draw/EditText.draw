@@ -1,0 +1,296 @@
+BeginDrawing
+MX 0 0 489.5 172 false BL false WH 1 DR [
+MX 288.5 51 201 121 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 201 121][0 0 201 121]{gsave
+gsave
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0.7 0.95 0.9 setrgbcolor
+0 0 moveto
+0 120 rlineto
+200 0 rlineto
+0 -120 rlineto
+closepath
+fill
+gsave
+180 0 translate
+0 1 moveto
+0 119 rlineto
+19 0 rlineto
+0 -119 rlineto
+closepath
+gsave
+0.6 0.6 0.6 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+0 1 moveto
+0 19 rlineto
+19 0 rlineto
+0 -19 rlineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+newpath
+10 3 moveto
+8 8 rlineto
+-4 0 rlineto
+0 4 rlineto
+-8 0 rlineto
+0 -4 rlineto
+-4 0 rlineto
+closepath
+stroke
+0 101 moveto
+0 19 rlineto
+19 0 rlineto
+0 -19 rlineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+matrix
+currentmatrix
+0 120 translate
+1 -1 scale
+newpath
+10 3 moveto
+8 8 rlineto
+-4 0 rlineto
+0 4 rlineto
+-8 0 rlineto
+0 -4 rlineto
+-4 0 rlineto
+closepath
+setmatrix
+stroke
+1 20 moveto
+0 17 rlineto
+17 0 rlineto
+0 -17 rlineto
+closepath
+gsave
+1 1 1 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+grestore
+0 0 moveto
+0 120 rlineto
+180 0 rlineto
+0 -120 rlineto
+closepath
+clip
+newpath
+0.51 0.51 0.78 setrgbcolor
+0 1 moveto
+0 119 rlineto
+199 0 rlineto
+0 -119 rlineto
+closepath
+stroke
+4 16 moveto
+0 100 rlineto
+177 0 rlineto
+0 -100 rlineto
+closepath
+clip
+newpath
+gsave
+newpath
+0.7 0.95 0.9 setrgbcolor
+1 96 moveto
+0 20 rlineto
+178 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0.51 0.51 0.78 setrgbcolor
+4 99.9998 moveto
+0 0 rmoveto
+(an editable, ) show
+gsave
+newpath
+0.7 0.95 0.9 setrgbcolor
+1 76 moveto
+0 20 rlineto
+178 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0.51 0.51 0.78 setrgbcolor
+4 79.9998 moveto
+0 0 rmoveto
+(scrollable, boxed ) show
+gsave
+newpath
+0.7 0.95 0.9 setrgbcolor
+1 56 moveto
+0 20 rlineto
+178 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0.51 0.51 0.78 setrgbcolor
+4 59.9998 moveto
+0 0 rmoveto
+(EditText object) show
+gsave
+newpath
+0.7 0.95 0.9 setrgbcolor
+1 36 moveto
+0 20 rlineto
+178 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0.51 0.51 0.78 setrgbcolor
+4 39.9998 moveto
+0 0 rmoveto
+(using 18pt Helvetica ) show
+gsave
+newpath
+0.7 0.95 0.9 setrgbcolor
+1 16 moveto
+0 20 rlineto
+178 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0.51 0.51 0.78 setrgbcolor
+4 19.9998 moveto
+0 0 rmoveto
+(font, adjusted left) show
+grestore
+grestore
+}
+ EPS
+MX 35.5 118 211 51 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 211 51][0 0 211 51]{gsave
+gsave
+(Times-Italic) cvn
+findfont
+[12 0 0 12 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 4 moveto
+0 42 rlineto
+206 0 rlineto
+0 -42 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 35 moveto
+19.0587 0 rmoveto
+gsave
+(This is an example of transparent ) show
+grestore
+0 0 0 setrgbcolor
+4 21 moveto
+3.9632 0 rmoveto
+gsave
+(EditText, centered and 12pt Times-Italic) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 0 0 266 111 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 266 111][0 0 266 111]{gsave
+gsave
+(Screen) cvn
+findfont
+[16 0 0 16 0 0 ]
+makefont
+setfont
+0.9 0.9 0.9 setrgbcolor
+0 0 moveto
+0 110 rlineto
+265 0 rlineto
+0 -110 rlineto
+closepath
+fill
+0 0 0 setrgbcolor
+0 1 moveto
+0 109 rlineto
+264 0 rlineto
+0 -109 rlineto
+closepath
+stroke
+4 16 moveto
+0 90 rlineto
+261 0 rlineto
+0 -90 rlineto
+closepath
+clip
+newpath
+gsave
+newpath
+0.9 0.9 0.9 setrgbcolor
+1 88 moveto
+0 18 rlineto
+262 0 rlineto
+0 -18 rlineto
+closepath
+fill
+grestore
+0 0 0 setrgbcolor
+4 93 moveto
+68 0 rmoveto
+gsave
+(This is an example of) show
+grestore
+gsave
+newpath
+0.9 0.9 0.9 setrgbcolor
+1 70 moveto
+0 18 rlineto
+262 0 rlineto
+0 -18 rlineto
+closepath
+fill
+grestore
+0 0 0 setrgbcolor
+4 75 moveto
+14 0 rmoveto
+gsave
+(16pt Screen, right adjusted) show
+grestore
+gsave
+newpath
+0.9 0.9 0.9 setrgbcolor
+1 52 moveto
+0 18 rlineto
+262 0 rlineto
+0 -18 rlineto
+closepath
+fill
+grestore
+0 0 0 setrgbcolor
+4 57 moveto
+95 0 rmoveto
+gsave
+(boxed, and filled.) show
+grestore
+grestore
+grestore
+}
+ EPS
+] ME
+EndDrawing

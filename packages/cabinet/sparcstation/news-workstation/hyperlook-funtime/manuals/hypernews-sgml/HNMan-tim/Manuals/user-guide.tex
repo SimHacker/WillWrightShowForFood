@@ -1,0 +1,6415 @@
+% Automatically generated TeX from SGML
+
+\documentstyle[twoside,12pt,hn,makeidx]{article}
+
+\makeindex
+
+\raggedbottom
+\reversemarginpar
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+
+% Definitions for codeitems
+\newlength{\codeoff}
+\setlength{\codeoff}{1.2in}
+\newlength{\predoff}
+\setlength{\predoff}{0.5\codeoff}
+\newlength{\extramargin}
+\setlength{\extramargin}{0.5in}
+\addtolength{\oddsidemargin}{\extramargin}
+\addtolength{\marginparwidth}{\extramargin}
+\def\cf{\sf}
+\def\mymargin#1{\marginpar{\small\raggedright #1}}
+
+\def\codeitemlabel#1{\relax\makebox[\codeoff][r]{\cf#1}}
+\def\codeitem{\list{}{\labelwidth\codeoff \itemindent 0pt
+ \labelsep 18pt
+ \leftmargin\codeoff
+ \let\makelabel\codeitemlabel}}
+\let\endcodeitem\endlist
+
+\def\preditemlabel#1{\relax\makebox[\predoff][l]{\cf#1}}
+\def\preditem{\list{}{\labelwidth\predoff \itemindent 0pt
+  \labelsep 0in
+  \leftmargin \predoff
+  \let\makelabel\preditemlabel}}
+\let\endpreditem\endlist
+
+% pred name args
+\def\pred#1#2{
+\filbreak
+\item [{#1#2}]\
+}
+
+% proc name input-args output-args
+\def\proc#1#2#3{%
+\filbreak
+\item [#1] #2 {\cf #1} #3\par
+}
+\def\myinfo#1#2#3#4{
+\makebox[1in][r]{#1} % input args
+\ \ 
+\makebox[1.5in][l]{\cf{#2} #3}	% proc output args
+\ \ 
+\hfil
+\parbox[t]{3in}{\raggedright #4}}
+\input{picdef}
+\title{HyperNeWS1.3 User Manual}
+\author{Danny Pearce}
+\date{13th December 1989}
+\begin{document}
+\bibliographystyle{plain}
+\maketitle
+
+\cleardoublepage
+\pagestyle{myfooter}
+\def\myrighthead{
+{\sf Beta Release}\hrulefill HyperNeWS1.3 User Manual}
+\def\mylefthead{
+HyperNeWS1.3 User Manual\hrulefill{\sf Beta Release}
+}
+\markboth{}{}
+
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\cleardoublepage
+\section{Introduction}
+\label{sec:intro}
+\subsection{Overview}
+\label{subsec:overview}
+
+HyperNeWS is a powerful tool for designing user interfaces, developed at
+the
+Turing Institute. It runs within the 
+GoodNeWS
+environment on Sun workstations, using the
+X/News
+server.
+
+
+HyperNeWS provides a complete object-oriented programming environment written
+in
+Postscript. All HyperNeWS objects are programmable, which makes HyperNeWS useful as a stand-alone programming environment.
+Each separate window  (or stack) however, can also communicate with an external client.  This  allows HyperNeWS
+to be integrated with existing applications.
+
+
+In HyperNeWS, windows are referred to as
+{\it stacks}
+and consist of a number of
+{\it cards}
+(1 or more).
+Objects such as buttons, sliders, text  etc. may be attached to individual cards,  shared between 
+selective cards (by having the same
+{\it background}), or may be attached to the stack itself, appearing on all cards.  Every entity in HyperNeWS is
+represented as an object.  Messages can be passed between objects, as well as between objects and a
+client program.  Message responses are a set of methods defined in HyperNeWS using a
+{\it Script}
+and written in Postscript.  The user is free to define scripts for any objects in the system. 
+System methods applicable to specific object types are described in  detail in
+Section~\ref{sec:systemscripts}.
+
+\subsection{Contents of the User Guide}
+\label{subsec:contents}
+
+Here is a brief outline of what is in the document:
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:install} }]\ 
+
+How to install HyperNeWS on your system.
+\item[{\sf Section~\ref{sec:start} }]\ 
+
+Getting started; the system stack.
+\item[{\sf Section~\ref{sec:carryon} }]\ 
+
+The structure of stacks, backgrounds and cards.
+\item[{\sf Section~\ref{sec:design} }]\ 
+
+How to design and edit stacks.
+\item[{\sf Section~\ref{sec:hierarchy} }]\ 
+
+The HyperNeWS object and class hierarchy.
+\item[{\sf Section~\ref{sec:messagepassing} }]\ 
+
+Details of message passing.
+\item[{\sf Section~\ref{sec:methods} }]\ 
+
+How to write your own scripts.
+\item[{\sf Section~\ref{sec:systemscripts} }]\ 
+
+The HyperNeWS system methods and instance variables.
+\item[{\sf Section~\ref{sec:language} }]\ 
+
+How to interface HyperNeWS with external client programs.
+\item[{\sf Section~\ref{sec:hn-c-intf} }]\ 
+
+The C interface
+\item[{\sf Section~\ref{sec:prolog} }]\ 
+
+The Prolog interface
+\end{description}
+
+
+\cleardoublepage
+\section{Installing HyperNeWS on your system}
+\label{sec:install}
+\subsection{Installation Instructions}
+\label{subsec:install}
+
+To be defined ...
+
+\cleardoublepage
+\section{Getting started}
+\label{sec:start}
+\subsection{Loading HyperNeWS}
+\label{subsec:loadhn}
+
+HyperNeWS is a Postscript program that runs within the GoodNeWS
+\cite{goodnews} 
+ environment.    From GoodNeWS you must ensure that a console window is open before starting HyperNeWS. One
+will automatically appear when GoodNeWS is loaded, however you may start one by selecting
+{\em Console Window}
+from the root menu's
+{\bf Terminal}
+option.  This will prevent any system or error messages from overwriting the background.
+Start HyperNeWS by either:
+
+\begin{enumerate}
+\item
+Typing
+{\bf hypernews}
+in response to the console prompt, or
+\item
+Selecting
+{\bf HyperNeWS}
+from within the Root Menu's
+{\bf Tools}
+option.
+\end{enumerate}
+
+HyperNeWS will now load all the necessary utilities and bring up the HyperNeWS 
+{\it system}
+ stack.   The system stack takes over the whole screen and acts as a background for all NeWS applications.
+On initialisation the system stack displays the HyperNeWS logo (see
+Fig.~\ref{fig:logo}) in the top left-hand corner of the screen, and opens the 
+{\it Introduction}
+stack. 
+
+\begin{figure}[htb]
+\hnspecial{356pt}{88pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/logo.draw}
+\caption{The HyperNeWS logo \label{fig:logo} }
+
+\end{figure}
+
+
+From the Introduction stack, selecting the
+{\it Intro}
+button gives an introduction to HyperNeWS, followed by details on the Turing Institute and a 
+Browsing Help facility (see also
+Section~\ref{sec:carryon}).  The other button on the Introduction stack labeled
+{\it Done}
+closes the stack, and causes a set of system function buttons to appear, see
+Fig.~\ref{fig:functions}.  These system functions are descibed in
+Section~\ref{subsec:sysfunctions}.
+
+\begin{figure}[htb]
+\hnspecial{176pt}{288pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/functions.draw}
+\caption{System functions \label{fig:functions} }
+
+\end{figure}
+
+\subsection{Creating your own stacks}
+\label{subsec:ownstacks}
+
+If you intend to create your own stacks, you should create a subdirectory
+called 
+{\it Stacks}
+ in your home directory.  HyperNeWS will save new stacks in this directory.  If you do not create a
+{\it Stacks}
+directory, new stacks will be saved in your home directory.  Additional search paths for opening stacks
+can be added by selecting the
+{\it Search Path}
+option from within the
+{\it SystemInfo}
+stack.  (See
+Section~\ref{ssubsec:sysinfo}).  Feel free to tailor any of the system stacks to your own requirements.  Saving them
+will not overwrite them, but rather will create an edited copy in your own Stacks directory.  Your copy
+will have an identical name to the original, but will reside in your own directory.  The
+next time you start HyperNeWS, your version will be loaded in preference to
+the system version, provided your Stacks directory is named before all system directories in the
+HyperNeWS search path.
+
+
+If you wish to return to the system version at some time in the future, simply
+open the stack and save it
+under a different name, or use the unix
+{\bf mv}
+command to give the file a new name.  When a stack is opened, its name is always derived from
+the file name (without the .stack suffix).
+
+\subsection{System functions}
+\label{subsec:sysfunctions}
+\subsubsection{Introduction}
+\label{ssubsec:sysfuncsintro}
+
+On the left hand side of the system stack, a column of function buttons are
+situated (see
+Fig.~\ref{fig:functions}).  They
+are selected by clicking the left mouse button over a desired function.  The function of each of the buttons is
+described below.
+
+\subsubsection{System Info}
+\label{ssubsec:sysinfo}
+
+This function allows you to browse and edit HyperNeWS system parameters which
+have default values when HyperNeWS is started.  Once the system information stack is open, the following
+options may be selected; after which selecting
+{\it Index}
+returns to the System Info stack, and
+{\it Done}
+closes the stack.
+
+\begin{description}
+
+\item[{\sf Stack Info }]\ 
+
+For information only.  Displays the status of all currently loaded stacks.
+ A  stack remains
+{\it loaded}
+in memory for the duration of the HyperNeWS session, even after it has been closed.  If it
+is re-opened during the session, the memory copy will be loaded rather than the saved disk copy.
+\item[{\sf Client Info }]\ 
+
+For information only.  Displays the status of all clients which are connected
+to stacks (see
+Section~\ref{sec:language}).
+\item[{\sf Color }]\ 
+
+Allows the background color to be changed using the
+{\bf Color pallet}
+tool, which can be started from within the root menu's
+{\bf Tools}
+option.  A facility is also provided to view the HyperNeWS environment in black \& white.
+This is useful when developing applications on a color workstation which are to be targeted on
+a grey level or monochrome screen.
+\item[{\sf Search Path }]\ 
+
+Lists the directories which HyperNeWS searches (top to bottom) when opening
+stacks.  It is
+initially set
+up to hold your own Stacks directory, followed by the system directories (see
+Fig.~\ref{fig:paths}). Additional paths
+may be added by editing the box holding the existing paths, then selecting the
+{\it Change}
+button to update. 
+\item[{\sf Logging }]\ 
+
+Message logging may be enabled or disabled.  Initially logging is turned
+off.
+Logging output may be directed to a file or terminal by entering the name of the
+device in the box provided.  For example,  entering
+{\tt /dev/console}
+causes logging messages to be directed to your console.  
+\end{description}
+
+\begin{figure}[htb]
+\hnspecial{672pt}{432pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/paths.draw}
+\caption{A typical user's search path \label{fig:paths} }
+
+\end{figure}
+
+\subsubsection{Applications}
+\label{ssubsec:applications}
+
+This stack demonstrates a number of different applications running within
+HyperNeWS stacks.  Selecting any of the applications causes the
+application to start and its associated stack to open.  Any object shown in these stacks can be
+{\it Copied}
+and
+{\it Pasted}
+to one of your own stacks (as can any HyperNeWS objects).  When an application is started, the Applications
+stack closes.  The following applications are currently available:
+
+\begin{description}
+
+\item[{\sf Console }]\ 
+
+Opens a new console window object within a HyperNeWS stack.
+\item[{\sf Terminal }]\ 
+
+Opens a new terminal window object within a HyperNeWS stack.
+\item[{\sf Movie }]\ 
+
+Demonstrates how a movie can be interfaced within a HyperNeWS stack.
+\item[{\sf Clocks }]\ 
+
+Some examples of different digital and analogue clocks.  The clocks are
+updated every 20 seconds.
+\item[{\sf Class Browser }]\ 
+
+This stack allows you to browse the HyperNeWS classes of objects, their
+methods and instance variables.  The
+methods and instance variables are documented in
+Section~\ref{sec:systemscripts}.
+\item[{\sf Prolog Help }]\ 
+
+A hypertext version of the Quintus Prolog Manual.  You must have Quintus
+Prolog
+installed on your system for this application to run.
+\end{description}
+
+
+\subsubsection{Open Stack}
+\label{ssubsec:openstack}
+
+Used to select a HyperNeWS stack for opening (see
+Fig.~\ref{fig:openstack}).  Directories are searched in the order specified in the
+{\it SystemInfo}
+Search Path.  See
+Section~\ref{ssubsec:sysinfo}
+and
+Fig.~\ref{fig:paths}.  Enter the name of the required stack (without the
+{\bf .stack}
+suffix).
+
+\begin{figure}[htb]
+\hnspecial{408pt}{172pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/OpenStack.draw}
+\caption{The
+{\it OpenStack}
+stack. \label{fig:openstack} }
+
+\end{figure}
+
+
+Pressing the left mouse button with the (hand) cursor over the label
+{\bf Name:}
+allows a stack to be selected from a menu of currently loaded stacks.  Stacks
+indicated by (*) are unsaved.
+
+\subsubsection{Create New Stack}
+\label{ssubsec:newstack}
+
+Opens a new untitled stack, with default
+{\it PreviousButton}
+and
+{\it NextButton}
+buttons (see
+Fig.~\ref{fig:newstack}).  This stack is a copy of the system stack
+{\it Untitled}, which is used as a template for newly created stacks.
+
+\begin{figure}[htb]
+\hnspecial{524pt}{340pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/NewStack.draw}
+\caption{The
+{\it Untitled}
+stack, used as a template for newly created stacks. \label{fig:newstack} }
+
+\end{figure}
+
+\subsubsection{Exit HyperNeWS}
+\label{ssubsec:exit}
+
+Exits from HyperNeWS back to the GoodNeWS environment, closing all open stacks.
+ Confirmation
+is first required, and a warning is given if there are any currently unsaved stacks.
+
+
+Either use the Stack Info button on the System Info stack to find out which
+stacks are currently unsaved (see
+Section~\ref{ssubsec:sysinfo}),
+or use the Open Stack dialog menu (see
+Section~\ref{ssubsec:openstack}).
+
+\cleardoublepage
+\section{Carrying On}
+\label{sec:carryon}
+\subsection{Overview}
+\label{subsec:carryintro}
+
+Now that you know how to start HyperNeWS, we will discuss the structure of
+stacks, backgrounds and cards, and how you can move around within them.
+
+\subsection{Stacks, Cards and Backgrounds}
+\label{subsec:stacksetc}
+
+In HyperNeWS each window is called a
+{\it stack.}
+A stack has a unique name, which is also used as the filename to save the stack.  When a stack
+is opened it is shown in its own stack window.  You can never open the same stack twice.  If you
+try to open a stack which is already open, the stack will not be opened again but instead will
+be placed in front of all other windows.  Although a stack window can have any shape or size,
+it is usually not possible to resize a stack in the same way as a normal GoodNeWS window.
+
+
+Each stack consists of one or more
+{\it cards.}
+Each card has the same shape as the stack, but defines a different layout of objects.  
+You can flip through the cards of a stack
+like paging through a book.  The first card of a stack is called the
+{\it home card.}
+The home card is shown when a stack is opened for the first time.
+
+
+You may sometimes want a number of cards to share the same basic layout.
+ You can do this
+by using
+{\it backgrounds.}
+A background can be shared between many cards.  Objects which are on a background will appear
+on all the cards that share that background.
+
+
+A stack can be in one of two modes:
+
+\begin{enumerate}
+\item
+{\bf Browse mode}
+- The stack's structure cannot be changed in this mode. A limited menu is available through which a particular
+card may be chosen, the stack may be copied to the clipboard as a drawing, the stack may be
+closed, or edit mode may be entered.  In this mode the cursor is shaped like a hand.
+\item
+{\bf Edit mode}
+- This mode allows stacks to be edited.  It offers full menu selection;  in addition to browse mode facilities 
+objects may be selected and edited.
+Stack, card and background information is also available, and the stack's behaviour may be changed
+ by defining a collection of methods within a
+{\it script.}
+In this mode the cursor is shaped like a cross hair.
+\end{enumerate}
+
+To toggle between browse and edit modes either select the required option from the
+{\bf Edit}
+menu (see
+Fig.~\ref{fig:editmenu}), or click the left mouse button while holding down the
+{\it Control}
+key as shown in
+Fig.~\ref{fig:controlkey}
+\begin{figure}[htb]
+\hnspecial{600pt}{272pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/LeftClickControlKey.draw}
+\caption{Clicking the left mouse button while holding down the Control key. \label{fig:controlkey} }
+
+\end{figure}.
+
+\subsection{Information stacks}
+\label{subsec:infostacks}
+
+Information on any stack, card or background can be found by selecting one
+of the 
+following menu options with the stack in
+{\it edit mode}
+(see
+Section~\ref{sec:design}).
+
+\begin{itemize}
+\item
+{\bf Stack Info}
+- Found within the
+{\bf Stack}
+menu (see
+Fig.~\ref{fig:stackmenu}).  Opens the
+{\it StackInfo}
+stack to display details of the current stack (see
+Fig.~\ref{fig:stackinfo}). Facilities available include setting up
+{\it scripts}
+for the stack, and setting the values of the following checkboxes:
+
+\begin{enumerate}
+\item
+{\bf Editable}
+- Setting to true enables the remaining checkboxes.  All system stacks have this value 
+initially set to false.
+\item
+{\bf Fixed Position}
+- Setting to true disables the stack from being moved with the middle mouse button.
+\item
+{\bf Retained}
+- When this option is selected the content of the stack is retained to avoid any lengthy updates.
+\item
+{\bf SaveBehind}
+- When selected the screen behind the stack is saved in memory.  Useful for example, when a stack is
+opened for a short space of time only.
+\item
+{\bf Grid}
+- If set, objects are alligned to a grid size of 5 pixcels.
+\end{enumerate}
+
+\item
+{\bf Card Info}
+- Found within the
+{\bf Card}
+menu (see
+Fig.~\ref{fig:cardmenu}).  Opens the
+{\it CardInfo}
+stack showing details of the currently visible card (see
+Fig.~\ref{fig:cardinfo}).  This stack allows a card's name to be changed, and scripts to be defined.
+\item
+{\bf BackGround Info}
+- Found within the
+{\bf Card}
+menu (see
+Fig.~\ref{fig:cardmenu}).  Opens the
+{\it BackGroundInfo}
+stack showing details of the background the currently visible card is
+attached to (see
+Fig.~\ref{fig:backgroundinfo}). This stack allows a background's name to be changed, and scripts to be defined.
+\end{itemize}
+
+\begin{figure}[htb]
+\hnspecial{596pt}{316pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/StackInfo.draw}
+\caption{The
+{\it StackInfo}
+stack showing details of the
+{\it hyperfig}
+stack. \label{fig:stackinfo} }
+
+\end{figure}
+\begin{figure}[htb]
+\hnspecial{636pt}{216pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/CardInfo.draw}
+\caption{The
+{\it CardInfo}
+stack showing details of card 0 of the
+{\it hyperfig}
+stack. \label{fig:cardinfo} }
+
+\end{figure}
+\begin{figure}[htb]
+\hnspecial{636pt}{216pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/BackGroundInfo.draw}
+\caption{The
+{\it BackGroundInfo}
+stack.  \label{fig:backgroundinfo} }
+
+\end{figure}
+
+\subsection{Using the mouse}
+\label{subsec:carrymouse}
+
+HyperNeWS has been designed for use with a three-button mouse.
+Here are some of the ways that the mouse can be used:
+
+\begin{itemize}
+\item
+{\bf Moving a stack.}
+You can move a stack window on the screen by clicking and dragging the middle
+button of the mouse.
+\item
+{\bf Bring a stack to front.}
+You can bring a stack to front by either double clicking the middle button in the stack window, or
+by clicking the left button in the window where there are no card objects.
+\item
+{\bf Using the menu.}
+You can display and make selections from the menu by clicking the right button
+in the stack window.  This will pop up a pull right menu.  Items followed by three dots
+(...) indicate making this selection will require further input.  Note that the system stack
+uses the GoodNeWS menu while in browse mode and the normal stack menu while in edit mode.
+This means that all the GoodNeWS tools are available within the HyperNeWS environment.
+\item
+{\bf Selecting an object.}
+While in edit mode an object may be selected for editing by clicking the left mouse button over the object.
+An object can be moved around a stack by clicking and dragging the middle mouse button over
+the selected object. 
+\end{itemize}
+
+
+
+A number of the menu selections have a quick keyboard equivalent.  These
+are shown on the menu,
+to the right of the selection.  The following special keys are used by HyperNeWS:
+
+\begin{enumerate}
+\item
+{\bf Command Keys}
+- These keys are indicated as a '\#' followed by a character.  To enter a command key, press the
+given character while holding down the special
+{\it HyperNeWS Command key.}
+This key is labelled
+{\bf Alt}
+and found to the left of the spacebar.
+\item
+{\bf Function Keys}
+- Displayed as 'F' followed by a numeral.  These exist as physical keys on the keyboard.
+\end{enumerate}
+
+As an example of short command keys see selection on the '\#' menu 
+(Fig.~\ref{fig:hashmenu}).
+
+\subsection{Moving Around}
+\label{subsec:moving}
+\subsubsection{From card to card}
+\label{ssubsec:cardtocard}
+
+You can move from one card to another using the
+{\bf \#}
+menu options (see
+Fig.~\ref{fig:hashmenu}).
+
+\begin{figure}[htb]
+\hnspecial{187pt}{228pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/HashMenu.draw}
+\caption{The '\#' menu for moving around \label{fig:hashmenu} }
+
+\end{figure}
+Go to the next card of the stack by selecting
+{\bf Next}
+from the menu,  the previous card with
+{\bf Previous,}
+or the Home card with
+{\bf Home.}
+
+
+Some stacks have buttons allocated which allow you to flip through cards.
+ An example
+of such a stack is the
+{\it Untitled}
+stack, used as the template for new stacks (see
+Fig.~\ref{fig:newstack}).
+
+
+The
+{\bf Find...}
+menu selection  will search the stack from the current card looking for a specified text string.  If found, the card that
+the text occured on is displayed as the current card.
+
+\subsubsection{Backgrounds \& cards}
+\label{ssubsec:backs}
+
+Although a number of cards may share the same background, and a card may
+be given a new
+background; there is no explicit command to change a card's background to that of another.  Instead, the card 
+can be copied to the clipboard, then pasted to a different background.  The original can then be deleted.
+
+
+When a new card is created using the
+{\bf New}
+option from the
+{\bf Card}
+menu (see
+Fig.~\ref{fig:cardmenu}), it is added to the stack after the current visible card.  This means that no new card can ever
+be added before the Home card of the stack.  
+
+
+Objects, once selected,  may be assigned to a card, background or stack using
+one of the following options from
+the
+{\bf Object}
+menu selection (see
+Fig.~\ref{fig:objectmenu}): 
+
+\begin{itemize}
+\item
+{\bf To Stack}
+- The object is assigned to the stack and will appear on all cards.
+\item
+{\bf To BackGround}
+- The object is assigned to this card's background, and appears on all cards that share the
+background.  If the stack has only one background, the object will be present on all cards.
+\item
+{\bf To Card}
+- The object is specific to this card, and will not appear on any other.
+\end{itemize}
+
+\begin{figure}[htb]
+\hnspecial{208pt}{252pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/ObjectMenu.draw}
+\caption{The
+{\it Object}
+menu \label{fig:objectmenu} }
+
+\end{figure}
+The
+{\bf Object}
+menu selection only becomes visible when an object is selected
+with the left mouse button, and the stack is in edit mode.
+
+\cleardoublepage
+\section{Designing it Yourself}
+\label{sec:design}
+\subsection{Overview}
+\label{subsec:designintro}
+
+In this chapter we will discuss how to design and edit stacks.  First you
+need to know how to
+enter edit mode.  You can put a stack in edit mode by clicking the left mouse button
+while holding down the control key.  You can leave edit mode by repeating this action.  Alternatively,
+edit mode can be entered/exited via the
+{\bf Browse mode/Edit mode}
+selection from the
+{\bf Edit}
+menu (see
+Fig.~\ref{fig:editmenu}).
+
+
+Objects must first be selected before they can be edited.  To select an object,
+with the stack in edit mode, position the
+cursor over the object and press the left mouse button.  A selected object is displayed in an
+enclosing rectangle with a size box at the bottom right corner.  You are able to move the object
+by holding and dragging the middle mouse button.  You can resize the item by clicking and dragging the middle
+mouse button in the size box.
+
+
+HyperNeWS allows items to overlap.  However, we would advise against using
+overlapping items since this can cause problems when the objects are used.  This happens
+for example if one of the items is editable text.
+
+\subsection{Editing Objects}
+\label{subsec:edit}
+
+The
+{\bf Edit}
+menu contains five items:
+{\bf Cut, Copy, Paste, Clear}
+and
+{\bf Copy as Drawing}
+(see
+Fig.~\ref{fig:editmenu}).
+
+\begin{figure}[htb]
+\hnspecial{193pt}{172pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/EditMenu.draw}
+\caption{The
+{\it Edit}
+menu \label{fig:editmenu} }
+
+\end{figure}{\it Copy}
+and
+{\it Paste}
+are used to copy and paste text with the stack in browse mode.  In edit mode however,
+copy and paste apply to complete HyperNeWS objects.  Copying an object causes it to appear on the clipboard.  This allows
+you to
+{\it steal}
+an object from another stack, by simply copying it to the clipboard and then pasting it
+into your stack. 
+
+
+The
+{\it Cut}
+and
+{\it Clear}
+options allow you to remove objects from a stack.  Clear
+deletes an 
+object, while Cut deletes an object but also copies it to the clipboard. 
+
+
+{\it Copy as Drawing}
+can be used to copy either a complete stack or a single object to the clipboard as a drawing 
+in an Encapsulated PostScript 
+(EPS) format.  Once on the clipboard, the drawing can
+be pasted into the GoodNeWS Drawing Tool.  The drawing tool can be run within HyperNeWS by 
+selecting
+{\bf Drawing Tool}
+from the
+{\bf Tools}
+option in the GoodNeWS root menu.  EPS objects exist as basic objects and cannot
+be edited once loaded into the drawing tool.
+
+\subsection{Creating new objects}
+\label{subsec:newitems}
+
+You can create new objects using the
+{\bf New}
+menu (see
+Fig.~\ref{fig:newmenu}) which contains a list of available template objects and 
+default object types.   The newly added object will appear at some default location on your stack.  For details of 
+defining your own templates see
+Section~\ref{subsec:template}.  Six default object types exist;
+{\it EditText, Button, Slider, PullDown, ColorSelect}
+and
+{\it Canvas.}
+Each of these object types has its own particular set of attributes which are described below.
+
+\begin{figure}[htb]
+\hnspecial{209pt}{207pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/NewMenu.draw}
+\caption{The
+{\it New}
+menu \label{fig:newmenu} }
+
+\end{figure}
+
+
+Each new object that is created is automatically given a name by the system.
+Object names must be unique within a stack, and are named using a '\#' followed by a number. To
+rename an object, or change any of its other attributes, select the
+{\bf Info}
+choice from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).
+
+\subsection{Default Object Types}
+\label{subsec:objtypes}
+\subsubsection{Overview}
+\label{ssubsec:objoverview}
+
+All HyperNeWS objects share certain common features.  The way they are selected,
+moved and exist
+in the hierarchy of cards, backgrounds and stacks is identical regardless of object type.
+Objects are addressed using a two part name:
+\begin{verbatim}
+Stack:Object
+\end{verbatim}
+This means that each object must have a unique name within a stack.  Two different objects
+may not have the same name even if they exist on different cards or backgrounds.
+
+
+All objects may contain PostScript methods which define their behaviour.
+ An object's methods are defined
+collectively as a
+{\it script}. For details of writing scripts see
+Section~\ref{sec:methods}.  To edit an objects script, select the
+{\bf Script}
+option from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}), or alternatively select the 
+{\it Script}
+button from the object's information stack.
+
+
+Each object type has a different set of attributes which are relevent to
+that type.   However, they
+all require a unique name identifier, font name and font size.  These fields are common across all
+object types and can be edited from the fields shown below:
+
+\begin{description}
+
+\item[{\sf Name }]\ 
+
+Define a new name for the object.  Click the left mouse button in the
+name field
+then type the name followed by the return key.  Names must be unique and may not contain the
+following set of characters `` .\mbox{$\backslash$}t()\#''.  If the name entered is not unique, a system name will be supplied.
+\item[{\sf Font }]\ 
+
+A new font for the object is specified by selecting the font name and
+type size from two pulldown
+menus.  One menu is labelled with the font style name, the other with the font size.  Together they define a font for the text.
+Click the left mouse button over the box label, drag down and release over the required selection.  
+\end{description}
+
+
+
+Each object type has its own editing (Info) stack which is used to change
+an object's attributes.
+An edit stack is named by concatenating the object type name with
+{\it Info.}
+For example, the edit stack for
+{\it Button}
+objects is named
+{\it ButtonInfo.}
+Each default object, its behaviour and edit stack is described below.
+
+\subsubsection{EditText}
+\label{ssubsec:edittext}
+
+EditText objects (see
+Fig.~\ref{fig:edittext}) allow text to be presented in a number of different formats; it may be boxed, editable, scrollable
+etc.  On a stack, only one EditText object is active (in focus) at any one time.  Ascii input, with the cursor anywhere on
+the stack, is directed to the EditText object currently in focus.  To change the focus from one EditText object to
+another, simply click the left mouse button in the desired object.  A thin vertical line in reverse video shows which
+EditText object is in focus.
+
+\begin{figure}[htb]
+\hnspecial{489}{172}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/EditText.draw}
+\caption{An example EditText object \label{fig:edittext} }
+
+\end{figure}
+
+
+If the text is scrollable, a scrollbar allows scrolling line at a time, by
+clicking the left mouse button on the
+{\it up arrow}
+or
+{\it down arrow.}
+More than one line can be scrolled by either dragging the scroll position box using the left mouse button, or
+clicking the mouse in the scrollbar area.  If the EditText object is not scrollable, some of the text may not appear
+if the box is not sufficiently large enough to cover the text.  If this occurs then resize the object.
+
+
+Once a default EditText object has been created from the
+{\bf New}
+menu (see
+Fig.~\ref{fig:newmenu}), it can be modified by entering its details on the
+{\it EditTextInfo}
+stack (see
+Fig.~\ref{fig:edittextinfo}).  To open this stack, select the
+{\bf Info}
+option from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).
+
+\begin{figure}[htb]
+\hnspecial{638pt}{348pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/EditTextInfo.draw}
+\caption{The
+{\it EditTextInfo}
+stack \label{fig:edittextinfo} }
+
+\end{figure}
+
+
+The following specific attributes of the object may be set from this stack:
+
+\begin{description}
+
+\item[{\sf Justification }]\ 
+
+A pulldown menu to select text justification.  Initially set and displayed
+with the label
+{\bf Left.}
+\item[{\sf Value }]\ 
+
+The contents of the text field.  Edit this field to show the required
+text then select the
+{\it Set Value}
+button to change its value.  When entering text, lines are terminated with the return key to
+force carriage returns in the actual text field.  Ignore how the text is formatted in the value field.
+\item[{\sf Stroke \& Fill }]\ 
+
+Sets text and background color for the text box using a
+{\it ColorSelect}
+box.  The pulldown menu allows a choice of colors including the current pallet color.
+\item[{\sf Editable }]\ 
+
+Selects the text to be user editable, otherwise it is read-only. Left
+click to toggle.
+\item[{\sf Scrollbar }]\ 
+
+Makes the text scrollable by adding a scrollbar at the right hand side.
+Left click
+to toggle.
+\item[{\sf Transparent }]\ 
+
+Results in the text appearing with a transparent background.  Resets
+the Editable,
+Boxed and Scrollbar checkboxes.  Left click to toggle.
+\item[{\sf Boxed }]\ 
+
+Causes an enclosing box to be drawn round the text.  Left click to toggle.
+\item[{\sf One line }]\ 
+
+If set, only a single line of the text box is returned as the message
+argument when selected by
+the user. Otherwise the
+whole text field is returned. 
+\end{description}
+
+Details on exactly what is returned by an EditText object under all circumstances can be found in
+Table~\ref{table:edittextmess}
+in
+Section~\ref{ssubsec:objectsends}.
+
+\subsubsection{Button}
+\label{ssubsec:button}
+
+Button objects are used to create a button type input selection mechanism.
+ Clicking on a button with the left
+mouse button causes its current value to be returned.
+ Buttons can take one of four
+different types:
+
+\begin{itemize}
+\item
+{\bf Push}
+- Pushbuttons have a single state (always 0), and hence can only return a unary message indicating selection.
+\item
+{\bf Check}
+- Checkboxes have a binary state (1 or 0), indicated by the presence or absence of a cross in their box.
+\item
+{\bf Transparent}
+- Transparent buttons are similar to pushbuttons in that they have a single state (always 0).  
+However they have no visible form on the stack.  
+They can be used to detect user input from a given stack area without the need for a visible form.  Note that a
+transparent button is not the same as an invisible (hidden) button object from which user input is disabled.
+\item
+{\bf Drawing}
+- Drawing buttons are created using the GoodNeWS drawing tool and pasted onto the stack (see
+Section~\ref{subsec:designbuttons}).
+\end{itemize}
+
+\begin{figure}[htb]
+\hnspecial{124pt}{142pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/Buttons.draw}
+\caption{Examples of drawing, push, checkbox and transparent button types \label{fig:buttons} }
+
+\end{figure}
+An example of each of the button types is shown in
+Fig.~\ref{fig:buttons}
+The left and right arrows are drawing type buttons.  They exist as the template objects 
+{\it NextButton}
+and
+{\it PreviousButton}
+(see
+Section~\ref{ssubsec:objtemplate}).  Their behaviour has been set up to move to the next or previous card of the stack when they
+are selected.  A transparent button is shown although you can't see it!
+
+
+Once a default Button object has been created from the
+{\bf New}
+menu, it can be modified by entering its details on the
+{\it ButtonInfo}
+stack (see
+Fig.~\ref{fig:buttoninfo}).  To open this stack, select the
+{\bf Info}
+option from the
+{\bf Object}
+menu.
+
+\begin{figure}[htb]
+\hnspecial{596pt}{316pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/ButtonInfo.draw}
+\caption{The
+{\it ButtonInfo}
+stack \label{fig:buttoninfo} }
+
+\end{figure}
+
+
+The following specific attributes of the object may be set from this stack:
+
+\begin{description}
+
+\item[{\sf Label }]\ 
+
+Set the label for the button, ie. the text that appears on the screen.
+This field only applies to
+Check and Pushbutton types. 
+\item[{\sf Type }]\ 
+
+A pull down menu to change the type of the button.  Default is Push.
+\item[{\sf Rounding }]\ 
+
+Specifies how
+{\it rounded}
+the corners of the button are to be.  Setting to zero gives a rectangular box, while setting to the maximum
+rounding yields a circular button.
+\item[{\sf Checkbox }]\ 
+
+Used to set the size of the checkbox's box. 
+\item[{\sf Stroke \& Fill }]\ 
+
+Defines the text and background color for the button label using a
+{\it ColorSelect}
+box.  This pulldown menu allows a choice of colors including the current pallet color.
+\end{description}
+
+
+\subsubsection{Slider}
+\label{ssubsec:slider}
+
+Slider objects are used to select an integer value from a sliding scale.
+ The number must lie
+between a minumum and maximum value. They can appear in two different basic forms:
+
+\begin{itemize}
+\item
+A long rectangle showing the proportional value.
+\item
+In a scrollbar form, with a moveable ball which can be dragged along
+the length of the object.
+\end{itemize}
+
+Examples of sliders are shown in
+Fig.~\ref{fig:sliders}. 
+
+\begin{figure}[htb]
+\hnspecial{384pt}{256pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/Sliders.draw}
+\caption{Example slider objects \label{fig:sliders} }
+
+\end{figure}
+Once a default slider has been created from the
+{\bf New}
+menu, it can be modified by entering its details on the
+{\it SliderInfo}
+stack (see
+Fig.~\ref{fig:sliderinfo}).  To open this stack, select the
+{\bf Info}
+option from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).
+
+\begin{figure}[htb]
+\hnspecial{596pt}{316pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/SliderInfo.draw}
+\caption{The
+{\it SliderInfo}
+stack \label{fig:sliderinfo} }
+
+\end{figure}
+
+
+The following specific attributes of the object may be set from this stack:
+
+\begin{description}
+
+\item[{\sf Stroke, Fill, Value \& Inactive }]\ 
+
+Defines the text, background, active \& inactive colors for the slider
+using
+{\it ColorSelect}
+boxes.  The pulldown menus allow a choice of colors including the current pallet color.
+\item[{\sf Min }]\ 
+
+The minumum allowable integer object value.
+\item[{\sf Value }]\ 
+
+The current object value.  This must be an integer and lie between the
+minimum and maximum.
+\item[{\sf Max }]\ 
+
+The maximum allowable integer value.
+\item[{\sf Vertical }]\ 
+
+If selected, the slider is oriented vertically rather than horizontally.
+ Left click to toggle.
+\item[{\sf Boxed }]\ 
+
+An enclosing box is drawn round the slider.  Left click to toggle.
+\item[{\sf Show value }]\ 
+
+Displays the current value on the slider.  If reset, slider input is
+blind, ie. the 
+actual value is not displayed.
+\item[{\sf Editable }]\ 
+
+Defines whether the slider can be activated through user input on screen.
+If set it allows user selection of a new slider value by clicking the left mouse button at the
+desired point in the scale.  Click and drag the left mouse button to view exact values.  Editable
+would need to be disabled when using the slider purely as an output display.  Left click to toggle.
+\item[{\sf Scrollbar }]\ 
+
+The slider takes on the representation of a window scrollbar.  Left click
+to toggle.
+\end{description}
+
+
+\subsubsection{PullDown}
+\label{ssubsec:pulldown}
+
+Pulldown objects are used to define your own pull down menus.  They consist
+of a boxed
+label which when
+left clicked will display the menu selections enclosed in a shadowed box.  
+Some examples of pulldown menus are shown in
+Fig.~\ref{fig:pulldowns}.
+
+\begin{figure}[htb]
+\hnspecial{387pt}{154pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/PullDowns.draw}
+\caption{Examples of pulldown menus \label{fig:pulldowns} }
+
+\end{figure}
+Drag the mouse down over the required selection.
+Once a default PullDown object has been created from the
+{\bf New}
+menu, it can be modified by entering its details on the
+{\it PullDownInfo}
+stack (see
+Fig.~\ref{fig:pulldowninfo}). To open this stack, select the
+{\bf Info}
+option from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).
+
+\begin{figure}[htb]
+\hnspecial{672pt}{356pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/PullDownInfo.draw}
+\caption{The
+{\it PullDownInfo}
+stack \label{fig:pulldowninfo} }
+
+\end{figure}
+
+
+The following attributes of the object may be set from this stack:
+
+\begin{description}
+
+\item[{\sf Label }]\ 
+
+Defines the visible text displayed as a label for the menu.  The text
+can either be fixed, or
+dynamically updated with the value of the selection.
+\item[{\sf Menu }]\ 
+
+The menu edittext box allows the menu selections to be defined.  Use
+a seperate line
+for each selection.  Horizontal menu lines can be generated by entering a '-' on a new line.
+To update the menu  click the
+{\bf Set menu}
+button.  Don't leave an empty line at the end of the EditText box, otherwise it will appear on the menu.
+\item[{\sf Fill, Stroke \& Shadow }]\ 
+
+Used to set the background, text and shadow menu colors using ColorSelect
+boxes.  
+\item[{\sf Shadow size }]\ 
+
+Used to select a shadow size for the label box.  Setting to 0 causes
+no
+shadow.
+\item[{\sf Set label }]\ 
+
+If set, the menu label is updated to show the value of the selection.
+ Left click to toggle.
+\end{description}
+
+
+\subsubsection{ColorSelect}
+\label{ssubsec:colorselect}
+
+ColorSelect objects are used to return a color.  It's current color setting
+is displayed  in a box along with a text
+label.  Left click  over the object
+to display a menu.  The default menu allows a choice of grey scale colors from white through to black or
+selection of the current color from the color pallet.  An example of a ColorSelect object is shown in
+Fig.~\ref{fig:colorselect}.
+
+\begin{figure}[htb]
+\hnspecial{126pt}{143pt}{0.8}{/users1/tim/Docs/SGML/HNMan/Draw/ColorSelect.draw}
+\caption{An examples of a ColorSelect object \label{fig:colorselects} }
+
+\end{figure}
+Once a default ColorSelect object has been created from the
+{\bf New}
+menu, it can be modified by entering its details on the
+{\it ColorSelectInfo}
+stack (see
+Fig.~\ref{fig:colorselectinfo}).  To open this stack, select the
+{\bf Info}
+option from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).
+
+\begin{figure}[htb]
+\hnspecial{676pt}{284pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/ColorSelectInfo.draw}
+\caption{The
+{\it ColorSelectInfo}
+stack \label{fig:colorselectinfo} }
+
+\end{figure}
+
+
+The following attributes of the object may be set from this stack:
+
+\begin{description}
+
+\item[{\sf Label }]\ 
+
+Defines the visible text displayed as a label for the color box.
+\item[{\sf Stroke }]\ 
+
+Uses a colorselect box to define the text color for the label.
+\end{description}
+
+
+\subsubsection{Canvas}
+\label{ssubsec:canvas}
+
+Canvases are used to define an area of the stack which can be used by application
+programs for their own use.  An example use of a canvas is the HyperNeWS Graph Editor shown in
+Fig.~\ref{fig:grapheditor}.
+
+\begin{figure}[htb]
+\hnspecial{552pt}{331pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/GraphEditor.draw}
+\caption{A canvas used in the GraphEditor tool \label{fig:grapheditor} }
+
+\end{figure}
+Canvases send messages when the cursor enters or leaves the canvas area.  Clicking the left
+mouse button returns a coordinate location within the canvas.  Once a default Canvas object
+has been created using the
+{\bf New}
+menu, it can be modified by entering its details on the
+{\it CanvasInfo}
+stack (see
+Fig.~\ref{fig:canvasinfo}). To open this stack, select the
+{\bf Info}
+option from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).
+
+\begin{figure}[htb]
+\hnspecial{596pt}{316pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/CanvasInfo.draw}
+\caption{The
+{\it CanvasInfo}
+stack \label{fig:canvasinfo} }
+
+\end{figure}
+
+
+The following specific attributes of the object may be set from this stack:
+
+\begin{description}
+
+\item[{\sf Cursor }]\ 
+
+A pulldown menu used to define the shape of the cursor when it enters
+the canvas.  The default is
+{\it xhair.}
+\item[{\sf Retained }]\ 
+
+When selected the contents of the object are retained to avoid lengthy
+updates.
+\item[{\sf SaveBehind }]\ 
+
+When selected the screen area behing the object is saved in memory for
+fast updating.
+\item[{\sf Stroke \& Fill }]\ 
+
+Defines the text and background color for the canvas using a
+{\it ColorSelect}
+box.  This pulldown menu allows a choice of colors including the current pallet color.
+\end{description}
+
+
+\subsection{Visible and Invisible items}
+\label{subsec:visibleobj}
+
+Items can be visible or invisible.  Invisible items do not respond to any
+user action, however an object can always be selected when the stack is in edit mode even if it is invisible.
+An item can be made invisible by selecting
+{\bf Hide}
+from the
+{\bf Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).  It can be made visible again by selecting
+{\bf Show.}
+
+\subsection{Editing Cards}
+\label{subsec:editcards}
+
+So far we've discussed how you can create and change an item on a single
+card.  You can add
+more cards using the
+{\bf New Card}
+option from the
+{\bf Card}
+menu (see
+Fig.~\ref{fig:cardmenu}).  The new card will be added just after the current card.  Note that this makes it impossible to add
+a card before the home card.
+
+\begin{figure}[htb]
+\hnspecial{212pt}{169pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/CardMenu.draw}
+\caption{The
+{\it Card}
+menu \label{fig:cardmenu} }
+
+\end{figure}
+
+
+The new card inherits its background from the previously visible card.  There
+is no explicit option which allows you to change the order of 
+the cards once they are created.  This means that the order of the cards in the stack is fixed, unless you cut and paste
+a card to a new position in the stack.
+
+
+The current card can be deleted by selecting
+{\bf Delete}
+from the
+{\bf Card}
+menu (see
+Fig.~\ref{fig:cardmenu}).  You can never delete the home card of a stack.  This means that the stack will always be at
+least one card long.
+
+
+Selecting
+{\bf Card Info}
+from the
+{\bf Card}
+menu will show details of the card on the
+{\it CardInfo}
+stack (see
+Fig.~\ref{fig:cardinfo}).  This stack allows the card's name to be changed and scripts to be defined.
+
+\subsection{Editing BackGrounds}
+\label{subsec:editbackgrounds}
+
+To create a new background select the
+{\bf New BackGround}
+option from the
+{\bf Card}
+menu (see
+Fig.~\ref{fig:cardmenu}).  The current card will get a new background, and any card created after this card will
+share the same background. 
+
+
+The
+{\bf BackGround Info}
+option from the
+{\bf Card}
+menu will show details of the background on the
+{\it BackGroundInfo}
+stack (see
+Fig.~\ref{fig:backgroundinfo}).  This stack allows a background's name to be changed and scripts to be defined for the
+background.
+
+\subsection{Editing Stacks}
+\label{subsec:editstacks}
+\subsubsection{Saving and loading stacks}
+\label{ssubsec:savingstacks}
+
+New stacks are created using the
+{\it Create New Stack}
+system function (see
+Fig.~\ref{fig:functions}).  Unlike cards and backgrounds, it is not possible to change the name of a stack
+using the
+{\it StackInfo}
+stack.  Stack names are linked to the filename, and are generated automatically.  The only way to
+change the name of a stack is to use the
+{\bf Save}
+or
+{\bf Save as}
+option from the
+{\bf Stack}
+menu (see
+Fig.~\ref{fig:stackmenu}).  You will be asked to specify a stack name if the stack is new (untitled) or when
+you select the
+{\bf Save as}
+option. 
+
+\begin{figure}[htb]
+\hnspecial{177pt}{175pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/StackMenu.draw}
+\caption{The
+{\it Stack}
+menu \label{fig:stackmenu} }
+
+\end{figure}
+
+
+To close a stack select
+{\bf Zap}
+from the
+{\bf \#}
+menu (see
+Fig.~\ref{fig:hashmenu}).  If any changes have been made to the stack HyperNeWS will ask:
+\begin{quotation}
+Do you wish to throw away changes to this stack?\end{quotation}
+If you do not wish to throw away the changes then save the stack.
+Note that throwing away changes will not cause the memory copy to be changed;
+the stack will no longer be marked as updated and will not be flagged when exiting HyperNeWS (see
+Section~\ref{ssubsec:exit}).
+The next time the stack is opened it will appear exactly as it was before it was closed.
+
+
+Using the
+{\bf Revert}
+option allows the stack to be reverted to the current saved file state.  This means any current changes made to the
+stack will be lost.  
+
+
+Don't be afraid to change and save any of the HyperNeWS system stacks.  The
+stacks will be
+saved in your
+{\bf Stacks}
+directory after you have changed them, and they won't overwrite the existing HyperNeWS stacks.
+The originals will always be available in the HyperNeWS directory.
+
+\subsubsection{Designing a stack}
+\label{ssubsec:designstack}
+
+You can easily design your own stack window shape using the GoodNeWS drawing
+tool.
+You need to make a stack shape drawing which will form the basic window for the stack.  The drawing
+can include any of the drawing tool features including images and EPS.
+
+
+Once you have created the stack shape drawing, copy it to the clipboard and
+use
+{\bf Paste Shape}
+from the
+{\bf Stack}
+menu (see
+Fig.~\ref{fig:stackmenu}) to set the stack window shape.  You can also steal a window shape from an existing stack.
+You can do this using
+{\bf Copy Shape}
+from the
+{\bf Stack}
+menu of the desired stack to copy its shape to the clipboard, then use
+{\bf Paste Shape}
+to change your own stack window.  Alternatively to tailor an existing window, you can steal a stack window shape,
+paste it into the drawing tool, modify it, and then copy it back to your window.
+
+\subsection{Designing Buttons}
+\label{subsec:designbuttons}
+
+It is possible to use a drawing as the button image.  Creating your own buttons
+is easy:
+
+\begin{enumerate}
+\item
+Create a drawing using the GoodNeWS drawing tool.
+\item
+Combine the whole drawing into a single group.
+\item
+Copy the drawing to the clipboard.
+\item
+Select the button which you want to paste the drawing into.  A new button
+is created
+if no button is selected.
+\item
+Paste the drawing into your stack using the
+{\bf Paste}
+option from the
+{\bf Edit}
+menu (see
+Fig.~\ref{fig:editmenu}). The stack of course must be in edit mode.
+\end{enumerate}
+
+
+
+You can specify a sequence of drawings for the button to cycle through each
+time the
+button is pressed (see
+Fig.~\ref{fig:buttonimages}). 
+
+\begin{figure}[htb]
+\hnspecial{416pt}{182pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/ButtonImages.draw}
+\caption{A sequence of button images \label{fig:buttonimages} }
+
+\end{figure}
+The different button images
+can also be selected either through a script or program interface (see
+Section~\ref{sec:methods}
+and
+Section~\ref{sec:language}).  If the drawing consists of more than one group object, only one of the group objects
+is shown at once.  Every time the user clicks the button the next group object in the
+sequence is drawn on top of the previous one.  Open the
+{\it BrowsingHelp}
+stack for examples of buttons created from a number of grouped drawings.  You can try copying
+these buttons into the drawing tool to see how they were built.
+
+\subsection{Using Template Objects}
+\label{subsec:template}
+\subsubsection{Object templates}
+\label{ssubsec:objtemplate}
+
+HyperNeWS uses the stack
+{\it NewObjects}
+as a template for new objects.  The stack (see
+Fig.~\ref{fig:newobjects}) contains all the objects which appear in the
+{\bf New}
+menu (see
+Fig.~\ref{fig:newmenu}).  You can add your own object templates to this stack and assign a relevant name to them.
+Since the menu is constructed at initialisation time, they will appear named on the
+{\bf New}
+menu the next time HyperNeWS is restarted.
+
+\begin{figure}[htb]
+\hnspecial{672pt}{432pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/NewObjects.draw}
+\caption{The
+{\it NewObjects}
+stack \label{fig:newobjects} }
+
+\end{figure}
+
+\subsubsection{Stack templates}
+\label{ssubsec:stacktemplate}
+
+The stack called
+{\it Untitled}
+serves as a template for newly created stacks (see
+Fig.~\ref{fig:newstack}).  A copy of this stack is created when you select the
+{\it Create New Stack}
+system function.  You can edit and tailor this stack into your own format, so that
+each newly created stack will be in your own preferred style.
+
+\cleardoublepage
+\section{Class and object hierarchy}
+\label{sec:hierarchy}
+\subsection{The object hierarchy}
+\label{subsec:objhierarchy}
+
+Up to this point we have discussed a number of HyperNeWS objects namely stacks,
+backgrounds, 
+cards, and the six default object types; buttons, sliders, edittext, pulldown, colorselect and canvases.
+All of the above make up the HyperNeWS object hierarchy.  This hierarchy is a fixed structure and
+is shown in the figure below:
+
+\begin{figure}[htb]
+\hnspecial{244pt}{300pt}{0.6}{/users1/tim/Docs/SGML/HNMan/Draw/ObjectHierarchy.draw}
+\caption{The HyperNeWS object hierarchy \label{fig:objects} }
+
+\end{figure}
+The six default object types are referred to as
+{\bf card objects.}
+All objects have their own unique edit stack, as described in
+Section~\ref{sec:design}.  Card objects have a card as a parent, which in turn has a background as a parent.  Each background has
+the stack itself as a parent.  This parent hierarchy is an integral part of the message passing strategy; 
+when an object receives a message if it cannot handle it, the message is sent on to the object's parent.
+For details of HyperNeWS message passing see
+Section~\ref{sec:messagepassing}.  Card objects by default have the card as their immediate parent.  This may be changed however by attaching the
+object either to its background, or to the stack itself.  This can be achieved through selecting the
+{\bf To Background}
+or
+{\bf To Stack}
+option from the selected object's
+{\it Object}
+menu (see
+Fig.~\ref{fig:objectmenu}).  When a card object is attached to its background then the background becomes its immediate parent,
+while attaching it to the stack makes the stack its immediate parent.
+
+\subsection{The class hierarchy}
+\label{subsec:classhierarchy}
+
+ The class hierarchy is more complex than the object hierarchy as shown in
+the figure below.  Classes shown
+in gray represent the class of actual objects, showing where they they reside in the hierarchy.
+
+\begin{figure}[htb]
+\hnspecial{395pt}{342pt}{0.6}{/users1/tim/Docs/SGML/HNMan/Draw/ClassHierarchy.draw}
+\caption{The HyperNeWS class hierarchy \label{fig:classes} }
+
+\end{figure}
+All objects belong at some position in the class hierarchy.  An object's position defines which
+set of methods and instance variables are accessible.  Each of the classes methods and variables
+are available to its children.
+
+
+All objects share a common
+{\it RootObject}
+and
+{\it GraphObject}
+class.    The
+{\it CardObject}
+class defines common operations for the six card objects types.  The remaining object types -- stacks, backgrounds and cards
+are all basically holders for card objects.  Logically, the hierarchy should contain a class
+{\it ObjectHolder,}
+say, the parent of stacks, backgrounds and cards (see
+Fig.~\ref{fig:logicalclasses}). 
+
+\begin{figure}[htb]
+\hnspecial{381pt}{105pt}{0.6}{/users1/tim/Docs/SGML/HNMan/Draw/LogicalHierarchy.draw}
+\caption{The ``logical'' class hierarchy \label{fig:logicalclasses} }
+
+\end{figure}
+However, this class encapsulates all of what
+a background is, and would result in an empty background class.  Therefore this class is not included
+and the hierarchy exists as shown in
+Fig.~\ref{fig:classes}.
+
+
+The function of each class is described below:
+
+\begin{description}
+
+\item[{\sf RootObject }]\ 
+
+Holds the basic object structure and includes routines for creating and
+destroying an object, and
+for passing messages through the class hierarchy.
+\item[{\sf GraphObject }]\ 
+
+Holds an objects graphical information and script handling, which is
+common to all objects.
+\item[{\sf BackGround }]\ 
+
+Defines routines and variables for holding, cutting and pasting objects
+which are common
+to backgrounds, stacks and cards.
+\item[{\sf Stack }]\ 
+
+Defines all editing operations, window management, and overall control.
+  All events from NeWS are
+handled at the stack class level.
+\item[{\sf Card }]\ 
+
+Routines and variables specific to card objects.
+\item[{\sf CardObject }]\ 
+
+Routines and variables common to all six basic object types. 
+\item[{\sf Button, EditText, Slider, PullDown, ColorSelect \& Canvas }]\ 
+
+Define operations specific to a particular card object type.
+\end{description}
+
+
+\cleardoublepage
+\section{Message passing}
+\label{sec:messagepassing}
+\subsection{Overview}
+\label{subsec:mpintro}
+
+HyperNeWS uses the object-oriented paradigm of objects, classes and message
+passing.
+Messages may be passed between any HyperNeWS objects.  If the receiving object cannot handle the 
+message, it is sent on to its parent.  The parent then either handles it or passes it up the hierarchy.  If at the
+stack level the message cannot be handled, it is sent on to a client program (if one exists) connected to the stack. 
+Otherwise no action occurs.
+Section~\ref{sec:language}
+discusses how to connect HyperNeWS with client programs.  To see what messages are being
+passed in the system, turn message logging on (see
+Section~\ref{ssubsec:loginfo}).
+Fig.~\ref{fig:messagepassing}
+shows how events are passed through the HyperNeWS object hierarchy.
+
+\begin{figure}[htb]
+\hnspecial{487pt}{396pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/events.draw}
+\caption{The way events are passed through the object hierarchy \label{fig:messagepassing} }
+
+\end{figure}
+
+\subsection{The PostScript environment}
+\label{subsec:psstate}
+
+Passing a message from one object to another and the subsequent return of
+control has the following
+effect on the PostScript environment: 
+
+\begin{itemize}
+\item
+The
+{\it graphics state}
+is unchanged
+\item
+The
+{\it execution stack}
+is preserved
+\item
+The
+{\it dictionary stack}
+maintains the system, GoodNeWS and HyperNeWS dictionaries.
+The current object's dictionary is popped and the dictionary of the object receiving the message is stacked in
+it's place.
+\item
+The
+{\it operand stack}
+is cleared and the message arguments are stacked for the receiving object.
+This means that any data on the operand stack before a message is sent is not accessable to the receiving
+object.
+\end{itemize}
+Fig.~\ref{fig:psstate}
+illustrates the changes that take place in the PostScript environment when a message is sent.
+
+\begin{figure}[htb]
+\hnspecial{578pt}{396pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/PSstate.draw}
+\caption{The PostScript state during message passing \label{fig:psstate} }
+
+\end{figure}
+On return, the sender's object dictionary is re-instated  and the operand stack is returned to it's previous state,
+prior to the call.  Note therefore, that sending a message to an object CANNOT be used as function call to return values.
+Message passing is not reliable in that it is not possible to find out whether or not a message was handled.
+
+\subsection{Events from NeWS}
+\label{subsec:newsevents}
+\subsubsection{Overview}
+\label{ssubsec:newsevntover}
+
+Events from NeWS are all handled at the stack level.  On receiving mouse
+or keyboard input
+the stack decides what action to take. 
+Table~\ref{table:newsevents}
+illustrates stack level decisions and actions performed.
+
+\begin{table}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}\hline
+NeWS event & Location & Situation & Action \\ \hline 
+Left click & -- & Control key held down & Toggle edit mode \\ 
+Left click & Card object & Edit mode & Select object \\ 
+Left click & Card object & Browse mode & /OnMouse to object \\ 
+Left click & Stack & Browse mode & /OnMouse to card \\ 
+\hline
+Middle click & -- & Browse mode & -- \\ 
+Middle click & Card object & Edit mode & Select object \\ 
+Middle drag & -- & Browse mode & Stack moved \\ 
+Middle drag & Card object & Edit mode & Object moved \\ 
+\hline
+Right click & -- & Browse mode & Short menu \\ 
+Right click & -- & Edit mode & Long menu \\ 
+Right click & -- & Edit + Obj selected & Object long menu \\ 
+\hline
+Ascii char & -- & Browse mode & /OnAscii(char) to focus \\ 
+Ascii char & -- & Edit mode & -- \\ 
+\hline
+\end{tabular}
+\end{center}
+
+\caption{Stack level handling of NeWS events \label{table:newsevents}}
+\end{table}
+
+
+
+From
+Table~\ref{table:newsevents}
+it is worth noting the following points:
+
+\begin{itemize}
+\item
+Clicking the left mouse button over a card object (in browse
+mode) sends that object an
+{\bf OnMouse}
+message.  The following section describes what action is taken by each basic object type
+on receipt of the
+{\bf OnMouse}
+message.
+\item
+Only one EditText object is in focus at any given time.  Ascii input
+(via the
+{\bf OnAscii}
+message) is directed to the
+currently active EditText object (if one exists and is editable), otherwise the input is sent to the card.
+\item
+Canvas objects are an exception in that they do not receive an
+{\bf OnMouse}
+message.  In browse mode, moving the cursor into and out from the canvas generates the messages
+{\bf OnEnter}
+and
+{\bf OnExit.}
+When inside the canvas, clicking one of the mouse buttons sends a
+{\bf OnLeft, OnMiddle}
+or
+{\bf OnRight}
+message to the canvas object.
+\end{itemize}
+
+
+\subsubsection{Message to a card object}
+\label{ssubsec:objectsends}
+
+This section describes what messages and arguments are sent to the card object
+by itself, when it receives an
+{\bf OnMouse}
+message.
+
+\begin{description}
+
+\item[{\sf Push, Transparent buttons }]\ 
+
+Sends itself the
+{\bf Action}
+message with value
+{\bf 0.}
+\item[{\sf Checkbox }]\ 
+
+Sends itself the
+{\bf Action}
+message with an argument toggling between
+{\bf 1}
+and
+{\bf 0}
+indicating the presence or absence of a check in the box.
+\item[{\sf DrawingButton }]\ 
+
+Value rotates in sequence from 0 through N-1, where N is the number of
+drawings representing the
+button.  A button with four positions would return 0, 1, 2, 3, 0, 1, ... on respective clicks.  The value is
+sent as the argument of the
+{\bf Action}
+message.
+\item[{\sf Slider }]\ 
+
+If
+{\it editable}
+is set, then  the new value of the slider is returned as the argument to the
+{\bf Action}
+message.
+\item[{\sf PullDown }]\ 
+
+Sends itself the menu selection as a string argument to the
+{\bf Action}
+message.
+\item[{\sf ColorSelect }]\ 
+
+Colours are represented as an array of four values (red, green, blue
+and a greyscale),
+ each ranging from 0 to 1.  A colour is returned as a four element array argument to the
+{\bf Action}
+message.
+\item[{\sf Canvas }]\ 
+
+Canvas objects do not receive the
+{\bf OnMouse}
+message, however they
+generate a number of different messages each without arguments.
+Moving the cursor into a canvas causes the
+{\bf OnEnter}
+message, moving out sends
+{\bf OnExit.}
+While inside a canvas, clicking left, middle or right mouse buttons sends the messages
+{\bf OnLeft, OnMiddle}
+or
+{\bf OnRight}
+to be sent.
+\item[{\sf EditText }]\ 
+
+EditText objects can be set up to return a single word (in the
+{\bf WordAction}
+message) or a whole line of text (in the
+{\bf Action}
+message).  What is
+returned is a function of whether the text is
+{\it editable, one line}
+and whether a
+{\it single}
+or
+{\it double}
+click is performed.
+Table~\ref{table:edittextmess}
+illustrates exactly what is returned.
+\end{description}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}\hline
+Editable & One line & Click & Result \\ \hline 
+yes & -- & single & -- \\ 
+yes & -- & double & WordAction(word) \\ 
+no & yes & single & -- \\ 
+no & yes & double & Action(line) \\ 
+no & no & single & Action(line) \\ 
+no & no & double & Action(line) + WordAction(word) \\ 
+\hline
+\end{tabular}
+\end{center}
+
+\caption{EditText messages \label{table:edittextmess}}
+\end{table}
+
+
+\subsection{Changing default object behaviour}
+\label{subsec:changebehaviour}
+
+The default behaviour of any HyperNeWS object may be redefined by the user.
+ This can be performed 
+by writing your own methods to handle messages that are sent to an object.
+Making use of the object hierarchy, by defining your own response to a message you can intercept its
+default behaviour.  This is done
+by defining a PostScript executable procedure (or method) for a particular message.  See
+Section~\ref{sec:methods}
+for further details on writing methods within an object's
+{\it script.}
+
+
+Common messages sent to objects, which may be redefined include:
+
+\begin{description}
+
+\item[{\sf Action }]\ 
+
+Sent to all card objects except canvases, when the object receives an
+{\bf OnMouse}
+message as the result of left mouse click.   It returns the object's current value.
+\item[{\sf WordAction }]\ 
+
+Sent to EditText objects as the result of a double click.  It returns
+the actual word
+selected from the text, making it useful for
+{\it hypertext}
+functions.
+\item[{\sf OnMouse }]\ 
+
+Sent to card objects (not canvases) as the result of a left mouse click.
+ Redefining this method
+will override the default behaviour described in
+Section~\ref{ssubsec:objectsends}.
+\item[{\sf OnAscii }]\ 
+
+Sent to either the currently focused EditText object, or to the current
+card when keyboard
+input is typed.  One message is sent for each character, with the character code as its argument.
+\item[{\sf OnEnter, OnExit, OnLeft, OnMiddle, OnRight }]\ 
+
+Specific to canvas objects.  None of the messages have any arguments.
+\item[{\sf OnInit }]\ 
+
+Sent to a stack when it is first loaded into memory.
+\item[{\sf OnOpen }]\ 
+
+Sent to a stack when it is opened, then sent on to the visible card,
+its background and all the objects
+on the card.  When moving from one card to another, the new card and all objects on it receive the
+{\bf OnOpen}
+message.  It is sent to an object whenever it becomes visible.
+\item[{\sf OnClose }]\ 
+
+The complement of the
+{\bf OnOpen}
+message, it is sent to an object before it disappears.  When moving from one card to another,
+all objects on the old card, then the card itself receive the message.  When closing a stack the card objects, card,
+background and finally the stack itself receive the
+{\bf OnClose}
+message.
+\end{description}
+
+
+\cleardoublepage
+\section{Writing HyperNeWS methods}
+\label{sec:methods}
+\subsection{Overview}
+\label{subsec:methodsover}
+
+Methods have to be written in PostScript.  For those not familiar with the
+language it is suggested
+you take a look at the two Adobe Systems Incorporated textbooks; ``PostScript Tutorial and Cookbook''
+\cite{pscookbook} 
+and the ``PostScript Langauge Reference Manual.''
+\cite{psrefman} 
+before continuing with this section.
+
+
+A large number of system methods are defined.  These include functions for
+addressing objects,
+sending messages,  creating new objects and setting object instance variables.  See
+Section~\ref{subsec:sysobjmethods}
+for a description of the applicable methods and
+Section~\ref{subsec:sysobjinstances}
+for a description of relevant instance variables.  Both the system methods 
+and the instance variables are organised by class type, with parent
+methods and variables inherited by the class below.
+
+\subsection{Scripts}
+\label{subsec:scripts}
+
+Methods are defined collectively for an object using a Script.  They are
+defined for
+card objects, cards, backgrounds and stacks 
+alike all of
+which use the same
+{\it ScriptInfo}
+stack (see
+Fig.~\ref{fig:scriptinfo}). 
+
+\begin{figure}[htb]
+\hnspecial{700pt}{384pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw/ScriptInfo.draw}
+\caption{The
+{\it ScriptInfo}
+stack \label{fig:scriptinfo} }
+
+\end{figure}
+The figure shows a script containing four definitions;
+{\it Action, NextCard, PrevCard}
+and
+{\it SetSlider}
+for the
+{\it pushbutton}
+object  on the
+{\it ExampleObjects}
+stack.  When the button is pressed, the resulting
+{\bf Action}
+message is handled by the object, causing the text message (hello world) to be printed on the console before
+setting the slider object (\#10) to the value 69.
+
+
+The procedure for opening the StackInfo stack for each basic object type
+is as follows:
+
+\begin{description}
+
+\item[{\sf Stack }]\ 
+
+Open the
+{\it StackInfo}
+stack, via the Stack menu 
+(Fig.~\ref{fig:stackmenu}), and select the
+{\it Script}
+button.
+\item[{\sf BackGround }]\ 
+
+Open the
+{\it BackGroundInfo}
+stack, via the Card menu 
+(Fig.~\ref{fig:cardmenu}), and select the
+{\it Script}
+button.
+\item[{\sf Card }]\ 
+
+Open the
+{\it CardInfo}
+stack, via the Card menu 
+(Fig.~\ref{fig:cardmenu}), and select the
+{\it Script}
+button.
+\item[{\sf Card object }]\ 
+
+Either open the object's
+{\it Info}
+stack, via the Object menu 
+(Fig.~\ref{fig:objectmenu}), and select the
+{\it Script}
+button, or you can select
+{\bf Script}
+directly from the Object menu.
+\end{description}
+
+
+\subsection{Syntax}
+\label{subsec:syntex}
+
+Methods are represented in terms of PostScript procedure definitions.  Each
+procedure
+must have a unique key, enclosed by curly brackets '\{\}' and defined using the
+{\bf def}
+operator as shown below:
+\begin{verbatim}
+/Keyname  {
+      ... postscript code ...
+} def
+\end{verbatim}
+The postscript code is executed when the object receives a message whose name matches the procedure's name.
+Scripts are a mechanism for defining dictionary key/value pairs for an object.  
+All PostScript constructs must be defined using the
+{\bf def}
+operator.
+
+
+Each method must have a unique name within the object.  Objects are implemented
+using PostScript dictionaries, holding scripts as key/value entries.  
+When an object receives a message, the object's dictionary will be held as
+the current dictionary on the dictionary stack.   This means that one method can reference
+another definition by its key name as illustrated in
+Fig.~\ref{fig:scriptinfo}. Here the 
+{\bf Action}
+method calls 
+{\bf SetSlider}
+by referencing it by name.  You cannot define a method with
+the same name as an existing GoodNeWS or HyperNeWS
+{\it system method.}
+If you attempt to do this, you will be informed which methods are illegally named and be forced to change them.
+
+\cleardoublepage
+\section{System methods and instance variables}
+\label{sec:systemscripts}
+\subsection{Addressing Objects}
+\label{subsec:addressing}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!FindStack}
+\label{FindStack}
+\proc{FindStack}{stackname}{stack/null}
+
+It takes a stackname and finds the corresponding stack.  If the stack
+cannot be found,
+it returns null.  The stack is automatically loaded if it is not in memory already.
+
+
+
+{\sc errors}\newline
+null returned if the stack cannot be found.
+
+
+
+
+
+{\sc see also}\newline{\sf MyStack }
+
+
+
+\index{HyperNeWS Methods!FindObject}
+\label{FindObject}
+\proc{FindObject}{stack/stackname objectname}{object/null}
+
+Finds an object within the address space of a stack.  This routine is
+used
+to find cards and all object types on a stack.  It takes the stack or stackname and the name of
+the object as arguments, and returns the object or null.
+
+
+
+{\sc errors}\newline
+null returned if the object cannot be found
+
+
+
+
+
+{\sc see also}\newline{\sf Self }
+
+
+
+\index{HyperNeWS Methods!MyStack}
+\label{MyStack}
+\proc{MyStack}{--}{stack}
+
+Returns the current stack object without needing to explicitly know
+its name.
+
+
+
+{\sc see also}\newline{\sf FindStack }
+
+
+
+\index{HyperNeWS Methods!Self}
+\label{Self}
+\proc{Self}{--}{object}
+
+Returns the current object, without needing to explicitly know its name.
+
+
+
+{\sc see also}\newline{\sf FindObject }
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsection{Sending Messages}
+\label{subsec:sendingmess}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!Send}
+\label{Send}
+\proc{Send}{[arglist] messagename object}{--}
+
+Sends the message
+{\it messagename}
+to the
+{\it object.}
+A message name must be a PostScript name beginning with a '/'.
+The arguments must be enclosed in an array, and appear on the stack when executing the object's method.
+If no arguments are required use an empty array (defined as
+{\bf NIL}).  Use the object addressing methods (see
+Section~\ref{subsec:addressing}) to locate an object.
+
+
+
+{\sc see also}\newline{\sf ParentSend }{\sf ClientSend }
+
+
+
+\index{HyperNeWS Methods!ParentSend}
+\label{ParentSend}
+\proc{ParentSend}{[arglist] messagename}{--}
+
+Equavalent to
+{\sf Send }
+except that 
+{\it messagename}
+is sent to the parent of the object.
+A message name must be a PostScript name beginning with a '/'. 
+The arguments must be enclosed in an array, and appear on the stack when executing 
+the object's method.
+If no arguments are required use an empty array (defined as
+{\bf NIL}).
+
+
+
+{\sc see also}\newline{\sf Send }{\sf ClientSend }
+
+
+
+\index{HyperNeWS Methods!ClientSend}
+\label{ClientSend}
+\proc{ClientSend}{[arg list] messagename}{--}
+
+Send the message
+{\it messagename}
+directly to the connected client.  A message name must be PostScript name beginning with a '/'. 
+If no client is connected then no action occurs.
+ The arguments must be enclosed in an array.  If no arguments are required use an empty array (defined as
+{\bf NIL}). See the relevent client programming section for details on the format
+of the received message and arguments.
+
+
+
+{\sc see also}\newline{\sf Send }{\sf ParentSend }
+
+
+
+\index{HyperNeWS Methods!SendAll}
+\label{SendAll}
+\proc{SendAll}{[arglist] messagename [objectlist]}{--}
+
+Sends the message
+{\it messagename}
+to each object in turn.
+The message name must be a  PostScript name beginning with a '/'.
+The arguments and objects must both be enclosed in an array.
+If no arguments are required use an empty array (defined as
+{\bf NIL}).  Use the object addressing methods (see
+Section~\ref{subsec:addressing}) to locate an object.
+
+
+
+{\sc see also}\newline{\sf Send }
+
+
+
+\index{HyperNeWS Methods!QuickSend}
+\label{QuickSend}
+\proc{QuickSend}{messagename object}{--}
+
+Sends the message
+{\it messagename}
+to the object without any arguments.  You must be sure the object can handle the message, otherwise
+an error will occur.
+Message names must be PostScript nametypes beginning with a '/'.
+Use the object addressing methods (see
+Section~\ref{subsec:addressing}) to first locate an object.
+
+
+
+{\sc see also}\newline{\sf Send }
+
+
+
+\index{HyperNeWS Methods!SuperDo}
+\label{SuperDo}
+\proc{SuperDo}{messagename}{--}
+
+Execute the indicated class method.  This is useful when the method
+has
+also been defined in the instance of the object.  Note this is not a SuperSend!
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsection{Methods by Object Type}
+\label{subsec:sysobjmethods}
+\subsubsection{RootObject Methods}
+\label{ssubsec:RootObjectMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!RootObject!destroy}
+\label{RootObject:destroy}
+\proc{destroy}{--}{--}
+
+Destroy the object
+
+
+
+
+\index{HyperNeWS Methods!RootObject!new}
+\label{RootObject:new}
+\proc{new}{--}{--}
+
+Create a the object
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{GraphObject Methods}
+\label{ssubsec:GraphObjectMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!GraphObject!InvalidScriptNames}
+\label{GraphObject:InvalidScriptNames}
+\proc{InvalidScriptNames}{listofnames }{--}
+
+Warn for redefinition of protected names.
+
+
+
+
+\index{HyperNeWS Methods!GraphObject!ScriptInfo}
+\label{GraphObject:ScriptInfo}
+\proc{ScriptInfo}{--}{--}
+
+Show the ScriptInfo stack for this object.
+
+
+
+
+\index{HyperNeWS Methods!GraphObject!SetScript}
+\label{GraphObject:SetScript}
+\proc{SetScript}{text }{--}
+
+Change the script of the object.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{BackGround Methods}
+\label{ssubsec:BackGroundMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!BackGround!BackInfo}
+\label{BackGround:BackInfo}
+\proc{BackInfo}{--}{--}
+
+Show information on this object.
+
+
+
+
+\index{HyperNeWS Methods!BackGround!Draw}
+\label{BackGround:Draw}
+\proc{Draw}{--}{--}
+
+Draw all the objects it contains.
+
+
+
+
+\index{HyperNeWS Methods!BackGround!Hide}
+\label{BackGround:Hide}
+\proc{Hide}{--}{--}
+
+Ignored.
+
+
+
+
+\index{HyperNeWS Methods!BackGround!NewObj}
+\label{BackGround:NewObj}
+\proc{NewObj}{typename }{--}
+
+Create a new object. The typename 
+should either be a class-name
+or the name of an object on the
+'NewObjects' stack.
+
+
+
+
+\index{HyperNeWS Methods!BackGround!Show}
+\label{BackGround:Show}
+\proc{Show}{--}{--}
+
+Ignored.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{Stack Methods}
+\label{ssubsec:StackMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!Stack!CloseStack}
+\label{Stack:CloseStack}
+\proc{CloseStack}{--}{--}
+
+Hide the stack. If the stack has been 
+updated the user will be asked for 
+confirmation.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Connect}
+\label{Stack:Connect}
+\proc{Connect}{--}{--}
+
+Connect a client to the stack. This makes only 
+sense when it is send from a client.
+
+
+
+
+\index{HyperNeWS Methods!Stack!CopyDraw}
+\label{Stack:CopyDraw}
+\proc{CopyDraw}{--}{--}
+
+Create a drawing of the stack and put it
+on the clipboard.
+
+
+
+
+\index{HyperNeWS Methods!Stack!CopyShape}
+\label{Stack:CopyShape}
+\proc{CopyShape}{--}{--}
+
+Copy the shape of this stack to the clipboard.
+
+
+
+
+\index{HyperNeWS Methods!Stack!DeleteCard}
+\label{Stack:DeleteCard}
+\proc{DeleteCard}{--}{--}
+
+Delete the current card. You can't delete
+all cards!
+
+
+
+
+\index{HyperNeWS Methods!Stack!Draw}
+\label{Stack:Draw}
+\proc{Draw}{--}{--}
+
+Draw the stack and its contents.
+
+
+
+
+\index{HyperNeWS Methods!Stack!EditGrid}
+\label{Stack:EditGrid}
+\proc{EditGrid}{--}{--}
+
+The size of the stacks editgrid.
+
+
+
+
+\index{HyperNeWS Methods!Stack!FindCard}
+\label{Stack:FindCard}
+\proc{FindCard}{string }{--}
+
+Find the next card containing a text item
+containing the search string.
+
+
+
+
+\index{HyperNeWS Methods!Stack!FindString}
+\label{Stack:FindString}
+\proc{FindString}{--}{--}
+
+Show the FindString stack to ask the
+user for a string to find.
+
+
+
+
+\index{HyperNeWS Methods!Stack!GoHomeCard}
+\label{Stack:GoHomeCard}
+\proc{GoHomeCard}{--}{--}
+
+Go to the home (first) card of the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!GoLastCard}
+\label{Stack:GoLastCard}
+\proc{GoLastCard}{--}{--}
+
+Go to the last card of the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!GoNextCard}
+\label{Stack:GoNextCard}
+\proc{GoNextCard}{--}{--}
+
+Go to the next card of the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!GoPreviousCard}
+\label{Stack:GoPreviousCard}
+\proc{GoPreviousCard}{--}{--}
+
+Go to the previous card of this stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!GotoCard}
+\label{Stack:GotoCard}
+\proc{GotoCard}{card/cardname/cardnumber }{--}
+
+Go to the indicated card.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Hide}
+\label{Stack:Hide}
+\proc{Hide}{--}{--}
+
+Hide the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Move}
+\label{Stack:Move}
+\proc{Move}{x y }{--}
+
+Move the stack to a new location.
+
+
+
+
+\index{HyperNeWS Methods!Stack!MyCanvas}
+\label{Stack:MyCanvas}
+\proc{MyCanvas}{--}{--}
+
+The canvas of the stack window. This canvas
+is created as soon as the stack is loaded.
+
+
+
+
+\index{HyperNeWS Methods!Stack!NewCard}
+\label{Stack:NewCard}
+\proc{NewCard}{--}{--}
+
+Insert a new card just after the current card.
+
+
+
+
+\index{HyperNeWS Methods!Stack!OnMouse}
+\label{Stack:OnMouse}
+\proc{OnMouse}{--}{--}
+
+Sends the stack to the foreground.
+See also 'ToFront'.
+
+
+
+
+\index{HyperNeWS Methods!Stack!OnMoveObj}
+\label{Stack:OnMoveObj}
+\proc{OnMoveObj}{--}{--}
+
+Interactivally move the stack window.
+
+
+
+
+\index{HyperNeWS Methods!Stack!OnSizeObj}
+\label{Stack:OnSizeObj}
+\proc{OnSizeObj}{--}{--}
+
+Interactivallty resize the stack window.
+The user will size a rectangle by its
+nearest corner.
+
+
+
+
+\index{HyperNeWS Methods!Stack!PasteObj}
+\label{Stack:PasteObj}
+\proc{PasteObj}{--}{--}
+
+Paste a card into the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!PasteShape}
+\label{Stack:PasteShape}
+\proc{PasteShape}{--}{--}
+
+Get the new shape for this stack of the clipboard.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Redisplay}
+\label{Stack:Redisplay}
+\proc{Redisplay}{--}{--}
+
+Redisplay the entire stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Reshape}
+\label{Stack:Reshape}
+\proc{Reshape}{x y width height }{--}
+
+Change the size and location of the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Revert}
+\label{Stack:Revert}
+\proc{Revert}{--}{--}
+
+Revert the stack to the last version saved.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Save}
+\label{Stack:Save}
+\proc{Save}{--}{--}
+
+Save the stack using its current name.
+
+
+
+
+\index{HyperNeWS Methods!Stack!SaveAs}
+\label{Stack:SaveAs}
+\proc{SaveAs}{--}{--}
+
+Ask the user for a new name for the stack
+and save it.
+
+
+
+
+\index{HyperNeWS Methods!Stack!SaveStack}
+\label{Stack:SaveStack}
+\proc{SaveStack}{name }{--}
+
+Give the stack a new name and save it.
+Nothing happends when the name is invalid.
+
+
+
+
+\index{HyperNeWS Methods!Stack!SelectObject}
+\label{Stack:SelectObject}
+\proc{SelectObject}{object }{--}
+
+Select an object.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Show}
+\label{Stack:Show}
+\proc{Show}{--}{--}
+
+Show the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!Size}
+\label{Stack:Size}
+\proc{Size}{width height }{--}
+
+Change the size of the stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!StackInfo}
+\label{Stack:StackInfo}
+\proc{StackInfo}{--}{--}
+
+Get information on this stack.
+
+
+
+
+\index{HyperNeWS Methods!Stack!StartEditMode}
+\label{Stack:StartEditMode}
+\proc{StartEditMode}{--}{--}
+
+Start edit mode.
+
+
+
+
+\index{HyperNeWS Methods!Stack!StopEditMode}
+\label{Stack:StopEditMode}
+\proc{StopEditMode}{--}{--}
+
+End editmode and continue in browsing mode.
+
+
+
+
+\index{HyperNeWS Methods!Stack!SwitchEditMode}
+\label{Stack:SwitchEditMode}
+\proc{SwitchEditMode}{--}{--}
+
+Switch between edit mode and browsing mode.
+
+
+
+
+\index{HyperNeWS Methods!Stack!ToBack}
+\label{Stack:ToBack}
+\proc{ToBack}{--}{--}
+
+Send the stack to the background.
+
+
+
+
+\index{HyperNeWS Methods!Stack!ToFront}
+\label{Stack:ToFront}
+\proc{ToFront}{--}{--}
+
+Send the stack to the foreground.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{Card Methods}
+\label{ssubsec:CardMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!Card!BackInfo}
+\label{Card:BackInfo}
+\proc{BackInfo}{--}{--}
+
+Passed on to its parent (a background).
+
+
+
+
+\index{HyperNeWS Methods!Card!CardInfo}
+\label{Card:CardInfo}
+\proc{CardInfo}{--}{--}
+
+Show information about this card.
+
+
+
+
+\index{HyperNeWS Methods!Card!CopyCard}
+\label{Card:CopyCard}
+\proc{CopyCard}{--}{--}
+
+Copy this card to the clipboard.
+
+
+
+
+\index{HyperNeWS Methods!Card!NewBack}
+\label{Card:NewBack}
+\proc{NewBack}{--}{--}
+
+Create a new background for this card.
+
+
+
+
+\index{HyperNeWS Methods!Card!PasteObj}
+\label{Card:PasteObj}
+\proc{PasteObj}{--}{--}
+
+Paste an object onto this card. The
+object is taken from the clipboard.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{CardObject Methods}
+\label{ssubsec:CardObjectMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!CardObject!CardInfo}
+\label{CardObject:CardInfo}
+\proc{CardInfo}{--}{--}
+
+Passed to the current card.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!ClearObj}
+\label{CardObject:ClearObj}
+\proc{ClearObj}{--}{--}
+
+Delete the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!CopyDraw}
+\label{CardObject:CopyDraw}
+\proc{CopyDraw}{--}{--}
+
+Copy an object as a drawing to the clipboard.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!CopyObj}
+\label{CardObject:CopyObj}
+\proc{CopyObj}{--}{--}
+
+Copy the object to the clipboard.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!CutObj}
+\label{CardObject:CutObj}
+\proc{CutObj}{--}{--}
+
+Cut an object. Equivalent to CopyObj
+followed by ClearObj.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Draw}
+\label{CardObject:Draw}
+\proc{Draw}{--}{--}
+
+Draw the object. Use 'Update' if 
+there are objects above this object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!GenDraw}
+\label{CardObject:GenDraw}
+\proc{GenDraw}{--}{--}
+
+Generate a drawing of the object and
+put it in the global variable /TheDrawing.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Hide}
+\label{CardObject:Hide}
+\proc{Hide}{--}{--}
+
+Hide the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Move}
+\label{CardObject:Move}
+\proc{Move}{ x y }{--}
+
+Change the position of the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!OnStackSize}
+\label{CardObject:OnStackSize}
+\proc{OnStackSize}{--}{--}
+
+Called when the stack size changes. 
+Usually calls the methods 'Position'
+to relocate the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Position}
+\label{CardObject:Position}
+\proc{Position}{ fromleft frombottom fromright fromtop }{--}
+
+Change the position and size of the 
+object relative to the edges of the 
+stack. Usually called from the method 
+'OnStackSize' as a response on a change 
+of the stack size.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Reshape}
+\label{CardObject:Reshape}
+\proc{Reshape}{x y width height }{--}
+
+Change the size and location of the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Show}
+\label{CardObject:Show}
+\proc{Show}{--}{--}
+
+Show the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Size}
+\label{CardObject:Size}
+\proc{Size}{ width height }{--}
+
+Change the size of the object.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!ToBack}
+\label{CardObject:ToBack}
+\proc{ToBack}{--}{--}
+
+Send the object to the back.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!ToBackGround}
+\label{CardObject:ToBackGround}
+\proc{ToBackGround}{--}{--}
+
+Send the object to the background.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!ToCard}
+\label{CardObject:ToCard}
+\proc{ToCard}{--}{--}
+
+Send the object to the card.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!ToFront}
+\label{CardObject:ToFront}
+\proc{ToFront}{--}{--}
+
+Send the object to the front.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!ToStack}
+\label{CardObject:ToStack}
+\proc{ToStack}{--}{--}
+
+Send the object to the stack.
+
+
+
+
+\index{HyperNeWS Methods!CardObject!Update}
+\label{CardObject:Update}
+\proc{Update}{--}{--}
+
+Update the object. Make sure that all 
+objects below and above are update as 
+well.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{Button Methods}
+\label{ssubsec:ButtonMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!Button!BestSize}
+\label{Button:BestSize}
+\proc{BestSize}{--}{--}
+
+Change the size of the button to fit the
+drawing. This only applies to drawing-type
+buttons.
+
+
+
+
+\index{HyperNeWS Methods!Button!Draw}
+\label{Button:Draw}
+\proc{Draw}{--}{--}
+
+Draw the button.
+
+
+
+
+\index{HyperNeWS Methods!Button!DrawHilite}
+\label{Button:DrawHilite}
+\proc{DrawHilite}{value }{--}
+
+Draw the hilite of the button. This applies
+only to check boxes.
+
+
+
+
+\index{HyperNeWS Methods!Button!DrawPushButton}
+\label{Button:DrawPushButton}
+\proc{DrawPushButton}{boolean }{--}
+
+Draws a push buttton. It the boolean argument is false
+the button is drawn inverted.
+
+
+
+
+\index{HyperNeWS Methods!Button!Info}
+\label{Button:Info}
+\proc{Info}{--}{--}
+
+Show info on the button.
+
+
+
+
+\index{HyperNeWS Methods!Button!OnMouse}
+\label{Button:OnMouse}
+\proc{OnMouse}{--}{--}
+
+Called when the user clicks the left mouse
+button in this button. An 'Action' message
+is send to the button when the mouse click
+is successful.
+
+
+
+
+\index{HyperNeWS Methods!Button!PasteObj}
+\label{Button:PasteObj}
+\proc{PasteObj}{--}{--}
+
+Paste a drawing from the clipboard into
+the button. If there is no drawing on the
+clipboard the message is passed on the
+the currrent card of the stack.
+
+
+
+
+\index{HyperNeWS Methods!Button!Path}
+\label{Button:Path}
+\proc{Path}{--}{--}
+
+Set the current path to the path of the button
+
+
+
+
+\index{HyperNeWS Methods!Button!SetValue}
+\label{Button:SetValue}
+\proc{SetValue}{nr/boolean }{--}
+
+Change the value of the button. This does
+not apply to push-buttons. A boolean value
+is translated into 0 and 1.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{EditText Methods}
+\label{ssubsec:EditTextMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!EditText!Clear}
+\label{EditText:Clear}
+\proc{Clear}{--}{--}
+
+Clear the currently selected text.
+
+
+
+
+\index{HyperNeWS Methods!EditText!Copy}
+\label{EditText:Copy}
+\proc{Copy}{--}{--}
+
+Copy the currently selected text onto the
+clipboard.
+
+
+
+
+\index{HyperNeWS Methods!EditText!Cut}
+\label{EditText:Cut}
+\proc{Cut}{--}{--}
+
+Cut text. Equivalent to 'Copy' followed
+by 'Clear'.
+
+
+
+
+\index{HyperNeWS Methods!EditText!EditInsertString}
+\label{EditText:EditInsertString}
+\proc{EditInsertString}{string }{--}
+
+Insert a string in the text at the
+current cursor position.
+
+
+
+
+\index{HyperNeWS Methods!EditText!FocusCursor}
+\label{EditText:FocusCursor}
+\proc{FocusCursor}{--}{--}
+
+Scroll the text (if needed) so that the
+cursor becomes visible.
+
+
+
+
+\index{HyperNeWS Methods!EditText!Info}
+\label{EditText:Info}
+\proc{Info}{--}{--}
+
+Show info on the text.
+
+
+
+
+\index{HyperNeWS Methods!EditText!Paste}
+\label{EditText:Paste}
+\proc{Paste}{--}{--}
+
+Paste text from the clipboard into the
+object. If no text is found on the
+clipboard the message is passed on to
+the currentcard.
+
+
+
+
+\index{HyperNeWS Methods!EditText!SelectAll}
+\label{EditText:SelectAll}
+\proc{SelectAll}{--}{--}
+
+Select all of the text.
+
+
+
+
+\index{HyperNeWS Methods!EditText!SelectLine}
+\label{EditText:SelectLine}
+\proc{SelectLine}{linenumber }{--}
+
+Select a line of text.
+
+
+
+
+\index{HyperNeWS Methods!EditText!SetEditTop}
+\label{EditText:SetEditTop}
+\proc{SetEditTop}{linenumber }{--}
+
+Set the top line of the text. The first
+line of the text has number 0.
+
+
+
+
+\index{HyperNeWS Methods!EditText!SetScroll}
+\label{EditText:SetScroll}
+\proc{SetScroll}{boolean }{--}
+
+Change the scrollbar of the text. If the
+argument is true a scrollbar will be added
+to the text. It will be removed if the
+argument is false.
+
+
+
+
+\index{HyperNeWS Methods!EditText!SetValue}
+\label{EditText:SetValue}
+\proc{SetValue}{text/name/string }{--}
+
+Set the value of the text. if the argument
+is text. It must be an array of strings
+(remember to use enought brackets).
+
+
+
+
+\index{HyperNeWS Methods!EditText!SortValue}
+\label{EditText:SortValue}
+\proc{SortValue}{--}{--}
+
+Sort the text lines in ascending order.
+
+
+
+
+\index{HyperNeWS Methods!EditText!Write}
+\label{EditText:Write}
+\proc{Write}{string }{--}
+
+Append a string to the end of the text.
+
+
+
+
+\index{HyperNeWS Methods!EditText!WriteLn}
+\label{EditText:WriteLn}
+\proc{WriteLn}{string }{--}
+
+Append a line to the end of the text.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{Slider Methods}
+\label{ssubsec:SliderMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!Slider!Draw}
+\label{Slider:Draw}
+\proc{Draw}{--}{--}
+
+Draw the slider.
+
+
+
+
+\index{HyperNeWS Methods!Slider!Info}
+\label{Slider:Info}
+\proc{Info}{--}{--}
+
+Show info on the slider.
+
+
+
+
+\index{HyperNeWS Methods!Slider!OnSize}
+\label{Slider:OnSize}
+\proc{OnSize}{--}{--}
+
+Called when the size of the slider changes.
+The slider will become 'vertical' when the
+height exceeds the width.
+
+
+
+
+\index{HyperNeWS Methods!Slider!SetRange}
+\label{Slider:SetRange}
+\proc{SetRange}{minvalue value maxvalue }{--}
+
+Change the range of the slider. The
+minvalue must be less or equal to the
+maxvalue. The value must lie between
+the min and max values.
+
+
+
+
+\index{HyperNeWS Methods!Slider!SetValue}
+\label{Slider:SetValue}
+\proc{SetValue}{value }{--}
+
+Change the value of the slider. The
+value must lie between the minvalue
+and maxvalue of the slider. See
+'SetRange'.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{PullDown Methods}
+\label{ssubsec:PullDownMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!PullDown!Draw}
+\label{PullDown:Draw}
+\proc{Draw}{--}{--}
+
+Draw the object.
+
+
+
+
+\index{HyperNeWS Methods!PullDown!DrawValue}
+\label{PullDown:DrawValue}
+\proc{DrawValue}{--}{--}
+
+Draw the label of the object. Usually
+called after a 'SetValue'.
+
+
+
+
+\index{HyperNeWS Methods!PullDown!Info}
+\label{PullDown:Info}
+\proc{Info}{--}{--}
+
+Show info on the object.
+
+
+
+
+\index{HyperNeWS Methods!PullDown!SetValue}
+\label{PullDown:SetValue}
+\proc{SetValue}{name/string/text }{--}
+
+If the argument is a name or a string the
+label of the object is changed (only if
+the string occurs in the menu). If the
+argument is text, the menu is changed.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{ColorSelect Methods}
+\label{ssubsec:ColorSelectMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!ColorSelect!Draw}
+\label{ColorSelect:Draw}
+\proc{Draw}{--}{--}
+
+Draw the object.
+
+
+
+
+\index{HyperNeWS Methods!ColorSelect!DrawValue}
+\label{ColorSelect:DrawValue}
+\proc{DrawValue}{--}{--}
+
+Draw the value (the selected color).
+
+
+
+
+\index{HyperNeWS Methods!ColorSelect!Info}
+\label{ColorSelect:Info}
+\proc{Info}{--}{--}
+
+Show info on the object.
+
+
+
+
+\index{HyperNeWS Methods!ColorSelect!SetValue}
+\label{ColorSelect:SetValue}
+\proc{SetValue}{color }{--}
+
+Change the value. A color is a 4-ary array
+defining the red, green, blue and gray
+component of a color.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsubsection{Canvas Methods}
+\label{ssubsec:CanvasMethod}
+
+\begin{codeitem}
+\index{HyperNeWS Methods!Canvas!Draw}
+\label{Canvas:Draw}
+\proc{Draw}{--}{--}
+
+Not valid for canvases. See 'OnUpdate'.
+
+
+
+
+\index{HyperNeWS Methods!Canvas!Info}
+\label{Canvas:Info}
+\proc{Info}{--}{--}
+
+Show info on the canvas.
+
+
+
+
+\index{HyperNeWS Methods!Canvas!MyCanvas}
+\label{Canvas:MyCanvas}
+\proc{MyCanvas}{--}{--}
+
+The actual canvas.
+
+
+
+
+\index{HyperNeWS Methods!Canvas!OnClose}
+\label{Canvas:OnClose}
+\proc{OnClose}{--}{--}
+
+Hide the canvas.
+
+
+
+
+\index{HyperNeWS Methods!Canvas!OnOpen}
+\label{Canvas:OnOpen}
+\proc{OnOpen}{--}{--}
+
+This method creates the canvas. It is called
+when the canvas is first shown.
+
+
+
+
+\index{HyperNeWS Methods!Canvas!OnUpdate}
+\label{Canvas:OnUpdate}
+\proc{OnUpdate}{--}{--}
+
+Update (draw) the canvas.
+
+
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsection{Instance Variables by Object Type}
+\label{subsec:sysobjinstances}
+\subsubsection{RootObject Instances}
+\label{ssubsec:RootObjectInstance}
+
+\index{HyperNeWS Variables!RootObject!ObjectClass}
+\begin{preditem}
+\pred{ObjectClass}{}
+
+The class dictionary of the object's class
+
+
+
+{\sc type:} DICT
+
+{\sc default:} dictionary[6/10] 
+\index{HyperNeWS Variables!RootObject!ObjectName}
+\pred{ObjectName}{}
+
+The name of the object
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!RootObject!ObjectParent}
+\pred{ObjectParent}{}
+
+The parent of the object
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!RootObject!ObjectType}
+\pred{ObjectType}{}
+
+The type of the object (class name)
+
+
+
+{\sc type:} NAME
+
+{\sc default:} /RootObject 
+\index{HyperNeWS Variables!RootObject!Self}
+\pred{Self}{}
+
+The object itself
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{GraphObject Instances}
+\label{ssubsec:GraphObjectInstance}
+
+\index{HyperNeWS Variables!GraphObject!Height}
+\begin{preditem}
+\pred{Height}{}
+
+The height of the object in its own
+coordinate system.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!GraphObject!Matrix}
+\pred{Matrix}{}
+
+The matrix which defines the coordinate
+system in which the object is displayed.
+Before using it is concatenated to
+the stack's Matrix.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [1 0 0 1 0 0] 
+\index{HyperNeWS Variables!GraphObject!MyStack}
+\pred{MyStack}{}
+
+A reference to the stack to which this
+object belongs. For stacks this is identical
+to Self.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!GraphObject!Script}
+\pred{Script}{}
+
+The script of the object. A textual version
+of user defined methods.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [()] 
+\index{HyperNeWS Variables!GraphObject!Width}
+\pred{Width}{}
+
+The width of the object in its own
+coordinate system.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{BackGround Instances}
+\label{ssubsec:BackGroundInstance}
+
+\index{HyperNeWS Variables!BackGround!Objects}
+\begin{preditem}
+\pred{Objects}{}
+
+A list of objects. The front most object
+appears last in the list.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [] 
+\index{HyperNeWS Variables!BackGround!Showing?}
+\pred{Showing?}{}
+
+A flag indicating whether it is currently
+visible on the stack.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{Stack Instances}
+\label{ssubsec:StackInstance}
+
+\index{HyperNeWS Variables!Stack!CardList}
+\begin{preditem}
+\pred{CardList}{}
+
+The ordered list of cards in the stack. The first
+element of the list is stack home card of the
+stack.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [] 
+\index{HyperNeWS Variables!Stack!Cdate}
+\pred{Cdate}{}
+
+The creation date of the stack.
+
+
+
+{\sc type:} STRING
+
+{\sc default:} (?) 
+\index{HyperNeWS Variables!Stack!Creator}
+\pred{Creator}{}
+
+The login name of the original creator of the
+stack.
+
+
+
+{\sc type:} STRING
+
+{\sc default:} (danny) 
+\index{HyperNeWS Variables!Stack!CurrentAscii}
+\pred{CurrentAscii}{}
+
+The object which currently holds the focus
+for characters typed in the stack.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!CurrentBack}
+\pred{CurrentBack}{}
+
+The current background of the stack.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!CurrentCard}
+\pred{CurrentCard}{}
+
+The current card of the stack.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!CurrentObj}
+\pred{CurrentObj}{}
+
+The currently selected object of the stack
+(if any).
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!Drag}
+\pred{Drag}{}
+
+True if the user is allowed to drag the stack.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!Stack!EditGrid}
+\pred{EditGrid}{}
+
+The size of the stacks editgrid.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 5 
+\index{HyperNeWS Variables!Stack!EditMode?}
+\pred{EditMode?}{}
+
+True if the stack is in edit mode.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!Stack!Editable?}
+\pred{Editable?}{}
+
+True if the stack is editable.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!Stack!LoadFileName}
+\pred{LoadFileName}{}
+
+The file from which the stack was loaded.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!Mdate}
+\pred{Mdate}{}
+
+The modification date of the stack.
+
+
+
+{\sc type:} STRING
+
+{\sc default:} (?) 
+\index{HyperNeWS Variables!Stack!MyCanvas}
+\pred{MyCanvas}{}
+
+The canvas of the stack window. This canvas
+is created as soon as the stack is loaded.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!ObjectDict}
+\pred{ObjectDict}{}
+
+The dictionary which relates object names to
+actual objects. Every object of the stack must 
+be defined in this dictionary under its current 
+name.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!ObjectNr}
+\pred{ObjectNr}{}
+
+The last used object number for objects
+with no name.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!Stack!Retained}
+\pred{Retained}{}
+
+True if the stack's canvas is in Retained
+mode.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!Stack!SaveBehind}
+\pred{SaveBehind}{}
+
+True if the stack's canvas is in SaveBehind
+mode.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!Stack!ScreenX}
+\pred{ScreenX}{}
+
+The current X postion of the stack on the
+screen.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 100 
+\index{HyperNeWS Variables!Stack!ScreenY}
+\pred{ScreenY}{}
+
+The current Y postion of the stack on the
+screen.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 100 
+\index{HyperNeWS Variables!Stack!Showing?}
+\pred{Showing?}{}
+
+True if the stack is visible.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!Stack!StackPath}
+\pred{StackPath}{}
+
+An executable array which, when executed,
+sets the current path to the shape of the
+stack. It is derived from the stack shape.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!StackShape}
+\pred{StackShape}{}
+
+A drawing which describes the shape and
+background of the stack.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Stack!Untitled?}
+\pred{Untitled?}{}
+
+True if the stack is untitled.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!Stack!UpdateLock}
+\pred{UpdateLock}{}
+
+True if the updates are currently locked.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!Stack!Updated?}
+\pred{Updated?}{}
+
+True if the stack has been updated.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{Card Instances}
+\label{ssubsec:CardInstance}
+
+
+
+\subsubsection{CardObject Instances}
+\label{ssubsec:CardObjectInstance}
+
+\index{HyperNeWS Variables!CardObject!Color}
+\begin{preditem}
+\pred{Color}{}
+
+The line/stroke/text color of the object.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [0 0 0 0] 
+\index{HyperNeWS Variables!CardObject!FillColor}
+\pred{FillColor}{}
+
+The color used to fill the object.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [1 1 1 1] 
+\index{HyperNeWS Variables!CardObject!Focus?}
+\pred{Focus?}{}
+
+A flag which is true if the object currently
+holds the focus for characters typed in the
+stack.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!CardObject!FontName}
+\pred{FontName}{}
+
+The name of the font which is used
+to display text inside the object.
+
+
+
+{\sc type:} NAME
+
+{\sc default:} /Times-Roman 
+\index{HyperNeWS Variables!CardObject!FontSize}
+\pred{FontSize}{}
+
+The size of the font (in points) which
+is used to display text inside the object.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 18 
+\index{HyperNeWS Variables!CardObject!Label}
+\pred{Label}{}
+
+The label of the object (if any).
+
+
+
+{\sc type:} STRING
+
+{\sc default:} () 
+\index{HyperNeWS Variables!CardObject!Value}
+\pred{Value}{}
+
+The value of the object. Its meaning depends
+on the type of the object.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!CardObject!Visible?}
+\pred{Visible?}{}
+
+A flag which indicates whether the object
+is visible or not.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{Button Instances}
+\label{ssubsec:ButtonInstance}
+
+\index{HyperNeWS Variables!Button!ButtonType}
+\begin{preditem}
+\pred{ButtonType}{}
+
+The type of button: /Push, /Drawing,
+/Check, /Transparent.
+
+
+
+{\sc type:} NAME
+
+{\sc default:} /Push 
+\index{HyperNeWS Variables!Button!ButtonWidth}
+\pred{ButtonWidth}{}
+
+Size of the checkbox button.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 14 
+\index{HyperNeWS Variables!Button!DrawingData}
+\pred{DrawingData}{}
+
+The drawing shown by the button when
+it is a /Drawing button.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Button!Round}
+\pred{Round}{}
+
+Rounding of pushbuttons.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 10 
+\index{HyperNeWS Variables!Button!Value}
+\pred{Value}{}
+
+State of the button.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{EditText Instances}
+\label{ssubsec:EditTextInstance}
+
+\index{HyperNeWS Variables!EditText!Adjust}
+\begin{preditem}
+\pred{Adjust}{}
+
+Adjustment of the text: /Left, /Right, /Center.
+
+
+
+{\sc type:} NAME
+
+{\sc default:} /Left 
+\index{HyperNeWS Variables!EditText!Cursor?}
+\pred{Cursor?}{}
+
+True if the cursor is visible.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!EditText!EditBox?}
+\pred{EditBox?}{}
+
+True if there is a box around the text.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!EditText!EditCurLn}
+\pred{EditCurLn}{}
+
+The screen line on which the current
+selection starts.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!EditCurPos}
+\pred{EditCurPos}{}
+
+The postition in the screen line of
+the start of the current selection.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!EditEndLn}
+\pred{EditEndLn}{}
+
+The screen line on which the current
+selection ends.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!EditEndPos}
+\pred{EditEndPos}{}
+
+The postition in the screen line of
+the end of the current selection.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!EditLines}
+\pred{EditLines}{}
+
+The number of lines of text when
+the text is shown.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!EditMap}
+\pred{EditMap}{}
+
+A map into the text which describes for
+each screen line the start offset in the
+text line, the length of the screen line,
+and the text line number (in that order).
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [[0 0 0]] 
+\index{HyperNeWS Variables!EditText!EditOneLine?}
+\pred{EditOneLine?}{}
+
+True if typing a return character causes
+the Action to be executed.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!EditText!EditTopLn}
+\pred{EditTopLn}{}
+
+Number of the top line in the text.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!EditTrans?}
+\pred{EditTrans?}{}
+
+True if the text is transparent.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!EditText!Editable?}
+\pred{Editable?}{}
+
+True if the user is allowed to edit the
+text.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!EditText!Scroll?}
+\pred{Scroll?}{}
+
+True if the text has a scrollbar.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!EditText!ScrollColor}
+\pred{ScrollColor}{}
+
+The color of the scroll bar.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [0.6 0.6 0.6 0.6] 
+\index{HyperNeWS Variables!EditText!ScrollEnd}
+\pred{ScrollEnd}{}
+
+The end value of the scroll bar.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!ScrollFill}
+\pred{ScrollFill}{}
+
+The fill color of the scroll bar.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [1 1 1 1] 
+\index{HyperNeWS Variables!EditText!ScrollPage}
+\pred{ScrollPage}{}
+
+The length of scrolled text page.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 10 
+\index{HyperNeWS Variables!EditText!ScrollStart}
+\pred{ScrollStart}{}
+
+The start value of the scroll bar.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!ScrollStroke}
+\pred{ScrollStroke}{}
+
+The stroke color of the scroll bar.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [0 0 0 0] 
+\index{HyperNeWS Variables!EditText!ScrollValue}
+\pred{ScrollValue}{}
+
+The value of the scroll bar.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!EditText!Value}
+\pred{Value}{}
+
+The actual text.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [()] 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{Slider Instances}
+\label{ssubsec:SliderInstance}
+
+\index{HyperNeWS Variables!Slider!Box?}
+\begin{preditem}
+\pred{Box?}{}
+
+True if there is a box around the
+slider.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!Slider!Editable?}
+\pred{Editable?}{}
+
+True if the slider can be changed by
+the user.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!Slider!InActiveColor}
+\pred{InActiveColor}{}
+
+The fill color when the slider is inactive.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [0.7 0.7 0.7 0.7] 
+\index{HyperNeWS Variables!Slider!MaxValue}
+\pred{MaxValue}{}
+
+The maximum value of the slider.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 100 
+\index{HyperNeWS Variables!Slider!MinValue}
+\pred{MinValue}{}
+
+The minimum value of the slider.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 10 
+\index{HyperNeWS Variables!Slider!ShowValue?}
+\pred{ShowValue?}{}
+
+True if the value of the slider is
+shown.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!Slider!SliderType}
+\pred{SliderType}{}
+
+The type of the slider: /Scroll or
+/Bar.
+
+
+
+{\sc type:} NAME
+
+{\sc default:} /Scroll 
+\index{HyperNeWS Variables!Slider!Value}
+\pred{Value}{}
+
+The value of the slider.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 80 
+\index{HyperNeWS Variables!Slider!ValueColor}
+\pred{ValueColor}{}
+
+The color of the sliders value part.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [0.5 0.5 0.8 0] 
+\index{HyperNeWS Variables!Slider!Vertical?}
+\pred{Vertical?}{}
+
+True if the slider runs vertical.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{PullDown Instances}
+\label{ssubsec:PullDownInstance}
+
+\index{HyperNeWS Variables!PullDown!SetLabel?}
+\begin{preditem}
+\pred{SetLabel?}{}
+
+True if the label is to be changed
+when the user makes a selection.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} true 
+\index{HyperNeWS Variables!PullDown!ShadowColor}
+\pred{ShadowColor}{}
+
+The color of the shadow.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [0.6 0.6 0.6 0.6] 
+\index{HyperNeWS Variables!PullDown!ShadowSize}
+\pred{ShadowSize}{}
+
+The size of the shadow.
+
+
+
+{\sc type:} INTEGER
+
+{\sc default:} 0 
+\index{HyperNeWS Variables!PullDown!Value}
+\pred{Value}{}
+
+A list of menu items. A single '-'
+will appear as a horizontal line.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [(one hundred) (two thousand) (-) (three million)] 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{ColorSelect Instances}
+\label{ssubsec:ColorSelectInstance}
+
+\index{HyperNeWS Variables!ColorSelect!Value}
+\begin{preditem}
+\pred{Value}{}
+
+The currently selected color.
+
+
+
+{\sc type:} ARRAY
+
+{\sc default:} [1 0.7 0.7 0.5] 
+\filbreak
+\end{preditem}
+
+
+\subsubsection{Canvas Instances}
+\label{ssubsec:CanvasInstance}
+
+\index{HyperNeWS Variables!Canvas!Cursor}
+\begin{preditem}
+\pred{Cursor}{}
+
+The cursor of the canvas: /ptr, /hand1,
+/hand2, /hourg, /xhair.
+
+
+
+{\sc type:} NAME
+
+{\sc default:} /ptr 
+\index{HyperNeWS Variables!Canvas!MyCanvas}
+\pred{MyCanvas}{}
+
+The actual canvas.
+
+
+
+{\sc type:} NULL
+
+{\sc default:} null 
+\index{HyperNeWS Variables!Canvas!Retained}
+\pred{Retained}{}
+
+True if the canvas is to be Retained.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\index{HyperNeWS Variables!Canvas!SaveBehind}
+\pred{SaveBehind}{}
+
+True if the canvas is to be in SaveBehind mode.
+
+
+
+{\sc type:} BOOLEAN
+
+{\sc default:} false 
+\filbreak
+\end{preditem}
+
+
+\cleardoublepage
+\section{Interfacing HyperNeWS to Client
+Programs}
+\label{sec:language}
+\subsection{Overview}
+\label{subsec:langoverview}
+
+The client interface with HyperNeWS is implemented using Unix sockets.  
+This low-level interface
+is implemented in 'C',  so any language that has a standard 'C' interface can be linked in to
+the low level routines.    The client program sends short PostScript programs over this socket
+to the server where they are executed.  The client may in fact be running on a seperate machine as 
+sockets work across a network.
+
+
+Communication must be established at two levels:
+
+\begin{enumerate}
+\item
+A client program must establish low level communication with HyperNeWS
+over
+a socket.  This enables messages to be sent and received. However, this level is too general and access
+must be constrained.
+\item
+The client once connected at a low level, must establish communication
+with
+each required stack.  
+\end{enumerate}
+
+
+
+The sending and receiving of messages to and from HyperNeWS requires some
+knowledge of
+PostScript.  A set of higher level routines have been implemented to make this communication
+simpler.  These routines are available in the languages 'C' and Quintus Prolog.  These routines form
+a basic set of common functions for program communication.  However, if some desired functionality is
+not available, you are free to augment the basic
+set by adding your own routines.
+
+\cleardoublepage
+\section{The C interface}
+\label{sec:hn-c-intf}
+\subsection{Introduction}
+\label{sec:hn-c-intf-intro}
+
+The C interface to HyperNeWS allows users to hook up C processes to
+HyperNeWS.  In principle this works in the same way as the connection of
+C processes to the standard X/NeWS enironment.  Because HyperNeWS
+operates at a higher level than the standard toolkits, and performs more
+work in PostScript, it is possible to run interfaces at a higher level of
+abstraction, with little or no graphics work being done by C.  All that the C
+process needs to know is the names and functionality of the HyperNeWS
+objects to which it is interfacing.
+
+
+Each C process interfaces to a selected HyperNeWS stack.  It is possible
+to find out which processes are connected from the system information
+stack.  Fig.~\ref{fig:c-intf-process} shows the display when
+HyperNeWS starts up with the default {\tt hnserver} process attached to the
+system stack.  This process provides timing events, and error beeps for all
+HyperNeWS objects.
+
+\begin{figure}[htb]
+\caption{Displaying clients, both alive and dead. \label{fig:c-intf-process} }
+
+\end{figure}
+
+
+The process and the stack communicate by passing messages.  From the
+PostScript side there are two ways in which a message can reach the
+stack's client.
+
+\begin{enumerate}
+\item
+An object on the stack, or the stack itself can send the message
+directly
+to the client:  for example to send the message {\tt /foo} with an integer
+argument, the following message would be sent.
+\begin{verbatim}
+[10] /foo ClientSend
+\end{verbatim}
+\item
+An object can send a messgae to an object, which cannot handle the
+message.  In the case the message is passed to the target's parent, and
+eventually to the client, if no object in the ancestor chain can handle the
+message.
+\end{enumerate}
+
+
+
+On the client side messages are sent and received using a specialised
+data structure defined in {\tt \%lt;hypernews.h$>$}.  This structure is described
+in detail in Section~\ref{sec:c-intf-data}.  This structure provides
+a
+type-secure interface, which catches most programming errors.   The main
+technical problem with the message passing is its asynchronous nature. 
+Messages can be sent from HyperNeWS at arbitrary times, outside the
+control of the client.  These messages are queued.  Sometimes the client
+sends a message, for example a request for a value, for which it requires
+an immediate answer.  The C interface provides a synchronisation
+mechanism which allows this type of synchronisation to take place.  The
+details of the mechanism are described in Section~\ref{sec:c-intf-sync}
+
+\subsection{Data structures on the client side}
+\label{sec:hn-c-intf-data}
+
+The main purpose of the data structures is to allow PostScript objects to
+be interpreted and created from C.  The types of PostScript objects
+recognised by the C interface are shown in Fig.~\ref{fig:c-intf-hn-any}
+\begin{figure}[htb]
+\caption{The types of PostScript objects \label{fig:c-intf-hn-any} }
+
+\end{figure}
+Apart from built-in Postcript objects such as numbers and strings, there
+are two HyperNeWS types, the message and the object.  The data carried
+by these types (i.e. their values)is stored in the {\tt hn\_any} type, shown in
+Fig.~\ref{fig:c-intf-hn-any-struct}
+\begin{figure}[htb]
+\caption{The data structure used to hold  data from HyperNeWS \label{fig:c-intf-hn-any-struct} }
+
+\end{figure}
+
+
+As can be seen from Fig.~\ref{fig:c-intf-hn-any-struct}, data
+is
+tagged with its type, which allows maximum flexibility in the user-interface
+and also permits type checking on data at runtime.
+
+\subsection{The message queue, startup and synchronisation}
+\label{sec:c-intf-sync}
+
+Messages from C to NeWS are sent sequentially, and generally cause no
+problems of synchronisation.  Problems can occur however if you try to
+affect an object from PostScript and C at the same time.  For example, it is
+unwise to send a message to the client asking for an object to be updated
+and simultaneously moving to the card display ing the object from
+PostScript.  It is not possible to say which message will get executed first.
+
+
+On the C side a queue of messages from PostScript is maintained. 
+Normally the client C program will invoke the procedure {\sf hn\_listen \index{hn\_listen}} which continually listens for messages, and then
+dispatches them to procedures which have registered an interest . To set
+this up the following procedure has to be followed (see
+Section~\ref{sec:hn-c-intf-ex} for a worked example.
+
+\begin{enumerate}
+\item
+The  HyperNeWS objects which are to be referenced must have
+references created for them using {\sf hn\_new\_object \index{hn\_new\_object}}
+\item
+The messages from HyperNeWS which are to be interpreted must  be
+registered using {\sf hn\_register \index{hn\_register}}.  This must always
+include the registration of {\sf hn\_quit \index{hn\_quit}}, the message sent
+when HyperneWS wants the client to disconnect and kill itself.
+\item
+The {\sf hn\_listen \index{hn\_listen}} procedure must be called to await
+and despatch messages.
+\end{enumerate}
+
+
+
+Synchronisation is required when, for example, the C client wishes to
+ascertain the value of parameter for a HyperNeWS object.  It is
+accomplished in the following way.
+
+\begin{enumerate}
+\item
+A message asking for a synchronised reply is sent to NeWS.
+\item
+NeWS processes the message, under a monitor, and sends back a
+synchronisation token, together with the reply.  It is guaranteed that the
+reply immediately follows the synchronisation token.
+\item
+The C client scans down the current message queue looking for a
+synchonisation message token.  If it doesn't find one it keeps queuing
+new messages until one arrives.  The next message is the required reply.
+\end{enumerate}
+
+Two things should be noted.  Firstly, the messages already queued
+remain, and secondly this procedure works because the C client is
+sequential, which means that at most 1 synchronisation token can exist at
+any one time.
+
+\subsection{The client interface procedures}
+\label{sec:hn-c-intf-proc}
+
+We now discuss the interface procedures, used by the C programmer. 
+First, the major procedures to establish and break communication.
+\begin{codeitem}
+\index{C Functions!hn\_start}
+\label{hn_start}
+\proc{hn\_start}{int}{(char *programname)}
+
+Connect the client to HyperNeWS.  The {\tt programname} variable
+is used
+within HyperNeWS to provide a name for the client.  Various initialisation
+are performed and a connection is established with PostScript.  If the
+connection cannot be established 0 is returned, otherwise 1.
+
+
+
+{\sc errors}\newline
+Returns 0 if the connection cannot be established
+
+
+
+
+
+\index{C Functions!hn\_stop}
+\label{hn_stop}
+\proc{hn\_stop}{int}{()}
+
+Disconnect the client from HyperNeWS.  The value 1 is always returned.
+
+
+
+\index{C Functions!hn\_listen}
+\label{hn_listen}
+\proc{hn\_listen}{int}{(int delay)}
+
+Listen for input from HyperNeWS.  When input is received a list of
+registered handlers is checked, and the appropriate handler(s) called. 
+Handlers have 3 arguments: the name of the calling object, the number of
+arguments, and a vector of arguments.  When there is no calling object
+the first argument is the value returned from HyperNeWS.  The normal
+return is 1.
+
+
+
+{\sc errors}\newline
+If there is no message queue on startup, 0 is returned.  If there is
+an I/O
+error, {\tt EOF} is returned.
+
+
+
+
+
+\index{C Functions!hn\_register}
+\label{hn_register}
+\proc{hn\_register}{void}{(int (*)() handler, hn\_any *match)}
+
+Register a procedure.  The procedure will be called by {\sf hn\_listen \index{hn\_listen}} when the input from HyperNeWS matches the {\tt match}
+argument.   Any part of the {\tt match} data structure can be set to {\tt ANY} which
+will match with anything.  If the handler returns 0 other handlers will be
+considered.  If it returns 1 no other handlers will be considered.
+
+
+
+\index{C Functions!hn\_error}
+\label{hn_error}
+\proc{hn\_error}{void}{(char *str)}
+
+Print the string {\tt str} on the standard error channel.
+
+
+
+\filbreak
+\end{codeitem}
+
+
+
+And here are the interface routines to clients, which actually communicate
+with stacks and objects on the stacks.
+\begin{codeitem}
+\index{C Functions!hn\_get}
+\label{hn_get}
+\proc{hn\_get}{hn\_any *}{(hn\_any *object, char *param)}
+
+Get a parameter of an object.  This procedure uses the synchronisation
+mechanism described in Section~\ref{sec:c-intf-sync}.  If a slider
+called {\tt slide} object has been created within the C interface then the
+following call could be used to get the (integer) value of the object.
+\begin{verbatim}
+hn_get(slide, "Value")
+\end{verbatim}
+The return value ({\tt value}) could be stored in an integer variable ({\tt i}) as
+follows:
+\begin{verbatim}
+i = value.u.number
+\end{verbatim}
+
+
+
+{\sc errors}\newline
+{\tt NULL} is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.
+
+
+
+
+
+\index{C Functions!hn\_put}
+\label{hn_put}
+\proc{hn\_put}{int}{(hn\_any *object, char *param, hn\_any *value)}
+
+Set the parameter of an object.  If a slider called {\tt slide}
+has been created
+within the C interface then its value could be set to {\tt 10} by the following
+calls.
+\begin{verbatim}
+ivalue = hn_new_number((double)10);
+hn_set(slide, "Value", ivalue);
+\end{verbatim}
+
+
+
+{\sc errors}\newline
+{\tt NULL} is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given s string value.
+
+
+
+
+
+\index{C Functions!hn\_exists}
+\label{hn_exists}
+\proc{hn\_exists}{int}{(hn\_any *object)}
+
+Returns 1 if the object exists, 0 otherwise.
+
+
+
+\index{C Functions!hn\_send}
+\label{hn_send}
+\proc{hn\_send}{int}{(hn\_any *target, char *message, hn\_any *args)}
+
+Sends the message, with the given arguments to the object.  Returns
+1 if
+succesful, 0 otherwise.
+
+
+
+\index{C Functions!hn\_show}
+\label{hn_show}
+\proc{hn\_show}{int}{(hn\_any *object)}
+
+Show the object in HyperNeWS.  Returns 1 if successful, 0 otherwise.
+
+
+
+\index{C Functions!hn\_hide}
+\label{hn_hide}
+\proc{hn\_hide}{int}{(hn\_any *object)}
+
+Hide the object in HyperNeWS.  Returns 1 if successful, 0 otherwise.
+
+
+
+\index{C Functions!hn\_connect}
+\label{hn_connect}
+\proc{hn\_connect}{int}{(hn\_any *stack)}
+
+Connect to stack {\tt stack}.  All the unhandled events from
+this stack will
+subsequently be sent to this client, as well as those originating from
+{\tt ClientSend}  commands from HyperNeWS.  Returns 1 if successful, 0
+otherwise.
+
+
+
+\index{C Functions!hn\_set\_drawing}
+\label{hn_set_drawing}
+\proc{hn\_set\_drawing}{int}{(hn\_any *object, char *file)}
+
+Set the drawing of  button {\tt object} to be the drawing contained
+in file
+{\tt file}.    Returns 1 if successful, 0 otherwise.
+
+
+
+{\sc errors}\newline
+No checking is done to determine whether the file exists or has a drawing
+in it.
+
+
+
+
+
+\index{C Functions!hn\_rename}
+\label{hn_rename}
+\proc{hn\_rename}{hn\_any *}{(hn\_any *object, char *name)}
+
+Rename the object.  Stacks cannot be renamed.  The object is returned.
+This is necessary, because previous references to this object will now be
+invalid.  This procedure uses the synchronisation mechanism of
+Section~\ref{sec:c-intf-sync}.
+
+
+
+\index{C Functions!hn\_stack\_copy}
+\label{hn_stack_copy}
+\proc{hn\_stack\_copy}{hn\_any *}{(hn\_any *stack)}
+
+Make a copy of stack {\tt stack}.  The new stack objct is returned.
+
+
+
+\index{C Functions!hn\_show\_error}
+\label{hn_show_error}
+\proc{hn\_show\_error}{int}{(hn\_any *text)}
+
+Show an error message in the HyperNeWS ErrorMessage stack.  The
+{\tt text} argument should be an array of HyperNeWS strings.
+
+
+
+\filbreak
+\end{codeitem}
+
+
+
+Finally, there are some utility routines provided which allow HyperNeWS
+objects to be created within the C client.
+\begin{codeitem}
+\index{C Functions!hn\_new\_number}
+\label{hn_new_number}
+\proc{hn\_new\_number}{hn\_any *}{(double n)}
+
+
+\index{C Functions!hn\_new\_string}
+\label{hn_new_string}
+\proc{hn\_new\_string}{hn\_any *}{(char *string)}
+
+
+\index{C Functions!hn\_new\_name}
+\label{hn_new_name}
+\proc{hn\_new\_name}{hn\_any *}{(char *string)}
+
+
+\index{C Functions!hn\_new\_object}
+\label{hn_new_object}
+\proc{hn\_new\_object}{hn\_any *}{(char *stack, hn\_type type, char *name)}
+
+Create a new object on stack with the given type and name.  This object
+is
+is created only on the C side of the interface.
+
+
+
+\index{C Functions!hn\_new\_array\_body}
+\label{hn_new_array_body}
+\proc{hn\_new\_array\_body}{hn\_any *}{(int length)}
+
+Create a new array body with the specified number of arguments.  The
+elements of the array are initialised to {\tt NULL}.
+
+
+
+\index{C Functions!hn\_new\_array}
+\label{hn_new_array}
+\proc{hn\_new\_array}{hn\_any *}{(hn\_any *obj1,  ...,*objn, NULL))}
+
+Create an array with instantiated arguments.  The list of arguments
+is
+terminated with the null object.
+
+
+
+\index{C Functions!hn\_new\_message}
+\label{hn_new_message}
+\proc{hn\_new\_message}{hn\_any *}{(hn\_any *target, char *name. hn\_any *args)}
+
+
+\filbreak
+\end{codeitem}
+
+
+\subsection{An simple example}
+\label{sec:hn-c-intf-ex}
+
+We show a simple example of how to establish communication with a
+HyperNeWS stack.  The stack is shown in Fig.~\ref{fig:c-intf-ex}
+\begin{figure}[htb]
+\caption{The stack containing  two cards and 2 buttons communicating to C. \label{fig:c-intf-ex} }
+
+\end{figure}
+The two buttons named {\tt next} and {\tt previous}, have no scripts associated
+with them.  Any mouse click on them will send an Action message to the
+client.  The client sends messages to the stack to move back and forth
+between the two cards.
+
+\cleardoublepage
+\section{The Prolog Interface}
+\label{sec:prolog}
+\subsection{Introduction}
+\label{subsec:prologintro}
+
+This section describes the interface between Quintus Prolog  and HyperNeWS.
+Predicates exist to send PostScript code to HyperNeWS and interpret messages received.  An event loop and
+message handler are provided to allow the programmer a template for interpreting messages.  A simple
+example program is given in
+Section~\ref{subsec:exprog}.  This interface is based on the C-interface described in
+Section~\ref{sec:hn-c-intf}.
+
+\subsection{Getting Prolog started}
+\label{subsec:startprolog}
+
+The necessary interface routines are loaded into Prolog as follows:
+\begin{verbatim}
+:- ensure_loaded('<$HNHOME>/intf/prolog/interface.pl').
+\end{verbatim}
+where
+{\it \$HNHOME}
+is the  environment variable for the HyperNeWS home directory on your system. It should
+be expanded to an absolute path name for use with the
+{\bf ensure\_loaded}
+predicate.
+These routines already exist in a compiled form as a saved Prolog state, 
+which can be started with the command:
+\begin{verbatim}
+hnprolog
+\end{verbatim}
+The following routines are used to start, stop and run the HyperNeWS interface:
+\begin{preditem}
+\index{Prolog Predicates!hn\_start/0}
+\label{hn_start/0}
+\pred{hn\_start}{}
+
+This command starts the HyperNeWS interface.  If HyperNeWS is already
+running,
+Prolog connects to it.  Otherwise it will start HyperNeWS.  Do not attempt to make a saved
+state of your Prolog program after having called this routine.  This routine gives the client
+program the default name
+{\bf prolog.}
+
+
+
+{\sc errors}\newline
+Fails if the communication cannot be made successfully with HyperNeWS.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_start/1 }
+
+
+
+\index{Prolog Predicates!hn\_start/1}
+\label{hn_start/1}
+\pred{hn\_start}{(+Name)}
+
+Performs the same function as
+{\sf hn\_start/0 }
+except that the name of the client program is supplied as the atom
+{\it Name.}
+
+
+
+{\sc errors}\newline
+Fails if the communication cannot be made successfully with HyperNeWS.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_start/0 }
+
+
+
+\index{Prolog Predicates!hn\_stop/0}
+\label{hn_stop/0}
+\pred{hn\_stop}{}
+
+This routine disconnects Prolog from HyperNeWS.  However, it does not
+kill HyperNeWS.  It is safe to make a saved state of your Prolog program after calling
+this routine.
+
+
+
+\index{Prolog Predicates!hn\_run/0}
+\label{hn_run/0}
+\pred{hn\_run}{}
+
+This routine receives messages from HyperNeWS within an event loop.
+It calls the routine
+{\sf hn\_read/1 }
+to wait for user input then 
+{\sf hn\_message/3 }
+to process the message received.
+
+
+
+{\sc see also}\newline{\sf hn\_run/1 }
+
+
+
+\index{Prolog Predicates!hn\_run/1}
+\label{hn_run/1}
+\pred{hn\_run}{(+TimeOut)}
+
+This routine receives messages from HyperNeWS within an event loop.
+It
+calls the routine
+{\sf hn\_read/2 }
+supplying an integer timeout value (in micro seconds).  If no user input has occured within the specified period, 
+the atom
+{\bf timeout}
+is returned.  Otherwise a message from a HyperNeWS object will be present.  It then calls
+{\sf hn\_message/3 }
+to process the message received.
+
+
+
+{\sc see also}\newline{\sf hn\_run/0 }
+
+
+
+\index{Prolog Predicates!hn\_message/3}
+\label{hn_message/3}
+\pred{hn\_message}{(+Object, +Message, +Args)}
+
+You should supply clauses for this routine if you use the standard control
+loop
+{\sf hn\_run/0 }. It is called by the control
+loop after data has been read from HyperNeWS.
+The arguments (see
+Section~\ref{subsec:responding}) are returned from HyperNeWS through
+{\sf hn\_read/1 }.  Your clauses should allow messages to be handled by matching on object, message name or argument values.
+
+
+
+{\sc see also}\newline{\sf hn\_run/0 }{\sf hn\_run/1 }
+
+
+
+\filbreak
+\end{preditem}
+
+
+
+After establishing low-level communication using
+{\sf hn\_start/0 }
+or
+{\sf hn\_start/1 }
+the program must be connected to a HyperNeWS stack before any
+communication
+can occur.  This can be performed explicitly through the
+{\sf hn\_connect/1 }
+predicate, or implicitly when a stack is opened using the
+{\sf hn\_show/1 }
+predicate.  This allows communication to occur regardless of whether a stack is
+visible or not.
+
+\subsection{Data type conversion}
+\label{subsec:typeconversion}
+
+To allow effective communication between a Prolog client and the PostScript
+HyperNeWS program,
+data must be converted into a suitable representation on each side.
+Table~\ref{table:typeconversion}
+shows how data types are equated between the two processes.
+
+\begin{table}
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+HyperNeWS type & \multicolumn{2}{|c|}{Prolog equivalent} \\ \hline 
+booleantype & atom & true/false \\ 
+nulltype & atom & null \\ 
+integertype & integer & value \\ 
+floattype & float & value \\ 
+nametype & atom & name \\ 
+stringtype & term & string('Text') \\ 
+arraytype & list & [...] \\ 
+\hline
+message & term & message(Object,Message,Args) \\ 
+Object (dicttype) & term & stack('StackName') \\ 
+Object (dicttype) & term & 'StackName':$<$objtype$>$('ObjName') \\ 
+Message (nametype) & atom & messagename \\ 
+Args (arraytype) & list & [ args ] \\ 
+\hline
+\end{tabular}
+\end{center}
+
+\caption{Prolog data type conversion \label{table:typeconversion}}
+\end{table}
+
+Note that the functor name $<$objtype$>$ can take one of the following atomic forms:
+background, card, button, edittext, slider, pulldown, colorselect or canvas.
+
+\subsection{Responding to messages}
+\label{subsec:responding}
+\subsubsection{HyperNeWS data format}
+\label{ssubsec:message3}
+
+The predicates
+{\sf hn\_run/0 }
+and
+{\sf hn\_run/1 }
+are two examples of control loops both of which call
+{\sf hn\_read/1 }
+to wait indefinitely for an event, before returning the data from HyperNeWS.   Data is returned in the form of
+a prolog term (message/3) with three arguments as shown:
+\begin{verbatim}
+message(Object,Message,Args)
+\end{verbatim}
+The user defined predicate
+{\sf hn\_message/3 }
+is then called (if it exists)
+to process the arguments of the term.  If you use one of these control loops, you must supply clauses for
+{\sf hn\_message/3 }
+that allow matching of the HyperNeWS messages with appropriate actions.  The format of the three arguments
+is given below:
+
+\begin{description}
+
+\item[{\sf Object }]\ 
+
+Can take two different forms; if the message has come directly from a
+stack, then the object will be
+{\tt stack(StackName)}
+where
+{\it StackName}
+is the name of the HyperNeWS stack.  Otherwise the object has a two part name:
+{\tt StackName:hntype(Object)}
+where
+{\it Object}
+is the name of a HyperNeWS object, and
+{\it hntype}
+may be one of the following atoms:
+{\bf background, card, edittext, button, slider, pulldown, colorselect}
+or
+{\bf canvas.}
+\item[{\sf Message }]\ 
+
+The name of the message, which must be an atom.
+\item[{\sf Args }]\ 
+
+Message arguments are returned as elements in a Prolog list.  See
+Section~\ref{subsec:typeconversion}
+for details of how HyperNeWS data objects are represented in Prolog.
+\end{description}
+
+
+\subsubsection{Examples}
+\label{ssubsec:dataexamples}
+
+This section illustrates some examples of HyperNeWS messages, and what
+the corresponding 
+Prolog format of the message would look like:
+
+\begin{enumerate}
+\item
+The stack
+{\tt Ex}
+issues the following message directly to the client:
+\begin{verbatim}
+[(hi there client) 2 3] /Foo ClientSend
+\end{verbatim}
+The resulting Prolog data would take the form:
+\begin{verbatim}
+message(stack('Ex'),'Foo',[string('hi there client'),2,3])
+\end{verbatim}
+\item
+The push button
+{\tt push1}
+within the stack
+{\tt New}
+is clicked, causing an 
+{\bf Action}
+message to be routed through the HyperNeWS hierarchy and on to the client.
+Prolog would see this data in the form:
+\begin{verbatim}
+message('New':button(push1),'Action',[0])
+\end{verbatim}
+\item
+From the same stack, double clicking on the word ``Danny'' in the EditText
+object
+{\tt p25}
+sends a /WordAction message.  This would be seen from Prolog as:
+\begin{verbatim}
+message('New':edittext(p25),'WordAction',[string('Danny')])
+\end{verbatim}
+\end{enumerate}
+
+
+\subsection{Control Routines}
+\label{subsec:control}
+
+The following routines are used for general control:
+\begin{preditem}
+\index{Prolog Predicates!hn\_flush\_input/0}
+\label{hn_flush_input/0}
+\pred{hn\_flush\_input}{}
+
+Flush pending input from HyperNeWS.
+
+
+
+{\sc errors}\newline
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_flush/0 }
+
+
+
+\index{Prolog Predicates!hn\_flush/0}
+\label{hn_flush/0}
+\pred{hn\_flush}{}
+
+Flush pending output to HyperNeWS.
+
+
+
+{\sc errors}\newline
+Fails if the connection between Prolog and HyperNeWS is broken.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_flush\_input/0 }
+
+
+
+\index{Prolog Predicates!hn\_ok/0}
+\label{hn_ok/0}
+\pred{hn\_ok}{}
+
+Checks the status of the connection between Prolog and HyperNeWS.  It
+returns
+{\bf true}
+if HyperNeWS is still running and the connection is good.
+
+
+
+\index{Prolog Predicates!hn\_verbose/1}
+\label{hn_verbose/1}
+\pred{hn\_verbose}{(+Flag)}
+
+Turns on or off verbose message information. Call with the argument
+{\bf on}
+to turn on, or
+{\bf off}
+to turn off.  Verbose is initially turned off.
+
+
+
+\index{Prolog Predicates!hn\_clear/0}
+\label{hn_clear/0}
+\pred{hn\_clear}{}
+
+The prolog routines use a stack structure to communicate their arguments
+and results from and to
+HyperNeWS. This predicate clears the communication stack. 
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{High level I/O}
+\label{subsec:highlevelIO}
+
+The following routines define the high-level I/O facilities available from
+Prolog.
+\begin{preditem}
+\index{Prolog Predicates!hn\_read/1}
+\label{hn_read/1}
+\pred{hn\_read}{(-Data)}
+
+Reads data from HyperNeWS.  If no data is present, the routine waits
+until input is
+available. Data is returned as the Prolog term
+{\tt message(Object,Message,Args).}{\it Object, Message}
+and
+{\it Args}
+are defined in
+Section~\ref{subsec:responding}
+
+
+
+{\sc see also}\newline{\sf hn\_read/2 }
+
+
+
+\index{Prolog Predicates!hn\_read/2}
+\label{hn_read/2}
+\pred{hn\_read}{(-Data,+Delay)}
+
+Reads data from HyperNeWS.  If no data is present, the routine waits
+for
+{\it Delay}
+micro seconds.  If no input is received within this time period, the atom
+{\bf timeout}
+is returned.
+Otherwise data is returned  as the Prolog term
+{\tt message(Object,Message,Args).}{\it Object, Message}
+and
+{\it Args}
+are defined in
+Section~\ref{subsec:responding}.
+
+
+
+{\sc errors}\newline
+Fails if  the argument
+{\it Delay}
+is not an integer.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_read/1 }
+
+
+
+\index{Prolog Predicates!hn\_send/3}
+\label{hn_send/3}
+\pred{hn\_send}{(+Object,+Message,+Args)}
+
+Sends the message
+{\it Message}
+to the HyperNeWS object
+{\it Object}
+with the list of arguments given in
+{\it Args.}
+Details of the format of the arguments are given in
+Section~\ref{subsec:responding}.
+
+
+
+{\sc errors}\newline
+Arguments must be correctly typed otherwise the predicate fails.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_read/1 }{\sf hn\_read/2 }
+
+
+
+\index{Prolog Predicates!hn\_ps/1}
+\label{hn_ps/1}
+\pred{hn\_ps}{(+PostScript)}
+
+Sends the given PostScript code to the NeWS server.
+
+
+
+\index{Prolog Predicates!hn\_write/1}
+\label{hn_write/1}
+\pred{hn\_write}{(+Data)}
+
+Determines the type of the data, before writing it to HyperNeWS
+in a suitable format. See
+Section~\ref{subsec:typeconversion}
+for details of data type conversion between Prolog and HyperNeWS.
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{Editing objects}
+\label{subsec:prologedit}
+
+The routines
+{\sf hn\_get/3 }
+and
+{\sf hn\_put/3 }
+allow object instance variables to be set and retrieved from HyperNeWS.  See
+Section~\ref{subsec:sysobjinstances}
+for a complete list of available object variables organised by object class.  The list details for each variable
+its name, type and default value.
+Note that using the class hierarchy (shown in
+Fig.~\ref{fig:classes}), an object inherits the instance variables from its parent
+classes.
+\begin{preditem}
+\index{Prolog Predicates!hn\_get/3}
+\label{hn_get/3}
+\pred{hn\_get}{(+Object,+Var,-Value)}
+
+Returns in
+{\tt Value,}
+the current value of the instance variable
+{\tt Var}
+from the HyperNeWS object
+{\tt Object}.  See
+Section~\ref{subsec:sysobjinstances}
+for details of which variables are appropriate for each object class.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist, or the variable is not an instance
+variable within the object's class.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_put/3 }
+
+
+
+\index{Prolog Predicates!hn\_put/3}
+\label{hn_put/3}
+\pred{hn\_put}{(+Object,+Var,+Value)}
+
+Sets the instance variable
+{\tt Var}
+within the HyperNeWS object
+{\tt Object}
+to
+{\tt Value.}
+ The instance variable must be capable of being set. See
+Section~\ref{subsec:sysobjinstances}
+for details of which variables are appropriate for each object class.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist, if the variable is not an instance
+variable within the object's class or
+if the value given is not of the correct type.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_get/3 }
+
+
+
+\index{Prolog Predicates!hn\_set\_text/2}
+\label{hn_set_text/2}
+\pred{hn\_set\_text}{(+Stack:edittext(Object),+Text)}
+
+Sets the edittext object on the given stack to the value of the text
+by sending a
+{\bf Setvalue}
+message. The
+{\tt Text}
+argument should take one of the following forms:
+
+\begin{enumerate}
+\item
+An
+{\tt atom.}
+Useful for setting the object to a single line of text.
+\item
+A list of
+{\tt string(TextLine)}
+terms.  Each
+{\tt TextLine}
+argument holds a single line of  text as an atom.
+\item
+The term
+{\tt text(TextList).}
+where
+{\tt TextList}
+is a list of atoms, one per line of text.
+\end{enumerate}
+
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist, or
+if the text is not in the format described above.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_get\_text/2 }
+
+
+
+\index{Prolog Predicates!hn\_get\_text/2}
+\label{hn_get_text/2}
+\pred{hn\_get\_text}{(+Stack:edittext(Object),-Text)}
+
+Returns the current value of the edittext object on the given stack.
+{\tt Text}
+is returned as a list of
+{\tt string(TextLine)}
+terms.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_set\_text/2 }
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{General operations on objects}
+\label{subsec:genprolog}
+
+\begin{preditem}
+\index{Prolog Predicates!hn\_show/1}
+\label{hn_show/1}
+\pred{hn\_show}{(+Object)}
+
+Show the given object.  If the object is a stack, the client is first
+connected.  No action
+is taken if the object is already visible.
+
+
+
+{\sc errors}\newline
+Fails if the given object does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_hide/1 }{\sf hn\_connect/1 }
+
+
+
+\index{Prolog Predicates!hn\_hide/1}
+\label{hn_hide/1}
+\pred{hn\_hide}{(+Object)}
+
+Hide the given object.  Connection is not broken if the object is a
+stack.  No action
+is taken if the object is already hidden.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_show/1 }
+
+
+
+\index{Prolog Predicates!hn\_connect/1}
+\label{hn_connect/1}
+\pred{hn\_connect}{(+stack(Stack))}
+
+Connect the client program to the given stack.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_show/1 }
+
+
+
+\index{Prolog Predicates!hn\_exists/1}
+\label{hn_exists/1}
+\pred{hn\_exists}{(+Object)}
+
+Returns true if the given object exists.
+
+
+
+\index{Prolog Predicates!hn\_update/1}
+\label{hn_update/1}
+\pred{hn\_update}{(+Object)}
+
+Updates the object (the object will be redrawn).
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist.
+
+
+
+
+
+\index{Prolog Predicates!hn\_lock\_update/1}
+\label{hn_lock_update/1}
+\pred{hn\_lock\_update}{(+stack(Stack))}
+
+Lock all updates for the given stack.  Updates will be performed when
+the stack is unlocked.  No action is taken if the stack is already locked.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_unlock\_update/1 }
+
+
+
+\index{Prolog Predicates!hn\_unlock\_update/1}
+\label{hn_unlock_update/1}
+\pred{hn\_unlock\_update}{(+stack(Stack))}
+
+Unlock all updates for the given stack.  Any changes to the stack since
+it was locked
+will be performed.  No action is taken if the stack is already unlocked.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_lock\_update/1 }
+
+
+
+\index{Prolog Predicates!hn\_stack\_copy/2}
+\label{hn_stack_copy/2}
+\pred{hn\_stack\_copy}{(+stack(Stack),-stack(NewStack)}
+
+Create a new copy of the given stack, returning its (unique) name as
+the
+{\tt NewStack}
+argument.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+\index{Prolog Predicates!hn\_save/1}
+\label{hn_save/1}
+\pred{hn\_save}{(+stack(Stack))}
+
+Save the stack using its current name.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+\index{Prolog Predicates!hn\_save\_as/2}
+\label{hn_save_as/2}
+\pred{hn\_save\_as}{(+stack(Stack),Name)}
+
+Give the stack a new name and save it.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist, or if the name is not atomic.
+
+
+
+
+
+\index{Prolog Predicates!hn\_rename/3}
+\label{hn_rename/3}
+\pred{hn\_rename}{(+Stack:Object,+Name,-Stack:NewObject)}
+
+Rename the object to the atom
+{\tt NewStack.}
+Stacks cannot be renamed using this predicate.  To rename a stack use the
+{\sf hn\_save/1 }
+or
+{\sf hn\_save\_as/2 }
+routine.
+
+
+
+{\sc errors}\newline
+Fails if the stack or object does not exist, or if the name is not
+atomic.
+
+
+
+
+
+\index{Prolog Predicates!hn\_new\_object/2}
+\label{hn_new_object/2}
+\pred{hn\_new\_object}{(+stack(Stack),+Name)}
+
+Add a new object to the stack taken from the template
+{\it NewObjects}
+stack.  The supplied name must be the name of an existing object on that stack.  This routine calls
+{\sf hn\_menu/3 }
+to select the object from the
+{\bf New}
+menu (see
+Fig.~\ref{fig:newmenu}).
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist, or if the name is not atomic.
+
+
+
+
+
+\index{Prolog Predicates!hn\_start\_edit/1}
+\label{hn_start_edit/1}
+\pred{hn\_start\_edit}{(+stack(Stack))}
+
+Puts the stack into edit mode.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_stop\_edit/1 }
+
+
+
+\index{Prolog Predicates!hn\_stop\_edit/1}
+\label{hn_stop_edit/1}
+\pred{hn\_stop\_edit}{(+stack(Stack))}
+
+Puts the stack into browse mode.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_start\_edit/1 }
+
+
+
+\index{Prolog Predicates!hn\_select/1}
+\label{hn_select/1}
+\pred{hn\_select}{(+Stack:CardObject)}
+
+Selects the given card object.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist, or if the object is not a card
+object.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_start\_edit/1 }
+
+
+
+\index{Prolog Predicates!hn\_show\_error/1}
+\label{hn_show_error/1}
+\pred{hn\_show\_error}{(+Text)}
+
+Shows the error stack with text taken from the argument.
+
+
+
+\index{Prolog Predicates!hn\_confirm/2}
+\label{hn_confirm/2}
+\pred{hn\_confirm}{(+Text,-Answer)}
+
+Opens the
+{\it Confirm}
+stack, displaying the text message.  It waits for user input before returning the answer
+{\tt yes}
+or
+{\tt no.}
+
+
+
+\index{Prolog Predicates!hn\_set\_drawing/2}
+\label{hn_set_drawing/2}
+\pred{hn\_set\_drawing}{(+Stack:button(Name),+File)}
+
+Copies a drawing from the file into the button.
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{Card routines}
+\label{subsec:cardroutines}
+
+\begin{preditem}
+\index{Prolog Predicates!hn\_home\_card/1}
+\label{hn_home_card/1}
+\pred{hn\_home\_card}{(+stack(Stack))}
+
+Goto the home card of the given stack
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_next\_card/1 }{\sf hn\_previous\_card/1 }{\sf hn\_last\_card/1 }
+
+
+
+\index{Prolog Predicates!hn\_next\_card/1}
+\label{hn_next_card/1}
+\pred{hn\_next\_card}{(+stack(Stack))}
+
+Goto the next card of the given stack
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_home\_card/1 }{\sf hn\_previous\_card/1 }{\sf hn\_last\_card/1 }
+
+
+
+\index{Prolog Predicates!hn\_previous\_card/1}
+\label{hn_previous_card/1}
+\pred{hn\_previous\_card}{(+stack(Stack))}
+
+Goto the previous card of the given stack
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_home\_card/1 }{\sf hn\_next\_card/1 }{\sf hn\_last\_card/1 }
+
+
+
+\index{Prolog Predicates!hn\_last\_card/1}
+\label{hn_last_card/1}
+\pred{hn\_last\_card}{(+stack(Stack))}
+
+Goto the last card of the given stack
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_home\_card/1 }{\sf hn\_next\_card/1 }{\sf hn\_previous\_card/1 }
+
+
+
+\index{Prolog Predicates!hn\_goto\_card/1}
+\label{hn_goto_card/1}
+\pred{hn\_goto\_card}{(+Stack:card(CardName))}
+
+Goto the named card on the given stack
+
+
+
+{\sc errors}\newline
+Fails if the stack or card does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_goto\_card/2 }
+
+
+
+\index{Prolog Predicates!hn\_goto\_card/2}
+\label{hn_goto_card/2}
+\pred{hn\_goto\_card}{(+Stack,+Card)}
+
+Goto the named card on the given stack.  The argument
+{\tt Card}
+may either be an integer card number, or atomic card name.
+
+
+
+{\sc errors}\newline
+Fails if the stack or card does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_goto\_card/1 }
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{Resize and move operations}
+\label{subsec:prologmove}
+
+\begin{preditem}
+\index{Prolog Predicates!hn\_move/2}
+\label{hn_move/2}
+\pred{hn\_move}{(+Object,+[X,Y])}
+
+Move the object to coordinate location
+{\tt [X,Y]}.  Coordinates are given in screen pixels. 
+If the object is a stack, the coordinates are screen based.
+Card object coordinates are relative to their stack position.  
+Card and background objects cannot be moved.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_size/2 }{\sf hn\_reshape/2 }
+
+
+
+\index{Prolog Predicates!hn\_size/2}
+\label{hn_size/2}
+\pred{hn\_size}{(+Object,+[W,H])}
+
+Resize the object to new width
+{\tt W}
+and height
+{\tt H}.  Sizes are given in screen pixels.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_move/2 }{\sf hn\_reshape/2 }
+
+
+
+\index{Prolog Predicates!hn\_reshape/2}
+\label{hn_reshape/2}
+\pred{hn\_reshape}{(+Object,+[X,Y,W,H])}
+
+Resize the object to new width
+{\tt W}
+and height
+{\tt H}
+and also move the object to position
+{\tt [X,Y]}.  Sizes are given in screen pixels.
+
+
+
+{\sc errors}\newline
+Fails if the object does not exist.
+
+
+
+
+
+{\sc see also}\newline{\sf hn\_move/2 }{\sf hn\_size/2 }
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{Menu-based operations}
+\label{subsec:prologmenu}
+
+These routines send messages to objects as if they had come from a HyperNeWS
+menu selection.  They are useful
+as you do not need to explicitely know the name of an object before sending a message.
+\begin{preditem}
+\index{Prolog Predicates!hn\_menu/3}
+\label{hn_menu/3}
+\pred{hn\_menu}{(+stack(Stack),+Message,+Args)}
+
+Sends the message to the selected object or to the current card.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+\index{Prolog Predicates!hn\_focus\_menu/3}
+\label{hn_focus_menu/3}
+\pred{hn\_focus\_menu}{(+stack(Stack),+Message,+Args)}
+
+Sends the message to the current focus.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+\index{Prolog Predicates!hn\_stack\_menu/3}
+\label{hn_stack_menu/3}
+\pred{hn\_stack\_menu}{(+stack(Stack),+Message,+Args)}
+
+Sends the message to the stack.
+
+
+
+{\sc errors}\newline
+Fails if the stack does not exist.
+
+
+
+
+
+\filbreak
+\end{preditem}
+
+
+\subsection{An example program}
+\label{subsec:exprog}
+
+This program starts communication with HyperNeWS, opens the ExampleObjects
+stack, then
+waits for a message, and displays
+the name of the object, message and arguments.  Although simple, it follows a basic structure that is a useful
+template for most applications; that of recognising messages from HyperNeWS and taking some action.
+\begin{verbatim}
+go :-
+      hn_start,
+      hn_show(stack('ExampleObjects')),
+      hn_run.
+
+hn_message(stack(Stack),Message,Args) :-
+      write('Stack: '),
+      write(Stack),nl,
+      write('Message: '),
+      write(Message),nl,
+      write('Args: '),
+      write(Args),nl,nl.
+
+hn_message(Stack:Object,Message,Args) :-
+      write('Stack: '),
+      write(Stack),
+      write(' Object: '),
+      write(Object),nl,
+      write('Message: '),
+      write(Message),nl,
+      write('Args: '),
+      write(Args),nl,nl.
+
+% catch anything else
+hn_message(_,_,_).
+\end{verbatim}
+
+
+Example output from running the program, clicking on various HyperNeWS objects,
+looks like this:
+\begin{verbatim}
+yes
+| ?- go.
+Stack: ExampleObjects
+Message: Connected
+Args: []
+
+Stack: ExampleObjects Object: button(pushbutton)
+Message: Action
+Args: [0]
+
+Stack: ExampleObjects Object: button(Checkbox)
+Message: Action
+Args: [1]
+
+Stack: ExampleObjects Object: edittext(textbox)
+Message: WordAction
+Args: [string(scrollable)]
+
+Stack: ExampleObjects Object: slider(#10)
+Message: Action
+Args: [36]
+
+Stack: ExampleObjects Object: colorselect(#9)
+Message: Action
+Args: [[0.54,0.54,0.54,0.54]]
+
+Stack: ExampleObjects Object: canvas(#11)
+Message: OnEnter
+Args: []
+
+
+\end{verbatim}
+
+
+\printindex
+\cleardoublepage
+\section{Glossary}
+\begin{description}
+\item[{\sf Turing Institute}] 
+A not-for profit company, whose goals include research and training in Artificial Intelligence and
+related subjects.  The Institute is entirely self-funded. 
+
+\item[{\sf X/News}] 
+NeWS is SUN's Network Extensible Windowing System.  It is a Postscript-based windowing system
+that has been merged with the industry standard X-windows system developed at MIT.
+
+\item[{\sf Postscript}] 
+Adobe's page description language.  Used as the basis of the NeWS system.  It is somewhat like
+a combination of Lisp and Forth, with a host of built in graphics routines.
+
+\item[{\sf EPS}] 
+Encapsulated PostScript is a format for enclosing complete PostScript images within another
+environment.  This feature enables
+Postscript images created elsewhere to be imported and used within HyperNeWS. 
+The GoodNeWS drawing tool, for efficiency, saves drawings using its own representation
+rather than in pure PostScript.  To convert a drawing file to PostScript the utility
+{\bf drawps}
+must be run. 
+
+\end{description}
+
+\bibliography{myrefs}
+\end{document}

@@ -1,0 +1,397 @@
+BeginDrawing
+MX 0 0 676 284 false BL false WH 1 DR [
+MX 0 0 676 284 false BL false WH 1 DR [
+MX 0 0 676 284 true BL true 1 0.89 0.76 1 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 200 true BL true WH 1 0 LI
+MX 60 284 616 0 true BL true WH 1 0 LI
+MX 676 284 0 -284 true BL true WH 1 0 LI
+MX 676 0 -616 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 77.53 236.6 268.8809 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left [(C o l o r S e l e c t  I n f o)] TE
+MX 79.53 237.6 268.8809 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(C o l o r S e l e c t  I n f o)] TE
+MX 145 230 500 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+MX 1 60 131 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave
+gsave
+gsave
+1 0.72 0.65 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+129 0 129 24 0 arcto
+pop
+pop
+pop
+pop
+129 24 0 24 0 arcto
+pop
+pop
+pop
+pop
+0 24 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 129 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+65 7.4998 moveto
+-23.0037 0 rmoveto
+(Script) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 1 24 131 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave
+gsave
+gsave
+1 0.72 0.65 setrgbcolor
+matrix
+currentmatrix
+0 1 translate
+0 0 moveto
+129 0 129 24 0 arcto
+pop
+pop
+pop
+pop
+129 24 0 24 0 arcto
+pop
+pop
+pop
+pop
+0 24 0 0 0 arcto
+pop
+pop
+pop
+pop
+0 0 129 0 0 arcto
+pop
+pop
+pop
+pop
+closepath
+setmatrix
+gsave
+fill
+grestore
+0 0 0 setrgbcolor
+gsave
+stroke
+grestore
+clip
+newpath
+(Helvetica) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+65 7.4998 moveto
+-21.5099 0 rmoveto
+(Done) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 75 174 71 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 71 31][0 0 71 31]{gsave
+gsave
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 6 moveto
+0 20 rlineto
+66 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 9.9998 moveto
+14.0128 0 rmoveto
+gsave
+(Name:) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 155 174 491 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 491 31][0 0 491 31]{gsave
+gsave
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0.896 0.896 0.896 setrgbcolor
+0 0 moveto
+0 30 rlineto
+490 0 rlineto
+0 -30 rlineto
+closepath
+fill
+0 0 0 setrgbcolor
+0 1 moveto
+0 29 rlineto
+489 0 rlineto
+0 -29 rlineto
+closepath
+stroke
+4 6 moveto
+0 20 rlineto
+486 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+gsave
+newpath
+0.896 0.896 0.896 setrgbcolor
+1 6 moveto
+0 20 rlineto
+487 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0 0 0 setrgbcolor
+4 9.9998 moveto
+0 0 rmoveto
+(#9) show
+grestore
+grestore
+}
+ EPS
+MX 85 99 61 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 61 26][0 0 61 26]{gsave
+gsave
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 1 moveto
+0 20 rlineto
+56 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 4.9998 moveto
+13.984 0 rmoveto
+gsave
+(Font:) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 155 99 281 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 281 26][0 0 281 26]{gsave
+gsave
+0 0 moveto
+0 25 rlineto
+280 0 rlineto
+0 -25 rlineto
+closepath
+stroke
+gsave
+1 0 moveto
+0 24 rlineto
+279 0 rlineto
+0 -24 rlineto
+closepath
+gsave
+0.89 0.89 0.89 setrgbcolor
+fill
+grestore
+clip
+newpath
+0 0 0 setrgbcolor
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+140 5.4999 moveto
+-54.9892 0 rmoveto
+(Helvetica-Bold) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 450 99 196 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 196 26][0 0 196 26]{gsave
+gsave
+0 0 moveto
+0 25 rlineto
+195 0 rlineto
+0 -25 rlineto
+closepath
+stroke
+gsave
+1 0 moveto
+0 24 rlineto
+194 0 rlineto
+0 -24 rlineto
+closepath
+gsave
+0.89 0.89 0.89 setrgbcolor
+fill
+grestore
+clip
+newpath
+0 0 0 setrgbcolor
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+97.5 5.4999 moveto
+-29.754 0 rmoveto
+(14 point) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 80 139 66 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 66 26][0 0 66 26]{gsave
+gsave
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 0 0 setrgbcolor
+4 1 moveto
+0 20 rlineto
+61 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+0 0 0 setrgbcolor
+4 4.9998 moveto
+11.0107 0 rmoveto
+gsave
+(Label:) show
+grestore
+grestore
+grestore
+}
+ EPS
+MX 155 134 491 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 491 31][0 0 491 31]{gsave
+gsave
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0.896 0.896 0.896 setrgbcolor
+0 0 moveto
+0 30 rlineto
+490 0 rlineto
+0 -30 rlineto
+closepath
+fill
+0 0 0 setrgbcolor
+0 1 moveto
+0 29 rlineto
+489 0 rlineto
+0 -29 rlineto
+closepath
+stroke
+4 6 moveto
+0 20 rlineto
+486 0 rlineto
+0 -20 rlineto
+closepath
+clip
+newpath
+gsave
+newpath
+0.896 0.896 0.896 setrgbcolor
+1 6 moveto
+0 20 rlineto
+487 0 rlineto
+0 -20 rlineto
+closepath
+fill
+grestore
+0 0 0 setrgbcolor
+4 9.9998 moveto
+0 0 rmoveto
+(Color:) show
+grestore
+grestore
+}
+ EPS
+MX 545 34 101 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 101 26][0 0 101 26]{gsave
+gsave
+0 0 0 setrgbcolor
+0 0 moveto
+0 25 rlineto
+75 0 rlineto
+0 -25 rlineto
+closepath
+clip
+newpath
+(Times-Roman) cvn
+findfont
+[18 0 0 18 0 0 ]
+makefont
+setfont
+0 7.4998 moveto
+(Stroke:) show
+grestore
+gsave
+75 0 moveto
+0 25 rlineto
+25 0 rlineto
+0 -25 rlineto
+closepath
+gsave
+0 0 0 setrgbcolor
+fill
+grestore
+0 0 0 setrgbcolor
+stroke
+grestore
+grestore
+}
+ EPS
+MX 378 242 246 26.9999 true BL false WH 1 /Times-Italic /Left [(ExampleObjects:ColorSelect\(#9\))] TE
+] ME
+EndDrawing

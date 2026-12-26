@@ -1,0 +1,33 @@
+BeginDrawing
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL false WH 1 DR [
+MX 0 0 524 340 false BL true 1 0.72 0.65 0.6 1 RE
+MX 0 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+MX 8 8 508 308 true BL true 1 0.89 0.76 1 1 RE
+MX 508 324 16 16 false BL true 0.95 0.5 0.55 0.4 1 [[16 16] [16 0] [8 0] [8 8] [0 8] [0 16]] PO
+MX 0 0 524 340 true BL false WH 1 RE
+] ME
+MX 465 318 21 21 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 21 21][0 0 21 21]{gsave gsave 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath clip newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 0 0 moveto 0 16 rlineto 16 0 rlineto 0 -16 rlineto closepath setmatrix newpath 0 2 translate gsave newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix mark 1 0 0 1 0 8 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix mark 1 0 0 1 0 4 ] concat 0 0 moveto 12 12 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix mark 1 0 0 1 4 0 ] concat 0 0 moveto 12 12 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix mark 1 0 0 1 8 0 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix newpath matrix
+currentmatrix mark 1 0 0 1 4 4 ] concat 0 0 moveto 8 8 lineto gsave 0 0 0 setrgbcolor stroke newpath grestore setmatrix setmatrix grestore grestore grestore }
+ EPS
+MX 430 14 36 41 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 36 41][0 0 36 41]{gsave gsave 0 1 moveto 0 39 rlineto 34 0 rlineto 0 -39 rlineto closepath clip newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 0 0 moveto 0 36 rlineto 32 0 rlineto 0 -36 rlineto closepath setmatrix newpath 0 2 translate gsave newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 24 32 moveto 24 24 lineto 32 24 lineto 32 8 lineto 24 8 lineto 24 0 lineto 0 16 lineto 24 32 lineto closepath gsave 0.511 0.511 0.511 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix mark 1 0 0 1 0 4 ] concat 24 32 moveto 24 24 lineto 32 24 lineto 32 8 lineto 24 8 lineto 24 0 lineto 0 16 lineto 24 32 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix setmatrix grestore grestore grestore }
+ EPS
+MX 470 14 36 41 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 36 41][0 0 36 41]{gsave gsave 0 1 moveto 0 39 rlineto 34 0 rlineto 0 -39 rlineto closepath clip newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 0 0 moveto 0 36 rlineto 32 0 rlineto 0 -36 rlineto closepath setmatrix newpath 0 2 translate gsave newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 0 24 moveto 8 24 lineto 8 32 lineto 32 16 lineto 8 0 lineto 8 8 lineto 0 8 lineto 0 24 lineto closepath gsave 0.511 0.511 0.511 setrgbcolor fill grestore setmatrix newpath matrix
+currentmatrix mark 1 0 0 1 0 4 ] concat 0 24 moveto 8 24 lineto 8 32 lineto 32 16 lineto 8 0 lineto 8 8 lineto 0 8 lineto 0 24 lineto closepath gsave 1 1 1 setrgbcolor fill grestore gsave 0 0 0 setrgbcolor stroke grestore setmatrix setmatrix grestore grestore grestore }
+ EPS
+MX 33.5 315 88 23.9999 true BL false WH 1 /Helvetica-Oblique /Left [(Untitled-#1)] TE
+] ME
+EndDrawing

@@ -1,0 +1,4 @@
+for i in `cat figures` 
+do
+    hnscale $i
+done

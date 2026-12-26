@@ -1,0 +1,68 @@
+BeginDrawing
+MX 0 0 672 356 false BL false WH 1 DR [
+MX 0 0 672 356 false BL false WH 1 DR [
+MX 0 0 672 356 true BL true 1 0.89 0.76 1 1 DR [
+MX 0 24 0 24 true BL true WH 1 0 LI
+MX 0 48 60 0 true BL true WH 1 0 LI
+MX 60 48 0 12 true BL true WH 1 0 LI
+MX 60 60 -60 0 true BL true WH 1 0 LI
+MX 0 60 0 24 true BL true WH 1 0 LI
+MX 0 84 60 0 true BL true WH 1 0 LI
+MX 60 84 0 12 true BL true WH 1 0 LI
+MX 60 96 -60 0 true BL true WH 1 0 LI
+MX 0 96 0 24 true BL true WH 1 0 LI
+MX 0 120 60 0 true BL true WH 1 0 LI
+MX 60 120 0 236 true BL true WH 1 0 LI
+MX 60 356 612 0 true BL true WH 1 0 LI
+MX 672 356 0 -356 true BL true WH 1 0 LI
+MX 672 0 -612 0 true BL true WH 1 0 LI
+MX 60 0 0 24 true BL true WH 1 0 LI
+MX 60 24 -60 0 true BL true WH 1 0 LI
+] ME
+MX 77.53 308.6 231.123 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left [(P u l l D o w n  I n f o)] TE
+MX 79.53 309.6 231.123 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(P u l l D o w n  I n f o)] TE
+MX 145 302 492 0 true 0.95 0.5 0.55 0 true WH 1 0 LI
+] ME
+MX 1 24 131 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave gsave gsave 1 0.72 0.65 setrgbcolor matrix
+currentmatrix 0 1 translate 0 0 moveto 129 0 129 24 0 arcto pop pop pop pop 129 24 0 24 0 arcto pop pop pop pop 0 24 0 0 0 arcto pop pop pop pop 0 0 129 0 0 arcto pop pop pop pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke grestore clip newpath (Helvetica) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 65 7.4999 moveto -21.51 0 rmoveto (Done) show grestore grestore grestore }
+ EPS
+MX 155 254 481 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 481 31][0 0 481 31]{gsave gsave (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 0.896 0.896 0.896 setrgbcolor 0 0 moveto 0 30 rlineto 480 0 rlineto 0 -30 rlineto closepath fill 0 0 0 setrgbcolor 0 1 moveto 0 29 rlineto 479 0 rlineto 0 -29 rlineto closepath stroke 4 6 moveto 0 20 rlineto 476 0 rlineto 0 -20 rlineto closepath clip newpath gsave newpath 0.896 0.896 0.896 setrgbcolor 1 6 moveto 0 20 rlineto 477 0 rlineto 0 -20 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 9.9999 moveto 0 0 rmoveto (#8) show grestore grestore }
+ EPS
+MX 155 214 481 31 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 481 31][0 0 481 31]{gsave gsave (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 0.896 0.896 0.896 setrgbcolor 0 0 moveto 0 30 rlineto 480 0 rlineto 0 -30 rlineto closepath fill 0 0 0 setrgbcolor 0 1 moveto 0 29 rlineto 479 0 rlineto 0 -29 rlineto closepath stroke 4 6 moveto 0 20 rlineto 476 0 rlineto 0 -20 rlineto closepath clip newpath gsave newpath 0.896 0.896 0.896 setrgbcolor 1 6 moveto 0 20 rlineto 477 0 rlineto 0 -20 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 9.9999 moveto 0 0 rmoveto (pulldown) show grestore grestore }
+ EPS
+MX 155 179 336 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 336 26][0 0 336 26]{gsave gsave 0 0 moveto 0 25 rlineto 335 0 rlineto 0 -25 rlineto closepath stroke gsave 1 0 moveto 0 24 rlineto 334 0 rlineto 0 -24 rlineto closepath gsave 0.89 0.89 0.89 setrgbcolor fill grestore clip newpath 0 0 0 setrgbcolor (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 167.5 5.4999 moveto -51.4978 0 rmoveto (Times-Roman) show grestore grestore grestore }
+ EPS
+MX 500 179 136 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 136 26][0 0 136 26]{gsave gsave 0 0 moveto 0 25 rlineto 135 0 rlineto 0 -25 rlineto closepath stroke gsave 1 0 moveto 0 24 rlineto 134 0 rlineto 0 -24 rlineto closepath gsave 0.89 0.89 0.89 setrgbcolor fill grestore clip newpath 0 0 0 setrgbcolor (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 67.5 5.4999 moveto -29.754 0 rmoveto (18 point) show grestore grestore grestore }
+ EPS
+MX 455 14 81 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 81 26][0 0 81 26]{gsave gsave 0 0 0 setrgbcolor 0 0 moveto 0 25 rlineto 55 0 rlineto 0 -25 rlineto closepath clip newpath (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 0 7.4999 moveto (Stroke:) show grestore gsave 55 0 moveto 0 25 rlineto 25 0 rlineto 0 -25 rlineto closepath gsave 0 0 0 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke grestore grestore }
+ EPS
+MX 385 14 61 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 61 26][0 0 61 26]{gsave gsave 0 0 0 setrgbcolor 0 0 moveto 0 25 rlineto 35 0 rlineto 0 -25 rlineto closepath clip newpath (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 0 7.4999 moveto (Fill:) show grestore gsave 35 0 moveto 0 25 rlineto 25 0 rlineto 0 -25 rlineto closepath gsave 1 1 1 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke grestore grestore }
+ EPS
+MX 500 144 136 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 136 26][0 0 136 26]{gsave gsave newpath gsave 0 0 moveto 0 25 rlineto 135 0 rlineto 0 -25 rlineto closepath gsave 0 0 0 setrgbcolor stroke grestore clip newpath 1 0 moveto 0 24 rlineto 1 0 rlineto 0 -24 rlineto closepath 0.5 0.5 0.5 setrgbcolor fill 1 0 moveto 0 24 rlineto 135 0 rlineto 0 -24 rlineto closepath 0.89 0.89 0.89 setrgbcolor fill (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 1 5.4999 moveto 1 0 rmoveto 0.5 0.5 0.5 setrgbcolor (0) show grestore grestore grestore }
+ EPS
+MX 360 144 126 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 126 26][0 0 126 26]{gsave gsave (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 0 0 0 setrgbcolor 4 1 moveto 0 20 rlineto 121 0 rlineto 0 -20 rlineto closepath clip newpath 0 0 0 setrgbcolor 4 4.9999 moveto 21.5115 0 rmoveto gsave (Shadow size:) show grestore grestore grestore }
+ EPS
+MX 545 14 91 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 91 26][0 0 91 26]{gsave gsave 0 0 0 setrgbcolor 0 0 moveto 0 25 rlineto 65 0 rlineto 0 -25 rlineto closepath clip newpath (Times-Roman) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 0 7.4999 moveto (Shadow:) show grestore gsave 65 0 moveto 0 25 rlineto 25 0 rlineto 0 -25 rlineto closepath gsave 0.6 0.6 0.6 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke grestore grestore }
+ EPS
+MX 155 14 216 156 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 216 156][0 0 216 156]{gsave gsave (Courier) cvn findfont mark 14 0 0 14 0 0 ] makefont setfont 0.88 0.88 0.88 setrgbcolor 0 0 moveto 0 155 rlineto 215 0 rlineto 0 -155 rlineto closepath fill gsave 195 0 translate 0 1 moveto 0 154 rlineto 19 0 rlineto 0 -154 rlineto closepath gsave 0.88 0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke 0 1 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath gsave 0.88 0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke newpath 10 3 moveto 8 8 rlineto -4 0 rlineto 0 4 rlineto -8 0 rlineto 0 -4 rlineto -4 0 rlineto closepath stroke 0 136 moveto 0 19 rlineto 19 0 rlineto 0 -19 rlineto closepath gsave 0.88 0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke matrix
+currentmatrix 0 155 translate 1 -1 scale newpath 10 3 moveto 8 8 rlineto -4 0 rlineto 0 4 rlineto -8 0 rlineto 0 -4 rlineto -4 0 rlineto closepath setmatrix stroke grestore 0 0 moveto 0 155 rlineto 195 0 rlineto 0 -155 rlineto closepath clip newpath 0 0 0 setrgbcolor 0 1 moveto 0 154 rlineto 214 0 rlineto 0 -154 rlineto closepath stroke 4 7 moveto 0 144 rlineto 192 0 rlineto 0 -144 rlineto closepath clip newpath gsave newpath 0.88 0.88 0.88 setrgbcolor 1 135 moveto 0 16 rlineto 193 0 rlineto 0 -16 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 137.9999 moveto 0 0 rmoveto (one hundred) show gsave newpath 0.88 0.88 0.88 setrgbcolor 1 119 moveto 0 16 rlineto 193 0 rlineto 0 -16 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 121.9999 moveto 0 0 rmoveto (two thousand) show gsave newpath 0.88 0.88 0.88 setrgbcolor 1 103 moveto 0 16 rlineto 193 0 rlineto 0 -16 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 105.9999 moveto 0 0 rmoveto (-) show gsave newpath 0.88 0.88 0.88 setrgbcolor 1 87 moveto 0 16 rlineto 193 0 rlineto 0 -16 rlineto closepath fill grestore 0 0 0 setrgbcolor 4 89.9999 moveto 0 0 rmoveto (three million) show grestore grestore }
+ EPS
+MX 1 60 131 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave gsave gsave 1 0.72 0.65 setrgbcolor matrix
+currentmatrix 0 1 translate 0 0 moveto 129 0 129 24 0 arcto pop pop pop pop 129 24 0 24 0 arcto pop pop pop pop 0 24 0 0 0 arcto pop pop pop pop 0 0 129 0 0 arcto pop pop pop pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke grestore clip newpath (Helvetica) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 65 7.4999 moveto -23.0038 0 rmoveto (Script) show grestore grestore grestore }
+ EPS
+MX 500 94 136 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 136 26][0 0 136 26]{gsave gsave 0 1 moveto 0 24 rlineto 134 0 rlineto 0 -24 rlineto closepath clip newpath (Helvetica-Bold) cvn findfont mark 14 0 0 14 0 0 ] makefont setfont newpath 2 5.5 moveto 0 14 rlineto 14 0 rlineto 0 -14 rlineto closepath gsave 0.88 0.88 0.88 setrgbcolor fill grestore 0 0 0 setrgbcolor stroke 2 19.5 moveto 14 -14 rlineto stroke 2 5.5 moveto 14 14 rlineto stroke 21 5.5 moveto (Set label) show grestore grestore }
+ EPS
+MX 1 96 131 26 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 131 26][0 0 131 26]{gsave gsave gsave 1 0.72 0.65 setrgbcolor matrix
+currentmatrix 0 1 translate 0 0 moveto 129 0 129 24 0 arcto pop pop pop pop 129 24 0 24 0 arcto pop pop pop pop 0 24 0 0 0 arcto pop pop pop pop 0 0 129 0 0 arcto pop pop pop pop closepath setmatrix gsave fill grestore 0 0 0 setrgbcolor gsave stroke grestore clip newpath (Helvetica) cvn findfont mark 18 0 0 18 0 0 ] makefont setfont 65 7.4999 moveto -38.52 0 rmoveto (Set menu) show grestore grestore grestore }
+ EPS
+MX 385 49 256 6 false BL false WH 1 (danny)(HyperNeWS drawing)(--)[0 0 256 6][0 0 256 6]{gsave gsave 0 1 moveto 0 4 rlineto 254 0 rlineto 0 -4 rlineto closepath clip newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 0 0 moveto 0 0 rlineto 256 0 rlineto 0 0 rlineto closepath setmatrix newpath 0 2 translate gsave newpath matrix
+currentmatrix mark 1 0 0 1 0 0 ] concat 0 0 moveto 256 0 lineto gsave 0.95 0.5 0.55 setrgbcolor stroke newpath grestore setmatrix grestore grestore grestore }
+ EPS
+MX 346 312 236 26.9999 true BL false WH 1 /Times-Italic /Left [(ExampleObjects:PullDown\(#8\))] TE
+MX 88 255.5 52 27.9999 true BL false WH 1 /Times-Roman /Left [(Name:)] TE
+MX 92 215.5 49.396 27.9999 true BL false WH 1 /Times-Roman /Left [(Label:)] TE
+MX 100 179.5 40.8321 27.9999 true BL false WH 1 /Times-Roman /Left [(Font:)] TE
+MX 96 147.5 50.479 27.9999 true BL false WH 1 /Times-Roman /Left [(Menu:)] TE
+] ME
+EndDrawing

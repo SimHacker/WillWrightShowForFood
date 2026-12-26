@@ -1,0 +1,30 @@
+BeginDrawing
+MX 0 0 356.9434 88 false BL false WH 1 DR [
+MX 0 0 356.9434 88 false BL false WH 1 DR [
+MX 67 16 184 72 true BL true 0.52 0.47 0.68 1 1 RE
+MX 153.0605 0 203.8828 67.8828 false BL false WH 1 DR [
+0.707 0.707 -0.707 0.707 101.9434 0 48 48 false BL false WH 1 DR [
+MX 0 48 24 -24 true 0.95 0.9 0.52 0 false WH 4 0 AR
+-1 0 0 -1 48 0 24 -24 true 0.95 0.9 0.52 0 false WH 4 0 AR
+] ME
+0.707 0.707 -0.707 0.707 169.9434 0 48 48 false BL false WH 1 DR [
+5 #g 6 #g ] ME
+0.707 0.707 -0.707 0.707 33.9434 0 48 48 false BL false WH 1 DR [
+5 #g 6 #g ] ME
+] ME
+MX 77 46.6 166 38.8 false BL false WH 1 DR [
+MX 2 0 164 36.8 true 0.52 0.37 0.58 1 false WH 1 /Times-Italic /Left [(HyperNeWS)] TE
+MX 0 2 164 36.8 true 0.95 0.5 0.55 0 false WH 1 /Times-Italic /Left [(HyperNeWS)] TE
+] ME
+MX 0 36.334 132 4.667 false BL false WH 1 DR [
+MX 61 0.667 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 80 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 120 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 100 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 40 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 0 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+MX 20 0 12 4 true BL true 1 0.72 0.65 0 1 RE
+] ME
+] ME
+] ME
+EndDrawing

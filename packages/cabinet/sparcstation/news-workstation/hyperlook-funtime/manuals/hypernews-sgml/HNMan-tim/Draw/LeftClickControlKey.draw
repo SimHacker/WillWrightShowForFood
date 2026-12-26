@@ -1,0 +1,64 @@
+BeginDrawing
+MX 0 0 600 272 false BL false WH 1 DR [
+MX 0 0 600 272 true BL true WH 1 RE
+MX 64 180 495.241 68.2012 true BL false WH 1 /Helvetica /Left [(Use the right mouse button while holding ) (down the Control key to toggle edit mode)] TE
+MX 168 20 266.0078 138 false BL false WH 1 DR [
+0.38 0 0 0.347 0 42 272 144 true BL true 0.537 0.537 0.537 0.5 1 DR [
+MX 0 56 48 -56 true BL true 0.836 0.836 0.836 0.836 1 1 LI
+MX 48 0 208 0 true BL true 0.836 0.836 0.836 0.836 1 1 LI
+MX 256 0 16 16 true BL false WH 1 1 AR
+MX 272 16 0 72 true BL true 0.836 0.836 0.836 0.836 1 1 LI
+MX 272 88 -16 56 true BL true 0.836 0.836 0.836 0.836 1 1 LI
+] ME
+0.38 0 0 0.347 0 55.9648 256 120 true BL true WH 1 20 RR
+0.38 0 0 0.347 3.0586 78.3086 131.4034 56.3984 true BL false WH 1 /Times-Roman /Left [(Control)] TE
+0 0.26 0.245 0 26 0 272 192 false BL false WH 1 DR [
+MX 0 8 40 104 true BL true BL 1 RE
+MX 40 0 232 192 true BL true 1 0.695 0.645 1 1 DR [
+MX 88 128 128 0 true BL true WH 1 1 LI
+MX 216 128 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 232 112 -16 16 true BL false WH 1 1 AR
+MX 216 96 -64 0 true BL true WH 1 1 LI
+MX 152 96 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 168 80 -16 16 true BL false WH 1 1 AR
+MX 152 64 -12 0 true BL true 0.945 0.5 0.595 1 1 1 LI
+MX 144 64 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 160 48 -16 16 true BL false WH 1 1 AR
+MX 144 32 -12 0 true BL true 0.945 0.5 0.595 1 1 1 LI
+MX 132 32 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 148 16 -16 16 true BL false WH 1 1 AR
+MX 132 0 -76 0 true BL true WH 1 1 LI
+MX 72 0 -72 16 true BL false WH 1 1 AR
+MX 0 16 0 88 true BL false WH 1 1 LI
+MX 0 104 24 16 true BL false WH 1 1 LI
+MX 24 120 88 72 true BL false WH 1 [[0 0] [32 24] [56 40] [80 72] [88 72]] SP
+MX 112 192 16 -16 true BL false WH 1 1 AR
+0 1 -1 0 128 176 -48 40 true BL false WH 1 1 AR
+] ME
+MX 239.998 99.998 31.995 23.995 true BL true 0.945 0.5 0.595 1 1 DR [
+0.567 0 0 0.595 22.853 23.995 16 -24 true BL false WH 1 1 AR
+0 0.567 -0.595 0 31.995 9.595 -16 16 true BL false WH 1 1 AR
+0.567 0 0 0.595 22.853 0 -40 16 true BL false WH 1 1 AR
+0 0.567 -0.595 0 0 9.595 24 -40 true BL false WH 1 1 AR
+] ME
+MX 180 64 -32 0 true BL true 1 0.695 0.645 1 1 0 LI
+MX 192 96 -44 0 true BL true 1 0.695 0.645 1 1 0 LI
+MX 172 32 -24 0 true BL true 1 0.695 0.645 1 1 0 LI
+] ME
+MX 214.2031 0 51.8047 138 false BL false WH 1 DR [
+MX 11.803 66 40 72 false BL false WH 1 DR [
+MX 0 0 28 40 true BL true 0.756 0.756 0.756 0.786 1 6 RR
+MX 4 16 4 20 true BL true BL 1 1.5 RR
+MX 12 16 4 20 true BL true WH 1 1.5 RR
+MX 20 16 4 20 true BL true WH 1 1.5 RR
+MX 8 40 12 4 true BL true 0.876 0.876 0.876 0.886 1 RE
+MX 28 56 -14 -12 true BL false WH 1 0 AR
+MX 28 56 12 16 true BL false WH 1 0 AR
+] ME
+0 0.26 -0.245 0 47.8047 0 272 192 false BL false WH 1 DR [
+13 #g 14 #g 34 #g 39 #g 40 #g 41 #g ] ME
+] ME
+MX 152 55 15.766 37.2012 true BL false WH 1 /Helvetica /Left [(+)] TE
+] ME
+] ME
+EndDrawing

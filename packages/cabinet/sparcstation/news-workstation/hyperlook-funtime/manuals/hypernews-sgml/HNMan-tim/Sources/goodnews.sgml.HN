@@ -1,0 +1,1141 @@
+
+
+
+
+{s-1-1!Purpose of the User Guide}
+
+
+The  purpose  of this  document  is  to  give an  introduction  to
+GoodNeWS (version  1.3). GoodNeWS is aNeWS  based window interface
+developed at  theTuring Institute GoodNeWS provides  an additional
+windowing environment  to NeWS which includes  terminal emulators,
+graphics tools and a LaTeX previewer.
+
+GoodNeWS is different from the  standard NeWS interface (Lite). It
+uses a more comprehensible set of PostScript routines to implement
+its windows and tools. The result  is a more consistent and easier
+to  use user-interface.  GoodNeWS is  an extension  of NeWS  which
+means that it  runs in the standard NeWS environment  and that all
+existing NeWS programs can still be used.
+
+{}
+
+{s-1-2!Contents of the User Guide}
+
+Here is a brief sketch of what is in this document:
+
+    section s-2
+
+    Explains how to start GoodNeWS and  how to use its windows and
+    menus.
+
+
+
+    section s-3
+
+    Describes the rootmenu and the software associated with it.
+
+
+
+    section s-4
+
+    Details the LaTeX previewer.
+
+
+
+    section s-5
+
+    Gives a description of the drawing tool.
+
+
+
+    section s-6
+
+    Describes a facility that plots graphs.
+
+
+
+    section s-7
+
+    Presents   an   application  for   editing   chess   positions
+    graphically. .
+
+
+
+
+For information  about the internals  of the GoodNeWS  system, the
+GoodNeWS Programmer's Guide should be consulted.
+
+{}
+
+{s-1-3!The history of GoodNeWS}
+
+
+Version 1.0 of  GoodNeWS was completed in April  1988. It provided
+an  improved user  interface  to  the NeWS  system.  At that  time
+GoodNeWS   completely  replaced   the  existing   NeWS  PostScript
+software. Most of the current  GoodNeWS tools were developed using
+GoodNeWS version 1.0 and 1.1.  During this time many problems with
+the standard NeWS server were discovered. We were able to fix most
+of these problems by patching up the server since we have a source
+license to NeWS.
+
+In the past year we have found that there are a number of critical
+problems  with  this  approach.  Firstly,  we  were  not  able  to
+distribute the software  due to copyright problems  since we could
+not distribute  our bug  fixes to the  server. Secondly,  we found
+that most  people using  NeWS have  developed software  which runs
+under standard NeWS and which is therefore incompatible with older
+versions of GoodNeWS.
+
+In February  1989 we decided  to advance GoodNeWS to  version 1.2.
+This version runs under the standard NeWS environment and uses the
+standard NeWS server.  It allows users to run  GoodNeWS along with
+their own software which runs under standard NeWS. This means that
+the  road is  now free  to distribute  the software  without legal
+constraints.
+
+In  September 1989  we  ported GoodNeWS  to  the X/NeWS  windowing
+environment,  fixed some  bugs and  made some  minor improvements.
+This resulted in the current version --- GoodNeWS1.3
+
+We would like to make it clear  to Academic users that, altough we
+are  willing to  help you  with any  problems you  may have  using
+GoodNeWS, we can not accept  any responsibility for bugs and other
+problems.
+
+{}
+
+{s-1-4!The licencing of GoodNeWS}
+
+
+GoodNeWS has been released over  the network. It is available from
+a number  of servers. The  Turing Institute owns the  copyright on
+this software, and permits its  use for Academic and Research use.
+The software  may not  be incorporated  in whole  or in  part into
+other  software products  without  the written  permission of  the
+Institute.
+
+{}
+
+{s-1-5!Differences between GoodNeWS1.3 and earlier versions}
+
+The  main change  is  that GoodNeWS1.3  runs  under X/NeWS.  Other
+differences are:
+
+-   The drawing  tools now acceptsEPSF  files as objects,  and can
+    output  in EPSF.  This provides  much greater  flexibility for
+    input  and  output  of  graphics objects  created  with  other
+    software and on other programming systems.
+
+-   The drawing  format changed  significantly after  version 1.0.
+    This should not  affect users who started  with GoodNeWS1.2 or
+    later.
+
+
+
+
+{}
+
+{s-1-6!The future of GoodNeWS}
+
+
+We anticpate  that GoodNeWS1.3 will  be the last major  release of
+GoodNeWS. We intend  to merge the useful features  of GoodNeWS, in
+particular the drawing  tool, into HyperNeWS in  the next release.
+This will provide  users with an integrated  environment which can
+be used  with X/NeWS  applications provided  by third  parties. At
+this stage we intend to provide the  system with the look and feel
+of OpenLook.
+
+{}
+
+{s-1!Introduction}
+
+Purpose of the User Guide                               s-1-1 
+Contents of the User Guide                              s-1-2 
+The history of GoodNeWS                                 s-1-3 
+The licencing of GoodNeWS                               s-1-4 
+Differences between GoodNeWS1.3 and earlier versions    s-1-5 
+The future of GoodNeWS                                  s-1-6 
+
+{}
+
+{s-2-1!Setting environment parameters}
+
+Before  you can  start to  use GoodNeWS  you have  to set  up some
+parameters in your `.login' file. If you are running under NeWS1.1
+you will need to have your NEWSHOME variable set appropriately, if
+under  X/NeWS  then XNEWSHOME.  In  addition  the following  lines
+should be added.
+
+
+setenv GNHOME "/usr/GoodNeWS1.2"f-1 
+setenv PATH "${PATH} ${GNHOME}/bin:"
+
+
+
+
+If you want to use the LaTeX  previewer (see section s-4 ) you
+should  make sure  that you  use the  GoodNeWS version  of dvi2ps.
+f-2
+
+{}
+
+{s-2-2!Using GoodNeWS}
+
+
+There are two ways in which you  can use GoodNeWS. Firstly you can
+run the  standard news server  and use any GoodNeWS  program. This
+will cause the GoodNeWS  system to be loaded the first  time it is
+used. Secondly you  can load the GoodNeWS system  on startup. This
+is  done by  copying  the file  ${GNHOME}/user.ps  into your  home
+directory. This will also replace  your rootmenu with the GoodNeWS
+rootmenu and will set  up NeWS as if you were  running version 1.3
+of GoodNeWS.
+
+{}
+
+{s-2-3!Using Menus}
+
+
+
+--- FIGURE F-1  ---
+
+
+Some  people like  pull-down menus  better than  pull-right menus.
+GoodNeWS  provides  both  types  of menus  altough  the  pull-down
+version is currently only used in the HyperNeWS system. Pull-right
+menus can be popped up using the right mouse button.
+
+For  those  people who  prefer  the  keyboard  to the  mouse,  the
+keyboard can  be used to  execute some menu items  quickly without
+using the  mouse (see F-1 ).  The key corresponding to  a menu
+action, a menu key, is indicated in the column to the right of the
+menu item. These menu keys of the form #X , are executed by typing
+Left-X. Note that the menus that allow keyboard input require that
+you keep the  mouse in the window  where the menu is  popped up to
+enable you to use the menu keys.
+
+{}
+
+{s-2-4!Using Windows}
+
+
+
+--- FIGURE F-2  ---
+
+The  windows used  in GoodNeWS  loosely resemble  OpenLook windows
+(see F-2 ). GoodNeWS makes use of  the 3 button mouse to allow
+manipulation of the  windows. Here are some of the  things you can
+do:
+
+-   You can drag  the window by clicking the middle  button of the
+    mouse in the window border.
+
+-   Windows are resized  by clicking the left button  of the mouse
+    in one of the window corners.
+
+-   You can bring up the window  menu by clicking the right button
+    of  the mouse  in the  window border.  This menu  defines some
+    function keys for  manipulating the window such  as closing it
+    (shrinking it into an icon) or zapping it (killing it).
+
+-   You can bring a window to the  front by clicking in the window
+    border with the left button of the mouse.
+
+-   When you  close a window it  is displayed as an  Icon. You can
+    open the window by double clicking on the Icon.
+
+-   You  can change  the  font  and font  size  of  the window  by
+    clicking the right button of the  mouse in the contents of the
+    window. f-3  Note that you  can resize the  window without
+    changing the font size of the window.
+
+
+
+
+{}
+
+{s-2-5!Troubleshooting}
+
+
+When  you  are  using  GoodNeWS  many  client  processes  will  be
+connected to a single server.  This can cause significant overhead
+when the  screen is being  redrawn. The  result is that  the mouse
+tends to freeze  for several seconds. There is nothing  you can do
+about this but wait or buy a faster machine. This might also occur
+when the server is performing  a complex operation (like saving or
+loading a  program or drawing).  The only precaution that  you can
+take is to close some applications so that the overall overhead is
+reduced.
+
+If Murphy's  law strikes  f-4 and an  error in  the PostScript
+program occurs,  a complicated  and long  execution trace  will be
+printed  in your  console  window. The  windows  belonging to  the
+crashed program  will be  dead (they will  no longer  respond). To
+remove  these windows  from the  screen  and to  kill the  crashed
+program you  should use the  CLeanUp option from  the Housekeeping
+menu (see section s-3 .
+
+{}
+
+{s-2!Getting started}
+
+Setting environment parameters                          s-2-1 
+Using GoodNeWS                                          s-2-2 
+Using Menus                                             s-2-3 
+Using Windows                                           s-2-4 
+Troubleshooting                                         s-2-5 
+
+{}
+
+{s-3-1!Accessing the root menu}
+
+
+To access  the rootmenu hold  down the  right mouse button  in the
+root canvas (the background of the screen.
+
+{}
+
+{s-3-2!Housekeeping}
+
+
+
+    Cleanup
+
+    This is  only used when a  program has crashed. An  attempt is
+    made to remove the windows  that belong to the crashed program
+    and the background is redrawn.
+
+    Flush Images
+
+    GoodNeWS loads an  image only when it displayed  for the first
+    time. The image is  then stored in a cache. When  the image is
+    used again,  GoodNeWS can  take it from  the cache  instead of
+    reading it from disk. The Flush command empties this cache.
+
+    Show Clipboard
+
+    This shows the GoodNeWS clipboard. You can copy and paste data
+    and text between applications using the clipboard.
+
+    Exit GoodNeWS
+
+    This exits from GoodNeWS.
+
+
+
+
+{}
+
+{s-3-3!Terminal}
+
+
+
+    Normal
+
+    This starts a VT100 terminal emulator.
+
+    Console
+
+    This starts a VT100 console emulator.
+
+
+
+
+{}
+
+{s-3-4!Demo}
+
+
+
+    Pete's movie
+
+    This  starts  a movie  starring  Pete  Mowforth. The  powerful
+    imaging operators  of NeWS are  used to display a  sequence of
+    digitized images.  This demonstration  runs on both  colour as
+    well as black and white terminals but it is very slow in black
+    and white (approximately one frame per second).
+
+    Cheryl's pict
+
+    This demonstrates  the use  of colour  images by  displaying a
+    picture of  Cheryl Tiegs. Note  that this picture as  with all
+    other images can  be displayed in black and white  but is more
+    impressive in colour.
+
+    Scrabble
+
+    
+
+--- FIGURE F-3  ---
+
+    This starts a  scrabble game based on the  paper ``the world's
+    fastest scrabble program'' (see F-3 ).
+
+
+
+
+{}
+
+{s-3-5!Tools}
+
+
+
+    NeWS draw
+
+    This starts the GoodNeWS drawing  tool (see section s-5 ).
+    You can  use it to  create complex drawings with  the advanced
+    graphics capabilities of NeWS. Note that all of the figures in
+    this documents were created using this tool.
+
+    Gray pallet
+
+    
+
+--- FIGURE F-4  ---
+
+    You use  this to select gray  shades (see F-4 ).  The gray
+    shade (or colour) can be copied to  the clipboard or it can be
+    used in the drawing tool.
+
+    Colour pallet
+
+    You use  this to select colours.  The colour can be  copied to
+    the clipboard or it can be used  in the drawing tool. A colour
+    consists  of  4 components.  The  usual  red, green  and  blue
+    component  plus  a  gray   shade  component.  The  gray  shade
+    component  is  used when  you  are  using  a black  and  white
+    monitor.
+
+    Colour triangle
+
+    You  can also  use this  to  select colours.  All colours  are
+    displayed in a red-green-blue  triangle. The slider allows you
+    to move the mouse in the triangle and select the desired shade
+    of the colour. Once you decide on  a colour you can again copy
+    it into the clipboard and use it in the drawing tool.
+
+    Performance monitor
+
+    On a colour  monitor, this program shows the  sys (blue), user
+    (orange) and  nice (green) cpu  times of your system.  It uses
+    three shades of  gray to illustrate the same  information on a
+    black and white monitor. It also gives a list of all the users
+    who are logged in to your system.
+
+
+
+
+{}
+
+{s-3!The GoodNeWS root menu}
+
+Accessing the root menu                                 s-3-1 
+Housekeeping                                            s-3-2 
+Terminal                                                s-3-3 
+Demo                                                    s-3-4 
+Tools                                                   s-3-5 
+
+{}
+
+{s-4-1!Introducing the previewer}
+
+
+LaTeX   and  GoodNeWS   together  provide   a  powerful   document
+preparation  environment  f-5  This   environment  provides  a
+previewer called  dvinews plus utilities to  include drawings into
+your LaTeX documents.
+
+{}
+
+{s-4-2!Including drawings in LaTeX documents}
+
+You can include drawings created by the newsdraw drawing tool into
+LaTeX documents,  by adding a  special command, which  will insert
+the  drawing  into  your  document at  the  specified  point.  For
+example:
+
+
+\special{newsfile='arthur.draw',hoffset=190,voffset=5,
+		vscale=0.34,hscale=0.34}
+
+
+The hoffset, voffset, hscale and  vscale arguments set the scaling
+and offset  of the drawing.  These arguments are optional  and you
+can omit them at  a first trial run. You can  use the previewer to
+determine the correct parameter values. Click on the drawing while
+it is shown in  the previewer and adjust its size  to the size you
+want. (see section s-4-3 ).
+
+{}
+
+{s-4-3!Using the previewer}
+
+To preview a document  you must first produce a .dvi  file. If you
+have  produced a  .dvi file  successfully you  can use  dvinews to
+preview  the document.  To view  your  document you  can type  the
+command:
+
+
+dvinews document.dvi
+
+
+The first time a TeX font is used, a corresponding PostScript font
+is created. This will cause some  messages to be printed out about
+the fonts which are being created. Don't worry about it.
+
+When the  window is shown it  will display the first  page of your
+document at the  largest magnification. The menu  of the previewer
+window allows you to change the magnification and it allows you to
+move around in your document. Note that more than one page will be
+displayed when the magnification and  the size of the window allow
+it. You can select a page by double clicking it when more than one
+page is visible.
+
+You can move to a specific page by typing the page number followed
+by  a carriage  return.  You  can also  move  forward or  backward
+relative to the current page by typing a number followed by '+' or
+'-' to move to the desired page.
+
+You can  select a drawing  by clicking on  it with the  left mouse
+button. The drawing can then be  resized and moved with the middle
+button. The  corresponding special' command  will be shown  at the
+top of  the window. You only  need to copy this  command into your
+.tex file once  you have established the correct  placement of the
+drawing.
+
+{}
+
+{s-4-4!Printing LaTeX documents with drawings}
+
+You can again use the program  dvi2ps to translate .dvi files into
+PostScript. Make sure  that you are using the  GoodNeWS version of
+dvi2ps. This  new dvi2ps, unlike  the old one,  will automatically
+translate all your drawings into PostScript and insert them at the
+appropriate places in the  resulting PostScript file\footnote{ The
+program drawps will translate  individual drawings into PostScript
+(see section  s-5-7 ). To  print your LaTeX document,  use the
+command:
+
+
+dvi2ps mydvifile | lpr
+
+
+
+
+{}
+
+{s-4!Using the LaTeX previewer}
+
+Introducing the previewer                               s-4-1 
+Including drawings in LaTeX documents                   s-4-2 
+Using the previewer                                     s-4-3 
+Printing LaTeX documents with drawings                  s-4-4 
+
+{}
+
+{s-5-1!Introduction}
+
+
+
+--- FIGURE F-5  ---
+
+
+
+--- FIGURE F-6  ---
+
+
+
+--- FIGURE F-7  ---
+
+Most NeWS applications  use drawings or are  built using drawings.
+The drawing  tool is  called newsdraw  and forms  a major  part of
+GoodNeWS. It  is essential that  you become familiar with  it when
+you use GoodNeWS. The drawing tool  can be started either from the
+GoodNeWS root menu or by typing (in a terminal window):
+
+
+newsdraw
+
+
+The drawing  tool works very  much like MacDraw on  the Macintosh.
+You can edit or create a drawing consisting of objects and images.
+There is  no option  (yet) for MacPaint  type editing  which would
+make the drawing tool most useful for technical drawings.
+
+The drawing tool uses the  PostScript imaging operators and allows
+you to  scale or rotate any  drawing. The tool is  a very powerful
+one and  it forms the basis  of many other programs  running under
+GoodNeWS.
+
+{}
+
+{s-5-2!Creating objects}
+
+To create a new object in your drawing:
+
+-   Select an object type on the panel (e.g. Rectangle).
+
+-   Click at the desired location  of your drawing window and drag
+    the object  to the appropriate  size using the left  button on
+    the mouse.
+
+-   When you release the left mouse  button the item will be drawn
+    in the drawing window.
+
+
+
+
+When you  choose the create text  option, an empty text  item will
+appear in  the drawing  window. After typing  the text,  click the
+mouse  somewhere outside  the text  item and  the drawing  will be
+updated. You can resize the text  by selecting it and dragging one
+of the markers to the desired size.
+
+When  you  are adding  an  image  you will  be  asked  to enter  a
+filename. Specify a  filename (e.g: /usr/GoodNeWS/draw/arthur.img)
+and type carriage return. The image will be added at the indicated
+position.
+
+{}
+
+{s-5-3!Selecting objects}
+
+
+You can  select one or  more objects with  the left button  on the
+mouse if  the arrow is selected  in the panel (see  F-6 ). You
+can  select  the  lowest  object of  two  overlapping  objects  by
+clicking repeatedly on a spot inside both objects.
+
+You can  add and  subtract objects from  the current  selection by
+holding down the shift key while selecting. Holding down the shift
+key enables  you to add  existing objects rather  than unselecting
+them when you click on them.
+
+{}
+
+{s-5-4-1!Introduction}
+
+
+When an object is edited, every point  of the object is aligned to
+a grid. The  default size of the  grid is 8 pixels.  The grid size
+can  be changed  by  clicking on  the Grid  size  selector in  the
+drawing tool (see F-6 ).
+
+The  angle in  which you  are allowed  to rotate  objects is  also
+restricted by  a grid. This  grid can  be changed using  the Angle
+grid selector.
+
+You can scale the the drawing  to any size using the Magnification
+menu  (see section  s-5-5  ). All  editing  operations can  be
+performed at any magnification.
+
+{}
+
+{s-5-4-2!Moving Objects}
+
+
+You can move objects that are  selected by dragging the mouse with
+the middle button pressed.
+
+{}
+
+{s-5-4-3!Changing the size of an objects}
+
+
+When an object is selected you can change its size by clicking the
+right button of the mouse in one  of the markers of the object and
+dragging the mouse.
+
+Rounded  corner rectangles  have  an extra  marker  which you  can
+select to change the roundness of the corners. Pies have two extra
+markers which you can use to  control the portion of the displayed
+pie. You  can also change  individual perimeter points  of splines
+and polygons the same way.
+
+{}
+
+{s-5-4-4!Changing the rotation of an object}
+
+
+You can rotate  a selected object by holding the  control key down
+while dragging the object with the right button on the mouse. Note
+that  you can  rotate only  one object  at a  time. Group  objects
+together to rotate more than one at  a time. Rotated text does not
+look very  nice on the  screen on vanilla  NeWS but it  is printed
+perfectly on the LaserWriter. Rotated images can also be displayed
+and printed but they take a long time to process.
+
+{}
+
+{s-5-4-5!Interior and exterior style}
+
+
+Whether  an object  is  filled  or not,  is  controlled using  the
+Solid/Hollow selector in the panel (see F-6 ). Note that solid
+groups  have special  properties  which are  discussed in  section
+section s-5-6 . You  can turn the stroking of an  object on or
+off using the Stroke/No Stroke selector in the panel.
+
+{}
+
+{s-5-4-6!Changing colours}
+
+
+You can select a colour using either  the Color pallet or the Gray
+pallet (see F-4 ). To assign a  color to an object you have to
+click  in the  panel on  either the  Fill colour  selector or  the
+Stroke colour selector  (see F-6 ). Note that the  colour of a
+text item is controlled by the line colour.
+
+{}
+
+{s-5-4-7!Changing the line style}
+
+
+You  can choose  the Line  width and  the Line  type selectors  to
+change the line style of an object.  Note that only lines and arcs
+can have arrow heads.
+
+{}
+
+{s-5-4!Editing objects}
+
+Introduction                                          s-5-4-1 
+Moving Objects                                        s-5-4-2 
+Changing the size of an objects                       s-5-4-3 
+Changing the rotation of an object                    s-5-4-4 
+Interior and exterior style                           s-5-4-5 
+Changing colours                                      s-5-4-6 
+Changing the line style                               s-5-4-7 
+
+{}
+
+{s-5-5-1!Accessing the menus}
+
+
+You can bring  up a menu of  options by dragging the  mouse to the
+drawing tool  panel and  clicking the right  button of  the mouse.
+Each of the menu  items has a set of associated  options which can
+also  be selected  by  dragging  the mouse  to  the  right of  the
+currently selected item. These  items and their respective options
+are described below.
+
+{}
+
+{s-5-5-2!The file menu}
+
+
+
+    Open
+
+    This  opens a  drawing  from  a file  and  erases the  current
+    drawing. You are asked to enter a filename.
+
+    Save
+
+    This saves the current drawing in a file. Again, you are asked
+    to  specify a  filename,  this  file name  must  have a  .draw
+    extension.
+
+    New
+
+    This erases  the current drawing so  that you may start  a new
+    one.
+
+
+
+
+{}
+
+{s-5-5-3!The edit menu}
+
+
+
+    Cut
+
+    This cuts the  current selection from the drawing  and puts it
+    on the clipboard.
+
+    Copy
+
+    This copies the current selection to the clipboard.
+
+    Paste
+
+    This pastes  the contents  of the  clipboard into  the current
+    drawing. The  new object(s) will  appear in the center  of the
+    window.  You  can  only  paste text,  drawings  and  HyperNeWS
+    buttons into the drawing.
+
+    Duplicate
+
+    This duplicates the current selection.
+
+    Select All
+
+    This selects all the objects in the current drawing.
+
+    To Front
+
+    This  brings the  current selection  which is  overlapped with
+    other objects to the front of the drawing.
+
+    To Back
+
+    This  sends the  current selection  which is  on top  of other
+    objects to the back.
+
+    Group
+
+    This groups  the current  selection of  objects into  a single
+    object.
+
+    UnGroup
+
+    This ungroups the currently selected object into its component
+    objects.
+
+--- FIGURE F-8  ---
+
+    
+
+
+
+
+{}
+
+{s-5-5-4!The Special menu}
+
+
+
+    Line up shape
+
+    This creates shapes from objects (see section s-5-6 ).
+
+    Center on drawing
+
+    This  centers the  drawing in  the  window. You  can use  this
+    option after  reducing the magnification, since  the reduction
+    may cause the  drawing to disappear outside  the boundaries of
+    the window.
+
+    Flip poly and spline
+
+    You can use this to  convert objects created using polygons to
+    ones that use splines and vice versa.
+
+    Undo rotation
+
+    This resets the object to its original rotation.
+
+    Reasonable size
+
+    This resets the size of images to their original size. It also
+    resets the size of text to its nearest full point-size.
+
+    Convert to gray
+
+    This converts  the colours  of an object  to gray  shades. The
+    gray shades are derived from the red/green/blue colour values.
+    This is useful  when porting a drawing from  a colour terminal
+    to a black and white terminal.
+
+    Set gray component
+
+    This feature is only used when porting a drawing from a colour
+    terminal to  a black  and white terminal.  It will  change the
+    gray shade components of the  current object's fill and stroke
+    colour leaving  the red/green/blue values untouched.  They are
+    set to  the current fill  and stroke  gray shade which  can be
+    selected using the gray pallet (see F-4 ).
+
+
+
+
+{}
+
+{s-5-5-5!The font menu}
+
+
+This menu allows you  to change the font of text  objects. You can
+select  any of  the  LaserWriter compatible  fonts.  You can  also
+select left, right or center adjustment of the text (this only has
+an effect when the object contains more than one line of text).
+
+{}
+
+{s-5-5-6!The magnification menu}
+
+This menu allows you to select one of the following magnifications
+to view your drawing: 0.25, 0.5, 1, 1.5, 2, 3, 4, 5.
+
+--- FIGURE F-9  ---
+
+
+
+
+{}
+
+{s-5-5!The menus}
+
+Accessing the menus                                   s-5-5-1 
+The file menu                                         s-5-5-2 
+The edit menu                                         s-5-5-3 
+The Special menu                                      s-5-5-4 
+The font menu                                         s-5-5-5 
+The magnification menu                                s-5-5-6 
+
+{}
+
+{s-5-6!Creating shapes from groups}
+
+
+It is possible to make a grouped object solid (see F-8 ). This
+means  that the  path defined  by the  members of  the group  will
+define shape of a  new object. This way you can  create odd shaped
+objects which may even have holes in them.
+
+The  way the  group  members  define the  shape  of  the group  is
+dependent on the direction and ordering  of the lines or shapes in
+the group. Since  the direction and ordering of  the drawn objects
+is  arbitrary, forming  solid objects  from groups  of arbitrarily
+related objects may  have very unpredictable results.  The Line up
+Shapes item  of the Special  menu will alleviate this  problem. It
+coordinates the direction  and ordering of lines and  arcs so that
+the shape they form has a single direction and it then attempts to
+connect them together into a solid object.
+Refer  to F-9  which shows  you how  to create  a solid  shape
+following these steps:
+
+1)  Draw the lines forming the  object. The lines have arrow heads
+    in this example to show the way they are lined up in step two.
+
+2)  Select  all the  lines  and  select Line  up  Shapes from  the
+    Special menu.  The unified  direction of the  arrows indicates
+    that the object is now lined up properly.
+
+3)  Group the  objects and make the  group solid. The result  is a
+    solid shape.
+
+
+
+
+Using these shapes  you can easily create drawings  which may have
+been very difficult or impossible  with other drawing tools. These
+types of shapes are used in HyperNeWS to define window shapes.
+
+{}
+
+{s-5-7!Printing Drawings}
+
+You  can print  a  drawing  by calling  the  drawps program  which
+translates a drawing file into  a PostScript file. The program may
+take the following flags:
+
+1)  -scale value. Scale the drawing.
+
+2)  -news. Generate GoodNeWS compatible PostScript.
+
+3)  -pict. Don't include images.
+
+4)  -latex. Generate PostScript  which can be included  in a LaTeX
+    document using the special command with the psfile argument.
+
+You can  send output from  drawps to a laserprinter.  This command
+prints a drawing scaled to 0.5 times its original size.
+
+
+drawps -scale 0.5 < mydrawing.draw | lpr
+
+
+
+
+{}
+
+{s-5!Using the drawing tool}
+
+Introduction                                            s-5-1 
+Creating objects                                        s-5-2 
+Selecting objects                                       s-5-3 
+Editing objects                                         s-5-4 
+The menus                                               s-5-5 
+Creating shapes from groups                             s-5-6 
+Printing Drawings                                       s-5-7 
+
+{}
+
+{s-6!Generating graphs}
+
+
+
+--- FIGURE F-10  ---
+
+You can generate graphs given a set of data points using the plot2
+program. The format  of the input file is  fairly straight forward
+and is explained with the help of some examples which can be found
+in the  directory: /usr/GoodNeWS/plot.  The graph of  F-10 was
+generated  from this  directory using  the data  file exam.3.data.
+Your type of graph can be:
+
+
+line, thinline, bars, dots, smalldots, cross, blocks
+
+
+.You can also specify the title, width, height, labels etc. of the
+graph. The output of  drawps is a drawing which you  can load (and
+edit) in the drawing tool as well as include in a LaTeX document.
+
+{}
+
+{s-7!Editing Chess positions}
+
+You can  use the  program chessedit to  edit chess  positions. The
+individual  pieces  and  the  board are  all  drawings  which  are
+combined into a single drawing  representing a chess position. You
+can save the chess positions as a  drawing in a file. You can then
+load this drawing into  the drawing tool or you can  include it in
+your LaTeX document (see F-11 ).
+
+--- FIGURE F-11  ---
+
+
+
+
+{}
+
+{s-8!Bug List}
+
+This section is included  to list some of the bugs  that have been
+found in GoodNeWS  and to give you  a work around in  case you run
+into any of them.
+
+-   You  may sometimes  be  left  with a  menu  up  on the  screen
+    although none of the buttons on  the mouse are pressed. To get
+    rid of this suspended menu click on any of the mouse buttons.
+
+-   Once in a while when you are in the drawing tool and you Group
+    a set of objects and Rotate the group, you may notice that the
+    objects  get  distorted.  To  work around  this,  simply  Undo
+    Rotation  of  the objects  and  you  will have  your  original
+    undistorted  objects back.  Unfortunately,  this  fix may  not
+    always work.
+
+
+
+
+{}
+
+{main!GoodNeWS1.3 User Guide
+}
+
+Introduction                                              s-1 
+Getting started                                           s-2 
+The GoodNeWS root menu                                    s-3 
+Using the LaTeX previewer                                 s-4 
+Using the drawing tool                                    s-5 
+Generating graphs                                         s-6 
+Editing Chess positions                                   s-7 
+Bug List                                                  s-8 
+
+{}
+
+
+{f-1!}
+
+This might be a different directory on your system. Please consult
+your system manager.
+
+{}
+
+{f-2!}
+
+dvi2ps is distributed in the directory ${GNHOME}/bin
+
+{}
+
+{f-3!}
+
+This applies only to the  GoodNeWS terminal windows. In general an
+application specific menu  is shown when the left  mouse button is
+clicked in the window contents.
+
+{}
+
+{f-4!}
+
+Murphy was an optimist.
+
+{}
+
+{f-5!}
+
+This document was produced using GoodNeWS
+
+{}
+
+
+{gloss}
+
+NeWS  SUN's Network Extensible Windowing System.  It is PostScript-based and forms part of the X/NeWS windowing system since Fall 1989
+
+Turing Institute A not-for profit company, whose goals include research and training in Artificial Intelligence and related subjects.  The Institute is entirely self-funded.  Income from commercial use of GoodNeWS and HyperNeWS funds our research programme.
+
+LaTeX A document processor, developed by Leslie Lamport and based on Knuth's TeX system.  It is becoming a standard for Academic publishing, and is available at no charge from a variety of sources.  Paper output of the GoodNeWS and HyperNeWS manuals is formatted by LaTeX.
+
+PostScript Adobe's page description language.  Used as the basis of the NeWS system.  It is somewhat like a combination of Lisp and Forth, with a host of built-in graphics routines.
+
+EPSF  Encapsulated PostScript Format.  A PostScript format for storing embedded graphics.
+
+OpenLook OpenLook is SUN's proposal for a standard graphical user interface.
+
+{}
+
+
+{F-1!An example of an edit menu.}
+/users/tim/Docs/SGML/HNMan/Draw/editmenu.draw
+{}
+
+{F-2!An example of a GoodNeWS window}
+/users/tim/Docs/SGML/HNMan/Draw/window.draw
+{}
+
+{F-3!The scrabble program}
+/users/tim/Docs/SGML/HNMan/Draw/scrabble.draw
+{}
+
+{F-4!The gray pallet}
+/users/tim/Docs/SGML/HNMan/Draw/graypallet.draw
+{}
+
+{F-5!The GoodNeWS drawing tool}
+/users/tim/Docs/SGML/HNMan/Draw/drawwindow.draw
+{}
+
+{F-6!The drawing tool's panel}
+/users/tim/Docs/SGML/HNMan/Draw/drawpanel.draw
+{}
+
+{F-7!The object types}
+/users/tim/Docs/SGML/HNMan/Draw/drawshapes.draw
+{}
+
+{F-8!An example of a drawing created using shapes}
+/users/tim/Docs/SGML/HNMan/Draw/shapeexam.draw
+{}
+
+{F-9!An example of a GoodNeWS window}
+/users/tim/Docs/SGML/HNMan/Draw/shapeexam2.draw
+{}
+
+{F-10!An example of a graph created using plot2}
+/users/tim/Docs/SGML/HNMan/Draw/exam.3.draw
+{}
+
+{F-11!An example of a Chess position created using chessedit}
+/users/tim/Docs/SGML/HNMan/Draw/chess.draw
+{}
+
+{index!Index}

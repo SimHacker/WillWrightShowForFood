@@ -1,0 +1,238 @@
+BeginDrawing
+MX 0 0 400 408 false BL false WH 1 DR [
+MX 40 0 7.101 23.997 true BL false WH 1 /Times-Roman /Left [(a)] TE
+MX 88 0 8 23.997 true BL false WH 1 /Times-Roman /Left [(b)] TE
+MX 136 0 7.101 23.997 true BL false WH 1 /Times-Roman /Left [(c)] TE
+MX 184 0 8 23.997 true BL false WH 1 /Times-Roman /Left [(d)] TE
+MX 232 0 7.101 23.997 true BL false WH 1 /Times-Roman /Left [(e)] TE
+MX 280 0 6 23.997 true BL false WH 1 /Times-Roman /Left [(f)] TE
+MX 328 0 8 23.997 true BL false WH 1 /Times-Roman /Left [(g)] TE
+MX 376 0 8 23.997 true BL false WH 1 /Times-Roman /Left [(h)] TE
+MX 0 40 8 23.997 true BL false WH 1 /Times-Roman /Left [(1)] TE
+MX 0 88 8 23.997 true BL false WH 1 /Times-Roman /Left [(2)] TE
+MX 0 136 8 23.997 true BL false WH 1 /Times-Roman /Left [(3)] TE
+MX 0 184 8 23.997 true BL false WH 1 /Times-Roman /Left [(4)] TE
+MX 0 232 8 23.997 true BL false WH 1 /Times-Roman /Left [(5)] TE
+MX 0 280 8 23.997 true BL false WH 1 /Times-Roman /Left [(6)] TE
+MX 0 328 8 23.997 true BL false WH 1 /Times-Roman /Left [(7)] TE
+MX 0 376 8 23.997 true BL false WH 1 /Times-Roman /Left [(8)] TE
+MX 16 312 384 96 false BL false WH 1 DR [
+MX 0 0 336 48 false BL false WH 1 DR [
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+MX 48 48 336 48 false BL false WH 1 DR [
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+] ME
+MX 16 216 384 96 false BL false WH 1 DR [
+MX 0 0 336 48 false BL false WH 1 DR [
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+MX 48 48 336 48 false BL false WH 1 DR [
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+] ME
+MX 16 120 384 96 false BL false WH 1 DR [
+MX 0 0 336 48 false BL false WH 1 DR [
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+MX 48 48 336 48 false BL false WH 1 DR [
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+] ME
+MX 16 24 384 96 false BL false WH 1 DR [
+MX 0 0 336 48 false BL false WH 1 DR [
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+MX 48 48 336 48 false BL false WH 1 DR [
+MX 192 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 96 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 288 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+MX 0 0 48 48 false BL true 0.731 0.731 0.731 0.731 1 RE
+] ME
+] ME
+MX 16 24 384 384 true BL false WH 1 RE
+0.294 0 0 0.277 68 220 136 144 false BL false WH 1 DR [
+MX 0 0 136 144 false BL false WH 1 DR [
+MX 24 112 20 24 true BL true WH 1 [[0 8] [4 0] [16 0] [16 8] [20 8] [0 24]] PO
+MX 0 0 136 128 true BL true WH 1 [[32 0] [136 0] [136 24] [128 56] [112 88] [96 108] [72 124] [48 128] [40 128] [24 112] [8 72] [0 64] [0 48] [8 40] [24 40] [44 56] [56 56] [52 36] [32 16]] PO
+MX 32 116 24 28 true BL true WH 1 [[0 12] [8 0] [16 4] [24 8] [8 20] [0 28]] PO
+MX 32 80 16 8 true BL true BL 1 [[4 8] [16 4] [8 4] [4 0] [0 4]] PO
+MX 8 52 8 4 true BL true BL 1 [[8 4] [4 4] [0 0] [4 0]] PO
+MX 16 40 8 4 true BL true BL 1 [[8 4] [4 4] [0 0] [4 0]] PO
+MX 60 56 -24 4 true BL false WH 1 0 AR
+MX 40 112 16 12 false BL true WH 1 RE
+MX 72 12 56 100 true BL true WH 1 [[0 100] [16 92] [32 72] [48 40] [56 12] [56 0] [52 0] [52 12] [44 40] [28 72] [8 92] [0 96]] PO
+] ME
+] ME
+0.294 0 0 0.277 164 76 136 144 false BL false WH 1 DR [
+MX 0 0 136 144 false BL false WH 1 DR [
+MX 0 0 136 144 false BL false WH 1 DR [
+MX 24 112 20 24 true WH true BL 1 [[0 8] [4 0] [16 0] [16 8] [20 8] [0 24]] PO
+MX 0 0 136 128 true WH true BL 1 [[32 0] [136 0] [136 24] [128 56] [112 88] [96 108] [72 124] [48 128] [40 128] [24 112] [8 72] [0 64] [0 48] [8 40] [24 40] [44 56] [56 56] [52 36] [32 16]] PO
+MX 32 116 24 28 true WH true BL 1 [[0 12] [8 0] [16 4] [24 8] [8 20] [0 28]] PO
+MX 32 80 16 8 true WH true WH 1 [[4 8] [16 4] [8 4] [4 0] [0 4]] PO
+MX 8 52 8 4 true WH true WH 1 [[8 4] [4 4] [0 0] [4 0]] PO
+MX 16 40 8 4 true WH true WH 1 [[8 4] [4 4] [0 0] [4 0]] PO
+MX 60 56 -24 4 true WH false WH 1 0 AR
+MX 40 112 16 12 false BL true BL 1 RE
+MX 72 12 56 100 true WH true WH 1 [[0 100] [16 92] [32 72] [48 40] [56 12] [56 0] [52 0] [52 12] [44 40] [28 72] [8 92] [0 96]] PO
+] ME
+] ME
+] ME
+0.384 0 0 0.454 308 76 104 88 false BL false WH 1 DR [
+MX 0 0 104 88 false BL false WH 1 DR [
+MX 14 0 76 87.995 false BL false WH 1 DR [
+MX 0 0 76 87.995 false BL false WH 1 DR [
+0.788 0 0 0.73 0 0 96 120 true WH true BL 1 [[24 0] [96 0] [96 8] [88 16] [88 24] [80 32] [80 96] [88 104] [88 120] [76 120] [76 108] [60 108] [60 120] [36 120] [36 108] [20 108] [20 120] [8 120] [8 104] [16 96] [16 32] [8 24] [8 16] [0 8] [0 0]] PO
+0.788 0 0 0.73 12.663 70.395 64 0 true WH true BL 1 0 LI
+0.788 0 0 0.73 12.663 23.463 64 0 true WH true BL 1 0 LI
+] ME
+] ME
+MX 0 0 104 88 false BL false WH 1 DR [
+MX 0 0 104 88 false BL false WH 1 RE
+] ME
+] ME
+] ME
+0.431 0 0 0.388 308 220 92.625 103 false BL false WH 1 DR [
+MX 0 0 92.625 103 false BL false WH 1 DR [
+MX -1 0 96 80 true BL true BL 1 [[0 0] [8 0] [96 0] [88 8] [60 12] [68 32] [56 64] [88 64] [80 72] [56 80] [48 80] [44 80] [40 80] [16 72] [8 64] [40 64] [28 32] [36 12] [8 8]] SP
+MX 34.31 79 24 24 true BL true BL 1 OV
+MX 42.31 75 8 11 false BL true BL 1 RE
+] ME
+] ME
+0.454 0 0 0.388 20 268 88 103 false BL false WH 1 DR [
+MX 0 0 88 103 false BL false WH 1 DR [
+MX -4 0 96 80 true BL true WH 1 [[0 0] [8 0] [96 0] [88 8] [60 12] [68 32] [56 64] [88 64] [80 72] [56 80] [48 80] [44 80] [40 80] [16 72] [8 64] [40 64] [28 32] [36 12] [8 8]] SP
+MX 31.31 79 24 24 true BL true WH 1 OV
+MX 39.31 75 8 11 false BL true WH 1 RE
+] ME
+] ME
+0.416 0 0 0.416 116 268 95.996 96 false BL false WH 1 DR [
+MX 0 0 95.996 96 false BL false WH 1 DR [
+MX 32 64 32 32 true BL true WH 1 RE
+MX 64 96 -32 -32 true BL true WH 1 0 LI
+MX 32 96 32 -32 true BL true WH 1 0 LI
+-0.996 0 0 1 95.996 20 48 59 false BL false WH 1 DR [
+MX 0 0 48 60 true BL true WH 1 [[24 0] [0 24] [0 48] [20 60] [36 52] [48 24] [48 0] [48 0]] SP
+] ME
+MX 0 20 48 60 true BL true WH 1 [[24 0] [0 24] [0 48] [20 60] [36 52] [48 24] [48 0] [48 0]] SP
+MX 16 20 64 16 true BL true WH 1 OV
+MX 16 8 64 20 false BL true WH 1 [[0 20] [4 0] [60 0] [64 20]] PO
+MX 20 0 56 16 true BL true WH 1 OV
+MX 16 28 4 -20 true BL true WH 1 0 LI
+MX 80 28 -4 -20 true BL true WH 1 0 LI
+MX 40 20 16 8 true BL true BL 1 [[0 4] [8 8] [16 4] [8 0]] PO
+MX 17 15 8 9 true BL true BL 1 [[0 9] [8 7] [2 0]] PO
+MX 73 15 6 9 true BL true BL 1 [[0 7] [6 9] [4 0]] PO
+] ME
+] ME
+0.404 0 0 0.412 68 28 99 97 false BL false WH 1 DR [
+MX 2 28 92 63 true WH true BL 1 [[16 1] [4 46] [0 56] [12 48] [27 6] [20 50] [22 61] [29 51] [40 8] [42 51] [47 63] [53 50] [57 9] [63 50] [69 61] [73 49] [67 6] [82 46] [92 56] [80 0]] PO
+MX 18 20 64 16 true WH true BL 1 OV
+MX 18 8 64 20 false BL true BL 1 [[0 20] [4 0] [60 0] [64 20]] PO
+MX 22 0 56 16 true WH true BL 1 OV
+MX 18 28 4 -20 true WH true BL 1 0 LI
+MX 82 28 -4 -20 true WH true BL 1 0 LI
+MX 42 20 16 8 true WH true WH 1 [[0 4] [8 8] [16 4] [8 0]] PO
+MX 19 15 8 9 true WH true WH 1 [[0 9] [8 7] [2 0]] PO
+MX 75 15 6 9 true WH true WH 1 [[0 7] [6 9] [4 0]] PO
+MX 0 77 10 11 true WH true BL 1 OV
+MX 19 83 10 11 true WH true BL 1 OV
+MX 44 86 10 11 true WH true BL 1 OV
+MX 66 85 10 11 true WH true BL 1 OV
+MX 89 78 10 11 true WH true BL 1 OV
+] ME
+0.416 0 0 0.416 212 28 95.996 96 false BL false WH 1 DR [
+MX 0 0 95.996 96 false BL false WH 1 DR [
+MX 32 64 32 32 true WH true BL 1 RE
+MX 64 96 -32 -32 true WH true BL 1 0 LI
+MX 32 96 32 -32 true WH true BL 1 0 LI
+-0.996 0 0 1 95.996 20 48 60 true WH true BL 1 [[24 0] [0 24] [0 48] [20 60] [36 52] [48 24] [48 0] [48 0]] SP
+MX 0 20 48 60 true WH true BL 1 [[24 0] [0 24] [0 48] [20 60] [36 52] [48 24] [48 0] [48 0]] SP
+MX 16 20 64 16 true WH true BL 1 OV
+MX 16 8 64 20 false BL true BL 1 [[0 20] [4 0] [60 0] [64 20]] PO
+MX 20 0 56 16 true WH true BL 1 OV
+MX 16 28 4 -20 true WH true BL 1 0 LI
+MX 80 28 -4 -20 true WH true BL 1 0 LI
+MX 40 20 16 8 true BL true WH 1 [[0 4] [8 8] [16 4] [8 0]] PO
+MX 17 15 8 9 true BL true WH 1 [[0 9] [8 7] [2 0]] PO
+MX 73 15 6 9 true BL true WH 1 [[0 7] [6 9] [4 0]] PO
+] ME
+] ME
+0.454 0 0 0.388 68 316 88 103 false BL false WH 1 DR [
+MX 0 0 88 103 false BL false WH 1 DR [
+MX -4 0 96 80 true BL true WH 1 [[0 0] [8 0] [96 0] [88 8] [60 12] [68 32] [56 64] [88 64] [80 72] [56 80] [48 80] [44 80] [40 80] [16 72] [8 64] [40 64] [28 32] [36 12] [8 8]] SP
+MX 31.31 79 24 24 true BL true WH 1 OV
+MX 39.31 75 8 11 false BL true WH 1 RE
+] ME
+] ME
+0.384 0 0 0.454 356 28 104 88 false BL false WH 1 DR [
+MX 0 0 104 88 false BL false WH 1 DR [
+MX 14 0 76 87.995 false BL false WH 1 DR [
+MX 0 0 76 87.995 false BL false WH 1 DR [
+0.788 0 0 0.73 0 0 96 120 true WH true BL 1 [[24 0] [96 0] [96 8] [88 16] [88 24] [80 32] [80 96] [88 104] [88 120] [76 120] [76 108] [60 108] [60 120] [36 120] [36 108] [20 108] [20 120] [8 120] [8 104] [16 96] [16 32] [8 24] [8 16] [0 8] [0 0]] PO
+0.788 0 0 0.73 12.663 70.395 64 0 true WH true BL 1 0 LI
+0.788 0 0 0.73 12.663 23.463 64 0 true WH true BL 1 0 LI
+] ME
+] ME
+MX 0 0 104 88 false BL false WH 1 DR [
+MX 0 0 104 88 false BL false WH 1 RE
+] ME
+] ME
+] ME
+0.404 0 0 0.412 164 316 99 97 false BL false WH 1 DR [
+MX 0 0 99 97 false BL false WH 1 DR [
+MX 2 28 92 63 true BL true WH 1 [[16 1] [4 46] [0 56] [12 48] [27 6] [20 50] [22 61] [29 51] [40 8] [42 51] [47 63] [53 50] [57 9] [63 50] [69 61] [73 49] [67 6] [82 46] [92 56] [80 0]] PO
+MX 18 20 64 16 true BL true WH 1 OV
+MX 18 8 64 20 false BL true WH 1 [[0 20] [4 0] [60 0] [64 20]] PO
+MX 22 0 56 16 true BL true WH 1 OV
+MX 18 28 4 -20 true BL true WH 1 0 LI
+MX 82 28 -4 -20 true BL true WH 1 0 LI
+MX 42 20 16 8 true BL true BL 1 [[0 4] [8 8] [16 4] [8 0]] PO
+MX 19 15 8 9 true BL true BL 1 [[0 9] [8 7] [2 0]] PO
+MX 75 15 6 9 true BL true BL 1 [[0 7] [6 9] [4 0]] PO
+MX 0 77 10 11 true BL true WH 1 OV
+MX 19 83 10 11 true BL true WH 1 OV
+MX 44 86 10 11 true BL true WH 1 OV
+MX 66 85 10 11 true BL true WH 1 OV
+MX 89 78 10 11 true BL true WH 1 OV
+] ME
+] ME
+0.454 0 0 0.388 308 316 88 103 false BL false WH 1 DR [
+MX 0 0 88 103 false BL false WH 1 DR [
+MX -4 0 96 80 true BL true WH 1 [[0 0] [8 0] [96 0] [88 8] [60 12] [68 32] [56 64] [88 64] [80 72] [56 80] [48 80] [44 80] [40 80] [16 72] [8 64] [40 64] [28 32] [36 12] [8 8]] SP
+MX 31.31 79 24 24 true BL true WH 1 OV
+MX 39.31 75 8 11 false BL true WH 1 RE
+] ME
+] ME
+0.431 0 0 0.388 356 172 92.625 103 false BL false WH 1 DR [
+MX 0 0 92.625 103 false BL false WH 1 DR [
+MX -1 0 96 80 true BL true BL 1 [[0 0] [8 0] [96 0] [88 8] [60 12] [68 32] [56 64] [88 64] [80 72] [56 80] [48 80] [44 80] [40 80] [16 72] [8 64] [40 64] [28 32] [36 12] [8 8]] SP
+MX 34.31 79 24 24 true BL true BL 1 OV
+MX 42.31 75 8 11 false BL true BL 1 RE
+] ME
+] ME
+] ME
+EndDrawing

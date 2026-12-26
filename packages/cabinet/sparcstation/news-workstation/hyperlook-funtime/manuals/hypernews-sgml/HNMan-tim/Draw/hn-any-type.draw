@@ -1,0 +1,8 @@
+BeginDrawing
+MX 0 0 369.6348 394.4999 false BL false WH 1 DR [
+MX 0 370.5 6 23.9999 true BL false WH 1 /Times-Roman /Left [()] TE
+MX 24 370.5 6 23.9999 true BL false WH 1 /Courier /Left [()] TE
+MX 144 306.5 6 23.9999 true BL false WH 1 /Courier /Left [()] TE
+MX 139.3652 0 230.2695 203.9999 true BL false WH 1 /Courier /Left [(typedef enum {) (        hn_number_type,) (        hn_boolean_type,) (        hn_string_type,) (        hn_name_type,) (        hn_array_type,) (        hn_null_type,) (        hn_message_type,) (        hn_object_type) (} hn_any_type;)] TE
+] ME
+EndDrawing

@@ -1,0 +1,107 @@
+BeginDrawing
+MX 0 0 532.25 564 false BL false WH 1 DR [
+MX 244 0 48 564 true BL true WH 1 RE
+MX 244 420 48 144 false BL false WH 1 DR [
+MX 0 120 24 24 true BL true WH 1 RE
+MX 24 120 24 24 true BL true WH 1 RE
+MX 0 96 24 24 true BL true WH 1 RE
+MX 24 96 24 24 true BL true WH 1 RE
+MX 0 72 24 24 true BL true WH 1 RE
+MX 24 72 24 24 true BL true WH 1 RE
+MX 0 48 24 24 true BL true WH 1 RE
+MX 24 48 24 24 true BL true WH 1 RE
+MX 4 140 16 -16 true BL true WH 1 0 LI
+MX 4 140 0 -8 true BL true WH 1 0 LI
+MX 4 140 8 0 true BL true WH 1 0 LI
+MX 12 140 -8 -8 true BL true WH 1 0 LI
+MX 29 120 11.55 23.998 true BL false WH 1 /Times-Roman /Left [(A)] TE
+MX 4 100 16 16 true BL true WH 1 0 LI
+MX 28 116 16 -16 true BL false WH 1 0 AR
+MX 4 76 16 16 true BL true WH 1 RE
+MX 28 76 16 16 true BL true WH 1 4 RR
+MX 4 52 16 16 true BL true WH 1 OV
+MX 28 52 16 16 true BL true WH 1 90 40 PI
+MX 0 24 24 24 true BL true WH 1 RE
+MX 24 24 24 24 true BL true WH 1 RE
+MX 4 28 16 16 true BL true WH 1 [[0 16] [0 0] [8 0] [8 8] [16 16]] PO
+MX 28 28 16 16 true BL false WH 1 [[0 0] [0 8] [4 12] [8 8] [12 4] [16 8] [16 16]] SP
+MX 0 0 24 24 true BL true 0.418 0.418 0.418 0.418 1 RE
+MX 24 0 24 24 true BL true WH 1 RE
+] ME
+MX 244 280 48 60 false BL false WH 1 DR [
+MX 0 60 48 0 true BL true WH 1 0 LI
+MX 8 36 32 0 true BL true WH 1 1 LI
+MX 8 24 32 0 true BL true WH 1 2 LI
+MX 8 12 32 0 true BL true WH 1 3 LI
+MX 0 0 48 0 true BL true WH 1 0 LI
+MX 4 44 40 8 true BL true BL 1 RE
+MX 8 48 32 0 true WH true WH 1 0 LI
+] ME
+MX 244 356 48 48 false BL false WH 1 DR [
+MX 0 24 24 24 true BL true BL 1 RE
+MX 24 24 24 24 true BL true WH 1 RE
+MX 0 0 24 24 true BL true BL 1 RE
+MX 24 0 24 24 true BL true BL 1 RE
+MX 4 28 16 16 true BL true WH 1 OV
+MX 4 4 16 16 true WH true BL 1 OV
+MX 24 48 0 -48 true WH true WH 1 0 LI
+MX 48 24 -48 0 true WH true WH 1 0 LI
+] ME
+MX 244 196 48 60 false BL false WH 1 DR [
+MX 0 60 48 0 true BL true WH 1 0 LI
+MX 8 36 32 0 true BL true WH 2 0 LI
+MX 8 24 32 0 true BL true WH 4 0 LI
+MX 8 12 32 0 true BL true WH 8 0 LI
+MX 0 0 48 0 true BL true WH 1 0 LI
+MX 4 44 40 8 true BL true BL 1 RE
+MX 8 48 32 0 true WH true WH 1 0 LI
+] ME
+MX 252 132 30.222 43.998 true BL false WH 8 /Times-Roman /Left [(grid:) (8)] TE
+MX 244 180 48 0 true BL true WH 1 0 LI
+MX 244 132 48 0 true BL true WH 1 0 LI
+MX 244 88 48 0 true BL true WH 1 0 LI
+MX 252 88 27.55 43.998 true BL false WH 8 /Times-Roman /Left [(ang:) (10)] TE
+MX 244 44 48 0 true BL true WH 1 0 LI
+MX 252 44 36.43 43.998 true BL false WH 8 /Times-Roman /Left [(scale:) (1)] TE
+MX 0 540 99.598 23.998 true BL false WH 1 /Helvetica /Left [(Select objects)] TE
+MX 108 552 124 0 true BL true WH 1 2 LI
+MX 0 516 30.238 23.998 true BL false WH 1 /Helvetica /Left [(Line)] TE
+MX 36 528 196 0 true BL true WH 1 2 LI
+MX 0 492 72.03 23.998 true BL false WH 1 /Helvetica /Left [(Rectangle)] TE
+MX 80 504 152 0 true BL true WH 1 2 LI
+MX 0 468 40.878 23.998 true BL false WH 1 /Helvetica /Left [(Circle)] TE
+MX 48 480 184 0 true BL true WH 1 2 LI
+MX 0 444 57.806 23.998 true BL false WH 1 /Helvetica /Left [(Polygon)] TE
+MX 64 456 168 0 true BL true WH 1 2 LI
+MX 0 420 44.462 23.998 true BL false WH 1 /Helvetica /Left [(Image)] TE
+MX 48 432 184 0 true BL true WH 1 2 LI
+MX 0 380 148.477 23.998 true BL false WH 1 /Helvetica /Left [(Solid/Hollow selector)] TE
+MX 152 392 80 0 true BL true WH 1 2 LI
+MX 0 352 182.285 23.998 true BL false WH 1 /Helvetica /Left [(Stroke/No Stroke selector)] TE
+MX 188 364 44 0 true BL true WH 1 2 LI
+MX 0 308 125.39 23.998 true BL false WH 1 /Helvetica /Left [(Line type selector)] TE
+MX 136 320 96 0 true BL true WH 1 2 LI
+MX 0 228 132.493 23.998 true BL false WH 1 /Helvetica /Left [(Line width selector)] TE
+MX 140 240 92 0 true BL true WH 1 2 LI
+MX 0 144 123.582 23.998 true BL false WH 1 /Helvetica /Left [(Grid size selector)] TE
+MX 128 156 104 0 true BL true WH 1 2 LI
+MX 0 104 132.493 23.998 true BL false WH 1 /Helvetica /Left [(Angle grid selector)] TE
+MX 136 116 96 0 true BL true WH 1 2 LI
+MX 0 60 104.926 23.998 true BL false WH 1 /Helvetica /Left [(Scale indicator)] TE
+MX 112 72 120 0 true BL true WH 1 2 LI
+MX 504 516 23.998 23.998 true BL false WH 1 /Helvetica /Left [(Arc)] TE
+MX 300 528 200 0 true BL true WH 1 1 LI
+MX 496 540 31.118 23.998 true BL false WH 1 /Helvetica /Left [(Text)] TE
+MX 300 552 192 0 true BL true WH 1 1 LI
+MX 340 492 191.197 23.998 true BL false WH 1 /Helvetica /Left [(Rounded corner Rectangle)] TE
+MX 300 504 36 0 true BL true WH 1 1 LI
+MX 504 468 23.118 23.998 true BL false WH 1 /Helvetica /Left [(Pie)] TE
+MX 300 480 200 0 true BL true WH 1 1 LI
+MX 484 444 44.462 23.998 true BL false WH 1 /Helvetica /Left [(Spline)] TE
+MX 300 456 180 0 true BL true WH 1 1 LI
+MX 460 379 68.443 23.998 true BL false WH 1 /Helvetica /Left [(Fill colour)] TE
+MX 300 391 152 0 true BL true WH 1 1 LI
+MX 438 352 94.25 23.998 true BL false WH 1 /Helvetica /Left [(Stroke colour)] TE
+MX 302 364 128 0 true BL true WH 1 1 LI
+] ME
+EndDrawing

@@ -9,6 +9,7 @@
 | `HyperLookScreenShots.pdf` | screen shots from the HyperLook manual |
 | `HyperLook-Product-Info.pdf` | the product information sheet |
 | [hyperlook-manual/](hyperlook-manual/README.md) | the manual in Markdown, corrected against the scans, a chapter at a time (chapter 5 so far), and the plan for an illustrated, accessible edition |
+| [hypernews-sgml/](hypernews-sgml/README.md) | the HyperNeWS 1.3 User Manual and the GoodNeWS manual in their original SGML, with the Turing Institute's translation rules, from the Turing tapes |
 | [hyperlook-manual-ocr/](hyperlook-manual-ocr/) | text of the HyperLook 1.5 manual, read with tesseract from the six scanned parts below (200 dpi, grey). Each page ends with a form feed. Figures are lost and some words are misread; check against the scans |
 
 ## On donhopkins.com

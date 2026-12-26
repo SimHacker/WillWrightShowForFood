@@ -1,0 +1,1123 @@
+% Automatically generated TeX from SGML
+
+\documentstyle[twoside,12pt,hn,makeidx,a4new]{article}
+
+\makeindex
+
+\raggedbottom
+\reversemarginpar
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+
+% Definitions for codeitems
+\newlength{\codeoff}
+\setlength{\codeoff}{1.2in}
+\newlength{\predoff}
+\setlength{\predoff}{0.5\codeoff}
+\newlength{\extramargin}
+\setlength{\extramargin}{0.5in}
+\addtolength{\oddsidemargin}{\extramargin}
+\addtolength{\marginparwidth}{\extramargin}
+\def\cf{\sf}
+\def\mymargin#1{\marginpar{\small\raggedright #1}}
+
+\def\codeitemlabel#1{\relax\makebox[\codeoff][r]{\cf#1}}
+\def\codeitem{\list{}{\labelwidth\codeoff \itemindent 0pt
+ \labelsep 18pt
+ \leftmargin\codeoff
+ \let\makelabel\codeitemlabel}}
+\let\endcodeitem\endlist
+
+\def\preditemlabel#1{\relax\makebox[\predoff][l]{\cf#1}}
+\def\preditem{\list{}{\labelwidth\predoff \itemindent 0pt
+  \labelsep 0in
+  \leftmargin \predoff
+  \let\makelabel\preditemlabel}}
+\let\endpreditem\endlist
+
+% pred name args
+\def\pred#1#2{
+\filbreak
+\item [{#1#2}]\
+}
+
+% proc name input-args output-args
+\def\proc#1#2#3{%
+\filbreak
+\item [#1] #2 {\cf #1} #3\par
+}
+\def\myinfo#1#2#3#4{
+\makebox[1in][r]{#1} % input args
+\ \ 
+\makebox[1.5in][l]{\cf{#2} #3}	% proc output args
+\ \ 
+\hfil
+\parbox[t]{3in}{\raggedright #4}}
+\input{picdef}
+\title{GoodNeWS1.3 User Guide}
+\author{The Turing Institute}
+\date{September 1989}
+\begin{document}
+\bibliographystyle{plain}
+\maketitle
+
+\cleardoublepage
+\pagestyle{myfooter}
+\def\myrighthead{
+{\sf Beta Release}\hrulefill GoodNeWS1.3 User Guide}
+\def\mylefthead{
+GoodNeWS1.3 User Guide\hrulefill{\sf Beta Release}
+}
+\markboth{}{}
+
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\cleardoublepage
+\section{Introduction}
+\label{sec:intro}
+\subsection{Purpose of the User Guide}
+\label{sec:purpose}
+
+The purpose of this document is to give an introduction to GoodNeWS
+(version 1.3).  GoodNeWS is a\index{NeWS} NeWS 
+based window interface developed at the\index{Turing Institute, The} Turing Institute
+GoodNeWS provides an additional windowing environment to NeWS
+which includes terminal emulators, graphics tools and a
+\LaTeX\ 
+ previewer.  
+
+
+GoodNeWS is different from the standard NeWS interface\index{Lite user
+interface}  (Lite). It uses a more comprehensible set of
+PostScript
+routines to implement its windows and tools. The result is a more
+consistent and easier to use user-interface. GoodNeWS is an extension of
+NeWS which means that it runs in the standard NeWS environment and
+that all existing NeWS programs can still be used.
+
+\subsection{Contents of the User Guide}
+\label{sec:contents}
+
+Here is a brief sketch of what is in this document:
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:start} }]\ 
+
+Explains how  to start GoodNeWS and how to use its windows and
+menus.
+\end{description}
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:rootmenu} }]\ 
+
+Describes the rootmenu and the software associated with it.
+\end{description}
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:tex} }]\ 
+
+Details the \LaTeX\   previewer.
+\end{description}
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:newsdraw} }]\ 
+
+Gives a description of the drawing tool.
+\end{description}
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:plot} }]\ 
+
+Describes a facility that plots graphs.
+\end{description}
+
+\begin{description}
+
+\item[{\sf Section~\ref{sec:chess} }]\ 
+
+Presents an application for editing chess positions graphically. .
+\end{description}
+
+
+
+For information about the internals of the GoodNeWS system, the
+GoodNeWS Programmer's Guide should be consulted.
+
+\subsection{The history of GoodNeWS}
+\label{sec:gnhistory}
+
+Version 1.0 of GoodNeWS\index{GoodNeWS!previous versions of} 
+was completed in April 1988. It provided an improved user interface to the
+NeWS system. At that time GoodNeWS completely replaced the existing
+NeWS PostScript software.  Most of the current GoodNeWS tools were
+developed using GoodNeWS version 1.0 and 1.1. During this time many
+problems with the standard NeWS server were discovered. We were able
+to fix most of these problems by patching up the server since we have a
+source license to NeWS. 
+
+
+In the past year we have found that there are a number of critical
+problems with this approach. Firstly,  we were not able to distribute the
+software due to copyright problems since we could not distribute our bug
+fixes\index{NeWS server, bug fixes}  to the server. Secondly, we found
+that
+most people using NeWS have developed software which runs under
+standard NeWS and which is therefore incompatible with  older versions
+of GoodNeWS.  
+
+
+In February 1989 we decided to advance GoodNeWS to version 1.2. This
+version runs under the standard NeWS environment and uses the
+standard NeWS server. It allows users to run GoodNeWS along with their
+own software which runs under standard NeWS. This means that the road
+is now free to distribute the software without legal constraints.  
+
+
+In September 1989 we ported GoodNeWS to the X/NeWS windowing
+environment, fixed some bugs and made some minor improvements.  This
+resulted in the current version --- GoodNeWS1.3
+
+
+We would like to make it clear  to Academic users that, altough we are
+willing to help you with any problems you may have using GoodNeWS,
+we can not accept any  responsibility for bugs\index{bugs!responsibility for}  and other problems.
+
+\subsection{The licencing of GoodNeWS}
+\label{sec:gnlicence}
+
+GoodNeWS\index{GoodNeWS!licencing}  has been released over the
+network.  It is available from a number of servers.  The Turing Institute
+owns the copyright on this software, and permits its use for Academic and
+Research use.  The software may not be incorporated in whole or in part
+into other software products without the written permission of the Institute.
+
+\subsection{Differences between GoodNeWS1.3
+and earlier versions}
+\label{sec:gndiffs}
+
+The main change is that GoodNeWS1.3\index{GoodNeWS!differences with previous versions}  runs under X/NeWS.  Other
+differences are:
+
+\begin{itemize}
+\item
+The drawing tools now accepts\index{EPSF} EPSF 
+files as objects, and can output in EPSF.  This provides much greater
+flexibility for input and output of graphics objects created with other
+software and on other programming systems.
+\item
+The drawing format changed significantly after version 1.0.  This should
+not affect users who started with GoodNeWS1.2 or later.
+\end{itemize}
+
+
+\subsection{The future of GoodNeWS}
+\label{sec:gnfuture}
+
+We anticpate that GoodNeWS1.3\index{GoodNeWS!future of} 
+will be the last major release of GoodNeWS.  We intend to merge the
+useful features of GoodNeWS, in particular the drawing tool, into
+HyperNeWS\index{HyperNeWS} \index{GoodNeWS!merging with
+HyperNeWS}  in the next release.  This will provide users with an integrated
+environment which can be used with X/NeWS applications provided by
+third parties.  At this stage we intend to provide the system with the look
+and feel of \index{OpenLook} OpenLook.
+
+\cleardoublepage
+\section{Getting started}
+\label{sec:start}
+\subsection{Setting environment parameters}
+\label{sec:params}
+
+Before you can start to use GoodNeWS\index{GoodNeWS!environment
+parameters}  you have to set  up some parameters in your {\em `.login' }
+file. If
+you are running under NeWS1.1 you will need to have your
+{\em NEWSHOME}\index{NEWSHOME}  variable set appropriately, if under
+X/NeWS then \index{XNEWSHOME} {\em XNEWSHOME}.  In addition the
+following lines should be added.
+\begin{quotation}
+{\sf setenv \index{GNHOME} GNHOME ``/usr/GoodNeWS1.2''\footnote{This might\\
+be a different directory\\
+on your system. Please consult your\\
+system manager.}\\
+setenv PATH ``\$\{PATH\} \$\{GNHOME\}/bin:''}\end{quotation}
+
+
+If you want to use the \LaTeX\  previewer (see Section~\ref{sec:tex}) you should make sure that you use the GoodNeWS
+version of \index{dvi2ps, location of} {\em dvi2ps}. \footnote{{\em dvi2ps}
+is distributed in the directory
+{\tt \$\{GNHOME\}/bin}}
+
+\subsection{Using GoodNeWS}
+\label{sec:usage}
+
+There are two ways in which you can use \index{GoodNeWS!starting
+up} GoodNeWS. Firstly you can run the standard news server and use
+any GoodNeWS program. This will cause the GoodNeWS system to be
+loaded the first time it is used. Secondly you can load the GoodNeWS
+system on startup. This is done by copying the file
+{\tt \$\{GNHOME\}/user.ps}\index{user.ps}  into your home directory.
+This will
+also replace your rootmenu with the GoodNeWS rootmenu and will set up
+NeWS as if you were running version 1.3 of GoodNeWS.
+
+\subsection{Using Menus}
+\label{sec:menus}
+
+
+\begin{figure}[htb]
+\hnspecial{509pt}{334pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/editmenu.draw}
+\caption{An example of an edit menu. \label{fig:editmenu} }
+
+\end{figure}
+Some people like pull-down menus\index{menus!pull-down}  better
+than \index{menus!pull-right} pull-right menus.  GoodNeWS
+provides both types of menus altough the pull-down version is currently
+only used in the HyperNeWS system.  Pull-right menus can be popped up
+using the right mouse button.  
+
+
+For those people who prefer the keyboard to the mouse, the
+keyboard\index{menus!keyboard equivalents}   can be used to
+execute some menu items quickly without using  the mouse (see
+Fig.~\ref{fig:editmenu}). The key corresponding to a menu
+action, a menu key, is indicated in the column to the right of the menu
+item. These menu keys of the form {\sf \#X} , are executed by typing  {\sf Left-X}. 
+Note that the menus that allow keyboard input require that you keep the 
+mouse in the window where the menu is popped up to enable you to use
+the menu keys.
+
+\subsection{Using Windows}
+\label{sec:windows]}
+
+
+\begin{figure}[htb]
+\hnspecial{593pt}{451pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/window.draw}
+\caption{An example of a GoodNeWS window \label{fig:window} }
+
+\end{figure}
+The windows used in GoodNeWS\index{windows!OpenLook, relation
+to}  loosely resemble
+OpenLook
+windows (see Fig.~\ref{fig:window}).  GoodNeWS makes use of
+the 3 button mouse to allow manipulation of the windows. Here are some
+of the things you can do:
+
+\begin{itemize}
+\item
+You can drag\index{windows!dragging}  the window
+by clicking the
+middle button of the  mouse in the window border.
+\item
+Windows are resized\index{windows!resizing}  by clicking the
+left
+button of the mouse in one of the window corners.
+\item
+You can bring up the window\index{windows!menus in}  menu
+by
+clicking the right button of the mouse  in the window border. This menu
+defines some function keys for manipulating the window such as  closing 
+it (shrinking it into an icon)\index{windows!iconizing}  or zapping
+it
+(killing it).
+\item
+You can bring a window\index{windows!bringing to front}  to
+the front
+by clicking in the window border with the left button of the mouse.
+\item
+When you close a window it is displayed as an Icon. You can open the
+window by  double clicking on the Icon.
+\item
+You can change the font and font\index{windows!setting
+fonts} \index{fonts!in windows}  size of the window by clicking the
+right  button of the mouse in the contents of the window. \footnote{This applies only to
+the GoodNeWS terminal windows. In general an application specific menu is shown when
+the left mouse button is clicked in the window contents.} Note that you can resize the
+window without changing the font size of the window. 
+\end{itemize}
+
+
+\subsection{Troubleshooting}
+\label{sec:trouble}
+
+When you are using GoodNeWS\index{troubleshooting} \index{GoodNeWS!troubleshooting}   many client processes will be connected to a single
+server. This can cause significant overhead when the screen is being
+redrawn. The result is that the mouse tends to  freeze\index{freezing,
+of
+cursor}  for several seconds. There is nothing you can do about this but
+wait or buy a faster machine. This might also occur when the server is
+performing a complex operation (like saving or loading a program or
+drawing). The only precaution that you can take is to close some 
+applications so that the overall overhead is reduced.   
+
+
+If Murphy's law strikes \footnote{ Murphy was an optimist.} and an error in
+the PostScript
+program occurs, a complicated and long execution trace will be printed in
+your console window. The windows belonging to the crashed program
+will be {\em dead} (they will no longer respond). To remove these
+windows\index{windows!cleaning dead} \index{cleaning up dead
+windows}  from the screen and to kill the crashed program you should use
+the {\sf CLeanUp} option from the {\sf Housekeeping} menu (see Section~\ref{sec:rootmenu}.
+
+\cleardoublepage
+\section{The GoodNeWS root menu}
+\label{sec:rootmenu}
+\subsection{Accessing the root menu}
+\label{Introduction}
+
+To access the rootmenu hold down the right mouse
+button\index{rootmenu, the} \index{menus!rootmenu, accessing} 
+in
+the root canvas (the background of the screen.
+
+\subsection{Housekeeping}
+\label{sec:housekeep}
+
+\index{menus!housekeeping} 
+\begin{description}
+
+\item[{\sf Cleanup }]\ 
+
+\index{menus!housekeeping!cleanup} This is only used
+when
+a program has crashed. An attempt is made to  remove the windows that
+belong to the crashed program and the background is redrawn.
+\item[{\sf Flush Images }]\ 
+
+GoodNeWS\index{menus!housekeeping!flush
+images} \index{flushing images} \index{images!flushing}  loads
+an
+image only when it displayed for the first time. The image is then stored in
+a cache. When the image is used again, GoodNeWS  can take it from the
+cache instead of reading it from disk. The {\sf Flush} command empties this
+cache.
+\item[{\sf Show Clipboard }]\ 
+
+This shows the GoodNeWS\index{menus!housekeeping!show
+clipboard} \index{clipboard!showing}  clipboard. You can copy and
+paste data and text between applications using the clipboard.
+\item[{\sf Exit GoodNeWS }]\ 
+
+This exits from\index{menus!housekeeping!exit
+goodnews} \index{GoodNeWS!exiting}  GoodNeWS.
+\end{description}
+
+
+\subsection{Terminal}
+\label{sec:terminal}
+
+\index{terminal emulators} 
+\begin{description}
+
+\item[{\sf Normal }]\ 
+
+\index{menus!terminal!normal} This starts a VT100
+terminal
+emulator.
+\item[{\sf Console }]\ 
+
+This starts a VT100\index{vt100}  console emulator.
+\end{description}
+
+
+\subsection{Demo}
+\label{sec:demo}
+
+
+\begin{description}
+
+\item[{\sf Pete's movie }]\ 
+
+This starts a \index{menus!demo!Pete's movie} {\em movie}
+starring Pete Mowforth. The powerful imaging operators of NeWS are
+used to display a sequence of digitized images. This demonstration runs
+on both colour as well as  black and white terminals but it is very slow in
+black and \index{movies} white  (approximately one frame per second).
+\item[{\sf Cheryl's pict }]\ 
+
+This \index{menus!demo!Cheryl's pict} demonstrates
+the
+use of colour images by displaying a picture of Cheryl Tiegs. Note that this
+picture as with all other  images can be displayed in black and white but is
+more impressive in colour.
+\item[{\sf Scrabble }]\ 
+
+
+\begin{figure}[htb]
+\hnspecial{768pt}{768pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/scrabble.draw}
+\caption{The scrabble program \label{fig:scrabble} }
+
+\end{figure}
+This starts a scrabble\index{scrabble} \index{menus!demo!scrabble}  game based on the paper ``the world's fastest
+scrabble program'' (see Fig.~\ref{fig:scrabble}).
+\end{description}
+
+
+\subsection{Tools}
+\label{sec:tools}
+
+
+\begin{description}
+
+\item[{\sf NeWS draw }]\ 
+
+This starts\index{menus!tools!newsdraw}  the GoodNeWS
+drawing tool  (see Section~\ref{sec:newsdraw}). You can use it to
+create complex drawings  with the advanced graphics capabilities of
+NeWS. Note that all of the figures in this documents were created using
+this tool.
+\item[{\sf Gray pallet }]\ 
+
+
+\begin{figure}[htb]
+\hnspecial{864pt}{207pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/graypallet.draw}
+\caption{The gray pallet \label{fig:graypallet} }
+
+\end{figure}
+You use this to select \index{menus!tools!gray
+pallet} \index{Gray palette} \index{palette!gray} gray shades
+ (see
+Fig.~\ref{fig:graypallet}). The gray shade  (or colour) can be
+copied to the clipboard or it can be used in the drawing tool.
+\item[{\sf Colour pallet }]\ 
+
+You use this to select\index{menus!tools!colour
+pallet} \index{palette!colour}  colours. The colour can be copied
+to
+the clipboard or it can be used in the drawing tool. A colour consists of 4
+components. The usual red, green and blue component\index{colours in
+GoodNeWS} \index{GoodNeWS!colours in}  plus a gray shade
+component. The gray shade component is used when you are using a
+black and white monitor. 
+\item[{\sf Colour triangle }]\ 
+
+You can\index{menus!tools!colour triangle}  also
+use this to
+select colours.  All colours are displayed in a red-green-blue triangle. The
+slider allows you to move the mouse in the triangle and select the desired 
+shade of the colour. Once you decide on a colour\index{colours,
+copying} \index{copying, colours}  you can again copy it into the  clipboard
+and use it in the drawing tool. 
+\item[{\sf Performance monitor }]\ 
+
+On a \index{menus!tools!performance monitor} colour
+monitor, this program shows the \index{system time} {\em sys} (blue),
+\index{user time} {\em user} (orange) and \index{nice time} {\em nice}
+(green) cpu
+times of your system. It uses three shades of gray to illustrate the same
+information on a black and white monitor.  It also gives a list of all the
+\index{users, list of logged in} users who are logged in to your system.
+\end{description}
+
+
+\cleardoublepage
+\section{Using the \LaTeX\  previewer}
+\label{sec:tex}
+\subsection{Introducing the previewer}
+\label{sec:la-intro}
+
+\index{\LaTeX\ !previewer} \LaTeX\  and GoodNeWS together provide
+a powerful document preparation environment \footnote{This document was produced
+using GoodNeWS}  This environment provides a previewer called
+\index{dvinews} {\em dvinews} plus utilities to include drawings into
+your 
+\LaTeX\    documents.
+
+\subsection{Including drawings in \LaTeX\  documents}
+\label{sec:la-inc}
+
+You can include drawings created by the \index{newsdraw} {\em newsdraw}
+drawing tool into \LaTeX\  documents, by adding a \index{special
+command} {\em special} command, which will insert the drawing into your
+document at the specified point.  For example:
+\begin{verbatim}
+\special{newsfile='arthur.draw',hoffset=190,voffset=5,
+		vscale=0.34,hscale=0.34}
+\end{verbatim}
+The
+\index{hoffset} \index{voffset} \index{hscale} \index{vscale} {\em hoffset,
+voffset, hscale} and {\em vscale} arguments set the scaling and offset of the
+drawing. These arguments are optional and  you can omit them at a first
+trial run. You can use the previewer to determine the correct parameter
+values. Click on the drawing while it is shown in the previewer and adjust
+its size to  the size you want. (see Section~\ref{sec:previewer}).
+
+\subsection{Using the previewer}
+\label{sec:previewer}
+
+To preview a document you must first produce a \index{dvi files} {\tt .dvi}
+file. If you have produced a {\tt .dvi} file successfully you can use {\em dvinews} to
+preview the document. To view your document you can type the
+command:
+\begin{verbatim}
+dvinews document.dvi
+\end{verbatim}
+The first time a TeX font is used, a corresponding PostScript
+font\index{fonts!postscript}  is created. This will cause some
+messages to be printed out about the fonts which are being created. Don't
+worry about it.
+
+
+When the window is shown it will display the first page of your document
+at the largest magnification. The menu of the previewer\index{previewer!menu}  window allows you to change the magnification and it allows
+you to move around in your document. Note that more than one page will
+be displayed when the magnification and the size of the window allow it.
+You can select a page by double clicking it when more than one page is
+visible.
+
+
+You can move to a specific page by typing the page number followed by a
+carriage return. You can also move forward or backward relative  to the
+current page by typing a number followed by '+' or '-' to move to the
+desired page.
+
+
+You can select a drawing\index{previewer!selecting drawings} 
+by
+clicking on it with the left mouse button. The drawing can then be
+resized\index{previewer!resizing drawings} \index{previewer!moving drawings}  and moved with the middle button. The
+corresponding {\em special'} command will be shown at the top of the window.
+You only need to copy this command into your {\tt .tex} file once you have
+established the correct placement of the drawing.
+
+\subsection{Printing \LaTeX\  documents with drawings}
+\label{sec:dvi2ps}
+
+You can again use the program \index{previewer!printing
+documents} \index{\LaTeX\ !printing documents} {\em dvi2ps} to translate
+{\tt .dvi}
+files  into PostScript. Make sure that you are using the GoodNeWS
+version of {\em dvi2ps}. This new \index{dvi2ps} {\em dvi2ps}, unlike
+the old one,
+will automatically  translate all your drawings into PostScript and insert
+them at the appropriate places in the resulting PostScript file\mbox{$\backslash$}footnote\{
+The program \index{drawps} {\em drawps} will translate individual drawings
+into PostScript (see Section~\ref{sec:drawps}). To print your
+\LaTeX\   document, use the command:
+\begin{verbatim}
+dvi2ps mydvifile | lpr
+\end{verbatim}
+
+\cleardoublepage
+\section{Using the drawing tool}
+\label{sec:newsdraw}
+\subsection{Introduction}
+\label{sec:draw-intro}
+
+
+\begin{figure}[htb]
+\hnspecial{744pt}{632pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/drawwindow.draw}
+\caption{The GoodNeWS drawing tool \label{fig:drawtool} }
+
+\end{figure}
+\begin{figure}[htb]
+\hnspecial{532pt}{564pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/drawpanel.draw}
+\caption{The drawing tool's panel \label{fig:drawpanel} }
+
+\end{figure}
+\begin{figure}[htb]
+\hnspecial{484pt}{659pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/drawshapes.draw}
+\caption{The object types \label{fig:drawshapes} }
+
+\end{figure}
+Most NeWS applications use drawings or are built using drawings. The
+drawing tool is called \index{newsdraw} {\em newsdraw} and forms a major
+part of GoodNeWS. It is essential that you become  familiar with it when
+you use GoodNeWS. The drawing tool\index{newsdraw!starting up} 
+can be started either from the GoodNeWS root menu or by typing (in a
+terminal window):
+\begin{verbatim}
+newsdraw
+\end{verbatim}
+The drawing tool works very much like MacDraw on the Macintosh. You
+can edit or create a drawing consisting of objects and images. There is no
+option (yet) for MacPaint type editing which would make the drawing tool
+most useful for technical drawings.  
+
+
+The drawing tool uses the PostScript imaging operators and allows you to
+scale or  rotate any drawing.  The tool is a very powerful one and it forms
+the basis of many other programs running under GoodNeWS. 
+
+\subsection{Creating objects}
+\label{sec:createobj}
+
+To \index{newsdraw} \index{drawings!creating
+objects} create a new object in your drawing:
+
+\begin{itemize}
+\item
+Select an object type on the panel (e.g. {\sf Rectangle}).
+\item
+Click at the desired location of your drawing window   and
+\index{drawings!dragging objects} drag the object to the appropriate
+size using the left button on the mouse.
+\item
+When you release the left mouse button the item will be drawn in the
+drawing  window.
+\end{itemize}
+
+
+
+When you choose the create text option, an empty text item will appear in
+the  drawing window. After typing the \index{drawings!creating text
+objects} text, click the mouse somewhere outside the  text item and the
+drawing will be updated. You can resize the text by selecting it and
+dragging one of the markers to the desired size.
+
+
+When you are adding an image you will be asked to enter a filename.
+Specify a filename\index{drawings!creating inages}  (e.g:
+{\tt /usr/GoodNeWS/draw/arthur.img}) and type carriage return. The
+image will be added at the indicated position.
+
+\subsection{Selecting objects}
+\label{sec:selectobj}
+
+You can select one or more objects with the left button on the mouse if the
+arrow is selected in the panel \index{drawings!selecting objects} (see
+Fig.~\ref{fig:drawpanel}). You can select the lowest object of
+two
+overlapping objects by clicking repeatedly on a spot inside both objects.
+
+
+You can add and subtract objects from the current selection by holding
+down the shift key while selecting. Holding down the shift key  enables
+you to add existing objects rather than unselecting them when you click
+on  them. 
+
+\subsection{Editing objects}
+\label{sec:editobj}
+\subsubsection{Introduction}
+\label{sec:editintro}
+
+When an object is \index{drawings!editing objects} edited, every
+point of the object is aligned to a grid. The default size of the grid is 8
+pixels. The grid size can be changed by clicking on the {\sf Grid size selector}
+in the drawing tool (see Fig.~\ref{fig:drawpanel}).
+
+
+The angle in which you are allowed to rotate objects is also restricted by
+a
+grid. This grid can be changed using the \index{drawings!rotating
+objects} {\sf Angle grid selector}.
+
+
+You can scale the the drawing to any size using the Magnification menu
+(see Section~\ref{sec:drawmenu}). All editing operations can be
+performed at any magnification. 
+
+\subsubsection{Moving Objects}
+\label{sec:moveobj}
+
+You can move\index{drawings!moving objects}  objects that are
+selected by dragging the mouse with the middle button pressed.
+
+\subsubsection{Changing the size of an objects}
+\label{sec:sizeobj}
+
+When an object is \index{drawings!resizing objects} selected you
+can
+change its size by clicking the right button of the mouse  in one of the
+markers of the object and dragging the mouse.  
+
+
+Rounded corner rectangles have an extra marker which you can select to
+change  the roundness of the \index{drawings!rounded rectangles,
+editing} corners. Pies have two \index{drawings!pies, editing} extra
+markers which you can use  to control the  portion of the displayed pie.
+You can also change individual perimeter points of splines and polygons
+the same way.
+
+\subsubsection{Changing the rotation of an object}
+\label{sec:rotobj}
+
+You can rotate a \index{drawings!rotating objects} selected object
+by
+holding the control key down while dragging the object with the right
+button on the mouse. Note that you can rotate only one object at a time.
+Group objects together to rotate more than one at a time. Rotated text
+does not look very nice on the screen on vanilla NeWS but it is printed
+perfectly on the LaserWriter. Rotated images can also be displayed and
+printed but  they take a long time to process.
+
+\subsubsection{Interior and exterior style}
+\label{sec:styleobj}
+
+Whether an object is \index{drawings!interior and exterior
+styles} filled or not, is controlled using the {\sf Solid/Hollow selector}
+in the
+panel (see Fig.~\ref{fig:drawpanel}). Note that solid groups have
+special properties which are discussed in section Section~\ref{sec:drawshapes}. You can turn the stroking of an object on or off using the
+{\sf Stroke/No Stroke selector} in the panel.
+
+\subsubsection{Changing colours}
+\label{sec:objcolor}
+
+You can select a colour using\index{drawings!setting colours} 
+either
+the \index{palette, colour} {\em Color pallet} or the  \index{palette,
+gray} {\em Gray
+pallet} (see Fig.~\ref{fig:graypallet}). To assign a color
+to an
+object you have to click in the panel on either the {\sf Fill colour selector} or the
+{\sf Stroke colour selector} (see Fig.~\ref{fig:drawpanel}).
+Note that
+the colour of a text item is controlled by the line colour. 
+
+\subsubsection{Changing the line style}
+\label{sec:lineobj}
+
+You can choose the \index{drawings!setting line style} Line width
+and the Line type selectors  to change \index{arrows} the line style of
+an
+object. Note that only lines and arcs can have arrow heads.
+
+\subsection{The menus}
+\label{sec:drawmenu}
+\subsubsection{Accessing the menus}
+\label{sec:menuintro}
+
+You can \index{drawings!menu} bring up a menu of options by
+dragging the mouse to the drawing tool panel and clicking the right button
+of the mouse. Each of the menu items has a set of associated options
+which can also be selected  by dragging the mouse to the right of the
+currently selected item. These items and their respective options are
+described below.
+
+\subsubsection{The file menu}
+\label{sec:drawfilemenu}
+
+
+\begin{description}
+
+\item[{\sf Open }]\ 
+
+This opens a \index{loading drawings} \index{drawings!loading
+files} drawing from a file and erases the current drawing. You are asked
+to enter a filename.
+\item[{\sf Save }]\ 
+
+This saves the \index{saving drawings} \index{drawings!saving
+files} current drawing in a file. Again, you are asked to specify a 
+filename, this file name must have a {\tt .draw} extension.
+\item[{\sf New }]\ 
+
+\index{drawings!erasing} This erases the current drawing so
+that
+you may start a new one.
+\end{description}
+
+
+\subsubsection{The edit menu}
+\label{sec:draweditmenu}
+
+
+\begin{description}
+
+\item[{\sf Cut }]\ 
+
+This cuts the \index{drawings!cutting} current selection from
+the
+drawing and puts it on the clipboard.
+\item[{\sf Copy }]\ 
+
+This \index{drawings!copying} copies the current selection
+to the
+clipboard.
+\item[{\sf Paste }]\ 
+
+This \index{drawings!pasting} pastes the contents of the clipboard
+into the current drawing. The new object(s) will appear in the center of the
+window. You can only paste text, drawings and HyperNeWS buttons into 
+the drawing.
+\item[{\sf Duplicate }]\ 
+
+This \index{drawings!selecting all} duplicates the current
+selection.
+\item[{\sf Select All }]\ 
+
+This selects all the objects in the current drawing.
+\item[{\sf To Front }]\ 
+
+This brings the \index{drawings!bringing to front} current
+selection
+which is overlapped with other objects  to the front of the drawing.
+\item[{\sf To Back }]\ 
+
+This sends \index{drawings!sending to back} the current selection
+which is on top of other objects to the back.
+\item[{\sf Group }]\ 
+
+This \index{drawings!grouping} groups the current selection
+of
+objects into a single object.
+\item[{\sf UnGroup }]\ 
+
+This \index{drawings!ungrouping} ungroups the currently  selected
+object into its component objects.
+
+\begin{figure}[htb]
+\hnspecial{492pt}{208pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/shapeexam.draw}
+\caption{An example of a drawing created using shapes \label{fig:shapeexam} }
+
+\end{figure}
+\end{description}
+
+
+\subsubsection{The Special menu}
+\label{sec:drawspecmenu}
+
+
+\begin{description}
+
+\item[{\sf Line up shape }]\ 
+
+This \index{drawings!lining up shapes} creates shapes from
+objects 
+(see Section~\ref{sec:drawshapes}).
+\item[{\sf Center on drawing }]\ 
+
+This centers \index{drawings!centering} the drawing in the
+window.
+You can use this option after  reducing the magnification, since the
+reduction may cause the drawing to disappear outside the boundaries of
+the window.
+\item[{\sf Flip poly and spline }]\ 
+
+You can use \index{drawings!flip poly and spline} this to
+convert
+objects created using polygons to ones that use splines and vice versa.
+\item[{\sf Undo rotation }]\ 
+
+This resets the \index{drawings!undo rotation} object to its
+original
+rotation.
+\item[{\sf Reasonable size }]\ 
+
+This resets the \index{drawings!reasonable size} size of images
+to
+their original size. It also resets the size of text to its nearest full point-size.
+\item[{\sf Convert to gray }]\ 
+
+This converts \index{drawings!convert to gray} the colours
+of an
+object to gray shades. The gray shades are derived from the
+red/green/blue colour values. This is useful when porting a drawing from
+a colour terminal to a black and white terminal.
+\item[{\sf Set gray component }]\ 
+
+This feature is \index{drawings!set gray component} only used
+ when
+porting a drawing from a colour terminal to a black and white terminal. It
+will change the gray shade components of the current object's fill and
+stroke colour leaving the red/green/blue values untouched. They are set
+to  the current fill and stroke gray shade which can  be selected using the
+gray pallet (see Fig.~\ref{fig:graypallet}).
+\end{description}
+
+
+\subsubsection{The font menu}
+\label{sec:drawfontmenu}
+
+This menu \index{drawings!setting fonts} \index{fonts!in
+drawing tool} allows you to change the font of text objects. You can select
+any of the LaserWriter compatible fonts. You can also select left, right or
+center adjustment of the text (this only has an effect when the object
+contains more than one  line of text). 
+
+\subsubsection{The magnification menu}
+\label{sec:drawmagmenu}
+
+This menu \index{drawings!magnification} allows you to select
+one of
+the following magnifications to view your  drawing: 0.25, 0.5, 1, 1.5, 2, 3, 4,
+5.
+
+\begin{figure}[htb]
+\hnspecial{752pt}{227pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/shapeexam2.draw}
+\caption{An example of a GoodNeWS window \label{fig:shapeexam2} }
+
+\end{figure}
+
+\subsection{Creating shapes from groups}
+\label{sec:drawshapes}
+
+It is possible \index{drawings!creating shapes} to make a grouped
+object solid (see Fig.~\ref{fig:shapeexam}).  This means that
+the
+path defined by the members of the group will define shape of a new
+object. This way you can create odd shaped objects which may even
+have holes in them.
+
+
+The way the group members define the shape of the group is dependent
+on the direction and ordering of the lines or shapes in the group. Since
+the direction and ordering of the drawn objects is arbitrary, forming solid
+objects from groups of arbitrarily related objects may have very 
+unpredictable results. The {\sf Line up Shapes} item of the {\sf Special} menu will
+alleviate this   problem. It coordinates the direction and ordering of lines
+and arcs  so that the shape they form has a single direction  and it then
+attempts to connect them together into a solid object.
+
+
+Refer to Fig.~\ref{fig:shapeexam2} which shows you how to
+create a solid shape following these steps:
+
+\begin{enumerate}
+\item
+Draw the lines forming the object. The lines have arrow
+heads in this
+example to show the way they are lined up in step two.
+\item
+Select all the lines and select {\sf Line up Shapes} from the
+{\sf Special} menu.
+The unified direction of the arrows indicates that the object is now lined up
+ properly.
+\item
+Group the objects and make the group solid. The result is a solid
+shape.
+\end{enumerate}
+
+
+
+Using these shapes you can easily create drawings which may have
+been very   difficult or impossible with other drawing tools. These types of
+shapes  are used in HyperNeWS to define window shapes.
+
+\subsection{Printing Drawings}
+\label{sec:drawps}
+
+You can print a \index{drawings!printing} \index{drawps} drawing
+by calling the {\em drawps} program which translates a drawing file into a
+PostScript file. The program may take the following flags:
+
+\begin{enumerate}
+\item
+{\sf -scale value}. Scale the drawing.
+\item
+{\sf -news}. Generate GoodNeWS compatible PostScript.
+\item
+{\sf -pict}. Don't include images.
+\item
+{\sf -latex}. Generate PostScript which can be included in
+a \LaTeX\  document
+using the {\em special} command with the {\em psfile} argument.
+\end{enumerate}
+
+You can send output from drawps to a laserprinter.  This command prints
+a drawing scaled to 0.5 times its original size.
+\begin{verbatim}
+drawps -scale 0.5 < mydrawing.draw | lpr
+\end{verbatim}
+
+\cleardoublepage
+\section{Generating graphs}
+\label{sec:plot}
+
+
+\begin{figure}[htb]
+\hnspecial{488pt}{315pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/exam.3.draw}
+\caption{An example of a graph created using {\em plot2} \label{fig:graph} }
+
+\end{figure}\index{graphs, creating} You can generate graphs given a set of data
+points using the {\em plot2}  program.  The format of the input file is fairly
+straight forward and is explained with the help of some examples which
+can be found in the directory: {\tt /usr/GoodNeWS/plot}. The graph of
+Fig.~\ref{fig:graph} was generated  from this directory using
+the
+data file  {\tt exam.3.data}. Your type of graph can be:
+\begin{quotation}
+line, thinline, bars, dots, smalldots, cross, blocks\end{quotation}.You can also specify the title, width, height, labels etc. of the graph. The
+output of {\em drawps} is a drawing which you can load (and edit)  in the
+drawing tool as well as include in  a \LaTeX\   document. 
+
+\cleardoublepage
+\section{Editing Chess positions}
+\label{sec:chess}
+
+You can use the program \index{chess, editing
+positions} \index{chessedit} {\em chessedit} to edit chess positions.
+The
+individual pieces and the board are all drawings which are combined into
+a single drawing representing a chess position. You can save the chess
+positions as a drawing in a file. You can then load this drawing into the
+drawing tool or you can include it in your \LaTeX\   document (see
+Fig.~\ref{fig:chess}).
+
+\begin{figure}[htb]
+\hnspecial{400pt}{408pt}{0.5}{/users1/tim/Docs/SGML/HNMan/Draw//users/tim/Docs/SGML/HNMan/Draw/chess.draw}
+\caption{An example of a Chess position created using {\em chessedit} \label{fig:chess} }
+
+\end{figure}
+
+\cleardoublepage
+\section{Bug List}
+\label{sec:bugs}
+
+This section is included to \index{GoodNeWS!bugs} list some of
+the
+bugs that have been found in GoodNeWS and to give you a work around
+in case you run into any of them.
+
+\begin{itemize}
+\item
+You may sometimes be left with a menu up on the screen although
+none
+of the buttons on the mouse are pressed. To get rid of this suspended
+menu click on any of the  mouse buttons.
+\item
+Once in a while when you are in the drawing tool and you {\em Group}
+a set of 
+objects and {\em Rotate} the group, you may notice that the objects get
+distorted.  To work around this, simply {\em Undo  Rotation} of the objects and
+you will have your original  undistorted objects back. Unfortunately, this fix
+may not always work.
+\end{itemize}
+
+
+
+\printindex
+\cleardoublepage
+\section{Glossary}
+\begin{description}
+\item[{\sf NeWS }] 
+SUN's Network Extensible Windowing System.  It is PostScript-based and
+forms part of the X/NeWS windowing system since Fall 1989
+
+\item[{\sf Turing Institute}] 
+A not-for profit company, whose goals include research and training in
+Artificial Intelligence and related subjects.  The Institute is entirely
+self-funded.  Income from commercial use of GoodNeWS and
+HyperNeWS funds our research programme.
+
+\item[{\sf \LaTeX\ }] 
+A document processor, developed by Leslie Lamport and based on
+Knuth's TeX system.  It is becoming a standard for Academic publishing,
+and is available at no charge from a variety of sources.  Paper output of
+the GoodNeWS and HyperNeWS manuals is formatted by \LaTeX\ .
+
+\item[{\sf PostScript}] 
+Adobe's page description language.  Used as the basis of the NeWS
+system.  It is somewhat like a combination of Lisp and Forth, with a host of
+built-in graphics routines.
+
+\item[{\sf EPSF }] 
+Encapsulated PostScript Format.  A PostScript format for storing
+embedded graphics.
+
+\item[{\sf OpenLook}] 
+OpenLook is SUN's proposal for a standard graphical user interface.
+
+\end{description}
+
+\bibliography{myrefs}
+\end{document}

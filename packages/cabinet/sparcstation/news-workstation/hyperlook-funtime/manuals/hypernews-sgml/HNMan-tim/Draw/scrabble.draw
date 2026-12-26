@@ -1,0 +1,195 @@
+BeginDrawing
+MX 0 0 768 768 false BL false WH 1 DR [
+MX 0 0 768 768 false BL false WH 1 DR [
+MX 24 24 720 720 true BL true 0.931 0.931 0.931 0.931 1 RE
+MX 360 360 48 48 true BL true BL 1 RE
+MX 360 360 48 48 true WH true 1 0 0 1 1 [[24 48] [16 32] [0 24] [16 16] [24 0] [32 16] [48 24] [32 32]] PO
+MX 72 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 120 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 168 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 216 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 264 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 312 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 360 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 408 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 456 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 504 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 552 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 600 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 648 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 696 24 0 720 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 696 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 648 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 600 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 552 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 504 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 456 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 408 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 360 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 312 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 264 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 216 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 168 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 120 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 24 72 720 0 true BL true 0.796 0.796 0.796 0.796 1 0 LI
+MX 16 352 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 32 364 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 112 592 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 128 604 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 64 64 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 80 76 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 112 112 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 128 124 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 160 160 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 176 172 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 208 208 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 224 220 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 256 256 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 272 268 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 352 688 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 368 700 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 688 688 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 704 700 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 688 352 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 704 364 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 688 16 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 704 28 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 352 16 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 368 28 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 16 16 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 32 28 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 16 688 64 64 true BL true BL 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 32 700 32.875 43.995 true WH false WH 1 /Helvetica-Bold /Center [(3x) (word)] TE
+MX 160 544 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 176 556 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 64 640 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 80 652 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 208 496 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 224 508 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 544 160 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 560 172 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 592 112 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 608 124 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 640 64 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 656 76 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 496 208 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 512 220 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 496 496 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 512 508 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 544 544 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 560 556 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 592 592 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 608 604 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 640 640 64 64 true BL true 0.463 0.463 0.463 0.463 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 656 652 34.667 43.995 true WH false WH 1 /Helvetica-Bold /Center [(2x) (word)] TE
+MX 304 304 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 320 316 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 400 304 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 416 316 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 400 400 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 416 412 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 304 400 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 320 412 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 352 160 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 368 172 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 400 112 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 416 124 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 304 112 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 320 124 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 544 352 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 560 364 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 592 400 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 608 412 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 592 304 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 608 316 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 352 544 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 368 556 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 400 592 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 416 604 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 304 592 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 320 604 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 160 352 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 176 364 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 112 400 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 128 412 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 112 304 64 64 true BL true 0.864 0.864 0.864 0.864 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 128 316 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(2x) (letter)] TE
+MX 256 448 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 272 460 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 448 448 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 464 460 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 448 256 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 464 268 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 640 256 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 656 268 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 688 160 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 704 172 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 688 544 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 704 556 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 640 448 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 656 460 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 448 640 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 464 652 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 544 688 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 560 700 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 256 640 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 272 652 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 160 688 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 176 700 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 64 448 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 80 460 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 16 544 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 32 556 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 64 256 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 80 268 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 16 160 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 32 172 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 256 64 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 272 76 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 160 16 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 176 28 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 448 64 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 464 76 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 544 16 64 64 true BL true 0.731 0.731 0.731 0.731 1 [[8 56] [24 56] [32 64] [40 56] [56 56] [56 40] [64 32] [56 24] [56 8] [40 8] [32 0] [24 8] [8 8] [8 24] [0 32] [8 40]] PO
+MX 560 28 35.563 43.995 true BL false WH 1 /Helvetica-Bold /Center [(3x) (letter)] TE
+MX 744 0 24 768 false BL true 0.529 0.529 0.529 0.529 1 RE
+MX 0 0 24 768 false BL true 0.529 0.529 0.529 0.529 1 RE
+MX 0 744 768 24 false BL true 0.529 0.529 0.529 0.529 1 RE
+MX 0 0 768 24 false BL true 0.529 0.529 0.529 0.529 1 RE
+MX 24 24 720 720 true BL false WH 1 RE
+] ME
+MX 312 360 48 48 true BL true WH 1 6 RR
+MX 320 360 30.341 51.599 true BL false WH 1 /Helvetica-Bold /Left [(O)] TE
+MX 348 360 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+MX 360 360 48 48 true BL true WH 1 6 RR
+MX 368 360 30.341 51.599 true BL false WH 1 /Helvetica-Bold /Left [(O)] TE
+MX 396 360 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+MX 504 360 48 48 true BL true WH 1 6 RR
+MX 512 360 26.012 51.599 true BL false WH 1 /Helvetica-Bold /Left [(E)] TE
+MX 540 360 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+MX 456 360 48 48 true BL true WH 1 6 RR
+MX 464 360 28.157 51.599 true BL false WH 1 /Helvetica-Bold /Left [(N)] TE
+MX 492 360 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+MX 408 360 48 48 true BL true WH 1 6 RR
+MX 416 360 28.157 51.599 true BL false WH 1 /Helvetica-Bold /Left [(D)] TE
+MX 444 360 8 20 true BL false WH 1 /Helvetica-Bold /Left [(2)] TE
+MX 264 360 48 48 true BL true WH 1 6 RR
+MX 272 360 30.341 51.599 true BL false WH 1 /Helvetica-Bold /Left [(G)] TE
+MX 300 360 8 20 true BL false WH 1 /Helvetica-Bold /Left [(2)] TE
+MX 504 408 48 48 true BL true WH 1 6 RR
+MX 512 408 28.157 51.599 true BL false WH 1 /Helvetica-Bold /Left [(N)] TE
+MX 540 408 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+MX 552 360 48 48 true BL true WH 1 6 RR
+MX 560 360 36.815 51.599 true BL false WH 1 /Helvetica-Bold /Left [(W)] TE
+MX 588 360 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(4)] TE
+MX 600 360 48 48 true BL true WH 1 6 RR
+MX 608 360 26.012 51.599 true BL false WH 1 /Helvetica-Bold /Left [(S)] TE
+MX 636 360 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+MX 504 312 48 48 true BL true WH 1 6 RR
+MX 512 312 36.815 51.599 true BL false WH 1 /Helvetica-Bold /Left [(W)] TE
+MX 540 312 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(4)] TE
+MX 504 264 48 48 true BL true WH 1 6 RR
+MX 512 264 26.012 51.599 true BL false WH 1 /Helvetica-Bold /Left [(S)] TE
+MX 540 264 7.042 20 true BL false WH 1 /Helvetica-Bold /Left [(1)] TE
+] ME
+EndDrawing

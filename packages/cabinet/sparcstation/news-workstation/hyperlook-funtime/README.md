@@ -33,6 +33,22 @@ The order:
 4. SimCity from `funtime/SimCity/`, with its editor objects back, in place of its shipped stacks.
 5. Then Micropolis behind it, in place of the `sim` binary ([GOALS.md](GOALS.md)).
 
+## To do
+
+- **A new manual, in Markdown: HyperLook Funtime, and hacking SimCity HyperLook Edition.** How to
+  run Funtime on the workstation, edit stacks with the editor and the property sheets, write
+  scripts and classes, and change SimCity's interface, with screenshots from the emulator. It
+  starts from the HyperLook 1.5 manual already being put into Markdown
+  ([manuals/hyperlook-manual/](manuals/hyperlook-manual/README.md)), the HyperNeWS manual in its
+  original SGML ([manuals/hypernews-sgml/](manuals/hypernews-sgml/README.md)), the commented
+  Funtime sources, and [EDITOR.md](EDITOR.md) and [MACHINE-ROOM.md](MACHINE-ROOM.md).
+- **HyperLook and SimCity on Noticias, with the Micropolis engine.** Port HyperLook Funtime to
+  [Noticias](https://github.com/noticias-ps/noticias) (Duncan Mak's NeWS in TypeScript) and run
+  SimCity HyperLook Edition there with the Micropolis engine (WebAssembly) in place of the `sim`
+  binary, so it runs in any browser without the emulator. The steps are in
+  [NOTICIAS.md](NOTICIAS.md) and [GOALS.md](GOALS.md); the emulated workstation stays the oracle
+  to compare against.
+
 ## What is here
 
 | Path | What |

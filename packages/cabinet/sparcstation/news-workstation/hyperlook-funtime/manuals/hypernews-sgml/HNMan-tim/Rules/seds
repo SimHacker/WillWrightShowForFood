@@ -1,0 +1,6 @@
+s/\\item//
+s/\\indexspace//
+s/\\subitem//
+s/\\subsubitem//
+s/\(s-[.]*$\)/\1/
+

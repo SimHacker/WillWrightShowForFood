@@ -1,0 +1,136 @@
+\documentstyle[12pt]{article}
+
+
+\raggedright
+\begin{document}
+\title{Installation of GoodNeWS and HyperNeWS}
+\author{}
+\maketitle
+
+\section*{Reading the tape}
+
+The tape you have received can be read on a 60MB
+SUn cartridge drive.  It contains two directories:
+\verb#GoodNeWS1.3# and \verb#HyperNeWS1.3#.
+Extract them from the tape with: \verb#tar xvf /dev/rst8#.
+A listing of the files on the tape is provided.
+The directory in which they reside should be accessible to all
+users of GoodNeWS and HyperNeWS.  A reasonable directory
+for the installation is \verb#/usr/src/local#.
+We will assume this directory in the instructions below.
+
+
+\section*{Installation}
+
+\subsection*{Setting up the Makefile}
+
+For successful installation you should edit
+the files \verb#GoodNeWS1.3/Makefile.param# and
+\verb#HyperNeWS1.3/Makefile.param#.
+The following variables must be set for your system.
+\begin{description}
+\item [NEWSHOME]
+The location of the X/NeWS directory.  This is 
+the same as the OPENWINHOME environment variable that you must set in
+your C shell environment to run X/NeWS.
+\item [GNHOME, HNHOME]
+These should be set to \verb#/usr/src/local/GoodNeWS1.3#
+and \verb#/usr/src/local/HyperNeWS1.3# respectively.
+\item [MACHINE]
+This should be set to \verb#sun3# or \verb#sun4#.
+\item [NEWSVERSION]
+This should be set to \verb#xnews#.
+\end{description}
+Other site-specific variables can be set to your liking.
+They are given default values in the parameter files.
+
+\subsection*{Installing GoodNeWS}
+
+In the current makefiles the software which
+uses \LaTeX\ has been commented out.  This is because
+we are not sure whether we will be distributing this software
+in the final release, since not everyone uses \TeX\ or \LaTeX.
+If you want to install this software you should edit the file
+\verb#/usr/src/local/GoodNeWS1.3/tools/Makefile#.
+\begin{enumerate}
+\item
+\verb#cd /usr/src/local/GoodNeWS1.3#
+\item
+\verb#make clean#.
+This removes any temporary files that might have been left from
+a previous make. It is essential if you are making the system
+for both Sun3 and Sun4 machines.
+\item
+\verb#make install#.
+A transcript of a session on our system is enclosed.
+This should successfully complete installation of the
+software within 15 minutes.
+\end{enumerate}
+
+\subsection{Installing HyperNeWS}
+
+Before installing HyperNeWS make sure that you have successfully
+installed GoodNeWS.  The same procedure for editing the file
+\verb#Makefile.param# should be followed.
+\begin{enumerate}
+\item
+\verb#cd /usr/src/local/HyperNeWS1.3#
+\item
+\verb#make clean#.
+This removes any temporary files that might have been left from
+a previous make. It is essential if you are making the system
+for both Sun3 and Sun4 machines.
+\item
+\verb#make install#.
+A transcript of a session on our system is enclosed.
+This should successfully complete installation of the
+software within 15 minutes.
+If you do not have Quintus Prolog, a warning message
+will appear.  It can safely be ignored.
+The only effect is that the Prolog help stack will
+not work.
+\end{enumerate}
+
+\section*{Installation problems}
+
+If you have any problems installing either package please
+contact us.  Also please contact us if you manage to install the
+software on a machine other than a Sun3 or Sun4.
+
+\section*{Using GoodNeWS and HyperNeWS}
+
+Please make sure that you can run the appropriate version
+of X/NeWS, without GoodNeWS or HyperNeWS.
+
+Here is a list of things you need to do.
+\begin{itemize}
+\item
+Set the environment variables, GNHOME and HNHOME to
+\verb#/usr/src/local/GoodNeWS1.3# and \verb#/usr/src/local/HyperNeWS1.3#.
+\item
+Copy or link the file \verb#/usr/src/local/GoodNeWS1.3/startup.ps#
+to \verb#~/.startup.ps#.
+If you don't do this HyperNeWS won't be able to display the
+system stack properly.
+\item
+Copy or link the file \verb#/usr/src/local/GoodNeWS1.3/user.ps#
+to \verb#~/.user.ps#.
+This ensures that GoodNeWS is automatically loaded at startup.
+This is not essential, since GoodNeWS is loaded automatically
+by any GoodNeWS program.
+\item
+Usually X/NeWS starts up a set of X/NeWS programs.
+To avoid this you should have an empty executable file
+called \verb#.openwin-init# in your home directory.
+\end{itemize}
+
+To start X/NeWS with the GoodNeWS environment you should
+now start X/NeWS in the normal way.  If you have loaded the
+\verb#.user.ps# file you will see the GoodNeWS startup message
+appear about 30 seconds after the OpenWindows startup message.
+
+Once X/NeWS has started, HyperNeWS can be started either by
+selecting HyperNeWS from the GoodNeWS root menu, or by typing
+\verb#hypernews# in a terminal window.
+
+\end{document}

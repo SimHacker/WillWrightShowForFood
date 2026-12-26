@@ -1,0 +1,33 @@
+BeginDrawing
+MX 0 0 752 227.999 false BL false WH 1 DR [
+MX 108 176 -108 -104 true BL false WH 1 1 AR
+MX 108 176 116 0 true BL true WH 1 1 LI
+MX 224 104 0 72 true BL true WH 1 1 LI
+MX 224 104 -108 0 true BL true WH 1 1 LI
+MX 116 104 -32 -32 true BL false WH 1 1 AR
+MX 0 72 0 -72 true BL true WH 1 1 LI
+MX 0 0 84 0 true BL true WH 1 1 LI
+MX 84 72 0 -72 true BL true WH 1 1 LI
+MX 8 204 72.047 23.999 true BL false WH 1 /Helvetica /Left [(Step One:)] TE
+MX 368 176 -108 -104 true BL false WH 1 1 AR
+MX 260 72 0 -72 true BL true WH 1 1 LI
+MX 260 0 84 0 true BL true WH 1 1 LI
+MX 344 0 0 72 true BL true WH 1 1 LI
+0 1 -1 0 344 72 32 -32 true BL false WH 1 1 AR
+MX 376 104 108 0 true BL true WH 1 1 LI
+MX 484 104 0 72 true BL true WH 1 1 LI
+MX 484 176 -116 0 true BL true WH 1 1 LI
+MX 260 204 72.031 23.999 true BL false WH 1 /Helvetica /Left [(Step Two:)] TE
+MX 528 0 224 176 true BL true 0.87 0.87 0.87 0.87 1 DR [
+MX 108 176 -108 -104 true BL false WH 1 1 AR
+MX 0 72 0 -72 true BL true WH 1 1 LI
+MX 0 0 84 0 true BL true WH 1 1 LI
+MX 84 0 0 72 true BL true WH 1 1 LI
+0 1 -1 0 84 72 32 -32 true BL false WH 1 1 AR
+MX 116 104 108 0 true BL true WH 1 1 LI
+MX 224 104 0 72 true BL true WH 1 1 LI
+MX 224 176 -116 0 true BL true WH 1 1 LI
+] ME
+MX 520 204 83.599 23.999 true BL false WH 1 /Helvetica /Left [(Step Three:)] TE
+] ME
+EndDrawing

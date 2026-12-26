@@ -1,0 +1,157 @@
+% Licence in~danny/TeX/HyperNeWS1.3/Licence
+
+\documentstyle[12pt]{tiletter}
+\begin{document}
+
+\def\body#1#2{
+\begin{letter}{
+#2
+}
+\opening{Dear #1}
+
+Enclosed is a copy of GoodNeWS1.3 and HyperNeWS1.3. They run
+under both OpenWindows 1.0 and beta2.
+The beta2 version of OpenWindows on Sun3 machines is {\em slow}.
+As a result, both GoodNeWS and HyperNeWS are slow.
+We are asking you to act as a beta-test site for the software.
+We are happy with the overall structure, and anticipate no
+major changes to the software.
+We do anticipate introducing an extra layer of software for
+the C interface to HyperNeWS, since the existing interface is
+rather low-level.
+
+You will find a tape, the user manuals for GoodNeWS and HyperNeWS
+and some installation instructions.  Please let us know by telephone
+or E-mail if you have problems with the installation.
+
+Your comments, critical and otherwise, are welcomed,
+as are bug reports.
+We would prefer bug reports to be made by E-mail.  Please
+mail them to:
+\begin{center}
+\sf dug@uk.ac.turing
+\end{center}
+We will need enough information to locate the bug in TI, 
+so please send as much
+relevant information as possible, including the source where appropriate.
+If there is a lot of code it would be helpful if you could
+find a small portion that duplicates the error.
+You should include the machine-type and configuration,
+as well as the version of OpenWindows that you are using.
+If you find a fix for the bug, please send
+it to us with the report!
+
+We are also interested in corrections and improvements to the
+manuals.
+
+We shall do our best to acknowledge all bug-reports,
+and shall also distribute fixes to beta sites as quickly
+as possible.
+
+\begin{center}
+\large\bf Comments and changes
+\end{center}
+
+We hope that you will find HyperNeWS pleasant to use.  
+We are committed
+to making the system more robust, and increasing its functionality.
+The beta phase should sort out any niggles.
+
+HyperNeWS and GoodNeWS were designed to run on colour workstations.
+They have not been fully tested on black and white machines.
+Please let us know if you have any problems.
+
+We are also interested in increasing the functionality of the
+system. There are several directions in which we could go,
+and your comments and suggestions will be a crucial input.
+HyperNeWS is heavily used inside Turing.
+We would like to get a feel for
+how other people will use the software.
+We have some ideas, which might be useful.
+\begin{enumerate}
+\item
+The structure of messages inside the system may need some fine
+tuning to increase consistency from the user's point of view.
+\item
+The C interface is the main route for external access to the
+system.  The AI languages such as Lisp and Prolog are
+much less widely used.
+We will be adding a Sun CommonLisp interface before the general
+release.  We are also interested in other languages, that you
+might wish to use.
+\item
+The manuals will need to be extended.  We intend to
+produce programmers guides to both GoodNeWS and HyperNeWS.
+\end{enumerate}
+
+\begin{center}
+\large \bf Into the future
+\end{center}
+
+We would also like to have your opinions on the following
+ideas.
+\begin{itemize}
+\item
+In our opinion the major lack in HyperNeWS is the availability
+of sophisticated text handling.  We are working on an SGML-based hypertext
+editor, which will provide WYSIWG formatting, programmable behaviours,
+and transformation based rules to output to a variety of third-party
+formats.  Prototypes of this system will be available by summer
+1990, and we do not intend to offer any other text processing facilities
+before this date.  Various documents describing our plans
+are available in \TeX\ format for those who are interested.
+\item
+The grouping of objects, to form functional building blocks. For
+example you would be able to group a label and an editable text item together
+into a labelled editable text item.  These building blocks
+could have their own scripts which define common functionality of the
+member objects, and which allow for group behaviours.
+\item
+The use of PostScript as a scripting language may present some users
+with too high a learning curve.  It might be possible in future to
+allow scripts to be written in a syntactically sugared PostScript,
+probably resembling either C or Pascal.  Our opinion is that the 
+scripting language used in HyperCard is too sweet to be palatable.
+\end{itemize}
+
+
+\begin{center}
+\large \bf Known bugs in OpenWindows beta2
+\end{center}
+
+\begin{enumerate}
+\item
+The {\em setlinewidth} operator crashes the system if the linewidth
+is set to anything but 1.  As a result we have disabled the
+operator for other settings.  You won't get thick lines in the
+drawing tool, or in HyperNeWS stacks.
+\item
+HIPS images are not displayed properly in the drawing tool.
+To view the images correctly, select {\em redisplay} from the 
+window menu.
+
+
+\end{enumerate}
+
+\closing{Yours Sincerely}
+\cc{Prof. J. Alty \\ Mr. J. Richmond}
+\end{letter}
+}
+
+\signature{Tim Niblett}
+%\body{Laura}{
+    %Laura Appleton
+%}
+%\body{Johan}{
+%Johan Stevenson
+%}
+%\body{Owen}{
+%Owen Densmore
+%}
+%\body{Sue}{
+%Suhayya Abu-Hakima
+%}
+\body{Hugh}{
+Hugh Daniel
+}
+\end{document}

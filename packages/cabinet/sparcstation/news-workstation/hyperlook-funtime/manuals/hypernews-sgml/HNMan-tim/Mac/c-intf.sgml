@@ -1,0 +1,401 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd" 
+[ 
+  <!ENTITY lt "" --  -->
+]>
+<!--%Z%%M% %I% %G% Tim Niblett (Copyright 1989 Turing Institute)  -->
+
+<SECTION ID="sec:hn-c-intf" STATUS="SHOWN"><TI>The C interface</TI>
+<SUBSEC ID="sec:hn-c-intf-intro" STATUS="HIDDEN"><TI>Introduction</TI>
+<P>The C interface to HyperNeWS allows users to hook up C processes to
+HyperNeWS.  Each HyperNeWS stack has exactly one client, although
+one client can serve several stacks. In principle this works in the same
+way as the connection of C processes to the standard X/NeWS
+environment.  Because HyperNeWS operates at a higher level than the
+standard toolkits, and performs more work in PostScript, it is possible to
+run interfaces at a higher level of abstraction, with little or no graphics
+work being done by C.  All that the C process needs to know is the names
+and functionality of the HyperNeWS objects to which it is interfacing.</P>
+<P>Each C process interfaces to a selected HyperNeWS stack.  It is possible
+to find out which processes are connected from the system information
+stack.  When HyperNeWS starts up the default <VERB>hnserver</VERB> process is
+attached to the system stack.  This process provides timing events, and
+error beeps for all HyperNeWS objects.  </P>
+<P>The process and the stack communicate by passing messages.  From the
+PostScript side there are two ways in which a message can reach the
+stack's client.
+<ENUM><ITEM >An object on the stack, or the stack itself can send the message
+directly to
+the client:  for example to send the message <VERB>/foo</VERB> with an integer
+argument, the following message would be sent.
+<VERBATIM>[10] /foo ClientSend</VERBATIM></ITEM>
+<ITEM >An object can send a message to an object, which cannot handle the
+message.  In the case the message is passed to the target's parent, and
+eventually to the client, if no object in the ancestor chain can handle the
+message.</ITEM></ENUM></P>
+<P>On the client side messages are sent and received using a specialised
+data structure defined in <VERB>&lt;hypernews.h></VERB>.  This structure is described
+in detail in <REF ID="sec:hn-c-intf-data" TYPE="SECTION">.  This structure provides
+a type-secure interface, which catches most programming errors.   The
+main technical problem with the message passing is its asynchronous
+nature.  Messages can be sent from HyperNeWS at arbitrary times,
+outside the control of the client.  These messages are queued. 
+Sometimes the client sends a message, for example a request for a value,
+for which it requires an immediate answer.  The C interface provides a
+synchronisation mechanism which allows this type of synchronisation to
+take place.  The details of the mechanism are described in
+<REF ID="sec:c-intf-sync" TYPE="SECTION"></P></SUBSEC>
+<SUBSEC ID="sec:hn-c-intf-data" STATUS="SHOWN"><TI>Data structures on the client
+side</TI>
+<P>The main purpose of the data structures is to allow PostScript objects to
+be interpreted and created from C.  The types of PostScript objects
+recognised by the C interface are shown in <REF ID="fig:c-intf-hn-any"
+TYPE="FIGURE">
+<FIGURE ID="fig:c-intf-hn-any"><DRAWING FILE="hn-any-type.draw" HEIGHT="369"
+WIDTH="394" SCALE="1">
+<CAPTION>The types of PostScript objects</CAPTION></FIGURE>
+Apart from built-in PostScript objects such as numbers and strings, there
+are two HyperNeWS types, the message and the object.  The data carried
+by these types (i.e. their values)is stored in the <VERB>hn_any</VERB> type, shown in
+<REF ID="fig:c-intf-hn-any-struct" TYPE="FIGURE">
+<FIGURE ID="fig:c-intf-hn-any-struct"><DRAWING FILE="hn-any" HEIGHT="503" WIDTH="786"
+SCALE="0.51">
+<CAPTION>The data structure used to hold  data from HyperNeWS</CAPTION></FIGURE></P>
+<P>As can be seen from <REF ID="fig:c-intf-hn-any-struct" TYPE="FIGURE">, data
+is
+tagged with its type, which allows maximum flexibility in the user-interface
+and also permits type checking on data at runtime.  This is done with the
+<VERB>type</VERB> field, which as can be seen from <REF ID="fig:c-intf-hn-any"
+TYPE="FIGURE">
+can be null, numbers, booleans, strings, names, arrays, messages or
+hypernews objects.  These last two are <EM>not</EM> PostScript primitives.</P>
+<P>The <VERB>message</VERB> field contains three subfields
+<DESC><DLABEL>target</DLABEL>
+<ITEM >An object representing the sender of a message from HyperNeWS, or the
+
+target of a message to HyperNeWS.</ITEM>
+<DLABEL>name</DLABEL>
+<ITEM >An object representing the name of the message sent.  From C this might
+be <VERB>SetValue</VERB> for example</ITEM>
+<DLABEL>args</DLABEL>
+<ITEM >An array of objects representing the arguments of the message.</ITEM></DESC></P>
+<P>The <VERB>array</VERB> structure contains two fields, a count of the number
+of
+elements in the array (<VERB>argc</VERB>) and the array of arguments (<VERB>argv</VERB>).</P>
+<P>The <VERB>object</VERB> field contains three arguments.
+<DESC><DLABEL>stack</DLABEL>
+<ITEM >This is a string representing the stack on which the object lives.  If
+the
+object is a stack, this field is the null object.</ITEM>
+<DLABEL>type</DLABEL>
+<ITEM >This field has type <VERB>hn_type</VERB>.  This is an enumerated type,
+listing the
+HyperNeWS objects.  It can be see in <REF ID="fig:c-intf-objs" TYPE="FIGURE">
+<FIGURE ID="fig:c-intf-objs"><DRAWING FILE="hn-type.draw" HEIGHT="225" WIDTH="320"
+SCALE="1">
+<CAPTION>The types of HyperNeWS objects in the C interface</CAPTION></FIGURE></ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:c-intf-sync" STATUS="SHOWN"><TI>The message queue, startup and
+synchronisation</TI>
+<P>Messages from C to NeWS are sent sequentially, and generally cause no
+problems of synchronisation.  Problems can occur however if you try to
+affect an object from PostScript and C at the same time.  For example, it is
+unwise to send a message to the client asking for an object to be updated
+and simultaneously moving to the card displaying the object from
+PostScript.  It is not possible to say which message will get executed first.</P>
+<P>On the C side a queue of messages from PostScript is maintained. 
+Normally the client C program will invoke the procedure <REF ID="hn_listen"
+TYPE="CFUNC"> which continually listens for messages, and then
+dispatches them to procedures which have registered an interest . To set
+this up the following procedure has to be followed (see
+<REF ID="sec:hn-c-intf-ex" TYPE="SECTION"> for a worked example).
+<ENUM><ITEM >The  HyperNeWS objects which are to be referenced must have
+references created for them using <REF ID="hn_new_object" TYPE="CFUNC"></ITEM>
+<ITEM >The messages from HyperNeWS which are to be interpreted must  be
+registered using <REF ID="hn_register" TYPE="CFUNC">.  This must always
+include the registration of <VERB>hn_quit</VERB>, the message sent when HyperneWS
+wants the client to disconnect and kill itself.</ITEM>
+<ITEM >The <REF ID="hn_listen" TYPE="CFUNC"> procedure must be called to await
+and
+dispatch messages.</ITEM></ENUM></P>
+<P>Synchronisation is required when, for example, the C client wishes to
+ascertain the value of parameter for a HyperNeWS object.  It is
+accomplished in the following way.
+<ENUM><ITEM >A message asking for a synchronised reply is sent to NeWS.</ITEM>
+<ITEM >NeWS processes the message, under a monitor, and sends back a
+synchronisation token, together with the reply.  It is guaranteed that the
+reply immediately follows the synchronisation token.</ITEM>
+<ITEM >The C client scans down the current message queue looking for a
+synchronisation message token.  If it doesn't find one it keeps queuing
+new messages until one arrives.  The next message is the required reply.</ITEM></ENUM>
+Two things should be noted.  Firstly, the messages already queued
+remain, and secondly this procedure works because the C client is
+sequential, which means that at most 1 synchronisation token can exist at
+any one time.</P></SUBSEC>
+<SUBSEC ID="sec:hn-c-intf-proc" STATUS="SHOWN"><TI>The client interface procedures</TI>
+<P>We now discuss the interface procedures, used by the C programmer. 
+First, the major procedures to establish and break communication.
+<FUNCS><CFUN ID="hn_start"><INTRO>Connect  the client</INTRO>
+<RETURN>int</RETURN>
+<ARGS>char *programname</ARGS>
+<DCR><P>Connect the client to HyperNeWS.  The <VERB>programname</VERB> variable
+is used
+within HyperNeWS to provide a name for the client.  Various initialisation
+are performed and a connection is established with PostScript.  If the
+connection cannot be established 0 is returned, otherwise 1.</P></DCR>
+<ERRS><P>Returns 0 if the connection cannot be established</P></ERRS></CFUN>
+<CFUN ID="hn_stop"><INTRO>Disconnect from HyperNeWS</INTRO>
+<RETURN>int</RETURN>
+<ARGS></ARGS>
+<DCR><P>Disconnect the client from HyperNeWS.  The value 1 is always returned.</P></DCR></CFUN>
+<CFUN ID="hn_listen"><INTRO>Establish listening loop to HyperNeWS</INTRO>
+<RETURN>int</RETURN>
+<ARGS>int delay</ARGS>
+<DCR><P>Listen for input from HyperNeWS.  When input is received a list of
+registered handlers is checked, and the appropriate handler(s) called.  If
+the delay (in milliseconds) is exceeding without anything being received
+from HyperNeWS an  <VERB>hn_timeout</VERB> value is send to the handling
+mechanism.  By default this is the <VERB>hn_any</VERB> object representing the
+PostScript name <VERB>timeout</VERB>. The normal return is 1.</P></DCR>
+<ERRS><P>If there is no message queue on startup, 0 is returned.  If there is
+an I/O
+error, <VERB>EOF</VERB> is returned.</P></ERRS></CFUN>
+<CFUN ID="hn_register"><INTRO>Register a handler.</INTRO>
+<RETURN>void</RETURN>
+<ARGS>int (*)() handler, hn_any *match</ARGS>
+<DCR><P>Register a procedure.  The procedure will be called by <REF ID="hn_listen"
+TYPE="CFUNC"> when the input from HyperNeWS matches the <VERB>match</VERB>
+argument.   Any part of the <VERB>match</VERB> data structure can be set to <VERB>ANY</VERB> which
+will match with anything.  If the handler returns 0 other handlers will be
+considered.  If it returns 1 no other handlers will be considered.  The first
+argument to a handler is the object sent from PostScript.  If this object is a
+message, the second and third arguments of the handler  are the number
+of arguments to the message (<VERB>int</VERB>), and a vector of arguments (<VERB>hn any
+*[]</VERB>). </P></DCR></CFUN>
+<CFUN ID="hn_error"><INTRO>Print an error message on stderr</INTRO>
+<RETURN>void</RETURN>
+<ARGS>char *str</ARGS>
+<DCR><P>Print the string <VERB>str</VERB> on the standard error channel.</P></DCR></CFUN></FUNCS></P>
+<P>And here are the interface routines to clients, which actually communicate
+with stacks and objects on the stacks.
+<FUNCS><CFUN ID="hn_get"><INTRO>Get an object parameter</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>hn_any *object, char *param</ARGS>
+<DCR><P>Get a parameter of an object.  This procedure uses the synchronisation
+mechanism described in <REF ID="sec:c-intf-sync" TYPE="SECTION">.  If a slider
+called <VERB>slide</VERB> object has been created within the C interface then the
+following call could be used to get the (integer) value of the object.
+<VERBATIM>hn_get(slide, "Value")</VERBATIM>
+The return value (<VERB>value</VERB>) could be stored in an integer variable (<VERB>i</VERB>) as
+follows:
+<VERBATIM>i = value.u.number</VERBATIM></P></DCR>
+<ERRS><P><VERB>NULL</VERB> is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.</P></ERRS></CFUN>
+<CFUN ID="hn_put"><INTRO>Set an object parameter.</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *object, char *param, hn_any *value</ARGS>
+<DCR><P>Set the parameter of an object.  If a slider called <VERB>slide</VERB>
+has been created
+within the C interface then its value could be set to <VERB>10</VERB> by the following
+calls.
+<VERBATIM>ivalue = hn_new_number((double)10);
+hn_set(slide, "Value", ivalue);</VERBATIM></P></DCR>
+<ERRS><P><VERB>NULL</VERB> is returned if the object is invalid, or there is
+some problem with the
+HyperNeWS link.  Note that at present no checking is done on the value
+of the parameter; it is possible to cause errors within HyperNeWS if, for
+example, an integer parameter is given a string value.</P></ERRS></CFUN>
+<CFUN ID="hn_exists"><INTRO>Does an object exist?</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *object</ARGS>
+<DCR><P>Returns 1 if the object exists, 0 otherwise.</P></DCR></CFUN>
+<CFUN ID="hn_send"><INTRO>Send a message to an object.</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *target, char *message, hn_any *args</ARGS>
+<DCR><P>Sends the message, with the given arguments to the object.  Returns
+1 if
+succesful, 0 otherwise.</P></DCR></CFUN>
+<CFUN ID="hn_show"><INTRO>Show an object.</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *object</ARGS>
+<DCR><P>Show the object in HyperNeWS.  Returns 1 if successful, 0 otherwise.</P></DCR></CFUN>
+<CFUN ID="hn_hide"><INTRO>Hide an object.</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *object</ARGS>
+<DCR><P>Hide the object in HyperNeWS.  Returns 1 if successful, 0 otherwise.</P></DCR></CFUN>
+<CFUN ID="hn_connect"><INTRO>Connect to a stack</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *stack</ARGS>
+<DCR><P>Connect to stack <VERB>stack</VERB>.  All the unhandled events from
+this stack will
+subsequently be sent to this client, as well as those originating from
+<VERB>ClientSend</VERB>  commands from HyperNeWS.  Returns 1 if successful, 0
+otherwise.</P></DCR></CFUN>
+<CFUN ID="hn_set_drawing"><INTRO>Set a button's drawing.</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *object, char *file</ARGS>
+<DCR><P>Set the drawing of  button <VERB>object</VERB> to be the drawing contained
+in file
+<VERB>file</VERB>.    Returns 1 if successful, 0 otherwise.</P></DCR>
+<ERRS><P>No checking is done to determine whether the file exists or has a drawing
+in it.</P></ERRS></CFUN>
+<CFUN ID="hn_rename"><INTRO>Rename an object.</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>hn_any *object, char *name</ARGS>
+<DCR><P>Rename the object.  Stacks cannot be renamed.  The object is returned.
+
+This is necessary, because previous references to this object will now be
+invalid.  This procedure uses the synchronisation mechanism of
+<REF ID="sec:c-intf-sync" TYPE="SECTION">.</P></DCR></CFUN>
+<CFUN ID="hn_stack_copy"><INTRO>Copy a stack.</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>hn_any *stack</ARGS>
+<DCR><P>Make a copy of stack <VERB>stack</VERB>.  The new stack object is returned.</P></DCR></CFUN>
+<CFUN ID="hn_show_error"><INTRO>Show an error in HyperNeWS.</INTRO>
+<RETURN>int</RETURN>
+<ARGS>hn_any *text</ARGS>
+<DCR><P>Show an error message in the HyperNeWS ErrorMessage stack.  The
+<VERB>text</VERB> argument should be an array of HyperNeWS strings.</P></DCR></CFUN></FUNCS></P>
+<P>Finally, there are some utility routines provided which allow HyperNeWS
+objects to be created within the C client.
+<FUNCS><CFUN ID="hn_new_number"><INTRO>Create a new number</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>double n</ARGS>
+<DCR></DCR></CFUN>
+<CFUN ID="hn_new_string"><INTRO>Create a new string</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>char *string</ARGS>
+<DCR></DCR></CFUN>
+<CFUN ID="hn_new_name"><INTRO>Create a new name</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>char *string</ARGS>
+<DCR></DCR></CFUN>
+<CFUN ID="hn_new_object"><INTRO>Create a new object.</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>char *stack, hn_type type, char *name</ARGS>
+<DCR><P>Create a new object on stack with the given type and name.  This object
+is
+is created only on the C side of the interface.</P></DCR></CFUN>
+<CFUN ID="hn_new_array_body"><INTRO>Create a new array body</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>int length</ARGS>
+<DCR><P>Create a new array body with the specified number of arguments.  The
+elements of the array are initialised to <VERB>NULL</VERB>.</P></DCR></CFUN>
+<CFUN ID="hn_new_array"><INTRO>Create an array of objects.</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>hn_any *obj1,  ...,*objn, NULL)</ARGS>
+<DCR><P>Create an array with instantiated arguments.  The list of arguments
+is
+terminated with the null object.</P></DCR></CFUN>
+<CFUN ID="hn_new_message"><INTRO>Create a new message</INTRO>
+<RETURN>hn_any *</RETURN>
+<ARGS>hn_any *target, char *name. hn_any * </ARGS>
+<DCR></DCR></CFUN></FUNCS></P></SUBSEC>
+<SUBSEC ID="sec:hn-c-intf-ex" STATUS="SHOWN"><TI>An simple example</TI>
+<SSUBSEC ID="sec:cex-intro" STATUS="SHOWN"><TI>Introduction</TI>
+<P>We show a simple example of how to establish communication with a
+HyperNeWS stack.   The stack is named  <VERB>CExample</VERB>. The two buttons
+named <VERB>next</VERB> and <VERB>previous</VERB>, have no scripts associated with them.  Any
+mouse click on them sends an Action message to the client.  The client
+sends messages to the stack to move back and forth between the two
+cards.  To create this stack,  do the following:
+<ITEMIZE><ITEM >Create a new stack.</ITEM>
+<ITEM >Bring the next and previous buttons to the first card from the background.</ITEM>
+<ITEM >Rename the next button to <VERB>next</VERB>, and the previous button
+to <VERB>prev</VERB>.</ITEM>
+<ITEM >Delete the scripts of the next and previous buttons.</ITEM>
+<ITEM >Create a new card.</ITEM>
+<ITEM >Copy the previous button onto the second card, and delete it from the
+first.</ITEM>
+<ITEM >Save the stack as <VERB>CExample</VERB>.</ITEM></ITEMIZE></P></SSUBSEC>
+<SSUBSEC ID="sec:cex-ccode" STATUS="SHOWN"><TI>The C interface code</TI>
+<P>We show the entire text of the C file required to produce this behaviour,
+
+as well as a simple makefile to compile the program.</P>
+<P><VERBATIM>#include &lt;stdio.h>
+#include &lt;hypernews.h>
+</VERBATIM>
+It is necessary to include the standard HyperNeWS library.  Se below to
+see how to link it in to your program.
+<VERBATIM>
+hn_any *CEx, *next, *prev;</VERBATIM>
+This declares the HyperNeWS objects we will be connecting to.
+<VERBATIM>main()
+{
+    int go_next(), go_prev();  /* The handler procedures */
+
+    if (!hn_start(argv[0]))
+         exit(1);</VERBATIM>
+If HyperNeWS cannot be connected, we terminate abnormally
+<VERBATIM>    CEx	= hn_new_object((char *)NULL, hn_Stack, "CExample");
+    next    = hn_new_object("CEx", hn_Button, "next");
+    prev    = hn_new_object("CEx", hn_Button, "prev");</VERBATIM>
+We construct references to the objects to and from which messages will
+pass.
+<VERBATIM>    hn_register(go_next, hn_new_message(
+                         next, "Action",
+                         hn_new_array_body(1)));
+    hn_register(go_prev, hn_new_message(
+                         prev, "Action",
+                         hn_new_array_body(1)));
+</VERBATIM>
+We then register the handlers for messages from either of the two buttons.
+ Each message has one (integer) argument.
+<VERBATIM>    hn_connect(CEx);
+    hn_listen(10000);
+
+    hn_stop();
+    exit(0);
+}
+</VERBATIM>
+Finally, we connect to the stack, and start the listening loop.  The two
+handler procedures are defined as follows:
+<VERBATIM>int go_next(arg, argc, argv)
+hn_any *arg;
+int argc;
+hn_any *argv[];
+{
+    hn_send(CEx, "GoNextCard", new_array_body(0));
+}
+
+int go_prev(arg, argc, argv)
+hn_any *arg;
+int argc;
+hn_any *argv[];
+{
+    hn_send(CEx, "GoPreviousCard", new_array_body(0));
+}</VERBATIM>
+A simple message is sent to the <VERB>CExample</VERB> stack in each case.  Neither
+message has any arguments.</P></SSUBSEC>
+<SSUBSEC ID="sec:cex-makefile" STATUS="SHOWN"><TI>The Makefile</TI>
+<P>To compile the program successfully it is necessary to link in the NeWS
+and HyperNeWS libraries.  The following makefile does this.  You may
+use a slightly different scheme on your system.  We include the NeWS
+libraries by default, even when not strictly necessary.
+<VERBATIM>HNHOME = /usr/newsdev/HyperNeWS1.3
+SUNTYPE = sun4
+
+HNLIBDIR = $(HNHOME)/bin-$(SUNTYPE)-xnews
+
+LIBDIRS = -L$(NEWSHOME)/lib -L$(HNLIBDIR) -lcps -lhn
+
+INCDIRS = -I$(NEWSHOME)/include -I$(HNHOME)/intf
+
+test:	test.c
+	cc -o test test.c $(INCDIRS) $(LIBDIRS)</VERBATIM></P></SSUBSEC>
+<SSUBSEC ID="sec:cex-hooking" STATUS="SHOWN"><TI>Connecting to HyperNeWS</TI>
+<P>Once the program is compiled,  it can be connected to stack by opening
+the <VERB>CExample</VERB> stack from within HyperNeWS and then running the <VERB>test</VERB>
+program from a terminal window.  The desired behaviour will then be
+seen from the stack.  The messages that pass can be observed by turning
+on logging.</P>
+<P>In general it is more satisfactory to start the C process automatically when
+the stack is first opened.   This can be done by adding the following script
+to the stack.
+<VERBATIM>/OnInit {
+	(HOME) getenv (/bin/test) append
+	{runprogram} stopped {
+		(Can't start client: ~/bin/test) ShowError
+	} if
+} def</VERBATIM>
+This assumes that the binary is installed in the file <VERB>~/bin/test</VERB>.</P></SSUBSEC></SUBSEC></SECTION>
+

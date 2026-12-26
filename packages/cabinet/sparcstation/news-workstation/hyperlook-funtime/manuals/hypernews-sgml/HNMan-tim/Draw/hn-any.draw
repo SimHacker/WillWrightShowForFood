@@ -1,0 +1,7 @@
+BeginDrawing
+MX 0 0 786.3945 503.9999 false BL false WH 1 DR [
+MX 160 403.9999 6 23.9999 true BL false WH 1 /Times-Roman /Left [()] TE
+MX 184 403.9999 6 23.9999 true BL false WH 1 /Courier /Left [()] TE
+MX 0 0 786.3945 503.9999 true BL false WH 1 /Courier /Left [(typedef struct hn_any {) (        hn_any_type     type;) (        int             refcount;) (        union   {) (                double                  number;) (                int                     boolean;) (                char                    *string;        /* null terminated */) (                char                    *name;          /* null terminated */) (                struct {) (                        struct hn_any   *target;        /* object */) (                        char            *name;          /* string */) (                        struct hn_any   *args;          /* array of arguments */) (                } message;) (                struct {) (                        int             argc;) (                        struct hn_any   **argv;         /* array of hn_any */) (                } array;) (                struct {) (                        char            *stack;         /* stack name \(or null\) */) (                        hn_type         type;           /* object type nr */) (                        char            *name;          /* object name */) (                } object;) (                /* nulltype has no value */) (        } u;    ) (} hn_any;)] TE
+] ME
+EndDrawing

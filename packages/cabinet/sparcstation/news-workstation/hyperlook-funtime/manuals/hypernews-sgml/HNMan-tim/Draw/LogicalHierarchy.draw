@@ -1,0 +1,21 @@
+BeginDrawing
+MX 0 0 381 105 false BL false WH 1 DR [
+MX 197 78.6665 124 -48 true BL true WH 1 0 LI
+MX 173 78.6665 -112 -48 true BL true WH 1 0 LI
+MX 186 73.6665 0 -46 true BL true WH 1 0 LI
+MX 265 0 116 32 true BL true WH 1 RE
+MX 275.5 1 98.7928 27.9999 true BL false WH 1 /Times-Roman /Left [(BackGround)] TE
+MX 0 0.0001 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 38.5 1 37.5839 27.9999 true BL false WH 1 /Times-Roman /Left [(Card)] TE
+] ME
+MX 131 0.0001 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 34.5 1 42.9585 27.9999 true BL false WH 1 /Times-Roman /Left [(Stack)] TE
+] ME
+MX 132 73 116 32 false BL false WH 1 DR [
+MX 0 0 116 32 true BL true WH 1 RE
+MX 7.5 1 105.2297 27.9999 true BL false WH 1 /Times-Roman /Left [(ObjectHolder)] TE
+] ME
+] ME
+EndDrawing

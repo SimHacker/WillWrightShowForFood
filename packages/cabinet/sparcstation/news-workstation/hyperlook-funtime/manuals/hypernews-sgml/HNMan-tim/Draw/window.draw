@@ -1,0 +1,39 @@
+BeginDrawing
+MX 0 0 593.6354 451.999 false BL false WH 1 DR [
+MX 0 81.4994 436 276 true BL true 0.9032 0.9032 0.9032 0.9032 1 RE
+MX 59.365 437 -32 -76 true BL false WH 1 2 AR
+MX 76.365 368.0023 301.504 83.997 true BL false WH 1 /Helvetica /Left [(Window border and title area \(click here) (with the left button to bring the window to) (the front, use the middle button to drag the) (window\).)] TE
+MX 399.365 15 28 60 true BL false WH 1 2 AR
+MX 59.365 0 343.1801 23.999 true BL false WH 1 /Helvetica /Left [(Resize corners \(click here to resize the window\).)] TE
+MX 422.365 436 -35 -76 true BL false WH 1 2 AR
+MX 473.365 323 81.823 23.999 true BL false WH 1 /Helvetica /Left [(One line up)] TE
+MX 493.365 303 59.599 23.999 true BL false WH 1 /Helvetica /Left [(Page up)] TE
+MX 422.365 328 48 6 true BL true WH 1 1 LI
+MX 426.365 300 66 14 true BL true WH 1 1 LI
+MX 471.365 133 80.047 23.999 true BL false WH 1 /Helvetica /Left [(Page down)] TE
+MX 491.365 113 102.271 23.999 true BL false WH 1 /Helvetica /Left [(One line down)] TE
+MX 424.365 138 44 6 true BL true WH 1 1 LI
+MX 428.365 110 62 14 true BL true WH 1 1 LI
+MX 504.365 277 35.583 23.999 true BL false WH 1 /Helvetica /Left [(Leap)] TE
+MX 428.365 267 72 22 true BL true WH 1 1 LI
+MX 0 341.4994 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+0 1 -1 0 16 81.4994 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+-1 0 0 -1 436 97.4994 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+0 -1 1 0 420 357.4994 16 16 true BL true 0.71 0.71 0.71 0.71 1 [[0 16] [16 16] [16 8] [8 8] [8 0] [0 0]] PO
+MX 55.365 11 -44 64 true BL false WH 1 2 AR
+MX 20 333.4994 73.7751 24 true BL false WH 1 /Helvetica-BoldOblique /Left [(Untitled-1)] TE
+MX 12 101.4994 388 232 true BL true 0.968 0.968 0.968 0.968 1 RE
+MX 416 329.4994 0 -228 true BL true 0.968 0.968 0.968 0.968 1 0 LI
+MX 408 317.4994 16 12 true BL true 0.742 0.742 0.742 0.742 1 [[8 12] [0 0] [16 0]] PO
+0.5 -0.866 0.866 0.5 408 113.4994 16 12 true BL true 0.742 0.742 0.742 0.742 1 [[8 12] [0 0] [16 0]] PO
+MX 408 253.4994 16 16 true BL true 0.742 0.742 0.742 0.742 1 OV
+MX 380 337.4994 16 16 false BL false WH 1 DR [
+MX 0 4 12 12 true BL true 0.742 0.742 0.742 0.742 1 0 LI
+MX 4 0 12 12 true BL true 0.742 0.742 0.742 0.742 1 0 LI
+MX 4 4 8 8 true BL true 0.742 0.742 0.742 0.742 1 0 LI
+MX 8 0 8 8 true BL true 0.742 0.742 0.742 0.742 1 0 LI
+MX 0 8 8 8 true BL true 0.742 0.742 0.742 0.742 1 0 LI
+] ME
+MX 428.365 404.001 149.3834 43.9982 true BL false WH 1 /Helvetica /Left [(Close box \(click here) (to close the window\).)] TE
+] ME
+EndDrawing

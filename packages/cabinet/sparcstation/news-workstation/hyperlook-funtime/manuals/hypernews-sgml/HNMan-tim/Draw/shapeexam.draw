@@ -1,0 +1,90 @@
+BeginDrawing
+MX 0 0 492 208 false BL false WH 1 DR [
+MX 0 0 492 208 true BL true WH 1 RE
+0.635 0.121 -0.037 0.245 359.612 17.079 200 344 true BL true BL 1 DR [
+MX 88 328 -80 -72 true BL false WH 1 0 AR
+MX 8 88 144 168 true BL false WH 1 [[0 168] [8 128] [40 104] [120 64] [144 32] [144 0]] SP
+0 -1 1 0 152 88 56 -48 true BL false WH 1 0 AR
+-1 0 0 -1 104 32 96 -88 true BL false WH 1 0 AR
+-1 0 0 -1 8 120 8 0 true BL false WH 1 0 LI
+-1 0 0 -1 0 120 0 120 true BL false WH 1 0 LI
+-1 0 0 -1 0 0 -8 0 true BL false WH 1 0 LI
+0 -1 1 0 8 0 -24 16 true BL false WH 1 0 AR
+-1 0 0 -1 24 24 -96 8 true BL false WH 1 0 LI
+-1 0 0 -1 120 16 -80 -72 true BL false WH 1 0 AR
+MX 56 88 144 168 true BL false WH 1 [[144 0] [144 32] [120 64] [40 104] [8 128] [0 168]] SP
+0 1 -1 0 56 256 56 -48 true BL false WH 1 0 AR
+MX 104 312 64 -64 true BL false WH 1 0 AR
+MX 168 248 8 0 true BL false WH 1 0 LI
+MX 176 248 0 96 true BL false WH 1 0 LI
+MX 176 344 -8 0 true BL false WH 1 0 LI
+0 1 -1 0 168 344 -24 16 true BL false WH 1 0 AR
+MX 152 320 -64 8 true BL false WH 1 0 LI
+] ME
+0.593 -0.103 0.04 0.237 159.935 51.232 424 328 true BL true 0.516 0.516 0.516 0.516 1 DR [
+MX 0 328 120 0 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 120 328 0 -8 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 120 320 -32 -8 true BL false WH 1 0 AR
+MX 88 312 64 -216 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 152 96 48 128 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 200 224 -24 88 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+0 1 -1 0 176 312 8 24 true BL false WH 1 0 AR
+MX 152 320 0 8 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 152 328 120 0 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 272 328 0 -8 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 272 320 -32 -8 true BL false WH 1 0 AR
+MX 240 312 64 -216 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 304 96 80 208 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+0 1 -1 0 384 304 16 80 true BL false WH 1 0 AR
+MX 304 320 0 8 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 304 328 120 0 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 424 328 0 -8 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 424 320 -24 -8 true BL false WH 1 0 AR
+MX 400 312 -120 -312 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 280 0 -8 0 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 272 0 -64 208 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 208 208 -80 -208 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 128 0 -8 0 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 120 0 -96 312 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+0 1 -1 0 24 312 8 24 true BL false WH 1 0 AR
+MX 0 320 0 8 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+] ME
+0.593 0.104 -0.041 0.237 161.888 14.482 176 256 true BL true 0.741 0.741 0.741 0.741 1 DR [
+MX 88 256 88 -136 true BL false WH 1 0 AR
+MX 176 120 -128 0 true BL false WH 1 0 LI
+0 1 -1 0 48 120 -88 -56 true BL false WH 1 0 AR
+MX 104 32 56 24 true BL false WH 1 0 AR
+MX 160 56 8 0 true BL false WH 1 0 LI
+0 1 -1 0 168 56 -56 80 true BL false WH 1 0 AR
+MX 88 0 -88 128 true BL false WH 1 0 AR
+0 1 -1 0 0 128 128 -88 true BL false WH 1 0 AR
+MX 88 232 -40 -96 true BL false WH 1 0 AR
+MX 48 136 80 0 true BL false WH 1 0 LI
+0 1 -1 0 128 136 96 40 true BL false WH 1 0 AR
+] ME
+0.593 -0.103 0.04 0.237 5.236 69.667 360 336 true BL true WH 1 DR [
+MX 0 0 128 0 true BL false WH 1 0 LI
+MX 128 8 0 -8 true BL false WH 1 0 LI
+MX 128 8 -56 48 true BL false WH 1 0 AR
+MX 72 56 0 192 true BL false WH 1 0 LI
+MX 72 248 216 -248 true BL false WH 1 0 LI
+MX 288 0 16 0 true BL false WH 1 0 LI
+MX 304 0 0 280 true BL false WH 1 0 LI
+0 1 -1 0 304 280 48 -56 true BL false WH 1 0 AR
+MX 360 336 0 -8 true BL false WH 1 0 LI
+MX 360 336 -128 0 true BL false WH 1 0 LI
+MX 232 336 0 -8 true BL false WH 1 0 LI
+MX 232 328 56 -48 true BL false WH 1 0 AR
+MX 288 280 0 -128 true BL false WH 1 0 LI
+MX 288 152 -160 184 true BL false WH 1 0 LI
+MX 128 336 -128 0 true BL false WH 1 0 LI
+MX 0 336 0 -8 true BL false WH 1 0 LI
+MX 0 328 8 0 true BL false WH 1 0 LI
+MX 6.5 326.5 48 -56 true BL true 0.312 0.312 0.312 0.312 1 0 LI
+MX 56 272 0 -216 true BL false WH 1 0 LI
+0 1 -1 0 56 56 -48 56 true BL false WH 1 0 AR
+MX 0 8 0 -8 true BL false WH 1 0 LI
+] ME
+MX 16 164 254.122 35.199 true BL false WH 1 /Helvetica /Left [(Each of these letters is a solid object created by) (grouping lines and arcs.)] TE
+] ME
+EndDrawing

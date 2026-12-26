@@ -1,0 +1,69 @@
+.MAKE_VERSION:	VERSION-1.0
+.BUILT_LAST_MAKE_RUN:
+hnutils.o:	/usr/include/stdio.h /usr/include/strings.h /usr/newsdev/HyperNeWS1.3/intf/hypernews.h /usr/include/malloc.h hnutils.h hash.h 
+	gcc -g  -DSUN -sun4 -c  hnutils.c -I/usr/newsdev/FCS/include -I/usr/newsdev/HyperNeWS1.3/intf
+.BUILT_LAST_MAKE_RUN:
+hnutils.h:
+	sccs get -s hnutils.h -Ghnutils.h
+.BUILT_LAST_MAKE_RUN:
+hnutils.c:
+	sccs get -s hnutils.c -Ghnutils.c
+.BUILT_LAST_MAKE_RUN:
+rk.o:	mactype.h /usr/include/stdio.h /usr/include/ctype.h 
+	gcc -g  -DSUN -sun4 -c  rk.c -I/usr/newsdev/FCS/include -I/usr/newsdev/HyperNeWS1.3/intf
+.BUILT_LAST_MAKE_RUN:
+rk.c:
+	sccs get -s rk.c -Grk.c
+.BUILT_LAST_MAKE_RUN:
+inter.o:	/usr/include/stdio.h /usr/include/strings.h /usr/newsdev/HyperNeWS1.3/intf/hypernews.h hnutils.h hash.h readfile.h last.h 
+	gcc -g  -DSUN -sun4 -c  inter.c -I/usr/newsdev/FCS/include -I/usr/newsdev/HyperNeWS1.3/intf
+.BUILT_LAST_MAKE_RUN:
+inter.c:
+	sccs get -s inter.c -Ginter.c
+clean:
+	rm -f readfile.o  hash.o hnutils.o inter.o rk.o last.o readfile.ln  hash.ln hnutils.ln inter.ln rk.ln last.ln *.tex *.log *.aux *.dvi
+display:	/usr/lib/crt0.o 
+	cc -g  -DSUN  -sun4 -o display readfile.o  hash.o hnutils.o inter.o rk.o last.o -L/users1/tim/openwin/lib -L/users/newsdev/HyperNeWS1.3/bin-sun4-xnews -lcps -lhn
+	cp display /users/tim/bin/sun4/
+.BUILT_LAST_MAKE_RUN:
+readfile.o:	mactype.h /usr/include/stdio.h /usr/include/ctype.h /usr/include/malloc.h readfile.h rk.h 
+	gcc -g  -DSUN -sun4 -c  readfile.c -I/usr/newsdev/FCS/include -I/usr/newsdev/HyperNeWS1.3/intf
+.BUILT_LAST_MAKE_RUN:
+readfile.h:
+	sccs get -s readfile.h -Greadfile.h
+.BUILT_LAST_MAKE_RUN:
+readfile.c:
+	sccs get -s readfile.c -Greadfile.c
+tgrind:
+	tgrind -f readfile.c  hash.c hnutils.c inter.c rk.c last.c mactype.h hash.h hnutils.h readfile.h rk.h last.h > display.tex
+	tex display.tex
+	dvipage -x 1 -y 0.1 display.dvi
+/usr/newsdev/HyperNeWS1.3/intf/hypernews.h:
+	sccs get -s /usr/newsdev/HyperNeWS1.3/intf/hypernews.h -G/usr/newsdev/HyperNeWS1.3/intf/hypernews.h
+/users/newsdev/HyperNeWS1.3/intf/hypernews.h:
+	sccs get -s /users/newsdev/HyperNeWS1.3/intf/hypernews.h -G/users/newsdev/HyperNeWS1.3/intf/hypernews.h
+.BUILT_LAST_MAKE_RUN:
+hndisplay:
+	gcc -g  -DSUN  -sun4 -o hndisplay readfile.o  hash.o hnutils.o inter.o rk.o last.o -L/usr/newsdev/FCS/lib -L/usr/newsdev/HyperNeWS1.3/bin-sun4-xnews -lcps -lhn
+	cp hndisplay /users/tim/bin/sun4/
+.BUILT_LAST_MAKE_RUN:
+mactype.h:
+	sccs get -s mactype.h -Gmactype.h
+.BUILT_LAST_MAKE_RUN:
+last.o:	/usr/include/stdio.h /usr/include/malloc.h last.h 
+	gcc -g  -DSUN -sun4 -c  last.c -I/usr/newsdev/FCS/include -I/usr/newsdev/HyperNeWS1.3/intf
+.BUILT_LAST_MAKE_RUN:
+last.h:
+	sccs get -s last.h -Glast.h
+.BUILT_LAST_MAKE_RUN:
+last.c:
+	sccs get -s last.c -Glast.c
+.BUILT_LAST_MAKE_RUN:
+hash.o:	/usr/include/stdio.h /usr/include/string.h /usr/newsdev/HyperNeWS1.3/intf/hypernews.h /usr/include/malloc.h 
+	gcc -g  -DSUN -sun4 -c  hash.c -I/usr/newsdev/FCS/include -I/usr/newsdev/HyperNeWS1.3/intf
+.BUILT_LAST_MAKE_RUN:
+hash.h:
+	sccs get -s hash.h -Ghash.h
+.BUILT_LAST_MAKE_RUN:
+hash.c:
+	sccs get -s hash.c -Ghash.c

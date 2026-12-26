@@ -1,0 +1,141 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd"
+[ 
+  <!ENTITY LaTeX "LaTeX" --  -->
+  <!ENTITY TeX "TeX" --  -->
+  <!ENTITY lt "<" -- To avoid stago -->
+  <!ENTITY amp "&" -- To avoid entities -->
+  <!ENTITY version "1.3" -- To be updated frequently -->
+]>
+<SECTION ID="sec:make-object" STATUS="SHOWN"><TI>Creating your own objects</TI>
+<SUBSEC ID="sec:create-intro" STATUS="SHOWN"><TI>Introduction</TI>
+<P>In this section we shall describe the steps to take when you create your
+own objects.  We shall illustrate with a dial object (see <REF ID="fig:dial"
+TYPE="FIGURE"> ).  This object, a stack with it on, its code and editor can
+be
+found in the directory:
+<VERBATIM>$(HNHOME)/StackWare</VERBATIM>
+Load the ``dial'' stack to see the object for yourself.
+<FIGURE ID="fig:dial">
+<DRAWING FILE = "dial.draw" HEIGHT = "340pt" WIDTH = "524pt" SCALE = "0.5">
+<CAPTION>A dial object for HyperNeWS</CAPTION></FIGURE>
+This object is complicated in that it contains many settable parameters
+which affect the object's display.  The work that we have to do falls into
+three parts.  
+<ENUM><ITEM >Create a script which displays the object, and implements for the
+necessary
+mouse interaction.</ITEM>
+<ITEM >Provide a mechanism for setting the values of the display parameters.</ITEM>
+<ITEM >Provide a mechanism for saving the values of display parameters, so that
+copies of the dial object can be saved and reloaded in the same way as
+any other HyperNeWS object.</ITEM></ENUM></P></SUBSEC>
+<SUBSEC ID="sec:create-script" STATUS="SHOWN"><TI>Creating the object script</TI>
+<P>In a simple sense every HyperNeWS object with a user-defined script, is a
+new object created by the user.  The behaviour defined by the script does
+not usually alter the display however.  In creating a dial object we must
+alter both visual display and the mouseable behaviour of the object.   To
+create a button with a different look programming is not necessary, you
+just draw the new shape with the drawing tool or <EM>HyperDraw</EM> stack and
+paste the drawing into an existing button.  When the dynamic behaviour
+has to be changed, programming is necessary and this is the subject we
+now address.</P>
+<P>We have modified a standard slider for the dial, since this object contains
+a parameter (<EM>Value</EM>) which can be used to display the value of the dial. 
+Note that when modifying the script we don't do the editing in the standard
+text item of the script stack, as this is not suitable for editing large amounts
+of text.  Instead we create a file (<VERB>dial.script</VERB>) which is loaded from the
+object's script.  This allows a standard text editor to be used.</P>
+<P>For the slider object two of the standard methods are overridden, these
+are the <VERB>Draw</VERB> and <VERB>OnMouseBar</VERB> methods, which provide for display and
+interaction respectively.  In addition a new method to be called from
+external objects, <VERB>UpdateValue</VERB>, has been added.  The reason for this is
+discussed below.</P>
+<P>The <VERB>Draw</VERB> method is called whenever an object is redisplayed.
+ As long as
+you can program in PostScript this is straightforward.  It should be born in
+mind that you are responsible for setting up the appropriate canvas and
+graphics state for the object to be drawn, as HyperNeWS does not
+provide these facilities.  The reason for setting up the canvas is that the
+drawing might be requested by an object on another stack, in which case
+the active process will have its current canvas set incorrectly.  The
+graphics state is, by convention, set to a reasonable value by objects
+when they finish drawing, so only minor changes such as setting the
+appropriate clip need to be done.  A reasonable way to proceed is to
+issue the following instructions at the beginning of a draw method.
+<VERBATIM>...
+SetCanvas % set the canvas
+gsave
+    InitMatrix newpath 0 0 Width Height rectpath Clip
+    ....
+grestore
+</VERBATIM>
+This ensures that any changes to colour, linewidth etc are localised.</P>
+<P>Very much the same idea holds for the <VERB>OnMouseBar</VERB> procedure.
+ Since
+this is dynamic, and you wish to access events the following ideas may
+come in useful.  Firstly,  objects use the GoodNeWS mechanism for
+accessing events.  This means that the last event has the name
+<VERB>LastEvent</VERB> and its X and Y co-ordinates can be accessed from the
+variables <VERB>LastX</VERB> and <VERB>LastY</VERB>.  Secondly the following is a general way to
+handle sequences of events during dragging:
+<VERBATIM>currentcanvas dup createoverlay 
+    matrix currentmatrix exch setcanvas setmatrix
+    LastX LastY {
+        erasepage
+        .... % Your specific handler
+    } GetAnimated waitprocess pop
+    erasepage
+    matrix currentmatrix exch setcanvas setmatrix
+</VERBATIM>
+You just insert the drawing commands you wish in the middle of
+this procedure.  In future releases of the system this sort of processing will
+be made easier.</P>
+<P>The reason for including the new method <VERB>UpdateValue</VERB> is that
+for the dial
+object, a change in value should not involve a complete redraw as
+happens with the standard <VERB>SetValue</VERB> procedure, 
+as the complexity of the
+object makes updating flickery.  
+The <VERB>UpdateValue</VERB> method just redraws
+the pointer of the dial, which produces a nice effect.</P></SUBSEC>
+<SUBSEC ID="sec:store-values" STATUS="SHOWN"><TI>Saving variable values</TI>
+<P>The sample dial object has two variables, <VERB>BossColor</VERB> and <VERB>PointColor</VERB> 
+which alter the color of the central boss and pointer respectively and which
+we wish to save with object, either when it is written with its stack to disk,
+or when we copy the object.  A mechanism, the <VERB>LocalDict</VERB>, exists in
+HyperNeWS to allow this to happen.  If an object contains a dictionary
+with this name, then it will be saved and copied with the object.  The
+default value for <VERB>LocalDict</VERB> is <VERB>nulldict</VERB>, so the following code should
+be used inside the object's script:
+<VERBATIM>currentdict /LocalDict get nulldict eq {
+    /LocalDict 100 dict begin currentdict end def
+} if
+</VERBATIM>
+The variables can then be defined as follows:
+<VERBATIM>/BossColor {
+    LocalDict /BossColor get
+} def</VERBATIM>
+You must make sure to initialise them in the first place, which can be done
+either from the script by making a change and then undoing it, or externally
+from <VERB>psh</VERB>, or from another object.</P></SUBSEC>
+<SUBSEC ID="sec:info-stack" STATUS="SHOWN"><TI>Setting values</TI>
+<P>To edit the dial object it is best to create an info stack for it.  The info
+stack
+for dial is shown in <REF ID="fig:dialinfo" TYPE="FIGURE">
+<FIGURE ID="fig:dialinfo">
+<DRAWING FILE = "dialinfo.draw" HEIGHT = "316pt" WIDTH = "596pt" SCALE = "0.5">
+<CAPTION>The DialInfo stack</CAPTION></FIGURE>
+You should look at the scripts in this stack to see how it works.  A stack
+like this can be made by copying one of the standard info stacks, and
+changing the <VERB>Info</VERB> method of the new object.  The method for the dial is:
+<VERBATIM>(--
+Show info on the dial.)
+/Info { % --
+    NIL /Init /DialInfo Send
+} mdef
+</VERBATIM>
+Notice the use of the info. string and <VERB>mdef</VERB>.  This allows the object to be
+documented.  It is not necessary to include this.  Instead the following
+definition would have sufficed:
+<VERBATIM>/Info {
+    NIL /Init /DialInfo Send
+} def</VERBATIM></P></SUBSEC></SECTION>

@@ -1,0 +1,44 @@
+BeginDrawing
+MX 0 0 416 182 false BL false WH 1 DR [
+MX 0 0 128 76 false BL false WH 1 DR [
+MX 0 0 128 76 false BL false WH 1 DR [
+MX 0 0 128 76 true BL true 0.6 0.66 1 1 1 DR [
+MX 64 76 64 -60 true BL false WH 1 0 AR
+MX 128 16 0 -16 true BL true 0.82 0.72 1 1 1 0 LI
+MX 128 0 -128 0 true BL true 0.82 0.72 1 1 1 0 LI
+MX 0 0 0 16 true BL true 0.82 0.72 1 1 1 0 LI
+0 1 -1 0 0 16 60 -64 true BL false WH 1 0 AR
+] ME
+MX 12 28 9.6 24 true BL false WH 1 /Courier /Left [(1)] TE
+MX 60 52 9.6 24 true BL false WH 1 /Courier /Left [(2)] TE
+MX 104 28 9.6 24 true BL false WH 1 /Courier /Left [(3)] TE
+MX 56 8 20 20 true BL true 0.5 0.56 0.8 0 1 OV
+] ME
+0.5 0.866 -0.866 0.5 76 8 8 52 true BL true 1 0.5 0.56 1 1 RE
+] ME
+MX 140 0 128 76 false BL false WH 1 DR [
+MX 0 0 128 76 false BL false WH 1 DR [
+3 #g 9 #g 10 #g 11 #g 12 #g ] ME
+MX 62 4 8 52 true BL true 1 0.5 0.56 1 1 RE
+] ME
+MX 288 0 128 76 false BL false WH 1 DR [
+MX 0 0 128 76 false BL false WH 1 DR [
+3 #g 9 #g 10 #g 11 #g 12 #g ] ME
+0.423 -0.906 0.906 0.423 52 16 8 52 true BL true 1 0.5 0.56 1 1 RE
+] ME
+MX 188 134 80 48 false BL false WH 1 DR [
+MX 16 44 48 -24 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 0 0 80 20 false BL false WH 1 DR [
+MX 0 0 80 12 true BL true 0.82 0.72 1 1 1 RE
+MX 4 16 72 -4 true BL true 0.67 0.87 1 1 1 RE
+MX 4 20 72 -4 true BL true 0.51 0.61 0.78 0.7 1 RE
+] ME
+MX 24 20 34.8 28 true BL false WH 1 /Courier /Left [(OFF)] TE
+] ME
+MX 100 134 80 28 false BL false WH 1 DR [
+MX 16 28 48 -8 true BL true 0.88 0.88 0.88 0.89 1 RE
+MX 0 0 80 20 false BL false WH 1 DR [
+23 #g 24 #g 25 #g ] ME
+] ME
+] ME
+EndDrawing

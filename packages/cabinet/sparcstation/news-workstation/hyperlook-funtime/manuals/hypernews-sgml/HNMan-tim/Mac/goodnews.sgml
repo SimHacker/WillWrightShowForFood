@@ -1,0 +1,708 @@
+<!DOCTYPE ARTICLE PUBLIC "-//SGML Article//EN" "latex.dtd" 
+[ 
+  <!ENTITY lt "<" -- To avoid stago -->
+  <!ENTITY version "1.3" -- Update frequently -->
+  <!ENTITY TeX "TeX" --  -->
+  <!ENTITY LaTeX "LaTeX" --  -->
+]>
+<ARTICLE><HEAD><TITLE>GoodNeWS&version; User Guide</TITLE>
+<AUTHOR>The Turing Institute</AUTHOR>
+<DATE>September 1989</DATE>
+<ABSTRACT><P>GoodNeWS was written by Arthur A. van Hoff.  The manual  was written
+from the contributions of Arthur van Hoff, Suhayya Abu-Hakima and Tim
+Niblett. Special thanks to Douglas Scoular for help with distribution of
+GoodNeWS. We would also like to thank all the users of the system, who
+have been providing feedback.</P>
+<P>HyperNeWS was written by Arthur  A. van Hoff.  The graphical design was
+masterminded by Frank Bollen. The manual was written from the
+contributions of Danny Pearce, Arthur van Hoff,  Suhayya Abu-Hakima
+and Tim Niblett.   Special thanks to Douglas Scoular for help with
+distribution of HyperNeWS, and to Sunil Sharma for his support.</P></ABSTRACT></HEAD>
+<BODY><SECTION ID="sec:intro" STATUS="SHOWN"><TI>Introduction</TI>
+<SUBSEC ID="sec:purpose" STATUS="HIDDEN"><TI>Purpose of the User Guide</TI>
+<P>The purpose of this document is to give an introduction to GoodNeWS
+(version &version;).  GoodNeWS is a<IDX INDEX="NeWS">
+<GLO><GLOS>NeWS </GLOS>
+SUN's Network Extensible Windowing System.  It is PostScript-based and
+forms part of the X/NeWS windowing system since Fall 1989</GLO>
+based window interface developed at the<IDX INDEX="Turing Institute, The">
+<GLO><GLOS>Turing Institute</GLOS>
+A not-for profit company, whose goals include research and training in
+Artificial Intelligence and related subjects.  The Institute is entirely
+self-funded.  Income from commercial use of GoodNeWS and
+HyperNeWS funds our research programme.</GLO>
+GoodNeWS provides an additional windowing environment to NeWS
+which includes terminal emulators, graphics tools and a
+<GLO><GLOS>LaTeX</GLOS>
+A document processor, developed by Leslie Lamport and based on
+Knuth's TeX system.  It is becoming a standard for Academic publishing,
+and is available at no charge from a variety of sources.  Paper output of
+the GoodNeWS and HyperNeWS manuals is formatted by LaTeX.</GLO>
+ previewer.  </P>
+<P>GoodNeWS is different from the standard NeWS interface<IDX INDEX="Lite user
+interface"> (Lite). It uses a more comprehensible set of
+<GLO><GLOS>PostScript</GLOS>
+Adobe's page description language.  Used as the basis of the NeWS
+system.  It is somewhat like a combination of Lisp and Forth, with a host of
+built-in graphics routines.</GLO>
+routines to implement its windows and tools. The result is a more
+consistent and easier to use user-interface. GoodNeWS is an extension of
+NeWS which means that it runs in the standard NeWS environment and
+that all existing NeWS programs can still be used.</P></SUBSEC>
+<SUBSEC ID="sec:contents" STATUS="HIDDEN"><TI>Contents of the User Guide</TI>
+<P>Here is a brief sketch of what is in this document:
+<DESC><DLABEL><REF ID="sec:start" TYPE="SECTION"></DLABEL>
+<ITEM >Explains how  to start GoodNeWS and how to use its windows and
+menus.</ITEM></DESC>
+<DESC><DLABEL><REF ID="sec:rootmenu" TYPE="SECTION"></DLABEL>
+<ITEM >Describes the rootmenu and the software associated with it.</ITEM></DESC>
+<DESC><DLABEL><REF ID="sec:tex" TYPE="SECTION"></DLABEL>
+<ITEM >Details the &LaTeX;  previewer.</ITEM></DESC>
+<DESC><DLABEL><REF ID="sec:newsdraw" TYPE="SECTION"></DLABEL>
+<ITEM >Gives a description of the drawing tool.</ITEM></DESC>
+<DESC><DLABEL><REF ID="sec:plot" TYPE="SECTION"></DLABEL>
+<ITEM >Describes a facility that plots graphs.</ITEM></DESC>
+<DESC><DLABEL><REF ID="sec:chess" TYPE="SECTION"></DLABEL>
+<ITEM >Presents an application for editing chess positions graphically. .</ITEM></DESC></P>
+<P>For information about the internals of the GoodNeWS system, the
+GoodNeWS Programmer's Guide should be consulted.</P></SUBSEC>
+<SUBSEC ID="sec:gnhistory" STATUS="SHOWN"><TI>The history of GoodNeWS</TI>
+<P>Version 1.0 of GoodNeWS<IDX INDEX="GoodNeWS" SUB="previous versions of">
+was completed in April 1988. It provided an improved user interface to the
+NeWS system. At that time GoodNeWS completely replaced the existing
+NeWS PostScript software.  Most of the current GoodNeWS tools were
+developed using GoodNeWS version 1.0 and 1.1. During this time many
+problems with the standard NeWS server were discovered. We were able
+to fix most of these problems by patching up the server since we have a
+source license to NeWS. </P>
+<P>In the past year we have found that there are a number of critical
+problems with this approach. Firstly,  we were not able to distribute the
+software due to copyright problems since we could not distribute our bug
+fixes<IDX INDEX="NeWS server, bug fixes"> to the server. Secondly, we found
+that
+most people using NeWS have developed software which runs under
+standard NeWS and which is therefore incompatible with  older versions
+of GoodNeWS.  </P>
+<P>In February 1989 we decided to advance GoodNeWS to version 1.2. This
+version runs under the standard NeWS environment and uses the
+standard NeWS server. It allows users to run GoodNeWS along with their
+own software which runs under standard NeWS. This means that the road
+is now free to distribute the software without legal constraints.  </P>
+<P>In September 1989 we ported GoodNeWS to the X/NeWS windowing
+environment, fixed some bugs and made some minor improvements.  This
+resulted in the current version --- GoodNeWS&version;</P>
+<P>We would like to make it clear  to Academic users that, although we are
+willing to help you with any problems you may have using GoodNeWS,
+we can not accept any  responsibility for bugs<IDX INDEX="bugs"
+SUB="responsibility for"> and other problems.</P></SUBSEC>
+<SUBSEC ID="sec:gnlicence" STATUS="SHOWN"><TI>The licensing of GoodNeWS</TI>
+<P>GoodNeWS<IDX INDEX="GoodNeWS" SUB="licencing"> has been released over the
+network.  It is available from a number of servers.  The Turing Institute
+owns the copyright on this software, and permits its use for Academic and
+Research use.  The software may not be incorporated in whole or in part
+into other software products without the written permission of the Institute.</P></SUBSEC>
+<SUBSEC ID="sec:gndiffs" STATUS="SHOWN"><TI>Differences between GoodNeWS&version;
+and earlier versions</TI>
+<P>The main change is that GoodNeWS&version;<IDX INDEX="GoodNeWS"
+SUB="differences with previous versions"> runs under X/NeWS.  Other
+differences are:
+<ITEMIZE><ITEM >The drawing tools now accepts<IDX INDEX="EPSF">
+<GLO><GLOS>EPSF </GLOS>
+Encapsulated PostScript Format.  A PostScript format for storing
+embedded graphics.</GLO>
+files as objects, and can output in EPSF.  This provides much greater
+flexibility for input and output of graphics objects created with other
+software and on other programming systems.</ITEM>
+<ITEM >The drawing format changed significantly after version 1.0.  This should
+not affect users who started with GoodNeWS1.2 or later.</ITEM></ITEMIZE></P></SUBSEC></SECTION>
+<SECTION ID="sec:start" STATUS="SHOWN"><TI>Getting started</TI>
+<SUBSEC ID="sec:params" STATUS="HIDDEN"><TI>Setting environment parameters</TI>
+<P>Before you can start to use GoodNeWS<IDX INDEX="GoodNeWS" SUB="environment
+parameters"> you have to set  up some parameters in your <EM>`.login' </EM>
+file. If
+you are running under NeWS1.1 you will need to have your
+<EM>NEWSHOME</EM><IDX INDEX="NEWSHOME"> variable set appropriately, if under
+X/NeWS then <IDX INDEX="XNEWSHOME"><EM>XNEWSHOME</EM>.  In addition the
+following lines should be added.
+<QUOTE><SF>setenv <IDX INDEX="GNHOME">GNHOME "/usr/GoodNeWS1.2"<FN>This might
+be a different directory
+on your system. Please consult your system manager.</FN>
+setenv PATH "${PATH} ${GNHOME}/bin:"</SF></QUOTE></P>
+<P>If you want to use the &LaTeX; previewer (see <REF ID="sec:tex"
+TYPE="SECTION">) you should make sure that you use the GoodNeWS
+version of <IDX INDEX="dvi2ps, location of"><EM>dvi2ps</EM>.</P></SUBSEC>
+<SUBSEC ID="sec:usage" STATUS="HIDDEN"><TI>Using GoodNeWS</TI>
+<P>There are two ways in which you can use <IDX INDEX="GoodNeWS" SUB="starting
+up">GoodNeWS. Firstly you can run the standard news server and use
+any GoodNeWS program. This will cause the GoodNeWS system to be
+loaded the first time it is used. Secondly you can load the GoodNeWS
+system on startup. This is done by copying the file
+<VERB>${GNHOME}/user.ps</VERB><IDX INDEX="user.ps"> into your home directory
+as
+<VERB>.user.ps</VERB>.  If you are using HyperNeWS you should also install the file
+<VERB>startup.ps</VERB> from this directory onto the file <VERB>.startup.ps</VERB>. This will 
+replace your rootmenu with the GoodNeWS rootmenu and will set up
+NeWS as if you were running version &version; of GoodNeWS.</P></SUBSEC>
+<SUBSEC ID="sec:menus" STATUS="SHOWN"><TI>Using Menus</TI>
+<P><FIGURE ID="fig:editmenu">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/editmenu.draw" WIDTH="509pt"
+HEIGHT="334pt" SCALE="0.5">
+<CAPTION>An example of an edit menu.</CAPTION></FIGURE>
+Some people like pull-down menus<IDX INDEX="menus" SUB="pull-down"> better
+than <IDX INDEX="menus" SUB="pull-right">pull-right menus.  GoodNeWS
+provides both types of menus although the pull-down version is currently
+only used in the HyperNeWS system.  Pull-right menus can be popped up
+using the right mouse button.  </P>
+<P>For those people who prefer the keyboard to the mouse, the
+keyboard<IDX INDEX="menus" SUB="keyboard equivalents">  can be used to
+execute some menu items quickly without using  the mouse (see
+<REF ID="fig:editmenu" TYPE="FIGURE">). The key corresponding to a menu
+action, a menu key, is indicated in the column to the right of the menu
+item. These menu keys of the form <SF>#X</SF> , are executed by typing  <SF>Meta-X</SF>. 
+The meta <IDX INDEX="meta key">key is labeled as left or alt.. Note that the
+menus that allow keyboard input require that you keep the  mouse in the
+window where the menu is popped up to enable you to use the menu
+keys.</P></SUBSEC>
+<SUBSEC ID="sec:windows]" STATUS="SHOWN"><TI>Using Windows</TI>
+<P><FIGURE ID="fig:window">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/window.draw" WIDTH="593pt"
+HEIGHT="451pt" SCALE="0.5">
+<CAPTION>An example of a GoodNeWS window</CAPTION></FIGURE>
+The windows used in GoodNeWS<IDX INDEX="windows" SUB="OpenLook, relation
+to"> loosely resemble
+<GLO><GLOS>OpenLook</GLOS>
+OpenLook is SUN's proposal for a standard graphical user interface.</GLO>
+windows (see <REF ID="fig:window" TYPE="FIGURE">).  GoodNeWS makes use of
+the 3 button mouse to allow manipulation of the windows. Here are some
+of the things you can do:
+<ITEMIZE><ITEM >You can drag<IDX INDEX="windows" SUB="dragging"> the window
+by clicking the
+middle button of the  mouse in the window border.</ITEM>
+<ITEM >Windows are resized<IDX INDEX="windows" SUB="resizing"> by clicking the
+left
+button of the mouse in one of the window corners.</ITEM>
+<ITEM >You can bring up the window<IDX INDEX="windows" SUB="menus in"> menu
+by
+clicking the right button of the mouse  in the window border. This menu
+defines some function keys for manipulating the window such as  closing 
+it (shrinking it into an icon)<IDX INDEX="windows" SUB="iconizing"> or zapping
+it
+(killing it).</ITEM>
+<ITEM >You can bring a window<IDX INDEX="windows" SUB="bringing to front"> to
+the front
+by clicking in the window border with the left button of the mouse.</ITEM>
+<ITEM >When you close a window it is displayed as an Icon. You can open the
+window by  double clicking on the Icon.</ITEM>
+<ITEM >You can change the font and font<IDX INDEX="windows" SUB="setting
+fonts"><IDX INDEX="fonts" SUB="in windows"> size of the window by clicking the
+right  button of the mouse in the contents <FN>This applies only to the GoodNeWS
+terminal windows. In general an application specific menu is shown when the left mouse
+button is clicked in the window contents.</FN> of the window.  Note that you can resize
+the window without changing the font size of the window. </ITEM></ITEMIZE></P></SUBSEC>
+<SUBSEC ID="sec:trouble" STATUS="SHOWN"><TI>Troubleshooting</TI>
+<P>When you are using GoodNeWS<IDX INDEX="troubleshooting"><IDX INDEX="GoodNeWS"
+SUB="troubleshooting">  many client processes will be connected to a single
+server. This can cause significant overhead when the screen is being
+redrawn. The result is that the mouse tends to  freeze<IDX INDEX="freezing,
+of
+cursor"> for several seconds. There is nothing you can do about this but
+wait. This might also occur when the server is performing a complex
+operation (like saving or loading a program or drawing). The only
+precaution that you can take is to close some  applications so that the
+overall overhead is reduced.   </P>
+<P>If Murphy's law strikes <FN> Murphy was an optimist.</FN> and an error in
+the PostScript
+program occurs, a long and complicated execution trace will be printed in
+your console window. The windows belonging to the crashed program
+will be <EM>dead</EM> (they will no longer respond). To remove these
+windows<IDX INDEX="windows" SUB="cleaning dead"><IDX INDEX="cleaning up dead
+windows"> from the screen and to kill the crashed program you should use
+the <SF>CleanUp</SF> option from the <SF>Housekeeping</SF> menu (see <REF ID="sec:rootmenu"
+TYPE="SECTION">).</P>
+<P>If you wish to store errors that occur for later reference, you should start
+
+up NeWS with the command <VERB>xnews >& err.out</VERB>.  This will send all
+errors to the file <VERB>err.out</VERB>.</P></SUBSEC></SECTION>
+<SECTION ID="sec:rootmenu" STATUS="SHOWN"><TI>The GoodNeWS root menu</TI>
+<SUBSEC ID="Introduction" STATUS="HIDDEN"><TI>Accessing the root menu</TI>
+<P>To access the rootmenu hold down the right mouse
+button<IDX INDEX="rootmenu, the"><IDX INDEX="menus" SUB="rootmenu, accessing">
+in
+the root canvas (the background of the screen).</P></SUBSEC>
+<SUBSEC ID="sec:housekeep" STATUS="SHOWN"><TI>Housekeeping</TI>
+<P><IDX INDEX="menus" SUB="housekeeping">
+<DESC><DLABEL>Cleanup</DLABEL>
+<ITEM ><IDX INDEX="menus" SUB="housekeeping" SUBSUB="cleanup">This is only used
+when
+a program has crashed. An attempt is made to  remove the windows that
+belong to the crashed program and the background is redrawn.</ITEM>
+<DLABEL>Flush Images</DLABEL>
+<ITEM >GoodNeWS<IDX INDEX="menus" SUB="housekeeping" SUBSUB="flush
+images"><IDX INDEX="flushing images"><IDX INDEX="images" SUB="flushing"> loads
+an
+image only when it displayed for the first time. The image is then stored in
+a cache. When the image is used again, GoodNeWS  can take it from the
+cache instead of reading it from disk. The <SF>Flush</SF> command empties this
+cache.</ITEM>
+<DLABEL>Show Clipboard</DLABEL>
+<ITEM >This shows the GoodNeWS<IDX INDEX="menus" SUB="housekeeping" SUBSUB="show
+clipboard"><IDX INDEX="clipboard" SUB="showing"> clipboard. You can copy and
+paste data and text between applications using the clipboard.</ITEM>
+<DLABEL>Exit GoodNeWS</DLABEL>
+<ITEM >This exits from<IDX INDEX="menus" SUB="housekeeping" SUBSUB="exit
+goodnews"><IDX INDEX="GoodNeWS" SUB="exiting"> GoodNeWS.</ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:terminal" STATUS="SHOWN"><TI>Terminal</TI>
+<P><IDX INDEX="terminal emulators">
+<DESC><DLABEL>Normal</DLABEL>
+<ITEM ><IDX INDEX="menus" SUB="terminal" SUBSUB="normal">This starts a VT100
+terminal
+emulator.</ITEM>
+<DLABEL>Console</DLABEL>
+<ITEM >This starts a VT100<IDX INDEX="vt100"> console emulator.</ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:demo" STATUS="SHOWN"><TI>Demo</TI>
+<P><DESC><DLABEL>Pete's movie</DLABEL>
+<ITEM >This starts a <IDX INDEX="menus" SUB="demo" SUBSUB="Pete's movie"><EM>movie</EM>
+starring Pete Mowforth. The powerful imaging operators of NeWS are
+used to display a sequence of digitized images. This demonstration runs
+on both colour as well as  black and white terminals but it is very slow in
+black and <IDX INDEX="movies">white  (approximately one frame per second).</ITEM>
+<DLABEL>Cheryl's pict</DLABEL>
+<ITEM >This <IDX INDEX="menus" SUB="demo" SUBSUB="Cheryl's pict">demonstrates
+the
+use of colour images by displaying a picture of Cheryl Tiegs. Note that this
+picture as with all other  images can be displayed in black and white but is
+more impressive in colour.</ITEM>
+<DLABEL>Scrabble</DLABEL>
+<ITEM ><FIGURE ID="fig:scrabble">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/scrabble.draw" WIDTH="768pt"
+HEIGHT="768pt" SCALE="0.5">
+<CAPTION>The scrabble program</CAPTION></FIGURE>
+This starts a scrabble<IDX INDEX="scrabble"><IDX INDEX="menus" SUB="demo"
+SUBSUB="scrabble"> game based on the paper ``the world's fastest
+scrabble program'' (see <REF ID="fig:scrabble" TYPE="FIGURE">).</ITEM></DESC></P></SUBSEC>
+<SUBSEC ID="sec:tools" STATUS="SHOWN"><TI>Tools</TI>
+<P><DESC><DLABEL>NeWS draw</DLABEL>
+<ITEM >This starts<IDX INDEX="menus" SUB="tools" SUBSUB="newsdraw"> the GoodNeWS
+drawing tool  (see <REF ID="sec:newsdraw" TYPE="SECTION">). You can use it to
+create complex drawings  with the advanced graphics capabilities of
+NeWS. Note that all of the figures in this documents were created using
+this tool.</ITEM>
+<DLABEL>Gray pallet</DLABEL>
+<ITEM ><FIGURE ID="fig:graypallet">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/graypallet.draw" WIDTH="864pt"
+HEIGHT="207pt" SCALE="0.5">
+<CAPTION>The gray pallet</CAPTION></FIGURE>
+You use this to select <IDX INDEX="menus" SUB="tools" SUBSUB="gray
+pallet"><IDX INDEX="Gray palette"><IDX INDEX="palette" SUB="gray">gray shades
+ (see
+<REF ID="fig:graypallet" TYPE="FIGURE">). The gray shade  (or colour) can be
+copied to the clipboard or it can be used in the drawing tool.</ITEM>
+<DLABEL>Colour pallet</DLABEL>
+<ITEM >You use this to select<IDX INDEX="menus" SUB="tools" SUBSUB="colour
+pallet"><IDX INDEX="palette" SUB="colour"> colours. The colour can be copied
+to
+the clipboard or it can be used in the drawing tool. A colour consists of 4
+components. The usual red, green and blue component<IDX INDEX="colours in
+GoodNeWS"><IDX INDEX="GoodNeWS" SUB="colours in"> plus a gray shade
+component. The gray shade component is used when you are using a
+black and white monitor. </ITEM>
+<DLABEL>Colour triangle</DLABEL>
+<ITEM >You can<IDX INDEX="menus" SUB="tools" SUBSUB="colour triangle"> also
+use this to
+select colours.  All colours are displayed in a red-green-blue triangle. The
+slider allows you to move the mouse in the triangle and select the desired 
+shade of the colour. Once you decide on a colour<IDX INDEX="colours,
+copying"><IDX INDEX="copying, colours"> you can again copy it into the 
+clipboard, paste it into your colour palette, and use it in the drawing tool. </ITEM>
+<DLABEL>Performance monitor</DLABEL>
+<ITEM >On a <IDX INDEX="menus" SUB="tools" SUBSUB="performance monitor">colour
+monitor, this program shows the <IDX INDEX="system time"><EM>sys</EM> (blue),
+<IDX INDEX="user time"><EM>user</EM> (orange) and <IDX INDEX="nice time"><EM>nice</EM>
+(green) cpu
+times of your system. It uses three shades of gray to illustrate the same
+information on a black and white monitor.  It also gives a list of all the
+<IDX INDEX="users, list of logged in">users who are logged in to your system.</ITEM></DESC></P></SUBSEC></SECTION>
+<SECTION ID="sec:tex" STATUS="SHOWN"><TI>Using the &LaTeX; previewer</TI>
+<SUBSEC ID="sec:la-intro" STATUS="HIDDEN"><TI>Introducing the previewer</TI>
+<P><IDX INDEX="LaTeX" SUB="previewer">&LaTeX; and GoodNeWS together provide
+a powerful document preparation environment <FN>This document was produced
+using GoodNeWS</FN>  This environment provides a previewer called
+<IDX INDEX="dvinews"><EM>dvinews</EM> plus utilities to include drawings into
+your 
+&LaTeX;   documents.</P></SUBSEC>
+<SUBSEC ID="sec:la-inc" STATUS="SHOWN"><TI>Including drawings in &LaTeX; documents</TI>
+<P>You can include drawings created by the <IDX INDEX="newsdraw"><EM>newsdraw</EM>
+drawing tool into &LaTeX; documents, by adding a <IDX INDEX="special
+command"><EM>special</EM> command, which will insert the drawing into your
+document at the specified point.  For example:
+<VERBATIM>\special{newsfile='arthur.draw',hoffset=190,voffset=5,
+		vscale=0.34,hscale=0.34}</VERBATIM>
+The
+<IDX INDEX="hoffset"><IDX INDEX="voffset"><IDX INDEX="hscale"><IDX INDEX="vscale"><EM>hoffset,
+voffset, hscale</EM> and <EM>vscale</EM> arguments set the scaling and offset of the
+drawing. These arguments are optional and  you can omit them at a first
+trial run. You can use the previewer to determine the correct parameter
+values. Click on the drawing while it is shown in the previewer and adjust
+its size to  the size you want. (see <REF ID="sec:previewer" TYPE="SECTION">).</P></SUBSEC>
+<SUBSEC ID="sec:previewer" STATUS="SHOWN"><TI>Using the previewer</TI>
+<P>To preview a document you must first produce a <IDX INDEX="dvi files"><VERB>.dvi</VERB>
+file. If you have produced a <VERB>.dvi</VERB> file successfully you can use <EM>dvinews</EM> to
+preview the document. To view your document you can type the
+command:
+<VERBATIM>dvinews document.dvi</VERBATIM>
+The first time a &TeX; font is used, a corresponding PostScript
+font<IDX INDEX="fonts" SUB="postscript"> is created. This will cause some
+messages to be printed out about the fonts which are being created. Don't
+worry about it.</P>
+<P>When the window is shown it will display the first page of your document
+at the largest magnification. The menu of the previewer<IDX INDEX="previewer"
+SUB="menu"> window allows you to change the magnification and it allows
+you to move around in your document. Note that more than one page will
+be displayed when the magnification and the size of the window allow it.
+You can select a page by double clicking it when more than one page is
+visible.</P>
+<P>You can move to a specific page by typing the page number followed by a
+carriage return. You can also move forward or backward relative  to the
+current page by typing a number followed by '+' or '-' to move to the
+desired page.</P>
+<P>You can select a drawing<IDX INDEX="previewer" SUB="selecting drawings">
+by
+clicking on it with the left mouse button. The drawing can then be
+resized<IDX INDEX="previewer" SUB="resizing drawings"><IDX INDEX="previewer"
+SUB="moving drawings"> and moved with the middle button. The
+corresponding <EM>special'</EM> command will be shown at the top of the window.
+You only need to copy this command into your <VERB>.tex</VERB> file once you have
+established the correct placement of the drawing.</P></SUBSEC>
+<SUBSEC ID="sec:dvi2ps" STATUS="SHOWN"><TI>Printing &LaTeX; documents with drawings</TI>
+<P>You can again use the program <IDX INDEX="previewer" SUB="printing
+documents"><IDX INDEX="LaTeX" SUB="printing documents"><EM>dvi2ps</EM> to translate
+<VERB>.dvi</VERB>
+files  into PostScript. Make sure that you are using the GoodNeWS
+version of <EM>dvi2ps</EM>. This new <IDX INDEX="dvi2ps"><EM>dvi2ps</EM>, unlike
+the old one,
+will automatically  translate all your drawings into PostScript and insert
+them at the appropriate places in the resulting PostScript file. The
+program <IDX INDEX="drawps"><EM>drawps</EM> will translate individual drawings
+into
+PostScript (see <REF ID="sec:drawps" TYPE="SECTION">). To print your &LaTeX;
+
+document, use the command:
+<VERBATIM>dvi2ps mydvifile | lpr</VERBATIM></P></SUBSEC></SECTION>
+<SECTION ID="sec:newsdraw" STATUS="SHOWN"><TI>Using the drawing tool</TI>
+<SUBSEC ID="sec:draw-intro" STATUS="HIDDEN"><TI>Introduction</TI>
+<P><FIGURE ID="fig:drawtool">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/drawwindow.draw" WIDTH="744pt"
+HEIGHT="632pt" SCALE="0.5">
+<CAPTION>The GoodNeWS drawing tool</CAPTION></FIGURE>
+<FIGURE ID="fig:drawpanel">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/drawpanel.draw" WIDTH="532pt"
+HEIGHT="564pt" SCALE="0.5">
+<CAPTION>The drawing tool's panel</CAPTION></FIGURE>
+<FIGURE ID="fig:drawshapes">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/drawshapes.draw" WIDTH="484pt"
+HEIGHT="659pt" SCALE="0.5">
+<CAPTION>The object types</CAPTION></FIGURE>
+Most NeWS applications use drawings or are built using drawings. The
+drawing tool is called <IDX INDEX="newsdraw"><EM>newsdraw</EM> and forms a major
+part of GoodNeWS. It is essential that you become  familiar with it when
+you use GoodNeWS. The drawing tool<IDX INDEX="newsdraw" SUB="starting up">
+can be started either from the GoodNeWS root menu or by typing (in a
+terminal window):
+<VERBATIM>newsdraw</VERBATIM>
+The drawing tool works very much like MacDraw on the Macintosh. You
+can edit or create a drawing consisting of objects and images. There is no
+option for MacPaint type editing which would make the drawing tool most
+useful for technical drawings.  </P>
+<P>The drawing tool uses the PostScript imaging operators and allows you to
+scale or  rotate any drawing.  The tool is a very powerful one and it forms
+the basis of many other programs running under GoodNeWS. </P></SUBSEC>
+<SUBSEC ID="sec:createobj" STATUS="SHOWN"><TI>Creating objects</TI>
+<P>To <IDX INDEX="newsdraw" SEE="drawings"><IDX INDEX="drawings" SUB="creating
+objects">create a new object in your drawing:
+<ITEMIZE><ITEM >Select an object type on the panel (e.g. <SF>Rectangle</SF>).</ITEM>
+<ITEM >Click at the desired location of your drawing window   and
+<IDX INDEX="drawings" SUB="dragging objects">drag the object to the appropriate
+size using the left button on the mouse.</ITEM>
+<ITEM >When you release the left mouse button the item will be drawn in the
+drawing  window.</ITEM></ITEMIZE></P>
+<P>When you choose the create text option, an empty text item will appear in
+the  drawing window. After typing the <IDX INDEX="drawings" SUB="creating text
+objects">text, click the mouse somewhere outside the  text item and the
+drawing will be updated. You can resize the text by selecting it and
+dragging one of the markers to the desired size.</P>
+<P>When you are adding an image you will be asked to enter a filename.
+Specify a filename<IDX INDEX="drawings" SUB="creating images"> (e.g:
+<VERB>/usr/GoodNeWS/draw/arthur.img</VERB>) and type carriage return. The
+image will be added at the indicated position.  Exactly the same
+procedure is followed to add an EPSF <IDX INDEX="EPSF"><IDX INDEX="drawings"
+SUB="creating EPSF objects"> image, if the EPSF selector is chosen from the
+menu.</P></SUBSEC>
+<SUBSEC ID="sec:selectobj" STATUS="SHOWN"><TI>Selecting objects</TI>
+<P>You can select one or more objects with the left button on the mouse if the
+arrow is selected in the panel <IDX INDEX="drawings" SUB="selecting objects">(see
+<REF ID="fig:drawpanel" TYPE="FIGURE">). You can select the lowest object of
+two
+overlapping objects by clicking repeatedly on a spot inside both objects.</P>
+<P>You can add and subtract objects from the current selection by holding
+down the shift key while selecting. Holding down the shift key  enables
+you to add existing objects rather than unselecting them when you click
+on  them. </P></SUBSEC>
+<SUBSEC ID="sec:editobj" STATUS="SHOWN"><TI>Editing objects</TI>
+<SSUBSEC ID="sec:editintro" STATUS="HIDDEN"><TI>Introduction</TI>
+<P>When an object is <IDX INDEX="drawings" SUB="editing objects">edited, every
+point of the object is aligned to a grid. The default size of the grid is 8
+pixels. The grid size can be changed by clicking on the <SF>Grid size selector</SF>
+in the drawing tool (see <REF ID="fig:drawpanel" TYPE="FIGURE">).</P>
+<P>The angle in which you are allowed to rotate objects is also restricted by
+a
+grid. This grid can be changed using the <IDX INDEX="drawings" SUB="rotating
+objects"><SF>Angle grid selector</SF>.</P>
+<P>You can scale the the drawing to any size using the Magnification menu
+(see <REF ID="sec:drawmenu" TYPE="SECTION">). All editing operations can be
+performed at any magnification. </P></SSUBSEC>
+<SSUBSEC ID="sec:moveobj" STATUS="SHOWN"><TI>Moving Objects</TI>
+<P>You can move<IDX INDEX="drawings" SUB="moving objects"> objects that are
+selected by dragging the mouse with the middle button pressed.</P></SSUBSEC>
+<SSUBSEC ID="sec:sizeobj" STATUS="SHOWN"><TI>Changing the size of an objects</TI>
+<P>When an object is <IDX INDEX="drawings" SUB="resizing objects">selected you
+can
+change its size by clicking the right button of the mouse  in one of the
+markers of the object and dragging the mouse.  </P>
+<P>Rounded corner rectangles have an extra marker which you can select to
+change  the roundness of the <IDX INDEX="drawings" SUB="rounded rectangles,
+editing">corners. Pies have two <IDX INDEX="drawings" SUB="pies, editing">extra
+markers which you can use  to control the  portion of the displayed pie.
+You can also change individual perimeter points of splines and polygons
+the same way.</P></SSUBSEC>
+<SSUBSEC ID="sec:rotobj" STATUS="SHOWN"><TI>Changing the rotation of an object</TI>
+<P>You can rotate a <IDX INDEX="drawings" SUB="rotating objects">selected object
+by
+holding the control key down while dragging the object with the right
+button on the mouse. Note that you can rotate only one object at a time.
+Group objects together to rotate more than one at a time. Rotated text
+does not look very nice on the screen on vanilla NeWS but it is printed
+perfectly on the LaserWriter. Rotated images can also be displayed and
+printed but  they take a long time to process.</P></SSUBSEC>
+<SSUBSEC ID="sec:styleobj" STATUS="SHOWN"><TI>Interior and exterior style</TI>
+<P>Whether an object is <IDX INDEX="drawings" SUB="interior and exterior
+styles">filled or not, is controlled using the <SF>Solid/Hollow selector</SF>
+in the
+panel (see <REF ID="fig:drawpanel" TYPE="FIGURE">). Note that solid groups have
+special properties which are discussed in section <REF ID="sec:drawshapes"
+TYPE="SECTION">. You can turn the stroking of an object on or off using the
+<SF>Stroke/No Stroke selector</SF> in the panel.</P></SSUBSEC>
+<SSUBSEC ID="sec:objcolor" STATUS="SHOWN"><TI>Changing colours</TI>
+<P>You can select a colour using<IDX INDEX="drawings" SUB="setting colours">
+either
+the <IDX INDEX="palette, colour"><EM>Color pallet</EM> or the  <IDX INDEX="palette,
+gray"><EM>Gray
+pallet</EM> (see <REF ID="fig:graypallet" TYPE="FIGURE">). To assign a color
+to an
+object you have to click in the panel on either the <SF>Fill colour selector</SF> or the
+<SF>Stroke colour selector</SF> (see <REF ID="fig:drawpanel" TYPE="FIGURE">).
+Note that
+the colour of a text item is controlled by the line colour. </P></SSUBSEC>
+<SSUBSEC ID="sec:lineobj" STATUS="SHOWN"><TI>Changing the line style</TI>
+<P>You can choose the <IDX INDEX="drawings" SUB="setting line style">Line width
+and the Line type selectors  to change <IDX INDEX="arrows">the line style of
+an
+object. Note that only lines and arcs can have arrow heads.</P></SSUBSEC></SUBSEC>
+<SUBSEC ID="sec:drawmenu" STATUS="SHOWN"><TI>The menus</TI>
+<SSUBSEC ID="sec:menuintro" STATUS="HIDDEN"><TI>Accessing the menus</TI>
+<P>You can <IDX INDEX="drawings" SUB="menu">bring up a menu of options by
+dragging the mouse to the drawing tool panel and clicking the right button
+of the mouse. Each of the menu items has a set of associated options
+which can also be selected  by dragging the mouse to the right of the
+currently selected item. These items and their respective options are
+described below.</P></SSUBSEC>
+<SSUBSEC ID="sec:drawfilemenu" STATUS="SHOWN"><TI>The file menu</TI>
+<P><DESC><DLABEL>Open</DLABEL>
+<ITEM >This opens a <IDX INDEX="loading drawings"><IDX INDEX="drawings" SUB="loading
+files">drawing from a file and erases the current drawing. You are asked
+to enter a filename.</ITEM>
+<DLABEL>Save</DLABEL>
+<ITEM >This saves the <IDX INDEX="saving drawings"><IDX INDEX="drawings" SUB="saving
+files">current drawing in a file. Again, you are asked to specify a 
+filename, this file name must have a <VERB>.draw</VERB> extension.</ITEM>
+<DLABEL>New</DLABEL>
+<ITEM ><IDX INDEX="drawings" SUB="erasing">This erases the current drawing so
+that
+you may start a new one.</ITEM></DESC></P></SSUBSEC>
+<SSUBSEC ID="sec:draweditmenu" STATUS="SHOWN"><TI>The edit menu</TI>
+<P><DESC><DLABEL>Cut</DLABEL>
+<ITEM >This cuts the <IDX INDEX="drawings" SUB="cutting">current selection from
+the
+drawing and puts it on the clipboard.</ITEM>
+<DLABEL>Copy</DLABEL>
+<ITEM >This <IDX INDEX="drawings" SUB="copying">copies the current selection
+to the
+clipboard.</ITEM>
+<DLABEL>Paste</DLABEL>
+<ITEM >This <IDX INDEX="drawings" SUB="pasting">pastes the contents of the clipboard
+into the current drawing. The new object(s) will appear in the center of the
+window. You can only paste text, drawings and HyperNeWS buttons into 
+the drawing.</ITEM>
+<DLABEL>Duplicate</DLABEL>
+<ITEM >This <IDX INDEX="drawings" SUB="selecting all">duplicates the current
+selection.</ITEM>
+<DLABEL>Select All</DLABEL>
+<ITEM >This selects all the objects in the current drawing.</ITEM>
+<DLABEL>To Front</DLABEL>
+<ITEM >This brings the <IDX INDEX="drawings" SUB="bringing to front">current
+selection
+which is overlapped with other objects  to the front of the drawing.</ITEM>
+<DLABEL>To Back</DLABEL>
+<ITEM >This sends <IDX INDEX="drawings" SUB="sending to back">the current selection
+which is on top of other objects to the back.</ITEM>
+<DLABEL>Group</DLABEL>
+<ITEM >This <IDX INDEX="drawings" SUB="grouping">groups the current selection
+of
+objects into a single object.</ITEM>
+<DLABEL>UnGroup</DLABEL>
+<ITEM >This <IDX INDEX="drawings" SUB="ungrouping">ungroups the currently  selected
+object into its component objects.
+<FIGURE ID="fig:shapeexam">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/shapeexam.draw" WIDTH="492pt"
+HEIGHT="208pt" SCALE="0.5">
+<CAPTION>An example of a drawing created using shapes</CAPTION></FIGURE>
+</ITEM></DESC></P></SSUBSEC>
+<SSUBSEC ID="sec:drawspecmenu" STATUS="SHOWN"><TI>The Special menu</TI>
+<P><DESC><DLABEL>Line up shape</DLABEL>
+<ITEM >This <IDX INDEX="drawings" SUB="lining up shapes">creates shapes from
+objects 
+(see <REF ID="sec:drawshapes" TYPE="SECTION">).</ITEM>
+<DLABEL>Center on drawing</DLABEL>
+<ITEM >This centers <IDX INDEX="drawings" SUB="centering">the drawing in the
+window.
+You can use this option after  reducing the magnification, since the
+reduction may cause the drawing to disappear outside the boundaries of
+the window.</ITEM>
+<DLABEL>Flip poly and spline</DLABEL>
+<ITEM >You can use <IDX INDEX="drawings" SUB="flip poly and spline">this to
+convert
+objects created using polygons to ones that use splines and vice versa.</ITEM>
+<DLABEL>Undo rotation</DLABEL>
+<ITEM >This resets the <IDX INDEX="drawings" SUB="undo rotation">object to its
+original
+rotation.</ITEM>
+<DLABEL>Reasonable size</DLABEL>
+<ITEM >This resets the <IDX INDEX="drawings" SUB="reasonable size">size of images
+to
+their original size. It also resets the size of text to its nearest full point-size.</ITEM>
+<DLABEL>Convert to gray</DLABEL>
+<ITEM >This converts <IDX INDEX="drawings" SUB="convert to gray">the colours
+of an
+object to gray shades. The gray shades are derived from the
+red/green/blue colour values. This is useful when porting a drawing from
+a colour terminal to a black and white terminal.</ITEM>
+<DLABEL>Set gray component</DLABEL>
+<ITEM >This feature is <IDX INDEX="drawings" SUB="set gray component">only used
+ when
+porting a drawing from a colour terminal to a black and white terminal. It
+will change the gray shade components of the current object's fill and
+stroke colour leaving the red/green/blue values untouched. They are set
+to  the current fill and stroke gray shade which can  be selected using the
+gray pallet (see <REF ID="fig:graypallet" TYPE="FIGURE">).</ITEM></DESC></P></SSUBSEC>
+<SSUBSEC ID="sec:drawfontmenu" STATUS="SHOWN"><TI>The font menu</TI>
+<P>This menu <IDX INDEX="drawings" SUB="setting fonts"><IDX INDEX="fonts" SUB="in
+drawing tool">allows you to change the font of text objects. You can select
+any of the LaserWriter compatible fonts. You can also select left, right or
+center adjustment of the text (this only has an effect when the object
+contains more than one  line of text). </P></SSUBSEC>
+<SSUBSEC ID="sec:drawmagmenu" STATUS="SHOWN"><TI>The magnification menu</TI>
+<P>This menu <IDX INDEX="drawings" SUB="magnification">allows you to select
+one of
+the following magnifications to view your  drawing: 0.25, 0.5, 1, 1.5, 2, 3, 4,
+5.
+<FIGURE ID="fig:shapeexam2">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/shapeexam2.draw" WIDTH="752pt"
+HEIGHT="227pt" SCALE="0.5">
+<CAPTION>An example of a GoodNeWS window</CAPTION></FIGURE>
+</P></SSUBSEC></SUBSEC>
+<SUBSEC ID="sec:drawshapes" STATUS="SHOWN"><TI>Creating shapes from groups</TI>
+<P>It is possible <IDX INDEX="drawings" SUB="creating shapes">to make a grouped
+object solid (see <REF ID="fig:shapeexam" TYPE="FIGURE">).  This means that
+the
+path defined by the members of the group will define shape of a new
+object. This way you can create odd shaped objects which may even
+have holes in them.</P>
+<P>The way the group members define the shape of the group is dependent
+on the direction and ordering of the lines or shapes in the group. Since
+the direction and ordering of the drawn objects is arbitrary, forming solid
+objects from groups of arbitrarily related objects may have very 
+unpredictable results. The <SF>Line up Shapes</SF> item of the <SF>Special</SF> menu will
+alleviate this   problem. It coordinates the direction and ordering of lines
+and arcs  so that the shape they form has a single direction  and it then
+attempts to connect them together into a solid object.</P>
+<P>Refer to <REF ID="fig:shapeexam2" TYPE="FIGURE"> which shows you how to
+create a solid shape following these steps:
+<ENUM><ITEM ID="l1">Draw the lines forming the object. The lines have arrow
+heads in this
+example to show the way they are lined up in step two.</ITEM>
+<ITEM ID="l2">Select all the lines and select <SF>Line up Shapes</SF> from the
+<SF>Special</SF> menu.
+The unified direction of the arrows indicates that the object is now lined up
+ properly.</ITEM>
+<ITEM ID="l3">Group the objects and make the group solid. The result is a solid
+shape.</ITEM></ENUM></P>
+<P>Using these shapes you can easily create drawings which may have
+been very   difficult or impossible with other drawing tools. These types of
+shapes  are used in HyperNeWS to define window shapes.</P></SUBSEC>
+<SUBSEC ID="sec:drawps" STATUS="SHOWN"><TI>Printing Drawings</TI>
+<P>You can print a <IDX INDEX="drawings" SUB="printing"><IDX INDEX="drawps">drawing
+by calling the <EM>drawps</EM> program which translates a drawing file into a
+PostScript file. The program may take the following flags:
+<ENUM><ITEM ID="m1"><SF>-scale value</SF>. Scale the drawing.</ITEM>
+<ITEM ID="m2"> <SF>-news</SF>. Generate GoodNeWS compatible PostScript.</ITEM>
+<ITEM ID="m3"><SF>-pict</SF>. Don't include images.</ITEM>
+<ITEM ID="m4"><SF>-latex</SF>. Generate PostScript which can be included in
+a &LaTeX; document
+using the <EM>special</EM> command with the <EM>psfile</EM> argument.</ITEM></ENUM>
+You can send output from drawps to a laserprinter.  This command prints
+a drawing scaled to 0.5 times its original size.
+<VERBATIM>drawps -scale 0.5 < mydrawing.draw | lpr</VERBATIM></P></SUBSEC></SECTION>
+<SECTION ID="sec:plot" STATUS="SHOWN"><TI>Generating graphs</TI>
+<P><FIGURE ID="fig:graph">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/exam.3.draw" WIDTH="488pt"
+HEIGHT="315pt" SCALE="0.5">
+<CAPTION>An example of a graph created using <EM>plot2</EM></CAPTION></FIGURE>
+<IDX INDEX="graphs, creating">You can generate graphs given a set of data
+points using the <EM>plot2</EM>  program.  The format of the input file is fairly
+straight forward and is explained with the help of some examples which
+can be found in the directory: <VERB>/usr/GoodNeWS/plot</VERB>. The graph of
+<REF ID="fig:graph" TYPE="FIGURE"> was generated  from this directory using
+the
+data file  <VERB>exam.3.data</VERB>. Your type of graph can be:
+<QUOTE>line, thinline, bars, dots, smalldots, cross, blocks</QUOTE>
+You can also specify the title, width, height, labels etc. of the graph. The
+output of <EM>drawps</EM> is a drawing which you can load (and edit)  in the
+drawing tool as well as include in  a &LaTeX;  document. </P></SECTION>
+<SECTION ID="sec:chess" STATUS="SHOWN"><TI>Editing Chess positions</TI>
+<P>You can use the program <IDX INDEX="chess, editing
+positions"><IDX INDEX="chessedit"><EM>chessedit</EM> to edit chess positions.
+The
+individual pieces and the board are all drawings which are combined into
+a single drawing representing a chess position. You can save the chess
+positions as a drawing in a file. You can then load this drawing into the
+drawing tool or you can include it in your &LaTeX;  document (see
+<REF ID="fig:chess" TYPE="FIGURE">).
+<FIGURE ID="fig:chess">
+<DRAWING FILE="/users/tim/Docs/SGML/HNMan/Draw/chess.draw" WIDTH="400pt"
+HEIGHT="408pt" SCALE="0.5">
+<CAPTION>An example of a Chess position created using <EM>chessedit</EM></CAPTION></FIGURE></P></SECTION>
+<SECTION ID="sec:bugs" STATUS="SHOWN"><TI>Bug List</TI>
+<P>This section is included to <IDX INDEX="GoodNeWS" SUB="bugs">list some of
+the
+bugs that have been found in GoodNeWS and to give you a work around
+in case you run into any of them.
+<ITEMIZE><ITEM >You may sometimes be left with a menu up on the screen although
+none
+of the buttons on the mouse are pressed. To get rid of this suspended
+menu click on any of the  mouse buttons.</ITEM>
+<ITEM >Once in a while when you are in the drawing tool and you <EM>Group</EM>
+a set of 
+objects and <EM>Rotate</EM> the group, you may notice that the objects get
+distorted.  To work around this, simply <EM>Undo  Rotation</EM> of the objects and
+you will have your original  undistorted objects back. Unfortunately, this fix
+may not always work.</ITEM></ITEMIZE></P></SECTION></BODY></ARTICLE>
+     
