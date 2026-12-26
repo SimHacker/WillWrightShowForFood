@@ -12,6 +12,12 @@ to the least: Solaris on a PC, an old SPARCstation, Solaris in a virtual machine
 something current. The Machine Room took the second without the hardware, an emulated
 SPARCstation, and Noticias is taking the fourth.
 
+Don passed his 2008 idea on to Arthur van Hoff, James Gosling and Mitch Bradley, asking whether
+anyone had a SPARCstation emulator that ran NeWS. In 2012, when CDE went open source, Russell
+suggested reviving the search for NeWS, and Don answered that the best way would be to rewrite it
+from scratch in JavaScript, running in the browser and drawing on canvas, which is what Noticias
+does.
+
 ## Where to look
 
 - [HyperLook Funtime](../../packages/cabinet/sparcstation/news-workstation/hyperlook-funtime/README.md):
