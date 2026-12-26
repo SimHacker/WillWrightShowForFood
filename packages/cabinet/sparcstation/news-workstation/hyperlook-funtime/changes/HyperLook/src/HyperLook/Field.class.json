@@ -1,0 +1,12 @@
+[
+ {
+  "why": "EditBox?'s documentation was given to EditTrans?",
+  "shipped": "/EditTrans? (\"True if a box",
+  "now": "/EditBox? (\"True if a box"
+ },
+ {
+  "why": "a transparent, not editable field sent OnMouse to its parent twice",
+  "shipped": "} { //nullarray /OnMouse ObjectParent Send } ifelse",
+  "now": "} { EditTrans? not { //nullarray /OnMouse ObjectParent Send } if } ifelse"
+ }
+]

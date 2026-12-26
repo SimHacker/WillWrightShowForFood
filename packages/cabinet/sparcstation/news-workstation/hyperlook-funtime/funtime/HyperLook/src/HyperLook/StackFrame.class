@@ -886,10 +886,10 @@ on the default printer)
     % object's GenDraw), sized to their bounding box, in TheDrawing.
     % The 10-entry dictionary gives NewGroup a zero size and
     % default colours.
-    % Possible bug (Claude): `10 dict begin` has no matching `end`
-    % (the two ends close Drawing and the NewGroup dictionary), so
-    % the dictionary is left on the dictionary stack, unless the
-    % method call puts the dictionary stack back.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the 10-entry
+    % dictionary was begun and never ended (the two ends closed
+    % Drawing and the NewGroup dictionary), so it was left on the
+    % dictionary stack. A third end, before grestore, ends it.
     /GenDraw {
         gsave
         10 dict begin
@@ -922,6 +922,7 @@ on the default printer)
                 currentdict /h 3 -1 roll put
                 currentdict /w 3 -1 roll put
                 pop pop currentdict
+            end
             end
             grestore
             /TheDrawing exch store

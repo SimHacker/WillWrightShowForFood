@@ -1,0 +1,7 @@
+[
+ {
+  "why": "MenuKeyFlag had no documentation string, so doc took an operand from under it",
+  "shipped": "/MenuKeyFlag 4 doc def",
+  "now": "(Bit value for menu item with a key.) /MenuKeyFlag 4 doc def"
+ }
+]

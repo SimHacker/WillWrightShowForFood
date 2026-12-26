@@ -226,9 +226,10 @@ pop     % the copyright notice is only a string; throw it away
     /gsave { /gsave $OPNL } def
     /grestore { /grestore $OPNL } def
 
-    % Possible bug (Claude): this runs grestoreall (which finds this same procedure again, so it
-    % recurses) and then gives $OPNL no name; `/grestoreall $OPNL` was surely meant.
-    /grestoreall { grestoreall $OPNL } def
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the name was written without its slash, so
+    % grestoreall ran itself again (found in this dictionary) and recursed, and $OPNL got no
+    % name. Now it passes the literal name to $OPNL, as gsave and grestore do.
+    /grestoreall { /grestoreall $OPNL } def
 
     /initclip { /initclip $EXEC } def
     /clip { /clip $OPNL } def
@@ -290,9 +291,10 @@ pop     % the copyright notice is only a string; throw it away
 ) $CODE /currentmatrix $EXEC } def
     /setmatrix { /setmatrix $OPNL } def
 
-    % Possible bug (Claude): /initgrahics is a misspelling of /initgraphics, so $EXEC looks up a
-    % name that doesn't exist and initgraphics fails while capturing.
-    /initgraphics { /initgrahics $EXEC (MX setmatrix 0 setgray 1 setlinewidth ) $CODE } def
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the name given to $EXEC was misspelled
+    % (initgrahics), so it looked up a name that does not exist and initgraphics failed while
+    % capturing. Spelled right now.
+    /initgraphics { /initgraphics $EXEC (MX setmatrix 0 setgray 1 setlinewidth ) $CODE } def
 
     % ---- Colour and line settings ----
 

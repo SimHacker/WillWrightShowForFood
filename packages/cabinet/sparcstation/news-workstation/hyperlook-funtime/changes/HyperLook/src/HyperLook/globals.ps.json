@@ -3,5 +3,15 @@
   "why": "RunTime? true hid Edit Mode; Funtime edits",
   "shipped": "/RunTime? true doc def",
   "now": "/RunTime? false doc def"
+ },
+ {
+  "why": "ScreenHeight was documented as the width of the screen",
+  "shipped": "(The width of the screen.) exch /ScreenHeight",
+  "now": "(The height of the screen.) exch /ScreenHeight"
+ },
+ {
+  "why": "ScreenWidth was documented as the height of the screen",
+  "shipped": "(The height of the screen.) exch /ScreenWidth",
+  "now": "(The width of the screen.) exch /ScreenWidth"
  }
 ]

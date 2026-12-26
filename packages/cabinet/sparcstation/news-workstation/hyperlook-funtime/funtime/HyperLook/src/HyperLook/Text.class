@@ -699,10 +699,11 @@ There are % lines of text.)
     /lnmap { txtformat lnmap } def
 
     % Make lnmap a procedure that formats, then answers the map.  % --
-    % Possible bug (Claude): the documentation is given to the name
-    % formatinvalidated, not formatinvalidate (Text.pdb has the same
-    % DOCUMENT(formatinvalidated, ...)).
-    /formatinvalidated ("--
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the
+    % documentation was given to the name formatinvalidated, not
+    % formatinvalidate (Text.pdb has the same slip). It goes to
+    % formatinvalidate now.
+    /formatinvalidate ("--
 Invalidate the text formatting.") documentq /formatinvalidate {
         /lnmap [ /txtformat cvx /lnmap cvx ] cvx def
     } def

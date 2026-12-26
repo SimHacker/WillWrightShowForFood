@@ -60,8 +60,10 @@
     % the modal Properties stack; Apply checks every property, closes and damages the target,
     % applies them, resizes and reopens it, and marks its stack Updated?; ReplaceModal and
     % CheckDelete follow HyperLook's protocol for modal stacks and deleted targets.
-    % Possible bug (Claude): Reset shows the stack as modal type /Property where Init and
-    % ReplaceModal use /Properties; ClockEditor.stack, which this copies, does the same.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
+    % Reset showed the stack as modal type /Property where Init and ReplaceModal use /Properties
+    % (stackio.ps: ShowModalStack keeps one stack per type), so after a Reset the sheet was filed
+    % under another type; Reset now uses /Properties, as SystemProps.stack's Reset does.
     /Stack (PieMenuProps) (/TARGET null def
 /SENDER null def
 
@@ -111,7 +113,7 @@
 } def
 
 /Reset { % --
-	{ReallyReset Self /Property ShowModalStack} AskUser
+	{ReallyReset Self /Properties ShowModalStack} AskUser
 } def
 
 /Check {	% -- boolean

@@ -1145,8 +1145,10 @@ Win Condition:	City Score above 500) ] MS def
                     % DetroitScenario (Button): the Detroit, 1972, crime scenario, a picture button
                     % pressed like StartCity. Action takes the name before "Scenario" from
                     % ObjectName and sends StartScenario with it to the SimCity stack.
-                    % Possible bug (Claude): its help text says "Detroit, MI 1927"; the scenario,
-                    % and the label under it, are 1972.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the help text said
+                    % Detroit's year was 1927, as the original SimCity manual's reference does; the
+                    % scenario, its label and the game say 1972. (The help is saved in 64-character
+                    % pieces joined by MS, which is why the year was split across two strings.)
                     /Button (DetroitScenario) (/OnMouse {
   1 SetValue
   SetCanvas Path
@@ -1168,7 +1170,7 @@ Win Condition:	City Score above 500) ] MS def
 
                         /HelpText [ (This button lets you play the "Detroit" scenario.
 
-Detroit, MI 1) (927 -- Crime
+Detroit, MI 1) (972 -- Crime
 
 By 1970, competition from overseas and other econo)
                             (mic factors pushed the once "automobile capital of the world" in)

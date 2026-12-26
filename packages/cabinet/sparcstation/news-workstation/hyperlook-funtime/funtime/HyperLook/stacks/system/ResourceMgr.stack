@@ -43,9 +43,11 @@
     % FileIsDrawing? ( filename -- bool ) judge by the name; IdentifyFile ( filename -- ) puts the
     % hint in Feedback; ProcessFile ( filename -- ) opens it; Done.
     %
-    % Possible bug (Claude): OpenDrawing does `dup` on the path before NewStackCopy and never
-    % consumes the copy, so each drawing opened leaves its path on the operand stack. GetFiles
-    % here and in ResFile never close the ls pipe.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): OpenDrawing did `dup` on the path
+    % before NewStackCopy and never consumed the copy, so each drawing opened (or failed to open)
+    % left its path on the operand stack; the dup is gone. GetFiles, here and in ResFile, never
+    % closed the ls pipe: at the end of the listing it now closes the file (`pop closefile` for
+    % `pop pop`).
     /Stack (ResourceMgr) (/ResourceDirsChange {
     NIL /ResourceDirsChange /UserResourceField Send
     NIL /ResourceDirsChange /SystemResourceField Send
@@ -65,7 +67,7 @@
 			exit
 		} ifelse
 	} loop
-	pop pop
+	pop closefile
 	] 
 	[ exch ] /SetValue 3 -1 roll Send 
 } def
@@ -120,7 +122,7 @@
 /OpenDrawing {% stackname
 	/hourg MyCanvas SetCursor
 	[\(Loading Drawing ...\)] /SetValue /Feedback Send
-	CurrentDir \(/\) append exch append dup
+	CurrentDir \(/\) append exch append
 	/HyperDraw NewStackCopy {
 		exch dup length 0 gt
 		{
@@ -961,7 +963,7 @@ dictend pop
 			exit
 		} ifelse
 	} loop
-	pop pop
+	pop closefile
 	] 
 } def) BO
                         [ 1 0 0 1 60 340 ] 505 25 47 #g null DG

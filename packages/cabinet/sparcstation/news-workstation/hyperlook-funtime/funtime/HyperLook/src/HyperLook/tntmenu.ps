@@ -127,10 +127,11 @@ def
 (Bit value for active menu item.) /MenuActive 1 doc def
 (Bit value for marked menu item.) /MenuMarked 2 doc def
 
-% Possible bug (Claude): MenuKeyFlag has no documentation string before it, so doc
-% (str name val -- name val) takes whatever is under it on the operand stack as the string.
-% It only works if something is there when this file loads; `/MenuKeyFlag 4 def` was meant.
-/MenuKeyFlag 4 doc def
+% Fixed (Claude Opus 5.5, medium effort, 26 December 2026): MenuKeyFlag had no documentation
+% string before it, so doc (str name val -- name val) took whatever was under it on the operand
+% stack as its documentation (and took it off the stack). It has a string now, like the three
+% above.
+(Bit value for menu item with a key.) /MenuKeyFlag 4 doc def
 
 /MenuMask 16#3FFF def                   % all the flag and key bits
 /MenuLineStr (-) def                    % the label that means a separator

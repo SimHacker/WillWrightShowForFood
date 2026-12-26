@@ -400,11 +400,12 @@ Called when the cursor exits the stack.)
         } { /StackOnLeft super send } ifelse
     } def
 
-    % Possible bug (Claude): StackOnMiddle pushes LastEvent before
-    % `mouselevel 2 ge`; StackOnLeft calls mouselevel with nothing,
-    % so on an icon the event is probably left on the operand stack.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): on an icon,
+    % StackOnMiddle pushed LastEvent before mouselevel, which takes
+    % no operand, so the event was left on the operand stack. It no
+    % longer pushes it, as StackOnLeft does not.
     /StackOnMiddle {
-        Iconized? { LastEvent mouselevel 2 ge { DeIconifyStack } { ToFront } ifelse } {
+        Iconized? { mouselevel 2 ge { DeIconifyStack } { ToFront } ifelse } {
             /StackOnMiddle super send
         } ifelse
     } def

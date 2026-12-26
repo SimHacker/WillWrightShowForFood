@@ -60,9 +60,10 @@
     % every property, closes and damages the target, applies them, resizes and reopens it, and marks
     % its stack Updated?; ReplaceModal, when another object's Props replaces this one; CheckDelete,
     % hides the sheet when its target or the target's stack is deleted; OnClose, forgets the target.
-    % Possible bug (Claude): Reset shows the stack as modal type /Property where Init and
-    % ReplaceModal use /Properties (stackio.ps: ShowModalStack keeps one stack per type), so after a
-    % Reset the sheet is filed under another type.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
+    % Reset showed the stack as modal type /Property where Init and ReplaceModal use /Properties
+    % (stackio.ps: ShowModalStack keeps one stack per type), so after a Reset the sheet was filed
+    % under another type; Reset now uses /Properties, as SystemProps.stack's Reset does.
     /Stack (ClockEditor) (/TARGET null def
 /SENDER null def
 
@@ -112,7 +113,7 @@
 } def
 
 /Reset { % --
-	{ReallyReset Self /Property ShowModalStack} AskUser
+	{ReallyReset Self /Properties ShowModalStack} AskUser
 } def
 
 /Check {	% -- boolean

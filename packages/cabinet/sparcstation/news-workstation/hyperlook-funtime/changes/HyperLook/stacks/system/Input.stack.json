@@ -1,0 +1,12 @@
+[
+ {
+  "why": "Cancel ran a procedure response instead of passing it to Respond; it now loads it, as Confirm does",
+  "shipped": "pause\n\tInputCancel Respond",
+  "now": "pause\n\t/InputCancel load Respond"
+ },
+ {
+  "why": "Apply ran a procedure response instead of passing it to Respond; it now loads it, as Confirm does",
+  "shipped": "pause\n\t\tInputApply Respond",
+  "now": "pause\n\t\t/InputApply load Respond"
+ }
+]

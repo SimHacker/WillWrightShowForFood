@@ -1085,8 +1085,9 @@ Once buil) (t, the model can be rotated in three dimensions.) ] MS () DC
                     % the timer at Speed times a 150th of a minute, made into a timeval on NeWS 3
                     % (V2? false). OnOpen loads the frames and starts it, OnClose stops it.
                     %
-                    % Possible bug (Claude): OnOpen reads the 25 frames and pops the file without
-                    % closing it.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): OnOpen read the 25
+                    % frames and popped the file without closing it. It now closes it (closefile
+                    % for pop).
                     /Button (MovieField) (/Timer null def
 /Value 0 def
 /Speed 2 def
@@ -1124,7 +1125,7 @@ Once buil) (t, the model can be rotated in three dimensions.) ] MS () DC
     Images null eq {
     	/Images [
 		ImagesFile ExtendFileName \(r\) file
-		25 {dup readcanvas exch} repeat pop
+		25 {dup readcanvas exch} repeat closefile
 	] def
     } if
     Speed SetSpeed

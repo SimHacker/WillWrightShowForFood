@@ -25,9 +25,10 @@
     % text value apply cancel -- ), Init ( text -- ), Respond ( target response -- ), Cancel,
     % Apply, OnClose.
     %
-    % Possible bug (Claude): Cancel and Apply pass InputCancel and InputApply by name, so a
-    % response that is a procedure runs here instead of reaching Respond (Confirm uses /ConfirmNo
-    % load). Names and null, the usual responses, work.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): Cancel and Apply passed
+    % InputCancel and InputApply by name, so a response that is a procedure ran here instead of
+    % reaching Respond. They now pass /InputCancel load and /InputApply load, as Confirm does with
+    % /ConfirmNo load, so a procedure goes to the asker as /DoIt. Names and null work as before.
     /Stack (Input) (/TARGET null def
 /InputApply null def
 /InputCancel null def
@@ -57,13 +58,13 @@
 
 /Cancel {	% --
 	TARGET Self HideStack pause
-	InputCancel Respond
+	/InputCancel load Respond
 } def
 
 /Apply {	% --
 	/Value LookupObject /Value get dup length 0 ne {
 		TARGET Self HideStack pause
-		InputApply Respond
+		/InputApply load Respond
 	} {Cancel} ifelse
 } def
 

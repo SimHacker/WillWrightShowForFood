@@ -104,7 +104,8 @@
 
 % -- : zoom a snapshot of the window out by BulgeInset pixels for a moment (the same code
 % as SimCityNotice.script's Bulge, which comments it step by step).
-% Possible bug (Claude): the 10 dict begun here is never ended (no `end` before `} def`).
+% Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the 10 dict begun here was never
+% ended (no `end` before `} def`); an end now closes it before the grestore.
 /Bulge {
     gsave
     10 dict begin
@@ -133,6 +134,7 @@
         MyCanvas setcanvas
         damagepath emptypath not clipcanvas newpath
         clipcanvas { /damage MyCanvas send } if
+    end
         grestore
 } def
 

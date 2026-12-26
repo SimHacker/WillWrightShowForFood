@@ -117,10 +117,11 @@ pop
         def
     /EditTrans? persist
 
-    % Possible bug (Claude): the documentation for EditBox? is given to
-    % EditTrans? (Field.pdb has DOCUMENT(EditTransQ, ...) here), so
-    % EditTrans? is documented as the box and EditBox? not at all.
-    /EditTrans? ("True if a box is drawn around the text.") documentq /EditBox?
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the documentation
+    % for EditBox? was given to EditTrans? (Field.pdb has the same
+    % slip), so EditTrans? was documented as the box and EditBox? not
+    % at all. It goes to EditBox? now.
+    /EditBox? ("True if a box is drawn around the text.") documentq /EditBox?
         false def
     /EditBox? persist
     /Changed? ("True if the text has been changed since
@@ -862,9 +863,11 @@ Insert a string.") documentq /EditInsertString {
     % one from its far end; then track the drag, and on a double
     % click send the word. A transparent or static field passes the
     % click to its parent.
-    % Possible bug (Claude): a transparent field sends OnMouse to its
-    % parent at the start and, being not editable, again at the end,
-    % so the parent gets the click twice (Field.pdb does the same).
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): a transparent
+    % field that is not editable sent OnMouse to its parent at the
+    % start and again at the end, so the parent got the click twice
+    % (Field.pdb does the same). The send at the end is now made only
+    % when the field is not transparent.
     /OnMouse {
         EditTrans? { //nullarray /OnMouse ObjectParent Send } if
         NeedsDraw? {
@@ -933,7 +936,7 @@ Insert a string.") documentq /EditInsertString {
                         } ifelse
                         ScrollThresh ScrollDelay /TrackMouse track_time pop grestore
                         mouselevel 2 eq { selStart selEnd lt { Selection ExecWordAction } if } if
-                    } { //nullarray /OnMouse ObjectParent Send } ifelse
+                    } { EditTrans? not { //nullarray /OnMouse ObjectParent Send } if } ifelse
                 } ifelse
             } ifelse
         } if

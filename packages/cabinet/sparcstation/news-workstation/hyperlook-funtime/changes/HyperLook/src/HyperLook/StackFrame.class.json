@@ -1,0 +1,7 @@
+[
+ {
+  "why": "GenDraw began a 10-entry dictionary and never ended it",
+  "shipped": "pop pop currentdict end grestore /TheDrawing",
+  "now": "pop pop currentdict end end grestore /TheDrawing"
+ }
+]

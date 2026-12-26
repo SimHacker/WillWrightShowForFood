@@ -1,0 +1,17 @@
+[
+ {
+  "why": "OpenDrawing's extra dup left the path on the stack",
+  "shipped": "append exch append dup\n\t/HyperDraw",
+  "now": "append exch append\n\t/HyperDraw"
+ },
+ {
+  "why": "the stack's GetFiles never closed the ls pipe",
+  "shipped": "pop pop\n\t] \n\t[ exch ] /SetValue",
+  "now": "pop closefile\n\t] \n\t[ exch ] /SetValue"
+ },
+ {
+  "why": "ResFile's GetFiles never closed the ls pipe",
+  "shipped": "pop pop\n\t] \n} def) BO",
+  "now": "pop closefile\n\t] \n} def) BO"
+ }
+]

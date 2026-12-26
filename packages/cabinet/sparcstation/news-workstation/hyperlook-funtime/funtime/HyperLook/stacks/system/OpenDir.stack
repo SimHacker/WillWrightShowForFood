@@ -41,9 +41,11 @@
     % is not used). InitResponse, Init, Cancel, SelectFileName, ChangeDir, OpenFileName and
     % OnClose, described in the header.
     %
-    % Possible bug (Claude): Init pushes null null null, rolls the response under them and adds a
-    % null, five values, but InitResponse takes four (message filepath succeed fail), so a null is
-    % left on the caller's operand stack.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): Init pushed null null null, rolled
+    % the response under them and added a null, five values, but InitResponse takes four (message
+    % filepath succeed fail; OpenFile's, which it was copied from, also takes patterns), so a null
+    % was left on the caller's operand stack. It now pushes null null, rolls the response up with
+    % 3 -1 roll and adds the null fail response.
     /Stack (OpenDir) (/TARGET null def
 /FailResponse null def
 /SucceedResponse null def
@@ -71,7 +73,7 @@
 } def
 
 /Init {     % sendback --
-	null null null 4 -1 roll null InitResponse
+	null null 3 -1 roll null InitResponse
 } def
 
 /Cancel {	% --

@@ -1,0 +1,7 @@
+[
+ {
+  "why": "StackOnMiddle on an icon left LastEvent on the operand stack",
+  "shipped": "/StackOnMiddle { Iconized? { LastEvent mouselevel",
+  "now": "/StackOnMiddle { Iconized? { mouselevel"
+ }
+]

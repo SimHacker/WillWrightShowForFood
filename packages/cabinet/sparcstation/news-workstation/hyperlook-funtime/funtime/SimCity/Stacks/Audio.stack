@@ -513,10 +513,11 @@
                 /Objects [
 
                     % Button #8: the resize button in the bottom left corner.
-                    % Possible bug (Claude): its OnMouse is "NIL /OnSizeObj MyStack" with no Send,
-                    % so it leaves three objects on the stack and does not resize; #6 has the Send.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
+                    % its OnMouse was "NIL /OnSizeObj MyStack" with no Send, so it left three objects on the
+                    % stack and did not resize; it now ends in Send, as #6's does.
                     /Button (#8) (/OnMouse {	% --
-	NIL /OnSizeObj MyStack
+	NIL /OnSizeObj MyStack Send
 } def) BO
                         [ 1 0 0 1 0 0 ] 20 20 42 #g null DG
                         /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC

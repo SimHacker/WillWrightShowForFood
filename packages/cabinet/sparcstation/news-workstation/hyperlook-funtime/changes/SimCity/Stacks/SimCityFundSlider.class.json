@@ -1,0 +1,7 @@
+[
+ {
+  "why": "SliderDelay, the slider's repeat delay, was promoted into the number field instead of the slider",
+  "shipped": "300000 ] /promote NumField",
+  "now": "300000 ] /promote Slider"
+ }
+]

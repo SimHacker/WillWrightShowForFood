@@ -1,0 +1,7 @@
+[
+ {
+  "why": "MovieField's OnOpen never closed the frames file",
+  "shipped": "readcanvas exch} repeat pop",
+  "now": "readcanvas exch} repeat closefile"
+ }
+]

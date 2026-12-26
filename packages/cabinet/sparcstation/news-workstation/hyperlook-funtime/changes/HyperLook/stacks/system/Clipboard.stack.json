@@ -1,0 +1,12 @@
+[
+ {
+  "why": "Get /Any popped /Any and left no type name for Type2Msg; it now pushes the page's Type",
+  "shipped": "dup /Any eq {pop true}",
+  "now": "dup /Any eq {pop Type true}"
+ },
+ {
+  "why": "GoCard left its number on the stack when out of range",
+  "shipped": "/CurCard exch store Draw\n        } if",
+  "now": "/CurCard exch store Draw\n        } {pop} ifelse"
+ }
+]

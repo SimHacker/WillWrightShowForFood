@@ -8,5 +8,15 @@
   "why": "the riot and megalopolis notices named cards that are not there",
   "shipped": "39 { /MetalopolisNotice }",
   "now": "39 { /MegalopolisNotice }"
+ },
+ {
+  "why": "Bulge began a 10 dict and never ended it",
+  "shipped": "} if grestore",
+  "now": "} if end grestore"
+ },
+ {
+  "why": "No pushed TARGET and never used it, leaving it on the stack",
+  "shipped": "/No { TARGET TheLastCard",
+  "now": "/No { TheLastCard"
  }
 ]

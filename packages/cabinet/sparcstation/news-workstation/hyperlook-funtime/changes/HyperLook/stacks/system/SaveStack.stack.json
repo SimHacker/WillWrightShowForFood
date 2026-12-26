@@ -1,0 +1,12 @@
+[
+ {
+  "why": "StackName's OnAscii cleared /Message, which this stack lacks; its message field is status",
+  "shipped": "/SetValue /Message Send\n\t\\(/ .",
+  "now": "/SetValue /status Send\n\t\\(/ ."
+ },
+ {
+  "why": "the dirs pull-down's OnOpen left LastDir or $HOME/stacks on the stack, unused",
+  "shipped": "\\(/stacks\\) append\n\t} if\n} def",
+  "now": "\\(/stacks\\) append\n\t} if pop\n} def"
+ }
+]

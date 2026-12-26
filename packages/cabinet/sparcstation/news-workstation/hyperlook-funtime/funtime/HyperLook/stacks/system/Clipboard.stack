@@ -43,9 +43,10 @@
     % type -- message ), the Put methods, CheckShelfData, MatchType, Get, the card movements
     % redirected to CCanvas, and OnOpen and OnClose with the shelf timer.
     %
-    % Possible bug (Claude): in Get, for type /Any, `pop true` leaves no type name on the stack,
-    % so `[Data] exch Type2Msg` takes whatever is under it; `Type true` may have been meant. For a
-    % single name or an array MatchType leaves the name and it works.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): in Get, for type /Any, `pop true`
+    % left no type name on the stack, so `[Data] exch Type2Msg` took whatever was under it. It is
+    % now `pop Type true`: the reply names the page's own type (ClipboardTextData and so on), as
+    % for a single name or an array, where MatchType leaves the name.
     /Stack (Clipboard) (%##########
 % Internal drawing routines for common types
 
@@ -220,7 +221,7 @@
     get dup null ne {
 	begin
 	    dup type /nametype eq {
-		dup /Any eq {pop true} {MatchType} ifelse
+		dup /Any eq {pop Type true} {MatchType} ifelse
 	    } {
 		false exch {MatchType {exch not exit} if} forall
 	    } ifelse
@@ -316,8 +317,9 @@
                     % passes the middle button to the stack. GoHome, GoNext, GoPrev, GoLast and
                     % GoCard ( num -- ) move between pages; OnMouse beeps.
                     %
-                    % Possible bug (Claude): GoCard leaves its number on the stack when it is out
-                    % of range.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): GoCard left its
+                    % number on the stack when it was out of range (the range test had no else).
+                    % It now pops it: `} if` became `} {pop} ifelse`.
                     /Button (CCanvas) (%##########
 % Globals
 
@@ -414,7 +416,7 @@
     dup CurCard ne {
         dup 0 ge 1 index NumCards 1 sub le and {
             /CurCard exch store Draw
-        } if
+        } {pop} ifelse
     } {pop} ifelse
 } def
 

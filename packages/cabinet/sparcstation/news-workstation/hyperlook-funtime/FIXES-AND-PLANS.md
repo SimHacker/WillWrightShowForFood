@@ -16,18 +16,71 @@ is marked `% Fixed` with who fixed it and when.
 3. **Run `python3 tools/funtime.py check`**: every part still shows all its sources with the
    shipped tokens.
 4. **Try it on the workstation**: `bash ../build.sh funtime` puts Funtime on the work disks, and
-   a probe recipe (`probe-funtime.yml`, `probe-funtime-cam.yml`, or a new one that goes to the
-   window with the bug) runs it and takes pictures. The shipped runtime beside it is the
+   a probe recipe (`probe-funtime.yml`, `probe-funtime-cam.yml`, `probe-funtime-soak.yml`, or a
+   new one that goes to the window with the bug) runs it and takes pictures. `python3
+   tools/funtime.py lint` finds unbalanced begin/end, dictbegin/dictend and gsave/grestore. The shipped runtime beside it is the
    reference for anything that should look the same.
 5. **Commit** the source, its `changes/` file and the probe together.
 
 ## Fixed
 
-- SimCity: the riot and megalopolis notices now show their pictures (`ShowPicture` named cards
-  `Riot` and `MetalopolisNotice`; they are `Riots` and `MegalopolisNotice`).
-- SimCity: the capital city's notice reads CAPITAL, not CAPTIAL.
+Each fix has a `% Fixed (Claude Opus 5.5, medium effort, 26 December 2026):` comment at its site
+and an entry in [changes/](changes/); all were installed together on the work disks and run with
+probe-funtime (HyperLook and SimCity start, the Edit menu has Edit Mode), probe-funtime-cam and
+probe-funtime-soak (every system and misc stack opens, no PostScript error), 26 December 2026.
+Those that need a particular action to show are listed with it in the fixer's notes below; they
+are yet to be tried one by one.
 
-## First: what people see
+- **SimCity:** the riot and megalopolis notices show their pictures; CAPITAL, not CAPTIAL;
+  Detroit's help says 1972 (it said 1927, as the original manual's reference does); the audio
+  window's bottom-left corner resizes it; the budget sliders' repeat delay goes to the slider;
+  Bulge's dictionaries are ended; No leaves nothing behind; a numb text field leaves nothing
+  behind.
+- **HyperLook:** capture's `initgraphics` and `grestoreall`; a check box's best size; a
+  transparent field passes a click on once; a long list keeps its place on layout, and a
+  selection past the end is dropped; a middle click on an icon leaves nothing behind;
+  `GenDraw` ends its dictionary; the font test compares the name; the documentation strings of
+  ScreenWidth and ScreenHeight, EditBox?, formatinvalidate and MenuKeyFlag; drawps's `known`.
+- **HyperDraw:** clicking an object sets that drawing's defaults, not every drawing's; it picks
+  up a text's alignment; Flip mirrors rotated objects instead of shearing them; a middle click
+  keeps the current tool; New forgets the old file name; `AnY`.
+- **The system stacks:** OpenDir's stray null; the clipboard's `/Any` answers with the page's
+  type, and GoCard drops a number out of range; Save As clears its own status line and leaves
+  nothing behind; ResourceMgr leaves no path behind and closes its `ls` pipes; Input passes
+  procedure responses on; PrinterQueue leaves nothing behind and closes its pipes; TuringInfo
+  closes its movie file.
+- **Both property sheets**, the clock editor and the pie menu's: Reset uses `/Properties`.
+
+## Still open
+
+- `SimCity/Stacks/SimCityMarble.script`: the marble is never drawn, in the shipped game as here:
+  1.5 calls `DrawStackBackground`, not 1.4's `DrawStackShape`, and its picture is read from
+  `/tmp`. Bringing it back is a feature: a `DrawStackBackground` override and the picture
+  shipped with SimCity.
+- `demos/CAM/LavaLamp.stack`: the second `OnOpen` turns the bubbling off, and `Speed` is 0. To
+  make it bubble: drop the second `OnOpen`, give `Speed` a positive value, drop the beep, and
+  have `Draw` call `super` instead of `Bubble`, so an expose does not scroll the shared cells.
+  Wants a picture of the real lamp first.
+- `SimCity/Stacks/SimCitySurveyor.stack`: ThirdCard has no left edge. A copy of the edge in a
+  `%%funtime` block in ThirdCard's Objects, with the load numbers after it renumbered as
+  paste-editor does.
+- `HyperLook/src/HyperLook/DrawTool.class`, ClippedGroup: it orders its members as a solid group
+  would, so touching objects can change which is the clip. Likely fix, `/Members Marked def`
+  (the selection is already in drawing order); try it with a circle over a rectangle touching a
+  line.
+- `HyperLook/stacks/system/Input.stack`: Apply and Cancel leave the typed string on the stack.
+- `HyperLook/stacks/system/ResourceMgr.stack`: the Used field's `CheckConflicts` can never run
+  (the field is not editable), and what it should do is unclear.
+- `HyperLook/stacks/system/SystemProps.stack`: a second editor object, left on purpose (removing
+  it would renumber the stack).
+- `tools/funtime.py lint` lists 21 procedures to look at; most are gsave and grestore split
+  across procedures on purpose (pie.ps), and the capture and EPS procedures want a closer look.
+
+## The bugs as found
+
+The lists below are the bugs as they were found, most now fixed (above).
+
+### First: what people see
 
 Bugs a person playing SimCity or using HyperLook runs into.
 
@@ -52,7 +105,7 @@ Bugs a person playing SimCity or using HyperLook runs into.
 | `HyperLook/src/HyperLook/DrawTool.class:2710` | A clipped group can reorder its members, changing which one is the clip |
 | `HyperLook/src/HyperLook/DrawTool.class:4228` | A new drawing keeps the last file name: `RevObjects` is promoted twice where `RevFileName` was meant |
 
-## Second: what builds up over a long session
+### Second: what builds up over a long session
 
 Things left on the operand or dictionary stack, and files and pipes never closed. Each is small;
 in a session that runs for hours, as a museum's does, they add up.
@@ -73,7 +126,7 @@ in a session that runs for hours, as a museum's does, they add up.
 | `SimCity/Stacks/SimCityNotice.script:94`, `SimCity/Stacks/SimCity.script:107` | a dictionary per bulge (harmless: the process ends) |
 | `SimCity/Stacks/SimTNTTextField.class:41` | an event under the answer, when the field is numb |
 
-## Third: tidying
+### Third: tidying
 
 Wrong documentation strings, dead code, and slips that do no harm.
 

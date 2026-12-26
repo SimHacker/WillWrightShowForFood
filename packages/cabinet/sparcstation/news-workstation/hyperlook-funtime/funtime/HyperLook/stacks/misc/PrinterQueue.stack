@@ -350,9 +350,11 @@ Messages are displayed here.) def
                     % the third word of the selected line (the job number), runs lprm, shows its
                     % first line of output and reads the queue again.
                     %
-                    % Possible bug (Claude): Remove leaves the rest of the selected line (after
-                    % the job number) on the operand stack, and neither theQ nor Remove closes its
-                    % pipe.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): Remove left the
+                    % rest of the selected line (after the job number) on the operand stack, and
+                    % neither theQ nor Remove closed its pipe. Remove now drops the rest of the
+                    % line (exch pop) before RmCmd and closes lprm's pipe after reading its line;
+                    % theQ closes lpq's pipe at the end of its output (pop closefile for pop pop).
                     /List (q) (/Cmd {		% --
 	/Value /printer LookupObject send \(lpq -P%\) sprintf
 } def
@@ -362,7 +364,7 @@ Messages are displayed here.) def
 
 /theQ {	% --
 	[Cmd pipe pop {
-		dup 128 string readline {exch} {pop pop exit} ifelse
+		dup 128 string readline {exch} {pop closefile exit} ifelse
 	} loop]
 } def
 
@@ -385,9 +387,9 @@ Messages are displayed here.) def
 /Remove {	% --
 	Selected dup length 0 gt {
 		0 get token {pop token {pop token {
-			RmCmd dup pipe pop
+			exch pop RmCmd dup pipe pop
 			[3 -1 roll] /SetValue /Status Send
-			256 string readline pop pop
+			dup 256 string readline pop pop closefile
 			Reset
 		} if} if} if
 	} {pop} ifelse

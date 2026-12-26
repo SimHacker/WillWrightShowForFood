@@ -159,10 +159,12 @@
                     % a stack's file name. Return (Action) presses Save, or Cancel when the field
                     % is empty.
                     %
-                    % Possible bug (Claude): OnAscii clears a field named Message, and this stack
-                    % has none (its message field is called status); copied from OpenStack.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): OnAscii cleared a
+                    % field named Message, and this stack has none (its message field is called
+                    % status; the line was copied from OpenStack). It now clears status, so typing
+                    % a name clears "Enter stack name.." and the like.
                     /Field (StackName) (/OnAscii {	% ch --
-	[\(\)] /SetValue /Message Send
+	[\(\)] /SetValue /status Send
 	\(/ .	\(\)#/\) 1 index arraycontains? not {
 		/OnAscii super send
 	} {pop beep} ifelse
@@ -246,9 +248,11 @@
                     % The "?" pull-down of directories: the user and application resource
                     % directories (OnOpen). Choosing one puts it in the dir field.
                     %
-                    % Possible bug (Claude): OnOpen's second part leaves a value on the stack
-                    % (LastDir Value ... arraycontains? not { pop ... } if leaves either the menu
-                    % entry or $HOME/stacks) and nothing uses it.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): OnOpen's second
+                    % part left a value on the stack (LastDir, or $HOME/stacks when LastDir is not
+                    % in the menu) and nothing used it; it was left behind on whatever opened the
+                    % stack. A pop now drops it. The dir field is filled by Init, so the value is
+                    % not needed there.
                     /PullDown (dirs) (/Action {	% dir --
 	[exch] /SetValue /dir Send
 } def
@@ -257,7 +261,7 @@
 	UserResources ApplicationResources append SetMenu
 	LastDir Value 1 index arraycontains? not {
 		pop \(HOME\) getenv \(/stacks\) append
-	} if
+	} if pop
 } def) BO
                         [ 1 0 0 1 75 65 ] 20 25 2 #g null DG
                         /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [

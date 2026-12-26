@@ -1,0 +1,7 @@
+[
+ {
+  "why": "SetFontParam compared the size, not the name, with FontName, and left the name when nothing changed",
+  "shipped": "cvi dup FontSize ne 1 index FontName ne or { /FontSize exch promote /FontName exch promote FontChange } { pop } ifelse",
+  "now": "cvi dup FontSize ne 2 index FontName ne or { /FontSize exch promote /FontName exch promote FontChange } { pop pop } ifelse"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "why": "a check box's best size used ButtonSize, which is undefined; the slot is ButtonWidth",
+  "shipped": "10 add ButtonSize add",
+  "now": "10 add ButtonWidth add"
+ }
+]

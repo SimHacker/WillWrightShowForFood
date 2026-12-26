@@ -112,9 +112,10 @@ Done	-- dissm) (iss the window) ] MS def
 
             % A second editor object.
             %
-            % Possible bug (Claude): the stack has two StackEditor objects, #2 and #StackEditor,
-            % with the same settings; StackFrame talks to #StackEditor, so #2 looks like a
-            % leftover copy.
+            % Left alone on purpose (Claude Opus 5.5, medium effort, 26 December 2026): the stack
+            % has two StackEditor objects, #2 and #StackEditor, with the same settings; StackFrame
+            % talks to #StackEditor, so #2 is a leftover copy. It stays: removing an object would
+            % shift the load number (N #g) of every object after it. It is invisible and harmless.
             /StackEditor (#2) () BO
                 [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
                 /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC

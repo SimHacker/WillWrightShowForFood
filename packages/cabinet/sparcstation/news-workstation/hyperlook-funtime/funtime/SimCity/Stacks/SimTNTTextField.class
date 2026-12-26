@@ -38,13 +38,15 @@ ClassTextField [ ] classbegin
     % event selection -- bool
     % When numb: don't take the focus, readdress the event to the parent canvas and send it
     % again, so the stack under the field gets the click.
-    % Possible bug (Claude): the numb branch leaves the event under its false (event false),
-    % where TNT's SelectionStart answers a boolean only; it looks like one extra operand.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
+    % the numb branch left the event under its false (event false), where TNT's SelectionStart
+    % (ClassCanvas.h: event selection -> boolean) answers a boolean only; sendevent now takes the
+    % event itself (no dup), so only false is left.
     /SelectionStart {
         1 index Numb? {
             pop false /inhibitfocus ClassFocus send          % event
             dup /Canvas Parent put
-            dup sendevent
+            sendevent
             false
         } { /SelectionStart super send } ifelse
     } def

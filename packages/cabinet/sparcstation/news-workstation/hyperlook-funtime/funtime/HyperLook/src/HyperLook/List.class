@@ -568,12 +568,13 @@ Select the item below.") documentq /SelectDown {
     % no selected numbers past the end, Required? and Exclusive?
     % applied, then LineHeight (font height + 4), Lines (that fit in
     % Height-8) and Top held in range.
-    % Possible bug (Claude): Top is held to `Selection length -
-    % Lines`; List.pdb says the same (length(Selection)), but the
-    % scroll range everywhere else is `Value length - Lines`, so a
-    % layout can scroll a long list back to the top. Also the loop
-    % keeps a selected number equal to `Value length` (one past the
-    % last item): the test is `gt` where `ge` was probably meant.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): Top was held
+    % to the number of selected items less Lines (List.pdb says the
+    % same), not the number of items less Lines as SetTopLine has it,
+    % so a layout could scroll a long list back to the top. And the
+    % loop kept a selected number equal to the number of items (one
+    % past the last, which Selected cannot get): it tested gt. Top is
+    % now held to the items, and the loop drops numbers ge the count.
     /layout ("--
 Validate the list.") documentq /layout {
         gsave
@@ -581,7 +582,7 @@ Validate the list.") documentq /layout {
 
         % Drop selected numbers past the end (the list is sorted).
         {
-            Selection length 0 ne { Selection Selection length 1 sub get Value length gt } {
+            Selection length 0 ne { Selection Selection length 1 sub get Value length ge } {
                 false
             } ifelse
             not { exit } if
@@ -593,7 +594,7 @@ Validate the list.") documentq /layout {
 
         /LineHeight currentfont fontheight 4 add cvi promote
         /Lines Height 8 sub LineHeight div cvi promote
-        /Top 0 Selection length Lines sub Top min max promote
+        /Top 0 Value length Lines sub Top min max promote
         grestore
     } def
 

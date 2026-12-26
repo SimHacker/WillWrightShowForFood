@@ -348,9 +348,9 @@ is translated into 0 or 1.)
     % The size that fits: a drawing plus 4 points; a push        % -- width height
     % button's label plus 20 by the font size plus 10; a check
     % box's label, box and 10 more. Rounded down to multiples of 5.
-    % Possible bug (Claude): the check box case uses ButtonSize,
-    % which nothing defines (the slot is ButtonWidth), so BestSize on
-    % a check box fails with undefined.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the check box case
+    % used ButtonSize, which nothing defines, so BestSize on a check
+    % box failed with undefined. It uses ButtonWidth, the box's size.
     (-- width height
 Returns the buttons preferred size.
 See also: BestSize.)
@@ -364,7 +364,7 @@ See also: BestSize.)
                 Label stringwidth pop 20 add 5 div cvi 5 mul FontSize 10 add 5 div cvi 5 mul
             } {
                 ButtonType /Check eq {
-                    Label stringwidth pop 10 add ButtonSize add 5 div cvi 5 mul FontSize 10 add 5
+                    Label stringwidth pop 10 add ButtonWidth add 5 div cvi 5 mul FontSize 10 add 5
                         div cvi 5 mul
                 } { Width Height } ifelse
             } ifelse

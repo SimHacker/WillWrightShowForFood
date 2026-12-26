@@ -1,0 +1,7 @@
+[
+ {
+  "why": "known used if with two procedures where ifelse is needed",
+  "shipped": "{currentdict eq} {false} if end",
+  "now": "{currentdict eq} {false} ifelse end"
+ }
+]

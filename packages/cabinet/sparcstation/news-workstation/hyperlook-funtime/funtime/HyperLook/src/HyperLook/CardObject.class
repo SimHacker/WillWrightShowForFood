@@ -597,18 +597,18 @@ by the object.)
     } doc def
 
     % Set both if either differs.                               % name size --
-    % Possible bug (Claude): `1 index FontName ne` compares the size
-    % (1 index), not the name (2 index), with FontName, so the test is
-    % always true and the font is always set and FontChange always
-    % runs. Harmless; if it were ever false, `{ pop }` would leave the
-    % name on the stack.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the name test
+    % compared the size (1 index), not the name (2 index), with
+    % FontName, so it was always true, and had it been false the one
+    % pop would have left the name on the stack. It compares the name
+    % now, and pops both when neither differs.
     (name size --
 Set the name and the size of the
 font used by the object.)
     /SetFontParam {
-        cvi dup FontSize ne 1 index FontName ne or {
+        cvi dup FontSize ne 2 index FontName ne or {
             /FontSize exch promote /FontName exch promote FontChange
-        } { pop } ifelse
+        } { pop pop } ifelse
     } doc def
 
     % ------------------------------------------------------------------

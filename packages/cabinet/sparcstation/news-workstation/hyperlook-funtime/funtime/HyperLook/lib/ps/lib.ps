@@ -75,10 +75,11 @@ systemdict /def {currentdict 2 index 2 index put pop pop} put
 /min	{1 index 1 index gt {exch} if pop} def
 /max	{1 index 1 index lt {exch} if pop} def
 /log	{ln 10 ln div} def
-% Possible bug (Claude): known uses if with two procedures ({currentdict eq} {false}), where
-% ifelse is needed; with if as defined above, `dict key known` would fail. (where also looks
-% through the whole dictionary stack, not just dict.)
-/known	{exch begin where {currentdict eq} {false} if end} def
+% Fixed (Claude Opus 5.5, medium effort, 26 December 2026): known used if with two procedures,
+% where ifelse is needed; with if as defined above, dict key known failed. It uses ifelse now
+% (HyperNeWS 1.4's lib.ps has the same slip). where still looks through the whole dictionary
+% stack, not just dict, and answers true only if it finds the key in dict.
+/known	{exch begin where {currentdict eq} {false} ifelse end} def
 /store	{1 index where {3 1 roll put} {def} ifelse} def
 /load	{dup where pop exch get} def
 /maxlength	10000 def

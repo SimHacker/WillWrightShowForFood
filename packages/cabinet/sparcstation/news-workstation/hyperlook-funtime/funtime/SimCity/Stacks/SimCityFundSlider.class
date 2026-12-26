@@ -61,9 +61,10 @@
         10 /setdelta Slider send
         true /setendboxes Slider send
         0 /settickmarks Slider send
-        % Possible bug (Claude): SliderDelay is promoted into NumField, not Slider, so the
-        % slider keeps its own delay; Slider was probably meant.
-        /SliderDelay [ 0 300000 ] /promote NumField send
+        % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
+        % SliderDelay (a ClassHSlider slot: TNT's ClassHSlider.h) was promoted into NumField, so
+        % the slider kept its own delay; it is now promoted into Slider.
+        /SliderDelay [ 0 300000 ] /promote Slider send
         /SliderNotify /setnotifier Slider send
         /SliderPreview /setpreviewer Slider send
         /Slider Slider [ /SouthWest { /SouthEast /NumField POSITION 4 2 xyadd } ] /addclient MyPanel send

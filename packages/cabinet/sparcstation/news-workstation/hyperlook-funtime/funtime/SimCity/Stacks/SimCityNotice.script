@@ -90,9 +90,12 @@
         MyCanvas setcanvas
         damagepath emptypath not clipcanvas newpath
         clipcanvas { /damage MyCanvas send } if
+    end
         grestore
-    % Possible bug (Claude): the 10 dict begun above is never ended, so each Bulge leaves a
-    % dictionary on the Wiggle process's dictionary stack (harmless, as that process ends).
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026):
+    % the 10 dict begun above was never ended, so each Bulge left a dictionary on the Wiggle
+    % process's dictionary stack (harmless, as that process ends); an end now closes it before
+    % the grestore.
 } def
 
 % n -- : from sim: the picture notice for event n, if there is one.
@@ -152,6 +155,7 @@
 } def
 
 % The dialog's answers.
-% Possible bug (Claude): No pushes TARGET and never uses it, leaving it on the stack.
+% Fixed (Claude Opus 5.5, medium effort, 26 December 2026): No pushed TARGET and never used it,
+% leaving it on the stack; it now only goes back to the last card.
 /Yes { TARGET /ConfirmYes load Respond } def
-/No { TARGET TheLastCard GotoCard } def
+/No { TheLastCard GotoCard } def

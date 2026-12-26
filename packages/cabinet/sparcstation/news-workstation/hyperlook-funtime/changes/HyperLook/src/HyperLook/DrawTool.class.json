@@ -1,0 +1,62 @@
+[
+ {
+  "why": "SetProps set the fill and stroke variables with store, which writes the class's copy (every DrawTool's) until the instance has promoted them; the panel and menus promote",
+  "shipped": "/CurrentFill Fill? store /CurrentFillColor FillColor store /CurrentStroke Stroke? store /CurrentStrokeColor StrokeColor store",
+  "now": "/CurrentFill Fill? promote /CurrentFillColor FillColor promote /CurrentStroke Stroke? promote /CurrentStrokeColor StrokeColor promote"
+ },
+ {
+  "why": "SetProps set the font family and style with store, not promote",
+  "shipped": "Font2Family store /CurrentFontStyle FontName Font2Style store",
+  "now": "Font2Family promote /CurrentFontStyle FontName Font2Style promote"
+ },
+ {
+  "why": "SetProps tested /Adjust, which text objects do not have (they keep /Align), and would have set the alignment to the font name; it tests /Align, takes Align, and promotes",
+  "shipped": "currentdict /Adjust known { /CurrentAdjust FontName store",
+  "now": "currentdict /Align known { /CurrentAdjust Align promote"
+ },
+ {
+  "why": "SetProps set the arrow with store, not promote",
+  "shipped": "/CurrentArrow Arrow store",
+  "now": "/CurrentArrow Arrow promote"
+ },
+ {
+  "why": "SetProps set the line width with store, not promote",
+  "shipped": "/CurrentLineWidth LineWidth store",
+  "now": "/CurrentLineWidth LineWidth promote"
+ },
+ {
+  "why": "SetProps set the font size with store, not promote",
+  "shipped": "4 sub round cvi store",
+  "now": "4 sub round cvi promote"
+ },
+ {
+  "why": "Animate reset a variable spelled Any; AnY was meant",
+  "shipped": "/Any -10000 store",
+  "now": "/AnY -10000 store"
+ },
+ {
+  "why": "FlipTopBottom negated only d of the object's matrix, shearing a rotated object; mirroring in its own box negates c and d",
+  "shipped": "neg 0 h Matrix",
+  "now": "neg exch neg exch 0 h Matrix"
+ },
+ {
+  "why": "FlipLeftRight negated only a of the object's matrix, shearing a rotated object; mirroring in its own box negates a and b",
+  "shipped": "4 -1 roll neg 4 1 roll w 0 Matrix",
+  "now": "4 -1 roll neg 4 -1 roll neg 4 2 roll w 0 Matrix"
+ },
+ {
+  "why": "OnAdjust pushed CurrentMode and never used it, leaving it on the stack and the tool at Select; it now goes back to that mode",
+  "shipped": "/Adjust? false def grestore",
+  "now": "/Adjust? false def SetMode grestore"
+ },
+ {
+  "why": "NewDraw promoted /RevObjects twice; the second, to a null string, was meant for /RevFileName",
+  "shipped": "/RevObjects //nullstring promote ResetPaper",
+  "now": "/RevFileName //nullstring promote ResetPaper"
+ },
+ {
+  "why": "SetValueData promoted /RevObjects twice; the second, to a null string, was meant for /RevFileName",
+  "shipped": "/RevObjects //nullstring promote CenterOfPaper",
+  "now": "/RevFileName //nullstring promote CenterOfPaper"
+ }
+]

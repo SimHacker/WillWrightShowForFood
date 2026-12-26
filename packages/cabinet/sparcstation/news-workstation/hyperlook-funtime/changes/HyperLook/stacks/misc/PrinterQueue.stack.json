@@ -1,0 +1,17 @@
+[
+ {
+  "why": "theQ never closed lpq's pipe",
+  "shipped": "{pop pop exit}",
+  "now": "{pop closefile exit}"
+ },
+ {
+  "why": "Remove left the rest of the selected line on the stack",
+  "shipped": "token {\n\t\t\tRmCmd dup pipe pop",
+  "now": "token {\n\t\t\texch pop RmCmd dup pipe pop"
+ },
+ {
+  "why": "Remove never closed lprm's pipe",
+  "shipped": "Send\n\t\t\t256 string readline pop pop\n\t\t\tReset",
+  "now": "Send\n\t\t\tdup 256 string readline pop pop closefile\n\t\t\tReset"
+ }
+]

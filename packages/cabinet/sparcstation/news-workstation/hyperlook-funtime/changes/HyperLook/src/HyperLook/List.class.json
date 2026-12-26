@@ -1,0 +1,12 @@
+[
+ {
+  "why": "layout kept a selected number one past the last item (gt for ge)",
+  "shipped": "1 sub get Value length gt",
+  "now": "1 sub get Value length ge"
+ },
+ {
+  "why": "layout held Top to the selection's length less Lines, not the list's",
+  "shipped": "/Top 0 Selection length Lines sub",
+  "now": "/Top 0 Value length Lines sub"
+ }
+]

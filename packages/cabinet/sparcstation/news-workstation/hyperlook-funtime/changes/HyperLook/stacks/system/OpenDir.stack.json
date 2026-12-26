@@ -1,0 +1,7 @@
+[
+ {
+  "why": "Init pushed five values (null null null, the response, null) for InitResponse's four (message filepath succeed fail), leaving a null on the caller's stack",
+  "shipped": "null null null 4 -1 roll null InitResponse",
+  "now": "null null 3 -1 roll null InitResponse"
+ }
+]

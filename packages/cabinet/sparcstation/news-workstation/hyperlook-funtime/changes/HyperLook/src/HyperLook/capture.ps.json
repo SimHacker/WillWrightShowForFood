@@ -1,0 +1,12 @@
+[
+ {
+  "why": "grestoreall called itself (the name had no slash) and gave $OPNL no name",
+  "shipped": "/grestoreall { grestoreall $OPNL }",
+  "now": "/grestoreall { /grestoreall $OPNL }"
+ },
+ {
+  "why": "initgraphics ran $EXEC on a misspelled name (initgrahics), which does not exist",
+  "shipped": "/initgrahics $EXEC",
+  "now": "/initgraphics $EXEC"
+ }
+]

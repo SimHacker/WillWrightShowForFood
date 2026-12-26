@@ -1,0 +1,7 @@
+[
+ {
+  "why": "the bottom-left resize button's OnMouse had no Send, so it left three objects on the stack and did not resize the audio window",
+  "shipped": "(#8) (/OnMouse {\t% --\n\tNIL /OnSizeObj MyStack",
+  "now": "(#8) (/OnMouse {\t% --\n\tNIL /OnSizeObj MyStack Send"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "why": "when numb, SelectionStart left the event under its false; TNT's SelectionStart answers only a boolean",
+  "shipped": "Parent put dup sendevent",
+  "now": "Parent put sendevent"
+ }
+]

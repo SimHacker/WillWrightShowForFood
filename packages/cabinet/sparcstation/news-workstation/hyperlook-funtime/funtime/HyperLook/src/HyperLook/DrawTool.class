@@ -1244,53 +1244,55 @@ pop /CardObject FindBaseClass [ ] classbegin
     % Make the object's attributes the current ones (for new objects
     % and the panel), and redraw the panel's colour and line controls.
     % Groups have no attributes of their own and are skipped.
-    % Possible bug (Claude): SetProps sets the Current... variables with
-    % `store`, the panel and menus with `promote`. Until an instance has
-    % promoted a variable, store finds it in the class and so would
-    % change it for every DrawTool, if the class dictionary is writable.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): SetProps
+    % set the Current... variables with `store`, where the panel and
+    % menus use `promote`. Until an instance had promoted a variable,
+    % store found it in the class and changed it for every DrawTool.
+    % Each store here is now promote, so it goes in this DrawTool.
     /SetProps {
         dup /Type get /Drawing eq {
             pop
         } {
             begin
-                /CurrentFill Fill? store
+                /CurrentFill Fill? promote
                 /CurrentFillColor FillColor
-                store
-                /CurrentStroke Stroke? store
+                promote
+                /CurrentStroke Stroke? promote
                 /CurrentStrokeColor StrokeColor
-                store
+                promote
 
                 currentdict /FontName known {
                     /CurrentFontName FontName
-                    Font2Family store
+                    Font2Family promote
                     /CurrentFontStyle FontName
-                    Font2Style store
+                    Font2Style promote
                 } if
 
-                % Possible bug (Claude): text objects keep their alignment in
-                % /Align (loaddraw.ps TE), not /Adjust, so this never runs; and
-                % if it did it would store the font name, not the alignment.
-                currentdict /Adjust known {
-                    /CurrentAdjust FontName
-                    store
+                % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): text
+                % objects keep their alignment in /Align (loaddraw.ps TE), but
+                % this tested /Adjust, so it never ran, and would have set the
+                % alignment to the font name. It now tests /Align and takes Align.
+                currentdict /Align known {
+                    /CurrentAdjust Align
+                    promote
                 } if
 
                 currentdict /Arrow known {
-                    /CurrentArrow Arrow store
+                    /CurrentArrow Arrow promote
                 } if
 
                 % CurrentLineWidth starts as a procedure (LineWidths[LineWidth]);
                 % from here, as from the line width menu, it becomes a number.
                 currentdict /LineWidth known {
                     /CurrentLineWidth LineWidth
-                    store
+                    promote
                 } if
 
                 % The font size, from the height of the text box (see EditClasses DrawText).
                 currentdict /Text known {
                     /CurrentFontSize h abs Text
                     length 0.2 add div 4 sub
-                    round cvi store
+                    round cvi promote
                 } if
             end
 
@@ -1453,9 +1455,11 @@ pop /CardObject FindBaseClass [ ] classbegin
         /AnimateY exch store
         /AnimateX exch store
         /AnX -10000 store
-        % Possible bug (Claude): "Any" should be "AnY" (as in HyperNeWS 1.4,
-        % which has the same slip); harmless, since AnX alone forces the first draw.
-        /Any -10000 store
+        % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): this
+        % reset a variable spelled "Any" (HyperNeWS 1.4 has the same slip),
+        % so AnY kept the last drag's value; it now resets AnY. It did no
+        % harm, since AnX alone forces the first draw.
+        /AnY -10000 store
 
         gsave
         newpath
@@ -2480,16 +2484,19 @@ a drawing.)
     } def
 
     % FlipTopBottom: -- (mirror each selected object in its own box)
-    % Possible bug (Claude): FlipTopBottom negates only the matrix's d,
-    % and FlipLeftRight only its a; that mirrors an object that is not
-    % rotated, but shears a rotated one (c, or b, should change sign too).
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): mirroring
+    % in the object's own box is [1 0 0 -1 0 h] (or [-1 0 0 1 w 0]) put
+    % before its Matrix [a b c d tx ty], which negates c and d (or a and
+    % b). FlipTopBottom negated only d and FlipLeftRight only a, which
+    % mirrors an object that is not rotated but shears a rotated one.
+    % They now negate both; the new origin is as before.
     /FlipTopBottom {
         Marked length 0 gt {
             gsave
             SetCanvas InitPaper SaveUndo Marked {
                 begin
                     Matrix aload pop pop pop
-                    neg 0 h Matrix                      % a b c -d, and the new origin: where 0,h was
+                    neg exch neg exch 0 h Matrix        % a b -c -d, and the new origin: where 0,h was
                     Transform Matrix
                     astore end
             } forall
@@ -2504,8 +2511,8 @@ a drawing.)
             SetCanvas InitPaper SaveUndo Marked {
                 begin
                     Matrix aload pop pop pop
-                    4 -1 roll neg 4 1
-                    roll w 0 Matrix                     % -a b c d, and the new origin: where w,0 was
+                    4 -1 roll neg 4 -1 roll neg 4 2
+                    roll w 0 Matrix                     % -a -b c d, and the new origin: where w,0 was
                     Transform Matrix
                     astore end
             } forall
@@ -4113,9 +4120,10 @@ a drawing.)
     } def
 
     % OnAdjust: -- (the middle button: Select mode, adding to or taking from the selection)
-    % Possible bug (Claude): CurrentMode is pushed and never used, so the
-    % mode's name is left on the stack and the tool stays at Select;
-    % perhaps it was meant to go back to the tool afterwards with SetMode.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): CurrentMode
+    % was pushed before switching to Select and never used, so the mode's
+    % name was left on the stack and the tool stayed at Select. It is now
+    % given back to SetMode afterwards, so the tool is as it was.
     /OnAdjust {
         NeedsDraw? {
             Editable? {
@@ -4127,6 +4135,7 @@ a drawing.)
                     SetMode //ModesDict
                     /Select get exec
                     /Adjust? false def
+                    SetMode
                     grestore
                 } if
             } if
@@ -4225,9 +4234,10 @@ a drawing.)
     } def
 
     % NewDraw: --
-    % Possible bug (Claude): NewDraw (and SetValueData below) promote
-    % /RevObjects twice, the second time to a null string; the second
-    % was surely meant to be /RevFileName, which is left as it was.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): NewDraw
+    % (and SetValueData below) promoted /RevObjects twice, the second time
+    % to a null string, and left /RevFileName as it was, so Revert gave an
+    % empty drawing under the old file's name. The second is /RevFileName.
     (--
 Erase the drawing.)
     /NewDraw {
@@ -4239,7 +4249,7 @@ Erase the drawing.)
         /Objects //nullarray promote
         /Marked //nullarray promote MarkedProps
         /RevObjects //nullarray promote
-        /RevObjects //nullstring promote ResetPaper NeedsDraw? {
+        /RevFileName //nullstring promote ResetPaper NeedsDraw? {
             gsave
             VScrollUpdate HScrollUpdate
             DrawZoom InitPaper DrawPaper
@@ -4692,7 +4702,7 @@ Print the current drawing.)
         /Objects //nullarray promote
         /Marked //nullarray promote MarkedProps
         /RevObjects //nullarray promote
-        /RevObjects //nullstring promote CenterOfPaper SetCenter dup null ne {
+        /RevFileName //nullstring promote CenterOfPaper SetCenter dup null ne {
             CopyDrawing
         } if
         PlaceObjects /Objects 1 index promote length 0 eq {

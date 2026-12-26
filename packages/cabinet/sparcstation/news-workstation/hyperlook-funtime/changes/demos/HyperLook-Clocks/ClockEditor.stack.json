@@ -1,0 +1,7 @@
+[
+ {
+  "why": "Reset showed the sheet as modal type /Property; Init and ReplaceModal use /Properties",
+  "shipped": "{ReallyReset Self /Property",
+  "now": "{ReallyReset Self /Properties"
+ }
+]
