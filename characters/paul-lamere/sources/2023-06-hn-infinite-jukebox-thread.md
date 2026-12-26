@@ -40,5 +40,5 @@ built at the Boston Music Hack Day at MIT in November 2012, on the Echo Nest ana
 top of Reddit and Hacker News, Wired, dozens of research papers, and an Information is Beautiful
 award. An iOS version was never released because of music licensing; the hosted version was shut
 down when the lawyers grew nervous about uploaded songs; Izzy Dahanela's Eternal Jukebox carried it
-on by pairing the analysis with YouTube. A comment on the post (February 2025) reports that Spotify
+on by pairing the analysis with YouTube. A later comment on the post reports that Spotify
 ended its audio analysis service, and with it the Eternal Jukebox.
