@@ -386,6 +386,18 @@ they are reached.
   microm8's Apple II printer is the model: it reads a program's Epson ESC/P codes and draws the
   text and dots into a PDF (`core/hardware/common/escp_pdf.go`, with gopdf). Ported, the Apple's
   pages come out of the same printer.
+- **Every machine's printer, one service [proposed] (Don, 26 December 2026).** Titan's printing
+  takes jobs from any machine, not only by lpd:
+  - **the Apple II's printer card**: microM8's emulated card hands its Epson output to Titan's
+    service instead of writing its own PDF, so the Apple's pages are listed and downloaded with
+    the Sun's;
+  - **the PDP-7's and the PDP-10s' line printers and consoles**: a listing as it came off the
+    printer, either as **a continuous roll** (one long page, the way fanfold looked unfolded) or
+    as **pages**, through a paging wrapper that breaks it at form feeds and every 66 lines and
+    puts each page on a background: green bar, blue bar, plain white, or the faint pattern of
+    the paper of the time, with a header (the machine, the job, the date), a footer and the page
+    number, all chosen per queue.
+
 - **A GatorBox, later [proposed].** Cayman's GatorBox put LocalTalk Macs on Ethernet and gave them
   NFS as AppleShare volumes. Titan between an emulated Mac and the Suns can do the same, AppleTalk
   on one side and NFS on the other.
