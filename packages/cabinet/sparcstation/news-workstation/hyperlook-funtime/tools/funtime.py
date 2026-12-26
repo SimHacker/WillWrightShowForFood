@@ -169,7 +169,7 @@ def load_changed():
     out = {}
     for dirpath, _, files in os.walk(CHANGED_DIR):
         for f in files:
-            if not f.endswith(".json"):
+            if not f.endswith(".json") or f == "REMOVED.json":
                 continue
             path = os.path.join(dirpath, f)
             rel = os.path.relpath(path, CHANGED_DIR)[: -len(".json")]
@@ -178,6 +178,16 @@ def load_changed():
 
 
 CHANGED = load_changed()
+
+
+def load_removed():
+    """Sources removed on purpose, from changes/REMOVED.json: build leaves them out and check does
+    not look for them."""
+    p = os.path.join(CHANGED_DIR, "REMOVED.json")
+    return {r["path"] for r in json.load(open(p, encoding="utf-8"))} if os.path.exists(p) else set()
+
+
+REMOVED = load_removed()
 
 
 def _loose(words):
@@ -257,7 +267,8 @@ def as_shipped(path):
         src = src[:m.start()] + src[m.end():]
         if taken:
             src = src[:m.start()] + renumber(src[m.start():], slot, -taken)
-    for old, new in CHANGED.get(os.path.relpath(path, FUNTIME), []):
+    # Newest first: a later change may sit on the text an earlier one made.
+    for old, new in reversed(CHANGED.get(os.path.relpath(path, FUNTIME), [])):
         pat = _loose(new).pattern
         assert re.search(pat, src), path
         src = re.sub(pat, old.replace(b"\\", b"\\\\"), src, count=1)
@@ -296,7 +307,7 @@ def check():
             if diff:
                 bad += 1
                 print(f"  DIFFERS: {part}/{rel} at token {diff}")
-        missing = [r for r, d in shipped.items() if d and is_source(r, d) and not os.path.exists(os.path.join(FUNTIME, part, r))]
+        missing = [r for r, d in shipped.items() if d and is_source(r, d) and f"{part}/{r}" not in REMOVED and not os.path.exists(os.path.join(FUNTIME, part, r))]
         for r in missing:
             print(f"  not in funtime: {part}/{r}")
         print(f"{part}: {n} sources, {n - bad} with the shipped tokens, {same_bytes} byte for byte")
@@ -311,6 +322,8 @@ def build(out):
             shutil.rmtree(dest)
         srcs = dict(sources(part))
         for rel, data, perm in shipped_files(part):
+            if f"{part}/{rel}" in REMOVED:
+                continue
             f = os.path.join(dest, rel)
             os.makedirs(os.path.dirname(f), exist_ok=True)
             open(f, "wb").write(compile_source(srcs[rel]) if rel in srcs else data)

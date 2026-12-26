@@ -3,5 +3,10 @@
   "why": "Bulge began a 10 dict and never ended it",
   "shipped": "} if grestore",
   "now": "} if end grestore"
+ },
+ {
+  "why": "the marble backdrop (SimCityMarble.script), Don's own hack that 1.5 never drew, is removed",
+  "shipped": "(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def",
+  "now": "/StackOnRight { StackOnLeft } def"
  }
 ]

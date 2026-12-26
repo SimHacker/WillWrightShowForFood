@@ -83,20 +83,22 @@
                     % scrolls the cells with copyarea (PaintOnModel paints on the shared cells) and
                     % beeps; Draw and Tick call Bubble; SetSpeed restarts the timer at Speed ticks a
                     % second; OnClose stops the timer.
-                    % Possible bug (Claude): OnOpen is defined twice, and the second, which only
-                    % calls the class's OnOpen, replaces the first, which also called Speed
-                    % SetSpeed; so the timer is never started when the lamp opens (and since Speed
-                    % is 0, SetSpeed would divide by zero). Draw calls Bubble, so every redraw
-                    % scrolls the cells and beeps.
+                    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the lamp bubbles
+                    % again, as Don remembers it: the timer scrolls the shared cells a few pixels a
+                    % tick, so the automaton's blobs rise. As shipped it never did: a second OnOpen
+                    % replaced the one that starts the timer, Speed was 0 (SetSpeed would have
+                    % divided by zero), and each tick beeped. Now the one OnOpen starts the timer,
+                    % Speed is 1 (a tick about every 0.4 seconds), and the beep is gone. Draw still
+                    % calls Bubble, as Don wrote it.
                     /CAMView (CAMView) (/Timer null def
-/Speed 0 def
+/Speed 1 def
 
 /ScrollPixels 4 def
 
 /Bubble {
   [ ScrollPixels
     { 
-      clippath beep
+      clippath
       0 exch matrix currentmatrix 3 get abs div
       copyarea
     } ] PaintOnModel
@@ -120,10 +122,6 @@
 /OnOpen {
     /OnOpen super send
     Speed SetSpeed
-} def
-
-/OnOpen {
-  /OnOpen super send
 } def
 
 /OnClose {

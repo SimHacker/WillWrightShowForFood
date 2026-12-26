@@ -58,5 +58,10 @@
   "why": "SetValueData promoted /RevObjects twice; the second, to a null string, was meant for /RevFileName",
   "shipped": "/RevObjects //nullstring promote CenterOfPaper",
   "now": "/RevFileName //nullstring promote CenterOfPaper"
+ },
+ {
+  "why": "ClippedGroup ordered its members as a solid group, which could change which object is the clip",
+  "shipped": "/Members Marked\n                    ArrangeForSolid def",
+  "now": "/Members Marked def"
  }
 ]

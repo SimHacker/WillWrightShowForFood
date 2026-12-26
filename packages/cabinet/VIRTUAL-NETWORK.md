@@ -365,7 +365,13 @@ they are reached.
     host's `gs`, in the browser Ghostscript compiled to WASM, loaded at the first print;
   - `newsprint`, as Sun's NeWSprint did for printers with no PostScript of their own (the
     SPARCprinter): the guest's own NeWS renders each page on a canvas, and the raster comes back
-    (`writecanvas`) to be the PDF's page image. Period correct, and needs nothing but the guest;
+    (`writecanvas`) to be the PDF's page image. Period correct, and needs nothing but the guest.
+    NeWSprint itself is not on the workstation's disks, and no copy is online; the Computer
+    History Museum holds a boxed one
+    ([catalog 102689471](https://www.computerhistory.org/collections/catalog/102689471)). The
+    page setup it needs is small: Don's
+    [newsprint.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/newsprint.ps), the
+    NeWS compatibility header for the LaserWriter, is the same idea run the other way;
   - `distill`: Glenn Reid's Distillery (`still.ps`) run in NeWS first, which unrolls a program
     into the plain PostScript PDF was made from, then `pdf`
     (`repo-shows/postscript-distillery-to-pdf`).
@@ -397,6 +403,30 @@ they are reached.
     puts each page on a background: green bar, blue bar, plain white, or the faint pattern of
     the paper of the time, with a header (the machine, the job, the date), a footer and the page
     number, all chosen per queue.
+  - **HyperLook and SimCity**: Print Card in any stack pipes the card's drawing as PostScript
+    to the printer command, and SimCity's Print City dialog prints the small map on one page or
+    the large map on twelve, each page a raster written with `writecanvas` and turned into
+    PostScript by `ras2ps`, then sent to its Printer Command, `lpr -Plw2`. With `lw2` going to
+    Titan, a printed city comes out as a PDF of one page or twelve, which the browser can
+    also show assembled into the one big map.
+- **PizzaTool's fax [proposed] (Don, 26 December 2026).** PizzaTool ordered by mail: Send Order
+  ran `/usr/ucb/mail -s 'Pizza Order' pizza-server@poit.eng.sun.com` (with a copy to the address
+  in its Email field), and a server at Sun spooled the order's PostScript to NeWSprint and faxed
+  the page to the pizza parlor's number with `sunfax`
+  ([faxpizza.ps](https://github.com/SimHacker/PieMenus/blob/master/NeWS/pizzatool/faxpizza.ps),
+  beside [pizzatool](https://github.com/SimHacker/PieMenus/blob/master/NeWS/pizzatool/pizzatool)).
+  In the room:
+  - **mail to Titan**: the guest's sendmail relays through Titan (`DS` in `sendmail.cf`), which
+    answers SMTP on 25 and takes mail for `pizza-server` itself, whatever the domain; the
+    copy to the Email field goes back to that user's mailbox on the guest, so `mail` shows it;
+  - **the order to a page**: the order's PostScript goes through the `newsprint` queue above,
+    rendered by the guest's own NeWS, as the original server did;
+  - **the fax machine**: Titan's fax queue turns each page into a fax as one arrived, one bit
+    deep at 204 by 196 dots an inch, with the sending station's header line across the top
+    (date, time, sender, the number dialed, page 1 of 1); it comes out of a fax machine in the
+    room, on curling thermal paper, and as a PDF to download or print. No phone is dialed: the
+    number is printed on the page. A Pizza Parlor stack in the room can take the call, show the
+    order and answer by mail when the pizza is ready.
 
 - **A GatorBox, later [proposed].** Cayman's GatorBox put LocalTalk Macs on Ethernet and gave them
   NFS as AppleShare volumes. Titan between an emulated Mac and the Suns can do the same, AppleTalk

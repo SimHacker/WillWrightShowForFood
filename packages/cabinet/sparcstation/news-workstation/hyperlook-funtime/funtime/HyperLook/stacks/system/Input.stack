@@ -29,6 +29,10 @@
     % InputCancel and InputApply by name, so a response that is a procedure ran here instead of
     % reaching Respond. They now pass /InputCancel load and /InputApply load, as Confirm does with
     % /ConfirmNo load, so a procedure goes to the asker as /DoIt. Names and null work as before.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): Apply left the typed string on the
+    % operand stack, whether it applied or cancelled; it never reached the asker (Respond sends a
+    % name response with no arguments), who reads it from this stack's Value field. Apply now pops
+    % it.
     /Stack (Input) (/TARGET null def
 /InputApply null def
 /InputCancel null def
@@ -63,9 +67,9 @@
 
 /Apply {	% --
 	/Value LookupObject /Value get dup length 0 ne {
-		TARGET Self HideStack pause
+		pop TARGET Self HideStack pause
 		/InputApply load Respond
-	} {Cancel} ifelse
+	} {pop Cancel} ifelse
 } def
 
 /OnClose {	% --

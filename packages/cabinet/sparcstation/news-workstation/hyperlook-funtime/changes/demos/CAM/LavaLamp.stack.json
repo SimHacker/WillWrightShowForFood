@@ -1,0 +1,17 @@
+[
+ {
+  "why": "Speed was 0, so SetSpeed would divide by zero; 1 is a tick every 1/150 minute, about 0.4 seconds",
+  "shipped": "/Speed 0 def\n\n/ScrollPixels",
+  "now": "/Speed 1 def\n\n/ScrollPixels"
+ },
+ {
+  "why": "every tick beeped",
+  "shipped": "clippath beep\n      0 exch",
+  "now": "clippath\n      0 exch"
+ },
+ {
+  "why": "a second OnOpen replaced the one that starts the timer, so the lamp never bubbled",
+  "shipped": "} def\n\n/OnOpen {\n  /OnOpen super send\n} def\n\n/OnClose {",
+  "now": "} def\n\n/OnClose {"
+ }
+]

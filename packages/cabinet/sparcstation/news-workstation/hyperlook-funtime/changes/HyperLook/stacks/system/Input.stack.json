@@ -8,5 +8,10 @@
   "why": "Apply ran a procedure response instead of passing it to Respond; it now loads it, as Confirm does",
   "shipped": "pause\n\t\tInputApply Respond",
   "now": "pause\n\t\t/InputApply load Respond"
+ },
+ {
+  "why": "Apply left the typed string on the operand stack",
+  "shipped": "/Apply {\t% --\n\t/Value LookupObject /Value get dup length 0 ne {\n\t\tTARGET Self HideStack pause\n\t\t/InputApply load Respond\n\t} {Cancel} ifelse\n} def",
+  "now": "/Apply {\t% --\n\t/Value LookupObject /Value get dup length 0 ne {\n\t\tpop TARGET Self HideStack pause\n\t\t/InputApply load Respond\n\t} {pop Cancel} ifelse\n} def"
  }
 ]

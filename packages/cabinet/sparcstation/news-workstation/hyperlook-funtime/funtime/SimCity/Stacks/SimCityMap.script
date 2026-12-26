@@ -20,8 +20,9 @@
 %
 % Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
-(SimCityMarble.script) IncludeScript
-
+% Removed (Claude Opus 5.5, medium effort, 26 December 2026): the line that included
+% SimCityMarble.script, Don's own hack for a marble backdrop, which HyperLook 1.5 never drew (it
+% overrode 1.4's DrawStackShape) and whose picture was read from /tmp. Don: delete it.
 % The right and middle buttons drag the window too.
 /StackOnRight { StackOnLeft } def
 /StackOnMiddle { StackOnLeft } def

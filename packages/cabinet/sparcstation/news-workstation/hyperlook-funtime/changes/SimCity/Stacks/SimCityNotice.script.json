@@ -18,5 +18,10 @@
   "why": "No pushed TARGET and never used it, leaving it on the stack",
   "shipped": "/No { TARGET TheLastCard",
   "now": "/No { TheLastCard"
+ },
+ {
+  "why": "the marble backdrop (SimCityMarble.script), Don's own hack that 1.5 never drew, is removed",
+  "shipped": "(SimCityMarble.script) IncludeScript /StackOnRight { StackOnLeft } def",
+  "now": "/StackOnRight { StackOnLeft } def"
  }
 ]

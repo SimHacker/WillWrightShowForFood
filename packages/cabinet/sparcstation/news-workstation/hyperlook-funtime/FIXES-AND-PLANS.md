@@ -48,28 +48,19 @@ are yet to be tried one by one.
   type, and GoCard drops a number out of range; Save As clears its own status line and leaves
   nothing behind; ResourceMgr leaves no path behind and closes its `ls` pipes; Input passes
   procedure responses on; PrinterQueue leaves nothing behind and closes its pipes; TuringInfo
-  closes its movie file.
+  closes its movie file; Input's Apply and Cancel leave nothing on the stack.
+- **HyperDraw's clipped group** keeps its members in drawing order, so the bottom one is the
+  clip, however the objects touch.
+- **The Lava Lamp** bubbles: one `OnOpen`, a speed of 1, and no beep.
+- **SimCity's marble** is gone: it was a personal hack, never drawn in 1.5, and its script and
+  the eight includes of it are removed (`changes/REMOVED.json`).
 - **Both property sheets**, the clock editor and the pie menu's: Reset uses `/Properties`.
 
 ## Still open
 
-- `SimCity/Stacks/SimCityMarble.script`: the marble is never drawn, in the shipped game as here:
-  1.5 calls `DrawStackBackground`, not 1.4's `DrawStackShape`, and its picture is read from
-  `/tmp`. Bringing it back is a feature: a `DrawStackBackground` override and the picture
-  shipped with SimCity.
-- `demos/CAM/LavaLamp.stack`: the second `OnOpen` turns the bubbling off, and `Speed` is 0. To
-  make it bubble: drop the second `OnOpen`, give `Speed` a positive value, drop the beep, and
-  have `Draw` call `super` instead of `Bubble`, so an expose does not scroll the shared cells.
-  Wants a picture of the real lamp first.
 - `SimCity/Stacks/SimCitySurveyor.stack`: ThirdCard has no left edge. A copy of the edge in a
   `%%funtime` block in ThirdCard's Objects, with the load numbers after it renumbered as
   paste-editor does.
-- `HyperLook/src/HyperLook/DrawTool.class`, ClippedGroup: it orders its members as a solid group
-  would, so touching objects can change which is the clip. Likely fix, `/Members Marked def`
-  (the selection is already in drawing order); try it with a circle over a rectangle touching a
-  line.
-- `HyperLook/stacks/system/Input.stack`: Apply and Cancel leave the typed string on the stack.
-
 - `HyperLook/stacks/system/SystemProps.stack`: a second editor object, left on purpose (removing
   it would renumber the stack).
 - `tools/funtime.py lint` lists 21 procedures to look at; most are gsave and grestore split
@@ -197,5 +188,10 @@ Wrong documentation strings, dead code, and slips that do no harm.
    speaking the same messages ([GOALS.md](GOALS.md), [MACHINE-ROOM.md](MACHINE-ROOM.md)).
 4. **Sound**: the audio server's protocol worked out and served, so the pie menus speak their
    labels and the city makes its noises.
-5. **The room**: Copy from Type 340 Display, PIXIE drawings from Titan, and the room clipboard
+5. **Printing**: Print City (the small map on one page, the large map on twelve) and Print Card
+   in any stack go to `lpr -Plw2`; the guest's `lw2` queue sends each job to Titan's print
+   service, which hands the PDF to the browser or writes it to the run's `printed/` directory
+   ([../../VIRTUAL-NETWORK.md](../../VIRTUAL-NETWORK.md)). SimCity's map pages are rasters
+   written with `writecanvas` and turned into PostScript by `ras2ps`, which must be on the disk.
+6. **The room**: Copy from Type 340 Display, PIXIE drawings from Titan, and the room clipboard
    ([MACHINE-ROOM.md](MACHINE-ROOM.md#copy-from-type-340-display-planned)).

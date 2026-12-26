@@ -2714,9 +2714,12 @@ a drawing.)
     % Group two or more objects as a clipped group (Stroke? true): the
     % last member clips the others. The group's bounds are those of
     % the clip and of the others, together.
-    % Possible bug (Claude): the members are put in order with
-    % ArrangeForSolid, as for a solid group; that can move objects that
-    % happen to touch, and so change which one is last, the clip.
+    % Fixed (Claude Opus 5.5, medium effort, 26 December 2026): the members
+    % were put in order with ArrangeForSolid, as for a solid group, which
+    % chains touching objects end to start (and can flip one), so a different
+    % object could end up last and become the clip. Now they keep the
+    % selection's drawing order (DoSelect sorts it by Objects), so the
+    % frontmost selected object is the clip, as the bounds code below expects.
     /ClippedGroup {
         Marked length 2 ge {
             gsave
@@ -2743,8 +2746,7 @@ a drawing.)
                 } forall
                 pop pop /Drawing BasicObject
                 begin
-                    /Members Marked
-                    ArrangeForSolid def
+                    /Members Marked def
                     /h exch def
                     /w exch def
                     /Matrix [ 1 0 0 1 8 -2 roll
