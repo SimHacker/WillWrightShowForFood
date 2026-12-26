@@ -1,0 +1,7 @@
+[
+ {
+  "why": "HyperLook's own window opens at the top right of the workstation's screen",
+  "shipped": "/ScreenX 14 def\n        /ScreenY 13 def",
+  "now": "/ScreenX 969 def\n        /ScreenY 629 def"
+ }
+]

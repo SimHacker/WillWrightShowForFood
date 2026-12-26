@@ -223,26 +223,26 @@ phone \(24 hrs\):) ( +44 41 552 8858) ] MS () DC
                         /SelectionColor 0 0 0 rgbcolor def
                     DO
 
-                    % The version: "HyperLook version 1.5" (plus "runtime" in the runtime), the
-                    % distribution, and in the development version the customer's name and serial
-                    % number.
+                    % The version. As shipped it showed "HyperLook version 1.5", "runtime" in the
+                    % runtime, the distribution, and in the development version the customer's
+                    % name and serial number. In Funtime it says what Funtime is and ends with
+                    % Arthur's own sign-off, the last line of nearly every mail he sent (changed by
+                    % Claude Opus 5.5, medium effort, 26 December 2026; CHANGED in funtime.py).
                     /Text (#7) (/OnOpen {	% --
-	RunTime? {\(runtime\)} {//nullstring} ifelse
-	HLVersion \(HyperLook version % %\\n\) sprintf
-	HLDistribution \(%\\n\) sprintf append
-	RunTime? not { 
-		CustomerName //nullstring ne {
-			CustomerName \(Customer: %\\n\) sprintf append
-		} if
-		SerialNr //nullstring ne {
-			SerialNr \(Serial Nr: %\\n\) sprintf append
-		} if
-	} if
+	HLVersion \(HyperLook Funtime, version %\\n\) sprintf
+	\(Restored and upcycled from its 1992 runtime in 2026: readable,\\n\) append
+	\(commented, editable PostScript, with the stack editor put back.\\n\) append
+	\(hyperties.org/machine   github.com/SimHacker/WillWrightShowForFood\\n\\n\) append
+	\("Have fun."  -- Arthur van Hoff\\n\) append
 	SetValue
 } def) BO
                         [ 1 0 0 1 220 80 ] 440 85 12 #g null DG
-                        /LucidaSans 10 0 0 0 rgbcolor 1 0.87 1 rgbcolor true false (HyperLook version 1.5 
-Development version only
+                        /LucidaSans 10 0 0 0 rgbcolor 1 0.87 1 rgbcolor true false (HyperLook Funtime, version 1.5
+Restored and upcycled from its 1992 runtime in 2026: readable,
+commented, editable PostScript, with the stack editor put back.
+hyperties.org/machine   github.com/SimHacker/WillWrightShowForFood
+
+"Have fun."  -- Arthur van Hoff
 ) () DC
 
                         /HelpText (This shows version information.) def

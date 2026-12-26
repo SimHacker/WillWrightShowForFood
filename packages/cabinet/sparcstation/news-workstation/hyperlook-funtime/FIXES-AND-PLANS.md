@@ -9,8 +9,9 @@ is marked `% Fixed` with who fixed it and when.
 
 1. **Change the source**, in `funtime/`, with a comment at the site saying what was wrong and what
    changed, and who did it and when.
-2. **List the change** in `CHANGED` in [tools/funtime.py](tools/funtime.py): the shipped text and
-   the new text, matched with any whitespace between their words. `check` undoes it before
+2. **List the change** in `changes/<the source's path>.json` ([changes/](changes/)): what was wrong
+   (`why`), the shipped text and the new text (`shipped`, `now`), matched with any whitespace
+   between their words. `check` undoes it before
    comparing, so every other token is still proved to be as shipped.
 3. **Run `python3 tools/funtime.py check`**: every part still shows all its sources with the
    shipped tokens.
@@ -18,7 +19,7 @@ is marked `% Fixed` with who fixed it and when.
    a probe recipe (`probe-funtime.yml`, `probe-funtime-cam.yml`, or a new one that goes to the
    window with the bug) runs it and takes pictures. The shipped runtime beside it is the
    reference for anything that should look the same.
-5. **Commit** the source, `CHANGED` and the probe together.
+5. **Commit** the source, its `changes/` file and the probe together.
 
 ## Fixed
 

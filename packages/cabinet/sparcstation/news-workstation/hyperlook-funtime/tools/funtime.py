@@ -20,6 +20,7 @@ leaving out those lines and the deliberate changes in CHANGED: it is the test
 that the decoding lost nothing.
 """
 import glob
+import json
 import io
 import os
 import re
@@ -157,16 +158,25 @@ EDITOR_OBJECT = """{i}%%authoring: the stack editor object, the #StackEditor tha
 # source out again does not break them. RunTime? true hid Edit Mode; Funtime edits. The date's two-digit year is
 # read as 20xx, so dates past 1999 come out right. HyperLook's own window opens at the top
 # right of the workstation's screen and its status window under it.
-CHANGED = {
-    "HyperLook/src/HyperLook/globals.ps": [(b"/RunTime? true doc def", b"/RunTime? false doc def")],
-    "HyperLook/src/HyperLook/util.ps": [(b"2 getinterval cvi 1900 add exch", b"2 getinterval cvi 2000 add exch")],
-    "HyperLook/stacks/system/system.stack": [(b"/ScreenX 14 def\n        /ScreenY 13 def", b"/ScreenX 969 def\n        /ScreenY 629 def")],
-    # Bugs fixed in SimCity: the riot and megalopolis notices named cards that are not there, and
-    # the capital city's notice was labeled CAPTIAL.
-    "SimCity/Stacks/SimCityNotice.script": [(b"44 { /Riot }", b"44 { /Riots }"), (b"39 { /MetalopolisNotice }", b"39 { /MegalopolisNotice }")],
-    "SimCity/Stacks/SimCityNotice.stack": [(b"false (CAPTIAL) () DC", b"false (CAPITAL) () DC")],
-    "HyperLook/stacks/system/SystemStatus.stack": [(b"/ScreenX 803 def\n        /ScreenY 9 def", b"/ScreenX 801 def\n        /ScreenY 535 def")],
-}
+CHANGED_DIR = os.path.join(ROOT, "changes")
+
+
+def load_changed():
+    """The deliberate changes, from changes/<source path>.json: a list of {why, shipped, now} for
+    each source Funtime has changed from what shipped. One file per source, so fixes to different
+    files never touch the same file."""
+    out = {}
+    for dirpath, _, files in os.walk(CHANGED_DIR):
+        for f in files:
+            if not f.endswith(".json"):
+                continue
+            path = os.path.join(dirpath, f)
+            rel = os.path.relpath(path, CHANGED_DIR)[: -len(".json")]
+            out[rel] = [(c["shipped"].encode("latin-1"), c["now"].encode("latin-1")) for c in json.load(open(path, encoding="utf-8"))]
+    return out
+
+
+CHANGED = load_changed()
 
 
 def _loose(words):

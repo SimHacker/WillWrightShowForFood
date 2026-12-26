@@ -1,0 +1,12 @@
+[
+ {
+  "why": "the introduction says what Funtime is, with Arthur's sign-off",
+  "shipped": "/OnOpen {\t% --\n\tRunTime? {\\(runtime\\)} {//nullstring} ifelse\n\tHLVersion \\(HyperLook version % %\\\\n\\) sprintf\n\tHLDistribution \\(%\\\\n\\) sprintf append\n\tRunTime? not { \n\t\tCustomerName //nullstring ne {\n\t\t\tCustomerName \\(Customer: %\\\\n\\) sprintf append\n\t\t} if\n\t\tSerialNr //nullstring ne {\n\t\t\tSerialNr \\(Serial Nr: %\\\\n\\) sprintf append\n\t\t} if\n\t} if\n\tSetValue\n} def",
+  "now": "/OnOpen {\t% --\n\tHLVersion \\(HyperLook Funtime, version %\\\\n\\) sprintf\n\t\\(Restored and upcycled from its 1992 runtime in 2026: readable,\\\\n\\) append\n\t\\(commented, editable PostScript, with the stack editor put back.\\\\n\\) append\n\t\\(hyperties.org/machine   github.com/SimHacker/WillWrightShowForFood\\\\n\\\\n\\) append\n\t\\(\"Have fun.\"  -- Arthur van Hoff\\\\n\\) append\n\tSetValue\n} def"
+ },
+ {
+  "why": "the introduction says what Funtime is, with Arthur's sign-off",
+  "shipped": "(HyperLook version 1.5 \nDevelopment version only\n)",
+  "now": "(HyperLook Funtime, version 1.5\nRestored and upcycled from its 1992 runtime in 2026: readable,\ncommented, editable PostScript, with the stack editor put back.\nhyperties.org/machine   github.com/SimHacker/WillWrightShowForFood\n\n\"Have fun.\"  -- Arthur van Hoff\n)"
+ }
+]

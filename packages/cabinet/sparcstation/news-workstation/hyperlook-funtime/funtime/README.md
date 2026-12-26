@@ -46,7 +46,8 @@ source has a line `%%raster NAME.ras` there instead, and the image beside it in 
 **Added lines.** What Funtime adds to a file that shipped is marked, so `check` can leave it
 out: `%%authoring` to `%%end authoring` around the editor objects `paste-editor` puts in stacks,
 `%%funtime` to `%%end funtime` around new code in the system (`PostSend` in `class.ps`). Changed
-lines are listed in `CHANGED` in `tools/funtime.py` (`RunTime?` in `globals.ps`).
+lines are listed, each with why, in `changes/`, one JSON file per source (`RunTime?` in
+`changes/HyperLook/src/HyperLook/globals.ps.json`).
 
 **Inlined objects.** Code can contain objects with no text: `{ //Name ... }` puts the value of
 `Name` in the procedure when it is read. In the source it is the `//` name; when you see a

@@ -1,0 +1,7 @@
+[
+ {
+  "why": "the date's two-digit year read as 20xx, so dates past 1999 come out right",
+  "shipped": "2 getinterval cvi 1900 add exch",
+  "now": "2 getinterval cvi 2000 add exch"
+ }
+]

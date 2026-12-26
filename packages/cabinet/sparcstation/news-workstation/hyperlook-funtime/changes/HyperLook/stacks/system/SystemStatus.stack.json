@@ -1,0 +1,7 @@
+[
+ {
+  "why": "its status window opens under it",
+  "shipped": "/ScreenX 803 def\n        /ScreenY 9 def",
+  "now": "/ScreenX 801 def\n        /ScreenY 535 def"
+ }
+]
