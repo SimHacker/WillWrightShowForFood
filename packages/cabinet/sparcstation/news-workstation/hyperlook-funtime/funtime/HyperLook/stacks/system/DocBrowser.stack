@@ -2,38 +2,68 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/DocBrowser.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% DocBrowser, the documentation browser (the system stack's Tools pull-down). It shows the
+% documentation HyperLook's classes carry in their Documentation dictionaries: pick a class, then
+% a variable or method, and read what it is. Its script is in DocBrowser.script, beside this
+% file, which the stack loads with IncludeScript; read it for the work.
+%
+% Layout: the class name field (type a class and Return to go to it), pull-downs of its
+% superclasses and subclasses, the lists of its documented variables and methods, the
+% documentation text, and Inherited (a check box: include what the class inherits). Print Class
+% and Print Subclasses print the documentation through PrinterCmd, after asking with Confirm.
+% The stack has a title, a close button and four resize corners.
+%
+% Other stacks send it /DocumentClassMethod ( class method -- ) to show one method's
+% documentation; the PostScriptError stack's Documentation button does.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. Its script is DocBrowser.script, read in by IncludeScript.
     /Stack (DocBrowser) (\(DocBrowser.script\) IncludeScript) BO
         [ 1 0 0 1 0 0 ] 557 433 null null DG
         /HelpText
-            (This is the documentation browser. It lets you examine the methods and variables of the HyperLook classes.)
-            def
-        /Objects [ /Field (StackName) (/OnStack {	% --
+        (This is the documentation browser. It lets you examine the methods and variables of the HyperLook classes.)
+        def
+
+        /Objects [
+
+            % The title: the stack's name (OnStack, OnOpen).
+            /Field (StackName) (/OnStack {	% --
 	MyStack /ObjectName get SetValue
 } def
 
 /OnOpen {	% --
 	OnStack
 } def) BO
-            [ 1 0 0 1 20 398 ] 170 30 0 #g null DG
-            /LucidaSans-BoldItalic 18 0.55 0.55 0.55 rgbcolor 1 1 1 rgbcolor true false (DocBrowser)
+                [ 1 0 0 1 20 398 ] 170 30 0 #g null DG
+                /LucidaSans-BoldItalic 18 0.55 0.55 0.55 rgbcolor 1 1 1 rgbcolor true false (DocBrowser)
                 () DC
-            /FocusNr 100 def
-            /GlueN true def
-            /GlueE false def
-            /GlueS false def
-            /GlueW true def
-            /Editable? false def
-            /EditTrans? true def
-            /EditBox? false def
-            /Number? false def
-            /MaxLength 0 def
-            /Adjust /Left def
-            /ScrollColor 0.6 0.6 0.6 rgbcolor def
-            /ScrollFill 1 1 1 rgbcolor def
-            /SelectionColor 0 0 0 rgbcolor def
-        DO /Button (#IconifyButton) (/Action {	% --
+
+                /FocusNr 100 def
+
+                /GlueN true def
+                /GlueE false def
+                /GlueS false def
+                /GlueW true def
+
+                /Editable? false def
+                /EditTrans? true def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO
+
+            % The close button. Action iconifies the stack; OnMouse tracks the press inside the
+            % button's Path, showing it pressed while the mouse is down inside it.
+            /Button (#IconifyButton) (/Action {	% --
 	NIL /IconifyStack MyStack Send
 } def
 
@@ -50,68 +80,97 @@
 		} ifelse
 	} if
 } def) BO
-            [ 1 0 0 1 525 401 ] 20 20 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
-            /HelpText (This is the close button. Press this button to iconify the stack.) def
-            /GlueN true def
-            /GlueE true def
-            /GlueS false def
-            /GlueW false def
-            /Round 10 def
-            /ButtonWidth 14 def
-            /ButtonType /Drawing def
-            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
-                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
-                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
-                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
-                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
-                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
-                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
-                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
-                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
-                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
-                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
-                336 472 ME ED def
-            /Alternating? true def
-        DO /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /SelectColor 1 0 0 rgbcolor def
-            /ResizeColor 0 0 0 rgbcolor def
-            /CenterColor 0 0 0 rgbcolor def
-            /DragColor 1 0 0 rgbcolor def
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (DocCard) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ /Field (CurrentClassName) (/Action {
+                [ 1 0 0 1 525 401 ] 20 20 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
+
+                /HelpText (This is the close button. Press this button to iconify the stack.) def
+
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+
+                % Its picture (BD ... ED).
+                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                    DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                    12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                    false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                    Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                    1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                    Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                    0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                    5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                    Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                    0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                    336 472 ME ED def
+
+                /Alternating? true def
+            DO
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /SelectColor 1 0 0 rgbcolor def
+                /ResizeColor 0 0 0 rgbcolor def
+                /CenterColor 0 0 0 rgbcolor def
+                /DragColor 1 0 0 rgbcolor def
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (DocCard) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [
+
+                        % The class shown. Return (Action) goes to the class typed (GotoClass).
+                        /Field (CurrentClassName) (/Action {
   [exch] /GotoClass ParentSend
 } def) BO
-                    [ 1 0 0 1 10 338 ] 155 25 30 #g null DG
-                    /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true true (HyperLook)
-                        () DC
-                    /HelpText
-                        (This shows the name of the currently selected class. You can also enter a class name. Try entering 'Button' or 'Stack'. )
-                        def
-                    /FocusNr 10 def
-                    /GlueN true def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW true def
-                    /Editable? true def
-                    /EditTrans? false def
-                    /EditBox? false def
-                    /Number? false def
-                    /MaxLength 0 def
-                    /Adjust /Left def
-                    /ScrollColor 0 0 0 rgbcolor def
-                    /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                    /SelectionColor 0 0 0 rgbcolor def
-                DO /PullDown (CurrentSuperClassNames) (/Action {
+                            [ 1 0 0 1 10 338 ] 155 25 30 #g null DG
+                            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true true (HyperLook)
+                            () DC
+
+                            /HelpText
+                            (This shows the name of the currently selected class. You can also enter a class name. Try entering 'Button' or 'Stack'. )
+                            def
+                            /FocusNr 10 def
+
+                            /GlueN true def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW true def
+
+                            /Editable? true def
+                            /EditTrans? false def
+                            /EditBox? false def
+                            /Number? false def
+                            /MaxLength 0 def
+                            /Adjust /Left def
+                            /ScrollColor 0 0 0 rgbcolor def
+                            /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                            /SelectionColor 0 0 0 rgbcolor def
+                        DO
+
+                        % The superclasses, nearest first. Choosing one goes to it. SetValue sets
+                        % the menu and then shows "N SuperClass(es)" as the label.
+                        /PullDown (CurrentSuperClassNames) (/Action {
   [exch] /GotoClass ParentSend
 } def
 
@@ -123,21 +182,28 @@
     SetValue
   } ifelse
 } def) BO
-                    [ 1 0 0 1 10 308 ] 155 25 30 #g null DG
-                    /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false [
-                        (ClassObject) ] (1 SuperClass) DC
-                    /HelpText (This lets you select a super class of the current class.) def
-                    /GlueN true def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW true def
-                    /ShadowSize 3 def
-                    /ShadowColor 0.6 0.6 0.6 rgbcolor def
-                    /MenuFillColor 0.94 0.94 0.94 rgbcolor def
-                    /SetLabel? false def
-                    /MenuFontName /LucidaSans def
-                    /MenuFontSize 14 def
-                DO /PullDown (CurrentSubClassNames) (/Action {
+                            [ 1 0 0 1 10 308 ] 155 25 30 #g null DG
+                            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false [
+                                (ClassObject) ] (1 SuperClass) DC
+
+                            /HelpText (This lets you select a super class of the current class.) def
+
+                            /GlueN true def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW true def
+
+                            /ShadowSize 3 def
+                            /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                            /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                            /SetLabel? false def
+                            /MenuFontName /LucidaSans def
+                            /MenuFontSize 14 def
+                        DO
+
+                        % The subclasses. Choosing one goes to it; the label says "N
+                        % SubClass(es)".
+                        /PullDown (CurrentSubClassNames) (/Action {
   [exch] /GotoClass ParentSend
 } def
 
@@ -149,23 +215,34 @@
     SetValue
   } ifelse
 } def) BO
-                    [ 1 0 0 1 10 278 ] 155 25 30 #g null DG
-                    /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false [
-                        (ClassTrackingCanvas) (HLMenu) (RootObject) ] (3 SubClasses) DC
-                    /HelpText (This lets you select a sub class of the current class.) def
-                    /GlueN true def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW true def
-                    /ShadowSize 3 def
-                    /ShadowColor 0.6 0.6 0.6 rgbcolor def
-                    /MenuFillColor 0.94 0.94 0.94 rgbcolor def
-                    /SetLabel? false def
-                    /MenuFontName /LucidaSans def
-                    /MenuFontSize 14 def
-                DO ] def
-            DO null DG
-            /Objects [ /List (CurrentVariableNames) (/Action {
+                            [ 1 0 0 1 10 278 ] 155 25 30 #g null DG
+                            /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false [
+                                (ClassTrackingCanvas) (HLMenu) (RootObject) ] (3 SubClasses) DC
+
+                            /HelpText (This lets you select a sub class of the current class.) def
+
+                            /GlueN true def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW true def
+
+                            /ShadowSize 3 def
+                            /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                            /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                            /SetLabel? false def
+                            /MenuFontName /LucidaSans def
+                            /MenuFontSize 14 def
+                        DO
+                    ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The documented variables. Selecting one shows its documentation
+                    % (DocumentVariable), and nothing selected clears the text. MaybeDocument (
+                    % str -- ) selects and shows the name if it is in the list.
+                    /List (CurrentVariableNames) (/Action {
   dup length 0 eq {
     [\(\)] /SetValue /CurrentDocText Send
   } {
@@ -178,76 +255,95 @@
 		[exch] dup Select Action Focus
 	} {pop} ifelse
 } def) BO
-                [ 1 0 0 1 170 195 ] 165 165 29 #g null DG
-                /LucidaSans 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
-                    (ApplicationResources) (ClassDict) (ClassDocumentation) (ClientDict)
-                    (ClientUtil) (DebugFile) (Documentation) (FontList) (HyperLook) (IconSpaceH)
-                    (IconSpaceV) (IconXNext) (IconYNext) (InError?) (LastDir) (LastEvent)
-                    (LoadDocumentation?) (Log?) (LogFile) (MenuActive) (MenuInActive) (MenuMarked)
-                    (MyStack) (NIL) (ObjectParent) (Param) (PrinterCmd) (RecentDirs) (ReportErrors?)
-                    (RunTime?) (ScreenHeight) (ScreenWidth) (Self) (StackDict) (SysColors)
-                    (SystemCM) (SystemColors) (SystemGrays) (SystemResources) (TrashDict)
-                    (UserColors) (UserParam) (UserResources) (VMStatus) (same) ] () DC
-                /HelpText (This list shows the variables of the current class.) def
-                /FocusNr 20 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (CurrentDocText) () BO
-                [ 1 0 0 1 170 25 ] 375 160 29 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (======== Documentation for HyperLook ========
+                        [ 1 0 0 1 170 195 ] 165 165 29 #g null DG
+                        /LucidaSans 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                            (ApplicationResources) (ClassDict) (ClassDocumentation) (ClientDict)
+                            (ClientUtil) (DebugFile) (Documentation) (FontList) (HyperLook) (IconSpaceH)
+                            (IconSpaceV) (IconXNext) (IconYNext) (InError?) (LastDir) (LastEvent)
+                            (LoadDocumentation?) (Log?) (LogFile) (MenuActive) (MenuInActive) (MenuMarked)
+                            (MyStack) (NIL) (ObjectParent) (Param) (PrinterCmd) (RecentDirs) (ReportErrors?)
+                            (RunTime?) (ScreenHeight) (ScreenWidth) (Self) (StackDict) (SysColors)
+                            (SystemCM) (SystemColors) (SystemGrays) (SystemResources) (TrashDict)
+                            (UserColors) (UserParam) (UserResources) (VMStatus) (same) ] () DC
+
+                        /HelpText (This list shows the variables of the current class.) def
+                        /FocusNr 20 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The documentation text.
+                    /Text (CurrentDocText) () BO
+                        [ 1 0 0 1 170 25 ] 375 160 29 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (======== Documentation for HyperLook ========
 This is the HyperL) (ook class, which contains
 all the functionality inherited by the) ( other
 HyperLook objects.
 
 SuperClass: ClassObject
 SubClasses: C) (lassHLMenuCanvas ClassTrackingCanvas HLMenu RootObject) ] MS () DC
-                /HelpText
-                    (This shows the documentation of the class, a class variable or a class methods \(depending on what was last selected\).)
-                    def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE true def
-                /GlueS true def
-                /GlueW true def
-                /lnmap [ 0 46 90 135 154 155 179 229 65536 ] def
-                /EditLines 10 def
-                /Scroll? true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? true def
-                /EditAutoIndent? false def
-                /Adjust /Left def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (Inherited) (/Action {
+
+                        /HelpText
+                        (This shows the documentation of the class, a class variable or a class methods \(depending on what was last selected\).)
+                        def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /lnmap [ 0 46 90 135 154 155 179 229 65536 ] def
+                        /EditLines 10 def
+                        /Scroll? true def
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /EditAutoIndent? false def
+                        /Adjust /Left def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Inherited, a check box: with it on the lists include the superclasses'
+                    % variables and methods. Changing it rebuilds the page (OnOpen).
+                    /Button (Inherited) (/Action {
   NIL /OnOpen MyStack Send
 } def) BO
-                [ 1 0 0 1 10 253 ] 155 20 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Inherited)
-                    DC
-                /HelpText [ (If this is switched on all variables and methods which are inher)
-                    (ited by this class are listed. This means that the methods and v)
-                    (ariables of all super classes are included.) ] MS def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /List (CurrentMethodNames) (/Action {
+                        [ 1 0 0 1 10 253 ] 155 20 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0 (Inherited)
+                        DC
+
+                        /HelpText [ (If this is switched on all variables and methods which are inher)
+                            (ited by this class are listed. This means that the methods and v)
+                            (ariables of all super classes are included.) ] MS def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % The documented methods, as the variables list (DocumentMethod).
+                    /List (CurrentMethodNames) (/Action {
   dup length 0 eq {
     [\(\)] /SetValue /CurrentDocText Send
   } {
@@ -260,228 +356,306 @@ SubClasses: C) (lassHLMenuCanvas ClassTrackingCanvas HLMenu RootObject) ] MS () 
 		[exch] dup Select Action Focus
 	} {pop} ifelse
 } def) BO
-                [ 1 0 0 1 345 195 ] 200 165 29 #g null DG
-                /LucidaSans 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
-                    (AddApplicationResourceDir) (AddResourceDir) (AddToEditorNewMenu) (AllColors)
-                    (Any2Str) (BackCountCards) (BaseName) (BeginDraw) (BeginDrawing) (Capture)
-                    (ChangeColor) (CleanupClients) (Client2Str) (ClientSend) (ClientStatus)
-                    (CmpObjects) (ColorDisplay?) (ColorMenu) (Confirm) (ConnectShowStack)
-                    (CopyCompleteObject) (CopyDrawing) (CopyObject) (CountObjects) (DEBUG) (Destroy)
-                    (DestroyCanvas) (DirExists) (DirReadable) (DirWritable) (DisconnectStack)
-                    (DrawDrawing) (DrawObject) (EPSDraw) (EPSDrawPage) (EPSReadFile)
-                    (EnsurePointInRect) (EnsureRectInRect) (ErrorHandler) (ExtendFileFromList)
-                    (ExtendFileName) (Family2Font) (FileCreatable) (FileExecutable) (FileExists)
-                    (FileExtension) (FileReadable) (FileWritable) (FindBaseClass) (FindObject)
-                    (FindStack) (Font2Family) (Font2Style) (GetAnimated) (GetInterval)
-                    (GetLocalParam) (GetParam) (HLBEGIN) (HLHome) (HLSave) (HideStack)
-                    (IconPosition) (ImageDims) (ImageHeight) (ImageWidth) (InBetweenPoint)
-                    (IncludeScript) (IndexCard) (IsCardObject?) (IsClient?) (IsDrawing?) (IsObject?)
-                    (KillClient) (KillClients) (LastX) (LastY) (LoadImage) (LoadStackFromFile)
-                    (LogContext) (LogString) (LookupObject) (MapCanvas) (MenuKey) (MenuKeyFlag)
-                    (MenuLine) (Message2Str) (MoveCanvas) (MyClient) (NeWSFileReadable) (New)
-                    (NewCanvas) (NewStack) (NewStackCopy) (Object2Str) (ObjectSend) (ObjectString)
-                    (ParamFile) (ParentSend) (PrintCmd) (PutParam) (ReNameObject)
-                    (RemoveApplicationResourceDir) (RemoveResourceDir) (ReshapeCanvas)
-                    (ResourceDirs) (RetractFileName) (SaveStackInFile) (Send) (SendArgs) (SendMeth)
-                    (Sender) (SetCursor) (SetLocalParam) (SetParam) (SetParamAndSize) (ShowError)
-                    (ShowMessage) (ShowModalStack) (ShowStack) (ShowStatus) (SortAll)
-                    (StackCountBackGrounds) (StackCountBackObjects) (StackCountCardObjects)
-                    (StackCountCards) (StackCountObjects) (StackLoadFileName) (StackSaveFileName)
-                    (StartClient) (StartTimer) (StopTimer) (Str2Text) (SysDate) (SystemDate)
-                    (SystemDateTime) (SystemTime) (SystemTm) (Target) (Text2Str) (TrashStack)
-                    (UnMapCanvas) (UnionRect) (ValidCanvas?) (WriteDraw) (WriteDrawObj)
-                    (WriteDrawing) (WriteScript) (WriteString) (WriteText) (ZapStack) (boundingpath)
-                    (bubblesort) (compilepath) (doc) (document) (documentq) (gdef) (hlframebuffer)
-                    (mouseevent) (mouselevel) (printclient) (setxorop) (tailinterval) (track)
-                    (track_event) (track_first_event) (track_is_timed) (track_start_event)
-                    (track_state) (trackable) (trackdx) (trackdy) (trackx) (tracky) (writeobj) ] ()
-                    DC
-                /HelpText (This list shows the methods of the current class.) def
-                /FocusNr 30 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#8) (/OnMouse {	% --
+                        [ 1 0 0 1 345 195 ] 200 165 29 #g null DG
+                        /LucidaSans 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                            (AddApplicationResourceDir) (AddResourceDir) (AddToEditorNewMenu) (AllColors)
+                            (Any2Str) (BackCountCards) (BaseName) (BeginDraw) (BeginDrawing) (Capture)
+                            (ChangeColor) (CleanupClients) (Client2Str) (ClientSend) (ClientStatus)
+                            (CmpObjects) (ColorDisplay?) (ColorMenu) (Confirm) (ConnectShowStack)
+                            (CopyCompleteObject) (CopyDrawing) (CopyObject) (CountObjects) (DEBUG) (Destroy)
+                            (DestroyCanvas) (DirExists) (DirReadable) (DirWritable) (DisconnectStack)
+                            (DrawDrawing) (DrawObject) (EPSDraw) (EPSDrawPage) (EPSReadFile)
+                            (EnsurePointInRect) (EnsureRectInRect) (ErrorHandler) (ExtendFileFromList)
+                            (ExtendFileName) (Family2Font) (FileCreatable) (FileExecutable) (FileExists)
+                            (FileExtension) (FileReadable) (FileWritable) (FindBaseClass) (FindObject)
+                            (FindStack) (Font2Family) (Font2Style) (GetAnimated) (GetInterval)
+                            (GetLocalParam) (GetParam) (HLBEGIN) (HLHome) (HLSave) (HideStack)
+                            (IconPosition) (ImageDims) (ImageHeight) (ImageWidth) (InBetweenPoint)
+                            (IncludeScript) (IndexCard) (IsCardObject?) (IsClient?) (IsDrawing?) (IsObject?)
+                            (KillClient) (KillClients) (LastX) (LastY) (LoadImage) (LoadStackFromFile)
+                            (LogContext) (LogString) (LookupObject) (MapCanvas) (MenuKey) (MenuKeyFlag)
+                            (MenuLine) (Message2Str) (MoveCanvas) (MyClient) (NeWSFileReadable) (New)
+                            (NewCanvas) (NewStack) (NewStackCopy) (Object2Str) (ObjectSend) (ObjectString)
+                            (ParamFile) (ParentSend) (PrintCmd) (PutParam) (ReNameObject)
+                            (RemoveApplicationResourceDir) (RemoveResourceDir) (ReshapeCanvas)
+                            (ResourceDirs) (RetractFileName) (SaveStackInFile) (Send) (SendArgs) (SendMeth)
+                            (Sender) (SetCursor) (SetLocalParam) (SetParam) (SetParamAndSize) (ShowError)
+                            (ShowMessage) (ShowModalStack) (ShowStack) (ShowStatus) (SortAll)
+                            (StackCountBackGrounds) (StackCountBackObjects) (StackCountCardObjects)
+                            (StackCountCards) (StackCountObjects) (StackLoadFileName) (StackSaveFileName)
+                            (StartClient) (StartTimer) (StopTimer) (Str2Text) (SysDate) (SystemDate)
+                            (SystemDateTime) (SystemTime) (SystemTm) (Target) (Text2Str) (TrashStack)
+                            (UnMapCanvas) (UnionRect) (ValidCanvas?) (WriteDraw) (WriteDrawObj)
+                            (WriteDrawing) (WriteScript) (WriteString) (WriteText) (ZapStack) (boundingpath)
+                            (bubblesort) (compilepath) (doc) (document) (documentq) (gdef) (hlframebuffer)
+                            (mouseevent) (mouselevel) (printclient) (setxorop) (tailinterval) (track)
+                            (track_event) (track_first_event) (track_is_timed) (track_start_event)
+                            (track_state) (trackable) (trackdx) (trackdy) (trackx) (tracky) (writeobj) ] ()
+                        DC
+
+                        /HelpText (This list shows the methods of the current class.) def
+                        /FocusNr 30 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % A resize corner: a press starts resizing the stack (OnSizeObj).
+                    /Button (#8) (/OnMouse {	% --
 	NIL /OnSizeObj MyStack Send
 } def) BO
-                [ 1 0 0 1 0 0 ] 20 20 29 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
-                /HelpText (This is a resize corner.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
-                    0.75 0.5 1 [ 16 0 16 8 8 8 8 16 0 16 0 0 ] PO ] 344 472 ME ED def
-            DO /Button (#6) (/OnMouse {	% --
+                        [ 1 0 0 1 0 0 ] 20 20 29 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+
+                        /HelpText (This is a resize corner.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                            0.75 0.5 1 [ 16 0 16 8 8 8 8 16 0 16 0 0 ] PO ] 344 472 ME ED def
+                    DO
+
+                    % A resize corner.
+                    /Button (#6) (/OnMouse {	% --
 	NIL /OnSizeObj MyStack Send
 } def) BO
-                [ 1 0 0 1 540 0 ] 19 20 29 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
-                /HelpText (This is a resize corner.) def
-                /GlueN false def
-                /GlueE true def
-                /GlueS true def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
-                    0.75 0.5 1 [ 0 8 8 8 8 16 16 16 16 0 16 0 0 0 ] PO ] 344 472 ME ED def
-            DO /Field (#2) () BO
-                [ 1 0 0 1 170 367 ] 185 26 29 #g null DG
-                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Variables) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#3) () BO
-                [ 1 0 0 1 345 368 ] 185 25 29 #g null DG
-                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Methods) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#4) () BO
-                [ 1 0 0 1 10 369 ] 155 25 29 #g null DG
-                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Class) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#5) () BO
-                [ 1 0 0 1 10 160 ] 155 25 29 #g null DG
-                /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Documentation) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#7) (/Action {
+                        [ 1 0 0 1 540 0 ] 19 20 29 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+
+                        /HelpText (This is a resize corner.) def
+
+                        /GlueN false def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                            0.75 0.5 1 [ 0 8 8 8 8 16 16 16 16 0 16 0 0 0 ] PO ] 344 472 ME ED def
+                    DO
+
+                    % The label "Variables".
+                    /Field (#2) () BO
+                        [ 1 0 0 1 170 367 ] 185 26 29 #g null DG
+                        /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Variables) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Methods".
+                    /Field (#3) () BO
+                        [ 1 0 0 1 345 368 ] 185 25 29 #g null DG
+                        /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Methods) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Class".
+                    /Field (#4) () BO
+                        [ 1 0 0 1 10 369 ] 155 25 29 #g null DG
+                        /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Class) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Documentation".
+                    /Field (#5) () BO
+                        [ 1 0 0 1 10 160 ] 155 25 29 #g null DG
+                        /LucidaSans-Bold 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Documentation) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Print Class: asks with Confirm, then sends the stack PrintClass.
+                    /Button (#7) (/Action {
   [ \(Are you sure you want to print the documentation of this class?\)
     { NIL /PrintClass /DocBrowser Send }
     { }
   ] /InitResponse /Confirm Send
 } def) BO
-                [ 1 0 0 1 20 120 ] 135 25 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0
-                    (Print Class) DC
-                /HelpText (This prints the documentation of the current class.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#1) (/Action {
+                        [ 1 0 0 1 20 120 ] 135 25 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0
+                        (Print Class) DC
+
+                        /HelpText (This prints the documentation of the current class.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Print Subclasses: asks with Confirm (it could be a lot of paper), then
+                    % PrintAll, the class and every class under it.
+                    /Button (#1) (/Action {
   [ \(Are you sure you want to print the documentation of this class and all its subclasses? It could be quite thick!\)
     { NIL /PrintAll /DocBrowser Send }
     { }
   ] /InitResponse /Confirm Send
 } def) BO
-                [ 1 0 0 1 20 85 ] 135 25 29 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0
-                    (Print Subclasses) DC
-                /HelpText
-                    (This prints the documentation of the current class and all its subclasses.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (ResizeNW) (/OnMouse {	% --
+                        [ 1 0 0 1 20 85 ] 135 25 29 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.81 0.81 0.81 rgbcolor true false 0
+                        (Print Subclasses) DC
+
+                        /HelpText
+                        (This prints the documentation of the current class and all its subclasses.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % A resize corner.
+                    /Button (ResizeNW) (/OnMouse {	% --
 	NIL /OnSizeObj MyStack Send
 } def) BO
-                [ 1 0 0 1 0 415 ] 20 20 29 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
-                /HelpText (This is a resize corner.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
-                    0.75 0.5 1 [ 0 0 8 0 8 8 16 8 16 16 0 16 ] PO ] 344 472 ME ED def
-            DO /Button (ResizeNE) (/OnMouse {	% --
+                        [ 1 0 0 1 0 415 ] 20 20 29 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+
+                        /HelpText (This is a resize corner.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                            0.75 0.5 1 [ 0 0 8 0 8 8 16 8 16 16 0 16 ] PO ] 344 472 ME ED def
+                    DO
+
+                    % A resize corner.
+                    /Button (ResizeNE) (/OnMouse {	% --
 	NIL /OnSizeObj MyStack Send
 } def) BO
-                [ 1 0 0 1 540 415 ] 20 20 29 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
-                /HelpText (This is a resize corner.) def
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
-                    0.75 0.5 1 [ 0 8 8 8 8 0 16 0 16 16 0 16 ] PO ] 344 472 ME ED def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 540 415 ] 20 20 29 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 () DC
+
+                        /HelpText (This is a resize corner.) def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 16 16 false Bl false Wh 1 DR [ MX 0 0 16 16 true Bl true 1
+                            0.75 0.5 1 [ 0 8 8 8 8 0 16 0 16 16 0 16 ] PO ] 344 472 ME ED def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (hopkins) def
         /Cdate (Mon 20 Apr 1992 14:43) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 556 431 false Bl false Wh 1 DR [ MX 0 0 556 431 true Bl true 0.87 0.87
             0.87 1 RE ] 120 296 ME ED def
+
         /StackPath { 0 0 moveto 0 432 lineto 557 432 lineto 557 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -491,4 +665,5 @@ SubClasses: C) (lassHLMenuCanvas ClassTrackingCanvas HLMenu RootObject) ] MS () 
         /ScreenY 16 def
         /MinWidth 550 def
         /MinHeight 375 def
-    DO HLEND
+    DO
+HLEND

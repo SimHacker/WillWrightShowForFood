@@ -2,8 +2,32 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Input.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% Input is HyperLook's modal one-line input box: a prompt, a field and Apply and Cancel buttons.
+% Any object can ask for a string:
+%
+%   (Prompt) /Init /Input Send
+%       shows the prompt with an empty field. Apply sends the asker /InputApply, Cancel sends
+%       it /InputCancel; the asker reads the string from the Input stack's Value field.
+%   (Prompt) (default) apply cancel /InitResponse /Input Send
+%       the same with a starting value and other responses. A name response is sent to the
+%       asker as a message, anything else as /DoIt with the response as argument, null nothing.
+%
+% Apply with an empty field counts as Cancel. Return in the field presses the Apply button.
+% InitResponse remembers the asker in TARGET; OnClose forgets it.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. TARGET is the asker, InputApply and InputCancel its responses. InitResponse (
+    % text value apply cancel -- ), Init ( text -- ), Respond ( target response -- ), Cancel,
+    % Apply, OnClose.
+    %
+    % Possible bug (Claude): Cancel and Apply pass InputCancel and InputApply by name, so a
+    % response that is a procedure runs here instead of reaching Respond (Confirm uses /ConfirmNo
+    % load). Names and null, the usual responses, work.
     /Stack (Input) (/TARGET null def
 /InputApply null def
 /InputCancel null def
@@ -48,91 +72,137 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 357 130 null null DG
         /HelpText (This stack is used to ask you for an input string.) def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Field (Value) (/Action {	% --
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The input field. Return (Action) presses the Apply button, so it flashes and
+                    % applies.
+                    /Field (Value) (/Action {	% --
     NIL /Press /Apply Send
 } def) BO
-                [ 1 0 0 1 30 35 ] 305 30 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true () () DC
-                /HelpText (Enter your input string here and hit return or press 'Apply'.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (Apply) (/Action {	% --
+                        [ 1 0 0 1 30 35 ] 305 30 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true () () DC
+
+                        /HelpText (Enter your input string here and hit return or press 'Apply'.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Apply: calls the stack's Apply.
+                    /Button (Apply) (/Action {	% --
 	NIL /Apply ParentSend
 } def) BO
-                [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Apply) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (Cancel) (/Action {	% --
+                        [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Apply) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Cancel: calls the stack's Cancel.
+                    /Button (Cancel) (/Action {	% --
 	NIL /Cancel ParentSend
 } def) BO
-                [ 1 0 0 1 179 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Field (Text) () BO
-                [ 1 0 0 1 30 60 ] 300 30 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (asdasdasd) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 179 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The prompt, set by InitResponse.
+                    /Field (Text) () BO
+                        [ 1 0 0 1 30 60 ] 300 30 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (asdasdasd) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (newsdev) def
         /Cdate (Wed 6 Jun 1990 8:56) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border, the background and the title with its shadow and
+        % rule.
         /StackShape BD MX 0 0 356 128 false Bl false Wh 1 DR [ MX 0 0 356 128 true Bl true 1 0.75
             0.5 1 RE MX 10 98 37.9979 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (Input) ] TE MX 8 96 336 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 100 37.9979
             26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Input) ] TE ] 72 480 ME ED def
+
         /StackPath { 0 0 moveto 0 129 lineto 357 129 lineto 357 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -142,4 +212,5 @@
         /ScreenY 739 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

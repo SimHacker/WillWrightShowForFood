@@ -2,8 +2,31 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/OpenStack.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% OpenStack is the dialog the system stack's Open button shows (manual, "Opening Stacks"): type a
+% stack's name and press Return or Open to load and show it, or New to make a new stack from the
+% Untitled template.
+%
+% The system stack sends it /Init, which empties the name field and shows the dialog modally.
+% In the runtime (RunTime? true) OnOpen goes to the NoNew card, which has no New button.
+%
+% The name field completes names with Tab, from the stacks loaded (StackDict) and in the trash
+% (TrashDict), and refuses characters that cannot be in a stack's name (space, tab, period,
+% parentheses, # and /). The "?" pull-down lists the loaded stacks, sorted, a changed one marked
+% with "* ", then a "-" and the stacks in the trash; choosing one opens it.
+%
+% Open: FindStack loads the stack by name (from memory, the trash or the resource
+% directories), the dialog hides and the stack is shown; if it cannot be found the message field
+% shows LoadError. New: NewStackCopy makes a new stack named as typed (Untitled if nothing was
+% typed) and shows it.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. Init ( -- ) empties the name and shows the dialog modally. OnOpen goes to the
+    % NoNew card in the runtime.
     /Stack (OpenStack) (/Init {	% --
 	[\(\)] /SetValue /StackName Send
 	Self /Quick ShowModalStack
@@ -13,20 +36,39 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 301 130 null null DG
         /HelpText
-            (This stack lets you other stacks or create new ones. Enter the name of the stack that you want to open and press 'Open'.)
-            def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ /Field (Message) (/OnOpen {
+        (This stack lets you other stacks or create new ones. Enter the name of the stack that you want to open and press 'Open'.)
+        def
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The main card: name, list, Open, New and Cancel.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % The background, shared with the NoNew card: everything but the Cancel and New
+                % buttons.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [
+
+                        % The message line. OnOpen counts the stacks that need saving; Open and
+                        % New show their progress and errors here.
+                        /Field (Message) (/OnOpen {
 	0 StackDict {exch pop /Updated? get {1 add} if} forall
 	dup 0 gt {
 		dup 1 eq {\( stack needs saving.\)}
@@ -34,25 +76,33 @@
 		exch 10 string cvs exch append SetValue
 	} {\(\) SetValue} ifelse
 } def) BO
-                    [ 1 0 0 1 70 35 ] 215 25 3 #g null DG
-                    /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                        (2 stacks need saving.) () DC
-                    /HelpText null def
-                    /FocusNr 100 def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW false def
-                    /Editable? false def
-                    /EditTrans? false def
-                    /EditBox? false def
-                    /Number? false def
-                    /MaxLength 0 def
-                    /Adjust /Left def
-                    /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                    /ScrollFill 1 1 1 rgbcolor def
-                    /SelectionColor 0 0 0 rgbcolor def
-                DO /Field (StackName) (/OnAscii {	% ch --
+                            [ 1 0 0 1 70 35 ] 215 25 3 #g null DG
+                            /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                            (2 stacks need saving.) () DC
+
+                            /HelpText null def
+                            /FocusNr 100 def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW false def
+
+                            /Editable? false def
+                            /EditTrans? false def
+                            /EditBox? false def
+                            /Number? false def
+                            /MaxLength 0 def
+                            /Adjust /Left def
+                            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                            /ScrollFill 1 1 1 rgbcolor def
+                            /SelectionColor 0 0 0 rgbcolor def
+                        DO
+
+                        % The stack name field. OnAscii clears the message, completes the name on
+                        % Tab (beeps if there is no completion) and refuses characters a stack
+                        % name cannot have. Return (Action) presses the Open button.
+                        /Field (StackName) (/OnAscii {	% ch --
 	[\(\)] /SetValue /Message Send
 	dup 9 eq {
 		[StackDict {pop dup length string cvs} forall
@@ -71,27 +121,36 @@
 	NIL /Press /Open Send
 }  def
  ) BO
-                    [ 1 0 0 1 70 60 ] 190 30 3 #g null DG
-                    /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true (OpenStack) ()
-                        DC
-                    /HelpText
-                        (Enter the name of the stack here. You can type TAB for stack name completion.)
-                        def
-                    /FocusNr 100 def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW false def
-                    /Editable? true def
-                    /EditTrans? false def
-                    /EditBox? false def
-                    /Number? false def
-                    /MaxLength 22 def
-                    /Adjust /Left def
-                    /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                    /ScrollFill 1 1 1 rgbcolor def
-                    /SelectionColor 0 0 0 rgbcolor def
-                DO /PullDown (StackList) (/OnOpen {	% --
+                            [ 1 0 0 1 70 60 ] 190 30 3 #g null DG
+                            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true (OpenStack) ()
+                            DC
+
+                            /HelpText
+                            (Enter the name of the stack here. You can type TAB for stack name completion.)
+                            def
+                            /FocusNr 100 def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW false def
+
+                            /Editable? true def
+                            /EditTrans? false def
+                            /EditBox? false def
+                            /Number? false def
+                            /MaxLength 22 def
+                            /Adjust /Left def
+                            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                            /ScrollFill 1 1 1 rgbcolor def
+                            /SelectionColor 0 0 0 rgbcolor def
+                        DO
+
+                        % The "?" pull-down: the loaded stacks (a changed one marked "* ") and,
+                        % after a "-", the stacks in the trash, rebuilt on each OnOpen. Choosing
+                        % one strips the "* ", puts the name in the field and sends the field its
+                        % Action, so the stack opens.
+                        /PullDown (StackList) (/OnOpen {	% --
 	[StackDict {
 		/Updated? get {\(* %\)} {\(%\)} ifelse sprintf
 	} forall] {gt} quicksort
@@ -108,41 +167,55 @@
     [1 index] /SetValue /StackName Send
     [exch] /Action /StackName Send
 } def) BO
-                    [ 1 0 0 1 265 65 ] 20 25 3 #g null DG
-                    /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [ (* Help)
-                        (* SystemStatus) (Clipboard) (ColorPallet) (DocBrowser) (HyperDraw)
-                        (OpenFile) (system) (-) (Confirm) (HelpProps) (Input) (Message) (OpenDir)
-                        (OpenStack) (SaveStack) (ScriptProps) (StackFrameProps) (StackProps) ] (?)
-                        DC
-                    /HelpText (This is a list of stacks which are currently loaded.) def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW false def
-                    /ShadowSize 3 def
-                    /ShadowColor 0.4 0.4 0.4 rgbcolor def
-                    /MenuFillColor 0.94 0.94 0.94 rgbcolor def
-                    /SetLabel? false def
-                    /MenuFontName /LucidaSans def
-                    /MenuFontSize 14 def
-                DO /Field (#3) () BO
-                    [ 1 0 0 1 10 60 ] 60 30 3 #g null DG
-                    /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Name:) () DC
-                    /FocusNr 100 def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW false def
-                    /Editable? false def
-                    /EditTrans? true def
-                    /EditBox? false def
-                    /Number? false def
-                    /MaxLength 0 def
-                    /Adjust /Right def
-                    /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                    /ScrollFill 1 1 1 rgbcolor def
-                    /SelectionColor 0 0 0 rgbcolor def
-                DO /Button (Open) (/Action { % --
+                            [ 1 0 0 1 265 65 ] 20 25 3 #g null DG
+                            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [ (* Help)
+                                (* SystemStatus) (Clipboard) (ColorPallet) (DocBrowser) (HyperDraw)
+                                (OpenFile) (system) (-) (Confirm) (HelpProps) (Input) (Message) (OpenDir)
+                                (OpenStack) (SaveStack) (ScriptProps) (StackFrameProps) (StackProps) ] (?)
+                            DC
+
+                            /HelpText (This is a list of stacks which are currently loaded.) def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW false def
+
+                            /ShadowSize 3 def
+                            /ShadowColor 0.4 0.4 0.4 rgbcolor def
+                            /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                            /SetLabel? false def
+                            /MenuFontName /LucidaSans def
+                            /MenuFontSize 14 def
+                        DO
+
+                        % The label "Name:".
+                        /Field (#3) () BO
+                            [ 1 0 0 1 10 60 ] 60 30 3 #g null DG
+                            /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Name:) () DC
+
+                            /FocusNr 100 def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW false def
+
+                            /Editable? false def
+                            /EditTrans? true def
+                            /EditBox? false def
+                            /Number? false def
+                            /MaxLength 0 def
+                            /Adjust /Right def
+                            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                            /ScrollFill 1 1 1 rgbcolor def
+                            /SelectionColor 0 0 0 rgbcolor def
+                        DO
+
+                        % Open: loads the stack named in the field and shows it, hiding the
+                        % dialog; an empty name just hides the dialog. Shows the hourglass cursor
+                        % while loading.
+                        /Button (Open) (/Action { % --
 	/StackName LookupObject /Value get dup \(\) ne { 
 		/hourg MyCanvas SetCursor
 		NIL /SelectAll /StackName Send
@@ -157,34 +230,50 @@
 		/hand2 MyCanvas SetCursor 
 	} {MyStack HideStack} ifelse
 } def) BO
-                    [ 1 0 0 1 216 10 ] 75 20 3 #g null DG
-                    /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Open) DC
-                    /HelpText (Press this button to open a stack.) def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW false def
-                    /Round 0 def
-                    /ButtonWidth 14 def
-                    /ButtonType /Push def
-                    /DrawingData null def
-                DO ] def
-            DO null DG
-            /Objects [ /Button (Cancel) (/Action {	% --
+                            [ 1 0 0 1 216 10 ] 75 20 3 #g null DG
+                            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Open) DC
+
+                            /HelpText (Press this button to open a stack.) def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW false def
+
+                            /Round 0 def
+                            /ButtonWidth 14 def
+                            /ButtonType /Push def
+                            /DrawingData null def
+                        DO
+                    ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % Cancel: hides the dialog.
+                    /Button (Cancel) (/Action {	% --
 	MyStack HideStack 
 } def) BO
-                [ 1 0 0 1 45 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
-                /HelpText (Dismiss this dialog.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (New) (/Action { % --
+                        [ 1 0 0 1 45 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+
+                        /HelpText (Dismiss this dialog.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % New: makes a new stack (NewStackCopy) with the name typed, or Untitled, and
+                    % shows it.
+                    /Button (New) (/Action { % --
 	/hourg MyCanvas SetCursor
 	/StackName LookupObject /Value get
 	dup \(\) eq {pop \(Untitled\)
@@ -198,42 +287,62 @@
 	} ifelse
 	/hand2 MyCanvas SetCursor 
 } def) BO
-                [ 1 0 0 1 130 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (New) DC
-                /HelpText (This creates a new stack.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO /Card (NoNew) () BO
-            [ 1 0 0 1 0 0 ] 0 0 3 #g null DG
-            /Objects [ /Button (#2) (/Action {	% --
+                        [ 1 0 0 1 130 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (New) DC
+
+                        /HelpText (This creates a new stack.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+
+            % The runtime's card: the same dialog without New, since the runtime cannot make or
+            % edit stacks.
+            /Card (NoNew) () BO
+                [ 1 0 0 1 0 0 ] 0 0 3 #g null DG
+
+                /Objects [
+
+                    % Cancel: hides the dialog.
+                    /Button (#2) (/Action {	% --
 	MyStack HideStack 
 } def) BO
-                [ 1 0 0 1 130 10 ] 75 20 11 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 130 10 ] 75 20 11 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Tue 14 Jan 1992 11:37) def
         /TrashDelay 30 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 300 128 false Bl false Wh 1 DR [ MX 0 0 300 128 true Bl true 1 0.75
             0.5 1 RE MX 10 98 77.9749 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (OpenStack) ] TE MX 8 96 280 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 100 77.9749
             26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (OpenStack) ] TE ] 72 480 ME ED def
+
         /StackPath { 0 0 moveto 0 129 lineto 301 129 lineto 301 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -243,4 +352,5 @@
         /ScreenY 739 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

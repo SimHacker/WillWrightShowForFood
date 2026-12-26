@@ -2,8 +2,38 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/SystemProps.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% SystemProps, the system properties sheet (manual, "The System Properties", figure 51), opened
+% from the system stack's Tools pull-down, which sends it /Init. It edits the settings that are
+% kept between sessions in ~/stacks/.hyperlook: the font list of the menus and selectors, the
+% printer command, the scroll threshold and delay, logging to the console, and error reports.
+%
+% It is a property sheet in HyperLook's usual pattern. Every object whose name does not start
+% with "#" is a property and answers four messages: CurrentValue (the value shown), Check (is it
+% acceptable), ResetValue (the system's current value) and Apply (store the value in the
+% system). Props lists those objects. Changed? asks each one whether it differs from its reset
+% value.
+%
+%   Init, Reset   put the system's values back in every property and show the sheet modally
+%                 in /Properties mode; with unsaved changes the Confirm stack asks first
+%                 ("Throw away changes to the System Properties")
+%   Apply         if every property Checks, Apply each, read them back, and SaveParam writes
+%                 ~/stacks/.hyperlook
+%   Done          hides the sheet, asking first if there are changes
+%   ReplaceModal  sent when another stack wants the modal place: hides this sheet (asking
+%                 first) and shows the other in /Properties mode
+%
+% IconifyStack and CheckDelete are nullproc: the sheet cannot be iconified, and
+% deletion is not checked.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. SENDER is the stack that asked to replace this one as the modal sheet. Props,
+    % Changed?, AskUser ( proc -- ), ReallyReset, Init, Reset, Check, Apply, Done, ReplaceModal (
+    % stack type -- ), OnClose, described in the header.
     /Stack (SystemProps) (/SENDER null def
 
 /Props {	% --
@@ -77,84 +107,135 @@
 Reset	-- reset properties) ( to their previous value
 Apply	-- apply properties
 Done	-- dissm) (iss the window) ] MS def
-        /Objects [ /StackEditor (#2) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Button (#11) (/Action {	% --
+
+        /Objects [
+
+            % A second editor object.
+            %
+            % Possible bug (Claude): the stack has two StackEditor objects, #2 and #StackEditor,
+            % with the same settings; StackFrame talks to #StackEditor, so #2 looks like a
+            % leftover copy.
+            /StackEditor (#2) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % Reset: the stack's Reset.
+                    /Button (#11) (/Action {	% --
 	NIL /Reset ParentSend
 } def) BO
-                [ 1 0 0 1 300 10 ] 75 20 3 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#12) (/Action {	% --
+                        [ 1 0 0 1 300 10 ] 75 20 3 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Reset) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Apply: the stack's Apply.
+                    /Button (#12) (/Action {	% --
 	NIL /Apply ParentSend
 } def) BO
-                [ 1 0 0 1 380 10 ] 75 20 3 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#13) (/Action {	% --
+                        [ 1 0 0 1 380 10 ] 75 20 3 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Apply) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Done: the stack's Done.
+                    /Button (#13) (/Action {	% --
 	NIL /Done ParentSend
 } def) BO
-                [ 1 0 0 1 460 10 ] 75 20 3 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Field (#7) () BO
-                [ 1 0 0 1 40 257 ] 145 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (System font list:) ()
-                    DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (FontList) (/CurrentValue {	% -- fonts
+                        [ 1 0 0 1 460 10 ] 75 20 3 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The label "System font list:".
+                    /Field (#7) () BO
+                        [ 1 0 0 1 40 257 ] 145 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (System font list:) ()
+                        DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The font list, one family a line, "-" between groups. CurrentValue keeps the
+                    % families whose plain font exists (FontDirectory) and the "-" lines; Apply
+                    % stores it in FontList, shows the cleaned list and gives it to the DrawTool
+                    % class for its font menu.
+                    /Text (FontList) (/CurrentValue {	% -- fonts
 	[Value Str2Text {
 		dup \(-\) ne {
 			/Plain Family2Font
@@ -174,8 +255,8 @@ Done	-- dissm) (iss the window) ] MS def
 		/DrawTool FindBaseClass send
 	} if
 } def) BO
-                [ 1 0 0 1 190 190 ] 340 90 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true [ (Times
+                        [ 1 0 0 1 190 190 ] 340 90 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true [ (Times
 Helvetica
 Courier
 Symbol
@@ -194,146 +275,190 @@ Rockwell
 Screen
 ZapfDingbats
 Dijkstra) ] MS () DC
-                /HelpText (This the list of system fonts.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 6 16 24 31 33 44 50 58 66 75 82 93 114 131 140 149 156 169 65536 ] def
-                /EditLines 5 def
-                /Scroll? true def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#3) () BO
-                [ 1 0 0 1 40 160 ] 145 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Printer Command:) ()
-                    DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Printer) (/CurrentValue {Value} def
+
+                        /HelpText (This the list of system fonts.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 6 16 24 31 33 44 50 58 66 75 82 93 114 131 140 149 156 169 65536 ] def
+                        /EditLines 5 def
+                        /Scroll? true def
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Printer Command:".
+                    /Field (#3) () BO
+                        [ 1 0 0 1 40 160 ] 145 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Printer Command:) ()
+                        DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The printer command, PrinterCmd ("lpr -Plw"; "pageview -" previews).
+                    /Field (Printer) (/CurrentValue {Value} def
 /Check {true} def
 /ResetValue {PrinterCmd} def
 /Apply {/PrinterCmd CurrentValue store} def) BO
-                [ 1 0 0 1 185 160 ] 345 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (lpr -Plw) () DC
-                /HelpText (This is the printer command. For example:
+                        [ 1 0 0 1 185 160 ] 345 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (lpr -Plw) () DC
+
+                        /HelpText (This is the printer command. For example:
 
 "lpr -Pnewsprint"	-- to the newsprint printer
 "pageview -"		-- preview in pageview
 ) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#8) () BO
-                [ 1 0 0 1 10 130 ] 175 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Scroll threshold:) ()
-                    DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Slider (ScrollThresh) (/CurrentValue {Value} def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Scroll threshold:".
+                    /Field (#8) () BO
+                        [ 1 0 0 1 10 130 ] 175 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Scroll threshold:) ()
+                        DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % ScrollThreshMS: the milliseconds before autoscrolling starts, shown as
+                    % "Nms".
+                    /Slider (ScrollThresh) (/CurrentValue {Value} def
 /Check {true} def
 /ResetValue {ScrollThreshMS} def
 /Apply {	% --
 	/ScrollThreshMS CurrentValue store
 } def
 /ConvertValue {\(%ms\) sprintf} def) BO
-                [ 1 0 0 1 190 130 ] 340 20 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 300 () DC
-                /HelpText (This is the time in milliseconds before autoscrolling starts.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? true def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 10 def
-                /MaxValue 500 def
-                /ValueColor 0.55 0.55 0.55 rgbcolor def
-            DO /Field (#4) () BO
-                [ 1 0 0 1 40 105 ] 145 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Scroll delay:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Slider (ScrollDelay) (/CurrentValue {Value} def
+                        [ 1 0 0 1 190 130 ] 340 20 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 300 () DC
+
+                        /HelpText (This is the time in milliseconds before autoscrolling starts.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /Bar def
+                        /Box? true def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 10 def
+                        /MaxValue 500 def
+                        /ValueColor 0.55 0.55 0.55 rgbcolor def
+                    DO
+
+                    % The label "Scroll delay:".
+                    /Field (#4) () BO
+                        [ 1 0 0 1 40 105 ] 145 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Scroll delay:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % ScrollDelayMS: the milliseconds between autoscroll steps.
+                    /Slider (ScrollDelay) (/CurrentValue {Value} def
 /Check {true} def
 /ResetValue {ScrollDelayMS} def
 /Apply {	% --
 	/ScrollDelayMS CurrentValue store
 } def
 /ConvertValue {\(%ms\) sprintf} def) BO
-                [ 1 0 0 1 190 105 ] 340 20 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 100 () DC
-                /HelpText (This is the time in milliseconds between each auto scroll.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? true def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 10 def
-                /MaxValue 500 def
-                /ValueColor 0.55 0.55 0.55 rgbcolor def
-            DO /Button (Log) (/CurrentValue {Value 1 eq} def
+                        [ 1 0 0 1 190 105 ] 340 20 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 100 () DC
+
+                        /HelpText (This is the time in milliseconds between each auto scroll.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /Bar def
+                        /Box? true def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 10 def
+                        /MaxValue 500 def
+                        /ValueColor 0.55 0.55 0.55 rgbcolor def
+                    DO
+
+                    % A check box: Log?, log messages to the console. Apply opens /dev/console as
+                    % LogFile the first time it is turned on.
+                    /Button (Log) (/CurrentValue {Value 1 eq} def
 /Check {true} def
 /ResetValue {Log?} def
 /Apply {
@@ -342,44 +467,60 @@ Dijkstra) ] MS () DC
 	} if
 	/Log? CurrentValue store
 } def) BO
-                [ 1 0 0 1 195 70 ] 240 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0
-                    (Log Message to the console) DC
-                /HelpText (This lets you print messages on the console as they occur.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 15 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /Button (Errors) (/CurrentValue {Value 1 eq} def
+                        [ 1 0 0 1 195 70 ] 240 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0
+                        (Log Message to the console) DC
+
+                        /HelpText (This lets you print messages on the console as they occur.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 15 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % A check box: ReportErrors?, report PostScript errors when they occur (with
+                    % the PostScriptError stack).
+                    /Button (Errors) (/CurrentValue {Value 1 eq} def
 /Check {true} def
 /ResetValue {ReportErrors?} def
 /Apply {/ReportErrors? CurrentValue store} def) BO
-                [ 1 0 0 1 195 45 ] 305 25 3 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 1
-                    (Report Errors when they occur) DC
-                /HelpText (This lets you switch error reporting on/off.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 15 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 195 45 ] 305 25 3 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 1
+                        (Report Errors when they occur) DC
+
+                        /HelpText (This lets you switch error reporting on/off.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 15 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Tue 28 Jan 1992 14:31) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border, the background and the title.
         /StackShape BD MX 0 0 552 332 false Bl false Wh 1 DR [ MX 0 0 552 332 true Bl true 1 0.87
             0.75 1 RE MX 6 303 130.48 26.3993 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
             (System Properties) ] TE MX 8 304.2 130.48 26.3993 true 1 0 0 false Wh 1 (Times-Italic)
             /Left [ (System Properties) ] TE MX 8 304 536 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI ]
             112 288 ME ED def
+
         /StackPath { 0 0 moveto 0 333 lineto 553 333 lineto 553 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -389,4 +530,5 @@ Dijkstra) ] MS () DC
         /ScreenY 556 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

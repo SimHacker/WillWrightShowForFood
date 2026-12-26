@@ -2,8 +2,48 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/OpenDir.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% OpenDir is the dialog for choosing a directory; the Resource Manager's Add Directory uses it.
+% It has two main buttons: Open goes into the directory typed or selected, Select chooses it.
+%
+% The three file dialogs, OpenFile, SaveFile and OpenDir, are one design (manual, "Handling
+% Files", figures 48 to 50): a current directory, a list of its entries, a File field, a "?"
+% pull-down of recently visited directories, Up, the main button and Cancel. Typing a
+% directory's name and Return, or double-clicking it, changes to it; Tab completes a name; "~",
+% "~user" and "$VAR" are expanded (ExtendFileName).
+%
+% ChangeDir ( path file|null -- ) runs `cd 'path' && /bin/pwd && /bin/ls -F` through a pipe,
+% shows the real path in the Dir field and the entries in the list, and selects the given file
+% (or, after going up, the directory just left).
+%
+% The caller is answered as the other HyperLook dialogs answer (Confirm, Input): InitResponse
+% remembers the sender in TARGET, and when the user chooses, the dialog hides itself, pauses,
+% and sends the succeed response with the full path. A name response is sent as a message with
+% the path as its argument ([path] name TARGET Send); anything else is sent as /DoIt with the
+% response and the path. Cancel sends the fail response the same way, without a path; null sends
+% nothing. Choosing a file also records the directory in LastDir and RecentDirs.
+%
+%   message filepath succeed fail /InitResponse /OpenDir Send
+%       message: the status line, or null for "Please select a directory"; filepath: where to
+%       start, or null for LastDir
+%   succeed /Init /OpenDir Send
+%       the same with no message, LastDir, and no fail response.
+%
+% OpenFileName ( path -- ) only changes directory. SelectFileName ( path -- ) answers with a
+% readable directory, or says why not ("Cannot read directory", "Please select a directory").
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. TARGET, FailResponse, SucceedResponse, Message and STR as in OpenFile (Patterns
+    % is not used). InitResponse, Init, Cancel, SelectFileName, ChangeDir, OpenFileName and
+    % OnClose, described in the header.
+    %
+    % Possible bug (Claude): Init pushes null null null, rolls the response under them and adds a
+    % null, five values, but InitResponse takes four (message filepath succeed fail), so a null is
+    % left on the caller's operand stack.
     /Stack (OpenDir) (/TARGET null def
 /FailResponse null def
 /SucceedResponse null def
@@ -119,20 +159,43 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 369 330 null null DG
         /HelpText (This stack lets you select a directory.) def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /List (Dirs) (/Action {	% list --
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The list of the directory's entries, as `ls -F` gives them (a directory ends
+                    % in "/", a link in "@"), with "../" first. Its saved value is the last
+                    % directory listed. Selecting a line (Action) puts it in the File field; a
+                    % double click (Action2) also presses Open. NearSelect ( name -- ) selects the
+                    % first line at or after the name, used by completion.
+                    /List (Dirs) (/Action {	% list --
 	[exch 0 get] /SetValue /File Send
 } def
 
@@ -146,25 +209,36 @@
 	} forall exch pop
 	[exch] Select Focus
 } def) BO
-                [ 1 0 0 1 80 70 ] 270 165 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true [ (../) (apple.draw)
-                    (arrows.draw) (chessboard.draw) (example.draw) (garfield.draw) (gulden.draw)
-                    (news2.draw) (pine.draw) (puma1.draw) (sun.draw) (turing.draw) ] () DC
-                /HelpText (This is the list of files in the current directory.) def
-                /FocusNr 99 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (File) (/OnAscii {	% ch --
+                        [ 1 0 0 1 80 70 ] 270 165 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true true [ (../) (apple.draw)
+                            (arrows.draw) (chessboard.draw) (example.draw) (garfield.draw) (gulden.draw)
+                            (news2.draw) (pine.draw) (puma1.draw) (sun.draw) (turing.draw) ] () DC
+
+                        /HelpText (This is the list of files in the current directory.) def
+                        /FocusNr 99 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The file name typed. OnAscii refuses space, parentheses and #, and completes
+                    % on Tab (ExpandFile); Return presses the main button. SetValue drops a
+                    % trailing "@", "*" or "/" that ls -F added. ExpandFile changes to the
+                    % directory part of what was typed if it differs, then completes the name from
+                    % the list (ExtendFileFromList) and selects the nearest line. SelectUp and
+                    % SelectDown (the arrow keys) move the list's selection.
+                    /Field (File) (/OnAscii {	% ch --
 	\( \(\)#\) 1 index arraycontains? not {
 		dup 9 eq {
 			pop ExpandFile
@@ -202,26 +276,34 @@
 
 /SelectUp {NIL /SelectUp /Dirs Send} def
 /SelectDown {NIL /SelectDown /Dirs Send} def) BO
-                [ 1 0 0 1 75 240 ] 280 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false () () DC
-                /HelpText
-                    (Enter the name of a \(sub\) directory here. You can hit TAB for filename completion.)
-                    def
-                /FocusNr 99 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /PullDown (dirs) (/Action {	% string --
+                        [ 1 0 0 1 75 240 ] 280 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false () () DC
+
+                        /HelpText
+                        (Enter the name of a \(sub\) directory here. You can hit TAB for filename completion.)
+                        def
+                        /FocusNr 99 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The "?" pull-down of recent directories (RecentDirs, set on OnOpen).
+                    % Choosing one puts it in the File field and presses the main button, which
+                    % changes to it.
+                    /PullDown (dirs) (/Action {	% string --
 	[exch] /SetValue /File Send
 	NIL /Press /Open Send
 } def
@@ -229,128 +311,175 @@
 /OnOpen {	% --
 	RecentDirs SetValue
 } def) BO
-                [ 1 0 0 1 80 265 ] 20 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [
-                    (/usr/ui/doc/fm/draw) (/usr/ui/work/HyperLook/draw) (/usr/ui/work/compat1.4)
-                    (/usr/gallery/Sounds/simpsons) (/usr/ui/work/dev/audio) (/tmp) ] (?) DC
-                /HelpText (This is a list of recently visited directories.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /ShadowSize 3 def
-                /ShadowColor 0.45 0.45 0.45 rgbcolor def
-                /MenuFillColor 0.94 0.94 0.94 rgbcolor def
-                /SetLabel? false def
-                /MenuFontName /LucidaSans def
-                /MenuFontSize 14 def
-            DO /Field (Dir) (/Remember {   % --
+                        [ 1 0 0 1 80 265 ] 20 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [
+                            (/usr/ui/doc/fm/draw) (/usr/ui/work/HyperLook/draw) (/usr/ui/work/compat1.4)
+                            (/usr/gallery/Sounds/simpsons) (/usr/ui/work/dev/audio) (/tmp) ] (?) DC
+
+                        /HelpText (This is a list of recently visited directories.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /ShadowSize 3 def
+                        /ShadowColor 0.45 0.45 0.45 rgbcolor def
+                        /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                        /SetLabel? false def
+                        /MenuFontName /LucidaSans def
+                        /MenuFontSize 14 def
+                    DO
+
+                    % The current directory, as /bin/pwd reports it. Remember ( -- ) stores it as
+                    % LastDir and at the front of RecentDirs (at most 9 kept); it is called when a
+                    % file is chosen.
+                    /Field (Dir) (/Remember {   % --
 	/LastDir Value dup length string copy store
 	RecentDirs dup Value arrayindex {arraydelete} if
 	[Value dup length string copy] exch append
 	dup length 10 ge {0 9 getinterval} if
 	/RecentDirs exch store
 } def) BO
-                [ 1 0 0 1 100 265 ] 260 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (/usr/ui/work/HyperLook/draw) () DC
-                /HelpText (This is the current directory.) def
-                /FocusNr 99 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#7) () BO
-                [ 1 0 0 1 0 240 ] 75 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (File:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#13) () BO
-                [ 1 0 0 1 15 265 ] 60 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Dir:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (status) () BO
-                [ 1 0 0 1 80 45 ] 285 20 2 #g null DG
-                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (Please select a directory) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (Cancel) (/Action {	% --
+                        [ 1 0 0 1 100 265 ] 260 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (/usr/ui/work/HyperLook/draw) () DC
+
+                        /HelpText (This is the current directory.) def
+                        /FocusNr 99 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "File:".
+                    /Field (#7) () BO
+                        [ 1 0 0 1 0 240 ] 75 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (File:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Dir:".
+                    /Field (#13) () BO
+                        [ 1 0 0 1 15 265 ] 60 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Dir:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The message line: the caller's message (here as last saved), "reading
+                    % directory..." and the errors.
+                    /Field (status) () BO
+                        [ 1 0 0 1 80 45 ] 285 20 2 #g null DG
+                        /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (Please select a directory) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Cancel: the stack's Cancel, which hides the dialog and sends the fail
+                    % response.
+                    /Button (Cancel) (/Action {	% --
 	NIL /Cancel ParentSend 
 } def) BO
-                [ 1 0 0 1 35 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
-                /HelpText (Dismiss this dialog.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#1) (/Action {		% --
+                        [ 1 0 0 1 35 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+
+                        /HelpText (Dismiss this dialog.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Up: goes to the parent directory (Dir/.. through OpenFileName).
+                    /Button (#1) (/Action {		% --
 	/Dir LookupObject /Value get \(/..\) append
 	[exch] /OpenFileName ParentSend
 } def) BO
-                [ 1 0 0 1 115 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Up) DC
-                /HelpText (Go one level up in the directory tree.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#2) (/TheFileName {	% 'str -- str
+                        [ 1 0 0 1 115 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Up) DC
+
+                        /HelpText (Go one level up in the directory tree.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Select: makes a full path of what was typed (TheFileName, as in OpenFile)
+                    % and sends the stack SelectFileName, which answers the caller.
+                    /Button (#2) (/TheFileName {	% 'str -- str
 	dup \(/\) anchorsearch {pop pop} {
 		\(~\) anchorsearch {
 			pop pop ExtendFileName
@@ -369,18 +498,25 @@
 	[/File LookupObject /Value get TheFileName]
 	/SelectFileName ParentSend
 } def) BO
-                [ 1 0 0 1 195 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Select) DC
-                /HelpText (Press this button to select the directory.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (Open) (/TheFileName {	% 'str -- str
+                        [ 1 0 0 1 195 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Select) DC
+
+                        /HelpText (Press this button to select the directory.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Open: makes a full path of what was typed and sends the stack OpenFileName,
+                    % which goes into the directory.
+                    /Button (Open) (/TheFileName {	% 'str -- str
 	dup \(/\) anchorsearch {pop pop} {
 		\(~\) anchorsearch {
 			pop pop ExtendFileName
@@ -399,27 +535,36 @@
 	[/File LookupObject /Value get TheFileName]
 	/OpenFileName ParentSend
 } def) BO
-                [ 1 0 0 1 275 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Open) DC
-                /HelpText (This will open the selected directory.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 275 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Open) DC
+
+                        /HelpText (This will open the selected directory.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Fri 17 Jan 1992 19:14) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 368 328 false Bl false Wh 1 DR [ MX 0 0 368 328 true Bl true 1 0.75
             0.5 1 RE MX 10 298 113.47 26.3994 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (Open Directory) ] TE MX 8 296 352 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 300
             113.47 26.3986 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Open Directory) ] TE ] 72
             280 ME ED def
+
         /StackPath { 0 0 moveto 0 329 lineto 369 329 lineto 369 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -429,4 +574,5 @@
         /ScreenY 539 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

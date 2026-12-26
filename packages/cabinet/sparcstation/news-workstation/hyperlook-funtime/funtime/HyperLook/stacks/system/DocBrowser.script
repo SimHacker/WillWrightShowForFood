@@ -2,16 +2,39 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/DocBrowser.script;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% The DocBrowser stack's script, loaded into the stack with `(DocBrowser.script) IncludeScript`.
+% It reads the documentation that HyperLook's classes carry: each class has a Documentation
+% dictionary whose keys are its documented variables and methods and whose values are the
+% documentation strings (made by `doc def` in the class sources, the "(stack effect -- \n
+% text)" strings before each definition). A method's string starts with its stack effect, which
+% has "--" in its first line; a variable's does not. That is how the browser tells them apart.
+%
+% ClassDocumentation, if a class defines it, is the class's own description.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
+% The printer command used for printing, the system's PrinterCmd. CurrentClass is the class shown;
+% the browser opens at HyperLook.
 /MyPrinterCmd { PrinterCmd } def
 /CurrentClass /HyperLook def
+
+% Show the current class again (also how Inherited rebuilds the page).
 /OnOpen { CurrentClass GotoClass pop } def
+
+% class method DocumentClassMethod --
+% Sent by other stacks (PostScriptError): show the stack with Inherited on, go to the class and
+% show the method, or the variable, of that name if it is listed.
 /DocumentClassMethod {
     MyStack ShowStack
     [ 1 ] /SetValue /Inherited Send
     exch GotoClass pop [ exch dup length string cvs ] /MaybeDocument [ /CurrentVariableNames
         /CurrentMethodNames ] Send
 } def
+
+% name QuickFindClass class|null
+% Look a class up in the shared ClassDict without loading anything.
 /QuickFindClass {
     shareddict begin
         ClassDict begin
@@ -19,8 +42,18 @@
         end
     end
 } def
+
+% name FindClass class|null
+% The class, loaded if need be (FindBaseClass).
 /FindClass { dup QuickFindClass dup null eq { pop FindBaseClass } { exch pop } ifelse } def
+
+% array UniqueSort array
+% Sort strings and drop repeats.
 /UniqueSort { { gt } quicksort pause [ exch { 2 copy eq { pop } if } forall ] pause } def
+
+% class DocClasses [classes]
+% The classes whose documentation to show: the class, and with Inherited on its superclasses too,
+% keeping only those with a Documentation dictionary.
 /DocClasses {
     [ [ 3 -1 roll MyStack /Inherited FindObject /Value get 0 ne {
         dup /ParentDictArray get aload length 1 add -1 roll
@@ -28,6 +61,11 @@
     ] arrayreverse { dup /Documentation known not { pop } if } forall
     ] pause
 } def
+
+% name|string GotoClass class found?
+% Show a class: its name, its superclasses and subclasses (only those known in ClassDict), its
+% documented methods and variables, and its class documentation in the text. An unknown class
+% beeps and shows the current one again, with found? false.
 /GotoClass {
     true exch dup type /stringtype eq { cvn } if
     FindClass dup null eq { beep pop CurrentClass FindClass exch pop false exch } if
@@ -69,7 +107,14 @@
     DocumentClassString CurrentClass (======== Documentation for % ========
 %) sprintf ] /SetValue /CurrentDocText Send
 } def
+
+% string IndentStr string
+% Indent every line by a tab.
 /IndentStr { [ exch Str2Text { (	%) sprintf } forall ] Text2Str } def
+
+% name DocumentMethod --
+% Show a method's documentation from each class that documents it, under "==== /Class /method
+% ====" headings.
 /DocumentMethod { DocumentMethodString [ exch ] /SetValue /CurrentDocText Send } def
 /DocumentMethodString {
     dup type /stringtype eq { cvn } if
@@ -84,6 +129,10 @@
     } forall
     exch pop pause
 } def
+
+% name DocumentVariable --
+% Show a variable's documentation, the same way, with its current value in the class (long strings
+% shown as string(N)) and whether it is persistent or an instance variable.
 /DocumentVariable { DocumentVariableString [ exch ] /SetValue /CurrentDocText Send } def
 /DocumentVariableString {
     dup type /stringtype eq { cvn } if
@@ -106,6 +155,9 @@
     } forall
     exch pop pause
 } def
+
+% DocumentClassString string
+% The description of the class in c: its ClassDocumentation, its superclass and its subclasses.
 /DocumentClassString {
     { /ClassDocumentation where { pop ClassDocumentation (
 
@@ -123,8 +175,16 @@
     ] UniqueSort { exch (% %) sprintf } forall
     append
 } def
+
+% CurrentSubClasses [names]
+% The names of the current class and every class under it, recursively (CurrentSubClasses2).
 /CurrentSubClasses { [ CurrentClass FindClass CurrentSubClasses2 ] } def
 /CurrentSubClasses2 { begin ClassName (%) sprintf SubClasses end { CurrentSubClasses2 } forall } def
+
+% PrintAll --
+% Print the documentation of the current class and all its subclasses through a pipe to the
+% printer command, one page each (form feed between), Inherited off, a quarter second's sleep
+% between classes; then go back to the class.
 /PrintAll { MyPrinterCmd pipe exch pop /f exch def PrintAllSub f closefile /f null def } def
 /PrintAllSub {
     [ 0 ] /SetValue /Inherited Send
@@ -139,6 +199,10 @@
     } forall
     OldClass GotoClass pop
 } def
+
+% PrintClass --
+% Print the current class's documentation: the class description, then every listed variable and
+% method.
 /PrintClass { MyPrinterCmd pipe exch pop /f exch def PrintClassSub f closefile /f null def } def
 /PrintClassSub {
     /c CurrentClass FindClass def

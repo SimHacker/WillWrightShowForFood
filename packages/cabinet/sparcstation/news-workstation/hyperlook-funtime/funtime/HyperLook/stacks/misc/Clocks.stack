@@ -2,29 +2,71 @@
 %
 % Funtime source. Shipped plain in runtime/HyperLook1.5-runtime/stacks/misc/Clocks.stack;
 % decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+%
+% Clocks, a warehouse of clock objects to copy into other stacks: two round analog clocks, a
+% date-and-time field, a date field and a time field, each keeping itself up to date with a
+% timer while its stack is open. It is a small template stack like the Warehouse: Install adds a
+% Clocks submenu to the stack editor's New menu, with an item for each clock (the objects whose
+% names do not start with "#"), and choosing one copies it into the stack being edited.
+%
+% These are the HyperLook 1.5 runtime's clocks; the HyperLook-Clocks demo (funtime/demos/)
+% grew from them, with a clock editor.
+%
+% The timers run only while the stack is open (OnOpen starts, OnClose stops), so a hidden clock
+% costs nothing. The text clocks take their background from the stack's color when they open.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 % HyperLook stack (c)1992 Turing Institute
 % Creator: arthur
 1.5 HLBEGIN
+
+    % The stack, with no script of its own.
     /Stack (Clocks) () BO
         [ 1 0 0 1 0 0 ] 453 318 null null DG
         /HelpText
-            (This stack contains some examples of Clocks. After clicking 'Install' you can copy them to your own stacks from the 'New' menu.)
-            def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (HomeCard) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Button (RoundClock2) (/Timer null def
+        (This stack contains some examples of Clocks. After clicking 'Install' you can copy them to your own stacks from the 'New' menu.)
+        def
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (HomeCard) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % A round analog clock, a button that draws itself. Path is its circle (so
+                    % clicks count only inside it); StrokeWidth and ArmLen scale with the size.
+                    % Draw reads the minute and hour from SysDate, paints a ring in Color around a
+                    % face in FillColor, and the minute and hour hands. Tick redraws only when the
+                    % minute has changed; OnOpen starts a timer that ticks every 20 seconds (V2?
+                    % timers count in minutes, NeWS 3 timers take [seconds microseconds]) and
+                    % OnClose stops it. This one is the large blue clock.
+                    /Button (RoundClock2) (/Timer null def
 /Min 0 def
 /Hour 0 def
 
@@ -89,18 +131,24 @@
 } def
 
 /OnMouse {} def) BO
-                [ 1 0 0 1 300 90 ] 125 125 2 #g null DG
-                /Times-Roman 18 0.5 0.5 1 rgbcolor 0.75 0.75 1 rgbcolor true false 0 () DC
-                /HelpText (Time.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 25 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (RoundClock) (/Timer null def
+                        [ 1 0 0 1 300 90 ] 125 125 2 #g null DG
+                        /Times-Roman 18 0.5 0.5 1 rgbcolor 0.75 0.75 1 rgbcolor true false 0 () DC
+
+                        /HelpText (Time.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 25 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The same clock, small and red.
+                    /Button (RoundClock) (/Timer null def
 /Min 0 def
 /Hour 0 def
 
@@ -165,39 +213,53 @@
 } def
 
 /OnMouse {} def) BO
-                [ 1 0 0 1 220 60 ] 80 80 2 #g null DG
-                /Times-Roman 18 1 0.5 0.5 rgbcolor 1 0.75 0.75 rgbcolor true false 0 () DC
-                /HelpText (Time.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 25 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Text (#8) () BO
-                [ 1 0 0 1 30 205 ] 400 70 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (Some examples of Clocks. After clicking 'Install' you can copy them to your own stacks from the 'New' menu.)
-                    () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 50 96 65536 ] def
-                /EditLines 3 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#7) (/Action {
+                        [ 1 0 0 1 220 60 ] 80 80 2 #g null DG
+                        /Times-Roman 18 1 0.5 0.5 rgbcolor 1 0.75 0.75 rgbcolor true false 0 () DC
+
+                        /HelpText (Time.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 25 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The explanation of the Install button.
+                    /Text (#8) () BO
+                        [ 1 0 0 1 30 205 ] 400 70 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (Some examples of Clocks. After clicking 'Install' you can copy them to your own stacks from the 'New' menu.)
+                        () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 50 96 65536 ] def
+                        /EditLines 3 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The close button. Action iconifies the stack; OnMouse tracks the press
+                    % inside the button's Path, showing it pressed while the mouse is down inside
+                    % it.
+                    /Button (#7) (/Action {
     NIL /IconifyStack MyStack Send
 } def
 
@@ -212,30 +274,40 @@
 	} if
     } ifelse
 } def) BO
-                [ 1 0 0 1 415 293 ] 20 20 2 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
-                /HelpText (This is the close button. Press this button to iconify the stack.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
-                    1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
-                    4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
-                    8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
-                    true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
-                    true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
-                    0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
-                    14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
-                    -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
-                    Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
-                    1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
-                    MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
-                /Alternating? true def
-            DO /Field (DateAndTime) (/Timer null def
+                        [ 1 0 0 1 415 293 ] 20 20 2 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+
+                        /HelpText (This is the close button. Press this button to iconify the stack.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
+                            1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
+                            4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
+                            8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
+                            true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
+                            true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
+                            0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
+                            14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
+                            -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
+                            Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
+                            1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
+                            MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
+
+                        /Alternating? true def
+                    DO
+
+                    % A date and time field, like "Mon 22 Jun 1992 10:44": Tick shows
+                    % SystemDateTime, every 20 seconds.
+                    /Field (DateAndTime) (/Timer null def
 
 /Tick {
     % set the new date
@@ -256,25 +328,31 @@
     	/Timer null def
     } if
 } def) BO
-                [ 1 0 0 1 35 170 ] 190 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false
-                    (Mon 22 Jun 1992 10:44) () DC
-                /HelpText (Date and time.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Center def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Date) (/Timer null def
+                        [ 1 0 0 1 35 170 ] 190 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false
+                        (Mon 22 Jun 1992 10:44) () DC
+
+                        /HelpText (Date and time.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Center def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % A date field: SystemDate, every 5 minutes.
+                    /Field (Date) (/Timer null def
 
 /Tick {
     % set the new date
@@ -295,25 +373,31 @@
     	/Timer null def
     } if
 } def) BO
-                [ 1 0 0 1 40 135 ] 175 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Mon 22 Jun 1992)
-                    () DC
-                /HelpText (Date.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Center def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Time) (/Timer null def
+                        [ 1 0 0 1 40 135 ] 175 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Mon 22 Jun 1992)
+                        () DC
+
+                        /HelpText (Date.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Center def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % A time field: SystemTime, every 20 seconds.
+                    /Field (Time) (/Timer null def
 
 /Tick {
     % set the new time
@@ -334,39 +418,52 @@
     	/Timer null def
     } if
 } def) BO
-                [ 1 0 0 1 55 70 ] 145 55 2 #g null DG
-                /NewCenturySchlbk-Bold 48 1 0.5 0.5 rgbcolor 1 0.87 0.75 rgbcolor true false (10:44)
-                    () DC
-                /HelpText (Time.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Center def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#5) (/Action {	% --
+                        [ 1 0 0 1 55 70 ] 145 55 2 #g null DG
+                        /NewCenturySchlbk-Bold 48 1 0.5 0.5 rgbcolor 1 0.87 0.75 rgbcolor true false (10:44)
+                        () DC
+
+                        /HelpText (Time.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Center def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Done: hides the stack.
+                    /Button (#5) (/Action {	% --
 	MyStack HideStack
 } def) BO
-                [ 1 0 0 1 360 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-                /HelpText (Dismiss this stack.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#1) (/Action {	% --
+                        [ 1 0 0 1 360 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+
+                        /HelpText (Dismiss this stack.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Install: adds the Clocks submenu to the editor's New menu, as the
+                    % Warehouse's Install does (the same script).
+                    /Button (#1) (/Action {	% --
 	[] MyStack /CardList get {
 		[exch /Objects get {
 			/ObjectName get dup length string cvs dup
@@ -381,31 +478,39 @@
 	MyStack /ObjectName get \(%\) sprintf
 	exch AddToEditorNewMenu
 } def) BO
-                [ 1 0 0 1 275 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Install) DC
-                /HelpText [ (When you press this button the Objects of this stack will be add)
-                    (ed to the 'New' menu. This will allow you to copy the template o)
-                    (bjects of this stack into your own stack.) ] MS def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 275 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Install) DC
+
+                        /HelpText [ (When you press this button the Objects of this stack will be add)
+                            (ed to the 'New' menu. This will allow you to copy the template o)
+                            (bjects of this stack into your own stack.) ] MS def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (?) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 452 316 false Bl false Wh 1 DR [ MX 0 0 452 316 false Bl true 1 0.87
             0.75 1 RE MX 6 287 48.9952 26.3995 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
             (Clocks) ] TE MX 8 288.2 48.9952 26.3994 true 1 0 0 false Wh 1 (Times-Italic) /Left [
             (Clocks) ] TE MX 8 288 436 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI MX 172 0 280 172
             false Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 264 0 188 112 false Bl true 1
             0.5 0.5 1 [ 0 0 188 0 188 112 ] PO MX 0 0 452 316 true Bl false Wh 1 RE ] 112 304 ME ED
-            def
+        def
         /StackPath { 0 0 moveto 0 317 lineto 453 317 lineto 453 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -415,4 +520,5 @@
         /ScreenY 274 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

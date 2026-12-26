@@ -2,8 +2,29 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/ColorPallet.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% ColorPallet (HyperLook's spelling) edits the colors of the pallet that every ColorSelect button
+% offers (manual, "The Color Pallet", figures 42 and 43). It is opened from the system stack's
+% Tools pull-down.
+%
+% The cols button draws the pallet: 4 rows of 16 cells, from AllColors. Cell 0, top left, is
+% transparent and not drawn; cell N shows color N-1. The top row is the system grays, the second
+% the system colors, and the bottom two rows (colors 31 to 62) the user colors. Clicking or
+% dragging over the pallet selects a cell, which outlines it and sends the stack SelectColor
+% with the color's index. SelectColor sets the r, g and b sliders, 0 to 100 for 0 to 1.
+%
+% Moving a slider sends the stack Action. For a user color it makes the color from the sliders,
+% ChangeColor stores it in the pallet, and the cells are redrawn; for a system color it puts the
+% sliders back and beeps. Closing the stack saves the pallet with the other settings
+% (SaveParam, the .hyperlook file).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. ColorNR is the selected color's index. SelectColor ( index -- ), Action ( -- )
+    % and OnClose, described in the header.
     /Stack (ColorPallet) (/ColorNR 0 def
 
 /SelectColor {		% index --
@@ -35,20 +56,44 @@
         /HelpText [ (This is the HyperLook colorpallet. You can use the color pallet )
             (to customize the colors that you use. Note that you can only cha)
             (nge the bottom two rows of colors. The top two rows are system c) (olors.) ] MS def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Button (cols) (/ROWS 4 def
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The pallet, a button that draws itself. ROWS by COLS cells of W by H points;
+                    % SEL is the selected cell. CellXY ( nr -- x y ) is a cell's corner, DrawCell
+                    % fills one, DrawSel outlines the selected cell in Color and the others in
+                    % FillColor. Draw paints the whole pallet, reDraw only the cells. OnMouse
+                    % tracks the mouse, moves the selection to the cell under it and sends the
+                    % stack SelectColor.
+                    /Button (cols) (/ROWS 4 def
 /COLS 16 def
 /NR ROWS COLS mul def
 /VAL {AllColors} def
@@ -108,70 +153,95 @@
 		grestore
 	} if
 } def) BO
-                [ 1 0 0 1 15 10 ] 295 80 2 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Slider (r) (/ConvertValue { % int -- string
+                        [ 1 0 0 1 15 10 ] 295 80 2 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The red slider, 0 to 100. ConvertValue shows its value as a number from 0 to
+                    % 1, at most 4 characters.
+                    /Slider (r) (/ConvertValue { % int -- string
     100 div 32 string cvs
     dup length 4 min 0 exch getinterval
 } def) BO
-                [ 1 0 0 1 315 60 ] 140 25 2 #g null DG
-                /LucidaSans-Bold 14 1 1 1 rgbcolor 1 0.87 0.75 rgbcolor true false 100 () DC
-                /HelpText (This is the red slider.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? false def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 0 def
-                /MaxValue 100 def
-                /ValueColor 1 0.5 0.5 rgbcolor def
-            DO /Slider (b) (/ConvertValue { % int -- string
+                        [ 1 0 0 1 315 60 ] 140 25 2 #g null DG
+                        /LucidaSans-Bold 14 1 1 1 rgbcolor 1 0.87 0.75 rgbcolor true false 100 () DC
+
+                        /HelpText (This is the red slider.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /Bar def
+                        /Box? false def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 0 def
+                        /MaxValue 100 def
+                        /ValueColor 1 0.5 0.5 rgbcolor def
+                    DO
+
+                    % The blue slider.
+                    /Slider (b) (/ConvertValue { % int -- string
     100 div 32 string cvs
     dup length 4 min 0 exch getinterval
 } def) BO
-                [ 1 0 0 1 315 10 ] 140 25 2 #g null DG
-                /LucidaSans-Bold 14 1 1 1 rgbcolor 1 0.87 0.75 rgbcolor true false 100 () DC
-                /HelpText (This is the blue slider.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? false def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 0 def
-                /MaxValue 100 def
-                /ValueColor 0.5 0.62 1 rgbcolor def
-            DO /Slider (g) (/ConvertValue { % int -- string
+                        [ 1 0 0 1 315 10 ] 140 25 2 #g null DG
+                        /LucidaSans-Bold 14 1 1 1 rgbcolor 1 0.87 0.75 rgbcolor true false 100 () DC
+
+                        /HelpText (This is the blue slider.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /Bar def
+                        /Box? false def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 0 def
+                        /MaxValue 100 def
+                        /ValueColor 0.5 0.62 1 rgbcolor def
+                    DO
+
+                    % The green slider.
+                    /Slider (g) (/ConvertValue { % int -- string
     100 div 32 string cvs
     dup length 4 min 0 exch getinterval
 } def) BO
-                [ 1 0 0 1 315 35 ] 140 25 2 #g null DG
-                /LucidaSans-Bold 14 1 1 1 rgbcolor 1 0.87 0.75 rgbcolor true false 35 () DC
-                /HelpText (This is the green slider.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? false def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 0 def
-                /MaxValue 100 def
-                /ValueColor 0 0.75 0.5 rgbcolor def
-            DO /Button (IconifyButton) (/Action {
+                        [ 1 0 0 1 315 35 ] 140 25 2 #g null DG
+                        /LucidaSans-Bold 14 1 1 1 rgbcolor 1 0.87 0.75 rgbcolor true false 35 () DC
+
+                        /HelpText (This is the green slider.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /Bar def
+                        /Box? false def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 0 def
+                        /MaxValue 100 def
+                        /ValueColor 0 0.75 0.5 rgbcolor def
+                    DO
+
+                    % The close button. Action iconifies the stack; OnMouse tracks the press
+                    % inside the button's Path, showing it pressed while the mouse is down inside
+                    % it.
+                    /Button (IconifyButton) (/Action {
     NIL /IconifyStack MyStack Send
 } def
 
@@ -186,39 +256,51 @@
 	} if
     } ifelse
 } def) BO
-                [ 1 0 0 1 420 101 ] 20 20 2 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
-                /HelpText (This is the close button. Press this button to iconify the stack.) def
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
-                    1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
-                    4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
-                    8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
-                    true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
-                    true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
-                    0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
-                    14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
-                    -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
-                    Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
-                    1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
-                    MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
-                /Alternating? true def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 420 101 ] 20 20 2 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+
+                        /HelpText (This is the close button. Press this button to iconify the stack.) def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
+                            1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
+                            4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
+                            8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
+                            true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
+                            true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
+                            0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
+                            14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
+                            -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
+                            Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
+                            1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
+                            MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
+
+                        /Alternating? true def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Tue 7 Jan 1992 10:03) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border, the background and the labels.
         /StackShape BD MX 0 0 464 124 false Bl false Wh 1 DR [ MX 0 0 464 124 true Bl true 1 0.87
             0.75 1 RE MX 6 95 89.5133 26.3994 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
             (Color Pallet) ] TE MX 8 96.2 89.5133 26.3994 true 1 0 0 false Wh 1 (Times-Italic) /Left
             [ (Color Pallet) ] TE MX 8 96 448 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI ] 96 344 ME
             ED def
+
         /StackPath { 0 0 moveto 0 125 lineto 465 125 lineto 465 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -228,4 +310,5 @@
         /ScreenY 7 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

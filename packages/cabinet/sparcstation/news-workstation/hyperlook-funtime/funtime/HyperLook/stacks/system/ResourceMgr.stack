@@ -2,8 +2,50 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/ResourceMgr.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% ResourceMgr, the resource manager (manual, "The Resource Manager", figures 45 to 47), opened
+% from the system stack's Tools pull-down. HyperLook finds stacks, drawings, images and sounds,
+% its resources, by searching lists of directories: the user's resource directories first, then
+% the applications', then the system's, each from the top, the first match winning. This stack
+% shows those lists and the files in them, adds and removes user directories, opens stacks and
+% drawings, and finds which file a resource name comes from.
+%
+% Cards:
+%   UserResources   the user resource directories (UserResources) and the files of the one
+%                   selected; Add Directory (through the OpenDir dialog: AddDir refuses
+%                   unreadable directories and those already on another list), Remove
+%                   Directory, Locate Resource, and Other Resources
+%   OtherResources  the application and system resource directories, which only applications
+%                   change, and their files
+%   LocateResource  type a resource file name and press Search: the first match is shown as
+%                   Resource Used and the other matches under it
+%
+% In the file lists a click says what a double click will do (IdentifyFile); a double click
+% opens a stack with FindStack and ShowStack, or a drawing in a new HyperDraw copy
+% (ProcessFile). Files are listed with `ls -F` through a pipe (GetFiles).
+%
+% The system sends the stack /ResourceDirsChange when a resource list changes (hlpath, another
+% application, AddResourceDir, RemoveResourceDir), and both directory lists reload.
+%
+% Stack-level objects: Done, the Feedback line and the editor object; each card has a close
+% button.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. CurrentDir is the directory last listed. ResourceDirsChange; GetFiles ( listname
+    % directory -- ) fills a list with a directory's entries; AddDir ( dirname -- );
+    % AddSubResource ( filename -- ) adds a subdirectory of CurrentDir; tOpenStack ( name -- )
+    % runs showstack on a file (not used by the buttons); OpenStack ( filename -- ) and
+    % OpenDrawing ( filename -- ) open a file from CurrentDir; FileIsDir?, FileIsStack?,
+    % FileIsDrawing? ( filename -- bool ) judge by the name; IdentifyFile ( filename -- ) puts the
+    % hint in Feedback; ProcessFile ( filename -- ) opens it; Done.
+    %
+    % Possible bug (Claude): OpenDrawing does `dup` on the path before NewStackCopy and never
+    % consumes the copy, so each drawing opened leaves its path on the operand stack. GetFiles
+    % here and in ResFile never close the ls pipe.
     /Stack (ResourceMgr) (/ResourceDirsChange {
     NIL /ResourceDirsChange /UserResourceField Send
     NIL /ResourceDirsChange /SystemResourceField Send
@@ -162,55 +204,90 @@ It lets you define the directori) (es from which resources are loaded. Resources
 1\) User resources
 2\) Application resourc) (es
 3\) System resources) ] MS def
-        /Objects [ /Button (Done) (/Action {	% --
+
+        /Objects [
+
+            % Done: hides the stack.
+            /Button (Done) (/Action {	% --
 	NIL /Done ParentSend
 } def) BO
-            [ 1 0 0 1 480 10 ] 75 20 0 #g null DG
-            /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-            /HelpText (Press this button to dismiss the window.) def
-            /GlueN false def
-            /GlueE false def
-            /GlueS false def
-            /GlueW false def
-            /Round 0 def
-            /ButtonWidth 14 def
-            /ButtonType /Push def
-            /DrawingData null def
-        DO /Field (Feedback) () BO
-            [ 1 0 0 1 60 170 ] 495 25 0 #g null DG
-            /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false
+                [ 1 0 0 1 480 10 ] 75 20 0 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+
+                /HelpText (Press this button to dismiss the window.) def
+
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO
+
+            % The feedback line under the lists: what a double click will do, "Loading Stack ...",
+            % errors.
+            /Field (Feedback) () BO
+                [ 1 0 0 1 60 170 ] 495 25 0 #g null DG
+                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false
                 (Double click on selected stack to open it) () DC
-            /HelpText
+
+                /HelpText
                 (This is a list of other resource directories where the resource file was found.)
                 def
-            /FocusNr 100 def
-            /GlueN false def
-            /GlueE false def
-            /GlueS false def
-            /GlueW false def
-            /Editable? false def
-            /EditTrans? false def
-            /EditBox? false def
-            /Number? false def
-            /MaxLength 0 def
-            /Adjust /Left def
-            /ScrollColor 0.6 0.6 0.6 rgbcolor def
-            /ScrollFill 1 1 1 rgbcolor def
-            /SelectionColor 0 0 0 rgbcolor def
-        DO /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (UserResources) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /List (UserResourceField) (/OnOpen {
+                /FocusNr 100 def
+
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+
+                /Editable? false def
+                /EditTrans? false def
+                /EditBox? false def
+                /Number? false def
+                /MaxLength 0 def
+                /Adjust /Left def
+                /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                /ScrollFill 1 1 1 rgbcolor def
+                /SelectionColor 0 0 0 rgbcolor def
+            DO
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % Card 1: the user's resource directories.
+            /Card (UserResources) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % The background of the first two cards, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The user resource directories. OnOpen and ResourceDirsChange load
+                    % UserResources; Action lists the selected directory's files in UserFiles, or
+                    % clears them when nothing is selected. DelDir removes the selected
+                    % directories (RemoveResourceDir).
+                    /List (UserResourceField) (/OnOpen {
    ResourceDirsChange
 } def
 
@@ -234,110 +311,150 @@ It lets you define the directori) (es from which resources are loaded. Resources
 		0 get [ exch /UserFiles exch] /GetFiles ParentSend
 	} ifelse
 } def) BO
-                [ 1 0 0 1 60 230 ] 500 125 4 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
-                    (/users/arthur/stacks) ] () DC
-                /HelpText (This is the list of user resource directories.) def
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (#19) () BO
-                [ 1 0 0 1 10 355 ] 530 30 4 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (User Resource Directories) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap { txtformat lnmap } def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#21) (/Action {
+                        [ 1 0 0 1 60 230 ] 500 125 4 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                            (/users/arthur/stacks) ] () DC
+
+                        /HelpText (This is the list of user resource directories.) def
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "User Resource Directories".
+                    /Text (#19) () BO
+                        [ 1 0 0 1 10 355 ] 530 30 4 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (User Resource Directories) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap { txtformat lnmap } def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Remove Directory: DelDir in the directory list.
+                    /Button (#21) (/Action {
     [] /DelDir /UserResourceField Send
 } def) BO
-                [ 1 0 0 1 440 205 ] 115 20 4 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Remove Directory) DC
-                /HelpText (Remove the selected user resource directory from the list.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (Apply) (/Action {
+                        [ 1 0 0 1 440 205 ] 115 20 4 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Remove Directory) DC
+
+                        /HelpText (Remove the selected user resource directory from the list.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Other Resources (named Apply): goes to the OtherResources card.
+                    /Button (Apply) (/Action {
 	[ /OtherResources] /GotoCard ParentSend
 } def) BO
-                [ 1 0 0 1 350 10 ] 120 20 4 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Other Resources) DC
-                /HelpText (Press this button to examine application and system resources.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Text (#2) () BO
-                [ 1 0 0 1 10 195 ] 310 25 4 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (User Resource Files) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap { txtformat lnmap } def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#4) (/Action {
+                        [ 1 0 0 1 350 10 ] 120 20 4 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Other Resources) DC
+
+                        /HelpText (Press this button to examine application and system resources.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The label "User Resource Files".
+                    /Text (#2) () BO
+                        [ 1 0 0 1 10 195 ] 310 25 4 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (User Resource Files) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap { txtformat lnmap } def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Add Directory: opens the OpenDir dialog, which answers with SelectedDir (
+                    % dirname -- ), which sends the stack AddDir.
+                    /Button (#4) (/Action {
     [/SelectedDir] /Init /OpenDir Send
 } def
 
 /SelectedDir { % dirname --
 	[exch] /AddDir ParentSend
 } def) BO
-                [ 1 0 0 1 325 205 ] 105 20 4 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Add Directory) DC
-                /HelpText (Add a user resource directory to the list.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /List (UserFiles) (/Action2{
+                        [ 1 0 0 1 325 205 ] 105 20 4 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Add Directory) DC
+
+                        /HelpText (Add a user resource directory to the list.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The files in the selected user directory. Click: IdentifyFile; double click
+                    % (Action2): ProcessFile. SetValue also identifies the selected line.
+                    % CheckConflicts puts the selected file in the LocateResource card's ResFile
+                    % field and goes there.
+                    /List (UserFiles) (/Action2{
 	0 get
 	[ exch] /ProcessFile ParentSend
 } def
@@ -358,40 +475,54 @@ It lets you define the directori) (es from which resources are loaded. Resources
 	[[]] /SetValue /Conflicts Send
 	[ /LocateResource] /GotoCard ParentSend
 } def) BO
-                [ 1 0 0 1 60 40 ] 500 130 4 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
-                    (Locomotive.stack) (MailList.stack) (Temperature.stack) (abc.stack)
-                    (system.stack) (t1.stack) (t2.stack) (test.stack) (tt.stack) (xx.stack) ] () DC
-                /HelpText (This is the list of resources in the selected user resource directory.)
-                    def
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#5) (/Action {
+                        [ 1 0 0 1 60 40 ] 500 130 4 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                            (Locomotive.stack) (MailList.stack) (Temperature.stack) (abc.stack)
+                            (system.stack) (t1.stack) (t2.stack) (test.stack) (tt.stack) (xx.stack) ] () DC
+
+                        /HelpText (This is the list of resources in the selected user resource directory.)
+                        def
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Locate Resource: CheckConflicts in UserFiles.
+                    /Button (#5) (/Action {
 	[] /CheckConflicts /UserFiles Send
 } def) BO
-                [ 1 0 0 1 200 10 ] 140 20 4 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Locate Resource) DC
-                /HelpText (Press this button to locate a resource.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#1) (/Action {
+                        [ 1 0 0 1 200 10 ] 140 20 4 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Locate Resource) DC
+
+                        /HelpText (Press this button to locate a resource.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The close button. Action iconifies the stack; OnMouse tracks the press
+                    % inside the button's Path, showing it pressed while the mouse is down inside
+                    % it.
+                    /Button (#1) (/Action {
     NIL /IconifyStack MyStack Send
 } def
 
@@ -406,33 +537,48 @@ It lets you define the directori) (es from which resources are loaded. Resources
 	} if
     } ifelse
 } def) BO
-                [ 1 0 0 1 540 405 ] 20 20 4 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
-                /HelpText (This is the close button. Press this button to iconify the stack.) def
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
-                    1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
-                    4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
-                    8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
-                    true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
-                    true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
-                    0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
-                    14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
-                    -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
-                    Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
-                    1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
-                    MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
-                /Alternating? true def
-            DO ] def
-        DO /Card (OtherResources) () BO
-            [ 1 0 0 1 0 0 ] 0 0 5 #g null DG
-            /Objects [ /List (SystemResourceField) (/OnOpen {
+                        [ 1 0 0 1 540 405 ] 20 20 4 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+
+                        /HelpText (This is the close button. Press this button to iconify the stack.) def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
+                            1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
+                            4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
+                            8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
+                            true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
+                            true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
+                            0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
+                            14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
+                            -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
+                            Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
+                            1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
+                            MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
+
+                        /Alternating? true def
+                    DO
+                ] def
+            DO
+
+            % Card 2: the application and system resource directories.
+            /Card (OtherResources) () BO
+                [ 1 0 0 1 0 0 ] 0 0 5 #g null DG
+
+                /Objects [
+
+                    % The application and system resource directories, ApplicationResources then
+                    % SystemResources. Action lists the selected one's files in OtherFiles.
+                    /List (SystemResourceField) (/OnOpen {
    ResourceDirsChange
    Selected Action
 } def
@@ -452,80 +598,104 @@ It lets you define the directori) (es from which resources are loaded. Resources
 		0 get [exch /OtherFiles exch] /GetFiles ParentSend
 	} ifelse
 } def) BO
-                [ 1 0 0 1 65 230 ] 500 125 40 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
-                    (/usr/ui/work/HyperLook/stacks/misc) (/usr/ui/work/HyperLook/stacks/props)
-                    (/usr/ui/work/HyperLook/stacks/system) (/usr/ui/work/HyperLook/bin)
-                    (/usr/ui/work/HyperLook/src/HyperLook) ] () DC
-                /HelpText (This is the list of Application and System resource directories.) def
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (#24) () BO
-                [ 1 0 0 1 10 355 ] 530 30 40 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (Application and System Resources) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 65536 ] def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#26) (/Action {
+                        [ 1 0 0 1 65 230 ] 500 125 40 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                            (/usr/ui/work/HyperLook/stacks/misc) (/usr/ui/work/HyperLook/stacks/props)
+                            (/usr/ui/work/HyperLook/stacks/system) (/usr/ui/work/HyperLook/bin)
+                            (/usr/ui/work/HyperLook/src/HyperLook) ] () DC
+
+                        /HelpText (This is the list of Application and System resource directories.) def
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Application and System Resources".
+                    /Text (#24) () BO
+                        [ 1 0 0 1 10 355 ] 530 30 40 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (Application and System Resources) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 65536 ] def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % User Resources: back to the first card.
+                    /Button (#26) (/Action {
 	[ /UserResources] /GotoCard ParentSend
 } def) BO
-                [ 1 0 0 1 350 10 ] 120 20 40 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (User Resources) DC
-                /HelpText (Press this button to get back to the user resources.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Text (#6) () BO
-                [ 1 0 0 1 10 190 ] 330 30 40 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (Application and System Resource Files) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 65536 ] def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /List (OtherFiles) (/Action2{
+                        [ 1 0 0 1 350 10 ] 120 20 40 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (User Resources) DC
+
+                        /HelpText (Press this button to get back to the user resources.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The label "Application and System Resource Files".
+                    /Text (#6) () BO
+                        [ 1 0 0 1 10 190 ] 330 30 40 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (Application and System Resource Files) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 65536 ] def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The files in the selected directory, working as UserFiles does.
+                    /List (OtherFiles) (/Action2{
 	0 get
 	[ exch] /ProcessFile ParentSend
 } def
@@ -546,47 +716,70 @@ It lets you define the directori) (es from which resources are loaded. Resources
 	[[]] /SetValue /Conflicts Send
 	[ /LocateResource] /GotoCard ParentSend
 } def) BO
-                [ 1 0 0 1 65 40 ] 500 130 40 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
-                    (ButtonIdeas.stack) (Clocks.stack) (HyperLookInfo.stack) (Notepad.stack)
-                    (PrinterQueue.stack) (TuringInfo.stack) (UserRequest.stack) ] () DC
-                /HelpText
-                    (This is the list of resources in the selected application or system resource directory.)
-                    def
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#7) (/Action {
+                        [ 1 0 0 1 65 40 ] 500 130 40 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                            (ButtonIdeas.stack) (Clocks.stack) (HyperLookInfo.stack) (Notepad.stack)
+                            (PrinterQueue.stack) (TuringInfo.stack) (UserRequest.stack) ] () DC
+
+                        /HelpText
+                        (This is the list of resources in the selected application or system resource directory.)
+                        def
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Locate Resource: CheckConflicts in OtherFiles.
+                    /Button (#7) (/Action {
 	[] /CheckConflicts /OtherFiles Send
 } def) BO
-                [ 1 0 0 1 200 10 ] 140 20 40 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Locate Resource) DC
-                /HelpText (Press this button to locate a resource.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO /Card (LocateResource) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#3) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /List (Conflicts) (/Action2{
+                        [ 1 0 0 1 200 10 ] 140 20 40 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Locate Resource) DC
+
+                        /HelpText (Press this button to locate a resource.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+
+            % Card 3: locate a resource.
+            /Card (LocateResource) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its own background.
+                /BackGround (#3) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The other files matching the resource name, the ones the first hides. Click
+                    % identifies, double click opens.
+                    /List (Conflicts) (/Action2{
 	0 get
 	[ exch] /ProcessFile ParentSend
 } def
@@ -595,23 +788,31 @@ It lets you define the directori) (es from which resources are loaded. Resources
 	0 get
 	[ exch ] /IdentifyFile ParentSend
 } def) BO
-                [ 1 0 0 1 65 40 ] 500 185 47 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
-                    (/usr/ui/work/HyperLook/stacks/system/system.stack) ] () DC
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ ] def
-                /Exclusive? true def
-                /Required? false def
-                /Boxed? true def
-                /Editable? false def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (IconifyButton) (/Action {	% --
+                        [ 1 0 0 1 65 40 ] 500 185 47 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                            (/usr/ui/work/HyperLook/stacks/system/system.stack) ] () DC
+
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ ] def
+                        /Exclusive? true def
+                        /Required? false def
+                        /Boxed? true def
+                        /Editable? false def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The close button. Action iconifies the stack; OnMouse tracks the press
+                    % inside the button's Path, showing it pressed while the mouse is down inside
+                    % it.
+                    /Button (IconifyButton) (/Action {	% --
 	NIL /IconifyStack MyStack Send
 } def
 
@@ -628,52 +829,71 @@ It lets you define the directori) (es from which resources are loaded. Resources
 		} ifelse
 	} if
 } def) BO
-                [ 1 0 0 1 543 406 ] 20 20 47 #g null DG
-                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 14 def
-                /ButtonType /Drawing def
-                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
-                    1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
-                    4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
-                    8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
-                    true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
-                    true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
-                    0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
-                    14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
-                    -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
-                    Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
-                    1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
-                    MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
-                /Alternating? true def
-            DO /Text (#13) () BO
-                [ 1 0 0 1 10 360 ] 240 30 47 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (Resource File:) () DC
-                /HelpText
-                    (Enter the resource file name here. Don't enter a path name, just enter the file name.)
-                    def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 65536 ] def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (ResFile) (/Action {
+                        [ 1 0 0 1 543 406 ] 20 20 47 #g null DG
+                        /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Drawing def
+
+                        % Its picture (BD ... ED).
+                        /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh
+                            1 DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX
+                            4 0 12 12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8
+                            8 true Bl false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2
+                            true Bl true Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl
+                            true Wh 1 0 LI MX 1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1
+                            0 LI MX 11 8 3 0 true Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8
+                            14 0 -3 true Bl true Wh 1 0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2
+                            -4 true Bl true Wh 1 0 LI MX 9 5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true
+                            Bl true Wh 1 0 LI MX 7 9 2 -2 true Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh
+                            1 0 LI MX 0 16 6 -6 true Bl false Wh 1 0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI
+                            MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ] 336 472 ME ED def
+
+                        /Alternating? true def
+                    DO
+
+                    % The label "Resource File:".
+                    /Text (#13) () BO
+                        [ 1 0 0 1 10 360 ] 240 30 47 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (Resource File:) () DC
+
+                        /HelpText
+                        (Enter the resource file name here. Don't enter a path name, just enter the file name.)
+                        def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 65536 ] def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The resource file name to look for. Action ( name -- ) searches, or clears
+                    % the results for an empty name; DoSearch searches for the name in the field.
+                    % CheckConflicts ( filename -- ) lists every resource directory (ResourceDirs,
+                    % in search order) with its own GetFiles ( directory -- [files] ), collects
+                    % the full paths of the matches, shows the first as Resource Used and the rest
+                    % in Conflicts, or beeps if there is none.
+                    /Field (ResFile) (/Action {
 	dup \(\) ne
 	{
 		  CheckConflicts
@@ -744,43 +964,59 @@ dictend pop
 	pop pop
 	] 
 } def) BO
-                [ 1 0 0 1 60 340 ] 505 25 47 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true true (system.stack) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (#8) () BO
-                [ 1 0 0 1 10 280 ] 240 30 47 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (Resource Used:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 65536 ] def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Used) (/Action {
+                        [ 1 0 0 1 60 340 ] 505 25 47 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true true (system.stack) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Resource Used:".
+                    /Text (#8) () BO
+                        [ 1 0 0 1 10 280 ] 240 30 47 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (Resource Used:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 65536 ] def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The file that is used for the resource, the first match.
+                    %
+                    % Possible bug (Claude): its Action sends /CheckConflicts to its parent, but
+                    % CheckConflicts is defined in the ResFile field, not in the card or the
+                    % stack.
+                    /Field (Used) (/Action {
 	dup \(\) ne
 	{
 		[ exch ] /CheckConflicts ParentSend
@@ -796,106 +1032,142 @@ dictend pop
 /DoSearch {
 	Value Action
 } def) BO
-                [ 1 0 0 1 65 255 ] 500 25 47 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
-                    (/users/arthur/stacks/system.stack) () DC
-                /HelpText (This is the full path name of the resource file that is used.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? true def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#10) (/Action {
+                        [ 1 0 0 1 65 255 ] 500 25 47 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
+                        (/users/arthur/stacks/system.stack) () DC
+
+                        /HelpText (This is the full path name of the resource file that is used.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Search: DoSearch in ResFile.
+                    /Button (#10) (/Action {
    	[] /DoSearch /ResFile Send
 } def) BO
-                [ 1 0 0 1 475 310 ] 85 20 47 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Search) DC
-                /HelpText (Press this button to start the search.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Text (#11) () BO
-                [ 1 0 0 1 10 225 ] 275 25 47 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (Other Matching Resources:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 65536 ] def
-                /EditLines 1 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (LocFeedback) () BO
-                [ 1 0 0 1 160 280 ] 395 25 47 #g null DG
-                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#16) (/Action {
+                        [ 1 0 0 1 475 310 ] 85 20 47 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false 0 (Search) DC
+
+                        /HelpText (Press this button to start the search.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The label "Other Matching Resources:".
+                    /Text (#11) () BO
+                        [ 1 0 0 1 10 225 ] 275 25 47 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (Other Matching Resources:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 65536 ] def
+                        /EditLines 1 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The search's feedback: "Searching ...", or that nothing was found.
+                    /Field (LocFeedback) () BO
+                        [ 1 0 0 1 160 280 ] 395 25 47 #g null DG
+                        /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false () () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % User Resources: goes to the first card.
+                    /Button (#16) (/Action {
 	[ /UserResources ] /GotoCard ParentSend
 } def) BO
-                [ 1 0 0 1 220 10 ] 120 20 47 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (User Resources) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#17) (/Action {
+                        [ 1 0 0 1 220 10 ] 120 20 47 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (User Resources) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Other Resources: goes to the second card.
+                    /Button (#17) (/Action {
 	[ /OtherResources] /GotoCard ParentSend
 } def) BO
-                [ 1 0 0 1 350 10 ] 120 20 47 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Other Resources) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 350 10 ] 120 20 47 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Other Resources) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (cathy) def
         /Cdate (Thu 23 Jan 1992 16:51) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 578 432 false Bl false Wh 1 DR [ MX 0 0 578 432 false Bl true 1 0.87
             0.75 1 RE MX 12.16 399.2 137.464 26.3999 true 1 0.75 0.75 false Wh 1 /Times-Italic /Left
             [ (Resource Manager) ] TE MX 14 401.2 137.464 26.3999 true 1 0 0 false Wh 1
@@ -903,6 +1175,7 @@ dictend pop
             0.5 1 0 LI MX 298 0 280 172 false Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 390
             0 188 112 false Bl true 1 0.5 0.5 1 [ 0 0 188 0 188 112 ] PO MX 0 0 578 432 true Bl
             false Wh 1 RE ] 14 270 ME ED def
+
         /StackPath { 0 0 moveto 0 433 lineto 579 433 lineto 579 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -912,4 +1185,5 @@ dictend pop
         /ScreenY 265 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

@@ -2,8 +2,25 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Help.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% Help is the window that shows an object's help text. Pressing the Help key over any object
+% (or choosing Help from the stack menu) makes HyperLook find the object's HelpText, or its
+% parent's, and send this stack /Init with it.
+%
+% Init puts the text in the HelpText text object, shows the stack modally in /Help mode next to
+% the mouse, and tells the Pict button to Grab: Pict copies the patch of the screen around the
+% mouse (LastX LastY) into a canvas and draws it in an oval with a handle, a magnifying glass
+% showing where you asked for help. Done hides the stack; Info shows the HyperLookInfo stack.
+%
+% Each object here has a HelpText too, so asking for help on the help window explains it.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. Init ( text|string -- ) shows the text, the stack and the magnified spot. OnOpen
+    % does nothing (it overrides an inherited one).
     /Stack (Help) (/Init {	% text|string --
 	[exch] /SetValue /HelpText Send
 	MyStack /Help ShowModalStack
@@ -12,89 +29,131 @@
 
 /OnOpen {} def) BO
         [ 1 0 0 1 0 0 ] 599 346 null null DG
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /SelectColor 1 0 0 rgbcolor def
-            /ResizeColor 0 0 0 rgbcolor def
-            /CenterColor 0 0 0 rgbcolor def
-            /DragColor 1 0 0 rgbcolor def
-            /EditInvisible? true def
-            /EditorGrid 1 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (HomeCard) (/HelpText
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /SelectColor 1 0 0 rgbcolor def
+                /ResizeColor 0 0 0 rgbcolor def
+                /CenterColor 0 0 0 rgbcolor def
+                /DragColor 1 0 0 rgbcolor def
+                /EditInvisible? true def
+                /EditorGrid 1 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card. Its script sets its own HelpText.
+            /Card (HomeCard) (/HelpText
 \(This is the help stack.\)
 def) BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /HelpText (This is the help stack.) def
-            /Objects [ /Button (#2) (/Action {	% --
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+                /HelpText (This is the help stack.) def
+
+                /Objects [
+
+                    % Done: hides the help window.
+                    /Button (#2) (/Action {	% --
 	MyStack HideStack 
 } def
 
 /HelpText
 \(Press this button to dismiss the help window.\)
 def) BO
-                [ 1 0 0 1 512 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-                /HelpText (Press this button to dismiss the help window.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Text (HelpText) (/HelpText
+                        [ 1 0 0 1 512 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+
+                        /HelpText (Press this button to dismiss the help window.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The help text. Its saved value is the last help shown when the stack was
+                    % saved (the Turing logo's).
+                    /Text (HelpText) (/HelpText
 \(This is where you read the help text, like you're doing right now.\)
 def) BO
-                [ 1 0 0 1 143 39 ] 435 255 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (This is the logo of the Turing Institute.
+                        [ 1 0 0 1 143 39 ] 435 255 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false (This is the logo of the Turing Institute.
 
 --
 This is a drawing button. Use the left mouse button.
 ) () DC
-                /HelpText (This is where you read the help text, like you're doing right now.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 42 43 46 99 65536 ] def
-                /EditLines 15 def
-                /Scroll? true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? true def
-                /EditAutoIndent? false def
-                /Adjust /Left def
-                /ScrollColor 0.81 0.81 0.81 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#3) (/Action {	% --
+
+                        /HelpText (This is where you read the help text, like you're doing right now.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 42 43 46 99 65536 ] def
+                        /EditLines 15 def
+                        /Scroll? true def
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /EditAutoIndent? false def
+                        /Adjust /Left def
+                        /ScrollColor 0.81 0.81 0.81 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Info: shows the HyperLookInfo stack.
+                    /Button (#3) (/Action {	% --
 	/HyperLookInfo ShowStack
 } def
 
 /HelpText
 \(Press this button for HyperLook info.\)
 def) BO
-                [ 1 0 0 1 427 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Info) DC
-                /HelpText (Press this button for HyperLook info.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (Pict) (/CV null def
+                        [ 1 0 0 1 427 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Info) DC
+
+                        /HelpText (Press this button for HyperLook info.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The magnifying glass. CV is the grabbed piece of screen. Grab ( -- ) copies
+                    % the area of the frame buffer centred on the mouse, the size of the button,
+                    % and asks for a redraw. Draw fills an oval with the picture (or the fill
+                    % color when there is none), strokes its rim and draws an arc as a highlight.
+                    % OnMouse beeps: it is a picture, not a button.
+                    /Button (Pict) (/CV null def
 
 /Grab {	% --
 	hlframebuffer setcanvas LastX LastY
@@ -124,23 +183,31 @@ def) BO
 } def
 
 /OnMouse {beep} def) BO
-                [ 1 0 0 1 47 211 ] 69 69 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
-                /HelpText (This the help magnifying class.
+                        [ 1 0 0 1 47 211 ] 69 69 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Button) DC
+
+                        /HelpText (This the help magnifying class.
 It is shows the mouse location when you ask for help.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 25 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 25 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (?) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 598 344 false Bl false Wh 1 DR [ MX 0 0 598 344 true Bl false Wh 1 [
             30 344 598 344 598 0 30 0 30 182 11 163 0 174 30 204 ] PO MX 30 0 568 344 false Bl true
             1 0.87 0.75 1 RE MX 196 312 394 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 318 0 280 172
@@ -187,6 +254,7 @@ systemdict /shareddict known {
 
 grestore setmatrix setmatrix grestore grestore MX setmatrix end
 ) ] ] null [ ] EPS2 ] 98 464 ME ED def
+
         /StackPath {
             30 205 moveto
             0 175 lineto
@@ -206,4 +274,5 @@ grestore setmatrix setmatrix grestore grestore MX setmatrix end
         /ScreenY 548 def
         /MinWidth 300 def
         /MinHeight 200 def
-    DO HLEND
+    DO
+HLEND

@@ -2,8 +2,31 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Confirm.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% Confirm is HyperLook's modal yes/no question box: a question and Yes and No buttons. The
+% system's Confirm calls and any stack can use it:
+%
+%   (Question?) /Init /Confirm Send
+%       shows the question modally; Yes sends the asking object /ConfirmYes, No sends it
+%       /ConfirmNo.
+%   (Question?) yes no /InitResponse /Confirm Send
+%       the same with other responses. A response that is a name is sent to the asker as a
+%       message (NIL name asker Send); anything else, such as a procedure, is sent to it as
+%       /DoIt with the response as argument; null sends nothing.
+%
+% InitResponse remembers the sender in TARGET. Yes and No hide the stack first, pause so the
+% screen settles, then respond. OnClose forgets TARGET.
+%
+% One card: the Message text, and the No and Yes buttons, which call the stack's No and Yes.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. TARGET is the object that asked, ConfirmYes and ConfirmNo the responses it chose.
+    % InitResponse ( text yes no -- ), Init ( text -- ), Respond ( target response -- ), Yes, No,
+    % OnClose.
     /Stack (Confirm) (/TARGET null def
 /ConfirmNo null def
 /ConfirmYes null def
@@ -45,76 +68,115 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 353 134 null null DG
         /HelpText
-            (This stack is used to ask you questions. Read the question carefully and press the 'Yes' or 'No' button.)
-            def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (HomeCard) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Text (Message) () BO
-                [ 1 0 0 1 15 35 ] 325 60 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (Throw away changes to the help text of Button\(IconifyButton\)) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 39 65536 ] def
-                /EditLines 3 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.81 0.81 0.81 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#1) (/Action {	% --
+        (This stack is used to ask you questions. Read the question carefully and press the 'Yes' or 'No' button.)
+        def
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (HomeCard) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The question, set by InitResponse.
+                    /Text (Message) () BO
+                        [ 1 0 0 1 15 35 ] 325 60 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (Throw away changes to the help text of Button\(IconifyButton\)) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 39 65536 ] def
+                        /EditLines 3 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.81 0.81 0.81 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % No: calls the stack's No.
+                    /Button (#1) (/Action {	% --
 	NIL /No ParentSend
 } def) BO
-                [ 1 0 0 1 181 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#2) (/Action {	% --
+                        [ 1 0 0 1 181 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Yes: calls the stack's Yes.
+                    /Button (#2) (/Action {	% --
 	NIL /Yes ParentSend
 } def) BO
-                [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Thu 3 Aug 1989 11:40) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border, the background and the title "Confirm" with its
+        % shadow and rule.
         /StackShape BD MX 0 0 352 132 false Bl false Wh 1 DR [ MX 0 0 352 132 true Bl true 1 0.75
             0.5 1 RE MX 10 102 60.0114 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (Confirm) ] TE MX 8 100 336 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 104 60.0114
             26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Confirm) ] TE ] 72 476 ME ED def
+
         /StackPath { 0 0 moveto 0 133 lineto 353 133 lineto 353 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -124,4 +186,5 @@
         /ScreenY 735 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

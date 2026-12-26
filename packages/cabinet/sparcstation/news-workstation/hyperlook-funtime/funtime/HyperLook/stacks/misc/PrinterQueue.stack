@@ -2,16 +2,37 @@
 %
 % Funtime source. Shipped plain in runtime/HyperLook1.5-runtime/stacks/misc/PrinterQueue.stack;
 % decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
+%
+% PrinterQueue shows a printer's queue and removes jobs from it (manual, "Specifying a Printer",
+% figure 52), opened from the system stack's Tools pull-down. Enter the printer name, or pick it
+% from the pull-down, and the queue is read with `lpq -PNAME` through a pipe; Remove runs
+% `lprm -PNAME JOB` for the selected job. Auto refresh rereads the queue every 15 seconds while
+% the stack is open.
+%
+% The q list does the work: Reset puts the command in the status field, reads lpq's lines, and
+% if the second line is lpq's "Rank Owner Job Files" header, shows the first line (the
+% printer's status) in the status field and the jobs, the lines after the header, in the list,
+% keeping the selection. The Time field shows when it was last read.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 % HyperLook stack (c)1992 Turing Institute
 % Creator: arthur
 1.5 HLBEGIN
+
+    % The stack, with no script of its own.
     /Stack (PrinterQueue) () BO
         [ 1 0 0 1 0 0 ] 505 266 null null DG
         /HelpText (This stack lets you examine the printer queue.
 Enter the printer name at the top and press 
 'Refresh'.) def
-        /Objects [ /Button (#IconifyButton) (/Action {	% --
+
+        /Objects [
+
+            % The close button. Action iconifies the stack; OnMouse tracks the press inside the
+            % button's Path, showing it pressed while the mouse is down inside it.
+            /Button (#IconifyButton) (/Action {	% --
 	NIL /IconifyStack MyStack Send
 } def
 
@@ -28,61 +49,94 @@ Enter the printer name at the top and press
 		} ifelse
 	} if
 } def) BO
-            [ 1 0 0 1 472 236 ] 20 20 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
-            /HelpText (This is the close button. Click here to iconify the stack.) def
-            /GlueN true def
-            /GlueE true def
-            /GlueS false def
-            /GlueW false def
-            /Round 10 def
-            /ButtonWidth 14 def
-            /ButtonType /Drawing def
-            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
-                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
-                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
-                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
-                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
-                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
-                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
-                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
-                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
-                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
-                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
-                336 472 ME ED def
-            /Alternating? true def
-        DO /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /SelectColor 1 0 0 rgbcolor def
-            /ResizeColor 0 0 0 rgbcolor def
-            /CenterColor 0 0 0 rgbcolor def
-            /DragColor 1 0 0 rgbcolor def
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Button (#3) (/Action {	% --
-	MyStack HideStack
-} def) BO
-                [ 1 0 0 1 410 10 ] 80 20 28 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Done) DC
-                /HelpText (Dismiss this stack.) def
-                /GlueN false def
-                /GlueE false def
+                [ 1 0 0 1 472 236 ] 20 20 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 () DC
+
+                /HelpText (This is the close button. Click here to iconify the stack.) def
+
+                /GlueN true def
+                /GlueE true def
                 /GlueS false def
                 /GlueW false def
-                /Round 0 def
+
+                /Round 10 def
                 /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#4) (/Timer null def
+                /ButtonType /Drawing def
+
+                % Its picture (BD ... ED).
+                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                    DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                    12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                    false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                    Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                    1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                    Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                    0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                    5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                    Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                    0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                    336 472 ME ED def
+
+                /Alternating? true def
+            DO
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /SelectColor 1 0 0 rgbcolor def
+                /ResizeColor 0 0 0 rgbcolor def
+                /CenterColor 0 0 0 rgbcolor def
+                /DragColor 1 0 0 rgbcolor def
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % Done: hides the stack.
+                    /Button (#3) (/Action {	% --
+	MyStack HideStack
+} def) BO
+                        [ 1 0 0 1 410 10 ] 80 20 28 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Done) DC
+
+                        /HelpText (Dismiss this stack.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Auto refresh, a check box. Turned on (Action with a non-zero value) it
+                    % starts a timer that sends q /Reset every DelaySeconds (15); turned off, or
+                    % when the stack closes, the timer stops. It starts off each time the stack
+                    % opens.
+                    /Button (#4) (/Timer null def
 /DelaySeconds	15 def
 
 /OnClose {	% --
@@ -103,145 +157,203 @@ Enter the printer name at the top and press
     		StartTimer /Timer exch def
 	} {OnClose} ifelse
 } def) BO
-                [ 1 0 0 1 15 10 ] 127 25 28 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Auto refresh) DC
-                /HelpText
-                    (Auto refresh causes the printer queue list to be refreshed every 15 seconds or so.)
-                    def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 10 def
-                /ButtonWidth 10 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /Button (#6) (/Action {	% --
+                        [ 1 0 0 1 15 10 ] 127 25 28 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (Auto refresh) DC
+
+                        /HelpText
+                        (Auto refresh causes the printer queue list to be refreshed every 15 seconds or so.)
+                        def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 10 def
+                        /ButtonWidth 10 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % refresh: rereads the queue now.
+                    /Button (#6) (/Action {	% --
 	NIL /Reset /q Send
 } def) BO
-                [ 1 0 0 1 320 10 ] 80 20 28 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (refresh) DC
-                /HelpText (Refresh the printer queue list.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Field (#9) () BO
-                [ 1 0 0 1 15 210 ] 210 20 28 #g null DG
-                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
-                    (Rank     Owner         Job   Files) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Time) (/OnOpen {\(\) SetValue} def
+                        [ 1 0 0 1 320 10 ] 80 20 28 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (refresh) DC
+
+                        /HelpText (Refresh the printer queue list.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The column heading, as lpq prints it.
+                    /Field (#9) () BO
+                        [ 1 0 0 1 15 210 ] 210 20 28 #g null DG
+                        /LucidaSans-Bold 10 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
+                        (Rank     Owner         Job   Files) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The time the queue was last read (Reset, SystemTm); empty when the stack
+                    % opens.
+                    /Field (Time) (/OnOpen {\(\) SetValue} def
 /Reset {SystemTm SetValue} def) BO
-                [ 1 0 0 1 345 210 ] 145 20 28 #g null DG
-                /LucidaSans-Bold 10 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false (14:24:26) ()
-                    DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /PullDown (Printers) (/Action {	% --
+                        [ 1 0 0 1 345 210 ] 145 20 28 #g null DG
+                        /LucidaSans-Bold 10 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false (14:24:26) ()
+                        DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The pull-down of printer names; choosing one puts it in the printer field,
+                    % which rereads the queue.
+                    /PullDown (Printers) (/Action {	% --
 	[exch] /SetValue /printer Send
 } def) BO
-                [ 1 0 0 1 260 230 ] 95 20 28 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [ (lw) (lw2) ]
-                    (lw2) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /ShadowSize 3 def
-                /ShadowColor 0.6 0.6 0.6 rgbcolor def
-                /MenuFillColor 1 1 1 rgbcolor def
-                /SetLabel? true def
-                /MenuFontName /LucidaSans def
-                /MenuFontSize 14 def
-            DO /Field (Status) () BO
-                [ 1 0 0 1 15 35 ] 340 25 28 #g null DG
-                /LucidaSans-Italic 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
-                    (waiting for lw2 to become ready \(offline ?\)) () DC
-                /HelpText (This is the status field.
+                        [ 1 0 0 1 260 230 ] 95 20 28 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [ (lw) (lw2) ]
+                        (lw2) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /ShadowSize 3 def
+                        /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                        /MenuFillColor 1 1 1 rgbcolor def
+                        /SetLabel? true def
+                        /MenuFontName /LucidaSans def
+                        /MenuFontSize 14 def
+                    DO
+
+                    % The status field: the command being run, then the printer's status line from
+                    % lpq.
+                    /Field (Status) () BO
+                        [ 1 0 0 1 15 35 ] 340 25 28 #g null DG
+                        /LucidaSans-Italic 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false
+                        (waiting for lw2 to become ready \(offline ?\)) () DC
+
+                        /HelpText (This is the status field.
 Messages are displayed here.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (printer) (/SetValue {	% --
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The printer name. Setting it (SetValue) or Return (Action) rereads the
+                    % queue.
+                    /Field (printer) (/SetValue {	% --
 	/SetValue super send Action
 } def
 
 /Action {	% --
 	NIL /Reset /q Send
 } def) BO
-                [ 1 0 0 1 135 225 ] 110 30 28 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true true (lw2) () DC
-                /HelpText (Enter the printer name here.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#2) (/Action {	% --
+                        [ 1 0 0 1 135 225 ] 110 30 28 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true true (lw2) () DC
+
+                        /HelpText (Enter the printer name here.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Remove: removes the selected job (q /Remove).
+                    /Button (#2) (/Action {	% --
 	NIL /Remove /q Send
 } def) BO
-                [ 1 0 0 1 230 10 ] 80 20 28 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Remove) DC
-                /HelpText (Remove a print job from the queue.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /List (q) (/Cmd {		% --
+                        [ 1 0 0 1 230 10 ] 80 20 28 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false 0 (Remove) DC
+
+                        /HelpText (Remove a print job from the queue.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The jobs. Cmd and RmCmd ( job -- ) make the lpq and lprm commands; theQ ( --
+                    % [lines] ) reads lpq's output; Reset reads and shows the queue; Remove takes
+                    % the third word of the selected line (the job number), runs lprm, shows its
+                    % first line of output and reads the queue again.
+                    %
+                    % Possible bug (Claude): Remove leaves the rest of the selected line (after
+                    % the job number) on the operand stack, and neither theQ nor Remove closes its
+                    % pipe.
+                    /List (q) (/Cmd {		% --
 	/Value /printer LookupObject send \(lpq -P%\) sprintf
 } def
 /RmCmd {	% job --
@@ -282,54 +394,69 @@ Messages are displayed here.) def
 } def
 
 /OnOpen {Reset} def) BO
-                [ 1 0 0 1 15 60 ] 475 150 28 #g null DG
-                /Courier 10 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
-                    (1st    hopkins    391  standard input                        338 bytes)
-                    (2nd    hopkins    392  finger.ps                             338 bytes)
-                    (3rd    kirsten    694   ...                                  781 bytes)
-                    (4th    tim        169  standard input                        75946 bytes) ] ()
-                    DC
-                /HelpText (This is the list of active jobs.
+                        [ 1 0 0 1 15 60 ] 475 150 28 #g null DG
+                        /Courier 10 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [
+                            (1st    hopkins    391  standard input                        338 bytes)
+                            (2nd    hopkins    392  finger.ps                             338 bytes)
+                            (3rd    kirsten    694   ...                                  781 bytes)
+                            (4th    tim        169  standard input                        75946 bytes) ] ()
+                        DC
+
+                        /HelpText (This is the list of active jobs.
 Press 'Refresh' to update the list.) def
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ ] def
-                /Exclusive? true def
-                /Required? false def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#1) () BO
-                [ 1 0 0 1 10 230 ] 125 25 28 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
-                    (PrinterQueue:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO ] def
-        DO ] def
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ ] def
+                        /Exclusive? true def
+                        /Required? false def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "PrinterQueue:".
+                    /Field (#1) () BO
+                        [ 1 0 0 1 10 230 ] 125 25 28 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
+                        (PrinterQueue:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Wed 13 May 1992 15:49) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 504 264 false Bl false Wh 1 DR [ MX 0 0 504 264 false Bl true 0.87
             0.87 0.87 1 RE MX 300 0 204 116 false Bl true 0.81 0.81 0.81 1 [ 0 0 204 0 204 116 ] PO
             MX 0 0 504 264 true Bl false Wh 1 RE ] 88 296 ME ED def
+
         /StackPath { 0 0 moveto 0 265 lineto 505 265 lineto 505 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -339,4 +466,5 @@ Press 'Refresh' to update the list.) def
         /ScreenY 27 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

@@ -2,8 +2,27 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/SaveStack.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% SaveStack is the Save As dialog for stacks: it saves a stack under a new name, in one of the
+% resource directories. The stack menu's Save As sends it /Init (and Save does too for an
+% untitled stack, or when a system stack cannot be saved in place).
+%
+% Init remembers the stack that asked in TARGET, fills the name field with its file's base name
+% without ".stack" (empty for an untitled stack) and the directory field with its directory,
+% selects the name and shows the dialog modally. The "?" pull-down offers the user and
+% application resource directories.
+%
+% Save (or Return in the name field) makes DIR/NAME.stack and sends the target
+% /SaveStackToFile with it; on success the dialog hides, otherwise the status line shows
+% SaveError. An empty name asks for one; Return in an empty field cancels.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. TARGET is the stack being saved. Init ( -- ), SaveStackNow ( -- ), OnClose
+    % forgets TARGET.
     /Stack (SaveStack) (/TARGET null def
 
 /Init {	% --
@@ -42,65 +61,107 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 417 158 null null DG
         /HelpText (This stack lets you save stacks under a new name.) def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Button (Cancel) (/Action {	% --
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % Cancel: hides the dialog without saving.
+                    /Button (Cancel) (/Action {	% --
 	MyStack HideStack 
 } def) BO
-                [ 1 0 0 1 235 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
-                /HelpText (Dismiss this dialog.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (Save) (/Action { % --
+                        [ 1 0 0 1 235 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+
+                        /HelpText (Dismiss this dialog.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Save: calls the stack's SaveStackNow.
+                    /Button (Save) (/Action { % --
 	NIL /SaveStackNow ParentSend
 } def) BO
-                [ 1 0 0 1 321 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Save) DC
-                /HelpText (Press this button to save the stack.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Field (#3) () BO
-                [ 1 0 0 1 5 95 ] 60 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Name:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (StackName) (/OnAscii {	% ch --
+                        [ 1 0 0 1 321 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Save) DC
+
+                        /HelpText (Press this button to save the stack.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The label "Name:".
+                    /Field (#3) () BO
+                        [ 1 0 0 1 5 95 ] 60 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Name:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The stack name, without .stack. OnAscii refuses characters that cannot be in
+                    % a stack's file name. Return (Action) presses Save, or Cancel when the field
+                    % is empty.
+                    %
+                    % Possible bug (Claude): OnAscii clears a field named Message, and this stack
+                    % has none (its message field is called status); copied from OpenStack.
+                    /Field (StackName) (/OnAscii {	% ch --
 	[\(\)] /SetValue /Message Send
 	\(/ .	\(\)#/\) 1 index arraycontains? not {
 		/OnAscii super send
@@ -112,60 +173,83 @@
 	NIL /Press 3 -1 roll Send
 }  def
  ) BO
-                [ 1 0 0 1 70 95 ] 325 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true (SaveStack) () DC
-                /HelpText (This is the name of the stack \(without the .stack extention\).) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 22 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#1) () BO
-                [ 1 0 0 1 10 65 ] 60 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Dir:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (dir) () BO
-                [ 1 0 0 1 100 65 ] 295 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (/users/arthur/stacks) () DC
-                /HelpText (This is the directory in which the stack is saved.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /PullDown (dirs) (/Action {	% dir --
+                        [ 1 0 0 1 70 95 ] 325 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true true (SaveStack) () DC
+
+                        /HelpText (This is the name of the stack \(without the .stack extention\).) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 22 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Dir:".
+                    /Field (#1) () BO
+                        [ 1 0 0 1 10 65 ] 60 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Dir:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The directory to save in, filled in by Init and by the dirs pull-down.
+                    /Field (dir) () BO
+                        [ 1 0 0 1 100 65 ] 295 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (/users/arthur/stacks) () DC
+
+                        /HelpText (This is the directory in which the stack is saved.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The "?" pull-down of directories: the user and application resource
+                    % directories (OnOpen). Choosing one puts it in the dir field.
+                    %
+                    % Possible bug (Claude): OnOpen's second part leaves a value on the stack
+                    % (LastDir Value ... arraycontains? not { pop ... } if leaves either the menu
+                    % entry or $HOME/stacks) and nothing uses it.
+                    /PullDown (dirs) (/Action {	% dir --
 	[exch] /SetValue /dir Send
 } def
 
@@ -175,49 +259,63 @@
 		pop \(HOME\) getenv \(/stacks\) append
 	} if
 } def) BO
-                [ 1 0 0 1 75 65 ] 20 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [
-                    (/tmp_mnt/users/arthur/stacks) (/users/arthur/stacks) ] (?) DC
-                /HelpText
-                    (This is the list of user resource directories in which you can save files.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /ShadowSize 3 def
-                /ShadowColor 0.4 0.4 0.4 rgbcolor def
-                /MenuFillColor 0.94 0.94 0.94 rgbcolor def
-                /SetLabel? false def
-                /MenuFontName /LucidaSans def
-                /MenuFontSize 14 def
-            DO /Field (status) () BO
-                [ 1 0 0 1 70 35 ] 325 25 2 #g null DG
-                /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (saving..)
-                    () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 75 65 ] 20 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false [
+                            (/tmp_mnt/users/arthur/stacks) (/users/arthur/stacks) ] (?) DC
+
+                        /HelpText
+                        (This is the list of user resource directories in which you can save files.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /ShadowSize 3 def
+                        /ShadowColor 0.4 0.4 0.4 rgbcolor def
+                        /MenuFillColor 0.94 0.94 0.94 rgbcolor def
+                        /SetLabel? false def
+                        /MenuFontName /LucidaSans def
+                        /MenuFontSize 14 def
+                    DO
+
+                    % The status line: saving, saved, SaveError, or a request to enter a name.
+                    /Field (status) () BO
+                        [ 1 0 0 1 70 35 ] 325 25 2 #g null DG
+                        /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (saving..)
+                        () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Fri 17 Jan 1992 18:35) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 416 156 false Bl false Wh 1 DR [ MX 0 0 416 156 true Bl true 1 0.75
             0.5 1 RE MX 10 126 77.4709 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (Save Stack) ] TE MX 8 124 396 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 128 77.4709
             26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Save Stack) ] TE ] 72 452 ME ED
-            def
+        def
         /StackPath { 0 0 moveto 0 157 lineto 417 157 lineto 417 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -227,4 +325,5 @@
         /ScreenY 711 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

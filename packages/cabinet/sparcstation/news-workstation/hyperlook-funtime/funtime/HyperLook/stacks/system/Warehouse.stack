@@ -2,8 +2,36 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/Warehouse.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% Warehouse, the object warehouse (manual, "Using the Object Warehouse", figure 104, and
+% "Creating Your Own Object Warehouse"): a stack of template objects to copy into your own
+% stacks. The stack editor's New menu has Show Warehouse.
+%
+% Copy an object from it with the clipboard, or press Install: that adds a submenu named after
+% this stack to the editor's New menu, with one item per template, and choosing an item makes a
+% new copy of that object (NewTemplateObj, through OnEditorMenu). The templates are the objects
+% on the cards whose names do not start with "#"; the name is the menu item, so templates are
+% named for what they are. The Install button works in any stack: copy it into your own stack of
+% templates, one card per set of related objects, to make your own warehouse.
+%
+% Cards:
+%   General   the explanation, and the button templates: SquareButton, RoundButton, CheckBox,
+%             SmallCheckBox
+%   Buttons   (named so, but it holds the text templates) labels left and right, a Field and a
+%             NumberField, EditableText and StaticText, and the stack title StackName and the
+%             card counter CardNr, ready-made parts of a stack's frame
+%   #3        a font pull-down and font list (filled from the system's FontList), horizontal and
+%             vertical scroll bars, a value slider, a ColorSelect
+%
+% Stack-level objects: the close button, Done and Install; the background has previous and next
+% card buttons.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack, with no script of its own.
     /Stack (Warehouse) () BO
         [ 1 0 0 1 0 0 ] 501 334 null null DG
         /HelpText [ (This stack contains template objects. When you click on the 'Ins)
@@ -11,7 +39,12 @@
             (e 'New' menu. This will allow you to copy the template objects o)
             (f this stack into your own stack. Feel free to add your own cust)
             (omized objects to this stack.) ] MS def
-        /Objects [ /Button (IconifyButton) (/Action {	% --
+
+        /Objects [
+
+            % The close button. Action iconifies the stack; OnMouse tracks the press inside the
+            % button's Path, showing it pressed while the mouse is down inside it.
+            /Button (IconifyButton) (/Action {	% --
 	NIL /IconifyStack MyStack Send
 } def
 
@@ -28,43 +61,60 @@
 		} ifelse
 	} if
 } def) BO
-            [ 1 0 0 1 458 311 ] 20 20 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
-            /GlueN true def
-            /GlueE true def
-            /GlueS false def
-            /GlueW false def
-            /Round 10 def
-            /ButtonWidth 14 def
-            /ButtonType /Drawing def
-            /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
-                DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
-                12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
-                false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
-                Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
-                1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
-                Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
-                0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
-                5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
-                Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
-                0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
-                336 472 ME ED def
-            /Alternating? true def
-        DO /Button (#5) (/Action {	% --
+                [ 1 0 0 1 458 311 ] 20 20 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 () DC
+
+                /GlueN true def
+                /GlueE true def
+                /GlueS false def
+                /GlueW false def
+
+                /Round 10 def
+                /ButtonWidth 14 def
+                /ButtonType /Drawing def
+
+                % Its picture (BD ... ED).
+                /DrawingData BD MX 0 0 17 16 false Bl false Wh 1 DR [ MX 0 0 16 16 false Bl false Wh 1
+                    DR [ MX 4 4 8 8 true Bl false Wh 1 0 LI MX 8 0 8 8 true Bl false Wh 1 0 LI MX 4 0 12
+                    12 true Bl false Wh 1 0 LI MX 0 4 12 12 true Bl false Wh 1 0 LI MX 0 8 8 8 true Bl
+                    false Wh 1 0 LI ] ME MX 1 0 16 16 false Bl false Wh 1 DR [ MX 1 5 4 2 true Bl true
+                    Wh 1 0 LI MX 11 9 4 2 true Bl true Wh 1 0 LI MX 11 7 4 -2 true Bl true Wh 1 0 LI MX
+                    1 11 4 -2 true Bl true Wh 1 0 LI MX 2 8 3 0 true Bl true Wh 1 0 LI MX 11 8 3 0 true
+                    Bl true Wh 1 0 LI MX 8 5 0 -3 true Bl true Wh 1 0 LI MX 8 14 0 -3 true Bl true Wh 1
+                    0 LI MX 11 15 -2 -4 true Bl true Wh 1 0 LI MX 7 5 -2 -4 true Bl true Wh 1 0 LI MX 9
+                    5 2 -4 true Bl true Wh 1 0 LI MX 5 15 2 -4 true Bl true Wh 1 0 LI MX 7 9 2 -2 true
+                    Bl true Bl 1 OV MX 10 6 6 -6 true Bl false Wh 1 0 LI MX 0 16 6 -6 true Bl false Wh 1
+                    0 LI MX 0 0 6 6 true Bl false Wh 1 0 LI MX 10 10 6 6 true Bl false Wh 1 0 LI ] ME ]
+                    336 472 ME ED def
+
+                /Alternating? true def
+            DO
+
+            % Done: hides the stack.
+            /Button (#5) (/Action {	% --
 	MyStack HideStack
 } def) BO
-            [ 1 0 0 1 405 10 ] 75 20 0 #g null DG
-            /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
-            /HelpText (Dismiss this stack.) def
-            /GlueN false def
-            /GlueE false def
-            /GlueS false def
-            /GlueW false def
-            /Round 0 def
-            /ButtonWidth 14 def
-            /ButtonType /Push def
-            /DrawingData null def
-        DO /Button (#1) (/Action {	% --
+                [ 1 0 0 1 405 10 ] 75 20 0 #g null DG
+                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Done) DC
+
+                /HelpText (Dismiss this stack.) def
+
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO
+
+            % Install. Action collects the names of every card's objects, skipping "#" names, each
+            % card's sorted, makes an HLMenu whose items send [stack name] /NewTemplateObj to the
+            % editor (OnEditorMenu), and adds it to the editor's New menu under the stack's name
+            % (AddToEditorNewMenu).
+            /Button (#1) (/Action {	% --
 	[] MyStack /CardList get {
 		[exch /Objects get {
 			/ObjectName get dup length string cvs dup
@@ -79,201 +129,290 @@
 	MyStack /ObjectName get \(%\) sprintf
 	exch AddToEditorNewMenu
 } def) BO
-            [ 1 0 0 1 320 10 ] 75 20 0 #g null DG
-            /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Install) DC
-            /HelpText [ (Press this button to add the Objects on this stack will be added)
-                ( to the 'New' menu. This will allow you to copy the template obj)
-                (ects of this stack into your own stack.) ] MS def
-            /GlueN false def
-            /GlueE false def
-            /GlueS false def
-            /GlueW false def
-            /Round 0 def
-            /ButtonWidth 14 def
-            /ButtonType /Push def
-            /DrawingData null def
-        DO /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (General) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ /Button (NextButton) (/Action {	% --
+                [ 1 0 0 1 320 10 ] 75 20 0 #g null DG
+                /LucidaSans 12 0 0 0 rgbcolor 1 0.75 0.75 rgbcolor true false 0 (Install) DC
+
+                /HelpText [ (Press this button to add the Objects on this stack will be added)
+                    ( to the 'New' menu. This will allow you to copy the template obj)
+                    (ects of this stack into your own stack.) ] MS def
+
+                /GlueN false def
+                /GlueE false def
+                /GlueS false def
+                /GlueW false def
+
+                /Round 0 def
+                /ButtonWidth 14 def
+                /ButtonType /Push def
+                /DrawingData null def
+            DO
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % Card 1, General: the explanation and the button templates.
+            /Card (General) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % The background shared by the cards: the previous and next buttons (background
+                % objects are not templates, Install looks only at the cards).
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [
+
+                        % Next card.
+                        /Button (NextButton) (/Action {	% --
 	NIL /GoNextCard ParentSend 
 } def) BO
-                    [ 1 0 0 1 55 20 ] 35 40 31 #g null DG
-                    /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (NextButton) DC
-                    /HelpText
-                        (This is a next button. It takes you to the next card of the stack. Use the left mouse button.)
-                        def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS true def
-                    /GlueW true def
-                    /Round 10 def
-                    /ButtonWidth 14 def
-                    /ButtonType /Drawing def
-                    /DrawingData BD MX 0 0 32 36 false Bl false Wh 1 DR [ MX 0 0 32 32 false Bl true
-                        0.5 0.5 0.5 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO MX 0 4 32 32 true Bl
-                        true 0.94 0.94 0.94 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO ] 336 464 ME
-                        ED def
-                DO /Button (PreviousButton) (/Action {	% --
+                            [ 1 0 0 1 55 20 ] 35 40 31 #g null DG
+                            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (NextButton) DC
+
+                            /HelpText
+                            (This is a next button. It takes you to the next card of the stack. Use the left mouse button.)
+                            def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS true def
+                            /GlueW true def
+
+                            /Round 10 def
+                            /ButtonWidth 14 def
+                            /ButtonType /Drawing def
+
+                            % Its picture (BD ... ED).
+                            /DrawingData BD MX 0 0 32 36 false Bl false Wh 1 DR [ MX 0 0 32 32 false Bl true
+                                0.5 0.5 0.5 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO MX 0 4 32 32 true Bl
+                                true 0.94 0.94 0.94 1 [ 0 8 8 8 8 0 32 16 8 32 8 24 0 24 ] PO ] 336 464 ME
+                                ED def
+                        DO
+
+                        % Previous card.
+                        /Button (PreviousButton) (/Action {	% --
 	NIL /GoPreviousCard ParentSend 
 } def) BO
-                    [ 1 0 0 1 10 20 ] 35 40 31 #g null DG
-                    /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PreviousButton) DC
-                    /HelpText
-                        (This is a previous button. It takes you to the previous card of the stack. Use the left mouse button.)
-                        def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS true def
-                    /GlueW true def
-                    /Round 10 def
-                    /ButtonWidth 14 def
-                    /ButtonType /Drawing def
-                    /DrawingData BD MX 0 0 34 36 false Bl false Wh 1 DR [ MX 2 0 32 32 false Bl true
-                        0.5 0.5 0.5 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO MX 0 4 32 32 true
-                        Bl true 0.94 0.94 0.94 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO ] 336
-                        464 ME ED def
-                DO ] def
-            DO null DG
-            /Objects [ /Text (#8) () BO
-                [ 1 0 0 1 25 205 ] 460 90 30 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
-                    (This stack contains template objects. When you click on the 'Ins)
-                    (tall' button below the Objects on this stack will be added to th)
-                    (e 'New' menu. This will allow you to copy the template objects o)
-                    (f this stack into your own stack. Feel free to add your own cust)
-                    (omized objects to this stack.) ] MS () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap [ 0 56 117 174 231 65536 ] def
-                /EditLines 5 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (SquareButton) () BO
-                [ 1 0 0 1 80 115 ] 100 25 30 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Button) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (SmallCheckBox) () BO
-                [ 1 0 0 1 80 80 ] 100 25 30 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (CheckBox)
-                    DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 10 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /Button (CheckBox) () BO
-                [ 1 0 0 1 190 80 ] 100 25 30 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (CheckBox)
-                    DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 15 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /Button (RoundButton) () BO
-                [ 1 0 0 1 190 115 ] 100 25 30 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Button) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 25 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO /Card (Buttons) () BO
-            [ 1 0 0 1 0 0 ] 0 0 31 #g null DG
-            /Objects [ /Field (LabelRight) () BO
-                [ 1 0 0 1 10 270 ] 100 25 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Label:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (EditableText) () BO
-                [ 1 0 0 1 60 165 ] 215 95 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
-                    (Editable text) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap { txtformat lnmap } def
-                /EditLines 5 def
-                /Scroll? true def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Text (StaticText) () BO
-                [ 1 0 0 1 60 110 ] 215 50 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
-                    (The quick brown fox jumped over the lazy dog.) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /lnmap { txtformat lnmap } def
-                /EditLines 2 def
-                /Scroll? false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /EditAutoIndent? true def
-                /Adjust /Left def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (CardNr) (/OnCard {	% card --
+                            [ 1 0 0 1 10 20 ] 35 40 31 #g null DG
+                            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor true false 0 (PreviousButton) DC
+
+                            /HelpText
+                            (This is a previous button. It takes you to the previous card of the stack. Use the left mouse button.)
+                            def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS true def
+                            /GlueW true def
+
+                            /Round 10 def
+                            /ButtonWidth 14 def
+                            /ButtonType /Drawing def
+
+                            % Its picture (BD ... ED).
+                            /DrawingData BD MX 0 0 34 36 false Bl false Wh 1 DR [ MX 2 0 32 32 false Bl true
+                                0.5 0.5 0.5 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO MX 0 4 32 32 true
+                                Bl true 0.94 0.94 0.94 1 [ 0 16 24 0 24 8 32 8 32 24 24 24 24 32 ] PO ] 336
+                                464 ME ED def
+                        DO
+                    ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The explanation of the Install button.
+                    /Text (#8) () BO
+                        [ 1 0 0 1 25 205 ] 460 90 30 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [
+                            (This stack contains template objects. When you click on the 'Ins)
+                            (tall' button below the Objects on this stack will be added to th)
+                            (e 'New' menu. This will allow you to copy the template objects o)
+                            (f this stack into your own stack. Feel free to add your own cust)
+                            (omized objects to this stack.) ] MS () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap [ 0 56 117 174 231 65536 ] def
+                        /EditLines 5 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: a push button with square corners.
+                    /Button (SquareButton) () BO
+                        [ 1 0 0 1 80 115 ] 100 25 30 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Button) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Template: a small check box.
+                    /Button (SmallCheckBox) () BO
+                        [ 1 0 0 1 80 80 ] 100 25 30 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (CheckBox)
+                        DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 10 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % Template: a check box.
+                    /Button (CheckBox) () BO
+                        [ 1 0 0 1 190 80 ] 100 25 30 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (CheckBox)
+                        DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 15 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % Template: a push button with round ends.
+                    /Button (RoundButton) () BO
+                        [ 1 0 0 1 190 115 ] 100 25 30 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false 0 (Button) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 25 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+
+            % Card 2, called Buttons: the text and field templates.
+            /Card (Buttons) () BO
+                [ 1 0 0 1 0 0 ] 0 0 31 #g null DG
+
+                /Objects [
+
+                    % Template: a label, right aligned.
+                    /Field (LabelRight) () BO
+                        [ 1 0 0 1 10 270 ] 100 25 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Label:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: an editable text.
+                    /Text (EditableText) () BO
+                        [ 1 0 0 1 60 165 ] 215 95 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
+                        (Editable text) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap { txtformat lnmap } def
+                        /EditLines 5 def
+                        /Scroll? true def
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: a static text.
+                    /Text (StaticText) () BO
+                        [ 1 0 0 1 60 110 ] 215 50 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false
+                        (The quick brown fox jumped over the lazy dog.) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /lnmap { txtformat lnmap } def
+                        /EditLines 2 def
+                        /Scroll? false def
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /EditAutoIndent? true def
+                        /Adjust /Left def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: the card counter "card N of M" (OnCard, OnOpen), as in the
+                    % Untitled stack.
+                    /Field (CardNr) (/OnCard {	% card --
 	IndexCard 1 add MyStack /CardList get length exch
 	\(card % of %\) sprintf SetValue
 } def
@@ -281,205 +420,273 @@
 /OnOpen {	% --
 	MyStack /CurrentCard get OnCard
 } def) BO
-                [ 1 0 0 1 70 90 ] 125 25 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (card 1 of 3) ()
-                    DC
-                /HelpText
-                    (This shows the current card number and the number of cards in this stack.) def
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE true def
-                /GlueS true def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Center def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Field) () BO
-                [ 1 0 0 1 325 260 ] 100 30 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (NumberField) () BO
-                [ 1 0 0 1 325 225 ] 75 30 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /Number? true def
-                /MaxLength 8 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (StackName) (/OnStack {	% --
+                        [ 1 0 0 1 70 90 ] 125 25 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (card 1 of 3) ()
+                        DC
+
+                        /HelpText
+                        (This shows the current card number and the number of cards in this stack.) def
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Center def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: an editable field.
+                    /Field (Field) () BO
+                        [ 1 0 0 1 325 260 ] 100 30 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: a field for numbers.
+                    /Field (NumberField) () BO
+                        [ 1 0 0 1 325 225 ] 75 30 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false () () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /Number? true def
+                        /MaxLength 8 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: the stack's title, showing the stack's name (OnStack, OnOpen).
+                    /Field (StackName) (/OnStack {	% --
 	MyStack /ObjectName get SetValue
 } def
 
 /OnOpen {	% --
 	OnStack
 } def) BO
-                [ 1 0 0 1 50 65 ] 170 30 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Warehouse) () DC
-                /HelpText (This is the title of the stack.) def
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Center def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (LabelLeft) () BO
-                [ 1 0 0 1 140 270 ] 100 25 45 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Label:) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO ] def
-        DO /Card (#3) () BO
-            [ 1 0 0 1 0 0 ] 0 0 31 #g null DG
-            /Objects [ /PullDown (FontPullDown) (/OnOpen {FontList SetValue} def) BO
-                [ 1 0 0 1 55 245 ] 190 25 54 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (Times)
-                    (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman) (Charter)
-                    (GillSans) (Lucida) (LucidaSans) (LucidaSansTypewriter) (NewCenturySchlbk)
-                    (Palatino) (Rockwell) (Screen) (ZapfDingbats) (Dijkstra) ] (Times) DC
-                /HelpText (This is a list of fonts.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /ShadowSize 3 def
-                /ShadowColor 0.6 0.6 0.6 rgbcolor def
-                /MenuFillColor 1 1 1 rgbcolor def
-                /SetLabel? true def
-                /MenuFontName /LucidaSans def
-                /MenuFontSize 14 def
-            DO /List (FontList) (/OnOpen {FontList SetValue} def) BO
-                [ 1 0 0 1 55 80 ] 185 155 54 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [ (Times)
-                    (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman) (Charter)
-                    (GillSans) (Lucida) (LucidaSans) (LucidaSansTypewriter) (NewCenturySchlbk)
-                    (Palatino) (Rockwell) (Screen) (ZapfDingbats) (Dijkstra) ] () DC
-                /HelpText (This is a list of fonts.) def
-                /FocusNr -1 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Selection [ 0 ] def
-                /Exclusive? true def
-                /Required? true def
-                /Boxed? true def
-                /Editable? true def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Slider (HorzScroll) () BO
-                [ 1 0 0 1 285 250 ] 160 20 54 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 80 () DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /ScrollBar def
-                /Box? true def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 0 def
-                /MaxValue 100 def
-                /ValueColor 0.65 0.65 0.65 rgbcolor def
-            DO /Slider (VertScroll) () BO
-                [ 1 0 0 1 465 130 ] 20 140 54 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 80 () DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /ScrollBar def
-                /Box? true def
-                /ShowValue? true def
-                /Vertical? true def
-                /Editable? true def
-                /MinValue 0 def
-                /MaxValue 100 def
-                /ValueColor 0.65 0.65 0.65 rgbcolor def
-            DO /Slider (ValueSlider) () BO
-                [ 1 0 0 1 285 220 ] 160 20 54 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 14 () DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /SliderType /Bar def
-                /Box? true def
-                /ShowValue? true def
-                /Vertical? false def
-                /Editable? true def
-                /MinValue 0 def
-                /MaxValue 100 def
-                /ValueColor 0.5 0.5 0.75 rgbcolor def
-            DO /ColorSelect (ColorSelector) () BO
-                [ 1 0 0 1 290 165 ] 105 25 54 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 1 0.75 0.75 rgbcolor
-                    (Color:) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 50 65 ] 170 30 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false (Warehouse) () DC
+
+                        /HelpText (This is the title of the stack.) def
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Center def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: a label, left aligned.
+                    /Field (LabelLeft) () BO
+                        [ 1 0 0 1 140 270 ] 100 25 45 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false (Label:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+                ] def
+            DO
+
+            % Card 3: font choosers, sliders and the color selector.
+            /Card (#3) () BO
+                [ 1 0 0 1 0 0 ] 0 0 31 #g null DG
+
+                /Objects [
+
+                    % Template: a pull-down of the system font list (set when it opens).
+                    /PullDown (FontPullDown) (/OnOpen {FontList SetValue} def) BO
+                        [ 1 0 0 1 55 245 ] 190 25 54 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (Times)
+                            (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman) (Charter)
+                            (GillSans) (Lucida) (LucidaSans) (LucidaSansTypewriter) (NewCenturySchlbk)
+                            (Palatino) (Rockwell) (Screen) (ZapfDingbats) (Dijkstra) ] (Times) DC
+
+                        /HelpText (This is a list of fonts.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /ShadowSize 3 def
+                        /ShadowColor 0.6 0.6 0.6 rgbcolor def
+                        /MenuFillColor 1 1 1 rgbcolor def
+                        /SetLabel? true def
+                        /MenuFontName /LucidaSans def
+                        /MenuFontSize 14 def
+                    DO
+
+                    % Template: a list of the system fonts (set when it opens).
+                    /List (FontList) (/OnOpen {FontList SetValue} def) BO
+                        [ 1 0 0 1 55 80 ] 185 155 54 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 0.87 0.87 0.87 rgbcolor true false [ (Times)
+                            (Helvetica) (Courier) (Symbol) (-) (AvantGarde) (Bembo) (Bookman) (Charter)
+                            (GillSans) (Lucida) (LucidaSans) (LucidaSansTypewriter) (NewCenturySchlbk)
+                            (Palatino) (Rockwell) (Screen) (ZapfDingbats) (Dijkstra) ] () DC
+
+                        /HelpText (This is a list of fonts.) def
+                        /FocusNr -1 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Selection [ 0 ] def
+                        /Exclusive? true def
+                        /Required? true def
+                        /Boxed? true def
+                        /Editable? true def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Template: a horizontal scroll bar.
+                    /Slider (HorzScroll) () BO
+                        [ 1 0 0 1 285 250 ] 160 20 54 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 80 () DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /ScrollBar def
+                        /Box? true def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 0 def
+                        /MaxValue 100 def
+                        /ValueColor 0.65 0.65 0.65 rgbcolor def
+                    DO
+
+                    % Template: a vertical scroll bar.
+                    /Slider (VertScroll) () BO
+                        [ 1 0 0 1 465 130 ] 20 140 54 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 80 () DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /ScrollBar def
+                        /Box? true def
+                        /ShowValue? true def
+                        /Vertical? true def
+                        /Editable? true def
+                        /MinValue 0 def
+                        /MaxValue 100 def
+                        /ValueColor 0.65 0.65 0.65 rgbcolor def
+                    DO
+
+                    % Template: a slider showing its value.
+                    /Slider (ValueSlider) () BO
+                        [ 1 0 0 1 285 220 ] 160 20 54 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 14 () DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /SliderType /Bar def
+                        /Box? true def
+                        /ShowValue? true def
+                        /Vertical? false def
+                        /Editable? true def
+                        /MinValue 0 def
+                        /MaxValue 100 def
+                        /ValueColor 0.5 0.5 0.75 rgbcolor def
+                    DO
+
+                    % Template: a color selector, "Color:", choosing from the pallet.
+                    /ColorSelect (ColorSelector) () BO
+                        [ 1 0 0 1 290 165 ] 105 25 54 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false 1 0.75 0.75 rgbcolor
+                        (Color:) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Tue 28 Jan 1992 17:34) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border and the background.
         /StackShape BD MX 0 0 500 332 false Bl false Wh 1 DR [ MX 0 0 500 332 false Bl true 1 0.87
             0.75 1 RE MX 6 303 80.981 26.3986 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [
             (Warehouse) ] TE MX 8 304.2 80.981 26.3978 true 1 0 0 false Wh 1 (Times-Italic) /Left [
             (Warehouse) ] TE MX 8 304 480 0 true 1 0.5 0.5 true 1 0.87 0.75 1 0 LI MX 220 0 280 172
             false Bl true 1 0.75 0.75 1 [ 0 0 280 0 280 172 ] PO MX 312 0 188 112 false Bl true 1
             0.5 0.5 1 [ 0 0 188 0 188 112 ] PO MX 0 0 500 332 true Bl false Wh 1 RE ] 112 288 ME ED
-            def
+        def
         /StackPath { 0 0 moveto 0 333 lineto 501 333 lineto 501 0 lineto closepath } def
         /SaveBehind false def
         /Retained false def
@@ -489,4 +696,5 @@
         /ScreenY 263 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

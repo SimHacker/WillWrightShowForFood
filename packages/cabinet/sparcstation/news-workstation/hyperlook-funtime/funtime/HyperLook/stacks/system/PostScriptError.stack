@@ -2,8 +2,34 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/PostScriptError.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% PostScriptError is the window HyperLook shows when a script fails. The ErrorHandler in
+% class.ps catches the error inside Send, gathers what is known into a dictionary ($Trace, the
+% error message and execution trace; $Sender, $Target and $Receiver, the objects of the send;
+% $SendMeth and $SendArgs, the message and its arguments), logs it if Log? is on, and sends it
+% as /Error to the object that was running (whose default Error hands it on here) or, with no
+% object, /Init straight to this stack.
+%
+% Init fills in the fields: Sender, Target and Receiver (Object2Str, like "PullDown(Tools)"),
+% Message (the message and its arguments, Message2Str), and Trace, the trace cut at the first
+% "In: {'pop' *deliver", where the interesting part ends. Then the stack is shown modally
+% (/VeryQuick) and beeps.
+%
+% The Script and Props buttons beside Sender, Target and Receiver open that object's script
+% editor (/ScriptInfo) or property sheet (/Info); they hide themselves in the runtime, which has
+% neither. Documentation sends DocBrowser /DocumentClassMethod with the receiver's class and the
+% message. Report Errors turns ReportErrors? off or on, as SystemProps does; with it off errors
+% are only logged. Error ( operator -- ) here just pops, so an error inside this stack is not
+% reported again.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. TARGET is the error dictionary, BreakStr where the trace is cut. Init ( dict --
+    % ), OnOpen (beeps), Error, OnClose, and the Show...Script, Show...Info and ShowDocumentation
+    % helpers for the buttons, which beep if there is no error dictionary.
     /Stack (PostScriptError) (/TARGET null def
 /BreakStr \(\\nIn: {'pop' *deliver\) def
 
@@ -77,28 +103,48 @@
 } def) BO
         [ 1 0 0 1 0 0 ] 593 418 null null DG
         /HelpText (This stack is shown when a PostScript error occurs ) def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ ] def
-            DO null DG
-            /Objects [ /Text (Trace) () BO
-                [ 1 0 0 1 10 45 ] 570 236 2 #g null DG
-                /Courier 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (process\(0x95f31c, 'Exec Script', runnable\)
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % The one card.
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % Its background, empty.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [ ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % The error and the execution trace, in Courier. Its saved value is a syntax
+                    % error from 'Exec Script', from when the stack was made.
+                    /Text (Trace) () BO
+                        [ 1 0 0 1 10 45 ] 570 236 2 #g null DG
+                        /Courier 12 0 0 0 rgbcolor 0.94 0.94 0.94 rgbcolor true false [ (process\(0x95f31c, 'Exec Script', runnable\)
 Error: /syntaxerror
 C) (ommand: '.psparse_token'
 Ostack: instance\(class\(Text\)\) false \(/A)
-                    (ction {\\n\\tdup FindStack dup null ne {\\n\\t\\texch \\\(SystemProps\\\))
-                    ( eq {\\n\\t\\t\\tNIL /Init 3 -1 roll Send\\n\\t\\t} {ShowStack} ifelse\\)
-                    (n\\t} {\\n\\t\\tpop [\\\(Cannot find stack\\\) 3 -1 roll] ShowMessage\\n\\) (t} ifelse\\n} def\) instance\(class\(PullDown\)\) /Action
+                            (ction {\\n\\tdup FindStack dup null ne {\\n\\t\\texch \\\(SystemProps\\\))
+                            ( eq {\\n\\t\\t\\tNIL /Init 3 -1 roll Send\\n\\t\\t} {ShowStack} ifelse\\)
+                            (n\\t} {\\n\\t\\tpop [\\\(Cannot find stack\\\) 3 -1 roll] ShowMessage\\n\\) (t} ifelse\\n} def\) instance\(class\(PullDown\)\) /Action
 Estack:
   at) (: '.array_exec_cont' {/syntaxerror *'standarderroraction'}
   at:) ( '.psparse_token' file\(?,R,EOF\) ptr0x00021438 null file\(?,R,EOF\)) (
@@ -120,321 +166,437 @@ Dstack:
   package\(NeWS\)
   dictionar) (y[288/2000]
 ) ] MS () DC
-                /HelpText
-                    (This is a trace generated by NeWS. Refer to the NeWS manual for more information.)
-                    def
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE true def
-                /GlueS true def
-                /GlueW true def
-                /lnmap [ 0 43 63 89 164 239 314 372 380 443 513 588 592 614 689 764 768 786 794 822
-                    840 860 881 901 920 941 963 978 997 1013 1036 65536 ] def
-                /EditLines 16 def
-                /Scroll? true def
-                /Editable? true def
-                /EditTrans? false def
-                /EditBox? true def
-                /EditAutoIndent? true def
-                /Adjust /Wrap def
-                /tabWidth 56 def
-                /ScrollColor 0.5 0.5 0.5 rgbcolor def
-                /ScrollFill 0.94 0.94 0.94 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#3) (/Action {	% int --
+
+                        /HelpText
+                        (This is a trace generated by NeWS. Refer to the NeWS manual for more information.)
+                        def
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /lnmap [ 0 43 63 89 164 239 314 372 380 443 513 588 592 614 689 764 768 786 794 822
+                            840 860 881 901 920 941 963 978 997 1013 1036 65536 ] def
+                        /EditLines 16 def
+                        /Scroll? true def
+                        /Editable? true def
+                        /EditTrans? false def
+                        /EditBox? true def
+                        /EditAutoIndent? true def
+                        /Adjust /Wrap def
+                        /tabWidth 56 def
+                        /ScrollColor 0.5 0.5 0.5 rgbcolor def
+                        /ScrollFill 0.94 0.94 0.94 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Report Errors, a check box: sets ReportErrors? (Action) and shows its value
+                    % when the stack opens.
+                    /Button (#3) (/Action {	% int --
 	1 eq /ReportErrors? exch store 
 } def
 
 /OnOpen {	% --
 	ReportErrors? SetValue
 } def) BO
-                [ 1 0 0 1 20 15 ] 115 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 1 (Report Errors) DC
-                /HelpText (Switch this off if you don't want errors to be reported.) def
-                /GlueN false def
-                /GlueE false def
-                /GlueS true def
-                /GlueW true def
-                /Round 10 def
-                /ButtonWidth 10 def
-                /ButtonType /Check def
-                /DrawingData null def
-            DO /Button (Done) (/Action {	% --
+                        [ 1 0 0 1 20 15 ] 115 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 1 1 rgbcolor true false 1 (Report Errors) DC
+
+                        /HelpText (Switch this off if you don't want errors to be reported.) def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS true def
+                        /GlueW true def
+
+                        /Round 10 def
+                        /ButtonWidth 10 def
+                        /ButtonType /Check def
+                        /DrawingData null def
+                    DO
+
+                    % Done: hides the window.
+                    /Button (Done) (/Action {	% --
 	MyStack HideStack 
 } def) BO
-                [ 1 0 0 1 506 15 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Done) DC
-                /HelpText (Dismiss this window.) def
-                /GlueN false def
-                /GlueE true def
-                /GlueS true def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Field (#4) () BO
-                [ 1 0 0 1 10 311 ] 80 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Receiver:) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#7) () BO
-                [ 1 0 0 1 10 286 ] 80 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Message:) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Receiver) () BO
-                [ 1 0 0 1 90 311 ] 390 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (PullDown\(Tools\)) () DC
-                /HelpText
-                    (This is the reciever of the message. The message was initially aimed at the target object. It was handled by the receiver.)
-                    def
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Message) () BO
-                [ 1 0 0 1 90 286 ] 390 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (SetScript\(\)) ()
-                    DC
-                /HelpText (This is the message caused the error and its arguments. ) def
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#2) () BO
-                [ 1 0 0 1 10 361 ] 80 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Sender:) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Sender) () BO
-                [ 1 0 0 1 90 361 ] 390 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (PullDown\(Tools\)) () DC
-                /HelpText (This is the sender of the message.) def
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (#8) () BO
-                [ 1 0 0 1 10 336 ] 80 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Target:) () DC
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Right def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Field (Target) () BO
-                [ 1 0 0 1 90 336 ] 390 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
-                    (PullDown\(Tools\)) () DC
-                /HelpText [ (This is the  of the message. The message was initially aimed at )
-                    (this object. It may be handled by a parent object \(the receiver\)) (.iver\).)
-                    ] MS def
-                /FocusNr 100 def
-                /GlueN true def
-                /GlueE true def
-                /GlueS false def
-                /GlueW true def
-                /Editable? false def
-                /EditTrans? false def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#11) (/Action { % --
+                        [ 1 0 0 1 506 15 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Done) DC
+
+                        /HelpText (Dismiss this window.) def
+
+                        /GlueN false def
+                        /GlueE true def
+                        /GlueS true def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The label "Receiver:".
+                    /Field (#4) () BO
+                        [ 1 0 0 1 10 311 ] 80 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Receiver:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Message:".
+                    /Field (#7) () BO
+                        [ 1 0 0 1 10 286 ] 80 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Message:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The receiver: the object whose method was running.
+                    /Field (Receiver) () BO
+                        [ 1 0 0 1 90 311 ] 390 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (PullDown\(Tools\)) () DC
+
+                        /HelpText
+                        (This is the reciever of the message. The message was initially aimed at the target object. It was handled by the receiver.)
+                        def
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The message and its arguments.
+                    /Field (Message) () BO
+                        [ 1 0 0 1 90 286 ] 390 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (SetScript\(\)) ()
+                        DC
+
+                        /HelpText (This is the message caused the error and its arguments. ) def
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Sender:".
+                    /Field (#2) () BO
+                        [ 1 0 0 1 10 361 ] 80 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Sender:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The sender of the message.
+                    /Field (Sender) () BO
+                        [ 1 0 0 1 90 361 ] 390 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (PullDown\(Tools\)) () DC
+
+                        /HelpText (This is the sender of the message.) def
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The label "Target:".
+                    /Field (#8) () BO
+                        [ 1 0 0 1 10 336 ] 80 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false (Target:) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Right def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % The target the message was sent to (the receiver may be a parent that
+                    % inherited it).
+                    /Field (Target) () BO
+                        [ 1 0 0 1 90 336 ] 390 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false
+                        (PullDown\(Tools\)) () DC
+
+                        /HelpText [ (This is the  of the message. The message was initially aimed at )
+                            (this object. It may be handled by a parent object \(the receiver\)) (.iver\).)
+                        ] MS def
+                        /FocusNr 100 def
+
+                        /GlueN true def
+                        /GlueE true def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Editable? false def
+                        /EditTrans? false def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Script, for the sender: opens its script (ShowSenderScript). Hidden in the
+                    % runtime.
+                    /Button (#11) (/Action { % --
 	NIL /ShowSenderScript ParentSend
 } def
 /OnOpen {RunTime? {Hide} {Show} ifelse} def) BO
-                [ 1 0 0 1 485 361 ] 46 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Script) DC
-                /HelpText (Show the sender's script.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#12) (/Action { % --
+                        [ 1 0 0 1 485 361 ] 46 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Script) DC
+
+                        /HelpText (Show the sender's script.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Script, for the target (ShowTargetScript). Hidden in the runtime.
+                    /Button (#12) (/Action { % --
 	NIL /ShowTargetScript ParentSend
 } def
 /OnOpen {RunTime? {Hide} {Show} ifelse} def) BO
-                [ 1 0 0 1 485 336 ] 46 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Script) DC
-                /HelpText (Show the target's script.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#13) (/Action { % --
+                        [ 1 0 0 1 485 336 ] 46 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Script) DC
+
+                        /HelpText (Show the target's script.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Props, for the target: its property sheet (ShowTargetInfo). Hidden in the
+                    % runtime.
+                    /Button (#13) (/Action { % --
 	NIL /ShowTargetInfo ParentSend
 } def
 /OnOpen {RunTime? {Hide} {Show} ifelse} def) BO
-                [ 1 0 0 1 536 336 ] 44 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Props) DC
-                /HelpText (Show the target's properties.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#14) (/Action { % --
+                        [ 1 0 0 1 536 336 ] 44 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Props) DC
+
+                        /HelpText (Show the target's properties.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Script, for the receiver (ShowReceiverScript). Hidden in the runtime.
+                    /Button (#14) (/Action { % --
 	NIL /ShowReceiverScript ParentSend
 } def
 /OnOpen {RunTime? {Hide} {Show} ifelse} def) BO
-                [ 1 0 0 1 485 310 ] 46 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Script) DC
-                /HelpText (Show the receiver's script.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#15) (/Action { % --
+                        [ 1 0 0 1 485 310 ] 46 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Script) DC
+
+                        /HelpText (Show the receiver's script.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Props, for the sender (ShowSenderInfo). Hidden in the runtime.
+                    /Button (#15) (/Action { % --
 	NIL /ShowSenderInfo ParentSend
 } def
 /OnOpen {RunTime? {Hide} {Show} ifelse} def) BO
-                [ 1 0 0 1 536 361 ] 44 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Props) DC
-                /HelpText (Show the sender's properties.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#16) (/Action { % --
+                        [ 1 0 0 1 536 361 ] 44 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Props) DC
+
+                        /HelpText (Show the sender's properties.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Props, for the receiver (ShowReceiverInfo). Hidden in the runtime.
+                    /Button (#16) (/Action { % --
 	NIL /ShowReceiverInfo ParentSend
 } def
 /OnOpen {RunTime? {Hide} {Show} ifelse} def) BO
-                [ 1 0 0 1 536 311 ] 44 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Props) DC
-                /HelpText (Show the receiver's properties.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#19) (/Action { % --
+                        [ 1 0 0 1 536 311 ] 44 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Props) DC
+
+                        /HelpText (Show the receiver's properties.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Documentation: the DocBrowser's page for the receiver's class and the
+                    % message.
+                    /Button (#19) (/Action { % --
 	NIL /ShowDocumentation ParentSend
 } def) BO
-                [ 1 0 0 1 485 286 ] 95 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Documentation) DC
-                /HelpText (Show documentation on the message.) def
-                /GlueN true def
-                /GlueE false def
-                /GlueS false def
-                /GlueW true def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 485 286 ] 95 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Documentation) DC
+
+                        /HelpText (Show documentation on the message.) def
+
+                        /GlueN true def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW true def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Wed 15 Jan 1992 21:38) def
         /TrashDelay 10 def
+
+        % The stack's own drawing: the border, the background and the title.
         /StackShape BD MX 0 0 592 416 false Bl false Wh 1 DR [ MX 0 0 592 416 true Bl true 1 0.75
             0.5 1 RE MX 10 386 120.509 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (PostScript Error) ] TE MX 8 384 576 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 388
             120.509 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (PostScript Error) ] TE ]
             72 192 ME ED def
+
         /StackPath { 0 0 moveto 0 417 lineto 593 417 lineto 593 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -444,4 +606,5 @@ Dstack:
         /ScreenY 452 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND

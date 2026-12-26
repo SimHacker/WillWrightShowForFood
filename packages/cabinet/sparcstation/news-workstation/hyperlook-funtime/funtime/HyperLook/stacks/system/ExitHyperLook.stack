@@ -2,8 +2,33 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/stacks/system/ExitHyperLook.stack;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% ExitHyperLook is the dialog the system stack's Exit button opens (manual, "Exiting HyperLook",
+% figures 17 and 18). It first goes through the stacks that have unsaved changes, asking about
+% each one, and then asks whether to really leave HyperLook.
+%
+% The system stack sends it /Init. Init makes LIST, the names of the changed stacks: the
+% untitled ones first, then the others, each group sorted. In the runtime (RunTime? true) there
+% is no editing, so LIST is empty. GotoNextStack steps CURRENT through LIST: while there is a
+% stack left it puts "Save stack NAME?" in the Query field and shows card 1; after the last it
+% shows card 2. The stack is shown modally.
+%
+% Card 1, "Save stack NAME?": Yes sends the stack /Save (SaveCurrent) and goes on, No goes on
+% without saving (DontSaveCurrent), Cancel hides the dialog and exits nothing. Its status field
+% counts the stacks that still need saving each time the card opens.
+%
+% Card 2, "Do you really want to leave HyperLook?": Yes runs the exithyperlook program with -f
+% (found with ExtendFileName in HyperLook's directories), which stops the HyperLook server
+% process; No hides the dialog.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code
+% is as shipped (tools/funtime.py check).
 
 1.5 HLBEGIN
+
+    % The stack. LIST holds the names of the stacks with unsaved changes, CURRENT the one being
+    % asked about. GotoNextStack, Init, SaveCurrent and DontSaveCurrent are described in the
+    % header.
     /Stack (ExitHyperLook) (/LIST nullarray def
 /CURRENT 0 def
 
@@ -51,18 +76,37 @@
 /DontSaveCurrent {GotoNextStack} def) BO
         [ 1 0 0 1 0 0 ] 353 130 null null DG
         /HelpText (This stack is used to confirm that you really want to exit from HyperLook.) def
-        /Objects [ /StackEditor (#StackEditor) () BO
-            [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
-            /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
-            /EditInvisible? true def
-            /EditorGrid 5 def
-            /EditBorder 10 def
-            /PasteTo /Card def
-        DO ] def
-        /CardList [ /Card (#5) () BO
-            [ 1 0 0 1 0 0 ] 0 0 /BackGround (#0) () BO
-                [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
-                /Objects [ /Field (status) (/OnOpen {	% --
+
+        /Objects [
+
+            % The stack's editor object (EDITOR.md), invisible except in Edit Mode.
+            /StackEditor (#StackEditor) () BO
+                [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
+                /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
+
+                /EditInvisible? true def
+                /EditorGrid 5 def
+                /EditBorder 10 def
+                /PasteTo /Card def
+            DO
+        ] def
+
+        /CardList [
+
+            % Card 1: save this stack?
+            /Card (#5) () BO
+                [ 1 0 0 1 0 0 ] 0 0
+
+                % The background, shared by both cards.
+                /BackGround (#0) () BO
+                    [ 1 0 0 1 0 0 ] 0 0 0 #g null DG
+
+                    /Objects [
+
+                        % In the background, the status line. OnOpen counts the stacks in
+                        % StackDict whose Updated? is true and shows "N stack(s) need saving.", or
+                        % nothing. SaveCurrent shows "saving.." in it.
+                        /Field (status) (/OnOpen {	% --
 	0 StackDict {exch pop /Updated? get {1 add} if} forall
 	dup 0 gt {
 		dup 1 eq {\(% stack needs saving.\)}
@@ -70,138 +114,193 @@
 		sprintf
 	} {\(\)} ifelse SetValue
 } def) BO
-                    [ 1 0 0 1 20 35 ] 320 25 3 #g null DG
-                    /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false () () DC
-                    /FocusNr 100 def
-                    /GlueN false def
-                    /GlueE false def
-                    /GlueS false def
-                    /GlueW false def
-                    /Editable? false def
-                    /EditTrans? false def
-                    /EditBox? false def
-                    /Number? false def
-                    /MaxLength 0 def
-                    /Adjust /Left def
-                    /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                    /ScrollFill 1 1 1 rgbcolor def
-                    /SelectionColor 0 0 0 rgbcolor def
-                DO ] def
-            DO null DG
-            /Objects [ /Button (#1) (/Action { 	% --
+                            [ 1 0 0 1 20 35 ] 320 25 3 #g null DG
+                            /LucidaSans-BoldItalic 12 0 0 0 rgbcolor 1 0.75 0.5 rgbcolor true false () () DC
+
+                            /FocusNr 100 def
+
+                            /GlueN false def
+                            /GlueE false def
+                            /GlueS false def
+                            /GlueW false def
+
+                            /Editable? false def
+                            /EditTrans? false def
+                            /EditBox? false def
+                            /Number? false def
+                            /MaxLength 0 def
+                            /Adjust /Left def
+                            /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                            /ScrollFill 1 1 1 rgbcolor def
+                            /SelectionColor 0 0 0 rgbcolor def
+                        DO
+                    ] def
+                DO
+                null DG
+
+                /Objects [
+
+                    % No: goes on to the next stack without saving this one.
+                    /Button (#1) (/Action { 	% --
 	NIL /DontSaveCurrent ParentSend
 } def) BO
-                [ 1 0 0 1 176 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#2) (/Action {	% --
+                        [ 1 0 0 1 176 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Yes: saves this stack, then goes on to the next.
+                    /Button (#2) (/Action {	% --
 	NIL /SaveCurrent ParentSend
 } def) BO
-                [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#11) (/Action { 	% --
+                        [ 1 0 0 1 261 10 ] 75 20 2 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % Cancel: hides the dialog; HyperLook keeps running.
+                    /Button (#11) (/Action { 	% --
 	MyStack HideStack 
 } def) BO
-                [ 1 0 0 1 91 10 ] 75 20 2 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Field (Query) () BO
-                [ 1 0 0 1 20 65 ] 325 25 2 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false
-                    (Save stack ExitHyperLook?) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO ] def
-        DO /Card (#6) () BO
-            [ 1 0 0 1 0 0 ] 0 0 3 #g null DG
-            /Objects [ /Field (#7) () BO
-                [ 1 0 0 1 20 65 ] 325 25 9 #g null DG
-                /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false
-                    (Do you really want to leave HyperLook?) () DC
-                /FocusNr 100 def
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Editable? false def
-                /EditTrans? true def
-                /EditBox? false def
-                /Number? false def
-                /MaxLength 0 def
-                /Adjust /Left def
-                /ScrollColor 0.6 0.6 0.6 rgbcolor def
-                /ScrollFill 1 1 1 rgbcolor def
-                /SelectionColor 0 0 0 rgbcolor def
-            DO /Button (#9) (/Action {	% --
+                        [ 1 0 0 1 91 10 ] 75 20 2 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Cancel) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % The question "Save stack NAME?", set by GotoNextStack.
+                    /Field (Query) () BO
+                        [ 1 0 0 1 20 65 ] 325 25 2 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                        (Save stack ExitHyperLook?) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+                ] def
+            DO
+
+            % Card 2: really leave HyperLook?
+            /Card (#6) () BO
+                [ 1 0 0 1 0 0 ] 0 0 3 #g null DG
+
+                /Objects [
+
+                    % The question.
+                    /Field (#7) () BO
+                        [ 1 0 0 1 20 65 ] 325 25 9 #g null DG
+                        /LucidaSans-Bold 14 0 0 0 rgbcolor 1 1 1 rgbcolor true false
+                        (Do you really want to leave HyperLook?) () DC
+
+                        /FocusNr 100 def
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Editable? false def
+                        /EditTrans? true def
+                        /EditBox? false def
+                        /Number? false def
+                        /MaxLength 0 def
+                        /Adjust /Left def
+                        /ScrollColor 0.6 0.6 0.6 rgbcolor def
+                        /ScrollFill 1 1 1 rgbcolor def
+                        /SelectionColor 0 0 0 rgbcolor def
+                    DO
+
+                    % Yes: runs `exithyperlook -f`, which ends HyperLook.
+                    /Button (#9) (/Action {	% --
 	\(exithyperlook\) ExtendFileName \(% -f\) sprintf runprogram
 } def) BO
-                [ 1 0 0 1 261 10 ] 75 20 9 #g null DG
-                /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO /Button (#10) (/Action { 	% --
+                        [ 1 0 0 1 261 10 ] 75 20 9 #g null DG
+                        /LucidaSans-Bold 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (Yes) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+
+                    % No: hides the dialog.
+                    /Button (#10) (/Action { 	% --
 	MyStack HideStack 
 } def) BO
-                [ 1 0 0 1 176 10 ] 75 20 9 #g null DG
-                /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
-                /GlueN false def
-                /GlueE false def
-                /GlueS false def
-                /GlueW false def
-                /Round 0 def
-                /ButtonWidth 14 def
-                /ButtonType /Push def
-                /DrawingData null def
-            DO ] def
-        DO ] def
+                        [ 1 0 0 1 176 10 ] 75 20 9 #g null DG
+                        /LucidaSans 12 0 0 0 rgbcolor 1 0.87 0.75 rgbcolor true false 0 (No) DC
+
+                        /GlueN false def
+                        /GlueE false def
+                        /GlueS false def
+                        /GlueW false def
+
+                        /Round 0 def
+                        /ButtonWidth 14 def
+                        /ButtonType /Push def
+                        /DrawingData null def
+                    DO
+                ] def
+            DO
+        ] def
+
         /Creator (arthur) def
         /Cdate (Wed 15 Jan 1992 19:09) def
         /TrashDelay 5 def
+
+        % The stack's own drawing: the border, the background and the title with its shadow and
+        % rule.
         /StackShape BD MX 0 0 352 128 false Bl false Wh 1 DR [ MX 0 0 352 128 true Bl true 1 0.75
             0.5 1 RE MX 10 98 114.478 26.3999 true 1 0.87 0.75 false Wh 1 (Times-Italic) /Left [
             (Exit HyperLook) ] TE MX 8 96 336 0 true 1 0.5 0.5 true 1 0.75 0.5 1 0 LI MX 12 100
             114.478 26.3999 true 1 0 0 false Wh 1 (Times-Italic) /Left [ (Exit HyperLook) ] TE ] 72
             480 ME ED def
+
         /StackPath { 0 0 moveto 0 129 lineto 353 129 lineto 353 0 lineto closepath } def
         /SaveBehind true def
         /Retained false def
@@ -211,4 +310,5 @@
         /ScreenY 739 def
         /MinWidth 400 def
         /MinHeight 300 def
-    DO HLEND
+    DO
+HLEND
