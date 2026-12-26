@@ -161,6 +161,10 @@ CHANGED = {
     "HyperLook/src/HyperLook/globals.ps": [(b"/RunTime? true doc def", b"/RunTime? false doc def")],
     "HyperLook/src/HyperLook/util.ps": [(b"2 getinterval cvi 1900 add exch", b"2 getinterval cvi 2000 add exch")],
     "HyperLook/stacks/system/system.stack": [(b"/ScreenX 14 def\n        /ScreenY 13 def", b"/ScreenX 969 def\n        /ScreenY 629 def")],
+    # Bugs fixed in SimCity: the riot and megalopolis notices named cards that are not there, and
+    # the capital city's notice was labeled CAPTIAL.
+    "SimCity/Stacks/SimCityNotice.script": [(b"44 { /Riot }", b"44 { /Riots }"), (b"39 { /MetalopolisNotice }", b"39 { /MegalopolisNotice }")],
+    "SimCity/Stacks/SimCityNotice.stack": [(b"false (CAPTIAL) () DC", b"false (CAPITAL) () DC")],
     "HyperLook/stacks/system/SystemStatus.stack": [(b"/ScreenX 803 def\n        /ScreenY 9 def", b"/ScreenX 801 def\n        /ScreenY 535 def")],
 }
 

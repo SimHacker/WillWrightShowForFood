@@ -96,9 +96,10 @@
 } def
 
 % n -- : from sim: the picture notice for event n, if there is one.
-% Possible bug (Claude): two names here match no card in SimCityNotice.stack: /Riot (the card
-% is Riots) and /MetalopolisNotice (the card is MegalopolisNotice). GotoCard finds no card
-% for them, so a riot and reaching megalopolis show the window but not their notice.
+% Fixed (Claude Opus 5.5, medium effort, 26 December 2026): two names here matched no card in
+% SimCityNotice.stack, /Riot (the card is Riots) and /MetalopolisNotice (the card is
+% MegalopolisNotice), so a riot and reaching megalopolis showed the window but not their notice.
+% They now name the cards; funtime.py's CHANGED lists both.
 /ShowPicture {
     {
         10 { /PollutionAlert }
@@ -108,14 +109,14 @@
             /MonsterAttack
         }
         43 { /MeltDown }
-        44 { /Riot }
+        44 { /Riots }
         35 { /TownNotice }
         36 { /CityNotice }
         37 {
             /CapitalNotice
         }
         38 { /MetropolisNotice }
-        39 { /MetalopolisNotice }
+        39 { /MegalopolisNotice }
         100 { /WinnerNotice }
         200 {
             /ImpeachmentNotice
