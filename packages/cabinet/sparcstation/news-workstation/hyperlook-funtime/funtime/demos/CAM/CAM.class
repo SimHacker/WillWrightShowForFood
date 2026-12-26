@@ -1,11 +1,24 @@
+% demos/CAM/CAM.class: the CAM object, which keeps the two shared canvases of the
+% Cellular Automata Machine (CAM.README). Shipped plain in distribution/openlook-cdrom/CAM.tar.Z.
+%
+% A plain NeWS object (ClassObject, not a card object) with two instance variables, Past and
+% Future, the shared canvases (SharedModel.class) the cam program reads and writes. Setting one
+% also promotes /CAM, a soft reference to this object, into the canvas, so a canvas can find its
+% machine.
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
 ClassObject [/Past /Future]
 classbegin
+
+  % Make a CAM from its two canvases.
   /NewInit { % past future => -
       /setfuture self send
       /setpast self send
       /NewInit super send
   } def
 
+  % Read and set the canvas of the last generation.
   /past { % - => past
       Past
   } def
@@ -15,6 +28,7 @@ classbegin
       /CAM self soften /promote Past send
   } def
 
+  % Read and set the canvas of the next generation, the one the views show.
   /future { % - => future
       Future
   } def

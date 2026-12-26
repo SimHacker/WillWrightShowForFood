@@ -1,3 +1,16 @@
+% demos/CAM/SharedModel.class: the shared canvas, an image canvas several clients and views
+% share. Shipped plain in distribution/openlook-cdrom/CAM.tar.Z; a version of SimCity's
+% SharedModel.class.
+%
+% A subclass of ClassCanvas (a NeWS canvas, not a HyperLook object). Each is registered in
+% shareddict's SharedModels under its title, with its file name, size, depth, the client process,
+% the canvas and the views showing it. NewInit gives the canvas a /SharedFile, which makes it a
+% NeWS shared memory canvas: the client (cam here, sim in SimCity) maps the same file and writes
+% the pixels straight into it, then sends update. A lock (grab, ungrab, kick, reset) keeps
+% writers in turn; getimage and putimage move images through the client's connection.
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % SharedCanvas class definition
 
@@ -5,6 +18,9 @@ ClassCanvas [
     /Width /Height /Depth /Lock /Waiting /Grabbed?
 ] classbegin
 
+  % Make one, or find the one already registered with the same title, file and size and use it again
+  % (so a client that restarts finds its canvas). A new one is an image canvas, w by h and d bits
+  % deep, with the framebuffer's color map when the depths match.
   /NewObject { % title filename w h d => title filename w h d instance
 
     shareddict /SharedModels known not {
@@ -46,6 +62,8 @@ ClassCanvas [
     /NewMagic self send				% title filename w h d inst
   } def
 
+  % Set it up and record it in SharedModels: title, file, client, canvas, size; keep the views
+  % already listed, dropping empty ones. Then make the lock and the list of waiting processes.
   /NewInit { % title filename width height depth => -
     /Depth exch def /Height exch def /Width exch def
     /SharedFileName exch def
@@ -81,6 +99,8 @@ ClassCanvas [
 
   /Grabbed? false def
 
+  % Take the canvas: if another process has it, wait (suspended, in Waiting) and try again, up to
+  % 100 times.
   /grab { % - => -
     Grabbed? {
       100 { Lock {
@@ -100,6 +120,7 @@ ClassCanvas [
     } ifelse
   } def
 
+  % Give it back.
   /ungrab { % - => -
     Waiting length 0 eq {
       /Grabbed? unpromote
@@ -110,6 +131,7 @@ ClassCanvas [
     } ifelse
   } def
 
+  % Wake the processes waiting for it.
   /kick { % - => -
     100 { Waiting length 0 eq { exit } if
       Waiting { continueprocess pop } forall
@@ -117,6 +139,7 @@ ClassCanvas [
     } repeat
   } def
 
+  % Write the canvas's image to the client's connection.
   /getimage { % can => -
     gsave
       self setcanvas
@@ -124,6 +147,7 @@ ClassCanvas [
     grestore
   } def
 
+  % Read an image from the client's connection into the rectangle x y w h.
   /putimage { % x y w h => -
     gsave
       self setcanvas
@@ -135,6 +159,7 @@ ClassCanvas [
     grestore
   } def
 
+  % Clear the lock and every waiting process.
   /reset { % - => -
     100 { Waiting length 0 eq { exit } if
       /Grabbed? unpromote
@@ -145,15 +170,19 @@ ClassCanvas [
     /Grabbed? unpromote
   } def
 
+  % Forget the file, and destroy the canvas.
   /destroy { % - => -
     /SharedFile () def
     /destroy super send
   } def
 
+  % This canvas's entry in SharedModels.
   /mymodel { % - => dict
     shareddict /SharedModels get Title get
   } def
 
+  % The rectangle changed: send UpdateModel with it to every view (a width or height of 0 means all
+  % of it).
   /update { % x y w h => - 
     1 index 0 eq { exch pop Width exch } if
     dup 0 eq { pop Height } if

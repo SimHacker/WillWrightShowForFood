@@ -39,7 +39,7 @@
 %   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
 %                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -379,7 +379,7 @@ the label. "@ angle" is a submenu's first direction, in degrees.) def
                         /DrawingData null def
                     DO
 
-                    % Fill (ColorSelect): PieFillColor, the colour the pie is filled with.
+                    % Fill (ColorSelect): PieFillColor, the color the pie is filled with.
                     /ColorSelect (Fill) (/ResetValue {/PieFillColor get} def
 /CurrentValue {Value} def
 /Check {pop true} def
@@ -457,7 +457,7 @@ the label. "@ angle" is a submenu's first direction, in degrees.) def
         /Cdate (Sat 12 Dec 2026 00:30) def
         /TrashDelay 10 def
 
-        % StackShape: the window's shape, a grey rectangle the size of the window. DrawStackShape
+        % StackShape: the window's shape, a gray rectangle the size of the window. DrawStackShape
         % draws it, then the marble image over it when it loaded (SimCityMarble.script).
         /StackShape BD MX 0 0 552 480 false Bl false Wh 1 DR [ MX 0 0 552 480 true Bl true 1 0.87
             0.75 1 RE MX 6 451 140 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [

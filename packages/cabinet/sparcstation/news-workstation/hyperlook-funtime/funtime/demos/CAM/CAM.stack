@@ -42,7 +42,7 @@
 %   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
 %                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -1563,8 +1563,8 @@ Th) (e value of the cell is the sum of its four neighbors, plus the ")
 
                     % Button #10: "Tile": tiles the root window with the cells, in a process of its
                     % own: it turns X11's root pattern off, sets UserProfile's UsePaintRoot?, copies
-                    % the cells into an image TileCanvas in shareddict, and gives every colour root
-                    % canvas a Paint method that draws the tile across it (grey for monochrome
+                    % the cells into an image TileCanvas in shareddict, and gives every color root
+                    % canvas a Paint method that draws the tile across it (gray for monochrome
                     % roots).
                     /Button (#10) (/Action {
   {
@@ -1768,7 +1768,7 @@ Press the left or middle buttons to edit the cells.) def
                         /GlueW true def
                     DO
 
-                    % CAMView #14: the centre view of the three by three; the main view, CAMView,
+                    % CAMView #14: the center view of the three by three; the main view, CAMView,
                     % sits at the top left.
                     /CAMView (#14) () BO
                         [ 1 0 0 1 141 175 ] 128 128 137 #g null DG
@@ -2174,7 +2174,7 @@ Press the left or middle buttons to edit the cells.) def
         /Cdate (Tue 7 Jul 1992 1:45) def
         /TrashDelay 10 def
 
-        % StackShape: the window, a grey rectangle.
+        % StackShape: the window, a gray rectangle.
         /StackShape BD MX 0 0 519 466 false Bl false Wh 1 DR [ MX 0 0 519 466 true Bl true 0.87 0.87
             0.87 1 RE ] 120 296 ME ED def
 

@@ -4,7 +4,7 @@
 % decoded and laid out by tools/hlps.py. tools/funtime.py build encodes it again.
 %
 % The happy face property sheet (Happy.README). In Edit Mode, select a happy face and press Props:
-% HyperLook shows its generic ObjectProps sheet (stroke and fill colours, name, and the like) with
+% HyperLook shows its generic ObjectProps sheet (stroke and fill colors, name, and the like) with
 % this stack under it, found by the class name, Happy, plus "Props". This stack's script hands
 % Apply, Done and Reset to ObjectProps, which is the controller here, and keeps the two windows
 % together: it moves, raises and lowers ObjectProps with itself and cannot be iconified alone.
@@ -13,8 +13,8 @@
 % messages, with the face being edited as argument:
 %   Mood       a slider, -10 to 10, for the face's Value, -1 to 1 (ResetValue multiplies by 10,
 %              CurrentValue divides)
-%   EyeColor   a colour selector for EyeColor
-%   Face       a preview: it takes the edited face's colours and smile on Reset, and Apply does
+%   EyeColor   a color selector for EyeColor
+%   Face       a preview: it takes the edited face's colors and smile on Reset, and Apply does
 %              nothing, since the other components apply the values
 % Buttons: Reset, Apply, Done, Script (the target's script) and Help (its help text).
 %
@@ -37,7 +37,7 @@
 %   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
 %                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -91,7 +91,7 @@
                     /Objects [ ] def
                 DO null DG
 
-                % The buttons, the slider's labels, the slider, the colour selector and the preview
+                % The buttons, the slider's labels, the slider, the color selector and the preview
                 % face.
                 /Objects [
 
@@ -301,7 +301,7 @@
                         /ValueColor 0.5 0.5 0.8 rgbcolor def
                     DO
 
-                    % EyeColor (ColorSelect): the colour of the eyes. Action colours the preview
+                    % EyeColor (ColorSelect): the color of the eyes. Action colors the preview
                     % face's eyes at once.
                     /ColorSelect (EyeColor) (/ResetValue { % object -- component-value
   /EyeColor get
@@ -380,7 +380,7 @@
         /Cdate (Thu 16 Jan 1992 13:43) def
         /TrashDelay 10 def
 
-        % StackShape: the window, a light grey rectangle.
+        % StackShape: the window, a light gray rectangle.
         /StackShape BD MX 0 0 552 120 false Bl false Wh 1 DR [ MX 0 0 552 120 true Bl true 1 0.87
             0.75 1 RE ] 112 224 ME ED def
 

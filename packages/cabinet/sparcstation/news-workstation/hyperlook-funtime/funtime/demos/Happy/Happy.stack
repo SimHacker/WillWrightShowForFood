@@ -30,7 +30,7 @@
 %   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
 %                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -298,7 +298,7 @@
         /Cdate (Fri 24 Jul 1992 18:27) def
         /TrashDelay 10 def
 
-        % StackShape: the window, a light grey rectangle.
+        % StackShape: the window, a light gray rectangle.
         /StackShape BD MX 0 0 472 328 false Bl false Wh 1 DR [ MX 0 0 472 328 true Bl true 0.87 0.87
             0.87 1 RE ] 120 296 ME ED def
 

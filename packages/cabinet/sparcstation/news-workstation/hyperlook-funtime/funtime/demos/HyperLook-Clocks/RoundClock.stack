@@ -28,7 +28,7 @@
 %   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
 %                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -51,8 +51,8 @@
         /Objects [
 
             % #StackEditor: the stack editor object, which StackFrame talks to in Edit Mode: its
-            % colours for selecting, resizing, the centre and dragging, invisible objects shown
-            % while editing, a grid of 1, the border, and where pasted objects go.
+            % colors for selecting, resizing, the center and dragging, invisible objects shown while
+            % editing, a grid of 1, the border, and where pasted objects go.
             /StackEditor (#StackEditor) () BO
                 [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
                 /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
@@ -83,7 +83,7 @@
                 /Objects [
 
                     % ResizeCircle (Button): a transparent button over the whole window, glued on
-                    % all sides. OnMouse measures how far the press is from the centre, in a square
+                    % all sides. OnMouse measures how far the press is from the center, in a square
                     % of side 1: from 0.4 out (the rim) it resizes the stack (OnSizeObj); nearer the
                     % middle it passes the press to its parent (ParentSend), which moves the window.
                     /Button (ResizeCircle) (/OnMouse {	% --

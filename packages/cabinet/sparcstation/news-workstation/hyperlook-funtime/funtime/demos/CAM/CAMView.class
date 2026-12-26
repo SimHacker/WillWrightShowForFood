@@ -1,9 +1,22 @@
+% demos/CAM/CAMView.class: a view of the Cellular Automata Machine's cells, which the mouse
+% draws on (CAM.README). Shipped plain in distribution/openlook-cdrom/CAM.tar.Z.
+%
+% A SharedView (SharedView.class) of the shared canvas CAMFuture, 128 by 128. The left and middle
+% buttons draw lines on the cells in the pixel values and line width set on CAM.stack's Editor
+% card, while the simulation runs. PaintOnModel runs a procedure on the shared canvas itself,
+% grabbing it so cam and the other views wait, then updates every view. Copy and paste go through
+% HyperLook's clipboard as drawings. CAM.stack and LavaLamp.stack use it.
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
 /SharedView FindBaseClass [] classbegin
   /Width 128 def
   /Height 128 def
 
+  % The shared canvas this view shows, by its title in shareddict's SharedModels.
   /MyView /CAMFuture def
 
+  % Forget the cached canvas, so ModelCanvas looks it up again (CAM.stack's InitUI sends this).
   /ConnectModel {
     /ModelCanvas unpromote
 %    /ConnectModel super send
@@ -14,6 +27,8 @@
     /OnOpen super send
   } def
 
+  % The shared canvas, looked up the first time and then promoted into the view; null if it is not
+  % there yet.
   /ModelCanvas {
     shareddict /SharedModels {nulldict} ?get
     MyView {null} ?get
@@ -25,6 +40,7 @@
 
   /Updates 0 def
 
+  % From the shared canvas's update: count it, and paint the part that changed if open.
   /UpdateModel {
     /Updates Updates 1 add def
     Opened {PaintView} {
@@ -34,10 +50,14 @@
 
   /Button null def
 
+  % Where the last line drawn ended.
   /X0 0 def /Y0 0 def
 
+  % The middle button (Adjust) draws too.
   /OnAdjust { OnMouse } def
 
+  % A press: note where and with which button, take the pixel value from the CAM stack's LeftPixel
+  % or MiddlePixel, and draw.
   /OnMouse {
     gsave
       SetCanvas
@@ -54,6 +74,8 @@
     grestore
   } def
 
+  % Follow the mouse (GetAnimated): each step draws a line from the last point to this one on the
+  % cells, in LineWidth, through the stack's JournalSend.
   /DoMouse { % x y => -
     X0 Y0 { pop pop
       gsave
@@ -74,6 +96,8 @@
     } GetAnimated waitprocess pop
   } def
 
+  % Run proc with the shared canvas as the current canvas, holding its lock (grab, ungrab), then
+  % wake whoever waits (kick) and update every view.
   /PaintOnModel { % ... {proc} => -
     ModelCanvas null ne {
       gsave
@@ -87,10 +111,12 @@
     } if
   } def
 
+  % Paste: ask the Clipboard for a drawing; it answers with ClipboardDrawingData.
   /PasteDrawing { % - => -
     [/Drawing] /Get /Clipboard Send
   } def
 
+  % Draw the pasted drawing on the cells, scaled to fit, in processes of its own.
   /ClipboardDrawingData { % drawing --
     { { 10 {pause} repeat
 	dup begin 1 w div 1 h div scale end
@@ -102,6 +128,8 @@
     pop
   } def
 
+  % Make this view into a drawing (for Copy), on the shared canvas, after letting other processes
+  % run.
   /GenDraw {
     { 10 {pause} repeat
       /GenDraw super send

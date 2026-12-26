@@ -6,7 +6,7 @@
 % The clock editor: the property sheet of Clock.class. Point at a clock and press Props; the
 % clock's OnProps sends Init to this stack with itself as argument, and the sheet shows the
 % clock's three drawings in three of HyperLook's drawing tools: the face (scaled to the clock),
-% the hour hand and the minute hand (turned about the centre and scaled to their length). Reset
+% the hour hand and the minute hand (turned about the center and scaled to their length). Reset
 % throws changes away, Apply puts them in the clock, Done dismisses the sheet.
 %
 % How a property sheet works (Happy.README tells it at length). The stack's script is the
@@ -38,7 +38,7 @@
 %   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
 %                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -189,7 +189,7 @@
                     /Objects [ ] def
                 DO null DG
 
-                % The three labelled drawing tools, top to bottom, and the buttons.
+                % The three labeled drawing tools, top to bottom, and the buttons.
                 /Objects [
 
                     % Field #9: the label "Face:".
@@ -433,7 +433,7 @@
         /Cdate (Thu 16 Jan 1992 13:43) def
         /TrashDelay 10 def
 
-        % StackShape: the window, a light grey rectangle with "Clock Editor" written at the top in
+        % StackShape: the window, a light gray rectangle with "Clock Editor" written at the top in
         % italic (twice, a little apart, for a shadow) and a line under it.
         /StackShape BD MX 0 0 552 700 false Bl false Wh 1 DR [ MX 0 0 552 700 true Bl true 1 0.87
             0.75 1 RE MX 6 671 92.501 26.3999 true 1 0.75 0.75 false Wh 1 (Times-Italic) /Left [

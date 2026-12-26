@@ -1,3 +1,13 @@
+% demos/Happy/Happy.class: the happy face, a HyperLook plug-in class
+% (Happy.README). Shipped plain in distribution/openlook-cdrom/Happy.tar.Z, Happy.class, with
+% Don Hopkins's comments below, written to teach how to make a plug-in class: a subclass of
+% CardObject with no instance variables of its own, class variables documented with "doc", a
+% persistent instance variable (EyeColor, "pers inst"), SetValue to change the smile, Draw, and
+% OnMouse copying the face to the clipboard as a drawing. Happy.stack uses it, and
+% HappyProps.stack is its property sheet.
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
 % This is a HyperLook plug-in class, defining a happy face object. 
 %
 % This differs from a regular NeWS class definition in that you don't

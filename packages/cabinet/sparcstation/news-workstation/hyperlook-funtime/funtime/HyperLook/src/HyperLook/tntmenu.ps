@@ -2,6 +2,43 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/tntmenu.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   HLMenu is HyperLook's pop-up menu class: the stack menus (menu.ps), the editor's menus, and
+%   any menu a script makes. It draws its own menus, in the OPEN LOOK manner, on a canvas of its
+%   own (ClassHLMenuCanvas), rather than using TNT's menu classes. hyperlook.ps loads this file at
+%   startup, after tntcanvas.ps.
+%
+%   A menu is made from a flat array of triples:
+%
+%       [ (Label) flags action  (Label) flags action ... ] /new HLMenu send
+%
+%   flags is MenuActive, MenuInActive, or MenuKey's result, which also names a keyboard
+%   accelerator; MenuMarked adds a check mark. The action is a procedure, run as
+%   `[action] /DoIt target Send` when the item is chosen, or another HLMenu, which makes the item
+%   open a submenu. MenuLine is a separator.
+%
+%   Key codes: an item's flags are key * 128 + MenuKeyFlag (4) + MenuActive (1). The key is a
+%   capital letter's character code, or for a function key its number in MenuFunctionNames:
+%   L1..L10 are 1..10, F1..F10 are 11..20, R1..R15 are 21..35. A letter is shown with a
+%   diamond (the Meta key) before it; a function key as L3, F5 or R8.
+%
+%   Showing:  target /Show menu send   pops the menu up at the cursor, tracks the mouse
+%             (track.ps) while the button is down, sliding into submenus when the pointer goes
+%             past MenuPullPoint on a submenu item, and on release sends the chosen action to
+%             target. MenuStack holds the menus that are open.
+%   Keys:     target key /MetaKey menu send   finds the item with that accelerator, in the menu
+%             or its active submenus, and sends its action the same way.
+%   Editing:  insertitem, appenditem, changeitem, deleteitem, markitem, unmarkitem, unmarkall,
+%             activeitem, inactiveitem, activeall, inactiveall (items by number from 1, or by
+%             label).
+%
+%   Layout (sizes, fonts) is computed lazily: MenuWidth, MenuHeight and MenuNrItems are methods
+%   that compute everything and promote the values into the instance, and invalidate unpromotes
+%   them so the next use lays the menu out again.
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,21 +56,34 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /ClassHLMenuCanvas [ HyperLook ClassCanvas ] [ ] classbegin
-    /target null def
+pop     % the copyright notice is only a string; throw it away
+
+% ---- The canvas a menu is drawn on ----
+
+/ClassHLMenuCanvas [ HyperLook ClassCanvas ] [ ] classbegin
+    /target null def                    % the HLMenu it shows
     /Transparent false def
-    /SaveBehind true def
+    /SaveBehind true def                % the screen comes back by itself when it goes
     /ClassDocumentation (This is a canvas that handles HyperLook menus.) def
+
     /Paint { target null ne { /repaint target send } if } def
+
+    % parent ... menu -- : remember the menu (softly), and start an event manager for painting.
     /NewInit {
         /NewInit super send
         /target exch soften promote /new ClassEventMgr send
         /activate self send
     } def
+
     /destroy { /target unpromote /destroy super send } def
+
     /map { /map super send Colormap dup /Installed get { pop } { installcolormap } ifelse } def
 classend
 def
+
+% ---- Function keys and menu flags ----
+
+% Function key name -> its number in menu key codes.
 /MenuFunctionNames dictbegin
     /FunctionL1 1 def
     /FunctionL2 2 def
@@ -72,17 +122,29 @@ def
     /FunctionR15 35 def
 dictend
 def
+
 (Bit value for inactive menu item.) /MenuInActive 0 doc def
 (Bit value for active menu item.) /MenuActive 1 doc def
 (Bit value for marked menu item.) /MenuMarked 2 doc def
+
+% Possible bug (Claude): MenuKeyFlag has no documentation string before it, so doc
+% (str name val -- name val) takes whatever is under it on the operand stack as the string.
+% It only works if something is there when this file loads; `/MenuKeyFlag 4 def` was meant.
 /MenuKeyFlag 4 doc def
-/MenuMask 16#3FFF def
-/MenuLineStr (-) def
+
+/MenuMask 16#3FFF def                   % all the flag and key bits
+/MenuLineStr (-) def                    % the label that means a separator
+
+% -- label flags action
 (-- str val proc
 Returns menu item description
 that puts a separating line
 in the menu.)
 /MenuLine { MenuLineStr MenuInActive nullproc } doc def
+
+% (X)|/FunctionName -- flags
+% An active item with that accelerator: a letter (made a capital) or a function key; anything
+% else gives just MenuActive.
 (str -- int
 Given a single character string
 naming a key, or a function key
@@ -101,19 +163,25 @@ used to describe menu items.)
     } ifelse
     MenuActive or
 } doc def
+
+% ---- HLMenu ----
+
+% Instance variables.
 /HLMenu [ HyperLook ClassObject ] dictbegin
-    /MenuDict null def
+    /MenuDict null def                  % the items: label flags action, flat
     /MenuItemWidth 0 def
-    /MenuCanvas null def
-    /MenuValue 0 def
-    /MenuLastValue 0 def
-    /MenuPullPoint 0 def
+    /MenuCanvas null def                % while it is showing
+    /MenuValue 0 def                    % the item under the pointer (0: none)
+    /MenuLastValue 0 def                % the item last chosen
+    /MenuPullPoint 0 def                % x past which a submenu item opens its submenu
 dictend
 classbegin
+
+    % Appearance.
     /MenuFontSize 14 def
     /MenuFontName /LucidaSans-Bold def
     /MenuFont null def
-    /MenuInActiveFont null def
+    /MenuInActiveFont null def          % the italic of MenuFontName
     /MenuMinWidth 70 def
     /MenuLeftMargin 12 def
     /MenuRightMargin 12 def
@@ -123,7 +191,7 @@ classbegin
     /MenuFillColor 0.9 0.9 0.9 rgbcolor def
     /MenuShadowColor 0.4 0.4 0.4 rgbcolor def
     /MenuShadowWidth 3 def
-    /MenuDictSize 3 def
+    /MenuDictSize 3 def                 % entries per item
     /MenuMarkMargin 4 def
     /MenuPullMargin 15 def
     /MenuPullMin 25 def
@@ -131,59 +199,95 @@ classbegin
     /MenuMaxY 0 def
     /MenuMaxX 0 def
     /MenuIndex 0 def
-    /MenuStack [ ] def
-    /MenuTarget null def
+    /MenuStack [ ] def                  % the open menus, topmost first
+    /MenuTarget null def                % who gets the chosen action
     /MenuItemHeight 0 def
-    /MenuDingWidth 0 def
+    /MenuDingWidth 0 def                % room for an accelerator
     /ClassDocumentation (This is a class that handles HyperLook menus.) def
-    /MenuItemString { MenuDict exch 1 sub //MenuDictSize mul cvi get } def
-    /MenuItemFlags { MenuDict exch 1 sub //MenuDictSize mul 1 add cvi get } def
-    /MenuItemAction { MenuDict exch 1 sub //MenuDictSize mul 2 add cvi get } def
-    /MenuItemKey { MenuItemFlags 128 idiv } def
-    /MenuItemPull? { MenuItemAction isarray? not } def
+
+    % ---- Items, numbered from 1 ----
+
+    /MenuItemString { MenuDict exch 1 sub //MenuDictSize mul cvi get } def          % n -- label
+    /MenuItemFlags { MenuDict exch 1 sub //MenuDictSize mul 1 add cvi get } def     % n -- flags
+    /MenuItemAction { MenuDict exch 1 sub //MenuDictSize mul 2 add cvi get } def    % n -- action
+    /MenuItemKey { MenuItemFlags 128 idiv } def                                     % n -- key
+    /MenuItemPull? { MenuItemAction isarray? not } def      % n -- bool : opens a submenu
     /MenuItemActive? { MenuItemFlags //MenuActive and 0 ne } def
     /MenuItemMarked? { MenuItemFlags //MenuMarked and 0 ne } def
     /MenuKey? { MenuItemFlags //MenuKeyFlag and 0 ne } def
+
+    % key -- string : "L3", "F5", "R8", or the letter.
     /MenuKeyString {
         dup 35 le {
             dup 10 le { (L%) } { dup 20 le { 10 sub (F%) } { 20 sub (R%) } ifelse } ifelse
             sprintf
         } { cvis } ifelse
     } def
+
+    % ---- Layout ----
+
+    % -- : compute the fonts, item height, width, height and pull point, and promote them.
     /layout {
+        % The fonts: ISO Latin 1 on NeWS 3; the italic for inactive items.
         /MenuFont MenuFontName findfont MenuFontSize scalefont V2? not {
             dup /Encoding get StandardEncoding eq { /ISOLatin1Encoding encodefont } if
         } if
         promote /MenuInActiveFont MenuFontName Font2Family /Italic Family2Font findfont MenuFontSize
             scalefont promote MenuFontSize 4 sub MenuFont setfont
+
+        % Room for an accelerator: a diamond and a letter, or the widest of L00 F00 R00.
         (W) stringwidth pop add (L00) stringwidth pop max (F00) stringwidth pop max (R00)
             stringwidth pop max /MenuDingWidth exch promote /MenuItemHeight MenuFont fontheight 3
             add promote MenuFont setfont
+
+        % The widest item, with its accelerator and submenu arrow.
         /MenuNrItems MenuDict length //MenuDictSize idiv promote /MenuHeight MenuNrItems MenuItemHeight mul //MenuTopMargin add //MenuBottomMargin add promote /MenuItemWidth 0 promote 1 1 MenuNrItems {
             dup MenuKey? { MenuDingWidth 12 add } { 0 } ifelse
             1 index MenuItemPull? { 12 add } if
             exch MenuItemString stringwidth pop add MenuItemWidth max /MenuItemWidth exch promote
         } for
+
         /MenuWidth MenuItemWidth //MenuLeftMargin add //MenuRightMargin add floor MenuMinWidth max
             promote /MenuPullPoint MenuWidth //MenuPullMin sub //MenuPullMax min promote
     } def
+
+    % Computed on demand; layout promotes the real values over these methods.
     /MenuNrItems { MenuDict length //MenuDictSize idiv /MenuNrItems 1 index promote } def
     /MenuWidth { layout MenuWidth } def
     /MenuHeight { layout MenuHeight } def
+
+    % -- : forget the layout, so it is done again.
     /invalidate {
         /MenuFont unpromote /MenuInActiveFont unpromote /MenuWidth unpromote /MenuHeight unpromote
             /MenuNrItems unpromote
     } def
+
+    % items -- : replace all the items.
     /setmenu { /MenuDict exch promote /invalidate self send } def
+
+    % items -- menu : a new menu with its own copy of the items.
     /new { /new super send begin CopyObject /MenuDict exch def currentdict end } def
+
+    % ---- The open menus ----
+
     /TopMenu { MenuStack 0 get } def
     /TopCanvas { MenuStack 0 get /MenuCanvas get } def
+
+    % x y menu -- : open a (sub)menu at x y.
     /PushMenu { [ exch ] MenuStack append /MenuStack exch store /popup TopMenu send } def
+
+    % -- : close the topmost.
     /PopMenu {
         /popdown TopMenu send
         MenuStack 1 1 index length 1 sub getinterval /MenuStack exch store
     } def
+
+    % canvas -- menu : the open menu showing on that canvas.
     /WhichMenu { MenuStack { dup /MenuCanvas get 2 index eq { exch pop exit } if pop } forall } def
+
+    % ---- Tracking ----
+
+    % event -- : the press: open this menu where it happened.
     /HandleDown {
         /MenuStack [ ] store
         hlframebuffer setcanvas
@@ -191,6 +295,9 @@ classbegin
             XLocation YLocation end
             self PushMenu
     } def
+
+    % event -- : a move: select the item under the pointer in the top menu, open its submenu if
+    % asked; outside the menu, close a submenu, or select nothing in the first menu.
     /HandleDrag {
         gsave
         TopCanvas setcanvas
@@ -212,11 +319,16 @@ classbegin
         } ifelse
         grestore
     } def
+
+    % event -- : the release: take the chosen action (or nothing), close every menu, and send
+    % the action to the target.
     /HandleUp {
         pop TopMenu /MenuValue get 0 ne { /MenuSelect TopMenu send } { nullproc } ifelse
         { MenuStack length 0 eq { exit } if PopMenu } loop
         pause pause [ exch ] /DoIt MenuTarget Send
     } def
+
+    % target x y -- : show the menu at x y on the screen and track it to the end.
     /showxy {
         gsave
         /MenuTarget 4 -1 roll promote createevent begin
@@ -227,7 +339,11 @@ classbegin
             { track_event /HandleDrag self send } track pop track_event /HandleUp self send
             grestore
     } def
+
+    % target -- : show it at the cursor.
     /Show { gsave hlframebuffer setcanvas currentcursorlocation showxy grestore } def
+
+    % x y -- : make the menu's canvas with its top left at x y, kept on the screen, and map it.
     /shownow {
         floor ScreenHeight min MenuHeight MenuShadowWidth add max exch floor ScreenWidth MenuWidth sub MenuShadowWidth sub min 0 max exch MenuHeight sub /MenuCanvas self hlframebuffer SystemCM dup null ne {
             V2? { dup /Visual get exch } if
@@ -243,8 +359,14 @@ classbegin
         grestore
         MenuCanvas canvastotop /map MenuCanvas send
     } def
+
     /popup { shownow } def
     /popdown { /unmap TopCanvas send /MenuCanvas null store } def
+
+    % ---- Drawing ----
+
+    % n -- : draw item n at the current point: a line for a separator; else the mark, the
+    % submenu arrow or the accelerator, and the label (italic if inactive).
     /DrawMenuItem {
         dup MenuItemString MenuLineStr eq {
             pop MenuColor SetColor 0 MenuFont fontascent 2 div rmoveto
@@ -256,19 +378,20 @@ classbegin
             MenuColor SetColor dup MenuItemMarked? {
                 gsave
                 //MenuMarkMargin 0 rmoveto
-                (\267) show
+                (\267) show                             % a bullet
                 grestore
             } if
             dup MenuItemPull? {
                 gsave
                 MenuWidth //MenuPullMargin sub 0 rmoveto
-                (\273) show
+                (\273) show                             % >>
                 grestore
             } {
                 dup MenuKey? {
                     gsave
                     dup MenuItemKey dup MenuKeyString MenuWidth 7 sub MenuDingWidth sub 0 rmoveto
                     exch 35 gt {
+                        % A letter: draw the Meta diamond before it.
                         gsave
                         MenuFontSize 2 idiv 2 sub dup 0 rmoveto
                         dup dup rlineto
@@ -287,6 +410,8 @@ classbegin
             MenuItemString show
         } ifelse
     } def
+
+    % -- : highlight (or unhighlight: it is XOR) the selected item, if it is active.
     /InvertItem {
         MenuValue 0 ne {
             MenuValue MenuItemActive? {
@@ -298,6 +423,8 @@ classbegin
             } if
         } if
     } def
+
+    % -- : draw the whole menu: ground, frame, shadow, items, highlight.
     /repaint {
         MenuCanvas null ne {
             gsave
@@ -314,7 +441,15 @@ classbegin
             InvertItem grestore
         } if
     } def
+
+    % -- label|null : the label of the item last chosen.
     /currentkey { MenuLastValue 0 ne { MenuLastValue MenuItemString } { null } ifelse } def
+
+    % ---- Choosing by key ----
+
+    % key target -- bool
+    % Send the action of the item with this accelerator to target, looking into active
+    % submenus too; true if one was found.
     /MenuKeySelect {
         /MenuTarget 3 -1 roll promote false 1 1 MenuNrItems {
             dup MenuKey? {
@@ -331,12 +466,18 @@ classbegin
         } for
         exch pop /MenuTarget unpromote
     } def
+
+    % target key -- bool
+    % A Meta key: a character code (a letter made a capital) or a function key name.
     /MetaKey {
         dup type /integertype eq { dup 97 ge 1 index 122 le and { 32 sub } if } {
             //MenuFunctionNames exch -1 ?get
         } ifelse
         MenuKeySelect
     } def
+
+    % -- action
+    % The selected item's action, from its submenu if it has one (nullproc if inactive).
     /MenuSelect {
         MenuValue 1 max dup MenuItemPull? { /MenuSelect exch MenuItemAction send } {
             dup MenuItemActive? { dup /MenuLastValue exch store MenuItemAction } {
@@ -344,9 +485,15 @@ classbegin
             } ifelse
         } ifelse
     } def
+
+    % n -- : make n the selected item, moving the highlight.
     /SelectItem {
         dup MenuValue ne { InvertItem /MenuValue exch store InvertItem } { pop } ifelse
     } def
+
+    % x y -- x' y' submenu true | false
+    % Select the item at x y in the menu (0 if none). If it is an active submenu item and x is
+    % past the pull point, answer where the submenu opens, the submenu, and true.
     /MenuSelectItem {
         exch dup 0 le { pop pop 0 } {
             dup MenuWidth ge { pop pop 0 } {
@@ -366,23 +513,32 @@ classbegin
             } { false } ifelse
         } { false } ifelse
     } def
+
+    % ---- Editing the items ----
+
+    % label -- n : the number of the item with this label, or -1.
     /indexitemstring {
         -1 exch 1 1 MenuNrItems {
             dup MenuItemString 2 index eq { 3 -1 roll pop exch exit } { pop } ifelse
         } for
         pop
     } def
+
     /destroy nullproc def
+
+    % n|label --
     /deleteitem {
         dup type /stringtype eq { indexitemstring } if
         dup 0 gt 1 index MenuNrItems le and {
             1 sub //MenuDictSize mul /MenuIndex exch store
-            /MenuDict MenuDict MenuIndex arraydelete store
-            /MenuDict MenuDict MenuIndex arraydelete store
-            /MenuDict MenuDict MenuIndex arraydelete store
+            /MenuDict MenuDict MenuIndex arraydelete store         % label
+            /MenuDict MenuDict MenuIndex arraydelete store         % flags
+            /MenuDict MenuDict MenuIndex arraydelete store         % action
             invalidate
         } { pop } ifelse
     } def
+
+    % n|label -- : set the mark flag.
     /markitem {
         dup type /stringtype eq { indexitemstring } if
         dup 0 gt 1 index MenuNrItems le and {
@@ -390,6 +546,8 @@ classbegin
                 roll put
         } { pop } ifelse
     } def
+
+    % n|label -- : clear the mark flag.
     /unmarkitem {
         dup type /stringtype eq { indexitemstring } if
         dup 0 gt 1 index MenuNrItems le and {
@@ -397,7 +555,10 @@ classbegin
                 mul 1 add 3 -1 roll put
         } { pop } ifelse
     } def
+
     /unmarkall { 1 1 MenuNrItems { unmarkitem } for } def
+
+    % n|label -- : make it active.
     /activeitem {
         dup type /stringtype eq { indexitemstring } if
         dup 0 gt 1 index MenuNrItems le and {
@@ -405,6 +566,8 @@ classbegin
                 roll put
         } { pop } ifelse
     } def
+
+    % n|label -- : make it inactive.
     /inactiveitem {
         dup type /stringtype eq { indexitemstring } if
         dup 0 gt 1 index MenuNrItems le and {
@@ -412,19 +575,27 @@ classbegin
                 mul 1 add 3 -1 roll put
         } { pop } ifelse
     } def
+
+    % Every item but the separators.
     /inactiveall {
         1 1 MenuNrItems { dup MenuItemString MenuLineStr ne { inactiveitem } { pop } ifelse } for
     } def
     /activeall {
         1 1 MenuNrItems { dup MenuItemString MenuLineStr ne { activeitem } { pop } ifelse } for
     } def
+
+    % n label flags action -- : insert an item before item n.
     /insertitem {
         4 -1 roll 1 sub //MenuDictSize mul /MenuIndex exch store
         MenuDict MenuIndex 3 -1 roll arrayinsert MenuIndex 3 -1 roll arrayinsert MenuIndex 3 -1 roll
             arrayinsert /MenuDict exch store
         invalidate
     } def
+
+    % label flags action -- : add an item at the end.
     /appenditem { MenuNrItems 1 add 4 1 roll /insertitem self send } def
+
+    % n label flags action -- : replace item n.
     /changeitem {
         4 -1 roll 1 sub //MenuDictSize mul /MenuIndex exch store
         MenuDict MenuIndex 2 add 3 -1 roll put
@@ -432,10 +603,14 @@ classbegin
         MenuDict MenuIndex 3 -1 roll put
         invalidate
     } def
+
+    % The constants are compiled in with //; drop their names. (MenuDiamondSize is not defined;
+    % undefining it does nothing.)
     [ /MenuLeftMargin /MenuRightMargin /MenuTopMargin /MenuBottomMargin /MenuMarkMargin /MenuPullMargin /MenuPullMin /MenuPullMax /MenuDictSize /MenuDiamondSize ] {
         currentdict exch undef
     } forall
 classend
 def
+
 currentdict /MenuFunctionNames undef
 currentdict /ClassHLMenuCanvas undef

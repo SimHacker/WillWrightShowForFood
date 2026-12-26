@@ -1,15 +1,34 @@
+% demos/HyperLook-Clocks/Clock.class: the clock, a HyperLook plug-in class
+% (HyperLook-Clocks.README). Shipped plain in distribution/openlook-cdrom/HyperLook-Clocks.tar.Z.
+%
+% A CardObject that shows the time with three drawings, all persistent: FaceDrawing, scaled to
+% the clock (and whose first member is also the clock's outline, Path), HourHandDrawing and
+% MinuteHandDrawing, drawn pointing right and turned about the center. With no drawings it draws
+% a plain round clock. A timer checks the time every 20 seconds and draws again when the minute
+% changes. Its help text tells the date and time; Props (OnProps) opens ClockEditor.stack on it.
+% RoundClock.stack and NeatClocks.stack use it.
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
+% A subclass of CardObject, no instance variables of its own. Loading the file leaves the class on
+% the stack; HyperLook names it after the file.
 /CardObject FindBaseClass [] classbegin
   /Matrix [1 0 0 1 100 50] def
   /Width 100 def
   /Height 100 def
   /Visible? true def
+
+  % The timer that ticks while the clock is open, and the time it last drew.
   /Timer null def
   /Min 0 def
   /Hour 0 def
+
+  % The three drawings, persistent: saved with the stack. null means the plain clock.
   /FaceDrawing null pers def
   /HourHandDrawing null pers def
   /MinuteHandDrawing null pers def
 
+  % HelpText is a procedure, so the help tells the date and time when it is asked for.
   /HelpText {
     SystemTm SystemDate
     (This is a clock.\n\
@@ -18,6 +37,7 @@ The date is %,\n\
 and the time is %.) sprintf
   } def
 
+  % The clock's outline: an oval, or the first member of the face drawing, scaled to the clock.
   /Path {     % --
     FaceDrawing dup null eq {
       pop
@@ -36,14 +56,19 @@ and the time is %.) sprintf
     } ifelse
   } def
 
+  % The width of the plain clock's rim and hands: a fifteenth of its size.
   /StrokeWidth {  % -- strokewidth
       Width Height max 15 div
   } def
 
+  % The length of the minute hand: 0.4 of the smaller side. The hour hand is 0.8 of it.
   /ArmLen {   % -- len
       Width Height min .4 mul
   } def
 
+  % Draw: clip to the outline, take the time, draw the face (plain or the drawing, scaled to fit),
+  % then the minute and hour hands about the center. Angles: 90 degrees is 12 o'clock, going
+  % clockwise.
   /Draw {
     NeedsDraw? {
       gsave
@@ -90,26 +115,31 @@ and the time is %.) sprintf
     } if
   } def
 
+  % Tick: draw again only when the minute or hour has changed.
   /Tick {
       % set the new time (if needed)
       Min &SysDate 5 get ne
       Hour &SysDate 4 get ne or {Draw} if
   } def
 
+  % Open: start the timer: every 20 seconds, or a third of a second in a version 2 server (V2?).
   /OnOpen {   % --
       % start a timer for every 20 sec
       /Timer {Tick} V2? {0.33} {[20 0]} ifelse StartTimer def
   } def
 
+  % Close: stop the timer.
   /OnClose {
       % stop the timer
       Timer null ne {Timer StopTimer /Timer null def} if
   } def
 
+  % A press goes to the clock's parent (RoundClock.stack turns this into a resize).
   /OnMouse {
     NIL /OnMouse ParentSend
   } def
 
+  % The Props key: open the clock editor on this clock.
   /OnProps {
     [self] /Init /ClockEditor Send
   } def

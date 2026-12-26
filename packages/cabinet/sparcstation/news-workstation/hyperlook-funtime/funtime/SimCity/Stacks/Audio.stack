@@ -35,10 +35,10 @@
 %                                  Visible?, Focus?, Value, Label (a null leaves one unset)
 %   /Key value def                 its other properties
 %   DO                             define it: find the class (FindBaseClass), run the script, ReInit
-%   /Objects [ ... ] def           the objects it holds, first to last; the stack's own objects are the
-%                                  window frame, on every card. /CardList [ ... ] def holds the cards
+%   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
+%                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -735,7 +735,7 @@
         /Cdate (Sun 29 Mar 1992 18:23) def
         /TrashDelay 10 def
 
-        % StackShape: the window's shape, a light grey rectangle the size of the window.
+        % StackShape: the window's shape, a light gray rectangle the size of the window.
         /StackShape BD MX 0 0 515 458 false Bl false Wh 1 DR [ MX 0 0 515 458 true Bl true 0.87e0
             0.87e0 0.87e0 1 RE ] 120 296 ME ED def
 

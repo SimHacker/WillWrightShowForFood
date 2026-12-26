@@ -1,6 +1,22 @@
+% demos/CAM/SharedView.class: a card object that shows a shared canvas, the base of CAMView.
+% Shipped plain in distribution/openlook-cdrom/CAM.tar.Z; a version of SimCity's
+% SharedView.class. It was written in PdB, Arthur van Hoff's C-like language that compiles to
+% PostScript: the "%begin postscript section" and "%end" lines and the "% --" stack comments are
+% PdB's.
+%
+% A shared canvas is an entry in shareddict's SharedModels, keyed by title (MyView): a dictionary
+% with the canvas, its width and height, the client that writes it, and the views that show it.
+% A view joins the list when it opens (AddView) and leaves when it closes (RemoveView); the model
+% sends UpdateModel to each view with the rectangle that changed, and the view paints that part
+% of the canvas, panned (PanX, PanY) and magnified (Mag).
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
 %begin postscript section
 /CardObject FindBaseClass //nullarray classbegin
 %end
+% The title of the shared canvas to show, and the view's state: open or not, its size, its pan and
+% magnification.
 /MyView /SharedMemory def
 /Visible? true def
 /Opened false def
@@ -9,10 +25,16 @@
 /PanX 0 def
 /PanY 0 def
 /Mag 1 def
+
+% From the view's coordinates to the canvas's: pan, then magnify.
 /ViewTransform {
   % --
   PanX neg PanY neg translate Mag Mag scale
 } def
+
+% Paint the rectangle x y w h of the shared canvas into the view (a width or height of 0 means all
+% of it): clip to the view and the rectangle, then imagecanvas, or the fill color if there is no
+% canvas yet.
 /PaintView {
   % int int int int --
   shareddict /SharedModels get MyView get dup /canvas get 1 index
@@ -29,18 +51,25 @@
   } ifelse
   grestore
 } def
+
+% From the model: paint the rectangle if the view is open, else drop it.
 /UpdateModel {
   % int int int int --
   Opened {PaintView} {
     pop pop pop pop
   } ifelse
 } def
+
+% Draw: paint all of it.
 /Draw {
   % --
   NeedsDraw? {
     0 0 0 0 UpdateModel
   } if
 } def
+
+% Make the view into a drawing (TheDrawing), for copying to the clipboard: an image of what the view
+% shows, built in a canvas of its own, in a group the size of the view.
 /GenDraw {
   % --
   25 dict 25 dict shareddict /SharedModels get MyView get dup null eq {
@@ -72,10 +101,15 @@
   dup /h Height put
   /TheDrawing exch promote
 } def
+
+% A click copies the view to the clipboard as a drawing.
 /OnMouse {
   % --
   CopyAsDrawing
 } def
+
+% Join the model's list of views, making the SharedModels entry (with no canvas yet) if there is
+% none.
 /AddView {
   % --
   shareddict /SharedModels known not {
@@ -99,6 +133,8 @@
     } {pop} ifelse
   } ifelse
 } def
+
+% Leave the model's list of views.
 /RemoveView {
   % --
   shareddict /SharedModels get MyView get dup /views get Self
@@ -110,11 +146,15 @@
     pop pop
   } ifelse
 } def
+
+% Open: mark it open and join the views.
 /OnOpen {
   % --
   /Opened true promote
   AddView
 } def
+
+% Close: mark it closed and leave.
 /OnClose {
   % --
   /Opened false promote

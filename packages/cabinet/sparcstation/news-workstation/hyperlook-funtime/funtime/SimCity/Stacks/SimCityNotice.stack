@@ -47,10 +47,10 @@
 %                                  Visible?, Focus?, Value, Label (a null leaves one unset)
 %   /Key value def                 its other properties
 %   DO                             define it: find the class (FindBaseClass), run the script, ReInit
-%   /Objects [ ... ] def           the objects it holds, first to last; the stack's own objects are the
-%                                  window frame, on every card. /CardList [ ... ] def holds the cards
+%   /Objects [ ... ] def           the objects it holds, first to last; a stack's own objects are on
+%                                  every card. /CardList [ ... ] def holds the stack's cards
 %   /Name BD ... ED def            a drawing: MX is the identity matrix 1 0 0 1 (the translation follows),
-%                                  then width, height, stroke? colour, fill? colour, line width and the
+%                                  then width, height, stroke? color, fill? color, line width and the
 %                                  kind: DR a group with its members [ ... ] ME, RE rectangle, RR rounded
 %                                  rectangle, OV oval, LI line, AR arc, PI pie, PO polygon, SP spline,
 %                                  TE text, IM image, RC a raster that follows in the file. Bl and Wh are
@@ -98,7 +98,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The corner piece: grey polygons for the bevel and a round grip made of pies and
+                % The corner piece: gray polygons for the bevel and a round grip made of pies and
                 % lines.
                 /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
                     DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 6 false Bl true 0.81e0 0.81e0 0.81e0 1
@@ -137,7 +137,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The bevel: a grey strip with dark and light lines along it.
+                % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 1360 10 false Bl false Wh 1 DR [ 2.65625e0 0 0 1 0 0 512 10 false
                     Bl false Wh 1 DR [ MX 0 10 512 -6 false Bl true 0.81e0 0.81e0 0.81e0 1 RE MX 512 0
                     -512 0 true 0.37e0 0.37e0 0.37e0 false Wh 1 0 LI MX 0 10 512 0 true Bl false Wh 1 0
@@ -164,7 +164,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The corner piece: grey polygons for the bevel and a round grip made of pies and
+                % The corner piece: gray polygons for the bevel and a round grip made of pies and
                 % lines.
                 /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
                     DR [ MX 0 0 28 28 false Bl true 0.81e0 0.81e0 0.81e0 1 [ 0 0 6 0 6 22 28 22 28 28 0
@@ -195,7 +195,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The bevel: a grey strip with dark and light lines along it.
+                % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 11 1362 false Bl false Wh 1 DR [ MX 0 0 11 1362 false Bl false Wh
                     1 DR [ MX 0 1362 0 -2 false Bl true 0.51e0 0.61e0 0.88e0 1 0 LI 1.62873e-16 2.66e0
                     -1 6.12303e-17 11 0 512 10 false Bl false Wh 1 DR [ 21 #g 22 #g 23 #g 24 #g 25 #g ]
@@ -221,7 +221,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The corner piece: grey polygons for the bevel and a round grip made of pies and
+                % The corner piece: gray polygons for the bevel and a round grip made of pies and
                 % lines.
                 /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
                     DR [ MX 0 0 28 6 false Bl true 0.56e0 0.56e0 0.56e0 1 [ 28 6 28 0 0 0 6 6 ] PO MX 0
@@ -256,7 +256,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The bevel: a grey strip with dark and light lines along it.
+                % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 1361.92e0 10 false Bl false Wh 1 DR [ MX 0 0 1361.92e0 10 false
                     Bl false Wh 1 DR [ -2.66e0 3.25745e-16 -1.22461e-16 -1 1361.92e0 0 512 -6 false Bl
                     true 0.56e0 0.56e0 0.56e0 1 RE -2.66e0 3.25745e-16 -1.22461e-16 -1 4.3869e-05 10
@@ -285,7 +285,7 @@ Clicking on it brings the window to the top and lets you resize the corner.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The corner piece: grey polygons for the bevel and a round grip made of pies and
+                % The corner piece: gray polygons for the bevel and a round grip made of pies and
                 % lines.
                 /DrawingData BD MX 0 0 28 28 false Bl false Wh 1 DR [ MX 0 0 28 28 false Bl false Wh 1
                     DR [ -1 1.22461e-16 -1.22461e-16 -1 28 28 28 28 false Bl true 0.56e0 0.56e0 0.56e0 1
@@ -319,7 +319,7 @@ Clicking on it brings the window to the top and lets you drag it around.) def
                 /ButtonWidth 14 def
                 /ButtonType /Drawing def
 
-                % The bevel: a grey strip with dark and light lines along it.
+                % The bevel: a gray strip with dark and light lines along it.
                 /DrawingData BD MX 0 0 10.92e0 1361.92e0 false Bl false Wh 1 DR [ MX 0 0 10.92e0
                     1361.92e0 false Bl false Wh 1 DR [ MX 0 1361.92e0 0 -4 false Bl true 0.56e0 0.56e0
                     0.56e0 1 0 LI 3.06152e-16 1 -1 3.06152e-16 10.92e0 0 1361.92e0 10 false Bl false Wh
@@ -388,7 +388,7 @@ def) BO
                 DO null DG
                 /HelpText (This is the SimCity Welcome Mat.) def
 
-                % The welcome mat. Labels come in pairs or threes, black under colour, for a shadow;
+                % The welcome mat. Labels come in pairs or threes, black under color, for a shadow;
                 % a click on them is passed on to the card.
                 /Objects [
 
@@ -766,7 +766,7 @@ There will be a quiz.) def
                         /SelectionColor 0 0 0 rgbcolor def
                     DO
 
-                    % Text #21: the credits in colour, over their shadow #22.
+                    % Text #21: the credits in color, over their shadow #22.
                     /Text (#21) (/OnMouse {
   [] /OnMouse MyStack /CurrentCard get Send
 } def) BO
@@ -1340,7 +1340,7 @@ There will be a quiz.) def
                     DO
 
                     % PrintColor (SimCitySettings): Monochrome or Color PostScript, one row,
-                    % centred. The SimCity stack reads it when it prints.
+                    % centered. The SimCity stack reads it when it prints.
                     /SimCitySettings (PrintColor) (/ItemList [\(Monochrome\)\(Color\)] def
 /LayoutParameters [true 1 {List length}] def
 /Justification /Centered def) BO
@@ -2825,7 +2825,7 @@ Stable) () DC
                 /Objects [
 
                     % Text #84: the label "CAPTIAL". Help: Your city category.
-                    % Possible bug (Claude): the title is misspelt; it should read CAPITAL.
+                    % Possible bug (Claude): the title is misspelled; it should read CAPITAL.
                     /Text (#84) () BO
                         [ 1 0 0 1 44 209 ] 390 35 291 #g null DG
                         /LucidaSans-Bold 24 0.42e0 0 0.56e0 rgbcolor 0.89e0 0.89e0 0.89e0 rgbcolor true
@@ -3967,7 +3967,7 @@ Stable) () DC
         /Cdate (Fri 3 Jan 1992 5:22) def
         /TrashDelay -1 def
 
-        % StackShape: the window's shape, a grey rectangle the size of the window. DrawStackShape
+        % StackShape: the window's shape, a gray rectangle the size of the window. DrawStackShape
         % draws it, then the marble image over it when it loaded (SimCityMarble.script).
         /StackShape BD MX 0 0 480 272 false Bl false Wh 1 DR [ MX 0 0 480 272 true Bl true 0.5e0
             0.5e0 0.5e0 1 RE ] ME ED def
