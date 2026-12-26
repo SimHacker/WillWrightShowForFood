@@ -1,3 +1,38 @@
+% HyperLook/lib/ps/lib.ps: a PostScript library for drawings printed outside HyperLook
+%
+% Funtime source. Shipped as plain PostScript in runtime/HyperLook1.5-runtime/lib/ps/lib.ps.
+%
+% What it does
+%
+%   drawps (HyperLook's bin/drawps, a C program; PrintCmd in util.ps pipes drawings through it
+%   to the printer) turns a HyperLook drawing file (BeginDrawing ... EndDrawing, as savedraw.ps
+%   writes it) into PostScript a printer can print, or EPS with -epsf. It does that without a
+%   NeWS server, with a small PostScript interpreter of its own. That interpreter has only a few
+%   primitives (among them nand, sub, lt, eq, for, ifelse, put, get, index, where), and it loads
+%   this file, $HLHOME/lib/ps/lib.ps, first, to build the rest of the language out of them:
+%
+%     1. Procedures and arrays: [ and { push a mark, ] and } gather what is above it into an
+%        array (an executable one for }), and def is put into the current dictionary. The
+%        interpreter has no syntax of its own for them. systemdict is made to name the
+%        dictionary this file starts in, so these become the system's operators.
+%     2. Logic and arithmetic from nand and sub: false, not, and, or, ne, le, gt, ge, neg, add,
+%        abs, idiv, truncate, round, ceiling, mod, min, max, log; if from ifelse; loop and repeat
+%        from for; known, store, load, roll, random.
+%     3. LoadDrawDict, BeginDrawing and EndDrawing: the words of a drawing file, as in
+%        HyperLook's loaddraw.ps (each object a dictionary of 25 entries). EPS here keeps its
+%        program as one page with empty prolog and trailer.
+%     4. A userdict, begun, for what follows.
+%
+%   drawps then reads the drawing and writes it out using the procedures in drawlib.ps, which it
+%   copies into its output as a procset.
+%
+%   Compare HyperNeWS 1.4's lib.ps (hypernews-1.4/HyperNeWS1.4/src/share/ps/lib.ps), from which
+%   this differs mainly in reading 1.5's colours (with or without a grey) and object numbering.
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
+% ---- 1. Arrays, procedures and def ----
+
 currentdict /systemdict currentdict put
 systemdict /{	/mark cvx put
 systemdict /[	/mark cvx put
@@ -12,6 +47,8 @@ systemdict /]
 systemdict /}	/] cvx /cvx cvx 2 array astore cvx put
 
 systemdict /def {currentdict 2 index 2 index put pop pop} put
+
+% ---- 2. The rest of the operators, out of the primitives ----
 
 /dup  	{0 index} def
 /false true true nand def
@@ -38,12 +75,17 @@ systemdict /def {currentdict 2 index 2 index put pop pop} put
 /min	{1 index 1 index gt {exch} if pop} def
 /max	{1 index 1 index lt {exch} if pop} def
 /log	{ln 10 ln div} def
+% Possible bug (Claude): known uses if with two procedures ({currentdict eq} {false}), where
+% ifelse is needed; with if as defined above, `dict key known` would fail. (where also looks
+% through the whole dictionary stack, not just dict.)
 /known	{exch begin where {currentdict eq} {false} if end} def
 /store	{1 index where {3 1 roll put} {def} ifelse} def
 /load	{dup where pop exch get} def
 /maxlength	10000 def
 /#seed#	123421 def
 /random {/#seed# #seed# 43215 mul 87931 mod def #seed# 87931 div} def
+% n j roll, by storing the top j and the n-j below them in two arrays and pushing them back
+% in the other order.
 /roll {	
 	dup 0 lt {neg exch 1 index sub} {exch 1 index sub exch} ifelse
 	2 dict begin
@@ -54,6 +96,8 @@ systemdict /def {currentdict 2 index 2 index put pop pop} put
 		top aload pop bottom aload pop
 	end
 } def
+
+% ---- 3. Reading drawings (compare loaddraw.ps) ----
 
 /LoadDrawDict 100 dict dup begin
 /LoadObject {	% Matrix w h stroke? strokecolor fill? fillcolor linewidth type -- obj
@@ -191,6 +235,7 @@ systemdict /def {currentdict 2 index 2 index put pop pop} put
 /Wh {1 1 1} def
 end def
 
+% Begin and end a drawing file: the words above, and a fresh numbering for #g.
 /BeginDrawing { % --
 	LoadDrawDict begin 
 	/OL 2000 array def
@@ -200,6 +245,8 @@ end def
 /EndDrawing { % --
 	end
 } def
+
+% ---- 4. A dictionary for the drawing ----
 
 /userdict	1000 dict def
 userdict begin

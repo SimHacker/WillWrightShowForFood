@@ -1,4 +1,25 @@
 % -- drawlib.ps -- Header file for PostScript drawings.
+%
+% HyperLook/lib/ps/drawlib.ps: the procedures printed HyperLook drawings use. Funtime source,
+% shipped as plain PostScript in runtime/HyperLook1.5-runtime/lib/ps/drawlib.ps.
+%
+% drawps (bin/drawps, see lib.ps) copies this file into the PostScript it writes, as the procset
+% HyperLook_drawlib_ps, and then writes each drawing object as a short call on these:
+%
+%   SC  colour (an [r g b] array or a grey)      MX  the identity part of a matrix
+%   PT LT CT CP  moveto lineto curveto closepath  PC  lineto, or moveto if there is no point
+%   LN  a line     LC  a line joining the path   DR  a w by h box        DO  an oval
+%   RR  a rounded box     DP  a pie wedge         DA  a quarter-ellipse arc
+%   AR  an arrowhead      FL ST FS  fill, stroke, both     SG FG  even-odd fill (groups)
+%   BO EO  begin and end an object (its matrix or offset)  CM SM  concatenate, set the matrix
+%   SF TS TL TR TC  text: font (ISO Latin 1, by EF), scale to fit, left, right or centred lines
+%   IR IM  an image's frame, and the image from hex data
+%   BEPS EEPS  an EPS file inside the drawing, with initmatrix, initgraphics and showpage tamed
+%
+% Comments added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
+
+% ---- Colour and path shorthand ----
+
 /SC {dup type /arraytype eq {aload pop setrgbcolor} {setgray} ifelse} def
 /MX {1 0 0 1} def
 /CT {curveto} def
@@ -8,9 +29,13 @@
 /PC {{lineto} stopped {moveto} if} def
 /LN {PT LT} def
 /LC {0 0 PC LT} def
+
+% Painting: colour (and line width) first, as drawps writes them.
 /FL {SC fill} def
 /ST {SC setlinewidth stroke} def
 /FS {gsave FL grestore ST} def
+
+% Matrices, and the object brackets.
 /CM {matrix currentmatrix 1 index type /arraytype eq 
      {exch concat}{3 1 roll translate}ifelse} def
 /SM {setmatrix} def
@@ -18,6 +43,9 @@
 /EO {grestore} def
 /SG {gsave SC eofill grestore ST} def
 /FG {SC eofill} def
+
+% ---- Shapes ----
+
 /AR {	%  c s a x y -- 'x 'y
 	newpath matrix currentmatrix 5 1 roll
 	newpath translate rotate
@@ -65,6 +93,10 @@
 	0.5 0.5 lineto
 	setmatrix
 } def
+
+% ---- Text ----
+
+% StandardEncoding with the ISO Latin 1 upper half, and minus in place of hyphen at 45.
 /ISOLatin1Encoding [
 StandardEncoding 0 160 getinterval aload pop
 115 -1 roll pop /minus 115 1 roll
@@ -113,6 +145,9 @@ StandardEncoding 0 160 getinterval aload pop
 	  grestore 0 h rmoveto} forall
 	end
 } def
+
+% ---- Images ----
+
 /IR {	% w h
 	DR gsave 1 setgray fill grestore 0 setgray stroke
 } def
@@ -123,6 +158,11 @@ StandardEncoding 0 160 getinterval aload pop
 	0 0 3 -1 roll 0 0 6 array astore
 	{currentfile pstr readhexstring pop} image
 } def
+
+% ---- Encapsulated PostScript ----
+
+% What an EPS file sees: initmatrix and initgraphics go back to where it was placed, not to
+% the page; showpage does nothing.
 /EPSdict 10 dict begin
 /initmatrix {
 	#Matrisk# setmatrix 
@@ -134,6 +174,7 @@ StandardEncoding 0 160 getinterval aload pop
 /SC {setrgbcolor} def
 /EF //EF def
 currentdict end def
+% x y sx sy ... BEPS : save, place and scale the EPS, and give it a dictionary of its own.
 /BEPS {
 	save 5 1 roll
 	EPSdict begin
@@ -141,6 +182,7 @@ currentdict end def
 	matrix currentmatrix /#Matrisk# exch def
 	500 dict begin
 } def
+% EEPS : close the dictionaries the EPS left open, back to ours, and restore.
 /EEPS {
 	end grestore end restore
 	{currentdict /EEPS known {exit} if end}loop

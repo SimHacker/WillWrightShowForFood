@@ -2,6 +2,53 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/util.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   The general toolbox, loaded by hyperlook.ps after globals.ps and fixes.ps, into the
+%   HyperLook dictionary, so every object and script can use it. In order:
+%
+%     DEBUG, LastX, LastY                  debugging output; where the last event happened
+%     SysDate, SystemTm, SystemTime, SystemDate, SystemDateTime
+%                                          the date and time. NeWS has no calendar, so the
+%                                          date is read once from the shell's `date` and
+%                                          advanced by NeWS's clock after that
+%     IsDrawing?, IsObject?, IsCardObject?, IsClient?   what kind of thing a value is
+%     Any2Str, Client2Str, Object2Str, Message2Str      readable descriptions, for logs
+%     Text2Str, Str2Text                   an array of lines <-> one string with newlines
+%     IconPosition                         where the next iconified stack goes
+%     WriteDict, writeobj, WriteString, WriteText, WriteScript
+%                                          writing values back as PostScript (save15.ps and
+%                                          savedraw.ps build on WriteDict)
+%     bubblesort, SortAll                  a stable sort; forall over a dictionary in key order
+%     setxorop                             XOR drawing that turns one colour into another
+%     Family2Font, Font2Family, Font2Style font names <-> family and style
+%     StartTimer, StopTimer                a process that runs a procedure every so often
+%     UnionRect, InBetweenPoint, EnsurePointInRect, EnsureRectInRect   geometry
+%     SetCursor                            HyperLook's cursors, from its cursor font
+%     CopyObject, CopyCompleteObject, CopyDrawing, CmpObjects   copying and comparing values
+%     tailinterval, GetInterval            safe getinterval
+%     ResourceDirs, AddResourceDir, RemoveResourceDir, AddApplicationResourceDir, ...
+%                                          the resource path, where stacks, classes, images
+%                                          and scripts are found: the user's directories, then
+%                                          the applications', then the system's
+%     BaseName, FileExtension, ExtendFileName, RetractFileName, ExtendFileFromList
+%                                          file names: ~ and $VAR, the resource path
+%     NeWSFileReadable, DirExists, FileExists, FileReadable, FileWritable, FileCreatable ...
+%                                          tests on files, most by running `test` in a shell
+%                                          through `pipe`, since NeWS has no stat
+%     LoadImage, ImageDims, ImageWidth, ImageHeight   images; other formats through NAME2img
+%     PrintCmd, ParamFile, LoadParam, SaveParam       printing, and the user's parameters
+%                                          (~/stacks/.hyperlook)
+%     boundingpath, compilepath            a path as a procedure, and a path round a path
+%     GrabScreen                           a canvas holding a copy of part of the screen
+%
+%   Funtime changes one line here (CHANGED in tools/funtime.py): the two-digit year from
+%   `date` gets 2000 added, not 1900.
+%
+% Compare HyperNeWS 1.4's util.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/util.ps).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,21 +66,36 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /STR 128 string def
+pop     % the copyright notice is only a string; throw it away
+
+/STR 128 string def                     % scratch string
+
+% ---- Debugging and events ----
+
+% any --
 (any --
 Write a debug message to the DebugFile.)
 /DEBUG { DebugFile (DEBUG:	%
 ) [ 4 -1 roll ] fprintf DebugFile flushfile } doc def
+
 (-- x
 Return the x coordinate of the 
 last event.)
 /LastX { LastEvent /XLocation get } doc def
+
 (-- y
 Return the y coordinate of the 
 last event.)
 /LastY { LastEvent /YLocation get } doc def
+
+% ---- Date and time ----
+
+% The date and NeWS's clock when it was read.
 /&StartupSysDate null def
 /&StartupSysTime null def
+
+% -- : read the date from the shell, as Sat26Dec261430 ("%a%d%h%y%H%M"), into
+% [ day date month year hours minutes 0 ], and note the clock.
 /&InitSysDate {
     (date +'%a%d%h%y%H%M') pipe pop 32 string readline {
         [ exch dup 0 3 getinterval exch dup 3 2 getinterval cvi exch dup 5 3 getinterval exch dup 8
@@ -42,6 +104,11 @@ last event.)
         /&StartupSysTime currenttime store
     } { pop } ifelse
 } def
+
+% -- array
+% The startup date plus the minutes NeWS's clock has run since (NeWS 2 counts minutes; on
+% NeWS 3 the timeval's seconds are divided by 60). When the hours pass 24 the date is read
+% again.
 (-- [day date month year hours min sec]
 Returns the system date as an array 
 containing the date and time. 
@@ -52,11 +119,12 @@ and the others are numbers.)
     &StartupSysDate dup length array copy dup dup 5 get exch 4 get 60 mul add currenttime &StartupSysTime V2? {
         sub
     } { timeval subtimeval aload pop pop 60 div } ifelse
-    add 2 copy cvi 60 idiv 4 exch put
-    2 copy cvi 60 mod 5 exch put
-    2 copy dup cvi sub 60 mul cvi 6 exch put
+    add 2 copy cvi 60 idiv 4 exch put           % hours
+    2 copy cvi 60 mod 5 exch put                % minutes
+    2 copy dup cvi sub 60 mul cvi 6 exch put    % seconds
     pop dup 4 get 24 gt { pop &InitSysDate SysDate } if
 } doc def
+
 (-- str
 Returns the system time as a string
 in the format "hours:minutes:sec".)
@@ -67,6 +135,7 @@ in the format "hours:minutes:sec".)
     append (:) append exch 6 get 2 string cvs dup length 1 eq { (0) exch append } if
     append
 } doc def
+
 (-- str
 Returns the system time as a string
 in the format "hours:minutes".)
@@ -76,25 +145,35 @@ in the format "hours:minutes".)
     } if
     append
 } doc def
+
 (-- str
 Returns the system date as a string
 in the format "day date month year".)
 /SystemDate { (% % % %) SysDate 0 4 getinterval sprintf } doc def
+
 (-- str
 Returns the system date and time
 as a string in the format
 "day date month year hours:minutes".)
 /SystemDateTime { (% %) [ SystemDate SystemTime ] sprintf } doc def
+
+% ---- What kind of value ----
+
+% any -- bool : a drawing object has a Type and a Matrix (drawdef.ps).
 (any -- flag
 Given any type, returns true if
 it's a HyperLook drawing.)
 /IsDrawing? {
     dup type /dicttype eq { dup /Type known exch /Matrix known and } { pop false } ifelse
 } doc def
+
+% any -- bool : a HyperLook object has an ObjectType.
 (any -- flag
 Given any type, returns true if
 it's a HyperLook object.)
 /IsObject? { dup type /dicttype eq { /ObjectType known } { pop false } ifelse } doc def
+
+% any -- bool : its class is CardObject or inherits from it.
 (any -- flag
 Given any type, returns true if
 it's a HyperLook card object.)
@@ -106,23 +185,34 @@ it's a HyperLook card object.)
         } ifelse
     } { pop false } ifelse
 } doc def
+
+% any -- bool : a file in ClientDict (client.ps).
 (any -- flag
 Given any type, returns true if
 it's a HyperLook client \(a file\).)
 /IsClient? { dup type /filetype eq { ClientDict exch known } { pop false } ifelse } doc def
+
+% ---- Describing values, for logs and the debugger ----
+
 /NOSTR ([?]) def
+
+% How Any2Str shows some types; anything else with cvs.
 /ANYDICT dictbegin
     /dicttype { dup IsObject? { Object2Str } { //STR cvs } ifelse } def
     /stringtype { dup length 32 le { litstring } { length (string\(%\)) sprintf } ifelse } def
     /operatortype { //STR cvs 1 1 index length 2 sub getinterval } def
 dictend
 def
+
+% How Object2Str shows an object, null and a client.
 /OBJDICT dictbegin
     /dicttype { /ObjectString exch send } def
     /nulltype { pop //NOSTR } def
     /filetype { Client2Str } def
 dictend
 def
+
+% any -- string
 (any -- str
 Given any object, return an interesting
 string describing it.)
@@ -130,6 +220,8 @@ string describing it.)
     //ANYDICT 1 index type 2 copy known { get exec } { pop pop //STR cvs } ifelse
     dup length string copy
 } doc def
+
+% object|file -- string : "client(program,pid,ok)" or "client(...,dead)".
 (object|file -- str
 Given a HyperLook object or client,
 returns a string describing the
@@ -143,12 +235,15 @@ client.)
         ] sprintf
     } { pop //NOSTR } ifelse
 } doc def
+
 (object -- string
 Given a HyperLook object, returns
 a string describing it.)
 /Object2Str {
     //OBJDICT 1 index type 2 copy known { get exec } { pop pop pop //NOSTR } ifelse
 } doc def
+
+% message args -- string : "Message(arg,arg)".
 (message arglist -- string
 Given a method name and an
 argument list array, return
@@ -161,16 +256,21 @@ HyperLook message.)
     } forall
     exch pop (\)) append
 } doc def
+
 currentdict /NOSTR undef
 currentdict /ANYDICT undef
 currentdict /OBJDICT undef
+
+% ---- Text ----
+
+% [line ...] -- string : join with newlines.
 ([str ...] -- str
 Given an array of strings, each a
 line of text, returns a single string
 with newlines.)
 /Text2Str {
     dup length dup 0 gt {
-        1 sub 1 index { length add } forall
+        1 sub 1 index { length add } forall         % total length with the newlines
         string 0 3 -1 roll {
             1 index 0 gt { 3 copy pop 1 sub 10 put } if
             3 copy putinterval length add 1 add
@@ -178,16 +278,23 @@ with newlines.)
         pop
     } { pop pop //nullstring } ifelse
 } doc def
+
+% string -- [line ...] : split at newlines.
 (str -- [str ...]
 Given a single string with newlines, 
 returns an array of strings, each a
 line of text without a newline.)
 /Str2Text { [ exch { (
 ) search { exch pop exch } { exit } ifelse } loop ] } doc def
+
+% ---- Icons ----
+
 (Next icon x location.) /IconXNext 200 doc def
 (Next icon y location.) /IconYNext 2 doc def
 (Icon horizontal spacing.) /IconSpaceH 5 doc def
 (Icon vertical spacing.) /IconSpaceV 75 doc def
+
+% w h -- x y : along the bottom of the screen, a new row when one is full.
 (w h -- x y
 Given an icon's size, return the position
 for the next icon.)
@@ -198,6 +305,11 @@ for the next icon.)
     } if
     IconXNext IconYNext /IconXNext 4 -1 roll IconXNext add IconSpaceH add store
 } doc def
+
+% ---- Writing values as PostScript ----
+
+% One writer per type, each `file value --`. Things that can't be written (canvases,
+% processes, files ...) are written as null.
 /WriteDict dictbegin
     /integertype /writeobject load def
     /nulltype /writeobject load def
@@ -209,7 +321,11 @@ for the next icon.)
     [ /canvastype /eventtype /shapetype /graphicsstatetype /fonttype /colormapentrytype /colormaptype /cursortype /environmenttype /monitortype /pathtype /processtype /visualtype /filetype ] {
         { pop null writeobject } def
     } forall
+
+    % An operator by its name.
     /operatortype { //STR cvs 1 1 index length 2 sub getinterval writestring } def
+
+    % [ ... ] or { ... }, elements separated by spaces.
     /arraytype {
         2 copy xcheck { ({) } { ([) } ifelse
         writestring 2 copy false exch {
@@ -221,11 +337,15 @@ for the next icon.)
         writestring
     } def
     /packedarraytype //arraytype def
+
+    % "r g b rgbcolor", to two decimals.
     /colortype {
         colorrgb 3 index 4 -1 roll 100 mul round 100 div realtype 2 index 32 write 2 index 3 -1 roll
             100 mul round 100 div realtype 1 index 32 write 1 index exch 100 mul round 100 div
             realtype ( rgbcolor) writestring
     } def
+
+    % "n dict begin /key value def ... currentdict end", keys sorted.
     /dicttype {
         2 copy maxlength writeobject 1 index ( dict begin
 ) writestring {
@@ -237,18 +357,26 @@ for the next icon.)
     } def
 dictend
 def
+
+% file value --
 (file obj --
 Write an object to a file, so 
 it can be read back in again.)
 /writeobj { //WriteDict begin dup type cvx exec end } doc def
+
+% A long string is written as [ (64 chars) (64 chars) ... ]MS; MS joins the pieces again.
 /LEN 64 def
 /MAX LEN 2 mul def
+
+% [ string ... ] -- string
 /MS {
     dup length 1 sub 2 copy get length exch //LEN mul add string 0 3 -1 roll {
         3 copy putinterval length add
     } forall
     pop
 } def
+
+% file string --
 (file string --
 Write a string to a file, 
 breaking it up if it's too long.)
@@ -264,8 +392,13 @@ breaking it up if it's too long.)
         (]MS) writestring
     } { writeobject } ifelse
 } doc def
+
 currentdict /LEN undef
 currentdict /MAX undef
+
+% file string --
+% Write a script as one ( ... ) string with real newlines, escaping backslashes and
+% parentheses; done by pointing the process's Stdout at the file and using print.
 (file script --
 Write a script to a file.)
 /WriteText {
@@ -287,6 +420,8 @@ Write a script to a file.)
         currentprocess /Stdout 3 -1 roll put
     } { pop (\(\)) writestring } ifelse
 } doc def
+
+% file string -- : WriteText without leading and trailing blank lines.
 (file script --
 Write a script to a file, after
 stripping leading and trailing 
@@ -302,6 +437,10 @@ blank lines.)
     } loop
     WriteText
 } doc def
+
+% ---- Sorting ----
+
+% array cmp -- : sorts in place; alternate passes run forwards and backwards (cocktail sort).
 (list cmp --
 Bubble sort. Slower than quicksort
 but it treats duplicate values
@@ -323,6 +462,8 @@ direction to improve performance.)
     } loop
     pop pop
 } doc def
+
+% dict proc -- : proc gets key value for each entry, keys in sorted order.
 (dict proc --
 Similar to 'forall' except it
 only works on dicts, and it ensures
@@ -335,6 +476,10 @@ on alphanumeric sorting of keys.)
         ] end
         exch { aload pop } exch append cvx forall
 } doc def
+
+% ---- Drawing ----
+
+% bg fg -- : XOR mode with the pixel that turns bg into fg (and back).
 (bgcolor fgcolor --
 Set XOR raster opcode, do it so
 that on a background color bg
@@ -343,6 +488,10 @@ fg color.)
 /setxorop {
     SetColor currentpixel exch SetColor currentpixel xor setpixel 6 setrasteropcode
 } doc def
+
+% ---- Fonts ----
+
+% The suffixes each style goes by in font names.
 /STYLES dictbegin
     /Plain [ /Roman /Light /Book /Bright ] def
     /Italic [ /Italic /Oblique /LightItalic /BookOblique /BrightItalic ] def
@@ -351,6 +500,8 @@ fg color.)
         append Italic append def
 dictend
 def
+
+% family style -- fontname : the first Family-Suffix in FontDirectory (else the family).
 (family style -- fontname
 Given a font family \(/Times, etc\),
 and a style \(/Plain, /Italic, 
@@ -361,10 +512,12 @@ full name of the font.)
         1 index (%-%) sprintf //FontDirectory 1 index known { cvn exch pop exit } { pop } ifelse
     } forall
 } doc def
+
 (fontname -- family
 Given a font name, return its
 unembellished family name.)
 /Font2Family { dup length string cvs (-) search { 3 1 roll pop pop } if cvn } doc def
+
 (fontname -- style
 Given a font name, return its
 style \(/Plain, /Italic, /Bold,
@@ -377,8 +530,17 @@ style \(/Plain, /Italic, /Bold,
         exch pop
     } { pop /Plain } ifelse
 } doc def
+
 currentdict /STYLES undef
+
+% ---- Timers ----
+
+% The running timers.
 /TimerDict growabledict def
+
+% proc delay -- timer
+% A process that runs proc every delay (minutes on NeWS 2, a timeval on NeWS 3), keeping to
+% the schedule rather than drifting; it stops if proc fails.
 (proc delay -- timer
 Start a timer process, that
 executes the procedure every time
@@ -420,6 +582,8 @@ V2? {
         } fork 3 1 roll pop pop
     } doc def
 } ifelse
+
+% timer --
 (timer --
 Kill a timer process that was
 started with StartTimer.)
@@ -434,33 +598,45 @@ started with StartTimer.)
         } { pop } ifelse
     } { pop } ifelse
 } doc def
+
+% ---- Geometry (rectangles are x y w h) ----
+
 (x0 y0 w0 h0 x1 y1 w1 h1 -- x y w h
 Given two rectangles, returns the
 smallest rectangle that encloses both
 rectangles.)
 /UnionRect { rect2points 8 4 roll rect2points 6 -2 roll xymax 6 2 roll xymin points2rect } doc def
+
 (x0 y0 x1 y1 -- x y
 Returns the point geometrically 
 in-between the two given points.)
 /InBetweenPoint { xyadd 2 div exch 2 div exch } doc def
+
 (x0 y0 w0 h0 x y -- x' y'
 Ensures the point x y is inside of
 the rectangle, by moving it to the
 closest edge if not.)
 /EnsurePointInRect { 6 2 roll rect2points 6 -2 roll xymin xymax } doc def
+
+% Moves the rectangle (keeping its size) left or right, then up or down, until it is inside.
 (bx by bw bh x y w h -- x' y' w' h'
 Ensure the rectangle x y w h is
 completely contained within the
 bounding rectangle bx by bw bh,
 by moving its edges appropriatly.)
 /EnsureRectInRect {
-    8 4 roll rect2points 7 index 4 index lt {
+    8 4 roll rect2points                        % x y w h bx0 by0 bx1 by1
+
+    % Horizontally: past the left edge, or the right.
+    7 index 4 index lt {
         8 4 roll 7 index 4 index sub 0 6 -2 roll xyadd 4 2 roll 8 4 roll
     } {
         7 index 6 index add 2 index gt {
             8 4 roll 5 index 4 index 3 index add sub 0 6 -2 roll xyadd 4 2 roll 8 4 roll
         } if
     } ifelse
+
+    % Vertically: past the bottom edge, or the top.
     6 index 3 index lt {
         8 4 roll 6 index 3 index sub 0 exch 6 -2 roll xyadd 4 2 roll 8 4 roll
     } {
@@ -468,8 +644,13 @@ by moving its edges appropriatly.)
             8 4 roll 4 index 3 index 2 index add sub 0 exch 6 -2 roll xyadd 4 2 roll 8 4 roll
         } if
     } ifelse
+
     pop pop pop pop
 } doc def
+
+% ---- Cursors ----
+
+% Cursor name -> its character in HyperLook's cursor font; NAME_m is its mask.
 /hyperlookcursordict dictbegin
     /hand1 0 def
     /hand1_m 1 def
@@ -483,11 +664,15 @@ by moving its edges appropriatly.)
     /xhair_m 9 def
 dictend
 def
+
+% The cursor font, $HLHOME/lib/fonts/HyperLookCursor.ff, or null if it is missing.
 { HLHome (/lib/fonts/HyperLookCursor.ff) append findfilefont 12 scalefont } stopped {
     console (Error: Cannot find HyperLook cursor font
 ) writestring console flushfile pop null
 } if
 /hyperlookcursorfont exch def
+
+% name canvas --
 (shape canvas --
 Set the canvas's cursor to the named
 HyperLook cursor, one of:
@@ -498,10 +683,20 @@ HyperLook cursor, one of:
             newcursor /Cursor exch put
     } { pop pop pop } ifelse
 } doc def
+
+% Without the font, cursors are left alone.
 hyperlookcursorfont null eq { /SetCursor { pop pop } def } if
+
 currentdict /hyperlookcursordict undef
 currentdict /hyperlookcursorfont undef
+
+% ---- Copying and comparing ----
+
+% Dictionaries already copied by CopyCompleteObject: original -> copy, so shared and circular
+% structure is kept.
 /DupDict growabledict def
+
+% How to copy each type: arrays and strings are copied, the rest are shared.
 /CopyDict dictbegin
     /CopyObject { dup type cvx exec } def
     /arraytype { [ 1 index { CopyObject } forall ] exch xcheck { cvx } if } def
@@ -515,6 +710,8 @@ currentdict /hyperlookcursorfont undef
     } forall
 dictend
 def
+
+% For CopyCompleteObject: dictionaries are copied too, each once.
 /CopyCompleteDict dictbegin
     /dicttype {
         //DupDict 1 index known { //DupDict exch get } {
@@ -528,10 +725,12 @@ def
     } def
 dictend
 def
+
 (obj -- obj'
 Creates a 'hard' copy of a PostScript
 object, it does NOT copy dictionaries.)
 /CopyObject { //CopyDict begin CopyObject end } doc def
+
 (obj -- obj'
 Creates a 'hard' copy of a PostScript
 object.)
@@ -541,13 +740,18 @@ object.)
             CopyObject //DupDict cleanoutdict end
         end
 } doc def
+
 (drawing -- drawing'
 Creates a one level deep copy of a 
 drawing object.)
 /CopyDrawing { dup maxlength dict copy dup /Matrix 2 copy get matrix copy put } doc def
+
 currentdict /DupDict undef
 currentdict /CopyDict undef
 currentdict /CopyCompleteDict undef
+
+% How to compare two values of the same type that eq says differ: arrays and dictionaries
+% element by element; anything else is just different.
 /CmpDict dictbegin
     /arraytype {
         2 copy length exch length eq {
@@ -573,6 +777,7 @@ currentdict /CopyCompleteDict undef
     } forall
 dictend
 def
+
 (x y -- flag
 Compare two objects. Recursivelly compare
 objects and check if they are equal.)
@@ -581,11 +786,16 @@ objects and check if they are equal.)
         2 copy type exch type eq { //CmpDict 1 index type get exec } { pop pop false } ifelse
     } ifelse
 } doc def
+
 currentdict /CmpDict undef
+
+% ---- Safe intervals ----
+
 (array|string from -- tail
 Returns the end of an array or
 string, starting at index "from".)
 /tailinterval { 1 index length min 2 copy exch length exch sub getinterval } doc def
+
 (array|string start len -- subinterval
 Returns the subinterval of an
 array or string, forcing start
@@ -593,25 +803,40 @@ and len to be in range.)
 /GetInterval {
     2 index length dup 4 -1 roll min 0 max dup 4 1 roll sub min 0 max getinterval
 } doc def
+
+% ---- The resource path ----
+
 /LastResourceDir null def
+
 (A list of system resource
 directory names.)
 /SystemResources nullarray doc def
+
 (A list of application resource
 directory names.)
 /ApplicationResources nullarray doc def
+
 (A list of user resource
 directory names.)
 /UserResources nullarray doc def
+
 (-- [dir ...]
 Return the list of user, 
 application, and system
 resource directory names.)
 /ResourceDirs { UserResources ApplicationResources append SystemResources append } doc def
+
+% Every directory on the path, as a set.
 /ResourceDirDict growabledict def
+
+% Tell the ResourceMgr stack, if it is loaded.
 /ResourceDirsChanged {
     //StackDict /ResourceMgr known { NIL /ResourceDirsChange /ResourceMgr FindStack Send } if
 } def
+
+% directory --
+% Put it first on the user's path, unless it is on the path already. Run its HyperInit.ps if
+% it has one, and on a monochrome screen put its mono subdirectory before it.
 (directory --
 Given a directory name as a string,
 adds it to the user resource directory 
@@ -633,6 +858,8 @@ list.)
         pop ResourceDirsChanged
     } ifelse
 } doc def
+
+% directory -- : take it (and its mono) off the user's path.
 (directory --
 Given a directory name as a string,
 removes it from the user resource 
@@ -651,6 +878,8 @@ directory list.)
     } if
     pop
 } doc def
+
+% directory -- : the same for the applications' path (hlps_path in the C interface uses it).
 (directory --
 Given a directory name as a string,
 adds it to the application resource 
@@ -672,6 +901,7 @@ directory list.)
         pop ResourceDirsChanged
     } ifelse
 } doc def
+
 (directory --
 Given a directory name as a string,
 removes it from the application 
@@ -690,10 +920,17 @@ resource directory list.)
     } if
     pop
 } doc def
+
 currentdict /ResourceDirDict undef
+
+% ---- File names ----
+
+% Prefixes RetractFileName shortens.
 /HLHOME HLHome (/) append def
 /OWHOME (OPENWINHOME) getenv (/) append def
 /HOME (HOME) getenv (/) append def
+
+% path -- dirname filename
 (pathname -- dirname filename
 Given the path name of a file, returns
 the directory name, and the file name
@@ -704,7 +941,7 @@ in that directory)
         (/) search { exch append 3 -1 roll exch append exch } {
             1 index length 1 gt {
                 1 index dup length 1 sub get 47 eq {
-                    exch 0 1 index length 1 sub getinterval exch
+                    exch 0 1 index length 1 sub getinterval exch       % drop the trailing /
                 } if
             } if
             exit
@@ -712,6 +949,8 @@ in that directory)
         } ifelse
     } loop
 } doc def
+
+% filename -- extension : ".ext" after the last period, or the empty string.
 (filename -- extension
 Given a file name, return its extension
 after the last period.)
@@ -721,6 +960,10 @@ after the last period.)
         pop //nullstring
     } ifelse
 } doc def
+
+% ---- Tests on files ----
+
+% filename -- bool : can NeWS open it? (the only test that doesn't need a shell)
 (filename -- flag
 Given a file name, returns true if
 the file is readable.)
@@ -729,6 +972,9 @@ the file is readable.)
         { (r) file closefile } stopped { pop pop false } { true } ifelse
     } ifelse
 } doc def
+
+% The rest ask the shell: `test ... && echo YES` through a pipe.
+
 (dirname -- flag
 Given a directory name, returns true
 if it exists, or false otherwise.)
@@ -737,6 +983,7 @@ if it exists, or false otherwise.)
         (test -d '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
     } { pop false } ifelse
 } doc def
+
 (dirname -- flag
 Given a directory name, returns true
 if it is writeable, or false otherwise.)
@@ -745,6 +992,7 @@ if it is writeable, or false otherwise.)
         dup (test -d '%' -a -w '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
     } { pop false } ifelse
 } doc def
+
 (dirname -- flag
 Given a directory name, returns true
 if it is readable, or false otherwise.)
@@ -753,32 +1001,41 @@ if it is readable, or false otherwise.)
         dup (test -d '%' -a -r '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
     } { pop false } ifelse
 } doc def
+
 (filename -- flag
 Given a file name, returns true if
 it exists, or false otherwise.)
 /FileExists { (test -f '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq } doc def
+
 (filename -- flag
 Given a file name, returns true if
 it is readable, or false otherwise.)
 /FileReadable {
     dup (test -f '%' -a -r '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
 } doc def
+
 (filename -- flag
 Given a file name, returns true if
 it is executable, or false otherwise.)
 /FileExecutable {
     dup (test -f '%' -a -x '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
 } doc def
+
 (filename -- flag
 Given a file name, returns true if
 it is writeable, or false otherwise.)
 /FileWritable {
     dup (test -f '%' -a -w '%' && echo YES) sprintf pipe pop //STR readline pop (YES) eq
 } doc def
+
+% An existing file that can be written, or a new one in a directory that can.
 (filename -- flag
 Given a file name, returns true if it
 could be created, or false otherwise.)
 /FileCreatable { dup FileExists { FileWritable } { BaseName pop DirWritable } ifelse } doc def
+
+% names partial -- name|null : the longest common prefix of the names that start with partial
+% (file name completion).
 ([name ...] filename -- null|filename'
 Given a list of file names, and a
 partial file name, extend it as much
@@ -799,6 +1056,11 @@ none match.)
     } forall
     exch pop
 } doc def
+
+% filename -- fullname
+% Absolute names stay; ~/ is $HOME; ~user asks csh; $VAR/ is the variable ($HLHOME is
+% HyperLook's); anything else is looked for on the resource path. Then tidy: drop the
+% automounter's /tmp_mnt, // and /./, and trailing slashes.
 (filename -- filename'
 Given a filename, extend it to a 
 full path name by expanding ~user
@@ -833,6 +1095,8 @@ file.)
         0 1 index length 1 sub getinterval
     } loop
 } doc def
+
+% fullname -- shortname : relative to $HLHOME, $OPENWINHOME or ~.
 (file -- file'
 Given a full path name, retract
 any known directory names.)
@@ -843,9 +1107,17 @@ any known directory names.)
         } ifelse
     } ifelse
 } doc def
+
 currentdict /HLHOME undef
 currentdict /HOME undef
 currentdict /OWHOME undef
+
+% ---- Images ----
+
+% filename -- canvas|null
+% readcanvas reads Sun rasters; for other formats, NAME.ext is piped through the program
+% ext2img (on the resource path) if there is one. (Nothing is cached here, whatever the
+% documentation says.)
 (imagefilename -- canvas|null
 Read an image. Images are cashed in 
 the ImageDict. The image is read using
@@ -867,6 +1139,8 @@ a raster format.)
         } if
     } { pop null } ifelse
 } doc def
+
+% canvas -- w h : parsed from the canvas's printed form, "...,...,WxH...".
 ( canvas -- width height
 Return the size of a canvas in
 pixels.)
@@ -874,25 +1148,36 @@ pixels.)
     //STR cvs (,) search pop pop pop (,) search 4 2 roll pop pop pop (x) search pop exch pop cvi
         exch cvi
 } doc def
+
 (canvas -- width
 Return the width of a canvas
 in pixels.)
 /ImageWidth { ImageDims pop } doc def
+
 (canvas -- height
 Return the height of a canvas
 in pixels.)
 /ImageHeight { ImageDims exch pop } doc def
+
+% ---- Printing and parameters ----
+
+% -- string : "drawps | lpr -Pprinter".
 (-- str
 Return a string that is the command
 that reads a drawing and prints it.)
 /PrintCmd { (% | %) [ (drawps) ExtendFileName PrinterCmd ] sprintf } doc def
+
 (-- filename
 Returns the name of the file from which
 to load the HyperLook user parameters.)
 /ParamFile { (HOME) getenv (/stacks/.hyperlook) append } doc def
+
+% -- : run ~/stacks/.hyperlook in the HyperLook dictionary, in a process of its own.
 (--
 Load the HyperLook user parameters.)
 /LoadParam { { { HyperLook begin ParamFile run end } stopped } fork waitprocess pop } def
+
+% -- : write "/Name value def" for each name in Param (globals.ps).
 (--
 Save the HyperLook user parameters.)
 /SaveParam {
@@ -904,6 +1189,11 @@ Save the HyperLook user parameters.)
         closefile
     } { pop } ifelse
 } def
+
+% ---- Paths ----
+
+% For boundingpath: the four diagonal neighbours of a point, tested with pointinpath, make a
+% four-digit code (written in decimal); the codes listed nudge the point one unit outwards.
 /BOUNDDICT 30 dict begin
     10 { exch 1 add exch 0 add } def
     1011 { exch 1 add exch 0 add } def
@@ -913,6 +1203,8 @@ Save the HyperLook user parameters.)
     100 { exch 0 add exch 1 sub } def
     1101 { exch 0 add exch 1 sub } def
     1100 { exch 0 add exch 1 sub } def
+
+    % x y -- x' y'
     /boundingpoint {
         2 copy -1 add exch 1 add exch pointinpath 3 1 roll 2 copy -1 add exch -1 add exch pointinpath 3 1 roll 2 copy 1 add exch 1 add exch pointinpath 3 1 roll 2 copy 1 add exch -1 add exch pointinpath 3 1 roll 6 2 roll 0 4 {
             10 mul exch { 1 add } if
@@ -921,44 +1213,58 @@ Save the HyperLook user parameters.)
         cvi exch cvi exch
     } def
     currentdict end
-    def
-    (-- executable-array
+def
+
+% -- proc
+% The current path, its points nudged outwards, as a procedure; the bounding box if the path
+% can't be walked (pathforall fails on a character path).
+(-- executable-array
 This awful little program attempts 
 to compute the enclosing path for any
 path.)
-    /boundingpath {
-        //BOUNDDICT begin
-            mark { boundingpoint /moveto load } { boundingpoint /lineto load } {
-                /curveto load
-            } { /closepath load } { pathforall } stopped {
-                pathbbox points2rect newpath
-                rectpath compilepath
-            } { counttomark packedarray exch pop cvx newpath } ifelse
-        end
-    } doc def
-    (-- executable-array
+/boundingpath {
+    //BOUNDDICT begin
+        mark { boundingpoint /moveto load } { boundingpoint /lineto load } {
+            /curveto load
+        } { /closepath load } { pathforall } stopped {
+            pathbbox points2rect newpath
+            rectpath compilepath
+        } { counttomark packedarray exch pop cvx newpath } ifelse
+    end
+} doc def
+
+% -- proc : the current path as a procedure that draws it again (then newpath).
+(-- executable-array
 Returns the current path as
 a procedure that reproduces
 the same path.)
-    /compilepath {
-        //nullarray { /moveto load 3 array astore append } {
-            /lineto load 3 array astore append
-        } { /curveto load 7 array astore append } { /closepath load 1 array astore append } {
-            pathforall
-        } stopped { pathbbox points2rect newpath rectpath compilepath } { cvx newpath } ifelse
-    } doc def
-    currentdict /BOUNDDICT undef
-    /GrabScreen {
-        0 0 ScreenWidth ScreenHeight 8 4 roll EnsureRectInRect gsave
-        hlframebuffer setcanvas
-        4 2 roll translate
-        0 0 3 index 3 index rectpath hlframebuffer V2? not { SystemCM } if
-        newcanvas dup reshapecanvas
-        dup /Transparent false put
-        dup /SaveBehind true put
-        dup canvastotop dup /Mapped true put
-        dup /Retained true put
-        dup /Mapped false put
-        grestore
-    } def
-    currentdict /STR undef
+/compilepath {
+    //nullarray { /moveto load 3 array astore append } {
+        /lineto load 3 array astore append
+    } { /curveto load 7 array astore append } { /closepath load 1 array astore append } {
+        pathforall
+    } stopped { pathbbox points2rect newpath rectpath compilepath } { cvx newpath } ifelse
+} doc def
+
+currentdict /BOUNDDICT undef
+
+% ---- The screen ----
+
+% x y w h -- canvas
+% A retained canvas over that part of the screen (kept on it), mapped on top for a moment so
+% it takes a copy of what is there, then unmapped.
+/GrabScreen {
+    0 0 ScreenWidth ScreenHeight 8 4 roll EnsureRectInRect gsave
+    hlframebuffer setcanvas
+    4 2 roll translate
+    0 0 3 index 3 index rectpath hlframebuffer V2? not { SystemCM } if
+    newcanvas dup reshapecanvas
+    dup /Transparent false put
+    dup /SaveBehind true put
+    dup canvastotop dup /Mapped true put
+    dup /Retained true put
+    dup /Mapped false put
+    grestore
+} def
+
+currentdict /STR undef

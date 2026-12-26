@@ -2,6 +2,50 @@
 %
 % Funtime source. Shipped as NeWS tokens (turing encoding) in runtime/HyperLook1.5-runtime/src/HyperLook/stackio.ps;
 % decoded and laid out by tools/hlps.py. Loaded as plain PostScript.
+%
+% What it does
+%
+%   The last source hyperlook.ps loads before the resource directories and menus. It manages
+%   the stacks HyperLook knows:
+%
+%     StackDict   name -> stack, the loaded stacks
+%     TrashDict   name -> stack, stacks thrown away but not yet destroyed
+%     ModalDict   modal type -> stack, the modal stack showing of each type (ShowModalStack)
+%
+%   Finding a stack: FindStack takes a stack, its name, or a file name. A name is looked up in
+%   StackDict, then rescued from the trash, then loaded from NAME.stack on the resource path
+%   (StackLoadFileName: the resource directories, else ~/stacks). Loading (LoadStackFromFile)
+%   runs the file in a process of its own; the stack takes its name from the file name, its
+%   directory becomes a resource directory, and it is sent /InitStack and /OnInit.
+%
+%   LookupObject is what Send uses for a name: an object of that name in the current stack
+%   (MyStack), else a stack of that name.
+%
+%   Saving: SaveStackInFile writes a stack with HLSave (save15.ps), in a process of its own;
+%   StackSaveFileName says where (its file, or ~/stacks/NAME.stack, or under $HLHOME).
+%
+%   Showing and hiding: ShowStack, ConnectShowStack (for clients: also connects the stack to
+%   the client), ShowModalStack, ShowTempStack, HideStack. Hiding a stack that hasn't been
+%   changed (Updated? false) throws it away (ZapStack); a changed one is only hidden.
+%
+%   The trash and the garbage man: TrashStack moves a stack from StackDict to TrashDict and,
+%   if its TrashDelay (minutes) is positive, sets its TrashTime. A process started here, "the
+%   garbage man", wakes every 30 seconds and destroys trashed stacks whose time has come. Until
+%   then a trashed stack comes back instantly when asked for.
+%
+%   Also: ShowError, ShowMessage, Confirm (the Message and Confirm stacks), ShowStatus (the
+%   SystemStatus stack's line), counting objects, cards and backgrounds, and the parameter
+%   helpers GetParam, PutParam, SetParam, SetLocalParam, GetLocalParam, SetParamAndSize.
+%
+%   StackMgr, ClientMgr and ResourceMgr are system stacks that list stacks, clients and
+%   resource directories; the ...Changed procedures tell them, if they are loaded.
+%
+%   NeWS 2 counts time in minutes (sleep, currenttime), NeWS 3 in timevals; hence the two
+%   garbage men.
+%
+% Compare HyperNeWS 1.4's stackio.ps (hypernews-1.4/HyperNeWS1.4/src/etc/HyperNeWS/stackio.ps).
+%
+% Comments and layout added by Claude Opus 5.5 (medium effort), 26 December 2026; the code is as shipped (tools/funtime.py check).
 
 (
 \(C\) 1987 to 1992 The Turing Institute Limited ALL RIGHTS RESERVED
@@ -19,7 +63,12 @@
 	confidential information this source file must be kept fully and
 	effectively secure at all times.
 )
-pop /StackIOmon createmonitor def
+pop     % the copyright notice is only a string; throw it away
+
+% One stack loads, saves or is trashed at a time.
+/StackIOmon createmonitor def
+
+% Tell the manager stacks, if they are loaded, that their lists have changed.
 /TrashChanged { //StackDict /StackMgr known { NIL /TrashChange /StackMgr FindStack Send } if } def
 /StackDictChanged {
     //StackDict /StackMgr known { NIL /StackDictChange /StackMgr FindStack Send } if
@@ -27,13 +76,18 @@ pop /StackIOmon createmonitor def
 /ClientDictChanged {
     //StackDict /ClientMgr known { NIL /ClientDictChange /ClientMgr FindStack Send } if
 } def
+
+% ---- The garbage man ----
+
+% A process that, after a minute and then every half minute, destroys the trashed stacks whose
+% TrashTime has passed, and tells StackMgr.
 V2? {
     {
         newprocessgroup currentprocess /ProcessName SystemTime (The % garbage man) sprintf put
         currentprocess /Stdin null put
         currentprocess /Stderr console put
         currentprocess /Stdout console put
-        1 sleep {
+        1 sleep {                                   % NeWS 2: minutes
             //StackIOmon {
                 false //TrashDict {
                     dup /TrashTime get dup null ne {
@@ -56,7 +110,7 @@ V2? {
         currentprocess /Stdin null put
         currentprocess /Stderr console put
         currentprocess /Stdout console put
-        [ 60 0 ] sleep {
+        [ 60 0 ] sleep {                            % NeWS 3: [ seconds microseconds ]
             //StackIOmon {
                 false //TrashDict {
                     dup /TrashTime get dup null ne {
@@ -74,17 +128,25 @@ V2? {
     } fork /TrashProc exch def
     pause
 } ifelse
+
+% ---- File names ----
+
 /DICT dictbegin
+    % A stack: the file it was loaded from, else its name's file.
     /dicttype {
         dup /LoadFileName get dup null eq { pop /ObjectName get StackLoadFileName } {
             exch pop
         } ifelse
     } def
+
+    % A name: NAME.stack on the resource path, else ~/stacks/NAME.
     /nametype {
         (%.stack) sprintf dup ExtendFileName dup NeWSFileReadable { exch pop } {
             pop (HOME) getenv (%/stacks/%) sprintf
         } ifelse
     } def
+
+    % A file name: that file if it can be read, else the stack named by its base name.
     /stringtype {
         ExtendFileName dup NeWSFileReadable { exch pop } {
             BaseName exch pop (.stack) search { pop pop } if
@@ -93,30 +155,49 @@ V2? {
     } def
 dictend
 def
+
+% stack|name|filename -- filename
 (stack|stackname|filename -- filename
 Given a stack, a stack name, or a file
 name, return the complete file name the
 stack would be loaded from.)
 /StackLoadFileName { //DICT 1 index type get exec } doc def
+
 currentdict /DICT undef
+
 /DICT dictbegin
+    % A stack: where it came from, or its name's place.
     /dicttype {
         dup /LoadFileName get dup null eq { pop /ObjectName get } { exch pop } ifelse
         StackSaveFileName
     } def
+
+    % A name: ~/stacks/NAME.stack.
     /nametype { (HOME) getenv (%/stacks/%.stack) sprintf } def
+
+    % A file name: a file under $HLHOME is saved in ~/stacks instead (the installed stacks
+    % aren't overwritten); otherwise where it is.
     /stringtype {
         BaseName (.stack) search { 3 1 roll pop pop } if
         cvn exch HLHome anchorsearch { pop pop StackSaveFileName } { (%/%.stack) sprintf } ifelse
     } def
 dictend
 def
+
+% stack|name|filename -- filename
 (stack|stackname|filename -- filename
 Given a stack, a stack name, or a file
 name, return the complete file name the
 stack would be saved to.)
 /StackSaveFileName { //DICT 1 index type get exec } doc def
+
 currentdict /DICT undef
+
+% ---- Loading ----
+
+% filename -- false | stack true
+% Open the file, add its directory to the resource path, and run it in a process of its own.
+% The stack it leaves is named after the file, and marked unchanged.
 (filename -- false | stack true
 Try to load a stack from a file. 
 Returns false if not successful, 
@@ -146,6 +227,9 @@ or otherwise the stack and true.)
         } { pop pop pop false } ifelse
     } { /LoadError (not found) store pop pop pop false } ifelse
 } doc def
+
+% name -- stack|null
+% A loaded stack, or one rescued from the trash (sent /OnInit again), or null.
 /FindStackNameCashed {
     dup type /stringtype eq { cvn } if
     //StackDict 1 index known { //StackDict exch get } {
@@ -158,9 +242,16 @@ or otherwise the stack and true.)
         } { pop null } ifelse
     } ifelse
 } def
+
+% filename -- stack|null
+% The loaded stack from that file, or load it. A newly loaded stack whose name is already
+% taken by a loaded stack is destroyed (null); one with the name of a trashed stack replaces
+% it. A new stack goes in StackDict and gets /InitStack and /OnInit.
 /FindStackFile {
     //StackIOmon {
         dup type /nametype eq { dup length string cvs } if
+
+        % Already loaded from this file?
         false //StackDict {
             exch pop dup /LoadFileName get 3 index eq { exch not exit } { pop } ifelse
         } forall
@@ -180,6 +271,8 @@ or otherwise the stack and true.)
                     StackDictChanged
                 } ifelse
             } { null } ifelse
+
+            % Say what happened.
             exch 1 index null eq { (% not loaded) sprintf } {
                 pop dup /ObjectName get (stack % loaded) sprintf
             } ifelse
@@ -188,15 +281,22 @@ or otherwise the stack and true.)
         } ifelse
     } monitor
 } def
+
+% name -- stack|null
 /FindStackName {
     dup FindStackNameCashed dup null ne { exch pop } { pop StackLoadFileName FindStackFile } ifelse
 } def
+
+% By type: a string starting with / is a file name, any other a stack name.
 /FSDICT dictbegin
     /stringtype { dup (/) anchorsearch { pop pop FindStackFile } { pop FindStackName } ifelse } def
     /nametype //FindStackName def
     /dicttype { dup IsObject? not { pop null } if } def
 dictend
 def
+
+% stack|name|filename -- stack|null
+% Not allowed from the "Exec Script" process (invalidaccess).
 (stack|name|file -- stack|null
 Try to find a stack, given the 
 stack itself, its name, or its
@@ -207,7 +307,10 @@ or null if it couldn't be found.)
         get exec
     } { pop pop pop null } ifelse
 } doc def
+
 currentdict /FSDICT undef
+
+% stack|name objectname -- object|null
 (stack|stackname objectname -- object|null
 Try to find an object on a stack,
 given the stack or its name, and 
@@ -218,6 +321,9 @@ or null if not found.)
         /ObjectDict get exch 2 copy known { get } { pop pop null } ifelse
     } ifelse
 } doc def
+
+% name -- object|null
+% An object of that name in the current stack, else the stack of that name.
 (name -- object
 Find an object, either an object on
 the current stack, or else a named
@@ -229,6 +335,10 @@ stack.)
         } { pop FindStack } ifelse
     } { pop null } ifelse
 } doc def
+
+% newname object --
+% Re-register the object in its stack's ObjectDict under the new name; the stack's NameObject
+% makes the name valid and unique.
 (newname object --
 Attempt to rename an object. 
 A system name is assigned to the
@@ -244,6 +354,12 @@ so watch it!)
         } { pop pop } ifelse
     } { pop pop } ifelse
 } doc def
+
+% ---- Saving ----
+
+% stack filename -- bool
+% Write the stack with HLSave in a process of its own. On success it remembers the file and is
+% marked unchanged; on failure SaveError says why.
 (stack filename -- bool
 Save a stack in a file. Returns true
 if successful, or false if not.
@@ -274,6 +390,12 @@ be called to do that.)
         false
     } ifelse
 } doc def
+
+% ---- New stacks ----
+
+% name -- false | stack true
+% Load a fresh copy of the named stack and name it NAME-#1, NAME-#2 ..., the first not loaded
+% and with no file.
 (name -- false | newstack true
 Create an untitled copy of a stack. 
 The stack is given the same stackname
@@ -286,12 +408,15 @@ but with '-#number' appended to it.)
             dup /LoadFileName null put
             dup /Creator (USER) getenv put
             dup /Cdate SystemDateTime put
+
+            % The first free NAME-#n.
             exch 1 {
                 2 copy exch (%-#%) sprintf cvn //StackDict 1 index known 1 index StackLoadFileName FileExists or {
                     pop 1 add
                 } { exch pop exch pop exit } ifelse
             } loop
             exch dup /ObjectName 4 -1 roll put
+
             //StackDict 1 index /ObjectName get 2 index put
             StackDictChanged NIL /InitStack 2 index Send
             NIL /OnInit 2 index Send
@@ -300,14 +425,22 @@ but with '-#number' appended to it.)
         } { (new stack failed) ShowStatus pop false } ifelse
     } monitor
 } doc def
+
+% -- : a copy of the Untitled stack, shown.
 (--
 Create a copy of the stack called 'Untitled'.)
 /NewStack {
     /Untitled NewStackCopy { ShowStack } { [ (Stack 'Untitled' not found!) ] ShowError } ifelse
 } doc def
+
+% ---- Showing and hiding ----
+
+% stack|name --
 (stack|stackname --
 Show a stack, opening it up on the screen.)
 /ShowStack { FindStack dup null ne { //NIL /Show 3 -1 roll Send } { pop } ifelse } doc def
+
+% stack|name -- : from a client: connect the stack to it (if its file is open), then show.
 (stack|stackname --
 Connect to a stack and show it on the
 screen. Used by clients.)
@@ -317,6 +450,9 @@ screen. Used by clients.)
         NIL /Show 3 -1 roll Send
     } { pop } ifelse
 } doc def
+
+% stack|name type --
+% Show a stack as the modal stack of that type: the one showing is replaced (ReplaceModal).
 (stack|name modaltype --
 Show a modal stack of a particular
 type on the screen, taking down any
@@ -331,7 +467,11 @@ other modal stack of that type.)
         } { //ModalDict 3 -1 roll 2 index put ShowStack } ifelse
     } { pop pop } ifelse
 } doc def
+
 /ShowTempStack { /Temp ShowModalStack } def
+
+% stack|name --
+% A changed stack is hidden; an unchanged one is zapped to the trash.
 (stack|stackname --
 Hide a stack, taking it off 
 the screen.)
@@ -341,6 +481,12 @@ the screen.)
         dup /Updated? get { //NIL /Hide 3 -1 roll Send } { ZapStack } ifelse
     } { pop } ifelse
 } doc def
+
+% ---- The trash ----
+
+% stack|name --
+% Disconnect it from its client, move it from StackDict to TrashDict, and set its TrashTime
+% TrashDelay minutes ahead (at least one), or null to keep it until HyperLook exits.
 (stack|stackname --
 Move a stack to the trash.)
 /TrashStack {
@@ -358,6 +504,8 @@ Move a stack to the trash.)
         TrashChanged StackDictChanged
     } { pop } ifelse
 } doc def
+
+% stack|name -- : hide it and trash it.
 (stack|stackname --
 Zap a stack to the trash.)
 /ZapStack {
@@ -365,22 +513,32 @@ Zap a stack to the trash.)
         pop
     } ifelse
 } doc def
+
+% ---- Scripts and messages ----
+
+% filename -- : run a file from the resource path; stop if there is none.
 (filename --
 Load a script from a file.
 The filename is looked up in 
 the HyperLook resource path.)
 /IncludeScript { ResourceDirs (r) filepathopen { exch pop cvx exec } { pop stop } ifelse } doc def
+
+% text -- (ShowError and ShowMessage are the same: the Message stack.)
 (text --
 Show an error message.)
 /ShowError { [ exch ] /Init /Message Send } doc def
+
 (text --
 Show a message.)
 /ShowMessage { [ exch ] /Init /Message Send } doc def
+
 (text --
 Ask the user to confirm yes or no.
 Sends a /ConfirmYes or /ConfirmNo
 message back to the sender.)
 /Confirm { [ exch ] /Init /Confirm Send } doc def
+
+% string -- : the SystemStatus stack's line, if it is loaded.
 (string --
 Show a string in the status display.)
 /ShowStatus {
@@ -388,12 +546,16 @@ Show a string in the status display.)
         pop
     } ifelse
 } doc def
+
+% ---- Counting ----
+
 (stack -- nr
 Count the number of background in 
 a stack.)
 /StackCountBackGrounds {
     0 exch /ObjectDict get { exch pop /ObjectType get /BackGround eq { 1 add } if } forall
 } doc def
+
 (stack -- nr
 Count the number of background objects
 in a stack.)
@@ -402,22 +564,27 @@ in a stack.)
         exch pop dup /ObjectType get /BackGround eq { CountObjects add } { pop } ifelse
     } forall
 } doc def
+
 (stack -- nr
 Count the number of card objects 
 in a stack.)
 /StackCountCardObjects { 0 exch /CardList get { CountObjects add } forall } doc def
+
 (stack -- nr
 Count the number of cards in 
 a stack.)
 /StackCountCards { /CardList get length } doc def
+
 (stack|background|card -- nr
 Count the number of objects on 
 a stack|background|card.)
 /CountObjects { /Objects get length } doc def
+
 (stack -- nr
 Count the number of objects on 
 a stack.)
 /StackCountObjects { /ObjectDict get length } doc def
+
 (back -- nr
 Count the number of cards using 
 a background.)
@@ -427,6 +594,8 @@ a background.)
     } forall
     exch pop
 } doc def
+
+% card -- index : its place in the stack's CardList (0 if it isn't there).
 (object -- index
 Given a card, find the card number 
 on its stack.)
@@ -437,17 +606,23 @@ on its stack.)
         LookCard /MyStack get /CardList get length 1 index le { pop 0 } if
     end
 } doc def
+
+% ---- Parameters of objects ----
+
 (obj param -- value|null
 Get a parameter of an object,
 or null if not defined.)
 /GetParam { { dup where { exch get } { pop null } ifelse } 3 -1 roll send } doc def
+
 (obj param value --
 Change a parameter of an object.)
 /PutParam { /promote 4 -1 roll send } doc def
+
 (value param obj --
 Change a parameter of an object 
 and send an update message.)
 /SetParam { dup 3 -1 roll 4 -1 roll put NIL /Damage 3 -1 roll Send } doc def
+
 (value param obj --
 Change a local parameter of an
 object and send an update 
@@ -458,6 +633,7 @@ message.)
         NIL /Damage 3 -1 roll Send
     } { pop pop pop } ifelse
 } doc def
+
 (object param -- value|null
 Get a local parameter of an 
 object, or null if not defined.)
@@ -470,6 +646,7 @@ object, or null if not defined.)
         end
     } { pop pop null } ifelse
 } doc def
+
 (value param obj --
 Change a parameter of an object 
 and send an update message.
@@ -479,4 +656,5 @@ Also resize the object.)
     NIL /OnSize 2 index Send
     NIL /Damage 3 -1 roll Send
 } doc def
+
 currentdict /StackIOmon undef
