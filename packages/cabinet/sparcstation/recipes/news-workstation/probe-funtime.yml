@@ -36,3 +36,18 @@ steps:
     note: the scenario chooser
   - wait: { stable: 3, screen: 2 }
   - shot: funtime-simcity
+  - home
+  - point: [1053, 215]
+    note: HyperLook's own window, below its buttons
+  - press: right
+  - wait: { stable: 2, screen: 2 }
+  - shot: funtime-stack-menu
+    note: the stack menu, Look and Edit
+  - point: [1085, 250]
+    note: onto Edit
+  - point: [1118, 250]
+    note: across its arrow, to pull the submenu out
+  - wait: { stable: 2, screen: 2 }
+  - shot: funtime-edit-menu
+    note: the Edit submenu, with Edit Mode in it now that RunTime? is false
+  - release: right

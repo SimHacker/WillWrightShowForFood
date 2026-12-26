@@ -134,7 +134,14 @@ def sources(part):
 # in stacks (%%authoring) and new code in the runtime (%%funtime).
 AUTHORING = re.compile(rb"^[ \t]*%%(authoring|funtime)\b.*?^[ \t]*%%end \1[^\n]*\n", re.M | re.S)
 
-EDITOR_OBJECT = """{i}%%authoring: the stack editor; the runtime build leaves it out
+# The editor object paste-editor puts first in a stack's Objects. The loader (load15.ps) numbers
+# objects in load order, each BO taking the next slot of OL, and objects name their parents by
+# those numbers (N #g). A stack saved without the editor was numbered without it, so after the
+# editor's DO the loader's count goes back one: nothing refers to the editor by number, the next
+# object takes its slot, and every number in the rest of the stack stays right. When the editor
+# saves the stack, HyperLook numbers it again with the editor counted, as in the stacks that
+# shipped with one.
+EDITOR_OBJECT = """{i}%%authoring: the stack editor object, the #StackEditor that StackFrame talks to
 {i}/StackEditor (#StackEditor) () BO
 {i}    [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
 {i}    /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
@@ -143,6 +150,7 @@ EDITOR_OBJECT = """{i}%%authoring: the stack editor; the runtime build leaves it
 {i}    /EditBorder 10 def
 {i}    /PasteTo /Card def
 {i}DO
+{i}/OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
 {i}%%end authoring
 {i}"""
 

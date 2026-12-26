@@ -9,7 +9,7 @@
         /HelpText (This is the SimCity Introduction Window.
 Pleased to meet ya!) def
         /Objects [
-            %%authoring: the stack editor; the runtime build leaves it out
+            %%authoring: the stack editor object, the #StackEditor that StackFrame talks to
             /StackEditor (#StackEditor) () BO
                 [ 1 0 0 1 0 0 ] 10 10 0 #g null DG
                 /Times-Roman 18 0 0 0 rgbcolor 1 1 1 rgbcolor false false null () DC
@@ -18,6 +18,7 @@ Pleased to meet ya!) def
                 /EditBorder 10 def
                 /PasteTo /Card def
             DO
+            /OC OC 1 sub store  % give its load slot back: the stack was numbered without it (see funtime.py)
             %%end authoring
             /Button (#6) (\(SimCityEdge.script\) IncludeScript
 

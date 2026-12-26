@@ -735,6 +735,9 @@ funtime() {
 		} > "$S/$script"
 		chmod 755 "$S/$script"
 	done
+	# The key directory InstallSimCity leaves for GetKey: the patched sim needs no key, but SimCity
+	# stops if the directory is not there.
+	mkdir -p "$S/Resources/Keys"
 	lzip -dc "$TENOX/cracked/sim-hyperlook-patched.lz" > "$S/Resources/sim"
 	chmod 755 "$S/Resources/sim"
 	for d in HyperLook-Funtime:HyperLook1.5-runtime SimCity-Funtime:SimCity; do

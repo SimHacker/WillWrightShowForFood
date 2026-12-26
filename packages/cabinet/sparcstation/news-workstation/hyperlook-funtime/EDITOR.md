@@ -404,7 +404,12 @@ them out:
    not repeated in specific ones." "it was near where the object id was shown, maybe an object id
    dropdown that showed the object id." "or path (stack background card) or something like
    that." "this may have been an advanced feature we added after writing the manual. like the
-   double buffered editor." The manual's figures and the surviving stacks don't show
+   double buffered editor." And 2026-12-26: "if these versions do not yet have the per-class
+   feature of a dropdown to select any instances that this panel has already edited, please add
+   that, it was extremely useful! don't need to search for all instances of that class, just ones
+   the panel has seen before. that's all it did and it was enormously useful time saver." The
+   manual's screenshots show each sheet's layout and its text explains what each does, so the
+   rebuilt sheets follow them, with this menu added. The manual's figures and the surviving stacks don't show
    it, so it is rebuilt from the file dialogs' "?" pulldown of `RecentDirs` (`SaveFile.stack`,
    `OpenFile.stack`), which works the same way:
    - **Remembering**: each `Init` of the sheet puts the target first in its class's list,
