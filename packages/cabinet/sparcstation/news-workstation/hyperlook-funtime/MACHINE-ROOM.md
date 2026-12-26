@@ -213,3 +213,53 @@ on the other, the link joins both mappings of "the same" file, which the real sy
 never do.
 
 ↑ [README](README.md)
+
+## Copy from Type 340 Display (planned)
+
+Don, 26 December 2026: a "Copy from Type 340 Display" button that talks to Titan and grabs the
+(default) Type 340 display's vector graphics as a green HyperLook drawing; color instructions
+added to the 340, to go with the color light pens, so it can make color drawings that copy in
+color to HyperLook. It waits on a SPARCstation and a PDP-7 running in the same room. They need not
+be in the same browser or on the same computer: the room's network reaches every machine in it,
+wherever it runs, so this is copy and paste between machines in different places.
+
+**What the 340 already has.** The Type 340 in the cabinet (`packages/cabinet/src/plugins/type340.ts`)
+does not draw pixels: it emits segments, each stroke with its kind (point, vector, increment,
+character), its ends in the 340's 1024 by 1024 grid, its intensity, and where it came from (the
+display file address and the cycle that drew it). That log already feeds the canvas, SVG, the
+YAML capture, video and the light pen, so a drawing is one more consumer.
+
+**The parts:**
+
+1. **The PDP-7 serves its display.** The PDP-7's page answers `titan://pdp7/340/drawing.draw`
+   (with `serveTitan`, as Micropolis and VitaMoo do), and `.svg` and `.yml` beside it: the
+   segments of the last whole frame, as a HyperDraw drawing. With several 340s in the room it is
+   `titan://pdp7/N/340/...`, and the default is the lowest-numbered.
+2. **Guests reach names in the room.** A program on the guest asks `http://titan/` for another
+   machine's name, and Titan passes the request across the room's network to whichever page
+   serves that name, in this browser or another one anywhere in the room, and returns the reply
+   (VIRTUAL-NETWORK.md, "Guests"). This is the one piece of plumbing not built yet: Titan's web
+   runs in the SPARCstation's worker, and the page hosts on the page.
+3. **The drawing.** One HyperDraw group of the segments, in the format `loaddraw.ps` reads
+   (`BeginDrawing`, objects, `ME`, `EndDrawing`). A vector is a line, whose matrix puts it at
+   its first end and whose size is its run:
+   `MX x0 y0 dx dy true 0 1 0 false Wh w 0 LI` (stroke on, green, no fill, width w, no arrow).
+   A point is a short line or a small oval. The 340's y runs up, as PostScript's does, so no
+   flip is needed; the drawing is 1024 by 1024 and HyperLook scales it as any other. Intensity
+   (0 to 7) becomes the green's brightness and the line's width, so the picture reads as the
+   phosphor did. Characters become their strokes, as the 340 drew them.
+4. **The button.** "Copy from Type 340 Display" in HyperDraw's Edit menu and as a button in the
+   Warehouse. Its script opens a NeWS socket to Titan's web (`(%socketc...)` file), sends the
+   GET, reads the reply, runs the drawing through the loader, and puts the group on HyperLook's
+   clipboard, so Paste puts it into any drawing, button or stack.
+5. **Color.** New 340 instructions to set the beam's color, an extension the real 340 never had,
+   marked as the cabinet's own (as DTG, the display tag, is for the 347), alongside the light
+   pens' colors (`plugins/lightpen.ts`, `PEN_COLORS`). Each segment then carries its color, the
+   drawing gives each line its own stroke color, and a color picture copies to HyperLook in
+   color. A display file without them is green, as the phosphor was.
+
+**Later, the other way.** HyperLook drawings pasted onto the 340: a group compiled to a display
+file (lines to vector mode, points to point mode) and loaded into the PDP-7's core through its
+own Titan host, so a picture drawn in HyperDraw on the Sun shows on the 340 and can be pointed at
+with the light pen. And a room clipboard: any machine copies, any other pastes, with the formats
+each understands (HyperDraw, SVG, text).

@@ -42,6 +42,10 @@ The order:
   ([manuals/hyperlook-manual/](manuals/hyperlook-manual/README.md)), the HyperNeWS manual in its
   original SGML ([manuals/hypernews-sgml/](manuals/hypernews-sgml/README.md)), the commented
   Funtime sources, and [EDITOR.md](EDITOR.md) and [MACHINE-ROOM.md](MACHINE-ROOM.md).
+- **Copy from Type 340 Display.** A HyperLook button that takes the Type 340's vector picture,
+  from a PDP-7 anywhere in the room, as a HyperDraw drawing, green, or in color with new color
+  instructions for the 340; and later the other way, drawings onto the 340
+  ([MACHINE-ROOM.md](MACHINE-ROOM.md#copy-from-type-340-display-planned)).
 - **HyperLook and SimCity on Noticias, with the Micropolis engine.** Port HyperLook Funtime to
   [Noticias](https://github.com/noticias-ps/noticias) (Duncan Mak's NeWS in TypeScript) and run
   SimCity HyperLook Edition there with the Micropolis engine (WebAssembly) in place of the `sim`
