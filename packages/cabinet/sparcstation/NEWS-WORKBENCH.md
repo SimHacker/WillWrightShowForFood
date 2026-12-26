@@ -1282,6 +1282,28 @@ needs `/usr/NeWS/smi`, which the disk lacks).
       next visit, and can be shared like any medium
       ([CARTRIDGES.md](../CARTRIDGES.md#7a-the-catalog-one-browser-for-every-machine), media
       packs). Finishing the room hands over the whole set as one pack.
+    - **Paper is the score** (Don, 26 December 2026). What proves a puzzle solved is a page
+      printed, a PDF that can be downloaded and printed on real paper, and shown or shared:
+      - **Different for everyone.** The room is seeded per player, so each person's passwords,
+        secret words and names are their own; one player's printout proves nothing for
+        another's, and copying an answer does not work.
+      - **Interlinked.** The clues feed each other across machines: a password found on the
+        PDP-7 logs in to an ITS account, whose mail holds a secret word that must be written in
+        the pizza's special instructions, alongside a name found in a HyperLook stack. The
+        page that comes out carries all of them, and the server that prints it checks the
+        chain.
+      - **Checkable.** Titan stamps each page it prints with the machine, the program, the
+        time, the player and the chain of tokens, signed with the room's key, and prints a
+        short code for it. Anyone given the PDF, or a photo of the paper, can check it on
+        Titan's web: this player made this page on this machine, with these answers.
+      - **The reward is paper too**: a memorable screen dump or printout earned at the end of a
+        chain, such as the whole city in color, the PDP-7's display list drawn at full size, or
+        a certificate set in the type of the time.
+      - **Leak it to the press.** A fictional user's secret memo, found on their machine, can be
+        printed and mailed or faxed to the room's newspaper, a fictional one with its address on
+        Titan. The paper runs the scoop: a front page with the player's name on the byline,
+        printed as a souvenir. The memos are written for the room, by fictional people, as the
+        mail above is.
     - **An open world** (Don: "grand theft auto simulated world freedom to do things in any
       order"). The clues are not a single line to follow: the machines are all there and can
       be tried in any order. The mailbox you found is the map you keep coming back to.
