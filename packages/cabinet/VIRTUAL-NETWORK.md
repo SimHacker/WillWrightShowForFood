@@ -370,6 +370,19 @@ they are reached.
     into the plain PostScript PDF was made from, then `pdf`
     (`repo-shows/postscript-distillery-to-pdf`).
 
+  Where the pages go (Don, 26 December 2026), by where Titan runs:
+  - **in the browser**: each job is listed on Titan's web and in the machine page's own panel,
+    with its PostScript and its PDF to download, open in a tab or print from the browser;
+  - **in Node** (the recipe player, a headless run): each job is written to a printer output
+    directory, `DIR/printed/` beside the run's pictures (`--print-dir` for another), as
+    `NNN-user-title.ps`, `.pdf` and `.txt` for plain text, so a recipe can print a stack and a
+    test can compare the pages.
+
+  The guest's queues are set up to match: `lw2`, the queue HyperLook's PrinterQueue stack and its
+  Printer Command (`lpr -Plw`) expect, and `lp` for everything else, both to Titan, so
+  PrinterQueue's `lpq` and Remove (`lprm`) work against Titan's queue, and Print Card in any
+  stack comes out as a PDF.
+
   microm8's Apple II printer is the model: it reads a program's Epson ESC/P codes and draws the
   text and dots into a PDF (`core/hardware/common/escp_pdf.go`, with gopdf). Ported, the Apple's
   pages come out of the same printer.
