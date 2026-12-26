@@ -26,6 +26,11 @@ mood. The audio stays off GitHub; the analysis is checked in, one file per piece
   beats, energy setting how fast everyone dances, each new section a new formation
   ([vitamoo.space](https://vitamoo.space/), [design](https://github.com/SimHacker/MicropolisCore/blob/main/documentation/designs/vitamoo-production-numbers.md))
 
+## Notes
+
+- [ISMIR 2010, Utrecht: Don's notes](ismir-2010-notes.md): the people and work Don noted there, from
+  Paul Lamere and Ben Fields to Carol Krumhansl and Islands of Music.
+
 ## Questions for the panel
 
 - What did The Echo Nest learn about which numbers people can feel (energy, danceability, valence),
