@@ -30,6 +30,9 @@ Nest: music research at Sun Labs ("Search Inside the Music").
 
 Digest with quotes: [`sources/echo-nest-correspondence.md`](sources/echo-nest-correspondence.md)
 
+The Infinite Jukebox rebuilt, its browser analyzer measured against Essentia, its navigation and
+moody tracks: [`browser-infinite-jukebox.md`](browser-infinite-jukebox.md)
+
 ## Why this show
 
 | Beat | Why it matters here |
