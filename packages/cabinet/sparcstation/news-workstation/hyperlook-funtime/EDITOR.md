@@ -345,6 +345,17 @@ The mode is a menu in edit mode and a property of the editor (its own sheet, `St
 in the same protocol as any other). Each switch can still be set by itself; picking a mode sets
 all of them at once.
 
+**Fancy on by default.** Don, 2026-12-26: "I'd written a fancy stack editor that used double
+buffering (the stacks don't use double buffering when running, so i.e. the simcity editor draws
+right on the screen though). so moving components around animates seamlessly without user seeing
+it redraw. once we get normal stack editor working we can reimplement double buffered fancy stack
+editor and upgrade to that. better yet just one stack editor with options to enable/disable
+features like that. fancy on by default. all our eggs in one basket in a good way!" So there is
+one editor, and once double buffering works its features are the default: `DoubleBuffer?`, and
+the other niceties as they arrive, are on for every stack unless a stack or the person turns them
+off. The stacks themselves still draw straight to the screen when they run (SimCity's editor view
+included); only the editor's own gestures are buffered.
+
 **Double buffering** is to do, after the editor works drawing directly (Don, 2026-12-12: "put
 that on todo, let's just get it working first normally directly drawing."). The first editor
 draws straight to the stack's canvas, as 1.5's did. Double buffering needs no new hook. While dragging, the editor sets up an offscreen canvas the
@@ -374,9 +385,9 @@ whatever asked for it: an animation, a slider dragged in browse mode, a client's
 can do the same for its own direct manipulation.
 
 The first version is the authentic one: as close to 1.5 as the manual, the screenshots, the
-protocol above and HyperNeWS 1.4's `stack.ps` allow, with the 1.5 behaviour as its defaults. Its
-parts, each a Funtime source in `funtime/editor/`, listed as authoring so a hard build leaves
-them out:
+protocol above and HyperNeWS 1.4's `stack.ps` allow, drawing directly. Then double buffering
+and the other fancy features go into the same editor and become its defaults. Its parts, each a
+Funtime source in `funtime/editor/`:
 
 1. **`StackEditor.class`**, a `CardObject` with the dummy's persistent settings
    (`EditInvisible?`, `EditorGrid`, `EditBorder`, `PasteTo`), the switches and the mode above,
