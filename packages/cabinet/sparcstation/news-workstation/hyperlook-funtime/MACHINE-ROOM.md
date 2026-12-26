@@ -272,5 +272,7 @@ file (lines to vector mode, points to point mode) and loaded into the PDP-7's co
 own Titan host, so a picture drawn in HyperDraw on the Sun shows on the 340 and can be pointed at
 with the light pen. And a room clipboard: any machine copies, any other pastes, with the formats
 each understands (HyperDraw, SVG, text). Don: the Apple II's hi-res screen copies as a PNG and its
-text screen as a text file, so a HyperLook stack can paste an Apple II picture as an image or its
-screen as text, as it pastes the 340's picture as a drawing.
+text screens (40 columns, the //e's 80, the Videx's 80) as text, either as the whole grid or as
+lines with their trailing spaces stripped ([APPLE2.md](../../../APPLE2.md#copying-the-screen-planned)),
+so a HyperLook stack can paste an Apple II picture as an image or its screen as text, as it
+pastes the 340's picture as a drawing.

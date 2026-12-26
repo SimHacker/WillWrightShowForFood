@@ -21,6 +21,28 @@ way is Little Computer People: [UPCYCLING-LCP.md](UPCYCLING-LCP.md).
 | [scripts/lcp-world.mjs](scripts/lcp-world.mjs) | The same for a Commodore 64 Little Computer People house and the person in it |
 | [worlds/little-computer-people/](worlds/little-computer-people/README.md) | Three lived-in houses (Rob, Ivan, Fritz), an unplayed one, and a fan tool disk |
 
+## Copying the screen (planned)
+
+Don, 26 December 2026: the Apple ][ copies its screen to the room clipboard, for any other
+machine to paste, a HyperLook stack on the Sun among them.
+
+- **Text**, from whichever text screen is showing: the 40-column screen, the Apple //e's 80
+  columns, or the Videx Videoterm's 80 ([VIDEX.md](VIDEX.md)). Two forms, both useful:
+  - **The grid**: every character of every row, all 24 rows at the full width, 40 or 80, padded
+    with spaces, so it pastes back as the screen looked, columns lined up.
+  - **The text**: the rows as lines, each ended by a newline, the spaces at the end of each line
+    stripped and the blank lines at the bottom dropped, for pasting into a document.
+  Inverse and flashing characters copy as their letters. MouseText on the //e copies as the
+  Unicode characters made for it (Symbols for Legacy Computing), and anything without one as a
+  space.
+- **Hi-res graphics** as a PNG of what the screen shows, at its 280 by 192 and in the colors the
+  emulator draws, and the text screen beside it when mixed text and graphics are on.
+
+On the room's network these are names on the Apple's host, as the PDP-7 serves its 340
+(`titan://apple2/screen.txt`, `screen-grid.txt`, `hires.png`), so a program anywhere in the room
+can fetch them; HyperLook pastes the PNG as an image and the text into a field
+([HyperLook Funtime's MACHINE-ROOM.md](sparcstation/news-workstation/hyperlook-funtime/MACHINE-ROOM.md#copy-from-type-340-display-planned)).
+
 ## Disks
 
 - `dos33/`, `prodos/`: DOS 3.3 (August 1980, January 1983), ProDOS 8 2.0.3, the ProDOS 1.1.1
